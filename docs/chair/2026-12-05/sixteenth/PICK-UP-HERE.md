@@ -35,10 +35,11 @@ STATE. At step 9: the security directory 2 red, both by ruling; lint 17 red in 7
 join's 8 in 5.
 
 Owed on it, in this order:
-1. THE FIGURES LANE (`lane/figures-2026-12-05`). Its amend, units 1 to 4, is joined (step 9, W-87). FIGURES 4 is
-   seated on the lane (HEAD 2d8ba9c4ad) for UNIT 5 alone (W-81): the lane's four reds in the components directory;
-   its closing word is `FIGURES UNIT 5 BUILT <sha>` or `FIGURES STOP 5a` / `5b`. Then UNIT 6 (W-86, the reader's
-   amends) to a fresh seat on the same branch; its brief is drafted (private hand-over). Then the joiner merges the
+1. THE FIGURES LANE (`lane/figures-2026-12-05`). Its amend, units 1 to 4, is joined (step 9, W-87). FIGURES 4
+   CLOSED at 3e4d60e69e with `FIGURES STOP 5a`, RULED (W-94): unit 5 accepted as built but one arm, which is
+   stale and takes the change that seat wrote. FIGURES 5 IS SEATED on the lane (15:35 UTC on 2026-12-06): that
+   ruled change first, then UNIT 6 (W-86, the reader's amends) in four small parts; its closing word is
+   `FIGURES UNIT 6 BUILT <sha>` or `FIGURES STOP 6<part>`. Then a reader reads unit 6, the joiner merges the
    lane's tip again as a later step, and the server's unit 3 follows it.
 2. THE SERVER'S LANE (`lane/server-veil-2026-12-06`, c4ccd047d1 at this writing): migration 217, the thirteenth and
    last of this release, with its client twins and guards that read the record as served. Built and accepted:
@@ -55,8 +56,7 @@ Owed on it, in this order:
    (`lane/reader-close-g-2026-12-06`, ebf5755432) gave R5b, the figures' amend: AMEND, RULED (W-86), and is closed
    at its line. What R5b leaves: the figures lane's UNIT 6 (a players' row carries no number but its printed
    share, pinned on campaign records and on records that hide a power; a row carries a word only where the page
-   prints it; a sum that is not finite reads as silent), to a fresh builder when FIGURES 4
-   has closed unit 5; and one part NOT RULED until read again: the players' files, on the join after step 9.
+   prints it; a sum that is not finite reads as silent), which FIGURES 5 is building (W-94); and one part NOT RULED until read again: the players' files, on the join after step 9.
    READER CLOSE 11 IS SEATED (W-89) on `lane/reader-close-h-2026-12-06`: R5c (the players' files on the join at
    041edb4d0a) now; R17 (the map share's lane and the feed cure's lane) later by message. OWED TO A FURTHER FRESH
    READER: R16 (the server's lane: the name rule's twin, the amends, the served shares, and the chair's one
@@ -90,7 +90,8 @@ override is not used for this release. The order is the owner's alone.
 | Lane (branch) | Tip at this writing | State | Next |
 |---|---|---|---|
 | `lane/fourth-join-2026-12-06` | 209acefc40 | steps 1 to 8b, step 10 and step 9 (041edb4d0a, W-87) merged and recorded, part E's rows on the step 8b tree by name; JOINER 7 seated (W-75), waiting for step 11's sha | the list above |
-| `lane/figures-2026-12-05` | 2d8ba9c4ad | units 1 to 4 built and ACCEPTED AS BUILT at dbc24f982f (W-80); R5b: AMEND, ruled (W-86); unit 5 not started by that seat; FIGURES 4 seated for it (W-81) | joined at step 9 (W-87); unit 5's closing word; then UNIT 6 (W-86) to a fresh seat |
+| `lane/figures-2026-12-05` | 3e4d60e69e | units 1 to 4 ACCEPTED AS BUILT (W-80), joined at step 9 (W-87); R5b: AMEND, ruled (W-86); unit 5 by FIGURES 4, ruled (W-94); FIGURES 5 seated for the ruled change and UNIT 6 | FIGURES 5's closing word; a reader on unit 6; then the joiner's later step |
+| `lane/site-words-2026-12-06` | not yet pushed | SITE-WORDS 1, seated at 15:37 UTC on 2026-12-06 (W-93): tables only, from the record's tip 2912cf00a8 | its closing word `SITE-WORDS 1 BUILT <sha>`; the chair reads; the owner's veto; then SITE-WORDS 2 |
 | `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75) and JOINED at step 10 (W-79): one writer for a power's id, a twin test; lint 22 red to 18 | none |
 | `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
@@ -136,6 +137,18 @@ Where it stands:
   not filed and are re-made from the sources with the mounting tool (`grammar/mount.cjs --ground=wash`).
 - On a phone the wash sets the painting whole across the head of the page (W-70).
 - Nothing of the roadmap is built in the product before the owner has seen the samples and said so.
+- THE WORDS (W-91, W-93). Line by line, old beside new, only the five sample pages were done; the other pages
+  hold an edit list. THE OWNER'S ORDERS OF 2026-12-06: the signs of machine writing come out of the words too,
+  his own earlier lines included; nothing says "not AI" (the claim is omitted; this re-opens the footer's mark);
+  his line for Pricing's opening. THE RULES that bind every words seat: `site-look-research/words/WORDS-RULES.md`.
+  SITE-WORDS 1 is seated (tables only): "not AI" across the whole site, and the signs on the five sample pages.
+  SITE-WORDS 2 follows it, one seat at a time: the remaining pages line by line, About and the Guide first. A
+  later builder applies what he passes; whether in this release or the next is decided when he has seen the table.
+- TAX (W-92). His fact: tax is added at checkout. The sample's lines are corrected. As the code reads, the
+  checkout asks the payment provider for no tax: two rows are named and not seated (the live price sentence; the
+  payment function). His to check: whether his payment account adds tax by itself today.
+- THE GALLERY'S DOSSIER (W-90). It is the owner's own dossier, read-only: a tab switched to the look is switched
+  on every face. Five conditions bind the seat that makes the switch.
 
 ## The owner: what is with him now
 
