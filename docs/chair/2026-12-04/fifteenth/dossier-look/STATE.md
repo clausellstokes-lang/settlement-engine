@@ -270,7 +270,7 @@ The route: reports to the chair are this session's final output (messages are re
 ## Next
 A fresh seat carries out MIRROR ROWS 1 to 4 above, in that order. The switch stays on the chair's word; no live tab moves.
 
-## The chair's ruling "F2 SHOWN" (received 2026-12-06 05:27 UTC): NOT YET CARRIED OUT (items are struck through below as done)
+## The chair's ruling "F2 SHOWN" (received 2026-12-06 05:27 UTC): CARRIED OUT, see "F2 SHOWN, CARRIED OUT" below
 MIRROR ROWS 3 and 4 accepted as measured. On the twin only, each a declared difference in the words guard, red first, a
 mutant run and restored, an "old, new" line here for the owner's veto:
 - A1 THE ROLL'S CASE (the chair's ruling corrected): every "Produced locally" item with its first letter upper case and the
@@ -297,3 +297,47 @@ mutant run and restored, an "old, new" line here for the owner's veto:
   italic closing paragraphs (306 / 299).
 - D re-mint the F2 pages (5 approved + 24 look byte-identical); tests/design whole; the proving file and its neighbours;
   tests/lint whole against the 18 by name, saying by how many red tests the count inside them falls. Report `F2 SHOWN <sha>`.
+
+## F2 SHOWN, CARRIED OUT (DOSSIER-LOOK 4, 2026-12-06 05:28-06:00 UTC; CONFIRMED unless marked)
+The owner's veto list, old (live tab, kept) -> new (twin only), each a named PENDING item of the words guard, red by a mutant:
+| Item | Old | New | 60-birth corpus (owner / players) |
+|---|---|---|---|
+| A1 | "Produced locally": "Grain", "Furs And Pelts" (display `capitalize`) | "Grain", "Furs and pelts" (first letter only, `upperFirst`) | 521 / 521 items; 158 began in lower case, now 0 |
+| A2 | "Diversified — broad institutional economic base" | unchanged: the record's own string, written by `src/generators/economy/prosperity.js :: complexityByExports` | 32 / 32 long dashes, all record strings, 0 display joins |
+| A3 | "Production: N lbs/day", "+ N imported", "+ N by X provision", "Need: N lbs/day", "Short: N lbs/day" | "Production", "Imported", "By X provision", "Need", "Short", the unit "lbs/day" once in the head, bare figures, no "+" | labels: Production 60, Imported 35, By arcane provision 2, By druidic provision 3, Need 60, Short 19 (each state); 179 figures, all bare; the unit in the head on 60 pages |
+- A1: no other roll or list on the twin prints catalogue names that begin in lower case (Exports 490 / 488, Imports 384 / 384,
+  the comma lists 1,996 / 1,864 items: none). Mutants (the rule dropped; a colon and a "+" put back) red, restored. 81a27194ad.
+- B1 (b0e0bfd02a): factLayers readers += `proving/economicsView.js` `crime` and `magic`, reason "LOOK-TWIN MIRROR …"; readers
+  453 -> 455 (ceiling 483). The pin is in factLayers.walker.test.js, red first on the real register, restored byte for byte.
+  The READERS failure now names only the foundation's two files. ON THE OWNER'S LIST: SIX MIRROR ROWS (4 + 2).
+- B2 (4ebb3886a9): mutation-sweep plant 143 (the thorp record's seed re-labelled) and its manifest entry; run by hand:
+  clean 4, planted 1 red + 3 (the expected title once), restored 4.
+- B3 (a443d92568): the twelve negatives of organicDevices.test.jsx anchored (8 by expectPresentThenAbsent, 4 by a one-line
+  marker naming a positive on the same subject); no baseline raised; none left un-anchored.
+- B4 PROPOSAL, nothing refreshed: the instrument admits every `.js|.jsx|.json` under `src/` as a subject
+  (`isObservedShapeSubjectPath`), so the two frozen records are execution INPUTS (the provenance classifier names them with
+  the foundation's own `city.town.json`, `thorp.town.json`, `warFaith.generated.js`) and their shapes join the corpus
+  (files 450 -> 451, 53 -> 54; reads +2; identities +2, +2; counts +2; violations 5 -> 6). It gives a frozen sample record
+  no door of its own: the one door is the shrink-only `--write` re-freeze, which "may absorb" input drift. The sixth
+  violation cannot be named here: the instrument refuses `--report` while its inputs have drifted (UNVERIFIED which row).
+  Proposed: the re-freeze at the look's own join, on the chair's word, the town.json records with them.
+- B5 NAMED: proseNumerics has no declared form for a figure in an account's cell; it reads a `*Word` field as a word, and
+  a figure passed through `formatCount(...)` is not a numeric call to it (why the food figures bank nothing). Nothing used.
+- B6 NAMED: sovereigntyLightingContract's estate count (4,044 against the pinned 3,996) is the owner's signing.
+- B7 PROPOSAL, nothing refreshed: arm "the measured tree matches the committed inventory exactly", row
+  `src/domain/summary/tonightSheet.js#WANT_MAX_WORDS` (`tests/lint/.tuning-inventory.json`), field `dependents`: the
+  importers of tonightSheet.js. `proving/economicsView.js` imports `foodStoresWords` from it (the mirror of
+  EconomicsTab.jsx:31), so the twin joins the list; the value (18) and its digest did not move. Proposed: re-freeze the
+  dependents at the switch, in the switch's commit.
+- C NAMED FOR THE OWNER, NOT BUILT: "Criminal supply chains" prints its status after a middle dot ("Black market ·
+  Operational") where device 9 sets the clerk's word beside the name: owner pages "Operational" 5, "Transhipment hub" 1
+  (2 distinct words); players' pages 0 (hidden). The italic closing paragraphs: 306 / 299 on 60 of 60 pages.
+- D GATES (06:00 UTC, at a443d92568, through scripts/gate-tail.sh, one at a time): tests/design whole 21 files, 251 green;
+  the proving file, the device tests, the mount walker, economyReadModelCoverage, organicLedgerTowns: 5 files, 91 green;
+  tests/lint whole: 18 red files, the foundation's 18 by name, and 38 red tests, the foundation's 38 by name (3,446 green,
+  one more: B1's pin). The count of red TESTS falls by 0; by CONTENT inside them F2's debt falls by three files' worth
+  (factLayers' twin lines, mutationCoverage's organicLedgerTowns, negativeAssertionAnchor's organicDevices, its foundation
+  eight with it); left, named above: observedShapeReaders (B4), proseNumerics (B5), sovereigntyLightingContract (B6),
+  tuningRegister (B7). The four F2 pages as re-minted at 81a27194ad; the five approved and the 24 look pages byte-identical.
+- NEXT: the switch stays the chair's word, after a security reader has read the twin on a players' page and the owner has
+  seen the pages. WAITING.
