@@ -82,5 +82,23 @@ The particulars of what a reader could see are reported to the chair in the seat
 - POWERS: STOPPED. The power pass would have to be twinned in SQL (a migration, the owner's). The reasons and the
   particulars are in the seat's final message only (rule 13).
 
+## PROOFS 3, 4, 5: CONFIRMED (06:00–06:38 UTC; scratch harnesses outside the tree, base 76a06fd88a against the cure bf70d9ce25)
+- RECORD LEVEL: 44 campaigns that have run (40 page campaigns, the scan's four) and 120 births, stamped and unstamped
+  (328 records at rest, with the chronicle served beside them): 26 of the 44 campaigns hold a withheld string; 668 strings
+  withheld per state, all of ONE field kind, a record's key, withheld by its absence (the row stays); 0 list entries;
+  0 on the births. Every other byte of the 328 records is equal.
+- PROOF 3, RENDERED: 40 campaigns (village to metropolis at the criminal dial, the infiltrated stress; 31 ran events on a
+  hidden house or power), three roads (a gallery share at rest, the party link, the campaign map member page), stamped and
+  unstamped: 240 players' pages, every tab with every fold open plus the chronicle served (4,800 renders, 932,333
+  entries, 0 threw): lines moved 0; pages byte-identical 240 of 240. (The lines the brief expected to move are the power
+  lines; POWERS are STOPPED, so none moves.) No players' page printed a withheld string, so none renders a hole.
+- PROOF 4, THE OWNER'S FACES: the owner's 19 tabs and the owner's export (`buildWorldExport`, variant dm), by hash, on the
+  same 40 campaigns, stamped and unstamped: 1,600 of 1,600 identical.
+- PROOF 5, A TRIAL MERGE IN SCRATCH (never pushed) of `lane/screen-feed-2026-12-05` at facde68ef1 onto the cure (two
+  conflicts, the manifest by the three-way tool and the mutation sweep by keeping both; the scratch merge commit was made
+  with the hooks off): `tests/security/playerExportFeedAtRest.test.js` 4 of 4 GREEN, its LISTED set unchanged (2 entries,
+  14 strings). With the cure's one call removed there: its whole-file arm red on 9 campaign-member pairs (5 house names),
+  not the 15 (8) the brief measured on another base; restored byte for byte.
+
 ## Next
-Proofs 3 to 7.
+Proof 6 (gates whole, by name), proof 7 (bytes).
