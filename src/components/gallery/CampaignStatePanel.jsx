@@ -27,6 +27,11 @@
  * it is replaced by the name the page holds for that id, and a digest still holding an id is not printed at all.
  * Every print of the stored digest reads through it (tests/security/mapShareStoredRowNames.test.jsx, the scan).
  *
+ * THE CHECK COSTS NO MORE THAN THE ROW (SHARE 4): the known ids are read once per page into a tree of their folded
+ * letters (`keyIndexOf`), and a text is asked about all of them in one walk from each place a token may start
+ * (`keysIn`), each id found confirmed by its own expression, built once; the answers are the rule's above, to the
+ * letter (the same test file: THE EQUALITY and THE WORK).
+ *
  * It reads from the SANITIZED snapshot only (the shape produced by
  * domain/display/worldSnapshotPublic.js: worldClock, chronicle, pantheon,
  * warNetwork, dashboard) — never a raw worldState field. When the snapshot or
@@ -76,9 +81,105 @@ function escapeRe(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/** A known id as a whole token in a text, any letter case. @param {string} key @returns {RegExp} */
-function tokenRe(key) {
-  return new RegExp(`(?<![\\p{L}\\p{N}_-])${escapeRe(key)}(?![\\p{L}\\p{N}_-])`, 'giu');
+/** The token's bounds: a character that continues a token (a letter, a digit, `_` or `-`). */
+const TOKEN_SOURCE = '[\\p{L}\\p{N}_-]';
+const TOKEN_CHAR = new RegExp(`^${TOKEN_SOURCE}$`, 'u');
+/** A known id as a whole token in a text, any letter case. @param {string} key @param {string} [flags] @returns {RegExp} */
+function tokenRe(key, flags = 'giu') {
+  return new RegExp(`(?<!${TOKEN_SOURCE})${escapeRe(key)}(?!${TOKEN_SOURCE})`, flags);
+}
+
+/**
+ * One letter read in one case, as the expression engine's case-blind reading reads it: two letters it takes as equal
+ * read the same here (tests/security/mapShareStoredRowNames.test.jsx, THE FOLD, holds it on every letter it folds).
+ * Three pairs the case maps leave apart are joined by hand.
+ */
+const FOLD_JOIN = Object.freeze({ 'ΐ': 'ΐ', 'ΰ': 'ΰ', 'ﬆ': 'ﬅ' });
+/** @param {string} c one code point @returns {string} */
+export function foldOf(c) {
+  if (FOLD_JOIN[c]) return FOLD_JOIN[c];
+  const upper = c.toUpperCase();
+  const lower = [...upper].length === 1 ? upper.toLowerCase() : '';
+  if ([...lower].length === 1) return lower;
+  return [...c.toLowerCase()].length === 1 ? c.toLowerCase() : c;
+}
+
+/** The letters of the one fold class that holds a token's letter and a letter that bounds a token. */
+const FOLD_ACROSS_BOUNDS = /[ͅΙιι]/u;
+/** A known id that is one whole token of letters that only fold to letters (every match of it is a whole token). */
+const PLAIN_KEY = /^[\p{L}\p{N}_-]+$/u;
+
+/**
+ * @typedef {{ next: Map<string, KeyNode>, ends: string[] }} KeyNode
+ * @typedef {{ size: number, root: KeyNode, exact: Map<string, RegExp>, odd: boolean }} KeyIndex
+ */
+/** @type {WeakMap<Set<string>, KeyIndex>} */
+const KEY_INDEX = new WeakMap();
+
+/**
+ * The ids a page knows, read once per set: a tree of their folded letters, so a text is asked about every known id in
+ * one walk from each place a token may start, not one expression for each id.
+ * @param {Iterable<string>} known @returns {KeyIndex}
+ */
+function keyIndexOf(known) {
+  const set = known instanceof Set ? known : new Set(known);
+  const cached = KEY_INDEX.get(set);
+  if (cached && cached.size === set.size) return cached;
+  /** @type {KeyNode} */
+  const root = { next: new Map(), ends: [] };
+  let odd = false;
+  for (const key of set) {
+    if (!key) continue;
+    let node = root;
+    for (const c of key) {
+      const f = foldOf(c);
+      let child = node.next.get(f);
+      if (!child) { child = { next: new Map(), ends: [] }; node.next.set(f, child); }
+      node = child;
+    }
+    node.ends.push(key);
+    if (!PLAIN_KEY.test(key) || FOLD_ACROSS_BOUNDS.test(key)) odd = true;
+  }
+  const index = { size: set.size, root, exact: new Map(), odd };
+  KEY_INDEX.set(set, index);
+  return index;
+}
+
+/** The known id matched as a whole token at `at` (a UTF-16 offset), read exactly as `tokenRe` reads it. */
+function keyAt(index, key, text, at) {
+  let re = index.exact.get(key);
+  if (!re) { re = tokenRe(key, 'iuy'); index.exact.set(key, re); }
+  re.lastIndex = at;
+  return re.test(text);
+}
+
+/**
+ * The known ids a text holds as whole tokens: one walk of the tree from each place a token may start. With `first`,
+ * the walk stops at the first.
+ * @param {string} text @param {KeyIndex} index @param {boolean} [first] @returns {Set<string>}
+ */
+function keysIn(text, index, first = false) {
+  /** @type {Set<string>} */
+  const found = new Set();
+  if (index.root.next.size === 0) return found;
+  const chars = [...text];
+  const folded = chars.map(foldOf);
+  const bound = chars.map((c) => !TOKEN_CHAR.test(c));
+  let at = 0;
+  for (let s = 0; s < chars.length; at += chars[s].length, s += 1) {
+    if (s > 0 && !bound[s - 1]) continue;
+    let node = index.root;
+    for (let t = s; t < chars.length; t += 1) {
+      node = node.next.get(folded[t]);
+      if (!node) break;
+      if (node.ends.length && (t + 1 === chars.length || bound[t + 1])) {
+        for (const key of node.ends) {
+          if (!found.has(key) && keyAt(index, key, text, at)) { found.add(key); if (first) return found; }
+        }
+      }
+    }
+  }
+  return found;
 }
 
 /**
@@ -90,8 +191,8 @@ function tokenRe(key) {
 export function isIdText(text, known) {
   if (typeof text !== 'string') return false;
   if (ID_HEAD.test(text)) return true;
-  for (const key of known || []) if (key && tokenRe(key).test(text)) return true;
-  return false;
+  if (!known) return false;
+  return keysIn(text, keyIndexOf(known), true).size > 0;
 }
 
 /**
@@ -158,7 +259,20 @@ export function heldDigest(digest, held) {
   /** @param {string} token */
   const named = (token) => held?.get(idKey(token)) ?? token;
   let text = digest.replace(ID_TOKENS, named);
-  for (const key of [...known].sort((a, b) => b.length - a.length)) if (key) text = text.replace(tokenRe(key), named);
+  const index = keyIndexOf(known);
+  if (!index.odd) {
+    // Every known id is one whole token of letters that only fold to letters: each match of any of them is a whole
+    // token of the text, and a held name holds none, so each token is read once and named by itself.
+    text = text.replace(/[\p{L}\p{N}_-]+/gu, (token) => (keysIn(token, index, true).size > 0 ? named(token) : token));
+  } else {
+    // An id of another shape: the ids, longest first, each read only while the text holds it.
+    let present = keysIn(text, index);
+    for (const key of [...known].sort((a, b) => b.length - a.length)) {
+      if (!key || !present.has(key)) continue;
+      const next = text.replace(tokenRe(key), named);
+      if (next !== text) { text = next; present = keysIn(text, index); }
+    }
+  }
   return isIdText(text, known) ? null : text;
 }
 

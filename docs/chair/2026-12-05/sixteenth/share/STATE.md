@@ -419,3 +419,45 @@ BUILT: part 1 (aad4d417ed, kept to form 3c01ad2452); parts 2 and 3 (61abc959d3);
 
 ## SHARE 4
 Seated 2026-12-06 20:24 UTC. HEAD fdf90360b0 (holds fdf90360b0: it is fdf90360b0). Parts: 1 (the id check costs no more than the row), 2 (the scan sees a fallback print).
+
+### SHARE 4 STOPPED BY THE OWNER'S ORDER (the chair's message; written 2026-12-06 20:47 UTC)
+The gallery's Maps and Campaigns pages are closed for this release; the unit stops where it stood. The amend is owed
+before those pages reopen; a successor resumes here. CONFIRMED means executed here; the rest is UNVERIFIED.
+
+BUILT AND PROVEN (CONFIRMED): the measurement of the parent (3c01ad2452) and of the lane's tip (fdf90360b0) on rows of
+the seat's own, both roads, every list the panel prints filled and the digest naming each id, three runs, the median.
+Sizes S1 < S2 < S3 < S4, each the one before doubled. Ratios only (the figures went by message):
+| | party link: tip / parent | gallery: tip / parent | party: growth per doubling, parent / tip | gallery: growth per doubling, parent / tip |
+|---|---|---|---|---|
+| S1 | 1.3 | 3.6 | | |
+| S2 | 2.7 | 7.3 | 1.5 / 3.1 | 1.6 / 3.2 |
+| S3 | 4.7 | 16.8 | 2.0 / 3.5 | 1.9 / 4.5 |
+| S4 | not measured (the tip's run was stopped by the order) | | 2.1 / - | 2.1 / - |
+The brief's reading holds: on the tip the time grows faster than the row; on the parent it about doubles.
+
+BUILT, NOT PROVEN (committed with this note, "unfinished, not accepted"; no test of it run, no plant, no gate):
+- `src/components/gallery/CampaignStatePanel.jsx`: `isIdText` asks about the known ids once per text: `keyIndexOf`
+  reads the known set once into a tree of folded letters (cached per set), `keysIn` walks it from each place a token
+  may start and confirms each id found by its own sticky expression (`tokenRe(key, 'iuy')`, built once per id);
+  `foldOf` (exported) is the case-blind reading, three pairs joined by hand. `heldDigest`: when every known id is one
+  whole token of letters that fold only to letters, each token of the text is read once and named by itself; otherwise
+  the ids are applied longest first as before, each only while the text holds it. The argument that both give the
+  rule's answers is in the code's comments; only an executed equality run makes it CONFIRMED.
+- `tests/security/mapShareStoredRowNames.test.jsx`: THE EQUALITY (the rule as SHARE 3 wrote it, kept verbatim as the
+  reference, against the cure on the lane's rows and on ids of every shape), THE WORK (counts expressions built and run
+  and lookups, rows doubled twice, at most 2.25 per doubling, on the editor's ids and on ids of another script), THE
+  FOLD (every fold class the expression engine reads, by an exhaustive scan: one `foldOf` per class, and only the one
+  named class crosses a token's bounds); part 2: the scan's `rawPrint` also names the stored digest's field written as
+  a fallback or a conditional's branch, with a new PLANTED arm of six such forms.
+- Executed one-off, not in the file: the exhaustive fold scan in plain node found 1,482 classes; three were apart under
+  the case maps (the three joined by hand) and one class crosses a token's bounds (the one named). eslint on the two
+  files: 0 errors.
+
+NOT STARTED: the cure's bench run and the page byte-identity (the scratch harness and the dumps were stopped before
+they ran); the red-first runs (the new arms on the tip; part 2's plant `{digest || realmArcSummary}` in the player view,
+green on the old scan, red on the new); the plant of part 1 (the check made to miss one known id); the gates.
+
+A SUCCESSOR RESUMES: run `tests/security/mapShareStoredRowNames.test.jsx` at this commit (every arm green, or cure);
+the new arms red on fdf90360b0; the plants; a bench of its own against the parent (the bar: at most twice the parent's
+time at each size, about doubling per doubling); the gates as the brief names them. A limit of the cure's scope is
+named in the seat's final message.
