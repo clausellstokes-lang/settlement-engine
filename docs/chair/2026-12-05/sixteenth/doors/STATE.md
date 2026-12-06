@@ -33,6 +33,17 @@ THE ACCOUNT PAGE'S CHUNK (`AccountPage-*.js`, the same arithmetic: raw, gzip lev
 | HEAD 5a376f3c1 | 132,364 / 37,322 / 31,585 | 36 files, 2,827,338 / 788,875 / 635,741 |
 NAMED, DOORS 2 tip to HEAD (DOORS 6's take-down): the chunk +3,085 raw / +919 gzip / +745 Brotli; beyond first paint +428,062 raw / +151,816 gzip / +126,890 Brotli. The static import of `src/lib/gallery.js` brings six chunks onto the Account page's load (`gallery`, `galleryVeil`, `coherence-lazy`, `fortune-law`, `fortune-merits`, `ageBands`) and folds `galleryUnlisted` and `civility` into them. No test holds a ceiling on this figure (none read red); it is the chair's to rule whether the take-down takes `gallery.js` lazily. Not changed by this seat (the take-down is ACCEPTED AS BUILT).
 
+- A SLIP, NAMED: a check of the Account page's build tests was started as `vitest run $(grep ...)` whose search matched no file, so it ran with no path (the whole suite) for about twelve minutes beside a push; it was stopped by hand (23:04 UTC), wrote nothing, and its result was not read or used. The check was then run by name: `tests/build/accountImportLazy.test.js` with `VERIFY_DIST=1`, 2 of 2 (CONFIRMED).
+
+## PART 5, THE RE-CASTS — BUILT
+Both folders run whole at 5a376f3c1 (only comments changed in `src/` since the base), each to its own JSON file: `tests/hooks` 13 files, 65 of 65, no red; `tests/ui` 184 files, 1,287 passed, 2 red.
+
+| file | arm | why red | re-cast |
+|---|---|---|---|
+| `tests/ui/compendiumCatDeepLink.test.jsx` | "opens the custom workspace on the named bucket" | the custom content page is behind its door (no search field) | a module double by `tests/helpers/openDoors.js` opening `DOOR.CUSTOM_CONTENT` only; every assertion held; 2 of 2 green (CONFIRMED) |
+| `tests/ui/safetyReaderBytes.test.jsx` | "each town's every reader surface hashes as pinned" | red alike on the base d7cff3c6d4, run there in a detached worktree (1 failed, 1 passed): the base's, reaches no door | none (not this lane's) |
+DOORS 1's likely list (`tests/ui/compendium*`, `tests/ui/customContentRestore`, `tests/hooks/*Gallery*`) is green as it stands: none of those reaches a closed branch.
+
 ## PART 3, THE TWO STALE COMMENTS — BUILT
 `src/components/account/AccountDataPrivacySection.jsx` read whole; comments only: the header's bullet now says "Shared maps and campaigns" (each listed or linked map and campaign, by title, kind and state, one control per share, remove from the gallery or end the link, each behind a confirm step); the mount comment says a listing is removed and a party link ended, and that nothing renders when nothing is shared. No code line changed (`git diff` shows comment lines only).
 
