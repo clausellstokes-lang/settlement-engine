@@ -466,8 +466,9 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   const ps = record.powerStructure;
   const nameOf = (/** @type {Record<string, unknown>} */ f) => f.faction ?? f.name; // SERVER-VEIL (unit 4): 217's twin
   const publicNames = new Set(arrayOf(isPlainRow(ps) ? ps.factions : null)
-    .filter((f) => isPlainRow(f) && typeof nameOf(f) === 'string' && f.hidden !== true && !hidden.includes(/** @type {string} */ (nameOf(f))))
+    .filter((f) => isPlainRow(f) && typeof nameOf(f) === 'string' && f.hidden !== true)
     .map((f) => nameOf(/** @type {Record<string, unknown>} */ (f))));
+  for (const name of hidden) publicNames.delete(name); // a name a hidden row also carries is not a public power's
   const global = maskForms(hidden);
   const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
   return chronicle.map((entry, i) => {
