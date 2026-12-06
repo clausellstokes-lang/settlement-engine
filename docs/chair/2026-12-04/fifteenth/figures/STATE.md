@@ -3,8 +3,10 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
-## FIGURES 5: UNIT 6, from 3e4d60e69e on 2026-12-06 (written 2026-12-06 15:58 UTC)
-HEAD taken: 3e4d60e69e (the checkout stood at 1e1fcce499, an ancestor; fast-forwarded to the pushed 3e4d60e69e).
+## FIGURES 5: UNIT 6, from 3e4d60e69e on 2026-12-06 (written 2026-12-06 18:36 UTC)
+**FIGURES STOP 6b** (the look's-rule part waits on the chair's choice below); 6-zero, 6a, 6c, 6d and 6b's withheld part BUILT.
+HEAD taken: 3e4d60e69e (the checkout stood at 1e1fcce499, an ancestor; fast-forwarded to the pushed 3e4d60e69e). Tip:
+bb9655b71 (the last code commit); this STATE commit on top.
 CONFIRMED means executed in this seat; PLAUSIBLE is said where it stands. Gates read through `sh scripts/gate-tail.sh`.
 
 ### Part 6-zero (UNIT 5a(i), as ruled): DONE, 1d351c456
@@ -17,6 +19,100 @@ CONFIRMED means executed in this seat; PLAUSIBLE is said where it stands. Gates 
 | the file whole | 5 of 5 | CONFIRMED |
 | `tests/components` whole at 1d351c456 | 2 red of 3,597 (489 files), both `dossierPhoneFloorAllViews`: MOBILE_BASELINE and DESKTOP_BASELINE, the two FIGURES 4 named for the owner; stay red, not re-recorded | CONFIRMED |
 - Named, not measured: the header's other figure, "31 of 600 at the defaults", is the base's; its corpus is not named in the file, so it was not re-measured here.
+
+Commits (each its own red on its parent, green, plants red and restored byte for byte): 1d351c456 (6-zero), da3bc76e0 (6a),
+531b8d69b (6b, the withheld part), 972308f70 (6d), 607495418 (6c), bb9655b71 (6b's follow-up: the guard's allowed line kept whole). Plants #147 to #157 at this lane's numbering.
+MY RECORDS (scratch, rebuilt from the reader's generator's shape, seeds of my own): 264 births (thorp to metropolis; 144 at
+three criminal dials, half under the infiltrated stress selected by `selectedStresses`, `selectedStressesRandom: false`;
+120 at randomized priorities, half infiltrated) and 40 campaigns of three members at the criminal dial 88 to 98 (the first
+member of every other one infiltrated), run twelve months. Roads per record: the party link at rest stamped and unstamped,
+the owner's opted-in full share, an unmarked share, every single reveal, the veiled record (the preview's).
+
+### 6a, A PLAYERS' ROW CARRIES NO NUMBER BUT ITS PRINTED SHARE: BUILT, da3bc76e0
+THE MEASUREMENT, in guarantee form (every key at every depth of an income row and a power row on every road, on births and
+on campaign records; which players' page prints it, by an EXECUTED knock-out: the key removed from the players' rows at the
+projection's end, the 19 players' tabs rendered stamped and unstamped, every fold open, 8 records a key, compared):
+| family | key | type | printed by (moved when removed) |
+|---|---|---|---|
+| income | `percentage` | number | the share: Economics |
+| income | `source`, `desc` | string | Economics |
+| income | `isCriminal` | boolean (only where the criminal row is served) | none |
+| income | `priorityNote` | always null | none |
+| power | `power` | number | the share, and the standing word `powerLabel` set from it here |
+| power | `faction` | string | Substrate, Institutions, Services, Power, NPCs and more |
+| power | `category` | string | Services, Power, Faith |
+| power | `desc` | string | Power |
+| power | `isGoverning` | boolean | Power, Faith |
+| power | `legitimacyCrisis` | boolean | Power |
+| power | `modifiers[]` | strings | Institutions, Power |
+| power | `modifier` | identifier or null | the governing chip (Power tab, PDF), only where its word prints (6b) |
+| power, campaign records | `legitimacy`, `updatedByPulse`, `_timePressure.{publicTrust,wealth,manpower}`, `impairments[].severity` | number | none: now leave |
+| power | `contestsNiche`, `name`, `crisisNote`, `rivals[]`, `controlledInstitutions[]`, `momentumBand`, `status`, `impairments[].{type,description,status,appliedAt,causeEventId}`, `hidden` (only on the owner's opted-in full share) | words | none: NAMED for the chair (part 6b's guarantee), not cut |
+- No number a players' page prints from a row but the share: none is kept by name. THE RULE (`printedFigures.js ::
+  rowsWithShares`): each row is copied with every number left out at any depth (an object keeps its other keys, an array its
+  other items), the printed share set at its own key, key order kept. Plant #147 (nested numbers kept) reds the pin.
+- The pin reads the members of eight campaigns run twelve months at the criminal dial 92: red on the parent, green.
+
+### 6b, A ROW CARRIES A WORD ONLY WHERE THE PAGE PRINTS IT: FIGURES STOP 6b (the withheld part BUILT, 531b8d69b)
+THE MEASUREMENT (the identifier on the players' record at rest and on every road; why the page is silent):
+| identifier's family | where a players' page prints its word | where it is silent, and why |
+|---|---|---|
+| crime | never, on any players' record or road | WITHHELD: the word is decided by the hall's hold, which no players' record carries (`publicSafe.js`: THE HALL'S HOLD IS DM-ONLY) |
+| any, on a veiled power | never | WITHHELD: a reader's page prints nothing that classes a veiled power (AR-4m) |
+| arcane, force, faith, commerce | where the town's own record bears it out | THE LOOK'S RULE (POWERS-13): the deciding fact (magic and an arcane house; a guard; a clergy house not answering to the seat; a market or guild) is on the players' record and agrees with the owner's on every record measured; the word is silent on the owner's face too; the page does not tell the same thing elsewhere |
+- BUILT for the withheld rows: at the projection's end the identifier reads null (as a row with no modifier reads). Red on
+  the parent; plants #148 (the crime clause removed) and #149 (the veiled clause removed, on constructed witnesses: a veiled
+  power the page prints given another family's identifier) each red; restored.
+- STOPPED for the look's rule, the choices: (A) the identifier rides only where the players' page prints its word, by
+  rule (kept iff `governingModifierWordsOf(the players' record)` prints and the ruler is not veiled): pages unmoved by
+  construction; (B) it rides as now, a NAMED LIMIT (drawn from the priority dials, names nothing withheld); a key of no
+  family (none written today) follows the same choice. Recommended: (A), the guarantee as worded.
+
+### 6c, THE PINS HOLD WHAT THEY GUARD: BUILT, 607495418
+- A hidden power needs the infiltrated stress selected by `selectedStresses: ['infiltrated']` with
+  `selectedStressesRandom: false`; the key the rows pin passed (`stressTypes`) selects none. The world's pulse can also make
+  one in a campaign.
+| pin | records that hide a power | records a campaign has run | rosters with a fractional figure |
+|---|---|---|---|
+| `playersRowsCarryOnlyPrintedShare` (36 births + 24 members) | 3 (0 on the parent corpus: its floor red there) | 23 | 6 |
+| `fractionalRosterPrints` (96 members) | 11 (1 before, pulse-made) | 88 | 2 |
+- Plants, each floor red and restored: #152 the old stress key (hidden), #153 no month run (campaign), #154 the campaigns at
+  a low criminal dial (fractional); #155 no month run (campaign), #156 no stress and four campaigns (hidden), #157 four
+  campaigns (fractional).
+
+### 6d, A SUM THAT IS NOT FINITE READS AS SILENT: BUILT, 972308f70
+- `sharesOfPrinted` reads a family as unreadable where its figures are each finite but their sum, or a figure's share of the
+  whole, is not. `fractionalRosterPrints` (c): three constructed rosters (the sum not finite; a share not finite; each share
+  finite and the sum not) read null, and a born town so planted gives, byte for byte, the players' page of the town with a
+  missing figure. Red on the parent (shares that are not numbers); plants #150 (the sum clause) and #151 (the share clause)
+  each red; restored.
+
+### Pages and faces, parent (the src of ca2c0be11) against the tip (607495418; bb9655b71 changes no behaviour)
+| comparison | pages compared | pages moved | threw |
+|---|---|---|---|
+| FIGURES 3's kept comparison, 600 births (`figcmp-<tier>-<i>`), 19 players' tabs, stamped and unstamped | 22,800 | 0 | 0 |
+| my records (120 campaign members, 88 births): players' page unstamped / stamped / the DM's face / the owner's player-view preview, 19 tabs each | 3,952 each, 15,808 | 0 | 0 |
+
+### The gates, by name (CONFIRMED)
+| gate | result | red on the parent too? |
+|---|---|---|
+| `tests/security` whole at 607495418 | 1 red of 2,367 (185 files): `printedFiguresOnPlayersPage` "nothing on the players' path writes a share or a band word outside the helper" | no: 6b's own (a split line); cured in bb9655b71, that file and the rows pin 29 of 29 |
+| every test file importing `printedFigures.js` (scan): `tests/security/printedFiguresOnPlayersPage`, `playersRowsCarryOnlyPrintedShare`, `fractionalRosterPrints`, `tests/components/silentFamilyRenders` | green (the first two at bb9655b71; the last two at 607495418, and bb9655b71 moves no behaviour) | - |
+| `tests/components` whole at 1d351c456 | 2 red: MOBILE_BASELINE, DESKTOP_BASELINE (`dossierPhoneFloorAllViews`) | yes (FIGURES 4's two, named for the owner) |
+| `tsc --noEmit` (domain) | 15 errors, all `src/domain/worldPulse/warTermination.js` | yes, the same 15 |
+- NOT re-run after bb9655b71: `tests/security` whole (the one changed line is a line split back; both files that read it green).
+
+### What changed, file by file
+- `src/domain/display/printedFigures.js`: the rule (6a), the identifier at the projection's end (6b), the sum (6d).
+- `tests/security/playersRowsCarryOnlyPrintedShare.test.js`: campaign records (6a), the identifier arm (6b), the stress key and
+  the floors (6c). `tests/security/fractionalRosterPrints.test.js`: (c) (6d), the infiltrated member and the floors (6c).
+  `tests/helpers/figuresCorpusKinds.js` (new, 6c). `tests/components/pdfCureIncomeMixServed.test.jsx` (6-zero).
+
+### Stored figures this unit moves (NAMED, not re-recorded)
+- First paint (entry static closure, `vendorPdfLazy`, already over): raw 1,217,042 -> 1,217,051 (+9), a fresh build of each
+  tree, `VERIFY_DIST=1`. Other chunks not measured.
+- The sovereignty lighting census's estate file count: +1 (`tests/helpers/figuresCorpusKinds.js`); the count not read here.
+- The mutation sweep: plants #147 to #157 at this lane's numbering (the joiner renumbers); MUTATED_FILES unchanged.
 
 ## FIGURES 4: UNIT 5, from 2d8ba9c4ad on 2026-12-06 (written 2026-12-06 15:27 UTC)
 **FIGURES STOP 5a**: 5a(i) is (B), a stale expectation, not a regression; it waits on the chair's ruling (the change is written
