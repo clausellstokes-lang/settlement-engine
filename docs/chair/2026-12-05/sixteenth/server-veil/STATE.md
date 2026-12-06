@@ -546,3 +546,58 @@ name and count only).
 ## Next (SERVER-VEIL 5, at its close)
 F built and pushed. Not this seat's: UNIT 3 (the served shares), the later rows named above. The time, served and pg_proc
 scripts were scratch (shapes: the sections above).
+
+
+# SERVER-VEIL 6 (the seat that takes this branch over at b76253a2a5; HEAD at the take-over b76253a2a5, CONFIRMED by `git rev-parse HEAD`)
+
+The sections above stand as written. This seat's units are L (the served read's cost) and K (the grants). Times are of this
+seat's LOCAL PGlite chains, in this container (4 cores), never of the live site.
+
+## UNIT L0, MEASURE FIRST (written 2026-12-06 22:09 UTC, before any change is committed; CONFIRMED by execution unless marked)
+- TOOLS, committed under `measure/` here: `gen-records.mjs` (the lane's 240, and 570 in the reader's shape: seeds `rc16-<i>`,
+  the dial on odd i; 71 hide a power, 60 of those planted with a case form of a hidden name in a free-text leaf, a cut column or
+  the sharer's facet: the reader's counts), `roads.mjs` (modes probe, median, hash; three owners, a premium signed-in reader,
+  every record public with a party link, 12 public maps of 5 members), `tile-variants.mjs`, `structure.mjs`, and the load
+  hook `env-hook.mjs`/`env-register.mjs` (plain node imports `src/lib/gallery.js`). Each file's head says how to run it.
+- THE EIGHT CLIENT-CALLABLE READERS that reach the sanitizer or the tile rows (my catalogue scan, every chain): get_gallery_dossier,
+  get_unlisted_dossier, get_gallery_map, import_gallery_map, import_gallery_dossier (the sanitizer), list_gallery_dossiers,
+  list_gallery_more_by_creator, list_my_gallery_dossiers (the tile rows; the dossier reads both). All SECURITY DEFINER.
+- (a) THE CALL THAT DOES NOT END: NOT FOUND on these records. Every reader, once each, as a visitor and as a signed-in reader,
+  through 216 and through 217 at 64 and 570 public rows, under an outer bound of 30 minutes: every call returned (the slowest,
+  a tile road at 570 through 217, about 10.8 s). A whole served run of the 64 (every record on every road, both roles, the maps,
+  every listing page, the owner's lists, the creator's works) ended through 216 in 338 s and through 217 in 523 s. So the reader's unfinished run is PLAUSIBLY this cost multiplied by the number of tile reads in its run, not a call
+  without end; its own records and run were not available here to replay (named for the chair).
+- THE CAUSE (CONFIRMED by `tile-variants.mjs`, 570 rows, median of 5, the tile rows read by the definer): 217's body as is 10,165 ms;
+  147's columns with no names and no masks 3,885 ms; with the names lateral and no masks 4,099 ms. The helper and the masks
+  themselves are cheap (micro-timed: a mask call with names 0.05 to 0.1 ms, an empty one 0.01 to 0.015 ms). The cost is that the
+  planner FLATTENS the one-line lateral `(select _gallery_hidden_power_names(s.data) as names)`, so the helper runs once per
+  masked column (nine times per row), and each run re-reads the record; and the tile rows, a SECURITY DEFINER function with a
+  SET clause, is never inlined, so every reader computes and masks EVERY public row, the dossier's one-row read included.
+- THE TABLE (SINGLE READS, ms, `roads.mjs probe`; the median of 21 after 3 warm reads is RUNNING by the same tool, `median`
+  mode, and is not in this table). 216 is the chain through 216; 217 is b76253a2a5's.
+
+| road | role | 216 @64 | 217 @64 | ratio | 216 @570 | 217 @570 | ratio |
+|---|---|---|---|---|---|---|---|
+| tile_rows(definer) | postgres | 520 | 1412 | 2.72 | 3926 | 9388 | 2.39 |
+| dossier.plain | anon | 642 | 1368 | 2.13 | 3828 | 10051 | 2.63 |
+| dossier.plain | authenticated | 639 | 1420 | 2.22 | 4072 | 9872 | 2.42 |
+| dossier.hiding | anon | 649 | 1587 | 2.45 | 3883 | 9698 | 2.50 |
+| dossier.hiding | authenticated | 586 | 1700 | 2.90 | 4031 | 9459 | 2.35 |
+| link.plain | anon | 133 | 124 | 0.93 | 136 | 107 | 0.79 |
+| link.plain | authenticated | 130 | 134 | 1.03 | 126 | 102 | 0.82 |
+| link.hiding | anon | 179 | 177 | 0.98 | 187 | 168 | 0.90 |
+| link.hiding | authenticated | 138 | 168 | 1.21 | 155 | 166 | 1.07 |
+| listing | anon | 561 | 1305 | 2.33 | 3796 | 9765 | 2.57 |
+| listing | authenticated | 620 | 1339 | 2.16 | 3864 | 10586 | 2.74 |
+| more_by_creator | anon | 517 | 1281 | 2.48 | 3791 | 9745 | 2.57 |
+| more_by_creator | authenticated | 566 | 1440 | 2.54 | 3982 | 10147 | 2.55 |
+| list_mine | anon | 553 | 1324 | 2.40 | 4023 | 10532 | 2.62 |
+| list_mine | authenticated | 516 | 1313 | 2.54 | 3857 | 10829 | 2.81 |
+| map | anon | 1369 | 1958 | 1.43 | 904 | 1058 | 1.17 |
+| map | authenticated | 1475 | 1986 | 1.35 | 847 | 1050 | 1.24 |
+| import_map | authenticated | 1340 | 2085 | 1.56 | 876 | 906 | 1.03 |
+| import_dossier.plain | authenticated | 57 | 56 | 0.98 | 74 | 58 | 0.79 |
+| import_dossier.hiding | authenticated | 68 | 91 | 1.34 | 74 | 91 | 1.24 |
+
+  The visitor's calls of the two import readers return nothing (a signed-in premium caller only) and are left out. The map and its
+  import read no tile row: their move at 64 is the sanitizer's own mask on the hiding members (unit L leaves that body as it is).
