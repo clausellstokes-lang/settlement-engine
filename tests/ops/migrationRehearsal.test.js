@@ -591,6 +591,7 @@ describe('bounded migration rehearsal plan', () => {
       expectedObjects: [
         { kind: 'function', name: '_gallery_fold_case' },
         { kind: 'function', name: '_gallery_mask_text' },
+        { kind: 'function', name: '_gallery_js_number_text' },
         { kind: 'function', name: '_gallery_power_name' },
         { kind: 'function', name: '_gallery_hidden_power_names' },
         { kind: 'function', name: '_gallery_mask_strings' },

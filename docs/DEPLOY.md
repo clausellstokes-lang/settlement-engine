@@ -349,7 +349,7 @@ after 205..215.
 
 `217_hidden_power_any_case.sql` (SERVER-VEIL) masks a hidden power's name in any letter case, in the
 served record and in the served event log alike, and reads a hidden power's name from a save of the
-old roster shape (keyed `name`), each power's name by one rule on both sides. It adds three helper functions no client may call and re-states the
+old roster shape (keyed `name`), each power's name by one rule on both sides. It adds four helper functions no client may call and re-states the
 public sanitizer and three of 216's helpers (create or replace, their grants kept). Read projections
 only; no table, column, rule, row or stored data. Push it after 205..216.
 

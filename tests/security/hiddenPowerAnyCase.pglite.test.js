@@ -233,30 +233,75 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       .toEqual(['Ashen Circle', 'Ashen', 'Both', '', '', '', '', 'Flag', 'Obj', 'Arr', '7']);
   });
 
-  it('THE TWIN ON NUMBERS: every form JSON.stringify writes for a finite number of size 1e-6 up to 1e21 reads as one text on both sides', async () => {
+  it('THE TWIN ON NUMBERS: every finite number a record can hold reads as one text on both sides (the reader\'s proof 3)', async () => {
     let seed = 0x217b4;
     const rand = () => { seed = (seed + 0x6d2b79f5) | 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    const nums = [0, -0, 1e-6, -1e-6, 0.1 + 0.2, 2 ** 53 - 1, 2 ** 53 + 2, 1e21 - 65536 * 2, 123456789012345680000];
-    for (let e = -6; e <= 20; e += 1) {
-      const p = Number(`1e${e}`);
-      nums.push(p, -p, p * 9.999999999999998, Number(`${e < 0 ? '0.' + '0'.repeat(-e - 1) : ''}7`) || p * 7);
-      for (let k = 0; k < 60; k += 1) {
-        const m = 1 + rand() * 9;
-        for (const digits of [1, 3, 7, 12, 17]) nums.push(Number((m * p).toPrecision(digits)), -Number((m * p).toPrecision(digits)));
-        nums.push(Math.round(m * p), m * p);
-      }
-    }
-    const inRange = nums.filter((n) => Number.isFinite(n) && (n === 0 || (Math.abs(n) >= 1e-6 && Math.abs(n) < 1e21)));
-    expect(inRange.length, 'anchored: the sample').toBeGreaterThan(10000);
-    const rows = inRange.map((n) => ({ faction: n }));
+    const view = new DataView(new ArrayBuffer(8));
+    /** A double from its sign, its biased exponent (0: subnormal) and 52 random mantissa bits. */
+    const double = (neg, exp) => { view.setUint32(0, ((neg ? 0x80000000 : 0) | (exp << 20) | Math.floor(rand() * 0x100000)) >>> 0); view.setUint32(4, Math.floor(rand() * 0x100000000)); return view.getFloat64(0); };
+    const nums = [0, -0, 5e-324, -5e-324, 2.2250738585072014e-308, Number.MAX_VALUE, -Number.MAX_VALUE, 1e21, 1e-7, 1e-6, 123e-20, 0.1 + 0.2, 2 ** 53 + 2];
+    for (let exp = 0; exp <= 2046; exp += 1) for (const neg of [false, true]) nums.push(double(neg, exp), double(neg, exp));
+    for (let e = -30; e <= 30; e += 1) for (let k = 0; k < 20; k += 1) nums.push(Number(`${Number((1 + rand() * 9).toPrecision(1 + (k % 17)))}e${e}`));
+    expect(nums.every(Number.isFinite) && nums.length > 9000, 'anchored: every exponent of the double, both signs, subnormals').toBe(true);
+    const rows = nums.map((n) => ({ faction: n }));
     const sql = await serverNames(rows);
     const js = rows.map((r) => factionDisplayNameOf(r));
-    const differ = js.map((n, i) => (n === sql[i] ? null : [inRange[i], n, sql[i]])).filter(Boolean);
+    const differ = js.map((n, i) => (n === sql[i] ? null : [nums[i], n, sql[i]])).filter(Boolean);
     expect(differ.slice(0, 5)).toEqual([]);
-    expect(new Set(js.filter((t) => t.includes('.'))).size, 'anchored: fractional forms are in the sample').toBeGreaterThan(1000);
-    const [outside] = [await serverNames([{ faction: 1e21 }, { faction: 1e-7 }])];
-    expect([factionDisplayNameOf({ faction: 1e21 }), factionDisplayNameOf({ faction: 1e-7 })], 'THE NAMED LIMIT: outside the range the client writes an exponent')
-      .toEqual(['1e+21', '1e-7']);
-    expect(outside, 'and the server writes the digits (the header names the limit)').toEqual(['1000000000000000000000', '0.0000001']);
+    expect([factionDisplayNameOf({ faction: 1e21 }), factionDisplayNameOf({ faction: 1e-7 }), factionDisplayNameOf({ faction: -0 })], 'anchored: the exponent forms and negative zero')
+      .toEqual(['1e+21', '1e-7', '0']);
+    // a stored text no JSON.stringify writes, read by the client through JSON.parse: the same text on both sides
+    const TEXTS = ['1.0', '-0', '0.10', '1E2', '1e+21', '1.50e-7', '0.1000000000000000055511151231257827', '123456789012345678901234567890', '1e400', '-1e-400', '1e-400'];
+    const raw = `[${TEXTS.map((t) => `{"faction":${t},"name":"Under"}`).join(',')}]`;
+    const sqlRaw = (await head.q('select coalesce(array_agg(public._gallery_power_name(r.e) order by r.o), \'{}\') as n from jsonb_array_elements($1::jsonb) with ordinality as r(e, o)', [raw]))[0].n;
+    expect(sqlRaw, 'the stored texts').toEqual(JSON.parse(raw).map((r) => factionDisplayNameOf(r)));
+    expect(sqlRaw, 'anchored: the forms are the client\'s (an overflow is no number: the name)').toEqual(['1', '0', '0.1', '100', '1e+21', '1.5e-7', '0.1', '1.2345678901234568e+29', 'Under', '0', '0']);
+  });
+
+  it('THE TRIM AND THE FALL (the reader\'s proofs 1 and 2): one explicit class on both sides; every kind of `faction` reads alike', async () => {
+    const BLANKS = [' ', ' ', ' ', ' ', '　', '﻿', ' ', ' ', ' ', ' ', ' ', '\t', '\n', '\v', '\f', '\r', ' '];
+    const rows = [...BLANKS.map((b) => ({ faction: `${b}Ash${b}` })), ...BLANKS.map((b) => ({ faction: b, name: 'Fall' })),
+      { faction: null, name: 'Fall' }, { faction: true, name: 'Fall' }, { faction: false, name: 'Fall' }, { faction: { a: 1 }, name: 'Fall' },
+      { faction: [], name: 'Fall' }, { faction: ['Ash'], name: 'Fall' }, { faction: 0, name: 'Fall' }, { faction: -2.5, name: 'Fall' }, { name: 'Fall' }];
+    const sql = await serverNames(rows);
+    expect(sql).toEqual(rows.map((r) => factionDisplayNameOf(r)));
+    expect(sql, 'anchored: each blank stripped; a blank, null, boolean, object or array faction falls to the name; a number is its own text')
+      .toEqual([...BLANKS.map(() => 'Ash'), ...BLANKS.map(() => 'Fall'), 'Fall', 'Fall', 'Fall', 'Fall', 'Fall', 'Fall', '0', '-2.5', 'Fall']);
+    const [{ d }] = await head.q("select btrim(E'\\u00a0Ash\\u3000') as d");
+    expect(d, "anchored: the database's default trim strips none of them (so the list is the rule)").toBe(' Ash　');
+  });
+
+  /** A roster of the current shape, of the old shape, and mixed: each hides a power, each shows one. */
+  const ROSTERS = {
+    new: [{ faction: 'Town Watch', power: 60, isGoverning: true, desc: 'The watch hunts the Night Ledger.' }, { faction: ' Night Ledger', power: 40, hidden: true }],
+    old: [{ name: 'Town Watch', power: 'strong', isGoverning: true, desc: 'The watch hunts the Night Ledger.' }, { name: 'Night Ledger ', power: 'weak', hidden: true }],
+    mixed: [{ faction: '', name: 'Town Watch', power: 60, isGoverning: true, desc: 'The watch hunts the NIGHT LEDGER.' }, { faction: '　', name: 'Night Ledger', power: 40, hidden: true }, { faction: 'Salt Guild', power: 0 }],
+  };
+  const rosterTown = (shape) => ({ name: `Roster ${shape}`, tier: 'town', powerStructure: { factions: JSON.parse(JSON.stringify(ROSTERS[shape])) },
+    history: { historicalEvents: [{ type: 'political', name: 'A ledger', description: 'Night Ledger coin.', yearsAgo: 1, severity: 'minor' }] } });
+  const rosterLog = [line('r1', 'night ledger agents were seen.'),
+    { id: 'r2', appliedAt: NOW, narrativeSummary: 'Town Watch recovered.', event: { id: 'r2', type: 'RESTORE_FACTION', targetId: 'Town Watch' } }];
+
+  it('ONE READER ON EVERY ROAD, over a new, an old and a mixed roster (the reader\'s proofs 5 and 6)', async () => {
+    const pick = (e) => JSON.parse(JSON.stringify({ id: e.id, appliedAt: e.appliedAt, narrativeSummary: e.narrativeSummary, cause: e.cause, event: e.event && { id: e.event.id, type: e.event.type, cause: e.event.cause } }));
+    for (const shape of Object.keys(ROSTERS)) {
+      const town = rosterTown(shape);
+      const served = await head.roads(town, rosterLog);
+      const [{ names }] = await head.q('select public._gallery_hidden_power_names($1::jsonb) as names', [JSON.stringify(town)]);
+      expect(names, `${shape}: the server's hidden names are the one reader's`).toEqual(hiddenPowerNamesOf(town));
+      expect(names, `${shape}: anchored`).toEqual(['Night Ledger']);
+      // the root pass: the hidden row leaves, its name is masked, the shown rows stay (the client's twin projects the same record)
+      expect(JSON.parse(JSON.stringify(toPublicSafe(town))), `${shape}: the client's twin of the root pass`).toEqual(served.gallery.data);
+      expect(served.gallery.data.powerStructure.factions.map((f) => factionDisplayNameOf(f)), `${shape}: the rows`).toEqual(ROSTERS[shape].filter((f) => !f.hidden).map((f) => factionDisplayNameOf(f)));
+      // the log's mask and its public names (a shown power's line is kept), and the client's twin of both
+      expect(served.gallery.chronicle.map((e) => e.narrativeSummary), `${shape}: the log`).toEqual([`${MASK} agents were seen.`, 'Town Watch recovered.']);
+      expect(maskChronicleHiddenNames(rosterLog.map(pick), town, rosterLog), `${shape}: the client's twin of the log`).toEqual(served.gallery.chronicle.map(pick));
+      // the page, on each road
+      for (const road of ['gallery', 'member', 'link']) {
+        const page = atRestOfRoad(road, served[road]);
+        expect(stringsOf(page).filter((t) => anyCase(t, 'Night Ledger')), `${shape}: the page on the ${road} road`).toEqual([]);
+        expect(JSON.stringify(page), `${shape}: anchored, the page on the ${road} road shows the shown power`).toContain('Town Watch');
+      }
+    }
   });
 });

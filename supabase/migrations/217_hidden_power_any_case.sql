@@ -12,10 +12,10 @@
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
---   THE NUMBER'S TEXT, NAMED LIMIT: the database's text of a stored number is the client's (String(n)) for every form the
---     product's own serializer (JSON.stringify) writes for a finite number of size 1e-6 up to (not including) 1e21, whole
---     and fractional, negative and zero. No writer of the product stores a power's name as a number, and none stores a
---     number outside that range there; outside it the two texts may differ (the client writes an exponent).
+--   THE NUMBER'S TEXT: a stored number reads as the text JavaScript prints for it (String(n) of the number JSON.parse
+--     reads from the stored text): the fewest digits of the stored decimal (rounded half up) that read back as the same
+--     double, printed by ECMAScript's own rule (an exponent below 1e-6 and from 1e21 up; negative zero as 0). A stored magnitude past the
+--     double range reads as JavaScript reads it: one that overflows is no number (no name), one that underflows is 0.
 -- THE CHANGE:
 --   (1) public._gallery_fold_case(text): a letter folded to its lower case, one code point to one (translate over an
 --       explicit table: Basic Latin, Latin-1, Latin Extended-A, Greek and Coptic, Cyrillic; each capital whose lower
@@ -24,6 +24,7 @@
 --   (2) public._gallery_mask_text(text, text[]): the names longest first, then by code point, each replaced by the
 --       phrase wherever the folded text holds the folded name (left to right, never overlapping), the text's other
 --       characters as they were; an empty name masks nothing. NEW.
+--   (2a) public._gallery_js_number_text(numeric): a stored number's text as JavaScript prints it (the rule above). NEW.
 --   (2b) public._gallery_power_name(jsonb): a power row's name by the rule above (factionDisplayNameOf's twin). NEW.
 --   (3) public._gallery_hidden_power_names(jsonb): 216's body but for the name it reads: (2b).
 --   (4) public._gallery_mask_strings(jsonb, text[]): 216's body but for its one mask line, now (2).
@@ -42,6 +43,7 @@
 -- @rollback: re-apply 214's body of _gallery_sanitize_public_json and 216's bodies of _gallery_hidden_power_names,
 --   _gallery_mask_strings and _gallery_public_chronicle_json verbatim, then drop function if exists
 --   public._gallery_mask_text(text, text[]); drop function if exists public._gallery_power_name(jsonb);
+--   drop function if exists public._gallery_js_number_text(numeric);
 --   drop function if exists public._gallery_fold_case(text).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 -- Guarded by: tests/security/hiddenPowerAnyCase.pglite.test.js (the chain as anon beside 216; the client twin),
@@ -117,6 +119,85 @@ revoke execute on function public._gallery_mask_text(text, text[]) from public, 
 comment on function public._gallery_mask_text(text, text[]) is
   '217: a text with each name masked in any letter case (longest first, then by code point; folded by _gallery_fold_case) by ''an unseen interest'' (the client twin: publicSafe.js maskText).';
 
+-- ── (2a): a stored number's text, as JavaScript prints it ─────────────────────
+
+create or replace function public._gallery_js_number_text(n numeric)
+returns text
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  x double precision;
+  t text;
+  d text;
+  c text;
+  k integer;
+  p integer;
+  q integer;
+  sign text := '';
+begin
+  if n is null then
+    return '';
+  end if;
+  begin
+    x := n::float8;
+  exception when others then
+    -- past the double range: JavaScript reads an overflow as Infinity (no number) and an underflow as 0
+    return case when abs(n) < 1 then '0' else '' end;
+  end;
+  if x = 0 then
+    return '0';
+  end if;
+  if n < 0 then
+    sign := '-';
+  end if;
+  -- the stored decimal's own digits d, its value 0.d times ten to the p (leading zeros move the point; trailing ones go)
+  t := abs(n)::text;
+  d := replace(t, '.', '');
+  p := char_length(split_part(t, '.', 1));
+  while char_length(d) > 1 and left(d, 1) = '0' loop
+    d := substr(d, 2);
+    p := p - 1;
+  end loop;
+  d := rtrim(d, '0');
+  -- the fewest digits that still read back as the same double: the stored decimal rounded (half up) to k digits
+  for k in 1 .. char_length(d) loop
+    c := left(d, k);
+    q := p;
+    if substr(d, k + 1, 1) >= '5' then
+      c := (c::numeric + 1)::text;
+      if char_length(c) > k then
+        q := q + 1;
+      end if;
+    end if;
+    begin
+      exit when (c || 'e' || (q - char_length(c))::text)::numeric::float8 = x;
+    exception when others then
+      null; -- a candidate past the double range reads back as no double: more digits
+    end;
+  end loop;
+  d := rtrim(c, '0');
+  p := q;
+  k := char_length(d);
+  -- ECMAScript Number::toString, the four cases
+  if k <= p and p <= 21 then
+    return sign || d || repeat('0', p - k);
+  elsif 0 < p and p <= 21 then
+    return sign || left(d, p) || '.' || substr(d, p + 1);
+  elsif -6 < p and p <= 0 then
+    return sign || '0.' || repeat('0', -p) || d;
+  end if;
+  return sign || left(d, 1) || case when k > 1 then '.' || substr(d, 2) else '' end
+         || 'e' || case when p - 1 >= 0 then '+' else '-' end || abs(p - 1)::text;
+end;
+$$;
+
+revoke execute on function public._gallery_js_number_text(numeric) from public, anon, authenticated;
+
+comment on function public._gallery_js_number_text(numeric) is
+  '217 (SERVER-VEIL 2): a stored number''s text as JavaScript prints it: its shortest digits that read back as the same double, ECMAScript''s Number::toString (the client twin: String(n), factionRefs.js refText).';
+
 -- ── (2b): a power row's name, the one rule (factionRefs.js :: factionDisplayNameOf) ──
 
 create or replace function public._gallery_power_name(f jsonb)
@@ -132,7 +213,7 @@ as $$
       from (values (1, f -> 'faction'), (2, f -> 'name')) as v(k, x)
            cross join lateral (select case jsonb_typeof(v.x)
                                         when 'string' then btrim(v.x #>> '{}', E'\u0009\u000a\u000b\u000c\u000d\u0020\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff')
-                                        when 'number' then v.x #>> '{}'
+                                        when 'number' then public._gallery_js_number_text((v.x #>> '{}')::numeric)
                                         else '' end as t) as r
      where jsonb_typeof(f) = 'object' and r.t <> ''
      order by v.k

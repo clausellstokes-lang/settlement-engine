@@ -1055,8 +1055,8 @@ export const MIGRATION_WAVES = Object.freeze([
     to: 217,
     purpose: '217 — no string of the served record or of the served chronicle names a hidden power in any letter case, '
       + 'and a power\'s name is read by one rule on both sides (its faction trimmed by JavaScript\'s trim, else its name: '
-      + 'the old save shape; a number as its text). Three helpers closed to every client role (the case fold, the one '
-      + 'text mask, a power row\'s name), three of 216\'s helpers re-stated with one change each (the hidden names, the '
+      + 'the old save shape; a number as JavaScript prints it). Four helpers closed to every client role (the case fold, the '
+      + 'one text mask, a number\'s text, a power row\'s name), three of 216\'s helpers re-stated with one change each (the hidden names, the '
       + 'string mask, the masked projection), and the public sanitizer re-stated from 214\'s body with three lines of its '
       + 'root changed (the hidden names by the helper, a row dropped by its name, each leaf by the text mask). Read projections '
       + 'only: no table, no column, no policy, no row and no stored data; create or replace keeps every grant. '
@@ -1066,7 +1066,7 @@ export const MIGRATION_WAVES = Object.freeze([
       reason: [
         FORWARD_ONLY_REASON,
         'Its own @rollback annotation spells the whole reversal: re-apply 214\'s body of _gallery_sanitize_public_json and '
-        + '216\'s bodies of its three helpers verbatim, then drop the three new helpers — which is why 217 classifies as '
+        + '216\'s bodies of its three helpers verbatim, then drop the four new helpers — which is why 217 classifies as '
         + 'documented-manual-reversal rather than taking the wave policy. Nothing is destroyed on reversal: no function '
         + 'holds state and no row was written.',
       ].join(' '),
@@ -1074,6 +1074,7 @@ export const MIGRATION_WAVES = Object.freeze([
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'function', name: '_gallery_fold_case' }),
       Object.freeze({ kind: 'function', name: '_gallery_mask_text' }),
+      Object.freeze({ kind: 'function', name: '_gallery_js_number_text' }),
       Object.freeze({ kind: 'function', name: '_gallery_power_name' }),
       Object.freeze({ kind: 'function', name: '_gallery_hidden_power_names' }),
       Object.freeze({ kind: 'function', name: '_gallery_mask_strings' }),

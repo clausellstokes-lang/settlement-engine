@@ -87,10 +87,11 @@ export const LEDGER_CURE_HELPERS = Object.freeze([
 /**
  * Every helper the net-current sanitizer's root calls: 204's (above), and since 217 (SERVER-VEIL) the hidden names
  * (216's helper, re-created by 217) and the one text mask that masks them in any letter case, with its fold; since
- * SERVER-VEIL 2, a power row's name by the one rule (217's `_gallery_power_name`), which the names and the root's drop read.
+ * SERVER-VEIL 2, a power row's name by the one rule (217's `_gallery_power_name`, with its number's text), which the names
+ * and the root's drop read.
  */
 export const SANITIZER_HELPERS = Object.freeze([
-  ...LEDGER_CURE_HELPERS, '_gallery_fold_case', '_gallery_mask_text', '_gallery_power_name', '_gallery_hidden_power_names',
+  ...LEDGER_CURE_HELPERS, '_gallery_fold_case', '_gallery_mask_text', '_gallery_js_number_text', '_gallery_power_name', '_gallery_hidden_power_names',
 ]);
 
 /**
