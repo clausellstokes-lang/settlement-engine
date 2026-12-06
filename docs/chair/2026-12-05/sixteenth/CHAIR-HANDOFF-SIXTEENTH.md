@@ -1322,3 +1322,20 @@ background of what the text is in front of".
   differ from the code in the careful direction (marked Building or Exploring for a thing partly there); they are
   left as they are, for that page's own wave.
 - **SAMPLE 3, COMPENDIUM, HAS REPORTED** (entry, section, hub); not yet looked at.
+
+### The eighth round, the join's step 7 and two more samples ruled (08:55 UTC on 2026-12-06)
+
+- **W-57 THE FOURTH JOIN, STEP 7, READ (d40745dabc; state e8d623b7ab).** DESC-EYE at 2e7412ad73 merged with no
+  conflict. `tests/security` whole with the manifest: 2,507 passed, 1 skipped, 2 red, both ruled: the export's
+  whole-file arm (9 campaign-name pairs on 4 campaigns, the same as at step 6, owed to step 8) and the manifest's
+  totality (figures' two files). The lane's own two files green. Step 8 is next.
+- **W-58 SAMPLE 3, COMPENDIUM, FIRST CUT LOOKED AT AND RULED.** Accepted: the section as a ruled list with an index
+  of classes at its head and each entry's text unchanged in a fold on its row (18.4 screens at 390 against 95.3
+  today); the entry as a field list with a path line and Back kept; the hub as twelve painted tiles with the words
+  on paper under each. Ordered: the hub takes the working width so the paintings read as pictures; on a phone a
+  short label sits beside its value, as today.
+- **W-59 SAMPLE 4, CREATE, FIRST CUT LOOKED AT AND RULED.** Accepted: the first screen kept as a full painting;
+  Basic and Advanced on one ground in place of three stacked cards; one verb; "Settlement size"; one ink for the
+  sliders; the gauge on one row at 390. Ordered: one gold action on the first screen too (the three "Visit" actions
+  take the plain face); the "?" keeps Create's own drawing and takes an ink that passes on paper.
+- The chair's rulings on each sample are kept beside the samples for their second pass, which waits for the ground.
