@@ -1,3 +1,7 @@
+# DOORS 2 — state (opened 2026-12-06 21:30 UTC)
+
+- Seat: DOORS 2, a builder of the sixteenth chair, taking over from DOORS 1. Branch `lane/doors-2026-12-06`. HEAD at seating 1cdf61283be4c006ddfda19b86e7abfecc80a4c4 (holds 1cdf61283b, CONFIRMED). Opened 2026-12-06 21:30 UTC.
+
 # DOORS 1 — state (written 2026-12-06 21:15 UTC)
 
 - Seat: DOORS 1, a builder of the sixteenth chair. Branch `lane/doors-2026-12-06`, cut from the release join at d7cff3c6d4 (HEAD at seating d7cff3c6d42001225b5b8ef65e509c53fc7e77fc, CONFIRMED). Seated 2026-12-06 20:49 UTC.
