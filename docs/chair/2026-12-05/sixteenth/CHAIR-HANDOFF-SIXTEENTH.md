@@ -3470,3 +3470,30 @@ background of what the text is in front of".
   64 and at 570 public rows; no served call runs without end; no answer moves by a byte. Where the mask's own work
   on a record that hides a power is more than a quarter, the builder says so with the mask's measure and the chair
   rules. Its measuring scripts are committed this time, for the next reader.
+- **W-142 FEED-CURE 5 SEATED 21:58 UTC (session_01ACmDYYEDWzqDnoFVC1jXrc) ON `lane/feed-cure-2026-12-06` AT 70e9bae72c. THE DOORS' PICTURES VIEWED. THE OWNER TOLD (recorded 22:07 UTC).**
+  - FEED-CURE 5 (brief 133), four parts in order. H, RULED AS A GUARANTEE: in the players' record at rest, and in
+    everything made from it, every institution flag reads as its one maker gives it over the houses the record
+    shows. MEASURED FIRST: the readers and the lines that move, by count; whether a twin binds the two flag objects
+    to the server's sanitizer; whether the maker can be reached without adding a generator module to a client built
+    with the engine switch on. The cure sits where houses are withheld. IT STOPS ON H if a twin binds or the flagged
+    build would gain a generator module, and the chair rules the form. R, the rumour's id: a players' rumour's id is
+    made from what the rumour shows, and the DM's join stays on the DM's side. W, the walkers' rule (W-124, points
+    1 to 4) for three arms of the players' files test. S, W2's plants into the mutation sweep.
+  - THE RECORD'S PUSH of a84fa097fe is confirmed (the remote equals the local tip).
+  - PRIVATE PART 17l IS WRITTEN and the owner's file was sent through 17l at 22:04 UTC. It replaces the copy he
+    held, which ended at 17k.
+  - THE DOORS' PICTURES VIEWED BY THE CHAIR (DOORS 2's nine, at 0c700b19c6): the two words drawn in gold, a hair
+    rule above and below, on the one dark panel, at a desk and on a phone; the header, the footer and each page's
+    own way back stand; nothing of a feature shows. ACCEPTED AS SHOWN, subject to the doors' reader. Three were sent
+    to the owner; the look is his to veto.
+  - THE ADVANCE'S CALLERS, READ BY THE CHAIR at 582b51b569 (read, not run; the doors' reader runs it): the controls
+    that advance a realm's stored time are mounted by the Realm page and by the Surveyor's Run stage, and both
+    take the realm's door (W-137). The DM screen's Auspice panel advances a copy it throws away and writes
+    nothing: LEFT, as W-136 ruled.
+  - TOLD TO THE OWNER IN CHAT (this hour): the doors as built; the two costs of his engine order, by the code (a
+    build made with the switch on makes no town with a neighbour active and none inside a campaign, and says so;
+    an account holding custom content, cured by the draw's gate while that page is closed), his order standing
+    unless he says otherwise; the census's rules (a control into a closed page withheld; a line that sells a closed
+    feature marked; his headline kept, with the tension that the controls that run a realm are closed); the
+    take-down's section and its two controls. ASKED, ONE QUESTION: whether his "Available at launch" pill stays
+    now that the pages promise nothing. Until he says, it stays (W-138 iii).
