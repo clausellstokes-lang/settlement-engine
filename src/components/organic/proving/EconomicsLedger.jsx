@@ -210,7 +210,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
           needLine && <p key="n">{needLine}</p>,
           chain.entrepot && chain.entrepotNote && !chain.dependency && <p key="e" className="lk-i">{chain.entrepotNote}</p>,
           chain.magicNote && <p key="m"><em>{chain.magicNote}</em></p>,
-          incomeEntry && !f.crisisMarks.incomeStopped(incomeEntry) && <p key="i">Contributes to <strong>{incomeDisplayName(incomeEntry)}</strong>, {incomeEntry.percentage}% of income</p>,
+          incomeEntry && !f.crisisMarks.incomeStopped(incomeEntry) && <p key="i">Contributes {incomeDisplayName(incomeEntry) === shown.label ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}% of income</p>, // UNIT 6 kind 4: a card's line never names the card itself
         ].filter(Boolean);
         return (
           <Entry key={i} className="lk-ledger-flow" lines={lines}

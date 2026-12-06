@@ -5218,6 +5218,21 @@
       "label": "arrow-header/a painted region's focus ring falls back to the house bronze",
       "what": "THE PAINTED ARROW HEADER (owner orders 2026-09-16). Proved by tests/components/arrowHeader.test.jsx. The house bronze ring is 1.26:1 on the median wood (measured on the shipped pixels by tests/build/arrowHeaderAssets.test.js), so every region sets --sf-focus to INK and adds a PARCH_100 inner band on keyboard focus; the standing plant (sweep #103) deletes the INK override from src/components/nav/ArrowControl.jsx, leaving a ring no one can see on a control that still takes focus. Measured before landing (cp backup, cp restore; md5 64bf959779db8be1da2e5163b9cb44c0): clean => 20 passed; planted => 1 red, the (e) INK-and-wash arm, 19 passed; restored cmp-identical => 20 passed."
     },
+    "meta:look-once-standing": {
+      "kind": "mutation",
+      "label": "look-once/the standing row keeps only what the head does not print",
+      "what": "UNIT 6, A CARD SAYS A THING ONCE, KIND 2 (the sixteenth chair's word, 2026-12-06): on a People card the head keeps its standing (\"first of Merchant Guilds\") and the Standing row drops those words and keeps the rest (\"the strongest power here\"); where nothing is left the row does not print. Proved by tests/design/organicOneForm.test.jsx's KIND 2 arm. The standing plant (sweep #148) stops the cut, so six cards (five in the city, one in the thorp) say their standing twice. WHY THIS LIVES IN 'meta': tests/design/organicOneForm.test.jsx's one invariants entry is spent on plant #147 (unit 5's walk), and the manifest allows one label per entry. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title once; restored byte-identically (sha256) => 4 passed. Mutation target src/components/organic/samples/look/LookPeople.jsx is named in MUTATED_FILES."
+    },
+    "meta:look-once-traits": {
+      "kind": "mutation",
+      "label": "look-once/two traits print once only where they carry one word",
+      "what": "UNIT 6, KIND 3: where a person's Temperament and Disposition carry the same word the card prints one row, \"Temperament\"; where they differ both print. No card on the sample pages differs, so the arm runs on a person built in the test (else it is vacuous). The standing plant (sweep #149) drops the Disposition row whatever it says, so the built person whose Disposition differs loses it. WHY THIS LIVES IN 'meta': tests/design/organicOneForm.test.jsx's one invariants entry is spent on plant #147 (unit 5's walk), and the manifest allows one label per entry. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title once; restored byte-identically (sha256) => 4 passed. Mutation target src/components/organic/samples/look/LookPeople.jsx is named in MUTATED_FILES."
+    },
+    "meta:look-once-flow-own-name": {
+      "kind": "mutation",
+      "label": "look-once/a flow line never names its own card",
+      "what": "UNIT 6, KIND 4 (the proving twin): a flow card's Contributes line does not name the card's own income (\"Contributes to Spellcasting Services, 3% of income\" -> \"Contributes 3% of income\" under the head \"Spellcasting Services\"); a line naming another card's income keeps the name. The standing plant (sweep #150) names the card again on the F2 and F3 Economics city pages, owner's and players'. WHY THIS LIVES IN 'meta': tests/design/organicOneForm.test.jsx's one invariants entry is spent on plant #147 (unit 5's walk), and the manifest allows one label per entry. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title once; restored byte-identically (sha256) => 4 passed. Mutation target src/components/organic/proving/EconomicsLedger.jsx is named in MUTATED_FILES."
+    },
     "meta:look-voice-own-card-byline": {
       "kind": "mutation",
       "label": "look-voice/a byline never repeats its own card's person",

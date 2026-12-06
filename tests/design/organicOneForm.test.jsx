@@ -1,6 +1,6 @@
 /**
- * organicOneForm.test.jsx — ONE FORM FOR A LABEL (the sixteenth chair's unit 5, 2026-12-06; DOSSIER-LOOK 7). Sample pages
- * only: the look's own code and the proving twin; no live component moves.
+ * organicOneForm.test.jsx — ONE FORM FOR A LABEL, and A CARD SAYS A THING ONCE (the sixteenth chair's units 5 and 6,
+ * 2026-12-06; DOSSIER-LOOK 7). Sample pages only: the look's own code and the proving twin; no live component moves.
  *
  * UNIT 5 · NO COLON AFTER A CAPITALS LABEL, anywhere on a look page (a card's rows, a field list, a ledger entry): the
  *   capitals already part the label from its value. THE WALK: every look page, rendered fresh from the registry (the
@@ -10,6 +10,14 @@
  *   to the plain word on its own page; the walk reads them still (the ruling names the ledger's "Via"). No such label
  *   ends in a colon, and none is followed by a run that opens with one. "Connection" keeps its word (the owner's own,
  *   2026-11-09); only its colon goes.
+ * UNIT 6 · A CARD SAYS A THING ONCE (the owner's order of unit 2, read as a rule by the chair; his word to build given):
+ *   KIND 2 the standing: the head keeps it; the "Standing" row drops the words the head prints and keeps the rest; where
+ *     nothing is left the row does not print (LookPeople.jsx :: onceOnCard).
+ *   KIND 3 one trait twice: where Temperament and Disposition carry the same word, one row, "Temperament"; where they
+ *     differ, both print (no card on these pages differs: that arm runs on a person built here).
+ *   KIND 4 a flow line that names its own card: "Contributes to Spellcasting Services, 3% of income" -> "Contributes 3% of
+ *     income" on the card whose own name that is; a line naming another card's income keeps the name (the twin,
+ *     proving/EconomicsLedger.jsx :: LedgerFlows).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -17,6 +25,8 @@ import { resolve } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
+import { onceOnCard } from '../../src/components/organic/samples/look/LookPeople.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const ROOT = process.cwd();
 const docOf = (id) => new JSDOM(`<!doctype html><html lang="en"><body>${renderToStaticMarkup(LOOK_SAMPLES.find((s) => s.id === id).render())}</body></html>`).window.document;
@@ -74,5 +84,68 @@ describe('UNIT 5 · one form for a label: no colon after a capitals label on any
       expect(seen[w], `"${w}" is read on the pages`).toBeGreaterThan(0);
     }
     expect(colons).toEqual([]);
+  });
+});
+
+/** Each person's name, and the value of each of the card's rows by label, on a People page. */
+function cardsOf(id) {
+  const page = mainOf(docOf(id));
+  return [...page.querySelectorAll('section.lk-people-person')].map((c) => {
+    const rows = {};
+    for (const p of c.querySelectorAll('.lk-people-fold > p.lk-entry__line')) {
+      const label = p.querySelector('.lk-entry__label');
+      if (label) (rows[label.textContent] ??= []).push(p.textContent.slice(label.textContent.length).trim());
+    }
+    return { name: c.querySelector('.lk-entry__name').textContent, standing: c.querySelector('.lk-people-standing')?.textContent ?? null, rows };
+  });
+}
+
+describe('UNIT 6 · a card says a thing once', () => {
+  it('KIND 2 · the head keeps its standing; the Standing row keeps only what the head does not print', () => {
+    const rows = ['look-people-city', 'look-people-thorp'].flatMap((id) => cardsOf(id).filter((c) => c.rows.Standing).map((c) => [c.name, c.standing, c.rows.Standing]));
+    expect(rows).toEqual([
+      ['Trebonianus Celer', 'first of Merchant Guilds', ['the strongest power here']],
+      ['Floria Opimius', 'first of Religious Authorities', ['the second strongest power here']],
+      ['Severus Scaeva', 'first of Thieves\' Guild', ['the third strongest power here']],
+      ['Vergilius Tacitus', 'first of Merchant Guild Council', ['one of the lesser powers here']],
+      ['Cassius Metellus', 'first of The Commercial Circle', ['the weakest power here']],
+      ['Emilia Sidorov', 'first of Elder Council', ['the only power here']],
+    ]);
+    for (const id of ['look-people-city', 'look-people-thorp', 'look-f3-people-city', 'look-f3-people-thorp']) {
+      for (const c of cardsOf(id)) for (const v of c.rows.Standing || []) expect(c.standing && v.includes(c.standing), `${id} ${c.name}: "${v}"`).toBeFalsy();
+    }
+    // Where nothing is left, the row does not print (no card on these pages: a card built here).
+    const card = onceOnCard([{ label: 'Standing', values: [['first of Elder Council']] }, { label: 'Wants', values: [['Peace.']] }], 'first of Elder Council');
+    expect(card.map((it) => it.label)).toEqual(['Wants']);
+    // A Standing row that does not open with the head's standing is kept whole.
+    expect(onceOnCard([{ label: 'Standing', values: [['the only power here']] }], 'first of Elder Council')).toEqual([{ label: 'Standing', values: [['the only power here']] }]);
+  });
+
+  it('KIND 3 · Temperament and Disposition with the same word print one row, "Temperament"; where they differ, both print', () => {
+    const count = (id, label) => cardsOf(id).filter((c) => c.rows[label]).length;
+    expect(['look-people-city', 'look-people-thorp'].map((id) => [count(id, 'Temperament'), count(id, 'Disposition')])).toEqual([[41, 0], [1, 0]]);
+    // anchored: the same cards print their Temperament row (41 and 1, asserted on the line above)
+    for (const id of ['look-f3-people-city', 'look-f3-people-thorp']) expect(count(id, 'Disposition'), id).toBe(0);
+    const built = (d) => onceOnCard([{ label: 'Temperament', values: [['loyal']] }, { label: 'Wants', values: [['Peace.']] }, { label: 'Disposition', values: [[d]] }], null).map((it) => it.label);
+    expect(built('loyal')).toEqual(['Temperament', 'Wants']);
+    expect(built('wary')).toEqual(['Temperament', 'Wants', 'Disposition']);
+  });
+
+  it('KIND 4 · a flow line does not name its own card; a line naming another card\'s income keeps the name', () => {
+    for (const id of ['look-f2-economics-city', 'look-f2-economics-players-city', 'look-f3-economics-city', 'look-f3-economics-players-city']) {
+      const page = mainOf(docOf(id));
+      const lines = [...page.querySelectorAll('.lk-ledger-flow')].flatMap((e) => [...e.querySelectorAll('.lk-entry__desc p')]
+        .filter((p) => p.textContent.startsWith('Contributes')).map((p) => ({ own: e.querySelector('.lk-entry__name').textContent.trim(), p })));
+      const own = lines.filter((l) => !l.p.querySelector('strong'));
+      expect(own.map((l) => [l.own, l.p.textContent]), id).toEqual([['Spellcasting Services', 'Contributes 3% of income']]);
+      const named = lines.filter((l) => l.p.querySelector('strong'));
+      expect(named.length, id).toBeGreaterThan(0);
+      for (const l of named) {
+        expect(l.p.textContent, id).toMatch(/^Contributes to .+, \d+% of income$/);
+        expect(l.p.querySelector('strong').textContent, `${id}: "${l.own}" names its own card`).not.toBe(l.own); // anchored: `named` is asserted non-empty above
+      }
+    }
+    // The thorp's ledger prints no flows: nothing to cut.
+    expectAbsentWithAnchor([...mainOf(docOf('look-f2-economics-thorp')).querySelectorAll('h2')].map((h) => h.id), 'economics-flows', 'economics-income', 'the thorp prints no flows');
   });
 });

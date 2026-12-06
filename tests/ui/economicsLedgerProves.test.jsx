@@ -158,6 +158,13 @@ const PENDING = [
     waits: 'the owner\'s veto on wordings (the chair\'s table of unit 5); the live tab keeps its colon until the switch',
     apply: (live, rec, ledger, ctx) => { const n = ctx.facts.via; if (n > 0) live.set(':', live.get(':') - n); },
   },
+  // UNIT 6, A CARD SAYS A THING ONCE, KIND 4 (the sixteenth chair's word of 2026-12-06), on the twin only.
+  {
+    what: 'a flow line that names its own card: "Contributes to X - N% of income" (the twin\'s "Contributes to X, N% of income") -> "Contributes N% of income" where X is the card\'s own name; a line naming another card\'s income keeps the name',
+    why: 'the card\'s head prints its name one line above; the line said it twice (the owner\'s order of unit 2, read by the chair as a rule: a card says a thing once). Only removes: "to", the name and the comma',
+    waits: 'the owner\'s veto on wordings (the chair\'s table of unit 6); the live tab keeps its line until the switch (another lane carries the live cards)',
+    apply: (live, rec, ledger, ctx) => { for (const x of ctx.facts.contributesOwn) for (const ch of `to${x},`.replace(/\s/g, '')) live.set(ch, live.get(ch) - 1); },
+  },
 ];
 
 /** The live tab's "Contributes to X - N% of income" lines (the ones MIRROR ROWS 2 re-punctuates), seen or all. */
@@ -165,6 +172,13 @@ const CONTRIBUTES = /^Contributes to .+ - \d+% of income$/;
 const isContributes = (el) => CONTRIBUTES.test(el.textContent.replace(/\s+/g, ' ').trim());
 const contributesOf = (container, visibleOnly) => [...container.querySelectorAll('div, p')]
   .filter((el) => isContributes(el) && ![...el.querySelectorAll('div, p')].some(isContributes) && (!visibleOnly || seen(el, container))).length;
+/** UNIT 6 kind 4: the live card's own name, the header row's name span (bold, no ground; EconomicsTab :: EconomicFlowsSection). */
+const cardNameOf = (line) => [...(line.parentElement?.firstElementChild?.children || [])]
+  .find((el) => el.tagName === 'SPAN' && el.style.fontWeight === '700' && !el.style.backgroundColor && !el.style.background)?.textContent ?? null;
+/** The Contributes lines that name their own card (each the name it carries), seen or all. */
+const contributesOwnOf = (container, visibleOnly) => [...container.querySelectorAll('div, p')]
+  .filter((el) => isContributes(el) && ![...el.querySelectorAll('div, p')].some(isContributes) && (!visibleOnly || seen(el, container)))
+  .map((el) => [el.querySelector('strong')?.textContent ?? null, cardNameOf(el)]).filter(([x, own]) => x != null && x === own).map(([x]) => x);
 /** What the live tab prints that F2 SHOWN re-sets, read from its own page, seen or all: the Contributes lines, the
  * service economy's "Via:" labels (unit 5), the lower-case first letters of its "Produced locally" goods, and the food
  * stat line's pieces. */
@@ -176,6 +190,7 @@ function liveFactsOf(container, visibleOnly) {
   return {
     contributes: contributesOf(container, visibleOnly),
     via: spans.filter((t) => t === 'Via:').length,
+    contributesOwn: contributesOwnOf(container, visibleOnly),
     localLower: goods.map((g) => g.textContent.trim()[0]).filter((ch) => /[a-z]/.test(ch || '')),
     food: {
       colon: spans.filter((t) => /^(Production|Need|Short): [\d,]+ lbs\/day$/.test(t)).length,

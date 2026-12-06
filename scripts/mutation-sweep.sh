@@ -158,6 +158,7 @@ MUTATED_FILES=(
   src/components/organic/samples/look/look-people.css
   src/components/organic/samples/look/LookPeople.jsx
   src/components/organic/samples/look/LookInstitutions.jsx
+  src/components/organic/proving/EconomicsLedger.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1886,6 +1887,30 @@ check_caught "look-voice/a byline never repeats its own card's person" src/compo
 #      title once; restored byte-identically (sha256) => 1 passed.
 perl -0pi -e 's/\.replace\(\/\\s\*:\\s\*\$\/, \x27\x27\) : null;/ : null;/' src/components/organic/samples/look/LookInstitutions.jsx
 check_caught "look-one-form/no colon after a capitals label on a look page" src/components/organic/samples/look/LookInstitutions.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "every look page, every capitals label: none ends in a colon, none is followed by a colon run"
+
+# 148. A CARD SAYS A THING ONCE, KIND 2 (UNIT 6, the sixteenth chair's word, 2026-12-06). People's Standing row stops
+#      dropping the standing its card's head prints, so six cards say "first of …" twice; tests/design/organicOneForm.test.jsx
+#      must red on KIND 2.
+#      Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title
+#      once; restored byte-identically (sha256) => 4 passed.
+perl -0pi -e 's/it\.label === \x27Standing\x27 && standing && /it.label === \x27Standing\x27 && false && /' src/components/organic/samples/look/LookPeople.jsx
+check_caught "look-once/the standing row keeps only what the head does not print" src/components/organic/samples/look/LookPeople.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 2 · the head keeps its standing; the Standing row keeps only what the head does not print"
+
+# 149. A CARD SAYS A THING ONCE, KIND 3. The Disposition row is dropped whatever it says, so a person whose Disposition
+#      differs from their Temperament loses a fact; tests/design/organicOneForm.test.jsx must red on KIND 3 (the arm on a
+#      person built in the test: no card on the sample pages differs).
+#      Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title
+#      once; restored byte-identically (sha256) => 4 passed.
+perl -0pi -e 's/text\(it\)\.toLowerCase\(\) === text\(temper\)\.toLowerCase\(\)/true/' src/components/organic/samples/look/LookPeople.jsx
+check_caught "look-once/two traits print once only where they carry one word" src/components/organic/samples/look/LookPeople.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 3 · Temperament and Disposition with the same word print one row, \"Temperament\"; where they differ, both print"
+
+# 150. A CARD SAYS A THING ONCE, KIND 4 (the twin). A flow card's Contributes line names its own card again ("Contributes
+#      to Spellcasting Services, 3% of income" under the head "Spellcasting Services"); tests/design/organicOneForm.test.jsx
+#      must red on KIND 4.
+#      Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title
+#      once; restored byte-identically (sha256) => 4 passed.
+perl -0pi -e 's/incomeDisplayName\(incomeEntry\) === shown\.label \? null :/false ? null :/' src/components/organic/proving/EconomicsLedger.jsx
+check_caught "look-once/a flow line never names its own card" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 4 · a flow line does not name its own card; a line naming another card's income keeps the name"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

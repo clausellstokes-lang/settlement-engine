@@ -16,6 +16,28 @@ const slug = (s) => slugify(s);
 /** UNIT 5 (the sixteenth chair, 2026-12-06): no colon after a capitals label; the capitals part the label from its value. */
 const unColon = (label) => label.replace(/\s*:\s*$/, '');
 
+/**
+ * UNIT 6, A CARD SAYS A THING ONCE (the owner's order of unit 2, read by the sixteenth chair as a rule, 2026-12-06; his word
+ * to build given): the card's rows, less what the card already says.
+ *  KIND 2 · the head keeps its standing ("first of Merchant Guilds"); the "Standing" row drops those words and keeps the
+ *    rest ("the strongest power here"); where nothing is left, the row does not print. A row that does not open with the
+ *    head's standing is kept whole.
+ *  KIND 3 · where Temperament and Disposition carry the same word, one row, "Temperament"; where they differ, both print.
+ * Only removes: no word is added or changed.
+ */
+export function onceOnCard(items, standing) {
+  const text = (it) => (it.values || []).map((r) => r[0]).join(' ').trim();
+  const temper = items.find((it) => it.label === 'Temperament');
+  return items.flatMap((it) => {
+    if (it.label === 'Disposition' && temper && text(it).toLowerCase() === text(temper).toLowerCase()) return [];
+    if (it.label === 'Standing' && standing && it.values?.length === 1 && it.values[0][0].startsWith(standing)) {
+      const rest = it.values[0][0].slice(standing.length).replace(/^\s*[,;·]?\s*/, '');
+      return rest ? [{ ...it, values: [[rest, ...it.values[0].slice(1)]] }] : [];
+    }
+    return [it];
+  });
+}
+
 /** One person's node, read into its line, its quotation and its particulars (in the live order). */
 function personOf(node) {
   const kids = node.c;
@@ -51,7 +73,7 @@ function personOf(node) {
     standing,
     role: wordsOf(nodeOf(line?.c || [], 'npc-role')),
     voice: voice ? { words: ownRuns(voice).map((r) => r[0]).join(' '), by: by ? wordsOf(by) : null } : null,
-    items,
+    items: onceOnCard(items, standing),
   };
 }
 
