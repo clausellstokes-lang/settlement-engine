@@ -35,6 +35,13 @@ form masked on every road; the product writes another case of a hidden power's n
 of it at rest; a DM-typed other-case form reaches the record at rest and is printed by the players' page (4 of 4) and carried by a
 players' file. What a case-blind match would also catch, measured. The ruling is the chair's.
 
+## The chair's leads of 02:57 UTC (read at 03:48; this seat's report had gone): LEAD A read, LEAD B NOT taken (context)
+LEAD A, the world snapshot a campaign map share publishes, on production's tree 813e14228 (local; RECORD-LEVEL, not rendered),
+03:49 UTC 2026-12-06: 8 campaigns, 120 ticks, 737 events, 617 chronicle lines, every section on. CONFIRMED (executed): no real
+line and no other section names a member's hidden house or hidden power (0 of 8 campaigns); the chair's planted shape reproduces
+(particulars by session output). The stored snapshot carries no member record, so a visitor's page cannot withhold from it.
+LEAD B (the page's own chronicle, three heads) and the guard: for a fresh reader. This seat stopped here near its context limit.
+
 ---
 # READER CLOSE 2, its state as it left it
 
