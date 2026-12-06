@@ -22,7 +22,9 @@ import { Surface } from '../../Manuscript.jsx';
  *     it. Nothing rides in the dossier's bar.
  *  R6 each entry is a real link to the head's address; the script opens a shut fold and moves focus to the head.
  *  R7 a named nav, aria-current on the current entry, the select labelled.  R8 not printed.
- *  R9 THE RULE OF FOUR: a tab prints the list (and the row) only when it prints four section heads or more.
+ *  R9 THE RULE OF FOUR: a tab prints the list (and the row) only when it prints four section heads or more; where it has
+ *     fewer heads and prints FOUR OR MORE GROUP LABELS, the list takes the group labels (the chair's unit 4, 2026-12-06),
+ *     each entry the label's own words without its count, read from the page's markup as the heads are (R2).
  *  R10 the site's header is held in ONE custom property, --lk-site-header (look-f3.css), which the product sets to its
  *     header's height (--sf-header-h, written by components/nav/ArrowHeader.jsx); the sample keeps an empty band there.
  */
@@ -40,9 +42,22 @@ export function headsOf(html) {
   return out;
 }
 
-/** R1 · the entries: each printed head's own name where the code holds one (`names`, by address), else its printed words. */
+/** R9 · the group labels the page prints, read from its own markup: every group that carries an address, in page order. */
+export function groupsOf(html) {
+  const out = [];
+  for (const m of html.matchAll(/ id="([^"]+)"><h3 class="lk-group"><span class="lk-group__text">([^<]*)<\/span>/g)) out.push({ id: m[1], words: unescapeText(m[2]) });
+  return out;
+}
+
+/**
+ * R1, R9 · the entries: each printed head's own name where the code holds one (`names`, by address), else its printed
+ * words; where the page prints fewer than four heads and four or more group labels, the group labels instead.
+ */
 export function entriesOf(html, names = null) {
-  return headsOf(html).map((h) => ({ id: h.id, words: names?.[h.id] ?? h.words }));
+  const heads = headsOf(html).map((h) => ({ id: h.id, words: names?.[h.id] ?? h.words }));
+  if (heads.length >= LIST_MIN) return heads;
+  const groups = groupsOf(html);
+  return groups.length >= LIST_MIN ? groups : heads;
 }
 
 /** The head's printed words as text (the renderer escapes them again, the same way, where the list prints them). */
@@ -171,13 +186,15 @@ export function F3Page({ townId, title, tab, group, columnHtml, names = null }) 
 }
 
 /** The F3 page's words for the owner: the samples' index entry (no note on the page). */
-export function F3Note({ townId, state, name, tab, heads }) {
-  const listed = heads >= LIST_MIN;
+export function F3Note({ townId, state, name, tab, heads, groups = 0 }) {
+  const n = (k, one) => `${k} ${one}${k === 1 ? '' : 's'}`;
+  const byGroups = heads < LIST_MIN && groups >= LIST_MIN;
+  const listed = heads >= LIST_MIN || byGroups;
   return (
     <SampleNote title={`F3 · the section list (second cut) · ${tab} · ${name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · a sample, unrouted`}>
       <p>{listed
-        ? `This tab prints ${heads} section heads, so it prints the list: at desk width (60rem and wider) in the sheet's left margin, pinned by itself under the site's header (the band at the top, kept empty here); narrower, one row labelled “${JUMP_LABEL}” (new words, for your veto) at the head of the tab, which alone stays pinned under the site's header once the tab's head has scrolled away. Each entry is the head's name without its figure, and a link to it: it opens a shut fold and moves focus there; the current section's entry is in the names' ink, bold.`
-        : `This tab prints ${heads} section ${heads === 1 ? 'head' : 'heads'}, fewer than four, so it prints no list and no row; at desk width the margin stays, so the column stands where it stands on a tab with a list.`}{state === 'players' ? ' A section this page withholds has no entry.' : ''} The dossier's bar is not pinned, as on the live page.</p>
+        ? `This tab prints ${byGroups ? `${n(heads, 'section head')} and ${n(groups, 'group label')}, so the list takes its group labels` : `${n(heads, 'section head')}, so it prints the list`}: at desk width (60rem and wider) in the sheet's left margin, pinned by itself under the site's header (the band at the top, kept empty here); narrower, one row labelled “${JUMP_LABEL}” (new words, for your veto) at the head of the tab, which alone stays pinned under the site's header once the tab's head has scrolled away. Each entry is the ${byGroups ? 'group label' : 'head'}'s name without its figure, and a link to it: it opens a shut fold and moves focus there; the current entry is in the names' ink, bold.`
+        : `This tab prints ${n(heads, 'section head')}${groups ? ` and ${n(groups, 'group label')}` : ''}, fewer than four, so it prints no list and no row; at desk width the margin stays, so the column stands where it stands on a tab with a list.`}{state === 'players' ? ' A section this page withholds has no entry.' : ''} The dossier's bar is not pinned, as on the live page.</p>
     </SampleNote>
   );
 }

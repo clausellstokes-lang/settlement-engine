@@ -966,10 +966,10 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 /* The sheet: one ground; on a desk, the margin (where the list stands) and the reading column. */
 .lk-f3-sheet { display: block; }
 .lk-f3-column > .lk-page { max-width: none; margin: 0; }
-/* R5 · a head jumped to lands whole below the docked row (phone) or the site's header (desk). */
-.lk-f3 .lk-sechead__text { scroll-margin-top: calc(var(--lk-site-header) + var(--lk-f3-row) + 0.75rem); }
+/* R5 · a head (or a group) jumped to lands whole below the docked row (phone) or the site's header (desk). */
+.lk-f3 .lk-f3-column [id] { scroll-margin-top: calc(var(--lk-site-header) + var(--lk-f3-row) + 0.75rem); }
 /* A head the reader jumped to takes the focus (the next Tab goes on from there) but draws no box: it is not a control. */
-.lk-f3 .lk-sechead__text:focus { outline: none; }
+.lk-f3 .lk-f3-column [id]:focus { outline: none; }
 
 /* The list: one level, the heads' names, a link each. */
 .lk-f3-list { display: none; }
@@ -1011,7 +1011,7 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
   }
   .lk-f3-column { grid-column: 2; grid-row: 1; min-width: 0; }
   .lk-f3-jump { display: none; }
-  .lk-f3 .lk-sechead__text { scroll-margin-top: calc(var(--lk-site-header) + 0.75rem); }
+  .lk-f3 .lk-f3-column [id] { scroll-margin-top: calc(var(--lk-site-header) + 0.75rem); }
 }
 
 /* R6 · the move to a head animates only where the reader has not asked for reduced motion. */

@@ -115,14 +115,15 @@ function Person({ p, open }) {
   );
 }
 
-function PeoplePage({ t, name }) {
+/** The People page itself; each group carries its address (F3: the list takes the groups where the tab has four or more). */
+export function PeoplePage({ t, name }) {
   return (
     <LookPage main label={`${name}: People`}>
       <section className="lk-block lk-people">
         <SectionHead pill={t.pill} id="people-figures"><span className="lk-people-count">{t.count}</span> {t.head}</SectionHead>
         <input className="lk-search lk-people-filter" aria-label="Filter by name, role, or power" placeholder="Filter by name, role, or power…" readOnly />
         {t.groups.map((g) => (
-          <div className="lk-people-group" key={g.name}>
+          <div className="lk-people-group" id={`people-group-${slug(g.name)}`} key={g.name}>
             <GroupLabel count={g.count.map((c, k) => <span key={k}>{c}</span>)}>{g.name}</GroupLabel>
             {g.people.map((p, k) => <Person key={p.id} p={p} open={k === 0} />)}
           </div>

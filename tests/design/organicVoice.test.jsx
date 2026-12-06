@@ -29,7 +29,7 @@ function rulesOf(w) {
 const DRAWS = /^(margin|padding|text-indent|max-width|width|font|color|line-height|content|display|position|left|right|transform|border|float|letter-spacing|text-transform)/;
 /** The quotes each page prints (the fixture towns: the city's three people, three tensions and one house speak; the thorp's none). */
 const EXPECTED = {
-  'look-people-city': 3, 'look-history-city': 3, 'look-f1-history-city': 3,
+  'look-people-city': 3, 'look-f3-people-city': 3, 'look-history-city': 3, 'look-f1-history-city': 3,
   'look-institutions-city-a': 1, 'look-institutions-city-b': 1, 'look-institutions-city-c': 1,
 };
 const PROPS = ['margin-left', 'padding-left', 'text-indent', 'max-width', 'font-family', 'font-size', 'font-style', 'line-height', 'color'];
@@ -73,7 +73,7 @@ describe('the one voice: a card\'s quote is one device on every look page', () =
       expect(bylines, s.id).toBe(BYLINES[s.id] || 0);
     }
     expect(repeats).toEqual([]);
-    expect(quotes).toBe(12); // the walk read every quote: People 3 (each on its speaker's own card), History 3 + 3, Institutions 3
+    expect(quotes).toBe(15); // the walk read every quote: People 3 + F3 People 3 (each on its speaker's own card), History 3 + 3, Institutions 3
   });
 
   it('no sheet but the voice\'s own draws a quote (no per-tab class names it)', () => {
