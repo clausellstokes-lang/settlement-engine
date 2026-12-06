@@ -1034,22 +1034,57 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
   var select = root.querySelector('.lk-f3-select');
   var links = [].slice.call(root.querySelectorAll('.lk-f3-list a'));
   var ids = [].map.call(select.options, function (o) { return o.value.slice(1); });
-  var chosen = -1;
+  var markOf = function markOf(y, screen, length, heads, foot, pick) {
+  if (pick > -1) return pick;
+  var most = length - screen;
+  if (!(most > 0)) return 0;
+  var line = Math.min(screen, foot + 96);
+  var span = Math.min(screen, most);
+  var t = (y - (most - span)) / span;
+  if (t > 0) line += (screen - line) * Math.min(1, t);
+  var i = 0;
+  for (var k = 0; k < heads.length; k++) if (heads[k] - y <= line) i = k;
+  return i;
+};
+  var pick = -1, from = 0, rest = null;
   function mark(i) {
     links.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     select.selectedIndex = i;
   }
+  function most() { return document.documentElement.scrollHeight - window.innerHeight; }
   function current() {
-    if (chosen > -1) return chosen;
-    var edge = Math.max(band.getBoundingClientRect().bottom, row.offsetParent ? row.getBoundingClientRect().bottom : 0) + 16, i = 0;
-    ids.forEach(function (id, k) { var h = document.getElementById(id); if (h && h.getBoundingClientRect().top <= edge) i = k; });
-    return i;
+    var y = window.scrollY;
+    var foot = Math.max(band.getBoundingClientRect().bottom, row.offsetParent ? row.getBoundingClientRect().bottom : 0);
+    var heads = ids.map(function (id) { var h = document.getElementById(id); return h ? h.getBoundingClientRect().top + y : Infinity; });
+    return markOf(y, window.innerHeight, document.documentElement.scrollHeight, heads, foot, pick);
+  }
+  function target(k) {
+    var h = document.getElementById(ids[k]);
+    var to = h.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(h).scrollMarginTop) || 0);
+    return Math.max(0, Math.min(most(), to));
+  }
+  function picked(k) {
+    pick = k; from = window.scrollY; rest = null;
+    var to = target(k);
+    if (Math.abs(to - from) < 1) rest = to;
+    mark(k);
+  }
+  function settle() {
+    if (pick < 0) return;
+    var y = window.scrollY;
+    if (rest === null) {
+      var to = target(pick);
+      if (Math.abs(y - to) < 1) rest = to;
+      else if ((to - from) * (y - from) < 0 || Math.abs(y - from) > Math.abs(to - from) + 1) pick = -1;
+      return;
+    }
+    if (Math.abs(y - rest) >= 1) pick = -1;
   }
   var ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; mark(current()); });
+    requestAnimationFrame(function () { ticking = false; settle(); mark(current()); });
   }
   function go(id, focus) {
     var h = document.getElementById(id);
@@ -1062,21 +1097,24 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
     var a = e.target.closest ? e.target.closest('.lk-f3-list a') : null;
     if (!a) return;
     var id = a.getAttribute('href').slice(1);
+    if (ids.indexOf(id) < 0) return;
     go(id, false);
-    chosen = ids.indexOf(id);
-    setTimeout(function () { go(id, true); mark(chosen > -1 ? chosen : ids.indexOf(id)); }, 0);
+    picked(ids.indexOf(id));
+    setTimeout(function () { go(id, true); mark(current()); }, 0);
   });
   select.addEventListener('change', function () {
     var id = select.value.slice(1);
-    chosen = ids.indexOf(id);
+    if (ids.indexOf(id) < 0) return;
     go(id, false);
-    location.hash = select.value;
+    picked(ids.indexOf(id));
+    if (location.hash === select.value) document.getElementById(id).scrollIntoView();
+    else location.hash = select.value;
     go(id, true);
-    mark(ids.indexOf(id));
+    mark(current());
   });
   window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (ids.indexOf(id) > -1) go(id, false); });
   window.addEventListener('scroll', onScroll, { passive: true });
-  ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { chosen = -1; }, { passive: true }); });
+  window.addEventListener('scrollend', function () { if (pick > -1 && rest === null) rest = window.scrollY; });
   window.addEventListener('resize', onScroll);
   if (location.hash && ids.indexOf(location.hash.slice(1)) > -1) go(location.hash.slice(1), false);
   mark(current());

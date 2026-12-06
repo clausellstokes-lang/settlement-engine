@@ -1927,6 +1927,14 @@ check_caught "look-one-form/the twin spells no label with a colon" src/component
 perl -0pi -e 's/return houses\.map\(\(h, i\) => \(label != null \? \(i === 0 \?/return houses.map((h, i) => (label != null ? (false ?/' src/components/organic/samples/look/LookInstitutions.jsx
 check_caught "look-f3/the list on Institutions takes its runs and the fabric's label" src/components/organic/samples/look/LookInstitutions.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R12 · Institutions lists its category runs in page order, then the fabric's own label; nothing new in the body; four categories and twelve houses"
 
+# 153. THE MARK AT THE FOOT OF THE PAGE (SECTION LIST 3, unit 1, the sixteenth chair's ruling on LOOK STOP 4, 2026-12-06).
+#      The line stops coming down within the last screen of scroll (it stays at the band's foot + 96 to the page's end), so a
+#      section near the foot is never marked and the page's end does not mark the last entry; the one definition the page's
+#      script carries (MARK_SOURCE) is what is planted; tests/design/organicSectionList.test.jsx must red on R13.
+#      Measured in this checkout (DOSSIER-LOOK 8, 2026-12-06): see the manifest entry meta:look-f3-mark-foot.
+perl -0pi -e 's/  if \(t > 0\) line \+= /  if (false) line += /' src/components/organic/samples/look/LookSectionList.jsx
+check_caught "look-f3/the line comes down to the heads at the foot of the page" src/components/organic/samples/look/LookSectionList.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R13 · the mark at the foot of the page: one pure function the page's script carries verbatim; laws (i) to (v) over made layouts"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done

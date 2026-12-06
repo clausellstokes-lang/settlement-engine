@@ -16,7 +16,12 @@ import { Surface } from '../../Manuscript.jsx';
  *  R3 desk (60rem and wider): the list stands in the sheet's left margin and pins BY ITSELF under the site's header; the
  *     dossier's bar is not pinned (as on the live page); the margin is kept with or without a list, so the column stands in
  *     one place.
- *  R4 the current section's entry is marked as the reader scrolls: in the names' ink, bold (form A, the one form).
+ *  R4 the current section's entry is marked as the reader scrolls: in the names' ink, bold (form A, the one form). WHICH entry
+ *     is ONE pure function of numbers, `MARK_SOURCE` (the chair's ruling on LOOK STOP 4, 2026-12-06; SECTION LIST 3): the
+ *     last head at or above a line that stands at the band's foot + 96 (R) while a full screen of page remains below, and
+ *     within the last screen of scroll moves down evenly to the screen's foot, so that every head is crossed in page order and
+ *     the page's end marks the last entry; a page that does not scroll marks its first; the reader's pick is marked while
+ *     the page stands where the jump left it, and the first scroll after returns the mark to the line.
  *  R5 below 60rem: one "Jump to" row stands in the flow at the tab's head; it alone docks under the site's header once the
  *     tab's head has scrolled away (sticky: opaque, one hairline under it, over no text); a head jumped to lands whole below
  *     it. Nothing rides in the dossier's bar.
@@ -125,12 +130,38 @@ function SectionList({ heads, name }) {
 }
 
 /**
+ * R4 · WHICH ENTRY IS MARKED: ONE pure function of numbers (SECTION LIST 3, the chair's ruling on LOOK STOP 4). This string
+ * is the one definition: the page's script carries it verbatim and the suite runs these very characters
+ * (tests/design/organicSectionList.test.jsx :: R13), so there is no hand copy. Its numbers: `y` the scroll's place,
+ * `screen` the screen's height, `length` the page's length, `heads` each head's place on the page (in page order), `foot`
+ * the band's foot on the screen (on a phone the "Jump to" row's foot, while it shows), `pick` the entry the reader picked
+ * (-1 for none).
+ * (2) A pick is marked. A page that does not scroll marks its first entry. (1) Else the line stands at the band's foot + 96
+ * (R) while a full screen of page remains below the screen; within the last screen of scroll (all of the scroll, on a page
+ * shorter than two screens) it moves down evenly and stands at the screen's foot when the page ends. The entry marked is the
+ * last head at or above the line (the first entry where none is).
+ */
+export const MARK_SOURCE = `function markOf(y, screen, length, heads, foot, pick) {
+  if (pick > -1) return pick;
+  var most = length - screen;
+  if (!(most > 0)) return 0;
+  var line = Math.min(screen, foot + 96);
+  var span = Math.min(screen, most);
+  var t = (y - (most - span)) / span;
+  if (t > 0) line += (screen - line) * Math.min(1, t);
+  var i = 0;
+  for (var k = 0; k < heads.length; k++) if (heads[k] - y <= line) i = k;
+  return i;
+}`;
+
+/**
  * The page's behaviour (R4 to R6), inline so the sample stays one file and the select jumps on a phone; SAMPLE PAGES ONLY.
- * It marks the current section on scroll (the last head at or above the edge: the site's band, or the docked row below it)
- * and keeps the select's value with it; a head the reader chose stays marked until the reader scrolls by hand (a head near
- * the page's foot cannot reach the edge); on an entry or a choice it opens a shut fold and moves focus to the head. The move
- * itself is the browser's own fragment navigation (the address changes, back returns); it animates only where the reader
- * has not asked for reduced motion (look-f3.css). Without script the links still land and the select does nothing.
+ * It marks the current section on scroll by `MARK_SOURCE` (carried verbatim) and keeps the select's value with it; on an
+ * entry or a choice it marks that entry at once, opens a shut fold and moves focus to the head, and the pick stays marked
+ * while the page stands where the jump left it (the jump's own motion included, ended where the browser ends it); the
+ * first scroll after returns the mark to the line. No timer. The move itself is the browser's own fragment navigation (the
+ * address changes, back returns); it animates only where the reader has not asked for reduced motion (look-f3.css).
+ * Without script the links still land and the select does nothing.
  */
 export const SECTION_LIST_SCRIPT = `(function () {
   var root = document.currentScript.closest('.lk-f3');
@@ -139,22 +170,46 @@ export const SECTION_LIST_SCRIPT = `(function () {
   var select = root.querySelector('.lk-f3-select');
   var links = [].slice.call(root.querySelectorAll('.lk-f3-list a'));
   var ids = [].map.call(select.options, function (o) { return o.value.slice(1); });
-  var chosen = -1;
+  var markOf = ${MARK_SOURCE};
+  var pick = -1, from = 0, rest = null;
   function mark(i) {
     links.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     select.selectedIndex = i;
   }
+  function most() { return document.documentElement.scrollHeight - window.innerHeight; }
   function current() {
-    if (chosen > -1) return chosen;
-    var edge = Math.max(band.getBoundingClientRect().bottom, row.offsetParent ? row.getBoundingClientRect().bottom : 0) + 16, i = 0;
-    ids.forEach(function (id, k) { var h = document.getElementById(id); if (h && h.getBoundingClientRect().top <= edge) i = k; });
-    return i;
+    var y = window.scrollY;
+    var foot = Math.max(band.getBoundingClientRect().bottom, row.offsetParent ? row.getBoundingClientRect().bottom : 0);
+    var heads = ids.map(function (id) { var h = document.getElementById(id); return h ? h.getBoundingClientRect().top + y : Infinity; });
+    return markOf(y, window.innerHeight, document.documentElement.scrollHeight, heads, foot, pick);
+  }
+  function target(k) {
+    var h = document.getElementById(ids[k]);
+    var to = h.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(h).scrollMarginTop) || 0);
+    return Math.max(0, Math.min(most(), to));
+  }
+  function picked(k) {
+    pick = k; from = window.scrollY; rest = null;
+    var to = target(k);
+    if (Math.abs(to - from) < 1) rest = to;
+    mark(k);
+  }
+  function settle() {
+    if (pick < 0) return;
+    var y = window.scrollY;
+    if (rest === null) {
+      var to = target(pick);
+      if (Math.abs(y - to) < 1) rest = to;
+      else if ((to - from) * (y - from) < 0 || Math.abs(y - from) > Math.abs(to - from) + 1) pick = -1;
+      return;
+    }
+    if (Math.abs(y - rest) >= 1) pick = -1;
   }
   var ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; mark(current()); });
+    requestAnimationFrame(function () { ticking = false; settle(); mark(current()); });
   }
   function go(id, focus) {
     var h = document.getElementById(id);
@@ -167,21 +222,24 @@ export const SECTION_LIST_SCRIPT = `(function () {
     var a = e.target.closest ? e.target.closest('.lk-f3-list a') : null;
     if (!a) return;
     var id = a.getAttribute('href').slice(1);
+    if (ids.indexOf(id) < 0) return;
     go(id, false);
-    chosen = ids.indexOf(id);
-    setTimeout(function () { go(id, true); mark(chosen > -1 ? chosen : ids.indexOf(id)); }, 0);
+    picked(ids.indexOf(id));
+    setTimeout(function () { go(id, true); mark(current()); }, 0);
   });
   select.addEventListener('change', function () {
     var id = select.value.slice(1);
-    chosen = ids.indexOf(id);
+    if (ids.indexOf(id) < 0) return;
     go(id, false);
-    location.hash = select.value;
+    picked(ids.indexOf(id));
+    if (location.hash === select.value) document.getElementById(id).scrollIntoView();
+    else location.hash = select.value;
     go(id, true);
-    mark(ids.indexOf(id));
+    mark(current());
   });
   window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (ids.indexOf(id) > -1) go(id, false); });
   window.addEventListener('scroll', onScroll, { passive: true });
-  ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { chosen = -1; }, { passive: true }); });
+  window.addEventListener('scrollend', function () { if (pick > -1 && rest === null) rest = window.scrollY; });
   window.addEventListener('resize', onScroll);
   if (location.hash && ids.indexOf(location.hash.slice(1)) > -1) go(location.hash.slice(1), false);
   mark(current());

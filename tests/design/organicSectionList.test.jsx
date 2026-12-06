@@ -19,6 +19,12 @@
  *  R9 GROWS AGAIN, R12 NEW (the chair's unit 7, ruled (a) on DOSSIER-LOOK 7's LOOK STOP 7, 2026-12-06): a tab with neither
  *     lists its houses' CATEGORY RUNS when it holds four or more categories and twelve or more houses: the roll's runs in
  *     page order, then the fabric's own printed label; nothing new printed in the body. R11's table grows by Institutions.
+ *  SECTION LIST 3, unit 1 (the chair's ruling on LOOK STOP 4, 2026-12-06): R4 "the last head at or above the band's foot +
+ *     16" -> "ONE pure function, MARK_SOURCE: the line at the band's foot + 96 while a full screen of page remains below,
+ *     moving down evenly within the last screen of scroll to the screen's foot at the page's end"; R6 "a head the reader chose
+ *     stays marked until a scroll by hand (wheel, touch, key)" -> "the pick is marked at once and stays marked while the page
+ *     stands where the jump left it; the first scroll after returns the mark to the line". New: R13, the laws (i) to (v) on
+ *     that function over made layouts (no geometry recorded from a browser; Chromium proves them once, tools/reach.cjs).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -26,7 +32,7 @@ import { resolve, join } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
-import { headsOf, groupsOf, runsOf, entriesOf, JUMP_LABEL, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES } from '../../src/components/organic/samples/look/LookSectionList.jsx';
+import { headsOf, groupsOf, runsOf, entriesOf, JUMP_LABEL, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, MARK_SOURCE, SECTION_LIST_SCRIPT } from '../../src/components/organic/samples/look/LookSectionList.jsx';
 import { LEDGER_HEADS } from '../../src/components/organic/proving/EconomicsLedger.jsx';
 import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
@@ -58,10 +64,16 @@ function partsOf(id) {
   return { doc, column, printed, entries, heads, groups, runs, houses };
 }
 
-/** The page run with its own script; `places` stubs each head's top (by id); the site's band is 41 px tall. */
+/**
+ * The page run with its own script; `places` stubs each head's top (by id); the site's band is 41 px tall; the page is 6,000
+ * px long (jsdom lays nothing out: without a length the page would not scroll, and a page that does not scroll marks its
+ * first entry); `scrollTo(y)` stands in for the scroll's place.
+ */
 function run(id, { places = {} } = {}) {
-  const dom = new JSDOM(page(id), { runScripts: 'dangerously', pretendToBeVisual: true, url: `http://sample.invalid/${id}.html` });
+  const dom = new JSDOM(page(id), { runScripts: 'dangerously', pretendToBeVisual: true, url: `http://sample.invalid/${id}.html`,
+    beforeParse(w) { Object.defineProperty(w.HTMLHtmlElement.prototype, 'scrollHeight', { configurable: true, get: () => 6000 }); } });
   const { window } = dom;
+  window.Element.prototype.scrollIntoView = function () { window.intoView = this.id; }; // jsdom has none: recorded, not run
   const rect = (top, h = 20) => ({ top, bottom: top + h, left: 0, right: 0, width: 0, height: h, x: 0, y: top });
   window.HTMLElement.prototype.getBoundingClientRect = function () {
     if (this.id && this.id in places) return rect(places[this.id]);
@@ -72,6 +84,10 @@ function run(id, { places = {} } = {}) {
   return dom;
 }
 const frame = (window) => new Promise((r) => window.requestAnimationFrame(() => setTimeout(r, 0)));
+/** The scroll's place, set by hand (jsdom does not scroll), then the scroll event the browser would fire. */
+const scrollAt = (window, y) => { Object.defineProperty(window, 'scrollY', { configurable: true, value: y }); window.dispatchEvent(new window.Event('scroll')); };
+/** THE definition the page's script carries, run as it is written there (R13): no hand copy. */
+const markOf = new Function(`return ${MARK_SOURCE}`)();
 const block = (sel) => { const m = CSS.match(new RegExp(`(^|\\n)\\s*${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`)); return m ? m[2] : null; };
 
 describe('F3 · the section list, second cut (sample pages only)', () => {
@@ -156,8 +172,19 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     };
     window.dispatchEvent(new window.Event('scroll'));
     await frame(window);
-    expect(current()).toEqual(['#economics-flows']); // 50 px is at or above the edge: the band's foot and 16 px
+    expect(current()).toEqual(['#economics-flows']); // 50 px is at or above the line: the band's foot and 96 px (R)
     expect(doc.querySelector('#lk-f3-jump').value).toBe('#economics-flows');
+    // R is 96 (SECTION LIST 3): a head 130 px down (89 under the band's foot) is at or above the line; at 138 it is not.
+    for (const [top, want] of [[130, '#economics-shadow'], [137, '#economics-shadow'], [138, '#economics-flows']]) {
+      window.HTMLElement.prototype.getBoundingClientRect = function () {
+        if (this.classList.contains('lk-f3-site')) return { top: 0, bottom: 41 };
+        const t = { 'economics-income': -2500, 'economics-trade': -1900, 'economics-food': -1050, 'economics-flows': -300, 'economics-shadow': top }[this.id] ?? 0;
+        return { top: t, bottom: t + (this.id ? 20 : 0) };
+      };
+      window.dispatchEvent(new window.Event('scroll'));
+      await frame(window);
+      expect(current(), `the shadow economy's head at ${top}`).toEqual([want]);
+    }
     expect(block('.lk-f3-list a[aria-current]')).toBe(' color: var(--_ink); font-weight: 700; ');
     // anchored: the same sheet is read whole; its one mark (the ink and the weight) is asserted present on the line above
     expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl|--_rubric|border-left|::before|--b\b|form=b|box-shadow: (?!none)|border-radius: (?!0)/i);
@@ -200,14 +227,44 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     select.value = '#economics-food'; select.dispatchEvent(new window.Event('change'));
     expect(window.location.hash).toBe('#economics-food');
     expect(doc.activeElement).toBe(doc.getElementById('economics-food'));
-    // A head the reader chose stays marked, though it cannot reach the edge (near the page's foot), until a scroll by hand.
+    // (2) THE READER'S PICK IS MARKED at once, and stays marked while the page stands where the jump left it (SECTION LIST 3).
+    const marked = () => doc.querySelector('nav.lk-f3-list a[aria-current]').getAttribute('href');
     const at = (tops) => { window.HTMLElement.prototype.getBoundingClientRect = function () { const top = this.classList.contains('lk-f3-site') ? 0 : (tops[this.id] ?? -3000); return { top, bottom: top + (this.classList.contains('lk-f3-site') ? 41 : 20) }; }; };
     at({ 'economics-trade': 20, 'economics-food': 400 }); window.dispatchEvent(new window.Event('scroll')); await frame(window);
-    expect([doc.querySelector('nav.lk-f3-list a[aria-current]').getAttribute('href'), select.value]).toEqual(['#economics-food', '#economics-food']);
+    expect([marked(), select.value]).toEqual(['#economics-food', '#economics-food']);
     at({ 'economics-income': -900, 'economics-trade': -600, 'economics-food': -200, 'economics-flows': 30, 'economics-shadow': 900 }); window.dispatchEvent(new window.Event('scroll')); await frame(window);
-    expect(doc.querySelector('nav.lk-f3-list a[aria-current]').getAttribute('href')).toBe('#economics-food'); // the browser's own scroll keeps the choice
-    window.dispatchEvent(new window.Event('wheel')); window.dispatchEvent(new window.Event('scroll')); await frame(window);
-    expect(doc.querySelector('nav.lk-f3-list a[aria-current]').getAttribute('href')).toBe('#economics-flows'); // a scroll by hand: the scroll rules again
+    expect(marked()).toBe('#economics-food'); // a scroll event that leaves the page where the jump left it keeps the pick
+    for (const t of ['wheel', 'touchstart', 'keydown']) window.dispatchEvent(new window.Event(t));
+    window.dispatchEvent(new window.Event('scroll')); await frame(window);
+    expect(marked()).toBe('#economics-food'); // a wheel, a touch or a key that does not move the page keeps it (no timer)
+    scrollAt(window, 40); await frame(window);
+    expect(marked()).toBe('#economics-flows'); // the first scroll after: the line decides again
+    // The jump's own motion keeps the pick; it holds where the motion ends; a scroll away from it, or the other way, ends it.
+    const atPage = (tops) => { window.HTMLElement.prototype.getBoundingClientRect = function () { if (this.classList.contains('lk-f3-site')) return { top: 0, bottom: 41 }; const top = (tops[this.id] ?? -3000) - window.scrollY; return { top, bottom: top + 20 }; }; };
+    atPage({ 'economics-income': 100, 'economics-trade': 600, 'economics-food': 1400, 'economics-flows': 2200, 'economics-shadow': 3000 });
+    const choose = (id) => { select.value = `#${id}`; select.dispatchEvent(new window.Event('change')); };
+    expect([window.location.hash, window.intoView]).toEqual(['#economics-food', undefined]);
+    choose('economics-food'); // the address is already the head's: the page is moved to it all the same
+    expect([marked(), window.intoView]).toEqual(['#economics-food', 'economics-food']); // marked at once
+    scrollAt(window, 700); await frame(window); expect(marked()).toBe('#economics-food'); // on its way: the jump's own motion
+    scrollAt(window, 1400); await frame(window); expect(marked()).toBe('#economics-food'); // where the jump left it
+    scrollAt(window, 1400); await frame(window); expect(marked()).toBe('#economics-food');
+    scrollAt(window, 1100); await frame(window); expect(marked()).toBe('#economics-trade'); // the first scroll after
+    choose('economics-shadow');
+    scrollAt(window, 1000); await frame(window); expect(marked()).toBe('#economics-trade'); // the other way: not the jump's
+    choose('economics-flows');
+    scrollAt(window, 1500); await frame(window); expect(marked()).toBe('#economics-flows');
+    window.dispatchEvent(new window.Event('scrollend')); // the motion ended short of the head: there the jump left the page
+    scrollAt(window, 1500); await frame(window); expect(marked()).toBe('#economics-flows');
+    scrollAt(window, 1540); await frame(window); expect(marked()).toBe('#economics-food');
+    // The motion's last frame may pass the head's place by a fraction (measured in Chromium, a desk, smooth motion: 1614, then
+    // 1615, for a head whose place is 1614.6): the page still stands where the jump left it, though the line would mark the
+    // head 99 px below; the first scroll after hands the mark to the line.
+    atPage({ 'economics-income': 100, 'economics-trade': 600, 'economics-food': 1400, 'economics-flows': 2200.6, 'economics-shadow': 2300 });
+    choose('economics-flows');
+    scrollAt(window, 2200); await frame(window); expect(marked()).toBe('#economics-flows');
+    scrollAt(window, 2201); await frame(window); expect(marked()).toBe('#economics-flows');
+    scrollAt(window, 2241); await frame(window); expect(marked()).toBe('#economics-shadow');
     const ov = run('look-f3-overview-city').window;
     const s = ov.document.querySelector('#lk-f3-jump');
     s.value = '#overview-origin'; s.dispatchEvent(new ov.Event('change'));
@@ -312,6 +369,75 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     expect([...new Set(listedTabs)]).toEqual(['economics-city', 'economics-players-city', 'institutions-city-a', 'institutions-city-b', 'institutions-city-c', 'overview-city', 'overview-thorp', 'people-city']);
     expect(LISTED.map((id) => id.replace('look-f3-', '')).sort()).toEqual([...new Set(listedTabs)].map((t) => t.replace(/-[abc]$/, '')).filter((t, i, a) => a.indexOf(t) === i)); // Institutions' F3 page draws form B
   });
+  it('R13 · the mark at the foot of the page: one pure function the page\'s script carries verbatim; laws (i) to (v) over made layouts', () => {
+    // THE SAME DEFINITION: the page's script carries MARK_SOURCE character for character, and so does every listed page; the
+    // old edge (+ 16) and the old release (wheel, touch, key) are gone from it. The suite runs MARK_SOURCE itself (markOf).
+    expect(SECTION_LIST_SCRIPT).toContain(`var markOf = ${MARK_SOURCE};`);
+    expect(SECTION_LIST_SCRIPT.match(/function markOf\(/g)).toHaveLength(1);
+    // anchored: the script's one definition is asserted present on the two lines above
+    expect(SECTION_LIST_SCRIPT).not.toMatch(/\+ 16|'wheel'|'touchstart'|'keydown'|setInterval|setTimeout\(function \(\) \{ [^}]*pick = -1/);
+    for (const id of LISTED) expect(new JSDOM(page(id)).window.document.querySelector('script').textContent, id).toBe(SECTION_LIST_SCRIPT);
+    // MADE LAYOUTS (numbers only; nothing recorded from a browser). Each: the screen's height, the band's foot (a function of
+    // the scroll's place: on a phone the "Jump to" row stands in the flow until it docks), each head's place, where the last
+    // section's text ends, and the page's length.
+    const desk = (heads, length, end = length - 120) => ({ screen: 900, foot: () => 41, heads, end, length });
+    const phone = (heads, length, end = length - 160) => ({ screen: 844, foot: (y) => Math.max(23, 305 - y), heads, end, length });
+    const LAYOUTS = {
+      'a long page': desk([300, 2100, 4000, 5800, 7600], 9800),
+      'a long page on a phone': phone([420, 2600, 5200, 7900, 10400], 13000),
+      'a short last section': desk([300, 2400, 4600, 6900], 7300, 7180),
+      'two short sections at the end': desk([300, 1900, 3600, 3900, 4100], 4400, 4300),
+      'two short sections at the end, on a phone': phone([420, 2000, 3800, 4080, 4300], 4620, 4500),
+      'a page shorter than two screens': desk([200, 520, 900, 1250], 1500, 1420),
+      'a page shorter than two screens, on a phone': phone([330, 700, 1100, 1300], 1600, 1500),
+      'a page that does not scroll': desk([120, 300, 560, 700], 900, 860),
+    };
+    const stretches = {};
+    const crossed = [];
+    for (const [name, L] of Object.entries(LAYOUTS)) {
+      const most = L.length - L.screen;
+      const at = (y, pick = -1) => markOf(y, L.screen, L.length, L.heads, L.foot(y), pick);
+      if (most <= 0) { // A page that does not scroll marks its first entry; a pick is marked.
+        expect(at(0), name).toBe(0);
+        L.heads.forEach((_, k) => expect(at(0, k), name).toBe(k));
+        continue;
+      }
+      // Walk in 40 px steps, and within the last two screens in 8 px steps; down to the end, then back up.
+      const ys = []; for (let y = 0; y < most; y += y >= most - 2 * L.screen ? 8 : 40) ys.push(y); ys.push(most);
+      const down = ys.map((y) => [y, at(y)]);
+      const up = [...ys].reverse().map((y) => [y, at(y)]);
+      // (iii) walking down the mark never moves backwards; walking up never forwards.
+      down.forEach(([y, m], i) => i && expect(m >= down[i - 1][1], `${name}: backwards at ${y}`).toBe(true));
+      up.forEach(([y, m], i) => i && expect(m <= up[i - 1][1], `${name}: forwards at ${y}`).toBe(true));
+      // (i) at every step the marked entry's section stands on the screen under the band's foot (a line of it: 20 px or more).
+      for (const [y, m] of down) {
+        const from = L.heads[m]; const to = m + 1 < L.heads.length ? L.heads[m + 1] : L.end;
+        const shown = Math.min(to, y + L.screen) - Math.max(from, y + L.foot(y));
+        expect(shown, `${name}: at ${y} the marked section (${m}) is not on the screen`).toBeGreaterThanOrEqual(20);
+      }
+      // (iv) at the top, what today's rule marks (the last head at or above the band's foot + 16, else the first): the first.
+      const today = L.heads.reduce((i, h, k) => (h <= L.foot(0) + 16 ? k : i), 0);
+      expect([at(0), today], name).toEqual([0, 0]);
+      // (1) while a full screen of page remains below, the line stands at the band's foot + 96; at the end, the last entry.
+      for (let y = 1; y <= most - L.screen; y++) {
+        if (L.heads[1] - y !== L.foot(y) + 96 || L.foot(y) !== L.foot(y - 1)) continue;
+        expect([at(y), at(y - 1)], `${name}: the second head 96 px under the band's foot is marked, 97 px under it is not`).toEqual([1, 0]);
+        crossed.push(name);
+      }
+      expect(at(most), name).toBe(L.heads.length - 1);
+      // (ii) every entry has a stretch of scroll in which it is the marked one, 24 px or more.
+      stretches[name] = L.heads.map((_, k) => { const s = down.filter(([, m]) => m === k).map(([y]) => y); return s.length ? s.at(-1) - s[0] : -1; });
+      stretches[name].forEach((s, k) => expect(s, `${name}: entry ${k} has a stretch of ${s} px`).toBeGreaterThanOrEqual(24));
+      // (v) a pick is marked wherever the page stands; one scroll later (no pick) the line decides again.
+      for (const [y] of down) L.heads.forEach((_, k) => expect(at(y, k)).toBe(k));
+    }
+    // R is 96, read where a full screen remains below (the long pages, desk and phone, and the short last section).
+    expect(crossed).toEqual(['a long page', 'a long page on a phone', 'a short last section', 'two short sections at the end', 'two short sections at the end, on a phone']);
+    // The two short sections at the end are each crossed (not skipped by the page's end, as with the old edge).
+    expect(stretches['two short sections at the end'].slice(-2).every((s) => s >= 24)).toBe(true);
+    expect(Object.keys(stretches)).toHaveLength(7); // every layout but the one that does not scroll was walked
+  });
+
   it('R12 · Institutions lists its category runs in page order, then the fabric\'s own label; nothing new in the body; four categories and twelve houses', () => {
     const { doc, column, entries, runs } = partsOf('look-f3-institutions-city');
     // Each entry lands on the first card of its run; every card of a category run prints that category, in one run.
