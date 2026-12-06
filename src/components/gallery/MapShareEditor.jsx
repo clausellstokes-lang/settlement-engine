@@ -14,14 +14,15 @@
  *
  * Truth lives on the server: shareMap / unshareMap / updateMapGalleryMetadata own
  * the publish state; this component owns no truth, only the editor draft. The
- * public world snapshot is built here (serializeWorldSnapshotPublic) and passed to
- * shareMap as-is — the serializer is the security boundary, not this UI.
+ * public world snapshot is built by mapShareSnapshot.js (serializeWorldSnapshotPublic,
+ * its chronicle read through the players' feed) and passed to shareMap as-is — the
+ * serializer and the feed are the security boundary, not this UI.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { shareMap, unshareMap, updateMapGalleryMetadata, fetchCampaignGalleryFields } from '../../lib/gallery.js';
-import { serializeWorldSnapshotPublic } from '../../domain/display/worldSnapshotPublic.js';
+import { mapShareWorldSnapshot } from './mapShareSnapshot.js';
 import { buildRealmArcSummary } from '../../domain/display/realmArcSummary.js';
 import { captureMapThumb, captureCampaignThumb } from '../../lib/mapThumb.js';
 import {
@@ -293,7 +294,7 @@ export default function MapShareEditor({
       dashboard: enabledSections.has('dashboard'),
     };
     const snapshot = includeWorld
-      ? serializeWorldSnapshotPublic(worldState, regionalGraph, memberList, sectionOpts)
+      ? mapShareWorldSnapshot(worldState, regionalGraph, memberList, sectionOpts)
       : null;
     return {
       kind: shareCampaign ? 'map_with_campaign' : 'map',
