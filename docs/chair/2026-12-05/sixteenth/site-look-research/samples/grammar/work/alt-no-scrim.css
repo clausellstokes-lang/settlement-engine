@@ -1,0 +1,3 @@
+/* NOT part of the grammar. A picture for the chair only: the ground with its cream scrim lifted, to show what the
+   phone band and the desk margins would carry if the scrim were taken off pages whose text sits on the sheet. */
+.page-painted, .page-bg { background-image: var(--page-bg) !important; }

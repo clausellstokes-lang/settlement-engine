@@ -1,0 +1,4 @@
+/* multi.css: the head row deliberately wider than the working sheet (1200 px), to prove the clearing widens to it */
+.sg .tx-headrow { max-width: 1200px; margin: 0 auto 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.sg .tx-between { max-width: 1040px; margin: 32px auto; text-align: center; }
+.sg .sg-sheet + .tx-between + .sg-sheet { margin-top: 0; }

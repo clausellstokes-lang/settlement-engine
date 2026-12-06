@@ -1,0 +1,88 @@
+/* extra.css: sample 3 (Compendium). Proposed additions to the site grammar, from the house's tokens only.
+   Private working material; never part of the product. Every rule under .sg, after site-grammar.css.
+     A. Path line (.cx-path)          roadmap 4.E2 Add 2; owner list item 8 (the line names the book or part)
+     B. Search field (.cx-search)     device 8's field edge, for the product's two search boxes (CTRL:131-137)
+     C. Folded roll row (.cx-fold)    device 12's roll, each row folding its entry's own text (roadmap 3.1 Controls: fold over ten)
+     D. Painted tile, label on paper (.cx-tiles)  item 6 (the twelve paintings keep their place) and rule 3 (no live text on a painting)
+   Nothing rounded, no shadow, no gradient, no stripe, no motion. */
+
+/* ---- A. THE PATH LINE: the kicker's voice, each step a link but the last ---- */
+.sg .cx-path { margin: 0 0 var(--space-2, 8px); padding: 0; list-style: none; display: flex; flex-wrap: wrap;
+  font-family: 'Lora', Georgia, serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--oc-ink-body, #4A3B22); }
+.sg .cx-path li { display: inline; }
+.sg .cx-path li + li::before { content: "/"; padding: 0 0.6em; color: var(--oc-ink-secondary, #6B5340); }
+.sg .cx-path a { display: inline-block; min-height: 24px; }
+.sg .cx-back { margin: 0 0 var(--space-5, 20px); }
+
+/* ---- B. THE SEARCH FIELD: the select's edge and size (device 8), placeholder in ink-secondary ---- */
+.sg .cx-search { display: block; width: 100%; max-width: 34.5rem; min-height: 44px; margin: 0;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong, #2C2210);
+  background: var(--sem-page-bg, #FBF5E6); border: 1px solid var(--oc-btn-border, #A6863C); border-radius: 0; }
+.sg .cx-search::placeholder { color: var(--oc-ink-secondary, #6B5340); opacity: 1; }
+
+/* ---- the entry's field list: a figure under the label, in the label's own column ---- */
+.sg .cx-pop { display: block; margin-top: 2px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400;
+  letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary, #6B5340); font-variant-numeric: tabular-nums lining-nums; }
+.sg .cx-note { margin: 0 0 var(--space-4, 16px); max-width: 34.5rem; }
+.sg .cx-note s { color: var(--oc-ink-secondary, #6B5340); }
+.sg h2.cx-sec { margin-top: var(--space-8, 48px); }
+
+/* ---- C. THE FOLDED ROLL ROW: name and one fact on the row; the entry's own text inside the fold ---- */
+.sg .cx-roll { list-style: none; margin: 0 0 var(--space-7, 32px); padding: 0; max-width: 44rem; }
+.sg .cx-roll > li { border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .cx-roll > li:first-child { border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .cx-roll > li.cx-rollhead { border-top: 0; text-align: right; padding: 0 0 var(--space-1, 4px); color: var(--oc-ink-secondary, #6B5340); }
+.sg .cx-ix { display: inline-flex; align-items: center; min-height: 32px; }
+.sg .cx-fold summary { display: list-item; cursor: pointer; padding: var(--space-2, 8px) 0; min-height: 44px; color: var(--oc-ink-strong, #2C2210); }
+.sg .cx-fold summary::marker { color: var(--oc-ink-secondary, #6B5340); }
+.sg .cx-row { display: inline-flex; width: calc(100% - 1.2em); justify-content: space-between; align-items: baseline; gap: var(--space-4, 16px); }
+.sg .cx-name { font-family: 'Lora', Georgia, serif; font-size: 16px; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.sg .cx-core { margin-left: 0.6em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary, #6B5340); }
+.sg .cx-fact { flex-shrink: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body, #4A3B22); }
+.sg .cx-body { padding: 0 0 var(--space-4, 16px) 1.2em; }
+.sg .cx-body p { margin: 0 0 var(--space-2, 8px); font-size: 16px; }
+.sg .cx-facts { margin: 0; }
+.sg .cx-facts > div { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: var(--space-4, 16px); padding: 2px 0; }
+.sg .cx-facts dt { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--oc-rubric, #8B2E2E); padding-top: 0.15em; }
+.sg .cx-facts dd { margin: 0; font-size: 16px; color: var(--oc-ink-body, #4A3B22); }
+.sg .cx-count { font-family: 'Nunito', system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; color: var(--oc-ink-secondary, #6B5340); margin-left: 0.4em; }
+.sg .cx-lead { margin: 0 0 var(--space-6, 24px); }
+.sg .cx-lead p { margin: 0 0 var(--space-2, 8px); }
+@media (max-width: 600px) {
+  .sg .cx-facts > div { grid-template-columns: 1fr; }
+  .sg .cx-facts dt { font-size: 12px; }
+  .sg .cx-body { padding-left: 0; }
+}
+
+/* ---- D. THE PAINTED TILES: the painting whole, its name and count on the paper under it ---- */
+.sg .cx-group { margin: 0 0 var(--space-3, 12px); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3; color: var(--oc-rubric, #8B2E2E); }
+.sg .cx-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5, 20px) var(--space-5, 20px); }
+.sg .cx-tiles a { display: block; text-decoration: none; }
+.sg .cx-tiles img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 320; object-fit: cover; border: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .cx-tile-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3, 12px); margin-top: var(--space-2, 8px); }
+.sg .cx-tile-name { font-family: 'Lora', Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--oc-ink-deepest, #1B1408);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.sg .cx-tile-count { font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body, #4A3B22); font-variant-numeric: tabular-nums lining-nums; }
+.sg .cx-launch { display: block; margin-top: 2px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--color-launch-700, #4A3A8C); }
+.sg .cx-hub-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-7, 32px) var(--space-5, 20px); }
+.sg .cx-hub-groups > section { grid-column: span 4; }
+.sg .cx-hub-groups > section.cx-half { grid-column: span 2; }
+.sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sg .cx-hub-groups .cx-nohead { padding-top: calc(14px * 1.3 + var(--space-3, 12px)); }
+@media (max-width: 900px) {
+  .sg .cx-hub-groups { grid-template-columns: 1fr; }
+  .sg .cx-hub-groups > section, .sg .cx-hub-groups > section.cx-half { grid-column: auto; }
+  .sg .cx-tiles, .sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5, 20px) var(--space-4, 16px); }
+  .sg .cx-hub-groups .cx-nohead { padding-top: 0; }
+}
+@media (max-width: 600px) {
+  .sg .cx-group { font-size: 12px; }
+  .sg .cx-tile-name { font-size: 16px; }
+  .sg .cx-tile-line { flex-direction: column; gap: 0; }
+}
+.sg .cx-hubsearch { margin: 0 0 var(--space-6, 24px); }
+.sg .cx-hub .sg-head { max-width: none; margin-bottom: var(--space-5, 20px); }
+@media (min-width: 901px) { .sg .cx-hub .cx-hub-groups { row-gap: var(--space-5, 20px); } .sg .cx-hub .cx-tiles { row-gap: var(--space-4, 16px); } }

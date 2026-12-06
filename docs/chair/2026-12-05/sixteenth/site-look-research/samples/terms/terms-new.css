@@ -1,0 +1,95 @@
+/* terms-new.css: the Terms sample. Injected by Playwright (page.addStyleTag) on the served /terms page.
+   It touches only main#main-content and the reading column inside it. Header, footer, the pinned
+   phone navigation and every word are left as they are. No text is added; nothing is moved in the DOM.
+   Values come from the house's own tokens:
+     ground  --sem-page-bg (semantic.pageBg = parchment-50, #FBF5E6), emitted at runtime by emitCssTokens
+     ink     --oc-ink-body #4A3B22 (theme BODY, ink-600) for text and links; --oc-ink-deepest #1B1408 (INK) for headings
+     rule    --oc-ink-hairline #C8B89A (theme BORDER), one hairline only
+     serif   Lora, the house reading serif (organic.css --_serif), already registered by the app
+     sizes   type tokens display-l 32 / display-m 22 / prose-l 18 italic (design/tokens.js), body set by --sample-body
+   The 14 px variant adds only  :root { --sample-body: 14px; }  */
+
+:root { --sample-body: 16px; }
+
+/* 1. The painting is taken out from under the text: the main region sits on the plain paper ground.
+   The painted wrapper (.page-painted) is not edited, so whatever shows behind the header strip is unchanged. */
+main#main-content {
+  background-color: var(--sem-page-bg, #FBF5E6);
+  background-image: none;
+}
+
+/* 2. One reading column in the serif. Fixed width, so the 16 and 14 px variants differ in type size only. */
+main#main-content > div:has(> [role="note"]) {
+  max-width: 584px !important;
+  font-family: 'Lora', Georgia, serif;
+  color: var(--oc-ink-body, #4A3B22);
+}
+main#main-content > div:has(> [role="note"]) p,
+main#main-content > div:has(> [role="note"]) ul,
+main#main-content > div:has(> [role="note"]) li {
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: var(--sample-body) !important;
+  line-height: 1.5 !important;
+  color: var(--oc-ink-body, #4A3B22) !important;
+}
+main#main-content > div:has(> [role="note"]) section > p { margin: 0.75em 0 0 !important; }
+main#main-content > div:has(> [role="note"]) section > ul { margin: 0.5em 0 0 !important; }
+main#main-content > div:has(> [role="note"]) li { margin-top: 0.25em !important; }
+main#main-content > div:has(> [role="note"]) section { margin-top: 1.75em !important; }
+main#main-content > div:has(> [role="note"]) h2 {
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 22px !important;          /* type token display-m */
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  color: var(--oc-ink-deepest, #1B1408) !important;
+}
+main#main-content > div:has(> [role="note"]) strong { color: inherit !important; }
+
+/* 3. The document head: the lines the page already prints about itself (kicker, title, subtitle,
+   version and review note with its date), set plain, one hairline under them. */
+main#main-content > div:has(> [role="note"]) > div:first-child {
+  display: block !important;
+  margin-bottom: 0.75em !important;
+}
+main#main-content > div:has(> [role="note"]) > div:first-child > div { max-width: none !important; }
+main#main-content > div:has(> [role="note"]) > div:first-child > div > div:first-child {
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 13px !important;           /* the kicker keeps its capitals: they are part of its text as rendered */
+  font-weight: 400 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--oc-ink-body, #4A3B22) !important;
+  margin-bottom: 0.5em !important;
+}
+main#main-content > div:has(> [role="note"]) h1 {
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 32px !important;          /* type token display-l */
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  color: var(--oc-ink-deepest, #1B1408) !important;
+}
+main#main-content > div:has(> [role="note"]) > div:first-child p {
+  font-size: 18px !important;          /* type token prose-l, italic as today */
+  font-style: italic !important;
+  margin-top: 0.4em !important;
+}
+main#main-content > div:has(> [role="note"]) > [role="note"] {
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 0 1.25em !important;
+  margin: 0 0 0.25em !important;
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: var(--sample-body) !important;
+  line-height: 1.5 !important;
+  color: var(--oc-ink-body, #4A3B22) !important;
+}
+
+/* 4. Links in the body's ink, underlined. */
+main#main-content > div:has(> [role="note"]) a,
+main#main-content > div:has(> [role="note"]) a:visited {
+  color: var(--oc-ink-body, #4A3B22) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 0.15em;
+}

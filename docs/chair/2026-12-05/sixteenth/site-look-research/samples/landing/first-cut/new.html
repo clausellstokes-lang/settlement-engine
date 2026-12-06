@@ -1,0 +1,55 @@
+<!-- new.html: the fragments the landing's new side adds. Run in the page by work/land.cjs through new-edits.js,
+     which puts each where its data-at says. Every word is the page's own (kind a) unless WORDS.md says otherwise.
+     Sample 6, private working material; nothing here ships. -->
+
+<!-- 1. The page's own pointer to prices, set beside the line that a first town is free (roadmap 4.A, Add 2).
+        Both widths. "Credit pricing" is the words of the link that sits today under "The voice". -->
+<template id="lp-price"><a class="lp-price" href="/pricing">Credit pricing</a></template>
+
+<!-- 2. At 390 only: the road the law orders (DC:42) as a vertical strip under the painted first screen.
+        Same five waypoints, same order, same words as the desk's journey; no painting is fetched for it. -->
+<template id="lp-road">
+<div class="sg lp-road-root">
+  <div class="sg-sheet lp-road-sheet">
+    <ol class="lp-road" aria-label="Follow the road">
+      <li class="lp-stop">
+        <p class="lp-stop-label">01 · Forge</p>
+        <h2>Twenty dials when you want them.</h2>
+        <div class="sg-prose"><p>Pick a size and forge.</p></div>
+        <figure class="lp-town">
+          <div class="lp-town-ring">
+            <h3>Cnocby</h3>
+            <p class="lp-town-meta">road village · mountain</p>
+            <p class="lp-town-meta">Population 82</p>
+            <p class="lp-town-prose">Cnocby has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a bench beside a house.</p>
+          </div>
+        </figure>
+        <p class="sg-actions lp-exact"><a class="sg-btn sg-btn--plain" href="/create">Forge this exact town</a></p>
+        <p class="sg-help-line">Same seed, same town. Every time.</p>
+      </li>
+      <li class="lp-stop">
+        <p class="lp-stop-label">02 · The voice</p>
+        <h2>The same town, in a voice for the table.</h2>
+        <div class="sg-prose"><p>The Narrative Layer never invents facts.</p></div>
+        <p class="sg-help-line">The Narrative Layer is powered by AI. Every AI feature here reads and proposes; only the deterministic engine writes canon.</p>
+      </li>
+      <li class="lp-stop">
+        <p class="lp-stop-label">03 · The Realm <span class="lp-paid">Cartographer</span></p>
+        <h2>Make it canon. Then let the world happen to it.</h2>
+        <div class="sg-prose"><p>Every change carries its cause.</p></div>
+      </li>
+      <li class="lp-stop">
+        <p class="lp-stop-label">04 · The commons</p>
+        <h2>Towns others have forged.</h2>
+        <div class="sg-prose"><p><a href="/gallery">Gallery</a></p></div>
+      </li>
+      <li class="lp-stop lp-stop--end">
+        <p class="lp-stop-label">05 · Set out</p>
+        <p class="sg-deck">Cnocby took one click and twelve weeks. Yours can start before the kettle boils.</p>
+        <p class="sg-actions lp-end"><a class="sg-btn sg-btn--main" href="/create">Forge your first settlement</a></p>
+        <p class="lp-full"><a href="/pricing">Full pricing</a></p>
+      </li>
+    </ol>
+  </div>
+</div>
+</template>

@@ -1,0 +1,97 @@
+/* extra.css: sample 5's own rules, after site-grammar.css. House tokens only (named as in the grammar).
+   Proposed additions to the grammar are marked PROPOSED; the rest is layout of grammar devices. */
+
+/* PROPOSED: the text field. The grammar has the select (device 8) and no text box; the search box is drawn as the
+   select is: BORDER_STRONG edge, 16 px Nunito, the page tone, square, the product's focus ring. */
+.sg .gx-input {
+  display: block; width: 100%; min-height: 44px; padding: var(--space-2, 8px) var(--space-3, 12px);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong, #2C2210);
+  background: var(--sem-page-bg, #FBF5E6); border: 1px solid var(--oc-btn-border, #A6863C); border-radius: 0;
+}
+.sg .gx-input::placeholder { color: var(--oc-ink-secondary, #6B5340); opacity: 1; }
+
+/* PROPOSED: the view switch (Settlements, Maps, Campaigns). Words in a row; the current one in the strong ink
+   with the drawn-rule mark under it (DC shell: "a drawn-rule active mark"), oxblood as structure. */
+.sg .gx-tabs { display: flex; flex-wrap: wrap; gap: var(--space-6, 24px); margin: 0 0 var(--space-6, 24px);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .gx-tabs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--oc-ink-body, #4A3B22); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sg .gx-tabs a[aria-current="page"] { color: var(--oc-ink-deepest, #1B1408); font-weight: 700; border-bottom-color: var(--oc-rubric, #8B2E2E); }
+
+/* the head: title and tagline at the left, the one gold action at the right */
+.sg .gx-headrow { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6, 24px); flex-wrap: wrap; margin: 0 0 var(--space-6, 24px); }
+.sg .gx-headrow .sg-head { margin: 0; }
+
+/* search first, then sort */
+.sg .gx-find { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--space-4, 16px); margin: 0 0 var(--space-6, 24px); }
+.sg .gx-find .sg-field { max-width: none; }
+
+/* filters at the left, the list at the right (desk); filters behind one button (phone) */
+.sg .gx-browse { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-7, 32px); align-items: start; }
+.sg .gx-side .sg-filters ul { columns: 1; }
+.sg .gx-phonefilters { display: none; }
+.sg .gx-count { margin: 0 0 var(--space-4, 16px); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.sg .gx-results .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sg .gx-cards3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+
+/* the card: the tier's painting at the head of the card, then name, facts, maker, figures */
+.sg .gx-card { display: flex; flex-direction: column; padding: 0; }
+.sg .gx-card > img { display: block; width: 100%; height: 132px; object-fit: cover; border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .gx-card-body { padding: var(--space-4, 16px) var(--space-5, 20px) var(--space-5, 20px); display: flex; flex-direction: column; gap: var(--space-2, 8px); flex: 1; }
+.sg .gx-card h3 { margin: 0; }
+.sg .gx-card h3 a { color: var(--oc-ink-deepest, #1B1408); }
+.sg .gx-card p { margin: 0; }
+.sg .gx-card .sg-card-meta { margin: 0; }
+.sg .gx-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.sg .gx-card .gx-foot { margin-top: auto; padding-top: var(--space-2, 8px); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4, 16px); }
+
+/* the public frame: picture and facts side by side above the dossier (desk); facts first on a phone */
+.sg .gx-back { margin: 0 0 var(--space-5, 20px); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; }
+.sg .gx-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-7, 32px); align-items: start; margin: 0 0 var(--space-8, 48px); }
+.sg .gx-top .sg-plate { max-width: none; }
+.sg .gx-top h1 { margin: 0 0 var(--space-4, 16px); }
+.sg .gx-top .sg-fields > div { grid-template-columns: 8.5rem 1fr; }
+.sg .gx-top .sg-actions { margin-top: var(--space-5, 20px); }
+.sg .gx-top .gx-figs { margin: var(--space-3, 12px) 0 0; }
+.sg .gx-react { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); margin: var(--space-4, 16px) 0 0; }
+.sg .gx-react .sg-btn { min-height: 36px; padding: var(--space-2, 8px) var(--space-3, 12px); font-weight: 700; }
+.sg #gx-dossier { margin: 0 0 var(--space-8, 48px); min-width: 0; }
+.sg .gx-comments p { margin: 0 0 var(--space-2, 8px); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; }
+.sg .gx-endrow { display: flex; justify-content: flex-end; }
+
+/* the notice for a dead address: the rubric line over the notice */
+.sg .gx-rubric { margin: 0 0 var(--space-2, 8px); color: var(--oc-rubric, #8B2E2E); }
+.sg .gx-notice p { margin: 0 0 var(--space-3, 12px); }
+.sg .gx-notice .sg-actions { margin: var(--space-2, 8px) 0 0; }
+.sg.gx-prepend { padding-bottom: 0; }
+
+@media (max-width: 900px) {
+  .sg .gx-browse { grid-template-columns: 1fr; gap: var(--space-5, 20px); }
+  .sg .gx-side { display: none; }
+  .sg .gx-phonefilters { display: block; }
+  .sg .gx-phonefilters > summary { list-style: none; display: inline-flex; }
+  .sg .gx-phonefilters > summary::-webkit-details-marker { display: none; }
+  .sg .gx-phonefilters[open] > summary { margin-bottom: var(--space-4, 16px); }
+  .sg .gx-results .sg-cards, .sg .gx-cards3 { grid-template-columns: 1fr !important; }
+  .sg .gx-top { grid-template-columns: 1fr; }
+  .sg .gx-top .gx-pic { order: 2; }
+}
+@media (max-width: 600px) {
+  .sg .gx-find { grid-template-columns: 1fr; }
+  .sg .gx-headrow { display: block; }
+  .sg .gx-headrow .sg-actions { margin-top: var(--space-5, 20px); }
+  .sg .gx-top .sg-fields > div { grid-template-columns: 1fr; }
+  .sg .gx-tabs { gap: var(--space-5, 20px); }
+}
+
+/* the dossier stands on its own ground between two sheets, as wide as a sheet, so it gains no box around it */
+.sg .gx-dwrap { max-width: calc(var(--sg-content-work) + 2 * var(--space-8, 48px) + 2px); margin: var(--space-7, 32px) auto; }
+.sg .gx-dwrap #gx-dossier { margin: 0; }
+@media (max-width: 600px) { .sg .gx-dwrap { margin: 0; } .sg .gx-dwrap + .sg-sheet { border-top: 0; } }
+
+.sg .gx-top:last-child { margin-bottom: 0; }
+.sg .sg-sheet > :last-child, .sg .sg-sheet > :last-child > p:last-child { margin-bottom: 0 !important; }
+@media (max-width: 600px) {
+  .sg .gx-find { grid-template-columns: minmax(0, 1fr) auto; }
+  .sg .gx-find > .sg-field:first-child { grid-column: 1 / -1; }
+  .sg .gx-find .gx-phonefilters[open] { grid-column: 1 / -1; }
+}

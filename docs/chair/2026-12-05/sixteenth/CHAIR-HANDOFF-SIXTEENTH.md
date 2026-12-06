@@ -1471,3 +1471,25 @@ background of what the text is in front of".
   `lane/reader-close-e-2026-12-06`). Closed: VEIL-CURE 2, DOSSIER-LOOK 6, READER CLOSE 7, SITE-DEFECTS A and B,
   JOINER 5. Working: JOINER 6 (step 8b, then part E), FIGURES 3, JOIN-DEBTS, ONE-NAME-LIVE (its cure is pushed at
   ec172efbe3; its closing word is awaited), SITE-DEFECTS C.
+
+### The eighth round, a warning on the account's weekly limit; the pick-up file written (09:40 UTC on 2026-12-06)
+
+- **W-69 THE ACCOUNT'S SEVEN-DAY USAGE LIMIT SHOWS A WARNING** (read on this session's own status and on a seat's:
+  the seven-day limit, status "allowed warning", extra usage not in use; it resets at 23:00 UTC on 2026-12-12).
+  What share is used is not shown to the chair. THE OWNER IS TOLD IN CHAT. Against a stop by the limit:
+  `PICK-UP-HERE.md` is written beside this record and is kept current; the private hand-over (the findings a
+  public file must not carry, the draft prompt of SERVER-VEIL, every prompt this chair sent) is written in the
+  chair's scratch and SENT TO THE OWNER IN CHAT as two files; the samples' sources are filed under
+  `site-look-research/samples/` (292 text files, no pictures). No new seat is added beyond those the release's
+  line needs (SERVER-VEIL after step 9) until he has said how he wants the limit spent.
+- **THE SAMPLES' SECOND PASSES ARE STARTED** (five local helpers: Pricing, the Compendium, Create, the Gallery, the
+  landing; each applies the chair's rulings and retakes its pictures on the wash at 62 percent, the chair's pick,
+  with the first screens on the sheet kept aside). A sixth helper puts the wash into the grammar's mounting tool
+  as a flag, proved against a call without the flag. RULED: one outline for one painting (the Compendium's hub,
+  section and entry share theirs; the Gallery, its empty state and the public frame share theirs), so the ground
+  does not shift as a visitor moves inside one place. The Compendium's and the Gallery's builders also capture
+  three strengths each, for the chair's ruling on whether the dark and the busy painting keep an offset.
+- **THE FOURTH JOIN, STEP 8b MERGED** (7087d60b70; no conflicts; its gate, the births check, the census proof and
+  part E follow, by the joiner's own message). JOIN-DEBTS has pushed its first two commits (00b38d455f: one count
+  pin moved 119 to 120; a re-freeze held for the owner); not closed. FIGURES 3: its amend's gates are running.
+  ONE-NAME-LIVE: gates running; the seat is past its context line and closes with this unit.

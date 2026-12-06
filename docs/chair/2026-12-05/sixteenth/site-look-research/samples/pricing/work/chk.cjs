@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+const { execSync } = require('child_process');
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage();
+  await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort());
+  await p.goto('http://localhost:4180/pricing'); await p.waitForTimeout(2500);
+  const fs = require('fs');
+  await p.evaluate((h) => { const m = document.querySelector('main#main-content'); [...m.children].forEach(c => c.style.display='none'); const d = document.createElement('div'); d.className='sg'; d.innerHTML=h; m.appendChild(d); }, fs.readFileSync('../new.html','utf8'));
+  await p.addStyleTag({ path: '../../grammar/site-grammar.css' }); await p.addStyleTag({ path: '../extra.css' });
+  await p.waitForTimeout(800);
+  const el = (await p.$$('span.sg-num')).find ? null : null;
+  const r = await p.evaluate(() => { const s=[...document.querySelectorAll('span.sg-num')].find(e=>e.textContent==='30 with the chair'); s.scrollIntoView({block:'center'}); const q=s.getBoundingClientRect(); return {x:q.x,y:q.y,w:q.width,h:q.height, color:getComputedStyle(s).color}; });
+  await p.waitForTimeout(300);
+  const r2 = await p.evaluate(() => { const s=[...document.querySelectorAll('span.sg-num')].find(e=>e.textContent==='30 with the chair'); const q=s.getBoundingClientRect(); s.style.color='transparent'; return {x:q.x,y:q.y,w:q.width,h:q.height}; });
+  await p.screenshot({ path: 'chk.png', clip: { x: r2.x, y: r2.y, width: r2.w, height: r2.h } });
+  console.log(JSON.stringify([r, r2]));
+  await b.close();
+})();

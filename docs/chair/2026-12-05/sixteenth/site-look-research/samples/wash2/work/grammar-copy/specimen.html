@@ -1,0 +1,176 @@
+<!-- specimen.html: one fragment showing every device of the site grammar once, in order. Mounted by mount.cjs
+     inside main#main-content, under one root element (.sg). The words are the product's own, taken from the
+     built pages: Compendium (head, field list, ruled list), About (prose), Pricing (table, notice), Library
+     (action row), Create's Basic form (field), Gallery (filters), Create (plate, cards).
+     The numbered labels in .sg-specimen-label are scaffolding of this specimen, not page words. -->
+<div class="sg-sheet">
+
+  <section class="sg-block" aria-labelledby="sg-h1">
+    <p class="sg-specimen-label">1. The sheet, laid over the page's own painting. 2. The head of a page</p>
+    <header class="sg-head">
+      <p class="sg-kicker">Compendium</p>
+      <h1 id="sg-h1">Institutions</h1>
+      <p class="sg-deck">Every institution the simulator can generate, and what selects it.</p>
+    </header>
+  </section>
+
+  <section class="sg-block">
+    <p class="sg-specimen-label">3. Reading prose, with a link</p>
+    <div class="sg-prose">
+      <p>Homebrew rarely dies for want of ideas. It dies of bookkeeping. A world of thirty places needs thirty economies, thirty casts of people with reasons and thirty histories, all of it remembered a year later when the party doubles back. Here that work is done and kept true. You set the frame: the land, the trade, the trouble, what the place cares about.</p>
+      <p>Name it. Reroll the draft if it does not fit. Keep your own notes beside it. With <a href="/pricing">Cartographer</a>, rename anyone in it, add your own institutions and gods, and link your towns as neighbours.</p>
+    </div>
+  </section>
+
+  <section class="sg-block" aria-labelledby="plans">
+    <hr class="sg-rule">
+    <p class="sg-specimen-label">4. The hairline rule (above) and the section head. 5. The ruled table, with the tick and its key</p>
+    <h2 id="plans">What each plan includes</h2>
+    <div class="sg-table-wrap">
+      <table class="sg-table">
+        <thead>
+          <tr><th scope="col">Capability</th><th scope="col" class="sg-num">Free</th><th scope="col" class="sg-num">Cartographer</th></tr>
+        </thead>
+        <tbody>
+          <tr class="sg-group"><th scope="rowgroup" colspan="3">World generation</th></tr>
+          <tr><th scope="row">Every settlement size</th><td class="sg-num"><span class="sg-tick" aria-hidden="true"></span><span class="sg-vh">Included</span></td><td class="sg-num"><span class="sg-tick" aria-hidden="true"></span><span class="sg-vh">Included</span></td></tr>
+          <tr><th scope="row">Library saves</th><td class="sg-num">3 saves</td><td class="sg-num">unlimited</td></tr>
+          <tr><th scope="row">Custom gods, guilds, and goods</th><td class="sg-num">Not included</td><td class="sg-num"><span class="sg-tick" aria-hidden="true"></span><span class="sg-vh">Included</span></td></tr>
+          <tr class="sg-group"><th scope="rowgroup" colspan="3">Exports</th></tr>
+          <tr><th scope="row">The settlement export bundle</th><td class="sg-num">$2.99 per settlement</td><td class="sg-num">included</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sg-key"><span class="sg-tick" aria-hidden="true"></span>Included</p>
+  </section>
+
+  <section class="sg-block">
+    <p class="sg-specimen-label">6. The field list</p>
+    <h3>Subsistence farming</h3>
+    <div class="sg-prose"><p>Each household farms just enough land to feed itself.</p></div>
+    <dl class="sg-fields">
+      <div><dt>Size</dt><dd>Thorp</dd></div>
+      <div><dt>Priority slider</dt><dd>Economy</dd></div>
+      <div><dt>Backing</dt><dd>Noble, Government</dd></div>
+      <div><dt>Services</dt><dd>Surplus sale</dd></div>
+      <div><dt>Flows into</dt><dd>Honey and beeswax, Foraged goods, Date export, Palm sugar, Preserved fruit</dd></div>
+    </dl>
+  </section>
+
+  <section class="sg-block">
+    <p class="sg-specimen-label">7. The action row: one gold action, a plain second action</p>
+    <p class="sg-actions">
+      <a class="sg-btn sg-btn--main" href="/create">New settlement</a>
+      <a class="sg-btn sg-btn--plain" href="/signin">Sign in</a>
+    </p>
+  </section>
+
+  <section class="sg-block">
+    <p class="sg-specimen-label">8. The form field: label above, the "?" mark, one help line, the focus mark</p>
+    <div class="sg-field">
+      <p class="sg-field-label"><label for="sg-culture">Cultural tradition</label><button type="button" class="sg-q" aria-label="Help: Cultural tradition" aria-describedby="sg-culture-help">?</button></p>
+      <select id="sg-culture" aria-describedby="sg-culture-help">
+        <option>Random</option><option>Mixed</option><option>Germanic-inspired</option><option>Latin-inspired</option>
+        <option>Celtic-inspired</option><option>Arabic-inspired</option><option>Norse-inspired</option><option>Slavic-inspired</option>
+        <option>East-Asian-inspired</option><option>Mesoamerican-inspired</option><option>South-Asian-inspired</option>
+        <option>Steppe-inspired</option><option>Greek-inspired</option>
+      </select>
+      <p class="sg-help-line" id="sg-culture-help">Sets names and a local design grammar for built form, civic life, foodways, exchange, worship, and defense, with modest institution likelihoods.</p>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <p class="sg-specimen-label">9. Folded filters: headings that open, the filters now applied, and "Clear all"</p>
+    <div class="sg-filters">
+      <p class="sg-applied"><span>Filters: Village, Riverside</span><button type="button" class="sg-linkbtn">Clear all</button></p>
+      <details open>
+        <summary>Tier</summary>
+        <ul>
+          <li><label><input type="checkbox"> Thorpe</label></li>
+          <li><label><input type="checkbox"> Hamlet</label></li>
+          <li><label><input type="checkbox" checked> Village</label></li>
+          <li><label><input type="checkbox"> Town</label></li>
+          <li><label><input type="checkbox"> City</label></li>
+          <li><label><input type="checkbox"> Metropolis</label></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Terrain</summary>
+        <ul>
+          <li><label><input type="checkbox"> Plains</label></li><li><label><input type="checkbox"> Hills</label></li>
+          <li><label><input type="checkbox"> Forest</label></li><li><label><input type="checkbox" checked> Riverside</label></li>
+          <li><label><input type="checkbox"> Coastal</label></li><li><label><input type="checkbox"> Mountain</label></li>
+          <li><label><input type="checkbox"> Desert</label></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Magic</summary>
+        <ul><li><label><input type="checkbox"> None</label></li><li><label><input type="checkbox"> Low</label></li><li><label><input type="checkbox"> Medium</label></li><li><label><input type="checkbox"> High</label></li></ul>
+      </details>
+      <details>
+        <summary>Prosperity</summary>
+        <ul><li><label><input type="checkbox"> Struggling</label></li><li><label><input type="checkbox"> Poor</label></li><li><label><input type="checkbox"> Moderate</label></li><li><label><input type="checkbox"> Comfortable</label></li><li><label><input type="checkbox"> Prosperous</label></li><li><label><input type="checkbox"> Wealthy</label></li></ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="sg-block">
+    <p class="sg-specimen-label">10. The plate: a picture in the house border ring, with its caption</p>
+    <figure class="sg-plate">
+      <div class="sg-plate-ring"><img src="/backgrounds/thorpe.webp" alt="" width="1376" height="768"></div>
+      <figcaption>Basic Generate. Character + foundations. The rest is rolled.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sg-block" aria-labelledby="founding">
+    <p class="sg-specimen-label">11. The card at tone +1, three in a row</p>
+    <h2 id="founding">Founding Worlds</h2>
+    <ul class="sg-cards">
+      <li class="sg-card">
+        <h3>Cnocby</h3>
+        <p class="sg-card-meta">Village · Mountain</p>
+        <p>A mountain village on a through road, where the good timber has been cut faster than it can grow back, and the farms, the common grazing and the mill keep the place.</p>
+        <p><a href="/create">Visit Cnocby</a></p>
+      </li>
+      <li class="sg-card">
+        <h3>Mossgate</h3>
+        <p class="sg-card-meta">Town · Coastal</p>
+        <p>A harbour town with docks and a harbour master, where the merchant guilds and the religious authorities both hold power.</p>
+        <p><a href="/create">Visit Mossgate</a></p>
+      </li>
+      <li class="sg-card">
+        <h3>Black Crag</h3>
+        <p class="sg-card-meta">City · Mountain</p>
+        <p>A mountain city built on iron, where the merchant guilds hold power and the mines now give up too little ore.</p>
+        <p><a href="/create">Visit Black Crag</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sg-block">
+    <p class="sg-specimen-label">12. The ruled list, with an index at its head</p>
+    <nav class="sg-index" aria-label="Compendium">
+      <a href="#sg-world">The world</a>
+      <a href="#sg-works">How it works</a>
+    </nav>
+    <p class="sg-roll-group" id="sg-world">The world</p>
+    <ul class="sg-roll">
+      <li><a href="/compendium">Tiers &amp; Routes</a><span class="sg-num">6</span></li>
+      <li><a href="/compendium">Powers</a><span class="sg-num">30</span></li>
+      <li><a href="/compendium/institutions">Institutions</a><span class="sg-num">282</span></li>
+      <li><a href="/compendium">Calamity</a><span class="sg-num">4</span></li>
+      <li><a href="/compendium">Neighbour System</a><span class="sg-num">8</span></li>
+    </ul>
+    <p class="sg-roll-group" id="sg-works">How it works</p>
+    <ul class="sg-roll">
+      <li><a href="/compendium">Operations</a><span class="sg-num">158</span></li>
+      <li><a href="/compendium">Living World</a><span class="sg-num">21</span></li>
+    </ul>
+  </section>
+
+  <section class="sg-block">
+    <p class="sg-specimen-label">13. The notice</p>
+    <p class="sg-notice">Free anonymous generations are capped at town size. <a href="/signin">Sign in</a> to push further.</p>
+  </section>
+
+</div>

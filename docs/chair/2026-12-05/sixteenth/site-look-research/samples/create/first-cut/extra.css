@@ -1,0 +1,92 @@
+/* extra.css: sample 4 (Create). Devices the grammar lacks, from the house's tokens alone. Scoped under .sg.
+   Proposed additions (named in the report): A. the choice chip (and the two-way mode switch built from it);
+   B. the field grid (two columns of form fields at desk, one on a phone); C. the text input, drawn as the grammar's select;
+   D. the folded section (a heading that opens, with its hint at the right); E. one hue for the priority sliders.
+   Nothing rounded, no shadow, no gradient, no stripe, no motion. */
+
+/* A. THE CHOICE CHIP: an instrument (OC: things operated are machined, quiet instruments). Square, hairline-strong edge,
+      the instrument face; the chosen chip is inked (fill --oc-ink-strong, letters in the page tone). No tick glyph. */
+.sg .cr-chips { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); margin: 0 0 var(--space-4, 16px); padding: 0; list-style: none; }
+.sg .cr-chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-2, 8px) var(--space-4, 16px);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.2;
+  color: var(--oc-btn-ink, #2C2210); background: var(--oc-btn-fill, #F4EAD0);
+  border: 1px solid var(--oc-btn-border, #A6863C); border-radius: 0; cursor: pointer;
+}
+.sg .cr-chip[aria-pressed="true"] { background: var(--oc-ink-strong, #2C2210); color: var(--sem-page-bg, #FBF5E6); border-color: var(--oc-ink-strong, #2C2210); }
+.sg .cr-group { margin: 0 0 var(--space-2, 8px); color: var(--oc-ink-strong, #2C2210); }
+.sg .cr-modes { display: flex; gap: 0; margin: 0 0 var(--space-7, 32px); }
+.sg .cr-modes .cr-chip + .cr-chip { border-left: 0; }
+
+/* B. THE FIELD GRID */
+.sg .cr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6, 24px) var(--space-7, 32px); max-width: 58.875rem; }
+.sg .cr-grid .sg-field { max-width: none; }
+.sg .cr-wide { grid-column: 1 / -1; }
+@media (max-width: 600px) { .sg .cr-grid { grid-template-columns: 1fr; } }
+
+/* C. THE TEXT INPUT, drawn as the grammar draws the select */
+.sg .sg-field input[type="text"], .sg .sg-field input[type="search"] {
+  display: block; width: 100%; min-height: 44px; padding: var(--space-2, 8px) var(--space-3, 12px);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong, #2C2210);
+  background: var(--sem-page-bg, #FBF5E6); border: 1px solid var(--oc-btn-border, #A6863C); border-radius: 0;
+  -webkit-appearance: none; appearance: none;
+}
+.sg .sg-field input::placeholder { color: var(--oc-ink-secondary, #6B5340); opacity: 1; }
+.sg .sg-field .cr-sub { font-weight: 400; color: var(--oc-ink-secondary, #6B5340); margin-left: 0.35em; }
+
+/* D. THE FOLDED SECTION: a native details; its heading in the label voice; the hint at the right in ink-secondary */
+.sg .cr-folds { max-width: 58.875rem; }
+.sg .cr-fold { border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .cr-fold:last-child { border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .cr-fold > summary { display: flex; align-items: center; gap: var(--space-3, 12px); min-height: 44px; padding: var(--space-3, 12px) 0; cursor: pointer; color: var(--oc-ink-strong, #2C2210); list-style: none; }
+.sg .cr-fold > summary::-webkit-details-marker { display: none; }
+.sg .cr-fold > summary::before { content: ""; width: 0; height: 0; border-left: 6px solid var(--oc-ink-strong, #2C2210); border-top: 5px solid transparent; border-bottom: 5px solid transparent; flex: none; }
+.sg .cr-fold[open] > summary::before { border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--oc-ink-strong, #2C2210); border-bottom: 0; }
+.sg .cr-hint { margin-left: auto; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary, #6B5340); }
+.sg .cr-fold-body { padding: 0 0 var(--space-6, 24px); }
+.sg .cr-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2, 8px) var(--space-4, 16px); margin: var(--space-3, 12px) 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; }
+.sg .cr-tools .sg-linkbtn { min-height: 32px; }
+.sg .cr-tools .cr-chips { margin: 0; }
+.sg .cr-tools .cr-chip { min-height: 32px; padding: var(--space-1, 4px) var(--space-3, 12px); }
+.sg .cr-quiet { color: var(--oc-ink-secondary, #6B5340); }
+.sg .cr-rowbtn { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+@media (max-width: 600px) { .sg .cr-tools .sg-linkbtn, .sg .cr-tools .cr-chip { min-height: 44px; } }
+
+/* E. ONE HUE FOR THE FIVE SLIDERS: the ink of the instruments, in place of five accents (decision 7) */
+.sg .cr-sliders { max-width: 44rem; margin: 0; }
+.sg .cr-slider { display: grid; grid-template-columns: 7rem 1fr 8rem; align-items: center; gap: var(--space-4, 16px); min-height: 32px; }
+.sg .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong, #2C2210); }
+.sg .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body, #4A3B22); font-variant-numeric: tabular-nums lining-nums; }
+.sg .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong, #2C2210); opacity: 0.45; } /* the track alone is dimmed while Random rolls; the words stay at full ink */
+
+/* The product's two-voice lines and the main button's place */
+.sg .cr-section { margin: 0 0 var(--space-8, 48px); }
+.sg .cr-section > h2 { margin-bottom: var(--space-2, 8px); }
+.sg .cr-section > .sg-help-line { margin: 0 0 var(--space-5, 20px); }
+.sg .cr-after { margin: var(--space-3, 12px) 0 0; font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 16px; color: var(--oc-ink-body, #4A3B22); }
+.sg .cr-place { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2, 8px) var(--space-4, 16px); }
+.sg .cr-place h3 { margin: 0; }
+
+/* The purple skin on a locked purchase button, drawn as the product draws it (Button.jsx data-skin="launch"), held still:
+   the shimmer's motion is left out. The gold letters are the product's own background-clip text. */
+.sg .cr-launch {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 8px 4px 12px;
+  border: 1px solid #4A3A8C; border-radius: 4px; cursor: not-allowed;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 800; white-space: nowrap;
+  color: transparent;
+  background-image: linear-gradient(100deg, #D9B566 0%, #F3E7C6 45%, #D9B566 62%, #D9B566 100%), linear-gradient(180deg, #3C3365 0%, #2B2158 42%, #1C1540 100%);
+  background-size: 220% 100%, 100% 100%; background-repeat: no-repeat; -webkit-background-clip: text, border-box; background-clip: text, border-box;
+}
+.sg .cr-launch span { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; background: #F3E7C6; color: #6A511F; font-size: 14px; font-weight: 700; margin-left: 6px; }
+
+/* Which blocks a phone shows: Advanced on a phone keeps the product's own split (LayeredConfigurationPanel.jsx:211-218) */
+.sg .cr-phone { display: none; }
+@media (max-width: 600px) { .sg .cr-desk { display: none; } .sg .cr-phone { display: block; } .sg .cr-chip.cr-phone { display: inline-flex; } }
+
+/* The "?" mark as Create draws it today: not the circled InfoPill but HelpPopover's ghost button (compendium/HelpPopover.jsx:75-85),
+   a bare "?" in gold-700, Nunito 800, 11 px at desk and 12 px on a phone (measured on the built page), 32 and 44 px tall. */
+.sg .cr-q { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 6px; margin-left: 2px;
+  border: 1px solid transparent; border-radius: 4px; background: none; cursor: help;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 11px; font-weight: 800; line-height: 1; color: var(--color-gold-700, #8C6F32); }
+.sg .sg-field .sg-field-label { min-height: 32px; margin-bottom: var(--space-1, 4px); }
+@media (max-width: 600px) { .sg .cr-q { min-height: 44px; font-size: 12px; } .sg .sg-field .sg-field-label { min-height: 44px; } }

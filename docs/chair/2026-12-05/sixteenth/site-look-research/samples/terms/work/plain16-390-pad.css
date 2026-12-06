@@ -1,0 +1,2 @@
+/* plain16-390: terms-new.css plus only this: side padding of the reading column cut from 16 px to 8 px (main keeps its own 12 px) */
+main#main-content > div:has(> [role="note"]) { padding-left: 8px !important; padding-right: 8px !important; }

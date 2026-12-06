@@ -1,0 +1,14 @@
+# Sample 2, Pricing: the chair's rulings on the first cut (for its second pass)
+
+The first cut was looked at by the chair at 1440 (whole page) and 390 (first four screens). The ruled table, the one gold action, the line beside the button to buy, the packs and the task menu as ruled tables are accepted. Changes ordered:
+
+1. THE FOUNDER IS NOT A COLUMN. A chair cannot be bought, and its column says the Cartographer's twice. Two plan columns: Wanderer, Cartographer. The Founder Charter keeps its own short section under the table, with its line, its action as the page prints it today and the Hall's link. "30 with the chair" leaves with the column.
+2. THE PHONE PRINTS THE SAME TABLE, not one list per plan (the first cut ran about nine screens and printed 17 rows three times). At 390: the row's label and two value columns, ticks with their key; "Not included" in words may wrap. Where a value cannot fit, the label takes its own line above the two values. No sideways scroll.
+3. THE OPENING LINE IS TODAY'S, ONCE, IN THE HOUSE'S WORDS (decision 4): "Forge a settlement in seconds. Then run the region for years." The sign the study marked was the phrase printed twice; the cards that repeated it are gone. Form B ("roughly 10 to 20 seconds") goes to `alt/`: it breaks the line's two beats, and no measured time stands behind the figure.
+4. THE SENTENCE ON A REALM SET TO LIVING sits with the Simulation rows it explains, not after the AI group.
+5. ONE OF THE TWO: the sentence "Every tier runs the same simulation. The engine itself is never tier-gated." stays; the row "The full deterministic engine" (a tick in every column) goes.
+6. THE SURVEYOR SECTION, by cutting only: the prose list of its tasks goes (the task menu under it is that list), and so does "It proposes; only the engine writes canon." (the page's head says it). The line on bringing your own key stays. The task menu and "What a month actually costs" stay: the budget of 564 words is a guide, and these two carry points nothing else carries.
+7. ACCEPTED AS BUILT: the discounts' two marks cut; the tick's key above the table; "Billed monthly. Cancel at any time; access continues to the end of the period paid for." beside Subscribe; "A one-time purchase." under the packs.
+8. STILL THE OWNER'S FACT, marked NEW and UNPROVEN on the words table: "Prices are in US dollars. No tax is added at checkout."
+9. NEW words for his veto, as the builder listed them: the table heads "Pack", "Each", "Task", "Estimate", "Price"; "Narrative credits included".
+10. The pictures are taken again on the ground the owner picks (the wash at his strength).

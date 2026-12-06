@@ -1,0 +1,77 @@
+/* extra.css: sample 6, the landing. Injected after site-grammar.css by work/land.cjs.
+   Values are the house's tokens (named beside each). Nothing rounded, no shadow, no gradient, no motion.
+   One device here is not in the grammar and is proposed as an addition: THE ROAD (block 3). */
+
+/* ---------------------------------------------------------------- 1. the first screen (both widths) */
+/* The free line and its pointer to prices: 14 px, the working floor (decision 5); the pointer is a link in the line's own ink */
+main#main-content .lp-free { font-size: 14px !important; }
+main#main-content .lp-price, main#main-content .lp-price:visited {
+  color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; font-weight: 700;
+}
+main#main-content .lp-price:hover { color: var(--sem-page-bg, #FBF5E6); }
+
+/* ---------------------------------------------------------------- 2. the desk's journey */
+/* Plates in hairline frames: the panels and artifact cards keep their place on the road; their frame is the hairline */
+main#main-content [data-lp-plate] { border-color: var(--oc-ink-hairline, #C8B89A); }
+/* The waypoint labels: the grammar's label voice (Nunito 700 capitals at 14), on paper, square */
+main#main-content .lp-way {
+  font-family: 'Nunito', system-ui, sans-serif !important; font-size: 14px !important; font-weight: 700 !important;
+  letter-spacing: 0.06em !important; color: var(--oc-ink-body, #4A3B22) !important;
+  background: var(--sem-page-bg, #FBF5E6) !important; border: 1px solid var(--oc-ink-hairline, #C8B89A) !important;
+}
+.sf-landing-scene-dark main#main-content .lp-way, main#main-content .sf-landing-scene-dark .lp-way { background: var(--sem-page-bg, #FBF5E6) !important; }
+/* "Cartographer" beside the Realm's waypoint: what is paid is purple (item 7), in words */
+main#main-content .lp-way + .lp-way { color: var(--color-launch-700, #4A3A8C) !important; }
+/* The three "Visit" buttons: the product's secondary drawing (Button.jsx VARIANTS.secondary) */
+main#main-content .lp-plainbtn {
+  background: var(--oc-btn-fill, #F4EAD0) !important; color: var(--oc-btn-ink, #2C2210) !important;
+  border: 1px solid var(--oc-btn-border, #A6863C) !important;
+}
+main#main-content .lp-plainface {
+  background: var(--oc-btn-fill, #F4EAD0) !important; color: var(--oc-btn-ink, #2C2210) !important;
+  border: 1px solid var(--oc-btn-border, #A6863C) !important;
+}
+/* The tier strip on the closing painting: paper plates with ink type (no live text on a painting) */
+main#main-content .lp-tier {
+  background: var(--sem-page-bg, #FBF5E6) !important; border: 1px solid var(--oc-ink-hairline, #C8B89A) !important;
+}
+main#main-content .lp-tier, main#main-content .lp-tier div { color: var(--oc-ink-body, #4A3B22) !important; }
+main#main-content .lp-tier > div:first-child > span:first-child { color: var(--oc-ink-deepest, #1B1408) !important; }
+main#main-content .lp-tier > div:first-child > span:not(:first-child),
+main#main-content .lp-tier > div:first-child > span:not(:first-child) span { color: var(--oc-ink-secondary, #6B5340) !important; font-size: 14px !important; }
+/* The closing heading: the line that was under it, at the size of the other headings of the road */
+main#main-content .lp-closer-h { font-size: 34px !important; margin-bottom: var(--space-6, 24px) !important; max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
+
+/* ---------------------------------------------------------------- 3. THE ROAD (proposed addition), phone only */
+/* The waypoints as a vertical strip (DC:42): one oxblood rule down the left (structure, item 7), a square station
+   on it at each stop, the stop's label in the grammar's label voice. It reads no sheet edge and no width. */
+.lp-road-root.sg { padding: 0 0 calc(var(--space-8, 48px) + 44px); background: var(--sem-page-bg, #FBF5E6); } /* 44: the pinned phone bar */
+.lp-road-root .lp-road-sheet { border-top: 0; }
+.lp-road { list-style: none; margin: 0; padding: 0 0 0 var(--space-6, 24px); border-left: 2px solid var(--oc-rubric, #8B2E2E); }
+.lp-stop { position: relative; padding: 0 0 var(--space-8, 48px); }
+.lp-stop--end { padding-bottom: 0; }
+.lp-stop::before {              /* the station: a square on the road, nothing rounded */
+  content: ""; position: absolute; left: calc(-1 * var(--space-6, 24px) - 6px); top: 4px;
+  width: 10px; height: 10px; background: var(--oc-rubric, #8B2E2E);
+}
+.lp-stop-label {
+  margin: 0 0 var(--space-2, 8px); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-rubric, #8B2E2E);   /* 14, as the desk's waypoint labels */
+}
+.lp-paid { margin-left: var(--space-2, 8px); color: var(--color-launch-700, #4A3A8C); }
+.lp-road h2 { font-size: 22px; }
+.lp-road .sg-prose p { margin-bottom: var(--space-3, 12px); }
+/* the sample town: a plate (device 10) holding its own words */
+.lp-town { margin: var(--space-4, 16px) 0 var(--space-4, 16px); }
+.lp-town-ring { border: 1px solid var(--oc-ink-hairline, #C8B89A); padding: var(--space-4, 16px); background: var(--parchment-step-card, #F4EAD0); }
+.lp-town h3 { margin: 0 0 var(--space-1, 4px); }
+.lp-town-meta { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary, #6B5340); }
+.lp-town-meta:first-letter { text-transform: uppercase; }
+.lp-town-prose { margin: var(--space-3, 12px) 0 0; font-size: 16px; }
+.lp-exact { margin-top: var(--space-4, 16px); }
+.lp-end { margin-top: var(--space-5, 20px); }
+.lp-full { margin: var(--space-4, 16px) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; }
+@media (min-width: 601px) { .lp-road-root { display: none; } }
+/* a link that stands alone on its line is a 44 px target on a phone (OC 7) */
+.lp-road .sg-prose a, .lp-full a { display: inline-flex; align-items: center; min-height: 44px; }
+.lp-full { margin-top: var(--space-2, 8px); }

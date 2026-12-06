@@ -1,0 +1,15 @@
+/* first-in.css: item 7. At 390 the signed-in gauge keeps its six stations on one row in place of today's wrap
+   (P17). The stations share the row; their names alternate between two lines below the rule, so each name has the
+   width of two stations, as figures alternate on a scale rule. The figures rise from 10 px to the phone's chrome
+   floor of 12 px. Nothing else on the screen changes. */
+@media (max-width: 600px) {
+  [role="group"][aria-label="Settlement size"] { flex-wrap: nowrap !important; }
+  [role="group"][aria-label="Settlement size"] > .sf-gauge-station { min-width: 0 !important; padding-left: 0 !important; padding-right: 0 !important; overflow: visible; }
+  [role="group"][aria-label="Settlement size"] > .sf-gauge-station > div { display: flex; justify-content: center; white-space: nowrap; }
+  [role="group"][aria-label="Settlement size"] > .sf-gauge-station > div:last-child { font-size: 12px !important; }
+  [role="group"][aria-label="Settlement size"] > .sf-gauge-station:nth-child(even) > svg { margin-bottom: 38px !important; }
+  /* a hairline leader from each lower station's mark down to its name, in the rule's own gold-700 */
+  [role="group"][aria-label="Settlement size"] > .sf-gauge-station:nth-child(even) > div:nth-of-type(1) { position: relative; }
+  [role="group"][aria-label="Settlement size"] > .sf-gauge-station:nth-child(even) > div:nth-of-type(1)::before {
+    content: ""; position: absolute; left: 50%; top: -36px; height: 30px; border-left: 1px solid var(--color-gold-700, #8C6F32); }
+}

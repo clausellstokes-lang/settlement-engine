@@ -1,0 +1,56 @@
+/* extra.css: sample 2, Pricing. Additions to the site grammar, each from the house's tokens alone and each
+   reported as a proposed addition. Everything is scoped under .sg .pr. Nothing reads the sheet's edge. */
+
+/* A. The plan table: the ruled table (device 5) at the working width, four columns. Plan columns are set
+   left so that a price, a button and a tick share one left edge. */
+.sg .pr-plans { max-width: none; table-layout: fixed; }
+.sg .pr-plans thead th:first-child { width: 31%; }
+.sg .pr-plans td { padding-right: var(--space-6, 24px); }
+.sg .pr-fig { font-variant-numeric: tabular-nums lining-nums; }
+.sg .pr-plans thead th:not(:first-child) { color: var(--oc-ink-strong, #2C2210); }  /* the plan names, the columns' own heads */
+
+/* B. The price row: the figure in the reading serif at display-m, its unit in the label face at 14. */
+.sg .pr-price { font-family: 'Lora', Georgia, serif; font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--oc-ink-deepest, #1B1408); }
+.sg .pr-per { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.sg .pr-standing { font-family: 'Lora', Georgia, serif; font-size: 16px; font-style: italic; color: var(--oc-ink-body, #4A3B22); }
+.sg .pr-price-row th, .sg .pr-price-row td { vertical-align: baseline; padding-top: var(--space-4, 16px); }
+.sg .pr-act-row td { vertical-align: top; padding-bottom: var(--space-5, 20px); }
+.sg .pr-wide { width: 100%; }
+
+/* C. The terms beside a button to buy: when the charge falls and how to stop it. Working text, 14 px. */
+.sg .pr-terms { margin: var(--space-2, 8px) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body, #4A3B22); white-space: normal; }
+.sg .pr-key-top { margin: 0 0 var(--space-3, 12px); }
+
+/* Spacing inside a section (the grammar's own steps). */
+.sg .pr-after { margin-top: var(--space-4, 16px); }
+.sg .pr-gap { margin: var(--space-2, 8px) 0 0; }
+.sg .pr-h3-gap { margin-top: var(--space-7, 32px); }
+.sg .pr-ai { margin: 0 0 var(--space-3, 12px); color: var(--oc-ink-secondary, #6B5340); }
+.sg .pr-packs, .sg .pr-tasks { max-width: 44rem; }
+.sg .pr-packs .pr-buy { width: 15rem; padding-right: 0; padding-left: var(--space-6, 24px); }
+.sg .pr-packs td, .sg .pr-packs th { vertical-align: middle; }
+
+/* D. Folded questions: the native details of device 9, its hairlines, with the question in the reading serif. */
+.sg .pr-faq { max-width: var(--sg-read); }
+.sg .pr-faq details { border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .pr-faq details:last-of-type { border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .pr-faq summary { display: list-item; cursor: pointer; min-height: 44px; padding: var(--space-3, 12px) 0; font-weight: 700; color: var(--oc-ink-strong, #2C2210); }
+.sg .pr-faq details p { margin: 0 0 var(--space-4, 16px); }
+
+/* E. The phone form: one plan to a screen. The table gives way to one ruled list a plan (device 12). */
+.sg .pr-phone { display: none; }
+@media (max-width: 600px) {
+  .sg .pr-desk { display: none; }
+  .sg .pr-phone { display: block; }
+  .sg .pr-key-top { display: none; }               /* the phone form prints its values in words */
+  .sg .pr-plan { padding: var(--space-6, 24px) 0 var(--space-7, 32px); border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }
+  .sg .pr-plan h3 { margin: 0 0 var(--space-1, 4px); font-size: 22px; }
+  .sg .pr-plan-price { margin: 0 0 var(--space-4, 16px); }
+  .sg .pr-plan-act { margin: 0 0 var(--space-6, 24px); }
+  .sg .pr-plan-act .sg-btn { width: 100%; }
+  .sg .pr-plan .sg-roll { margin-bottom: var(--space-4, 16px); }
+  .sg .pr-plan .sg-roll .sg-num { text-align: right; flex: 0 0 auto; max-width: 45%; font-size: 14px; }
+  .sg .pr-plan .sg-roll li > span:first-child { font-size: 16px; }
+  .sg .pr-packs .pr-buy { width: auto; padding-left: var(--space-4, 16px); }
+}
+.sg .pr-packs tbody th { white-space: nowrap; }

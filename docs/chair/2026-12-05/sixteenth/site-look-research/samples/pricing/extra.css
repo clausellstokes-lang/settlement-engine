@@ -1,0 +1,75 @@
+/* extra.css: sample 2, Pricing. Additions to the site grammar, each from the house's tokens alone and each
+   reported as a proposed addition. Everything is scoped under .sg .pr. Nothing reads the sheet's edge. */
+
+/* A. The plan table: the ruled table (device 5), two plan columns (ruling 1). Plan columns are set left so that a
+   price, a button and a tick share one left edge. 50rem lets the locked Subscribe button hold its label and its
+   "Available at launch" mark on one line. */
+.sg .pr-plans { max-width: 50rem; table-layout: fixed; }
+.sg .pr-plans thead th:first-child { width: 38%; }
+.sg .pr-plans td { padding-right: var(--space-6, 24px); }
+.sg .pr-fig { font-variant-numeric: tabular-nums lining-nums; }
+.sg .pr-plans thead th:not(:first-child) { color: var(--oc-ink-strong, #2C2210); }  /* the plan names, the columns' own heads */
+/* The realm sentence sits with the Simulation rows it explains (ruling 4): prose under the group's head. */
+.sg .pr-note td { padding: var(--space-3, 12px) 0; }
+.sg .pr-note p { margin: 0; max-width: var(--sg-read); font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
+
+/* B. The price row: the figure in the reading serif at display-m, its unit in the label face at 14. */
+.sg .pr-price { font-family: 'Lora', Georgia, serif; font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--oc-ink-deepest, #1B1408); }
+.sg .pr-per { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
+.sg .pr-standing { font-family: 'Lora', Georgia, serif; font-size: 16px; font-style: italic; color: var(--oc-ink-body, #4A3B22); }
+.sg .pr-price-row th, .sg .pr-price-row td { vertical-align: baseline; padding-top: var(--space-4, 16px); }
+.sg .pr-act-row td { vertical-align: top; padding-bottom: var(--space-5, 20px); }
+.sg .pr-wide { width: 100%; }
+
+/* C. The terms beside a button to buy: when the charge falls and how to stop it. Working text, 14 px. */
+.sg .pr-terms { margin: var(--space-2, 8px) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body, #4A3B22); white-space: normal; }
+.sg .pr-key-top { margin: 0 0 var(--space-3, 12px); }
+
+/* C2. The Hall's link as the page draws it: the product's ghost Button (Button.jsx variant ghost, size sm, read
+   from the built page): no fill, no edge, ink-strong, Nunito 800, 44 px tall, 4 px corner. Label at 14 px (W-48). */
+.sg .pr-ghost, .sg .pr-ghost:visited { display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: var(--space-1, 4px) var(--space-2, 8px); border: 1px solid transparent; border-radius: 4px; background: transparent;
+  color: var(--oc-ink-strong, #2C2210); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 800;
+  white-space: nowrap; text-decoration: none; }
+
+/* Spacing inside a section (the grammar's own steps). */
+.sg .pr-after { margin-top: var(--space-4, 16px); }
+.sg .pr-gap { margin: var(--space-2, 8px) 0 0; }
+.sg .pr-h3-gap { margin-top: var(--space-7, 32px); }
+.sg .pr-ai { margin: 0 0 var(--space-3, 12px); color: var(--oc-ink-secondary, #6B5340); }
+.sg .pr-packs, .sg .pr-tasks { max-width: 44rem; }
+.sg .pr-packs .pr-buy { width: 15rem; padding-right: 0; padding-left: var(--space-6, 24px); }
+.sg .pr-packs td, .sg .pr-packs th { vertical-align: middle; }
+
+/* D. Folded questions: the native details of device 9, its hairlines, with the question in the reading serif. */
+.sg .pr-faq { max-width: var(--sg-read); }
+.sg .pr-faq details { border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .pr-faq details:last-of-type { border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
+.sg .pr-faq summary { display: list-item; cursor: pointer; min-height: 44px; padding: var(--space-3, 12px) 0; font-weight: 700; color: var(--oc-ink-strong, #2C2210); }
+.sg .pr-faq details p { margin: 0 0 var(--space-4, 16px); }
+
+/* E. The phone form (ruling 2): THE SAME TABLE. The row's label and two value columns; the tick with its key.
+   Where a value cannot fit beside the label (the locked Subscribe button with its mark; "$2.99 per settlement"),
+   the row is marked .pr-stack and its label takes its own line above the two values, which then share the width.
+   The table's parts are laid out as grids here so a stacked row can span; the table elements and scopes stay. */
+@media (max-width: 600px) {
+  .sg .pr-plans, .sg .pr-plans thead, .sg .pr-plans tbody { display: block; width: 100%; max-width: none; }
+  .sg .pr-plans tr { display: grid; grid-template-columns: minmax(0, 1fr) 112px 108px; align-items: baseline;
+    border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
+  .sg .pr-plans th, .sg .pr-plans td { display: block; border-bottom: 0; padding: var(--space-3, 12px) var(--space-2, 8px) var(--space-3, 12px) 0; min-width: 0; }
+  .sg .pr-plans tr > :last-child { padding-right: 0; }
+  .sg .pr-plans thead th:first-child { width: auto; }
+  .sg .pr-plans tbody th { font-size: 14px; line-height: 1.4; }
+  .sg .pr-plans td { font-size: 14px; line-height: 1.4; }
+  .sg .pr-plans .sg-group th, .sg .pr-note td { grid-column: 1 / -1; }
+  .sg .pr-plans .sg-group th { font-size: 12px; }
+  .sg .pr-price { font-size: 20px; }
+  .sg .pr-price-row td .pr-per { display: block; }
+  .sg .pr-plans tr.pr-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2, 8px); }
+  .sg .pr-plans tr.pr-stack > th { grid-column: 1 / -1; padding-bottom: 0; }
+  .sg .pr-plans tr.pr-stack > td { padding-top: var(--space-2, 8px); padding-right: 0; }
+  .sg .pr-act-row > th { display: none; }   /* its label is for a screen reader only; the row is the buttons */
+  .sg .pr-act-row > td { padding-top: var(--space-1, 4px); }
+  .sg .pr-packs .pr-buy { width: auto; padding-left: var(--space-4, 16px); }
+}
+.sg .pr-packs tbody th { white-space: nowrap; }

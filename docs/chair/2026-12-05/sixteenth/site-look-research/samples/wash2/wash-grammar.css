@@ -1,0 +1,7 @@
+/* wash-grammar.css: the wash in place of the grammar's block 1 (THE SHEET), for the grammar specimen mounted on
+   the Pricing shell. Injected after site-grammar.css, css/wash-pricing-A.css and wash.css. The sheet keeps its
+   box and padding (942 px of content, 48 px padding = the core's margin) but loses its paper and hairline: the
+   paper is main::before, the wash. The grammar zeroes main's padding, so the head and foot room sits on .sg. */
+main#main-content { --frame-max: 1040px; --wash-m: 0px; --main-px: 24px; }
+.sg { padding: calc(var(--wash-band) + var(--wash-dt)) var(--space-6, 24px) calc(var(--wash-db) + var(--wash-fband)) !important; }
+.sg-sheet { background: transparent !important; border: 0 !important; }

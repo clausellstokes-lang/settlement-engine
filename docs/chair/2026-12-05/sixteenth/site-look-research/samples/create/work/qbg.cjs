@@ -1,0 +1,10 @@
+const { chromium } = require('/opt/node-tools/node_modules/playwright');
+const AUTH = { user: { id: 'mock-house-free', email: 'gm@example.test', user_metadata: {} }, session: { access_token: 'mock-token' }, tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false };
+(async () => { const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript((a) => { if (sessionStorage.getItem('__i')) return; sessionStorage.setItem('__i','1'); localStorage.clear(); localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); }, AUTH);
+  const p = await ctx.newPage(); await p.route(/^https?:\/\/(?!(localhost|127\.0\.0\.1)(:\d+)?\/)/, (r) => r.abort());
+  await p.goto('http://localhost:4180/create'); await p.waitForTimeout(3500);
+  await p.getByRole('button', { name: /Basic Generate/i }).first().click(); await p.waitForTimeout(1500);
+  console.log(JSON.stringify(await p.evaluate(() => Array.from(document.querySelectorAll('main button')).filter(b => b.innerText.trim()==='?').map(b => { let e=b, bg; while (e) { bg=getComputedStyle(e).backgroundColor; if (bg && bg!=='rgba(0, 0, 0, 0)' && bg!=='transparent') break; e=e.parentElement; } return [b.getAttribute('aria-label'), getComputedStyle(b).color, bg]; }))));
+  await b.close(); })();

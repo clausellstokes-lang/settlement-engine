@@ -1,0 +1,140 @@
+<!-- gallery-new.html: sample 5, the new side. Private working material. -->
+<div class="sg-sheet">
+<div class="gx-headrow">
+  <header class="sg-head"><h1>Gallery</h1>
+  <p class="sg-deck">Settlements other DMs have shared. Browse for inspiration; click a tile to read the full dossier.</p></header>
+  <p class="sg-actions"><a class="sg-btn sg-btn--main" href="/create">Forge your own</a></p>
+</div>
+<nav class="gx-tabs" aria-label="Gallery"><a href="/gallery" aria-current="page">Settlements</a><a href="/gallery?tab=maps">Maps</a><a href="/gallery?tab=campaigns">Campaigns</a></nav>
+<div class="gx-find" role="search">
+  <div class="sg-field"><label class="sg-vh" for="gx-q">Search settlements</label><input class="gx-input" id="gx-q" type="search" placeholder="Search settlements"></div>
+  <div class="sg-field"><label class="sg-vh" for="gx-sort">Sort settlements</label><select id="gx-sort"><option>Most relevant</option><option>Most alive</option><option>Top voted</option><option>Most viewed</option><option>Most discussed</option><option>Newest</option><option>Recently updated</option><option>Population: high to low</option><option>Population: low to high</option><option>A-Z</option></select></div>
+  <details class="gx-phonefilters"><summary class="sg-btn sg-btn--plain">Filters</summary><div class="sg-filters">
+<details><summary>Settlement</summary><ul>
+<li><label><input type="checkbox"> Thorpe</label></li>
+<li><label><input type="checkbox"> Hamlet</label></li>
+<li><label><input type="checkbox"> Village</label></li>
+<li><label><input type="checkbox" checked> Town</label></li>
+<li><label><input type="checkbox"> City</label></li>
+<li><label><input type="checkbox"> Metropolis</label></li>
+</ul></details>
+<details><summary>Terrain</summary><ul>
+<li><label><input type="checkbox"> Plains / Farmland</label></li>
+<li><label><input type="checkbox"> Forest / Woodland</label></li>
+<li><label><input type="checkbox"> Rolling Hills</label></li>
+<li><label><input type="checkbox"> River Valley</label></li>
+<li><label><input type="checkbox"> Coastal</label></li>
+<li><label><input type="checkbox"> Mountain</label></li>
+<li><label><input type="checkbox"> Desert / Arid</label></li>
+</ul></details>
+<details><summary>Cultural tradition</summary><ul>
+<li><label><input type="checkbox"> Germanic-inspired</label></li>
+<li><label><input type="checkbox"> Latin-inspired</label></li>
+<li><label><input type="checkbox"> Celtic-inspired</label></li>
+<li><label><input type="checkbox"> Arabic-inspired</label></li>
+<li><label><input type="checkbox"> Norse-inspired</label></li>
+<li><label><input type="checkbox"> Slavic-inspired</label></li>
+<li><label><input type="checkbox"> East-Asian-inspired</label></li>
+<li><label><input type="checkbox"> Mesoamerican-inspired</label></li>
+<li><label><input type="checkbox"> South-Asian-inspired</label></li>
+<li><label><input type="checkbox"> Steppe-inspired</label></li>
+<li><label><input type="checkbox"> Greek-inspired</label></li>
+</ul></details>
+<details><summary>Magic</summary><ul>
+<li><label><input type="checkbox"> None</label></li>
+<li><label><input type="checkbox"> Low</label></li>
+<li><label><input type="checkbox"> Medium</label></li>
+<li><label><input type="checkbox"> High</label></li>
+</ul></details>
+<details><summary>Prosperity</summary><ul>
+<li><label><input type="checkbox"> Struggling</label></li>
+<li><label><input type="checkbox"> Poor</label></li>
+<li><label><input type="checkbox"> Moderate</label></li>
+<li><label><input type="checkbox"> Comfortable</label></li>
+<li><label><input type="checkbox"> Prosperous</label></li>
+<li><label><input type="checkbox"> Wealthy</label></li>
+</ul></details>
+<details><summary>Surface</summary><ul>
+<li><label><input type="checkbox"> Importable</label></li>
+<li><label><input type="checkbox"> Has patron deity</label></li>
+<li><label><input type="checkbox"> Has image</label></li>
+<li><label><input type="checkbox"> Has comments</label></li>
+<li><label><input type="checkbox"> Curated only</label></li>
+<li><label><input type="checkbox"> Featured only</label></li>
+</ul></details>
+</div></details>
+</div>
+<div class="gx-browse">
+<aside class="gx-side" aria-label="Filters"><div class="sg-filters">
+<details open><summary>Settlement</summary><ul>
+<li><label><input type="checkbox"> Thorpe</label></li>
+<li><label><input type="checkbox"> Hamlet</label></li>
+<li><label><input type="checkbox"> Village</label></li>
+<li><label><input type="checkbox" checked> Town</label></li>
+<li><label><input type="checkbox"> City</label></li>
+<li><label><input type="checkbox"> Metropolis</label></li>
+</ul></details>
+<details><summary>Terrain</summary><ul>
+<li><label><input type="checkbox"> Plains / Farmland</label></li>
+<li><label><input type="checkbox"> Forest / Woodland</label></li>
+<li><label><input type="checkbox"> Rolling Hills</label></li>
+<li><label><input type="checkbox"> River Valley</label></li>
+<li><label><input type="checkbox"> Coastal</label></li>
+<li><label><input type="checkbox"> Mountain</label></li>
+<li><label><input type="checkbox"> Desert / Arid</label></li>
+</ul></details>
+<details><summary>Cultural tradition</summary><ul>
+<li><label><input type="checkbox"> Germanic-inspired</label></li>
+<li><label><input type="checkbox"> Latin-inspired</label></li>
+<li><label><input type="checkbox"> Celtic-inspired</label></li>
+<li><label><input type="checkbox"> Arabic-inspired</label></li>
+<li><label><input type="checkbox"> Norse-inspired</label></li>
+<li><label><input type="checkbox"> Slavic-inspired</label></li>
+<li><label><input type="checkbox"> East-Asian-inspired</label></li>
+<li><label><input type="checkbox"> Mesoamerican-inspired</label></li>
+<li><label><input type="checkbox"> South-Asian-inspired</label></li>
+<li><label><input type="checkbox"> Steppe-inspired</label></li>
+<li><label><input type="checkbox"> Greek-inspired</label></li>
+</ul></details>
+<details><summary>Magic</summary><ul>
+<li><label><input type="checkbox"> None</label></li>
+<li><label><input type="checkbox"> Low</label></li>
+<li><label><input type="checkbox"> Medium</label></li>
+<li><label><input type="checkbox"> High</label></li>
+</ul></details>
+<details><summary>Prosperity</summary><ul>
+<li><label><input type="checkbox"> Struggling</label></li>
+<li><label><input type="checkbox"> Poor</label></li>
+<li><label><input type="checkbox"> Moderate</label></li>
+<li><label><input type="checkbox"> Comfortable</label></li>
+<li><label><input type="checkbox"> Prosperous</label></li>
+<li><label><input type="checkbox"> Wealthy</label></li>
+</ul></details>
+<details><summary>Surface</summary><ul>
+<li><label><input type="checkbox"> Importable</label></li>
+<li><label><input type="checkbox"> Has patron deity</label></li>
+<li><label><input type="checkbox"> Has image</label></li>
+<li><label><input type="checkbox"> Has comments</label></li>
+<li><label><input type="checkbox"> Curated only</label></li>
+<li><label><input type="checkbox"> Featured only</label></li>
+</ul></details>
+</div></aside>
+<div class="gx-results"><p class="sg-applied"><span>Filters: Town</span><button type="button" class="sg-linkbtn">Clear all</button></p><p class="gx-count">2 public settlements</p><ul class="sg-cards"><li class="sg-card gx-card">
+<img src="/backgrounds/landing/village-1400.jpg" alt="A painting of a typical town, not of Dunham itself.">
+<div class="gx-card-body">
+<h3><a href="/gallery/dunham">Dunham</a></h3>
+<p class="sg-card-meta">Town · River Valley</p>
+<p class="gx-line">Merchant Council, Low Magic, River Fish</p>
+<p class="gx-line">by QuietCartographer418</p>
+<p class="gx-line gx-foot"><span>0 votes, 12 views, 0 comments</span><a href="#share">Share</a></p>
+</div></li><li class="sg-card gx-card">
+<img src="/backgrounds/landing/village-1400.jpg" alt="A painting of a typical town, not of Mossgate itself.">
+<div class="gx-card-body">
+<h3><a href="/gallery/mossgate">Mossgate</a></h3>
+<p class="sg-card-meta">Town · Coastal</p>
+<p class="gx-line">Coastal trade, Merchant guilds, Religious authority</p>
+
+<p class="gx-line gx-foot"><span>2 votes, 36 views, 0 comments</span><a href="#share">Share</a></p>
+</div></li></ul></div>
+</div>
+</div>

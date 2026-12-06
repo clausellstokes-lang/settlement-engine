@@ -1,0 +1,1 @@
+export default { root: "/tmp/claude-0/s/272501939186/scratchpad/samples/gallery/srv", build: { outDir: "/home/user/wt/site-look/house/dist-configured" }, preview: { port: 4181, strictPort: true, host: "localhost" } };

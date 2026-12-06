@@ -1,0 +1,137 @@
+<!-- Create, Advanced: the new side. Mounted by work/run.cjs. -->
+<div class="sg-sheet">
+<nav class="cr-modes" aria-label="Generation mode"><button type="button" class="cr-chip" aria-pressed="false">Basic</button><button type="button" class="cr-chip" aria-pressed="true">Advanced</button></nav>
+<header class="sg-head">
+  <h1>Forge a settlement</h1>
+  <p class="sg-deck">Open Fine-tune and the deep constraints to control institutions, services, and trade.</p>
+</header>
+<section class="cr-section" aria-labelledby="cr-char">
+  <h2 id="cr-char">Character</h2>
+  <p class="sg-help-line cr-desk">Pick an archetype to shape the five priorities, choose Random to roll them per generation, or set Custom and tune the sliders yourself.</p>
+       <p class="sg-help-line cr-phone">Pick an archetype to shape the settlement. The simulator rolls the finer priorities for you.</p>
+  <div class="cr-chips cr-desk"><button type="button" class="cr-chip" aria-pressed="true">Random</button></div>
+  <p class="sg-label cr-group">Neutral</p><div class="cr-chips"><button type="button" class="cr-chip cr-desk" aria-pressed="false">Balanced</button><button type="button" class="cr-chip cr-phone" aria-pressed="true">Balanced</button></div>
+<p class="sg-label cr-group">Economic</p><div class="cr-chips"><button type="button" class="cr-chip" aria-pressed="false">Merchant Republic</button><button type="button" class="cr-chip" aria-pressed="false">Trade Crossroads</button><button type="button" class="cr-chip" aria-pressed="false">Mining Colony</button></div>
+<p class="sg-label cr-group">Military</p><div class="cr-chips"><button type="button" class="cr-chip" aria-pressed="false">Military Fortress</button><button type="button" class="cr-chip" aria-pressed="false">Frontier Outpost</button><button type="button" class="cr-chip" aria-pressed="false">Besieged Holdout</button><button type="button" class="cr-chip" aria-pressed="false">Embattled: Creature Threat</button></div>
+<p class="sg-label cr-group">Religious</p><div class="cr-chips"><button type="button" class="cr-chip" aria-pressed="false">Theocracy</button><button type="button" class="cr-chip" aria-pressed="false">Holy Sanctuary</button><button type="button" class="cr-chip" aria-pressed="false">Crusader Chapter</button></div>
+<p class="sg-label cr-group">Arcane</p><div class="cr-chips"><button type="button" class="cr-chip" aria-pressed="false">Mage City</button><button type="button" class="cr-chip" aria-pressed="false">Arcane Academy</button><button type="button" class="cr-chip" aria-pressed="false">Monster Hunters' Lodge</button></div>
+<p class="sg-label cr-group">Criminal</p><div class="cr-chips"><button type="button" class="cr-chip" aria-pressed="false">Lawless Frontier</button><button type="button" class="cr-chip" aria-pressed="false">Criminal Haven</button></div>
+<p class="sg-label cr-group">Civic</p><div class="cr-chips"><button type="button" class="cr-chip" aria-pressed="false">Safe Province Capital</button></div>
+  <div class="cr-chips cr-desk"><button type="button" class="cr-chip" aria-pressed="false">Custom</button></div>
+  <div class="cr-desk">
+    <p class="sg-label cr-group">Priorities</p>
+    <div class="cr-sliders">
+      <label class="cr-slider"><span>Economy</span><input type="range" min="5" max="95" value="50" aria-valuetext="Economy priority: Medium, setting 50"><span class="cr-val">Medium · 50</span></label>
+      <label class="cr-slider"><span>Military</span><input type="range" min="5" max="95" value="50" aria-valuetext="Military priority: Medium, setting 50"><span class="cr-val">Medium · 50</span></label>
+      <label class="cr-slider"><span>Magic</span><input type="range" min="5" max="95" value="50" aria-valuetext="Magic priority: Medium, setting 50"><span class="cr-val">Medium · 50</span></label>
+      <label class="cr-slider"><span>Religion</span><input type="range" min="5" max="95" value="50" aria-valuetext="Religion priority: Medium, setting 50"><span class="cr-val">Medium · 50</span></label>
+      <label class="cr-slider"><span>Criminal</span><input type="range" min="5" max="95" value="50" aria-valuetext="Criminal priority: Medium, setting 50"><span class="cr-val">Medium · 50</span></label>
+    </div>
+  </div>
+</section>
+<section class="cr-section" aria-labelledby="cr-found">
+  <h2 id="cr-found">1 · Foundations</h2>
+  <div class="cr-grid">
+    <div class="sg-field cr-wide">
+      <p class="sg-field-label"><label for="cr-name">Settlement name</label><span class="cr-sub">(optional)</span></p>
+      <input type="text" id="cr-name" maxlength="25" placeholder="Leave blank for a random name">
+    </div>
+    <div class="sg-field">
+  <p class="sg-field-label"><label for="cr-f1">Settlement size</label><button type="button" class="cr-q" aria-label="Help: Settlement size">?</button></p>
+  <select id="cr-f1"><option selected>Random</option><option>Thorpe (5–30)</option><option>Hamlet (20–100)</option><option>Village (75–400)</option><option>Town (300–2,500)</option><option>City (2,000–15,000)</option><option>Metropolis (15,000+)</option><option>Custom…</option></select>
+  
+</div>
+    <div class="sg-field">
+  <p class="sg-field-label"><label for="cr-f2">Trade route</label><button type="button" class="cr-q" aria-label="Help: Trade route">?</button></p>
+  <select id="cr-f2"><option selected>Random</option><option>Road</option><option>River</option><option>Port</option><option>Crossroads</option><option>Isolated</option><option>Mountain Pass</option></select>
+  
+</div>
+    <div class="sg-field">
+  <p class="sg-field-label"><label for="cr-f3">Terrain</label><button type="button" class="cr-q" aria-label="Help: Terrain">?</button></p>
+  <select id="cr-f3"><option selected>Random (from route)</option><option>Plains / Farmland</option><option>Forest / Woodland</option><option>Rolling Hills</option><option>River Valley</option><option>Coastal</option><option>Mountain</option><option>Desert / Arid</option></select>
+  
+</div>
+    <div class="sg-field">
+  <p class="sg-field-label"><label for="cr-f4">Cultural tradition</label><button type="button" class="cr-q" aria-label="Help: Cultural tradition">?</button></p>
+  <select id="cr-f4" aria-describedby="cr-f4-h"><option selected>Random</option><option>Mixed</option><option>Germanic-inspired</option><option>Latin-inspired</option><option>Celtic-inspired</option><option>Arabic-inspired</option><option>Norse-inspired</option><option>Slavic-inspired</option><option>East-Asian-inspired</option><option>Mesoamerican-inspired</option><option>South-Asian-inspired</option><option>Steppe-inspired</option><option>Greek-inspired</option></select>
+  <p class="sg-help-line" id="cr-f4-h">Sets names and a local design grammar for built form, civic life, foodways, exchange, worship, and defense, with modest institution likelihoods.</p>
+</div>
+    <div class="sg-field">
+  <p class="sg-field-label"><label for="cr-f5">Generated themes</label></p>
+  <select id="cr-f5" aria-describedby="cr-f5-h"><option>Heroic</option><option selected>Grounded</option><option>Grim</option><option>Custom boundaries</option></select>
+  <p class="sg-help-line" id="cr-f5-h">Grim explicitly permits generated slavery, trafficking, and torture themes.</p>
+</div>
+    <div class="sg-field">
+  <p class="sg-field-label"><label for="cr-f6">Age</label><button type="button" class="cr-q" aria-label="Help: Age">?</button></p>
+  <select id="cr-f6"><option selected>Random</option><option>Newly founded</option><option>Custom years</option></select>
+  
+</div>
+    <div class="sg-field">
+  <p class="sg-field-label"><label for="cr-f7">Regional threat</label><button type="button" class="cr-q" aria-label="Help: Regional threat">?</button></p>
+  <select id="cr-f7" aria-describedby="cr-f7-h"><option selected>Random</option><option>Safe Heartland</option><option>Active Frontier</option><option>Embattled Region</option></select>
+  <p class="sg-help-line" id="cr-f7-h">Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.</p>
+</div>
+    <div class="sg-field">
+  <p class="sg-field-label"><label for="cr-f8">Magic in the world?</label><button type="button" class="cr-q" aria-label="Help: Magic in the world?">?</button></p>
+  <select id="cr-f8"><option selected>Yes. Magic exists</option><option>No. Historical mode</option></select>
+  
+</div>
+  </div>
+</section>
+<section class="cr-section cr-desk">
+  <div class="cr-folds"><details class="cr-fold"><summary class="sg-label">Fine-tune: resources and stress<span class="cr-hint">Optional</span></summary></details></div>
+</section>
+<section class="cr-section cr-desk" aria-labelledby="cr-inst">
+  <h2 id="cr-inst">2 · Institutions, services &amp; trade</h2>
+  <p class="sg-applied"><span>nothing forced or forbidden yet</span><button type="button" class="sg-linkbtn">Clear all</button></p>
+  <div class="cr-folds">
+    <details class="cr-fold"><summary class="sg-label">Institutions<span class="cr-hint">Force or forbid</span></summary></details>
+    <details class="cr-fold"><summary class="sg-label">Available services<span class="cr-hint">Guarantee or forbid</span></summary>
+      <div class="cr-fold-body">
+        <div class="sg-field">
+          <p class="sg-field-label"><label for="cr-svc">Search services</label></p>
+          <input type="search" id="cr-svc" value="inn">
+        </div>
+        <div class="cr-tools">
+          <button type="button" class="sg-linkbtn">Force all</button><button type="button" class="sg-linkbtn">Reset</button><button type="button" class="sg-linkbtn">Exclude all</button><button type="button" class="sg-linkbtn">Expand all</button><button type="button" class="sg-linkbtn">Collapse all</button>
+        </div>
+        <div class="cr-tools">
+          <span class="cr-quiet">No overrides active</span>
+          <div class="cr-chips"><button type="button" class="cr-chip" aria-pressed="true">All</button><button type="button" class="cr-chip" aria-pressed="false">Forced (0)</button><button type="button" class="cr-chip" aria-pressed="false">Excluded (0)</button></div>
+        </div>
+        <div class="sg-table-wrap"><table class="sg-table">
+          <thead><tr><th scope="col">Institution</th><th scope="col" class="sg-num">Allowed</th><th scope="col" class="sg-num">Services</th></tr></thead>
+          <tbody>
+          <tr><th scope="row"><button type="button" class="cr-rowbtn" aria-expanded="false">Coaching inn</button></th><td class="sg-num">2</td><td class="sg-num">4</td></tr>
+          <tr><th scope="row"><button type="button" class="cr-rowbtn" aria-expanded="false">Gambling district</button></th><td class="sg-num">2</td><td class="sg-num">3</td></tr>
+          <tr><th scope="row"><button type="button" class="cr-rowbtn" aria-expanded="false">Inn (multiple)</button></th><td class="sg-num">3</td><td class="sg-num">4</td></tr>
+          <tr><th scope="row"><button type="button" class="cr-rowbtn" aria-expanded="false">Wayside inn</button></th><td class="sg-num">5</td><td class="sg-num">6</td></tr>
+          <tr><th scope="row"><button type="button" class="cr-rowbtn" aria-expanded="false">Inns and taverns (district)</button></th><td class="sg-num">2</td><td class="sg-num">3</td></tr>
+          <tr><th scope="row"><button type="button" class="cr-rowbtn" aria-expanded="false">Travelers' inn</button></th><td class="sg-num">2</td><td class="sg-num">3</td></tr>
+          <tr><th scope="row"><button type="button" class="cr-rowbtn" aria-expanded="false">Vintner</button></th><td class="sg-num">2</td><td class="sg-num">4</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+    <details class="cr-fold"><summary class="sg-label">Trade dynamics<span class="cr-hint">Exports &amp; imports</span></summary></details>
+  </div>
+</section>
+<section class="cr-section cr-desk" aria-labelledby="cr-place">
+  <div class="cr-place"><h3 id="cr-place">Place in region</h3><span class="sg-card-meta" style="margin:0">premium</span></div>
+  <div class="sg-prose"><p>Assign this settlement to a campaign and a patron deity at birth, then advance the region for years.</p></div>
+  <p class="sg-actions"><button type="button" class="cr-launch" disabled>Upgrade<span>Available at launch</span></button></p>
+</section>
+<section class="cr-section cr-phone">
+  <p class="sg-notice"><strong>Hard constraints are best set on desktop.</strong> Forcing or forbidding specific institutions, services, and trade goods needs the full constraint console, which has room to work on a larger screen. On your phone you can pick a character, set the foundations, and forge a draft. The simulator rolls these constraints from working defaults until you refine them on desktop.</p>
+</section>
+<section class="cr-section" aria-labelledby="cr-ready">
+  <h2 id="cr-ready">Ready to forge</h2>
+  <h3>Fully procedural</h3>
+  <div class="sg-prose"><p>The simulator decides everything. Steer it with the controls above.</p></div>
+  <dl class="sg-fields">
+    <div><dt>Settlement size</dt><dd>Random</dd></div><div><dt>Tradition</dt><dd>Random</dd></div><div><dt>Themes</dt><dd>Grounded</dd></div><div><dt>Trade route</dt><dd>Random</dd></div><div><dt>Threat</dt><dd>Random</dd></div><div><dt>Magic</dt><dd>On</dd></div>
+  </dl>
+</section>
+<p class="sg-actions"><button type="button" class="sg-btn sg-btn--main">Forge a draft</button></p>
+<p class="cr-after">Roughly 10 to 20 seconds. Watch the pipeline as it runs.</p>
+</div>
