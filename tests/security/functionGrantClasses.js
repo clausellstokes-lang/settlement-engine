@@ -36,10 +36,12 @@
  * sanitizer and the log's mask. SERVER-VEIL 2 (2026-12-06): + 1 NOBODY, by hand: 217 creates _gallery_power_name(jsonb)
  * (a power row's name by the estate's one rule), revoked likewise; it runs only inside the sanitizer and the log's mask.
  * + 1 NOBODY: _gallery_js_number_text(numeric) (a stored number's text as JavaScript prints it), revoked likewise.
+ * SERVER-VEIL 4 (2026-12-06): _gallery_world_snapshot_is_safe(jsonb) KEPT_OPEN -> USER, by hand: 217 (8) grants it to
+ * authenticated by name (the invoker trigger _saved_maps_world_snapshot_guard calls it as the writing user), so its grants
+ * now say USER and its KEPT_OPEN reason leaves with it. KEPT_OPEN 3 -> 2, USER 82 -> 83.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "_gallery_sanitize_public_json(jsonb,text[])": "called by the SECURITY INVOKER _gallery_apply_member_overrides, which a user runs",
-  "_gallery_world_snapshot_is_safe(jsonb)": "called by the SECURITY INVOKER trigger _saved_maps_world_snapshot_guard, which fires as the writing user",
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
 });
 
@@ -114,7 +116,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_public_member_overrides(jsonb,boolean)": 'NOBODY',
   "_gallery_public_tile_rows()": 'NOBODY',
   "_gallery_sanitize_public_json(jsonb,text[])": 'KEPT_OPEN',
-  "_gallery_world_snapshot_is_safe(jsonb)": 'KEPT_OPEN',
+  "_gallery_world_snapshot_is_safe(jsonb)": 'USER',
   "_gc_dim_sql(text)": 'NOBODY',
   "_guard_server_owned_columns()": 'TRIGGER',
   "_import_campaign_members(jsonb)": 'NOBODY',

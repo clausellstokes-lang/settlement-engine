@@ -17,6 +17,9 @@
 --     magic, stability, resource, threat, culture, prosperity and deity) names a hidden power of that record in any letter
 --     case: the one function that cuts them masks each by the record's hidden names, so every reader of a row (the dossier,
 --     the listing, the sharer's other works, the owner's own list, and the image a shared link draws) reads the masked one.
+--   (G; SERVER-VEIL 4, the chair's ruling) THE SAVE'S GUARD IS GRANTED BY NAME: a signed-in owner's write of their own
+--     saved map that holds a world snapshot the checker accepts is not refused for want of a privilege on the checker the
+--     guard calls, with the hosted project's default privileges or without them; the grant opens nothing the guard forbids.
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -45,15 +48,21 @@
 --       the record's hidden names read once per row by (3), and each column cut from the record masked by (2) (B1). Its
 --       search_path is pinned `public, pg_temp` (the pin a definer re-created after 131 takes;
 --       tests/lint/migrationSearchPathPin.test.js).
+--   (8) grant execute on public._gallery_world_snapshot_is_safe(jsonb) to authenticated (G). The trigger
+--       trg_saved_maps_world_snapshot_guard (091) runs the invoker function _saved_maps_world_snapshot_guard, which calls
+--       the checker as the writing user on every insert and update of saved_maps; 089 to 130 revoke the checker from
+--       public only and 212 leaves it open by name with no grant, so before this file the owner's write passed only by the
+--       hosted default. The checker calls no other function. Nothing else is granted.
 --   (1) to (5) and (7) are closed to every client role (they run inside SECURITY DEFINER readers); (6) keeps 214's posture.
 --   The client twin: src/domain/display/publicSafe.js :: CASE_FOLD, foldCase, maskText, hiddenPowerNamesOf,
 --   maskChronicleHiddenNames, publicVeilPass (the same table, the same order, the same phrase), each power's name by
 --   src/domain/factionRefs.js :: factionDisplayNameOf, and each reference to a power by the same (powerRefName).
--- NOTHING ELSE: no table, column, policy, row or stored data; every reader of the sanitizer, of the log's
+-- NOTHING ELSE: no table, column, policy, row or stored data, and no grant but (8); every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
--- Depends on: 214 (the sanitizer's body), 216 (the log's helpers), 147 (the tile rows' body), 212 (their grant posture).
--- Re-runnable (`create or replace`, no signature change; the revokes are idempotent).
+-- Depends on: 214 (the sanitizer's body), 216 (the log's helpers), 147 (the tile rows' body), 212 (their grant posture),
+--   089 and 130 (the checker), 091 (the guard and its trigger).
+-- Re-runnable (`create or replace`, no signature change; the revokes and the grant are idempotent).
 -- @rollback: re-apply 214's body of _gallery_sanitize_public_json and 216's bodies of _gallery_hidden_power_names,
 --   _gallery_mask_strings and _gallery_public_chronicle_json verbatim, then drop function if exists
 --   public._gallery_mask_text(text, text[]); drop function if exists public._gallery_power_name(jsonb);
@@ -61,8 +70,11 @@
 --   drop function if exists public._gallery_fold_case(text); and re-apply 147's body of _gallery_public_tile_rows verbatim
 --   (with 212's revoke).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
+--   The grant (8): none, and do NOT revoke it on reversal: on a hosted project the same grant stood before this file by the
+--   default privileges, and a revoke would refuse every owner's save of a map.
 -- Guarded by: tests/security/hiddenPowerAnyCase.pglite.test.js (the chain as anon beside 216; the client twin),
---   tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx (the players' page on the served road).
+--   tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx (the players' page on the served road),
+--   tests/security/savedMapsGuardGrant.pglite.test.js (the owner's save on a chain with the hosted defaults and without).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -874,3 +886,7 @@ $$;
 
 -- the posture 212 left: no client role executes it (it runs inside the gallery's SECURITY DEFINER readers)
 revoke execute on function public._gallery_public_tile_rows() from public, anon, authenticated;
+
+-- ── (8) the save's guard: its checker granted to signed-in users by name (G) ──
+
+grant execute on function public._gallery_world_snapshot_is_safe(jsonb) to authenticated;

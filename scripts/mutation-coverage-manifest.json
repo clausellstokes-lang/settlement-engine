@@ -2142,6 +2142,10 @@
     "tests/security/roadsSecretsProbe.test.js": {
       "kind": "uncovered"
     },
+    "tests/security/savedMapsGuardGrant.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-executed"
+    },
     "tests/security/savedMapsSnapshotTrigger.pglite.test.js": {
       "kind": "rationale",
       "ref": "pglite-executed"
