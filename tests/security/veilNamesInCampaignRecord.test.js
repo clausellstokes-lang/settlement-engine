@@ -105,6 +105,13 @@ function shownNamesOf(rec) {
   return new Set([...(rec?.institutions || []).flatMap(houseFormsOf), ...(rec?.powerStructure?.factions || []).flatMap(powerFormsOf)]);
 }
 
+/** The number of rows (records in a list) at each collapsed path of a value. */
+function rowsOf(v, kind = '', out = {}) {
+  if (Array.isArray(v)) for (const x of v) { if (x && typeof x === 'object' && !Array.isArray(x)) out[`${kind}[]`] = (out[`${kind}[]`] || 0) + 1; rowsOf(x, `${kind}[]`, out); }
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) rowsOf(x, kind ? `${kind}.${k}` : k, out);
+  return out;
+}
+
 const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** A whole-word, exact-name matcher (no letter or digit on either side). */
 const wordsOf = (name) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(name)}(?![\\p{L}\\p{N}])`, 'gu');
@@ -180,6 +187,8 @@ function runCampaign(s0, hidden) {
 
 /** @type {Record<string, any>} */
 const RUN = {};
+/** Per campaign, the sentences naming a house the page hides that its twin made neutral (NOT VACUOUS across the four, below). */
+const HELD = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const { settType, seed } of CAMPAIGNS) {
@@ -207,6 +216,22 @@ describe('a players\' record at rest names no house its page hides and no power 
         expect(stringsOf(r.record).filter((x) => !before.has(x.text)).length, 'strings the campaign wrote').toBeGreaterThan(0);
         expect(stringsOf(r.record).length).toBeGreaterThan(500);
       });
+      it('HOUSES: no string of the players\' record at rest names a house its page hides, and every row that held one stays', () => {
+        const r = RUN[settType];
+        const { named, listed } = scan(r.dossier, { houses: r.formsAtEnd.houses, powers: [] });
+        expect(listed, 'the LISTED set (pinned by names and count)').toEqual(LISTED[settType]);
+        expect(named).toEqual([]);
+        // the row that held a withheld string stays: the owner's record with every sentence naming such a house made neutral
+        // (the twin) is served with the same rows, list for list, as the record at rest
+        const neutral = (v) => {
+          if (typeof v === 'string') return r.formsAtEnd.houses.some((h) => v !== h && wordsOf(h).test(v)) ? 'a neutral sentence' : v;
+          if (Array.isArray(v)) return v.map(neutral);
+          return v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, neutral(x)])) : v;
+        };
+        const twin = atRest(neutral(r.owner));
+        HELD[settType] = stringsOf(twin).filter((x) => x.text === 'a neutral sentence').length;
+        expect(rowsOf(r.record), 'the rows of the record at rest, list for list').toEqual(rowsOf(twin));
+      });
       it('every string of the players\' record at rest is free of every hidden name', () => {
         const r = RUN[settType];
         expect(r.dossier.chronicle.length, 'the page is served the campaign\'s chronicle').toBeGreaterThan(0);
@@ -216,6 +241,10 @@ describe('a players\' record at rest names no house its page hides and no power 
       });
     });
   }
+  it('NOT VACUOUS: across the four campaigns, the record at rest would have held sentences naming a house its page hides', () => {
+    expect(Object.keys(HELD).sort(), 'every campaign\'s HOUSES arm ran').toEqual(CAMPAIGNS.map((c) => c.settType).sort());
+    expect(Object.values(HELD).reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
+  });
   it('CONTROL: over a clean record of the same town, the scan finds a hidden house\'s name planted in one free-text string', () => {
     const r = RUN.town;
     const clean = json(served(r.born));
@@ -242,8 +271,13 @@ describe('a players\' record at rest names no house its page hides and no power 
     const open = scan(served(shower(false)), H);
     expect(open.named, 'shown on this member: no fault').toEqual([]);
     expect(open.listed.length, 'shown on this member: listed').toBeGreaterThan(0);
-    const stamped = scan(served(shower(true)), { houses: [...H.houses, ...hiddenOf(shower(true)).houses], powers: [] });
-    expect(stamped.named.length, 'stamped hidden on this member too: a fault').toBeGreaterThan(0);
+    const both = { houses: [...H.houses, ...hiddenOf(shower(true)).houses], powers: [] };
+    const stampedServed = json(served(shower(true)));
+    expect(scan(stampedServed, both).named, 'stamped hidden on this member too: the veil withholds the string').toEqual([]);
+    // the scan's reading of the same string, put back on the member that now hides the house: a fault
+    const planted = json(stampedServed);
+    planted.settlement.powerStructure.factions[0].desc = 'The council meets above the Smuggling network.';
+    expect(scan(planted, both).named.length, 'stamped hidden on this member too: a fault').toBeGreaterThan(0);
   });
   it('CONTROL, NAME PER PLACE: a string listed on the member that shows the name is a fault once it also names another member town', () => {
     const H = hiddenOf({ name: 'Quayside', tier: 'town', institutions: [{ name: 'Smuggling network', category: 'criminal', catalogId: 'inst.smuggling_network' }] });
@@ -299,3 +333,41 @@ describe('CONSTRUCTED: the chronicle the page is served names no power stamped h
     expect(scan(d, hidden).named).toEqual([]);
   });
 });
+
+describe('CONSTRUCTED: a string naming a house the page hides is withheld whole, in every form the product prints for it', () => {
+  /** A hand-built town hiding two houses whole; `shown` names the house it shows. */
+  const quay = (shown) => ({
+    name: 'Quayside', tier: 'town',
+    institutions: [{ id: 'inst.back_room', name: 'Multiple criminal factions', category: 'criminal' }, { name: 'Fence (word of mouth)', category: 'criminal' }, { name: shown, category: 'economy' }],
+    powerStructure: { factions: [
+      { faction: 'Town Council', category: 'civic', power: 40, isGoverning: true, desc: 'The council fears the Multiple criminal factions.' },
+      { faction: 'Dock Guild', category: 'economy', power: 30, desc: 'The Rival gangs tax the docks.' },
+      { faction: 'Ferry Ward', category: 'civic', power: 20, desc: 'The Back room keeps the ferry tolls.' },
+      { faction: 'Net Makers', category: 'economy', power: 5, desc: 'A Fence buys their stolen nets.' },
+      { faction: 'Harbour Watch', category: 'civic', power: 5, desc: 'The Fences of the old quay are mended.' },
+    ] },
+    history: { historicalEvents: [{ type: 'economic', name: 'The Toll War', description: 'Tolls doubled.', yearsAgo: 5, severity: 'major', lastingEffects: ['Harbour tolls doubled', 'The Rival gangs still collect'] }] },
+  });
+  const descOf = (rec) => Object.fromEntries((rec.powerStructure?.factions || []).map((f) => [f.faction, f.desc]));
+  it('the stored name, the display name, the label and the registry label: each sentence is withheld whole, its row stays', () => {
+    const town = quay('Harbour mill');
+    expect(hiddenOf(town).houses, 'the page hides both houses').toEqual(['Multiple criminal factions', 'Fence (word of mouth)']);
+    const rec = served(town).settlement;
+    expect(descOf(rec), 'every row stays; each sentence naming a hidden house is absent; a word that only begins with a form stays').toEqual({ 'Town Council': undefined, 'Dock Guild': undefined, 'Ferry Ward': undefined, 'Net Makers': undefined, 'Harbour Watch': 'The Fences of the old quay are mended.' });
+    expect(rec.history.historicalEvents[0].lastingEffects, 'a list keeps its other entries').toEqual(['Harbour tolls doubled']);
+    expect(scan(served(town), hiddenFormsOf(town)).named).toEqual([]);
+  });
+  it('a form a shown house also carries is the page\'s own: its sentences stay', () => {
+    const rec = served(quay('Rival gangs')).settlement;
+    expect(descOf(rec)).toEqual({ 'Town Council': undefined, 'Dock Guild': 'The Rival gangs tax the docks.', 'Ferry Ward': undefined, 'Net Makers': undefined, 'Harbour Watch': 'The Fences of the old quay are mended.' });
+    expect(rec.history.historicalEvents[0].lastingEffects).toEqual(['Harbour tolls doubled', 'The Rival gangs still collect']);
+  });
+  it('CONTROL: the same town with nothing hidden serves every sentence', () => {
+    const open = quay('Harbour mill');
+    open.institutions = open.institutions.slice(2);
+    const rec = served(open).settlement;
+    expect(descOf(rec)).toEqual(Object.fromEntries(open.powerStructure.factions.map((f) => [f.faction, f.desc])));
+    expect(rec.history.historicalEvents[0].lastingEffects).toHaveLength(2);
+  });
+});
+

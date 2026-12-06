@@ -29,7 +29,7 @@ The particulars of what a reader could see are reported to the chair in the seat
   fetchPublicDossier's miss; the census count 6 -> 7. The producer file whole: 28 of 28, C2 green on that arm in both
   record states (no finding).
 
-## STEP 1, THE GUARDS MADE WHOLE (tests only): CONFIRMED (05:17–05:30 UTC)
+## STEP 1, THE GUARDS MADE WHOLE (tests only): CONFIRMED (05:17–05:22 UTC; an earlier copy said 05:30, a label written ahead of the clock, corrected here)
 - `tests/security/veilNamesInCampaignRecord.test.js`:
   a. NAME PER PLACE, amended: a string LISTED on the member that shows the name is a fault once it also names another
      member town of the campaign (`scan(dossier, hidden, otherTowns)`); a new CONTROL arm pins it by names (the house
@@ -53,10 +53,34 @@ The particulars of what a reader could see are reported to the chair in the seat
 |---|---|---|---|---|---|
 | the scan's four campaigns (at rest, with the chronicle) | 4 | 4 | 52 | 52 | 0 |
 | 120 births (at rest) | 120 | 62 | 0 | 17 | 17 (6 births) |
-- Every one of the 17 is a SHOWN power whose name is a hidden house's name in another letter case (the power's own row,
-  its conflicts, its stakes, its tensions): a case-blind house match would withhold a shown power. Exact form kept.
+- Every one of the 17 is a string naming a SHOWN power by its exact name, which is a hidden house's name in another
+  letter case (CONFIRMED by a second run that classed each of the 17): a case-blind house match would withhold a shown
+  power. Exact form kept.
 - Ids and keys spelled from a hidden thing's name (an id, catalogue id or key holding the name's words joined by `_`, `-`
   or nothing): 16 on the campaigns, 225 on the births; strings at rest holding one: 0 and 0.
 
+## STEP 2, THE CURE: HOUSES BUILT, POWERS STOPPED (05:24–05:57 UTC)
+- HOUSES, "withhold whole, the line's rule": `src/domain/display/veilWithheld.js :: withholdStringsNamingHiddenHouses`,
+  called once in `galleryVeil.js :: applyVeil` after the groupings and before LL-2's ledger pruning (so an edit entry of
+  a withheld field leaves with it). A string of the record that names a house the veil hid whole, whole words, exact form,
+  in each form the product prints for it (its stored name; its label, `institutionHouseLabel`; the label the event
+  registry prints for its id, `printedAsTarget`) is withheld whole. The display name needs no entry of its own: the label
+  is that name less a trailing bracket, so it stands whole inside it (a mutant dropping it could not red; it was taken
+  out). A form a shown house also carries is the page's own and is not withheld. Never a mask word.
+- WITHHELD, PER FIELD KIND: a record's key: ABSENT (the record, the row, stays with its other keys); an entry of a list
+  of strings: ABSENT from the list (the list keeps its other entries). Nothing is emptied.
+- Arms (in the scan file): HOUSES per campaign (green on all four; the rows of the record at rest equal its neutral twin's,
+  list for list); NOT VACUOUS across the four; three CONSTRUCTED arms. Red on the base: the HOUSES arms of the town and the
+  city, NOT VACUOUS, the namesake control (now: the veil withholds the string, and the same string put back is a fault),
+  2 of 3 constructed.
+- MUTANTS, one per cure line, all red, each restored byte for byte (`cmp` equal): 14, listed in the manifest rationale
+  `veil-cure-guards-red-first-2026-12-06`.
+- `tests/security` whole on the cure (05:46–05:56 UTC): 2,494 tests, 2,486 passed, 7 failed, every one a POWER arm (the
+  four campaigns' whole-scan arms on their chronicle lines, the CONSTRUCTED chronicle arm, the case file's two arms).
+- The suites that name the changed modules outside tests/security (66 files, 1,162 tests): 2 red, both in
+  `tests/components/pdfCureIncomeMixServed.test.jsx`, red on the base too (2 of 5 there): not this seat's.
+- POWERS: STOPPED. The power pass would have to be twinned in SQL (a migration, the owner's). The reasons and the
+  particulars are in the seat's final message only (rule 13).
+
 ## Next
-STEP 2 (the cure).
+Proofs 3 to 7.
