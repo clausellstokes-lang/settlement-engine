@@ -55,3 +55,14 @@ message (rule 13). Scratch lives in the git-ignored `artifacts/fc6/` and the ses
 - `src/domain/facts/institutionFlags.js` (new), `src/generators/priorityHelpers.js`: H1.
 - `src/domain/display/veilWithheld.js`, `tests/security/presenceFlagsShownHouses.test.js` (new): H2.
 - This file. No golden, register or stored figure re-recorded.
+
+# FEED-CURE 7 — STATE
+
+## Seat taken
+
+- Seat: FEED-CURE 7, builder of the sixteenth chair.
+- Branch: `lane/feed-cure-2026-12-06` (the only branch this seat pushes; no pull request).
+- HEAD on taking the seat: `267f969bba` (FEED-CURE 6's close).
+- Hour: 2026-12-06 23:30 UTC.
+- Plants numbered on from #194.
+- Order: H4, the registers (moved rows), the gates parent `f6cf97155b` beside tip.
