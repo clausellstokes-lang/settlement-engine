@@ -153,3 +153,100 @@ The particulars of what a reader could see are reported to the chair in the seat
   rest by field and form); a new scan arm (a withheld title in a tie's text is a fault, any letter case) red on the base at
   those counts; the cure at the leaf that withholds the role fields; a control arm pinning a shown person's title by name;
   the over-reach proof by the record-level diff (only the ties' fields move) and the owner's faces by hash.
+
+# VEIL-CURE 2 (a builder seat of the sixteenth chair; branch lane/veil-cure-2-2026-12-06)
+
+Base: this lane's hand-over 9d13a030fb. Hours are read from `date -u` (this section written at 2026-12-06 08:58 UTC).
+CONFIRMED = executed here. The particulars of unit 1 (what a reader could see, by seed) went to the chair in the seat's
+final message only (rule 13).
+
+## UNIT 1, A TIE'S TEXT NAMES NO WITHHELD TITLE: MEASURED, NO CURE OWED ON THIS LANE; A GUARD BUILT
+- MEASURE FIRST (07:44-07:52 UTC, CONFIRMED): the 44 campaigns run forward and the 120 births of this lane's seeds,
+  the players' record at rest (`atRestDossier`, the settlement and the chronicle served beside it), stamped and
+  unstamped, 328 records. Withheld from a card on the record at rest: 860 role or title entries per state (430
+  people), every one from a veiled face (`publicSafe.js :: publicCard`); none by a house name (LL-11) on these seeds.
+  Every string of the record, every field, matched for each withheld title (a leading "the" dropped, 5 letters or
+  more), narrow (N: a string of a tie that person takes part in) and wide (W: any string), any letter case:
+
+| match | N, campaigns | N, births | W, campaigns | W, births | read by eye |
+|---|---|---|---|---|---|
+| whole words (the guarantee's rule) | 0 | 0 | 0 | 0 | none to read |
+| any substring (the reader's check), unstamped | 0 | 0 | 20 strings, 8 records | 24 strings, 10 records | 30 of 30 read: 0 speak of the person |
+| any substring, stamped | 0 | 0 | 39 strings, 8 records | 51 strings, 13 records | (the same words, in the stamped prose) |
+
+  The substring hits are words that only contain a title ("fence" in "defence", "smuggler" in "smugglers", "gang
+  boss" in "gang bosses"), in exact case, across the economy, the cast lists, a person's speech and the stamped
+  defence and power prose; none is a tie's text.
+- WHY ZERO: `publicSafe.js :: publicVeilPass` (CL-5, the twin of migration 214, already on this line) serves a tie
+  with a veiled end without its description and its tension, whatever they say. It is WIDER than the brief's narrow
+  rule: of the 1,494 tie text keys it withholds on these 164 records (747 ties), 109 name the end's withheld title
+  and 1,385 do not. Narrowing it to the brief's rule would move its SQL twin (214): a migration, not this seat's;
+  so no narrowing was built and no twin is owed. FOR THE CHAIR TO RULE: keep CL-5's width, or narrow it (with 214).
+- NOT BUILT: a cure at `veilWithheld.js :: withholdRolesAndLevers` (nothing to cure red-first: the guarantee holds
+  at the parent). PROVE THE PAGE not run as a base-against-cure render: no source of a players' road changed (unit
+  1 is tests only; unit 2 touches two owner share screens and the copy file). In its place, executed: the players'
+  record at rest (stamped and unstamped) and the world export (player and dm variants) hashed on the 164 records,
+  parent against tip: byte-identical, 656 of 656 (328 players' records at rest, 164 dm and 164 player exports), parent 9d13a030fb against tip 426b36ff9.
+- THE GUARD (CONFIRMED): `tests/security/tieTextNamesNoWithheldTitle.test.jsx`, 14 own-seed records (twelve births,
+  all six sizes with and without the criminal dial; two towns run forward through the product's events and twelve
+  ticks), stamped and unstamped: GUARANTEE, WITHHELD WHOLE (the row served, the key absent, never an emptied string),
+  NOT VACUOUS (with every run-forward town's applied events), CONTROL (veil-cure-2-town-plain, Anuradha Mehta, "the
+  master smith": printed on the card and in the tie's text). Green on the parent 4 of 4 (the measurement above).
+  PLANT: CL-5's tie-text withholding removed reds GUARANTEE and WITHHELD WHOLE, 20 faults each on four of the
+  fourteen towns; restored byte for byte (`cmp` equal). Manifest: rationale
+  `veil-cure-2-tie-titles-red-first-2026-12-06` and the file's invariants entry.
+- Commits: 218f82145 (the guard), 426b36ff9 (its run-forward check moved out of the seed loop, for
+  `seedLoopTotality.walker`).
+
+## UNIT 2, SAID PLAINLY ON THE SHARE SCREEN: BUILT (6c5039d99)
+- THE WORDING, OLD TO NEW (the owner's veto on wordings stands): old: none. New: "Hiding keeps a thing off the page
+  your players read. It does not protect it from someone who inspects the data." One copy entry,
+  `gallery.hidingIsNotProtection` (`src/copy/en.js`).
+- THE SCREENS WHERE A SHARE'S EYES ARE SET, FOUND: (1) the dossier's "Curate for visitors" (`CurateMode.jsx`,
+  mounted only by `ManageGallery.jsx` inside `ShareToGallery.jsx`), the sentence beside its note on what always
+  shows; (2) the map share editor's details (`MapShareEditor.jsx`, which holds the world-section eyes), both kinds,
+  before and after publishing. Plain text in each screen's own note style (no icon, no box, no new colour).
+  FOUND AND NOT GIVEN THE SENTENCE (vetoable): `GalleryMemberVisibility.jsx` (per-member "Reveal DM"): it is the
+  reveal door, and it sits on the same Manage panel as Curate, where a second copy would print the sentence twice.
+- RED FIRST (CONFIRMED): `tests/components/gallery/shareHidingSaidPlainly.test.jsx` red on the parent 4 of 4 (the
+  entry absent; 0 prints on each screen), green 4 of 4. Plants, each restored byte for byte: the curate line removed
+  (the curate arm red); the map editor's line removed (both map arms red); the map editor's line doubled (both map
+  arms red). The file is outside the mutation manifest's enumeration (tests/components, no invariant word in its
+  name): an entry would red the manifest's stale-entry arm, so it has none.
+
+## PROOFS
+| proof | result |
+|---|---|
+| unit 1 measure (328 records) | N 0 and W 0 whole words; substring W 44 unstamped, 90 stamped, 0 of 30 read speak of the person |
+| unit 1 guard | parent 4 of 4 green; plant (CL-5 off) red 2 of 4 (20 + 20 faults), restored |
+| unit 2 test | parent red 4 of 4; tip green 4 of 4; three plants red, restored |
+| owner's record and export, players' record at rest | byte-identical, 656 of 656 (328 players' records at rest, 164 dm and 164 player exports), parent 9d13a030fb against tip 426b36ff9 |
+| tests/security whole (tip 426b36ff9) | 2,498 tests: 7 red, exactly the lane's seven power arms by name (the scan's four whole-scan arms, its CONSTRUCTED chronicle arm, the case file's two); 2,494 + this seat's 4; this seat's reds 0 |
+| tests/lint whole (parent 9d13a030fb, tip 6c5039d99 then 426b36ff9) | 3,473 tests on both: the same 18 red by name (below); the tip 6c5039d99 had one more, this seat's guard read as a bare seed loop by `seedLoopTotality.walker`, cured at 426b36ff9 (that walker and the guard run together there: 13 of 13; the rest of tests/lint was not re-run on 426b36ff9, which changes that one test file only: PLAUSIBLE) |
+| tests/domain/display whole (tip) | 613 of 613 |
+| build bytes (`vite build`, parent against tip 426b36ff9) | 1,194 files each; three lazy chunks grow: ShareToGallery 27,259 -> 27,391 B, MapShareEditorOverlay 23,000 -> 23,145 B, the copy registry chunk 63,406 -> 63,542 B; first paint (the 9 files index.html loads) 1,238,584 B on both |
+
+The 18 tests/lint reds on parent and tip alike (the lane's 14 + 4), by file: `mutationCoverageManifest` TOTALITY (FIGURES'
+two files); `proseComposed.walker` "THE SHIPPED CORPUS READING"; `proseCorpusBytes` RAW and GZIP; `proseWiringCensus.walker`
+nine arms (stateOrgan column, THE DRY READ, THE RECORD-SERVICE LISTS, the tiers' COUNT, NOT ONE RELATION ROW, the committed
+census byte-identical, car 0f's alias draft, the census printed beside the composed-fill census, REWRITE car 8a-6);
+`siteCoherenceRatchet` C1; `sovereigntyLightingContract.walker` THE CENSUS IS AN ASSERTION; `tuningRegister.walker` the
+two FIGURES arms; `writerReach.walker` the surfaceReach grammar round-trip. `ledgerCitationIntegrity` fails to load on
+both (below).
+
+## STORED FIGURES THAT MOVE, NAMED, NOT RE-RECORDED
+- `tests/lint/sovereigntyLightingContract.walker.test.js` "THE CENSUS IS AN ASSERTION": the estate's file count,
+  committed 3,996, live 4,073 on the parent (already red there), 4,075 on the tip (this seat's two new test files).
+- The prose byte ratchet (`proseCorpusBytes`) does not read `src/copy/en.js`: its six rows are equal on parent and
+  tip (red on both, not this seat's). No other red's figures moved (the 18 reds' assertion bodies compared line for
+  line, parent against tip).
+- Build: the three lazy chunks above grow by this seat's sentence and its two imports; first paint does not move; no
+  budget re-recorded.
+- `tests/lint/ledgerCitationIntegrity.test.js` fails to load on parent and tip alike in this container (the ledger
+  branch is not a local ref here): a setup fact, not a figure.
+
+## OPEN, FOR THE CHAIR
+1. CL-5's width against the brief's narrow rule (above): keep, or narrow with its SQL twin (a migration).
+2. The seat's reading of the finding the brief relays went by message (rule 13).
+3. `tests/copy/landingProseGrounding.test.js` "the realm body narrates the advance timeline the fixture carries" is
+   red on the parent and the tip alike: not this seat's.

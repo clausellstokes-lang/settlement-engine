@@ -1066,6 +1066,9 @@ export const en = Object.freeze({
     // The recovery beside that line: re-runs the reader's current query.
     retry:        'Try again',
     backToList:   'Back to gallery',
+    // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
+    // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
+    hidingIsNotProtection: 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.',
   },
 
   // ── Narrative drift modal — RETIRED. Its consumer (NarrativeDriftModal,
