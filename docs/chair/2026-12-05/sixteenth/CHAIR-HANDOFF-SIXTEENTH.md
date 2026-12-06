@@ -2729,3 +2729,100 @@ background of what the text is in front of".
   - IN HAND: the helper has both changes by message (the second sent by 18:37 UTC). It films the desk at 500 ms and
     at 1,000 ms, a fling that stops at the bottom, and the phone; it measures the wheel travel and how long the
     painting stands whole in each film.
+
+### The eighth round, two builders closed at their stops and ruled, two successors seated; the legal read closed and ruled, with three corrections out loud (18:53 UTC on 2026-12-06)
+
+- **W-112 SERVER-VEIL 4 CLOSED at 29705f56b8 with `SERVER-VEIL 4 STOP F` at its context line (18:35 UTC by its commit). RULED. SERVER-VEIL 5 seated on the branch (18:45 UTC).**
+  - UNIT G, BUILT (d7867a9364), ACCEPTED subject to its reader (R16). 217 gains a part that grants the save guard's
+    checker to a signed-in user by name, and its rollback line says that grant is not revoked. The grants register
+    moves the checker from the class left open to the class of a signed-in user (the open class's count falls
+    from 3 to 2 and the signed-in class's rises from 82 to 83; the estate's file count rises by one, the new test
+    file: NAMED FOR THE OWNER on the signing list, nothing re-recorded). ITS PROOFS: 7 of 15 red on the parent, 15
+    of 15 green; three plants, each red and restored (the grant removed; the grant given to a visitor as well; a
+    checker that accepts everything); 217 read back from both chains: on the chain without defaults only the
+    checker's permission list changes, on the hosted chain nothing moves; 427 public functions on each, none
+    added. ITS LIST of every trigger function that is not a definer, with what each calls, is in its STATE; the
+    checker was the only one whose permission no migration stated.
+  - ITS MISMATCH, RULED. On a chain built with no default privileges at all, a signed-in save is refused at the
+    map table before the guard is reached. THE TABLE IS NOT GRANTED IN 217. Every table of the product rests on
+    the platform's default privileges with row security as the gate, and that is the design; one table granted by
+    name in one migration would be a second rule. The lane's test grants the table in its own set-up and says so.
+  - ITS GATES: `tests/security` 2,614: 2,613 passed, 1 skipped, 0 red; `tests/lint` 22 red, the join's 22 by name.
+  - UNIT F, MEASURED AND NOT BUILT (its line): the fold's table at Unicode 17.0 holds 1,451 one-to-one pairs, 307
+    of them beyond the first plane and none crossing a plane; with the eight named one-way entries, 1,459 entries
+    in 8,355 bytes. The first paint does not move: raw 1,219,003 before and after; gzip 390,031 to 389,993; Brotli
+    327,083 to 326,972 (the literal rides the gallery's own lazy chunk; the three ceilings are already passed on
+    the join and stay on the owner's list). NOT MEASURED: the served read's time with the table in the function.
+  - RULED FOR SERVER-VEIL 5, one unit: F is built as the plain literal, by the committed script that regenerates
+    it, with the two tests (the table against 217 as the database holds it; the engine's own differences held to
+    the listed ones at the named version) and a name beyond the first plane executed red first. MEASURE FIRST the
+    served read's time before and after, as a median of at least twenty reads. IF IT SLOWS BY MORE THAN A QUARTER
+    the seat stops with both times and one cheaper guard, and the chair rules. Its closing word:
+    `SERVER-VEIL 5 BUILT <sha>` or `SERVER-VEIL 5 STOP F`.
+  - NEXT ON THE BRANCH, unchanged: UNIT 3 (the served shares), the server's twin of the figures' row rule, on the
+    join's tip that holds the figures' unit 6. No migration 218.
+- **W-113 FIGURES 5 CLOSED at a4db7ce592 with `FIGURES STOP 6b` (18:36 UTC by its commit; the code's tip bb9655b719). RULED. FIGURES 6 seated on the branch (18:45 UTC).**
+  - ACCEPTED AS BUILT, subject to their reader: 6-zero (the arm re-seated as W-94 ruled); 6a, A PLAYERS' ROW
+    CARRIES NO NUMBER BUT ITS PRINTED SHARE, at any depth (an income row keeps its printed share; a power row keeps
+    its printed power, re-taken over the printed rows; every other number leaves); 6c, each of the two pins
+    holds records that hide a power, records a campaign has run and rosters with a fractional figure, and each
+    has a floor that fails when its corpus holds none of a kind; 6d, a roster whose sum is not finite reads as
+    silent; and 6b's withheld part (a players' row names no governing modifier of the withheld family, and a
+    veiled power's row names none).
+  - ITS GATES: 600 births, 22,800 pages compared, 0 moved; 208 records of its own (120 members of campaigns run
+    twelve months and 88 births), 15,808 pages compared, 0 moved, none threw; `tests/components` 2 red, the two
+    phone-floor baselines already on the owner's list, red on its parent; `tests/security` whole 1 red, its own,
+    cured in bb9655b719 (that file green after; THE WHOLE DIRECTORY WAS NOT RUN AGAIN after the cure: FIGURES 6
+    runs it). NAMED, NOT RE-RECORDED: first paint, raw, 1,217,042 to 1,217,051; the lighting census's estate
+    file count, one more (a new test helper). Its plants are #147 to #157.
+  - ITS STOP, 6b's REST, RULED: CHOICE A. A players' row names its governing modifier only where the players'
+    page of the same record prints that modifier's word and the ruler is not veiled; elsewhere the row names
+    none. This is W-86's amend 2 taken to the letter (a row carries a word only where the page prints it), and it
+    is one line through the function that already decides whether the word prints.
+  - A NEW PART, 6e, RULED: A ROW CARRIES ONLY WHAT A PLAYERS' READER READS. The seat found words on a row that no
+    players' tab prints. One allow-list of keys by name for each kind of row, each key with the reader that
+    prints it. MEASURED FIRST against every reader outside the tabs (the briefs, the files, the search, the map
+    and the share), on its own tree and on the feed lane's tip; a key whose reader cannot be settled stays and is
+    named for the chair. The opted-in full share keeps what its page reads.
+  - A NOTE ON RULE 13: one commit message of the lane names the key that carries the modifier. The code has to
+    name it; the message says the guarantee and no way. It stands.
+  - The seat's figures on what rode before its cure are by message (the private hand-over, 17e). FIGURES 6's
+    final message gives THE ROW'S RULE in the form the server's unit 3 mirrors. Its closing word:
+    `FIGURES UNIT 6 BUILT <sha>` or `FIGURES STOP 6<part>`.
+- **W-114 SITE-WORDS 5 CLOSED at ecb8c17c7f with `SITE-WORDS 5 BUILT` (18:27 UTC by its commit). RULED: `words/RULED-5.md`, the legal read. Every line is the owner's to veto. Nothing is applied.**
+  - WHAT IT WROTE (tables only), filed on the record unchanged and read whole by the chair: `words/PAGE-legal.md`
+    (the Terms and the Privacy page sentence by sentence against the code on the join; the pages against each
+    other; the measure; the builder's list) and `words/STATE-5.md`.
+  - WHAT THE RULING IS, AND IS NOT. The chair is no lawyer. The ruling makes the two pages say what the product
+    does, the same way on every page. It says of no clause that it is lawful, enforceable or enough. The frame's
+    banner, which says the pages are not yet reviewed legal text, STAYS. Liability, warranty, governing law,
+    disputes, changes to the terms and eligibility are not touched.
+  - THREE CORRECTIONS OUT LOUD. (1) THE SEAT'S ROW R2 IS REJECTED: it said the Terms' sentence on the free first
+    narration says more than the code. The chair traced it: the first narration is free by a server claim that
+    spends no credit (migration 118). The sentence holds as written. A seat's PLAUSIBLE row is traced before it is
+    ruled. (2) THE CHAIR'S OWN ROW D15 OF `RULED-4.md` IS WITHDRAWN: its new line said more than the code does.
+    It is ruled again by message; no builder applies RULED-4's D15. (3) THE CHAIR'S BRIEF said the Account page
+    and the Privacy page disagree about the research setting's default. They agree with each other, and both
+    disagree with the code.
+  - RULED IN THE FILE, eight sentences: in the Terms, T4 (saving needs an account), L1 (the paragraph that cites
+    the page being retired now points to the Account page's own controls and to the Privacy page), T2 (rule B,
+    already ruled), L5 (a chair "is given and is not for sale", in the present tense whatever the history); in
+    the Privacy page, P6 and P12 (the research tier is OFF by default in the code, on the join and on
+    production's tree; the page says on, which is to say that more is collected than is), L7h (what a lapsed
+    plan keeps); and one search description (S2).
+  - RULED BY MESSAGE: the rows where the code collects, stores or sends a thing the Privacy page does not say,
+    with the chair's confirmations and proposed words for each (the private hand-over, section 17; given to the
+    owner in chat). In the file they stand only as what the cure guarantees: the page names every kind of thing
+    stored about a person and every outside service; every "never", "only", "anonymous" and "all" holds as
+    written; what the page says an account's deletion removes, the deletion removes. Most are cured in the words.
+    ONE IS A CURE IN THE CODE, named for a server lane after this release with its own migration and security
+    read (applying is the owner's); until it is applied the words say what the product does. THE CHAIR'S ADVICE
+    TO HIM: that row is the place to take a lawyer's view before the pages are called reviewed.
+  - FACTS ONLY THE OWNER HAS, eight, listed in the seat's table (2.4) and on his list.
+  - NAMED FOR OTHER SEATS: for the defects seat, the card that offers the free first narration asks the server
+    the older question (PLAUSIBLE, not executed); for Pricing's builder, what the one-off purchase delivers is
+    settled against the config before RULED-4's row PR1 is applied.
+  - THE MEASURE: Terms 30 rows, 24 hold; Privacy 34 rows, 25 hold; search descriptions, footer and banner 5
+    rows, 3 hold.
+  - NEXT, one words seat at a time: SITE-WORDS 6, the Account page's rest, with RULED-5's section 5 binding on
+    the privacy panel's lines.

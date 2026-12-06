@@ -1,4 +1,4 @@
-# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 18:18 UTC)
+# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 18:55 UTC)
 
 This is not a stop order. It was written because this account's seven-day usage limit showed a warning at
 09:35 UTC on 2026-12-06 (it resets at 23:00 UTC on 2026-12-12). If the limit stops the account before the work
@@ -8,10 +8,11 @@ rules on each step.
 ## How to start (any account, any model)
 
 1. Read `docs/OPERATING_STANDARD.md` on master, then this file, then the last three rounds of
-   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-109 and after, on this
+   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-114 and after, on this
    branch, `lane/chair-2026-11-08`). Section 1 of that record holds the owner's words that govern.
-2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair, which he was sent in chat. It holds what a
-   public file must not say (rule 13): the readers' findings by path and example, and the prompt of the seat
+2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair, which he was sent in chat (its last
+   section is 17). It holds what a public file must not say (rule 13): the readers' findings by path and example,
+   the legal read's rows that go by message with the chair's ruling on each, and the prompt of the seat
    SERVER-VEIL. Do not paste it into any file that is pushed.
 3. The seats of this account are gone for you. Their work is on the branches in the table below, each with its
    STATE file. Seat fresh sessions from those tips. A seat cannot message the chair: its report is the final message
@@ -37,20 +38,27 @@ join's 8 in 5.
 Owed on it, in this order:
 1. THE FIGURES LANE (`lane/figures-2026-12-05`). Its amend, units 1 to 4, is joined (step 9, W-87). FIGURES 4
    CLOSED at 3e4d60e69e with `FIGURES STOP 5a`, RULED (W-94): unit 5 accepted as built but one arm, which is
-   stale and takes the change that seat wrote. FIGURES 5 IS SEATED on the lane (15:35 UTC on 2026-12-06): that
-   ruled change first, then UNIT 6 (W-86, the reader's amends) in four small parts; its closing word is
-   `FIGURES UNIT 6 BUILT <sha>` or `FIGURES STOP 6<part>`. At 607495418a its parts are pushed through 6c and
-   its gates are running. Then a reader reads unit 6, the joiner merges the
-   lane's tip again as a later step, and the server's unit 3 follows it.
-2. THE SERVER'S LANE (`lane/server-veil-2026-12-06`, 3650fb32b2 at this writing): migration 217, the thirteenth and
+   stale and takes the change that seat wrote. FIGURES 5 CLOSED at a4db7ce592 with `FIGURES STOP 6b`, RULED
+   (W-113): that change and UNIT 6's parts 6-zero, 6a, 6c, 6d and 6b's withheld part are accepted as built,
+   subject to their reader (a players' row carries no number but its printed share). FIGURES 6 IS SEATED on the
+   lane (18:45 UTC on 2026-12-06) for two parts: 6b's rest by the chair's choice A (a row names its governing
+   modifier only where the players' page prints that modifier's word), and 6e (a row carries only what a
+   players' reader reads: one allow-list by name, measured first against every reader outside the tabs); it also
+   runs `tests/security` whole. Its closing word is `FIGURES UNIT 6 BUILT <sha>` or `FIGURES STOP 6<part>`, and
+   its final message gives the row's rule for the server's twin. Then a reader reads unit 6, the joiner merges
+   the lane's tip again as a later step, and the server's unit 3 follows it.
+2. THE SERVER'S LANE (`lane/server-veil-2026-12-06`, 29705f56b8 at this writing): migration 217, the thirteenth and
    last of this release, with its client twins and guards that read the record as served. Built and accepted,
    each subject to the reader R16: units 1, 2, 4 and 5 (W-75, W-76); unit 4 through the estate's one reader with
    six proofs (W-88); B0, a reference to a power is read as a name is, and B1, no column of a served gallery row
    names a hidden power (SERVER-VEIL 3, closed, W-104). ONE SEAT AT A TIME ON THIS BRANCH (each changes the one
-   migration): SERVER-VEIL 4 IS SEATED (W-104) for UNIT G (217 states by name the grant of the save guard's
-   checker) and UNIT F, THE FOLD'S TABLE (W-77); its closing word is `SERVER-VEIL 4 BUILT <sha>` or
-   `SERVER-VEIL 4 STOP <unit>` (it stops F if the first paint's gzipped bytes rise by more than 4,000, and the
-   chair then rules the table's form). THEN a seat for UNIT 3 (the served shares) on the join's tip that holds
+   migration): SERVER-VEIL 4 CLOSED at 29705f56b8 with `SERVER-VEIL 4 STOP F` at its context line, RULED
+   (W-112): UNIT G is built and accepted subject to R16 (217 grants the save guard's checker to a signed-in
+   user by name; no table is granted in 217); UNIT F, THE FOLD'S TABLE (W-77), was measured and not built (the
+   first paint does not move). SERVER-VEIL 5 IS SEATED (18:45 UTC on 2026-12-06) for UNIT F as the plain
+   literal; it measures the served read's time first and stops if the read slows by more than a quarter; its
+   closing word is `SERVER-VEIL 5 BUILT <sha>` or `SERVER-VEIL 5 STOP F`. THEN a seat for UNIT 3 (the served
+   shares) on the join's tip that holds
    the figures lane's unit 6, mirroring the row's final rule. Then step 11: the joiner merges the lane, and
    `hiddenPowerAnyCaseOnHistoryTab` turns green. No migration 218. The chair's word to WRITE the migration is
    given; APPLYING it is the owner's. The seats' prompts and messages are in the private hand-over.
@@ -91,12 +99,12 @@ override is not used for this release. The order is the owner's alone.
 | Lane (branch) | Tip at this writing | State | Next |
 |---|---|---|---|
 | `lane/fourth-join-2026-12-06` | 209acefc40 | steps 1 to 8b, step 10 and step 9 (041edb4d0a, W-87) merged and recorded, part E's rows on the step 8b tree by name; JOINER 7 seated (W-75), waiting for step 11's sha | the list above |
-| `lane/figures-2026-12-05` | 607495418a | units 1 to 4 ACCEPTED AS BUILT (W-80), joined at step 9 (W-87); R5b: AMEND, ruled (W-86); unit 5 by FIGURES 4, ruled (W-94); FIGURES 5 seated: the ruled change, then UNIT 6, its parts pushed through 6c and its gates running | FIGURES 5's closing word (`FIGURES UNIT 6 BUILT <sha>` or `FIGURES STOP 6<part>`); a reader on unit 6; then the joiner's later step |
+| `lane/figures-2026-12-05` | a4db7ce592 | units 1 to 4 ACCEPTED AS BUILT (W-80), joined at step 9 (W-87); R5b: AMEND, ruled (W-86); unit 5 by FIGURES 4, ruled (W-94); FIGURES 5 closed with `FIGURES STOP 6b`, ruled (W-113): unit 6's parts 6-zero, 6a, 6c, 6d and 6b's withheld part accepted; FIGURES 6 seated: 6b's rest by choice A, and 6e (the allow-list) | FIGURES 6's closing word (`FIGURES UNIT 6 BUILT <sha>` or `FIGURES STOP 6<part>`); a reader on unit 6; then the joiner's later step |
 | `lane/site-words-2026-12-06` | 474252ed9c | SITE-WORDS 1 CLOSED with `SITE-WORDS 1 BUILT` (W-95): tables only, filed on the record under `site-look-research/words/` | THE OWNER'S VETO, line by line, on `words/RULED-1.md` (the chair's ruling, the file he reads). SITE-WORDS 2 takes the remaining pages on a branch of its own (`lane/site-words-2-2026-12-06`), About and the Guide first |
 | `lane/site-words-2-2026-12-06` | b2aec2e5a0 | SITE-WORDS 2 CLOSED with `SITE-WORDS 2 STOP guide` (W-98): About whole, the Guide in part; filed on the record | THE OWNER'S VETO on `words/RULED-2.md` |
 | `lane/site-words-3-2026-12-06` | c342fc91bf | SITE-WORDS 3 CLOSED with `SITE-WORDS 3 STOP 2` (W-100): the Guide's rest, the sign-in pages, four mails; filed on the record | THE OWNER'S VETO on `words/RULED-3.md` |
 | `lane/site-words-4-2026-12-06` | b2ada0abfb | SITE-WORDS 4 CLOSED with `SITE-WORDS 4 STOP unit 2` (W-102): the census of every pledge, and the Account page's head, errors, data section and four mails; filed on the record | THE OWNER'S VETO on `words/RULED-4.md`, the promises ruling |
-| `lane/site-words-5-2026-12-06` | f8fd27f461 | SITE-WORDS 5 SEATED (W-109): the legal read of the Terms and Privacy, accuracy only, tables only | its closing word `SITE-WORDS 5 BUILT <sha>` or `SITE-WORDS 5 STOP <part>`; the chair rules it (`words/RULED-5.md`); then the Account page's rest |
+| `lane/site-words-5-2026-12-06` | ecb8c17c7f | SITE-WORDS 5 CLOSED with `SITE-WORDS 5 BUILT` (W-114): the legal read of the Terms and Privacy, accuracy only, tables only; filed on the record | THE OWNER'S VETO on `words/RULED-5.md`, and on the rows ruled by message (the private hand-over, section 17). SITE-WORDS 6 takes the Account page's rest on a branch of its own |
 | `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75) and JOINED at step 10 (W-79): one writer for a power's id, a twin test; lint 22 red to 18 | none |
 | `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
@@ -105,11 +113,11 @@ override is not used for this release. The order is the owner's alone.
 | `lane/reader-close-e-2026-12-06` | 0db075c8d4 | R11 AMEND, R12 STANDS, R13 accepted in part (W-73); the seat closed at its context line | kept |
 | `lane/reader-close-f-2026-12-06` | 0c652bc934 | R14 given and accepted (W-75); R15 given: AMEND, ruled (W-77); the seat closed at its context line | kept |
 | `lane/reader-close-g-2026-12-06` | ebf5755432 | READER CLOSE 10: R5b given, AMEND, ruled (W-86); the seat closed at its context line | kept; its tools under `g/tools/` |
-| `lane/server-veil-2026-12-06` | 3650fb32b2 | units 1, 2, 4 and 5, unit 4 by the estate's one reader, B0 and B1 (SERVER-VEIL 3, W-104): all ACCEPTED AS BUILT, subject to R16; SERVER-VEIL 4 seated: unit G (the save guard's grant by name) and unit F (the fold's table) | item 2 above |
+| `lane/server-veil-2026-12-06` | 29705f56b8 | units 1, 2, 4 and 5, unit 4 by the estate's one reader, B0 and B1 (SERVER-VEIL 3, W-104), and unit G, the save guard's grant by name (SERVER-VEIL 4, W-112): all ACCEPTED AS BUILT, subject to R16; SERVER-VEIL 5 seated: unit F (the fold's table) as the plain literal | item 2 above |
 | `lane/reader-close-h-2026-12-06` | 5bff30eef2 | READER CLOSE 11 CLOSED R5c (W-96): 1 and 2 STAND, 3 AMEND (two makers no surface reaches). Past its context line | kept |
 | `lane/reader-close-i-2026-12-06` | 7b7ec0973a | READER CLOSE 12 CLOSED R17a (W-106): on the map share's lane 1 and 2 STAND, 3 AMEND. Past its context line after one read | kept; the next readers start from this branch for their set-up and tools |
-| `lane/share-2026-12-06` | 6daeb1ba3b | units 1, 2 and 4 and SHARE 2's two units built and accepted (W-83, W-103); R17a: 3 AMEND (W-106); SHARE 3 seated for the amend; writes no migration | item 4 above |
-| `lane/feed-cure-2026-12-06` | 1f38496603 | FEED-CURE and FEED-CURE 2 closed, accepted subject to the reader (W-97, W-105); FEED-CURE 3 seated | its closing word `FEED-CURE 3 BUILT <sha>`; then R17b; item 4 above |
+| `lane/share-2026-12-06` | 61abc959d3 | units 1, 2 and 4 and SHARE 2's two units built and accepted (W-83, W-103); R17a: 3 AMEND (W-106); SHARE 3 seated for the amend and at work (its tip is not a closing word); writes no migration | item 4 above |
+| `lane/feed-cure-2026-12-06` | 1ecf2c475c | FEED-CURE and FEED-CURE 2 closed, accepted subject to the reader (W-97, W-105); FEED-CURE 3 seated and at work (by its state, parts M, P and W are built; its tip is not a closing word) | its closing word `FEED-CURE 3 BUILT <sha>`; then R17b; item 4 above |
 | `lane/one-name-2026-12-06` | e510c3b680 | the owner's order on the live page: a person's own quote prints no byline. ACCEPTED AS BUILT, one measurement owed before it joins (W-71): what the card's head prints for each of the 22 roles the byline carried. The seat is past its context line | a successor for that measurement; a later join |
 | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | the look: the section list on Economics, People, Overview and Institutions, one voice, one name on a card, one form for a label, a card says a thing once; the list marks the last section at a page's end and a run prints its category once (SECTION LIST 3, W-75): all accepted and shown to the owner | his word on what he was shown; the switch on a live tab is not built |
 | `lane/site-defects-a-2026-12-06` | 3676c824e5 | CLOSED (W-72): eleven cures, then a tab title for each address and three small rows, accepted; the sign-in page's tab title amended as ruled (W-71) | a later join; its words table is on the owner's list |
@@ -176,9 +184,13 @@ Where it stands:
   every pledge on the site, and the Account page's data section; the file he reads is `words/RULED-4.md`, THE
   PROMISES RULING (About's covenant band goes; `/covenant` and `/bounty` are retired with redirects; the Hall's
   covenant in the present tense; the terms of a sale said once; what was given stays given; and first, the
-  lines that say more than the product does, several of them on master). SITE-WORDS 5 is THE LEGAL READ of the
-  Terms and Privacy, on his deferral (W-107): accuracy only, and the chair is no lawyer. Then the Account
-  page's rest, the Library, the Realm, the DM Screen and the rest, one seat at a time. A later builder applies
+  lines that say more than the product does, several of them on master). SITE-WORDS 5, THE LEGAL READ of the
+  Terms and Privacy on his deferral (W-107), is CLOSED and RULED (W-114): accuracy only, and the chair is no
+  lawyer; the file he reads is `words/RULED-5.md` (eight sentences ruled in the file; the frame's banner that
+  says the pages are not yet reviewed legal text STAYS; the rows where the code does a thing the Privacy page
+  does not say are ruled by message, in the private hand-over's section 17; the chair's row D15 of `RULED-4.md`
+  is WITHDRAWN there). Then SITE-WORDS 6, the Account page's rest with `RULED-5.md`'s section 5 binding, then
+  the Library, the Realm, the DM Screen and the rest, one seat at a time. A later builder applies
   what he passes with the pins, in the next release by the chair's advice; whether a words-only cure of the
   lines that say more than the product does rides earlier is his call.
 - TAX (W-92). His fact: tax is added at checkout. The sample's lines are corrected. As the code reads, the
@@ -197,36 +209,44 @@ folder).
 
 Still with him:
 1. How the weekly limit is spent, or extra usage. It is the one thing that bears on the release today.
-2. His veto on the four words rulings, row by row (`words/RULED-1.md` to `RULED-4.md`), and on rule C. In
+2. His veto on the five words rulings, row by row (`words/RULED-1.md` to `RULED-5.md`), and on rule C. In
    `RULED-4.md`, section 1.1: whether a words-only cure of the lines that say more than the product does rides
-   before the next release.
+   before the next release. THE LEGAL READ (W-114), told to him in chat: the rows ruled by message, each his to
+   word (the private hand-over, section 17); one of them is a cure in the code, and the chair's advice is that
+   he takes a lawyer's view of that row before the pages are called reviewed.
 3. The look, shown: the section list (Economics, People, Institutions), the card that says a thing once, labels
    without a colon ("Connection" among them, a label he ruled on).
 4. Facts only he has: which build is live now; the currency he charges in; whether his payment account adds tax
    today, and on top of the price or inside it; whether the Compendium's background on his iPhone is the painting
-   or an enlargement of it (W-70); whether the hosted database runs the retention job, and its notice's sender.
+   or an enlargement of it (W-70); whether the hosted database runs the retention job, and its notice's sender;
+   the legal read's eight (`words/PAGE-legal.md`, 2.4), his mail sender's setting, his refund practice and
+   which optional services the live build has switched on among them.
 5. Told to him: a players' page finding that closes on the live site only when he applies the migrations and
-   deploys the release's client; Account's research row and the Privacy text disagree about the default; on the
+   deploys the release's client; the Account page and the Privacy page both say the research tier is on by default
+   and the code has it off (W-114, corrected from "the two disagree"); on the
    live People card the line under a person's own quote goes whole, the role with the name (W-71); his order of
    2026-08-02 to retire the founder transfer machinery was never carried out and joins the Hall's lane (W-107).
 6. His veto on every wording a lane or a sample changed (the tables are in each lane's STATE and each sample's
    WORDS.md), the share editor's "Chronicle" row among them (W-103).
 7. The order of the deploy (W-75): one sitting, the thirteen migrations first by minutes. His alone. Named to him
-   with it: 217's pinned search path on one function (W-104), and a read-only check of one privilege (the private
-   hand-over).
+   with it: 217's pinned search path on one function (W-104), 217's grant of the save guard's checker to a
+   signed-in user by name (W-112), and a read-only check of one privilege (the private hand-over).
 8. Told to him (W-78): in production a campaign share with its living world left as offered is refused, because the
    server refuses the chronicle section; the release's client no longer offers that section. His veto on that
    ruling, and his choice whether a later lane makes the server take the chronicle. What he was told earlier about a
    stored share and a fourteenth migration is withdrawn.
 9. The signing list, brought once when the join is declared: the sizes, the stored figures, the hashes that moved
-   (W-104), the census's rows 17 to 24 (W-105).
+   (W-104), the census's rows 17 to 24 (W-105), the grants register's two counts (W-112).
 
 ## Named for after the release (no seat yet)
 
 - THE FOUNDERS' HALL'S LANE (W-107): numbered seats for chairs given by hand, the public projection, the bio, HC4's
   condition, and the retirement of the transfer machinery as its own commit. Its own migration and security read.
-- THE DEFECTS SEAT'S ROWS: the Surveyor's door on a phone as ruled (W-107), and the rows kept at the end of the
-  record's rounds.
+- THE DELETION LANE (W-114): what the Privacy page says an account's deletion removes, the deletion removes. A
+  server lane with its own migration and security read; the owner's decisions come first and are listed in the
+  private hand-over (17d). Until it is applied the words say what the product does.
+- THE DEFECTS SEAT'S ROWS: the Surveyor's door on a phone as ruled (W-107), the card that offers the free first
+  narration (W-114), and the rows kept at the end of the record's rounds.
 - THE WORDS BUILDER: applies the rows he passes, with the pins (each ruling's builder list).
 - THE SWEEP OF THE LOOK onto the product, page family by page family, each shown.
 
