@@ -13,6 +13,26 @@ The walker `tests/lint/negativeAssertionAnchor.walker.test.js` is not changed (i
 | the shell has no eager import of the door | the arm's own positive one line up (the lazy import) | D-34 | the shell takes the door eagerly | 1 arm ("the eager shell takes the door lazily") |
 Each plant made in place, the walker run alone, the file restored byte for byte (sha256 before = after, CONFIRMED by the plant script).
 
+## PART 2, THE SIZE GATE — MEASURED (nothing re-recorded, no ceiling moved)
+WHY 14 ARMS SKIPPED: each is `it.skipIf(!requireDistRead)`, run only with `VERIFY_DIST=1` after a build (the file's stale-dist policy: presence, size and budget arms read the fresh build only). Run here after `npm run build` at 5a376f3c1 with `VERIFY_DIST=1`: 55 arms, 0 skipped, 51 passed, 4 red. The same four are red on the base build (d7cff3c6d4) and on DOORS 2's tip (0c700b19c6), each built here in a detached worktree outside the tree and run by the same command (CONFIRMED). None names a file this lane touched.
+
+| red arm | base d7cff3c6d4 | DOORS 2 tip 0c700b19c6 | HEAD 5a376f3c1 | ceiling (unchanged) |
+|---|---|---|---|---|
+| the engine chunk's size | 939,443 | 939,443 | 939,443 | under 909,928 |
+| first paint, raw | 1,219,003 | 1,219,536 | 1,219,435 | 1,175,492 |
+| first paint, gzip | 390,005 | 390,218 | 390,200 | 373,999 |
+| first paint, Brotli | 327,047 | 327,089 | 327,194 | 313,994 |
+First paint is 8 files on all three builds. NAMED, base to HEAD: raw +432, gzip +195, Brotli +147 (the entry carries the hashed names of the lazy chunks it points at, and the door's chunk name). DOORS 2 recorded 1,219,476 / 390,208 / 327,144 at 16cd433dd against 1,219,476 / 390,211 / 327,004 at 1cdf61283b; those builds are not this seat's and are not re-measured here.
+
+THE ACCOUNT PAGE'S CHUNK (`AccountPage-*.js`, the same arithmetic: raw, gzip level 9, Brotli quality 11), and what opening the Account page fetches beyond first paint (its static closure less the first-paint closure):
+
+| build | chunk raw / gzip / Brotli | beyond first paint: files, raw / gzip / Brotli |
+|---|---|---|
+| base d7cff3c6d4 | 127,686 / 35,960 / 30,395 | 31 files, 2,396,631 / 636,172 / 507,859 |
+| DOORS 2 tip 0c700b19c6 | 129,279 / 36,403 / 30,840 | 32 files, 2,399,276 / 637,059 / 508,851 |
+| HEAD 5a376f3c1 | 132,364 / 37,322 / 31,585 | 36 files, 2,827,338 / 788,875 / 635,741 |
+NAMED, DOORS 2 tip to HEAD (DOORS 6's take-down): the chunk +3,085 raw / +919 gzip / +745 Brotli; beyond first paint +428,062 raw / +151,816 gzip / +126,890 Brotli. The static import of `src/lib/gallery.js` brings six chunks onto the Account page's load (`gallery`, `galleryVeil`, `coherence-lazy`, `fortune-law`, `fortune-merits`, `ageBands`) and folds `galleryUnlisted` and `civility` into them. No test holds a ceiling on this figure (none read red); it is the chair's to rule whether the take-down takes `gallery.js` lazily. Not changed by this seat (the take-down is ACCEPTED AS BUILT).
+
 ## PART 3, THE TWO STALE COMMENTS — BUILT
 `src/components/account/AccountDataPrivacySection.jsx` read whole; comments only: the header's bullet now says "Shared maps and campaigns" (each listed or linked map and campaign, by title, kind and state, one control per share, remove from the gallery or end the link, each behind a confirm step); the mount comment says a listing is removed and a party link ended, and that nothing renders when nothing is shared. No code line changed (`git diff` shows comment lines only).
 
