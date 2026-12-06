@@ -2095,3 +2095,34 @@ background of what the text is in front of".
     branch). Owed to the next readers, each a fresh seat with one or two reads and a line of 250,000: R5c (the
     players' files on the join after step 9) with R17 (the map share's lane and the feed cure's lane); R16 (the
     server's lane); the figures' unit 6 when built.
+
+### The eighth round, step 9 in; the server's second builder closed and accepted, its question ruled; two seats in (15:10 UTC on 2026-12-06)
+
+- **W-87 STEP 9 ACCEPTED at 041edb4d0a** (the join's state 209acefc40): the figures lane's amend, units 1 to 4,
+  merged plainly. One file conflicted, the sweep script, both sides kept; the lane's plants #143 to #146 are #150
+  to #153 on the join (168 plants, each number once). Gates whole, by name against step 10: `tests/security` 2
+  red, both by ruling (the case file, which the server's lane turns green); `tests/lint` 17 red in 7 files (step
+  10's 18 less the manifest's TOTALITY row, now green and naming no file); `tests/lib` 0 red; `tests/domain` the
+  same 8 in 5, all the third join's. Stored figures named for the owner, none re-recorded: the lighting census's
+  file count 4,086 to 4,088 on the join (pinned 3,996); the saved row's pinned shape gains `law: 1`.
+- **W-88 SERVER-VEIL 2 CLOSED at c4ccd047d1, ACCEPTED AS BUILT** (subject to its reader, R16). Unit 4 by the
+  estate's one reader (ruling (b), W-76) and the reader's six proofs (W-77): the trim is one explicit class on
+  both sides; `faction` falls to `name` alike; a stored number's text is one text on both sides for every finite
+  number (217 gains a helper that prints a number as the client does, so the range limit leaves its header); one
+  arm holds the one reader on every road over a new, an old and a mixed roster; the served record byte-identical
+  on 240 records; 217 read back from the chain (two functions added, three moved, permissions unchanged).
+  `tests/security` whole 0 red on that lane; `tests/lint` 22 red, the join's 22 by name (the lane is cut before
+  step 10). Stored figures named: the sanitizer's hash at the chain's head; the chain's public functions 425 to
+  427; a register row fallen 2 to 0, banked in its own commit.
+  - ITS QUESTION, RULED: a reference to a power is read through the same one rule as a row's name before the two
+    are compared, on both sides. The particulars by message (private hand-over, 12a); constructed records only.
+  - ALSO RULED: the older migration's twin test reads the chain's head, since the client is the head's twin.
+- **W-89 TWO SEATS, 15:08 and 15:09 UTC.**
+  - SERVER-VEIL 3 (a builder, `lane/server-veil-2026-12-06` from c4ccd047d1), two small units: B0, a reference
+    is read as a name is (W-88); B1, the columns of a served row (W-77). THE FOLD'S TABLE (W-77's other amend)
+    goes to the next seat on the branch, and unit 3 (the served shares) to the one after, with the row's final
+    rule from the figures lane's unit 6 (W-86). One seat at a time on that branch: each changes the one migration.
+  - READER CLOSE 11 (a reader, `lane/reader-close-h-2026-12-06`): R5c, the players' files on the join at
+    041edb4d0a, by execution (W-86); R17 later by message.
+  - A NOTE ON THE LINES: a seat's own count of its context runs about 90,000 tokens under the platform's (the
+    fixed prompt and tools). The lines in the briefs are read as the seat's own count.
