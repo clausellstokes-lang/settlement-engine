@@ -53,3 +53,10 @@ Each opens the door by the shared helper (a hoisted switch over `tests/helpers/o
 Seat: DOORS 13, a builder of the sixteenth chair. Branch: `lane/doors-draw-2026-12-06`.
 HEAD at seating: `fc882cc6c24d20af993a8e2bc5efcf109037614d` (DOORS 8's tip fc882cc6c2, CONFIRMED held). Opened: 2026-12-06 23:15 UTC.
 Plants: C-13 onward. Sites table: `tests/helpers/doorSites/customContent.js`.
+
+## Progress (written 2026-12-06 23:17 UTC)
+
+### PART 1 — ROW 12, THE SWITCH: ARMS BUILT (the cure was already built by DOORS 4; nothing in src/ changed)
+- Measured: `ConfigurationPanel.jsx` withholds the switch on `!doorClosed(DOOR.CUSTOM_CONTENT)`; the census's note (an unset value reads as on) is met by path A (`settlementContentRuntime.js`: while closed nothing is drawn whatever the stored value), as DOORS 4 built it.
+- Test `tests/components/customContentDrawConfigSwitch.test.jsx` (2): CLOSED — for a member who may use custom content and holds 3 items, the switch, its label and its count line are not rendered with the stored value unset, on or off; the stored config is the same object and the same JSON after rendering. OPENED (`openDoors(actual, ['custom-content'])`) — the switch returns, an unset value reads checked, unticking writes `useCustomContent: false`.
+- Plants, each restored byte for byte (sha256 bd21ea7c…2e87 before and after, CONFIRMED): C-13 the switch ignores the door (the door test removed): the closed arm red, 1 of 2. C-14 the switch asks the Realm door instead: the opened arm red, 1 of 2.
