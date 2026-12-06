@@ -2236,6 +2236,7 @@
     "tests/ui/confirmEmailHeadingContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the confirm-email heading follows the page's state" },
     "tests/ui/checkoutTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the page after checkout titles itself by its state" },
     "tests/ui/privacyDefaultWordsContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/account data states each default as the switch holds it" },
+    "tests/ui/paletteSignedOutContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the command palette offers no page a signed-out visitor cannot open" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },

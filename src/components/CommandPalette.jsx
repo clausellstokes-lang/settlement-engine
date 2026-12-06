@@ -47,10 +47,15 @@ const LAYER_COMMANDS = [
   ['regionalImpacts', 'regional impacts'],
 ];
 
-function buildItems(savedSettlements) {
+// ⛔ A PAGE THE VISITOR CANNOT OPEN IS NOT OFFERED (P15, 2026-12-06). A signed-out
+// visitor was offered "Account", the one route the table guards for an account, and
+// choosing it sent them to sign in. The palette reads the router's own guard;
+// tests/ui/paletteSignedOutContract.test.jsx.
+function buildItems(savedSettlements, signedIn) {
   const out = [];
   for (const r of ROUTES) {
     if (r.guard === 'elevated') continue;
+    if (r.guard === 'auth' && !signedIn) continue;
     if (!(r.nav || DEST_EXTRA.has(r.view))) continue;
     out.push({ id: `route:${r.view}`, label: r.nav?.label || r.title, hint: 'Page', page: true, run: () => navigate(r.view) });
   }
@@ -110,7 +115,7 @@ export default function CommandPalette({ onClose }) {
     };
   }, [authUserId, savedSettlementsLoaded, setSavedSettlements]);
 
-  const items = useMemo(() => buildItems(savedSettlements), [savedSettlements]);
+  const items = useMemo(() => buildItems(savedSettlements, authUserId != null), [savedSettlements, authUserId]);
   const q = query.trim().toLowerCase();
 
   const results = useMemo(() => {

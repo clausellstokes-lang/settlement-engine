@@ -161,6 +161,7 @@ MUTATED_FILES=(
   src/components/auth/ConfirmEmailPage.jsx
   src/components/SingleDossierSuccessPage.jsx
   src/components/PrivacySettings.jsx
+  src/components/CommandPalette.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1951,6 +1952,14 @@ check_caught "site-defects-a/the page after checkout titles itself by its state"
 #      restored byte-identically => 2 passed.
 perl -0pi -e "s/It's off by default; you can turn it on or off here at any time\./It's on by default; you can turn it off here at any time./" src/components/PrivacySettings.jsx
 check_caught "site-defects-a/account data states each default as the switch holds it" src/components/PrivacySettings.jsx "npx vitest run tests/ui/privacyDefaultWordsContract.test.jsx --no-file-parallelism" "research is off when untouched, and no line says it is on by default"
+
+# SITE-DEFECTS A, P15. THE COMMAND PALETTE OFFERS NO PAGE A SIGNED-OUT VISITOR CANNOT OPEN (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). The palette stops reading the router's 'auth' guard;
+#      tests/ui/paletteSignedOutContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed,
+#      title_matches=1; restored byte-identically => 2 passed.
+perl -0pi -e "s/    if \(r\.guard === 'auth' && !signedIn\) continue;\n//" src/components/CommandPalette.jsx
+check_caught "site-defects-a/the command palette offers no page a signed-out visitor cannot open" src/components/CommandPalette.jsx "npx vitest run tests/ui/paletteSignedOutContract.test.jsx --no-file-parallelism" "a signed-out visitor is not offered Account"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
