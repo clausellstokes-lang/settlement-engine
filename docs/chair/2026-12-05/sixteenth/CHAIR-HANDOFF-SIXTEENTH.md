@@ -3722,3 +3722,54 @@ background of what the text is in front of".
   and three others (history, not rewritten). THE RULE STANDS AND THE CHAIR KEEPS IT: one push of the record at a
   time; no commit on the record while its push is in flight; `git ls-remote` before every push, and a push only when
   the remote differs from the local tip.
+- **W-159 SITE-WORDS 8 CLOSED `SITE-WORDS 8 BUILT` AT 9b872b40c9; RULED (written 23:19 UTC).** The chair read
+  `PAGE-account-4.md` whole and traced the rows of money and promise in the code at 582b51b569. The ruling is
+  `site-look-research/words/RULED-8.md`, each line the owner's to veto. Accepted as tabled, with AR2 (a clause that
+  pointed at a button most accounts never see), RQ2 and AR6 (two failures the page hid, now said), RD4, DA10 and DA11
+  (the tier's name in place of its internal name), AK13 ("Pause Surveyor": the pause is read by the Surveyor's
+  functions only). AMENDED: SB4 (the free narration's clause prints only while it is unused), RF2 (the reward as the
+  code gives it: a free month of Cartographer, or 10 credits for a founder), DA3 and AK14 (each on a condition the
+  builder reads first). CUT: SE11, the two-factor block ("Coming soon", "We will let you know"), under the owner's order
+  to remove all promises. WITHHELD IN THIS RELEASE: the "Product preferences" block (PP1 to PP6): it saves nothing and
+  nothing reads it; building it is the owner's. By message: ID7 and TK9 (the private hand-over, part 17r). Door lines
+  to the doors' reader. DOORS 12 was seated at 23:06 UTC (session_01ACmDYZefE5m1FYphfTPCDW, `lane/doors-cures-2026-12-06`
+  from cfa9b055bb): W-157's work.
+- **W-160 ENGINE-CURE 1 CLOSED `BUILT` (08c52c152; lane tip ca1a8a913b), ACCEPTED (written 23:19 UTC).** As built: a caller
+  with no account is limited by one bucket per address, read only from the platform's own client-address header and
+  checked for its shape; every metered op but the step's metadata refuses a body over 32 KB outside its record bags;
+  proven by execution of the real handler in Node, plants restored. A stored figure it moved, NAMED for the signing
+  list: the lighting walker's test-file count, 3,996 recorded, 4,099 measured. Its four further finds are by message
+  (part 17s), each ruled. ENGINE-CURE 2 was seated at 23:10 UTC (session_01ACmDYaCcb96EYP6GRdT3HS, the same lane from
+  ca1a8a913b): part A measures the whole body the client builds for every size and op and builds nothing (a cap that
+  loosens is the owner's); parts B, C and D as ruled by message; part E the gates ENGINE-CURE 1 left. The one check at
+  the owner's deploy is in part 17s.
+- **W-161 DOORS 8 CLOSED `DOORS STOP Part 6` AT fc882cc6c2, AT ITS LINE; RULED (written 23:19 UTC).** ACCEPTED AS BUILT,
+  subject to its gates: row 17 and path E's rest (the event composer offers nothing from the library while the page is
+  closed; what the town already carries stays a target); the closeout names no stored patron while the page is closed;
+  its re-casts; its table of 11 rows; the readers' walker (40 readers in four classes, plants C-8 and C-9). Two
+  passages cut short while the page is closed, accepted: "Every catalogued power is already present." and "Pick from
+  the full catalog". THE WALKER'S NAME: the file takes the walker's name and its row in the mutation manifest. THE
+  MEASURES B, C AND D LEAVE THE DRAW LANE for the engine's second reader, seated on the tree that holds the doors; its
+  three readers found by reading are by message (part 17t) and ruled with them. DOORS 13 was seated at 23:15 UTC
+  (session_01ACmDYZCTdDJhFmkx2NYqkM, the same lane from fc882cc6c2): row 12's arms, the walker's name, the gates DOORS 8
+  queued and did not read.
+- **W-162 SERVER-VEIL 7 CLOSED `STOP L` AT 23fa1d8239, AT ITS LINE; UNIT K BUILT AT 0beb4218c; RULED (written 23:19 UTC).**
+  UNIT K ACCEPTED AS BUILT, subject to its byte identity: no client role executes the sanitizer or the member-overrides
+  function; a visitor does not execute the save's checker and a signed-in owner does; the owner's four allowed saves
+  pass and the three bad ones are refused with the guard's own reason; the grants register's classes as named (open 2
+  to 1; signed-in only 3 to 4), nothing re-recorded. Its finds as executed are by message (part 17t). UNIT L, WHAT IT
+  RAN, ACCEPTED: records 0 to 29 and the maps and lists identical through both forms of 217, with the one field that
+  changes on every boot blanked; the committed hash tool takes that blank as a named option. The tile function's four
+  callers are definers; no client role executes it. `migrationSearchPathPin`'s two red arms read a comment's words as a
+  definer's mark: the comment is reworded, no SQL changes, the lint unchanged. SERVER-VEIL 8 was seated at 23:16 UTC
+  (session_01ACmDYZEMjFg6fvB5QZaaw5, the same lane from 23fa1d8239): L's rest on both chains, K's byte identity, the
+  comment and the tool, the table after the cure, three helpers read, the gates. UNITS H, I AND J MOVE TO SERVER-VEIL 9.
+- **W-163 FIGURES 8 CLOSED `FIGURES UNIT 6 BUILT` AT f1c9f785c9 (its last code commit 06a5cd51b5); ACCEPTED (written
+  23:19 UTC).** `kind` measured on 66 DM-edited records across the four players' roads: identical to the parent, so no cure
+  was built. The guard's arm green, plant #168. The gates' reds are each red on the parent with the same count (named in
+  its STATE). 6,954 pages across 19 tabs and three roads identical between parent and tip (the PDF not rendered:
+  PLAUSIBLE). Plants #162 to #164 and #166 to #168 shown red and restored; no #165 is recorded on the lane (the seat names
+  the gap; not chased). FIRST PAINT, NAMED, not re-recorded: raw 1,217,051 to 1,217,051; gzip 389,127 to
+  389,131; Brotli 326,530 to 326,488. The row's rule (every key a players' row keeps, each with its reader) is in its
+  final message and STATE. One finding is by message (part 17u): the reader of unit 6 reads it first. NEXT: a reader of
+  unit 6, then step 14.
