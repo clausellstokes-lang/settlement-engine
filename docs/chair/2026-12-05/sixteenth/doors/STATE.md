@@ -1,3 +1,7 @@
+# DOORS 6 — state (opened 2026-12-06 21:53 UTC)
+
+- Seat: DOORS 6, a builder of the sixteenth chair, taking over from DOORS 2. Branch `lane/doors-2026-12-06`. HEAD at seating 0c700b19c63252ded1308a8de22cd49d40c1a824 (holds 667e0e2ba0, CONFIRMED). Opened 2026-12-06 21:53 UTC. Plants numbered on from D-17 (D-18 onward).
+
 # DOORS 2 — state (opened 2026-12-06 21:30 UTC)
 
 - Seat: DOORS 2, a builder of the sixteenth chair, taking over from DOORS 1. Branch `lane/doors-2026-12-06`. HEAD at seating 1cdf61283be4c006ddfda19b86e7abfecc80a4c4 (holds 1cdf61283b, CONFIRMED). Opened 2026-12-06 21:30 UTC.
