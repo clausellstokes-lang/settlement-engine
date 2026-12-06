@@ -840,10 +840,10 @@ function renormTo100(factions) {
  * that measures a power by its strength (the chair's ruling P1) reads the same bands the card prints).
  * @param {number} power the renormalised share @returns {'Dominant' | 'Strong' | 'Significant' | 'Minor' | 'Suppressed'}
  */
-export function powerLabelOf(power) {
-  const p = Number(power) || 0;
-  return p >= 35 ? 'Dominant' : p >= 25 ? 'Strong' : p >= 18 ? 'Significant' : p >= 10 ? 'Minor' : 'Suppressed';
-}
+export { powerLabelOf } from '../domain/factions/powerBands.js'; // FIGURES: the band ladder's one home, which the players' page reads too
+// (moved verbatim; the lines below keep this file's cited line numbers)
+//
+//
 
 /**
  * Apply performance legitimacy multipliers to faction powers in place.
@@ -912,12 +912,12 @@ export function applyLegitimacyMultipliers(factions, publicLeg, _tier) {
  * the Dominant share reads "Strong", and where the two strongest hold the same share neither dominates (both "Strong").
  * Labels only; no share moves. @param {Array<{ power?: number, powerLabel?: string }>} factions
  */
-export function keepOneDominant(factions) {
-  const ranked = [...(factions || [])].filter((f) => f?.powerLabel === 'Dominant').sort((a, b) => (b.power || 0) - (a.power || 0));
-  if (ranked.length < 2) return;
-  const tie = (ranked[0].power || 0) === (ranked[1].power || 0);
-  ranked.forEach((f, i) => { if (i > 0 || tie) f.powerLabel = 'Strong'; });
-}
+export { keepOneDominant } from '../domain/factions/powerBands.js'; // FIGURES: the one-Dominant pass's one home
+//
+//
+//
+//
+//
 
 /**
  * THE TIE READS BOUGHT (13G, the ninth chair's N97, 2026-11-23): the relation rows say the guild has bought the hall or the
@@ -933,3 +933,4 @@ export function tieReadsBought(rows) {
 }
 
 import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
+import { keepOneDominant, powerLabelOf } from '../domain/factions/powerBands.js'; // FIGURES: at the end, so no cited line moves

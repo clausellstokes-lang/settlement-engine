@@ -1,0 +1,7 @@
+/** @vitest-environment jsdom */
+import { test, expect } from 'vitest';
+import { runShard } from './harness.jsx';
+test('figcmp shard 0', async () => {
+  const n = await runShard({ shard: 0, of: Number(process.env.FIGCMP_OF || 4), perTier: Number(process.env.FIGCMP_PER_TIER || 1), outDir: process.env.FIGCMP_OUT, tree: process.env.FIGCMP_TREE });
+  expect(n).toBeGreaterThan(0);
+}, 6 * 3600 * 1000);

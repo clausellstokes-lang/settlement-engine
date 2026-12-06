@@ -286,7 +286,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
   };
 
   return (
-    <Section title={`The Powers (${roster.length})`} collapsible defaultOpen>
+    <Section title={`The Powers (${roster.length})${reader ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} collapsible defaultOpen>
       {/* Distribution bar — the whole roster by power share (the flat view, demoted to an overview). */}
       <div style={{ display: 'flex', height: 18, overflow: 'hidden', marginBottom: 10, gap: 1 }}>
         {roster.map((r, i) => {
@@ -527,3 +527,4 @@ export function readerChipOf(settlement, name, archetype, reader) {
   const row = (Array.isArray(rows) ? rows : []).find((f) => f && f.faction === name); // AR-4r: a power row's printed name is its `faction` (the key the producer writes)
   return row && isVeiledPower(row) ? printedNameArchetypeOf(name) : archetype;
 }
+import { PRINTED_FIGURE_WORDS } from '../../../../data/printedFigureWords.js'; // FIGURES: the words beside a players' page's shares; at the end, so no cited line moves

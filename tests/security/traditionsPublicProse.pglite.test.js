@@ -55,6 +55,7 @@ describe('the shared traditions survive the server sanitizer (pglite)', () => {
     expect(Array.isArray(rows) && rows.length > 0).toBe(true);
     const out = (await db.query('select public._gallery_sanitize_public_json($1::jsonb) as out', [JSON.stringify(saved)])).rows[0].out;
     expect(out.publicProse.blocks.traditions).toEqual(rows);
+    expect(out.publicProse.law).toBe(saved.publicProse.law); // the stamp's law comes back as saved, so its figure-bound rungs speak
     expect(out._seed).toBeUndefined(); // the seed stays home; only the drawn text travels
   }, 60000);
 });

@@ -729,7 +729,7 @@ describe('R11 — the mask skips ids and the prose format tag; one blank test on
   };
   const town = (hiddenName) => ({
     name: 'Riverbend', id: 'set-1', tier: 'town',
-    publicProse: { v: 'pp-1', blocks: { 'general:overview': { text: `Talk of ${hiddenName} fills the square.` } } },
+    publicProse: { v: 'pp-1', law: 1, blocks: { 'general:overview': { text: `Talk of ${hiddenName} fills the square.` } } },
     npcs: [{ id: 'npc-1', name: 'Ada', role: 'Smith' }],
     powerStructure: { factions: [
       { faction: 'Elder Council', id: 'power-1', power: 40, desc: `They watch ${hiddenName} closely.` },
@@ -746,6 +746,7 @@ describe('R11 — the mask skips ids and the prose format tag; one blank test on
       expect(out.powerStructure.factions[0].desc, file).toBe('They watch an unseen interest closely.');
       if (file.startsWith('211')) {
         expect(out.publicProse.v, file).toBe('pp-1');
+        expect(out.publicProse.law, file).toBe(1);
         expect(out.publicProse.blocks['general:overview'].text, file).toBe('Talk of an unseen interest fills the square.');
         expect(await clientOf(town('1')), file).toEqual(out);
       }

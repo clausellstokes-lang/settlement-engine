@@ -331,12 +331,6 @@
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 246,
-    "category": "percentToken",
-    "snippet": "{incomeEntry.percentage}"
-  },
-  {
-    "path": "src/components/new/tabs/EconomicsTab.jsx",
     "line": 439,
     "category": "floatInterpolation",
     "snippet": "{src.percentage}"
