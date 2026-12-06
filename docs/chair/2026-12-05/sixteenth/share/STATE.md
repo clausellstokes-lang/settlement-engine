@@ -70,6 +70,63 @@ chain whose bodies read `gallery_world_snapshot` or `gallery_realm_arc_summary` 
   snapshot's shape. The players' view prints one of them: `CampaignStatePanel.jsx` titles each channel chip
   "<type>: <from> to <to>" with the raw ids (PLAUSIBLE until unit 2's page proof; named, not this lane's look).
 
+## UNIT 2, THE SNAPSHOT A SHARE MAKES: BUILT 3551266022 (CONFIRMED; section written 2026-12-06 13:44 UTC)
+- THE CURE (the one cause unit 1 found): `MapShareEditorOverlay.jsx`'s member view, the list the editor makes the
+  snapshot and the realm-arc digest from, now carries each member's save id (`{ id, name, tier, settlement }`). The
+  snapshot maker (`mapShareSnapshot.js`) is unchanged: it cannot recover an id its caller dropped, and the member view
+  is built in that one place. No new rule: the serializer's and the digest's own lookups now resolve.
+- RED FIRST: `tests/security/mapShareSnapshotWithholds.test.jsx` mounts the overlay over the store, presses "Share to
+  gallery" and reads the bag the editor hands `shareMap`, on three campaigns of its own seeds (four members, run forward
+  as unit 1's). On the parent: red 2 of 3 (the editor's arm: 179 faults, every one a save id in a name field; the
+  control); green 4 of 4 with the cure (a PLANTED arm added after the first red: a chronicle line naming each hidden
+  power, in another letter case too, and each hidden house).
+- PLANTS (restored byte for byte, sha256 checked): the id dropped from the member view: 2 red (the editor's arm, the
+  control), and it is sweep plant #159 (perl anchor executed: one FAIL line with the expected title); the players' feed
+  bypassed in `mapShareSnapshot.js`: the PLANTED arm red (the natural seeds' chronicle names no hidden thing even
+  without the feed, which is why the arm was added). Manifest: a `mutation` entry with #159's label; `MUTATED_FILES`
+  gains the overlay.
+- THE OWNER'S FACES (executed, parent 1f0a10cdb2 against the cure, 52 campaigns: unit 1's 40 and 12 more born with no
+  dial): the editor's markup before and after pressing publish, and the owner's export (`buildWorldExport`, dm), by
+  hash: 52 of 52 identical each.
+- THE PLAYERS' PAGES of a map share (the party road `CampaignPlayerView` over `adaptUnlistedCampaign`; the gallery road
+  `CampaignWorldView` over a `get_gallery_map` payload; the snapshot as the client makes it, five sections): NONE of
+  the 52 campaigns hides nothing (every member town of the 12 no-dial campaigns still veils a person), so no campaign
+  could show the "identical where nothing hides" half; the cure moves the pages of all 52, by section: chronicle 52 (the
+  affected towns' names only: headlines identical on 52 of 52, ids identical), warNetwork 52, dashboard 49, the digest
+  49; worldClock 0, pantheon 0, the envelope 0. Raw save ids printed: the party road 2,553 -> 852, the gallery road
+  1,369 -> 0.
+- STOP ON ONE PART (the guarantee's "no section prints a save id where a name belongs"): the 852 left are the party
+  road's channel chips, `CampaignStatePanel.jsx` titling each public channel "<type>: <from> to <to>" with the two raw
+  save ids. The snapshot's `warNetwork.channels[]` carries ids only (`from`, `to`), by its shape. Not built (a page
+  change and a stored-shape change are both outside "the one place the snapshot is made"). Choices for the chair:
+  (a) the snapshot maker adds each channel's member names beside its ids and the panel prints them; (b) the panel
+  prints the channel's type without the ids; (c) leave it, named.
+- NAMED LIMIT: a name field whose id is no member of the list (a member dropped from the campaign, a non-canon save)
+  still falls back to the id (the serializer's own `nameById.get(id) || id`); on the seeds: 0.
+
+## UNIT 3, A STORED SHARE: STOPPED ON THE MEASUREMENT (CONFIRMED; 218 NOT WRITTEN)
+- The read functions serve the snapshot as stored (unit 1: `get_gallery_map`, `get_unlisted_map`, 80 of 80 equal).
+- BUT THE WRITE PATH REFUSES THE CHRONICLE: executed on the chain as an authenticated owner, `publish_map` with the
+  editor's five sections: "World snapshot contains a forbidden private key and cannot be shared"; with the four other
+  sections: published. The trigger refuses the same at save (unit 1). The editor's default is all five sections on
+  (`MapShareEditor.jsx :: enabledSections`). So on a database with 089 no stored share holds a chronicle, and a DM's
+  campaign share with the chronicle on is refused at publish and at save. A PRODUCT DEFECT FOR THE CHAIR, not built.
+- The four sections a row can hold: 0 hidden names, made and served, on 40 campaigns (unit 1), by construction. So the
+  guarantee "a stored snapshot not made by the release's client is served with no section that can name a hidden
+  thing" holds today with no server change on every row a chain with 089 can hold. The only rows the server pass could
+  act on were stored before 089 (088 began storing on 2026-06-25; 089's regex 2026-06-26). The owner can count them on
+  the hosted database: `select count(*) from public.saved_maps where gallery_world_snapshot ? 'chronicle'`.
+- Not built: the stamp, migration 218, the client twin, the DM's sentence. If built (the chair's (b) below): the stamp
+  would be ONE NAMED FIELD, not schemaVersion 2: `publish_map` and the trigger refuse any schemaVersion but 1, and the
+  serializer's constant also stamps the owner's export (a version rise there moves the owner's face).
+- MEASURED BEFORE BUILDING: test files that hold a stored map-share snapshot: 14 name one; schemaVersion 1 literals in
+  5 (galleryPublishMapContract 2, migrationRehearsal 1, galleryMapMemberCount.pglite 6, galleryWorldSnapshotScanner.pglite
+  30, savedMapsSnapshotTrigger.pglite 7); none moves (nothing built); every page prints a stored snapshot as stored.
+- CHOICES FOR THE CHAIR: (a) no server act: the measurement stands as the proof; (b) the chronicle toggle made to
+  work: either the editor stops sending a section the server refuses (client only), or the server admits the
+  snapshot's own top-level `chronicle` key (a migration); with the server's admission, unit 3's stamp and read pass
+  become real and 218 is the place.
+
 ## Next
-Unit 2: the member view carries the save id (red first on the seeds), the guarantee pinned for every section. Unit 3:
-measure the version-1 fixtures and what each page prints; the write refusal above decides whether the server must act.
+Unit 4: the census learns the readers it misses (RumorsTab, OutputContainer, realmArcSummary's two, politicsRead's two
+in composers' two briefs), red first on a planted reader.
