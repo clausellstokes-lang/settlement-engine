@@ -21,14 +21,22 @@ Written 2026-12-06T17:00Z. Branch `lane/site-words-4-2026-12-06`. The product's 
   renderer (C6-m); the lifecycle kernel's enforcement (C5-m); that the feedback widget shows on a town's page;
   whether monthly credits expire.
 
-## Unit 2, the Account page: `PAGE-account-2.md`. NEXT
+## Unit 2, the Account page: `PAGE-account-2.md`. STOPPED at the context line (2026-12-06T17:03Z)
 
-Start: src/components/AccountPage.jsx and src/components/account/*. Traces already found in unit 1:
-(a) a deleted save frees its place: the server counts active rows (033_security_review_hardening.sql:131-135),
-and a delete removes the row (saves.js:858-865). CONFIRMED. (b) the retention purge is scheduled daily
-(024:449-452) and spares a settlement that holds a bought bundle (165). CONFIRMED in the migrations; whether the
-hosted database runs pg_cron is not knowable here.
+- Tabled: the head and section list; the page's own errors; Data and privacy (printed lines from :330 to the
+  end); DeleteConfirmation; the four mails; the two traces; the Account pledges AC1 to AC8.
+- Not tabled, for the next seat: Profile, Security (recovery questions), Subscription, Messages, Support,
+  Preferences, AI and keys (beyond AC4), the sign-out label. Page order was not kept: Data was read first
+  because the census needed its deletion lines.
+- Found: three of the four mails have no sender (notifySaved, notifyExported, notifyCreditLow have no caller);
+  credit_low says settlements never use credits, but the Surveyor's tasks do.
+- Traces: (a) a deleted save frees its place, CONFIRMED (033:131-135, saves.js:858-865). (b) the retention
+  purge is scheduled daily (024:410, :449-452) and spares a settlement with a bought bundle (165:7-20):
+  CONFIRMED in the migrations; that the hosted database runs it, PLAUSIBLE.
+- The census count is corrected there: 8 Account rows, not 6; 104 pledge rows in all.
+- Pins: tests/lib/emailTemplates.test.js and the second copy of the mails; the Data lines not searched in tests.
+- PLAUSIBLE: campaign deletion's path; the import store action; the recovery path; the research capture.
 
 ## Context
 
-About 150k tokens at this write (by my own count).
+About 185k tokens at this write, by my own count. Stopped here.
