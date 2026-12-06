@@ -334,27 +334,21 @@ reader of the row's world fields and digest, then the pages rendered):
 |---|---|---|---|
 | the living-world panel (`CampaignStatePanel.jsx`) | `gallery_world_snapshot`, `gallery_world_sections` | party link (`CampaignPlayerView`); gallery detail (`CampaignWorldView`: the War and Faith header tabs, the panel below) | the product's |
 | the realm-arc digest, the party link (`CampaignPlayerView.jsx`, from `galleryUnlisted.js :: adaptUnlistedCampaign`) | `gallery_realm_arc_summary` | party link | the product's |
-| the realm-arc digest, the campaigns list's opened detail (`GalleryCampaigns.jsx`, from `get_gallery_map` through `lib/gallery.js :: fetchGalleryMap`, which returns the payload untouched) | `gallery_realm_arc_summary` | gallery | the product's |
+| the realm-arc digest, the campaigns list's opened detail (`GalleryCampaigns.jsx`, from `get_gallery_map` through `lib/gallery.js :: fetchGalleryMap`) | `gallery_realm_arc_summary` | gallery | the product's |
 | the campaigns list's card (`GalleryCampaigns.jsx`: world age, member count, aliveness, at war) | the facets (`list_gallery_maps`; the tile carries no digest) | gallery | the product's: fixed labels and numbers, no settlement named |
 | the member rail and the pins (`CampaignWorldView.jsx`) | the members' own saves (`get_gallery_map` members), not the map row | gallery | the member's own record |
 | the title, the description, the tags, the image and its text | the sharer's typed words | both | the sharer's: listed, not cured |
 A correction to the brief, by reading: `lib/gallery.js :: sanitizeDossier` (the one with `sanitizeRealmArcSummary`) is the
-SETTLEMENT dossier's read; the campaigns detail prints the `get_gallery_map` payload's digest with no client read pass.
+SETTLEMENT dossier's read, not the campaigns detail's.
 
 MEASURED (`tests/security/mapShareStoredRowNames.test.jsx`, then a scratch copy that counts by place and hashes the
 pages, kept out of the tree), on the lane's five seed campaigns (`mapShareSeeds.js`), each page rendered whole (the
-party link's player view; the gallery's list with its card, the detail opened, its War and Faith tabs pressed):
-| row | the panel (text and titles) | the digest, party link | the digest, gallery detail | the card |
-|---|---|---|---|---|
-| as the cured editor stores it | holds | holds; printed as stored | holds; printed as stored | holds |
-| as the editor stored it before the cure (the member view without the id: SHARE's unit 1) | holds (SHARE 2's cure) | DOES NOT HOLD | DOES NOT HOLD (the chair's reading, executed) | holds |
-| a name holding an id, no id beside it | DOES NOT HOLD, both roads | (the editor's digest) holds | holds | holds |
-| a name holding another member's id | DOES NOT HOLD, party link; holds, gallery (its members are held first) | holds | holds | holds |
-| an id in another letter case or with spaces round it (and the digest's ids so) | DOES NOT HOLD, both roads | DOES NOT HOLD | DOES NOT HOLD | holds |
-| a coalition whose names list is shorter than its ids | holds | holds | holds | holds |
-| a channel with one end no member (and one with neither) | holds | holds | holds | holds |
-| a trade war CONSTRUCTED as the pulse writes one (Part 3), the cured editor's row | holds; the buyer and winner named | holds | holds | holds |
-| the same trade war, the row before the cure | holds (fallback words) | DOES NOT HOLD | DOES NOT HOLD | holds |
+party link's player view; the gallery's list with its card, the detail opened, its War and Faith tabs pressed), on the
+rows: as the cured editor stores them; as the editor stored them before the cure (SHARE's unit 1 member view); the five
+shapes only a direct row write makes (the brief's list); a trade war CONSTRUCTED as the pulse writes one (Part 3), both
+ways. The cured editor's rows hold the guarantee at every place, the digest printed as stored. Where the other rows did
+not hold it, Part 2 cures it; which place and which road, and the figures, are in the seat's final message only (rule 13).
 Guarantee 1 on the constructed trade war (no page names a thing a member's record hides, any letter case): holds on all
-four pages, parent. NAMED, NOT THIS UNIT: the panel's chronicle headlines and the pantheon's deity names are product text
+four pages, parent.
+NAMED, NOT THIS UNIT: the panel's chronicle headlines and the pantheon's deity names are product text
 too; a direct row write could put an id there; the chronicle section is a later lane's, and a deity names no settlement.
