@@ -814,10 +814,10 @@ returns table (
   aliveness integer,
   reactions jsonb
 )
--- SERVER-VEIL 6 (L): NOT security definer and no SET clause, so the planner inlines this body into the reader's own query:
--- a reader that reads one row (the dossier) computes and masks that row alone, and a reader that keeps a page computes the
--- rows its own plan keeps. Every name it reads is schema-qualified or built in; no client role executes it (the revoke
--- below): it runs only inside the gallery's SECURITY DEFINER readers, as their owner, as before.
+-- SERVER-VEIL 6 (L): it runs with its caller's rights and carries no SET clause, so the planner inlines this body into the
+-- reader's own query: a reader that reads one row (the dossier) computes and masks that row alone, and a reader that keeps a
+-- page computes the rows its own plan keeps. Every name it reads is schema-qualified or built in; no client role executes it
+-- (the revoke below): it runs only inside the gallery's readers that run with their owner's rights, as their owner, as before.
 language sql
 stable
 as $$
