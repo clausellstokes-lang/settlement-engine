@@ -517,6 +517,7 @@
       "kind": "mutation",
       "label": "voice/exclamation in scanned data prose"
     },
+    "tests/design/galleryFilterNames.census.test.jsx": { "kind": "mutation", "label": "site-defects-c/P12 a Gallery filter chip names a value as Create names it" },
     "tests/design/galleryFocusOrder.test.jsx": { "kind": "mutation", "label": "site-defects-c/P11 the Gallery search box comes first in the keyboard order" },
     "tests/design/legalLinkInk.test.jsx": { "kind": "mutation", "label": "site-defects-c/P1 links on Terms and Privacy are the body ink, underlined" },
     "tests/copy/livingWorldClaim.test.js": { "kind": "mutation", "label": "site-defects-c/P10 Pricing sells the living realm as the code runs it" },

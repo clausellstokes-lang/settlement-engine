@@ -160,6 +160,7 @@ MUTATED_FILES=(
   src/copy/pricingPage.js
   src/components/legal/LegalPage.jsx
   src/components/gallery/GalleryList.jsx
+  src/components/gallery/galleryUtils.js
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1923,6 +1924,13 @@ check_caught "site-defects-c/P1 links on Terms and Privacy are the body ink, und
 #      restored byte-identically => 4 passed.
 perl -0pi -e 's/(        <GalleryTopbar\n.*?\/>\n)(        <GallerySidebar\n.*?\/>\n)/$2$1/s' src/components/gallery/GalleryList.jsx
 check_caught "site-defects-c/P11 the Gallery search box comes first in the keyboard order" src/components/gallery/GalleryList.jsx "npx vitest run tests/design/galleryFocusOrder.test.jsx --no-file-parallelism" "the search box is the first stop of the Settlements tab, before any filter"
+
+# 152. A GALLERY FILTER CHIP NAMES A VALUE AS CREATE NAMES IT (SITE-DEFECTS C, P12, the sixteenth chair, 2026-12-06).
+#      The Rolling Hills chip reads Hills again; tests/design/galleryFilterNames.census.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 2 passed; planted => 1 red, 1 passed, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e 's/  hills: \x27Rolling Hills\x27,/  hills: \x27Hills\x27,/' src/components/gallery/galleryUtils.js
+check_caught "site-defects-c/P12 a Gallery filter chip names a value as Create names it" src/components/gallery/galleryUtils.js "npx vitest run tests/design/galleryFilterNames.census.test.jsx --no-file-parallelism" "every Terrain chip reads Create’s word for the same terrain"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
