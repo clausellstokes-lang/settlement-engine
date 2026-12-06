@@ -15,4 +15,21 @@ Plants: C-5 onward. Sites table: `tests/helpers/doorSites/customContent.js`.
 - Measured: `WizardCloseout.jsx` renders no picker; it NAMES the stored patron in its summary ("Placed in … · patron <name>"). Cure: while closed the summary is built from a copy of the config without the patron (no patron named; a summary steered only by it reads "Fully procedural"); the stored config is neither written nor cleared; a chosen campaign is still named.
 - Test `tests/components/customContentDrawCloseout.test.jsx` (3: two closed, one opened). Plant C-7 (the close-out ignores the door): 2 red, restored sha256 equal (CONFIRMED). The four existing close-out test files green with it (18).
 
-### Next: Part 3 (the component re-casts).
+### PART 3 — THE RE-CASTS: BUILT (written 2026-12-06 22:40 UTC)
+Each opens the door by the shared helper (a hoisted switch over `tests/helpers/openDoors.js`), every assertion held:
+- whole file opened (`custom-content`; the place card also `realm`): `tests/components/placeInRegionCard.test.jsx`, `deityAssignmentPanel.test.jsx`, `deityClearCultsControl.test.jsx`, `deityPanelManifestParity.test.jsx`, `deityRestoreFromWorldPanel.test.jsx`.
+- per arm: `tests/components/launchLock.upsells.test.jsx` (ONLY its four arms on this lane's rows: PlaceInRegionCard teaser, DeityAssignmentPanel free upsell and lapsed renew, EventComposerDeityField upsells); `tests/components/eventComposerApplyFlow.test.jsx` (its Compendium-faction describe, two arms).
+- The 24 reds these seven files showed at the tip before the re-cast are green after (38 + 15, CONFIRMED).
+- Closed arms added beside the re-casts for DOORS 4's rows, each with its opened arm in the same file: place card (rows 9, 10, 11: 2 closed, 1 opened), deity panel (rows 15/16: 3 closed, 1 opened), the composer's deity field (rows 13/14, in `customContentDrawComposer.test.jsx`). Plants C-10 (patron picker ignores the door: 1 red), C-10b (teaser ignores the doors: 1 red), C-11 (deity panel ignores the door: 3 red), C-12 (deity field ignores the door: 1 red), each restored sha256 equal (CONFIRMED).
+- NOT made: a closed arm for row 12 (`ConfigurationPanel.jsx`'s switch); no existing test renders that switch.
+
+### PART 4 — THE TABLE: BUILT
+`tests/helpers/doorSites/customContent.js`: 11 rows (5 withheld, 6 draw); `DRAW_SITES` is now the table's draw rows less the helper itself. Checked by hand against the walker's two rules: every row's file calls `doorClosed(` or `customContentMayDraw(` (the chair's ruling that asking the helper is asking the registry); every file under `src/` this lane changed to ask is a row (grep of `customContentMayDraw(` and `doorClosed(DOOR.CUSTOM_CONTENT)` over `src/`: the same 11 files, the helper included).
+
+### PART 5 — THE READERS' WALKER: BUILT
+`tests/store/customContentReaders.test.js` (5): every reader of the stored library under `src/` classed DRAW 6, DISPLAY 9, CLOSED 16, MEASURED 9 (40). Fails on an unknown reader, a stale row, a DRAW reader that does not ask, a draw site that does not ask the helper. Plants C-8 (a new reader in a file it does not know: 1 red) and C-9 (a DRAW reader stops asking: 1 red), restored sha256 equal (CONFIRMED). Its basename avoids the mutation manifest's name pattern: the manifest row a walker-named file owes is in `scripts/mutation-coverage-manifest.json`, not this lane's file (the chair may rename it and add the row).
+
+### Noted, not this lane's
+`tests/components/phoneChromeFloor.census.test.js` reds with the SAME seven drift rows at the parent 7a0b0c124a and at the tip (CONFIRMED both): the base's own; not re-recorded.
+
+### Next: Part 6 (the gates).

@@ -141,6 +141,19 @@ describe('the event composer while the custom content page is closed', () => {
     expect(lastProps().target).toBe('');
   });
 
+  it('closed: the deity field is not rendered for a patron or a cult; opened, it returns', () => {
+    render(<EventComposer />);
+    pickType('SET_PRIMARY_DEITY');
+    expect(screen.queryByText('Patron deity')).toBeNull();
+    pickType('IMPOSE_CULT');
+    expect(screen.queryByText(/^Cult/)).toBeNull();
+    cleanup();
+    doors.open = true;
+    render(<EventComposer />);
+    pickType('SET_PRIMARY_DEITY');
+    expect(screen.getAllByText('Patron deity').length).toBeGreaterThan(0);
+  });
+
   it('opened: every library offer, word and filter returns as today', () => {
     doors.open = true;
     const o = offers();
