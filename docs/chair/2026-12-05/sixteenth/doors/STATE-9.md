@@ -75,3 +75,22 @@ THE DOOR INSIDE THE WORKSHOP'S PANEL:
 - Cause, measured from the source: the door sizes its lettering by the VIEWPORT (`UnderDevelopment.jsx`: `fontSize: 'clamp(30px, 7vw, 56px)'`), not by its container, and takes no size from its mount (props `door`, `page`). The cure belongs to the door component, which is not this seat's file (a container-relative size, e.g. container query units, would fit any mount). Not worked around here. FOR THE CHAIR TO RULE.
 - The opening without a named stage (Part 1) is not pictured: in the product the workshop is opened only by a routed prompt that names a stage, so that entry is reached only by its tests.
 - Seen in passing (not this seat's): on the phone the door's composer sits under the bottom navigation bar, so a tap on its send glyph at that spot lands on the bar (the picture script sent by a DOM click). PLAUSIBLE as a defect; not measured further.
+
+## PAUSED — by the owner's order relayed by the chair (2026-12-06T23:32Z; weekly usage at 95%)
+The gate run was stopped mid-way (killed; nothing else running). Tree clean; nothing held uncommitted.
+
+DONE AND PROVEN (CONFIRMED): Parts 1-5 above; Part 7 measured, its answer kept for the final message (with one finding, sent there only, rule 13).
+
+PART 6, THE GATES — UNFINISHED:
+| gate | result |
+|---|---|
+| this seat's tests (doorsWorksSurveyor, doorsWorksRows, postGenCoach, launchLock.upsells) | 4 files, exit 0 — CONFIRMED |
+| typecheck:ratchet, typecheck:domain:strict, eslint (the push hook at 579aab6bc) | 167 / ceiling 167; 1113 / ceiling 1113; 0 errors, 41 warnings — CONFIRMED |
+| `tests/components` | exit 1: 497 of 501 files, 3693 of 3699 tests. Six reds in four files, NOT YET ATTRIBUTED (base or this lane): `dossierPhoneFloorAllViews.test.jsx` (2), `pdfCureIncomeMixServed.test.jsx` (2), `phoneChromeFloor.census.test.js` (1; DOORS 5 measured it red on the base), `silentFamilyRenders.test.jsx` (1) |
+| `tests/store`, `tests/ui`, `tests/lint`, `tests/security`, the build, `verify:dist` | NOT RUN (stopped at `tests/store`) |
+
+LEFT, IN ORDER:
+1. Attribute the six `tests/components` reds: run the four files on a worktree of 1cdf6128 (the lane's base) and on the tip; any red only on the tip is this lane's.
+   `git worktree add --detach ../base 1cdf6128 && (cd ../base && npm ci)`, then in each: `sh scripts/gate-tail.sh npx vitest run tests/components/dossierPhoneFloorAllViews.test.jsx tests/components/pdfCureIncomeMixServed.test.jsx tests/components/phoneChromeFloor.census.test.js tests/components/silentFamilyRenders.test.jsx`
+2. The rest of Part 6, each to its own log: `sh scripts/gate-tail.sh npx vitest run tests/store` · `… tests/ui` · `… tests/lint` (read there the prose-numerics baseline's eight Faith rows, each one line down: 56→57, 56→57, 60→61, 60→61, 242→243, 246→247, 246→247, 256→257; and the lighting walker's file count, 4095 on the base, 4097 on DOORS 5's tip; this seat added no test file) · `… tests/security` · `sh scripts/gate-tail.sh npm run build` · `sh scripts/gate-tail.sh npm run verify:dist` (name any first-paint movement; re-record nothing). The script that ran them is not committed (scratch); its lines are the commands above.
+3. FOR THE CHAIR TO RULE (from Part 5): the door's lettering overflows the workshop's panel at 1440 (sized by the viewport, not its container); the cure is in `src/components/UnderDevelopment.jsx`, not this seat's file.
