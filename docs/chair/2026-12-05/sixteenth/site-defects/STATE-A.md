@@ -79,3 +79,9 @@ How things were measured: a local `vite build --mode e2e` served by `vite previe
 
 Last written 2026-12-06 08:45 UTC, at the tip after 525ffa172.
 Updated 2026-12-06 08:59 UTC: P39 measured and stopped at the context limit.
+
+## SITE-DEFECTS A2, the successor (from e82102eb4)
+
+Seat SITE-DEFECTS A2 took the branch at e82102eb4 on the chair's ruling: the eleven cures and the two stops above are accepted; "P39" is section B's P26 and is not this seat's (left untouched). Its list, in order: P30 narrowed (titles; descriptions only for a page reachable without an account with none or a generic one); the account menu's "Manage subscription & credits" measured; the sign-up select's focus mark (note 4); the free plan's two names (section g).
+
+IN PROGRESS at 2026-12-06 09:47 UTC: P30 built in three units (689a80e33, dfd5b0322, 2d5ec7f00, with 58dcd989e for the sweep); note 4 built (cd8379a55). Measurements, pictures and bytes next; this section is completed below when they are in.
