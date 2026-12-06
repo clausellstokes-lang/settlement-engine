@@ -1,4 +1,4 @@
-# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 22:45 UTC)
+# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 22:53 UTC)
 
 This is not a stop order. It was written because this account's seven-day usage limit showed a warning at
 09:35 UTC on 2026-12-06 (it resets at 23:00 UTC on 2026-12-12). If the limit stops the account before the work
@@ -22,26 +22,26 @@ rules on each step.
 
 ## Where the release stands
 
-### THE STATE AT 22:45 UTC ON 2026-12-06 (W-136 to W-152). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
+### THE STATE AT 22:53 UTC ON 2026-12-06 (W-136 to W-155). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
 
 **ELEVEN SEATS AT WORK.** Each reports by its final message and its STATE file; the watcher fires on a closing word. A
 seat reaches its line in 15 to 35 minutes: expect a close every few minutes, and split a successor's work BY FILE.
 
 | seat | session | branch | what it does | when it closes |
 |---|---|---|---|---|
-| JOINER 8 | session_01ACmDYZ93kfG4WoU4S8EiNm | `lane/fourth-join-2026-12-06` (582b51b569) | step 12's gates | rule the step; later steps by message, or JOINER 9 |
+| JOINER 8 | session_01ACmDYZ93kfG4WoU4S8EiNm | `lane/fourth-join-2026-12-06` (c0a157a5ce) | IDLE: step 12 accepted (W-154); waits for step 13 (the feed), step 14 (the figures), unit 3, part E | the next step by message, or JOINER 9 if its line does not allow |
 | FIGURES 8 | session_01ACmDYWsYJ75YdzbV9xswNp | `lane/figures-2026-12-05` | unit 6: `kind` measured, the guard arm, the gates, plants #162 to #167 | a reader of unit 6, then step 14 |
 | DOORS 3 | session_01ACmDYXbySafKa2kaAfNySv | `lane/doors-cures-2026-12-06` | the mark (`MARK BUILT` 748421724a), the sites walker (told 22:23 that the draw's helper counts as asking), the pages that sell | view its pictures; rule the mark's look, every split bullet and wording |
 | DOORS 11 | session_01ACmDYWr2WGvpQeUZJHnzyB | `lane/doors-2026-12-06` (from d7ab90d945) | the doors lane's proofs (W-150): the four anchors, the size gate's skips, the stale comments, the face's notice, the re-casts under `tests/ui` and `tests/hooks`, the end-to-end helper and five specs, the gates | the doors' reader; the doors' join step |
 | DOORS 10 | session_01ACmDYYr6nH6oARKms5omkL | `lane/doors-guide-2026-12-06` (from 65663c3ef1) | row 20 and row 4 ruled again (W-149), rows 50 and 51, the contrast, the pictures, the gates | view its pictures; rule every split |
-| SITE-WORDS 7 | session_01ACmDYaxou7HNTdrVmCAmcF | `lane/site-words-7-2026-12-06` (from f1c589b9c3) | the words of the Library and the DM Screen, tables only (W-151) | rule `RULED-7.md`; then the Account page's rest |
+| SITE-WORDS 8 | session_01ACmDYZY46f8eMLXB36pHeh | `lane/site-words-8-2026-12-06` (from 65727a69cd) | the words of the Account page's rest, tables only; the traces of ID7 and the preference save error (W-155) | rule `RULED-8.md`; then the Library's campaign dialogs and the site's frame |
 | DOORS 8 | session_01ACmDYZutWKby9fLExj38wq | `lane/doors-draw-2026-12-06` (from 7a0b0c124a) | the draw's rest (W-144): row 17, the closeout's picker, the re-casts, the readers' walker, the gates, the measures of B, C, D | rule B, C, D with the engine's second reader |
 | DOORS 9 | session_01ACmDYZrj1ozGJLjgzAUN1k | `lane/doors-works-2026-12-06` (from 745a704cd5) | the workshop's opening stage, the road tab, two re-casts, the pictures, the gates (W-145) | view its pictures (the door in the workshop's panel) |
 | SERVER-VEIL 7 | session_01ACmDYZzDTSMAMfTnbX6a2N | `lane/server-veil-2026-12-06` (from 59ea51fbf4) | unit L's proofs (byte identity, the table after the cure, the tile function's callers, the gates), then unit K (the grants) (W-152) | SERVER-VEIL 8 (H, I, J), then one reader of 217 whole |
 | FEED-CURE 6 | session_01ACmDYZ1XZ75rNFyBuiHkss | `lane/feed-cure-2026-12-06` (from f6cf97155b) | H as ruled (W-143): the classifier's move, the cure in the veil, the ring measured after; S; the gates; W if its line allows | rule H3's ring; then a reader, then step 13 |
 | ENGINE-CURE 1 | session_01ACmDYb6gvCbWdemjeQoxcK | `lane/engine-cure-2026-12-06` (from d96fd003fa) | the engine function's two cures (W-147) | a join step; one check at the deploy (the owner's list) |
 
-**CLOSED SINCE 22:07 UTC:** SERVER-VEIL 6 (W-152), DOORS 7 (W-149), DOORS 6 (W-150), FEED-CURE 5 (W-143: H stopped as briefed and its form ruled; the rumour's id accepted),
+**CLOSED SINCE 22:07 UTC:** SITE-WORDS 7 (W-153: `STOP 4`, its table ruled; `RULED-7.md` owed), JOINER 8's step 12 (W-154, accepted), SERVER-VEIL 6 (W-152), DOORS 7 (W-149), DOORS 6 (W-150), FEED-CURE 5 (W-143: H stopped as briefed and its form ruled; the rumour's id accepted),
 DOORS 4 (W-144: the draw's gate accepted as built; a correction of W-138 v), DOORS 5 (W-145: the workshop's stages
 accepted; its opening on a door not accepted). Before that, since 21:23: DOORS 1 (W-136), DOORS 2 (W-140), ENGINE
 CHECK 1 (W-138), FEED-CURE 4 (W-139).
@@ -56,11 +56,15 @@ CHECK 1 (W-138), FEED-CURE 4 (W-139).
   the tree that holds the doors; (b) the five edge bundles rebuilt at the final tree IN A CLEAN CHECKOUT (W-138's
   rule), by the joiner at the last step; (c) a join step for the engine cure's lane.
 - THE FEED: after FEED-CURE 6 a reader, then step 13.
+- THE WORDS: SITE-WORDS 8 is seated (W-155). After it: the Library's campaign dialogs (SITE-WORDS 7's part 4) with the site's
+  frame (menus, error pages, empty pages). A builder later, after the owner's veto: withholds the table clerk's control
+  (W-153, by message), cuts the Preferences switch EP8 (RULED-6), applies the rows; the rows ruled by
+  message go to that builder by message.
 - THE SERVER: SERVER-VEIL 7, the reader of 217, unit 3 after step 14, and the served record's twin of the feed's
   flags cure (its form waits on FEED-CURE 6's H2 as built).
 
-**OWED BY THE CHAIR:** nothing on the private file: part 17m is written and the owner holds the file through 17m
-(sent about 22:27 UTC). The mark's pictures are not yet made (DOORS 3); when they are, the chair views
+**OWED BY THE CHAIR:** `words/RULED-7.md` (the Library's table, W-153). The private file: parts 17n, 17o and 17p are
+written and the owner holds the file through 17p (sent about 22:53 UTC). `words/RULED-6.md` is WRITTEN. The mark's pictures are not yet made (DOORS 3); when they are, the chair views
 them and rules the mark's look.
 
 **WITH THE OWNER (W-142, W-144):** told at about 22:08 UTC: the doors as built, with three pictures; the two costs
@@ -128,9 +132,9 @@ nothing (until he says, it stays). ANSWERED at about 22:35 UTC, his word "File":
   FIGURES 7 IS SEATED (20:23 UTC): the commit picked back, the keys a DM's edit writes, the five pins re-cast with
   their strength kept, the gates. Its closing word is `FIGURES UNIT 6 BUILT <sha>` or `FIGURES STOP 6<part>`. Then a
   reader on unit 6, then step 14, then the server lane's unit 3.
-- THE WORDS: SITE-WORDS 6's two files are FILED on the owner's word (W-148). The chair's ruling of their rows,
-  `words/RULED-6.md`, is OWED. Next: SITE-WORDS 7 (the Library and the DM Screen), then the Account page's rest,
-  then the site's frame (menus, error pages, empty pages), one seat at a time.
+- THE WORDS: SITE-WORDS 6's two files are FILED on the owner's word (W-148) and ruled (`words/RULED-6.md`). SITE-WORDS 7
+  (the Library and the DM Screen) closed at `STOP 4` and is ruled (W-153; `RULED-7.md` owed). SITE-WORDS 8 (the
+  Account page's rest) is seated (W-155). Then the campaign dialogs and the site's frame, one seat at a time.
 - THE WATCHER'S LIST must hold the readers' branches l and m by hand (its own pattern does not add them).
 
 THE LIVE BUILD was made from 8faa616da5 (the merge of PR 78), an ancestor of master's tip 813e14228b; master's
@@ -379,11 +383,12 @@ Still with him:
    stored share and a fourteenth migration is withdrawn.
 9. The signing list, brought once when the join is declared: the sizes, the stored figures, the hashes that moved
    (W-104), the census's rows 17 to 24 (W-105), the grants register's two counts (W-112), the town scene's
-   stored golden, which moves on its player and public rows by one cause (W-118).
+   stored golden, which moves on its player and public rows by one cause (W-118); the sovereignty census's file count
+   4,092 to 4,096 and the snapshot-withholding arm's limit 20,000 to 60,000 ms (W-154).
 10. THE MAP ON THE LIVE SITE DOES NOT START (W-117, told to him with a picture): one setting on his host holds a
    value the code refuses. The fix is his keystrokes on his host (the documented value is in `.env.example`),
    then a redeploy. The particulars are in the private hand-over (17g).
-11. THE WORDS SEAT'S TWO UNFILED FILES (W-121): whether the chair files them on the record. Asked in chat (19:51 UTC).
+11. THE WORDS SEAT'S TWO UNFILED FILES (W-121): ANSWERED, his word "File" (W-148); filed and ruled (`words/RULED-6.md`).
 
 ## Named for after the release (no seat yet)
 

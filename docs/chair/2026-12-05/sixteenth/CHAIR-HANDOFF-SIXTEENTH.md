@@ -3640,3 +3640,36 @@ background of what the text is in front of".
   - LEFT TO SERVER-VEIL 7: byte identity before and after on every served road (240 and 570 records, both roles,
     both chains); the table again after the cure with the ratios; the tile function's callers; `tests/security` and
     `tests/lint` whole; then unit K (the grants) as briefed before. Units H, I and J go to SERVER-VEIL 8.
+- **W-153 SITE-WORDS 7 CLOSED `SITE-WORDS 7 STOP 4` at c22ac5533b (its table `words/PAGE-library.md`, 284 lines; its state `words/STATE-7.md`). RULED (written 22:49 UTC).**
+  - COUNTS, by its report: 106 rows; 58 kept, 32 changed, 4 cut, 9 door lines, 3 ruled by message, 2 not tabled.
+    Parts 1, 2, 3 and 5 tabled; part 4 (the Library's campaign dialogs) listed by file only, at its line.
+  - THE CHAIR READ ITS PUSHED FILES for the guarantee form: the three rows ruled by message carry no particular;
+    the particulars are in the private hand-over (part 17o).
+  - FIRST, WHERE THE CODE DOES NOT KEEP THE LINE, ACCEPTED FOR THE OWNER'S VETO: F11, deleting a campaign (the line
+    says only the map is lost; the whole campaign goes, its settlements stay in the Library, unassigned; agrees with
+    SITE-WORDS 6's trace); B5, the bulk export's failure (its advice is cut; the line says what happened and to try
+    again; the chair read the line at `src/hooks/useLibraryBulkSelect.js:125`); C8, the frozen card's export title
+    (a pledge, rule C); V7, the samples' line; D6, the empty DM Screen's line (defect P28: it names the Library in
+    words, adds no control); D10, the DM Screen's "Session prep" frame with no campaign (a defect, no wording).
+  - THE SESSION LEDGER'S CLERK (row L11): ruled by message (the private hand-over, part 17o). RULED: a builder
+    withholds the clerk's control; the manual picker stays; no wording. Whether the clerk is built is the owner's.
+  - DOOR LINES NOT IN THE CENSUS (H4, B7, D10, D11, D12: the quota meter's second line, two delete messages, the
+    DM Screen's campaign frame, its omen panel and its temperament picker): to the doors' reader, who classes each
+    against the census's rules; the chair rules them then.
+  - OWED: `words/RULED-6.md` and `words/RULED-7.md`, the chair's rulings the owner reads; the campaign dialogs (part
+    4) with the site's frame, by a later words seat.
+- **W-154 JOINER 8's STEP 12 (c0a157a5ce, the merge 582b51b569): ACCEPTED (written 22:50 UTC).** The share lane merged with one
+  conflict (the sweep's plant list; both sides kept, renumbered #154 to #157; #163 to #167 by hand). Every gate read by name
+  against step 11: `tests/security` 1 red of 2,651 (arm f of the players' files, by ruling, cured by the feed lane at step
+  13); `tests/lint` the same 17; `tests/lib` 0; `tests/domain` the same 8 in 5. No red is new. THE ONE TEST EDIT the brief
+  allowed: the snapshot-withholding arm's limit 20,000 to 60,000 ms, by three measured runs (9,950 to 11,886 ms), its
+  assertions unchanged. NAMED FOR THE SIGNING LIST: the sovereignty census's file count 4,092 to 4,096. JOINER 8 is idle
+  and waits: step 13 (the feed) after FEED-CURE 6 and its reader; step 14 (the figures) after FIGURES 8 and its reader;
+  the server lane's unit 3; then part E. A fresh joiner takes them if its line does not allow.
+- `words/RULED-6.md` WRITTEN by the chair (the Account page's third table ruled; the by-message rows ruled in the private
+  hand-over, part 17p).
+- **W-155 SITE-WORDS 8 SEATED (written 22:53 UTC).** Session_01ACmDYZY46f8eMLXB36pHeh, writer, branch
+  `lane/site-words-8-2026-12-06` from the record at 65727a69cd (pushed and read back). Its unit: the Account page's rest
+  (the traces of ID7 and the preference save error; then Profile's rest, the Security section's component, Subscription,
+  Messages, Support, the rest of Data, AI and keys beyond AC4, referral and redeem, sign-out; then the measure). Table
+  `words/PAGE-account-4.md`, state `words/STATE-8.md`. One words seat at a time: no other is seated while it works.
