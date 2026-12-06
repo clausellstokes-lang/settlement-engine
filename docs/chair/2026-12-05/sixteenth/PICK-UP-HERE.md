@@ -33,10 +33,9 @@ screens' sentence, merge 7087d60b70), step 10 (the walkers' debts, merge 9bbc3b6
 the step 8b tree, by name in the join's STATE (the security directory 2 red, both by ruling).
 
 Owed on it, in this order:
-1. Step 9: the figures lane's amend (`lane/figures-2026-12-05`, tip 1e9f0ff111; its seat past its context line and
-   told to close with what it has; closing word `FIGURES AMEND BUILT <sha>` or `FIGURES STOP <unit>` not yet given
-   at this writing). On that word the chair sends its sha to the joiner and R5b to a reader. If the seat does not
-   close, send it "your seat is closed: push nothing more" and seat a successor on the branch.
+1. Step 9, ORDERED of JOINER 7 (W-80): the figures lane's amend (`lane/figures-2026-12-05` at dbc24f982f,
+   `FIGURES AMEND BUILT`, ACCEPTED AS BUILT; its seat closed). On the joiner's report `FOURTH JOIN STEP 9 <sha>` the
+   chair sends that tip to SERVER-VEIL 2 as its task C.
 2. THE SERVER'S LANE (`lane/server-veil-2026-12-06`, 1f0a10cdb2): migration 217, the thirteenth and last of this
    release, with its client twins and guards that read the record as served. Units 1, 2, 4 and 5 are built; the
    first seat closed there (W-76). SERVER-VEIL 2 is seated on the branch with three tasks: A, unit 4 re-routed
@@ -46,9 +45,9 @@ Owed on it, in this order:
    `hiddenPowerAnyCaseOnHistoryTab` turns green. The chair's word to WRITE the migration is given; APPLYING it is
    the owner's. The seats' prompts and messages are in the private hand-over.
 3. THE SECURITY READER. READER CLOSE 9 (`lane/reader-close-f-2026-12-06`, 0c652bc934) gave R14 (accepted, W-75)
-   and R15 (AMEND, ruled, W-77) and is at its context line: it takes nothing more. A SUCCESSOR READER IS TO BE
-   SEATED on its own branch when there is something to read: R5b (the figures' amend), SERVER-VEIL 2's tasks A, B
-   and C, and the SHARE lane.
+   and R15 (AMEND, ruled, W-77) and closed at its context line. READER CLOSE 10 IS SEATED (W-80) on
+   `lane/reader-close-g-2026-12-06`: R5b (the figures' amend at dbc24f982f) now; owed to it by message, each with
+   its sha: R16 (SERVER-VEIL 2's tasks A, B and C) and R17 (the SHARE lane).
 4. THE SEAT SHARE (`lane/share-2026-12-06`, 16c4517e5d, cut from the server's lane at 1f0a10cdb2): unit 1 measured
    and accepted (W-78): no section of a map share's snapshot names a hidden thing; the server has refused the
    chronicle section at write since migration 089, so no share written under the check holds a chronicle. W-76's
@@ -74,14 +73,15 @@ override is not used for this release. The order is the owner's alone.
 | Lane (branch) | Tip at this writing | State | Next |
 |---|---|---|---|
 | `lane/fourth-join-2026-12-06` | a190d50579 | steps 1 to 8b and step 10 merged and recorded, part E's rows on the step 8b tree by name; JOINER 7 seated (W-75), idle for step 9's sha | the list above |
-| `lane/figures-2026-12-05` | 1e9f0ff111 | the amend built (units 2 to 5), its last whole-directory runs going; the seat is past its context line and told to close (W-79) | its closing word; step 9; R5b |
+| `lane/figures-2026-12-05` | dbc24f982f | `FIGURES AMEND BUILT`, ACCEPTED AS BUILT (W-80); the seat closed | step 9, ordered; R5b, being read |
 | `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75) and JOINED at step 10 (W-79): one writer for a power's id, a twin test; lint 22 red to 18 | none |
 | `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
 | `lane/desc-eye-2026-12-06` | 2e7412ad73 | joined at step 7; the reader: R6b STANDS (W-65) | none on this join |
 | `lane/reader-close-b-`, `-c-`, `-d-2026-12-06` | d31f2d45e1, 64e2bc0465, 2aab2d2542 | the reader's files so far | kept |
 | `lane/reader-close-e-2026-12-06` | 0db075c8d4 | R11 AMEND, R12 STANDS, R13 accepted in part (W-73); the seat closed at its context line | kept |
-| `lane/reader-close-f-2026-12-06` | 0c652bc934 | R14 given and accepted (W-75); R15 given: AMEND, ruled (W-77); the seat closed at its context line | kept; a successor reader on its own branch |
+| `lane/reader-close-f-2026-12-06` | 0c652bc934 | R14 given and accepted (W-75); R15 given: AMEND, ruled (W-77); the seat closed at its context line | kept |
+| `lane/reader-close-g-2026-12-06` | not yet pushed | READER CLOSE 10, seated (W-80): R5b now; R16 and R17 by message | item 3 above |
 | `lane/server-veil-2026-12-06` | 1f0a10cdb2 | units 1, 2, 4 and 5 built (W-75, W-76); SERVER-VEIL 2 seated: unit 4 by the estate's one reader with six proofs, then R15's two amends as ruled (W-77), then unit 3 after step 9 | item 2 above |
 | `lane/share-2026-12-06` | 16c4517e5d | SHARE: unit 1 measured and accepted (W-78); the stored-share ruling withdrawn; writes no migration; units 2, 3 (the share publishes) and 4 owed | item 4 above |
 | `lane/one-name-2026-12-06` | e510c3b680 | the owner's order on the live page: a person's own quote prints no byline. ACCEPTED AS BUILT, one measurement owed before it joins (W-71): what the card's head prints for each of the 22 roles the byline carried. The seat is past its context line | a successor for that measurement; a later join |

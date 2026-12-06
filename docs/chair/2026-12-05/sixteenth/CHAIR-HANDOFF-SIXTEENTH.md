@@ -1942,3 +1942,34 @@ background of what the text is in front of".
   - FIGURES 3 ran past its context line (about 366,000 tokens) and was told to close with what it has, naming any
     directory it did not run. Step 9 waits on its closing word; JOINER 7 is idle for it; SERVER-VEIL 2's unit 3
     waits on step 9.
+
+### The eighth round, the figures' amend built and accepted; step 9 ordered; a new reader seated (13:40 UTC on 2026-12-06)
+
+- **W-80 FIGURES 3: `FIGURES AMEND BUILT` at dbc24f982f (the code's last commit 36f3b98969). ACCEPTED AS BUILT**,
+  subject to the reader's R5b and to the joiner's measurement on the join's tree. Four units, each its own commit,
+  each test red on its parent and green on its commit, each plant shown red and restored:
+  - the manifest's debt (the lane's two test files leave the totality row);
+  - A PLAYERS' ROW CARRIES NO FIGURE BUT ITS PRINTED SHARE, on every road;
+  - A ROSTER WITH A FRACTIONAL FIGURE STILL PRINTS: whole shares that sum to 100; a figure that is not finite or is
+    below zero reads as silent;
+  - the saved row's pinned shape (the chair's earlier message).
+  ITS PROOFS: 600 births, 19 players' tabs each, stamped and unstamped: 0 pages moved by either unit, and 0 on the
+  owner's DM face and on his player-view preview. ITS GATES at its tip, each directory whole, by name against its
+  own base: the security directory 0 red; the lib directory 0 red; the lint, domain and generators directories
+  exactly their base's lists.
+  - LEFT AS FOUND AND NAMED: a governing row keeps one word (the governing modifier, an identifier three readers
+    print). The seat's brief told it to stop before cutting it, and it did. The reader is asked whether that word
+    tells a figure.
+  - STORED FIGURES IT NAMES, none re-recorded: the lighting census's estate file count; the saved row's pinned
+    shape; its four plants and two files new to the sweep. They join the owner's signing list as measured on the
+    join's tree.
+  - The seat is closed: it pushes nothing more.
+- **STEP 9 ORDERED of JOINER 7**: the lane merged plainly at dbc24f982f; its plants renumbered after the join's
+  highest; the security, lint, lib and domain directories whole on the join's tree, reds by name against the lists
+  at a190d50579 (expected: the security directory's 2 by ruling; the lint directory's 18 less the totality row).
+  On its report the join's tip goes to SERVER-VEIL 2 for unit 3.
+- **READER CLOSE 10, SEATED** (`lane/reader-close-g-2026-12-06`, from the last reader's branch; its files under
+  `docs/chair/2026-12-04/fifteenth/reader-close/g/`). R5b now: the three guarantees above, refuted or standing by
+  execution on its own births and campaigns, on every players' road and in every players' file. Later, each by
+  message: R16 (the server's lane after its second builder) and R17 (the map share's lane). Its brief states the
+  context line in plain words; three seats before it ran past theirs.
