@@ -38,7 +38,8 @@ Each opens the door by the shared helper (a hoisted switch over `tests/helpers/o
 | this lane's tests + re-cast files (10 files) | 73/73 green (CONFIRMED) | — |
 | `tests/components` whole (run on the tip before the re-cast commit) | 6 files red, 8 tests: `phoneChromeFloor.census` 1, `dossierPhoneFloorAllViews` 2, `pdfCureIncomeMixServed` 2, `silentFamilyRenders` 1 (all four red the same at the parent: the base's own); `eventComposerApplyFlow` 1 and `placeInRegionCard` 1 (this lane's, re-cast since: green in the row above) | the same 6 base reds (CONFIRMED by name) |
 | the push hook (typecheck ratchet, domain strict, lint) | green at 28a86f5f (CONFIRMED) | — |
-| `tests/store`, `tests/ui`, `tests/lint`, `tests/security`, the two pin files, the build with its size readers | NOT READ: queued sequentially at this hour; this seat stops at its context line before they end | — |
+| `tests/store` whole | 1 red of 1693 (this lane's: `powerRenameGuard.test.jsx` (e) quotes the composer's faction line; re-cast to the cured line `library?.factions`, the same guarantee held; 6/6 green after) | — |
+| `tests/ui`, `tests/lint`, `tests/security`, the two pin files, the build with its size readers | NOT READ: queued sequentially at this hour; this seat stops at its context line before they end | — |
 
 ### PART 7 — THE MEASURES: NOT RUN (context line).
 
