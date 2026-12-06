@@ -18,7 +18,7 @@
  *   3. The step list is set in the token's own stack, not a private copy of it.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -91,6 +91,36 @@ describe('the wait (P21)', () => {
     for (const row of toCome) {
       const ratio = contrastOver(row.style.color, Number(row.style.opacity || 1), LIGHTEST_GROUND);
       expect(ratio, `"${row.textContent.trim()}" reads at ${ratio.toFixed(2)} to 1 (P21)`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  // ⛔ P21b (the chair's ruling on 5ef1e6f62): the first cure left the steps DONE at 2.4 to 1 (the old
+  // `#a08060` faded to 0.7) under steps to come at 6.45 or better: the order of emphasis upside down.
+  // Done and to come are told apart by their MARK (✓ or none), never by fading one; the current step is
+  // the strongest ink; all three clear 4.5 to 1 over the lightest ground the card can show.
+  test('P21b: done, current and to come all clear 4.5 to 1; the current step is the strongest; none is faded', () => {
+    vi.useFakeTimers();
+    try {
+      render(<PipelineReveal onComplete={() => {}} />);
+      act(() => { vi.advanceTimersByTime(600); }); // two steps done, the third current
+      const rows = stepRows();
+      const mark = (r) => r.firstElementChild.textContent.trim();
+      const done = rows.filter(r => mark(r) === '✓');
+      const current = rows.filter(r => mark(r) === '▸');
+      const toCome = rows.filter(r => mark(r) === '');
+      expect([done.length, current.length, toCome.length], 'anchor: the three states are on screen').toEqual([2, 1, 1]);
+      const ratio = (r) => contrastOver(r.style.color, Number(r.style.opacity || 1), LIGHTEST_GROUND);
+      for (const r of rows) {
+        expect(ratio(r), `"${r.textContent.trim()}" reads at ${ratio(r).toFixed(2)} to 1`).toBeGreaterThanOrEqual(4.5);
+        if (r !== current[0]) {
+          expect(ratio(current[0]), `the current step is not the strongest ink against "${r.textContent.trim()}"`)
+            .toBeGreaterThan(ratio(r));
+        }
+      }
+      for (const r of [...done, ...toCome]) expect(Number(r.style.opacity || 1), 'a state told apart by fading').toBe(1);
+      expect(done[0].style.color, 'done and to come differ by more than their mark').toBe(toCome[0].style.color);
+    } finally {
+      vi.useRealTimers();
     }
   });
 

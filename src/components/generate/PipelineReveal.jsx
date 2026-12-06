@@ -39,7 +39,7 @@ import { useEffect, useState, useMemo, useRef } from 'react';
 import { useStore } from '../../store/index.js';
 import { tx } from '../../copy/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
-import { GOLD, INK_DEEP, sans, serif_, FS, SP, swatch } from '../theme.js';
+import { GOLD, GOLD_B, INK_DEEP, sans, serif_, FS, SP, swatch } from '../theme.js';
 import { flag } from '../../lib/flags.js';
 import { legsForTier } from '../loadingJourney/journeyManifest.js';
 import JourneyFilm from '../loadingJourney/JourneyFilm.jsx';
@@ -210,11 +210,13 @@ export default function PipelineReveal({ onComplete }) {
             return (
               <div key={s.id} style={{
                 padding: `${SP.xs}px ${SP.sm}px`, marginBottom: 2,
-                // A step still to come takes the overlay's own ink at full strength (site
-                // defects B, P21: the old brown at 0.4 measured 1.2 to 1; this clears 4.5 to 1
-                // over the lightest ground the card can show).
-                color: active ? GOLD : done ? '#a08060' : swatch['#C8B098'],
-                opacity: done ? 0.7 : 1,
+                // Steps done and steps to come take the overlay's own ink at full strength and
+                // are told apart by their mark alone; the current step is the strongest ink, the
+                // house's bright gold (site defects B, P21 and P21b: the old browns at 0.4 and 0.7
+                // measured 1.2 and 2.4 to 1; on the lightest ground the card can show these read
+                // 4.76 and 5.05 to 1).
+                color: active ? GOLD_B : swatch['#C8B098'],
+                opacity: 1,
                 transition: 'all 0.3s',
                 display: 'flex', alignItems: 'center', gap: SP.sm,
               }}>
