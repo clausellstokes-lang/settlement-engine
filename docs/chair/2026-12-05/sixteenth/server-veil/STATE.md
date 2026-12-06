@@ -274,3 +274,26 @@ c4ccd047d1. Server: 217 read back from the booted chain at c4ccd047d1 (427 publi
 - THE CURE'S SHAPE: a reference is read as `factionDisplayNameOf({ faction: ref })` on the client and
   `_gallery_power_name(jsonb_build_object('faction', ref))` on the server: the one reader and its twin, applied to the
   reference, so no new reader and no new function.
+
+## B1, THE COLUMNS OF A SERVED ROW: MEASURE FIRST (on the parent's tree, written before the cure was committed, after it was drafted; written 2026-12-06 15:30 UTC; CONFIRMED by execution unless marked)
+- THE CUT: `_gallery_public_tile_rows` (net-current 147's body, 212's revoke; read back from the chain) is the one function
+  that cuts a gallery row's columns from the record: nine text columns (`terrain`, `government_type`, `magic_level`,
+  `stability`, `primary_resource`, `threat_level`; `culture`, `prosperity`, `primary_deity`, each the sharer's
+  facet first) and `population` (digits only). Every reader of a gallery row reads its columns through it. Its other
+  columns are the sharer's own words for the page (title or the settlement's own name, description, tags, image text).
+- (i) AS BORN (on the parent): the lane's 240 records (rebuilt: 200 births `sv5-birth-<i>`, 40 campaigns
+  `sv5-camp-<i>` run forward; 30 hide a power): rows whose six columns name a hidden power in any letter case: 0; the
+  nine: 0; the sharer's columns: 0. The 400 births (rebuilt: `sv2-birth-<i>` tier i mod 6, the dial and the infiltrated stress on odd i; `sv2-birthc-<i>` village to metropolis at the dial; 73 hide a power): six 0, nine 0, the sharer's 0. THE GOVERNING POWER: the one writer of
+  `hidden: true` is the infiltrator (`generators/power/stressFactions.js`, never governing at birth); the DM's
+  `CHANGE_RULING_POWER` can target any row of the roster: on the 400 births' 86 hidden powers it applied 86 of 86, and
+  afterwards no governing row is stamped hidden and `government`, `governingName`, `stability` hold no hidden name: 0.
+  The reach is constructed only.
+- (ii) EVERY OTHER FUNCTION THAT CUTS THE RAW RECORD (a scan of the booted chain's 427 bodies for a path read of a
+  `data` column, and of every function reading `settlements`): none beside the tile rows. The readers of a record
+  (`get_gallery_dossier`, `import_gallery_dossier`, `_party_link_served`, `_party_live_base`, `get_gallery_map`)
+  take it WHOLE into the sanitizer (or into `_gallery_dm_full_json` where the sharer chose to reveal everything); the
+  rest that read `data` paths are the owner's writes and commands or another table's `data` column: no served text.
+- (iii) THE CLIENT: a tile is printed from `src/lib/gallery.js :: sanitizeTile` (read by `GalleryCard.jsx`): the served
+  column first, then the row's `data`, which is served only already cut. No players' road reads these fields from an
+  uncut record: no client mask added. NAMED, owner-side: `lib/shareImage.js :: settlementToShareSummary` (the owner's
+  image of a held record) and `ShareToGallery.jsx :: suggestedTagsFor` (tags offered to the sharer, published by hand).
