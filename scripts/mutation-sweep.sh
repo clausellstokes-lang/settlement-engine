@@ -163,6 +163,7 @@ MUTATED_FILES=(
   src/components/PrivacySettings.jsx
   src/components/CommandPalette.jsx
   src/components/StaffOnlyPage.jsx
+  src/components/auth/AuthPanel.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1969,6 +1970,14 @@ check_caught "site-defects-a/the command palette offers no page a signed-out vis
 #      restored byte-identically => 1 passed.
 perl -0pi -e 's/\n        actions=\{\(\n.*?\n        \)\}//s' src/components/StaffOnlyPage.jsx
 check_caught "site-defects-a/the staff-only refusal ends in one link onward" src/components/StaffOnlyPage.jsx "npx vitest run tests/ui/staffRefusalOnwardContract.test.jsx --no-file-parallelism" "it ends in one link onward, to Create, in the words the product prints"
+
+# SITE-DEFECTS A, SECTION G. NO SIGN-IN FIELD REPEATS ITS LABEL AS ITS PLACEHOLDER (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The email field's placeholder, "Email address" under the label "Email address", comes back;
+#      tests/ui/authLabelPlaceholderContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/<Input type=\"email\" label=\{t\('auth\.placeholder\.email'\)\} value=/<Input type=\"email\" label={t('auth.placeholder.email')} placeholder={t('auth.placeholder.email')} value=/" src/components/auth/AuthPanel.jsx
+check_caught "site-defects-a/no sign-in field repeats its label as its placeholder" src/components/auth/AuthPanel.jsx "npx vitest run tests/ui/authLabelPlaceholderContract.test.jsx --no-file-parallelism" "the signin form names each field once"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

@@ -267,11 +267,14 @@ export default function AuthPanel({
       {message && <Alert type="success">{message}</Alert>}
 
       {/* Primary path: email then password, always inline. Sign-up adds a
-          confirm-password field directly below. */}
-      <Input type="email" label={t('auth.placeholder.email')} placeholder={t('auth.placeholder.email')} value={email} onChange={setEmail} onKeyDown={onEnter} />
-      <Input type="password" label={t('auth.placeholder.password')} placeholder={t('auth.placeholder.password')} value={password} onChange={setPassword} onKeyDown={onEnter} />
+          confirm-password field directly below. Each field is named ONCE, by its
+          visible label: the placeholder said the label again in the box (section g
+          of the words-by-page digest, 2026-12-06;
+          tests/ui/authLabelPlaceholderContract.test.jsx). */}
+      <Input type="email" label={t('auth.placeholder.email')} value={email} onChange={setEmail} onKeyDown={onEnter} />
+      <Input type="password" label={t('auth.placeholder.password')} value={password} onChange={setPassword} onKeyDown={onEnter} />
       {mode === 'signup' && (
-        <Input type="password" label={t('auth.placeholder.confirmPassword')} placeholder={t('auth.placeholder.confirmPassword')} value={confirmPassword} onChange={setConfirmPassword} onKeyDown={onEnter} />
+        <Input type="password" label={t('auth.placeholder.confirmPassword')} value={confirmPassword} onChange={setConfirmPassword} onKeyDown={onEnter} />
       )}
 
       {mode === 'signin' && (
