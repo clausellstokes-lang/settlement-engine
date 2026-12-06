@@ -2239,6 +2239,7 @@
     "tests/ui/paletteSignedOutContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the command palette offers no page a signed-out visitor cannot open" },
     "tests/ui/staffRefusalOnwardContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the staff-only refusal ends in one link onward" },
     "tests/ui/authLabelPlaceholderContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/no sign-in field repeats its label as its placeholder" },
+    "tests/copy/authMailedLinkNames.test.js": { "kind": "mutation", "label": "site-defects-a/the sign-in family names each mailed link once" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },

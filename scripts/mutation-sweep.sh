@@ -1979,6 +1979,14 @@ check_caught "site-defects-a/the staff-only refusal ends in one link onward" src
 perl -0pi -e "s/<Input type=\"email\" label=\{t\('auth\.placeholder\.email'\)\} value=/<Input type=\"email\" label={t('auth.placeholder.email')} placeholder={t('auth.placeholder.email')} value=/" src/components/auth/AuthPanel.jsx
 check_caught "site-defects-a/no sign-in field repeats its label as its placeholder" src/components/auth/AuthPanel.jsx "npx vitest run tests/ui/authLabelPlaceholderContract.test.jsx --no-file-parallelism" "the signin form names each field once"
 
+# SITE-DEFECTS A, SECTION G. THE SIGN-IN FAMILY NAMES EACH MAILED LINK ONCE (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The reset page's subtitle calls the reset link a "secure link" again;
+#      tests/copy/authMailedLinkNames.test.js must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed,
+#      title_matches=1; restored byte-identically => 2 passed.
+perl -0pi -e "s/We will email you a reset link to set a new password\./We will email you a secure link to set a new password./" src/copy/en.js
+check_caught "site-defects-a/the sign-in family names each mailed link once" src/copy/en.js "npx vitest run tests/copy/authMailedLinkNames.test.js --no-file-parallelism" "every \"<kind> link\" in the auth copy is one of the three names"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done

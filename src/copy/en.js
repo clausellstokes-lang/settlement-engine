@@ -221,7 +221,7 @@ export const en = Object.freeze({
     subtitle: 'Saves and every settlement size.',
     signinSubtitle: 'Sign in to keep your work: saves and every settlement size.',
     signupSubtitle: 'Create a free {tier} account to save your work and reach every settlement size.',
-    resetPageSubtitle: 'We will email you a secure link to set a new password.',
+    resetPageSubtitle: 'We will email you a reset link to set a new password.',
     discord: {
       label:       'Continue with Discord',
       placeholder: 'Coming soon. We’re finishing the OAuth review.',
@@ -287,13 +287,13 @@ export const en = Object.freeze({
     // to the request form. Formal register, no contractions (auth/security copy).
     setNew: {
       title:        'Set a new password',
-      prose:        'Choose a new password for your account. You are signed in through your recovery link.',
+      prose:        'Choose a new password for your account. You are signed in through your reset link.',
       requestProse: 'This page completes a password reset. Open it from the link in your reset email, or request a new link below.',
       newLabel:     'New password',
       confirmLabel: 'Confirm new password',
       submit:       'Set new password',
       success:      'Your password is set. Taking you to your settlements…',
-      failed:       'We could not set your password. The recovery link may have expired. Request a fresh one.',
+      failed:       'We could not set your password. The reset link may have expired. Request a new one.',
       requestLink:  'Send a reset link',
     },
     // Magic-link "check your inbox" close. {email} is interpolated; the link
@@ -311,7 +311,7 @@ export const en = Object.freeze({
       title:      'Verify your email',
       confirming: 'Confirming your email…',
       confirmed:  'Your email is confirmed. Taking you to your settlements…',
-      expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a fresh link.',
+      expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.',
       continue:   'Continue',
       goSignIn:   'Go to sign in',
       // The post-signup "check your inbox" screen now waits for the confirmation
@@ -371,7 +371,7 @@ export const en = Object.freeze({
       // button is best-effort and we say so plainly.
       closeTab:    'Close this tab',
       closeNote:   'If this tab does not close, you can close it yourself.',
-      failed:      'We could not confirm this link. It may have expired. Return to sign in and request a fresh one.',
+      failed:      'We could not confirm this link. It may have expired. Return to sign in and request a new one.',
       goSignIn:    'Go to sign in',
     },
     placeholder: {
