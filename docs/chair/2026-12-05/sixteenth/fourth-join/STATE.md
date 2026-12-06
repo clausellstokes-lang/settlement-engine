@@ -45,13 +45,47 @@ its second half, the count pin (12) and the through list unmoved. CONFIRMED in s
 ## AFTER STEP 6: the whole directories at the tip (once, by name, against the third join)
 | directory | at the tip | laid |
 |---|---|---|
-| tests/lint (fcc2894aa7, 06:18Z to 06:31:53Z) | 22 red in 10 files of 3,483 | 14 = the third join's declared 14 BY NAME (proseComposed A0b 1; proseCorpusBytes 2; siteCoherence C1 1; sovereigntyLighting 1; proseWiringCensus 9). 4 = figures' (tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1; ruled). 1 = ruinFilterRoster "the scan reads CODE": 120 against its pin 119: player-files' new reader `src/domain/display/playersFeedAtRest.js` (its exempt row merged; the count pin was moved 118 -> 119 on the join's side by another row, so the merge kept 119) — PLAUSIBLE until bisected. 3 = observedShapeReaders (SHRINK-ONLY: stale 4; THE ERASURE GUARD: 1 row; A1/A7: reads 2197 -> 2193, identities 1552 -> 1551): green at merge 2, so log-mask, figures, player-files or screen-feed — to be bisected |
+| tests/lint (fcc2894aa7, 06:18Z to 06:31:53Z) | 22 red in 10 files of 3,483 | 14 = the third join's declared 14 BY NAME (proseComposed A0b 1; proseCorpusBytes 2; siteCoherence C1 1; sovereigntyLighting 1; proseWiringCensus 9). 4 = figures' (tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1; ruled). 1 = ruinFilterRoster "the scan reads CODE": 120 against its pin 119: player-files' new reader `src/domain/display/playersFeedAtRest.js` (its exempt row merged; the count pin was moved 118 -> 119 on the join's side by another row, so the merge kept 119) 3 = observedShapeReaders (SHRINK-ONLY: stale 4, all in `src/domain/dossier/realmEntityWeb.js` (faction, id, label, name on raw); THE ERASURE GUARD: `realmEntityWeb.js / faction on raw`, INSTRUMENT EROSION, the read still written; A1/A7: reads 2197 -> 2193, identities 1552 -> 1551). player-files never touches that file: its new code widened the detector's inputs. `faction on raw` is NOT among the 20 class-(a) protected identities, so the guard's STOP clause does not apply; no re-freeze (it would bank the loss). BOTH (this and ruinFilterRoster) CONFIRMED PLAYER-FILES': green at the figures merge 41fc12c4ba, red at the player-files merge 60f05058d1, and red at player-files' own tip cc0d8157b1 (masked there by its base's same-name reds) |
 | tests/domain (06:31:53Z to 07:11:09Z) | 8 red in 5 files of 21,182 | ALL the third join's: 7 on the pre-join lists by name (editWorldFactResources 2, mergeLadderHeldKeys 3, townCartographyCalibration 1, worldFactRederive 1) + governmentNameClassifiers127 F3, whose one offender is `institutionDescShown.js: 1 (listed 0)` (the third join's CL-3a); = JOINER 4's 8 in 5 files on the third join |
 | tests/generators (to 07:47:28Z) | 11 red in 8 files of 3,489, 0 timeouts | ALL 11 on the pre-join lists by name (the golden-corpus family: stored reference figures awaiting the one refresh); = the chair's 11 in 8 on the third join |
 | tests/lib (to 07:48:32Z) | 1 red of 1,925 | `saves.smoke` "save shapes the row to the supabase schema": the saved public prose carries `law: 1` (figures' `PUBLIC_PROSE_LAW` stamp). CONFIRMED: red at figures' own tip 1e1fcce499, green at the third join 675c51380d (both run here in scratch). A FIGURES lane debt (its gates did not run tests/lib) |
 | tests/pdf (to 07:52:12Z) | 0 red: 97 files, 710 of 710 | - |
-| tests/components (to 08:06:55Z) | 4 red in 2 files of 3,628 | dossierPhoneFloorAllViews 2 (MOBILE_BASELINE, DESKTOP_BASELINE) and pdfCureIncomeMixServed 2 (D-13b: the stamp's income-mix rung): being laid by runs at the base and the merge steps |
+| tests/components (to 08:06:55Z) | 4 red in 2 files of 3,628 | ALL FIGURES' (its gates did not run tests/components): dossierPhoneFloorAllViews 2 (MOBILE_BASELINE, DESKTOP_BASELINE line counts) and pdfCureIncomeMixServed 2 (D-13b: the stamp's income-mix rung, the 15-town band move ruled SENTENCE FOLLOWS THE FIGURE meets D-13b's pins). CONFIRMED by runs in scratch: green at the third join and after log-mask (cd5b45e41f), red at the figures merge 41fc12c4ba, and red at figures' own tip 1e1fcce499 |
+
+| VERIFY_DIST=1 tests/build after `npm run build` (08:20Z) | 13 red in 5 files of 634 | the SAME 13 by name at the third join (its build and the same gate run in scratch): the 8 edge-bundle rows (engineBundleReplay 3, engineServiceCore 1, engineServiceStoreParity 4) and the 5 byte ceilings (generationWorkerLazy 1, vendorPdfLazy 4), all already over at the third join |
+
+## THE BYTES (vite build at the third join 675c51380d and at 120720d772, both here; CONFIRMED) — named for the owner
+| figure | the third join -> the fourth join | ceiling |
+|---|---|---|
+| first paint raw | 1,218,371 -> 1,219,003 (+632) | 1,175,492 (over at both) |
+| first paint gzip | 389,757 -> 390,013 (+256) | 373,999 (over at both) |
+| first paint Brotli | 326,859 -> 327,035 (+176) | 313,994 (over at both) |
+| engine chunk (lazy) | 939,775 -> 939,443 (-332) | 909,928 (over at both) |
+| generation worker | 2,766,090 -> 2,766,090 (0) | 2,579,708 (over at both) |
+Chunks moved by name: 75 (22 by 100 B or more): galleryVeil +11,823 (the publicSafe chunk, 9,542, folded into it); realmEntityWeb
++3,102 (split from useRealmEntityNav, -3,035); EconomicsTab +2,950; playersFeedAtRest +1,356 (new); MapShareEditorOverlay +1,064;
+DmScreen +898; tableClerk +725; engine-core +500; ChroniclersLetterPanel +435; engine -332; RealmMobileGate, realmItemReadModel
++199; data-lazy +185; LiveWarStatus, HeraldMobileCompanion, RealmInspector +184; WorldMap +160; coherence-lazy, index +131;
+playersRecordAtRest +118 (new). Total raw 26,651,446 -> 26,663,222.
+
+## NAMED, NEVER REFRESHED (old -> new, each its door)
+- The tuning ceiling: 541 -> 543 (figures; the owner's signing).
+- The lighting estate's file count: 4,061 (the third join) -> 4,077 here; stored 3,996 (its door; the census LAST).
+- proseCorpusBytes' declared rows: the six raw / four gzip rows of the stateProse generated files, byte-identical to the third
+  join's (`git diff` of `src/data/dossierStateProse/` and the baseline empty): the third join's declared reds, unmoved.
+- The D-4 births (d4-measure.mjs at the third join and at 120720d772): golden 2add21cc, fence c9ed50d0 at both; rows moved 0 of
+  525 / 0 of 360 / 0 of 60. No STOP.
+- First paint and the chunks: above.
+
+## THE HARNESSES, against the third join (scratch only; CONFIRMED)
+- safetyReaderBytes map: 675c51380d -> 120720d772, 0 of 3,300 surfaces moved. So the pinned test's red (3,235 of 3,300) is the
+  third join's, surface for surface: it is the same at 675c51380d (run there).
+- pdf-foot's census (60 towns x 4 variants): squeezed texts canon / draft / timeline / campaign 932 / 932 / 0 / 21 at the third
+  join -> 0 / 0 / 0 / 0 here; pages differ 10 of 240, exactly pdf-foot's five towns (town-7, city-6, metropolis-6, -8, -9) in
+  canon and draft, +1 each; 5,136 -> 5,146 pages (= JOINER 4's joined figure).
 
 ## Next
-Lay tests/components' 4 and lint's observedShapeReaders 3 / ruinFilterRoster 1 by runs at the steps (scratch); `npm run build` +
-`VERIFY_DIST=1` tests/build; vite build at 675c51380d; the reader map and the pdf-foot census (scratch); push at each record.
+FOURTH JOIN, SIX IN 0063326b9f (+ the census row 0f23108562). Waiting for the chair's shas: DESC-EYE 2, the figures debt and
+amendments, VEIL-CURE (steps 0-2, then step 3; then the census LISTED site by site). Owed by lanes, by name: FIGURES (TOTALITY 2
+files; saves.smoke `law: 1`; dossierPhoneFloorAllViews 2; pdfCureIncomeMixServed 2), PLAYER-FILES (ruinFilterRoster 120 vs 119;
+observedShapeReaders 3, realmEntityWeb.js instrument erosion), SCREEN-FEED (the whole-file arm, owed to VEIL-CURE).
