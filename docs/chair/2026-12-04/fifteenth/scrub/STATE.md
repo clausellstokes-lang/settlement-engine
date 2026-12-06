@@ -100,5 +100,21 @@ paint moves 0 B raw; gzip −5 / Brotli +62 are hash entropy only. The first-pai
 The item-1 cure changes nothing a pressed-at-once slow line shows (ink never rises at fast 3G or 1.5 Mbps;
 see item 3). L's patch stays saved; the rule stays 60 of 60.
 
+## Item 6 — SCRUB BUILT 131784c3 (the code tip; this file rides on top of it)
+For the owner, what a visitor sees behind the "Forging…" card on the tip, cold unless named (all measured here):
+| line | what a visitor sees |
+|---|---|
+| fast (localhost), warm or cold | stills at once (first picture med 38–41 ms); the film from second 0.5 (med 484 / 501 ms), moving, median 42 fps |
+| 25 Mbps | stills at once (25 of 30 at the first sample, worst 69 ms); in 22 of 30 the film's FIRST FRAME, frozen, from second 6.6 (med); it never moves |
+| 10 Mbps | stills at once (28 of 30, worst 52 ms); stills only (film 0 of 30, with or without 8 s on Create) |
+| fast 3G | stills at once (15 of 15); stills only |
+| 1.5 Mbps, pressed at once | no picture until second 3.7 (med 3743 ms, worst 3816), then stills only |
+| 1.5 Mbps, after 8 s on Create | stills at once (14 of 15, worst 51 ms); stills only |
+| phone | stills at once (11 of 15, worst 58 ms); stills only (no film on touch, by law) |
+Misses at the first 50 ms sample are all under 82 ms (PLAUSIBLE: sampled before first paint).
+Open for the chair: item 2 (the tip fails the CPU rule on fps, −2.9 at 4x and −2.6 at 6x; stalls pass);
+the 25 Mbps frozen first frame; the ~30 Hz tail (7 of 90 runs on P vs 18 of 90 on the cure). The asset stays the
+owner's (20,715,193 B; any re-encode breaks its C2PA manifest).
+
 ## Next
 Item 6: the report (SCRUB BUILT), below; the chair's rulings on item 2 (the tip fails the CPU rule on fps).
