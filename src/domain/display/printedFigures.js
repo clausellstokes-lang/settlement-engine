@@ -107,10 +107,8 @@ function powersWithShares(list) {
   if (isOldPowerShape(list)) return null; // the old save shape passes as stored (an open item)
   const rows = rowsWithShares(list, 'power');
   if (!rows) return null;
-  for (const row of rows) {
-    row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
-    if (row.modifier != null && (modifierFamilyOf(row.modifier) === 'crime' || isVeiledPower(row))) row.modifier = null;
-  }
+  for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
+  for (const row of rows) if (row.modifier != null && (modifierFamilyOf(row.modifier) === 'crime' || isVeiledPower(row))) row.modifier = null;
   keepOneDominant(/** @type {never} */ (rows));
   return rows;
 }
