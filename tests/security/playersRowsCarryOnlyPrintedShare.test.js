@@ -10,6 +10,10 @@
  * (the world's pulse writes figures onto a power row). On each: an income row carries no number, at any depth, but its printed
  * `percentage`, and a power row no number but its printed `power`, by rule: a number a row gains tomorrow leaves too. The
  * owner's record keeps every figure it was born with.
+ * FIGURES unit 6 adds: the governing modifier's identifier rides only where a players' page of that record prints its word
+ * (6b, the chair's CHOICE A; births whose ruler carries each printable family's identifier join the sample), and a row carries
+ * only the keys a players' reader of the record reads, pinned here by name apart from the module's own lists (6e): every
+ * other key leaves, a key a row gains tomorrow leaves too, and the owner's opted-in full share keeps the hidden mark.
  * Every loop collects its cases and asserts once.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
@@ -31,7 +35,9 @@ import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { publicVeiledRecordOf, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { defaultVeilFor, projectShareVeil, toggleVeilDelta, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
-import { modifierFamilyOf } from '../../src/domain/display/governingModifierWords.js';
+import { governingModifierWordsOf, modifierFamilyOf } from '../../src/domain/display/governingModifierWords.js';
+import { governingFactionOf } from '../../src/domain/rulingPower.js';
+import { INCOME_ROW_KEYS_READ, POWER_ROW_KEYS_READ } from '../../src/domain/display/printedFigures.js';
 import { isVeiledPower } from '../../src/domain/people/cardVeil.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -45,6 +51,19 @@ const CORPUS = TIERS.flatMap((tier) => CRIMINAL_DIALS.flatMap((crim) => [false, 
   seed: `figures-rows-${tier}-${crim}${infiltrated ? '-inf' : ''}`, tier,
   extra: { priorityCriminal: crim, ...(infiltrated ? { selectedStresses: ['infiltrated'], selectedStressesRandom: false } : {}) },
 }))));
+/**
+ * Births whose ruler is written an identifier of each family a players' page can print (arcane, force, faith, commerce): the
+ * writer draws one where the ruling category's dial stands above 65 (`generators/power/rulingStructure.js`).
+ */
+const FAMILY_DIALS = ['priorityMagic', 'priorityMilitary', 'priorityReligion', 'priorityEconomy'];
+CORPUS.push(...TIERS.flatMap((tier) => FAMILY_DIALS.map((dial) => ({ seed: `figures-rows-${tier}-${dial}`, tier, extra: { [dial]: 90 } }))));
+
+/**
+ * THE KEYS A PLAYERS' ROW MAY CARRY (FIGURES unit 6e), each a key a players' reader of the record reads: pinned here by name,
+ * apart from the module's own lists, so a key added to a list without a ruling reds this file.
+ */
+const INCOME_KEYS = ['source', 'desc', 'percentage', 'isCriminal'];
+const POWER_KEYS = ['faction', 'name', 'category', 'desc', 'power', 'powerLabel', 'isGoverning', 'legitimacyCrisis', 'crisisNote', 'modifiers', 'modifier', 'contestsNiche', 'hidden'];
 
 /** The campaigns: three members each, the criminal dial high, advanced month by month (the pulse writes onto the rows). */
 const CAMPAIGNS = ['village', 'town', 'city', 'metropolis', 'town', 'city', 'metropolis', 'hamlet'].map((tier, c) => ({ c, tier }));
@@ -178,6 +197,82 @@ describe('a players\' income row and power row carry no figure but the share the
     expect(ownerVeiled, 'owner records whose veiled power carries an identifier').toBeGreaterThan(0);
     expect(witnesses, 'veiled powers the page prints, given an identifier of another family').toBeGreaterThan(0);
     expect(bad.slice(0, 20)).toEqual([]);
+  }, 1800000);
+
+  test('the governing modifier\'s identifier rides a players\' record only where a players\' page of that record prints its word (unit 6b, the rest)', () => {
+    const bad = [];
+    let ownerFamily = 0;
+    let unprintable = 0;
+    for (const { seed, s } of TOWNS) {
+      RETURNED.length = 0;
+      runRoads(seed, s);
+      const ownerRuler = governingFactionOf(s);
+      const family = modifierFamilyOf(ownerRuler?.modifier);
+      if (family && family !== 'crime') ownerFamily += 1;
+      RETURNED.forEach((rec, k) => {
+        const ruler = governingFactionOf(rec);
+        const words = governingModifierWordsOf(rec);
+        for (const f of powersOf(rec)) {
+          if (!f || typeof f !== 'object' || f.modifier == null) continue;
+          const prints = words !== '' && !isVeiledPower(ruler) && !isVeiledPower(f) && modifierFamilyOf(f.modifier) !== 'crime'
+            && (f === ruler || f.isGoverning === true);
+          if (!prints) bad.push(`${seed} #${k} "${f.faction}" ${f.modifier}`);
+        }
+        // anchored: the owner's identifier, set back on this record's ruler, prints no word here
+        if (family && family !== 'crime' && ruler && ruler.faction === ownerRuler.faction) {
+          const t = structuredClone(rec);
+          governingFactionOf(t).modifier = ownerRuler.modifier;
+          if (governingModifierWordsOf(t) === '') unprintable += 1;
+        }
+      });
+    }
+    expect(ownerFamily, 'owner records whose ruler carries an identifier of a family a page can print').toBeGreaterThan(0);
+    expect(unprintable, 'players\' records whose page cannot print the owner\'s identifier (the arm bites on them)').toBeGreaterThan(0);
+    expect(bad.slice(0, 20)).toEqual([]);
+  }, 1800000);
+
+  test('an income row and a power row carry only the keys a players\' reader of the record reads, each listed with its reader (unit 6e)', () => {
+    const income = new Set(INCOME_KEYS);
+    const power = new Set(POWER_KEYS);
+    const bad = [];
+    let ownerUnread = 0;
+    let fullShareHidden = 0;
+    const check = (seed, k, rec) => {
+      for (const r of incomeOf(rec)) for (const key of Object.keys(r || {})) if (!income.has(key)) bad.push(`${seed} #${k} income "${r?.source}": ${key}`);
+      for (const r of powersOf(rec)) for (const key of Object.keys(r && typeof r === 'object' ? r : {})) if (!power.has(key)) bad.push(`${seed} #${k} power "${r.faction}": ${key}`);
+    };
+    for (const { seed, s } of TOWNS) {
+      RETURNED.length = 0;
+      runRoads(seed, s);
+      RETURNED.forEach((rec, k) => check(seed, k, rec));
+      if (incomeOf(s).some((r) => Object.keys(r || {}).some((key) => !income.has(key)))
+        || powersOf(s).some((r) => Object.keys(r && typeof r === 'object' ? r : {}).some((key) => !power.has(key)))) ownerUnread += 1;
+      // the owner's opted-in full share keeps what its page reads, the hidden mark included
+      RETURNED.length = 0;
+      atRestDossier({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data: s, gallery_share_dm: true });
+      if (RETURNED.some((rec) => powersOf(rec).some((f) => f?.hidden === true))) fullShareHidden += 1;
+    }
+    // a key a row gains tomorrow leaves, until it is listed with its reader
+    let witnesses = 0;
+    for (const { seed, s } of TOWNS.slice(0, 6)) {
+      const t = structuredClone(s);
+      for (const r of incomeOf(t)) r.ledgerWordTomorrow = 'planted';
+      for (const r of powersOf(t)) if (r && typeof r === 'object') r.ledgerWordTomorrow = { said: 'planted' };
+      RETURNED.length = 0;
+      runRoads(`${seed}-tomorrow`, t);
+      RETURNED.forEach((rec, k) => check(`${seed}-tomorrow`, k, rec));
+      witnesses += 1;
+    }
+    expect(ownerUnread, 'owner records whose rows carry a key no players\' reader reads (the arm bites on them)').toBeGreaterThan(0);
+    expect(fullShareHidden, 'opted-in full shares whose rows keep the hidden mark their page reads').toBeGreaterThan(0);
+    expect(witnesses).toBe(6);
+    // records a campaign has run first (the world's pulse writes words onto a power row), then every record
+    expect(bad.filter((b) => b.includes('-camp-')).slice(0, 20)).toEqual([]);
+    expect(bad.slice(0, 20)).toEqual([]);
+    // the module's lists are these keys, each with its reader written beside it
+    expect(Object.keys(INCOME_ROW_KEYS_READ ?? {}).sort()).toEqual([...INCOME_KEYS].sort());
+    expect(Object.keys(POWER_ROW_KEYS_READ ?? {}).sort()).toEqual([...POWER_KEYS].sort());
+    for (const reader of [...Object.values(INCOME_ROW_KEYS_READ), ...Object.values(POWER_ROW_KEYS_READ)]) expect(typeof reader === 'string' && reader.length > 0).toBe(true);
   }, 1800000);
 
   test('the owner\'s record keeps every figure it was born with, on every road', () => {
