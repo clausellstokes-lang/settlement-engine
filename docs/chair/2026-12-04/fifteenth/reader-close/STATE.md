@@ -41,6 +41,25 @@ CONFIRMED (executed):
   own old bodies: the Overview cannot be displayed.
 Not read: R5's Table View and phone layout; a DM-edited figure; the players' files (READER CLOSE 5's).
 
+## R6, THE DESCRIPTION EYE (lane/desc-eye-2026-12-06 at d0e6f50383, parent 0183d3bc70): STANDS (read 06:15 to 06:41 UTC)
+My births on both trees (`rc4d-<tier>-<i>`, 12 per tier, thorp to metropolis, criminal dials 5/50/95; 72 towns, 2,687 houses),
+stamped as the owner saves. Rendered whole as a visitor on the gallery share: the Descriptions eye closed (the class switch),
+every house's own eye closed, and at rest; every group, tab and fold opened (house popovers included), the search for six
+houses a town, the Table View, the phone layout on 18 towns; beside them the party link, the campaign map's member page and the
+player export. CONFIRMED (executed):
+- Institutions tab with the eye closed: the hidden description 0, a stand-in line 0, on 2,687 houses (desktop) and 657 (phone);
+  the parent printed the stand-in on 2,579 and 632, word for word the hidden sentence on 2. Each house's own eye closed: the
+  same 0. The search's house card: 0 of 1,170 cards (every house searched in 36 towns, no popover opened). Table View: 0. The
+  party link hands the page the gallery's record (every case). Every other tab: 0.
+- The one surface that still prints: the house popover (the card's one-liner), on Services and Power, desktop and phone, and
+  wherever the search lists a service row; at rest and with the eye closed alike (Services 2,455, Power 559 house mentions);
+  word for word the hidden sentence (or a line beginning with it) in 2 of 72 towns. This is the uncured surface the chair named
+  (DESC-EYE 2 builds it); no other place found.
+- The campaign map's member page prints such a house's description as stored (2,537 of 2,687 on Institutions; the rest are
+  houses the default veil hides): that road projects the default veil, which a share's eye does not reach. The player export
+  (the world export's player variant) carries every house's description (2,687 of 2,687): it applies no share veil.
+Not read: DESC-EYE 2 (no sha yet); a DM-edited description.
+
 ---
 # READER CLOSE 3, its state as it left it
 
