@@ -6,41 +6,67 @@
  * `doors.underDevelopment`) and NOTHING else: no icon, no sentence, no date, no link,
  * no form, no upgrade pitch. The pages promise nothing.
  *
- * A LEAF: it imports the copy registry and theme tokens only, never a closed feature,
- * so mounting it fetches nothing of the page it stands in front of. Every mount in the
- * eager shell takes it lazily, so it stays off the first-paint closure.
+ * A LEAF: it imports React's id hook, the copy registry, theme tokens, the shared phone
+ * flag and the lettering's outlines only, never a closed feature, so mounting it
+ * fetches nothing of the page it stands in front of. Every mount takes it lazily (the
+ * eager shell, and the Gallery and Compendium chunks, which are lazy themselves), so it
+ * and the outlines stay off the first-paint closure.
  *
- * THE LETTERING is ONE swappable child (`DoorLettering`), drawn in `currentColor` on
- * the door's gold, carrying the accessible name "Under development" either way. Until
- * the archaic lettering's outlines arrive it sets the words in the site's own serif.
+ * THE LETTERING (`DoorLettering`) is the chair's drawn outlines (W-127, W-135;
+ * ./doorLetteringOutline.js, its one importer is this file), in `currentColor` on the
+ * door's gold, flat; 520 px wide at a desk and 300 px on a phone, one line, never wider
+ * than its panel; a hairline of the same gold above and below, 1 px high, 64 per cent of
+ * the lettering's width, fading out at both ends, 26 px from the lettering at a desk and
+ * 15 px on a phone. The drawing is one `role="img"` named by its own `<title>` (the copy
+ * key's words) through aria-labelledby, so the words are said once.
  *
  * THE GROUND: the theme's gold measures under 3 to 1 on the light grounds of the four
  * pages, so the door stands on one plain panel of the theme's darkest ground (INK),
  * the same on all four.
  */
+import { useId } from 'react';
 import { t } from '../copy/index.js';
-import { GOLD, INK, serif_ } from './theme.js';
+import { GOLD, INK } from './theme.js';
+import useIsMobile from '../hooks/useIsMobile.js';
+import { DOOR_LETTERING_PATH, DOOR_LETTERING_VIEWBOX } from './doorLetteringOutline.js';
 import Page from './primitives/Page.jsx';
 
+/** The hairline above and below the lettering: the same gold, fading out at both ends. */
+function hairline(gap, side) {
+  return {
+    display: 'block',
+    height: 1,
+    width: '64%',
+    margin: side === 'above' ? `0 auto ${gap}px` : `${gap}px auto 0`,
+    background: 'linear-gradient(90deg, transparent, currentColor, transparent)',
+  };
+}
+
 /**
- * The lettering: the words in the site's serif. A replacement (inline SVG outlines,
- * fill `currentColor`) keeps the accessible name: role="img" with aria-label={words}.
+ * The lettering: the drawn outlines, named by the words.
  * @param {{ words: string }} props
  */
 export function DoorLettering({ words }) {
+  const phone = useIsMobile();
+  const titleId = useId();
+  const gap = phone ? 15 : 26;
   return (
     <span
       data-door-lettering=""
-      style={{
-        fontFamily: serif_,
-        fontSize: 'clamp(30px, 7vw, 56px)',
-        fontWeight: 400,
-        letterSpacing: '0.04em',
-        lineHeight: 1.15,
-        color: 'currentColor',
-      }}
+      style={{ display: 'block', width: phone ? 300 : 520, maxWidth: '100%', margin: '0 auto', color: 'currentColor' }}
     >
-      {words}
+      <span aria-hidden="true" style={hairline(gap, 'above')} />
+      <svg
+        role="img"
+        aria-labelledby={titleId}
+        viewBox={DOOR_LETTERING_VIEWBOX}
+        fill="currentColor"
+        style={{ display: 'block', width: '100%', height: 'auto' }}
+      >
+        <title id={titleId}>{words}</title>
+        <path d={DOOR_LETTERING_PATH} />
+      </svg>
+      <span aria-hidden="true" style={hairline(gap, 'below')} />
     </span>
   );
 }

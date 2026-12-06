@@ -115,7 +115,24 @@ describe('the doors walker', () => {
   test('the door imports no closed feature and stays a leaf', () => {
     const src = read('src/components/UnderDevelopment.jsx');
     const imports = [...src.matchAll(/from\s+'([^']+)'/g)].map((m) => m[1]).sort();
-    expect(imports).toEqual(['../copy/index.js', './primitives/Page.jsx', './theme.js']);
+    expect(imports).toEqual([
+      '../copy/index.js', '../hooks/useIsMobile.js', './doorLetteringOutline.js', './primitives/Page.jsx', './theme.js', 'react',
+    ]);
+  });
+
+  test("the lettering's outlines are data, imported by the door alone (so they ride only the door's lazy chunk)", () => {
+    const outline = read('src/components/doorLetteringOutline.js');
+    expect(outline).not.toMatch(/\bimport\b/);
+    const importers = [];
+    const walk = (dir) => {
+      for (const name of readdirSync(join(ROOT, dir))) {
+        const rel = `${dir}/${name}`;
+        if (statSync(join(ROOT, rel)).isDirectory()) walk(rel);
+        else if (/\.(?:js|jsx|mjs|ts|tsx)$/.test(name) && /doorLetteringOutline/.test(read(rel))) importers.push(rel);
+      }
+    };
+    walk('src');
+    expect(importers).toEqual(['src/components/UnderDevelopment.jsx']);
   });
 
   test('the eager shell takes the door lazily', () => {
