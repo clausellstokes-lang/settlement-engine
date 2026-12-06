@@ -109,6 +109,32 @@ and nothing was tried in its place. This file carries it.
 - Named: the filter words are the house's Button; in the app its hover floor (a11y.css, `--sf-btn-bg`) may paint a
   faint fill with the primitive's 4 px rounding under the pointer. Not seen on the sample pages (that sheet is not inlined).
 
+## The chair's ruling "MIRROR ROWS" (received 2026-12-06 02:36 UTC), NOT YET CARRIED OUT: this seat stopped at its context limit
+The route: reports to the chair are this session's final output (messages are refused); the same facts go here.
+1. presumedThings, (A) on terms: one new reason `after-base: look-twin` in `presumedThings.widened.register.json`
+   `reasons` (the text is the chair's: the twin's mirror of a row the live Economics tab holds banked, the same literal
+   under `family`, the same strip receiver under `not-a-draw`; banked by hand under the sixteenth chair's ruling of
+   2026-12-06 on DOSSIER-LOOK 3's STOP, against the letter of the door's base rule, as record 405's rows; it stands only
+   while the twin and the live tab both stand; at the switch the live tab's row leaves in the switch's own commit and this
+   row carries the same debt; owed: the line declares through a door when the family's atom has its getter). Four rows
+   under it only: the three arm-1 rows for economicsView.js (thing famineToCome, reason, first 120 characters, the rule
+   book's own hash) and one strips row for EconomicsLedger.jsx :: off. A PIN arm: red unless every look-twin arm-1 row
+   has a live-tab row with the same thing and hash under `family`, and every look-twin strips row the live tab's row with
+   the same receiver (in the walker's file if this brief allows, else in the proving file; say which); red first with a
+   planted counterpart-less row. Own commit naming the ruling and the counts (the chair reads arm1 4,623 -> 4,626,
+   strips 108 -> 109; check). On the owner's list as a register grown by four mirror rows; he may veto.
+2. On the twin only, each a declared difference in the words guard and a wording old -> new here: "✓ Running",
+   "○ Operational", "✓ Productive (N)" -> the word alone; "↔ Trade with neighbours" -> "Trade with neighbours";
+   "← imported from · → exported to" -> "imported from · exported to"; "Contributes to X - N% of income" -> "Contributes
+   to X, N% of income"; "Produced locally": the catalogue's case IF the capitals are the display's (they are: the ledger,
+   like the live tab, sets `text-transform: capitalize` via .lk-ledger-cap; verify), else name the source. Counted, not
+   changed (60-birth corpus): the italic closing paragraphs, the section-describing sentence, Food security's labels (L7).
+   Re-mint the four F2 pages; the 5 approved and 24 look pages byte-identical. NOTE: any edit above line 213 of
+   EconomicsLedger.jsx moves its two proseNumerics baseline rows (keep them on the printed line).
+3. The site-study table, measured in Chromium on the four F2 pages: faces (web or the reader's own), sizes, distinct
+   colours and the one meaning of each, glyphs/pictures left, native controls, verbs; counts A1, A3, A6, A8, A10, A16;
+   one sentence on A17 (the town's own material versus frame).
+4. tests/lint whole (against the foundation's 18) and tests/design whole; report `F2 PROVEN <sha>` (300 words, two tables).
+
 ## Next
-WAIT for the chair's ruling on presumedThings (A or B); then cure, re-run tests/lint whole, report `F2 PROVEN <sha>`.
-The switch (one line in the lazy-tab table) is not mine. After F2, on the chair's word only: the other tabs.
+A fresh seat carries out MIRROR ROWS 1 to 4 above, in that order. The switch stays on the chair's word; no live tab moves.
