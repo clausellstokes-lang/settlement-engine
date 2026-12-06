@@ -66,3 +66,16 @@ Plants: C-13 onward. Sites table: `tests/helpers/doorSites/customContent.js`.
 - `tests/lint/mutationCoverageManifest.test.js` (it asks every walker-named file for a row of kind mutation, rationale (a written reason of 40 characters or more) or uncovered, and the uncovered count may not grow): RED on the renamed file before the row, 1 of 10 ("TOTALITY", naming only `tests/store/customContentReaders.walker.test.js`); GREEN after, 10 of 10 (CONFIRMED). The row, beside the doors' mounts walker's: kind `rationale`, the same reason as that row (the door is removed by deleting its name; a standing sweep plant needs `scripts/mutation-sweep.sh`, not this lane's file). `uncoveredBaseline` unmoved.
 - Plants under the new name, each restored byte for byte (sha256 of both planted files equal before and after, CONFIRMED): C-8 a reader of the stored library added to `ConfigurationPanel.jsx`, a file the walker does not know: 1 red of 5 ("every reader under src/ is classed"). C-9 `WizardCloseout.jsx`, a DRAW reader, stops asking (`mayDraw` set true): 1 red of 5 ("every DRAW reader asks"). The exact C-8/C-9 edits of DOORS 8 are not recorded; these reproduce the same two faults.
 - No other file names the old path.
+
+### PAUSED (written 2026-12-06 23:32 UTC) — the owner's order, relayed by the chair: pause now
+Code tip at the pause: `065994a467` (Parts 1 and 2 built and pushed). Part 3 (the gates) STOPPED in its first minutes; the run was killed, nothing left running, tree clean.
+
+PART 3 — read before the pause (tip 065994a467; CONFIRMED):
+| gate | tip | parent 7a0b0c124a |
+|---|---|---|
+| this lane's tests + re-cast files + doors' mounts walker + manifest test (21 files) | 218/218 green | — |
+| the four pins (`tests/build/engineServiceStoreParity.test.js`, its 4 tests) + `engineGenerateBodyCap.test.js` (5) | the 4 pins RED (the bundle's records differ from the local core's: two seeds, two record strings); BodyCap 5/5 green | NOT RUN (the pause) — whether the 4 reds are the base's own (DOORS 4 read 7 red of 11 at 1cdf6128 and at its tip) is NOT yet shown here |
+
+LEFT, in order (nothing else of the brief is open):
+1. Part 3 whole, tip then parent: the pins; `tests/store`, `tests/components`, `tests/ui`, `tests/lint`, `tests/security` (each `sh scripts/gate-tail.sh -n 60 npx vitest run tests/<dir>`, each to its own file); `npm run typecheck:ratchet`, `npm run typecheck:domain:strict`, `npm run lint`; `npm run build` then `VERIFY_DIST=1 npx vitest run tests/build`; the three first-paint figures (raw, gzip, Brotli of the entry's static closure, as `tests/build/vendorPdfLazy.test.js` measures them) at tip and parent, movement named, nothing re-recorded.
+2. To resume: `git worktree add --detach ../doors-parent 7a0b0c124a`, link `node_modules` into it (package files equal at both), run each gate above in both trees sequentially, one summary line per gate.
