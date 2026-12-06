@@ -1074,3 +1074,30 @@ database, credentials, signings) is not moved by a deferral and is still announc
   that row alone docks under the site's header once the head has scrolled away, over no text; a tab prints the list
   when it has four section heads or more; the label "Jump to" stands. To the look's next builder.
 - **W-37 DOSSIER-LOOK 5 is past its limit** (382k tokens): it finishes ONE VOICE and ends.
+
+### The seventh round, continued: the defects lane seated, the grammar in hand (07:54 UTC on 2026-12-06)
+
+- **W-38 THE DEFECTS LANE IS SEATED.** Three builders, each cut from the fourth join at fcc2894aa7, each bound by
+  `site-defects/COMMON-SITE-DEFECTS.md` (filed at b5dddbec47): SITE-DEFECTS A, session_01ACmDYYt4LkprdQWPN71Jki, to
+  `lane/site-defects-a-2026-12-06`; SITE-DEFECTS B, session_01ACmDYa5BrLybAJhTbge31g, to
+  `lane/site-defects-b-2026-12-06`; SITE-DEFECTS C, session_01ACmDYYKgw3isnK43hwKovA, to
+  `lane/site-defects-c-2026-12-06`. Each reports `SITE-DEFECTS <letter> BUILT <sha>` with one row a defect and the
+  words old to new. Every changed wording is the owner's to veto. These lanes join after the fourth join is declared.
+- **W-39 R11 IS WITH READER CLOSE 7**: the houses' cure of VEIL-CURE (bf70d9ce25, tip 9d13a030fb), read by
+  rendering in six parts: the guarantee by road; what else the pass takes; what a page prints where a line is gone;
+  the owner's face unchanged; the order of the three passes on the join; the count of what remains beyond the bar.
+  Its list is now R7, R6b, R11, and R5b when FIGURES 3 reports. Particulars went by message.
+- **W-40 THE SITE GRAMMAR IS IN HAND** (a local helper; private files outside the product tree; nothing in it
+  ships). One stylesheet from the house's tokens and one specimen page on the real shell: the sheet on the painting
+  (U-8), the head of a page, reading prose, the rule and section head, the ruled table with the tick and its key, the
+  field list, the one gold action, the form field, folded filters, the plate, the card at tone +1, the ruled list,
+  the notice. Measured on all eight paintings at 1440 and 390. The chair looks at it before samples 2 to 6 are built
+  on it, five helpers at once.
+- **W-41 THE ROADMAP'S THREE FILES.** `OWNER-LIST.md` now carries each decision of U-7 and U-8 in its last column
+  (the chair wrote it). A helper brings `SITE-ROADMAP-DRAFT.md` and `SAMPLE-PAGES-PLAN.md` into agreement with it;
+  the chair reads both diffs line by line, and then the three are filed again under `site-look-research/roadmap/`.
+- **THE SEATS AT THIS HOUR.** JOINER 5 session_01ACmDYZXtgTrCVc22n1krEc (steps 7, 8, 9 ordered; the census row
+  owed). READER CLOSE 7 session_01ACmDYX3S6txBERwjURyQ6h. FIGURES 3 session_01ACmDYazEye7SchFpebhJUd. DOSSIER-LOOK 5
+  session_01ACmDYZvKoDY4piQ5Rd21vw (finishing ONE VOICE). VEIL-CURE 2 session_01ACmDYYidpJZDHi1nkHRQ7z, to
+  `lane/veil-cure-2-2026-12-06`. Not yet seated: SERVER-VEIL (cut from the join after its step 8), DOSSIER-LOOK 6
+  (the section list by the rulings of W-36), a later security reader for VEIL-CURE 2 and SERVER-VEIL, the SHARE lane.
