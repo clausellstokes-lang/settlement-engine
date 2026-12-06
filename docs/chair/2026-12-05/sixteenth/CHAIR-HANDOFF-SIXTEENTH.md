@@ -1973,3 +1973,30 @@ background of what the text is in front of".
   execution on its own births and campaigns, on every players' road and in every players' file. Later, each by
   message: R16 (the server's lane after its second builder) and R17 (the map share's lane). Its brief states the
   context line in plain words; three seats before it ran past theirs.
+
+### The eighth round, the figures' fifth unit found undone and given to a successor; the map share's second unit accepted and two stops ruled (13:56 UTC on 2026-12-06)
+
+- **W-81 CORRECTION TO W-80, OUT LOUD: THE FIGURES' AMEND IS BUILT IN UNITS 1 TO 4, NOT 5.** After its closing word
+  the seat pushed one more commit (2d8ba9c4ad, its STATE alone): UNIT 5, ordered by the chair's message of 08:36,
+  was read by the seat only at 13:37, past its context line, and was NOT STARTED; the components directory was not
+  run whole in that seat. Unit 5 is the lane's four reds in that directory, red on the join since step 4: the PDF
+  cure's income-mix file (the three towns' arm, where the question is whether the OWNER'S page or PDF moved, which
+  would be a regression, or only what the arm computes; and the standing arm, which has lost its witnesses) and the
+  phone-floor file's two stored figures (the one added line to be named).
+  - **FIGURES 4, SEATED on the lane** (HEAD 2d8ba9c4ad) for unit 5 alone: it measures first at its HEAD, cures only a
+    moved owner's face, re-records nothing, and stops on any part that needs a ruling. Its line is 200,000 tokens.
+  - STEP 9 stands as ordered (the joiner merges dbc24f982f, units 1 to 4). Unit 5 comes to the join as a later
+    step, after its ruling. The four reds stay on the join's list by name until then.
+- **W-82 SHARE, UNIT 2 ACCEPTED AS BUILT at 3551266022.** The editor's member view carries each member's save id,
+  so the snapshot and the realm-arc digest print a member's name where a name belongs. Red first on the editor
+  itself (the test mounts the overlay, presses the share button and reads what the editor hands on); a planted arm
+  holds the players' feed in place; the owner's faces (the editor's markup, his export) identical on 52 of 52
+  campaigns by hash.
+  - ITS STOP, RULED: on the party road the panel titled each public channel with its two ends' ids. THE RULING: the
+    panel prints a name where the page holds one, by id from the member list it already holds, and nothing where
+    it does not; a chip with no nameable end prints its type alone. No change to the stored shape.
+  - UNIT 3's STOP, RULED AS W-78 HAS IT (the seat's STATE laid the same choices before the chair's message reached
+    it): client only; the chronicle's row leaves the editor; no stamp, no migration, no sentence. The seat's own
+    execution agrees with the chair's: on the chain, as a signed-in owner, a share with the editor's default is
+    refused and one without the chronicle section is published.
+  - Then unit 4, and one closing report.
