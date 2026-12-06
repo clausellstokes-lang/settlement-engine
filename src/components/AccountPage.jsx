@@ -22,6 +22,7 @@ import { navigate } from '../hooks/useRoute.js';
 import { auth as authService } from '../lib/auth.js';
 import { checkCivility } from '../lib/civility.js';
 import { t } from '../copy/index.js';
+import { setViewStateTitle } from '../lib/seo.js';
 import { saves as savesService } from '../lib/saves.js';
 import { startCheckout, startCustomerPortal } from '../lib/stripe.js';
 import { getPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
@@ -66,6 +67,22 @@ function rowsTheScrubMoved(beforeRows, afterRows) {
     before.has(String(row?.id)) && before.get(String(row?.id)) !== row
   ));
 }
+
+// ⛔ THE TAB NAMES THE SECTION (P30, the sixteenth chair's site-defects lane A,
+// 2026-12-06). Every section left the tab reading "Account", so two open sections
+// could not be told apart. Each section's own heading, as its panel prints it, leads
+// the title through lib/seo.js setViewStateTitle;
+// tests/ui/accountSectionTitleContract.test.jsx holds each one to its printed heading.
+const SECTION_HEADINGS = {
+  profile: 'Profile',
+  security: 'Login and security',
+  subscription: t('account.subscriptionHeading'),
+  messages: 'Messages',
+  support: 'Customer Support',
+  data: 'Data and privacy',
+  preferences: 'Product Preferences',
+  ai: 'AI provider & keys',
+};
 
 export default function AccountPage({ onNavigateAdmin, routeSection, routeMessageId }) {
   const auth = useStore(s => s.auth);
@@ -117,6 +134,12 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     if (firstPanelPaint.current) { firstPanelPaint.current = false; return; }
     panelRef.current?.focus?.();
   }, [section]);
+
+  const signedIn = Boolean(auth.user);
+  useEffect(() => {
+    setViewStateTitle('account', signedIn ? `${SECTION_HEADINGS[section]} · Account` : null);
+  }, [section, signedIn]);
+  useEffect(() => () => setViewStateTitle('account', null), []);
 
   // Display name editing
   const [editingName, setEditingName] = useState(false);

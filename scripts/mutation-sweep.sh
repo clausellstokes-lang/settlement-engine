@@ -165,6 +165,7 @@ MUTATED_FILES=(
   src/components/StaffOnlyPage.jsx
   src/components/auth/AuthPanel.jsx
   src/lib/routes.js
+  src/components/AccountPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -2004,6 +2005,13 @@ perl -0pi -e "s/  if \(!r\) return SITE_NAME;/  if (!r || view === DEFAULT_VIEW)
 check_caught "site-defects-a/create is titled by its own heading" src/lib/routes.js "npx vitest run tests/ui/routeTitleContract.test.jsx --no-file-parallelism" "the title is the heading Create prints"
 perl -0pi -e "s/    setViewStateTitle\('confirm-email', confirmed \? t\('auth\.confirm\.title'\) : null\);/    void confirmed;/" src/components/auth/ConfirmEmailPage.jsx
 check_caught "site-defects-a/a confirmed link is titled by its heading" src/components/auth/ConfirmEmailPage.jsx "npx vitest run tests/ui/routeTitleContract.test.jsx --no-file-parallelism" "a confirmed link is titled by its heading, \"Email confirmed\""
+
+# SITE-DEFECTS A, P30. THE ACCOUNT PAGE IS TITLED BY THE SECTION IT SHOWS (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The page stops naming its section to lib/seo.js, so every section reads "Account" again;
+#      tests/ui/accountSectionTitleContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row.
+perl -0pi -e 's/signedIn \? `/false ? `/' src/components/AccountPage.jsx
+check_caught "site-defects-a/the account page is titled by the section it shows" src/components/AccountPage.jsx "npx vitest run tests/ui/accountSectionTitleContract.test.jsx --no-file-parallelism" "two sections are not titled alike"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

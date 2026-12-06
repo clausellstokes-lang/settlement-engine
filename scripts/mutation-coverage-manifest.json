@@ -2242,6 +2242,7 @@
     "tests/copy/authMailedLinkNames.test.js": { "kind": "mutation", "label": "site-defects-a/the sign-in family names each mailed link once" },
     "tests/ui/accountSubscriptionNameContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page names its subscription section one way" },
     "tests/ui/routeTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/create is titled by its own heading" },
+    "tests/ui/accountSectionTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page is titled by the section it shows" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },
