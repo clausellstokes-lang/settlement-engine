@@ -2452,3 +2452,24 @@ background of what the text is in front of".
   - ITS CONTEXT: about 190,000 by its own count; 308,000 as the platform counts it.
   - NEXT: SITE-WORDS 4, one seat: unit 1 THE CENSUS OF EVERY PLEDGE (rule C); unit 2 the Account page from
     `src/components/AccountPage.jsx`, signing out, deleting an account, and the four mails left.
+- **W-101 THE OWNER ANSWERS THE TWO FACTS OF W-100: "Yes and yes". 17:04 UTC on 2026-12-06.**
+  - THE CANCELLATION ANSWER (FQ5) STANDS AS WORDED, on his word: his payment account ends a subscription at
+    the close of the billing period. The code cannot prove it. If he changes that setting, the line changes.
+  - THE FOUNDERS: RULE C.7 GOVERNS. The tables treat every line a founder may hold as given. The Hall's
+    covenant, the answer FQ9, Pricing's founders block and the Founder's mail go in the census's table G with a
+    form for new readers, and the old lines stand for whoever holds them. The particulars of his answer are by
+    message (the private hand-over, section 15).
+  - MEASURED BY THE CHAIR on the join, what a founder was told against what the code does. KEPT: a founder's
+    rights come from the profile's tier and its founder flag (`src/lib/auth.js:61, 83`), and the paid tier's row
+    carries Cartographer's rights (`src/store/authSlice.js:82-86`). NOT YET: the Hall lists held chairs through a
+    server part that its own module calls not deployed and gated on the owner (`src/lib/foundersHall.js:29-34`;
+    `docs/DESIGN_FOUNDERS_HALL.md`, section 8), so the Hall prints its pre-launch state until he opens that
+    gate. NOT FOUND, PLAUSIBLE BY SEARCH: the Founder's mail names a badge on every published dossier and an
+    invite on the account page; the badge renders on the account's own profile section and on Pricing
+    (`src/components/account/AccountProfileSection.jsx:155`), and the chair found no badge on a published
+    dossier and no invite on the account page. "All current and future expansion packs": the config holds
+    no pack.
+  - RULED: the words pass removes nothing a founder holds. The Hall's server part stays his gate: named on his
+    list, not seated.
+  - UNCHANGED: W-100's ruling that the Founder's mail is cut from the code, since nothing sends it. Its text
+    stays on the record (`words/PAGE-account.md`, row M8) as what a receiver was told.

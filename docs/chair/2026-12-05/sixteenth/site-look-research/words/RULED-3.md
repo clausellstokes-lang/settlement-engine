@@ -28,8 +28,9 @@ names the Founder's mail except the one that holds its text. PLAUSIBLE only that
 THE RULING: both mails are cut whole, in both copies (`src/lib/emailTemplates.js` and
 `supabase/functions/send-email/index.ts`), with their helpers. This is a builder's work, and the server's copy
 changes at a deploy, which is the owner's. If he keeps the first mail, its true form is in `PAGE-account.md`,
-section 3.1. If the Founder's mail was ever sent, what it said stays owed to whoever received it (rule C.7):
-that is a fact only he has.
+section 3.1. If the Founder's mail was ever sent, what it said stays owed to whoever received it (rule C.7).
+The owner answered this on 2026-12-06 and rule C.7 governs: the mail's text stays on the record
+(`PAGE-account.md`, row M8) as what a receiver was told, and the census lists it among the lines given.
 
 ### 1.2 Three answers in the questions, in the form rule C gives
 
@@ -40,8 +41,8 @@ that is a fact only he has.
 | FQ7 | ... contact Customer Support below with your Stripe receipt. ... | ... contact Customer Support on your Account page with your Stripe receipt. ... | on the Guide nothing is below the list (`src/components/account/AccountFAQ.jsx:87`) |
 
 A FACT ONLY HE HAS (FQ5): "Cancellation takes effect at the end of your current billing period; you keep access
-until then." This is set in his payment account's portal and not in the code. The line stays if his portal
-is set that way.
+until then." This is set in his payment account's portal and not in the code. ANSWERED BY THE OWNER on
+2026-12-06: his portal is set that way. The line stays as worded.
 
 ### 1.3 A failed sign-in prints the sign-in service's own message (S34)
 
