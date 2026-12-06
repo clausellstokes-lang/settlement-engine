@@ -27,7 +27,7 @@ The listed Gallery is not like for like: today's capture has six stub cards and 
 | Pricing · Feedback & support · Terms · Privacy | Pricing · Feedback & support · Terms · Privacy | (a) copy/footer.js:29-44 |
 | | The Portability Covenant | (b) printed by /covenant, CovenantPage.jsx:25 |
 | Guide · Roadmap | Guide · Roadmap | (a) |
-| © 2026 SettlementForge · Simulated, not AI-generated. | same | (a), protected, untouched |
+| © 2026 SettlementForge · Simulated, not AI-generated. | © 2026 SettlementForge · Simulated from constraints. | changed by THE OWNER'S ORDER of 2026-12-06 (nothing says "not AI"), which re-opens the mark he had protected. The pick is (b): "simulated from constraints" is printed today by Pricing and by the Terms. Alternative: the mark cut, the line "© 2026 SettlementForge" alone. His veto. The sample's pictures are not retaken |
 
 ## Gallery, listed
 

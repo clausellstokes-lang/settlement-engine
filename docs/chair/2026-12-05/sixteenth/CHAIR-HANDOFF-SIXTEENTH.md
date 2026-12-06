@@ -2201,3 +2201,49 @@ background of what the text is in front of".
        registrations are settings of his account; the deploy is his.
   - HIS, added to his list: the currency; whether tax is added today; whether tax goes on top of the price
     (his words say so) or inside it; the Terms say nothing of tax (a pin holds them; the legal review is his).
+- **W-93 THE OWNER'S THREE ORDERS ON THE WORDS, 15:34 UTC.**
+  - HIS WORDS: (1) "Forge a settlement in seconds. Run it for years." (2) "And even in the text make sure to
+    remove and and all tell tale signs of AI" (3) "Also remove anything in there that says "not AI" while trying
+    to describe how everything is procedurally generated. We are not lying but omitting that."
+  - READ AS: (1) his line for Pricing's opening, printed as given. (2) RULE A: the study's wording signs come
+    out of the words, his own earlier lines included; this replaces the samples' mark "kept, his to weigh" on
+    a stock device. (3) RULE B: nothing says "not AI"; the claim is omitted and nothing is put in its place; a
+    disclosure that an optional AI feature acts stays; the honest record of how a picture was made stays. BY
+    (3) HE RE-OPENS the footer's mark he had protected.
+  - MEASURED on the join 209acefc40, by a scan: the claim stands in eleven places a reader sees: the footer's
+    mark on every page, the landing, Pricing, the Gallery, one answer of the questions list, the Guide, About
+    twice (a comparison with AI tools; a sentence on the art), the Terms, one mail, and the note of one
+    provenance file. Seven test and script files hold the words. Two controls say "no AI" of a mode that is
+    off; they are read under the rules' 2.3.
+  - DONE AT ONCE, on the samples' tables only (the pictures are not retaken): Pricing's opening is his line;
+    Pricing's sentence drops the claim and keeps what it says of the optional AI features (his to strike); the
+    count is 583 and 581 by count. The footer's row gives the pick "Simulated from constraints." and the
+    alternative, the mark cut.
+  - NAMED TO HIM ONCE: "in seconds" in his line is on the study's list of sales forms (W9). Printed as given.
+  - THE RULES ARE WRITTEN: `site-look-research/words/WORDS-RULES.md` binds every words seat.
+  - SEATED ON HIS ORDERS (a direct order of his is outside the commitment on the weekly limit, as his two
+    dossier orders were): SITE-WORDS 1, a writer of tables, no product file: unit 1, RULE B across the whole
+    site; unit 2, RULE A on the five sample pages. SITE-WORDS 2 follows, one seat at a time: the remaining
+    pages line by line (W-91), About and the Guide first.
+  - HIS: the veto on every line; the Terms' sentence (his legal review); whether the changes ride this release
+    or the next. The chair's advice: the next, so that no read of this release is re-opened; decided when he
+    has seen the table.
+- **W-94 FIGURES 4 CLOSED at 3e4d60e69e (the code's tip 7149d1b899) with `FIGURES STOP 5a`. RULED.**
+  - ACCEPTED AS BUILT: 5a(ii), the standing arm has witnesses again (13dbca5574; five births in three
+    directions; a mutant that draws the stamp's mix from the owner's rows reds all five). 5b, measured: one
+    line, the title of the players' Powers section, 46 characters, at 15 px, clears the floor at both widths;
+    one cause. A fifth red its run found, `silentFamilyRenders`, cured in 7149d1b899 (the plants are now
+    unreadable figures, as unit 3 amended the parallel plants; a mutant reds it).
+  - 5a(i) RULED: STALE, NOT A REGRESSION. On 600 births the owner's five faces did not move; the players'
+    page's rung moved on 94 and the stamp follows the page on all 94, which is the ruled consequence (the
+    sentence follows the figure). THE SMALLEST HONEST CHANGE IT WROTE IS APPLIED AS WRITTEN: the arm is
+    re-seated on three births whose page still gives another rung than the owner's, with the constant for the
+    one-source pool and the header's count brought to this tip's. FIGURES 5 applies it first, red with the
+    named mutant and green.
+  - GATES, as it ran them: `tests/components` whole 3 red of 3,597: the two baselines (named, below) and
+    5a(i)'s arm; `tests/lint` 36 red, the same 36 by name on its parent.
+  - NAMED FOR THE OWNER, one cause (the 5b line): the phone-floor baselines for Systems/Power, prose 32 to 33
+    and measured 33 to 34. Already on his list.
+  - ITS NOTE, PLAUSIBLE BY ITS OWN WORD: that no caller renders the owner's own record with the player view on.
+    The owner's player-view preview is such a face; which record it hands is measured by the reader of unit 6.
+  - FIGURES 5 SEATED (a builder, the same branch): the ruled change, then UNIT 6 in four small parts (W-86).
