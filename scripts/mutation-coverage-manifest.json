@@ -517,6 +517,7 @@
       "kind": "mutation",
       "label": "voice/exclamation in scanned data prose"
     },
+    "tests/design/compendiumTierWord.test.jsx": { "kind": "mutation", "label": "site-defects-c/P38 the Compendium says Thorpe" },
     "tests/design/covenantNames.census.test.jsx": { "kind": "mutation", "label": "site-defects-c/P36 one name for one covenant" },
     "tests/design/compendiumSearchWords.test.jsx": { "kind": "mutation", "label": "site-defects-c/P35 each Compendium search box says what it searches" },
     "tests/design/galleryHubBackLink.test.jsx": { "kind": "mutation", "label": "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" },
