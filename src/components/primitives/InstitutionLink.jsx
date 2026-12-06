@@ -60,8 +60,9 @@ import { institutionHouseLabel } from '../../domain/display/institutionDisplayNa
  * @param {any} [props.settlement]       Settlement providing institutions + derivation data.
  * @param {import('react').ReactNode} [props.children]  Visible label (defaults to the name).
  * @param {import('react').CSSProperties} [props.style] Extra style for the label/trigger.
+ * @param {'owner' | 'reader'} [props.audience] Whose page the link is on, handed to the card (DESC-EYE).
  */
-export default function InstitutionLink({ name, institution, settlement, children, style }) {
+export default function InstitutionLink({ name, institution, settlement, children, style, audience }) {
   const [open, setOpen] = useState(false);
 
   // §934.13 — the seam renders the label; `resolveInstitutionByName` below keeps the RAW
@@ -121,7 +122,7 @@ export default function InstitutionLink({ name, institution, settlement, childre
       >
         {label}
       </Button>
-      <InstitutionCard open={open} institution={inst} settlement={settlement} onClose={() => setOpen(false)} />
+      <InstitutionCard open={open} institution={inst} settlement={settlement} audience={audience} onClose={() => setOpen(false)} />
     </>
   );
 }

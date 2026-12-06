@@ -7,8 +7,8 @@
  * how the services tab does things."
  *
  * So every institution of the settlement leads with WHAT IT IS — the catalogue's own
- * description of the house (`inst.desc`, the tier's variant the engine chose), else the
- * authored identity one-liner (institutionVocabulary.js) — and beneath it, as a subtitle, the
+ * description of the house (`inst.desc`, the tier's variant the engine chose), else, on the
+ * owner's page, the authored identity one-liner (institutionVocabulary.js) — and beneath it, as a subtitle, the
  * services it renders as DOORS: each name an EntityLink to the Services tab, where the row
  * itself (its description, its chain chip, its reasons) lives. The join is the same as before —
  * the `availableServices` rows the Services tab renders, on the row's own `institution` field
@@ -52,8 +52,7 @@ import { computeChainSets } from '../tabHelpers';
 // the same freshness note (economyReadModelCoverage: COVERED; chair ruling 5, 2026-10-30).
 import EconomyFreshnessNote from '../EconomyFreshnessNote.jsx';
 import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
-import { identityForInstitution } from '../../../domain/display/institutionVocabulary.js';
-import { institutionDescShown } from '../../../domain/display/institutionDescShown.js';
+import { houseDescriptionLine } from '../../../domain/display/houseDescriptionLine.js';
 import { institutionProvenanceOf } from '../../../domain/provenance/rosterProvenance.js';
 import { isFabricInstitution } from '../../../data/institutionalCatalog.js';
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../../domain/dossier/entityLinks.js';
@@ -214,14 +213,15 @@ export function houseStatus(services, sets) {
  * engine wrote one, else the authored identity one-liner, else nothing (a custom house with no
  * description honestly prints no line). SURVEY S-A: the stored line as the FINAL record admits it
  * (`institutionDescShown.js`; the shared page's rule is the leaf's), when the card is handed the record.
+ * DESC-EYE (the sixteenth chair, 2026-12-06): a READER's page prints the house's own line or none; the one-liner is the
+ * owner's page's alone. The rule is the one leaf's (`houseDescriptionLine.js`), which the house popover asks too.
  * @param {{ desc?: unknown, name?: string }} inst
  * @param {object | null} [settlement] the record the page reads
  * @param {{ audience?: 'owner' | 'reader' }} [options] whose page (S-A-4: none stated prints the stored line)
  * @returns {string|null}
  */
 export function institutionDescription(inst, settlement = null, options = {}) {
-  const own = settlement ? institutionDescShown(inst, settlement, options) : (typeof inst?.desc === 'string' ? inst.desc.trim() : '');
-  return own || identityForInstitution(inst) || null;
+  return houseDescriptionLine(inst, settlement, { audience: options.audience, line: 'description' });
 }
 
 /** The roster's power names, in the roster's order (the choices the backs editor offers). */

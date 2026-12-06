@@ -39,9 +39,11 @@ const DOMAIN_STYLE = {
  * @param {boolean} props.open
  * @param {any} props.institution      The institution object to profile.
  * @param {any} [props.settlement]     The settlement it belongs to (for derivation).
+ * @param {'owner' | 'reader'} [props.audience] Whose page opens the card (DESC-EYE: the one-liner on a reader's
+ *   page follows `houseDescriptionLine.js`; none stated prints as before).
  * @param {() => void} props.onClose
  */
-export default function InstitutionCard({ open, institution, settlement, onClose }) {
+export default function InstitutionCard({ open, institution, settlement, audience, onClose }) {
   // Shared focus trap: focus-in on open, Tab cycling, Escape-to-close, and
   // focus restore on close. The hook is keyed on `open` ALONE and reads onClose
   // through a ref, so a background re-render that mints a new onClose identity
@@ -53,7 +55,7 @@ export default function InstitutionCard({ open, institution, settlement, onClose
 
   if (!open) return null;
 
-  const profile = deriveInstitutionProfile(institution || {}, settlement || {});
+  const profile = deriveInstitutionProfile(institution || {}, settlement || {}, { audience });
 
   return (
     <div
