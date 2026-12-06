@@ -2247,3 +2247,36 @@ background of what the text is in front of".
   - ITS NOTE, PLAUSIBLE BY ITS OWN WORD: that no caller renders the owner's own record with the player view on.
     The owner's player-view preview is such a face; which record it hands is measured by the reader of unit 6.
   - FIGURES 5 SEATED (a builder, the same branch): the ruled change, then UNIT 6 in four small parts (W-86).
+- **W-95 SITE-WORDS 1 CLOSED at 474252ed9c with `SITE-WORDS 1 BUILT`. RULED, 16:01 UTC. Every line is the owner's to veto.**
+  - WHAT IT WROTE (tables only, no product file): `words/NOT-AI.md` (RULE B across the whole site, 22 rows);
+    five `words/SIGNS-<page>.md` (RULE A on the five sample pages, 29 rows); `words/KILL-LIST.md`; its STATE.
+    Filed on the record unchanged. Read whole by the chair. THE RULING, ROW BY ROW, IS `words/RULED-1.md`: that
+    file is the one the owner reads.
+  - ACCEPTED AS BUILT, with these words of the chair:
+    - RULE B. By its scan 19 places carry the claim today, none after. Two keys print on no page (CONFIRMED by
+      a scan of every reader of the key): each is cut whole. The address `/compare/chatgpt` prints no words (a
+      retired view that redirects, left out of the index): it stays as a redirect. The Terms' sentence is
+      listed and proposed only: his, with his legal review. Every disclosure that AI is used is KEPT.
+    - THE FOOTER'S MARK, his: the pick "© 2026 SettlementForge. Simulated from constraints." or the mark cut.
+    - RULE A. The landing's first line and Create's opening are shown to him old beside new, with the seat's
+      plain lines as the chair's pick.
+  - CHANGED BY THE CHAIR (four rows):
+    1. Pricing, the living realm: the seat's cure "its time runs while you are away" is REJECTED. It restores
+       the claim the code does not keep. CONFIRMED on the join: on reopening, the whole weeks of real time
+       since the last advance are run, 26 at most (`src/store/campaignAdvanceSession.js`, the catch-up;
+       `src/domain/worldPulse/simulationRules.js`, the owner-ruled cap). The chair's line: "Set a realm to
+       living, and when you reopen it the weeks you were away have passed, up to half a year."
+    2. Pricing, the price sentence: the three fragments are cut whole (the first sentence carries the point).
+    3. Pricing, the bundle: "It is yours to keep. No account required." (a buyer with no account has nothing
+       to cancel).
+    4. The Gallery's reaction names: the seat's "Rich history" is on the study's own stock list
+       (`tools/tells.cjs`); the label is "Good history".
+  - UNPROVEN, named: "Twenty dials" on the landing has no source in the code (the builder counts the form's
+    dials); the currency (his fact); the device counts after are by hand.
+  - FOR THE BUILDER, LATER (not seated): four pins fail on these lines and change in the same commit as the
+    words, by his order; `tests/copy/copy.test.js` asserts the old claim on purpose and is retired with rule
+    B's rows; the line that writes the provenance note changes with the note; the kill list becomes a ratchet
+    in the shape of the style-law scan.
+  - NOT CHANGED: the design documents under `docs/` that quote the old mark (history); the repository's front
+    page carries no such line (scanned).
+  - NEXT: SITE-WORDS 2, one seat, the remaining pages line by line, About and the Guide first.

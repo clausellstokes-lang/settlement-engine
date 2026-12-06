@@ -91,7 +91,7 @@ override is not used for this release. The order is the owner's alone.
 |---|---|---|---|
 | `lane/fourth-join-2026-12-06` | 209acefc40 | steps 1 to 8b, step 10 and step 9 (041edb4d0a, W-87) merged and recorded, part E's rows on the step 8b tree by name; JOINER 7 seated (W-75), waiting for step 11's sha | the list above |
 | `lane/figures-2026-12-05` | 3e4d60e69e | units 1 to 4 ACCEPTED AS BUILT (W-80), joined at step 9 (W-87); R5b: AMEND, ruled (W-86); unit 5 by FIGURES 4, ruled (W-94); FIGURES 5 seated for the ruled change and UNIT 6 | FIGURES 5's closing word; a reader on unit 6; then the joiner's later step |
-| `lane/site-words-2026-12-06` | not yet pushed | SITE-WORDS 1, seated at 15:37 UTC on 2026-12-06 (W-93): tables only, from the record's tip 2912cf00a8 | its closing word `SITE-WORDS 1 BUILT <sha>`; the chair reads; the owner's veto; then SITE-WORDS 2 |
+| `lane/site-words-2026-12-06` | 474252ed9c | SITE-WORDS 1 CLOSED with `SITE-WORDS 1 BUILT` (W-95): tables only, filed on the record under `site-look-research/words/` | THE OWNER'S VETO, line by line, on `words/RULED-1.md` (the chair's ruling, the file he reads). SITE-WORDS 2 takes the remaining pages on a branch of its own (`lane/site-words-2-2026-12-06`), About and the Guide first |
 | `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75) and JOINED at step 10 (W-79): one writer for a power's id, a twin test; lint 22 red to 18 | none |
 | `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
@@ -141,9 +141,11 @@ Where it stands:
   hold an edit list. THE OWNER'S ORDERS OF 2026-12-06: the signs of machine writing come out of the words too,
   his own earlier lines included; nothing says "not AI" (the claim is omitted; this re-opens the footer's mark);
   his line for Pricing's opening. THE RULES that bind every words seat: `site-look-research/words/WORDS-RULES.md`.
-  SITE-WORDS 1 is seated (tables only): "not AI" across the whole site, and the signs on the five sample pages.
-  SITE-WORDS 2 follows it, one seat at a time: the remaining pages line by line, About and the Guide first. A
-  later builder applies what he passes; whether in this release or the next is decided when he has seen the table.
+  SITE-WORDS 1 is CLOSED and RULED (W-95): "not AI" across the whole site (22 rows), and the signs on the five
+  sample pages (29 rows). THE FILE THE OWNER READS, row by row with the chair's four changes, is
+  `site-look-research/words/RULED-1.md`: his veto on every line is awaited. SITE-WORDS 2 follows it, one seat at
+  a time: the remaining pages line by line, About and the Guide first. A later builder applies what he passes
+  with the pins; whether in this release or the next is decided when he has seen the table.
 - TAX (W-92). His fact: tax is added at checkout. The sample's lines are corrected. As the code reads, the
   checkout asks the payment provider for no tax: two rows are named and not seated (the live price sentence; the
   payment function). His to check: whether his payment account adds tax by itself today.
