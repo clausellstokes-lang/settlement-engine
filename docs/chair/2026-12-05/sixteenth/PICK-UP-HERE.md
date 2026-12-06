@@ -24,7 +24,7 @@ rules on each step.
 
 ### THE STATE AT 23:19 UTC ON 2026-12-06 (W-136 to W-163). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
 
-**TEN SEATS (NINE AT WORK, ONE IDLE).** Each reports by its final message and its STATE file; the watcher fires on a closing word. A
+**TWELVE SEATS (ELEVEN AT WORK, ONE IDLE).** Each reports by its final message and its STATE file; the watcher fires on a closing word. A
 seat reaches its line in 15 to 35 minutes: expect a close every few minutes, and split a successor's work BY FILE.
 
 | seat | session | branch | what it does | when it closes |
@@ -36,10 +36,12 @@ seat reaches its line in 15 to 35 minutes: expect a close every few minutes, and
 | DOORS 13 | session_01ACmDYZCTdDJhFmkx2NYqkM | `lane/doors-draw-2026-12-06` (from fc882cc6c2) | W-161: row 12's arms, the readers' walker under the walker's name with its manifest row, the gates DOORS 8 queued | the doors' join step (B, C, D are the engine's second reader's) |
 | DOORS 9 | session_01ACmDYZrj1ozGJLjgzAUN1k | `lane/doors-works-2026-12-06` (from 745a704cd5) | the workshop's opening stage, the road tab, two re-casts, the pictures, the gates (W-145) | view its pictures (the door in the workshop's panel) |
 | SERVER-VEIL 8 | session_01ACmDYZEMjFg6fvB5QZaaw5 | `lane/server-veil-2026-12-06` (from 23fa1d8239) | W-162: L's proofs on both chains, K's byte identity, the comment and the hash tool, the table after the cure, three helpers read, the gates | SERVER-VEIL 9 (H, I, J), then one reader of 217 whole |
-| FEED-CURE 6 | session_01ACmDYZ1XZ75rNFyBuiHkss | `lane/feed-cure-2026-12-06` (from f6cf97155b) | H as ruled (W-143): the classifier's move, the cure in the veil, the ring measured after; S; the gates; W if its line allows | rule H3's ring; then a reader, then step 13 |
+| FEED-CURE 7 | session_01ACmDYXj45XaqmeBwso6oYS | `lane/feed-cure-2026-12-06` (from 267f969bba) | W-164: H4 (the ring H3 found), the three registers moved with their code, the gates | then S and W (the next seat), a reader, step 13 |
+| READER CLOSE 17 | session_01ACmDYZs5qUkZih3EX6d3ie | `lane/reader-close-n-2026-12-06` (new, from 901289d056) | R18: unit 6 of the figures read by execution at f1c9f785c9, part 17u's finding first | rule R18; then step 14 |
+| SITE-WORDS 9 | session_01ACmDYYqU5YMmgJKbSZpmMP | `lane/site-words-9-2026-12-06` (new, from abd5aa2ac6) | the words of the Library's rest and the site's frame, tables only | rule `RULED-9.md` |
 | ENGINE-CURE 2 | session_01ACmDYaCcb96EYP6GRdT3HS | `lane/engine-cure-2026-12-06` (from ca1a8a913b) | W-160: part A the whole body measured (build nothing), parts B, C, D as ruled by message, part E the gates | rule part A's measure; then the engine's second reader and a join step; one check at the deploy (the owner's list) |
 
-**CLOSED SINCE 22:56 UTC:** FIGURES 8 (W-163, `FIGURES UNIT 6 BUILT`, accepted), SERVER-VEIL 7 (W-162, at its line; K accepted), DOORS 8 (W-161, at its line; accepted), ENGINE-CURE 1 (W-160, accepted), SITE-WORDS 8 (W-159, ruled in `RULED-8.md`), DOORS 3 (W-157, at its line; ruled). AN INCIDENT ON THE RECORD'S WORKTREE, the chair's fault, repaired, nothing reached origin (W-158).
+**CLOSED SINCE 22:56 UTC:** FEED-CURE 6 (W-164, at its line; H1 and H2 accepted), FIGURES 8 (W-163, `FIGURES UNIT 6 BUILT`, accepted), SERVER-VEIL 7 (W-162, at its line; K accepted), DOORS 8 (W-161, at its line; accepted), ENGINE-CURE 1 (W-160, accepted), SITE-WORDS 8 (W-159, ruled in `RULED-8.md`), DOORS 3 (W-157, at its line; ruled). AN INCIDENT ON THE RECORD'S WORKTREE, the chair's fault, repaired, nothing reached origin (W-158).
 **CLOSED FROM 22:07 TO 22:56 UTC:** SITE-WORDS 7 (W-153: `STOP 4`; ruled in `RULED-7.md`, W-156), JOINER 8's step 12 (W-154, accepted), SERVER-VEIL 6 (W-152), DOORS 7 (W-149), DOORS 6 (W-150), FEED-CURE 5 (W-143: H stopped as briefed and its form ruled; the rumour's id accepted),
 DOORS 4 (W-144: the draw's gate accepted as built; a correction of W-138 v), DOORS 5 (W-145: the workshop's stages
 accepted; its opening on a door not accepted). Before that, since 21:23: DOORS 1 (W-136), DOORS 2 (W-140), ENGINE
@@ -64,8 +66,7 @@ CHECK 1 (W-138), FEED-CURE 4 (W-139).
 - THE SERVER: SERVER-VEIL 8 (seated), then SERVER-VEIL 9 (units H, I, J), the reader of 217, unit 3 after step 14, and the served record's twin of the feed's
   flags cure (its form waits on FEED-CURE 6's H2 as built).
 
-**OWED BY THE CHAIR:** to seat a reader of unit 6 (W-163) and the next words seat (the Library's campaign dialogs and
-the site's frame). The words rulings RULED-6 to RULED-8 are WRITTEN. The private file: parts 17q to 17u are written and
+**OWED BY THE CHAIR:** the reader of unit 6 and the next words seat are SEATED. The words rulings RULED-6 to RULED-8 are WRITTEN. The private file: parts 17q to 17u are written and
 SENT (the owner holds it through 17u, sent at about 23:19 UTC). DOORS 3's pictures were viewed (W-157); DOORS 12 makes them
 again with the colours, and the chair views them.
 

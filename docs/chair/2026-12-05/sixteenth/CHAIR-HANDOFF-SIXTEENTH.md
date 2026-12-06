@@ -3773,3 +3773,14 @@ background of what the text is in front of".
   389,131; Brotli 326,530 to 326,488. The row's rule (every key a players' row keeps, each with its reader) is in its
   final message and STATE. One finding is by message (part 17u): the reader of unit 6 reads it first. NEXT: a reader of
   unit 6, then step 14.
+- **W-164 FEED-CURE 6 CLOSED `STOP S` AT 267f969bba, AT ITS LINE; RULED (written 23:30 UTC).** H1, THE MOVE, ACCEPTED: the
+  classifier moved byte for byte into the domain; 120 same-seed births across the six tiers byte-identical, parent
+  beside tip. `generatorGoldenMaster` is red at parent and tip on the same 525 rows: NAMED, proves nothing either way,
+  not re-recorded. H2, THE CURE, ACCEPTED with six proofs and plants #189 to #193: in the players' record, no presence
+  flag reads true unless a house the record shows sets it; the DM's record untouched; the ledger-leak files green
+  unchanged. THREE LINT REGISTERS keyed by file moved with the code: RULED, a row moves with its code to the new path at
+  the same count (a move, not a rise); a rise stops and is the owner's. H3, measured, is by message (part 17v): the ring
+  of other stored values is RULED as H4 (each maker read first; a value made from the houses alone takes its maker's
+  answer over the shown houses; a value made from the influence figures joins their named limit). FEED-CURE 7 was seated
+  at 23:30 UTC (session_01ACmDYXj45XaqmeBwso6oYS, the same lane from 267f969bba): H4, the registers, the gates. Part S
+  (the plants as sweep entries) and part W (the walkers' rule) go to the seat after it.
