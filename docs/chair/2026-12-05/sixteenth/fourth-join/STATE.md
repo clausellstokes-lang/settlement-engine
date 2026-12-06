@@ -1,6 +1,6 @@
 # THE FOURTH JOIN — state (JOINER 5, a seat of the sixteenth chair; branch `lane/fourth-join-2026-12-06`)
 
-**THE LATEST STEP: FOURTH JOIN STEP 10 9bbc3b648** (join-debts; tests/lint 18 red in 8 as expected; tests/security 2, the case file, by ruling).
+**THE LATEST STEP: FOURTH JOIN STEP 9 041edb4d0a** (figures amend; a builder (SERVER-VEIL) merges this tip; tests/security 2 by ruling; tests/lint 17 in 7, TOTALITY green; tests/lib 0; tests/domain the same 8 in 5). Before it: FOURTH JOIN STEP 10 9bbc3b648.
 
 Base: the third join's tip `675c51380d` (code tip `c78a67ade1`). The chair's ruling: JOIN AS BUILT, DECLARE WHEN READ. One lane
 at a time, each `git merge --no-ff <sha>` its own commit, pushed. CONFIRMED = executed in this seat; PLAUSIBLE otherwise. Every
@@ -170,8 +170,33 @@ worldExport plant (#147) and the map-share plant (#148) once each. Plants before
 blocks, not plants: untouched.) CONFIRMED by grep on each tree. The ruling's act has no object here. THE CHAIR (12:41Z): the
 reading stands; the ruling is WITHDRAWN; no commit. Step 10 ACCEPTED at 9bbc3b648.
 
+### FOURTH JOIN STEP 9 041edb4d0a (written 15:04Z; the chair's message of 13:38Z; a builder (SERVER-VEIL) merges this tip)
+| step | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| 9 | figures @ dbc24f982f (FIGURES AMEND BUILT; code 36f3b98969; base 1e1fcce499, the BUILT tip merged at step 4) | 041edb4d0a | ONE file, `scripts/mutation-sweep.sh`, two places, both sides kept: MUTATED_FILES (the join's `economicState.js` row, then the lane's `publicProseCompose.js`, `printedFigures.js`); the plants (the join's #143 to #149 unchanged, then the lane's four, renumbered after #149 in the lane's order, comment headers only). The sweep's added lines equal the lane's exactly, the headers apart; `bash -n` clean; 168 `check_caught` lines; each of the four plants' anchors matches once on the joined tree. The mutation manifest merged clean, patch-equal to the lane's diff, and parses; the lane's other seven files arrive byte-equal to its tip | below |
+
+THE PLANT MAP, the lane's number -> the join's: #143 (the stamp's income mix follows the printed shares) -> **#150**; #144 (a
+figureless roster reads as empty) -> **#151**; #145 (a players' row carries no figure but its printed share) -> **#152**; #146
+(a roster with a fractional figure still prints) -> **#153**. Plants before: 164; after: 168; #140 to #153 each used once.
+
+| run (each whole, at 041edb4d0a) | result | read by name against a190d50579 (step 10) |
+|---|---|---|
+| tests/security (13:39:54Z to 13:56:54Z) | 2 red of 2,582 (1 skipped) | the case file 2 (`hiddenPowerAnyCaseOnHistoryTab`), BY RULING (SERVER-VEIL). Nothing else; the lane's two new files and its two amended files green |
+| tests/lint (13:56:54Z to 14:15:44Z) | 17 red in 7 files of 3,483 | step 10's 18 less ONE: mutationCoverageManifest TOTALITY is GREEN and names NO file (the lane's unit 1 gives `figurelessRosterReadsEmpty` and `incomeMixFollowsPrintedShares` their entries; the base's five the lane still saw were cured by the third join). The 17: the third join's 14 (proseWiringCensus 9, proseCorpusBytes 2, proseComposed A0b 1, siteCoherenceRatchet C1 1, sovereigntyLightingContract 1) and figures' 3 (tuningRegister 2, writerReach 1 `incomeSources on economicState`). None added |
+| tests/lib (14:15:44Z to 14:16:51Z) | 0 red of 1,925 | `saves.smoke` cured (the lane's unit 4) |
+| tests/domain (14:16:51Z to 15:03:41Z) | 8 red in 5 files of 21,182, 0 timeouts | THE SAME 8 in 5, all the third join's: editWorldFactResources 2, mergeLadderHeldKeys 3, townCartographyCalibration 1, worldFactRederive 1, governmentNameClassifiers127 F3 (`institutionDescShown.js: 1 (listed 0)`) |
+The generators directory and the build wait for part E (the chair's word).
+
+**Stored figures the lane names, as measured on the join's tree (NAMED, none re-recorded):**
+| figure | on the join: old -> new | the lane's own reading | door / state |
+|---|---|---|---|
+| sovereignty lighting census, the estate's file count (`sovereigntyLightingContract` "THE CENSUS IS AN ASSERTION, NOT A SENTENCE", pinned 3,996) | 4,086 at 9bbc3b648 -> 4,088 at 041edb4d0a (+2: the lane's two new `tests/security` files) | 4,045 -> 4,047 on its own base | already red (the third join's); the file's own door, the census last; for the owner |
+| the saved row's pinned shape (`tests/lib/saves.smoke.test.js`, `publicProse`) | `{ v, blocks, ownWords }` -> `{ v, law: 1, blocks, ownWords }` (the lane's re-pin; the test green on the join) | the same | moved by the lane's unit 4 (the chair's message); named for the owner |
+| mutation sweep | 164 -> 168 plants; MUTATED_FILES +2 | #143 to #146 | renumbered #150 to #153 (above) |
+| tuning ceiling, writer reach `incomeSources on economicState` | unmoved since step 4 | | still red by name, the owner's signing |
+
 ## Next
-Step 10 ACCEPTED (9bbc3b648). Part E on the step 8b tree COMPLETE (its last two rows received). WAITING for the chair's message with step 9's sha (`lane/figures-2026-12-05`, FIGURES 3's amend),
-then step 11's (`lane/server-veil-2026-12-06`, two seats; its sha after step 9's), a likely step 12 (`lane/share-2026-12-06`,
-perhaps migration 218). Part E once more after the last step: security, lint, domain, generators, lib, pdf, components; `npm run
-build` and `VERIFY_DIST=1` tests/build; the reader map and the pdf-foot census.
+Step 9 done (041edb4d0a); step 10 ACCEPTED (9bbc3b648). WAITING for the chair's message with step 11's sha
+(`lane/server-veil-2026-12-06`, its unit 3 built on this step 9 tip), then a likely step 12 (`lane/share-2026-12-06`, perhaps
+migration 218). Part E once, after the last step: security, lint, domain, generators, lib, pdf, components; `npm run build` and
+`VERIFY_DIST=1` tests/build; the reader map and the pdf-foot census.
