@@ -34,8 +34,24 @@ ONE FINDING (CONFIRMED, by rendering): a DM-chosen veil state on one tab; NOT at
 master by reading). Its particulars are not written here; they are in this seat's session output for the chair.
 Not read: the page's search, the Table View, the phone layout, DM-edited text (births only), the live poll's timing.
 
+## R2, THE PRICE NAMES (lane/price-names-2026-12-05 at 41ae15cb18d8): STANDS
+Read on its trial join with the third join's code tip (c78a67ade1 + 41ae15cb18d8 by `git merge-tree`, an unreferenced tree, clean),
+01:00 to 01:07 UTC 2026-12-06. CONFIRMED (executed):
+- RENDERED as a visitor, 36 players' pages (Economics tab): the Market Prices section prints on 0. It prints only when a quote moves,
+  and a quote moves only through a campaign in the VIEWER's own store (by reading: `EconomicsTab.jsx`, `deskHostArgs.js ::
+  flowDriftOf`, `MarketPricesSection.jsx :: pricesMoved`); the price list's only consumer is that tab. No players' road prints a price
+  name today.
+- The price list a moved quote would print on the players' record at rest (120 births; the section rendered with a quote forced to
+  move): 1,394 rows; every row made by an entry the same page's trade list prints (0 not); 0 rows naming a hidden house or a string the
+  veil removes. Control: the same list fed the UNVEILED public lists gives the same rows in 120 of 120 (in births the veil withholds no
+  trade-list good, so the source of every row is printed on the page).
+- The whole players' page re-rendered on the trial join (12 towns, 60 pages: at rest on the gallery, the party link and the map; lifted
+  on both): 0 hidden strings, 0 hidden houses, 0 criminal blocks while hidden; the controls equal the third join's for the same towns.
+Not read: a quote moved by a real campaign on the owner's preview (an owner's surface, not a players' road).
+
 ## Next
-R2 (price names, 41ae15cb18d8, and its trial join with c78a67ade1, made locally as an unreferenced tree, clean), then R3.
+R3 (the event log's mask, lane/log-mask-2026-12-05 at e9f44b3bf3e3, code cb8f40a7), on its own tree and on its trial join with
+c78a67ade1 (one conflict, in a register baseline only: `scripts/.writer-reach-baseline.json`).
 
 ---
 # READER CLOSE (the predecessor), its state as it left it
