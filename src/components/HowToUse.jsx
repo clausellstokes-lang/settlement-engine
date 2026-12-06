@@ -50,6 +50,8 @@ import useAboutHashScroll from './about/useAboutHashScroll.js';
 import { VoicedConceptIntro, VOICED_HEADER } from './howto/HandbookVoiced.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
+import { doorClosed, DOOR } from '../lib/underDevelopment.js';
+import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
 
 // ABOUT-CURRENT A2 (2026-11-10): the saved-settlement seat's label, read from the route
 // table so the Guide names it the way the header does (it was "Settlements" until the
@@ -311,24 +313,26 @@ function PowerUser() {
         <SubHead>Managing Saved Settlements &amp; Campaigns</SubHead>
         <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, marginBottom:10 }}>
           The {LIBRARY} tab is your campaign library. Your saves live here; campaigns, linking, and map placement come with Cartographer.
+          <UnderDevelopmentMark doors={DOOR.REALM} />
         </p>
         <Step n={1}><strong>Save</strong> after generating to store a settlement in your library.</Step>
         <Step n={2}><strong>Campaigns</strong> (Cartographer). Group settlements into named campaign folders directly inside the {LIBRARY} tab. Use the arrow button on any saved settlement to move it between campaigns. Export a campaign to PDF for a complete campaign dossier.</Step>
         <Step n={3}><strong>Export PDF</strong> from the detail view header for a print-ready settlement brief, or export a full campaign PDF from the campaign folder.</Step>
         <Step n={4}><strong>Narrative AI Prompt</strong> and <strong>Map AI Prompt</strong> exports are also available in the detail view. Use these to feed your settlement into an AI assistant for session fiction or map generation.</Step>
         <Step n={5}><strong>Edit Names</strong> (Cartographer) lets you rename any NPC or power. Changes propagate to all linked neighbour records automatically.</Step>
-        <Step n={6}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</Step>
+        <Step n={6}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.<UnderDevelopmentMark doors={DOOR.REALM} /></Step>
       </div>
     </div>
   );
 }
 
-function RefSection({ heading, rows }) {
+function RefSection({ heading, rows, mark = null }) {
   // breakInside:avoid keeps a heading glued to its rows when the parent flows
   // these sections into multiple columns on a wide desktop page.
   return (
     <div style={{ ...NO_BREAK, marginBottom:16 }}>
       <SubHead>{heading}</SubHead>
+      {mark}
       {rows.map(([label, desc]) => <Row key={label} label={label}>{desc}</Row>)}
     </div>
   );
@@ -435,7 +439,12 @@ export const SHARE_ENTRY_SENTENCES = Object.freeze([
   'It stays the same for as long as this settlement exists, and it always shows your latest changes.',
   'A town can be listed in the gallery and have an unlisted link at the same time.',
 ]);
-const SHARE_ENTRY = SHARE_ENTRY_SENTENCES.join(' ');
+// The World Clock's sentence names the closed Realm (lib/underDevelopment.js): the entry is
+// printed in two strings split at that sentence's end, the mark between them.
+const SHARE_CLOCK_AT = SHARE_ENTRY_SENTENCES.indexOf(`${t('canon.startWorldClock')} before sharing the dossier publicly.`);
+const SHARE_ENTRY_HEAD = SHARE_ENTRY_SENTENCES.slice(0, SHARE_CLOCK_AT + 1).join(' ');
+const SHARE_ENTRY_TAIL = ` ${SHARE_ENTRY_SENTENCES.slice(SHARE_CLOCK_AT + 1).join(' ')}`;
+const SHARE_ENTRY = <>{SHARE_ENTRY_HEAD}<UnderDevelopmentMark doors={DOOR.REALM} />{SHARE_ENTRY_TAIL}</>;
 
 const DOSSIER_TAB_SECTIONS = DOSSIER_TAB_GROUPS.map((g) => ({
   heading: `Settlement Detail Tabs: ${g.label}`,
@@ -449,7 +458,10 @@ function Reference() {
     // Each description is keyed by the seat's view id; DM Screen is not a seat and
     // follows them (it has no other inbound link, V-18 below).
     { heading: 'Navigation', rows: [
-      ...NAV.map((n) => [n.label, NAV_DESCRIPTIONS[n.id]]),
+      // The Realm's line names the closed world map (lib/underDevelopment.js): the mark at its end.
+      ...NAV.map((n) => [n.label, n.id === 'realm'
+        ? <>{NAV_DESCRIPTIONS[n.id]}<UnderDevelopmentMark doors={DOOR.REALM} /></>
+        : NAV_DESCRIPTIONS[n.id]]),
       // V-18 the DM Screen is a REAL DM-facing surface (letter, dossier, session
       // ledger, auspice, and a player-safe face you can turn to the table), and it
       // had no inbound link anywhere outside lib/routes.js. It stays noindex, which
@@ -470,7 +482,7 @@ function Reference() {
       ['Share to Gallery', SHARE_ENTRY],
       ['Export PDF','Print-ready settlement briefing. Cover page, index, relationship diagram, NPC cards, and economic appendix.'],
     ]},
-    { heading: 'World Map', rows: [
+    { heading: 'World Map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [
       ['Drag to Place','Drag a saved settlement from the drawer below the map onto any location on the map. A new burg is created at that point, linked to your settlement.'],
       ['Click for Detail',`Click any placed burg to see its linked SettlementForge data and jump to the detail view in the ${LIBRARY} tab.`],
       ['Relationship Overlay','Toggle "Relations" to draw colored lines between linked settlements. Line color indicates relationship type.'],
@@ -490,11 +502,15 @@ function Reference() {
         {COMPENDIUM_TABS.map(([tab, label, desc]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} />)}
         <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.55, margin:'8px 0 0' }}>
           With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
-          <a href="/compendium?mode=custom" style={{ color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>My Custom Content</a>.
+          {/* The custom content page is closed (lib/underDevelopment.js): its words stay as plain text. */}
+          {doorClosed(DOOR.CUSTOM_CONTENT)
+            ? 'My Custom Content'
+            : <a href="/compendium?mode=custom" style={{ color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>My Custom Content</a>}.
+          <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />{' '}
           Custom items appear in the Settlement Editor catalog and sync to your account.
         </p>
       </div>
-      {sections.map(s => <RefSection key={s.heading} heading={s.heading} rows={s.rows} />)}
+      {sections.map(s => <RefSection key={s.heading} heading={s.heading} rows={s.rows} mark={s.mark} />)}
     </div>
   );
 }
@@ -543,6 +559,8 @@ export default function HowToUse() {
       <GuideSection unit="quick" heading="Quick Start"><QuickStart /></GuideSection>
       <GuideSection unit="power" heading="Power User"><PowerUser /></GuideSection>
       <GuideSection unit="living" heading="The Living World">
+        {/* The living world runs on the closed Realm (lib/underDevelopment.js). */}
+        <UnderDevelopmentMark doors={DOOR.REALM} block />
         {/* THE WORD THE GUIDE NEVER SAID (2026-09-18). Everything downstream of
             here — the Realm, the chronicle, advancing time — acts on CANON
             settlements, and the guide described all of it without once naming the

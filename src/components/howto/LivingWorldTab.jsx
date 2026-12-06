@@ -20,6 +20,8 @@ import Button from '../primitives/Button.jsx';
 import { navigate } from '../../hooks/useRoute.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { doorClosed, DOOR } from '../../lib/underDevelopment.js';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 const COLS = (col = 340) => ({ columnWidth: `${col}px`, columnGap: SP.xl });
 const NO_BREAK = { breakInside: 'avoid', WebkitColumnBreakInside: 'avoid' };
@@ -74,12 +76,17 @@ function ValueLadder() {
               </h3>
               <p style={{ fontSize: FS['12.5'], color: SEC, lineHeight: 1.6, margin: '0 0 10px' }}>
                 {t(`valueLadder.rungs.${key}.body`)}
+                {/* The Realm is closed (lib/underDevelopment.js): the mark after the rung's text. */}
+                {ctaTargetFor[key] === 'realm' && <UnderDevelopmentMark doors={DOOR.REALM} />}
               </p>
-              <div style={{ marginTop: 'auto' }}>
-                <Button variant="ghost" size="sm" onClick={() => navigate(ctaTargetFor[key])}>
-                  {t(`valueLadder.rungs.${key}.cta`)}
-                </Button>
-              </div>
+              {/* A rung that leads only into the closed Realm keeps its words and loses its button. */}
+              {!(ctaTargetFor[key] === 'realm' && doorClosed(DOOR.REALM)) && (
+                <div style={{ marginTop: 'auto' }}>
+                  <Button variant="ghost" size="sm" onClick={() => navigate(ctaTargetFor[key])}>
+                    {t(`valueLadder.rungs.${key}.cta`)}
+                  </Button>
+                </div>
+              )}
             </div>
           );
         })}
@@ -212,6 +219,8 @@ export default function LivingWorldTab() {
         <h2 style={{ fontFamily: serif_, fontSize: FS['18'], fontWeight: 600, color: GOLD, margin: '0 0 8px' }}>
           {t('aboutLiving.thesis')}
         </h2>
+        {/* The living world runs on the closed Realm: the mark as its own line under the head. */}
+        <UnderDevelopmentMark doors={DOOR.REALM} ground="dark" block />
         <p style={{ fontSize: FS.sm, color: swatch['#C8B098'], lineHeight: 1.7, margin: 0 }}>
           {t('aboutLiving.thesisSub')}
         </p>
@@ -255,11 +264,13 @@ export default function LivingWorldTab() {
       {/* P8/P9: the tab sells Cartographer-tier simulation but the premium chips
           dead-end — close the upsell on the single high-emphasis next step. The
           ai variant ties it to the violet premium channel used for the chips. */}
-      <div style={{ marginTop: SP.xl }}>
-        <Button variant="ai" size="lg" onClick={() => navigate('realm')}>
-          See the Realm
-        </Button>
-      </div>
+      {!doorClosed(DOOR.REALM) && (
+        <div style={{ marginTop: SP.xl }}>
+          <Button variant="ai" size="lg" onClick={() => navigate('realm')}>
+            See the Realm
+          </Button>
+        </div>
+      )}
     </>
   );
 }
