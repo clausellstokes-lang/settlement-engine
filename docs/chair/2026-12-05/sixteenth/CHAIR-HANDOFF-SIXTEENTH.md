@@ -1168,3 +1168,30 @@ database, credentials, signings) is not moved by a deferral and is still announc
   whole and by name, and the build. A join changes no behaviour of its own, and it declares nothing.
 - **SERVER-VEIL waits for step 9, not step 8** (its unit on the served shares mirrors the figures amend's law to the
   letter). Its prompt is drafted. The feed census's amendment leaves it and goes to the SHARE lane's builder.
+
+## The eighth round: the owner's thought on the paintings, a wash in place of a sheet (08:16 UTC on 2026-12-06)
+
+His words, whole: "Wait here's the thought for the background images to avoid clashing with the text, rather than
+have a giant card over or removing the background image. Retain the image but make fade it to opaque where the text
+is going to be with an organic non uniform (different for each page) area, combing what you're already planning but
+with the background retained? What are your thoughts?"
+
+- **U-9 THE CHAIR'S READING.** The painting stays as the page's ground. Under the text the page is flat, opaque
+  paper. Between the two there is no card and no hard edge: the paper dissolves into the painting through an organic,
+  irregular outline, and each page has its own. Everything else already planned stands (type, measure, tables, lists,
+  the one gold action, the words). This is the house law's "feather", one of its four ways for artwork to meet
+  interface, in place of its "plate", which U-8 used.
+- **MEASURED BEFORE ANSWERING** (`src/index.css`, the rules for `.page-painted`): today each painting is fixed to
+  the viewport under one uniform cream veil, 0.97 opaque at the top and 0.62 to 0.74 from about 500 px down, by
+  profile. The painting is faint everywhere and the text still sits on texture.
+- **THE CHAIR'S ANSWER TO HIM:** yes, and it is better than the sheet, on three conditions. No text ever sits on
+  the dissolving part: the opaque ground covers every text box and a margin, and the irregular outline lives outside
+  it. The outline is plainly irregular and wide, because a rectangle with a soft border reads as a card with a glow.
+  And an honest limit: on wide working pages at laptop widths, and on a phone, there is little or no room at the
+  sides, so there the painting lives at the head and dissolves downward. The landing, Create's first screen and the
+  Hall stay full paintings. The dossier keeps its own framed sheet, which sets it apart from the site more plainly.
+- **IN HAND:** a local helper makes first cuts of the wash (two characters of edge, each page's outline drawn from
+  a seed of its own name, no new raster file) on Terms, on Pricing at 1440 and 1920, and on one busy or dark
+  painting, at 1440 and 390, with boards for him beside today's page and the sheet. The grammar's builder was told
+  to keep the ground as one separable block; its other devices do not change. DECISION 6 IS NOT AMENDED AGAIN UNTIL
+  HE HAS SEEN THE BOARDS: the sheet stands in the files, and samples 2 to 6 wait for his look at the ground.
