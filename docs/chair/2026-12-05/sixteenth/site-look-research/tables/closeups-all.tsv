@@ -1,0 +1,153 @@
+bucket	file	site	what	from_capture
+official-a	closeups/ddb-01-type-specimen.png	D&D Beyond	"type specimen: builder heading ""Start your story..."" with body line and info banner"	43-dndbeyond-creator-1440.png
+official-a	closeups/ddb-02-buttons.png	D&D Beyond	coloured parts: red/gold SEE OPTIONS, dice buttons, disabled CREATE CHARACTER, suggested-name chips	43-dndbeyond-creator-1440.png
+official-a	closeups/ddb-03-filter-toggles.png	D&D Beyond	builder class filters: Rule Set / Publisher / Complexity segmented toggles with defaults	56-dndbeyond-creator-1440.png
+official-a	closeups/ddb-04-class-card.png	D&D Beyond	picture treatment: painted class art in gold-framed card, banner icon, trait pills	56-dndbeyond-creator-1440.png
+official-a	closeups/ddb-05-monster-filters.png	D&D Beyond	monster listing form: creature-type icon row, name search, CR selects, size/habitat pickers, red Filter button	44-dndbeyond-browse-1440.png
+official-a	closeups/ddb-06-icons-footer.png	D&D Beyond	icon cluster: footer social glyphs and app badges	44-dndbeyond-browse-1440.png
+official-a	closeups/ddb-08-billing-toggle.png	D&D Beyond	segmented billing toggle (Annually default) over tier columns, Best Value badge, struck-out prices	02-dndbeyond-pricing-1440.png
+official-a	closeups/r20-01-type-specimen.png	Roll20	type specimen: compendium title and search line (Goblin entry)	21-roll20-output-1440.png
+official-a	closeups/r20-02-statblock.png	Roll20	stat block treatment: parchment block with serif small caps	21-roll20-output-1440.png
+official-a	closeups/r20-03-compendium-grid.png	Roll20	compendium index: logo tiles and Sort by select	19-roll20-browse-1440.png
+official-a	closeups/r20-04-market.png	Roll20	marketplace front: hero, search, product covers with prices	45-roll20-browse-1440.png
+official-a	closeups/r20-05-pricing.png	Roll20	coloured parts: four price tiers, crossed-out prices, pink buttons, check icons	48-roll20-pricing-1440.png
+official-a	closeups/r20-06-dice.png	Roll20	dice roller form: dice icon buttons, padlocked quick rolls	47-roll20-creator-1440.png
+official-a	closeups/fvtt-01-type-specimen.png	Foundry VTT	type specimen: home title, tagline and body copy	27-foundry-home-1440.png
+official-a	closeups/fvtt-02-package-browser.png	Foundry VTT	package browser: search bar, Package Types and Categories with count chips	31-foundry-browse-1440.png
+official-a	closeups/fvtt-03-consent.png	Foundry VTT	coloured parts: consent panel with orange buttons over the page	31-foundry-browse-1440.png
+official-a	closeups/fvtt-04-release-chips.png	Foundry VTT	state chips: release list with Stable/Testing/Development/Prototype colour	36-foundry-other-1440.png
+official-a	closeups/fvtt-05-package-page.png	Foundry VTT	picture treatment: package banner art and meta chips	32-foundry-output-1440.png
+official-a	closeups/fvtt-07-demo-form.png	Foundry VTT	form: demo join form (blank user select, password, orange Join button) with printed player password	55-foundry-creator-1440.png
+official-a	closeups/fvtt-06-404.png	Foundry VTT	voice and icons: natural-1 404 with emoji-like glyphs	35-foundry-error-1440.png
+official-a	closeups/ddb-09-filter-drawer-390.png	D&D Beyond	opened dropdown: phone class-filter drawer (funnel button), defaults 5.5E / OFFICIAL / ANY, Reset and Apply	fresh open 2026-12-06 of 63-dndbeyond-creator-390 state
+official-a	closeups/r20-07-filter-drawer.png	Roll20	opened dropdown: marketplace filter drawer (Art, Games trees; Clear All (0); Search)	fresh open 2026-12-06 of 45-roll20-browse-1440 state
+official-b	aon-01-type-specimen.png	aon	type specimen: small-caps Century Gothic heading bar over 15px body, source line in cyan italic	13-aon-output-1440.png
+official-b	aon-02-badges-colour.png	aon	coloured parts: maroon heading bars, trait badges (navy Rare, green Medium, maroon Undead), cyan source link, action glyphs	03-aon-output-1440.png
+official-b	aon-03-icon-rail.png	aon	icon cluster: logo, left icon rail of own glyph drawings on khaki, search bar, PF2e logo	04-aon-browse-1440.png
+official-b	aon-04-spoiler-panel.png	aon	form: spoiler masking panel with checkboxes, Select all/none, source-group chips	04-aon-browse-1440.png
+official-b	aon-05-sortable-table.png	aon	"control: sorting chip ""Name asc"" and the 12-column creature table with sortable heads, khaki zebra rows"	04-aon-browse-1440.png
+official-b	aon-06-settlement-sample.png	aon	settlement stat block samples: Port Peril and Otari, green bar with level, maroon type badge, bold field labels	13-aon-output-1440.png
+official-b	aon-07-error-picture.png	aon	picture treatment: single cut-out painting on black above a joke line (404)	08-aon-error-1440.png
+official-b	paizo-01-type-specimen.png	paizo	type specimen: condensed display caps heading over semibold humanist sans paragraph (paizo.com home)	19-paizo-home-1440.png
+official-b	paizo-02-hero-picture.png	paizo	picture treatment: full-bleed seasonal painting with diagonal cut, white caps overlay, cookie bar	19-paizo-home-1440.png
+official-b	paizo-03-store-header-icons.png	paizo	icon cluster: store header with line icons (search, account, cart), navy nav bar	53-paizo-browse-1440.png
+official-b	paizo-04-store-sort-grid.png	paizo	"control: store listing grid/list toggle, Sort By ""Best Selling"" dropdown, white product cards with price"	53-paizo-browse-1440.png
+official-b	paizo-05-product-buttons.png	paizo	coloured parts: edition buttons (one struck out), quantity stepper, navy ADD TO CART, outlined wish list	54-paizo-pricing-1440.png
+official-b	paizo-06-register-form.png	paizo	form: store New Account, 13 fields, red asterisks, Choose a Country select	57-paizo-signup-1440.png
+official-b	paizo-07-store-footer.png	paizo	graphics: navy footer, payment marks, social squares	57-paizo-signup-1440.png
+official-b	nexus-01-hero-type.png	nexus	type specimen: Gin display caps hero, condensed caps buttons, device mock-up	45-nexus-home-1440.png
+official-b	nexus-02-cards-icons.png	nexus	icon cluster and colour: slanted red tiles, pregen class cards with painted round badges, MOST POPULAR tag	45-nexus-home-1440.png
+official-b	nexus-03-header.png	nexus	control: header with nav dropdown carets, search with game-system picker, cart icon, blue Sign up / Sign in	35-nexus-browse-1440.png
+official-b	nexus-04-product-cards.png	nexus	picture treatment: book covers in red-edged cards with padlock flags; bundle strip with gift and cart buttons	35-nexus-browse-1440.png
+official-b	nexus-05-rules-tiles.png	nexus	graphics: game-rules tiles, red gradient into painted art, condensed caps labels	45-nexus-home-1440.png
+official-b	aon-08-sort-panel.png	aon	opened dropdown/panel: Sort results, selected field Name with reorder arrows, alphabetical available fields each Asc/Desc, Random sort, two presets	anatomy-work/aon04-tab-what-s-new.png (state: filters and options opened, 2026-12-06)
+official-b	aon-09-display-columns.png	aon	form: Result display radios (Table default) and table-column chooser with add/remove/reorder, 17 preset column sets, export CSV/JSON	anatomy-work/aon04-tab-what-s-new.png (state)
+official-b	aon-10-trait-chips.png	aon	filter chips: Traits, small-caps maroon chips with empty circle state marks, AND/OR radios, search box, group-by-category checkbox	anatomy-work/aon04-tab-what-s-new.png (state)
+official-b	aon-11-sizes-rarity-pfs-level.png	aon	coloured parts: green size chips, rarity chips coloured by rarity, PFS chips with icons, level range boxes, Legacy/Remaster radios	anatomy-work/aon04-tab-what-s-new.png (state)
+official-b	aon-12-settings-tabs.png	aon	form: emoji-labelled filter tabs, option tabs, General settings, Default params, Result amount radios (50 default)	anatomy-work/aon04-tab-what-s-new.png (state)
+official-b	aon-13-rail-menu-open.png	aon	nav dropdown: left rail opened, ten groups with + marks, Equipment expanded, one icon-font glyph per item	anatomy-work/aon-rail-open.png (state: rail item clicked)
+official-b	nexus-06-game-rules-menu.png	nexus	nav dropdown: GAME RULES mega-menu, 24 classes with painted round badges and source book, 14 rules sections with painted thumbnails	anatomy-work/nexus-menu-game-rules.png (state: menu opened)
+official-b	nexus-07-search-scope.png	nexus	opened dropdown: search scope picker, 20 games alphabetical plus All, Pathfinder 2e preselected	anatomy-work/nexus-menu-search-scope.png (state: picker opened)
+worlds	closeups/kanka-1-type-home.png	kanka	type specimen: Poppins 50/700 white headline over 14-16px body on indigo ground; pill buttons; video thumbnail with red play mark	01-kanka-home-1440.png
+worlds	closeups/kanka-2-colour-pricing-tiers.png	kanka	"coloured parts: monster-named tiers with painted round badges, navy ""Start for free"" on every tier, bright-blue pill ""Compare plans"", blue check marks"	03-kanka-pricing-1440.png
+worlds	closeups/kanka-4-icons-pictures-entry-page.png	kanka	icon cluster and picture treatment: campaign rail with one small solid Font Awesome glyph per item under caps group labels; line-drawn crest as entry image, 8 tabs, white prose panel on parchment, hexagon-masked avatars	06-kanka-output-1440.png
+worlds	closeups/kanka-5-form-register.png	kanka	form: register card (username, email, password with eye toggle, unticked marketing opt-in, outline REGISTER, three social sign-ins); nothing submitted	08-kanka-signup-1440.png
+worlds	closeups/kanka-6-filters-public-campaigns.png	kanka	controls: public-campaign filters as plain link lists (Looking for players, Premium, Language, System); cards with eye-count and language glyphs	04-kanka-browse-1440.png
+worlds	closeups/kanka-7-type-docs-permissions.png	kanka	type specimen and permission wording: docs.kanka.io Read the Docs theme (Roboto Slab heads, Lato body), dark side rail, version/language badge	63-kanka-help-1440.png
+worlds	closeups/legendkeeper-1-type-home-hero.png	legendkeeper	type specimen and picture: light condensed display face on painted night scene, product screenshot collage with painted character overlapping it	21-legendkeeper-home-1440.png
+worlds	closeups/legendkeeper-2-colour-icons-pricing.png	legendkeeper	"coloured parts: near-black navy ground, amber-bordered Pro card with gradient, amber ""Save 16%"", line icons on each Pro feature, ANNUAL switch"	23-legendkeeper-pricing-1440.png
+worlds	closeups/legendkeeper-3-icons-feature-list.png	legendkeeper	icon cluster: one teal filled check per feature row, bold lead phrase then plain sentence	22-legendkeeper-other-1440.png
+worlds	closeups/legendkeeper-4-generator-tavern.png	legendkeeper	"generator: no fields at all; a single result in an engraved-caps serif over a blurred tavern photo, ""Click to generate more"", disclaimer line"	26-legendkeeper-creator-1440.png
+worlds	closeups/legendkeeper-5-controls-timeline-maker.png	legendkeeper	"controls: timeline maker toolbar (New, Load, Save, Share PRO), Gregorian calendar button, View, Time System, dashed ""Add Event"" box"	27-legendkeeper-creator-1440.png
+worlds	closeups/legendkeeper-6-form-signup.png	legendkeeper	form: sign-up over pixel-art castle (email, Google, Discord), testimonial quote at right; nothing submitted	28-legendkeeper-signup-1440.png
+worlds	closeups/legendkeeper-7-pictures-free-tools-cards.png	legendkeeper	picture treatment: free-tools index, dice chips in monospace, generator cards over blurred photographs	25-legendkeeper-browse-1440.png
+worlds	closeups/campfire-1-type-pictures-home.png	campfire	type specimen and pictures: book-cover wall behind a serif headline, three painted door cards (Write, Read, Publish), floating rounded nav bar	38-campfire-home-1440.png
+worlds	closeups/campfire-2-colour-genre-tiles-browse.png	campfire	coloured parts: orange primary and navy secondary buttons, ten genre tiles each in its own hue with an illustration, Staff Pick ribbons, orange stars	41-campfire-browse-1440.png
+worlds	closeups/campfire-3-form-book-page-shop.png	campfire	"form and badges: book page with tag chips, ""Extras"" select beside price, Add to Cart / Buy Now, content-count tiles (20 Characters, 9 Locations)"	50-campfire-output-1440.png
+worlds	closeups/campfire-4-controls-codex-filters.png	campfire	controls: codex search-with-dropdown, A-Z letter stepper (X greyed), 22-box genre checkbox group, Clear Filters, orange Back to Top	47-campfire-reference-1440.png
+worlds	closeups/campfire-5-icons-help-center.png	campfire	icon cluster: own two-tone illustrations (orange glyph on navy tile), every help card given one	43-campfire-help-1440.png
+worlds	closeups/campfire-6-crash-page-not-measured.png	campfire	"the crash as served here: ""We're sorry :("" box with the failed chunk; one of the ten pages not measured"	44-campfire-about-1440.png
+worlds	closeups/campfire-7-phone-home.png	campfire	phone: serif headline over cover wall, three doors become white buttons with solid glyphs	53-campfire-home-390.png
+worlds	closeups/kanka-9-opened-filters-asks-login.png	kanka	"opened control: ""Filters"" on a public Locations list opens a Login dialog for a visitor (filters are behind sign-in); nothing entered"	state: 61-kanka-browse-1440 re-opened 2026-12-06, Filters clicked once
+worlds	closeups/kanka-10-opened-display-menu.png	kanka	opened dropdown: Display menu, SORT BY chips (9) and RESULTS PER PAGE 15/25/45/100 with 25 preselected	state: 61-kanka-browse-1440 re-opened 2026-12-06, Display clicked once
+worlds	closeups/campfire-8-opened-featured-menu.png	campfire	opened nav dropdown: Featured (Campfire Bestsellers, Free & On Sale, Recommended For You), each with a solid glyph	state: 41-campfire-browse-1440 re-opened 2026-12-06, Featured clicked once
+worlds	closeups/legendkeeper-8-opened-time-system.png	legendkeeper	"opened dropdown: calendar button lists Harptos, Exandria, Eberron, Gregorian (dot marks current) and ""Edit systems""; nothing chosen"	state: 27-legendkeeper-creator-1440 re-opened 2026-12-06, Gregorian clicked once
+makers	donjon-type.png	donjon	type specimen: h1 in Metamorphous, body Asul 16 px with bold run-in labels	02-donjon-creator-1440.png
+makers	donjon-form.png	donjon	form: eight plain fields boxed in pairs, native selects, grey bevel buttons	02-donjon-creator-1440.png
+makers	donjon-colour.png	donjon	coloured parts: the only accents are the rail buttons (#3399cc) and black/white bars	02-donjon-creator-1440.png
+makers	donjon-icons-links.png	donjon	icon cluster: engraved GIF thumbnails, dice picture, blue underlined links, dice roller	01-donjon-home-1440.png
+makers	donjon-map.png	donjon	picture treatment: flat generated map, no frame, name lettered in the corner	02-donjon-creator-1440.png
+makers	donjon-inn-ledger.png	donjon	inn output as a two-column ledger (labels right-aligned, lists numbered)	08-donjon-creator-1440.png
+makers	watabou-home-cards.png	watabou	picture treatment: six output cards on a dark ground, title in caps under each	11-watabou-home-1440.png
+makers	watabou-faq-type.png	watabou	type specimen: Share Tech-like UI face at 24 px on #2e3033, Merriweather wordmark	18-watabou-help-1440.png
+makers	watabou-menu.png	watabou	opened menu: canvas context menu with Export as submenu	16-watabou-other-1440.png
+makers	watabou-generate.png	watabou	form: Generate panel, Random greys the features, size buttons generate	w-gen.png (walk screenshot, menu opened 2026-12-06)
+makers	watabou-settlement.png	watabou	form: Settlement panel with readout and reroll buttons	w-sett.png (walk screenshot, menu opened 2026-12-06)
+makers	watabou-colors.png	watabou	coloured parts: Color scheme panel, ten hex boxes, all parchment greys	w-colors.png (walk screenshot, menu opened 2026-12-06)
+makers	watabou-style-text.png	watabou	opened dropdown row: Style > Text font pickers (IM FELL Great Primer)	w-text.png (walk screenshot, menu opened 2026-12-06)
+makers	watabou-map-title.png	watabou	type on the map: title in IM Fell, district names in spaced caps	14-watabou-creator-1440.png
+makers	azgaar-options.png	azgaar	form: Options tab, mauve panel, Consolas labels, lock icons	az-options.png (walk screenshot, menu opened 2026-12-06)
+makers	azgaar-layers.png	azgaar	filter chips: Layers grid and Layers preset select	22-azgaar-creator-1440.png
+makers	azgaar-configure.png	azgaar	form: Configure World (climate) and Advanced Options dialogs	az-adv.png (walk screenshot, menu opened 2026-12-06)
+makers	azgaar-export.png	azgaar	dialog: Export, three groups with a line of explanation each	25-azgaar-other-1440.png
+makers	azgaar-map.png	azgaar	picture treatment: the map is the page; pastel states, Almendra SC labels	24-azgaar-output-1440.png
+makers	ftg-form.png	ftg	form: basic create dialog, three blocks, red-outlined selects, ? icons	32-ftg-creator-1440.png
+makers	ftg-folders.png	ftg	icon cluster: twelve folder cards, solid icons, Cinzel-like small caps titles	33-ftg-creator-1440.png
+makers	ftg-sliders.png	ftg	form: General folder with lifestyle sliders and numeric boxes	ftg-general.png (walk screenshot, menu opened 2026-12-06)
+makers	ftg-hero.png	ftg	type specimen and colour: logo, small caps tagline, red primary buttons	31-ftg-home-1440.png
+makers	ftg-download.png	ftg	opened menu: Download, Foundry and Roll20 greyed	35-ftg-other-1440.png
+makers	ftg-toolbar.png	ftg	"icon cluster: round map toolbar icons and clock ""9:00 Monday"""	34-ftg-output-1440.png
+makers	inkarnate-hero.png	inkarnate	type specimen: caps display serif over painted map, amber button	41-inkarnate-home-1440.png
+makers	inkarnate-stats.png	inkarnate	coloured parts: count tiles 25K+ 11M+ 175K+ and feature cards with amber icons	41-inkarnate-home-1440.png
+makers	inkarnate-plans.png	inkarnate	pricing cards: four tiers, amber Yearly toggle, badges	42-inkarnate-pricing-1440.png
+makers	inkarnate-signup.png	inkarnate	form: email, human check, Google button	43-inkarnate-signup-1440.png
+makers	orani-form.png	orani	form: founding conditions with ? and dice beside each label	95-orani-creator-1440.png
+makers	orani-type.png	orani	type specimen: small caps step label, serif h1, grey body	95-orani-creator-1440.png
+makers	orani-rail.png	orani	icon cluster: left rail line icons, orange active bar	97-orani-output-1440.png
+makers	orani-glance.png	orani	coloured parts: At a Glance number tiles on the cream card	54-orani-output-1440.png
+makers	orani-itch-page.png	orani	product page on itch.io: black ground, orange and teal headings	52-orani-home-1440.png
+makers	orani-toast.png	orani	microcopy: seed with Copy and the ready toast	97-orani-output-1440.png
+second	eigengrau-01-type.png	eigengrau	type specimen: blackletter banner, serif title, drop cap, small-caps opening line over painted town	21-eigengrau-home-1440.png
+second	eigengrau-02-form-sentence.png	eigengrau	the form: a sentence with ten native dropdowns inside it (Basics)	22-eigengrau-creator-1440.png
+second	eigengrau-03-sliders.png	eigengrau	attribute sliders: two-pole labels, striped rows, raw number under each	22-eigengrau-creator-1440.png
+second	eigengrau-04-sidebar-icons.png	eigengrau	side bar: Font Awesome icons on caps menu items; broken badge images	21-eigengrau-home-1440.png
+second	eigengrau-05-output-links.png	eigengrau	output prose: every street and building a blue link; building select and buttons	21-eigengrau-home-1440.png
+second	eigengrau-06-welcome-modal.png	eigengrau	first-run welcome modal and its three answer buttons	23-eigengrau-onboarding-1440.png
+second	eigengrau-07-demographics.png	eigengrau	population slider and race table with sliders (numbers shown)	22-eigengrau-creator-1440.png
+second	chartopia-01-type-icons.png	chartopia	chart page: Oswald title, icon row (print, embed, like, report), Roll button	02-chartopia-creator-1440.png
+second	chartopia-02-template-pills.png	chartopia	unrolled chart shown as pink and blue template pills	02-chartopia-creator-1440.png
+second	chartopia-03-roll-modal.png	chartopia	roll result modal: Roll Again, save and copy icons, Ok	03-chartopia-output-1440.png
+second	chartopia-04-hero.png	chartopia	home hero: photo of book and dice, search field, Create your own	01-chartopia-home-1440.png
+second	chartopia-05-list-roll.png	chartopia	list rows: letter tiles, heart counts, Roll on every row; Quick search icons	01-chartopia-home-1440.png
+second	homebrewery-01-toolbar.png	homebrewery	top bar and editor toolbar: snippet group tabs with icons	41-homebrewery-home-1440.png
+second	homebrewery-02-editor-syntax.png	homebrewery	Markdown editor: monospace, colour-coded syntax	41-homebrewery-home-1440.png
+second	homebrewery-03-page-type.png	homebrewery	rendered page: small-caps serif headings, drop cap, parchment, table stripes	45-homebrewery-share-1440.png
+second	homebrewery-04-notice.png	homebrewery	blue notice panel over the page on every load	41-homebrewery-home-1440.png
+second	homebrewery-05-create-button.png	homebrewery	orange Create your own button over the sample page	41-homebrewery-home-1440.png
+second	startplaying-01-filterbar.png	startplaying	search, five filter dropdowns, Filters, icon chips	82-startplaying-browse-1440.png
+second	startplaying-02-cards.png	startplaying	game cards: cover art, status badge, schedule, price, seats, rating	82-startplaying-browse-1440.png
+second	startplaying-03-price-card.png	startplaying	price card with charging line under Join Campaign	83-startplaying-share-1440.png
+second	startplaying-04-type.png	startplaying	type specimen: slab-serif title, sans body, tag chips	83-startplaying-share-1440.png
+second	startplaying-05-category-icons.png	startplaying	two-tone blue category illustrations in circles	92-startplaying-home-1440.png
+second	alchemy-01-hero-type.png	alchemy	hero: wide geometric display face, gold mark, white pill button	61-alchemy-home-1440.png
+second	alchemy-02-covers.png	alchemy	licensed game covers in a strip	61-alchemy-home-1440.png
+second	alchemy-03-cookie-kicker.png	alchemy	cookie notice with Reject; gold caps kicker over heading	61-alchemy-home-1440.png
+second	alchemy-05-pricing.png	alchemy	pricing cards: $0 and $8, gold ticks, white pill buttons, painted figure breaking the frame	68-alchemy-pricing-1440.png
+second	homebrewery-07-vault-form.png	homebrewery	Vault search form: plain labels, native select, ticked boxes, green SEARCH, tips list	44-homebrewery-browse-1440.png
+second	alchemy-04-app-blank.png	alchemy	web client: icon rail, pill tabs, cards blank (asset hosts unreachable)	73-alchemy-browse-1440.png
+second	eigengrau-08-settings.png	eigengrau	Settings dialog: Off toggles with helper lines, Patreon code, pantheon	fresh state shot (settings opened, nothing changed)
+second	chartopia-filters-open.png	chartopia	search page Filters dropdown opened: Sort by list	fresh state shot of 04 (dropdown opened, nothing chosen)
+second	sp-panel-filters.png	startplaying	Filters panel opened: experience, price, age, kids notice, Clear and Apply	fresh state shot of 82 (panel opened, nothing applied)
+second	sp-panel-schedule.png	startplaying	Schedule panel opened: type cards, day buttons, start times	fresh state shot of 82 (panel opened, nothing applied)
+second	sp-system-list.png	startplaying	Game panel: system list opened	fresh state shot of 82 (list opened, nothing chosen)
+second	homebrewery-06-phb-menu.png	homebrewery	PHB snippet menu opened: solid icon on every item, caps labels	fresh state shot of 42 (menu opened, nothing inserted)
+house	house-type-home-hero.png	house	type specimen: landing hero h1 (Lora 58px, light on painted desk) with italic serif lede and the two buttons	01-house-home-1440.png
+house	house-type-forge-card.png	house	type specimen: landing section h2 + Lora body 17px + dossier sample card with tabs and NPC cards	01-house-home-1440.png
+house	house-nav-ribbon.png	house	icon cluster and chrome: the painted arrow/quill nav ribbon, logo seal, station names, Sign in plate	12-house-reference-1440.png
+house	house-compendium-tiles.png	house	picture treatment: 12 painted tiles darkened under gold eyebrows and counts; purple custom-content tile	12-house-reference-1440.png
+house	house-create-chips.png	house	coloured parts: Character archetype chips (gold outline, check on Random), group caps	06-house-creator-1440.png
+house	house-create-sliders.png	house	coloured parts: five priority sliders, each its own hue, band word + number at right	06-house-creator-1440.png
+house	house-create-foundations.png	house	form: Foundations, 8 native selects with ? help marks and grey helper lines	06-house-creator-1440.png
+house	house-account-menu-gauge.png	house	opened dropdown: account menu (4 items, purple Upgrade) over the signed-in size gauge and Basic/Advanced doors	28-house-account-1440.png
+house	house-pricing-cards.png	house	coloured parts: pricing tier cards, MOST POPULAR gold badge, slate Surveyor panel	18-house-pricing-1440.png
+house	house-credit-packs.png	house	"coloured parts: purple credit-pack tiles with ""Available at launch"" pills"	18-house-pricing-1440.png

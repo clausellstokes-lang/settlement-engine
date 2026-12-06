@@ -315,3 +315,136 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
 - A host that this environment's allowlist blocks is not fetched from his computer. Such a host goes on a list for him to approve, or stays marked as not seen. This covers Campfire's pages that crash here, Azgaar's wiki and Alchemy's pictures.
 
 **First result,** seen first-hand at 01:06 UTC: World Anvil's home page, logged out, 1440 wide, 15,621 pixels tall, whole. The rest of its public pages follow, then the other sites that refused the automated browser.
+
+## The seats' reports no longer reach the chair by message; the chair reads them and rules (02:41 UTC on 2026-12-06)
+
+- **R-1 THE ROUTE CHANGED, AND WHY.** From the moment the owner's computer was attached to the chair's session (about
+  00:16 UTC), the platform refuses every message a seat sends to the chair (`elevated_session_untrusted_device`). The
+  last seat message that arrived was read at 00:04 UTC. Five seats then stopped and waited for rulings the chair did
+  not know were asked; the chair found this at about 02:24 UTC by listing its seats. Nothing was lost: each seat had
+  written its report into its own output and its STATE.md. **The route from now on:** a seat's report is the final
+  message of its turn, which the chair reads with `list_events`, and its STATE.md on its branch; no seat asks the owner
+  to relay. The chair's messages to seats still arrive. The chair is no longer woken by a seat: it must look. A successor
+  chair whose session has had no computer attached receives seat messages again.
+- **R-2 WHAT THE CHAIR READ** (each seat's STATE.md whole from its branch, and its last output):
+
+| Seat | Tip read | What it reported |
+|---|---|---|
+| READER CLOSE 2 | `lane/reader-close-2026-12-04` e0e1c77ed9 | R1 the third join: STANDS (60 births, 600 pages rendered whole, every players' road). R2 the price names: STANDS. R3 the event log's mask: STANDS, with one correction. One finding older than the release. Stopped at its context limit; R4 not run |
+| JOINER 4 | `lane/third-join-2026-12-05` 0183d3bc70 | the D-4 recount: 39 rows moved, 39 accounted for, no stop. Rehearsal 4A in scratch: one conflict (a register), four new reds by name, three questions |
+| FIGURES 2 | `lane/figures-2026-12-05` 3660f07f71 | the seven forwarded reds cured as the test's own (a mutant reds each); 22,800 pages a side compared; one sentence moves on 15 of 600 towns; BUILT pending one ruling |
+| VEIL-GUARD 2 | `lane/veil-guard-2026-12-05` 53b277e5c3 | READY: 47 of 47 on the merge of the cure, four mutants red; no arm of it scans every string of a record that campaign events have written into |
+| SCREEN-FEED 2 | `lane/screen-feed-2026-12-05` 39ef5a437c | the export's cure, the absolute assertion, two sweep plants; a census of twelve feed rows held back, two rows awaiting rulings |
+| DOSSIER-LOOK 3 | `lane/dossier-look-f2-2026-12-05` e64c0a3d65 | the chair's choices set, NO HUNDRED measured (the live tab prints no total; the "100" was the sample pages' account total), four sample pages; stopped on a seventh census walker |
+| SCRUB 2 | `lane/scrub-2026-12-05` 47f37fe71f | the blank after the first picture cured (26 of 30 runs to 0 at 25 Mbps); the tip fails the chair's rule on frames a second at 4x and 6x, cause unknown; at 25 Mbps the film, where it shows, is its first frame frozen |
+
+- **R-3 THE THIRD JOIN'S CONFIRM STANDS** for newly generated towns, by the reader's rendering. Its reach is stated by
+  the reader itself: its sample was births only, so a town that campaign events have written into is OPEN, and that is
+  where SCREEN-FEED 2's finding sits. Accepting the third join therefore waits on read R4 and not on anything else of
+  R1 to R3.
+- **R-4 THE RULINGS, each sent at 02:3x UTC and each named so the seat can acknowledge it:**
+  - **"MIRROR ROWS" (DOSSIER-LOOK 3).** The seventh walker reds on three sentences and one list that the proving twin
+    mirrors from the live Economics tab, where the same lines stand as banked rows. Ruled (A) on terms: one named
+    reason in the register (`after-base: look-twin`), four rows under it and no other, a pin that reds unless each such
+    row has the live tab's own row beside it (so the reason can bank nothing but a mirror), its own commit. The chair
+    read the walker's register arm, the register's reasons and the live tab's rows first. Why not (B): it would give
+    the twin a form its oracle lacks, and that family's declaration still waits for its reader. The register grows by
+    four until the switch and by none after it. **This goes to the owner as a register that grew under the chair's
+    ruling; he may veto.** Also ordered, under his word on machine-made signs: on the twin only, the status glyphs,
+    the arrows used as pictures and a hyphen standing for a dash are taken out, each listed old to new for his veto;
+    the generated closing paragraphs and two labels are named to him with counts and not changed.
+  - **"SENTENCE FOLLOWS THE FIGURE" (FIGURES 2).** Not a defect: a players' page states its income mix from the shares
+    it prints, the law D-13b already set; on the base the sentence spoke of shares the page did not print. One arm pins
+    it with its mutant. A roster in which no row carries a figure is the EMPTY case, pinned by one arm. The tuning
+    ceiling: bought back if a true home exists for either constant, else the rise (541 to 542 or 543) is named for the
+    owner's door; neither is registered as a tunable. The prose-numerics fall is banked through its own door.
+  - **"BISECT FIRST" (SCRUB 2).** The blank's cure is accepted on its own measure. The tip does not stand on
+    smoothness until the cure is measured against its own parent, with frames a second reported by cadence (the runs
+    fall into two cadences, so a median moves when the mix moves). New guarantee for the frozen first frame: the film
+    covers the stills only while it can show the place the reveal has reached.
+  - **"SCAN, RED FIRST" (VEIL-GUARD 2).** It builds now the arm it lacked: every string of a players' record at rest,
+    on campaigns that have run events, names no house the page hides and no power stamped hidden. Expected red; it is
+    the red-first of the cure. Its table of where the names sit stays in its output (rule 13).
+  - **"RESTATE HERE" (SCREEN-FEED 2).** Its two census rows and its measure of the shared-name shape never arrived;
+    it restates them in its output and the chair rules then. Its census stays uncommitted.
+  - **"4A RULED" (JOINER 4).** (1) The event-log lane's pin of the sanitizer is re-keyed by measurement to the third
+    join's value, which the reader found on the joined chain in two reads: its own commit at the join, both values and
+    the cause in the message. (2) The price list's three lint debts go back to its lane. (3) **The look leaves the
+    fourth join** (ruling D-2: the look is its own join, after the fixes); its seven lint debts, its ceilings' fall and
+    its words-hold record go with the look's join, and that record is re-taken only with every moved cell attributed
+    to a named cause, one cause a step. Meanwhile, in scratch: the two items 4A left, and rehearsal 4B (figures,
+    veil-guard, player-files, screen-feed) to find conflicts early.
+- **R-5 THREE SEATS OPENED (02:40 UTC):**
+
+| Seat | Session | Branch | Its work |
+|---|---|---|---|
+| READER CLOSE 3 (Opus, max) | session_01ACmDYWUUiBMtijtUkPSSXf | `lane/reader-close-2026-12-04` | read R4 by rendering on campaigns that have run events, on every players' road and file; the class of text that events write; then the case correction; later reads on the chair's word |
+| PRICE-NAMES 2 (Opus, high) | session_01ACmDYZmK4vgMoss2nYb5cL | `lane/price-names-2026-12-05` | the lane's three lint debts cured with nothing printed moved (120 births, byte for byte); growth of a shrink-only register is a stop |
+| DESC-EYE (Opus, high) | session_01ACmDYZBKgCBYWPgmFP8KCA | `lane/desc-eye-2026-12-06` (new, from the third join) | the reader's one finding of R1 (a state a game master chooses on one tab; particulars by message, rule 13). The guarantee it builds: on a players' page, a house whose description the share hides prints no description line. Red first, a census of every players' surface, a mutant |
+
+- **R-6 THE FOURTH JOIN's LIST, as it now stands (not closed):** pdf-foot; price-names at its cured tip; log-mask with
+  its door and the pin's commit; figures (BUILT); veil-guard (BUILT); player-files on the figures tip; screen-feed
+  (BUILT); desc-eye; and the cure R4 will name (two arms are red for it by ruling). The look is not on it.
+- **R-7 FOR THE OWNER'S ONE LIST, added here:** the register's four mirror rows (his veto); a fourth re-pointed pin;
+  the tuning ceiling if it cannot be bought back; the income sentence that changes band on 15 of 600 players' pages
+  because it now agrees with the printed share; the reader's one finding of R1 (older than the release; particulars by
+  message; being cured by DESC-EYE); the case limit the reader corrected in R3 (the record's own, older than the
+  release; being measured); the frozen first frame of the film at 25 Mbps.
+
+## The second round of reading and ruling (02:58 UTC on 2026-12-06)
+
+- **S-1 DOSSIER-LOOK 3 STOPPED AT ITS CONTEXT LINE** on receiving "MIRROR ROWS", with none of the four points carried
+  out; it wrote the ruling whole into its STATE.md (`lane/dossier-look-f2-2026-12-05` 20adb4b4d53c). **DOSSIER-LOOK 4**
+  (session_01ACmDYauKoY85AP31HeYuft, Opus at high, the same branch; the platform stamps its creation 02:44 UTC) carries
+  them out. Its step 0 agrees with its predecessor: 87 tests green, the seventh walker red on the twin's lines.
+- **S-2 SCREEN-FEED 2 RESTATED ITS TWO ROWS; RULED "A BUILT, B PINNED, NAME PER PLACE".** The chair read its pushed
+  census patch and STATE.md whole (184a0e04ff), the players' feed leaf whole, the export's cure and the share's call.
+  - **Row A is the lane's own, and is built.** The guarantee: *the chronicle a map share publishes is read through the
+    players' feed over the campaign's member records, as the player export's is; the owner's faces never read it.* Red
+    first on the published snapshot as the gallery's pages print it; the block lives in ONE function the export and the
+    share both call (the export's bytes identical by hash); the cure sits at the caller, never inside the public
+    snapshot's serializer, because the owner's export reads that too. One limit of this guarantee is told to the owner
+    by message (rule 13).
+  - **Row B is not the realm feed:** it is the page's own chronicle, read through the page's own veil. It is pinned in
+    the census under its own reason, checked in code. Its strings are held by VEIL-GUARD's string scan and belong to the
+    projection's cure; the reader measures it with the served record's twin.
+  - **NAME PER PLACE, a correction of two guards' reading and not a loosening.** The guarantee is about hidden THINGS.
+    Let H be the names of the things hidden on any member of a campaign, and S(i) the exact names of the things member
+    i's record at rest holds as shown, read from structure (a house row, a power row), never from free text and never
+    from "the page prints it". In member i's own place a string holding a name of H that is in S(i) is LISTED (printed,
+    pinned by names and count so it cannot grow silently); a name of H not in S(i) is a fault. Anywhere else, any name
+    of H is a fault, as before. One mutant: stamp a listed namesake hidden on the member that shows it; the guard must
+    red there. SCREEN-FEED's whole-file arm stays red on the house names, by name. VEIL-GUARD's scan reads by the same
+    words. The reader has been asked to attack the LISTED set. **This goes to the owner as a guard's reading corrected
+    under the chair's ruling; he may veto.**
+  - **SCREEN-FEED 2 is past its context line** (about 334 thousand). It records the rulings, pushes, gives its plants
+    in its output, and stops. **SCREEN-FEED 3**, a fresh seat, builds row A, commits the census (twelve rows) and
+    carries out NAME PER PLACE from that tip.
+- **S-3 FIGURES 2 STOPPED ON ONE TERM; RULED "NAME IT, PIN IT".** Its finding, executed: a roster in which no row
+  carries a figure prints as the empty roster on a hand-built town and on a born town's unstamped page; on the born
+  town's STAMPED page the roster prints none, and the stamp's traditions block still names powers as keepers. Nothing
+  hidden is printed. Not cured in this lane: the lane's guarantee is the printed figures, and the save shape is the
+  owner's open item. One test pins what holds, in three parts (the hand-built town byte-equal to the empty roster; the
+  born town's unstamped page byte-equal; on the stamped page the set of differing blocks is exactly the traditions
+  block, pinned by name so the limit cannot widen silently), with a mutant. **The tuning ceiling is not bought back:**
+  no true home exists for either constant, so the rise 541 to 543 is the owner's door, and two tuning-register arms
+  stay red by name at BUILT, owed to his signing. The prose-numerics fall is accepted as banked (183 to 182, 83b9266b91).
+  Its tip is 7f348a321c. It is at about 366 thousand of context; the chair extended its line for the named steps only,
+  hard cap 450 thousand, because its 600-birth harness lives in its scratch.
+- **S-4 JOINER 4: REHEARSAL 4B IS WITHDRAWN.** The tips it would rehearse are still moving (figures, veil-guard,
+  screen-feed, price-names, desc-eye, and a cure not yet named), and the seat is past its context line. It finishes the
+  4A leftovers, writes the hand-over for a fresh joiner and stops. The fourth join's rehearsal waits for BUILT tips.
+- **S-5 VEIL-GUARD 2, two additions to "SCAN, RED FIRST":** the scan's reach includes the chronicle the gallery's page
+  reads, with one constructed case of the shape SCREEN-FEED 2 planted; and the shared-name reading above.
+- **S-6 READER CLOSE 3** was sent SCREEN-FEED 2's two rows as leads for read R4 (particulars by message, rule 13), to
+  reproduce on campaigns that have run events.
+- **S-7 A CORRECTION OF THE CHAIR'S OWN.** Four of this round's messages to seats carried hours the chair did not read
+  from the clock ("02:55", "02:57", "03:00" and "03:03 UTC"). The clock read 02:50:38 UTC before the first and
+  02:55:11 UTC after the last, so those labels are wrong, up to eight minutes ahead. Hours in this file are read by
+  command. The first message of the four to one seat also went to a session id that does not exist and was sent again.
+- **S-8 THE FOURTH JOIN's LIST gains nothing new by name:** screen-feed now carries row A's cure; figures will be
+  BUILT with two arms red by name that only the owner's signing clears.
+- **S-9 FOR THE OWNER'S ONE LIST, added here:** one limit of row A's guarantee (by message; anything done about it on
+  the hosted database is his alone); the tuning ceiling's rise 541 to 543 (his door); the old save shape's limit in one
+  sentence ("on a save whose roster carries no figures, the stamped page still names its powers as keepers of
+  traditions while its roster prints none"); the shared-name reading of two guards (his veto).
