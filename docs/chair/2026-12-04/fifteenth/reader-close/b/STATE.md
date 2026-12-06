@@ -35,3 +35,4 @@ hidden at rest. Owner control: the owner's export holds all 197 hidden names (th
 
 ## Not read yet
 R9 (the page's own chronicle at three heads). The worktrees for 204 / 216 are not cut yet. VEIL-CURE: no sha received.
+Ended at the seat limit (the chair's word, 05:56 UTC); hand-over by output.
