@@ -103,3 +103,6 @@ Cause: the teaser (eager in HomeHero) now carries the mark and the closed-lines 
 
 ### Left
 Row 36 (PricingPage.jsx, not mine). The look at three sites (above). The ladder's in-browser contrast. The NOT RUN suites.
+
+### The chair's addition to PART 2 (read 2026-12-06 22:58 UTC) — LEFT
+The walker should count a call to `customContentMayDraw(` (src/lib/customContentDraw.js, on lane/doors-draw-2026-12-06) the same as asking the registry, in both rules, with that helper's own file exempt by name, and should be shown red on a file that calls the helper but is in no table (a fixture file is allowed). NOT STARTED: this seat was past its context line when the message arrived.
