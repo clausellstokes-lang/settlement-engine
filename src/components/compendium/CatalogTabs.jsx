@@ -66,7 +66,9 @@ export function TiersTab({ _search='' }) {
       // The top tier is open ("15,000+", X-46 car 1b): its `max` is the roll's body, never a ceiling.
       const pop = t.id === 'metropolis' ? `${formatCount(t.min)}+` : `${formatCount(t.min)}–${formatCount(t.max)}`;
       return (
-      <div key={t.id} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start' }}>
+      // P19 (2026-12-06): each tier row is its own landing, as each institution card is,
+      // so /compendium/tier-village opens on the Village row (searchIndex.js anchors here).
+      <div key={t.id} id={`tier-${t.id}`} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start', scrollMarginTop:ANCHOR_OFFSET }}>
         <div style={{ minWidth:96, flexShrink:0 }}><div style={{fontSize:FS.md,fontWeight:700,color:meta.color}}>{t.label}</div><div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUT}}>{pop} pop.</div></div>
         <div style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{meta.desc}</div>
       </div>);

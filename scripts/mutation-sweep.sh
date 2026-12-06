@@ -162,6 +162,7 @@ MUTATED_FILES=(
   src/components/gallery/GalleryList.jsx
   src/components/gallery/galleryUtils.js
   src/components/compendium/CompendiumDashboard.jsx
+  src/domain/compendium/searchIndex.js
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1939,6 +1940,13 @@ check_caught "site-defects-c/P12 a Gallery filter chip names a value as Create n
 #      restored byte-identically => 1 passed.
 perl -0pi -e 's/gridTemplateColumns: mobile \? \x27repeat\(2, minmax\(0, 1fr\)\)\x27 : /gridTemplateColumns: /' src/components/compendium/CompendiumDashboard.jsx
 check_caught "site-defects-c/P18 the Compendium hub lays two columns on a phone" src/components/compendium/CompendiumDashboard.jsx "npx vitest run tests/design/compendiumHubPhone.test.jsx --no-file-parallelism" "lays the twelve drawers in two columns at phone width"
+
+# 154. A TIER ENTRY LANDS ON ITS OWN ROW (SITE-DEFECTS C, P19, the sixteenth chair, 2026-12-06).
+#      The tier entries anchor to the section head again; tests/design/compendiumTierEntryAnchor.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e 's/anchor: \x60tier-\$\{t\.id\}\x60,/anchor: \x27tiers\x27,/' src/domain/compendium/searchIndex.js
+check_caught "site-defects-c/P19 a tier entry lands on its own row" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierEntryAnchor.test.jsx --no-file-parallelism" "the Village entry is the Village row, not the table"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

@@ -74,7 +74,8 @@ const TIER_KW = {
   metropolis: 'largest all systems active complex factions powers',
 };
 const TIER_ENTRIES = CD.tiers.map((t) => ({
-  id: `tier-${slug(t.label)}`, term: t.label, category: 'Tier', tab: 'tiers', anchor: 'tiers',
+  // The anchor is the tier's own row (P19, 2026-12-06), never the section's head.
+  id: `tier-${slug(t.label)}`, term: t.label, category: 'Tier', tab: 'tiers', anchor: `tier-${t.id}`,
   // The top tier is open (X-46 car 1b): '15000+', never the roll body's edge as a ceiling.
   keywords: `${TIER_KW[t.id] || ''} ${t.id === 'metropolis' ? `${t.min}+` : `${t.min}-${t.max}`}`,
 }));
