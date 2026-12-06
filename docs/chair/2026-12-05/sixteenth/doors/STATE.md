@@ -2,6 +2,43 @@
 
 - Seat: DOORS 2, a builder of the sixteenth chair, taking over from DOORS 1. Branch `lane/doors-2026-12-06`. HEAD at seating 1cdf61283be4c006ddfda19b86e7abfecc80a4c4 (holds 1cdf61283b, CONFIRMED). Opened 2026-12-06 21:30 UTC.
 
+## PART A, THE LETTERING — BUILT (16cd433dd, pushed)
+- The chair's file `under-development.svg` (lane/chair-2026-11-08 at 2eae2ff185), sha256 `2b877d1a4b3c3866decb68833a9970f3374c8ce7e04cba8390e01504cc3d4f97`, 29,409 bytes, viewBox `0 0 18036 1474`, one path of 29,263 characters, copied verbatim into `src/components/doorLetteringOutline.js` (data only; its one importer is the door, held by a walker arm).
+- `DoorLettering` draws one `<svg role="img">` named by its own `<title>` (the copy key `doors.underDevelopment`) through `aria-labelledby`, `fill="currentColor"`, no `aria-label`, no text beside it. THE LOOK: the theme's GOLD, flat; 520 px at a desk, 300 px on a phone (the app's own phone flag, `useIsMobile`), `max-width: 100%`; a 1 px hairline above and below, 64 per cent wide, fading out at both ends, 26 px / 15 px from the lettering. The panel of INK stands as DOORS 1 left it.
+- THE DOOR'S OWN TESTS: every arm green as it was, ONE selector excepted and NAMED: "shows the two words and nothing else" listed `svg` among forbidden elements; it now forbids `a, button, input, form, img` and holds EXACTLY ONE svg, the lettering's, with exactly a title and one path (no weaker). The walker's exact import list of the door gains `react`, `../hooks/useIsMobile.js`, `./doorLetteringOutline.js`. New arms: "the drawn lettering carries the accessible name, once" (doors test); "the lettering's outlines are data, imported by the door alone" (walker).
+- FIRST PAINT (`tests/build/vendorPdfLazy.test.js`'s closure, measured by the same arithmetic on both builds): raw 1,219,476 -> 1,219,476; gzip 390,211 -> 390,208; Brotli 327,004 -> 327,144 (the entry carries the door chunk's hashed name; the outlines ride only `UnderDevelopment-*.js`). NOT re-recorded. The test's four reds (the engine chunk's size; the raw, gzip and Brotli budgets 1,175,492 / 373,999 / 313,994) are red alike on the base build at 1cdf61283b: the base's, not this lane's.
+- THE LICENCE NOTE: the repository credits a face in `public/fonts/OFL.txt` (copyright line, Reserved Font Name, the licence body) and in THIRD-PARTY-NOTICES.md §2 with its served mirror. A section "A FACE DRAWN AS OUTLINES, NOT SERVED" was added to `public/fonts/OFL.txt` (the copyright line with the Reserved Font Name, the licence's own sentence on documents). THIRD-PARTY-NOTICES.md §2 and `public/third-party-notices.html` were NOT changed (each over 45 KB, not read whole in this seat): offered to the chair.
+
+## PART B, THE TAKE-DOWN ON THE ACCOUNT PAGE — BUILT IN PART (this commit)
+- `src/components/account/AccountShareTakeDown.jsx`, mounted in `AccountDataPrivacySection.jsx` just before the bulk delete: each map or campaign of the person's that has a party link, by its title, with ONE control that calls `rotateMapUnlistedSlug(id)`; the saved map is not touched; nothing rendered with no person or no link. It imports nothing of the closed features (held by an arm) and stands with every door open or closed.
+- MEASURED: `fetchMyUnlistedMaps` lists the person's party links. NO existing client call ends a map's party link outright, and NO existing call reads which of a person's maps are listed in the gallery (the campaign list does not select the listing; no owner listing of gallery maps exists on the server). So the gallery half is NOT built and `unshareMap`, `fetchCampaignGalleryFields`, `shareMapUnlisted` are not called. Rotating is the one act the existing calls allow on a party link: the old link stops; the server issues a new one this page does not show. The chair rules whether that is the take-down, and what read the gallery half needs.
+- No confirmation exists in either share editor for this act (measured: no confirm in ShareToGallery, ManageGallery, MapShareEditor, the share hook); none was invented.
+
+| copy key (`src/copy/accountShares.js`) | words | new / reused from |
+|---|---|---|
+| `accountShares.heading` | Party links | new |
+| `accountShares.untitled` | Untitled map | new |
+| `accountShares.rotate` | Rotate link | reused, `gallery/UnlistedShareBar.jsx` |
+| `accountShares.working` | Working… | reused, `UnlistedShareBar.jsx`, `MapShareEditor.jsx` |
+| `accountShares.rotated` | Rotated | new |
+| `accountShares.rotateFailed` | Could not rotate the link | reused, `ShareToGallery.jsx`, `lib/galleryUnlisted.js` |
+| `rotateLabel(title)` | "Rotate link: <title>" (the control's accessible name) | new composition |
+The words live in their own small copy module, not in `src/copy/en.js` (125 KB, not read whole in this seat); moving them is the chair's call.
+- Tests `tests/components/accountShareTakeDown.test.jsx` (6): the list; the control's call and its argument and nothing else called; the empty case; no person; a failed call says so (fixed words, never the server's) and changes nothing else. RED FIRST: the mount arm red on the section without the mount; plants D-14 (the control passes the link, not the id) 2 red, D-15 (a failure drops the row) 1, D-16 (the empty case renders a heading) 1, D-16b (no guard without a person) 1, D-17 (the link shown beside the title) 2, each restored by sha256.
+- ALSO MEASURED (a campaign's delete, the Library and the bulk delete): reported by message only.
+
+## PART C, THE PICTURES — the four doors BUILT; the Account picture NOT YET
+- `pictures/` beside this file: `<door>-desk.jpg` (1440 by 900) and `<door>-phone.jpg` (390 by 844), device scale 2, a visitor on a local preview of the build at 16cd433dd; 65 KB to 250 KB each. The lettering measured 520 px at a desk and 300 px on a phone on all four, inside panels of 1,166 to 1,168 and 332 to 334 px.
+- CONTRAST (in the browser: the glyphs' own pixels masked, the ground under them read with the lettering hidden; the lowest ratio along the letters):
+
+| page | on the panel (INK) | on the page's own ground |
+|---|---|---|
+| realm | 7.61 desk, 7.61 phone | 1.80, 1.80 |
+| custom content | 7.61, 7.61 | 2.33, 2.33 |
+| share maps | 7.61, 7.61 | 1.27, 1.30 |
+| share campaign | 7.61, 7.61 | 1.27, 1.30 |
+No page's own ground under the lettering is dark: none could carry the lettering without the panel (all under 3 to 1). CONFIRMED.
+
 # DOORS 1 — state (written 2026-12-06 21:15 UTC)
 
 - Seat: DOORS 1, a builder of the sixteenth chair. Branch `lane/doors-2026-12-06`, cut from the release join at d7cff3c6d4 (HEAD at seating d7cff3c6d42001225b5b8ef65e509c53fc7e77fc, CONFIRMED). Seated 2026-12-06 20:49 UTC.
