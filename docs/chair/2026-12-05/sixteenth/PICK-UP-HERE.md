@@ -37,15 +37,19 @@ Owed on it, in this order:
 2. Step 9: the figures lane's amend (`lane/figures-2026-12-05`; its seat running its whole-directory gates, tip
    1e9f0ff111, closing word `FIGURES AMEND BUILT <sha>` not yet given). The chair sends its sha to the joiner and
    R5b to the reader.
-3. THE SEAT SERVER-VEIL (`lane/server-veil-2026-12-06`, 3683a70af0): migration 217, the thirteenth of this
-   release, with its client twins and guards that read the record as served. Units 1, 2, 4 and 5 are built and
-   accepted subject to the reader (W-75). UNIT 3 (the served shares) WAITS for the chair's message naming the join's
-   tip after step 9. Then step 11: the joiner merges the lane, and `hiddenPowerAnyCaseOnHistoryTab` turns green.
-   The chair's word to WRITE the migration is given; APPLYING it is the owner's. Its prompt is in the private
-   hand-over.
+3. THE SERVER'S LANE (`lane/server-veil-2026-12-06`, 1f0a10cdb2): migration 217, the thirteenth of this
+   release, with its client twins and guards that read the record as served. Units 1, 2, 4 and 5 are built; the
+   first seat closed there (W-76). SERVER-VEIL 2 is seated on the branch: unit 4 re-routed through the estate's one
+   reader, as ruled (W-76), now; R15's amends on the chair's message; UNIT 3 (the served shares) on the chair's
+   message naming the join's tip after step 9. Then step 11: the joiner merges the lane, and
+   `hiddenPowerAnyCaseOnHistoryTab` turns green. The chair's word to WRITE the migration is given; APPLYING it is
+   the owner's. Both seats' prompts are in the private hand-over.
 4. The security reader (READER CLOSE 9, `lane/reader-close-f-2026-12-06`, a977ebea70): R14 given and accepted
-   (W-75; the deploy's order, below). Owed to it by message: R5b when the figures' amend is built; R15, the server's
-   passes at the seat's closing commit, with the read's cost and the fold table's reach.
+   (W-75; the deploy's order, below). R15 is ordered and running (W-76): the server's passes at 1f0a10cdb2, with the
+   fold's cost on a served read and its table's reach. Owed to it by message: R5b when the figures' amend is built.
+4b. THE SEAT SHARE (`lane/share-2026-12-06`, cut from the server's lane at 1f0a10cdb2; W-76): a campaign map
+   share's snapshot tells nothing the members' players' pages withhold. It measures first. It may write migration
+   218 (a stored share's unstamped snapshot is withheld at read); then step 12 of the join, and its own reader.
 5. Part E once, at the end. DECLARE only when every lane is read and `tests/security` is green, or red by ruling
    with a named cure.
 
@@ -53,7 +57,7 @@ After the declaration: the sizes to the owner; the stored reference figures refr
 0 red in four shards; `lane/join-2026-11-14` moved by fast-forward; CI on PR 75; PR 75's description; the
 owner's deploy order.
 
-THE DEPLOY'S ORDER, AS READ (W-71, W-73, W-75): the migrations (205 to 217) and the release's client go live in ONE
+THE DEPLOY'S ORDER, AS READ (W-71, W-73, W-75): the migrations (205 to 217, and 218 if the seat SHARE writes it) and the release's client go live in ONE
 SITTING, the migrations first by minutes. The set cannot be split (215 is built on 209), and 209 must not stand ahead
 of the client. The owner reads the apply's output for 213's warning about the three image buckets. The build guard's
 override is not used for this release. The order is the owner's alone.
@@ -71,7 +75,8 @@ override is not used for this release. The order is the owner's alone.
 | `lane/reader-close-b-`, `-c-`, `-d-2026-12-06` | d31f2d45e1, 64e2bc0465, 2aab2d2542 | the reader's files so far | kept |
 | `lane/reader-close-e-2026-12-06` | 0db075c8d4 | R11 AMEND, R12 STANDS, R13 accepted in part (W-73); the seat closed at its context line | kept |
 | `lane/reader-close-f-2026-12-06` | a977ebea70 | R14 given and accepted: AMEND, the deploy's order (W-75) | R5b and R15 by message |
-| `lane/server-veil-2026-12-06` | 3683a70af0 | units 1, 2, 4 and 5 built, accepted subject to the reader (W-75); the seat running its whole directories; unit 3 waits for step 9 | item 3 above |
+| `lane/server-veil-2026-12-06` | 1f0a10cdb2 | units 1, 2, 4 and 5 built (W-75, W-76); SERVER-VEIL 2 seated: unit 4 by the estate's one reader, then R15's amends, then unit 3 after step 9 | item 3 above |
+| `lane/share-2026-12-06` | not yet pushed | SHARE, seated (W-76): the map share's snapshot; measures first; may write migration 218 | item 4b above |
 | `lane/one-name-2026-12-06` | e510c3b680 | the owner's order on the live page: a person's own quote prints no byline. ACCEPTED AS BUILT, one measurement owed before it joins (W-71): what the card's head prints for each of the 22 roles the byline carried. The seat is past its context line | a successor for that measurement; a later join |
 | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | the look: the section list on Economics, People, Overview and Institutions, one voice, one name on a card, one form for a label, a card says a thing once; the list marks the last section at a page's end and a run prints its category once (SECTION LIST 3, W-75): all accepted and shown to the owner | his word on what he was shown; the switch on a live tab is not built |
 | `lane/site-defects-a-2026-12-06` | 3676c824e5 | CLOSED (W-72): eleven cures, then a tab title for each address and three small rows, accepted; the sign-in page's tab title amended as ruled (W-71) | a later join; its words table is on the owner's list |
@@ -81,7 +86,7 @@ override is not used for this release. The order is the owner's alone.
 | `lane/scrub-2026-12-05` | ecfdcb8932 | the video lane; not on this join (see the record, the fourth round's table) | the owner's decision on the realm video |
 | `lane/dossier-look-2026-12-05` | 38a5a6a413 | the look's foundation, routes nothing | safe to join |
 
-Not yet seated: the SHARE lane (the map share's other sections and the feed census's amendment). The common brief that binds every seat is
+The common brief that binds every seat is
 `docs/chair/2026-12-01/fourteenth/COMMON-FOURTEENTH.md`; the defects lanes' is
 `docs/chair/2026-12-05/sixteenth/site-defects/COMMON-SITE-DEFECTS.md`.
 

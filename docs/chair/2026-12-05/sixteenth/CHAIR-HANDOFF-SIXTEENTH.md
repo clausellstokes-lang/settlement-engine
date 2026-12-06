@@ -1822,3 +1822,42 @@ background of what the text is in front of".
   and is on his list for veto.
 - **THE WATCHER, a correction**: the watcher adopts by pattern any lane it was not handed and reports its tip as a
   move. It is handed the whole of its last STATE line every time.
+
+### The eighth round, the server's builder closed at its built parts; its successor and the map share's lane seated (12:38 UTC on 2026-12-06)
+
+- **W-76 SERVER-VEIL: CLOSED at 1f0a10cdb2 with units 1, 2, 4 and 5 built and unit 3 waiting.** Its whole
+  directories at that tip: the security directory with no red of its own, and the case file's two by-ruling reds
+  GREEN; the lint directory the join's 22 by name. Read back from the chain: exactly six functions differ from 216's
+  head (two new, four re-stated), every permission unchanged. The seat ran to about 505,000 tokens of context; the
+  brief's line of 300,000 was not kept, and its successor's brief says so in plain words.
+- **UNIT 4, RULED: THE ESTATE'S ONE READER.** As built, the cure read an old roster's `name` by a new read in the
+  veil's own file; the observed-shape walker red it as a new identity; the seat did not route around the walker and
+  asked. The choices it laid out: the owner signs the register's growth; the name is read through
+  `factionRefs.js :: factionDisplayNameOf`; the twin is dropped. THE RULING: the second. The estate keeps
+  compatibility reading in one module and says so in that module's header; W-70 ruled that observed-shape reds are
+  cured in code and not by a re-freeze; and a mask that reads a name by another rule than the estate's reader can
+  part from it. 217's helper states the same rule (JavaScript's trim by an explicit list, the fall-through from
+  `faction` to `name`, a number's text), the twin proved by execution; a number outside the range the product's
+  own serializer writes plainly is a named limit. The register does not grow.
+- **SERVER-VEIL 2, SEATED on the same branch**: A, unit 4 as ruled, now; B, on the chair's message, whatever R15
+  brings (it changes nothing of the fold before that); C, on the chair's message naming the join's tip after step 9,
+  unit 3.
+- **R15, ORDERED of READER CLOSE 9**: the server's passes at 1f0a10cdb2 (units 1, 2 and 5, and unit 4's page side),
+  by execution on its own seeds through the chain with 217 at its head: each guarantee refuted or standing; the twin
+  byte for byte; THE COST of the fold on a served read, 216 against 217; THE TABLE'S REACH over the whole plane;
+  unit 5's two named neighbours. The fold's table is ruled when those figures are in.
+- **THE SEAT SHARE, SEATED** (`lane/share-2026-12-06`, cut from the server's lane at 1f0a10cdb2 for its served-road
+  harness and the one mask). THE GUARANTEE IT BUILDS: a campaign map share's snapshot tells nothing the members'
+  players' pages withhold, on the page and in the record as served. Unit 1 MEASURES FIRST, on its own campaigns, the
+  snapshot's five sections as made and as served: the chronicle's headlines pass through the players' feed, and the
+  other four sections have not been measured by anyone. Unit 2 cures what unit 1 finds, at the one place the
+  snapshot is made, by the product's own functions. Unit 4 widens the feed census to the readers it does not see.
+  - **UNIT 3, A STORED SHARE, RULED BY THE CHAIR UNDER THE OWNER'S DELEGATION AND VETOABLE BY HIM.** A snapshot is
+    made in the DM's browser and stored, and the server cannot re-make one. So the release's client stamps what it
+    makes, and a stored snapshot without the stamp is served and printed without the sections the release's client
+    reads through the players' feed (the chronicle at the least) until its DM saves the share again. The server
+    withholds at read and rewrites no stored row: nothing is lost, and saving the share again restores the section.
+    The DM is told once, where the share is edited, in one sentence (new, on his list for veto). If the server
+    serves a snapshot as stored, this is migration 218, the fourteenth of the release: the chair's word to WRITE it
+    is given in the seat's brief; APPLYING it is the owner's. TOLD TO THE OWNER in plain words: after the release, a
+    campaign map shared before it shows no chronicle until its DM saves the share again.
