@@ -292,6 +292,24 @@ FILES: `src/lib/gallery.js`, `src/components/gallery/{WorldSectionToggles,MapSha
 `tests/security/{mapShareSnapshotWithholds,mapShareFeedAtRest}.test.jsx`, `tests/lib/galleryPublishMapContract.test.js`,
 the sweep (#161; `MUTATED_FILES` gains the toggles), the manifest (one entry).
 
-## Next
-Unit C (the gates), started 15:46 UTC: tests/lint, ops, components, security (holds the chain's suite: its 125
-`*.pglite.test.*` files), domain, one after another, each to its own log.
+## UNIT C, THE LANE'S GATES: RUN (CONFIRMED; section written 2026-12-06 17:19 UTC)
+Each through `scripts/gate-tail.sh`, each to its own log, one after another, on 69c4a7b49d's tree (16:00 on, with the
+anchor fix fe16966c04 for components, security and domain). Every red re-run on a worktree of the base 1f0a10cdb2.
+| gate | files / tests | red, by name | on the base 1f0a10cdb2 |
+|---|---|---|---|
+| tests/lint (15:46-16:00) | 240 / 3,473: 12 files, 23 tests red | `negativeAssertionAnchor.walker` (MINE: the panel test's bare `not.toMatch`; cured fe16966c04, the walker 9 of 9); `ledgerCitationIntegrity`, `mutationCoverageManifest` (TOTALITY: the figures lane's two files), `observedShapeReaders.walker` (3), `proseComposed.walker`, `proseCorpusBytes` (2), `proseWiringCensus.walker` (9), `ruinFilterRoster.walker`, `siteCoherenceRatchet`, `sovereigntyLightingContract.walker`, `tuningRegister.walker` (2), `writerReach.walker` | the 11 others: red there, the same count each (TOTALITY the same title). Not mine, named |
+| tests/ops | 15 / 120 | none | |
+| tests/components | 496 / 3,632: 3 files, 5 tests red | `dossierPhoneFloorAllViews` (2), `pdfCureIncomeMixServed` (2), `phoneChromeFloor.census` (1) | red there, the same counts. Not mine |
+| tests/security | 204 / 2,604 (1 skipped): 1 red | `playerFilesAtRest` arm (f) (`src/domain/briefs/composers.js` named first) | green there: red by SHARE's unit 4 finding (known; another seat's cure; untouched) |
+| the chain's suite (the 125 `tests/security/*.pglite.test.*`, read in the security run) | 125 files | none | |
+| tests/domain (16:33-17:11) | 1,455 / 21,182: 5 files, 8 tests red | `editWorldFactResources` (2), `governmentNameClassifiers127`, `mergeLadderHeldKeys` (3), `townCartographyCalibration`, `worldFactRederive` | red there, the same counts. Not mine |
+The new and moved files of this seat, in those runs: `campaignPanelPrintsNoSaveId`, `mapShareStoredSections`,
+`mapShareSnapshotWithholds`, `mapShareFeedAtRest`, `galleryCampaignsTab`, the editor's component tests: green.
+
+## THE SEAT'S END (SHARE 2)
+- BUILT: unit A 1019cead3e (STATE d60aa0a877); unit B 69c4a7b49d (STATE 2fd4919dc7); the anchor fe16966c04; unit C run.
+- PLANTS: #160 (the panel's chip, in the sweep), #161 (the chronicle's row, in the sweep); by hand, restored: the War
+  tab without its names, the column back in the save's patch. NO stored figure re-recorded; none rose.
+- FOR THE CHAIR: the save's guard under a chain without the hosted default privileges (unit B, named); the realm-arc
+  digest stored before the cure (unit A, named); the eleven lint, three components and five domain reds of the base.
+- NOT RUN: the mutation sweep whole (its two new plants were executed by hand, each restored by sha256).
