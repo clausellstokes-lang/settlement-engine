@@ -16,20 +16,34 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
    - Byte-equality, CONFIRMED (executed, sha256 at cc0d8157 and at this tree, identical): the owner's export, the DM
      letter (with and without member records handed in) and the owner's book, on one campaign of five births at ticks
      0, 4 and 8 (91 feed entries at the end). Hash harness in scratch, not committed.
-   - Export test: arms 1 and 3 green; arm 2 (real campaigns) red on `found` with 0 hits in the realm snapshot. A finding
-     on content outside the feed was sent to the chair by message; ruling awaited on the arm's scope.
+   - Export test, the chair's ruling of 2026-12-06 ("WHOLE ARM STANDS"): the whole-file arm (real campaigns, "no
+     hidden house by its exact name and no hidden power by its real name in the player export") stays exactly as written
+     and RED: 15 names / 39 strings, members a, b, c, e, 4 campaigns, 0 of them in the realm snapshot. Owed by the
+     projection's cure, not by this lane. A second shape in it (a hidden power's name that is another member's shown
+     power, 1 name in 2 campaigns) was measured against the page and a proposal sent; ruling awaited.
+   - A second arm beside it, read in the realm snapshot alone ("the player export's realm snapshot names no hidden
+     house and no hidden power; the owner's names each"): GREEN; with the export's call to the players' feed removed it
+     reds on every hidden name of all 4 campaigns. CONFIRMED.
+   - The re-plant went in with the cure (b34e733), not in its own commit; told to the chair. The owner's-side mutant
+     for it is NOT shown: the command that planted it was refused by this session's permission check (its restore used
+     a command this repository forbids); the refusal stands, reported to the chair.
 2. THE ABSOLUTE ASSERTION (`tests/security/playerFilesAtRest.test.js`, "absolute: …"): read off the owner's record,
    no house the page at rest withholds (by exact name) and no power stamped hidden (by real name) in the Player Book,
    the player export, the screen's player face or the player-safe brief; the owner's export holds each. The fixed set
    plus one infiltrated birth (pf-crim-53). CONFIRMED green; a mutant (the export's dossier by the owner's projection
    instead of the record at rest) reds it.
 
+3. THE MUTANTS AND THE SWEEP PLANTS (`scripts/mutation-sweep.sh` #145, #146; manifest lines for both new test files):
+   #145 drops the Letter's call to the players' feed: the screen test reds 3 of 4 (clean 4 passed, title_matches=1,
+   restored 4 passed). #146 drops the export's: the realm-snapshot arm reds (clean 1 passed, title_matches=1); the check
+   names that arm alone, because the whole-file arm is red by ruling. CONFIRMED by hand-runs, restored by copy-back from
+   a scratch copy; the sweep itself not run. `tests/lint/mutationCoverageManifest.test.js`: red on TOTALITY by five
+   files outside this lane, the same five at cc0d8157; the two new files are covered.
+
 ## Open, in order
-- THE FEED CENSUS with its count pin: measured (12 rows over the players' surfaces). Two rows are not through the leaf;
-  both sent to the chair by message with executed plants; rulings awaited. Not yet written as a test.
-- The snapshot by plant (the export test, arm 2: ruling awaited).
-- The mutant (the leaf removed from the Letter reds the screen test) and the sweep plant after #144 in
-  `scripts/mutation-sweep.sh`, with manifest lines for both new test files.
+- THE FEED CENSUS with its count pin: written beside `(d)` as `(f)` in `tests/security/playerFilesAtRest.test.js`, NOT
+  committed: 12 rows over the players' surfaces; 3 through the leaf, 7 that read no feed text a players' audience sees
+  (each with its reason checked in code), 2 not through the leaf, sent to the chair with executed plants, rulings awaited.
 - Bytes (the chunk carrying the screen, raw and gzip; first paint).
 - Gates, each whole, one at a time, reds by name against cc0d8157: `tests/security`, `tests/lint`, the screen's ui
   tests, the Letter's tests.

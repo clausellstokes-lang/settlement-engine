@@ -1860,6 +1860,24 @@ check_caught "player-files/a file made for players is made from the same record 
 perl -0pi -e 's/ \|\| namesForm\(line\)//' src/domain/display/playersFeedAtRest.js
 check_caught "player-files/the realm feed of a file made for players reads every name form of a hidden house" src/domain/display/playersFeedAtRest.js "npx vitest run tests/security/playerBookFeedAtRest.test.js --no-file-parallelism" "the houses: every name form, any case, dropped whole in both places"
 
+# 145. THE SCREEN'S PLAYER FACE READS THE REALM FEED AS A FILE MADE FOR PLAYERS DOES (SCREEN-FEED, the sixteenth chair's
+#      seat of 2026-12-05). The Letter's call to the players' feed is dropped, so a players' letter reads the projected feed
+#      as kept; tests/security/screenLetterFeedAtRest.test.jsx must red.
+#      Measured in this checkout (SCREEN-FEED 2, 2026-12-06): clean => 4 passed; planted => 3 red, 1 passed,
+#      title_matches=1; restored byte-identically => 4 passed.
+perl -0pi -e 's/: playersFeedAtRest\(held\.filter\(\(e\) => e != null && typeof e === .object.\), Array\.isArray\(members\) \? members : \[\]\);/: held;/' src/domain/display/chroniclersLetter.js
+check_caught "screen-feed/the screen's player face reads the realm feed as a file made for players does" src/domain/display/chroniclersLetter.js "npx vitest run tests/security/screenLetterFeedAtRest.test.jsx --no-file-parallelism" "a two-member campaign: a hidden house and a hidden power, absent on the player face, present on the DM face"
+
+# 146. THE PLAYER EXPORT'S REALM SNAPSHOT READS THE FEED AS A FILE MADE FOR PLAYERS DOES (SCREEN-FEED, the sixteenth
+#      chair's seat of 2026-12-05). The export's call to the players' feed is dropped, so the 'player' variant's chronicle
+#      prints the snapshot's lines as kept; the realm-snapshot arm of tests/security/playerExportFeedAtRest.test.js must
+#      red. The check names that arm alone (the file's whole-file arm is red on content outside the feed, owed by the
+#      projection's cure, the chair's ruling of 2026-12-06).
+#      Measured in this checkout (SCREEN-FEED 2, 2026-12-06): clean => 1 passed, 3 skipped; planted => 1 red, 3 skipped,
+#      title_matches=1; restored byte-identically.
+perl -0pi -e 's/headlines: playersFeedAtRest\(Array\.isArray\(slot\.headlines\) \? slot\.headlines : \[\], records\),/headlines: Array.isArray(slot.headlines) ? slot.headlines : [],/' src/lib/worldExport.js
+check_caught "screen-feed/the player export's realm snapshot reads the feed as a file made for players does" src/lib/worldExport.js "npx vitest run tests/security/playerExportFeedAtRest.test.js --no-file-parallelism -t snapshot.names" "real campaigns from births: the player export's realm snapshot names no hidden house and no hidden power; the owner's names each"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
