@@ -4,7 +4,28 @@ The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predece
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
 ## FIGURES 8: UNIT 6, PARTS 1-4 (`kind` MEASURED; THE GUARD'S ARM; THE GATES; THE PLANTS), from 5d927449cb on 2026-12-06 (opened 2026-12-06 21:17 UTC)
-HEAD taken: 5d927449cb6c (the lane's tip, FIGURES 7's STOP 6e-id), fast-forwarded from the local 71d10e28a8. In progress.
+HEAD taken: 5d927449cb6c (the lane's tip, FIGURES 7's STOP 6e-id), fast-forwarded from the local 71d10e28a8.
+
+### Part 1, `kind` MEASURED (guarantee form; written 2026-12-06 21:23 UTC, before any change)
+Records made: births of three sizes (village, town, city), each under one forced stress of the faces table's eleven
+(`selectedStresses`, the generator's forced pool); on each, (a) the DM renames generated powers (`applyFactionRenameToSettlement`
+with `storeKind`, as the store passes it): every non-ruling power whose old name the faces table answers to, and one other;
+(b) the DM adds a power in the draft (`ADD_FACTION`), gives it a share and renames it. Each record taken through four players'
+roads: the page at rest (`atRestDossier`, no full share), the veiled record (`publicVeiledRecordOf`), an unmarked share
+(`projectShareVeil`), the opted-in full share (`atRestDossier`, `gallery_share_dm`). The same script (scratch, not pushed) ran
+on this HEAD and on a4db7ce592, each the whole corpus; each row compared by name.
+| on every road, every power row of every record | a4db7ce592 | this HEAD | word |
+|---|---|---|---|
+| what `kind` holds (the stored object, byte for byte) | the same | the same | CONFIRMED |
+| what `powerKindOf` returns | the same | the same | CONFIRMED |
+| the faces-table row the power answers to (`stressPowerRowOf`) | the same | the same | CONFIRMED |
+| the leaderless line the Power tab prints (`leaderlessLineOf`) | the same | the same | CONFIRMED |
+- **Nothing a players' page prints from `kind` differs from the parent.** The number rule (unit 6a, da3bc76e0) is already on the
+  parent; this lane's later parts change no part of `kind`. So no cure is built in this part, and no plant (none was owed).
+- What `kind` holds: the verdicts its one writer writes (`kindFromName`), strings and booleans, and one list of numbers,
+  `dmFace` (positions in the faces table, owner-only by its `dm` mark: absent at rest and on an unmarked share). Inside a kept
+  key every number leaves but the share, on the parent and here alike. A comparison against the tree before the number rule,
+  and what it would take to change it, went to the chair by message (the guard's own rule is not this seat's to change).
 
 ## FIGURES 7: UNIT 6, PARTS 1-5 (THE KEYS A DM'S EDIT WRITES), from 71d10e28a8 on 2026-12-06 (opened 2026-12-06 20:24 UTC)
 **FIGURES STOP 6e-id** (written 2026-12-06 20:46 UTC). HEAD taken: 71d10e28a8 (the lane's tip, FIGURES 6's STOP). The id of a power the DM
