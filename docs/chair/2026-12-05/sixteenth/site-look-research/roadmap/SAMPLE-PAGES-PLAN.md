@@ -94,10 +94,10 @@ Not among the first six: the Library, the Realm, Account and Admin. No page of t
 
 | | |
 |---|---|
-| Shows | At 390, the road the law orders as a vertical strip (DC:42), so that a phone's visitor meets the waypoints; today the phone's page is its first screen alone, 77 words. At 1440, the journey's cards as plates in hairline frames, without their 16 rounded corners and 16 shadows. The page's own pointer to prices set beside the line that a first town is free |
+| Shows | At 390, the first screen alone, as the owner ordered (ODQ §934.27): 77 words today. The first draft of this plan proposed a road of waypoints there; that proposal is withdrawn, having been written without his order read. At 1440, the journey's cards as plates in hairline frames, without their 16 rounded corners and 16 shadows. The page's own pointer to prices set beside the line that a first town is free |
 | Made both ways | The opening line as it stands, and beside it one line of 7 words or fewer that names the thing, taken from the page's own words (item 3). Both are made; the chair picks one, and his veto stands on it. The page's second heading is the first candidate, because it is already his: "A living town in one click." |
 | Decisions it serves | Items 3 and 6 |
-| Words, old beside new | 1,175 at 1440 and 77 at 390 today. About 1,025 at 1440 after the lines that repeat are cut (about 150 words; words/home section 7). The first budget is 474 for the page's own words, with the sample town counted apart. The table also says how many words the road adds at 390 |
+| Words, old beside new | 1,175 at 1440 and 77 at 390 today. About 1,025 at 1440 after the lines that repeat are cut (about 150 words; words/home section 7). The first budget is 474 for the page's own words, with the sample town counted apart. |
 | Signs today | 49 at 1440 and 5 at 390 (V2, house/01) |
 | Kept as it is | The journey and its waypoints. The film; only the moment it is fetched would change, and that is not something a sample can show. Every painting |
 

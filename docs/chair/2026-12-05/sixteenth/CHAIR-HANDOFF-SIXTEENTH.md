@@ -1357,3 +1357,26 @@ background of what the text is in front of".
 - **THE MAKER'S NAME:** the sample shows a handle of the form an old migration gives. A handle the system gives is
   not a name the maker chose (decision 14); what that handle is and where it already prints is checked before the
   wave.
+
+### The eighth round, the landing's sample, and a proposal of the roadmap withdrawn (09:02 UTC on 2026-12-06)
+
+- **W-61 THE ROADMAP PROPOSED A THING AGAINST THE OWNER'S OWN ORDER, AND IT IS WITHDRAWN.** Entry 4.A, the sample
+  plan's sample 6 and the build order's wave 9 proposed, at phone width, the landing's journey as a vertical road
+  of waypoints. The owner has ordered that on a phone the landing is its first screen and nothing else (ODQ
+  §934.27: "for the landing page, I only want this part to show, not the other scroll down … and its background
+  image as the only one"; kept at `src/components/HomeLanding.jsx`, pinned in `tests/ui/homeLanding.test.jsx`).
+  The study wrote the proposal without that order having been read; sample 6's builder found the order in the
+  source and said so in its report. The three passages are corrected in the roadmap and the plan, re-filed with
+  this entry. The road the builder made is kept aside and shown to no one as a proposal. HE IS TOLD IN CHAT.
+- **W-62 SAMPLE 6, THE LANDING, FIRST CUT LOOKED AT AND RULED** (1440; the phone's side is today's first screen).
+  Accepted: the composition, the film and the first screen kept; the pointer to prices beside the free line; the
+  journey's cards as square plates in hairline frames (51 signs to 18; failing text contrast 32 to 2); one gold
+  action; the opening line as it stands. Ordered: "A living town in one click." is restored to the first stop's
+  heading (the builder cut it as a repeat; with "Twenty dials when you want them." it is one device); no point is
+  cut to reach the study's first budget of 474 words: the builder lists each long paragraph with what the page
+  loses without it, and the chair rules.
+- **A DEFECT FOUND BY THE SAMPLE'S BUILDER, P40:** the landing's Realm paragraph names a person and an event that
+  the timeline card beside it does not show. Sent to SITE-DEFECTS C: measure which is the engine's real output;
+  the paragraph may say only what the card shows.
+- **ALL FIVE SAMPLES HAVE REPORTED THEIR FIRST CUT; the chair has looked at each and written its rulings.** Their
+  second pass waits for the ground (the owner's pick of the wash's strength).
