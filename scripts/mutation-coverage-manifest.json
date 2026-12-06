@@ -2230,6 +2230,7 @@
     "tests/store/sessionEvictionLifecycle.pin.test.js": {
       "kind": "uncovered"
     },
+    "tests/ui/authFieldFocusContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in family's typed fields leave the house focus ring in place" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },

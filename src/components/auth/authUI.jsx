@@ -148,7 +148,10 @@ export function Input({ type = 'text', placeholder, value, onChange, onKeyDown, 
         // 1.4.11 3:1 UI-boundary floor.
         border: `1px solid ${BORDER_STRONG}`,
         fontSize: FS['14'], fontFamily: sans,
-        background: swatch.white, outline: 'none',
+        // ⛔ NO `outline` HERE (P2, 2026-12-06): an inline `outline: none` beat the
+        // house ring in styles/a11y.css, and the Email address and Password fields
+        // took keyboard focus with no mark. tests/ui/authFieldFocusContract.test.jsx.
+        background: swatch.white,
         boxSizing: 'border-box',
       }}
     />

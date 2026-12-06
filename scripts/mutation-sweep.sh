@@ -157,6 +157,7 @@ MUTATED_FILES=(
   src/generators/servicesGenerator.js
   src/generators/npcGenerator.js
   src/generators/economy/economicState.js
+  src/components/auth/authUI.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1899,6 +1900,14 @@ check_caught "screen-feed/the player export's realm snapshot reads the feed as a
 #      restored byte-identically => 3 passed.
 perl -0pi -e 's/  return playersChronicleAtRest\(serializeWorldSnapshotPublic\(worldState, regionalGraph, list, sections\), list\);/  return serializeWorldSnapshotPublic(worldState, regionalGraph, list, sections);/' src/components/gallery/mapShareSnapshot.js
 check_caught "screen-feed/the chronicle a map share publishes is read through the players' feed" src/components/gallery/mapShareSnapshot.js "npx vitest run tests/security/mapShareFeedAtRest.test.jsx --no-file-parallelism" "a hidden house and a hidden power: absent from the page a share publishes, present in the owner's snapshot"
+
+# SITE-DEFECTS A, P2. THE SIGN-IN FAMILY'S TYPED FIELDS DRAW THE HOUSE'S FOCUS MARK (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The Input primitive's inline `outline: none` is put back, which beats the ring in
+#      styles/a11y.css; tests/ui/authFieldFocusContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/        background: swatch\.white,\n        boxSizing: 'border-box',\n      }}\n    \/>/        background: swatch.white, outline: 'none',\n        boxSizing: 'border-box',\n      }}\n    \/>/" src/components/auth/authUI.jsx
+check_caught "site-defects-a/the sign-in family's typed fields leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authFieldFocusContract.test.jsx --no-file-parallelism" "the email field sets no inline outline of its own"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
