@@ -100,5 +100,37 @@ The particulars of what a reader could see are reported to the chair in the seat
   14 strings). With the cure's one call removed there: its whole-file arm red on 9 campaign-member pairs (5 house names),
   not the 15 (8) the brief measured on another base; restored byte for byte.
 
-## Next
-Proof 6 (gates whole, by name), proof 7 (bytes).
+## PROOF 6, GATES WHOLE, BY NAME: CONFIRMED (06:41–07:26 UTC; scratch worktrees, one run at a time)
+| gate | 675c51380d (the third join) | 76a06fd88a (the merged base) | the cure bf70d9ce25 | this seat's |
+|---|---|---|---|---|
+| tests/security | 2,394: 2,393 passed, 0 red | 2,481: 6 red (the scan's 5, C1) | 2,494: 7 red, all POWER arms (STOPPED) | 0 |
+| tests/lint | 3,473: 14 red | the 4 below red there too | 3,473: 18 red = the 14 + 4 | 0 |
+| tests/domain/display | — | 613 of 613 | 613 of 613 | 0 |
+- The 4 new tests/lint reds, each red on the merged base 76a06fd88a (FIGURES' merge), none this seat's:
+  `tuningRegister.walker` "no file carries more unregistered named constants than the inventory banked" and "the six
+  ceilings never rise" (the two FIGURES owes the owner's signing); `mutationCoverageManifest` TOTALITY (FIGURES' two files
+  with no entry: `figurelessRosterReadsEmpty`, `incomeMixFollowsPrintedShares`); `writerReach.walker` "the surfaceReach
+  grammar round-trips" (`incomeSources on economicState` reads without json-export: FIGURES' rewrite of that list).
+- The governing suites outside tests/security (above): `pdfCureIncomeMixServed` 2 red on the base and the cure alike.
+
+## PROOF 7, BYTES: CONFIRMED (07:16–07:18 UTC; `vite build` of 76a06fd88a and bf70d9ce25 into scratch)
+- 1,194 files each. With the content hashes in names normalized, ONE chunk moves: `galleryVeil` 26.21 kB -> 26.78 kB
+  (vite's gzip 8.69 -> 8.87 kB). First paint (the 9 files index.html loads): 1,238,584 bytes raw on both, unchanged.
+  Nothing refreshed.
+
+## THE POWER STOP, MEASURED (07:19 UTC, scratch, restored byte for byte)
+- A case-blind client mask (the projection's own pass, in scratch): the client/server twin file
+  `tests/security/gallerySanitizer.pglite.test.js` and the new case file: 39 of 39 green, so no parity test reds. It is
+  still not a cure and was not built: why is in the seat's final message (rule 13).
+
+## STORED FIGURES, NAMED (none refreshed)
+- Moved by the base's merge: the prose-numerics ceiling 182 -> 181 (both reductions composed; its own arm green).
+- Moved by the cure: `scripts/.observed-shape-readers-baseline.json`'s content hash of `src/domain/display/veilWithheld.js`
+  (its walker stays green); the producer census count 6 -> 7 (step 0, listed).
+- Already moved on the base, by FIGURES, not this seat's: the tuning inventory and ceilings, the writer-reach row above,
+  the observed-shape hash of `galleryVeil.js`.
+
+## OPEN, FOR THE CHAIR
+1. POWERS (the chronicle's hidden power names, and any letter case): STOPPED, owed to a migration (the owner's).
+   Seven arms stay red until then: the scan's four whole-scan arms and its CONSTRUCTED chronicle arm, the case file's two.
+2. The case file (step 1c) was pushed red at 74a4f0af98 and stays red under the STOP: the chair rules whether it stays.
