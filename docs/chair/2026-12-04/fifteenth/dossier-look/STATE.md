@@ -1,3 +1,156 @@
+# DOSSIER-LOOK 6 (SECTION LIST 2 · THE VOICE, ONE AMENDMENT · THE FIRST-VISIT CARDS LEAVE), from 27edb72ae0 (08:05 UTC)
+Reports go out as this session's final message (messages to the chair are refused). CONFIRMED = executed here.
+Sample pages only; nothing live moves. Commits: 389d8abdee (unit 3), c2a739296e (unit 2), 1fe2a4d021 (unit 1).
+
+## Step 0 (CONFIRMED, 08:10 UTC, on 27edb72ae0)
+organicSectionList, organicVoice, organicSamples: 3 files, 19 green. Nothing refutes the brief.
+
+## UNIT 3, THE FIRST-VISIT CARDS LEAVE THE LOOK (CONFIRMED, 389d8abdee)
+The look carried them: LookFrame's CALLOUTS (the three cards, "Why this town hangs together", "Why this is a session",
+"Where hooks come from", and their "Got it ×"), drawn on S1 and F1 Overview (4 pages); the `callouts` slot (F3 passed
+false); two rules in look.css (.lk-callouts, .lk-dismiss, inlined in all 31 look pages); S1's index note naming them. All
+removed. NO TEST PINNED THEM (searched tests/design, tests/ui, the sweep, the manifest). New law in organicSamples.test.js
+("no look page carries the first-visit teaching cards …"): RED on the parent (the cards' words in LookOverview.jsx, both
+classes in look.css and in every look page), green after. Every look page moved by the sheet's three lines alone (183 B;
+old less them = new, 31 of 31), the four Overview pages also by the cards' markup (879 characters, 888 B; checked the same way).
+
+## UNIT 2, THE VOICE, ONE AMENDMENT (CONFIRMED, c2a739296e)
+`LookPrimitives.jsx :: Voice` takes `own` (the card's own person, as its head prints the name): a byline whose person is
+that person ("Name" or "Name, role") is not printed. People passes `own={p.name}`; History, Institutions and every other
+tab pass nothing, unchanged. RED on the parent ("look-people-city: expected 3 to be +0"), green after. Plant 146
+(`scripts/mutation-sweep.sh`; manifest `meta:look-voice-own-card-byline`, since the file's one entry is spent on 145):
+1 red, 4 passed, the title once; restored by sha256; clean 5. Bylines: GO 3 (People, the city), STAY 7 (History city 3,
+F1 History city 3, Institutions city 1 on each of A/B/C; the History and Institutions bylines name another person); the
+thorp prints no quote (0 / 0). look-people-city 155,998 -> 155,791 B (old less the three bylines = new).
+
+## UNIT 1, THE SECTION LIST, SECOND CUT (CONFIRMED, 1fe2a4d021)
+a. One mark: the current entry in the names' ink (#1B1408), bold (700); the rest in the body ink. Form B, `?form=b` and
+   `?list=none` are out of the code, the pages and the tests.
+b. Entry = the head's name without its figure. I TOOK THE CODE'S OWN NAME: the ledger's seven heads now print from one
+   exported map, `EconomicsLedger.jsx :: LEDGER_HEADS` (appended at the file's end; lines 1-371 kept their numbers; the
+   markup is the same bytes, the four F2 pages byte-identical), and the list prints each in the device's case (`headIn`).
+   Nothing was cut out of a printed string. Overview's heads carry no figure: its entries are the printed heads.
+c. The dossier's bar is not pinned. The desk list pins by itself at `top: var(--lk-site-header)`, ONE custom property
+   (look-f3.css; also the row's top and the heads' scroll margin). THE LIVE HEADER: `--sf-header-h`, written before first
+   paint by `src/components/nav/ArrowHeader.jsx` (name in `src/lib/chromeInsets.js :: HEADER_HEIGHT_VAR`), from
+   `arrowGeometry.js :: layoutArrow` bandPx = BAND_H 68 x scale: 40.80 px at 1440 and 1280, 32.65 at 1024, 23.37 at 390
+   (computed here by running layoutArrow; plus the top safe-area inset). The product sets `--lk-site-header:
+   var(--sf-header-h)`; the sample stands in with the same geometry. The sample pages keep an empty band there (a surface,
+   the sheet's ground, aria-hidden, nothing drawn), pinned at the window's top.
+d. Phone: one "Jump to" row in the flow at the tab's head, sticky at the header's foot: opaque (the sheet's ground), one
+   hairline (#C8B89A) under it, 52 px tall; nothing in the bar (the 72 -> 125 px bar is gone; the bar is 71.6 px).
+e. The rule of four (`LIST_MIN`), the table below. f. Overview gains F3 pages with the list; History, People, Notes have
+   their heads' ids; Institutions has no head. g. R2 holds: the players' city has no "Shadow economy" entry and no id.
+h. "Jump to" stands. i. YES: the pages' own inline script (the sample harness inlines it; sample pages only) makes the
+   select jump, opens a shut fold, moves focus; a chosen head stays marked until a scroll by hand.
+
+### 1e · every tab that has a look page (section heads, their addresses, list or not)
+| Tab (look page) | City, owner | Thorp, owner | City, players | Thorp, players |
+|---|---|---|---|---|
+| Overview (S1, F1, F3) | 4: overview-place "The place", -health "Systems Health", -tensions "Tensions & Conflicts", -origin "Settlement Origin": LIST | 4, the same: LIST | no look page (the fixture holds the owner's outline only) | none |
+| Economics (F2 ledger, F3) | 5: economics-income, -trade, -food, -flows, -shadow: LIST | 3: income, trade, food: NO LIST | 4 (no shadow): LIST | 3: NO LIST (F2 page only) |
+| History (S4, F1) | 3: history-tensions "Current Tensions (3)", -founding, -events "Major Historical Events (3)": NO LIST | 3: NO LIST | no look page (the fixture has the players' runs; LookHistory draws the owner's) | none |
+| People (S5) | 1: people-figures "63 Key Figures" (name "Key Figures"): NO LIST | 1: NO LIST | no look page | none |
+| Notes (S6) | 3: lk-notes-dm, -ai, -chronicle: NO LIST | 3: NO LIST | no look page | none |
+| Institutions (S2 A/B/C) | 0: NO LIST | 0: NO LIST | no look page | none |
+(Live campaign-only heads, not on any page: economics-custom-chains, economics-live-trade. The S3 and F1 Economics drawings,
+LookEconomics.jsx, are the tab's earlier drawings; their heads keep no ids: the tab's list is drawn on F3 from the F2 ledger.)
+
+### 1f · REPORTED, NOT INVENTED: where a tab's parts are not section heads
+People's parts are group labels (city 7, thorp 1) and a fold per person (63, 1); Institutions' are house entries (73, 6)
+and one group label. The rule counts section heads, so both print no list. These are the LONGEST tabs: Institutions city
+12.83 screens at 1440 and 16.39 at 390, People city 6.02 and 8.80, against Economics city 4.43 / 6.11. Whether a list may
+take group labels (People 7, Institutions 1) or the houses is the chair's to rule; nothing was built.
+
+### Proofs
+- RED on the parent: the rewritten `tests/design/organicSectionList.test.jsx` (R1-R11, 12 tests) run in a worktree of
+  c2a739296e: 12 of 12 red, each on its own law; green after. Changed laws named old -> new in its head (R1, R3, R4, R5,
+  R9; new R10, R11). The jsdom arm for the kept choice red by hand (its line removed), restored.
+- Plant 144 re-aimed at `const heads = entriesOf(columnHtml, names);`: 4 red (R1, R2, R3, R9), the R2 title once;
+  restored by sha256; clean 12. Run twice (before and after the last script change).
+- PICTURES, Chromium, served with the app's fonts, LOOKED AT (scratch, not kept): desk 1440 mid-scroll on Economics city
+  and Overview city: the list pinned at 40.8 px (the band's foot), the bar scrolled off (-1752 px), "Trade profile" /
+  "Systems Health" marked (700, #1B1408), column at x 376 on every F3 page (thorp's empty margin the same). Phone 390:
+  the row at y 252.7 under the tab strip; after a scroll, docked at 23.4 (the band's foot), 52 px, 297 points sampled in
+  its box: every one inside the sheet hits the row (the 18 others are the 12 px gutters outside the sheet, where no text
+  is); after a jump, "Food security" lands at 87.1 under the row's foot at 75.4 (11.7 px clear), focused, the address
+  "#economics-food". MY EYE FOUND AND FIXED: (1) a drawn focus box round every jumped-to head (the first cut's
+  :focus-visible ring): removed, the head still takes focus; (2) a jump to "Settlement Origin" (near the page's foot, it
+  cannot reach the edge) showed "Tensions & Conflicts" in the row, as the scroll re-marked: a chosen head now holds until
+  a scroll by hand (wheel, touch, key); re-shot: the row says "Settlement Origin". (3) The presumedThings walker read the
+  word "docks" in my index note as an undeclared thing: reworded, no row banked.
+- Each tab's height in screens (1440 / 390), no sideways scroll at 390 on any: F3 Economics city 4.43 / 6.11, players
+  city 3.94 / 5.44, thorp 2.01 / 2.29; F2 Economics players thorp 1.68 / 1.93; F3 Overview city 2.89 / 3.70, thorp
+  2.31 / 2.94; History city 1.94 / 2.46, thorp 1.27 / 1.49; People city 6.02 / 8.80, thorp 1.09 / 1.04; Notes 1.29 /
+  1.36 (both); Institutions B city 12.83 / 16.39, thorp 1.11 / 1.33.
+
+### Every page, bytes at 27edb72ae0 -> the tip (all three units; sha256 compared)
+BYTE-IDENTICAL: the five approved (dossier-desk, library-desk, compendium-desk, pricing-desk, dossier-field).
+Every look page moved by unit 3's sheet lines (-183 B). Beyond that: Overview S1/F1 (-888 B of cards, 879 characters; +85 ids):
+look-overview-city 80,884 -> 79,898, -thorp 78,586 -> 77,600, look-f1-overview-city 70,882 -> 69,896, -thorp 68,983 ->
+67,997. History S4/F1 (+64 ids; the voice's bylines unchanged): look-history-city 69,273 -> 69,154, -thorp 65,123 ->
+65,004, look-f1-history-city 69,925 -> 69,806, -thorp 65,490 -> 65,371. People (+20 id; the city -207 bylines):
+look-people-city 156,181 -> 155,811, -thorp 65,627 -> 65,464. F3 Economics: city 115,638 -> 113,963, players city
+113,563 -> 112,020, thorp 81,458 -> 76,872 (no list, no script). NEW: look-f3-overview-city 78,508, -thorp 76,609.
+By the sheet alone (-183): look-economics-city 112,003 -> 111,820, -thorp 71,145 -> 70,962, -players-city 100,772 ->
+100,589, -players-thorp 68,952 -> 68,769; look-f1-economics-city 102,027 -> 101,844, -thorp 68,025 -> 67,842; the four
+F2 pages (102,852 -> 102,669; 69,125 -> 68,942; 101,021 -> 100,838; 69,138 -> 68,955; the ledger's markup unchanged by
+LEDGER_HEADS); Institutions A/B/C city 134,686 -> 134,503, 132,350 -> 132,167, 131,414 -> 131,231, thorp 65,680 ->
+65,497, 65,488 -> 65,305, 65,350 -> 65,167; Notes 64,370 -> 64,187, 64,368 -> 64,185. index.html 39,508 -> 41,012.
+
+### The words, old -> new (the owner's veto list)
+| Where | Old | New |
+|---|---|---|
+| F3 list and row, Economics city | "Economic flows (38 active)", "Shadow economy: 31% of trade unrecorded" | "Economic flows", "Shadow economy" |
+| F3 list and row, Economics players' city | "Economic flows (37 active)" | "Economic flows" |
+| F3 list and row, Overview city and thorp (new) | (no list) | "The place", "Systems Health", "Tensions & Conflicts", "Settlement Origin" (the printed heads' own words) |
+| The row's label | (none) | "Jump to" (stands, the one new word) |
+| People, the city: under each person's own quote | "Trebonianus Celer, the senior craft-guild master", "Isidora Cicero, the almoner", "Balbus Flaccus, the wharfinger" | nothing |
+| S1 and F1 Overview, the frame | the three first-visit cards and "Got it ×" | nothing |
+
+## THE CHAIR'S MESSAGES (queued 08:05 and 08:17 UTC; READ HERE ONLY AT 08:38, after units 3, 2 and 1 were built and pushed)
+The order of work they set (unit 2 first, then 2b and the live table, then units 1 and 3) could not be kept: all three
+units were already in. Unit 2 as built is the rule the order states; nothing in it changed.
+UNIT 2 IS THE OWNER'S ORDER, not a line for his veto. His words, whole, as the chair relayed them: "Take celer for example
+you have his quote and his name twice on his card, remove that redundancy". Every such card on the look pages: People,
+the city, 3 (each quote on People is its speaker's own card); the thorp prints no quote. The look has no players' People
+page (the fixture holds the owner's outline only; and the live players' page prints no quote at all, below).
+
+### UNIT 2b, "A CARD SAYS A THING ONCE": MEASURED, NOTHING BUILT (a script over every card, `section.lk-entry`, of every
+look page with cards: each card's places are the head's pieces, each row's value, each description line, the quote and
+its byline; a place whose words sit wholly inside another place of the same card is a candidate; each read by eye)
+| Kind | Where (page: the two places) | Cards | One real example | Smallest cure, old -> new | New word? |
+|---|---|---|---|---|---|
+| 1 The byline names the card's own person | People: the head's name / the byline | city 3 of 63 (every quoted card), thorp 0 of 1 | "Trebonianus Celer" / "Trebonianus Celer, the senior craft-guild master" | BUILT (unit 2): the byline does not print | no |
+| 2 The standing in the head and again in the Standing row | People: the head's standing / the row "Standing" | city 5 of 63 (all 5 cards with the row; 60 heads carry a standing), thorp 1 of 1 | "first of Merchant Guilds" / "Standing first of Merchant Guilds, the strongest power here" | the head drops its standing where the card prints the row: "Trebonianus Celer, Guildmaster · Craft guilds · first of Merchant Guilds" -> "Trebonianus Celer, Guildmaster · Craft guilds", the row whole (the other way, dropping the row, loses "the strongest power here") | no |
+| 3 Temperament and Disposition print the same word | People: the row "Temperament" / the row "Disposition" | city 41 of 63 (41 of the 41 cards with both), thorp 1 of 1 | "Temperament: loyal" / "Disposition loyal" | one row where they agree: "Temperament: loyal" and no "Disposition" row (they differ on no card here) | no |
+| 4 A flow card's name inside its own line | F2 Economics: the entry's name / "Contributes to …" | city 1 of 38, players' city 1 of 37, thorp 0 | "Spellcasting Services" / "Contributes to Spellcasting Services, 3% of income" | where the income is the card's own name: "Contributes to Spellcasting Services, 3% of income" -> "Contributes 3% of income" | no (a live sentence's form: the owner's) |
+| 5 A house backing the power of its own name | Institutions: the head's name / the row "Backs", whole | city 1 of 73, thorp 0 of 6 | "Merchant guilds" / "Backs Merchant Guilds" | NONE PROPOSED: the row is a fact (the house backs a power), not the name twice; any cure needs words | a cure would |
+| 6 A service named again in the description | Institutions: the row "Services" / the description | city 2 of 73, thorp 0 | "Last refuge" / "Inner fortress. Last refuge in siege." | none proposed (the sentence says when the service is used) | — |
+Measured and NOT counted (a word shared by two different facts): a role word inside a Wants sentence (People city 4,
+thorp 1: "Boat-Master" / "Still the boat-master as well."), a house inside a Wants sentence (12), a house's kind in its
+Connection's title (Institutions city 6: "Chandler" / "Master Chandler Moderatus Gallus"), a house's name in its
+description (3), a Via house sharing a word with the flow's name (Economics 3). History (S4 and F1): 0 of 8 cards.
+Overview: 0 of 5. No head role printed again whole in a row; no row wholly inside another but kind 3.
+
+### Where the LIVE product prints a quote's byline on a person's own card today (CONFIRMED by reading the code at this tip;
+the city's three cases CONFIRMED in the fixture, which was captured from the live People tab; no surface rendered here)
+| Surface | Byline on a person's own card? | Where |
+|---|---|---|
+| People tab, owner's page | YES | `src/components/new/npcComponents.jsx :: NPCInlineCard` (two `<CardVoice kind="person" …>` calls) -> `src/components/primitives/CardVoice.jsx :: CardVoice`, the `card-voice-by` line, printed whenever a quote is ("Name, role") |
+| People tab, players' page | no quote at all | `CardVoice` returns nothing unless the audience is the owner |
+| Session view | YES (owner) | `src/components/session/SessionMode.jsx` (`<CardVoice kind="person" … dm={false} />`) |
+| PDF | YES | `src/pdf/sections/NotableNPCs.jsx` (the full card and the compact grid) -> `src/pdf/primitives/CardVoice.jsx`, `Name, role` always; quotes from `domain/voices/voicePlan.js :: printedQuotesOf` (owner audience) via `utils/generateSettlementPDF.js` |
+| Player Book | not found: no file or name for it in src | — |
+| Table View | no quote | `src/components/TableView.jsx` names no quote slot |
+| Export, brief | no quote | no other reader of the plan's quotes (`quoteFor`, `printedQuotesOf`) in src |
+Who speaks on a person card: `domain/voices/cardsOf.js` ("its own people first, then anyone"); whether anyone else ever
+speaks on a person card was not measured beyond the fixture (3 of 3 own). PLAUSIBLE, not CONFIRMED.
+
+## GATES: tests/design whole (CONFIRMED, 08:33 UTC, at 1fe2a4d021): 23 files, 270 green (266 + the four new laws). tests/lint whole: RUNNING at this commit (started Sun Dec  6 08:37:16 UTC 2026); its reds by name follow in the next commit.
+
+---
+
 # DOSSIER-LOOK 5 (orders NO NOTE and THE SECTION LIST, the owner's words of 2026-12-06), from c6371b4457 (06:39 UTC)
 Reports go out as this session's final message. CONFIRMED = executed here. Sample pages only; nothing live moves.
 
