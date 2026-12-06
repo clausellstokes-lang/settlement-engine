@@ -412,3 +412,29 @@ boot), isolates the function's privilege from the table's.
   it"). Once 217 grants it to `authenticated` by name, its grants say USER (the register's instruction: "add the row by
   hand with the class its grants say"); the KEPT_OPEN reason leaves with it (the test holds reasons to KEPT_OPEN rows
   only). Moves: KEPT_OPEN 3 -> 2, USER 82 -> 83. The standing check reads USER and KEPT_OPEN alike: no row moves there.
+
+## UNIT G: BUILT d7867a936 (CONFIRMED unless marked; written 2026-12-06 18:29 UTC)
+- 217 (8): `grant execute on function public._gallery_world_snapshot_is_safe(jsonb) to authenticated;` as its own part,
+  the guarantee (G) in the header, Depends on 089, 130, 091; the @rollback line: none, and do NOT revoke on reversal
+  (the rehearsal's note reads it: 1,102 characters of its 1,200). Nothing else granted.
+- `functionGrantClasses.js`: the checker KEPT_OPEN -> USER by the register's own instruction (its grants say USER), its
+  KEPT_OPEN reason out; `hostedDefaultGrants`'s KEPT_OPEN count pin 3 -> 2 (the shrink direction, its reason beside it).
+
+| proof | result |
+|---|---|
+| red on the parent 3650fb32b2 | `tests/security/savedMapsGuardGrant.pglite.test.js` 7 of 15 red (every arm on the chain without the function default: `permission denied for function _gallery_world_snapshot_is_safe`); green 15 of 15 |
+| plants (sha256 before and after equal) | the grant out: 7 red; the grant to anon too: 1 red; a checker that accepts everything: 4 red (the guard's own refusals, both chains) |
+| manifest | the new file: rationale `pglite-executed` (the pglite family's); TOTALITY red on figures' two files only, as before |
+| 217 read back from the chain (3650fb32b2 vs the tree, md5 of prosrc and proacl, both chains) | no defaults: one ACL moves, the checker `{postgres=X/postgres}` -> `{postgres=X/postgres,authenticated=X/postgres}`, body 793adfa7 unchanged; hosted: nothing moves; 427 functions on each, none added |
+| permissions after | no defaults: anon false, authenticated TRUE, service_role false; hosted: true, true, true (as before) |
+| the owner's writes after (the measure's table, re-run) | no defaults but the table: all four writes WRITTEN, the refused snapshot and sections refused by the guard's own messages; hosted: as before; no defaults at all: still refused at the TABLE (named above, not cured) |
+| the served record | not touched by G (no function body moves; the served roads read no ACL of this checker) |
+| tests/security whole (d7867a936) | 2,614: 2,613 passed, 1 skipped, 0 red |
+| tests/lint whole (d7867a936) | 3,473: 22 red = the join's 22 by name (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3); `ledgerCitationIntegrity` fails to load (a setup fact) |
+| tests/ops migrationRehearsal; migration213AccessClosures; pgliteHookTimeoutRatchet | 15 of 15; 51 of 51; 22 of 22 |
+| eslint on touched files | clean |
+| stored figures that move | KEPT_OPEN 3 -> 2, USER 82 -> 83 (falls/moves by the register's door); the estate's file count +1 (the new test file; the sovereignty census, already red); nothing re-recorded |
+
+FOR THE CHAIR (G): on a chain with no default privileges at all the owner's save is refused at the TABLE (`saved_maps`
+is granted to `authenticated` by no migration); 217 cures the function's half only, as ruled. Whether the table's
+grant is stated is the chair's to rule (not built).
