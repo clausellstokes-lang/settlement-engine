@@ -45,7 +45,17 @@ const H = vi.hoisted(() => ({
   route: { view: 'compendium', params: {}, legacy: false, notFound: false },
   isMobile: false,
   storeState: null,
+  open: null,
 }));
+
+// THE ONE WAY A TEST OPENS A DOOR (tests/helpers/openDoors.js): a module double. The landing's
+// See Cartographer is withheld while the Realm's door is closed (src/lib/underDevelopment.js,
+// the owner's order of 2026-12-06), so its two arms open that door and hold every assertion.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const { openDoors } = await import('../helpers/openDoors.js');
+  return { ...actual, doorClosed: (name) => openDoors(actual, H.open || []).doorClosed(name) };
+});
 
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
@@ -143,6 +153,7 @@ beforeEach(() => {
   H.route = { view: 'compendium', params: {}, legacy: false, notFound: false };
   H.isMobile = false;
   H.storeState = makeState();
+  H.open = null;
   window.history.replaceState(null, '', '/compendium');
 });
 
@@ -270,6 +281,7 @@ describe('closed (the default build): every purchase control here is locked and 
   });
 
   test('LandingBelowFold: See Cartographer is disabled with the pill, and a click does not route', () => {
+    H.open = ['realm'];
     const onNavigate = vi.fn();
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
     const cta = screen.getByText(landing.realm.cta, { selector: 'button' });
@@ -333,6 +345,7 @@ describe('open (VITE_PURCHASES_OPEN=true): every control behaves exactly as befo
   });
 
   test('LandingBelowFold: See Cartographer is enabled, pill-free, and routes to pricing', () => {
+    H.open = ['realm'];
     openPurchases();
     const onNavigate = vi.fn();
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
