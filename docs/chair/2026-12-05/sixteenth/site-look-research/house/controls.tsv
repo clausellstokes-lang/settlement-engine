@@ -1,0 +1,117 @@
+file	site	page_type	kind	label	options_n	options	default	order	grouping	any_or_random	help	note
+02-house-home-1440.png	house	home	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+04-house-creator-1440.png	house	creator	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+05-house-creator-1440.png	house	creator	select	POPULATION	8	Random | Thorpe (5–30) | Hamlet (20–100) | Village (75–400) | Town (300–2,500) | City (2,000–15,000) | Metropolis (15,000+) | Custom…	Random	by size or rank	none	Random	"?" popover	
+05-house-creator-1440.png	house	creator	select	TRADE ROUTE	7	Random | Road | River | Port | Crossroads | Isolated | Mountain Pass	Random	none seen	none	Random	"?" popover	
+05-house-creator-1440.png	house	creator	select	TERRAIN	8	Auto (from route) | Plains / Farmland | Forest / Woodland | Rolling Hills | River Valley | Coastal | Mountain | Desert / Arid	Auto (from route)	none seen	none	Auto (from route)	"?" popover	
+05-house-creator-1440.png	house	creator	select	CULTURAL TRADITION	13	Random | Mixed | Germanic-inspired | Latin-inspired | Celtic-inspired | Arabic-inspired | Norse-inspired | Slavic-inspired | East-Asian-inspired | Mesoamerican-inspired | South-Asian-inspired | Steppe-inspired | Greek-inspired	Random	none seen	none	Random	"?" popover + helper line	
+05-house-creator-1440.png	house	creator	select	Generated themes	4	Heroic | Grounded | Grim | Custom boundaries	Grounded	by size or rank	none		helper line, no "?"	
+05-house-creator-1440.png	house	creator	select	AGE	3	Auto | Newly founded | Custom years	Auto	logical sequence	none	Auto	"?" popover	
+05-house-creator-1440.png	house	creator	select	Regional Threat	4	Random | Safe Heartland | Active Frontier | Embattled Region	Random	by size or rank	none	Random	"?" popover + helper line	
+05-house-creator-1440.png	house	creator	select	Magic in the World	2	Yes. Magic exists | ○ No. Historical mode	Yes. Magic exists	logical sequence	none		none	
+05-house-creator-1440.png	house	creator	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+06-house-creator-1440.png	house	creator	select	POPULATION	8	Random | Thorpe (5–30) | Hamlet (20–100) | Village (75–400) | Town (300–2,500) | City (2,000–15,000) | Metropolis (15,000+) | Custom…	Random	by size or rank	none	Random	"?" popover	
+06-house-creator-1440.png	house	creator	select	TRADE ROUTE	7	Random | Road | River | Port | Crossroads | Isolated | Mountain Pass	Random	none seen	none	Random	"?" popover	
+06-house-creator-1440.png	house	creator	select	TERRAIN	8	Auto (from route) | Plains / Farmland | Forest / Woodland | Rolling Hills | River Valley | Coastal | Mountain | Desert / Arid	Auto (from route)	none seen	none	Auto (from route)	"?" popover	
+06-house-creator-1440.png	house	creator	select	CULTURAL TRADITION	13	Random | Mixed | Germanic-inspired | Latin-inspired | Celtic-inspired | Arabic-inspired | Norse-inspired | Slavic-inspired | East-Asian-inspired | Mesoamerican-inspired | South-Asian-inspired | Steppe-inspired | Greek-inspired	Random	none seen	none	Random	"?" popover + helper line	
+06-house-creator-1440.png	house	creator	select	Generated themes	4	Heroic | Grounded | Grim | Custom boundaries	Grounded	by size or rank	none		helper line, no "?"	
+06-house-creator-1440.png	house	creator	select	AGE	3	Auto | Newly founded | Custom years	Auto	logical sequence	none	Auto	"?" popover	
+06-house-creator-1440.png	house	creator	select	Regional Threat	4	Random | Safe Heartland | Active Frontier | Embattled Region	Random	by size or rank	none	Random	"?" popover + helper line	
+06-house-creator-1440.png	house	creator	select	Magic in the World	2	Yes. Magic exists | ○ No. Historical mode	Yes. Magic exists	logical sequence	none		none	
+06-house-creator-1440.png	house	creator	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+06-house-creator-1440.png	house	creator	slider	Economy		5–95 step 1	50	logical sequence	none		band word + number beside it	
+06-house-creator-1440.png	house	creator	slider	Military		5–95 step 1	50	logical sequence	none		band word + number beside it	
+06-house-creator-1440.png	house	creator	slider	Magic		5–95 step 1	50	logical sequence	none		band word + number beside it	
+06-house-creator-1440.png	house	creator	slider	Religion		5–95 step 1	50	logical sequence	none		band word + number beside it	
+06-house-creator-1440.png	house	creator	slider	Criminal		5–95 step 1	50	logical sequence	none		band word + number beside it	
+08-house-output-1440.png	house	output	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+08-house-output-1440.png	house	output	tabs	tab set	7	Summary | Systems | World | Notes | Overview | Foundations | Plot Hooks	Summary	logical sequence	none		none	
+08-house-output-1440.png	house	output	search	Search this dossier							placeholder	
+09-house-library-1440.png	house	library	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+09-house-library-1440.png	house	library	search	Search 1 settlement…							placeholder	
+11-house-map-1440.png	house	map	select	Active campaign	1	Choose a campaign to begin	Choose a campaign to begin	none seen	none	Choose a campaign to begin	none	
+11-house-map-1440.png	house	map	nav-dropdown	Account menu, Cartographer	3	Account | Messages | Manage subscription & credits 0 credits		none seen	none		none	opened by anatomy --open; nothing chosen
+11-house-map-1440.png	house	map	search	Search…							placeholder	
+11-house-map-390.png	house	map	nav-dropdown	Account menu, Cartographer	3	Account | Messages | Manage subscription & credits 0 credits		none seen	none		none	opened by anatomy --open; nothing chosen
+12-house-reference-1440.png	house	reference	search	Search the whole Compendium…							placeholder	
+13-house-reference-1440.png	house	reference	search	Search...							placeholder	
+14-house-reference-1440.png	house	reference	search	Search...							placeholder	
+15-house-reference-1440.png	house	reference	search	Search custom content...							placeholder	
+16-house-creator-1440.png	house	creator	nav-dropdown	Account menu, Cartographer	3	Account | Messages | Manage subscription & credits 0 credits		none seen	none		none	opened by anatomy --open; nothing chosen
+16-house-creator-1440.png	house	creator	search	Search custom content...							placeholder	
+17-house-browse-1440.png	house	browse	select	Sort settlements	10	Most relevant | Most alive | Top voted | Most viewed | Most discussed | Newest | Recently updated | Population: high to low | Population: low to high | A-Z	Most relevant	none seen	none		none	
+17-house-browse-1440.png	house	browse	search	Search settlements							placeholder	
+17-house-browse-1440.png	house	browse	checkbox-group	checkbox fields	6							
+21-house-signup-1440.png	house	signup	text	email fields	1							
+21-house-signup-1440.png	house	signup	text	password fields	1							
+21-house-signup-1440.png	house	signup	checkbox-group	checkbox fields	1							
+22-house-signup-1440.png	house	signup	text	email fields	1							
+22-house-signup-1440.png	house	signup	text	password fields	1							
+22-house-signup-1440.png	house	signup	checkbox-group	checkbox fields	1							
+23-house-signup-1440.png	house	signup	text	password fields	2							
+23-house-signup-1440.png	house	signup	text	email fields	1							
+24-house-signup-1440.png	house	signup	text	email fields	1							
+27-house-signup-1440.png	house	signup	text	password fields	2							
+29-house-account-1440.png	house	account	select	AI model preference Claude Opus 4.8 Claude Sonnet 4.6 Claude	8	Claude Opus 4.8 | Claude Sonnet 4.6 | Claude Haiku 4.5 | OpenAI GPT-5.2 | OpenAI GPT-5 mini | OpenAI GPT-5 nano | OpenAI GPT-4.1 | OpenAI GPT-4.1 mini	Claude Opus 4.8	none seen	none		none	
+29-house-account-1440.png	house	account	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+30-house-account-1440.png	house	account	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+31-house-account-1440.png	house	account	nav-dropdown	Account menu, Cartographer	3	Account | Messages | Manage subscription & credits 0 credits		none seen	none		none	opened by anatomy --open; nothing chosen
+31-house-account-1440.png	house	account	number	number fields	3							
+31-house-account-1440.png	house	account	checkbox-group	checkbox fields	1							
+32-house-account-1440.png	house	account	select	Broadcast template	4	Product update | Service notice | Custom service notice | Custom announcement	Product update	none seen	none		none	
+32-house-account-1440.png	house	account	select	Status All New Triage Assigned In progress Waiting on user R	9	All | New | Triage | Assigned | In progress | Waiting on user | Resolved | Closed | Reopened	All	none seen	none	All	none	
+32-house-account-1440.png	house	account	select	by day week month quarter year	5	day | week | month | quarter | year	day	none seen	none		none	
+32-house-account-1440.png	house	account	select	Tier Population band Culture Terrain Trade route access Magi	8	Tier | Population band | Culture | Terrain | Trade route access | Magic level | Monster threat | Prosperity	Culture	none seen	none		none	
+32-house-account-1440.png	house	account	select	Tier Population band Culture Terrain Trade route access Magi	12	Tier | Population band | Culture | Terrain | Trade route access | Magic level | Monster threat | Prosperity | Wizard mode | Re-roll mode | AI request type | Neighbour relationship	Tier	none seen	none		none	
+32-house-account-1440.png	house	account	select	Tier Population band Culture Terrain Trade route access Magi	8	Tier | Population band | Culture | Terrain | Trade route access | Magic level | Monster threat | Prosperity	Culture	none seen	none		none	
+32-house-account-1440.png	house	account	select	Tier Population band Culture Terrain Trade route access Magi	8	Tier | Population band | Culture | Terrain | Trade route access | Magic level | Monster threat | Prosperity	Terrain	none seen	none		none	
+32-house-account-1440.png	house	account	select	Pick a config… (0)	1	Pick a config… (0)	Pick a config… (0)	none seen	none	Pick a config… (0)	none	
+32-house-account-1440.png	house	account	select	Goal Role archetype Power seat Dot rank Category Influence S	7	Goal | Role archetype | Power seat | Dot rank | Category | Influence | Structural rank	Goal	none seen	none		none	
+32-house-account-1440.png	house	account	select	Campaign Select a campaign	1	Select a campaign	Select a campaign	none seen	none	Select a campaign	none	
+32-house-account-1440.png	house	account	nav-dropdown	Account menu, Staff	4	Account | Messages | Manage subscription & credits 0 credits | Developer Admin Panel		none seen	none		none	opened by anatomy --open; nothing chosen
+32-house-account-1440.png	house	account	search	Search by email, name or id…							placeholder	
+32-house-account-1440.png	house	account	text	textarea fields	1							
+32-house-account-1440.png	house	account	checkbox-group	checkbox fields	1							
+33-house-error-1440.png	house	error	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+43-house-other-1440.png	house	other	nav-dropdown	Account menu, Wanderer	4	Account | Messages | Manage subscription & credits 0 credits | Upgrade Available at launch		none seen	none		none	opened by anatomy --open; nothing chosen
+45-house-other-1440.png	house	other	nav-dropdown	Jump to a page, a settlement, or a figure	9	Create PAGE | Library PAGE | Realm PAGE | Compendium PAGE | About PAGE | Account PAGE | Pricing PAGE | Gallery PAGE | The Founders' Hall PAGE		none seen	none		none	opened by anatomy --open; nothing chosen
+45-house-other-1440.png	house	other	search	Search the whole Compendium… / Jump to a page, a settlement, or a figure…							placeholder	
+46-house-help-1440.png	house	help	search	Search the whole Compendium… / Your email address							placeholder	
+46-house-help-1440.png	house	help	text	email fields	1							
+46-house-help-1440.png	house	help	text	textarea fields	1							
+51-house-browse-1440.png	house	browse	select	Sort settlements	10	Most relevant | Most alive | Top voted | Most viewed | Most discussed | Newest | Recently updated | Population: high to low | Population: low to high | A-Z	Most relevant	none seen	none		none	
+51-house-browse-1440.png	house	browse	search	Search settlements							placeholder	
+51-house-browse-1440.png	house	browse	checkbox-group	checkbox fields	6							
+52-house-share-1440.png	house	share	tabs	tab set	7	Summary | Systems | World | Notes | Overview | Foundations | Plot Hooks	Summary	logical sequence	none		none	
+52-house-share-1440.png	house	share	search	Search this dossier							placeholder	
+53-house-share-1440.png	house	share	tabs	tab set	7	Summary | Systems | World | Notes | Overview | Foundations | Plot Hooks	Summary	logical sequence	none		none	
+53-house-share-1440.png	house	share	search	Search this dossier							placeholder	
+03-house-creator-1440.png	house	creator	stepper	Settlement size (gauge)	1	Town 300–2,500	Town	by size or rank	none		note under it	anon sees one station; HomeHero.jsx:405
+04-house-creator-1440.png	house	creator	stepper	Settlement size (gauge)	6	Thorpe 5–30 | Hamlet 20–100 | Village 75–400 | Town 300–2,500 | City 2,000–15,000 | Metropolis 15,000+	Town	by size or rank	none	none	none	signed in; no Random station
+04-house-creator-1440.png	house	creator	other	mode doors	2	Basic Generate | Advanced Generate		logical sequence	none		one-line description each	ModeSelector.jsx
+05-house-creator-1440.png	house	creator	tabs	Create mode pill	2	Basic | Advanced	Basic	logical sequence	none		none	ChangeModeBar.jsx:18
+05-house-creator-1440.png	house	creator	filter-chips	Character (archetype)	17	Balanced | Merchant Republic | Trade Crossroads | Mining Colony | Military Fortress | Frontier Outpost | Besieged Holdout | Embattled: Creature Threat | Theocracy | Holy Sanctuary | Crusader Chapter | Mage City | Arcane Academy | Monster Hunters' Lodge | Lawless Frontier | Criminal Haven | Safe Province Capital	✓ Balanced	none seen	7 caps groups: Neutral, Economic, Military, Religious, Arcane, Criminal, Civic	none	title tooltip per chip + helper line	single choice; CharacterPresetCard.jsx
+06-house-creator-1440.png	house	creator	filter-chips	Character (archetype)	19	Random | Balanced | Merchant Republic | Trade Crossroads | Mining Colony | Military Fortress | Frontier Outpost | Besieged Holdout | Embattled: Creature Threat | Theocracy | Holy Sanctuary | Crusader Chapter | Mage City | Arcane Academy | Monster Hunters' Lodge | Lawless Frontier | Criminal Haven | Safe Province Capital | Custom	✓ Random	none seen	7 groups, Random first, Custom last	✓ Random	title tooltip per chip + helper line	Advanced
+06-house-creator-1440.png	house	creator	other	Fine-tune: resources and stress (disclosure)	2	Nearby Resources | Settlement Stress	closed	logical sequence	none	Random ON (both)	hint "Optional"	opened by my state script: 33 resource chips, each cycles Off/Allow/Abundant/Depleted
+06-house-creator-1440.png	house	creator	filter-chips	Nearby Resources	33	alpine pasture | camel herds | river clay | shipbuilding timber | date palms | grain fields | fertile floodplain | hunting grounds | managed forest | marshlands | mountain timber | grazing land | salt flats | foraging areas | ancient grove | ancient ruins | hot springs | magical node | hot springs mineral | defended pass | oasis water | crossroads position | coal deposits | glass sand | gemstone deposits | iron deposits | precious metals | desert salt | stone quarry | deep harbour	all in random pool	alphabetical	by category (A→Z)	Random ON	title tooltip per state + legend	inside Fine-tune; disabled while Random ON
+06-house-creator-1440.png	house	creator	toggle	Settlement Stress: Random	2	Random ON | Random	Random ON			Random ON	helper line	off reveals All / None + one toggle per stress type
+06-house-creator-1440.png	house	creator	other	Institutions (disclosure)	11	Adventuring 6 | Crafts 55 | Criminal 22 | Defense 19 | Economy 80 | Entertainment 16 | Exotic 7 | Government 20 | Infrastructure 22 | Magic 11 | Religious 24	all allowed	alphabetical	11 categories, 282 institutions	none	hint "Force or forbid" + helper line	strip: search, Force All, Reset, Exclude All, Expand All, Collapse All, All/Forced/Excluded pills
+06-house-creator-1440.png	house	creator	other	Available Services (disclosure)	264	Academy of magic | Access to external mill | Access to parish church | Advanced water infrastructure | … (264 rows, A→Z)	all allowed	alphabetical	by institution	none	hint "Guarantee or forbid" + helper line	same 9-control strip
+06-house-creator-1440.png	house	creator	other	Trade Dynamics (disclosure)	2	Export Goods 57 | Import Goods 57	all allowed	logical sequence	2 groups	none	hint "Exports & imports" + helper line	same 9-control strip
+06-house-creator-1440.png	house	creator	filter-chips	Deep-constraint filter pills	3	All | Forced (0) | Excluded (0)	All	logical sequence	none	All	none	repeated in each of the three disclosures
+06-house-creator-1440.png	house	creator	other	Place in Region (premium card)	1	Upgrade · Available at launch					one-line description	paid state has 2 selects (campaign, deity), not reached
+17-house-browse-1440.png	house	browse	filter-chips	Gallery filter: TIER	6	Thorpe | Hamlet | Village | Town | City | Metropolis	none pressed	by size or rank	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+17-house-browse-1440.png	house	browse	filter-chips	Gallery filter: TERRAIN	7	Plains | Hills | Forest | Riverside | Coastal | Mountain | Desert	none pressed	none seen	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+17-house-browse-1440.png	house	browse	filter-chips	Gallery filter: MAGIC	4	None | Low | Medium | High	none pressed	by size or rank	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+17-house-browse-1440.png	house	browse	filter-chips	Gallery filter: CULTURE	11	Germanic | Latin | Celtic | Arabic | Norse | Slavic | East Asian | Mesoamerican | South Asian | Steppe | Greek	none pressed	none seen	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+17-house-browse-1440.png	house	browse	filter-chips	Gallery filter: PROSPERITY	6	Struggling | Poor | Moderate | Comfortable | Prosperous | Wealthy	none pressed	by size or rank	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+17-house-browse-1440.png	house	browse	checkbox-group	Gallery filter: SURFACE	6	Importable | Has patron deity | Has image | Has comments | Curated only | Featured only	all off	none seen	sidebar		none	
+17-house-browse-1440.png	house	browse	tabs	Gallery kind	2	Settlements | Maps	Settlements	logical sequence	none		none	
+51-house-browse-1440.png	house	browse	filter-chips	Gallery filter: TIER	6	Thorpe | Hamlet | Village | Town | City | Metropolis	none pressed	by size or rank	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+51-house-browse-1440.png	house	browse	filter-chips	Gallery filter: TERRAIN	7	Plains | Hills | Forest | Riverside | Coastal | Mountain | Desert	none pressed	none seen	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+51-house-browse-1440.png	house	browse	filter-chips	Gallery filter: MAGIC	4	None | Low | Medium | High	none pressed	by size or rank	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+51-house-browse-1440.png	house	browse	filter-chips	Gallery filter: CULTURE	11	Germanic | Latin | Celtic | Arabic | Norse | Slavic | East Asian | Mesoamerican | South Asian | Steppe | Greek	none pressed	none seen	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+51-house-browse-1440.png	house	browse	filter-chips	Gallery filter: PROSPERITY	6	Struggling | Poor | Moderate | Comfortable | Prosperous | Wealthy	none pressed	by size or rank	sidebar heading "Filters"	none (no chip pressed = any)	none	multi-select toggle chips; GallerySidebar.jsx
+51-house-browse-1440.png	house	browse	checkbox-group	Gallery filter: SURFACE	6	Importable | Has patron deity | Has image | Has comments | Curated only | Featured only	all off	none seen	sidebar		none	
+51-house-browse-1440.png	house	browse	tabs	Gallery kind	2	Settlements | Maps	Settlements	logical sequence	none		none	
+11-house-map-1440.png	house	map	other	Realm toolbar	10	View | Terrain | Annotate | Routes | Choose a campaign to begin (select) | Layers | Fit | Help | ? | More		logical sequence	none		Help + ? both present	menus behind View/Terrain/Annotate not read (not role=menu)

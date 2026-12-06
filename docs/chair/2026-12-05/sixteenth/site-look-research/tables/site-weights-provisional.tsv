@@ -1,0 +1,27 @@
+# PROVISIONAL weights, written by the chair at 05:07 UTC on 2026-12-06 on the owner's word: "Give more weight, appropriately, to your measurements to the more popular, stress tested, and relevant used websites and apps." A reading pass (reading/R7-how-big-how-tested.md) replaces this file with tables/site-weights.tsv, each class standing on a named source. class 1 = large, years under real load, paying customers at scale (weight 3); class 2 = established and widely used in the hobby (weight 2); class 3 = small, new, or scale not shown (weight 1). Relevance is judged per kind of page: 1 where the site's page does the same job as ours, 0.5 where the job is near, 0 where it is another job. A figure for a kind of page is weighted by class weight times relevance. An idea may come from any site; a small site's choice is an idea to try on a sample page, never evidence that it works under load.
+site_key	name	class	weight	kind	same_job_as_our	basis
+dndbeyond	D&D Beyond	1	3	official rules, character tools, shop, account	reference; prices; sign-up and account; shop and checkout; home	provisional
+roll20	Roll20	1	3	virtual table, marketplace, account	prices; sign-up and account; home; library of one's own games; change log and roadmap; legal	provisional
+paizo	Paizo (Pathfinder)	1	3	publisher, shop, account	shop and checkout; home; legal; account	provisional
+aon	Archives of Nethys	1	3	official rules reference	reference (our Compendium)	provisional
+drivethrurpg	DriveThruRPG	1	3	shop	shop and checkout; one product page (our public dossier frame); prices	provisional
+worldanvil	World Anvil	1	3	world-building suite, community	library; made thing's page; gallery and shared pages; prices; sign-up; home	provisional
+foundry	Foundry VTT	1	3	virtual table, one-time licence, package list	prices; reference; change log; home; sign-up	provisional
+kanka	Kanka	2	2	world-building suite	library; made thing's page; shared pages; prices; sign-up; home	provisional
+legendkeeper	LegendKeeper	2	2	world-building suite with maps	library; map; prices; home	provisional
+inkarnate	Inkarnate	2	2	map maker, gallery	map; gallery; prices; home	provisional
+donjon	donjon	2	2	generators	the making form; the made thing; home	provisional
+fantasynamegenerators	Fantasy Name Generators	2	2	generators	the making form; the made thing; home	provisional
+azgaar	Azgaar's Fantasy Map Generator	2	2	map generator	the making form; map	provisional
+watabou	Watabou's generators	2	2	town and map generators	the making form; the made thing; map	provisional
+nexus	Demiplane Nexus (Pathfinder)	2	2	licensed rules reference and tools	reference; prices; library	provisional
+startplaying	StartPlaying	2	2	marketplace of game masters	gallery list; one shared item; prices; sign-up	provisional
+obsidianportal	Obsidian Portal	2	2	campaign site host	library; shared pages; prices; home	provisional
+campfire	Campfire	2	2	writing and world-building suite	library; prices; home	provisional
+ftg	Fantasy Town Generator	3	1	town generator (the nearest counterpart to our making form and made thing)	the making form; the made thing; library; prices	provisional: scale not shown
+eigengrau	Eigengrau's Generator	3	1	town generator	the making form; the made thing	provisional
+chartopia	Chartopia	3	1	random tables, community	the making form; gallery list	provisional
+homebrewery	The Homebrewery	3	1	document maker	the made thing; library	provisional
+alchemy	Alchemy	3	1	virtual table	home; prices	provisional
+notebookai	Notebook.ai	3	1	world-building notebook	library; prices; sign-up	provisional
+orani	The Orani Group (an itch.io page)	3	1	one small project's page	home	provisional: a single small project; 28 pages were measured there, so it must not weigh by its page count

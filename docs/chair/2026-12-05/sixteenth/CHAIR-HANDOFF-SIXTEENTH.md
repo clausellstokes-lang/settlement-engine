@@ -541,3 +541,122 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
   stand and need no act: no record of how something was made is removed, and no claim of hand making is added. No
   later chair re-opens this unless he does. The viewing notes keep what was seen at the peers and now carry his
   ruling in place of the chair's inference.
+
+## The fourth round of reading and ruling (05:32 UTC on 2026-12-06)
+
+- **V-1 THE OWNER ASKED: "So how will you refine every page?"** The chair's answer, which binds the roadmap. Seven
+  steps for every page: name the page's one job; measure it at desk and phone width; set it beside the pages that do
+  the same job elsewhere, the large, long-tested sites deciding what is normal; write three lists, keep, take out and
+  add, the take-out list at least as long as the add list; check the result against the ratified design law; list
+  every changed wording old to new for his veto; show a sample, old beside new, then build in a small wave behind a
+  test with proof that nothing else moved. What the dossier lends the rest of the site: label-and-value lists, plain
+  ruled tables, marks printed with their key, a status as one word, five type sizes at most. What the dossier keeps
+  for itself: the town's head line, the entry formula, the accounts, the margin index, the cut tabs. Promised to him:
+  the roadmap page by page, the list of the decisions that are his, and a plan for the first four to six sample
+  pages. Nothing is built before he has read it and seen samples.
+- **V-2 THE WEIGHTS ARE FINAL (ruled 05:21 UTC).** Reading R7 (`reading/R7-how-big-how-tested.md` in the study's
+  folder) found a source for the size of each site where one exists. THE RULE: one step of weight for each tenfold in
+  sourced size. Class 1a, tens of millions of accounts, weight 4: D&D Beyond, Roll20. Class 1b, millions, or long
+  standing in the trade with no count shown, weight 3: Paizo, DriveThruRPG, World Anvil, Foundry, Inkarnate. Class 2,
+  hundreds of thousands, or established with scale not shown, weight 2: Archives of Nethys, Kanka, LegendKeeper,
+  donjon, Fantasy Name Generators, Azgaar, Watabou, Demiplane Nexus, StartPlaying, Obsidian Portal, Campfire,
+  Notebook.ai. Class 3, weight 1: Fantasy Town Generator, Eigengrau, Chartopia, Homebrewery, Alchemy, Orani.
+  Relevance per kind of page: 1 where the table names the kind as the same job as ours, 0.5 otherwise. R7 proposed
+  the split of class 1 and set no weight; the weights are the chair's. Where the chair differs from R7: DriveThruRPG
+  is classed on its own figure though Roll20 owns it; Archives of Nethys is class 2 because its size is not sourced
+  (R7's ground, that it sells nothing, is not adopted, and its second-hand report on that site's licence is not
+  repeated here as fact); Fantasy Name Generators is not moved up on a traffic estimate read second hand. HOW FAR IT
+  CAN BE LEANED ON: the sizes are counts of accounts ever made or estimates by third parties; none is audited; five
+  were read on the page itself; no count of paying customers was found for any site. Files: `tables/site-weights.tsv`
+  (final), `tables/site-weights-R7-as-written.tsv`, `tables/sites-missing-from-sample.tsv`.
+- **V-3 LARGE SITES THE SAMPLE MISSED.** R7 named four with a sourced size: Hero Forge, Fantasy Grounds, Dungeon
+  Alchemist, and Obsidian the notes app. The chair seated an added viewing under the study's rules. Every host was
+  blocked by this environment's own network list (the proxy's refusal; no site refused anything), so nothing was
+  seen. The chair asked the owner to open Hero Forge, Obsidian and Fantasy Grounds, and he approved: six hosts
+  added, six thumbnail and avatar hosts taken off to keep the list's size. Dungeon Alchemist is dropped (class 3 by
+  the rule; a desktop product's sales page). The helper is running again. Owlbear Rodeo and Pathbuilder 2e stay out:
+  their own files shut out automated readers.
+- **V-4 THE HELPERS' RESULTS, READ.**
+  - THE SIGNS, VERSION 2 (`TELLS-V2.md`, read whole): reading R4's corrections applied. Seventeen signs added (A1 to
+    A17), pills and callouts retired as signs and left to house law, small phone targets and unnamed controls moved
+    to a list of plain quality faults, long dashes demoted to weak alone. On our own pages, the same 103 page states:
+    4,369 candidates under version 1, 1,350 under version 2, with house law (377) and quality faults (1,130) counted
+    apart. The highest counts: the landing mid-scroll 53, the Guide 52 and 51, the landing 49, Pricing 41 and 40.
+    In the generator's own output (60 towns, 447,722 words) stock words run at 0.24 per 1,000 and the real sign is
+    the repeated sentence: one line in 59 of 60 towns, 84 sentences in 30 or more.
+  - THE CROSS TABLES (`tables/cross/`, six tables, the README and the six summaries read whole), recomputed with the
+    final weights; no class 1 majority changed. What bears most on our pages: every class 1 site sets body text at
+    15 or 16 px and ours sets 12 px on its median page; every class 1 site uses icons (4 to 34 a page) and ours uses
+    1 by its own law; a class 1 first screen is 12% picture at the median and ours is all picture; where a class 1
+    site makes something the verb is "Create", and ours uses eight verbs for the one act and four names for the
+    thing made; the class 1 sites that make things ask for an account first and ours gives a town in two steps with
+    none; 6 of 7 class 1 sites have a prices page in reach and ours links its prices only from the footer.
+  - FOUR READINGS OF THE COUNTER ON OUR OWN SITE WERE FALSE, checked by eye and corrected in the tables: no
+    newsletter box (the counter took the sign-in and feedback e-mail fields), no pop-up on arrival (it took
+    overlays the capture script had opened), no testimonials (one pull quote in our own voice on About).
+  - A NOTE THE ROADMAP MUST CARRY (sign A17): the practitioners now name a second default, the tasteful one: a
+    cream ground, a serif, a warm clay accent, hairlines. Our house law and the dossier's look sit close to it. The
+    cure they name is the subject's own material. So what the rest of the site borrows from the dossier is the
+    grammar (lists, tables, keys, one-word statuses, few sizes), and what keeps it ours is what is already built:
+    the desk, the plates, the gauge, the wax.
+- **V-5 A DEFECT THE CHAIR FOUND BY ITS OWN PROBE: A DEAD ADDRESS SAYS NOTHING.** CONFIRMED on the study's built
+  copy of the third join's tree, as a visitor with no account, at 1440 and 390, on three unknown addresses: the page
+  lands on Create and prints no line and no address, read at half a second, two seconds and five. The owner's ruling
+  in the decision queue, section 934.24(c), is that no gate refuses silently and a router is a gate. The line's
+  component and its latch exist (`src/components/NotFoundNotice.jsx`, `src/hooks/useMissedPath.js`, mounted in
+  `src/AppViews.jsx`) and their own component test passes. PLAUSIBLE cause, not proven: the view that holds the
+  latch mounts after the address has been rewritten, so its first read sees no flag. Not measured on production's
+  tree. The study's own files mislabel the capture as "Not-found notice" (`house/manifest.tsv` row 44,
+  `house/MEASURES.md` line 59). THE CHAIR HAD TOLD THE OWNER that a dead link lands on Create "with a notice"; that
+  was wrong and is corrected to him. It joins the plain defects, to be cured with a test that opens a dead address
+  in the BUILT site, not in a component.
+- **V-6 THE SEATS, READ AND RULED.**
+
+| Seat | Tip read | What it brought | The chair's word |
+|---|---|---|---|
+| SCRUB 2 | 68af654700 (code 8fabcf34f1) | the bisect: the cure and P neutral on fps, the fall of 2.9 a difference between sessions; the cure costs median +15 ms and p90 +42 ms against P in the first 400 ms after the film appears at four times CPU slowdown; the cover guarantee (the frozen first frame no longer covers the stills at 25 Mbps: 22 of 30 before, 0 of 30 after); gates identical by name to base | "THE HAND-OVER STANDS": ACCEPTED as built. The stall fails the rule's letter against P and passes against after; it stands as a named exception, because the cure removes a blank after the first picture in 30 of 30 fast runs. THE CHAIR'S RULE CORRECTED: fps has two modes, so it is judged by the count of slow-mode runs and the fast-mode median over two sessions, never by one session's median. The lane stays off the fourth join |
+| DOSSIER-LOOK 4 | 257869154a (code 57e8ffa161) | MIRROR ROWS 3 and 4: the four F2 pages measured (Lora 98% of glyphs, four sizes, no picture, no sideways scroll at 390), the gates (the foundation's 18 red lint files by name, tests/design 251 green), and seven debts inherited from before the seat | ACCEPTED. The chair rendered and looked at the pages itself, then ruled "F2 SHOWN" (below) |
+| JOINER 5 | 9dda8a6af8 | merges 1 to 3 of the fourth join (pdf-foot, price-names, log-mask with its door and its pin): tests/pdf 710 of 710, tests/security 0 red | accepted; told how to resolve the prose-numerics conflict at merge 4 |
+| VEIL-CURE | 74a4f0af98 | step 0 (figures and the guard merged; the order of titles and figures proven immaterial on 480 of 480 records; the census row carried, 6 to 7) and step 1 (the guards made whole, red first) with the measure 1d | accepted. 1d RULED: houses stay exact form (a case-blind house match would withhold a shown power on 6 of 120 births); powers case-blind; no id work (0 strings at rest) |
+| DESC-EYE 2 | 447202ac77 | the popover's rule at one leaf, pushed; not yet reported BUILT | waiting |
+| READER CLOSE 4 and 5 | running | nothing pushed yet | waiting |
+
+- **V-7 "F2 SHOWN", THE RULING ON THE DOSSIER'S PROVING TAB.** What the chair saw on the pages: a calm ledger that
+  holds at phone width; and three faults. (A1) THE CHAIR'S OWN RULING CORRECTED: "the catalogue's case" was ruled
+  without seeing the page, and it prints a "Produced locally" roll whose first six items start in lower case and
+  whose others start in upper case. New: each item prints with its first letter in upper case and the rest as the
+  catalogue has it. (A2) The head prints a long dash between the economy's word and its gloss; if the dash is the
+  display's join the twin joins with a colon, and if it is in the record's own string nothing changes and the writer
+  is named. (A3) FOOD SECURITY'S ACCOUNT, RULED BY THE CHAIR, THE OWNER MAY VETO (it stood as his pending item L7):
+  three labels carry a capital and a colon and two carry neither, two figures carry a unit and three do not, two
+  carry a bare plus sign. New, on the twin only: every label in sentence case with no colon, the unit once in the
+  account's head as the per cent sign is in Income sources, no plus sign; no new word and no figure changed. THE
+  SEVEN DEBTS: the two fact-layer reads become mirror rows on the terms of MIRROR ROWS 1 (six mirror rows in all, on
+  the owner's list); the missing mutation-manifest entry is written with a real mutant; the twelve unanchored
+  negatives in the look's own device test are anchored, no baseline raised; two walkers are measured and proposed,
+  nothing refreshed (the frozen sample records; the tuning register's moved dependents); two stay named for the
+  look's own join (prose numerics, the lighting estate's count). Named for the owner, not built: a status printed
+  after a middle dot in the criminal chains; the italic closing paragraphs. The switch stays the chair's word, after
+  a security reader has read the twin on a players' page and the owner has seen the pages.
+- **V-8 WHAT A VISITOR SEES BEHIND THE "Forging…" CARD at the video lane's tip (8fabcf34f1), for the owner's
+  decision on the film.** The fast and 25 Mbps rows are measured at the tip; the others at 131784c310, which the
+  cover guarantee does not change.
+
+| Line | What a visitor sees |
+|---|---|
+| fast, warm or cold | stills at once; the film from about half a second, moving, median 42 frames a second (30 of 30) |
+| 25 Mbps | stills at once (25 of 30 at the first sample, worst 69 ms); stills to the end; the film never shows (0 of 30) |
+| 10 Mbps | stills at once (28 of 30); stills only |
+| fast 3G | stills at once (15 of 15); stills only |
+| 1.5 Mbps, pressed at once | no picture until 3.7 seconds, then stills only |
+| 1.5 Mbps, after 8 seconds on Create | stills at once (14 of 15); stills only |
+| phone | stills at once (11 of 15); stills only (no film on touch, by law) |
+
+  So the film (20,715,193 B) is seen moving only on a fast line at a desk. Whether it ships is his.
+- **V-9 ADDITIONS TO THE OWNER'S LIST.** Six mirror rows where there were four (veto). The twin's new lines, old to
+  new: the roll's first letters; the head's join; the food account's labels, unit and plus signs (veto). The
+  prose-numerics ceiling falls 182 to 181 where two lanes' reductions meet (a stored figure that falls at a merge;
+  named). The video: the table above. The dead-address defect (V-5). From the study, as candidates the roadmap will
+  put to him with samples: body size; icons (every class 1 site uses them; ours none, by a ratified law); the share
+  of the first screen given to pictures; one verb for making and one name for the thing made; where prices are
+  reached from.

@@ -1,0 +1,105 @@
+file	url	site	page_type	width	auth_state	note
+01-house-home-1440.png	http://localhost:4180/	house	home	1440	public	Welcome landing, anon
+01-house-home-390.png	http://localhost:4180/	house	home	390	public	Welcome landing, anon
+02-house-home-1440.png	http://localhost:4180/home	house	home	1440	signed-in	landing as a returning free account (mock free account)
+02-house-home-390.png	http://localhost:4180/home	house	home	390	signed-in	landing as a returning free account (mock free account)
+03-house-creator-1440.png	http://localhost:4180/create	house	creator	1440	public	Create first screen, anon
+03-house-creator-390.png	http://localhost:4180/create	house	creator	390	public	Create first screen, anon
+04-house-creator-1440.png	http://localhost:4180/create	house	creator	1440	signed-in	Create, mode picker, free (mock free account)
+04-house-creator-390.png	http://localhost:4180/create	house	creator	390	signed-in	Create, mode picker, free (mock free account)
+05-house-creator-1440.png	http://localhost:4180/create	house	creator	1440	signed-in	Create, Basic configuration (mock free account)
+05-house-creator-390.png	http://localhost:4180/create	house	creator	390	signed-in	Create, Basic configuration (mock free account)
+06-house-creator-1440.png	http://localhost:4180/create	house	creator	1440	signed-in	Create, Advanced configuration (mock free account)
+06-house-creator-390.png	http://localhost:4180/create	house	creator	390	signed-in	Create, Advanced configuration (mock free account)
+07-house-other-1440.png	http://localhost:4180/create	house	other	1440	public	loading journey during generation
+07-house-other-390.png	http://localhost:4180/create	house	other	390	public	loading journey during generation
+08-house-output-1440.png	http://localhost:4180/create	house	output	1440	signed-in	generated dossier, CONTEXT ONLY (mock free account); not scored in the census
+09-house-library-1440.png	http://localhost:4180/settlements	house	library	1440	signed-in	Library with one saved settlement (mock free account)
+09-house-library-390.png	http://localhost:4180/settlements	house	library	390	signed-in	Library with one saved settlement (mock free account)
+10-house-library-1440.png	http://localhost:4180/settlements	house	library	1440	public	Library, anon (empty / sample)
+10-house-library-390.png	http://localhost:4180/settlements	house	library	390	public	Library, anon (empty / sample)
+11-house-map-1440.png	http://localhost:4180/realm	house	map	1440	signed-in	Realm; at 390 the phone notice (mock premium account); incomplete: terrain engine refuses http
+11-house-map-390.png	http://localhost:4180/realm	house	map	390	signed-in	Realm; at 390 the phone notice (mock premium account); incomplete: terrain engine refuses http
+12-house-reference-1440.png	http://localhost:4180/compendium	house	reference	1440	public	Compendium overview
+12-house-reference-390.png	http://localhost:4180/compendium	house	reference	390	public	Compendium overview
+13-house-reference-1440.png	http://localhost:4180/compendium/institutions	house	reference	1440	public	Compendium section page
+13-house-reference-390.png	http://localhost:4180/compendium/institutions	house	reference	390	public	Compendium section page
+14-house-reference-1440.png	http://localhost:4180/compendium/tier-village	house	reference	1440	public	Compendium entry page
+14-house-reference-390.png	http://localhost:4180/compendium/tier-village	house	reference	390	public	Compendium entry page
+15-house-reference-1440.png	http://localhost:4180/compendium/custom	house	reference	1440	public	Custom content, upsell gate, anon
+15-house-reference-390.png	http://localhost:4180/compendium/custom	house	reference	390	public	Custom content, upsell gate, anon
+16-house-creator-1440.png	http://localhost:4180/compendium/custom	house	creator	1440	signed-in	Content studio, paid (mock premium account)
+16-house-creator-390.png	http://localhost:4180/compendium/custom	house	creator	390	signed-in	Content studio, paid (mock premium account)
+17-house-browse-1440.png	http://localhost:4180/gallery	house	browse	1440	public	Gallery list (local data: empty)
+17-house-browse-390.png	http://localhost:4180/gallery	house	browse	390	public	Gallery list (local data: empty)
+18-house-pricing-1440.png	http://localhost:4180/pricing	house	pricing	1440	public	Pricing
+18-house-pricing-390.png	http://localhost:4180/pricing	house	pricing	390	public	Pricing
+20-house-checkout-1440.png	http://localhost:4180/checkout/success	house	checkout	1440	public	Checkout success (no session id)
+20-house-checkout-390.png	http://localhost:4180/checkout/success	house	checkout	390	public	Checkout success (no session id)
+21-house-signup-1440.png	http://localhost:4180/create	house	signup	1440	public	Auth modal
+21-house-signup-390.png	http://localhost:4180/create	house	signup	390	public	Auth modal
+22-house-signup-1440.png	http://localhost:4180/signin	house	signup	1440	public	Sign-in page
+22-house-signup-390.png	http://localhost:4180/signin	house	signup	390	public	Sign-in page
+23-house-signup-1440.png	http://localhost:4180/register	house	signup	1440	public	Register page
+23-house-signup-390.png	http://localhost:4180/register	house	signup	390	public	Register page
+24-house-signup-1440.png	http://localhost:4180/reset-password	house	signup	1440	public	Reset password
+24-house-signup-390.png	http://localhost:4180/reset-password	house	signup	390	public	Reset password
+25-house-signup-1440.png	http://localhost:4180/verify-email	house	signup	1440	public	Verify email
+25-house-signup-390.png	http://localhost:4180/verify-email	house	signup	390	public	Verify email
+26-house-signup-1440.png	http://localhost:4180/confirm-email	house	signup	1440	public	Email confirmed
+26-house-signup-390.png	http://localhost:4180/confirm-email	house	signup	390	public	Email confirmed
+27-house-signup-1440.png	http://localhost:4180/set-new-password	house	signup	1440	public	Set new password (no recovery token)
+27-house-signup-390.png	http://localhost:4180/set-new-password	house	signup	390	public	Set new password (no recovery token)
+28-house-account-1440.png	http://localhost:4180/create	house	account	1440	signed-in	Account menu open (mock free account)
+28-house-account-390.png	http://localhost:4180/create	house	account	390	signed-in	Account menu open (mock free account)
+29-house-account-1440.png	http://localhost:4180/account	house	account	1440	signed-in	Account page, profile (mock free account)
+29-house-account-390.png	http://localhost:4180/account	house	account	390	signed-in	Account page, profile (mock free account)
+30-house-account-1440.png	http://localhost:4180/account?section=data	house	account	1440	signed-in	Account data + privacy settings (mock free account)
+30-house-account-390.png	http://localhost:4180/account?section=data	house	account	390	signed-in	Account data + privacy settings (mock free account)
+31-house-account-1440.png	http://localhost:4180/account?section=subscription	house	account	1440	signed-in	Account subscription, paid (mock premium account)
+31-house-account-390.png	http://localhost:4180/account?section=subscription	house	account	390	signed-in	Account subscription, paid (mock premium account)
+32-house-account-1440.png	http://localhost:4180/admin	house	account	1440	signed-in	Admin panel, staff (mock admin account)
+32-house-account-390.png	http://localhost:4180/admin	house	account	390	signed-in	Admin panel, staff (mock admin account)
+33-house-error-1440.png	http://localhost:4180/admin	house	error	1440	signed-in	Staff-only refusal (mock free account)
+33-house-error-390.png	http://localhost:4180/admin	house	error	390	signed-in	Staff-only refusal (mock free account)
+34-house-about-1440.png	http://localhost:4180/about/what-this-is	house	about	1440	public	About: What this Is
+34-house-about-390.png	http://localhost:4180/about/what-this-is	house	about	390	public	About: What this Is
+35-house-help-1440.png	http://localhost:4180/about/guide	house	help	1440	public	Practical Guide
+35-house-help-390.png	http://localhost:4180/about/guide	house	help	390	public	Practical Guide
+36-house-about-1440.png	http://localhost:4180/founders	house	about	1440	public	Founders' Hall
+36-house-about-390.png	http://localhost:4180/founders	house	about	390	public	Founders' Hall
+37-house-about-1440.png	http://localhost:4180/first-hundred	house	about	1440	public	First Hundred
+37-house-about-390.png	http://localhost:4180/first-hundred	house	about	390	public	First Hundred
+38-house-about-1440.png	http://localhost:4180/roadmap	house	about	1440	public	Roadmap
+38-house-about-390.png	http://localhost:4180/roadmap	house	about	390	public	Roadmap
+39-house-legal-1440.png	http://localhost:4180/terms	house	legal	1440	public	Terms
+39-house-legal-390.png	http://localhost:4180/terms	house	legal	390	public	Terms
+40-house-legal-1440.png	http://localhost:4180/privacy	house	legal	1440	public	Privacy policy
+40-house-legal-390.png	http://localhost:4180/privacy	house	legal	390	public	Privacy policy
+41-house-legal-1440.png	http://localhost:4180/covenant	house	legal	1440	public	Portability Covenant
+41-house-legal-390.png	http://localhost:4180/covenant	house	legal	390	public	Portability Covenant
+42-house-legal-1440.png	http://localhost:4180/bounty	house	legal	1440	public	Contradiction Bounty
+42-house-legal-390.png	http://localhost:4180/bounty	house	legal	390	public	Contradiction Bounty
+43-house-other-1440.png	http://localhost:4180/screen	house	other	1440	signed-in	DM Screen (mock free account)
+43-house-other-390.png	http://localhost:4180/screen	house	other	390	signed-in	DM Screen (mock free account)
+44-house-error-1440.png	http://localhost:4180/no-such-page	house	error	1440	public	an unknown address: the page lands on Create and shows NO notice (the first label, "Not-found notice", was wrong; checked by eye and by a probe of the built site, 2026-12-06)
+44-house-error-390.png	http://localhost:4180/no-such-page	house	error	390	public	an unknown address: the page lands on Create and shows NO notice (the first label, "Not-found notice", was wrong; checked by eye and by a probe of the built site, 2026-12-06)
+45-house-other-1440.png	http://localhost:4180/compendium	house	other	1440	public	Command palette
+45-house-other-390.png	http://localhost:4180/compendium	house	other	390	public	Command palette
+46-house-help-1440.png	http://localhost:4180/compendium	house	help	1440	public	Feedback widget open
+46-house-help-390.png	http://localhost:4180/compendium	house	help	390	public	Feedback widget open
+47-house-other-1440.png	http://localhost:4180/terms	house	other	1440	public	Footer (page end)
+47-house-other-390.png	http://localhost:4180/terms	house	other	390	public	Footer (page end)
+48-house-error-1440.png	http://localhost:4180/pricing	house	error	1440	public	Route chunk fails: error boundary
+48-house-error-390.png	http://localhost:4180/pricing	house	error	390	public	Route chunk fails: error boundary
+49-house-home-1440.png	http://localhost:4180/home	house	home	1440	public	landing mid-journey (scroll-drawn plates)
+49-house-home-390.png	http://localhost:4180/home	house	home	390	public	landing mid-journey (scroll-drawn plates)
+50-house-error-1440.png	http://localhost:4180/create	house	error	1440	public	stale-deploy notice (chunk fails + newer entry served, work on screen)
+51-house-browse-1440.png	http://localhost:4181/gallery	house	browse	1440	public	gallery list with stubbed listings (configured copy); Supabase answers stubbed by my script
+51-house-browse-390.png	http://localhost:4181/gallery	house	browse	390	public	gallery list with stubbed listings (configured copy); Supabase answers stubbed by my script
+52-house-share-1440.png	http://localhost:4181/gallery/dunham	house	share	1440	public	public dossier frame (configured copy, stubbed); Supabase answers stubbed by my script
+52-house-share-390.png	http://localhost:4181/gallery/dunham	house	share	390	public	public dossier frame (configured copy, stubbed); Supabase answers stubbed by my script
+53-house-share-1440.png	http://localhost:4181/gallery/party-dunham	house	share	1440	public	party link frame (configured copy, stubbed); Supabase answers stubbed by my script
+53-house-share-390.png	http://localhost:4181/gallery/party-dunham	house	share	390	public	party link frame (configured copy, stubbed); Supabase answers stubbed by my script
+55-house-browse-1440.png	http://localhost:4181/gallery/at-war	house	browse	1440	public	gallery hub page (configured copy); Supabase answers stubbed by my script
+55-house-browse-390.png	http://localhost:4181/gallery/at-war	house	browse	390	public	gallery hub page (configured copy); Supabase answers stubbed by my script

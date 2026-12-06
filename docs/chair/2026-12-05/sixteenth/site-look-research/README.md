@@ -24,8 +24,8 @@ Two ways, one set of instruments (`tools/tells.cjs` counts candidate signs of a 
 | `tables/controls-all.tsv`, `controls-native.tsv` | Every control recorded: select menus with their options, sliders, switches, custom dropdowns | Stands as measured |
 | `tables/look-all.tsv`, `closeups-all.tsv` | The rubric rows and close readings from the capture passes | Stands; scored only on what was in the picture opened |
 | `RUBRIC.md`, `ANATOMY-BRIEF.md` | The briefs the capture and measuring passes worked to | Method record |
-| `TELLS.md` | The list of machine-made signs, version 1 | SUPERSEDED IN PART by `reading/R4-tells-checked.md`, which corrects it. Version 2 is owed |
-| `tools/` | The instruments | As used. `tells.cjs` still carries the word patterns R4 corrects |
+| `TELLS.md` | The list of machine-made signs, version 1 | SUPERSEDED by `TELLS-V2.md` |
+| `tools/` | The instruments | As used. `tells.cjs` is now version 2; version 1 is `tells-v1.cjs` |
 
 ## What is not here, and why
 
@@ -34,6 +34,27 @@ Two ways, one set of instruments (`tools/tells.cjs` counts candidate signs of a 
 - **No raw measurement lines.** The per-page and per-site tables are filed; the instruments' line-by-line output is not.
 - **The script that drove the window on the owner's computer** is not filed. What it did is said in words at the top of the viewing notes.
 
+## Added at 05:33 UTC on 2026-12-06, after the owner's two words
+
+The owner said: "Give more weight, appropriately, to your measurements to the more popular, stress tested, and relevant used websites and apps." And, on how pictures and film are made: "simply say nothing". Both bind every file below.
+
+| File | What it is | Standing |
+|---|---|---|
+| `reading/R7-how-big-how-tested.md` | How big each site is, how long it has run, what job it does, with a source for each figure | Five figures were read on the page itself; the rest come from search summaries. None is audited. No count of paying customers was found for any site |
+| `tables/site-weights.tsv` | The final classes and weights, ruled by the chair; the rule is in the file's first line | Final. `site-weights-R7-as-written.tsv` is the reader's own table; `site-weights-provisional.tsv` is the chair's first guess, kept for the record |
+| `tables/sites-missing-from-sample.tsv` | Large sites the sample missed | Three of them are being viewed; their rows are not filed yet |
+| `tables/cross/` (a README, six tables, six summaries) | Our site beside the peers: kinds of page, the first visit, what sites leave out, the making forms, type and colour and icons, words | Computed with the final weights. Every figure is given three ways: class 1 alone, weighted, and all sites alike |
+| `TELLS-V2.md` | The list of machine-made signs, version 2, with reading R4's corrections applied | Replaces `TELLS.md` as the working list; version 1 is kept |
+| `tools/tells.cjs`, `tools/tells-v1.cjs` | The counter, version 2, and version 1 as first used | As used |
+| `house/` | Our own site, inspected the same way: the inventory of 68 surfaces, measurements, controls, assets, the design laws that bind each page, the version 2 count on 103 page states, and the generator's own words measured against the list | Built from the third join's tree in a scratch copy. Pictures of our own pages are not filed either |
+
+Corrections made to these files after they were written:
+
+- `house/manifest.tsv` (capture 44, both widths) and `house/MEASURES.md` (row 44) called the capture of an unknown address a "Not-found notice". The capture shows no notice, and a probe of the built site at three unknown addresses found none. Both lines now say so.
+- Four readings of the counter on our own site were false and are corrected in `tables/cross/`: there is no newsletter box, no pop-up on arrival and no testimonial. `tables/anatomy-sites.tsv` still carries the counter's raw figures for those three columns on our row; read the cross tables instead.
+
+Not filed: `house/MAKING-CLAIMS.md`, because the owner has closed that subject; the two scripts that load the product's own modules to read the generator's words; the raw measurement lines; any picture.
+
 ## What is owed before the roadmap
 
-Version 2 of the list of machine-made signs and the counter's corrections; a measure of our own generator's words and names against that list; the cross-site tables (page type by site, the journey, what each site leaves out, the controls of generator forms side by side); then the roadmap itself, page by page, with sample pages for the owner before anything is built.
+The added viewing of three large sites the sample missed (Hero Forge, Obsidian, Fantasy Grounds) and their rows in the cross tables; then the roadmap itself, page by page, with a take-out list at least as long as the add list on every page, the list of decisions that are the owner's, and sample pages for him before anything is built.
