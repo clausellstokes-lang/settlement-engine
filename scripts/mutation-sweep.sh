@@ -2013,6 +2013,13 @@ check_caught "site-defects-a/a confirmed link is titled by its heading" src/comp
 perl -0pi -e 's/signedIn \? `/false ? `/' src/components/AccountPage.jsx
 check_caught "site-defects-a/the account page is titled by the section it shows" src/components/AccountPage.jsx "npx vitest run tests/ui/accountSectionTitleContract.test.jsx --no-file-parallelism" "two sections are not titled alike"
 
+# SITE-DEFECTS A, P30. THE ROUTE'S ERROR BOX TITLES THE TAB (the sixteenth chair's site-defects lane A, 2026-12-06).
+#      The box stops naming itself to lib/seo.js, so the tab keeps the route's own title over the error;
+#      tests/components/routeErrorTitleContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row.
+perl -0pi -e "s/\{ setViewStateTitle\(view, ROUTE_ERROR_HEADING\); return/{ void ROUTE_ERROR_HEADING; return/" src/App.jsx
+check_caught "site-defects-a/the route's error box titles the tab" src/App.jsx "npx vitest run tests/components/routeErrorTitleContract.test.jsx --no-file-parallelism" "a page that could not be loaded is not titled as the page"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
