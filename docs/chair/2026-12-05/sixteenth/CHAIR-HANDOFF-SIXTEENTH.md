@@ -448,3 +448,74 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
   the hosted database is his alone); the tuning ceiling's rise 541 to 543 (his door); the old save shape's limit in one
   sentence ("on a save whose roster carries no figures, the stamped page still names its powers as keepers of
   traditions while its roster prints none"); the shared-name reading of two guards (his veto).
+
+## The third round of reading and ruling (04:59 UTC on 2026-12-06)
+
+- **T-1 THE CHAIR'S OWN PROCESS RESTARTED** between about 03:14 and 04:42 UTC. Files survived; nothing was lost but
+  the time. Six of the owner's earlier messages surfaced again; they were answered in full in the chat. The record
+  through S-9 and the website study's files were committed and pushed at 8d5667d37f.
+- **T-2 THE VIEWING ON THE OWNER'S COMPUTER HAS ENDED.** 80 page views on seven sites, on the terms recorded at
+  31cf18a1cc. The clean window was quit at 04:42 UTC and nothing of it is left running. The pictures stay in a temporary
+  folder on his computer and nowhere else; the folder is removed on his word only.
+- **T-3 NINE REPORTS READ, each from the seat's own output and its state file:**
+
+| Seat | Tip | The chair's word |
+|---|---|---|
+| FIGURES 2 | BUILT 709a316e7b (state 1e1fcce499) | ACCEPTED. `tests/security` 0 red; `tests/lint` 34 of the base's 35 by name plus two tuning-register arms that only the owner's signing clears (541 to 543). The 600-birth harness is kept on the lane |
+| SCREEN-FEED 3 | BUILT facde68ef1 | ACCEPTED. Row A built in one function the player export and the share both call; the census pinned at twelve rows; name per place in the export test. Four small matters accepted: the namesake mutant shown on the record the arm reads its shown names from; one sweep plant re-pointed; the new file's types made exact; a share's member entries carry no save id (a named limit, handed to the reader) |
+| PRICE-NAMES 2 | CURED 7d944f5c44 (state 1213e5b0db) | ACCEPTED. The three lint debts are gone; 111 sections and 1,348 rows byte for byte. One disclosure: a commit made once in a scratch worktree with the hooks path off, never pushed, the worktree removed. Accepted this once; a seat does not turn hooks off, in scratch either |
+| DESC-EYE | BUILT d0e6f50383 | ACCEPTED for the tab and the search. One players' surface is not yet under the guarantee: ruled below |
+| VEIL-GUARD 2 | b971be5233 | The scan is red on all four campaigns and on the constructed arm (5 of 11 arms), by the reach and the shared-name reading the chair added. Stopped at its context line; its owed merge of FIGURES BUILT passes to VEIL-CURE |
+| READER CLOSE 3 | 326411abb9 | R4: AMEND (one event-written field of the record at rest; no players' page prints it; files made from the record carry it). A proposal on letter case. The chair's lead A read on production's tree at the record level: no real line of a published snapshot names a hidden thing (8 campaigns, 617 lines). One amendment of the chair's shared-name reading: ACCEPTED below |
+| JOINER 4 | HANDED 675c51380d | Its hand-over for the next joiner stands. Its one open conflict is ruled below |
+| DOSSIER-LOOK 4 | ff640c4fc7, running | Its STOP ruled "(A), THE KEY STAYS WHOLE": the neighbours' rows keep their two marks and their key, as the live tab prints them. The chair's line that took the marks off the key is WITHDRAWN; it was written without reading the rows. A candidate goes to the owner, nothing built: the key's words in the rows and no key line |
+| SCRUB 2 | 59b33225ff, running | Its final gates are running on a newer tip; not yet reported |
+
+- **T-4 RULINGS OF THIS ROUND:**
+  - **"WITHHOLD WHOLE, THE LINE'S RULE" (the cure R4 names).** The guarantee: *a players' record at rest holds no
+    string that names a house its page hides or a power stamped hidden, whatever wrote the string; a hidden power's
+    name is masked in any letter case; and the page's own chronicle is held to the same rule.* A string that names a
+    hidden house is withheld whole, as the page's chronicle already withholds a line; never a mask word inside a
+    sentence, which would say that a hidden thing exists and would be a new word on a players' page. A hidden power
+    keeps the mask the product prints today. The cure is the client's alone; if any part of it would need a twin in
+    SQL the seat stops, because a migration is the owner's.
+  - **NAME PER PLACE, AMENDED on the reader's word.** A string listed on a member (it names something hidden
+    elsewhere that this member itself shows) is a fault when it also names another member town.
+  - **EVERY PRINTED FORM.** A guard's set of hidden names holds every form the product can print for a hidden thing,
+    taken from the product's own functions.
+  - **"TITLES, THEN FIGURES" (the figures lane against the third join).** The end of the public record's maker follows
+    the edited titles and then re-takes the printed figures, in one exact line both the joiner and the cure's seat
+    use; the cure's seat proves the order does not matter on 120 births, or stops.
+  - **"THE POPOVER TOO, ONE RULE" (DESC-EYE 2).** The guarantee is about the players' page wherever it prints a
+    house; the rule lives in one shared reader, with a census of every place that prints a house's description.
+  - **"JOIN AS BUILT, DECLARE WHEN READ".** This REPLACES the chair's own rule that nothing is pushed as a join
+    before the word "FOURTH JOIN LIST". The join is made now on its own branch, one BUILT lane at a time in the order
+    rehearsal 4A proved, while the readers read the same tips. The chair DECLARES the join only when every lane on it
+    is read; a reader's amendment arrives as one more commit on its lane. The working line does not move before that.
+    Reason: the reads and the join each take hours and do not depend on each other; a join branch is not a landing.
+- **T-5 SEATED THIS ROUND:**
+
+| Seat | Session | Branch | Its work |
+|---|---|---|---|
+| VEIL-CURE (Opus, high) | session_01ACmDYagTti9PsapBUQuvf8 | `lane/veil-cure-2026-12-06` (new, from the third join) | merges FIGURES BUILT and the veil guard; makes the guards whole, red first; builds the cure; a trial merge of the screen feed in scratch must turn the export test's whole-file arm green |
+| DESC-EYE 2 (Opus, high) | session_01ACmDYYSGK9RXm6mibtUKmF | `lane/desc-eye-2026-12-06` | "THE POPOVER TOO, ONE RULE" |
+| READER CLOSE 4 (Opus, max) | session_01ACmDYYHeQUYaxv3Fdy6Ni9 | `lane/reader-close-2026-12-04` | reads R5 the figures, R6 the description eye, R7 the price names' cure |
+| READER CLOSE 5 (Opus, max) | session_01ACmDYYeu5fWZixXQCo5qMy | `lane/reader-close-b-2026-12-06` (new) | reads R8 the players' files and the players' feed with the map share, R9 the page's own chronicle at three heads |
+| JOINER 5 (Opus, high) | session_01ACmDYZXtgTrCVc22n1krEc | `lane/fourth-join-2026-12-06` (new, from the third join) | the fourth join's first six lanes: pdf-foot, price-names, log-mask with its door and its pin, figures, player-files, screen-feed |
+
+  `player-files` was parked to take the figures tip; the join is where it does. The veil guard does not join by
+  itself: the cure's lane carries it. The look is not on this join. The video lane (SCRUB) is not on it either: the
+  film's decision is the owner's.
+- **T-6 FOR THE OWNER'S ONE LIST, added here:** the neighbours' rows (marks with a key, or words in the rows); what a
+  house's hidden description does on two surfaces that do not read a share's eye (by message); one limit of the
+  cure's reach that stays inside his named limit V-BAR (6) (by message; closing it there would be a migration); the
+  letter-case rule for a hidden power's name (his veto); the amended shared-name reading (his veto); what happens to
+  a share stored before the screen feed's cure (it is re-made when its owner saves it from a loaded editor; nothing
+  else re-makes it; the hosted database is his alone).
+- **T-7 THE WEBSITE STUDY:** every planned viewing is done (447 pages on 21 sites by the study's browser; 80 page
+  views on seven sites first-hand). Filed at 8d5667d37f: the viewing notes, the readings R1 to R6, the tables, the
+  tools. OWED, in this order: the list of machine-made signs in its second version (the reading R4 corrects the
+  first) and the counter mended to it; our own pages and our generator's stock words measured by it; the cross-site
+  tables (page kind by site, the journey, what each site leaves out, the generator's controls side by side); then the
+  ROADMAP, page by page, with a "take out" list beside every "add", a truthful statement of how the towns, the
+  pictures and the film are made, and sample pages for the owner before anything is built.
