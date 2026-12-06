@@ -160,6 +160,24 @@ describe('organic craft — the phase-2 sample set', () => {
     expect(SAMPLES.slice(0, 5).every((s) => !s.note)).toBe(true); // the five approved screens carry no note and gain none
   });
 
+  // THE FIRST-VISIT CARDS LEAVE THE LOOK (the sixteenth chair, 2026-12-06, under the owner's deferral: the three
+  // first-visit teaching cards are removed from the product by another lane). No look page draws them, their dismiss verb
+  // or a slot for them, and the look's sheet styles neither.
+  it('no look page carries the first-visit teaching cards, their dismiss verb or a slot for them', () => {
+    const CARDS = ['Why this town hangs together', 'Why this is a session', 'Where hooks come from', 'Got it ×'];
+    const look = readFileSync(resolve(process.cwd(), 'src/components/organic/samples/look/look.css'), 'utf-8');
+    const frame = readFileSync(resolve(process.cwd(), 'src/components/organic/samples/look/LookOverview.jsx'), 'utf-8');
+    const carried = [];
+    for (const s of SAMPLES.slice(5)) {
+      const doc = readFileSync(resolve(DIR, `${s.id}.html`), 'utf-8');
+      for (const w of [...CARDS, 'lk-callouts', 'lk-dismiss']) if (doc.includes(w)) carried.push(`${s.id}: ${w}`);
+    }
+    for (const w of ['lk-callouts', 'lk-dismiss']) if (look.includes(w)) carried.push(`look.css: ${w}`);
+    for (const w of [...CARDS, 'callouts', 'CALLOUTS', 'first-visit']) if (frame.includes(w)) carried.push(`LookOverview.jsx: ${w}`);
+    expect(carried).toEqual([]);
+    expect(SAMPLES.slice(5).length).toBeGreaterThan(30); // the walk read every look page
+  });
+
   it('each fixture is a self-contained doc: inlined fonts, org vars, and both stylesheets', () => {
     const doc = buildDoc(SAMPLES[0]);
     expect(doc.startsWith('<!doctype html>')).toBe(true);

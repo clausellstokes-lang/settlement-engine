@@ -147,8 +147,8 @@ export const SECTION_LIST_SCRIPT = `(function () {
 })();`;
 
 /**
- * An F3 page: the frame as S1 draws it (the header bar with L4's verbs, the search slip, the tab strip, the foot; no
- * first-visit callouts), the Systems group's Economics tab on, and the sheet: the list in its margin, the select at the
+ * An F3 page: the frame as S1 draws it (the header bar with L4's verbs, the search slip, the tab strip, the foot), the
+ * Systems group's Economics tab on, and the sheet: the list in its margin, the select at the
  * head of the tab, and the proving ledger exactly as rendered (`ledgerHtml`, the F2 pages' render). `list` false draws
  * the sheet with no list (the R9 comparison is also the address `?list=none`).
  */
@@ -160,7 +160,7 @@ export function F3Page({ townId, title, ledgerHtml, list = true }) {
   return (
     <SampleSheet title={title}>
       <div className="lk-f3 lk-f3--a">
-        <LookFrame town={town} o={o} tab="economics" group="systems" f1 callouts={false}
+        <LookFrame town={town} o={o} tab="economics" group="systems" f1
           barExtra={heads.length > 0 ? <Jump heads={heads} where="bar" hidden /> : null}>
           <Surface className="lk-f3-sheet">
             {heads.length > 0 && <SectionList heads={heads} name={name} />}

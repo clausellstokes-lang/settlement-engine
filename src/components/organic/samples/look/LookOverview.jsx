@@ -1,4 +1,4 @@
-import { LookPage, SampleSheet, SampleNote, Forms, SheetHead, SectionHead, Entry, ClerksWord, CommaLine, FieldList,
+import { LookPage, SampleSheet, SampleNote, Forms, SheetHead, SectionHead, Entry, ClerksWord, CommaLine,
   IndexTabs, Verb, LookRule , SituationRegister, Quotation} from './LookPrimitives.jsx';
 import { TOWNS, nodeOf, ownRuns, runsOf, wordsOf, hasFlag } from './townWords.js';
 import { landing } from '../../../../copy/landing.js';
@@ -7,7 +7,7 @@ import { landing } from '../../../../copy/landing.js';
  * S1 · THE FRAME WITH OVERVIEW (the LOOK SAMPLES seat, 2026-12-05). The quiet page under the dark header bar and the purple
  * launch skin, which stay by the owner's rulings. Every word on the page is the fixture town's printed Overview, except the
  * frame's own words (read from the source at this lane's tip: OutputContainer's tab labels, the header bar's verbs, the
- * search slip, the first-visit notes of src/copy/en.js, the foot's two verbs), which the sample's note names.
+ * search slip, the foot's two verbs), which the sample's note names.
  */
 
 /** The live Overview, read from its outline into the blocks it prints, in its order. */
@@ -132,13 +132,7 @@ function OverviewPage({ o }) {
   );
 }
 
-const CALLOUTS = [
-  ['Why this town hangs together', 'The captain is corrupt because the wall fund is short. Towns hang together when their problems explain each other.'],
-  ['Why this is a session', 'If the salt road closes, this town runs out in 11 days. That’s a session. Supply chains aren’t flavor, they’re fuel.'],
-  ['Where hooks come from', 'This hook came from the tension above, not a random table. That’s the difference between a simulator and a roller.'],
-];
-
-export function LookFrame({ town, o, children, tab = 'overview', group = 'summary', f1 = false, callouts = true, barExtra = null }) {
+export function LookFrame({ town, o, children, tab = 'overview', group = 'summary', f1 = false, barExtra = null }) {
   const groups = Object.entries(town.frame.groups).map(([id, g]) => ({ id, label: g.label }));
   // F3 (the section list, 2026-12-06) draws the frame round the Systems group's Economics: its sub-tabs are the group's own,
   // in the live order (OutputContainer :: TAB_GROUPS, the fixture's frame.groups), each under its live label.
@@ -167,8 +161,6 @@ export function LookFrame({ town, o, children, tab = 'overview', group = 'summar
       <div className="lk-page lk-page--frame oc-surface" data-look-page="">
         <input className="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly />
         <IndexTabs groups={groups} active={group} tabs={subs} activeTab={tab} />
-        {callouts && <div className="lk-callouts"><FieldList rows={CALLOUTS.map(([label, value]) => ({ label, value }))} /></div>}
-        {callouts && <p className="lk-dismiss"><Verb>Got it ×</Verb></p>}
       </div>
       {children}
       <div className="lk-page lk-page--frame oc-surface lk-frame__foot" data-look-page="">
@@ -187,7 +179,7 @@ export default function LookOverview({ townId, f1 = false, part }) {
   // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
   const note = (
     <SampleNote title={`S1 · The frame with Overview · ${o.name} (${townId}), the owner's page, a pipeline-born fixture town`}>
-      <p>The page's words are this town's printed Overview (the fixture's outline, every fold opened). The frame's words are read from the source at the lane's tip, not the fixture: the header bar's verbs, the search slip, the tab labels, the three first-visit notes (src/copy/en.js), and the foot's two verbs (the save verb from the house copy, src/copy/landing.js). The arrow painting above and the site's footer below are unchanged and are not drawn here.</p>
+      <p>The page's words are this town's printed Overview (the fixture's outline, every fold opened). The frame's words are read from the source at the lane's tip, not the fixture: the header bar's verbs, the search slip, the tab labels, and the foot's two verbs (the save verb from the house copy, src/copy/landing.js). The arrow painting above and the site's footer below are unchanged and are not drawn here.</p>
       <p>Below the page: the sheet head in two orders, the situation register's rating in three forms, and the heads in sentence case (each vetoable). The page itself uses today's order, the word alone and today's heads.</p>
     </SampleNote>
   );
