@@ -8,8 +8,8 @@
  * ⚰ THE 'style' STAGE (AI style overhaul) WAS RETIRED HERE — ODQ §763.2, Q-STYLE arm 2.
  * The ONE DOOR's matching destination + cue row went in the SAME act (see the intent
  * fore-stage under src/domain/intent/, and its pins), because this shell falls back to
- * STAGES[0] for an unknown stage id: leaving the route behind would have mis-routed every
- * map-style prompt to the Content panel silently, without ever reddening.
+ * its first open stage for an unknown stage id: leaving the route behind would have
+ * mis-routed every map-style prompt to that panel silently, without ever reddening.
  * ⚠ This shell may not NAME the router module — a prevention guard in
  * tests/components/surveyorProposalCard.test.jsx keeps the router reachable from exactly
  * one component, and it matches the bare module token in comments too.
@@ -42,8 +42,10 @@
  * feature's door is closed keeps its tab, and its body is THE DOOR (UnderDevelopment.jsx),
  * mounted here in the body's place, so the stage's own chunk is not fetched. Content takes
  * the custom-content door, Run the realm door, and Build routed to its realm scope the realm
- * door. Because an unknown stage id falls back to STAGES[0], a routed prompt can only land on
- * a door or on an open stage, never on a closed stage's controls.
+ * door. A prompt routed to a closed stage lands on that stage's door. Asked for no stage, or
+ * for an id it does not know, the workshop opens on its FIRST OPEN stage (openingStage below;
+ * with every door open that is the first stage), never on a door and never on a closed
+ * stage's controls.
  */
 
 import { Suspense, useCallback, useState } from 'react';
@@ -246,8 +248,20 @@ export function stageDoor(stageId, scope) {
   return null;
 }
 
-export default function SurveyorWorkshop({ open = false, onClose, initialStage = 'content', initialPrompt = '', initialScope }) {
-  const [stage, setStage] = useState(initialStage);
+/**
+ * The stage the workshop opens on: the stage asked for when the workshop knows it (a
+ * closed one shows its door), else the first stage, in STAGES' order, whose door is open.
+ * Asks the registry and nothing else.
+ * @param {string|undefined} initialStage
+ * @returns {string}
+ */
+export function openingStage(initialStage) {
+  if (STAGES.some((s) => s.id === initialStage)) return initialStage;
+  return (STAGES.find((s) => stageDoor(s.id, undefined) === null) || STAGES[0]).id;
+}
+
+export default function SurveyorWorkshop({ open = false, onClose, initialStage, initialPrompt = '', initialScope }) {
+  const [stage, setStage] = useState(() => openingStage(initialStage));
   const { anchorLabel } = useSurveyorContext();
   const isMobile = useIsMobile();
 

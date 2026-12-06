@@ -6,7 +6,8 @@
  * Guaranteed while a door is closed: each stage whose feature is closed keeps its tab and
  * shows the door (the two words) in its body's place, none of its controls, and its lazy
  * body is never imported; the Build stage offers no Realm scope; a prompt routed to a
- * closed stage or scope lands on that door. With the doors opened by the one helper
+ * closed stage or scope lands on that door; asked for no stage or an unknown one, the
+ * workshop opens on its first open stage, never on a door. With the doors opened by the one helper
  * (tests/helpers/openDoors.js), every stage and scope mounts what it mounted before.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -154,12 +155,21 @@ describe('closed: the workshop keeps every tab and puts the door in each closed 
     expect(imported('CustomContentPanel')).toBe(0);
   });
 
-  test('an unknown stage id falls back to the first stage, which is its door, never a working stage', async () => {
-    const SurveyorWorkshop = await loadWorkshop();
-    render(<SurveyorWorkshop open initialStage="style" initialPrompt="reskin the map" />);
-    await waitFor(() => expect(doorOf()).not.toBeNull());
-    expect(doorOf().getAttribute('data-under-development')).toBe(DOOR.CUSTOM_CONTENT);
-    expect(imported('CustomContentPanel')).toBe(0);
+  // THE OPENING STAGE (the chair's ruling on DOORS 5's build): asked for no stage, or for an
+  // id the workshop does not know, it opens on its FIRST OPEN stage, never on a door.
+  test('asked for no stage, or an unknown one, the workshop opens on its first open stage (Build), not a door', async () => {
+    for (const props of [{}, { initialStage: 'style', initialPrompt: 'reskin the map' }]) {
+      H.importerCalls = [];
+      const SurveyorWorkshop = await loadWorkshop();
+      render(<SurveyorWorkshop open {...props} />);
+      const label = JSON.stringify(props);
+      expect(await screen.findByTestId('stage-construct'), label).toBeTruthy();
+      expect(doorOf(), label).toBeNull();
+      expect(tab('Build').getAttribute('aria-pressed'), label).toBe('true');
+      expect(tab('Content').getAttribute('aria-pressed'), label).toBe('false');
+      expect(imported('CustomContentPanel'), label).toBe(0);
+      cleanup();
+    }
   });
 
   test('a prompt routed to a closed stage or scope lands on that door', async () => {
@@ -216,6 +226,19 @@ describe('opened by the helper: every stage and scope mounts what it mounted bef
       expect(tabs()).toEqual(TABS);
       // Anti-vacuity for the closed arms' import counts: an opened body's importer is counted.
       expect(importedAny(), stage).toBe(1);
+      cleanup();
+    }
+  });
+
+  test('asked for no stage, or an unknown one, the workshop opens on its first stage, Content, as before', async () => {
+    for (const props of [{}, { initialStage: 'style', initialPrompt: 'reskin the map' }]) {
+      H.importerCalls = [];
+      const SurveyorWorkshop = await loadWorkshop();
+      render(<SurveyorWorkshop open {...props} />);
+      const label = JSON.stringify(props);
+      expect(await screen.findByTestId('stage-content'), label).toBeTruthy();
+      expect(doorOf(), label).toBeNull();
+      expect(tab('Content').getAttribute('aria-pressed'), label).toBe('true');
       cleanup();
     }
   });
