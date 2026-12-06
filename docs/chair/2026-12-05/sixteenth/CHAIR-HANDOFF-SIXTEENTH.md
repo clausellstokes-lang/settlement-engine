@@ -3313,3 +3313,160 @@ background of what the text is in front of".
   this branch with its README (the face, its licence, the look):
   `docs/chair/2026-12-05/sixteenth/doors/lettering/under-development.svg`. Whether a page needs the dark panel is
   settled by the builder's measure on the real pages (brief 124's rule). Seen in one headless browser only.
+- **W-136 DOORS 1 CLOSED `DOORS 1 BUILT` AT 1cdf61283b (21:24 UTC): PART 1 ACCEPTED AS BUILT; ITS CENSUS RULED ROW BY ROW; THE DRAW RULED IN PART; THREE BUILDERS (written 21:31 UTC).**
+  - WHAT IT BUILT: the registry (`src/lib/underDevelopment.js`: four names, one question, code only), the door
+    (`src/components/UnderDevelopment.jsx`), the four mounts, 37 tests and ten plants (D-1 to D-10), one re-cast. The
+    upgrade pitch on a click of Realm does not fire while the door is closed. It edited no closed feature. ACCEPTED AS
+    BUILT, subject to what it left and to a reader.
+  - WHAT IT LEFT (its line, 145k by its own count): the pictures; the gold's contrast measured in a browser (it set
+    the door on a plain panel of the darkest ground on all four pages, by arithmetic); the Account page's export and
+    deletion proved unchanged; the visitor's network log; `tests/lint`, `tests/security` and the build with its size
+    gate; the re-casts under `tests/ui` and `tests/hooks`; PART 1b (the take-down on the Account page), not started.
+    `tests/components` whole: the base's five reds by name, and one more (`silentFamilyRenders`) not yet laid.
+  - ITS E2E ROW STOPPED, RIGHTLY: five specs reach the Realm and no switch was added. RULED: its offer is accepted. A
+    spec-side double on the dev server serves the registry with no closed door; nothing a production build can carry.
+  - THE CENSUS (`docs/chair/2026-12-05/sixteenth/doors/CENSUS.md` on the lane, 56 rows; two held back by message).
+    W = withheld while its door is closed. B = the same two words beside it. L = left. THE RULE OF A ROW WITH TWO
+    DOORS: a mark shows while either is closed; a control returns only when every door it needs is open.
+    - W: 1 (built), 2, 3, 5, 7 (the page's own entry stays), 8, 9 (the teaser and its upgrade: ruling 3 of W-127),
+      11, 12 (the stored value untouched), 13, 14, 15, 16, 17, 18, 19, 23 (the stored value untouched), 27 (through
+      18), 28.
+    - B: 4, 20, 31, 33, 34, 35, 36, 37, 41, 42, 43, 44 (its heading), 46 (its heading), 47 (the section's head), 48
+      (the sentence's end), 50, 51.
+    - BOTH: 6 (the button W, the text B); 40 (B beside the waypoint and the heading; the control that sells the paid
+      tier there W); 45 (the link W, the sentence B); 30 (the sentence that sells closed features W; the meter and its
+      own quota words stay); 38 (B, AND a task whose door is closed cannot be started or priced into a run).
+    - A WORD CHANGED, the chair's to rule when listed: 10 (the sentence names the page where a campaign is in fact
+      made, once the builder has confirmed it in the code); 39 (the search description loses the clause that sells a
+      closed feature).
+    - L: 24, 25, 26, 29, 32, 49, 52, 53, 54, 55, 56. The three parts of the Realm that an open page mounts to SHOW a
+      town's own stored data stay as they are: a town already made keeps what it has.
+    - THE TWO ROWS HELD BACK (by message): each is a place outside a closed page where the closed feature can still
+      be worked. RULED: each takes its door. The owner's words are "It should not work."
+    - THE MARK: one small inline component, the two words from the door's own copy key, asked of the registry, in the
+      text of the line it stands beside, legible on its ground (4.5 to 1 or better), never under the phone's floors.
+      One table lists every withheld and every marked place with its door; a walker holds the table to the code.
+      Reopening a door removes its marks and returns its controls with no other change.
+  - THE DRAW (`DRAW.md` on the lane): no one seam; five paths take custom content and one reads Create's switch.
+    RULED, while the custom content page is closed: (A) a generation and a whole-town re-roll take no custom content
+    and no content tunables, AND THE VANILLA STAMP IS KEPT, so no stored figure moves; Create's switch is withheld and
+    its stored value untouched. (D) a town made by Instant World or inside a campaign: the same answer, by the same
+    one helper, wherever an open page can reach it. (E) an edit after generation offers no custom thing: the pickers
+    are withheld; what a town already carries stays and shows. ONE helper answers "may a town draw on custom content
+    now"; a walker lists every reader of the library as DRAW or DISPLAY and fails on one it does not know. (B) and
+    (C), a re-derivation and a section's regeneration: NOT CHANGED YET. Measured first, by execution, on a town that
+    carries custom content: kept, dropped or moved. Ruled with the engine reader's row for the same act, because the
+    release's client re-derives through the service.
+  - NOT ACCEPTED FROM IT: "a lazy split behind the door". A chunk in a build can be fetched whether or not a page
+    mounts it; whether a closed feature's code leaves the build is a later ruling on a measure (W-133).
+  - THREE BUILDERS, three branches, no file shared between two of them: DOORS 2 on `lane/doors-2026-12-06`
+    (session_01ACmDYaHVXJ6uVYwmNVSmnE, seated 21:29 UTC; brief 127): the lettering, the take-down on the Account
+    page, the pictures and the contrast, the proofs left, the gates, the end-to-end double. DOORS 3 on
+    `lane/doors-cures-2026-12-06`: the census's rows but those of custom content. DOORS 4 on
+    `lane/doors-draw-2026-12-06`: the draw and custom content's rows (9 to 17 and one held back). The two last are
+    seated when their branches exist; each brief names its rows from this entry.
+- **W-137 THE CENSUS'S BUILDERS SEATED, AND TWO LINES OF W-136 CORRECTED (written 21:54 UTC).**
+  - CORRECTED: W-136 said "no file shared between two of them". The copy registry is shared: each builder changes
+    only its own rows' strings there, in place. And W-136's ruling (D) is NARROWED: a campaign pins its content at its
+    birth, so a gate there would outlast the closure. (D) is measured first, with (B) and (C), and ruled after.
+  - THE SPLIT, by file, so that a builder's line holds (a builder reads whole every file it changes):
+    DOORS 3 (session_01ACmDYXbySafKa2kaAfNySv, 21:42 UTC, `lane/doors-cures-2026-12-06`): THE MARK, the sites
+    walker, and the pages that sell (rows 30, 31, 33 to 41). DOORS 4 (session_01ACmDYXztLFbgQx3gttBxFs, 21:45 UTC,
+    `lane/doors-draw-2026-12-06`): the draw's path A and rows 9 to 17; paths B, C and D measured. DOORS 5
+    (session_01ACmDYadLczQGBKErFGUfRv, 21:47 UTC, `lane/doors-works-2026-12-06`, cut from 1cdf61283b): the two rows
+    held back and the working pages' rows 2, 3, 7, 8, 18, 19, 23, 28, and two words of W-138. IN THE DOORS' INBOX, for
+    the next free seat, cut from the mark's commit: the Guide's and About's rows (4, 5, 6, 20, 42 to 48, 50, 51).
+  - THE MARK, as briefed: a new leaf, `UnderDevelopmentMark({ doors, ground })`; nothing while every named door is
+    open; else the two words of the door's copy key as real text, in the line's own face and size, italic, the
+    theme's gold for text on its ground, 4.5 to 1 or better measured at each site, never under the phone's floors,
+    never split, no icon, box, pill, tooltip or link. Where one bullet names an open thing and a closed thing, the
+    bullet is split at its joining word and only the closed line is marked; every split is listed for the chair.
+    BUILT FIRST: `MARK BUILT` at 748421724a (21:50 UTC), not yet read.
+  - ONE TABLE PER BUILDER, ONE WALKER: each adds `tests/helpers/doorSites/<name>.js` (`DOOR_SITES`: file, doors,
+    cure, what). The walker (DOORS 3's) reads them all: every row's file asks the registry or mounts the mark or the
+    door, and every file that does so is a row or one of DOORS 1's mounts. No builder edits the registry, the door
+    component, the helper, the end-to-end specs or a closed feature.
+  - A THIRD STAGE OF THE SURVEYOR, read by the chair in the code: its Build stage has a Realm scope. That scope is
+    withheld while the Realm is closed; its Settlement scope is unchanged. With the two rows held back, the two
+    priced tasks of row 38 cannot be started while their doors are closed.
+- **W-138 ENGINE CHECK 1 CLOSED `E1 AMEND` AT d96fd003fa (21:41 UTC): G1 STANDS, G2, G3 AND G4 AMEND. RULED.**
+  - ITS STAND-IN: two builds of 582b51b569 made with the switch on, served locally, talking to the service's real
+    handlers run behind a local server with a recording stand-in for the database. It proves nothing of the
+    platform's own header handling, of real sign-in, or of the hosted database.
+  - G1 (a client built with the switch on carries no generator): STANDS, by every chunk's source list and a scan
+    of generator-only strings. The shared helpers the design already records still ship (it counted 21 by source
+    map; the chair's count by rendered module was 27; one list is owed before the declaration).
+  - G2 (the service answers what the local engine answers): AMEND, as expected: the committed bundles are stale.
+    A CORRECTION OF W-133: the chair's fresh figures there are WITHDRAWN. They were measured in a worktree whose
+    `node_modules` is a link, and the bundler then lists one of its 498 inputs by a path through that link
+    (CONFIRMED in the chair's own meta file); the hash covers paths. The reader's three rebuilds of the same tree
+    in a clean checkout are byte-equal: sourceHash 8eb470a185dfdc2e, engineVersion 397547f2d0b01f6e at
+    582b51b569. THE RULE: an edge bundle is rebuilt only in a clean checkout with its own install. With fresh
+    bundles the replay holds the bundle equal to the local engine on 525 and 360 rows; the stored fixture of 525
+    rows is stale for the local engine too and joins the signing list.
+  - G3 (every flow on an open page works through the service or says plainly that it does not): AMEND.
+    (i) RULED under the owner's rule that the pages promise nothing: the refusal's rubric 'Not in this build yet'
+    becomes 'Not in this build' and its 'cannot yet make' becomes 'cannot make' (DOORS 5, its own commit; the
+    owner's to veto with every wording). (ii) The three paths a build without an engine cannot serve show a
+    visitor the launch pill. All three sit behind closed doors today, so nothing is changed now: each closed
+    feature's file is left alone by the owner's word. BEFORE A DOOR REOPENS in a build made with the switch on,
+    its path says its one plain sentence to every account. (iii) THE LAUNCH PILL ITSELF ("Available at launch")
+    is the owner's own order of 2026-11-09 for what is sold. His later order removes every promise. The chair
+    does not choose between two of his orders: the pill stays as he ordered it, and the question goes to him.
+    (iv) CONFIRMED by the reader in the code, not run: in a build made with the switch on, a generation that
+    would carry custom content is refused, and Create's switch reads as on when unset. So DOORS 4's gate on path
+    A is the release's, not only the doors'. (v) BY THE CODE (the refusal's own three reasons, read by the
+    chair): in such a build a town cannot be made with a neighbour active, nor inside a campaign; each says so in
+    one sentence. Not run by this reader. TOLD TO THE OWNER as a cost of his order; his order stands.
+  - G4 (the service serves a visitor within its limits and keeps of a call only what its header names): AMEND,
+    the particulars by message. Three cures in the function's limits and in what it says it keeps, for a builder
+    not yet seated; the Privacy page's lines on what the service keeps go to the legal read's rows, the owner's.
+  - RUN GREEN on fresh bundles: the absent-engine test's source and built arms, the replay, the freshness and
+    reproducibility files, the service's core and store parity. RUN AS A PERSON: forging and re-forging as a
+    visitor, the two section re-rolls on a saved town, the rate limit's sentence, the offline sentence.
+  - NOT RUN (its line): five of the eleven flows and parts of two. To a second reader, with three additions: a
+    town born with custom content, re-derived; a town at a campaign's birth; a town with a neighbour.
+  - FOR THE DEPLOY'S ORDER: the Preview deployment used for the trial must be one the function's origin rule
+    admits (the reader names the admitted shape by message).
+- **W-139 FEED-CURE 4 CLOSED `FEED-CURE 4 STOP H` AT 70e9bae72c (21:41 UTC): A RIGHT STOP. D PROVEN, W2 BUILT.**
+  - H STOPPED ON ITS MEASURE, no product file changed: the guarantee fails on one road in one form, and the cause
+    is in the projection, not in the file made for players. The particular is a NAMED LIMIT kept by message. The
+    cure is the projection's; it is ruled by message to the lane's next builder, and the served record's twin
+    goes to the server lane after unit K.
+  - D, THE TOWN SCENE'S GOLDEN MOVES BY ONE CAUSE: green before unit M's commit, red at it and at the tip on the
+    same 28 rows (player and public); the 18 owner's rows match the parent by hash; every projection at the tip
+    equals M's. One cause, as the rule asks. Not re-recorded: on the signing list.
+  - W2 BUILT: the arm counts every reference to the projection, not only calls. Plants #183 to #188, one per form
+    the old arm missed. Not yet entries of the mutation sweep: to the next builder.
+  - G: the three first-paint figures and the two worker figures named at parent and tip (raw unmoved; gzip and
+    Brotli by 7 and 32 bytes); the base is over its ceilings, as the signing list holds. `tests/domain` 8 red and
+    `tests/lint` 23 red, the same on the parent, title for title; `tests/security` green.
+  - NEXT, NOT YET SEATED: FEED-CURE 5 (H's cure; the rumour's id; the walkers' rule for three arms; W2's plants
+    into the sweep), then a reader, then step 13.
+- **W-140 DOORS 2 CLOSED `DOORS STOP D` AT 0c700b19c6 (21:52 UTC, its line). THE LETTERING ACCEPTED; THE TAKE-DOWN NOT.**
+  - A, THE LETTERING: ACCEPTED AS BUILT, subject to a reader. The chair's outlines drawn inline as one image,
+    named once; 520 px at a desk, 300 px on a phone, never wider than its box (shown in a 330 px box); the path
+    data in a module only the door imports; off first paint (raw unmoved; gzip down 3 bytes, Brotli up 140:
+    named, not re-recorded). One selector of the door's test changed from "no drawing" to "exactly one, the
+    lettering": accepted, the arm still holds that nothing but the words is drawn.
+  - C, THE GROUND, RULED BY ITS MEASURE: the gold is 7.61 to 1 on the panel on all four pages and 1.27 to 2.33 to
+    1 on each page's own ground. THE PANEL STAYS on all four.
+  - B, THE TAKE-DOWN: NOT ACCEPTED AS BUILT. It listed a person's party links with one control that rotates a
+    link. RULED: rotating is not a take-down and leaves the Account page; it mints a new link while sharing is
+    closed. The server already ends both kinds of share (read by the chair in migrations 168 and 059; the builder
+    verifies each on the local chain first): one function ends a party link and leaves the map private, one ends
+    a gallery listing. No migration and no new server function. The section lists every shared map and campaign
+    of the person's and gives each one control that ends that sharing, confirmed first, in the chair's words
+    (brief 132; the owner's to veto). DOORS 6 SEATED 21:53 UTC (session_01ACmDYWyPkvvgRo3zqATFyR), with the
+    Account pictures and the lettering face's row in the notices.
+  - G3 CONFIRMED (the Account page's export and deletion: 12 files, 131 of 131). G5: at each door no request left
+    the page and no chunk of the feature was fetched on the tab clicks; that no data is requested is PLAUSIBLE
+    only (the local build has no backend).
+  - LEFT, IN THE DOORS' INBOX for the seat after DOORS 6 on that branch: the re-casts under `tests/ui` and
+    `tests/hooks`, the end-to-end helper and its five specs, the gates whole.
+- **W-141 SERVER-VEIL 6 SEATED 21:50 UTC (session_01ACmDYWWUGL2wCwDKQ3VNmL) ON `lane/server-veil-2026-12-06` AT b76253a2a5.**
+  Unit L first, measured before anything changes, then unit K, as W-134 ruled. Unit L's guarantee as briefed: on
+  every served road a read through 217 takes no more than a quarter over the same read through 216, as a median at
+  64 and at 570 public rows; no served call runs without end; no answer moves by a byte. Where the mask's own work
+  on a record that hides a power is more than a quarter, the builder says so with the mask's measure and the chair
+  rules. Its measuring scripts are committed this time, for the next reader.

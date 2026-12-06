@@ -1,4 +1,4 @@
-# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 21:23 UTC)
+# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 21:55 UTC)
 
 This is not a stop order. It was written because this account's seven-day usage limit showed a warning at
 09:35 UTC on 2026-12-06 (it resets at 23:00 UTC on 2026-12-12). If the limit stops the account before the work
@@ -22,7 +22,45 @@ rules on each step.
 
 ## Where the release stands
 
-### THE STATE AT 21:23 UTC ON 2026-12-06 (W-127 to W-135). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
+### THE STATE AT 21:55 UTC ON 2026-12-06 (W-136 to W-141). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
+
+**SEVEN SEATS AT WORK.** Each reports by its final message and its STATE file; the watcher fires on a closing word.
+
+| seat | session | branch | what it does | when it closes |
+|---|---|---|---|---|
+| JOINER 8 | session_01ACmDYZ93kfG4WoU4S8EiNm | `lane/fourth-join-2026-12-06` (582b51b569) | step 12's gates | rule the step; later steps by message, or JOINER 9 |
+| FIGURES 8 | session_01ACmDYWsYJ75YdzbV9xswNp | `lane/figures-2026-12-05` | unit 6: `kind` measured, the guard arm, the gates, plants #162 to #167 | a reader of unit 6, then step 14 |
+| DOORS 3 | session_01ACmDYXbySafKa2kaAfNySv | `lane/doors-cures-2026-12-06` | the mark (`MARK BUILT` 748421724a), the sites walker, the pages that sell | view its pictures; rule the mark's look, every split bullet and wording |
+| DOORS 4 | session_01ACmDYXztLFbgQx3gttBxFs | `lane/doors-draw-2026-12-06` | the draw's path A (the release's: W-138 iv), rows 9 to 17, paths B, C, D measured | rule B, C, D with the engine's second reader |
+| DOORS 5 | session_01ACmDYadLczQGBKErFGUfRv | `lane/doors-works-2026-12-06` | the Surveyor's stages and scope, rows 2, 3, 7, 8, 18, 19, 23, 28, the refusal's two words | view its pictures; the door's fit in the workshop is checked at the join |
+| DOORS 6 | session_01ACmDYWyPkvvgRo3zqATFyR | `lane/doors-2026-12-06` (from 0c700b19c6) | the take-down completed (W-140), the Account pictures, the face's notice | rule every string as built; then the proofs seat on this branch |
+| SERVER-VEIL 6 | session_01ACmDYWWUGL2wCwDKQ3VNmL | `lane/server-veil-2026-12-06` (from b76253a2a5) | unit L (the cost of 217), then unit K (the grants) | SERVER-VEIL 7 (H, I, J), then one reader of 217 whole |
+
+**CLOSED SINCE 21:23 UTC:** DOORS 1 (W-136: the doors accepted as built; the census ruled row by row), DOORS 2 (W-140: the
+lettering accepted, the panel stays, the take-down not accepted), ENGINE CHECK 1 (W-138: one guarantee stands, three
+amended), FEED-CURE 4 (W-139: a right stop on H; the scene's golden one cause; W2 built).
+
+**THE INBOXES (ruled, not yet seated).**
+- DOORS: (a) the Guide's and About's rows 4, 5, 6, 20, 42 to 48, 50, 51, on a branch cut from the mark's commit
+  748421724a; (b) after DOORS 6, on its branch: the re-casts under `tests/ui` and `tests/hooks`, the end-to-end helper
+  and five specs, the gates whole; (c) a reader of all the doors, who also measures whether a closed page's code can
+  leave the build and which open pages can start an advance; (d) one join step for the doors' four branches.
+- THE ENGINE: (a) a second reader for the flows not run, with three additions (W-138); (b) a builder for the three
+  cures of the fourth guarantee (particulars in the private file); (c) the five edge bundles rebuilt at the final
+  tree IN A CLEAN CHECKOUT (W-138's rule), by the joiner at the last step.
+- THE FEED: FEED-CURE 5 (W-139), then a reader, then step 13.
+- THE SERVER: SERVER-VEIL 7, the reader of 217, unit 3 after step 14, and the served record's twin of the feed's cure.
+
+**OWED BY THE CHAIR:** private part 17l is NOT YET WRITTEN (the two-build figures; R16a's and R16b's particulars;
+FIGURES 7's find; SHARE 4's timings; DOORS 1's two rows held back and its second guarantee; DOORS 2's by-message
+measures; ENGINE CHECK 1's fourth guarantee; FEED-CURE 4's H), and the owner's updated private file. The pictures
+of DOORS 2 and the mark are not yet viewed by the chair.
+
+**FOR THE OWNER, IN THE CHAIR'S NEXT MESSAGE (check the chat before repeating it):** that a build made with the
+switch on cannot make a town with a neighbour active or inside a campaign, and says so (his order stands); and ONE
+question: whether his "Available at launch" pill stays, now that the pages promise nothing.
+
+### THE STATE AT 21:23 UTC ON 2026-12-06 (W-127 to W-135), KEPT FOR ITS DETAIL; THE BLOCK ABOVE HOLDS WHERE THEY DIFFER.
 
 - THE OWNER'S TWO ORDERS OF THIS EVENING. (1) FOUR DOORS (W-127): the Realm page, Compendium's My Custom Content, the
   Gallery's Maps tab, and the Gallery's Campaigns tab with a campaign's party link each show "Under development" in gold
@@ -186,17 +224,20 @@ override is not used for this release. The order is the owner's alone.
 | `lane/reader-close-e-2026-12-06` | 0db075c8d4 | R11 AMEND, R12 STANDS, R13 accepted in part (W-73); the seat closed at its context line | kept |
 | `lane/reader-close-f-2026-12-06` | 0c652bc934 | R14 given and accepted (W-75); R15 given: AMEND, ruled (W-77); the seat closed at its context line | kept |
 | `lane/reader-close-g-2026-12-06` | ebf5755432 | READER CLOSE 10: R5b given, AMEND, ruled (W-86); the seat closed at its context line | kept; its tools under `g/tools/` |
-| `lane/server-veil-2026-12-06` | b76253a2a5 (SERVER-VEIL 5 closed `SERVER-VEIL 5 BUILT`, W-123; see the block above) | units 1, 2, 4 and 5, unit 4 by the estate's one reader, B0 and B1 (SERVER-VEIL 3, W-104), and unit G, the save guard's grant by name (SERVER-VEIL 4, W-112): all ACCEPTED AS BUILT, subject to R16; SERVER-VEIL 5 seated: unit F (the fold's table) as the plain literal | item 2 above |
+| `lane/server-veil-2026-12-06` | b76253a2a5 and on (SERVER-VEIL 6 at work: units L and K, W-141) | units 1, 2, 4 and 5, unit 4 by the estate's one reader, B0 and B1 (SERVER-VEIL 3, W-104), and unit G, the save guard's grant by name (SERVER-VEIL 4, W-112): all ACCEPTED AS BUILT, subject to R16; SERVER-VEIL 5 seated: unit F (the fold's table) as the plain literal | item 2 above |
 | `lane/reader-close-h-2026-12-06` | 5bff30eef2 | READER CLOSE 11 CLOSED R5c (W-96): 1 and 2 STAND, 3 AMEND (two makers no surface reaches). Past its context line | kept |
 | `lane/reader-close-i-2026-12-06` | 7b7ec0973a | READER CLOSE 12 CLOSED R17a (W-106): on the map share's lane 1 and 2 STAND, 3 AMEND. Past its context line after one read | kept; the next readers start from this branch for their set-up and tools |
 | `lane/reader-close-j-2026-12-06` | 6b4a670dda | READER CLOSE 13 CLOSED R17b (W-124): 1 AMEND, 2 AMEND (the walker), 3 (a) STANDS and the rest not read, 4 AMEND. Past its context line | kept |
 | `lane/reader-close-k-2026-12-06` | 8e324560b8 | READER CLOSE 14 CLOSED R17c (W-125): guarantee 3 as amended AMEND, the pin STANDS. Past its context line | kept |
 | `lane/reader-close-l-2026-12-06` | e4b7000e16 | READER CLOSE 15 CLOSED R16a (W-130): 1 AMEND (units I and J), 2 STANDS, 3 not read, 4 STANDS for the folds. Past its context line | kept |
 | `lane/reader-close-m-2026-12-06` | 901289d056 | READER CLOSE 16 CLOSED R16b (W-134): 1 AMEND and 2 AMEND (unit K), 3 not ruled, 4 STANDS, the cost over the line (unit L). Past its context line | kept; its tools stayed in scratch |
-| `lane/doors-2026-12-06` | 9d0731605c and on | DOORS 1 SEATED 20:49 UTC (W-128), from the join at d7cff3c6d4: the four doors, the take-down on the Account page, the pictures, the census, the draw | its word `DOORS 1 BUILT` or `DOORS STOP <part>`; then the chair's rulings row by row, a reader, a cures builder, a join step |
-| `lane/engine-check-2026-12-06` | 582b51b569 and on | ENGINE CHECK 1 SEATED 21:17 UTC (W-133): the release with the engine switch on, four guarantees, by execution | its word `E1 STANDS`, `E1 AMEND` or `E1 REFUSE` for each |
+| `lane/doors-2026-12-06` | 0c700b19c6 and on | DOORS 1 closed (W-136), DOORS 2 closed at its line (W-140); DOORS 6 at work: the take-down completed | the proofs seat, a reader, the doors' join step |
+| `lane/doors-cures-2026-12-06` | 748421724a and on | DOORS 3 at work (W-137): the mark, the sites walker, the pages that sell | its pictures and wordings ruled; the Guide's branch is cut from 748421724a |
+| `lane/doors-draw-2026-12-06` | 1cdf61283b and on | DOORS 4 at work (W-137): the draw | paths B, C, D ruled after its measures |
+| `lane/doors-works-2026-12-06` | 1cdf61283b and on | DOORS 5 at work (W-137): the Surveyor and the working pages | its pictures |
+| `lane/engine-check-2026-12-06` | d96fd003fa | ENGINE CHECK 1 CLOSED `E1 AMEND` (W-138): G1 stands; G2, G3, G4 amended and ruled | a second reader; a builder for G4's cures |
 | `lane/share-2026-12-06` | 52cb3a959d (SHARE 4 stopped by the owner's order, W-128; its cure unfinished and not accepted) | units 1, 2 and 4 and SHARE 2's two units built and accepted (W-83, W-103); R17a: 3 AMEND (W-106); SHARE 3 CLOSED with `SHARE 3 BUILT`, the amend accepted as built subject to its re-read (W-119); writes no migration | R17c's word (READER CLOSE 14); then step 12 |
-| `lane/feed-cure-2026-12-06` | 668416eef8 (FEED-CURE 4 at work; R17b ruled, W-124; see the block above) | FEED-CURE and FEED-CURE 2 closed, accepted subject to the reader (W-97, W-105); FEED-CURE 3 CLOSED with `FEED-CURE 3 STOP C4`: M, P and W accepted as built, subject to the reader (W-118); FEED-CURE 4 seated: the owed gates, the scene's golden, the walker's references, hidden houses | FEED-CURE 4's closing word; R17b's word (READER CLOSE 13, reading at 90bd07a94e); then step 13 |
+| `lane/feed-cure-2026-12-06` | 70e9bae72c (FEED-CURE 4 CLOSED `FEED-CURE 4 STOP H`, W-139; FEED-CURE 5 not yet seated) | FEED-CURE and FEED-CURE 2 closed, accepted subject to the reader (W-97, W-105); FEED-CURE 3 CLOSED with `FEED-CURE 3 STOP C4`: M, P and W accepted as built, subject to the reader (W-118); FEED-CURE 4 seated: the owed gates, the scene's golden, the walker's references, hidden houses | FEED-CURE 4's closing word; R17b's word (READER CLOSE 13, reading at 90bd07a94e); then step 13 |
 | `lane/one-name-2026-12-06` | e510c3b680 | the owner's order on the live page: a person's own quote prints no byline. ACCEPTED AS BUILT, one measurement owed before it joins (W-71): what the card's head prints for each of the 22 roles the byline carried. The seat is past its context line | a successor for that measurement; a later join |
 | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | the look: the section list on Economics, People, Overview and Institutions, one voice, one name on a card, one form for a label, a card says a thing once; the list marks the last section at a page's end and a run prints its category once (SECTION LIST 3, W-75): all accepted and shown to the owner | his word on what he was shown; the switch on a live tab is not built |
 | `lane/site-defects-a-2026-12-06` | 3676c824e5 | CLOSED (W-72): eleven cures, then a tab title for each address and three small rows, accepted; the sign-in page's tab title amended as ruled (W-71) | a later join; its words table is on the owner's list |
