@@ -2000,3 +2000,58 @@ background of what the text is in front of".
     execution agrees with the chair's: on the chain, as a signed-in owner, a share with the editor's default is
     refused and one without the chronicle section is published.
   - Then unit 4, and one closing report.
+
+### The eighth round, the map share's first seat closed at its line with the census red by finding; two successors seated; the server's builder stopped at its line (14:43 UTC on 2026-12-06)
+
+- **W-83 SHARE CLOSED at b7f1455620, at the chair's order, past its line** (about 410,000 tokens of context against
+  a line of 300,000). Built: unit 1 (measured, W-78), unit 2 (W-82), unit 4. Not started: the channel chips and
+  unit 3 as re-ruled; both rulings reached the seat only at its close (W-85). None of the lane's whole-directory
+  gates was finished there.
+  - UNIT 4 ACCEPTED AS BUILT at c4413eb955, AND RED BY FINDING. The census of players' readers (arm (f) of
+    `tests/security/playerFilesAtRest.test.js`) learned the readers it used to miss: its rows go 12 to 17 (a stored
+    figure, named for the owner). Red first: on the parent, two planted readers went unseen and the census stayed
+    green; with the wider patterns both are seen. On the tree as it stands the census is red on two readers.
+  - RULED: the census stays red, at full strength, until each of the two is cured or proven. No pattern is shrunk
+    and no reader is listed as needing no filter without its proof beside it.
+  - THE TWO FINDINGS, AS GUARANTEES THE CURE MUST HOLD (the particulars by message; private hand-over, 10b):
+    G1, the owner's player view reads what a player would, by the one function the players' files use, and with
+    the player view off the owner's own page is byte-identical; G2, a brief or a slice made for players names no
+    power its settlement's record hides, in any letter case, by the estate's one rule; G3, the DM's briefs and
+    slices do not move; G4, the census is green and whole, and two planted readers turn it red.
+- **W-84 TWO SUCCESSORS SEATED at 14:40 UTC, each with a small scope and a context line of 230,000 in capitals.**
+  - FEED-CURE (a builder; `lane/feed-cure-2026-12-06`, cut from b7f1455620; state
+    `docs/chair/2026-12-05/sixteenth/feed-cure/STATE.md`): the two cures of W-83. Measure first on its own seeds;
+    every other caller of the same reads listed by a scan with its audience; a third kind of reader the census
+    does not see stops the seat for the chair's ruling. Plants from #170.
+  - SHARE 2 (a builder; `lane/share-2026-12-06`, from b7f1455620). UNIT A, the channel chips as W-82 ruled, made
+    exact: both ends named, the type and the two names; one end named, the type and that name; neither, the type
+    alone. UNIT B, THE SHARE PUBLISHES, as W-78 ruled: the chronicle's row leaves the editor's list, the client's
+    section keys and the options the editor hands the snapshot's maker; a persisted list naming it is read without
+    it; the serializer's option, the players' feed at rest and the pages' panel stay. THE GUARANTEE: every snapshot
+    the editor can make, sixteen combinations of its sections, is accepted at publish and at save through the
+    chain, red first on the default; a twin pin holds the client's section list against the chain's own check, with
+    a plant. UNIT C, the lane's gates whole, each red by name and compared with the lane's base. Plants from #160.
+  - ADDED TO UNIT B BY THE CHAIR, THE SAVE AS THE CLIENT MAKES IT. "Accepted at save" is whole only if the update
+    the client sends names no column the table lacks and none its guard refuses. The seat measures the patch
+    column by column on the chain's head. A column the table does not have leaves the patch (a client change, no
+    migration), red first; any other mismatch stops the unit. This takes the row "saving a published map's share
+    details" off the list kept for a defects seat and into this lane.
+  - The two branches change disjoint files, but for the sweep script and the manifest (the plant numbers are kept
+    apart). The joiner takes them as steps 12 and 13. The reader's R17 covers both.
+- **W-85 SERVER-VEIL 2 STOPPED AT ITS LINE** (about 361,000 tokens against 300,000), interrupted by the chair at
+  14:31 UTC. It finishes the six proofs of the name rule's twin (W-77), starts neither amend of R15 and not unit 3,
+  writes its state for a successor, runs `tests/security` and `tests/lint` whole, and closes with
+  `SERVER-VEIL 2 BUILT <sha>, UNIT 4 RULED`. Then, on the same branch, one after the other: SERVER-VEIL 3 for the
+  two amends (the columns of a served row; the fold's table), and a seat for unit 3 (the served shares) once
+  step 9 is in.
+  - A LESSON ON THE ROUTE, CONFIRMED from a seat's own result events. A message sent to a running seat with the
+    ordinary priority waits until the seat's turn ends: SHARE read two rulings only after it had closed, and
+    FIGURES 3 read a message of 08:36 at 13:37. A message sent with the priority "now" interrupts the turn and is
+    read first. CORRECTION: the chair's word to the owner at about 14:19 UTC, that this was not established, is
+    withdrawn; it is established for the ordinary priority.
+  - FROM HERE: a ruling a seat must act on in mid-turn is sent "now" and says which queued messages are void;
+    every brief says a message reaches the seat only at its turn's end; every successor gets a small scope and a
+    context line of 200,000 to 250,000 tokens in capitals. Five seats of this chair have run past their lines.
+- **READER CLOSE 10, R5b IN PROGRESS** (`lane/reader-close-g-2026-12-06` at be04dfab59). As far as pushed:
+  guarantees 1 and 2 read AMEND (they stand on every page road; they do not hold on every players' file), and
+  guarantee 3 (the owner's faces do not move) is pending. Nothing is ruled until its turn ends.
