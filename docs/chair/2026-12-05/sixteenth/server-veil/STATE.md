@@ -297,3 +297,62 @@ c4ccd047d1. Server: 217 read back from the booted chain at c4ccd047d1 (427 publi
   column first, then the row's `data`, which is served only already cut. No players' road reads these fields from an
   uncut record: no client mask added. NAMED, owner-side: `lib/shareImage.js :: settlementToShareSummary` (the owner's
   image of a held record) and `ShareToGallery.jsx :: suggestedTagsFor` (tags offered to the sharer, published by hand).
+
+## B0: BUILT a8f365044 (manifest b40cfed4e) (CONFIRMED unless marked; written 2026-12-06 16:55 UTC)
+- THE RULE: a reference to a power (a conflict's party, a stake's `factionId`, a power event's `targetId`) is read by
+  the estate's one reader before it is compared: `publicSafe.js :: powerRefName` (`factionDisplayNameOf({ faction:
+  ref })`), and 217's twin `_gallery_power_name(jsonb_build_object('faction', ref))`. No new function. A target that is
+  a number now reads as its text on both sides (the parent's server read only a string target).
+
+| proof | result |
+|---|---|
+| the measure | the table above: six sites on each side; four read a reference as stored (three compare by equality, one masks by the substring reading) |
+| red on the parent c4ccd047d1 | the chain file's arm `A REFERENCE IS READ AS A NAME IS (B0)`: 1 of 14 red (a conflict of a padded hidden power kept); green 14 of 14 at a8f365044 |
+| plants (sha256 before and after equal) | client conflicts, stakes, log target read as stored: 3 red; SQL conflicts, stakes (one entry), stakes (an array), log target read as stored: 4 red |
+| 217 read back from the chain (c4ccd047d1 vs a8f365044, md5 of prosrc) | moved `_gallery_public_chronicle_json` 5d114ab8 -> 10e350c0, `_gallery_sanitize_public_json` 139bc05e -> edeb3732; ACLs unchanged; nothing else of 427 moved, none added |
+| `closeHead214` PRESENCE | re-pinned to the root's changed lines (214's lines not carried 13 -> 17): 12 of 12 |
+| the served record, before and after | the 240 (rebuilt as written above; 30 hide a power) served as anon through each tree's own chain on three roads, each road's page cut at rest by each tree's client: byte-identical 240 of 240 on all eight columns (clock fields and the per-boot pseudonym `author_name` zeroed: a first pass differed on every record by that pseudonym alone, read) |
+| tests/security whole (a8f365044) | 2,598: 2,597 passed, 1 skipped, 0 red |
+| tests/lint whole (a8f365044) | 3,473: 22 red = the join's 22 by name (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3: violations 0, stale 4, reads 2193, identities 1551); `ledgerCitationIntegrity` fails to load (no ledger ref: a setup fact) |
+| governing suites outside security and lint (91 files naming publicSafe.js or 217) | 1,915: 2 red, `pdfCureIncomeMixServed` 2 (the join's, by name) |
+| eslint on touched files | clean |
+| stored figures that move | the sanitizer's md5 at the chain head 139bc05e -> edeb3732, the chronicle projection's 5d114ab8 -> 10e350c0 (logMask pins 216 and holds); nothing re-recorded |
+
+## B1: BUILT bfae84c41 (CONFIRMED unless marked; written 2026-12-06 16:55 UTC)
+- THE CUT: 217 (7) re-creates `_gallery_public_tile_rows` from 147's body: the record's hidden names read once per row
+  (`_gallery_hidden_power_names`, so each hidden row's name by the one reader) and each of the nine columns cut from the
+  record passed through `_gallery_mask_text` (any letter case, the phrase `an unseen interest`). The sharer's own
+  columns (title, description, tags, image text) and `population` are not touched. No client change (measure (iii)).
+
+| proof | result |
+|---|---|
+| red on the parent a8f365044 | the chain file's arm `THE COLUMNS OF A SERVED ROW (B1)`: 1 of 15 red, its anchors green (216 served the name in every column of the dossier (6), the listing (9) and the sharer's other works (9)); green 15 of 15 at bfae84c41 |
+| plants (sha256 before and after equal) | a dossier column unmasked: red; a listings-only column unmasked: red; no hidden names read: red; the names read by another rule than the one reader: red (each the chain file); the tile rows' search_path left bare: `migrationSearchPathPin` 2 red |
+| 217 read back from the chain (a8f365044 vs bfae84c41) | moved `_gallery_public_tile_rows` 0ed52a46 -> e9dda7ec; ACL unchanged `{postgres=X/postgres}`, still SECURITY DEFINER and stable; its `proconfig` `search_path=public` -> `search_path=public, pg_temp`; nothing else of 427 moved, none added |
+| the gallery's tile suites (13 files naming the tile rows or their readers) | 206: 205 passed, 1 skipped, 0 red |
+| the served record, before and after | the 240 on three trees (c4ccd047d1, a8f365044, bfae84c41): byte-identical 240 of 240 on all eight columns, and every row of `_gallery_public_tile_rows` (all nine columns and `population`, 240 rows) identical on all three |
+| tests/security whole (bfae84c41) | 2,599: 2,598 passed, 1 skipped, 0 red |
+| tests/lint whole (bfae84c41) | 3,473: 22 red = the join's 22 by name, as at a8f365044 (TOTALITY the figures' two files only; observedShapeReaders violations 0, stale 4, reads 2193, identities 1551); `migrationSearchPathPin` 5 of 5 green; `ledgerCitationIntegrity` fails to load (a setup fact) |
+| eslint on touched files | clean |
+| stored figures that move | `_gallery_public_tile_rows` md5 0ed52a46 -> e9dda7ec; the search-path baseline 1 row out and POST_CONVENTION_BARE 1 row out (the shrink direction, by the walker's own instruction); nothing re-recorded |
+
+## FOR THE CHAIR
+1. B1's SEARCH PATH (vetoable): re-creating the tile rows in 217 is a re-create after 131, and the walker
+   (`tests/lint/migrationSearchPathPin.test.js`) reds a bare re-create and forbids moving its ledger row; so 217 pins it
+   `public, pg_temp` and both registers shrink by that row. The ledger's header calls pinning a posture change for the
+   owner: this is that pin, carried by the cure. The other way (the row's file moved to 217) the walker refuses.
+2. COST (PLAUSIBLE, not measured): every listing now reads each public record's powers once more per row (one jsonb walk);
+   a record that hides nothing masks nothing (the mask returns at once on no names).
+3. A FINDING on B1's reach and the road it closes went to the chair by this seat's final message only (rule 13).
+
+## LATER ROWS, NAMED, NOT BUILT (each fails closed)
+- a shown power's own name that holds a hidden one is masked inside it (a hidden short name inside a shown longer one);
+- the mask's substring reading of a common word (a hidden name inside a longer word is masked too);
+- the economy sweep and the roles pass withholding a shown house's longer name (LL-7, LL-11);
+- owner-side, named in B1 (iii): the owner's share image and the tags suggested to the sharer read the owner's record.
+
+## Next (SERVER-VEIL 3, at its close)
+Both units built and pushed. Not this seat's: THE FOLD'S TABLE (`_gallery_fold_case` and `CASE_FOLD` left as they are), UNIT 3
+(the served shares), the map share, the feed census. The scripts this seat ran (the generator, the serve-and-hash, the
+comparison, the plant runner, the chain scan) were scratch: rebuild them as the predecessor's section says; `author_name`
+is a pseudonym drawn per boot and is zeroed with the clock fields.
