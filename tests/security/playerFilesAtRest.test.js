@@ -4,7 +4,9 @@
  * The files: the Player Book (`utils/generateWorldBook.js`, mode 'player') and the world export's 'player' variant
  * (`lib/worldExport.js`). The page: `lib/gallery.js :: atRestDossier`, computed in the same run as each file. The end:
  * `domain/display/playersRecordAtRest.js`. (a) the Player Book; (b) the player export; (c) the owner's files; (d) every
- * producer; (e) the screen's player face and the player-safe brief; and a share's own deltas. Every loop collects its cases and asserts once.
+ * producer; (e) the screen's player face and the player-safe brief; and a share's own deltas. One assertion is absolute, read
+ * off the owner's record and not off a page made by the same projection: no hidden house and no hidden power in any file made
+ * for players. Every loop collects its cases and asserts once.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -13,7 +15,7 @@ import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { hiddenPowerNamesOf, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { defaultVeilFor, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
@@ -193,6 +195,42 @@ describe('a file made for players is made from the same record as the players\' 
       if (JSON.stringify(CLASSES.institutions(brief || {})) !== shown) apart.push(`${t.seed} brief`);
     }
     expect(apart).toEqual([]);
+  });
+
+  test('absolute: no house the page at rest withholds, by its exact name, and no hidden power, by its real name, in any file made for players', async () => {
+    const { collectWorldBook } = await import(BOOK);
+    const { buildWorldExport } = await import(EXPORT);
+    // Read off the owner's record: the houses it holds that the page at rest does not print, and the powers it stamps hidden.
+    // The fixed set stamps no power hidden, so one infiltrated birth joins it here.
+    const infiltrated = saved(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'metropolis', priorityCriminal: 62 }), null, { seed: 'pf-crim-53' }));
+    const towns = [...BORN, { seed: 'pf-crim-53', id: 'save-pf-crim-53', sv: infiltrated, page: pageAtRest(infiltrated) }];
+    const quoted = (n) => JSON.stringify(n).slice(1, -1);
+    const found = [];
+    const unheld = [];
+    let houses = 0;
+    let powers = 0;
+    for (const t of towns) { // seed-loop: collected
+      const shown = new Set(CLASSES.institutions(t.page));
+      const hidden = [...new Set(CLASSES.institutions(t.sv).filter((n) => typeof n === 'string' && !shown.has(n)))];
+      const stamped = hiddenPowerNamesOf(t.sv);
+      houses += hidden.length;
+      powers += stamped.length;
+      const files = {
+        book: JSON.stringify(collectWorldBook(campaignOf(t), folderSaves(t), { mode: 'player' })),
+        export: JSON.stringify(buildWorldExport(worldOf(t), { variant: 'player', generatedAt: 'T' })),
+        screen: JSON.stringify(toScreenView(t.sv, 'player')),
+        brief: JSON.stringify(playerSafeBrief({ settlement: t.sv })),
+      };
+      const owner = JSON.stringify(buildWorldExport(worldOf(t), { variant: 'dm', generatedAt: 'T' }));
+      for (const n of [...hidden, ...stamped]) {
+        if (!owner.includes(quoted(n))) unheld.push(`${t.seed}: ${n}`);
+        for (const [file, printed] of Object.entries(files)) if (printed.includes(quoted(n))) found.push(`${t.seed} ${file}: ${n}`);
+      }
+    }
+    expect(houses).toBeGreaterThan(20);
+    expect(powers).toBeGreaterThan(0);
+    expect(unheld).toEqual([]);
+    expect(found).toEqual([]);
   });
 
   test('(d) every producer of a file made for players passes through the one end', () => {
