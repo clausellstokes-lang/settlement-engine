@@ -313,7 +313,8 @@ describe('a file made for players is made from the same record as the players\' 
     const unread = Object.entries({ ...READS_NONE, ...OWN_CHRONICLE }).filter(([f, holds]) => !rows.includes(f) || !holds(code(f))).map(([f]) => f);
     expect(unread).toEqual([]);
     expect(rows.filter((f) => !through.includes(f) && !(f in READS_NONE) && !(f in OWN_CHRONICLE))).toEqual([]);
-    expect(through).toEqual(['src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
+    // FEED-CURE (a): the owner's player view of a save (OutputContainer) joined.
+    expect(through).toEqual(['src/components/OutputContainer.jsx', 'src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
     expect(rows.length).toBe(17);
   });
 });

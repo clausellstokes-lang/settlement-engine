@@ -116,6 +116,7 @@ MUTATED_FILES=(
   src/lib/worldExport.js
   src/components/gallery/mapShareSnapshot.js
   src/components/map/MapShareEditorOverlay.jsx
+  src/components/OutputContainer.jsx
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1908,6 +1909,13 @@ check_caught "screen-feed/the chronicle a map share publishes is read through th
 #      control); restored byte-identically => 4 passed.
 perl -0pi -e 's/\.map\(s => \(\{ id: s\.id, name: s\.name, tier: s\.tier, settlement: s\.settlement \}\)\);/.map(s => ({ name: s.name, tier: s.tier, settlement: s.settlement }));/' src/components/map/MapShareEditorOverlay.jsx
 check_caught "share/the snapshot a map share makes prints a member's name where a name belongs" src/components/map/MapShareEditorOverlay.jsx "npx vitest run tests/security/mapShareSnapshotWithholds.test.jsx --no-file-parallelism" "AS THE EDITOR MAKES IT: no section names a hidden power, a hidden house or a withheld title, and no name field prints a save id"
+
+# 170. THE OWNER'S PLAYER VIEW OF A SAVE READS WHAT A PLAYER WOULD (FEED-CURE (a), the sixteenth chair's seat). The player
+#      view's Chronicle reads the owner's own feed again, past the players' feed; tests/security/playerViewChronicleAtRest
+#      .test.jsx must red. Measured in this checkout (FEED-CURE, 2026-12-06): clean => 4 passed; planted => 2 red (the
+#      player view's arm and the absolute arm); restored byte-identically => 4 passed.
+perl -0pi -e 's/\(playerView && liveSaveEntry \? playersFeedAtRest\(collectChronicle\(null, rawSettlement, liveSaveEntry\.campaignState\?\.eventLog\), \[\{ id: saveId, settlement: rawSettlement \}\]\) : collectChronicle\(liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements\)\)/collectChronicle(liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements)/' src/components/OutputContainer.jsx
+check_caught "feed-cure/the owner's player view of a save prints the players' page's chronicle" src/components/OutputContainer.jsx "npx vitest run tests/security/playerViewChronicleAtRest.test.jsx --no-file-parallelism" "THE PLAYER VIEW: the Chronicle tab prints the entries the players' page at rest prints, and none it drops"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

@@ -23,7 +23,7 @@ import { Funnel, EVENTS } from '../lib/analytics.js';
 import { useSectionDwell } from '../hooks/useSectionDwell.js';
 import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
 import { buildChronicleFeed } from '../domain/dossier/chronicleFeed.js';
-import { settlementWorldPulseEntries } from '../domain/dossier/settlementWorldChronicle.js';
+import { settlementWorldPulseEntries } from '../domain/dossier/settlementWorldChronicle.js'; import { playersFeedAtRest } from '../domain/display/playersFeedAtRest.js'; // FEED-CURE (a)
 import DossierAiConfirms, { toFriendlyAiError } from './dossier/DossierAiConfirms.jsx';
 import { DossierEntityContext } from './dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from './dossier/useNavigateToEntity.js';
@@ -364,9 +364,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const activeSettlementShown = showNarrative ? aiSettlement : rawSettlement; const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : activeSettlementShown), [playerView, activeSettlementShown]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
-  const chronicle = React.useMemo(
-    () => collectChronicle(liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements),
-    [liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements],
+  const chronicle = React.useMemo( // FEED-CURE (a): the player view of a save prints the players' page's entries: the save's log as the page reads it, through the players' feed over the save's record
+    () => (playerView && liveSaveEntry ? playersFeedAtRest(collectChronicle(null, rawSettlement, liveSaveEntry.campaignState?.eventLog), [{ id: saveId, settlement: rawSettlement }]) : collectChronicle(liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements)),
+    [playerView, saveId, liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements],
   );
   // History tab keeps a short "Recent Events" glance; the full Chronicle lives
   // under Notes (spec §8 M3c relocation).
