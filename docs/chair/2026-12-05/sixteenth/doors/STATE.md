@@ -13,6 +13,12 @@ The walker `tests/lint/negativeAssertionAnchor.walker.test.js` is not changed (i
 | the shell has no eager import of the door | the arm's own positive one line up (the lazy import) | D-34 | the shell takes the door eagerly | 1 arm ("the eager shell takes the door lazily") |
 Each plant made in place, the walker run alone, the file restored byte for byte (sha256 before = after, CONFIRMED by the plant script).
 
+## PART 3, THE TWO STALE COMMENTS — BUILT
+`src/components/account/AccountDataPrivacySection.jsx` read whole; comments only: the header's bullet now says "Shared maps and campaigns" (each listed or linked map and campaign, by title, kind and state, one control per share, remove from the gallery or end the link, each behind a confirm step); the mount comment says a listing is removed and a party link ended, and that nothing renders when nothing is shared. No code line changed (`git diff` shows comment lines only).
+
+## PART 4, THE NOTICE — BUILT
+Both files read whole first (the long table rows of §1.2, §3.2, §3.3 and §6 in the page checked against the Markdown's by the page test, not line by line). One row added to §2's table in each, after Nunito, in the other rows' four columns: IM FELL English SC; none served, the closed pages' two words drawn as one vector path (`src/components/doorLetteringOutline.js`) set in this face, version 3.00; SIL Open Font License 1.1; `Copyright (c) 2007 Igino Marini, with Reserved Font Name "IM FELL English SC".`, said to be read from the npm package `@fontsource/im-fell-english-sc` 5.3.1 and not from a font file here, the credit standing in `public/fonts/OFL.txt` (the same line, byte for byte). No font file added or changed; no link added (the page keeps its one href). `tests/build/thirdPartyNoticesPage.test.js`, `tests/lint/shippedAssetLicence.test.js`, `tests/ui/accountDataPrivacySection.test.jsx`: 46 of 46 (CONFIRMED).
+
 # DOORS 6 — state (opened 2026-12-06 21:53 UTC)
 
 - Seat: DOORS 6, a builder of the sixteenth chair, taking over from DOORS 2. Branch `lane/doors-2026-12-06`. HEAD at seating 0c700b19c63252ded1308a8de22cd49d40c1a824 (holds 667e0e2ba0, CONFIRMED). Opened 2026-12-06 21:53 UTC. Plants numbered on from D-17 (D-18 onward).

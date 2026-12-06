@@ -10,8 +10,10 @@
  *   • Export my data — downloads the user's settlements, campaigns, and custom
  *     content as JSON
  *     (lib/accountData.downloadAccountExport over a live store snapshot).
- *   • Party links — each of the person's maps with a party link, by its title,
- *     with one control that rotates the link (AccountShareTakeDown.jsx).
+ *   • Shared maps and campaigns — each of the person's maps and campaigns that is
+ *     listed in the gallery or has a party link, by its title, kind and state, with
+ *     one control per share: remove it from the gallery, or end the link, each
+ *     behind a confirm step (AccountShareTakeDown.jsx).
  *   • Delete settlements / campaigns (bulk) — confirmation-gated wipe of saved
  *     content, routed through the handlers AccountPage passes (which persist).
  *   • Delete my account — a guarded, confirmation-gated SOFT-DELETE *request*
@@ -576,8 +578,9 @@ export default function AccountDataPrivacySection({
           <PrivacySettings bare />
         </div>
 
-        {/* ── Party links (the owner's word of 2026-12-06: a share is taken down
-            here). Renders nothing when the person has none. */}
+        {/* ── Shared maps and campaigns (the owner's word of 2026-12-06: a share is
+            taken down here; a listing is removed from the gallery, a party link is
+            ended). Renders nothing when the person has nothing shared. */}
         <AccountShareTakeDown userId={authUserId} />
 
         {/* ── Bulk content deletion ─────────────────────────────────────── */}
