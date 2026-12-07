@@ -42,6 +42,9 @@ JOINER 8 was idle and was not touched. The record's last push before this one: a
 | SITE-WORDS 9 | `lane/site-words-9-2026-12-06` | ad3f59d345 | part 1 (the Library's rest) done; part 2 (the frame) unfinished, notes in STATE-9 |
 | FEED-CURE 7 | `lane/feed-cure-2026-12-06` | 9da72605bf | H4's makers read (each value a named limit, by its STATE); the guard's measure, the registers and the gates left |
 
+THE OWNER, AFTER THE PAUSE (W-166): this release is for a demo and first-phase users; LAUNCH is later and adds the
+four doors' features, the plat and the simulator. The "Available at launch" pill stays.
+
 TO RESUME (a new chair, after the owner's word and the weekly reset at 23:00 UTC on 2026-12-12): read each branch's
 STATE at its paused tip; seat ONE successor per branch from that tip, with the part left; rule what each closed seat
 built (the rulings W-159 to W-164 stand). The private hand-over is written through part 17v and sent to the owner.

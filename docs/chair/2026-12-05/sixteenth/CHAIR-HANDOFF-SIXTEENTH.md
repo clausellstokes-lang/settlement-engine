@@ -3789,3 +3789,11 @@ background of what the text is in front of".
   is left in its STATE, committed, and pushed its own branch with `STOP PAUSED` at the head of its subject (all ten
   read on GitHub). The paused tips and what each left are in `PICK-UP-HERE.md`, block "PAUSED BY THE OWNER". The
   watcher is stopped. Nothing is seated. The private hand-over is written through part 17v and sent.
+- **W-166 THE OWNER: RELEASE IS NOT LAUNCH (00:14 UTC, 2026-12-07).** His words, verbatim: "release is not launch. it is release for
+  the demo and first phase users. launch will inlcude everything you mentioned + PLAT + simulator and everything that
+  entails". So this release serves a demo and first-phase users; launch is a later event that adds the four closed
+  doors' features, the plat, and the simulator. THE CHAIR READS the "Available at launch" pill in that light: it names
+  that later event, and it stays (it stayed by default; the owner may say otherwise). The paid tier's question is read
+  as what a first-phase buyer gets now. Asked of the owner, one question: whether any page should say, as a plain
+  present fact, that this is an early release (the join's copy says "early access" only on the Surveyor's badge and a
+  founder's perk).
