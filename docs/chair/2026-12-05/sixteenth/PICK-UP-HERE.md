@@ -1,4 +1,4 @@
-# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 23:40 UTC, AT THE OWNER'S PAUSE; W-167 added 00:35 UTC on 2026-12-07)
+# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 23:40 UTC, AT THE OWNER'S PAUSE; W-167 and W-168 added by 01:27 UTC on 2026-12-07)
 
 This is not a stop order. It was written because this account's seven-day usage limit showed a warning at
 09:35 UTC on 2026-12-06 (it resets at 23:00 UTC on 2026-12-12). If the limit stops the account before the work
@@ -46,6 +46,8 @@ THE OWNER, AFTER THE PAUSE (W-166): this release is for a demo and first-phase u
 four doors' features, the plat and the simulator. The "Available at launch" pill stays.
 THEN (W-167, 00:35 UTC on 2026-12-07): the landing's hero says "Early access", with "Back us on Kickstarter." under it
 ("Follow us on Kickstarter." while his page is pre-launch), linked to the page he gives; the link is not yet given.
+THEN (W-168, 01:27 UTC on 2026-12-07): the Kickstarter image is the Create page's painting. Once the release is live, and
+on his word, the chair records and edits a walkthrough: the landing, the demo, the configuration (see W-168).
 
 TO RESUME (a new chair, after the owner's word and the weekly reset at 23:00 UTC on 2026-12-12): read each branch's
 STATE at its paused tip; seat ONE successor per branch from that tip, with the part left; rule what each closed seat

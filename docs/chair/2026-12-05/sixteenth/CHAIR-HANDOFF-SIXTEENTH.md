@@ -3812,3 +3812,13 @@ background of what the text is in front of".
   phrase means the whole release, so those places are read and reworded where they now say something else, the owner
   to veto. Waiting on: the link. Nothing is seated; the words builder applies it after the reset and his word. The
   owner also asked which picture best serves as the Kickstarter project image: answered by message.
+- **W-168 THE OWNER: THE KICKSTARTER IMAGE, AND A RECORDING AT RELEASE (01:27 UTC, 2026-12-07).** He chose the Create
+  page's painting as the Kickstarter project image: `public/backgrounds/create.jpg` (1672x941; the landing's "Set out"
+  section shows its 1400-wide copy, `public/backgrounds/landing/create-1400.jpg`, set at
+  `src/components/home/LandingBelowFold.jsx:683` on c0a157a5ce). His words, verbatim: "i'm going to use this as the
+  image, then when we get to release, can you do a screen recording and editing of going through the site from landing
+  page to the demo to the configuration?" THE CHAIR'S ANSWER: yes, once the release is live (the deploy is his). A
+  visitor's path only (no account, no sign-in, no submission), from the landing through the demo to the configuration;
+  recorded at 1920x1080 in a headed Chromium under Xvfb with ffmpeg, from a script, so it can be shot again after any
+  change; edited with ffmpeg (cuts, pace, zooms, fades); delivered as an MP4 without sound, for his voice or music.
+  Waiting on: the release being live, and his word to start. Nothing is seated.
