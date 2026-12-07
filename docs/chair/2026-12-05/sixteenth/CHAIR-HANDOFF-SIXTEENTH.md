@@ -3797,3 +3797,18 @@ background of what the text is in front of".
   as what a first-phase buyer gets now. Asked of the owner, one question: whether any page should say, as a plain
   present fact, that this is an early release (the join's copy says "early access" only on the Surveyor's badge and a
   founder's perk).
+- **W-167 THE OWNER: "EARLY ACCESS" ON THE LANDING (00:35 UTC, 2026-12-07).** His answer to W-166's question, verbatim:
+  "i'd say on the landing page somewhere prevalent probably in the space attached in the image / early access / With
+  subtext "support us on kickstarter" refine that and i'll give you a link". The space he marked is the hero's, between
+  the reassurance line ("Free. No account needed to forge your first town.") and the scroll cue ("Follow the road"):
+  `src/components/HomeLanding.jsx` (the line at :164, the cue at :185, read on c0a157a5ce). THE CHAIR'S REFINEMENT (his
+  to veto): the label "Early access"; under it the line "Back us on Kickstarter.", linked to the page he names. While
+  that page is Kickstarter's pre-launch page the line is "Follow us on Kickstarter." (a page not yet live cannot be
+  backed); when the campaign ends the line changes or goes, so it never points at a closed campaign. The label is set in
+  the page's gold, not in the doors' archaic lettering (that face stays the doors' alone) and not in the cue's spaced
+  capitals (two such labels stacked would compete). OPEN, FOR THE WORDS SEAT ON RESUME: "early access" already names
+  the Surveyor's badge (`src/copy/landing.js:289`, `src/copy/pricingPage.js:35`, `src/components/surveyor/surveyorPanelKit.jsx:49`)
+  and a founder's perk, "Early access to new simulators" (`src/copy/en.js:652`, `:710`); with the hero's label the
+  phrase means the whole release, so those places are read and reworded where they now say something else, the owner
+  to veto. Waiting on: the link. Nothing is seated; the words builder applies it after the reset and his word. The
+  owner also asked which picture best serves as the Kickstarter project image: answered by message.
