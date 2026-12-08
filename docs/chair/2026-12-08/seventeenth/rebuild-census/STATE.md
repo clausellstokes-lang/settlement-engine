@@ -25,6 +25,50 @@ THE 74 RUNS, traced: `census.mjs trace --only create-basic,create-advanced --wid
 
 Totals: 74 runs; 2 a ruled exception; 0 set in a stylesheet; 72 neither. Every one of the 72 is a literal the scanner SEES and judges bare; none is in the public census's roster (so the census that "holds Create" does not hold these files), and all are inside the route census's `/create` row, which counts them and lets them stand as an owned debt (bare 97). The largest site is the floor undone by a caller: `Button` floors its own size on a phone, and a `style` passed to it overrides the floor (34 of 74).
 
+### THE WAVE-2 CLASSES (the chair's T-38), written into the tool (CONFIRMED, executed 2026-12-08 on 7283492efd's product)
+
+`census.mjs :: collectRuns` now takes `{ reading }` (true on a listed reading page) and classes by part 1's order with T-38 woven in; the first that holds wins:
+1. **shell**: outside `<main>`, in `header`, `footer`, `[role=banner]`, `[role=contentinfo]`, or a `nav` not in a dialog (unchanged).
+2. **working (a control's contents)**: the run of an `input`, `textarea`, `select` (unchanged).
+3. **heading**: in `h1` to `h6` or `[role=heading]` (unchanged; NOT RULED by T-38: the guard holds it at the working floor, 14, until the chair rules it).
+4. **control**: a control's text with a word (unchanged class; T-38 (3) makes it WORKING text, so its floor is 14).
+5. **mark** (part 1's): digits and signs of eight characters or fewer, one character, in an `svg`, or three characters or fewer outside a control.
+6. **control**: any other text in a control.
+7. **mark** (T-38 (4), new), told apart by ELEMENT: in `kbd` (a keyboard hint), `time` (a date stamp), `th` or `[role=columnheader]` (a column's head; part 1 had `th` as working); by TEXT: a date of 32 characters or fewer (`Nov 1, 2026`, `2026-11-01`, `Updated 1 November 2026`); by a LISTED WORD of a class name on the element or one of its three nearest ancestors inside `<main>` (`badge chip chips pill tag tags stamp eyebrow kicker count counter kbd rubric`, the class split at `-`, `_` and a capital); by PLACE: 40 characters or fewer whose block is followed at once by a heading (or by a box whose first child is a heading): an eyebrow; by SHAPE: 24 characters or fewer in an inline box (itself or its parent) with a fill or a border: a chip.
+8. **reading** (T-38 (2), new): on a READING PAGE, in `<main>`, inside `p`, `li`, `[role=listitem]`, `dd`, `blockquote` or `figcaption`, whatever its length. The reading pages are a LISTED SET by page id, `census.mjs :: READING_PAGES`: about, guide, roadmap, founders, first-hundred, terms, refunds, privacy, covenant, bounty, compendium-entry (the chair may strike or add).
+9. **working**: in a tab, a menu item, an option, `label`, `legend`, `td`, a cell or a row role, `dt`, a `form` or `fieldset`; the text another names by `aria-describedby` (unchanged, less `th`).
+10. **working** (T-38 (1)): inside an `li`, `[role=listitem]` or `dd` off a reading page, WHATEVER ITS LENGTH (part 1 made one of 120 characters or more reading).
+11. **reading**: inside `p`, `blockquote`, `figcaption`; then a run whose block holds 80 characters or more (unchanged).
+12. **working** (T-38 (1), new), a row without list markup, told apart by PLACE: the run, or one of its three nearest ancestors inside `<main>`, is one of three or more siblings of the same tag and the same class name. This is what classes the Compendium's catalog rows (`CatalogTabs.jsx:269, 359, 363`).
+13. **unclassed**: none of these.
+
+THE FIGURES at 1440 (two takes of one build, `agree` exit 0, 68 pages, every run equal; a take is about 140 s): runs by class reading 882, working 5,263, control 1,145, heading 282, mark 616, shell 1,026, UNCLASSED 41 (part 1: 5,237 unclassed under 14 alone). Under the class floors of T-38 (5): reading (16) 866, working (14) 5,134, control (14) 1,115, heading (14) 63, mark (12) 501, shell (12) 1, unclassed (14) 35.
+
+WHAT THE RULE STILL CANNOT CLASS (41 runs): text set loose in `<main>` with no list, paragraph, form or repeated sibling around it and a block under 80 characters. The largest: create-anon-cap 6 (the tier teaser's "Free", "forever", a plan's name: price figures drawn in bare spans), landing 6 (the hero's "Free. No account needed..." line and the painted scenes' captions, "Border incident"), auth-modal 4 (a field's label drawn as a span, "Email address", "Password", and "or continue with"), account-subscription 2, account-preferences 2, create-advanced 2 ("Ready to generate"), the gallery hubs 2 each ("6 settlements", "More collections"). WHAT IT MAY CLASS WRONG, seen in a sample of marks over eight characters: the eyebrow rule takes short lines over a heading that are a lead rather than an eyebrow (about 44 runs on about/guide, "The premise", which read as eyebrows); one `p` and one `label` fall to the chip shape. Part 1's SIZES.md was written by part 1's rule and is left as its record.
+
+### PART 3: THE TEST THAT HOLDS WAVE 2 (BUILT; CONFIRMED, executed 2026-12-08)
+
+WHERE IT LIVES: `tools/typeFloor.guard.mjs`, its baseline `tools/typeFloor.baseline.json` beside it (93 KB: the figures and, per page and class, a short hash of each run under its floor, so a rise can name the runs that are new). It imports the census (`census.mjs :: take, trace, readRun, CLASSES`); nothing is forked. ITS KIND IS E2E: it needs the proof tool's two production builds and a browser, so it is RUN BY NAME and never in a whole-directory run (it sits outside `tests/` and `e2e/` and has no `.test.`/`.spec.` in its name: neither vitest nor playwright collects it; its header says so). HOW LONG: the builds about 4 minutes, then the check about 140 s (68 pages at 1440); a red adds the dev-server trace of the pages that rose (16 s for one page, start included).
+
+```sh
+T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs
+G=docs/chair/2026-12-08/seventeenth/rebuild-census/tools/typeFloor.guard.mjs
+node $T build --tree . --work <w>
+node $G check --work <w> --chromium /opt/pw-browsers/chromium   # exit 0 green, 1 red, 2 broken
+node $G lower --work <w> --chromium /opt/pw-browsers/chromium   # THE DOOR: lowers, or refuses and writes nothing
+```
+
+WHAT IT HOLDS: at 1440, every run under its class's floor, PAGE BY PAGE AND CLASS BY CLASS, against the baseline; EACH FIGURE MAY ONLY FALL. THE FLOORS ARE ONE TABLE, `typeFloor.guard.mjs :: FLOORS`: reading 16, working 14, control 14, mark 12, shell 12 (T-38 (5)); heading 14 and unclassed 14 are this seat's holding values (T-38 does not rule them; the chair's word changes one line). A rise is RED and names the page, the class, the figure, and each new run (size, tag, text, test id, the heading above it) with THE SOURCE LINE that sets its size (the census's trace, run on the dev server for the pages that rose; `--no-trace` skips it). A fall is GREEN and says the baseline may be lowered through the door. A page in the baseline that was not taken is red; a take that fails on any page is BROKEN (exit 2), never judged. The door writes only when no figure rises (`--admit id` records a page new to the list; `--init` writes only the first baseline); it stamps a digest of the figures, so a HAND EDIT is red at the next check and the door refuses to work over it. The phone is not held here (its floors are held by the two phone censuses).
+
+THE BASELINE (written by the door, `lower --init` over take A; take B checked GREEN against it, exit 0), totals at 1440 over 68 pages: reading 866, working 5,134, control 1,115, mark 501, heading 63, shell 1, unclassed 35 (7,715 runs).
+
+THE PLANTS (in a scratch worktree of this tree, `src/components/home/LandingBelowFold.jsx` given one `<span style={{ fontSize: 11 }}>` after line 575, built by the proof tool; the worktree removed after):
+1. A NEW SMALL RUN REDS: `check --work <planted> --tree <planted> --only landing` exit 1: `RED landing / reading (floor 16 px): 24 -> 25`, `new run: 11 px <span> "A planted run, set at eleven pixels" [typefloor-plant] ... SOURCE src/components/home/LandingBelowFold.jsx:576 \`11\``.
+2. A RAISED BASELINE IS REFUSED BY THE DOOR: `lower --work <planted> --only landing` exit 1: `REFUSED landing / reading: 24 -> 25: the door only lowers`, the baseline byte-identical after (`cmp`). And by hand: a copy of the baseline with one figure raised by 5 is `RED ... EDITED BY HAND` at `check` (exit 1) and `REFUSED` at `lower` (exit 1).
+3. (The other direction, for the record.) A baseline taken over the planted page, checked against the clean take: `green landing / reading: 25 -> 24 (fell: ... lower)`, exit 0; `lower` then `LOWERED: 1 figure(s) fell`, and the next check is green with nothing to lower.
+
+GATES: the guard by name (above); the tool's own check, `agree` exit 0 over two takes. No file of T-2's gates is touched. The phone censuses' state is in point 4 (one red on the base, not this lane's).
+
 
 STATE: base `1e343d9f76eb4ff9b0f17edb8d686782a031f174` (`git rev-parse HEAD` at seating; the guard lane's tip, as the seating prompt named). Branch `lane/rebuild-census-2026-12-08`. Seated 2026-12-08 by the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file: `docs/chair/2026-12-08/seventeenth/prompts/START-REBUILD-GUARD-2.txt` on `lane/chair-2026-11-08`. No product file is changed by this lane.
 
@@ -119,4 +163,6 @@ A source census of text set under 14 px outside the dossier's directories (`cens
 None of T-2's test files is touched by this lane; no test was added (part 3 not started). `npx eslint` on `census.mjs` ran in the commit hook (lint-staged, `eslint --fix`): clean. The tool's own check: `agree` exit 0 (above).
 
 ## NEXT STEP
-CLOSED `REBUILD-GUARD 2 STOP part 2` at the chair's word (2026-12-08: the platform counted this seat's context at 205,000). Part 1 is at 7b500da59a. A successor starts at part 2 with the command block in part 1 (build, take twice, agree, trace), then part 3.
+REBUILD-GUARD 4: point 4, the wave-2 classes and part 3 are done (above). Left for the chair: rule the heading's and the unclassed class's floor (held at 14), the list of reading pages, and the 41 runs the rule cannot class. Part 2 (the hues) is another seat's.
+
+REBUILD-GUARD 2 (before): CLOSED `REBUILD-GUARD 2 STOP part 2` at the chair's word (2026-12-08: the platform counted this seat's context at 205,000). Part 1 is at 7b500da59a. A successor starts at part 2 with the command block in part 1 (build, take twice, agree, trace), then part 3.

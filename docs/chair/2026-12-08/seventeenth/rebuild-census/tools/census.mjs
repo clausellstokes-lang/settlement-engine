@@ -43,6 +43,12 @@ export const LEFT_OUT = Object.freeze({
   'admin-refusal': 'Admin is outside the rebuild',
 });
 
+/**
+ * THE READING PAGES (T-38 (2)): on these, every paragraph and list item of the page's body is reading
+ * text, whatever its length. A listed set, by page id (STATE.md, "the wave-2 classes").
+ */
+export const READING_PAGES = new Set(['about', 'guide', 'roadmap', 'founders', 'first-hundred', 'terms', 'refunds', 'privacy', 'covenant', 'bounty', 'compendium-entry']);
+
 /** The dossier's own directories and files (house/MEASURES.md :: 92-95, MEAS:85-90). */
 export const DOSSIER_DIRS = ['dossier', 'settlement', 'settlementDetail', 'new', 'edit', 'interior', 'tableLedger', 'townMap', 'session', 'map', 'region', 'auspice', 'temperament'];
 export const DOSSIER_FILES = ['OutputContainer', 'SettlementDetail', 'TableView', 'TonightSheet', 'ChroniclePanel', 'InstitutionalGrid', 'TradeDynamicsPanel', 'ServicesTogglePanel', 'MapOverlay', 'InterviewPanel', 'AiAnalystPanel', 'UndoHistoryPanel', 'StaleNarrativeModal', 'ProseParagraph', 'ControlsStrip', 'PipelineRail', 'BuyThisDossier', 'EntityPicker', 'ConfigurationPanel', 'WorldMap'];
@@ -59,7 +65,8 @@ export function isDossierFile(rel) {
  * where it sits and its class (STATE.md, part 1's rule, in its order). Pure: it changes nothing.
  * Elements are kept on window.__censusEls (index = run.i) for the trace.
  */
-export function collectRuns() {
+export function collectRuns(opts = {}) {
+  const readingPage = !!(opts && opts.reading);
   const main = document.querySelector('main#main-content') || document.querySelector('main');
   const cs = (el) => getComputedStyle(el);
   const hiddenCache = new Map();
@@ -87,6 +94,46 @@ export function collectRuns() {
     return last ? collapse(last.innerText).slice(0, 60) : '';
   };
   const cls = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const c = typeof e.className === 'string' ? e.className.trim() : ''; if (c) return c.split(/\s+/).slice(0, 3).join(' '); } return ''; };
+  // WAVE 2's marks (T-38 (4)): a badge, a chip, a tag, a count, an eyebrow over a heading, a column's head,
+  // a keyboard hint, a date stamp. Told apart by element, by a word of the class name, by the place
+  // before a heading, or by the shape of a chip; see STATE.md, "the wave-2 classes".
+  const MARK_WORDS = new Set(['badge', 'chip', 'chips', 'pill', 'tag', 'tags', 'stamp', 'eyebrow', 'kicker', 'count', 'counter', 'kbd', 'rubric']);
+  const classWords = (e) => (typeof e.className === 'string' ? e.className : '').split(/\s+/).flatMap((t) => t.split(/[-_]+|(?=[A-Z])/)).map((w) => w.toLowerCase());
+  const HEAD = 'h1,h2,h3,h4,h5,h6,[role=heading]';
+  const DATE = /^((updated|last updated|effective|posted|published)\b.{0,24})?((\d{1,2}\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2},?\s+)?\d{4}|\d{4}-\d{2}-\d{2})$/i;
+  const isMark = (el, text) => {
+    if (el.closest('kbd,time,th,[role=columnheader]')) return true;
+    if (text.length <= 32 && DATE.test(text)) return true;
+    for (let e = el, d = 0; e && e !== main && d < 4; e = e.parentElement, d += 1) if (classWords(e).some((w) => MARK_WORDS.has(w))) return true;
+    if (text.length <= 40) {
+      const b = blockOf(el);
+      const n = b && b.nextElementSibling;
+      if (n && (n.matches(HEAD) || (n.firstElementChild && n.firstElementChild.matches(HEAD)))) return true;
+    }
+    if (text.length <= 24) {
+      for (let e = el, d = 0; e && d < 2; e = e.parentElement, d += 1) {
+        const s = cs(e);
+        if (!/^inline/.test(s.display)) break;
+        const filled = s.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor);
+        const ruled = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none';
+        if (filled || ruled) return true;
+      }
+    }
+    return false;
+  };
+  // A row of a list drawn without list markup: the run sits in one of three or more siblings of
+  // one tag and one class name, within four levels of it (T-38 (1)).
+  const isRow = (el) => {
+    for (let e = el, d = 0; e && e !== main && d < 4; e = e.parentElement, d += 1) {
+      const par = e.parentElement;
+      if (!par) break;
+      const k = typeof e.className === 'string' ? e.className : '';
+      let same = 0;
+      for (const c of par.children) if (c.tagName === e.tagName && (typeof c.className === 'string' ? c.className : '') === k) same += 1;
+      if (same >= 3) return true;
+    }
+    return false;
+  };
   const classOf = (el, text, isControl) => {
     const inMain = main && main.contains(el);
     if (!inMain && el.closest('header,footer,[role=banner],[role=contentinfo]')) return 'shell';
@@ -99,12 +146,17 @@ export function collectRuns() {
     if (inControl && /[A-Za-z]{2,}/.test(text)) return 'control';
     if ((text.length <= 8 && /^[0-9.,%/:+\-−\s]+$/.test(text)) || text.length === 1 || el.closest('svg') || (!inControl && text.length <= 3)) return 'mark';
     if (inControl) return 'control';
-    if (el.closest('[role=tab],[role=menuitem],[role=menuitemradio],[role=menuitemcheckbox],[role=option],option,label,legend,td,th,[role=cell],[role=gridcell],[role=row],dt,form,fieldset')) return 'working';
+    // ── WAVE 2 (the chair's T-38, 2026-12-08): the marks a reader only glances at ──
+    if (isMark(el, text)) return 'mark';
+    // On a reading page every paragraph and list item of the body is reading text, whatever its length.
+    if (readingPage && inMain && el.closest('p,li,[role=listitem],dd,blockquote,figcaption')) return 'reading';
+    if (el.closest('[role=tab],[role=menuitem],[role=menuitemradio],[role=menuitemcheckbox],[role=option],option,label,legend,td,[role=cell],[role=gridcell],[role=row],dt,form,fieldset')) return 'working';
     for (let e = el; e && e !== document.body; e = e.parentElement) if (e.id && described.has(e.id)) return 'working';
-    const li = el.closest('li,[role=listitem],dd');
-    if (li) return collapse(blockOf(li).innerText).length >= 120 ? 'reading' : 'working';
+    // The rows of a list or a table that a person reads are working text, with list markup or without.
+    if (el.closest('li,[role=listitem],dd')) return 'working';
     if (el.closest('p,blockquote,figcaption')) return 'reading';
     if (collapse(blockOf(el).innerText).length >= 80) return 'reading';
+    if (inMain && isRow(el)) return 'working';
     return 'unclassed';
   };
   const runs = []; const els = [];
@@ -172,7 +224,7 @@ async function bringStill(page, p, url) {
   if (!p.holdsLoading) await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
 }
 
-async function runPages(o, servers, tree, onPage) {
+export async function runPages(o, servers, tree, onPage) {
   const require = createRequire(join(tree, 'package.json'));
   const { chromium } = require('playwright');
   const widths = o.widths ? String(o.widths).split(',').map(Number) : [1440, 390];
@@ -188,7 +240,7 @@ async function runPages(o, servers, tree, onPage) {
       try {
         await prepare(page, p, st, key, ['127.0.0.1', 'localhost']);
         await bringStill(page, p, servers[p.server].url);
-        const runs = await page.evaluate(collectRuns);
+        const runs = await page.evaluate(collectRuns, { reading: READING_PAGES.has(p.id) });
         const extra = onPage ? await onPage(page, runs, w) : {};
         writeFileSync(join(out, `${key}.json`), JSON.stringify({ id: p.id, width: w, path: p.path, who: p.who, door: p.door || null, runs, ...extra }) + '\n');
         log(`${key.padEnd(34)} ${String(runs.length).padStart(5)} runs ${String(runs.filter((r) => r.size < FLOOR).length).padStart(5)} under ${FLOOR}`);
@@ -201,7 +253,7 @@ async function runPages(o, servers, tree, onPage) {
   return failed ? 1 : 0;
 }
 
-async function take(o) {
+export async function take(o) {
   const work = resolve(o.work);
   const info = JSON.parse(readFileSync(join(work, 'build.json'), 'utf8'));
   const servers = { e2e: await serve(join(work, 'e2e')), configured: await serve(join(work, 'configured')) };
@@ -261,7 +313,7 @@ function fontSizeNear(tree, file, line) {
 const FONT_PROPS = new Set(['font-size', 'font']);
 const setsSize = (style) => (style && style.cssProperties || []).filter((p) => FONT_PROPS.has(p.name) && p.value && !p.disabled && p.parsedOk !== false).pop();
 
-async function trace(o) {
+export async function trace(o) {
   const tree = resolve(o.tree || '.');
   const servers = { e2e: await devServer(tree, 5391, {}), configured: await devServer(tree, 5392, CONFIGURED_ENV) };
   const sheets = new Map();
@@ -325,7 +377,7 @@ async function trace(o) {
 
 // ── agree: the tool's own check that two runs found the same runs ──
 
-function readRun(dir) {
+export function readRun(dir) {
   const out = {};
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.json') && x !== 'census.json')) { const j = JSON.parse(readFileSync(join(dir, f), 'utf8')); out[`${j.id}@${j.width}`] = j; }
   return out;
