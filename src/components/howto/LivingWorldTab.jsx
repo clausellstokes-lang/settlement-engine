@@ -177,7 +177,7 @@ function PantheonTeaser() {
       </h3>
       <p style={{ fontSize: FS['12.5'], color: SEC, lineHeight: 1.55, margin: '0 0 10px' }}>
         Each settlement grows its own pantheon. Creeds win adherents, earn or lose the rightful claim to the
-        patron seat, and rise or fall with who holds power. Here a dark cult is overtaking the old church.
+        patron seat, and rise or fall with who holds power.
       </p>
       {deities.map((d) => {
         const band = legBand(d.legitimacy);
@@ -228,7 +228,7 @@ export default function LivingWorldTab() {
       <figure style={{ margin: `0 0 ${SP.xl}px`, maxWidth: 1000 }}>
         <img
           src="/backgrounds/settlement-progression.jpg"
-          alt="Settlement Progression across the six tiers. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet adds basic services and a local trade and farming focus; a village has densely clustered homes, a church or chapel, a market, and some defenses; a town is walled with diverse districts, markets and guilds, and a regional trade hub; a city has strong fortifications, many districts, extensive services, and major trade and industry; a metropolis has grand fortifications, advanced infrastructure, international trade, and complex governance. Each settlement grows through population, security, infrastructure, governance, and economy."
+          alt="Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet adds basic services and a local trade and farming focus; a village has densely clustered homes, a church or chapel, a market, and some defenses; a town is walled with diverse districts, markets and guilds, and a regional trade hub; a city has strong fortifications, many districts, extensive services, and major trade and industry; a metropolis has grand fortifications, advanced infrastructure, international trade, and complex governance. Each settlement grows through population, security, infrastructure, governance, and economy."
           loading="lazy"
           // The plate is FRAMED, not floated: the diagram sits on the page behind
           // its own 1px rule. The z-axis drop shadow and its rgba are struck.

@@ -66,34 +66,10 @@
     "d96bffe21fb8c51c"
    ],
    [
-    "temple",
-    "root",
-    "to force or exclude specific institutions. A temple-city forces a Cathedral regardless of tier. A hermit kingdom exclude",
-    "dd715763e20197ae"
-   ],
-   [
-    "market",
-    "root",
-    "Relationship types matter mechanically. A Rival crowds into the same export markets, hardens the military posture, and s",
-    "764bcdae20329acf"
-   ],
-   [
-    "famine",
-    "word",
-    ". Famine + Political Fracture means food distribution is contested by powers, not just scarce. The Overview's crisis car",
-    "f1c4b2989338f185"
-   ],
-   [
     "house: library",
     "family",
     "Sliders, stress conditions, neighbour links, and the campaign library.",
     "c640a3d4dd500da4"
-   ],
-   [
-    "armedForce",
-    "family",
-    "Relationship types matter mechanically. A Rival crowds into the same export markets, hardens the military posture, and s",
-    "764bcdae20329acf"
    ],
    [
     "house: library",
@@ -112,6 +88,48 @@
     "family",
     "A settlement you forge is a draft until you mark it canon from your",
     "01485d154b7642d3"
+   ],
+   [
+    "temple",
+    "after-base: words-2026-12",
+    "step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excl",
+    "0a1a9d0df2ec99d6"
+   ],
+   [
+    "famine",
+    "after-base: words-2026-12",
+    ". Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each ac",
+    "38cc7ef051d547a9"
+   ],
+   [
+    "market",
+    "after-base: words-2026-12",
+    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
+    "fdc97ae8fe6ae993"
+   ],
+   [
+    "armedForce",
+    "after-base: words-2026-12",
+    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
+    "fdc97ae8fe6ae993"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "In the Library",
+    "55c9c6bf72db67ce"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge settlements that know about each other. The relationship type modifies the economic engine, power weights, and ins",
+    "66fc19ceef29e8d7"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Where you forge a settlement, in Basic or Advanced mode.",
+    "8c8ef0fc1907794c"
    ]
   ],
   "src/components/InterviewPanel.jsx": [
@@ -661,27 +679,21 @@
   "src/components/howto/LivingWorldTab.jsx": [
    [
     "market",
-    "root",
-    "Settlement Progression across the six tiers. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
-    "cc6d4926c66b0d71"
+    "after-base: words-2026-12",
+    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
+    "3aec676d09207d2b"
    ],
    [
     "temple",
-    "root",
-    "Settlement Progression across the six tiers. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
-    "cc6d4926c66b0d71"
-   ],
-   [
-    "temple",
-    "root",
-    "Each settlement grows its own pantheon. Creeds win adherents, earn or lose the rightful claim to the patron seat, and ri",
-    "84b38b5d1fbafb81"
+    "after-base: words-2026-12",
+    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
+    "3aec676d09207d2b"
    ],
    [
     "quarters",
-    "word",
-    "Settlement Progression across the six tiers. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
-    "cc6d4926c66b0d71"
+    "after-base: words-2026-12",
+    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
+    "3aec676d09207d2b"
    ]
   ],
   "src/components/howto/RoadmapPage.jsx": [

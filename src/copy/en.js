@@ -1775,8 +1775,8 @@ export const en = Object.freeze({
       },
       chronicle: {
         title:     'The chronicle',
-        claim:     'Every advance writes itself into a scrubbable history of what happened and to whom.',
-        coherence: 'The chronicle is derived from the pulse record, not authored separately. It can only say what the simulation actually did.',
+        claim:     'Every advance is written into a history of what happened and to whom, which you can scroll back through on the Realm.',
+        coherence: 'It is made from the advances themselves, so it can only say what the simulation did.',
       },
     },
   },

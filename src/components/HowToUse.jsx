@@ -286,16 +286,16 @@ function PowerUser() {
           High Criminal with low Military enables shadow governance. Think of sliders as describing what the
           settlement <em>cares about</em>.
         </p>
-        <Step n={1}>Open <strong>Institution Configuration</strong> to force or exclude specific institutions. A temple-city forces a Cathedral regardless of tier. A hermit kingdom excludes all trade infrastructure.</Step>
+        <Step n={1}>In Advanced mode's <strong>Institutions</strong> step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excludes all trade infrastructure.</Step>
         <Step n={2}>Apply <strong>Stress Conditions</strong> (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify institution probabilities, NPC goals, power tensions, and safety profiles.</Step>
-        <Step n={3}>Multiple stresses <strong>compound</strong>. Famine + Political Fracture means food distribution is contested by powers, not just scarce. The Overview's crisis card carries each active stress.</Step>
+        <Step n={3}>Multiple stresses <strong>compound</strong>. Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each active stress.</Step>
         <Tip>Forces and exclusions persist through regeneration.</Tip>
       </div>
 
       <div style={{ ...NO_BREAK, marginBottom:18 }}>
         <SubHead>Linking settlements as neighbours</SubHead>
         <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, marginBottom:10 }}>
-          Generate settlements that know about each other. The relationship type modifies the economic engine,
+          Forge settlements that know about each other. The relationship type modifies the economic engine,
           power weights, and institution probabilities. All linking is done from the <strong>{LIBRARY}</strong> tab.
         </p>
         <Step n={1}>Open a saved settlement in the <strong>{LIBRARY} tab</strong>. In the detail view, click <strong>Link a Neighbouring Settlement</strong> and choose another saved settlement.</Step>
@@ -303,7 +303,7 @@ function PowerUser() {
         <Step n={3}>To bias a <em>new</em> settlement against an existing neighbour: in the {LIBRARY} tab, click <strong>Set as Neighbour</strong> on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.</Step>
         <Step n={4}>Open either settlement's <strong>Relationships</strong> tab to see the inter-settlement picture: relationship, NPC contacts, and active engagements.</Step>
         <Step n={5}>With Cartographer, use <strong>Edit Names</strong> in the {LIBRARY} tab to rename any NPC or power. Changes cascade to all linked partner records automatically.</Step>
-        <Tip>Relationship types matter mechanically. A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides.</Tip>
+        <Tip>A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides.</Tip>
       </div>
 
       <div style={{ ...NO_BREAK, marginBottom:18 }}>
@@ -373,7 +373,7 @@ function CompendiumLink({ tab, label, desc }) {
 // EXPORTED FOR ITS TOTALITY PIN (tests/components/aboutCurrent.test.jsx): every NAV
 // seat has a line and no line names a seat the header does not have.
 export const NAV_DESCRIPTIONS = Object.freeze({
-  generate: 'The form that makes a settlement, in Basic Generate or Advanced Generate.',
+  generate: 'Where you forge a settlement, in Basic or Advanced mode.',
   settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbours, edit, rename, and export without limit.',
   // The chair's ruling S4 (2026-11-10): each clause held by routes.js (the Realm hub: World
   // Map + Pulse + Chronicle + Pantheon) and the Guide's former World Map line.
@@ -462,7 +462,7 @@ function Reference() {
       ['DM Screen', <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen" style={{ color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>Open the DM Screen</a>.</>],
     ]},
     ...DOSSIER_TAB_SECTIONS,
-    { heading: 'Settlement Workflow', rows: [
+    { heading: 'In the Library', rows: [
       ['Campaigns',`With Cartographer, create named campaign folders in the ${LIBRARY} tab to group settlements together. Move settlements between campaigns using the arrow button. Export a whole campaign as PDF from its folder header.`],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx, its private-state note; the button label is
