@@ -244,6 +244,10 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | JOIN-REDS 3 (T-48) | session_019yED1Snu2EczKys3HmQwTL, `lane/join-reds-domain-2026-12-08` cut from the join: the domain suite's nine reds, the selling pin first |
 | SHARED CONTROLS 2 (T-48) | session_019yED1Rf7BXQAJnjPu8zttE, `lane/shared-controls-2026-12-08` from 5796fe3466: the three tables, the proposal with pictures, the build order; no product file |
 | closed in T-48 | SITE-GROUND 5 04e83c59b (the ground is DONE; unit 4 passed by the share rule); SITE-PAGE GUIDE 3 b751bc6e8; SITE-PAGE GALLERY 2 8517b0723; SITE-PAGE SIGNIN 2 f06bd129c; SITE-PAGE FOUNDERS 2 1fdeda692; SITE-PAGE COMPENDIUM 3 7e4db70d5; SITE-PAGE CREATE B 51fed9f7b; SITE-PAGE LANDING 2 6fbd84e614; ENGINE-CURE 7 2179aceaf4 (the join merged; B3 stopped rightly); SERVER-VEIL 10 `BUILT` dbe752d2d, closed 734679fc5; WORDS-BUILD C3 `BUILT` 8fb1044f0; SHARED CONTROLS 1 5796fe3466 (part 1); JOIN-REDS 1 `READ` 5bd822d0c (two small cures ordered by message) |
+| DOORS CHECK 4 (reader, T-49) | session_019yED1RSoWogzvW15p8StVN, `lane/doors-check-4-2026-12-08` cut from DOORS CHECK 3's close 7c9c5cb02: guarantees 2, 3 and the rest of 6, the guarantees by message |
+| DOORS CHECK 5 (reader, T-49) | session_019yED1PUDHh1K4RjFXetHc5, `lane/doors-check-5-2026-12-08` cut from 7c9c5cb02: guarantees 4 and 5; THE DOORS' CURES DO NOT JOIN BEFORE BOTH READERS GIVE THEIR WORD |
+| JOIN-REDS 4 (T-49) | session_019yED1PzBMB33qBQUTB219B, `lane/join-reds-build-2026-12-08` cut from the join: the landing fixture's two, the footer spec's seven, the two lazy-load tests, the dossier's prose manifest |
+| closed in T-49 | JOIN-RUNS 1 `CLOSED` af229c9c8 (its table is T-49's); DOORS CHECK 3 7c9c5cb02 (`DC3 STANDS` on 1 and on 6 in part; 2 to 5 not read); SITE-PAGE PRICING 4 has LANDED the layout at e37bcb20a and goes on |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -406,6 +410,13 @@ the owner's deploy order.
    function's body and adds four (names and hashes in that lane's STATE); the sizes as T-48 gives them. MEASURED
    AND NOT CHANGED, HIS: how widely a hidden name is masked inside other words (the served veil's lane measures
    it; the figures reach him by the private file).
+
+18. NAMED FOR HIM (T-49): A SAVED TOWN COMES LOOSE FROM ITS SAVE when the account signs in on another device and
+   then signs back in on the first page (edits no longer reach the save; by the code, saving then writes a second
+   copy). It is a defect, measured, and its cure is being built in memory only; told to him in chat at 22:05 UTC.
+   FIRST PAINT IS OVER ALL THREE OF ITS BUDGETS ON THE BASE AS WELL AS ON THE CANDIDATE: his signing with the
+   sizes at the final tree. With the shared maps door open a plain map's party link prints "This settlement is
+   not available.": the base's own, map work, tabled.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

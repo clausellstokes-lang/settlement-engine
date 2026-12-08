@@ -2214,3 +2214,62 @@ otherwise.
     ten other sections; Account with the receipt, the Library, the DM Screen and the shell; FIGURES 11 (unit 7d);
     the census of line length; the unruled observations of ENGINE CHECK 3 and 5; the shared controls' builders
     after its proposal is ruled; DOORS CHECK 3's and FIGURES 10's closes.
+- **T-49 THE RUNS SEAT CLOSED WITH ITS TABLE; THE DOORS' READER GAVE ITS WORD ON TWO OF SIX AND TWO READERS READ THE
+  REST; THE JOIN'S ANCHOR WALKER AND MANIFEST ARE GREEN; A SAVED TOWN COMES LOOSE AT THE EVICTION (written 22:05
+  UTC).**
+  - THE JOIN. JOINER 13: (3) the ground's last STATE commit, merge e1532ffb32; (4) lane C's cure at 8fb1044f0,
+    merge c3cda67b38, the join's tip 25593112d2. AFTER IT: `negativeAssertionAnchor` 9 of 9 GREEN (nothing
+    remains), the manifest 10 of 10 with its totality GREEN, `wordsBuildC.pins` 169 of 169, the copy ceiling 3 of
+    3. Two of the reds JOINER 12 named are gone. The phone census stays at 17 rows (/account 107 beside 103
+    unchanged). FOR THE FINAL TREE'S JOINER: the sweep holds three plants whose comments carry the number 169 (the
+    ground's, About's, lane C's), kept as written.
+  - JOIN-RUNS 1 `CLOSED` af229c9c8: parts 2 and 3 and first paint, run on 42626583b7. ITS TABLE. TEN NEW REDS, each
+    green at c0a157a5ce: three from the lane that drew the closed doors (`customContentTierGates` pin 3;
+    `landingFixtureForgeRoad` arms (a) and (b): the store's forge carries one more key, 39 against 40) and seven
+    from a defects lane (`e2e/pinned-footer`: the footer's pages became links and the spec seeks buttons). THE
+    BASE'S: `tests/generators` 11 in 8 files; `tests/domain` 8 in 5; `tests/build` `vendorPdfLazy` 4 and
+    `generationWorkerLazy` 1. THE FINAL TREE'S: 8 of `tests/build` that wait on the edge bundle. THE
+    ENVIRONMENT'S: 4 of `e2e/regional-causality` (no WebKit in a seat's container; 4 of 4 on Chromium). Green
+    browser specs: open-doors, landing-realm-capture, realm-herald-gate, visual-polish. FIRST PAINT on that tree,
+    base beside tip: 1,219,003 to 1,221,271 bytes raw (+2,268), gzip +822, Brotli +409, all in the entry chunk,
+    and RED AGAINST ALL THREE BUDGETS ON BOTH TREES (the base too): for the owner's signing with the sizes. (The
+    ground's lane gave 1,240,678 to 1,241,609 on its own pair of trees; the owner signs the final tree's figure,
+    one figure, old beside new.) The Account page beyond first paint: 31 to 32 files, +5,991 raw.
+  - THE REDS HAVE SEATS. JOIN-REDS 3 laid the new one at e0e9748cc, CONFIRMED red since a74e3ffee: NOT A DEFECT.
+    The selling pin read a source line that moved; no tier reaches more (the change only withholds); the gate
+    holds by rendered arms (closed, the composer offers nothing of the library; opened, it does). Re-pointed by
+    one pattern, the allowed readers and the assertion unchanged, two plants; a row for a reader. It goes on to
+    the eight carried. JOIN-REDS 4 (session_019yED1PzBMB33qBQUTB219B, `lane/join-reds-build-2026-12-08` cut from
+    the join): `landingFixtureForgeRoad` (which side is right, settled by running; an engine file is not
+    touched), `e2e/pinned-footer` (the locators re-pointed if that is all), `vendorPdfLazy` and
+    `generationWorkerLazy`, and `dossierProseManifest` (3 of 20; a dossier's file is not touched).
+  - THE DOORS' READER. DOORS CHECK 3 closed at 7c9c5cb02 (STATE and tools only): `DC3 STANDS` on guarantee 1
+    (400 page loads in 10 runs: with both share doors closed a link's page asks the server for nothing of a
+    shared map or a shared campaign and prints the ruled sentence; with either door open the tip equals the base
+    cell for cell), and on guarantee 6 IN PART (three readers executed; the others read in code only). It judged
+    the one sentence for a dead link sound. GUARANTEES 2, 3, 4 AND 5 WERE NOT READ (its line). Two readers go on
+    at the same time, each on its own branch from 7c9c5cb02, each with the guarantees by message: DOORS CHECK 4
+    (session_019yED1RSoWogzvW15p8StVN, `lane/doors-check-4-2026-12-08`): 2, 3 and the rest of 6; DOORS CHECK 5
+    (session_019yED1PUDHh1K4RjFXetHc5, `lane/doors-check-5-2026-12-08`): 4 and 5. THE DOORS' CURES DO NOT JOIN
+    BEFORE BOTH GIVE THEIR WORD. Named, the base's own behaviour and not this cure's: with the shared maps door
+    OPEN a plain map's party link prints "This settlement is not available." (map work: tabled).
+  - PRICING HAS LANDED. SITE-PAGE PRICING 4 at e37bcb20a: the layout (66d543bcf); the ten reds cured; 19 pins
+    re-cast (a5af67628), each planted live (25 plants), all in the reader's table in its STATE;
+    `publicChromeFloor` re-pointed as ruled to the page's stylesheet (10 size declarations; one redundant rule
+    dropped); the door sites 47 rows in 36 files before and after; the sovereignty census one more (its new test;
+    4165 to 4166). Its two pictures of the head follow, then its words units and its proofs.
+  - CREATE'S FIRST SCREEN. SITE-PAGE CREATE FIRST built THE HOOK at 5a115e8ff: `src/hooks/useSampleFork.js`
+    returns the fork, the busy id and the refusal; `FoundingWorlds.jsx` keeps its markup on it; the landing and
+    Create are equal to the pixel at both widths. Four guards that read the fork's source follow it to the hook
+    with their assertions unchanged: ACCEPTED, rows for a reader.
+  - ALSO: SITE-PAGE GALLERY 3 scoped the ground at 3a39dd90a (the join merged, f35808606; the list alone on the
+    new ground, 8399afb3e; an arm that the view's 25 other keys equal the base). SITE-PAGE GUIDE 4 merged the join
+    at 36a4c7d82f (two conflicts, no word judged). SERVER-VEIL 11 built its unit 1 at ad2317595 (the lane's own
+    test: the hook's timeout a named constant of the same value, the two negatives anchored, four plants; both
+    gates 31 of 31).
+  - THE ENGINE CURE: THE TOWN DOES COME LOOSE. ENGINE-CURE 8 measured before building, with the real store: after
+    the eviction and a sign-in by the SAME account in the same tab, the save's id does not come back; an edit made
+    after it is staged as a draft's and reaches no save; a rename staged before it never reaches the save, and
+    nothing is said; the one save control then left writes a second row (that last step read in the code, not
+    run). A DEFECT. Its cure is ruled in T-48 (memory only; three stops). It builds the banner's sentence first.
+  - STILL OWED: as T-48 lists, less what is now seated; and readers for the re-pointings of JOIN-REDS 3 and 4.
