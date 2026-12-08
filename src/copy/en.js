@@ -566,6 +566,19 @@ export const en = Object.freeze({
       rubric: 'No such page',
       body:   'There is no page at {path}, so this is the Create page instead. The address may be mistyped, or the link that sent you here may have gone stale.',
     },
+    // ── THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2; a block of its own, so it can
+    // be struck whole). The engine service refuses an account that is not active with its own
+    // marker; a retry meets the same refusal, so neither sentence advises one. The forge's and
+    // the re-roll's outcomes differ, so each has its own. The owner's to veto (wave 0).
+    accountInactiveForge: {
+      rubric: 'Account not active',
+      body:   'The forge needs an active account, so no settlement was made.',
+    },
+    accountInactiveReroll: {
+      rubric: 'Account not active',
+      body:   'The forge needs an active account, so the settlement is unchanged.',
+    },
+    // ── end of the block
   },
 
   // ⛔ THE LOCKED-REALM GATE'S VALUE LINES — THE OWNER'S OWN WORDS, AND THIS IS THE ONE

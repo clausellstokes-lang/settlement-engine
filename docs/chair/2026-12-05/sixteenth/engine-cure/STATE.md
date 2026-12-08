@@ -703,3 +703,47 @@ The real store and its persist middleware; the store's own auth listener driven 
 | a settlement made and not saved | kept on screen | kept | LOST: the persisted blob carries no account's unsaved world |
 So the banner's "Your work is saved." is untrue for a made, unsaved settlement when the person signs in again by a
 mailed link or a provider's redirect, or closes the tab. NO WORD AND NO BEHAVIOUR CHANGED: listed for the owner.
+- B1 PUSHED at 6135766f3a (the sha sent to the chair).
+
+## ENGINE-CURE 5 — UNIT B2: THE ACCOUNT THAT IS NOT ACTIVE (its own commit)
+
+THE GUARANTEE: a refusal of the engine service that says the account is not active says so, on the forge and on
+each re-roll, and never advises trying again. ONLY on that refusal's own marker in the body; a 403 without it is
+said as before.
+
+### Where, and what (BUILT)
+- `src/lib/engineRefusal.js`: `engineAccountInactive` (the typed `engine_refused` whose `serverError` is the
+  function's marker for it); `engineRefusalOf` says `ACCOUNT_INACTIVE_FORGE` on it (the generation lane records it;
+  the hero leaves it to the lane's notice, as for every failure the map names); `sectionRerollRefusalOf` says
+  `ACCOUNT_INACTIVE_REROLL` on it. Both reasons join the lists the lanes clear on a success.
+- `src/lib/refusalReasons.js`: the two reasons, at the register's end.
+- `src/copy/en.js`: THE THREE STRINGS, in a block of their own at the end of `refusals` (keys
+  `refusals.accountInactiveForge` and `refusals.accountInactiveReroll`, each `{rubric, body}`; the rubric is one
+  string under both keys), between the markers `THE ACCOUNT THAT IS NOT ACTIVE` and `end of the block`.
+- Not touched: the derive road; the function.
+
+### The words (the owner's to veto, wave 0), checked against WORDS-RULES
+| Case | Old (rubric / body) | New (rubric / body) |
+|---|---|---|
+| forge | Generation failed / The forge stalled before your settlement took shape. Try once more. | Account not active / The forge needs an active account, so no settlement was made. |
+| re-roll (either section) | Reroll failed / The forge could not reroll that section, so the settlement is unchanged. Try once more. | Account not active / The forge needs an active account, so the settlement is unchanged. |
+WORDS-RULES: no negative parallel, no long dash, no promise, no date, no "soon", no stock word, sentence case; the
+shape is the product's own ("Referrals need an active account, so this one was not recorded."). No rule broken.
+
+### Proofs (CONFIRMED) — `tests/lib/engineAccountInactive.test.js` (new)
+RED FIRST at 6135766f3a: 3 of 6 red (the forge, the npcs re-roll, the history re-roll); the three controls (a 403
+without the marker) green. After the cure: 6 of 6. PLANTS (`tools/plants-ec5-b2.mjs`, each restored, sha256
+equal): E-34 (the marker not recognised) reds the three case arms; E-35 (the re-roll's own reason dropped) reds
+both re-roll arms; E-36 (taken on the status alone) reds the three controls.
+
+### Gates (CONFIRMED, by name)
+- The 81 test files that name `copy/en`, `refusalReasons` or `engineRefusal` (list by search, with the refusal
+  walker and the three `tests/components/refusal*` files): 78 green; 3 red, 4 arms
+  (`tests/copy/voiceMechanics.test.js` 2, the JSX ratchet, `CampaignStatePanel.jsx`; `tests/copy/
+  landingProseGrounding.test.js` 1; `tests/docs/docCounts.test.js` 1, the migration count), RED THE SAME AT THE
+  BASE 6135766f3a: not this unit's. The files that read the strings file as text (localeParity, voiceMechanics'
+  copy arms, styleLaw, guidanceRegistry, dialogExit and the rest) are green: no census figure moved, none
+  re-recorded.
+- The walkers: `negativeAssertionAnchor` red as at the base by the same predecessor file, the new file adds none;
+  `sovereigntyLightingContract` file count 4,103 at the base, 4,104 at the tip (recorded 3,996): NAMED, NOT
+  RE-RECORDED. `mutationCoverageManifest` green.

@@ -55,6 +55,7 @@ export function unsupportedWhatKeys(inputs, scope) {
  * @returns {{ reason: string, vars: Record<string, string|string[]>|null }|null}
  */
 export function engineRefusalOf(error) {
+  if (engineAccountInactive(error)) return { reason: REFUSAL_REASONS.ACCOUNT_INACTIVE_FORGE, vars: null };
   const err = /** @type {{ code?: unknown, inputs?: unknown, scope?: unknown }|null|undefined} */ (error);
   const reason = engineRefusalReason(err?.code);
   if (!reason) return null;
@@ -64,7 +65,22 @@ export function engineRefusalOf(error) {
 }
 
 /** Every reason an engine service failure may be said as. @type {ReadonlyArray<string>} */
-export const ENGINE_REFUSAL_REASONS = Object.freeze([...new Set(Object.values(ENGINE_CODE_REASONS))]);
+export const ENGINE_REFUSAL_REASONS = Object.freeze([
+  ...new Set(Object.values(ENGINE_CODE_REASONS)), REFUSAL_REASONS.ACCOUNT_INACTIVE_FORGE,
+]);
+
+/**
+ * THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2): the transport's typed `engine_refused`
+ * whose `serverError` is the function's own marker for it, and nothing else (a 403 without the
+ * marker is said as before). The forge says `ACCOUNT_INACTIVE_FORGE`; a re-roll says
+ * `ACCOUNT_INACTIVE_REROLL` (`sectionRerollRefusalOf`).
+ * @param {unknown} error the rejection
+ * @returns {boolean}
+ */
+function engineAccountInactive(error) {
+  const err = /** @type {{ code?: unknown, serverError?: unknown }|null|undefined} */ (error);
+  return err?.code === 'engine_refused' && err?.serverError === 'Account is not active';
+}
 
 /**
  * The reasons of the one map above that are the GENERATION's sentence and not a re-roll's
@@ -91,6 +107,7 @@ const GENERATION_ONLY_REASONS = new Set([REFUSAL_REASONS.ENGINE_UNAVAILABLE]);
  * @returns {{ reason: string, vars: Record<string, string|string[]>|null }}
  */
 export function sectionRerollRefusalOf(error) {
+  if (engineAccountInactive(error)) return { reason: REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL, vars: null };
   const own = engineRefusalOf(error);
   if (own && !GENERATION_ONLY_REASONS.has(own.reason)) return own;
   const err = /** @type {{ code?: unknown, status?: unknown }|null|undefined} */ (error);
@@ -107,6 +124,7 @@ export function sectionRerollRefusalOf(error) {
  */
 export const SECTION_REROLL_REFUSAL_REASONS = Object.freeze([
   ...ENGINE_REFUSAL_REASONS, REFUSAL_REASONS.REROLL_TOO_LARGE, REFUSAL_REASONS.REROLL_FAILED,
+  REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL,
 ]);
 
 /**

@@ -171,6 +171,15 @@ export const REFUSAL_REASONS = Object.freeze({
    * address the reader actually asked for, which is the only fact they can use.
    */
   PAGE_NOT_FOUND: 'pageNotFound',
+  /**
+   * THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2): the engine service refused the
+   * caller's account with its own marker (the transport's typed `engine_refused` whose
+   * `serverError` is that marker). A retry meets the same refusal, so "try once more" is false.
+   * The forge's sentence says no settlement was made; the re-roll's says the settlement is
+   * unchanged. Raised by `lib/engineRefusal.js` only.
+   */
+  ACCOUNT_INACTIVE_FORGE: 'accountInactiveForge',
+  ACCOUNT_INACTIVE_REROLL: 'accountInactiveReroll',
 });
 
 /** The ids, as an array, for walkers and for exhaustiveness checks. */
