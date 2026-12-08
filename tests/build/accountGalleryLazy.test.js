@@ -18,8 +18,9 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = process.cwd();
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const ACCOUNT_PAGE = 'src/components/AccountPage.jsx';
 const GALLERY = 'src/lib/gallery.js';
 const SIX = ['gallery', 'galleryVeil', 'coherence-lazy', 'fortune-law', 'fortune-merits', 'ageBands'];

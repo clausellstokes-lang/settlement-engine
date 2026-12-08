@@ -34,6 +34,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import { proseFontSize } from '../../design/proseScale.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 // THE EMPTY TABLE'S SENTENCE, KEPT WHOLE (site defects B, the sixteenth chair's ruling on
 // P28's walker red): the sentence is one literal, so tests/lint/presumedThings.walker.test.js
@@ -86,6 +87,10 @@ export default function DmScreen() {
   const activeCampaign = (campaigns || []).find((c) => c.id === activeCampaignId) || null;
   const view = toScreenView(settlement, audience);
   const isDm = audience === 'dm';
+  // THE DOOR: the letter's frame, the Auspice and the temper picker fill only from a living
+  // campaign, which only the Realm makes; while it is closed they are withheld (census rows
+  // D10, D11, D12), the grid closes over them, and no door is drawn inside this page.
+  const realmOpen = !doorClosed(DOOR.REALM);
 
   return (
     <Page>
@@ -125,14 +130,16 @@ export default function DmScreen() {
               both faces through its audience projection; renders null with no active
               campaign. The panel carries its own header, so the Card supplies only
               the frame + kicker (no dup title). */}
-          <Card kicker="Session prep">
-            <ChroniclersLetterPanel campaign={activeCampaign} audience={audience} />
-          </Card>
+          {realmOpen && (
+            <Card kicker="Session prep">
+              <ChroniclersLetterPanel campaign={activeCampaign} audience={audience} />
+            </Card>
+          )}
 
           {/* DM-only tools. The player face never renders these. */}
-          {isDm && <AuspicePanel campaign={activeCampaign} />}
+          {isDm && realmOpen && <AuspicePanel campaign={activeCampaign} />}
           {isDm && <TableLedgerPanel />}
-          {isDm && <TemperamentPicker />}
+          {isDm && realmOpen && <TemperamentPicker />}
         </div>
       )}
     </Page>
