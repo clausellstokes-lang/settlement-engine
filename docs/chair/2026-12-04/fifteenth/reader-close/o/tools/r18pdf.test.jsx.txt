@@ -1,0 +1,55 @@
+// READER CLOSE 18 (a measure, not a test of the suite): the PDF painted through the real export (generateSettlementPDF), on
+// a sample of the R18 records, the owner's record (the one road that prints a PDF today) and, as probes, the players' record
+// at rest and the opted-in full share. The pattern of READER CLOSE 7's d/tools/pdf.test.jsx.txt.
+// Env: R18_OUT (holds recs.json.gz), R18_TREE, R18_PDF_IDS (comma).
+import { test, vi } from 'vitest';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { Font } from '@react-pdf/renderer';
+
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+vi.mock('../../src/lib/researchCapture.js', () => ({ captureFingerprint: vi.fn() }));
+
+const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../public/fonts');
+Font.register({ family: 'Lora', fonts: [
+  { src: join(FONT_DIR, 'Lora-Regular.ttf'), fontWeight: 400 }, { src: join(FONT_DIR, 'Lora-Bold.ttf'), fontWeight: 700 },
+  { src: join(FONT_DIR, 'Lora-Italic.ttf'), fontWeight: 400, fontStyle: 'italic' }, { src: join(FONT_DIR, 'Lora-BoldItalic.ttf'), fontWeight: 700, fontStyle: 'italic' } ] });
+Font.register({ family: 'Nunito', fonts: [
+  { src: join(FONT_DIR, 'Nunito-Regular.ttf'), fontWeight: 400 }, { src: join(FONT_DIR, 'Nunito-Bold.ttf'), fontWeight: 700 },
+  { src: join(FONT_DIR, 'Nunito-ExtraBold.ttf'), fontWeight: 800 }, { src: join(FONT_DIR, 'Nunito-Italic.ttf'), fontWeight: 400, fontStyle: 'italic' } ] });
+
+test('r18 pdf', async () => {
+  const ENV = process.env;
+  const recs = JSON.parse(gunzipSync(readFileSync(`${ENV.R18_OUT}/recs.json.gz`)).toString());
+  const want = new Set(String(ENV.R18_PDF_IDS || '').split(',').filter(Boolean));
+  const dir = `${ENV.R18_OUT}/pdf-${ENV.R18_TREE}`;
+  mkdirSync(dir, { recursive: true });
+  let captured = null;
+  globalThis.document = { createElement: () => ({ click() {} }), body: { appendChild() {}, removeChild() {} } };
+  URL.createObjectURL = (b) => { captured = b; return 'blob:r18'; };
+  URL.revokeObjectURL = () => {};
+  const { loadGenerationLawPayloads } = await import('../../src/domain/density/densityCreateBoundary.js');
+  await loadGenerationLawPayloads();
+  const { generateSettlementPDF } = await import('../../src/utils/generateSettlementPDF.js');
+  const { atRestDossier } = await import('../../src/lib/gallery.js');
+  const log = [];
+  for (const r of recs) {
+    if (!want.has(r.id)) continue;
+    const row = (data, dm = false) => ({ id: r.id, public_slug: r.id, name: r.s.name, tier: r.s.tier, data, gallery_share_dm: dm });
+    for (const [road, rec] of [['owner', r.s], ['rest', atRestDossier(row(r.s)).settlement], ['full', atRestDossier(row(r.s, true)).settlement]]) {
+      captured = null;
+      try {
+        await generateSettlementPDF(structuredClone(rec), { now: 'December 8, 2026', creationDate: new Date('2026-12-08T00:00:00Z') });
+        const buf = Buffer.from(await captured.arrayBuffer());
+        writeFileSync(join(dir, `${r.id}.${road}.pdf`), buf);
+        log.push({ id: r.id, road, bytes: buf.length });
+      } catch (e) {
+        if (captured) { const buf = Buffer.from(await captured.arrayBuffer()); writeFileSync(join(dir, `${r.id}.${road}.pdf`), buf); log.push({ id: r.id, road, bytes: buf.length, after: String(e?.message || e).slice(0, 80) }); }
+        else log.push({ id: r.id, road, error: String(e?.stack || e).slice(0, 300) });
+      }
+    }
+  }
+  writeFileSync(join(dir, 'log.json'), JSON.stringify(log, null, 1));
+}, 3_600_000);
