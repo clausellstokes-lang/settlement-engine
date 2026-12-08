@@ -1,7 +1,8 @@
 # DOORS 18 — STATE (lane/doors-debts-2026-12-08)
 
 STATE: base d455697c1a431b32e858c163dbf573a754710f18 (the fourth join's tip when seated: D-cures merged
-after the start file's 21297794ce, which is its ancestor). Part 1 BUILT; Part 2 next (see the foot).
+after the start file's 21297794ce, which is its ancestor). Part 1 BUILT (fb672be739, pushed); Part 2 BUILT;
+Part 3 (the chair's second unit, T-23: the guide's test and the mark's golds) next.
 
 Seat: DOORS 18 of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file:
 `docs/chair/2026-12-08/seventeenth/prompts/START-DOORS-18.txt` on `lane/chair-2026-11-08`.
@@ -19,7 +20,7 @@ Every figure below was EXECUTED by this seat (CONFIRMED) unless marked otherwise
 - Census (the walker's own read-only `CENSUS_STASIS=1` switch): live files=4120 parked=559 credited=3561
   titles=33646 suiteTitles=9484; frozen 3996/541/3455/33093/9326 (already red, the owner's figure; re-pinned NOTHING).
 
-## THE SURPRISE, AND MY CALL (sent to the chair at once, vetoable)
+## THE SURPRISE, AND MY CALL (sent to the chair at once; the chair's word of 16:40 UTC: the call stands)
 
 deityAssignmentPanel carries a frozen row of 4 in FROZEN_UNANCHORED_NEGATIVES. Only line 221 is debt (added by
 28a86f5feb, the draw lane); 100/160/181/193 are the row's legacy four. Anchoring all five drops the file to 0 and
@@ -67,6 +68,55 @@ Plants (tool: `python3 docs/chair/2026-12-08/seventeenth/doors-debts/tools/plant
 - `python3 docs/chair/2026-12-08/seventeenth/doors-debts/tools/count-assertions.py <test file>` — tests and
   assertions made, per arm, by vitest's own assertionCalls (the file restored sha-equal).
 
+## Part 2 — the park (BUILT, CONFIRMED)
+
+`tests/store/customContentDrawRuntime.test.js`: the two `it.each(STATES)` are now two plain parameterless
+tests, each looping over the 36 rows in its body and awaiting each row in turn. Each row starts as it did
+under `it.each`: the pristine store (`useStore.setState(pristine, true)`) and the door closed (the afterEach
+before each row), then the arm's own steps unchanged, in the same order (the opened arm's module import kept
+after the answer, as it was). Every assertion carries its row's label (`closed: <label>` / `opened: <label>`);
+a throw that is not an assertion of its own (a property read of a null answer) is relabelled with the row by a
+module-level `named`, so any red names the row as the `$label` title did. No new `each`, no row parameter.
+
+Counts (tool: `count-assertions.py`, vitest's own assertionCalls per test):
+
+| | tests | rows run | assertions |
+|---|---|---|---|
+| before (base) | 74 (2 plain + 36 closed + 36 opened) | 72 | 195 (3 + 84 + 108) |
+| after | 4 (2 plain + 1 closed + 1 opened) | 72 | 195 (3 + 84 + 108) |
+
+Plant M-44 (`plants.py M-44`; in the test's `put`, the switch flipped off for the one row "library held ·
+environment env-account · switch true · campaign pinned"): red in BOTH arms naming that row —
+`AssertionError: closed: library held · environment env-account · switch true · campaign pinned: expected
+{ customContent: {}, …(3) } to strictly equal …` and `TypeError: opened: library held · environment env-account ·
+switch true · campaign pinned: Cannot read properties of null (reading 'scope')`. Restored, sha256 equal. (Its
+first run showed the opened arm's TypeError WITHOUT the row; `named` was added for that, and the plant re-run.)
+
+Park arm after: `expected 107 to be less than or equal to 106`; the full list no longer names the runtime
+file; the one above the ceiling is `tests/components/doorMounts.walker.test.js` (the doors lane's; named, not moved).
+
+Census (the owner's figure; already red; re-pinned NOTHING; read by `CENSUS_STASIS=1`):
+
+| | files | parked | credited | titles | suiteTitles |
+|---|---|---|---|---|---|
+| frozen register | 3996 | 541 | 3455 | 33093 | 9326 |
+| live, base | 4120 | 559 | 3561 | 33646 | 9484 |
+| live, after | 4120 | 558 | 3562 | 33651 | 9485 |
+
+The runtime file left the park: parked -1, credited +1, titles +5, suiteTitles +1. The file now has 4 `it` and
+1 `describe`; how the walker's title count reaches +5 from it was NOT traced (UNVERIFIED; the figures are executed).
+
+## Left red, and whose
+
+- Anchor walker "no NEW un-anchored negative": doorMounts.walker (3) — the doors lane's (DOORS 14 by T-17).
+- Park arm 107 > 106: doorMounts.walker's one `test.each` — the doors lane's.
+- Census: already red before this seat (+124/+17/+107/+558/+159 against the register) — the owner's figure.
+
+## LEFT, AND WHY
+
+- deityAssignmentPanel 100, 160, 181, 193: banked debt older than the draw lane, under the file's frozen row of 4 (the chair's ruling of 16:40 UTC: the file back to its row, no lower); their cure comes with the row's lowering on a later ticket.
+
 ## NEXT
 
-Part 2: `tests/store/customContentDrawRuntime.test.js`, the two `it.each(STATES)` to plain parameterless tests.
+Part 3: `tests/components/doorsGuideLivingWorld.test.jsx` asserts the mark's colours by the constants the mark
+itself imports. Then the closing commit and the one report.
