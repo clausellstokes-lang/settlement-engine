@@ -21258,6 +21258,44 @@
     "1b9f8eb53cade44e"
    ]
   ],
+  "src/domain/facts/institutionFlags.js": [
+   [
+    "house: adventurers' charter",
+    "family",
+    "adventurers' charter hall",
+    "08c163d1492bbd2d"
+   ],
+   [
+    "house: adventurers' guild",
+    "family",
+    "adventurers' guild hall",
+    "d84d99937b7ed61c"
+   ],
+   [
+    "house: academy",
+    "family",
+    "academy of magic",
+    "8f8aa8b21d5ed32c"
+   ],
+   [
+    "house: wizard's tower",
+    "family",
+    "multiple wizard towers",
+    "35e59ff9c054107a"
+   ],
+   [
+    "house: thieves' guild",
+    "family",
+    "thieves' guild chapter",
+    "2bb8bfaeb9b5acaa"
+   ],
+   [
+    "house: thieves' guild",
+    "family",
+    "thieves' guild (powerful)",
+    "d974d2c2e43179dc"
+   ]
+  ],
   "src/domain/facts/magic.js": [
    [
     "house: academy",
@@ -27582,40 +27620,10 @@
   ],
   "src/generators/priorityHelpers.js": [
    [
-    "house: adventurers' charter",
-    "family",
-    "adventurers' charter hall",
-    "08c163d1492bbd2d"
-   ],
-   [
-    "house: adventurers' guild",
-    "family",
-    "adventurers' guild hall",
-    "d84d99937b7ed61c"
-   ],
-   [
     "house: academy",
     "family",
     "academy of magic",
     "8f8aa8b21d5ed32c"
-   ],
-   [
-    "house: wizard's tower",
-    "family",
-    "multiple wizard towers",
-    "35e59ff9c054107a"
-   ],
-   [
-    "house: thieves' guild",
-    "family",
-    "thieves' guild chapter",
-    "2bb8bfaeb9b5acaa"
-   ],
-   [
-    "house: thieves' guild",
-    "family",
-    "thieves' guild (powerful)",
-    "d974d2c2e43179dc"
    ],
    [
     "house: hedge wizard",

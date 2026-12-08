@@ -679,6 +679,11 @@
   "src/domain/display/guardLineUnderTheLaw.js": [
    ["prison", "after-release", " A functioning court and prison mean crimes carry real consequences.", "269d54d08e6175bc"]
   ],
+  "src/domain/facts/institutionFlags.js": [
+   ["guildhall", "after-release", "adventurers' guild hall", "d84d99937b7ed61c"],
+   ["mercenary", "after-release", "free company hall", "2e032338502e118a"],
+   ["watch", "after-release", "professional city watch", "4fcdf8d8e07451d2"]
+  ],
   "src/generators/aiLayer.js": [
    ["garrison", "after-release", "{\n  \"thesis\": \"2-3 paragraphs. The defining character of this settlement — what kind of place it is, what its central te", "cdca9aaafed081b6"],
    ["market", "after-release", "the market, shrine, workshop, and public well", "4add5ad643b8d16d"]
@@ -858,11 +863,6 @@
    ["war", "after-release", " The pastoral burden of wartime (soldiers praying before departure, families grieving) has made the institution indispen", "caeb27e9d9b0c063"],
    ["war", "after-release", " The pastoral burden of wartime (the called-up praying before departure, families grieving) has made the institution ind", "e79e17a2fcc956e9"],
    ["war", "after-release", "Crown-appointed emergency body coordinating supply, conscription, and military contracting. While the war goes well, few", "f37c733e6716f3be"]
-  ],
-  "src/generators/priorityHelpers.js": [
-   ["guildhall", "after-release", "adventurers' guild hall", "d84d99937b7ed61c"],
-   ["mercenary", "after-release", "free company hall", "2e032338502e118a"],
-   ["watch", "after-release", "professional city watch", "4fcdf8d8e07451d2"]
   ],
   "src/generators/safetyProfile.js": [
    ["garrison", "after-release", " The garrison acknowledges the problem but focuses on the approaches. Interior policing is under-resourced.", "1fa73bff2740d91d"],
