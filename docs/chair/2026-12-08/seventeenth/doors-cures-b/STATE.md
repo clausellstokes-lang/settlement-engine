@@ -93,8 +93,23 @@ is cut by the same seam. Every town the generator makes today carries no mirror.
   `scripts/mutation-coverage-manifest.json`, three census renderers and one soak harness under
   `scripts/`. The list is in `tools/pins.txt`.
 
+## PART 1 — BUILT (64608819b the cure and its test; bf43fe8b9 the register; 6ce5f80dc the anchor)
+
+- The selector `shownCustomTraditions` in `src/lib/customContentDraw.js`; the eight sites read through it
+  (each: the inline read replaced, and the import appended to the line that imports `useStore`, so no
+  file's line count moves).
+- RED FIRST (CONFIRMED): `tests/components/doorsCuresShownTraditions.test.jsx` at the base: 5 red
+  (the closed tab shows the library's tradition; the closed draft export is handed the library; the
+  selector absent twice; the census finds the eight sites), 3 green (the registry closed; both opened
+  arms). At the tip: 8 of 8 green.
+- The readers' walker reds at the tip exactly as part 0 (d) predicted (one unknown reader, the
+  helper's file; seven stale DISPLAY rows), and its register moved by that red in its own commit:
+  DRAW 6→7, DISPLAY 9→2, CLOSED 16, MEASURED 9. The doors' sites walker: 4 of 4, unmoved.
+- THE PINNED TESTS (the 119 test files of `tools/pins.txt`, in four runs): 18 red, every red under
+  reading (UNVERIFIED until read one by one).
+
 ## NEXT
 
-Part 1: the red-first test (a town made with the door closed, an account whose library holds one
-tradition: shown at base, not shown at the tip, shown with the door opened), then the selector and the
-eight substitutions, then the walker's register by its own red, then the gates.
+Read each red: an existing test that pins the library's traditions on a town's page with the door at
+its real state now meets the closed door. Each is named to the chair, not changed without a ruling.
+Then the plant, the anchor and sovereignty walkers before and after, the domain gate.
