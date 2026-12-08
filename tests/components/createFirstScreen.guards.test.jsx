@@ -1,0 +1,188 @@
+/** @vitest-environment jsdom */
+/**
+ * createFirstScreen.guards.test.jsx: THE GUARDS OF CREATE'S FIRST SCREEN (SITE-PAGE CREATE FIRST,
+ * the seventeenth chair's rulings 1 and 4; written before the hook, the cards and the cuts).
+ *
+ * 1. THE CENSUS, BY NAME. Every control the first screen draws (the render of GenerateWizard with
+ *    no mode chosen and no town made: the hero, the mode picker and the sample towns), named as a
+ *    reader of the page hears it. The shell's own controls (the header, the footer, the two floating
+ *    scroll buttons) are outside this render and are not counted. A visitor and a member each.
+ *
+ * 2. THE ACT. A press of each "Visit <name>" hands the fork that sample's identity, its
+ *    configuration and its seed (salted by who forks), with the sample-fork intent and the surface
+ *    it was pressed on; then, and only on a town made, it navigates to the generator. The same
+ *    values on every mount that draws the cards (the list below).
+ *
+ * 3. THE OLD COMPONENT'S MARKUP. `generate/FoundingWorlds.jsx` is the landing's commons fallback
+ *    (home/LandingBelowFold.jsx mounts it lazily) and must not move by a byte while the act moves
+ *    out of it: its rendered markup, idle and with a refusal shown, is held in a file beside this
+ *    test, recorded at the base.
+ */
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+
+vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false, getIsMobile: () => false }));
+vi.mock('../../src/lib/analytics.js', () => ({
+  track: vi.fn(), Funnel: new Proxy({}, { get: () => () => {} }), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+}));
+
+const S = vi.hoisted(() => ({ state: null }));
+vi.mock('../../src/store/index.js', () => {
+  const useStore = (selector) => selector(S.state);
+  useStore.getState = () => S.state;
+  useStore.setState = () => {};
+  useStore.subscribe = () => () => {};
+  return { useStore };
+});
+
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import GenerateWizard from '../../src/components/GenerateWizard.jsx';
+import FoundingWorlds from '../../src/components/generate/FoundingWorlds.jsx';
+import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
+import { forkIdentity } from '../../src/lib/anonForkSalt.js';
+import { migrateSettlementConfig } from '../../src/lib/settlementConfigMigration.js';
+import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
+import { REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../src/lib/refusalReasons.js';
+
+/** The mounts that draw the sample towns' cards and run their act. */
+const CARD_MOUNTS = [
+  ['generate/FoundingWorlds.jsx (the landing\'s commons fallback)', FoundingWorlds],
+];
+
+function state({ tier, user }) {
+  return {
+    config: { ...DEFAULT_CONFIG },
+    updateConfig: vi.fn(),
+    settlement: null,
+    wizardMode: null,
+    setWizardMode: vi.fn(),
+    setWizardStep: vi.fn(),
+    setSelectedSettlementId: vi.fn(),
+    auth: { tier, role: 'user', user, displayName: user ? 'Wanderer' : undefined },
+    canSave: () => tier !== 'anon',
+    canUseCustomContent: () => tier !== 'anon',
+    getCustomContentCount: () => 0,
+    canCustomizePreGeneration: () => tier !== 'anon',
+    isTierAllowed: () => true,
+    lastSeed: null,
+    lastRefusal: null,
+    clearRefusal: vi.fn(),
+    generateSettlement: vi.fn(() => Promise.resolve({ name: 'x', tier: 'town' })),
+    setRandomSliderMode: vi.fn(),
+    setCustomSlidersExplicit: vi.fn(),
+    randomSliderMode: false,
+    customSlidersExplicit: false,
+    campaigns: [],
+    customContent: {},
+    institutionToggles: {},
+    categoryToggles: {},
+    goodsToggles: {},
+    servicesToggles: {},
+    resetAllToggles: vi.fn(),
+    clearLoadedFromSave: vi.fn(),
+    clearNeighbour: vi.fn(),
+    clearSettlement: vi.fn(),
+    pipelineRevealActive: false,
+    dismissPipelineReveal: vi.fn(),
+  };
+}
+const VISITOR = { tier: 'anon', user: null };
+const MEMBER = { tier: 'free', user: { id: 'u1' } };
+
+/** Every control a reader can operate, in document order, by its accessible name (text or label). */
+function controlNames(root) {
+  const sel = 'button, a[href], input, select, textarea, [role="button"], [role="link"], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], [role="slider"]';
+  return [...root.querySelectorAll(sel)]
+    .filter((el) => !el.closest('[hidden], [aria-hidden="true"]'))
+    .map((el) => (el.getAttribute('aria-label') || el.textContent || el.value || '').replace(/\s+/g, ' ').trim());
+}
+
+afterEach(() => { cleanup(); vi.clearAllMocks(); });
+
+describe('the census of the first screen\'s controls, by name', () => {
+  test('a visitor: the hero\'s station and its action, the trailing "Sign in", and the three "Visit <name>"', () => {
+    S.state = state(VISITOR);
+    const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
+    expect(controlNames(container)).toEqual([
+      'Town300–2,500',
+      'Forge a town →',
+      'Sign in',
+      ...SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`),
+    ]);
+  });
+
+  test('a member: the six stations, "Forge a town", the two modes and the three "Visit <name>"', () => {
+    S.state = state(MEMBER);
+    const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
+    const names = controlNames(container);
+    expect(names).toHaveLength(12);
+    expect(names.slice(0, 6).map((n) => n.replace(/[\d,–+]+$/, ''))).toEqual(['Thorpe', 'Hamlet', 'Village', 'Town', 'City', 'Metropolis']);
+    expect(names.slice(6, 7)).toEqual(['Forge a town']);
+    expect(names.slice(7, 9).map((n) => n.split(/(?<=[a-z])(?=[A-Z])/)[0])).toEqual(['Basic', 'Advanced']);
+    expect(names.slice(9)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`));
+  });
+});
+
+describe.each(CARD_MOUNTS)('the act of "Visit <name>" on %s', (_label, Cards) => {
+  for (const who of [VISITOR, MEMBER]) {
+    for (const sample of SAMPLE_SETTLEMENTS) {
+      test(`${who.tier}: "Visit ${sample.name}" forks that sample's identity, configuration and seed, then navigates`, async () => {
+        S.state = state(who);
+        const onNavigate = vi.fn();
+        const { getByRole } = render(<Cards onNavigate={onNavigate} />);
+        fireEvent.click(getByRole('button', { name: `Visit ${sample.name}` }));
+        await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
+        expect(S.state.clearRefusal).toHaveBeenCalled();
+        expect(S.state.updateConfig).toHaveBeenCalledTimes(1);
+        expect(S.state.updateConfig).toHaveBeenCalledWith({
+          ...migrateSettlementConfig(forkConfigFor(sample)),
+          _forkedFromSample: sample.id,
+        });
+        expect(S.state.generateSettlement).toHaveBeenCalledTimes(1);
+        expect(S.state.generateSettlement).toHaveBeenCalledWith(
+          forkSeedFor(sample, forkIdentity(who.user?.id)),
+          { intent: GENERATION_INTENT_SAMPLE_FORK, at: REFUSAL_SURFACES.FOUNDING_WORLDS },
+        );
+        expect(onNavigate).toHaveBeenCalledTimes(1);
+      });
+    }
+  }
+
+  test('a refusal (no town made) never navigates', async () => {
+    S.state = state(VISITOR);
+    S.state.generateSettlement = vi.fn(() => Promise.resolve(null));
+    const onNavigate = vi.fn();
+    const { getByRole } = render(<Cards onNavigate={onNavigate} />);
+    fireEvent.click(getByRole('button', { name: `Visit ${SAMPLE_SETTLEMENTS[0].name}` }));
+    await waitFor(() => expect(S.state.generateSettlement).toHaveBeenCalledTimes(1));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  test('a throw never navigates', async () => {
+    S.state = state(VISITOR);
+    S.state.generateSettlement = vi.fn(() => Promise.reject(new Error('engine')));
+    const onNavigate = vi.fn();
+    const { getByRole } = render(<Cards onNavigate={onNavigate} />);
+    fireEvent.click(getByRole('button', { name: `Visit ${SAMPLE_SETTLEMENTS[0].name}` }));
+    await waitFor(() => expect(S.state.generateSettlement).toHaveBeenCalledTimes(1));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+});
+
+describe('the old component\'s markup (the landing\'s commons fallback) does not move', () => {
+  test('idle', async () => {
+    S.state = state(VISITOR);
+    const { container } = render(<FoundingWorlds onNavigate={() => {}} />);
+    await expect(container.innerHTML).toMatchFileSnapshot('./__fixtures__/foundingWorlds.idle.html');
+  });
+
+  test('with a refusal raised on this surface', async () => {
+    S.state = state(VISITOR);
+    S.state.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
+    const { container } = render(<FoundingWorlds onNavigate={() => {}} />);
+    expect(container.querySelector('[role="alert"]'), 'the refusal is drawn in this state').toBeTruthy();
+    await expect(container.innerHTML).toMatchFileSnapshot('./__fixtures__/foundingWorlds.refused.html');
+  });
+});

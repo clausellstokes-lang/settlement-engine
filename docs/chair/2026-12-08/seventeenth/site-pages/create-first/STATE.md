@@ -11,8 +11,8 @@ are `lane/site-page-create-2026-12-08`'s. The measure of this screen is that lan
 
 | Unit | What | Commit |
 |---|---|---|
-| (A) | Tables (c) to (f) of the first screen | this push |
-| (B) | Guards: the census, the act, the old component's markup | not yet |
+| (A) | Tables (c) to (f) of the first screen | c932dd2c7 |
+| (B) | Guards: the census, the act, the old component's markup (`tests/components/createFirstScreen.guards.test.jsx`, fixtures `tests/components/__fixtures__/foundingWorlds.{idle,refused}.html` recorded at the base) | this push |
 | (C) | The hook | not yet |
 | (D) | The cards, mounted on this screen | not yet |
 | (E) | The two cuts (each its own commit); one gold action | not yet |
@@ -69,6 +69,17 @@ size" line, "Start somewhere already alive.", ": no two the same").
 | Free anonymous generations are capped at town size. Sign in to push further. Sign in . | Free anonymous generations are capped at town size. Sign in to push further. | RULED: the seventeenth chair, ruling 2 (the trailing "Sign in" cut, a visitor); unit E |
 
 A member's screen: every row SAME.
+
+## THE GUARDS (unit B), BY EXECUTION
+
+`tests/components/createFirstScreen.guards.test.jsx`, 12 arms, GREEN at the base: the census by name (a visitor 6:
+"Town 300–2,500", "Forge a town →", "Sign in", "Visit Cnocby", "Visit Mossgate", "Visit Black Crag"; a member 12: six
+stations, "Forge a town", "Basic", "Advanced", three "Visit"); the act on each mount of the cards (a visitor and a member
+times three samples: `updateConfig` gets `{...migrateSettlementConfig(forkConfigFor(sample)), _forkedFromSample: id}`,
+`generateSettlement` gets `forkSeedFor(sample, forkIdentity(user id))` with `{intent: sampleFork, at: FOUNDING_WORLDS}`,
+then `onNavigate('generate')` once; a refusal and a throw never navigate); the old component's markup, idle and with a
+refusal, equal to the files recorded at the base. PLANT (the seed salted by the constant 'anon' and one margin changed in
+FoundingWorlds.jsx): 8 of 12 red; restored byte for byte (`git diff` empty).
 
 ## FOR THE OWNER'S VETO (old beside new, in a visitor's words; wave 1)
 
