@@ -271,4 +271,21 @@ pricing-subtitle, tier-cards, comparison-rows, task-menu, visitor-teaser at 1440
 | 390 | /create | · The self-ending war layer + the living pan | #5C461B | 7.60 | 7.54 |
 | 390 | ladder | Unlimited PDFs of every settlement you save, | #5C461B | 7.94 | 7.94 |
 
-- NEXT: part 3, the small suites, each to its own file.
+- Pushed d455bffc57 (hook green).
+
+### Part 3, the small suites DOORS 12 left — RUN (2026-12-08 16:10 to 16:13 UTC), each whole through `sh scripts/gate-tail.sh`, each to its own log, on d455bffc57
+| suite | result | red laid on DOORS 3's base 1cdf61283b (red file alone, detached scratch worktree) | class |
+|---|---|---|---|
+| `tests/copy` (15 files) | 174 of 175; 1 red: `landingProseGrounding` › the realm body narrates the advance timeline ("uathach o'neill shields their people" not in the fixture) | the same arm, the same message | THE BASE'S |
+| `tests/design` (18 files) | 242 of 243; 1 red: `deepCraftKillList` borderRadius 83 > 82 | the same, 83 > 82 | THE BASE'S (DOORS 1's door; the doors lane's seat cures it; not moved here) |
+| `tests/lib/seo.test.js tests/lib/seoCompendium.test.js tests/build/metaShell.test.js tests/build/prerenderRoutes.test.js tests/build/sitemap.test.js` | 49 passed, 6 skipped, exit 0 | — | — |
+| `tests/store/phantomQuota.test.js` | 7 of 7 | — | — |
+| this lane's own files (`sellingDoors`, `sellingDoorsPricingPage`, `doorSites.walker`, `underDevelopmentMark`, and DOORS 3's three re-casts `launchLock.libraryHeaderLanding`, `saveQuotaMeter`, `welcomeJourney`) | 58 of 58 | — | — |
+| (from part 1) `tests/lint/negativeAssertionAnchor.walker.test.js` | red only on `tests/components/doorMounts.walker.test.js` (3 sites) | the same 3 sites | THE BASE'S (DOORS 1's file, 819b47fe65) |
+- `tests/design/contrast.test.js` (reads PricingBands.jsx) is green inside the `tests/design` run.
+- NOT RUN, by T-2 and COMMON-SEVENTEENTH point 2: `tests/components`, `tests/ui`, `tests/lint`, `tests/security` whole, the first-paint figures: the joiner's, on the joined tree.
+
+### DOORS 16 BUILT d455bffc57 (this record commit on top)
+- Built: part 1 (the FAQ sentence withheld while the Realm is closed, M-35 to M-37), part 2 (the tool, run: every site at 4.5 or better at p5, none moved over 0.1), part 3 (every small suite run; three reds, each the base's).
+- Words: no new words; one sentence withheld (old beside new in part 1), the owner's to veto; RULED-4 PR5 replaces it when applied.
+- Left to others: the base's three reds above (the doors lane's seat: the kill list; landingProseGrounding and doorMounts' anchors: unowned here); the pictures and the joined tree's contrast run with `tools/markContrast.mjs` (T-6 amended).
