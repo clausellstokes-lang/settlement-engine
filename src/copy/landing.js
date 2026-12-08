@@ -49,7 +49,8 @@ export const landing = {
   // ── 01 · Forge ──────────────────────────────────────────────────────────────
   forge: {
     waypoint: 'Forge',
-    h2:    'A living town in one click. Twenty dials when you want them.',
+    // Dials: each named setting on Advanced (desk, signed in) that changes the forge, once (T-29; list in words-build/STATE-A.md).
+    h2:    'Pick a size and forge. Eighteen dials when you want them.',
     // Every concrete noun here is a FACT THE FIXTURE CARRIES, so §02 can print
     // the same receipts a screen later and the reader recognises them:
     // the road roll (voice.receipts.route), the blacksmith the roster seated
@@ -59,7 +60,7 @@ export const landing = {
     // 2026-10-31 derives a quarrel again, voice.receipts.conflict, which §02 names.
     // Re-grounded 2026-11-04 at the rung-1 landing: the travellers' inn gave way to a blacksmith
     // lifted by the nearby resources and terrain. An OWNER VETO POINT.)
-    body:  'Pick a size and forge. Everything after the size is worked out from the place: where the road goes, which smith the hills make worth seating, which power is owed a favour, what was cut down a generation ago and never grew back. Open the Advanced panel and set terrain, age, wealth and trouble yourself.',
+    body:  'Everything after the size is worked out from the place: where the road goes, which smith the hills make worth seating, which power is owed a favour, what was cut down a generation ago and never grew back. Open the Advanced panel and set terrain, age, wealth and trouble yourself.',
     axiom: 'Every dossier answers the same question: given these constraints, what must this place be?',
     // ⛔ THE SECTION-LEVEL ASK IS GONE (owner, 2026-09-19, taking the draft's
     // recommendation): ONE ask at the top and ONE at the end. `cta` ("Forge a

@@ -2,8 +2,8 @@
 RULED-1	L1	src/copy/landing.js	Your players have a thousand choices.	build	Living settlements for game masters.
 RULED-1	L2	src/copy/landing.js	One click makes a town	build	Forge a town and it comes with its economy
 RULED-1	L3	src/copy/landing.js	waypoint: '01 · Forge'	build	waypoint: 'Forge',
-RULED-1	L4	src/copy/landing.js	A living town in one click	build (count the dials)	
-RULED-1	L5	src/copy/landing.js	derived, not drawn from a table	build	Everything after the size is worked out from the place
+RULED-1	L4	src/copy/landing.js	A living town in one click	build (T-29: 18 dials)	Pick a size and forge. Eighteen dials when you want them.
+RULED-1	L5	src/copy/landing.js	derived, not drawn from a table	build	body:  'Everything after the size is worked out from the place
 RULED-1	L6	src/copy/landing.js	Same seed, same town. Every time.	build	The same seed makes the same town every time.
 RULED-1	L7	src/copy/landing.js	readOn: 'Read on: the voice'	build	(cut)
 RULED-1	L8	src/copy/landing.js	Turns on when you do.	build	
@@ -16,7 +16,7 @@ RULED-1	B4	src/copy/en.js	Every dossier in the gallery was simulated, not AI-gen
 RULED-1	B18	src/components/compendium/RegistryHubs.jsx	The AI never appears in this list as an author.	build	The AI works in three stages
 RULED-1	B19	src/lib/seoCompendium.js	The AI never appears as an author.	build	and whether it can be undone.' },
 RULED-1	B21	public/landing-maps/realm-cnocby.provenance.json	Not AI art and not a drawing	check provenance pin first	"note": "A screenshot of the product rendering its own realm.
-RULED-1	P1	src/copy/pricingPage.js	No setup fees, no seat math, no surprise renewals.	build as PR4; currency sentence his fact	the price at checkout, before tax.
+RULED-1	P1	src/copy/pricingPage.js	No setup fees, no seat math, no surprise renewals.	build as PR4; currency sentence his fact	before tax. Prices are in US dollars.
 RULED-1	P2	src/copy/pricingPage.js	Cartographer is a service, not a feature key	MOVED by wave 0 (serviceLine)	
 RULED-1	P3	src/copy/pricingPage.js	AI · early access	superseded by RULED-9 EA2	
 RULED-1	P4	src/copy/pricingPage.js	The artifact is yours	superseded by RULED-4 PR1	
@@ -41,10 +41,10 @@ RULED-4	GD1	src/components/gallery/GalleryDetail.jsx	The public dossier always r
 RULED-4	CP1	src/components/compendium/RegistryHubs.jsx	the model narrates, it never decides.	build (PLEDGES 8)	operations. Read, propose, write.\n
 RULED-4	CP2	src/components/compendium/RegistryHubs.jsx	It is the proof behind the covenant	build	Show keys adds its scope and the
 RULED-4	CP3	src/components/compendium/RegistryHubs.jsx	(the receipt-bearing, undoable core)	build	canon: 'writes to your world’s canon',
-RULED-4	PR1	src/copy/pricingPage.js	The artifact is yours: it downloads	condition (RULED-5 7): what the purchase delivers	
+RULED-4	PR1	src/copy/pricingPage.js	The artifact is yours: it downloads	build (T-28 form)	dossier as a PDF. Pay for the thing
 RULED-4	PR2	src/copy/pricingPage.js	Purchased credits never expire.	build (packs, FAQ, purchase modal)	Credits bought in a pack do not expire.
 RULED-4	PR3	src/copy/pricingPage.js	You are never charged for a failed task.	build; second FAQ sentence traced or cut	A task that fails refunds its credits automatically.
-RULED-4	PR5	src/copy/pricingPage.js	Downloaded artifacts survive anything we do.	build	
+RULED-4	PR5	src/copy/pricingPage.js	Downloaded artifacts survive anything we do.	build (T-29)	A settlement whose PDF you bought is kept.
 RULED-4	HC8	src/copy/pricingPage.js	Everything Cartographer runs, for as long as SettlementForge runs. {seats} chairs	build	The paid Cartographer tier’s features, with no renewal. {seats} chairs, given by invitation.
 RULED-4	HC9	src/copy/pricingPage.js	A chair is given, never sold.	build (+ FounderTile)	The chairs are not for sale.
 RULED-4	HC10	src/components/pricing/FounderTile.jsx	for as long as SettlementForge runs	build (+ en.js taglines, pitch)	A chair is a place in the credits.</div>
@@ -57,7 +57,7 @@ RULED-4	PU1	src/components/PurchaseModal.jsx	Payments processed securely by Stri
 RULED-4	DS5	src/copy/en.js	it never invents one.	build	exists. Forge a settlement first
 RULED-9	EA1	src/copy/landing.js	badge: 'AI · early access'	build	badge: 'AI',
 RULED-9	EA2	src/copy/pricingPage.js	badge: 'AI · early access'	build	badge: 'AI',
-T-23	LPG	src/copy/landing.js	realm.body2	the red landingProseGrounding, old beside new	
+T-23	LPG	src/copy/landing.js	realm.body2	WITHDRAWN (T-25): green at base	
 RULED-9	H1	src/components/HomeLanding.jsx	(new) Early access	LISTED: his, waits on the Kickstarter link	
 RULED-9	H2	src/components/HomeLanding.jsx	(new) Back us on Kickstarter.	LISTED: his fact (the link and its state)	
 RULED-9	EA4	src/copy/en.js	Early access to new simulators	LISTED: prints nowhere; his fact	
