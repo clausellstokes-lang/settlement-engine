@@ -33,7 +33,7 @@
       "count": 1,
       "reason": "A private name test or flag of the palisade, the prison, the hospital or the healer, at the lane's tip 293167b6f (COHERENCE-AGREE-7, REVIEW-AGREE-2 F8 (ii)); it predates the lane (present at 99bcc6944), answers what the home answers and retires to src/domain/defense/defenseFacts.js"
     },
-    "src/generators/priorityHelpers.js": {
+    "src/domain/facts/institutionFlags.js": {
       "count": 1,
       "reason": "`hasWalls` counts a palisade or earthwork as walls: the flag bag's walls union (the first member's row counts the same line for its walls words); present at 99bcc6944, it retires to src/domain/defense/defenseFacts.js"
     },

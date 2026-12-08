@@ -17,7 +17,7 @@
  * row (a file that reads less lowers its row the same commit), no file outside the register may
  * read, and the register's total never rises above its first commit's.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
@@ -43,6 +43,15 @@ const ATOMS_EXEMPT = Object.freeze({
   'src/domain/coherence/pageCensusFindings.js': [1, 'the page census instrument (W2-A-LEAVES b84d3ab76): it renders nothing; its one counted read tests a founder LINE\'s text for a word (a healer who founded the town, not one the town has). COMPOSED at point 48: green at the lane\'s tip and on the line, red only together'],
 });
 
+/**
+ * THE HOME'S NAMED, EXACT WALKED FILES (FEED-CURE 8, the seventeenth chair's ruling T-15 (a)): files INSIDE the home's
+ * directories that ARE walked, because they are not a home of the defence facts. One entry; never a directory; the file must
+ * exist. A reader that moves into the home's directory must not leave the count with nothing cured.
+ */
+const WALKED_IN_HOME = Object.freeze({
+  'src/domain/facts/institutionFlags.js': 'the presence flags\' classifier (`getInstitutionNames`), moved byte for byte from src/generators/priorityHelpers.js (FEED-CURE 6, H1, c3a911fe3); it keeps its own list of names, the private reader the first member exists to count, and its rows moved with it at the same counts (W-164)',
+});
+
 /** @param {string} dir @param {string[]} out @returns {string[]} */
 const walk = (dir, out = []) => {
   for (const entry of readdirSync(dir)) {
@@ -59,7 +68,7 @@ const counted = (test = reads, exempt = {}) => {
   for (const path of walk(join(ROOT, 'src'))) {
     const rel = relative(ROOT, path).replace(/\\/g, '/');
     if (!/\.(js|jsx)$/.test(rel) || /\.generated\.js$/.test(rel)) continue;
-    if (/^src\/(?:domain\/facts|domain\/defense|data)\//.test(rel)) continue;
+    if (/^src\/(?:domain\/facts|domain\/defense|data)\//.test(rel) && !(rel in WALKED_IN_HOME)) continue;
     if (rel in exempt) continue;
     const n = linesReading(readFileSync(path, 'utf8'), test);
     if (n) out[rel] = n;
@@ -76,6 +85,7 @@ describe('the defence facts have one reader (shrink-only)', () => {
     expect(reads('hasMercenary: home.hasMercenary,')).toBe(false);
     expect(reads("const inScope = wall.scope.includes('*') || wall.scope.includes(register);")).toBe(false);
     expect(Object.keys(counted()).length).toBeGreaterThan(10);
+    for (const f of Object.keys(WALKED_IN_HOME)) expect(existsSync(join(ROOT, f)), f).toBe(true);
   });
 
   test('every file reads exactly its banked count, and no file reads outside the register', () => {

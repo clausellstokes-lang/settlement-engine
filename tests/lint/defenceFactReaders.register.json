@@ -89,7 +89,7 @@
       "count": 2,
       "reason": "A private name test or flag of a defence fact, at the base; it answers what the home answers and retires to src/domain/facts/defence.js"
     },
-    "src/generators/priorityHelpers.js": {
+    "src/domain/facts/institutionFlags.js": {
       "count": 5,
       "reason": "A private name test or flag of a defence fact, at the base; it answers what the home answers and retires to src/domain/facts/defence.js (7 -> 5 at COHERENCE-AGREE cure 9: the hired company and the gate read the home; the corpus showed them disagreeing in 62 towns)"
     },

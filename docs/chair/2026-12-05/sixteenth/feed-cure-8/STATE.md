@@ -26,6 +26,38 @@ Each walker red at the tip, by name (`npx vitest run tests/lint/<file>`, full lo
 Sent to the chair at 16:06 UTC as a stopper, with this seat's plan for (a) and (b) (vetoable) and (c) held for its
 ruling. Nothing in part 1 is changed until the chair answers.
 
+### PART 1, RULED BY THE CHAIR (T-15, sent 16:11 UTC; read by this seat only at 17:16 UTC, after its close)
+Principle: each register holds after the move exactly what it held before, occurrence for occurrence, each row in its own
+register with its reason; no walker sees less because code moved into a directory it skips.
+
+**(a) defenceFactReaders: BUILT (CONFIRMED; 17:25 UTC).** The walker gains `WALKED_IN_HOME`, a named, exact list of files
+inside the home's directories that ARE walked (one entry, `src/domain/facts/institutionFlags.js`, with its reason; its
+existence asserted in guard-the-guard). The three rows moved to it (the key renamed, count and reason byte for byte).
+Totals before and after: 73 / 18 / 15 (FIRST totals 77 / 20 / 16); `src/generators/priorityHelpers.js` reads 0 in all three
+members and has no row. Red at 9da72605bf (3 of 22, by name); green after (22 of 22). Plant: one more name test in the new
+file (`hasMutsweepMilitia: hasAny(names, ['militia'])`): the first member red, 5 -> 6, by name; restored by sha256
+(ef1291c6611b6521). eslint clean.
+
+**(b) factLayers: LEFT (the next seat).** The ruling: give `scripts/fact-layers-door.mjs` a guarded `--move <from> <to>`
+mode, the readers arm only, in its own commit BEFORE the register's: it writes only when every rise is at <to>, every fall
+at <from>, the two equal as multisets of (family, line), no other rise or fall in any arm, each moved row keeping its reason
+byte for byte; otherwise exit 1, nothing written; its header says it raises nothing. Prove three refusals by execution in a
+scratch worktree (one extra line at <to>; one family changed; a line left standing at <from>), the register's bytes
+unchanged each time; if the door has a test file add the three arms there, else no harness. Then, in its own commit:
+`node scripts/fact-layers-door.mjs --move src/generators/priorityHelpers.js src/domain/facts/institutionFlags.js`; every
+arm's total equal before and after; the walker green; the plain read 0 rises, 0 falls. (Measured here: 19 rises equal 19
+falls, line for line.)
+
+**(c) presumedThings: LEFT (the next seat). RULED A MOVE, NOT A RISE; rows 11 -> 12, occurrences unchanged; the owner is
+told, his to veto.** The proof is a script committed under `tools/`: every fresh hit at the new path has the same whole
+literal (hash) in `src/generators/priorityHelpers.js` at c3a911fe3^ under the same thing, and per thing the occurrences
+across the two files are equal before and after; its table goes in STATE. Every row stays in its own register. Three of
+the eight stale rows are FIRST-register rows (guildhall, mercenary, watch: `after-release`), so this door needs the same
+guarded `--move <from> <to>` as (b) (rows at <to> equal the stale rows at <from>, thing, reason and hash; each kept in its
+own register; refused otherwise). THE NINTH ROW: the widened `house: academy` row (8f8aa8b21d5ed32c) stays at the old
+path (it still covers line 80); its twin is banked at the new path, same thing, same reason (`family`). Say which mode wrote
+each row. The walker green, no stale row, no row twice. A rise by OCCURRENCE anywhere is still a STOP.
+
 ## PART 2, H4's ONE MEASURE: CLOSED AS "ALL NAMED LIMIT" (CONFIRMED; 2026-12-08 16:10 UTC)
 | item | proof |
 |---|---|
@@ -98,11 +130,11 @@ parses; `bash -n` clean). On that tree:
 | `tests/lint/factLayers.walker.test.js` | 1 red of 17, the same (part 1) |
 | `tests/lint/presumedThings.walker.test.js` | 2 red of 43: part 1's nine fresh hits and eight stale rows, AND one fresh hit more, in `src/components/generate/PlaceInRegionCard.jsx`, a file this lane never touched: PLAUSIBLY the join's own (not run on the bare join) |
 
-## CLOSE: FEED-CURE 8 STOP 1
-Parts 2 to 5 are done. Part 1 waits on the chair's ruling (the stopper of 16:06 UTC): (a) the defence walker skips
-`src/domain/facts/`, (b) the layers door cannot move a row, (c) presumedThings rises by one row. To resume part 1 once
-ruled: `npx vitest run tests/lint/<walker>` red at the tip, the rows moved as ruled (each register by its door where it
-has one, in its own commit), green; then the pre-check's three walkers again on a merge with the join.
+## CLOSE: FEED-CURE 8 STOP 1 (at the seat's context line)
+Parts 2 to 5 are done; part 1 (a) is built as ruled. Part 1 (b) and (c) are LEFT, exactly as written under PART 1 above.
+Resume: `npx vitest run tests/lint/factLayers.walker.test.js` and `tests/lint/presumedThings.walker.test.js` (red at the
+tip, by name), then (b) and (c) as ruled; then the pre-check's three walkers again on a merge with the join (the defence
+walker's three reds there are cured by (a)).
 
 Owed, beyond this seat: plants #194-#210 as sweep entries (bodies runnable in `tools/wPlants.json`); the chair's
 signature on arm (f)'s pin 24 -> 26.
@@ -110,6 +142,7 @@ signature on arm (f)'s pin 24 -> 26.
 ## WHAT CHANGED, FILE BY FILE (the whole seat)
 - `scripts/mutation-sweep.sh`, `scripts/mutation-coverage-manifest.json` (rows added only): part 3.
 - `tests/security/playerFilesAtRest.test.js`: part 4, arms (d), (f), (g) and their shared reader.
+- `tests/lint/defenceFactReaders.walker.test.js` and its three registers (the key moved): part 1 (a).
 - `docs/chair/2026-12-05/sixteenth/feed-cure-8/tools/`: `h4GuardMeasure.mjs`, `manifestRead.mjs`, `sweepOne.mjs`,
   `wPlants.json`, `wMeasure.mjs`.
 - This file. No source under `src`, golden, register or stored figure changed.
