@@ -3,8 +3,9 @@
 STATE: base d455697c1a431b32e858c163dbf573a754710f18 (the fourth join's tip when seated: D-cures merged
 after the start file's 21297794ce, which is its ancestor). Part 1 BUILT (fb672be739), Part 2 BUILT (783ef8626b),
 Part 3 BUILT (88c69e0d7a); first close DOORS 18 BUILT 88c69e0d7a (accepted). Part 4 (the chair's third unit,
-16:57 UTC) BUILT after merging the join's tip 58358e2b8b (merge c7b202ed53); closed again at the head of the
-last commit's subject.
+16:57 UTC) BUILT after merging the join's tip 58358e2b8b (merge c7b202ed53); second close f5fb5ef27c (accepted).
+Part 5 (the chair's fourth unit, the square door) BUILT on 1aeee92d6a in 5f76ca8e8f; third close DOORS 18 BUILT 5f76ca8e8f (accepted).
+Part 6 (the chair's fifth unit, T-31) BUILT in b4238f51c5; fourth close DOORS 18 BUILT b4238f51c5.
 
 Seat: DOORS 18 of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file:
 `docs/chair/2026-12-08/seventeenth/prompts/START-DOORS-18.txt` on `lane/chair-2026-11-08`.
@@ -150,6 +151,86 @@ surveyorDoorPress.test.js:34 `expected '\n  position: fixed;\n  transform: tr…
 Restored, sha256 equal. The file by name: 2 passed. No other file reads it.
 
 The anchor walker by name after: 9 passed (exit 0); its list is EMPTY.
+
+## Part 5 — the square door (the chair's fourth unit, 17:23 UTC, on the owner's word; BUILT, CONFIRMED)
+
+The owner (the chair's chat, 2026-12-08 about 17:20 UTC) answered the question T-23 kept for him: the door's panel
+is squared with the rest of the rebuilt site. So the "Under development" panel has no rounded corner, on all four
+doors (this overrules W-140's accepted corner and T-4 (c) on that one point only).
+
+Base: fast-forward to the join's tip 1aeee92d6a89164e7519ff5687c34e28f90cf152 (it holds both earlier merges of
+this lane); `git rev-parse HEAD` = 1aeee92d6a.
+
+Measure: the panel's inline style carries no radius (`background: INK`, `color: GOLD`, padding, centring); its one
+corner came from `src/styles/underDevelopment.css` (one rule: `[data-under-development] { border-radius:
+var(--radius-sm); }`), imported at `UnderDevelopment.jsx:34`. Search of src, tests, e2e, scripts: only the
+component (its header lines 9-10 and 25-26, and the import) and the stylesheet itself name it. No test pins the
+door's chunk, the stylesheet's name, or a count of stylesheets. (SurveyorDoor's corner comments are another door.)
+
+THE GUARD (`tests/components/underDevelopmentDoors.test.jsx`, one arm, "the door is square (the owner, 2026-12-08)"):
+(i) the rendered panel of each of the four doors has no `radius` in its own style (helper-anchored by its
+`background`); (ii) no `.css` under src (comments blanked) has a rule whose selector names `data-under-development`
+(not the mark's `-mark`) and sets any `border…radius`, the detector first shown to bite on three probes; files
+walked asserted > 0: **7 at the base, 6 after**; (iii) `UnderDevelopment.jsx` imports no stylesheet (its imports
+shown read: `./theme.js` among them).
+RED FIRST at the base: `AssertionError: a stylesheet under src rounds the door's panel (7 walked)` listing
+`src/styles/underDevelopment.css: [data-under-development]`, at underDevelopmentDoors.test.jsx:312.
+
+THE CHANGE: `src/styles/underDevelopment.css` deleted; its import removed; the header now says "flag and the
+lettering's outlines only" (was "… and its own stylesheet only") and "The panel is square, no rounded corner, by the
+owner's word of 2026-12-08 (squared with the rest of the rebuilt site)." (was "Its corner is the theme's small
+radius token, set by the door's own stylesheet …"). Nothing else of the panel moved (ground, padding, lettering,
+hairlines). The token `radius.sm` untouched.
+
+PLANT M-47 (`plants.py M-47a M-47b M-47c`), each restored sha256-equal:
+- a: the rule put back in ANOTHER stylesheet (`src/styles/a11y.css`, inside an `@media`, a longhand
+  `border-top-left-radius`): red `a stylesheet under src rounds the door's panel (6 walked)` at :312.
+- b: `borderRadius: 4` inline on the panel: red `EXCLUSION [the realm panel's own style]` at :301.
+- c: a stylesheet import put back on the door: red `the door imports a stylesheet: expected [ '../styles/a11y.css' ]` at :317.
+
+GATES by name (after): underDevelopmentDoors 26 passed; doorMounts.walker 9 passed; doorSites.walker 4 passed;
+deepCraftKillList 4 passed; anchor walker 9 passed (list empty); `VERIFY_DIST=1` firstPaintNonJs 8 passed on the
+fresh build. Re-cast: NOTHING (no test pinned the chunk, the stylesheet's name or a count).
+
+THE KILL LIST's four (they assert equality with their ceilings, so passing = the figure): borderRadius 82,
+boxShadow 59, rgbaLiterals 158, tintedCallouts 160, before and after.
+
+SIZES (`sh docs/chair/2026-12-08/seventeenth/doors-debts/tools/door-sizes.sh <out>`, one production build each side;
+the owner's sizes list, not this seat's to sign):
+
+| | before (1aeee92d6a) | after |
+|---|---|---|
+| index.html | 8,345 | 8,345 |
+| render-blocking CSS (index-CgM5Al90.css, same hash) | 19,742 raw / 4,994 gz | 19,742 / 4,994 |
+| entry JS (index-*.js) | 490,007 raw / 155,924 gz | 489,956 / 155,928 |
+| the door's JS chunk (UnderDevelopment-*.js) | 30,711 raw / 10,166 gz | 30,711 / 10,168 |
+| the door's own lazy CSS (UnderDevelopment-*.css) | 57 raw / 99 gz | gone |
+
+First paint's non-JS terms are unchanged: the door's stylesheet was a lazy file of the door's chunk, never
+render-blocking; the entry JS falls 51 B raw (its dependency map loses that file's path; gzip +4, hash jitter).
+DOORS 14's "+152 B raw to first paint" is therefore NOT reproduced by this measure as a render-blocking term.
+
+Census (the owner's figure; already red): live after = files 4159 / parked 561 / credited 3598 / titles 33743 /
+suiteTitles 9525 (the new arm is one test title and one suite title in a credited file); not measured on this
+base before the change (UNVERIFIED delta).
+
+## Part 6 — the join's presumed-things red, banked by hand (the chair's fifth unit, T-31; BUILT, CONFIRMED)
+
+On my tip (f33dfe5604) `node scripts/presumed-things-door.mjs --check` exited 1 with ONE fresh hit and nothing
+stale: `src/components/generate/PlaceInRegionCard.jsx  house: library  22832a6b59d97ed1  "No campaigns yet. Create
+one in the Library, then return here."` (the draw lane's line, 7a0b0c124; it names the site's own Library page).
+
+Banked BY HAND in `tests/lint/presumedThings.widened.register.json`, `arm1` (a new file key, in the keys' sorted
+order): `["house: library", "after-base: site-library-2026-12", "No campaigns yet. Create one in the Library, then
+return here.", "22832a6b59d97ed1"]`. The three reasons of T-31 (`after-base: words-2026-12`, `after-base:
+site-library-2026-12`, `after-base: site-verb-2026-12`) appended as the last three keys of `reasons`, texts byte for
+byte from the chair's message. Written as the door writes it (`JSON.stringify(register, null, 1)` + newline; the
+file was first shown to round-trip byte for byte); `git diff`: the three reasons, the comma on the line above,
+the one row with its file key, nothing else. The walker's matcher untouched; the line not reworded.
+
+After: `--check` exit 0 (fresh 0 · stale 0 · banked 4629); `tests/lint/presumedThings.walker.test.js` 43 passed.
+Plant M-48 (`plants.py M-48`; the row's hash ...d1 -> ...d2): red in ARM 1's "every source literal … has its row"
+(:455, the fresh hit) and "no stale row" (:459); restored, sha256 equal (c4fac956…).
 
 ## Left red, and whose
 

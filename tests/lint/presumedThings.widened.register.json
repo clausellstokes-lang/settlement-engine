@@ -486,6 +486,14 @@
     "e4de3c96aa8b0bfc"
    ]
   ],
+  "src/components/generate/PlaceInRegionCard.jsx": [
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "No campaigns yet. Create one in the Library, then return here.",
+    "22832a6b59d97ed1"
+   ]
+  ],
   "src/components/generate/SaveToLibraryButton.jsx": [
    [
     "house: library",

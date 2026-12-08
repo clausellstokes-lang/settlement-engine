@@ -36,6 +36,22 @@ PLANTS = {
            'tests/components/surveyorDoorPress.test.js',
            ".sf-door-tab {\n  position: fixed;\n",
            ".sf-door-tab {\n  position: fixed;\n  transform: translateY(-50%); /* PLANT M-46: centred by transform again */\n"),
+  'M-47a': ('src/styles/a11y.css',
+            'tests/components/underDevelopmentDoors.test.jsx',
+            '/*\n',
+            '/*\n' + "\n/* PLANT M-47a */ @media screen { .x, [data-under-development] { border-top-left-radius: 4px; } }\n"),
+  'M-47b': ('src/components/UnderDevelopment.jsx',
+            'tests/components/underDevelopmentDoors.test.jsx',
+            "        textAlign: 'center',\n",
+            "        textAlign: 'center',\n        borderRadius: 4, // PLANT M-47b\n"),
+  'M-47c': ('src/components/UnderDevelopment.jsx',
+            'tests/components/underDevelopmentDoors.test.jsx',
+            "import Page from './primitives/Page.jsx';\n",
+            "import Page from './primitives/Page.jsx';\nimport '../styles/a11y.css'; // PLANT M-47c: a stylesheet of its own again\n"),
+  'M-48': ('tests/lint/presumedThings.widened.register.json',
+           'tests/lint/presumedThings.walker.test.js',
+           '    "22832a6b59d97ed1"\n',
+           '    "22832a6b59d97ed2"\n'),
 }
 
 def sha(p):
