@@ -850,3 +850,62 @@ No word is changed by the proposal. One string moves: "Credit pricing" (the key 
 This unit is CLOSED at the proposal. Nothing of the product is changed on this branch. The next unit is the chair's ruling on the questions of (iv), then PART 1 of `START-SITE-PAGE.txt` as amended by the ruling: the steps of (iv) in their order, one commit each (the guard first, red on the base, the change, a plant, restored), the measures re-taken on the tip with `tools/netMeasure.mjs` and `tools/pageMeasure.mjs` (serve a tip build on 4182), the proof tool base beside tip on `/` and the fixed set, the join merged before the close. Rebuild the base's text files with `pageMeasure.mjs --text` before rerunning `wordsTable.mjs`.
 
 SITE-PAGE LANDING PROPOSAL (this commit)
+
+---
+
+## SITE-PAGE LANDING 2
+
+`git rev-parse HEAD` at seating: 6c450fa07006ef2830e8fb83f7dd19c46dde8eec. The join `lane/fourth-join-2026-12-06` at be48e037e3 merged clean: merge commit df0a2864f4. The seat builds the ruled proposal (iv), one commit a step. Every run below through `sh scripts/gate-tail.sh`, tests by name.
+
+### The gate after the merge (dist built on the merge plus step 2, which touches no eager file; `VERIFY_DIST=1`)
+
+| Guard | Result |
+|---|---|
+| `tests/build/firstPaintNonJs.test.js` | 8 of 8 green |
+| `tests/build/loadingJourneyLazy.test.js` | 5 of 5 green |
+| `tests/build/realmJourneyAsset.test.js` | 1 of 1 green |
+| `tests/build/landingFixtureFreshness.test.js` | 3 of 3 green |
+| `tests/components/welcomeJourney.test.jsx` | 4 of 4 green (the join's words lane C cured it; the predecessor's question 9 closed) |
+| `tests/components/welcomeFilmNearing.test.jsx` | 3 of 3 green, unedited |
+| `tests/build/aiMediaProvenance.test.js` | 29 of 29 green, `PRESENT_COUNT` 68 unchanged |
+
+### First paint, old beside new
+
+| Figure | Merge (df0a2864f4) | Tip | Held by |
+|---|---|---|---|
+| render-blocking stylesheet | `index-CgM5Al90.css` 19,742 B | the same file, same name, 19,742 B | `firstPaintNonJs` |
+| `dist/index.html` | 7,272 B (the join's; the predecessor's 8,309 was measured on ea155aa2ad) | 7,272 B | `firstPaintNonJs` |
+| eager imports | none added | none added | `loadingJourneyLazy`, `vendorPdfLazy` |
+
+No rule reaches `src/index.css`. Nothing rose.
+
+### Built
+
+| Step | Commit | What | Guard (red on the merge, green on the tip, red under a plant, restored to the byte) |
+|---|---|---|---|
+| 2 THE POINTER TO PRICES | 18407ed11 | "Credit pricing" (`tl('voice.pricingLink')`, the existing key) moved from a ghost button under The voice (`LandingBelowFold.jsx`, desk only) to a text link after the hero's free line (`HomeLanding.jsx`), both widths: the `Button` primitive (a raw `<button>` is barred by `rawButtonBaseline`) stripped to the free line's own ink, size (12) and weight, underlined; it calls `onNavigate('pricing')`, where the closer's "Full pricing" goes. The free line's sentence stays its own text node | new describe in `tests/ui/homeLanding.test.jsx` (desk and phone: one such control, inside the free line and the hero, routing to pricing; none below the fold). Merge: 3 red (the two arms and the re-pointed pin), 34 green. Tip: 83 of 83 across homeLanding, launchLock, landingNarrateRefusal, sellingDoors, copyKeyResolution, rawButtonBaseline, deepCraftKillList, landingFooterMigration. Plant: the hero link's route to `generate`: 2 red; restored, sha256 equal |
+
+Its hover: the sample lightened the link's ink on hover; an inline style cannot, and a rule would go to a sheet. The link keeps the free line's ink and underline on hover (the primitive's hover fill is set transparent). Named, not built.
+
+### THE PIN RE-CAST (ruling 3): old beside new, for the reader seat
+
+| Pin | Guarantee (word for word, unchanged) | Old host and selector | New host and selector |
+|---|---|---|---|
+| `tests/components/launchLock.libraryHeaderLanding.test.jsx`, the closed describe, arm "LandingBelowFold: See Cartographer is disabled with the pill, and a click does not route" | "The pricing links are information, not purchases, and stay live." `expectLive` unchanged (a BUTTON, its text the label, enabled, no aria-disabled, no pill) | `render(<LandingBelowFold isMobile={false} …/>)`, then `getByText(landing.voice.pricingLink, { selector: 'button' })` | after `cleanup()`, `render(<HomeLanding isMobile={false} signedIn={false} …/>)`, then the same `getByText(landing.voice.pricingLink, { selector: 'button' })` |
+
+The See Cartographer half of that arm is untouched. The pins of the public floor's roster and of the parity of claims are not yet moved (steps 6 and 7).
+
+### Ruling (2): the refusal notices' shared part, counted and left
+
+`src/components/generate/ClerkNote.jsx` (rubric `FS.xs` 11 px at :45, body `FS.sm` 12 px at :52), reached on the landing through `RefusalNotice` from "Forge this exact town", "Narrate" and each "Visit". It is drawn on eleven surfaces (the predecessor's count, table (e) row 4). NOT THIS LANE'S: the shared controls' lane has it. Step 6's figure will be stated with those runs named apart.
+
+### FOR THE OWNER'S VETO (wave 9), old beside new
+
+| Where a visitor sees it | Old | New |
+|---|---|---|
+| The first screen, desk and phone, after "Free. No account needed to forge your first town." | nothing | "Credit pricing", underlined, goes to Pricing (a NEW row: ruling 7) |
+| The voice stop (desk), beside "Narrate" | a "CREDIT PRICING" button | nothing |
+
+### RESUME PLAN
+
+Next: step 3 (plates in hairline frames; `tests/design/deepCraftKillList.test.js` ceilings lowered in the same commit), then 4, 5, 6, then the pictures (alone, sha to the chair at once), then 7, ruling 4, ruling 1, the commons, the proofs. Setup in a fresh container: `npm ci`; `npx vite build`; guards by `VERIFY_DIST=1 sh scripts/gate-tail.sh npx vitest run <file>`. The predecessor's tables (e) and (d) above name every site and pin per step; their line numbers in `LandingBelowFold.jsx` are 8 lower after :598 since step 2.
