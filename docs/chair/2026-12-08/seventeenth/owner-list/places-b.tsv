@@ -1,0 +1,106 @@
+match	side	page	place	id	group	mark	wave	note	order	with
+PAGE		About						The page at /about/what-this-is.		
+SUBST			{CD.meta.demoWorld.name}					Cnocby		
+SUBST			{CD.operations.count}					158		
+SUBST			{fixture.town.name}					Cnocby		
+H5		About			AB-s				1	
+AB-s		About	the line under the page's title						1	
+B1-1		About	the first paragraph						2	
+k196			the caption under the first diagram	B1-5					3	
+B2-h		About	the second section’s heading			CHANGED		NEW: “The premise” (the small label that stood above the old heading is now the heading)	4	
+B2-2a		About	the premise, its first paragraph, first sentence						5	
+B2-2b		About	the premise, its first paragraph, second sentence						6	
+B2-q		About	the premise, the pull quote						7	
+B2-3		About	the premise, the paragraph after the pull quote						8	
+B2-4		About	the premise, the paragraph on what a town lacks						9	
+B2-5		About	the premise, the paragraph that began “And no settlement here is an island”						10	
+B2-6		About	the premise, its last paragraph						11	
+T-e		About	the small label above the third section’s heading						20	
+T-h		About	the third section’s heading						21	
+T-1		About	the third section’s paragraph						22	
+T-4		About	the third section’s last paragraph						23	
+C-e	-	About			the band					
+C-h	-	About			the band					
+C-0	-	About			the band					
+C1-c	-	About			the band					
+C1-m	-	About			the band					
+C1-r	-	About			the band					
+C2-c	-	About			the band					
+C2-m	-	About			the band					
+C2-r	-	About			the band					
+C3-c	-	About			the band					
+C3-m	-	About			the band					
+C3-r	-	About			the band					
+C4-c	-	About			the band					
+C4-m	-	About			the band					
+C4-r	-	About			the band					
+C5-c	-	About			the band					
+C5-m	-	About			the band					
+C5-r	-	About			the band					
+C6-c	-	About			the band					
+C6-m	-	About			the band					
+C6-r	-	About			the band					
+B1-0	-	About			the band					
+C-1	-	About			the band					
+k191					the band					
+k250					the band					
+k254					the band					
+k259					the band					
+k269					the band					
+k270					the band					
+k271					the band					
+the band		About	the band “The Portability Covenant”, whole: its label, heading, lead, six cards and closing line (it stood after the third section)			CUT			30	
+k273			the section “One tick, in dependency order”, a new paragraph after the caption	C1					41	
+k274				C1						
+k275				C1						
+k276			the same section, the next new paragraph	C2					42	
+C5-m	+	About		C5						
+C5		About	the same section, the next new paragraph						43	
+C6 (narrowed)		About	the same section, the next new paragraph						44	
+M-c		About	the same section, the caption under the tick diagram						40	
+M-0		About	the same section, the paragraph before the cards						45	
+k280				M1-h						
+M1-h		About	the first card’s heading						50	
+M1		About	the card “The inputs”						51	
+M2		About	the card “Sliders shift probability; supply chains create fragility”						52	
+M3		About	the card “Magic can stand in for a broken supply chain”						53	
+M4-h		About	a card’s heading						54	
+M5		About	the card “Stresses compound into new conditions”						55	
+M7-h		About	a card’s heading						56	
+M7		About	the card “Legitimacy and the ruling power”						57	
+M8-h		About	a card’s heading						58	
+M8		About	the card “The causal variables”						59	
+M9		About	the card “Every change carries a why-trace”						60	
+AI-h		About	the section on the AI, its heading			CUT		The small label that stood above it, “Where the AI fits”, is now the heading.	70	
+k317				AI-0						
+AI-0		About	the section on the AI, its first paragraph						71	
+AI-1		About	the section on the AI, the paragraph on the three stages						72	
+AI-2b		About	the section on the AI, a later paragraph						73	
+B15		About	the section on the AI, its last paragraph						74	
+X-e		About	the small label above the closing section “Examine it thoroughly”						80	
+X-1b		About	the closing section’s paragraph						81	
+X-d2		About	the line beside the button that forges the landing’s town						83	
+M-a		About	the tick diagram’s description, read aloud by screen readers						46	
+M-d		About	the tick diagram, its last label						47	
+k551		SKIP								
+k552		SKIP								
+k553		SKIP								
+k554		SKIP								
+k555		SKIP								
+k556		SKIP								
+k557		SKIP								
+k558		SKIP								
+B12		About	the comparison section, its lead						90	
+K-0		About	the comparison section, its lead (with the row above)						91	
+B11		About	the comparison section, the first card’s heading						92	
+K-1		About	the comparison section, the first card’s text						93	
+K-2h		About	the second card’s heading						94	
+K-2		About	the second card’s text						95	
+K-3h		About	the third card’s heading						96	
+K-3		About	the third card’s text						97	
+k162				K-4r						
+K-4r		About	the note under the cards						98	
+B13		About	the note under the cards (with the row above)						99	
+k333			the link “our support inbox” in that paragraph: the subject line of the mail it opens	X-1b-s		NEW	wave 1		82	
+M-e		About	the small label above the section “One tick, in dependency order”						39	
+k565		About	the browser tab's title (it reads the title, then “· SettlementForge”)	T5		CHANGED	wave 1	NEW: “About” (read at the product's line: the title field of /about/what-this-is)	0	

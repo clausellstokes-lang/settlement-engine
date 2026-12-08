@@ -1,0 +1,580 @@
+key	file	side	bline	tline	kind	id	idsrc	ruling	text	section
+k1	src/components/HowToUse.jsx	-	209	209	<div>	F4	GUIDE.md	F4	A settlement generator that thinks.	
+k2	src/components/HowToUse.jsx	-	209	209	<div>	F4	GUIDE.md	F4	And stays within your constraints.	
+k3	src/components/HowToUse.jsx	+	209	209	<div>	V0	GUIDE.md	V0	A generator that keeps a world inside your bounds.	
+k4	src/components/HowToUse.jsx	-	212	212	<p>	V1	GUIDE.md	V1	Most generators roll on a table.	
+k5	src/components/HowToUse.jsx	-	212	212	<p>	V1	(inherited)	V1	This one simulates.	
+k6	src/components/HowToUse.jsx	-	212	212	<p>	V1	(inherited)	V1	Every output.	
+k7	src/components/HowToUse.jsx	-	212	212	<p>	V1	(inherited)	V1	Institutions, NPC secrets, power tensions, export economy.	
+k8	src/components/HowToUse.jsx	-	212	212	<p>	V1	(inherited)	V1	Emerges from interlocking mechanical relationships that governed real historical settlements.	
+k9	src/components/HowToUse.jsx	-	212	212	<p>	V1	(inherited)	V1	The outputs aren't random.	
+k10	src/components/HowToUse.jsx	-	212	212	<p>	F5	GUIDE.md	F5	They're derived.	
+k11	src/components/HowToUse.jsx	+	212	212	<p>	V1	GUIDE.md	V1	The town is simulated, so each piece explains the others.	
+k12	src/components/HowToUse.jsx	+	212	212	<p>	F5	GUIDE.md	F5	Every institution, NPC secret, power tension and export emerges from the mechanical relationships that governed real historical settlements.	
+k13	src/components/HowToUse.jsx	-	217	217	<p>	F6a	GUIDE.md	F6a	You don't describe what you want.	
+k14	src/components/HowToUse.jsx	-	217	217	<p>	F6a	GUIDE.md	F6a	You constrain what's possible.	
+k15	src/components/HowToUse.jsx	-	217	217	<p>	F6a	(inherited)	F6a	Sliders, stress conditions, forced institutions, terrain, neighbour relationships: each is a constraint.	
+k16	src/components/HowToUse.jsx	-	217	217	<p>	F6a	GUIDE.md	F6a	The settlement that comes out is the only coherent settlement that satisfies all your constraints simultaneously.	
+k17	src/components/HowToUse.jsx	-	217	217	<p>	B10 (F6b)	GUIDE.md	B10	That's meaningfully different from rolling tables, natural language prompting, or selecting from a list.	
+k18	src/components/HowToUse.jsx	+	217	217	<p>	F6a	GUIDE.md	F6a	You constrain what's possible: sliders, stress conditions, forced institutions, terrain, neighbour relationships.	
+k19	src/components/HowToUse.jsx	+	217	217	<p>	F6a	GUIDE.md	F6a	The settlement that comes out satisfies all your constraints at once.	
+k20	src/components/HowToUse.jsx	+	217	217	<p>	B10 (F6b)	GUIDE.md	B10	That's meaningfully different from rolling tables or selecting from a list.	
+k21	src/components/HowToUse.jsx	-	224	223	<p>	F7	(inherited)	F7	A struggling frontier town with high criminal priority will have a corrupt guard, underfunded walls, a black market, and NPCs whose secrets reflect exactly that pressure.	
+k22	src/components/HowToUse.jsx	-	224	223	<p>	F7	GUIDE.md	F7	Because all those outputs are derived from the same constraint set, not generated independently.	
+k23	src/components/HowToUse.jsx	+	224	223	<p>	F7	GUIDE.md	F7	A struggling frontier town with high criminal priority will have a corrupt guard, underfunded walls, a black market, and NPCs whose secrets reflect exactly that pressure, because all those outputs are derived from the same constraint set.	
+k24	src/components/HowToUse.jsx	-	230	229	<p>	F8b	GUIDE.md	F8b	Narrative Refinement Layer is built in.	
+k25	src/components/HowToUse.jsx	-	230	229	<p>	B9 (F8a)	GUIDE.md	B9	The settlement itself is simulated, not AI-generated.	
+k26	src/components/HowToUse.jsx	-	230	229	<p>	B9 (F8a)	(inherited)	B9	But you can optionally refine the simulator's output into table-ready prose.	
+k27	src/components/HowToUse.jsx	+	230	229	<p>	F8b	GUIDE.md	F8b	The Narrative Refinement Layer is powered by AI.	
+k28	src/components/HowToUse.jsx	+	230	229	<p>	B9 (F8a)	GUIDE.md	B9	You can optionally refine the simulator's output into table-ready prose.	
+k29	src/components/HowToUse.jsx	-	230	229	<p>	F8b	GUIDE.md	F8b	The refinement augments the outputs rather than replacing them, giving you something ready for the table without transcribing anything.	
+k30	src/components/HowToUse.jsx	-	239	236	<p>	?			The export button packages the full settlement brief.	
+k31	src/components/HowToUse.jsx	-	239	236	<p>	F9	(inherited)	F9	Economy, power structure, NPC goals and secrets, stress conditions, history.	
+k32	src/components/HowToUse.jsx	-	239	236	<p>	F9	(inherited)	F9	As a structured prompt for any external AI tool.	
+k33	src/components/HowToUse.jsx	-	239	236	<p>	F9	GUIDE.md	F9	Because the data is coherent, the AI produces consistent fiction across multiple queries.	
+k34	src/components/HowToUse.jsx	+	239	236	<p>	F9	GUIDE.md	F9	The export button packages the full settlement brief (economy, power structure, NPC goals and secrets, stress conditions, history) as a structured prompt for any external AI tool.	
+k35	src/components/HowToUse.jsx	+	239	236	<p>	F9	GUIDE.md	F9	Because the brief is coherent, an outside assistant has the same facts each time you ask.	
+k36	src/components/HowToUse.jsx	-	251	248	<SubHead>	Q1	GUIDE.md	Q1	First settlement in 60 seconds	
+k37	src/components/HowToUse.jsx	+	251	248	<SubHead>	Q1	GUIDE.md	Q1	Your first settlement	
+k38	src/components/HowToUse.jsx	-	252	249	<Step>	Q2	GUIDE.md	Q2	Signed in, pick a mode on the Create tab - Basic Generate for minimal config (tier, route, threat, terrain) or Advanced Generate for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.	
+k39	src/components/HowToUse.jsx	+	252	249	<Step>	Q2	(inherited)	Q2	Signed in, pick a mode on the Create tab:	
+k40	src/components/HowToUse.jsx	+	252	249	<Step>	Q2	(inherited)	Q2	Basic for minimal config (size, route, threat, terrain) or Advanced for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.	
+k41	src/components/HowToUse.jsx	-	257	254	<p>	Q5	GUIDE.md	Q5	Looking for a specific service?	
+k42	src/components/HowToUse.jsx	-	257	254	<p>	Q5	GUIDE.md	Q5	If you need Remove Curse, Healing, or any institutional service, search for it in the Compendium → Institutions tab, find the institution that provides it, then use Advanced Generate to force that institution in the Institutions step.	
+k43	src/components/HowToUse.jsx	+	257	254	<p>	Q5	(inherited)	Q5	To get a specific service such as Remove Curse or Healing, find the institution that provides it in the Compendium's Institutions tab, then force that institution in Advanced mode's Institutions step.	
+k44	src/components/HowToUse.jsx	-	259	256	<Step>	Q6	GUIDE.md	Q6	It gives you the town at a glance, ready for the table.	
+k45	src/components/HowToUse.jsx	-	260	257	<Step>	Q7	GUIDE.md	Q7	Browse NPCs and Power tabs to build your session picture.	
+k46	src/components/HowToUse.jsx	-	260	257	<Step>	Q7	GUIDE.md	Q7	The Power tab shows public legitimacy, relationships between the powers, and (where relevant) legacy annotations connecting the settlement's history to its current power structure.	
+k47	src/components/HowToUse.jsx	+	260	257	<Step>	Q7	GUIDE.md	Q7	Browse the NPCs and Power tabs to build your session picture.	
+k48	src/components/HowToUse.jsx	-	261	258	<Step>	Q8	GUIDE.md	Q8	You can also Export a print-ready PDF briefing (unlimited with Cartographer; on a free account, $2.99 keeps a saved settlement's PDF), or copy the Narrative AI Prompt for any AI assistant.	
+k49	src/components/HowToUse.jsx	+	261	258	<Step>	Q8	(inherited)	Q8	You can also Export a print-ready PDF briefing (unlimited with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement's PDF), or copy the Narrative AI Prompt for any AI assistant.	
+k50	src/components/HowToUse.jsx	+		282	<SubHead>	P1h	GUIDE.md	P1h	Sliders, stresses and institutions	
+k51	src/components/HowToUse.jsx	-	285		<SubHead>	P1h	GUIDE.md	P1h	Sliders, Stress & Institution Control	
+k52	src/components/HowToUse.jsx	-	286	283	<p>	P1p	GUIDE.md	P1p	High Religion + low Magic triggers heresy suppression.	
+k53	src/components/HowToUse.jsx	-	286	283	<p>	P1p	(inherited)	P1p	High Criminal + low Military enables shadow governance.	
+k54	src/components/HowToUse.jsx	+	286	283	<p>	P1p	GUIDE.md	P1p	High Religion with low Magic triggers heresy suppression.	
+k55	src/components/HowToUse.jsx	+	286	283	<p>	P1p	(inherited)	P1p	High Criminal with low Military enables shadow governance.	
+k56	src/components/HowToUse.jsx	-	292	289	<Step>	P1s1	GUIDE.md	P1s1	Open Institution Configuration to force or exclude specific institutions.	
+k57	src/components/HowToUse.jsx	-	292	289	<Step>	P1s1	T31.md	RULED-2, RULED-10	A temple-city forces a Cathedral regardless of tier.	
+k58	src/components/HowToUse.jsx	+	292	289	<Step>	P1s1	(inherited)	RULED-2, RULED-10	In Advanced mode's Institutions step, force or exclude specific institutions.	
+k59	src/components/HowToUse.jsx	+	292	289	<Step>	P1s1	T31.md	RULED-2, RULED-10	A temple-city forces a Cathedral regardless of size.	
+k60	src/components/HowToUse.jsx	-	294	291	<Step>	P1s3	GUIDE.md	P1s3	Famine + Political Fracture means food distribution is contested by powers, not just scarce.	
+k61	src/components/HowToUse.jsx	+	294	291	<Step>	P1s3	GUIDE.md	P1s3	Famine with Political Fracture means food distribution contested by powers.	
+k62	src/components/HowToUse.jsx	-	295	292	<Tip>	P1t	GUIDE.md	P1t	Configure once, generate many variations.	
+k63	src/components/HowToUse.jsx	-	299	296	<SubHead>	P2h	GUIDE.md	P2h	Linking Settlements as Neighbours	
+k64	src/components/HowToUse.jsx	+	299	296	<SubHead>	P2h	GUIDE.md	P2h	Linking settlements as neighbours	
+k65	src/components/HowToUse.jsx	-	300	297	<p>	P2p	T31.md	RULED-10	Generate settlements that know about each other.	
+k66	src/components/HowToUse.jsx	+	300	297	<p>	P2p	T31.md	RULED-10	Forge settlements that know about each other.	
+k67	src/components/HowToUse.jsx	-	304	301	<Step>	P2s1	GUIDE.md	P2s1	In the detail view, click Link Neighbour and choose another saved settlement.	
+k68	src/components/HowToUse.jsx	+	304	301	<Step>	P2s1	GUIDE.md	P2s1	In the detail view, click Link a Neighbouring Settlement and choose another saved settlement.	
+k69	src/components/HowToUse.jsx	-	306	303	<Step>	?			The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before generation.	
+k70	src/components/HowToUse.jsx	+	306	303	<Step>	?			The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.	
+k71	src/components/HowToUse.jsx	-	309	306	<Tip>	P2t	GUIDE.md	P2t	Relationship types matter mechanically.	
+k72	src/components/HowToUse.jsx	+		376	.generate	RF6	T31.md	RULED-10	Where you forge a settlement, in Basic or Advanced mode.	
+k73	src/components/HowToUse.jsx	-	379		.generate	RF6	GUIDE.md	RF6	The generation wizard.	
+k74	src/components/HowToUse.jsx	-	379		.generate	RF6	(inherited)	RF6	Two modes:	
+k75	src/components/HowToUse.jsx	-	379		.generate	RF6	(inherited)	RF6	Basic (minimal config) and Advanced (step-by-step with full control).	
+k76	src/components/HowToUse.jsx	-	380	377	.settlements	RF7	GUIDE.md	RF7	Your saved settlement library.	
+k77	src/components/HowToUse.jsx	-	380	377	.settlements	SY8	GUIDE.md	SY8	With Cartographer, group into campaigns, link as neighbours, edit, rename, and export without limit.	
+k78	src/components/HowToUse.jsx	+	380	377	.settlements	RF7	GUIDE.md	RF7	Your saved settlements.	
+k79	src/components/HowToUse.jsx	+	380	377	.settlements	RF7	GUIDE.md	RF7	With Cartographer, group them into campaigns, link them as neighbours, edit, rename, and export without limit.	
+k80	src/components/HowToUse.jsx	+		381	.compendium	RF9	GUIDE.md	RF9	How the simulator builds and runs a settlement.	
+k81	src/components/HowToUse.jsx	-	384		.compendium	RF9	GUIDE.md	RF9	The reference spine: every catalog rendered live from the engine.	
+k82	src/components/HowToUse.jsx	-	384		.compendium	RF9	GUIDE.md	RF9	See the deep-links below.	
+k83	src/components/HowToUse.jsx	-	386	383	.about-what-this-is	RF11	GUIDE.md	RF11	What this is (the trust page) and this Practical Guide.	
+k84	src/components/HowToUse.jsx	+	386	383	.about-what-this-is	RF11	GUIDE.md	RF11	What SettlementForge is, and this Guide.	
+k85	src/components/HowToUse.jsx	-	413	410	str	RF15	GUIDE.md	RF15	Economic stress analysis.	
+k86	src/components/HowToUse.jsx	-	413	410	str	RF15	GUIDE.md	RF15	What is working, what is fragile, what will break.	
+k87	src/components/HowToUse.jsx	+	413	410	str	RF15	GUIDE.md	RF15	Economic stress: what is fragile and what will break.	
+k88	src/components/HowToUse.jsx	-	445	442	.heading	RF13	GUIDE.md	RF13	Settlement Detail Tabs:	
+k89	src/components/HowToUse.jsx	+	445	442	.heading	RF13	(inherited)	RF13	Dossier tabs:	
+k90	src/components/HowToUse.jsx	+		465	.heading	RF16	GUIDE.md	RF16	In the Library	
+k91	src/components/HowToUse.jsx	-	468		.heading	RF16	GUIDE.md	RF16	Settlement Workflow	
+k92	src/components/HowToUse.jsx	-	470		str	SY8	(inherited)	SY8	Link Neighbour	
+k93	src/components/HowToUse.jsx	-	470		str	SY8	GUIDE.md	SY8	With Cartographer: in the {LIBRARY} tab, open any saved settlement and use Link Neighbour to bidirectionally link it to another.	
+k94	src/components/HowToUse.jsx	-	470		str	SY8	(inherited)	SY8	Pick the relationship type (Trade Partner, Allied, Patron, Client, Rival, Cold War, Hostile).	
+k95	src/components/HowToUse.jsx	-	471		str	?			Set as Neighbour	
+k96	src/components/HowToUse.jsx	-	471		str	?			Tell the generator to bias a new settlement against an existing one.	
+k97	src/components/HowToUse.jsx	-	471		str	?			Opens the Create tab with the neighbour active.	
+k98	src/components/HowToUse.jsx	-	472		str	SY8	(inherited)	SY8	Edit Names	
+k99	src/components/HowToUse.jsx	-	472		str	SY8	GUIDE.md	SY8	With Cartographer, rename any NPC or power.	
+k100	src/components/HowToUse.jsx	-	472		str	SY8	(inherited)	SY8	Changes cascade bidirectionally to linked partners.	
+k101	src/components/HowToUse.jsx	+		474	.heading	RF23	GUIDE.md	RF23	The Realm's map	
+k102	src/components/HowToUse.jsx	+		475	str	?			Place a settlement	
+k103	src/components/HowToUse.jsx	+		476	str	RF25	GUIDE.md	RF25	Open a placed settlement	
+k104	src/components/HowToUse.jsx	+		478	str	?			Supply chains	
+k105	src/components/HowToUse.jsx	-	480		.heading	?			World Map	
+k106	src/components/HowToUse.jsx	-	481		str	RF24	(inherited)	RF24	Drag to Place	
+k107	src/components/HowToUse.jsx	-	481	475	str	RF24	GUIDE.md	RF24	Drag a saved settlement from the drawer below the map onto any location on the map.	
+k108	src/components/HowToUse.jsx	-	481	475	str	RF24	GUIDE.md	RF24	A new burg is created at that point, linked to your settlement.	
+k109	src/components/HowToUse.jsx	+	481	475	str	RF24	GUIDE.md	RF24	Drag a saved settlement's card onto the map.	
+k110	src/components/HowToUse.jsx	+	481	475	str	RF24	GUIDE.md	RF24	A new burg is made at that point, linked to your settlement.	
+k111	src/components/HowToUse.jsx	-	482		str	?			Click for Detail	
+k112	src/components/HowToUse.jsx	-	482	476	str	?			Click any placed burg to see its linked SettlementForge data and jump to the detail view in the {LIBRARY} tab.	
+k113	src/components/HowToUse.jsx	+	482	476	str	?			Click its burg to see its settlement and open it in the {LIBRARY}.	
+k114	src/components/HowToUse.jsx	-	483		str	RF26	(inherited)	RF26	Relationship Overlay	
+k115	src/components/HowToUse.jsx	-	483	477	str	RF26	(inherited)	RF26	Toggle "Relations" to draw colored lines between linked settlements.	
+k116	src/components/HowToUse.jsx	-	483	477	str	RF26	GUIDE.md	RF26	Line color indicates relationship type.	
+k117	src/components/HowToUse.jsx	+	483	477	str	RF26	GUIDE.md	RF26	In Layers, turn on Relationships to draw colored lines between linked settlements.	
+k118	src/components/HowToUse.jsx	+	483	477	str	RF26	GUIDE.md	RF26	A line's color gives the relationship type.	
+k119	src/components/HowToUse.jsx	-	484		str	RF27	(inherited)	RF27	Supply Chain Overlay	
+k120	src/components/HowToUse.jsx	-	484	478	str	RF27	GUIDE.md	RF27	Toggle "Chains" to draw supply-chain routes between exporters and importers across your saved settlements.	
+k121	src/components/HowToUse.jsx	+	484	478	str	RF27	GUIDE.md	RF27	In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements.	
+k122	src/components/HowToUse.jsx	+	484	478	str	RF27	(inherited)	RF27	Cartographer only.	
+k123	src/components/HowToUse.jsx	-	492	486	<p>	RF2	GUIDE.md	RF2	Every catalog (tiers, institutions, stresses, powers, the living-world verbs) is rendered live from the engine in the Compendium, so the reference can never drift from what the simulator actually does.	
+k124	src/components/HowToUse.jsx	-	492	486	<p>	RF2	GUIDE.md	RF2	Jump straight to a section:	
+k125	src/components/HowToUse.jsx	+	492	486	<p>	RF2	GUIDE.md	RF2	Every catalog the engine uses is in the Compendium.	
+k126	src/components/HowToUse.jsx	+	492	486	<p>	RF2	GUIDE.md	RF2	Go straight to a section:	
+k127	src/components/HowToUse.jsx	-	516	509	<p>	FQ1	GUIDE.md	FQ1	Credits, billing, gallery privacy, and how the simulator relates to AI.	
+k128	src/components/HowToUse.jsx	-	516	509	<p>	FQ1	GUIDE.md	FQ1	Account-specific controls (your plan, credit balance, billing portal) live on your Account page.	
+k129	src/components/HowToUse.jsx	+	516	509	<p>	FQ1	GUIDE.md	FQ1	Your plan, credit balance and billing portal are on your Account page.	
+k130	src/components/HowToUse.jsx	-	537		str	F1	GUIDE.md	F1	The practical guide	
+k131	src/components/HowToUse.jsx	-	541	532	str	F3	GUIDE.md	F3	How to drive the generator, day to day.	
+k132	src/components/HowToUse.jsx	-	541	532	str	F3	GUIDE.md	F3	Look any rule or catalog up in the	
+k133	src/components/HowToUse.jsx	+	541	532	str	G5	GUIDE.md	G5	The Keeper’s Handbook: keeping a world, day to day.	
+k134	src/components/HowToUse.jsx	+	541	532	str	G5	GUIDE.md	G5	Every rule and catalog is in the	
+k135	src/components/HowToUse.jsx	-	554	545	@heading	?			Quick Start	
+k136	src/components/HowToUse.jsx	+	554	545	@heading	?			Quick start	
+k137	src/components/HowToUse.jsx	-	555	546	@heading	?			Power User	
+k138	src/components/HowToUse.jsx	+	555	546	@heading	?			Power user	
+k139	src/components/HowToUse.jsx	-	556	547	@heading	N3	GUIDE.md	N3	The Living World	
+k140	src/components/HowToUse.jsx	+	556	547	@heading	N3	GUIDE.md	N3	The living world	
+k141	src/components/about/AboutWhatThisIs.jsx	-	43	43	.subtitle	H5	ABOUT.md	RULED-2	A deterministic world simulator, and the architecture that makes its promises structural.	
+k142	src/components/about/AboutWhatThisIs.jsx	+	43	43	.subtitle	AB-s	ABOUT.md	RULED-4	A deterministic world simulator, and how it works.	
+k143	src/components/about/CompareSection.jsx	-	70		<p>	B12	ABOUT.md	RULED-1	Three honest comparisons against the tools DMs commonly weigh.	
+k144	src/components/about/CompareSection.jsx	-	70		<p>	K-0	ABOUT.md	RULED-2	Each is upfront about what the other tool does well.	
+k145	src/components/about/CompareSection.jsx	-	70		<p>	K-0	ABOUT.md	RULED-2	And where SettlementForge fits alongside it rather than against it.	
+k146	src/components/about/CompareSection.jsx	-	75		<Insight>	K-1	ABOUT.md	RULED-2	ChatGPT and the prose generators built on it write fluent text on demand, and they are good at it.	
+k147	src/components/about/CompareSection.jsx	-	75		<Insight>	K-1	ABOUT.md	RULED-2	They also improvise each answer: ask twice and the guard captain’s name, the dominant power, or the town’s economy can quietly drift, and nothing is kept between asks.	
+k148	src/components/about/CompareSection.jsx	-	75		<Insight>	K-1	ABOUT.md	RULED-2	SettlementForge simulates the settlement from interlocking constraints, so every institution, NPC secret, and power tension is mutually consistent, reproducible from its seed, and saved.	
+k149	src/components/about/CompareSection.jsx	-	75		<Insight>	K-1	ABOUT.md	RULED-2	Best of both: generate the coherent brief here, then hand its Narrative AI Prompt to an AI assistant for table-ready prose that stays on-model.	
+k150	src/components/about/CompareSection.jsx	-	75		@heading	B11	ABOUT.md	RULED-1	vs ChatGPT and AI prose generators.	
+k151	src/components/about/CompareSection.jsx	-	75		@heading	B11	ABOUT.md	RULED-1	Simulated, not prompted	
+k152	src/components/about/CompareSection.jsx	-	84	70	<Insight>	K-2	ABOUT.md	RULED-2	The two are complementary: draw the world there, then let SettlementForge simulate the economies, power structures, and history inside its towns, with every fact carrying the cause it came from.	
+k153	src/components/about/CompareSection.jsx	+	84	70	<Insight>	K-2	ABOUT.md	RULED-2	Draw the world there, then let SettlementForge simulate the economies, power structures, and history inside its towns, with every fact carrying the cause it came from.	
+k154	src/components/about/CompareSection.jsx	-	84	70	@heading	K-2h	ABOUT.md	RULED-2	vs Worldographer and map-first tools.	
+k155	src/components/about/CompareSection.jsx	-	84	70	@heading	K-2h	(inherited)	RULED-2	Maps + settlements	
+k156	src/components/about/CompareSection.jsx	+	84	70	@heading	K-2h	ABOUT.md	RULED-2	Worldographer and map-first tools	
+k157	src/components/about/CompareSection.jsx	-	91	77	<Insight>	K-3	ABOUT.md	RULED-2	Kanka is excellent at organizing and cross-linking the lore you already have: entities, relations, a campaign bible that holds together.	
+k158	src/components/about/CompareSection.jsx	+	91	77	<Insight>	K-3	ABOUT.md	RULED-2	Kanka is excellent at organizing and cross-linking the lore you already have.	
+k159	src/components/about/CompareSection.jsx	-	91	77	@heading	K-3h	ABOUT.md	RULED-2	vs Kanka and campaign wikis.	
+k160	src/components/about/CompareSection.jsx	-	91	77	@heading	K-3h	(inherited)	RULED-2	Generate vs. store	
+k161	src/components/about/CompareSection.jsx	+	91	77	@heading	K-3h	ABOUT.md	RULED-2	Kanka and campaign wikis	
+k162	src/components/about/CompareSection.jsx	-	98		<Tip>	K-4r	(inherited)	RULED-2	The throughline:	
+k163	src/components/about/CompareSection.jsx	-	98		<Tip>	K-4r	ABOUT.md	RULED-2	SettlementForge owns the generation of mechanically-coherent settlements.	
+k164	src/components/about/CompareSection.jsx	-	98		<Tip>	B13	ABOUT.md	RULED-1	Prose tools, map editors, and campaign wikis each sit naturally downstream of that.	
+k165	src/components/about/CompareSection.jsx	-	98		<Tip>	K-4r	ABOUT.md	RULED-2	Use them together, not instead.	
+k166	src/components/auth/AuthPanel.jsx	-	116		str	?			OAuth sign-in failed	
+k167	src/components/auth/AuthPanel.jsx	-	132		str	?			Sign-in failed	
+k168	src/components/auth/AuthPanel.jsx	-	173		str	S34	SIGNIN.md	S34	Could not send sign-in link	
+k169	src/components/auth/SignInPage.jsx	-	101		<FooterLink>	S13	SIGNIN.md	S13	Forgot your password?	
+k170	src/components/founders/ChairDrawer.jsx	-	120	120	<p>	RULED-4 HC5	STATE-B.md	RULED-4	A chair is held by one founder, permanently.	
+k171	src/components/founders/FoundersHallPage.jsx	-	176		<p>	RULED-4 HC4	STATE-B.md	RULED-4	No chair has been taken yet.	
+k172	src/components/founders/FoundersHallPage.jsx	-	176		<p>	RULED-4 HC4	STATE-B.md	RULED-4	The Hall opens with its covenant, and the first name will be written into it by invitation.	
+k173	src/components/founders/FoundersHallPage.jsx	+		179	<p>	RULED-4 HC4	STATE-B.md	RULED-4	No chair has been taken yet.	
+k174	src/components/founders/HallCovenant.jsx	-	38	38	<p>	RULED-4 HC1	(inherited)	RULED-4	There are {HALL_CHAIR_COUNT} chairs in this Hall, and there will never be more.	
+k175	src/components/founders/HallCovenant.jsx	-	38	38	<p>	RULED-4 HC1	STATE-B.md	RULED-4	Every one of them is given, never sold.	
+k176	src/components/founders/HallCovenant.jsx	-	38	38	<p>	RULED-4 HC1	STATE-B.md	RULED-4	A chair is held by one founder, permanently: the line that reads “Seat IX” beside a name is a sentence that will not change.	
+k177	src/components/founders/HallCovenant.jsx	+	38	38	<p>	RULED-4 HC1	(inherited)	RULED-4	The Hall has {HALL_CHAIR_COUNT} chairs.	
+k178	src/components/founders/HallCovenant.jsx	+	38	38	<p>	FQ9	GUIDE.md	FQ9	They are given by invitation and are not for sale.	
+k179	src/components/founders/HallCovenant.jsx	+	38	38	<p>	RULED-4 HC1	STATE-B.md	RULED-4	Each is held by one founder.	
+k180	src/components/founders/HallCovenant.jsx	+		42	<p>	RULED-4 HC2	STATE-B.md	RULED-4	A founder has the paid Cartographer tier’s features, with no renewal.	
+k181	src/components/founders/HallCovenant.jsx	-	44		<p>	RULED-4 HC2	STATE-B.md	RULED-4	A founder holds everything Cartographer runs, for as long as SettlementForge runs.	
+k182	src/components/founders/HallCovenant.jsx	-	44		<p>	RULED-4 HC2	STATE-B.md	RULED-4	No renewal, no tier to climb back up, nothing to keep paying for.	
+k183	src/components/founders/HallCovenant.jsx	-	48	45	<p>	RULED-4 HC3	STATE-B.md	RULED-4	Chairs are offered by invitation.	
+k184	src/components/founders/HallCovenant.jsx	-	48	45	<p>	RULED-4 HC3	STATE-B.md	RULED-4	They cannot be bought, traded, inherited, or transferred, and a founder is shown by the name they chose to be shown by, never by their account.	
+k185	src/components/founders/HallCovenant.jsx	+	48	45	<p>	RULED-4 HC3	STATE-B.md	RULED-4	A founder is shown only by the display name they chose.	
+k186	src/components/founders/RequestChairLetter.jsx	-	100	100	<p>	RULED-4 HC6	STATE-B.md	RULED-4	Chairs are few and invitations are rare.	
+k187	src/components/founders/RequestChairLetter.jsx	-	100	100	<p>	RULED-4 HC6	STATE-B.md	RULED-4	Every letter is read.	
+k188	src/components/founders/RequestChairLetter.jsx	-	106	105	<p>	RULED-4 HC7	STATE-B.md	RULED-4	There is nothing to track and nothing more to do.	
+k189	src/components/founders/RequestChairLetter.jsx	-	106	105	<p>	RULED-4 HC7	STATE-B.md	RULED-4	If a chair is ever offered, it will come to you.	
+k190	src/components/founders/RequestChairLetter.jsx	+	106	105	<p>	RULED-4 HC7	STATE-B.md	RULED-4	There is nothing to track.	
+k191	src/components/howto/AboutManifesto.jsx	-	94		<div>	?			The receipt	
+k192	src/components/howto/AboutManifesto.jsx	-	126	110	<p>	B1-1	ABOUT.md	RULED-2	SettlementForge is a deterministic world simulator.	
+k193	src/components/howto/AboutManifesto.jsx	-	126	110	<p>	B1-1	ABOUT.md	RULED-2	You set the conditions (terrain, trade, the pressures a region is under) and the engine derives the only coherent settlement those conditions would produce: its institutions, its economy, its power structure, the secrets its people carry.	
+k194	src/components/howto/AboutManifesto.jsx	-	126	110	<p>	B1-1	(inherited)	RULED-2	Then it holds still.	
+k195	src/components/howto/AboutManifesto.jsx	+	126	110	<p>	B1-1	ABOUT.md	RULED-2	You set the conditions (terrain, trade, the pressures a region is under) and the engine derives a settlement that fits them: its institutions, its economy, its power structure, the secrets its people carry.	
+k196	src/components/howto/AboutManifesto.jsx	-	137	120	<Caption>	?			One loop.	
+k197	src/components/howto/AboutManifesto.jsx	-	144		@title	B2-h	ABOUT.md	RULED-2	What if the town remembered?	
+k198	src/components/howto/AboutManifesto.jsx	-	152	135	<p>	B2-2a	ABOUT.md	RULED-2	You don’t describe what you want; you constrain what is possible, and the settlement that comes out is the only one that satisfies every constraint at once.	
+k199	src/components/howto/AboutManifesto.jsx	-	152	135	<p>	B2-2b	ABOUT.md	RULED-2	It is meaningfully different from rolling on a table, prompting a language model, or picking from a list, and it is why the coherence holds up when players push on it.	
+k200	src/components/howto/AboutManifesto.jsx	+	152	135	<p>	B2-2a	ABOUT.md	RULED-2	You constrain what is possible, and the settlement that comes out satisfies every constraint at once.	
+k201	src/components/howto/AboutManifesto.jsx	+	152	135	<p>	B2-2b	ABOUT.md	RULED-2	It is meaningfully different from rolling on a table or picking from a list, and it is why the coherence holds up when players push on it.	
+k202	src/components/howto/AboutManifesto.jsx	-	159		<blockquote>	B2-q	ABOUT.md	RULED-2	The settlement that emerges from your constraints isn’t one you scripted.	
+k203	src/components/howto/AboutManifesto.jsx	-	159		<blockquote>	B2-q	ABOUT.md	RULED-2	It’s one you uncovered.	
+k204	src/components/howto/AboutManifesto.jsx	-	164		<p>	B2-3	ABOUT.md	RULED-2	You set the conditions of your world (the terrain, the trade pressures, the regional history you’ve established) and the generator derives what a settlement in those conditions would actually look like.	
+k205	src/components/howto/AboutManifesto.jsx	-	164		<p>	B2-3	ABOUT.md	RULED-2	What appears is genuinely new to you, even though you built the world it lives in.	
+k206	src/components/howto/AboutManifesto.jsx	-	164		<p>	B2-3	ABOUT.md	RULED-2	When a settlement has that internal logic (when the blacksmith is poor because the iron supply chain is broken, not because the DM needed a plot point) players feel it.	
+k207	src/components/howto/AboutManifesto.jsx	-	164		<p>	B2-3	ABOUT.md	RULED-2	The town seems to have existed before they arrived, and like it will keep existing after they leave.	
+k208	src/components/howto/AboutManifesto.jsx	-	173	142	<p>	B2-4	ABOUT.md	RULED-2	When a settlement doesn’t have what a player is looking for, that isn’t a hole in your prep.	
+k209	src/components/howto/AboutManifesto.jsx	-	173	142	<p>	B2-4	ABOUT.md	RULED-2	It is the world being honest.	
+k210	src/components/howto/AboutManifesto.jsx	+	173	142	<p>	B2-4	ABOUT.md	RULED-2	When a settlement lacks what a player is looking for, the gap is part of the world.	
+k211	src/components/howto/AboutManifesto.jsx	-	173	142	<p>	B2-4	ABOUT.md	RULED-2	Now the question writes itself: who would know someone who does, how far would the party have to travel, what would it cost to bring that help here?	
+k212	src/components/howto/AboutManifesto.jsx	-	173	142	<p>	B2-4	ABOUT.md	RULED-2	The constraint generates the question, and the question generates the session.	
+k213	src/components/howto/AboutManifesto.jsx	-	173	142	<p>	B2-4	ABOUT.md	RULED-2	A world that always has exactly what players need isn’t a world; it is a service.	
+k214	src/components/howto/AboutManifesto.jsx	+	173	142	<p>	B2-4	ABOUT.md	RULED-2	So the party asks who would know someone who does, how far they would have to travel, and what it would cost to bring that help here.	
+k215	src/components/howto/AboutManifesto.jsx	-	181		<p>	B2-5	ABOUT.md	RULED-2	And no settlement here is an island.	
+k216	src/components/howto/AboutManifesto.jsx	-	181		<p>	B2-5	ABOUT.md	RULED-2	Each one is a node in your world, tied to everything around it by trade, politics, and old grievances.	
+k217	src/components/howto/AboutManifesto.jsx	-	181		<p>	B2-5	ABOUT.md	RULED-2	Its exports point outward to whoever buys them; its imports point inward to wherever the need is met; its powers reach out to the regional powers you already run.	
+k218	src/components/howto/AboutManifesto.jsx	-	181		<p>	B2-5	ABOUT.md	RULED-2	The town becomes real when it has relationships with the rest of your world, and the engine hands you those threads to pull rather than a finished picture to drop in.	
+k219	src/components/howto/AboutManifesto.jsx	-	184	148	<p>	B2-6	ABOUT.md	RULED-2	That is not the tool arguing with you.	
+k220	src/components/howto/AboutManifesto.jsx	-	184	148	<p>	B2-6	ABOUT.md	RULED-2	It is a variation worth sitting with.	
+k221	src/components/howto/AboutManifesto.jsx	-	184	148	<p>	B2-6	ABOUT.md	RULED-2	Why didn’t the church reach this far, and what fills the space where it didn’t?	
+k222	src/components/howto/AboutManifesto.jsx	-	184	148	<p>	B2-6	ABOUT.md	RULED-2	In worldbuilding the unexpected result usually deepens the setting more than the expected one would have, precisely because you had to earn it.	
+k223	src/components/howto/AboutManifesto.jsx	+	184	148	<p>	B2-6	ABOUT.md	RULED-2	Ask why the church never reached this far, and what fills the space where it did not.	
+k224	src/components/howto/AboutManifesto.jsx	-	200		@eyebrow	T-e	ABOUT.md	RULED-2	For everyone at the table	
+k225	src/components/howto/AboutManifesto.jsx	-	200	162	@title	T-h	ABOUT.md	RULED-2	A canvas to build on.	
+k226	src/components/howto/AboutManifesto.jsx	-	200	162	@title	T-h	(inherited)	RULED-2	A world to explore.	
+k227	src/components/howto/AboutManifesto.jsx	+	200	162	@title	T-h	ABOUT.md	RULED-2	A canvas to build on and a world to explore	
+k228	src/components/howto/AboutManifesto.jsx	-	201	163	<p>	T-1	ABOUT.md	RULED-2	A world of thirty places needs thirty economies, thirty casts of people with reasons and thirty histories, all of it remembered a year later when the party doubles back.	
+k229	src/components/howto/AboutManifesto.jsx	+	201	163	<p>	T-1	ABOUT.md	RULED-2	A world of thirty places needs an economy, a cast of people with reasons and a history for each, all of it remembered a year later when the party doubles back.	
+k230	src/components/howto/AboutManifesto.jsx	-	201	163	<p>	T-1	ABOUT.md	RULED-2	You set the frame: the land, the trade, the trouble, what the place cares about.	
+k231	src/components/howto/AboutManifesto.jsx	-	201	163	<p>	T-1	ABOUT.md	RULED-2	A whole town stands inside it in seconds, and from then on it is yours.	
+k232	src/components/howto/AboutManifesto.jsx	+	201	163	<p>	T-1	ABOUT.md	RULED-2	You set the frame: the terrain, the trade, the pressures, what the place cares about.	
+k233	src/components/howto/AboutManifesto.jsx	+	201	163	<p>	T-1	ABOUT.md	RULED-2	A whole town stands inside it, and from then on it is yours.	
+k234	src/components/howto/AboutManifesto.jsx	-	226		<p>	T-4	ABOUT.md	RULED-2	One town, two ways in.	
+k235	src/components/howto/AboutManifesto.jsx	-	226		<p>	T-4	(inherited)	RULED-2	You build on it.	
+k236	src/components/howto/AboutManifesto.jsx	-	226		<p>	T-4	(inherited)	RULED-2	They explore it.	
+k237	src/components/howto/AboutManifesto.jsx	-	226		<p>	T-4	ABOUT.md	RULED-2	It stays true for both.	
+k238	src/components/howto/AboutManifesto.jsx	-	232		@eyebrow	C-e	ABOUT.md	RULED-2	Structural promises	
+k239	src/components/howto/AboutManifesto.jsx	-	232		@title	C4-r	ABOUT.md	RULED-2	The Portability Covenant	
+k240	src/components/howto/AboutManifesto.jsx	-	233		<p>	C-0	ABOUT.md	RULED-2	These are not intentions.	
+k241	src/components/howto/AboutManifesto.jsx	-	233		<p>	C-0	ABOUT.md	RULED-2	They are things the architecture cannot do, each with the mechanism that forbids it and a receipt you can open.	
+k242	src/components/howto/AboutManifesto.jsx	-	233		<p>	C-0	ABOUT.md	RULED-2	Where a promise is structural, no policy can quietly reverse it.	
+k243	src/components/howto/AboutManifesto.jsx	-	239		@claim	C1-c	ABOUT.md	RULED-2	The same seed can never yield a different world.	
+k244	src/components/howto/AboutManifesto.jsx	-	240		@mechanism	C1-m	ABOUT.md	RULED-2	Every change flows through one deterministic tick.	
+k245	src/components/howto/AboutManifesto.jsx	-	240		@mechanism	C1-m	ABOUT.md	RULED-2	There is no wall-clock input and no hidden re-roll, so a world cannot drift behind your back between sessions.	
+k246	src/components/howto/AboutManifesto.jsx	-	244		@claim	C2-c	ABOUT.md	RULED-2	The AI can never write to your world’s canon.	
+k247	src/components/howto/AboutManifesto.jsx	-	245		@mechanism	C2-m	ABOUT.md	RULED-2	Canon changes are made only by the deterministic engine, through a registry of named operations.	
+k248	src/components/howto/AboutManifesto.jsx	-	245		@mechanism	C2-m	ABOUT.md	RULED-2	The AI reads that state and proposes prose; it has no operation that commits to canon.	
+k249	src/components/howto/AboutManifesto.jsx	-	245		@mechanism	C2-m	ABOUT.md	RULED-2	This is structural, not a policy we promise to keep.	
+k250	src/components/howto/AboutManifesto.jsx	-	246		<A>	?			operation registry	
+k251	src/components/howto/AboutManifesto.jsx	-	249		@claim	C3-c	ABOUT.md	RULED-2	No change can happen without leaving a receipt.	
+k252	src/components/howto/AboutManifesto.jsx	-	250		@mechanism	C3-m	ABOUT.md	RULED-2	Each operation carries a receipt reference and, where it is reversible, an undo token.	
+k253	src/components/howto/AboutManifesto.jsx	-	250		@mechanism	C3-m	ABOUT.md	RULED-2	The chronicle that writes itself is derived from those receipts, so it can only ever say what the simulation actually did.	
+k254	src/components/howto/AboutManifesto.jsx	-	251		<A>	?			operation registry	
+k255	src/components/howto/AboutManifesto.jsx	-	254		@claim	C4-c	ABOUT.md	RULED-2	Your world can never be locked inside this tool.	
+k256	src/components/howto/AboutManifesto.jsx	-	255		@mechanism	C4-m	ABOUT.md	RULED-2	Worlds export as print-ready PDFs, virtual-tabletop maps, and structured data.	
+k257	src/components/howto/AboutManifesto.jsx	-	255		@mechanism	C4-m	ABOUT.md	RULED-2	Exports you download are yours permanently.	
+k258	src/components/howto/AboutManifesto.jsx	-	255		@mechanism	C4-m	ABOUT.md	RULED-2	If you cancel, your saved settlements are not deleted out from under you.	
+k259	src/components/howto/AboutManifesto.jsx	-	256		<A>	?			Portability Covenant	
+k260	src/components/howto/AboutManifesto.jsx	-	259		@claim	C5-c	ABOUT.md	RULED-2	The engine can never resolve a named character’s fate.	
+k261	src/components/howto/AboutManifesto.jsx	-	260		@mechanism	C5-m	ABOUT.md	RULED-2	The simulation moves world-level state: economies, institutions, the powers and who holds them.	
+k262	src/components/howto/AboutManifesto.jsx	-	260		@mechanism	C5-m	ABOUT.md	RULED-2	It deliberately stops at the threshold of a named person’s story, which is yours to tell.	
+k263	src/components/howto/AboutManifesto.jsx	-	260		@mechanism	B1-0	ABOUT.md	RULED-2	State, never fate.	
+k264	src/components/howto/AboutManifesto.jsx	-	261		@receipt	C5-r	ABOUT.md	RULED-2	Even when a settlement dies, the engine records that its last residents disperse with their fates unresolved.	
+k265	src/components/howto/AboutManifesto.jsx	-	261		@receipt	C5-r	ABOUT.md	RULED-2	It kills no named character, ever, a rule enforced in the lifecycle kernel, not a stylistic choice.	
+k266	src/components/howto/AboutManifesto.jsx	-	264		@claim	C6-c	ABOUT.md	RULED-2	The maps can never show a world the engine doesn’t hold.	
+k267	src/components/howto/AboutManifesto.jsx	-	265		@mechanism	C6-m	ABOUT.md	RULED-2	Every map renders from the same simulated state as the dossier.	
+k268	src/components/howto/AboutManifesto.jsx	-	265		@mechanism	C6-m	ABOUT.md	RULED-2	The engraved plates are drawn from the town’s real geometry: no invented distances, no decorative places that don’t exist in the data.	
+k269	src/components/howto/AboutManifesto.jsx	-	266		<A>	?			Compendium	
+k270	src/components/howto/AboutManifesto.jsx	-	268		<p>	C-1	ABOUT.md	RULED-2	Built and run by one person.	
+k271	src/components/howto/AboutManifesto.jsx	-	268		<p>	C-1	ABOUT.md	RULED-2	The economics that keep that promise keepable are laid out plainly on the Founders page and in pricing.	
+k272	src/components/howto/AboutManifesto.jsx	-	275		@eyebrow	M-e	ABOUT.md	RULED-2	How it works	
+k273	src/components/howto/AboutManifesto.jsx	+		198	<p>	C1-m	ABOUT.md	RULED-2	The same seed and the same history give the same world.	
+k274	src/components/howto/AboutManifesto.jsx	+		198	<p>	C1-m	(inherited)	RULED-2	The landing’s town, {CD.meta.demoWorld.name}, is forged from a fixed seed, and a test fails the build if it comes out different.	
+k275	src/components/howto/AboutManifesto.jsx	+		198	<p>	C1	ABOUT.md	RULED-4	You can forge it yourself at the bottom of this page.	
+k276	src/components/howto/AboutManifesto.jsx	+		203	<p>	?			The operation registry lists all {CD.operations.count} operations the engine can perform, each with its class and whether it can be undone.	
+k277	src/components/howto/AboutManifesto.jsx	+		208	<p>	C5-m	ABOUT.md	RULED-2	The simulation moves world-level state: economies, institutions, the powers and who holds them.	
+k278	src/components/howto/AboutManifesto.jsx	+		208	<p>	C5	ABOUT.md	RULED-4	It kills no named character: that story is yours to tell.	
+k279	src/components/howto/AboutManifesto.jsx	+		212	<p>	C6 (narrowed)	ABOUT.md	RULED-6	The town map is drawn from the same settlement as the dossier.	
+k280	src/components/howto/AboutManifesto.jsx	+		215	@title	?			The inputs	
+k281	src/components/howto/AboutManifesto.jsx	-	278	194	<Caption>	M-c	ABOUT.md	RULED-2	Your seed, your constraints, and the prior state feed one deterministic tick.	
+k282	src/components/howto/AboutManifesto.jsx	-	278	194	<Caption>	M-c	ABOUT.md	RULED-2	Every change it makes lands in the ledger with its receipt.	
+k283	src/components/howto/AboutManifesto.jsx	-	278	194	<Caption>	M-c	ABOUT.md	RULED-2	Nothing else touches the world.	
+k284	src/components/howto/AboutManifesto.jsx	+	278	194	<Caption>	M-c	ABOUT.md	RULED-4	Your seed, your constraints and the prior state feed one deterministic tick.	
+k285	src/components/howto/AboutManifesto.jsx	-	283		<p>	M-0	ABOUT.md	RULED-2	You can skip the terms below and lose nothing.	
+k286	src/components/howto/AboutManifesto.jsx	-	283		<p>	M-0	ABOUT.md	RULED-2	The town at your table works either way.	
+k287	src/components/howto/AboutManifesto.jsx	-	283		<p>	M-0	ABOUT.md	RULED-2	But if you want to know why it holds together, it is worth two minutes.	
+k288	src/components/howto/AboutManifesto.jsx	-	287	215	<Mechanism>	M1	ABOUT.md	RULED-2	A random generator picks from tables.	
+k289	src/components/howto/AboutManifesto.jsx	-	287	215	<Mechanism>	M1	ABOUT.md	RULED-2	This engine resolves constraints.	
+k290	src/components/howto/AboutManifesto.jsx	-	287	215	<Mechanism>	M1	ABOUT.md	RULED-2	Change one constraint and you get a systematically different settlement, not a random variation.	
+k291	src/components/howto/AboutManifesto.jsx	+	287	215	<Mechanism>	M1	ABOUT.md	RULED-2	Change one constraint and you get a systematically different settlement.	
+k292	src/components/howto/AboutManifesto.jsx	-	287		@title	M1-h	ABOUT.md	RULED-2	Constraints, not a die roll	
+k293	src/components/howto/AboutManifesto.jsx	-	294	222	<Mechanism>	M2	ABOUT.md	RULED-2	Break one link and the downstream chain fails, which is why a prosperous settlement can be one burned mill away from decline.	
+k294	src/components/howto/AboutManifesto.jsx	+	294	222	<Mechanism>	M2	ABOUT.md	RULED-2	Break one link and the downstream chain fails.	
+k295	src/components/howto/AboutManifesto.jsx	-	301	228	<Mechanism>	M3	ABOUT.md	RULED-2	A high-magic town doesn’t only gain arcane institutions; magic also buffers against material shortfall.	
+k296	src/components/howto/AboutManifesto.jsx	+	301	228	<Mechanism>	M3	ABOUT.md	RULED-2	A high-magic town gains arcane institutions, and its magic also buffers against material shortfall.	
+k297	src/components/howto/AboutManifesto.jsx	-	308	235	@title	M4-h	ABOUT.md	RULED-2	Prosperity is an output, not a dial	
+k298	src/components/howto/AboutManifesto.jsx	+	308	235	@title	M4-h	ABOUT.md	RULED-2	Prosperity is an output	
+k299	src/components/howto/AboutManifesto.jsx	-	315	242	<Mechanism>	M5	ABOUT.md	RULED-2	Famine in a politically fractured town isn’t only scarcity.	
+k300	src/components/howto/AboutManifesto.jsx	-	315	242	<Mechanism>	M5	ABOUT.md	RULED-2	It is food distribution contested by powers, which changes who is hoarding, which bloc controls the grain, and where the danger sits.	
+k301	src/components/howto/AboutManifesto.jsx	-	315	242	<Mechanism>	M5	ABOUT.md	RULED-2	The dossier names the compound condition, not just its parts, so you always know what you are actually running.	
+k302	src/components/howto/AboutManifesto.jsx	+	315	242	<Mechanism>	M5	ABOUT.md	RULED-2	Famine in a politically fractured town becomes food distribution contested by powers, which changes who is hoarding, which bloc controls the grain, and where the danger sits.	
+k303	src/components/howto/AboutManifesto.jsx	+	315	242	<Mechanism>	M5	ABOUT.md	RULED-2	The dossier names the compound condition beside its parts.	
+k304	src/components/howto/AboutManifesto.jsx	+		257	@title	M8-h	ABOUT.md	RULED-2	The causal variables	
+k305	src/components/howto/AboutManifesto.jsx	+		267	<Mechanism>	M9	ABOUT.md	RULED-2	Each tick writes a before-and-after diff over the causal variables, with the reasons the dossier shows beside every delta.	
+k306	src/components/howto/AboutManifesto.jsx	-	327	254	<Mechanism>	M7	ABOUT.md	RULED-2	So every economic and military swing quietly reshapes who really holds the town: through legitimacy, never by decree.	
+k307	src/components/howto/AboutManifesto.jsx	+	327	254	<Mechanism>	M7	ABOUT.md	RULED-2	So every economic or military swing shifts who holds the town, through its legitimacy.	
+k308	src/components/howto/AboutManifesto.jsx	-	327	254	@title	M7-h	ABOUT.md	RULED-2	Legitimacy bends the power structure	
+k309	src/components/howto/AboutManifesto.jsx	+	327	254	@title	M7-h	ABOUT.md	RULED-2	Legitimacy and the ruling power	
+k310	src/components/howto/AboutManifesto.jsx	-	330	257	<Mechanism>	M8	ABOUT.md	RULED-2	That loop is why the war layer ends its own wars; peace is the equilibrium it returns to, not a script.	
+k311	src/components/howto/AboutManifesto.jsx	+	330	257	<Mechanism>	M8	ABOUT.md	RULED-2	That loop is why the war layer ends its own wars.	
+k312	src/components/howto/AboutManifesto.jsx	-	330		@title	M8-h	ABOUT.md	RULED-2	Beneath it all: the causal substrate	
+k313	src/components/howto/AboutManifesto.jsx	-	341		<Mechanism>	M9	ABOUT.md	RULED-2	The simulation never just changes a number.	
+k314	src/components/howto/AboutManifesto.jsx	-	341		<Mechanism>	M9	ABOUT.md	RULED-2	Each tick produces a before-and-after diff over the causal variables, and every delta carries the same human-readable reasons the dossier shows.	
+k315	src/components/howto/AboutManifesto.jsx	-	341		<Mechanism>	M9	ABOUT.md	RULED-2	The chronicle that writes itself is derived from those traces, so it can only ever report what the simulation actually did.	
+k316	src/components/howto/AboutManifesto.jsx	-	341		<Mechanism>	M9	ABOUT.md	RULED-2	That is the difference between a living world and a random event table.	
+k317	src/components/howto/AboutManifesto.jsx	+		275	<p>	?			The optional features here use generative AI, and the architecture below limits what it can do.	
+k318	src/components/howto/AboutManifesto.jsx	+		291	<p>	AI-2b	ABOUT.md	RULED-2	Because the brief the AI works from is coherent, the fiction it produces stays consistent across many queries.	
+k319	src/components/howto/AboutManifesto.jsx	+		291	<p>	AI-2b	ABOUT.md	RULED-2	Everything it needs is in the brief.	
+k320	src/components/howto/AboutManifesto.jsx	-	351		@title	AI-h	ABOUT.md	RULED-2	Caged by mechanism, not by promise	
+k321	src/components/howto/AboutManifesto.jsx	-	352		<p>	AI-0	ABOUT.md	RULED-2	This hobby’s distrust of generative AI is earned.	
+k322	src/components/howto/AboutManifesto.jsx	-	352		<p>	AI-0	ABOUT.md	RULED-2	Players have watched policies about AI get written and then quietly reversed, and the objection was never really about capability.	
+k323	src/components/howto/AboutManifesto.jsx	-	352		<p>	AI-0	ABOUT.md	RULED-2	It was about provenance and consent.	
+k324	src/components/howto/AboutManifesto.jsx	-	352		<p>	AI-0	ABOUT.md	RULED-2	So we don’t ask you to trust a policy.	
+k325	src/components/howto/AboutManifesto.jsx	-	352		<p>	AI-0	ABOUT.md	RULED-2	We show you the architecture.	
+k326	src/components/howto/AboutManifesto.jsx	-	360	281	<p>	AI-1	ABOUT.md	RULED-2	There is no fourth stage where the model edits your world.	
+k327	src/components/howto/AboutManifesto.jsx	-	360	281	<p>	AI-1	ABOUT.md	RULED-2	The model narrates; it never decides.	
+k328	src/components/howto/AboutManifesto.jsx	-	371		<p>	AI-2b	ABOUT.md	RULED-2	Because the brief the AI works from is coherent, the fiction it produces stays consistent across many queries.	
+k329	src/components/howto/AboutManifesto.jsx	-	371		<p>	AI-2b	ABOUT.md	RULED-2	Everything it needs is in the brief, not in its training.	
+k330	src/components/howto/AboutManifesto.jsx	-	371		<p>	B15	ABOUT.md	RULED-1	And the negative space is stated plainly: no AI-generated art is passed off as the product’s own, and the maps and settlements are simulated, not painted by a model.	
+k331	src/components/howto/AboutManifesto.jsx	-	371		<p>	AI-2b	ABOUT.md	RULED-2	You can verify the boundary rather than take it on faith: every operation the engine can perform, with its class and its receipt, is public in the operation registry.	
+k332	src/components/howto/AboutManifesto.jsx	-	383		@eyebrow	X-e	ABOUT.md	RULED-2	The invitation	
+k333	src/components/howto/AboutManifesto.jsx	+		304	@mail-subject	?			A fact with no cause	
+k334	src/components/howto/AboutManifesto.jsx	-	384	299	<p>	X-1b	ABOUT.md	RULED-2	Read the operation registry and see exactly what the engine can and cannot do.	
+k335	src/components/howto/AboutManifesto.jsx	-	384	299	<p>	X-1b	ABOUT.md	RULED-2	If you find a fact this world states that does not trace back to a cause, that is the one bug we want most: the contradiction bounty is a standing invitation to send it.	
+k336	src/components/howto/AboutManifesto.jsx	-	384	299	<p>	X-1b	ABOUT.md	RULED-2	When you are ready, pricing is plain-spoken and the ownership terms are on the page: you never need a subscription to keep what you made, and you are never charged for a task that produced nothing.	
+k337	src/components/howto/AboutManifesto.jsx	+	384	299	<p>	X-1b	ABOUT.md	RULED-4	If a fact in a town has no cause you can follow, tell us what you were looking at: use Feedback & support in the footer, or write to our support inbox.	
+k338	src/components/howto/AboutManifesto.jsx	+	384	299	<p>	X-1b	ABOUT.md	RULED-4	The terms of a purchase are on the pricing page.	
+k339	src/components/howto/ForgeExactDemo.jsx	-	71	71	<p>	X-d2	(inherited)	RULED-2	This forges {fixture.town.name}: the exact town the landing page shows, every time.	
+k340	src/components/howto/ForgeExactDemo.jsx	-	71	71	<p>	X-d2	ABOUT.md	RULED-2	Same seed, same world.	
+k341	src/components/howto/ForgeExactDemo.jsx	-	71	71	<p>	X-d2	ABOUT.md	RULED-2	No re-roll behind your back.	
+k342	src/components/howto/ForgeExactDemo.jsx	+	71	71	<p>	X-d2	(inherited)	RULED-2	This forges {fixture.town.name}, the exact town the landing page shows, every time.	
+k343	src/components/howto/HandbookVoiced.jsx	-	23		.eyebrow	G3	GUIDE.md	G3	The keeper’s craft	
+k344	src/components/howto/HandbookVoiced.jsx	-	24		.title	G2	GUIDE.md	G2	The Keeper’s Handbook	
+k345	src/components/howto/HandbookVoiced.jsx	-	25	24	.subtitleLead	G5	GUIDE.md	G5	How to keep a world, day to day: the plain working of the engine.	
+k346	src/components/howto/HandbookVoiced.jsx	-	25	24	.subtitleLead	G5	GUIDE.md	G5	Any rule or catalog is set down in the	
+k347	src/components/howto/HandbookVoiced.jsx	+	25	24	.subtitleLead	G5	GUIDE.md	G5	The Keeper’s Handbook: keeping a world, day to day.	
+k348	src/components/howto/HandbookVoiced.jsx	+	25	24	.subtitleLead	G5	GUIDE.md	G5	Every rule and catalog is in the	
+k349	src/components/howto/HandbookVoiced.jsx	-	36	35	<div>	V0	GUIDE.md	V0	A generator that keeps a world.	
+k350	src/components/howto/HandbookVoiced.jsx	-	36	35	<div>	V0	GUIDE.md	V0	And stays inside your bounds.	
+k351	src/components/howto/HandbookVoiced.jsx	+	36	35	<div>	V0	GUIDE.md	V0	A generator that keeps a world inside your bounds.	
+k352	src/components/howto/HandbookVoiced.jsx	-	39	38	<p>	V1	GUIDE.md	V1	Most generators roll on a table.	
+k353	src/components/howto/HandbookVoiced.jsx	-	39	38	<p>	V1	GUIDE.md	V1	This one keeps a world.	
+k354	src/components/howto/HandbookVoiced.jsx	-	39	38	<p>	V1	GUIDE.md	V1	Every institution, every guarded secret, every power’s grudge and the reach of its trade is derived, not drawn from a hat, but settled by the same mechanical pressures that governed real towns.	
+k355	src/components/howto/HandbookVoiced.jsx	-	39	38	<p>	V1	GUIDE.md	V1	Nothing here is decoration.	
+k356	src/components/howto/HandbookVoiced.jsx	+	39	38	<p>	V1	GUIDE.md	V1	The town is simulated, so each piece explains the others.	
+k357	src/components/howto/HandbookVoiced.jsx	+	39	38	<p>	V1	GUIDE.md	V1	Every institution, every guarded secret, every power’s grudge and the reach of its trade is settled by the same mechanical pressures that governed real towns.	
+k358	src/components/howto/HandbookVoiced.jsx	-	44	43	<p>	V2a	GUIDE.md	V2a	You do not describe the town you want; you set the bounds of the town that can exist.	
+k359	src/components/howto/HandbookVoiced.jsx	-	44	43	<p>	V2a	(inherited)	V2a	A slider, a stress, a forced institution, the terrain at its gates, the temper of its neighbours: each is a wall.	
+k360	src/components/howto/HandbookVoiced.jsx	-	44	43	<p>	V2a	(inherited)	V2a	The settlement that emerges is the only one that can stand inside all of them at once.	
+k361	src/components/howto/HandbookVoiced.jsx	-	44	43	<p>	B8 (V2b)	GUIDE.md	B8	That is a different act from rolling dice, prompting for prose, or choosing from a list.	
+k362	src/components/howto/HandbookVoiced.jsx	+	44	43	<p>	V2a	GUIDE.md	V2a	You set the bounds of the town that can exist: a slider, a stress, a forced institution, the terrain at its gates, the temper of its neighbours.	
+k363	src/components/howto/HandbookVoiced.jsx	+	44	43	<p>	V2a	GUIDE.md	V2a	The settlement that emerges stands inside all of them at once.	
+k364	src/components/howto/HandbookVoiced.jsx	+	44	43	<p>	B8 (V2b)	GUIDE.md	B8	That is a different act from rolling dice or choosing from a list.	
+k365	src/components/howto/HandbookVoiced.jsx	-	51	50	<p>	V3	GUIDE.md	V3	Coherence is the reward for constraint.	
+k366	src/components/howto/HandbookVoiced.jsx	-	51	50	<p>	V3	GUIDE.md	V3	A hungry frontier town told to fear its criminals will grow a bought guard, a starved wall, a black market, and people whose secrets bend to exactly that pressure, because every one of those answers is drawn from the same set of bounds, not invented apart from the others.	
+k367	src/components/howto/HandbookVoiced.jsx	+	51	50	<p>	V3	GUIDE.md	V3	Coherence follows from constraint.	
+k368	src/components/howto/HandbookVoiced.jsx	+	51	50	<p>	V3	GUIDE.md	V3	A hungry frontier town told to fear its criminals will have a bought guard, a weak wall, a black market, and people whose secrets answer that pressure, because every one of those answers is drawn from the same set of bounds.	
+k369	src/components/howto/HandbookVoiced.jsx	-	57	55	<p>	V4b	GUIDE.md	V4b	The Narrative Refinement Layer waits under a single button.	
+k370	src/components/howto/HandbookVoiced.jsx	-	57	55	<p>	V4b	(inherited)	V4b	The town itself is simulated, never written; but when you want table-ready prose, the layer gathers the whole simulated state (the power tensions, the strain on the purse, the character earned by its history, the texture of a working day) into one voice that says only what the engine already holds.	
+k371	src/components/howto/HandbookVoiced.jsx	-	57	55	<p>	V4c	GUIDE.md	V4c	It dresses the truth; it never replaces it.	
+k372	src/components/howto/HandbookVoiced.jsx	+	57	55	<p>	V4b	GUIDE.md	V4b	The Narrative Refinement Layer is powered by AI, and it waits under a single button.	
+k373	src/components/howto/HandbookVoiced.jsx	+	57	55	<p>	B7 (V4a)	GUIDE.md	B7	When you want table-ready prose, the layer gathers the whole simulated state (the power tensions, the strain on the purse, the character earned by its history, the texture of a working day) into one voice that says only what the engine already holds.	
+k374	src/components/howto/HandbookVoiced.jsx	-	64	61	<p>	V5	GUIDE.md	V5	Because the brief is coherent, an outside assistant keeps its story straight across a dozen questions.	
+k375	src/components/howto/HandbookVoiced.jsx	+	64	61	<p>	F9	GUIDE.md	F9	Because the brief is coherent, an outside assistant has the same facts each time you ask.	
+k376	src/components/howto/HandbookVoiced.jsx	+		74	str	?			Every institution, every guarded secret	
+k377	src/components/howto/HandbookVoiced.jsx	-	76		str	V1	GUIDE.md	V1	This one keeps a world.	
+k378	src/components/howto/LivingWorldTab.jsx	+		35	str	?			${(TIERS.cartographer.priceCents / 100).toFixed(2)}	
+k379	src/components/howto/LivingWorldTab.jsx	-	117	36	@title	SY1	GUIDE.md	SY1	Cartographer is the paid tier that runs the living simulation, $5.99 a month.	
+k380	src/components/howto/LivingWorldTab.jsx	+	117	36	@title	SY1	(inherited)	SY1	Cartographer is the paid tier that runs the living simulation, {CARTOGRAPHER_PRICE} a month.	
+k381	src/components/howto/LivingWorldTab.jsx	-	125		<p>	?			How it stays coherent:	
+k382	src/components/howto/LivingWorldTab.jsx	-	125		<p>	?			{coherence}	
+k383	src/components/howto/LivingWorldTab.jsx	-	145	140	.tags	?			peaceful · good	
+k384	src/components/howto/LivingWorldTab.jsx	+	145	140	.tags	?			peaceful and good	
+k385	src/components/howto/LivingWorldTab.jsx	-	146	141	.tags	?			warlike · evil	
+k386	src/components/howto/LivingWorldTab.jsx	+	146	141	.tags	?			warlike and evil	
+k387	src/components/howto/LivingWorldTab.jsx	-	147	142	.tags	?			neutral · neutral	
+k388	src/components/howto/LivingWorldTab.jsx	+	147	142	.tags	?			neutral and neutral	
+k389	src/components/howto/LivingWorldTab.jsx	+		147	.mandate	PT6	GUIDE.md	PT6	weakened while the faith is contested.	
+k390	src/components/howto/LivingWorldTab.jsx	-	152		.mandate	PT6	GUIDE.md	PT6	A contested faith weakens the ruler’s divine mandate, and the throne wavers with it.	
+k391	src/components/howto/LivingWorldTab.jsx	-	174		@title	SY1	GUIDE.md	SY1	Cartographer is the paid tier that runs the living simulation, $5.99 a month.	
+k392	src/components/howto/LivingWorldTab.jsx	-	183	178	<p>	PT3	GUIDE.md	PT3	Here a dark cult is overtaking the old church.	
+k393	src/components/howto/LivingWorldTab.jsx	-	190	185	<div>	?			{d.name}{d.isPatron ? ' (patron)' : ''}{d.share}% · {d.standing} · {d.tags} · legitimacy {band.label}	
+k394	src/components/howto/LivingWorldTab.jsx	+	190	185	<div>	?			{d.name}{d.isPatron ? ' (patron)' : ''}{d.share}%, {d.standing}, {d.tags}, legitimacy {band.label}	
+k395	src/components/howto/LivingWorldTab.jsx	-	201	196	<p>	PT5	GUIDE.md	PT5	Odds next turn:	
+k396	src/components/howto/LivingWorldTab.jsx	+	201	196	<p>	PT5	GUIDE.md	PT5	Odds at the next advance:	
+k397	src/components/howto/LivingWorldTab.jsx	-	236	231	@alt	LW3	T31.md	RULED-10	Settlement Progression across the six tiers.	
+k398	src/components/howto/LivingWorldTab.jsx	+	236	231	@alt	LW3	T31.md	RULED-10	Settlement Progression across the six sizes.	
+k399	src/components/howto/RoadmapPage.jsx	-	74	74	.subtitle	RULED-4 RM1	STATE-B.md	RULED-4	Honest status, no promised dates.	
+k400	src/components/howto/RoadmapPage.jsx	-	85		<p>	RULED-4 RM2	STATE-B.md	RULED-4	A new direction never disturbs an old world.	
+k401	src/components/howto/RoadmapPage.jsx	-	85		<p>	RULED-4 RM2	STATE-B.md	RULED-4	Everything here arrives dormant, so a world you saved today reads the same tomorrow.	
+k402	src/components/howto/RoadmapPage.jsx	-	85		<p>	RULED-4 RM2	STATE-B.md	RULED-4	What ships, ships when it is ready.	
+k403	src/components/howto/RoadmapPage.jsx	+		85	<p>	RULED-4 RM2	STATE-B.md	RULED-4	What ships, ships when it is ready.	
+k404	src/components/howto/RoadmapPage.jsx	-	95	94	<div>	A22	T31.md	RULED-10	The best way to see where this is going is to build one.	
+k405	src/components/howto/RoadmapPage.jsx	+	95	94	<div>	A22	T31.md	RULED-10	The best way to see where this is going is to forge one.	
+k406	src/components/howto/aboutSchematics.jsx	-	77	77	@aria-label	M-a	ABOUT.md	RULED-2	One deterministic tick: your constraints feed a single kernel; every change lands in the ledger with its receipt; the same seed always yields the same result.	
+k407	src/components/howto/aboutSchematics.jsx	+	77	77	@aria-label	M-a	ABOUT.md	RULED-4	One deterministic tick: your constraints feed a single kernel, and the same seed gives the same result.	
+k408	src/components/howto/aboutSchematics.jsx	-	117		<text>	M-d	ABOUT.md	RULED-2	every change, its receipt	
+k409	src/components/legal/BountyPage.jsx	-	22		@eyebrow	X-1b	ABOUT.md	RULED-2	A standing invitation	
+k410	src/components/legal/BountyPage.jsx	-	23		@title	X-1b	ABOUT.md	RULED-2	The Contradiction Bounty	
+k411	src/components/legal/BountyPage.jsx	-	24		@subtitle	?			Find a receipt that doesn’t trace.	
+k412	src/components/legal/BountyPage.jsx	-	24		@subtitle	?			Tell us.	
+k413	src/components/legal/BountyPage.jsx	-	27		@heading	?			Every claim carries its enforcer	
+k414	src/components/legal/BountyPage.jsx	-	28		<LegalP>	?			This world is built on one promise: nothing it states is left unexplained.	
+k415	src/components/legal/BountyPage.jsx	-	28		<LegalP>	?			Every event has a cause, every figure a source, every consequence a receipt you can follow back to the decision that made it.	
+k416	src/components/legal/BountyPage.jsx	-	28		<LegalP>	?			A famine traces to a failed harvest; a coup traces to the coin that bought it.	
+k417	src/components/legal/BountyPage.jsx	-	28		<LegalP>	?			The world is meant to be legible all the way down.	
+k418	src/components/legal/BountyPage.jsx	-	36		@heading	?			The bounty	
+k419	src/components/legal/BountyPage.jsx	-	37		<LegalP>	?			So we invite you to try to break that promise.	
+k420	src/components/legal/BountyPage.jsx	-	37		<LegalP>	?			Send us:	
+k421	src/components/legal/BountyPage.jsx	-	43		<LegalP>	?			Tell us what you were looking at, and send it from the feedback button inside that town.	
+k422	src/components/legal/BountyPage.jsx	-	48		@heading	?			How to report it	
+k423	src/components/legal/BountyPage.jsx	-	49		<LegalP>	?			Write to our support inbox with the details above.	
+k424	src/components/legal/BountyPage.jsx	-	49		<LegalP>	?			We read every one.	
+k425	src/components/legal/BountyPage.jsx	-	49		<LegalP>	?			Finding the world in a contradiction is not a failure of the tool.	
+k426	src/components/legal/BountyPage.jsx	-	49		<LegalP>	?			It is exactly the thing we most want to know.	
+k427	src/components/legal/BountyPage.jsx	-	51		@mail-subject	?			Contradiction bounty: a receipt that does not trace	
+k428	src/components/legal/BountyPage.jsx	-	59		<p>	?			A world that can be checked is a world you can trust at the table.	
+k429	src/components/legal/CovenantPage.jsx	-	24		@eyebrow	?			Your world is yours	
+k430	src/components/legal/CovenantPage.jsx	-	25		@title	C4-r	ABOUT.md	RULED-2	The Portability Covenant	
+k431	src/components/legal/CovenantPage.jsx	-	26		@subtitle	?			A world you build here is yours to keep, to carry, and to leave with.	
+k432	src/components/legal/CovenantPage.jsx	-	29		@heading	?			It begins on your device	
+k433	src/components/legal/CovenantPage.jsx	-	30		<LegalP>	?			You can generate and save settlements without ever making an account.	
+k434	src/components/legal/CovenantPage.jsx	-	30		<LegalP>	?			Your worlds live in your browser; you sign in only when you want them kept in the cloud and carried between devices.	
+k435	src/components/legal/CovenantPage.jsx	-	30		<LegalP>	?			Nothing here holds your worlds hostage to a login.	
+k436	src/components/legal/CovenantPage.jsx	-	37		@heading	?			Take it with you	
+k437	src/components/legal/CovenantPage.jsx	-	38		<LegalP>	?			Everything you make, you can carry out in plain, open formats:	
+k438	src/components/legal/CovenantPage.jsx	-	46		@heading	?			Delete means gone	
+k439	src/components/legal/CovenantPage.jsx	-	47		<LegalP>	?			You can delete your settlements and campaigns, or ask to close your account entirely.	
+k440	src/components/legal/CovenantPage.jsx	-	47		<LegalP>	?			What you remove is removed.	
+k441	src/components/legal/CovenantPage.jsx	-	47		<LegalP>	?			We do not keep a shadow copy to win you back.	
+k442	src/components/legal/CovenantPage.jsx	-	53		@heading	?			No lock-in	
+k443	src/components/legal/CovenantPage.jsx	-	54		<LegalP>	?			The simulation is deterministic: a saved world rebuilds the same way, every time.	
+k444	src/components/legal/CovenantPage.jsx	-	54		<LegalP>	?			Your data is not a hostage and your history is not a trade secret.	
+k445	src/components/legal/CovenantPage.jsx	-	54		<LegalP>	?			If a receipt ever fails to trace, that is a bug we want to hear about.	
+k446	src/components/legal/CovenantPage.jsx	-	54		<LegalP>	?			See the Contradiction Bounty.	
+k447	src/components/legal/CovenantPage.jsx	-	62		<p>	?			Build a world worth keeping.	
+k448	src/components/legal/CovenantPage.jsx	-	62		<p>	?			It will always be yours to keep.	
+k449	src/components/legal/PrivacyPage.jsx	-	51	52	<LegalP>	RULED-5 P12	STATE-B.md	RULED-5	The research contribution is on by default and the opt-out is silent, with no pop-up, so you are never nagged.	
+k450	src/components/legal/PrivacyPage.jsx	+	51	52	<LegalP>	RULED-5 P12	STATE-B.md	RULED-5	The research contribution is off by default.	
+k451	src/components/legal/PrivacyPage.jsx	-	119	119	<LegalP>	RULED-5 L7h	STATE-B.md	RULED-5	If a paid plan lapses, settlements and maps created under it enter a three-month retention window.	
+k452	src/components/legal/PrivacyPage.jsx	+	119	119	<LegalP>	RULED-5 L7h	(inherited)	RULED-5	If a paid plan lapses, the free tier's {FREE_SAVE_LIMIT} saves stay active and the rest enter a three-month retention window.	
+k453	src/components/legal/PrivacyPage.jsx	+	119	119	<LegalP>	RULED-5 L7h	STATE-B.md	RULED-5	A settlement whose PDF you bought is kept.	
+k454	src/components/legal/TermsPage.jsx	-	47	47	<LegalP>	RULED-5 T2	STATE-B.md	RULED-5	Settlements are simulated from constraints, not generated by AI.	
+k455	src/components/legal/TermsPage.jsx	+	47	47	<LegalP>	RULED-5 T2	STATE-B.md	RULED-5	Settlements are simulated from constraints.	
+k456	src/components/legal/TermsPage.jsx	-	57	57	<LegalP>	RULED-5 T4	STATE-B.md	RULED-5	You can generate and save settlements without an account.	
+k457	src/components/legal/TermsPage.jsx	-	57	57	<LegalP>	RULED-5 T4	STATE-B.md	RULED-5	Some features require one.	
+k458	src/components/legal/TermsPage.jsx	+	57	57	<LegalP>	RULED-5 T4	STATE-B.md	RULED-5	You can generate settlements without an account.	
+k459	src/components/legal/TermsPage.jsx	+	57	57	<LegalP>	RULED-5 T4	STATE-B.md	RULED-5	Saving them requires one, and so do some other features.	
+k460	src/components/legal/TermsPage.jsx	-	99		<LegalP>	RULED-5 L1	STATE-B.md	RULED-5	What that ownership means in practice is set out in the	
+k461	src/components/legal/TermsPage.jsx	-	99		<LegalP>	RULED-5 L1	STATE-B.md	RULED-5	: generating without an account, exporting everything you have made as one file, importing it back, and deletion that deletes.	
+k462	src/components/legal/TermsPage.jsx	-	99		<LegalP>	RULED-5 L1	STATE-B.md	RULED-5	Every promise on that page is bound to the capability that keeps it.	
+k463	src/components/legal/TermsPage.jsx	+		99	<LegalP>	RULED-5 L1	STATE-B.md	RULED-5	From the Data and privacy section of your	
+k464	src/components/legal/TermsPage.jsx	+		99	<LegalP>	RULED-5 L1	STATE-B.md	RULED-5	you can export your saved work as one file, import such a file within your plan's limits, and delete saved work.	
+k465	src/components/legal/TermsPage.jsx	+		99	<LegalP>	RULED-5 L1	STATE-B.md	RULED-5	You can also ask there for your account to be deleted; the	
+k466	src/components/legal/TermsPage.jsx	+		99	<LegalP>	RULED-5 L1	STATE-B.md	RULED-5	sets out what that removes and what is kept.	
+k467	src/components/legal/TermsPage.jsx	-	101		<LegalLink>	?			Portability Covenant	
+k468	src/components/legal/TermsPage.jsx	+		101	<LegalLink>	?			Account page	
+k469	src/components/legal/TermsPage.jsx	+		104	<LegalLink>	?			Privacy page	
+k470	src/components/legal/TermsPage.jsx	-	185	186	<LegalP>	RULED-5 L5	STATE-B.md	RULED-5	There is nothing to refund: a Founder chair is given, never sold, and it has never been for sale (see Founder chairs above).	
+k471	src/components/legal/TermsPage.jsx	+	185	186	<LegalP>	RULED-5 L5	STATE-B.md	RULED-5	There is nothing to refund: a Founder chair is given and is not for sale (see Founder chairs above).	
+k472	src/copy/en.js	-	222	222	.signinSubtitle	S7	SIGNIN.md	S7	Sign in to keep your work: saves and every settlement size.	
+k473	src/copy/en.js	+	222	222	.signinSubtitle	S7	SIGNIN.md	S7	Sign in to save your work and forge every settlement size.	
+k474	src/copy/en.js	-	233		.divider	S15	SIGNIN.md	S15	or continue with	
+k475	src/copy/en.js	+		390	.emailNotConfirmed	?			Your email address is not confirmed yet.	
+k476	src/copy/en.js	+		390	.emailNotConfirmed	?			Check your inbox for the confirmation link.	
+k477	src/copy/en.js	-	546	548	.body	AQ2	SIGNIN.md	AQ2	{page} belongs to an account.	
+k478	src/copy/en.js	-	546	548	.body	AQ2	SIGNIN.md	AQ2	Sign in below and you land there.	
+k479	src/copy/en.js	+	546	548	.body	AQ2	SIGNIN.md	AQ2	Sign in below, and the {page} page opens.	
+k480	src/copy/en.js	-	729		.heading	VL1	GUIDE.md	VL1	Three rungs, one engine	
+k481	src/copy/en.js	-	730		.subhead	LW1	GUIDE.md	LW1	It generates a town in seconds, then it runs the region for years.	
+k482	src/copy/en.js	+		731	.heading	VL1	GUIDE.md	VL1	Accounts and tiers	
+k483	src/copy/en.js	-	732		.new	?			A great town in seconds, then a region that grows with you.	
+k484	src/copy/en.js	-	733		.intermediate	?			A town a week, then a campaign that runs itself.	
+k485	src/copy/en.js	-	734		.worldbuilder	?			A living region you can run for years.	
+k486	src/copy/en.js	-	738		.eyebrow	?			Try it	
+k487	src/copy/en.js	+		736	.body	VL5	GUIDE.md	VL5	Forge a settlement with no account, up to a {size}.	
+k488	src/copy/en.js	-	740		.body	VL5	GUIDE.md	VL5	Generate a coherent town, no signup.	
+k489	src/copy/en.js	-	740		.body	VL5	GUIDE.md	VL5	See the moat before you commit.	
+k490	src/copy/en.js	-	744		.eyebrow	?			Save it	
+k491	src/copy/en.js	-	747	742	.body	VL8	GUIDE.md	VL8	A free account generates any size, from thorpe to metropolis, and saves your work.	
+k492	src/copy/en.js	-	747	742	.body	VL8	GUIDE.md	VL8	Keep any dossier’s PDF for $2.99.	
+k493	src/copy/en.js	+	747	742	.body	VL8	GUIDE.md	VL8	Forge any size, from thorpe to metropolis, and save your work.	
+k494	src/copy/en.js	+	747	742	.body	VL8	GUIDE.md	VL8	Keep any dossier’s PDF for {dossierPrice}.	
+k495	src/copy/en.js	+		747	.body	VL11	GUIDE.md	VL11	Advance time across a realm of your canon settlements, and save as many settlements as you like.	
+k496	src/copy/en.js	+		747	.body	VL11	(inherited)	VL11	{price} a month.	
+k497	src/copy/en.js	-	751		.eyebrow	?			Run it	
+k498	src/copy/en.js	-	753		.body	VL11	GUIDE.md	VL11	Advance time and the region runs for years: wars ignite and end, faiths rise, trade routes flip, and a chronicle writes itself.	
+k499	src/copy/en.js	-	753		.body	VL11	GUIDE.md	VL11	Off by default, opt-in, reversible.	
+k500	src/copy/en.js	+		1759	.intro	SY0	GUIDE.md	SY0	These systems run only when time advances, and only with Cartographer.	
+k501	src/copy/en.js	+		1759	.intro	SY0	GUIDE.md	SY0	An advance can be undone.	
+k502	src/copy/en.js	-	1762	1756	.thesis	LW1	GUIDE.md	LW1	It generates a town in seconds, then it runs the region for years.	
+k503	src/copy/en.js	+	1762	1756	.thesis	LW1	(inherited)	LW1	Forge a settlement, then run its region for years.	
+k504	src/copy/en.js	-	1763	1757	.thesisSub	LW2	GUIDE.md	LW2	The static dossier is the start.	
+k505	src/copy/en.js	-	1763	1757	.thesisSub	LW2	GUIDE.md	LW2	Advance time and the whole region becomes a living, self-consistent simulation: wars that end themselves, faiths that rise, a chronicle that writes itself.	
+k506	src/copy/en.js	+	1763	1757	.thesisSub	LW2	GUIDE.md	LW2	The dossier is the start.	
+k507	src/copy/en.js	+	1763	1757	.thesisSub	LW2	GUIDE.md	LW2	Advance time and the whole region moves with it.	
+k508	src/copy/en.js	+		1764	.coherence	SY4	GUIDE.md	SY4	Each change follows from the readings the dossier’s Foundations tab shows, and each advance records what changed and why.	
+k509	src/copy/en.js	+		1764	.coherence	SY4n	GUIDE.md	SY4n	Set a realm to Living or Autonomous, and when you reopen it the weeks you were away have passed, up to half a year.	
+k510	src/copy/en.js	-	1765		.qualifier	SY3	GUIDE.md	SY3	Off by default · opt-in · reversible	
+k511	src/copy/en.js	-	1766		.intro	SY0	GUIDE.md	SY0	These are the systems the simulation runs once you advance time.	
+k512	src/copy/en.js	-	1766		.intro	SY0	GUIDE.md	SY0	Each one is premium, opt-in, and off until you turn it on.	
+k513	src/copy/en.js	-	1766		.intro	SY0	GUIDE.md	SY0	A peacetime, non-campaign save renders exactly as it does today.	
+k514	src/copy/en.js	-	1769	1762	.title	?			Advance Time	
+k515	src/copy/en.js	+	1769	1762	.title	?			Advance time	
+k516	src/copy/en.js	-	1770	1763	.claim	SY4	GUIDE.md	SY4	Push the world forward a month at a time and the whole region responds at once.	
+k517	src/copy/en.js	+	1770	1763	.claim	SY4	GUIDE.md	SY4	The realm moves a week, a month, a season or a year at a step, and the whole region responds at once.	
+k518	src/copy/en.js	-	1771		.coherence	SY4	GUIDE.md	SY4	Every change is derived from the same causal substrate the dossier already shows.	
+k519	src/copy/en.js	-	1771		.coherence	SY4	GUIDE.md	SY4	Nothing moves at random, and each shift carries its own record of what changed and why.	
+k520	src/copy/en.js	-	1775	1768	.claim	SY5	GUIDE.md	SY5	Sieges form, coalitions gather, settlements fall, yet wars burn themselves out.	
+k521	src/copy/en.js	+	1775	1768	.claim	SY5	GUIDE.md	SY5	Sieges form, coalitions gather and settlements fall.	
+k522	src/copy/en.js	-	1776	1769	.coherence	SY5	GUIDE.md	SY5	The homeostasis is the engine, not a script.	
+k523	src/copy/en.js	+	1776	1769	.coherence	SY5	GUIDE.md	SY5	The war layer is off until you turn it on.	
+k524	src/copy/en.js	+		1773	.claim	SY6	GUIDE.md	SY6	In each settlement, deities contest converts and the patron seat.	
+k525	src/copy/en.js	+		1773	.claim	SY6	GUIDE.md	SY6	Faith spreads between settlements only when you turn on Faith spread.	
+k526	src/copy/en.js	-	1780		.claim	SY6	GUIDE.md	SY6	Deities contest converts, win seats, and rise from cult to major across the region.	
+k527	src/copy/en.js	-	1785	1778	.claim	SY7	GUIDE.md	SY7	Every advance writes itself into a scrubbable history of what happened and to whom.	
+k528	src/copy/en.js	+	1785	1778	.claim	SY7	GUIDE.md	SY7	Every advance is written into a history of what happened and to whom, which you can scroll back through on the Realm.	
+k529	src/copy/en.js	-	1786	1779	.coherence	SY7	GUIDE.md	SY7	The chronicle is derived from the pulse record, not authored separately.	
+k530	src/copy/en.js	-	1786	1779	.coherence	SY7	GUIDE.md	SY7	It can only say what the simulation actually did.	
+k531	src/copy/en.js	+	1786	1779	.coherence	SY7	T31.md	RULED-3, T-31	It is made from the advances themselves, so it can only say what the simulation did.	
+k532	src/copy/en.js	-	1815	1808	.a	FQ3	GUIDE.md	FQ3	Every account gets one free Narrative.	
+k533	src/copy/en.js	-	1815	1808	.a	FQ3	GUIDE.md	FQ3	It refines a saved settlement into prose, and it costs you nothing the first time.	
+k534	src/copy/en.js	+	1815	1808	.a	FQ3	GUIDE.md	FQ3	Every account gets one free Narrative, which refines a saved settlement into prose.	
+k535	src/copy/en.js	-	1823	1816	.a	FQ7	GUIDE.md	FQ7	If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support below with your Stripe receipt.	
+k536	src/copy/en.js	+	1823	1816	.a	FQ7	GUIDE.md	FQ7	If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support on your Account page with your Stripe receipt.	
+k537	src/copy/en.js	-	1827	1820	.a	FQ9	GUIDE.md	FQ9	A place in the credits, and everything the paid Cartographer tier runs, for as long as SettlementForge runs.	
+k538	src/copy/en.js	+	1827	1820	.a	FQ9	GUIDE.md	FQ9	A place in the credits and the paid Cartographer tier’s features, with no renewal.	
+k539	src/copy/en.js	-	1827	1820	.a	FQ9	GUIDE.md	FQ9	They are given by invitation and have never been for sale; you can ask for one by letter in the Hall.	
+k540	src/copy/en.js	+	1827	1820	.a	FQ9	GUIDE.md	FQ9	They are given by invitation and are not for sale.	
+k541	src/copy/en.js	+	1827	1820	.a	FQ9	GUIDE.md	FQ9	You can ask for one by letter in the Hall.	
+k542	src/copy/en.js	-	1831	1824	.a	FQ11	(inherited)	FQ11	Yes by default.	
+k543	src/copy/en.js	-	1831	1824	.a	FQ11	GUIDE.md	FQ11	Only you can see saved settlements.	
+k544	src/copy/en.js	-	1831	1824	.a	FQ11	GUIDE.md	FQ11	Sharing to the public Gallery is an explicit opt-in per settlement.	
+k545	src/copy/en.js	-	1831	1824	.a	FQ11	(inherited)	FQ11	Use Share to Gallery in a saved settlement’s header, or Export to gallery in a live dossier’s action band.	
+k546	src/copy/en.js	+	1831	1824	.a	FQ11	(inherited)	FQ11	Yes.	
+k547	src/copy/en.js	+	1831	1824	.a	FQ11	GUIDE.md	FQ11	A saved settlement is private until you share it.	
+k548	src/copy/en.js	+	1831	1824	.a	FQ11	GUIDE.md	FQ11	To share one, use Share to Gallery in its header, or Export to gallery in a live dossier’s action band.	
+k549	src/copy/en.js	-	1835	1828	.a	?			The structural layer (population, powers, supply chains, hooks) is a deterministic simulator, not an LLM.	
+k550	src/copy/en.js	+	1835	1828	.a	?			The structural layer (population, powers, supply chains, hooks) is a deterministic simulator.	
+k551	src/lib/aboutMapping.js	-	62		.heading	B2-h	ABOUT.md	RULED-2	What if the town remembered?	
+k552	src/lib/aboutMapping.js	+		62	.heading	?			The premise	
+k553	src/lib/aboutMapping.js	-	68	68	.heading	T-h	ABOUT.md	RULED-2	A canvas to build on.	
+k554	src/lib/aboutMapping.js	-	68	68	.heading	T-h	(inherited)	RULED-2	A world to explore.	
+k555	src/lib/aboutMapping.js	+	68	68	.heading	T-h	ABOUT.md	RULED-2	A canvas to build on and a world to explore	
+k556	src/lib/aboutMapping.js	-	70		.heading	C4-r	ABOUT.md	RULED-2	The Portability Covenant	
+k557	src/lib/aboutMapping.js	+		72	.heading	AI-h	ABOUT.md	RULED-2	Where the AI fits	
+k558	src/lib/aboutMapping.js	-	74		.heading	AI-h	ABOUT.md	RULED-2	Caged by mechanism, not by promise	
+k559	src/lib/aboutMapping.js	-	80	78	.heading	?			Quick Start	
+k560	src/lib/aboutMapping.js	+	80	78	.heading	?			Quick start	
+k561	src/lib/aboutMapping.js	-	82	80	.heading	?			Power User	
+k562	src/lib/aboutMapping.js	+	82	80	.heading	?			Power user	
+k563	src/lib/aboutMapping.js	-	84	82	.heading	N3	GUIDE.md	N3	The Living World	
+k564	src/lib/aboutMapping.js	+	84	82	.heading	N3	GUIDE.md	N3	The living world	
+k565	src/lib/routes.js	-	83		.title	H3	ABOUT.md	RULED-2	What this Is	
+k566	src/lib/routes.js	-	88		.title	G1	GUIDE.md	G1	Practical Guide	
+k567	src/lib/routes.js	+		130	.title	?			Privacy Policy	
+k568	src/lib/routes.js	-	132		.title	?			Portability Covenant	
+k569	src/lib/routes.js	-	133		.title	?			Contradiction Bounty	
+k570	src/lib/seo.js	-	89	89	.about-guide	RULED-2 G2	STATE-B.md	RULED-2	The Keeper’s Handbook: how to drive SettlementForge day to day, quick start, power use, the living world, and the reference spine.	
+k571	src/lib/seo.js	+	89	89	.about-guide	RULED-2 G2	STATE-B.md	RULED-2	How to use SettlementForge, from a first town to the living world, with a reference and the common questions.	
+k572	src/lib/seo.js	-	94	94	.founders	RULED-4 HC13	STATE-B.md	RULED-4	The Founders' Hall: thirty chairs, given by invitation and never sold, to the people who carried SettlementForge before it could carry itself.	
+k573	src/lib/seo.js	+	94	94	.founders	RULED-4 HC13	STATE-B.md	RULED-4	The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.	
+k574	src/lib/seo.js	-	96	96	.privacy	RULED-5 S2	STATE-B.md	RULED-5	The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-out, and how to request deletion.	
+k575	src/lib/seo.js	+	96	96	.privacy	RULED-5 S2	STATE-B.md	RULED-5	The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-in, and how to request deletion.	
+k576	src/lib/seo.js	-	108		.covenant	?			The SettlementForge portability covenant: generate without an account, export everything as JSON, import it back, and delete means gone.	
+k577	src/lib/seo.js	-	109		.bounty	?			The SettlementForge contradiction bounty: every fact traces to a cause.	
+k578	src/lib/seo.js	-	109		.bounty	?			Find a receipt that does not trace, and tell us.	
+k579	src/lib/seo.js	-	110	108	.roadmap	?			No promised dates.	
