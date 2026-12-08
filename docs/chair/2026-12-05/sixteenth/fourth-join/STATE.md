@@ -585,3 +585,27 @@ THE JOIN'S TIP: 524c9f1f13 (merge 293f7d447b, WORDS-A at c2d0ad6af9). This seat'
 after (iv). LEFT, for the next seat, in this order: the presumedThings re-key of PrivacyPage's row f4e89b5733a0eac7 (this seat's red, if the chair
 rules it the joiner's); (v) SITE-DEFECTS D at 42bf27da64; (vi) DOORS 20 at 6c9855bc5d (the remote tip at 20:05Z; the chair's prompt names 6c9855bc5);
 lane A's two cures when the chair sends them. Then everything the first close above lists.
+
+## JOINER 12 (the seventeenth chair's joiner seat; START-JOINER-9's rules, with the chair's prompt of 2026-12-08 ~20:25Z, which wins where they differ)
+
+Seated 2026-12-08 20:27 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (the container's stale local branch);
+fast-forwarded the same minute, tree clean, to the remote tip and the prompt's base **ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25**. Set up: `npm ci`.
+Units, in order: (1) the Privacy row's re-key; (2) lane A's remainder at ddcfaff3d5; (3) SITE-DEFECTS D at 42bf27da64; (4) DOORS 20 at
+6c9855bc5d; (5) lane C at fcc5aa28ad; then one table of the join's reds by name. Runs by name only, no directory whole.
+
+### UNIT (1): THE PRIVACY ROW'S RE-KEY (written 20:36Z) — commit **a6efa78b9a**
+Through the register's own door (`scripts/presumed-things-door.mjs`), by identity. `--check` before (20:29Z): `fresh 1 · stale 1 · first-register
+stale 0 · banked 4633`; the fresh `src/components/legal/PrivacyPage.jsx market 80a4e3c7cb63805f`, the stale `... market f4e89b5733a0eac7`, nothing
+else. Then `--shrink` ("removed 1 stale rows, 0 stale rows of the first register and 0 stale strip sites") and `--bank 'after-base: owner-129-s14'
+--base 7dbe0128fa --thing market` ("banked 1 rows ... (each stood at 7dbe0128fa)"; the base is the commit that changed the literal, as the reason's
+own precedent 216d3ba94 was). The row: reason `after-base: owner-129-s14` word for word; snippet as the door writes it (the first 120 characters,
+unchanged: "Telemetry never includes your private campaign text, NPC secrets, or personal notes. What you save to your account is st"); key
+f4e89b5733a0eac7 -> **80a4e3c7cb63805f**. The door appends, so the row now stands second of the file's two.
+| register | rows before | rows after | occurrences before | occurrences after |
+|---|---|---|---|---|
+| widened (`presumedThings.widened.register.json`) | 4,630 | 4,630 | 4,633 | 4,633 |
+| first (`presumedThings.register.json`, untouched) | 743 | 743 | 745 | 745 |
+sha256 of the widened register a62a5403…30b2 -> c4c38d72…ae52. `--check` after: `fresh 0 · stale 0 · first-register stale 0 · banked 4633 · strips
+fresh 0 stale 0 banked 108`. **`tests/lint/presumedThings.walker.test.js` by name: 43 of 43, green** (20:31:59Z, exit 0). CONFIRMED.
+
+Next: unit (2), `git merge --no-ff ddcfaff3d5` (lane A's remainder).
