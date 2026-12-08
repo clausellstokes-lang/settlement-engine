@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useState, useRef, useEffect } from 'react';
-import {Clock, FolderOpen, ArrowRight, Unlock, BookMarked, ChevronDown, Trash2, FileText, Flame} from 'lucide-react';
+import {Clock, FolderOpen, ArrowRight, Unlock, BookMarked, ChevronDown, FileText, Flame} from 'lucide-react';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
 // the row pays nothing for it (mirrors the frozen-export PDF boundary below).
@@ -86,7 +86,10 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
     if (Number.isNaN(d.getTime())) return '';
     // §69.2 / J-TC21-4: the third `en-GB` outlier. It rides DA-A3 because that
     // member owns this file (the palette convergence), not because it is palette work.
-    try { return d.toLocaleDateString('en-US',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}); } catch { return ''; }
+    // The year in full (site defects B, section G, measured 2026-12-06: "Dec 6, 26,
+    // 10:14 AM" read the year as a day): the product's date form elsewhere (the
+    // Gallery's, the purchase ledger's "Dec 6, 2026"), with the row's time kept.
+    try { return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); } catch { return ''; }
   };
   const active = isSaveActive(s);
   const planInactive = isPlanInactiveSave(s);
@@ -642,17 +645,19 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 </div>
               )}
 
-              {/* Destructive: quiet icon-only, separated by a scale-based gap. */}
+              {/* Destructive: quiet, separated by a scale-based gap. Named by its WORD
+                  (site defects B, section G, measured 2026-12-06: a bin drawn alone, its
+                  word only in the aria-label; no icon stands alone), in the danger ink the
+                  menu's "Record its destruction" wears. */}
               <span style={{ marginLeft:SP.sm, display:'inline-flex', flexShrink:0 }}>
-                <IconButton
-                  Icon={Trash2}
-                  label={`Delete ${s.name}`}
-                  tone="danger"
-                  size="md"
+                <Button variant="ghost" size="sm"
+                  aria-label={`Delete ${s.name}`}
+                  aria-pressed={deleteId === s.id}
                   disabled={!active || mutationBlocks.deletion}
-                  pressed={deleteId === s.id}
                   onClick={() => active && setDeleteId(deleteId === s.id ? null : s.id)}
-                />
+                  style={{ color:swatch.danger }}>
+                  Delete
+                </Button>
               </span>
             </>
           )}

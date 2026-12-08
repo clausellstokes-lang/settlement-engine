@@ -64,6 +64,12 @@ export default function PricingMomentCard() {
   // sign-in, not the buy-credits modal (restoration #16; lifted onto uiSlice so
   // this app-wide nudge can reach it).
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
+  // THE OFFER SPEAKS TO THE ACCOUNT'S TRUE STATE (site defects B, P5, 2026-12-06): a
+  // gold moment fired at an account that is already signed in (first_save, measured)
+  // drew "Sign in to unlock" and opened a sign-in it cannot use. Signed in, the one
+  // thing left to offer is the upgrade, so the card takes the slate moment's words,
+  // accent and door.
+  const signedIn = useStore(s => !!s.auth?.user);
   const [exiting, setExiting] = useState(false);
   // Every exit timer this card has armed and not yet seen fire, held so the card
   // can release them when it leaves the tree. A 220 ms handle that outlives the
@@ -100,7 +106,7 @@ export default function PricingMomentCard() {
   // AND the click destination so they cannot drift apart (P8/P11). A violet
   // reason upgrades (purchase modal); a gold reason is a signup/unlock prompt for
   // an anon user (auth modal).
-  const isUpgrade = SLATE_REASONS.has(reason);
+  const isUpgrade = SLATE_REASONS.has(reason) || signedIn;
 
   const handleDismiss = useCallback(() => {
     Funnel.track(EVENTS.PRICING_MOMENT_DISMISSED, { reason });

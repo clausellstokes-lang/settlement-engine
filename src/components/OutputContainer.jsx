@@ -38,9 +38,6 @@ const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
 // P106 / E-2 — Pending changes drawer (queue + cascade preview).
 // Self-gates inside on flag + pending queue presence.
 const PendingChangesBar = lazy(() => import('./dossier/PendingChangesBar.jsx'));
-// P130 / O-2 — First-dossier teaching callouts. Self-gates on
-// flag + signed-in + savedCount===0; renders nothing otherwise.
-const FirstDossierCallouts = lazy(() => import('./dossier/FirstDossierCallouts.jsx'));
 // P142 / D-6 — Phone-optimized "at the table" view. Mounted only when
 // flag('tableView') && userPrefs.tableViewOpen, so the chunk loads the
 // moment the user opens it and never before.
@@ -710,9 +707,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       // Preview mode (view-time deriveFoundingTraditions) until the T-2 mover writes
       // the settlement.traditions mirror; then this same tab renders the live state.
       case 'traditions': return <TraditionsTab settlement={s} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
-      // The first-dossier teaching callouts and the Table View trigger moved here when the
-      // DM Summary tab, which carried both, was removed (X-5). The callouts self-gate inside.
-      case 'overview':   return <>{!readOnly && <Suspense fallback={null}><FirstDossierCallouts /></Suspense>}<OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => useStore.getState().setUserPref?.('tableViewOpen', true) : undefined} /></>;
+      // The Table View trigger moved here when the DM Summary tab, which carried it, was
+      // removed (X-5). A first dossier opens with no teaching card (site defects T, 2026-12-06).
+      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => useStore.getState().setUserPref?.('tableViewOpen', true) : undefined} />;
       case 'economics':  return <EconomicsTab settlement={s} narrativeNote={null} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       case 'services':   return <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'institutions': return <InstitutionsTab settlement={s} canAuthor={npcAuthoringAllowed} publicDossier={publicDossier} playerView={playerView} />;
@@ -920,9 +917,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         {!flag('settlementWorkbench') && !publicDossier && !playerView && (
           <Suspense fallback={null}><PendingChangesBar /></Suspense>
         )}
-        {/* P130 / O-2 — First-dossier teaching callouts render INSIDE the Overview tab
-            (they moved there with the DM Summary tab's removal, X-5), not as a banner
-            above every tab — see renderTab's 'overview' case. */}
         {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the group strip (P102 / D-1). */}
         <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>
         <DossierGroupTabStrip

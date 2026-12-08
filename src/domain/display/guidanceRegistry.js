@@ -53,7 +53,8 @@ export const GUIDANCE_BUDGET_CLASSES = Object.freeze(['teaching', 'wayfinding', 
  *  surfaces are intentionally ABSENT here — the map pane is owned by a parallel
  *  wave; its guidance dispositions register in a later, map-coordinated pass. */
 export const GUIDANCE_SURFACES = Object.freeze([
-  'dossier',        // the generated-dossier top band (FirstDossierCallouts)
+  'dossier',        // the generated dossier (the coach's three preserved steps; the first-dossier
+                    //   teaching band that hosted them was removed, site defects T, 2026-12-06)
   'wizard-postgen', // the post-generate what's-next coach (PostGenCoach)
   'home',           // the signed-in home hero (WelcomeBackCard)
   'config',         // inline config-field help (HelpPopover)
@@ -153,34 +154,19 @@ const whisper = (w) => Object.freeze({
  * @type {ReadonlyArray<GuidanceWhisper>}
  */
 export const GUIDANCE_WHISPERS = Object.freeze([
-  // ── Dossier top band — the first-dossier teaching moment (FirstDossierCallouts,
-  //    re-registered). Rendered as ONE band (three stacked teaching points); it
-  //    is a single per-surface whisper so the budget holds. ──────────────────
-  whisper({
-    id: 'dossier_first_callouts',
-    surface: 'dossier',
-    // The dossier is reached two ways and the band belongs to both: GenerateWizard
-    // mounts OutputContainer on /create the moment a world is forged, and
-    // SettlementDetail mounts the same container on /settlements/:id.
-    origin: ['generate', 'settlements'],
-    lane: 'reader',
-    register: 'plain',
-    trigger: {
-      first: 'first_generate',
-      condition: (ctx) => ctx.data.tier !== 'anon' && ctx.data.savedCount === 0,
-    },
-    priority: 60,
-    body: 'guidance.dossierFirstCallouts',
-    budgetClass: 'teaching',
-    component: 'FirstDossierCallouts',
-  }),
-
+  // ── THE FIRST-DOSSIER TEACHING BAND IS REMOVED (the sixteenth chair, site defects T,
+  //    2026-12-06, under the owner's deferral). Its three cards printed one fixed example on
+  //    every new account's first dossier, whatever the town held; its whisper
+  //    `dossier_first_callouts` and its host FirstDossierCallouts went with it. A first
+  //    dossier opens with no teaching card (tests/copy/firstDossierNoTeachingCard.test.jsx). ──
   // ── The retired PostGenCoach's three steps, PRESERVED as registered
   //    first_generate whispers (JUDGMENT, §5): the floating fixed dialog is
-  //    gone; its copy survives in the inventory + guidance.postGenCoach.* and
-  //    is hosted by the dossier-top grammar (FirstDossierCallouts). Lower
-  //    priority than the callouts band, so the single dossier slot is not
-  //    contended for and no new chrome is introduced. ─────────────────────────
+  //    gone; its copy survives in the inventory + guidance.postGenCoach.*. They
+  //    were registered to the first-dossier teaching band, which never drew them
+  //    (it read its own whisper alone); with that band removed (site defects T)
+  //    they name PostGenCoach, the coach whose steps they were and the one host
+  //    that weighs them in the page budget. Lower priority than the coach's own
+  //    whisper, so nothing new draws and no new chrome is introduced. ─────────
   whisper({
     id: 'postgen_read_dossier',
     surface: 'dossier',
@@ -191,7 +177,7 @@ export const GUIDANCE_WHISPERS = Object.freeze([
     priority: 30,
     body: 'guidance.postGenCoach.read',
     budgetClass: 'teaching',
-    component: 'FirstDossierCallouts',
+    component: 'PostGenCoach',
   }),
   whisper({
     id: 'postgen_watch_simulated',
@@ -203,7 +189,7 @@ export const GUIDANCE_WHISPERS = Object.freeze([
     priority: 29,
     body: 'guidance.postGenCoach.simulated',
     budgetClass: 'teaching',
-    component: 'FirstDossierCallouts',
+    component: 'PostGenCoach',
   }),
   whisper({
     id: 'postgen_save_it',
@@ -215,7 +201,7 @@ export const GUIDANCE_WHISPERS = Object.freeze([
     priority: 28,
     body: 'guidance.postGenCoach.save',
     budgetClass: 'teaching',
-    component: 'FirstDossierCallouts',
+    component: 'PostGenCoach',
   }),
 
   // ── Post-generate what's-next (PostGenCoach, the C4 component swap). The one
@@ -382,7 +368,7 @@ export const GUIDANCE_WHISPERS = Object.freeze([
  * instructional component is registered OR on this list (both directions).
  *
  * Seeded from the §1 census MINUS the components W-GUIDE-1 registers
- * (FirstDossierCallouts, WelcomeBackCard, HelpPopover) and the wizard-postgen
+ * (FirstDossierCallouts, since removed; WelcomeBackCard, HelpPopover) and the wizard-postgen
  * host. C4 revived that host as PostGenCoach (a registered whisper host, not
  * legacy) and DELETED the standalone WizardNextSteps card it replaced — so
  * neither is on this ledger. Map-pane instructional components stay here until
@@ -500,10 +486,13 @@ export function isWhisperOnRoute(w, route) {
 
 /**
  * Every whisper whose page of origin includes `route`, highest-priority first.
+ * Read off the retained GUIDANCE_REGISTRY object, so the lazy consumer that asks the page
+ * budget (PostGenCoach) keeps the sentinel in its chunk now that FirstDossierCallouts, the
+ * object's former reader, is removed (tests/build/vendorPdfLazy.test.js non-vacuity).
  * @param {string} route
  */
 export function whispersForRoute(route) {
-  return GUIDANCE_WHISPERS
+  return GUIDANCE_REGISTRY.whispers
     .filter((w) => isWhisperOnRoute(w, route))
     .sort((a, b) => b.priority - a.priority);
 }

@@ -55,7 +55,7 @@ import { Fragment } from 'react';
 import HouseDevice from '../brand/HouseDevice.jsx';
 import Button from '../primitives/Button.jsx';
 import { t } from '../../copy/footer.js';
-import { barNav } from '../../lib/routes.js';
+import { barNav, viewToPath } from '../../lib/routes.js';
 import { FOOTER_LINKS_ATTR, FS, PARCH_100, SP, sans } from '../theme.js';
 
 const SEP = 'rgba(244,234,208,0.4)';
@@ -118,6 +118,26 @@ const linkStyle = (isMobile) => ({
 
 const Sep = () => <span aria-hidden="true" style={{ color: SEP }}>|</span>;
 
+/**
+ * ⭐ A PAGE IS A LINK (site defects B, P13, 2026-12-06). The items that open a page were
+ * ghost buttons with no address: a reader could not open Pricing in a new tab, and a
+ * counter found no link to prices or to help on any page. Each is now an <a> with the
+ * page's own address, drawn exactly as the ghost button drew it (the same box, the same
+ * parchment register, the sf-btn hover floor and the house focus ring), and a plain click
+ * still navigates in place; a click with a modifier key, or any button but the first, is
+ * left to the browser. Feedback & support opens a panel, not a page, and has no address,
+ * so it stays a button.
+ */
+const pageLinkStyle = (isMobile) => ({
+  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+  minHeight: isMobile ? 44 : 32, padding: `${SP.xs}px ${SP.sm}px`,
+  border: '1px solid transparent', '--sf-btn-bg': 'transparent',
+  textDecoration: 'none', whiteSpace: 'nowrap', cursor: 'pointer',
+  ...linkStyle(isMobile),
+});
+
+const plainClick = (e) => !(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+
 export default function LegalRibbonRow({
   isMobile = false, onNavigate, showHome = false, style,
 }) {
@@ -142,22 +162,33 @@ export default function LegalRibbonRow({
         display: 'flex', justifyContent: 'center', alignItems: 'center',
         gap: SP.md, flexWrap: 'wrap',
       }}>
-        {/* One button per link the predicate keeps, with the separator BETWEEN them —
-            so removing a link never leaves a stray bar at the end of the row. */}
+        {/* One control per link the predicate keeps, with the separator BETWEEN them —
+            so removing a link never leaves a stray bar at the end of the row. At phone
+            width the row always wraps, and a bar between two items then ends a line
+            (site defects B, P13), so the phone row draws no bars: the gap parts the items. */}
         {footerLinks(isMobile).map((row, i) => (
           <Fragment key={row.key}>
-            {i > 0 && <Sep />}
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-haspopup={row.feedback ? 'dialog' : undefined}
-              onClick={row.feedback
-                ? () => window.dispatchEvent(new CustomEvent('sf:open-feedback'))
-                : () => onNavigate(row.view)}
-              style={link}
-            >
-              {t(row.key)}
-            </Button>
+            {i > 0 && !isMobile && <Sep />}
+            {row.feedback ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-haspopup="dialog"
+                onClick={() => window.dispatchEvent(new CustomEvent('sf:open-feedback'))}
+                style={link}
+              >
+                {t(row.key)}
+              </Button>
+            ) : (
+              <a
+                href={viewToPath(row.view)}
+                className="sf-btn"
+                onClick={(e) => { if (plainClick(e)) { e.preventDefault(); onNavigate(row.view); } }}
+                style={pageLinkStyle(isMobile)}
+              >
+                {t(row.key)}
+              </a>
+            )}
           </Fragment>
         ))}
       </nav>

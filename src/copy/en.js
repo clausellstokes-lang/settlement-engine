@@ -550,7 +550,7 @@ export const en = Object.freeze({
     // mistyped it or whether the link they followed has rotted.
     pageNotFound: {
       rubric: 'No such page',
-      body:   'There is no page at {path}, so this is the Create page instead. The address may be mistyped, or the link that sent you here may have gone stale.',
+      body:   'There is no page at {path}, so this is the Create page instead. The address may be mistyped, or the link may have gone stale.',
     },
   },
 
@@ -881,8 +881,6 @@ export const en = Object.freeze({
   // no second person costume. W-GUIDE-2 adds the Surveyor's-notes register
   // (guidanceNotes) alongside these; the registry SHAPE is ready for it.
   guidance: {
-    // The first-dossier teaching band (FirstDossierCallouts — re-registered).
-    dossierFirstCallouts: 'Three quick reads on what the engine already decided here.',
     // The retired PostGenCoach's three steps, preserved (§5).
     postGenCoach: {
       read:      'Every tab is a different angle on the same place. Start with Overview.',
@@ -1725,26 +1723,6 @@ export const en = Object.freeze({
       },
     },
     footer: 'A whole settlement from the simulator. Yours generates in eight seconds.',
-  },
-
-  // ── First-dossier teaching callouts (P130 / O-2) ─────────────────────────
-  // Three permanent-dismiss callouts on a first-time user's first
-  // generated dossier. Each points at what the engine already did and
-  // teaches by example, not by tutorial.
-  firstDossierCallouts: {
-    tension: {
-      eyebrow: 'Why this town hangs together',
-      body:    'The captain is corrupt because the wall fund is short. Towns hang together when their problems explain each other.',
-    },
-    supply: {
-      eyebrow: 'Why this is a session',
-      body:    'If the salt road closes, this town runs out in 11 days. That’s a session. Supply chains aren’t flavor, they’re fuel.',
-    },
-    hook: {
-      eyebrow: 'Where hooks come from',
-      body:    'This hook came from the tension above, not a random table. That’s the difference between a simulator and a roller.',
-    },
-    dismissLabel: 'Got it',
   },
 
   // ── Footer ────────────────────────────────────────────────────────────────
