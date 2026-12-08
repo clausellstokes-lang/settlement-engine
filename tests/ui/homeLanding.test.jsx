@@ -696,3 +696,14 @@ describe('HomeLanding: a heading\'s sentences each start their own line (site-pa
     expect(container.querySelector('#sf-commons-title br')).toBeNull();
   });
 });
+
+describe("HomeLanding: the Realm's second paragraph, by cutting only (the chair's order 6 on sample 6, 2026-12-06)", () => {
+  test('desk: the paragraph prints the ruled 61 words, to the character', async () => {
+    renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const ruled = 'Then advance time. In its first week Cnocby turned to the faith of Vael; by week three the village had gone onto a war footing; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause.';
+    expect(landing.realm.body2).toBe(ruled);
+    expect(ruled.split(/\s+/)).toHaveLength(61);
+    expect(screen.getByText(ruled).tagName).toBe('P');
+  });
+});

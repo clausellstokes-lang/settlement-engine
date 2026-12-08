@@ -1001,5 +1001,15 @@ PINS RE-POINTED (for the reader seat; each guarantee word for word unchanged):
 
 | Pin | Guarantee (unchanged) | Old | New |
 |---|---|---|---|
-| `tests/copy/landingClaimsParity.test.js`, arm "the anon size ceiling is actually RENDERED in §01 Forge", its first ANCHOR | "ANCHOR: §01 Forge did not render — the arm below would be vacuous" | `expect(html).toContain(landing.forge.h2)` | `expect(html.replace(/<[^>]+>/g, '')).toContain(landing.forge.h2)` (the heading read as text; its two blocks are tags) |
+| `tests/copy/landingClaimsParity.test.js`, arm "the anon size ceiling is actually RENDERED in §01 Forge", its first ANCHOR | the arm's first ANCHOR message, unchanged ("§01 Forge did not render", the arm below would be vacuous) | `expect(html).toContain(landing.forge.h2)` | `expect(html.replace(/<[^>]+>/g, '')).toContain(landing.forge.h2)` (the heading read as text; its two blocks are tags) |
 | `tests/ui/homeLanding.test.jsx`, "all five section headings render from the copy registry" | the five headings render from the registry | `screen.findByText(h2)` | `screen.findByRole('heading', { name: h2 })` (a heading whose sentences are blocks has no single text node) |
+
+### THE REALM'S SECOND PARAGRAPH, BY CUTTING ONLY (built; the sixteenth chair's order 6 on sample 6)
+
+What: `realm.body2` (`src/copy/landing.js`) from 83 words to the ruled 61, by two cuts and nothing else: ", its patron creed after a long contest of devotion" and ", and soon the split between the faiths ended, leaving its sectarian memory behind". Now: "Then advance time. In its first week Cnocby turned to the faith of Vael; by week three the village had gone onto a war footing; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause." The card beside it prints all six beats.
+
+Guard: new describe in `tests/ui/homeLanding.test.jsx` (the key and the rendered paragraph are the ruled text, 61 words). On the base: red. Tip: green. Plant (the first clause restored): 1 red; restored, sha256 equal (a9efe32602b2f670).
+
+PIN RE-CAST (for the reader seat and FOR THE OWNER'S SIGNING): `tests/copy/landingProseGrounding.test.js`, "the realm body narrates the advance timeline the fixture carries": the pair `['the split between the faiths', 'the split between the faiths']` is retired with the words that narrated it (a comment names the order); the other four pairs, and the arm's guarantee that every beat the paragraph narrates is one the fixture carries, are unchanged. Old: five beats narrated. New: four.
+
+FOR THE OWNER'S VETO (words): the Realm's second paragraph, old (83 words) beside new (61 words), above. Gates: the twelve tests that import `copy/landing` by name, green but `docCounts` (the base's red, ARCHITECTURE.md's migration count).

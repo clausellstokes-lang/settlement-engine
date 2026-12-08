@@ -177,7 +177,9 @@ describe('the landing prose quotes the fixture it is about', () => {
       // 2026-11-23 (THE FLIP, CLOSE-6, the ninth chair's N118): re-grounded with body2 on the lit timeline at lf-033; six
       // beats, the Elder Council's capture of the water out, the conversion to Vael in.
       ['turned to the faith of vael', 'cnocby turns to the faith of vael'],
-      ['the split between the faiths', 'the split between the faiths'],
+      // 2026-12-08 (SITE-PAGE LANDING 3, the sixteenth chair's order 6 on sample 6): body2 cut to 61 words, cutting
+      // only; the split between the faiths (and Vael's patron-creed clause) left to the card, which prints all six
+      // beats. Four beats narrated; the pair for the split is retired with the words that narrated it.
       ['war footing', 'war footing'],
       // 2026-12-06 (SITE-DEFECTS C, P40): re-grounded with body2 on the third join's timeline at lf-033 (64fcebd4dc);
       // Uathach O'Neill and the broken trade routes out, Étaín Sullivan in; five beats narrated, the Elder Council's
