@@ -33,7 +33,7 @@ export const pricingPage = {
     serviceLine: 'Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written.',
     surveyor: {
       name: 'Surveyor',
-      badge: 'AI · early access',
+      badge: 'AI',
       lead: 'The AI workshop, with Cartographer. Each task has its own price.',
       body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a flat price below. It proposes; only the engine writes canon.',
       byok: 'Bring your own key: connect your own Anthropic or OpenAI key and pay your provider directly for inference. Tasks then run without touching your credit balance.',
