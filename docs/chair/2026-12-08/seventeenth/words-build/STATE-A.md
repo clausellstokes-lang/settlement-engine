@@ -1,5 +1,27 @@
 # WORDS-BUILD A: STATE
 
+**WORDS-BUILD A2 (the successor, session_019yED1S2a1tWZkVdtA8rJyz), seated 2026-12-08 18:00 UTC; `git rev-parse HEAD` at seating: 90c5b6f73cb5879136eb46b514d170c610ee379c (the base the chair named).** Its work is sections 2 to 5 of "LEFT FOR THE SUCCESSOR" at the end; its progress is in "WORDS-BUILD A2" just below. Everything under it is the predecessor's, accepted, not redone.
+
+## WORDS-BUILD A2
+
+### (2) The presumed-things walker by name (T-31), CONFIRMED (executed)
+
+`tests/lint/presumedThings.walker.test.js` on the tip 90c5b6f73c: 43 tests, 1 failed, 42 passed. The one red is the join's own line, `src/components/generate/PlaceInRegionCard.jsx` :: house: library :: "No campaigns yet. Create one in the Library, then return here." (T-31: case (ii), DOORS 18's to bank on lane/doors-debts; it leaves when that lane joins). The stale-row arm is green.
+
+THIS LANE'S LINES, sorted: `node docs/chair/2026-12-08/seventeenth/words-build/tools/walker-lane-A.mjs ../walker-before 1aeee92d6a` (a detached worktree of the join tip the lane merged, beside the tip; the 19 `src` files the lane changed): hits before 5, after 5; rows OUT 0, rows IN 0. So: case (i) 0, case (ii) 0, case (iii) 0, case (iv) 0; no STOP row. No row leaves the register and none is written. Plant: one line "Forge a settlement and keep it in the Library." appended to `CompendiumPanel.jsx` gives 2 IN, both unbanked (house: library, smith); restored, sha256 equal (1cac15c90bb1f91e).
+
+The register gains T-31's three reasons as the last three keys of `reasons` (bytes taken from lane/doors-debts at 42626583b7; the file written as `JSON.stringify(register, null, 1)` plus a newline; its round trip was byte-equal before). Commit 94274742da.
+
+| File | Thing | Case | Old hash | New hash | The sentence |
+|---|---|---|---|---|---|
+| (none at the tip 90c5b6f73c) | | | | | |
+
+### (3) The style law by name, CONFIRMED (executed)
+
+`tests/lint/styleLaw.walker.test.js` on 94274742da (the tip after PR1, L4, L5, PR5): 20 passed, exit 0. No STOP row.
+
+### (4) RULED-10: in progress (see below as rows land)
+
 **WORDS-BUILD A STOP walker** (the chair's 17:41 unit; earlier: STOP RULED-10) (at my line, about 300k tokens; COMMON-SEVENTEENTH point 6). Built and pushed: RULED-1, 4
 and 9 whole, with the chair's rulings T-28 (PR1), T-29 (L4, PR5) and the owner's USD (P1); the join 1aeee92d6a merged
 at 31cc01212e. LEFT: the tenth words ruling (RULED-10) on my pages, NOT STARTED. See "FOR THE SUCCESSOR" at the end.
