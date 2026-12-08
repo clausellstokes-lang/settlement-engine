@@ -1982,3 +1982,71 @@ otherwise.
     SITE-PAGE LANDING 2; SHARED CONTROLS 1 (measure and proposal; `prompts/START-SHARED-CONTROLS-1.txt`).
   - A LESSON: a measure seat's close is a list of questions; THE CHAIR ANSWERS THEM IN THE BUILDER'S PROMPT and
     records the answers here, and does not wake the measure seat to hear them.
+- **T-47 NINE SEATS SEATED; UNIT B3 RE-RULED ON THE JOIN'S WORDS; THE OWNER'S WORD LIST IS WHOLE AND WITH HIM
+  (written 21:40 UTC).**
+  - A CORRECTION (rule 18; T-40's rule broken by the chair again). T-45's ruling of the engine's unit B3 quotes the
+    banner as the engine cure's lane prints it. THAT LANE IS 346 COMMITS BEHIND THE JOIN, AND THE JOIN PRINTS OTHER
+    WORDS since the words lane C (the owner's list, row SE1): "Signed out because your account signed in on
+    another device. Your work on this page is kept." The chair ruled a sentence without reading it on the join's
+    tip. THE RULE FROM NOW: BEFORE A SENTENCE IS RULED IT IS READ ON THE JOIN'S TIP, never on the lane that asks.
+  - ENGINE-CURE 6 closed `STOP B3` at cbe08fd1fa with nothing built, RIGHTLY: its measure by a browser's run
+    refuted one clause of the ruled sentence (a sign-in that does not reload the page keeps the settlement, and
+    one road the sentence called lost does not reload it), and it found that the New control's own test cannot be
+    read whole by the banner, because its third clause asks the visitor's tier, which is a visitor's for as long
+    as the banner shows.
+  - UNIT B3, RE-RULED. THE BANNER SAYS NOTHING UNTRUE OF WHAT IS ON SCREEN. (a) ONE TEST NAMES THE DRAFT (a
+    settlement on screen with no save of its own), in one place, read by the New control and by the banner; the
+    New control keeps its third clause and behaves in every state as today, held by an arm over the table of its
+    states. (b) With no such settlement the banner is the join's, to the character. (c) With one it reads: "Signed
+    out because your account signed in on another device. This settlement is not saved yet and is kept only while
+    this page stays open. Sign in again here with your password to keep it; a sign-in that reloads this page
+    loses it." Each clause is the measure's; a clause that fails on the merged tree is a STOP, not a mending.
+    (d) MEASURED AND REPORTED, NOT BUILT: whether a settlement that has a save can hold changes not yet saved at
+    that moment, which would meet the same fate on a reload. (e) The lane MERGES THE JOIN FIRST: the join's words
+    stand for every string the lane did not itself rule. ENGINE-CURE 7 does (e), then B3. A reader reads the
+    whole lane after it. Still named for the owner, not built: keeping an unsaved settlement across a sign-in
+    that reloads the page would be a new stored shape.
+  - PRICING. SITE-PAGE PRICING 3 closed `STOP <(b), pins>` at e014024de: the patch reds 19 pins, not 21; NINE ARE
+    RE-CAST, each guarantee sentence kept and only its host or selector re-pointed; one census was cured in the
+    product (a comment had hidden a call from the census's own reading; the test untouched); the kill list's
+    tinted callouts ceiling falls 160 to 157. RULED on its question: THE PUBLIC FLOOR'S PROSE ARM IS RE-POINTED TO
+    THE PAGE'S OWN STYLESHEET, its guarantee word for word, its anchor against a vacuous pass re-stated on the
+    new host and proven live by a plant; the old roster's figures (9, 12 and 3 floored lines, now none) go old
+    beside new, a fall, named for the owner at the final tree. SITE-PAGE PRICING 4: the ten pins left, the layout
+    landed, two pictures of the head as landed, the words units, the proofs. FOR ITS READER: one table of every
+    re-cast pin.
+  - CREATE'S ADVANCED FORM. SITE-PAGE CREATE M2 closed `STOP (a)` at 07522b034b: 52 controls at 1440 with every
+    fold closed (53 for a paid account), 392 with every fold open, of which 265 are the groups of services; 2.62
+    screens closed and 56.8 open; at 390, 40 controls and 3.16 screens. RULED beyond T-46: FOUR SELECTS HAVE NO
+    PROGRAMMATIC LABEL (each takes its printed label as its name, red first, by the forms' builder); THE "?"
+    MARK'S INK BELONGS TO A PART THE COMPENDIUM SHARES, so it is changed ONCE by the shared controls' lane (its
+    new ink is ruled already) and is never forked for Create; a chosen filter pill wears gold today and goes to
+    ink and weight with Advanced's own parts; NO KEY TO CLEAR THE SEARCH IS ADDED (new behaviour). The two forms
+    meet in four files, so ONE lane builds both, one seat after the other.
+  - THE GROUND. SITE-GROUND 5: UNIT 1b BUILT at bd50d18cc (red first 11 of 295, green 295 of 295; three plants;
+    `src/App.jsx` unchanged; the mode `custom` names no page: its call, accepted); the anchor walker's red cured
+    at 947dc07ca, where its plant showed that ONE NEGATIVE HAD BEEN VACUOUS (green with the thing stripped before
+    the cure, red after). The ratchet's other row in `tests/build` is a doors test, cured on the doors' cures
+    lane. JOINER 13 merges the ground's lane at 947dc07ca.
+  - THE OWNER'S WORD LIST IS WHOLE AND WITH HIM: part A (117 rows), part B (About 56, the Guide 80, the Roadmap
+    page 4, the Hall 8, sign in 11, one label each on Terms and Privacy, the two retired addresses 8 each, all
+    cut), part C (162 rows: the frame of every page 20, the Account page 96, the Library 31, the DM Screen 11,
+    the Surveyor's workshop 4; 1,701 words before, 1,498 after). OWNER-LIST C2 closed `WRITTEN` at f90b38c76. Where
+    a table row was stale against a later ruling the row is written from the product (four rows, in its STATE);
+    an id that names two rows is shown as two.
+  - SEATED, 21:34 to 21:38 UTC: JOINER 13 (session_019yED1NzQDcZBvWGT1QjY9o: About's lane at 460a7560f, the
+    ground's at 947dc07ca, then each merge by message); SITE-PAGE CREATE B (session_019yED1NjRJrQFF6nS43HXd7,
+    `lane/site-page-create-2026-12-08` from 0ff5b9aa58); SITE-PAGE CREATE FIRST
+    (session_019yED1NSx75gebZ94fzihpT, `lane/site-page-create-first-2026-12-08` cut from the join); SITE-PAGE
+    LANDING 2 (session_019yED1QzhcyBZor55B8aeyM, from 6c450fa070); SITE-PAGE PRICING 4
+    (session_019yED1RNVJekcaV1ocYuen7, from e014024de); ENGINE-CURE 7 (session_019yED1QLHKb8v3Pmhhdm9j2, from
+    cbe08fd1fa); WORDS-BUILD C3 (session_019yED1P2VyJ39rUpDZUmUcb, lane C from fcc5aa28ad); JOIN-REDS 1
+    (session_019yED1Re2hTqsdSpZ59bBUk, `lane/join-reds-2026-12-08` cut from the join); SHARED CONTROLS 1
+    (session_019yED1S1BRK7gkjzSkWFnS2, `lane/shared-controls-2026-12-08` cut from the join; it changes no
+    product file).
+  - STILL OWED. SERVER-VEIL 10's close and SERVER-VEIL 11; the reader of the engine cure's lane after ENGINE-CURE
+    7; readers for sign in, for Pricing's re-cast pins and for the landing's; Advanced's seat after SITE-PAGE
+    CREATE B; the Gallery's pages 2 and 3 and its frames' seat; the Compendium's ten other sections; Account with
+    the receipt, the Library, the DM Screen and the shell; FIGURES 11 (unit 7d); the census of line length; the
+    unruled observations of ENGINE CHECK 3 and 5; JOIN-RUNS 1's reds; the shared controls' builders after its
+    proposal is ruled.

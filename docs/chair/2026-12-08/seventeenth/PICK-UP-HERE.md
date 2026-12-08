@@ -220,6 +220,16 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-GROUND 5 (T-45) | session_019yED1Qw56HyBxbveHcEWoG, `lane/site-ground-2026-12-08` from f4f458a8c7: unit 1b (the pages of `generate`), the walker's red, what part 3 left |
 | JOINER 12 (T-45) | session_019yED1P8iX7u7BF2Dag2d9H, CLOSED at be48e037e3: six units; the join's reds by name in the join's STATE |
 | closed in T-45 | SITE-PAGE ABOUT `BUILT` 460a7560f (READY TO JOIN); TYPE-FLOOR 2 `BUILT` a955a87ccf; SITE-PAGE FOUNDERS a3dc68a866; SITE-PAGE GUIDE 2 a810b925c; SITE-PAGE PRICING 2 735f454c2; SITE-PAGE COMPENDIUM 2 bf24464a4; SITE-PAGE GALLERY 53a5dca541; SITE-PAGE SIGNIN 3cc1b2db4; SITE-GROUND 4 f4f458a8c7; ENGINE-CURE 5 `BUILT` 3ebc938877; DOORS 22 `BUILT` 753e6cd6d; FIGURES 9 5d9114c850; OWNER-LIST A2 `WRITTEN` e87b82a1f6; OWNER-LIST C 571909e45 |
+| JOINER 13 (T-47) | session_019yED1NzQDcZBvWGT1QjY9o, the join from be48e037e3: About's lane at 460a7560f, the ground's at 947dc07ca, then each merge named by message; it writes no cure and re-records nothing |
+| SITE-PAGE CREATE B (T-47) | session_019yED1NjRJrQFF6nS43HXd7, `lane/site-page-create-2026-12-08` from 0ff5b9aa58: the guards, the frame both forms share, Character, Basic; pictures first; Advanced's seat follows ON THIS LANE |
+| SITE-PAGE CREATE FIRST (T-47) | session_019yED1NSx75gebZ94fzihpT, `lane/site-page-create-first-2026-12-08` cut from the join: the Founding Worlds' hook, the cards in the grammar, the cuts; the empty Gallery and the landing wait on its cards |
+| SITE-PAGE LANDING 2 (T-47) | session_019yED1QzhcyBZor55B8aeyM, `lane/site-page-landing-2026-12-08` from 6c450fa070: the ruled proposal built, pictures first; A READER reads its re-cast pins before it joins |
+| SITE-PAGE PRICING 4 (T-47) | session_019yED1RNVJekcaV1ocYuen7, `lane/site-page-pricing-2026-12-08` from e014024de: the ten pins left, the layout landed, the words units, the proofs; A READER reads every re-cast pin |
+| ENGINE-CURE 7 (T-47) | session_019yED1QLHKb8v3Pmhhdm9j2, `lane/engine-cure-2026-12-06` from cbe08fd1fa: the join merged into the lane, then unit B3 as re-ruled; a reader reads the lane after it |
+| WORDS-BUILD C3 (T-47) | session_019yED1P2VyJ39rUpDZUmUcb, `lane/words-build-c-2026-12-08` from fcc5aa28ad: five test files anchored, the manifest's row; JOINER 13 merges its close |
+| JOIN-REDS 1 (T-47) | session_019yED1Re2hTqsdSpZ59bBUk, `lane/join-reds-2026-12-08` cut from the join: the base's three reds read, placed and laid |
+| SHARED CONTROLS 1 (T-47) | session_019yED1S1BRK7gkjzSkWFnS2, `lane/shared-controls-2026-12-08` cut from the join: a census and a proposal; no product file; its builders follow its ruled proposal |
+| closed in T-46, T-47 | SITE-PAGE CREATE M1 0ff5b9aa58; SITE-PAGE CREATE M2 07522b034b; SITE-PAGE LANDING 6c450fa070; SITE-PAGE PRICING 3 e014024de; ENGINE-CURE 6 cbe08fd1fa (nothing built); OWNER-LIST C2 `WRITTEN` f90b38c76; SERVER-VEIL 10 interrupted at the chair's line (close awaited) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -367,7 +377,8 @@ the owner's deploy order.
    pricing" is a new link beside the free line; a whole walk of its film fetched every leg twice (cured as a
    plain defect). THE ENGINE: a banner's second form for a made, unsaved settlement; keeping one across a
    sign-in that reloads the page would be a new stored shape, his to order. WITH HIM ALREADY (pictures): the
-   Guide, the Compendium's front page, Pricing; and his word list part A.
+   Guide, the Compendium's front page, Pricing; and his word list WHOLE, parts A, B and C (T-47).
+   CORRECTED in T-47: the banner's words are the join's (his list's row SE1), and its second form is re-ruled.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
