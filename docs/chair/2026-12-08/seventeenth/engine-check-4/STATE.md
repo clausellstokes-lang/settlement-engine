@@ -107,7 +107,32 @@ for a caller with no account as the owner's order means it (W-133: "serves a vis
 Commands: `node tools/limits.mjs <seed> two-addrs caller-headers`; `node tools/direct.mjs ../merged address`.
 One run stays in scratch, by rule 13; its figures went by message.
 
+## STATE 3 (written 2026-12-08 19:29 UTC): clause (iii)
+
+### CLAUSE (iii): STANDS (CONFIRMED)
+"Every metered operation refuses a body over its cap, and each cap is what the header says." Each body was padded to
+the exact byte (UTF-8) at the cap and one byte past it, measured as the handler measures (the whole body; or the rest:
+the body serialised without its record bags and its config's four toggle bags). Over HTTP (`node tools/limits.mjs
+<seed> caps`), each case from a fresh address:
+| Op, what fills the body | At the cap | One byte past |
+|---|---|---|
+| generate, a toggle bag (whole body) | 262,144 B: 200 | 413 `payload_too_large`, maxBytes 262144 |
+| generate, a config key / a top-level key / 2-byte characters (rest) | 32,768 B: 200 (each) | 413, maxBytes 32768 (each) |
+| derive, `pins` / a toggle bag (whole body) | 1,048,576 B: 200 (each) | 413, maxBytes 1048576 (each) |
+| derive, a config key / a top-level key (rest) | 32,768 B: 200 | 413, maxBytes 32768 |
+| regenSection, `settlement` / `locks` (whole body) | 1,048,576 B: 200 (each) | 413, maxBytes 1048576 (each) |
+| regenSection, a config key / a top-level key (rest; whole body 99,887 B) | 32,768 B: 200 | 413, maxBytes 32768 |
+| stepMeta (not metered), whole body | 262,144 B: 200 | 413, maxBytes 262144 |
+THE BODY HELD BEFORE AND WHILE IT IS READ (direct, a streamed body counted at the reader, `node tools/direct.mjs ../merged
+bodyread`): a declared length one byte past 1 MiB: 413 with 0 bytes read; no declared length, 2 MiB sent: 413 after
+1,114,112 bytes (the cap and the one 64 KB chunk that crosses it); a declared length of 100 with 2 MiB sent: the same;
+an honest generate streamed in 7-byte pieces with no declared length: 200.
+Counts: 26 cap calls over HTTP, 4 streamed reads direct; every figure is the header's (index.ts 55-62, 124-164).
+Over HTTP the stand-in reads the whole body before it builds the request, so the before-the-read half is proven only
+direct. Not mine (the seating prompt's item 4): the size of the caps themselves.
+
 ## Log
 - 19:03 UTC seat started; 19:10 the scratch merge (two ruled conflicts, tree 735d87ec35); 19:12 stand-in up;
   19:13-19:14 the HTTP runs; 19:15-19:20 the browser runs; 19:22 STATE 1 (clause (i)), pushed (1fbf4d7bca, 19:26; the hook's three lane gates green).
 - 19:15-19:25 the direct runs and the refusal costs (clauses (ii) to (v)); 19:26 STATE 2 (clause (ii)).
+- 19:29 STATE 2 pushed (7eb1eee6bd; the three lane gates green); 19:29 STATE 3 (clause (iii)).
