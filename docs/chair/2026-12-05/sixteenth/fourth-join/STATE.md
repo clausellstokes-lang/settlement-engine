@@ -771,7 +771,7 @@ PHONE CENSUS, NEWLY MOVED (added to JOINER 12's table; NOTHING re-recorded):
 | /roadmap | floored | 3 | 1 | SITE-PAGE ABOUT |
 CONFIRMED.
 
-### UNIT (2): THE GROUND'S UNIT 1b AND ITS WALKER CURE (written 21:51Z)
+### UNIT (2): THE GROUND'S UNIT 1b AND ITS WALKER CURE (written 21:47Z; pushed 21:51Z, its sha sent the same minute)
 | merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 21:47:30Z) |
 |---|---|---|---|---|
 | SITE-GROUND 5 unit 1b + 3b remainder | site-ground @ **947dc07ca3** (the named sha, NOT the branch's tip: bd50d18cc generate names its pages, 947dc07ca the anchor cure) | **a87d69e4c0** | none (merge-tree dry run clean; the merge); 5 files: `pageBackgrounds.js`, `washOutlines.test.js`, `viewPageGround.test.jsx`, `viewPages.test.js`, the lane's STATE | 9 files by name, 401 passed, 2 failed, 2 skipped (405); 7 of 9 green |
