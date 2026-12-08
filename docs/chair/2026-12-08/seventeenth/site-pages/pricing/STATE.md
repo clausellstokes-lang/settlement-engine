@@ -489,8 +489,13 @@ Builds for the proofs exist only in this seat's container; rebuild: base = `e014
    `pricingPageBands`' walker pins them: changing them is the ladder's (the owner's), so this seat would build only the head.
    W2: compare the sample's "Billed monthly. Cancel at any time; access continues to the end of the period paid for." against
    the Terms and the Account page's cancel answer; SAMPLE-NEW until ruled (not built).
-2. (d) THE PROOFS: text off the paper 0 at both widths with its plant; `scrollCost.mjs --runs 3` base beside tip (base worst
-   13 dropped frames at both widths; STOP at 26); the print (base 3 pages at 1440, 5 at 390); the proof tool `take` and
+2. (d) THE PROOFS: text off the paper 0 at both widths with its plant; `scrollCost.mjs --runs 3` base beside tip, READ AS A
+   SHARE (the chair's ruling, 2026-12-08T21:57Z, replacing the count of 26 wherever it is written): the share of frames
+   dropped among the frames scrolled, on the WORST of at least three runs, with the raster time a frame beside it where the
+   tool gives it; PASS when the tip's worst share is at most twice the base's worst share AND its raster time a frame at most
+   a quarter above the base's; write the count and the frames beside every share. Base (SITE-PAGE PRICING 2's runs): 1440
+   worst 13 of 270 (4.8%), 390 worst 13 of 507 (2.6%); its raster time a frame NOT TAKEN (take it in the same run as the
+   tip). The base page is longer than two screens at both widths, so /terms is not the reference. The print (base 3 pages at 1440, 5 at 390); the proof tool `take` and
    `compare` base beside tip on the fixed set (every page but Pricing equal to the pixel at both widths) and Pricing's printed
    text and words; `tests/design/contrast.test.js`, `tests/lint/pageClashCensus.walker.test.js`; door tables before/after.
 3. (e) THE MEASURES beside the sample's `MEASURES.md` (page length: at the patch, 1440 5142 px against ~4950, 390 6032
