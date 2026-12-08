@@ -12,7 +12,8 @@ import { useStore } from '../../store/index.js';
 import { navigate, navigatePath } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import AuthPanel, { AUTH_MODE_VIEW } from './AuthPanel.jsx';
-import { AuthPageShell, FooterLink } from './authUI.jsx';
+import { FooterLink } from './authUI.jsx';
+import SignInSheet from './SignInSheet.jsx';
 
 function readNext() {
   if (typeof window === 'undefined') return '/create';
@@ -33,7 +34,9 @@ export default function RegisterPage() {
   const goMode = (mode) => navigate(AUTH_MODE_VIEW[mode] || 'signin');
 
   return (
-    <AuthPageShell
+    // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 4, the plate Sign in took, 2026-12-08): SignInSheet in AuthPageShell's
+    // place and AuthPanel's `sheet` drawing. The words, the fields, their order and every press are as before.
+    <SignInSheet
       title="Create your account"
       // ⛔ NO `subtitle` HERE, for the reason SignInPage records: AuthPanel renders
       // auth.signupSubtitle itself, one line below this card header, so passing the
@@ -41,7 +44,7 @@ export default function RegisterPage() {
       // point was that both surfaces read from ONE token rather than a hand-written
       // twin, and they still do — through the panel, once.
       footer={
-        <span>
+        <>
           Already have an account?{' '}
           <FooterLink
             href={viewToPath('signin')}
@@ -49,15 +52,16 @@ export default function RegisterPage() {
           >
             Sign in
           </FooterLink>
-        </span>
+        </>
       }
     >
       <AuthPanel
         initialMode="signup"
         showTabs={false}
+        sheet
         onAuthed={goNext}
         onModeChange={goMode}
       />
-    </AuthPageShell>
+    </SignInSheet>
   );
 }

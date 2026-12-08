@@ -22,6 +22,7 @@ import { render, cleanup } from '@testing-library/react';
 vi.mock('../../src/hooks/useRoute.js', () => ({ navigate: vi.fn(), navigatePath: vi.fn() }));
 
 import SignInPage from '../../src/components/auth/SignInPage.jsx';
+import RegisterPage from '../../src/components/auth/RegisterPage.jsx';
 
 afterEach(cleanup);
 
@@ -92,6 +93,29 @@ describe('/signin stands on the grammar (red at the base, green at the tip)', ()
     // Anchor: the page drew its form (an email field and the gold action), so an empty plate cannot pass.
     expect(container.querySelector('input[type="email"]')).toBeTruthy();
     expect([...container.querySelectorAll('button')].some((b) => b.textContent === 'Sign in')).toBe(true);
+    expect(plateBreaches(container)).toEqual([]);
+  });
+});
+
+// THE FAMILY, ONE PAGE A COMMIT (SITE-PAGE SIGNIN 4, 2026-12-08): each rebuilt page held as /signin is. Red at
+// SITE-PAGE SIGNIN 3's tip (the page stood in AuthPageShell), green once the page takes the plate.
+describe('/register stands on the grammar (red before its rebuild, green after)', () => {
+  it("the page's root is the grammar's `.sg`, its sheet the reading sheet", () => {
+    const { container } = render(<RegisterPage />);
+    const root = container.firstElementChild;
+    expect(root, 'the page rendered nothing').toBeTruthy();
+    expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
+    const sheet = root.querySelector('.sg-sheet');
+    expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
+    expect(sheet.querySelector('h1')?.textContent).toBe('Create your account');
+  });
+
+  it('the plate carries no band, card, corner, shadow, gradient or inline size', () => {
+    const { container } = render(<RegisterPage />);
+    // Anchor: the page drew its form (an email field, two password fields and the gold action).
+    expect(container.querySelector('input[type="email"]')).toBeTruthy();
+    expect(container.querySelectorAll('input[type="password"]').length).toBe(2);
+    expect([...container.querySelectorAll('button')].some((b) => b.textContent === 'Create account')).toBe(true);
     expect(plateBreaches(container)).toEqual([]);
   });
 });

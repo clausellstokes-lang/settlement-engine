@@ -538,3 +538,68 @@ The base's /signin passes all three too (1440: 10.85 ms, 0 of 6, 0.00; 390: 4.57
 (by name): at the start of a pass (/terms p0f4 in every run at 1440, p1f2 in every run at 390) and a few in the rest
 (/pricing p0f10, p0f46, p1f17, p1f18, p1f41, p2f80 at 1440). The tip's Sign in dropped no frame in any run at either width.
 ALL THREE READINGS PASS AT 1440 AND AT 390: the scroll proof holds nothing back.
+
+### (2) THE FAMILY: REGISTER (the first of five; one page a commit)
+
+BUILT (layout only; no word, no `name`, no `autocomplete`, no order, no press changed): `RegisterPage.jsx` takes `SignInSheet`
+in `AuthPageShell`'s place and passes AuthPanel's `sheet` switch (the switch SIGNIN 2 built: the sheet's twins of the same
+controls); its closing line "Already have an account? Sign in" is SignInSheet's `footer` (the wrapping span gone, the words
+and the link as they were). The ground: `register: { wash: 'signin', width: 'reading' }` in `VIEW_GROUNDS` (the outline
+`signin` is shared; WASH_NAMES unchanged, so the generator has nothing new to write). The line about the Terms and Privacy
+under Register is NOT built (the owner's and his counsel's words).
+THE GUARD, RED FIRST (`tests/design/signinSheet.test.jsx`, one describe added, held as /signin's two arms are): at SIGNIN 3's
+tip `4fa3f41cb` (a worktree, the new test file copied in) 2 failed, 4 passed (the root is AuthPageShell's, and the plate
+reader names the gradient band, the card fill, the inline sizes, the fields' card borders, the 4 px corners); on this commit,
+6 passed, exit 0.
+THE FIRST SCREEN (`firstScreen.mjs`, reference `part0/firstScreen-base-register.json`, measured on the base; states rest and
+`?next=%2Faccount`, the same page on Register): today, all 8 controls whole in every one of the 4 page, width and state
+cells (32). Rebuilt: `check` HOLDS, 32 of 32, exit 0; `--plant` FAILS (the closing link pushed a screen down: 1445 to
+1467 at 1440, 1411 to 1433 at 390), exit 1. Margins rebuilt: the lowest control, "Sign in", 561 to 583 of 849 at 1440, 583 to
+605 of 799 at 390. No cure needed.
+THE FIELD TABLE on this commit's configured build: `EQUAL (1354 lines)` against `part0/fieldTable-base-1440-presses.json`,
+exit 0.
+GATES BY NAME on this commit (each to its own file through `gate-tail.sh`): `signinSheet.test.jsx` 6 passed;
+`pageBackgroundsAssets` 14, `washOutlines` 8, `pageBackgrounds` 13, `viewGrounds` 43, `boundBookReport` 28,
+`authCrossLinkContract` 3, `authMobileReflow` 5, `landingRealmTwins` 5, `routeTitleContract` 5, `washWrapper` 12,
+`siteGrammarSheet` 13, all passed. TWO RED THAT ARE NOT THIS LANE'S, red the same at SIGNIN 3's tip without this change
+(so left, by the rule): `tests/lint/negativeAssertionAnchor.walker.test.js` 1 failed (it names
+`tests/build/washOutlines.test.js` lines 78 and 79, un-anchored negative assertions; that file is not this lane's) and
+`tests/property/dossierProseManifest.test.js` 3 failed (the mixed-pool audience arm, 213 against 214). For the chair.
+PICTURES: `pictures/register-rest-1440.jpg`, `pictures/register-rest-390.jpg` (today beside rebuilt), their own commit.
+
+THE TABLE FOR THE READER SEAT (point 5), this seat's edits:
+| test | before | after |
+|---|---|---|
+| `tests/design/signinSheet.test.jsx` | /signin's root is `.sg` with the reading sheet and h1 "Welcome back"; its plate carries no band, card, corner, shadow, gradient or inline size; the plate reader's two controls | the same, word for word, and added: "/register stands on the grammar": its root is `.sg` with the reading sheet and h1 "Create your account"; with an email field, two password fields and the "Create account" button drawn, its plate carries no band, card, corner, shadow, gradient or inline size (one import line added: RegisterPage) |
+
+## FOR THE OWNER (added by SIGNIN 4)
+
+8. REGISTER now stands on the same paper as Sign in: the dark title band and the white card are gone; the product's name,
+   the title, the one line under it, the three fields, the gold "Create account" and "Already have an account? Sign in"
+   read down one column on the paper, every word as today. Everything stays on the first screen. Pictures (1440, 390).
+9. THE "↓" BUTTON on Sign in at a desk with the "Sign in to continue" line: the chair accepts it as it is; yours to veto.
+
+## RESUME PLAN (SITE-PAGE SIGNIN 4 STOP <(2), Reset>)
+
+Built by this seat: (1) the scroll proof by ruling (A), all three readings pass at both widths (`724fc5bf4`); (2) Register
+(its code commit and its pictures' commit, both named in the chair's report). This seat stopped at its context line before
+Reset. LEFT, in order:
+1. Reset (`ResetPasswordPage.jsx`): it passes a `subtitle` to AuthPageShell (`t('auth.resetPageSubtitle')`), which
+   SignInSheet has no place for: add one (a `subtitle` prop printed as the grammar's deck under the h1, as SignInSheet's own
+   change, Sign in and Register passing none so they do not move); `sheet` on its AuthPanel; and `ForgotPasswordFlow.jsx`
+   draws its own controls from `authUI.jsx` (Input, Button, Alert type info): it needs the same `sheet` switch AuthPanel has
+   (twins from `sheetControls.jsx`), passed through from AuthPanel's reset branch (line ~269, `<ForgotPasswordFlow
+   onBackToSignIn=...>`), off by default so the modal does not move. A `VIEW_GROUNDS` row `'reset-password'`. Its states
+   for `firstScreen.mjs` and pictures: rest (the email phase); the question phase needs the recovery service answered, which
+   the tools do not yet do: measure what the tools can reach and say so.
+2. New password, Verify, Confirmed: their own inline drawing (a notice and one action; see "FOR EACH OF THE FIVE"); each
+   takes SignInSheet and the sheet's notice (`SheetAlert`), one ground row each.
+3. For each: the guard arm in `signinSheet.test.jsx` red first (a worktree at the previous tip, the test copied in), the
+   first-screen reference on the base and `check` with its plant, the field table EQUAL, the gates by name above (the two
+   red ones are not this lane's), the picture pair committed and pushed ALONE, the sha to the chair.
+4. The modal last, as ruled (the band is the dialog's frame; the panel only; the proof tool shows `auth-modal` equal).
+5. The close: the resume plan of SIGNIN 3, item 4, and the start file's "BEFORE YOU CLOSE".
+SETUP as SIGNIN 3's; the scroll proof: `sh` a sitting as `(1)` says (base and tip served on two ports with an SPA fallback,
+`scrollFrames.mjs --runs 1 --label <row>` turn about), then `tools/scrollReadings.mjs`.
+
+SITE-PAGE SIGNIN STOP <(2), Reset>
