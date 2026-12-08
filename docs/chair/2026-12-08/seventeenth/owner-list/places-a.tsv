@@ -282,3 +282,108 @@ k61		SKIP						The Compendium or Create, a HAND row
 k262		SKIP						The Compendium or Create, a HAND row				
 k263		SKIP						The Compendium or Create, a HAND row				
 k268		SKIP						The Compendium or Create, a HAND row				
+PAGE		Pricing						Pricing at /pricing, as any visitor sees it while the Realm and purchases are closed. The Founder card is left out of its row of plans at both commits.				
+HAND		Pricing	the description of Pricing that a search engine shows under its link	A25			wave 1	While the Realm is open a longer form prints; it is in “Behind a closed door”.	1		SettlementForge pricing. Generate and save settlements for free, or unlock AI narration.	SettlementForge pricing. Forge and save settlements free, or unlock AI narration.
+HAND		Pricing	near the top of the page, the line about how settlements are made	B2			wave 1		2		key:en.js:en.pricing.antiAi	key:en.js:en.pricing.antiAi
+HAND		Pricing	near the top of the page, the line about prices	P1			wave 1		3		key:pricingPage.js:pricingPage.band1.noHiddenFees	key:pricingPage.js:pricingPage.band1.noHiddenFees
+HAND		Pricing	the free plan’s card, the small word under its price	G7		CUT	wave 1	It prints also on the plans shown to a signed-out visitor elsewhere on the site.	4		forever	
+HAND		Pricing	the free plan’s card, its line for a visitor the site counts as experienced (a new visitor does not see it)	G7			wave 1		5		key:en.js:en.pricingPitch.wanderer.lineIntermediate	key:en.js:en.pricingPitch.wanderer.lineIntermediate
+HAND		Pricing	the Surveyor band, the small badge beside its name	EA2			wave 1		6		key:pricingPage.js:pricingPage.band2.surveyor.badge	key:pricingPage.js:pricingPage.band2.surveyor.badge
+HAND		Pricing	the Founder charter band, its lead	HC8, HC12			wave 1		7		key:pricingPage.js:pricingPage.band2.charter.lead	key:pricingPage.js:pricingPage.band2.charter.lead
+HAND		Pricing	the same band, the small note under its count of chairs	HC9			wave 1		8		key:pricingPage.js:pricingPage.band2.charter.capNote	key:pricingPage.js:pricingPage.band2.charter.capNote
+HAND		Pricing	the one-time purchase, its lead	PR1			wave 1	“{price}” is the purchase’s price, as the page prints it.	9		key:pricingPage.js:pricingPage.band3.bundle.lead	key:pricingPage.js:pricingPage.band3.bundle.lead
+HAND		Pricing	the same, its text	PR1			wave 1		10	x	key:pricingPage.js:pricingPage.band3.bundle.body	key:pricingPage.js:pricingPage.band3.bundle.body
+HAND		Pricing	the same, the line that says where to buy it	P5			wave 1		11	x	key:pricingPage.js:pricingPage.band3.bundle.where	key:pricingPage.js:pricingPage.band3.bundle.where
+HAND		Pricing	the credit packs, the line under their heading	PR2			wave 1		12		key:en.js:en.pricing.creditPacks.subhead	key:en.js:en.pricing.creditPacks.subhead
+HAND		Pricing	the credit packs, the note under the packs	PR2			wave 1		13		key:pricingPage.js:pricingPage.band3.packs.note	key:pricingPage.js:pricingPage.band3.packs.note
+HAND		Pricing	the menu of AI tasks, the line about a failed task	PR3			wave 1		14		key:pricingPage.js:pricingPage.band3.taskMenu.failurePolicy	key:pricingPage.js:pricingPage.band3.taskMenu.failurePolicy
+HAND		Pricing	the comparison of plans, the line under it	P6			wave 1		15		key:pricingPage.js:pricingPage.band4.engineNote	key:pricingPage.js:pricingPage.band4.engineNote
+HAND		Pricing	the questions at the foot of the page, their heading	P7			wave 1		16		key:pricingPage.js:pricingPage.band5.heading	key:pricingPage.js:pricingPage.band5.heading
+HAND		Pricing	the answer to “What happens to my worlds if I cancel?”	PR5			wave 1	At the base a last sentence, “Canceling stops the living simulation service, never your ownership of what you exported.”, was withheld while the Realm is closed, so it printed nowhere; it is cut now. “{freeSaves}” is the number of free saves the site sets.	17		Exports you bought are yours. Downloaded artifacts survive anything we do. Your Library keeps the free tier’s {freeSaves} saves active; settlements beyond that stay retrievable for {retentionMonths} months after downgrade (export them or re-subscribe), then they are removed.	key:pricingPage.js:pricingPage.band5.items.0.a
+HAND		Pricing	the answer to “Do credits expire?”	PR2			wave 1		18		key:pricingPage.js:pricingPage.band5.items.1.a	key:pricingPage.js:pricingPage.band5.items.1.a
+HAND		Pricing	the answer to “Can I buy a Founder chair?”	HC11			wave 1		19		key:pricingPage.js:pricingPage.band5.items.2.a	key:pricingPage.js:pricingPage.band5.items.2.a
+HAND		Pricing	the answer to “What if an AI task fails?”	PR3			wave 1		20		key:pricingPage.js:pricingPage.band5.items.3.a	key:pricingPage.js:pricingPage.band5.items.3.a
+HAND		Pricing	the card that appears on Pricing when a visitor reaches the Founder moment (five settlements, neighbours linked, dossiers exported)	HC13			wave 1		21		key:en.js:en.moments.founder_eligible.body	key:en.js:en.moments.founder_eligible.body
+SUBST			{retentionMonths}					3				
+k121		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k122		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k123		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k124		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k125		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k126		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k127		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k128		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k129		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k130		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k131		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k132		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k145		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k146		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k147		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k148		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k149		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k150		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k151		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k152		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k108		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k109		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k110		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k111		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k200		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k201		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k202		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k203		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k204		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k205		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k206		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k207		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k208		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k209		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k210		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k211		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k212		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k213		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k214		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k215		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k216		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k217		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k218		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k219		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k220		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k221		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k222		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k223		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k224		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k225		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k226		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k227		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k228		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k229		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k230		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k231		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k232		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k233		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k234		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k235		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k236		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k237		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k238		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k239		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k240		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k241		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k242		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k243		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k244		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k245		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k246		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k247		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k248		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k264		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k265		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k266		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k267		SKIP						Pricing, a HAND row, closed door or printed nowhere				
+k199		SKIP						Pricing P1 a HAND row; A18 printed nowhere; N8 the whole site (tail)				
+k153		SKIP						Pricing P1 a HAND row; A18 printed nowhere; N8 the whole site (tail)				
+k154		SKIP						Pricing P1 a HAND row; A18 printed nowhere; N8 the whole site (tail)				
+k260		SKIP						Pricing P1 a HAND row; A18 printed nowhere; N8 the whole site (tail)				
+k261		SKIP						Pricing P1 a HAND row; A18 printed nowhere; N8 the whole site (tail)				

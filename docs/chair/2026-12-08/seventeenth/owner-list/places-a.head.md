@@ -7,5 +7,7 @@ Create: {COUNTS:Create}, 0 moved. Printed words: the builder did not measure the
 The buying dialog: {COUNTS:The buying dialog}, 0 moved. Printed words: the builder did not measure the dialog; the words of these rows are {WORDS:The buying dialog}.
 The Gallery: {COUNTS:The Gallery}, 0 moved. Printed words: the builder did not measure the page; the words of these rows are {WORDS:The Gallery}.
 The Compendium: {COUNTS:The Compendium}, 0 moved. Printed words: the builder did not measure the page; the words of these rows are {WORDS:The Compendium}.
+Pricing: {COUNTS:Pricing}, 0 moved. Printed words: the builder did not measure the page; the words of these rows are {WORDS:Pricing}.
+The whole site, behind a closed door, and printed nowhere: counted in their own sections at the end.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-A-CUTS.md under the same id.

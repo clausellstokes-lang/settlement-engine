@@ -20,7 +20,13 @@ PAGES DONE BY A2 (each pushed alone):
 - The Compendium: 7 rows (7 changed): K1, A23, CP2, B18, CP1, CP3, B19 (the registry page's search description). k1, k2, k50 to k61, k268 SKIP. No entry changed.
 - Create gained A24 (its search description, order 11.5; k262, k263 SKIP) in the Compendium's push: Create is 47 rows (44 changed, 3 cut), words 380 before, 341 after.
 
-PAGES LEFT (A2): Pricing (with A25, its search description); N8; then the closed-door section completed.
+- Pricing: 21 rows (20 changed, 1 cut), read from `keys-a.tsv` (k121 to k132, k145 to k152, k108 to k111, k199 to k248, k264 to k267 SKIP; `{retentionMonths}` SUBST 3). The FAQ's first answer: at the base its last sentence ("Canceling stops ...") was withheld while the Realm is closed (`CLOSED_FAQ_SENTENCES`), so the OLD omits it and the row's note says so. The Founder card (taglines, first feature, the two pitch lines) is left out of Pricing's plans and the signed-out teaser (`invitationOnly`): closing section. `FounderTile` (the Account page, a flag) and A25's Realm-open form: closed door.
+- N8: its own section in the tail, "The whole site: the default search description" (k260, k261 SKIP); A18's k153, k154 SKIP.
+- "Ruled and not yet built" is one section now (the landing; Pricing P2 and `purchase.subtitle`; the Gallery G3, G6), from the builder's "NOT BUILT, LISTED".
+
+The command now writes PART-A.md WHOLE: `node $O/tools/ownerlist-a.mjs render $O/diff-a.tsv $O/places-a.tsv $O/PART-A.md $O/PART-A-CUTS.md` (no awk cut).
+
+CLOSE: OWNER-LIST A WRITTEN (the commit that carries this line; its sha is in the report to the chair).
 
 ## OWNER-LIST A (the predecessor)
 
@@ -81,6 +87,6 @@ Changed lines the extractor did NOT collect (a JSX ternary or a one-word string;
 - Not yet checked: `generate.introTitle` in en.js (k118) is read by which component; the size note (en.js `guidance.compendium.tier`, k133 to k138) prints in the "?" beside Size; `ControlsStrip` (k17/k18, S7) mounts only in the institutions grid (the builder's note).
 After a purchase: `SingleDossierSuccessPage` k48/k49 (A15/A14); the buying dialog `PurchaseModal` k35 to k39 (PU1, PR2: two sentences to three, one NEW).
 
-## Close
+## Close (the predecessor)
 
 OWNER-LIST A STOP Create
