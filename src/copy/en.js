@@ -219,7 +219,7 @@ export const en = Object.freeze({
     // "Neighbourhood System", which is a different phrase for the same feature on
     // the two surfaces a new account meets first.
     subtitle: 'Saves and every settlement size.',
-    signinSubtitle: 'Sign in to keep your work: saves and every settlement size.',
+    signinSubtitle: 'Sign in to save your work and forge every settlement size.',
     signupSubtitle: 'Create a free {tier} account to save your work and reach every settlement size.',
     resetPageSubtitle: 'We will email you a reset link to set a new password.',
     discord: {
@@ -230,7 +230,7 @@ export const en = Object.freeze({
     oauth: {
       // Divider shown above the Google/Discord buttons, which sit BELOW the
       // email/password form as alternatives to the primary password path.
-      divider:  'or continue with',
+      divider:  'or',
       // Safe, non-leaky fallback when an OAuth sign-in fails for an unknown
       // reason. The account-linking conflict message is generated in
       // lib/auth.js (describeOAuthError) so it can stay close to the error.

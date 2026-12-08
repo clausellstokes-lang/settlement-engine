@@ -49,6 +49,26 @@ export const AUTH_MODE_VIEW = Object.freeze({
   reset: 'reset-password',
 });
 
+/**
+ * The site's own line for a failed sign-in (the words ruling RULED-3, 1.3, row S34).
+ * The sign-in service's message never prints: a wrong password, too many attempts
+ * and no network each take the line the copy file already holds for them, and any
+ * other failure takes the catch site's own written fallback. No new words.
+ * Held by tests/ui/authPanelSignInErrorWords.test.jsx.
+ *
+ * @param {any} e the rejection from the store's sign-in action
+ * @param {string} fallbackKey the copy key for a failure of no known kind
+ * @returns {string}
+ */
+function signInErrorLine(e, fallbackKey) {
+  const code = String(e?.code || '');
+  const raw = String(e?.message || '').toLowerCase();
+  if (code === 'invalid_credentials' || raw.includes('invalid login credentials')) return t('auth.error.invalid');
+  if (e?.status === 429 || code.startsWith('over_') || raw.includes('rate limit')) return t('auth.error.rateLimit');
+  if (e?.name === 'AuthRetryableFetchError' || raw.includes('failed to fetch') || raw.includes('networkerror')) return t('auth.error.network');
+  return t(fallbackKey);
+}
+
 export default function AuthPanel({
   initialMode = 'signin',   // 'signin' | 'signup' | 'reset' | 'verify'
   onAuthed,                 // called after a session is established (password paths)
@@ -113,7 +133,7 @@ export default function AuthPanel({
       // `userMessage` is the safe, non-leaky string set by describeOAuthError in
       // lib/auth.js — e.g. a not-yet-enabled provider maps to a calm "sign-in
       // option isn't available" rather than a raw Supabase error.
-      setError(e.userMessage || e.message || 'OAuth sign-in failed');
+      setError(e.userMessage || signInErrorLine(e, 'auth.error.oauthFailed'));
     } finally {
       setLoading(false);
     }
@@ -129,7 +149,7 @@ export default function AuthPanel({
       await authSignIn(email.trim(), password, rememberMe, captchaToken || undefined);
       onAuthed?.();
     } catch (e) {
-      setError(e.message || 'Sign-in failed');
+      setError(signInErrorLine(e, 'auth.error.signInFailed'));
     } finally {
       setLoading(false);
     }
@@ -170,7 +190,7 @@ export default function AuthPanel({
       await authMagicLink(email.trim());
       setMagicSent(true);
     } catch (e) {
-      setError(e.message || 'Could not send sign-in link');
+      setError(signInErrorLine(e, 'auth.error.magicLinkFailed'));
     } finally {
       setLoading(false);
     }

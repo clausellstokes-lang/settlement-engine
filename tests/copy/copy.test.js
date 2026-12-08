@@ -223,13 +223,13 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('auth.button.differentEmail')).toBe('Use a different email');
     // Magic-link close + alternatives divider + modal title:
     expect(t('auth.magic.sent', { email: 'gm@example.com' })).toContain('gm@example.com');
-    expect(t('auth.oauth.divider')).toBe('or continue with');
+    expect(t('auth.oauth.divider')).toBe('or');
     expect(t('auth.modalTitle')).toBe('Welcome back');
     // Placeholders:
     expect(t('auth.placeholder.email')).toBe('Email address');
     expect(t('auth.placeholder.password')).toBe('Password');
     // Subtitles + checkbox:
-    expect(t('auth.signinSubtitle')).toContain('Sign in to keep your work');
+    expect(t('auth.signinSubtitle')).toContain('Sign in to save your work');
     expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toContain('Wanderer');
     expect(t('auth.rememberMe')).toBe('Remember me on this device');
     expect(t('auth.localMode')).toContain('local mode');
