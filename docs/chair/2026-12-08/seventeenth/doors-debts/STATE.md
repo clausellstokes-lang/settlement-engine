@@ -1,8 +1,8 @@
 # DOORS 18 — STATE (lane/doors-debts-2026-12-08)
 
 STATE: base d455697c1a431b32e858c163dbf573a754710f18 (the fourth join's tip when seated: D-cures merged
-after the start file's 21297794ce, which is its ancestor). Part 1 BUILT (fb672be739, pushed); Part 2 BUILT;
-Part 3 (the chair's second unit, T-23: the guide's test and the mark's golds) next.
+after the start file's 21297794ce, which is its ancestor). Part 1 BUILT (fb672be739), Part 2 BUILT (783ef8626b),
+Part 3 BUILT (88c69e0d7a). DOORS 18 BUILT 88c69e0d7a.
 
 Seat: DOORS 18 of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file:
 `docs/chair/2026-12-08/seventeenth/prompts/START-DOORS-18.txt` on `lane/chair-2026-11-08`.
@@ -106,6 +106,29 @@ Census (the owner's figure; already red; re-pinned NOTHING; read by `CENSUS_STAS
 The runtime file left the park: parked -1, credited +1, titles +5, suiteTitles +1. The file now has 4 `it` and
 1 `describe`; how the walker's title count reaches +5 from it was NOT traced (UNVERIFIED; the figures are executed).
 
+## Part 3 — the guide's test pins the mark's old golds (the chair's second unit, T-23; BUILT, CONFIRMED)
+
+Base: d455697c1a already holds both lanes (the guide test came with D-guide 149b642c5c, the re-coloured mark with
+D-cures a3e45a3512), so nothing was merged. (The join's tip has since moved to 5783ac411b, wave 0; not needed here.)
+
+Measure: `src/components/UnderDevelopmentMark.jsx` sets `color: ground === 'dark' ? GOLD_B : GOLD_TXT_PAINTED`,
+both imported from `./theme.js` (GOLD_B #D9B566 = L.GOLD_B; GOLD_TXT_PAINTED #5C461B, re-exported from
+`design/tokens.js`); `ground` defaults to 'light'. The test pinned GOLD (#C9A24C) and GOLD_TXT (#6A511F).
+
+Red first on the base: `doorsGuideLivingWorld.test.jsx:61` `expected 'rgb(217, 181, 102)' to be 'rgb(201, 162, 76)'`.
+Cure: the test imports GOLD_B and GOLD_TXT_PAINTED from `src/components/theme.js` (where the mark imports them),
+with a comment naming the mark as their source; the dark-ground pin reads GOLD_B, the light-ground pin
+GOLD_TXT_PAINTED. Every assertion kept (the mark present twice, its place, its colour per ground, both buttons
+withheld, nothing navigated). After: 2 tests passed.
+
+Plant M-45 (`plants.py M-45`; the mark's dark-ground colour set to GOLD_TXT_PAINTED in the component): red at
+doorsGuideLivingWorld.test.jsx:63 `expected 'rgb(92, 70, 27)' to be 'rgb(217, 181, 102)'`. Restored, sha256 equal.
+
+The guide lane's other nine test files by name (aboutCurrent, doorsGuideAboutManifesto, doorsGuideCatalogFaith,
+doorsGuideDecreeRung, doorsGuideHowToUse, doorsGuideRegistryHubs, doorsGuideShareCanon, doorsGuideSites,
+underDevelopmentMark): 9 files, 34 tests passed before and after. No other file reads the guide test.
+Anchor walker after Part 3: unchanged (red only by doorMounts.walker).
+
 ## Left red, and whose
 
 - Anchor walker "no NEW un-anchored negative": doorMounts.walker (3) — the doors lane's (DOORS 14 by T-17).
@@ -118,5 +141,4 @@ The runtime file left the park: parked -1, credited +1, titles +5, suiteTitles +
 
 ## NEXT
 
-Part 3: `tests/components/doorsGuideLivingWorld.test.jsx` asserts the mark's colours by the constants the mark
-itself imports. Then the closing commit and the one report.
+Nothing. The one report sent to the chair at the close.
