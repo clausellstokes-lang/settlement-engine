@@ -168,7 +168,7 @@ export const pricingPage = {
         q: 'What happens to my worlds if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'Exports you bought are yours. Downloaded artifacts survive anything we do. Your Library keeps the free tier’s {freeSaves} saves active; settlements beyond that stay retrievable for {retentionMonths} months after downgrade (export them or re-subscribe), then they are removed. Canceling stops the living simulation service, never your ownership of what you exported.',
+        a: 'When a subscription ends, the free tier’s {freeSaves} saves stay active. The rest can be exported or deleted for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.',
       },
       {
         q: 'Do credits expire?',

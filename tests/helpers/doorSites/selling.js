@@ -9,7 +9,6 @@
 export const DOOR_SITES = Object.freeze([
   { file: 'src/components/pricing/PricingTierCards.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: 'tier bullets and pitch lines that sell a closed thing' },
   { file: 'src/components/pricing/PricingBands.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: 'comparison rows and task menu rows' },
-  { file: 'src/components/pricing/PricingBands.jsx', doors: ['realm'], cure: 'withheld', what: "the FAQ's last sentence on cancelling, which says the living simulation service runs" },
   { file: 'src/components/AnonTierTeaser.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the visitor's tier bullets" },
   { file: 'src/components/settlements/SaveQuotaMeter.jsx', doors: ['realm', 'custom-content'], cure: 'withheld', what: 'the simulation pitch beside the meter' },
   { file: 'src/components/settlements/SaveQuotaMeter.jsx', doors: ['realm'], cure: 'withheld', what: "the Cartographer's living-world clause after Unlimited saves" },
