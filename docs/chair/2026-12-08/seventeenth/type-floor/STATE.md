@@ -119,7 +119,7 @@ Setup: COMMON-FOURTEENTH point 4; this lane's tip; the census worktree as in TOO
 7. PICTURES (ruling 5), then SHA to the chair at once; then remove them; `SIZES-OLD-NEW.md` lengths (ruling 6); merge the join (COMMON-REBUILD 11); close `TYPE-FLOOR 1 SAMPLE <sha>`.
 
 ## NEXT STEP
-TYPE-FLOOR 2 (below) builds part 1.
+TYPE-FLOOR 2 (below) built part 1; see its close.
 
 # TYPE-FLOOR 2
 
@@ -160,3 +160,10 @@ WHAT THE CENSUS STILL COUNTS, AND WHY (for the chair): (1) the entry's 30 are th
 - THE LOOK did not move between (iii) and here (no product file changed after 473cf071df): no second set of pictures.
 - `SIZES-OLD-NEW.md`: the page lengths by the build, added with step 6.
 - THE PICTURES REMOVED in this commit (they stay in history at 859d500e46).
+- THE JOIN MERGED: `lane/fourth-join-2026-12-06` at `cbf3ae2d018dad15c5bdca6c0d079b110c55a0b4` (the join moved from bb9cd097ce at seating), merge commit `9811dea234`; NO CONFLICT (174 files from the join; of this lane's files it touched `CompendiumPanel.jsx` and `phoneChromeFloor.census.test.js`, merged clean). GATES AGAIN: the same 63 files at the join's tip (`../join`, 62 without the arm) and at the merged tip: join 5 files red, 6 tests; merged 5 files red, 6 tests (the arm's 2 green): THE SAME SIX, assertion diffs byte-equal but the sovereignty walker's estate count (join 4165, merged 4166: `src/design/deskFloor.js`). New red at the join itself: `negativeAssertionAnchor.walker.test.js` "no NEW un-anchored negative" (red at the join's tip without this lane; equal diff after the merge, so the arm's file adds none). The phone censuses' per-file figures, join (its scanner) beside merged (taught): EQUAL in every file, one new all-zero row (`deskFloor.js`). CONFIRMED.
+
+## TYPE-FLOOR 2: CLOSE
+CLOSED `TYPE-FLOOR 2 SAMPLE 9811dea234`. Part 1, the sample, is BUILT: at desk width the Compendium's entry and hub set no working text under 14 px and no mark under 12 (the arm, green; red at the base); every page at 390 is what it was; only Compendium pages move at 1440.
+FOR THE CHAIR'S RULING: (1) the census's classes on the sample (step 6: the 30 category tags classed working, the hub's 11 kickers and chip classed control, the hub's subtitle classed reading); (2) the whole Compendium family moved at 1440 through the shared primitives under the one root flag (11 section pages and Custom content beside the entry and hub), partly floored: a section's own sites (TiersTab, EconomyTab, the institutions' list and others) are part 2's; (3) "Legitimacy Crisis" at 14 is wider than BandLadder's 104 px column (its line starts 6 px right of its siblings').
+FOR THE OWNER'S SIGNING: `SIZES-OLD-NEW.md` (the sizes; the entry 3,148 -> 3,564 px, the hub 1,042 -> 1,043 by the build). No stored picture, golden or pin re-recorded; the census's baseline may be lowered through its own door (34 figures fell), which is the census lane's, not done here.
+NEXT: part 2 (the rest of the site, family by family, by the same shape) after the owner's signing.
