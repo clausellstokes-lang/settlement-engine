@@ -21,6 +21,7 @@ import Button from './primitives/Button.jsx';
 import Page from './primitives/Page.jsx';
 import '../styles/siteGrammar.css';
 import '../styles/siteWash.css';
+import '../styles/wash/wash-gallery.css';
 import '../styles/galleryPage.css';
 
 /**
