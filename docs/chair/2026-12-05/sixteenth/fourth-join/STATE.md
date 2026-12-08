@@ -800,3 +800,32 @@ CONFIRMED.
   frozen ceiling 3, so 3 of 3. The lane's four other files green: `accountMenuRows` 24, `accountSeatTransferPanelSilent` 2, `phantomQuota` 7, `rootCardProduction` 1.
 - `phoneChromeFloor.census` 1/9: the same 17 rows; /account 107 beside 103 unchanged; none newly moved.
 CONFIRMED.
+
+### UNIT (5): THE GUIDE (the chair's message of 22:24Z; written 22:35Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 22:24:20Z) |
+|---|---|---|---|---|
+| SITE-PAGE GUIDE 4 (BUILT bcde714036, STATE closed) | site-page-guide @ **d9f1f91378** (= its remote tip; it had merged the join at 741fe2e3c) | **51de964849** | none (merge-tree dry run clean; merge tree = merge-tree's exactly) | 47 files by name, 1,035 passed, 9 failed, 2 skipped (1,046); 41 of 47 green |
+- **The shared lists** after the merge: `WASH_NAMES` = terms, privacy, about, roadmap, guide; `VIEW_GROUNDS` = terms, refunds, privacy, about-what-this-is,
+  roadmap, about-guide: every lane's entries kept. `node scripts/generate-wash-outlines.mjs` (written: terms, privacy, about, roadmap, guide; the tree
+  unchanged after, `git status` clean) and `--check`: exit 0, "5 outline(s) are the generator's own (terms, privacy, about, roadmap, guide)".
+- The 47: the Guide's `tools/gates.txt` (43) + `guideGrammar` (its STATE's gates) + `viewPages`, `phoneChromeFloor.census`, `copy.test.js`.
+  GREEN by name: `negativeAssertionAnchor.walker` 9/9 (the copy ceiling 3 of 3 with it; `copy.test.js` 26/26), `mutationCoverageManifest` 10/10 (TOTALITY
+  green), `siteGrammarSheet` 14 (2 skipped), `viewGrounds` 43, `viewPages` 283; the Guide's arms `guideGrammar` 4/4, `aboutSplit` 37, `doorsGuideLivingWorld`,
+  `doorsGuideHowToUse`, `handbookVoice`, `deepCraftKillList` 4/4 (the lane lowered its borderRadius ceiling 82 -> 77, its STATE), `washOutlines` 10.
+- The six reds, each red alike at the pre-merge tip 25593112d2 (detached scratch worktree, node_modules linked, run with its own tree's config): NONE the Guide's.
+| file | after (5) | at 25593112d2 | class |
+|---|---|---|---|
+| `phoneChromeFloor.census` 1/9 | 20 rows | 17 rows | THE OWNER'S SIGNING; 3 NEW, the Guide's (below) |
+| `observedShapeReaders.walker` 2/47 | reads 2197 -> 2198, violations 0 -> 1 | the same | the BASE's |
+| `dossierProseManifest` 3/20 | the three arms | the same (unit (1)) | the BASE's |
+| `sovereigntyLightingContract.walker` 1/34 | 4180 against 3996 | 4179 | the BASE's stale census (+1: `guideGrammar`). A stored figure NAMED |
+| `proseNumerics` 1/29 | 181 rows, line keys moved | 181, red | THE FINAL TREE's re-key. The Guide moves FOUR rows of `LivingWorldTab.jsx` (recorded 188 x3, 196; at 25593112d2 190 x3, 198; after 144 x3, 153). Named, not re-recorded |
+| `sourceCitationIntegrity.walker` ARM 2 1/17 | 32 past-EOF citations, all in `docs/chair/2026-12-08/seventeenth/words-build/parts/ABOUT.md` | 32 | THE JOIN'S FROM BEFORE, NEW TO THIS STATE: 26 at be48e037e3 (my seating base), 32 after unit (1) cb61524ef0 (About's lane shortened `AboutManifesto.jsx` to 301 lines; the doc cites it to line 389, `CompareSection.jsx` to 101 of 79, `FoundersRoll.jsx` to 125 of 51). The doc is WORDS-BUILD B's (50b24f8ff). Named to the chair |
+PHONE CENSUS, NEWLY MOVED (added to the table; NOTHING re-recorded):
+| route | row | recorded | measured | moved by |
+|---|---|---|---|---|
+| /about/guide | files | 12 | 8 (COLLAPSED) | SITE-PAGE GUIDE (d9f1f91378) |
+| /about/guide | floored | 9 | 0 | SITE-PAGE GUIDE |
+| /about/guide | ruled | 3 | 1 | SITE-PAGE GUIDE |
+A NOTE ON UNIT (5)'s FIRST BASE READS: a scratch config of mine set its root to the main tree, so its first runs "at the base" read the merged tree;
+discarded, and every base figure above was rerun with the worktree's own root. CONFIRMED.
