@@ -293,7 +293,7 @@ D-draw, and after D-works. The stale bundles' (the base's): NAMED for the rebuil
 **The chair's word (T-13, 16:08Z):** merges 1 and 2 ACCEPTED; the four pins accepted as the stale bundles', NAMED for the rebuild.
 THE ORDER CHANGED: D-guide third (cut from the mark's commit 748421724a on the cures lane), then D-cures and D-doors.
 
-### THE DOORS STEP, merge 3 (written 16:13Z)
+### THE DOORS STEP, merge 3 (written 16:09Z; first stamped 16:13Z in error)
 | merge | lane @ sha | merge commit | conflicts | gate at the merge |
 |---|---|---|---|---|
 | D-guide | doors-guide @ 9fe9ff85571c (DOORS 15 BUILT; merge base 1cdf61283b; 12 commits, the mark's 748421724a among them) | 149b642c5c | none. All 22 files the lane changes from 1cdf61283b arrive byte-equal to its tip; it touches neither the manifest nor the sweep | the lane's 10 test files (its sites walker `doorsGuideSites` among them) + mutationCoverageManifest + `doorMounts.walker` (16:07:09Z to 16:07:19Z): 12 files, 57 of 57 |
@@ -307,7 +307,31 @@ walkers (a print added, deleted at once, `git status` clean after). Each lane's 
 | sovereignty, "EACH-FAMILY PARK DEBT ONLY SHRINKS" (106 at c0a157a5ce, the ceiling) | 108 | +`tests/components/doorMounts.walker.test.js` (DOORS 1's; 107 at 1cdf61283b and at the guide and works tips) and +`tests/store/customContentDrawRuntime.test.js` (DOORS-DRAW's; 108 at 87863c1aab). No other file enters or leaves the list |
 | sovereignty, "THE CENSUS IS AN ASSERTION" (already red) | the estate's file count 4,117 (4,096 at c0a157a5ce) | the doors' new files; the owner's signing; NAMED, not moved |
 
+**The chair's word (T-17, T-19; read 16:24Z):** merge 3 ACCEPTED. The walkers' debts are T-2's, not a merge's: the mounts walker's
+anchors clear at D-doors (26ed3c53 there), its `test.each` park goes to DOORS 14 in its own lane; the draw and works lanes' five test
+files go to DOORS 18 (`lane/doors-debts-2026-12-08`, cut from 21297794ce), to come as one more merge, D-DEBTS. ORDER: D-cures;
+D-doors (with it, the readers' walker's header line 2, its own commit); D-debts; THEN the one set of runs, whose table is also the base
+of the site rebuild's lanes (every red with its owner).
+
+### THE DOORS STEP, merge 4 (written 16:27Z)
+| merge | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| D-cures | doors-cures @ 45d080a126 (DOORS 16 BUILT d455bffc57 + its record commit; merge base 748421724a, the mark's commit, in since D-guide) | a3e45a3512 | ONE, `scripts/mutation-coverage-manifest.json`: both sides appended one row after the doors' mounts walker's (the join's `tests/store/customContentReaders.walker.test.js`, the lane's `tests/components/doorSites.walker.test.js`). Both kept, the join's first; parses; the merge's diff of the file against the join equals the lane's own diff (sorted lines). `src/copy/en.js` (both sides) merged clean, patch-equal to the lane's diff. The other 36 files equal the lane's tip | the lane's 7 test files + mutationCoverageManifest (16:25:09Z to 16:25:22Z): 8 files, 68 of 68. Then the guide's 10 files again (the cures lane changed the mark after the guide's base): **1 red of 36**, below |
+
+**A RED OF TWO LANES (no conflict; neither tip shows it):** `tests/components/doorsGuideLivingWorld.test.jsx` "the two Realm buttons are
+withheld, the mark stands under the head and after the rung": `expected 'rgb(217, 181, 102)' to be 'rgb(201, 162, 76)'` at line 61.
+The guide's test (DOORS 15, green at 9fe9ff8557, cut from the mark's commit) pins the mark's colours as `GOLD` on dark (line 61) and
+`GOLD_TXT` on light (line 66); the cures lane (DOORS 16, d455bffc57) changed `src/components/UnderDevelopmentMark.jsx` to `GOLD_B` on
+dark and `GOLD_TXT_PAINTED` on light ("the mark's two golds by measure"). The other nine guide files green. Not cured here.
+
+**THREE REDS CALLED "THE BASE'S" (the chair's item 5), each file alone, at c0a157a5ce (scratch) and at a3e45a3512:**
+| file | at c0a157a5ce | at the tip | first commit of the fourth join that reds it (by `git log --first-parent 675c51380d..` on the files it reads) |
+|---|---|---|---|
+| `tests/copy/landingProseGrounding.test.js` "the realm body narrates the advance timeline the fixture carries" (no "uathach o'neill shields their people" beat) | red, 1 of 12 | red, the same | NONE: the files it reads (`src/copy/landing.js`, `src/components/home/landingFixture.js`) are untouched by the join until D-cures (which leaves it red). The fixture was last re-derived at 64fcebd4dc (2026-12-05, the third join's door, seed lf-033), an ancestor of 675c51380d: the third join's |
+| `tests/copy/voiceMechanics.test.js` "per-file JSX debt exactly matches the baseline"; "total JSX debt never grows past its committed budget" (`src/components/gallery/CampaignStatePanel.jsx`: bang 0 -> 2; total 2 against 0) | red, 2 of 33 | red, the same | **582b51b569, step 12 (share @ fdf90360b0)**: the only join commit touching that file (+177 -16); the baseline and the test untouched by the join |
+| `tests/docs/docCounts.test.js` "ARCHITECTURE.md states the real migration count" (`ARCHITECTURE.md` line 269 says 215) | red, 215 against 217 | red, the same | **32c9de348e, step 3 (log-mask, migration 216)**: 215 files at 675c51380d (green), 216 at 32c9de348e; 217 from d7cff3c6d4 (step 11, server-veil). `ARCHITECTURE.md` untouched by the join |
+
 ### Next (JOINER 9)
-WAITING for the chair's message with D-cures and D-doors (their closed tips). After D-doors: say by name whether the doors' mounts
+WAITING for the chair's message with D-doors' sha, then D-debts'. After D-doors: say by name whether the doors' mounts
 walker's 3 anchor lines and its park row cleared. Then the one set of runs after
 the fifth merge (the start file's list), first paint and the Account page's load at c0a157a5ce and at the joined tree.
