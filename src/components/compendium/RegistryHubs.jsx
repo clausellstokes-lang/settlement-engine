@@ -67,7 +67,7 @@ export function OperationsHub() {
       </p>
       <div style={{ borderLeft: `3px solid ${GOLD}`, paddingLeft: 12, margin: '0 0 12px', maxWidth: '40em' }}>
         <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: 0, fontFamily: sans }}>
-          The AI never appears in this list as an author. It works in three stages: an analyst
+          The AI works in three stages: an analyst
           <strong style={{ color: INK }}> reads </strong> the state, a compiler
           <strong style={{ color: INK }}> proposes </strong> a plan or prose, and only the
           deterministic engine <strong style={{ color: INK }}> writes</strong>, through these
