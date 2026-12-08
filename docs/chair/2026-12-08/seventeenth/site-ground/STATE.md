@@ -357,15 +357,20 @@ with it if it teaches a step. Commands from the repository's root. A page behind
    paper reaches up behind the transparent header): `node <tools>/headerProbe.cjs`, its `flat+main` rows must be 0.
 9. ON A MERGE: `WASH_NAMES` and `VIEW_GROUNDS` are shared lines; keep every lane's entries, then run the generator and its
    `--check` again (a name merged in without its file fails the check).
-10. FIXED LAYERS ON THE WASH (SITE-GROUND 6). A page lane MAY rely on this: a fixed layer (or a sticky one with a
-   z-index) mounted anywhere inside `<main>` on a washed page is painted against the header, the footer, the phone's
-   bar, the scroll buttons and every other layer exactly as on a page without the wash (`e2e/pinned-footer.spec.js`,
-   "on a washed page every fixed layer ..."; the table: `node <tools>/paintOrder.mjs --base <url> --route <route>
-   --width 1440|390` must print `differ` 0). A page lane MUST NOT give `<main>` or the page's wrapper a stacking
-   context (no `isolation`, `z-index` on a positioned `<main>` or wrapper, `transform`, `filter`, `opacity` below 1,
-   `will-change`, `contain: paint` or the like on either), nor give a direct child of `<main>` a z-index by a
-   stylesheet: each would put a fixed layer inside it under the shell again. A new fixed layer: run
-   `node <tools>/fixedLayers.mjs` and, if it brings a z-index the census did not have, the table again.
+10. FIXED LAYERS ON THE WASH (SITE-GROUND 6; rewritten by SITE-GROUND 7 on the chair's ruling (C), which replaces
+   point 3 of the ruling of 23:12 UTC: the page lanes are not each asked for the cure's proofs). A page lane MAY rely
+   on this: a fixed layer (or a sticky one with a z-index) mounted anywhere inside `<main>` on a washed page is painted
+   against the header, the footer, the phone's bar, the scroll buttons and every other layer exactly as on a page
+   without the wash (`e2e/pinned-footer.spec.js`, "on a washed page every fixed layer ..."). A page lane MUST: give
+   `<main>` and the page's wrapper NO stacking context (no `isolation`, no `z-index` on a positioned `<main>` or
+   wrapper, no `transform`, `filter`, `opacity` below 1, `will-change`, `contain: paint` or the like on either), and
+   author NO z-index on a direct child of `<main>` (each would put a fixed layer inside it under the shell again, or
+   wake a z-index the cure's `position: relative` would make live). A page lane runs NO proof of the cure itself. THE
+   PROOF IS RUN ONCE ON THE JOIN, after the lane is joined, by whoever joins it, in one command from the join's tree:
+   `node docs/chair/2026-12-08/seventeenth/site-ground/tools/mainChildren.mjs --out <file.md>` (base: the join's HEAD
+   less the cure's hunk of siteWash.css, ffe61c76e; tip: the join's tree; both built; every page VIEW_GROUNDS lists, at
+   1440 and 390; about 10 minutes). It must end `NAMED 0` (exit 0); a row it names is a STOP to the chair with the row.
+   If a later commit changes the cure's rule, pass it too: `--revert ffe61c76e,<that commit>`.
 11. THE SCROLL PROOF (the chair, 2026-12-08 22:42 UTC; this wording replaces every earlier one). It answers one
    question: does the page paint a scrolled frame slower than a page already accepted? ONE SITTING, the page and its
    reference turn about, at least three runs each:
@@ -992,3 +997,41 @@ scratch worktree (line 744, the differing cells show the washed winner).
 By name, the seven files (viewGrounds, viewPages, pageBackgrounds, washOutlines, washWrapper, viewPageGround,
 siteGrammarSheet): 7 files, 390 passed, 2 skipped (392). The 2 skipped are siteGrammarSheet's two cases that read a
 production build's `dist/` (none in this container at that hour); they run in unit 2 after the build.
+
+### UNIT 2: PROOF (a), AN AUTHORED POSITION WINS: STOP (a row for the chair; nothing built)
+
+THE LAW READ (`tests/design/siteGrammarSheet.test.js`, `breaches(css, '.page-wash')`): every selector of siteWash.css
+must match `^\.page-wash(?![\w-])`. A selector beginning `:where(` is a breach, and no selector that begins with
+`.page-wash` can be of zero specificity (it carries (0,1,0) at least). So the ruled form cannot be written under the
+law, and the law is not changed. Sent to the chair at 23:37 UTC with two law-keeping forms for its ruling, neither
+built: (1) `.page-wash :where(main#main-content > *)`, (0,1,0): an authored one-class position ties and wins only by
+source order (siteWash.css is a lazy chunk, so the tie likely goes to the wash): not a guarantee; (2) the rule inside
+an `@layer` block: the law's reader takes `@layer` as an at-rule and reads the rule's selector as `.page-wash ...`;
+`src` has no `@layer` anywhere, so every unlayered authored rule wins over it whatever its specificity (inline styles
+too). This seat recommends (2). The arm ("a direct child of `<main>` whose own class says `position: sticky` computes
+`sticky`") is red on the rule as it stands and is written with the ruled form, not before. TODAY no washed page has an
+authored position on a direct child of `<main>`: each has one child, `div.sg`, `static` at the base (proof (b) below).
+
+### UNIT 3: PROOFS (b) AND (c) ON EVERY WASHED PAGE; THE TOOL; ITEM 10 REWRITTEN
+
+THE TOOL: `tools/mainChildren.mjs` (its head is its usage). One command on any tree:
+`node docs/chair/2026-12-08/seventeenth/site-ground/tools/mainChildren.mjs --out <file.md>`: the base is the tree's
+HEAD less the cure's hunk of siteWash.css (ffe61c76e, reversed in a scratch worktree that is removed after; `--base
+<commit>` and `--revert <commits>|none` change it), the tip is the tree as it stands; both built (`--mode e2e`); the
+pages are the ones the TIP's VIEW_GROUNDS lists (a view listed by page is named as not taken); 1440 and 390. Exit 0
+when it names nothing.
+THE RUN on the merged tree (base d8f40ec99 less ffe61c76e's hunk, tip d8f40ec99), the table whole in
+`paint-order/main-children.md`: the seven washed pages (terms, refunds, privacy, first-hundred, about-what-this-is,
+roadmap, about-guide; `generate` lists no page), 14 page-widths: `NAMED 0`, exit 0.
+(b) On every page and width `<main>` has ONE child, `div.sg`: `static/auto` at the base, `relative/auto` at the tip.
+No z-index wakes (none is authored on it), so `paintOrder.mjs` had no page to be run on.
+(c) On every page and width the one child's box EQUALS `<main>`'s own (the table says so on each row), and every
+element whose offsetParent is `<main>` at the base keeps its box at the tip (0 differ on all 14; e.g. /about/guide
+1440: 415 of 415 equal). No washed page has a control inside `<main>` that opens something (`[aria-haspopup]`,
+`[aria-expanded]`, `summary`, `[data-help]`: 0 on each, base and tip), so only the rest state was read; the tool's
+pressed path is in it and ran on no page.
+PLANT (the tool bites): the tip build's copy, the cure's rule made `position:relative;z-index:2;margin-left:40px`,
+`--only /terms --widths 1440`: exit 1, (b) names `div.sg z-index 2 at the tip` with the paintOrder command, (c) names
+68 of 68 boxes (and says which lost `<main>` as their offsetParent).
+`siteGrammarSheet.test.js` with a build in `dist/`: 18 passed (its two dist cases ran).
+ITEM 10 of "HOW A PAGE TAKES THE GROUND" is rewritten on the ruling (C).
