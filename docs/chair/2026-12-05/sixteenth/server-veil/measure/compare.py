@@ -1,6 +1,6 @@
 # python3 compare.py X Y  -> per chain, per record set, per road: same / differ (and the first few differing keys)
 import json, glob, os, sys
-S='/tmp/claude-0/s/817779232702/scratchpad/out'
+S=os.environ.get('S', '/tmp/claude-0/s/817779232702/scratchpad') + '/out'
 X, Y = sys.argv[1], sys.argv[2]
 def load(t, c, k):
     out = {}; done = 0; files = 0
