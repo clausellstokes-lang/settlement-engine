@@ -209,8 +209,8 @@ the DM Screen's subtitle (T-40), UNIT 4's measure.
 | 1 (both share doors closed: a link's page asks for no share) | BUILT, CONFIRMED | 5fd303f89c |
 | subtitle (T-40) | BUILT, CONFIRMED | 11dd8e6a38 |
 | 5 (chair's message 19:49 UTC: `moduleScopeCwdRatchet`) | BUILT, CONFIRMED | 4fa7821672 |
-| 4 (measure only) | MEASURED, sent to the chair | this commit |
-| 6 (chair's message: `observedShapeReaders`) | NEXT | |
+| 4 (measure only) | MEASURED, sent to the chair | 07d96f0a10 |
+| 6 (chair's message: `observedShapeReaders`) | BUILT, CONFIRMED | this unit's commit |
 
 ## UNIT 1: BUILT
 
@@ -340,3 +340,18 @@ READERS AMONG THE OPEN PAGES (read in code, file:line; not executed):
 FOR THE CHAIR: the four reads are the sign-in load's, not any page's; each goes out on every page measured, the door
 pages included. The open readers that need them are the Library (campaigns, a premium list; custom traditions on a
 card) and the Compendium's badge; the export loads its own.
+
+## UNIT 6 (the chair's added unit, from the join's gates): `observedShapeReaders`: BUILT
+
+- MEASURED FIRST (CONFIRMED, the joiner's PLAUSIBLE now run): `tests/lint/observedShapeReaders.walker.test.js` by name at
+  07d96f0a10: 2 failed, 45 passed of 47: `{ violations: 1, stale: 0 }` against none, and `reads: 2198` against the
+  frozen 2197 (identities 1552 unchanged).
+- CURE: `src/store/settlementContentRuntime.js` reads `state.config?.useCustomContent` once: `enabled` is hoisted above
+  the switch's guard and the guard uses it; the later declaration is gone. Nothing re-recorded.
+- AFTER (CONFIRMED): every test naming the file or the draw (`settlementContentRuntime`, `customContentDraw`,
+  `settlementContentRuntimeOptions`), the walker and the doorSites walker, 23 files by name: 22 passed; 208 tests
+  passed, 11 skipped, 3 failed, all in `tests/build/engineBundleReplay.test.js` (the committed edge bundle against the
+  in-process pipeline), RED ON THE BASE identically (3 of 7 at 34a5e6007a): the bundle is not rebuilt here (no edge
+  bundle rebuilt, by the start file). The walker green. THE BEHAVIOUR DOES NOT CHANGE: the same property of the same
+  state is read once before either branch instead of once in each; the draw's tests
+  (`tests/store/customContentDrawRuntime.test.js`, `customContentReaders.walker`) and the store's readers are green.
