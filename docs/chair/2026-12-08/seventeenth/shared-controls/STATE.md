@@ -418,9 +418,123 @@ change" was the measuring tool's first hover landing inside the button's 120 ms 
 only: `.oc-m-press:active` (`src/styles/organic.css`) drops the button 1 px and shrinks it 1.5%; its ink and ground are
 hover's. Disabled and busy are both `opacity: 0.62` (busy adds the spinner): two states, one look.
 
-## WHAT IS LEFT (a successor goes on from here alone)
+## PART 3: THE PROPOSAL (DONE, seat 2)
 
-Part 3 (the proposal and at most twelve pictures; SEND THE PICTURES' SHA TO THE CHAIR AT ONCE), part 4 (the build
-order). The tools: `npx vite --port 4190 --strictPort` serves the sample (`?proposal=1` lays `sample/proposal.css`
-over it; `?ground=painting` sets a painting behind). The chair's start file is
-`git fetch origin lane/chair-2026-11-08 && git show FETCH_HEAD:docs/chair/2026-12-08/seventeenth/prompts/START-SHARED-CONTROLS-1.txt`.
+THE PICTURES: `pictures/` (sha c13f87869, pushed alone), ten, README in the owner's words. Made by `tools/shoot.mjs`
+over `sample/board.html` (NOT PRODUCT: under docs, the dev server only), which mounts the product's own parts unchanged,
+one row a face, one column a state (rest, hover, focus, pressed, chosen, disabled, busy), each row on the paper and over
+a painting; hover, focus and pressed are forced by Chromium's own state forcing. The proposed half is
+`sample/proposal.css` laid over the SAME elements, and a script that lifts every run under 14 px to 14 (the floor shown,
+no size built). The sample's `!important` is its only way over inline styles: a builder writes none.
+
+THE GUARANTEE: every unit below changes a drawing only. Act, states, spoken name, place in the focus order, what it asks
+of the server and what it stores are unchanged. No rule goes into `src/index.css`. Button, the "Available at launch" pill
+and the shell's parts ARE on the first paint's path, as script in the entry chunk (the built entry holds `sf-btn` and the
+words "Available at launch"): their redraw is a style-object edit in the part's own file (net bytes about level), and the
+main button's hover uses the hook the part already publishes (`--sf-btn-hover-bg`, read by `.sf-btn:hover`), so no
+sheet changes.
+
+WHAT EACH PART'S FILE HOLDS OF THE KILL LIST'S FOUR CEILINGS (`tests/design/deepCraftKillList.test.js`, same patterns)
+and of raw hex (`tools/ceilings.mjs`): a redraw takes these to zero and lowers the ceilings in the same commit.
+
+| file (src/components/) | borderRadius | boxShadow | rgbaLiterals | tintedCallouts | hexLiterals |
+|---|---|---|---|---|---|
+| primitives/Button.jsx | 1 | 1 | 0 | 8 | 0 |
+| primitives/IconButton.jsx | 1 | 0 | 3 | 0 | 6 |
+| primitives/DialogClose.jsx | 0 | 0 | 0 | 0 | 0 |
+| compendium/HelpPopover.jsx | 0 | 1 | 0 | 0 | 0 |
+| primitives/InfoPill.jsx | 0 | 0 | 0 | 0 | 0 |
+| primitives/AvailableAtLaunchPill.jsx | 0 | 0 | 0 | 0 | 0 |
+| primitives/RefusalNotice.jsx | 0 | 0 | 0 | 0 | 0 |
+| generate/ClerkNote.jsx | 0 | 0 | 0 | 0 | 0 |
+| primitives/Badge.jsx | 1 | 0 | 0 | 8 | 0 |
+| primitives/StateBadge.jsx | 1 | 0 | 2 | 0 | 6 |
+| primitives/FounderBadge.jsx | 1 | 0 | 0 | 0 | 0 |
+| primitives/Pill.jsx | 1 | 0 | 0 | 0 | 0 |
+| primitives/Segmented.jsx | 2 | 1 | 0 | 0 | 0 |
+| primitives/MobileTabStrip.jsx | 0 | 0 | 0 | 0 | 3 |
+| ControlsStrip.jsx | 0 | 0 | 0 | 0 | 5 |
+| primitives/PageHeader.jsx | 0 | 0 | 0 | 0 | 0 |
+| FeatureErrorBoundary.jsx | 0 | 0 | 0 | 0 | 1 |
+| primitives/EmptyState.jsx | 0 | 0 | 0 | 0 | 0 |
+| primitives/Disclosure.jsx | 0 | 0 | 0 | 0 | 0 |
+| auth/authUI.jsx | 0 | 0 | 2 | 2 | 10 |
+| primitives/Toast.jsx | 1 | 1 | 0 | 4 | 0 |
+
+ONE DRAWING A PART (the grammar's words: square corners, hairlines, no shadow, no gradient, no tinted box; ink
+`--oc-ink-*`, rubric `--oc-rubric`, gold `--color-gold-*`):
+
+1. THE HELP MARK "?", ONE DRAWING FOR BOTH (`compendium/HelpPopover.jsx` on Create, 3 topics; `primitives/InfoPill.jsx`
+   on Create, the library and the Gallery, 6 sites): a 24 px square, 1 px hairline and "?" at 14 px, weight 800, both in
+   gold-800 #6A511F (the RULED ink, 6.87 to 1; today GOLD_DEEP 4.35); no ground, no ring image. Hover: the hairline goes
+   to the deepest ink. Focus: the product's ring. The 44 px hit area at 390 is kept. PIXELS: Create's mark goes from 11 px
+   bare letters to the square; the ringed 10 px "?" on Create, the library and the Gallery goes to the same square.
+   PINS: `tests/lint/guidanceOrigin.walker.test.js` (HelpPopover), `tests/components/infoPill.test.jsx`.
+2. "AVAILABLE AT LAUNCH": inside a launch button, unchanged (decided). ITS PLAIN-WORDS FACE everywhere else: the same
+   words, 14 px, weight 700, gold-800, no ground, no corner, no padding. The words do not change. 8 views and the shell,
+   32 sites; the 11 pins assert words and host, and `buttonLaunchSkin.test.jsx` is untouched by this face.
+3. THE REFUSAL NOTICE draws through `generate/ClerkNote.jsx`: the rubric line 14 px, weight 700, rubric ink; the body 14
+   px (16 on a reading page), body ink; a 1 px rubric rule above, a hairline below, no ground. The one place is ClerkNote,
+   so its 15 importers move with it (named in unit 4). 7 views and the shell, 12 sites, 13 pins.
+4. A CHOSEN STATE IS NOT GOLD (21 files ask Button for `gold` by state, e.g. `ControlsStrip.jsx`): chosen = the plain
+   face, the deepest ink, weight 800, a 2 px deepest-ink rule under; unchosen = secondary ink, weight 600. Told by `aria-pressed`
+   (already set) in Button itself, so the 21 files stop choosing a variant and keep their `aria-pressed`.
+5. THE BUTTON (22 of 24 views, 251 sites, 15 pins): corner 0; `md` 14 px at a desk (the owner's size to sign); 44 px high.
+   Faces: MAIN gold-500 ground, deepest ink; PLAIN `--oc-btn-fill`, `--oc-btn-ink`, `--oc-btn-border`; QUIET the paper,
+   no hairline, words underlined under the pointer; DANGER the paper, rubric words and hairline. HOVER: main to gold-400,
+   plain's hairline to strong ink. PRESSED, a face of its own: the hairline to the deepest ink (plain's ground to the
+   hairline tone), the 1 px drop kept. DISABLED: plain ground, dashed secondary hairline, secondary ink, never opacity.
+   BUSY: the face kept whole, the spinner says it. The tinted faces (ai, aiSolid, success, warning, info: 8 tinted lines)
+   fold to plain: FOR THE OWNER, since the slate "ai" face is a register of its own (tokens.js C13).
+6. ICON BUTTON and DIALOG CLOSE: the button's plain face, square; their pressed/active face is the chosen face of 4, not the
+   gold rgba tint. IconButton: 5 pins.
+7. THE BADGE FAMILY (Badge, StateBadge, FounderBadge, Pill): words in one ink with a 1 px hairline of the same ink, no
+   ground, square, 14 px, weight 700; ink strong by default, gold-800 for gold and founder, rubric for danger and
+   "pending". A state is told by its word, never by hue alone.
+8. SEGMENTED and THE PHONE'S TABS: square, a hairline box, no shadow, 14 px; chosen as in 4.
+9. THE PAGE HEADER: the kicker 14 px, weight 700, rubric, letter-spaced capitals; title 28 unchanged; the deck 16 (reading).
+10. THE ERROR BOX: no red box and no tinted ground: a rubric rule above, a hairline below, body ink; its button the plain
+   face. THE LOADING MARK: unchanged (16 px, secondary ink, `role=status`). EMPTY STATE and DISCLOSURE: a hairline above,
+   the floor of 14.
+11. OVER A PAINTING a part brings the page's paper (`--sem-page-bg`) as a square ground with no hairline; a button brings
+   its own face. (Seen in the pictures: without it the quiet, danger and every mark vanish over the painting.)
+12. THE SIGN-IN FAMILY'S SECOND SET (f): BECOME ONE, in two halves, AFTER the sign-in lane merges. Its `Button` becomes the
+   primitive Button's main and plain faces (its props mapped in authUI, the act, name and focus unchanged). Its `Input`,
+   `Select`, `Checkbox` and `Alert` STAY in `auth/authUI.jsx`: they are the house's only shared field set (census item 8),
+   so there is nothing to merge them with; they take the grammar's field drawing. COST IN PINS: authUI's 4 test files
+   (`tests/ui/a11y.audit.test.jsx`, `authCrossLinkContract`, `authFieldFocusContract`, `authUiShell`) re-read; Button's 15
+   untouched. These pages take a person's password: nothing a control does changes, and the unit waits for that lane.
+13. THE TOAST: see unit 13 of the build order.
+
+NEW WORDS: none. "Available at launch" keeps its words in its plain face; no part needed a word it lacked.
+
+## PART 4: THE BUILD ORDER (DONE, seat 2)
+
+Each unit is one part, strikable alone, smallest first, the help mark's ink first. For each: the guard written first (red
+at the base), the views whose pixels move, the pins re-pointed, what stays the owner's. Views by name as in the census.
+
+| # | unit (one part) | guard, written first, red at the base | views whose pixels move | pins re-pointed | the owner's |
+|---|---|---|---|---|---|
+| 1 | THE HELP MARK'S INK: HelpPopover and InfoPill ink GOLD_DEEP to GOLD_TXT (gold-800), nothing else | both marks' computed ink is #6A511F | generate (both marks), settlements, gallery (InfoPill) | `guidanceOrigin.walker`, `infoPill.test` | the ink is RULED; the veto stays open |
+| 2 | THE HELP MARK'S ONE DRAWING (proposal 1) | both marks: same box, 14 px, no ground, no ring image | generate, settlements, gallery | the same two | 14 px |
+| 3 | "AVAILABLE AT LAUNCH", the plain-words face (proposal 2) | the pill outside a launch button has no ground and is 14 px; inside one it is unchanged | the shell (account menu) and its 8 views | 11 files read again; `buttonLaunchSkin` unchanged | 14 px |
+| 4 | THE REFUSAL NOTICE, through ClerkNote (proposal 3) | no run under 14 px and no ground in RefusalNotice and ClerkNote | the shell and its 7 views, plus every page of ClerkNote's 15 importers (the builder lists them from `census.mjs`) | 13 RefusalNotice pins | 14 / 16 px |
+| 5 | THE BADGE FAMILY (proposal 7) | no ground, no corner, no run under 14 px in the four files | the shell and Badge's 9 views; home, settlements (StateBadge); account, pricing (FounderBadge) | Badge 3, StateBadge 3, FounderBadge 4, Pill 1 | 14 px; ceilings fall: radius up to 4, tinted 8, rgba 2 |
+| 6 | SEGMENTED and THE PHONE'S TABS (proposal 8) | no corner, no shadow; chosen told by weight and rule | Segmented's 6 views and the shell; generate, settlements, account, gallery (tabs) | Segmented 3, MobileTabStrip 2 | 14 px |
+| 7 | A CHOSEN STATE NOT GOLD (proposal 4) | a walker: no `gold` chosen by state in src/components, frozen at 21, shrink-only to 0 | the 21 files' views (the builder lists them from census.json `variants`) | each file's own tests that assert `gold`; Button's 15 read again | none |
+| 8 | ICON BUTTON and DIALOG CLOSE (proposal 6) | no corner, no rgba, no hex in IconButton | IconButton's 13 views and the shell; DialogClose's 5 | IconButton 5, DialogClose 2 | none |
+| 9 | THE PAGE HEADER'S KICKER AND DECK (proposal 9) | the kicker 14 px rubric; the deck 16 | PageHeader's 13 views | 3 | 14 / 16 px |
+| 10 | THE ERROR BOX, EMPTY STATE, DISCLOSURE (proposal 10) | no tinted ground, no red box, no run under 14 px | the shell and the error box's 4 views; empty state's and disclosure's 4 | FeatureErrorBoundary 4, EmptyState 2, Disclosure 4 | 14 px |
+| 11 | THE BUTTON (proposal 5): corner, 14 px, pressed, disabled, busy | computed: corner 0; md 14 px; pressed differs from hover; disabled is not opacity; busy keeps the face | 22 views and the shell | 15 Button pins; kill list radius -1, shadow -1, tinted -8 | 14 px; the tinted faces' fold (the "ai" register) |
+| 12 | THE SIGN-IN SET BECOMES ONE (proposal 12) | authUI's Button renders the primitive Button; every sign-in act, name and focus test unchanged and green | signin, register, reset-password, set-new-password, verify-email, confirm-email, account (and the shell's auth dialog) | authUI's 4 | waits for the sign-in lane's merge |
+| 13 | THE TOAST: REMOVE | no source file imports `primitives/Toast.jsx` (true today) | none: no view mounts it | it is read by 3 tests only: `tests/ui/toastLiveRegion.test.jsx` (whole), `tests/ui/a11y.audit.test.jsx` and `tests/lint/bottomAnchoredChrome.walker.test.js` (their entries) | a removal: the owner's yes; leaving it costs nothing on screen |
+
+ORDER'S REASON: 1 to 6 are small (one or two files each, few pins) and each lands on pages already rebuilt; 7 and 11 are
+the button's two halves and the largest (251 sites, 15 pins), so they come after the small ones have proved the drawing;
+12 waits for another lane; 13 is a removal and the owner's.
+
+## WHAT IS LEFT
+
+Nothing of the seat's three parts. OPEN (for the chair): the gold count of the views behind sign-in (account, admin, the
+library's own rows) needs a signed-in pass; the "ai" face's fold and the Toast's removal are the owner's; sizes are the
+owner's to sign.

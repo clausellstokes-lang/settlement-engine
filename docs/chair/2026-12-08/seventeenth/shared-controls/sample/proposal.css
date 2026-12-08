@@ -1,1 +1,80 @@
-/* SHARED CONTROLS: the proposal laid over the sample (part 3). Empty until part 3. */
+/* SHARED CONTROLS, part 3: THE PROPOSAL, laid over the sample (NOT PRODUCT). One drawing a part, in the grammar's own
+   vocabulary: square corners, hairlines, no shadow, no gradient, no tinted box; ink, secondary ink, rubric, gold.
+   `!important` is the sample's only way over the parts' inline styles; a builder writes none (the drawing goes into
+   each part's own file). Nothing here changes an act, a name or the order of focus. */
+
+/* 0. Every part: square, no shadow, no tinted ground (the launch skin and the "Under development" mark are decided). */
+.P .cell :not([data-skin=launch]):not([data-skin=launch] *) { border-radius: 0 !important; box-shadow: none !important; }
+.P .cell[data-part] [style*="background"]:not(button):not(input):not(select):not([data-skin=launch] *) { background: transparent !important; }
+
+/* 1. THE BUTTON, one drawing for four parts (Button, IconButton, DialogClose, the sign-in Button). */
+.P :is([data-part=Button], [data-part=IconButton], [data-part=DialogClose], [data-part=AuthButton], [data-part=ErrorBox], [data-part=EmptyState]) button:not([data-skin=launch]) {
+  min-height: 44px !important; font-size: 14px !important; font-weight: 800 !important; opacity: 1 !important; transform: none;
+  background: var(--oc-btn-fill) !important; color: var(--oc-btn-ink) !important; border: 1px solid var(--oc-btn-border) !important;
+}
+.P .cell:is([data-face=primary], [data-face=primary-sm], [data-part=AuthButton]) button:not([data-skin=launch]):not(:disabled:not(:has(.sf-spin))) {   /* the ONE main action: gold ground */
+  background: var(--color-gold-500) !important; color: var(--oc-ink-deepest) !important; border-color: var(--color-gold-500) !important;
+}
+.P .cell[data-part=Button][data-face=ghost] button:not(:disabled:not(:has(.sf-spin))) { background: var(--sem-page-bg) !important; border-color: var(--sem-page-bg) !important; color: var(--oc-ink-strong) !important; }
+.P .cell[data-part=Button][data-face=danger] button:not(:disabled:not(:has(.sf-spin))) { background: var(--sem-page-bg) !important; color: var(--oc-rubric) !important; border-color: var(--oc-rubric) !important; }
+/* (a control never stands on a painting without a ground: the quiet and danger faces take the paper as theirs) */
+/* hover: the ground steps (gold to gold-400) or the hairline darkens; the ghost's words are underlined */
+.P :is([data-part=Button], [data-part=IconButton], [data-part=DialogClose]) button:not([data-skin=launch]):not(:disabled):hover { border-color: var(--oc-ink-strong) !important; }
+.P .cell:is([data-face=primary], [data-face=primary-sm], [data-part=AuthButton]) button:not([data-skin=launch]):not(:disabled):hover { background: var(--color-gold-400) !important; border-color: var(--color-gold-400) !important; }
+.P .cell[data-part=Button]:is([data-face=ghost], [data-face=danger]) button:not([data-skin=launch]):not(:disabled):hover { text-decoration: underline; text-underline-offset: 3px; }
+.P .cell[data-part=Button][data-face=danger] button:not([data-skin=launch]):not(:disabled):hover { border-color: var(--oc-rubric) !important; }
+/* pressed: a face of its own (the hairline goes to the deepest ink and the plain ground to the hairline's tone) */
+.P :is([data-part=Button], [data-part=IconButton], [data-part=DialogClose], [data-part=AuthButton]) button:not([data-skin=launch]):not(:disabled):active:not(#x):not(#y) { border-color: var(--oc-ink-deepest) !important; }
+.P .cell:is([data-face=secondary], [data-part=IconButton]) button:not([data-skin=launch]):not(:disabled):active { background: var(--oc-ink-hairline) !important; }
+/* focus: the product's own ring, unchanged */
+/* disabled: told by a dashed hairline and the secondary ink, never by opacity */
+.P .cell[data-part] button:disabled:not(:has(.sf-spin)):not([data-skin=launch]):not(#x) {
+  background: var(--oc-btn-fill) !important; color: var(--oc-ink-secondary) !important; border: 1px dashed var(--oc-ink-secondary) !important; opacity: 1 !important; cursor: not-allowed;
+}
+/* busy: the face is kept whole, the spinner says it */
+.P .cell button:disabled:has(.sf-spin) { opacity: 1 !important; cursor: progress; }
+/* chosen: told by ink and weight, never by gold: the deepest ink, 800, a 2 px rule under; the unchosen set back */
+.P .cell[data-part] button[aria-pressed=true]:not(#x), .P .cell[data-part] [role=tab][aria-selected=true]:not(#x) {
+  background: var(--oc-btn-fill) !important; color: var(--oc-ink-deepest) !important; font-weight: 800 !important;
+  border-color: var(--oc-btn-border) !important; border-bottom: 2px solid var(--oc-ink-deepest) !important;
+}
+.P .cell[data-part] button[aria-pressed=false]:not(#x), .P .cell[data-part] [role=tab][aria-selected=false]:not(#x) { color: var(--oc-ink-secondary) !important; font-weight: 600 !important; }
+.P [data-part=Segmented] [role=group], .P [data-part=MobileTabStrip] [role=tablist] { background: transparent !important; border: 1px solid var(--oc-ink-hairline) !important; }
+.P :is([data-part=Segmented], [data-part=MobileTabStrip]) button { font-size: 14px !important; min-height: 44px; background: transparent !important; }
+
+/* 2. THE HELP MARK "?", one drawing for both (HelpPopover, InfoPill): a 24 px square hairline in the ruled ink, gold-800 */
+.P :is([data-part=HelpPopover], [data-part=InfoPill]) button {
+  min-width: 24px !important; min-height: 24px !important; padding: 0 6px !important; background: transparent !important; background-image: none !important;
+  border: 1px solid var(--color-gold-800) !important; color: var(--color-gold-800) !important; font-size: 14px !important; font-weight: 800 !important;
+}
+.P :is([data-part=HelpPopover], [data-part=InfoPill]) button * { color: var(--color-gold-800) !important; background: transparent !important; background-image: none !important; border: 0 !important; }
+.P :is([data-part=HelpPopover], [data-part=InfoPill]) button:hover { border-color: var(--oc-ink-deepest) !important; }
+
+/* 3. THE MARKS: words in an ink, a hairline of the same ink, no ground (the badge, the state badge, the founder badge, the pill) */
+.P :is([data-part=Badge], [data-part=StateBadge], [data-part=FounderBadge], [data-part=Pill]) span:not(.cell-state) {
+  background: transparent !important; background-image: none !important; color: var(--oc-ink-strong) !important;
+  border: 1px solid currentColor !important; font-weight: 700 !important;
+}
+.P .cell:is([data-part=Badge][data-face=gold], [data-part=FounderBadge]) span:not(.cell-state) { color: var(--color-gold-800) !important; }
+.P .cell[data-part=Badge][data-face=danger] span:not(.cell-state) { color: var(--oc-rubric) !important; }
+/* "Available at launch", its PLAIN-WORDS FACE (outside a launch button): the same words in gold-800, no box */
+.P [data-part=AvailableAtLaunchPill] span:not(.cell-state) { background: transparent !important; color: var(--color-gold-800) !important; padding: 0 !important; border: 0 !important; }
+
+/* 4. THE NOTICES AND FRAMES: no tinted box; a hairline above and below; the rubric names the kind, the body reads */
+.P :is([data-part=RefusalNotice], [data-part=ErrorBox], [data-part=Alert]) .cell-state + * {
+  border: 0 !important; border-top: 1px solid var(--oc-rubric) !important; border-bottom: 1px solid var(--oc-ink-hairline) !important; padding: 8px 0 !important; background: transparent !important;
+}
+.P [data-part=ErrorBox] * { color: var(--oc-ink-body) !important; border-color: var(--oc-ink-hairline) !important; }
+.P [data-part=PageHeader] :is(p, span, div):first-child { color: var(--oc-rubric) !important; }
+.P [data-part=EmptyState] .cell-state + * { border: 0 !important; border-top: 1px solid var(--oc-ink-hairline) !important; }
+
+/* 5. THE FIELDS (the sign-in family's, the house's only shared set): square already; label 14, ink-strong; focus the ring */
+.P :is([data-part=Input], [data-part=Select]) :is(input, select) { background: var(--sem-page-bg) !important; border: 1px solid var(--oc-ink-secondary) !important; }
+.P :is([data-part=Input], [data-part=Select]) :is(input, select):hover { border-color: var(--oc-ink-deepest) !important; }
+.P :is([data-part=Input], [data-part=Select]) :is(input, select):disabled { border-style: dashed !important; color: var(--oc-ink-secondary) !important; }
+.P [data-part=Alert] * { color: var(--oc-rubric) !important; }
+
+/* 6. ON A PAINTING: a part is drawn for the paper; where it stands on a painting it brings the paper with it, a square
+   ground of the page's own paper (not a tint) with no hairline. A button brings its own face already. */
+.P .ground--painting .cell > :not(.cell-state):not(button):not(#x):not(#y) { background: var(--sem-page-bg) !important; padding: 4px 6px; }
+.P .ground--painting .cell > :not(.cell-state):not(button) * { background-color: transparent; }
