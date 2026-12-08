@@ -34,6 +34,9 @@ otherwise.
   question, and told him how it reads them (T-18). The chair had also told him one cost it had not named before: the
   release carries the closures of the reported findings, none of them deployed, and they wait with it; he may say
   "closures first" and the release is split.
+- He asked: "How will the remaining change?" The chair answered from the roadmap's page entries and the later rulings
+  (the devices on every page, then each remaining page), and named the take-out of the floating scroll button among the
+  shell's changes. He typed: **"Keep the floating scroll buttons"** (T-21).
 - **THE PRIVATE HAND-OVER FILE (the sixteenth chair's, through part 17v) HAS NOT BEEN RECEIVED at this writing.** Until it
   comes, nothing that rests on a particular kept by message is briefed or ruled: the server lane's units H, I and J; the
   figures reader's first reading (part 17u) and the chair's question to it; the engine cure's part D; the feed's nuance of
@@ -390,3 +393,32 @@ otherwise.
   - WHAT THE OWNER SEES: the built pages old beside new at 1440 and at 390, taken once by the pictures seat when the
     waves have joined, with each wave's words old beside new. A ceiling that only falls is lowered by its builder; a
     size or a stored figure that moves is listed for his signing and is not signed by anyone else.
+
+- **T-21 THE OWNER'S WORD: THE FLOATING SCROLL BUTTONS STAY (written 16:31 UTC).** Both of them: "Back to top" and "Jump to
+  bottom", in the app's shell (`src/App.jsx`, about lines 851 and 859 on the fourth join). STRUCK, as his word: the
+  roadmap's 4.J2, take out 2 ("The floating scroll button"), and the same line in its 5.1 ("the floating button that
+  scrolls down goes"). The roadmap's refusal of "a control fixed over content" (section 5) does not reach them. THEY
+  STAY IN PLACE AND FORM: no wave removes, moves or restyles them; where a rule for the whole site (the type floor, the
+  hues, the kill list's corners and shadows) would change how they look, the builder names it and leaves them, and it
+  comes to him. Every shell and page brief of the rebuild says so. The three defects lanes did not touch them (read by
+  the chair in their diffs).
+
+- **T-22 THE REBUILD'S FIRST BRIEFS (written 16:35 UTC).** Beside this file: `COMMON-REBUILD.md` (twelve points that bind every
+  seat of the rebuild: what the plan is and which later rulings hold over it; what is never in a seat's files; the
+  doors hold; layout and wording in separate commits; the guard first; what a seat may lower and what it may not sign;
+  the owner's list; the proof that nothing else moved; the join merged into the lane before a close) and
+  `COMMON-WORDS-BUILD.md` (twelve points for the words builders: a row is built only if its "old" still stands; what
+  is not built and listed; the pins move with their lines; the legal pages; server text is listed, not built; the
+  retired pages). In `prompts/`:
+  - `START-REBUILD-GUARD-1.txt`: ONE SEAT BUILDS, ONCE, THE PROOF TOOL every later seat uses (every page at 1440 and at
+    390 on a local build, with its printed text and its count of words; two trees compared; proven still by two runs
+    on one tree; three plants), the count of words that may only fall, and two pins (the legal text to the character;
+    the Hall's words). On `lane/rebuild-guard-2026-12-08` from the join; it changes nothing under `src`. A second unit
+    reaches it when the words have joined: the counts lowered to what stands.
+  - `START-SITE-WORDS-11.txt`: THE TABLE OF ONE VERB AND ONE NAME (the roadmap's item 4, "the table of old beside new
+    comes with wave 1"), which no earlier words seat wrote. Tables only, on `lane/site-words-11-2026-12-08`. The chair
+    rules it (the tenth words ruling); a words builder then builds it.
+  - `START-WORDS-BUILD-A.txt`, `-B.txt`, `-C.txt`: the three words builders of T-20, on `lane/words-build-a-2026-12-08`,
+    `-b-`, `-c-`, seated when the joiner sends the sha that holds wave 0's three merges.
+  - DOORS 18 (T-17) was seated at 16:35 UTC from the join's tip, on `lane/doors-debts-2026-12-08`.
+
