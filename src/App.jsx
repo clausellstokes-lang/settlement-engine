@@ -523,7 +523,7 @@ export default function App() {
   // visitor on their way to the landing page.
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const bg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement });
+    const bg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement, params, search: window.location.search });
     const ID = 'page-bg-preload';
     let link = document.getElementById(ID);
     if (!routeSettled || !paintsPageBackground(bg) || !bg.href) { link?.remove(); return; }
@@ -537,7 +537,7 @@ export default function App() {
     link.type = bg.type;
     link.href = bg.href;
     if (pending) document.head.appendChild(link);
-  }, [view, wizardMode, hasSettlement, routeSettled]);
+  }, [view, wizardMode, hasSettlement, routeSettled, params]);
 
   useCustomContentCloudSync({
     authTier,
@@ -602,7 +602,7 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement });
+  const pageBg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
 
   return (
     <>

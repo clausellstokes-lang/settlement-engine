@@ -80,6 +80,8 @@ describe('a listed view stands on the wash', () => {
   });
 
   for (const [view, g] of Object.entries(VIEW_GROUNDS)) {
+    // A view listed by its pages ({ pages: { <page>: { wash, width } } }) is held page by page in viewPages.test.js.
+    if (g.pages) continue;
     it(`${view}: a wash the generator knows, a decided width, and today's painting`, () => {
       expect(WASH_NAMES).toContain(g.wash);
       expect(WASH_WIDTHS).toContain(g.width);

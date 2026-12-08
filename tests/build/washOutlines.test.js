@@ -15,11 +15,12 @@ import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { outline, drift, OUT_DIR, fnv } from '../../scripts/generate-wash-outlines.mjs';
 import { WASH_NAMES } from '../../src/config/pageBackgrounds.js';
 
-const ROOT = resolve(process.cwd());
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 
 // The sample's masks (the sixteenth chair's gen-wash.cjs at its final settings), sha256 of each url("data:...").

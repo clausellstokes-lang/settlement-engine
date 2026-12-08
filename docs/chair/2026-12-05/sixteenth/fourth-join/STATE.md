@@ -668,4 +668,68 @@ The 63, as STATE-C's gates list them (C4-1, C4-2): every file of `tests/copy` na
 - The one red: `tests/copy/hallWordsPin.test.jsx` 1 of 1, the Hall's words pin (GROUND's; with a seat, cured on the founders' page lane): not this seat's.
 CONFIRMED.
 
-Next: the table of the join's reds, by name.
+
+### THE JOIN'S REDS AFTER (5), BY NAME (written 21:13Z)
+ONE run of 120 files by name on the final tree abf124ea21 (21:02:34Z, 247 s): every file units (2) to (5) ran, plus every red JOINER 11 named
+and every red the merged lanes' STATEs name (`phoneChromeFloor.census`, `architectureFreshness`, `hallWordsPin`, `mutationCoverageManifest`,
+`docCounts`, `dossierPhoneFloorAllViews`, `silentFamilyRenders`, `observedShapeReaders.walker`, `proseNumerics`, `economicsTabFlow`):
+**11 failed | 108 passed | 1 skipped files; 14 failed | 1,238 passed | 11 skipped tests.** Each of the 11 red files then run ALONE, on the final
+tree and on the seating base ea155aa2ad (detached scratch worktree, node_modules linked): all 11 red alone on both. Where the two differ,
+placed by the pre-(5) tip 692d26669e and lane C's own tip fcc5aa28ad (same way). No whole directory run.
+| file (red alone) | final tree | at ea155aa2ad | class |
+|---|---|---|---|
+| `tests/components/phoneChromeFloor.census.test.js` 1/9 | 14 rows | 13 rows | **THE OWNER'S SIGNING** (rows below) |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` 1/9 | 6 files | 1 file | **GROUND** (`tests/build/washOutlines.test.js` L78, 79, ceiling 0) and **LANE C** (5 files: `tests/components/accountMenuRows.test.jsx` L167, `tests/components/accountSeatTransferPanelSilent.test.jsx` L32, `tests/copy/copy.test.js` 4 against ceiling 3, `tests/store/phantomQuota.test.js` L231, `tests/ui/rootCardProduction.test.jsx` L65; red alike on fcc5aa28ad, absent on 692d26669e) |
+| `tests/lint/mutationCoverageManifest.test.js` TOTALITY 1/10 | 2 rows missing | 1 | `tests/design/siteGrammarSheet.test.js` GROUND (with its seat) and **`tests/copy/wordsBuildC.pins.test.js` LANE C** (red alike on fcc5aa28ad) |
+| `tests/copy/hallWordsPin.test.jsx` 1/1 | red | red | GROUND, with its seat (the founders' page lane): not this seat's |
+| `tests/lint/sovereigntyLightingContract.walker.test.js` 1/34 | 4175 | 4165 | the BASE's (ea155aa2ad): the stale estate census, recorded 3996. A stored figure NAMED: 4165 at the base, 4166 after (3), 4167 at 692d26669e, 4175 after lane C |
+| `tests/lint/observedShapeReaders.walker.test.js` 2/47 | reads 2197 -> 2198, violations 0 -> 1 | the same | the BASE's (ea155aa2ad; DOORS 20's STATE names it red at its own base) |
+| `tests/components/dossierPhoneFloorAllViews.test.jsx` 2/2 | prose 32 -> 33, measured 33 -> 34 | the same | the BASE's (ea155aa2ad) |
+| `tests/components/silentFamilyRenders.test.jsx` 1/1 | "income silent", 11 rows | the same | the BASE's (ea155aa2ad) |
+| `tests/docs/docCounts.test.js` 1/19 | 215 against 217 | the same | THE FINAL TREE's (the doc counts, the joiner's at the final tree) |
+| `tests/docs/architectureFreshness.test.js` 2/14 | 215 against 217 | the same | THE FINAL TREE's (the doc counts) |
+| `tests/lint/proseNumerics.test.js` 1/29 | 181 rows, line keys moved | red | THE FINAL TREE's (the baseline re-keyed once by the joiner at the final tree) |
+Green on the final tree that JOINER 11 named red: `voiceMechanics` (34/34, unit (5)), `presumedThings.walker` (43/43, unit (1)), `welcomeJourney`.
+
+THE PHONE CENSUS'S ROWS (`ROUTE_BASELINE` of `phoneChromeFloor.census.test.js`), old beside new, for the owner as ONE question at the final
+tree; NOTHING re-recorded:
+| route | row | recorded | measured | moved by |
+|---|---|---|---|---|
+| /create | floored | 624 | 625 | the base (red at ea155aa2ad; STATE-B: "the base's, run at e5ce0621e7") |
+| /settlements | floored | 869 | 870 | the base (the same) |
+| /realm | roots | 2 | 3 | the base (the same) |
+| /realm | floored | 496 | 497 | the base (the same) |
+| /map | roots | 2 | 3 | the base (the same) |
+| /map | floored | 496 | 497 | the base (the same) |
+| /gallery | floored | 669 | 670 | the base (the same) |
+| /terms | files | 5 | 3 (COLLAPSED) | SITE-GROUND (red at ea155aa2ad after its merge; /privacy and /refunds placed on a9b4c56beb by JOINER 11, /terms the same shape) |
+| /terms | floored | 2 | 0 | SITE-GROUND |
+| /privacy | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| /privacy | floored | 2 | 0 | SITE-GROUND |
+| /refunds | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| /refunds | floored | 2 | 0 | SITE-GROUND |
+| **/account** | floored | 107 | **103** | **LANE C** (new with unit (5): absent on 692d26669e, red alike on fcc5aa28ad) |
+
+## JOINER 12 CLOSED (written 21:13Z)
+Five units done, each pushed and its sha sent: (1) a6efa78b9a the re-key; (2) a359917911 lane A's remainder; (3) d48d17aa1c SITE-DEFECTS D;
+(4) ab3d21fbce DOORS 20; (5) 4620d99921 lane C. No conflict in any. No cure written beyond unit (1). TO THE CHAIR, for seats: LANE C's five
+anchor files and its manifest row `wordsBuildC.pins`; GROUND's `washOutlines` anchor (beside its two already with seats). FOR THE OWNER at the
+final tree: the phone census's 14 rows above. LEFT AT THE FINAL TREE (the joiner's): proseNumerics' re-key, the doc counts 215/217, the
+sovereignty census (named), the four parity pins at the rebuild, the legal version stamp. NOTED: SITE-DEFECTS D's tip carries P39 only (its
+STATE: "the Account page is untouched").
+
+### UNIT (6): THE GROUND'S LANE, AFTER THE CLOSE (the chair's messages of 21:01Z to 21:13Z, read 21:17Z; written 21:17Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 21:17:24Z) |
+|---|---|---|---|---|
+| SITE-GROUND (closed) | site-ground @ **f4f458a8c7** (the chair's last word; it holds 2091b27206 and 0b9df42f3) | **8b1a832543** | none; auto-merged `src/App.jsx`, `PrivacyPage.jsx`, `TermsPage.jsx` (each +1 line: the legal stylesheet's import; no printed literal moved, unit (1)'s row stands); `scripts/mutation-coverage-manifest.json` parses | 9 files by name, 375 passed, 2 failed, 2 skipped (379); 7 of 9 green |
+By name BEFORE (abf124ea21; `viewPages` and `viewPageGround` absent there): 7 files, 2 red (the manifest, the anchor walker). AFTER: `tests/config/viewPages.test.js`,
+`tests/components/viewPageGround.test.jsx`, `tests/config/viewGrounds.test.js`, `tests/config/pageBackgrounds.test.js`, `tests/components/washWrapper.test.jsx`,
+`tests/build/washOutlines.test.js`, `tests/design/siteGrammarSheet.test.js` GREEN; `node scripts/generate-wash-outlines.mjs --check` exit 0 before and
+after ("2 outline(s) are the generator's own (terms, privacy)"); the five legal tests 25 of 25. The two reds:
+- `tests/lint/mutationCoverageManifest.test.js` TOTALITY: `siteGrammarSheet` now has its row (GROUND's red CURED); `tests/copy/wordsBuildC.pins.test.js`
+  is still missing (LANE C's).
+- `tests/lint/negativeAssertionAnchor.walker.test.js`: `washOutlines.test.js` still 2 (now lines 79, ...; the ground's next seat), and lane C's five, as above.
+NOT READ: the ratchet's `tests/build` count the chair expects to fall by one (the file not named to this seat). THE ACCOUNT CONTROL: at abf124ea21
+(and after (6)) `src/components/AccountPage.jsx` does not mount `AccountPreferencesSection` (line 510 a comment only; no `src` file imports it). CONFIRMED.
+
+## JOINER 12 CLOSED, SECOND (written 21:17Z): the join's tip after (6) is the merge 8b1a832543 + this STATE. Units beyond (6) are a JOINER 13's.
