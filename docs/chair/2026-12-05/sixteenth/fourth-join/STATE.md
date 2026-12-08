@@ -910,3 +910,6 @@ by themselves (`CompendiumPanel.jsx`, `AccountSubscriptionSection.jsx`, `account
 **MERGE ABORTED (`git merge --abort`), the join's tip unchanged at 4681de04e7; the hunks sent to the chair.** Nothing read on a merged tree.
 
 ## JOINER 14 STOP (2): the doors' cures, a DmScreen words conflict for the chair's ruling (written 23:18Z)
+THE CHAIR'S RULING on STOP (2) (message of 23:24Z): THE JOIN'S WORDS STAND at the DM Screen (165dfa3aa's one empty line, no eyebrow, no subtitle); the doors' variants are spent; the register keeps the join's one row.
+A builder, DOORS 23, merges the join INTO the doors' cures lane, resolves the three files by this ruling and re-casts `doorsCuresCensusRows`; the chair sends its sha, which then merges here without conflict.
+Until then NOTHING is merged into the join except what the chair names. Unit (1) stands (8a11d9a605, held in 36da4bddd5).
