@@ -270,3 +270,26 @@ config's 20,000 ms. tests/security whole on the joined tree, three runs with the
 Steps 11 and 12 done. WAITING for the chair's message: step 13 (`lane/feed-cure-2026-12-06`, which cures arm (f)), step 14
 (`lane/figures-2026-12-05`), the server lane's unit 3 as its own step; then part E once (generators, build and byte ceilings,
 components, pdf).
+
+## JOINER 9 (the seventeenth chair's joiner seat; start file `docs/chair/2026-12-08/seventeenth/prompts/START-JOINER-9.txt` on the record at a55d814327)
+
+Seated 2026-12-08 15:55 UTC. HEAD at seating: c0a157a5ce9f7d31f8b5f7c38c6a67b1f9fdab63 (= the brief's). Set up: `npm ci`, unshallowed,
+the ledger ref fetched. Both lane tips equal the remote (`git ls-remote`, 15:56Z). Scratch base worktree `/home/user/wt-base`
+(detached, node_modules linked; not committed).
+
+### THE DOORS STEP, merges 1 and 2 (written 16:00Z)
+| merge | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| D-draw | doors-draw @ 87863c1aab | 009560097b | none. 51 files: 50 arrive byte-equal to the lane's tip; `scripts/mutation-coverage-manifest.json` patch-equal to the lane's diff, parses | the lane's 24 test files (every test file it adds or changes) + mutationCoverageManifest (15:56:48Z to 15:57:08Z): 25 files, 267 of 267, exit 0 |
+| T-4e | — | 285f817499 | `tests/store/customContentReaders.walker.test.js`, a comment only: the header's sentence "Its basename avoids the mutation manifest's name pattern: the row a walker of that name would owe is in a file this lane does not hold." struck. sha256 ffec9749e8dd6d59…cc4fe30 -> ca7149dcca48fe02…56bad3cd (after the hook's eslint pass, unchanged) | the file + mutationCoverageManifest: 15 of 15 |
+| D-works | doors-works @ f67d36ac37 | b8c272c0bd | ONE, `tests/components/launchLock.upsells.test.jsx` (each lane its own double of the doors' registry). ONE double kept, the works lane's (`DOORS_OPEN.names` through `tests/helpers/openDoors.js`, identical on both lanes); the draw lane's four arms (PlaceInRegionCard teaser, DeityAssignmentPanel free and lapsed renew, EventComposerDeityField) set `DOORS_OPEN.names = ['realm', 'custom-content']` (exactly the set its own double opened); its reset kept as `beforeEach(() => { DOORS_OPEN.names = null; })`; the works arm's `onTestFinished` as written. No `expect` line of either side touched. Count: 12 of 12 at the draw tip, 12 of 12 at the works tip (12 of 12 at c0a157a5ce), 12 of 12 merged. Mutants (restored, sha256 equal): the draw's PlaceInRegionCard arm unopened 1 red (that arm); the works' FaithSection arm unopened 1 red (that arm). The other 49 files equal the works tip but the manifest, patch-equal to the lane's diff (its doors' mounts row came in at D-draw, once, from DOORS 1), parses | the lane's 13 test files + mutationCoverageManifest (ended before 15:59:49Z): 14 files, 195 of 195, exit 0 |
+
+**THE FOUR PINS** (`tests/build/engineServiceStoreParity.test.js`), by name: "generate: the bundle's birth for the wire body equals the
+local core on the store's request, stamp included"; "generate: an account that may customize, with custom content turned off —
+neither side stamps"; "derive: the remote re-derivation of a store-born world equals the local one"; "regenSection: the bundle's
+passes over the wire body equal the local passes over the store-born world". RED ALIKE, 4 of 4, at c0a157a5ce (scratch), after
+D-draw, and after D-works. The stale bundles' (the base's): NAMED for the rebuild at the final tree (W-138). The merges add none.
+
+### Next (JOINER 9)
+WAITING for the chair's message with D-cures, D-guide, D-doors (their closed tips, in its order). Then the one set of runs after
+the fifth merge (the start file's list), first paint and the Account page's load at c0a157a5ce and at the joined tree.
