@@ -622,3 +622,54 @@ title; restored, sha256 2ceddd106a049c57 before = after, 14/14. RED FIRST: `test
 on 0b9df42f3: TOTALITY red, naming only `tests/design/siteGrammarSheet.test.js`; after: 10/10. The 26 files that read
 the manifest or the sweep: base 8 red, tip 7 red, the same seven (prose/edge-bundle freshness, past-EOF citations,
 the shipped corpus reading: none names a file of this lane).
+
+### THE CHAIR'S ACCEPTANCE OF UNIT 1a, AND UNIT 1b RULED (2026-12-08, recorded whole)
+
+UNIT 1a ACCEPTED AS BUILT at 2091b27206 (the joiner merges the lane at that sha). The two points the code forbids are
+accepted as named and stand in "HOW A VIEW LISTS ITS PAGES": a frame, the players' link and a dead address share
+`frame`; an entry id missing from the index is named `entry`.
+
+UNIT 1b, `generate`, RULED (NOT BUILT; the ground's lane adds no entry):
+1. THE PAGE NAMES: `first`, `basic`, `advanced`, `settlement` (the wait and a made settlement under one name).
+   `viewPage` takes `wizardMode` and `settlement` for `generate`, the two values App already subscribes to; no new
+   subscription. (Measured: GenerateWizard.jsx:341 no mode and no settlement = the first screen; :386 a mode and no
+   settlement = the form, its busy state being local `generating`; a settlement = the reveal (`pipelineRevealActive`)
+   or the made settlement. No `custom` mode is reachable in the UI.)
+2. THE FLOW GUARD: a flow page takes the wash ONLY when a `pages` entry names it; a whole-view entry never washes the flow.
+3. THE PAINTING UNDER A FORM STAYS THE MODE'S SCENE, as today; the painting fields stay today's for every page; the
+   preload does not move. `create` is the paper's outline name only (Create's lane adds it to `WASH_NAMES`), never a
+   painting. FOR THE OWNER, one line: the sample's pictures showed Create's forms over the first screen's painting;
+   the product keeps the chosen mode's scene under them.
+4. THE ARMS: the names under the five store states; an entry `{ pages: { basic, advanced } }` washes the two forms and
+   leaves `first` and `settlement` field for field; the equality table green with no entry added; App's first render
+   with the mode `basic`.
+5. NO ENTRY IS ADDED by the ground's lane. Create's own lane lists its two forms.
+Measured for the builder: with a form on the wash the wrapper is `parchment-bg page-bg is-flow page-wash`;
+siteWash.css's `.page-wash.page-bg.parchment-bg` (3 classes) beats index.css's `.page-bg.is-flow` (2): the 0.62 veil
+replaces the flow's 0.49/0.56; main loses its padding, so the form's column (PAGE_MAX, `padding: SP.xl 0`) moves into
+`.sg` (Create's lane).
+
+### SITE-GROUND 4: CLOSE, AND THE RESUME PLAN
+
+The chair's order (2026-12-08 ~21:02 UTC) reached this seat after units 3b and 3 were already built and in a push;
+they stand as recorded above (3b 4b92fe2ea, 2 0b9df42f3, 3 3b3ef6768). The unit 4 measure begun was stopped
+unrecorded; its two numbers already taken are listed for the owner below, not as a finished unit.
+FOR THE OWNER'S SIGNING (a figure that rises; signed by no one here): production build, base ef60705866 beside tip
+2091b27206 (part 3's layout and unit 1a together): first paint (the 9 js and css files index.html names) 1,240,678 ->
+1,241,440 bytes raw (+762), 394,190 -> 394,460 gzip (+270); every js and css file 26,719,293 -> 26,744,260 raw
+(+24,967), 8,565,544 -> 8,569,770 gzip (+4,226). (`python3` over each `dist`; not yet the house's own size gate.)
+
+RESUME PLAN, in the chair's order:
+1. 3b, WHAT IS LEFT OF IT: the ratchet in `tests/build` now counts 30 against 29 on this lane (washOutlines cured,
+   4b92fe2ea); the other root above the bank is `tests/build/accountGalleryLazy.test.js` (DOORS 14), not this lane's:
+   say so to the chair rather than cure it. STILL RED AND THIS LANE'S: `tests/lint/negativeAssertionAnchor.walker.test.js`
+   names `tests/build/washOutlines.test.js` lines 78-79 (two bare `not.toContain`/`not.toMatch`): anchor each as the
+   walker's message says (a positive assertion on the same collection beside it), red first by name, then green.
+2. 1b: build as ruled above, in `src/config/pageBackgrounds.js` (`viewPage` for `generate`; the guard) and the arms in
+   `tests/config/viewPages.test.js` and `tests/components/viewPageGround.test.jsx` (store state through `makeState`);
+   regenerate nothing; the equality table `tests/config/viewPages.today.json` must stay green unchanged.
+3. 3: DONE (3b3ef6768); nothing left but to see the sweep's line 169 in the next full sweep.
+4. 4: the scroll cost (`node <tools>/scrollCost.mjs --base http://localhost:4181|4182 --route /terms|/privacy
+   --width 1440|390 --runs 3`, base ef60705866 beside tip, ALONE on the machine: STOP if dropped frames pass twice the
+   base's worst); part 3's gates by name (`npx vitest run $(cat <tools>/gates.txt)`, base beside tip); then
+   `git fetch origin lane/fourth-join-2026-12-06`, merge its tip (692d26669e when last fetched), gates again, say its sha.
