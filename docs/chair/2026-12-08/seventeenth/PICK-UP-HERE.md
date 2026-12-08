@@ -164,6 +164,9 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | FEED-CURE 9 | session_019yED1NYtYWbtwE6zpAwefr |
 | ENGINE CHECK 2 | session_019yED1SfZVYkA9H2JofiTkz |
 | WORDS-BUILD A2 | session_019yED1S2a1tWZkVdtA8rJyz |
+| SITE-GROUND 2 | session_019yED1QNfwv7Q4rjV1LBVo8 |
+| REBUILD-GUARD 2 | session_019yED1Sg9DmqoKzhYneMkzb |
+| REBUILD-GUARD 3 | session_019yED1NwLAKvbDjqUWU1yKB |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -172,6 +175,17 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 - WORDS-BUILD A stopped at its line (90c5b6f73c); A2 is seated on it. WORDS-BUILD B is at its line; B2 is seated
   when B closes and takes the Privacy page's rows by message. DOORS 18's last unit is accepted and joins as
   D-debts (3) after the joiner's runs end (T-33).
+- THE CONTEXT LINE (T-34): A SEAT CANNOT SEE THE PLATFORM'S COUNT, AND EIGHT SEATS RAN PAST 300,000 (one to
+  512,000). From here a seat's prompt says 120,000 by its own estimate, and THE CHAIR READS THE PLATFORM'S COUNT AT
+  EACH CHECK-IN: `list_events` on the seat, kinds ["assistant"], limit 4, the field `cache_read_input_tokens`; at
+  250,000 the seat finishes the unit in hand and closes.
+- CLOSED OR CLOSING ON THAT RULE (T-34): SITE-GROUND 1 (parts 1 and 2 accepted; SITE-GROUND 2 has part 3 and ALL
+  the legal pages' words); REBUILD-GUARD 1 (`STOP` at 1d81836a5d, the tool and the pins accepted; REBUILD-GUARD 3
+  has the plants and part 2; REBUILD-GUARD 2 counts sizes and hues); VEIL-FIND 1, DOORS CHECK 1, DOORS CHECK 2
+  (each closes with its words and NOT READ rows: a successor is seated from each close); JOINER 9 (its runs end,
+  the reds by name, then JOINER 10).
+- OWED WHEN WORDS-BUILD B CLOSES: its tip, by message, to SITE-GROUND 2 (session above), who waits for it before
+  it touches a legal file.
 
 ### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
 
@@ -179,13 +193,16 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 |---|---|---|---|
 | DOORS CHECK 1 (reader) | `prompts/START-DOORS-CHECK-1.txt` | SEATED 17:24 UTC (T-30) | the join at 1aeee92d6a |
 | DOORS CHECK 2 (reader) | `prompts/START-DOORS-CHECK-2.txt` | SEATED 17:24 UTC (T-30) | the same |
-| REBUILD-GUARD 2 (the count for waves 2 and 3) | `prompts/START-REBUILD-GUARD-2.txt` | REBUILD-GUARD 1 has pushed its proof tool | the guard lane's tip |
+| REBUILD-GUARD 2 (the count for waves 2 and 3) | `prompts/START-REBUILD-GUARD-2.txt` | SEATED 18:07 UTC (T-34) | `lane/rebuild-census-2026-12-08`, cut from the guard lane at 1e343d9f76 or its tip |
 | WORDS-BUILD C2 | `prompts/START-WORDS-BUILD-C2.txt` | SEATED 17:34 UTC (T-31) | `lane/words-build-c-2026-12-08` at b58a9d915d |
 | FEED-CURE 9 | `prompts/START-FEED-CURE-8.txt`, with its seating prompt's order | SEATED 17:42 UTC (T-31) | `lane/feed-cure-2026-12-06` at 776ad717c9 |
 | DOORS 17 (the pictures) | `prompts/START-DOORS-17.txt`, to be amended for the rebuilt pages | AFTER THE REBUILD'S WAVES HAVE JOINED (T-18); the measuring tool is `docs/chair/2026-12-05/sixteenth/doors/tools/markContrast.mjs` | the final tree |
 | ENGINE CHECK 2 (reader) | `prompts/START-ENGINE-CHECK-2.txt` | SEATED 17:49 UTC (T-32) | a scratch merge of the join at 1aeee92d6a with the cure at 37afa81694, two conflicts resolved as T-32 rules |
 | WORDS-BUILD A2 | `prompts/START-WORDS-BUILD-A.txt`, with its seating prompt and its predecessor's STATE | SEATED 18:00 UTC (T-33) | `lane/words-build-a-2026-12-08` at 90c5b6f73c |
-| WORDS-BUILD B2 | `prompts/START-WORDS-BUILD-B.txt`, with its seating prompt; the Privacy page's by-message rows and T-33's three rows by message (the chair's private file, parts 18c and 18d) | when WORDS-BUILD B closes | `lane/words-build-b-2026-12-08` at its tip |
+| a successor of WORDS-BUILD B | `prompts/START-WORDS-BUILD-B.txt`, with its seating prompt | ONLY IF B's close leaves rows that are not legal rows (T-34: the legal pages' words went to SITE-GROUND 2) | `lane/words-build-b-2026-12-08` at its tip |
+| SITE-GROUND 2 | `prompts/START-SITE-GROUND-1.txt`, with its seating prompt; the legal rows by message (the chair's private file, parts 18c and 18d) | SEATED 18:06 UTC (T-34) | `lane/site-ground-2026-12-08` at 27c7849f4e |
+| REBUILD-GUARD 3 | `prompts/START-REBUILD-GUARD-1.txt`, with its seating prompt | SEATED 18:09 UTC (T-34) | `lane/rebuild-guard-2026-12-08` at 1d81836a5d |
+| JOINER 10 | `prompts/START-JOINER-9.txt`, with its seating prompt and JOINER 9's STATE | when JOINER 9 closes (T-34) | `lane/fourth-join-2026-12-06` at its tip; first merge D-debts (3) at 42626583b7 |
 
 A reader is seated as the first wave's reader was (the reader's effort, its own new branch cut from the tree it reads,
 its files only under its own folder). READER CLOSE 19 (the feed's reader, `prompts/START-READER-CLOSE-19.txt`) is

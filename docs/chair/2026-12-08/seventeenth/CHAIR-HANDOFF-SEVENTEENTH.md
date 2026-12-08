@@ -923,3 +923,51 @@ otherwise.
   - SITE-GROUND 1 pushed "HOW A PAGE TAKES THE GROUND" (nine steps) at 27c7849f4e and waits for the guard lane's
     sha. REBUILD-GUARD 1 began its first push at 17:58 UTC (read in its events); its context is past 430,000 by the
     platform's count. SERVER-VEIL 9 waits on its last jobs (read in its events at 17:53 UTC).
+
+- **T-34 THE CONTEXT LINE WAS OVERRUN ON EIGHT SEATS: THE RULE FROM HERE, THE SUCCESSORS, THE GUARD LANE'S CLOSE
+  (written 18:10 UTC).**
+  - THE FAULT IS THE CHAIR'S. Rule 14's line (a lane stops at about 300,000) was given to each seat as a figure of
+    its own estimate, and a seat cannot see the platform's count. READ FROM EACH SEAT'S EVENTS between 17:53 and
+    18:08 UTC (the platform's count of what the seat reads from its cache each turn): VEIL-FIND 1 512,000;
+    WORDS-BUILD B 465,000; REBUILD-GUARD 1 435,000; SITE-GROUND 1 419,000 (its own estimate was 150,000);
+    DOORS CHECK 1 384,000; DOORS CHECK 2 339,000; JOINER 9 312,000; SERVER-VEIL 9 225,000. WORDS-BUILD A was not
+    read; it said over 300,000 by its own estimate when it stopped.
+  - THE RULE FROM HERE. (i) A seat's prompt gives its line as 120,000 BY ITS OWN ESTIMATE. (ii) The chair reads the
+    platform's count at each check-in (`list_events` on the seat, the assistant's turns, a page of four, the field
+    `cache_read_input_tokens`) and tells a seat at 250,000 to finish the unit in hand and close. (iii) A seat's own
+    figure is never taken for the platform's.
+  - DONE AT ONCE. SITE-GROUND 1 is CLOSED at parts 0, 1 and 2 (27c7849f4e, ACCEPTED, with its section "HOW A PAGE
+    TAKES THE GROUND": nine steps; it names that `src/App.jsx` is at its 600-line ceiling, so a page is listed in
+    `src/config/pageBackgrounds.js` and its own imports alone, and that the phone positions of Pricing's and the
+    Gallery's paintings now apply, so those two lanes look at 390 and say which position they keep). The three
+    readers over the line (VEIL-FIND 1, DOORS CHECK 1, DOORS CHECK 2) are told to push, finish only the unit in
+    hand, and close with a word for each guarantee read and NOT READ for each left, with what a successor needs.
+    JOINER 9 is told to let its runs end, send the reds by name, merge nothing more, and close with a STATE for
+    JOINER 10, who takes D-debts (3) and every later merge.
+  - THE JOINER'S REDS SO FAR (read in its events at 18:01 UTC; six of nine directories done; nothing ruled until
+    the list is whole): components 6 in 4 files (`dossierPhoneFloorAllViews` 2, `pdfCureIncomeMixServed` 2,
+    `phoneChromeFloor.census` 1, `silentFamilyRenders` 1); ui 1 (`safetyReaderBytes`); copy 2 (`voiceMechanics`,
+    step 12, ruled); hooks, store and design 0. Left to run: lint, security, lib.
+  - REBUILD-GUARD 1 CLOSED `STOP` AT 1d81836a5d (the hook's three gates green), on the chair's order. ACCEPTED AS
+    BUILT: the proof tool (75 pages at 1440 and 390, 150 pictures and texts a run, about 8 minutes; runs 6 and 7 on
+    two byte-identical builds: 150 compared, none differing in a pixel or a character; a fixed set of five pages;
+    what it does not take is in its `list`, with reasons); part 3's two pins (`tests/copy/legalTextPin.test.jsx`
+    with `tests/copy/pins/legal-terms.txt` and `legal-privacy.txt`, held to the character, re-pinned by a write
+    that fails; `tests/copy/hallWordsPin.test.jsx`). LEFT: the tool's three plants; part 2 (the count of words that
+    may only fall, drafted as an end-to-end spec, not run). ITS COUNTS BESIDE THE STUDY'S, the page's own words at
+    1440: landing 1,133 (the study 1,175), Pricing 757 (759), Guide 2,535 (2,543), About 2,877 (2,896), Terms 1,055
+    (1,077 by the study's method, which this tree reproduces exactly). THE DEFECT FOR THE SHELL'S LANE now has its
+    cause: `AccountMenu.jsx` fits the name on `fonts.ready`, which can resolve before the face has loaded.
+  - SEATED (the platform's stamps): SITE-GROUND 2 at 18:06 UTC, on the ground lane's tip, for part 3;
+    REBUILD-GUARD 2 at 18:07 UTC, on `lane/rebuild-census-2026-12-08` cut from the guard lane, for the count of
+    sizes and hues, its mode in a file of its own beside the tool; REBUILD-GUARD 3 at 18:09 UTC, on the guard lane,
+    for the three plants and part 2. RULED FOR PART 2: it is timed before it lands; under three minutes added to
+    the end-to-end job it lands whole; else the chair gets the time and the smallest cut, the pages the rebuild's
+    waves touch first.
+  - THE TWO LEGAL PAGES: THEIR WORDS AND THEIR LAYOUT ARE IN ONE LANE, THE GROUND LANE, WORDS FIRST. Two lanes
+    changing the same two files would meet as conflicts inside legal text at the join. So SITE-GROUND 2 merges the
+    guard lane (the pin) and then, on the chair's message, the tip of WORDS-BUILD B's lane, which already carries
+    the fifth ruling's legal rows; it re-casts the pin once and proves that the pin's diff is those rows and
+    nothing else; it builds the Privacy page's by-message rows and T-33's two as words, the pin moving in the same
+    commit; only then the layout, with no word changed. The pin's diff is the owner's old-beside-new for those
+    pages. NO SUCCESSOR OF WORDS-BUILD B TAKES LEGAL ROWS: the pick-up file's row for one is changed to say so.
