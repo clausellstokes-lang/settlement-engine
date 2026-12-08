@@ -5,7 +5,9 @@ Branch: `lane/site-defects-d-2026-12-08`. Base: the words lane A, `lane/words-bu
 `41a47510404003d4bf2274b4a0247ec6efd3c369` (`git rev-parse HEAD` at the start: that sha).
 Unit: **P39 only** (by the seating prompt; P40 is not this seat's, the Account page is untouched and unmeasured).
 
-## STATE (2026-12-08T18:57Z): MEASURE PUSHED, CURE NEXT
+## STATE (2026-12-08T19:08Z): P39 BUILT
+
+Measure pushed at `0abe18a5b47e9a0228212dd4bf7b88ed0900fec8`; the cure is the commit headed `SITE-DEFECTS D BUILT`.
 
 ### Measure (CONFIRMED by reading at the base, and by execution where said)
 
@@ -32,7 +34,7 @@ Unit: **P39 only** (by the seating prompt; P40 is not this seat's, the Account p
    tests/lint/presumedThings.widened.register.json (holds "Pick a mode to forge another."), read by
    tests/lint/presumedThings.walker and tests/generators/r3cRekeyedLinesTrue. No existing test covers the dialog.
 
-### The cure as it will be built (no word, no new state hook)
+### The cure as built (no word, no new state hook; `src/components/GenerateWizard.jsx` only)
 
 - The mode click goes through `requestExit(newMode)`: the same test of "unsaved", the same `pendingExit`.
 - `pendingExit` carries the clicked mode's id (`'basic' | 'advanced'`) beside `'back' | 'new'`: the mode must be held
@@ -65,7 +67,28 @@ pre-existing and in another file: tests/lint/presumedThings.walker ARM 1, the li
 `src/components/generate/PlaceInRegionCard.jsx :: house: library :: "No campaigns yet. Create one in the Library,
 then return here."` (the words lane's file, not this lane's).
 
+### At the tip (CONFIRMED by execution)
+
+- The red test: **4 passed (4)**.
+- The plant: `onModeChange={requestExit}` → `onModeChange={doExit}` (the click skips the question): **1 failed |
+  3 passed (4)**, the UNSAVED arm at `getByRole('dialog')`. Restored byte for byte: sha256
+  `9d560e7898812b31a28daa1de253c6e9b81f91758807cea3f82600788b5fe208` before and after.
+- The 31 reader tests by name: Test Files 1 failed | 29 passed | 1 skipped (31); Tests 1 failed | 250 passed |
+  5 skipped (256): identical to the base, the same pre-existing red (presumedThings ARM 1, PlaceInRegionCard.jsx).
+- eslint on the two changed files: exit 0.
+- No string of the file is added, removed or changed: the dialog's title, body and both confirm labels are the
+  same literals, once each.
+
+### What a person no longer sees (for the owner's veto)
+
+A signed-in person with an unsaved draft who picks Basic or Advanced under "Or start a new settlement" no longer
+loses the draft at once: they are asked "Leave this draft?" with "Discard and start new" and Cancel, as New asks.
+Saved, anonymous, or no settlement: unchanged.
+
+### Counts lowered
+
+None.
+
 ### Next
 
-The cure in `src/components/GenerateWizard.jsx`; the red test green at the tip; a plant; the reader tests above
-by name, base beside tip.
+Nothing in this unit. The close is sent to the chair.
