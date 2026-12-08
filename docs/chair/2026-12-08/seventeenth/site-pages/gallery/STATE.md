@@ -345,4 +345,31 @@ names `REACTION_LABELS`, top three as the card's summary; terrain `TERRAIN_LABEL
 listed WHOLE in `f80dcc145` (TEMPORARY). Gates: viewGrounds, pageBackgrounds, washOutlines, washWrapper,
 siteGrammarSheet: 76 + 11 passed. NO "every other page" proof on this tree.
 (d) THE PICTURES: `824d5e3f3`, twelve frames and a README under `pictures/` (`tools/pictures.mjs`).
-(e) THE PROOFS: NOT BEGUN; they wait for the join's scoped form.
+(e) THE PROOFS: NOT BEGUN; they wait for the join's scoped form (see the STOP below).
+
+### SITE-PAGE GALLERY 2 STOP <(e), the proofs: they wait for the join's scoped form>
+
+The seat stops at its context line with (a) to (d) pushed. BUILT: the guards, the composition (layout, words), the
+outline, the TEMPORARY whole listing, the pictures (`824d5e3f3`, sent to the chair). LEFT, BY LETTER, for a successor:
+- (c) finish: when the chair sends the join's sha holding `export function viewPage` in `src/config/pageBackgrounds.js`:
+  `git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD` (keep both sides of `WASH_NAMES` and
+  `VIEW_GROUNDS` on a conflict, then `node scripts/generate-wash-outlines.mjs` and `--check`); REPLACE the TEMPORARY
+  line (`f80dcc145`) by `gallery: Object.freeze({ pages: Object.freeze({ list: Object.freeze({ wash: 'gallery', width:
+  'working' }) }) }),`; run `tests/config/viewPages.test.js` and `tests/components/viewPageGround.test.jsx` with the
+  recipe's gates.
+- (e) THE PROOFS on that tree: every other page of the view (a hub, a frame `/gallery/dunham`, the players' link) and
+  of the site equal to the pixel, base `2cba2da58` beside tip, at 1440 and 390 (the proof tool, `rebuild-guard/tools/
+  proofPages.mjs`); off the paper 0 at both widths with its plant (`site-ground/tools/offPaper.mjs`, served with
+  `tools/withMockBackend.mjs` for the listed state); scroll and print base beside tip (`scrollCost.mjs`,
+  `printMeasure.mjs`; where the base's page is shorter than two screens, hold the tip against `/terms` and `/pricing`
+  in the same run); the walkers by name before and after (`uiA11yContract.walker`, `doorSites.walker` with its count of
+  sites, `doorMounts.walker`, `contrast`, `pageClashCensus.walker`); NO HUB MOVES (the hubs render `GalleryCard` and
+  `GalleryHubPage`, neither changed: prove it by the pixel).
+- (f) THE MEASURES beside the sample's (`MEASURES.md` rows, grep only), FOR THE OWNER'S SIGNING (nothing yet), the
+  pictures removed in a commit of their own, close `SITE-PAGE GALLERY BUILT <sha>`.
+Tools: `tools/pictures.mjs` (four previews: base plain 4181, tip plain 4182, base configured 4183, tip configured 4184;
+configured = `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e
+VITE_E2E_LOCAL_DATA=false npm run build -- --mode e2e`; Chromium at `/opt/pw-browsers/chromium`).
+REDS NOT THIS LANE'S (said once): `presumedThings.walker` (2), `safetyReaderBytes` (1), `mutationCoverageManifest`
+(siteGrammarSheet's row), and those the first seat listed; on the join, `moduleScopeCwdRatchet` and the
+negative-assertion walker on `washOutlines.test.js` (the ground's lane cures both).
