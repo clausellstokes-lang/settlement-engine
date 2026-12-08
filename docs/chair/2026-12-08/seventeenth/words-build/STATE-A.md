@@ -53,7 +53,26 @@ THE OWNER'S LIST, page (ii):
 | The unlisted link's bar | N4 | ... shows the town as it changes. Listing the town in the gallery ... | 13 | ... shows the settlement as it changes. Listing it in the gallery ... | 12 |
 | Gallery, the filter's heading | S5 | Tier | 1 | Size | 1 |
 
-NEXT: (iii) the Compendium (A23) and the search descriptions (A24, A25, N8).
+### (iii) The Compendium and the search descriptions: BUILT e956a2e8f4, CONFIRMED (executed)
+
+Rows A23 (`RegistryHubs.jsx:151`; the mark stays at the sentence's end; `doorsGuideRegistryHubs.test.jsx:26`'s constant re-cast to the new sentence and to nothing else), A24 (`seo.js:75`), A25 (`seo.js:83-84`, both forms), N8 (`seo.js:33`; the comment above it gave the old length, "152 characters": now "116 characters", its count only). Plant: a word appended after A23's sentence reds `doorsGuideRegistryHubs` (2 of 2); restored, sha256 equal (c17ec2107f250eb2). `seo.js` is first-paint eager: every changed description is shorter, so its bytes FALL; no size gate run (T-2), nothing to sign.
+
+GATES, before (bbd872d62b) and after, 38 entries by name (`tests/copy` whole; every test file that reads `RegistryHubs` or `seo.js`, found by search; `doorsGuideSites`, `sellingDoors`, `sellingDoorsPricingPage`, `doorSites.walker` (the guide table names `RegistryHubs.jsx`, the selling table `seo.js`); the lint walkers; `prerenderRoutes`, `metaShell`, `sitemap`): 56 files, 585 tests; before 4 failed, after 4 failed, the same by name and message, the base's: `voiceMechanics` 2, `presumedThings` 1 (`PlaceInRegionCard.jsx`), `presumptionClasses` 1 (A9, asked).
+
+T-31: no hit moved (A23's "forged" is not read; `seo.js` is outside the walk).
+
+PROOF: `proof-A.mjs`: A23 :151, A24 :75, A25 :83, N8 :33, "every built row proven".
+
+THE OWNER'S LIST, page (iii):
+
+| Page | Row | Old | words | New | words |
+|---|---|---|---|---|---|
+| Compendium, the living world's lead | A23 | The generator builds a town in seconds; the living world then runs the region for years. [mark] | 16 | A settlement is forged; the living world then runs its region for years. [mark] | 13 |
+| Create's search description | A24 | Generate a living tabletop-RPG settlement in seconds: economy, factions, NPCs, institutions, and history, ready for the table. | 17 | Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table. | 15 |
+| Pricing's search description (both forms) | A25 | SettlementForge pricing. Generate and save settlements for free, or unlock ... | 10 | SettlementForge pricing. Forge and save settlements free, or unlock ... | 9 |
+| The site's default search description | N8 | SettlementForge generates living tabletop-RPG settlements with economies, factions, NPCs and history, then simulates them as a world that keeps running. | 21 | Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running. | 16 |
+
+NEXT: (iv) merge the join's tip, the gates, both walkers, the close.
 
 **WORDS-BUILD A2 STOP A1** (the chair's word of about 18:40 UTC: the platform counted the seat's context near its line; finish the group in hand, start no new one). RULED-10 on Create and the buying flow BUILT (146226a547, 20ece066cd); the landing's, the Compendium's, the search descriptions' and the Gallery's rows LEFT (table below). Both walkers by name on 20ece066cd: presumed-things 42 of 43 (the one red the join's `PlaceInRegionCard.jsx` line), style law 20 of 20.
 
@@ -100,8 +119,8 @@ Per file, rows out and in: GenerateWizard.jsx 0 out, 3 in; WizardOutputToolbar.j
 | A3 | BUILT (A3) e6ac990e7c | `src/components/HomeHero.jsx:340` to "Pick a size and forge a settlement, from thorpe to metropolis." |
 | A18 | BUILT (A3) e6ac990e7c | `src/copy/en.js:1720` (`footer`) to "A whole settlement from the simulator. Yours is forged in about eight seconds." |
 | N1 | BUILT (A3) e6ac990e7c | `src/copy/landing.js:110` "towns" to "settlements" |
-| A23 | LEFT | `src/components/compendium/RegistryHubs.jsx:151` to "A settlement is forged; the living world then runs its region for years." (the mark stays at its end); re-cast only `tests/components/doorsGuideRegistryHubs.test.jsx:26`'s constant |
-| A24, A25, N8 | LEFT | `src/lib/seo.js:75`, `:83-84`, `:33`; pins `tests/components/sellingDoors.test.jsx:284, :290` |
+| A23 | BUILT (A3) e956a2e8f4 | `src/components/compendium/RegistryHubs.jsx:151` to "A settlement is forged; the living world then runs its region for years." (the mark stays at its end); re-cast only `tests/components/doorsGuideRegistryHubs.test.jsx:26`'s constant |
+| A24, A25, N8 | BUILT (A3) e956a2e8f4 | `src/lib/seo.js:75`, `:83-84`, `:33`; pins `tests/components/sellingDoors.test.jsx:284, :290` |
 | N2 (two halves, ONE commit), N3, N4 | BUILT (A3) aa686f9a45 | `src/components/ShareToGallery.jsx:656` with `src/components/HowToUse.jsx:440` (that sentence only; `aboutCurrent.test.jsx` green before and after, not re-cast); `ShareToGallery.jsx:509`; `src/components/gallery/UnlistedShareBar.jsx:66`; pin `tests/components/doorsGuideShareCanon.test.jsx:64` |
 | S5 | BUILT (A3) aa686f9a45 | `src/components/gallery/GallerySidebar.jsx:81` "Tier" to "Size"; pins `tests/ui/gallerySidebarRestore.test.jsx:35, :39` |
 | A2, D1, D9, D10, the dead keys | NOT BUILT | RULED-10 section 4 |
