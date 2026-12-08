@@ -76,9 +76,7 @@ export const en = Object.freeze({
     note:       'Free anonymous generations are capped at town size. Sign in to push further.',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
-      headline:     'Most generators roll on a table.',
-      headlineAccent: 'This one simulates.',
-      deck:         'First settlement or hundredth: the pieces explain each other.',
+      headline:     'The town is simulated, so each piece explains the others.',
       ctaTemplate:  'Forge a {tier} →',
       // ⛔ THE ANON ALLOWANCE IS TWO BUCKETS, NOT THREE INTERCHANGEABLE RUNS.
       // lib/anonGenCounter.js splits it into DEFAULT_DAILY_FULL_CAP (1 full

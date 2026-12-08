@@ -91,8 +91,8 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
     const hero = page.getByLabel('Anonymous settlement generator');
     await expect(hero).toBeVisible();
     await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(hero.getByRole('heading', { level: 1 })).toContainText(/Forge a settlement|Most generators roll/i);
-    await expect(hero.getByText(/Every street, every faction|pieces explain each other/i)).toBeVisible();
+    await expect(hero.getByRole('heading', { level: 1 })).toContainText(/Forge a settlement|The town is simulated/i);
+    await expect(hero.getByText(/Every street, every faction|each piece explains the others/i)).toBeVisible();
   });
 
   test('hero exposes one anonymous size, Town, and no other', async ({ page }) => {

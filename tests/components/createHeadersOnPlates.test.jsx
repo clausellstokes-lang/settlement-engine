@@ -144,9 +144,9 @@ describe('the configuration before generation: no bare text on the painting', ()
     for (const must of [
       'Create a settlement',
       'Character', 'Pick a settlement archetype to shape it in one tap',
-      '1 · Foundations', 'size, route, culture: the essentials',
-      '2 · Institutions, services & trade', 'force or forbid specifics', 'nothing forced or forbidden yet',
-      'Place in Region', 'Ready to generate',
+      'Foundations', 'size, route, culture: the essentials',
+      'Institutions, services and trade', 'force or forbid specifics', 'nothing forced or forbidden yet',
+      'Place in Region', 'Your settings',
     ]) {
       expect(visited, `the render never drew "${must}"`).toContain(must);
     }

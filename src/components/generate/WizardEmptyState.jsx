@@ -17,7 +17,7 @@
  * Instant World premium card was earlier unmounted the same way (C1r-d).
  */
 
-import { BORDER, CARD, GOLD, INK, BODY, sans, serif_, SP, FS, LANDING_MAX } from '../theme.js';
+import { BORDER, CARD, GOLD, INK, sans, serif_, SP, FS, LANDING_MAX } from '../theme.js';
 import HomeHero from '../HomeHero.jsx';
 import { ModeSelector } from './ModeSelector.jsx';
 import PageHeader from '../primitives/PageHeader.jsx';
@@ -42,11 +42,8 @@ export function WizardEmptyState({
   const modeSection = (
     <>
       <h2 style={{ margin: 0, fontFamily: serif_, fontWeight: 600, fontSize: FS.xl, color: INK, lineHeight: 1.2 }}>
-        Want full control?
+        For full control, pick a mode below.
       </h2>
-      <p style={{ margin: `${SP.xs}px auto 0`, maxWidth: 480, fontFamily: serif_, fontStyle: 'italic', fontSize: FS.sm, color: BODY, lineHeight: 1.55 }}>
-        Use one of the modes below.
-      </p>
       {/* No mode is selected on this landing, so no card is active — ModeSelector
           reads `mode` as undefined. */}
       <ModeSelector mode={undefined} onModeChange={setWizardMode} />
