@@ -491,3 +491,12 @@ lane's STATE-B gate list by name: the door walkers (`doorSites`, `doorMounts`), 
 - `tests/copy/voiceMechanics.test.js` 2 of 33: `src/components/gallery/CampaignStatePanel.jsx` bang 0 -> 2 (WORDS-BUILD C's row, T-23).
 - `tests/components/phoneChromeFloor.census.test.js` 1 of 9 (registry rows): /create floored 624 -> 625, /settlements 869 -> 870, /realm and
   /map roots 2 -> 3 and floored 496 -> 497, /gallery 669 -> 670 (STATE-B: "the base's, run at e5ce0621e7"). NOT SIGNED; they stay red by name.
+
+### UNIT (ii): THE PHONE CENSUS'S LIVE-ROUTE FLOOR, SIGNED (written 19:50Z)
+`tests/components/phoneChromeFloor.census.test.js`, the anti-vacuity arm's `ROUTES.filter((r) => r.roots.length > 0).length` floor. The census
+has no door for it (a literal in an `expect`). The figure: **28 before WORDS-B, 26 after**; WORDS-B already lowered the literal (at 7e8993ff8f,
+commented "for the owner's signing"), so this unit changes ONE comment: it now cites the signing, 2026-12-08 about 19:32 UTC in the chair's
+chat, "Second I sign the two changes." The two routes that left: **`/covenant` and `/bounty`** (RULED-4 1.2; now redirects, roots 0). The file
+read by name after: 8 of 9, the floor arm green; the one red is the registry-rows arm, unchanged from unit (i), NOT SIGNED (/create,
+/settlements, /gallery floored +1; /realm, /map roots 2 -> 3, floored +1). Also moved by WORDS-B in that registry and NOT part of the signing,
+said here only: /about/what-this-is floored 7 -> 6, /about/guide 13 -> 9, /covenant and /bounty rows roots 1 -> 0 (all green, the lane's re-measures).
