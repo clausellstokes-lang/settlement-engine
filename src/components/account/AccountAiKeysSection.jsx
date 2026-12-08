@@ -108,7 +108,7 @@ export default function AccountAiKeysSection() {
   const run = async (name, fn) => {
     setBusy(name); setError(null);
     try { await fn(); }
-    catch (e) { setError(e.message || 'Something went wrong.'); }
+    catch (e) { setError(e.message || 'That did not finish. Try again.'); }
     finally { setBusy(null); }
   };
 
@@ -174,13 +174,13 @@ export default function AccountAiKeysSection() {
     // title= census (tests/domain/guidanceRegistry.walker.test.js — never-raise ceiling).
     <div style={{ border: `1px solid ${BORDER}`, overflow: 'hidden', background: CARD }}>
       <div style={{ padding: `${SP.md}px ${SP.lg}px` }}>
-        <h2 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: 0 }}>AI provider &amp; keys</h2>
+        <h2 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: 0 }}>AI provider and keys</h2>
       </div>
       <div style={{ padding: `0 ${SP.lg}px ${SP.lg}px` }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
         <p style={{ fontSize: FS.sm, color: BODY, margin: 0, lineHeight: 1.5 }}>
-          Bring your own provider key so Surveyor runs inference on your account. Your key is stored
-          encrypted, used only server-side, and never shown again after you save it.
+          Add your own provider key, and Surveyor’s AI requests run on your provider account. Your key is stored
+          encrypted and read only on the server. It is not shown again after you save it.
         </p>
 
         {error && (
@@ -239,7 +239,7 @@ export default function AccountAiKeysSection() {
               )}
               <div style={{ marginLeft: 'auto' }}>
                 <Button variant="ghost" size="sm" disabled={busy === 'probe' || health !== 'healthy'} onClick={handleProbe}>
-                  {busy === 'probe' ? 'Checking…' : (tierLabel ? 'Check again' : 'Run capability probe')}
+                  {busy === 'probe' ? 'Checking…' : (tierLabel ? 'Check again' : 'Run the capability check')}
                 </Button>
               </div>
             </div>
@@ -249,10 +249,9 @@ export default function AccountAiKeysSection() {
               <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>{probe.message}</div>
             )}
             <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
-              The check files three sample requests through your key and reads the result against
-              the same rules the app itself enforces, so what it reports is what your model did,
-              not what it says about itself. It costs no credits, though your provider does charge
-              you for the three requests.
+              The check sends three sample requests through your key and grades the answers by the
+              rules the app enforces. It costs no credits. Your provider charges you for the three
+              requests.
             </div>
           </div>
         )}
@@ -272,12 +271,12 @@ export default function AccountAiKeysSection() {
                 >
                   <option value="">Default</option>
                   {models.map((m) => (
-                    <option key={m.id} value={m.id}>{m.id} · retention: {m.retentionClass}</option>
+                    <option key={m.id} value={m.id}>{m.id}, retention: {m.retentionClass}</option>
                   ))}
                 </select>
               </div>
             ))}
-            <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Retention is your provider’s data-retention posture for that model, shown honestly.</div>
+            <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Retention is your provider’s data-retention class for that model.</div>
           </div>
         ) : hasKey && (
           <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>Verify your key to choose a model per task from the models it can access.</div>
@@ -290,8 +289,8 @@ export default function AccountAiKeysSection() {
             {[
               ['daily_token_cap', 'Daily tokens'],
               ['weekly_token_cap', 'Weekly tokens'],
-              ['daily_usd_cap', 'Daily est-$'],
-              ['weekly_usd_cap', 'Weekly est-$'],
+              ['daily_usd_cap', 'Daily cost estimate ($)'],
+              ['weekly_usd_cap', 'Weekly cost estimate ($)'],
               ['warn_pct', 'Warn at %'],
             ].map(([field, label]) => (
               <div key={field}>
@@ -311,15 +310,15 @@ export default function AccountAiKeysSection() {
               {busy === 'caps' ? 'Saving…' : 'Save caps'}
             </Button>
             <label htmlFor="ai-pause-toggle" style={{ display: 'inline-flex', alignItems: 'center', gap: SP.sm, cursor: 'pointer' }}>
-              <input id="ai-pause-toggle" aria-label="Pause all AI usage" type="checkbox" checked={paused} disabled={busy === 'pause'} onChange={(e) => handleTogglePause(e.target.checked)} style={{ accentColor: GOLD, width: 18, height: 18 }} />
+              <input id="ai-pause-toggle" aria-label="Pause Surveyor" type="checkbox" checked={paused} disabled={busy === 'pause'} onChange={(e) => handleTogglePause(e.target.checked)} style={{ accentColor: GOLD, width: 18, height: 18 }} />
               <span style={{ fontSize: FS.sm, color: paused ? RED : BODY, fontWeight: paused ? 700 : 400 }}>
-                {paused ? 'AI usage is PAUSED' : 'Pause all AI usage'}
+                {paused ? 'Surveyor is paused' : 'Pause Surveyor'}
               </span>
             </label>
           </div>
           <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
-            Caps are enforced at the edge before anything runs. Over a cap or paused, a request is
-            refused before it costs you (and nothing is charged). Blank fields mean uncapped.
+            Caps and the pause apply to Surveyor. Over a cap or paused, a Surveyor request is refused
+            before it runs, and nothing is charged. Blank fields mean no cap.
           </div>
         </div>
 

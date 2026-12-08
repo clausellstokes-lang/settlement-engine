@@ -179,15 +179,9 @@
   "src/components/PrivacySettings.jsx": [
    [
     "market",
-    "root",
-    "Anonymous market research",
-    "3317f0f84e18e01b"
-   ],
-   [
-    "market",
-    "root",
-    "Include your usage in anonymous, aggregate market research (which systems and settlement shapes players build) that may ",
-    "1011d9def0e473a6"
+    "after-base: words-2026-12",
+    "Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed",
+    "8275a63547c9e66d"
    ]
   ],
   "src/components/ShareToGallery.jsx": [
@@ -210,6 +204,18 @@
     "family",
     "Your library has",
     "d9e748dcf52cbab4"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    " The settlements in them stay in your Library.",
+    "91bcd9571c79f9cb"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "The import did not finish. Check your Library before you try again.",
+    "548ce1b13f578ee8"
    ]
   ],
   "src/components/compendium/CatalogTabs.jsx": [
@@ -1206,12 +1212,20 @@
     "c9a2b80e101e3456"
    ]
   ],
+  "src/components/primitives/AvailableAtLaunchDialog.jsx": [
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Exports open at launch. Your saved work stays in your Library.",
+    "07a3472be8c7d003"
+   ]
+  ],
   "src/components/screen/DmScreen.jsx": [
    [
     "house: library",
-    "family",
-    "Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.",
-    "2999d5f98d5744b9"
+    "after-base: site-library-2026-12",
+    "Open a settlement from the Library to show it here.",
+    "6b4073c49958532e"
    ]
   ],
   "src/components/session/SessionMode.jsx": [
@@ -1298,6 +1312,14 @@
     "fab358818812ba23"
    ]
   ],
+  "src/components/settlements/CampaignFolder.jsx": [
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    " in your Library, unassigned. The rest of the campaign is deleted with it",
+    "fe1ffd9e6115b12f"
+   ]
+  ],
   "src/components/settlements/CampaignImportPanel.jsx": [
    [
     "granary",
@@ -1315,9 +1337,9 @@
   "src/components/settlements/DestroySettlementControl.jsx": [
    [
     "house: library",
-    "family",
-    "This writes the settlement&rsquo;s destruction into its canon and cannot be undone. The dossier stays in your library, m",
-    "c7bddc311f4de38c"
+    "after-base: site-library-2026-12",
+    "This writes the settlement&rsquo;s destruction into its canon and cannot be undone. The dossier stays in your Library, m",
+    "78021194a1fc27e8"
    ]
   ],
   "src/components/settlements/LivingWorldSignalRow.jsx": [
@@ -1346,14 +1368,6 @@
     "6b4ce28d875f880f"
    ]
   ],
-  "src/components/settlements/SampleDashboard.jsx": [
-   [
-    "house: library",
-    "family",
-    "Dismiss the library note",
-    "feb39e6fa6d31abd"
-   ]
-  ],
   "src/components/surveyor/AutonomyPanel.jsx": [
    [
     "revolt",
@@ -1364,16 +1378,22 @@
   ],
   "src/components/surveyor/ConstructionPanel.jsx": [
    [
-    "house: library",
-    "family",
-    "Created as a draft save in your library.",
-    "6f68372971ffaad1"
-   ],
-   [
     "house: fishing",
     "family",
     "e.g. a hard-scarcity fishing town, high external threat, resilient…",
     "6e2076732b77f007"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Saved to your Library as a draft.",
+    "cc9d4df179c1b3ac"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge and compare",
+    "43af114b270a1472"
    ]
   ],
   "src/components/surveyor/CorpusFactoryPanel.jsx": [

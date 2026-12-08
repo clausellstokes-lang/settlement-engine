@@ -184,7 +184,7 @@ describe('TableLedgerPanel — queue ownership', () => {
     ];
 
     render(<TableLedgerPanel />);
-    fireEvent.click(screen.getByRole('button', { name: 'Let the world feel it' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Apply them' }));
     fireEvent.click(screen.getByRole('button', { name: 'Discard' }));
 
     const selection = { intentIds: ['edit.table'] };
@@ -213,7 +213,7 @@ describe('TableLedgerPanel — queue ownership', () => {
 
     expect(screen.queryByText('Only A remembers this.')).toBeNull();
     expect(screen.getByText('Only B remembers this.')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Let the world feel it' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Apply them' }));
     expect(STORE.commitPendingEdits).toHaveBeenCalledWith({
       intentIds: ['table-b'],
     });
