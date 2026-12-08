@@ -1,6 +1,6 @@
 JOIN-REDS 3 STATE. Tree: `lane/fourth-join-2026-12-06` at 23ff6b4b62 (git rev-parse HEAD: 23ff6b4b62d6f20f5c29c866cb75f0478816f116, which holds 741fe2e3c0). Branch `lane/join-reds-domain-2026-12-08`.
 
-**LATEST (21:58Z): THE NEW ONE LAID. `customContentTierGates` PIN 3 is the pin's own reading of a moved source line; re-pointed, guarantee unchanged. Next: the eight carried, then `editDeclarations`.**
+**LATEST (22:13Z): the new one laid and pushed (e0e9748cc); 2.1 governmentNameClassifiers127 laid (FIGURE). Next: 2.2 townCartographyCalibration.**
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -18,3 +18,19 @@ Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (packag
 | PIN 3 READ_PATTERNS | 4, each on `customContent` (`?.factions`, `.factions`, `['factions']`, destructured from `customContent`) | 5: the same 4 + `/\blibrary\s*\??\.\s*factions\b/` |
 | the scan's synthetic examples | 4 | 5 (+ `const e = library?.factions || [];`) |
 | PIN 3 reader set at the tip | `[]` (red) | `["src/components/settlement/EventComposer.jsx"]` (green), = ALLOWED_READERS, unchanged |
+
+## 2. THE EIGHT CARRIED (all five files alone at the tip, 22:02Z to 22:06Z: 8 red of 59, the same 8 by name as step 12 and the runs seat)
+
+History: this checkout was shallow (cut at 7087d60b7); deepened by `git fetch --deepen=3000` of the join (no longer shallow) to place by running.
+
+### 2.1 `governmentNameClassifiers127` "127-31 F3 … a file that reads a power's name holds no more short literals of a renamed word than listed"
+
+- (a) ALONE: 1 red of 6: `src/domain/display/institutionDescShown.js: 1 (listed 0)`.
+- (b) PLACED, CONFIRMED: red at aa5557707 "CL-3a: a house's description carries no church word in a town of the five cultures outside the six (38 twins, at print)" (the culture lane, unit CL, cherry-picked from f0c35d793b; an ancestor of the fourth join's first step, 751fd7806), 1 red of 6; green at its parent 51fca2a81, 6 of 6. (97f9b2e20, CL-3 tail, and its parent c9bda0b7c are both red: not the first.)
+- (c) LAID: A FIGURE. The scan, replayed on the file (the test's own `codeOf`, NAME and literal regexes), counts ONE literal: the import specifier `'./churchWordCultures.js'` (line 34), in a file whose NAME match is `nameOf(` at line 103, a local helper that reads a HOUSE's name (an institution's), not a power's. No line of the file tests a power's name for a renamed word: the file's church test is `churchWordsHeld(settlement)`, by the town's culture. THE GUARANTEE HOLDS FOR THE NEW THING, by execution: the same file's per-line guard (127-13 (2) and its 127-18/127-25 widenings) is green in the same run, 5 of 6. A ruled change (the chair's CL ruling of 2026-12-05) added the counted thing. Re-recorded nothing.
+
+| | old | new |
+|---|---|---|
+| F3 `LISTED[src/domain/display/institutionDescShown.js]` | absent (0) | 1 (the import path `'./churchWordCultures.js'`) |
+
+(A reader may lay it instead as the scan's own fault: an import specifier is not a literal tested against a name. The figure is the smaller move; either is the owner's at the final tree.)
