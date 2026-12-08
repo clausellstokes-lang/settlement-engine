@@ -33,7 +33,7 @@ THE LIVE BUILD, the migrations applied (204), the release line (`lane/join-2026-
 | DOORS 16 | `lane/doors-cures-2026-12-06` | 9383e70c8c | the Pricing page's answer on cancelling (T-4 (d) as corrected: its last sentence withheld while the Realm is closed); the mark's measuring tool committed; the small suites DOORS 12 left | `DOORS 16 BUILT <sha>` or `DOORS 16 STOP <part>` |
 | SERVER-VEIL 9 | `lane/server-veil-2026-12-06` | 95d8069f40 | L's and K's byte identity and the medians, by the committed tools; units H, I and J by message once the private file is here | `SERVER-VEIL 9 PROVEN <sha>` or `SERVER-VEIL 9 STOP <step>` |
 | FEED-CURE 8 | `lane/feed-cure-2026-12-06` | 9da72605bf | the three registers moved with their code; H4's measure (T-5); the plants as sweep entries; the walkers' rule | `FEED-CURE 8 BUILT <sha>` or `FEED-CURE 8 STOP <part>` |
-| ENGINE-CURE 3 | `lane/engine-cure-2026-12-06` | 88d7ad9af4 | the re-roll says every failure (T-3); the lane's own gates | `ENGINE-CURE 3 BUILT <sha>` or `ENGINE-CURE 3 STOP <part>` |
+| ENGINE-CURE 3 | `lane/engine-cure-2026-12-06` | 88d7ad9af4 | the re-roll says every failure (T-3); the lane's own gates; the cost of one call, measured for the owner's decision on the cap (its seating prompt's part 3, T-11) | `ENGINE-CURE 3 BUILT <sha>` or `ENGINE-CURE 3 STOP <part>` |
 | READER CLOSE 18 | `lane/reader-close-o-2026-12-08` (new, from f31695be17) | the figures at f1c9f785c9 | R18: unit 6 of the figures, five guarantees | `R18 STANDS`, `R18 AMEND` or `R18 REFUSE`, per guarantee |
 | SITE-WORDS 10 | `lane/site-words-9-2026-12-06` | ad3f59d345 | the site's frame, tables only; the places that say "early access" (W-167) | `SITE-WORDS 10 BUILT <sha>` or `SITE-WORDS 10 STOP <part>` |
 
@@ -42,6 +42,22 @@ stand.
 
 EACH SEAT'S BRIEF is `prompts/START-<SEAT>.txt` beside this file, with `COMMON-SEVENTEENTH.md` (T-9). AFTER THE DOORS' FIFTH
 MERGE one seat takes every doors picture and measures every mark on the joined tree (T-6 as amended).
+
+THE NINE WERE SEATED between 15:54:29 and 15:54:51 UTC on 2026-12-08 (the service's own stamps), as children of the
+chair's session session_019yED1SKqbHW8cJMgVvEVp3, each from its start file at the record's tip a55d814327 (T-11). A
+chair on another account cannot reach them: it reads each lane's tip and STATE and seats successors.
+
+| seat | its session |
+|---|---|
+| JOINER 9 | session_019yED1P1EK6gKfoPSoXHWkw |
+| DOORS 14 | session_019yED1P6nBv9UxqhjyLpTN8 |
+| DOORS 15 | session_019yED1S77ceJjcQMEHJ72Cy |
+| DOORS 16 | session_019yED1NRBSaTSUHBeZt8sJg |
+| FEED-CURE 8 | session_019yED1RZv9bf3NrPa4VJYqt |
+| ENGINE-CURE 3 | session_019yED1PpLFaZYHAT4cm3qd1 |
+| SERVER-VEIL 9 | session_019yED1R8yxUWGS3tYjf2fgi |
+| READER CLOSE 18 | session_019yED1SfzYFVzpTVjtHJoos |
+| SITE-WORDS 10 | session_019yED1Poty8L82cajDdue58 |
 
 ### THE LINE FROM HERE
 The doors joined and read once; the doors' reader and the engine's second reader on that tree; the feed's reader, then
@@ -52,7 +68,11 @@ four shards, the release line moved by fast-forward, CI on pull request 75, its 
 
 ## The owner: what is with him now
 1. The private hand-over file, asked for in this chat.
-2. The section re-roll's cap (T-3): his alone. The chair's advice is 2 MiB for that one operation.
+2. The section re-roll's cap: his alone (security posture and cost). The chair's first advice, 2 MiB for that one
+   operation, is WITHDRAWN (the handoff's correction to T-3): it was given before the chair read why the cap exists
+   and before anything was measured. As it stands: the cap stays for this release; the re-roll says its own sentence
+   (T-3's guarantee, being built); ENGINE-CURE 3 measures what one call costs; the decision comes to him with those
+   figures.
 3. The link to his Kickstarter page, and whether that page is live or pre-launch (W-167). Nothing of the landing's
    "Early access" label is built until he gives it.
 4. Everything the sixteenth chair's pick-up file lists under "Still with him" stands as written there.

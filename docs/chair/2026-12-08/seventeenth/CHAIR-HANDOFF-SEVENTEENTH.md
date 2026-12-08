@@ -139,3 +139,39 @@ otherwise.
   sides). The feed into the join: the sweep script and the manifest (appends). The figures, the engine cure and the
   server lane into the join: none. Indicative only: the later doors merges were tried on a tree that held the first
   conflict's markers.
+
+- **T-3'S ADVICE ON THE CAP IS WITHDRAWN UNTIL IT IS MEASURED (the chair's own).** T-3 advised the owner to raise the
+  section re-roll's cap to 2 MiB. The chair then read the function's own account of why its caps exist
+  (`supabase/functions/engine-generate/index.ts`, the header over `MAX_GENERATE_REST_BYTES`, at 88d7ad9af4): the
+  function validates nothing inside a config, so the cap is the one bound on a single call's work, set after a review
+  found that a hostile body cost seconds of CPU. Doubling the record operations' cap is therefore a decision on
+  security posture and on cost, which is the owner's (the standard's rule 17), and it has not been measured. THE CHAIR'S
+  ADVICE NOW: the cap stays for this release; the re-roll says its own sentence (T-3's guarantee, being built);
+  ENGINE-CURE 3 measures what one call costs at the largest body admitted today and at the largest body refused today
+  (in its harness only; nothing in the function changes), and what the platform itself allows; the owner decides with
+  those figures. Only a town made with every toggle forced meets the cap, and only on a section re-roll: its whole
+  generation and its re-derivation fit.
+
+- **T-10 THE DOORS' PICTURES, VIEWED BY THE CHAIR** (four of them: the Realm's door at a desk; the price page's tier
+  cards at 1440; the landing's closer strip; the Account page's take-down at its confirm step). ACCEPTED AS BUILT, for
+  the owner's veto: the door (its panel and its lettering), the mark's two colours (the dark gold on light grounds, the
+  light gold on dark ones) and the take-down's confirm step. ONE OBSERVATION, not built on: on the landing's closer the
+  mark ends a sentence that lists three closed things and then "gallery import", which the tier cards print without a
+  mark, so that line reads as if gallery import were closed too. It goes to the doors' reader with the doors' other
+  lines, and to the owner's list of wordings.
+
+- **T-11 THE FIRST WAVE SEATED**, nine sessions, between 15:54:29 and 15:54:51 UTC on 2026-12-08 (the service's own
+  stamps), after the record's second push had landed (a55d814327, 15:49:38 UTC): no seat was created before its start
+  file was on origin. Each seat's session is in the pick-up file's table. A SEATING PROMPT is short and says again what
+  must not be missed if the start file is misread: where the start file is and that it binds; the one branch; no pull
+  request and no watching of one; the never-list; that the repository is public and findings go by message; how to
+  report and to which session. ONE SEATING PROMPT CARRIES MORE THAN ITS START FILE, and a successor of that seat is
+  given the same: ENGINE-CURE 3's adds PART 3, THE COST OF ONE CALL, a measure with nothing built, after parts 1 and
+  2. With the real handler run as ENGINE-CURE 2 ran it (its harness through `e2e/support/engineFunction.js`), one
+  `regenSection` call (a) at the largest body the function admits today (the town made with every toggle excluded,
+  about 870 KB) and (b), with the whole-body cap lifted in the harness only, at the body of the town made with every
+  toggle forced (about 1,830 KB): wall time and peak memory, ten runs each, the median and the worst, and the reply's
+  size; then what the platform itself allows one call (request body, time, memory), from the repository's own
+  configuration or from the platform's published documentation with its address and the date read, "not found" being
+  an answer and a guess not. Nothing in the function, its bundle or its cap changes; the tool is committed beside the
+  lane's STATE; the figures are of a container, never of the live site; the seat gives no advice on the cap.
