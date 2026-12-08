@@ -20,8 +20,8 @@
   },
   {
    "kind": "button",
-   "name": "✓ Balanced",
-   "text": "✓ Balanced",
+   "name": "Balanced",
+   "text": "Balanced",
    "pressed": "true"
   },
   {
@@ -263,7 +263,7 @@
    "name": "Magic in the World",
    "options": [
     "Yes. Magic exists",
-    "○ No. Historical mode"
+    "No. Historical mode"
    ],
    "value": "Yes. Magic exists"
   },
@@ -293,8 +293,8 @@
   },
   {
    "kind": "button",
-   "name": "✓ Balanced",
-   "text": "✓ Balanced",
+   "name": "Balanced",
+   "text": "Balanced",
    "pressed": "true"
   },
   {
@@ -566,7 +566,7 @@
    "name": "Magic in the World",
    "options": [
     "Yes. Magic exists",
-    "○ No. Historical mode"
+    "No. Historical mode"
    ],
    "value": "Yes. Magic exists"
   },

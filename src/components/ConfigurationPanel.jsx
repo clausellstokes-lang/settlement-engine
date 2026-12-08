@@ -506,7 +506,8 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
               });
             }}>
             <option value="yes">Yes. Magic exists</option>
-            <option value="no">○ No. Historical mode</option>
+            {/* On the sheet no ring is printed (the sample's ruling (2)); today's path keeps it. */}
+            <option value="no">{sheet?'No. Historical mode':'○ No. Historical mode'}</option>
           </Sel>
           {realmIsMundane && (
             <div data-testid="realm-mundane-note" className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xs,color:MUTED,marginTop:4,lineHeight:1.4}}>

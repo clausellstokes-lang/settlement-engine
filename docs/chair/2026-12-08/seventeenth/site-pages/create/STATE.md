@@ -350,3 +350,16 @@ Lint clean on the three changed files.
 
 THE PINS (70 files, the list as C's point 0): 6 failed | 942 passed | 37 skipped (985); C's tip: 6 | 938 | 37 (981).
 The same six reds in the same three files (the join's); the four more passed are the four new arms.
+
+### RULING (2), THE TICK AND THE RING OFF: BUILT (its own commit, after unit 5)
+
+On the sheet path only: `CharacterPresetCard.jsx` prints the chosen archetype bare (`{a.name}`, the "✓ " gone; the
+advanced path's ticks, "✓ Random", "✓ Custom" and its archetypes, untouched: Advanced's own controls are the later
+seat's); `ConfigurationPanel.jsx` prints "No. Historical mode" on the sheet ("○ No. Historical mode" on today's path,
+so Advanced at a desk stays equal to the base: its arm green). THE CENSUS, re-recorded for those marks only
+(`createBasicCensus.expected.json`, folded and unfolded): OLD "✓ Balanced" (name and text) > NEW "Balanced"; OLD
+"○ No. Historical mode" > NEW "No. Historical mode"; six lines each way, nothing else. RED FIRST, CONFIRMED: the arm
+"basic, desk/phone: no tick, no ring; the chosen chip told by its weight and aria-pressed" red at ed0726a80 (`one
+chosen, printed bare: expected [ '✓ Balanced' ] to deeply equal [ 'Balanced' ]`), green after. PLANT, CONFIRMED: the
+chosen chip's weight set to 600 in crChip.js: 2 red (`expected '600' to be '800'`); restored, sha256
+35a669269a8977ee = . The chosen chip is told by its ink, its weight (800 against 600) and `aria-pressed`.

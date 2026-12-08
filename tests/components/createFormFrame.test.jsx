@@ -132,6 +132,29 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
     });
   }
 
+  // RULING (2) OF THE SAMPLE'S RULINGS (SITE-PAGE CREATE D, 2026-12-08): on the sheet no tick and no ring is printed
+  // (the "✓ " before the chosen archetype, the "○ " before "No. Historical mode"); the chosen chip is still told from
+  // the others by more than its ink: `aria-pressed` and its weight (800 against 600).
+  for (const mobile of [false, true]) {
+    test(`basic, ${mobile ? 'phone' : 'desk'}: no tick, no ring; the chosen chip told by its weight and aria-pressed`, () => {
+      M.mobile = mobile;
+      seat('basic');
+      const { container } = render(<GenerateWizard isMobile={mobile} />);
+      const section = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Character').parentElement;
+      const chips = [...section.querySelectorAll('button[aria-pressed]')];
+      expect(chips.length, 'the archetypes').toBeGreaterThanOrEqual(17);
+      const on = chips.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      expect(on.map((b) => b.textContent), 'one chosen, printed bare').toEqual(['Balanced']);
+      expect(on[0].style.fontWeight).toBe('800');
+      for (const b of chips.filter((x) => x.getAttribute('aria-pressed') === 'false')) {
+        expect(b.style.fontWeight, `"${b.textContent}" is set lighter`).toBe('600');
+      }
+      expect(chips.some((b) => /^[✓○]/.test(b.textContent)), 'a tick printed on a chip').toBe(false);
+      const magic = container.querySelector('select[aria-label="Magic in the World"]');
+      expect([...magic.options].map((o) => o.textContent)).toEqual(['Yes. Magic exists', 'No. Historical mode']);
+    });
+  }
+
   // Advanced's own controls stay today's at a desk: the Character card, Foundations' band and card, the constraints'
   // band and the Place in Region card, the panel's markup equal byte for byte to the base's (taken at 4d1d4d2f2, before
   // unit (5), through the same render; React's generated ids read as one).

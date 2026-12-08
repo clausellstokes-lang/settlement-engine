@@ -162,7 +162,8 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
   // `advanced={false}`) is a section of Create's working sheet: the grammar's h2 over its two lines, each group under
   // the grammar's label, the archetypes as the page's square chips (src/components/generate/crChip.js; the chosen one
   // inked AND heavier, `aria-pressed` as before). The card's box, its fill and its edge go; every word, handler and
-  // title stays. The advanced path below is untouched (a later seat's).
+  // title stays. No tick before the chosen name (the sample's ruling (2), SITE-PAGE CREATE D): its weight and
+  // `aria-pressed` tell it, beside its ink. The advanced path below is untouched (a later seat's).
   if (!advanced) {
     return (
       <section className="cr-section" aria-labelledby="cr-character">
@@ -185,7 +186,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
                     title={archetypeTitle(a)}
                     style={crChipStyle(on)}
                   >
-                    {on ? `✓ ${a.name}` : a.name}
+                    {a.name}
                   </Button>
                 );
               })}
