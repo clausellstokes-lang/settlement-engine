@@ -20,3 +20,7 @@ roads: at rest unstamped, at rest stamped, and the owner's opted-in full share. 
 renders it: `PublicDossierView` passes `playerView={!shareDm}`, so its tabs take `publicDossier` with `playerView={false}`
 (the DM's view of a public dossier); the scratch harness before this rendered it in the player view. Seeds are
 `figcmp-<tier>-<i>:birth|edited`. Without the variable the harness runs as before.
+
+FIGURES 10 (2026-12-08): `FIGCMP_PLAYER=1` adds a fourth road, `player`: the owner's own record (not a share) rendered with the
+player view on (`publicDossier: false`, `playerView: true`), the page whose prose draws live from the veiled record
+(`publicSafe.js :: publicVeiledRecordOf`). Without the variable the harness runs as before.

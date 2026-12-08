@@ -3,6 +3,64 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 10: THE CHAIR'S RULINGS 2, 3 AND 4 (THE VEILED RECORD BY ITS CLASS; A THIRD TABLE; 7b), from 5d9114c850 on 2026-12-08 (opened 21:10 UTC)
+HEAD taken: `git rev-parse HEAD` = 5d9114c85035705f63a73e2accdd86068bb8b71c (fast-forwarded from f1c9f785c9, the expected tip).
+Setup: `npm ci` (exit 0). Rulings 2, 3 and 4 reached this seat by its prompt; their particulars stay out of this file (rule 13).
+
+### (i) RULING 2: IN THE PLAYER VIEW NOTHING IS DRAWN FROM AN OWNER-ONLY KEY (written 2026-12-08 21:40 UTC)
+THE FORM, AS RULED: every key the owner-only token knows leaves the veiled record at any depth, by ONE rule on the key's token
+(`publicSafe.js :: withoutOwnerKeys`, replacing 7a's one-key `withoutOwnerFace`); the token's test is `OWNER_ONLY_KEY_RE`, the
+owner-only alternative taken out of `PRIVATE_KEY_RE` itself (one source; it throws at load if the expression loses it), so the
+seed and the config, which the expression also takes and a reader draws by, stay. No list of keys is written. The full share
+and the owner's own view never pass there. Nothing stored is written or read differently.
+| arm (`tests/security/powerFaceOnShare.test.jsx`, the block "(V) widened") | base 5d9114c850 | tip | word |
+|---|---|---|---|
+| the owner-only key test is the owner-only alternative of the one private-key expression | (the export is new; the arm's copy at the base read the token literally: green) | green | CONFIRMED |
+| the veiled record carries no owner-only key, at any depth (132 records) | red, 100 | green | CONFIRMED |
+| the player view's prose drawn from the veiled record equals the prose drawn from it with every owner-only key gone | red, 38 | green | CONFIRMED |
+| 7a's three arms | green | green | CONFIRMED |
+- Plant #172 (the strip removed: the return line reads `withPrintedFigures(out)`): red, 3 arms (7a's (V) 346, the record 100,
+  the prose 38); restored, sha256 equal. Plant #173 (the strip narrowed to the face's key alone, the rule by token replaced by
+  one name): red, 2 arms (100, 38); restored, sha256 equal. CONFIRMED.
+- THE KEYS WHERE NOTHING MOVED ON THE CORPUS, BY THEIR READERS: each reader was read and each key planted, constructed, on every
+  non-ruling power of the 66 edited records (1,032 plants over the four keys), the veiled road's readers compared with and
+  without the plant: no reader of the veiled record draws from any of them in the player view (0 of 1,032). What else was found
+  went to the chair by message.
+
+### (ii) RULING 2's GATES (each through `sh scripts/gate-tail.sh`, each to its own file; written 2026-12-08 22:05 UTC)
+| gate | this tip | the reds | red at 5d9114c850 too? | word |
+|---|---|---|---|---|
+| `tests/security/powerFaceOnShare.test.jsx` | 6 passed | none | 2 red there (part i) | CONFIRMED |
+| every test file importing `display/publicSafe` or `display/printedFigures` (130 files, one run) | 126 files passed; 2,469 tests passed, 5 red | `personRenameReachesSentences` (K12-S1), `ruinFilterRoster.walker`, `writerReach.walker` (the surfaceReach round trip), the anchor walker's two (the same two offenders, in two files neither of this lane) | yes: the three FIGURES 9 named red at its base, and the anchor walker's two it recorded there | CONFIRMED |
+- No test file is added (the arms join 7a's file), so the estate's file count is as FIGURES 9 left it: named, not re-recorded.
+THE PAGES (the harness, `FIGCMP_EDITED=1 FIGCMP_PLAYER=1 FIGCMP_PER_TIER=10`, 5d9114c850 beside this tip, each tree whole; the
+harness gains a fourth road, `player`: the owner's own record with the player view on, whose prose draws live from the veiled
+record): 9,120 pages compared (60 births, each as born and as its owner edits it; four roads; 19 tabs); **0 moved**; no page threw
+on either tree; the `player` road renders (120 Power pages, about 238 entries each). So no page outside the ruled class moved:
+no STOP. UNVERIFIED why the arm's prose moves on 38 of the arm's 132 records while no page of this sample moves: either the
+value that moves is not printed in the player view, or this sample's 120 records do not carry it. The next seat can tell by
+rendering the arm's own records on the `player` road.
+
+### (iii) RULING 3: THE THIRD TABLE, MEASURE ONLY (written 2026-12-08 22:05 UTC)
+The owner-only keys the veiled record serves that carry no owner-only token (their names and counts went to the chair by
+message): each stripped ALONE from the veiled record, on the 132 records, every reader of the veiled record compared (the power
+desk, with and without the host's readings, the governance account, the ring's structure, the defense desk's eight lenses):
+**no reader's prose moves, for any of them (0 records, every key).** The seed and the config are not in the table, as ruled.
+Measured at the readers, not as rendered pages. Nothing is built on it.
+
+### What changed, file by file (FIGURES 10, ruling 2)
+- `src/domain/display/publicSafe.js`: `OWNER_ONLY_KEY_RE` (the owner-only alternative of `PRIVATE_KEY_RE`) and `withoutOwnerKeys`,
+  appended at the end in place of `withoutOwnerFace`; `publicVeiledRecordOf`'s return line reads it.
+- `tests/security/powerFaceOnShare.test.jsx`: the block "(V) widened", three arms.
+- `docs/chair/2026-12-04/fifteenth/figures/harness/{harness.jsx,README.md}`: the `player` road (`FIGCMP_PLAYER=1`).
+
+### THE NEXT STEP (FIGURES 10 closes at its context line, 2026-12-08 22:25 UTC)
+Ruling 2 is built and pushed; ruling 3's table is measured at the readers and sent (nothing built on it, as ruled). Ruling 4
+(unit 7b, form (a)) is NOT started: the arm `playersRowsCarryOnlyPrintedShare` gains constructed fault rows in its own fixture
+(a figure added under a kept key: an object's own value; inside a nested object; inside a list that is not a face's positions),
+and holds the exemption's edge (the face's list whole on the full share; any other list still emptied); two plants in the sweep.
+Plants used here: #172, #173; the next free is #174. Unit 7d is not this lane's next seat's start.
+
 ## FIGURES 9: UNITS 7a AND 7b (THE FACE OF A POWER ON A SHARE; THE NUMBER RULE'S ARM CAN RED), from f1c9f785c9 on 2026-12-08 (opened 19:30 UTC)
 HEAD taken: `git rev-parse HEAD` = f1c9f785c964b97ca2f10faa0af5461b8297a508 (as the start file names). Setup: `npm ci` (exit 0), the
 repository unshallowed, the chair's record in a read-only worktree at `../chair`.

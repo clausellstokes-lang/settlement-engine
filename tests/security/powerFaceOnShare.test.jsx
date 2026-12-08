@@ -9,6 +9,10 @@
  * (V) ON THE VEILED PROJECTION (`publicSafe.js :: publicVeiledRecordOf`), a power's row prints the face the page at rest
  *     prints, for a renamed power as for any other; no owner-only key of that face is served on that road, so no list of
  *     positions, emptied or whole, is read there as a face.
+ * (V), WIDENED TO ITS CLASS (FIGURES 10, the chair's ruling 2): the veiled record is what the player view's prose is drawn from,
+ *     so it carries no owner-only key at any depth (`OWNER_ONLY_KEY_RE`, the owner-only alternative of `PRIVATE_KEY_RE`, one
+ *     source), and the player view's prose drawn from it (the readers that take it: the power desk, the governance account,
+ *     the defense desk's lenses) is the prose drawn from it with every such key gone.
  * The records: births of the six sizes under each stress of the faces table, as their owner edits them
  * (`tests/helpers/dmEditedRecords.js`).
  */
@@ -17,7 +21,10 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { atRestDossier } from '../../src/lib/gallery.js';
-import { publicVeiledRecordOf } from '../../src/domain/display/publicSafe.js';
+import { OWNER_ONLY_KEY_RE, PRIVATE_KEY_RE, publicVeiledRecordOf } from '../../src/domain/display/publicSafe.js';
+import { governanceAccountRead, powerDeskRead } from '../../src/components/new/powerDeskRead.js';
+import { DEFENSE_LENSES, defenseDeskRead } from '../../src/components/new/defenseDeskRead.js';
+import { criminalStructureOf } from '../../src/components/new/deskHostArgs.js';
 import { leaderlessLineOf, stressPowerRowOf } from '../../src/domain/people/stressPowerFaces.js';
 import { dmFaceOf } from '../../src/domain/facts/powerKind.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
@@ -114,5 +121,49 @@ describe('the face of a power on a share', () => {
     }
     expect(witnesses, 'powers the owner renamed whose line stands in place of their people').toBeGreaterThan(5);
     expect({ count: bad.length, first: bad.slice(0, 20) }).toEqual({ count: 0, first: [] });
+  }, 1800000);
+});
+
+/** Every key path of a value whose key the test knows. @param {unknown} v @param {(k: string) => boolean} t */
+const keysOf = (v, t, path = '', acc = []) => {
+  if (Array.isArray(v)) { v.forEach((x) => keysOf(x, t, `${path}[]`, acc)); return acc; }
+  if (!v || typeof v !== 'object') return acc;
+  for (const [k, x] of Object.entries(v)) { if (t(k)) acc.push(`${path}.${k}`); keysOf(x, t, `${path}.${k}`, acc); }
+  return acc;
+};
+/** A copy with every key the test knows gone, at any depth. */
+const without = (v, t) => (Array.isArray(v) ? v.map((x) => without(x, t)) : !v || typeof v !== 'object' ? v
+  : Object.fromEntries(Object.entries(v).filter(([k]) => !t(k)).map(([k, x]) => [k, without(x, t)])));
+
+describe('(V) widened: in the player view nothing is drawn from an owner-only key', () => {
+  test('the owner-only key test is the owner-only alternative of the one private-key expression', () => {
+    expect(PRIVATE_KEY_RE.source.replace(/^\(|\)$/g, '').split('|')).toContain(OWNER_ONLY_KEY_RE.source);
+    expect(OWNER_ONLY_KEY_RE.flags).toBe(PRIVATE_KEY_RE.flags);
+    for (const k of ['dmNote', 'dmNotes', 'dmFace', 'dmCreditor', 'dmGuild', 'dmThievesGuild', 'dmArchetype']) expect(OWNER_ONLY_KEY_RE.test(k), k).toBe(true);
+    for (const k of ['_seed', '_config', 'config', 'admin', 'landmarks', 'kind', 'secret', 'plotHooks']) expect(OWNER_ONLY_KEY_RE.test(k), k).toBe(false);
+  });
+
+  test('the veiled record carries no owner-only key, at any depth, on births and on records the owner has edited', () => {
+    const bad = [];
+    for (const { seed, s, edited } of RECORDS) for (const [rec, r] of [['birth', s], ['edited', edited]]) {
+      const found = keysOf(publicVeiledRecordOf(r), (k) => OWNER_ONLY_KEY_RE.test(k));
+      if (found.length) bad.push(`${seed}:${rec} ${[...new Set(found)].join(' ')}`);
+    }
+    expect({ count: bad.length, first: bad.slice(0, 10) }).toEqual({ count: 0, first: [] });
+  }, 1800000);
+
+  test('the player view\'s prose drawn from the veiled record is the prose drawn from it with every owner-only key gone', () => {
+    /** The prose each reader of the veiled record draws from the record it is handed, as the player view draws it. */
+    const prose = (r, v) => {
+      const csd = criminalStructureOf(v);
+      return JSON.stringify([powerDeskRead(r, { playerView: true, veiledRecord: v }), governanceAccountRead(r, { playerView: true, veiledRecord: v }), csd,
+        ...DEFENSE_LENSES.map((lens) => defenseDeskRead(r, { playerView: true, tier: r?.tier, crimStructure: csd?.key ?? null, veiledRecord: v })[lens])]);
+    };
+    const bad = [];
+    for (const { seed, s, edited } of RECORDS) for (const [rec, r] of [['birth', s], ['edited', edited]]) {
+      const v = publicVeiledRecordOf(r);
+      if (prose(r, v) !== prose(r, without(v, (k) => OWNER_ONLY_KEY_RE.test(k)))) bad.push(`${seed}:${rec}`);
+    }
+    expect({ count: bad.length, first: bad.slice(0, 10) }).toEqual({ count: 0, first: [] });
   }, 1800000);
 });

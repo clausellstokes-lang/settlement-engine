@@ -473,7 +473,7 @@ export function publicVeiledRecordOf(settlement) {
       return shown === undefined ? rest : { ...rest, memberships: shown };
     });
   }
-  return withPrintedFigures(withoutOwnerFace(out)); // FIGURES: every share a players' page prints is a share of its rows; 7a: the face at rest
+  return withPrintedFigures(withoutOwnerKeys(out)); // FIGURES: every share a players' page prints is a share of its rows; no owner-only key (10)
 }
 
 /**
@@ -939,21 +939,29 @@ export function carryCanonicalWords(served, source) {
 }
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end, so no cited line moves
 /**
- * THE FACE AT REST ON THE VEILED PROJECTION (FIGURES unit 7a): a power's `kind.dmFace` (the faces table's positions its old
- * name answered to, owner-only by K3-2 (7)) leaves every power row, so each power answers to the face the page at rest
- * prints (W-124 (iii)), for a renamed power as for any other. The record handed in is this function's caller's own clone.
- * @param {Record<string, unknown>} out @returns {Record<string, unknown>}
+ * THE OWNER-ONLY KEY, BY ITS TOKEN (FIGURES 10, the chair's ruling 2 of 2026-12-08): the key-only half of PRIVATE_KEY_RE, its
+ * `\bdm` alternative taken out of that one expression, so the two cannot drift (the expression's other alternatives also take the
+ * seed and the config, which a reader of the veiled record draws by, and they stay). Fails closed: an expression without the
+ * alternative throws at load. @enforced-by tests/security/powerFaceOnShare.test.jsx
  */
-function withoutOwnerFace(out) {
-  const ps = out.powerStructure;
-  if (!ps || typeof ps !== 'object' || Array.isArray(ps)) return out;
-  const p = /** @type {Record<string, unknown>} */ (ps);
-  if (!Array.isArray(p.factions)) return out;
-  p.factions = p.factions.map((/** @type {unknown} */ f) => {
-    const row = /** @type {Record<string, unknown>} */ (f);
-    if (!row || typeof row !== 'object' || !row.kind || typeof row.kind !== 'object' || !Object.hasOwn(/** @type {object} */ (row.kind), 'dmFace')) return f;
-    const { dmFace: _owner, ...kind } = /** @type {Record<string, unknown>} */ (row.kind);
-    return { ...row, kind };
-  });
+export const OWNER_ONLY_KEY_RE = (() => {
+  const alt = PRIVATE_KEY_RE.source.replace(/^\(|\)$/g, '').split('|').find((t) => t === '\\bdm');
+  if (!alt) throw new Error('publicSafe.js: PRIVATE_KEY_RE has no owner-only key alternative');
+  return new RegExp(alt, PRIVATE_KEY_RE.flags);
+})();
+
+/**
+ * THE VEILED RECORD CARRIES NO OWNER-ONLY KEY (FIGURES 10, the chair's ruling 2: the guarantee (V) widened to its class): every
+ * key OWNER_ONLY_KEY_RE knows leaves the record at any depth, by the one rule on the key's token, so in the player view nothing
+ * is drawn from an owner-only key. It replaces unit 7a's strip of the face's key alone (the face's key is of the class). The
+ * full share and the owner's own view never pass here. A copy: the record handed in is not changed.
+ * @param {unknown} v @returns {any}
+ */
+function withoutOwnerKeys(v) {
+  if (Array.isArray(v)) return v.map(withoutOwnerKeys);
+  if (!v || typeof v !== 'object') return v;
+  /** @type {Record<string, unknown>} */
+  const out = {};
+  for (const [k, x] of Object.entries(v)) if (!OWNER_ONLY_KEY_RE.test(k)) out[k] = withoutOwnerKeys(x);
   return out;
 }

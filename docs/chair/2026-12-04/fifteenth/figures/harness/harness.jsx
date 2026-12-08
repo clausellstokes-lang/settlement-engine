@@ -39,6 +39,7 @@ import { FACE_STRESSES, editedAsTheOwnerEdits } from '../helpers/dmEditedRecords
 // PublicDossierView passes `playerView={!shareDm}`, so that page is the DM's view of a public dossier (FIGURES 9).
 const PLAYER = { publicDossier: true, playerView: true };
 const DM_SHARE = { publicDossier: true, playerView: false };
+const OWNER_PLAYER = { publicDossier: false, playerView: true }; // FIGURES 10: the owner's dossier with the player view on
 let READER = PLAYER;
 export const TABS = {
   overview: (s) => <OverviewTab settlement={s} narrativeNote={null} {...READER} />,
@@ -111,8 +112,9 @@ export async function runShard({ shard, of, perTier, outDir, tree, edited = proc
       const row = (data, dm = false) => ({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data, gallery_share_dm: dm });
       const roads = [['unstamped', row(s), PLAYER], ['stamped', row(withPublicProse(structuredClone(s), composePublicProse(s))), PLAYER]];
       if (edited) roads.push(['full', row(s, true), DM_SHARE]); // the owner's opted-in full share, in the view its page renders
+      if (process.env.FIGCMP_PLAYER === '1') roads.push(['player', null, OWNER_PLAYER]); // FIGURES 10: the owner's own record in the player view
       for (const [state, r, view] of roads) {
-        const page = atRestDossier(r).settlement;
+        const page = r ? atRestDossier(r).settlement : s;
         READER = view;
         for (const tab of Object.keys(TABS)) {
           const entries = await pageOf(page, tab);
