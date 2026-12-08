@@ -178,6 +178,7 @@ MUTATED_FILES=(
   src/components/gallery/galleryUtils.js
   src/components/compendium/CompendiumDashboard.jsx
   src/domain/compendium/searchIndex.js
+  src/styles/siteGrammar.css
   src/components/gallery/GalleryHubPage.jsx
   src/components/CompendiumPanel.jsx
   src/components/founders/HallCovenant.jsx
@@ -2189,6 +2190,13 @@ check_caught "site-defects-c/P36 one name for one covenant" src/components/found
 #      restored byte-identically => 3 passed.
 perl -0pi -e 's/term: TIER_WORD\[t\.id\] \|\| t\.label, category: \x27Tier\x27/term: t.label, category: \x27Tier\x27/' src/domain/compendium/searchIndex.js
 check_caught "site-defects-c/P38 the Compendium says Thorpe" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierWord.test.jsx --no-file-parallelism" "the tier entry reads \"Thorpe\" at its unchanged address"
+
+# 169. THE SITE GRAMMAR'S SHEET BREAKS NONE OF ITS LAWS (SITE-GROUND 4, unit 3, the seventeenth chair, 2026-12-08).
+#      A rounded corner is planted on the grammar's sheet; tests/design/siteGrammarSheet.test.js must red.
+#      Measured in this checkout (2026-12-08): clean => 14 passed; planted => 2 red, 12 passed, title_matches=1;
+#      restored byte-identically => 14 passed.
+perl -0pi -e 's/\z/\n.sg .sg-sheet { border-radius: 4px; }\n/' src/styles/siteGrammar.css
+check_caught "site-ground/S4 the site grammar's sheet breaks none of its laws" src/styles/siteGrammar.css "npx vitest run tests/design/siteGrammarSheet.test.js --no-file-parallelism" "breaks none of the sheet's laws"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

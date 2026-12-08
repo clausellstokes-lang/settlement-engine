@@ -89,7 +89,7 @@ function ReviewRow({ row, settlements, onPatch, onConfirm, onSkip }) {
         )}
       </div>
 
-      <span style={descStyle(mobile)}>Your words (kept verbatim, shown in the chronicle, never changes the mechanics)</span>
+      <span style={descStyle(mobile)}>Your words (kept verbatim, shown in the chronicle, does not change the mechanics)</span>
       <textarea aria-label="Your words for this event, kept verbatim" value={row.flavor} rows={2}
         onChange={e => onPatch({ flavor: e.target.value })}
         placeholder="What the table remembers…"

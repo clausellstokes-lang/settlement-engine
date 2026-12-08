@@ -51,7 +51,7 @@ describe('Account email preferences', () => {
     preferenceMocks.get.mockRejectedValueOnce(new Error('offline'));
     render(<AccountEmailPreferencesSection />);
 
-    expect((await screen.findByRole('alert')).textContent).toMatch(/No consent setting was assumed/i);
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Email preferences did not load\. Nothing was changed; press Retry\./);
     expect(screen.queryByRole('checkbox', { name: 'Product updates' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy();
   });

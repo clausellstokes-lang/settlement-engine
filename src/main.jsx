@@ -149,7 +149,7 @@ if (import.meta.env.DEV) {
   window.__store = useStore;
 }
 
-class ErrorBoundary extends Component {
+export class ErrorBoundary extends Component {
   constructor(props) { super(props); this.state = { error: null }; }
   static getDerivedStateFromError(e) { return { error: e }; }
   componentDidCatch(e, info) {
@@ -163,8 +163,10 @@ class ErrorBoundary extends Component {
     if (error) {
       return (
         <div className="root-error-boundary">
-          <h2>Render Error</h2>
-          <pre>{error.stack || error.message}</pre>
+          <h2>This page could not be shown.</h2>
+          <p>Reload the page to try again.</p>
+          {/* RULED-9 RT2: a production build prints the two ruled lines only. */}
+          {import.meta.env.DEV && <pre>{error.stack || error.message}</pre>}
         </div>
       );
     }

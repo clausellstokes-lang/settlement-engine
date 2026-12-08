@@ -31,7 +31,7 @@
 import { useMemo } from 'react';
 import CardVoice, { VoicesAudience } from '../primitives/CardVoice.jsx';
 import { personCardId } from '../../domain/voices/cardIds.js';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { FS, ELEV, swatch } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { isFaithEventEntry } from '../../domain/display/faithEventFilter.js';
@@ -193,7 +193,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
   // THE VOICES (S-G1): the session view is the DM's own (it prints secrets), so its person cards hear the owner's plan;
   // the liar's line is not shown here (the screen may face the table: `dm={false}`)
   // ONE PLAN ON EVERY SURFACE (V-4 (F)): the same custom traditions the dossier's plan reads
-  const sessionCustomTraditions = useStore(s => s.customContent?.traditions);
+  const sessionCustomTraditions = useStore(shownCustomTraditions);
   const sessionVoices = useMemo(() => ({ audience: 'owner', settlement, customTraditions: sessionCustomTraditions }), [settlement, sessionCustomTraditions]);
   // THE DM'S RITES (POINT 128 U3 (c)): listed only where the dossier's Traditions tab shows them (its own helper: an unlit
   // town merges them into the founding preview; a lit town's tab shows its mirror alone) and only when the DM has some.

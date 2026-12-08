@@ -768,7 +768,7 @@ export const createAccountImportSlice = (set, get) => ({
         for (const rawCampaign of rawCampaigns) {
           campaignsSkipped.push({
             name: realmNameOf(rawCampaign, 'Imported campaign'),
-            reason: 'Campaign import needs premium.',
+            reason: 'Importing campaigns needs Cartographer.',
           });
         }
       } else {

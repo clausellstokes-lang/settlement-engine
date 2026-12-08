@@ -20,7 +20,7 @@ import { useMemo, useState } from 'react';
 import { FS, INK, BODY, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { literaryTitle } from '../new/labelLadder.js';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { enumerateDossierObjects, rankDossierObjects, isSearchActive, SEARCH_RESULTS_ID, MATCH } from '../../domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
@@ -194,7 +194,7 @@ function FoundObject({ object, ctx }) {
  * }} props  `children` is the tab body, kept in place while the query is still too short to search on.
  */
 export default function DossierSearchResults({ settlement, query, tabs, publicDossier = false, playerView = false, npcProps = {}, onOpenTab, children = null }) {
-  const customTraditions = useStore((s) => s.customContent?.traditions);
+  const customTraditions = useStore(shownCustomTraditions);
   const { navigateToEntity } = useDossierEntities();
   const enumeration = useMemo(
     () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions }), // SURVEY S-A-2: the owner's search reads the lines the tabs print
