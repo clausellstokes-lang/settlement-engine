@@ -1,8 +1,9 @@
-# Lane B's words, old beside new: About
+# Lane B's words, old beside new: About and the Guide
 
-Pages: About in this push. The Guide, the Roadmap, the Founders’ Hall, the sign-in pages, the two legal pages’ labels, and the retired /covenant and /bounty pages follow in later pushes.
+Pages: About and the Guide in this push. The Roadmap, the Founders’ Hall, the sign-in pages, the two legal pages’ labels, and the retired /covenant and /bounty pages follow in later pushes.
 Compares: 1aeee92d6a (the base) with 7e8993ff8f (lane B’s tip).
 About: 56 rows: 31 changed, 20 cut, 5 new, 0 moved. Printed words on About, signed out, as the builder measured them: 2,779 before, 1,578 after.
+The Guide: 80 rows: 13 cut, 66 changed, 1 new, 0 moved. Printed words on the Guide, signed out, as the builder measured them on its own branch from an earlier base (e5ce0621e7), before its last ten Guide rows: 2,324 before, 2,013 after; not measured at these two commits.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-B-CUTS.md under the same id.
 
@@ -266,8 +267,415 @@ OLD: “What this Is”
 NEW: “About” (read at the product's line: the title field of /about/what-this-is)
 CHANGED · T5 · wave 1
 
+## The Guide
+
+The page at /about/guide.
+
+The small label above the page’s title
+OLD: “The keeper’s craft”
+CUT · G3 · wave 1
+
+The page’s title
+OLD: “The Keeper’s Handbook”
+NEW: “Guide”
+CHANGED · G4 · wave 1
+
+The line under the page’s title
+OLD: “How to keep a world, day to day: the plain working of the engine. Any rule or catalog is set down in the Compendium.”
+NEW: “The Keeper’s Handbook: keeping a world, day to day. Every rule and catalog is in the Compendium.”
+CHANGED · G5 · wave 1
+
+The five boxes near the top of the page that list its sections: the first three boxes’ names
+OLD: “Quick Start” · “Power User” · “The Living World”
+NEW: “Quick start” · “Power user” · “The living world”
+CHANGED · N1, N2, N3 (list) · wave 1
+
+The first section’s heading
+OLD: “Quick Start”
+NEW: “Quick start”
+CHANGED · N1 · wave 1
+
+Quick start, the sub-heading above the numbered steps
+OLD: “First settlement in 60 seconds”
+NEW: “Your first settlement”
+CHANGED · Q1 · wave 1
+
+Quick start, step 1
+OLD: “Signed in, pick a mode on the Create tab - Basic Generate for minimal config (tier, route, threat, terrain) or Advanced Generate for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.”
+NEW: “Signed in, pick a mode on the Create tab: Basic for minimal config (size, route, threat, terrain) or Advanced for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.”
+CHANGED · Q2 · wave 1
+
+Quick start, the italic note after step 3
+OLD: “Looking for a specific service? If you need Remove Curse, Healing, or any institutional service, search for it in the Compendium → Institutions tab, find the institution that provides it, then use Advanced Generate to force that institution in the Institutions step.”
+NEW: “To get a specific service such as Remove Curse or Healing, find the institution that provides it in the Compendium's Institutions tab, then force that institution in Advanced mode's Institutions step.”
+CHANGED · Q5 · wave 1
+
+Quick start, step 4, its second sentence
+OLD: “It gives you the town at a glance, ready for the table.”
+CUT · Q6 · wave 1
+
+Quick start, step 5, its first two sentences
+OLD: “Browse NPCs and Power tabs to build your session picture. The Power tab shows public legitimacy, relationships between the powers, and (where relevant) legacy annotations connecting the settlement's history to its current power structure.”
+NEW: “Browse the NPCs and Power tabs to build your session picture.”
+CHANGED · Q7 · wave 1
+
+The panel “Why it works this way” beside the steps (below them on a phone): its bold first line
+OLD: “A generator that keeps a world. And stays inside your bounds.”
+NEW: “A generator that keeps a world inside your bounds.”
+CHANGED · V0 · wave 1
+
+That panel, its first paragraph
+OLD: “Most generators roll on a table. This one keeps a world. Every institution, every guarded secret, every power’s grudge and the reach of its trade is derived, not drawn from a hat, but settled by the same mechanical pressures that governed real towns. Nothing here is decoration.”
+NEW: “The town is simulated, so each piece explains the others. Every institution, every guarded secret, every power’s grudge and the reach of its trade is settled by the same mechanical pressures that governed real towns.”
+CHANGED · V1 · wave 1
+
+That panel, its second paragraph, after “Constraint is the whole method.”
+OLD: “You do not describe the town you want; you set the bounds of the town that can exist. A slider, a stress, a forced institution, the terrain at its gates, the temper of its neighbours: each is a wall. The settlement that emerges is the only one that can stand inside all of them at once.”
+NEW: “You set the bounds of the town that can exist: a slider, a stress, a forced institution, the terrain at its gates, the temper of its neighbours. The settlement that emerges stands inside all of them at once.”
+CHANGED · V2a · wave 1
+
+That panel, its second paragraph, last sentence
+OLD: “That is a different act from rolling dice, prompting for prose, or choosing from a list.”
+NEW: “That is a different act from rolling dice or choosing from a list.”
+CHANGED · B8 (V2b) · wave 1
+
+That panel, its third paragraph
+OLD: “Coherence is the reward for constraint. A hungry frontier town told to fear its criminals will grow a bought guard, a starved wall, a black market, and people whose secrets bend to exactly that pressure, because every one of those answers is drawn from the same set of bounds, not invented apart from the others.”
+NEW: “Coherence follows from constraint. A hungry frontier town told to fear its criminals will have a bought guard, a weak wall, a black market, and people whose secrets answer that pressure, because every one of those answers is drawn from the same set of bounds.”
+CHANGED · V3 · wave 1
+
+That panel, its fourth paragraph, its opening
+OLD: “The Narrative Refinement Layer waits under a single button. The town itself is simulated, never written; but when you want table-ready prose, the layer gathers the whole simulated state (the power tensions, the strain on the purse, the character earned by its history, the texture of a working day) into one voice that says only what the engine already holds.”
+NEW: “The Narrative Refinement Layer is powered by AI, and it waits under a single button. When you want table-ready prose, the layer gathers the whole simulated state (the power tensions, the strain on the purse, the character earned by its history, the texture of a working day) into one voice that says only what the engine already holds.”
+CHANGED · V4b, B7 (V4a) · wave 1
+
+That panel, its fourth paragraph, last sentence
+OLD: “It dresses the truth; it never replaces it.”
+CUT · V4c · wave 1
+
+That panel, its last paragraph, second sentence
+OLD: “Because the brief is coherent, an outside assistant keeps its story straight across a dozen questions.”
+NEW: “Because the brief is coherent, an outside assistant has the same facts each time you ask.”
+CHANGED · V5 · wave 1
+
+The second section’s heading
+OLD: “Power User”
+NEW: “Power user”
+CHANGED · N2 · wave 1
+
+Power user, the first sub-heading
+OLD: “Sliders, Stress & Institution Control”
+NEW: “Sliders, stresses and institutions”
+CHANGED · P1h · wave 1
+
+Power user, the paragraph under it, its third and fourth sentences
+OLD: “High Religion + low Magic triggers heresy suppression. High Criminal + low Military enables shadow governance.”
+NEW: “High Religion with low Magic triggers heresy suppression. High Criminal with low Military enables shadow governance.”
+CHANGED · P1p · wave 1
+
+Power user, step 1
+OLD: “Open Institution Configuration to force or exclude specific institutions. A temple-city forces a Cathedral regardless of tier.”
+NEW: “In Advanced mode's Institutions step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size.”
+CHANGED · P1s1 · wave 1
+
+Power user, step 3, its second sentence
+OLD: “Famine + Political Fracture means food distribution is contested by powers, not just scarce.”
+NEW: “Famine with Political Fracture means food distribution contested by powers.”
+CHANGED · P1s3 · wave 1
+
+Power user, the note box under those steps, its first sentence
+OLD: “Configure once, generate many variations.”
+CUT · P1t · wave 1
+
+Power user, the second sub-heading
+OLD: “Linking Settlements as Neighbours”
+NEW: “Linking settlements as neighbours”
+CHANGED · P2h · wave 1
+
+Power user, the paragraph under it, first sentence
+OLD: “Generate settlements that know about each other.”
+NEW: “Forge settlements that know about each other.”
+CHANGED · P2p · wave 1
+
+Power user, linking, step 1
+OLD: “In the detail view, click Link Neighbour and choose another saved settlement.”
+NEW: “In the detail view, click Link a Neighbouring Settlement and choose another saved settlement.”
+CHANGED · P2s1 · wave 1
+
+Power user, linking, step 3, its second sentence
+OLD: “The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before generation.”
+NEW: “The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.”
+CHANGED · P2s3 (its second sentence; no row in the builder’s table) · wave 1
+
+Power user, the note box under the linking steps, its first sentence
+OLD: “Relationship types matter mechanically.”
+CUT · P2t · wave 1
+
+The third section’s heading (its under-development mark stands under it at both commits)
+OLD: “The Living World”
+NEW: “The living world”
+CHANGED · N3 · wave 1
+
+The living world, its opening line
+OLD: “It generates a town in seconds, then it runs the region for years.”
+NEW: “Forge a settlement, then run its region for years.”
+CHANGED · LW1 · wave 1
+
+The living world, the line under it
+OLD: “The static dossier is the start. Advance time and the whole region becomes a living, self-consistent simulation: wars that end themselves, faiths that rise, a chronicle that writes itself.”
+NEW: “The dossier is the start. Advance time and the whole region moves with it.”
+CHANGED · LW2 · wave 1
+
+The description of the picture of the six sizes, which screen readers read aloud (the rest of it is unchanged)
+OLD: “Settlement Progression across the six tiers.”
+NEW: “Settlement Progression across the six sizes.”
+CHANGED · LW3 · wave 1
+
+The faiths panel (“The faiths of Highmoor, contested”), its paragraph, last sentence
+OLD: “Here a dark cult is overtaking the old church.”
+CUT · PT3 · wave 1
+
+The faiths panel, the line beside each of its three faiths
+OLD: “47% · ascendant · peaceful · good · legitimacy tenuous” · “36% · established · warlike · evil · legitimacy established” · “17% · cult · neutral · neutral · legitimacy contested”
+NEW: “47%, ascendant, peaceful and good, legitimacy tenuous” · “36%, established, warlike and evil, legitimacy established” · “17%, cult, neutral and neutral, legitimacy contested”
+CHANGED · PT4 · wave 1
+
+The faiths panel, the “Faith contest” line, its second sentence
+OLD: “Odds next turn: Vorr 55%, Aurelia 40%, The Hollow Choir 5%.”
+NEW: “Odds at the next advance: Vorr 55%, Aurelia 40%, The Hollow Choir 5%.”
+CHANGED · PT5 · wave 1
+
+The faiths panel, its last line
+OLD: “Divine mandate: A contested faith weakens the ruler’s divine mandate, and the throne wavers with it.”
+NEW: “Divine mandate: weakened while the faith is contested.”
+CHANGED · PT6 · wave 1
+
+The ladder of accounts, its heading
+OLD: “Three rungs, one engine”
+NEW: “Accounts and tiers”
+CHANGED · VL1 · wave 1
+
+The ladder, the italic line under its heading
+OLD: “A great town in seconds, then a region that grows with you.”
+(the line a signed-out visitor read; a returning reader read “A town a week, then a campaign that runs itself.” or “A living region you can run for years.”)
+CUT · VL2 · wave 1
+
+The ladder, the small labels above its three rungs
+OLD: “Try it” · “Save it” · “Run it”
+CUT · VL3 · wave 1
+
+The ladder’s first rung (No account), its line
+OLD: “Generate a coherent town, no signup. See the moat before you commit.”
+NEW: “Forge a settlement with no account, up to a Town.”
+CHANGED · VL5 · wave 1
+
+The ladder’s second rung (Free account), its line
+OLD: “A free account generates any size, from thorpe to metropolis, and saves your work. Keep any dossier’s PDF for $2.99.”
+NEW: “Forge any size, from thorpe to metropolis, and save your work. Keep any dossier’s PDF for $2.99.”
+CHANGED · VL8 · wave 1
+
+The ladder’s third rung (Cartographer), its line
+OLD: “Advance time and the region runs for years: wars ignite and end, faiths rise, trade routes flip, and a chronicle writes itself. Off by default, opt-in, reversible.”
+NEW: “Advance time across a realm of your canon settlements, and save as many settlements as you like. $5.99 a month.”
+CHANGED · VL11 · wave 1
+
+The line above the four system cards
+OLD: “These are the systems the simulation runs once you advance time. Each one is premium, opt-in, and off until you turn it on. A peacetime, non-campaign save renders exactly as it does today.”
+NEW: “These systems run only when time advances, and only with Cartographer. An advance can be undone.”
+CHANGED · SY0 · wave 1
+
+The four system cards, the words that opened each card’s second paragraph
+OLD: “How it stays coherent:”
+(on each of the four cards)
+CUT · SY2 · wave 1
+
+The four system cards, the line at the foot of each
+OLD: “Off by default · opt-in · reversible”
+(on each of the four cards)
+CUT · SY3 · wave 1
+
+The first card’s title
+OLD: “Advance Time”
+NEW: “Advance time”
+CHANGED · SY4 (title) · wave 1
+
+The first card, its first line
+OLD: “Push the world forward a month at a time and the whole region responds at once.”
+NEW: “The realm moves a week, a month, a season or a year at a step, and the whole region responds at once.”
+CHANGED · SY4 · wave 1
+
+The first card, its second paragraph
+OLD: “Every change is derived from the same causal substrate the dossier already shows. Nothing moves at random, and each shift carries its own record of what changed and why.”
+NEW: “Each change follows from the readings the dossier’s Foundations tab shows, and each advance records what changed and why.”
+CHANGED · SY4 (second paragraph) · wave 1
+
+The first card, its second paragraph, a sentence after it (with the row above)
+NEW: “Set a realm to Living or Autonomous, and when you reopen it the weeks you were away have passed, up to half a year.”
+NEW · SY4n · wave 1
+
+The second card (“The self-ending war”), its first line
+OLD: “Sieges form, coalitions gather, settlements fall, yet wars burn themselves out.”
+NEW: “Sieges form, coalitions gather and settlements fall.”
+CHANGED · SY5 · wave 1
+
+The second card, its second paragraph, last sentence
+OLD: “The homeostasis is the engine, not a script.”
+NEW: “The war layer is off until you turn it on.”
+CHANGED · SY5 (second paragraph) · wave 1
+
+The third card (“The living pantheon”), its first line
+OLD: “Deities contest converts, win seats, and rise from cult to major across the region.”
+NEW: “In each settlement, deities contest converts and the patron seat. Faith spreads between settlements only when you turn on Faith spread.”
+CHANGED · SY6 · wave 1
+
+The fourth card (“The chronicle”), its first line
+OLD: “Every advance writes itself into a scrubbable history of what happened and to whom.”
+NEW: “Every advance is written into a history of what happened and to whom, which you can scroll back through on the Realm.”
+CHANGED · SY7 · wave 1
+
+The fourth card, its second paragraph
+OLD: “The chronicle is derived from the pulse record, not authored separately. It can only say what the simulation actually did.”
+NEW: “It is made from the advances themselves, so it can only say what the simulation did.”
+CHANGED · SY7 (second paragraph) · wave 1
+
+Reference, the paragraph under “Look it up in the Compendium”
+OLD: “Every catalog (tiers, institutions, stresses, powers, the living-world verbs) is rendered live from the engine in the Compendium, so the reference can never drift from what the simulator actually does. Jump straight to a section:”
+NEW: “Every catalog the engine uses is in the Compendium. Go straight to a section:”
+CHANGED · RF2 · wave 1
+
+Reference, the Navigation list, the line beside Create
+OLD: “The generation wizard. Two modes: Basic (minimal config) and Advanced (step-by-step with full control).”
+NEW: “Where you forge a settlement, in Basic or Advanced mode.”
+CHANGED · RF6 · wave 1
+
+Reference, the Navigation list, the line beside Library
+OLD: “Your saved settlement library. With Cartographer, group into campaigns, link as neighbours, edit, rename, and export without limit.”
+NEW: “Your saved settlements. With Cartographer, group them into campaigns, link them as neighbours, edit, rename, and export without limit.”
+CHANGED · RF7 · wave 1
+
+Reference, the Navigation list, the line beside Compendium
+OLD: “The reference spine: every catalog rendered live from the engine. See the deep-links below.”
+NEW: “How the simulator builds and runs a settlement.”
+CHANGED · RF9 · wave 1
+
+Reference, the Navigation list, the line beside About
+OLD: “What this is (the trust page) and this Practical Guide.”
+NEW: “What SettlementForge is, and this Guide.”
+CHANGED · RF11 · wave 1
+
+Reference, the headings of the four lists of the dossier’s tabs
+OLD: “Settlement Detail Tabs: Summary”
+NEW: “Dossier tabs: Summary”
+(and the same for Systems, World and Notes)
+CHANGED · RF13 · wave 1
+
+Reference, the Systems tabs list, the line beside Outlook
+OLD: “Economic stress analysis. What is working, what is fragile, what will break.”
+NEW: “Economic stress: what is fragile and what will break.”
+CHANGED · RF15 · wave 1
+
+Reference, the heading of the list after the dossier’s tabs
+OLD: “Settlement Workflow”
+NEW: “In the Library”
+CHANGED · RF16 · wave 1
+
+Reference, that list, the entry “Link Neighbour” (its name, then its line)
+OLD: “Link Neighbour”, then “With Cartographer: in the Library tab, open any saved settlement and use Link Neighbour to bidirectionally link it to another. Pick the relationship type (Trade Partner, Allied, Patron, Client, Rival, Cold War, Hostile).”
+CUT · RF18 · wave 1
+
+Reference, that list, the entry “Set as Neighbour”
+OLD: “Set as Neighbour”, then “Tell the generator to bias a new settlement against an existing one. Opens the Create tab with the neighbour active.”
+CUT · RF19 · wave 1
+
+Reference, that list, the entry “Edit Names”
+OLD: “Edit Names”, then “With Cartographer, rename any NPC or power. Changes cascade bidirectionally to linked partners.”
+CUT · RF20 · wave 1
+
+Reference, the heading of the last list (its under-development mark stands under it at both commits)
+OLD: “World Map”
+NEW: “The Realm's map”
+CHANGED · RF23 · wave 1
+
+Reference, that list, its first entry (its name, then its line)
+OLD: “Drag to Place”, then “Drag a saved settlement from the drawer below the map onto any location on the map. A new burg is created at that point, linked to your settlement.”
+NEW: “Place a settlement”, then “Drag a saved settlement’s card onto the map. A new burg is made at that point, linked to your settlement.”
+CHANGED · RF24 · wave 1
+
+Reference, that list, its second entry
+OLD: “Click for Detail”, then “Click any placed burg to see its linked SettlementForge data and jump to the detail view in the Library tab.”
+NEW: “Open a placed settlement”, then “Click its burg to see its settlement and open it in the Library.”
+CHANGED · RF25 · wave 1
+
+Reference, that list, its third entry
+OLD: “Relationship Overlay”, then “Toggle "Relations" to draw colored lines between linked settlements. Line color indicates relationship type.”
+NEW: “Relationships”, then “In Layers, turn on Relationships to draw colored lines between linked settlements. A line’s color gives the relationship type.”
+CHANGED · RF26 · wave 1
+
+Reference, that list, its fourth entry
+OLD: “Supply Chain Overlay”, then “Toggle "Chains" to draw supply-chain routes between exporters and importers across your saved settlements.”
+NEW: “Supply chains”, then “In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements. Cartographer only.”
+CHANGED · RF27 · wave 1
+
+Frequently asked questions, the line above the questions
+OLD: “Credits, billing, gallery privacy, and how the simulator relates to AI. Account-specific controls (your plan, credit balance, billing portal) live on your Account page.”
+NEW: “Your plan, credit balance and billing portal are on your Account page.”
+CHANGED · FQ1 · wave 1
+
+The answer to “How does the free first Narrative work?”, its opening (it also prints on the Account page)
+OLD: “Every account gets one free Narrative. It refines a saved settlement into prose, and it costs you nothing the first time.”
+NEW: “Every account gets one free Narrative, which refines a saved settlement into prose.”
+CHANGED · FQ3 · wave 1
+
+The answer to “Do you offer refunds?”, its first sentence
+OLD: “If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support below with your Stripe receipt.”
+NEW: “If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support on your Account page with your Stripe receipt.”
+CHANGED · FQ7 · wave 1
+
+The answer to “What is a Founder chair?”, its first sentence, then its closing
+OLD: “A place in the credits, and everything the paid Cartographer tier runs, for as long as SettlementForge runs. They are given by invitation and have never been for sale; you can ask for one by letter in the Hall.”
+NEW: “A place in the credits and the paid Cartographer tier’s features, with no renewal. They are given by invitation and are not for sale. You can ask for one by letter in the Hall.”
+CHANGED · FQ9 · wave 1
+
+The answer to “Is my settlement private when I save it?”
+OLD: “Yes by default. Only you can see saved settlements. Sharing to the public Gallery is an explicit opt-in per settlement. Use Share to Gallery in a saved settlement’s header, or Export to gallery in a live dossier’s action band.”
+NEW: “Yes. A saved settlement is private until you share it. To share one, use Share to Gallery in its header, or Export to gallery in a live dossier’s action band.”
+CHANGED · FQ11 · wave 1
+
+The answer to “Does SettlementForge use AI to write my settlement?”, its first sentence
+OLD: “The structural layer (population, powers, supply chains, hooks) is a deterministic simulator, not an LLM.”
+NEW: “The structural layer (population, powers, supply chains, hooks) is a deterministic simulator.”
+CHANGED · B5 (FQ13) · wave 1
+
+The line under the questions
+OLD: “Still stuck? Reach Customer Support from your Account page.”
+NEW: “Customer Support is on your Account page.”
+CHANGED · FQ14 · wave 1
+
+The browser tab’s title (it reads the title, then “· SettlementForge”)
+OLD: “Practical Guide”
+NEW: “Guide”
+(the new title read at the product’s line: the title field of /about/guide)
+CHANGED · G1 · wave 1
+
+The description search engines show under the page’s link
+OLD: “The Keeper’s Handbook: how to drive SettlementForge day to day, quick start, power use, the living world, and the reference spine.”
+NEW: “How to use SettlementForge, from a first town to the living world, with a reference and the common questions.”
+CHANGED · G2 · wave 1
+
 ## Ruled and not yet built (About)
 
 The search description of About (H2: “Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.”): left as it stands, listed for the owner because it says who made the site.
 The closing section’s first line (X-1a: “This is a tool built by one person for people who take their worlds seriously, and it is built to be inspected.”): kept, listed for the owner because it says who made the site.
 The motto under the seal (B1-0: “State, never fate”): kept, listed for the owner.
+
+## Ruled and not yet built (the Guide)
+
+N0 (the five boxes near the top become a list, “In this guide”): not built, a change of layout left to the reading pages’ wave.
+N6 (the five lines under those boxes, cut): not built, it moves only with N0.
+P1s2 (Power user, step 2, to read “Apply stresses such as Famine, Plague, Siege or Political Fracture. Each changes institution probabilities, NPC goals, power tensions, and safety profiles.”): stopped on the presumed-things register, with the chair.
+P2s3 (linking, step 3, names the control “Set as Neighbour”, which no page prints): not built, no new name guessed.
+P3 (the block “Managing Saved Settlements & Campaigns”, cut): not built, the cut would remove two of the Realm’s under-development marks.
+P3m (a line on the Map AI Prompt under “Export PDF”): not built, it moves only with P3.
+RF4 (“the Settlement Editor catalog”, under Reference): not built, a closed door’s sentence naming a control no page prints.
+RF21 and N2 of the later ruling (the Library list’s “Share to Gallery” line): not built here, its sentences are bound to the share panel’s own words, which lane A moves.
+RF10 (the Navigation list’s line beside Gallery): another lane’s words.

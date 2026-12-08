@@ -268,7 +268,7 @@ function render(diffPath, placesPath, partPath, cutsPath) {
   const diff = tsv(diffPath); const ov = tsv(placesPath);
   const byKey = new Map(), byId = new Map();
   const SUBST = ov.filter((o) => o.match === 'SUBST').map((o) => [o.place, o.note]);
-  for (const o of ov) { if (/^k\d+$/.test(o.match)) byKey.set(o.match, o); else if (!['SUBST', 'PAGE'].includes(o.match)) { if (!byId.has(o.match)) byId.set(o.match, []); byId.get(o.match).push(o); } }
+  for (const o of ov) { if (/^k\d+$/.test(o.match)) byKey.set(o.match, o); else if (!['SUBST', 'PAGE', 'HAND'].includes(o.match)) { if (!byId.has(o.match)) byId.set(o.match, []); byId.get(o.match).push(o); } }
   const idOv = (id, side, fp) => (byId.get(id) || []).find((o) => (!o.side || o.side === side) && (!o.page || o.page === 'SKIP' || o.page === fp));
   const groups = new Map();
   diff.forEach((d, n) => {
@@ -281,6 +281,8 @@ function render(diffPath, placesPath, partPath, cutsPath) {
     if (!groups.has(gk)) groups.set(gk, { page, label, n, o: (byId.get(label) || []).find((x) => (x.place || x.note || x.mark || x.order) && (!x.page || x.page === page)) || o, d, old: [], neu: [], rulings: new Set() });
     const g = groups.get(gk); let tx = d.text; for (const [a, b] of SUBST) tx = tx.split(a).join(b); (d.side === '-' ? g.old : g.neu).push(tx); if (d.ruling && d.ruling !== '(inherited)') g.rulings.add(d.ruling);
   });
+  // HAND rows: a string the extractor cannot collect (a one-word title, a JSX ternary), read by hand at the product's line.
+  ov.filter((o) => o.match === 'HAND').forEach((o, i) => groups.set(`${o.page}|${o.id}`, { page: o.page, label: o.id, n: 1e6 + i, o, d: { kind: '', section: '' }, old: [], neu: [], rulings: new Set() }));
   const order = PAGES.map(([p]) => p).concat('UNPLACED');
   const gs = [...groups.values()].sort((a, b) => order.indexOf(a.page) - order.indexOf(b.page) || (+a.o.order || a.n) - (+b.o.order || b.n));
   const q = (s) => `“${s}”`;
@@ -291,8 +293,9 @@ function render(diffPath, placesPath, partPath, cutsPath) {
   let page = null; const counts = {}; const per = {};
   for (const g of gs) {
     if (g.page !== page) { page = g.page; body += `\n## ${page}\n`; if (pageNotes[page]) body += `\n${pageNotes[page]}\n`; }
-    const old = g.old.join(' '), neu = g.neu.join(' ');
-    const mark = g.o.mark || (g.old.length && g.neu.length ? 'CHANGED' : g.old.length ? 'CUT' : 'NEW');
+    // an `old`/`new` column on the group's row replaces the joined sentences (a label and its line, a split sentence).
+    const old = g.o.old || g.old.join(' '), neu = g.o.new || g.neu.join(' ');
+    const mark = g.o.mark || (old && neu ? 'CHANGED' : old ? 'CUT' : 'NEW');
     const wave = g.o.wave || (/legal/.test(page) ? 'legal' : 'wave 1');
     counts[mark] = (counts[mark] || 0) + 1; per[page] = per[page] || {}; per[page][mark] = (per[page][mark] || 0) + 1;
     const place = g.o.place || `${KIND(g.d.kind)}${g.d.section ? ` under ${q(g.d.section)}` : ''}`;
@@ -308,7 +311,9 @@ function render(diffPath, placesPath, partPath, cutsPath) {
     if (g.o.note) body += `${g.o.note}\n`;
     body += `${mark} · ${g.label} · ${wave}\n`;
   }
-  let md = head.replace('{COUNTS}', Object.entries(counts).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(', '));
+  const cnt = (o) => Object.entries(o || {}).map(([k, v]) => `${v} ${k.toLowerCase()}`).join(', ');
+  const nrows = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
+  let md = head.replace('{COUNTS}', cnt(counts)).replace(/\{COUNTS:([^}]+)\}/g, (_, p) => `${nrows(per[p])} rows: ${cnt(per[p])}`);
   md += body;
   const tail = placesPath.replace(/\.tsv$/, '.tail.md');
   if (fs.existsSync(tail)) md += '\n' + fs.readFileSync(tail, 'utf8');

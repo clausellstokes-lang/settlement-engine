@@ -1,4 +1,4 @@
-match	side	page	place	id	group	mark	wave	note	order	with
+match	side	page	place	id	group	mark	wave	note	order	with	old	new
 PAGE		About						The page at /about/what-this-is.		
 SUBST			{CD.meta.demoWorld.name}					Cnocby		
 SUBST			{CD.operations.count}					158		
@@ -104,3 +104,361 @@ B13		About	the note under the cards (with the row above)						99
 k333			the link “our support inbox” in that paragraph: the subject line of the mail it opens	X-1b-s		NEW	wave 1		82	
 M-e		About	the small label above the section “One tick, in dependency order”						39	
 k565		About	the browser tab's title (it reads the title, then “· SettlementForge”)	T5		CHANGED	wave 1	NEW: “About” (read at the product's line: the title field of /about/what-this-is)	0	
+PAGE		The Guide						The page at /about/guide.				
+SUBST			{LIBRARY}					Library				
+k1		SKIP										
+k2		SKIP										
+k3		SKIP										
+k4		SKIP										
+k5		SKIP										
+k6		SKIP										
+k7		SKIP										
+k8		SKIP										
+k9		SKIP										
+k10		SKIP										
+k11		SKIP										
+k12		SKIP										
+k13		SKIP										
+k14		SKIP										
+k15		SKIP										
+k16		SKIP										
+k17		SKIP										
+k18		SKIP										
+k19		SKIP										
+k20		SKIP										
+k21		SKIP										
+k22		SKIP										
+k23		SKIP										
+k24		SKIP										
+k25		SKIP										
+k26		SKIP										
+k27		SKIP										
+k28		SKIP										
+k29		SKIP										
+k30		SKIP										
+k31		SKIP										
+k32		SKIP										
+k33		SKIP										
+k34		SKIP										
+k35		SKIP										
+k48		SKIP										
+k49		SKIP										
+k130		SKIP										
+k131		SKIP										
+k132		SKIP										
+k133		SKIP										
+k134		SKIP										
+k376		SKIP										
+k377		SKIP										
+k378		SKIP										
+k379		SKIP										
+k380		SKIP										
+k391		SKIP										
+k382		SKIP										
+k343		The Guide		G3								
+G3		The Guide	the small label above the page’s title						1			
+k344		The Guide		G4								
+G4		The Guide	the page’s title						2			Guide
+k345		The Guide		G5								
+k346		The Guide		G5								
+k347		The Guide		G5								
+k348		The Guide		G5								
+G5		The Guide	the line under the page’s title						3		How to keep a world, day to day: the plain working of the engine. Any rule or catalog is set down in the Compendium.	The Keeper’s Handbook: keeping a world, day to day. Every rule and catalog is in the Compendium.
+k559		The Guide		N1, N2, N3 (list)								
+k560		The Guide		N1, N2, N3 (list)								
+k561		The Guide		N1, N2, N3 (list)								
+k562		The Guide		N1, N2, N3 (list)								
+k563		The Guide		N1, N2, N3 (list)								
+k564		The Guide		N1, N2, N3 (list)								
+N1, N2, N3 (list)		The Guide	the five boxes near the top of the page that list its sections: the first three boxes’ names						5		Quick Start” · “Power User” · “The Living World	Quick start” · “Power user” · “The living world
+k135		The Guide		N1								
+k136		The Guide		N1								
+N1		The Guide	the first section’s heading						10			
+k36		The Guide		Q1								
+k37		The Guide		Q1								
+Q1		The Guide	Quick start, the sub-heading above the numbered steps						11			
+k38		The Guide		Q2								
+k39		The Guide		Q2								
+k40		The Guide		Q2								
+Q2		The Guide	Quick start, step 1						12			
+k41		The Guide		Q5								
+k42		The Guide		Q5								
+k43		The Guide		Q5								
+Q5		The Guide	Quick start, the italic note after step 3						13			
+k44		The Guide		Q6								
+Q6		The Guide	Quick start, step 4, its second sentence						14			
+k45		The Guide		Q7								
+k46		The Guide		Q7								
+k47		The Guide		Q7								
+Q7		The Guide	Quick start, step 5, its first two sentences						15			
+k349		The Guide		V0								
+k350		The Guide		V0								
+k351		The Guide		V0								
+V0		The Guide	the panel “Why it works this way” beside the steps (below them on a phone): its bold first line						20			
+k352		The Guide		V1								
+k353		The Guide		V1								
+k354		The Guide		V1								
+k355		The Guide		V1								
+k356		The Guide		V1								
+k357		The Guide		V1								
+V1		The Guide	that panel, its first paragraph						21			
+k358		The Guide		V2a								
+k359		The Guide		V2a								
+k360		The Guide		V2a								
+k362		The Guide		V2a								
+k363		The Guide		V2a								
+V2a		The Guide	that panel, its second paragraph, after “Constraint is the whole method.”						22			
+k361		The Guide		B8 (V2b)								
+k364		The Guide		B8 (V2b)								
+B8 (V2b)		The Guide	that panel, its second paragraph, last sentence						23			
+k365		The Guide		V3								
+k366		The Guide		V3								
+k367		The Guide		V3								
+k368		The Guide		V3								
+V3		The Guide	that panel, its third paragraph						24			
+k369		The Guide		V4b, B7 (V4a)								
+k370		The Guide		V4b, B7 (V4a)								
+k372		The Guide		V4b, B7 (V4a)								
+k373		The Guide		V4b, B7 (V4a)								
+V4b, B7 (V4a)		The Guide	that panel, its fourth paragraph, its opening						25			
+k371		The Guide		V4c								
+V4c		The Guide	that panel, its fourth paragraph, last sentence						26			
+k374		The Guide		V5								
+k375		The Guide		V5								
+V5		The Guide	that panel, its last paragraph, second sentence						27			
+k137		The Guide		N2								
+k138		The Guide		N2								
+N2		The Guide	the second section’s heading						30			
+k50		The Guide		P1h								
+k51		The Guide		P1h								
+P1h		The Guide	Power user, the first sub-heading						31			
+k52		The Guide		P1p								
+k53		The Guide		P1p								
+k54		The Guide		P1p								
+k55		The Guide		P1p								
+P1p		The Guide	Power user, the paragraph under it, its third and fourth sentences						32			
+k56		The Guide		P1s1								
+k57		The Guide		P1s1								
+k58		The Guide		P1s1								
+k59		The Guide		P1s1								
+P1s1		The Guide	Power user, step 1						33			
+k60		The Guide		P1s3								
+k61		The Guide		P1s3								
+P1s3		The Guide	Power user, step 3, its second sentence						34			
+k62		The Guide		P1t								
+P1t		The Guide	Power user, the note box under those steps, its first sentence						35			
+k63		The Guide		P2h								
+k64		The Guide		P2h								
+P2h		The Guide	Power user, the second sub-heading						36			
+k65		The Guide		P2p								
+k66		The Guide		P2p								
+P2p		The Guide	Power user, the paragraph under it, first sentence						37			
+k67		The Guide		P2s1								
+k68		The Guide		P2s1								
+P2s1		The Guide	Power user, linking, step 1						38			
+k69		The Guide		P2s3 (its second sentence; no row in the builder’s table)								
+k70		The Guide		P2s3 (its second sentence; no row in the builder’s table)								
+P2s3 (its second sentence; no row in the builder’s table)		The Guide	Power user, linking, step 3, its second sentence						39			
+k71		The Guide		P2t								
+P2t		The Guide	Power user, the note box under the linking steps, its first sentence						40			
+k139		The Guide		N3								
+k140		The Guide		N3								
+N3		The Guide	the third section’s heading (its under-development mark stands under it at both commits)						50			
+k502		The Guide		LW1								
+k503		The Guide		LW1								
+LW1		The Guide	The living world, its opening line						51			
+k504		The Guide		LW2								
+k505		The Guide		LW2								
+k506		The Guide		LW2								
+k507		The Guide		LW2								
+LW2		The Guide	The living world, the line under it						52			
+k397		The Guide		LW3								
+k398		The Guide		LW3								
+LW3		The Guide	the description of the picture of the six sizes, which screen readers read aloud (the rest of it is unchanged)						53			
+k392		The Guide		PT3								
+PT3		The Guide	the faiths panel (“The faiths of Highmoor, contested”), its paragraph, last sentence						54			
+k383		The Guide		PT4								
+k384		The Guide		PT4								
+k385		The Guide		PT4								
+k386		The Guide		PT4								
+k387		The Guide		PT4								
+k388		The Guide		PT4								
+k393		The Guide		PT4								
+k394		The Guide		PT4								
+PT4		The Guide	the faiths panel, the line beside each of its three faiths						55		47% · ascendant · peaceful · good · legitimacy tenuous” · “36% · established · warlike · evil · legitimacy established” · “17% · cult · neutral · neutral · legitimacy contested	47%, ascendant, peaceful and good, legitimacy tenuous” · “36%, established, warlike and evil, legitimacy established” · “17%, cult, neutral and neutral, legitimacy contested
+k395		The Guide		PT5								
+k396		The Guide		PT5								
+PT5		The Guide	the faiths panel, the “Faith contest” line, its second sentence						56		Odds next turn: Vorr 55%, Aurelia 40%, The Hollow Choir 5%.	Odds at the next advance: Vorr 55%, Aurelia 40%, The Hollow Choir 5%.
+k389		The Guide		PT6								
+k390		The Guide		PT6								
+PT6		The Guide	the faiths panel, its last line						57		Divine mandate: A contested faith weakens the ruler’s divine mandate, and the throne wavers with it.	Divine mandate: weakened while the faith is contested.
+k480		The Guide		VL1								
+k482		The Guide		VL1								
+VL1		The Guide	the ladder of accounts, its heading						58			
+k481		The Guide		VL2								
+k483		The Guide		VL2								
+k484		The Guide		VL2								
+k485		The Guide		VL2								
+VL2		The Guide	the ladder, the italic line under its heading			CUT		(the line a signed-out visitor read; a returning reader read “A town a week, then a campaign that runs itself.” or “A living region you can run for years.”)	59		A great town in seconds, then a region that grows with you.	
+k486		The Guide		VL3								
+k490		The Guide		VL3								
+k497		The Guide		VL3								
+VL3		The Guide	the ladder, the small labels above its three rungs						60		Try it” · “Save it” · “Run it	
+k487		The Guide		VL5								
+k488		The Guide		VL5								
+k489		The Guide		VL5								
+VL5		The Guide	the ladder’s first rung (No account), its line						61			Forge a settlement with no account, up to a Town.
+k491		The Guide		VL8								
+k492		The Guide		VL8								
+k493		The Guide		VL8								
+k494		The Guide		VL8								
+VL8		The Guide	the ladder’s second rung (Free account), its line						62			Forge any size, from thorpe to metropolis, and save your work. Keep any dossier’s PDF for $2.99.
+k495		The Guide		VL11								
+k496		The Guide		VL11								
+k498		The Guide		VL11								
+k499		The Guide		VL11								
+VL11		The Guide	the ladder’s third rung (Cartographer), its line						63			Advance time across a realm of your canon settlements, and save as many settlements as you like. $5.99 a month.
+k500		The Guide		SY0								
+k501		The Guide		SY0								
+k511		The Guide		SY0								
+k512		The Guide		SY0								
+k513		The Guide		SY0								
+SY0		The Guide	the line above the four system cards						64			
+k381		The Guide		SY2								
+SY2		The Guide	the four system cards, the words that opened each card’s second paragraph					(on each of the four cards)	65		How it stays coherent:	
+k510		The Guide		SY3								
+SY3		The Guide	the four system cards, the line at the foot of each					(on each of the four cards)	66			
+k514		The Guide		SY4 (title)								
+k515		The Guide		SY4 (title)								
+SY4 (title)		The Guide	the first card’s title						67			
+k516		The Guide		SY4								
+k517		The Guide		SY4								
+SY4		The Guide	the first card, its first line						68			
+k518		The Guide		SY4 (second paragraph)								
+k519		The Guide		SY4 (second paragraph)								
+k508		The Guide		SY4 (second paragraph)								
+SY4 (second paragraph)		The Guide	the first card, its second paragraph						69			
+k509		The Guide		SY4n								
+SY4n		The Guide	the first card, its second paragraph, a sentence after it						70	x		
+k520		The Guide		SY5								
+k521		The Guide		SY5								
+SY5		The Guide	the second card (“The self-ending war”), its first line						71			
+k522		The Guide		SY5 (second paragraph)								
+k523		The Guide		SY5 (second paragraph)								
+SY5 (second paragraph)		The Guide	the second card, its second paragraph, last sentence						72			
+k524		The Guide		SY6								
+k525		The Guide		SY6								
+k526		The Guide		SY6								
+SY6		The Guide	the third card (“The living pantheon”), its first line						73			
+k527		The Guide		SY7								
+k528		The Guide		SY7								
+SY7		The Guide	the fourth card (“The chronicle”), its first line						74			
+k529		The Guide		SY7 (second paragraph)								
+k530		The Guide		SY7 (second paragraph)								
+k531		The Guide		SY7 (second paragraph)								
+SY7 (second paragraph)		The Guide	the fourth card, its second paragraph						75			
+k123		The Guide		RF2								
+k124		The Guide		RF2								
+k125		The Guide		RF2								
+k126		The Guide		RF2								
+RF2		The Guide	Reference, the paragraph under “Look it up in the Compendium”						80			
+k72		The Guide		RF6								
+k73		The Guide		RF6								
+k74		The Guide		RF6								
+k75		The Guide		RF6								
+RF6		The Guide	Reference, the Navigation list, the line beside Create						81			
+k76		The Guide		RF7								
+k77		The Guide		RF7								
+k78		The Guide		RF7								
+k79		The Guide		RF7								
+RF7		The Guide	Reference, the Navigation list, the line beside Library						82			
+k80		The Guide		RF9								
+k81		The Guide		RF9								
+k82		The Guide		RF9								
+RF9		The Guide	Reference, the Navigation list, the line beside Compendium						83			
+k83		The Guide		RF11								
+k84		The Guide		RF11								
+RF11		The Guide	Reference, the Navigation list, the line beside About						84			
+k88		The Guide		RF13								
+k89		The Guide		RF13								
+RF13		The Guide	Reference, the headings of the four lists of the dossier’s tabs					(and the same for Systems, World and Notes)	85		Settlement Detail Tabs: Summary	Dossier tabs: Summary
+k85		The Guide		RF15								
+k86		The Guide		RF15								
+k87		The Guide		RF15								
+RF15		The Guide	Reference, the Systems tabs list, the line beside Outlook						86			
+k90		The Guide		RF16								
+k91		The Guide		RF16								
+RF16		The Guide	Reference, the heading of the list after the dossier’s tabs						87			
+k92		The Guide		RF18								
+k93		The Guide		RF18								
+k94		The Guide		RF18								
+RF18		The Guide	Reference, that list, the entry “Link Neighbour” (its name, then its line)						88		Link Neighbour”, then “With Cartographer: in the Library tab, open any saved settlement and use Link Neighbour to bidirectionally link it to another. Pick the relationship type (Trade Partner, Allied, Patron, Client, Rival, Cold War, Hostile).	
+k95		The Guide		RF19								
+k96		The Guide		RF19								
+k97		The Guide		RF19								
+RF19		The Guide	Reference, that list, the entry “Set as Neighbour”						89		Set as Neighbour”, then “Tell the generator to bias a new settlement against an existing one. Opens the Create tab with the neighbour active.	
+k98		The Guide		RF20								
+k99		The Guide		RF20								
+k100		The Guide		RF20								
+RF20		The Guide	Reference, that list, the entry “Edit Names”						90		Edit Names”, then “With Cartographer, rename any NPC or power. Changes cascade bidirectionally to linked partners.	
+k101		The Guide		RF23								
+k105		The Guide		RF23								
+RF23		The Guide	Reference, the heading of the last list (its under-development mark stands under it at both commits)						91			
+k102		The Guide		RF24								
+k106		The Guide		RF24								
+k107		The Guide		RF24								
+k108		The Guide		RF24								
+k109		The Guide		RF24								
+k110		The Guide		RF24								
+RF24		The Guide	Reference, that list, its first entry (its name, then its line)						92		Drag to Place”, then “Drag a saved settlement from the drawer below the map onto any location on the map. A new burg is created at that point, linked to your settlement.	Place a settlement”, then “Drag a saved settlement’s card onto the map. A new burg is made at that point, linked to your settlement.
+k103		The Guide		RF25								
+k111		The Guide		RF25								
+k112		The Guide		RF25								
+k113		The Guide		RF25								
+RF25		The Guide	Reference, that list, its second entry						93		Click for Detail”, then “Click any placed burg to see its linked SettlementForge data and jump to the detail view in the Library tab.	Open a placed settlement”, then “Click its burg to see its settlement and open it in the Library.
+k114		The Guide		RF26								
+k115		The Guide		RF26								
+k116		The Guide		RF26								
+k117		The Guide		RF26								
+k118		The Guide		RF26								
+RF26		The Guide	Reference, that list, its third entry						94		Relationship Overlay”, then “Toggle "Relations" to draw colored lines between linked settlements. Line color indicates relationship type.	Relationships”, then “In Layers, turn on Relationships to draw colored lines between linked settlements. A line’s color gives the relationship type.
+k104		The Guide		RF27								
+k119		The Guide		RF27								
+k120		The Guide		RF27								
+k121		The Guide		RF27								
+k122		The Guide		RF27								
+RF27		The Guide	Reference, that list, its fourth entry						95		Supply Chain Overlay”, then “Toggle "Chains" to draw supply-chain routes between exporters and importers across your saved settlements.	Supply chains”, then “In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements. Cartographer only.
+k127		The Guide		FQ1								
+k128		The Guide		FQ1								
+k129		The Guide		FQ1								
+FQ1		The Guide	Frequently asked questions, the line above the questions						100			
+k532		The Guide		FQ3								
+k533		The Guide		FQ3								
+k534		The Guide		FQ3								
+FQ3		The Guide	the answer to “How does the free first Narrative work?”, its opening (it also prints on the Account page)						101			
+k535		The Guide		FQ7								
+k536		The Guide		FQ7								
+FQ7		The Guide	the answer to “Do you offer refunds?”, its first sentence						102			
+k537		The Guide		FQ9								
+k538		The Guide		FQ9								
+k539		The Guide		FQ9								
+k540		The Guide		FQ9								
+k541		The Guide		FQ9								
+FQ9		The Guide	the answer to “What is a Founder chair?”, its first sentence, then its closing						103			
+k542		The Guide		FQ11								
+k543		The Guide		FQ11								
+k544		The Guide		FQ11								
+k545		The Guide		FQ11								
+k546		The Guide		FQ11								
+k547		The Guide		FQ11								
+k548		The Guide		FQ11								
+FQ11		The Guide	the answer to “Is my settlement private when I save it?”						104			
+k549		The Guide		B5 (FQ13)								
+k550		The Guide		B5 (FQ13)								
+B5 (FQ13)		The Guide	the answer to “Does SettlementForge use AI to write my settlement?”, its first sentence						105			
+HAND		The Guide	the line under the questions	FQ14					106		Still stuck? Reach Customer Support from your Account page.	Customer Support is on your Account page.
+k566		The Guide		G1								
+G1		The Guide	the browser tab’s title (it reads the title, then “· SettlementForge”)					(the new title read at the product’s line: the title field of /about/guide)	110			Guide
+k570		The Guide		G2								
+k571		The Guide		G2								
+G2		The Guide	the description search engines show under the page’s link						111			

@@ -3,3 +3,15 @@
 The search description of About (H2: “Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.”): left as it stands, listed for the owner because it says who made the site.
 The closing section’s first line (X-1a: “This is a tool built by one person for people who take their worlds seriously, and it is built to be inspected.”): kept, listed for the owner because it says who made the site.
 The motto under the seal (B1-0: “State, never fate”): kept, listed for the owner.
+
+## Ruled and not yet built (the Guide)
+
+N0 (the five boxes near the top become a list, “In this guide”): not built, a change of layout left to the reading pages’ wave.
+N6 (the five lines under those boxes, cut): not built, it moves only with N0.
+P1s2 (Power user, step 2, to read “Apply stresses such as Famine, Plague, Siege or Political Fracture. Each changes institution probabilities, NPC goals, power tensions, and safety profiles.”): stopped on the presumed-things register, with the chair.
+P2s3 (linking, step 3, names the control “Set as Neighbour”, which no page prints): not built, no new name guessed.
+P3 (the block “Managing Saved Settlements & Campaigns”, cut): not built, the cut would remove two of the Realm’s under-development marks.
+P3m (a line on the Map AI Prompt under “Export PDF”): not built, it moves only with P3.
+RF4 (“the Settlement Editor catalog”, under Reference): not built, a closed door’s sentence naming a control no page prints.
+RF21 and N2 of the later ruling (the Library list’s “Share to Gallery” line): not built here, its sentences are bound to the share panel’s own words, which lane A moves.
+RF10 (the Navigation list’s line beside Gallery): another lane’s words.
