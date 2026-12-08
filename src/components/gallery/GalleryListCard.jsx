@@ -92,11 +92,12 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
   const name = item.name || t('gallery.untitled');
   // The facts line (RULED-1 G3): "Town, River Valley, 141 pop.", commas, the terrain in the filter's own word
   // (TERRAIN_LABELS, the one source the filter and Create draw from), the population as populationLabel prints it.
+  // A tier or a terrain with no label is cased by its class (`gx-cap`), as its tick box is (the chair's CHOICE (1)).
   const meta = [
-    TIER_LABELS[item.tier] || human(item.tier),
-    item.terrain ? (TERRAIN_LABELS[item.terrain] || human(item.terrain)) : null,
-    item.population ? populationLabel(item.population) : null,
-  ].filter(Boolean);
+    { key: 'tier', label: TIER_LABELS[item.tier] || human(item.tier), cased: !TIER_LABELS[item.tier] },
+    { key: 'terrain', label: item.terrain ? (TERRAIN_LABELS[item.terrain] || human(item.terrain)) : null, cased: !TERRAIN_LABELS[item.terrain] },
+    { key: 'pop', label: item.population ? populationLabel(item.population) : null, cased: false },
+  ].filter(m => m.label);
   const tags = [
     item.governmentType,
     item.magicLevel && `${human(item.magicLevel)} magic`,
@@ -115,7 +116,9 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
         <h3>
           <Button variant="ghost" onClick={() => onOpen(item.slug)} style={BARE}>{name}</Button>
         </h3>
-        <p className="sg-card-meta">{meta.join(', ')}</p>
+        <p className="sg-card-meta">
+          {meta.flatMap((m, i) => [i > 0 ? ', ' : null, m.cased ? <span key={m.key} className="gx-cap">{m.label}</span> : m.label])}
+        </p>
         {(item.curated || item.unlisted || aliveness !== null) && (
           <p className="gx-line">
             {[

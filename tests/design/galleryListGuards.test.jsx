@@ -20,6 +20,10 @@
  * 4. THE GROUND: in the real VIEW_GROUNDS (no seam), the list alone stands on the wash; every other page of the
  *    view (a hub, a frame, the players' link) resolves field for field as on the base (`viewPages.today.json`).
  *    RED while the view was listed whole (the TEMPORARY entry of f80dcc145).
+ * 5. THE CASE OF A VALUE OUTSIDE THE VOCABULARY (the chair's CHOICE (1), SITE-PAGE GALLERY 4), on the real
+ *    GalleryListCard: in the facts line a tier or a terrain with no label prints inside the capitalising class
+ *    (`.gx-cap`), as the base cased it; a value with a label prints its label to the character, with no wrapper.
+ *    RED before the span; its plant (the wrapper removed) reds it.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,6 +59,7 @@ vi.mock('../../src/store/index.js', () => ({
 vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: () => <div data-testid="public-dossier" /> }));
 
 import GalleryPage from '../../src/components/GalleryPage.jsx';
+import GalleryListCard from '../../src/components/gallery/GalleryListCard.jsx';
 import { resolveLocation } from '../../src/lib/routes.js';
 import { resolveViewBackground, viewPage } from '../../src/config/pageBackgrounds.js';
 
@@ -204,4 +209,23 @@ describe("THE GROUND: only the list stands on the wash; every other page of the 
       expect(FIELDS.map((f) => r[f])).toEqual(TODAY[key]);
     });
   }
+});
+
+describe('THE CASE: a value outside the vocabulary is cased on the card as the base cased it', () => {
+  const facts = (item) => {
+    const { container } = render(
+      <ul><GalleryListCard item={{ slug: 's', name: 'S', ...item }} onOpen={() => {}} onVote={() => {}} voting={false} /></ul>,
+    );
+    return container.querySelector('.sg-card-meta');
+  };
+  test('an unlabelled tier and an unlabelled terrain each print inside .gx-cap', () => {
+    const line = facts({ tier: 'outpost', terrain: 'river', population: 141 });
+    expect(line.textContent).toBe('outpost, river, 141 pop.');
+    expect([...line.querySelectorAll('.gx-cap')].map((el) => el.textContent)).toEqual(['outpost', 'river']);
+  });
+  test('a labelled tier and a labelled terrain print their labels to the character, unwrapped', () => {
+    const line = facts({ tier: 'town', terrain: 'riverside', population: 141 });
+    expect(line.textContent).toBe('Town, River Valley, 141 pop.');
+    expect(line.children.length).toBe(0);
+  });
 });
