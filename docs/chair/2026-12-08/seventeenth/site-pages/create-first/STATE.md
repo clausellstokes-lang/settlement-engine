@@ -9,7 +9,7 @@ CLOSED `SITE-PAGE CREATE-FIRST STOP proofs` by seat 2 at its context line (2026-
 (a8e454026), the pictures (19c5cc3e5, sent; the first set 110c09b00 is superseded). NOT DONE: the proofs on the
 corrected tree, the pictures' removal, the close. A successor starts from the RESUME PLAN below.
 SEAT 3 (the chair's three rulings of 22:42 UTC): unit (1), THE PROOFS ON THE CORRECTED TREE, DONE and all passing (the
-section of that name below); units (2) the join and (3) the close follow, by the RESUME PLAN (seat 3's).
+section of that name below); unit (2), the join 5d8f21c642 merged (THE JOIN, MERGED AGAIN); unit (3) the close follows, by the RESUME PLAN (seat 3's).
 SEAT 2's merges of the join: 25593112d2 at fe923b10cc (bd50d18cc HELD by ancestry), then its new tip 069debb206 at
 f86847db28 (the Guide; `WASH_NAMES` and `VIEW_GROUNDS` taken whole, nothing of this lane's in them; the outline
 generator's `--check` green).
@@ -301,6 +301,23 @@ base and tip (it prints no figure); `tests/components/phoneChromeFloor.census.te
 arm's rows OLD BESIDE NEW: every row identical at base and tip but /create: base "floored 624 -> 625", tip "floored 624
 -> 622" and "ruled 5 -> 4" (FOR THE OWNER'S SIGNING); the other rows are the join's (REDS AT THE BASE).
 
+## THE JOIN, MERGED AGAIN (seat 3, unit (2))
+
+The join `lane/fourth-join-2026-12-06` had moved past 89a900ebd9 (the chair's writing) to 1c63d4508c and then
+5d8f21c642 (JOINER 14). MERGED 5d8f21c642590382221dc428b338929791104c3d at a1edaaefe (clean, no conflict); HELD by
+ancestry: `git merge-base --is-ancestor 5d8f21c642 HEAD` prints true. THE RECIPE'S STEP 9: `WASH_NAMES` and
+`VIEW_GROUNDS` are the join's whole (`git diff 5d8f21c64 HEAD -- src/config/pageBackgrounds.js` empty; the join added
+`first-hundred`); this lane adds none; `node scripts/generate-wash-outlines.mjs --check` OK ("6 outline(s) are the
+generator's own (terms, privacy, first-hundred, about, roadmap, guide)"); `tests/build/washOutlines.test.js` 11 of 11.
+THE MERGE TOUCHED NO FILE OF THIS SCREEN (it brings the Founders' Hall files, `settlementContentRuntime.js`,
+`wash-first-hundred.css` and the one line above): the proof tool is not run again.
+THE GATES ON THE MERGE, by name: createFirstScreen.guards 27/27; foundingWorldsCardsPlate 3/3;
+createFirstGaugeAlternates 3/3; createHeadersOnPlates 2/2; refusalSaysItOnce 11/11; refusalNoticeCoverage.walker
+13/13; contrast 78/78; pageClashCensus.walker 4/4; viewPages 283/283; viewPageGround 12/12; publicChromeFloor.census
+12/12; siteGrammarSheet 20/20 (the join's arms and this lane's together); sampleSettlements 23/23;
+generateStrayConfigSeed 6/6; sampleForkPriorities 3/3; phoneChromeFloor.census 8/9, its rows identical to the tip's
+before the merge (/create "floored 624 -> 622", "ruled 5 -> 4"; the rest the join's).
+
 ## FOR THE READER SEAT: EVERY TEST WHOSE TEXT A SEAT OF THIS LANE EDITED (guarantee before and after, word for word)
 
 Read from `git diff 069debb206 HEAD -- tests` (the lane's own changes against the join it last merged). A test's
@@ -322,7 +339,7 @@ guarantee is its title; where the title is unchanged, the line that changed is q
 ## RESUME PLAN (seat 3's; from this file alone)
 
 1. DONE (seat 3, unit (1)): the proofs on the corrected tree, above.
-2. THE JOIN: `git fetch origin lane/fourth-join-2026-12-06`; merge it if this lane does not hold its tip (by ancestry:
+2. DONE (seat 3, unit (2)): 5d8f21c642 merged at a1edaaefe. A later move of the join is the joiner's. THE JOIN: `git fetch origin lane/fourth-join-2026-12-06`; merge it if this lane does not hold its tip (by ancestry:
    `git merge-base --is-ancestor <sha> HEAD`); the recipe's step 9 on the merge (keep every lane's `WASH_NAMES` and
    `VIEW_GROUNDS` lines; this lane adds none; the outline generator and its `--check`); the gates by name again (the
    list under THE GUARDS ON THE TIP above, with `tests/ui/createFirstGaugeAlternates.test.jsx`,
