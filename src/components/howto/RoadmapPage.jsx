@@ -99,7 +99,7 @@ export default function RoadmapPage({ onNavigate }) {
           Forge a settlement
         </Button>
         <span style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
-          The best way to see where this is going is to build one.
+          The best way to see where this is going is to forge one.
         </span>
       </div>
     </Page>

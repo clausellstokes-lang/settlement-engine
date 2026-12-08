@@ -702,6 +702,12 @@
     "family",
     "Forge a settlement",
     "4b089af875d12f18"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "The best way to see where this is going is to forge one.",
+    "ec04efc5b5599505"
    ]
   ],
   "src/components/instant/InstantWorldEntry.jsx": [
