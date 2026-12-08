@@ -1107,3 +1107,30 @@ Built and pushed by this seat: the three pictures (fbf3e2eca), ruling 1 measured
 Setup in a fresh container: `npm ci`; builds with `npx vite build --outDir <dir>` outside the tree (a worktree at the base with `node_modules` linked); `npx vite preview --outDir <dir> --port <n> --strictPort`; the measures with this folder's `tools/netMeasure.mjs`, `tools/pageMeasure.mjs`, `tools/pictures.mjs`.
 
 SITE-PAGE LANDING STOP unit 4, the proofs and the close (the pictures and ruling 1 built; the commons not held; the join's merge, step 9, the proofs and the close remain)
+
+## SITE-PAGE LANDING 5
+
+`git rev-parse HEAD` at seating: 6c450fa07006ef2830e8fb83f7dd19c46dde8eec (the local checkout); fast-forwarded to the lane tip 0182f562573501a18e1dda316711e59b8f3c6a5c. The seat's unit: unit 4 of the plan above (the join merged, the gates, the proofs, the pictures out, the close). It builds nothing of the page.
+
+### 1. THE JOIN MERGED: 36da4bddd50fa3510a248b78cf6b2f819630c07f
+
+`lane/fourth-join-2026-12-06` at 36da4bddd (its tip when fetched, 23:25 UTC), merged as 244f26494. One conflict: `tests/design/deepCraftKillList.test.js`, borderRadius, lowered from the same 82 by two lanes (the Guide 82 to 77, the landing 82 to 64). The merged tree measures 59 (82 - 5 - 18): banked 59 in the merge commit (step 2 below). Nothing else conflicted; the join touches neither `JourneyFilm.jsx` nor `WelcomeJourneyBackdrop.jsx` (its diff against the lane names neither), so ruling 1's measures stand as taken and are not re-measured.
+
+Step 9 (site ground, HOW A PAGE TAKES THE GROUND): the landing lane adds no name to `WASH_NAMES` and no row to `VIEW_GROUNDS`; the merge holds the join's six names (terms, privacy, first-hundred, about, roadmap, guide). `node scripts/generate-wash-outlines.mjs` wrote the six files byte-equal (no diff); `--check`: "OK: 6 outline(s) are the generator's own".
+
+GATES ON THE MERGE (one run, `VERIFY_DIST=1` on a `npx vite build` of the merge, through `sh scripts/gate-tail.sh`): 55 files by name (every test that names `FoundingWorlds`, `HomeLanding` or `copy/landing`; LANDING 3's step-3 fifteen; `contrast`, `rawButtonBaseline`, `phoneChromeFloor.census`, `pageClashCensus.walker`; ruling 1's nine; the recipe's step 7: `viewGrounds`, `pageBackgrounds`, `washOutlines`, `washWrapper`, `siteGrammarSheet`): 685 of 694 green, 9 red in 5 files. Each red run again on the join's own tip (a worktree at 36da4bddd, its own build):
+
+| Red on the merge | On the join's tip | Whose |
+|---|---|---|
+| `vendorPdfLazy` 4 arms (first paint 1,222,147 B against 1,175,492; gzip 390,978; br 327,653; the engine chunk 939,443 against 909,928) | the same 4 (1,222,183; 390,997; 327,804; 939,443) | the join's (the merge is 36 B smaller) |
+| `docCounts` (ARCHITECTURE.md's migration count) | red | the base's (LANDING 3) |
+| `proseNumerics` (the committed baseline) | red | the base's (LANDING 3) |
+| `sovereigntyLightingContract.walker` (the estate's file count 4,183 against 3,996) | red (4,182) | the join's (the merge adds one file: ruling 1's guard) |
+| `phoneChromeFloor.census`, "each surface matches its registry row" | red | the base's (rows awaiting the owner's signing) |
+| `phoneChromeFloor.census`, "the walk is live": sub-floor sizes judged 1,985 against its floor of 2,000 | GREEN (2,005) | THE MERGE'S: the lane's tip read 2,000 (green, at the floor), the join 2,005; the two lanes' removals of sub-floor sizes together fall under the floor. The floor's comment reads "never relaxed to admit a budget"; this seat does not move it. TO THE CHAIR for a ruling. |
+
+Cured by the merge: `landingFixtureForgeRoad` (a) and (b) GREEN (the script's birth equals the store's forge, under the tree's dials and with every law lit; LANDING 3's red of 39 keys against 40 is gone). `doorSites.walker` green, its sites 47 (customContent 11, guide 15, selling 10, works 11), equal on the lane's tip, the join and the merge. `pageClashCensus.walker` 4 of 4 green. `e2e/pinned-footer.spec.js`: not run (the join's red, the ground lane's; ruling A).
+
+### 2. THE KILL LIST ON THE MERGE
+
+`tests/design/deepCraftKillList.test.js` 4 of 4 green on the merge. borderRadius FELL and is banked old beside new: lane 64, join 77, merge measured 59, ceiling 59. boxShadow 48, rgbaLiterals 138, tintedCallouts 158: the lane's figures, measured equal on the merge (the join's 59, 157, 160 were the base's). No ceiling rose.
