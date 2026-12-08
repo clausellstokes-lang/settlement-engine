@@ -25,7 +25,7 @@ const PAGES = [
   // same commit as the words (COMMON-WORDS-BUILD point 7). Before: Terms 5167421c…ce48,
   // Privacy 22b8bb90…d834.
   ['Terms', TermsPage, 'c2851136e4dc1ad6fe0c87ea5eae25d048053126bac02b79d8b7f3888481ba53'],
-  ['Privacy', PrivacyPage, 'e1740cab968aad54a84b07797873ed9b49998dcb37597950fd10f0a8722ef22e'],
+  ['Privacy', PrivacyPage, '2206269a845ed3ff2b444eadc653ec5061855fc1cd02f9d0ecc55cda767c8bee'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

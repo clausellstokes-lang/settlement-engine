@@ -30,8 +30,10 @@ export default function PrivacyPage() {
 
       <LegalSection heading="What we never collect" id="privacy-never">
         <LegalP>
-          Your private campaign text, NPC secrets, and personal notes are never
-          collected. The research tier captures a settlement's structure and its
+          Telemetry never includes your private campaign text, NPC secrets, or
+          personal notes. What you save to your account is stored so that you can
+          open it again. When you use an AI feature, the content it works on is
+          sent to the AI provider that writes the result. The research tier captures a settlement's structure and its
           seed, never your own names, prose, or secrets. Generation seeds and private configuration are
           not shown on shared or gallery pages. We do not sell your
           personal data; if you opt in to anonymous market research, aggregate
@@ -117,9 +119,14 @@ export default function PrivacyPage() {
           export includes messages received, their in-product receipts, and your
           consent-change history. To request deletion of your account, use Account
           then Data and privacy (or contact support). After a
-          short grace window your sign-in is removed, billing stops, and your
-          profile is irreversibly anonymised and locked. The anonymised shell
-          can never be signed into or written to again. Some records required to
+          short grace window your sign-in is removed, billing stops, your email
+          address and display name are removed, and the profile is locked. Your
+          other profile details (the names and picture you entered or your
+          sign-in provider passed on, and your account number) stay on the
+          locked profile. Deleting your account does not delete your saved
+          settlements, maps and campaigns, and does not unpublish what you have
+          shared: delete and unpublish those first. The locked profile can never
+          be signed into or written to again. Some records required to
           meet legal or tax obligations, such as payment receipts, may be
           retained for the period the law requires. Deletion removes your direct
           notices, message receipts, and consent history; shared broadcast records

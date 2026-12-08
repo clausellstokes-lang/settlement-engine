@@ -59,7 +59,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     const migration = read('supabase/migrations/054_account_deletion_processing.sql');
     expect(migration).toMatch(/anonymise/i);
     expect(migration).toMatch(/never a (hard|row) delete/i);
-    expect(policy).toMatch(/anonymised and locked/);
+    expect(policy).toMatch(/the profile is locked/);
     // The old overpromise ("contact us … and we will remove it") stays out.
     expect(policy).not.toMatch(/we\s+will remove it/);
   });
