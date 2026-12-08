@@ -801,7 +801,7 @@ CONFIRMED.
 - `phoneChromeFloor.census` 1/9: the same 17 rows; /account 107 beside 103 unchanged; none newly moved.
 CONFIRMED.
 
-### UNIT (5): THE GUIDE (the chair's message of 22:24Z; written 22:35Z)
+### UNIT (5): THE GUIDE (the chair's message of 22:24Z; written 22:29Z by date -u)
 | merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 22:24:20Z) |
 |---|---|---|---|---|
 | SITE-PAGE GUIDE 4 (BUILT bcde714036, STATE closed) | site-page-guide @ **d9f1f91378** (= its remote tip; it had merged the join at 741fe2e3c) | **51de964849** | none (merge-tree dry run clean; merge tree = merge-tree's exactly) | 47 files by name, 1,035 passed, 9 failed, 2 skipped (1,046); 41 of 47 green |
@@ -829,3 +829,87 @@ PHONE CENSUS, NEWLY MOVED (added to the table; NOTHING re-recorded):
 | /about/guide | ruled | 3 | 1 | SITE-PAGE GUIDE |
 A NOTE ON UNIT (5)'s FIRST BASE READS: a scratch config of mine set its root to the main tree, so its first runs "at the base" read the merged tree;
 discarded, and every base figure above was rerun with the worktree's own root. CONFIRMED.
+
+### UNIT (6): THE HALL (the chair's message of 22:31Z; written 22:40Z by date -u)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 22:36:56Z) |
+|---|---|---|---|---|
+| SITE-PAGE FOUNDERS 3 (BUILT 3c305593b) | site-page-founders @ **84055aa23a** (= its remote tip; it had merged the join at 25593112d2) | **99ea369536** | 1: `src/config/pageBackgrounds.js` `WASH_NAMES` (the Guide's `'guide'` on the join's side, the Hall's `'first-hundred'` on the lane's): resolved by the rule, the join's mechanism whole, the one list `terms, privacy, first-hundred, about, roadmap, guide` (the lane's place kept); `VIEW_GROUNDS` auto-merged with both entries. Merge tree = merge-tree's but for that hunk | 32 files by name, 877 passed, 9 failed, 2 skipped (888); 26 of 32 green |
+- `node scripts/generate-wash-outlines.mjs` rewrote nothing (no file modified after); `--check` exit 0, "6 outline(s) are the generator's own (terms,
+  privacy, first-hundred, about, roadmap, guide)".
+- **THE HALL'S WORDS PIN** (`tests/copy/hallWordsPin.test.jsx`): RED at the join's tip 5bbb074b5 (run alone there, scratch worktree, 0 of 1),
+  GREEN on the merge (1 of 1). The lane re-recorded the pin (`tests/copy/pins/hall-words.txt`, five RULED-4 lines, its STATE line 13 to 15): the
+  join takes the lane's record, as the chair named it.
+- GREEN by name: anchor walker 9/9 (copy ceiling 3 of 3; `copy.test.js` 26), manifest 10/10 TOTALITY green (the lane adds its two rows),
+  `siteGrammarSheet` 16 (2 skipped), `viewGrounds` 43, `viewPages` 283, `pageBackgrounds`, `washOutlines` 11, `washWrapper`, the Hall's arms
+  (`foundersHallGrammar` 17, `firstHundredGrammar` 10, `foundersHallPage` 24, `foundersHall` lib 39, `firstHundred` config 5, `uiA11yContract.walker` 14,
+  `covenantNames.census` 2, `founderPurchasePathAbsent` 7, `bottomAnchoredChrome.walker` 13, `rawButtonBaseline` 2, `contrast` 78, `pageClashCensus` 4,
+  `presumedThings.walker` 43, `boundBookReport`, `landingRealmTwins`, `pageBackgroundsAssets`).
+- The six reds are unit (5)'s, each the same: the census's failure lines IDENTICAL to (5)'s 20 (diffed), proseNumerics' measured rows identical to (5)'s
+  (hash of the actual list equal), `sourceCitationIntegrity` 32, `observedShapeReaders` 2, `dossierProseManifest` 3, the sovereignty count 4182 (4180 + the lane's two new tests).
+- **NAMED, A STORED FIGURE THE LANE MOVED IN ITS OWN LANE** (the shrink direction, which the census allows an owned surface): `ROUTE_BASELINE`
+  `/founders` floored 8 -> 5, `/first-hundred` files 6 -> 4 and floored 4 -> 0 (its STATE: "CEILINGS MOVED"). They are recorded, not measured-against,
+  so they do not show among the census's 20 rows. This seat re-recorded nothing.
+CONFIRMED.
+
+### UNIT (7): JOIN-REDS 1'S CURE (the chair's message of 22:31Z; written 22:52Z by date -u)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 22:43:33Z) |
+|---|---|---|---|---|
+| JOIN-REDS 1 (BUILT 530c7d3f0) | join-reds @ **6f7cbcb045** (= its remote tip; eff06c6fc the switch read once, 530c7d3f0 the plants re-cast) | **a639d50cb5** | none (merge-tree dry run clean); 3 files: `src/store/settlementContentRuntime.js`, `silentFamilyRenders.test.jsx`, its STATE | 25 files by name, 553 passed, 10 failed, 13 skipped (576); 21 of 25 green |
+- **`observedShapeReaders.walker` 47 of 47, GREEN** (2 red at the pre-merge tip c9d474ebd5, run alone there). **`silentFamilyRenders` 1 of 1, GREEN**
+  (0 of 1 at c9d474ebd5). **The doors' switch tests its STATE lists, 35 of 35**: `customContentDrawRuntime` 4, `customContentDrawRemote` 4,
+  `customContentTunablesRuntime` 5, `engineRemoteTransport` 20, `customContentDrawConfigSwitch` 2. The file's other readers green: `customRegistryLazy`,
+  `generationWorkerLazy`, `customContentReaders.walker` 5, `engineRemoteStorePreflight` 7, `institutionDescChurchTwins` 4, `chainNeedCultureWord` 2,
+  `troubleLawWeights` 18, `headlinesStanding.walker` 24.
+- The named gates green: anchor walker 9/9 (copy ceiling 3 of 3, `copy.test.js` 26), manifest 10/10 TOTALITY green, `siteGrammarSheet`, `viewGrounds` 43, `viewPages` 283.
+- The four reds, each red alike at c9d474ebd5 (scratch worktree, its own root), none the lane's:
+  `dossierPhoneFloorAllViews` 2/2 (a FIGURE for the owner, not cured, as the chair said); `phoneChromeFloor.census` (its 20 lines identical to (6), diffed;
+  none newly moved); `engineServiceStoreParity` 4/4 (the four parity pins, the rebuild's at the final tree) and **`engineBundleReplay` 3 of 7** (525 of 525
+  corpus rows, 360 of 360 fence settlements, 3 of 3 births: the committed edge bundle against the join's engine; the same rebuild; NEW TO THIS STATE, named).
+CONFIRMED.
+
+## JOINER 13 CLOSED (written 22:52Z by date -u): the context line
+Seven units, each pushed and its sha sent: (1) cb61524ef0 About and the Roadmap; (2) a87d69e4c0 the ground's 1b; (3) e1532ffb32 the ground's close;
+(4) c3cda67b38 lane C's cure; (5) 51de964849 the Guide; (6) 99ea369536 the Hall; (7) a639d50cb5 JOIN-REDS 1. No cure written; nothing re-recorded.
+THE JOIN'S REDS NOW (by name, each red alike before its unit): `phoneChromeFloor.census` (20 rows for the owner: JOINER 12's 14 + About's 3 + the
+Guide's 3); `dossierPhoneFloorAllViews` (a figure); `dossierProseManifest` 3 (the base's); `proseNumerics` (the final tree's re-key, the Guide's four
+LivingWorldTab rows among it); `sovereigntyLightingContract` count 4182 (named); `sourceCitationIntegrity` ARM 2, 32 in WORDS-BUILD B's `parts/ABOUT.md`
+(for a seat); `engineServiceStoreParity` 4 and `engineBundleReplay` 3 (the bundle rebuild). Cured on the join this seat: the anchor walker, the manifest's
+totality, `hallWordsPin`, `observedShapeReaders`, `silentFamilyRenders`. NOT TO MERGE YET (the chair, 22:31Z): no Create lane and no lane that lists a
+generation-flow page on the wash before the ground's next cure. Further units are a JOINER 14's, in this STATE's form.
+
+## JOINER 14 (the seventeenth chair's joiner seat; START-JOINER-9's rules, with the chair's prompt of 2026-12-08 ~23:10Z, which wins where they differ)
+
+Seated 2026-12-08 23:11 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (the container's stale local branch);
+fast-forwarded the same minute, tree clean, to the remote tip and the prompt's base **1c63d4508ca227acec7b22b364034687c0aba832**. Set up: `npm ci` (exit 0).
+Playwright 1.60.0 asks for browser revision 1223; two links in `/opt/pw-browsers` (`chromium-1223`, `chromium_headless_shell-1223` -> the 1243 builds),
+outside the tree, as the build reds' lane linked them. Units: (1) the build reds' lane at 206048295; then more by message. Runs by name only.
+
+### UNIT (1): THE BUILD REDS' LANE (the chair's prompt; written 23:14Z by date -u)
+| merge | lane @ sha | merge commit | conflicts | read at the merge |
+|---|---|---|---|---|
+| JOIN-REDS 4 (BUILT 057d844dc) | join-reds-build @ **206048295** (= its remote tip) | **8a11d9a605** | none; 3 files: `e2e/pinned-footer.spec.js`, `scripts/generate-landing-fixture.mjs`, its STATE | the named gates (one `sh scripts/gate-tail.sh` run, 23:12Z, 7 files 389 passed 2 skipped, exit 0); the census alone; the spec alone (23:13Z to 23:14Z) |
+- **`landingFixtureForgeRoad` 2 of 2, GREEN**: arm (a) (the tree's own dials) and arm (b) (LIT, every GENERATION_LAWS row) pass; the script follows the store's forge.
+- **`e2e/pinned-footer.spec.js`, Chromium (`--project=chromium --trace off`, the config's dev servers): 20 passed, 1 failed of 21.** The six re-pointed cases
+  GREEN (215 the landing band at three viewports, 441, the others the lane names). THE SEVENTH, line 647, "the generation reveal covers the in-flow phone footer;
+  the desktop band shows over it like the header", STILL RED at **657:77**: "the reveal, not the footer, is painted at the Terms link", expected
+  `{ inView: true, reveal: true, terms: false }`, received `{ inView: true, reveal: false, terms: true }`. The defect of the wash (the chair's ruling); its cure is the ground's lane's.
+- The named gates beside JOINER 13's, all equal: anchor walker 9/9 (copy ceiling: the inventory-honesty arm green, 3 of 3; `copy.test.js` 26/26), `mutationCoverageManifest`
+  10/10 (TOTALITY green), `siteGrammarSheet` 16 (2 skipped), `viewGrounds` 43, `viewPages` 283.
+- `phoneChromeFloor.census` 8 of 9 (the registry rows red): its 20 lines are JOINER 13's 20, row for row (JOINER 12's 14, About's 3, the Guide's 3). NONE NEWLY MOVED.
+- Not re-run, stay red as they were (figures for the owner, nothing re-recorded): `vendorPdfLazy`, `generationWorkerLazy`, `dossierProseManifest`.
+CONFIRMED.
+
+### UNIT (2): THE DOORS' CURES (the chair's message of 23:14Z; written 23:18Z by date -u)
+`lane/doors-cures-2026-12-08` @ **753e6cd6d8** (DOORS 22 BUILT), merge base 42626583b7. `git merge --no-ff` at 4681de04e7: four of the seven shared files merged
+by themselves (`CompendiumPanel.jsx`, `AccountSubscriptionSection.jsx`, `accountImportBody.js`, `tests/helpers/doorSites/selling.js`); THREE CONFLICTS:
+- `src/store/settlementContentRuntime.js`: the same code on both sides (`const enabled` read once, hoisted); the join adds one comment line. Mechanical.
+- `src/components/screen/DmScreen.jsx`: NOT APPEND-ONLY. The join's Words RULED-7 (165dfa3aa) rewrote the empty line ("Open a settlement from the Library to show it here.",
+  link words "the Library") and removed the header's subtitle and eyebrow; the doors' lane keeps the OLD line and adds a Realm-closed variant of it
+  (T-35) and a subtitle with a Realm-closed variant (T-40). Its arm `tests/components/doorsCuresCensusRows.test.jsx` pins the old words (lines 47 to 53).
+- `tests/lint/presumedThings.widened.register.json`: DmScreen's rows follow the same words, so it rides on the DmScreen ruling.
+**MERGE ABORTED (`git merge --abort`), the join's tip unchanged at 4681de04e7; the hunks sent to the chair.** Nothing read on a merged tree.
+
+## JOINER 14 STOP (2): the doors' cures, a DmScreen words conflict for the chair's ruling (written 23:18Z)
+THE CHAIR'S RULING on STOP (2) (message of 23:24Z): THE JOIN'S WORDS STAND at the DM Screen (165dfa3aa's one empty line, no eyebrow, no subtitle); the doors' variants are spent; the register keeps the join's one row.
+A builder, DOORS 23, merges the join INTO the doors' cures lane, resolves the three files by this ruling and re-casts `doorsCuresCensusRows`; the chair sends its sha, which then merges here without conflict.
+Until then NOTHING is merged into the join except what the chair names. Unit (1) stands (8a11d9a605, held in 36da4bddd5).
