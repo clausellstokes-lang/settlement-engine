@@ -1080,7 +1080,8 @@ THE LEAVES THAT TAKE THE NEW IDS, by path shape (CONFIRMED on the arms' records)
 `data.history.historicalEvents[].campaignEventId` (every road that serves the record). No other leaf of those records held
 such an id. A leaf the base's own name mask already changes is the base's: left as it is.
 THE MEASURE AFTER THE CURE (the chair's scratch script, once, not pushed): 0 hits.
-THE HASH RUN (base ec4da07c9 against the tip, both chains, the lane's 240 and the reader's 570, per record and at full size): RUNNING at this push; its count is the next push's)
+THE HASH RUN (base ec4da07c9 against the tip, both chains, the lane's 240 and the reader's 570, per record and at full size): CONFIRMED, 0 DIFFERENCES: every job ended (116 of 116); 16,800 answers compared, the same on
+  every road, both chains, both sets (lane 2,522 keys, reader 5,878 keys, on each chain), by `python3 measure/compare.py base tip`)
 GREEN BY NAME: the 64 files under tests/security and tests/lint that read 217, the sanitizer, the grant register, the helper
 list or publicSafe, with `negativeAssertionAnchor.walker` and `pgliteHookTimeoutRatchet`: 1,038 of 1,041, the three reds
 `ruinFilterRoster.walker`, `writerReach.walker` (unit 3's, red at the base) and `partyLiveVersion.pglite` (its pin of the
@@ -1099,6 +1100,7 @@ FOR THE OWNER'S SIGNING (md5 of each body, old at ec4da07c9 beside new, both cha
   _gallery_unseen_veil_addresses(jsonb,jsonb)   e3a7db4f20814e526c1a64e494386d8e
   (`node measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new.)
 
-## SERVER-VEIL 13 CLOSES: IN PROGRESS (the hash run) (written 2026-12-08 22:53 UTC)
+## SERVER-VEIL 13 CLOSES: BUILT (written 2026-12-08 23:46 UTC; the code at 6233bd8bd and 29b7266fb)
 LEFT: unit 3 (the four reds at the base: `ruinFilterRoster`, `writerReach`, `playerFilesAtRest`, `pdfCureIncomeMixServed`),
 a later seat's. TO RESUME: `npm ci`; fetch this branch; `npx vitest run tests/security/capturedHiddenPowerIds.pglite.test.jsx`.
+NOTHING OF THE UNIT IS LEFT. The particulars of what the seat saw beside the cure went to the chair by message.
