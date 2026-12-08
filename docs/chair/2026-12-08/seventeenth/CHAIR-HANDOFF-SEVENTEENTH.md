@@ -2273,3 +2273,212 @@ otherwise.
     nothing is said; the one save control then left writes a second row (that last step read in the code, not
     run). A DEFECT. Its cure is ruled in T-48 (memory only; three stops). It builds the banner's sentence first.
   - STILL OWED: as T-48 lists, less what is now seated; and readers for the re-pointings of JOIN-REDS 3 and 4.
+- **T-50 THE SCROLL PROOF IS RE-RULED BY WHAT A SHORT PAGE SHOWED; THE WASH PUTS A FIXED LAYER UNDER THE FOOTER AND
+  ITS CURE IS SEATED; THE GUIDE, THE HALL AND THE FIRST REDS' CURE ARE ON THE JOIN; THE DOORS' SECOND READER GAVE ITS
+  WORD; TWENTY-TWO SEATS CLOSED AND SIXTEEN WERE SEATED (written 23:06 UTC).**
+  - THE JOIN. JOINER 13 `CLOSED` at its line, the join's tip 89a900ebd9f: (5) the Guide at d9f1f9137, merge 51de964849
+    (no conflict; the shared lists hold every lane's entries; the generator's check 0, five outlines); (6) the Hall at
+    84055aa23, merge 99ea369536 (one conflict in the list of outlines, both kept; the Hall's words pin green on the
+    merge); (7) JOIN-REDS 1 at 6f7cbcb04, merge a639d50cb5. The chair read each by ancestry of its sha at the tip. No
+    cure written, nothing re-recorded. THE JOIN'S REDS NOW, by name, as its STATE gives them: the phone census (20
+    rows for the owner), `dossierPhoneFloorAllViews` (a figure), `dossierProseManifest` 3, `proseNumerics` (the final
+    tree's re-key), the sovereignty count 4182, `sourceCitationIntegrity` arm 2 (32 citations past a file's end in a
+    words-build part: with JOIN-REDS 5, the citations re-pointed and the gate's text not edited),
+    `engineServiceStoreParity` 4 and `engineBundleReplay` 3 (the bundle's rebuild, the final tree's). FIGURES THE
+    MERGES MOVED, for the owner: /about/guide files 12 to 8, floored 9 to 0, ruled 3 to 1; /founders floored 8 to 5;
+    /first-hundred files 6 to 4, floored 4 to 0. A JOINER 14 takes the next merges by message. HELD OFF THE JOIN:
+    every Create lane that lists a generation-flow page on the wash, until the ground's cure below; the doors' cures,
+    until DOORS CHECK 4's word.
+  - THE SCROLL PROOF, RE-RULED (the chair, 22:42 UTC; it replaces T-48's share rule and the sentence the chair added
+    to it at 22:17). I RULED BY AN INSTRUMENT I HAD NOT CALIBRATED, AND THIS IS THE RULE'S THIRD WORDING: MY ERROR.
+    SITE-PAGE SIGNIN 3 showed by execution that the frames a page drops as a pass starts are a fixed cost; that Sign
+    in has 12 frames a pass where the Terms have 123; that today's Sign in fails the share rule too (1 of 18 against
+    0.040); and that /terms itself read 0.011 in one sitting and 0.106 in the next. THE RULE, WHOLE, FOR EVERY LANE:
+    "It answers one question: DOES THE REBUILT PAGE PAINT A SCROLLED FRAME SLOWER THAN A PAGE ALREADY ACCEPTED? It is
+    taken in ONE SITTING, the page and its reference run turn about, at least three runs each. THE REFERENCE is the
+    page's own base where the base page is at least two screens long; otherwise /terms and /pricing as they stand in
+    the seat's tree, the worse of the two. Three readings, each written with its counts and frames beside it: (i)
+    RASTER TIME A FRAME: the page's, on its worst run, is no more than a quarter above the reference's. (ii) THE REST
+    OF A PASS: among the frames AFTER the fourth frame of each pass, the page's share of dropped frames on its worst
+    run is no more than TWICE its own base's on its worst run (against /terms and /pricing: no more than the worse of
+    them). A worst run of no more than one dropped frame passes whatever the reference read. (iii) THE START OF A
+    PASS: among the first four frames of each pass, the page drops no more a pass on its MIDDLE run than the reference
+    does on its middle run. A reading that fails is a finding: one fresh sitting of ten runs of every row and the
+    figures to the chair; it holds a lane's close, not its building. No seat changes the tool's counting." SITE-PAGE
+    SIGNIN 4's prompt carries only the short page's branch of it; the wording here is the rule. The Guide and the
+    Hall, joined on the share rule, are not re-run.
+  - THE WASH PUTS A FIXED LAYER UNDER THE FOOTER: A DEFECT OF THE GROUND, FOUND BY JOIN-REDS 4 AND CONFIRMED BY THE
+    CHAIR'S OWN READING OF THE JOIN. `e2e/pinned-footer`'s case 'the generation reveal covers the in-flow phone
+    footer; the desktop band shows over it like the header' is red since a9b4c56be (the wash) and green at ef60705866:
+    the wash's sheet makes the page's `main` a stacking context, so a fixed layer mounted inside it is painted under
+    the footer and the header on a washed page. THE CASE IS NOT RE-POINTED. THE GUARANTEE: "ON A WASHED PAGE, EVERY
+    FIXED LAYER THE PRODUCT CAN SHOW, wherever it is mounted, IS PAINTED OVER AND UNDER THE SHELL'S PARTS AND EVERY
+    OTHER LAYER EXACTLY AS ON A PAGE WITHOUT THE WASH. AND EVERY WASHED PAGE IS, AFTER THE CURE, EQUAL TO THE PIXEL TO
+    WHAT IT IS BEFORE IT." SITE-GROUND 6 (seated 22:46) builds it: a census of the fixed layers and the paint order
+    table, washed beside unwashed; the cure in the wash's sheet, the e2e case its red; the scroll tool gains an option
+    that names dropped frames by pass and place; one item for the page lanes. NO CREATE LANE THAT LISTS A
+    GENERATION-FLOW PAGE ON THE WASH JOINS BEFORE IT.
+  - THE JOIN'S REDS ARE LAID, EACH BY ITS FIRST BAD COMMIT. JOIN-REDS 1 `BUILT` 530c7d3f0 (tip 6f7cbcb04, joined): the
+    chair's two rulings built (the switch read once; the plants re-cast). JOIN-REDS 2 `READ` 10506609b: THE
+    GENERATORS' ELEVEN REDS ARE ALL FIGURES: the golden estate signed at a7a25bd39 (2026-11-19) was moved by 19 ruled
+    landings, the first 60075eaf5, the last a49a1b3af (2026-12-05); the golden digest 079bfce6 to 2add21cc;
+    `pipelinePinnedChoosers` A6 32 to 33 since 7d8b79401. FOR THE OWNER AT THE FINAL TREE: the digest measured again
+    (1c106085 was measured before the last of those landings), x46 and the budget sixty. Open: its census is a sample
+    of 1 in 5. JOIN-REDS 3 `STOP 2.5` a50345d20: `governmentNameClassifiers127` F3, red since aa5557707: RULED THE
+    SCAN'S OWN FAULT (a module specifier of an import or an export is a path, never a literal a line tests a name
+    against); `townCartographyCalibration` W2 a FIGURE (c6c244964, three desert rows); `worldFactRederive` A7 a FIGURE
+    (e8304992a; the golden master is stale); `editWorldFactResources` A2 and A6 FIGURES (e8304992a, six digests; a
+    dormant re-derivation with no layer equals a fresh one, 3 of 3); `mergeLadderHeldKeys` A2, A5 and A6 not placed.
+    JOIN-REDS 5 (seated 22:45) BUILT the scan's cure at e32635e4a (the count reads the code with every specifier
+    emptied; the listed counts unchanged; three plants; a table of all 227 files the scan reads, one row falling 1 to
+    0 and none rising) and goes on: `mergeLadderHeldKeys` placed (red already at 041edb4d0, the file's own last
+    change, 470 against 471); `editDeclarations` RULED THE TEST'S OWN BUDGET (8.6, 9.1 and 9.3 s alone against the
+    default 10 s): an explicit 30 s in a commit of its own, no assertion changed; the 32 citations. JOIN-REDS 4
+    `BUILT` 057d844dc (tip d98e37730): `landingFixtureForgeRoad` (a) and (b): the checking script was stale; cured
+    63c57df15, the fixture not remade. `e2e/pinned-footer`: six cases re-pointed (the footer's pages became links;
+    `button` to `a[href]`, a plant): ACCEPTED, rows for a reader; the seventh is the wash's defect above.
+    `vendorPdfLazy` and `generationWorkerLazy`: FIVE SIZE BARS, FIGURES FOR THE OWNER, all red together since
+    60075eaf5 and green at 7e0c77ae2c: the worker 2,579,708 to 2,766,090; the engine chunk 909,927 to 939,443; first
+    paint raw 1,175,492 to 1,221,934, gzip 373,999 to 390,915, Brotli 313,994 to 327,741. `dossierProseManifest`:
+    FIGURES (1,050 rows moved since 60075eaf5; the tally 72,614 to 72,563 cells and 214 to 213 since the merge of
+    point 117); the record is the dossier's own and no seat re-records it. Named only: 8 of `tests/build` (the edge
+    bundle, the final tree's), 4 of `e2e/regional-causality` (no WebKit in a seat's container), one `proseNumerics`
+    row.
+  - THE GUIDE AND THE HALL. SITE-PAGE GUIDE 4 `BUILT` bcde714036 (tip d9f1f9137): joined. SITE-PAGE FOUNDERS 3 `BUILT`
+    3c305593b (tip 84055aa23): joined. ITS THREE FINDINGS, RULED: the scroll at 390 passes (0, 0 and 1 of 72 frames;
+    the sentence then added to the rule is replaced by the wording above). PRINTED WITH BACKGROUND GRAPHICS TURNED ON,
+    the Hall prints its painting round the sheet where today it prints it everywhere: ACCEPTED as it is, no rule added
+    (a print rule would be a behaviour nobody ordered); NAMED FOR THE OWNER as a follow-up he may order. The proof
+    tool's "-1 +0 lines" is layout (one empty line where the kicker's element changed; every character equal).
+  - SIGN IN. SITE-PAGE SIGNIN 3 `STOP (2)` 4fa3f41cb: the first screen cured at fbec265a1 (40 of 40 controls whole at
+    both widths; the field table equal); pictures cc862a159 with the owner; off the paper 0 at both widths; print no
+    painting beyond the Terms' own; the proof tool on the family, the modal and the fixed set 0 pixels; contrast and
+    the clash census 82 passed at base and tip; the scroll at 390 0 of 54, at 1440 3 of 36 (the rule's fault, above).
+    RULED: with a refusal showing at a desk the page is 1,320 px, 420 px below a 900 px screen and over the
+    scroll-down button's 400 px threshold, so the button shows; it covers no control: ACCEPTED AS IT IS. The padding
+    cut that would hide it is not ordered (it would hold only while the refusal stays one line), and the scroll
+    buttons are the owner's and no lane's to touch: a line for him. SITE-PAGE SIGNIN 4 (seated 22:42): the scroll
+    proof by the new rule; the family one page a commit (Register, Reset, New password, Verify, Confirmed), a picture
+    pair each; the modal last (the dialog's dark band is the dialog's frame and not this lane's); the close. Nothing
+    of what a control does changes on these pages.
+  - PRICING. SITE-PAGE PRICING 4 `STOP (C)` cb7c31609. SITE-PAGE PRICING 5 (seated 22:20) built THE WORDS: 3ebd9d037;
+    ee34dc9f7 (the task menu's heads, one revert); bb8a109bd (the saves cells and "Per task", one revert); pictures
+    ad640fea8 with the owner; one cure of the landing at 65a399f03 (at 390 five door marks ran 8 to 70 px past their
+    cells, at the base too: cured on the page's sheet, the mark's own file untouched); `STOP (d)` at 3aa343544. RULED:
+    the task menu's two cells, "3" and "≈ $0.60" under their heads, as the sample draws them: ACCEPTED on condition
+    that every guard that counts a price slot or reads a price still reads the same figure from the same source; the
+    head "Action", said by a screen reader and not printed: ACCEPTED; the billing sentence under Subscribe BUILT (the
+    Terms say both halves; Account's cancel answer agrees); the export row's Cartographer cell prints "Included" (the
+    display string only, a commit of its own). NOT BUILT: "forever"; "AI · early access"; a visible "Price" label; a
+    "Credit packs" row. Reader rows 20 to 24, each planted; none guards a door, a lock, a launch state or a premium
+    gate. A SITE-PAGE PRICING 6 takes the proofs and the close.
+  - CREATE'S FIRST SCREEN. SITE-PAGE CREATE FIRST `STOP (D)` 9a90e17e5. SITE-PAGE CREATE FIRST 2 (seated 22:07) built
+    (D) the cards in the grammar 690cca792, (E1) the arrow 7e6d7b35f, (E2) the trailing "Sign in" e9a2935a8, (E3) one
+    gold action 9ac4540da, (F) the gauge's names at 390 dbcc8089f; `STOP proofs` at bed672b49. TWO ERRORS OF MINE. (1)
+    My item 4 had it list the page `first` on the ground, and any line there puts the first screen on the wash,
+    against the sixteenth chair's ruling; the seat held, and I WITHDREW it at 22:17: THE FIRST SCREEN IS LISTED
+    NOWHERE ON THE GROUND AND KEEPS TODAY'S PAINTING (arm 6 of its guards holds that after the two Create lanes meet;
+    a plant reds it). (2) My word "square" for the sample towns' pictures was read as one to one, which made the
+    screen 1,692 px tall at a desk against today's 1,188. I held those pictures back from the owner and ruled the
+    accepted sample's strip (today's picture height, square corners, a hairline frame): built at a8e454026 (1,453 px
+    at a desk; 2,532 on a phone against 2,329), pictures 19c5cc3e5 with him. SITE-PAGE CREATE FIRST 3 (seated 22:59):
+    the proofs on the corrected tree, the pictures' removal, the close. This lane lists no page on the wash and may
+    join before the ground's cure.
+  - CREATE'S FORMS. SITE-PAGE CREATE C `STOP (5)` 4d1d4d2f2 (the join merged; five selects named; the help marks'
+    spoken names). RULED: Advanced on a phone takes Character's sheet path because the product hands it the basic
+    path: ACCEPTED as it stands. The "✓ " and "○ " come off the chips in a commit of its own, and the chosen chip is
+    still told from the others by more than colour (its weight and `aria-pressed`: an arm). SITE-PAGE CREATE D (seated
+    22:24): Basic's fields on the sheet, pictures first, and THE BROWSER PROOF OF THE OWNER'S ORDER of 2026-11-10
+    ("The section headers for the configuration before generating a settlement are hard to read."): each header,
+    subtitle, label and help line against the darkest pixel behind it at both widths, floor 4.5 to 1; one under the
+    floor is a stop.
+  - THE COMPENDIUM. SITE-PAGE COMPENDIUM 4 `STOP 2` 2de7961ab (pictures f15880bbb: a count beside each class link, the
+    counts summing to 282, and each institution's size on its row). RULED: A COUNT BESIDE A CLASS LINK IS THE NUMBER
+    OF ROWS THE PAGE PRINTS UNDER THAT HEADING NOW. SITE-PAGE COMPENDIUM 5 (seated 22:24) built it at 96e78b748, and
+    the entry page (guards 49f3f1b66, layout 0fdd271d0, pictures 06d8a3298 with the owner). IT FOUND that the page's
+    in-place filter hides every block whose text lacks the typed word, the count line and the class index among them.
+    RULED AT 23:00: the filter is the owner's own ruling of 2026-11-10 and stays to the character; the hidden count
+    line is today's behaviour too and is named for him, nothing built. ONE MEASURE IS ORDERED, because the guarantee
+    is about rows the page DISPLAYS: under three searches, does every displayed count equal the rows displayed under
+    its heading? If any differs the cure is ruled: A COUNT IS PRINTED ONLY AT REST. The sample's link on "Weekly
+    market" is a new device: NOT BUILT, named for him. The sentence "The engine has three arms (heartland, frontier,
+    plagued)." stays.
+  - THE GALLERY. SITE-PAGE GALLERY 3 `STOP (e)` 24be3e179: the proof tool 141 of 150 page-widths equal; the list's 8
+    differ only by ruled rows but one; the walkers 109 of 109; the door sites 47; the behaviour record of the six
+    choices equal. Not run: off the paper, the scroll, print. RULED: a tier or a terrain with no label prints through
+    the capitalising class; a labelled value is left as it is; the veto row names the one value it changes. SITE-PAGE
+    GALLERY 4 (seated 22:43): the join merged, that, every proof, the close.
+  - THE LANDING. SITE-PAGE LANDING 3 `STOP ruling 1` 6cea367ed: step 7 (each heading's sentences on their own lines);
+    the Realm paragraph's cut (83 to 61 words; the grounding pair retired, five beats narrated to four); the phone
+    link's 44 px tap target. Pins re-pointed (`sellingDoors`, `landingClaimsParity`, `homeLanding`): rows for a
+    reader. Figures: /home ruled 4 to 2, floored 8 to 7; corners 82 to 64, shadows 59 to 48, rgba 157 to 138, tinted
+    160 to 158; first paint: the page file 7,272 B on both trees, the blocking sheet 19,742 B the same file, the entry
+    490,216 to 490,180 B. The link's hover is NOT built (the landing loads no sheet of its own after first paint).
+    Pictures abb236f2a and fbf3e2eca with the owner. SITE-PAGE LANDING 4 (seated 22:44): the film's double fetch,
+    measured first; the commons through the shared cards only once they are in the join's tree; the proofs and the
+    close.
+  - THE SHARED CONTROLS. SHARED CONTROLS 2 closed its three parts at 3b177fbb7 (the tables; the proposal with ten
+    pictures, c13f87869; a build order of thirteen units; no product file). RULED AT 22:49. BUILT UNDER THE OWNER'S
+    VETO: unit 1 (the help mark's ink, a contrast cure: 4.35 against the 4.5 floor), unit 2 (the help mark's one
+    drawing), unit 4 (the refusal notice through the one component). HELD FOR HIS WORD AND BUILT BY NO SEAT: unit 3
+    ("Available at launch" as plain words outside a launch button), the fold of the tinted button faces, unit 13 (the
+    Toast's removal). Unit 12 waits for the sign-in lane. THE DOSSIER RULE: a seat measures first which sites stand on
+    a dossier page, and a dossier page that moves in anything but the redrawn part is a stop. Units 5 to 11 are later
+    seats'; WHETHER THE BUTTON'S REDRAW REACHES THE DOSSIER'S OWN BUTTONS IS NOT YET RULED. SHARED CONTROLS 3 (seated
+    22:49): units 1, 2 and 4, one a commit; the lane does not close.
+  - THE ENGINE CURE. ENGINE-CURE 8 `STOP B3-2` a038129a85. THE GUARANTEE, as ruled to ENGINE-CURE 9 (seated 22:21):
+    "WHEN THE SAME ACCOUNT SIGNS IN AGAIN IN THE SAME TAB AFTER THE EVICTION, THE SAVED TOWN STILL ON SCREEN IS ITS
+    SAVE'S AGAIN, AND EVERY EDIT ON SCREEN REACHES THAT SAVE AT ITS COMMIT OR THE PERSON IS TOLD IT DID NOT." Nothing
+    is dropped without a word; no second row is written for the same town. ENGINE-CURE 9 `STOP case 4` adcec558e:
+    cases 1 to 3 BUILT (the memory is a module's own and nothing a reload reads; taken at the eviction's sign-out,
+    spent at the next sign-in, given back only to the same account for the same town when no save is held; forgotten
+    at a chosen sign-out); ten arms, the arm across two accounts green; plants E-40 to E-48. IT MEASURED TWO THINGS MY
+    RULING HAD NOT SEEN: the Library's list clears the open save at its own mount, so with the Library open across the
+    sign-in the save is given back and then emptied; and my case 4 ("one commit through the existing commit path")
+    cannot be built, because that path writes only for a staged intent. MY ERROR: that ruling and its fallback, which
+    would have left an edit on screen, not in the save and not said. RE-RULED to ENGINE-CURE 10 (seated 22:52): the
+    Library across the sign-in is BUILT (the wall between accounts does not move; the list's clear for any other owner
+    unchanged to the character); case 4 by the principle "AN EDIT COMMITTED WHILE EVICTED MUST NOT END ON SCREEN, NOT
+    IN THE SAVE, AND NOT SAID": while the eviction's memory is held for the town on screen a commit applies nothing
+    and writes nothing and the edits stay staged, ONLY IF an existing outcome and its existing sentence are true of
+    that state; else nothing is built and the measure comes back with two candidates; and what becomes of a write
+    queued at the eviction is measured. The banner's clause "kept only while this page stays open" overstates the loss
+    for a filled, unforged form (the browser keeps it): ACCEPTED as it stands. A reader follows the lane's close.
+  - THE SERVED VEIL. SERVER-VEIL 11 `STOP 2(b)` 469687522; SERVER-VEIL 12 `STOP 2(b)` ec4da07c9 with a build sheet for
+    its successor. THE CURE IS RE-RULED: my first wording was loose (my error), and the second is anchored by the
+    served ids' own grammar, server and client twin; the particulars are by message (the private file's part 18o and
+    after). SERVER-VEIL 13 (seated 22:27) builds it; then the base's four reds are placed.
+  - THE FIGURES. FIGURES 10 `STOP 4` e9f84bc7d: ruling 2 BUILT: the veiled record carries no owner-only key, and the
+    player view's prose equals the prose with every such key gone (arms red at the base and green at the tip; plants
+    172 and 173). A FIND ON ONE MORE ROAD came with its stop. THE GUARANTEE: "IN THE PLAYER VIEW NOTHING IS DRAWN FROM
+    AN OWNER-ONLY KEY." FIGURES 11 (seated 22:48) measures it by rendering before anything is built, with the cure
+    pre-ruled and its stops (by prompt only); then ruling 4. Unit 7d's form is ruled (the private file's part 18k) and
+    waits for a later seat.
+  - THE DOORS' SECOND READER. DOORS CHECK 5 closed 535042c8e2: `DC3 AMEND` on guarantee 4, `DC3 STANDS` on guarantee
+    5. THE AMENDED GUARANTEE, ACCEPTED BY THE CHAIR: "While a door is closed, the page that shows it asks the server
+    for nothing of what is behind it. While custom content is closed, nothing the signed-in load keeps of it reaches a
+    screen, a count or a file a person can save, except the person's own account export." RULED: the account export is
+    a person's own data whole, the same whatever the doors, and its read is the export's own. THE DOORS' LANE ALONE
+    DOES NOT HOLD THE SECOND SENTENCE; THE JOIN CARRYING IT DOES. So the release is the join carrying the lane, never
+    the lane's tip alone (the witness is by message). DOORS CHECK 4 (guarantees 2, 3 and the rest of 6) has not
+    reported; the doors' cures join after its word.
+  - PICTURES WITH THE OWNER SINCE T-49, each with its wave and what is his to veto: the shared controls' proposal
+    (ten, c13f87869; my caption said "Wave 8", and the redraw spans waves 2, 3 and 8: corrected here); Create's first
+    screen, retaken (eight, 19c5cc3e5; the first set 110c09b00 was held back and never sent); Pricing's plan table
+    before and after the words (two, ad640fea8); the Compendium's entry page (six, 06d8a3298); the landing's Forge,
+    Realm and closer (three, fbf3e2eca). An earlier caption of mine gave a time as "21:5x": that Compendium set went
+    to him between 21:46 and 22:02 UTC.
+  - MY OTHER ERRORS OF THIS STRETCH (rule 18), AND TWO THINGS LEARNED. TIME LABELS AHEAD OF THE CLOCK, FOUR: three
+    messages sent at 22:17 UTC were labelled 22:24 and 22:27, and one sent at 22:46:41 was labelled 22:47. A label is
+    written after `date -u` is read, never before. A MESSAGE'S PRIORITY: "next" gave no gain in two cases of two;
+    "now" interrupted a running seat, and its correction was built and its pictures retaken in eight minutes. A
+    MESSAGE SENT TO A SEAT AS IT CLOSES STARTS A NEW TURN PAST ITS LINE: SITE-PAGE PRICING 5 took up my 22:52 ruling
+    after its stop, so no successor is seated on a lane until `get_session` shows its seat idle. A SEAT'S ERROR,
+    PUSHED AND NOT REWRITTEN: SITE-PAGE PRICING 4's commit cb7c31609 carries a session trailer that names the chair's
+    session.
+  - STILL OWED: JOINER 14 (JOIN-REDS 4 at d98e37730 first; JOIN-REDS 5, Create's first screen and the others as each
+    closes); SITE-PAGE PRICING 6; a seat for unit 7d; readers for the engine cure, the served veil, sign in, Pricing's
+    re-casts, the landing's re-casts, Create's first screen, the Gallery and the JOIN-REDS re-pointings; Create's
+    Advanced; the Gallery's pages 2 and 3 and its public frames; the Compendium's ten other sections; Account with the
+    receipt, the Library, the DM screen and the shell; the shared controls' units 5 to 11; the census of line length;
+    READER CLOSE 19.

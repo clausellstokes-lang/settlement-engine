@@ -248,6 +248,20 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | DOORS CHECK 5 (reader, T-49) | session_019yED1PUDHh1K4RjFXetHc5, `lane/doors-check-5-2026-12-08` cut from 7c9c5cb02: guarantees 4 and 5; THE DOORS' CURES DO NOT JOIN BEFORE BOTH READERS GIVE THEIR WORD |
 | JOIN-REDS 4 (T-49) | session_019yED1PzBMB33qBQUTB219B, `lane/join-reds-build-2026-12-08` cut from the join: the landing fixture's two, the footer spec's seven, the two lazy-load tests, the dossier's prose manifest |
 | closed in T-49 | JOIN-RUNS 1 `CLOSED` af229c9c8 (its table is T-49's); DOORS CHECK 3 7c9c5cb02 (`DC3 STANDS` on 1 and on 6 in part; 2 to 5 not read); SITE-PAGE PRICING 4 has LANDED the layout at e37bcb20a and goes on |
+| SITE-PAGE SIGNIN 4 (T-50) | session_019yED1RyZwNiB5Ee655NWFq, `lane/site-page-signin-2026-12-08` from 4fa3f41cb: the scroll proof by the re-ruled measure; the family's five pages one a commit, a picture pair each; the modal; the close |
+| SITE-PAGE GALLERY 4 (T-50) | session_019yED1Na3kW9qNSbgsKUJfW, `lane/site-page-gallery-2026-12-08` from 24be3e179: the join merged; an unlabelled tier or terrain through the capitalising class; every proof; the close |
+| SITE-PAGE LANDING 4 (T-50) | session_019yED1S6n2vd5MmLyVfsRoo, `lane/site-page-landing-2026-12-08` from 6cea367ed: three pictures (fbf3e2eca, sent); the film's double fetch measured first; the commons through the shared cards once they are on the join; the proofs; the close |
+| SITE-PAGE CREATE FIRST 3 (T-50) | session_019yED1PqDarC7VD5agjUU78, `lane/site-page-create-first-2026-12-08` from bed672b49: the proofs on the corrected tree by the re-ruled scroll measure, the pictures' removal, the close |
+| SITE-PAGE CREATE D (T-50) | session_019yED1NmY448yNZ6a1pHxkb, `lane/site-page-create-2026-12-08` from 4d1d4d2f2: Basic's fields on the sheet, pictures first; the chips' marks; the browser proof of the owner's order of 2026-11-10 |
+| SITE-PAGE COMPENDIUM 5 (T-50) | session_019yED1RLffbNnhGEzYzt1Eu, `lane/site-page-compendium-2026-12-08` from 2de7961ab: the counts under a search (96e78b748); the entry page (pictures 06d8a3298, sent); the proofs; the measure of displayed counts ruled at 23:00 |
+| SITE-PAGE PRICING 5 (T-50) | session_019yED1NBmYoZwMvgpmbE4gD, `lane/site-page-pricing-2026-12-08` from cb7c31609: the words built; `STOP (d)` 3aa343544; it took up one display string ("Included") past its stop. SITE-PAGE PRICING 6 is seated only once it is idle: the proofs by the re-ruled scroll measure, the measures, the close |
+| SHARED CONTROLS 3 (T-50) | session_019yED1P6RNNcZJD8pVtNdwf, `lane/shared-controls-2026-12-08` from 3b177fbb7, the join merged first: units 1, 2 and 4, one a commit, two real-page pictures after each; a dossier page that moves in anything but the redrawn part is a stop |
+| SITE-GROUND 6 (T-50) | session_019yED1QEa2XL6d5D84prPSQ, `lane/site-ground-2026-12-08` from 04e83c59b, the join merged first: the wash's layering defect: the census and the paint order table; the cure, the e2e case its red; the scroll tool's naming option |
+| JOIN-REDS 5 (T-50) | session_019yED1SXqQZnjrSmcJm6mgc, `lane/join-reds-domain-2026-12-08` from a50345d20: the scan's cure (BUILT e32635e4a); `mergeLadderHeldKeys` placed; `editDeclarations`' budget; the 32 citations |
+| ENGINE-CURE 10 (T-50) | session_019yED1QFqgb42tepJNRcvsN, `lane/engine-cure-2026-12-06` from adcec558e: the Library across the sign-in; case 4 by keeping commits staged, only with an existing true sentence; a queued write measured |
+| SERVER-VEIL 13 (T-50) | session_019yED1QbCWJitQ72DYEQkf9, `lane/server-veil-2026-12-06` from ec4da07c9: the anchored cure, server and client twin (by message); then the base's four reds placed |
+| FIGURES 11 (T-50) | session_019yED1NipbEs9PWZSWPkqyf, `lane/figures-2026-12-05` from e9f84bc7d: a find measured by rendering, the cure pre-ruled with its stops (by prompt only); then ruling 4 |
+| closed in T-50 | JOINER 13 `CLOSED` a639d50cb5 (the join's tip 89a900ebd9f); SITE-PAGE GUIDE 4 `BUILT` bcde714036 and SITE-PAGE FOUNDERS 3 `BUILT` 3c305593b (both joined); JOIN-REDS 1 `BUILT` 530c7d3f0 (joined); JOIN-REDS 2 `READ` 10506609b; JOIN-REDS 3 a50345d20; JOIN-REDS 4 `BUILT` 057d844dc (tip d98e37730, NOT YET JOINED); DOORS CHECK 5 535042c8e2; SITE-PAGE SIGNIN 3 4fa3f41cb; SITE-PAGE GALLERY 3 24be3e179; SITE-PAGE LANDING 3 6cea367ed; SITE-PAGE PRICING 4 cb7c31609; SITE-PAGE CREATE FIRST 9a90e17e5 and CREATE FIRST 2 bed672b49; SITE-PAGE CREATE C 4d1d4d2f2; SITE-PAGE COMPENDIUM 4 2de7961ab; SHARED CONTROLS 2 3b177fbb7; ENGINE-CURE 8 a038129a85 and ENGINE-CURE 9 adcec558e; SERVER-VEIL 11 469687522 and SERVER-VEIL 12 ec4da07c9; FIGURES 10 e9f84bc7d |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -417,6 +431,35 @@ the owner's deploy order.
    FIRST PAINT IS OVER ALL THREE OF ITS BUDGETS ON THE BASE AS WELL AS ON THE CANDIDATE: his signing with the
    sizes at the final tree. With the shared maps door open a plain map's party link prints "This settlement is
    not available.": the base's own, map work, tabled.
+
+19. NAMED FOR HIM (T-50), each built or being built as said and his to strike, with its wave. PICTURES WITH HIM: the
+   shared controls' proposal; Create's first screen; Pricing's plan table; the Compendium's entry page; the landing's
+   Forge, Realm and closer. CREATE'S FIRST SCREEN (waves 1 and 3): "Forge a town" loses its arrow; the footnote ends
+   at "Sign in to push further."; "Visit" and "Restore" go from gold to plain; the sample towns are cards on one
+   sheet; a member's gauge names alternate on one row on a phone; the screen is longer (1,188 to 1,453 px at a desk,
+   2,329 to 2,532 on a phone). PRICING (wave 5): the head FREE becomes Wanderer and the name prints once; "Narrative
+   credits every month" as a row (Not included / 30); "Billed monthly. Cancel at any time; access continues to the end
+   of the period paid for." under Subscribe; the packs' heads and "A one-time purchase."; the task menu's heads Task /
+   Credits / Estimate and each cost as two cells ("3" and "≈ $0.60"); "3" / "Unlimited" / "Per task" / "Included"; a
+   head "Action" that a screen reader says and the page does not print. Not built, his to order: "forever", "AI ·
+   early access", a visible "Price" label, a "Credit packs" row. THE COMPENDIUM (wave 6): on an entry page the six
+   tier colours become one, the text comes up to reading size (the page is longer) and a path line stands over the
+   title; under a search the counts follow the search (or, if the measure ordered at 23:00 says so, print only at
+   rest); the page's own filter hides the count line and the class index under most searches, today as well; the
+   sample's link on "Weekly market" is not built. THE LANDING (wave 9): each heading's sentences on their own lines;
+   the Realm paragraph cut from 83 to 61 words. THE GALLERY (wave 7): an unlabelled terrain or tier is capitalised.
+   THE HALL: printed with background graphics turned on it prints its painting round the sheet (today everywhere); a
+   print rule could drop it, his to order. SIGN IN: with a refusal showing at a desk the page is long enough for the
+   scroll-down button to show; to hide it there would be a change to the scroll buttons, which are his. THE SHARED
+   CONTROLS: built under his veto, the help mark's ink and its one drawing and the refusal notice through one
+   component; HELD FOR HIS WORD, built by no seat: "Available at launch" as plain words outside a launch button, the
+   fold of the tinted button faces, the Toast's removal. THE ENGINE: the banner's clause "kept only while this page
+   stays open" overstates the loss for a filled, unforged form and is accepted as it stands. FOR HIS SIGNING AT THE
+   FINAL TREE, WITH THE OTHERS: the five size bars as T-50 gives them; every stored figure the JOIN-REDS seats laid
+   (`townCartographyCalibration`, `worldFactRederive`, `editWorldFactResources`, the golden digest 079bfce6 to
+   2add21cc with x46 and the budget sixty measured again, `pipelinePinnedChoosers` 32 to 33, `dossierProseManifest`,
+   `dossierPhoneFloorAllViews`); the sovereignty count (4182 on the join now); the phone census's 20 rows, with
+   /create 625 to 622 and ruled 5 to 4.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
