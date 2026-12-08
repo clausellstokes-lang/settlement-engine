@@ -322,7 +322,58 @@ Each through `sh scripts/gate-tail.sh`, each to its own log, at 4988fdcd62 (part
 | 5 | THE DENO ARMS: `supabase/functions/engine-generate/index.test.ts` with CI's own permissions (`deno task test:edge` = `deno test --allow-env --allow-net --no-check --frozen`), by a `deno` from the npm package `deno` installed in scratch OUTSIDE the repository (deno 2.9.6; CI's job asks `v2.x`); the committed `vendor/` served every import (`--frozen`, nothing fetched); no file of the repository changed | green, 35 passed, 0 failed. EXECUTED for the first time: ENGINE-CURE 2's five new arms (COST LOG: "a refused call writes at most one row per limiter key per limiter window…", "a limiter that errors answers 429…"; BODY: the three content-length arms) and its amended "rate: an anonymous IP gets 6 a minute, the 7th is 429 rate_limited"; ENGINE-CURE 1's four `rate:` arms and its DERIVE/REGEN rest arm too. |
 NOT run here (the joiner's, by T-2): `tests/security` whole and `tests/lint` whole.
 
+## ENGINE-CURE 3 — PART 3: THE COST OF ONE `regenSection` CALL (the chair's addition; a measure, nothing built)
+
+FIGURES OF THIS CONTAINER (4 cores, 16 GB; Node 22 running the function's own code bundled by esbuild as
+`e2e/support/engineFunction.js` bundles it; NOT the platform's Deno edge runtime; NEVER the live site). CONFIRMED.
+No advice on the cap is given here: the cap is the owner's.
+
+### How (the tools, committed under `tools/`)
+- `regenCallCost.bodies.mjs` (vitest, through `tools/vitest.tools.config.mjs`): the real store pressed on every
+  bulk control to EXCLUDE or to FORCE, a metropolis under the longest name, seed `measure-seed-0`, the town born
+  by the pipeline from the config the store posts, then the body `runRemoteRegenSection` posts for it as the
+  re-roll's lane calls it (no seed, no pin). `force-edited`: the forced town carrying a DM layer over every npc
+  (name, status, a 280-character note), every institution (name, note) and every faction (name): ENGINE-CURE 2's
+  "edited" shape rebuilt (its scratch was lost), so its size differs from part A's by a few per cent.
+- `regenCallCost.run.mjs`: two bundles of `supabase/functions/engine-generate/index.ts` in scratch, AS IS and CAP
+  LIFTED (the bundler rewrites `const MAX_DERIVE_BODY_BYTES = 1024 * 1024;` to 64 MiB IN THE BUNDLE ONLY; the
+  file's sha256 2824f83d2f3c2d80… is checked unchanged after the run). Each run is one fresh Node process: load
+  the bundle, read the body, collect garbage, reset the kernel's peak counter (`/proc/self/clear_refs`), then one
+  call (wall time from the Request's making to the reply's last byte) and the peak resident memory DURING it
+  (`VmHWM`) with its rise over the resident memory just before. The bundle's own load peaks at 112 MB.
+
+### The table (ten runs each; median / worst)
+| Body (section) | Bytes posted | Cap | Status | Wall ms | Peak RSS MB in the call | Rise MB | Reply bytes (min to max) |
+|---|---|---|---|---|---|---|---|
+| (a) exclude-all (npcs) | 851,430 | as is | 200 | 79 / 108 | 107.3 / 108.6 | 9.1 / 11.6 | 24,781 to 26,333 |
+| (a) exclude-all (history) | 851,422 | as is | 200 | 74 / 94 | 103.0 / 104.8 | 5.5 / 6.0 | 6,197 to 9,841 |
+| (b) force-all (npcs) | 1,679,342 | as is | 413 | 30 / 37 | 101.7 / 103.0 | 1.9 / 3.4 | 48 |
+| (b) force-all (npcs) | 1,679,342 | LIFTED | 200 | 469 / 545 | 152.1 / 156.4 | 55.0 / 60.4 | 609,640 to 625,782 |
+| (b) force-all (history) | 1,679,334 | LIFTED | 200 | 90 / 107 | 108.9 / 129.7 | 9.0 / 12.2 | 5,377 to 9,093 |
+| (b) force-all, edited (npcs) | 1,873,144 | as is | 413 | 39 / 50 | 101.0 / 102.4 | 1.8 / 3.6 | 48 |
+| (b) force-all, edited (npcs) | 1,873,144 | LIFTED | 200 | 518 / 744 | 154.3 / 155.5 | 54.0 / 62.7 | 609,937 to 624,625 |
+| (b) force-all, edited (history) | 1,873,136 | LIFTED | 200 | 96 / 132 | 110.8 / 112.6 | 11.0 / 13.3 | 6,073 to 9,051 |
+Also run, the same within noise: (a) with the cap lifted (npcs 81 / 104 ms, history 69 / 81 ms); (b) history as
+is (413, 30 / 41 ms). The re-roll mints its own seed on every call, so the reply's size varies run to run. The
+`npcs` re-roll of a force-all town is the heavy one: about six times the time and five times the memory rise of
+the excluded town's, and a reply of about 0.6 MB (the whole new roster); `history` stays near the excluded cost.
+
+### What the platform allows one call (request body, time, memory)
+- THE REPOSITORY: `docs/DESIGN_ENGINE_SERVICE.md` line 37 says "the edge runtime's 2 s of CPU per request" (no
+  source given there). `supabase/config.toml` sets no limit; nothing in the repository names a platform limit on
+  request body, wall time or memory. (The 32 KB and 1 MiB in the code are the function's own caps.)
+- THE PLATFORM'S DOCUMENTATION: the pages could NOT be read from this container: `https://supabase.com/docs/guides/
+  functions/limits` was refused (the host is not on this environment's network allowlist; DNS refused), read on
+  2026-12-08. What a web search's index returned for that page on 2026-12-08 (an extract by the search tool, NOT the
+  page read; to be confirmed on the page): maximum memory 256 MB; wall clock 150 s on the Free plan, 400 s on Pro
+  and above; CPU time 2 s per request, async I/O not counted; request idle timeout 150 s (504). The index's extract
+  of `https://supabase.com/docs/guides/troubleshooting/edge-function-546-error-response` gives memory as 250 MB.
+- A LIMIT ON THE REQUEST BODY'S SIZE: NOT FOUND (neither in the repository nor in the search's extracts).
+
 ### Log
 - 2026-12-08 15:55 UTC: seat started at 88d7ad9af4.
 - 2026-12-08 16:08 UTC: part 1 measured, built, proven; committed (4988fdcd62) and pushed (the hook green).
-- 2026-12-08 16:12 UTC: part 2's five gates run (table above). NEXT: part 3 (the cost of one call; a measure).
+- 2026-12-08 16:12 UTC: part 2's five gates run (table above); committed 5e1d9455d8.
+- 2026-12-08 16:14 UTC: part 3 measured (table above); nothing in the function, its bundle or its cap changed.
+
+ENGINE-CURE 3 BUILT (parts 1 to 3; the closing sha is this commit's, named in the report to the chair).
