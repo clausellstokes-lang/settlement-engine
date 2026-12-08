@@ -447,7 +447,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
             trailingIcon={<ArrowRight size={14} />}
             onClick={handleGenerateAnother}
           >
-            Generate another
+            Forge another
           </Button>
         </div>
       </div>

@@ -432,7 +432,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
         <PageHeader
           eyebrow="Rules and data reference"
           title="Compendium"
-          subtitle="How the simulator builds and runs a settlement: the rules behind every dossier."
+          subtitle="How the simulator builds and runs a settlement."
         />
       )}
       {panel}

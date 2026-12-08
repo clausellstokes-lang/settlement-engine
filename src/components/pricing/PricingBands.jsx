@@ -58,10 +58,9 @@ export const CLOSED_TASKS = Object.freeze({
  * with the space before it; no word of its answer changes and no mark is set; with the doors
  * open the answer reads as it did. Keyed by the sentence's own words in copy/pricingPage.js
  * `band5.items` (tests/components/sellingDoors.test.jsx holds that the key is still there).
+ * It holds none today: RULED-4 PR5 cut the one sentence it withheld, in every state of the doors (T-29).
  */
-export const CLOSED_FAQ_SENTENCES = Object.freeze({
-  'Canceling stops the living simulation service, never your ownership of what you exported.': [DOOR.REALM],
-});
+export const CLOSED_FAQ_SENTENCES = Object.freeze({});
 /** An FAQ answer as the page shows it: every sentence above whose door is closed cut out. */
 const faqAnswerShown = (answer) => Object.entries(CLOSED_FAQ_SENTENCES).reduce(
   (text, [sentence, doors]) => (doors.some((d) => doorClosed(d)) ? text.replace(` ${sentence}`, '') : text),

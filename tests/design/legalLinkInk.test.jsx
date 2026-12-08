@@ -21,8 +21,14 @@ import PrivacyPage from '../../src/components/legal/PrivacyPage.jsx';
 import { BODY } from '../../src/components/theme.js';
 
 const PAGES = [
-  ['Terms', TermsPage, '5167421c5485af9f1efd8ba58178a793d270da1fdf8b6fff5ff527ccf776ce48'],
-  ['Privacy', PrivacyPage, '22b8bb9037f9cdcf72837373d344a1ca0bfdca0388be999193eaf0ffbc38d834'],
+  // Re-pinned with RULED-5's sentences (Terms T2, T4, L1, L5; Privacy P6, P12, L7h), in the
+  // same commit as the words (COMMON-WORDS-BUILD point 7). Before: Terms 5167421c…ce48,
+  // Privacy 22b8bb90…d834. Terms re-pinned at the fourth join (JOINER 11, 2026-12-08) for ONE character, the chair's
+  // apostrophe rule (one kind on the legal pages, the curly one): "within your plan's limits" -> "plan’s". Before: c2851136…ba53.
+  ['Terms', TermsPage, '18e0c1b46f904e5c47798b60c825a04ddcee18ebaac230385ed91192ccf9ba00'],
+  // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
+  // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
+  ['Privacy', PrivacyPage, 'bafdeb5d014eb455972a79cc970bf8ddd33852d25f8d04e1cfbeced1f250cc45'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

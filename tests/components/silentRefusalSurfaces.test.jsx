@@ -199,7 +199,7 @@ describe('The exact-seed forge is removed (point 129), and with it its refusal s
     expect(screen.queryByLabelText(/exact seed/i), 'the exact-seed field is still mounted').toBeNull();
     expect(screen.queryByRole('button', { name: /forge seed/i }), 'the seed forge button is still mounted').toBeNull();
     // anchored: the same mount drew the panel's Foundations band.
-    expect(screen.getByText('1 · Foundations')).toBeTruthy();
+    expect(screen.getByText('Foundations')).toBeTruthy();
   });
 
   test('the refusal register keys no exact-seed surface', () => {

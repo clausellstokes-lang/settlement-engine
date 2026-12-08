@@ -61,7 +61,7 @@ describe('WizardOutputToolbar layering + controls', () => {
     renderToolbar();
     // Back / Regenerate / New Draft are the toolbar's own controls.
     expect(screen.getByRole('button', { name: /back/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /regenerate/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
   });
 
@@ -190,7 +190,7 @@ describe('WizardOutputToolbar mobile compaction (order W2-f)', () => {
   test('desktop shows the utilities inline, with no overflow menu', () => {
     renderToolbar({ isMobile: false });
     expect(screen.queryByRole('button', { name: /more draft actions/i })).toBeNull();
-    expect(screen.getByRole('button', { name: /regenerate/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
   });
 
@@ -198,7 +198,7 @@ describe('WizardOutputToolbar mobile compaction (order W2-f)', () => {
     renderToolbar({ isMobile: true });
     // Back stays a first-class control; the utilities are behind the menu.
     expect(screen.getByRole('button', { name: /back/i })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /regenerate/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /forge again/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /new draft/i })).toBeNull();
 
     const trigger = screen.getByRole('button', { name: /more draft actions/i });
@@ -209,7 +209,7 @@ describe('WizardOutputToolbar mobile compaction (order W2-f)', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByRole('menu', { name: /draft actions/i })).toBeTruthy();
     // The SAME three utilities are now reachable inside the menu.
-    expect(screen.getByRole('button', { name: /regenerate/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
   });
 
@@ -220,6 +220,6 @@ describe('WizardOutputToolbar mobile compaction (order W2-f)', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
-    expect(screen.queryByRole('button', { name: /regenerate/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /forge again/i })).toBeNull();
   });
 });

@@ -293,7 +293,7 @@ describe('(c) phones keep the in-flow footer; the landing hero letterboxes on de
     // hang for the full timeout and then fail on a page that is behaving correctly. The
     // hero is the whole landing here, and it is eager, so it is what settles.
     const hero = await screen.findByRole('heading', { level: 1 });
-    expect(hero.textContent, 'presence control: the hero really rendered').toContain('thousand choices');
+    expect(hero.textContent, 'presence control: the hero really rendered').toContain('Living settlements for game masters');
 
     const footer = container.querySelector('footer');
     expect(footer).not.toBeNull();

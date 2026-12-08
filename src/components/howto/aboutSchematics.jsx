@@ -74,7 +74,7 @@ export function TickDiagram() {
   const H = 230;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img"
-      aria-label="One deterministic tick: your constraints feed a single kernel; every change lands in the ledger with its receipt; the same seed always yields the same result."
+      aria-label="One deterministic tick: your constraints feed a single kernel, and the same seed gives the same result."
       style={{ maxWidth: '100%', height: 'auto', display: 'block' }}>
       {/* inputs (left) */}
       <text x="86" y="40" textAnchor="middle" fontFamily={sans} fontSize="11" fill={SEC}
@@ -114,9 +114,6 @@ export function TickDiagram() {
           <line x1="582" y1={86 + i * 20} x2="684" y2={86 + i * 20} stroke={BOR} strokeWidth="1" />
         </g>
       ))}
-      <text x="623" y="182" textAnchor="middle" fontFamily={sans} fontSize="11" fill={SEC} fontStyle="italic">
-        every change, its receipt
-      </text>
     </svg>
   );
 }

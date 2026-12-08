@@ -79,10 +79,10 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
 
   it('slider-interaction prose maps to real mechanisms with the promised DIRECTION', () => {
     // "High Religion + low Magic triggers heresy suppression"
-    expect(handbook).toMatch(/High Religion \+ low Magic triggers heresy suppression/);
+    expect(handbook).toMatch(/High Religion with low Magic triggers heresy suppression/);
     expect(helpers).toMatch(/heresyCond\s*=\s*pri\.religion >= \d+ && pri\.magic <= \d+/);
     // "High Criminal + low Military enables shadow governance"
-    expect(handbook).toMatch(/High Criminal \+ low Military enables shadow governance/);
+    expect(handbook).toMatch(/High Criminal with low Military enables shadow governance/);
     expect(helpers).toMatch(/crimeGovtCond = flags\.criminalEffective >= \d+ && flags\.militaryEffective <= \d+/);
   });
 

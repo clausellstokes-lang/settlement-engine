@@ -2,46 +2,37 @@
  * legal/LegalPage.jsx — the shared frame for the /terms, /privacy, /refunds
  * pages, plus the small prose helpers those pages compose from.
  *
- * One reading column (PROSE_MAX), the canonical PageHeader, and a visible
- * "under review" banner stamped with POLICY_STATUS + the effective date, so a
- * reader always knows this is an honest working draft, not reviewed legal text.
+ * Composed in the site grammar (`src/styles/siteGrammar.css`, under `.sg`) on the
+ * ground called the wash (`src/styles/siteWash.css`; the view is listed in
+ * `VIEW_GROUNDS`): the page's own head set plain (kicker, title, deck), the
+ * reading sheet, prose in the reading serif, each section under a rule with its
+ * heading. A visible "under review" note is stamped with POLICY_STATUS + the
+ * effective date, so a reader always knows this is an honest working draft, not
+ * reviewed legal text. Type only: no box, no stripe, no ornament.
  *
- * Prose helpers (LegalSection / LegalP / LegalList) keep the three pages
- * consistent and route every color through a theme token (no raw hex → no
- * visual-budget ratchet growth).
+ * The stylesheets are imported by the two pages' own modules (TermsPage.jsx,
+ * PrivacyPage.jsx), so they arrive with the page's chunk and never with the
+ * landing's first paint.
  */
-import Page from '../primitives/Page.jsx';
-import PageHeader from '../primitives/PageHeader.jsx';
-import { PROSE_MAX, INK, BODY, GOLD_DEEP, BORDER, CARD, serif_, sans, FS, SP } from '../theme.js';
+import { BODY } from '../theme.js';
 import { POLICY_STATUS, POLICY_EFFECTIVE } from '../../lib/policyVersion.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-/** A titled prose section. */
+/** A titled prose section, under a rule. Its id is the heading's (the /refunds address opens at one). */
 export function LegalSection({ heading, id, children }) {
   return (
-    <section aria-labelledby={id} style={{ marginTop: SP.xl }}>
-      <h2 id={id} style={{
-        margin: 0, fontFamily: serif_, fontSize: FS.xl, fontWeight: 700,
-        color: INK, lineHeight: 1.2,
-      }}>
-        {heading}
-      </h2>
-      {children}
-    </section>
+    <>
+      <hr className="sg-rule" />
+      <section aria-labelledby={id} className="sg-prose">
+        <h2 id={id}>{heading}</h2>
+        {children}
+      </section>
+    </>
   );
 }
 
 /** A prose paragraph in the reading column. */
 export function LegalP({ children }) {
-  return (
-    <p style={{
-      margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS.md,
-      lineHeight: 1.7, color: BODY,
-    }}>
-      {children}
-    </p>
-  );
+  return <p>{children}</p>;
 }
 
 /**
@@ -60,37 +51,34 @@ export function LegalLink({ href, children }) {
 /** A bulleted list of prose points. */
 export function LegalList({ items }) {
   return (
-    <ul style={{
-      margin: `${SP.sm}px 0 0`, paddingLeft: SP.lg,
-      fontFamily: sans, fontSize: FS.md, lineHeight: 1.7, color: BODY,
-    }}>
+    <ul>
       {items.map((it, i) => (
-        <li key={i} style={{ marginTop: SP.xs }}>{it}</li>
+        <li key={i}>{it}</li>
       ))}
     </ul>
   );
 }
 
 export default function LegalPage({ eyebrow, title, subtitle, children }) {
-  const mobile = useIsMobile();
   return (
-    <Page max={PROSE_MAX}>
-      <PageHeader eyebrow={eyebrow} title={title} subtitle={subtitle} />
+    <div className="sg">
+      <div className="sg-sheet sg-sheet--reading">
+        <div className="sg-head">
+          {eyebrow && <div className="sg-kicker">{eyebrow}</div>}
+          <h1>{title}</h1>
+          {subtitle && <p className="sg-deck">{subtitle}</p>}
+        </div>
 
-      {/* Under-review banner — this is a first honest draft, version-stamped so a
-          reader never mistakes it for reviewed legal text. */}
-      <div role="note" style={{
-        marginBottom: SP.lg, padding: `${SP.sm}px ${SP.md}px`,
-        background: CARD, border: `1px solid ${BORDER}`,
-        borderLeft: `4px solid ${GOLD_DEEP}`,
-        fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5,
-      }}>
-        <strong style={{ color: INK }}>{POLICY_STATUS}.</strong>{' '}
-        This page is a working draft written from how the product actually
-        behaves. It is not yet reviewed legal text. Last updated {POLICY_EFFECTIVE}.
+        {/* Under-review note — this is a first honest draft, version-stamped so a
+            reader never mistakes it for reviewed legal text. */}
+        <div role="note" className="sg-notice">
+          <strong>{POLICY_STATUS}.</strong>{' '}
+          This page is a working draft written from how the product actually
+          behaves. It is not yet reviewed legal text. Last updated {POLICY_EFFECTIVE}.
+        </div>
+
+        {children}
       </div>
-
-      {children}
-    </Page>
+    </div>
   );
 }

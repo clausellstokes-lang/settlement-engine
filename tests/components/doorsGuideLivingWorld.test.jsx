@@ -32,7 +32,7 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
-import LivingWorldTab from '../../src/components/howto/LivingWorldTab.jsx';
+import LivingWorldTab, { LADDER_VARS } from '../../src/components/howto/LivingWorldTab.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 // The mark's two golds, from where the mark imports them (src/components/UnderDevelopmentMark.jsx):
 // GOLD_B on a dark ground, GOLD_TXT_PAINTED on a light one. A re-colouring there moves these pins with it.
@@ -62,7 +62,7 @@ describe('the Living World tab, the Realm closed', () => {
     expect(m[0].style.display).toBe('block');
     expect(m[0].style.color).toBe(rgb(GOLD_B));
     // row 6: after the rung's text, inside the same paragraph, gold text on light
-    const body = t('valueLadder.rungs.simulates.body');
+    const body = t('valueLadder.rungs.simulates.body', LADDER_VARS);
     expect(m[1].parentElement.tagName).toBe('P');
     expect(m[1].parentElement.textContent).toBe(`${body}Under development`);
     expect(m[1].style.color).toBe(rgb(GOLD_TXT_PAINTED));
@@ -77,6 +77,6 @@ describe('the Living World tab, the Realm closed', () => {
     fireEvent.click(getByText('See the Realm'));
     fireEvent.click(getByText(t('valueLadder.rungs.simulates.cta')));
     expect(H.nav).toEqual(['realm', 'realm']);
-    expect(getByText(t('valueLadder.rungs.simulates.body')).textContent).toBe(t('valueLadder.rungs.simulates.body'));
+    expect(getByText(t('valueLadder.rungs.simulates.body', LADDER_VARS)).textContent).toBe(t('valueLadder.rungs.simulates.body', LADDER_VARS));
   });
 });

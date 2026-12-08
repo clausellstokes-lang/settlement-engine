@@ -138,7 +138,7 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
 
     await renderWizard();
     expect(await screen.findByText('home-hero-instant')).toBeTruthy();
-    expect(screen.getByText('Basic Generate')).toBeTruthy();
+    expect(screen.getByText('Basic')).toBeTruthy();
   });
 
   it('"advanced" origin renders the advanced config surface, NOT the instant hero', async () => {
@@ -147,7 +147,7 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
     storeState.auth = { tier: 'free', role: 'user' };
 
     await renderWizard();
-    expect(await screen.findByText('Generate Draft')).toBeTruthy();
+    expect(await screen.findByText('Forge a draft')).toBeTruthy();
     expect(screen.queryByText('home-hero-instant')).toBeNull();
   });
 });

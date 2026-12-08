@@ -8,6 +8,7 @@
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { t, tx, en } from '../../src/copy/index.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -115,13 +116,10 @@ describe('en map shape (drift guards)', () => {
 // toward AI framing on the settlement itself would break the funnel — these
 // tests catch it before it ships.
 describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
-  it('exposes hero.antiAi positioning line', () => {
-    const line = t('hero.antiAi');
-    expect(typeof line).toBe('string');
-    expect(line.length).toBeGreaterThan(20);
-    // Must contain the canonical phrase.
-    expect(line.toLowerCase()).toContain('simulated');
-    expect(line.toLowerCase()).toContain('not ai');
+  // RULE B (the owner's order of 2026-12-06; RULED-1 B3): nothing says "not AI". The unread
+  // `hero.antiAi` key was cut whole so that no later wiring brings the claim back.
+  it('carries no hero.antiAi key (the claim is omitted, rule B)', () => {
+    expectAbsentWithAnchor(Object.keys(en.hero), 'antiAi', 'title', 'en.hero copy block');
   });
 
   it('exposes pricing.antiAi positioning line', () => {
@@ -223,13 +221,13 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('auth.button.differentEmail')).toBe('Use a different email');
     // Magic-link close + alternatives divider + modal title:
     expect(t('auth.magic.sent', { email: 'gm@example.com' })).toContain('gm@example.com');
-    expect(t('auth.oauth.divider')).toBe('or continue with');
+    expect(t('auth.oauth.divider')).toBe('or');
     expect(t('auth.modalTitle')).toBe('Welcome back');
     // Placeholders:
     expect(t('auth.placeholder.email')).toBe('Email address');
     expect(t('auth.placeholder.password')).toBe('Password');
     // Subtitles + checkbox:
-    expect(t('auth.signinSubtitle')).toContain('Sign in to keep your work');
+    expect(t('auth.signinSubtitle')).toContain('Sign in to save your work');
     expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toContain('Wanderer');
     expect(t('auth.rememberMe')).toBe('Remember me on this device');
     expect(t('auth.localMode')).toContain('local mode');

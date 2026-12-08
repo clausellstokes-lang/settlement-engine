@@ -58,6 +58,42 @@
     "a6ec01d45b3125d9"
    ]
   ],
+  "src/components/ConfigurationPanel.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A random compatible subset is selected each time you forge.",
+    "59758a94a32237cd"
+   ]
+  ],
+  "src/components/GenerateWizard.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a draft",
+    "476fc65f72a0e16b"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again.",
+    "e74149a73c8d79e7"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Pick a mode to forge another.",
+    "8287b3d60cb2c327"
+   ]
+  ],
+  "src/components/HomeHero.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Pick a size and forge a settlement, from thorpe to metropolis.",
+    "5d42d9f4d60843c4"
+   ]
+  ],
   "src/components/HowToUse.jsx": [
    [
     "garrison",
@@ -66,34 +102,10 @@
     "d96bffe21fb8c51c"
    ],
    [
-    "temple",
-    "root",
-    "to force or exclude specific institutions. A temple-city forces a Cathedral regardless of tier. A hermit kingdom exclude",
-    "dd715763e20197ae"
-   ],
-   [
-    "market",
-    "root",
-    "Relationship types matter mechanically. A Rival crowds into the same export markets, hardens the military posture, and s",
-    "764bcdae20329acf"
-   ],
-   [
-    "famine",
-    "word",
-    ". Famine + Political Fracture means food distribution is contested by powers, not just scarce. The Overview's crisis car",
-    "f1c4b2989338f185"
-   ],
-   [
     "house: library",
     "family",
     "Sliders, stress conditions, neighbour links, and the campaign library.",
     "c640a3d4dd500da4"
-   ],
-   [
-    "armedForce",
-    "family",
-    "Relationship types matter mechanically. A Rival crowds into the same export markets, hardens the military posture, and s",
-    "764bcdae20329acf"
    ],
    [
     "house: library",
@@ -108,16 +120,52 @@
     "cbba1b85b2bee3f1"
    ],
    [
-    "house: library",
-    "family",
-    "Your saved settlement library. With Cartographer, group into campaigns, link as neighbours, edit, rename, and export wit",
-    "fb303703d03a3051"
-   ],
-   [
     "smith",
     "family",
     "A settlement you forge is a draft until you mark it canon from your",
     "01485d154b7642d3"
+   ],
+   [
+    "temple",
+    "after-base: words-2026-12",
+    "step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excl",
+    "0a1a9d0df2ec99d6"
+   ],
+   [
+    "famine",
+    "after-base: words-2026-12",
+    ". Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each ac",
+    "38cc7ef051d547a9"
+   ],
+   [
+    "market",
+    "after-base: words-2026-12",
+    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
+    "fdc97ae8fe6ae993"
+   ],
+   [
+    "armedForce",
+    "after-base: words-2026-12",
+    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
+    "fdc97ae8fe6ae993"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "In the Library",
+    "55c9c6bf72db67ce"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge settlements that know about each other. The relationship type modifies the economic engine, power weights, and ins",
+    "66fc19ceef29e8d7"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Where you forge a settlement, in Basic or Advanced mode.",
+    "8c8ef0fc1907794c"
    ]
   ],
   "src/components/InterviewPanel.jsx": [
@@ -148,20 +196,6 @@
     "family",
     ". Let other DMs clone the public version into their own library. Private DM content (secrets, notes) is never included i",
     "c263d1d156d4c2bc"
-   ]
-  ],
-  "src/components/about/CompareSection.jsx": [
-   [
-    "armedForce",
-    "family",
-    "ChatGPT and the prose generators built on it write fluent text on demand, and they are good at it. They also improvise e",
-    "28749265f70a4f8c"
-   ],
-   [
-    "guardCaptain",
-    "family",
-    "ChatGPT and the prose generators built on it write fluent text on demand, and they are good at it. They also improvise e",
-    "28749265f70a4f8c"
    ]
   ],
   "src/components/account/AccountDataPrivacySection.jsx": [
@@ -480,6 +514,14 @@
     "4b089af875d12f18"
    ]
   ],
+  "src/components/generate/WizardOutputToolbar.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a new draft from the same configuration. The current draft is discarded.",
+    "4e94cd7d772246a1"
+   ]
+  ],
   "src/components/generate/characterPresets.js": [
    [
     "garrison",
@@ -606,18 +648,6 @@
     "db7ef10eaedf3974"
    ],
    [
-    "temple",
-    "root",
-    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; the constraints gave you a garrison an",
-    "58a690dde5df1c60"
-   ],
-   [
-    "garrison",
-    "root",
-    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; the constraints gave you a garrison an",
-    "58a690dde5df1c60"
-   ],
-   [
     "watch",
     "root",
     "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
@@ -636,46 +666,52 @@
     "d364bb226304c7a7"
    ],
    [
-    "mill",
-    "root",
-    "The five priority sliders don&rsquo;t guarantee institutions. They shift their probability and interact, so a high-Relig",
-    "377a0a82451aff2c"
-   ],
-   [
-    "war",
-    "root",
-    "pressures: the directional strain on the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo",
-    "b2296ac98d06e72d"
-   ],
-   [
-    "famine",
-    "word",
-    "Two stresses together make a third, named thing. Famine in a politically fractured town isn&rsquo;t only scarcity. It is",
-    "1125d9d322cc8b5a"
-   ],
-   [
-    "famine",
-    "word",
-    "pressures: the directional strain on the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo",
-    "b2296ac98d06e72d"
-   ],
-   [
     "smith",
     "family",
     "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
     "d364bb226304c7a7"
    ],
    [
-    "smith",
-    "family",
-    "The landing page forges the exact same town (",
-    "bec57e1522aa9b2d"
+    "temple",
+    "after-base: words-2026-12",
+    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; the constraints gave you a garrison an",
+    "524191da721f92ab"
+   ],
+   [
+    "garrison",
+    "after-base: words-2026-12",
+    "Sometimes what comes out is not what you pictured. You imagined a cathedral town; the constraints gave you a garrison an",
+    "524191da721f92ab"
    ],
    [
     "house: tannery",
-    "family",
+    "after-base: words-2026-12",
     "The five priority sliders don&rsquo;t guarantee institutions. They shift their probability and interact, so a high-Relig",
-    "377a0a82451aff2c"
+    "169ced54dd79f279"
+   ],
+   [
+    "famine",
+    "after-base: words-2026-12",
+    "Two stresses together make a third, named thing. Famine in a politically fractured town becomes food distribution contes",
+    "ea5aa72ba93b3a35"
+   ],
+   [
+    "famine",
+    "after-base: words-2026-12",
+    "pressures: the directional strain on the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo",
+    "3bfbfa7eb437493b"
+   ],
+   [
+    "war",
+    "after-base: words-2026-12",
+    "pressures: the directional strain on the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo",
+    "3bfbfa7eb437493b"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    ", is forged from a fixed seed, and a test fails the build if it comes out different. You can forge it yourself at the bo",
+    "0e26e6f7ddeae69f"
    ]
   ],
   "src/components/howto/ForgeExactDemo.jsx": [
@@ -695,27 +731,21 @@
   "src/components/howto/LivingWorldTab.jsx": [
    [
     "market",
-    "root",
-    "Settlement Progression across the six tiers. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
-    "cc6d4926c66b0d71"
+    "after-base: words-2026-12",
+    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
+    "3aec676d09207d2b"
    ],
    [
     "temple",
-    "root",
-    "Settlement Progression across the six tiers. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
-    "cc6d4926c66b0d71"
-   ],
-   [
-    "temple",
-    "root",
-    "Each settlement grows its own pantheon. Creeds win adherents, earn or lose the rightful claim to the patron seat, and ri",
-    "84b38b5d1fbafb81"
+    "after-base: words-2026-12",
+    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
+    "3aec676d09207d2b"
    ],
    [
     "quarters",
-    "word",
-    "Settlement Progression across the six tiers. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
-    "cc6d4926c66b0d71"
+    "after-base: words-2026-12",
+    "Settlement Progression across the six sizes. A thorpe is a few huts and farmsteads with no formal defenses; a hamlet add",
+    "3aec676d09207d2b"
    ]
   ],
   "src/components/howto/RoadmapPage.jsx": [
@@ -724,6 +754,12 @@
     "family",
     "Forge a settlement",
     "4b089af875d12f18"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "The best way to see where this is going is to forge one.",
+    "ec04efc5b5599505"
    ]
   ],
   "src/components/instant/InstantWorldEntry.jsx": [
@@ -734,26 +770,18 @@
     "56be387813fdc240"
    ]
   ],
-  "src/components/legal/BountyPage.jsx": [
-   [
-    "famine",
-    "word",
-    "This world is built on one promise: nothing it states is left unexplained. Every event has a cause, every figure a sourc",
-    "d858d50a2e21a144"
-   ]
-  ],
   "src/components/legal/PrivacyPage.jsx": [
    [
     "market",
-    "root",
-    "Telemetry consent has four plain-language settings in Account then Privacy and data: essential product telemetry, the an",
-    "0542a2e18869fdbc"
+    "after-base: words-2026-12",
+    "Telemetry consent has four plain-language settings in Account then Privacy and data: essential product telemetry, the re",
+    "12509f06279b88a4"
    ],
    [
     "market",
     "after-base: owner-129-s14",
-    "Your private campaign text, NPC secrets, and personal notes are never collected. The research tier captures settlement s",
-    "a01c5a1a3fba1974"
+    "Telemetry never includes your private campaign text, NPC secrets, or personal notes. What you save to your account is st",
+    "80a4e3c7cb63805f"
    ]
   ],
   "src/components/library/LibraryToolbar.jsx": [
