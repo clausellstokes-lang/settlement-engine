@@ -5,10 +5,12 @@ import Button from '../primitives/Button.jsx';
 import { FS, INK, sans } from '../theme.js';
 import {
   activeFilterCount,
+  CULTURE_LABELS,
   CULTURE_OPTIONS,
   human,
   MAGIC_OPTIONS,
   PROSPERITY_OPTIONS,
+  TERRAIN_LABELS,
   TERRAIN_OPTIONS,
   TIER_OPTIONS,
 } from './galleryUtils.js';
@@ -16,7 +18,7 @@ import GalleryFilterShell, { SidebarSection } from './GalleryFilterShell.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
-function FilterChips({ options, value = [], onToggle }) {
+function FilterChips({ options, value = [], onToggle, labels = null }) {
   const selected = new Set(value);
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -29,9 +31,9 @@ function FilterChips({ options, value = [], onToggle }) {
             size="sm"
             onClick={() => onToggle(option)}
             aria-pressed={isOn}
-            style={{ textTransform: 'capitalize' }}
+            style={labels ? undefined : { textTransform: 'capitalize' }}
           >
-            {human(TIER_LABELS[option] || option)}
+            {labels?.[option] || human(TIER_LABELS[option] || option)}
           </Button>
         );
       })}
@@ -80,13 +82,13 @@ function FilterBody({ filters, onToggleArray, onToggleBool, isSignedIn }) {
         <FilterChips options={TIER_OPTIONS} value={filters.tier} onToggle={option => onToggleArray('tier', option)} />
       </SidebarSection>
       <SidebarSection title="Terrain" count={filters.terrain?.length || 0}>
-        <FilterChips options={TERRAIN_OPTIONS} value={filters.terrain} onToggle={option => onToggleArray('terrain', option)} />
+        <FilterChips options={TERRAIN_OPTIONS} labels={TERRAIN_LABELS} value={filters.terrain} onToggle={option => onToggleArray('terrain', option)} />
       </SidebarSection>
       <SidebarSection title="Magic" count={filters.magicLevel?.length || 0}>
         <FilterChips options={MAGIC_OPTIONS} value={filters.magicLevel} onToggle={option => onToggleArray('magicLevel', option)} />
       </SidebarSection>
       <SidebarSection title="Culture" count={filters.culture?.length || 0}>
-        <FilterChips options={CULTURE_OPTIONS} value={filters.culture} onToggle={option => onToggleArray('culture', option)} />
+        <FilterChips options={CULTURE_OPTIONS} labels={CULTURE_LABELS} value={filters.culture} onToggle={option => onToggleArray('culture', option)} />
       </SidebarSection>
       <SidebarSection title="Prosperity" count={filters.prosperity?.length || 0}>
         <FilterChips options={PROSPERITY_OPTIONS} value={filters.prosperity} onToggle={option => onToggleArray('prosperity', option)} />

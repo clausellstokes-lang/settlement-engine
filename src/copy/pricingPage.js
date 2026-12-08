@@ -27,9 +27,10 @@ export const pricingPage = {
   // ── Band 2 — subscriptions ────────────────────────────────────────────────
   band2: {
     heading: 'Subscriptions',
-    // Cartographer as SERVICE, not unlock (the Forge frame): the fee maps to a
-    // running service in one sentence.
-    serviceLine: 'Cartographer is a service, not a feature key: your realm keeps living (wars resolve, prices move, chronicles write) and every month of simulation is a month of our servers doing it.',
+    // What the fee buys, as the code runs it (P10, 2026-12-06): a living realm is
+    // caught up in the browser when it is opened again, by whole weeks; no server
+    // advances a world (tests/copy/livingWorldClaim.test.js).
+    serviceLine: 'Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written.',
     surveyor: {
       name: 'Surveyor',
       badge: 'AI · early access',

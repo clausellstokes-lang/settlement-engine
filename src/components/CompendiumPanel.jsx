@@ -353,7 +353,8 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   } else if (activeTab !== 'custom') {
     body = (
       <>
-        {searchBar('Search catalog', 'Search...')}
+        {/* Each box says what it searches, in the dossier's form (P35, 2026-12-06). */}
+        {searchBar('Search this section', 'Search this section')}
         <div style={{ padding:'14px', background:CARD, ...(standalone || isMobile ? {} : { maxHeight:'60vh', overflowY:'auto' }) }}>
           <div ref={filterRoot} data-compendium-filter-root="" style={contentColumn}>
             {renderTab()}
@@ -372,7 +373,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     // items, and authoring sits behind a calm "best on desktop" panel.
     body = (
       <>
-        {searchBar('Search custom content', 'Search custom content...')}
+        {searchBar('Search custom content', 'Search custom content')}
         <div style={{ padding:'14px', background:CARD }}>
           <DesktopOnlyGate
             title="Author custom content on desktop"
@@ -388,7 +389,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   } else {
     body = (
       <>
-        {searchBar('Search custom content', 'Search custom content...')}
+        {searchBar('Search custom content', 'Search custom content')}
         <div style={{ padding:'14px', background:CARD, ...(standalone ? {} : { maxHeight:'60vh', overflowY:'auto' }) }}>
           <CustomContentManager search={search.toLowerCase()} initialCat={initialCat}/>
         </div>

@@ -178,9 +178,11 @@ describe('the landing prose quotes the fixture it is about', () => {
       ['turned to the faith of vael', 'cnocby turns to the faith of vael'],
       ['the split between the faiths', 'the split between the faiths'],
       ['war footing', 'war footing'],
-      ['uathach o\'neill set out to shield their people', 'uathach o\'neill shields their people'],
-      ['crime took hold', 'crime takes hold'],
-      ['its trade routes had broken down', 'trade routes break down'],
+      // 2026-12-06 (SITE-DEFECTS C, P40): re-grounded with body2 on the third join's timeline at lf-033 (64fcebd4dc);
+      // Uathach O'Neill and the broken trade routes out, Étaín Sullivan in; five beats narrated, the Elder Council's
+      // week-6 contest unnarrated (the paragraph says only what the card shows, not all of it).
+      ['étaín sullivan set out to shield their people', 'étaín sullivan shields their people'],
+      ['crime had taken hold', 'crime takes hold'],
     ]) {
       expect(
         headlines,
@@ -190,6 +192,14 @@ describe('the landing prose quotes the fixture it is about', () => {
       ).toContain(inFixture);
       expect(body, `realm.body2 stopped narrating the "${inFixture}" beat (it read "${inProse}")`).toContain(inProse);
     }
+  });
+
+  // P40 (2026-12-06): the beat the paragraph puts AT "week twelve" is the card's Week 12 row, not merely a row.
+  it('the beat body2 places at week twelve is the advance card\'s Week 12 row', () => {
+    const last = fixture.realm.advance.find((entry) => entry.week === `Week ${fixture.weeks}`);
+    expect(last, `the advance card has no Week ${fixture.weeks} row`).toBeTruthy();
+    expect(last.headline.toLowerCase(), 'the card\'s last row is no longer crime taking hold').toContain('crime takes hold');
+    expect(landing.realm.body2.toLowerCase()).toContain(`by week ${spellUnderThousand(fixture.weeks)} crime had taken hold`);
   });
 
   it('the 01 body previews the receipts §02 prints, in the engine\'s own terms', () => {

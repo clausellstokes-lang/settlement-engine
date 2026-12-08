@@ -196,7 +196,10 @@ export const landing = {
     // the run when the round re-drew the cast.
     // 2026-11-23 (THE FLIP, CLOSE-6, the ninth chair's N118; an OWNER VETO POINT): re-grounded on the lit timeline; the
     // water's capture left the run, the faith of Vael came in.
-    body2: 'Then advance time. In its first week Cnocby turned to the faith of Vael, its patron creed after a long contest of devotion; by week three the village had gone onto a war footing, and soon the split between the faiths ended, leaving its sectarian memory behind; then Uathach O\'Neill set out to shield their people as crime took hold of its streets; and by week twelve its trade routes had broken down, its traders with little to sell. Every one of those is a record the engine wrote, and every one carries its cause.',
+    // 2026-12-06 (SITE-DEFECTS C, P40; an OWNER VETO POINT): re-grounded on the timeline the third join re-derived at
+    // 64fcebd4dc (Étaín Sullivan shielding their people at week 11, crime taking hold at week 12); Uathach O'Neill and
+    // the broken trade routes left the run. Only the name and the week-twelve beat moved.
+    body2: 'Then advance time. In its first week Cnocby turned to the faith of Vael, its patron creed after a long contest of devotion; by week three the village had gone onto a war footing, and soon the split between the faiths ended, leaving its sectarian memory behind; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause.',
     // The chronicle beside the realm map is the REGION's band, not the town's —
     // two cards that now say different things, and a reader needs to be told why.
     regionLine: 'Beside it, the region: what the neighbours did while Cnocby was busy.',

@@ -10,6 +10,9 @@ import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compend
 import { Tag, Row, Card, BandLadder } from './primitives.jsx';
 import Button from '../primitives/Button.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
+// The reader's word for a size (P38, 2026-12-06): the generated artifact keeps the token-cased
+// 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
+import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
@@ -68,8 +71,10 @@ export function TiersTab({ _search='' }) {
       // The top tier is open ("15,000+", X-46 car 1b): its `max` is the roll's body, never a ceiling.
       const pop = t.id === 'metropolis' ? `${formatCount(t.min)}+` : `${formatCount(t.min)}–${formatCount(t.max)}`;
       return (
-      <div key={t.id} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start' }}>
-        <div style={{ minWidth:96, flexShrink:0 }}><div style={{fontSize:FS.md,fontWeight:700,color:meta.color}}>{t.label}</div><div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUT}}>{pop} pop.</div></div>
+      // P19 (2026-12-06): each tier row is its own landing, as each institution card is,
+      // so /compendium/tier-village opens on the Village row (searchIndex.js anchors here).
+      <div key={t.id} id={`tier-${t.id}`} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start', scrollMarginTop:ANCHOR_OFFSET }}>
+        <div style={{ minWidth:96, flexShrink:0 }}><div style={{fontSize:FS.md,fontWeight:700,color:meta.color}}>{SIZE_LABEL[t.id] || t.label}</div><div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUT}}>{pop} pop.</div></div>
         <div style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{meta.desc}</div>
       </div>);
     })}
@@ -257,7 +262,7 @@ export function NeighbourTab({ search='' }) {
 // The owner's own nouns label the three: "Backing", "Services", "Flows into"; "Size" is the
 // configuration panel's word, and "Priority slider" is the page's own lead ("the matching
 // priority slider band").
-const tierLabel = (id) => (CD.tiers.find((t) => t.id === id) || {}).label || null;
+const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) || {}).label || null;
 const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
 function FactLine({ label, children }) {
   return (

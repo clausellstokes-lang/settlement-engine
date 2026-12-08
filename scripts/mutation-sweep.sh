@@ -172,6 +172,15 @@ MUTATED_FILES=(
   src/components/auth/AuthPanel.jsx
   src/lib/routes.js
   src/components/AccountPage.jsx
+  src/copy/pricingPage.js
+  src/components/legal/LegalPage.jsx
+  src/components/gallery/GalleryList.jsx
+  src/components/gallery/galleryUtils.js
+  src/components/compendium/CompendiumDashboard.jsx
+  src/domain/compendium/searchIndex.js
+  src/components/gallery/GalleryHubPage.jsx
+  src/components/CompendiumPanel.jsx
+  src/components/founders/HallCovenant.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -2103,6 +2112,83 @@ check_caught "site-defects-a/the route's error box titles the tab" src/App.jsx "
 #      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's note-4 row.
 perl -0pi -e "s/background: swatch\.white, color: INK,\n/background: swatch.white, color: INK, outline: 'none',\n/" src/components/auth/authUI.jsx
 check_caught "site-defects-a/the sign-up question pickers leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authSelectFocusContract.test.jsx --no-file-parallelism" "each question picker takes focus with no inline outline of its own"
+
+# 158. PRICING SELLS THE LIVING REALM AS THE CODE RUNS IT (SITE-DEFECTS C, P10, the sixteenth chair, 2026-12-06).
+#      The old server claim is planted back into Pricing; tests/copy/livingWorldClaim.test.js must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 1 red, 2 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/when you come back after a week or a season the time has passed/every month of simulation is a month of our servers doing it/' src/copy/pricingPage.js
+check_caught "site-defects-c/P10 Pricing sells the living realm as the code runs it" src/copy/pricingPage.js "npx vitest run tests/copy/livingWorldClaim.test.js --no-file-parallelism" "Pricing says time has passed when you come back, and names no server"
+
+# 159. LINKS ON TERMS AND PRIVACY ARE THE BODY INK, UNDERLINED (SITE-DEFECTS C, P1, the sixteenth chair, 2026-12-06).
+#      The legal link loses its colour and draws in the browser blue again; tests/design/legalLinkInk.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 4 passed; planted => 2 red, 2 passed, title_matches=1;
+#      restored byte-identically => 4 passed.
+perl -0pi -e 's/<a href=\{href\} style=\{\{ color: BODY, /<a href={href} style={{ /' src/components/legal/LegalPage.jsx
+check_caught "site-defects-c/P1 links on Terms and Privacy are the body ink, underlined" src/components/legal/LegalPage.jsx "npx vitest run tests/design/legalLinkInk.test.jsx --no-file-parallelism" "Terms: every link draws in the body ink with an underline"
+
+# 160. THE GALLERY SEARCH BOX COMES FIRST IN THE KEYBOARD ORDER (SITE-DEFECTS C, P11, the sixteenth chair, 2026-12-06).
+#      The filter sidebar is written before the search strip again; tests/design/galleryFocusOrder.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 4 passed; planted => 2 red, 2 passed, title_matches=1;
+#      restored byte-identically => 4 passed.
+perl -0pi -e 's/(        <GalleryTopbar\n.*?\/>\n)(        <GallerySidebar\n.*?\/>\n)/$2$1/s' src/components/gallery/GalleryList.jsx
+check_caught "site-defects-c/P11 the Gallery search box comes first in the keyboard order" src/components/gallery/GalleryList.jsx "npx vitest run tests/design/galleryFocusOrder.test.jsx --no-file-parallelism" "the search box is the first stop of the Settlements tab, before any filter"
+
+# 161. A GALLERY FILTER CHIP NAMES A VALUE AS CREATE NAMES IT (SITE-DEFECTS C, P12, the sixteenth chair, 2026-12-06).
+#      The Rolling Hills chip reads Hills again; tests/design/galleryFilterNames.census.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 2 passed; planted => 1 red, 1 passed, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e 's/  hills: \x27Rolling Hills\x27,/  hills: \x27Hills\x27,/' src/components/gallery/galleryUtils.js
+check_caught "site-defects-c/P12 a Gallery filter chip names a value as Create names it" src/components/gallery/galleryUtils.js "npx vitest run tests/design/galleryFilterNames.census.test.jsx --no-file-parallelism" "every Terrain chip reads Create’s word for the same terrain"
+
+# 162. THE COMPENDIUM HUB LAYS TWO COLUMNS ON A PHONE (SITE-DEFECTS C, P18, the sixteenth chair, 2026-12-06).
+#      The phone branch is dropped, so three 100 px columns return at 390; tests/design/compendiumHubPhone.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e 's/gridTemplateColumns: mobile \? \x27repeat\(2, minmax\(0, 1fr\)\)\x27 : /gridTemplateColumns: /' src/components/compendium/CompendiumDashboard.jsx
+check_caught "site-defects-c/P18 the Compendium hub lays two columns on a phone" src/components/compendium/CompendiumDashboard.jsx "npx vitest run tests/design/compendiumHubPhone.test.jsx --no-file-parallelism" "lays the twelve drawers in two columns at phone width"
+
+# 163. A TIER ENTRY LANDS ON ITS OWN ROW (SITE-DEFECTS C, P19, the sixteenth chair, 2026-12-06).
+#      The tier entries anchor to the section head again; tests/design/compendiumTierEntryAnchor.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e 's/anchor: \x60tier-\$\{t\.id\}\x60,/anchor: \x27tiers\x27,/' src/domain/compendium/searchIndex.js
+check_caught "site-defects-c/P19 a tier entry lands on its own row" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierEntryAnchor.test.jsx --no-file-parallelism" "the Village entry is the Village row, not the table"
+
+# 164. THE GALLERY GIVES A POPULATION IN ONE FORM AND COUNTS VOTES IN WORDS (SITE-DEFECTS C, P24, the sixteenth chair,
+#      2026-12-06). The population label falls back to the short 2.4k form; tests/design/galleryCountWords.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 2 red, 1 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/  return \x60\$\{formatCount\(value\)\} pop\.\x60;/  return \x60\${formatNumber(value)} pop\x60;/' src/components/gallery/galleryUtils.js
+check_caught "site-defects-c/P24 the Gallery gives a population in one form and counts votes in words" src/components/gallery/galleryUtils.js "npx vitest run tests/design/galleryCountWords.test.jsx --no-file-parallelism" "a card gives the population in the dossier’s one form"
+
+# 165. A GALLERY HUB READS BACK TO GALLERY WITH NO ARROW SIGN (SITE-DEFECTS C, P34, the sixteenth chair, 2026-12-06).
+#      The hub link back reads its old arrow and wording again; tests/design/galleryHubBackLink.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e 's/\{t\(\x27gallery\.backToList\x27\)\}(\n\s+<\/Button>\n\s+<h1)/← Full gallery$1/' src/components/gallery/GalleryHubPage.jsx
+check_caught "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" src/components/gallery/GalleryHubPage.jsx "npx vitest run tests/design/galleryHubBackLink.test.jsx --no-file-parallelism" "reads \"Back to gallery\", as the dossier does, with no arrow sign"
+
+# 166. EACH COMPENDIUM SEARCH BOX SAYS WHAT IT SEARCHES (SITE-DEFECTS C, P35, the sixteenth chair, 2026-12-06).
+#      The section page box reads Search... again; tests/design/compendiumSearchWords.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 2 passed; planted => 1 red, 1 passed, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e 's/searchBar\(\x27Search this section\x27, \x27Search this section\x27\)/searchBar(\x27Search catalog\x27, \x27Search...\x27)/' src/components/CompendiumPanel.jsx
+check_caught "site-defects-c/P35 each Compendium search box says what it searches" src/components/CompendiumPanel.jsx "npx vitest run tests/design/compendiumSearchWords.test.jsx --no-file-parallelism" "a section page’s box reads \"Search this section\", its name and its words alike"
+
+# 167. ONE NAME FOR ONE COVENANT (SITE-DEFECTS C, P36, the sixteenth chair, 2026-12-06).
+#      The Hall heads its clauses The covenant again; tests/design/covenantNames.census.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 1 red, 2 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/        The Founders’ Covenant\n      <\/h2>/        The covenant\n      <\/h2>/' src/components/founders/HallCovenant.jsx
+check_caught "site-defects-c/P36 one name for one covenant" src/components/founders/HallCovenant.jsx "npx vitest run tests/design/covenantNames.census.test.jsx --no-file-parallelism" "the Hall’s clauses are \"The Founders’ Covenant\""
+
+# 168. THE COMPENDIUM SAYS THORPE (SITE-DEFECTS C, P38, the sixteenth chair, 2026-12-06).
+#      The tier entry prints the artifact label again; tests/design/compendiumTierWord.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 1 red, 2 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/term: TIER_WORD\[t\.id\] \|\| t\.label, category: \x27Tier\x27/term: t.label, category: \x27Tier\x27/' src/domain/compendium/searchIndex.js
+check_caught "site-defects-c/P38 the Compendium says Thorpe" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierWord.test.jsx --no-file-parallelism" "the tier entry reads \"Thorpe\" at its unchanged address"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

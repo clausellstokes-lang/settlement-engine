@@ -17,6 +17,7 @@ import { compareCodepoint } from '../../domain/deterministicSort.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { color } from '../../design/tokens.js';
+import { SIZE_LABEL } from '../../config/tierFacts.js';
 
 // Real, crawlable URL for a hub/entry — the A–Z is an HTML sitemap, so its links
 // are true hrefs (SEO + open-in-new-tab); onClick does the smooth in-page nav.
@@ -55,8 +56,10 @@ const LAUNCH_SCRIM = `color-mix(in srgb, ${color['launch-900']} 86%, transparent
 /**
  * THE LANDING GRID (rulings H1, H13, H14): one tile per section, FLUSH — no space between
  * tiles, shared hairline rules (the grid's 1px track gap shows the border colour through) and
- * one outer border; three columns at every width (the owner: "three columns not three rows"),
- * the kicker hidden on a phone. Each tile is a LINK to its section page inside a nav landmark:
+ * one outer border; three columns (the owner: "three columns not three rows"), two on a phone
+ * (P18, 2026-12-06: at 390 three columns were 100 px tiles; the chair's H1 of 2026-11-10 left
+ * the phone at "three … if the lettering holds the type floor, else two"), the kicker hidden
+ * on a phone. Each tile is a LINK to its section page inside a nav landmark:
  * a painting behind a scrim, the kicker, the name in regal gold and the serif, its count.
  * My Custom Content wears the launch skin with the existing "Available at launch" pill while
  * purchases are closed (lib/launchGate.js).
@@ -69,7 +72,7 @@ export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLoc
   return (
     <nav aria-label="Compendium sections">
       <ul data-compendium-grid="" style={{ listStyle:'none', margin:0, padding:0, display:'grid',
-        gridTemplateColumns:'repeat(3, minmax(0, 1fr))',
+        gridTemplateColumns: mobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
         gap:1, background:BOR, border:`1px solid ${BOR}` }}>
         {sections.map(({ slug: s, tab, kicker, label }) => {
           const isCustom = tab === 'custom';
@@ -121,7 +124,7 @@ function buildIndexEntries() {
   for (const o of CD.operations.entries) out.push({ term:o.label, tab:'operations', anchor:`op-${slug(o.opType)}`, kind:'Operation' });
   for (const s of CD.systems) out.push({ term:s.label, tab:'living', anchor:`system-${slug(s.id)}`, kind:'System' });
   for (const r of CD.relationships.entries) out.push({ term:r.label, tab:'neighbour', anchor:'neighbours', kind:'Relationship' });
-  for (const t of CD.tiers) out.push({ term:t.label, tab:'tiers', anchor:'tiers', kind:'Tier' });
+  for (const t of CD.tiers) out.push({ term:SIZE_LABEL[t.id] || t.label, tab:'tiers', anchor:`tier-${t.id}`, kind:'Tier' });
   for (const f of CD.calamity.flavors) out.push({ term:f.title, tab:'calamity', anchor:`calamity-${slug(f.key)}`, kind:'Calamity' });
   return out;
 }
