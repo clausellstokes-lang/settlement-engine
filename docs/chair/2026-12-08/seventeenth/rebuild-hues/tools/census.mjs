@@ -857,16 +857,18 @@ async function hues(runDir, o) {
 
   // ── (d) the families item 7 has no meaning for: every use, by source ──
   if (o.trace) {
-    L.push('## (d) Blue, lavender, pink and amber today (1440, by source)', '', 'Item 7 gives these families no meaning; the roadmap (371) says lavender, light blue, pink and the browser\'s own blue leave. Every use at 1440, by the line that sets it. The roadmap\'s own list, and where the sliders\' hues and the tier names\' inks stand, follow under NOTES.', '');
+    L.push('## (d) Blue, lavender, pink and amber today (1440, by source)', '', 'Item 7 gives these families no meaning; the roadmap (371) says lavender, light blue, pink and the browser\'s own blue leave. Every use at 1440, by the line that sets it. The rule sets alpha aside, so the roadmap\'s lavender (the violet `#7C3AED` at 6 to 25 per cent) falls in PURPLE by hue; its uses are listed here too, under its own name, and are also counted as purple in (b) and (c). The roadmap\'s own list, and where the sliders\' hues and the tier names\' inks stand, follow under NOTES.', '');
     const sites = new Map();
     for (const k of Object.keys(T).filter((x) => T[x].hues)) {
       const t = T[k];
       t.hues.uses.forEach((u, ui) => {
-        if (!['blue', 'lavender', 'pink', 'amber'].includes(u.fam)) return;
+        const violet = /^#7c3aed/.test(u.key);
+        if (!['blue', 'lavender', 'pink', 'amber'].includes(u.fam) && !violet) return;
+        const fam = violet ? 'violet #7C3AED (purple by hue)' : u.fam;
         const sx = (t.sources || {})[ui] || { kind: 'untraced' };
         const site = sx.kind === 'inline' ? `${sx.file || '?'}:${sx.line || '?'}${sx.set ? ` \`${sx.set}\`` : ' (element)'}` : sx.kind === 'css' ? `${sx.file}:${sx.line} \`${sx.selector}\`` : sx.kind === 'browser' ? `the browser's own \`${sx.selector}\`` : sx.kind;
-        const key = `${u.fam}|${site}`;
-        if (!sites.has(key)) sites.set(key, { fam: u.fam, site, n: 0, tok: {}, m: {}, pages: new Set() });
+        const key = `${fam}|${site}`;
+        if (!sites.has(key)) sites.set(key, { fam, site, n: 0, tok: {}, m: {}, pages: new Set() });
         const e = sites.get(key); e.n += 1; e.pages.add(t.id); e.tok[u.tok || u.key] = (e.tok[u.tok || u.key] || 0) + 1; e.m[u.m] = (e.m[u.m] || 0) + 1;
       });
     }

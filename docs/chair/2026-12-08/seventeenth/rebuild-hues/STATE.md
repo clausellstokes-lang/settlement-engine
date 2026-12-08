@@ -35,7 +35,7 @@ THE ONE MEANING (roadmap item 7, as the seating prompt states it), the test of "
 
 ## PROGRESS
 - [x] the collector works on one page (CONFIRMED 2026-12-08: `take --only pricing` on a build of 7283492, both widths; 335 uses at 1440, the main action the $9.99 credit pack's button "Available at launch")
-- [ ] take twice, agree
+- [x] take twice, agree (CONFIRMED 2026-12-08, on a production build of 7283492: runs A and B, 136 page-widths each, 0 failed; `agree-hues` exit 0, every use and every main action equal; part 1's `agree` exit 0 too)
 - [ ] trace (source lines)
 - [ ] HUES.md (a) to (e) and the main-action column (push after each)
 - [ ] report to the chair
