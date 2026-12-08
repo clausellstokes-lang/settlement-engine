@@ -2,6 +2,96 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 # SITE-PAGE COMPENDIUM: STATE
 
+## SITE-PAGE COMPENDIUM 6
+
+Started at `git rev-parse HEAD` = `7550a36139e62779caa1e747473d4445aeb64c3e` (the checkout stood at `92bb14d2a`, an
+ancestor; fast-forwarded, nothing local). The lane's one writer from 2026-12-08 23:16 UTC.
+
+### (1) THE PIN H7 RE-CAST (the chair's ruling (B) and its ruling of 23:20 UTC): BUILT (`102092abb`)
+
+`tests/ui/compendiumInstitutionsPage.test.jsx` "H7, the page": red since `7e4db70d5`, green at `102092abb` (5 of 5).
+Re-casting the size line alone left H7 red at its next arm (COMPENDIUM-INSTITUTIONS-2 a2), which read the first
+`[data-inst-fact]` (now the row's size) and an inline `style.fontSize` (the grammar removed it); the chair ruled both
+arms re-cast in the one commit, nothing else of H7 changed.
+
+THE READER'S TABLE (word for word; before = `7550a3613`, after = `102092abb`):
+| Arm | The guarantee before | The guarantee after | What it read before | What it reads now |
+|---|---|---|---|---|
+| The size on the Mill's card | "expect(mill.querySelector('[data-inst-fact=\"Size\"]').textContent).toBe('Size: Village')" | "the eye reads the size word, and the row's spoken label carries \"Size\" and the size (\"Size Village\")": the row's text outside `.sr-only` is "Village", its whole text "Size Village" | the fold's field line's text | the row's `.cx-fact` span: its seen text and its spoken text |
+| COMPENDIUM-INSTITUTIONS-2 a2 | "the description's size is at least every fact line's (desktop here; the phone floor lifts the description to 14 px there)" | "the description's size is at least every fact line's, at every width", the description `.cx-body p` against the fold's fact line `.cx-facts dd` and the row's fact `.cx-fact` | an inline style on the element (`style.fontSize`); the description over 20 characters | the page's own stylesheet `src/styles/compendiumPage.css`: each selector's `font-size` at rest and under each `@media` that restates one (none does today: 16 / 16 / 16 px at rest), tokens resolved from the sheet under `src/styles` that declares them, no number typed; the description over 20 characters kept |
+The browser reading (the chair's condition 3) is under (2).
+
+PLANTS (CONFIRMED by execution, each red, each restored to an equal sha256):
+| Plant | Red |
+|---|---|
+| `.sg .cx-body p` 15px at rest | "at rest: expected 15 to be greater than or equal to 16" |
+| `.sg .cx-body p { font-size: 14px }` added under `@media (max-width: 600px)` | "@media (max-width: 600px): expected 14 to be greater than or equal to 16" |
+| the description cut to 20 characters | "expected 20 to be greater than 20" |
+| every row's size dropped | "expected +0 to be 282" |
+| the Mill's row loses its size | "expected 281 to be 282" |
+| the row's spoken "Size " dropped | "expected 'Village' to be 'Size Village'" |
+
+### (2) THE PROOFS: STOP AT THE PROOF TOOL (the pages outside the four moved); the rest not run
+
+BASE `be48e037e` (the join the lane merged at `73426ac75`; `git diff be48e037e 7550a3613` outside `docs/chair` is this
+lane's 18 files and no other), TIP `7550a3613` (the product is unchanged since; `102092abb` is a test). Both built by
+`proofPages.mjs build`; the base in a worktree `../base`.
+
+THE PROOF TOOL (CONFIRMED by execution; the tool's tables whole in `proofs/proof-tool-6.md`): 150 page-widths, 27
+differ. Equal to the pixel and the character: every page outside the Compendium, and `/compendium/custom` at both
+widths. `gallery-hub-terrain@1440` differed by 4,440 px (the floating "↓" button present at the base, absent at the
+tip); taken again alone on both trees it is EQUAL (0 px): a one-off of the button, not a move. MOVED, OUTSIDE THE FOUR
+(the ruling says equal to the pixel): the nine other section pages at both widths, each by the lane's frame and ground
+(COMPENDIUM 2's frame, the section's word as its heading; COMPENDIUM 3's ground, `compendium { pages: { hub, section,
+entry } }` on the working sheet), the body's own text unchanged:
+| Page | 1440: pixels (height), text, words | 390: pixels (height), text, words |
+|---|---|---|
+| economy | 91.7% (2,254 -> 2,603), +1 line "ECONOMY", 677 -> 678 | 93.8% (3,622 -> 3,482), +1, 677 -> 678 |
+| powers | 92.3% (3,148 -> 3,707), +1, 1,013 -> 1,014 | 98.1% (7,105 -> 7,026), +1, 1,013 -> 1,014 |
+| magic-and-religion | 91.7% (2,270 -> 2,585), +1, 592 -> 594 | 88.9% (3,239 -> 3,247), +1, 592 -> 594 |
+| stress | 91.7% (3,155 -> 3,475), +1, 1,139 -> 1,140 | 97.8% (5,417 -> 5,159), +1, 1,139 -> 1,140 |
+| calamity | 93.2% (1,168 -> 1,456), +2 ("↓", "CALAMITY"), 118 -> 119 | 87.4% (1,443 -> 1,607), +1, 118 -> 119 |
+| neighbours | 94.3% (1,039 -> 1,347), +2, 181 -> 183 | 85.6% (1,797 -> 1,823), +1, 181 -> 183 |
+| operations | 93.1% (5,757 -> 7,329), +1, 3,377 -> 3,378 | 99.4% (21,282 -> 20,642), +1, 3,377 -> 3,378 |
+| living-world | 92.5% (3,089 -> 3,739), +1, 2,096 -> 2,098 | 99.0% (10,572 -> 9,837), +1, 2,096 -> 2,098 |
+| a-z | 93.0% (2,916 -> 3,720), +1, 1,025 -> 1,028 | 98.5% (7,379 -> 7,588), +1, 1,025 -> 1,028 |
+And every entry address: an entry renders its section's page with the path line ending on its word (COMPENDIUM 5).
+The fixed entry `arch-merchant-republic` 92.3% / 96.5%, +2 lines; fifteen more taken (tier-village and the first
+of each other family, the tool's `--entries all` on a build folder holding only them): 30 of 30 differ, each as its
+section plus the path line (+2 or +3 lines; the Tiers family's as `/compendium/tiers`). The four pages themselves:
+front page 95.0% / 95.0%; Tiers & Routes 95.0% / 97.0% (303 -> 305 words); Institutions 92.9% / 99.8% (1,407 -> 980
+words at 1440: the folds take their text out of the printed text; 311 -> 980 at 390); tier-village 95.0% / 97.0%.
+WHY A STOP: the seating prompt's unit (2) holds "every page that is not one of these four equal to the pixel; the eight
+other section pages among them". They are not, and the cause is the lane's own built frame and ground, not a defect.
+Loosened nothing, re-recorded nothing. NOT RUN, held for the ruling (a ruling that sends the sections back to today's
+ground changes the tip they would measure): off the paper, the scroll (by (A); its tool is written, `tools/
+scrollPasses.mjs`, `7203d64cd`), the print. RUN AND GREEN at the tip, by name: `tests/design/contrast.test.js` 78 of 78;
+`tests/lint/pageClashCensus.walker.test.js` 4 of 4; the census `tests/ui/compendiumEntryCensus.test.jsx` 2 of 2 (556
+entries reachable); the lane's arms `compendiumGrammar` 18, `compendiumHubPhone` 1, `compendiumTierWord` 3,
+`compendiumPanel.smoke` 8, `siteGrammarSheet` 13 (2 skipped), `rawColorLiteral` 18, `washWrapper` 12, `viewGrounds` 42,
+`pageBackgrounds` 13, `washOutlines` 8; `phoneChromeFloor.census` red on the base's rows only (no `/compendium` row).
+THE BROWSER READING (the chair's condition 3 on H7; the tip's e2e build, Institutions, the Mill's fold open): computed
+font size at 1440: description 16px (123 characters); fold lines Priority slider, Backing, Services, Flows into 16px
+each; the row's fact 16px. At 390: the same, 16px each. EQUAL to the arm's sheet figures (16 / 16 / 16 at rest).
+
+### RESUME PLAN 6 (a successor starts here; supersedes RESUME PLAN 5's points 2 to 4)
+
+1. Set up: `npm ci`; `git worktree add --detach ../base be48e037e` with `node_modules` symlinked; build both with
+   `proofPages.mjs build --tree <t> --work <dir>`; serve `<dir>/e2e` for the site-ground tools as `proofPages.mjs`'s
+   `serve` does (a file, `.html`, `index.html`, else the root `index.html`).
+2. Take the chair's ruling on the moved section and entry pages. If the tip changes, take the proof tool again.
+3. The rest of (2) by the seating prompt and ruling (A): off the paper at 1440 and 390 with a plant; the scroll by
+   `tools/scrollPasses.mjs --targets <tip page>,<reference>,... --width <w> --runs 3` in one sitting per width
+   (references: the base page where it is two screens or more; measured base heights: front page 1,042 / 1,336, Tiers
+   1,531 / 2,385, tier-village 1,531 / 2,385, Institutions 18,864 / 69,687 against 900 / 844 screens; so /terms and
+   /pricing for the front page at both widths and for Tiers and tier-village at 1440, the own base otherwise); the
+   print (default print the measure).
+4. (3) the join (its tip was `36da4bddd` at 23:30 UTC; the doors' cures lane NOT in it, its merge aborted), step 9,
+   (C), gates; (4) the pictures out in their own commit, STATE for the owner, the next section's plan
+   (`src/lib/compendiumSections.js` order).
+
+SITE-PAGE COMPENDIUM 6 STOP <2, the proof tool: nine section pages and every entry address moved>
+
 ## SITE-PAGE COMPENDIUM 5
 
 Started at `git rev-parse HEAD` = `2de7961abf59c3d1a8a7add215a6b866edffa129` (the checkout stood at `92bb14d2a`, an
