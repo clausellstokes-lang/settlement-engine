@@ -955,9 +955,9 @@ its context line; a successor builds from here. THE CHAIR'S RULING, 2026-12-08 2
    mark): its box base beside tip, equal or named. Where `<main>` has one child whose box equals `<main>`'s own, say so.
 3. UNIT 4's item 10 then carries (a), (b) and (c) for the lane's own washed pages, and the proof tool on the lane's
    pages before the cure beside after: 0 pixels.
-STILL OPEN FROM UNIT 2: (i) THE PIXEL PROOF was running at the close (base e4fe25002 beside the tip with the cure, every
-page of the list at 1440 and 390) and its result is not recorded: run it again (proofPages.mjs build/take/compare, base
-e4fe25002 or the merge before ffe61c76e, beside the tip; `--chromium /opt/pw-browsers/chromium`). (iii) THE SCROLL PROOF
+UNIT 2's (i) THE PIXEL PROOF, finished after the close was written: proofPages.mjs, base e4fe25002 beside the tree
+with the cure, every page of the list at 1440 and 390: "150 page-widths compared; 0 differ" (compare exit 0): 0 pixels
+on every page, washed and not. STILL OPEN FROM UNIT 2: (iii) THE SCROLL PROOF
 by item 11 of "HOW A PAGE TAKES THE GROUND" on /terms, /about/guide and the longest washed page (the guide by the proof
 tool's heights: 21 screens at 1440), base beside tip, `--frames --ref <base build>/<route>`, three runs at least.
 HOW THIS SEAT RAN THINGS (the container had no `node_modules`: `npm ci` first): e2e by name with the installed browser,
