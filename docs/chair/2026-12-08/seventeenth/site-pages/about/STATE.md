@@ -123,3 +123,48 @@ at the tip by its detail: this lane must leave each exactly as at the base.
 
 RED FIRST, About (`tests/design/aboutGrammar.test.jsx`, five arms) AT THE BASE: (a) root, (b) own sizes/stripes/fills,
 (c) rules and plates, (e) the wash listing RED; (d) the anchors GREEN (it holds a promise kept today, that they stay).
+
+## PAGE 1, ABOUT: BUILT (layout `8bda96a8b`; pictures `161593efc`)
+
+FOR THE OWNER (what he would see changed): About stands on clear paper over its painting, as Terms and Privacy do
+(the painting shows at the sides on a desk and as a band at the head on a phone). The text is the reading serif at
+16 px (it was 12 and 13 px) in one column of about 70 characters (it ran 113 at the median on a desk), so the page is
+longer: 4.4 screens become about 6.5 on a desk. Each section stands under a thin rule with its heading. The loop and
+tick diagrams stand as framed plates with their captions under them, smaller on a desk (labels 15 px -> 10.5 px).
+The four striped boxes are gone: the AI's three stages are a paragraph; "See it for yourself" is a heading with its
+line and its button; the two comparisons keep their capitals labels as heads over their paragraphs. No word changed.
+
+RED FIRST (`tests/design/aboutGrammar.test.jsx`): at the base (a) (b) (c) (e) RED, (d) GREEN; at the tip 5 of 5 GREEN.
+Plants (`tools/plants.sh about`), each reds its own arm alone, sha256 restored equal: (a) the sheet loses
+`sg-sheet--reading`; (b) an h3 point's paragraph takes `fontSize: 13`; (c) the rule before each band dropped; (d) the
+scroll margin dropped; (e) the VIEW_GROUNDS row dropped. CONFIRMED (executed). Manifest entry and sweep plant 169
+(`site-page-about every section of About stands under the grammar rule`); `AboutManifesto.jsx` joins MUTATED_FILES.
+
+PROOFS (tip build of `8bda96a8b`, served on 4182; base on 4181). CONFIRMED (executed):
+- Text off the paper: 0 at 1440 (210 boxes), 0 at 390 (292 boxes). Plants bite: 1440 a plate moved 420 px left,
+  134,858 px off; 390 the head moved 230 px up, 9,829 px off.
+- Scroll cost (3 runs; dropped frames over 25 ms): base 1440 2/6/4 (an earlier pass 3), tip 1440 6/3/8 (an earlier
+  pass 6); base 390 0, tip 390 4. Today's worst 6, twice 12: tip's worst 8 does not pass it. The tip page is longer
+  (504 frames against 312 at 1440).
+- Print: ground share 0.241 -> 0.023 at 1440, 0.186 -> 0.040 at 390; pages 3 -> 4 and 5 -> 6. The residue is inferred
+  to be the two plates' ring tone (about 2 x 552 x 180 px), not the painting: UNVERIFIED by picture.
+- The proof tool (`rebuild-guard/tools/proofPages.mjs`, base run against tip run): create, compendium-entry,
+  public-frame, pricing, terms (the fixed set), the Guide and the Roadmap: EQUAL to the pixel and in text at 1440 and
+  390. About: pixels moved (80.5% at 1440, 98.0% at 390; height 3,982 -> 5,882 and 6,099 -> 7,808); words 1,609 ->
+  1,609 at both widths; text: three empty lines fewer (block boundaries of the removed boxes), no character of a word.
+- Gates (`tools/gates.txt` with the new test, 33 files): 29 green, the same 4 red files and 7 red arms as the base,
+  each with its base detail unchanged (totality now asks only `siteGrammarSheet.test.js`). The kill list exact: no
+  ceiling moved (About's boxes used no pattern it counts). The door table `guide.js` (it names AboutManifesto):
+  `doorsGuideAboutManifesto`, `doorsGuideSites`, `doorSites.walker` green before and after.
+
+CEILINGS MOVED: none.
+
+FOR THE CHAIR (not a figure; a ruled consequence): `tests/components/aboutSplit.test.jsx` pin 3, "every page family
+consumes primitives/PageHeader": About is taken out of that list (the ruling: About ceases to use PageHeader) and held
+by a new arm to the grammar's head (`sg-head`, `sg-kicker`, exactly one `<h1>`, no PageHeader beside it); its
+liveness anchor reads `className="sg-head"`; the no-hand-rolled-h1 scan keeps the other three files.
+
+FOR THE OWNER'S SIGNING: nothing.
+
+LEFT OUT / LISTED: the founders' roll (`FoundersRoll.jsx`, rendered at About's foot, dormant) is not touched: the
+founders' seat's. The maker's seal stays as drawn. Question 1 (the plate's width) sent to the chair.
