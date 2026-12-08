@@ -462,3 +462,16 @@ G1		The Guide	the browser tab’s title (it reads the title, then “· Settleme
 k570		The Guide		G2								
 k571		The Guide		G2								
 G2		The Guide	the description search engines show under the page’s link						111			
+PAGE		The Roadmap						The page at /roadmap. Its tab’s title, “Roadmap”, is the same at both commits.				
+k399		The Roadmap		RM1								
+RM1		The Roadmap	the line under the page’s title, its second sentence						1			
+k400		The Roadmap		RM2								
+k401		The Roadmap		RM2								
+k402		The Roadmap		RM2								
+k403		The Roadmap		RM2								
+RM2		The Roadmap	the paragraph between the page’s header and the list						2			
+k404		The Roadmap		A22								
+k405		The Roadmap		A22								
+A22		The Roadmap	the line at the foot of the page, after the list						3			
+k579		The Roadmap		RM1 (search)								
+RM1 (search)		The Roadmap	the description search engines show under the page’s link, its last sentence						4			

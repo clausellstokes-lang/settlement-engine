@@ -1,9 +1,10 @@
-# Lane B's words, old beside new: About and the Guide
+# Lane B's words, old beside new: About, the Guide and the Roadmap
 
-Pages: About and the Guide in this push. The Roadmap, the Founders’ Hall, the sign-in pages, the two legal pages’ labels, and the retired /covenant and /bounty pages follow in later pushes.
+Pages: About, the Guide and the Roadmap in this push. The Founders’ Hall, the sign-in pages, the two legal pages’ labels, and the retired /covenant and /bounty pages follow in later pushes.
 Compares: 1aeee92d6a (the base) with 7e8993ff8f (lane B’s tip).
 About: 56 rows: 31 changed, 20 cut, 5 new, 0 moved. Printed words on About, signed out, as the builder measured them: 2,779 before, 1,578 after.
 The Guide: 80 rows: 13 cut, 66 changed, 1 new, 0 moved. Printed words on the Guide, signed out, as the builder measured them on its own branch from an earlier base (e5ce0621e7), before its last ten Guide rows: 2,324 before, 2,013 after; not measured at these two commits.
+The Roadmap: 4 rows: 2 cut, 2 changed, 0 moved. Printed words: not measured by the builder.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-B-CUTS.md under the same id.
 
@@ -661,6 +662,28 @@ The description search engines show under the page’s link
 OLD: “The Keeper’s Handbook: how to drive SettlementForge day to day, quick start, power use, the living world, and the reference spine.”
 NEW: “How to use SettlementForge, from a first town to the living world, with a reference and the common questions.”
 CHANGED · G2 · wave 1
+
+## The Roadmap
+
+The page at /roadmap. Its tab’s title, “Roadmap”, is the same at both commits.
+
+The line under the page’s title, its second sentence
+OLD: “Honest status, no promised dates.”
+CUT · RM1 · wave 1
+
+The paragraph between the page’s header and the list
+OLD: “A new direction never disturbs an old world. Everything here arrives dormant, so a world you saved today reads the same tomorrow. What ships, ships when it is ready.”
+NEW: “What ships, ships when it is ready.”
+CHANGED · RM2 · wave 1
+
+The line at the foot of the page, after the list
+OLD: “The best way to see where this is going is to build one.”
+NEW: “The best way to see where this is going is to forge one.”
+CHANGED · A22 · wave 1
+
+The description search engines show under the page’s link, its last sentence
+OLD: “No promised dates.”
+CUT · RM1 (search) · wave 1
 
 ## Ruled and not yet built (About)
 
