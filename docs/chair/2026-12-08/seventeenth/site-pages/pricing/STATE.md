@@ -276,3 +276,40 @@ estimate line under the task table, before "What a month actually costs" (now h3
 3. Commit L (layout + the kill-list ceiling 160 -> 157 together), push, STATE. Then the pictures (one commit, sha to the chair
    at once), then W1 (only the heads and cells the ladder holds: see 3(a)'s note), W2 (check the Billed-monthly words against
    the Terms and the Account page's cancel answer), the proofs, the join's merge.
+
+
+# SITE-PAGE PRICING 3
+
+HEAD at start: `735f454c23a4438923a8ccf53a66e585554c4903` (the expected tip; SITE-PAGE PRICING 2's STOP). This seat is the lane's one writer.
+
+## THE CHAIR'S RULINGS ON 3(a) (the seating prompt of SITE-PAGE PRICING 3, 2026-12-08; they bind this lane)
+
+- THE TWO TAGLINES ARE KEPT: each plan's one line stands under its name in the table's head; for a visitor of a known kind
+  the audience line stands in its place, exactly as today. The copy flag's reads stay as they are. (The accepted sample has no
+  such line: named for the owner as his to strike.)
+- THE FIVE LINES A PLAN CARD STATES THAT NOTHING ELSE STATES ("Share your settlements to the community Gallery"; "Campaigns:
+  link settlements into one living world"; "The self-ending war layer + the living pantheon" with its mark; "Import
+  settlements from the Gallery"; "30 narrative credits every month, then pay-per-use packs") ARE KEPT, words and marks
+  unchanged, in each plan's column as the patch has them, PROVIDED NO NEW WORD IS PRINTED TO HOLD THEM (no new row label; if
+  one is needed: a stop for the chair). NO ROW IS ADDED TO THE ENTITLEMENT LADDER by this lane (the ladder is the paid
+  surface's configuration, each row with its enforcement: the owner's). Named for the owner: five facts a plan card states
+  have no ladder row.
+- W1's ROW "Narrative credits every month" ("Not included" and the monthly figure) is composed BY THE PAGE from the pricing
+  configuration; it is not a ladder row. Its figure's source: `TIERS.cartographer.monthlyCredits` (`src/config/pricing.js`,
+  30). (The card line today prints the figure as a literal inside its copy string, `src/copy/en.js` ~614 and the variant ~702;
+  the configuration is the number's home, so the row reads it there.) When W1 lands, the card line "30 narrative credits every
+  month, then pay-per-use packs" goes in the same commit. If a pin requires every row of the plan table to be a ladder row:
+  a stop for the chair, not loosened.
+
+## (a) THE PICTURES (2026-12-08T21:17Z)
+
+Committed alone in `51f02abe8` (`pictures/`: 14 JPEG at quality 70, 67-140 KB each, and a README). Taken from this tree with
+`wip-L.patch` applied and built (proofPages `build`, both builds), beside the base's build of `735f454c2`; the code field's
+screens from the configured build with "Have a code?" opened; signed in on the free tier by the proof support's `prepare`
+(`who: 'free'`). The sample mounted on this lane's own tip build (e2e) by a scratch copy of `samples/grammar/mount.cjs`
+whose only change is its hiding rule: on the tip the page's own root is `.sg`, so the drawing's `:not(.sg)` hid nothing and
+the fragment stacked under the product (11 screens); the copy hides every child of `main` but the mounted fragment.
+Figures seen on the way (for (f), not yet the measures): page height at 1440, base 3546 px, patch 5142, sample 5.5 screens
+(~4950); at 390, base 5857, patch 6032, sample 6.7 screens (~5650). In the pictures the taglines stand in the plan table's
+third row (the patch's place); the chair's ruling moves them under each plan's name in the head: done in (c).
+The patch is NOT applied to the committed tree (reverted after the build; `git apply` reproduces it).
