@@ -60,7 +60,8 @@
   .sg .pr-plans td { font-size: 14px; line-height: 1.4; }
   .sg .pr-plans .sg-group th, .sg .pr-note td { grid-column: 1 / -1; }
   .sg .pr-price { font-size: 20px; }
-  .sg .pr-plans .pr-standing [data-under-development-mark] { display: inline-block; } /* a door's mark takes the next line of a narrow plan column whole, never runs past it */
+  .sg .pr-plans .pr-standing [data-under-development-mark], .sg .pr-plans .pr-also [data-under-development-mark],
+  .sg .pr-plans tbody th [data-under-development-mark] { display: inline-block; } /* a door's mark takes the next line of a narrow column whole, never runs past it (a tagline, a kept line, a row's label) */
   .sg .pr-price-row td .pr-per { display: block; }
   .sg .pr-plans tr.pr-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2, 8px); }
   .sg .pr-plans tr.pr-stack > th { grid-column: 1 / -1; padding-bottom: 0; }
