@@ -1,0 +1,99 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/ui/compendiumGrammar.test.jsx — the Compendium's pages in the site grammar (SITE-PAGE
+ * COMPENDIUM, seventeenth chair; the accepted sample's `hub-new.html`, `section-new.html`,
+ * `entry-new.html`). What the visitor is promised, held by execution:
+ *
+ *   THE FRONT PAGE (/compendium): its root is the grammar's (`.sg` > `.sg-sheet`); its head is the
+ *   grammar's head (kicker, h1, deck); its one search is the page's field (`.cx-search`); the twelve
+ *   paintings stand whole in the tile list under the two group heads, each name and count on the
+ *   paper; no element of the page's own carries an inline size, stripe, corner, shadow or fill.
+ *   THE SECTIONS' FRAME (/compendium/<section>): the same root; Back, the path line, the h1 and the
+ *   section's own field; the old panel box gone.
+ *   THE CUSTOM CONTENT PAGE (/compendium/custom) is NOT rebuilt: it keeps today's frame.
+ *
+ * Inline styles are read from the page's own elements; a shared primitive (a button, the launch
+ * pill) is drawn by its own file and is skipped.
+ */
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, cleanup } from '@testing-library/react';
+
+const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
+
+const BANNED = /font-size|border|radius|shadow|background|gradient/i;
+
+/** Every element under `root` (not inside a button or the launch pill, and outside `skip`) with a banned inline style. */
+function ownInlineBreaches(root, skip) {
+  const out = [];
+  for (const el of root.querySelectorAll('[style]')) {
+    if (el.closest('button') || el.closest('[data-launch-pill]')) continue;
+    if (skip && el.closest(skip)) continue;
+    const s = el.getAttribute('style') || '';
+    if (BANNED.test(s)) out.push(`${el.tagName.toLowerCase()}${el.className ? '.' + el.className : ''}: ${s}`);
+  }
+  return out;
+}
+
+describe('the Compendium front page in the grammar', () => {
+  afterEach(() => cleanup());
+
+  it('stands on the grammar\'s root and sheet, with the grammar\'s head', () => {
+    const { container } = render(<CompendiumPanel standalone />);
+    const sheet = container.querySelector('.sg > .sg-sheet');
+    expect(sheet, 'the page\'s root is .sg > .sg-sheet').toBeTruthy();
+    expect(sheet.querySelector('.sg-head .sg-kicker')?.textContent).toBe('Rules and data reference');
+    expect(sheet.querySelector('.sg-head h1')?.textContent).toBe('Compendium');
+    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('How the simulator builds and runs a settlement.');
+  });
+
+  it('its one search is the page\'s field, labelled as today', () => {
+    const { container } = render(<CompendiumPanel standalone />);
+    const fields = container.querySelectorAll('.sg input.cx-search');
+    expect(fields).toHaveLength(1);
+    expect(fields[0].getAttribute('aria-label')).toBe('Search the whole Compendium');
+  });
+
+  it('the twelve paintings stand in the tile lists under the two group heads, each name on the paper', () => {
+    const { container } = render(<CompendiumPanel standalone />);
+    const nav = container.querySelector('.sg nav[aria-label="Compendium sections"]');
+    expect(nav).toBeTruthy();
+    expect([...nav.querySelectorAll('h2.cx-group')].map((h) => h.textContent)).toEqual(['The world', 'How it works']);
+    const links = nav.querySelectorAll('ul.cx-tiles > li > a');
+    expect(links).toHaveLength(12);
+    for (const a of links) {
+      expect(a.querySelector('img'), a.getAttribute('href')).toBeTruthy();
+      expect(a.querySelector('.cx-tile-line .cx-tile-name')?.textContent.length, a.getAttribute('href')).toBeGreaterThan(0);
+    }
+  });
+
+  it('no element of the page\'s own carries an inline size, stripe, corner, shadow or fill', () => {
+    const { container } = render(<CompendiumPanel standalone />);
+    const root = container.querySelector('.sg');
+    expect(root).toBeTruthy();
+    expect(ownInlineBreaches(root)).toEqual([]);
+  });
+});
+
+describe('the sections\' common frame in the grammar', () => {
+  afterEach(() => cleanup());
+
+  it('a section page has Back, the path line, its h1 and its own field on the grammar\'s root', () => {
+    const { container, getByRole } = render(<CompendiumPanel standalone routeSection="tiers" />);
+    const sheet = container.querySelector('.sg > .sg-sheet');
+    expect(sheet, 'the page\'s root is .sg > .sg-sheet').toBeTruthy();
+    expect(getByRole('button', { name: /Back/ })).toBeTruthy();
+    const path = sheet.querySelector('.sg-head ol.cx-path');
+    expect(path).toBeTruthy();
+    expect([...path.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['Compendium', 'Tiers & Routes']);
+    expect(path.querySelector('a')?.getAttribute('href')).toBe('/compendium');
+    expect(sheet.querySelector('.sg-head h1')?.textContent).toBe('Tiers & Routes');
+    const field = sheet.querySelector('input.cx-search');
+    expect(field?.getAttribute('aria-label')).toBe('Search this section');
+    expect(ownInlineBreaches(container.querySelector('.sg'), '[data-compendium-filter-root]')).toEqual([]);
+  });
+
+  it('the custom content page keeps today\'s frame (not rebuilt)', () => {
+    const { container } = render(<CompendiumPanel standalone routeSection="custom" />);
+    expect(container.querySelector('.sg')).toBeNull();
+  });
+});
