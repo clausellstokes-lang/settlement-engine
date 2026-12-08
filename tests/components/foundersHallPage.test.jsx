@@ -163,12 +163,16 @@ describe('THE DISPLAY LAW, in the DOM', () => {
     expect(names[4]).toContain('This chair is held');
   });
 
-  test('the table rung of the ladder carries the same roll', async () => {
+  test('the roll is one ruled list: the folded table that repeated it is cut (SITE-PAGE FOUNDERS 2)', async () => {
     await renderHall(ledger);
-    const rows = screen.getAllByRole('row');
-    // header + five chairs
-    expect(rows).toHaveLength(6);
-    expect(screen.getByRole('columnheader', { name: 'Chair' })).toBeTruthy();
+    // The chair's ruling: the held chairs are set as the grammar's ruled list, which states every
+    // fact the table did (numeral, name, seated line) in reading order, so the fold is cut.
+    const rows = screen.getAllByRole('listitem');
+    expect(rows).toHaveLength(5);
+    expect(rows[0].closest('ul').className).toBe('sg-roll');
+    expect(rows.map((r) => /Seat [IVXL]+/.test(r.textContent))).toEqual([true, true, true, true, true]);
+    expect(screen.queryAllByRole('row')).toHaveLength(0);
+    expect(screen.queryByText('The roll, as a table')).toBeNull();
   });
 });
 

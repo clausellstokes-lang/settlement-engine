@@ -291,7 +291,10 @@ const CEILINGS = Object.freeze({
   // keep the same token radii they already had. The shrink-only rule reads a shrink as a
   // win to LOCK, so it is lowered here rather than left slack. boxShadow, rgbaLiterals
   // and tintedCallouts measured unchanged by the same act.
-  borderRadius: 82,     // the rounded-card tell — plates are rule-framed, not rounded
+  // LOWERED BY SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4; 2026-12-08): borderRadius 82->77. The
+  // Guide composed in the site grammar: HowToUse.jsx's two rounded marks (the numbered gold circle, the aside's dot)
+  // and LivingWorldTab.jsx's three (the two premium pills, the system card's pill) struck; nothing rounded added.
+  borderRadius: 77,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
