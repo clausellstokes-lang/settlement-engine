@@ -16,8 +16,9 @@
  *   - the closing line, as prose.
  */
 
-/* the plate: the form's column */
-.sg .sg-sheet.sg-signin-sheet { max-width: 35.75rem; }   /* 572 px: 460 + 2 x 56 */
+/* the plate: the form's column; no padding above the name line (the painting's band above the sheet is the
+   grammar's and stays), so every control whole on today's first screen stays whole (SITE-PAGE SIGNIN 3, unit (1)) */
+.sg .sg-sheet.sg-signin-sheet { max-width: 35.75rem; padding-top: 0; }   /* 572 px: 460 + 2 x 56 */
 @media (max-width: 600px) { .sg .sg-sheet.sg-signin-sheet { max-width: none; } }
 
 /* the head: the name line, then the title; the deck follows where the form prints it */
@@ -25,13 +26,16 @@
 .sg .sg-kicker.sg-signin-name { text-transform: none; letter-spacing: 0; }   /* the brand is not respelled */
 
 /* the form's column: one device under another */
-.sg .sg-signin-form { display: flex; flex-direction: column; gap: var(--space-4); max-width: 28.75rem; }
-.sg .sg-signin-form .sg-deck { margin: 0 0 var(--space-2); }
+/* the column's rhythm: 8 px between its devices, 4 px from a field's label to its field (the label binds to its
+   field; a 44 px control carries its own air) */
+.sg .sg-signin-form { display: flex; flex-direction: column; gap: var(--space-2); max-width: 28.75rem; }
+.sg .sg-signin-form .sg-deck { margin: 0; }
 .sg .sg-signin-form .sg-notice { margin: 0; }
-.sg .sg-signin-sheet > .sg-notice { margin: var(--space-4) 0 var(--space-2); }
+.sg .sg-signin-sheet > .sg-notice { margin: var(--space-2) 0 var(--space-2); }
 
 /* the field: the full column, 16 px, 44 px tall */
 .sg .sg-field.sg-signin-field { max-width: none; }
+.sg .sg-field.sg-signin-field .sg-field-label { margin-bottom: var(--space-1); }
 .sg .sg-signin-input {
   display: block; width: 100%; min-height: 44px;
   padding: var(--space-2) var(--space-3);
@@ -60,14 +64,14 @@
 .sg .sg-label.sg-signin-rubric { color: var(--oc-rubric); }
 
 /* "OR": the label voice between two hairlines */
-.sg .sg-signin-or { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-2) 0 0; color: var(--oc-ink-secondary); }
+.sg .sg-signin-or { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--oc-ink-secondary); }
 .sg .sg-signin-or-line { flex: 1; height: 0; border-top: 1px solid var(--oc-ink-hairline); }
 
 /* the local-mode line (a build with no sign-in service) */
 .sg .sg-signin-form .sg-help-line { margin: 0; }
 
 /* the closing line, as prose */
-.sg .sg-signin-foot { margin: var(--space-7) 0 0; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
+.sg .sg-signin-foot { margin: var(--space-4) 0 0; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
 
 /* the other ways in, stacked, the full column */
-.sg .sg-signin-ways { display: flex; flex-direction: column; gap: var(--space-3); }
+.sg .sg-signin-ways { display: flex; flex-direction: column; gap: var(--space-2); }

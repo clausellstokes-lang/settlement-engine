@@ -330,3 +330,56 @@ Built: (a) the guards; (b) Sign in; (c) the ground; (d) Sign in's pictures. LEFT
    the band is chrome.
 4. Before the close: merge the join, the recipe's step 9, gates again; the pictures removed in the commit before close.
 Builds: `proofPages.mjs build --tree . --work <dir>` (configured and e2e); base build from `../base` at `15a9dfd50b`.
+
+## SITE-PAGE SIGNIN 3
+
+`git rev-parse HEAD` at seating: **`f06bd129c100446e9020f76e9558830989c13290`** (the expected tip `f06bd129c`). Seat: SITE-PAGE
+SIGNIN 3, the seventeenth chair's builder, this lane's one writer, from 2026-12-08 21:53 UTC. Base of every "before": `15a9dfd50b`
+(`../base`); builds by `proofPages.mjs build` (the configured build is the one measured).
+
+### THE CHAIR'S RULINGS FOR THIS SEAT (2026-12-08)
+
+THE FIRST SCREEN RULE: every control that stands whole on today's first screen stands whole on the rebuilt's, at 1440 x 900 and
+390 x 844, with the refusal line showing and without; cured inside the plate's own vertical rhythm, on the grammar's steps, no
+text under the floor, no control under 44 px, no word cut, the order unchanged; if it cannot be met, two layouts as pictures
+and STOP. THE SCROLL PROOF IS READ AS A SHARE (the chair, 2026-12-08 21:55 UTC): the share of frames dropped among the frames
+scrolled, on the worst of at least three runs, the raster time beside it; a base shorter than two screens is held against
+/terms and /pricing in the same run and passes when its worst share is no more than the worse of those two. THE MODAL: the
+dialog's dark band is the dialog's frame (shared; not this lane's); its panel may take the plate only with the field table
+EQUAL and the dialog's frame equal to the pixel. Ruled as left: the name line in body ink; the focus ring 2 px off; the
+reveal button's 4 px corner stays.
+
+### (1) THE FIRST SCREEN
+
+THE TOOL: `tools/firstScreen.mjs` (new). `measure` lists each control of the page's own (button, link, field, checkbox; the
+site's header, footer and floating buttons set aside) with its box at rest, no scroll, and WHOLE when the box lies inside the
+screen. `check --ref part0/firstScreen-base.json` holds every control WHOLE in today's measure to WHOLE on the tip, by name,
+at both sizes and both states, and exits 1 otherwise. `--plant` pushes the closing line down one screen.
+
+TODAY (base, `part0/firstScreen-base.json`): every control whole at 1440 rest and refusal and at 390 rest; at 390 with the
+refusal line all whole but "Create an account" (861 to 877 of 844). 43 control-states in all.
+
+THE REBUILT AS LEFT BY SIGNIN 2 (`f06bd129c`): 8 fall below. 1440 rest: "Create an account" 921 to 943 of 900. 1440 refusal:
+Google 865 to 909, the sign-in link 921 to 965, "Create an account" 999 to 1021. 390 rest: the sign-in link 814 to 858,
+"Create an account" 892 to 914 of 844. 390 refusal: Google 833 to 877, the sign-in link 889 to 933.
+Where the height went (1440, refusal): the sheet's own 48 px of padding above the name line (on top of the grammar's band of
+painting, 90 px, which stays); 16 px between every device of the column; 8 px under the deck, 8 above "OR", 12 between the
+three ways in, 32 above the closing line; the controls themselves are 44 px (today's are 32 to 48).
+
+THE CURE (`src/styles/signinSheet.css` only; every value a step of the space scale; no type, no control's height, no word,
+no order touched): the plate's top padding 0 (the band of painting above the sheet is the grammar's and stays); the column's
+gap 8 (`--space-2`, was 16); a field's label 4 above its field (`--space-1`, was 8: the label binds to its field, the fields
+stand 8 apart); the deck's 8 below and the 8 above "OR" gone; the three ways in 8 apart (was 12; today's is 8); the
+refusal line 8 above (was 16); the closing line 16 above (`--space-4`, was 32).
+
+THE ARM, BY EXECUTION (the configured build of each):
+| build | result |
+|---|---|
+| base as reference | 43 control-states whole |
+| SIGNIN 2's tip `f06bd129c` | FAILS (8; 35 held), exit 1: red |
+| this commit's tip | HOLDS (43), exit 0: green |
+| this commit's tip, `--plant` | FAILS (3; 40 held), exit 1: red as it must be |
+Margins on the cured tip (the lowest control that must stand whole, against the screen): 1440 rest "Create an account" 795 of
+900; 1440 refusal 865 of 900; 390 rest 801 of 844; 390 refusal the sign-in link 828 of 844.
+The field table on this commit's build: `EQUAL (1354 lines)` against `part0/fieldTable-base-1440-presses.json`.
+Tests by name on this commit: `tests/design/siteGrammarSheet.test.js` and `tests/design/signinSheet.test.jsx`, green (exit 0).
