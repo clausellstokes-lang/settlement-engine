@@ -248,7 +248,7 @@ function fontSizeNear(tree, file, line) {
   if (!existsSync(abs)) return null;
   const lines = readFileSync(abs, 'utf8').split('\n');
   for (let k = line - 1; k < Math.min(lines.length, line + 14); k += 1) {
-    const m = /fontSize\s*:\s*([^,}\n]+)/.exec(lines[k]);
+    const m = /fontSize\s*:\s*(.+?)\s*,?\s*(\}\}.*)?$/.exec(lines[k]);
     if (m) return { line: k + 1, value: m[1].trim() };
     if (k > line - 1 && /^\s*(<|\)|\}|return\b)/.test(lines[k]) && !/^\s*\}\}/.test(lines[k])) break;
     if (/(^|[^=])>\s*$|\/>\s*$/.test(lines[k]) && k > line - 1) break;
@@ -292,7 +292,8 @@ async function trace(o) {
           if (inl) {
             const f = await page.evaluate(fiberStackOf, { i: r.i, depth }).catch(() => null);
             src = { kind: 'inline', value: inl.value, depth };
-            const fr = f && /\((https?:\/\/127\.0\.0\.1:\d+\/src\/[^)]+?):(\d+):(\d+)\)/.exec(f.stack.split('\n').filter((x) => /\/src\//.test(x) && !/node_modules/.test(x))[0] || '');
+            const fr = f && /(https?:\/\/127\.0\.0\.1:\d+\/src\/[^\s)]+?):(\d+):(\d+)/.exec(f.stack.split('\n').filter((x) => /\/src\//.test(x) && !/node_modules/.test(x))[0] || '');
+            if (!fr && f) src.stack = f.stack.split('\n').slice(0, 4).join(' / ').slice(0, 300);
             if (fr) {
               const pos = await originalOf(tree, fr[1], Number(fr[2]), Number(fr[3]));
               const near = fontSizeNear(tree, pos.file, pos.line);
