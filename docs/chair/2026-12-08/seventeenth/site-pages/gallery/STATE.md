@@ -1,4 +1,4 @@
-SITE-PAGE GALLERY 4 IN HAND <(d') pushed; (e) next>. `git rev-parse HEAD` at the seat's start: 24be3e1791ca5a5477122a2c968f7e04598a5d74 (2026-12-08)
+SITE-PAGE GALLERY 4 IN HAND <(e) pushed; (f) next>. `git rev-parse HEAD` at the seat's start: 24be3e1791ca5a5477122a2c968f7e04598a5d74 (2026-12-08)
 BASE ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 (the join `lane/fourth-join-2026-12-06`; `git rev-parse HEAD` at the seat's start, 2026-12-08)
 
 # SITE-PAGE GALLERY: STATE
@@ -510,4 +510,47 @@ label alone.
   failure text equal line for line (diffed): `phoneChromeFloor.census` (1), `negativeAssertionAnchor.walker` (1),
   `observedShapeReaders.walker` (2), `safetyReaderBytes` (1); none names a gallery file and none moved. Said once,
   not chased. The veto row on the facts line now names `riverside` alone (FOR THE OWNER'S VETO, above).
+
+### (e) EVERY PROOF ON THE TIP: PASSED (2026-12-08, 23:00 to 23:21 UTC)
+
+The tip measured is 5e21bbadd2 (the span ab079c942 plus `tools/scrollCostPasses.mjs`, no product file); the base is
+the join merged, c9d474ebd5, in its own checkout.
+- THE PROOF TOOL (`rebuild-guard/tools/proofPages.mjs` build, take, compare; report
+  `proofs/proof-c9d474ebd5-5e21bbadd2.md`): 150 page-widths, 142 equal to the pixel and the character (the fixed set,
+  both widths; every other page of the view: gallery-hub-war, gallery-hub-terrain, gallery-hub-tier, public-frame,
+  party-link, gallery-report; every other page of the site; `create-member-back`, the earlier base run's flake, equal
+  this time). 8 differ, the list's four states at both widths (gallery 2,707,044 px 95.474% and 1,187,586 px 96.516%;
+  gallery-empty 2,043,609 px 89.425% and 433,529 px 87.049%; gallery-maps 83.000% and 63.708%; gallery-campaigns
+  82.994% and 63.686%), the composition ruled. THEIR TEXT, line by line: every difference is a ruled row (the kicker
+  cut, Q2; the "N votes" badges cut, Q3; the dates cut; the filter values in closed folds and the box's heading
+  "Filters" gone, G6 and the ceiling; the tags as one line, same words; the empty page's shell arrow "↓" gone with the
+  page's height). The facts line reads "Town, River, 141 pop." (base "Town / 141 pop. / River"), its only difference
+  the ruled commas and order (G3). NO TEXT DIFFERENCE LEFT UNRULED.
+- OFF THE PAPER (`site-ground/tools/offPaper.mjs`, the tip's configured build under `tools/withMockBackend.mjs`): 1440,
+  0 of 133 boxes (3 screens, 1,026,734 px read); 390, 0 of 124 boxes (6 screens, 955,606 px). PLANTS: 1440
+  `.sg .gx-card-body { transform: translateX(-600px) }` 9,065 px, 14 boxes; 390 (the sheet is the full width there,
+  so the only wash is the band over it) `.sg h1 { transform: translateY(-90px) }` 3,626 px, 1 box ("Gallery").
+- THE SCROLL PROOF, by the chair's wording of 22:42 UTC, ONE SITTING 23:17:35 to 23:20:04 UTC, turn about, three runs
+  each (base gallery, tip gallery, /terms, /pricing at 1440; base gallery, tip gallery at 390). The lane's copy of the
+  tool, `tools/scrollCostPasses.mjs` (the counting unchanged: it names each dropped frame [pass, place, ms]); every
+  run's line in `proofs/scroll-sitting-5e21bbadd2.jsonl`. A FACT FOR THE CHAIR: the base list at 1440 is 1,587 px on
+  a 900 px screen, 1.76 screens, under the two the wording names; at 390 it is 3,155 on 844. So at 1440 the tip is
+  read against the base AND against /terms and /pricing; every reading passes against all three.
+  1440, frames a run: base 72, tip 111 (the tip page is 1,969 px), terms 324, pricing 273.
+  (i) RASTER A FRAME, worst run: tip 16.098 ms (1,786.8 ms over 111 frames) against base 14.880 (limit 18.600),
+  terms 17.221 (21.526), pricing 16.573 (20.716). PASS.
+  (ii) THE REST OF A PASS, worst share: tip 1 of 99 (1.01%; at most one dropped, passes by itself) against base 3 of 60
+  (5.00%), terms 2 of 312 (0.64%), pricing 6 of 261 (2.30%). PASS.
+  (iii) THE START OF A PASS, middle run: tip 2 of 12 (0.67 a pass) against base 2 of 12, terms 2 of 12, pricing 2 of
+  12. PASS.
+  390, frames a run: base 237, tip 228. (i) tip 0.794 ms (181.0 over 228) against base 6.101 (limit 7.626). (ii) tip 1
+  of 216 (0.46%) against base 5 of 225 (2.22%). (iii) tip 0 of 12 against base 1 of 12. PASS.
+- PRINT (`site-ground/tools/printMeasure.mjs`, base beside tip): 1440 ground 64.09% to 32.32% (PDF 2 pages to 2); 390
+  68.75% to 70.46% (PDF 2 pages to 3). The 390 share rose, so its source was read (a scratch probe under print media,
+  text transparent): THE TIP PRINTS NO PAINTING at either width (no element paints a background image; the base's
+  `.parchment-bg.page-painted` painting is gone); its non-plain pixels are the grammar card's own fill (`li.sg-card`,
+  rgb(244, 234, 208), six cards), which the base's cards did not have (theirs rgb(255, 251, 245)). The print shows no
+  painting: PASS.
+- CONTRAST AND THE CENSUS: `contrast` and `pageClashCensus.walker` green at the span (in (d')'s 31 pins). THE BEHAVIOUR
+  RECORD of the six choices: EQUAL (arm 3 of `galleryListGuards`, 39 passed).
 
