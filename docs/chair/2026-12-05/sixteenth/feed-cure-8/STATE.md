@@ -37,9 +37,18 @@ ruling. Nothing in part 1 is changed until the chair answers.
 | verdict | H4 CLOSES AS "ALL NAMED LIMIT": the five values join the influence figures' named limit (FEED-CURE 7's reading of the makers, W-164's form); no arm is built and no value is changed |
 | NAMED for the chair | the stored guard line is the maker's line passed through `keptGuardLine`, which reads the roster and the defence profile (the purse words). That pass is part of the birth and was reproduced too; this seat did not classify it beyond that |
 
+## PART 3, S, THE PLANTS AS SWEEP ENTRIES: BUILT (da49697b11; CONFIRMED; 2026-12-08 16:32 UTC)
+| item | proof |
+|---|---|
+| read | `scripts/mutation-sweep.sh` whole (source); `tests/lint/mutationCoverageManifest.test.js` whole; the manifest by `tools/manifestRead.mjs` (`shape`, `rows <regex>`, `diff <rev>`), never printed whole (T-8) |
+| the entries | #183-#188 (W2's six forms) as `check_caught_planted` on arm (g), bodies as FEED-CURE 4 kept them; #189-#193 as `check_caught` on `tests/security/presenceFlagsShownHouses.test.js`, each with an expected title. FEED-CURE 6 kept no bodies for #189-#193: this seat rebuilt each from its description and measured it in a plant worktree, restored by sha256: #189 4 red of 7 ((ii) births, (ii) fixture, (iv), (vi), as FEED-CURE 6 recorded); #190 1 red ((ii) fixture, as recorded); #191 1 red ((i), as recorded; its body acts over no house when nothing is hidden, because a cure over every shown house changes nothing); #192 1 red ((ii) fixture; FEED-CURE 6 recorded (iii) too); #193 5 red ((ii) births, (ii) fixture, (iv), (v), (vi)). Their three target files joined `MUTATED_FILES` |
+| the manifest | diff against da49697b11^ is ADDED ROWS ONLY (14 lines, no line changed): the invariant row of `presenceFlagsShownHouses` claims #189; ten meta rows (#183-#188, #190-#193); and three invariant rows the totality arm named for this lane's own files: `playersMakersAtRest` and `playerViewSearchAtRest` (rationales: proven by plants #178-#179 and #181-#182, claimed by meta rows), `playersRumorIdShowsNoPower` (rationale: red first, re-executed here on the tip with the cure put back to 47d1265153^: 1 red of 3; restored, 3 of 3). `uncoveredBaseline` not moved (186) |
+| each entry run once | `tools/sweepOne.mjs` (the sweep's own prologue, functions and epilogue around the named entries): the 11 new entries and #178, #179, #181, #182: **15 CAUGHT**. The six W2 entries were run a second time alone (16:32 UTC, 6 CAUGHT, `exit 0`) because this seat's own `pkill` of a measuring run killed one of their vitest runs in the first pass (it read BROKEN). Tree clean after each pass |
+| the totality arm | red at 9da72605bf on six files; red at da49697b11 on two only, `tests/security/figurelessRosterReadsEmpty.test.js` and `incomeMixFollowsPrintedShares.test.js`: the figures lane's, in the base this lane was cut from, their rows already on the join (c0a157a5ce). Every other arm of the manifest test green |
+
 ## NOT DONE YET
 - Part 1: waits on the chair's word (see above).
-- Part 3 S, part 4 W, part 5 the pre-check: in hand, in that order.
+- Part 4 W, part 5 the pre-check: in hand, in that order.
 
 ## WHAT CHANGED, FILE BY FILE
 - `docs/chair/2026-12-05/sixteenth/feed-cure-8/tools/h4GuardMeasure.mjs` (new): part 2's measure.
