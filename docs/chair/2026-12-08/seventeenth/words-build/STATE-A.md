@@ -1,5 +1,7 @@
 # WORDS-BUILD A: STATE
 
+**WORDS-BUILD A3 BUILT** (see "(iv)" below for the closing sha in the commit that carries this line; both walkers green: presumed-things 43 of 43, style law 20 of 20). Two lane reds found at seating are asked of the chair, not built.
+
 **WORDS-BUILD A3 (the second successor, session_019yED1PBA8BvBYfvM8zCpmx), seated 2026-12-08; `git rev-parse HEAD` at seating: 41a47510404003d4bf2274b4a0247ec6efd3c369 (the base the chair named).** Its work: the rows section (4) marks LEFT, in four pushes: (i) the landing with T-10a; (ii) the Gallery; (iii) the Compendium and the search descriptions; (iv) the join merged and the close. Its progress is in "WORDS-BUILD A3" just below.
 
 ## WORDS-BUILD A3
@@ -72,7 +74,17 @@ THE OWNER'S LIST, page (iii):
 | Pricing's search description (both forms) | A25 | SettlementForge pricing. Generate and save settlements for free, or unlock ... | 10 | SettlementForge pricing. Forge and save settlements free, or unlock ... | 9 |
 | The site's default search description | N8 | SettlementForge generates living tabletop-RPG settlements with economies, factions, NPCs and history, then simulates them as a world that keeps running. | 21 | Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running. | 16 |
 
-NEXT: (iv) merge the join's tip, the gates, both walkers, the close.
+### (iv) The join merged and the close, CONFIRMED (executed)
+
+`lane/fourth-join-2026-12-06` fetched at 19:40 UTC, tip 340c64f1e027662e471860ccb51ef6728242d133 (JOINER 10's close; D-debts (3) in it), merged at 29aff29f3f with NO conflict (11 files; `presumedThings.widened.register.json` auto-merged: one copy of each of T-31's three reasons, the last three keys of `reasons`; `JSON.stringify(register, null, 1)` plus a newline round-trips byte-equal; `arm1`'s 435 files sorted).
+
+GATES on the merged tree: `tools/gates-A.txt` with this seat's three page lists, 113 entries and `tests/copy` whole, one run: 131 files, 1,268 tests, 1,228 passed, 34 skipped, 6 failed, every one the base's by name and by message: `voiceMechanics` 2 (`CampaignStatePanel.jsx`, C's by T-23), `phoneChromeFloor.census` 1 (the same seven rows), `playerFilesAtRest` 1, and the lane's two asked at seating (`welcomeJourney` `forgeReadOn`; `presumptionClasses` A9's line).
+
+BOTH WALKERS BY NAME on 29aff29f3f: `presumedThings.walker` 43 passed of 43 (the join's `PlaceInRegionCard.jsx` red left with the join); `styleLaw.walker` 20 passed of 20. No STOP row of either.
+
+STILL ASKED OF THE CHAIR (not built): the two lane reds at the head of this section.
+
+**WORDS-BUILD A3 BUILT** (every row section (4) marked LEFT, and T-10a): the landing e6ac990e7c, the Gallery aa686f9a45, the Compendium and the search descriptions e956a2e8f4, the join merged 29aff29f3f. Words of the changed lines (the owner's lists above, PLAUSIBLE count): 162 before, 149 after across the 13 rows. The proof tool of REBUILD-GUARD 1 was not on this tree: no picture, no page count.
 
 **WORDS-BUILD A2 STOP A1** (the chair's word of about 18:40 UTC: the platform counted the seat's context near its line; finish the group in hand, start no new one). RULED-10 on Create and the buying flow BUILT (146226a547, 20ece066cd); the landing's, the Compendium's, the search descriptions' and the Gallery's rows LEFT (table below). Both walkers by name on 20ece066cd: presumed-things 42 of 43 (the one red the join's `PlaceInRegionCard.jsx` line), style law 20 of 20.
 
