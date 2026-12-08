@@ -138,7 +138,7 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expect(line.toLowerCase()).toContain('simulated');
     // RULED-1 row F (RULE B): the footer says how a town is made and nothing about AI.
     expect(line).toBe('Simulated from constraints.');
-    expect(line).not.toMatch(/\bAI\b/i);
+    expect(line).not.toMatch(/\bAI\b/i); // anchored: the toBe above pins this line whole
   });
 
   it('hero subtitle uses "simulated in seconds" framing (not "generated")', () => {
