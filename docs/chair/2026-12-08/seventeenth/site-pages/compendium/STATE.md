@@ -67,6 +67,13 @@ FOR THE OWNER'S SIGNING: nothing (no figure rose).
    screens is held against /terms and /pricing in the same run; counts beside every share. A failed proof is a STOP.
 4. Close: merge the join, recipe step 9, gates again; STATE; report.
 
+SIZING FOR (2), measured: the sample `entry-new.html` is 4,052 bytes; `TiersTab` is 40 lines (`CatalogTabs.jsx:64`);
+8 test files name `TiersTab`, `tier-village` or `compendium-entry` (run each by name). Find first how the entry route
+draws its frame (the small capitals line it replaces) in `CompendiumPanel.jsx`.
+
+SITE-PAGE COMPENDIUM 4 STOP <2, not begun> (the seat's own context estimate would not carry (2) with room for STATE;
+(1) built, pictured `f15880bbb`, STATE `a107ef008` pushed).
+
 
 ## SITE-PAGE COMPENDIUM 3
 
