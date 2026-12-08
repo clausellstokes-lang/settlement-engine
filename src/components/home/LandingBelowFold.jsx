@@ -24,7 +24,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
 import { fontFamily } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, MUTED, GOLD, GOLD_TXT, SLATE_DEEP,
+  INK, SECOND, BODY, GOLD, GOLD_TXT, SLATE_DEEP,
   PARCH, PARCH_100, BORDER, CARD,
   FS, SP, sans, serif_,
 } from '../theme.js';
@@ -354,7 +354,7 @@ function GalleryCards({ onNavigate }) {
             }}>{tile.name}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, padding: '7px 14px', minHeight: 52 }}>
-            <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: MUTED }}>
+            <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECONDARY_INK }}>
               {tl('commons.votes', { n: tile.netVotes ?? 0 })}
             </span>
             <span style={{ marginLeft: 'auto', fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: SECOND }}>

@@ -643,3 +643,15 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
     expect(advance.style.color).toBe('var(--oc-btn-ink)');
   });
 });
+
+describe('HomeLanding: pale text on paper takes the secondary ink (site-page landing step 5, 2026-12-08)', () => {
+  test('desk: no text of the road is set in the chrome-only MUTED (#9C8068); the notes are the secondary ink', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    const els = [...container.querySelectorAll('#forge, #voice, #realm, #commons, #closer')].flatMap((s) => [...s.querySelectorAll('*')]);
+    const muted = els.filter((el) => /^(#9c8068|rgb\(156, 128, 104\))$/i.test(el.style.color)).map((el) => el.textContent.slice(0, 30));
+    expect(muted).toEqual([]);
+    expect(screen.getByText(landing.realm.derivedLine).style.color).toBe('var(--oc-ink-secondary)');
+  });
+});

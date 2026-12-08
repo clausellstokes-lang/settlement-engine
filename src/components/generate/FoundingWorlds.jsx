@@ -72,6 +72,8 @@ import { migrateSettlementConfig as normalizeConfig } from '../../lib/settlement
 // button takes the plain face, so its screen holds one gold action (site-page landing step 4, 2026-12-08).
 export default function FoundingWorlds({ onNavigate, face = 'create' }) {
   const onLanding = face === 'landing';
+  // On the landing the pale notes take the house's secondary ink (site-page landing step 5).
+  const noteInk = onLanding ? 'var(--oc-ink-secondary)' : MUTED;
   const mobile = useIsMobile();
   const generate = useStore((s) => s.generateSettlement);
   const updateConfig = useStore((s) => s.updateConfig);
@@ -156,11 +158,11 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
             )}
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: SP.sm, flexWrap: 'wrap' }}>
               <h3 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.md, fontWeight: 900 }}>{sample.name}</h3>
-              <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), textTransform: 'capitalize' }}>{sample.tier} · {sample.terrain}</span>
+              <span style={{ color: noteInk, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), textTransform: 'capitalize' }}>{sample.tier} · {sample.terrain}</span>
             </div>
             <p style={{ margin: 0, color: BODY, fontFamily: serif_, fontStyle: 'italic', fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>{sample.teaser}</p>
             <ul style={{
-              margin: 0, padding: `0 0 0 ${SP.md}px`, color: MUTED, fontFamily: sans,
+              margin: 0, padding: `0 0 0 ${SP.md}px`, color: noteInk, fontFamily: sans,
               // phone-floor: the tags are two- and three-word CHIPS glanced at beside the teaser, not a passage — chrome, though the 1.5 line-height reads as prose to the census's shape heuristic.
               fontSize: chromeFontSize(FS.xxs, mobile), lineHeight: 1.5,
             }}>

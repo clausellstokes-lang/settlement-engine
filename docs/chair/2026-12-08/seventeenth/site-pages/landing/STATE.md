@@ -964,3 +964,11 @@ A correction carried in this commit: step 3's square labels were set at 11 px ba
 Gates by name (30 files: every test that names `FoundingWorlds`, step 3's fifteen, `contrast`, `rawButtonBaseline`): 328 of 332 green; the 4 red are the base's (`landingFixtureForgeRoad` (a)(b), `proseNumerics`, `phoneChromeFloor.census` on its other rows).
 
 FOR THE OWNER (step 4): "The three 'Visit' buttons in Towns others have forged are cream with a gold edge, not solid gold, and so is 'Advance time' on the realm's clock; only the two 'Forge your first settlement' buttons are gold."
+
+### Step 5, THE PALE TEXT (built)
+
+What: every note the landing set in `MUTED` (#9C8068, "chrome only", under AA on paper) on the cards' paper now takes the house's secondary ink, `var(--oc-ink-secondary)` (#6B5340, pinned 5.97:1 on parchment-100 by `contrast.test.js`): in `LandingArtifacts.jsx` the ten sites (the provenance tag, the dossier's quiet tab, "+N more", the save and deterministic notes, the chapter's season, the derived line, the clock's label, the timeline's lead and weeks) through one constant `NOTE_INK` (set in place of four comment lines, so line 241 stays line 241); in `LandingBelowFold.jsx` the commons tile's votes; in `FoundingWorlds.jsx`, on the landing's face only, the tier-and-terrain line and the tags (/create keeps `MUTED`). `SECOND` (ink-800, darker) is not touched.
+
+Guard: new describe in `tests/ui/homeLanding.test.jsx` (no element of the five stops is coloured #9C8068; the derived line is the secondary ink). On 6fbd84e61: red. Tip: green. Plant (`FoundingWorlds`' landing note ink back to `MUTED`): 1 red; restored, sha256 equal (6c31b75034d94d2a).
+
+FOR THE OWNER (step 5): "The small grey notes in the cards are a darker brown, easier to read."
