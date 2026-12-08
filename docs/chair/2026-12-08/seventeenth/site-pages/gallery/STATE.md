@@ -1,4 +1,4 @@
-SITE-PAGE GALLERY 3 IN HAND: (c) pushed, (e) next. `git rev-parse HEAD` at the seat's start: 8517b0723d1c25e8efb27044f05385f52f596cde (2026-12-08)
+SITE-PAGE GALLERY 3 STOP <the Gallery's list, (e) the proof tool: one difference not ruled>. `git rev-parse HEAD` at the seat's start: 8517b0723d1c25e8efb27044f05385f52f596cde (2026-12-08)
 BASE ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 (the join `lane/fourth-join-2026-12-06`; `git rev-parse HEAD` at the seat's start, 2026-12-08)
 
 # SITE-PAGE GALLERY: STATE
@@ -407,3 +407,50 @@ is changed.
   (`mutationCoverageManifest`: `wordsBuildC.pins.test.js` has no row; the negative-assertion walker: `aboutSplit`,
   `accountMenuRows`, `accountSeatTransferPanelSilent`, `copy.test`, `phantomQuota`; `dossierProseManifest` 3). Said
   once, not chased.
+
+### (e) THE PROOFS: STOPPED AT THE PROOF TOOL (2026-12-08 22:26 UTC)
+
+THE PROOF TOOL, base the join 741fe2e3c0 (the tree this lane changes, so every difference is the lane's) beside the
+tip 3a39dd90a, every page of its list at 1440 and 390 (`rebuild-guard/tools/proofPages.mjs` build, take, compare;
+the report `proofs/proof-741fe2e3c0-3a39dd90a.md`): 150 page-widths, 141 equal to the pixel and the character, 9 differ.
+- EQUAL, 0 pixels: the fixed set (create, compendium-entry, public-frame, pricing, terms, both widths); every other page
+  of the view (gallery-hub-war, gallery-hub-terrain, gallery-hub-tier, public-frame, party-link, gallery-report, both
+  widths); the dead address; every page of the site but the nine below.
+- `create-member-back@1440`, 4,440 px (0.252%), one "↓" line: THE BASE RUN'S FLAKE. Retaken twice each side: base beside
+  tip 0 and 0 at both widths; the base's first take beside the base's own retake differs by the same 4,440 px.
+- THE LIST'S FOUR STATES, 8 page-widths (gallery 2,707,044 px 95.474% and 1,187,586 px 96.516%; gallery-empty
+  2,043,609 px 89.425% and 433,529 px 87.049%; gallery-maps and gallery-campaigns 83.0% and 63.7%), the composition
+  ruled. Their text, line by line: every difference is a ruled row (the kicker cut, Q2; the gold "N votes" badges cut,
+  Q3; the dates cut; the filter values in closed folds and the box's heading "Filters" gone, G6 and the ceiling; the
+  tags as one line, same words; the facts line in commas, G3; the empty page's "↓", the shell's arrow, gone with the
+  page's height 1,587 to 1,108 px) EXCEPT ONE:
+- THE DIFFERENCE NOT RULED: the facts line of all six cards at both widths, "Town / 141 pop. / River" becomes "Town,
+  river, 141 pop." (12 printings). The fixture's terrain is `river` (`e2e/support/pageProof.js`), a value outside the
+  vocabulary (`TERRAIN_LABELS`: plains, forest, hills, riverside, coastal, mountain, desert, the seven Create writes;
+  `src/domain/resolveTerrain.js`). The base drew it "River" by the old card's `textTransform: 'capitalize'`; the list's
+  card (`GalleryListCard.jsx` line 97, `TERRAIN_LABELS[item.terrain] || human(item.terrain)`) prints the raw key with
+  no case, where the same seat cased every other unlabelled value by `.gx-cap` (the tick boxes, the applied line, the
+  tags). The veto row above ("/ River" becomes "River Valley") does not hold for this value: only `riverside` becomes
+  "River Valley". A word's case on the card is the predecessor's layout; this seat changes none: STOP.
+- THE CHAIR'S CHOICE (my recommendation first): (1) a seat wraps the facts line's unlabelled terrain in `.gx-cap` as
+  the tick boxes are (one span; the seven labelled values unchanged; the base's "River" restored); or (2) rule the raw
+  key ("river") as the page's print for a value outside the vocabulary, a row for the owner's veto. Either way the veto
+  row's "(or "/ River", ...)" is corrected to name `riverside` alone.
+
+RUN AND GREEN, base beside tip, by name: `uiA11yContract.walker`, `doorSites.walker` (47 sites both sides, its tables
+equal to the join's), `doorMounts.walker`, `contrast`, `pageClashCensus.walker`: 109 passed both sides, exit 0. THE
+BEHAVIOUR RECORD of the six choices: EQUAL at the tip (arm 3 of `galleryListGuards`, 37 passed, in (c)'s gates).
+NOT RUN (they wait on the chair's choice, since choice (1) changes the tree): off the paper with its plant, the scroll
+share, print.
+
+RESUME PLAN (SITE-PAGE GALLERY 4, from STATE alone): on the chair's choice, (1) the span in its own layout commit with
+the guards and the pins by name again, or (2) the ruled row written; then (e) whole on the new tip: the proof tool
+again, base the join 741fe2e3c0 (or the join then merged) beside the tip (`node <T> build --tree <base checkout> --work
+/home/user/pb`, `take ... --chromium /opt/pw-browsers/chromium`, `compare`; about 25 minutes for both takes); off the
+paper at 1440 and 390 with its plant (`site-ground/tools/offPaper.mjs` on the configured build served by `npx vite
+preview --outDir /home/user/pt/configured`, under `--import ./docs/.../gallery/tools/withMockBackend.mjs`); THE SCROLL
+SHARE (the chair, 21:55 UTC: dropped of scrolled frames on the worst of at least three runs, raster ms a frame beside
+it; passes at no more than twice the base's worst share and raster a frame no more than a quarter above; a base page
+shorter than two screens held against `/terms` and `/pricing` in the same run; counts beside every share); print;
+then (f): the pictures out in a commit of their own, the gathered veto rows (wave 7) and moved figures, close
+`SITE-PAGE GALLERY 4 BUILT <sha>`.
