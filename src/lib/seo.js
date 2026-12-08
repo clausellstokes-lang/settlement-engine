@@ -86,28 +86,26 @@ export const VIEW_DESCRIPTIONS = {
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.
   'about-what-this-is': 'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
-  'about-guide': 'The Keeper’s Handbook: how to drive SettlementForge day to day, quick start, power use, the living world, and the reference spine.',
+  'about-guide': 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
   howto:      'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
   gallery:    'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
-  founders:   "The Founders' Hall: thirty chairs, given by invitation and never sold, to the people who carried SettlementForge before it could carry itself.",
+  founders:   "The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.",
   terms:      'The SettlementForge terms of service: your account, acceptable use, subscriptions, cancellation, and refunds.',
-  privacy:    'The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-out, and how to request deletion.',
+  privacy:    'The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-in, and how to request deletion.',
   // /refunds is a back-compat alias that renders the Terms "Refunds and
   // cancellation" section — kept so a shared /refunds link still unfurls with an
   // accurate refund-policy description, even though the URL is noindex (below).
   refunds:    'The SettlementForge refund policy: how credit refunds on failed generations, subscription cancellation, and PDF entitlements work.',
   // SB4 (SEO bar 14): the public content routes below previously fell back to
-  // DEFAULT_DESCRIPTION, so sharing /covenant or /roadmap unfurled with the
-  // whole-product tagline. Copy is receipt-true to each page's actual content
-  // (the covenant/bounty pages are claims-parity-bound). Guarded by the
+  // DEFAULT_DESCRIPTION, so sharing /roadmap unfurled with the
+  // whole-product tagline. Copy is receipt-true to each page's actual content.
+  // Guarded by the
   // every-indexable-route-has-its-own-description pin in prerenderRoutes.test.js.
   // `world` is DELIBERATELY absent: the seed-post family is noindex (below) and
   // its scraper-facing card is built by api/_metaShell.js from the decoded code.
-  covenant:   'The SettlementForge portability covenant: generate without an account, export everything as JSON, import it back, and delete means gone.',
-  bounty:     'The SettlementForge contradiction bounty: every fact traces to a cause. Find a receipt that does not trace, and tell us.',
-  roadmap:    'The public SettlementForge roadmap: what is available, what is being built, and what is being explored. No promised dates.',
+  roadmap:    'The public SettlementForge roadmap: what is available, what is being built, and what is being explored.',
   'first-hundred': 'The First Hundred: an honor roll of the first hundred people to make a home in SettlementForge, distinct from the Founder seats.',
 };
 
@@ -128,7 +126,7 @@ export const NOINDEX_VIEWS = new Set([
   'verify-email', 'confirm-email', 'dossier-success',
   'refunds',
   // V-18 — the DM Screen is an at-the-table app tool (reads active state),
-  // not indexable content. covenant/bounty ARE public content (absent here).
+  // not indexable content.
   'screen',
   // THE COMPARE FAMILY (2026-09-18). The dedicated competitor pages were deleted
   // and every /compare* URL now REDIRECTS to /about/what-this-is#how-we-compare
@@ -138,6 +136,8 @@ export const NOINDEX_VIEWS = new Set([
   // content is a section of another page. Four near-duplicate soft-200s of one
   // anchor is soft-200 duplicate content, the class this set exists for.
   'compare', 'compare-chatgpt', 'compare-worldographer', 'compare-kanka',
+  // RULED-4 1.2: the retired Covenant and Bounty pages redirect (routes.js redirectForView).
+  'covenant', 'bounty',
 ]);
 
 // Exported so the lazy per-dossier enricher (seoDossier.js) reuses one

@@ -53,7 +53,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     expect(container.firstChild).not.toBeNull();
     const headings = [...container.querySelectorAll('h2')].map(h => h.textContent.trim());
     // The guide keeps The Living World, now as a section rather than a tab.
-    expect(headings).toContain('The Living World');
+    expect(headings).toContain('The living world');
     // DOC WAVE 2/2: "Under the Hood" (derivation mechanics) and "DM Philosophy"
     // were folded UP into the About manifesto (the mechanism + philosophy bands),
     // and the orphaned howto/UnderTheHoodTab.jsx was reaped. They stay gone.
@@ -77,7 +77,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     const HowToUse = (await import('../../src/components/HowToUse.jsx')).default;
     const { container } = render(<HowToUse />);
     const text = container.textContent;
-    expect(text).toContain('Settlement Detail Tabs');
+    expect(text).toContain('Dossier tabs'); // RULED-3 RF13
     expect(text, 'the DM Summary tab was removed (X-5)').not.toContain('DM Summary'); // anchored: the tab table heading is on this render
     expect(text, 'the Neighbours route was removed (X-6)').not.toMatch(/Neighbours tab/); // anchored: same render
     const cells = [...container.querySelectorAll('td, th, dt, strong, b, span, div')].map((n) => n.textContent.trim());
@@ -89,11 +89,11 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     const HowToUse = (await import('../../src/components/HowToUse.jsx')).default;
     const { getAllByText, container } = render(<HowToUse />);
     // The thesis line.
-    expect(container.textContent.toLowerCase()).toContain('runs the region for years');
+    expect(container.textContent.toLowerCase()).toContain('run its region for years'); // RULED-3 LW1
     // The value ladder rungs.
-    expect(getAllByText(/Try it|Save it|Run it/).length).toBeGreaterThan(0);
+    expect(getAllByText(/No account|Free account/).length).toBeGreaterThan(0); // RULED-3 VL3 cut the eyebrows; the tiers name the rungs
     // A premium chip on a living-world system.
-    expect(container.textContent).toContain('Advance Time');
+    expect(container.textContent).toContain('Advance time'); // RULED-3 SY4
   });
 
   it('the operational claims prose survived the split intact', async () => {
@@ -112,7 +112,8 @@ describe('What this Is — the trust page the manifesto moved to', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const text = container.textContent.toLowerCase();
-    expect(text).toContain('resolves constraints');
+    // RULED-2 M1 cut "This engine resolves constraints."; the paragraph keeps the method in its own words.
+    expect(text).toContain('are all constraints');
     expect(text).toContain('constraint-driven worldbuilding');
     expect(text).toContain('causal variables');
     // The mechanism band's slider line moved WITH the manifesto, not with the guide.

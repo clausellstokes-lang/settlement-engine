@@ -243,8 +243,6 @@ export const ALLOW = Object.freeze({
       'pricingPitch.wanderer.lineWorldbuilder',
       'sampleDossier.footer',
       'aboutLiving.headerEyebrow',
-      'aboutLiving.intro',
-      'aboutLiving.systems.war.coherence',
       'aboutLiving.systems.chronicle.coherence',
       'replay.subtitle',
       'accountFaq.aiOrSim.a',
