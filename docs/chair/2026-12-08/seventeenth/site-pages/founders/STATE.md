@@ -87,6 +87,101 @@ holds the page's words, which do not change.
 `src/config/pageBackgrounds.js` is shared: one name added to `WASH_NAMES`, one view to `VIEW_GROUNDS`;
 `viewGrounds.test.js` holds every other view to its base ground.
 
+## THE FIRST HUNDRED: PART 1, BUILT AND PROVEN (CONFIRMED)
+
+Layout commit `2d19f7faa4`; pictures `5305a6d481` (sent to the chair). Outline name `first-hundred` (generated, `--check`
+OK); view `first-hundred` listed `reading`. Phone position: none in `PHONE_POS`, so the centre top; looked at 390 and kept.
+The shared Button is used as it is (its own small corner stays: it is the primitive's, not the page's).
+
+| Proof | Base `954738e697` | Tip `2d19f7faa4` |
+|---|---|---|
+| `tests/design/firstHundredGrammar.test.jsx` | 10 of 10 red | 10 of 10 green; 6 plants each red its arm, restored sha256-equal (`tools/plants-first-hundred.sh`) |
+| Text off the paper (`offPaper.mjs`) | (no `.sg`) | 0 at 1440 (23 boxes), 0 at 390 (26); plants bite: notice moved 560 px left at 1440, 6,384 px off; head lifted 150 px at 390, 7,637 px off |
+| Body text | 15 px italic lead, 13/12/11 px sans | 16 px reading serif (6 blocks); deck 18 italic; h1 32 (28 phone); labels 14/13 |
+| Line length, paragraphs of 3+ lines | 1440 none (2-line runs, 64 a line); 390 median 51.5, largest 51.5 | 1440 one, 69; 390 median 41, largest 41 |
+| Signs (stripe, gradient, corner, shadow, tint) | 0, 0, 0, 0, 1 | 0, 0, 0, 0, 0 |
+| Worst text contrast | 1.36 (1440), 1.12 (390) | 7.61 at both |
+| Scrolling, dropped frames, 3 runs | 1440: 1, 1, 0; 390: 0, 0, 0 | 1440: 1, 0, 2; 390: 0, 0, 0 (worst 2 = twice today's 1, not past it) |
+| Print (non-paper share inside main; PDF pages) | 100% (painting prints), 2 / 100%, 2 | 0.71%, 2 / 12.35%, 2: the gold button, two hairlines, the phone bar; NO painting (seen) |
+| Proof tool, base beside tip (`proofPages.mjs compare`) | | first-hundred moved at 1440 and 390, text EQUAL, words 124 -> 124; founders, create, pricing, terms, compendium-entry, public-frame EQUAL TO THE PIXEL at both widths |
+| Gates by name (step 7 + readers) | | viewGrounds, pageBackgrounds, washOutlines, washWrapper, siteGrammarSheet, pageBackgroundsAssets, boundBookReport, landingRealmTwins, foundersHall (lib), firstHundred (config), foundersHallPage, hallWordsPin, contrast, presumedThings.walker, pageClashCensus.walker: green. Red at base AND tip with identical lists (not this lane's): dossierProseManifest (3), observedShapeReaders (2), phoneChromeFloor (13 other rows), mutationCoverageManifest (siteGrammarSheet), negativeAssertionAnchor (washOutlines 78-79), sovereigntyLightingContract (file count 4165 -> 4166, +1 my test; pinned 3996) |
+
+CEILINGS MOVED: `phoneChromeFloor.census` `/first-hundred` files 6 -> 4 (-2), floored 4 -> 0 (-4), at base / tip / difference.
+FOR THE OWNER (the First Hundred): the words now stand on clear paper in one reading column with the painting round the
+edges (on a phone across the head of the page); the dedication in the reading type at a comfortable size; a fine rule
+before the roll and before the closing line; the roll's "still being written" line plain, the gold button under it (full
+width on a phone). Nothing it says changed (124 words, text equal).
+FOR THE OWNER'S SIGNING: nothing (no figure rises). Devices left out for want of a ruled word: none.
+
+## THE FOUNDERS' HALL (`/founders`): PART 0, MEASURED; PROPOSAL SENT; NOT BUILT (waits for the chair's ruling)
+
+### (f) The Hall today, in a visitor's words (base pictures `run-base/founders@1440.png`, `@390.png`; constructed states
+rendered in jsdom with `fetchFounderChairs` mocked)
+
+The painting (the default, `create`) shows above and below; on it, ONE DARK SLAB (FIELD_INK ground, square, 1392 px wide at
+1440, edge to edge less 12 px at 390) holds every word: the red wax seal; "BY INVITATION, I–XXX" in small gold capitals;
+the title "The Founders’ Hall" in cream; the italic line "Thirty chairs, given…"; a gold rule; "The Founders’ Covenant"
+in gold with its three sentences (the third small and faint); a hairline; "Request a chair" in gold, "A letter may not be
+answered with a chair.", and "Sign in to write a letter" (gold, underlined; signed in it is the gold button "Request a
+chair", which opens the letter: its prompts, "Send the letter", "Not now"); last, the small faint line on the First
+Hundred with "Read the roll". NOTHING stands on the painting itself.
+THE THIRTY CHAIRS ARE NOT SHOWN AS THIRTY: by the owner's DISPLAY LAW (2026-08-02, `docs/DESIGN_FOUNDERS_HALL.md` §2;
+held by `foundersHallPage.test.jsx` "ZERO UNFILLED CHAIRS reach the DOM" and `foundersHall.test.js` "never padded to
+thirty") only HELD chairs render. With no server answer (the local build; the deployed site while the projection is absent)
+the Hall prints no count and no empty line (HC4). With the answer and none held: "30 chairs stand ready" and "No chair has
+been taken yet." With some held (constructed: I Ada, IV Brannoc a Developer, IX unnamed): "3 of 30 chairs held", then a
+grid of plates (gold hairline, dark panel; "Seat I / Ada / Seated MMXXVI"; an unnamed one "This chair is held" in italic;
+a staff ring as a band of its hue), then a fold "The roll, as a table" (caption, Chair / Founder / Seated). A plate is a
+button: it opens THE DRAWER, a dark panel from the right with a gold left stripe: "Seat I", the name as its heading, the
+bio or "This founder has not written a line for their plate. The chair speaks for itself.", "Nothing on this plate is shown
+without its holder’s consent.", and a close "×". Signed in or out the plates and drawer are the same.
+
+### (g) Worst contrast (the ground lane's measure, `tools/pageMeasures.mjs`)
+
+No text box stands over the painting at either width (0 of 16 at 1440, 0 of 21 at 390): all stand on the slab. Worst text
+over what lies under it: 5.19 at 1440 and 5.19 at 390 (the faint lines on the slab). Body sizes 16 (1), 15 (2), 13 (4),
+12, 11 and 10 px; signs 0 stripes, 0 gradients, 0 corners, 0 shadows, 1 tinted (the slab); 111 words; 1.1 / 1.3 screens.
+
+### (h) The counts and what a visitor can do
+
+The thirty: `HALL_CHAIR_COUNT` = `FOUNDER_SEAT_CAP` = 30 (`src/lib/founderSeats.js:31`). The held: the public projection
+`list_founder_chairs_public` (`fetchFounderChairs`, `src/lib/foundersHall.js:205`), null when unconfigured, on error or
+on a non-array; `buildHallRoll` (held only, alphabetical, numeral-only after), `hallCount`. A visitor can: open a held
+chair's plate (drawer; close); unfold the table; signed out, follow "Sign in to write a letter" (`/signin?next=/founders`);
+signed in, write and send a letter (or read "already in hand" / "write again in N days"); at thirty held the letterbox is
+absent and "The Hall is full: 30 chairs, 30 names." stands; follow "Read the roll". No purchase path
+(`founderPurchasePathAbsent.test.jsx`); nothing proposed opens one.
+
+### THE PROPOSAL (for the chair's ruling; nothing built)
+
+(A) THE TERMS AS NUMBERED CLAUSES: the covenant's three sentences, the same words, as an ordered list of three clauses under
+its heading, numbered by FIGURES (a list's own markers: not printed words, so the Hall's pin holds), in the prose device (a
+rule of the page's own: `.sg .sg-prose ol` as the grammar's `ul`, decimal). GROUND: the slab goes (take out 1); the Hall
+keeps its full painting and takes no wash, so the words sit on ONE READING SHEET OF FLAT PAPER OF ITS OWN (the grammar's
+device 1 in its sheet form: page tone, square, no shadow), 666 px, centred over the full painting (painting on both sides at
+1440; a 64 px band above at 390, paper edge to edge). Contrast: body ink on the paper, about 7.6 (the First Hundred's
+measure). Replaces: the slab, the gold rule and the hairline round the covenant; the third sentence's small faint setting.
+Stays: the seal, the head, the heading, the letterbox, the First Hundred line, the drawer. New words: none (the figures 1-3
+are marks; the chair rules them). The alternative, if the gold-on-dark is the grandeur the law means: the same sheet in
+the Hall's dark ground (it still counts as one tinted box).
+(B) THE TALLY OF THIRTY AS A ROLL: THE CRUX: the roadmap's "thirty seats, those taken struck through" contradicts the
+owner's DISPLAY LAW of 2026-08-02 (held chairs only; "three founders is a hall of three, never a hall of twenty-seven
+vacancies"; scarcity in the counter, never in vacant pedestals), held by two tests. I do not build a vacancy against an
+owner's order. RECOMMENDED: the grammar's ruled list of the HELD chairs only, under its group head, the counter line as it
+prints ("3 of 30 chairs held" / "30 chairs stand ready"), each row the seat ("Seat I", as a figure column) and the name
+("Ada" / "This chair is held", "Seated MMXXVI" as its fact), the row the button that opens the drawer as today; printed
+only on the server's answer (HC4). Replaces: the grid of plates and the fold "The roll, as a table" (it repeats the list).
+Stays: the drawer, the count's source and its condition. New words: none. IF THE OWNER OVERTURNS HIS DISPLAY LAW: thirty
+rows I to XXX, a held seat's numeral struck through beside its name, an open seat its numeral alone; that needs a key in
+words (e.g. what the stroke means), his word for an open seat if any, and the two ZERO-UNFILLED tests moved by his signing.
+SKETCH (desk, words only): painting all round | on the paper: seal; BY INVITATION, I–XXX; The Founders’ Hall; italic
+line | rule | 3 OF 30 CHAIRS HELD / Seat I · Ada · Seated MMXXVI / Seat IV · Brannoc · Developer · Seated MMXXVI / Seat IX ·
+This chair is held | rule | The Founders’ Covenant / 1. The Hall has 30 chairs… / 2. A founder has… / 3. A founder is
+shown… | rule | Request a chair / A letter may not… / Sign in to write a letter | The First Hundred line | painting.
+
 ## NEXT STEP
 
-The First Hundred, part 1: the red-first arm (written: 10 of 10 red at base), the recipe's steps 3 to 6, pictures.
+WAIT for the chair's ruling on the Hall's form ((A) ground and (B) the tally), then build the Hall: red first, the recipe
+from step 4 (no wash name for the Hall unless ruled), pictures, proofs; then merge the join, step 9, gates again, close
+`SITE-PAGE FOUNDERS BUILT <sha>`. The First Hundred's pictures are removed in the commit before the close. Servers used:
+base e2e build on 4181, tip on 4182 (`proofPages.mjs build`, then `npx vite preview --outDir <work>/e2e --port N`).
