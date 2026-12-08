@@ -110,7 +110,7 @@ describe('GenerateWizard — Phase 6 layered Create flow', () => {
     useStore.__set({ generateSettlement, clearLoadedFromSave });
 
     render(<GenerateWizard isMobile={false} />);
-    const button = screen.getByRole('button', { name: 'Generate Draft' });
+    const button = screen.getByRole('button', { name: 'Forge a draft' });
     fireEvent.click(button);
     fireEvent.click(button);
 
@@ -136,7 +136,7 @@ describe('GenerateWizard — Phase 6 layered Create flow', () => {
     });
 
     render(<GenerateWizard isMobile={false} />);
-    const button = screen.getByRole('button', { name: 'Generate Draft' });
+    const button = screen.getByRole('button', { name: 'Forge a draft' });
     fireEvent.click(button);
 
     expect((await screen.findByRole('alert')).textContent).toMatch(/simulator hit a snag/i);

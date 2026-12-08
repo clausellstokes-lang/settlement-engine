@@ -299,7 +299,9 @@ const CEILINGS = Object.freeze({
   boxShadow: 59,        // print has no z-axis — depth is ink, never elevation
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
-  rgbaLiterals: 158,    // off-palette translucent washes — ink tones come from the ramp
+  rgbaLiterals: 157,    // off-palette translucent washes — ink tones come from the ramp
+                        // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
+                        // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
   tintedCallouts: 160,  // the tinted callout box — replaced by rubric-headed clerk's notes
 });
 

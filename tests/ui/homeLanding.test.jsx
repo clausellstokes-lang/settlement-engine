@@ -86,7 +86,7 @@ describe('HomeLanding — scrollable landing', () => {
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     const h1s = container.querySelectorAll('h1');
     expect(h1s).toHaveLength(1);
-    expect(h1s[0].textContent).toBe(landing.hero.h1a + landing.hero.h1b);
+    expect(h1s[0].textContent).toBe(landing.hero.h1a);
   });
 
   // Owner walk orders 10/11 (2026-07-22) put the map card in the 02 slot (retitled
@@ -115,8 +115,8 @@ describe('HomeLanding — scrollable landing', () => {
 
     // 01..05 with no gap and no stale 06 — the five survivors renumbered in the
     // same act that removed "02 · The visual".
-    for (const pill of ['01 · Forge', '02 · The voice', '03 · The Realm',
-      '04 · The commons', '05 · Set out']) {
+    for (const pill of ['Forge', 'The voice', 'The Realm',
+      'The commons', 'Set out']) {
       expect(screen.getByText(pill), `waypoint pill missing: ${pill}`).toBeTruthy();
     }
     // anchored: the loop immediately above asserts all FIVE surviving pills are present,
@@ -505,13 +505,13 @@ describe('HomeLanding — scrollable landing', () => {
  */
 describe('HomeLanding — §934.27: at phone width the hero is the whole page', () => {
   /** The four texts the owner named, read from the registry rather than as literals. */
-  const HERO_TEXTS = () => [landing.hero.h1a + landing.hero.h1b, landing.hero.sub, landing.hero.reassure];
+  const HERO_TEXTS = () => [landing.hero.h1a, landing.hero.sub, landing.hero.reassure];
 
   test("the hero's four texts are all there", () => {
     const { container } = renderLanding({ isMobile: true });
     const h1 = container.querySelectorAll('h1');
     expect(h1).toHaveLength(1);
-    expect(h1[0].textContent).toBe(landing.hero.h1a + landing.hero.h1b);
+    expect(h1[0].textContent).toBe(landing.hero.h1a);
     expect(screen.getByText(landing.hero.sub)).toBeTruthy();
     expect(screen.getByText(landing.hero.reassure)).toBeTruthy();
     // The two actions: the forge CTA and Sign in (the latter only while signed out).
@@ -531,7 +531,7 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
     expectAbsentWithAnchor(
       rendered,
       landing.closer.h2,
-      landing.hero.h1a + landing.hero.h1b,
+      landing.hero.h1a,
       'the phone landing renders the hero and nothing below the fold',
     );
     for (const id of ['forge', 'voice', 'realm', 'commons', 'closer']) {

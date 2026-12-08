@@ -58,6 +58,42 @@
     "a6ec01d45b3125d9"
    ]
   ],
+  "src/components/ConfigurationPanel.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A random compatible subset is selected each time you forge.",
+    "59758a94a32237cd"
+   ]
+  ],
+  "src/components/GenerateWizard.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a draft",
+    "476fc65f72a0e16b"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again.",
+    "e74149a73c8d79e7"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Pick a mode to forge another.",
+    "8287b3d60cb2c327"
+   ]
+  ],
+  "src/components/HomeHero.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Pick a size and forge a settlement, from thorpe to metropolis.",
+    "5d42d9f4d60843c4"
+   ]
+  ],
   "src/components/HowToUse.jsx": [
    [
     "garrison",
@@ -476,6 +512,14 @@
     "family",
     "Forge a settlement",
     "4b089af875d12f18"
+   ]
+  ],
+  "src/components/generate/WizardOutputToolbar.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a new draft from the same configuration. The current draft is discarded.",
+    "4e94cd7d772246a1"
    ]
   ],
   "src/components/generate/characterPresets.js": [

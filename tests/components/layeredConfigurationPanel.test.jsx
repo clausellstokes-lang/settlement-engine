@@ -103,7 +103,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     expect(screen.queryByRole('button', { name: /forge seed/i }), 'a seed forge button is offered').toBeNull();
     expect(screen.queryByText(/seed/i), 'the panel prints the word seed').toBeNull();
     // anchored: the Advanced panel did render (its Foundations band is drawn).
-    expect(screen.getByText('1 · Foundations')).toBeTruthy();
+    expect(screen.getByText('Foundations')).toBeTruthy();
   });
 
   it('the fork address ceiling admits every seed the product mints or forks', () => {
@@ -129,7 +129,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     expect(screen.getByTestId('configuration-panel').getAttribute('data-fine-tune')).toBe('true');
     // Deep-constraints group now leads with a keyword-first scent header (P1),
     // not the muted "Deep constraints" micro-cap.
-    expect(screen.getByText(/Institutions, services & trade/)).toBeTruthy();
+    expect(screen.getByText(/Institutions, services and trade/)).toBeTruthy();
     expect(screen.getByText('Institutions')).toBeTruthy();
     expect(screen.getByText('Available Services')).toBeTruthy();
     expect(screen.getByText('Trade Dynamics')).toBeTruthy();

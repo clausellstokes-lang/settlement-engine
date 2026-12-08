@@ -95,8 +95,8 @@ export function buildNextSteps({ settlement, canSave = false, signedIn = false, 
     ],
     footer: {
       id: 'another',
-      label: 'Generate another',
-      hint: 'Same settings for a fresh roll, or switch modes to start over.',
+      label: 'Forge another',
+      hint: 'Same settings for a new draft, or switch modes to start over.',
     },
   };
 }

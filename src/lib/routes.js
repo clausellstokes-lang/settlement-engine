@@ -42,7 +42,7 @@ const DEFAULT_VIEW = 'generate';
 //           adding/relabelling/reordering a nav tab is a one-place edit here
 //           instead of a parallel array that can silently drift.
 export const ROUTES = Object.freeze([
-  { view: 'generate',              path: '/create',                title: 'Create a settlement',           nav: { label: 'Create',     order: 20 } },
+  { view: 'generate',              path: '/create',                title: 'Forge a settlement',            nav: { label: 'Create',     order: 20 } },
   // The Welcome front door: a hero over the same generation flow as /create.
   // A bare root visit ('/') canonicalizes here for logged-out visitors (the
   // marketing CTAs); signed-in members are sent to /create — via App's front-door
