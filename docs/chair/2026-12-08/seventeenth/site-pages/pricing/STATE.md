@@ -633,4 +633,30 @@ were taken there); the pictures' "before the words" = `cb7c31609`. Serve a build
 NEVER PUSH THE JOIN. The pin list: part 0 (d)'s files + `pricingGround`, `siteGrammarSheet` and the reader table's files
 (29 files by name; this seat's list is `pins.txt` in its scratchpad, rebuilt from those three sources).
 
-SITE-PAGE PRICING 5 STOP <(d), the proofs: one cure landed, the measures not begun>
+## AFTER THE STOP: THE CHAIR'S RULINGS OF 22:40 AND 22:52 UTC, DONE (by `date -u`, 2026-12-08T22:56Z)
+
+- 22:40 (1): the task menu's two cells ACCEPTED, a veto row (above). ITS CONDITION, read: the only guard that reads a
+  figure from the task menu is `pricingPageBands`' task-menu walker (row 24): it reads the same two figures from the same
+  sources (`SURVEYOR_SURFACE.taskCosts` and the narrative schedule; `approxDollarsForCredits`) with an exact `toEqual`, not
+  loosened; no price-slot census reads the task menu (`lockedPriceSlots.census` reads the ladder and the tier slots, green
+  and untouched). The sentence stands: rows 20 to 25 re-cast or added, each planted, none a door, lock, launch or premium guard.
+- 22:40 (2): the spoken-only head "Action" ACCEPTED, a veto row (above).
+- 22:40 (3), the pictures of the packs and the task menu with their heads: NOT TAKEN (the 22:52 message took `ad640fea8` to
+  the owner). THE SUCCESSOR TAKES THEM with `tools/shot.mjs` (change its selector to `table.pr-packs` / `table.pr-tasks`).
+- 22:52 (1): the marks' cure is `65a399f03`, the page's sheet only (the mark's own file untouched); ITS ARM `4d2e35eae`: row 25 below.
+- 22:52 (2): THE SAMPLE PRINTS THE CELL OTHERWISE, so the sample is followed (the chair: "follow the sample and tell me"):
+  WORDS.md rows 50 and 96 draw the export bundle's Cartographer cell as THE TICK ("Included / Not included / included" ->
+  "the tick / Not included", one form a meaning). `4ccdb3b89`, alone: in `entitlementLadder.js` the cell `'included'` ->
+  `true`, the ladder's own form for an included entitlement (drawn as the tick, its spoken key "Included"). No row, id,
+  axis or enforcement moves; the paywall predicate (`free !== cartographer`) reads the same; the entitlement pins green
+  and untouched (30 files, 330 tests).
+
+| # | File | Guarantee sentence | Old pointer | New pointer | Figure moved | Plant |
+|---|---|---|---|---|---|---|
+| 25 | `tests/design/siteGrammarSheet.test.js` pricing (new arm) | at 390 every door mark in the plan table stands whole inside its column | (new) | the phone block sets the mark `inline-block` for `.pr-standing`, `.pr-also`, `tbody th` in `.pr-plans` (jsdom lays nothing out; the page is measured by `tools/markclip.mjs`) | none | the `.pr-also` host dropped: red; `inline` for `inline-block`: red |
+
+FOR THE OWNER'S VETO, WAVE 5, ADDED: The export bundle row, Cartographer: "included" (a word) -> the tick, spoken
+"Included" (`4ccdb3b89`, one revert). "Action" (spoken only) stands above as NEW: a head a screen reader says and the page
+does not print.
+
+SITE-PAGE PRICING 5 STOP <(d), the proofs: the marks' cure and its arm landed, the measures not begun>
