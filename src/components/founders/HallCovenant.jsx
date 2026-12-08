@@ -21,7 +21,7 @@ export default function HallCovenant() {
   const mobile = useIsMobile();
   return (
     <section
-      aria-label="The founders' covenant"
+      aria-label="The Founders’ Covenant"
       style={{
         borderTop: `2px solid ${HALL.gold}`,
         borderBottom: `1px solid ${HALL.rule}`,
@@ -33,7 +33,7 @@ export default function HallCovenant() {
         margin: 0, fontFamily: serif_, fontSize: FS.lg, fontWeight: 700,
         letterSpacing: '0.04em', color: HALL.gold,
       }}>
-        The covenant
+        The Founders’ Covenant
       </h2>
       <p style={covenantProseStyle}>
         There are {HALL_CHAIR_COUNT} chairs in this Hall, and there will never be more.

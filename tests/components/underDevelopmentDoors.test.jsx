@@ -233,7 +233,39 @@ describe('the door itself', () => {
     const { container } = render(<UnderDevelopment door={DOOR.REALM} />);
     const root = container.querySelector('[data-under-development]');
     expect(root.textContent).toBe(WORDS);
-    expect(container.querySelectorAll('a, button, input, form, img, svg').length).toBe(0);
+    expect(container.querySelectorAll('a, button, input, form, img').length).toBe(0);
+    // The one drawing is the lettering itself (one path, no other picture).
+    const svgs = container.querySelectorAll('svg');
+    expect(svgs.length).toBe(1);
+    expect(svgs[0].parentElement.hasAttribute('data-door-lettering')).toBe(true);
+    expect(svgs[0].querySelectorAll('*').length).toBe(2); // its <title> and its one <path>
     await waitFor(() => expect(screen.getByText(WORDS)).toBeTruthy());
+  });
+
+  test('the drawn lettering carries the accessible name, once: one image named by the copy key, its outlines the chair\'s file', async () => {
+    const { default: UnderDevelopment } = await import('../../src/components/UnderDevelopment.jsx');
+    const { DOOR_LETTERING_PATH, DOOR_LETTERING_VIEWBOX } = await import('../../src/components/doorLetteringOutline.js');
+    const { container } = render(<UnderDevelopment door={DOOR.SHARE_MAPS} />);
+    const images = screen.getAllByRole('img');
+    expect(images).toHaveLength(1);
+    expect(screen.getByRole('img', { name: en.doors.underDevelopment })).toBe(images[0]);
+    const svg = images[0];
+    expect(svg.tagName.toLowerCase()).toBe('svg');
+    expect(svg.getAttribute('viewBox')).toBe(DOOR_LETTERING_VIEWBOX);
+    expect(svg.getAttribute('fill')).toBe('currentColor');
+    expect(svg.querySelectorAll('path')).toHaveLength(1);
+    expect(svg.querySelector('path').getAttribute('d')).toBe(DOOR_LETTERING_PATH);
+    // Named by its own title, never by a second label: nothing beside it says the words again.
+    expect(svg.hasAttribute('aria-label')).toBe(false);
+    const named = document.getElementById(svg.getAttribute('aria-labelledby'));
+    expect(named?.tagName.toLowerCase()).toBe('title');
+    expect(svg.contains(named)).toBe(true);
+    const spoken = [...container.querySelectorAll('[data-under-development] *')]
+      .filter((el) => !el.closest('svg') && !el.closest('[aria-hidden="true"]'))
+      .flatMap((el) => [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()));
+    expect(spoken).toHaveLength(0);
+    // The hairlines are drawn, not said.
+    const lettering = container.querySelector('[data-door-lettering]');
+    expect([...lettering.children].map((el) => el.getAttribute('aria-hidden'))).toEqual(['true', null, 'true']);
   });
 });

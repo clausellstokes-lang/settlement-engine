@@ -1,5 +1,5 @@
 /**
- * customContentReaders.test.js — THE READERS OF THE STORED CUSTOM CONTENT LIBRARY,
+ * customContentReaders.walker.test.js — THE READERS OF THE STORED CUSTOM CONTENT LIBRARY,
  * each classed, while the custom content page is closed (src/lib/underDevelopment.js;
  * src/lib/customContentDraw.js; the owner's order of 2026-12-06).
  *

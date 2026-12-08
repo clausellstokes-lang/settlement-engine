@@ -30,7 +30,7 @@ import { initOutbox } from './store/campaignSliceShared.js';
 import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
 import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW } from './lib/routes.js';
-import { applyDocumentHead } from './lib/seo.js';
+import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
   GOLD, GOLD_BG, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, HEADER_H, aboveBottomNav,
@@ -118,6 +118,17 @@ function hasStoredSession() {
     }
   } catch { /* private mode → treat as no stored session */ }
   return false;
+}
+
+// ⛔ THE ERROR BOX TITLES THE TAB (P30, the sixteenth chair's site-defects lane A,
+// 2026-12-06). When the route's boundary shows its box the tab kept the route's own
+// title, as if the page were there. The box names itself by its own heading through
+// lib/seo.js setViewStateTitle, and gives the title back when it goes;
+// tests/components/routeErrorTitleContract.test.jsx.
+const ROUTE_ERROR_HEADING = 'This page couldn’t be loaded';
+function RouteErrorTitle({ view }) {
+  useEffect(() => { setViewStateTitle(view, ROUTE_ERROR_HEADING); return () => setViewStateTitle(view, null); }, [view]);
+  return null;
 }
 
 export default function App() {
@@ -762,7 +773,8 @@ export default function App() {
                 role="alert"
                 style={{ margin: SP.md, padding: SP.lg, border: `1px solid ${swatch.danger}`, borderRadius: R.lg, background: swatch.dangerBg, color: swatch.danger, fontSize: FS.sm, fontFamily: sans }}
               >
-                <div style={{ fontWeight: 700, marginBottom: SP.xs }}>This page couldn&rsquo;t be loaded.</div>
+                <RouteErrorTitle view={view} />
+                <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{ROUTE_ERROR_HEADING}.</div>
                 <div style={{ marginBottom: SP.sm, color: swatch.mutedBrown }}>
                   This can happen after an update. Reload to pull the latest, or try again.
                 </div>

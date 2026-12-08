@@ -32,14 +32,29 @@
  * rewrite) and true again, so the LATCH branch re-fires and names the newer address.
  * That branch is the one the initial state cannot cover, and it has its own arm.
  *
- * SESSION-ONLY AND COMPONENT-LOCAL, deliberately: this is a fact about one navigation,
- * not about the world, so it never reaches the store, is never persisted, and cannot
- * travel to a surface the reader did not arrive at.
+ * SESSION-ONLY, deliberately: this is a fact about one navigation, not about the world,
+ * so it never reaches the store, is never persisted, and cannot travel to a surface the
+ * reader did not arrive at.
+ *
+ * ⛔ NOT ONLY COMPONENT-LOCAL, AND WHY (P26, measured 2026-12-06 on a production build:
+ * `/no-such-page` landed on /create with no notice at 1440 and at 390). The hook renders
+ * inside App's `<Suspense>` beside lazy views. On a cold load that first render SUSPENDS,
+ * and React throws the uncommitted subtree away, this hook's state with it, while App's
+ * canonical rewrite (outside the boundary) has already replaced the address. When the
+ * views mount for real the flag is gone, and a latch held only in component state
+ * remembers nothing. So the miss is ALSO carried here, in module scope, OUTSIDE any
+ * render: read from the address the modules were evaluated at, which a cold load
+ * evaluates before App's rewrite runs. It keeps the same three properties: it is not the
+ * store, it is never written anywhere, and it is dropped by the first commit that holds
+ * it (or by the reader putting the line down), so it cannot travel. The component state
+ * stays the latch; the carried miss only answers the first render the router's flag no
+ * longer reaches.
  *
  * @enforced-by tests/components/notFoundNotice.test.jsx
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
+import { resolveLocation } from '../lib/routes.js';
 import { useRoute } from './useRoute.js';
 
 /**
@@ -52,6 +67,32 @@ function missedAddress(notFound) {
 }
 
 /**
+ * The miss as the address showed it when this module was evaluated, which on a cold load
+ * is the address the reader typed or followed, read BEFORE App's rewrite can replace it.
+ * Written at module evaluation, cleared by the first commit that holds the fact in state
+ * and by the reader putting the line down; never written during a render.
+ * @type {{ path: string, view: string }|null}
+ */
+let carried = (() => {
+  if (typeof window === 'undefined') return null;
+  const { view, notFound } = resolveLocation(
+    window.location.pathname + window.location.search + window.location.hash,
+  );
+  return notFound ? { path: window.location.pathname, view } : null;
+})();
+
+/**
+ * What this render should hold: the router's own flag while it still stands, else the
+ * miss carried for this same view.
+ * @param {string} view
+ * @param {boolean|undefined} notFound
+ * @returns {string|null}
+ */
+function missFor(view, notFound) {
+  return missedAddress(notFound) ?? (carried && carried.view === view ? carried.path : null);
+}
+
+/**
  * The address the reader asked for when the router had no page for it, until they
  * dismiss it or navigate somewhere new.
  *
@@ -59,14 +100,16 @@ function missedAddress(notFound) {
  */
 export default function useMissedPath() {
   const { view, notFound } = useRoute();
-  const [missedPath, setMissedPath] = useState(() => missedAddress(notFound));
+  const [missedPath, setMissedPath] = useState(() => missFor(view, notFound));
   const [seen, setSeen] = useState({ view, notFound });
 
   if (seen.view !== view) {
     // Arriving somewhere new ends the fact: a refusal belongs to the navigation that
-    // earned it, the same law App's own `[view]` effect applies to `lastRefusal`.
+    // earned it, the same law App's own `[view]` effect applies to `lastRefusal`. The
+    // carried miss is asked too: a cold load's first render may have been thrown away
+    // by a suspension, after the rewrite had already cleared the flag.
     setSeen({ view, notFound });
-    setMissedPath(missedAddress(notFound));
+    setMissedPath(missFor(view, notFound));
   } else if (seen.notFound !== notFound) {
     // The flag moved without the view moving — either the canonical rewrite clearing it
     // (keep what was latched) or a SECOND unknown address arriving (name the newer one).
@@ -74,5 +117,12 @@ export default function useMissedPath() {
     if (notFound) setMissedPath(missedAddress(notFound));
   }
 
-  return { missedPath, dismiss: () => setMissedPath(null) };
+  // The first commit holds the fact in state from here on, so the carried miss has done its
+  // one job and cannot reappear on a later mount the reader did not arrive at.
+  useEffect(() => { carried = null; }, []);
+
+  return {
+    missedPath,
+    dismiss: () => { carried = null; setMissedPath(null); },
+  };
 }

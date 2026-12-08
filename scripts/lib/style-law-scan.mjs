@@ -232,7 +232,6 @@ export const ALLOW = Object.freeze({
       'surveyorDoor.proposed',
       'onboarding.coach.step2Body',
       'onboarding.checklist.itemRail',
-      'guidance.dossierFirstCallouts',
       'guidance.postGenCoach.simulated',
       'guidance.notes.realm.empty.a',
       'guidance.notes.dossier.first.a',

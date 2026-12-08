@@ -10,7 +10,7 @@
  * under-review banner).
  */
 import { useEffect } from 'react';
-import LegalPage, { LegalSection, LegalP, LegalList } from './LegalPage.jsx';
+import LegalPage, { LegalSection, LegalP, LegalList, LegalLink } from './LegalPage.jsx';
 import { INK } from '../theme.js';
 import { supportMailto } from '../../copy/support.js';
 // The chair count comes from the catalog (TIERS.founder.seatLimit via tierFacts,
@@ -98,7 +98,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
         <LegalP>
           What that ownership means in practice is set out in the{' '}
-          <a href="/covenant">Portability Covenant</a>: generating without an
+          <LegalLink href="/covenant">Portability Covenant</LegalLink>: generating without an
           account, exporting everything you have made as one file, importing it
           back, and deletion that deletes. Every promise on that page is bound to
           the capability that keeps it.
@@ -198,7 +198,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         ]} />
         <LegalP>
           Billing or refund question? Reach us at{' '}
-          <a href={supportMailto('Refund request')}>our support inbox</a>.
+          <LegalLink href={supportMailto('Refund request')}>our support inbox</LegalLink>.
         </LegalP>
       </LegalSection>
 
@@ -225,7 +225,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
       <LegalSection heading="Contact" id="terms-contact">
         <LegalP>
           Questions about these terms? Reach us at{' '}
-          <a href={supportMailto('Terms of Service question')}>our support inbox</a>.
+          <LegalLink href={supportMailto('Terms of Service question')}>our support inbox</LegalLink>.
         </LegalP>
       </LegalSection>
     </LegalPage>

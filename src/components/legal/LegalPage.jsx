@@ -44,6 +44,19 @@ export function LegalP({ children }) {
   );
 }
 
+/**
+ * A link in the running text: the body's ink, underlined, as the house sets a link
+ * in prose (P1, 2026-12-06: before this the four links on Terms and Privacy carried
+ * no colour of their own and drew in the browser's own blue on the painted ground).
+ */
+export function LegalLink({ href, children }) {
+  return (
+    <a href={href} style={{ color: BODY, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+      {children}
+    </a>
+  );
+}
+
 /** A bulleted list of prose points. */
 export function LegalList({ items }) {
   return (

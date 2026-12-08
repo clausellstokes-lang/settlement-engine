@@ -134,6 +134,8 @@
       "kind": "rationale",
       "ref": "veil-cure-2-tie-titles-red-first-2026-12-06"
     },
+    "tests/copy/dmScreenEmptyLibraryLink.test.jsx": { "kind": "rationale", "rationale": "Introduced by SITE-DEFECTS B of the sixteenth chair (lane/site-defects-b-2026-12-06; COMMON-SITE-DEFECTS.md section B, P28, on lane/chair-2026-11-08): the empty DM Screen offers one link to the Library. It renders DmScreen with nothing open and reads the empty card: exactly one link, \"your library\", carrying viewToPath('settlements'), underlined in the paragraph's own ink, whose plain click navigates there; with a settlement open the link is not drawn (anchored). Shown red on the parent fcc2894aa (no link), and red again under a plant (the link's address pointed at the Create page), restored byte for byte (sha256 checked). WHY RATIONALE, NOT kind:'mutation': a sweep plant is validated by executing scripts/mutation-sweep.sh, whose revert is a git checkout of the mutated file against the live shared worktree, which the program's shared-tree protocol forbids (the standing reason at wf8a-faith-kind-pools-executed-2026-08-21)." },
+    "tests/copy/firstDossierNoTeachingCard.test.jsx": { "kind": "rationale", "rationale": "Introduced by SITE-DEFECTS B of the sixteenth chair (lane/site-defects-b-2026-12-06; the brief docs/chair/2026-12-05/sixteenth/site-defects/COMMON-SITE-DEFECTS.md section B row T on lane/chair-2026-11-08): a first dossier opens with no teaching card. It renders OutputContainer for a signed-in free account with nothing saved on /create and reads the Overview panel (the anchor) for the three cards' words and the band's labelled region, and reads the copy file for the cards' words and block. Shown red on the parent fcc2894aa (both arms: the band rendered over the Overview; the words stood in src/copy/en.js), and red again under a plant (one card's eyebrow re-added to src/copy/en.js), restored byte for byte (sha256 checked). WHY RATIONALE, NOT kind:'mutation': a sweep plant is validated by executing scripts/mutation-sweep.sh, whose revert is a git checkout of the mutated file against the live shared worktree, which the program's shared-tree protocol forbids (the standing reason at wf8a-faith-kind-pools-executed-2026-08-21)." },
     "tests/security/printedFiguresOnPlayersPage.test.js": {
       "kind": "rationale",
       "ref": "figures-mutants-executed-2026-12-05"
@@ -588,6 +590,17 @@
       "kind": "mutation",
       "label": "voice/exclamation in scanned data prose"
     },
+    "tests/design/compendiumTierWord.test.jsx": { "kind": "mutation", "label": "site-defects-c/P38 the Compendium says Thorpe" },
+    "tests/design/covenantNames.census.test.jsx": { "kind": "mutation", "label": "site-defects-c/P36 one name for one covenant" },
+    "tests/design/compendiumSearchWords.test.jsx": { "kind": "mutation", "label": "site-defects-c/P35 each Compendium search box says what it searches" },
+    "tests/design/galleryHubBackLink.test.jsx": { "kind": "mutation", "label": "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" },
+    "tests/design/galleryCountWords.test.jsx": { "kind": "mutation", "label": "site-defects-c/P24 the Gallery gives a population in one form and counts votes in words" },
+    "tests/design/compendiumTierEntryAnchor.test.jsx": { "kind": "mutation", "label": "site-defects-c/P19 a tier entry lands on its own row" },
+    "tests/design/compendiumHubPhone.test.jsx": { "kind": "mutation", "label": "site-defects-c/P18 the Compendium hub lays two columns on a phone" },
+    "tests/design/galleryFilterNames.census.test.jsx": { "kind": "mutation", "label": "site-defects-c/P12 a Gallery filter chip names a value as Create names it" },
+    "tests/design/galleryFocusOrder.test.jsx": { "kind": "mutation", "label": "site-defects-c/P11 the Gallery search box comes first in the keyboard order" },
+    "tests/design/legalLinkInk.test.jsx": { "kind": "mutation", "label": "site-defects-c/P1 links on Terms and Privacy are the body ink, underlined" },
+    "tests/copy/livingWorldClaim.test.js": { "kind": "mutation", "label": "site-defects-c/P10 Pricing sells the living realm as the code runs it" },
     "tests/data/w2FixDataArrival.test.js": {
       "kind": "rationale",
       "rationale": "THE COLD LIST'S LINES (W2-FIX-DATA, 2026-11-13; the REVIEW-W2B cold list). Its catching power is EXECUTED in the test body: every member asserts BOTH cases of a line through the real draw site or door with the real fact readers, the town that makes it false (the line must not print) and the town where it is true (the line must still print), so a declaration dropped or a twin mis-keyed reds the one, and a declaration that refuses everywhere reds the other; every reworded line is asserted present before its old wording is asserted absent. Each member was RED at the commit before its cure and green at it (the commit bodies name them)."
@@ -1732,6 +1745,10 @@
       "kind": "rationale",
       "ref": "pglite-executed"
     },
+    "tests/security/accountShareEnd.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-executed"
+    },
     "tests/security/accountStatusDirectWrites.pglite.test.js": {
       "kind": "rationale",
       "ref": "pglite-executed"
@@ -2305,6 +2322,21 @@
     "tests/store/sessionEvictionLifecycle.pin.test.js": {
       "kind": "uncovered"
     },
+    "tests/ui/authFieldFocusContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in family's typed fields leave the house focus ring in place" },
+    "tests/ui/authCrossLinkContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in and register cross-links are in the body ink and underlined" },
+    "tests/ui/authLinkBackSpellingContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in family's ways back to sign in are one sentence-case spelling" },
+    "tests/ui/confirmEmailHeadingContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the confirm-email heading follows the page's state" },
+    "tests/ui/checkoutTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the page after checkout titles itself by its state" },
+    "tests/ui/privacyDefaultWordsContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/account data states each default as the switch holds it" },
+    "tests/ui/paletteSignedOutContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the command palette offers no page a signed-out visitor cannot open" },
+    "tests/ui/staffRefusalOnwardContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the staff-only refusal ends in one link onward" },
+    "tests/ui/authLabelPlaceholderContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/no sign-in field repeats its label as its placeholder" },
+    "tests/copy/authMailedLinkNames.test.js": { "kind": "mutation", "label": "site-defects-a/the sign-in family names each mailed link once" },
+    "tests/ui/accountSubscriptionNameContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page names its subscription section one way" },
+    "tests/ui/routeTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/create is titled by its own heading" },
+    "tests/ui/accountSectionTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page is titled by the section it shows" },
+    "tests/components/routeErrorTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the route's error box titles the tab" },
+    "tests/ui/authSelectFocusContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-up question pickers leave the house focus ring in place" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },

@@ -212,7 +212,18 @@ export default function GalleryCampaigns({ onNavigate }) {
       {!viewingSlug && (
       <>
       <style>{GALLERY_RESPONSIVE_CSS}</style>
-      <div className="gallery-main-layout" style={{ display: 'grid', gap: SP.lg, alignItems: 'start' }}>
+      <div className="gallery-main-layout" style={{ display: 'grid', columnGap: SP.lg, rowGap: 0, alignItems: 'start' }}>
+        <GalleryTopbar
+          search={search}
+          setSearch={setSearch}
+          sort={sort}
+          setSort={setSort}
+          sortOptions={MAP_SORT_OPTIONS}
+          noun="campaign"
+          countQualifier="shared"
+          total={items.length}
+          loading={loading}
+        />
         <GalleryMapsSidebar
           filters={filters}
           tagVocabulary={tagVocabulary}
@@ -222,17 +233,6 @@ export default function GalleryCampaigns({ onNavigate }) {
           showHasSettlements
         />
         <main style={{ minWidth: 0 }}>
-          <GalleryTopbar
-            search={search}
-            setSearch={setSearch}
-            sort={sort}
-            setSort={setSort}
-            sortOptions={MAP_SORT_OPTIONS}
-            noun="campaign"
-            countQualifier="shared"
-            total={items.length}
-            loading={loading}
-          />
           {loading && <p style={{ color: MUTED, fontSize: FS.sm }}>Loading shared campaigns…</p>}
           {error && <p style={{ color: swatch.danger || RED, fontSize: FS.sm }}>Couldn’t load campaigns: {error}</p>}
           {!loading && !error && items.length === 0 && (

@@ -45,6 +45,23 @@ THE FONTS THIS COVERS
   public/fonts/Nunito-ExtraBold.ttf    public/fonts/Nunito-ExtraBold.woff2
 
 
+A FACE DRAWN AS OUTLINES, NOT SERVED
+------------------------------------
+
+The words "Under development" on the site's closed pages are drawn as one vector
+path (src/components/doorLetteringOutline.js) set in IM Fell English SC 3.00:
+
+  Copyright (c) 2007 Igino Marini, with Reserved Font Name "IM FELL English SC".
+  Licensed under the SIL Open Font License, Version 1.1 (the text below).
+
+No file of this face is served from this origin. The licence's own sentence:
+"The requirement for fonts to remain under this license does not apply to any
+document created using the fonts or their derivatives." The credit is recorded
+here all the same, beside the faces that are served. The copyright line was read
+from the npm package @fontsource/im-fell-english-sc 5.3.1 by the chair's record
+(W-127, W-135), not from a font file in this repository.
+
+
 WHERE THE TEXT BELOW COMES FROM
 -------------------------------
 

@@ -342,7 +342,8 @@ describe('the bottom bar (below 1024 px): two compositions, one flow declaration
  */
 describe('ABOUT APPEARS ONCE PER SURFACE (§934.26 addendum)', () => {
   /** Every control in the document whose visible name is exactly About. */
-  const aboutControls = (container) => [...container.querySelectorAll('button')]
+  // Buttons and links: the footer's page items are links since site defects B, P13.
+  const aboutControls = (container) => [...container.querySelectorAll('button, a')]
     .filter((b) => b.textContent.trim() === 'About');
 
   test('at 1440 there is exactly one About, and it is the painted plate', () => {
@@ -374,7 +375,8 @@ describe('ABOUT APPEARS ONCE PER SURFACE (§934.26 addendum)', () => {
     for (const mobile of [false, true]) {
       H.isMobile = mobile;
       const view = render(<App />);
-      const labels = [...view.container.querySelectorAll('nav[aria-label="Footer"] button')]
+      // The page items are links and Feedback & support a button (site defects B, P13).
+      const labels = [...view.container.querySelectorAll('nav[aria-label="Footer"] a, nav[aria-label="Footer"] button')]
         .map((b) => b.textContent.trim());
       expect(labels, `the footer row emptied at ${mobile ? 375 : 1440}`)
         .toEqual(['Pricing', 'Feedback & support', 'Terms', 'Privacy', 'Guide', 'Roadmap']);
