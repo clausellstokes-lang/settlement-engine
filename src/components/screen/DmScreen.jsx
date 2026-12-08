@@ -46,6 +46,10 @@ const EMPTY_LINE = 'Open a settlement from your library to set the table: its do
 // closed the auspices cannot gather, so the line does not name them. Opened, the line above.
 const EMPTY_LINE_REALM_CLOSED = 'Open a settlement from your library to set the table: its dossier and its ledger will gather here.';
 const LIBRARY_WORDS = 'your library';
+// THE PAGE'S SUBTITLE (the seventeenth chair's ruling T-40): it names the letter, which the
+// Realm's door withholds; while the Realm is closed it does not. Opened, the first line.
+const SUBTITLE = 'Your letter, your dossier, and the two faces of the table.';
+const SUBTITLE_REALM_CLOSED = 'Your dossier and the two faces of the table.';
 
 const AUDIENCE_OPTIONS = [
   { id: 'dm', label: 'DM view' },
@@ -100,7 +104,7 @@ export default function DmScreen() {
       <PageHeader
         eyebrow="At the table"
         title="The DM Screen"
-        subtitle="Your letter, your dossier, and the two faces of the table."
+        subtitle={realmOpen ? SUBTITLE : SUBTITLE_REALM_CLOSED}
         actions={<Segmented options={AUDIENCE_OPTIONS} value={audience} onChange={setAudience} ariaLabel="Screen audience" />}
       />
 

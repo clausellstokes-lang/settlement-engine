@@ -11,6 +11,9 @@
  * the second, which names only closed things, while either of its doors is closed. With the
  * doors opened by the one helper (tests/helpers/openDoors.js), the three panels and the
  * empty line return as on the base, and no mark shows.
+ *
+ * THE SUBTITLE (the seventeenth chair's ruling T-40): while the Realm is closed the page's
+ * subtitle does not name the letter, which the Realm's door withholds; opened, the base's line.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -46,6 +49,11 @@ const EMPTY_CLOSED = 'Open a settlement from your library to set the table: its 
 const SB3_FIRST = 'Cartographer unlocks: unlimited saves and unlimited PDF/JSON export.';
 const SB3_SECOND = 'It also unlocks neighbours and custom content.';
 const MARK = 'Under development';
+const SUBTITLE_OPEN = 'Your letter, your dossier, and the two faces of the table.';
+const SUBTITLE_CLOSED = 'Your dossier and the two faces of the table.';
+/** The page's head: the block that holds its eyebrow, its title and its subtitle. */
+const pageHead = () => screen.getByRole('heading', { level: 1, name: 'The DM Screen' }).parentElement;
+const subtitleOf = () => pageHead().querySelector('p')?.textContent;
 const SUB_PROPS = {
   creditBalance: 0, activeSaves: 1, inactiveSaves: 0, maxSaves: 3, portalBusy: false,
   handleManageBilling: vi.fn(), purchaseError: null, purchasing: null, handlePurchase: vi.fn(),
@@ -118,5 +126,28 @@ describe('SB3: what the top tier unlocks, two sentences, the mark ending the one
     const line = unlocksLine();
     expect(line.textContent).toBe(`${SB3_FIRST} ${SB3_SECOND}`);
     expect(line.querySelectorAll('[data-under-development-mark]').length).toBe(0);
+  });
+});
+
+describe("the subtitle (T-40): it does not name the letter while the Realm is closed", () => {
+  test('the Realm closed, with a settlement open and with nothing open: the new line; no "letter" in the head', () => {
+    for (const settlement of [SETTLEMENT, null]) {
+      H.state = { settlement, campaigns: [], activeCampaignId: null };
+      render(<DmScreen />);
+      expect(subtitleOf()).toBe(SUBTITLE_CLOSED);
+      expect(pageHead().textContent).toBe(`At the tableThe DM Screen${SUBTITLE_CLOSED}`);
+      expect(/letter/i.test(pageHead().textContent)).toBe(false);
+      cleanup();
+    }
+  });
+
+  test("the Realm opened by the helper, with a settlement open and with nothing open: the base's line", () => {
+    H.open = [DOOR.REALM];
+    for (const settlement of [SETTLEMENT, null]) {
+      H.state = { settlement, campaigns: [], activeCampaignId: null };
+      render(<DmScreen />);
+      expect(subtitleOf()).toBe(SUBTITLE_OPEN);
+      cleanup();
+    }
   });
 });

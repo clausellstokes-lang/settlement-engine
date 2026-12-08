@@ -206,9 +206,9 @@ the DM Screen's subtitle (T-40), UNIT 4's measure.
 
 | unit | status | commit |
 |---|---|---|
-| 1 (both share doors closed: a link's page asks for no share) | BUILT, CONFIRMED | this unit's commit |
-| subtitle (T-40) | NEXT | |
-| 4 (measure only) | after the subtitle | |
+| 1 (both share doors closed: a link's page asks for no share) | BUILT, CONFIRMED | 5fd303f89c |
+| subtitle (T-40) | BUILT, CONFIRMED | this unit's commit |
+| 4 (measure only) | NEXT | |
 
 ## UNIT 1: BUILT
 
@@ -263,3 +263,34 @@ included. The Gallery's Maps and Campaigns tabs keep their doors, untouched.
 
 While either share door is open, each prints as on the base ("This settlement is not available." for a miss; the
 campaign's door while share campaign is closed). The live refresh's "This settlement is not available." is unchanged.
+
+## THE DM SCREEN'S SUBTITLE (T-40): BUILT
+
+GUARANTEE: while the Realm is closed, the DM Screen's subtitle does not name the letter (which the Realm's door
+withholds): it reads "Your dossier and the two faces of the table.", with a settlement open and with nothing open, and
+no "letter" is in the page's head (eyebrow, title, subtitle). Opened by the helper: the base's line, whole. The door is
+asked of the registry by the page's one question (`realmOpen`, UNIT 5's), no flag of this seat's.
+
+- CURE: `src/components/screen/DmScreen.jsx`: two literals beside the empty line's (`SUBTITLE`, the base's line;
+  `SUBTITLE_REALM_CLOSED`), chosen by `realmOpen`.
+- RED FIRST (CONFIRMED): two cases added to this lane's own DM Screen file `tests/components/doorsCuresCensusRows.test.jsx`
+  (no new file, so no census moves), each a plain loop over a settlement open and nothing open. Before the cure: 1
+  failed, 9 passed of 10 (the closed case red: "Your letter, your dossier, and the two faces of the table."; the
+  opened case green). At the tip: 10 of 10.
+- PLANTS (CONFIRMED), restored sha256 equal (90068b9a872eb6cb): the base's line always: the closed case red; the new
+  line always: the opened case red.
+- THE PRESUMED-THINGS WALKER ON THE NEW LINE (T-31), EXECUTED: the walker's own scanner (`scanSource` of
+  `presumedThings.shared.mjs`) run on the file at the tip finds exactly the two banked empty-line rows (house: library,
+  2999d5f98d5744b9 and 8f2cadf9db5a7c46) and nothing else; run on each subtitle alone it finds no thing in the base's
+  line and none in the new one. So UNIT 5's case (a fresh hit, case (ii), banked by hand) has nothing to bank here: the
+  line names no thing of the walker's vocabulary, there is no hit and no row; the register is untouched. Read as no
+  STOP, since no other case applies either; the chair may rule otherwise. The walker by name: green.
+- THE PAGE'S OTHER WALKERS AND READERS, by name (64 files: every test naming `DmScreen` or the subtitle, every test
+  naming the registry, `presumedThings`, `styleLaw`, `presumptionClasses`, `proseWiringCensus`): 62 passed, 1 skipped,
+  1 failed: `tests/lint/proseWiringCensus.walker.test.js`, 9 failed of 79, RED ON THE BASE identically (9 of 79 at
+  34a5e6007a), not this unit's (it changes no prose of a town); nothing re-recorded, named for the chair.
+- No re-cast: no test held the old subtitle.
+
+| row | old | new (the Realm closed) |
+|---|---|---|
+| the DM Screen's subtitle | "Your letter, your dossier, and the two faces of the table." | "Your dossier and the two faces of the table." (opened: the old line) |
