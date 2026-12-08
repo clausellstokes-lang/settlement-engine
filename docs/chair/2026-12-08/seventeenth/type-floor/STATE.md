@@ -119,4 +119,12 @@ Setup: COMMON-FOURTEENTH point 4; this lane's tip; the census worktree as in TOO
 7. PICTURES (ruling 5), then SHA to the chair at once; then remove them; `SIZES-OLD-NEW.md` lengths (ruling 6); merge the join (COMMON-REBUILD 11); close `TYPE-FLOOR 1 SAMPLE <sha>`.
 
 ## NEXT STEP
-A successor seat: PART 1 above, from step 1.
+TYPE-FLOOR 2 (below) builds part 1.
+
+# TYPE-FLOOR 2
+
+Seated 2026-12-08 by the seventeenth chair as TYPE-FLOOR 1's successor; tip at seating `d5a7a2ae29b330ea535172a9168b2adc23ca0b91` (`git rev-parse HEAD`). Builds PART 1 by the resume plan, in the order the seating prompt gives: (i) red arm; (ii) steps 2 and 3; (iii) pictures, sha to the chair at once; (iv) steps 4, 5, 6; (v) step 7's remainder. CONFIRMED = executed in this seat's container.
+
+## (i) THE RED-FIRST ARM (step 1)
+`tests/design/typeFloorSample.test.jsx`: renders `CompendiumPanel standalone` with `routeEntry="arch-merchant-republic"` (the entry) and without (the hub), `useIsMobile` false; every element owning text is judged at its nearest inline `fontSize` against 14 (working) or 12 (mark). Marks are named by place: the tile's `data-tile-kicker`/`data-tile-count`, an eyebrow over an `h1`/`h2`, an uppercase-lettered tag of at most 24 characters, the "Available at launch" chip.
+- RED at the base (d5a7a2ae29, product files equal to 096b844993): CONFIRMED, 2 of 2 failed. The entry: 216 runs under their floor (working 12 px 73, 13 px 30, 11.5 px 30, 10 px 30, 11 px 22 ["Back", the intro and notes, the stance labels], marks at 11 px 31); the hub: 12 (the kickers at 10, 10; the eyebrow and the launch chip at 11).
