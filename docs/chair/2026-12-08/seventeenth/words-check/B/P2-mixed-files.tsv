@@ -1,0 +1,22 @@
+file	mark	base straight	base curly	tip straight	tip curly	added straight	added curly	verdict	tip lines of the kind the base did not print
+src/components/HowToUse.jsx	apostrophe	15	2	17	2	13	1	mixed at base already	
+src/components/HowToUse.jsx	double	4	0	0	0	0	0	none	
+src/components/about/CompareSection.jsx	apostrophe	0	2	0	0	0	0	none	
+src/components/founders/ChairDrawer.jsx	apostrophe	1	1	1	1	0	1	mixed at base already	
+src/components/founders/FoundersHallPage.jsx	apostrophe	0	1	0	1	0	0	one kind	
+src/components/founders/HallCovenant.jsx	apostrophe	0	2	0	3	0	1	one kind	
+src/components/founders/HallCovenant.jsx	double	0	2	0	0	0	0	none	
+src/components/founders/RequestChairLetter.jsx	apostrophe	0	1	0	1	0	0	one kind	
+src/components/howto/AboutManifesto.jsx	apostrophe	0	29	0	8	0	6	one kind	
+src/components/howto/AboutManifesto.jsx	double	0	2	0	2	0	2	one kind	
+src/components/howto/HandbookVoiced.jsx	apostrophe	0	3	0	2	0	2	one kind	
+src/components/howto/LivingWorldTab.jsx	apostrophe	1	1	1	0	1	0	mixed at base already	
+src/components/legal/BountyPage.jsx	apostrophe	0	1	0	0	0	0	file deleted	
+src/components/legal/PrivacyPage.jsx	apostrophe	1	1	2	1	1	0	mixed at base already	
+src/components/legal/TermsPage.jsx	apostrophe	0	4	1	4	1	0	FIND: one kind at base, two at tip	101: you can export your saved work as one file, import such a file within your plan's limits, 
+src/copy/en.js	apostrophe	5	62	5	63	0	5	mixed at base already	
+src/copy/en.js	double	4	2	4	2	0	0	mixed at base already	
+src/lib/aboutMapping.js	double	2	0	2	0	0	0	one kind	
+src/lib/foundersHall.js	apostrophe	1	0	1	0	0	0	one kind	
+src/lib/routes.js	apostrophe	1	0	1	0	0	0	one kind	
+src/lib/seo.js	apostrophe	1	1	1	0	1	0	mixed at base already	

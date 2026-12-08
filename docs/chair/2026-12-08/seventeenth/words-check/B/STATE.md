@@ -79,12 +79,58 @@ P1s1, L1, L7h (RULED-5), PC5 and SD1 (the retirement), HC8 (= FQ9, F5).
 Command for each: `awk -F'\t' '$3=="<id>"' P2-rows-built.tsv`, then `grep -n '<id>' ../chair/.../words/RULED-*.md`
 and the handoff for T-31's rows.
 
-## PARTS 3, 4, THE RETIREMENT, 5: NOT STARTED
+## WORDS CHECK B2 (the successor), from here on
 
-Each as the start file and the seating prompt give it (prompt points 3 to 6). Part 3's list of the lane's rows is made by
-script from the tables (the builder's `../words-build/tools/rowlist.mjs` is the builder's; make your own).
+Seated on `d9e57a12a8307753cf622a58bdcaad77f77116fe` (`git rev-parse HEAD` at seating); the lane's tip read is still
+7e8993ff8f (d9e57a12a8 adds only this folder: `git diff --stat 7e8993ff8f d9e57a12a8` touches nothing outside it). Base
+1aeee92d6a, confirmed again: `git merge-base HEAD origin/lane/fourth-join-2026-12-06` = 1aeee92d6a (the join has since
+moved to 1de0197595; its later commits are not in this lane). Chair's record at `../chair` = 445ee4203 (T-38). Set up:
+`npm ci` exit 0; `--unshallow`, the ledger branch and the join fetched. CONFIRMED = executed or read at the line.
+
+THE SCRIPT AGAIN (executed, twice, on the record at 445ee4203, `<frame-dir>` rebuilt from 4b75e67c13): run1 and run2
+byte-equal; `P2-rows-built.tsv` and `P1-lines-without-strings.tsv` equal to the committed ones; `P1-strings.tsv` differs
+in ONE line, 277: AboutManifesto.jsx +304 'A fact with no cause' now maps to `HANDOFF T-38:1238` (X-1b-s), as T-38
+ruled. That table is replaced by this run's. Counts now: 459 mapped, 26 unmapped (all read: the predecessor's 27 less F1).
+
+## PART 1, CLOSED. Word: NO FIND (F1 is ruled in as row X-1b-s by T-38)
+
+The 183 changed lines that carry no string, read (`tools/p1lines.sh`, table `P1-lines-read.tsv`, run twice, equal):
+89 comments, 36 closers, 17 JSX tags, 41 other code lines. NONE PRINTS A WORD. The code lines that change what prints
+serve rows already mapped: HC4's condition (`FoundersHallPage.jsx` -104/-121/-161/-175, +106/+123/+124/+164/+178/+182;
+`foundersHall.js` -204 to -216, +206 to +218: no answer gives null, no count and no line); the covenant band's card
+component and its six uses (`AboutManifesto.jsx` -87 to -96, -238 to -263: RULED-4's band cut); VL2's lens line
+(`LivingWorldTab.jsx` -36/-37/-52, `en.js` -731); SY1's gloss as a title (+117, +169) and the ladder's figures from the
+config (+40/+41, VL8/VL11); SY2's cut label (+126 `{coherence}` alone); T-29's `signInErrorLine` (`AuthPanel.jsx`
++63/+71); S13's link element (`SignInPage.jsx` -101); the retirement (`sitemap.xml` -130/-135; the two deleted pages).
+
+## PART 2, CLOSED. Word: ONE FIND (F6); F2 to F5 withdrawn by T-38
+
+THE 27 NOT FOUND, with SY4 and X-1b-s and the four apostrophe rows, read each at its line against its ruling:
+`P2-rest-read.tsv` (34 rows). 30 BUILT AS RULED (where a ruling amends its table the ruling held: SY0 RULED-3.md:65;
+SY7 as T-31 amended it, HANDOFF:762-767; C1-m by RULED-4.md:93; Q2, Q5, P1s1, LW3 by RULED-10.md:103-109; V4a with
+V4b, RULED-1.md:34 and RULED-2.md:110). Split sentences joined as printed: X-1b (three links), L1 (two links), G5 and F3
+(the Compendium link), Q2, Q5, P1s1, V4a (`<strong>`, `<em>`), PT5, SY4 (title, claim, second line), RF25 (label, cell).
+THREE MIS-MAPS, not this lane's: row 14 (NOT-AI.md:28, the /compare/chatgpt address: no wording, the lane changes no
+compare route), D18 (the Account page's line; the string reached is the retired /covenant's title), HC8 (Pricing's
+founders block, `pricingPage.js:60`, not in the diff; the string reached, `en.js:1820`, is FQ9, built as ruled).
+
+THE MIXED-FILE CHECK (T-38, ruling (a)): `tools/mixed.mjs`, table `P2-mixed-files.tsv` (run twice, equal; printed
+strings as check12 reads them; apostrophes, double and single quotation marks, base beside tip, and the kinds of the
+ADDED strings). One file is one kind at base and two at tip: the FIND below. Mixed at the base already (listed, no
+find; the added kind in brackets): HowToUse.jsx (13 straight, 1 curly), ChairDrawer.jsx (1 curly), PrivacyPage.jsx
+(1 straight: L7h's "tier's"), en.js apostrophes (5 curly) and quotation marks (none added), LivingWorldTab.jsx and
+seo.js (mixed at base, one kind at tip: straight). One kind at both: HallCovenant (curly, F2 was here), AboutManifesto
+(curly, F4), FoundersHallPage, RequestChairLetter, HandbookVoiced (curly); foundersHall.js, routes.js (straight);
+quotation marks: AboutManifesto (curly), aboutMapping.js (straight). So F2, F3, F4, F5 are NOT finds.
+
+**F6 (part 2, the mixed file).** `src/components/legal/TermsPage.jsx:102` prints "within your plan's limits" with a
+STRAIGHT apostrophe (L1, RULED-5.md:30's straight copied); TermsPage.jsx printed only CURLY ones at the base
+("someone else’s", "service’s", "Founders’ Hall", "settlement’s": `:82`, `:83`, `:133`, `:171`), so the file prints two
+kinds at the tip. (The builder's STATE kept "the ruled straight one" on the legal lines on purpose; T-38 rules the
+table's kind notation. The Terms are pinned character for character: a cure re-pins them.)
+
+## NEXT: PART 3, then PART 4, THE RETIREMENT, PART 5 (prompt point 3, in that order)
 
 ## CLOSE
 
-WORDS CHECK B STOP 2 (this seat's context line; part 1's 183 string-less lines and part 2's 27 rows remain, then parts
-3, 4, the retirement and 5).
+WORDS CHECK B2 at part 2's close (parts 1 and 2 CLOSED; F6 the one find standing). Next: part 3.
