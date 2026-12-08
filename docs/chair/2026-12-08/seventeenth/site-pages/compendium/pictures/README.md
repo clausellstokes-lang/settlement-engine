@@ -42,3 +42,25 @@ What changed for a visitor: the institutions are a list of names under eleven cl
 cards; an institution's text opens under its name (a tap or click on the row; a search opens every row it keeps);
 the class word no longer prints on each entry (it is the heading above them); the colons after the fact labels are
 gone (label beside value). No word added, none removed but the class word repeated on each card.
+
+# The Institutions page, the two things the sample prints (SITE-PAGE COMPENDIUM 4, unit 1)
+
+Retaken on the scoped ground (the front page, the sections and the entry on the washed paper; the custom content
+page on today's). Same framing: one screen each, JPEG at quality 70. These files REPLACE the step (b) pictures of
+the same names; the "base" pictures above do not move.
+
+| File | What you see |
+|---|---|
+| `inst-1440-2-tip-top.jpg` | Rebuilt, desk: each class link now carries its count beside it ("Economy 80", "Crafts 55" ... "Exotic 7"; they add up to the 282 above them); under the heading "Economy" the list has a small head "SIZE" at its right, and each row prints its size there ("Thorpe", "Hamlet" ...). |
+| `inst-1440-4-tip-middle.jpg` | Rebuilt, desk, halfway down: "Religious", the head "SIZE", each row's size at its right. |
+| `inst-1440-5-tip-address.jpg` | Rebuilt, desk, opened at `/compendium/institutions#inst-woodcutter-s-camp`: the row open; its size on the row ("Thorpe"), not again inside; the fold lists Priority slider and Backing. |
+| `inst-1440-6-sample-on-tip.jpg` | The sample you accepted, mounted on this build. The one difference left on this screen: the sample draws its first row open. |
+| `inst-1440-7-build-beside-sample.jpg` | The build (left) beside the sample mounted on it (right), desk. |
+| `inst-390-2-tip-top.jpg` | Rebuilt, phone: the class links with their counts. |
+| `inst-390-3-tip-middle.jpg` | Rebuilt, phone, halfway down: "Religious", the head "SIZE" and each row's size at its right. |
+| `inst-390-4-sample-on-tip.jpg` | The sample mounted on this build, phone. |
+| `inst-390-5-build-beside-sample.jpg` | The build (left) beside the sample mounted on it (right), phone. |
+
+What changed for a visitor: a count beside each class link; each institution's size on its row under one head
+"SIZE" per class, instead of "SIZE Thorpe" inside each opened entry. A screen reader still hears "Size Thorpe" on
+each row.
