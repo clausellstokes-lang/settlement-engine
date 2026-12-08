@@ -271,7 +271,7 @@ function extract(base, tip, outPath) {
 const PAGES = [ // A: lane A's pages, in the order a visitor meets them (the first match wins; places-a.tsv overrides)
   ['The landing', /HomeLanding|home\/|copy\/landing/],
   ['Create', /HomeHero|GenerateWizard|ConfigurationPanel|ControlsStrip|ServicesTogglePanel|generate\//],
-  ['After a purchase', /SingleDossierSuccessPage|PurchaseModal/],
+  ['The buying dialog', /SingleDossierSuccessPage|PurchaseModal/], // A2: named for the dialog; the success page's one row is behind a closed door
   ['The Gallery', /gallery\/|ShareToGallery|galleryReactionVocab/],
   ['The Compendium', /CompendiumPanel|compendium\/|seoCompendium/],
   ['Pricing', /pricing\/|pricingPage/],

@@ -4,5 +4,6 @@ Pages: the landing (signed out, at desk width and on a phone); Create, its buyin
 Compares: e5ce0621e7 (the commit lane A was cut from) with ddcfaff3d5 (lane A’s tip). Only the lane’s own commits are read; what its two merges brought is left out.
 The landing: {COUNTS:The landing}, 0 moved. Printed words: the builder did not measure the page; the words of these rows are {WORDS:The landing}.
 Create: {COUNTS:Create}, 0 moved. Printed words: the builder did not measure the page; the words of these rows are {WORDS:Create}.
+The buying dialog: {COUNTS:The buying dialog}, 0 moved. Printed words: the builder did not measure the dialog; the words of these rows are {WORDS:The buying dialog}.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-A-CUTS.md under the same id.

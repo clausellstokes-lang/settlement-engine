@@ -11,7 +11,11 @@ Rulings carried (the chair's seating prompt, 4): A18, HC12 with HC8 go in the cl
 PAGES DONE BY A2 (each pushed alone):
 - Create: 46 rows (43 changed, 3 cut). All HAND rows read at their lines (extractor's k3 to k32, k40 to k43, k69 to k105, k112 to k118, k133 to k138, k258, k259 are SKIP). Found: the first screen's header in `WizardEmptyState` (title, eyebrow, "Pick a mode.") prints nowhere at either commit (the empty state mounts only when the hero shows); A4, A5 print on the form's header (`GenerateWizard`, `generate.introTitle`/`introEyebrow`) and A4 as the first screen's read-aloud name. B3 (`hero.antiAi`) was read by no page at the base. Both in the closing section. HomeHero's A1, A3 print only signed in (the builder's table says "Landing, the signed-in hero"; signed-in visitors at "/" are sent to /create).
 
-PAGES LEFT (A2): the buying dialog and the page after a purchase; the Gallery; the Compendium; Pricing; N8; the closed-door section.
+- Create's words: pushed e67cf55060 with the head reading 214 before, 171 after, counted before the order fix; the true words of its 46 rows are 363 before, 326 after (in the head since the next push).
+- The buying dialog: 3 rows (2 changed, 1 new): PU1, PR2 and the new third sentence of its foot line (k35 to k39 SKIP). The dialog opens while purchases are closed (its pack buttons are disabled); its foot line prints either way. PAGES renames "After a purchase" to "The buying dialog" (tool, marked A2). A15 (the success page's "Forge another", k48, k49 SKIP) is in "Behind a closed door" (tail): the page opens only after a purchase, and purchases are closed unless `VITE_PURCHASES_OPEN` is "true" (`src/lib/launchGate.js`; the deployed value is not in the repository: inferred closed, as the dialog's launch pills say).
+- The tail's closed-door section is now one section for every page ("Behind a closed door"), the landing's L8 first.
+
+PAGES LEFT (A2): the Gallery; the Compendium; Pricing; N8; then the closed-door section completed.
 
 ## OWNER-LIST A (the predecessor)
 

@@ -4,6 +4,7 @@ Pages: the landing (signed out, at desk width and on a phone); Create, its buyin
 Compares: e5ce0621e7 (the commit lane A was cut from) with ddcfaff3d5 (lane A’s tip). Only the lane’s own commits are read; what its two merges brought is left out.
 The landing: 20 rows: 17 changed, 3 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 283 before, 229 after.
 Create: 46 rows: 43 changed, 3 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 363 before, 326 after.
+The buying dialog: 3 rows: 2 changed, 1 new, 0 moved. Printed words: the builder did not measure the dialog; the words of these rows are 8 before, 27 after.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-A-CUTS.md under the same id.
 
@@ -351,20 +352,48 @@ OLD: “Pick a mode to begin a fresh generation. Your last settlement remains sa
 NEW: “Pick a mode to forge another.”
 CHANGED · A11 · wave 1
 
+## The buying dialog
+
+The dialog that sells credit packs and the paid plan; it opens when a visitor reaches for something their plan or credits do not cover. While purchases are closed its pack buttons say they open at launch; the line below prints at both commits either way.
+
+The small line at the foot of the dialog, its first sentence
+OLD: “Payments processed securely by Stripe.”
+NEW: “Payments are processed by Stripe.”
+CHANGED · PU1 · wave 1
+
+The same line, its second sentence (with the row above)
+OLD: “Credits never expire.”
+NEW: “Credits bought in a pack do not expire.”
+CHANGED · PR2 · wave 1
+
+The same line, a third sentence (with the row above)
+NEW: “Monthly Cartographer credits last until the end of the billing period they came with.”
+NEW · PR2, PU1 · wave 1
+
 ## Ruled and not yet built (the landing)
 
 H1, H2 (a new “Early access” line and a Kickstarter line in the headline’s block): not built, they wait on the owner’s link.
 LPG (the third stop’s second paragraph, the realm’s story): not built by this lane, an earlier repair had already rewritten it.
 
-## Behind a closed door (the landing)
+## Behind a closed door
 
-L8 (the line beside “See Cartographer” in the third stop): not built; it prints only when the Realm is open, and the Realm is closed.
+Each row here prints only behind a door that is closed today.
+
+The landing: L8 (the line beside “See Cartographer” in the third stop): not built; it prints only when the Realm is open, and the Realm is closed.
+
+After a purchase, the page that confirms a bought dossier (it opens only after a purchase, and purchases are closed until launch): the button that starts another town
+OLD: “Generate another”
+NEW: “Forge another”
+CHANGED · A15 · wave 1
 
 ## Changed, and printed nowhere today
 
 Each of these lines changed between the two commits, and no visitor reads it at either.
 
-A18, the sample town's footer on the landing (“A whole settlement from the simulator. Yours generates in eight seconds.” to “A whole settlement from the simulator. Yours is forged in about eight seconds.”): the sample town that carries it is shown by no page.
-HC12 with HC8, the Founder card's text in the landing’s closing section (“30 chairs in the Founders’ Hall, given and never sold. Everything Cartographer runs, for as long as SettlementForge runs.” to “30 chairs in the Founders’ Hall, given by invitation. The paid Cartographer tier’s features, with no renewal.”): the landing’s strip of tiers leaves the Founder card out, at both commits.
-A4, A5 on Create's first screen (a header “Forge a settlement” over “Create a settlement” and “Choose a generation mode to get started.”, now “Forge a settlement” and “Pick a mode.”): the first screen shows the hero in its place in every case, at both commits; the same title prints on the form, in its own row.
+A18, the sample town’s footer on the landing (“A whole settlement from the simulator. Yours generates in eight seconds.” to “A whole settlement from the simulator. Yours is forged in about eight seconds.”): the sample town that carries it is shown by no page.
+
+HC12 with HC8, the Founder card’s text in the landing’s closing section (“30 chairs in the Founders’ Hall, given and never sold. Everything Cartographer runs, for as long as SettlementForge runs.” to “30 chairs in the Founders’ Hall, given by invitation. The paid Cartographer tier’s features, with no renewal.”): the landing’s strip of tiers leaves the Founder card out, at both commits.
+
+A4, A5 on Create’s first screen (a header “Forge a settlement” over “Create a settlement” and “Choose a generation mode to get started.”, now “Forge a settlement” and “Pick a mode.”): the first screen shows the hero in its place in every case, at both commits; the same title prints on the form, in its own row.
+
 B3 (“Simulated, not AI-generated. The town is derived from constraints, coherent because it has to be.”, cut): no page read it at the base.

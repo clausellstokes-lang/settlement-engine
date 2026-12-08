@@ -202,3 +202,14 @@ k137		SKIP						Create, a HAND row
 k138		SKIP						Create, a HAND row				
 k258		SKIP						Create, a HAND row				
 k259		SKIP						Create, a HAND row				
+PAGE		The buying dialog						The dialog that sells credit packs and the paid plan; it opens when a visitor reaches for something their plan or credits do not cover. While purchases are closed its pack buttons say they open at launch; the line below prints at both commits either way.				
+HAND		The buying dialog	the small line at the foot of the dialog, its first sentence	PU1			wave 1		1		Payments processed securely by Stripe.	Payments are processed by Stripe.
+HAND		The buying dialog	the same line, its second sentence	PR2			wave 1		2	x	Credits never expire.	Credits bought in a pack do not expire.
+HAND		The buying dialog	the same line, a third sentence	PR2, PU1			wave 1		3	x		Monthly Cartographer credits last until the end of the billing period they came with.
+k35		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
+k36		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
+k37		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
+k38		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
+k39		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
+k48		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
+k49		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
