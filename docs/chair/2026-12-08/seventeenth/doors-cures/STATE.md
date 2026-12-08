@@ -423,3 +423,17 @@ tile; with the door opened, the count as on the base.
   name: 69 of 69, 624 passed. `negativeAssertionAnchor.walker` green. `sovereigntyLightingContract.walker`: the census,
   the base's red, 4163 at the base, 4164 at the tip (+1, this file); nothing re-recorded. No site words changed, so
   `presumedThings` and `styleLaw` are not this unit's gate.
+
+## THE JOIN, MERGED IN SCRATCH (never pushed)
+
+The join `lane/fourth-join-2026-12-06` at 15a9dfd50bbe433abc132d68d9c23548e0f9990c merged with this lane's bf1b101b4 in a
+detached scratch worktree outside the tree, with the hooks (exit 0): NO CONFLICT. This lane's files by name on the merge
+(the five doors' cures files, `underDevelopmentDoors`, `doorSites.walker`, `moduleScopeCwdRatchet`,
+`observedShapeReaders.walker`, `accountGalleryLazy`): 10 files, 9 passed; 116 passed, 1 skipped, 1 failed: the known
+red, `moduleScopeCwdRatchet`, "tests/build: 30 module-scope working-directory roots, banked at 29" (the ground's lane's
+file, being cured there; not this lane's). The scratch worktree removed; nothing of it pushed.
+
+## CLOSE
+
+DOORS 22 BUILT: UNIT 4b (bf1b101b4) pushed; the join merged in scratch with no conflict. Nothing left on this lane's
+units.
