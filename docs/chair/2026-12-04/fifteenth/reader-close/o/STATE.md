@@ -49,7 +49,8 @@ tree whole, plain and with keys planted (six runs, each EXIT 0).
   tip): 30 faces move on the opted-in full share and 30 on the veiled projection, every one on a record a DM has edited
   (27 births, 3 members); none on any other road (CONFIRMED). The rule that moved them: 6a (the number rule, da3bc76e0).
 - Printed: on my 192 records no page moves between the tree before the rule and the parent (5,472 pages of the 96 edited
-  records, 19 tabs, three roads; CONFIRMED). On a constructed witness (14 records, a DM's further edit): the full share's
+  records, 19 tabs, three roads; CONFIRMED). On a constructed witness (14 records: each moved power's people removed from the record directly, not through a DM's
+  edit path): the full share's
   Power tab moves on 14 of 14 (CONFIRMED). The particulars went to the chair by message.
 - JUDGED: on the opted-in full share the face before is right (the owner's own page; the owner's opted-in share keeps the
   DM's layer by ruling). On the veiled projection neither: the face of the page at rest is right (W-124 (iii): every
