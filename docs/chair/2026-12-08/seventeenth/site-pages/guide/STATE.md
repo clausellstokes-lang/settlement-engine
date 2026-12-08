@@ -1,4 +1,4 @@
-SITE-PAGE GUIDE 4 AT b751bc6e8eea3dcab6fc5b54498608bb7e3a7e36 (`git rev-parse HEAD` at its start); units (a) and (b) done, the join merged at 36a4c7d82; (c) and (d) follow.
+SITE-PAGE GUIDE 4 BUILT bcde714036332ac5676731fe2d8d6e7b60f818fc (the lane built and closed, 2026-12-08 22:15 UTC; started at b751bc6e8eea3dcab6fc5b54498608bb7e3a7e36; the join 741fe2e3c merged at 36a4c7d82; the close at the foot of this file).
 
 # SITE-PAGE GUIDE: STATE
 
@@ -518,3 +518,67 @@ The Guide's text differs by the ruled differences alone, the same lines at both 
 20 digit lines gone (the step digits, now the ordered lists' markers); the six carets gone; the six questions from
 capitals to sentence case, no word changed; the six answers printed; 19 blank lines out, 14 in. (The join itself
 moved the Guide by -4 words against the base 954738e697, 2,198 -> 2,194, and 24 px at 390; the merge carries it.)
+
+## (c) THE PICTURES LEFT THE LANE (CONFIRMED)
+
+`git rm -r` of this folder's `pictures/` (its README and 15 pictures: 10 at 1440, 5 at 390, base beside tip) in a commit of its own,
+bcde714036332ac5676731fe2d8d6e7b60f818fc. The owner has them; they stay in the lane's history at 5166b9e90 and b751bc6e8. Tools and tables stay
+(`tools/`, every table in this STATE).
+
+# FOR THE OWNER: THE GUIDE AT ITS CLOSE (SITE-PAGE GUIDE 4)
+
+What he will see on `/about/guide`: the painting washed pale with paper under the words; one reading column at 16 px
+(was 12 to 12.5 px); the title and its italic line set plain; "In this guide" over a ruled list of the five parts
+(was five gold-edged boxes); the numbered gold circles a plain numbered list; tips and the dark "why it works" card
+plain paragraphs; the Reference a ruled list; the Living world in the grammar (its cards, pills and coloured rules
+gone; the diagram on the grammar's plate; the "Under development" mark in its paper face); the six questions at the
+foot set open with their answers printed (were six closed folds in capitals). The page is longer (5.35 -> 12.4
+screens at 1440). Every other page of the site is, to the pixel, what it was (the proof tool, both widths).
+
+## EVERY VETO ROW, OLD BESIDE NEW, WITH ITS WAVE (all of the rebuild's wave 4, the seventeenth chair)
+
+| row | old | new | ruled by |
+|---|---|---|---|
+| N6, the Guide's head (words) | the five boxes, no heading | "In this guide" over the list of the five parts | RULED-2 row N6; roadmap 4.I2 add 1 |
+| the six questions (printed text) | six closed folds (the shared `AccountFAQ`), questions in capitals by a class, answers unprinted | each question an h3 in its sentence case, its answer printed under it, the same keys to the character; +215 words | the chair's ruling 2 (2026-12-08 20:17 UTC); roadmap 4.I2 add 3 |
+| the step numbers | digits drawn in gold circles | the ordered lists' own markers (no digit in the printed text) | map (b), accepted by the chair 20:17 UTC |
+| the Living world's "Under development" mark | the dark face (colour GOLD_B) on the thesis card | the paper face (GOLD_TXT_PAINTED), same place, same words | the chair's ruling 1 |
+| `doorsGuideLivingWorld.test.jsx` row 47 (an arm re-cast) | holds the dark face | holds the paper face, same place and words | the chair's ruling 1 |
+| `aboutSplit.test.jsx` pin 3 (arms re-cast) | the Guide renders and imports PageHeader; anchor `<PageHeader` | the Guide's head is the grammar's (one h1 in `.sg-head`), no PageHeader; anchor `className="sg-head"`; merged beside the About lane's same form | the chair's ruling 3 |
+| `scripts/mutation-coverage-manifest.json` | an entry for `tests/components/guideGrammar.test.jsx` (outside the manifest's rule) | the entry removed; the manifest's one red the base's own | SITE-PAGE GUIDE 2 |
+| the scroll proof | read as a count of dropped frames | read as a share of the frames scrolled | the chair, 2026-12-08 21:55 UTC |
+
+## EVERY FIGURE THAT MOVED, OLD BESIDE NEW
+
+| figure | old (base 954738e697, or the join 741fe2e3c where said) | new (the merge, cdc3b918e) | held by |
+|---|---|---|---|
+| kill list `borderRadius` ceiling (lowered, a win locked) | 82 | 77 | `tests/design/deepCraftKillList.test.js` |
+| the Guide's signs: stripes / gradients / corners / shadows / tinted | 13 / 2 / 28 / 0 / 34 | 0 / 0 / 2 / 0 / 0 (the two corners: the product's Buttons) | `guideMeasure.mjs` (part 0 (a)) |
+| the Guide's printed words | 2,190 (base; the join 2,194 by the proof tool) | 2,408 (2,412 by the proof tool) | `guideGrammar` arm 4, the proof tool |
+| the Guide's length, screens at 1440 / 390 | 5.35 / 11.93 | 12.40 / 17.58 | `guideMeasure.mjs` |
+| the Guide's height in the proof tool, px at 1440 / 390 | 4,801 / 10,255 (the join) | 11,495 / 15,039 | `proofPages.mjs` |
+| headings on the Guide | 25 | 31 | `guideMeasure.mjs` |
+| body text size | 12.5 px x31, 12 px x21, 15 px x1 | 16 px | `guideGrammar` arm 2 |
+| characters a line, median / largest, 1440; 390 | 51.2 / 81.3; 45.7 / 54 | 58.8 / 70.7; 39 / 44 | `guideMeasure.mjs` |
+| the print: painted share of main, PDF pages, 1440 / 390 | 32.0%, 4 / 20.1%, 7 | 0.06%, 8 / 0.56%, 11 | `printMeasure.mjs` |
+| the scroll: worst dropped share, 1440 / 390 | 3.0% / 0.42% | 2.9% / 0.35% (PASS by the chair's rule) | `scrollCost.mjs` |
+| a size: the Guide's own stylesheet (a chunk loaded on the Guide alone) | none | 8,862 bytes (1,379 gzip) `HowToUse-*.css` | the build (no test holds it) |
+| a size: the Guide's script chunk | 31,630 bytes (the join) | 26,677 bytes | the build (no test holds it) |
+| a size: the first-paint stylesheet `index-*.css` | 19,742 bytes (the join) | 19,742 bytes (unmoved) | the build |
+| the phone census (`noClampOnDossierText.walker`) | no row of this lane's files | no row moved | that walker |
+
+## FOR THE OWNER'S SIGNING (listed, never re-recorded here)
+
+- `tests/lint/.prose-numerics-baseline.json`: four LivingWorldTab rows keyed by line move with the recomposition:
+  `{d.share}` x2 and `{d.standing}` 188 -> 144; `` `${i > 0 ? ', ' : ''}${c.name} ${c.odds}%` `` 196 -> 153. The test is
+  red on the base and on the join already (exact identity); these four rows are added to its diff by this lane.
+- Nothing else of this lane's waits on his hand: no token-table size, no first-paint figure, no exact pin re-pinned.
+
+## THE JOIN'S REDS (not this lane's; named, not cured)
+
+The seven files of (b), red alike on the join's tip by the same tests and counts.
+
+## RESUME PLAN (SITE-PAGE GUIDE 4)
+
+None: the lane is built and closed. The joiner takes the lane at its tip; the shared lines (`WASH_NAMES`,
+`VIEW_GROUNDS`, `aboutSplit.test.jsx` pin 3) are already merged with the join at 741fe2e3c.
