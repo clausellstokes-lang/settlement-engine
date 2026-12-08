@@ -2,7 +2,8 @@
  * signinSheet.css: THE SIGN-IN FAMILY'S RULES OF ITS OWN (SITE-PAGE SIGNIN 2; the seventeenth chair's plate, ruled
  * 2026-12-08). Every selector under `.sg`, under the grammar's law (no corner, no shadow, no colour literal, no text
  * under the floors); held by tests/design/siteGrammarSheet.test.js. Imported by SignInSheet.jsx alone, after
- * siteGrammar.css, so it arrives with the family's own chunk.
+ * siteGrammar.css, so it arrives with the family's own chunk. A rule that overrides a device names the device's own
+ * class too (one class more), because in a build the grammar's sheet may load after this one.
  *
  * What no device of the grammar serves, and so stands here:
  *   - the plate narrowed to the form's column: 460 px (layout.form, the grammar's `.sg-field`) in a box of
@@ -16,12 +17,12 @@
  */
 
 /* the plate: the form's column */
-.sg .sg-signin-sheet { max-width: 35.75rem; }   /* 572 px: 460 + 2 x 56 */
-@media (max-width: 600px) { .sg .sg-signin-sheet { max-width: none; } }
+.sg .sg-sheet.sg-signin-sheet { max-width: 35.75rem; }   /* 572 px: 460 + 2 x 56 */
+@media (max-width: 600px) { .sg .sg-sheet.sg-signin-sheet { max-width: none; } }
 
 /* the head: the name line, then the title; the deck follows where the form prints it */
-.sg .sg-signin-head { margin: 0 0 var(--space-2); }
-.sg .sg-signin-name { text-transform: none; letter-spacing: 0; }   /* the brand is not respelled */
+.sg .sg-head.sg-signin-head { margin: 0 0 var(--space-2); }
+.sg .sg-kicker.sg-signin-name { text-transform: none; letter-spacing: 0; }   /* the brand is not respelled */
 
 /* the form's column: one device under another */
 .sg .sg-signin-form { display: flex; flex-direction: column; gap: var(--space-4); max-width: 28.75rem; }
@@ -30,7 +31,7 @@
 .sg .sg-signin-sheet > .sg-notice { margin: var(--space-4) 0 var(--space-2); }
 
 /* the field: the full column, 16 px, 44 px tall */
-.sg .sg-signin-field { max-width: none; }
+.sg .sg-field.sg-signin-field { max-width: none; }
 .sg .sg-signin-input {
   display: block; width: 100%; min-height: 44px;
   padding: var(--space-2) var(--space-3);
@@ -55,8 +56,8 @@
 .sg .sg-signin-aside { display: flex; justify-content: flex-start; }
 
 /* the notices: an error in rubric ink; the refusal's rubric in rubric ink */
-.sg .sg-signin-note--error { color: var(--oc-rubric); }
-.sg .sg-signin-rubric { color: var(--oc-rubric); }
+.sg .sg-notice.sg-signin-note--error { color: var(--oc-rubric); }
+.sg .sg-label.sg-signin-rubric { color: var(--oc-rubric); }
 
 /* "OR": the label voice between two hairlines */
 .sg .sg-signin-or { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-2) 0 0; color: var(--oc-ink-secondary); }
