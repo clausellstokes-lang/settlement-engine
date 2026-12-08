@@ -95,6 +95,7 @@ ruled straight one ("plan's", "tier's").
 
 - `tests/copy/voiceMechanics.test.js`: 2 red at base (the JSX ratchet; `CampaignStatePanel.jsx`, WORDS-BUILD C's row by T-23).
 - `docCounts` (215 against 217): red at base, the joiner's at the final tree (T-23); seen by the sign-in seat.
+- `tests/lint/presumedThings.walker.test.js`: 1 red at base and at tip, the same (`PlaceInRegionCard.jsx` "No campaigns yet. Create one in the Library, then return here." has no row; not this seat's file).
 
 ## Next step
 
