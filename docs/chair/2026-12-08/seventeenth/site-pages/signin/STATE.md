@@ -390,3 +390,49 @@ account" 795 of 849; 1440 refusal the sign-in link 825 of 849; 390 rest the sign
 of 799.
 The field table on this commit's build: `EQUAL (1354 lines)` against `part0/fieldTable-base-1440-presses.json`.
 Tests by name on this commit: `tests/design/siteGrammarSheet.test.js` and `tests/design/signinSheet.test.jsx`, green (exit 0).
+
+### (2) SIGN IN'S PROOFS (on the cured tip, `fbec265a1`'s product; base `15a9dfd50b`; configured builds served locally)
+
+TEXT OFF THE PAPER (`site-ground/tools/offPaper.mjs`, /signin): 1440 `offPaper 0` (29 boxes measured, 2 screens); 390
+`offPaper 0` (29 boxes). Plants: 1440, the form moved 400 px left: 176,835 px off over 21 boxes; 390, the form moved
+300 px up into the band of painting: 16,373 px off over 4 boxes. Both bite.
+
+THE PRINT (`printMeasure.mjs`, the ground's share of main's box with text and borders made clear; base beside tip):
+| route, width | base | tip |
+|---|---|---|
+| /signin 1440 | 0.9675 (the painting) | 0.0710 |
+| /signin 390 | 0.8076 | 0.2894 |
+| /terms 1440, 390 | 0.0005, 0.0134 | the same |
+| /pricing 1440, 390 | 0.2934, 0.2877 | the same |
+What the tip's share is, by execution: the controls' own fills (the gold action, the three plain ways in, the plain
+"Forgot password?"). With every button's and field's fill also made clear (a copy of the tool, one rule added): 1440
+576 px, 0.0005 (Terms' figure); 390 24,722 px, 0.0772: the phone's band of painting above the sheet, which /terms prints too
+(27,622 px). So the print shows no painting of the page's own beyond what Terms, the proven page, shows. PDF: 2 pages at
+both widths, base and tip.
+
+THE SCROLL PROOF, READ AS A SHARE (`scrollCost.mjs`, 3 runs each, the processor slowed 4 times, 3 passes a run; base and tip
+measured in one sitting with /terms and /pricing; nothing else running). Worst run's share (dropped / frames), all three
+runs, raster ms of the worst run:
+| width | page | base | tip |
+|---|---|---|---|
+| 1440 | /signin | 0.0556 (1/18; 0/18 0/18 1/18), 252 ms | **0.0833 (3/36; 1/36 3/36 1/36), 692 ms** |
+| 1440 | /terms | 0.0244 (9/369; 4 9 9), 7746 ms | 0.0108 (4/369; 4 2 2), 6984 ms |
+| 1440 | /pricing | 0.0549 (15/273; 15 6 6), 4972 ms | 0.0403 (11/273; 6 11 9), 4905 ms |
+| 390 | /signin | 0.0238 (1/42; 0 1 1), 215 ms | 0.0000 (0/54; 0 0 0), 16 ms |
+| 390 | /terms | 0.0039 (2/510; 2 1 2), 966 ms | 0.0020 (1/510; 0 1 1), 900 ms |
+| 390 | /pricing | 0.0237 (12/507; 5 12 8), 3195 ms | 0.0217 (11/507; 7 2 11), see the run file |
+READ BY THE RULE: 390 PASSES (0.0000 against the worse of /terms and /pricing in the same run, 0.0217). 1440 FAILS (0.0833
+against 0.0403). THE CRUX, by execution (a copy of the tool that names each dropped frame by pass and place): the tip's
+drops at 1440 fall in the first one to four frames of a pass (p0f3, p0f4, p1f2, p1f4, p2f2), the frames /terms drops in
+nearly every run too (p0f3, p1f1, p2f1); Sign in has 12 frames a pass against Terms' 123, so the same few drops at the
+start of a pass are a share ten times larger. Raster a frame: the tip's Sign in 692 / 36 = 19 ms, /terms 6984 / 369 = 19 ms
+(the wash's paper costs Sign in what it costs Terms). In a second sitting the same copy gave /terms at 1440 up to 39 of 369
+(0.106) and the tip's Sign in up to 4 of 36 (0.111): the machine's noise is as large as the difference. FOR THE CHAIR'S
+RULING: the share as written fails Sign in at 1440. This lane does not change the measure.
+
+CONTRAST AND THE CLASH CENSUS, by name (`tests/design/contrast.test.js`, `tests/lint/pageClashCensus.walker.test.js`): base
+2 files, 82 passed; tip 2 files, 82 passed.
+
+THE FIELD TABLE'S PLANT: a copy of the tip's configured build with one label altered in its chunk ("Remember me on this
+device" to "...devise"): `--compare` prints `DIFFER at line 56` and exits 1. The copy was a scratch folder; the build is
+untouched. The tip itself: `EQUAL (1354 lines)`.
