@@ -64,6 +64,8 @@ function signInErrorLine(e, fallbackKey) {
   const code = String(e?.code || '');
   const raw = String(e?.message || '').toLowerCase();
   if (code === 'invalid_credentials' || raw.includes('invalid login credentials')) return t('auth.error.invalid');
+  // An unconfirmed address is told so (T-29): by the service's code; by its message only when no code came.
+  if (code === 'email_not_confirmed' || (!code && raw.includes('email not confirmed'))) return t('auth.error.emailNotConfirmed');
   if (e?.status === 429 || code.startsWith('over_') || raw.includes('rate limit')) return t('auth.error.rateLimit');
   if (e?.name === 'AuthRetryableFetchError' || raw.includes('failed to fetch') || raw.includes('networkerror')) return t('auth.error.network');
   return t(fallbackKey);

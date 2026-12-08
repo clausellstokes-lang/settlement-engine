@@ -72,6 +72,18 @@ describe('AuthPanel: a failed sign-in prints the site\'s own line (S34)', () => 
     expect(screen.queryByText(/Invalid login credentials/)).toBeNull();
   });
 
+  it('an unconfirmed address prints its own line, not the general one (T-29)', async () => {
+    await signInRejectedWith(serviceError('Email not confirmed', { status: 400, code: 'email_not_confirmed' }));
+    await waitFor(() => expect(screen.getByText(t('auth.error.emailNotConfirmed'))).toBeTruthy());
+    expect(screen.queryByText(t('auth.error.signInFailed'))).toBeNull();
+    expect(screen.queryByText(/^Email not confirmed$/)).toBeNull();
+  });
+
+  it('an unconfirmed address with no code is read from the message alone', async () => {
+    await signInRejectedWith(serviceError('Email not confirmed', { status: 400 }));
+    await waitFor(() => expect(screen.getByText(t('auth.error.emailNotConfirmed'))).toBeTruthy());
+  });
+
   it('too many attempts prints the site\'s rate line', async () => {
     await signInRejectedWith(serviceError('Request rate limit reached', { status: 429, code: 'over_request_rate_limit' }));
     await waitFor(() => expect(screen.getByText(t('auth.error.rateLimit'))).toBeTruthy());

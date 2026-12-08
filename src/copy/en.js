@@ -386,6 +386,8 @@ export const en = Object.freeze({
       invalid:    'That email or password did not work.',
       rateLimit:  'Too many attempts. Try again in a minute.',
       network:    'No network. Check your connection.',
+      // A sign-in refused because the address is not yet confirmed (RULED-3 S34, T-29).
+      emailNotConfirmed: 'Your email address is not confirmed yet. Check your inbox for the confirmation link.',
       // Bare fallbacks for the auth handlers. Each states what went wrong and
       // what to do, with no blame. Formal register, no contractions (auth copy).
       // The catch sites keep `e.message || t(...)` so an upstream lib message
