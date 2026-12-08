@@ -508,8 +508,8 @@ export const createSettlementSlice = (set, get) => ({
     commitSavedSettlementsHydration(set, settlements, hydration),
 
   /** Clear/invalidate; an explicit owner establishes a new auth boundary. */
-  clearSavedSettlements: (nextOwnerId = undefined) =>
-    clearSavedSettlementsCache(set, nextOwnerId),
+  clearSavedSettlements: (nextOwnerId = undefined, options = undefined) =>
+    clearSavedSettlementsCache(set, nextOwnerId, options),
 
   removeSavedSettlement: (id, { mutationToken = null } = {}) => {
     const blocked = get().getSettlementDeletionBlock?.([id], mutationToken);

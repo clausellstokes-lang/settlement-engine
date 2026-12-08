@@ -42,7 +42,7 @@ import { isStaffRole, staffUnlocksPaidFeatures } from '../lib/staffEntitlements.
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activateOutboxOwner } from './outbox.js';
 import { normalizeSavedSettlementsOwnerId } from './savedSettlementsHydration.js';
-import { rememberEvictedSave, forgetEvictedSave, takeEvictedSaveFor } from './evictedSaveMemory.js';
+import { rememberEvictedSave, forgetEvictedSave, takeEvictedSaveFor, markGivenBack } from './evictedSaveMemory.js';
 import { pendingEditRevisionOf, reownEvictedDraftEdits } from './settlementPendingEditActions.js';
 
 // Source of truth for tier ceilings is src/config/pricing.js — TIERS.{key}.maxSize.
@@ -201,6 +201,9 @@ function giveBackEvictedSave(set, get, back) {
   if (String(now.settlement.id) !== back.townId) return;
   reownEvictedDraftEdits(set, get, { draftKey: `draft:${back.townId}`, saveId: back.saveId, revision: back.revision });
   set(state => { state.activeSaveId = back.saveId; });
+  // Unit 1 (ENGINE-CURE 10): the Library's list hook, mounted across the sign-in, reads this once at
+  // its owner boundary and keeps the id instead of emptying it (evictedSaveMemory.takeGivenBackFor).
+  markGivenBack({ userId: back.userId, saveId: back.saveId, townId: back.townId });
 }
 
 function alignSavedSettlementsOwner(get, nextOwnerId, { invalidate = false } = {}) {

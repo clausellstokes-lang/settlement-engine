@@ -1232,3 +1232,74 @@ TESTS WHOSE TEXT WAS EDITED, the lane whole (each before and after, word for wor
 | the eviction banner: SE1 (the words lane's row) and its NEW row (B3-1, ruled by the chair), every state | SE1: Signed out because your account signed in on another device. Your work on this page is kept. Sign in again to continue. | Signed out because your account signed in on another device. Anything on this page that is not saved yet is kept only while this page stays open. To keep it, sign in again here with your password, or open an emailed sign-in link in another tab. Any other way of signing in reloads this page and loses it. |
 | (under the banner's row, ruled by the chair 2026-12-08) | A filled, unforged form's settings survive a reload because the browser keeps them; the clause "kept only while this page stays open" overstates the loss for them: accepted as it stands (nothing it says is kept is lost). | (the banner's sentence not touched) |
 B3-2 adds no sentence and changes none.
+
+## ENGINE-CURE 10: UNIT 1, THE LIBRARY ACROSS THE SIGN-IN (built)
+`git rev-parse HEAD` at the start: adcec558ecdd00585893d2411487e2b19cd01bb4 (the local checkout was at 37afa8169, an
+ancestor; fast-forwarded, nothing local lost). Times UTC, 2026-12-08 22:53 to the close.
+
+THE GUARANTEE (the chair's, with the clause added 2026-12-08 23:10): when the same account signs in again in the same
+tab after the eviction, the saved town still on screen is its save's again, and every edit on screen reaches that save
+at its commit or the person is told it did not; nothing written to that save by another device while this page was
+evicted is overwritten without a word. Another account gets nothing of the first's and writes nothing to it.
+
+### The measure (tool `tools/b3LibraryE2E.measure.mjs`, new: the real SettlementsPanel and SettlementDetail routed by
+the real `useRoute`, the real store, the auth stand-in; the stand-in save store is this build's local store; each row
+its own process). Steps: sign in, open the save in the Library, stage a rename BEFORE, evict, stage an edit BETWEEN,
+sign in, stage an edit AFTER, commit.
+| Row | after the sign-in | save id | before / between | the AFTER edit | writes |
+|---|---|---|---|---|---|
+| control (no eviction) | detail open, route on the save, live town bound | held | the save's | applied, the save's | updates of the save's own row only |
+| SAME, Library across (tip) | detail CLOSED, route back on the list (closed at the SIGNED_OUT by the panel's own owner boundary) | given back, then EMPTIED by the list hook's sign-in clear | the save's, unselectable | applied to the live town, WRITTEN NOWHERE, NOT SAID | none |
+| OTHER account, across | detail closed, nothing of the first in the Library | null | the before under the first save's key, unselectable; the between a draft's | applied to the live town only | none names the first save |
+| SAME, Library mounted AFTER | the route reopens the save: `hydrateFromSave` of the stored row | held | the save's | the save's | own row only |
+THE CHAIR'S ADDED ROW (stored row changed by another device between the eviction and the sign-in: the person this page
+renamed, and in a second run a person this page never touched; each its own process):
+| Design | stored row after the commit | said |
+|---|---|---|
+| reopen WITHOUT re-reading the stored row (the live town kept; this seat's first build) | the other device's change OVERWRITTEN, both runs | the before and between edits "2 changes need attention"; the overwrite NOT said |
+| the product's own reopen (Library mounted after; hydrate from the stored row) | the other device's change KEPT, both runs; the AFTER edit stored | the same notice for the before and between edits (their review revision is the old one): said |
+| the give-back with NO Library mounted (ENGINE-CURE 9's road) | OVERWRITTEN, both runs | not said |
+RULED BY THE MEASURE, branch (1): the skip is NOT built (it was built, measured, and removed; plant E-52 plants it back
+and reds two arms). The Library's reopen is its own open. What the person then sees of the edits staged before and
+between: the detail opens on the stored row (the other device's change in it), the staged edits listed under it; at
+their commit, if the save changed while evicted, they fail with the product's own notice "2 changes need attention"
+(review again or discard), and if it did not, they commit to the save's own row.
+THE NO-LIBRARY ROW, NOT BUILT, named for the chair and the owner: the page's commit writes its whole town over the
+stored row with no revision check of its own; the same happens with no eviction at all when another device of the
+same account writes the row while this page is open. The base's own, on a road it already has.
+
+### The cure (memory only; nothing stored; nothing on the server; the wall between accounts not moved)
+- `src/store/evictedSaveMemory.js`: THE GIVE-BACK'S MARK `{ userId, saveId, townId }`, set by `markGivenBack` at the
+  end of the give-back; `takeGivenBackFor` ALWAYS spends it and returns the save id only for that account, that save id
+  held, that town; dropped by `forgetEvictedSave`, `rememberEvictedSave` and `takeEvictedSaveFor` (every road that
+  drops the memory, and the next sign-out or sign-in).
+- `src/store/authSlice.js`: `giveBackEvictedSave` marks after putting the id back.
+- `src/store/savedSettlementsHydration.js` `clearSavedSettlementsCache(set, nextOwnerId, { keepActiveSaveId })` and its
+  action `clearSavedSettlements(nextOwnerId, options)`: the id is kept only while it is that very id; every call
+  without the option is as before, to the character.
+- `src/hooks/useOwnerScopedSaves.js`: at each owner boundary the mark is spent; ONLY a boundary after the hook's
+  first (an owner change while mounted, never the mount) may keep, and then passes `{ keptSaveId }` to
+  `onOwnerBoundary`. Every other boundary calls exactly what it called before.
+- `src/components/SettlementsPanel.jsx`: `resetOwnerView` takes the kept id; once THIS boundary's list is loaded, the
+  save is reopened through the Library's own open (`setDetail({ ...match, saveData: match })`), only while the page
+  still holds that save's id; spent once.
+- `src/components/SettlementDetail.jsx`: NOT changed (the skip removed before commit).
+
+### Arms (`tests/ui/evictedSaveLibraryAcross.test.jsx`, new, 6) and plants (`tools/plants-ec10.mjs`, E-49 to E-59)
+Red first on the tip: arm 1 red on the measured defect (id null, detail closed, the rename never written); arm 2
+(added row) red with the cure absent (E-50) and with the rejected skip (E-52). The others green on the tip and shown to
+bite by their plants. Every plant restores its file byte for byte (sha checked).
+| # | Arm | Plants that red it |
+|---|---|---|
+| 1 | the same account, Library across: equals the control (id, route, detail open, staged edits the save's, the rename committed to the save's own row, no insert), the one ruled difference that the town is re-read from the stored row | E-50 (never kept), E-51 (kept, not reopened), E-52 (the skip) |
+| 2 | the stored row changed by another device while evicted: both its changes kept after the commit, the AFTER edit stored, the two staged edits failed and said ("2 changes need attention"), no insert | E-50, E-51, E-52 |
+| 3 | ANOTHER account, Library across: no id, detail closed, nothing of the first on screen, no write's row or arguments name the first save | (held by ENGINE-CURE 9's take: E-40) |
+| 4 | a sign-out asked for after the eviction, Library mounted: nothing given back | E-58 |
+| 5 | the Library mounted only after the sign-in, on the bare list: the mount empties the id as today | E-49 |
+| 6 | the mark: only that account, that save, that town; spent once; dropped by forget, remember and the next take; the clear keeps only that very id | E-53, E-54, E-55, E-56, E-57, E-59 |
+
+### Gates (each through `sh scripts/gate-tail.sh`)
+73 named files (ENGINE-CURE 9's 32, this unit's file, and every test that names the hook, the cache clear, the memory
+module or the detail view): all green but `moduleScopeCwdRatchet` A4 ("tests/build: 30 ... banked at 29"), untouched
+by this lane, the joiner's. `typecheck:ratchet` green (one new error in the hook cured by its JSDoc);
+`typecheck:domain:strict` green; eslint on the changed files clean. No stop met.

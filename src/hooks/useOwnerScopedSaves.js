@@ -16,6 +16,7 @@ import {
   isCurrentSavedSettlementsHydration,
   normalizeSavedSettlementsOwnerId,
 } from '../store/savedSettlementsHydration.js';
+import { takeGivenBackFor } from '../store/evictedSaveMemory.js';
 
 const EMPTY_SAVES = Object.freeze([]);
 
@@ -56,7 +57,8 @@ export function useEnsureSavedSettlementsLoaded(ownerId) {
  * Late list responses carry the store's owner/generation token, while the local
  * owner key prevents even a transient paint of the previous account.
  * @param {string|number|null|undefined} ownerId
- * @param {{onOwnerBoundary?:()=>void, onLoadError?:(error:unknown)=>void}} [options]
+ * @param {{onOwnerBoundary?:(boundary?:{keptSaveId:string})=>void, onLoadError?:(error:unknown)=>void}} [options]
+ *   `boundary.keptSaveId` is passed only when the eviction's give-back kept the save (unit B3-2).
  */
 export function useOwnerScopedSaves(ownerId, { onOwnerBoundary, onLoadError } = {}) {
   const owner = normalizeSavedSettlementsOwnerId(ownerId);
@@ -68,6 +70,10 @@ export function useOwnerScopedSaves(ownerId, { onOwnerBoundary, onLoadError } = 
   const saves = library.owner === owner ? library.rows : EMPTY_SAVES;
   const [savesLoading, setSavesLoading] = useState(true);
   const ownerRef = useRef(owner);
+  // Unit B3-2 (ENGINE-CURE 10): whether this hook has crossed an owner boundary before. Only a
+  // boundary run AFTER the first (an owner change while mounted, never the mount itself) may keep
+  // a save the eviction's give-back has just put back.
+  const boundarySeenRef = useRef(false);
 
   useEffect(() => {
     ownerRef.current = owner;
@@ -135,11 +141,23 @@ export function useOwnerScopedSaves(ownerId, { onOwnerBoundary, onLoadError } = 
 
   useEffect(() => {
     let cancelled = false;
+    // THE EVICTION'S GIVE-BACK (unit B3-2, ENGINE-CURE 10): the same account signing in again in
+    // this tab has just been given back the save open on screen; its mark is spent here, at this
+    // hook's first boundary after it, whatever it answers. It keeps the id only on an owner change
+    // while mounted, for that account, that save and that town (evictedSaveMemory.takeGivenBackFor).
+    // Every other boundary, any other owner's above all, clears exactly as it always has.
+    const atBoundary = useStore.getState();
+    const keptSaveId = boundarySeenRef.current
+      ? takeGivenBackFor({ ownerId: owner, activeSaveId: atBoundary.activeSaveId, townId: atBoundary.settlement?.id })
+      : takeGivenBackFor();
+    boundarySeenRef.current = true;
     /* eslint-disable react-hooks/set-state-in-effect -- owner boundary starts a new cache load */
-    clearSavedSettlements(owner);
+    if (keptSaveId == null) clearSavedSettlements(owner);
+    else clearSavedSettlements(owner, { keepActiveSaveId: keptSaveId });
     setLibrary({ owner, rows: EMPTY_SAVES });
     setSavesLoading(true);
-    onOwnerBoundary?.();
+    if (keptSaveId == null) onOwnerBoundary?.();
+    else onOwnerBoundary?.({ keptSaveId });
     /* eslint-enable react-hooks/set-state-in-effect */
 
     const hydration = captureSavedSettlementsHydration(useStore.getState(), owner);

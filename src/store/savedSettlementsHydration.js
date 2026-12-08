@@ -79,8 +79,12 @@ export function commitSavedSettlementsHydration(set, settlements, hydration = nu
  *
  * Passing nextOwnerId crosses an auth boundary; omitting it preserves the
  * current cache owner for an ordinary same-session refresh.
+ *
+ * `keepActiveSaveId` (ENGINE-CURE 10, unit 1) is passed by the Library's list hook ONLY for a save
+ * the eviction's give-back has just put back for the same account (evictedSaveMemory.takeGivenBackFor):
+ * the id is kept only while it is still that very id. Every other call clears it, as always.
  */
-export function clearSavedSettlementsCache(set, nextOwnerId = undefined) {
+export function clearSavedSettlementsCache(set, nextOwnerId = undefined, { keepActiveSaveId = null } = {}) {
   set(state => {
     state.savedSettlements = [];
     state.savedSettlementsLoaded = false;
@@ -90,6 +94,9 @@ export function clearSavedSettlementsCache(set, nextOwnerId = undefined) {
     }
 
     state.savedSettlementsHydrationGeneration += 1;
-    state.activeSaveId = null;
+    if (keepActiveSaveId == null || state.activeSaveId == null
+      || String(state.activeSaveId) !== String(keepActiveSaveId)) {
+      state.activeSaveId = null;
+    }
   });
 }

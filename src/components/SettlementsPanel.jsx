@@ -258,7 +258,12 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const [reactivatingId, setReactivatingId] = useState(null);
   const [reactivationError, setReactivationError] = useState(null);
   const [persistenceError, setPersistenceError] = useState(null);
-  const resetOwnerView = useCallback(() => {
+  // Unit B3-2 (ENGINE-CURE 10): the save the eviction's give-back kept at this owner boundary
+  // (useOwnerScopedSaves passes it only for the same account, that save, that town), to reopen once
+  // the list holds it, exactly as the page held it before the eviction. Any other boundary: null.
+  const reopenGivenBackRef = useRef(null);
+  const resetOwnerView = useCallback((boundary) => {
+    reopenGivenBackRef.current = boundary?.keptSaveId ?? null;
     setDetail(null);
     setDeleteId(null);
     setPersistenceError(null);
@@ -411,6 +416,23 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pendingFocusId, savesLoading, shelfSaves]);
+
+  // Unit B3-2 (ENGINE-CURE 10): reopen the given-back save once the list holds it, ONLY while the
+  // page still holds that save's id, through the Library's own open: the detail re-reads the STORED
+  // row (another device of the same account may have changed it while this page was evicted, and
+  // nothing it wrote may be overwritten without a word); the edits staged on the page stay the
+  // save's and meet the review check at their commit. Spent once, whatever it finds.
+  useEffect(() => {
+    const keptId = reopenGivenBackRef.current;
+    // Wait for THIS boundary's own list (the render's flag can still be the previous owner's).
+    if (keptId == null || savesLoading || useStore.getState().savedSettlementsLoaded !== true) return;
+    reopenGivenBackRef.current = null;
+    const match = shelfSaves.find(s => String(s.id) === String(keptId));
+    if (!match || !isSaveActive(match) || detail) return;
+    if (String(useStore.getState().activeSaveId ?? '') !== String(keptId)) return;
+    setDetail({ ...match, saveData: match });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savesLoading, shelfSaves]);
 
   // ── URL ↔ detail sync (path routing, /settlements/:id) ───────────────────
   // Two one-directional effects keep the address bar and the open detail

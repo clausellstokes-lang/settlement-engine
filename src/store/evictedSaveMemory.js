@@ -26,6 +26,15 @@
 let memory = null;
 
 /**
+ * THE GIVE-BACK'S MARK (ENGINE-CURE 10, unit 1): set by the give-back itself, read once by the
+ * Library's own list hook (useOwnerScopedSaves), whose owner-boundary clear at the sign-in would
+ * otherwise empty the save id just given back. Memory only; spent at its first read whatever it
+ * answers; dropped by every road that drops the memory above.
+ * @type {{ userId:string, saveId:string, townId:string } | null}
+ */
+let givenBack = null;
+
+/**
  * Remember the save the town on screen belongs to. Called by the auth listener's SIGNED_OUT
  * branch while the eviction flag is up, BEFORE the auth is cleared. Anything missing (no account,
  * no save, a town without its own id) remembers nothing: the give-back fails closed.
@@ -34,6 +43,7 @@ let memory = null;
  */
 export function rememberEvictedSave({ userId, saveId, townId, revision = null } = {}) {
   memory = null;
+  givenBack = null;
   if (userId == null || saveId == null || townId == null) return;
   if (String(userId) === '' || String(saveId) === '' || String(townId) === '') return;
   memory = {
@@ -47,6 +57,7 @@ export function rememberEvictedSave({ userId, saveId, townId, revision = null } 
 /** Drop the memory (a road that leaves the town; a sign-out the person asked for). */
 export function forgetEvictedSave() {
   memory = null;
+  givenBack = null;
 }
 
 /**
@@ -59,11 +70,40 @@ export function forgetEvictedSave() {
 export function takeEvictedSaveFor({ userId, townId, activeSaveId } = {}) {
   const m = memory;
   memory = null;
+  givenBack = null;
   if (!m) return null;
   if (userId == null || String(userId) !== m.userId) return null;
   if (townId == null || String(townId) !== m.townId) return null;
   if (activeSaveId != null) return null;
   return m;
+}
+
+/**
+ * Mark the save just given back (called by the give-back once it has put the id back), for the
+ * Library's list hook to read at its next owner boundary.
+ * @param {{ userId:string, saveId:string, townId:string }} back
+ */
+export function markGivenBack({ userId, saveId, townId }) {
+  givenBack = { userId: String(userId), saveId: String(saveId), townId: String(townId) };
+}
+
+/**
+ * Spend the give-back's mark at the Library's owner boundary. Always drops it; returns the save's
+ * id only when the boundary is for the account that was given the save back, the page holds that
+ * very save's id, and the town on screen is the same town. Any other case returns null, and the
+ * boundary clears as it always has.
+ *
+ * @param {{ ownerId?:unknown, activeSaveId?:unknown, townId?:unknown }} now
+ * @returns {string|null}
+ */
+export function takeGivenBackFor({ ownerId, activeSaveId, townId } = {}) {
+  const g = givenBack;
+  givenBack = null;
+  if (!g) return null;
+  if (ownerId == null || String(ownerId) !== g.userId) return null;
+  if (activeSaveId == null || String(activeSaveId) !== g.saveId) return null;
+  if (townId == null || String(townId) !== g.townId) return null;
+  return g.saveId;
 }
 
 /** For tests and measures only: whether a memory is held (never its contents). */
