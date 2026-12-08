@@ -733,3 +733,53 @@ NOT READ: the ratchet's `tests/build` count the chair expects to fall by one (th
 (and after (6)) `src/components/AccountPage.jsx` does not mount `AccountPreferencesSection` (line 510 a comment only; no `src` file imports it). CONFIRMED.
 
 ## JOINER 12 CLOSED, SECOND (written 21:17Z): the join's tip after (6) is the merge 8b1a832543 + this STATE. Units beyond (6) are a JOINER 13's.
+
+## JOINER 13 (the seventeenth chair's joiner seat; START-JOINER-9's rules, with the chair's prompt of 2026-12-08 ~21:30Z, which wins where they differ)
+
+Seated 2026-12-08 21:35 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (the container's stale local branch);
+fast-forwarded the same minute, tree clean, to the remote tip and the prompt's base **be48e037e3faa304a1d468331358c342d1ddeec4**. Set up: `npm ci`.
+Units: (1) About and the Roadmap at 460a7560f; (2) the ground's unit 1b at 947dc07ca; then more by message. Runs by name only, no directory whole.
+
+### UNIT (1): ABOUT AND THE ROADMAP PAGE (written 21:43Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 21:39Z) |
+|---|---|---|---|---|
+| SITE-PAGE ABOUT (closed BUILT) | site-page-about @ **460a7560f8** (= its remote tip) | **cb61524ef0** | 2, both append-only, both sides kept (below); `src/config/pageBackgrounds.js` AUTO-MERGED | 37 files by name, 799 passed, 8 failed, 7 skipped (814); 32 of 37 green |
+- **`scripts/mutation-coverage-manifest.json`**: the join's `siteGrammarSheet` row and the lane's `aboutGrammar`, `roadmapGrammar` rows, all three kept; parses.
+- **`scripts/mutation-sweep.sh`**: the join's plant 169 (site grammar's sheet) and the lane's plants 169, 170 (About, the Roadmap), all kept, the
+  join's first; `bash -n` clean. Both sides numbered a plant 169 in the comment: the two 169s stand as each lane wrote them (a comment number; NAMED, not renumbered).
+- **`src/config/pageBackgrounds.js`** (auto-merged, no conflict): the join's mechanism (unit 1a, an entry may list its pages) is whole, untouched; the lane adds
+  `'about', 'roadmap'` to `WASH_NAMES` and two `VIEW_GROUNDS` entries (`about-what-this-is`, `roadmap`), nothing else. The lane's outlines are their own files.
+- The merge commit's tree equals `git merge-tree` of the two tips but for the six conflict-marker lines (the hook's eslint changed nothing).
+- `node scripts/generate-wash-outlines.mjs --check`: exit 0, "[wash outlines] OK: 4 outline(s) are the generator's own (terms, privacy, about, roadmap)".
+The 37: the lane's `tools/gates.txt` (34: its STATE's gates), plus the seven of the prompt, the manifest test, the kill list's test
+(`tests/design/deepCraftKillList.test.js`), the anchor walker and `phoneChromeFloor.census`. Green among them: `viewPages` 265, `viewGrounds` 43,
+`pageBackgrounds` 13, `washOutlines` 9, `washWrapper` 12, `viewPageGround` 6, `siteGrammarSheet` 13 (2 skipped); the lane's arms `aboutGrammar` 5 of 5,
+`roadmapGrammar` 4 of 4, `aboutSplit` 36, `aboutManifesto` 6, `roadmapLedger` 7, `doorsGuideAboutManifesto`, `doorsGuideSites`, `doorSites.walker`;
+**the kill list 4 of 4, green**. The five reds, none added by the merge:
+| file | after (1) | JOINER 12 (after its (6)) | class |
+|---|---|---|---|
+| `tests/lint/mutationCoverageManifest.test.js` TOTALITY 1/10 | 1 missing: `tests/copy/wordsBuildC.pins.test.js` | the same 1 | LANE C (with a seat) |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` 1/9 | 6 files: `washOutlines` L79, 80; lane C's five (`accountMenuRows` L167, `accountSeatTransferPanelSilent` L32, `copy.test.js` 4 of ceiling 3, `phantomQuota` L231, `rootCardProduction` L65) | the same 6 | GROUND (1) and LANE C (5) |
+| `tests/lint/observedShapeReaders.walker.test.js` 2/47 | reads 2197 -> 2198, violations 0 -> 1 | the same | the BASE's |
+| `tests/property/dossierProseManifest.test.js` 3/20 | drift corpus, drift arm, mixed-pool arm (213 against 214) | not run | the BASE's: run alone at be48e037e3 (detached scratch worktree, node_modules linked): 3 failed of 20, the same three (About's STATE names it its base's) |
+| `tests/components/phoneChromeFloor.census.test.js` 1/9 | 17 rows | 14 rows | THE OWNER'S SIGNING: the 14 stand; 3 NEW, About's (rows below) |
+PHONE CENSUS, NEWLY MOVED (added to JOINER 12's table; NOTHING re-recorded):
+| route | row | recorded | measured | moved by |
+|---|---|---|---|---|
+| /about/what-this-is | floored | 6 | 3 | SITE-PAGE ABOUT (460a7560f8) |
+| /roadmap | files | 6 | 4 (COLLAPSED) | SITE-PAGE ABOUT |
+| /roadmap | floored | 3 | 1 | SITE-PAGE ABOUT |
+CONFIRMED.
+
+### UNIT (2): THE GROUND'S UNIT 1b AND ITS WALKER CURE (written 21:47Z; pushed 21:51Z, its sha sent the same minute)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 21:47:30Z) |
+|---|---|---|---|---|
+| SITE-GROUND 5 unit 1b + 3b remainder | site-ground @ **947dc07ca3** (the named sha, NOT the branch's tip: bd50d18cc generate names its pages, 947dc07ca the anchor cure) | **a87d69e4c0** | none (merge-tree dry run clean; the merge); 5 files: `pageBackgrounds.js`, `washOutlines.test.js`, `viewPageGround.test.jsx`, `viewPages.test.js`, the lane's STATE | 9 files by name, 401 passed, 2 failed, 2 skipped (405); 7 of 9 green |
+- `git diff --stat 53d40850b7 HEAD -- src/App.jsx`: EMPTY (0 lines). `src/config/pageBackgrounds.js` after: About's `WASH_NAMES` and its two
+  `VIEW_GROUNDS` entries stand beside the ground's change. `node scripts/generate-wash-outlines.mjs --check`: exit 0, "4 outline(s) are the generator's own (terms, privacy, about, roadmap)".
+- The seven of unit (1), GREEN: `viewPages` 283 (265 after (1): +18), `viewPageGround` 12 (6: +6; the lane's 24 new arms), `viewGrounds` 43,
+  `pageBackgrounds` 13, `washOutlines` 9, `washWrapper` 12, `siteGrammarSheet` 13 (2 skipped).
+- **The anchor walker** 1/9 red: `tests/build/washOutlines.test.js` GONE from its list (GROUND's red CURED); lane C's five remain (`accountMenuRows`
+  L167, `accountSeatTransferPanelSilent` L32, `copy.test.js` 4 of ceiling 3, `phantomQuota` L231, `rootCardProduction` L65): a seat has them.
+- `phoneChromeFloor.census` 1/9: the same 17 rows as after (1); none newly moved.
+CONFIRMED.

@@ -548,16 +548,38 @@ state, after a network answer). So by the address and the store alone they are O
 
 1. An entry of `VIEW_GROUNDS` is a ground for the whole view, `'<view>': { wash, width }`, or a ground per page:
    `'<view>': { pages: { '<page>': { wash, width }, ... } }`. A page not named keeps today's ground, field for field.
-2. `viewPage({ view, params, search })` (exported, pure, `src/config/pageBackgrounds.js`) names the page from the
-   address alone: `gallery`: `list`, `hub`, `frame` (a frame, the players' link and a dead address share it);
-   `compendium`: `hub`, `section`, `entry`, `custom`. Every other view: `null` (list it whole).
-3. App.jsx passes the route's `params` and `window.location.search` at both calls; the first render decides.
-4. The painting fields stay today's; only `ground`, `washName` and `width` change for a named page.
+2. `viewPage({ view, params, search, wizardMode, settlement })` (exported, pure, `src/config/pageBackgrounds.js`)
+   names the page: `gallery`: `list`, `hub`, `frame` (a frame, the players' link and a dead address share it);
+   `compendium`: `hub`, `section`, `entry`, `custom` (both from the address alone); `generate` (AMENDED, SITE-GROUND 5,
+   unit 1b), from the store: `first` (no mode, no settlement: the first screen), `basic` and `advanced` (the mode's
+   form, its busy state included), `settlement` (a settlement in the store: the wait and a made settlement, whatever
+   the mode); a mode the UI cannot reach (`custom`) names no page. Every other view: `null` (list it whole).
+3. App.jsx passes the route's `params` and `window.location.search` at both calls, and the two store values it already
+   reads (`wizardMode`, `settlement` as a boolean); the first render decides. No new subscription.
+3a. THE FLOW GUARD (unit 1b): a page of the generation flow (`basic`, `advanced`, `settlement`) takes the wash ONLY
+   where a `pages` entry names it; a whole-view entry `generate: { wash, width }` washes `first` alone and never the flow.
+4. The painting fields stay today's; only `ground`, `washName` and `width` change for a named page. Under a form that
+   means the MODE'S OWN SCENE (thorpe, village), with `is-flow` kept: the wrapper is `parchment-bg page-bg is-flow
+   page-wash`, and siteWash.css's veil (0.62) replaces the flow's 0.49/0.56 by its stronger selector.
 5. Held by `tests/config/viewPages.test.js` (names; a named page washed, every other today's; every listed page a
    name `viewPage` returns; the equality arm over every address, `viewPages.today.json`) and
    `tests/components/viewPageGround.test.jsx` (App's first render). Run both by name with the recipe's gates.
 6. EXAMPLE, the Gallery's list alone on the wash, its frames on today's ground:
    `gallery: Object.freeze({ pages: Object.freeze({ list: Object.freeze({ wash: 'gallery', width: 'working' }) }) }),`
+7. WHAT CREATE'S LANE DOES WHEN IT LISTS ITS TWO FORMS (unit 1b; this lane adds no entry):
+   (a) add the outline name `create` to `WASH_NAMES` (the paper's outline only, never a painting), run
+       `node scripts/generate-wash-outlines.mjs` and its `--check`, and import `src/styles/wash/wash-create.css` with
+       the grammar's two sheets in the form's own module (never the landing's first paint);
+   (b) list the forms BY THEIR PAGES, never the view whole:
+       `generate: Object.freeze({ pages: Object.freeze({ basic: Object.freeze({ wash: 'create', width: 'working' }),
+       advanced: Object.freeze({ wash: 'create', width: 'working' }) }) }),` (`first` and `settlement` keep today's
+       ground; a later lane names them in the same entry if the owner rules it);
+   (c) MOVE THE FORM'S OWN COLUMN INTO THE SHEET: with the wash on, main loses its padding, so the form's column
+       (GenerateWizard's PAGE_MAX box with `padding: SP.xl 0`) is carried by `.sg` and its `sg-sheet`, not by main;
+   (d) run `tests/config/viewPages.test.js` (its `ADDRESS_OF.generate` keys are held against the entry) and
+       `tests/components/viewPageGround.test.jsx` by name, with the recipe's gates;
+   (e) FOR THE OWNER, one line: the sample's pictures showed Create's forms over the first screen's painting; the
+       product keeps the chosen mode's scene under them.
 
 ### UNIT 1a, BUILT: a ground for one page within a view
 
@@ -673,3 +695,56 @@ RESUME PLAN, in the chair's order:
    --width 1440|390 --runs 3`, base ef60705866 beside tip, ALONE on the machine: STOP if dropped frames pass twice the
    base's worst); part 3's gates by name (`npx vitest run $(cat <tools>/gates.txt)`, base beside tip); then
    `git fetch origin lane/fourth-join-2026-12-06`, merge its tip (692d26669e when last fetched), gates again, say its sha.
+
+## SITE-GROUND 5
+
+`git rev-parse HEAD` = f4f458a8c7dc3a44e06172ba24a8d7cf85c784ad (2026-12-08 21:15 UTC; the container's checkout stood
+at 91ebd67cfb, fast-forwarded to the lane's tip before any change; `npm ci` first, the container had no node_modules).
+
+### UNIT 1b, BUILT: `generate`'s four pages and the flow guard (as ruled; no entry added)
+
+`src/config/pageBackgrounds.js` alone: `viewPage` takes `wizardMode` and `settlement` and names `generate`'s pages
+(`settlement` if a settlement is in the store; else `first` with no mode; else `basic` / `advanced`; a `custom` mode
+names none: THIS SEAT'S CALL, vetoable: the ruling names four pages and `custom` is not reachable in the UI, so it
+keeps today's ground under any entry); `resolveViewBackground` passes both to it and holds THE FLOW GUARD
+(`const entry = listed && (listed.pages || !today.isFlow) ? listed : null`). The painting fields are `today`'s for every
+page. `src/App.jsx` UNCHANGED: its two calls already pass `wizardMode` and `settlement: hasSettlement` (0 lines; the
+ceiling is not approached). No new subscription. Typecheck ratchet OK (167, ceiling 167); eslint clean on the 3 files.
+THE ARMS (`tests/config/viewPages.test.js`, `tests/components/viewPageGround.test.jsx`, 24 new):
+the names under the five store states of the table and a settlement made in each form's mode (7) and a store value
+naming no page of another view (1); THE FLOW GUARD under `{ pages: { basic, advanced } }` (the two forms washed over the
+table's painting fields; `first`, `custom` and `settlement` field for field) and under a whole-view entry (`first`
+washed; the four flow states field for field) (10); App's first render at both widths with the mode `basic` (washed,
+`parchment-bg page-bg is-flow page-wash`, the painting thorpe), no mode (today, `create`) and a made settlement
+(today, `is-flow`) (6). The equality table `viewPages.today.json` UNCHANGED and green (240 rows); its arm and the
+"every entry listed by its pages" arm now read the store state with the address (`ADDRESS_OF` keys are table keys:
+`generate`'s four pages share `/create`).
+RED FIRST, CONFIRMED on f4f458a8c7 (the arms written, the source not): 11 of 295 red (6 names, the two forms under
+`pages`, `ADDRESS_OF`, App's mode `basic` desk and phone). GREEN after: 295/295.
+THE PLANTS, CONFIRMED (sha256 of `pageBackgrounds.js` 70b062fd0c720490 before = after, 295/295 restored):
+A, the guard dropped (`const entry = listed;`): 4 red, the whole-view entry washing `basic`, `advanced`, `custom`,
+`null/true`. B, a settlement named by its mode (`if (settlement && !wizardMode)`): 4 red (`basic/true`,
+`advanced/true`, App's made settlement desk and phone). C, the guard over-strict (the base's `!today.isFlow`): 4 red
+(the two forms under `pages`, App's mode `basic` desk and phone).
+THE LANE'S SEVEN FILES by name (viewGrounds, pageBackgrounds, washWrapper, washOutlines, siteGrammarSheet, viewPages,
+viewPageGround): base f4f458a8c7 358 passed 2 skipped, tip 382 passed 2 skipped (the 24 new arms; both run here, the base in a detached worktree).
+"HOW A VIEW LISTS ITS PAGES" AMENDED: items 2, 3, 3a, 4 and 7 (what Create's lane does).
+
+
+### UNIT 3b'S REMAINDER, BUILT: the walker's red on washOutlines.test.js cured in the test
+
+`tests/lint/negativeAssertionAnchor.walker.test.js` on bd50d18cc: red, naming only `tests/build/washOutlines.test.js`
+"2 un-anchored negative assertion(s) at line(s) 79, 80 (frozen ceiling 0)" (78-79 before unit 3b's import moved them).
+CURE, in the test only, by the walker's own form (`tests/helpers/anchoredNegatives.js`):
+`expectAbsentWithAnchor(code, '!important', '--wash-mask: url()', ...)` (the anchor is the mask's declaration as the
+same read and strip leave it), and the colour check as a selection over each declaration's kind
+(`expectAbsentWithAnchor(kinds, 'colour', 'plain', ...)`, a kind being `colour` when the value names a hex or rgb
+colour). No roster row added, no ceiling raised. AFTER: the walker and the file 16/16 (9 + 7); eslint clean.
+THE BITE, BEFORE AND AFTER (plants on `src/styles/wash/wash-terms.css`, sha256 db96d4a9fdd93c23 before = after):
+I, `!important` in a declaration: before, the law arm red (`not to match /!important/`); after, red
+(`EXCLUSION [wash-terms]`). II, `color: #123456` outside the mask: before red (`not to match /#[0-9a-f]...`); after
+red (`EXCLUSION [wash-terms: no colour outside its mask]`). III, the mask's declaration stripped away (the drift a
+bare negative survives): BEFORE, the law arm GREEN (2 passed, run on f4f458a8c7 in a detached worktree: the vacuity
+the walker names); AFTER, red (`LIVENESS ANCHOR [wash-terms]`). In each plant the two `--check` arms red as well (a
+typed file is not the generator's own). The module-scope ratchet's A4 row (`tests/build` 30 against 29) is
+`tests/build/accountGalleryLazy.test.js` (DOORS 14), not this lane's: said to the chair, not cured here.
