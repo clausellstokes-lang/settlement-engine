@@ -21,7 +21,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { FS, ELEV, PARCH_100, INK, BODY, GOLD, GOLD_DEEP, sans, serif_ } from '../theme.js';
+import { FS, ELEV, PARCH_100, INK, BODY, GOLD, GOLD_DEEP, GOLD_TXT, sans, serif_ } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { flag } from '../../lib/flags.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
@@ -78,7 +78,7 @@ export default function HelpPopover({ topic, label = 'Help' }) {
         onClick={handleToggle}
         aria-label={`${label}: ${title || topic}`}
         aria-expanded={open}
-        style={{ minWidth: 0, padding: '0 6px', fontWeight: 800, color: GOLD_DEEP }}
+        style={{ minWidth: 0, padding: '0 6px', fontWeight: 800, color: GOLD_TXT /* the mark's ink: the ruled gold-800 */ }}
       >
         ?
       </Button>

@@ -15,7 +15,7 @@
  * @param {{ text: string, label?: string }} props
  */
 import { useEffect, useRef, useState } from 'react';
-import { BORDER_STRONG, CARD, FS, GOLD_DEEP, INK, sans } from '../theme.js';
+import { BORDER_STRONG, CARD, FS, GOLD_DEEP, GOLD_TXT, INK, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { slugify } from '../../kernel/slugify.js';
@@ -64,7 +64,8 @@ export default function InfoPill({ text, label = 'What this shows' }) {
           width: mobile ? 24 : 20, height: mobile ? 24 : 20, padding: 0, border: 'none',
           // the ring: a painted circle with a one-pixel gold edge, transparent beyond it
           background: `radial-gradient(circle at center, ${CARD} 0 42%, ${GOLD_DEEP} 42% 50%, transparent 52%)`,
-          color: GOLD_DEEP, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800,
+          // the mark's ink: the ruled gold-800 (GOLD_TXT, 6.87 to 1 on paper; GOLD_DEEP was 4.35)
+          color: GOLD_TXT, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800,
           lineHeight: 1, cursor: 'help', WebkitTapHighlightColor: 'transparent',
         }}
       >
