@@ -40,8 +40,8 @@ import { proseFontSize } from '../../design/proseScale.js';
 // reads it as it always did, and it is split around the words that become the link, the
 // house's pattern for one string with an element inside it (components/edit/FreeField.jsx,
 // `t('edit.field.uncovered').split('{chars}')`). The link's words are the sentence's own.
-const EMPTY_LINE = 'Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.';
-const LIBRARY_WORDS = 'your library';
+const EMPTY_LINE = 'Open a settlement from the Library to show it here.';
+const LIBRARY_WORDS = 'the Library';
 const [EMPTY_BEFORE, EMPTY_AFTER] = EMPTY_LINE.split(LIBRARY_WORDS);
 
 const AUDIENCE_OPTIONS = [
@@ -59,7 +59,7 @@ function DossierSummary({ view, audience }) {
   const institutions = Array.isArray(view.institutions) ? view.institutions.length : 0;
   const npcs = Array.isArray(view.npcs) ? view.npcs.length : 0;
   return (
-    <Card title="Dossier" kicker={audience === 'player' ? 'What the table sees' : 'At a glance'}
+    <Card title="Dossier"
       actions={audience === 'player' ? <Badge tone="info" size="sm">Player-safe</Badge> : null}>
       <div style={{ fontFamily: serif_, fontSize: FS.xl, color: INK, marginBottom: SP.xs }}>{name}</div>
       <div style={{ display: 'flex', gap: SP.md, flexWrap: 'wrap', fontFamily: sans, fontSize: FS.sm, color: BODY }}>
@@ -90,16 +90,14 @@ export default function DmScreen() {
   return (
     <Page>
       <PageHeader
-        eyebrow="At the table"
         title="The DM Screen"
-        subtitle="Your letter, your dossier, and the two faces of the table."
         actions={<Segmented options={AUDIENCE_OPTIONS} value={audience} onChange={setAudience} ariaLabel="Screen audience" />}
       />
 
       {!settlement && (
-        <Card title="Open a settlement" kicker="Nothing on the table yet">
+        <Card title="Open a settlement">
           {/* ONE LINK (site defects B, P28, 2026-12-06): the card named the library and gave
-              no way there. "your library" is the link, no word added, in the paragraph's own
+              no way there. "the Library" is the link, no word added, in the paragraph's own
               ink and underlined; a plain click navigates in place. */}
           <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: 0 }}>
             {EMPTY_BEFORE}

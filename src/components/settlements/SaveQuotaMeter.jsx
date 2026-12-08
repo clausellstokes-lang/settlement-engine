@@ -83,7 +83,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
           // hand-typed 3. `max` is this viewer's own cap and is 0 for anon, so it
           // cannot be the source of the promise being made about an account.
           <span data-testid="quota-label" style={{ color: BODY }}>
-            <strong style={{ color: INK }}>Sign in free</strong> to save up to {FREE_SAVE_LIMIT} settlements and keep them across sessions.
+            <strong style={{ color: INK }}>Sign in free</strong> to save up to {FREE_SAVE_LIMIT} settlements.
           </span>
         ) : isPremium ? (
           <span data-testid="quota-label" style={{ color: BODY }}>
@@ -91,10 +91,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
           </span>
         ) : (
           <span data-testid="quota-label" style={{ color: BODY }}>
-            <strong style={{ color: INK }}>{Math.max(0, max - used)} of {max} saves</strong> left on {getTierDisplayName(tier)}
-            {used >= max && (
-              <strong style={{ color: swatch.danger, marginLeft: 6 }}>· at cap</strong>
-            )}
+            <strong style={{ color: INK }}>{Math.max(0, max - used)} of {max} saves</strong> left on {getTierDisplayName(tier)}.
           </span>
         )}
       </div>

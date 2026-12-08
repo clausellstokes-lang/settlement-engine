@@ -186,7 +186,7 @@ describe('U5: the frozen export carries the DM\'s authored rites, and nothing li
       const [settlementArg] = await mountFrozenCardAndExport(save);
       expect(settlementArg).toBe(save);
       expect(screen.getByRole('button', { name: /Export PDF/i }).getAttribute('title'))
-        .toBe('Export this settlement as a PDF, yours to keep even while frozen.');
+        .toBe('Export this settlement as a PDF.');
     }
     // the fact that made the old clause false: a lit save's export prints none of the DM's rites
     expect(dmRitesChapterVisible({ variant: 'canon_dossier', lit: true, dmRites: CUSTOM.length })).toBe(false);

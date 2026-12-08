@@ -122,7 +122,7 @@ export function useLibraryBulkSelect({
       // recoverable error and KEEP the selection so the user can retry — do not
       // clear() on the failure path.
       console.error('[useLibraryBulkSelect] export failed:', error);
-      setExportError('That export could not be created. Try again, or export settlements individually.');
+      setExportError('That export could not be created. Try again.');
       return;
     }
     clear();

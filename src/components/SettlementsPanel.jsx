@@ -760,9 +760,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           'New settlement' — lives here so the first click lands on the GM's
           own creation task. */}
       <PageHeader
-        eyebrow="Your settlements"
         title="Library"
-        subtitle="Your saved settlements and campaigns. Reopen a town or export a dossier for the table."
+        subtitle="Your saved settlements and campaigns."
         actions={<Button variant="primary" size="md" icon={<Plus size={16}/>} onClick={() => onNavigate?.('generate')}>New settlement</Button>}
       />
 

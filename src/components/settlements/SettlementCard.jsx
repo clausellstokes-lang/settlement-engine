@@ -360,7 +360,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     column keeps its width. */}
                 <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => onNavigate?.('pricing')}
                   style={{ padding:'6px 10px', fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>
-                  Free a slot or Upgrade
+                  Free a slot or upgrade
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
               </div>
@@ -498,7 +498,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 icon={<Unlock size={12}/>}
                 title={canReactivate ? 'Reactivate this retained settlement' : undefined}
               >
-                {reactivatingId === s.id ? 'Restoring...' : 'Reactivate'}
+                {reactivatingId === s.id ? 'Reactivating…' : 'Reactivate'}
               </Button>
               {/* AUDIT-2.2 — read-only extraction, always available on a frozen
                   save even without an active plan. Subordinate to the gold
@@ -513,7 +513,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   disabled={exportBusy}
                   busy={exportBusy}
                   icon={<FileText size={12}/>}
-                  title="Export this settlement as a PDF, yours to keep even while frozen."
+                  title="Export this settlement as a PDF."
                 >
                   {exportBusy ? 'Exporting…' : 'Export PDF'}
                 </Button>
