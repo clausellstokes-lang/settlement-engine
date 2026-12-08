@@ -717,3 +717,19 @@ anchor files and its manifest row `wordsBuildC.pins`; GROUND's `washOutlines` an
 final tree: the phone census's 14 rows above. LEFT AT THE FINAL TREE (the joiner's): proseNumerics' re-key, the doc counts 215/217, the
 sovereignty census (named), the four parity pins at the rebuild, the legal version stamp. NOTED: SITE-DEFECTS D's tip carries P39 only (its
 STATE: "the Account page is untouched").
+
+### UNIT (6): THE GROUND'S LANE, AFTER THE CLOSE (the chair's messages of 21:01Z to 21:13Z, read 21:17Z; written 21:17Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 21:17:24Z) |
+|---|---|---|---|---|
+| SITE-GROUND (closed) | site-ground @ **f4f458a8c7** (the chair's last word; it holds 2091b27206 and 0b9df42f3) | **8b1a832543** | none; auto-merged `src/App.jsx`, `PrivacyPage.jsx`, `TermsPage.jsx` (each +1 line: the legal stylesheet's import; no printed literal moved, unit (1)'s row stands); `scripts/mutation-coverage-manifest.json` parses | 9 files by name, 375 passed, 2 failed, 2 skipped (379); 7 of 9 green |
+By name BEFORE (abf124ea21; `viewPages` and `viewPageGround` absent there): 7 files, 2 red (the manifest, the anchor walker). AFTER: `tests/config/viewPages.test.js`,
+`tests/components/viewPageGround.test.jsx`, `tests/config/viewGrounds.test.js`, `tests/config/pageBackgrounds.test.js`, `tests/components/washWrapper.test.jsx`,
+`tests/build/washOutlines.test.js`, `tests/design/siteGrammarSheet.test.js` GREEN; `node scripts/generate-wash-outlines.mjs --check` exit 0 before and
+after ("2 outline(s) are the generator's own (terms, privacy)"); the five legal tests 25 of 25. The two reds:
+- `tests/lint/mutationCoverageManifest.test.js` TOTALITY: `siteGrammarSheet` now has its row (GROUND's red CURED); `tests/copy/wordsBuildC.pins.test.js`
+  is still missing (LANE C's).
+- `tests/lint/negativeAssertionAnchor.walker.test.js`: `washOutlines.test.js` still 2 (now lines 79, ...; the ground's next seat), and lane C's five, as above.
+NOT READ: the ratchet's `tests/build` count the chair expects to fall by one (the file not named to this seat). THE ACCOUNT CONTROL: at abf124ea21
+(and after (6)) `src/components/AccountPage.jsx` does not mount `AccountPreferencesSection` (line 510 a comment only; no `src` file imports it). CONFIRMED.
+
+## JOINER 12 CLOSED, SECOND (written 21:17Z): the join's tip after (6) is the merge 8b1a832543 + this STATE. Units beyond (6) are a JOINER 13's.
