@@ -169,6 +169,12 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | REBUILD-GUARD 3 | session_019yED1NwLAKvbDjqUWU1yKB |
 | DOORS 19 | session_019yED1PHufVMnkUbKUHdyfp | seated 18:23 UTC on 42626583b7 (T-36); its units in the order 2, 1, 3, 5, 4 |
 | WORDS CHECK B | session_019yED1NHNeLKybLfuzkmR9R | seated 18:34 UTC on the words lane B at 7e8993ff8f (T-37) |
+| DOORS 20 (T-38) | session_019yED1Q42muA95iEbuZauzG, `lane/doors-cures-b-2026-12-08` from 42626583b7 |
+| WORDS-BUILD C3 (T-38) | session_019yED1QRZ5eqcGpGKqC7XAS, `lane/words-build-c-2026-12-08` from 43e851d7c6 |
+| WORDS-BUILD A3 (T-38) | session_019yED1PBA8BvBYfvM8zCpmx, `lane/words-build-a-2026-12-08` from 41a4751040 |
+| SITE-DEFECTS D (T-38) | session_019yED1QeSiSax78CVTsdtY9, `lane/site-defects-d-2026-12-08` from 41a4751040: P39 alone |
+| JOINER 10 (T-38) | session_019yED1NDN3mvhk16gLt17Uv, `lane/fourth-join-2026-12-06` from 8558d1ead5 |
+| JOIN-RUNS 1 (T-38) | session_019yED1SEQugDrwbURaoHzWe, `lane/join-runs-2026-12-08` from 42626583b7: parts 2 and 3, first paint |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
