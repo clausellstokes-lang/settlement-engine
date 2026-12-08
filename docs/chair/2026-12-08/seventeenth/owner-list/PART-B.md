@@ -1,10 +1,11 @@
-# Lane B's words, old beside new: About, the Guide and the Roadmap
+# Lane B's words, old beside new: About, the Guide, the Roadmap and the Founders’ Hall
 
-Pages: About, the Guide and the Roadmap in this push. The Founders’ Hall, the sign-in pages, the two legal pages’ labels, and the retired /covenant and /bounty pages follow in later pushes.
+Pages: About, the Guide, the Roadmap and the Founders’ Hall in this push. The sign-in pages, the two legal pages’ labels, and the retired /covenant and /bounty pages follow in later pushes.
 Compares: 1aeee92d6a (the base) with 7e8993ff8f (lane B’s tip).
 About: 56 rows: 31 changed, 20 cut, 5 new, 0 moved. Printed words on About, signed out, as the builder measured them: 2,779 before, 1,578 after.
 The Guide: 80 rows: 13 cut, 66 changed, 1 new, 0 moved. Printed words on the Guide, signed out, as the builder measured them on its own branch from an earlier base (e5ce0621e7), before its last ten Guide rows: 2,324 before, 2,013 after; not measured at these two commits.
 The Roadmap: 4 rows: 2 cut, 2 changed, 0 moved. Printed words: not measured by the builder.
+The Founders’ Hall: 8 rows: 7 changed, 1 cut, 0 moved. Printed words: not measured by the builder.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-B-CUTS.md under the same id.
 
@@ -685,6 +686,51 @@ The description search engines show under the page’s link, its last sentence
 OLD: “No promised dates.”
 CUT · RM1 (search) · wave 1
 
+## The Founders’ Hall
+
+The page at /founders. Its tab’s title, “The Founders’ Hall”, is the same at both commits.
+
+The line below the count of chairs, where the founders’ names would stand, while no chair is taken
+OLD: “No chair has been taken yet. The Hall opens with its covenant, and the first name will be written into it by invitation.”
+NEW: “No chair has been taken yet.”
+The new line prints only once the Hall’s list of chairs has loaded; until it loads, and if it never does, neither this line nor the count of chairs above it prints.
+CHANGED · HC4 · wave 1
+
+The first paragraph under the heading “The Founders’ Covenant”, lower on the page
+OLD: “There are 30 chairs in this Hall, and there will never be more. Every one of them is given, never sold. A chair is held by one founder, permanently: the line that reads “Seat IX” beside a name is a sentence that will not change.”
+NEW: “The Hall has 30 chairs. They are given by invitation and are not for sale. Each is held by one founder.”
+CHANGED · HC1 · wave 1
+
+The second paragraph under “The Founders’ Covenant”
+OLD: “A founder holds everything Cartographer runs, for as long as SettlementForge runs. No renewal, no tier to climb back up, nothing to keep paying for.”
+NEW: “A founder has the paid Cartographer tier’s features, with no renewal.”
+CHANGED · HC2 · wave 1
+
+The quiet line closing “The Founders’ Covenant”
+OLD: “Chairs are offered by invitation. They cannot be bought, traded, inherited, or transferred, and a founder is shown by the name they chose to be shown by, never by their account.”
+NEW: “A founder is shown only by the display name they chose.”
+CHANGED · HC3 · wave 1
+
+The line under the heading “Request a chair”, before the letter
+OLD: “Chairs are few and invitations are rare. A letter may not be answered with a chair. Every letter is read.”
+NEW: “A letter may not be answered with a chair.”
+CHANGED · HC6 · wave 1
+
+The line that replaces the letter once it is sent
+OLD: “Your letter is in. There is nothing to track and nothing more to do. If a chair is ever offered, it will come to you.”
+NEW: “Your letter is in. There is nothing to track.”
+CHANGED · HC7 · wave 1
+
+The quiet line at the foot of a founder’s plate (the panel that opens when a chair is chosen), its first sentence
+OLD: “A chair is held by one founder, permanently.”
+The line’s second sentence stands: “Nothing on this plate is shown without its holder’s consent.”
+CUT · HC5 · wave 1
+
+The description search engines show under the page’s link
+OLD: “The Founders' Hall: thirty chairs, given by invitation and never sold, to the people who carried SettlementForge before it could carry itself.”
+NEW: “The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.”
+CHANGED · HC13 · wave 1
+
 ## Ruled and not yet built (About)
 
 The search description of About (H2: “Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.”): left as it stands, listed for the owner because it says who made the site.
@@ -702,3 +748,7 @@ P3m (a line on the Map AI Prompt under “Export PDF”): not built, it moves on
 RF4 (“the Settlement Editor catalog”, under Reference): not built, a closed door’s sentence naming a control no page prints.
 RF21 and N2 of the later ruling (the Library list’s “Share to Gallery” line): not built here, its sentences are bound to the share panel’s own words, which lane A moves.
 RF10 (the Navigation list’s line beside Gallery): another lane’s words.
+
+## Ruled and not yet built (the Founders’ Hall)
+
+HC0 (the heading of the Hall’s covenant section, “The covenant” to “The chairs”): not built here; the heading now reads “The Founders’ Covenant” by a plain defect’s fix on another lane, so the ruled old words no longer stand.

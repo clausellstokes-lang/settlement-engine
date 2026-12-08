@@ -475,3 +475,36 @@ k405		The Roadmap		A22
 A22		The Roadmap	the line at the foot of the page, after the list						3			
 k579		The Roadmap		RM1 (search)								
 RM1 (search)		The Roadmap	the description search engines show under the page’s link, its last sentence						4			
+PAGE		The Founders’ Hall						The page at /founders. Its tab’s title, “The Founders’ Hall”, is the same at both commits.				
+SUBST			{HALL_CHAIR_COUNT}					30				
+k171		The Founders’ Hall		HC4								
+k172		The Founders’ Hall		HC4								
+k173		The Founders’ Hall		HC4								
+HC4		The Founders’ Hall	the line below the count of chairs, where the founders’ names would stand, while no chair is taken					The new line prints only once the Hall’s list of chairs has loaded; until it loads, and if it never does, neither this line nor the count of chairs above it prints.	1			
+k174		The Founders’ Hall		HC1								
+k175		The Founders’ Hall		HC1								
+k176		The Founders’ Hall		HC1								
+k177		The Founders’ Hall		HC1								
+k178		The Founders’ Hall		HC1								
+k179		The Founders’ Hall		HC1								
+HC1		The Founders’ Hall	the first paragraph under the heading “The Founders’ Covenant”, lower on the page						2			
+k180		The Founders’ Hall		HC2								
+k181		The Founders’ Hall		HC2								
+k182		The Founders’ Hall		HC2								
+HC2		The Founders’ Hall	the second paragraph under “The Founders’ Covenant”						3			
+k183		The Founders’ Hall		HC3								
+k184		The Founders’ Hall		HC3								
+k185		The Founders’ Hall		HC3								
+HC3		The Founders’ Hall	the quiet line closing “The Founders’ Covenant”						4			
+k186		The Founders’ Hall		HC6								
+k187		The Founders’ Hall		HC6								
+HC6		The Founders’ Hall	the line under the heading “Request a chair”, before the letter						5		Chairs are few and invitations are rare. A letter may not be answered with a chair. Every letter is read.	A letter may not be answered with a chair.
+k188		The Founders’ Hall		HC7								
+k189		The Founders’ Hall		HC7								
+k190		The Founders’ Hall		HC7								
+HC7		The Founders’ Hall	the line that replaces the letter once it is sent						6		Your letter is in. There is nothing to track and nothing more to do. If a chair is ever offered, it will come to you.	Your letter is in. There is nothing to track.
+k170		The Founders’ Hall		HC5								
+HC5		The Founders’ Hall	the quiet line at the foot of a founder’s plate (the panel that opens when a chair is chosen), its first sentence					The line’s second sentence stands: “Nothing on this plate is shown without its holder’s consent.”	7			
+k572		The Founders’ Hall		HC13								
+k573		The Founders’ Hall		HC13								
+HC13		The Founders’ Hall	the description search engines show under the page’s link						8			

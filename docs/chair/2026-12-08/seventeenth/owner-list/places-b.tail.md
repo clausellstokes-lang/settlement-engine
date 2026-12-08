@@ -15,3 +15,7 @@ P3m (a line on the Map AI Prompt under “Export PDF”): not built, it moves on
 RF4 (“the Settlement Editor catalog”, under Reference): not built, a closed door’s sentence naming a control no page prints.
 RF21 and N2 of the later ruling (the Library list’s “Share to Gallery” line): not built here, its sentences are bound to the share panel’s own words, which lane A moves.
 RF10 (the Navigation list’s line beside Gallery): another lane’s words.
+
+## Ruled and not yet built (the Founders’ Hall)
+
+HC0 (the heading of the Hall’s covenant section, “The covenant” to “The chairs”): not built here; the heading now reads “The Founders’ Covenant” by a plain defect’s fix on another lane, so the ruled old words no longer stand.

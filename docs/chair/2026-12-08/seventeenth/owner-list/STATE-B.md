@@ -55,6 +55,20 @@ subjects are read from supportMailto('...') only.
 - Guide, linking step 3's second sentence ("before generation" to "before the settlement is forged"): changed in the
   product, no row in the builder's table (its P2s3 row is NOT BUILT for the step's control name).
 
+## OWNER-LIST B3
+
+B3 (the second successor) started at 910840e84cb3163ac98aeb96669bb15649380a97, the branch's tip. Same two commits, same
+script. The cut of /tmp/P.md now runs to the first page not done: `awk '/^## <next page>/{skip=1}
+/^## Ruled and not yet built \(About\)/{skip=0} !skip' /tmp/P.md > PART-B.md`. Each page done adds: its rows in
+places-b.tsv (a PAGE line, k-rows naming the group, one row per group with place and order), its counts line in
+places-b.head.md (and the head's first two lines), its not-built lines in places-b.tail.md.
+
+DONE: the Founders’ Hall (8 rows: 7 changed, 1 cut), pushed by B3. SUBST {HALL_CHAIR_COUNT} = 30 (FOUNDER_SEAT_CAP,
+src/lib/founderSeats.js:31, both commits). k178 is labelled FQ9 by the extractor; it is HC1's second sentence and is
+grouped there. HC6 and HC7 carry whole old/new paragraphs. HC13 (seo k572/k573) is placed on the Hall. HC0 is in the
+tail as MOVED to another lane.
+LEFT: the sign-in family; Terms and Privacy (legal labels only); /covenant and /bounty.
+
 ## Close
 
-OWNER-LIST B STOP the Founders’ Hall
+OWNER-LIST B3 STOP the sign-in family
