@@ -747,3 +747,32 @@ both re-roll arms; E-36 (taken on the status alone) reds the three controls.
 - The walkers: `negativeAssertionAnchor` red as at the base by the same predecessor file, the new file adds none;
   `sovereigntyLightingContract` file count 4,103 at the base, 4,104 at the tip (recorded 3,996): NAMED, NOT
   RE-RECORDED. `mutationCoverageManifest` green.
+- B2 PUSHED at d412ecb23f (the sha sent to the chair). STRIKING EITHER ALONE (checked in a scratch worktree at
+  d412ecb23f): `git revert` of B2 alone applies clean; of B1 alone, every source and test file reverts clean and
+  only this STATE file conflicts (an append-only record, kept in any case).
+
+## ENGINE-CURE 5 — PART 2: THE LANE'S OWN GATES (START-ENGINE-CURE-3, part 2), at d412ecb23f. CONFIRMED.
+| # | Gate | Result |
+|---|---|---|
+| 1 | the ledger branch fetched, then `tests/lint/ledgerCitationIntegrity.test.js` | green, 10 of 10 |
+| 2 | `tests/edgeFunctions` whole | 36 files green, 5 red (11 tests of 957): the same five stale-bundle files ENGINE-CURE 1 and 3 named (`aiCharterBundle`, `aiGroundingBundle`, `aiOutputSchemaBundle`, `intentAtlasBundle` freshness; `edgeSharedBundleReproducibility`). Not this lane's; no bundle rebuilt (W-138). |
+| 3 | `npm run validate:edge` | green (82 files; 45 test suites env-scope clean) |
+| 4 | `tests/build/engineGenerate*`, `tests/lib/engineRemote*`, `tests/lib/engineRefusal.test.js`, and this seat's files (`engineSessionSuperseded`, `engineAccountInactive`, `homeHeroEngineRefusal`) | green, 15 files, 102 tests |
+| 5 | THE DENO ARMS, `supabase/functions/engine-generate/index.test.ts`, CI's permissions (`deno test --allow-env --allow-net --no-check --frozen`), deno 2.9.6 from the npm package in scratch OUTSIDE the repository | 40 passed, 0 failed; no file of the repository changed |
+NAMED ONCE AND LEFT (W-138, the joiner's at the final tree): the eight arms in three files that compare against the
+committed engine bundle (`engineServiceStoreParity` 4, `engineServiceCore` 1, `engineBundleReplay` 3), red at the
+lane's base and tip for that reason. NOT run here (the joiner's, by T-2): `tests/security` and `tests/lint` whole.
+
+## ENGINE-CURE 5 — CLOSE: `ENGINE-CURE 5 BUILT`
+| Unit | State | Commit |
+|---|---|---|
+| B1, a superseded session hands the page to the eviction banner | BUILT, CONFIRMED (red first 4 of 11; plants E-30 to E-33) | 6135766f3a |
+| B2, an account that is not active says so (three new strings, the owner's veto) | BUILT, CONFIRMED (red first 3 of 6; plants E-34 to E-36) | d412ecb23f |
+| Part 2, the lane's own gates | RUN, as above | this commit |
+FOR THE OWNER (listed, nothing changed): the eviction banner's "Your work is saved." is untrue for a settlement made
+and not saved when the person signs in again by a road that loads the page (a mailed link, a provider's redirect)
+or closes the tab; the form survives every road.
+NAMED, NOT BUILT (the chair's list): the rubric a refused re-roll shows on a conflict; a Privacy-page sentence on the
+service's own logs (the owner's legal text); a bound on the log rows the two early refusals write; the two rarer
+address forms unit C counts by their network; and (this seat's) the derive road, not touched by B1 or B2.
+NEXT: nothing left on this lane's list; the join's runs are the joiner's.
