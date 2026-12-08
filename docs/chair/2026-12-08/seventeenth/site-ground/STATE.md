@@ -327,8 +327,9 @@ with it if it teaches a step. Commands from the repository's root. A page behind
    `import '<rel>/styles/siteGrammar.css'; import '<rel>/styles/siteWash.css'; import '<rel>/styles/wash/wash-<name>.css';`
    LAYOUT AND WORDING IN SEPARATE COMMITS; the page's printed text equal before and after.
    WORKED EXAMPLE (part 3): `src/components/legal/LegalPage.jsx` (head = `.sg-head` with `.sg-kicker`, `h1`, `.sg-deck`;
-   a notice `.sg-notice`; each section `<hr class="sg-rule">` + `<section class="sg-prose">`; `.sg-notice + .sg-rule` is not
-   drawn). Keep the kicker's capitals by its class (`.sg-kicker` sets uppercase), so the printed text does not move. A
+   a notice `.sg-notice`; each section a `<section class="sg-prose sg-legal">`). AMENDED (the chair's ruling (a), 2026-12-08):
+   on the legal pages no rule is drawn (sections part by 28 px, `src/styles/legalPages.css`); on every other reading page a
+   section stands under the grammar's rule. Keep the kicker's capitals by its class (`.sg-kicker` sets uppercase), so the printed text does not move. A
    frame or helper SHARED with another page moves that page too: list every page that renders it, or keep it apart.
    Inline styles on the page's own elements beat the grammar: take them off where the grammar must set the type.
 5. LIST THE VIEW. In `VIEW_GROUNDS` (same file): `'<view>': { wash: '<name>', width: 'reading' | 'working' }`, for EVERY
@@ -466,3 +467,38 @@ STILL LEFT ON THE LANE (not in this seat's unit; from "WHAT IS LEFT" above): ite
 base beside tip, `--runs 3`, STOP if dropped frames pass twice the base's worst); item 5, the gates of part 3 by name
 (the 15, `tools/gates.txt`, `prerenderRoutes`, `metaShell`, `sitemap`, `firstPaintNonJs`) and one production build's
 sizes for the owner; item 6, COMMON-REBUILD 11 (merge `lane/fourth-join-2026-12-06`'s tip, gates again).
+
+### SITE-GROUND 3, AFTER THE CHAIR'S RULINGS (a) TO (c) AND ONE MORE UNIT
+
+(a) BUILT, commit 5ba921e2ce (layout only): `LegalSection` draws no rule; a section is `sg-prose sg-legal`, parted by
+28 px above its heading in `src/styles/legalPages.css` (`.sg .sg-prose.sg-legal { margin-top: 28px; }`), imported by
+TermsPage.jsx and PrivacyPage.jsx; the notice keeps its own line; paragraphs keep 16 px; `siteGrammar.css` unchanged.
+GUARD FIRST, CONFIRMED: two new arms in `tests/design/siteGrammarSheet.test.js` red on 87c307e03f (2 of 14), green after
+(14 of 14); plants (`!important`: 2 red; `16px`: 1 red), file restored, sha256 bcce8f5df78206da before = after. Green by
+name: siteGrammarSheet, the five legal tests (39/39 together), rawColorLiteral, forkedColorBaseline, deepCraftKillList,
+pinnedFooter, washWrapper (61/61). Pictures, second set: 5d1182b007 (four, the README says each).
+THE MEASURES AGAIN, tip 5ba921e2ce (built, served on 4182; base as in (i)), CONFIRMED:
+
+| Row | Terms 1440 | Terms 390 | Privacy 1440 | Privacy 390 | Sample (Terms) |
+|---|---|---|---|---|---|
+| Length in screens (was) | 4.6 (5.1) | 6.5 (7.0) | 4.7 (5.2) | 6.9 (7.3) | 4.1 / 6.4 |
+| Text off the paper, px (boxes) | 0 (0/136) | 0 (0/189) | 0 (0/133) | 0 (0/194) | 0 asked |
+| Median characters, worst contrast | 70, 9.95 | 43, 9.95 | 69, 9.95 | 42, 9.86 | 70 / 40, 9.95 |
+| Words; text sha | 1062; 72c3fb1757c43347 | same | 1206; 7fcdff4287e2df03 | same | |
+
+The plant still bites (788,972 px). `/refunds` lands at scrollY 2335 (1440) / 3156 (390) with the heading's top at
+57 / 39 px, under the header's bottom at 40.8 / 23.4 px. The rest of the gap to the sample at 1440 is the 16 px
+paragraph spacing the ruling keeps.
+(b) ACCEPTED by the chair: 43 characters at 390 (the roadmap's 40 to 43).
+(c) THE HEADER STRIP, VERIFIED BY THE RULING'S METHOD: **STOP.** `node <tools>/bandsFlat.cjs --flat` (html, body, #root,
+main and the painted wrapper given one flat grey, their pseudo-elements hidden, on base and tip alike): at 390 the strip
+is EQUAL (0 of 8,970 px on both pages). At 1440 it is NOT: 435 of 57,600 px (Terms) and 536 (Privacy) differ, all in
+rows 38 and 39 (the strip's bottom edge; the header ends at 40.8), largest channel difference 36 / 19. The layers at
+row 39 (x 200, 720, 1300) are the same on both builds: button > div > header > div.parchment-bg.page-painted > div >
+body. Cause NOT FOUND: something under the strip's last two rows that the flat style does not reach differs, or the
+header's own edge does. Sent to the chair; nothing changed. The footer: accepted by the chair.
+NOT DONE (the chair's further unit, for the successor): the mutation coverage manifest's totality arm is red on the
+join because `tests/design/siteGrammarSheet.test.js` has no entry. Measure first: find the manifest and its totality
+arm (`grep -rln "totality" tests/`), run that arm by name red on the tip, add the entry in the form of its last entries
+(with the test's plant if it asks one), arm green, one commit on this lane. Also still left: the scroll cost, part 3's
+gates and sizes, and the join merged ("WHAT IS LEFT" items 3, 5, 6).
