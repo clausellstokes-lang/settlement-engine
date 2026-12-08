@@ -144,4 +144,45 @@ describe('the Institutions section in the sample\'s form', () => {
     const c = page();
     expect(ownInlineBreaches(c.querySelector('.sg'))).toEqual([]);
   });
+  // SITE-PAGE COMPENDIUM 4 (the chair's ruling, 2026-12-08: BUILT): the two things the accepted sample prints.
+  it('prints beside each class link the count of the rows under that class, the counts summing to the count line', () => {
+    const c = page();
+    const marks = [...c.querySelectorAll('nav.sg-index .cx-ix')];
+    expect(marks).toHaveLength(11);
+    let sum = 0;
+    for (const ix of marks) {
+      const id = ix.querySelector('a').getAttribute('href').replace(/^#/, '');
+      const n = Number(ix.querySelector('.cx-count')?.textContent);
+      const rows = c.querySelector(`h2[id="${id}"]`).parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]');
+      expect(n, id).toBe(rows.length);
+      sum += n;
+    }
+    const line = c.querySelector('.cx-lead p').textContent;
+    expect(line).toBe(`${sum} institutions`);
+  });
+
+  it('prints each institution\'s size once, on its row under the roll\'s head "Size", heard as "Size"', () => {
+    const c = page();
+    const rolls = [...c.querySelectorAll('ul.cx-roll')];
+    expect(rolls).toHaveLength(11);
+    for (const ul of rolls) {
+      const head = ul.querySelector(':scope > li.cx-rollhead');
+      expect(head?.textContent, 'the roll\'s head').toBe('Size');
+      expect(head.hasAttribute('data-filter-entry')).toBe(false);
+    }
+    const rows = [...c.querySelectorAll('ul.cx-roll > li[data-filter-entry]')];
+    expect(rows).toHaveLength(282);
+    for (const li of rows) {
+      const fact = li.querySelector(':scope > details.cx-fold > summary .cx-row > .cx-fact[data-inst-fact="Size"]');
+      expect(fact, li.id).toBeTruthy();
+      // what a screen reader hears: the label "Size" (hidden from the eye) and then the value
+      expect(fact.querySelector('.sr-only')?.textContent, li.id).toBe('Size ');
+      expect(fact.textContent.length, li.id).toBeGreaterThan('Size '.length);
+      // printed ONCE: no "Size" inside the fold
+      // anchored: the fold's labels are reached by this selector (the section's "Priority slider" asserted below)
+      expect([...li.querySelectorAll('.cx-body dt')].map((d) => d.textContent), li.id).not.toContain('Size');
+    }
+    expect(c.querySelectorAll('.cx-body dt').length).toBeGreaterThan(282);
+    expect([...c.querySelectorAll('.cx-body dt')].map((d) => d.textContent)).toContain('Priority slider');
+  });
 });
