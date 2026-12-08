@@ -14,8 +14,8 @@ Files ending `1440` show a desk screen 1440 wide; files ending `390` show a phon
 | `1440-02-signed-in-free.jpg`, `390-02-signed-in-free.jpg` | The top of the page for a member signed in on the free plan |
 | `1440-03-price-and-code.jpg`, `390-03-price-and-code.jpg` | The line "The price on this page is the price at checkout..." with the redeem code field opened (a build with accounts switched on) |
 | `1440-04-charter.jpg`, `390-04-charter.jpg` | The Founder Charter |
-| `1440-05-packs.jpg`, `390-05-packs.jpg` | The credit packs |
-| `1440-06-task-menu.jpg`, `390-06-task-menu.jpg` | The Surveyor and its task menu |
+| `1440-05-packs.jpg`, `390-05-packs.jpg` | The credit packs (removed by SITE-PAGE PRICING 6; kept in `c854830fc`) |
+| `1440-06-task-menu.jpg`, `390-06-task-menu.jpg` | The Surveyor and its task menu (removed by SITE-PAGE PRICING 6; kept in `c854830fc`) |
 | `1440-07-questions.jpg`, `390-07-questions.jpg` | The questions at the foot of the page |
 
 What a visitor would see changed: the page stands on one sheet of paper over the painting instead of boxes and cards; the
@@ -51,3 +51,18 @@ the Cartographer's kept lines without "30 narrative credits every month, then pa
 Unlimited; the AI group's new first row "Narrative credits every month" Not included / 30; "Per task". The table only:
 bars fixed to the screen (the phone's tab bar) are hidden for the shot. To keep this page at sixteen pictures, the two
 `08-top-landed` pictures are removed here (they stay in `53ffa57dd`); the left half of each new picture is that landed page.
+
+## Added 2026-12-08 by SITE-PAGE PRICING 6: the packs, the task menu and the export row, before the words beside after them
+
+| File | What the screen shows |
+|---|---|
+| `1440-10-packs-and-export-row.jpg`, `390-10-packs-and-export-row.jpg` | Top: the credit packs' table and the lines under it. Below: the plan table's row "The settlement export bundle". Signed out; on the left the landed page before the words (`cb7c31609`), on the right the page now (`c854830fc`) |
+| `1440-11-task-menu.jpg`, `390-11-task-menu.jpg` | The Surveyor's task menu, the same two pages side by side |
+
+What to look for: the packs' table has heads, Pack and Each (the third head, over the buttons, is "Buy", heard by a screen
+reader and not printed); directly under the table the new line "A one-time purchase."; in the export bundle row the
+Cartographer's cell shows the tick (a screen reader says "Included") where it printed the word "included"; the task menu
+has heads Task, Credits, Estimate, and each task's cost stands in two cells ("3" and "≈ $0.60") where it read "3 credits ·
+≈ $0.60" in one. Each picture is one element only; bars fixed to the screen are hidden for the shot. To keep this page at
+sixteen pictures, the `05-packs` and `06-task-menu` pictures (the layout before it landed) are removed here; they stay in
+`c854830fc`.
