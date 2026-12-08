@@ -66,7 +66,7 @@ function Lbl({children,topic}){
   // P126 / CP-1: optional inline Compendium help. HelpPopover self-gates
   // on flag('compendiumInlineHelp') and renders null when off, so the
   // label is byte-identical until the flag is flipped on.
-  if(topic)return<div style={{...base,display:'flex',alignItems:'center',gap:5}}><span>{children}</span><HelpPopover topic={topic}/></div>;
+  if(topic)return<div style={{...base,display:'flex',alignItems:'center',gap:5}}><span>{children}</span><HelpPopover topic={topic} name={children}/></div>;
   return<div style={base}>{children}</div>;
 }
 function Sel({value,onChange,children,ariaLabel}){return<select aria-label={ariaLabel} value={value} onChange={onChange} style={{width:'100%',padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK,cursor:'pointer'}}>{children}</select>;}

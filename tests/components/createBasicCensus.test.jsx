@@ -163,3 +163,18 @@ describe('Create, Basic: every select is named by the label it prints (the chair
     });
   }
 });
+
+describe('Create, Basic: every "?" mark is spoken "Help: " + the label its field prints (the chair, 2026-12-08, ruling (ii))', () => {
+  for (const mobile of [false, true]) {
+    test(`${mobile ? 'phone' : 'desk'}: the seven marks`, () => {
+      M.mobile = mobile;
+      seat({ tier: 'premium' });
+      const { container } = render(<GenerateWizard isMobile={mobile} />);
+      const marks = [...container.querySelectorAll('button')].filter((b) => b.textContent.trim() === '?');
+      expect(marks.length).toBe(7);
+      const rows = marks.map((b) => ({ name: nameOf(b), label: b.parentElement.parentElement.querySelector(':scope > span').textContent.trim() }));
+      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade Route', 'Terrain', 'Cultural tradition', 'Age', 'Regional Threat', 'Magic in the World?']);
+      for (const r of rows) expect(r.name).toBe(`Help: ${r.label}`);
+    });
+  }
+});

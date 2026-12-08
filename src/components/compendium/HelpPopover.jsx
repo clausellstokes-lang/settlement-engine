@@ -35,7 +35,9 @@ function topicKeys(topic) {
   return { id, camel };
 }
 
-export default function HelpPopover({ topic, label = 'Help' }) {
+// `name` (optional): the words the mark is spoken by after "Help: " (a field passes the label it prints); without it
+// the mark is spoken by its Compendium title, as before (the chair's ruling (ii), 2026-12-08: the spoken name only).
+export default function HelpPopover({ topic, label = 'Help', name }) {
   const enabled = flag('compendiumInlineHelp');
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -76,7 +78,7 @@ export default function HelpPopover({ topic, label = 'Help' }) {
         variant="ghost"
         size="sm"
         onClick={handleToggle}
-        aria-label={`${label}: ${title || topic}`}
+        aria-label={`${label}: ${name || title || topic}`}
         aria-expanded={open}
         style={{ minWidth: 0, padding: '0 6px', fontWeight: 800, color: GOLD_DEEP }}
       >

@@ -129,7 +129,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: Settlement size",
+   "name": "Help: Size",
    "text": "?"
   },
   {
@@ -188,7 +188,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: Culture",
+   "name": "Help: Cultural tradition",
    "text": "?"
   },
   {
@@ -224,7 +224,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: settlement-age",
+   "name": "Help: Age",
    "text": "?"
   },
   {
@@ -239,7 +239,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: Monster Threat",
+   "name": "Help: Regional Threat",
    "text": "?"
   },
   {
@@ -255,7 +255,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: Magic Level",
+   "name": "Help: Magic in the World?",
    "text": "?"
   },
   {
@@ -402,7 +402,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: Settlement size",
+   "name": "Help: Size",
    "text": "?"
   },
   {
@@ -466,7 +466,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: Culture",
+   "name": "Help: Cultural tradition",
    "text": "?"
   },
   {
@@ -522,7 +522,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: settlement-age",
+   "name": "Help: Age",
    "text": "?"
   },
   {
@@ -542,7 +542,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: Monster Threat",
+   "name": "Help: Regional Threat",
    "text": "?"
   },
   {
@@ -558,7 +558,7 @@
   },
   {
    "kind": "button",
-   "name": "Help: Magic Level",
+   "name": "Help: Magic in the World?",
    "text": "?"
   },
   {
