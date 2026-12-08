@@ -15,7 +15,6 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 
 import HallCovenant from '../../src/components/founders/HallCovenant.jsx';
-import CovenantPage from '../../src/components/legal/CovenantPage.jsx';
 import { ABOUT_UNITS } from '../../src/lib/aboutMapping.js';
 
 const headings = (container) => [...container.querySelectorAll('h1,h2,h3')].map((h) => h.textContent.trim());
@@ -23,11 +22,7 @@ const headings = (container) => [...container.querySelectorAll('h1,h2,h3')].map(
 describe('P36: one name for one covenant', () => {
   afterEach(() => cleanup());
 
-  it('the page is "The Portability Covenant"', () => {
-    const { container } = render(<CovenantPage />);
-    expect(headings(container)).toContain('The Portability Covenant');
-  });
-
+  // The page /covenant ("The Portability Covenant") is retired (RULED-4 1.2): its arm went with it.
   it('the Hall’s clauses are "The Founders’ Covenant"', () => {
     const { container } = render(<HallCovenant />);
     expect(headings(container)).toEqual(['The Founders’ Covenant']);

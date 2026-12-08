@@ -122,15 +122,13 @@ export const ROUTES = Object.freeze([
   { view: 'terms',                 path: '/terms',                 title: 'Terms of Service' },
   { view: 'privacy',               path: '/privacy',               title: 'Privacy Policy' },
   { view: 'refunds',               path: '/refunds',               title: 'Refunds' },
-  // R-7/R-9 — the portability covenant + the contradiction bounty. Public +
-  // indexable trust pages (no top-nav, no guard); content is claims-parity-bound
-  // to real product capabilities (components/legal/*). NEITHER IS FOOTER-LINKED,
-  // and this line said both were until 2026-09-18, when they got the real doors it
-  // was describing: /covenant from the Terms "Your content" section and the About
-  // page's lock-in promise, /bounty from the covenant's no-lock-in section and the
-  // About page's closing invitation.
-  { view: 'covenant',              path: '/covenant',              title: 'Portability Covenant' },
-  { view: 'bounty',                path: '/bounty',                title: 'Contradiction Bounty' },
+  // RETIRED (the words rulings, RULED-4 1.2): the Portability Covenant and the
+  // Contradiction Bounty pages are gone. The paths stay so an old link lands:
+  // redirectForView forwards /covenant to the Privacy page (export and deletion)
+  // and /bounty to About (its close carries the bounty's one sentence). Each title
+  // is its destination's, for the one pre-redirect frame.
+  { view: 'covenant',              path: '/covenant',              title: 'Privacy Policy' },
+  { view: 'bounty',                path: '/bounty',                title: 'About' },
   // V-18 — the DM Screen: an at-the-table DM tool (letter + dossier +
   // ledger + auspice) with a player-safe face. Reads the active settlement/
   // campaign; degrades to a placeholder when nothing is open. Noindex app tool
@@ -455,6 +453,9 @@ export function allowsFloatingFeedback(view) {
  *                 redirect and the anchors cannot drift apart).
  *   - compare*  → the retired competitor pages; the positioning ladder now lives
  *                 in the What this Is page's "How We Compare" section.
+ *   - covenant  → the retired Portability Covenant; the Privacy page states export
+ *                 and deletion (RULED-4 1.2).
+ *   - bounty    → the retired Contradiction Bounty; About's close carries its line.
  *
  * @param {string} view              the resolved view id
  * @param {string} [search]          the current location.search (for `howto`)
@@ -466,6 +467,8 @@ export function redirectForView(view, search = '') {
   if (view === 'about') return { view: ABOUT_WHAT_VIEW, hash: '' };
   if (view === 'howto') return destinationForLegacySearch(search);
   if (view.startsWith('compare')) return destinationForLegacyTab('compare');
+  if (view === 'covenant') return { view: 'privacy', hash: '' };
+  if (view === 'bounty') return { view: ABOUT_WHAT_VIEW, hash: '' };
   return null;
 }
 

@@ -184,6 +184,9 @@ describe('About split — pin 2: anchor survival', () => {
       expect(redirectForView(v), `${v} redirect`)
         .toEqual({ view: ABOUT_WHAT_VIEW, hash: `#${anchorFor('compare')}` });
     }
+    // RULED-4 1.2: the retired Covenant lands on the Privacy page, the Bounty on About.
+    expect(redirectForView('covenant')).toEqual({ view: 'privacy', hash: '' });
+    expect(redirectForView('bounty')).toEqual({ view: ABOUT_WHAT_VIEW, hash: '' });
     // A live page must NEVER be treated as retired.
     expect(redirectForView(ABOUT_WHAT_VIEW)).toBe(null);
     expect(redirectForView(ABOUT_GUIDE_VIEW)).toBe(null);

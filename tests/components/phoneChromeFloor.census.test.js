@@ -508,8 +508,6 @@ const ROUTE_BASELINE = Object.freeze({
   '/terms':                 { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
   '/privacy':               { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
   '/refunds':               { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
-  '/covenant':              { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
-  '/bounty':                { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
   '/screen':                { roots: 1, files: 14, floored: 33, ruled: 3, bare: 0 },
     // ⭐ floored 4 -> 5 on 2026-09-20 (REVIEW-P F10): the sign-in surface now raises the
     // guarded route's reason through primitives/RefusalNotice.jsx, and ClerkNote's rubric
@@ -533,6 +531,9 @@ const ROUTE_BASELINE = Object.freeze({
   '/compare/chatgpt':       { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
   '/compare/worldographer': { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
   '/compare/kanka':         { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
+  // RULED-4 1.2: the Covenant and the Bounty pages, retired (roots 1, floored 2 each before).
+  '/covenant':              { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
+  '/bounty':                { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
 
   // App.jsx's own chrome. It is on the list because it renders on every route and
   // AppViews names none of it — the exact shape of hole this rewrite closes.
@@ -617,7 +618,7 @@ describe('THE PHONE CHROME FLOOR — a census of the source, on every route the 
     expect(
       ROUTES.filter((r) => r.roots.length > 0).length,
       'no route resolved a page component — has AppViews stopped declaring them as lazy() imports?',
-    ).toBeGreaterThanOrEqual(28); // 29 -> 28: the /world route retired, point 129 (the owner's word of 2026-12-01; SIGNED 129-S1)
+    ).toBeGreaterThanOrEqual(26); // 29 -> 28: the /world route retired, point 129 (the owner's word of 2026-12-01; SIGNED 129-S1). 28 -> 26: /covenant and /bounty retired (RULED-4 1.2), for the owner's signing
     expect(CENSUS_FILES.length, 'the census tree is empty — has src/components moved?')
       .toBeGreaterThanOrEqual(514);
     expect(SUB_FLOOR_KEYS.size, 'no FS token reads below the chrome floor — the token table or the floor moved')
