@@ -195,6 +195,7 @@ export const VIEW_GROUNDS = Object.freeze({
   signin: Object.freeze({ wash: 'signin', width: 'reading' }),
   register: Object.freeze({ wash: 'signin', width: 'reading' }),
   'reset-password': Object.freeze({ wash: 'signin', width: 'reading' }),
+  'set-new-password': Object.freeze({ wash: 'signin', width: 'reading' }),
 });
 
 const DEFAULT_BG = 'create';

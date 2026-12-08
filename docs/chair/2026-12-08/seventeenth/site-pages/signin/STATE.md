@@ -725,4 +725,52 @@ SETUP as SIGNIN 3's (`npm ci`; `git worktree add --detach ../base 15a9dfd50b`, `
 --tree <tree> --work <dir>` for base, previous tip and tip, about 4 minutes each; `take --only <ids> --chromium
 /opt/pw-browsers/chromium`).
 
-SITE-PAGE SIGNIN STOP <(2), New password>
+### (2) NEW PASSWORD (`/set-new-password`), the third of five
+
+BUILT (layout only; no word, no `name`, no `autocomplete`, no order, no press changed): `SetNewPasswordPage.jsx` takes
+SignInSheet in AuthPageShell's place, its ready phase's line `t('auth.setNew.prose')` as the deck (the subtitle, as today
+only in that phase); the page is no one else's, so it draws from `sheetControls.jsx` directly (no switch): Input to
+SheetInput, the gold action to SheetButton, the ghost "request a new link" to SheetButton's ghost (as AuthPanel's verify
+step pairs it), Alert to SheetAlert; each phase's column `sg-signin-form`, its lines `sg-signin-prose` (the "checking"
+line keeps its `role="status"` and `aria-live`); the closing link is SignInSheet's `footer` (its wrapping span gone). The
+ground: `'set-new-password': { wash: 'signin', width: 'reading' }`. No stylesheet changed.
+THE GUARD, RED FIRST (`signinSheet.test.jsx`, one describe of two arms): at `ab5c5d005` (this test in place, the product as it
+stood) 2 failed, 8 passed (17 breaches named: the band, the card, the gradient, the inline sizes, the fields' borders, the
+corners); on this commit 10 passed, exit 0. The second arm reads the plate on the form and, the store's password update
+stubbed (no account, no service), on the success notice.
+THE FIRST SCREEN, IN THE TWO PHASES THE TOOLS REACH: the configured build opens in the "checking" phase (no reset link, the
+service answered by a refusal): reference `part0/firstScreen-base-set-new-password.json`, today 2 controls whole in each of
+4 cells (8), rebuilt HOLDS 8 of 8, `--plant` FAILS (4 of 4), the closing link 328 to 344 today, 248 to 270 rebuilt (1440).
+The e2e build (no sign-in service) opens on the FORM, as a reset link does: reference
+`part0/firstScreen-base-set-new-password-e2e.json`, today 7 controls whole in each of 4 cells (28: the two password fields,
+their two reveal buttons, "Set new password", the closing link, the home link), rebuilt HOLDS 28 of 28, `--plant` FAILS (4).
+"Set new password" 432 to 476 today, 372 to 416 rebuilt (1440). The "no-session" phase (its "request a new link" button) and
+the success notice were NOT measured in a browser (no tool reaches them: ruling (B)); the notice is rendered in the guard.
+THE FIELD TABLE: `EQUAL (1354 lines)`, exit 0. THE PROOF TOOL (`ab5c5d005` beside this commit): `signin`, `signin-next`,
+`register`, `reset-password`, `auth-modal` equal to the pixel at 1440 and 390; `set-new-password` moved (rebuilt), words 27
+to 27, shell 13 to 13 and 18 to 18, text +2 blank lines (paragraph breaks).
+GATES BY NAME: the list of (1) and `tests/ui/setNewPasswordPage.test.jsx` (8 passed): all passed but
+`phoneChromeFloor.census`, red before this lane's seat AND NOW ONE LINE LONGER BY THIS COMMIT: `/set-new-password floored
+5 -> 6`. The census's own message: a `floored` number that ROSE "means new floored lines; say so": the page now reaches
+`sheetControls.jsx`, whose subtree holds one more size routed through the floor (no bare size; `bare` unchanged). Its
+row is a recorded baseline, and this seat re-records none: FOR THE CHAIR (re-record the row with `/register 6 -> 7` and
+`/reset-password 6 -> 7`, the same cause from SIGNIN 2 and 4, or rule otherwise).
+READER'S TABLE: `tests/design/signinSheet.test.jsx`: before, the arms of /signin, /register and /reset-password as above;
+after, the same word for word, and added "/set-new-password stands on the grammar, its form and its notice": its root
+`.sg` with the reading sheet, h1 "Set a new password" and the deck "Choose a new password for your account. You are
+signed in through your reset link." in the head; with the store's password update stubbed, the form (two password fields,
+"Set new password") and then the success notice carry no band, card, corner, shadow, gradient or inline size. (Import
+added: SetNewPasswordPage.)
+FOR THE OWNER: 11. NEW PASSWORD stands on the same paper: the name, "Set a new password", its line in the italic serif, the
+two password fields, the gold "Set new password", "Back to sign in"; all on the first screen. Pictures: the form (as a reset
+link opens it) and the page with no reset link (the "Confirming" line), 1440 and 390.
+
+## RESUME PLAN (SITE-PAGE SIGNIN 5 STOP <(2), Verify>)
+
+Built by this seat: Reset (`0dd53289b`, pictures `ab5c5d005`), New password (its code and pictures commits, named in the
+chair's report). LEFT, in order: Verify (`VerifyEmailPage.jsx`), Confirmed (`ConfirmEmailPage.jsx`), each as New password
+was (a page no one else renders: SignInSheet and the sheet's twins directly; a ground row; the guard red first; the first
+screen in the configured build and, where it shows more, the e2e build; field table; proof tool; gates; pictures alone);
+then the modal, then the close, as the resume plan after Reset (above) says. The census row is the chair's (above).
+
+SITE-PAGE SIGNIN STOP <(2), Verify>

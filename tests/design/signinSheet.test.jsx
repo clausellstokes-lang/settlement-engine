@@ -24,6 +24,7 @@ vi.mock('../../src/hooks/useRoute.js', () => ({ navigate: vi.fn(), navigatePath:
 import SignInPage from '../../src/components/auth/SignInPage.jsx';
 import RegisterPage from '../../src/components/auth/RegisterPage.jsx';
 import ResetPasswordPage from '../../src/components/auth/ResetPasswordPage.jsx';
+import SetNewPasswordPage from '../../src/components/auth/SetNewPasswordPage.jsx';
 import { useStore } from '../../src/store/index.js';
 
 afterEach(cleanup);
@@ -168,6 +169,47 @@ describe('/reset-password stands on the grammar, each phase (red before its rebu
       expect(plateBreaches(container)).toEqual([]);
     } finally {
       useStore.setState({ authRecoveryLookup: saved.authRecoveryLookup, authRecoveryVerify: saved.authRecoveryVerify });
+    }
+  });
+});
+
+// /set-new-password (SITE-PAGE SIGNIN 5, 2026-12-08). This test's build has no sign-in service, so the page opens on its
+// form ('ready'), as it does after a reset link; the success notice is reached by stubbing the store's password update
+// (no account, no service). The phase with no reset link ('no-session') is what a configured build shows, and is read in
+// the browser by the lane's tools.
+describe('/set-new-password stands on the grammar, its form and its notice (red before its rebuild, green after)', () => {
+  it("the page's root is the grammar's `.sg`, its sheet the reading sheet, the line under the title the deck", () => {
+    const { container } = render(<SetNewPasswordPage />);
+    const root = container.firstElementChild;
+    expect(root, 'the page rendered nothing').toBeTruthy();
+    expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
+    const sheet = root.querySelector('.sg-sheet');
+    expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
+    expect(sheet.querySelector('h1')?.textContent).toBe('Set a new password');
+    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent)
+      .toBe('Choose a new password for your account. You are signed in through your reset link.');
+  });
+
+  it('the plate carries no band, card, corner, shadow, gradient or inline size: the form, then the notice', async () => {
+    const saved = useStore.getState().authUpdatePassword;
+    useStore.setState({ authUpdatePassword: vi.fn(async () => {}) });
+    try {
+      const { container } = render(<SetNewPasswordPage />);
+      // Anchor: the form drew its two password fields and its gold action.
+      const fields = container.querySelectorAll('input[type="password"]');
+      expect(fields.length).toBe(2);
+      const submit = [...container.querySelectorAll('button')].find((b) => b.textContent === 'Set new password');
+      expect(submit).toBeTruthy();
+      expect(plateBreaches(container)).toEqual([]);
+
+      fireEvent.change(fields[0], { target: { value: 'abcdefgh' } });
+      fireEvent.change(fields[1], { target: { value: 'abcdefgh' } });
+      await act(async () => { fireEvent.click(submit); });
+      // Anchor: the notice of success.
+      expect(container.textContent).toContain('Your password is set.');
+      expect(plateBreaches(container)).toEqual([]);
+    } finally {
+      useStore.setState({ authUpdatePassword: saved });
     }
   });
 });
