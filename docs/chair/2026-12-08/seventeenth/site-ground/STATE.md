@@ -893,3 +893,15 @@ bytes, 3 pages and 3.
 8,395 bytes both, one line differs: the entry script's hashed name (the chunks that import siteWash.css name its new
 hash; the entry is 502,705 bytes both).
 (i) the pixel proof and (iii) the scroll proof: in the next STATE push.
+
+### UNIT 3: THE SCROLL TOOL NAMES ITS FRAMES (`tools/scrollCost.mjs`)
+
+New options, all off by default: `--save <file>` (each run's frame intervals and trace figures to a run file),
+`--from <file>` (no browser: the lines again from a run file), `--frames` (each dropped frame named `p<pass>#<place>:<ms>`
+and each line given point 4's figures: the start of a pass (its first four frames), the rest of a pass, raster ms a
+frame), `--ref <url>[,<url>]` (the reference run TURN ABOUT with the page in the one sitting; with `--frames` the three
+readings of point 4 printed at the end, each with its counts and named frames, page beside reference; `--ref-kind
+base|accepted` sets how (ii) bounds). The counting (an interval over 25 ms) is the same code on the same intervals.
+PROOF (tip build, /terms 1440, one run, `--save`): the live line and the `--from` line are equal byte for byte; the
+line's keys equal the old tool's (run from HEAD's copy, then deleted); with `--frames` on the same run file: dropped 10,
+named 10 (start 2 + rest 8 = 10), the first named `p1#4:33.3 p1#44:33.4 p1#45:33.3 p1#46:33.4 p1#48:33.3 p2#2:33.3`.
