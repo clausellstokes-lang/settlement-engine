@@ -46,9 +46,42 @@ ruling. Nothing in part 1 is changed until the chair answers.
 | each entry run once | `tools/sweepOne.mjs` (the sweep's own prologue, functions and epilogue around the named entries): the 11 new entries and #178, #179, #181, #182: **15 CAUGHT**. The six W2 entries were run a second time alone (16:32 UTC, 6 CAUGHT, `exit 0`) because this seat's own `pkill` of a measuring run killed one of their vitest runs in the first pass (it read BROKEN). Tree clean after each pass |
 | the totality arm | red at 9da72605bf on six files; red at da49697b11 on two only, `tests/security/figurelessRosterReadsEmpty.test.js` and `incomeMixFollowsPrintedShares.test.js`: the figures lane's, in the base this lane was cut from, their rows already on the join (c0a157a5ce). Every other arm of the manifest test green |
 
+## PART 4, W, THE WALKERS' RULE: BUILT (CONFIRMED; 2026-12-08 16:55 UTC)
+The walker arms of `tests/security/playerFilesAtRest.test.js` are (d) the producers, (f) the census and (g) the projection.
+
+| point (W-124) | what the arms do now |
+|---|---|
+| 1, read as the engine reads | one reader for all three (`codeOf`): the file is parsed by espree (the linter's parser, JSX on) and only its comments are blanked, a newline kept; a string's or a template's content is never taken for a comment. A file it cannot parse is counted whole (in `src` today: `src/vite-env.d.ts` alone; 2,727 of 2,727 js/jsx files parse) |
+| 2, every habitual form | (g) and (d) share one counter (`refsOf`): the name in any form, and each namespace binding of the module, a backtick specifier included. (d) now holds a producer at exactly its import plus its owner's copies (calls carrying `full`); any other appearance is bare. (f): a reader's name in any form is a read (call, optional call, `call`/`apply`/`bind`, handed on, member by dot or quoted key, an import or destructuring that names it); a reader BOUND under another name (static, default, or a dynamic import or `require` destructured with a rename) is a read whatever form the local takes; a namespace binding of a module that exports a reader (`import * as`, `export * from`, a load held whole) is a read; a default re-export is followed |
+| 3, the census's surface | joined: the slicers' home `src/domain/ai/` (6 files, none reads a feed today), the players' makers `src/domain/display/players*`, `domain/townMap/audienceProjection`, `domain/townScene/sceneProjection`, `domain/dossier/{dossierSearch,linkMentions}`, `components/new/{defenseDeskRead,publicProseCompose}` |
+| 4, the projection's sibling | (g) counts `publicSafe.js :: publicVeiledRecordOf` (the owner's record after the root pass) outside its definition, each file listed with its reason and its proving line: `components/new/publicProseCompose.js` 2, `components/new/defenseDeskRead.js` 3, `components/new/powerDeskRead.js` 3; a rename of either name fails anywhere |
+| 5, named limit | a name assembled at run time is not chased; a namespace binding is counted, so a computed read through one is caught at the binding |
+
+MEASURE FIRST, then the plants (tools `tools/wPlants.json` and `tools/wMeasure.mjs`, run in a plant worktree outside the
+checkout, each planted file removed and the tree clean after each):
+
+| # | form (planted file under src) | today 9da7..c787 | after |
+|---|---|---|---|
+| 194 | (g) a string holding `//` hides the import and the call on its line (`domain/townMap/`) | unseen | (g) red, file named |
+| 195 | (g) a template opening `/*` and another closing it hide the lines between | unseen | (g) red |
+| 196 | (g) the sibling `publicVeiledRecordOf` called in an unlisted file | unseen | (g) red |
+| 197-199 | (d) a producer (`domain/briefs/`) takes the projection by optional call, as a value, through `.call` | (g) only | (d) and (g) red |
+| 200 | (d) a producer's string holding `//` hides its bare call | unseen | (d) and (g) red |
+| 201-208 | (f) a tab reads a reader by optional call; `.call`; as a value; a quoted key on a namespace; a renamed dynamic destructuring; a default re-export imported back; a namespace bound and read by a computed key; behind a string holding `//` | unseen | (f) red, file named |
+| 209 | (f) the slicers' home reads the realm feed (`domain/ai/`) | unseen | (f) red |
+| 210 | (f) a players' maker's home reads the pulse history (`domain/display/players*`) | unseen | (f) red |
+| control | (g) a backtick dynamic import read by name | (g) red (already seen) | (g) red |
+
+THE COUNT THAT ROSE (the chair's to sign; no pin lowered): arm (f)'s rows 24 -> 26 and its through list +2, both real
+readers the wider surface (point 3) sees, both through the players' feed: `src/domain/display/playersFeedAtRest.js`
+(the players' feed's own home: it is the feed) and `src/domain/display/playersChronicleAtRest.js` (the one reader of a
+realm snapshot's chronicle, through the feed; the arm already asserted that). The new forms and the reader add no row.
+Arm (g)'s projection list is unchanged (no listed count moved); its sibling list is new (three files, 2, 3 and 3).
+
 ## NOT DONE YET
 - Part 1: waits on the chair's word (see above).
-- Part 4 W, part 5 the pre-check: in hand, in that order.
+- Part 4: the whole players' files test in the checkout, and the ten sweep entries that run it, once more on the new arms.
+- Part 5 the pre-check.
 
 ## WHAT CHANGED, FILE BY FILE
 - `docs/chair/2026-12-05/sixteenth/feed-cure-8/tools/h4GuardMeasure.mjs` (new): part 2's measure.

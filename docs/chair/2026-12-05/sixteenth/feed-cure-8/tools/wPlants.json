@@ -1,0 +1,110 @@
+[
+ {
+  "id": "g1-string-slashes",
+  "path": "src/domain/townMap/_mutsweepWStringSlashes.js",
+  "body": "const SEP = 'a//'; import { toPublicSafe } from '../display/publicSafe.js'; export const plantSep = (s) => [toPublicSafe(s), SEP];",
+  "plant": 194
+ },
+ {
+  "id": "g2-template-block",
+  "path": "src/domain/townMap/_mutsweepWTemplateBlock.js",
+  "body": "const OPEN = `/*`;\nimport { toPublicSafe } from '../display/publicSafe.js';\nexport const plantTpl = (s) => toPublicSafe(s);\nconst CLOSE = `*/`;\nexport const marks = [OPEN, CLOSE];",
+  "plant": 195
+ },
+ {
+  "id": "g3-sibling",
+  "path": "src/domain/townMap/_mutsweepWSibling.js",
+  "body": "import { publicVeiledRecordOf } from '../display/publicSafe.js'; export const plantSibling = (s) => publicVeiledRecordOf(s);",
+  "plant": 196
+ },
+ {
+  "id": "g4-backtick-load",
+  "path": "src/domain/townMap/_mutsweepWBacktick.js",
+  "body": "export async function plantTick(s) { const safe = await import(`../display/publicSafe.js`); return safe.toPublicSafe(s); }",
+  "plant": null
+ },
+ {
+  "id": "d1-optional-call",
+  "path": "src/domain/briefs/_mutsweepWOptional.js",
+  "body": "import { toPublicSafe } from '../display/publicSafe.js'; export const plantOpt = (s) => toPublicSafe?.(s);",
+  "plant": 197
+ },
+ {
+  "id": "d2-value",
+  "path": "src/domain/briefs/_mutsweepWValue.js",
+  "body": "import { toPublicSafe } from '../display/publicSafe.js'; export const plantVal = (xs) => xs.map(toPublicSafe);",
+  "plant": 198
+ },
+ {
+  "id": "d3-call-method",
+  "path": "src/domain/briefs/_mutsweepWCall.js",
+  "body": "import { toPublicSafe } from '../display/publicSafe.js'; export const plantCall = (s) => toPublicSafe.call(null, s);",
+  "plant": 199
+ },
+ {
+  "id": "d4-string-slashes",
+  "path": "src/domain/briefs/_mutsweepWStringSlashes.js",
+  "body": "const SEP = 'a//'; import { toPublicSafe } from '../display/publicSafe.js'; export const plantSep = (s) => [toPublicSafe(s), SEP];",
+  "plant": 200
+ },
+ {
+  "id": "f1-optional-call",
+  "path": "src/components/new/tabs/_mutsweepWOptional.jsx",
+  "body": "import { settlementBlocs } from '../../../domain/display/politicsRead.js'; export const plantOpt = (w) => settlementBlocs?.({ worldState: w, settlementId: 'x' });",
+  "plant": 201
+ },
+ {
+  "id": "f2-call-method",
+  "path": "src/components/new/tabs/_mutsweepWCall.jsx",
+  "body": "import { settlementBlocs } from '../../../domain/display/politicsRead.js'; export const plantCall = (w) => settlementBlocs.call(null, { worldState: w, settlementId: 'x' });",
+  "plant": 202
+ },
+ {
+  "id": "f3-value",
+  "path": "src/components/new/tabs/_mutsweepWValue.jsx",
+  "body": "import { settlementBlocs } from '../../../domain/display/politicsRead.js'; export const plantVal = (args) => args.map(settlementBlocs);",
+  "plant": 203
+ },
+ {
+  "id": "f4-quoted-key",
+  "path": "src/components/new/tabs/_mutsweepWQuoted.jsx",
+  "body": "import * as politics from '../../../domain/display/politicsRead.js'; export const plantQuoted = (w) => politics['settlementBlocs']({ worldState: w, settlementId: 'x' });",
+  "plant": 204
+ },
+ {
+  "id": "f5-dynamic-renamed",
+  "path": "src/components/new/tabs/_mutsweepWDynamic.jsx",
+  "body": "export async function plantDyn(w) { const { settlementBlocs: blocsOf } = await import('../../../domain/display/politicsRead.js'); return blocsOf({ worldState: w, settlementId: 'x' }); }",
+  "plant": 205
+ },
+ {
+  "id": "f6-default-reexport",
+  "path": "src/components/new/tabs/_mutsweepWDefault.jsx",
+  "body": "export { realmPolitics as default } from '../../../domain/display/politicsRead.js'; import realmOf from './_mutsweepWDefault.jsx'; export const plantDefault = (w) => realmOf({ worldState: w });",
+  "plant": 206
+ },
+ {
+  "id": "f7-namespace-binding",
+  "path": "src/components/new/tabs/_mutsweepWNamespace.jsx",
+  "body": "import * as politics from '../../../domain/display/politicsRead.js'; const KEY = ['settlement', 'Blocs'].join(''); export const plantNs = (w) => politics[KEY]({ worldState: w, settlementId: 'x' });",
+  "plant": 207
+ },
+ {
+  "id": "f8-string-slashes",
+  "path": "src/components/new/tabs/_mutsweepWStringSlashes.jsx",
+  "body": "const SEP = 'a//'; import { settlementBlocs } from '../../../domain/display/politicsRead.js'; export const plantSep = (w) => [settlementBlocs({ worldState: w, settlementId: 'x' }), SEP];",
+  "plant": 208
+ },
+ {
+  "id": "f9-slicers-home",
+  "path": "src/domain/ai/_mutsweepWSlicer.js",
+  "body": "export const plantSlice = (worldState) => (worldState?.wizardNews || []).map((e) => e.headline);",
+  "plant": 209
+ },
+ {
+  "id": "f10-maker-home",
+  "path": "src/domain/display/playersMutsweepWMaker.js",
+  "body": "export const plantMaker = (worldState) => (worldState?.pulseHistory || []).map((e) => e.summary);",
+  "plant": 210
+ }
+]

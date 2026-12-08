@@ -12,6 +12,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { parse as parseJs } from 'espree';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -48,6 +49,40 @@ const TOWNS = Object.freeze([
 
 const isRec = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
 const arr = (v) => (Array.isArray(v) ? v : []);
+/**
+ * THE WALKERS' READER (the sixteenth chair's W-124, point 1; FEED-CURE 8). A walker reads code as the engine reads it: the
+ * file is parsed (espree, the linter's own parser, JSX on), and only its comments are blanked (a newline kept for each), so
+ * a string's or a template's content is never taken for a comment, nor a comment for code. A file the parser cannot read
+ * (a TypeScript declaration, a syntax error) is counted whole.
+ * @param {string} rel @returns {string}
+ */
+const codeMemo = new Map();
+function codeOf(rel) {
+  if (codeMemo.has(rel)) return codeMemo.get(rel);
+  const src = readFileSync(join(ROOT, rel), 'utf8');
+  let out = src;
+  if (/\.(?:[cm]?js|jsx)$/.test(rel)) {
+    try {
+      const { comments } = parseJs(src, { ecmaVersion: 'latest', sourceType: 'module', ecmaFeatures: { jsx: true }, comment: true, range: true });
+      out = '';
+      let at = 0;
+      for (const c of comments) { out += src.slice(at, c.range[0]) + src.slice(c.range[0], c.range[1]).replace(/[^\n]/g, ' '); at = c.range[1]; }
+      out += src.slice(at);
+    } catch { out = src; }
+  }
+  codeMemo.set(rel, out);
+  return out;
+}
+/** Every appearance of an exported name of the public projection's module: the name in any form (a call, an optional call, a
+ *  call through `call`, `apply` or `bind`, the function handed on, a member by dot or by a quoted key, a renamed import or
+ *  destructuring, a re-export), and each namespace binding of the module (`import * as`, `export * from`, a dynamic import or
+ *  a `require` not destructured by name), its specifier in any quote a builder writes (a backtick with no substitution
+ *  included). W-124 point 2. @param {string} src @param {string} name */
+const MODULE = String.raw`['"\`](?:[^'"\`]*\/)?publicSafe(?:\.js)?['"\`]`;
+const NAMESPACE = new RegExp(String.raw`\bimport\s*\*\s*as\s+[\w$]+\s+from\s*${MODULE}|\bexport\s*\*\s*(?:as\s+[\w$]+\s+)?from\s*${MODULE}`, 'g');
+const LOADED = new RegExp(String.raw`(\}\s*=\s*(?:await\s+)?)?\b(?:import|require)\s*\(\s*${MODULE}\s*\)`, 'g');
+const refsOf = (src, name = 'toPublicSafe') => (src.match(new RegExp(`\\b${name}\\b`, 'g')) || []).length + (src.match(NAMESPACE) || []).length
+  + [...src.matchAll(LOADED)].filter((m) => !m[1]).length;
 /** The record as a save stores it: its public stamp written (lib/saves.js :: publicProseForRow). */
 const saved = (s) => withPublicProse(s, composePublicProse(s));
 /** The players' page at rest, by its own door. */
@@ -241,15 +276,18 @@ describe('a file made for players is made from the same record as the players\' 
       return statSync(p).isDirectory() ? walk(p) : [p];
     });
     const files = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => PRODUCER.test(p));
-    const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"\\])\/\/.*$/gm, '$1');
     const bare = [];
     const through = [];
     for (const f of files) {
-      const src = strip(readFileSync(join(ROOT, f), 'utf8'));
+      const src = codeOf(f);
       const end = /\bplayersRecordAtRest\(/.test(src);
       if (end) through.push(f);
       // A producer's own projection call is the owner's copy (it carries `full`) beside a players' road through the end.
-      for (const m of src.matchAll(/toPublicSafe\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g)) if (!end || !/\bfull\b/.test(m[1])) bare.push(`${f}: ${m[0]}`);
+      // FEED-CURE 8 (W-124 point 2): every appearance of the projection counts, in any form (`refsOf`). A producer's only
+      // appearances are its import and its owner's copies (a call that carries `full`) beside a players' road through the end.
+      const owners = end ? [...src.matchAll(/toPublicSafe\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g)].filter((m) => /\bfull\b/.test(m[1])).length : 0;
+      const refs = refsOf(src);
+      if (refs !== (owners ? owners + 1 : 0)) bare.push(`${f}: ${refs} appearance(s) of the projection, ${owners} the owner's copy`);
     }
     expect(files.length).toBeGreaterThan(3);
     expect(bare).toEqual([]);
@@ -260,19 +298,24 @@ describe('a file made for players is made from the same record as the players\' 
     /** The surfaces a players' audience reads: the producers of (d), the screen, the gallery and what it publishes. */
     // SHARE (unit 4) widened it to the readers a players' page mounts (the page's own tabs, its container) and the realm-arc
     // digest every share prints. FEED-CURE 2 (C2, C3): and the Power tab's desk, which holds the politics for the tab.
-    const SURFACE = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*|domain\/display\/dmScreen|domain\/briefs\/[^/]*|components\/screen\/.*|components\/map\/ChroniclersLetterPanel|components\/gallery\/.*|lib\/gallery[^/]*|components\/PublicDossierView|components\/ShareToGallery|components\/OutputContainer|components\/new\/tabs\/.*|components\/new\/powerDeskRead|domain\/display\/realmArcSummary|pdf\/.*)\.jsx?$/;
+    // FEED-CURE 8 (W-124 point 3): and the home of every maker of a players' thing: the slicers' home (`domain/ai`), the
+    // players' makers (`domain/display/players*`: the record at rest, the feed, the chronicle, the politics), the town map's and
+    // the town scene's audience projections, the owner's player view's search and mention index, and the two desks' and the
+    // public stamp's homes beside the Power tab's desk.
+    const SURFACE = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*|domain\/display\/dmScreen|domain\/briefs\/[^/]*|components\/screen\/.*|components\/map\/ChroniclersLetterPanel|components\/gallery\/.*|lib\/gallery[^/]*|components\/PublicDossierView|components\/ShareToGallery|components\/OutputContainer|components\/new\/tabs\/.*|components\/new\/powerDeskRead|domain\/display\/realmArcSummary|pdf\/.*|domain\/ai\/.*|domain\/display\/players[A-Z][^/]*|domain\/townMap\/audienceProjection|domain\/townScene\/sceneProjection|domain\/dossier\/(?:dossierSearch|linkMentions)|components\/new\/(?:defenseDeskRead|publicProseCompose))\.jsx?$/;
     /** A feed reached in code: the realm feed, the pulse history, the page's chronicle, or a function that reads one. */
     // SHARE (unit 4) added the realm-arc digest's two readers and the realm's politics' two.
     const READERS = ['serializeWorldSnapshotPublic', 'composeChroniclersLetter', 'collectRealmSummary', 'buildChronicleGrounding', 'settlementWorldPulseEntries', 'projectWizardNewsForAudience', 'settlementRumors', 'veilChronicle', 'sanitizeChronicle', 'buildRealmArcSummary', 'realmArcLines', 'settlementBlocs', 'realmPolitics'];
-    const REALM_FEED = new RegExp(`\\b(wizardNews|pulseHistory|publicChronicle)\\b|\\b(${READERS.join('|')})\\(|\\.chronicle\\b`);
+    // FEED-CURE 8 (W-124 point 2): a reader's name in ANY form is a read (a call, an optional call, a call through `call`,
+    // `apply` or `bind`, the function handed on, a member by dot or by a quoted key, an import or a destructuring that names it).
+    const REALM_FEED = new RegExp(`\\b(wizardNews|pulseHistory|publicChronicle)\\b|\\b(${READERS.join('|')})\\b|\\.chronicle\\b`);
     // FEED-CURE 2 (C3 (i)): a save's own event log, read bare.
     const SAVE_LOG = /\beventLog\b/;
     const walk = (dir) => readdirSync(dir).flatMap((n) => {
       const p = join(dir, n);
       return statSync(p).isDirectory() ? walk(p) : [p];
     });
-    const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"\\])\/\/.*$/gm, '$1');
-    const code = (f) => strip(readFileSync(join(ROOT, f), 'utf8'));
+    const code = (f) => codeOf(f); // FEED-CURE 8 (W-124 point 1): the walkers' reader
     /** FEED-CURE 2 (C3 (ii)): A READER IS SEEN UNDER ANY IMPORT NAME. The scan follows the binding, not the local name: an
      *  import under an alias, a namespace import, and a module's re-export (`export { a as b } from`, `export * from`, or
      *  the export of an imported binding), to the reader it names. */
@@ -283,15 +326,24 @@ describe('a file made for players is made from the same record as the players\' 
       return hit ? relative(ROOT, hit).split('\\').join('/') : null;
     };
     const specs = (list) => list.split(',').map((x) => x.trim()).filter(Boolean).map((x) => x.split(/\s+as\s+/)).map(([a, b]) => [a, b ?? a]);
-    /** The imports of a file: local binding -> [module, imported name]; and its namespace bindings -> module. */
+    /** The imports of a file: local binding -> [module, imported name]; and its namespace bindings -> module. FEED-CURE 8
+     *  (W-124 point 2): a default import; a dynamic import or a `require` destructured by name (a rename kept); one held
+     *  whole, and an `export * from`, as namespace bindings; a specifier in any quote (a backtick included). */
     const importsOf = (f) => {
       const src = code(f);
       const named = new Map();
       const spaces = new Map();
-      for (const m of src.matchAll(/import\s+(?:[\w$]+\s*,\s*)?(?:\{([^}]*)\}|\*\s+as\s+([\w$]+))\s*from\s*['"]([^'"]+)['"]/g)) {
-        if (m[2]) spaces.set(m[2], resolve(f, m[3]));
-        else for (const [a, b] of specs(m[1])) named.set(b, [resolve(f, m[3]), a]);
+      for (const m of src.matchAll(/import\s+(?:([\w$]+)\s*,?\s*)?(?:\{([^}]*)\}|\*\s+as\s+([\w$]+))?\s*from\s*['"`]([^'"`]+)['"`]/g)) {
+        const mod = resolve(f, m[4]);
+        if (m[1]) named.set(m[1], [mod, 'default']);
+        if (m[3]) spaces.set(m[3], mod);
+        if (m[2]) for (const [a, b] of specs(m[2])) named.set(b, [mod, a]);
       }
+      for (const m of src.matchAll(/\{([^}]*)\}\s*=\s*(?:await\s+)?(?:import|require)\s*\(\s*['"`]([^'"`]+)['"`]\s*\)/g)) {
+        for (const [a, b] of specs(m[1].replace(/:/g, ' as '))) named.set(b, [resolve(f, m[2]), a]);
+      }
+      for (const m of src.matchAll(/(?<!\}\s*=\s*(?:await\s+)?)\b(?:import|require)\s*\(\s*['"`]([^'"`]+)['"`]\s*\)/g)) spaces.set(`load@${m.index}`, resolve(f, m[1]));
+      for (const m of src.matchAll(/export\s*\*\s*(?:as\s+[\w$]+\s+)?from\s*['"`]([^'"`]+)['"`]/g)) spaces.set(`star@${m.index}`, resolve(f, m[1]));
       return { named, spaces };
     };
     const exportsMemo = new Map();
@@ -304,31 +356,31 @@ describe('a file made for players is made from the same record as the players\' 
       const out = new Map();
       const origin = (mod, name) => (mod ? readerExportsOf(mod, seen).get(name) : (READERS.includes(name) ? name : undefined));
       for (const m of src.matchAll(/export\s+(?:async\s+)?(?:function\*?|const|let|var)\s+([\w$]+)/g)) if (READERS.includes(m[1])) out.set(m[1], m[1]);
-      for (const m of src.matchAll(/export\s*\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]/g)) {
+      for (const m of src.matchAll(/export\s*\{([^}]*)\}\s*from\s*['"`]([^'"`]+)['"`]/g)) {
         for (const [a, b] of specs(m[1])) { const o = origin(resolve(f, m[2]), a); if (o) out.set(b, o); }
       }
-      for (const m of src.matchAll(/export\s*\*\s*from\s*['"]([^'"]+)['"]/g)) for (const [k, v] of readerExportsOf(resolve(f, m[1]), seen)) out.set(k, v);
+      for (const m of src.matchAll(/export\s*\*\s*from\s*['"`]([^'"`]+)['"`]/g)) for (const [k, v] of readerExportsOf(resolve(f, m[1]), seen)) out.set(k, v);
       const { named } = importsOf(f);
+      // FEED-CURE 8: a default export that is a reader, or an imported binding of one.
+      for (const m of src.matchAll(/export\s+default\s+([\w$]+)\s*;?\s*$/gm)) { const bound = named.get(m[1]); const o = bound ? origin(bound[0], bound[1]) : (READERS.includes(m[1]) ? m[1] : undefined); if (o) out.set('default', o); }
       for (const m of src.matchAll(/export\s*\{([^}]*)\}(?!\s*from)/g)) {
         for (const [a, b] of specs(m[1])) { const bound = named.get(a); const o = bound && origin(bound[0], bound[1]); if (o) out.set(b, o); }
       }
       exportsMemo.set(f, out);
       return out;
     };
-    const esc = (x) => x.replace(/\$/g, '\\$');
-    /** A call of a reader under another name than its own. */
-    const boundRead = (f) => {
-      const src = code(f);
+    /** FEED-CURE 8 (W-124 point 2): a reader BOUND under another name than its own is a read in whatever form the local is
+     *  used, and a namespace binding of a module that exports a reader reaches it without spelling its name: both count. */
+    const bindsReader = (f) => {
       const { named, spaces } = importsOf(f);
-      const calls = [];
       for (const [local, [mod, name]] of named) {
         const o = mod ? readerExportsOf(mod).get(name) : (READERS.includes(name) ? name : undefined);
-        if (o && local !== o) calls.push(new RegExp(`(^|[^\\w$.])${esc(local)}\\(`));
+        if (o && local !== o) return true;
       }
-      for (const [ns, mod] of spaces) for (const [name, o] of readerExportsOf(mod)) if (name !== o) calls.push(new RegExp(`\\b${esc(ns)}\\.${esc(name)}\\(`));
-      return calls.some((rx) => rx.test(src));
+      for (const mod of spaces.values()) if (mod && readerExportsOf(mod).size) return true;
+      return false;
     };
-    const readsRealm = (f) => REALM_FEED.test(code(f)) || boundRead(f);
+    const readsRealm = (f) => REALM_FEED.test(code(f)) || bindsReader(f);
     const rows = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => SURFACE.test(p) && (readsRealm(p) || SAVE_LOG.test(code(p)))).sort();
     /** Through the players' feed: a call to it; to the one function that reads a realm snapshot's chronicle through it
      *  (`playersChronicleAtRest.js`); or to the Letter with the campaign's member records (the Letter runs it). */
@@ -400,9 +452,14 @@ describe('a file made for players is made from the same record as the players\' 
     expect(rows.filter((f) => !through.includes(f) && !(f in READS_NONE) && !(f in OWN_CHRONICLE) && !(f in OWNERS_LOG))).toEqual([]);
     // FEED-CURE: the owner's player view of a save (OutputContainer, (a)) and the players' briefs (composers, (b)) joined.
     // FEED-CURE 2: the Power tab's desk (C2) joined.
-    expect(through).toEqual(['src/components/OutputContainer.jsx', 'src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/components/new/powerDeskRead.js', 'src/domain/briefs/composers.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
+    // FEED-CURE 8 (W-124 point 3): the players' makers' home joined the surface, and two of its files read a feed, each
+    // through the players' feed: `playersFeedAtRest.js` (the players' feed's own home: it is the feed) and
+    // `playersChronicleAtRest.js` (the one reader of a realm snapshot's chronicle, through the feed; asserted above).
+    expect(through).toEqual(['src/components/OutputContainer.jsx', 'src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/components/new/powerDeskRead.js', 'src/domain/briefs/composers.js', 'src/domain/display/playersChronicleAtRest.js', 'src/domain/display/playersFeedAtRest.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
     // FEED-CURE 2 (C3): 17 -> 24, the census widened: the Power tab's desk, and the six readers of a save's own log above.
-    expect(rows.length).toBe(24);
+    // FEED-CURE 8 (W-124 points 1 to 3): 24 -> 26, the two rows named above, both real readers the wider surface now sees;
+    // the new forms and the walkers' reader add no row of their own. The rise is the chair's to sign.
+    expect(rows.length).toBe(26);
   });
 
   test('(g) every reference to the public projection outside the record at rest is listed with its reason, its count and the line that proves it', () => {
@@ -419,8 +476,7 @@ describe('a file made for players is made from the same record as the players\' 
       const p = join(dir, n);
       return statSync(p).isDirectory() ? walk(p) : [p];
     });
-    const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"\\])\/\/.*$/gm, '$1');
-    const code = (f) => strip(readFileSync(join(ROOT, f), 'utf8'));
+    const code = (f) => codeOf(f); // FEED-CURE 8 (W-124 point 1): the walkers' reader
     const OWN = ['src/domain/display/publicSafe.js', 'src/domain/display/playersRecordAtRest.js'];
     /** file -> [its references (FEED-CURE 4: each listed file is its import and its one call), the line that proves its reason] */
     const LISTED = {
@@ -449,21 +505,32 @@ describe('a file made for players is made from the same record as the players\' 
       'src/domain/display/visibilityAudit.js': [2, (src) => /const covertDossier = toPublicSafe\(\{\s*name: 'Brackwater'/.test(src)],
     };
     const files = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => /\.[cm]?[jt]sx?$/.test(p) && !OWN.includes(p));
-    // The projection's module, by any specifier that ends in it.
-    const MODULE = String.raw`['"](?:[^'"]*\/)?publicSafe(?:\.js)?['"]`;
-    const NAMESPACE = new RegExp(String.raw`\bimport\s*\*\s*as\s+[\w$]+\s+from\s*${MODULE}|\bexport\s*\*\s*(?:as\s+[\w$]+\s+)?from\s*${MODULE}`, 'g');
-    const LOADED = new RegExp(String.raw`(\}\s*=\s*(?:await\s+)?)?\b(?:import|require)\s*\(\s*${MODULE}\s*\)`, 'g');
-    /** Every appearance: the name in any form, and each namespace import of its module (a load not destructured by name). */
-    const refsOf = (src) => (src.match(/\btoPublicSafe\b/g) || []).length + (src.match(NAMESPACE) || []).length
-      + [...src.matchAll(LOADED)].filter((m) => !m[1]).length;
+    // Every appearance (`refsOf`, at the head of this file): the name in any form, and each namespace binding of its module.
     const refs = Object.fromEntries(files.map((f) => [f, refsOf(code(f))]).filter(([, n]) => n > 0));
-    const aliased = files.filter((f) => /\btoPublicSafe\s+as\b|\btoPublicSafe\s*:/.test(code(f)));
+    const aliased = files.filter((f) => /\b(?:toPublicSafe|publicVeiledRecordOf)\s+as\b|\b(?:toPublicSafe|publicVeiledRecordOf)\s*:/.test(code(f)));
     const unlisted = Object.entries(refs).filter(([f, n]) => !(f in LISTED) || LISTED[f][0] !== n).map(([f, n]) => `${f}: ${n}`);
     const unproven = Object.entries(LISTED).filter(([f, [n, holds]]) => refs[f] !== n || !holds(code(f))).map(([f]) => f);
     expect(Object.keys(refs).length).toBeGreaterThan(0);
     expect(aliased).toEqual([]);
     expect(unlisted).toEqual([]);
     expect(unproven).toEqual([]);
+    // FEED-CURE 8 (W-124 point 4): THE PROJECTION'S SIBLING, the owner's record after the root pass
+    // (`publicSafe.js :: publicVeiledRecordOf`), counted the same way outside its definition: each appearance in a listed
+    // file, with its reason and the line that proves it (each file: its import and its calls).
+    const SIBLING_LISTED = {
+      // The public stamp: the veiled record it serves the player view's audience-gated readers (no copy on a public dossier).
+      'src/components/new/publicProseCompose.js': [2, (src) => /veiledRecord: publicDossier \? null : publicVeiledRecordOf\(settlement\),/.test(src)],
+      // The defence desk in the player view: the criminal prose, and the criminal structure it reads, drawn from the veiled record.
+      'src/components/new/defenseDeskRead.js': [3, (src) => /defenseCriminalProse\(options\.playerView \? \(options\.veiledRecord \?\? publicVeiledRecordOf\(r\)\) : r,/.test(src)
+        && /const read = csd && options\.playerView && !options\.publicDossier \? deriveCriminalStructure\(publicVeiledRecordOf\(settlement\)\) : csd;/.test(src)],
+      // The power desk in the player view: its prose and its governance account, drawn from the veiled record.
+      'src/components/new/powerDeskRead.js': [3, (src) => /powerStateProse\(options\.playerView \? \(options\.veiledRecord \?\? publicVeiledRecordOf\(s\)\) : s,/.test(src)
+        && /const record = options\.playerView \? \(options\.veiledRecord \?\? publicVeiledRecordOf\(settlement\)\) : settlement;/.test(src)],
+    };
+    const sibling = Object.fromEntries(files.filter((f) => f !== 'src/domain/display/playersRecordAtRest.js').map((f) => [f, refsOf(code(f), 'publicVeiledRecordOf')]).filter(([, n]) => n > 0));
+    // A namespace binding of the module reaches the sibling too: a file with one is held at its exact count in both lists.
+    expect(Object.entries(sibling).filter(([f, n]) => !(f in SIBLING_LISTED) || SIBLING_LISTED[f][0] !== n).map(([f, n]) => `${f}: ${n}`)).toEqual([]);
+    expect(Object.entries(SIBLING_LISTED).filter(([f, [n, holds]]) => sibling[f] !== n || !holds(code(f))).map(([f]) => f)).toEqual([]);
     // The one function makes the record at rest, and is the only caller beside the definition: its file holds its import
     // and that one call, and no other appearance.
     expect(/export function playersRecordAtRest\(settlement\) \{\s*return projectShareVeil\(toPublicSafe\(settlement \|\| \{\}\), writeShareVeil\(\{\}, \[\]\)\);\s*\}/.test(code('src/domain/display/playersRecordAtRest.js'))).toBe(true);
