@@ -635,4 +635,22 @@ on the join, since unit (2)). The two reds, each run alone at the pre-merge tip 
   (+1: the lane's new test file). The base's stale census (the lane read 4159 -> 4160 at its own base). A stored figure: NAMED, not re-recorded.
 CONFIRMED.
 
-Next: unit (4), `git merge --no-ff 6c9855bc5d` (DOORS 20).
+
+### UNIT (4): DOORS 20 (written 20:58Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:52:05Z) |
+|---|---|---|---|---|
+| DOORS 20 | doors-cures-b @ **6c9855bc5d** (= its remote tip at 20:37Z) | **ab3d21fbce** | none (merge-tree dry run clean; the merge) | 14 files by name, 61 passed, 1 failed (62); 13 of 14 green |
+The 14: the lane's 12 changed test files (its new `tests/components/doorsCuresShownTraditions.test.jsx`, the ten re-cast files, the readers'
+walker `tests/store/customContentReaders.walker.test.js`), `tests/components/doorSites.walker.test.js`, and `tests/lint/negativeAssertionAnchor.walker.test.js`
+(its STATE's anchor walker). All green but the anchor walker, whose one red is unit (3)'s, the same single violation: the GROUND lane's
+`tests/build/washOutlines.test.js` lines 78, 79 (the merge adds none).
+- **The doors' sites walker**: green; its tables `tests/helpers/doorSites/*.js` hold **47 sites** (customContent 11, guide 15, selling 10, works 11),
+  unchanged by the merge (no table file in the lane's diff), as the lane's STATE says ("does not move").
+- **The custom content readers' register** (`customContentReaders.walker`, green): **DRAW 6 -> 7, DISPLAY 9 -> 2**, CLOSED 16, MEASURED 9
+  (40 -> 34 rows), counted on the join's file before (ab3d21fbce^1) and after; as the lane's STATE says it. The new DRAW row is
+  `src/lib/customContentDraw.js` ("the library's traditions a town's pages show").
+- The lane's STATE also names six reds at its base and tip, not its own (docCounts, dossierPhoneFloorAllViews, phoneChromeFloor.census,
+  silentFamilyRenders, observedShapeReaders.walker, proseNumerics) and the sovereignty census (4159 -> 4160 at its base): read in the table after (5).
+CONFIRMED.
+
+Next: unit (5), `git merge --no-ff fcc5aa28ad` (lane C).
