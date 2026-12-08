@@ -47,7 +47,8 @@ body), `RollFacts({rows:[[label,value]]})` (a null value prints no line), `class
 look is `src/styles/compendiumPage.css` rule C (every selector under `.sg`).
 
 RED FIRST (CONFIRMED by execution): `tests/ui/compendiumGrammar.test.jsx` "the Institutions section in the sample's
-form", 4 arms: 4 red at `bf24464a4` (with the 6 earlier arms green), 10 of 10 green at the tip. Plant: OWED with (d).
+form", 4 arms: 4 red at `bf24464a4` (with the 6 earlier arms green), 10 of 10 green at the tip. Plant (CONFIRMED):
+`CompendiumRoll.jsx` `cx-roll` to `cx-rollx` reds the row arm (1 failed / 9 passed); restored, sha256 equal (`8c271babc5f7b3cd`).
 
 PINS (CONFIRMED, by name; the 24 tests that read `CatalogTabs.jsx` plus `doorSites.walker`, the census, the grammar
 arm and `siteGrammarSheet`): base 25 of 25 files, 136 passed, 2 skipped; tip 25 of 25, 140 passed, 2 skipped. The
@@ -66,6 +67,64 @@ LINTS BY NAME (tip): `styleLaw.walker`, `samenessCensus.walker`, `samenessHideab
 `pageClashCensus.walker` green; `negativeAssertionAnchor.walker` 1 red (`tests/build/washOutlines.test.js` lines 78,
 79: the join's, not this lane's).
 
+
+### FOR THE OWNER (what a visitor sees changed, in his terms)
+
+The Institutions page is a list now, not a wall of boxed cards: under the title, the page's own line "Every
+institution the simulator can generate, and what selects it."; the count and the one sentence on how an entry is
+chosen; a row of links, one per class (Economy, Crafts, ... Exotic); then each class under its own heading, one ruled
+row per institution with its name (and "Core" where it always generates). A click or tap opens a row to its
+description and its facts, label beside value. A search opens every row it keeps; the Compendium's search, or any
+link to an institution, lands on its row with the row open. The ground is now scoped: the front page, every section
+and every entry stand on the washed paper; the custom content page keeps today's ground.
+
+### FOR THE OWNER'S VETO (old beside new; wave 6)
+
+| Where it prints | Before | After |
+|---|---|---|
+| Institutions, each entry | its class as a coloured tag ("Economy") on every card | printed once, as the heading over its class and as a link in the class index |
+| Institutions, each entry's facts | "Size: Thorpe", "Priority slider: Economy" ... (a colon after each label) | "SIZE  Thorpe" ... (label beside value in a field list; case by the class; the colon gone) |
+| Institutions, the line "Every institution..." | under the search, small italic | under the title, as the page's deck |
+| Institutions, each entry's description and facts | always shown | shown when the row is opened (or a search keeps it, or a link lands on it) |
+NOT BUILT, for the chair's ruling (SAMPLE-NEW): the count beside each class link; the row's size column with the head "Size".
+
+### FOR THE OWNER'S SIGNING
+
+Nothing (two ceilings fell; none rose).
+
+### THE TEN SECTIONS LEFT (each takes `CompendiumRoll.jsx` and `REBUILT_SECTIONS`; body file; what it shares)
+
+1. tiers (`TiersTab`, CatalogTabs.jsx): NOT the roll: the sample's entry form, `dl.sg-fields.cx-side` with `.cx-pop`
+   and `h2.cx-sec` (step (c)); shares the frame and `REBUILT_SECTIONS` (reading); the path's third step for an entry.
+2. economy (`EconomyTab`, CatalogTabs.jsx): band ladders; `RollFacts` for a pair list, `h2.cx-sec` for headings.
+3. powers (`PowerTab_`, CatalogTabs.jsx): 32 entries: `SectionIndex` + `RollGroup` + `RollRow`.
+4. magic-and-religion (`ArcaneTab`, CatalogTabs.jsx): 8 entries: `RollRow` and `RollFacts`.
+5. stress (`StressTab`, CatalogTabs.jsx): 10 entries; its lead box (stripe, tint) becomes `cx-lead`; `RollRow`.
+6. calamity (`CalamityHub`, CatalogHubs.jsx): 4 entries: `RollRow`.
+7. neighbours (`NeighbourTab`, CatalogTabs.jsx): 12 entries: `RollFacts` under `h2`s.
+8. operations (`OperationsHub`, RegistryHubs.jsx): 158 entries, 159 ids: `SectionIndex` + `RollGroup` + `RollRow`.
+9. living-world (`SystemsHub`, RegistryHubs.jsx): 25 entries, 34 ids: `RollGroup` + `RollRow`.
+10. a-z (`AtoZIndex`, CompendiumDashboard.jsx): an index of links: `SectionIndex` by letter + plain ruled lists.
+The left-striped `SectionHeading` (CatalogTabs.jsx:43) goes in each section's own push.
+
+### RESUME PLAN 3 (a successor starts here)
+
+1. Set up: `npm ci`; the chair's record in `../chair`; a base worktree for comparisons (`node_modules` symlinked).
+2. (c) THE ENTRY PAGE `/compendium/tier-village` in the sample's `entry-new.html`: path "Compendium / Tiers & Routes /
+   Village" (the second step a link to `/compendium/tiers`), `h1` the section's label; `TiersTab` as `div.sg-prose.cx-note`
+   + `dl.sg-fields.cx-side` (each tier a `div#tier-<id>` with `dt` name + `span.cx-pop` the band, `dd` the line), the
+   `SectionHeading`s as `h2.cx-sec` keeping their ids (`trade-routes`, `threat`, `terrain`), `.cx-long` for long labels;
+   the rules `cx-pop`, `cx-note`, `h2.cx-sec` and the second pass's 390 rule from `extra.css`; `REBUILT_SECTIONS.tiers`
+   (reading). Guard first (red), build, pictures (sha to the chair), STATE, push.
+3. (d) THE PROOFS on this scoped tree (none run yet): the site-ground recipe step 8 (offPaper 0 at 1440 and 390 with
+   its plant; scrollCost and printMeasure base beside tip, `/terms` and `/pricing` as the baseline where the base page is
+   under two screens); the proof tool on the Compendium pages (the front page and Institutions: printed text and words;
+   Institutions' closed folds take their text out of `innerText`: measure and explain) and every other page to the
+   pixel (`/compendium/custom` among them); `contrast`, `pageClashCensus`; the census and the anchors' arm; the door
+   tables' tests and `doorSites.walker` by name. Base for the proofs: `bf24464a4` rebuilt on the merge's first parent.
+4. (e) STATE and close. THE LANE DOES NOT JOIN UNTIL ALL TWELVE SECTIONS ARE IN THE GRAMMAR.
+
+SITE-PAGE COMPENDIUM 3 STOP <c, not begun> (the seat's own context estimate reached its line after (a) and (b)).
 
 ## SITE-PAGE COMPENDIUM 2
 
