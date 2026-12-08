@@ -51,3 +51,37 @@ F13, F16 and the four doors. F4 and F14 are reached by no open page.
 ### What is next (flows (2) to (4))
 F17 (an account that holds custom content from before its door closed: the forge, its re-roll, its edit), the
 byte comparison with F17, and every refusal by name. A successor runs STATE 1's steps, then these.
+
+## STATE 2: STOPPED AT MY CONTEXT LINE (written 2026-12-08 19:40 UTC)
+
+CLOSE: `ENGINE CHECK 3 STOP F17` (its committed edit, and its re-roll of a town that CARRIES custom content from
+before the door closed, are not run); flows (4), every refusal by name, are NOT RUN. Guarantee 1 STANDS on every flow
+this seat ran, with no amendment found.
+
+### F17 and the comparison (CONFIRMED; the content door closed; the flagged client, the real handler)
+- THE ACCOUNT: the seed's `cc`, a premium (top-tier) account, whose stored library the double serves on the sign-in
+  load: the repository's canonical reference pack (`tests/fixtures/customContentReferencePack.js`, eight buckets, nine
+  definitions with their head revisions) and an active content environment of its own (one tunable). Made by
+  `tools/make-cc.mjs` (from the tree) then `tools/make-seed.mjs <seed> --cc <rows>`. Create's custom content switch as
+  a fresh client reads it (unset, so on). The sign-in load read 9 definitions, 9 revisions, 1 environment and 1
+  activation for that account; the other premium account read none (the double's owner rule).
+- THE FORGE ON CREATE: one generate, 200, the town shown, stamped standalone; the request carried a seed and a config
+  and none of the stored library (no stored name in its bytes). Nothing was said and nothing refused: the account
+  gets its generation.
+- ITS TWO SECTION RE-ROLLS (on its saved town, born with the door closed): one regenSection each, 200, the section
+  changed, the save updated, none of the stored library in the request.
+- THE COMPARISON: `PROVEN`. "Forge this exact town" (a fixed seed and settings) by the content-holding account and by
+  a premium account that holds none, each saved: the two requests' bytes are equal (sha256), and the stored record's
+  town, configuration and toggles are BYTE-EQUAL as the double holds them (the town 88,439 bytes, equal sha256); only
+  the row's own id, owner and times differ. The two replies' bytes differ; what differs in them was not read (the
+  stored towns are equal).
+- NOT RUN: a town that carries custom content from before the door closed (its record is to be made on the doors'
+  base, d7cff3c6d4, or by the local engine with the reference pack, and stored for `cc`); its re-roll and its
+  committed edit; and flows (4).
+
+### What a successor runs first
+STATE 1's steps (the merge, `npm ci` in it and in this checkout so the hooks run, `tools/rebuild-edge.sh`, the flagged
+build, the stand-in from `tools/` copied into the merge). Then: `node make-cc.mjs <rows>` and `node make-seed.mjs
+<seed> --cc <rows>` from the merge; make and store for `cc` a town born WITH the reference pack; open it, re-roll
+both sections (`g1.mjs … R_NPCS R_HIST`), commit an edit; then every refusal by name (`g1.mjs … FAIL:<kind>:<section>`
+and the city-size refusal of F6) with what is written and counted. The bundles were restored in the merge at close.

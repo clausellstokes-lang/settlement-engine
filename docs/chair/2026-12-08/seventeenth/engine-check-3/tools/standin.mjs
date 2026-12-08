@@ -244,7 +244,7 @@ const api = http.createServer(async (req, res) => {
       try { op = body && body.length ? (JSON.parse(body.toString('utf8')).op || 'generate') : null; } catch { op = 'unreadable'; }
       let digest = null;
       try { const j = JSON.parse(out.toString('utf8')); code = j.error ?? null; digest = { town: j.settlement?.name ?? null, seed: j.settlement?.seed ?? j.settlement?._seed ?? null, parts: j.parts ? Object.keys(j.parts) : null, scope: j.settlement?.customContentProvenance?.scope ?? null }; } catch { /* not JSON */ }
-      rec('fn.call', { name, method: req.method, op, status: response.status, code, addr, bearer: /^Bearer /.test(req.headers.authorization || ''), bytesIn: body ? body.length : 0, bytesOut: out.length, digest,
+      rec('fn.call', { name, method: req.method, op, status: response.status, reqSha: body ? crypto.createHash('sha256').update(body).digest('hex').slice(0, 16) : null, resSha: crypto.createHash('sha256').update(out).digest('hex').slice(0, 16), carriesStored: body ? /Aurora/.test(body.toString('utf8')) : false, reqKeys: (() => { try { const j = JSON.parse(body.toString('utf8')); return Object.keys(j).concat(Object.keys(j.config || {}).filter((k) => /custom|content|tunable|environment|provenance/i.test(k)).map((k) => 'config.' + k)); } catch { return null; } })(), code, addr, bearer: /^Bearer /.test(req.headers.authorization || ''), bytesIn: body ? body.length : 0, bytesOut: out.length, digest,
         sentClientAddrHeaders: ['cf-connecting-ip', 'x-forwarded-for', 'x-real-ip'].filter((h) => req.headers[h] != null) });
       res.writeHead(response.status, Object.fromEntries(response.headers.entries()));
       return res.end(out);
