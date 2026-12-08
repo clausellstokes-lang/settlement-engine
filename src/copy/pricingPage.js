@@ -21,7 +21,7 @@ export const pricingPage = {
   // one source; this module adds only the new bands' strings.)
   band1: {
     // The no-hidden-fees line (Stripe pattern), rendered under the header.
-    noHiddenFees: 'The price on this page is the price at checkout, before tax.',
+    noHiddenFees: 'The price on this page is the price at checkout, before tax. Prices are in US dollars.',
   },
 
   // ── Band 2 — subscriptions ────────────────────────────────────────────────
@@ -74,8 +74,8 @@ export const pricingPage = {
     // The $2.99 bundle LEADS the lane (the mourned a-la-carte pattern).
     bundle: {
       name: 'The settlement bundle',
-      lead: '{price} buys one settlement’s complete export bundle. Pay for the thing, own the thing.',
-      body: 'The artifact is yours: it downloads, it prints, and it survives cancellation. No account required.',
+      lead: '{price} buys one settlement’s dossier as a PDF. Pay for the thing, own the thing.',
+      body: 'No account is needed. If you buy it with an account, you can download it again for as long as the settlement stays in your Library, on any plan.',
       where: 'You buy it from the settlement’s dossier.',
       cta: 'Forge a settlement',
     },
