@@ -3,6 +3,25 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 11: UNIT A (THE VOICES IN THE PLAYER VIEW, MEASURED) AND UNIT B (RULING 4, UNIT 7b, FORM (a)), from e9f84bc7d on 2026-12-08 (opened 22:45 UTC)
+HEAD taken: `git rev-parse HEAD` = e9f84bc7d2f30be17027d6b58cb793537d63949d (fast-forwarded from f1c9f785c9 to the expected tip).
+Setup: `npm ci` (exit 0). The particulars of unit A reached this seat by its prompt and went to the chair by message (rule 13).
+
+### (i) UNIT A: THE GUARANTEE ON THE VOICES' ROAD, MEASURED BY RENDERING (written 2026-12-08 23:45 UTC)
+THE GUARANTEE: in the owner's dossier with the player view on, nothing the voices say is drawn from an owner-only key; the
+player view says no line. Measured on the `player` road, every owner-only key (the `dm` token's class, each such key alone)
+and each key of ruling 3's table, alone and all together, stripped from the record the voices read; over the arm's 132 records
+and over constructed rows where a reader's branch fires: **0 pages moved and 0 said lines moved, on every key** (2,508 pages
+with every key stripped; 792 for each key alone; 1,548 on the constructed rows). No cure is needed, so none is built.
+The desk value FIGURES 10 left UNVERIFIED is settled by reading, at its base: the value that moved is one no page of the
+player view can print (both sides hand the page no sentence). CONFIRMED.
+| arm (`tests/security/powerFaceOnShare.test.jsx`, the block "(V) widened: the player view's voices") | base | tip | word |
+|---|---|---|---|
+| the player view's pages and said lines are the same with every owner-only key stripped from the record the voices read, and the player view says no line (66 records, six tabs) | (new arm; the guarantee holds at the base: nothing is cured) | green, 7 of 7 in the file | CONFIRMED |
+- Plant #174 (`CardVoice.jsx`: the voices' audience gate opened, so the player view's voices read the owner's record): red
+  (the arm alone, by name: 734 said lines in the player view); restored, sha256 equal. CONFIRMED.
+- What else the measure found, off the voices' road, went to the chair by message; nothing is built for it.
+
 ## FIGURES 10: THE CHAIR'S RULINGS 2, 3 AND 4 (THE VEILED RECORD BY ITS CLASS; A THIRD TABLE; 7b), from 5d9114c850 on 2026-12-08 (opened 21:10 UTC)
 HEAD taken: `git rev-parse HEAD` = 5d9114c85035705f63a73e2accdd86068bb8b71c (fast-forwarded from f1c9f785c9, the expected tip).
 Setup: `npm ci` (exit 0). Rulings 2, 3 and 4 reached this seat by its prompt; their particulars stay out of this file (rule 13).

@@ -13,6 +13,9 @@
  *     so it carries no owner-only key at any depth (`OWNER_ONLY_KEY_RE`, the owner-only alternative of `PRIVATE_KEY_RE`, one
  *     source), and the player view's prose drawn from it (the readers that take it: the power desk, the governance account,
  *     the defense desk's lenses) is the prose drawn from it with every such key gone.
+ * (V), THE VOICES (FIGURES 11): in the owner's dossier with the player view on, the voices are handed the record the page reads
+ *     (`OutputContainer :: voicesAudience`, a reader's audience); the player view's pages and said lines are the same with every
+ *     owner-only key stripped from the record the voices read, and the player view says no line.
  * The records: births of the six sizes under each stress of the faces table, as their owner edits them
  * (`tests/helpers/dmEditedRecords.js`).
  */
@@ -29,6 +32,11 @@ import { leaderlessLineOf, stressPowerRowOf } from '../../src/domain/people/stre
 import { dmFaceOf } from '../../src/domain/facts/powerKind.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
+import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
+import RelationshipsTab from '../../src/components/new/tabs/RelationshipsTab.jsx';
+import HistoryTab from '../../src/components/new/tabs/HistoryTab.jsx';
+import TraditionsTab from '../../src/components/new/tabs/TraditionsTab.jsx';
 import { dmEditedRecords } from '../helpers/dmEditedRecords.js';
 
 const powersOf = (rec) => (Array.isArray(rec?.powerStructure?.factions) ? rec.powerStructure.factions : []);
@@ -165,5 +173,49 @@ describe('(V) widened: in the player view nothing is drawn from an owner-only ke
       if (prose(r, v) !== prose(r, without(v, (k) => OWNER_ONLY_KEY_RE.test(k)))) bad.push(`${seed}:${rec}`);
     }
     expect({ count: bad.length, first: bad.slice(0, 10) }).toEqual({ count: 0, first: [] });
+  }, 1800000);
+});
+
+/** The tabs of the player view that mount a voice slot (`CardVoice`). */
+const VOICE_TABS = Object.freeze({
+  power: (s) => <PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} publicDossier={false} playerView />,
+  institutions: (s) => <InstitutionsTab settlement={s} canAuthor={false} publicDossier={false} playerView />,
+  npcs: (s) => <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} saveId={null} publicDossier={false} playerView />,
+  relationships: (s) => <RelationshipsTab settlement={s} narrativeNote={null} saveId={null} publicDossier={false} playerView />,
+  history: (s) => <HistoryTab settlement={s} narrativeNote={null} recentEvents={[]} onReroll={null} publicDossier={false} playerView />,
+  traditions: (s) => <TraditionsTab settlement={s} saveId={null} publicDossier={false} playerView />,
+});
+/** A tab of the owner's dossier with the player view on, its voices handed a record as the dossier hands them (a reader's
+ * audience), every fold opened: its text and its said lines. */
+async function playerPageOf(rec, tab, voices) {
+  let view;
+  await act(async () => { view = render(<VoicesAudience value={{ audience: 'reader', settlement: voices, customTraditions: [] }}>{VOICE_TABS[tab](rec)}</VoicesAudience>); });
+  const opened = new Set();
+  for (let round = 0; round < 12; round++) {
+    const closed = [...view.container.querySelectorAll('[aria-expanded="false"]')].filter((el) => !opened.has(el));
+    if (!closed.length) break;
+    for (const el of closed) { opened.add(el); await act(async () => { fireEvent.click(el); }); }
+  }
+  for (const d of view.container.querySelectorAll('details')) d.open = true;
+  const said = [...view.container.querySelectorAll('[data-testid="card-voice"]')].map((el) => el.textContent);
+  const text = (view.container.textContent || '').replace(/\s+/g, ' ');
+  cleanup();
+  return { page: JSON.stringify({ text, said }), said: said.length };
+}
+
+describe('(V) widened: the player view\'s voices', () => {
+  test('the player view\'s pages and said lines are the same with every owner-only key stripped from the record the voices read, and the player view says no line', async () => {
+    const bad = [];
+    let said = 0; let pages = 0;
+    for (const { seed, edited } of RECORDS) {
+      const bare = without(edited, (k) => OWNER_ONLY_KEY_RE.test(k));
+      for (const tab of Object.keys(VOICE_TABS)) {
+        const a = await playerPageOf(edited, tab, edited); const b = await playerPageOf(edited, tab, bare);
+        pages += 1; said += a.said + b.said;
+        if (a.page !== b.page) bad.push(`${seed} ${tab}`);
+      }
+    }
+    expect(pages).toBe(RECORDS.length * Object.keys(VOICE_TABS).length);
+    expect({ said, count: bad.length, first: bad.slice(0, 10) }).toEqual({ said: 0, count: 0, first: [] });
   }, 1800000);
 });
