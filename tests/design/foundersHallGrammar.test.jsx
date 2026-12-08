@@ -165,6 +165,7 @@ describe('the held chairs, by the owner\'s display law', () => {
     expect(container.querySelectorAll('.sg li').length).toBe(3);
     expect(container.querySelector('details')).toBeNull();
     expect(container.querySelector('table')).toBeNull();
+    // anchored: the same container's roll is live, its third row asserted above to print 'This chair is held'
     expect(container.textContent).not.toContain('The roll, as a table');
     fireEvent.click(rows[1].querySelector('button'));
     const drawer = await screen.findByRole('dialog');
@@ -176,6 +177,8 @@ describe('the held chairs, by the owner\'s display law', () => {
     const none = await renderHall(null);
     expect(none.container.querySelector('.sg-roll-group')).toBeNull();
     expect(none.container.querySelector('.sg-roll')).toBeNull();
+    expect(none.container.textContent).toContain('The Founders’ Covenant');
+    // anchored: the container is live, the covenant's heading asserted present on the line above
     expect(none.container.textContent).not.toContain('No chair has been taken yet.');
     cleanup();
     const empty = await renderHall([]);
