@@ -28,6 +28,10 @@ PLANTS = {
            "    if (useCustomContent === undefined) delete state.config.useCustomContent;\n",
            "    if (useCustomContent === undefined) delete state.config.useCustomContent;\n"
            "    else if (library && campaign && environment === ENVIRONMENT && useCustomContent === true) state.config.useCustomContent = false; // PLANT M-44: one row's switch flipped\n"),
+  'M-45': ('src/components/UnderDevelopmentMark.jsx',
+           'tests/components/doorsGuideLivingWorld.test.jsx',
+           "    color: ground === 'dark' ? GOLD_B : GOLD_TXT_PAINTED,\n",
+           "    color: ground === 'dark' ? GOLD_TXT_PAINTED : GOLD_TXT_PAINTED, // PLANT M-45: the dark ground's gold changed\n"),
 }
 
 def sha(p):

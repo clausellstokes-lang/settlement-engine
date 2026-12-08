@@ -34,7 +34,9 @@ vi.mock('../../src/store/index.js', () => {
 
 import LivingWorldTab from '../../src/components/howto/LivingWorldTab.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
-import { GOLD, GOLD_TXT } from '../../src/components/theme.js';
+// The mark's two golds, from where the mark imports them (src/components/UnderDevelopmentMark.jsx):
+// GOLD_B on a dark ground, GOLD_TXT_PAINTED on a light one. A re-colouring there moves these pins with it.
+import { GOLD_B, GOLD_TXT_PAINTED } from '../../src/components/theme.js';
 import { t } from '../../src/copy/index.js';
 
 const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`; };
@@ -58,12 +60,12 @@ describe('the Living World tab, the Realm closed', () => {
     const head = [...container.querySelectorAll('h2')].find((h) => h.textContent === t('aboutLiving.thesis'));
     expect(head.nextElementSibling).toBe(m[0]);
     expect(m[0].style.display).toBe('block');
-    expect(m[0].style.color).toBe(rgb(GOLD));
+    expect(m[0].style.color).toBe(rgb(GOLD_B));
     // row 6: after the rung's text, inside the same paragraph, gold text on light
     const body = t('valueLadder.rungs.simulates.body');
     expect(m[1].parentElement.tagName).toBe('P');
     expect(m[1].parentElement.textContent).toBe(`${body}Under development`);
-    expect(m[1].style.color).toBe(rgb(GOLD_TXT));
+    expect(m[1].style.color).toBe(rgb(GOLD_TXT_PAINTED));
     expect(H.nav).toEqual([]);
   });
 
