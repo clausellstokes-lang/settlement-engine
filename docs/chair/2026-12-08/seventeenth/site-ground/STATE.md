@@ -350,13 +350,37 @@ with it if it teaches a step. Commands from the repository's root. A page behind
    painting fields to the base's and every other view to today's ground; do not edit its TODAY table (it is the base's).
 8. MEASURE ON THE TIP (`npm run build`, serve on 4182): text OFF THE PAPER must be 0 at both widths:
    `node <tools>/offPaper.mjs --base http://localhost:4182 --route <route> --width 1440` (and 390) prints
-   `offPaper`; show it bites with `--plant "<a rule that moves one block off the paper>"`. Then `scrollCost.mjs` and
-   `printMeasure.mjs` base beside tip (STOP if dropped frames pass twice today's worst; print shows no painting), and the
+   `offPaper`; show it bites with `--plant "<a rule that moves one block off the paper>"`. Then THE SCROLL PROOF (item
+   11) and `printMeasure.mjs` base beside tip (print shows no painting), and the
    guard lane's proof tool on the page and the fixed set, base beside tip. THE HEADER STRIP (SITE-GROUND 4, unit 2) is
    compared with everything under it hidden (main's children invisible, main's ::before/::after removed: the wash's
    paper reaches up behind the transparent header): `node <tools>/headerProbe.cjs`, its `flat+main` rows must be 0.
 9. ON A MERGE: `WASH_NAMES` and `VIEW_GROUNDS` are shared lines; keep every lane's entries, then run the generator and its
    `--check` again (a name merged in without its file fails the check).
+10. FIXED LAYERS ON THE WASH (SITE-GROUND 6). A page lane MAY rely on this: a fixed layer (or a sticky one with a
+   z-index) mounted anywhere inside `<main>` on a washed page is painted against the header, the footer, the phone's
+   bar, the scroll buttons and every other layer exactly as on a page without the wash (`e2e/pinned-footer.spec.js`,
+   "on a washed page every fixed layer ..."; the table: `node <tools>/paintOrder.mjs --base <url> --route <route>
+   --width 1440|390` must print `differ` 0). A page lane MUST NOT give `<main>` or the page's wrapper a stacking
+   context (no `isolation`, `z-index` on a positioned `<main>` or wrapper, `transform`, `filter`, `opacity` below 1,
+   `will-change`, `contain: paint` or the like on either), nor give a direct child of `<main>` a z-index by a
+   stylesheet: each would put a fixed layer inside it under the shell again. A new fixed layer: run
+   `node <tools>/fixedLayers.mjs` and, if it brings a z-index the census did not have, the table again.
+11. THE SCROLL PROOF (the chair, 2026-12-08 22:42 UTC; this wording replaces every earlier one). It answers one
+   question: does the page paint a scrolled frame slower than a page already accepted? ONE SITTING, the page and its
+   reference turn about, at least three runs each:
+   `node <tools>/scrollCost.mjs --base <tip> --route <route> --width <w> --runs 3 --frames --ref <base><route>`
+   (against the accepted pages: `--ref <tree>/terms,<tree>/pricing --ref-kind accepted`). THE REFERENCE is the page's
+   own base where the base page is at least two screens long; otherwise /terms and /pricing as they stand in the
+   seat's tree, the worse of the two. Three readings, each written with its counts and frames beside it:
+   (i) RASTER TIME A FRAME: the page's, on its worst run, is no more than a quarter above the reference's.
+   (ii) THE REST OF A PASS: among the frames after the fourth frame of each pass, the page's share of dropped frames on
+   its worst run is no more than twice its own base's on its worst run (against /terms and /pricing: no more than the
+   worse of them). A worst run of no more than one dropped frame passes whatever the reference read.
+   (iii) THE START OF A PASS: among the first four frames of each pass, the page drops no more a pass on its middle run
+   than the reference does on its middle run.
+   A reading that fails is a finding: one fresh sitting of ten runs of every row and the figures to the chair; it holds
+   a lane's close, not its building.
 
 ## SITE-GROUND 3
 
