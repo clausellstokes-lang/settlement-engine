@@ -391,3 +391,35 @@ FOR NOTHING OF WHAT IS BEHIND IT. The signed-in load of a person's own rows is t
   one seam, STOP. The Library card's traditions reader is the other doors lane's: not this lane's.
 
 LEFT FOR A SUCCESSOR: UNIT 4b only. Unit 5 is accepted by the chair; unit 6 and the join merge are done above.
+
+# DOORS 22
+
+STATE: base `git rev-parse HEAD` = 77e91984e8a3f3549158371bd64157eb60cc7e2a (DOORS 21's last, the chair's ruling on UNIT
+4 recorded). Start file `START-DOORS-19.txt` on `lane/chair-2026-11-08`, with the seating prompt's additions. No pull
+request. One unit: 4b.
+
+## UNIT 4b: BUILT
+
+THE GUARANTEE: while the custom content door is closed, the Compendium's front page shows no count on the custom content
+tile; with the door opened, the count as on the base.
+
+- RED FIRST (CONFIRMED, executed): `tests/components/doorsCuresCompendiumCount.test.jsx`, a signed-in top-tier fixture
+  (`auth.tier` premium) whose store holds three custom definitions in two categories, the slice's own count reader. At
+  the base 77e91984e8: 1 failed, 2 passed of 3: door closed, the tile's `data-tile-count` printed (3); door opened by
+  the helper, 3 printed. At the tip: 3 of 3.
+- CURE: `src/components/CompendiumPanel.jsx:349`, the one site that passes the count to the front page:
+  `customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount}`, the custom content door's own reader (the
+  file already imported it). One condition in place; the count's source stays one expression. No read removed
+  (`getCustomContentCount()` at :200 stands; the three reads are that door's banked debt). The tile's chip (keyed to
+  purchases, `launchLocked`) not touched. No sentence added or changed.
+- PLANT 6 (CONFIRMED; the lane's five before it are UNITS 2, 3, 5 and DOORS 21's UNIT 1 and subtitle): the condition
+  inverted (`!doorClosed(...)`): 2 red of 3 (both arms); restored, sha256 equal (91c3375857eca997).
+- THE DOORS' TABLES AND `tests/components/doorSites.walker.test.js` by name, before and after: 4 of 4 both; the tables
+  12 + 12 + 12 + 15 = 51 rows both; the files under src/ that ask the registry or mount the door, 46 both. THE COUNT
+  DOES NOT MOVE: `CompendiumPanel.jsx` is one of DOORS 1's mounts (the walker's `DOOR_MOUNTS`) and already asked the
+  registry (its door, :365); the cure adds a second ask in the same file, no new file, so no table row.
+- GATES (CONFIRMED): the doors' tests and walkers (`grep -rl underDevelopment tests`), every test that reads
+  `CompendiumPanel` (`grep -rl CompendiumPanel tests`), this unit's file and `observedShapeReaders.walker`, 69 files by
+  name: 69 of 69, 624 passed. `negativeAssertionAnchor.walker` green. `sovereigntyLightingContract.walker`: the census,
+  the base's red, 4163 at the base, 4164 at the tip (+1, this file); nothing re-recorded. No site words changed, so
+  `presumedThings` and `styleLaw` are not this unit's gate.
