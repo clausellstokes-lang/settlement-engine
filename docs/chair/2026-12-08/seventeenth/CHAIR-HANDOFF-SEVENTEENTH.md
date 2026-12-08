@@ -1,0 +1,99 @@
+# THE CHAIR'S SEVENTEENTH HANDOFF (2026-12-08; a new session, a different account from the sixteenth chair's)
+
+**Why this file exists.** The sixteenth chair was paused by the owner at 23:40 UTC on 2026-12-06 (its W-165; its account's
+weekly limit stood at 95 per cent). Its pick-up file is `docs/chair/2026-12-05/sixteenth/PICK-UP-HERE.md`. The owner opened
+this session on 2026-12-08 at 15:14 UTC with the words "Please continue the pending work." **THIS CHAIR IS
+session_019yED1SKqbHW8cJMgVvEVp3**, on the account the fourteenth chair used. First written 15:31 UTC on 2026-12-08 (`date -u`).
+
+**Read in this order.** `docs/OPERATING_STANDARD.md` on master; `PICK-UP-HERE.md` beside this file; this file; then the
+sixteenth chair's pick-up file and the last rounds of its record (W-123 to W-168), which stand unless a ruling here says
+otherwise.
+
+## 0. THE STATE AT THE TAKEOVER (read from origin at 15:20 UTC on 2026-12-08)
+- Every paused tip in the sixteenth chair's table equals the remote (`git ls-remote`): CONFIRMED, all ten rows. So do the
+  fourth join (c0a157a5ce), the figures lane (f1c9f785c9), the release line `lane/join-2026-11-14` (f4d5d3e1f3c7), master
+  (813e14228b) and this record (6965f7702c). Nothing moved between the pause and this session.
+- No seat of the sixteenth chair can be reached from this account. Every seat below is FRESH, started from a branch.
+- This account's weekly window reads `allowed` and resets at 15:00 UTC on 2026-12-15 (the session's own rate-limit field;
+  no percentage is shown to a session here).
+
+## 1. THE OWNER'S WORDS THAT GOVERN (this session)
+- 15:14 UTC on 2026-12-08, typed: "Please continue the pending work."
+- Asked (rule 17), in a question put to him in this chat, whether the grants stand here, described to him as: child sessions
+  as seats; pushes of the record branch and of `lane/*` branches; the release line moved only by fast-forward after a
+  landing's gates; STILL HIS ALONE: merging pull request 75, deploys, migrations, credentials, signings, his veto on
+  wordings. He chose the answer **"Same grants (Recommended)"** (an option of the question, chosen by him; not typed words).
+  Its text told him that one successor is seated on each of the ten paused lanes and that the private hand-over file is
+  asked of him in his next message.
+- **THE PRIVATE HAND-OVER FILE (the sixteenth chair's, through part 17v) HAS NOT BEEN RECEIVED at this writing.** Until it
+  comes, nothing that rests on a particular kept by message is briefed or ruled: the server lane's units H, I and J; the
+  figures reader's first reading (part 17u) and the chair's question to it; the engine cure's part D; the feed's nuance of
+  H4; the rows of the words tables ruled by message; the two census rows held back.
+
+## 2. DECISIONS OF THIS CHAIR (each vetoable by the owner)
+
+- **T-1 THE GRANTS AND THE SEATS.** The grants are as described to him above. Seats as S-1 of the sixteenth chair had them
+  (readers Opus at max, builders, joiners and writers Opus at high). A seat reports by ONE message to this session and by
+  its STATE file; a seat stops and reports at about 300k tokens of its own context (the standard's rule 14).
+
+- **T-2 THE WHOLE-DIRECTORY RUNS ARE MADE ONCE, AT THE JOIN, NOT ON EVERY LANE.** What the ten paused seats left is, for
+  the most part, whole-directory runs on each lane, tip beside base (`tests/components`, `tests/ui`, `tests/store`,
+  `tests/lint`, `tests/security`, `tests/domain`, `tests/generators`, the build with its size test). The five doors lanes
+  alone would make about fifty such runs, and `tests/security` takes up to two hours on a seat's four cores. The join makes
+  the same runs on the joined tree in any case, read by name against the step before. RULED (the standard's rules 8 and 34
+  and rule 40's batched tail): a lane's successor finishes what is left to BUILD and proves it by its own tests and by the
+  small suites only its files reach; the whole-directory runs are made ONCE at the lane's join step, and a red there that
+  names a lane's file goes back to that lane's seat by name. The doors' five branches join as consecutive merges and are
+  read by ONE set of runs after the fifth. What this does not cut: red first, the plants, a lane's own tests, the readers.
+
+- **T-3 THE ENGINE CURE'S PART A, RULED** (ENGINE-CURE 2's measure, in its STATE at 88d7ad9af4; accepted as measured).
+  MEASURED BY THE SEAT: in a build made with the engine switch on, a section re-roll of a town made with every toggle
+  forced posts a body of 1,715 to 1,836 KB at every size, over the function's whole-body cap of 1 MiB; no other body
+  crosses it (a force-all re-derivation peaks at 791 KB, an exclude-all section re-roll at 872 KB, every generation at
+  231 KB). The function answers 413. READ BY THE CHAIR at that tip (`src/lib/engineRemote.js :: postEngine`,
+  `src/lib/engineRefusal.js` whole, `src/store/settlementRegenAction.js :: remoteRegenPartsSaid`): the re-roll's lane
+  records a refusal only for the four codes that have a sentence of their own, and sends every other failure on unsaid.
+  The seat traced the 413 past the two re-roll buttons to the page's global handler: the reader sees nothing happen. By
+  the chair's reading the same holds for every other refusal of that lane without its own sentence (read, not run: the
+  builder shows it red first). That breaks the third guarantee of the engine order (W-133: no silent failure).
+  - THE GUARANTEE: on a section re-roll through the service no failure is silent. A failure with a sentence of its own
+    says it. A refusal for size says its own sentence, because the general advice to try again is false for it. Any other
+    failure says the re-roll's general failure. In every case nothing is written to the town or to its save.
+  - THE CAP IS NOT MOVED, NOTHING IS COMPRESSED AND NO BODY IS RESHAPED by this ruling. A cap that loosens is the owner's
+    (W-160). Put to him with the chair's advice: the section re-roll's cap raised to 2 MiB, which admits every measured
+    body with about a tenth to spare, the other caps left as they are.
+  - The words of the two sentences are proposed by the builder in the interface's own words, old beside new, and are the
+    owner's to veto.
+
+- **T-4 THE DOORS' OPEN RULINGS.**
+  (a) THE ACCOUNT PAGE'S LOAD (asked by DOORS 11). Measured by that seat: the take-down's section brings six chunks of
+  the gallery's reading code onto every opening of the Account page (+428,062 raw bytes beyond first paint). RULED, THE
+  GUARANTEE: opening the Account page loads none of the gallery's reading closure; the take-down's calls are loaded when
+  its section first needs them. Measured first: whether the calls can be had from a module that does not carry that
+  closure (the three listing and revoking calls live in `src/lib/galleryUnlisted.js`, read by the chair at 0d894f3867).
+  A test holds it. The take-down's behaviour does not change.
+  (b) THE LETTERING IN THE WORKSHOP'S PANEL (asked by DOORS 9: at 1440 px the two words ran 54 px past the panel). That
+  seat's branch carries DOORS 1's door, which sized its words by the window. READ BY THE CHAIR at 0d894f3867: DOORS 2's
+  lettering is a drawing 520 px wide that is never wider than its box (`maxWidth: 100%`). RULED: nothing is built for
+  it; the door inside the workshop's panel is measured again on the joined tree at both widths, and the works lane's
+  pictures are taken again there. If the words still pass the panel's edge, the cure is the door component's.
+  (c) THE KILL LIST'S RED (found by DOORS 12 on its base): `tests/design`, the corner-radius count 83 against a stored 82,
+  from the door's own panel. It is the doors lane's, cured in the door's file, the stored figure not moved.
+  (d) THE PRICING PAGE'S ANSWER ON CANCELLING (asked by DOORS 12): its last sentence says that cancelling stops the living
+  simulation service. RULED by the census's own rule (W-127, ruling 4) and by W-157's precedent: the sentence is marked,
+  and it is turned so that the closed thing ends it and the mark does not read as if a buyer's ownership were under
+  development. Old beside new is listed; the owner's to veto.
+  (e) The readers' walker's stale header sentence (DOORS 13) is struck at the join, as its own commit.
+
+- **T-5 THE FEED'S H4.** FEED-CURE 7 read the makers: each of the five values is made from the influence figures. By
+  W-164's own form each joins the figures' named limit, and no value is changed. H4 closes as "all named limit" when the
+  one measure the sixteenth chair asked for is in. What that seat kept by message is ruled when the private file is here.
+
+- **T-6 THE FIRST WAVE.** Nine seats, each from its paused tip (the joiner from the fourth join's tip). The table is kept
+  in `PICK-UP-HERE.md`. NOT YET SEATED, each waiting for what it reads: the doors' reader and the engine's second reader
+  (the joined doors tree); the feed's reader (FEED-CURE 8's close); the reader of migration 217 whole (units H, I, J);
+  the server's unit 3 (step 14). The doors-works and doors-draw lanes take no seat: nothing is left to build on them, and
+  they join as they stand.
+
+- **T-7 THE RECORD'S PUSHES.** One push of the record at a time; `git ls-remote` before each; no commit while a push is in
+  its hook (the sixteenth chair's W-158).

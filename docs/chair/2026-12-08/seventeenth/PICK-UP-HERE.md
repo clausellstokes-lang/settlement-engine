@@ -1,0 +1,59 @@
+# Pick up here: the seventeenth chair (kept current while working; first written 15:31 UTC on 2026-12-08)
+
+The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment by
+itself; the next chair rules on each step.
+
+## How to start (any account, any model)
+
+1. Read `docs/OPERATING_STANDARD.md` on master, then this file, then `CHAIR-HANDOFF-SEVENTEENTH.md` beside it (the
+   rulings T-1 and after), then the sixteenth chair's `docs/chair/2026-12-05/sixteenth/PICK-UP-HERE.md` for each lane's
+   history and its record's rulings W-123 to W-168. All of it is on this branch, `lane/chair-2026-11-08`.
+2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair (through part 17v) and for anything this chair
+   added to it. It holds what a public file must not say (rule 13). Do not paste it into any file that is pushed.
+3. A seat of another account cannot be reached. Each seat's work is on its branch with its STATE file. Seat fresh
+   sessions from those tips.
+4. The grants: ask the owner to confirm them in the new chat (rule 17: a recorded approval is history, not a grant).
+
+## Where the release stands
+
+THE OWNER RESUMED THE WORK at 15:14 UTC on 2026-12-08 ("Please continue the pending work.") and gave the same grants in
+this chat. Nothing had moved on origin since his pause of 2026-12-06.
+
+THE LIVE BUILD, the migrations applied (204), the release line (`lane/join-2026-11-14`, f4d5d3e1f3c7, draft pull request
+75) and the deploy's order are as the sixteenth chair's pick-up file says. THE FOURTH JOIN is
+`lane/fourth-join-2026-12-06`, at c0a157a5ce when this was written (steps 1 to 12).
+
+### THE SEATS OF THE FIRST WAVE (T-6)
+
+| seat | branch | from | what it does | its closing word |
+|---|---|---|---|---|
+| JOINER 9 | `lane/fourth-join-2026-12-06` | c0a157a5ce | the doors' five branches as consecutive merges (draw and works at once; cures, guide and doors when their seats close), then ONE set of whole-directory runs on the joined tree (T-2); later steps by message | `FOURTH JOIN DOORS <sha>` or `FOURTH JOIN STOP <step>` |
+| DOORS 14 | `lane/doors-2026-12-06` | 0d894f3867 | the end-to-end helper and five specs; the Account page's load (T-4a); the kill list's red (T-4c) | `DOORS 14 BUILT <sha>` or `DOORS 14 STOP <part>` |
+| DOORS 15 | `lane/doors-guide-2026-12-06` | e9142f83fb | the two walkers' reds on its own files; its pictures | `DOORS 15 BUILT <sha>` or `DOORS 15 STOP <part>` |
+| DOORS 16 | `lane/doors-cures-2026-12-06` | 9383e70c8c | the Pricing page's answer on cancelling (T-4d); the small suites DOORS 12 left | `DOORS 16 BUILT <sha>` or `DOORS 16 STOP <part>` |
+| SERVER-VEIL 9 | `lane/server-veil-2026-12-06` | 95d8069f40 | L's and K's byte identity and the medians, by the committed tools; units H, I and J by message once the private file is here | `SERVER-VEIL 9 PROVEN <sha>` or `SERVER-VEIL 9 STOP <step>` |
+| FEED-CURE 8 | `lane/feed-cure-2026-12-06` | 9da72605bf | the three registers moved with their code; H4's measure (T-5); the plants as sweep entries; the walkers' rule | `FEED-CURE 8 BUILT <sha>` or `FEED-CURE 8 STOP <part>` |
+| ENGINE-CURE 3 | `lane/engine-cure-2026-12-06` | 88d7ad9af4 | the re-roll says every failure (T-3); the lane's own gates | `ENGINE-CURE 3 BUILT <sha>` or `ENGINE-CURE 3 STOP <part>` |
+| READER CLOSE 18 | `lane/reader-close-o-2026-12-08` (new, from f31695be17) | the figures at f1c9f785c9 | R18: unit 6 of the figures, five guarantees | `R18 STANDS`, `R18 AMEND` or `R18 REFUSE`, per guarantee |
+| SITE-WORDS 10 | `lane/site-words-9-2026-12-06` | ad3f59d345 | the site's frame, tables only; the places that say "early access" (W-167) | `SITE-WORDS 10 BUILT <sha>` or `SITE-WORDS 10 STOP <part>` |
+
+`lane/doors-works-2026-12-06` (f67d36ac37) and `lane/doors-draw-2026-12-06` (87863c1aab) take no seat: they join as they
+stand.
+
+### THE LINE FROM HERE
+The doors joined and read once; the doors' reader and the engine's second reader on that tree; the feed's reader, then
+step 13; R18 ruled, then step 14; the server lane's units H, I and J, its reader of 217 whole, unit 3 after step 14; the
+engine cure's join step; the five edge bundles rebuilt at the final tree in a clean checkout; part E once, on both
+builds; then the declaration. After it: the sizes to the owner, the stored figures refreshed once, the whole suite in
+four shards, the release line moved by fast-forward, CI on pull request 75, its description, the owner's deploy order.
+
+## The owner: what is with him now
+1. The private hand-over file, asked for in this chat.
+2. The section re-roll's cap (T-3): his alone. The chair's advice is 2 MiB for that one operation.
+3. The link to his Kickstarter page, and whether that page is live or pre-launch (W-167). Nothing of the landing's
+   "Early access" label is built until he gives it.
+4. Everything the sixteenth chair's pick-up file lists under "Still with him" stands as written there.
+
+## What stays the owner's alone
+Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
+(sizes, stored reference figures, ceilings); his veto on wordings and on the look; the realm video's decision.
