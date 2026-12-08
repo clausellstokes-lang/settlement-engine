@@ -1,0 +1,22 @@
+en.js	en.auth.security.prose	Pick two questions and answer them. We will ask one of them at random if you ever need to recover your account.	Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random.
+en.js	en.auth.security.account.prose	Set two questions and answers. If you ever forget your password, we will ask one of them at random to confirm the account is yours.	Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.
+en.js	en.account.cardCurrentTier	Current Tier	Current tier
+en.js	en.account.cardCredits	Narrative Credits	Narrative credits
+en.js	en.account.cardSaves	Saved Settlements	Saved settlements
+en.js	en.account.fullAccess	Full Access	Full access
+en.js	en.account.purchaseCreditsLabel	Purchase Credits (Volume Discounts)	Buy credits
+en.js	en.account.referralLabel	Refer a Friend	Refer a friend
+en.js	en.account.referralBody	Share your account ID. When someone subscribes for the first time and names it, you both get a month on us.	Share your account ID. When someone subscribes for the first time and names it, you each get a reward: a free month of Cartographer, or 10 credits for a founder.
+en.js	en.account.redeemLabel	Redeem a Code	Redeem a code
+en.js	en.account.redeemHint	Enter a code and we will check it before you pick a purchase.	Enter a code to check it before you choose a purchase.
+en.js	en.account.redeemValid	Code accepted. It will be applied at checkout.	Code accepted. Choose a purchase to use it.
+en.js	en.account.redeemInvalid	That code is not live.	That code is not valid.
+en.js	en.errors.reactivateNeedsSlot	Choose an inactive settlement after freeing one of your three free slots.	Free one of your 3 active slots, then reactivate this settlement.
+en.js	en.errors.reactivateSlotsFull	Your three free settlement slots are already active.	Your 3 active slots are in use. Free one, then try again.
+en.js	en.errors.reactivateFail	That settlement could not be reactivated.	That settlement could not be reactivated. Try again.
+en.js	en.errors.persistFail	That change could not be saved. The library was restored to its previous state.	That change could not be saved. The Library was restored to its previous state.
+en.js	en.errors.importTooLarge	That file is too large to import safely.	That file is too large to import.
+en.js	en.errors.civilityName	That name can’t be used here. Think this is wrong? Feedback & support.	That name can’t be used here. If you think this is wrong, write to Customer Support.
+en.js	en.auth.security.account.statusLoadFailed	(none)	Your recovery questions did not load. Reload the page to try again.
+footer.js	footer.antiAi	Simulated, not AI-generated.	Simulated from constraints.
+footer.js	footer.copyright	© {year} SettlementForge	© {year} SettlementForge.

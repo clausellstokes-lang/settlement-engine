@@ -1,0 +1,391 @@
+key	file	side	bline	tline	kind	id	idsrc	ruling	text	section	where
+k1	src/App.jsx	-	778	782	<div>	RB2	STATE-C.md	RULED-9	Reload to pull the latest, or try again.		the route's error card
+k2	src/App.jsx	+	778	782	<div>	RB2	STATE-C.md	RULED-9	Reload the page, or try again.		the route's error card
+k3	src/components/AccountMenu.jsx	-	451	451	@ariaLabel	?			Manage subscription & credits, {creditBalance} credits remaining		
+k4	src/components/AccountMenu.jsx	+	451	451	@ariaLabel	?			Manage subscription & credits, {creditBalance} {creditBalance === 1 ? 'credit' : 'credits'} remaining		
+k5	src/components/AccountMenu.jsx	-	452		<span>	?			{creditBalance} credits		
+k6	src/components/AccountPage.jsx	-	83	82	.preferences	?			Product Preferences		
+k7	src/components/AccountPage.jsx	+	83	82	.preferences	?			Email preferences		
+k8	src/components/AccountPage.jsx	-	84	83	.ai	AK1	STATE-C.md	RULED-8	AI provider & keys		AI and keys, the heading and the section's title
+k9	src/components/AccountPage.jsx	+	84	83	.ai	AK1	STATE-C.md	RULED-8	AI provider and keys		AI and keys, the heading and the section's title
+k10	src/components/AccountPage.jsx	+		260	str	E1	STATE-C.md	RULED-4	Your profile was not saved.		a failed profile save (only when the service sends no message)
+k11	src/components/AccountPage.jsx	+		260	str	E1	(inherited)	RULED-4	Try again.		
+k12	src/components/AccountPage.jsx	-	261		str	E1	STATE-C.md	RULED-4	Profile update failed		a failed profile save (only when the service sends no message)
+k13	src/components/AccountPage.jsx	+		272	str	E2	STATE-C.md	RULED-4	The billing page did not open.		the billing portal failed (same)
+k14	src/components/AccountPage.jsx	+		272	str	E2	STATE-C.md	RULED-4	Try again, or write to Customer Support.		the billing portal failed (same)
+k15	src/components/AccountPage.jsx	-	273		str	E2	STATE-C.md	RULED-4	Billing portal failed		the billing portal failed (same)
+k16	src/components/AccountPage.jsx	-	527		@eyebrow	A1	STATE-C.md	RULED-4	Your account		the Account page's eyebrow
+k17	src/components/AccountPage.jsx	-	562	562	<Button>	?			Sign Out		
+k18	src/components/AccountPage.jsx	+	562	562	<Button>	?			Sign out		
+k19	src/components/CampaignSyncBanner.jsx	-	39	39	str	?			{syncing} syncing		
+k20	src/components/CampaignSyncBanner.jsx	+	39	39	str	?			{syncing} saving		
+k21	src/components/CampaignSyncBanner.jsx	-	40		str	?			{failed} failed		
+k22	src/components/CampaignSyncBanner.jsx	+		40	str	?			{failed} not saved		
+k23	src/components/CampaignSyncBanner.jsx	-	45	45	str	CS2	STATE-C.md	RULED-9	Some changes could not be saved to the cloud.		the sync banner
+k24	src/components/CampaignSyncBanner.jsx	+	45	45	str	CS2	STATE-C.md	RULED-9	Some changes could not be saved to your account.		the sync banner
+k25	src/components/CampaignSyncBanner.jsx	-	46	46	str	CS1	STATE-C.md	RULED-9	Saving your changes to the cloud…		the sync banner
+k26	src/components/CampaignSyncBanner.jsx	+	46	46	str	CS1	STATE-C.md	RULED-9	Saving your changes…		the sync banner
+k27	src/components/CampaignSyncBanner.jsx	-	101	101	@label	CS6	STATE-C.md	RULED-9	Dismiss cloud-sync warning		the sync banner's close, read aloud
+k28	src/components/CampaignSyncBanner.jsx	+	101	101	@label	CS6	STATE-C.md	RULED-9	Dismiss this warning		the sync banner's close, read aloud
+k29	src/components/FeatureErrorBoundary.jsx	-	104		str	FE1	STATE-C.md	RULED-9	This page would not open.		the panel's error card, default title
+k30	src/components/FeatureErrorBoundary.jsx	+		104	str	FE1	STATE-C.md	RULED-9	This part of the page could not be shown.		the panel's error card, default title
+k31	src/components/FeatureErrorBoundary.jsx	-	123		<div>	FE2	STATE-C.md	RULED-9	The rest of the realm stands.		the panel's error card
+k32	src/components/FeatureErrorBoundary.jsx	-	123		<div>	FE2	STATE-C.md	RULED-9	Try again, or turn elsewhere.		the panel's error card
+k33	src/components/FeatureErrorBoundary.jsx	+		123	<div>	FE2	STATE-C.md	RULED-9	The rest of the page still works.		the panel's error card
+k34	src/components/FeedbackWidget.jsx	-	161	162	<div>	FW3	STATE-C.md	RULED-9	Your note reached the team.		feedback panel, after sending
+k35	src/components/FeedbackWidget.jsx	+	161	162	<div>	FW3	(inherited)	RULED-9	Your note was sent.		
+k36	src/components/FeedbackWidget.jsx	-	168		<p>	FW2	STATE-C.md	RULED-9	Feedback, questions, comments, concerns, or troubleshooting.		feedback panel
+k37	src/components/FeedbackWidget.jsx	-	168		<p>	FW2	STATE-C.md	RULED-9	It goes straight to the team.		feedback panel
+k38	src/components/FeedbackWidget.jsx	+		169	<p>	FW2	STATE-C.md	RULED-9	Tell us what you found, or ask a question.		feedback panel
+k39	src/components/FeedbackWidget.jsx	-	218		<div>	FW8	STATE-C.md	RULED-9	Sent from your account, so we can follow up.		feedback panel, signed in
+k40	src/components/FeedbackWidget.jsx	+		219	<div>	FW8	STATE-C.md	RULED-9	Sent with your account's ID and email address.		feedback panel, signed in
+k41	src/components/PrivacySettings.jsx	-	169	169	<p>	P5	STATE-C.md	P5	Your private campaign text, NPC secrets, and notes are never collected.		the privacy panel's lead
+k42	src/components/PrivacySettings.jsx	-	169	169	<p>	P6 (and X9)	STATE-C.md	P6	Research is anonymous and off by default; you can change this anytime, and deleting your account erases your data.		the privacy panel's lead
+k43	src/components/PrivacySettings.jsx	+	169	169	<p>	P5	STATE-C.md	P5	Your own campaign text and notes are not collected for this.		the privacy panel's lead
+k44	src/components/PrivacySettings.jsx	+	169	169	<p>	P6 (and X9)	STATE-C.md	P6	Research is off by default and pseudonymous; you can change it at any time.		the privacy panel's lead
+k45	src/components/PrivacySettings.jsx	-	176	176	<p>	P7	STATE-C.md	P7	Your browser sends “Do Not Track”, so all telemetry is off regardless of these toggles.		the privacy panel, Do Not Track sent
+k46	src/components/PrivacySettings.jsx	+	176	176	<p>	P7	STATE-C.md	P7	Your browser sends “Do Not Track”, so these switches are off and no usage or research data is sent.		the privacy panel, Do Not Track sent
+k47	src/components/PrivacySettings.jsx	-	188		@title	P10	STATE-C.md	RULED-6	You're helping improve the generator		the research switch's title and name
+k48	src/components/PrivacySettings.jsx	+		188	@title	P10	STATE-C.md	RULED-6	Generator research		the research switch's title and name
+k49	src/components/PrivacySettings.jsx	-	189	189	@desc	P11	STATE-C.md	P11	SettlementForge studies the anonymous structure of settlements (tiers, counts, conditions) to make generation better.		Generator research, its line
+k50	src/components/PrivacySettings.jsx	-	189	189	@desc	P11	STATE-C.md	P11	Never your names, prose, or secrets.		Generator research, its line
+k51	src/components/PrivacySettings.jsx	-	189	189	@desc	P11	STATE-C.md	P11	It's off by default; you can turn it on or off here at any time.		Generator research, its line
+k52	src/components/PrivacySettings.jsx	+	189	189	@desc	P11	STATE-C.md	P11	SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better.		Generator research, its line
+k53	src/components/PrivacySettings.jsx	+	189	189	@desc	P11	STATE-C.md	P11	It does not copy the names or text you write.		Generator research, its line
+k54	src/components/PrivacySettings.jsx	+	189	189	@desc	P11	STATE-C.md	P11	It is off by default; you can turn it on here at any time.		Generator research, its line
+k55	src/components/PrivacySettings.jsx	-	194	194	@title	P12	STATE-C.md	P12	Anonymous market research		the market switch's title and name
+k56	src/components/PrivacySettings.jsx	+	194	194	@title	P12	STATE-C.md	P12	Market research		the market switch's title and name
+k57	src/components/PrivacySettings.jsx	-	195	195	@desc	P13	STATE-C.md	P13	Include your usage in anonymous, aggregate market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market.		the market switch's line
+k58	src/components/PrivacySettings.jsx	-	195	195	@desc	P13	STATE-C.md	P13	Aggregate-only and never tied to you: no names, prose, seeds, or campaign content.		the market switch's line
+k59	src/components/PrivacySettings.jsx	+	195	195	@desc	P13	STATE-C.md	P13	Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market.		the market switch's line
+k60	src/components/PrivacySettings.jsx	+	195	195	@desc	P13	STATE-C.md	P13	Only totals across many players are shared.		the market switch's line
+k61	src/components/PrivacySettings.jsx	-	200	200	@title	P14	STATE-C.md	RULED-6	AI-prose research (coming later)		the reserved switch's title
+k62	src/components/PrivacySettings.jsx	+	200	200	@title	P14	STATE-C.md	RULED-6	AI-prose research		the reserved switch's title
+k63	src/components/PrivacySettings.jsx	-	201		@desc	P15	STATE-C.md	RULED-6	Reserved for future prose-quality research.		the reserved switch's line
+k64	src/components/PrivacySettings.jsx	-	201		@desc	P15	STATE-C.md	RULED-6	Off, and gates nothing today.		the reserved switch's line
+k65	src/components/PrivacySettings.jsx	+		201	@desc	P15	STATE-C.md	RULED-6	This switch is off and controls nothing.		the reserved switch's line
+k66	src/components/PrivacySettings.jsx	-	203		@note	P16	STATE-C.md	RULED-6	Not used yet.		the reserved switch's note
+k67	src/components/SessionEvictedBanner.jsx	-	26	26	<div>	SE1	STATE-C.md	RULED-9	Your work is saved.		the signed-out banner
+k68	src/components/SessionEvictedBanner.jsx	+	26	26	<div>	SE1	STATE-C.md	RULED-9	Your work on this page is kept.		the signed-out banner
+k69	src/components/SettlementsPanel.jsx	-	763		@eyebrow	N4	STATE-C.md	RULED-7	Your settlements		the Library's eyebrow
+k70	src/components/SettlementsPanel.jsx	-	765	764	@subtitle	H1	STATE-C.md	RULED-7	Reopen a town or export a dossier for the table.		the Library's subtitle
+k71	src/components/SettlementsPanel.jsx	-	818	817	<div>	N6	STATE-C.md	RULED-10	Group towns into one world.		the Library, under "New campaign" (`SettlementsPanel.jsx`)
+k72	src/components/SettlementsPanel.jsx	+	818	817	<div>	N6	STATE-C.md	RULED-10	Group settlements into one world.		the Library, under "New campaign" (`SettlementsPanel.jsx`)
+k73	src/components/account/AccountAiKeysSection.jsx	-	111		str	AK15	STATE-C.md	RULED-8	Something went wrong.		AI and keys, a failure (no service message)
+k74	src/components/account/AccountAiKeysSection.jsx	+		111	str	?			That did not finish.		
+k75	src/components/account/AccountAiKeysSection.jsx	+		111	str	?			Try again.		
+k76	src/components/account/AccountAiKeysSection.jsx	-	177	177	<h2>	AK1	STATE-C.md	RULED-8	AI provider & keys		AI and keys, the heading and the section's title
+k77	src/components/account/AccountAiKeysSection.jsx	+	177	177	<h2>	AK1	STATE-C.md	RULED-8	AI provider and keys		AI and keys, the heading and the section's title
+k78	src/components/account/AccountAiKeysSection.jsx	-	181	181	<p>	AK2	STATE-C.md	RULED-8	Bring your own provider key so Surveyor runs inference on your account.		AI and keys, the first sentence
+k79	src/components/account/AccountAiKeysSection.jsx	-	181	181	<p>	AC4	STATE-C.md	RULED-4	Your key is stored encrypted, used only server-side, and never shown again after you save it.		AI and keys
+k80	src/components/account/AccountAiKeysSection.jsx	+	181	181	<p>	AK2	STATE-C.md	RULED-8	Add your own provider key, and Surveyor’s AI requests run on your provider account.		AI and keys, the first sentence
+k81	src/components/account/AccountAiKeysSection.jsx	+	181	181	<p>	AC4	STATE-C.md	RULED-4	Your key is stored encrypted and read only on the server.		AI and keys
+k82	src/components/account/AccountAiKeysSection.jsx	+	181	181	<p>	AC4	STATE-C.md	RULED-4	It is not shown again after you save it.		AI and keys
+k83	src/components/account/AccountAiKeysSection.jsx	-	251	251	<div>	AK6	STATE-C.md	RULED-8	The check files three sample requests through your key and reads the result against the same rules the app itself enforces, so what it reports is what your model did, not what it says about itself.		the check's line
+k84	src/components/account/AccountAiKeysSection.jsx	-	251	251	<div>	AK6	STATE-C.md	RULED-8	It costs no credits, though your provider does charge you for the three requests.		the check's line
+k85	src/components/account/AccountAiKeysSection.jsx	+	251	251	<div>	AK6	STATE-C.md	RULED-8	The check sends three sample requests through your key and grades the answers by the rules the app enforces.		the check's line
+k86	src/components/account/AccountAiKeysSection.jsx	+	251	251	<div>	AK6	(inherited)	RULED-8	It costs no credits.		
+k87	src/components/account/AccountAiKeysSection.jsx	+	251	251	<div>	AK6	STATE-C.md	RULED-8	Your provider charges you for the three requests.		the check's line
+k88	src/components/account/AccountAiKeysSection.jsx	-	275	274	<option>	?			{m.id} · retention:		
+k89	src/components/account/AccountAiKeysSection.jsx	+	275	274	<option>	?			{m.id}, retention:		
+k90	src/components/account/AccountAiKeysSection.jsx	-	280	279	<div>	AK9	STATE-C.md	RULED-8	Retention is your provider’s data-retention posture for that model, shown honestly.		retention
+k91	src/components/account/AccountAiKeysSection.jsx	+	280	279	<div>	AK9	STATE-C.md	RULED-8	Retention is your provider’s data-retention class for that model.		retention
+k92	src/components/account/AccountAiKeysSection.jsx	+		313	@aria-label	?			Pause Surveyor		
+k93	src/components/account/AccountAiKeysSection.jsx	-	314		@aria-label	?			Pause all AI usage		
+k94	src/components/account/AccountAiKeysSection.jsx	-	320	319	<div>	AK14	STATE-C.md	RULED-8	Caps are enforced at the edge before anything runs.		the caps' line
+k95	src/components/account/AccountAiKeysSection.jsx	-	320	319	<div>	AK14	STATE-C.md	RULED-8	Over a cap or paused, a request is refused before it costs you (and nothing is charged).		the caps' line
+k96	src/components/account/AccountAiKeysSection.jsx	-	320	319	<div>	AK14	STATE-C.md	RULED-8	Blank fields mean uncapped.		the caps' line
+k97	src/components/account/AccountAiKeysSection.jsx	+	320	319	<div>	AK14	STATE-C.md	RULED-8	Caps and the pause apply to Surveyor.		the caps' line
+k98	src/components/account/AccountAiKeysSection.jsx	+	320	319	<div>	AK14	STATE-C.md	RULED-8	Over a cap or paused, a Surveyor request is refused before it runs, and nothing is charged.		the caps' line
+k99	src/components/account/AccountAiKeysSection.jsx	+	320	319	<div>	AK14	STATE-C.md	RULED-8	Blank fields mean no cap.		the caps' line
+k100	src/components/account/AccountAutoReloadPanel.jsx	+		119	<div>	AR6	STATE-C.md	RULED-8	Your auto-reload settings did not load.		auto-reload, a failed load
+k101	src/components/account/AccountAutoReloadPanel.jsx	+		119	<div>	RT3	STATE-C.md	RULED-9	Reload the page to try again.		the root card, NEW under RT1
+k102	src/components/account/AccountAutoReloadPanel.jsx	-	120	126	<p>	AR2	STATE-C.md	RULED-8	When your balance falls below the threshold we top it back up to your target and charge your saved card.		auto-reload
+k103	src/components/account/AccountAutoReloadPanel.jsx	+	120	126	<p>	AR2	STATE-C.md	RULED-8	When your balance falls below the threshold, it is topped up to your target and your saved card is charged.		auto-reload
+k104	src/components/account/AccountAutoReloadPanel.jsx	-	120	126	<p>	AR2	STATE-C.md	RULED-8	To save or change a card, buy a credit pack with the “save my card” box checked, or use the billing portal above.		auto-reload
+k105	src/components/account/AccountAutoReloadPanel.jsx	+	120	126	<p>	AR2	STATE-C.md	RULED-8	To save or change a card, buy a credit pack with “Save my card” checked.		auto-reload
+k106	src/components/account/AccountDataPrivacySection.jsx	-	250	252	str	D9	STATE-C.md	RULED-4	Your saved settlements could not be loaded.		Data, export failed
+k107	src/components/account/AccountDataPrivacySection.jsx	-	250	252	str	D9	(inherited)	RULED-4	Please try again.		
+k108	src/components/account/AccountDataPrivacySection.jsx	+	250	252	str	D9	STATE-C.md	RULED-4	Your saved settlements did not load, so nothing was exported.		Data, export failed
+k109	src/components/account/AccountDataPrivacySection.jsx	+	250	252	str	D9	(inherited)	RULED-4	Try again.		
+k110	src/components/account/AccountDataPrivacySection.jsx	-	332		str	?			Import failed.		
+k111	src/components/account/AccountDataPrivacySection.jsx	-	332		str	?			Please try again.		
+k112	src/components/account/AccountDataPrivacySection.jsx	+		334	str	DA3	STATE-C.md	RULED-8	The import did not finish.		Data, the import failed
+k113	src/components/account/AccountDataPrivacySection.jsx	+		334	str	DA3	STATE-C.md	RULED-8	Check your Library before you try again.		Data, the import failed
+k114	src/components/account/AccountDataPrivacySection.jsx	-	339		str	?			Import failed.		
+k115	src/components/account/AccountDataPrivacySection.jsx	-	339		str	?			Please try again.		
+k116	src/components/account/AccountDataPrivacySection.jsx	+		341	str	DA3	STATE-C.md	RULED-8	The import did not finish.		Data, the import failed
+k117	src/components/account/AccountDataPrivacySection.jsx	+		341	str	DA3	STATE-C.md	RULED-8	Check your Library before you try again.		Data, the import failed
+k118	src/components/account/AccountDataPrivacySection.jsx	-	368	370	str	DA4	STATE-C.md	RULED-8	Could not delete your content.		Data, the delete failed
+k119	src/components/account/AccountDataPrivacySection.jsx	-	368	370	str	DA4	(inherited)	RULED-8	Please try again.		
+k120	src/components/account/AccountDataPrivacySection.jsx	+	368	370	str	DA4	STATE-C.md	RULED-8	Not everything was deleted.		Data, the delete failed
+k121	src/components/account/AccountDataPrivacySection.jsx	+	368	370	str	DA4	(inherited)	RULED-8	Try again.		
+k122	src/components/account/AccountDataPrivacySection.jsx	-	391		str	DA5	STATE-C.md	RULED-8	Could not submit your request.		Data, the deletion request failed
+k123	src/components/account/AccountDataPrivacySection.jsx	-	391		str	DA5	STATE-C.md	RULED-8	Please contact support.		Data, the deletion request failed
+k124	src/components/account/AccountDataPrivacySection.jsx	+		393	str	DA5	STATE-C.md	RULED-8	Your deletion request was not sent, and you are still signed in.		Data, the deletion request failed
+k125	src/components/account/AccountDataPrivacySection.jsx	+		393	str	E2	STATE-C.md	RULED-4	Try again, or write to Customer Support.		the billing portal failed (same)
+k126	src/components/account/AccountDataPrivacySection.jsx	-	412	414	<p>	D4	STATE-C.md	RULED-4	Imported records are added under this account, never overwriting unrelated work.		Data, import
+k127	src/components/account/AccountDataPrivacySection.jsx	+	412	414	<p>	D4	STATE-C.md	RULED-4	Imported records are added to this account.		Data, import
+k128	src/components/account/AccountDataPrivacySection.jsx	+	412	414	<p>	D4	STATE-C.md	RULED-4	Nothing you have is overwritten.		Data, import
+k129	src/components/account/AccountDataPrivacySection.jsx	-	468	470	<div>	DA10	STATE-C.md	RULED-8	Campaign import needs premium; campaigns in this file will be skipped.		Data, the import preview
+k130	src/components/account/AccountDataPrivacySection.jsx	+	468	470	<div>	DA10	STATE-C.md	RULED-8	Importing campaigns needs Cartographer, so the campaigns in this file are skipped.		Data, the import preview
+k131	src/components/account/AccountDataPrivacySection.jsx	-	591	593	<p>	D11	STATE-C.md	RULED-4	Permanently remove all your saved content.		Data, delete content
+k132	src/components/account/AccountDataPrivacySection.jsx	+	591	593	<p>	D11	STATE-C.md	RULED-4	Remove all your saved settlements or all your campaigns.		Data, delete content
+k133	src/components/account/AccountDataPrivacySection.jsx	-	597	599	<div>	?			This permanently removes{confirmWipe === 'settlements' ? ` ${settlementCount} sett...}.		
+k134	src/components/account/AccountDataPrivacySection.jsx	+	597	599	<div>	?			This removes{confirmWipe === 'settlements' ? ` ${settlementCount} sett...}.{confirmWipe === 'campaigns' && ' The settlements in them ...}		
+k135	src/components/account/AccountDataPrivacySection.jsx	-	624	627	<div>	D17	STATE-C.md	RULED-4	Your deletion request has been received.		after the request
+k136	src/components/account/AccountDataPrivacySection.jsx	-	624	627	<div>	D17	STATE-C.md	RULED-4	Your account is scheduled for removal and we are signing you out now.		after the request
+k137	src/components/account/AccountDataPrivacySection.jsx	-	624	627	<div>	D17	STATE-C.md	RULED-4	Contact support if this was a mistake.		after the request
+k138	src/components/account/AccountDataPrivacySection.jsx	+	624	627	<div>	X7 (D17)	STATE-C.md	X7	Your deletion request has been received, and you are being signed out.		Data, after the deletion request
+k139	src/components/account/AccountDataPrivacySection.jsx	+	624	627	<div>	D17	STATE-C.md	RULED-4	Write to Customer Support if this was a mistake.		after the request
+k140	src/components/account/AccountDataPrivacySection.jsx	-	629		<p>	D15	STATE-C.md	RULED-4	This requests permanent deletion of your account and all associated data.		Data, delete my account
+k141	src/components/account/AccountDataPrivacySection.jsx	-	629		<p>	D15	STATE-C.md	RULED-4	There is a short grace window during which you can contact support to cancel.		Data, delete my account
+k142	src/components/account/AccountDataPrivacySection.jsx	+		632	<p>	?			This asks for your account to be closed.		
+k143	src/components/account/AccountDataPrivacySection.jsx	+		632	<p>	D15	(inherited)	RULED-4	After a short grace window your sign-in, email address and display name are removed; you can ask Customer Support to stop it before then.		
+k144	src/components/account/AccountDataPrivacySection.jsx	+		632	<p>	D15	(inherited)	RULED-4	It does not delete your saved work or unpublish what you have shared: do that first.		
+k145	src/components/account/AccountDataPrivacySection.jsx	+		632	<p>	D15	STATE-C.md	RULED-4	The Privacy page lists what is kept.		Data, delete my account
+k146	src/components/account/AccountDataPrivacySection.jsx	-	654		<Button>	D16	STATE-C.md	RULED-4	Permanently delete		the delete confirm's button
+k147	src/components/account/AccountDataPrivacySection.jsx	+		670	<Button>	D16	STATE-C.md	RULED-4	Delete my account		the delete confirm's button
+k148	src/components/account/AccountDataPrivacySection.jsx	-	669		<div>	D18	STATE-C.md	RULED-4	Deleting your account erases your data per our privacy policy.		under the delete block
+k149	src/components/account/AccountEmailPreferencesSection.jsx	-	67	67	.error	EP3	STATE-C.md	RULED-6	Email preferences could not be loaded.		Preferences, the load failed
+k150	src/components/account/AccountEmailPreferencesSection.jsx	-	67	67	.error	EP3	STATE-C.md	RULED-6	No consent setting was assumed.		Preferences, the load failed
+k151	src/components/account/AccountEmailPreferencesSection.jsx	+	67	67	.error	EP3	STATE-C.md	RULED-6	Email preferences did not load.		Preferences, the load failed
+k152	src/components/account/AccountEmailPreferencesSection.jsx	+	67	67	.error	EP3	STATE-C.md	RULED-6	Nothing was changed; press Retry.		Preferences, the load failed
+k153	src/components/account/AccountEmailPreferencesSection.jsx	-	87	87	.error	EP3	STATE-C.md	RULED-6	Email preferences could not be loaded.		Preferences, the load failed
+k154	src/components/account/AccountEmailPreferencesSection.jsx	-	87	87	.error	EP3	STATE-C.md	RULED-6	No consent setting was assumed.		Preferences, the load failed
+k155	src/components/account/AccountEmailPreferencesSection.jsx	+	87	87	.error	EP3	STATE-C.md	RULED-6	Email preferences did not load.		Preferences, the load failed
+k156	src/components/account/AccountEmailPreferencesSection.jsx	+	87	87	.error	EP3	STATE-C.md	RULED-6	Nothing was changed; press Retry.		Preferences, the load failed
+k157	src/components/account/AccountEmailPreferencesSection.jsx	-	191		<p>	EP9	STATE-C.md	EP9	Account and payment emails (receipts, password resets, and email confirmations) are always sent and are not affected by these settings.		Preferences, the footnote
+k158	src/components/account/AccountEmailPreferencesSection.jsx	+		191	<p>	EP9	STATE-C.md	EP9	Other mails about your account are sent whatever these settings say.		Preferences, the footnote
+k159	src/components/account/AccountIdentitySection.jsx	-	254	213	<div>	ID3	STATE-C.md	RULED-6	The original file, and anything your camera recorded in it, never leaves this browser.{!avatarUrl && ( <span style={{ fontSize: chromeFontSize(F...}{error && <ErrorLine text={error} />} {consentAvailable && optedIn !== null && ( <div style={{ d...}		Profile, the image
+k160	src/components/account/AccountIdentitySection.jsx	+	254	213	<div>	ID3	STATE-C.md	RULED-6	The original file, and anything your camera recorded in it, stays in this browser.{!avatarUrl && ( <span style={{ fontSize: chromeFontSize(F...}{error && <ErrorLine text={error} />} Your public name appears on what you publish to the Gallery.		Profile, the image
+k161	src/components/account/AccountIdentitySection.jsx	+	254	213	<div>	ID7	STATE-C.md	ID7	Your image is shown only on this page.		Profile, the public identity
+k162	src/components/account/AccountIdentitySection.jsx	-	291	250	<span>	ID4	STATE-C.md	RULED-6	Without an image you keep your initial, which is a perfectly good way to appear.		Profile, no image
+k163	src/components/account/AccountIdentitySection.jsx	+	291	250	<span>	ID4	STATE-C.md	RULED-6	Without an image you keep your initial.		Profile, no image
+k164	src/components/account/AccountIdentitySection.jsx	-	305		<div>	ID7	STATE-C.md	ID7	Your name and image appear on your published settlements, maps, and campaigns, and (if you hold a chair) the Founders’		Profile, the public identity
+k165	src/components/account/AccountIdentitySection.jsx	-	305		<div>	ID7	(inherited)	ID7	Hall.		
+k166	src/components/account/AccountIdentitySection.jsx	-	305		<div>	ID7	STATE-C.md	ID7	Turn this off and both disappear from every public page at once; your image stays in your account.		Profile, the public identity
+k167	src/components/account/AccountIdentitySection.jsx	-	310		<label>	ID7	STATE-C.md	ID7	Show my name and image publicly		Profile, the public identity
+k168	src/components/account/AccountIdentitySection.jsx	-	316		@aria-label	ID7	STATE-C.md	ID7	Show my name and image publicly		Profile, the public identity
+k169	src/components/account/AccountMessagesSection.jsx	-	72	72	<div>	?			SettlementForge · {senderRoleLabel(selected.senderRole)}		
+k170	src/components/account/AccountMessagesSection.jsx	+	72	72	<div>	?			SettlementForge, {senderRoleLabel(selected.senderRole)}		
+k171	src/components/account/AccountMessagesSection.jsx	-	83	83	<Button>	MS6	STATE-C.md	RULED-8	Reply via Feedback & support		a message's reply button
+k172	src/components/account/AccountMessagesSection.jsx	+	83	83	<Button>	MS6	STATE-C.md	RULED-8	Reply in Customer Support		a message's reply button
+k173	src/components/account/AccountSeatTransferPanel.jsx	-	277		<div>	?			Loading…		
+k174	src/components/account/AccountSeatTransferPanel.jsx	-	281		<p>	T-1 (G9)	STATE-C.md	RULED-4	Founder seats can change hands through the official transfer process.		a founder's Account page, "Founder seat transfer"
+k175	src/components/account/AccountSeatTransferPanel.jsx	-	281		<p>	T-1 (G9)	STATE-C.md	RULED-4	Transfers are coming under the published terms.		a founder's Account page, "Founder seat transfer"
+k176	src/components/account/AccountSecuritySection.jsx	-	271	268	<div>	SE5	STATE-C.md	RULED-8	For your security we re-check your current password before changing it.		Security, the password form
+k177	src/components/account/AccountSecuritySection.jsx	+	271	268	<div>	SE5	STATE-C.md	RULED-8	Your current password is checked before it is changed.		Security, the password form
+k178	src/components/account/AccountSecuritySection.jsx	-	321	318	<div>	SE10	STATE-C.md	RULED-8	You can also sign in with a one-time magic link from the sign-in screen.		Security, linked accounts
+k179	src/components/account/AccountSecuritySection.jsx	+	321	318	<div>	SE10	STATE-C.md	RULED-8	You can also ask the sign-in screen to email you a sign-in link.		Security, linked accounts
+k180	src/components/account/AccountSecuritySection.jsx	-	333		<div>	SE11	STATE-C.md	RULED-8	Two-factor authentication		Security, two-factor
+k181	src/components/account/AccountSecuritySection.jsx	-	335		<Pill>	?			Coming soon		
+k182	src/components/account/AccountSecuritySection.jsx	-	337		<div>	SE11	STATE-C.md	RULED-8	Add an authenticator-app code on top of your password.		Security, two-factor
+k183	src/components/account/AccountSecuritySection.jsx	-	337		<div>	SE11	STATE-C.md	RULED-8	We will let you know when it is ready.		Security, two-factor
+k184	src/components/account/AccountSecuritySection.jsx	-	341		<Button>	?			Set up		
+k185	src/components/account/AccountSecuritySection.jsx	-	341		@aria-label	?			Two-factor authentication coming soon		
+k186	src/components/account/AccountSecuritySection.jsx	-	358	339	<div>	SE13	(inherited)	RULED-8	Lost a device?		
+k187	src/components/account/AccountSecuritySection.jsx	-	358	339	<div>	SE13	STATE-C.md	RULED-8	Sign out everywhere to revoke every session.		Security, the active session
+k188	src/components/account/AccountSecuritySection.jsx	+	358	339	<div>	SE13	STATE-C.md	RULED-8	If you lose a device, press Sign out everywhere.		Security, the active session
+k189	src/components/account/AccountSecuritySection.jsx	-	363	344	<Button>	SE14	STATE-C.md	RULED-8	Sign out all		Security, the button
+k190	src/components/account/AccountSecuritySection.jsx	+	363	344	<Button>	SE14	STATE-C.md	RULED-8	Sign out everywhere		Security, the button
+k191	src/components/account/AccountSubscriptionSection.jsx	-	112	130	<div>	SB4	STATE-C.md	RULED-8	Turn this town's data into table-ready prose.		the credits card at 0 (the chair's amendment)
+k192	src/components/account/AccountSubscriptionSection.jsx	-	112	130	<div>	SB4	(inherited)	RULED-8	First credit free.		
+k193	src/components/account/AccountSubscriptionSection.jsx	+	112	130	<div>	N5	STATE-C.md	RULED-10	Turn a settlement's data into table-ready prose.{freeNarrationUnused && <>{' '}<span style={{ color: swatc...}		the Account page, the credits card's footer at no credits (`AccountSubscriptionSection.jsx`)
+k194	src/components/account/AccountSubscriptionSection.jsx	+		138	<span>	SB4	STATE-C.md	RULED-8	Your first narration is free.		the credits card at 0 (the chair's amendment)
+k195	src/components/account/AccountSubscriptionSection.jsx	-	146	164	<div>	?			{activeSaves >= maxSaves ? 'Saves full.' : 'One save left.'} Cartographer = unlimited saves.		
+k196	src/components/account/AccountSubscriptionSection.jsx	+	146	164	<div>	?			{activeSaves >= maxSaves ? 'Saves full.' : 'One save left.'} Cartographer has unlimited saves.		
+k197	src/components/account/AccountSupportSection.jsx	-	33	33	<div>	SU2	STATE-C.md	RULED-8	If none of these solve it, open a ticket and we will follow up here and by email.		Customer Support
+k198	src/components/account/AccountSupportSection.jsx	-	33	33	<div>	SU2	(inherited)	RULED-8	You can also email us directly at {SUPPORT_EMAIL}.		
+k199	src/components/account/AccountSupportSection.jsx	+	33	33	<div>	SU2	STATE-C.md	RULED-8	If yours is not, open a ticket.		Customer Support
+k200	src/components/account/AccountSupportSection.jsx	+	33	33	<div>	SU2	STATE-C.md	RULED-8	Replies appear here and are sent to you by email.		Customer Support
+k201	src/components/account/AccountSupportSection.jsx	+	33	33	<div>	SU2	(inherited)	RULED-8	You can also write to {SUPPORT_EMAIL}.		
+k202	src/components/account/AccountTickets.jsx	-	101		str	TK2	STATE-C.md	RULED-8	Failed to load tickets		tickets, a failed load
+k203	src/components/account/AccountTickets.jsx	+		101	str	TK2	STATE-C.md	RULED-8	Your tickets did not load.		tickets, a failed load
+k204	src/components/account/AccountTickets.jsx	+		101	str	TK2	(inherited)	RULED-8	Press Refresh.		
+k205	src/components/account/AccountTickets.jsx	-	131		str	TK3	STATE-C.md	RULED-8	Failed to load thread		a ticket, a failed load
+k206	src/components/account/AccountTickets.jsx	+		131	str	TK3	STATE-C.md	RULED-8	This ticket did not load.		a ticket, a failed load
+k207	src/components/account/AccountTickets.jsx	+		131	str	TK3	STATE-C.md	RULED-8	Go back to tickets and open it again.		a ticket, a failed load
+k208	src/components/account/AccountTickets.jsx	-	160		str	TK4	STATE-C.md	RULED-8	Failed to create ticket		a ticket not created
+k209	src/components/account/AccountTickets.jsx	+		160	str	TK4	STATE-C.md	RULED-8	Your ticket was not created.		a ticket not created
+k210	src/components/account/AccountTickets.jsx	+		160	str	TK4	(inherited)	RULED-8	Try again.		
+k211	src/components/account/AccountTickets.jsx	-	175		str	TK5	STATE-C.md	RULED-8	Failed to send reply		a reply not sent
+k212	src/components/account/AccountTickets.jsx	+		175	str	TK5	STATE-C.md	RULED-8	Your reply was not sent.		a reply not sent
+k213	src/components/account/AccountTickets.jsx	+		175	str	TK5	(inherited)	RULED-8	Try again.		
+k214	src/components/account/AccountTickets.jsx	+		257	<div>	?			{linkedOperatorMessageId && ( <div role="status" style={{ ...}		
+k215	src/components/account/AccountTickets.jsx	+		257	<div>	?			{creating ? 'Creating…' : 'Create ticket'} The ticket also records which browser and system you use.		
+k216	src/components/account/AccountTickets.jsx	-	259	259	<div>	TK7	STATE-C.md	RULED-8	Replying to a direct message from SettlementForge.		the ticket form, replying to a message
+k217	src/components/account/AccountTickets.jsx	-	259	259	<div>	TK7	STATE-C.md	RULED-8	This support ticket will stay linked to that notice.		the ticket form, replying to a message
+k218	src/components/account/AccountTickets.jsx	+	259	259	<div>	TK7	STATE-C.md	RULED-8	You are replying to a direct message from SettlementForge.		the ticket form, replying to a message
+k219	src/components/account/AccountTickets.jsx	+	259	259	<div>	TK7	STATE-C.md	RULED-8	This ticket is linked to it.		the ticket form, replying to a message
+k220	src/components/account/AiUsageDashboard.jsx	-	89		str	AU2	STATE-C.md	RULED-8	Could not load usage.		usage, a failed load
+k221	src/components/account/AiUsageDashboard.jsx	+		89	str	AU2	STATE-C.md	RULED-8	Your usage did not load.		usage, a failed load
+k222	src/components/account/AiUsageDashboard.jsx	+		89	str	AU2	STATE-C.md	RULED-8	The figures below are empty.		usage, a failed load
+k223	src/components/account/AiUsageDashboard.jsx	-	143	143	<div>	AU3	STATE-C.md	RULED-8	Costs are estimates from a maintained price table.		usage, the cost line
+k224	src/components/account/AiUsageDashboard.jsx	-	143	143	<div>	AU3	STATE-C.md	RULED-8	No provider exposes a live balance, so this meter is your trend.		usage, the cost line
+k225	src/components/account/AiUsageDashboard.jsx	-	143	143	<div>	AU3	STATE-C.md	RULED-8	Your provider’s console is the source of truth.		usage, the cost line
+k226	src/components/account/AiUsageDashboard.jsx	+	143	143	<div>	AU3	STATE-C.md	RULED-8	Costs are estimates from a price table.		usage, the cost line
+k227	src/components/account/AiUsageDashboard.jsx	+	143	143	<div>	AU3	STATE-C.md	RULED-8	Your provider’s console shows what you were charged.		usage, the cost line
+k228	src/components/account/FounderChairBio.jsx	-	39	39	str	?			A little more, please: at least {HALL_BIO_MIN} characters.		
+k229	src/components/account/FounderChairBio.jsx	+	39	39	str	?			Write at least {HALL_BIO_MIN} characters.		
+k230	src/components/account/FounderChairBio.jsx	-	40	40	str	?			A plate is not a blog: keep this under {HALL_BIO_MAX} characters.		
+k231	src/components/account/FounderChairBio.jsx	+	40	40	str	?			Keep this under {HALL_BIO_MAX} characters.		
+k232	src/components/account/FounderChairBio.jsx	-	41	41	str	PS5	(inherited)	RULED-8	Think this is wrong?		
+k233	src/components/account/FounderChairBio.jsx	-	41	41	str	PS5	(inherited)	RULED-8	Feedback & support.		
+k234	src/components/account/FounderChairBio.jsx	+	41	41	str	PS5	STATE-C.md	RULED-8	If you think this is wrong, write to Customer Support.		Profile, a name refused (`errors.civilityName`)
+k235	src/components/account/FounderChairBio.jsx	-	104	104	<label>	FB2	STATE-C.md	RULED-8	Leave it empty and the chair speaks for itself.		the founder's bio line
+k236	src/components/account/OperatorMessagesProvider.jsx	-	131		str	MS2	STATE-C.md	RULED-8	Messages could not be loaded.		Messages, a failed load (no service message)
+k237	src/components/account/OperatorMessagesProvider.jsx	+		131	str	MS2	STATE-C.md	RULED-8	Your messages did not load.		Messages, a failed load (no service message)
+k238	src/components/account/OperatorMessagesProvider.jsx	+		131	str	MS2	(inherited)	RULED-8	Press Retry.		
+k239	src/components/account/OperatorMessagesProvider.jsx	-	141		str	MS2	STATE-C.md	RULED-8	Messages could not be loaded.		Messages, a failed load (no service message)
+k240	src/components/account/OperatorMessagesProvider.jsx	+		141	str	MS2	STATE-C.md	RULED-8	Your messages did not load.		Messages, a failed load (no service message)
+k241	src/components/account/OperatorMessagesProvider.jsx	+		141	str	MS2	(inherited)	RULED-8	Press Retry.		
+k242	src/components/account/OperatorMessagesProvider.jsx	-	213		.error	MS3	STATE-C.md	RULED-8	Messages returned an invalid pagination cursor.		Messages, earlier messages
+k243	src/components/account/OperatorMessagesProvider.jsx	+		213	.error	MS3	STATE-C.md	RULED-8	Earlier messages did not load.		Messages, earlier messages
+k244	src/components/account/OperatorMessagesProvider.jsx	+		213	.error	MS3	(inherited)	RULED-8	Press Retry.		
+k245	src/components/account/OperatorMessagesProvider.jsx	-	255		str	MS3	STATE-C.md	RULED-8	More messages could not be loaded.		Messages, earlier messages
+k246	src/components/account/OperatorMessagesProvider.jsx	+		255	str	MS3	STATE-C.md	RULED-8	Earlier messages did not load.		Messages, earlier messages
+k247	src/components/account/OperatorMessagesProvider.jsx	+		255	str	MS3	(inherited)	RULED-8	Press Retry.		
+k248	src/components/footer/LegalRibbonRow.jsx	-	201		<div>	?			{t('footer.copyright', { year: 2026 })}·{t('footer.antiAi')}		
+k249	src/components/library/LibraryToolbar.jsx	-	418	418	@placeholder	?			Search {totalCount} settlement{totalCount === 1 ? '' : 's'} + NPCs + powers…		
+k250	src/components/library/LibraryToolbar.jsx	+	418	418	@placeholder	?			Search {totalCount} settlement{totalCount === 1 ? '' : 's'}, NPCs and powers…		
+k251	src/components/primitives/AvailableAtLaunchDialog.jsx	-	34		str	LD2	STATE-C.md	RULED-9	Exports open when the site launches; your settlement is saved and will be ready.		the launch dialog
+k252	src/components/primitives/AvailableAtLaunchDialog.jsx	+		34	str	LD2	STATE-C.md	RULED-9	Exports open at launch.		the launch dialog
+k253	src/components/primitives/AvailableAtLaunchDialog.jsx	+		34	str	LD2	STATE-C.md	RULED-9	Your saved work stays in your Library.		the launch dialog
+k254	src/components/screen/DmScreen.jsx	-	43	43	str	D6	STATE-C.md	RULED-7	Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.		the empty screen
+k255	src/components/screen/DmScreen.jsx	+	43	43	str	D6	STATE-C.md	RULED-7	Open a settlement from the Library to show it here.		the empty screen
+k256	src/components/screen/DmScreen.jsx	-	44	44	str	N1	STATE-C.md	RULED-7	your library		the Library's tab title
+k257	src/components/screen/DmScreen.jsx	+	44	44	str	N1	(inherited)	RULED-7	the Library		
+k258	src/components/screen/DmScreen.jsx	-	93		@eyebrow	D1	STATE-C.md	RULED-7	At the table		the DM Screen's eyebrow
+k259	src/components/screen/DmScreen.jsx	-	95		@subtitle	D3	STATE-C.md	RULED-7	Your letter, your dossier, and the two faces of the table.		the DM Screen's subtitle
+k260	src/components/screen/DmScreen.jsx	-	100		@kicker	D5	STATE-C.md	RULED-7	Nothing on the table yet		the empty screen's kicker
+k261	src/components/settlements/BulkActionBar.jsx	-	110	110	<div>	B3	STATE-C.md	RULED-7	No campaigns yet		the move menu, no campaigns
+k262	src/components/settlements/BulkActionBar.jsx	+	110	110	<div>	B3	(inherited)	RULED-7	No campaigns yet.		
+k263	src/components/settlements/BulkActionBar.jsx	+	110	110	<div>	B3	STATE-C.md	RULED-7	Make one with New campaign.		the move menu, no campaigns
+k264	src/components/settlements/BulkActionBar.jsx	-	191	191	@details	B6	STATE-C.md	B6	These settlements will be gone for good, along with any neighbour links to them.		the bulk delete confirm
+k265	src/components/settlements/BulkActionBar.jsx	-	191	191	@details	C17	STATE-C.md	C17	Export a copy first if you want to keep one.		one settlement's delete confirm, with neighbour links
+k266	src/components/settlements/BulkActionBar.jsx	+	191	191	@details	C17	(inherited)	C17	This deletes {selectedCount} settlement{selectedCount === 1 ? ' and its' : 's and their'} neighbour links.		
+k267	src/components/settlements/BulkActionBar.jsx	+	191	191	@details	F11	STATE-C.md	RULED-7	This cannot be undone.		deleting a campaign
+k268	src/components/settlements/BulkActionBar.jsx	+	191	191	@details	C17	STATE-C.md	C17	Export a copy first if you want one.		one settlement's delete confirm, with neighbour links
+k269	src/components/settlements/CampaignFolder.jsx	-	265	265	@desc	F6	STATE-C.md	RULED-7	the full record, for your eyes		the World Book's line
+k270	src/components/settlements/CampaignFolder.jsx	+	265	265	@desc	F6	STATE-C.md	RULED-7	the full record, for the DM		the World Book's line
+k271	src/components/settlements/CampaignFolder.jsx	-	321	321	@details	?			This campaign contains {settlements.length} settlement(s).		
+k272	src/components/settlements/CampaignFolder.jsx	-	321	321	@details	?			They will become unassigned, not deleted.{campaign.mapState ? ' The saved map state will be lost.' ...}		
+k273	src/components/settlements/CampaignFolder.jsx	+	321	321	@details	F11	(inherited)	RULED-7	Its {settlements.length} {settlements.length === 1 ? 'settlement stays' : 'settleme...} in your Library, unassigned.		
+k274	src/components/settlements/CampaignFolder.jsx	+	321	321	@details	F11	(inherited)	RULED-7	The rest of the campaign is deleted with it{campaign.mapState ? ', its saved map included' : ''}.		
+k275	src/components/settlements/CampaignFolder.jsx	+	321	321	@details	F11	STATE-C.md	RULED-7	This cannot be undone.		deleting a campaign
+k276	src/components/settlements/CampaignImportPanel.jsx	-	66	66	<li>	DS4	STATE-C.md	RULED-4	Your words (kept verbatim, shown in the chronicle, never changes the mechanics)		the campaign import dialog
+k277	src/components/settlements/CampaignImportPanel.jsx	+	66	66	<li>	DS4	STATE-C.md	RULED-4	Your words (kept verbatim, shown in the chronicle, does not change the mechanics)		the campaign import dialog
+k278	src/components/settlements/DestroySettlementControl.jsx	-	101	101	<div>	N1	STATE-C.md	RULED-7	The dossier stays in your library, marked destroyed, so the campaign can still read what was there.		the Library's tab title
+k279	src/components/settlements/DestroySettlementControl.jsx	+	101	101	<div>	N1	(inherited)	RULED-7	The dossier stays in your Library, marked destroyed, so the campaign can still read what was there.		
+k280	src/components/settlements/SampleDashboard.jsx	-	44	44	@aria-label	V5	STATE-C.md	RULED-7	Dismiss the library note		the note's close, read aloud
+k281	src/components/settlements/SampleDashboard.jsx	+	44	44	@aria-label	V5	STATE-C.md	RULED-7	Dismiss the note		the note's close, read aloud
+k282	src/components/settlements/SampleDashboard.jsx	-	49	49	<div>	V6	(inherited)	RULED-7	Start from a sample.		
+k283	src/components/settlements/SampleDashboard.jsx	-	49	49	<div>	V6	(inherited)	RULED-7	Or roll your own		
+k284	src/components/settlements/SampleDashboard.jsx	+	49	49	<div>	V6	STATE-C.md	RULED-7	Start from a sample		the samples' small capitals
+k285	src/components/settlements/SampleDashboard.jsx	-	57	57	<p>	V7	(inherited)	RULED-7	Three hand-picked seeds you can fork into {isAnon ? 'a draft' : 'your own saves'}.		
+k286	src/components/settlements/SampleDashboard.jsx	-	57	57	<p>	V7	STATE-C.md	RULED-7	Each forks with a unique character.		the samples' line
+k287	src/components/settlements/SampleDashboard.jsx	-	57	57	<p>	V7	STATE-C.md	RULED-7	Same setting, different settlement.		the samples' line
+k288	src/components/settlements/SampleDashboard.jsx	+	57	57	<p>	V7	(inherited)	RULED-7	Three samples you can fork into {isAnon ? 'a draft' : 'your own saves'}.		
+k289	src/components/settlements/SaveQuotaMeter.jsx	-	85	85	<span>	?			Sign in free to save up to {FREE_SAVE_LIMIT} settlements and keep them across sessions.		
+k290	src/components/settlements/SaveQuotaMeter.jsx	+	85	85	<span>	?			Sign in free to save up to {FREE_SAVE_LIMIT} settlements.		
+k291	src/components/settlements/SaveQuotaMeter.jsx	-	93	93	<span>	?			{Math.max(0, max - used)} of {max} saves left on {getTierDisplayName(tier)}{used >= max && ( <strong style={{ color: swatch.danger, m...}		
+k292	src/components/settlements/SaveQuotaMeter.jsx	+	93	93	<span>	?			{Math.max(0, max - used)} of {max} saves left on {getTierDisplayName(tier)}.		
+k293	src/components/settlements/SaveQuotaMeter.jsx	-	96		<strong>	?			· at cap		
+k294	src/components/settlements/SaveQuotaMeter.jsx	-	114	112	@aria-valuetext	?			{Math.max(0, max - used)} of {max} saves left on {getTierDisplayName(tier)}{used >= max ? '. at cap' : ''}		
+k295	src/components/settlements/SaveQuotaMeter.jsx	+	114	112	@aria-valuetext	?			{Math.max(0, max - used)} of {max} saves left on {getTierDisplayName(tier)}.		
+k296	src/components/settlements/SettlementCard.jsx	-	361	361	<Button>	C6	STATE-C.md	RULED-7	Free a slot or Upgrade{!purchasesAreOpen && <AvailableAtLaunchPill style={{ marg...}		a frozen row
+k297	src/components/settlements/SettlementCard.jsx	+	361	361	<Button>	C6	STATE-C.md	RULED-7	Free a slot or upgrade{!purchasesAreOpen && <AvailableAtLaunchPill style={{ marg...}		a frozen row
+k298	src/components/settlements/SettlementCard.jsx	-	516	516	@title	C8	STATE-C.md	RULED-7	Export this settlement as a PDF, yours to keep even while frozen.		a frozen row's export, hover
+k299	src/components/settlements/SettlementCard.jsx	+	516	516	@title	C8	STATE-C.md	RULED-7	Export this settlement as a PDF.		a frozen row's export, hover
+k300	src/components/settlements/UnassignedLedger.jsx	-	34	35	<h2>	?			{campaignsExist ? 'Unassigned' : 'Settlements'} ({saves.length})		
+k301	src/components/settlements/UnassignedLedger.jsx	+	34	35	<h2>	?			Unassigned ({saves.length})		
+k302	src/components/settlements/libraryDeleteHandlers.js	-	132	132	str	B8	STATE-C.md	RULED-7	Another settlement deletion is already updating this campaign.		a delete while another runs
+k303	src/components/settlements/libraryDeleteHandlers.js	-	132	132	str	B8	(inherited)	RULED-7	Give it a moment.		
+k304	src/components/settlements/libraryDeleteHandlers.js	+	132	132	str	B8	STATE-C.md	RULED-7	Another deletion is still updating this campaign.		a delete while another runs
+k305	src/components/settlements/libraryDeleteHandlers.js	+	132	132	str	B8	STATE-C.md	RULED-7	Try again in a moment.		a delete while another runs
+k306	src/components/surveyor/ConstructionPanel.jsx	-	178	178	str	A21	STATE-C.md	RULED-10	Created as a draft save in your library.		the note after A20 saves
+k307	src/components/surveyor/ConstructionPanel.jsx	+	178	178	str	A21	STATE-C.md	RULED-10	Saved to your Library as a draft.		the note after A20 saves
+k308	src/components/surveyor/surveyorPanelKit.jsx	-	49		<Badge>	EA3	STATE-C.md	RULED-9	Early access		the Surveyor's workshop badge
+k309	src/components/surveyor/surveyorPanelKit.jsx	+		49	<Badge>	?			In testing		
+k310	src/components/tableLedger/TableLedgerPanel.jsx	-	178		@kicker	D1	STATE-C.md	RULED-7	At the table		the DM Screen's eyebrow
+k311	src/components/tableLedger/TableLedgerPanel.jsx	-	179	182	<p>	?			Each entry becomes a typed, bounded line the world remembers, and your own words are kept, verbatim, on the receipt.		
+k312	src/components/tableLedger/TableLedgerPanel.jsx	+	179	182	<p>	?			Your own words are kept with each entry.		
+k313	src/components/tableLedger/TableLedgerPanel.jsx	-	224	226	<p>	?			Never fed to the engine.		
+k314	src/components/tableLedger/TableLedgerPanel.jsx	-	224	226	<p>	?			Flavor only.		
+k315	src/components/tableLedger/TableLedgerPanel.jsx	+	224	226	<p>	?			Flavor only: the engine does not read it.		
+k316	src/components/tableLedger/TableLedgerPanel.jsx	-	265	267	<div>	?			{tableEvents.length} recorded, awaiting the world {tableEvents.map((e) => ( <li key={e.id} style={{ display:...}		
+k317	src/components/tableLedger/TableLedgerPanel.jsx	+	265	267	<div>	?			{tableEvents.length} to apply {tableEvents.map((e) => ( <li key={e.id} style={{ display:...}		
+k318	src/components/tableLedger/TableLedgerPanel.jsx	-	278		<Button>	?			Let the world feel it		
+k319	src/components/tableLedger/TableLedgerPanel.jsx	+		280	<Button>	?			Apply them		
+k320	src/copy/en.js	-	329	329	.prose	SQ2	STATE-C.md	RULED-6	We will ask one of them at random if you ever need to recover your account.		Security, recovery questions
+k321	src/copy/en.js	+	329	329	.prose	SQ2	STATE-C.md	RULED-6	When you recover your account, you are asked one of them, chosen at random.		Security, recovery questions
+k322	src/copy/en.js	-	347	347	.prose	SQ7	STATE-C.md	RULED-6	If you ever forget your password, we will ask one of them at random to confirm the account is yours.		the same, the other form
+k323	src/copy/en.js	+	347	347	.prose	SQ7	STATE-C.md	RULED-6	If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.		the same, the other form
+k324	src/copy/en.js	+		351	.statusLoadFailed	RQ2	STATE-C.md	RULED-8	Your recovery questions did not load.		Recovery questions, a failed read
+k325	src/copy/en.js	+		351	.statusLoadFailed	RT3	STATE-C.md	RULED-9	Reload the page to try again.		the root card, NEW under RT1
+k326	src/copy/en.js	-	747	744	.body	?			Keep any dossier’s PDF for $2.99.		
+k327	src/copy/en.js	-	1023	1019	.cardCurrentTier	?			Current Tier		
+k328	src/copy/en.js	+	1023	1019	.cardCurrentTier	?			Current tier		
+k329	src/copy/en.js	+		1023	.purchaseCreditsLabel	?			Buy credits		
+k330	src/copy/en.js	-	1024	1020	.cardCredits	?			Narrative Credits		
+k331	src/copy/en.js	+	1024	1020	.cardCredits	?			Narrative credits		
+k332	src/copy/en.js	-	1025	1021	.cardSaves	?			Saved Settlements		
+k333	src/copy/en.js	+	1025	1021	.cardSaves	?			Saved settlements		
+k334	src/copy/en.js	-	1026	1022	.fullAccess	?			Full Access		
+k335	src/copy/en.js	+	1026	1022	.fullAccess	?			Full access		
+k336	src/copy/en.js	-	1027		.purchaseCreditsLabel	SB9	STATE-C.md	RULED-8	Purchase Credits (Volume Discounts)		the packs' heading
+k337	src/copy/en.js	-	1031	1027	.referralLabel	RF1	STATE-C.md	RULED-8	Refer a Friend		referral
+k338	src/copy/en.js	+	1031	1027	.referralLabel	RF1	STATE-C.md	RULED-8	Refer a friend		referral
+k339	src/copy/en.js	-	1032	1028	.referralBody	RF2	STATE-C.md	RULED-8	When someone subscribes for the first time and names it, you both get a month on us.		referral (the chair's form)
+k340	src/copy/en.js	+	1032	1028	.referralBody	RF2	STATE-C.md	RULED-8	When someone subscribes for the first time and names it, you each get a reward: a free month of Cartographer, or 10 credits for a founder.		referral (the chair's form)
+k341	src/copy/en.js	-	1039	1035	.redeemLabel	RD1	STATE-C.md	RULED-8	Redeem a Code		redeem
+k342	src/copy/en.js	+	1039	1035	.redeemLabel	RD1	STATE-C.md	RULED-8	Redeem a code		redeem
+k343	src/copy/en.js	-	1040	1036	.redeemHint	RD2	STATE-C.md	RULED-8	Enter a code and we will check it before you pick a purchase.		redeem
+k344	src/copy/en.js	+	1040	1036	.redeemHint	RD2	STATE-C.md	RULED-8	Enter a code to check it before you choose a purchase.		redeem
+k345	src/copy/en.js	-	1044	1040	.redeemValid	RD4	STATE-C.md	RULED-8	It will be applied at checkout.		redeem, accepted
+k346	src/copy/en.js	+	1044	1040	.redeemValid	RD4	STATE-C.md	RULED-8	Choose a purchase to use it.		redeem, accepted
+k347	src/copy/en.js	-	1046	1042	.redeemInvalid	RD6	STATE-C.md	RULED-8	That code is not live.		redeem, refused
+k348	src/copy/en.js	+	1046	1042	.redeemInvalid	RD6	STATE-C.md	RULED-8	That code is not valid.		redeem, refused
+k349	src/copy/en.js	-	1200	1196	.reactivateNeedsSlot	S4	STATE-C.md	RULED-7	Choose an inactive settlement after freeing one of your three free slots.		reactivate, no slot
+k350	src/copy/en.js	+	1200	1196	.reactivateNeedsSlot	S4	STATE-C.md	RULED-7	Free one of your 3 active slots, then reactivate this settlement.		reactivate, no slot
+k351	src/copy/en.js	-	1201	1197	.reactivateSlotsFull	S5	STATE-C.md	RULED-7	Your three free settlement slots are already active.		reactivate, slots full
+k352	src/copy/en.js	+	1201	1197	.reactivateSlotsFull	S5	STATE-C.md	RULED-7	Your 3 active slots are in use.		reactivate, slots full
+k353	src/copy/en.js	+	1201	1197	.reactivateSlotsFull	S5	STATE-C.md	RULED-7	Free one, then try again.		reactivate, slots full
+k354	src/copy/en.js	+	1202	1198	.reactivateFail	?			Try again.		
+k355	src/copy/en.js	-	1203	1199	.persistFail	N8	STATE-C.md	RULED-7	The library was restored to its previous state.		the rollback error; the destroy confirm
+k356	src/copy/en.js	+	1203	1199	.persistFail	N8	STATE-C.md	RULED-7	The Library was restored to its previous state.		the rollback error; the destroy confirm
+k357	src/copy/en.js	-	1212	1208	.importTooLarge	DA1	STATE-C.md	RULED-8	That file is too large to import safely.		Data, import too large
+k358	src/copy/en.js	+	1212	1208	.importTooLarge	DA1	STATE-C.md	RULED-8	That file is too large to import.		Data, import too large
+k359	src/copy/en.js	-	1247	1243	.civilityName	PS5	(inherited)	RULED-8	Think this is wrong?		
+k360	src/copy/en.js	-	1247	1243	.civilityName	PS5	(inherited)	RULED-8	Feedback & support.		
+k361	src/copy/en.js	+	1247	1243	.civilityName	PS5	STATE-C.md	RULED-8	If you think this is wrong, write to Customer Support.		Profile, a name refused (`errors.civilityName`)
+k362	src/copy/en.js	+	1831	1826	.a	?			Yes.		
+k363	src/copy/footer.js	-	30		.antiAi	F	STATE-C.md	RULED-1	Simulated, not AI-generated.		
+k364	src/copy/footer.js	+		31	.antiAi	F	STATE-C.md	RULED-1	Simulated from constraints.		
+k365	src/copy/footer.js	-	43	44	.copyright	?			© {year} SettlementForge		
+k366	src/copy/footer.js	+	43	44	.copyright	?			© {year} SettlementForge.		
+k367	src/hooks/useLibraryBulkSelect.js	-	125	125	str	B5	STATE-C.md	RULED-7	Try again, or export settlements individually.		the bulk export failed
+k368	src/hooks/useLibraryBulkSelect.js	+	125	125	str	B5	(inherited)	RULED-7	Try again.		
+k369	src/lib/emailPreferences.js	-	28	28	.description	EP6	STATE-C.md	RULED-6	Occasional notes when a meaningful new feature ships.		Preferences, product updates
+k370	src/lib/emailPreferences.js	-	28	28	.description	EP6	STATE-C.md	RULED-6	Rare, never a newsletter.		Preferences, product updates
+k371	src/lib/emailPreferences.js	+	28	28	.description	EP6	STATE-C.md	RULED-6	Notes when a new feature ships.		Preferences, product updates
+k372	src/lib/emailPreferences.js	-	32		.label	?			Referral rewards		
+k373	src/lib/emailPreferences.js	-	33		.description	EP7	STATE-C.md	EP7	When a friend you referred subscribes and a reward lands on your account.		Preferences, the "Referral rewards" switch
+k374	src/lib/emailPreferences.js	-	37		.label	?			Realm activity		
+k375	src/lib/emailPreferences.js	-	38		.description	EP8	STATE-C.md	RULED-6	Nudges when a saved realm has stirred and there is something new to review.		Preferences, the "Realm activity" switch
+k376	src/lib/routes.js	-	67		.title	N1	STATE-C.md	RULED-7	Your Library		the Library's tab title
+k377	src/lib/routes.js	+		130	.title	?			Privacy Policy		
+k378	src/main.jsx	-	166		<h2>	RT1	STATE-C.md	RULED-9	Render Error		the root card
+k379	src/main.jsx	+		166	<h2>	RT1	STATE-C.md	RULED-9	This page could not be shown.		the root card
+k380	src/main.jsx	+		167	<p>	RT3	STATE-C.md	RULED-9	Reload the page to try again.		the root card, NEW under RT1
+k381	src/store/accountImportBody.js	-	771		.reason	DA11	STATE-C.md	RULED-8	Campaign import needs premium.		Data, a skipped campaign's reason
+k382	src/store/accountImportBody.js	+		771	.reason	DA11	STATE-C.md	RULED-8	Importing campaigns needs Cartographer.		Data, a skipped campaign's reason
+k383	src/store/campaignEntryReporting.js	-	13	13	str	CS2	STATE-C.md	RULED-9	Some changes could not be saved to the cloud.		the sync banner
+k384	src/store/campaignEntryReporting.js	-	13	13	str	CS4	STATE-C.md	RULED-9	They are applied locally but may not persist: check your connection, then reload to confirm.		the sync banner, a failed write
+k385	src/store/campaignEntryReporting.js	+	13	13	str	CS2	STATE-C.md	RULED-9	Some changes could not be saved to your account.		the sync banner
+k386	src/store/campaignEntryReporting.js	+	13	13	str	CS4	STATE-C.md	RULED-9	Check your connection, then press Retry.		the sync banner, a failed write
+k387	src/store/campaignLoadSession.js	-	13	13	str	CS5	STATE-C.md	RULED-9	Campaign data could not be safely loaded.		the sync banner, a failed load
+k388	src/store/campaignLoadSession.js	-	13	13	str	CS5	STATE-C.md	RULED-9	Retry to validate it again before continuing.		the sync banner, a failed load
+k389	src/store/campaignLoadSession.js	+	13	13	str	CS5	STATE-C.md	RULED-9	Your campaigns could not be loaded.		the sync banner, a failed load
+k390	src/store/campaignLoadSession.js	+	13	13	str	CS5	(inherited)	RULED-9	Press Retry.		

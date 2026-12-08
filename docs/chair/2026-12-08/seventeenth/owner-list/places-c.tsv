@@ -1,0 +1,38 @@
+match	side	page	place	id	group	mark	wave	note	order	with	old	new
+PAGE		The frame of every page						What prints on every page or over it: the account menu, the footer, the banners, the feedback panel, the error cards and the launch dialog.				
+k3		SKIP						carried by a hand row (AM6, F)				
+k4		SKIP						carried by a hand row (AM6, F)				
+k5		SKIP						carried by a hand row (AM6, F)				
+k248		SKIP						carried by a hand row (AM6, F)				
+k363		SKIP						carried by a hand row (AM6, F)				
+k364		SKIP						carried by a hand row (AM6, F)				
+k365		SKIP						carried by a hand row (AM6, F)				
+k366		SKIP						carried by a hand row (AM6, F)				
+k377		SKIP						the merge's (a retired page's tab title from lane B; the sentence stood once at the base and twice at the tip)				
+HAND		The frame of every page	the account menu, the credits row's figure, when the balance is one	AM6			wave 1	At any other balance it reads as before (“5 credits”).	1		1 credits	1 credit
+HAND		The frame of every page	the account menu, the credits row's name as a screen reader speaks it, when the balance is one	AM6 (read aloud)			wave 1		2		Manage subscription & credits, 1 credits remaining	Manage subscription & credits, 1 credit remaining
+HAND		The frame of every page	the footer's mark, at the foot of every page	F			wave 1		3		© 2026 SettlementForge · Simulated, not AI-generated.	© 2026 SettlementForge. Simulated from constraints.
+SE1		The frame of every page	the banner across the top when the account signs in on another device				wave 1		4		Signed out because your account signed in on another device. Your work is saved.	Signed out because your account signed in on another device. Your work on this page is kept.
+CS1		The frame of every page	the saving banner across the top, while changes are being saved				wave 1		5			
+CS2		The frame of every page	the saving banner, when a change could not be saved				wave 1		6		Some changes could not be saved to the cloud.	Some changes could not be saved to your account.
+HAND		The frame of every page	the saving banner, the counts after its sentence	CS3			wave 1	In brackets after the banner’s sentence. The figures are an example; each part prints only when its count is above nothing.	7		2 syncing · 1 failed	2 saving, 1 not saved
+CS4		The frame of every page	the saving banner, when a change was refused by the server				wave 1		8		Some changes could not be saved to the cloud. They are applied locally but may not persist: check your connection, then reload to confirm.	Some changes could not be saved to your account. Check your connection, then press Retry.
+CS5		The frame of every page	the saving banner, when the campaigns could not be loaded				wave 1		9			
+CS6		The frame of every page	the saving banner's close button, as a screen reader speaks it				wave 1		10			
+k19		SKIP						carried by CS3				
+k20		SKIP						carried by CS3				
+k21		SKIP						carried by CS3				
+k22		SKIP						carried by CS3				
+FW2		The frame of every page	the feedback panel, the line at its top				wave 1		11			
+FW3		The frame of every page	the feedback panel, after a note is sent				wave 1		12		Thank you. Your note reached the team.	Thank you. Your note was sent.
+FW8		The frame of every page	the feedback panel, the line above the Send button when signed in				wave 1		13			
+RB2		The frame of every page	the error card when a page fails to open, the line under its heading				wave 1		14		This can happen after an update. Reload to pull the latest, or try again.	This can happen after an update. Reload the page, or try again.
+FE1		The frame of every page	the error card when one part of a page fails, its heading				wave 1		15			
+FE2		The frame of every page	the same card, the line under its heading				wave 1		16			
+RT1		The frame of every page	the error page when the whole site fails to open, its heading				wave 1		17			
+RT3		The frame of every page	the same page, the line under the heading				wave 1		18	y		
+HAND		The frame of every page	the same page, under the heading, on the live site	RT2		CUT	wave 1	The development build still prints it.	19		(the error's technical text, as the browser reports it)	
+LD2		The frame of every page	the dialog that opens when an export is pressed before launch				wave 1		20		Exports open when the site launches; your settlement is saved and will be ready.	Exports open at launch. Your saved work stays in your Library.
+k383		SKIP						carried by CS4 (its first sentence)				
+k385		SKIP						carried by CS4 (its first sentence)				
+k376		The Library	the browser tab’s title on the Library	N1			wave 1		1		Your Library · SettlementForge	Library · SettlementForge
