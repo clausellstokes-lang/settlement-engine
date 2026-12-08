@@ -82,11 +82,16 @@ describe('PricingPage — the five-band drift contract', () => {
     const text = container.textContent;
     const allTasks = { ...SURVEYOR_SURFACE.taskCosts, ...getActiveAiCosts() };
     const names = tp('band3.taskMenu.tasks');
+    // RE-CAST (SITE-PAGE PRICING 5): the task menu has its column heads (the sample's Task / Credits /
+    // Estimate), so a task's cost line is two cells: its credits, then its dollar estimate. Read per row.
+    const rows = [...container.querySelectorAll('table.pr-tasks tbody tr')];
+    expect(rows.length, 'one row per configured task').toBe(Object.keys(allTasks).length);
     for (const [key, credits] of Object.entries(allTasks)) {
       expect(names[key], `task ${key} has no display name in copy`).toBeTruthy();
       expect(text, `task ${key} name missing`).toContain(names[key]);
-      const line = tp('band3.taskMenu.perTask', { credits, approx: approxDollarsForCredits(credits) });
-      expect(text, `task ${key} cost line diverges from config`).toContain(line);
+      const row = rows.find((tr) => tr.querySelector('th').textContent.startsWith(names[key]));
+      const cells = [...row.querySelectorAll('td')].map((td) => td.textContent);
+      expect(cells, `task ${key} cost line diverges from config`).toEqual([String(credits), approxDollarsForCredits(credits)]);
     }
   });
 

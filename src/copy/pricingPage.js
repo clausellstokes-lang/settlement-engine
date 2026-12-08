@@ -89,7 +89,8 @@ export const pricingPage = {
     taskMenu: {
       heading: 'The task menu',
       intro: 'Every AI task has a flat price. The engine may take one pass or ten underneath. The price is the price.',
-      perTask: '{credits} credits · {approx}',
+      // The task menu's column heads (the sample's): each task's credits and its dollar estimate in a cell of its own.
+      heads: { task: 'Task', credits: 'Credits', estimate: 'Estimate' },
       // Task display names, keyed by the config's task keys (SURVEYOR_AI_COSTS
       // + the narrative schedule). Names only — costs interpolate from config.
       tasks: {

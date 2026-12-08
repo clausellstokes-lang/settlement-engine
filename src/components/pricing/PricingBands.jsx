@@ -291,6 +291,13 @@ export function TaskMenu({ livePricing = null }) {
       <div className="sg-prose"><p>{tp('band3.taskMenu.intro')}</p></div>
       <div className="sg-table-wrap">
         <table className="sg-table pr-tasks">
+          <thead>
+            <tr>
+              <th scope="col">{tp('band3.taskMenu.heads.task')}</th>
+              <th scope="col" className="sg-num">{tp('band3.taskMenu.heads.credits')}</th>
+              <th scope="col" className="sg-num">{tp('band3.taskMenu.heads.estimate')}</th>
+            </tr>
+          </thead>
           <tbody>
             {rows.map(([key, credits]) => (
               <tr key={key}>
@@ -298,9 +305,8 @@ export function TaskMenu({ livePricing = null }) {
                   {taskNames[key] || key}
                   {CLOSED_TASKS[key] && <UnderDevelopmentMark doors={CLOSED_TASKS[key]} />}
                 </th>
-                <td className="sg-num">
-                  {tp('band3.taskMenu.perTask', { credits, approx: approxDollarsForCredits(credits) })}
-                </td>
+                <td className="sg-num">{credits}</td>
+                <td className="sg-num">{approxDollarsForCredits(credits)}</td>
               </tr>
             ))}
           </tbody>
