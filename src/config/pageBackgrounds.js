@@ -267,10 +267,12 @@ export function resolveViewBackground(
   grounds = VIEW_GROUNDS,
 ) {
   const today = resolveTodayBackground({ view, wizardMode, settlement });
-  // THE WASH (VIEW_GROUNDS above): only a listed view, or a named page of a view listed by its pages, and never the
-  // generation flow, whose painting is the chosen scene. Every other page resolves exactly as before.
-  const entry = !today.isFlow && Object.hasOwn(grounds, view) ? grounds[view] : null;
-  const page = entry && entry.pages ? viewPage({ view, params, search }) : null;
+  // THE WASH (VIEW_GROUNDS above): only a listed view, or a named page of a view listed by its pages. THE FLOW GUARD:
+  // a page of the generation flow takes the wash only where a `pages` entry names it; a whole-view entry never washes
+  // the flow. The painting fields stay today's (the flow's chosen scene). Every other page resolves exactly as before.
+  const listed = Object.hasOwn(grounds, view) ? grounds[view] : null;
+  const entry = listed && (listed.pages || !today.isFlow) ? listed : null;
+  const page = entry && entry.pages ? viewPage({ view, params, search, wizardMode, settlement }) : null;
   const g = !entry ? null
     : !entry.pages ? entry
       : page !== null && Object.hasOwn(entry.pages, page) ? entry.pages[page] : null;
@@ -280,19 +282,27 @@ export function resolveViewBackground(
 }
 
 /**
- * THE PAGE A VIEW SHOWS, named from the address alone (the route's params and its query), so that the first render
- * decides it: no effect, no state, no fetch. Only the views that render more than one page name one; every other
- * view is null. What tells the pages apart (measured in the site ground's STATE, SITE-GROUND 4):
+ * THE PAGE A VIEW SHOWS, named from the address (the route's params and its query) and, for `generate`, from the two
+ * store values App already reads, so that the first render decides it: no effect, no new subscription, no fetch. Only
+ * the views that render more than one page name one; every other view is null. What tells the pages apart (measured
+ * in the site ground's STATE, SITE-GROUND 4):
  *   gallery:    `hub` (params.hub: /gallery/terrain/<v>, /gallery/at-war, ...); `frame` (params.slug, or a `?slug=`
  *               query: the public frame over a shared settlement, and on the same address the players' link and the
  *               notice for a dead address, which only the fetch tells apart); `list` (every other address).
  *   compendium: `custom` (the section `custom`: every page behind the custom content door); `section`
  *               (params.section); `entry` (params.entry); `hub` (the front page; a legacy query that a later effect
  *               moves elsewhere still shows the front page first).
- * @param {{ view?: string, params?: object|null, search?: string }} args
+ *   generate:   `settlement` (a settlement in the store: the wait and a made settlement); `basic`, `advanced` (the
+ *               mode's form); `first` (no mode: the first screen). A mode the UI cannot reach (`custom`) names no page.
+ * @param {{ view?: string, params?: object|null, search?: string, wizardMode?: string|null, settlement?: any }} args
  * @returns {string|null}
  */
-export function viewPage({ view, params = null, search = '' } = {}) {
+export function viewPage({ view, params = null, search = '', wizardMode = null, settlement = null } = {}) {
+  if (view === 'generate') {
+    if (settlement) return 'settlement';
+    if (!wizardMode) return 'first';
+    return wizardMode === 'basic' || wizardMode === 'advanced' ? wizardMode : null;
+  }
   const p = params || {};
   if (view === 'gallery') {
     if (p.slug || new URLSearchParams(search || '').get('slug')) return 'frame';

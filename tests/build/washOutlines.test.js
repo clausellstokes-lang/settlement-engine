@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { outline, drift, OUT_DIR, fnv } from '../../scripts/generate-wash-outlines.mjs';
 import { WASH_NAMES } from '../../src/config/pageBackgrounds.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const sha = (s) => createHash('sha256').update(s).digest('hex');
@@ -76,8 +77,12 @@ describe('each outline keeps the stylesheet law', () => {
     it(`wash-${name}.css: its selectors are its wrapper's, no !important, no colour outside its mask`, () => {
       const css = readFileSync(join(OUT_DIR, `wash-${name}.css`), 'utf8');
       const code = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\("data:image\/svg\+xml,[^"]*"\)/g, 'url()');
-      expect(code).not.toMatch(/!important/);
-      expect(code).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+      // Each negative is anchored on a sibling the same read and strip produce: the mask's own declaration, emptied
+      // to url(); and each declaration's kind, `plain` or `colour` (a value naming a hex or rgb colour).
+      expectAbsentWithAnchor(code, '!important', '--wash-mask: url()', `wash-${name}`);
+      const kinds = [...code.matchAll(/[-\w]+\s*:\s*([^;{}]+)/g)]
+        .map((m) => (/#[0-9a-f]{3,8}\b|rgba?\(/i.test(m[1]) ? 'colour' : 'plain'));
+      expectAbsentWithAnchor(kinds, 'colour', 'plain', `wash-${name}: no colour outside its mask`);
       const selectors = [...code.matchAll(/([^{}]+)\{/g)].map((m) => m[1].trim()).filter((s) => !s.startsWith('@'));
       expect(selectors.length).toBe(2);
       for (const s of selectors) expect(s).toBe(`.page-wash[data-wash="${name}"]`);
