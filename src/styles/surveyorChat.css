@@ -64,12 +64,15 @@
 }
 
 /* MOBILE: a bottom sheet, lifted clear of the software keyboard. Declared after the
-   desktop rule at equal specificity, so it wins when the component adds the class. */
+   desktop rule at equal specificity, so it wins when the component adds the class.
+   It stands ON the fixed bottom bar, never under it (P41, 2026-12-08: at `bottom: 0`
+   the bar, z 100, took a tap on the send glyph). --sf-bottom-nav-h is the bar's own
+   height plus the safe-area inset, written by ArrowHeader.jsx; 0px where no bar shows. */
 .sf-door-panel.sf-door-panel--sheet {
   left: 0;
   right: 0;
   top: auto;
-  bottom: 0;
+  bottom: var(--sf-bottom-nav-h, 0px);
   transform: none;
   width: 100%;
   max-width: 100%;

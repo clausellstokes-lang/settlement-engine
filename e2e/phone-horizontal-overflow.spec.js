@@ -552,3 +552,72 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     ).toBe(clean.pageControls + 3);
   });
 });
+
+/**
+ * P41 (site defects E, 2026-12-08): ON A PHONE, A TAP ON THE CHAT'S SEND CONTROL REACHES
+ * THE SEND CONTROL. The Surveyor chat's composer is a sheet on the phone's bottom edge
+ * (src/styles/surveyorChat.css, .sf-door-panel--sheet), and its one send glyph is drawn
+ * only below 640 px. Measured at the base 36da4bddd: the sheet sat at `bottom: 0`, z 60,
+ * UNDER the fixed bottom bar (z 100), so a tap at the glyph's centre met the bar's Gallery
+ * seat on every route. The door renders only for a Surveyor-entitled session, so this case
+ * seeds the suite's mock session (role admin, an elevated role the door admits); the sweep
+ * above runs anonymous and never sees the chat.
+ */
+test.describe('phone layout: the Surveyor chat\'s send control takes its own tap at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('P41: the element at the send control\'s centre and inset corners is the send control', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p41', email: 'staff-p41@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).click();
+    const box = page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' });
+    await expect(box).toBeVisible();
+
+    const read = () => page.evaluate((attr) => {
+      const send = document.querySelector('.sf-door-chat-composer button[aria-label="Send"]');
+      if (!send) return { found: false };
+      const r = send.getBoundingClientRect();
+      const at = (x, y) => {
+        const el = document.elementFromPoint(x, y);
+        if (el && (el === send || send.contains(el))) return 'send';
+        const ctl = el && (el.closest('button, a, [role="button"]') || el);
+        return ctl ? `${ctl.tagName.toLowerCase()} "${(ctl.getAttribute('aria-label') || ctl.textContent || '').trim().slice(0, 30)}"` : 'nothing';
+      };
+      return {
+        found: true,
+        barFound: !!document.querySelector(`[${attr}]`),
+        hits: {
+          centre: at(r.left + r.width / 2, r.top + r.height / 2),
+          topLeft: at(r.left + 2, r.top + 2),
+          topRight: at(r.right - 2, r.top + 2),
+          bottomLeft: at(r.left + 2, r.bottom - 2),
+          bottomRight: at(r.right - 2, r.bottom - 2),
+        },
+      };
+    }, BOTTOM_NAV_ATTR);
+    const OWN = { centre: 'send', topLeft: 'send', topRight: 'send', bottomLeft: 'send', bottomRight: 'send' };
+
+    // At rest (empty; the glyph is drawn, disabled) and with text typed (the tap that sends).
+    const rest = await read();
+    expect(rest.found, 'the phone composer drew no send control').toBe(true);
+    expect(rest.barFound, `the bottom bar carries no ${BOTTOM_NAV_ATTR} hook: nothing here could cover the glyph, so the case means nothing`).toBe(true);
+    expect(rest.hits, 'at rest, another control takes a tap on the send glyph').toEqual(OWN);
+    await box.fill('Who rules here?');
+    const typed = await read();
+    expect(typed.hits, 'with text typed, another control takes a tap on the send glyph').toEqual(OWN);
+  });
+});
