@@ -1,6 +1,6 @@
 JOIN-REDS 3 STATE. Tree: `lane/fourth-join-2026-12-06` at 23ff6b4b62 (git rev-parse HEAD: 23ff6b4b62d6f20f5c29c866cb75f0478816f116, which holds 741fe2e3c0). Branch `lane/join-reds-domain-2026-12-08`.
 
-**LATEST (22:13Z): the new one laid and pushed (e0e9748cc); 2.1 governmentNameClassifiers127 laid (FIGURE). Next: 2.2 townCartographyCalibration.**
+**LATEST (22:31Z): the new one laid (e0e9748cc); 2.1 governmentNameClassifiers127 FIGURE; 2.2 townCartographyCalibration FIGURE. Next: 2.3 worldFactRederive.**
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -34,3 +34,21 @@ History: this checkout was shallow (cut at 7087d60b7); deepened by `git fetch --
 | F3 `LISTED[src/domain/display/institutionDescShown.js]` | absent (0) | 1 (the import path `'./churchWordCultures.js'`) |
 
 (A reader may lay it instead as the scan's own fault: an import specifier is not a literal tested against a name. The figure is the smaller move; either is the owner's at the final tree.)
+
+### 2.2 `townCartographyCalibration` "W2 the frozen measurement is re-measured live › every sampled row reproduces its manifest record exactly"
+
+- (a) ALONE: 1 red of 32: three sampled rows drift, all desert: `city|germanic|desert|road|frontier|cg1-seed-06`, `metropolis|celtic|desert|road|safe|cg1-seed-08`, `village|slavic|desert|road|civilized|cg1-seed-05`.
+- (b) PLACED, CONFIRMED by `git bisect run` (the W2 test by name; first-parent from ab0f498d5, the manifest's last recording 2026-11-15, to the tip, then into the merged side): the first-parent step is c3cf5f65d "merge(close): point 117, the close's first hand-in" (2026-11-25); within it, red at c6c244964 "fix(CLOSE-7 B1(i)): the desert withholds fish, timber and game; a house that lives on them is drawn as before and then not taken (RULING-R24, R24b)", green at its parent d447ee31e (run alone, 1 of 1).
+- (c) LAID: A FIGURE. A ruled change (RULING-R24, R24b) takes withheld houses from desert towns; the manifest (`tests/fixtures/cartography-calibration-corpus.json`, recorded at ab0f498d5) predates it. Only desert rows move and only by houses lost; the commit's own receipts name the lost families (Fish market, Sawmill (commercial), Charcoal burner, Hunter's lodge) and say the golden corpus moves on desert rows only. THE GUARANTEE HOLDS FOR THE NEW THING, by execution: in every moved row the drawn block's distinct institution refs still equal the roster size (W3's identity: 80 = 80, 95 = 95, 14 = 14), every other sampled row reproduces exactly, and the file's other 31 tests are green. Re-recorded nothing.
+
+| row (W2 sample) | field | recorded | measured at the tip |
+|---|---|---|---|
+| city germanic desert road frontier cg1-seed-06 | institutions / cartoInstitutionRefs | 83 / 83 | 80 / 80 |
+| | cartoBuildings | 207 | 204 |
+| | cartoRowBytes | 397 | 395 |
+| metropolis celtic desert road safe cg1-seed-08 | institutions / cartoInstitutionRefs | 98 / 98 | 95 / 95 |
+| | cartoBuildings | 247 | 246 |
+| | cartoRowBytes | 391 | 392 |
+| village slavic desert road civilized cg1-seed-05 | institutions / cartoInstitutionRefs | 15 / 15 | 14 / 14 |
+
+(W2 samples the manifest; unsampled desert rows of the 504 may move too. A re-record through the signed door is the owner's.)
