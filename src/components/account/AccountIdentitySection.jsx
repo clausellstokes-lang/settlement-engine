@@ -284,12 +284,12 @@ export default function AccountIdentitySection() {
             number still comes off AVATAR_RUNGS so it cannot drift from the ladder. */}
         PNG, JPEG, or WebP, at least {AVATAR_RUNGS.standard} pixels square.
         You’ll crop it to a circle. Cropping happens on your device. The original
-        file, and anything your camera recorded in it, never leaves this browser.
+        file, and anything your camera recorded in it, stays in this browser.
       </span>
 
       {!avatarUrl && (
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-          Without an image you keep your initial, which is a perfectly good way to appear.
+          Without an image you keep your initial.
         </span>
       )}
 

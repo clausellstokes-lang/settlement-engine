@@ -83,6 +83,19 @@ export const ROWS = [
   ['RULED-4', 'AC4', 'src/components/account/AccountAiKeysSection.jsx', 'used only server-side, and never shown again', 'encrypted and read only on the server. It is not shown again after you save it.'],
   ['RULED-4', 'T-1', 'src/components/account/AccountSeatTransferPanel.jsx', 'Transfers\n            are coming under the published terms.', 'if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;'],
   ['RULED-4', 'DS4', 'src/components/settlements/CampaignImportPanel.jsx', 'never changes the mechanics', 'shown in the chronicle, does not change the mechanics)'],
+  // RULED-6: the privacy panel, the image block, the recovery prose, Preferences, deletion.
+  ['RULED-6', 'P10', 'src/components/PrivacySettings.jsx', "You're helping improve the generator", 'id="research" title="Generator research"'],
+  ['RULED-6', 'P14', 'src/components/PrivacySettings.jsx', 'AI-prose research (coming later)', 'id="ai_prose" title="AI-prose research"'],
+  ['RULED-6', 'P15', 'src/components/PrivacySettings.jsx', 'Reserved for future prose-quality research.', 'desc="This switch is off and controls nothing."'],
+  ['RULED-6', 'P16', 'src/components/PrivacySettings.jsx', 'note="Not used yet."', null],
+  ['RULED-6', 'ID3', 'src/components/account/AccountIdentitySection.jsx', 'never leaves this browser', 'anything your camera recorded in it, stays in this browser.'],
+  ['RULED-6', 'ID4', 'src/components/account/AccountIdentitySection.jsx', 'which is a perfectly good way to appear', 'Without an image you keep your initial.'],
+  ['RULED-6', 'SQ2', 'src/copy/en.js', 'We will ask one of them at random', "'Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random.'"],
+  ['RULED-6', 'SQ7', 'src/copy/en.js', 'we will ask one of them at random', "'Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.'"],
+  ['RULED-6', 'EP3', 'src/components/account/AccountEmailPreferencesSection.jsx', 'No consent setting was assumed.', "'Email preferences did not load. Nothing was changed; press Retry.'"],
+  ['RULED-6', 'EP6', 'src/lib/emailPreferences.js', 'Rare, never a newsletter.', "description: 'Notes when a new feature ships.',"],
+  ['RULED-6', 'EP8', 'src/lib/emailPreferences.js', "label: 'Realm activity'", null],
+  ['RULED-6', 'X2', 'src/components/account/AccountDataPrivacySection.jsx', 'They will become unassigned', "{confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}"],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');

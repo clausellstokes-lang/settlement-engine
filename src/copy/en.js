@@ -326,7 +326,7 @@ export const en = Object.freeze({
     // contractions (auth/security copy).
     security: {
       heading:     'Security questions',
-      prose:       'Pick two questions and answer them. We will ask one of them at random if you ever need to recover your account.',
+      prose:       'Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random.',
       question1:   'First question',
       question2:   'Second question',
       answer1:      'Answer to the first question',
@@ -344,7 +344,7 @@ export const en = Object.freeze({
       // recovery questions here. Formal register, no contractions.
       account: {
         heading:     'Account recovery questions',
-        prose:       'Set two questions and answers. If you ever forget your password, we will ask one of them at random to confirm the account is yours.',
+        prose:       'Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.',
         statusSet:    'Your recovery questions are set.',
         statusNotSet: 'You have not set any recovery questions yet.',
         currentLabel: 'Current questions',

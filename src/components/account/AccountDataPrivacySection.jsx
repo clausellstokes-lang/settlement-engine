@@ -599,6 +599,7 @@ export default function AccountDataPrivacySection({
               <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 700 }}>
                 Delete all {confirmWipe}? This removes
                 {confirmWipe === 'settlements' ? ` ${settlementCount} settlement${settlementCount === 1 ? '' : 's'}` : ` ${campaignCount} campaign${campaignCount === 1 ? '' : 's'}`}.
+                {confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}
               </div>
               <div style={{ display: 'flex', gap: SP.sm }}>
                 <Button variant="danger" size="md" busy={wipeBusy} onClick={runWipe}>Yes, delete all</Button>

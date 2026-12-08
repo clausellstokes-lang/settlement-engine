@@ -185,7 +185,7 @@ export default function PrivacySettings({ bare = false }) {
         onToggle={update}
       />
       <Row
-        id="research" title="You're helping improve the generator"
+        id="research" title="Generator research"
         desc="SettlementForge studies the anonymous structure of settlements (tiers, counts, conditions) to make generation better. Never your names, prose, or secrets. It's off by default; you can turn it on or off here at any time."
         on={consent.research} disabled={dnt}
         onToggle={update}
@@ -197,10 +197,9 @@ export default function PrivacySettings({ bare = false }) {
         onToggle={update}
       />
       <Row
-        id="ai_prose" title="AI-prose research (coming later)"
-        desc="Reserved for future prose-quality research. Off, and gates nothing today."
+        id="ai_prose" title="AI-prose research"
+        desc="This switch is off and controls nothing."
         on={consent.ai_prose} disabled
-        note="Not used yet."
         onToggle={update}
       />
 

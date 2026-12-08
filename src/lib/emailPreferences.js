@@ -17,7 +17,7 @@
 import { supabase, isConfigured } from './supabase.js';
 
 /**
- * The three opt-out categories, in display order. `id` is the DB column /
+ * The opt-out categories, in display order. `id` is the DB column /
  * RPC category (mirrors migration 126's is_allowed_email_category); label +
  * description are UI copy.
  */
@@ -25,18 +25,15 @@ export const EMAIL_CATEGORIES = Object.freeze([
   {
     id: 'product_updates',
     label: 'Product updates',
-    description: 'Occasional notes when a meaningful new feature ships. Rare, never a newsletter.',
+    description: 'Notes when a new feature ships.',
   },
   {
     id: 'referral',
     label: 'Referral rewards',
     description: 'When a friend you referred subscribes and a reward lands on your account.',
   },
-  {
-    id: 'lifecycle',
-    label: 'Realm activity',
-    description: 'Nudges when a saved realm has stirred and there is something new to review.',
-  },
+  // RULED-6 EP8: the "Realm activity" switch is cut. Nothing in the tree sends a mail of that
+  // kind, so the switch controlled nothing. Nothing stored changes.
 ]);
 
 /**

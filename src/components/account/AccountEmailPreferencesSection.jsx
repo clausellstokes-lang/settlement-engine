@@ -64,7 +64,7 @@ export default function AccountEmailPreferencesSection() {
           ownerId,
           sessionIdentity,
           prefs: null,
-          error: 'Email preferences could not be loaded. No consent setting was assumed.',
+          error: 'Email preferences did not load. Nothing was changed; press Retry.',
         });
       }
     }
@@ -84,7 +84,7 @@ export default function AccountEmailPreferencesSection() {
             ownerId,
             sessionIdentity,
             prefs: null,
-            error: 'Email preferences could not be loaded. No consent setting was assumed.',
+            error: 'Email preferences did not load. Nothing was changed; press Retry.',
           });
         }
       });
