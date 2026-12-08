@@ -1,5 +1,7 @@
 # WORDS-BUILD A: STATE
 
+**WORDS-BUILD A2 STOP A1** (the chair's word of about 18:40 UTC: the platform counted the seat's context near its line; finish the group in hand, start no new one). RULED-10 on Create and the buying flow BUILT (146226a547, 20ece066cd); the landing's, the Compendium's, the search descriptions' and the Gallery's rows LEFT (table below). Both walkers by name on 20ece066cd: presumed-things 42 of 43 (the one red the join's `PlaceInRegionCard.jsx` line), style law 20 of 20.
+
 **WORDS-BUILD A2 (the successor, session_019yED1S2a1tWZkVdtA8rJyz), seated 2026-12-08 18:00 UTC; `git rev-parse HEAD` at seating: 90c5b6f73cb5879136eb46b514d170c610ee379c (the base the chair named).** Its work is sections 2 to 5 of "LEFT FOR THE SUCCESSOR" at the end; its progress is in "WORDS-BUILD A2" just below. Everything under it is the predecessor's, accepted, not redone.
 
 ## WORDS-BUILD A2
@@ -12,15 +14,69 @@ THIS LANE'S LINES, sorted: `node docs/chair/2026-12-08/seventeenth/words-build/t
 
 The register gains T-31's three reasons as the last three keys of `reasons` (bytes taken from lane/doors-debts at 42626583b7; the file written as `JSON.stringify(register, null, 1)` plus a newline; its round trip was byte-equal before). Commit 94274742da.
 
-| File | Thing | Case | Old hash | New hash | The sentence |
-|---|---|---|---|---|---|
-| (none at the tip 90c5b6f73c) | | | | | |
+| File | Thing | Case | Old hash | New hash | The sentence | Commit |
+|---|---|---|---|---|---|---|
+| (none of the lane's lines at the tip 90c5b6f73c) | | | | | | |
+| `src/components/GenerateWizard.jsx` | smith | (iii) | new | 476fc65f72a0e16b | "Forge a draft" (A8, the form's button) | 146226a547 |
+| `src/components/GenerateWizard.jsx` | smith | (iii) | new | e74149a73c8d79e7 | "This draft isn't saved, and the same result won't come back. ..." (A9, the leave dialog) | 146226a547 |
+| `src/components/GenerateWizard.jsx` | smith | (iii) | new | 8287b3d60cb2c327 | "Pick a mode to forge another." (A11) | 146226a547 |
+| `src/components/generate/WizardOutputToolbar.jsx` | smith | (iii) | new | 4e94cd7d772246a1 | "Forge a new draft from the same configuration. ..." (A13, the hover) | 146226a547 |
+| `src/components/ConfigurationPanel.jsx` | smith | (iii) | new | 59758a94a32237cd | "A random compatible subset is selected each time you forge." (A27) | 20ece066cd |
+
+Per file, rows out and in: GenerateWizard.jsx 0 out, 3 in; WizardOutputToolbar.jsx 0 out, 1 in; ConfigurationPanel.jsx 0 out, 1 in. Per thing: smith 5 in; house: library 0. Cases (i), (ii), (iv): 0; no STOP row. Every row is the site's verb in Create's chrome, an old line with no `forge` and no row; no town's record prints it. Lines with "Forge" that the walker did not read as new: "Forge again", "Forge another", "Forge a settlement" (already banked in its file under `family` by its whole text). The tool banks by hand: `walker-lane-A.mjs ../walker-before 1aeee92d6a --bank "<reason>" <file>:<hash> ...`.
 
 ### (3) The style law by name, CONFIRMED (executed)
 
 `tests/lint/styleLaw.walker.test.js` on 94274742da (the tip after PR1, L4, L5, PR5): 20 passed, exit 0. No STOP row.
 
-### (4) RULED-10: in progress (see below as rows land)
+### (3b) Both walkers on 20ece066cd, CONFIRMED (executed)
+
+`presumedThings.walker` 43 tests, 1 failed (the join's `PlaceInRegionCard.jsx` line only, as at the base); `styleLaw.walker` 20 passed.
+
+### (4) RULED-10, by row
+
+| Row | State | Sha, or the file and line a successor opens first |
+|---|---|---|
+| A4, A5, A6 | BUILT | 146226a547. The eyebrow is cut with its element and its key (`generate.introEyebrow`, read only there). The route's title follows: `src/lib/routes.js:45` "Forge a settlement" (P30's `tests/ui/routeTitleContract.test.jsx` binds title to heading). Not changed: the no-JS crawl link `scripts/prerender-routes.mjs:105` "Create a settlement" (a link's words, no row names it). Pin read first (`createHeadersOnPlates.test.jsx:145`): it anchors the title, not the eyebrow; re-pointed |
+| A7, A8, A9 with D2, A10, A11, A12, A13, A14, A15, A16 | BUILT | 146226a547 (A15 the success page's "Forge another"). A11's condition: picking a mode there calls `clearSettlement()` directly (`GenerateWizard.jsx`, the ModeSelector's `onModeChange`); it does NOT pass the leave dialog when the draft is unsaved. A DEFECT, named to the chair, not mended (the chair: it goes to another lane) |
+| A27 (with :87), A28, S1, S2, S3, S4, S6, X1, X2, X5 | BUILT | 20ece066cd |
+| S7 | BUILT on its measure | 20ece066cd. `ControlsStrip` mounts only in `InstitutionalGrid`, `ServicesTogglePanel`, `TradeDynamicsPanel`, each mounted only by `generate/LayeredConfigurationPanel.jsx` (Create's Advanced); "tiers" is the grid's all-sizes view (`tier === 'all'`). No dossier mount. The 85 test files that read the grids and `safetyReaderBytes` give the same reds before (146226a547) and after, line for line, all the base's |
+| A1 | LEFT (next) | `src/components/HomeHero.jsx:489` "Generate a ${size}" to "Forge a ${size}" |
+| A3 | LEFT | `src/components/HomeHero.jsx:340` to "Pick a size and forge a settlement, from thorpe to metropolis." |
+| A18 | LEFT | `src/copy/en.js:1720` (`footer`) to "A whole settlement from the simulator. Yours is forged in about eight seconds." |
+| N1 | LEFT | `src/copy/landing.js:110` "towns" to "settlements" |
+| A23 | LEFT | `src/components/compendium/RegistryHubs.jsx:151` to "A settlement is forged; the living world then runs its region for years." (the mark stays at its end); re-cast only `tests/components/doorsGuideRegistryHubs.test.jsx:26`'s constant |
+| A24, A25, N8 | LEFT | `src/lib/seo.js:75`, `:83-84`, `:33`; pins `tests/components/sellingDoors.test.jsx:284, :290` |
+| N2 (two halves, ONE commit), N3, N4 | LEFT | `src/components/ShareToGallery.jsx:656` with `src/components/HowToUse.jsx:440` (that sentence only; `aboutCurrent.test.jsx` green before and after, not re-cast); `ShareToGallery.jsx:509`; `src/components/gallery/UnlistedShareBar.jsx:66`; pin `tests/components/doorsGuideShareCanon.test.jsx:64` |
+| S5 | LEFT | `src/components/gallery/GallerySidebar.jsx:81` "Tier" to "Size"; pins `tests/ui/gallerySidebarRestore.test.jsx:35, :39` |
+| A2, D1, D9, D10, the dead keys | NOT BUILT | RULED-10 section 4 |
+| "T-10a" (named in the chair's stop message) | NOT FOUND | no row or ruling of that name in STATE-A, RULED-10 or T-31 that this seat read; asked in the report |
+
+GATES for both commits, CONFIRMED (executed): every test file that imports a changed file (70 and 62 found by search, lists in the commits' runs), `tests/copy` whole, `copyKeyResolution`, `samenessCensus`, `errorCopyBaseline`, `negativeAssertionAnchor`, `doorSites.walker`, `prerenderRoutes`, `metaShell`, `sitemap`, `styleLaw`. Reds after are the base's only, each run at the base by name and equal: `voiceMechanics` 2 (`CampaignStatePanel.jsx`), `architectureFreshness` 2, `phoneChromeFloor.census` 1 (the same seven rows), `engineServiceStoreParity` 4, `siteCoherenceRatchet` 1, `sovereigntyLightingContract.walker` 1, `safetyReaderBytes` 1.
+
+PINS MOVED (146226a547): `generateWizardFocus` (:113, :139), `createHeadersOnPlates` (:145), `wizardNextSteps` (:30-31), `dossierRegenerateRefusal` (:116, its locator), `routeErrorTitleContract` (:173), `postGenCoach` (:12, :158-159), `wizardBackOrigin` (:141, :150), `wizard.smoke` (:115-116), `generateWizard.smoke` (:110-111), `wizardEmptyState.proofPair` (:82), `tests/lib/routes.test.js` (:199), `tests/ui/wizardOutputToolbar.test.jsx` (five locators), `e2e/flow-a-generate-save-export.spec.js:192`. (20ece066cd): `wizardCloseout.test.jsx:57`, `wizardCloseout.test.js:23`.
+
+THE OWNER'S LIST, RULED-10 (old beside new; his veto, by row):
+
+| Page | Row | Old | New |
+|---|---|---|---|
+| Create, header (and the tab's title) | A4, A5, A6 | FORGE A SETTLEMENT (eyebrow) / Create a settlement / Choose a generation mode to get started. (tab: "Create a settlement · SettlementForge") | Forge a settlement / Pick a mode. (tab: "Forge a settlement · SettlementForge") |
+| Create, modes | A7 | Basic Generate; Advanced Generate | Basic; Advanced |
+| Create, the form's button | A8 | Generate Draft; Generating draft… | Forge a draft; Forging… |
+| Create, leave dialog | A9, D2 | Leave this settlement? This settlement hasn't been saved yet. It's randomly generated, so the exact result won't come back, though your configuration is kept so you can regenerate. | Leave this draft? This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again. |
+| Create, recall note | A10 | Last generated | Last forged |
+| Create, "Or start a new settlement" | A11 | Pick a mode to begin a fresh generation. Your last settlement remains saved above. | Pick a mode to forge another. |
+| Create, closeout | A12 | Generating from your chosen foundations below. | Forging from your chosen foundations below. |
+| Create, draft toolbar | A13 | Regenerate draft; Regenerating draft…; (hover) Roll a fresh draft from the same configuration. ... | Forge again; Forging…; (hover) Forge a new draft from the same configuration. ... |
+| Create, the coach's last line | A14 | Generate another / Same settings for a fresh roll, or switch modes to start over. | Forge another / Same settings for a new draft, or switch modes to start over. |
+| After a purchase | A15 | Generate another | Forge another |
+| Create, read aloud | A16 | Create, change generation mode | Create, change mode |
+| Create, form | A27 | A generation may have none; ... / ... applied to the generated settlement. / ... selected each Generate. / In random pool. Eligible for this generation. Actual selection happens at generation time based on route and terrain. | A settlement may have none; ... / ... applied to the settlement. / ... selected each time you forge. / In random pool. Eligible for this settlement. The pick is made when it is forged, based on route and terrain. |
+| Create, priorities | A28 | ... fresh each generation. / ... roll them per generation ... / Roll all five priorities fresh each generation | ... fresh for each settlement. / ... roll them for each settlement ... / Roll all five priorities fresh for each settlement |
+| Create, size | S1, S2, S3, S4, S6, S7 | Population (label, read aloud); Settlement Tier / Thorp through Metropolis. Each tier sets ...; Tier (chip); No services at this tier. / ... Raise the tier ...; All tiers | Size; Settlement size / Thorpe through Metropolis. Each size sets ...; Size; No services at this size. / ... Raise the size ...; All sizes |
+| Create, random | X1, X2, X5 | Random ON (pressed); Auto (Age); Leave blank to generate automatically | Random (pressed or not); Random; Leave blank for a random name |
+
+TO RESUME (a successor): start at A1, then A3, A18, N1 (one landing commit), A23, A24 A25 N8, then N2 with N3, N4, S5 (one Gallery and share commit, N2's halves together). After each: the files that import the changed file by search, `tests/copy`, and `walker-lane-A.mjs` (bank case (iii) rows by hand; a fresh `house: library` in N1 is case (ii) only where it means the page). Then section 5 below (merge the join's tip, `tools/gates-A.txt`, both walkers, the close).
 
 **WORDS-BUILD A STOP walker** (the chair's 17:41 unit; earlier: STOP RULED-10) (at my line, about 300k tokens; COMMON-SEVENTEENTH point 6). Built and pushed: RULED-1, 4
 and 9 whole, with the chair's rulings T-28 (PR1), T-29 (L4, PR5) and the owner's USD (P1); the join 1aeee92d6a merged
