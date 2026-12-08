@@ -206,6 +206,20 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | DOORS 22 (T-44) | session_019yED1Sp6xaXEYBNmYm1Vne, `lane/doors-cures-2026-12-08` from 77e91984e8: unit 4b alone |
 | OWNER-LIST A, then A2 (T-44) | session_019yED1N5ntFqad3esrvuiKo (the tools and the landing, stopped at 81f7d5e4c1); session_019yED1N8pCbvz3FfCHHWHNF; `lane/owner-list-a-2026-12-08` |
 | OWNER-LIST C (T-44) | session_019yED1QAsXNE58ZFbNpo8Pz, `lane/owner-list-c-2026-12-08` cut from lane C at fcc5aa28ad |
+| SITE-PAGE GALLERY 2 (T-45) | session_019yED1PD5hVWYmRD4GAC4ib, `lane/site-page-gallery-2026-12-08` from 53a5dca541: page 1 (the list), pictures first |
+| SITE-PAGE CREATE M1, M2 (T-45, T-46) | measures. M1 session_019yED1NNJohfZL1aqNT3FqW, `lane/site-page-create-2026-12-08` cut from the join, STOPPED at 0ff5b9aa58 (Basic whole, the first screen in part). M2 session_019yED1QrjuMivpG9tkjqZMb, `lane/site-page-create-advanced-2026-12-08` (Advanced) |
+| OWNER-LIST C2 (T-45) | session_019yED1NUimkUApgwjiDTkoR, `lane/owner-list-c-2026-12-08` from 571909e45: the Account page written at 7fb74e6e8 (96 rows), then the Library, the DM Screen |
+| SITE-PAGE PRICING 3 (T-45) | session_019yED1NzknwPrUeUiTVh9ri, `lane/site-page-pricing-2026-12-08` from 735f454c2: pictures first (51f02abe8, sent), the 21 pins, the layout landed |
+| SITE-PAGE SIGNIN 2 (T-45) | session_019yED1SeQJSvVpaCc6B6uSJ, `lane/site-page-signin-2026-12-08` from 3cc1b2db4: the field table as a test, then page by page; A READER BEFORE IT JOINS |
+| SITE-PAGE FOUNDERS 2 (T-45) | session_019yED1NezfHxhP16AnowhLZ, `lane/site-page-founders-2026-12-08` from a3dc68a866: the Hall |
+| DOORS CHECK 3 (T-45) | reader, session_019yED1RBQJsDQKf2BoGkCJG, `lane/doors-check-3-2026-12-08` cut from the doors' cures lane at 753e6cd6d: six guarantees |
+| FIGURES 10 (T-45) | session_019yED1ReZCP4hxEVpLXib4Z, `lane/figures-2026-12-05` from 5d9114c850: the chair's rulings 2 to 4; unit 7d is the seat after it |
+| ENGINE-CURE 6 (T-45) | session_019yED1SLTngcqiatmhr7siC, `lane/engine-cure-2026-12-06` from 3ebc938877: unit B3 (the banner); a reader reads the lane after it |
+| SITE-PAGE COMPENDIUM 3 (T-45) | session_019yED1SWkvGdtNQU7T9baNs, `lane/site-page-compendium-2026-12-08` from bf24464a4: the ground scoped, the Institutions body, the entry page |
+| SITE-PAGE GUIDE 3 (T-45) | session_019yED1Pf3fE1UJLTEaPrK45, `lane/site-page-guide-2026-12-08` from a810b925c: the proofs, the join merged, the close |
+| SITE-GROUND 5 (T-45) | session_019yED1Qw56HyBxbveHcEWoG, `lane/site-ground-2026-12-08` from f4f458a8c7: unit 1b (the pages of `generate`), the walker's red, what part 3 left |
+| JOINER 12 (T-45) | session_019yED1P8iX7u7BF2Dag2d9H, CLOSED at be48e037e3: six units; the join's reds by name in the join's STATE |
+| closed in T-45 | SITE-PAGE ABOUT `BUILT` 460a7560f (READY TO JOIN); TYPE-FLOOR 2 `BUILT` a955a87ccf; SITE-PAGE FOUNDERS a3dc68a866; SITE-PAGE GUIDE 2 a810b925c; SITE-PAGE PRICING 2 735f454c2; SITE-PAGE COMPENDIUM 2 bf24464a4; SITE-PAGE GALLERY 53a5dca541; SITE-PAGE SIGNIN 3cc1b2db4; SITE-GROUND 4 f4f458a8c7; ENGINE-CURE 5 `BUILT` 3ebc938877; DOORS 22 `BUILT` 753e6cd6d; FIGURES 9 5d9114c850; OWNER-LIST A2 `WRITTEN` e87b82a1f6; OWNER-LIST C 571909e45 |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -334,8 +348,26 @@ the owner's deploy order.
    included", "30", "Per task"; eight new table heads; one new line beside Subscribe on cancelling; the code
    fields moved under the price paragraph; with purchases open, Subscribe as the page's one gold action.
 15. NAMED FOR HIM (T-44): the Privacy page has no sentence on what the service's own logs hold (his legal text);
-   the First Hundred's small capitals line says its title's own words; the Guide's nine questions are set open
-   (the page grows by their answers); the Roadmap page's states carry no heading of their own.
+   the First Hundred's small capitals line says its title's own words; the Guide's SIX questions are set open
+   (CORRECTED in T-45: the record said nine; the page grows by their answers); the Roadmap page's states carry no heading of their own.
+
+16. NAMED FOR HIM (T-45, T-46), each built as said and his to strike: THE HALL changes character more than any
+   page (a ruled list of the held chairs for the plates; one sheet of flat paper over its full painting); its
+   three clauses are numbered on screen but are not a list to a screen reader, because his display law's test
+   holds that page to no list item but a held chair; the plan's board of thirty seats is NOT built under that
+   law. ABOUT's two diagrams carry labels of about 6 px on a phone. SIGN IN: no field carries a name or an
+   autocomplete hint (password managers); none is added without his word. PRICING: each plan keeps its one-line
+   description though his sample had none; five facts a plan card states have no row in the ladder and are kept
+   in each plan's column. THE GALLERY's card loses its date, its small capitals line and its second vote figure
+   and keeps its population. CREATE: the arrow after "Forge a town", the trailing "Sign in" and the tick and
+   ring before the two answers go; the test that pins his order of 2026-11-10 (the form's headers were hard to
+   read) is re-cast to hold the same order on the one sheet he accepted, with each line's measured contrast
+   shown to him beside the pictures; THE PLAN'S CUT OF TWO OF THE THREE PLACES THE SAMPLE TOWNS SHOW is not
+   carried out on Create or the landing, because the samples he accepted keep them. THE LANDING: "Credit
+   pricing" is a new link beside the free line; a whole walk of its film fetched every leg twice (cured as a
+   plain defect). THE ENGINE: a banner's second form for a made, unsaved settlement; keeping one across a
+   sign-in that reloads the page would be a new stored shape, his to order. WITH HIM ALREADY (pictures): the
+   Guide, the Compendium's front page, Pricing; and his word list part A.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

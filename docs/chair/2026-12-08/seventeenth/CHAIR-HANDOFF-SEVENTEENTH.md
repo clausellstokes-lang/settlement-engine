@@ -1758,3 +1758,227 @@ otherwise.
     proposal; DOORS CHECK 3 after DOORS 22, then the joiner's unit and the public frames' seat; SERVER-VEIL 10's
     close and its successor's table; FIGURES 10 for unit 7d; the shared controls' lane; the census of line
     length; the unruled observations of ENGINE CHECK 3 and 5; JOIN-RUNS 1's reds; the owner's lists parts A and C.
+- **T-45 THREE PAGES BUILT AND SHOWN; FOURTEEN SEATS SEATED; THE HALL, THE GALLERY, SIGN IN AND CREATE'S GROUND RULED
+  (written 21:29 UTC).**
+  - FOUR CORRECTIONS (rule 18). (1) The chair told JOINER 12 by message that the Account page's dead section (P40)
+    was cured on DOORS 20's lane. WRONG: the words lane C withheld it (T-38), so it joined with lane C; corrected by
+    message the same hour. (2) PICK-UP's item 15 said the Guide's NINE questions are set open: the product has SIX
+    (SITE-PAGE GUIDE 2, by its run). (3) The record said the two security questions on Register are the owner's
+    alone: REGISTER ASKS NONE; the Account page's recovery section holds them (SITE-PAGE SIGNIN's part 0, by its
+    run). (4) The chair told SITE-PAGE FOUNDERS that the First Hundred lays a sheet of its own over its painting:
+    it stands on the wash; the Hall's flat paper is a rule of the Hall's own.
+  - THREE RULINGS SENT AT 20:53 UTC. (a) THE ROADMAP PAGE'S SCROLL COST IS ACCEPTED, AND THE RULE IS AMENDED FOR
+    EVERY PAGE SEAT: where the base's page is shorter than two screens the base is no baseline; the tip is held
+    against the site's own noise measured in the same run on the same machine (a washed page, `/terms`, and a long
+    unwashed one, `/pricing`) and passes if its worst run drops no more frames than the worse of those two (the
+    Roadmap's tip 6 against 7). (b) TYPE-FLOOR 2 CLOSED `BUILT` at a955a87ccf: three points banked for the census's
+    next seat (a category tag is a mark; a kicker and a chip inside a tile's link are marks; a subtitle is reading
+    text, raised by its page's own lane); the lane is idle until the owner signs the sizes. (c) THE HALL (next).
+  - THE HALL, RULED on SITE-PAGE FOUNDERS' proposal (cb9c295a4d). THE OWNER'S DISPLAY LAW OF 2026-08-02 STANDS OVER
+    THE ROADMAP'S BOARD OF THIRTY SEATS: held chairs only, never a hall of vacancies; its two tests do not move.
+    Under the counter line, a ruled list of the HELD chairs, one row a chair in the plate's own words, each row
+    opening the drawer as its plate does, on the server's answer only. It replaces the plate grid and the fold
+    "The roll, as a table"; the fold's words are a CUT row for the owner (wave 4). The three clauses keep their
+    words and are numbered. The slab goes; THE HALL KEEPS ITS FULL PAINTING AND TAKES NO WASH; the words stand on
+    one reading sheet of flat paper. The dark alternative is NOT built: one picture of it, by a mounted override
+    never committed, goes to the owner beside the built page. SITE-PAGE FOUNDERS closed `STOP` at a3dc68a866 with
+    the ruling whole in STATE (its context would not carry the build): THAT IS THE RIGHT CLOSE and every later
+    prompt offers it. SITE-PAGE FOUNDERS 2 builds. TWO COLLISIONS IT FOUND, its defaults ACCEPTED: the display
+    law's test holds the page to no list item but a held chair, so the clauses are three paragraphs numbered by a
+    counter of the page's own stylesheet (named for the owner: not a list to a screen reader; an ordered list is
+    his to order with that test's signing); a ringed row keeps its role's band with the role's word, three arms
+    unmoved.
+  - BUILT AND PROVEN: ABOUT AND THE ROADMAP PAGE. SITE-PAGE ABOUT closed `BUILT` at 460a7560f, the join merged at
+    692d26669e with no conflict: About on paper, the reading serif at 16 px in a column of about 70 characters, its
+    four striped boxes gone with their words in place, the two diagrams as plates spanning the sheet; the Roadmap
+    page's seven cards as title, chip and line, its three states parted by rules. No word changed on either. Nine
+    arms red at the base and green at the tip, ten plants; off the paper 0; the fixed set and the Guide equal to
+    the pixel. NAMED FOR THE OWNER, not built: the diagrams' labels are about 6 px on a phone. READY TO JOIN.
+  - THE GUIDE. SITE-PAGE GUIDE 2 closed `STOP (v)` at a810b925c: the Living world in the grammar, the SIX questions
+    set open (216 words; the page grows by about two thirds of a screen at 1440 and one at 390), the Reference list
+    ruled; the kill list's corner count 82 to 77; for the owner's signing at the final tree, four rows of the prose
+    numerics' baseline re-keyed. Its pictures (5166b9e90, fifteen files) are WITH THE OWNER. SITE-PAGE GUIDE 3 does
+    what is left: the proofs, the join merged, the close.
+  - THE COMPENDIUM. SITE-PAGE COMPENDIUM 2 closed `STOP <institutions>` at bf24464a4: the front page in the
+    accepted form (the twelve paintings whole, four to a row, each name and count on the paper beneath, under two
+    rubric heads) and the frame every section page stands in, on the TEMPORARY whole-view ground; its red-first
+    test 5 of 6 red at the base, 6 green at the tip; two pins re-cast to the new form, old beside new in its STATE;
+    no ceiling moved. Its pictures (28b16260a0, twelve files) are WITH THE OWNER. SITE-PAGE COMPENDIUM 3 builds the
+    Institutions section's body and the entry page, and scopes the ground when the join holds it (it looks itself).
+    FOR THE JOINER: one trivial conflict is expected at the panel's line that passes the custom content count,
+    where the doors' lane passes zero while that door is closed: the doors' condition is kept.
+  - PRICING. SITE-PAGE PRICING 2 closed `STOP` at 735f454c2 with the layout WRITTEN AND SAVED AS A PATCH on its
+    lane (the product unchanged on the branch): with it applied its red-first arm is 4 of 4 and 21 pins fail, each
+    listed in its STATE with its cure (re-casts after the cards went; floors and hosts moved; one census row). One
+    ceiling falls (tinted callouts, 160 to 157); none rises. RULED on its question: THE TWO TAGLINES ARE KEPT under
+    each plan's name (the audience line in their place for a visitor of a known kind, as today; the copy flag's
+    reads unchanged); THE FIVE LINES A PLAN CARD STATES THAT NOTHING ELSE STATES ARE KEPT in each plan's column
+    with no new word; NO ROW IS ADDED TO THE ENTITLEMENT LADDER by a layout lane (it is the paid surface's own
+    configuration: the owner's); the row "Narrative credits every month" is composed by the page from the pricing
+    configuration, and the card's line on monthly credits goes in that same commit. A pin that guards a selling
+    door, a lock, a launch state or a premium gate keeps its guarantee word for word and is only re-pointed; a
+    reader reads every re-cast. SITE-PAGE PRICING 3: PICTURES FIRST, taken from the patch applied and committed
+    alone, then the pins, then the landing of the layout with its re-casts in one push. ITS PICTURES (51f02abe8,
+    fourteen files: today beside the layout, with the accepted sample as a third panel at each width) ARE WITH
+    THE OWNER.
+  - THE GALLERY, RULED ON ITS PART 0 (SITE-PAGE GALLERY, `STOP` at 53a5dca541; today 40 filter values show at
+    once at 1440). The kicker "From the community" is CUT (the accepted sample; the plan). THE VOTE BUTTON STAYS in
+    the card's foot as the one printing of the count, its behaviour to the letter; the gold badge over the picture
+    is cut. The card's date is CUT (the plan); its population STAYS (two sorts order by it). The facts line by
+    RULED-1 G3, the terrain's word the same label the filter and Create print. The applied line by RULED-1 G6.
+    Every line a card prints for some listings only stays, in the card's body. THE MAKER'S LINE IS NOT BUILT: it
+    names a person in public, and the record is read first by the frames' seat. THE EMPTY GALLERY'S ACCEPTED FORM
+    (one line, then the Founding Worlds) is the lane's page 2 and waits on Create's measure of that component,
+    which three pages mount; until then the empty and filtered states keep today's words and controls in the
+    notice. The hubs' three-line proposal is accepted as page 3. SITE-PAGE GALLERY 2 builds page 1, pictures first.
+  - SIGN IN. SITE-PAGE SIGNIN closed `STOP <part 0>` at 3cc1b2db4 with its field table and a plate in ten points.
+    THE PLATE IS ACCEPTED: a reading sheet narrowed to 572 px and centred; the name line, the h1, the deck where it
+    prints today; errors as notices above the first field, never a toast; the gold action the full column; the
+    other ways in plain, in today's order; the dark head band gone with its words in place. The name line takes
+    the body ink. NO ELEMENT CHANGES PLACE in the page's order. NOT BUILT, named for the owner: no field carries a
+    name or an autocomplete hint today, and adding one changes what a browser does with a password field. SITE-PAGE
+    SIGNIN 2 builds, the field table as a test first (every field, its kind, label, order and what a press calls,
+    equal to the base's), then goes on page by page. A READER READS THIS LANE BEFORE IT JOINS.
+  - CREATE: TWO MEASURE SEATS ON THE JOIN (it holds SITE-DEFECTS D since the merge d48d17aa1c), on lanes of their own, in
+    parallel: M1 (Basic, the first screen, the Founding Worlds component and how it serves a page in the grammar
+    and one not yet in it) and M2 (Advanced, its census of controls, the services search as a new control). They
+    change no product file. THE LESSON OF T-44 APPLIED: a sampled family of several pages is measured by parallel
+    seats, then built.
+  - THE GROUND. SITE-GROUND 4 closed `STOP` at f4f458a8c7: unit 1a at 2091b27206 (a view's entry is a ground or a
+    ground for each named page; `viewPage`; App passes the route; the equality table over 240 rows; with no entry
+    every address as today); unit 2 at 0b9df42f3 (the header and its layer compute equal on base and tip; what
+    differed was the paper under a transparent header; the recipe's step 8 amended); the manifest's row; one of the
+    two reds in its own test cured. UNIT 1b IS RULED: the view `generate` has the pages `first`, `basic`,
+    `advanced`, `settlement`; `viewPage` reads the two store values App already subscribes to; a flow page takes
+    the wash only when a `pages` entry names it; THE PAINTING UNDER A FORM STAYS THE MODE'S SCENE (`create` is the
+    paper's outline name, never a painting); no entry is added by the ground's lane. SITE-GROUND 5 builds 1b
+    first, then the walker's last red in its test, then what part 3 left. For the owner's signing at the final
+    tree: the first paint +762 bytes raw (+270 gzip), the whole +24,967 (+4,226).
+  - THE JOIN. JOINER 12 CLOSED at be48e037e3, SIX UNITS, each a merge NAMED BY ITS SHA, no conflict in any and no
+    cure written beyond unit (1): (1) a6efa78b9a the re-key; (2) a359917911 lane A's remainder; (3) d48d17aa1c
+    SITE-DEFECTS D; (4) ab3d21fbce DOORS 20; (5) 4620d99921 lane C (the voice's two reds cured by it); (6)
+    8b1a832543 the ground's lane at f4f458a8c7 (ordered after its first close; it holds unit 1a, the header's
+    measure, the manifest's row and one root cure). CONFIRMED BY ITS RUN, as the correction above says: the join
+    does not mount the Account page's withheld section. THE JOIN'S REDS, 120 files run by name, each red file run
+    alone on the tree and on the base: (i) the negative-assertion walker: five files of lane C's and the ground's
+    own test (SITE-GROUND 5 has it); (ii) the mutation manifest's totality: one row of lane C's; (iii) the phone
+    census, FOURTEEN ROWS old beside new in the join's STATE for the owner as one question at the final tree
+    (seven the base moved by one line or one root each; six the ground's lane moved on the three legal pages; one
+    lane C moved on the Account page, 107 to 103), nothing re-recorded; (iv) the Hall's words pin (the Founders'
+    lane); (v) the sovereignty census, 4175 on this tree (his signing at the final tree); (vi) THREE THAT ARE THE
+    BASE'S OWN, red alike at ea155aa2ad: `observedShapeReaders.walker` (one violation), `dossierPhoneFloorAllViews`
+    (two stored counts off by one) and `silentFamilyRenders`: a seat reads and places them (T-46); (vii) the final
+    tree's: the doc counts, the architecture's freshness, the prose numerics' re-key. Green since lane C:
+    `voiceMechanics` 34 of 34, `presumedThings.walker`, `welcomeJourney`.
+  - THE DOORS. DOORS 22 closed `BUILT` at 753e6cd6d (unit 4b at bf1b101b4, red first, its plant; the sites
+    walker's count unmoved). DOORS CHECK 3 (reader) reads the cures by execution against six guarantees: (1) while
+    both share doors are closed a link's page asks the server for nothing of a shared map or campaign; (2) while
+    custom content is closed no stage of the workshop starts or prices its compile; (3) an account import makes no
+    custom content and says so; (4) the page that shows a closed door asks for nothing behind it, and the front
+    page prints no count on the custom content tile; (5) nothing else moved; (6) on the join, a town shows only
+    what its own record holds. The cures lane joins after its word.
+  - THE FIGURES. FIGURES 9 closed at 5d9114c850 with unit 7a built (three arms red at its base, green at its tip,
+    two plants; 6,840 pages compared, 4 moved, each expected). The chair's four rulings reached it after its
+    report. FIGURES 10: the guarantee widened to its class (IN THE PLAYER VIEW NOTHING IS DRAWN FROM AN OWNER-ONLY
+    KEY, by one rule and no second list); a third table, measure only; the arm that could not red gains
+    constructed fault rows in its own fixture, with the exemption's edge held. Unit 7d is the seat after it.
+  - THE ENGINE CURE. ENGINE-CURE 5 closed `BUILT` at 3ebc938877: B1 (6135766f3a), a forge or a re-roll refused
+    because the account signed in on another device now signs out by the existing act and shows its banner in
+    place of "Generation failed"; B2 (d412ecb23f), an account that is not active reads "Account not active. The
+    forge needs an active account, so no settlement was made." (and the re-roll's "so the settlement is
+    unchanged."); each strikable alone. ITS MEASURE, RULED AS UNIT B3: after such a sign-out a filled form
+    survives every way back in, and a made, unsaved settlement survives a sign-in in the same tab but NOT one that
+    reloads the page; so "Your work is saved." is untrue of it. THE BANNER SAYS NOTHING UNTRUE OF WHAT IS ON
+    SCREEN: with no made, unsaved settlement it is today's; with one it says so and says which way of signing in
+    keeps it (each clause confirmed by running before it is printed). Keeping an unsaved settlement across a
+    reload would be a new stored shape: named for the owner, not built. The Surveyor's own road is untouched while
+    its door is closed: that door's debt. ENGINE-CURE 6 builds B3; a reader reads the whole lane after it.
+  - THE OWNER'S LISTS. PART A IS WRITTEN (e87b82a1f6; 117 rows: the landing 20, Create 47, the buying dialog 3,
+    the Gallery 14, the Compendium 7, Pricing 21, one for the site's default description, four behind a closed
+    door) AND SENT TO HIM. Where the builder's table and the product differ the product holds (six places, in its
+    STATE). PART C: the frame of every page is written (db9652f64, 20 rows); OWNER-LIST C stopped at 571909e45 with
+    the Account page measured; OWNER-LIST C2 writes the Account page, the Library, the DM Screen and RULED-10's
+    rows. A table row that a later ruling of the chair's replaced is written from the product.
+  - THE LANDING: its four first-paint guards are green on the base and each went red under its plant (d9822861b7);
+    no finding. Its proposal follows.
+  - LESSONS. (1) A PAGE SEAT LOOKS AT THE JOIN ITSELF for what it waits on (one command in its prompt) and does
+    not wait on a message. (2) PICTURES FIRST: a layout that cannot yet be pushed green is still photographed and
+    its pictures pushed alone, so that the owner sees the form. (3) A seat whose context will not carry a ruled
+    unit records the ruling whole in STATE and closes; its successor builds from STATE alone.
+  - STILL OWED. JOINER 13 (About's lane at 460a7560f; then the doors' cures after their reader; the engine cure
+    after its reader); the readers of the sign-in lane and of Pricing's re-cast pins; the Gallery's pages 2 and 3
+    and its frames' seat (the maker's line read first); Create's builders after its two measures; the ten other
+    sections of the Compendium; Account with the receipt, the Library and the DM Screen, the shell; the shared
+    controls' lane (the pill among them); the landing's proposal; SERVER-VEIL 10's close; FIGURES 11 for unit 7d;
+    the census of line length; the unruled observations of ENGINE CHECK 3 and 5; JOIN-RUNS 1's reds.
+- **T-46 CREATE AND THE LANDING MEASURED AND RULED; THE FOUNDING WORLDS AS ONE HOOK AND ONE SET OF CARDS; THE BASE'S
+  THREE REDS GET A SEAT (written 21:29 UTC).**
+  - CREATE'S MEASURES. SITE-PAGE CREATE M1 closed `STOP <first screen, tables (c) to (f)>` at 0ff5b9aa58: BASIC is
+    measured whole (251 words against the sample's 243; 1.85 screens at 1440 and 2.70 at 390; text mostly 11 px; 37
+    controls, the same for a free and a paid account and at both widths, 43 with the custom fields open; table
+    (f): 97 rows the same, 3 ruled, 5 gone from the sample that no ruling names and that therefore STAY, none
+    new); the FIRST SCREEN in part (169 words for a visitor; SIX controls against the plan's two; four gold
+    actions against the ruled one). SITE-PAGE CREATE M2 measured ADVANCED (52 controls at 1440, 40 at 390, 265
+    groups) and found that THE SERVICES SEARCH ALREADY EXISTS (a filter in the browser; it stores nothing): what
+    the sample adds is its visible label, its place and a line of count.
+  - CREATE, RULED. (1) THE CRUMB "Create" STAYS: first in the mode bar, drawn as the grammar's plain link, its word
+    and spoken name unchanged; the mode bar is the sheet's first line, above the h1. (2) ON THE FIRST SCREEN the
+    arrow after "Forge a town" and the trailing "Sign in" (the header carries one) are CUT, each a commit of its
+    own and a veto row (wave 1). (3) THE RING before the unchosen answer goes WITH THE TICK, one commit, one veto
+    row; the chosen answer is told by ink and weight, never by hue alone, and to assistive technology as today.
+    (4) A "?" MARK'S SPOKEN NAME IS "Help: " AND ITS FIELD'S PRINTED LABEL; one mark reads a raw identifier aloud
+    today: a plain defect, cured red first by Basic's builder in a commit of its own. No words seat is made for
+    these. (5) THE CENSUS OF A VISITOR'S FIRST SCREEN holds its controls by name: the hero's two and the three
+    "Visit <name>", five once the trailing "Sign in" goes; the shell's own controls are not counted. (6) THE
+    FOUNDING WORLDS: three pages show them (Create's first screen, the landing's commons, and by the accepted
+    sample the empty Gallery). The act a "Visit" runs moves to ONE HOOK with today's component kept byte for byte
+    (the landing keeps it until its own lane); ONE SET OF CARDS is drawn in the grammar on that hook, by the first
+    screen's seat; the empty Gallery and the landing take those cards through the join. (7) THE PLAN'S CUT OF TWO
+    OF THE THREE PLACES THE SAMPLE TOWNS SHOW IS NOT CARRIED OUT ON CREATE OR THE LANDING: the samples the owner
+    accepted keep them there and add them to the empty Gallery. The Library's shelf is ruled with the Library.
+    NAMED FOR THE OWNER. (8) THE OWNER'S ORDER OF 2026-11-10 (the headers of the form before a town is made were
+    hard to read) is pinned by `tests/components/createHeadersOnPlates.test.jsx`, which the accepted form (one
+    sheet) reds. THE PIN IS RE-CAST TO HOLD THE SAME ORDER ON THE SHEET: every text node of the form stands on the
+    paper, none bare on the painting, anchored as today; AND a proof by a browser's run: each header, subtitle,
+    label and help line measured against the darkest pixel drawn behind it at 1440 and at 390, with a floor of
+    4.5 to 1; the table goes to the owner with the pictures. Under the floor is a STOP: the veil's strength is the
+    ground lane's one value and no page lane changes it. NAMED FOR THE OWNER. (9) ADVANCED: the visible label
+    "Search services" is the control's own spoken name without its ellipsis; the field's placeholder and spoken
+    name do not change. The table heads "Institution", "Allowed", "Services" are built as drawn, NEW rows for his
+    veto, provided each head is true of every state a row can be in and every word a row prints today stays in
+    its row. A line of count prints only figures the list itself computes. The paid picker "Place in Region"
+    STAYS to the letter; the free teaser stays withheld while its doors are closed. (10) A state no visitor can
+    reach in a browser is held by its arm, equal before and after, and gets no picture; a path composed by reading
+    is RUN before it is claimed.
+  - THE LANDING, MEASURED AND RULED (SITE-PAGE LANDING, proposal at 6c450fa070; no product change). THE GATE HOLDS:
+    its four first-paint guards green on the base, each red under its plant, each restored to the byte. THE PLAN'S
+    "TAKE OUT" OF THE FILM IS ALREADY DONE on this base (no byte of film at load or after five seconds idle,
+    against 4,378 KB at the study). A NEW FIND: a whole walk of the film fetches 65,850 KB for 41,128 KB of video,
+    because two elements each fetch every leg. The page at 1440: 17 type sizes, the smallest 10 px, 119 of 156
+    runs under 14; 5 gold actions; 37 runs under 4.5 to 1, 36 of them the muted ink on cards; 11.88 screens; 1,080
+    words. The first paint's one blocking sheet has 58 bytes of headroom: NO RULE GOES INTO IT. RULED on its nine
+    questions: (1) the double fetch is cured as a plain defect in a commit of its own, its cause measured first
+    and each leg starting no later than today; no new observer is built; (2) the refusal notices' shared part
+    (11 and 12 px, on eleven surfaces) is NOT this lane's: counted and passed to the shared controls' lane; (3) a
+    pin that guards a lock, a launch state or the parity of claims keeps its guarantee word for word and is only
+    re-pointed, old beside new, and a reader reads every re-cast; (4) the phone link's tap target is padded to
+    44 px, its text unmoved; (5) the tier strip goes onto paper plates as the sample drew it; (6) the doors' three
+    "Under development" marks stay as built; (7) "Credit pricing" beside the free line IS RULED (the sample's
+    second pass), built at both widths, a NEW row for his veto (wave 9), and the parity pin covers it; (8) a row
+    gone from the sample that no ruling names stays; (9) `welcomeJourney` is green on the join: the lane merges
+    the join first. THE THREE "Visit" ACTIONS OF ITS COMMONS take the plain face LAST, through the shared cards.
+    The phone stays its first screen alone (the owner's order, ODQ 934.27).
+  - JOINER 12'S CLOSE asks for two cures, both seated: lane C's five test files that the negative-assertion walker
+    names and its row in the mutation manifest (WORDS-BUILD C3); the ground's own test (SITE-GROUND 5). THE BASE'S
+    THREE REDS, carried since JOINER 9's part 1, get a seat of their own (JOIN-REDS 1): each read by execution on
+    the join, placed on the commit that moved it, and laid as a defect (cured red first) or as a stored figure a
+    ruled change moved (old beside new, the owner's at the final tree).
+  - SERVER-VEIL 10 was interrupted at 285,000 by the platform's count, past the chair's line of 250,000: it closes
+    with STATE whole and a successor takes the lane.
+  - SEATED AFTER THIS ENTRY (their sessions in the next entry and in PICK-UP): JOINER 13 (About's lane at
+    460a7560f, then each merge named by message); WORDS-BUILD C3; JOIN-REDS 1; SITE-PAGE CREATE B (the guards, the
+    frame both forms share, Basic's body; pictures first); SITE-PAGE CREATE FIRST (the first screen: the hook, the
+    cards, the three cuts; a lane of its own, since the first screen takes no wash and waits on nothing);
+    SITE-PAGE LANDING 2; SHARED CONTROLS 1 (measure and proposal; `prompts/START-SHARED-CONTROLS-1.txt`).
+  - A LESSON: a measure seat's close is a list of questions; THE CHAIR ANSWERS THEM IN THE BUILDER'S PROMPT and
+    records the answers here, and does not wake the measure seat to hear them.
