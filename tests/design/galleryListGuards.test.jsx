@@ -54,7 +54,7 @@ vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: () => <d
 import GalleryPage from '../../src/components/GalleryPage.jsx';
 
 // The ceiling (arm 1). Lowered, never raised: equal to the figure the page shows.
-const CEILING = { desk: 40, phone: 0 };
+const CEILING = { desk: 0, phone: 0 };
 
 const ROWS = [
   { id: 'd1', public_slug: 'dunham', name: 'Dunham', tier: 'town', terrain: 'riverside', population: 141, total_count: 2 },
@@ -114,7 +114,9 @@ describe('THE COMPOSITION: the list stands in the grammar', () => {
       const root = container.firstElementChild;
       expect(root?.classList.contains('sg')).toBe(true);
       expect(root.querySelectorAll(':scope > .sg-sheet').length).toBe(1);
-      const offenders = [...root.querySelectorAll('[style]')].filter((el) => {
+      // A shared primitive (Button, IconButton: `.sf-btn`) is used as drawn, and the picture (`.gx-pic`) is the
+      // subject's own material: neither is the page's own body text.
+      const offenders = [...root.querySelectorAll('[style]')].filter(el => !el.closest('.sf-btn, .gx-pic')).filter((el) => {
         const s = el.style;
         return s.fontSize || s.borderLeft || s.borderLeftWidth || s.borderRadius || s.boxShadow
           || s.background || s.backgroundColor || s.backgroundImage;

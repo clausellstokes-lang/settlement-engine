@@ -6,7 +6,6 @@
  */
 
 import { useState } from 'react';
-import { Sparkles } from 'lucide-react';
 import { t as tr } from '../copy/index.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import GalleryCampaigns from './gallery/GalleryCampaigns.jsx';
@@ -19,35 +18,73 @@ import { useGalleryPageState } from '../hooks/useGalleryPageState.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import UnderDevelopment from './UnderDevelopment.jsx';
 import Button from './primitives/Button.jsx';
-import PageHeader from './primitives/PageHeader.jsx';
 import Page from './primitives/Page.jsx';
-import Segmented from './primitives/Segmented.jsx';
-import { SP } from './theme.js';
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/galleryPage.css';
 
 /**
- * One shared page frame + identity header for every tab. The title/subtitle and
- * the cross-sell "Forge your own" CTA give both the browse tabs and the maps/
- * campaigns tabs a single width/identity frame (P12) and one page-level header
- * (P6). The forge CTA is SECONDARY here: the gallery's primary job is browse/
- * open a dossier, not divert to the generator (P8) — the generator owns the
- * loud primary on its own surface.
+ * The page's head in the site grammar (device 2, `.sg-head`; the page's own `galleryPage.css` sets the row): the
+ * kicker, the title and the line under it at the left, the page's one gold action at the right. The words are
+ * today's (`gallery.*`); "Forge your own" goes to Create as it did.
  */
-function GalleryHeader({ onNavigate }) {
+function GalleryHead({ onNavigate }) {
   return (
-    <PageHeader
-      eyebrow={tr('gallery.eyebrow')}
-      title={tr('gallery.pageTitle')}
-      subtitle={tr('gallery.pageSubtitle')}
-      actions={
-        <Button
-          variant="secondary"
-          icon={<Sparkles size={14} />}
-          onClick={() => onNavigate?.('generate')}
-        >
+    <div className="gx-headrow">
+      <header className="sg-head">
+        <p className="sg-kicker">{tr('gallery.eyebrow')}</p>
+        <h1>{tr('gallery.pageTitle')}</h1>
+        <p className="sg-deck">{tr('gallery.pageSubtitle')}</p>
+      </header>
+      <p className="sg-actions">
+        <Button variant="gold" onClick={() => onNavigate?.('generate')}>
           {tr('gallery.forgeYourOwn')}
         </Button>
-      }
-    />
+      </p>
+    </div>
+  );
+}
+
+const TABS = [
+  { id: 'settlements', label: 'Settlements' },
+  { id: 'maps', label: 'Maps' },
+  { id: 'campaigns', label: 'Campaigns' },
+];
+
+/**
+ * The view switch (Settlements, Maps, Campaigns), the sample's words in a row: the same three buttons with the same
+ * state, spoken name and handler as Segmented gave (`role="group"` named "Gallery view", each `aria-pressed`), on
+ * the primitive Button with its face taken off; the current one in the strong ink over a rubric line, 44 px tall.
+ */
+function GalleryTabs({ value, onChange }) {
+  return (
+    <div className="gx-tabs" role="group" aria-label="Gallery view">
+      {TABS.map(o => {
+        const active = value === o.id;
+        return (
+          <Button
+            key={o.id}
+            variant="ghost"
+            onClick={() => onChange(o.id)}
+            aria-pressed={active}
+            style={{
+              padding: 0,
+              border: 0,
+              borderBottom: active ? '2px solid var(--oc-rubric)' : '2px solid transparent',
+              marginBottom: -1,
+              minHeight: 44,
+              '--sf-btn-bg': 'transparent',
+              color: active ? 'var(--oc-ink-deepest)' : 'var(--oc-ink-body)',
+              fontFamily: 'inherit',
+              fontSize: 'inherit',
+              fontWeight: active ? 700 : 400,
+            }}
+          >
+            {o.label}
+          </Button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -165,71 +202,62 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
     );
   }
 
+  // The page (all three tabs: the tab is not in the address, so one ground holds under each) in the site grammar,
+  // on the paper the wash clears: one working sheet, its head (the title, the line under it and the page's one gold
+  // action), the view switch, then the tab's body. A closed tab's body is its door, set as the page's notice.
   return (
-    <Page>
-      <GalleryHeader onNavigate={onNavigate} />
-      {/* The tabs are a view switch (Settlements / Maps / Campaigns), not a
-          header action, so they sit below the page header. Segmented reads the
-          selected state in two channels (fill + weight) per a11y (P7). */}
-      <div style={{ marginBottom: SP.lg }}>
-        <Segmented
-          options={[
-            { id: 'settlements', label: 'Settlements' },
-            { id: 'maps', label: 'Maps' },
-            { id: 'campaigns', label: 'Campaigns' },
-          ]}
-          value={tab}
-          onChange={setTab}
-          ariaLabel="Gallery view"
-        />
+    <div className="sg">
+      <div className="sg-sheet">
+        <GalleryHead onNavigate={onNavigate} />
+        <GalleryTabs value={tab} onChange={setTab} />
+        {/* Resilience: the browsing list + the maps/campaigns grids render
+            server-projected community payloads. A throw in any degrades to a
+            recoverable in-place fallback rather than a full-app white screen.
+            resetKey is the active tab so toggling tabs clears a stale error. */}
+        <FeatureErrorBoundary
+          label="GalleryPage.list"
+          kind="react.render.gallery"
+          fallbackTitle={tr('errors.galleryView')}
+          resetKeys={[tab]}
+        >
+          {/* THE DOORS (lib/underDevelopment.js): a closed tab's body is the two words, and
+              its fetchers are never called because its component is never mounted. */}
+          {tab === 'maps' ? (
+            doorClosed(DOOR.SHARE_MAPS)
+              ? <div className="sg-notice"><UnderDevelopment door={DOOR.SHARE_MAPS} /></div>
+              : <GalleryMaps onNavigate={onNavigate} />
+          ) : tab === 'campaigns' ? (
+            doorClosed(DOOR.SHARE_CAMPAIGN)
+              ? <div className="sg-notice"><UnderDevelopment door={DOOR.SHARE_CAMPAIGN} /></div>
+              : <GalleryCampaigns onNavigate={onNavigate} />
+          ) : (
+            <GalleryList
+              items={items}
+              total={total}
+              hasMore={hasMore}
+              listLoading={listLoading}
+              listError={listError}
+              actionError={actionError}
+              actionNotice={actionNotice}
+              sort={sort}
+              setSort={setSort}
+              search={search}
+              setSearch={setSearch}
+              filters={filters}
+              voteBusyId={voteBusyId}
+              loadMore={loadMore}
+              onRetryList={retryList}
+              openDossier={openDossier}
+              toggleArrayFilter={toggleArrayFilter}
+              toggleBoolFilter={toggleBoolFilter}
+              clearFilters={clearFilters}
+              voteOn={voteOn}
+              onNavigate={onNavigate}
+              isSignedIn={!!auth?.user}
+            />
+          )}
+        </FeatureErrorBoundary>
       </div>
-      {/* Resilience: the browsing list + the maps/campaigns grids render
-          server-projected community payloads. A throw in any degrades to a
-          recoverable in-place fallback rather than a full-app white screen.
-          resetKey is the active tab so toggling tabs clears a stale error. */}
-      <FeatureErrorBoundary
-        label="GalleryPage.list"
-        kind="react.render.gallery"
-        fallbackTitle={tr('errors.galleryView')}
-        resetKeys={[tab]}
-      >
-        {/* THE DOORS (lib/underDevelopment.js): a closed tab's body is the two words, and
-            its fetchers are never called because its component is never mounted. */}
-        {tab === 'maps' ? (
-          doorClosed(DOOR.SHARE_MAPS)
-            ? <UnderDevelopment door={DOOR.SHARE_MAPS} />
-            : <GalleryMaps onNavigate={onNavigate} />
-        ) : tab === 'campaigns' ? (
-          doorClosed(DOOR.SHARE_CAMPAIGN)
-            ? <UnderDevelopment door={DOOR.SHARE_CAMPAIGN} />
-            : <GalleryCampaigns onNavigate={onNavigate} />
-        ) : (
-          <GalleryList
-            items={items}
-            total={total}
-            hasMore={hasMore}
-            listLoading={listLoading}
-            listError={listError}
-            actionError={actionError}
-            actionNotice={actionNotice}
-            sort={sort}
-            setSort={setSort}
-            search={search}
-            setSearch={setSearch}
-            filters={filters}
-            voteBusyId={voteBusyId}
-            loadMore={loadMore}
-            onRetryList={retryList}
-            openDossier={openDossier}
-            toggleArrayFilter={toggleArrayFilter}
-            toggleBoolFilter={toggleBoolFilter}
-            clearFilters={clearFilters}
-            voteOn={voteOn}
-            onNavigate={onNavigate}
-            isSignedIn={!!auth?.user}
-          />
-        )}
-      </FeatureErrorBoundary>
-    </Page>
+    </div>
   );
 }

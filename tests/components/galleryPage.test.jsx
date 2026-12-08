@@ -95,7 +95,9 @@ describe('GalleryPage', () => {
     render(<GalleryPage onNavigate={vi.fn()} />);
 
     expect(await screen.findByText('Bramblefen')).toBeTruthy();
-    expect(screen.getByText('Filters')).toBeTruthy();
+    // RE-KEYED (SITE-PAGE GALLERY 2): the desk's filters are a column named "Filters" (the sample's), where a
+    // bordered box printed the heading "Filters".
+    expect(screen.getByRole('complementary', { name: 'Filters' })).toBeTruthy();
     expect(screen.getByText('A wetland market town.')).toBeTruthy();
     // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4".
     expect(screen.getAllByText('4 votes').length).toBeGreaterThan(0);

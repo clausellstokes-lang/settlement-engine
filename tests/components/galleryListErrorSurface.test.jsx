@@ -213,7 +213,8 @@ describe('the gallery list surface — the error state is recoverable and never 
     expect(screen.getByText('1 public settlement')).toBeTruthy();
 
     // Applying a tier facet is a NEW query — and it fails.
-    fireEvent.click(screen.getByRole('button', { name: 'Town' }));
+    // RE-KEYED (SITE-PAGE GALLERY 2): the Size value is a tick box in a fold, where it was a chip.
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Town', hidden: true }));
     expect(await findHouseErrorLine()).toBeTruthy();
 
     // The previous query's tile and count must not stand under the error line

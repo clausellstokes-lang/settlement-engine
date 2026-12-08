@@ -34,9 +34,12 @@ function createTerrainLabels() {
   return out;
 }
 
+// RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): the accepted composition draws each group as a fold (`details`)
+// under its head (`summary`) with its values as tick boxes, where it drew chips (buttons) under an h3 in a section.
+// The census reads the same thing, the printed name of every value of the group, from the new form.
 function chipsUnder(container, heading) {
-  const h = [...container.querySelectorAll('h3')].find((el) => el.textContent.startsWith(heading));
-  return within(h.closest('section')).getAllByRole('button').map((b) => b.textContent);
+  const s = [...container.querySelectorAll('summary')].find((el) => el.textContent.startsWith(heading));
+  return within(s.closest('details')).getAllByRole('checkbox', { hidden: true }).map((b) => b.closest('label').textContent.trim());
 }
 
 describe('P12: the Gallery names a filter value as Create names it', () => {

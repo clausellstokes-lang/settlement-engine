@@ -2131,8 +2131,10 @@ check_caught "site-defects-c/P1 links on Terms and Privacy are the body ink, und
 #      The filter sidebar is written before the search strip again; tests/design/galleryFocusOrder.test.jsx must red.
 #      Measured in this checkout (2026-12-06): clean => 4 passed; planted => 2 red, 2 passed, title_matches=1;
 #      restored byte-identically => 4 passed.
-perl -0pi -e 's/(        <GalleryTopbar\n.*?\/>\n)(        <GallerySidebar\n.*?\/>\n)/$2$1/s' src/components/gallery/GalleryList.jsx
-check_caught "site-defects-c/P11 the Gallery search box comes first in the keyboard order" src/components/gallery/GalleryList.jsx "npx vitest run tests/design/galleryFocusOrder.test.jsx --no-file-parallelism" "the search box is the first stop of the Settlements tab, before any filter"
+# RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): the list stands in the site grammar; the phone's filter fold is written
+# before the search and sort (the find row's two lines swapped).
+perl -0pi -e 's/(        <GalleryFindFields [^\n]*\/>\n)(        \{folded && <GallerySidebar form="phone" [^\n]*\n)/$2$1/s' src/components/gallery/GalleryList.jsx
+check_caught "site-defects-c/P11 the Gallery search box comes first in the keyboard order" src/components/gallery/GalleryList.jsx "npx vitest run tests/design/galleryFocusOrder.test.jsx --no-file-parallelism" "GalleryList.jsx: the search strip is written before the filter sidebar"
 
 # 161. A GALLERY FILTER CHIP NAMES A VALUE AS CREATE NAMES IT (SITE-DEFECTS C, P12, the sixteenth chair, 2026-12-06).
 #      The Rolling Hills chip reads Hills again; tests/design/galleryFilterNames.census.test.jsx must red.

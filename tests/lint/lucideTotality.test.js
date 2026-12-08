@@ -215,7 +215,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/EntityPicker.jsx',
   'src/components/FeedbackWidget.jsx',
   'src/components/GalleryDescriptionEditor.jsx',
-  'src/components/GalleryPage.jsx',
   'src/components/HomeHero.jsx',
   'src/components/HomeLanding.jsx',
   'src/components/InterviewPanel.jsx',

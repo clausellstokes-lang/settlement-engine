@@ -1,10 +1,6 @@
-import { useId } from 'react';
-
+import { useId, useState } from 'react';
 import { TIER_LABELS } from '../new/design.js';
-import Button from '../primitives/Button.jsx';
-import { FS, INK, sans } from '../theme.js';
 import {
-  activeFilterCount,
   CULTURE_LABELS,
   CULTURE_OPTIONS,
   human,
@@ -14,111 +10,113 @@ import {
   TERRAIN_OPTIONS,
   TIER_OPTIONS,
 } from './galleryUtils.js';
-import GalleryFilterShell, { SidebarSection } from './GalleryFilterShell.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
-function FilterChips({ options, value = [], onToggle, labels = null }) {
-  const selected = new Set(value);
+/**
+ * The Settlements list's filters in the site grammar (device 9, folded filters; `.sg-filters`): each group a native
+ * fold under its head, its values as tick boxes. Every fold is closed on opening unless it holds an applied value, so
+ * nothing is shown at once that the visitor has not asked for (tests/design/galleryListGuards.test.jsx, the ceiling).
+ * Imported by GalleryList only; the Maps and Campaigns tabs keep GalleryFilterShell.
+ *
+ * The values, their order and their words are today's (the chips' and Create's: galleryUtils' vocabularies, Create's
+ * labels for terrain and culture, TIER_LABELS for the size); a value without a label is cased by its class (`gx-cap`),
+ * as the chips cased it by style. Each tick box does what its chip did: `onToggleArray(key, value)` or
+ * `onToggleBool(key, checked)`.
+ */
+
+const SURFACE = [
+  ['importable', 'Importable'],
+  ['hasDeity', 'Has patron deity'],
+  ['hasImage', 'Has image'],
+  ['hasComments', 'Has comments'],
+  ['curatedOnly', 'Curated only'],
+  ['featuredOnly', 'Featured only'],
+];
+const YOURS = [
+  ['mine', 'My settlements only'],
+  ['unlistedMine', 'My unlisted only'],
+];
+
+/** A fold that opens on load only when it holds an applied value; after that it is the visitor's. */
+function Fold({ title, applied, children }) {
+  const [openAtFirst] = useState(() => !!applied);
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-      {options.map(option => {
-        const isOn = selected.has(option);
-        return (
-          <Button
-            key={option}
-            variant={isOn ? 'gold' : 'secondary'}
-            size="sm"
-            onClick={() => onToggle(option)}
-            aria-pressed={isOn}
-            style={labels ? undefined : { textTransform: 'capitalize' }}
-          >
-            {labels?.[option] || human(TIER_LABELS[option] || option)}
-          </Button>
-        );
-      })}
+    <details open={openAtFirst}>
+      <summary>{title}</summary>
+      <ul>{children}</ul>
+    </details>
+  );
+}
+
+function Tick({ checked, onChange, label, cased = false }) {
+  const id = useId();
+  return (
+    <li>
+      <label htmlFor={id}>
+        <input id={id} type="checkbox" aria-label={label} checked={!!checked} onChange={event => onChange(event.target.checked)} />
+        {' '}
+        <span className={cased ? 'gx-cap' : undefined}>{label}</span>
+      </label>
+    </li>
+  );
+}
+
+function ArrayGroup({ title, field, options, labels = null, filters, onToggleArray }) {
+  const selected = new Set(filters[field] || []);
+  return (
+    <Fold title={title} applied={selected.size > 0}>
+      {options.map(option => (
+        <Tick
+          key={option}
+          checked={selected.has(option)}
+          onChange={() => onToggleArray(field, option)}
+          cased={!labels}
+          label={labels?.[option] || human(TIER_LABELS[option] || option)}
+        />
+      ))}
+    </Fold>
+  );
+}
+
+function BoolGroup({ title, rows, filters, onToggleBool }) {
+  return (
+    <Fold title={title} applied={rows.some(([key]) => !!filters[key])}>
+      {rows.map(([key, label]) => (
+        <Tick key={key} checked={filters[key]} onChange={value => onToggleBool(key, value)} label={label} />
+      ))}
+    </Fold>
+  );
+}
+
+function FilterGroups({ filters, onToggleArray, onToggleBool, isSignedIn }) {
+  const arrays = { filters, onToggleArray };
+  return (
+    <div className="sg-filters">
+      {isSignedIn && <BoolGroup title="Yours" rows={YOURS} filters={filters} onToggleBool={onToggleBool} />}
+      {!filters.mine && !filters.unlistedMine && (<>
+        <ArrayGroup title="Size" field="tier" options={TIER_OPTIONS} {...arrays} />
+        <ArrayGroup title="Terrain" field="terrain" options={TERRAIN_OPTIONS} labels={TERRAIN_LABELS} {...arrays} />
+        <ArrayGroup title="Magic" field="magicLevel" options={MAGIC_OPTIONS} {...arrays} />
+        <ArrayGroup title="Culture" field="culture" options={CULTURE_OPTIONS} labels={CULTURE_LABELS} {...arrays} />
+        <ArrayGroup title="Prosperity" field="prosperity" options={PROSPERITY_OPTIONS} {...arrays} />
+        <BoolGroup title="Surface" rows={SURFACE} filters={filters} onToggleBool={onToggleBool} />
+      </>)}
     </div>
   );
 }
 
-function ToggleRow({ checked, label, onChange }) {
-  const mobile = useIsMobile();
-  const inputId = useId();
-  return (
-    <label htmlFor={inputId} style={{
-      display: 'flex',
-      alignItems: 'center',
-      gap: 8,
-      color: INK,
-      fontFamily: sans,
-      fontSize: chromeFontSize(FS.xs, mobile),
-      fontWeight: 850,
-      cursor: 'pointer',
-    }}>
-      <input id={inputId} type="checkbox" aria-label={label} checked={checked} onChange={event => onChange(event.target.checked)} />
-      <span>{label}</span>
-    </label>
-  );
-}
-
 /**
- * The filter facet body, shared by the desktop sidebar and the mobile bottom
- * sheet. The Clear control is rendered by the chrome (desktop header / sheet
- * body) so this holds only the facet sections.
+ * @param {object} props
+ * @param {'side'|'phone'} [props.form]  the desk's left column (`aside`, named "Filters") or the phone's one fold
  */
-function FilterBody({ filters, onToggleArray, onToggleBool, isSignedIn }) {
-  return (
-    <>
-      {isSignedIn && (
-        <SidebarSection title="Yours">
-          <div style={{ display: 'grid', gap: 8 }}>
-            <ToggleRow checked={!!filters.mine} label="My settlements only" onChange={value => onToggleBool('mine', value)} />
-            <ToggleRow checked={!!filters.unlistedMine} label="My unlisted only" onChange={value => onToggleBool('unlistedMine', value)} />
-          </div>
-        </SidebarSection>
-      )}
-      {!filters.mine && !filters.unlistedMine && (<>
-      <SidebarSection title="Size" count={filters.tier?.length || 0}>
-        <FilterChips options={TIER_OPTIONS} value={filters.tier} onToggle={option => onToggleArray('tier', option)} />
-      </SidebarSection>
-      <SidebarSection title="Terrain" count={filters.terrain?.length || 0}>
-        <FilterChips options={TERRAIN_OPTIONS} labels={TERRAIN_LABELS} value={filters.terrain} onToggle={option => onToggleArray('terrain', option)} />
-      </SidebarSection>
-      <SidebarSection title="Magic" count={filters.magicLevel?.length || 0}>
-        <FilterChips options={MAGIC_OPTIONS} value={filters.magicLevel} onToggle={option => onToggleArray('magicLevel', option)} />
-      </SidebarSection>
-      <SidebarSection title="Culture" count={filters.culture?.length || 0}>
-        <FilterChips options={CULTURE_OPTIONS} labels={CULTURE_LABELS} value={filters.culture} onToggle={option => onToggleArray('culture', option)} />
-      </SidebarSection>
-      <SidebarSection title="Prosperity" count={filters.prosperity?.length || 0}>
-        <FilterChips options={PROSPERITY_OPTIONS} value={filters.prosperity} onToggle={option => onToggleArray('prosperity', option)} />
-      </SidebarSection>
-      <SidebarSection title="Surface">
-        <div style={{ display: 'grid', gap: 8 }}>
-          <ToggleRow checked={filters.importable} label="Importable" onChange={value => onToggleBool('importable', value)} />
-          <ToggleRow checked={filters.hasDeity} label="Has patron deity" onChange={value => onToggleBool('hasDeity', value)} />
-          <ToggleRow checked={filters.hasImage} label="Has image" onChange={value => onToggleBool('hasImage', value)} />
-          <ToggleRow checked={filters.hasComments} label="Has comments" onChange={value => onToggleBool('hasComments', value)} />
-          <ToggleRow checked={filters.curatedOnly} label="Curated only" onChange={value => onToggleBool('curatedOnly', value)} />
-          <ToggleRow checked={filters.featuredOnly} label="Featured only" onChange={value => onToggleBool('featuredOnly', value)} />
-        </div>
-      </SidebarSection>
-      </>)}
-    </>
-  );
-}
-
-/**
- * Gallery settlements filter facets. The chrome (bordered aside + Filters header +
- * Clear, or the mobile BottomSheet) is the shared GalleryFilterShell (owner order
- * 2026-07-22 — the three gallery tabs share one filter design); this component
- * supplies only the settlement facet body.
- */
-export default function GallerySidebar({ filters, onToggleArray, onToggleBool, onClear, isSignedIn }) {
-  const active = activeFilterCount(filters);
-  return (
-    <GalleryFilterShell activeCount={active} onClear={onClear}>
-      <FilterBody filters={filters} onToggleArray={onToggleArray} onToggleBool={onToggleBool} isSignedIn={isSignedIn} />
-    </GalleryFilterShell>
-  );
+export default function GallerySidebar({ filters, onToggleArray, onToggleBool, isSignedIn, form = 'side' }) {
+  const groups = <FilterGroups filters={filters} onToggleArray={onToggleArray} onToggleBool={onToggleBool} isSignedIn={isSignedIn} />;
+  if (form === 'phone') {
+    return (
+      <details className="gx-phonefilters">
+        <summary className="sg-btn sg-btn--plain">Filters</summary>
+        {groups}
+      </details>
+    );
+  }
+  return <aside className="gx-side" aria-label="Filters">{groups}</aside>;
 }

@@ -300,11 +300,17 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
   // joining the grammar the other four already share.
   const PAGE_FAMILIES = [
     'src/components/CompendiumPanel.jsx',
-    'src/components/GalleryPage.jsx',
+    // RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): GalleryPage left this list for the site grammar's head (below).
     'src/components/SettlementsPanel.jsx',
     'src/components/about/AboutWhatThisIs.jsx',
     'src/components/HowToUse.jsx',
   ];
+
+  it('the Gallery writes ONE head, the site grammar\'s (the owner accepted sample 5)', () => {
+    const src = read('src/components/GalleryPage.jsx');
+    expect(src.match(/className="sg-head"/g)?.length).toBe(1);
+    expect(src).not.toMatch(/<PageHeader\b/);
+  });
 
   it('every page family consumes primitives/PageHeader', () => {
     for (const f of PAGE_FAMILIES) {

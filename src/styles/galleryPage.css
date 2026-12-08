@@ -1,0 +1,72 @@
+/* galleryPage.css: the Gallery list's own rules (`/gallery`), after siteGrammar.css. Every selector under `.sg`,
+   under the grammar's law (no corner, no shadow, no colour literal, no !important; type 14 px and over at a desk, 12
+   and over on a phone). Carried from the accepted sample 5 (`samples/gallery/extra.css`, the list's rules); the rules
+   the drawing needed only because it was a drawing (a third column forced by !important, the frame's rules) are not
+   carried. Held by tests/design/siteGrammarSheet.test.js (its `// gallery` arm). */
+
+/* the text field (the sample's PROPOSED field): drawn as the grammar draws the select */
+.sg .gx-input {
+  display: block; width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong);
+  background: var(--sem-page-bg); border: 1px solid var(--oc-btn-border); border-radius: 0;
+}
+.sg .gx-input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
+.sg .gx-input:disabled { cursor: not-allowed; color: var(--oc-ink-secondary); }
+
+/* the head: title and tagline at the left, the one gold action at the right */
+.sg .gx-headrow { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); flex-wrap: wrap; margin: 0 0 var(--space-6); }
+.sg .gx-headrow .sg-head { margin: 0; }
+.sg .gx-headrow .sg-actions { margin: 0; }
+
+/* the view switch (Settlements, Maps, Campaigns): words in a row, the current one in the strong ink over a rubric line */
+.sg .gx-tabs { display: flex; flex-wrap: wrap; gap: var(--space-6); margin: 0 0 var(--space-6); border-bottom: 1px solid var(--oc-ink-hairline); }
+
+/* search first, then sort (and on a phone the one Filters fold) */
+.sg .gx-find { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--space-4); margin: 0 0 var(--space-6); }
+.sg .gx-find .sg-field { max-width: none; }
+.sg .gx-find .sg-field select { width: 100%; }
+.sg .gx-off { margin: var(--space-2) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
+
+/* filters at the left, the list at the right (desk); filters behind one fold (phone) */
+.sg .gx-browse { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+.sg .gx-side .sg-filters ul { columns: 1; }
+.sg .gx-cap { text-transform: capitalize; }
+.sg .gx-count { margin: 0 0 var(--space-4); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
+.sg .gx-count:focus { outline: 2px solid var(--sf-focus); outline-offset: 2px; }
+.sg .gx-results { min-width: 0; }
+.sg .gx-results .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sg .gx-results .sg-notice { max-width: none; }
+.sg .gx-notice-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.sg .gx-notice-row p { margin: 0; }
+.sg .gx-more { margin: var(--space-6) 0 0; text-align: center; }
+
+/* the card: the tier's painting at the head of the card, then name, facts, figures */
+.sg .gx-card { display: flex; flex-direction: column; padding: 0; min-width: 0; }
+.sg .gx-card .gx-pic { display: block; width: 100%; border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .gx-card-body { padding: var(--space-4) var(--space-5) var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
+.sg .gx-card h3 { margin: 0; overflow-wrap: anywhere; }
+.sg .gx-card p { margin: 0; }
+.sg .gx-card .sg-card-meta { margin: 0; }
+.sg .gx-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
+.sg .gx-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sg .gx-card .gx-foot { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.sg .gx-ph { min-height: 280px; }
+.sg .gx-nocase { text-transform: none; }
+.sg .gx-vote .gx-vote-n { font-weight: 600; }
+.sg .gx-vote[aria-pressed="true"] .gx-vote-n { font-weight: 900; text-decoration: underline 2px; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .sg .gx-browse { grid-template-columns: 1fr; gap: var(--space-5); }
+  .sg .gx-phonefilters > summary { list-style: none; display: inline-flex; }
+  .sg .gx-phonefilters > summary::-webkit-details-marker { display: none; }
+  .sg .gx-phonefilters[open] > summary { margin-bottom: var(--space-4); }
+  .sg .gx-results .sg-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .sg .gx-headrow { display: block; }
+  .sg .gx-headrow .sg-actions { margin-top: var(--space-5); }
+  .sg .gx-tabs { gap: var(--space-5); }
+  .sg .gx-find { grid-template-columns: minmax(0, 1fr) auto; }
+  .sg .gx-find > .sg-field:first-child { grid-column: 1 / -1; }
+  .sg .gx-find .gx-phonefilters[open] { grid-column: 1 / -1; }
+}

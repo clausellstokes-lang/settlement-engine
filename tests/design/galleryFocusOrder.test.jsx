@@ -41,11 +41,20 @@ describe('P11: the Gallery search box comes first in the keyboard order', () => 
     expect(stops.indexOf(search)).toBe(0);
   });
 
-  for (const file of ['GalleryList.jsx', 'GalleryMaps.jsx', 'GalleryCampaigns.jsx']) {
+  // RE-KEYED for GalleryList.jsx (SITE-PAGE GALLERY 2, 2026-12-08): the list stands in the site grammar, its search
+  // and sort in the find row (`gx-find`, `<GalleryFindFields`) written before either form of the filters
+  // (`<GallerySidebar`); it was the shared layout grid (`gallery-main-layout`, `<GalleryTopbar`). The two tabs behind
+  // their doors keep the old form.
+  const FORMS = {
+    'GalleryList.jsx': ['className="gx-find"', '<GalleryFindFields'],
+    'GalleryMaps.jsx': ['className="gallery-main-layout"', '<GalleryTopbar'],
+    'GalleryCampaigns.jsx': ['className="gallery-main-layout"', '<GalleryTopbar'],
+  };
+  for (const file of Object.keys(FORMS)) {
     it(`${file}: the search strip is written before the filter sidebar`, () => {
       const src = readFileSync(join(process.cwd(), 'src/components/gallery', file), 'utf8');
-      const layout = src.indexOf('className="gallery-main-layout"');
-      const topbar = src.indexOf('<GalleryTopbar', layout);
+      const layout = src.indexOf(FORMS[file][0]);
+      const topbar = src.indexOf(FORMS[file][1], layout);
       const sidebar = src.search(/<Gallery(Maps)?Sidebar\b/);
       expect(layout).toBeGreaterThan(-1);
       expect(topbar).toBeGreaterThan(layout);

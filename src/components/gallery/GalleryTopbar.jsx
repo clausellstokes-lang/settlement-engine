@@ -13,6 +13,61 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * 'campaign'); `countQualifier` is the count adjective ('public' for the
  * community feed, 'shared' for the maps/campaigns feeds).
  */
+/**
+ * The count line's words, one source for every form of the strip (the tabs' strip below and the Settlements list's
+ * own line in the site grammar, `GalleryCountLine`): empty while a read has failed, "Loading <nouns>..." while one
+ * runs, else "N <qualifier> <noun(s)>".
+ */
+export function countWords({ error = false, loading = false, total = 0, noun = 'settlement', countQualifier = 'public' }) {
+  return error ? '' : loading ? `Loading ${noun}s...` : `${total ?? 0} ${countQualifier} ${noun}${total === 1 ? '' : 's'}`;
+}
+
+/** The line beside a search box that "My settlements only" turns off. */
+export function searchOffWords(noun = 'settlement') {
+  return `Search is off in your ${noun}s`;
+}
+
+/**
+ * The Settlements list's search and sort in the site grammar (`.sg`, the page's own `galleryPage.css`): the same
+ * input (id `gallery-search`, its spoken name, placeholder, disabled state and the line it is described by) and the
+ * same select, without a style of their own. The Maps and Campaigns tabs keep `GalleryTopbar` below, unchanged.
+ */
+export function GalleryFindFields({ search, setSearch, sort, setSort, disabled = false, sortOptions = GALLERY_SORT_OPTIONS, noun = 'settlement' }) {
+  const nounPlural = `${noun}s`;
+  return (
+    <>
+      <div className="sg-field">
+        <input
+          id="gallery-search"
+          className="gx-input"
+          type="search"
+          aria-label={`Search ${nounPlural}`}
+          aria-describedby={disabled ? 'gallery-search-off' : undefined}
+          value={search}
+          onChange={event => setSearch(event.target.value)}
+          placeholder={`Search ${nounPlural}`}
+          disabled={disabled}
+        />
+        {disabled && <p id="gallery-search-off" className="gx-off">{searchOffWords(noun)}</p>}
+      </div>
+      <div className="sg-field">
+        <select value={sort} onChange={event => setSort(event.target.value)} aria-label={`Sort ${nounPlural}`}>
+          {sortOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+        </select>
+      </div>
+    </>
+  );
+}
+
+/** The Settlements list's count line in the site grammar: the one polite live region, the focus target after Retry. */
+export function GalleryCountLine({ total, loading, error = false, countRef = null, noun = 'settlement', countQualifier = 'public' }) {
+  return (
+    <p ref={countRef} tabIndex={-1} className="gx-count" role="status" aria-live="polite">
+      {countWords({ error, loading, total, noun, countQualifier })}
+    </p>
+  );
+}
+
 export default function GalleryTopbar({
   search, setSearch, sort, setSort, total, loading, disabled = false,
   sortOptions = GALLERY_SORT_OPTIONS,
@@ -95,7 +150,7 @@ export default function GalleryTopbar({
             gallery is EMPTY — the precise false claim this file's error work
             exists to remove, said in the one region a screen reader is
             listening to. Say nothing; the alert beside it says what happened. */}
-        {error ? '' : loading ? `Loading ${nounPlural}...` : `${total ?? 0} ${countQualifier} ${noun}${total === 1 ? '' : 's'}`}
+        {countWords({ error, loading, total, noun, countQualifier })}
       </div>
       {/* "My Settlements" mode swaps to the owner-scoped feed, which the search
           field cannot filter — disable it and surface the cause next to the
@@ -109,7 +164,7 @@ export default function GalleryTopbar({
           fontWeight: 750,
           justifySelf: 'start',
         }}>
-          Search is off in your {nounPlural}
+          {searchOffWords(noun)}
         </div>
       )}
     </div>

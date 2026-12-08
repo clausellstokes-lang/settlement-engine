@@ -217,3 +217,16 @@ describe('the render-blocking sheet of a build carries neither the grammar nor t
     for (const f of holders) expect(f.startsWith('index-'), f).toBe(false);
   });
 });
+
+// gallery
+// The Gallery list's own stylesheet (SITE-PAGE GALLERY 2; the recipe's step 6): every selector under `.sg`, under
+// the grammar's law (no corner, no shadow, no colour literal, no !important, type 14 px and over at a desk, 12 on a
+// phone). Plant: a `border-radius: 4px` added to one of its rules reds this arm.
+describe('the Gallery list\'s own sheet (src/styles/galleryPage.css) keeps the grammar\'s law', () => {
+  const GALLERY = join(ROOT, 'src/styles/galleryPage.css');
+  it('every rule is under .sg and breaks nothing', () => {
+    const css = readFileSync(GALLERY, 'utf8');
+    expect(readRules(css).length).toBeGreaterThan(20);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+});

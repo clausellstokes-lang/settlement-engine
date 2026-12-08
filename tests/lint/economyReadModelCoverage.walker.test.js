@@ -187,8 +187,6 @@ const FROZEN_DEFERRED = {
     'Dead code: zero importers in src (verified by import census). Classified rather than cured; retire-vs-wire is the owner queue.',
   'src/components/dossier/proseFieldLabels.js':
     'Pure frozen label vocabulary (zero imports, no render surface) extracted from WorkbenchProseEditor: the economicState mentions are path string literals naming AUTHORED safetyProfile prose fields, and each such label itself already says "as first surveyed". The editor now reaches these paths only through this map, so it left the census (the documented helper shape).',
-  'src/components/gallery/GallerySidebar.jsx':
-    'Gallery filter chips over published rows (filters.prosperity), not a live settlement read-model.',
   'src/components/gallery/galleryUtils.js':
     'Gallery facet vocabulary; the economicState.prosperity mention is a comment naming the label source.',
   'src/components/new/SupplyChainsPanel.jsx':
