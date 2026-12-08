@@ -30,6 +30,8 @@ import { join, resolve } from 'node:path';
 const ROOT = resolve(process.cwd());
 const GRAMMAR = join(ROOT, 'src/styles/siteGrammar.css');
 const WASH = join(ROOT, 'src/styles/siteWash.css');
+const LEGAL = join(ROOT, 'src/styles/legalPages.css');
+const LEGAL_FRAME = join(ROOT, 'src/components/legal/LegalPage.jsx');
 
 // ── a small CSS reader: rules with their selectors, declarations and enclosing @media ─────────────
 export function readRules(css) {
@@ -187,6 +189,23 @@ describe('src/styles/foundersHall.css: the Hall\'s rules of its own, under the g
   });
 });
 
+describe('src/styles/legalPages.css: Terms and Privacy carry type only (the chair\'s ruling (a), 2026-12-08)', () => {
+  it('exists and breaks none of the sheet\'s laws', () => {
+    expect(existsSync(LEGAL), 'src/styles/legalPages.css is missing').toBe(true);
+    const css = readFileSync(LEGAL, 'utf8');
+    expect(readRules(css).length).toBeGreaterThan(0);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+
+  it('sections part by 28 px above the heading, as the accepted sample parted them, and by no rule', () => {
+    const decls = readRules(readFileSync(LEGAL, 'utf8')).filter((r) => r.selectors.includes('.sg .sg-prose.sg-legal')).flatMap((r) => r.decls);
+    expect(decls).toEqual([{ prop: 'margin-top', value: '28px' }]);
+    const frame = readFileSync(LEGAL_FRAME, 'utf8');
+    expect(frame.includes('sg-rule'), 'the legal frame still draws the grammar\'s rule').toBe(false);
+    expect(frame).toMatch(/className="sg-prose sg-legal"/);
+  });
+});
+
 describe('src/styles/siteWash.css: the wash, keyed on the painted wrapper\'s class', () => {
   it.runIf(existsSync(WASH))('breaks none of the sheet\'s laws', () => {
     const css = readFileSync(WASH, 'utf8');
@@ -209,6 +228,14 @@ describe('src/styles/siteWash.css: the wash, keyed on the painted wrapper\'s cla
     const veils = readRules(css).flatMap((r) => r.decls).filter((d) => d.prop === 'background-image');
     expect(veils.length).toBeGreaterThan(0);
     for (const d of veils) expect(d.value).toMatch(/color-mix\(in srgb, var\(--sem-page-bg\) calc\(var\(--wash-veil\) \* 100%\), transparent\)/);
+  });
+});
+
+describe('src/styles/aboutPage.css: the About page\'s own rule (SITE-PAGE ABOUT), under .sg and the same law', () => {
+  const css = readFileSync(join(ROOT, 'src', 'styles', 'aboutPage.css'), 'utf8');
+  it('carries a rule, and every one is under .sg with no breach', () => {
+    expect(css).toMatch(/\.sg \.sg-plate\.sg-plate--sheet\s*\{/);
+    expect(breaches(css, '.sg')).toEqual([]);
   });
 });
 

@@ -151,7 +151,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
   };
 
   const explainer = advanced
-    ? 'Pick an archetype to shape the five priorities, choose Random to roll them per generation, or set Custom and tune the sliders yourself.'
+    ? 'Pick an archetype to shape the five priorities, choose Random to roll them for each settlement, or set Custom and tune the sliders yourself.'
     : 'Pick an archetype to shape the settlement. The simulator rolls the finer priorities for you.';
 
   return (
@@ -174,7 +174,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
                 size="sm"
                 aria-pressed={active === RANDOM_KEY}
                 onClick={chooseRandom}
-                title="Roll all five priorities fresh each generation"
+                title="Roll all five priorities fresh for each settlement"
                 style={{ ...CHIP_STYLE, fontWeight: active === RANDOM_KEY ? 700 : 500 }}
               >
                 {active === RANDOM_KEY ? '✓ Random' : 'Random'}

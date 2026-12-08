@@ -61,7 +61,7 @@ const DRAFT = pickleCampaignState({ phase: 'draft' });
 const CANON = pickleCampaignState({ phase: 'canon', canonizedAt: '2026-12-06T00:00:00.000Z' });
 const LINE = 'Mark Canon before sharing the dossier publicly.';
 const ERROR = 'Mark Canon before sharing this dossier publicly.';
-const REST = ' An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A town can be listed in the gallery and have an unlisted link at the same time.';
+const REST = ' An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A settlement can be listed in the gallery and have an unlisted link at the same time.';
 const PUBLIC_LINE = "Public dossiers appear in the gallery. Your name and email stay private. Your settlement's event chronicle (event titles and summaries) is publicly visible on the gallery page.";
 const note = (c, head) => [...c.querySelectorAll('span')].find((s) => s.textContent.startsWith(head));
 const exportButton = () => screen.getByRole('button', { name: /export to gallery/i });

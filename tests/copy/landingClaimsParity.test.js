@@ -107,16 +107,21 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(has('tests/domain/warResolveLeadership.test.js'), 'war-resolution suite missing — the landing claim is no longer proven').toBe(true);
   });
 
-  it("'It never invents facts' is backed by the grounding layer + its suites", () => {
-    expect(landing.voice.body).toMatch(/never invents facts/);
+  // "The Narrative Layer never invents facts." was cut (RULED-4 LN1, 2026-12-08): the product checks AI
+  // prose against canon and reports hard violations, so the line said more than the code. The
+  // disclosure stays, and the grounding layer it stood on is still held here.
+  it('the voice makes no never-invents claim; the AI note and the grounding layer stand', () => {
+    // anchored: the body is the rendered paragraph; its receipts sentence is asserted beside it
+    expect(landing.voice.body).not.toMatch(/never invents/);
+    expect(landing.voice.body).toMatch(/Everything it needs is already in the brief\./);
     expect(landing.voice.aiNote).toMatch(/only the deterministic engine writes canon/);
     expect(has('src/domain/aiGrounding.js'), 'grounding module missing').toBe(true);
     expect(has('tests/domain/aiGrounding.test.js'), 'grounding suite missing — the landing claim is no longer proven').toBe(true);
     expect(has('tests/edgeFunctions/aiGroundingContract.test.js'), 'edge grounding contract missing').toBe(true);
   });
 
-  it("'Same seed, same town. Every time.' is backed by the golden master", () => {
-    expect(landing.brief.deterministic).toBe('Same seed, same town. Every time.');
+  it("'The same seed makes the same town every time.' is backed by the golden master", () => {
+    expect(landing.brief.deterministic).toBe('The same seed makes the same town every time.');
     expect(has('tests/property/generatorGoldenMaster.test.js'), 'golden-master suite missing — the determinism claim is no longer proven').toBe(true);
     expect(has('tests/fixtures/generator-golden-master.json'), 'golden-master fixture missing').toBe(true);
   });

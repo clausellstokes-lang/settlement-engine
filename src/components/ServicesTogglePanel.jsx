@@ -154,8 +154,8 @@ export default function ServicesTogglePanel() {
   if (Object.keys(instServiceMap).length === 0) {
     return (
       <EmptyState
-        heading="No services at this tier."
-        body="Larger settlements sustain more trades. Raise the tier, or widen the filters above, and the services return to the roster."
+        heading="No services at this size."
+        body="Larger settlements sustain more trades. Raise the size, or widen the filters above, and the services return to the roster."
       />
     );
   }

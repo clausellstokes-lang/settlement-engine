@@ -170,6 +170,6 @@ describe('the route error box titles the tab (P30)', () => {
     broken = false;
     fireEvent.click(screen.getByRole('button', { name: /try again/i }));
     await screen.findByTestId('generate-view');
-    expect(document.title).toBe('Create a settlement · SettlementForge');
+    expect(document.title).toBe('Forge a settlement · SettlementForge');
   });
 });

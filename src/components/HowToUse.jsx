@@ -434,7 +434,7 @@ export const SHARE_ENTRY_SENTENCES = Object.freeze([
   `${t('canon.markCanon')} before sharing the dossier publicly.`,
   'An unlisted link is for your players.',
   'It stays the same for as long as this settlement exists, and it always shows your latest changes.',
-  'A town can be listed in the gallery and have an unlisted link at the same time.',
+  'A settlement can be listed in the gallery and have an unlisted link at the same time.',
 ]);
 const SHARE_ENTRY = SHARE_ENTRY_SENTENCES.join(' ');
 

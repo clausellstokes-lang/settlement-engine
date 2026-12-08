@@ -39,7 +39,7 @@ export const SORT_OPTIONS = Object.freeze({
     Number(a.savedAt || a.campaignState?.editedAt || 0) },
   name:   { label: 'Name',   compare: (a, b) =>
     String(a.name || '').localeCompare(String(b.name || '')) },
-  tier:   { label: 'Tier',   compare: (a, b) => {
+  tier:   { label: 'Size',   compare: (a, b) => {
     const order = { thorp: 0, hamlet: 1, village: 2, town: 3, city: 4, capital: 5, metropolis: 6 };
     return (order[a.tier] ?? 99) - (order[b.tier] ?? 99);
   } },
@@ -383,7 +383,7 @@ export default function LibraryToolbar({
             {visibleCount === totalCount
               ? `${totalCount} settlement${totalCount === 1 ? '' : 's'}`
               : `${visibleCount} of ${totalCount}`}
-            {activeFilterCount > 0 && ` · ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
+            {activeFilterCount > 0 && `, ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
           </span>
         </div>
       </div>
@@ -415,7 +415,7 @@ export default function LibraryToolbar({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search settlements, NPCs, and powers"
-          placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'} + NPCs + powers…`}
+          placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'}, NPCs and powers…`}
           style={{
             flex: 1, border: 'none', outline: 'none',
             background: 'transparent', fontFamily: sans,
@@ -511,7 +511,7 @@ export default function LibraryToolbar({
         {visibleCount === totalCount
           ? `${totalCount} settlement${totalCount === 1 ? '' : 's'}`
           : `${visibleCount} of ${totalCount}`}
-        {activeFilterCount > 0 && ` · ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
+        {activeFilterCount > 0 && `, ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
       </span>
 
       {/* ── Filter panel (collapsible) ────────────────────────────────────── */}

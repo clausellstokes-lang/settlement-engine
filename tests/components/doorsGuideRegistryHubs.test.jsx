@@ -23,7 +23,7 @@ import { SystemsHub } from '../../src/components/compendium/RegistryHubs.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 
 const M = 'Under development';
-const RUNS = 'The generator builds a town in seconds; the living world then runs the region for years.';
+const RUNS = 'A settlement is forged; the living world then runs its region for years.';
 const REST = ' These systems wake once a campaign advances. Each is opt-in and off by default. A non-campaign save stays byte-identical.';
 const lead = (c) => [...c.querySelectorAll('p')].find((p) => p.textContent.startsWith(RUNS));
 const marks = (c) => [...c.querySelectorAll('[data-under-development-mark]')];

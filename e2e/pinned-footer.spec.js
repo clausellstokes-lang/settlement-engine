@@ -145,7 +145,7 @@ async function footerBox(page) {
     const r = footer.getBoundingClientRect();
     const nav = footer.querySelector('nav[aria-label="Footer"]').getBoundingClientRect();
     const home = footer.querySelector('button[aria-label="SettlementForge home"]').getBoundingClientRect();
-    const copy = [...footer.querySelectorAll('span')].find((el) => /Simulated, not AI-generated\./.test(el.textContent));
+    const copy = [...footer.querySelectorAll('span')].find((el) => /Simulated from constraints\./.test(el.textContent));
     const c = copy.parentElement.getBoundingClientRect();
     const root = document.documentElement.style;
     return {
