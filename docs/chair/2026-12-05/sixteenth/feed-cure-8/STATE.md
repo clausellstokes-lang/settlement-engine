@@ -83,11 +83,34 @@ that run it (#144, #173a, #176, #177, #180, #183-#188) run once more on the new 
 tree clean (CONFIRMED). Plants #194-#210 are executed proofs, kept runnable in `tools/wPlants.json`; they are NOT yet
 sweep entries (owed, as W2's were: the next seat or the chair's word).
 
-## NOT DONE YET
-- Part 1: waits on the chair's word (see above).
-- Part 5 the pre-check.
+## PART 5, THE PRE-CHECK FOR STEP 13: DONE (CONFIRMED; 2026-12-08 17:10 UTC; nothing pushed, the scratch removed)
+The join's tip had moved to **94af04e787** (the doors' debts merged). In a scratch worktree, the lane's tip 6c1ebde3a4 merged
+into it: two conflicts, `scripts/mutation-sweep.sh` (three hunks: MUTATED_FILES twice, the entries' tail) and the manifest
+(one hunk, the invariant rows), all appends on both sides, resolved with both kept (the marker lines removed; the manifest
+parses; `bash -n` clean). On that tree:
 
-## WHAT CHANGED, FILE BY FILE
-- `docs/chair/2026-12-05/sixteenth/feed-cure-8/tools/h4GuardMeasure.mjs` (new): part 2's measure.
-- `docs/chair/2026-12-05/sixteenth/feed-cure-8/tools/manifestRead.mjs` (new): part 3's reader of the manifest (T-8).
-- This file. No source, test, golden, register or stored figure changed.
+| file | result |
+|---|---|
+| `tests/security/playerFilesAtRest.test.js` | **10 of 10: ARM (f) IS GREEN** on the merged tree, its pin at 26; no other lane brought a reader that moves it |
+| `tests/security/presenceFlagsShownHouses.test.js` | 7 of 7 |
+| `tests/lint/mutationCoverageManifest.test.js` | 10 of 10 (the totality arm green: the figures lane's two rows are on the join) |
+| `tests/lint/defenceFactReaders.walker.test.js` | 3 red of 22, the same three as at the lane's tip (part 1, waiting) |
+| `tests/lint/factLayers.walker.test.js` | 1 red of 17, the same (part 1) |
+| `tests/lint/presumedThings.walker.test.js` | 2 red of 43: part 1's nine fresh hits and eight stale rows, AND one fresh hit more, in `src/components/generate/PlaceInRegionCard.jsx`, a file this lane never touched: PLAUSIBLY the join's own (not run on the bare join) |
+
+## CLOSE: FEED-CURE 8 STOP 1
+Parts 2 to 5 are done. Part 1 waits on the chair's ruling (the stopper of 16:06 UTC): (a) the defence walker skips
+`src/domain/facts/`, (b) the layers door cannot move a row, (c) presumedThings rises by one row. To resume part 1 once
+ruled: `npx vitest run tests/lint/<walker>` red at the tip, the rows moved as ruled (each register by its door where it
+has one, in its own commit), green; then the pre-check's three walkers again on a merge with the join.
+
+Owed, beyond this seat: plants #194-#210 as sweep entries (bodies runnable in `tools/wPlants.json`); the chair's
+signature on arm (f)'s pin 24 -> 26.
+
+## WHAT CHANGED, FILE BY FILE (the whole seat)
+- `scripts/mutation-sweep.sh`, `scripts/mutation-coverage-manifest.json` (rows added only): part 3.
+- `tests/security/playerFilesAtRest.test.js`: part 4, arms (d), (f), (g) and their shared reader.
+- `docs/chair/2026-12-05/sixteenth/feed-cure-8/tools/`: `h4GuardMeasure.mjs`, `manifestRead.mjs`, `sweepOne.mjs`,
+  `wPlants.json`, `wMeasure.mjs`.
+- This file. No source under `src`, golden, register or stored figure changed.
+
