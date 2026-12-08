@@ -42,6 +42,8 @@ import HouseColophon from '../organic/HouseColophon.jsx';
 import { anchorFor } from '../../lib/aboutMapping.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { DOOR } from '../../lib/underDevelopment.js';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 // ── Presentational helpers ───────────────────────────────────────────────────
 const PROSE = { fontSize: FS.md, color: SEC, lineHeight: 1.75, fontFamily: sans };
@@ -204,6 +206,8 @@ export default function AboutManifesto() {
           town stands inside it in seconds, and from then on it is yours. Name it. Reroll the draft if
           it does not fit. Keep your own notes beside it. With Cartographer, rename anyone in it, add
           your own institutions and gods, and link your towns as neighbours.
+          {/* The custom content page is closed (lib/underDevelopment.js): the mark at the sentence's end. */}
+          <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
         </p>
         <p style={{ ...PROSE, margin: '0 0 14px' }}>
           It is also somewhere to go. A city here is quarter after quarter of working houses, the

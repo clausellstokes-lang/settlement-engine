@@ -15,6 +15,8 @@ import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { DOOR } from '../../lib/underDevelopment.js';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 // Gold-as-TEXT clears AA only at the darker token (#7A5A1A, 6.16:1 on card); the
 // lighter #a0762a passes as a fill/border but FAILS as text (3.98:1). The Tag
@@ -178,7 +180,8 @@ export function ArcaneTab() {
     {/* THE DEITY AXES lead the tab (owner doctrine: no premade roster; a custom
         deity is authored on these four axes, projected from DEITY_AXIS_EFFECTS). */}
     <SectionHeading id="faith" accent={INK}>Deities: the four axes</SectionHeading>
-    <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>{faith.authorship}</p>
+    {/* The entry names custom-content authoring and the living pantheon, both closed (lib/underDevelopment.js): the mark at its end. */}
+    <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} /></p>
     {faith.axes.map((a) => (
       <div key={a.id} style={{ padding:'8px 0', borderBottom:`1px solid ${BOR}` }}>
         <div style={{ fontSize:FS.md, fontWeight:700, color:INK, marginBottom:3 }}>{a.label}{a.derived ? ' (derived)' : ''}</div>

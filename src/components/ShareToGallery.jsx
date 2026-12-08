@@ -278,7 +278,7 @@ export default function ShareToGallery({
 
   async function handlePublish() {
     if (!canonReady) {
-      setError(t('errors.shareCanonFirst', { action: t('canon.startWorldClock') }));
+      setError(t('errors.shareCanonFirst', { action: t('canon.markCanon') }));
       return;
     }
     // Trust gate (feature doc §1b): never publish a dossier whose facts
@@ -701,7 +701,7 @@ export default function ShareToGallery({
       }}>
         {canonReady
           ? "Public dossiers appear in the gallery. Your name and email stay private. Your settlement's event chronicle (event titles and summaries) is publicly visible on the gallery page."
-          : `${t('canon.startWorldClock')} before sharing the dossier publicly.`}{' '}An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A town can be listed in the gallery and have an unlisted link at the same time.
+          : `${t('canon.markCanon')} before sharing the dossier publicly.`}{' '}An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A town can be listed in the gallery and have an unlisted link at the same time.
       </span>
       {aiOverlayNote}
       {detailsForm}

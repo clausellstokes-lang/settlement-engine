@@ -1,0 +1,104 @@
+/** @vitest-environment jsdom */
+/**
+ * doorsGuideHowToUse.test.jsx — the Guide (/about/guide) while the Realm and the custom
+ * content page are closed (src/lib/underDevelopment.js, the owner's order of 2026-12-06;
+ * the census rows 42, 43, 44, 45, 46; row 20 as the chair ruled it again).
+ *
+ * Guaranteed, doors closed: the link to My Custom Content is not rendered (its words stay in
+ * the sentence as plain text) and the mark stands at that sentence's end; the mark stands at
+ * the end of the Library's map-placement sentence, of Step 6 "World Map", of the Navigation
+ * line on the world map, and as its own line under the "World Map" and "The Living World"
+ * headings; the sharing entry names Mark Canon, the act the share dialog's gate reads, and
+ * carries no mark. Doors opened by the registry's module double
+ * (tests/helpers/openDoors.js): the link returns and no mark is rendered, and the sharing
+ * entry reads as the share panel's sentences joined.
+ */
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, render } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+
+const H = vi.hoisted(() => ({ open: null }));
+
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const { openDoors } = await import('../helpers/openDoors.js');
+  return { ...actual, doorClosed: (name) => openDoors(actual, H.open || []).doorClosed(name) };
+});
+const storeState = { auth: { tier: 'anon' } };
+vi.mock('../../src/store/index.js', () => {
+  function useStore(selector) { return selector(storeState); }
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => storeState;
+  return { useStore };
+});
+
+import HowToUse, { SHARE_ENTRY_SENTENCES, NAV_DESCRIPTIONS } from '../../src/components/HowToUse.jsx';
+import { DOOR } from '../../src/lib/underDevelopment.js';
+import { t } from '../../src/copy/index.js';
+
+const M = 'Under development';
+const marks = (c) => [...c.querySelectorAll('[data-under-development-mark]')];
+/** The mark directly after a text that ends with `tail`, inside the same element. */
+function markAfter(c, tail) {
+  return marks(c).find((m) => (m.previousSibling?.textContent || '').endsWith(tail)) || null;
+}
+const heading = (c, tag, text) => [...c.querySelectorAll(tag)].find((h) => h.textContent === text);
+const CANON = `${t('canon.markCanon')} before sharing the dossier publicly.`;
+const shareEntry = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'Share to Gallery').nextElementSibling;
+
+beforeEach(() => { H.open = null; });
+afterEach(cleanup);
+
+describe('the Guide, the doors closed', () => {
+  test('the custom content link is withheld to plain words; the mark ends its sentence', () => {
+    const { container } = render(<HowToUse />);
+    expect(container.querySelector('a[href="/compendium?mode=custom"]')).toBeNull();
+    const p = [...container.querySelectorAll('p')].find((x) => x.textContent.includes('presets under'));
+    expect(p.querySelector('a,button')).toBeNull();
+    expect(p.textContent).toBe(`With Cartographer, build your own institutions, resources, stressors, and presets under My Custom Content.${M} Custom items appear in the Settlement Editor catalog and sync to your account.`);
+    const m = p.querySelector('[data-under-development-mark]');
+    expect(m.previousSibling.textContent).toBe('.');
+  });
+
+  test('the Realm\'s sentences carry the mark at their end, the two headings carry it as a line', () => {
+    const { container } = render(<HowToUse />);
+    // row 42: the Library's sentence and Step 6
+    expect(markAfter(container, 'map placement come with Cartographer.')?.parentElement.tagName).toBe('P');
+    expect(markAfter(container, 'Toggle relationships and supply-chain overlays from the map toolbar.')?.parentElement.tagName).toBe('P');
+    // row 43: the Navigation line on the world map
+    expect(markAfter(container, NAV_DESCRIPTIONS.realm)).toBeTruthy();
+    // row 20 (ruled again): the sharing entry names Mark Canon, whole, with no mark
+    expect(SHARE_ENTRY_SENTENCES).toContain(CANON);
+    expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
+    expect(shareEntry(container).querySelector('[data-under-development-mark]')).toBeNull();
+    expectAbsentWithAnchor(container.textContent, 'World Clock before sharing', CANON, 'the sharing entry');
+    // rows 44, 46: directly under each heading, as its own line
+    for (const [tag, text] of [['h3', 'World Map'], ['h2', 'The Living World']]) {
+      const m = heading(container, tag, text).nextElementSibling;
+      expect(m?.getAttribute('data-under-development-mark'), text).toBe('');
+      expect(m.style.display).toBe('block');
+    }
+    // five of the Realm, one of custom content, two of the Living World tab (its own test)
+    expect(marks(container).length).toBe(8);
+  });
+});
+
+describe('the Guide, the doors opened by the double', () => {
+  test('the link returns, every mark goes, the sharing entry is the panel\'s sentences joined', () => {
+    H.open = [DOOR.REALM, DOOR.CUSTOM_CONTENT];
+    const { container } = render(<HowToUse />);
+    expect(marks(container).length).toBe(0);
+    expectAbsentWithAnchor(container.textContent, M, 'My Custom Content', 'the opened Guide');
+    const a = container.querySelector('a[href="/compendium?mode=custom"]');
+    expect(a?.textContent).toBe('My Custom Content');
+    expect(a.parentElement.textContent).toContain('presets under My Custom Content. Custom items appear');
+    expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
+  });
+
+  test('custom content opened alone: its link returns while the Realm\'s marks stay', () => {
+    H.open = [DOOR.CUSTOM_CONTENT];
+    const { container } = render(<HowToUse />);
+    expect(container.querySelector('a[href="/compendium?mode=custom"]')).toBeTruthy();
+    expect(marks(container).length).toBe(7);
+  });
+});
