@@ -105,6 +105,28 @@ function FilterGroups({ filters, onToggleArray, onToggleBool, isSignedIn }) {
 }
 
 /**
+ * The applied values, in the groups' order, each as its tick box prints it: the applied line's words (RULED-1 G6,
+ * "Filters: Town"). `cased` marks a value printed in the case its class sets (`gx-cap`), as its tick box is.
+ * @returns {{ key: string, label: string, cased: boolean }[]}
+ */
+export function appliedValues(filters = {}) {
+  const out = [];
+  const bools = rows => rows.forEach(([key, label]) => { if (filters[key]) out.push({ key, label, cased: false }); });
+  const arr = (field, options, labels = null) => {
+    const on = new Set(filters[field] || []);
+    options.forEach(v => { if (on.has(v)) out.push({ key: `${field}:${v}`, label: labels?.[v] || human(TIER_LABELS[v] || v), cased: !labels }); });
+  };
+  bools(YOURS);
+  arr('tier', TIER_OPTIONS);
+  arr('terrain', TERRAIN_OPTIONS, TERRAIN_LABELS);
+  arr('magicLevel', MAGIC_OPTIONS);
+  arr('culture', CULTURE_OPTIONS, CULTURE_LABELS);
+  arr('prosperity', PROSPERITY_OPTIONS);
+  bools(SURFACE);
+  return out;
+}
+
+/**
  * @param {object} props
  * @param {'side'|'phone'} [props.form]  the desk's left column (`aside`, named "Filters") or the phone's one fold
  */

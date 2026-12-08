@@ -3,7 +3,7 @@ import { t } from '../../copy/index.js';
 import { TIER_LABELS } from '../new/design.js';
 import { clampAliveness } from '../../lib/galleryAliveness.js';
 import { REACTION_LABELS, REACTION_VOCAB } from '../../data/galleryReactionVocab.js';
-import { formatDate, formatNumber, human, populationLabel, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
+import { formatNumber, human, populationLabel, shareGalleryDossier, TERRAIN_LABELS, voteCountLabel } from './galleryUtils.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
 import GalleryImage from './GalleryImage.jsx';
@@ -13,8 +13,9 @@ import GalleryImage from './GalleryImage.jsx';
  * `.sg-card`; the page's own `galleryPage.css`). The list's own card: the hubs keep GalleryCard unchanged.
  *
  * Top to bottom: the picture (it opens the dossier, as today), the name (opens it), the facts line, the lines a
- * listing prints only when it has them (its marks, its description, its tags as one plain line, its readers'
- * reactions), and the foot: the vote control, the views, the comments, Share.
+ * listing prints only when it has them (the curated and unlisted marks, laid over the picture before, now here) (its marks, its description, its tags as one plain line, its readers'
+ * reactions), and the foot: the vote control (the count's one printing: the gold badge over the picture is cut),
+ * the views, the comments, Share. The date is cut from the card (it stays on the town's own page).
  *
  * Every figure comes from where the card drew it: the tile from the server (src/lib/gallery.js), the counts in words
  * from galleryUtils (`voteCountLabel`, `formatNumber`, `populationLabel`), the reactions' names from
@@ -89,10 +90,12 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
     if (r.ok) { setShared(true); setTimeout(() => setShared(false), 1600); }
   };
   const name = item.name || t('gallery.untitled');
+  // The facts line (RULED-1 G3): "Town, River Valley, 141 pop.", commas, the terrain in the filter's own word
+  // (TERRAIN_LABELS, the one source the filter and Create draw from), the population as populationLabel prints it.
   const meta = [
     TIER_LABELS[item.tier] || human(item.tier),
+    item.terrain ? (TERRAIN_LABELS[item.terrain] || human(item.terrain)) : null,
     item.population ? populationLabel(item.population) : null,
-    item.terrain ? human(item.terrain) : null,
   ].filter(Boolean);
   const tags = [
     item.governmentType,
@@ -112,12 +115,7 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
         <h3>
           <Button variant="ghost" onClick={() => onOpen(item.slug)} style={BARE}>{name}</Button>
         </h3>
-        <p className="sg-card-meta gx-cap">
-          {meta.map((part, i) => (
-            <span key={part}>{i > 0 ? ' / ' : ''}<span className={part === populationLabel(item.population) ? 'gx-nocase' : undefined}>{part}</span></span>
-          ))}
-        </p>
-        <p className="gx-line">{voteCountLabel(item.netVotes)}</p>
+        <p className="sg-card-meta">{meta.join(', ')}</p>
         {(item.curated || item.unlisted || aliveness !== null) && (
           <p className="gx-line">
             {[
@@ -143,7 +141,6 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
           <Button variant="ghost" size="sm" onClick={onShare} title="Share this dossier">
             {shared ? 'Copied' : 'Share'}
           </Button>
-          <span>{formatDate(item.updatedAt || item.publishedAt)}</span>
         </div>
       </div>
     </li>

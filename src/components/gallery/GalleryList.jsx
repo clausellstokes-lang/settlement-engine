@@ -6,7 +6,7 @@ import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { activeFilterCount } from './galleryUtils.js';
 import GalleryListCard from './GalleryListCard.jsx';
-import GallerySidebar from './GallerySidebar.jsx';
+import GallerySidebar, { appliedValues } from './GallerySidebar.jsx';
 import { GalleryCountLine, GalleryFindFields } from './GalleryTopbar.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 
@@ -80,10 +80,18 @@ export default function GalleryList({
       <div className="gx-browse">
         {!folded && <GallerySidebar form="side" {...filterProps} />}
         <div className="gx-results">
+          {/* The applied line (RULED-1 G6): "Filters: <the applied values>", with "Clear all" as its own button in
+              place of the filter box's "Clear" (it clears what that did: the filters, not the search or the sort). */}
           {active > 0 && (
             <p className="sg-applied">
+              <span>
+                {'Filters: '}
+                {appliedValues(filters).map((v, i) => (
+                  <span key={v.key}>{i > 0 ? ', ' : ''}<span className={v.cased ? 'gx-cap' : undefined}>{v.label}</span></span>
+                ))}
+              </span>
               <Button variant="ghost" size="sm" onClick={clearFilters} aria-label={`Clear all ${active} active filters`} style={LINK}>
-                Clear
+                Clear all
               </Button>
             </p>
           )}
