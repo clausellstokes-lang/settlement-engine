@@ -967,3 +967,28 @@ and `ffmpeg-1011`, then `PLAYWRIGHT_BROWSERS_PATH=<dir> sh scripts/gate-tail.sh 
 e2e/pinned-footer.spec.js --project=chromium -g "<name>" --trace off --reporter=line`.
 WHAT A PAGE LANE DOES NEXT: Create's forms may take the wash once (a) to (c), (i) and (iii) stand and the named case is
 green on the join; until then a page lane follows items 10 and 11 and gives `<main>` and its wrapper no stacking context.
+
+## SITE-GROUND 7
+
+`git rev-parse HEAD` at the seat's start: 38a60c45addce3823e5cdd499b77629799a07cdc (the remote lane's tip; the
+container's checkout stood at 91ebd67cf and was fast-forwarded to it, the tree clean). The lane's one writer from
+2026-12-08 23:27 UTC.
+
+### UNIT 1: THE JOIN MERGED; THE NAMED CASE RED, THEN GREEN
+
+THE JOIN: `lane/fourth-join-2026-12-06` at 5d8f21c642 (it holds the build reds' cures, 8a11d9a605, and the locator's
+re-point, 057d844dc). Merged without a conflict: 6d9a8461bb (7 files from the join: the named case's helper, the
+landing fixture's generator, settlementContentRuntime.js, silentFamilyRenders.test.jsx and three STATE files).
+STEP 9 ON THE MERGE: the join changed neither `WASH_NAMES` nor `VIEW_GROUNDS` (pageBackgrounds.js is not in the
+merge's diff), so every lane's entries stand as this lane had them; `node scripts/generate-wash-outlines.mjs --check`:
+OK, 6 outlines (terms, privacy, first-hundred, about, roadmap, guide).
+THE NAMED CASE, as the join holds it ('the generation reveal covers the in-flow phone footer; the desktop band shows
+over it like the header'), the spec not edited:
+RED on the merged tree with the cure's hunk of `siteWash.css` (ffe61c76e) reverted by `git apply -R` in a scratch
+worktree (detached, nothing committed there, deleted after): line 657, expected `{ inView: true, reveal: true, terms:
+false }`, received `reveal: false, terms: true` (the footer's Terms painted over the reveal). GREEN at the merge.
+THE ARM ('on a washed page every fixed layer is painted against the shell ...'): GREEN at the merge; RED on the same
+scratch worktree (line 744, the differing cells show the washed winner).
+By name, the seven files (viewGrounds, viewPages, pageBackgrounds, washOutlines, washWrapper, viewPageGround,
+siteGrammarSheet): 7 files, 390 passed, 2 skipped (392). The 2 skipped are siteGrammarSheet's two cases that read a
+production build's `dist/` (none in this container at that hour); they run in unit 2 after the build.
