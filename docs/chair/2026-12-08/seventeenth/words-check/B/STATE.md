@@ -129,8 +129,49 @@ STRAIGHT apostrophe (L1, RULED-5.md:30's straight copied); TermsPage.jsx printed
 kinds at the tip. (The builder's STATE kept "the ruled straight one" on the legal lines on purpose; T-38 rules the
 table's kind notation. The Terms are pinned character for character: a cure re-pins them.)
 
-## NEXT: PART 3, then PART 4, THE RETIREMENT, PART 5 (prompt point 3, in that order)
+## PART 3, CLOSED. Word: NO FIND
+
+`tools/part3.mjs` (run twice, equal): `node docs/chair/2026-12-08/seventeenth/words-check/B/tools/part3.mjs <words-dir>
+<frame-dir> docs/chair/2026-12-08/seventeenth/words-build 7e8993ff8f <out-dir>`. Tables: `P3-rows-mine.tsv`,
+`P3-status-read.tsv`.
+
+(a) THE LANE'S ROWS, MY LIST: every row of every table (PAGE-*, PLEDGES, NOT-AI, KILL-LIST, SIGNS-*, the frame tables)
+naming one of lane B's 37 files (those ROWS-B names and the lane's changed files): 414; 338 held by ROWS-B; 76 not,
+read by their cells: other pages' rows naming a shared file (en.js, footer.js, routes.js, seo.js, AppViews.jsx; the
+mails' emailTemplates.js = server text; Pricing's FounderTile: HC10, HC14; the frame's FE, NF, LO, E, T1 rows; NOT-AI
+rows 1 to 4; SIGNS rows; GL, RN, DS, LB, PR2), the tables' own head and summary rows (PAGE-about:11-15, PAGE-account:13-23,
+PLEDGES:15-19, NOT-AI's KEEP lists at :46-79, re-ruled by RULED-2 AI-0 and AI-1; PAGE-legal's X rows, comparisons that
+point at built rows), and rows the STATE holds under another name (HC13; C6 by RULED-6; V1 in parts/GUIDE.md; SH1 and
+RF21; PLEDGES:157-160 = the retirement; L3 = POLICY_VERSION, for the owner; the G rows, for the owner). None is a row of
+the lane's pages that the STATE does not hold.
+
+(b) THE BUILDER'S STATUSES AT THE TIP: 99 rows in `parts/*.md` marked STANDING, KEPT, NOT BUILT, MOVED, HELD, STOP,
+SUPERSEDED or CUT. By script: 25 STANDING found, 19 SUPERSEDED and 1 CUT gone as they say, 4 NOT BUILT whose old stands.
+The rest read by hand at the tip (CONFIRMED): B1-2 (`aboutSchematics.jsx:18` LOOP), X-f (`FoundersRoll.jsx:41`), N0 and
+N6 (`SECTION_BLURBS` stands), P2s3 ("Set as Neighbour" `HowToUse.jsx:303`), P3 (`:310`), P1s2 STOP (old words `:290`),
+SH1 (stands) as the STATE says; C-h's "THE COVENANT" survives only in a comment (`AboutManifesto.jsx:16`), not printed;
+S1 to S5 titles new at `routes.js:153-163` (STANDING by wave 0's P30, as STATE says); S21 `en.js:258`; MOVED S23, S24
+(`en.js:224` "reset link"), S27 (`en.js:296` "a new one") as STATE says; the KEPT rows: no changed string maps to any
+(by P1-strings) except rows later built (P2p, LW3, P2s3's verb). Rows parts/ABOUT.md and parts/GUIDE.md mark "NOT
+BUILT, STOPPED ON A REGISTER" (B2-6, M2, M5, M8, C1, P1s1, P1s3, P2t, RF16, PT3, SY7) are BUILT by T-31 (parts/T31.md),
+which the STATE says. BM1 to BM9 (left for a successor): not in this lane's diff (prompt point 4: built on another
+lane): passed on.
+
+PART 1'S TABLE, FOUR WEAK MAPS FOUND (no find: each string has its row): `HowToUse.jsx` -292 "Open" is P1s1's (mapped
+P2s4), -472 'Edit Names' is RF20 cut (RULED-3.md:101; mapped P3), -480 'World Map' is RF23 built ("The Realm's map",
+`:473`; mapped P3), -482 'tab.' is RF25's (mapped P3); `en.js` -744 'Save it' is VL3 cut (mapped FQ10); `seo.js` -96/+96
+map to the legal S2 (RULED-5), not the sign-in title S2. The script's word-overlap maps on strings of one or two words
+are not all checked: 459 maps stand as the script made them, the ones read by hand named here.
+
+## NEXT: PART 4, then THE RETIREMENT, then PART 5 (prompt point 3)
+
+Part 4: every changed line under `tests` and `e2e` (`git diff 1aeee92d6a 7e8993ff8f -- tests e2e`) is the pin of a
+changed string, a register row, or listed; baselines' figures before and after (the STATE names: phoneChromeFloor's
+live-route floor 28 to 26; About's 7 to 6; /about/guide's 13 to 9; presumedThings register 4,625 to 4,622 then T-31's
+shrink; negativeAssertionAnchor rows); a test deleted, skipped or loosened is a FIND. The retirement: prompt point 3(4),
+with the three route tests by name through `sh scripts/gate-tail.sh npx vitest run <file>`. Part 5: the rows given by
+message (STATE: T-29's S34 line is a handoff ruling; BM rows are not this lane's), one table.
 
 ## CLOSE
 
-WORDS CHECK B2 at part 2's close (parts 1 and 2 CLOSED; F6 the one find standing). Next: part 3.
+WORDS CHECK B2 STOP 4 (parts 1, 2 and 3 CLOSED; F6 the one find standing; next: part 4, the retirement, part 5).

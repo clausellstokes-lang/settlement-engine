@@ -1,0 +1,100 @@
+part	line	ruling	row	where	status	cell that must stand	found at tip
+ABOUT.md	39	RULED-2	H3	`AboutWhatThisIs.jsx:41` (eyebrow)	STANDING (kept)	What this is	yes
+ABOUT.md	40	RULED-2	H4	`AboutWhatThisIs.jsx:42` (the h1)	STANDING (kept)	A settlement that remembers what your players did to it.	yes
+ABOUT.md	42	RULED-2	B1-0	`logo.js:101` printed by `HouseColophon.jsx:49`, mounted at `AboutManifesto.jsx:123` (the motto under the seal)	STANDING (kept); "State, never fate" LISTED for the owner (R	State, never fate	yes
+ABOUT.md	44	RULED-2	B1-2	`aboutSchematics.jsx:18`, `:59` (the loop's stations and their numbers)	STANDING (kept)	Engine · Dossier · Maps · AI · Play, numbered 1 to 5	NO
+ABOUT.md	45	RULED-2	B1-3	`aboutSchematics.jsx:44` (the label on the return arc)	STANDING (kept)	play sets the next constraints	yes
+ABOUT.md	46	RULED-2	B1-4	`aboutSchematics.jsx:35` (alt text)	STANDING (kept)	The loop: the engine derives the dossier, the dossier draws the maps, the AI narrates from that state, play feeds new constraints back to the engine.	yes
+ABOUT.md	50	RULED-2	B2-1	`AboutManifesto.jsx:144-148`	STANDING (kept)	Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is over. Here, the mill has no grain to tu	yes
+ABOUT.md	57	RULED-2	B2-6	`AboutManifesto.jsx:183-187`	NOT BUILT: STOP on the row. The paragraph is banked by its t	Sometimes what comes out is not what you pictured. You imagined a cathedral town; the constraints gave you a garrison and a black market. That is not the tool a	NO
+ABOUT.md	61	RULED-2	T-2	`AboutManifesto.jsx:209-214`	STANDING (kept)	It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the watch, and each has a named person in i	yes
+ABOUT.md	62	RULED-2	T-3	`AboutManifesto.jsx:217-220`	STANDING (kept)	Hand them the town itself. A private link opens the players’ own page: the town as a visitor would know it, its trade, its services, who governs, the faces wort	yes
+ABOUT.md	64	RULED-2	C-e	`AboutManifesto.jsx:228` (eyebrow)	SUPERSEDED by RULED-4 (the band goes): built there	Structural promises	gone, as it says
+ABOUT.md	65	RULED-2	C-h	`AboutManifesto.jsx:228` (h2)	SUPERSEDED by RULED-4 (the band goes): built there	The covenant	STILL PRINTS (yes)
+ABOUT.md	66	RULED-2	C-0	`AboutManifesto.jsx:230-232`	SUPERSEDED by RULED-4 (the band goes): built there	These are not intentions. They are things the architecture cannot do, each with the mechanism that forbids it and a receipt you can open. Where a promise is str	gone, as it says
+ABOUT.md	67	RULED-2	C1-c	`AboutManifesto.jsx:235`	SUPERSEDED by RULED-4 (the band goes): built there	The same seed can never yield a different world.	gone, as it says
+ABOUT.md	68	RULED-2	C1-m	`AboutManifesto.jsx:236`	SUPERSEDED by RULED-4 (the band goes): built there	Every change flows through one deterministic tick. There is no wall-clock input and no hidden re-roll, so a world cannot drift behind your back between sessions	gone, as it says
+ABOUT.md	69	RULED-2	C1-r	`AboutManifesto.jsx:237`	SUPERSEDED by RULED-4 (the band goes): built there	The landing page forges the exact same town ({Cnocby}) every time, and a drift-gated replay test fails the build if that town ever changes. You can run it yours	gone, as it says
+ABOUT.md	70	RULED-2	C2-c	`AboutManifesto.jsx:240`	SUPERSEDED by RULED-4 (the band goes): built there	The AI can never write to your world’s canon.	gone, as it says
+ABOUT.md	71	RULED-2	C2-m	`AboutManifesto.jsx:241`	SUPERSEDED by RULED-4 (the band goes): built there	Canon changes are made only by the deterministic engine, through a registry of named operations. The AI reads that state and proposes prose; it has no operation	gone, as it says
+ABOUT.md	73	RULED-2	C3-c	`AboutManifesto.jsx:245`	SUPERSEDED by RULED-4 (the band goes): built there	No change can happen without leaving a receipt.	gone, as it says
+ABOUT.md	74	RULED-2	C3-m	`AboutManifesto.jsx:246`	SUPERSEDED by RULED-4 (the band goes): built there	Each operation carries a receipt reference and, where it is reversible, an undo token. The chronicle that writes itself is derived from those receipts, so it ca	gone, as it says
+ABOUT.md	75	RULED-2	C3-r	`AboutManifesto.jsx:247`	SUPERSEDED by RULED-4 (the band goes): built there	The operation registry lists all {158} operations ({6} of them canon-class), each with the receipt it leaves and whether it can be undone.	gone, as it says
+ABOUT.md	76	RULED-2	C4-c	`AboutManifesto.jsx:250`	SUPERSEDED by RULED-4 (the band goes): built there	Your world can never be locked inside this tool.	gone, as it says
+ABOUT.md	77	RULED-2	C4-m	`AboutManifesto.jsx:251`	SUPERSEDED by RULED-4 (the band goes): built there	Worlds export as print-ready PDFs, virtual-tabletop maps, and structured data. Exports you download are yours permanently. If you cancel, your saved settlements	gone, as it says
+ABOUT.md	78	RULED-2	C4-r	`AboutManifesto.jsx:252`	SUPERSEDED by RULED-4 (the band goes): built there	Downgrade retention is pinned to the database itself: saved settlements stay retrievable for {3} months after a downgrade (source: migration 023), and downloade	gone, as it says
+ABOUT.md	79	RULED-2	C5-c	`AboutManifesto.jsx:255`	SUPERSEDED by RULED-4 (the band goes): built there	The engine can never resolve a named character’s fate.	gone, as it says
+ABOUT.md	80	RULED-2	C5-m	`AboutManifesto.jsx:256`	SUPERSEDED by RULED-4 (the band goes): built there	The simulation moves world-level state: economies, institutions, the powers and who holds them. It deliberately stops at the threshold of a named person’s story	gone, as it says
+ABOUT.md	81	RULED-2	C5-r	`AboutManifesto.jsx:257`	SUPERSEDED by RULED-4 (the band goes): built there	Even when a settlement dies, the engine records that its last residents disperse with their fates unresolved. It kills no named character, ever, a rule enforced	gone, as it says
+ABOUT.md	82	RULED-2	C6-c	`AboutManifesto.jsx:260`	SUPERSEDED by RULED-4 (the band goes): built there	The maps can never show a world the engine doesn’t hold.	gone, as it says
+ABOUT.md	83	RULED-2	C6-m	`AboutManifesto.jsx:261`	SUPERSEDED by RULED-4 (the band goes): built there	Every map renders from the same simulated state as the dossier. The engraved plates are drawn from the town’s real geometry: no invented distances, no decorativ	gone, as it says
+ABOUT.md	84	RULED-2	C6-r	`AboutManifesto.jsx:262`	SUPERSEDED by RULED-4 (the band goes): built there	The landing’s frozen map plates are drift-gated replays of the fixture town’s own geometry; the plate test fails the build if a plate stops matching the town it	gone, as it says
+ABOUT.md	85	RULED-2	C-1	`AboutManifesto.jsx:265-266`	CUT with the band (RULED-4); the line stays LISTED for the o	Built and run by one person. The economics that keep that promise keepable are laid out plainly on the Founders page and in pricing.	gone, as it says
+ABOUT.md	87	RULED-2	M-h	`AboutManifesto.jsx:271` (h2)	STANDING (kept)	One tick, in dependency order	yes
+ABOUT.md	94	RULED-2	M2-h	`AboutManifesto.jsx:290` (h3)	STANDING (kept)	Sliders shift probability; supply chains create fragility	yes
+ABOUT.md	95	RULED-2	M2	`AboutManifesto.jsx:291-295`	NOT BUILT: STOP on the row. The paragraph is banked by its t	The five priority sliders don’t guarantee institutions. They shift their probability and interact, so a high-Religion, low-Magic town tips toward heresy suppres	NO
+ABOUT.md	96	RULED-2	M3-h	`AboutManifesto.jsx:297` (h3)	STANDING (kept)	Magic can stand in for a broken supply chain	yes
+ABOUT.md	99	RULED-2	M4	`AboutManifesto.jsx:305-309`	STANDING (kept)	You don’t set how prosperous a town is. It falls out of export volume and value, the number of income sources, trade access, how complete the supply chains are,	yes
+ABOUT.md	100	RULED-2	M5-h	`AboutManifesto.jsx:311` (h3)	STANDING (kept)	Stresses compound into new conditions	yes
+ABOUT.md	101	RULED-2	M5	`AboutManifesto.jsx:312-315`	NOT BUILT: STOP on the row. The paragraph is banked by its t	Two stresses together make a third, named thing. Famine in a politically fractured town isn’t only scarcity. It is food distribution contested by powers, which 	NO
+ABOUT.md	102	RULED-2	M6-h	`AboutManifesto.jsx:317` (h3)	STANDING (kept)	Who your neighbour is changes the economy	yes
+ABOUT.md	103	RULED-2	M6	`AboutManifesto.jsx:318-321`	STANDING (kept)	A settlement is shaped by its neighbour before its own institutions are even chosen. A trade partner skews production toward complementary exports; a rival supp	yes
+ABOUT.md	107	RULED-2	M8	`AboutManifesto.jsx:327-335`	NOT BUILT: STOP on the row. The paragraph is banked by its t	Once a campaign advances, {16} live causal variables sit under every settlement (food security, public legitimacy, defense readiness, criminal opportunity, and 	PART
+ABOUT.md	108	RULED-2	M9-h	`AboutManifesto.jsx:337` (h3)	STANDING (kept)	Every change carries a why-trace	yes
+ABOUT.md	117	RULED-2	X-h	`AboutManifesto.jsx:379` (h2)	STANDING (kept)	Examine it thoroughly	yes
+ABOUT.md	118	RULED-2	X-1a	`AboutManifesto.jsx:381-382`	STANDING (kept); LISTED for the owner (who made the site)	This is a tool built by one person for people who take their worlds seriously, and it is built to be inspected.	yes
+ABOUT.md	120	RULED-2	X-d1	`ForgeExactDemo.jsx:69`	STANDING (kept)	See it for yourself	yes
+ABOUT.md	122	RULED-2	X-d3	`ForgeExactDemo.jsx:77` (button)	STANDING (kept)	Forge this exact town	yes
+ABOUT.md	123	RULED-2	X-f	`FoundersRoll.jsx:120-125` (prints only when a founder has opted in; nothing today, PLAUSIBLE)	STANDING (kept)	The founders. With gratitude to the founders who backed the earliest maps.	NO
+ABOUT.md	124	RULED-2	K-h	`CompareSection.jsx:68` (h2)	STANDING (kept)	How SettlementForge compares	yes
+ABOUT.md	148	RULED-4	C1	new, after the caption	NOT BUILT: STOP on the row. "is forged" / "forge it" is a ne	(C1-r: The landing page forges the exact same town ({Cnocby}) every time, ...)	no file named
+ABOUT.md	151	RULED-4	RULED-4	C6	HELD by RULED-4; RULED-6 narrows it	new	no file named
+ABOUT.md	154	RULED-4	the motto	`logo.js:101`	STANDING; LISTED for the owner ("never")	State, never fate	yes
+GUIDE.md	36	N0	N0	H:133-151	NOT BUILT: a list in place of the boxes is a layout change (	(five boxes)	nothing to look for
+GUIDE.md	40	N4, N5, N7	N4, N5, N7		KEPT	Reference; Frequently asked questions; Sections of this guide	no file named
+GUIDE.md	41	N6	N6	H:105-111 `SECTION_BLURBS`	NOT BUILT: rides N0 (the roadmap replaces the boxes with the	the five lines under the boxes	no file named
+GUIDE.md	44	Q3, Q4	Q3, Q4	H:250-251	KEPT		nothing to look for
+GUIDE.md	49	Q9, Q10	Q9, Q10		KEPT		no file named
+GUIDE.md	53	V2b	V2b		STANDING (commit 1)		no file named
+GUIDE.md	55	V4a	V4a		STANDING (commit 1)		no file named
+GUIDE.md	61	P1s1	P1s1	H:289	NOT BUILT, STOPPED ON A REGISTER: the new line is a fresh hi	Open Institution Configuration to force or exclude ...	NO
+GUIDE.md	62	P1s2	P1s2	H:290	NOT BUILT, STOPPED ON A REGISTER: the new line is a fresh hi	Apply Stress Conditions (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify ...	NO
+GUIDE.md	63	P1s3	P1s3	H:291	NOT BUILT, STOPPED ON A REGISTER: the new line is a fresh hi	Famine + Political Fracture means food distribution is contested by powers, not just scarce.	NO
+GUIDE.md	66	P2p, P2s2, P2s4, P2s5	P2p, P2s2, P2s4, P2s5		KEPT ("Edit Names" prints, `SettlementDetail.jsx`)		no file named
+GUIDE.md	68	P2s3	P2s3	H:303	NOT BUILT: no control prints "Set as Neighbour" or a like na	... click Set as Neighbour on a saved settlement ...	NO
+GUIDE.md	69	P2t	P2t	H:306	NOT BUILT, STOPPED ON A REGISTER: the new line is a fresh hi	Relationship types matter mechanically. A Rival crowds ...	NO
+GUIDE.md	70	P3	P3	H:311-324	NOT BUILT, A DOOR ROW: the block carries two Realm marks (do	the block "Managing Saved Settlements & Campaigns"	NO
+GUIDE.md	71	P3m	P3m	H Reference "Export PDF"	NOT BUILT: it moves only with P3's cut		no file named
+GUIDE.md	72	L0	L0	H:552-554	KEPT		nothing to look for
+GUIDE.md	73	B5	B5		STANDING (commit 1)		no file named
+GUIDE.md	80	F6b	F6b		STANDING (commit 1)		no file named
+GUIDE.md	82	F8a	F8a		STANDING (commit 1)		no file named
+GUIDE.md	92	LW3, PT1, PT2	LW3, PT1, PT2		KEPT		no file named
+GUIDE.md	93	PT3	PT3	LW:179-180	NOT BUILT, STOPPED ON A REGISTER: the new line is a fresh hi	... Here a dark cult is overtaking the old church.	no file named
+GUIDE.md	100	VL4, VL6, VL7, VL9, VL10	VL4, VL6, VL7, VL9, VL10		KEPT		no file named
+GUIDE.md	104	VL12, SY9	VL12, SY9		KEPT (withheld while the Realm is closed)	See what the Realm unlocks; See the Realm	no file named
+GUIDE.md	113	SY7	SY7	en `aboutLiving.systems.chronicle`	NOT BUILT, STOPPED ON A RATCHET: the ruled words carry "the 	Every advance writes itself into a scrubbable history of what happened and to whom. The chronicle is derived from the pulse record, not authored separately. It 	no file named
+GUIDE.md	114	SY8	SY8		KEPT	Cartographer	no file named
+GUIDE.md	115	RF1, RF3, RF5, RF8, RF12, RF14, RF17, RF22	RF1, RF3, RF5, RF8, RF12, RF14, RF17, RF22		KEPT		no file named
+GUIDE.md	117	RF4	RF4	H:491-499	NOT BUILT: a door site (custom content, door table row 45; `	... in the Settlement Editor catalog ...	yes
+GUIDE.md	125	RF16	RF16	H:465	NOT BUILT, STOPPED ON A REGISTER: the new line is a fresh hi	Settlement Workflow	NO
+GUIDE.md	133	FQ0, FQ2, FQ4, FQ6, FQ8, FQ10, FQ12	FQ0, FQ2, FQ4, FQ6, FQ8, FQ10, FQ12		KEPT		no file named
+GUIDE.md	136	FQ5	FQ5	en `accountFaq.cancelAnytime.a`	KEPT (the owner answered: his portal is set that way)		no file named
+GUIDE.md	140	FQ13	FQ13		STANDING (commit 1)		no file named
+GUIDE.md	147	SH1 on the Guide (RF21)	SH1 on the Guide (RF21)	H:431-437 `SHARE_ENTRY_SENTENCES`	NOT BUILT: the Guide's sentences are pinned word for word to	It stays the same for as long as this settlement exists, and it always shows your latest changes.	no file named
+GUIDE.md	148	RF2 (PLEDGES 7)	RF2 (PLEDGES 7)		STANDING: built by the RULED-3 commit ("can never drift" cut		no file named
+SIGNIN.md	11	S1	S1	`src/lib/routes.js:153`	NOT BUILT here: the tab titles are built in the main lane (r	Sign In	nothing to look for
+SIGNIN.md	12	S2	S2	`routes.js:154`	NOT BUILT here: as S1	Create Your Account	yes
+SIGNIN.md	13	S3	S3	`routes.js:155`	NOT BUILT here: as S1	Reset Password	NO
+SIGNIN.md	14	S4	S4	`routes.js:160`	NOT BUILT here: as S1	Verify Your Email	yes
+SIGNIN.md	15	S5	S5	`routes.js:161`	NOT BUILT here: as S1	Email Confirmed	yes
+SIGNIN.md	19	S9	S9	`en.js:378-380` as placeholders	STANDING: wave 0 already cut them (e083f16187, site-defects 	cut	nothing to look for
+SIGNIN.md	31	S21	S21	`AuthPanel.jsx:213`	STANDING: wave 0 (5dab4333a5, site-defects A, P23) reads `au	Back to sign in	NO
+SIGNIN.md	33	S23	S23	`ResetPasswordPage.jsx:25-30`	MOVED: today "Remembered it? Back to sign in" (5dab4333a5, s	Remembered it? Back to Sign In	read by hand (old: NO)
+SIGNIN.md	34	S24	S24	`en.js:224` (`auth.resetPageSubtitle`)	MOVED: today "We will email you a reset link to set a new pa	We will email you a secure link to set a new password.	read by hand (old: NO)
+SIGNIN.md	37	S27	S27	`en.js:289-297` (`auth.setNew.*`)	MOVED: today "We could not set your password. The reset link	... The recovery link may have expired. Request a fresh one.	read by hand (old: NO)
+SIGNIN.md	38	S28	S28	`en.js:314` (`auth.verify.expired`)	STANDING (a8a6996cd3)	... request a new link.	yes
+SIGNIN.md	39	S29	S29	`en.js:316` (`auth.verify.goSignIn`)	STANDING (5dab4333a5)	Go to sign in	yes
+SIGNIN.md	40	S30	S30	`en.js:374` (`auth.confirm.failed`)	STANDING (a8a6996cd3)	... request a new one.	yes
+T31.md	37	RULED-2	P1s2	H:290	STOP, case (iv): the ruled words read fresh famine and plagu	Apply **Stress Conditions** (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify ...	NO
+T31.md	47	RULED-1	B5	en:1828 (`accountFaq.aiOrSim.a`)	STANDING: built by the Guide's RULED-1 commit (a0f470717c); 	... is a deterministic simulator. Optional Narrative Refinement spends credits to turn the simulation into prose. You can keep the raw output and skip the LLM e	no file named

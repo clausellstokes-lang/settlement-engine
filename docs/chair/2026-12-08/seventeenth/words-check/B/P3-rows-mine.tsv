@@ -1,0 +1,415 @@
+table	line	row	files named	in ROWS-B
+NOT-AI.md	15	1	footer.js	NO
+NOT-AI.md	16	2	en.js	NO
+NOT-AI.md	17	3	en.js footer.js	NO
+NOT-AI.md	18	4	en.js	NO
+NOT-AI.md	19	5	en.js AccountFAQ.jsx	yes
+NOT-AI.md	20	6	emailTemplates.js	yes
+NOT-AI.md	21	7	HandbookVoiced.jsx HowToUse.jsx	yes
+NOT-AI.md	22	8	HandbookVoiced.jsx	yes
+NOT-AI.md	23	9	HowToUse.jsx	yes
+NOT-AI.md	24	10	HowToUse.jsx	yes
+NOT-AI.md	25	11	CompareSection.jsx	yes
+NOT-AI.md	26	12	CompareSection.jsx	yes
+NOT-AI.md	27	13	CompareSection.jsx	yes
+NOT-AI.md	28	14	routes.js seo.js	yes
+NOT-AI.md	29	15	AboutManifesto.jsx	yes
+NOT-AI.md	30	16	AboutManifesto.jsx	yes
+NOT-AI.md	31	17	AboutManifesto.jsx	yes
+NOT-AI.md	36	22	TermsPage.jsx	yes
+NOT-AI.md	46	`en.js:580` (Pricing), second sentence	en.js	NO
+NOT-AI.md	50	`AboutManifesto.jsx:364`; `RegistryHubs.jsx:72`	AboutManifesto.jsx	NO
+NOT-AI.md	51	`AboutManifesto.jsx:240-241` (covenant)	AboutManifesto.jsx	NO
+NOT-AI.md	52	`AboutManifesto.jsx:242` (row 17)	AboutManifesto.jsx	NO
+NOT-AI.md	54	`AboutManifesto.jsx:349-352` (band 5's opening)	AboutManifesto.jsx	NO
+NOT-AI.md	55	`seo.js:83`, `:85` (About's and the Guide's page description)	seo.js	NO
+NOT-AI.md	56	`en.js:1853` (row 5)	en.js	NO
+NOT-AI.md	63	`en.js:1120-1121` (StaleNarrativeModal)	en.js	NO
+NOT-AI.md	79	"You don't describe what you want; you constrain what is possible"	AboutManifesto.jsx HandbookVoiced.jsx HowToUse.jsx	NO
+PAGE-about.md	11	`AboutWhatThisIs.jsx` with `PageHeader`, `AboutManifesto.jsx`, `CompareSection.jsx`	AboutWhatThisIs.jsx AboutManifesto.jsx CompareSection.jsx AppViews.jsx routes.js	NO
+PAGE-about.md	12	`aboutSchematics.jsx`, `HouseColophon.jsx` (the seal and its motto), `ForgeExactDemo.jsx`, `FoundersRoll.jsx`	aboutSchematics.jsx HouseColophon.jsx ForgeExactDemo.jsx FoundersRoll.jsx AboutManifesto.jsx	NO
+PAGE-about.md	13	`AccountFAQ.jsx` (the questions)	AccountFAQ.jsx HowToUse.jsx	NO
+PAGE-about.md	14	`LivingWorldTab.jsx`	LivingWorldTab.jsx HowToUse.jsx	NO
+PAGE-about.md	15	`RoadmapPage.jsx`	RoadmapPage.jsx AppViews.jsx routes.js	NO
+PAGE-about.md	24	H1	routes.js	yes
+PAGE-about.md	25	H2	seo.js	yes
+PAGE-about.md	26	H3	AboutWhatThisIs.jsx	yes
+PAGE-about.md	27	H4	AboutWhatThisIs.jsx	yes
+PAGE-about.md	28	H5	AboutWhatThisIs.jsx	yes
+PAGE-about.md	29	B1-0	logo.js HouseColophon.jsx AboutManifesto.jsx	yes
+PAGE-about.md	30	B1-1	AboutManifesto.jsx ForgeExactDemo.jsx	yes
+PAGE-about.md	31	B1-2	aboutSchematics.jsx	yes
+PAGE-about.md	32	B1-3	aboutSchematics.jsx	yes
+PAGE-about.md	33	B1-4	aboutSchematics.jsx	yes
+PAGE-about.md	34	B1-5	AboutManifesto.jsx	yes
+PAGE-about.md	35	B2-e	AboutManifesto.jsx	yes
+PAGE-about.md	36	B2-h	AboutManifesto.jsx	yes
+PAGE-about.md	37	B2-1	AboutManifesto.jsx	yes
+PAGE-about.md	38	B2-2a	AboutManifesto.jsx	yes
+PAGE-about.md	39	B2-2b	AboutManifesto.jsx	yes
+PAGE-about.md	40	B2-q	AboutManifesto.jsx	yes
+PAGE-about.md	41	B2-3	AboutManifesto.jsx	yes
+PAGE-about.md	42	B2-4	AboutManifesto.jsx	yes
+PAGE-about.md	43	B2-5	AboutManifesto.jsx	yes
+PAGE-about.md	44	B2-6	AboutManifesto.jsx	yes
+PAGE-about.md	45	T-e	AboutManifesto.jsx	yes
+PAGE-about.md	46	T-h	AboutManifesto.jsx	yes
+PAGE-about.md	47	T-1	AboutManifesto.jsx	yes
+PAGE-about.md	48	T-2	AboutManifesto.jsx	yes
+PAGE-about.md	49	T-3	AboutManifesto.jsx	yes
+PAGE-about.md	50	T-4	AboutManifesto.jsx	yes
+PAGE-about.md	51	C-e	AboutManifesto.jsx	yes
+PAGE-about.md	52	C-h	AboutManifesto.jsx	yes
+PAGE-about.md	53	C-0	AboutManifesto.jsx	yes
+PAGE-about.md	54	C1-c	AboutManifesto.jsx	yes
+PAGE-about.md	55	C1-m	AboutManifesto.jsx	yes
+PAGE-about.md	56	C1-r	AboutManifesto.jsx	yes
+PAGE-about.md	57	C2-c	AboutManifesto.jsx	yes
+PAGE-about.md	58	C2-m	AboutManifesto.jsx	yes
+PAGE-about.md	59	C2-r	AboutManifesto.jsx	yes
+PAGE-about.md	60	C3-c	AboutManifesto.jsx	yes
+PAGE-about.md	61	C3-m	AboutManifesto.jsx	yes
+PAGE-about.md	62	C3-r	AboutManifesto.jsx	yes
+PAGE-about.md	63	C4-c	AboutManifesto.jsx	yes
+PAGE-about.md	64	C4-m	AboutManifesto.jsx	yes
+PAGE-about.md	65	C4-r	AboutManifesto.jsx	yes
+PAGE-about.md	66	C5-c	AboutManifesto.jsx	yes
+PAGE-about.md	67	C5-m	AboutManifesto.jsx	yes
+PAGE-about.md	68	C5-r	AboutManifesto.jsx	yes
+PAGE-about.md	69	C6-c	AboutManifesto.jsx	yes
+PAGE-about.md	70	C6-m	AboutManifesto.jsx	yes
+PAGE-about.md	71	C6-r	AboutManifesto.jsx	yes
+PAGE-about.md	72	C-1	AboutManifesto.jsx	yes
+PAGE-about.md	73	M-e	AboutManifesto.jsx	yes
+PAGE-about.md	74	M-h	AboutManifesto.jsx	yes
+PAGE-about.md	75	M-d	aboutSchematics.jsx	yes
+PAGE-about.md	76	M-a	aboutSchematics.jsx	yes
+PAGE-about.md	77	M-c	AboutManifesto.jsx	yes
+PAGE-about.md	78	M-0	AboutManifesto.jsx	yes
+PAGE-about.md	79	M1-h	AboutManifesto.jsx	yes
+PAGE-about.md	80	M1	AboutManifesto.jsx	yes
+PAGE-about.md	81	M2-h	AboutManifesto.jsx	yes
+PAGE-about.md	82	M2	AboutManifesto.jsx	yes
+PAGE-about.md	83	M3-h	AboutManifesto.jsx	yes
+PAGE-about.md	84	M3	AboutManifesto.jsx	yes
+PAGE-about.md	85	M4-h	AboutManifesto.jsx	yes
+PAGE-about.md	86	M4	AboutManifesto.jsx	yes
+PAGE-about.md	87	M5-h	AboutManifesto.jsx	yes
+PAGE-about.md	88	M5	AboutManifesto.jsx	yes
+PAGE-about.md	89	M6-h	AboutManifesto.jsx	yes
+PAGE-about.md	90	M6	AboutManifesto.jsx	yes
+PAGE-about.md	91	M7-h	AboutManifesto.jsx	yes
+PAGE-about.md	92	M7	AboutManifesto.jsx	yes
+PAGE-about.md	93	M8-h	AboutManifesto.jsx	yes
+PAGE-about.md	94	M8	AboutManifesto.jsx	yes
+PAGE-about.md	95	M9-h	AboutManifesto.jsx	yes
+PAGE-about.md	96	M9	AboutManifesto.jsx	yes
+PAGE-about.md	97	AI-e	AboutManifesto.jsx	yes
+PAGE-about.md	98	AI-h	AboutManifesto.jsx	yes
+PAGE-about.md	99	AI-0	AboutManifesto.jsx	yes
+PAGE-about.md	100	AI-1	AboutManifesto.jsx	yes
+PAGE-about.md	101	AI-2a	AboutManifesto.jsx	yes
+PAGE-about.md	102	AI-2b	AboutManifesto.jsx	yes
+PAGE-about.md	103	X-e	AboutManifesto.jsx	yes
+PAGE-about.md	104	X-h	AboutManifesto.jsx	yes
+PAGE-about.md	105	X-1a	AboutManifesto.jsx	yes
+PAGE-about.md	106	X-1b	AboutManifesto.jsx	yes
+PAGE-about.md	107	X-d1	ForgeExactDemo.jsx	yes
+PAGE-about.md	108	X-d2	ForgeExactDemo.jsx	yes
+PAGE-about.md	109	X-d3	ForgeExactDemo.jsx	yes
+PAGE-about.md	110	X-f	FoundersRoll.jsx	yes
+PAGE-about.md	111	K-h	CompareSection.jsx	yes
+PAGE-about.md	112	K-0r	CompareSection.jsx	yes
+PAGE-about.md	113	K-0	CompareSection.jsx	yes
+PAGE-about.md	114	K-1	CompareSection.jsx	yes
+PAGE-about.md	115	K-2h	CompareSection.jsx	yes
+PAGE-about.md	116	K-2	CompareSection.jsx	yes
+PAGE-about.md	117	K-3h	CompareSection.jsx	yes
+PAGE-about.md	118	K-3	CompareSection.jsx	yes
+PAGE-about.md	119	K-4r	CompareSection.jsx	yes
+PAGE-about.md	120	K-4	CompareSection.jsx	yes
+PAGE-about.md	171	H2	seo.js	yes
+PAGE-about.md	172	C-1	AboutManifesto.jsx	yes
+PAGE-about.md	173	X-1a	AboutManifesto.jsx	yes
+PAGE-account-2.md	65	D15 (AC3)	PrivacyPage.jsx	NO
+PAGE-account-2.md	87	AC8	en.js	NO
+PAGE-account-2.md	102	ML1	emailTemplates.js	NO
+PAGE-account-2.md	103	ML2	emailTemplates.js	NO
+PAGE-account-2.md	104	ML3	emailTemplates.js	NO
+PAGE-account-3.md	56	AC8, `src/copy/en.js:329`, `:347`	en.js	NO
+PAGE-account-3.md	58	C6, About (`src/components/howto/AboutManifesto.jsx:261`)	AboutManifesto.jsx	NO
+PAGE-account.md	13	Sign in	routes.js SignInPage.jsx AuthPanel.jsx	NO
+PAGE-account.md	14	Register	routes.js RegisterPage.jsx AuthPanel.jsx	NO
+PAGE-account.md	15	The sign-in dialog	AuthPanel.jsx	NO
+PAGE-account.md	16	Reset a password	routes.js ResetPasswordPage.jsx	NO
+PAGE-account.md	18	A link sent by mail	AuthPanel.jsx	NO
+PAGE-account.md	19	Verify an address	routes.js	NO
+PAGE-account.md	20	Address confirmed	routes.js	NO
+PAGE-account.md	21	Account	routes.js	NO
+PAGE-account.md	23	The mails	emailTemplates.js	NO
+PAGE-account.md	31	S1	routes.js	yes
+PAGE-account.md	32	S2	routes.js RegisterPage.jsx	yes
+PAGE-account.md	33	S3	routes.js ResetPasswordPage.jsx	yes
+PAGE-account.md	34	S4	routes.js en.js	yes
+PAGE-account.md	35	S5	routes.js en.js	yes
+PAGE-account.md	36	S6	en.js SignInPage.jsx	yes
+PAGE-account.md	37	S7	en.js AuthPanel.jsx	yes
+PAGE-account.md	38	S8	en.js AuthPanel.jsx	yes
+PAGE-account.md	39	S9	en.js AuthPanel.jsx	yes
+PAGE-account.md	40	S10	en.js	yes
+PAGE-account.md	41	S11	en.js	yes
+PAGE-account.md	42	S12	en.js AuthPanel.jsx	yes
+PAGE-account.md	43	S13	SignInPage.jsx AuthPanel.jsx	yes
+PAGE-account.md	44	S14	SignInPage.jsx	yes
+PAGE-account.md	45	S15	en.js AuthPanel.jsx authUI.jsx	yes
+PAGE-account.md	46	S16	authUI.jsx	yes
+PAGE-account.md	47	S17	en.js	yes
+PAGE-account.md	48	S18	en.js	yes
+PAGE-account.md	49	S19	en.js	yes
+PAGE-account.md	50	S20	AuthPanel.jsx	yes
+PAGE-account.md	51	S21	AuthPanel.jsx en.js	yes
+PAGE-account.md	52	S22	RegisterPage.jsx	yes
+PAGE-account.md	53	S23	ResetPasswordPage.jsx	yes
+PAGE-account.md	54	S24	en.js ResetPasswordPage.jsx	yes
+PAGE-account.md	55	S25	en.js	yes
+PAGE-account.md	56	S26	en.js	yes
+PAGE-account.md	57	S27	en.js	yes
+PAGE-account.md	58	S28	en.js	yes
+PAGE-account.md	59	S29	en.js	yes
+PAGE-account.md	60	S30	en.js	yes
+PAGE-account.md	61	S31	en.js	yes
+PAGE-account.md	62	S32	en.js	yes
+PAGE-account.md	63	S33	en.js AuthPanel.jsx	yes
+PAGE-account.md	64	S34	AuthPanel.jsx en.js	yes
+PAGE-account.md	72	M1	emailTemplates.js	yes
+PAGE-account.md	73	M2	emailTemplates.js	yes
+PAGE-account.md	74	M3	emailTemplates.js	yes
+PAGE-account.md	75	M4	emailTemplates.js	yes
+PAGE-account.md	76	M5	emailTemplates.js	yes
+PAGE-account.md	77	M6	emailTemplates.js	yes
+PAGE-account.md	78	M7	emailTemplates.js	yes
+PAGE-account.md	79	M8	emailTemplates.js	yes
+PAGE-account.md	80	M9	emailTemplates.js	yes
+PAGE-account.md	81	M10	emailTemplates.js	yes
+PAGE-account.md	82	M11	emailTemplates.js	yes
+PAGE-guide-2.md	17	LW1	en.js LivingWorldTab.jsx	yes
+PAGE-guide-2.md	18	LW2	en.js LivingWorldTab.jsx	yes
+PAGE-guide-2.md	19	LW3	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	20	PT1	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	21	PT2	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	22	PT3	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	23	PT4	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	24	PT5	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	25	PT6	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	26	VL1	en.js LivingWorldTab.jsx	yes
+PAGE-guide-2.md	27	VL2	en.js	yes
+PAGE-guide-2.md	28	VL3	en.js	yes
+PAGE-guide-2.md	29	VL4	en.js	yes
+PAGE-guide-2.md	30	VL5	en.js HowToUse.jsx tierFacts.js	yes
+PAGE-guide-2.md	31	VL6	en.js	yes
+PAGE-guide-2.md	32	VL7	en.js	yes
+PAGE-guide-2.md	33	VL8	en.js	yes
+PAGE-guide-2.md	34	VL9	en.js	yes
+PAGE-guide-2.md	35	VL10	en.js	yes
+PAGE-guide-2.md	36	VL11	en.js	yes
+PAGE-guide-2.md	37	VL12	en.js	yes
+PAGE-guide-2.md	38	SY0	en.js LivingWorldTab.jsx	yes
+PAGE-guide-2.md	39	SY1	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	40	SY2	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	41	SY3	en.js	yes
+PAGE-guide-2.md	42	SY4	en.js HowToUse.jsx	yes
+PAGE-guide-2.md	44	SY5	en.js	yes
+PAGE-guide-2.md	45	SY6	en.js	yes
+PAGE-guide-2.md	46	SY7	en.js	yes
+PAGE-guide-2.md	47	SY8	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	48	SY9	LivingWorldTab.jsx	yes
+PAGE-guide-2.md	56	RF1	HowToUse.jsx	yes
+PAGE-guide-2.md	57	RF2	HowToUse.jsx	yes
+PAGE-guide-2.md	58	RF3	HowToUse.jsx	yes
+PAGE-guide-2.md	59	RF4	HowToUse.jsx	yes
+PAGE-guide-2.md	60	RF5	HowToUse.jsx	yes
+PAGE-guide-2.md	61	RF6	HowToUse.jsx	yes
+PAGE-guide-2.md	62	RF7	HowToUse.jsx	yes
+PAGE-guide-2.md	63	RF8	HowToUse.jsx	yes
+PAGE-guide-2.md	64	RF9	HowToUse.jsx	yes
+PAGE-guide-2.md	65	RF10	HowToUse.jsx en.js	yes
+PAGE-guide-2.md	66	RF11	HowToUse.jsx	yes
+PAGE-guide-2.md	67	RF12	HowToUse.jsx	yes
+PAGE-guide-2.md	68	RF13	HowToUse.jsx	yes
+PAGE-guide-2.md	69	RF14	HowToUse.jsx	yes
+PAGE-guide-2.md	70	RF15	HowToUse.jsx	yes
+PAGE-guide-2.md	71	RF16	HowToUse.jsx	yes
+PAGE-guide-2.md	72	RF17	HowToUse.jsx	yes
+PAGE-guide-2.md	73	RF18	HowToUse.jsx	yes
+PAGE-guide-2.md	74	RF19	HowToUse.jsx	yes
+PAGE-guide-2.md	75	RF20	HowToUse.jsx	yes
+PAGE-guide-2.md	76	RF21	HowToUse.jsx	yes
+PAGE-guide-2.md	77	RF22	HowToUse.jsx	yes
+PAGE-guide-2.md	78	RF23	HowToUse.jsx routes.js	yes
+PAGE-guide-2.md	79	RF24	HowToUse.jsx	yes
+PAGE-guide-2.md	80	RF25	HowToUse.jsx	yes
+PAGE-guide-2.md	81	RF26	HowToUse.jsx	yes
+PAGE-guide-2.md	82	RF27	HowToUse.jsx	yes
+PAGE-guide-2.md	92	FQ0	HowToUse.jsx	yes
+PAGE-guide-2.md	93	FQ1	HowToUse.jsx	yes
+PAGE-guide-2.md	94	FQ2	en.js	yes
+PAGE-guide-2.md	95	FQ3	en.js	yes
+PAGE-guide-2.md	96	FQ4	en.js	yes
+PAGE-guide-2.md	97	FQ5	en.js	yes
+PAGE-guide-2.md	98	FQ6	en.js	yes
+PAGE-guide-2.md	99	FQ7	en.js AccountFAQ.jsx	yes
+PAGE-guide-2.md	100	FQ8	en.js	yes
+PAGE-guide-2.md	101	FQ9	en.js tierFacts.js	yes
+PAGE-guide-2.md	102	FQ10	en.js	yes
+PAGE-guide-2.md	103	FQ11	en.js	yes
+PAGE-guide-2.md	104	FQ12	en.js	yes
+PAGE-guide-2.md	105	FQ13	en.js	yes
+PAGE-guide-2.md	106	FQ14	AccountFAQ.jsx HowToUse.jsx	yes
+PAGE-guide-2.md	119	FQ7	AccountFAQ.jsx	yes
+PAGE-guide.md	17	G1	routes.js	yes
+PAGE-guide.md	18	G2	seo.js	yes
+PAGE-guide.md	19	G3	HandbookVoiced.jsx	yes
+PAGE-guide.md	20	G4	HandbookVoiced.jsx	yes
+PAGE-guide.md	21	G5	HandbookVoiced.jsx HowToUse.jsx	yes
+PAGE-guide.md	22	N0	HowToUse.jsx	yes
+PAGE-guide.md	23	N1	aboutMapping.js HowToUse.jsx	yes
+PAGE-guide.md	24	N2	aboutMapping.js HowToUse.jsx	yes
+PAGE-guide.md	25	N3	aboutMapping.js HowToUse.jsx	yes
+PAGE-guide.md	26	N4	aboutMapping.js HowToUse.jsx	yes
+PAGE-guide.md	27	N5	aboutMapping.js HowToUse.jsx	yes
+PAGE-guide.md	28	N6	HowToUse.jsx	yes
+PAGE-guide.md	29	N7	HowToUse.jsx	yes
+PAGE-guide.md	30	Q1	HowToUse.jsx	yes
+PAGE-guide.md	31	Q2	HowToUse.jsx routes.js	yes
+PAGE-guide.md	32	Q3	HowToUse.jsx tierFacts.js	yes
+PAGE-guide.md	33	Q4	HowToUse.jsx	yes
+PAGE-guide.md	34	Q5	HowToUse.jsx	yes
+PAGE-guide.md	35	Q6	HowToUse.jsx en.js	yes
+PAGE-guide.md	36	Q7	HowToUse.jsx	yes
+PAGE-guide.md	37	Q8	HowToUse.jsx	yes
+PAGE-guide.md	38	Q9	HowToUse.jsx	yes
+PAGE-guide.md	39	Q10	HowToUse.jsx	yes
+PAGE-guide.md	40	V0	HandbookVoiced.jsx	yes
+PAGE-guide.md	41	V1	HandbookVoiced.jsx	yes
+PAGE-guide.md	42	V2a	HandbookVoiced.jsx	yes
+PAGE-guide.md	43	V2b	HandbookVoiced.jsx	yes
+PAGE-guide.md	44	V3	HandbookVoiced.jsx HowToUse.jsx	yes
+PAGE-guide.md	45	V4a	HandbookVoiced.jsx	yes
+PAGE-guide.md	47	V4c	HandbookVoiced.jsx	yes
+PAGE-guide.md	48	V5	HandbookVoiced.jsx	yes
+PAGE-guide.md	49	P1h	HowToUse.jsx	yes
+PAGE-guide.md	50	P1p	HowToUse.jsx	yes
+PAGE-guide.md	51	P1s1	HowToUse.jsx	yes
+PAGE-guide.md	52	P1s2	HowToUse.jsx	yes
+PAGE-guide.md	53	P1s3	HowToUse.jsx	yes
+PAGE-guide.md	54	P1t	HowToUse.jsx	yes
+PAGE-guide.md	55	P2h	HowToUse.jsx	yes
+PAGE-guide.md	56	P2p	HowToUse.jsx	yes
+PAGE-guide.md	57	P2s1	HowToUse.jsx	yes
+PAGE-guide.md	58	P2s2	HowToUse.jsx	yes
+PAGE-guide.md	59	P2s3	HowToUse.jsx	yes
+PAGE-guide.md	60	P2s4	HowToUse.jsx	yes
+PAGE-guide.md	61	P2s5	HowToUse.jsx	yes
+PAGE-guide.md	62	P2t	HowToUse.jsx	yes
+PAGE-guide.md	63	P3	HowToUse.jsx	yes
+PAGE-guide.md	64	P3m	HowToUse.jsx	yes
+PAGE-guide.md	65	L0	HowToUse.jsx	yes
+PAGE-guide.md	66	B5	en.js HowToUse.jsx AccountFAQ.jsx	yes
+PAGE-guide.md	74	F1	HowToUse.jsx	yes
+PAGE-guide.md	75	F2	HowToUse.jsx	yes
+PAGE-guide.md	76	F3	HowToUse.jsx	yes
+PAGE-guide.md	77	F4	HowToUse.jsx	yes
+PAGE-guide.md	78	F5	HowToUse.jsx	yes
+PAGE-guide.md	79	F6a	HowToUse.jsx	yes
+PAGE-guide.md	80	F6b	HowToUse.jsx	yes
+PAGE-guide.md	81	F7	HowToUse.jsx	yes
+PAGE-guide.md	82	F8a	HowToUse.jsx	yes
+PAGE-guide.md	83	F8b	HowToUse.jsx	yes
+PAGE-guide.md	84	F9	HowToUse.jsx	yes
+PAGE-guide.md	121	V1 "This one keeps a world." (`VOICED_ANCHOR`, `HandbookVoiced.jsx:76`)	HandbookVoiced.jsx	NO
+PAGE-guide.md	130	`aboutMapping.js:62`, `:68`, `:74`	aboutMapping.js	NO
+PAGE-legal.md	21	T4	TermsPage.jsx	yes
+PAGE-legal.md	22	L1	TermsPage.jsx	yes
+PAGE-legal.md	23	P6	PrivacyPage.jsx	yes
+PAGE-legal.md	24	P12	PrivacyPage.jsx	yes
+PAGE-legal.md	25	S2	seo.js	yes
+PAGE-legal.md	26	L7h	PrivacyPage.jsx	yes
+PAGE-legal.md	27	R2	TermsPage.jsx	yes
+PAGE-legal.md	28	L5	TermsPage.jsx	yes
+PAGE-legal.md	29	T2	TermsPage.jsx	yes
+PAGE-legal.md	52	L2a	tierFacts.js	yes
+PAGE-legal.md	95	B1	LegalPage.jsx policyVersion.js	yes
+PAGE-legal.md	96	S1	seo.js	yes
+PAGE-legal.md	97	S2	seo.js	yes
+PAGE-legal.md	98	S3	seo.js	yes
+PAGE-legal.md	99	F1	footer.js TermsPage.jsx	yes
+PAGE-legal.md	106	L3	policyVersion.js	NO
+PAGE-legal.md	205	X1	seo.js	NO
+PAGE-legal.md	211	X7	en.js	NO
+PAGE-legal.md	217	X13	footer.js	NO
+PLEDGES.md	11	PC1	CovenantPage.jsx	yes
+PLEDGES.md	12	PC3	CovenantPage.jsx	yes
+PLEDGES.md	13	PC4	CovenantPage.jsx	yes
+PLEDGES.md	14	PC5	CovenantPage.jsx PrivacyPage.jsx	yes
+PLEDGES.md	15	C3-c, C3-m	AboutManifesto.jsx	NO
+PLEDGES.md	16	GL1	en.js	NO
+PLEDGES.md	17	RN1	en.js	NO
+PLEDGES.md	18	CL1	emailTemplates.js	NO
+PLEDGES.md	19	SH1	HowToUse.jsx	NO
+PLEDGES.md	90	C1-r	AboutManifesto.jsx	yes
+PLEDGES.md	97	C4-m	en.js	yes
+PLEDGES.md	109	AB-s	AboutWhatThisIs.jsx	yes
+PLEDGES.md	157	About, C4-r (`AboutManifesto.jsx:252`)	AboutManifesto.jsx	NO
+PLEDGES.md	158	The Terms, "Your content" (`src/components/legal/TermsPage.jsx:101-103`)	TermsPage.jsx	NO
+PLEDGES.md	159	The route (`src/lib/routes.js:130`)	routes.js	NO
+PLEDGES.md	160	The search description (`src/lib/seo.js:103`)	seo.js	NO
+PLEDGES.md	196	HC0	HallCovenant.jsx	yes
+PLEDGES.md	197	HC1	HallCovenant.jsx	yes
+PLEDGES.md	198	HC2	HallCovenant.jsx	yes
+PLEDGES.md	199	HC3	HallCovenant.jsx	yes
+PLEDGES.md	200	HC4	FoundersHallPage.jsx	yes
+PLEDGES.md	201	HC5	ChairDrawer.jsx	yes
+PLEDGES.md	202	HC6	RequestChairLetter.jsx	yes
+PLEDGES.md	203	HC7	RequestChairLetter.jsx	yes
+PLEDGES.md	206	HC10	en.js	NO
+PLEDGES.md	207	HC11	en.js	NO
+PLEDGES.md	209	HC13	en.js seo.js	NO
+PLEDGES.md	210	HC14	en.js	NO
+PLEDGES.md	226	G1	HallCovenant.jsx TermsPage.jsx	NO
+PLEDGES.md	227	G2	emailTemplates.js	NO
+PLEDGES.md	228	G3	en.js	NO
+PLEDGES.md	229	G4	TermsPage.jsx	NO
+PLEDGES.md	232	G7	en.js	NO
+PLEDGES.md	240	PR2	en.js	NO
+PLEDGES.md	260	The Guide RF21 (`HowToUse.jsx:435`) and the share panel (`ShareToGallery.jsx:704`; `UnlistedShareBar.jsx:65-66`)	HowToUse.jsx	NO
+PLEDGES.md	270	GL1	en.js	NO
+PLEDGES.md	272	RN1	en.js	NO
+PLEDGES.md	281	DS5	en.js	NO
+PLEDGES.md	284	RM1	RoadmapPage.jsx seo.js	yes
+PLEDGES.md	285	RM2	RoadmapPage.jsx	yes
+PLEDGES.md	287	LB1	en.js	NO
+PLEDGES.md	288	SD1	seo.js	yes
+PLEDGES.md	297	L1	TermsPage.jsx	yes
+PLEDGES.md	298	L2	TermsPage.jsx	yes
+PLEDGES.md	299	L3	TermsPage.jsx	yes
+PLEDGES.md	300	L4	TermsPage.jsx	yes
+PLEDGES.md	301	L5	TermsPage.jsx	yes
+PLEDGES.md	302	L6	PrivacyPage.jsx	yes
+PLEDGES.md	303	L7	PrivacyPage.jsx	yes
+PLEDGES.md	304	L8	PrivacyPage.jsx TermsPage.jsx	yes
+PLEDGES.md	305	L9	TermsPage.jsx	yes
+SIGNS-create.md	7	1	en.js	NO
+SIGNS-gallery.md	7	1	en.js	NO
+SIGNS-landing.md	12	6	AboutManifesto.jsx	NO
+PAGE-early-access.md	44	EA4	en.js	NO
+PAGE-early-access.md	45	EA5	en.js	NO
+PAGE-frame.md	73	FE1	en.js	NO
+PAGE-frame.md	76	FE4	en.js	NO
+PAGE-frame.md	77	FE5	en.js	NO
+PAGE-frame.md	82	NF1	en.js AppViews.jsx	NO
+PAGE-frame.md	84	AQ1	en.js	yes
+PAGE-frame.md	85	AQ2	en.js SignInPage.jsx	yes
+PAGE-frame.md	97	LO1	AppViews.jsx	NO
+PAGE-frame.md	120	T1	SignInPage.jsx	NO
+PAGE-frame.md	124	T5	AboutWhatThisIs.jsx	yes
+PAGE-frame.md	171	E18	en.js	NO
