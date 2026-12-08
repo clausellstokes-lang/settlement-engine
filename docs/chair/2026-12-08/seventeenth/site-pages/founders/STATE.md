@@ -1,4 +1,4 @@
-SITE-PAGE FOUNDERS 3 STOP <e, (d) proven and ruled; the join not yet merged> (seat start `git rev-parse HEAD` = 1fdeda6923e1aa15517cd181bb8b50618cc1e1d4)
+SITE-PAGE FOUNDERS 3 BUILT 3c305593b (the lane's built tree, the join `25593112d2877f31dc31bd7b65ecdf3c48b0b339` merged in `39511495d`; seat start `git rev-parse HEAD` = 1fdeda6923e1aa15517cd181bb8b50618cc1e1d4)
 
 # SITE-PAGE FOUNDERS: STATE
 
@@ -471,4 +471,66 @@ with its count on both; (f) the pictures out in a commit of their own (`81236896
 
 ## NEXT STEP
 
-(d) PROVEN and its three findings RULED (above). Next: (e) merge the join at `25593112d2877f31dc31bd7b65ecdf3c48b0b339`, then (f).
+(d) PROVEN and its three findings RULED (above). (e) and (f) DONE (below). Closed.
+
+### (e) THE JOIN MERGED (CONFIRMED by the runs named)
+
+Fetched `lane/fourth-join-2026-12-06` at `25593112d2877f31dc31bd7b65ecdf3c48b0b339` (the chair's named tip; 144 commits
+this lane lacked); merged in `39511495dabff14a63d543d057f5eef465e5bf99`. Two conflicts, NEITHER A WORD: both shared lines
+kept whole. `src/config/pageBackgrounds.js`: `WASH_NAMES` = this lane's `first-hundred` beside the join's `about`,
+`roadmap`; `VIEW_GROUNDS` = this lane's `'first-hundred'` row beside the join's `'about-what-this-is'` and `roadmap` rows.
+`tests/design/siteGrammarSheet.test.js`: this lane's describe of `foundersHall.css` beside the join's describe of
+`legalPages.css`. Step 9: `node scripts/generate-wash-outlines.mjs` (no outline file changed) and `--check`: "OK: 5
+outline(s) are the generator's own (terms, privacy, first-hundred, about, roadmap)".
+
+Gates by name, the merged tree beside the join's tip (one vitest run each, 23 files; json in the seat's scratchpad):
+GREEN on the merged tree: foundersHallGrammar 17/17, foundersHallPage 24/24 (both display-law arms), foundersHall lib 39/39,
+hallWordsPin 1/1, uiA11yContract.walker 14/14, covenantNames 2/2, founderPurchasePathAbsent 7/7, bottomAnchoredChrome 13/13,
+rawButtonBaseline 2/2, presumedThings 43/43, siteGrammarSheet 17/17, firstHundredGrammar 10/10, viewGrounds 43/43,
+pageBackgrounds 13/13, washOutlines 10/10, washWrapper 12/12, pageBackgroundsAssets 14/14, mutationCoverageManifest 10/10,
+contrast 78/78, pageClashCensus 4/4.
+RED ALIKE ON BOTH, THE JOIN'S (not cured here): `phoneChromeFloor.census` 1 arm of 9, the same 17 rows on both trees
+(/create, /settlements, /realm, /map, /about/what-this-is, /account, /gallery, /roadmap, /terms, /privacy, /refunds; none is
+/founders or /first-hundred); `sovereigntyLightingContract.walker` 1 arm of 34, the file count against its pin 3996: join
+4179, merged 4181 (+2, this lane's files).
+THE WALKER'S RED, THIS LANE'S AND CURED: `negativeAssertionAnchor.walker` was red on the merge only (join 9/9): two
+un-anchored negatives in this lane's `tests/design/foundersHallGrammar.test.jsx` (lines 168, 179), hidden on the lane
+before by the walker's other red (washOutlines), which the join cured. Cured in `bc84966f5` (one-line anchored markers;
+the second also asserts the covenant's heading present; no product file): the two files 26/26 after.
+THE HALL'S WORDS PIN: red on the join (line 5: pinned "No chair has been taken yet. The Hall opens with its covenant, and
+the first name will be written into it by invitation." against "No chair has been taken yet."), green on the merge. Cause
+(UNIT 0 above): the pin file predates the RULED-4 rows the Hall prints; this lane cures it by commit `e6cb6e4a92` (the pin
+re-recorded by `PIN_WRITE=1`, five RULED-4 lines, old beside new in its message), which the join takes with this lane.
+
+### (f) THE CLOSE
+
+The Hall's pictures left the lane in `3c305593b` (fourteen files; `81236896b` keeps them; the owner has them). The join
+carries no picture.
+
+## FOR THE OWNER, GATHERED AT THE CLOSE (every veto row and every moved figure, old beside new)
+
+VETO ROWS, WAVE 4:
+| What | Old | New | Reason |
+|---|---|---|---|
+| The fold's words (CUT, `a38a16e6d`) | the fold "The roll, as a table"; its caption "Every held chair, in the order the Hall shows them."; heads "Chair", "Founder", "Seated"; the cell word "Held"; the empty-value dash | none | the roll is now set as a ruled list, which states every fact the folded table did |
+| The change of character | a dark slab, gold on dark, over the painting | one sheet of flat cream paper at reading width, the full painting round it (a band across the top on a phone) | the chair's ruling, the first form; the dark alternative is a picture for his choosing (`81236896b`, `hall-1440-tip-today-dark-alternative.jpg`), not built |
+| The plates' motion | the plates rise as the Hall is entered (`HALL_CEREMONY_CSS`) | no motion: the plates are rows | the rise went with the plates |
+| The test that held the fold (moved in the cut's commit) | "the table rung of the ladder carries the same roll" (6 table rows) | "the roll is one ruled list: the folded table that repeated it is cut" (5 rows of `ul.sg-roll`) | holds the cut |
+A FOLLOW-UP HE MAY ORDER (the chair's line): "Printed with background graphics turned on, the Hall prints its painting round
+the sheet (today it prints it everywhere). A print rule could drop it."
+NOT A LIST TO A SCREEN READER: the covenant's three sentences are numbered on screen, not an ordered list (his display law's
+test holds the page to no list item but a held chair); an ordered list is his to order, with that test's signing.
+
+FIGURES THAT MOVED (old, at this lane's base `954738e697`, beside new):
+| Figure | Old | New | Held by |
+|---|---|---|---|
+| `phoneChromeFloor.census` /founders floored | 8 | 5 (files 13 -> 13) | `tests/components/phoneChromeFloor.census.test.js` |
+| `phoneChromeFloor.census` /first-hundred files, floored | 6, 4 | 4, 0 | the same |
+| The Hall's words pin `tests/copy/pins/hall-words.txt` | the five lines before RULED-4 (L5, L7, L8, L9, L11) | the RULED-4 rows the Hall prints (`e6cb6e4a92`) | `tests/copy/hallWordsPin.test.jsx` |
+| The Hall's worst text contrast, no chair / three held | 5.19 / 4.63 | 7.61 / 6.57 | measured (`pageMeasures`, `heldMeasures`) |
+| The Hall's words, no chair / three held | 111 / 138 | 111 / 133 (the cut fold's line) | measured |
+| The Hall's body sizes at 1440 | 10 to 16 px, sans and serif mixed | 16 px reading serif (6 blocks); deck 18; h2 22; h1 32 (28 phone); labels 14 | measured |
+| The First Hundred's worst contrast | 1.36 (1440), 1.12 (390) | 7.61 at both | measured |
+FOR THE OWNER'S SIGNING: nothing (no figure rose; the pin's re-record is RULED-4's own rows).
+
+SITE-PAGE FOUNDERS 3 BUILT 3c305593b
