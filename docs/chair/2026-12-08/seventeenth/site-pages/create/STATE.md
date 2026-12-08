@@ -189,3 +189,35 @@ one commit, the SPOKEN NAME ONLY, every other caller equal (an arm over the call
 marks reads "Help: " + its field's printed label; the mark's ink is NOT this lane's; (iii) no pushed tip carries the
 sheet without its listing. The scroll proof is read as a SHARE of frames dropped (worst of three runs), a page passes at
 no more than twice its base's worst share and a raster time a frame no more than a quarter above the base's.
+
+### UNIT (2), THE TWO SMALL CURES: BUILT (e0766a9d0, 308ff676a)
+
+(2a) e0766a9d0, ruling (i). `ConfigurationPanel.jsx`: `Sel` takes `ariaLabel` "Size", "Trade Route", "Terrain",
+"Cultural tradition", "Age" (five lines). RED FIRST, CONFIRMED: the new arm in `createBasicCensus.test.jsx` ("every
+select is named by the label it prints", desk and phone: eight selects, each name equal to the label over it, a
+closing "?" aside) red at the base: `the select under "Size": expected '' to be 'Size'`; green after. The census's
+expectation re-recorded for those five names only, folded and unfolded: OLD `""` x5, NEW the five labels.
+
+(2b) 308ff676a, ruling (ii). `HelpPopover.jsx`: optional `name`, aria-label `${label}: ${name || title || topic}`
+(nothing else); `Lbl` passes `name={children}`. RED FIRST, CONFIRMED: 10 red at the base (the census arm "the seven
+marks", desk and phone; the eight "with `name`" arms of the new `tests/components/helpPopoverName.test.jsx`). THE ARM
+OVER THE CALLERS: the only caller of HelpPopover in `src` is `Lbl` (CONFIRMED, `grep -rn HelpPopover src`); the eight
+"without `name`" arms hold the mark's markup closed and open, on the seven topics Lbl draws and one the registry lacks,
+EQUAL to the base byte for byte (`helpPopoverName.base.json`, taken through the same code before HelpPopover changed).
+PLANT, CONFIRMED: the default path dropping the title (`name || topic`): 6 of 16 red; restored, sha256
+a5bb1faaa4fcd7c5 before = after. Census names OLD beside NEW: "Help: Settlement size" > "Help: Size", "Help: Trade
+Route" = , "Help: Terrain" = , "Help: Culture" > "Help: Cultural tradition", "Help: settlement-age" > "Help: Age",
+"Help: Monster Threat" > "Help: Regional Threat", "Help: Magic Level" > "Help: Magic in the World?". ADVANCED mounts the
+same ConfigurationPanel, so the same seven marks and five selects read the same there (the same fields, the same
+printed labels). The mark's ink untouched.
+
+WALKERS for the new test file (by name, base 934b5fc4d in a detached worktree beside the tip): the negative-assertion
+anchor walker red at both on the same five files (the join's; the set's md5 equal, neither new file named); the
+sovereignty lighting walker's estate count 4180 at the base, 4181 at the tip (+1, the new test file; banked 3996, the
+join's red); the kind-pools walker green at both. Nothing re-recorded.
+
+THE PINS AT THE BASE (68 files: every test that reads GenerateWizard, ConfigurationPanel, CharacterPresetCard,
+ChangeModeBar, LayeredConfigurationPanel or HelpPopover, plus doorSites, the clash census, siteGrammarSheet, contrast,
+viewPages, viewPageGround, washOutlines, createHeadersOnPlates; the list is `pins.txt`'s rebuild in the resume plan):
+6 failed | 908 passed | 37 skipped (951), the reds the join's: engineServiceStoreParity x4, phoneChromeFloor census x1,
+siteCoherenceRatchet x1.
