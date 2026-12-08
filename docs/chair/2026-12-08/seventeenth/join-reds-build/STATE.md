@@ -7,7 +7,7 @@
 THE UNIT (the seventeenth chair's prompt): five groups of reds the runs seat (JOIN-RUNS 1, `lane/join-runs-2026-12-08`) found; each read
 by execution, placed on the commit that moved it, and laid as DEFECT, FIGURE or the test's own fault.
 
-**LATEST: GROUPS (1) TO (3) LAID. (1) cured; (2) six cases re-pointed, the seventh sent to the chair; (3) FIGURES since 60075eaf5, nothing re-recorded. Groups (4) and (5) next.**
+**LATEST: CLOSED. JOIN-REDS 4 BUILT 057d844dc. The table at the foot.**
 
 ## GROUP (1): `tests/build/landingFixtureForgeRoad`, arms (a) and (b), 2 red
 
@@ -142,6 +142,58 @@ join):
 Of the first-paint rise, the base c0a157a5ce carries +43,511 / +16,008 / +13,252 and the line since the base +2,931 / +908 / +495 (the
 runs seat read +2,268 / +822 / +409 of it at the doors' debts tip 42626583b7, all in the entry chunk). No DEFECT built: nothing to cure
 outside a bar the owner signs.
+
+## GROUP (4): `tests/property/dossierProseManifest`, 3 red of 20
+
+**Read alone at the join (22:09Z):** 17 passed, 3 failed. (a) "THE DRIFT CORPUS CARRIES FOUR SEEDS, and the tally is derived": the
+golden-master-v3 seed's cells 72,614 -> 72,563 (towns 516 unmoved; the three small seeds unmoved). (b) "THE DRIFT ARM: no row added, no
+row removed, no row moved": 1,050 rows moved (every row, both audiences), none added or removed. (c) "THE MIXED-POOL AUDIENCE ARM":
+DM-only positions 214 -> 213. Green at the join, by name: unresolved 0 and ambiguous 0 (every cell's sentence matches exactly one variant
+of its pool), the provenance arm (the fixture's recorder files unmoved), THE PAIRED-TOWN COVERT ARM (no player cell from a covert pool),
+THE SEEDLESS CONTROL, the mount roster.
+
+**Placed BY RUNNING, CONFIRMED (the test alone at each step, the same first-parent line as group (3); the fixture
+`tests/fixtures/dossier-prose-manifest-golden.json` last recorded at e74a9cce6 "LASTCLOSE-SIGN B3", 2026-11-19; the test file unchanged
+since 2026-11-18):** green 20 of 20 at 13e1cf0342 (point 72) and at 7e0c77ae2c; TWO ONSETS:
+- (b) the drift arm red since **60075eaf5** (point 77, NAMES: "a power in a sentence takes its article; a person's second mention is a
+  pronoun, a role or a surname"), 1,050 rows, green at its parent 7e0c77ae2c. The same landing that first moved group (3).
+- (a) and (c) red since **c3cf5f65d** (point 117, "merge(close): the close's first hand-in (the read's cures A1, A2, the mirror, B1, C1,
+  P3source ...)"), green at its first parent ddca5c789 (and at point 116's c9ead3038 and 7bb5e6eab, so the troubles rule lit is not it).
+  NOT narrowed inside the merge's second parent (45 commits; my context line): the merge is the place on the joined line.
+- Red alike since: the join, c0a157a5ce and be48e037e (the chair's reading) carry the same three.
+
+**LAID: FIGURES (the prose the dossier composes moved under landed, ruled generation changes), NOT BUILT, SENT TO THE CHAIR.** What the
+manifest guards (its header: an instrument that "notices when composed PROSE moves", "not a quality gate") noticed exactly that: rows
+moved, nothing added or lost, every arm that holds a LAW (no unresolved or ambiguous cell, no covert pool on the player face, the
+seedless draw, the provenance of the recorder) green. The cure is a record: the fixture through its signed door (`scripts/
+prose-manifest-cells.mjs --record`) and two pinned counts in the test file. Both are the DOSSIER's own files, so nothing is touched
+here; the row for the owner, old beside new:
+| figure | old (recorded 2026-11-19) | new (the join) | moved since |
+|---|---|---|---|
+| composed-prose rows, both audiences | 1,050 at their recorded shas | 1,050 moved, 0 added, 0 removed | 60075eaf5 (point 77) |
+| golden-master-v3 cells (line 219) | 72,614 | 72,563 (-51) | c3cf5f65d (point 117) |
+| DM-only positions (line 593) | 214 | 213 (-1) | c3cf5f65d (point 117) |
+
+## GROUP (5): NAMED ONLY, NOT MINE
+- `tests/build`, 8 red that wait on the edge bundle (`engineServiceStoreParity` 4, the four pins RULED W-138; `engineBundleReplay` 3;
+  `engineServiceCore` 1): rebuilt by the joiner at the final tree (the runs seat's count, 8 of its 15).
+- `e2e/regional-causality`, 4 red, all `[mobile-safari]`: this container has no WebKit (the runs seat's count; its four Chromium tests pass).
+
+## THE TABLE
+| file | test | what it guards (its header) | red since | laid as |
+|---|---|---|---|---|
+| `tests/build/landingFixtureForgeRoad` | (a), (b) | "the home page's sample town is the town the button forges, compared whole" | 7a0b0c124 (DOORS-DRAW) CONFIRMED | the SCRIPT's fault (stale; the store's vanilla stamp is ruled): CURED at 63c57df15; fixture not made again |
+| `e2e/pinned-footer` | 195 x3, 426, 492, 559 | "the pinned footer's geometry, in a real layout engine" | fbb6dbad8 (SITE-DEFECTS B, P13) CONFIRMED | the TEST'S POINTING: five locators `button` -> `a[href]`, at 057d844dc; plant G2 |
+| `e2e/pinned-footer` | 643 (now 647): the reveal covers the phone footer | the same | a9b4c56be (SITE-GROUND 2 part 3, the wash) CONFIRMED | read on its own: SENT TO THE CHAIR (the probe's page, or the wash's `isolation: isolate`); still red |
+| `tests/build/vendorPdfLazy` | engine chunk; closure raw, gzip, Brotli | "first-paint lazy verification": the heavy chunks stay out of the entry's closure | 60075eaf5 (point 77, NAMES) CONFIRMED | FIGURE: 909,927 -> 939,443; 1,175,492 -> 1,221,934; 373,999 -> 390,915; 313,994 -> 327,741; nothing re-recorded |
+| `tests/build/generationWorkerLazy` | the worker under its ceiling | "the contract of the generation transport's lazy boundary" | 60075eaf5 (point 77) CONFIRMED | FIGURE: 2,579,708 -> 2,766,090; nothing re-recorded |
+| `tests/property/dossierProseManifest` | the drift arm | "an instrument that notices when composed prose moves" | 60075eaf5 (point 77) CONFIRMED | FIGURE: 1,050 rows moved; the signed door is the dossier's: SENT TO THE CHAIR |
+| `tests/property/dossierProseManifest` | the tally; the mixed-pool arm | the same | c3cf5f65d (point 117, a merge) CONFIRMED on the joined line | FIGURE: 72,614 -> 72,563 cells; 214 -> 213 DM-only; SENT TO THE CHAIR |
+| `tests/build` (edge bundle) | 8 | named only | the runs seat's | the joiner's, at the final tree |
+| `e2e/regional-causality` | 4 `[mobile-safari]` | named only | no WebKit here | not a red of the tree |
+
+**JOIN-REDS 4 BUILT 057d844dc** (the cures: 63c57df15 group (1), 057d844dc group (2); groups (3) and (4) figures, nothing re-recorded;
+two cases sent to the chair: the reveal probe on a washed page, and the dossier manifest's record).
 
 ## SEEN, NOT MINE
 - `tests/lint/proseNumerics` 1 red at the join (above).
