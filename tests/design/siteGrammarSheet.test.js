@@ -217,6 +217,14 @@ describe('src/styles/siteWash.css: the wash, keyed on the painted wrapper\'s cla
   });
 });
 
+describe('src/styles/aboutPage.css: the About page\'s own rule (SITE-PAGE ABOUT), under .sg and the same law', () => {
+  const css = readFileSync(join(ROOT, 'src', 'styles', 'aboutPage.css'), 'utf8');
+  it('carries a rule, and every one is under .sg with no breach', () => {
+    expect(css).toMatch(/\.sg \.sg-plate\.sg-plate--sheet\s*\{/);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+});
+
 describe('the render-blocking sheet of a build carries neither the grammar nor the wash', () => {
   const dist = join(ROOT, 'dist');
   const html = join(dist, 'index.html');
