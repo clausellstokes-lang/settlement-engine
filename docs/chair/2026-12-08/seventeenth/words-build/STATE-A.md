@@ -1,5 +1,8 @@
 # WORDS-BUILD A: STATE
 
+**WORDS-BUILD A BUILT 8236666698** (the join 1aeee92d6a merged at 31cc01212e). Three rows held on the chair's rulings
+(PR1, PR5, L4): asked, listed below; they are built as a further unit when ruled.
+
 The seventeenth chair's words builder A (wave 1 of the site's rebuild). Pages: the landing; Pricing and buying; the
 Compendium (not "My Custom Content"); Create; the Gallery and the public frames (not Maps or Campaigns).
 
@@ -33,7 +36,19 @@ changed line, `tests/copy` whole, the three lint walkers, `negativeAssertionAnch
 base's own, by name: `voiceMechanics` 2 tests (`CampaignStatePanel.jsx`, C's); `negativeAssertionAnchor.walker`, the same
 five files as at the base, none of mine.
 
-NEXT: the chair's answers on PR1, PR5 and L4; then the join (COMMON-REBUILD point 11), the proof, the close.
+THE JOIN MERGED (COMMON-REBUILD point 11): `lane/fourth-join-2026-12-06` at 1aeee92d6a (D-debts' two merges), merged at
+31cc01212e with no conflict. The gate list (`tools/gates-A.txt`, 46 entries, `tests/copy` whole among them) run on the
+merged tree, CONFIRMED: 64 files, 642 passed, 6 skipped, 2 failed, both `voiceMechanics` (the base's red,
+`CampaignStatePanel.jsx`, WORDS-BUILD C's by T-23). `negativeAssertionAnchor.walker` is green on the merged tree.
+
+THE PROOF (COMMON-WORDS-BUILD point 11; REBUILD-GUARD 1's tool has not joined, so no picture and no page count was taken):
+`node docs/chair/2026-12-08/seventeenth/words-build/tools/proof-A.mjs` prints, for each of the 48 built rows, the old
+standing at the base and gone at the tip, and the file:line where the new stands. CONFIRMED: "every built row proven";
+its negative control (`proof-A.mjs HEAD`, the tip as its own base) reds all 48. Words of the changed lines, before and
+after (counted from the owner's list below, PLAUSIBLE; page totals wait for the guard's tool): landing 177 to 129;
+Pricing 232 to 172, with the Founder lines that print nowhere 55 to 28 and the moment card 17 to 8; Create 59 to 39;
+Compendium 83 to 49; Gallery 67 to 49; the unread keys 26 to 0; the realm picture's record 16 to 9.
+NOT RUN: the guard's base-beside-tip run of every page and the fixed set (the tool is not on the join).
 
 ## Asked of the chair, waiting
 
