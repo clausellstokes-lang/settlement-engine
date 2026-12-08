@@ -272,6 +272,7 @@ const PAGES = [ // C: lane C's pages, in the order a visitor meets them (the fir
   ['The Account page', /Account|account\/|PrivacySettings|emailPreferences|FounderChairBio/],
   ['The Library', /SettlementsPanel|settlements\/|library|LibraryToolbar|campaign|Campaign|tableLedger|tableClerk|surveyor/],
   ['The DM Screen', /screen\/|DmScreen/],
+  ['The Surveyor\u2019s workshop', /^$/], // C2: RULED-10's rows that print on none of the pages above (places-c.tsv names them)
   ['Behind a closed door', /^$/],
   ['Changed, and printed nowhere today', /^$/],
 ];

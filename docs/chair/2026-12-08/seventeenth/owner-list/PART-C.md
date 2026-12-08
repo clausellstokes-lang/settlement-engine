@@ -4,6 +4,7 @@ Pages: the frame of every page (the account menu, the footer, the banners, the f
 Compares: e5ce0621e7 (the commit lane C was cut from) with fcc5aa28ad (lane C's tip). Only the lane's own commits are read; what its one merge brought is left out.
 The frame of every page: 20 rows: 18 changed, 1 new, 1 cut. Printed words: the builder did not measure the pages; the words of these rows are 170 before, 147 after.
 The Account page: 96 rows: 8 cut, 86 changed, 2 new. Printed words: the builder did not measure the page; the words of these rows are 1103 before, 1035 after.
+The Library: 31 rows: 29 changed, 2 cut. Printed words: the builder did not measure the page; the words of these rows are 312 before, 259 after.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row's id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-C-CUTS.md under the same id.
 
@@ -607,11 +608,178 @@ OLD: “Sign Out”
 NEW: “Sign out”
 CHANGED · SO1 · wave 1
 
+## The Library
+
+The page of saved settlements and campaigns, as a visitor opens it from the header.
+
+The browser tab’s title on the Library
+OLD: “Your Library · SettlementForge”
+NEW: “Library · SettlementForge”
+CHANGED · N1 · wave 1
+
+The small label above the page’s heading, “Library”
+OLD: “Your settlements”
+CUT · N4 · wave 1
+
+The line under the heading
+OLD: “Your saved settlements and campaigns. Reopen a town or export a dossier for the table.”
+NEW: “Your saved settlements and campaigns.”
+CHANGED · H1 · wave 1
+
+The save meter at the top, when signed out
+OLD: “Sign in free to save up to 3 settlements and keep them across sessions.”
+NEW: “Sign in free to save up to 3 settlements.”
+CHANGED · V2 · wave 1
+
+The save meter, at the limit of a free account
+OLD: “0 of 3 saves left on Wanderer · at cap”
+NEW: “0 of 3 saves left on Wanderer.”
+Below the limit it gains the same full stop (“2 of 3 saves left on Wanderer.”).
+CHANGED · H3 · wave 1
+
+The save meter as a screen reader speaks it, at the limit
+OLD: “0 of 3 saves left on Wanderer. at cap”
+NEW: “0 of 3 saves left on Wanderer.”
+CHANGED · T-40 · wave 1
+
+The samples’ note, its close button as a screen reader speaks it
+OLD: “Dismiss the library note”
+NEW: “Dismiss the note”
+CHANGED · V5 · wave 1
+
+The small capitals over the samples
+OLD: “Start from a sample. Or roll your own”
+NEW: “Start from a sample”
+CHANGED · V6 · wave 1
+
+The line under them
+OLD: “Three hand-picked seeds you can fork into your own saves. Each forks with a unique character. Same setting, different settlement.”
+NEW: “Three samples you can fork into your own saves.”
+Signed out, “your own saves” reads “a draft”, as before.
+CHANGED · V7 · wave 1
+
+The search box, its grey hint
+OLD: “Search 12 settlements + NPCs + powers…”
+NEW: “Search 12 settlements, NPCs and powers…”
+The count is an example.
+CHANGED · T2 · wave 1
+
+The sort menu, one of its choices
+OLD: “Tier”
+NEW: “Size”
+CHANGED · T5 · wave 1
+
+The count beside the search, when filters are on
+OLD: “12 settlements · 2 filters”
+NEW: “12 settlements, 2 filters”
+The counts are an example.
+CHANGED · T11 · wave 1
+
+The line under the New campaign button
+OLD: “Group towns into one world.”
+NEW: “Group settlements into one world.”
+CHANGED · N6 (RULED-10) · wave 1
+
+A campaign’s export menu, the line under “World Book”
+OLD: “the full record, for your eyes”
+NEW: “the full record, for the DM”
+CHANGED · F6 · wave 1
+
+The dialog that imports a campaign’s notes, the field for your own words on each event
+OLD: “Your words (kept verbatim, shown in the chronicle, never changes the mechanics)”
+NEW: “Your words (kept verbatim, shown in the chronicle, does not change the mechanics)”
+CHANGED · DS4 · wave 1
+
+The question before a campaign is deleted
+OLD: “This campaign contains 4 settlement(s). They will become unassigned, not deleted. The saved map state will be lost.”
+NEW: “Its 4 settlements stay in your Library, unassigned. The rest of the campaign is deleted with it, its saved map included. This cannot be undone.”
+The count is an example. The part about the map prints only when the campaign has a saved map.
+CHANGED · F11 · wave 1
+
+The menu that moves selected settlements, when there is no campaign
+OLD: “No campaigns yet”
+NEW: “No campaigns yet. Make one with New campaign.”
+CHANGED · B3 · wave 1
+
+The question before selected settlements are deleted
+OLD: “These settlements will be gone for good, along with any neighbour links to them. Export a copy first if you want to keep one.”
+NEW: “This deletes 5 settlements and their neighbour links. This cannot be undone. Export a copy first if you want one.”
+The count is an example; for one it reads “This deletes 1 settlement and its neighbour links.”
+CHANGED · B6 · wave 1
+
+When an export of selected settlements fails
+OLD: “That export could not be created. Try again, or export settlements individually.”
+NEW: “That export could not be created. Try again.”
+CHANGED · B5 · wave 1
+
+When a settlement is deleted while another deletion is still updating its campaign
+OLD: “Another settlement deletion is already updating this campaign. Give it a moment.”
+NEW: “Another deletion is still updating this campaign. Try again in a moment.”
+CHANGED · B8 · wave 1
+
+The heading over the list of settlements, when there is no campaign
+OLD: “Settlements (12)”
+With campaigns it reads “Unassigned (12)”, as before. The count is an example.
+CUT · N6 (RULED-7) · wave 1
+
+A frozen settlement’s row, its button
+OLD: “Free a slot or Upgrade”
+NEW: “Free a slot or upgrade”
+CHANGED · C6 · wave 1
+
+A frozen settlement’s Reactivate button, while it works
+OLD: “Restoring...”
+NEW: “Reactivating…”
+CHANGED · C7 · wave 1
+
+When a settlement cannot be reactivated until a slot is free
+OLD: “Choose an inactive settlement after freeing one of your three free slots.”
+NEW: “Free one of your 3 active slots, then reactivate this settlement.”
+CHANGED · S4 · wave 1
+
+When every active slot is in use
+OLD: “Your three free settlement slots are already active.”
+NEW: “Your 3 active slots are in use. Free one, then try again.”
+CHANGED · S5 · wave 1
+
+When a reactivation fails
+OLD: “That settlement could not be reactivated.”
+NEW: “That settlement could not be reactivated. Try again.”
+CHANGED · S6 · wave 1
+
+A frozen settlement’s export button, its hint on hover
+OLD: “Export this settlement as a PDF, yours to keep even while frozen.”
+NEW: “Export this settlement as a PDF.”
+CHANGED · C8 · wave 1
+
+The question before one settlement is deleted, when it has neighbour links
+OLD: “This settlement has 2 neighbour link(s). Deleting it will remove those relationships from linked settlements. This settlement will be gone for good. Export a copy first if you want to keep one.”
+NEW: “Deleting it removes its 2 neighbour links. This cannot be undone. Export a copy first if you want one.”
+The count is an example.
+CHANGED · C17 · wave 1
+
+The same question, when it has none
+OLD: “This settlement will be gone for good. Export a copy first if you want to keep one.”
+NEW: “This cannot be undone. Export a copy first if you want one.”
+CHANGED · C17 (no links) · wave 1
+
+When a deletion could not be saved and the Library was put back
+OLD: “That change could not be saved. The library was restored to its previous state.”
+NEW: “That change could not be saved. The Library was restored to its previous state.”
+CHANGED · N8 · wave 1
+
+The control that marks a campaign’s settlement destroyed, its line
+OLD: “The dossier stays in your library, marked destroyed, so the campaign can still read what was there.”
+NEW: “The dossier stays in your Library, marked destroyed, so the campaign can still read what was there.”
+CHANGED · N8 (destroyed) · wave 1
+
 ## Ruled and not yet built
 
 The frame: E8 and E10 (two cuts), E12, E14 and DE1: each is a line of a town's own pages, which are not this lane's.
 
 The Account page: SB3, the clauses of DA8, DA9, DA12, DA14 and DA15: each waits on the doors' reader. PP5: the setting behind the realm's closed door, in a block now withheld. SB1's names, SB7, PH4, AR4 and TK10: the ruling lists them for the owner and builds none.
+
+The Library: V4, the Surveyor's note: the ruled line needs two files the ruling did not open, so the builder listed it. N3: not accepted for this release.
 
 ## Behind a closed door
 
@@ -619,6 +787,8 @@ The frame: NV2, FE5, T4 and LD4 print only behind a closed door; the ruling give
 
 The Account page: none. The block withheld from Preferences held one setting behind a closed door (the row of the Product Preferences block says so).
 
+The Library: H4, H5, C13, F4, F14 and B7 print only behind a closed door; not built.
+
 ## Changed, and printed nowhere today
 
-None on the frame or the Account page.
+None on the frame, the Account page or the Library.

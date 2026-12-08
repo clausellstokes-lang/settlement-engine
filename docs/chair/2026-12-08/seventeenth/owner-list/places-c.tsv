@@ -179,3 +179,116 @@ AU3		The Account page	the usage meter, the line under it						95
 k17		The Account page			SO1							
 k18		The Account page			SO1							
 SO1		The Account page	the Sign out button at the foot of the page						96			
+k320		SKIP						a sentence of the copy file: its keys are HAND rows				
+k321		SKIP						a sentence of the copy file: its keys are HAND rows				
+k322		SKIP						a sentence of the copy file: its keys are HAND rows				
+k323		SKIP						a sentence of the copy file: its keys are HAND rows				
+k324		SKIP						a sentence of the copy file: its keys are HAND rows				
+k325		SKIP						a sentence of the copy file: its keys are HAND rows				
+k326		SKIP						a sentence of the copy file: its keys are HAND rows				
+k327		SKIP						a sentence of the copy file: its keys are HAND rows				
+k328		SKIP						a sentence of the copy file: its keys are HAND rows				
+k329		SKIP						a sentence of the copy file: its keys are HAND rows				
+k330		SKIP						a sentence of the copy file: its keys are HAND rows				
+k331		SKIP						a sentence of the copy file: its keys are HAND rows				
+k332		SKIP						a sentence of the copy file: its keys are HAND rows				
+k333		SKIP						a sentence of the copy file: its keys are HAND rows				
+k334		SKIP						a sentence of the copy file: its keys are HAND rows				
+k335		SKIP						a sentence of the copy file: its keys are HAND rows				
+k336		SKIP						a sentence of the copy file: its keys are HAND rows				
+k337		SKIP						a sentence of the copy file: its keys are HAND rows				
+k338		SKIP						a sentence of the copy file: its keys are HAND rows				
+k339		SKIP						a sentence of the copy file: its keys are HAND rows				
+k340		SKIP						a sentence of the copy file: its keys are HAND rows				
+k341		SKIP						a sentence of the copy file: its keys are HAND rows				
+k342		SKIP						a sentence of the copy file: its keys are HAND rows				
+k343		SKIP						a sentence of the copy file: its keys are HAND rows				
+k344		SKIP						a sentence of the copy file: its keys are HAND rows				
+k345		SKIP						a sentence of the copy file: its keys are HAND rows				
+k346		SKIP						a sentence of the copy file: its keys are HAND rows				
+k347		SKIP						a sentence of the copy file: its keys are HAND rows				
+k348		SKIP						a sentence of the copy file: its keys are HAND rows				
+k349		SKIP						a sentence of the copy file: its keys are HAND rows				
+k350		SKIP						a sentence of the copy file: its keys are HAND rows				
+k351		SKIP						a sentence of the copy file: its keys are HAND rows				
+k352		SKIP						a sentence of the copy file: its keys are HAND rows				
+k353		SKIP						a sentence of the copy file: its keys are HAND rows				
+k354		SKIP						a sentence of the copy file: its keys are HAND rows				
+k355		SKIP						a sentence of the copy file: its keys are HAND rows				
+k356		SKIP						a sentence of the copy file: its keys are HAND rows				
+k357		SKIP						a sentence of the copy file: its keys are HAND rows				
+k358		SKIP						a sentence of the copy file: its keys are HAND rows				
+k359		SKIP						a sentence of the copy file: its keys are HAND rows				
+k360		SKIP						a sentence of the copy file: its keys are HAND rows				
+k361		SKIP						a sentence of the copy file: its keys are HAND rows				
+k362		SKIP						a sentence of the copy file: its keys are HAND rows				
+N4		The Library	the small label above the page’s heading, “Library”						2			
+H1		The Library	the line under the heading						3		Your saved settlements and campaigns. Reopen a town or export a dossier for the table.	Your saved settlements and campaigns.
+k289		The Library			V2							
+k290		The Library			V2							
+V2		The Library	the save meter at the top, when signed out						4		Sign in free to save up to 3 settlements and keep them across sessions.	Sign in free to save up to 3 settlements.
+k291		The Library			H3							
+k292		The Library			H3							
+k293		The Library			H3							
+H3		The Library	the save meter, at the limit of a free account					Below the limit it gains the same full stop (“2 of 3 saves left on Wanderer.”).	5		0 of 3 saves left on Wanderer · at cap	0 of 3 saves left on Wanderer.
+k294		The Library			T-40							
+k295		The Library			T-40							
+T-40		The Library	the save meter as a screen reader speaks it, at the limit						6		0 of 3 saves left on Wanderer. at cap	0 of 3 saves left on Wanderer.
+V5		The Library	the samples’ note, its close button as a screen reader speaks it						7			
+V6		The Library	the small capitals over the samples						8		Start from a sample. Or roll your own	Start from a sample
+V7		The Library	the line under them					Signed out, “your own saves” reads “a draft”, as before.	9		Three hand-picked seeds you can fork into your own saves. Each forks with a unique character. Same setting, different settlement.	Three samples you can fork into your own saves.
+k249		The Library			T2							
+k250		The Library			T2							
+T2		The Library	the search box, its grey hint					The count is an example.	10		Search 12 settlements + NPCs + powers…	Search 12 settlements, NPCs and powers…
+HAND		The Library	the sort menu, one of its choices	T5					11		Tier	Size
+HAND		The Library	the count beside the search, when filters are on	T11				The counts are an example.	12		12 settlements · 2 filters	12 settlements, 2 filters
+N6		The Library		N6 (RULED-10)								
+N6 (RULED-10)		The Library	the line under the New campaign button						13			
+F6		The Library	a campaign’s export menu, the line under “World Book”						14			
+DS4		The Library	the dialog that imports a campaign’s notes, the field for your own words on each event						15			
+k271		The Library			F11							
+k272		The Library			F11							
+F11		The Library	the question before a campaign is deleted					The count is an example. The part about the map prints only when the campaign has a saved map.	16		This campaign contains 4 settlement(s). They will become unassigned, not deleted. The saved map state will be lost.	Its 4 settlements stay in your Library, unassigned. The rest of the campaign is deleted with it, its saved map included. This cannot be undone.
+B3		The Library	the menu that moves selected settlements, when there is no campaign						17			
+k264		The Library			B6							
+k265		The Library			B6							
+k266		The Library			B6							
+k267		The Library			B6							
+k268		The Library			B6							
+B6		The Library	the question before selected settlements are deleted					The count is an example; for one it reads “This deletes 1 settlement and its neighbour links.”	18		These settlements will be gone for good, along with any neighbour links to them. Export a copy first if you want to keep one.	This deletes 5 settlements and their neighbour links. This cannot be undone. Export a copy first if you want one.
+k367		The Library			B5							
+k368		The Library			B5							
+B5		The Library	when an export of selected settlements fails						19		That export could not be created. Try again, or export settlements individually.	That export could not be created. Try again.
+B8		The Library	when a settlement is deleted while another deletion is still updating its campaign						20			
+k300		The Library			N6 (RULED-7)							
+k301		The Library			N6 (RULED-7)							
+N6 (RULED-7)		The Library	the heading over the list of settlements, when there is no campaign			CUT		With campaigns it reads “Unassigned (12)”, as before. The count is an example.	21		Settlements (12)	
+k296		The Library			C6							
+k297		The Library			C6							
+C6		The Library	a frozen settlement’s row, its button						22		Free a slot or Upgrade	Free a slot or upgrade
+HAND		The Library	a frozen settlement’s Reactivate button, while it works	C7					23		Restoring...	Reactivating…
+HAND		The Library	when a settlement cannot be reactivated until a slot is free	S4					24		key:en.js:en.errors.reactivateNeedsSlot	key:en.js:en.errors.reactivateNeedsSlot
+HAND		The Library	when every active slot is in use	S5					25		key:en.js:en.errors.reactivateSlotsFull	key:en.js:en.errors.reactivateSlotsFull
+HAND		The Library	when a reactivation fails	S6					26		key:en.js:en.errors.reactivateFail	key:en.js:en.errors.reactivateFail
+C8		The Library	a frozen settlement’s export button, its hint on hover						27			
+HAND		The Library	the question before one settlement is deleted, when it has neighbour links	C17				The count is an example.	28		This settlement has 2 neighbour link(s). Deleting it will remove those relationships from linked settlements. This settlement will be gone for good. Export a copy first if you want to keep one.	Deleting it removes its 2 neighbour links. This cannot be undone. Export a copy first if you want one.
+HAND		The Library	the same question, when it has none	C17 (no links)					29		This settlement will be gone for good. Export a copy first if you want to keep one.	This cannot be undone. Export a copy first if you want one.
+HAND		The Library	when a deletion could not be saved and the Library was put back	N8					30		key:en.js:en.errors.persistFail	key:en.js:en.errors.persistFail
+k278		The Library			N8 (destroyed)							
+k279		The Library			N8 (destroyed)							
+N8 (destroyed)		The Library	the control that marks a campaign’s settlement destroyed, its line						31			
+k310		The DM Screen										
+k311		The DM Screen										
+k312		The DM Screen										
+k313		The DM Screen										
+k314		The DM Screen										
+k315		The DM Screen										
+k316		The DM Screen										
+k317		The DM Screen										
+k318		The DM Screen										
+k319		The DM Screen										
+k306		The Surveyor’s workshop										
+k307		The Surveyor’s workshop										
+k308		The Surveyor’s workshop										
+k309		The Surveyor’s workshop										
+PAGE		The Library						The page of saved settlements and campaigns, as a visitor opens it from the header.				
