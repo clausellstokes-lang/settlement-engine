@@ -59,6 +59,11 @@ vi.mock('../../src/store/index.js', () => {
   useStore.__set = (next) => Object.assign(data, next);
   return { useStore };
 });
+// THE DOORS (src/lib/underDevelopment.js): the "place" move is withheld while the realm
+// door is closed (tests/components/doorsWorksRows.test.jsx pins that). These pins carry
+// the coach with that door opened by the one helper, every assertion as it was.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 
 import PostGenCoach from '../../src/components/PostGenCoach.jsx';
 import { useStore } from '../../src/store/index.js';
