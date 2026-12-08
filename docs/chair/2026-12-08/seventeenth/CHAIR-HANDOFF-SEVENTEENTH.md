@@ -485,3 +485,37 @@ otherwise.
     to it; the engine cure's part D; the feed's nuance of H4 (FEED-CURE 8's own measure of H4 may settle it: ruled at
     its close); the rows of the words tables ruled by message; the two census rows held back.
 
+- **T-25 WAVE 0 AND THE DOORS ARE IN THE JOIN; THE WORDS BUILDERS AND THE FINDER SEATED; THE SHARED GROUND RULED (written 16:51 UTC).**
+  - THE JOINER'S REPORT OF WAVE 0 (16:44 UTC), ACCEPTED: S-0a at 6977295b99, S-0b at d00d344504, S-0c at 318729abca,
+    each with one conflict in a register and both sides kept (S-0c's plants renumbered #158 to #168); no door test red
+    after any of them. THEN D-DOORS, merged at 228919a1 (16:45 UTC); the join's tip is e5ce0621e7 (one comment line
+    after it, read by the chair). THE JOIN NOW HOLDS WAVE 0 AND ALL FIVE DOORS BRANCHES. Left before its one set of
+    runs: D-debts.
+  - TWO ROWS OF T-23 CORRECTED BY THAT REPORT. `landingProseGrounding` IS GREEN since S-0c (its repair re-grounds the
+    landing's realm body): the row T-23 sent to WORDS-BUILD A is WITHDRAWN and was not put in its seating.
+    `phoneChromeFloor.census` is red by seven rows that were red before wave 0 (five routes from the veil cure's one
+    more floored line, two from the doors' root count): they are stored figures, NAMED for the owner's list after
+    the rebuild; nobody re-records them.
+  - WORDS-BUILD A (session_019yED1Pw3arHXhcnt5vpVwe), B (session_019yED1NhdARneUGPzyMtnY5) and C
+    (session_019yED1Nn8XWLqcRGLqJNBAG) SEATED at 16:50 UTC from the join at e5ce0621e7, each told which strings wave 0
+    moved on its pages (a ruled row whose "old" no longer stands is listed, not guessed). C carries one row from the
+    join's gates: the two exclamation marks of `CampaignStatePanel.jsx` (`voiceMechanics`).
+  - VEIL-FIND 1 SEATED at 16:49 UTC (session_019yED1PKBpGN1PN5CoN9ous) from the server lane at 9272aade8d (T-24).
+  - THE SHARED GROUND, RULED (it amends T-20's line on the wash). The five page lanes of waves 4 to 8 all stand on two
+    pieces that no page owns: the grammar's stylesheet (the thirteen devices the six samples were built from) and the
+    wash. If five lanes each brought their own, there would be five. ONE LANE BRINGS BOTH INTO THE PRODUCT, ONCE:
+    SITE-GROUND 1 (`prompts/START-SITE-GROUND-1.txt`), and it proves them on the two legal pages (sample 1, the one
+    the owner saw first), which therefore LEAVE WAVE 4's LANE (that lane keeps About, the Guide, the First Hundred
+    and the Roadmap page). IT IS CUT NOW AND NOT AFTER WAVE 1: it changes no word, and it meets the words lane in
+    eight sentences of the legal text only. WHAT THE CHAIR DECIDED FOR IT, so that a builder builds and does not
+    design: a page's ground and its width (reading or working) are said in the config, never found by a selector
+    that looks inside the page; a page not rebuilt keeps today's ground byte for byte; the outlines are generated
+    and never typed, with a check; the veil's strength is one named value; the two stylesheets hold no rounded
+    corner, no shadow and no colour that is not a token, AND A TEST HOLDS THAT, so that a stylesheet is no way
+    round the kill list (the lesson of the door's corner, T-23); the cost of the paper's layer is measured again in
+    the product and the lane stops if it is worse than twice today's worst; the measure of text off the paper
+    becomes a committed tool every page lane runs; the two pages change only after the guard lane's pin on the legal
+    text is merged; `PageHeader.jsx`, which every page shares, is not touched; in `src/App.jsx` two places only, and
+    never the two floating buttons (T-21). Its STATE ends with the steps a page lane follows to take the ground.
+  - WAVES 2 AND 3 stay as T-20 has them: one lane, cut when the three words builders have joined.
+

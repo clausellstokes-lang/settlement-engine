@@ -67,6 +67,14 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (T-13 and after; the table above is t
   the chair by message only and go into the chair's private hand-over, never into a pushed file.
 - THE SIXTEENTH CHAIR'S SESSIONS ARE NOT REACHABLE from this account (T-24): its private file comes from the owner or
   not at all.
+- THE JOIN is at e5ce0621e7 since 16:45 UTC: IT HOLDS WAVE 0 AND ALL FIVE DOORS BRANCHES (D-doors merged at
+  228919a1). Left before its one set of runs: D-debts (DOORS 18).
+- SEATED at 16:49 and 16:50 UTC (T-25): VEIL-FIND 1; WORDS-BUILD A, B and C, from the join at e5ce0621e7. The first
+  wave of the rebuild's words is therefore running.
+- SITE-GROUND 1 (T-25): the grammar's stylesheet and the wash brought into the product once, proven on the two legal
+  pages. `prompts/START-SITE-GROUND-1.txt`, on `lane/site-ground-2026-12-08` from the join. Its part 3 waits for the
+  guard lane's sha, which the chair sends. The five page lanes are cut when it, the words and waves 2 and 3 have
+  joined.
 - STILL TO WRITE of the second wave: the reader of 217 whole. The feed's reader's brief is written
   (`prompts/START-READER-CLOSE-19.txt`), seated after FEED-CURE 8 closes, on a scratch merge of the join with the feed.
 
@@ -91,6 +99,10 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | DOORS 18 | session_019yED1QtYYmf23C8ug98y9w |
 | REBUILD-GUARD 1 | session_019yED1PZ7y4k8diuJYatHQm |
 | SITE-WORDS 11 | session_019yED1PihfzyBVMUzAyRGMh |
+| VEIL-FIND 1 | session_019yED1PKBpGN1PN5CoN9ous |
+| WORDS-BUILD A | session_019yED1Pw3arHXhcnt5vpVwe |
+| WORDS-BUILD B | session_019yED1NhdARneUGPzyMtnY5 |
+| WORDS-BUILD C | session_019yED1Nn8XWLqcRGLqJNBAG |
 
 ### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
 
