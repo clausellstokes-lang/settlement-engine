@@ -581,7 +581,6 @@ export const en = Object.freeze({
       wanderer: {
         name:        'Wanderer',
         priceLabel:  'Free',
-        priceSub:    'forever',
         tagline:     'For the curious DM trying things out.',
         cta:         'Start free',
         // Size is FREE: a free account generates ANY size up to metropolis
@@ -641,11 +640,11 @@ export const en = Object.freeze({
         // priceSub: a key named price* is a key something can render as one, which is
         // exactly why the Founder's two price keys stay deleted (above).
         standingSub: 'Opens with the launch',
-        tagline:     'Thirty chairs in the credits, for as long as SettlementForge runs.',
+        tagline:     'Thirty chairs in the credits.',
         cta:         'Request a chair',
         chairsHeld:  '{held} of 30 chairs held.',
         features: [
-          'Everything in Cartographer, forever',
+          'Everything in Cartographer, with no renewal',
           'Founder badge on your dossiers',
           'Direct line to the dev (Discord)',
           'Early access to new simulators',
@@ -660,7 +659,7 @@ export const en = Object.freeze({
     },
     creditPacks: {
       heading:  'Narrative Credit Packs',
-      subhead:  'A credit refines one settlement\'s data into narrated prose. Buy in bulk for a deeper discount. Purchased credits never expire.',
+      subhead:  'A credit refines one settlement\'s data into narrated prose. Buy in bulk for a deeper discount. Credits bought in a pack do not expire.',
       pack:     '{credits} credits',
       perEach:  '{price}/ea',
       best:     'Best value',
@@ -703,9 +702,9 @@ export const en = Object.freeze({
           ],
         },
         founder: {
-          tagline:  'The whole living simulation, for as long as SettlementForge runs. By invitation.',
+          tagline:  'The whole living simulation. By invitation.',
           features: [
-            'Everything in Cartographer, forever',
+            'Everything in Cartographer, with no renewal',
             'Founder badge on your dossiers',
             'Direct line to the dev (Discord)',
             'Early access to new simulators',
@@ -1548,7 +1547,7 @@ export const en = Object.freeze({
     },
     founder_eligible: {
       headline: 'The Hall should know your name.',
-      body:     'Five settlements, neighbours linked, dossiers exported. The Founders’ Hall keeps thirty chairs, given by invitation and never sold. Ask for one by letter.',
+      body:     'Five settlements, neighbours linked, dossiers exported. The Founders’ Hall keeps thirty chairs, given by invitation. Ask for one by letter.',
     },
   },
 
@@ -1560,7 +1559,7 @@ export const en = Object.freeze({
   pricingPitch: {
     wanderer: {
       lineNew:          'Generate any size, free. Find out if it works for you.',
-      lineIntermediate: 'Any size, free forever. See if a session a week calls for more.',
+      lineIntermediate: 'Any size, free. See if a session a week calls for more.',
       lineWorldbuilder: 'Try the engine, full size. Three saves is enough to see if the coherence holds.',
     },
     cartographer: {
@@ -1570,8 +1569,8 @@ export const en = Object.freeze({
     },
     founder: {
       lineNew:          'For DMs who already know they’ll build campaigns. A chair is asked for, not bought.',
-      lineIntermediate: 'Thirty chairs in the Founders’ Hall, given by invitation and never sold.',
-      lineWorldbuilder: 'For DMs running living regions. A place in the credits, for as long as SettlementForge runs.',
+      lineIntermediate: 'Thirty chairs in the Founders’ Hall, given by invitation.',
+      lineWorldbuilder: 'For DMs running living regions. A place in the credits.',
     },
   },
 

@@ -351,7 +351,7 @@ export default function PurchaseModal({ onClose }) {
           <CaptchaGate action="checkout" onToken={setCaptchaToken} className="captcha-checkout" />
 
           <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, textAlign: 'center', lineHeight: 1.5 }}>
-            Payments processed securely by Stripe. Credits never expire.
+            Payments are processed by Stripe. Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.
           </div>
 
           {/* Point-of-purchase legal links (additive only — no paid-surface
