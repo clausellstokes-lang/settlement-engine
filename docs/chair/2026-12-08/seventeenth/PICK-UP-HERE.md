@@ -194,7 +194,7 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | ENGINE-CURE 4 (T-42) | session_019yED1RUBrtivDj59gj63Ls, `lane/engine-cure-2026-12-06` from 37afa81694: units A, B1, B2, C, D |
 | WORDS-BUILD C4 (T-42) | session_019yED1PocMLSdyoUwEhdn26, `lane/words-build-c-2026-12-08` from a91e69a1f9 |
 | OWNER-LIST B3 (T-42) | session_019yED1RTct7YBEwwLb1PdzR, `lane/owner-list-b-2026-12-08` from 910840e84c |
-| THE FIVE SAMPLED FAMILIES (T-42) | to seat on the join after JOINER 11's unit (vi), by `prompts/START-SITE-PAGE.txt` with each sample's folder: Pricing, the Compendium, Create, the Gallery with a public frame, the landing; lanes `lane/site-page-<family>-2026-12-08` |
+| THE FIVE SAMPLED FAMILIES (T-43) | to seat on the join after JOINER 11's unit (vi), by `prompts/START-SITE-PAGE.txt` AND `prompts/START-SITE-PAGE-SAMPLED.txt` with each sample's folder: Pricing, the Compendium, Create, the Gallery (its public frames a second seat's), the landing (measure, proposal, stop); lanes `lane/site-page-<family>-2026-12-08` |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -313,6 +313,11 @@ the owner's deploy order.
    owed the four without).
 11. NAMED FOR HIM, NOT BUILT (T-42): a bound on the rows that two early refusals of the forge write to the cost
    log. ONE MATTER UNDER RULE 13 is in the private file (part 18j) and is told to him in chat.
+12. THE SIZES ARE HIS SIGNING, AND HE HAS THE SAMPLE (T-43): ten pictures of the Compendium at a desk screen,
+   before beside after, sent on 2026-12-08. Nothing of the type floor's lane joins until he has signed.
+13. BANKED AND NAMED FOR HIM (T-43): a printed page shows the two scroll buttons and the phone's bar when
+   background graphics are on (wave 8); the load of saved maps brings every map's whole data on every page
+   (the Realm's door's debt, before that door opens).
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

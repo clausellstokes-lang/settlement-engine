@@ -1572,3 +1572,55 @@ otherwise.
     SERVER-VEIL 10's answer on the second home; the feed lane's reader and the figures' reader (T-36); a reader
     of the three doors' cures once DOORS 21 closes; a successor for ENGINE CHECK 3's unread flows; the rulings on
     ENGINE CHECK 3's observation and ENGINE CHECK 5's three modules; the engine cure's join after ENGINE-CURE 4.
+- **T-43 THE BRIEF FOR A FAMILY WITH A SAMPLE; THE TYPE FLOOR'S LANE IS THE OWNER'S SAMPLE AND JOINS NOTHING YET; THE
+  DOORS' FIRST GUARANTEE NARROWED (written 20:15 UTC).**
+  - `prompts/START-SITE-PAGE-SAMPLED.txt` AMENDS THE PAGE SEATS' START FILE for the five families that have an
+    accepted sample (Pricing, the Compendium, Create, the Gallery with a public frame, the landing). WHY IT IS
+    NEEDED: the other file's guarantee is "with the words the product prints today, to the character", and a sample
+    changes a page's structure and its words together (a ruled table has column heads and row labels that no page
+    prints today). So a sampled family's part 0 gains three tables: (f) every string the fragment prints beside the
+    product's, marked SAME, RULED, THE PRODUCT'S, SAMPLE-NEW or GONE; (g) every control with what it does in each
+    state of account, tier, door and purchases, beside where the fragment puts it; (h) every state the page has,
+    beside the devices that set it. A SAMPLE-NEW ROW IS BUILT ONLY WHEN THE CHAIR HAS RULED ITS WORDS; a GONE row no
+    ruling names stays; a control the fragment does not show is a question and is never dropped; every number is
+    drawn from where the product draws it. The ruled rows the words lane listed as "the sample's lines" (lane A's
+    STATE, "NOT BUILT, LISTED") are the page seat's. A page longer than its sample by more than a tenth is a stop.
+    Each seat's pictures carry the fragment mounted on its own build, so that the owner sees what he accepted
+    beside what is built.
+  - THE FIVE ARE SEATED ON THE JOIN AFTER JOINER 11's UNIT (vi), each on `lane/site-page-<family>-2026-12-08`, one
+    page a push. PRICING: Pricing; then the page after checkout. THE COMPENDIUM: the hub, a section, an entry; the
+    custom content pages are behind a closed door and are not rebuilt. CREATE: Basic, then Advanced; the first
+    screen keeps its full painting (item 6). THE GALLERY: the list and its empty state; the public frames and the
+    notices are a second seat's on a lane of their own. THE LANDING: measure first, its first-paint gate confirmed
+    by a plant, a proposal, and a stop for the chair's ruling before anything on it moves (the roadmap, 8.3: it
+    holds the most that the owner protects).
+  - THE TYPE FLOOR'S LANE. TYPE-FLOOR 2 sent its pictures (859d500e46: the Compendium's front page and one of its
+    section pages at 1440, base beside tip, ten files): SENT TO THE OWNER, who signs the sizes on them. RULED: the
+    lane is HIS SAMPLE OF THE SIZES and joins nothing yet. The pages are recomposed in the grammar family by family
+    (T-42), and each takes its sizes from the grammar, so the lane's wrappers on the Compendium's files would meet
+    the Compendium's own page lane. TYPE-FLOOR 2 finishes its part 1 (the proofs, the owner's table, what would
+    break). PART 2 IS NOT SEATED: when the page lanes have closed, the floor's census says which runs are still
+    under their floor, and the mechanism is applied to those alone.
+  - JOINER 11: (a) Privacy's eight apostrophes, 7dbe0128fa: the pin moves by eight characters, and with the two
+    kinds folded to one the pin before and after is byte-equal (sha256 96c6f44d...); the nine places stand in its
+    STATE for the owner's list. It closed at 870074f279 and went on, as a second turn, with units (iv) to (vi).
+    REDS LEFT ON THE JOIN, by name: the Hall's pin (cured on the founders' lane, e6cb6e4a92: its difference was
+    five lines, each a ruled row); the manifest's totality (SITE-GROUND 3); the base's `voiceMechanics` on the
+    campaign's state panel and the phone census's five unsigned rows (the owner's signing).
+  - WORDS-BUILD A3's CLOSE IS ACCEPTED at ddcfaff3d5 (T-40's two reds cured: 62fede92ad and 3101527a53).
+  - SITE-GROUND 3 CLOSED `BUILT` at 87c307e03f under its start file, before T-42's rulings reached it (a message
+    reaches a seat at its turn's end). It is building them as a second turn: the rules off the two legal pages,
+    the header strip verified, the manifest's entry, four new pictures. ONE THING ITS PRINT MEASURE FOUND: with
+    background graphics on, a printed page shows the two scroll buttons and the phone's bar. BANKED for wave 8
+    (the shell) and named for the owner; no lane touches the scroll buttons (his word).
+  - DOORS 21's UNIT 4, RULED on its table (07d96f0a10). THE DOORS' FIRST GUARANTEE IS NARROWED TO A PAGE'S OWN
+    REQUESTS: WHILE A DOOR IS CLOSED, THE PAGE THAT SHOWS IT ASKS THE SERVER FOR NOTHING OF WHAT IS BEHIND IT. The
+    signed-in load of a person's own rows is the app's and no page's. (a) Saved maps: the read stays; the Library
+    is an open page and campaigns are its own. Its weight (every map's whole data, on every page, with no limit)
+    is BANKED as the Realm's door's debt. (b) Custom content's three reads stay: they are one half of a two-way
+    sync, and stopping one half is a larger risk than a read that brings nothing while no account can author.
+    BANKED as that door's debt. (c) UNIT 4b IS BUILT: while custom content is closed the Compendium's front page
+    prints no count on the custom content tile (one condition at one site, by that door's own reader, red first).
+    Unit 5 is accepted at 4fa7821672.
+  - OWNER-LIST B3: the sign-in family is written (8e092aa366: 11 rows, 9 changed, 1 cut, 1 new) and the two legal
+    pages' labels (972436a441: 2 rows); the two retired addresses follow.
