@@ -538,3 +538,75 @@ the button's two halves and the largest (251 sites, 15 pins), so they come after
 Nothing of the seat's three parts. OPEN (for the chair): the gold count of the views behind sign-in (account, admin, the
 library's own rows) needs a signed-in pass; the "ai" face's fold and the Toast's removal are the owner's; sizes are the
 owner's to sign.
+
+## SHARED CONTROLS 3
+
+3b177fbb7567998b981eeb2a898e3759748be898 (the lane's tip as the seat took it; local HEAD was 5796fe346, fast-forwarded to it)
+
+Seat: SHARED CONTROLS 3 of the seventeenth chair. The chair's ruling (2026-12-08 22:49 UTC): units 1, 2 and 4 of PART 4 are
+this seat's, under the owner's veto; unit 3, the fold of the tinted faces in unit 11, and unit 13 are HELD for the owner's
+word; unit 12 waits for the sign-in lane. THE JOIN MERGED FIRST: `lane/fourth-join-2026-12-06` at c9d474ebd5 into
+3b177fbb7, clean, the merge f721f72a28. That merge is THE BASE of every proof below.
+
+THE PROOF'S METHOD (every unit): `rebuild-guard/tools/proofPages.mjs` build and take on a detached worktree of the base
+and of the unit's commit (scratch, outside the tree), 150 page-widths each, then compare. TWO KINDS OF NOISE, measured
+base against base (the base taken twice): the floating "↓" scroll button appears or not at 1440 on `create-member-back`,
+`gallery-hub-*` and `not-found` (4440 px, the text "↓" one line, it flips in both directions between two takes of ONE
+tree), and `account-security@1440` differs by 43.854% between two takes of one tree (its masked figure 12319). Neither is
+a move; a page counted as MOVED is one that differs in every take.
+
+### UNIT 1, THE HELP MARK'S INK: BUILT at 1fb7a2d416
+
+WHAT: `compendium/HelpPopover.jsx` and `primitives/InfoPill.jsx`, the "?" ink from `GOLD_DEEP` (gold-700 #8C6F32, 4.35 to 1
+on paper) to `GOLD_TXT` from `theme.js`, the re-export of `color['gold-800']` (#6A511F, 6.87 to 1). No typed hex. NOTHING
+ELSE: InfoPill's ring (drawn in GOLD_DEEP by its gradient) is unit 2's to remove and is left; the popovers, the names, the
+acts, the sizes are untouched.
+
+GUARD, written first: `tests/components/helpMarkDrawing.test.jsx` (both marks' computed ink is `color['gold-800']`).
+At the base: 2 failed | 1 passed, each "Received: rgb(140, 111, 50)". At 1fb7a2d416: 3 passed. PLANTS: InfoPill back to
+GOLD_DEEP, 1 failed (InfoPill's case alone); HelpPopover back to GOLD_DEEP, 1 failed (its case alone); both restored.
+
+PINS (every test that reads either file, by search): `tests/components/infoPill.test.jsx` 3 passed;
+`tests/lint/guidanceOrigin.walker.test.js` 20 passed; `tests/ui/compendiumWorldInputs.test.jsx` 4 passed. NONE reads a
+style, so none was re-pointed. The guarantee, word for word: the mark's act (InfoPill: hover, focus, tap, Escape; HelpPopover:
+the toggle and its HELP_POPOVER_OPENED event), its states, its spoken name ("What this shows"; "Help: <title>"), its place in
+the order of focus, what it asks of the server (nothing) and what it stores (nothing) are what they were.
+
+| reader's check | base f721f72a28 | unit 1 1fb7a2d416 |
+|---|---|---|
+| HelpPopover "?" ink | GOLD_DEEP #8C6F32, 4.35 to 1 | GOLD_TXT = gold-800 #6A511F, 6.87 to 1 |
+| InfoPill "?" ink | GOLD_DEEP #8C6F32, 4.35 to 1 | GOLD_TXT = gold-800 #6A511F, 6.87 to 1 |
+| InfoPill ring | GOLD_DEEP gradient | unchanged (unit 2) |
+| sizes, boxes, names, acts | as measured in PART 1 | unchanged |
+
+GATES (each by name, through gate-tail, base beside unit): `negativeAssertionAnchor.walker` 9 passed / 9 passed (the
+anchor walker, the test file added: unchanged); `sovereigntyLightingContract.walker` 1 failed | 33 passed / the same one
+red (its census figure, a base red, untouched); `sovereigntyKindPools.walker` 53 / 53; `tests/design/contrast.test.js` 78 /
+78; `tests/lint/pageClashCensus.walker.test.js` 4 / 4; `tests/design/deepCraftKillList.test.js` 4 / 4 (no ceiling moved:
+both files hold borderRadius 0, boxShadow 1 (HelpPopover's popover), rgba 0, tinted 0, hex 0, before and after);
+`phoneChromeFloor.census` 1 failed | 8 passed at the base and the same rows at the unit (a base red, rows identical by diff);
+`publicChromeFloor.census` 12 / 12. THE CENSUS OF TYPE and THE PHONE CENSUS: no size moved, no row moves.
+
+THE PROOF TOOL, base beside 1fb7a2d416: 150 page-widths, 21 differ. MOVED, and only by the mark (the text equal, the words
+equal): `create-basic` 191 / 244 px and `create-advanced` 191 / 244 (HelpPopover) at 1440 / 390; `create-made` 54 / 64,
+`public-frame` 54 / 64, `party-link` 54 / 64, `gallery-report` 54 / 64, `moment-card` 54 / 64 (InfoPill, the made
+settlement's sections). The library with a saved settlement (`library`) does not move: its rows mount no section with a
+help mark. NOISE as above: `create-member-back`, `gallery-hub-war`, `gallery-hub-terrain`, `gallery-hub-tier`, `not-found`
+(the "↓" button; taken again, the set of pages that show it changed) and `account-security@1440`. ONE ITEM FOR THE CHAIR:
+`compendium-custom@1440` differs in 7 pixels at x 42 to 44, y 435 to 465, every channel by 1 (e.g. 159,172,184 to
+159,171,184): the antialiased corners of a small box at the page's left edge, not a help mark; it repeats in a second take
+of both trees and is absent between two takes of the base. PLAUSIBLE: rasterisation of the same drawing under a different
+entry chunk; no element of the page changed. Said here rather than ruled by the seat.
+
+DOSSIER PAGES (measured by the census and the proof): InfoPill's six sites are ALL dossier files (`new/Primitives.jsx`'s
+Section and `new/tabs/{Institutions,NPCs,Power,Services,Substrate}Tab.jsx`), so the mark stands on every dossier page the
+proof takes: `create-made`, `public-frame`, `party-link`, `gallery-report`, `moment-card`. HelpPopover's one site
+(`ConfigurationPanel.jsx`) is not a dossier page. Unit 1 is the contrast cure and lands at every site.
+
+FIRST PAINT: the blocking sheet `/assets/index-CgM5Al90.css` 19742 bytes at the base and at the unit (same name, same
+bytes); `index.html` 8395 bytes (configured) and 8309 (e2e) at both, the one difference the entry chunk's hashed name.
+No rule went into `src/index.css`.
+
+FOR THE OWNER (wave 8): the "?" beside a section of a made settlement (Create, the library's public frames, the Gallery)
+and beside Create's configuration settings is a darker gold, from 4.35 to 1 against the paper to 6.87 to 1: readable at
+the floor. Nothing else on any page moved.
