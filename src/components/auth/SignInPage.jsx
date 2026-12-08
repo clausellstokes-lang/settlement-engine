@@ -16,11 +16,11 @@ import { useStore } from '../../store/index.js';
 import { navigate, navigatePath } from '../../hooks/useRoute.js';
 import { guardForView, isSafeNextPath, resolveLocation, routeLabelForView, viewToPath } from '../../lib/routes.js';
 import AuthPanel, { AUTH_MODE_VIEW } from './AuthPanel.jsx';
-import { AuthPageShell, FooterLink } from './authUI.jsx';
-import RefusalNotice from '../primitives/RefusalNotice.jsx';
+import { FooterLink } from './authUI.jsx';
+import SignInSheet from './SignInSheet.jsx';
+import { SheetRefusal } from './sheetControls.jsx';
 import { REFUSAL_REASONS, refusalOf } from '../../lib/refusalReasons.js';
 import { t } from '../../copy/index.js';
-import { SP } from '../theme.js';
 
 function readNext() {
   if (typeof window === 'undefined') return '/create';
@@ -70,7 +70,9 @@ export default function SignInPage() {
   const goMode = (mode) => navigate(AUTH_MODE_VIEW[mode] || 'signin');
 
   return (
-    <AuthPageShell
+    // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 2, the chair's plate, 2026-12-08): SignInSheet in AuthPageShell's
+    // place and AuthPanel's `sheet` drawing. The words, the fields, their order and every press are as before.
+    <SignInSheet
       // Route the title through the shared auth token (cross-surface consistency,
       // mirroring RegisterPage): the page formerly hand-wrote it, drifting from the
       // modal/panel copy.
@@ -88,30 +90,29 @@ export default function SignInPage() {
         // The footer's "Forgot your password?" is gone (the words ruling RULED-3,
         // row S13): the panel above already prints "Forgot password?" as its own
         // control on this page, so the page offered reset twice.
-        <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: `${SP.xs}px ${SP.md}px`, justifyContent: 'center' }}>
-          <span>
-            New here?{' '}
-            <FooterLink
-              href={viewToPath('register')}
-              onClick={(e) => { e.preventDefault(); navigate('register'); }}
-            >
-              Create an account
-            </FooterLink>
-          </span>
-        </span>
+        <>
+          New here?{' '}
+          <FooterLink
+            href={viewToPath('register')}
+            onClick={(e) => { e.preventDefault(); navigate('register'); }}
+          >
+            Create an account
+          </FooterLink>
+        </>
       }
     >
       {/* The reason sits ABOVE the form, which is its door: the notice names the page
           that is waiting and the next control the reader meets is the one that gets
           them there. Read at render, not latched, so a `next` that changes takes the
           sentence with it. */}
-      <RefusalNotice refusal={guardedNextRefusal()} style={{ marginBottom: SP.md }} />
+      <SheetRefusal refusal={guardedNextRefusal()} />
       <AuthPanel
         initialMode="signin"
         showTabs={false}
+        sheet
         onAuthed={goNext}
         onModeChange={goMode}
       />
-    </AuthPageShell>
+    </SignInSheet>
   );
 }

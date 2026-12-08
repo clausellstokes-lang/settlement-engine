@@ -39,7 +39,9 @@ if (args[0] === '--compare') {
   const strip = (o) => JSON.parse(JSON.stringify(o, (k, v) => (k === 'focus' ? undefined : v)));
   if (args.includes('--common')) { if (!a.presses) delete b.presses; if (!b.presses) delete a.presses; }
   Object.assign(a, strip(a)); Object.assign(b, strip(b));
-  const sa = JSON.stringify(a, null, 1).split('\n'); const sb = JSON.stringify(b, null, 1).split('\n');
+  // The local server's port is the run's, not the page's: an address that carries it is compared without it.
+  const text = (o) => JSON.stringify(o, null, 1).replace(/localhost(%3A|:)\d+/g, 'localhost$1PORT');
+  const sa = text(a).split('\n'); const sb = text(b).split('\n');
   for (let i = 0; i < Math.max(sa.length, sb.length); i++) {
     if (sa[i] !== sb[i]) { console.log(`DIFFER at line ${i + 1}:\n- ${sa[i]}\n+ ${sb[i]}`); process.exit(1); }
   }

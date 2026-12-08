@@ -1,0 +1,169 @@
+/**
+ * components/auth/sheetControls.jsx: the sign-in form's controls as the site grammar draws them (SITE-PAGE SIGNIN 2,
+ * the seventeenth chair's plate, ruled 2026-12-08).
+ *
+ * ONE PAGE AT A TIME. These are the twins of authUI.jsx's Input, Checkbox, Button, Alert, OAuthButton and OrDivider,
+ * for a page that stands on the grammar's sheet (`AuthPanel sheet`). authUI.jsx is NOT changed: the pages of the family
+ * not yet rebuilt and the modal keep drawing from it, to the pixel. Each twin keeps its original's element, kind,
+ * label, accessible name, role and handler exactly (the family's field table holds it, base beside tip); only the
+ * drawing moves, from inline styles to the grammar's classes and `src/styles/signinSheet.css`.
+ *
+ * The actions are the house's Button primitive used as it is (its size, fill and ink), with the grammar's one
+ * difference passed through its own `style` prop: no corner (GRAMMAR.md device 7, "the product's Button, size lg,
+ * without a corner").
+ */
+import { useState, useId } from 'react';
+import DSButton from '../primitives/Button.jsx';
+import IconButton from '../primitives/IconButton.jsx';
+import { t } from '../../copy/index.js';
+import { refusalCopy } from '../primitives/RefusalNotice.jsx';
+
+const NO_CORNER = Object.freeze({ borderRadius: 0 });
+
+/** A labelled field: the label above, the input the full column, 16 px, 44 px tall (device 8). */
+export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyDown, label }) {
+  const [reveal, setReveal] = useState(false);
+  const isPassword = type === 'password';
+  const effectiveType = isPassword && reveal ? 'text' : type;
+  const labelId = useId();
+
+  const field = (
+    <input
+      type={effectiveType}
+      placeholder={placeholder}
+      aria-label={placeholder}
+      {...(label ? { 'aria-labelledby': labelId } : {})}
+      value={value}
+      onChange={e => onChange(e.target.value)}
+      onKeyDown={onKeyDown}
+      className={isPassword ? 'sg-signin-input sg-signin-input--secret' : 'sg-signin-input'}
+    />
+  );
+
+  const control = !isPassword ? field : (
+    <div className="sg-signin-secret">
+      {field}
+      <div className="sg-signin-reveal">
+        <IconButton
+          glyph={reveal ? '◉' : '◎'}
+          label={reveal ? t('auth.password.hide') : t('auth.password.show')}
+          tone="ghost"
+          size="xl"
+          pressed={reveal}
+          onClick={() => setReveal(r => !r)}
+        />
+      </div>
+    </div>
+  );
+
+  if (!label) return control;
+  return (
+    <div className="sg-field sg-signin-field">
+      <span id={labelId} className="sg-field-label">{label}</span>
+      {control}
+    </div>
+  );
+}
+
+/** The checkbox, its id and accessible name as authUI's. */
+export function SheetCheckbox({ checked, onChange, label }) {
+  const id = `checkbox-${String(label).replace(/\s+/g, '-').toLowerCase()}`;
+  return (
+    <label htmlFor={id} className="sg-signin-check">
+      <input
+        id={id}
+        type="checkbox"
+        aria-label={label}
+        checked={checked}
+        onChange={e => onChange(e.target.checked)}
+      />
+      {label}
+    </label>
+  );
+}
+
+/** The ONE gold action (primary), or a plain one (ghost: the instrument face), the full column. */
+export function SheetButton({ onClick, children, variant = 'primary', disabled }) {
+  return (
+    <DSButton
+      variant={variant === 'primary' ? 'primary' : 'secondary'}
+      size="lg"
+      fullWidth
+      onClick={onClick}
+      disabled={disabled}
+      style={NO_CORNER}
+    >
+      {children}
+    </DSButton>
+  );
+}
+
+/** A plain action at its own width (Forgot password?, Resend, Use a different email). */
+export function SheetPlainButton({ onClick, children, disabled }) {
+  return (
+    <span className="sg-signin-aside">
+      <DSButton variant="secondary" size="lg" onClick={onClick} disabled={disabled} style={NO_CORNER}>
+        {children}
+      </DSButton>
+    </span>
+  );
+}
+
+/** Another way in: plain, the full column, the provider's mark kept. */
+export function SheetOAuthButton({ glyph, label, onClick, disabled }) {
+  return (
+    <DSButton
+      variant="secondary"
+      size="lg"
+      fullWidth
+      onClick={onClick}
+      disabled={disabled}
+      title={`Continue with ${label}`}
+      icon={glyph}
+      style={NO_CORNER}
+    >
+      <span>Continue with {label}</span>
+    </DSButton>
+  );
+}
+
+/** "OR": the label voice between two hairlines. */
+export function SheetOrDivider({ label = 'or with email' }) {
+  return (
+    <div className="sg-signin-or" aria-hidden="true">
+      <span className="sg-signin-or-line" />
+      <span className="sg-label">{label}</span>
+      <span className="sg-signin-or-line" />
+    </div>
+  );
+}
+
+/** A notice (device 13), above the first field: an error in rubric ink, a success or an information in the body's. */
+export function SheetAlert({ type, children }) {
+  return (
+    <div
+      role={type === 'error' ? 'alert' : 'status'}
+      aria-live={type === 'error' ? 'assertive' : 'polite'}
+      className={type === 'error' ? 'sg-notice sg-signin-note sg-signin-note--error' : 'sg-notice sg-signin-note'}
+    >
+      <span>{children}</span>
+    </div>
+  );
+}
+
+/**
+ * The refusal line (a guarded page sent the visitor here), as a notice: RefusalNotice's words, role and nesting
+ * (rubric, then body), drawn by the grammar.
+ */
+export function SheetRefusal({ refusal }) {
+  const copy = refusal ? refusalCopy(refusal.reason, refusal.vars ?? null) : null;
+  if (!copy) return null;
+  return (
+    <div role="alert" className="sg-notice sg-signin-note sg-signin-refusal">
+      <div>
+        <div className="sg-label sg-signin-rubric">{copy.rubric}</div>
+        <div>{copy.body}</div>
+      </div>
+    </div>
+  );
+}

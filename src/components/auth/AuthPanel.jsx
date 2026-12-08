@@ -34,8 +34,12 @@ import {
   // `Button` here is the auth-page full-width CTA (its own prop API: always
   // width:100%, variants primary/success/danger/ghost) — kept under an alias so
   // the design-system Button primitive above can own the canonical name.
-  Input, Checkbox, Button as AuthCTAButton, Alert, OAuthButton, OrDivider, GoogleGlyph, DiscordGlyph,
+  Input as PanelInput, Checkbox as PanelCheckbox, Button as PanelCTAButton, Alert as PanelAlert,
+  OAuthButton as PanelOAuthButton, OrDivider as PanelOrDivider, GoogleGlyph, DiscordGlyph,
 } from './authUI.jsx';
+import {
+  SheetInput, SheetCheckbox, SheetButton, SheetPlainButton, SheetAlert, SheetOAuthButton, SheetOrDivider,
+} from './sheetControls.jsx';
 import { chromeFontSize } from '../../design/proseScale.js';
 
 // AuthPanel's internal mode vocabulary → the public route view id its
@@ -43,6 +47,21 @@ import { chromeFontSize } from '../../design/proseScale.js';
 // touches this; the /signin · /register · /reset-password pages use it to
 // turn an onModeChange(mode) callback into a navigate(view). 'verify' is
 // absent on purpose — that transition stays inline ("check your inbox").
+// THE TWO DRAWINGS OF THE ONE FORM (SITE-PAGE SIGNIN 2, 2026-12-08). The panel's (authUI.jsx) for the modal and
+// every page not yet rebuilt; the sheet's (sheetControls.jsx, the site grammar) for a page that passes `sheet`.
+// Each control of one is the other's twin: same element, kind, label, role and handler. Only the drawing differs.
+const PanelPlainButton = ({ onClick, disabled, children }) => (
+  <Button variant="ghost" size="sm" onClick={onClick} disabled={disabled}>{children}</Button>
+);
+const PANEL_UI = Object.freeze({
+  Input: PanelInput, Checkbox: PanelCheckbox, AuthCTAButton: PanelCTAButton, Alert: PanelAlert,
+  OAuthButton: PanelOAuthButton, OrDivider: PanelOrDivider, PlainButton: PanelPlainButton,
+});
+const SHEET_UI = Object.freeze({
+  Input: SheetInput, Checkbox: SheetCheckbox, AuthCTAButton: SheetButton, Alert: SheetAlert,
+  OAuthButton: SheetOAuthButton, OrDivider: SheetOrDivider, PlainButton: SheetPlainButton,
+});
+
 export const AUTH_MODE_VIEW = Object.freeze({
   signin: 'signin',
   signup: 'register',
@@ -76,7 +95,11 @@ export default function AuthPanel({
   onAuthed,                 // called after a session is established (password paths)
   onModeChange,             // (mode) => void — pages navigate; modal switches in place
   showTabs = true,          // modal shows the Sign In / Create Account toggle
+  sheet = false,            // a page on the site grammar's sheet: the grammar's drawing (off: the panel's, unchanged)
 }) {
+  const { Input, Checkbox, AuthCTAButton, Alert, OAuthButton, OrDivider, PlainButton } = sheet ? SHEET_UI : PANEL_UI;
+  // On the sheet a wrapper takes the grammar's class in place of its inline drawing; off the sheet, the style as before.
+  const box = (style, className) => (sheet ? { className } : { style });
   const mobile = useIsMobile();
   const authSignUp = useStore(s => s.authSignUp);
   const authSignIn = useStore(s => s.authSignIn);
@@ -208,17 +231,17 @@ export default function AuthPanel({
   // strip: resend for a lost/expired link, or step back to fix a typo'd email.
   if (magicSent) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }}>
+      <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
         <Alert type="success">
           {t('auth.magic.sent', { email: email.trim() })}
         </Alert>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
-          <Button variant="ghost" size="sm" onClick={handleMagicLink} disabled={loading}>
+        <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.xs }, 'sg-signin-ways')}>
+          <PlainButton onClick={handleMagicLink} disabled={loading}>
             {loading ? t('auth.button.working') : t('auth.button.resend')}
-          </Button>
-          <Button variant="ghost" size="sm" onClick={() => { setMagicSent(false); setError(null); }}>
+          </PlainButton>
+          <PlainButton onClick={() => { setMagicSent(false); setError(null); }}>
             {t('auth.button.differentEmail')}
-          </Button>
+          </PlainButton>
         </div>
       </div>
     );
@@ -227,7 +250,7 @@ export default function AuthPanel({
   // ── Email verification (post sign-up "check your inbox") ──────────────────
   if (mode === 'verify') {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }}>
+      <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
         <Alert type="success">
           We sent a confirmation link to <strong>{email}</strong>. Check your inbox and click the link to activate your account.
         </Alert>
@@ -249,7 +272,7 @@ export default function AuthPanel({
 
   // ── Sign-in / Sign-up ─────────────────────────────────────────────────────
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
+    <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.md }, 'sg-signin-form')}>
       {showTabs && (
         <div style={{ display: 'flex', overflow: 'hidden', border: `1px solid ${BORDER}` }}>
           {[['signin', 'Sign In'], ['signup', 'Create Account']].map(([id, label]) => (
@@ -279,7 +302,7 @@ export default function AuthPanel({
         </div>
       )}
 
-      <p style={{ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }}>
+      <p {...box({ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }, 'sg-deck')}>
         {mode === 'signup'
           ? t('auth.signupSubtitle', { tier: getTierDisplayName('free') })
           : t('auth.signinSubtitle')}
@@ -317,9 +340,9 @@ export default function AuthPanel({
       {/* Forgot-password, surfaced directly for sign-in (no longer buried in a
           disclosure). Routes to the security-question reset mode. */}
       {mode === 'signin' && (
-        <Button variant="ghost" size="sm" onClick={() => requestMode('reset')}>
+        <PlainButton onClick={() => requestMode('reset')}>
           {t('auth.password.forgot')}
-        </Button>
+        </PlainButton>
       )}
 
       {/* ── Alternatives ──────────────────────────────────────────────────────
@@ -328,7 +351,7 @@ export default function AuthPanel({
           Sign-up does NOT offer the link — account creation is password-only
           (mirrors OAuth being withheld from sign-up). */}
       {(showDiscord || showGoogle) && (
-        <div data-testid="oauth-section" style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm }}>
+        <div data-testid="oauth-section" {...box({ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm }, 'sg-signin-ways')}>
           <OrDivider label={t('auth.oauth.divider')} />
           {showDiscord && (
             <OAuthButton
@@ -355,7 +378,7 @@ export default function AuthPanel({
         // Sign-in only, no OAuth providers enabled: the email sign-in link still
         // needs a home, so it gets its own full-width alternative under the
         // primary CTA.
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm }}>
+        <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm }, 'sg-signin-ways')}>
           <OrDivider label={t('auth.oauth.divider')} />
           <AuthCTAButton variant="ghost" onClick={handleMagicLink} disabled={loading}>
             {t('auth.button.emailLink')}
@@ -364,7 +387,7 @@ export default function AuthPanel({
       )}
 
       {!isConfigured && (
-        <div style={{ textAlign: 'center', fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontStyle: 'italic' }}>
+        <div {...box({ textAlign: 'center', fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontStyle: 'italic' }, 'sg-help-line')}>
           {t('auth.localMode')}
         </div>
       )}
