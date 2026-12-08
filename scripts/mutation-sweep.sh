@@ -2190,6 +2190,14 @@ check_caught "site-defects-c/P36 one name for one covenant" src/components/found
 perl -0pi -e 's/term: TIER_WORD\[t\.id\] \|\| t\.label, category: \x27Tier\x27/term: t.label, category: \x27Tier\x27/' src/domain/compendium/searchIndex.js
 check_caught "site-defects-c/P38 the Compendium says Thorpe" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierWord.test.jsx --no-file-parallelism" "the tier entry reads \"Thorpe\" at its unchanged address"
 
+# 169. WORDS-BUILD C'S RULED ROWS STAND IN THE SOURCE (WORDS-BUILD C3, the seventeenth chair, 2026-12-08).
+#      RULED-7 S6: the reactivation refusal drops its "Try again." and reads its old line again;
+#      tests/copy/wordsBuildC.pins.test.js must red on that row.
+#      Measured in this checkout (WORDS-BUILD C3, 2026-12-08): clean => 169 passed; planted => 1 red, 168 passed,
+#      title_matches=1; restored byte-identically => 169 passed.
+perl -0pi -e "s/    reactivateFail:      'That settlement could not be reactivated\. Try again\.',/    reactivateFail:      'That settlement could not be reactivated.',/" src/copy/en.js
+check_caught "words-build-c/RULED-7 S6 the reactivation refusal says Try again" src/copy/en.js "npx vitest run tests/copy/wordsBuildC.pins.test.js --no-file-parallelism" "RULED-7 S6: src/copy/en.js"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
