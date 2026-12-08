@@ -87,4 +87,4 @@ No row is UNPLACED.
 
 ## Close
 
-OWNER-LIST B WRITTEN (the sha of the commit that carries this line; see git log of this file)
+OWNER-LIST B WRITTEN fdaef367e9 (the commit that completes PART-B.md; this line follows it)
