@@ -375,5 +375,45 @@ the excluded town's, and a reply of about 0.6 MB (the whole new roster); `histor
 - 2026-12-08 16:08 UTC: part 1 measured, built, proven; committed (4988fdcd62) and pushed (the hook green).
 - 2026-12-08 16:12 UTC: part 2's five gates run (table above); committed 5e1d9455d8.
 - 2026-12-08 16:14 UTC: part 3 measured (table above); nothing in the function, its bundle or its cap changed.
+- 2026-12-08 16:24 UTC: the chair's PART 4 received; built and proven (section PART 4).
 
-ENGINE-CURE 3 BUILT (parts 1 to 3; the closing sha is this commit's, named in the report to the chair).
+ENGINE-CURE 3 BUILT (parts 1 to 3) at 1d0cc6ea0a; reported to the chair; ACCEPTED as T-19. The chair ruled the
+error reporter's loss accepted for this release (named for the owner's list; nothing built) and sent PART 4.
+
+## ENGINE-CURE 3 — PART 4: THE REPLY THAT LACKS WHAT WAS ASKED (the chair's ruling on part 1's finding)
+
+THE GUARANTEE (BUILT, CONFIRMED): a 200 whose `parts` does not carry the section the call asked for, in that
+section's own shape (`npcs`: the roster, an array; `history`: an object, not null, not an array), is a reply that
+cannot be read: the general sentence (`rerollFailed`), the refusal envelope with the existing invalid-reply code
+(`engine_reply_invalid`), the town, the in-memory save and the durable save unwritten, no delta. Both sections.
+No new sentence, reason or code. The function, its bundle and its cap are untouched.
+
+WHERE, AND WHY: in the transport, `src/lib/engineRemote.js :: runRemoteRegenSection`, beside its own check that
+`parts` is an object. The transport already owns the reply's contract for this op and already answers a reply
+without `parts` as `engine_reply_invalid`; every rejection it throws passes `remoteRegenPartsSaid`, so that stays
+the one place every failure of the lane passes, and the lane gains no second reading of the reply. Placed in the
+lane instead, the reply's validity would be judged in two files. The presence and the type are ONE check (one
+`if` over the section's own key), so the wrong-type case is built, not left.
+
+MEASURED BEFORE (part 1's measure, CONFIRMED): `{ parts: {}, engineVersion }` wrote the town's history as
+`undefined` and both saves; for `npcs` both saves were written with the town unchanged.
+
+| Arm (`tests/lib/engineRemoteRegenSectionSaid.test.js`) | Tip 1d0cc6ea0a | Cure | Plants that red it |
+|---|---|---|---|
+| (part 4) npcs: `parts` empty; carrying only `history`; `npcs` an object, said as `rerollFailed`, envelope code `engine_reply_invalid`, all three unwritten, no delta | red (no envelope: it was written) | green | E-26, E-27, E-21, E-22 |
+| (part 4) history: `parts` empty; carrying only `npcs`; `history` an array; `history` null; the same | red | green | E-26, E-27, E-21, E-22, E-23 |
+| (d) the served control still writes the town and both saves, each section | green | green | (unchanged) |
+Plants (`tools/plants-ec3.mjs`, all eight re-run on the cure, each restored, sha256 equal): E-26 the section check
+dropped (both part 4 arms red: the write returns); E-27 only presence checked, the type ignored (both red, on the
+wrong-type rows). E-20 to E-25 red as before; E-21 and E-22 now also red both part 4 arms, E-23 (in the history branch) the history arm.
+
+GATES (CONFIRMED, by name, T-2): my file 7 of 7; the files that name `engineRemote` (12:
+`tests/build/engineAbsentWhenRemote`, `engineGenerateBodyCap`, `engineGenerateRecordOpsRest`,
+`tests/components/refusalNotice`, `sectionRerollBoundary`, `tests/lib/engineRefusal`, `engineRemoteRederive`,
+`engineRemoteRegenSection`, `engineRemoteRegenSectionSaid`, `engineRemoteStorePreflight`,
+`engineRemoteSurveyorPreview`, `engineRemoteTransport`) with `tests/lib/localEngineCallers`: 13 files, 99 passed,
+4 skipped. `tests/build/engineServiceStoreParity.test.js` (it compares the local engine with the COMMITTED engine
+bundle): 4 of 4 red here AND 4 of 4 red on the base worktree at 88d7ad9af4, before any change of this seat: the
+stale committed bundle W-138 records (G2), not this lane's; no bundle rebuilt. eslint on the changed files clean.
+
+ENGINE-CURE 3 BUILT (parts 1 to 4; the closing sha is this commit's, named in the message to the chair).

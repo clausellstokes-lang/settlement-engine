@@ -217,6 +217,40 @@ describe('a section re-roll through the engine service never fails in silence', 
     }
   }, 180_000);
 
+  // PART 4 (the chair's ruling on ENGINE-CURE 3's finding): a 200 whose `parts` does not carry the
+  // section the call asked for (absent, or of the wrong type for its section) is a reply that cannot
+  // be read. Before the check it was WRITTEN: `history` saved as undefined; for `npcs` both saves
+  // written with nothing changed.
+  const LACKING = {
+    npcs: [
+      ['parts empty', reply(200, { parts: {}, engineVersion: 'x' })],
+      ['parts carry the other section', reply(200, { parts: { history: {}, _regenSeed: 's' }, engineVersion: 'x' })],
+      ['npcs not a roster', reply(200, { parts: { npcs: { a: 1 }, _regenSeed: 's' }, engineVersion: 'x' })],
+    ],
+    history: [
+      ['parts empty', reply(200, { parts: {}, engineVersion: 'x' })],
+      ['parts carry the other section', reply(200, { parts: { npcs: [], _regenSeed: 's' }, engineVersion: 'x' })],
+      ['history not an object', reply(200, { parts: { history: ['x'], _regenSeed: 's' }, engineVersion: 'x' })],
+      ['history null', reply(200, { parts: { history: null, _regenSeed: 's' }, engineVersion: 'x' })],
+    ],
+  };
+  async function lackingIsUnreadable(section) {
+    for (const [label, fetchImpl] of LACKING[section]) {
+      const { run, said } = await saysAndSettles(label, section, fetchImpl, 'REROLL_FAILED');
+      expect(run.value.before?.code, `${section} ${label}: the envelope's code`).toBe('engine_reply_invalid');
+      // anchored: `said` is proven above to carry the general sentence; the size one must not ride with it.
+      expect(said, `${section} ${label}`).not.toContain(t('refusals.rerollTooLarge.body'));
+      expect(JSON.stringify(run.store.getState().settlement), `${section} ${label}: the town was written`).toBe(run.townBefore);
+      expect(run.saved, `${section} ${label}: the in-memory save was written`).toEqual([]);
+      expect(persisted, `${section} ${label}: the durable save was written`).toEqual([]);
+      expect(run.store.getState().lastRegenerationDelta ?? null, `${section} ${label}: a delta was recorded`).toBe(null);
+    }
+  }
+  it('(part 4) npcs: a reply that does not carry the roster is said as unreadable, and nothing is written', () =>
+    lackingIsUnreadable('npcs'), 120_000);
+  it('(part 4) history: a reply that does not carry the history is said as unreadable, and nothing is written', () =>
+    lackingIsUnreadable('history'), 120_000);
+
   it('a re-roll\'s new refusals are cleared by the next re-roll the service serves (FU-2\'s rule)', async () => {
     for (const [label, fetchImpl, reasonKey] of [[SIZE[0][0], SIZE[0][1], 'REROLL_TOO_LARGE'], [OTHER[0][0], OTHER[0][1], 'REROLL_FAILED']]) {
       const reason = REFUSAL_REASONS[reasonKey];

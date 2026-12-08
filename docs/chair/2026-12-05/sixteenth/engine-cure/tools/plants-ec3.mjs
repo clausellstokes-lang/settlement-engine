@@ -13,6 +13,7 @@ import { spawnSync } from 'node:child_process';
 const TEST = 'tests/lib/engineRemoteRegenSectionSaid.test.js';
 const LANE = 'src/store/settlementRegenAction.js';
 const MAP = 'src/lib/engineRefusal.js';
+const TRANSPORT = 'src/lib/engineRemote.js';
 
 const PLANTS = [
   {
@@ -44,6 +45,16 @@ const PLANTS = [
     id: 'E-25', what: 'only a typed failure is said; one with no code goes on thrown', file: LANE,
     from: '    const said = sectionRerollRefusalOf(error);\n',
     to: "    if (typeof (/** @type {any} */ (error))?.code !== 'string') throw error;\n    const said = sectionRerollRefusalOf(error);\n",
+  },
+  {
+    id: 'E-26', what: 'part 4: the section check dropped (a reply without the section is written)', file: TRANSPORT,
+    from: "  if (section === 'npcs' ? !Array.isArray(carried) : (!carried || typeof carried !== 'object' || Array.isArray(carried))) {",
+    to: '  if (false && carried === carried) {',
+  },
+  {
+    id: 'E-27', what: 'part 4: only presence checked, the section\'s type ignored', file: TRANSPORT,
+    from: "  if (section === 'npcs' ? !Array.isArray(carried) : (!carried || typeof carried !== 'object' || Array.isArray(carried))) {",
+    to: '  if (carried == null) {',
   },
 ];
 
