@@ -748,3 +748,55 @@ bare negative survives): BEFORE, the law arm GREEN (2 passed, run on f4f458a8c7 
 the walker names); AFTER, red (`LIVENESS ANCHOR [wash-terms]`). In each plant the two `--check` arms red as well (a
 typed file is not the generator's own). The module-scope ratchet's A4 row (`tests/build` 30 against 29) is
 `tests/build/accountGalleryLazy.test.js` (DOORS 14), not this lane's: said to the chair, not cured here.
+
+### UNIT 4, MEASURED; STOPPED AT THE SCROLL COST (a STOP row for the chair: count or rate)
+
+THE SCROLL COST, CONFIRMED (`node <tools>/scrollCost.mjs --base http://localhost:4181|4182 --route <r> --width <w>
+--runs 3`; base ef60705866 on 4181, tip 947dc07ca on 4182, both `npm run build` + `npx vite preview`; alone on the
+machine, 2026-12-08 21:28 to 21:33 UTC; dropped = frame interval over 25 ms under a fourfold slowdown):
+
+| page, width | base: dropped of frames, 3 runs | tip: dropped of frames | base worst | tip worst | twice base worst |
+|---|---|---|---|---|---|
+| /terms 1440 | 2, 0, 1 of 153 | 0, 4, 1 of 324 | 2 (1.31%) | 4 (1.23%) | 4 |
+| /terms 390 | 0, 0, 1 of 321 | 0, 0, 0 of 465 | 1 | 0 | 2 |
+| /privacy 1440 | 0, 1, 0 of 153 | 3, 2, 0 of 342 | 1 (0.65%) | 3 (0.88%) | 2 |
+| /privacy 390 | 0, 1, 0 of 351 | 0, 0, 1 of 498 | 1 | 1 | 2 |
+
+Re-measured, interleaved base/tip/base/tip, /privacy 1440 (21:31 to 21:33 UTC): base 0,1,0 and 0,1,0 of 153; tip
+0,1,2 and 0,0,1 of 342. Over nine runs each: base worst 1, tip worst 3 (once in nine; the other eight 0 to 2).
+THE STOP: by the rule as written (dropped frames over twice the base's worst) /privacy at 1440 passes it, 3 against 2,
+in one run of nine. By rate it does not (0.88% against a ceiling of 1.31%): the tip's scroll is 342 frames against the
+base's 153 (the reading sheet makes the page more than twice as long at 1440), so a count compares unequal lengths.
+At 390 the tip paints far less (48 paints against 1,287 on Terms; raster 591 ms against 1,161 to 1,367). At 1440 it
+paints more (1,307 paints, raster 4.5 to 4.9 s, against 339 and 1.8 to 2.2 s), over the longer scroll.
+THE CHAIR RULES: count or rate. This seat does not read the rule its own way; the join's merge (the plan's last step
+of unit 4) is NOT done, and waits on the ruling.
+
+PART 3'S GATES BY NAME (`npx vitest run $(cat <tools>/gates.txt)`, 80 files): base ef60705866 9 red in 5 files, tip
+947dc07ca 8 red in 4 files: the same eight (phoneChromeFloor census; architectureFreshness x2, the migration count;
+proseCorpusBytes x2; dossierProseManifest x3); the base's ninth is the walker, cured by unit 3b. None names a file of
+this lane.
+EVERY TEST THAT READS App.jsx OR pageBackgrounds.js (the same grep: 49 files now, the 47 and unit 1a's two), base
+f4f458a8c7 beside tip 947dc07ca: base 7 red in 4 files, tip 6 red in 3: the same six (the census, its body identical
+by md5 5335babb8a35f646; proseCorpusBytes x2; dossierProseManifest x3); the walker cured. 1,369 passed on the tip
+against 1,344 on the base (unit 1b's 24 arms, and the 3b file's own).
+
+FOR THE OWNER'S SIGNING (a figure that rises; signed by no one here; `python3` over each `dist`, gzip level 9; first
+paint = the 9 js and css files index.html names; the whole = every js and css file under assets):
+
+| build | first paint raw | first paint gzip | whole raw | whole gzip |
+|---|---|---|---|---|
+| base ef60705866 (reproduced here to the byte) | 1,240,678 | 394,190 | 26,719,293 | 8,565,544 |
+| SITE-GROUND 4's tip 2091b27206 (its record) | 1,241,440 | 394,460 | 26,744,260 | 8,569,770 |
+| this tip 947dc07ca | 1,241,609 | 394,523 | 26,744,429 | 8,570,079 |
+| this tip less the base | +931 | +333 | +25,136 | +4,535 |
+
+Unit 1b's own share (947dc07ca less 2091b27206, `pageBackgrounds.js` rides the first paint): +169 raw, +63 gzip.
+
+### SITE-GROUND 5: CLOSE
+
+`SITE-GROUND 5 STOP <unit 4: the scroll cost, count or rate>`. Built and pushed: unit 1b (bd50d18cc), unit 3b's
+remainder (947dc07ca). Left: the chair's ruling on the scroll cost; then the join's merge
+(`git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`, the gates of part 3 and the 49
+again, its sha said). WHAT A PAGE LANE DOES NEXT: Create's lane lists its two forms by "HOW A VIEW LISTS ITS PAGES"
+item 7; the Gallery and the Compendium list their pages by items 1 to 6.
