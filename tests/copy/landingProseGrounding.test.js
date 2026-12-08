@@ -103,6 +103,7 @@ describe('the landing prose quotes the fixture it is about', () => {
   // there is nothing of the fixture's for it to say wrongly; this arm holds that it says none.
   it('the closer states no run of its own (its span line was cut)', () => {
     expect(landing.closer.sub, 'a closer line came back: ground it against fixture.weeks').toBeUndefined();
+    // anchored: closer.h2 is the band's rendered heading, found by tests/ui/homeLanding.test.jsx
     expect(landing.closer.h2).not.toMatch(/\bweeks?\b/);
   });
 

@@ -8,6 +8,7 @@
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { t, tx, en } from '../../src/copy/index.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -118,8 +119,7 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
   // RULE B (the owner's order of 2026-12-06; RULED-1 B3): nothing says "not AI". The unread
   // `hero.antiAi` key was cut whole so that no later wiring brings the claim back.
   it('carries no hero.antiAi key (the claim is omitted, rule B)', () => {
-    expect(en.hero.title, 'anchor: the hero copy block is still read').toBeTruthy();
-    expect(Object.keys(en.hero)).not.toContain('antiAi');
+    expectAbsentWithAnchor(Object.keys(en.hero), 'antiAi', 'title', 'en.hero copy block');
   });
 
   it('exposes pricing.antiAi positioning line', () => {
