@@ -981,7 +981,7 @@ TO RESUME (worktrees `base` = 7bbfd0d16 and `tip` = dbe752d2d under S, `node_mod
 `run1.sh` per job line `<tree> <hosted|nodefaults> <lane|reader> <a:b|240|570> <per|set>`, then `python3 measure/compare.py base tip`);
 the hashes: `node measure/catalog.mjs <out> hosted|nodefaults` in each worktree, then diff.
 
-# SERVER-VEIL 11 (seat of the seventeenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over 734679fc5fbbfd29abb974e2755b079998ce3616, CONFIRMED by `git rev-parse HEAD`; opened 2026-12-08 21:56 UTC)
+# SERVER-VEIL 11 (seat of the seventeenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over 734679fc5fbbfd29abb974e2755b079998ce3616; at close see the last section, CONFIRMED by `git rev-parse HEAD`; opened 2026-12-08 21:56 UTC)
 
 The sections above stand as written. Three units by the chair's prompt, a push with STATE after each: (1) the lane's own
 test; (2) a second place, its particulars by message only (rule 13); (3) the four other reds at the base. CONFIRMED =
@@ -1001,3 +1001,20 @@ executed here. Times and counts are of LOCAL PGlite chains in this container, ne
   `negativeAssertionAnchor` red naming this file (2 un-anchored, the two sites).
 - GREEN: the file, 36 of 36; `sh scripts/gate-tail.sh npx vitest run tests/security/pgliteHookTimeoutRatchet.test.js tests/lint/negativeAssertionAnchor.walker.test.js`
   31 of 31 (red at take-over, 2 of 31, both naming this file); eslint on the file clean.
+
+## UNIT 2, A SECOND PLACE (written 2026-12-08 22:05 UTC). Its particulars are by message only (rule 13).
+- (a) THE MEASURE: DONE and sent to the chair by message (CONFIRMED by execution on local chains at ad2317595, dbe752d2d in).
+  The measure's tool is scratch and is not pushed; the chair holds its description.
+- (b) THE CURE: STOP 2(b), NOT STARTED (this seat's context line). The guarantee it is to build, as a pushed file may say it:
+  no leaf and no key of a served record carries a hidden entity's name, its slug or the stable part of its name. Red first
+  by dbe752d2d's road (the server's function and its client twin pinned against the chain); the record at rest in its
+  maker's own account unchanged; the hash run again (0 differences on records that hide nothing); every server function
+  whose body moves listed here with its md5 old beside new, for the owner's signing. The design proposed is with the chair.
+- (c) SENT by message (PLAUSIBLE by reading).
+- (d) the mask's bounds: NOT measured, for the owner (left to the successor; what is needed is with the chair).
+
+## SERVER-VEIL 11 CLOSES: STOP 2(b) (written 2026-12-08 22:05 UTC)
+BUILT: unit 1 (ad2317595). LEFT, IN ORDER: unit 2 (b) and (d); unit 3 (the four other reds at the base: `ruinFilterRoster`,
+`writerReach`, `playerFilesAtRest`, `pdfCureIncomeMixServed`; each alone at the tip and at the merge-base with
+origin/lane/fourth-join-2026-12-06; `playerFilesAtRest` red by ruling). TO RESUME: `npm ci`; fetch this branch; the
+particulars of unit 2 from the chair; then build 2(b) red first as above.
