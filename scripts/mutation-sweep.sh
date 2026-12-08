@@ -2043,6 +2043,14 @@ check_caught "feed-cure-6/the veil hands the cure the shown houses without their
 perl -0pi -e 's/  return projectShareVeil\(toPublicSafe\(settlement \|\| \{\}\), writeShareVeil\(\{\}, \[\]\)\);/  const page = projectShareVeil(toPublicSafe(settlement || {}), writeShareVeil({}, []));\n  if (settlement?.economicState) settlement.economicState = page.economicState;\n  return page;/' src/domain/display/playersRecordAtRest.js
 check_caught "feed-cure-6/the record at rest writes the players' economy back onto the owner's record" src/domain/display/playersRecordAtRest.js "npx vitest run tests/security/presenceFlagsShownHouses.test.js --no-file-parallelism" "(v) the owner's record is not touched: handed in deep-frozen, the players' record is the same"
 
+# 211. ARM (v) OF THE PRESENCE TEST READS EVERY BIRTH (the seventeenth chair's T-15 point 4; FEED-CURE 9, 2026-12-08): the
+#      players' record at rest writes the players' roster back onto the owner's record. That empties the births that hide a
+#      house, so (v), which looped over those births alone and asserted no count, passed it (measured before the cure: 2 red
+#      of 7, (ii) births and (vi); (v) green). (v) now reads every birth and asserts the corpus's count: 3 red of 7, (ii)
+#      births, (v) by name (25 of 25 births) and (vi). Measured in a plant worktree, restored by sha256 (1cc66ee0f8adee80).
+perl -0pi -e 's/  return projectShareVeil\(toPublicSafe\(settlement \|\| \{\}\), writeShareVeil\(\{\}, \[\]\)\);/  const page = projectShareVeil(toPublicSafe(settlement || {}), writeShareVeil({}, []));\n  if (settlement) settlement.institutions = page.institutions;\n  return page;/' src/domain/display/playersRecordAtRest.js
+check_caught "feed-cure-9/the record at rest writes the players' roster back onto the owner's record" src/domain/display/playersRecordAtRest.js "npx vitest run tests/security/presenceFlagsShownHouses.test.js --no-file-parallelism" "(v) the owner's record is not touched: handed in deep-frozen, the players' record is the same"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done

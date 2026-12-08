@@ -14,7 +14,9 @@
  *   (iii) the maker's answer over the shown houses is the same read from the players' record or from the owner's;
  *   (iv)  on births that hide every criminal house, the players' defence desk prints no line chosen by a criminal presence
  *         flag, anchored by the owner's desk of the same town printing one;
- *   (v)   the owner's record is not touched (handed in deep-frozen);
+ *   (v)   the owner's record is not touched (handed in deep-frozen), on EVERY birth of the corpus, the count read asserted
+ *         (the seventeenth chair's T-15 point 4: a loop over the births that hide a house, with no count, passed a fault
+ *         that empties that set, as a write of the players' roster onto the owner's record does);
  *   (vi)  the players' brief carries the same guarantee.
  * Every loop collects its cases and asserts once.
  */
@@ -179,7 +181,9 @@ describe('the presence flags in the players\' record answer the houses the recor
 
   test('(v) the owner\'s record is not touched: handed in deep-frozen, the players\' record is the same', () => {
     const wrong = [];
-    for (const { seed, s, page } of hidesAHouse()) { // seed-loop: collected
+    let read = 0;
+    for (const { seed, s, page } of TOWNS) { // seed-loop: collected
+      read += 1;
       const frozen = deepFreeze(structuredClone(s));
       const before = JSON.stringify(frozen);
       let again;
@@ -188,6 +192,7 @@ describe('the presence flags in the players\' record answer the houses the recor
       if (JSON.stringify(again) !== JSON.stringify(page)) wrong.push(`${seed}: a different players' record`);
     }
     expect(wrong).toEqual([]);
+    expect(read).toBe(CORPUS.length); // anchored: every birth of the corpus was read, not only those that hide a house
   });
 
   test('(vi) the players\' brief carries the same guarantee', () => {
