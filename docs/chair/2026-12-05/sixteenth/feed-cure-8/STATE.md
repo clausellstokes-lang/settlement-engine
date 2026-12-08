@@ -130,6 +130,24 @@ parses; `bash -n` clean). On that tree:
 | `tests/lint/factLayers.walker.test.js` | 1 red of 17, the same (part 1) |
 | `tests/lint/presumedThings.walker.test.js` | 2 red of 43: part 1's nine fresh hits and eight stale rows, AND one fresh hit more, in `src/components/generate/PlaceInRegionCard.jsx`, a file this lane never touched: PLAUSIBLY the join's own (not run on the bare join) |
 
+## THE CHAIR'S SECOND WORD (received 17:23 UTC) AND WHAT THIS SEAT DID WITH IT
+- ARM (f)'s PIN 24 -> 26: SIGNED BY THE CHAIR, named for the owner (his to veto). The receipts that both readers stood
+  before this seat (CONFIRMED, `git log --diff-filter=A` and `git log -S`): `src/domain/display/playersFeedAtRest.js` was
+  added already reading the feed in 2a92d51ed3 (2026-12-05, PLAYER-FILES); `src/domain/display/playersChronicleAtRest.js`
+  was added reading it through the players' feed in 7b83b69b48 (2026-12-06, SCREEN-FEED 3).
+- THE ONE HIT IN `src/components/generate/PlaceInRegionCard.jsx`: `tests/lint/presumedThings.walker.test.js` run once on
+  the BARE join at 1aeee92d6a (a scratch worktree, removed): 1 red of 43, that hit alone (`house: library`, "No campaigns
+  yet. Create one in the Library, then return here."). It stands without this lane: the join's own (CONFIRMED).
+- LEFT for the successor, in this order (the chair's word): part 1 (b) and (c) as written above; then ARM (v) of
+  `tests/security/presenceFlagsShownHouses.test.js` cured (it reads EVERY birth of the corpus, not only those
+  `hidesAHouse()` returns, and asserts the count it read is the corpus's; the plant that overwrites the owner's roster is
+  then red in (v) by name, restored byte for byte, and entered in the sweep with the others; a birth where the owner's
+  record moves or the players' record differs is a FIND: STOP, send it, change nothing in `src`); then plants #194-#210
+  as sweep entries in part 3's form from `tools/wPlants.json` (manifest rows added only, each run once by
+  `tools/sweepOne.mjs`, `uncoveredBaseline` unmoved); then the pre-check again on a merge with the join's tip (1aeee92d6a
+  or later): the three walkers green but for the join's own hit above, arm (f) green at 26, the manifest and presence
+  tests; nothing pushed from the scratch. Close `FEED-CURE <n> BUILT <sha>`.
+
 ## CLOSE: FEED-CURE 8 STOP 1 (at the seat's context line)
 Parts 2 to 5 are done; part 1 (a) is built as ruled. Part 1 (b) and (c) are LEFT, exactly as written under PART 1 above.
 Resume: `npx vitest run tests/lint/factLayers.walker.test.js` and `tests/lint/presumedThings.walker.test.js` (red at the
