@@ -8,9 +8,11 @@
  * reading order. Removing a door's name from the registry removes every mark that names
  * only that door, with no other change.
  *
- * THE LOOK: the surrounding line's own face and size (inherited), italic, in the theme's
- * gold for text on its ground — `ground` 'light' (the default) takes the gold text token
- * kept for gold words on parchment; 'dark' takes the theme's gold. After the line's text
+ * THE LOOK: the surrounding line's own face and size (inherited), italic, in ONE gold per
+ * ground, so the two words look the same wherever they stand — `ground` 'light' (the
+ * default) takes GOLD_TXT_PAINTED (gold-900, gold text on painted light grounds); 'dark'
+ * takes GOLD_B (gold-400). Each was measured in Chromium at 4.5:1 or better at the 5th
+ * percentile of the pixels behind the mark at every site (2026-12-06). After the line's text
  * with the theme's small gap; the two words never split across lines. `block` sets it as
  * its own short line (under a heading). No icon, no box, no pill, no tooltip, no link,
  * no capitals.
@@ -19,7 +21,7 @@
  */
 import { doorClosed } from '../lib/underDevelopment.js';
 import { t } from '../copy/index.js';
-import { GOLD, GOLD_TXT, SP } from './theme.js';
+import { GOLD_B, GOLD_TXT_PAINTED, SP } from './theme.js';
 
 /**
  * @param {{ doors: string | readonly string[], ground?: 'light' | 'dark', block?: boolean }} props
@@ -34,7 +36,7 @@ export default function UnderDevelopmentMark({ doors, ground = 'light', block = 
     fontSize: 'inherit',
     fontWeight: 'inherit',
     fontStyle: 'italic',
-    color: ground === 'dark' ? GOLD : GOLD_TXT,
+    color: ground === 'dark' ? GOLD_B : GOLD_TXT_PAINTED,
     whiteSpace: 'nowrap',
     textTransform: 'none',
   };

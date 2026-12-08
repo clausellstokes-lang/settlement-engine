@@ -27,6 +27,13 @@ vi.mock('../../src/lib/analytics.js', () => ({
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 
+// THE ONE WAY A TEST OPENS A DOOR (tests/helpers/openDoors.js): a module double. The landing's
+// See Cartographer is withheld while the Realm's door is closed (src/lib/underDevelopment.js,
+// the owner's order of 2026-12-06; the closed arm is tests/components/sellingDoors.test.jsx), so
+// this file opens that door and holds every assertion.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
+
 afterEach(cleanup);
 
 function renderLanding(props = {}) {

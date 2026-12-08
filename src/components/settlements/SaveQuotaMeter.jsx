@@ -12,6 +12,8 @@
  *               account this visitor does not have yet, not about their own quota).
  *   - free    → "N of 3 saves" meter + the upgrade card naming the real product.
  *   - premium → "Unlimited saves" + a quiet "living world unlocked" line; no meter.
+ *               The clause is WITHHELD while the Realm's door is closed (lib/underDevelopment.js):
+ *               "Unlimited saves" stays.
  *
  * Pure presentational. Receives the resolved counts/tier + an onUpgrade callback
  * (routes to the canonical premium-value surface) and an onSignIn callback. No
@@ -27,6 +29,8 @@ import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06).
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 // The premium pitch — names the SIMULATION, not size or saves. Single source so
 // the test can assert the copy references the simulation and never a size cap.
@@ -48,6 +52,13 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
   // Pre-launch lockout (lib/launchGate.js): Upgrade is a purchase control, so it
   // renders disabled and wears the pill until purchases open. Sign in stays live.
   const purchasesAreOpen = purchasesOpen();
+  // The pitch sells the Realm (advance time) and custom content (your own gods): it is
+  // WITHHELD while either door is closed. The meter, its quota words and Upgrade stay:
+  // the count of saves left is Upgrade's own reason (Cartographer's saves are unlimited).
+  const pitchWithheld = doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT);
+  // The Cartographer's clause says the living world (the Realm) is unlocked: WITHHELD while
+  // the Realm's door is closed; "Unlimited saves" stays.
+  const livingWorldWithheld = doorClosed(DOOR.REALM);
 
   return (
     <div
@@ -76,7 +87,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
           </span>
         ) : isPremium ? (
           <span data-testid="quota-label" style={{ color: BODY }}>
-            <strong style={{ color: INK }}>Unlimited saves</strong> · the living world is unlocked.
+            <strong style={{ color: INK }}>Unlimited saves</strong>{!livingWorldWithheld && ' · the living world is unlocked.'}
           </span>
         ) : (
           <span data-testid="quota-label" style={{ color: BODY }}>
@@ -124,7 +135,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
         </Button>
       ) : !isPremium ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <span data-testid="premium-pitch" style={{
+          {!pitchWithheld && <span data-testid="premium-pitch" style={{
             // Tint-only token-pill (no border): a bordered chip inside the
             // borderless meter strip re-introduced a box-on-tint and undercut the
             // strip's demotion (P5). GOLD_BG fill + bold GOLD_TXT carry it,
@@ -133,7 +144,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
             fontWeight: 700, background: GOLD_BG, padding: '2px 8px',
           }}>
             {PREMIUM_PITCH}
-          </span>
+          </span>}
           <Button variant="gold" size="sm" disabled={!purchasesAreOpen} onClick={() => onUpgrade?.()} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
             Upgrade
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}

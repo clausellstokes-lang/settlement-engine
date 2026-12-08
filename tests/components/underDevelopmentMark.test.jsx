@@ -4,7 +4,8 @@
  * doors are src/lib/underDevelopment.js, the owner's order of 2026-12-06).
  *
  * Guaranteed: while any door it names is closed the mark is the two words of
- * `doors.underDevelopment` as real text, italic, unbroken, in the gold for its ground, and
+ * `doors.underDevelopment` as real text, italic, unbroken, in the gold for its ground (light:
+ * gold-900; dark: gold-400), and
  * nothing else; while every door it names is open (the registry's module double,
  * tests/helpers/openDoors.js) it renders nothing.
  */
@@ -22,7 +23,8 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 
 import UnderDevelopmentMark from '../../src/components/UnderDevelopmentMark.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
-import { GOLD, GOLD_TXT } from '../../src/components/theme.js';
+import { GOLD_B, GOLD_TXT_PAINTED } from '../../src/components/theme.js';
+import { color } from '../../src/design/tokens.js';
 import { t } from '../../src/copy/index.js';
 
 /** A hex token as jsdom reports a computed colour. */
@@ -51,15 +53,17 @@ describe('the mark, door closed', () => {
     expect(mark.style.fontSize).toBe('inherit');
     expect(mark.style.fontFamily).toBe('inherit');
     expect(mark.style.textTransform).toBe('none');
-    expect(mark.style.color).toBe(rgb(GOLD_TXT));
+    expect(GOLD_TXT_PAINTED).toBe(color['gold-900']);
+    expect(mark.style.color).toBe(rgb(GOLD_TXT_PAINTED));
     expect(mark.getAttribute('aria-hidden')).toBeNull();
     expect(mark.querySelector('a,button,svg,img,[title]')).toBeNull();
     expect(mark.children.length).toBe(0);
   });
 
-  test("dark ground: the theme's gold", () => {
+  test('dark ground: gold-400', () => {
     const { mark } = markIn(<UnderDevelopmentMark doors={DOOR.REALM} ground="dark" />);
-    expect(mark.style.color).toBe(rgb(GOLD));
+    expect(GOLD_B).toBe(color['gold-400']);
+    expect(mark.style.color).toBe(rgb(GOLD_B));
   });
 
   test('block: its own short line under a heading', () => {

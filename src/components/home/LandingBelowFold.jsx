@@ -29,6 +29,18 @@ import {
   FS, SP, R, ELEV, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
+// the Realm and custom content, so it wears the two words while either door is closed, and its
+// "See Cartographer" control and its caption are withheld while the Realm's door is closed.
+// The closer's Cartographer line wears them at its end, after the sentence that sells both
+// (the open sentence stands first, so the mark never reads as if it named the open one).
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+
+/** The doors the third stop and the closer's Cartographer line sell. */
+const REALM_STOP_DOORS = Object.freeze([DOOR.REALM, DOOR.CUSTOM_CONTENT]);
+/** The closer strip's tier whose first sentence sells a closed thing, and where it ends. */
+const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'gallery import.' });
 // Config-sourced tier facts (brief §4 / ruling #6): the closer tier strip
 // interpolates these instead of hand-typing the numbers, so a catalog change
 // (anon size ceiling, free save cap) can never drift from what the strip shows.
@@ -113,7 +125,7 @@ function ReadOn({ to, children }) {
 const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
 
 // ── The salt-road waypoint spine (spec §4) ───────────────────────────────────
-function Waypoint({ pill, goldPill, dark = false }) {
+function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }} aria-hidden="true">
       <div style={{
@@ -145,6 +157,12 @@ function Waypoint({ pill, goldPill, dark = false }) {
             whiteSpace: 'nowrap', lineHeight: 1.4,
           }}>
             {goldPill}
+          </span>
+        )}
+        {/* The mark at the waypoint's own face, at the chrome floor (12 px). */}
+        {markDoors && (
+          <span style={{ fontFamily: MONO, fontSize: FS.sm, lineHeight: 1.4 }}>
+            <UnderDevelopmentMark doors={markDoors} ground={dark ? 'dark' : 'light'} />
           </span>
         )}
       </div>
@@ -426,6 +444,25 @@ function fillTierBody(body) {
     Object.prototype.hasOwnProperty.call(TIER_FACT_VARS, name) ? String(TIER_FACT_VARS[name]) : m);
 }
 
+/**
+ * A closer-strip body with the mark after the sentence that sells a closed thing.
+ * @param {string} name the tier's name
+ * @param {string} body the filled body
+ */
+function withTierMark(name, body) {
+  const end = CLOSED_TIER_SENTENCE[name];
+  const at = end ? body.indexOf(end) : -1;
+  if (at < 0) return body;
+  const cut = at + end.length;
+  return (
+    <>
+      {body.slice(0, cut)}
+      <UnderDevelopmentMark doors={REALM_STOP_DOORS} ground="dark" />
+      {body.slice(cut)}
+    </>
+  );
+}
+
 function TierStrip() {
   // ⛔ PUBLIC TIERS ONLY (owner, ODQ §934.24 addendum). The filter asks the TIER'S OWN
   // property, never the spelling 'Founder', so the rule is about what a tier IS and a
@@ -475,7 +512,7 @@ function TierStrip() {
             </span>
           </div>
           <div style={{ fontFamily: sans, fontSize: FS.md, fontWeight: 600, lineHeight: 1.55, color: 'rgba(251,245,230,0.85)' }}>
-            {fillTierBody(tier.body)}
+            {withTierMark(tier.name, fillTierBody(tier.body))}
           </div>
           {tier.seatLive && <FounderSeatLine />}
         </div>
@@ -617,10 +654,13 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         className="sf-landing-scene-cream"
         style={{ ...pad, ...tail }}
       >
-        <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} />
+        <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
         <div style={twoColGrid(28)}>
           <div style={panelStyle}>
             <h2 id="sf-realm-title" style={h2Style(isMobile)}>{tl('realm.h2')}</h2>
+            {(doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT)) && (
+              <p style={proseStyle}><UnderDevelopmentMark doors={REALM_STOP_DOORS} block /></p>
+            )}
             <p style={proseStyle}>{tl('realm.body1')}</p>
             <p style={{ ...proseStyle, marginBottom: SP.xl }}>{tl('realm.body2')}</p>
             {/* ⛔ THIS ASK IS DELIBERATELY STILL HERE, AND THE LANE REFUSED TO
@@ -635,13 +675,17 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 it deletes a lock instrument, and rewriting that census to match a
                 copy change is how a lock quietly stops being enforced. The chair
                 and the owner rule on it; a lane does not. See .lane-resume.md. */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
-              <Button variant="primary" disabled={!purchasesAreOpen} onClick={() => onNavigate('pricing')} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
-                {tl('realm.cta')}
-                {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-              </Button>
-              <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
-            </div>
+            {/* The control and its caption ("Turns on when you do…") are WITHHELD together
+                while the Realm's door is closed: the caption speaks of the control. */}
+            {!doorClosed(DOOR.REALM) && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
+                <Button variant="primary" disabled={!purchasesAreOpen} onClick={() => onNavigate('pricing')} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
+                  {tl('realm.cta')}
+                  {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+                </Button>
+                <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
+              </div>
+            )}
           </div>
           <AdvanceTimeCard />
         </div>
