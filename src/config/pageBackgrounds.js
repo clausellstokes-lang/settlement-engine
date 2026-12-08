@@ -192,6 +192,9 @@ export const VIEW_GROUNDS = Object.freeze({
   terms: Object.freeze({ wash: 'terms', width: 'reading' }),
   refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
   privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
+  // TEMPORARY (SITE-PAGE GALLERY 2, the chair's ruling Q1): the view listed WHOLE for the list's pictures until the
+  // join holds the per-page form; then `gallery: { pages: { list: { wash: 'gallery', width: 'working' } } }`.
+  gallery: Object.freeze({ wash: 'gallery', width: 'working' }),
 });
 
 const DEFAULT_BG = 'create';
