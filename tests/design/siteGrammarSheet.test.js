@@ -244,3 +244,12 @@ describe('the render-blocking sheet of a build carries neither the grammar nor t
     for (const f of holders) expect(f.startsWith('index-'), f).toBe(false);
   });
 });
+
+// THE RECIPE'S STEP 6 (SITE-PAGE GUIDE, the seventeenth chair's rebuild): a page's own rules stand under the same law.
+describe('src/styles/guidePage.css: the Guide\'s own rules, under the grammar\'s law', () => {
+  it('breaks none of the sheet\'s laws', () => {
+    const css = readFileSync(join(ROOT, 'src/styles/guidePage.css'), 'utf8');
+    expect(css.length, 'the Guide\'s stylesheet read empty').toBeGreaterThan(500);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+});
