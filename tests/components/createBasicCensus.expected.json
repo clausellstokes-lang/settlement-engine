@@ -134,7 +134,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Size",
    "options": [
     "Random",
     "Thorpe (5–30)",
@@ -154,7 +154,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Trade Route",
    "options": [
     "Random",
     "Road",
@@ -173,7 +173,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Terrain",
    "options": [
     "Auto (from route)",
     "Plains / Farmland",
@@ -193,7 +193,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Cultural tradition",
    "options": [
     "Random",
     "Mixed",
@@ -229,7 +229,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Age",
    "options": [
     "Random",
     "Newly founded",
@@ -407,7 +407,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Size",
    "options": [
     "Random",
     "Thorpe (5–30)",
@@ -427,7 +427,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Trade Route",
    "options": [
     "Random",
     "Road",
@@ -446,7 +446,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Terrain",
    "options": [
     "Auto (from route)",
     "Plains / Farmland",
@@ -471,7 +471,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Cultural tradition",
    "options": [
     "Random",
     "Mixed",
@@ -527,7 +527,7 @@
   },
   {
    "kind": "select",
-   "name": "",
+   "name": "Age",
    "options": [
     "Random",
     "Newly founded",

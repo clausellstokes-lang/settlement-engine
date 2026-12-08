@@ -140,3 +140,26 @@ describe('Create, Basic: the same filled form sends the forge the same request',
     expect(calls[0]).toEqual(EXPECTED.request);
   });
 });
+
+/** The label a field prints over its control: the first child of the field's own box (Lbl's text, its "?" mark aside). */
+function printedLabel(el) {
+  const head = el.parentElement?.firstElementChild;
+  if (!head || head === el) return '';
+  const span = head.querySelector(':scope > span');
+  return (span || head).textContent.replace(/\s+/g, ' ').trim();
+}
+
+describe('Create, Basic: every select is named by the label it prints (the chair, 2026-12-08, ruling (i))', () => {
+  for (const mobile of [false, true]) {
+    test(`${mobile ? 'phone' : 'desk'}: no select without a name; each name is its printed label`, () => {
+      M.mobile = mobile;
+      seat({ tier: 'premium' });
+      const { container } = render(<GenerateWizard isMobile={mobile} />);
+      const sels = [...container.querySelectorAll('select')];
+      expect(sels.length).toBe(8);
+      const rows = sels.map((s) => ({ label: printedLabel(s).replace(/\?$/, ''), name: nameOf(s) }));
+      expect(rows.map((r) => r.label)).toEqual(['Size', 'Trade Route', 'Terrain', 'Cultural tradition', 'Generated themes', 'Age', 'Regional Threat', 'Magic in the World']);
+      for (const r of rows) expect(r.name, `the select under "${r.label}"`).toBe(r.label);
+    });
+  }
+});

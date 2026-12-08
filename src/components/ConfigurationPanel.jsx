@@ -325,7 +325,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
               {`${SIZE_LABEL[ANON_FORGE_SIZE]} (${popRange(ANON_FORGE_SIZE)})`}
             </div>
           ) : (
-          <Sel value={config.settType} onChange={e=>updateConfig({settType:e.target.value})}>
+          <Sel ariaLabel="Size" value={config.settType} onChange={e=>updateConfig({settType:e.target.value})}>
             <option value="random">Random</option>
             {SIZE_LADDER.map((key) => {
               const allowed = isTierAllowed(key);
@@ -341,6 +341,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         </div>
         <div><Lbl topic="trade-route">Trade Route</Lbl>
           <Sel
+            ariaLabel="Trade Route"
             value={config.tradeRouteAccess}
             onChange={e=>updateConfig({tradeRouteAccess:e.target.value})}>
             <option value="random_trade">Random</option>
@@ -365,7 +366,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         )}
 
         <div><Lbl topic="terrain">Terrain</Lbl>
-          <Sel value={config.terrainOverride||'auto'} onChange={e=>updateConfig({terrainOverride:e.target.value})}>
+          <Sel ariaLabel="Terrain" value={config.terrainOverride||'auto'} onChange={e=>updateConfig({terrainOverride:e.target.value})}>
             <option value="auto">Auto (from route)</option>
             <option value="plains">Plains / Farmland</option>
             <option value="forest">Forest / Woodland</option>
@@ -380,7 +381,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
       {!anonTown&&config.settType==='custom'&&<div style={{marginBottom:12}}><Lbl>Custom Population</Lbl><input type="number" aria-label="Custom Population" min={10} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)})} style={{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box'}}/></div>}
       <div style={{display:'grid',gridTemplateColumns:'repeat(3, 1fr)',gap:'10px 16px',marginBottom:12}}>
         <div><Lbl topic="culture">Cultural tradition</Lbl>
-          <Sel value={config.culture||'random_culture'} onChange={e=>updateConfig({culture:e.target.value})}>
+          <Sel ariaLabel="Cultural tradition" value={config.culture||'random_culture'} onChange={e=>updateConfig({culture:e.target.value})}>
             <option value="random_culture">Random</option>
             <option value="mixed">Mixed</option>
             {CULTURAL_TRADITION_OPTIONS.map(option=>(
@@ -453,7 +454,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         </div>
         <div>
           <Lbl topic="settlement-age">Age</Lbl>
-          <Sel value={config.settlementAgeMode||'auto'} onChange={e=>updateConfig({settlementAgeMode:e.target.value})}>
+          <Sel ariaLabel="Age" value={config.settlementAgeMode||'auto'} onChange={e=>updateConfig({settlementAgeMode:e.target.value})}>
             <option value="auto">Random</option>
             <option value="new">Newly founded</option>
             <option value="custom">Custom years</option>
