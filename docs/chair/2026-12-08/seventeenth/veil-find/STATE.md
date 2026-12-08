@@ -14,7 +14,7 @@ CLOSING WORD: VEIL-FIND 1 STOP I+J (finds stand under H and I; J not finished).
 | guarantee | word | measured (counts) | finds |
 |---|---|---|---|
 | H | AMEND | own corpus: 600 births and 40 campaigns; 165 records hide a power, each renamed to a name made for the purpose; served: 410 rows and 80 maps, 15 road-sides, a visitor and a signed-in non-owner; 16,844,756 strings and 21,963,387 keys read; the files made for players from the same 165: 4,826,900 strings and 6,656,010 keys | 1, CONFIRMED by execution on both sides; the particulars by message |
-| I | AMEND | 1,112,064 code points set against the engine's case relations and the committed table (the generator's own function reproduces the committed client literal on this engine); a completing rule measured over every code point | the entries the generator's rule leaves out, counted by measure (52 entries in 49 classes, plus the many-code-point mappings, named limits); the served-road execution per class NOT RUN; the particulars by message |
+| I | AMEND | 1,112,064 code points set against the engine's case relations and the committed table (the generator's own function reproduces the committed client literal on this engine); a completing rule measured over every code point | the entries the generator's rule leaves out: 52 entries in 49 classes, CONFIRMED by execution of the engine's casing against the mask's own fold (plus the many-code-point mappings, named limits); that such a name escapes on a served road: PLAUSIBLE (the served execution per class NOT RUN); the particulars by message |
 | J | NOT READ | the road census done: the local chain's catalogue (427 functions, 124 a visitor may execute; every reader that serves a record or part of one read in full; the views and row policies) and every client road read at source; the natural content of every served road: H's run above (0 hits on any hiding record); a planted any-case run stopped at 37 of 40 records on 3 of its roads | 0 so far, not finished |
 
 ## METHOD (each run's time measured in this container, 4 cores)
@@ -47,7 +47,7 @@ CLOSING WORD: VEIL-FIND 1 STOP I+J (finds stand under H and I; J not finished).
    record holding one hidden row per class member and its text in the other case (minutes). Both tools were written, not
    run. The generator's `--check` was not run by this seat (the client literal was reproduced by its function; the server
    literal not compared here).
-2. J: the planted run whole (120 rows, 20 maps: about 25 minutes); it was left running at the stop with 37 of 40 records
-   read on its first three roads (all planted case forms masked there; its controls read); its listing, creator's works
-   and map roads not read.
+2. J: the planted run whole (120 rows, 20 maps: about 25 minutes); at the stop it had read 37 of 40 records on its first
+   three roads (all planted case forms masked there; its controls read); its listing, creator's works and map roads not
+   read. It ended after the stop; its output was not read, as ordered, and is lost with the seat's scratch: rerun it.
 3. Nothing of this seat is in any product file. The particulars of every find are with the chair.
