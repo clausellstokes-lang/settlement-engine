@@ -1,4 +1,4 @@
-SITE-PAGE FOUNDERS 3 STOP <d, three proofs fail or differ: scroll at 390, print with backgrounds, one empty line of text> (seat start `git rev-parse HEAD` = 1fdeda6923e1aa15517cd181bb8b50618cc1e1d4)
+SITE-PAGE FOUNDERS 3 STOP <e, (d) proven and ruled; the join not yet merged> (seat start `git rev-parse HEAD` = 1fdeda6923e1aa15517cd181bb8b50618cc1e1d4)
 
 # SITE-PAGE FOUNDERS: STATE
 
@@ -442,6 +442,22 @@ INVITATION, I-XXX": the kicker was a `<p>` and is the grammar's `div.sg-kicker` 
 widths); words 111 -> 111. STATE did not list it as ruled. The chair's to rule: accept as layout (my recommendation), or
 order the kicker a paragraph (a layout change).
 
+### THE CHAIR'S RULINGS ON THE THREE FINDINGS (sent 22:24 UTC, received 22:17 UTC by this machine's clock)
+
+FINDING 1 PASSES. THE SCROLL RULE GAINS THIS SENTENCE (the chair's, word for word): "Where a run scrolled so few frames that
+ONE dropped frame is by itself a larger share than the bar, the share cannot be read. Such a page passes when its worst run
+dropped no more than one frame, the middle run of its three dropped none, and its raster time a frame is no more than a
+quarter above the base's. Two frames dropped in its worst run, or one in its middle run, is a finding: a fresh series of ten
+runs of every row, and the figures to the chair." By it the Hall at 390 passes: runs 0, 0, 1 of 72 (worst 1, middle 0);
+raster a frame 3.904 beside 3.600 (+8.4%). 1440 passes by the share. Nothing re-run.
+FINDING 2 ACCEPTED AS IT IS, no rule added (the default print carries no painting on either tree; the tip prints less of the
+painting than the base). Its line is under FOR THE OWNER below.
+FINDING 3 ACCEPTED AS LAYOUT: the proof tool's "-1 +0 lines" on the Hall is one empty line where the kicker's element
+changed (`p` to `div.sg-kicker`); every character and every word equal.
+
+FOR THE OWNER (a follow-up he may order, the chair's line): "Printed with background graphics turned on, the Hall prints its
+painting round the sheet (today it prints it everywhere). A print rule could drop it."
+
 ### RESUME PLAN FOR A SUCCESSOR (from the chair's ruling on the three findings)
 
 The runs' folders and logs are in this seat's scratchpad only; every figure is in the tables above. To rebuild: base worktree
@@ -455,7 +471,4 @@ with its count on both; (f) the pictures out in a commit of their own (`81236896
 
 ## NEXT STEP
 
-STOPPED by SITE-PAGE FOUNDERS 3 at (d) with its figures: three findings for the chair's ruling. (e) and (f) not begun; the
-join not merged; the pictures still in the tree.
-
-SITE-PAGE FOUNDERS 3 STOP <d, three findings for the chair>
+(d) PROVEN and its three findings RULED (above). Next: (e) merge the join at `25593112d2877f31dc31bd7b65ecdf3c48b0b339`, then (f).
