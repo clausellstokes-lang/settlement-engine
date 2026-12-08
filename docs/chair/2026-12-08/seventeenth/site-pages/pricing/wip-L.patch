@@ -1,0 +1,1701 @@
+diff --git a/src/components/PricingPage.jsx b/src/components/PricingPage.jsx
+index 86355a991..3ae08eefb 100644
+--- a/src/components/PricingPage.jsx
++++ b/src/components/PricingPage.jsx
+@@ -34,50 +34,30 @@ import { tp } from '../copy/pricingPage.js';
+ import { t } from '../copy/index.js';
+ import { useCopy } from '../hooks/useCopy.js';
+ import { useFlag } from '../lib/flags.js';
+-import { GOLD, INK, PARCH, sans, serif_, SP, FS, BODY, PROSE_MAX, FORM_MAX } from './theme.js';
+-import { space } from '../design/tokens.js';
+-import useIsMobile from '../hooks/useIsMobile.js';
+-import { proseFontSize } from '../design/proseScale.js';
++import { purchasesOpen } from '../lib/launchGate.js';
++// The site grammar and the wash (SITE-PAGE PRICING): imported here, so they arrive with this
++// page's chunk and never with the landing's first paint.
++import '../styles/siteGrammar.css';
++import '../styles/siteWash.css';
++import '../styles/wash/wash-pricing.css';
++import '../styles/pricingPage.css';
+ // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the page's subtitle
+ // ("…Then run the region for years.") and the service line ("…your realm keeps living…")
+ // say the Realm runs, so each wears the two words at its end while the Realm's door is closed.
+ import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
+ import { DOOR } from '../lib/underDevelopment.js';
+ 
+-// Between-section rhythm: SP tops out at xxl=24, which also appears as
+-// within-block spacing — so "looser between clusters" reads the same as
+-// "tight within." Pull the larger steps straight from the 8-pt scale
+-// (space-7=32 / space-8=48) so the squint test yields distinct chunks
+-// from spacing alone (P5).
+-const SECTION_GAP = space['space-8']; // 48 — between major page regions
+-const HEADER_GAP = space['space-7']; // 32 — header → first region
+-
+-// P12 — a deliberate inner cap for the three-up tier row so the tiers and the
+-// credit-packs grid below share ONE column edge under the 1200 page frame
+-// (the packs grid is capped to PROSE_MAX; an uncapped tier row let the page's
+-// vertical spine wander). Sized to fit three maxWidth-320 cards + 2×SP.lg(16)
+-// gaps = 992; the row stays centered, so narrower viewports still wrap+center.
+-const TIER_ROW_MAX = 3 * 320 + 2 * 16; // 992
+ import Button from './primitives/Button.jsx';
+-import Page from './primitives/Page.jsx';
+-import PageHeader from './primitives/PageHeader.jsx';
+ import RedeemCodeField from './purchase/RedeemCodeField.jsx';
+ import ReferralIntentField from './purchase/ReferralIntentField.jsx';
+-import { TierCard, PackTile } from './pricing/PricingTierCards.jsx';
++import { PackRow } from './pricing/PricingTierCards.jsx';
+ import {
+-  SurveyorBand, FounderCharterBand, TaskMenu, ComparisonTable, PricingFaq,
++  SurveyorBand, FounderCharterBand, ComparisonTable, PricingFaq,
+ } from './pricing/PricingBands.jsx';
+-import { ClerkNote } from './generate/ClerkNote.jsx';
+ 
+ 
+ 
+ export default function PricingPage({ onNavigate }) {
+-  // ⭐ THE ESTATE'S FLOORS REACH THE PAGE THAT ASKS FOR MONEY (ODQ §934.63 F9, under
+-  // §934.24 item 4). Bound ABOVE every early return and every hook that could throw,
+-  // because a floor helper reading an unbound flag is a ReferenceError on first render
+-  // rather than a small line — the shape tests/components/phoneChromeFloor.census.test.js
+-  // calls `outOfScope`. Desktop is untouched: both helpers are the identity there.
+-  const mobile = useIsMobile();
+   const isElevated = useStore(s => s.isElevated());
+   const authTier   = useStore(s => s.auth.tier);
+   const isFounder  = useStore(s => s.auth.isFounder);
+@@ -257,293 +237,129 @@ export default function PricingPage({ onNavigate }) {
+     };
+   }
+ 
+-  return (
+-    <Page style={{ fontFamily: sans, color: INK }}>
+-      <PageHeader
+-        eyebrow={t('pricing.eyebrow')}
+-        title={t('pricing.pageTitle')}
+-        subtitle={<>{pageSubtitle}<UnderDevelopmentMark doors={DOOR.REALM} /></>}
+-      />
++  // THE ONE GOLD ACTION (the chair's 7(a)): while purchases are open it is Subscribe (the
++  // Cartographer's 'purchase' CTA); while they are closed it is Start free. Every other button
++  // takes the plain face. What each button DOES is unchanged.
++  const purchasesAreOpen = purchasesOpen();
++  const rowTiers = tiers.filter(tier => !isInvitationOnly(tier));
++  const plans = rowTiers.map((tier) => {
++    const cta = ctaFor(tier);
++    return {
++      tier,
++      cta,
++      gold: purchasesAreOpen
++        ? (tier.key === pricingPrimaryKey && cta.kind === 'purchase')
++        : cta.kind === 'navigate' && tier.key === 'wanderer',
++      // Wanderer has no in-flight checkout product (its CTA only navigates): a sentinel that
++      // buy()/manageBilling() never pass to setLoading.
++      loading: loading === (tier.key === 'cartographer' ? 'premium' : 'wanderer'),
++      // THE HYDRATION GATE, narrowed to the CHECKOUT action only.
++      ctaDisabled: Boolean(authLoading) && cta.kind === 'purchase',
++      audienceLine: audienceLineFor(tier.key),
++    };
++  });
+ 
+-      {/* ── Anti-AI positioning ──────────────────────────────────────── */}
+-      {/* P1/P12 — the "simulates, not generates" claim is the page's core
+-          credibility line, not small print. Re-homed from inside the old
+-          centered header into its own block under PageHeader, left-aligned
+-          with the single gold left-border idiom intact. The line is body
+-          prose, so it carries the BODY token (not a muted aside). */}
+-      <p style={{
+-        margin: `0 0 ${SP.md}px`, maxWidth: PROSE_MAX,
+-        padding: `${SP.xs}px ${SP.md}px`,
+-        borderLeft: `2px solid ${GOLD}`,
+-        fontSize: proseFontSize(FS.md, mobile), color: BODY,
+-        fontFamily: sans, fontStyle: 'italic', lineHeight: 1.55,
+-      }}>
+-        {t('pricing.antiAi')}
+-      </p>
++  return (
++    <div className="sg">
++      <div className="sg-sheet pr">
++        <header className="sg-head">
++          <div className="sg-kicker">{t('pricing.eyebrow')}</div>
++          <h1>{t('pricing.pageTitle')}</h1>
++          <p className="sg-deck">{pageSubtitle}<UnderDevelopmentMark doors={DOOR.REALM} /></p>
++        </header>
+ 
+-      {/* Band 1 (brief §3) — the no-hidden-fees sentence (the Stripe pattern):
+-          one plain declarative line, document register, no box. */}
+-      <p style={{
+-        margin: `0 0 ${HEADER_GAP}px`, maxWidth: PROSE_MAX,
+-        fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, lineHeight: 1.55,
+-      }}>
+-        {tp('band1.noHiddenFees')}
+-      </p>
++        {/* The "simulates, not generates" claim: the page's lead, in the reading serif. */}
++        <div className="sg-prose sg-block pr-lead"><p>{t('pricing.antiAi')}</p></div>
++
++        {checkoutError && (
++          // One state, one way onward: the failure in the notice, its retry beneath (P10).
++          <div className="sg-notice" role="alert">
++            <p className="sg-label">Checkout</p>
++            <p>{checkoutError}</p>
++            {lastAttempt && (
++              <p className="sg-actions">
++                <Button type="button" variant="secondary" size="lg" onClick={retryLastAttempt} disabled={!!loading}>
++                  Try again
++                </Button>
++              </p>
++            )}
++          </div>
++        )}
+ 
+-      {checkoutError && (
+-        // The tinted danger callout becomes a rubric-headed clerk's note (the
+-        // C1c idiom): the apparatus speaks the failure in one oxblood rubric
+-        // voice on a drawn left rule — no wash, no radius. Text + retry action
+-        // + alert semantics unchanged.
+-        <ClerkNote
+-          rubric="Checkout"
+-          role="alert"
+-          style={{ margin: `0 auto ${HEADER_GAP}px`, maxWidth: FORM_MAX }}
+-          actions={lastAttempt && (
+-            <Button
+-              type="button"
+-              variant="danger"
+-              size="sm"
+-              onClick={retryLastAttempt}
+-              disabled={!!loading}
+-            >
+-              Try again
+-            </Button>
++        {/* THE PLAN TABLE: the plans, their prices and buttons, and the ladder's rows. */}
++        <section className="sg-block" aria-labelledby="comparison-heading">
++          <h2 id="comparison-heading">{tp('band4.heading')}</h2>
++          <div className="sg-prose"><p>{tp('band4.engineNote')}</p></div>
++          <ComparisonTable plans={plans} simulationVariant={simulationVariant} />
++          {/* The no-hidden-fees sentence, directly under the prices it speaks of. */}
++          <div className="sg-prose pr-after"><p>{tp('band1.noHiddenFees')}</p></div>
++
++          {/* ── Checkout riders (107): redeem code + referral intent ── Both attach to
++              whichever purchase follows; neither ever blocks checkout. Under the price
++              paragraph, never above the table (on a phone they would push the prices off
++              the first screen). */}
++          {isConfigured && (
++            <div className="pr-riders pr-after">
++              <div className="sg-field">
++                <RedeemCodeField code={redeemCode} onChange={handleRedeemChange} idPrefix="pricing" />
++              </div>
++              {redeemNotice && <p role="status" className="pr-terms">{redeemNotice}</p>}
++              <div className="sg-field pr-after">
++                <ReferralIntentField referral={referral} idPrefix="pricing" />
++              </div>
++            </div>
+           )}
+-        >
+-          {checkoutError}
+-        </ClerkNote>
+-      )}
+-
+-      {/* ── Checkout riders (107): redeem code + referral intent ────────── */}
+-      {/* A quiet strip above the tiers: both are optional inputs that attach
+-          to whichever purchase follows, so they must be set BEFORE a tier or
+-          pack CTA is clicked. Neither ever blocks checkout. */}
+-      {isConfigured && (
+-        <div style={{
+-          margin: `0 auto ${HEADER_GAP}px`, maxWidth: FORM_MAX,
+-          display: 'flex', flexDirection: 'column', gap: SP.md,
+-        }}>
+-          <RedeemCodeField code={redeemCode} onChange={handleRedeemChange} idPrefix="pricing" />
+-          {redeemNotice && (
+-            <div role="status" style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, fontFamily: sans }}>
+-              {redeemNotice}
++        </section>
++
++        {/* THE FOUNDER CHARTER: a chair is given, not sold; the Hall is the proof. */}
++        <FounderCharterBand
++          founderSeatsRemaining={founderSeatsRemaining}
++          cta={ctaFor(TIERS.founder)}
++          isPrimaryCta={pricingPrimaryKey === 'founder'}
++          onVisitHall={() => onNavigate?.('founders')}
++        />
++
++        {/* THE ONE-TIME LANE: the $2.99 bundle, then the packs. */}
++        <section className="sg-block" aria-labelledby="one-time-heading">
++          <hr className="sg-rule" />
++          <h2 id="one-time-heading">{tp('band3.heading')}</h2>
++          <h3>{tp('band3.bundle.name')}</h3>
++          <div className="sg-prose">
++            <p>{tp('band3.bundle.lead', { price: SINGLE_DOSSIER.priceLabel })}</p>
++            <p>{tp('band3.bundle.body')}</p>
++            <p>{tp('band3.bundle.where')}</p>
++          </div>
++          <p className="sg-actions pr-gap">
++            <Button variant="secondary" size="lg" style={{ minHeight: 44 }} onClick={() => onNavigate?.('generate')}>
++              {tp('band3.bundle.cta')}
++            </Button>
++          </p>
++          <h3 className="pr-h3-gap">{tp('band3.packs.heading')}</h3>
++          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead')}</p></div>
++          <div className="sg-table-wrap">
++            <table className="sg-table pr-packs">
++              <tbody>
++                {packs.map(pack => (
++                  <PackRow key={pack.key} pack={pack} onBuy={() => buy(pack.key)} loading={loading === pack.key} />
++                ))}
++              </tbody>
++            </table>
++          </div>
++          {/* Expiry honesty, beside the prices (never a help-article footnote). */}
++          <p className="pr-terms">{tp('band3.packs.note')}</p>
++          {!isConfigured && (
++            <div className="sg-notice pr-after">
++              <p>Payments are not available in local mode. Configure Supabase + Stripe to enable purchases.</p>
+             </div>
+           )}
+-          <ReferralIntentField referral={referral} idPrefix="pricing" />
+-        </div>
+-      )}
++        </section>
+ 
+-      {/* ── Subscription tiers ──────────────────────────────────────────── */}
+-      <section
+-        aria-labelledby="pricing-tiers-heading"
+-        style={{
+-          display: 'flex', gap: SP.lg, flexWrap: 'wrap', justifyContent: 'center',
+-          maxWidth: TIER_ROW_MAX, margin: '0 auto',
+-          marginBottom: SECTION_GAP,
+-        }}
+-      >
+-        {/* The tier row carries no visible title by design, but the document
+-            outline needs a real section heading between the page h1 and the
+-            tier-card h3s so the level is never skipped (WCAG 1.3.1) and the
+-            Credit Packs h2 below reads as a sibling section, not a deeper one. */}
+-        <h2 id="pricing-tiers-heading" className="sr-only">
+-          {t('pricing.tiers.heading')}
+-        </h2>
+-        {(() => {
+-          // W-DOC (brief §3 band 2): the subscription row is the THREE-way scan
+-          // Free / Cartographer / Surveyor — the Founder leaves the row and
+-          // renders below as the charter band (a different KIND of object), so
+-          // the subscription decision stays a three-way scan (ruling #3).
+-          //
+-          // ⛔ BY THE TIER'S OWN FLAG, NOT BY ITS NAME (the owner, 2026-09-19). This read
+-          // `tier.key !== 'founder'`, which is a fact about ONE SPELLING — and the Create
+-          // page's teaser, which had no such line, drew the card it was excluding. The
+-          // predicate now lives in config/pricing.js and both surfaces read it, so the
+-          // rule holds for a fourth tier of the same kind. Behaviour here is unchanged:
+-          // the Founder is still the only invitation-only tier, and the charter band
+-          // below is untouched.
+-          const rowTiers = tiers.filter(tier => !isInvitationOnly(tier));
+-          const ctas = rowTiers.map(tier => ({ tier, cta: ctaFor(tier) }));
+-          // P8 — the region carries EXACTLY ONE dominant primary, chosen for the
+-          // most important purchasable action (never a manage/current self-state,
+-          // never picked by card position alone). Prefer the emphasised
+-          // Cartographer card when it is still purchasable; otherwise fall back
+-          // (the charter band below handles the already-premium Founder case via
+-          // pricingPrimaryKey).
+-          return ctas.map(({ tier, cta }) => (
+-            <TierCard
+-              key={tier.key}
+-              tier={tier}
+-              ctaLabel={cta.label}
+-              ctaKind={cta.kind}
+-              isPrimaryCta={tier.key === pricingPrimaryKey}
+-              onCta={cta.onCta}
+-              // Wanderer has no in-flight checkout product (its CTA only
+-              // navigates), so map it to a sentinel that buy()/manageBilling()
+-              // never pass to setLoading. Mapping to null instead matched the
+-              // page's initial loading===null at rest, which left the free
+-              // tier's button permanently disabled showing 'Redirecting…'.
+-              loading={loading === (tier.key === 'cartographer' ? 'premium' : 'wanderer')}
+-              // THE HYDRATION GATE, narrowed to the CHECKOUT action only: a
+-              // 'navigate' or 'current' CTA is not a purchase and stays live, and
+-              // a 'manage' CTA is never reachable while unhydrated (currentPaid
+-              // is false), so the billing path is untouched — a subscriber must
+-              // always be able to reach billing.
+-              ctaDisabled={Boolean(authLoading) && cta.kind === 'purchase'}
+-              emphasised={tier.key === 'cartographer'}
+-              audienceLine={audienceLineFor(tier.key)}
+-              simulationVariant={simulationVariant}
+-            />
+-          ));
+-        })()}
+-        {/* The Surveyor band — walled violet, AT LAST (ruling #3): the AI lane
+-            is task-priced + BYOK, never a lookalike subscription. */}
+-        <SurveyorBand onSeeMenu={() => {
+-          const el = typeof document !== 'undefined' && document.getElementById('task-menu');
+-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+-        }} />
+-      </section>
++        {/* THE SURVEYOR, with the task menu directly under it. */}
++        <SurveyorBand livePricing={livePricing} />
+ 
+-      {/* Cartographer framed as SERVICE, not unlock (brief §3 / the Forge
+-          precedent): the recurring fee maps to a recurring service, said once. */}
+-      <p style={{
+-        margin: `0 auto ${SECTION_GAP}px`, maxWidth: PROSE_MAX,
+-        padding: `${SP.xs}px ${SP.md}px`, borderLeft: `2px solid ${GOLD}`,
+-        fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, lineHeight: 1.6,
+-      }}>
+-        {tp('band2.serviceLine')}
+-        <UnderDevelopmentMark doors={DOOR.REALM} />
+-      </p>
+-
+-      {/* THE FOUNDER CHARTER (brief §3 band 2): live meter + the arithmetic and
+-          sustainability sentences, all config-derived. */}
+-      <FounderCharterBand
+-        founderSeatsRemaining={founderSeatsRemaining}
+-        cta={ctaFor(TIERS.founder)}
+-        isPrimaryCta={pricingPrimaryKey === 'founder'}
+-      />
+-
+-      {/* The Founder tier's proof surface: THE FOUNDERS' HALL. A quiet link so a
+-          visitor can see who is already seated — the Hall is the proof.
+-          ⭐ THE PRECONDITION THAT GATED THIS IS DISCHARGED. A prior lane recorded
+-          that abolishing the purchase path (DESIGN_FOUNDERS_HALL §1/§5) was a
+-          paid-surface change gated on a build-time never-sold verification
+-          against the seat ledger and purchase history — a check that is
+-          owner-side and cannot be run from the repo. The owner ran it and
+-          attested on 2026-08-15 that no founder seat has ever been sold, test
+-          purchases included: OWNER_DECISION_QUEUE §118. The DESIGN_FOUNDERS_HALL
+-          §1 grandfather arm is therefore DEAD, and the door above is removed
+-          rather than merely relabelled. */}
+-      <div style={{ textAlign: 'center', marginTop: `-${SP.md}px`, marginBottom: SECTION_GAP }}>
+-        <Button variant="ghost" size="sm" onClick={() => onNavigate?.('founders')}>
+-          Visit the Founders&rsquo; Hall &rarr;
+-        </Button>
++        {/* The objection-first FAQ. */}
++        <PricingFaq />
+       </div>
+-
+-      {/* ── Credit packs ────────────────────────────────────────────────── */}
+-      {/* P5 — the section is grouped by its parchment tint + the larger top gap
+-          (SECTION_GAP) alone, NOT by a border. The earlier 1px section border sat
+-          around tinted tiles on a page of bordered tier cards = three concentric
+-          parchment-family box levels; differential spacing carries the grouping
+-          without the third fence. */}
+-      {/* ── Band 3 (brief §3): the ONE-TIME LANE — led by the $2.99 bundle (the
+-          a-la-carte pattern this market mourned), then packs, then THE TASK
+-          MENU. One clearly-labeled lane: "no subscription required". */}
+-      <section
+-        aria-labelledby="one-time-heading"
+-        style={{
+-          background: PARCH,
+-          padding: `${SP.xl}px ${SP.lg}px`,
+-          marginBottom: SECTION_GAP,
+-        }}
+-      >
+-        <header style={{ textAlign: 'center', marginBottom: SP.lg }}>
+-          <h2 id="one-time-heading" style={{ margin: 0, fontFamily: serif_, fontSize: FS.xxl, color: INK }}>
+-            {tp('band3.heading')}
+-          </h2>
+-        </header>
+-
+-        {/* The bundle LEADS. Informational-with-a-path: the buy itself lives on
+-            a forged settlement's dossier (the in-context purchase), so the CTA
+-            routes to the forge instead of a contextless checkout. */}
+-        <div style={{ maxWidth: PROSE_MAX, margin: `0 auto ${SP.xl}px`, textAlign: 'center' }}>
+-          <h3 style={{ margin: `0 0 ${SP.xs}px`, fontFamily: serif_, fontSize: FS.xl, color: INK }}>
+-            {tp('band3.bundle.name')}
+-          </h3>
+-          <p style={{ margin: `0 0 ${SP.xs}px`, fontSize: FS.lg, fontWeight: 700, color: INK, fontFamily: sans, lineHeight: 1.5 }}>
+-            {tp('band3.bundle.lead', { price: SINGLE_DOSSIER.priceLabel })}
+-          </p>
+-          <p style={{ margin: `0 0 ${SP.xs}px`, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.55 }}>
+-            {tp('band3.bundle.body')}
+-          </p>
+-          <p style={{ margin: `0 0 ${SP.md}px`, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.55 }}>
+-            {tp('band3.bundle.where')}
+-          </p>
+-          <Button variant="secondary" size="lg" style={{ minHeight: 44 }} onClick={() => onNavigate?.('generate')}>
+-            {tp('band3.bundle.cta')}
+-          </Button>
+-        </div>
+-
+-        <header style={{ textAlign: 'center', marginBottom: SP.lg }}>
+-          <h3 style={{ margin: 0, fontFamily: serif_, fontSize: FS.xl, color: INK }}>
+-            {tp('band3.packs.heading')}
+-          </h3>
+-          <p style={{
+-            margin: `${SP.xs}px auto 0`, maxWidth: PROSE_MAX,
+-            fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5,
+-          }}>
+-            {t('pricing.creditPacks.subhead')}
+-          </p>
+-        </header>
+-
+-        <div style={{
+-          display: 'flex', gap: SP.md, flexWrap: 'wrap', justifyContent: 'center',
+-          maxWidth: PROSE_MAX, margin: '0 auto',
+-        }}>
+-          {packs.map(pack => (
+-            <PackTile
+-              key={pack.key}
+-              pack={pack}
+-              onBuy={() => buy(pack.key)}
+-              loading={loading === pack.key}
+-              emphasised={pack.tier === 'best'}
+-            />
+-          ))}
+-        </div>
+-        {/* Expiry honesty, in the same visual block as the prices (never a
+-            help-article footnote): no expiry machinery exists — say so. */}
+-        <p style={{ margin: `${SP.md}px 0 0`, textAlign: 'center', fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontWeight: 600 }}>
+-          {tp('band3.packs.note')}
+-        </p>
+-
+-        <TaskMenu livePricing={livePricing} />
+-
+-        {!isConfigured && (
+-          <p style={{
+-            margin: `${SP.lg}px 0 0`, textAlign: 'center',
+-            fontSize: proseFontSize(FS.xs, mobile), color: BODY, fontStyle: 'italic',
+-          }}>
+-            Payments are not available in local mode. Configure Supabase + Stripe to enable purchases.
+-          </p>
+-        )}
+-      </section>
+-
+-      {/* ── Band 4: the comparison table (THE ENTITLEMENT LADDER, ruled
+-          2026-07-17, rendered from config). ── */}
+-      <ComparisonTable />
+-
+-      {/* ── Band 5: the objection-first FAQ. ── */}
+-      <PricingFaq />
+-
+-      {/* P9 — the page-end onward path was a SECOND copy of the Wanderer tier's
+-          exact CTA (same label + same onNavigate('generate')), so the page
+-          closed on a duplicate of a control already visible above rather than a
+-          distinct next step. Removed: the Wanderer card already offers the
+-          "Begin a settlement" generate path as its own primary, so the footer
+-          repeat only added an ambiguous twin. The single-dossier ($2.99
+-          one-shot) stays intentionally absent — it's the in-context one-shot on
+-          a freshly generated dossier (BuyThisDossier), not a pricing-page CTA. */}
+-    </Page>
++    </div>
+   );
+ }
+diff --git a/src/components/pricing/PricingBands.jsx b/src/components/pricing/PricingBands.jsx
+index 1178b0c40..76975b2cf 100644
+--- a/src/components/pricing/PricingBands.jsx
++++ b/src/components/pricing/PricingBands.jsx
+@@ -1,45 +1,38 @@
+ /**
+- * pricing/PricingBands.jsx — W-DOC: the five-band pricing page's new band
+- * components (brief §3), split out of PricingPage.jsx for the 600-line ceiling.
+- * Statically imported by the lazy PricingPage chunk — same chunk, zero eager.
++ * pricing/PricingBands.jsx — the pricing page's sections, composed in the site grammar
++ * (SITE-PAGE PRICING, seventeenth chair; sample 2, `samples/pricing/new.html`). Statically imported
++ * by the lazy PricingPage chunk — same chunk, zero eager.
+  *
+- *   - SurveyorBand        — band 2's walled violet AI lane (ruling #3)
+- *   - FounderCharterBand  — the charter object (live meter + arithmetic +
+- *                           sustainability, config-derived)
+- *   - TaskMenu            — band 3's named tasks · flat credits · ≈$ anchor
+- *   - ComparisonTable     — band 4, THE ENTITLEMENT LADDER rendered
+- *   - PricingFaq          — band 5, objection-first, config-interpolated
++ *   - ComparisonTable     — THE PLAN TABLE: the plans' names, prices and buttons over THE
++ *                           ENTITLEMENT LADDER's rows (the cards and the comparison, merged)
++ *   - FounderCharterBand  — the Charter's section (config-derived)
++ *   - SurveyorBand        — the Surveyor's section, with the task menu under it
++ *   - TaskMenu            — named tasks · flat credits · ≈$ anchor, a ruled table
++ *   - PricingFaq          — the questions, native details on hairlines
+  *
+  * Copy: the lazy pricingPage namespace (copy/pricingPage.js tp()) + the legacy
+  * pricing.* keys where the old cards already own them. Numbers: config only.
+  */
+ 
+-import { getActiveAiCosts, TIERS } from '../../config/pricing.js';
++import { getActiveAiCosts, getTierDisplayName } from '../../config/pricing.js';
+ import { resolveLiveStandardCost } from '../../config/livePricing.js';
+ import {
+   getCreditAnchor, approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
+ import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../config/entitlementLadder.js';
+ import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
+ import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
++import { isConfigured } from '../../lib/supabase.js';
+ import { purchasesOpen } from '../../lib/launchGate.js';
+ import { tp } from '../../copy/pricingPage.js';
+-import {
+-  GOLD, GOLD_DEEP, INK, BORDER, sans, serif_, SP, FS, BODY, SLATE, SLATE_BG, SLATE_DEEP, PROSE_MAX } from '../theme.js';
+-import { space } from '../../design/tokens.js';
+-// ⭐ THE ESTATE'S FLOORS ON THE PAGE THAT ASKS FOR MONEY (ODQ §934.63 F9, under §934.24
+-// item 4). Every band below binds `mobile` with useIsMobile() at the top of its own
+-// component — a band is its own component, so one binding per band is the only shape
+-// that keeps the flag in scope at every site. Desktop is untouched: both helpers are the
+-// identity above the breakpoint (tests/components/publicChromeFloor.census.test.js).
+-import useIsMobile from '../../hooks/useIsMobile.js';
+-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+-import FounderBadge from '../primitives/FounderBadge.jsx';
++import { t, tierPriceSlot } from '../../copy/index.js';
++import { GOLD_SOFT } from '../theme.js';
+ import Button from '../primitives/Button.jsx';
+ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
+ // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a row that sells a
+ // closed thing wears the two words beside its name while its door is closed.
+ import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
++import { PlanLines } from './PricingTierCards.jsx';
+ 
+ /** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. */
+ export const CLOSED_LADDER_ROWS = Object.freeze({
+@@ -67,148 +60,191 @@ const faqAnswerShown = (answer) => Object.entries(CLOSED_FAQ_SENTENCES).reduce(
+   answer,
+ );
+ 
+-const SECTION_GAP = space['space-8']; // 48 — between major page regions (PricingPage's rhythm)
+-const TIER_ROW_MAX = 3 * 320 + 2 * 16; // 992 — the page's shared column edge
++/** The ladder rows the plan table does not print (the sample's ruling 5: "The full deterministic engine"). */
++export const LADDER_ROWS_NOT_PRINTED = Object.freeze(['same-engine']);
+ 
+-// ── W-DOC band components (brief §3) ─────────────────────────────────────────
+-// The violet AI channel (the §03-landing/faith-chip token family). Surveyor is
+-// WALLED (ruling #3): a visually distinct violet band at the row's end, never
+-// the badge, never a lookalike subscription — task-priced + BYOK, early access.
+-const SURVEYOR_SLATE = SLATE;
+-const SURVEYOR_SLATE_BG = SLATE_BG;
+-const SURVEYOR_SLATE_TEXT = SLATE_DEEP;
++/** The one tick and its spoken word (the grammar's device 5: one tick, the key in words). */
++function Tick() {
++  return <><span className="sg-tick" aria-hidden="true" /><span className="sg-vh">{tp('band4.included')}</span></>;
++}
+ 
+-export function SurveyorBand({ onSeeMenu }) {
+-  const mobile = useIsMobile();
++/**
++ * One plan's button in the action row (what TierCard drew, unchanged in what it does). `gold`: the one
++ * gold action of the page (Subscribe while purchases are open; Start free while they are closed).
++ * `ctaDisabled` (LD-6 item 2, the hydration gate) blocks the CHECKOUT under its own label.
++ */
++function PlanButton({ tier, cta, gold, loading, ctaDisabled }) {
++  const notConfigured = !isConfigured && tier.priceCents > 0;
++  // THE LAUNCH GATE (lib/launchGate.js), narrowed to the CHECKOUT action: only a 'purchase' CTA
++  // (Cartographer's Subscribe) is closed until launch; 'manage', 'current' and 'navigate' stay live.
++  const launchLocked = !purchasesOpen() && cta.kind === 'purchase';
+   return (
+-    <article
+-      aria-labelledby="tier-surveyor-name"
+-      style={{
+-        flex: '1 1 240px', minWidth: 240, maxWidth: 320,
+-        background: SURVEYOR_SLATE_BG,
+-        border: `1px solid ${SURVEYOR_SLATE}`,
+-        padding: `${SP.md}px ${SP.lg}px ${SP.lg}px`,
+-        display: 'flex', flexDirection: 'column', gap: SP.md,
+-      }}
++    <Button
++      type="button"
++      onClick={cta.onCta}
++      disabled={launchLocked || loading || notConfigured || ctaDisabled}
++      variant={gold ? 'primary' : 'secondary'}
++      size="lg"
++      fullWidth
++      style={{ minHeight: 44, ...(launchLocked ? { flexWrap: 'wrap' } : null) }}
++      aria-disabled={notConfigured || undefined}
+     >
+-      <header style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, flexWrap: 'wrap' }}>
+-        <h3 id="tier-surveyor-name" style={{ margin: 0, fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: BODY }}>
+-          {tp('band2.surveyor.name')}
+-        </h3>
+-        <span style={{
+-          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
+-          color: SURVEYOR_SLATE_TEXT,
+-        }}>
+-          {tp('band2.surveyor.badge')}
+-        </span>
+-      </header>
+-      <p style={{ margin: 0, fontSize: FS.lg, fontWeight: 700, color: INK, fontFamily: sans, lineHeight: 1.4 }}>
+-        {tp('band2.surveyor.lead')}
+-      </p>
+-      {/* The card stretches to the tallest card in the tier row. Its prose reads
+-          straight down, and the spare height sits above the CTA, as it does on the
+-          sibling cards, so the CTA stays level with theirs (owner orders 2026-09-17:
+-          the body paragraph used to grow and left a dead gap mid-card). */}
+-      <p style={{ margin: 0, fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, lineHeight: 1.55 }}>
+-        {tp('band2.surveyor.body')}
+-      </p>
+-      <p style={{ margin: 0, fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, lineHeight: 1.55 }}>
+-        {tp('band2.surveyor.byok')}
+-      </p>
+-      <Button type="button" variant="secondary" size="lg" fullWidth style={{ minHeight: 44, marginTop: 'auto' }} onClick={onSeeMenu}>
+-        {tp('band2.surveyor.menuLink')}
+-      </Button>
+-    </article>
++      {loading ? 'Redirecting…' : cta.label}
++      {launchLocked && <AvailableAtLaunchPill style={{ marginLeft: 6, background: GOLD_SOFT }} />}
++    </Button>
+   );
+ }
+ 
+-// The Founder charter — a different KIND of object (ruling #3): a full-width
+-// band in the document register (rules + whitespace, organic-craft law), never
+-// a fourth lookalike column. The sustainability sentence derives from config;
+-// the live meter reuses the founder_seats RPC machinery.
+-//
+-// ⛔ THIS BAND SELLS NOTHING (DESIGN_FOUNDERS_HALL §1/§5, ODQ §118). The price
+-// pair and the break-even arithmetic are DELETED — an arithmetic sentence prices
+-// a chair, and a chair is given rather than sold. `isPrimaryCta` survives as a
+-// prop but can no longer elect this band: PricingPage only ever hands it a
+-// `navigate` cta, and the loud-primary selector requires kind === 'purchase'.
+-// The meter counts chairs HELD, in the Hall's own vocabulary.
+-//
+-// MB-4 — THE THREE DEAD PURCHASE-KIND READS ARE GONE. `disabled`, the `isConfigured` import, and
+-// the `variant` ternary all keyed off `cta.kind === 'purchase'`, which DOM-3 made unreachable
+-// here (PricingPage's own comment: NEVER kind:'purchase'). ⚠ The variant was removed as a WHOLE
+-// dead conditional, not by deleting the named arm: `isPrimaryCta && cta.kind === 'purchase'` is
+-// always false, so the rendered variant is always 'secondary'. Deleting only the purchase arm
+-// would have left `isPrimaryCta ? 'primary' : 'secondary'` and let the prop newly elect a band
+-// the comment above says it can no longer elect — a behaviour change wearing a cleanup's name.
+-// The prop is still ACCEPTED (callers pass it) and is now explicitly unread.
+-export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _isPrimaryCta }) {
+-  const mobile = useIsMobile();
++// THE PLAN TABLE (sample 2, rulings 1 to 5): the two plans as columns; their names and prices; their
++// buttons; then THE ENTITLEMENT LADDER (the owner's 2026-07-17 ruling as config), grouped by area. The
++// sentence on a realm set to living stands under the Simulation group's head (ruling 4).
++/**
++ * ⛔ WHAT READS AS MONEY IN A LADDER CELL — the SAME detector
++ * tests/components/lockedPriceSlots.census.test.js applies to the price slots, written once here so
++ * the render and the census cannot come to disagree about which cells are priced. A currency mark,
++ * not a bare digit: a ladder cell legitimately says "3 saves", and that is not an offer.
++ */
++const CELL_QUOTES_MONEY = /[$£€]/;
++
++export function ComparisonTable({ plans = [], simulationVariant = false }) {
++  const purchasesAreOpen = purchasesOpen();
++  const areas = tp('band4.areas') || {};
++  const rowLabels = tp('band4.rows') || {};
++  const cell = (v) => (v === true ? null : v === false ? tp('band4.notIncluded') : String(v));
++  /**
++   * ⭐ NO PRICE PRINTS UNRESOLVED WHILE PURCHASES ARE LOCKED (ODQ §934.63 F16, under the §934.24
++   * addendum): a priced cell wears the lock mark beside it. Derived from the cell's own text.
++   */
++  const lockedCell = (text) => !purchasesAreOpen && text !== null && CELL_QUOTES_MONEY.test(text);
++  const valueCell = (v, key) => {
++    const text = cell(v);
++    return (
++      <td key={key} className="pr-fig">
++        {text === null ? <Tick /> : text}
++        {lockedCell(text) && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
++      </td>
++    );
++  };
++  return (
++    <div className="sg-table-wrap">
++      <table className="sg-table pr-plans">
++        <caption id="pricing-tiers-heading" className="sg-vh">{t('pricing.tiers.heading')}</caption>
++        <thead>
++          <tr>
++            <th scope="col">{tp('band4.columns.feature')}</th>
++            <th scope="col">{tp('band4.columns.free')}</th>
++            <th scope="col">{tp('band4.columns.cartographer')}</th>
++          </tr>
++        </thead>
++        <tbody>
++          <tr className="pr-price-row pr-stack">
++            <td className="pr-label" aria-hidden="true" />
++            {plans.map(({ tier }) => {
++              const { label, sub } = tierPriceSlot(tier.key);
++              const name = getTierDisplayName(tier.legacyKey) || t(`pricing.tiers.${tier.key}.name`);
++              return (
++                <td key={tier.key}>
++                  <span id={`tier-${tier.key}-name`} className="pr-name">{name}</span>{' '}
++                  <span className="pr-price">{label}</span>
++                  {sub && <> <span className="pr-per">{sub}</span></>}
++                </td>
++              );
++            })}
++          </tr>
++          <tr className="pr-act-row pr-stack">
++            <td className="pr-label" aria-hidden="true" />
++            {plans.map((p) => (
++              <td key={p.tier.key}><PlanButton {...p} /></td>
++            ))}
++          </tr>
++          <tr className="pr-lines pr-stack">
++            <td className="pr-label" aria-hidden="true" />
++            {plans.map((p) => (
++              <td key={p.tier.key}>
++                <PlanLines tierKey={p.tier.key} audienceLine={p.audienceLine} simulationVariant={simulationVariant} />
++              </td>
++            ))}
++          </tr>
++        </tbody>
++        {ENTITLEMENT_LADDER.map((group) => (
++          <tbody key={group.area}>
++            <tr className="sg-group">
++              <th scope="rowgroup" colSpan={3}>{areas[group.area] || group.area}</th>
++            </tr>
++            {group.area === 'simulation' && (
++              <tr className="pr-note">
++                <td colSpan={3}>
++                  {tp('band2.serviceLine')}<UnderDevelopmentMark doors={DOOR.REALM} />
++                </td>
++              </tr>
++            )}
++            {group.rows.filter((row) => !LADDER_ROWS_NOT_PRINTED.includes(row.id)).map((row) => (
++              <tr key={row.id}>
++                <th scope="row">
++                  {rowLabels[row.id] || row.id}
++                  {CLOSED_LADDER_ROWS[row.id] && <UnderDevelopmentMark doors={CLOSED_LADDER_ROWS[row.id]} />}
++                </th>
++                {valueCell(row.free, 'free')}
++                {valueCell(row.cartographer, 'cartographer')}
++              </tr>
++            ))}
++          </tbody>
++        ))}
++      </table>
++    </div>
++  );
++}
++
++// The Founder Charter's section. ⛔ THIS SECTION SELLS NOTHING (DESIGN_FOUNDERS_HALL §1/§5, ODQ §118):
++// a chair is given, not sold; the CTA only navigates (PricingPage never hands it a 'purchase' cta).
++// `isPrimaryCta` is still ACCEPTED (callers pass it) and is explicitly unread (MB-4).
++export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _isPrimaryCta, onVisitHall }) {
+   const seats = FOUNDER_SEAT_CAP;
+   return (
+-    <section
+-      aria-labelledby="founder-charter-name"
+-      style={{
+-        maxWidth: TIER_ROW_MAX, margin: `0 auto ${SECTION_GAP}px`,
+-        borderTop: `2px solid ${GOLD}`, borderBottom: `1px solid ${BORDER}`,
+-        padding: `${SP.xl}px ${SP.lg}px`,
+-        display: 'flex', flexWrap: 'wrap', gap: SP.xl, alignItems: 'flex-start',
+-      }}
+-    >
+-      <div style={{ flex: '2 1 380px', minWidth: 300 }}>
+-        <header style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.sm }}>
+-          <h3 id="founder-charter-name" style={{ margin: 0, fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: INK }}>
+-            {tp('band2.charter.name')}
+-          </h3>
+-          <FounderBadge force size="sm" />
+-        </header>
+-        <p style={{ margin: `0 0 ${SP.sm}px`, fontSize: FS.lg, fontWeight: 700, color: INK, fontFamily: sans, lineHeight: 1.4 }}>
+-          {tp('band2.charter.lead', { seats })}
+-        </p>
+-        <p style={{ margin: `0 0 ${SP.xs}px`, fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, lineHeight: 1.55 }}>
+-          {tp('band2.charter.sustainability', { seats })}
+-        </p>
+-        <p style={{ margin: 0, fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, fontWeight: 600, lineHeight: 1.55 }}>
+-          {tp('band2.charter.capNote', { seats })}
+-          {' '}
+-          {typeof TIERS.founder.oneTimeCredits === 'number' && tp('band2.charter.credits', { credits: TIERS.founder.oneTimeCredits })}
+-        </p>
+-      </div>
+-      <div style={{ flex: '1 1 240px', minWidth: 240, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+-        <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: BODY, fontFamily: sans, fontWeight: 600 }}>
++    <section className="sg-block" aria-labelledby="founder-charter-name">
++      <h3 id="founder-charter-name">{tp('band2.charter.name')}</h3>
++      <div className="sg-prose">
++        <p>{tp('band2.charter.lead', { seats })}</p>
++        <p>{tp('band2.charter.sustainability', { seats })} {tp('band2.charter.capNote', { seats })}</p>
++        <p>
+           {typeof founderSeatsRemaining === 'number'
+             ? tp('band2.charter.chairsHeld', { held: seats - founderSeatsRemaining, seats })
+             : tp('band2.charter.chairsFallback', { seats })}
+         </p>
+-        {typeof founderSeatsRemaining === 'number' && (
+-          <div aria-hidden="true" style={{ height: 4, overflow: 'hidden', background: BORDER }}>
+-            <div style={{
+-              height: '100%', background: GOLD,
+-              width: `${Math.min(100, Math.max(0, ((seats - founderSeatsRemaining) / seats) * 100))}%`,
+-            }} />
+-          </div>
+-        )}
+-        <Button
+-          type="button"
+-          onClick={cta.onCta}
+-          variant="secondary"
+-          size="lg"
+-          fullWidth
+-          style={{ minHeight: 44 }}
+-        >
++      </div>
++      <p className="sg-actions pr-gap">
++        <Button type="button" onClick={cta.onCta} variant="secondary" size="lg" style={{ minHeight: 44 }}>
+           {cta.label}
+         </Button>
++        <Button type="button" variant="ghost" size="sm" onClick={onVisitHall}>
++          Visit the Founders&rsquo; Hall &rarr;
++        </Button>
++      </p>
++    </section>
++  );
++}
++
++// The Surveyor's section (the AI lane: task-priced + BYOK, never a lookalike subscription), with the
++// task menu directly under it.
++export function SurveyorBand({ livePricing = null }) {
++  return (
++    <section className="sg-block" aria-labelledby="tier-surveyor-name">
++      <hr className="sg-rule" />
++      <h2 id="tier-surveyor-name">{tp('band2.surveyor.name')}</h2>
++      <p className="sg-label pr-ai">{tp('band2.surveyor.badge')}</p>
++      <div className="sg-prose">
++        <p>{tp('band2.surveyor.lead')}</p>
++        <p>{tp('band2.surveyor.byok')}</p>
+       </div>
++      <TaskMenu livePricing={livePricing} />
+     </section>
+   );
+ }
+ 
+-// Band 3's task menu: named tasks · flat credits · ≈-dollar anchor. Rows derive
+-// from SURVEYOR_SURFACE.taskCosts (PROVISIONAL, owner-queued) + the active
+-// narrative schedule; the ≈$ derives from the starter-pack anchor. A geometric
+-// instrument (a real table), quiet and fully accessible (craft-law split).
++// The task menu: named tasks · flat credits · ≈-dollar anchor. Rows derive from
++// SURVEYOR_SURFACE.taskCosts (PROVISIONAL, owner-queued) + the active narrative schedule; the ≈$
++// derives from the starter-pack anchor. A ruled table.
+ export function TaskMenu({ livePricing = null }) {
+-  const mobile = useIsMobile();
+   const anchor = getCreditAnchor();
+   const narrativeCosts = Object.fromEntries(
+     Object.keys(getActiveAiCosts()).map((feature) => [
+@@ -232,174 +268,62 @@ export function TaskMenu({ livePricing = null }) {
+     return { persona: w.persona, detail, credits, approx: approxDollarsForCredits(credits) };
+   });
+   return (
+-    <div id="task-menu" style={{ maxWidth: PROSE_MAX, margin: `${SP.xl}px auto 0` }}>
+-      <h3 style={{ margin: `0 0 ${SP.xs}px`, fontFamily: serif_, fontSize: FS.xl, color: INK }}>
+-        {tp('band3.taskMenu.heading')}
+-      </h3>
+-      <p style={{ margin: `0 0 ${SP.md}px`, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.55 }}>
+-        {tp('band3.taskMenu.intro')}
+-      </p>
+-      <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: sans, fontSize: FS.sm }}>
+-        <tbody>
+-          {rows.map(([key, credits]) => (
+-            <tr key={key} style={{ borderBottom: `1px solid ${BORDER}` }}>
+-              <td style={{ padding: '8px 8px 8px 0', color: INK, fontWeight: 600 }}>
+-                {taskNames[key] || key}
+-                {CLOSED_TASKS[key] && <UnderDevelopmentMark doors={CLOSED_TASKS[key]} />}
+-              </td>
+-              <td style={{ padding: '8px 0', textAlign: 'right', color: BODY, whiteSpace: 'nowrap' }}>
+-                {tp('band3.taskMenu.perTask', { credits, approx: approxDollarsForCredits(credits) })}
+-              </td>
+-            </tr>
+-          ))}
+-        </tbody>
+-      </table>
+-      {anchor && (
+-        <p style={{ margin: `${SP.md}px 0 0`, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.55 }}>
+-          {tp('band3.taskMenu.anchor', { perCredit: anchor.perCreditLabel })}
+-        </p>
+-      )}
+-      <h4 style={{ margin: `${SP.lg}px 0 ${SP.xs}px`, fontFamily: serif_, fontSize: FS.lg, color: INK }}>
+-        {tp('band3.taskMenu.workedHeading')}
+-      </h4>
+-      {workedRows.map((w) => (
+-        <p key={w.persona} style={{ margin: `0 0 ${SP.xs}px`, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.55 }}>
+-          {tp('band3.taskMenu.workedLine', { persona: w.persona, detail: w.detail, credits: w.credits, approx: w.approx })}
+-        </p>
+-      ))}
+-      <p style={{ margin: `${SP.md}px 0 0`, fontSize: proseFontSize(FS.xs, mobile), color: BODY, fontStyle: 'italic', lineHeight: 1.5 }}>
+-        {tp('band3.taskMenu.estimate')}
+-      </p>
+-      <p style={{ margin: `${SP.sm}px 0 0`, fontSize: FS.sm, color: INK, fontWeight: 700, lineHeight: 1.5 }}>
+-        {tp('band3.taskMenu.failurePolicy')}
+-      </p>
+-    </div>
+-  );
+-}
+-
+-// Band 4: the comparison table from THE ENTITLEMENT LADDER (the owner's
+-// 2026-07-17 ruling as config). Cells render the config vocabulary verbatim;
+-// grouped area headers; a plain accessible table inside an overflow container.
+-/**
+- * ⛔ WHAT READS AS MONEY IN A LADDER CELL — the SAME detector
+- * tests/components/lockedPriceSlots.census.test.js applies to the tier-card slots, written
+- * once here so the render and the census cannot come to disagree about which cells are
+- * priced. A currency mark, not a bare digit: a ladder cell legitimately says "3 saves" and
+- * "1 sample per settlement", and neither is an offer.
+- */
+-const CELL_QUOTES_MONEY = /[$£€]/;
+-
+-export function ComparisonTable() {
+-  const mobile = useIsMobile();
+-  const purchasesAreOpen = purchasesOpen();
+-  const areas = tp('band4.areas') || {};
+-  const rowLabels = tp('band4.rows') || {};
+-  const cell = (v) => (v === true ? tp('band4.included') : v === false ? tp('band4.notIncluded') : String(v));
+-  /**
+-   * ⭐ NO PRICE PRINTS UNRESOLVED WHILE PURCHASES ARE LOCKED (ODQ §934.63 F16, under the
+-   * §934.24 addendum). Every other `$` on this page sits beside the lock mark; the ladder's
+-   * one priced cell ("$2.99 per settlement", ENTITLEMENT_LADDER `export-bundle`.free) did
+-   * not, because the lock had been read as a rule about CONTROLS and this cell is not a
+-   * control. It is still a figure a reader is asked to believe resolves today. Derived from
+-   * the cell's own text rather than from the row id, so a second priced cell arrives already
+-   * marked.
+-   * @param {string} text the cell's rendered words
+-   */
+-  const lockedCell = (text) => !purchasesAreOpen && CELL_QUOTES_MONEY.test(text);
+-  return (
+-    <section aria-labelledby="comparison-heading" style={{ maxWidth: TIER_ROW_MAX, margin: `0 auto ${SECTION_GAP}px` }}>
+-      <h2 id="comparison-heading" style={{ margin: `0 0 ${SP.xs}px`, fontFamily: serif_, fontSize: FS.xxl, color: INK, textAlign: 'center' }}>
+-        {tp('band4.heading')}
+-      </h2>
+-      <p style={{ margin: `0 0 ${SP.lg}px`, textAlign: 'center', fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontStyle: 'italic' }}>
+-        {tp('band4.engineNote')}
+-      </p>
+-      <div style={{ overflowX: 'auto' }}>
+-        <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: sans, fontSize: FS.sm }}>
+-          <thead>
+-            <tr style={{ borderBottom: `2px solid ${GOLD}` }}>
+-              <th scope="col" style={{ textAlign: 'left', padding: '8px 8px 8px 0', color: INK }}>{tp('band4.columns.feature')}</th>
+-              <th scope="col" style={{ textAlign: 'right', padding: '8px 0', color: INK }}>{tp('band4.columns.free')}</th>
+-              <th scope="col" style={{ textAlign: 'right', padding: '8px 0 8px 24px', color: INK }}>{tp('band4.columns.cartographer')}</th>
+-            </tr>
+-          </thead>
+-          {ENTITLEMENT_LADDER.map((group) => (
+-            <tbody key={group.area}>
+-              <tr>
+-                <th
+-                  scope="colgroup"
+-                  colSpan={3}
+-                  style={{
+-                    textAlign: 'left', padding: `${SP.md}px 0 ${SP.xs}px`,
+-                    fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800,
+-                    letterSpacing: '0.08em', textTransform: 'uppercase', color: GOLD_DEEP,
+-                  }}
+-                >
+-                  {areas[group.area] || group.area}
++    <>
++      <h3 id="task-menu" className="pr-h3-gap">{tp('band3.taskMenu.heading')}</h3>
++      <div className="sg-prose"><p>{tp('band3.taskMenu.intro')}</p></div>
++      <div className="sg-table-wrap">
++        <table className="sg-table pr-tasks">
++          <tbody>
++            {rows.map(([key, credits]) => (
++              <tr key={key}>
++                <th scope="row">
++                  {taskNames[key] || key}
++                  {CLOSED_TASKS[key] && <UnderDevelopmentMark doors={CLOSED_TASKS[key]} />}
+                 </th>
++                <td className="sg-num">
++                  {tp('band3.taskMenu.perTask', { credits, approx: approxDollarsForCredits(credits) })}
++                </td>
+               </tr>
+-              {group.rows.map((row) => {
+-                const free = cell(row.free);
+-                const carto = cell(row.cartographer);
+-                return (
+-                  <tr key={row.id} style={{ borderBottom: `1px solid ${BORDER}` }}>
+-                    <td style={{ padding: '6px 8px 6px 0', color: INK }}>
+-                      {rowLabels[row.id] || row.id}
+-                      {CLOSED_LADDER_ROWS[row.id] && <UnderDevelopmentMark doors={CLOSED_LADDER_ROWS[row.id]} />}
+-                    </td>
+-                    {/* `normal` wrapping only where the pill joins the figure: the cells are
+-                        `nowrap` so a two-word value never breaks mid-phrase, and the pill
+-                        needs a line of its own inside a narrow column. */}
+-                    <td style={{ padding: '6px 0', textAlign: 'right', color: BODY, whiteSpace: lockedCell(free) ? 'normal' : 'nowrap' }}>
+-                      {free}
+-                      {lockedCell(free) && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+-                    </td>
+-                    <td style={{ padding: '6px 0 6px 24px', textAlign: 'right', color: BODY, whiteSpace: lockedCell(carto) ? 'normal' : 'nowrap' }}>
+-                      {carto}
+-                      {lockedCell(carto) && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+-                    </td>
+-                  </tr>
+-                );
+-              })}
+-            </tbody>
+-          ))}
++            ))}
++          </tbody>
+         </table>
+       </div>
+-      {/* Surveyor is in the tier row above but has no column here, and a reader
+-          comparing plans should not have to guess why. A note, not a column: the
+-          ladder's own surveyor-stages row already reads 'per task' under both
+-          plan columns, so a third column would repeat one value down an empty
+-          table and imply a subscription that does not exist. */}
+-      <p style={{ margin: `${SP.md}px 0 0`, fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontStyle: 'italic', textAlign: 'center' }}>
+-        {tp('band4.surveyorNote')}
+-      </p>
+-    </section>
++      <div className="sg-prose pr-after">
++        {anchor && <p>{tp('band3.taskMenu.anchor', { perCredit: anchor.perCreditLabel })}</p>}
++        <p>{tp('band3.taskMenu.estimate')}</p>
++      </div>
++      <h3 className="pr-h3-gap">{tp('band3.taskMenu.workedHeading')}</h3>
++      <div className="sg-prose">
++        {workedRows.map((w) => (
++          <p key={w.persona}>
++            {tp('band3.taskMenu.workedLine', { persona: w.persona, detail: w.detail, credits: w.credits, approx: w.approx })}
++          </p>
++        ))}
++        <p>{tp('band3.taskMenu.failurePolicy')}</p>
++      </div>
++    </>
+   );
+ }
+ 
+-// Band 5: the objection-first FAQ — native details/summary (geometric
+-// instrument layer, zero-JS accessible), config facts interpolated.
++// The objection-first FAQ — native details/summary on hairlines (zero-JS accessible), config facts
++// interpolated.
+ export function PricingFaq() {
+-  const mobile = useIsMobile();
+   const items = tp('band5.items') || [];
+   const vars = { seats: FOUNDER_SEAT_CAP, freeSaves: FREE_SAVE_LIMIT, retentionMonths: RETENTION_MONTHS };
+   const fill = (s) => String(s).replace(/\{(\w+)\}/g, (m, name) =>
+     Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : m);
+   return (
+-    <section aria-labelledby="pricing-faq-heading" style={{ maxWidth: PROSE_MAX, margin: `0 auto ${SECTION_GAP}px` }}>
+-      <h2 id="pricing-faq-heading" style={{ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xxl, color: INK }}>
+-        {tp('band5.heading')}
+-      </h2>
+-      {items.map((item) => (
+-        <details key={item.q} style={{ borderBottom: `1px solid ${BORDER}`, padding: `${SP.sm}px 0` }}>
+-          <summary style={{ cursor: 'pointer', fontFamily: sans, fontSize: FS.md, fontWeight: 700, color: INK, lineHeight: 1.5 }}>
+-            {item.q}
+-          </summary>
+-          <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.6 }}>
+-            {fill(faqAnswerShown(item.a))}
+-          </p>
+-        </details>
+-      ))}
++    <section className="sg-block" aria-labelledby="pricing-faq-heading">
++      <hr className="sg-rule" />
++      <h2 id="pricing-faq-heading">{tp('band5.heading')}</h2>
++      <div className="pr-faq sg-prose">
++        {items.map((item) => (
++          <details key={item.q}>
++            <summary>{item.q}</summary>
++            <p>{fill(faqAnswerShown(item.a))}</p>
++          </details>
++        ))}
++      </div>
+     </section>
+   );
+ }
+diff --git a/src/components/pricing/PricingTierCards.jsx b/src/components/pricing/PricingTierCards.jsx
+index 2ea7bc7aa..1265e550b 100644
+--- a/src/components/pricing/PricingTierCards.jsx
++++ b/src/components/pricing/PricingTierCards.jsx
+@@ -1,22 +1,18 @@
+ /**
+- * pricing/PricingTierCards.jsx — the pricing page's card components (TierCard +
+- * PackTile + the private FeatureRow), split out of PricingPage.jsx for the
+- * 600-line ceiling during the W-DOC five-band rework. Statically imported by
+- * the lazy PricingPage chunk — same chunk, zero eager. All P-annotations
+- * (P4/P7/P8 emphasis + a11y decisions) carried verbatim.
++ * pricing/PricingTierCards.jsx — the pricing page's plan pieces, composed in the site grammar
++ * (SITE-PAGE PRICING, seventeenth chair; sample 2). The two tier cards are GONE: each plan is a
++ * column of the plan table (pricing/PricingBands.jsx ComparisonTable), and its card's lines went
++ * with the card EXCEPT the lines no row or line of the page states (the chair's Q1 answer (a)):
++ * those stay, in the plan's own column (`PlanLines`), until the chair rules them. The credit packs
++ * are rows of a ruled table (`PackRow`). Statically imported by the lazy PricingPage chunk.
++ *
++ * What each control DOES is unchanged: the launch lock (lib/launchGate.js), the pill and the launch
++ * skin are the product Button's, drawn as before; numbers come from config/pricing.js and the copy.
+  */
+ 
+-import { getTierDisplayName } from '../../config/pricing.js';
+-import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
+ import { isConfigured } from '../../lib/supabase.js';
+ import { purchasesOpen } from '../../lib/launchGate.js';
+-import { t, tierPriceSlot, tx } from '../../copy/index.js';
+-import {
+-  GOLD, GOLD_DEEP, GOLD_SOFT, INK, SECOND, BORDER, BORDER_STRONG, CARD, sans, serif_, SP, FS, BODY, launchSkin,
+-} from '../theme.js';
+-import useIsMobile from '../../hooks/useIsMobile.js';
+-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+-import FounderBadge from '../primitives/FounderBadge.jsx';
++import { t, tx } from '../../copy/index.js';
+ import Button from '../primitives/Button.jsx';
+ import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
+ // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a selling line that
+@@ -24,317 +20,74 @@ import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/Availa
+ import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+ import { closedDoorsOf } from './closedLines.js';
+ 
+-/**
+- * ⭐ THE FEATURE MARK IS A CHECK, AND IT NOW LOOKS LIKE ONE (ODQ §934.63 noticed 4).
+- *
+- * It was `†`. The estate's own instrument already called the glyph what it is —
+- * tests/design/contrast.test.js names this site "PricingPage decorative gold marks
+- * (FeatureRow CHECK)" — and the review found the consequence: a dagger is the reader's
+- * FOOTNOTE mark, it stood before every Wanderer and Cartographer line on /pricing, and
+- * the page carries no footnote anywhere. A mark that promises a target it does not have
+- * is a small dishonesty on the page that asks for money, which is why the fix is the
+- * glyph and not a footnote invented to justify it.
+- *
+- * ⚠ WHAT STILL DIVERGES, SAID PLAINLY. `components/organic/samples/PricingSample.jsx`
+- * (the taste-approved pricing-desk sample this row was cut from) still draws `†`. A
+- * sample is the RECORD of what was approved, and re-cutting it is a taste decision this
+- * lane does not own; the chair carries it. Everything else is unchanged: the mark stays
+- * decorative and aria-hidden, so the feature TEXT still carries the whole meaning and the
+- * mark still owes no contrast floor.
+- */
+-const FEATURE_MARK = '✓';
+-
+ /** The mark beside a selling line that names a closed thing (pricing/closedLines.js). */
+ function LineMark({ line }) {
+   const doors = closedDoorsOf(line);
+   return doors ? <UnderDevelopmentMark doors={doors} /> : null;
+ }
+ 
+-function FeatureRow({ children }) {
+-  const mobile = useIsMobile();
+-  return (
+-    <li style={{
+-      display: 'flex', alignItems: 'flex-start', gap: 8,
+-      padding: '4px 0', color: BODY, fontSize: proseFontSize(FS.sm, mobile),
+-      fontFamily: sans, lineHeight: 1.5,
+-    }}>
+-      <span aria-hidden="true" style={{ color: 'var(--oc-rubric)', fontWeight: 700, flexShrink: 0 }}>{FEATURE_MARK}</span>
+-      <span>{children}<LineMark line={children} /></span>
+-    </li>
+-  );
+-}
+-
+ /**
+- * `ctaDisabled` (LD-6 item 2, the hydration gate): a caller-supplied hard block
+- * on the CTA that is NOT an in-flight checkout. It exists because `loading`
+- * swaps the label to "Redirecting…", which would be a lie while the auth store
+- * is merely hydrating — the button must stay disabled UNDER ITS OWN LABEL.
+- * Defaults false, so every existing caller is byte-identical in behaviour.
++ * The card lines (by their index in the copy's feature list) whose fact another row or line of the
++ * page now states, so they went with the cards. Every other line stays in its plan's column.
++ * STATE (site-pages/pricing) table 3(a) names, for each, the row or line that states it.
+  */
+-export function TierCard({ tier, ctaLabel, ctaKind, isPrimaryCta, onCta, loading, ctaDisabled = false, emphasised, founderSeatsRemaining, audienceLine, simulationVariant }) {
+-  const mobile = useIsMobile();
+-  const purchasesAreOpen = purchasesOpen();
+-  // P9 / decision 4 — when the simulation-led A/B variant is on, source the
+-  // feature list + tagline from pricing.variant.tiers.<key>.*, falling back to
+-  // the current copy. The variant DELIBERATELY names no size as premium (size
+-  // is free); the audience pitch line still takes precedence when present.
+-  const variantFeatures = simulationVariant ? tx(`pricing.variant.tiers.${tier.key}.features`) : null;
+-  const features = (Array.isArray(variantFeatures) && variantFeatures.length)
+-    ? variantFeatures
+-    : (tx(`pricing.tiers.${tier.key}.features`) || []);
+-  const variantTagline = simulationVariant ? t(`pricing.variant.tiers.${tier.key}.tagline`) : null;
+-  // Prefer audience-led pitch over generic tagline when the
+-  // flag is on and a per-audience line is available. Falls back to the
+-  // simulation-variant tagline, then the legacy tagline.
+-  const tagline  = audienceLine || variantTagline || t(`pricing.tiers.${tier.key}.tagline`);
+-  // The focal slot through the ONE resolver (copy/index.js): a tier that carries no
+-  // price carries its STANDING and the standing's own sub-line. Reading the two price
+-  // keys with `t()` here printed the Founder's dotted key paths wherever this card drew
+-  // that tier — the anon teaser does, on /create (ODQ §934.22 item 1). Under the purchase
+-  // lock the Founder's slot is the owner's approved words (§934.24(3)); what every tier
+-  // slot says while purchases are locked is ruled in
+-  // tests/components/lockedPriceSlots.census.test.js.
+-  const { label: priceLabel, sub: priceSub } = tierPriceSlot(tier.key);
+-  const name       = getTierDisplayName(tier.legacyKey) || t(`pricing.tiers.${tier.key}.name`);
+-
+-  // Content-as-hero (P1/P4/P6): the FIRST feature is the "why pay" benefit for
+-  // this tier (e.g. Cartographer: advance-time / run-the-region). Promote it to
+-  // a single bold lead line directly under the price; the remaining features
+-  // become an equal-weight checklist so the card has one content focal point
+-  // instead of a flat list where the simulation value reads like a storage bullet.
+-  const [leadFeature, ...restFeatures] = features;
+-
+-  const headingId = `tier-${tier.key}-name`;
+-  const recommendedId = `tier-${tier.key}-recommended`;
++export const STATED_ELSEWHERE = Object.freeze({
++  base: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 3, 5, 6] }),
++  variant: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 5, 7, 8] }),
++});
++
++/** A plan's card lines that nothing else on the page states (variant-aware, as the cards read them). */
++export function unstatedLines(tierKey, simulationVariant) {
++  const variantFeatures = simulationVariant ? tx(`pricing.variant.tiers.${tierKey}.features`) : null;
++  const useVariant = Array.isArray(variantFeatures) && variantFeatures.length > 0;
++  const features = useVariant ? variantFeatures : (tx(`pricing.tiers.${tierKey}.features`) || []);
++  const stated = STATED_ELSEWHERE[useVariant ? 'variant' : 'base'][tierKey] || [];
++  return features.filter((_, i) => !stated.includes(i));
++}
+ 
++/** One plan's kept words in its column: its tagline (or audience line), then its unstated lines. */
++export function PlanLines({ tierKey, audienceLine, simulationVariant }) {
++  const variantTagline = simulationVariant ? t(`pricing.variant.tiers.${tierKey}.tagline`) : null;
++  const tagline = audienceLine || variantTagline || t(`pricing.tiers.${tierKey}.tagline`);
++  const lines = unstatedLines(tierKey, simulationVariant);
+   return (
+-    <article
+-      aria-labelledby={headingId}
+-      aria-describedby={emphasised ? recommendedId : undefined}
+-      style={{
+-        flex: '1 1 240px', minWidth: 240, maxWidth: 320,
+-        // THE DIFFERENTIATED BENCH (organic-craft law §3 + the pricing-desk
+-        // sample): the tiers are ruled columns on the page ground, NOT three
+-        // uniform rounded shadow-cards (the AI-slop tell). The recommended tier
+-        // wins on a heavier GOLD TOP RULE + more ink/scale + the flag — one
+-        // focal channel that survives the squint test, never a shadow or a wash.
+-        borderTop: emphasised ? `3px solid ${GOLD}` : `2px solid ${BORDER}`,
+-        padding: emphasised
+-          ? `${SP.lg}px ${SP.lg}px ${SP.xl}px`
+-          : `${SP.md}px ${SP.lg}px ${SP.lg}px`,
+-        display: 'flex', flexDirection: 'column', gap: SP.md,
+-      }}
+-    >
+-      {emphasised && (
+-        <span
+-          id={recommendedId}
+-          style={{
+-            alignSelf: 'flex-start',
+-            // The recommended flag as a small gold STAMP at the head of the
+-            // column (a rationed, meaningful mark — law §3), square-cut, in
+-            // flow beneath the gold rule, not a rounded corner pill. Ink-on-gold
+-            // is the house AA pairing (7.6:1; white-on-gold 2.4:1 was retired).
+-            background: GOLD, color: INK,
+-            fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.06em',
+-            padding: '3px 9px',
+-            textTransform: 'uppercase',
+-          }}
+-        >
+-          Most popular
+-        </span>
+-      )}
+-
+-      <header style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
+-        {/* P4 — the name is the card's quiet tier label, not a second focal
+-            point. Held at FS.lg/BODY so the price stays the unambiguous single
+-            focus and the card caps at ~3 levels (price > lead benefit >
+-            everything else). */}
+-        <h3 id={headingId} style={{
+-          margin: 0,
+-          fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: BODY,
+-        }}>
+-          {name}
+-        </h3>
+-        {tier.key === 'founder' && <FounderBadge force size="sm" />}
+-      </header>
+-
+-      <p style={{
+-        margin: 0, fontSize: proseFontSize(FS.sm, mobile), color: BODY,
+-        fontFamily: serif_, fontStyle: 'italic', lineHeight: 1.5,
+-      }}>
+-        {tagline}
+-        <LineMark line={tagline} />
+-      </p>
+-
+-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+-        {/* P4 — the price is the per-card focal point: it wins on size (FS.32),
+-            weight (700) and color (INK) over every other element, so nothing
+-            competes for the single squint-test focus. */}
+-        <span style={{ fontSize: FS['32'], fontFamily: serif_, fontWeight: 700, color: INK, lineHeight: 1 }}>
+-          {priceLabel}
+-        </span>
+-        {priceSub && (
+-          <span style={{ fontSize: FS.sm, color: BODY, fontFamily: sans }}>
+-            {priceSub}
+-          </span>
+-        )}
+-      </div>
+-
+-      {leadFeature && (
+-        // P4 — the "why pay" lead is level 2 of three. At FS.md it sat 1px above
+-        // the FS.sm checklist and the two levels blurred together. Lift to FS.lg
+-        // (held apart from the tier NAME, also FS.lg, by INK+700 vs name's
+-        // BODY+600) and add a clear gap below so the checklist visibly begins a
+-        // new cluster — three levels survive the squint: price > lead > list.
+-        <p style={{
+-          margin: `${SP.xs}px 0 ${SP.sm}px`,
+-          fontSize: FS.lg, fontWeight: 700, color: INK,
+-          fontFamily: sans, lineHeight: 1.4,
+-        }}>
+-          {leadFeature}
+-          <LineMark line={leadFeature} />
+-        </p>
++    <>
++      <p className="pr-standing">{tagline}<LineMark line={tagline} /></p>
++      {lines.length > 0 && (
++        <ul className="pr-also">
++          {lines.map((line) => <li key={line}>{line}<LineMark line={line} /></li>)}
++        </ul>
+       )}
+-
+-      {tier.key === 'founder' && (
+-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+-          {/* P3/P7 — scarcity is the founder card's live delta. Carry it in two
+-              channels (count + filled meter), in legible BODY weight-600 rather
+-              than violet-hue-alone. Live count via the founder_seats_taken RPC
+-              (migration 010); the fetch may fail or be pending, so fall back to
+-              the safe "Limited to N seats" copy with no meter in those cases. */}
+-          <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: BODY, fontFamily: sans, fontWeight: 600 }}>
+-            {typeof founderSeatsRemaining === 'number'
+-              ? `${founderSeatsRemaining} of ${FOUNDER_SEAT_CAP} seats remaining.`
+-              : `Limited to ${FOUNDER_SEAT_CAP} seats.`}
+-          </p>
+-          {typeof founderSeatsRemaining === 'number' && (
+-            <div
+-              aria-hidden="true"
+-              style={{
+-                height: 4, overflow: 'hidden',
+-                background: BORDER,
+-              }}
+-            >
+-              <div style={{
+-                height: '100%', background: GOLD,
+-                width: `${Math.min(100, Math.max(0, ((FOUNDER_SEAT_CAP - founderSeatsRemaining) / FOUNDER_SEAT_CAP) * 100))}%`,
+-              }} />
+-            </div>
+-          )}
+-        </div>
+-      )}
+-
+-      <ul style={{ listStyle: 'none', padding: 0, margin: 0, flex: 1 }}>
+-        {restFeatures.map((f, i) => <FeatureRow key={i}>{f}</FeatureRow>)}
+-      </ul>
+-
+-      {(() => {
+-        const notConfigured = !isConfigured && tier.priceCents > 0;
+-        // THE LAUNCH GATE (lib/launchGate.js), narrowed to the CHECKOUT action the
+-        // same way the hydration gate is: only a 'purchase' CTA (Cartographer's
+-        // Subscribe) is closed until launch. 'manage' opens the billing portal, and
+-        // 'current'/'navigate' take no money, so they stay live and wear no pill.
+-        const launchLocked = !purchasesAreOpen && ctaKind === 'purchase';
+-        return (
+-          <Button
+-            type="button"
+-            onClick={onCta}
+-            disabled={launchLocked || loading || notConfigured || ctaDisabled}
+-            // P8 — button emphasis follows the ACTION's importance, not the card's
+-            // position. Only a real purchase action gets the solid-gold primary
+-            // (decided by the parent so the region has exactly one). A billing/
+-            // portal "manage" or a "current plan" self-state drops to secondary,
+-            // so a low-stakes maintenance action never out-shouts the conversion
+-            // path on the emphasised card.
+-            variant={isPrimaryCta && ctaKind === 'purchase' ? 'primary' : 'secondary'}
+-            size="lg"
+-            fullWidth
+-            // ~44px target for the page's highest-value tap (Fitts) — lg is 40px.
+-            // While launch-locked the pill may wrap below the label on a narrow card.
+-            style={{ minHeight: 44, ...(launchLocked ? { flexWrap: 'wrap' } : null) }}
+-            // The disabled reason: the native title= gloss died with the move
+-            // (the source ratchet); the page's local-mode note names it visibly.
+-            aria-disabled={notConfigured || undefined}
+-          >
+-            {loading ? 'Redirecting…' : ctaLabel}
+-            {/* The opaque soft-gold ground keeps the pill's gold ink legible when it
+-                sits on the solid gold primary fill (GOLD_TXT on GOLD_SOFT, the gold
+-                Button variant's pair); the translucent tint alone reads ~3:1 there. */}
+-            {launchLocked && <AvailableAtLaunchPill style={{ marginLeft: 6, background: GOLD_SOFT }} />}
+-          </Button>
+-        );
+-      })()}
+-    </article>
++    </>
+   );
+ }
+ 
+-export function PackTile({ pack, onBuy, loading, emphasised }) {
+-  const mobile = useIsMobile();
++/** One credit pack as a row of the packs' ruled table: the pack, its per-credit price, its buy button. */
++export function PackRow({ pack, onBuy, loading }) {
+   const purchasesAreOpen = purchasesOpen();
+-  const packName = `${t('pricing.creditPacks.pack', { credits: pack.credits })}, ${pack.price}`;
+-  // THE LAUNCH SKIN (X-39): while locked the Button wears the regal ground (it reads the pill
+-  // inside it), so the tile's own inks — authored for the parchment plate — give way to the
+-  // skin's gold; the price takes the shimmer, the rest the flat gold.
+-  const ink = (colour) => (purchasesAreOpen ? { color: colour } : { color: launchSkin.ink });
+-  const priceInk = (colour) => (purchasesAreOpen ? { color: colour } : launchSkin.shimmer);
++  const packLabel = t('pricing.creditPacks.pack', { credits: pack.credits });
++  const packName = `${packLabel}, ${pack.price}`;
+   return (
+-    // The Button primitive (jsx-hygiene rule — the extraction converted the
+-    // page's one tracked raw <button>): focus-ring/disabled/target-size come
+-    // from the primitive; the tile's whole look rides the style override. The
+-    // native title= gloss died with the move (the source ratchet); the
+-    // section's local-mode note carries the not-configured explanation.
+-    <Button
+-      type="button"
+-      onClick={onBuy}
+-      disabled={!purchasesAreOpen || loading || !isConfigured}
+-      // The tile is several stacked divs with no single accessible name; name
+-      // the affordance for screen readers as "<N credits>, <price>". While
+-      // purchases are closed the name also carries the launch pill's words, which
+-      // the aria-label would otherwise hide from a screen reader.
+-      aria-label={purchasesAreOpen ? packName : `${packName}, ${AVAILABLE_AT_LAUNCH}`}
+-      style={{
+-        flex: '1 1 160px', minWidth: 160,
+-        padding: `${SP.lg}px ${SP.md}px`,
+-        // Plates in hairline frames (law §3): each pack is a square-cut plate on
+-        // the parchment card ground — the focal pack carries the single gold
+-        // rule, the rest a perceivable hairline (BORDER_STRONG ≥3:1). One ink
+-        // channel, no shadow, no rounded-card tell, no off-palette wash.
+-        background: CARD,
+-        border: emphasised ? `2px solid ${GOLD}` : `1px solid ${BORDER_STRONG}`,
+-        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
+-        cursor: loading ? 'wait' : (purchasesAreOpen ? 'pointer' : 'not-allowed'),
+-        fontFamily: sans, opacity: loading ? 0.6 : 1,
+-      }}
+-    >
+-      {/* P3/P4/P6 — three ranked levels, delta-first. The PRICE keeps the
+-          size-dominant focal level (FS.xxl). The per-credit value + the N%-off
+-          discount are the WHY-buy-bigger delta — the entire purpose of a
+-          volume-discount table — so they form a clear secondary level just under
+-          the price (FS.md + weight, gold-dominant on the focal tile) instead of
+-          a detached FS.xs corner badge + the page's quietest line. The credit
+-          quantity recedes to a single supporting label (it was stated twice
+-          before — the bare number AND the "N credits" label). */}
+-      <div data-testid="pack-price" style={{ fontSize: FS.xxl, fontWeight: 700, ...priceInk(emphasised ? GOLD_DEEP : INK) }}>
+-        {pack.price}
+-      </div>
+-      <div data-testid="pack-per-credit" style={{ fontSize: FS.md, fontWeight: 700, ...ink(emphasised ? GOLD_DEEP : BODY) }}>
+-        {t('pricing.creditPacks.perEach', { price: pack.perCredit })}
+-      </div>
+-      {pack.discount && (
+-        <div style={{
+-          fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.04em',
+-          textTransform: 'uppercase',
+-          ...ink(emphasised ? GOLD_DEEP : SECOND),
+-        }}>
+-          {pack.discount}
+-        </div>
+-      )}
+-      <div style={{ fontSize: chromeFontSize(FS.xs, mobile), textTransform: 'uppercase', letterSpacing: '0.05em', ...ink(BODY) }}>
+-        {t('pricing.creditPacks.pack', { credits: pack.credits })}
+-      </div>
+-      {/* The launch pill wraps inside a narrow tile instead of overflowing it. */}
+-      {!purchasesAreOpen && <AvailableAtLaunchPill style={{ whiteSpace: 'normal', textAlign: 'center' }} />}
+-    </Button>
++    <tr>
++      <th scope="row">{packLabel}</th>
++      <td className="sg-num">{t('pricing.creditPacks.perEach', { price: pack.perCredit })}</td>
++      <td className="pr-buy">
++        <Button
++          type="button"
++          variant="secondary"
++          size="lg"
++          fullWidth
++          onClick={onBuy}
++          disabled={!purchasesAreOpen || loading || !isConfigured}
++          // The button's words are the price; name the affordance "<N credits>, <price>", and while
++          // purchases are closed add the launch pill's words, which the label would otherwise hide.
++          aria-label={purchasesAreOpen ? packName : `${packName}, ${AVAILABLE_AT_LAUNCH}`}
++          style={{ minHeight: 44, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}
++        >
++          {pack.price}
++          {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
++        </Button>
++      </td>
++    </tr>
+   );
+ }
+diff --git a/src/config/pageBackgrounds.js b/src/config/pageBackgrounds.js
+index 6b1676654..080f89b4f 100644
+--- a/src/config/pageBackgrounds.js
++++ b/src/config/pageBackgrounds.js
+@@ -178,7 +178,7 @@ export const SCRIM_PROFILES = Object.freeze({
+  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
+  * A page lane adds its own name here with its page, then runs the generator.
+  */
+-export const WASH_NAMES = Object.freeze(['terms', 'privacy']);
++export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'pricing']);
+ 
+ /** The two widths of a sheet (the grammar's reading 666 px box and working 1040 px box). */
+ export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
+@@ -192,6 +192,7 @@ export const VIEW_GROUNDS = Object.freeze({
+   terms: Object.freeze({ wash: 'terms', width: 'reading' }),
+   refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
+   privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
++  pricing: Object.freeze({ wash: 'pricing', width: 'working' }),
+ });
+ 
+ const DEFAULT_BG = 'create';
+diff --git a/src/styles/pricingPage.css b/src/styles/pricingPage.css
+new file mode 100644
+index 000000000..e68c17556
+--- /dev/null
++++ b/src/styles/pricingPage.css
+@@ -0,0 +1,80 @@
++/* pricingPage.css: the Pricing page's own rules (SITE-PAGE PRICING, seventeenth chair), carried from the
++   accepted sample's extra.css (sample 2, samples/pricing/extra.css) under the recipe's step 6. Every selector
++   is under .sg and none reads the sheet's edge (tests/design/siteGrammarSheet.test.js, the `pricing` arm).
++   Not carried: .pr-ghost (the page draws the product's own ghost Button) and .pr-key-top (no key is printed
++   until its word is ruled). Added for the product's states: the plan's kept lines (.pr-standing, .pr-also),
++   the name beside its price (.pr-name), the empty label cell (.pr-label), the checkout riders. */
++
++/* A. The plan table: the ruled table (device 5), two plan columns (ruling 1). Plan columns are set left so that a
++   price, a button and a tick share one left edge. 50rem lets the locked Subscribe button hold its label and its
++   "Available at launch" mark on one line. */
++.sg .pr-plans { max-width: 50rem; table-layout: fixed; }
++.sg .pr-plans thead th:first-child { width: 38%; }
++.sg .pr-plans td { padding-right: var(--space-6, 24px); }
++.sg .pr-fig { font-variant-numeric: tabular-nums lining-nums; }
++.sg .pr-plans thead th:not(:first-child) { color: var(--oc-ink-strong); }  /* the plan names, the columns' own heads */
++/* The realm sentence sits with the Simulation rows it explains (ruling 4): prose under the group's head. */
++.sg .pr-note td { padding: var(--space-3, 12px) 0; max-width: var(--sg-read); font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
++
++/* B. The price row: the figure in the reading serif at display-m, its unit in the label face at 14. */
++.sg .pr-price { font-family: 'Lora', Georgia, serif; font-size: 22px; font-weight: 700; line-height: 1.25; color: var(--oc-ink-deepest); }
++.sg .pr-per { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
++.sg .pr-standing { font-family: 'Lora', Georgia, serif; font-size: 16px; font-style: italic; color: var(--oc-ink-body); }
++.sg .pr-price-row th, .sg .pr-price-row td { vertical-align: baseline; padding-top: var(--space-4, 16px); }
++.sg .pr-act-row td { vertical-align: top; padding-bottom: var(--space-5, 20px); }
++.sg .pr-wide { width: 100%; }
++
++/* C. The terms beside a button to buy: when the charge falls and how to stop it. Working text, 14 px. */
++.sg .pr-terms { margin: var(--space-2, 8px) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); white-space: normal; }
++
++/* Spacing inside a section (the grammar's own steps). */
++.sg .pr-after { margin-top: var(--space-4, 16px); }
++.sg .pr-gap { margin: var(--space-2, 8px) 0 0; }
++.sg .pr-h3-gap { margin-top: var(--space-7, 32px); }
++.sg .pr-ai { margin: 0 0 var(--space-3, 12px); color: var(--oc-ink-secondary); }
++.sg .pr-packs, .sg .pr-tasks { max-width: 44rem; }
++.sg .pr-packs .pr-buy { width: 15rem; padding-right: 0; padding-left: var(--space-6, 24px); }
++.sg .pr-packs td, .sg .pr-packs th { vertical-align: middle; }
++
++/* D. Folded questions: the native details of device 9, its hairlines, with the question in the reading serif. */
++.sg .pr-faq { max-width: var(--sg-read); }
++.sg .pr-faq details { border-top: 1px solid var(--oc-ink-hairline); }
++.sg .pr-faq details:last-of-type { border-bottom: 1px solid var(--oc-ink-hairline); }
++.sg .pr-faq summary { display: list-item; cursor: pointer; min-height: 44px; padding: var(--space-3, 12px) 0; font-weight: 700; color: var(--oc-ink-strong); }
++.sg .pr-faq details p { margin: 0 0 var(--space-4, 16px); }
++
++/* E. The phone form (ruling 2): THE SAME TABLE. The row's label and two value columns; the tick with its key.
++   Where a value cannot fit beside the label (the locked Subscribe button with its mark needs about 150 px; a value
++   column has 88 or 108), the row is marked .pr-stack: its label takes its own line above the two values, which then
++   share the width. A value that fits by wrapping ("Not included", "$2.99 per settlement") stays in its column.
++   The table's parts are laid out as grids here so a stacked row can span; the table elements and scopes stay. */
++@media (max-width: 600px) {
++  .sg .pr-plans, .sg .pr-plans thead, .sg .pr-plans tbody { display: block; width: 100%; max-width: none; }
++  .sg .pr-plans tr { display: grid; grid-template-columns: minmax(0, 1fr) 104px 108px; align-items: baseline;
++    border-bottom: 1px solid var(--oc-ink-hairline); }
++  .sg .pr-plans th, .sg .pr-plans td { display: block; border-bottom: 0; padding: var(--space-3, 12px) var(--space-2, 8px) var(--space-3, 12px) 0; min-width: 0; }
++  .sg .pr-plans tr > :last-child { padding-right: 0; }
++  .sg .pr-plans tbody tr:not(.pr-stack) > td:nth-of-type(1), .sg .pr-plans thead th:nth-child(2) { padding-right: var(--space-4, 16px); } /* air between the two value columns, so a word and a tick never read as one */
++  .sg .pr-plans thead th:first-child { width: auto; }
++  .sg .pr-plans tbody th { font-size: 14px; line-height: 1.4; }
++  .sg .pr-plans td { font-size: 14px; line-height: 1.4; }
++  .sg .pr-plans .sg-group th, .sg .pr-note td { grid-column: 1 / -1; }
++  .sg .pr-plans .sg-group th { font-size: 12px; }
++  .sg .pr-price { font-size: 20px; }
++  .sg .pr-price-row td .pr-per { display: block; }
++  .sg .pr-plans tr.pr-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2, 8px); }
++  .sg .pr-plans tr.pr-stack > th { grid-column: 1 / -1; padding-bottom: 0; }
++  .sg .pr-plans tr.pr-stack > td { padding-top: var(--space-2, 8px); padding-right: 0; }
++  .sg .pr-plans tr > .pr-label { display: none; }   /* an empty label cell: the row is its values */
++  .sg .pr-act-row > td { padding-top: var(--space-1, 4px); }
++  .sg .pr-packs .pr-buy { width: auto; padding-left: var(--space-4, 16px); }
++}
++.sg .pr-packs tbody th { white-space: nowrap; }
++
++/* F. The product's own states and lines (not drawn by the fragment). */
++.sg .pr-name { display: block; margin: 0 0 var(--space-1, 4px); font-family: 'Lora', Georgia, serif; font-size: 16px; font-weight: 600; color: var(--oc-ink-strong); }
++.sg .pr-lines td { vertical-align: top; padding-bottom: var(--space-5, 20px); }
++.sg .pr-lines .pr-standing { display: block; margin: 0 0 var(--space-2, 8px); }
++.sg .pr-also { margin: 0; padding-left: 1.1em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }
++.sg .pr-also li { margin: 0 0 var(--space-1, 4px); }
++.sg .pr-riders { max-width: 28.75rem; }
+diff --git a/src/styles/wash/wash-pricing.css b/src/styles/wash/wash-pricing.css
+new file mode 100644
+index 000000000..b3013c731
+--- /dev/null
++++ b/src/styles/wash/wash-pricing.css
+@@ -0,0 +1,11 @@
++/* GENERATED by scripts/generate-wash-outlines.mjs from WASH_NAMES (src/config/pageBackgrounds.js). Never typed:
++   run the script; `--check` fails on drift (tests/build/washOutlines.test.js). Imported by the page that stands on it.
++   wash-pricing: page seed 95294 (FNV-1a of "pricing:wash"), sides 186/201, head 113, foot 172, freq 0.00274 0.00285; final settings A */
++.page-wash[data-wash="pricing"] {
++  --wash-dl: 186px; --wash-dr: 201px; --wash-dt: 113px; --wash-db: 172px;
++  --wash-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22l%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22186%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22r%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22-201%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22t%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%22113%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%22-172%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cmask%20id%3D%22x%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22186%22%20height%3D%22100%25%22%20fill%3D%22url(%23l)%22%2F%3E%3Csvg%20x%3D%22100%25%22%20overflow%3D%22visible%22%3E%3Crect%20x%3D%22-201%22%20width%3D%22201%22%20height%3D%22100%25%22%20fill%3D%22url(%23r)%22%2F%3E%3C%2Fsvg%3E%3C%2Fmask%3E%3Cmask%20id%3D%22y%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22100%25%22%20height%3D%22113%22%20fill%3D%22url(%23t)%22%2F%3E%3Csvg%20y%3D%22100%25%22%20overflow%3D%22visible%22%3E%3Crect%20y%3D%22-172%22%20width%3D%22100%25%22%20height%3D%22172%22%20fill%3D%22url(%23b)%22%2F%3E%3C%2Fsvg%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22f%22%20filterUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.00274%200.00285%22%20numOctaves%3D%222%22%20seed%3D%2295294%22%20result%3D%22n%22%2F%3E%3CfeComposite%20in%3D%22SourceGraphic%22%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%22-4%22%20k2%3D%224%22%20k3%3D%220%22%20k4%3D%220%22%20result%3D%22e%22%2F%3E%3CfeComposite%20in%3D%22e%22%20in2%3D%22n%22%20operator%3D%22arithmetic%22%20k1%3D%221%22%20k2%3D%22-0.5%22%20k3%3D%220%22%20k4%3D%220.5%22%20result%3D%22q%22%2F%3E%3CfeComposite%20in%3D%22SourceGraphic%22%20in2%3D%22q%22%20operator%3D%22arithmetic%22%20k1%3D%220%22%20k2%3D%221.7000%22%20k3%3D%224.2500%22%20k4%3D%22-2.4750%22%20result%3D%22m%22%2F%3E%3CfeFlood%20flood-color%3D%22%23fff%22%2F%3E%3CfeComposite%20in2%3D%22m%22%20operator%3D%22in%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20filter%3D%22url(%23f)%22%3E%3Cg%20mask%3D%22url(%23y)%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%20mask%3D%22url(%23x)%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
++}
++@media (max-width: 600px) {
++  .page-wash[data-wash="pricing"] { --wash-dt: 90px; --wash-db: 138px;
++    --wash-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22l%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22186%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22r%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22-201%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22t%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%2290%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%22-138%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cmask%20id%3D%22x%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22186%22%20height%3D%22100%25%22%20fill%3D%22url(%23l)%22%2F%3E%3Csvg%20x%3D%22100%25%22%20overflow%3D%22visible%22%3E%3Crect%20x%3D%22-201%22%20width%3D%22201%22%20height%3D%22100%25%22%20fill%3D%22url(%23r)%22%2F%3E%3C%2Fsvg%3E%3C%2Fmask%3E%3Cmask%20id%3D%22y%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22100%25%22%20height%3D%2290%22%20fill%3D%22url(%23t)%22%2F%3E%3Csvg%20y%3D%22100%25%22%20overflow%3D%22visible%22%3E%3Crect%20y%3D%22-138%22%20width%3D%22100%25%22%20height%3D%22138%22%20fill%3D%22url(%23b)%22%2F%3E%3C%2Fsvg%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22f%22%20filterUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.00274%200.00285%22%20numOctaves%3D%222%22%20seed%3D%2295294%22%20result%3D%22n%22%2F%3E%3CfeComposite%20in%3D%22SourceGraphic%22%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%22-4%22%20k2%3D%224%22%20k3%3D%220%22%20k4%3D%220%22%20result%3D%22e%22%2F%3E%3CfeComposite%20in%3D%22e%22%20in2%3D%22n%22%20operator%3D%22arithmetic%22%20k1%3D%221%22%20k2%3D%22-0.5%22%20k3%3D%220%22%20k4%3D%220.5%22%20result%3D%22q%22%2F%3E%3CfeComposite%20in%3D%22SourceGraphic%22%20in2%3D%22q%22%20operator%3D%22arithmetic%22%20k1%3D%220%22%20k2%3D%221.7000%22%20k3%3D%224.2500%22%20k4%3D%22-2.4750%22%20result%3D%22m%22%2F%3E%3CfeFlood%20flood-color%3D%22%23fff%22%2F%3E%3CfeComposite%20in2%3D%22m%22%20operator%3D%22in%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20filter%3D%22url(%23f)%22%3E%3Cg%20mask%3D%22url(%23y)%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%20mask%3D%22url(%23x)%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"); --wash-phone-pos: 18% 0%; }
++}
+diff --git a/tests/design/pricingGround.test.jsx b/tests/design/pricingGround.test.jsx
+new file mode 100644
+index 000000000..b017d2105
+--- /dev/null
++++ b/tests/design/pricingGround.test.jsx
+@@ -0,0 +1,78 @@
++// @vitest-environment jsdom
++/**
++ * tests/design/pricingGround.test.jsx — SITE-PAGE PRICING's red-first arm (seventeenth chair).
++ *
++ * What the visitor is promised on /pricing: the page stands in the site grammar (root `.sg`, one working
++ * sheet); no element of it carries an inline size, a stripe, a corner, a shadow or a fill of its own,
++ * EXCEPT the product's Button (`.sf-btn`: its launch skin and its gold are drawn by the primitive, as
++ * they are everywhere) and the doors' marks and the launch pill inside it; and every id a visitor or a
++ * link can land on today is still on the page. Red at the base (`ea155aa2ad`), green at the lane's tip.
++ */
++import { describe, it, expect, vi, afterEach } from 'vitest';
++import { render, cleanup } from '@testing-library/react';
++
++afterEach(() => { cleanup(); });
++
++vi.mock('../../src/lib/stripe.js', () => ({ startCheckout: vi.fn(), startCustomerPortal: vi.fn() }));
++vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: false, supabase: null, withTimeout: (p) => p }));
++vi.mock('../../src/lib/founderSeats.js', () => ({ FOUNDER_SEAT_CAP: 30, fetchFounderSeatsRemaining: vi.fn(async () => 17) }));
++
++const storeState = {
++  auth: { tier: 'anon', isFounder: false, displayName: '', loading: false },
++  savedSettlements: [],
++  lifetimeNarrateCount: 0,
++  isElevated: () => false,
++};
++vi.mock('../../src/store/index.js', () => {
++  function useStore(selector) { return selector(storeState); }
++  useStore.subscribe = () => () => {};
++  useStore.getState = () => storeState;
++  return { useStore };
++});
++
++import PricingPage from '../../src/components/PricingPage.jsx';
++
++/** The ids of STATE table (c) that stay (the "MOST POPULAR" badge's id goes with the badge, by ruling). */
++export const PRICING_IDS = Object.freeze([
++  'pricing-tiers-heading', 'tier-wanderer-name', 'tier-cartographer-name', 'tier-surveyor-name',
++  'founder-charter-name', 'one-time-heading', 'task-menu', 'comparison-heading', 'pricing-faq-heading',
++]);
++
++/** Inline declarations a grammar page may not carry outside the product's Button. */
++const OWN_LOOK = /(^|;)\s*(font-size|border(-left|-top|-bottom|-right)?|border-radius|box-shadow|background(-color|-image)?)\s*:/i;
++
++function ownLook(root) {
++  return [...root.querySelectorAll('[style]')]
++    .filter((el) => !el.closest('.sf-btn, [data-under-development-mark], [data-launch-pill]'))
++    .filter((el) => OWN_LOOK.test(el.getAttribute('style') || ''))
++    .map((el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}: ${el.getAttribute('style').slice(0, 80)}`);
++}
++
++describe('pricing stands on the site grammar (SITE-PAGE PRICING)', () => {
++  it('the page root is the grammar root, with one working sheet', () => {
++    const { container } = render(<PricingPage onNavigate={() => {}} />);
++    const root = container.querySelector('.sg');
++    expect(root, 'no .sg root').not.toBeNull();
++    const sheets = root.querySelectorAll('.sg-sheet');
++    expect(sheets.length).toBe(1);
++    expect(sheets[0].classList.contains('sg-sheet--reading')).toBe(false);
++  });
++
++  it('no element outside the product Button carries a size, stripe, corner, shadow or fill of its own', () => {
++    const { container } = render(<PricingPage onNavigate={() => {}} />);
++    expect(ownLook(container)).toEqual([]);
++  });
++
++  it('every id of table (c) still resolves', () => {
++    const { container } = render(<PricingPage onNavigate={() => {}} />);
++    const missing = PRICING_IDS.filter((id) => !container.querySelector(`#${id}`));
++    expect(missing).toEqual([]);
++  });
++
++  it('the plans stand in one ruled table, the packs and the tasks in theirs', () => {
++    const { container } = render(<PricingPage onNavigate={() => {}} />);
++    expect(container.querySelector('table.sg-table.pr-plans')).not.toBeNull();
++    expect(container.querySelector('table.sg-table.pr-packs')).not.toBeNull();
++    expect(container.querySelector('table.sg-table.pr-tasks')).not.toBeNull();
++  });
++});
+diff --git a/tests/design/siteGrammarSheet.test.js b/tests/design/siteGrammarSheet.test.js
+index 884d8d9e6..e07d55d6f 100644
+--- a/tests/design/siteGrammarSheet.test.js
++++ b/tests/design/siteGrammarSheet.test.js
+@@ -217,3 +217,12 @@ describe('the render-blocking sheet of a build carries neither the grammar nor t
+     for (const f of holders) expect(f.startsWith('index-'), f).toBe(false);
+   });
+ });
++
++// ── pricing (SITE-PAGE PRICING, seventeenth chair): the Pricing page's own stylesheet, carried from sample 2's
++// extra.css under the recipe's step 6, is under `.sg` and under the same law.
++describe('pricing: the page\'s own stylesheet (src/styles/pricingPage.css)', () => {
++  const PRICING_CSS = join(ROOT, 'src/styles/pricingPage.css');
++  it.runIf(existsSync(PRICING_CSS))('every rule is under .sg and breaks none of the grammar\'s laws', () => {
++    expect(breaches(readFileSync(PRICING_CSS, 'utf8'), '.sg')).toEqual([]);
++  });
++});

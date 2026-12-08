@@ -1,4 +1,4 @@
-SITE-PAGE PRICING STOP <Pricing, part 0 pushed; part 1 not begun: waiting on the chair's rulings Q1-Q3> — base `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (the join's tip, `lane/fourth-join-2026-12-06`)
+SITE-PAGE PRICING 2 STOP <Pricing, L (the layout) composed but NOT committed to the product: 20 pins to re-cast; the work is `wip-L.patch`> (first seat: STOP <part 0>) — base `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (the join's tip, `lane/fourth-join-2026-12-06`)
 
 # SITE-PAGE PRICING: STATE
 
@@ -163,3 +163,116 @@ status line, EXCEPT the flag's two copies of the bullets, which depend on Q1.
    stylesheet `src/styles/pricingPage.css` from `extra.css` under `.sg`; one arm at the END of
    `tests/design/siteGrammarSheet.test.js` under a `// pricing` heading. The locks, the pills and the doors' marks as they are.
 6. Pictures (one commit under `pictures/`, sha to the chair at once), then the proofs (steps 7-8), then the join's merge.
+
+
+# SITE-PAGE PRICING 2
+
+HEAD at start: `3edb2ea7668d61b31f0a5a47b6878a2bdf1a639f` (base of the lane: the join `ea155aa2ad`). The chair's answers to Q1-Q3
+are in this seat's seating prompt (the chair's session); their substance is carried below where it binds.
+NOTHING OF THE PRODUCT IS CHANGED ON THE BRANCH YET. The layout L is written and saved as `wip-L.patch` (beside this file):
+`git apply docs/chair/2026-12-08/seventeenth/site-pages/pricing/wip-L.patch` from the root reproduces it exactly.
+
+## (i) THE MEASURES PART 0 LEFT (base build of `3edb2ea766` = the base's product; 2026-12-08)
+
+Scroll cost (`scrollCost.mjs --runs 3`), dropped frames: 1440: 12, 13, 6 (worst 13; frames 270, paints ~590);
+390: 12, 2, 13 (worst 13; frames 507, paints ~1826). THE STOP LINE: twice the worst, 26 at each width.
+Print (`printMeasure.mjs`): 1440: 3 PDF pages, 625,422 bytes, ground share 0.2915; 390: 5 pages, 656,171 bytes, 0.2823.
+Body size and line length: NOT TAKEN (UNVERIFIED; the proof tool's page text at the tip is the place).
+The not-yet-run files of (d) at the base: 19 files, 168 tests, ALL GREEN (CONFIRMED, `gate-tail`, exit 0).
+
+## WHAT `wip-L.patch` DOES (the layout, L)
+
+Files: `src/components/PricingPage.jsx` (the page on `.sg` / one working sheet `sg-sheet pr`; head kicker "Plans" + h1 + deck
+with the Realm's mark; the anti-AI line as `sg-prose` lead; the failed checkout as `sg-notice` role alert with its rubric word
+"Checkout" as `sg-label` and "Try again" in `sg-actions`; the plan section; the riders under the price paragraph; Charter;
+one-time; Surveyor + task menu; FAQ), `pricing/PricingBands.jsx` (ComparisonTable = THE PLAN TABLE; FounderCharterBand;
+SurveyorBand with TaskMenu under it; PricingFaq; the CLOSED_* tables kept), `pricing/PricingTierCards.jsx` (TierCard and PackTile
+GONE; `PlanLines`, `unstatedLines`, `STATED_ELSEWHERE`, `PackRow`), `src/styles/pricingPage.css` (from `extra.css`, colour
+fallbacks stripped, `.pr-ghost` and `.pr-key-top` not carried, section F added), `src/config/pageBackgrounds.js` (`WASH_NAMES`
++ `pricing`; `VIEW_GROUNDS.pricing = { wash: 'pricing', width: 'working' }`), `src/styles/wash/wash-pricing.css` (GENERATED,
+seed 95294; `--check` OK), `tests/design/pricingGround.test.jsx` (RED FIRST, new: 4 arms), `tests/design/siteGrammarSheet.test.js`
+(the `pricing` arm at its END). NOT YET: the manifest rows (`scripts/mutation-coverage-manifest.json`), the plants.
+Behaviour held in the code (to be proven by the pins): every button is the product `Button`; Subscribe keeps its lock, pill
+(on GOLD_SOFT), `ctaDisabled` hydration gate, "Redirecting…", Manage subscription; the gold is Subscribe while purchases are
+open and Start free (kind navigate) while closed; packs keep lock, pill, aria-label with the pill's words, `!isConfigured`;
+"Visit the Founders’ Hall →" is the product's ghost Button. Numbers: tierPriceSlot, ENTITLEMENT_LADDER, getActivePacks,
+SURVEYOR_SURFACE + resolveLiveStandardCost, approxDollarsForCredits, FOUNDER_SEAT_CAP, SINGLE_DOSSIER: none typed.
+
+RED FIRST: `tests/design/pricingGround.test.jsx` at the base: 4 failed of 4 (CONFIRMED); with the patch: 4 of 4 green, and
+`siteGrammarSheet` 13 of 13 green (CONFIRMED, this seat's runs).
+
+## THE PINS WITH THE PATCH APPLIED (verbose run, all of (d) + the 19): 21 failing; each with its cure
+
+- `pricingPageBands`: "same-engine missing" (RE-CAST: the ruled cut; the walker skips `LADDER_ROWS_NOT_PRINTED`); "says where
+  Surveyor went" (RE-CAST: the note is cut, 3(d)); "tier-row cards: CTA last" (GOES: no cards).
+- `pricingPageVariant`: flag OFF expects "unlimited saves" (a card bullet now stated by the ladder's row; RE-CAST to the row's cell).
+- `sellingDoors` rows 33/35 (TierCard import: RE-CAST onto `PlanLines`), rows 37/38 (a `td` query: the row label is now `th`).
+- `sellingDoorsPricingPage` row 36 (subtitle/service line: the query shape; the marks are rendered: check its selector).
+- `launchLock.pricing` "the ladder marks its priced cells": the cell query (the tick cells now hold no text).
+- `buttonLaunchSkin` "a locked credit-pack tile": imports PackTile (RE-CAST onto `PackRow`).
+- `invitationOnlyTiers.census`: wants `isInvitationOnly(` in PricingPage: it IS there (`rowTiers`); its row-shape regex wants
+  the old line; re-read its census row.
+- `publicChromeFloor.census` (3 arms): PricingPage/PricingBands no longer call the floor helpers: the roster's baselines FALL
+  (rows for those files to be removed; figures to be said old beside new).
+- `launchPillHostWrap.walker` (2 arms): the hosts moved (PackTile/TierCard gone; PlanButton, PackRow new): re-cast WRAPS and
+  OTHER_HOSTS by name.
+- `premiumGateSingleSource`: a file no longer spells a raw premium comparison: delete its EXEMPTIONS row (a fall).
+- `deepCraftKillList` tintedCallouts: 160 -> 157 (A CEILING THAT FALLS: lower it to 157 in L's commit; base 160, tip 157, -3).
+- `copyRawKeyRender`/`featureErrorBoundary`: "Element type is invalid ... undefined" = an import of a removed export: re-cast.
+- Selling doors' table (`tests/helpers/doorSites/selling.js`): the row for `PricingTierCards.jsx` ("tier bullets and pitch lines")
+  now holds `PlanLines` (the kept lines, marked); PricingBands' row holds the plan table's rows, the service line (MOVED from
+  PricingPage) and the task menu; PricingPage's row now holds only the subtitle. Walker count: say it before and after.
+
+## 3(a), THE CARDS' LINES BESIDE WHAT NOW STATES THEM (default copy; the variant's in `STATED_ELSEWHERE.variant`)
+
+| Card line | Stated now by |
+|---|---|
+| W lead "Generate any size, from hamlet to metropolis" | ladder row "Every settlement size" |
+| W "3 saved settlements" | ladder row "Library saves" ("3 saves") |
+| W "Keep any dossier’s PDF for $2.99, yours to re-download" | row "The settlement export bundle" ($2.99 per settlement) + the bundle section |
+| W "Pay-per-use narrative refinement (credit packs)" | the one-time section's "Credit packs" (no subscription required) |
+| C lead "Advance time and run the region for years" | row "The living Realm (advance time, neighbours)" |
+| C "Custom content" | row "Custom gods, guilds, and goods" |
+| C "Unlimited saves" | row "Library saves" ("unlimited") |
+| C "Unlimited PDF and JSON export of every settlement" | row "The settlement export bundle" ("included") |
+| W tagline "For the curious DM trying things out." | NOTHING: KEPT (in the Wanderer's column, row `pr-lines`) |
+| C tagline "For the DM running a campaign." | NOTHING: KEPT |
+| W "Share your settlements to the community Gallery" | NOTHING (the ladder holds viewing only): KEPT |
+| C "Campaigns: link settlements into one living world" | NOTHING: KEPT |
+| C "The self-ending war layer + the living pantheon" (Realm's mark) | NOTHING: KEPT, mark kept |
+| C "Import settlements from the Gallery" | NOTHING: KEPT |
+| C "30 narrative credits every month, then pay-per-use packs" | NOTHING: KEPT |
+
+FOR THE CHAIR: the seven KEPT lines stand in the plan table's third row, each plan's in its own column, until ruled. PROPOSAL,
+one for all: ladder rows (the sample draws exactly these: "Share your settlements to the community Gallery", "Import
+settlements from the Gallery", "Campaigns + a chronicle that writes itself", the war layer, the pantheon, "Narrative credits
+every month", "Credit packs"); BUT THE ENTITLEMENT LADDER HOLDS NONE OF THEM (its rows: every-size, saves, custom-content,
+gallery-viewing, same-engine, living-realm, map-chains, export-bundle, surveyor-stages), and a ladder row needs an
+`enforcement` (`entitlementLadder.enforcement.test`): that is the owner's, not a layout. So Q2's cells under "Narrative credits
+every month" have NO ROW to stand in today. The taglines carry no entitlement: proposed CUT.
+
+## 7(b), THE FLAG AND THE AUDIENCE LINE (inferred from source by search, UNVERIFIED at runtime)
+
+`pricingSimulationCopy` is read once in PricingPage (`useFlag`); it switches the DECK (`pricing.variant.pageSubtitle` vs
+`pricing.pageSubtitle`: a visitor reads it) and, with the patch, the kept lines and taglines in `PlanLines`. The audience line
+(`useCopy().audience`) is read per plan; for an anonymous visitor ('new') it is null; for a known archetype it replaces the
+tagline. No send or count found in `src/lib/flags.js` or `src/hooks/useCopy.js` (searched for track/emit/exposure/send).
+Both reads are LEFT AS THEY ARE.
+
+## FOR THE OWNER (once L lands; nothing has landed): the page becomes one sheet on the wash; the two cards and the comparison
+become one table; the Surveyor and its task menu move below the packs; the price paragraph moves under the table; the realm
+sentence moves under the Simulation group; the redeem and referral fields (configured builds) move under the price paragraph:
+a person holding a code types it there, and the server attaches it to the next checkout (the checkout offers no code field).
+CUT: "MOST POPULAR", "The full deterministic engine" row, "17% OFF"/"34% OFF", the Surveyor's body line, "See the task menu",
+"FOUNDER" badges, "A seated chair carries 30 credits.", the Surveyor note, the two seat meters (bars, no words). MOVED: the
+estimate line under the task table, before "What a month actually costs" (now h3, was h4).
+
+## RESUME PLAN (SITE-PAGE PRICING 3 starts here)
+
+1. `git apply` the patch; run `tests/design/pricingGround.test.jsx` (green) and the pins (lists: (d) above, this seat's 19).
+2. Cure the 21 by the list above, each re-cast named old beside new in STATE; add the manifest rows; the plants for the
+   red-first arms. Measure 3(c): at 390 on the wash, do Start free and Subscribe end above the pinned bar (sample: 775 vs 799)?
+   Keep or cut the kicker by that figure.
+3. Commit L (layout + the kill-list ceiling 160 -> 157 together), push, STATE. Then the pictures (one commit, sha to the chair
+   at once), then W1 (only the heads and cells the ladder holds: see 3(a)'s note), W2 (check the Billed-monthly words against
+   the Terms and the Account page's cancel answer), the proofs, the join's merge.
