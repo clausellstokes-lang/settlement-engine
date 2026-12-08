@@ -436,3 +436,54 @@ CONTRAST AND THE CLASH CENSUS, by name (`tests/design/contrast.test.js`, `tests/
 THE FIELD TABLE'S PLANT: a copy of the tip's configured build with one label altered in its chunk ("Remember me on this
 device" to "...devise"): `--compare` prints `DIFFER at line 56` and exits 1. The copy was a scratch folder; the build is
 untouched. The tip itself: `EQUAL (1354 lines)`.
+
+THE PROOF TOOL (`rebuild-guard/tools/proofPages.mjs take`, base `pb` beside the cured tip `pt1`, then `compare`):
+| page | 1440 | 390 |
+|---|---|---|
+| Sign in | moved (rebuilt), words 50 to 50, shell 13 to 13; text +2 blank lines (paragraph breaks) | moved, 50 to 50, shell 18 to 18; +2 blank lines |
+| Sign in sent by /account | moved, 62 to 62, shell 13 to 13; +2 blank lines and the shell's "↓" (below) | moved, 62 to 62; +2 blank lines |
+| Register, Reset, New password, Verify, Confirmed | 0 pixels, text equal, words equal | the same |
+| the modal (`auth-modal`, over /create) | 0 pixels, equal, 169 to 169, shell 61 to 61 | 0, equal, shell 66 to 66 |
+| the fixed set (create, compendium-entry, public-frame, pricing, terms) | 0 pixels, equal | 0 pixels, equal |
+FOUND, FOR THE CHAIR: THE SHELL'S "↓" BUTTON. App.jsx shows the scroll-to-bottom button when more than 400 px of the page lie
+below the screen. Rebuilt Sign in with the refusal line at 1440 is 1320 px tall (420 below a 900 screen; today 1081, 181), so
+the button now shows there; nowhere else in the family's two states and two widths. It overlaps no control (the column is
+centred; the button sits at the right edge). Not cured here (outside the first-screen rule, and the height is the grammar's
+band and sheet foot): a cure inside the plate would be the sheet's bottom padding at a desk (64 px, `--space-9`) set to
+`--space-6` (24 px), which brings 1320 to 1280 (380 below). The chair's to order.
+
+THE TABLE FOR THE READER SEAT (point 5): every test whose text this seat edited, its guarantee before and after.
+| test | before | after |
+|---|---|---|
+| (none) | this seat edited no test's text | |
+This seat added no test file; the arm of unit (1) is a tool (`tools/firstScreen.mjs check`), like the field table.
+
+## FOR THE OWNER (added by SIGNIN 3)
+
+6. THE FIRST SCREEN: Sign in rebuilt now shows, without a scroll, every control today's shows, at a desk and on a phone,
+   with the "Sign in to continue" line and without. The price: the column is set closer (8 px between its parts, was 16;
+   a label 4 px above its field) and the name line starts where today's does. In `pictures/` (`cc862a159`).
+7. THE "↓" BUTTON shows on rebuilt Sign in at a desk when reached from a guarded page (above); his veto with the chair's.
+
+## RESUME PLAN (SITE-PAGE SIGNIN 3 STOP <(2), the scroll share at 1440>)
+
+Built by this seat: (1) the first screen, cured and proved (`fbec265a1`, the tool and reference `0ee2804ce`, pictures
+`cc862a159`); (2) Sign in's proofs, all run; one fails as written: THE SCROLL SHARE AT 1440 (0.0833 against 0.0403), the crux
+above. WAITING ON THE CHAIR: a ruling on that share; and whether to order the "↓" cure.
+LEFT, in order, for a successor (this seat stopped at its context line):
+1. On the chair's ruling: if the plate must cut its scroll cost at 1440, measure first what a frame costs (the wash's paper is
+   19 ms of raster a frame on Sign in as on Terms) and stop if no cure is inside the plate.
+2. Unit (3), the family, one page a commit, in order Register, Reset, New password, Verify, Confirmed, as SIGNIN 2's plan says
+   (section "FOR EACH OF THE FIVE AND THE MODAL" and its resume plan item 2), and for each: `firstScreen.mjs measure` on the
+   base for that page (`--pages register`; the states are rest and `?next=%2Faccount`, which on a page that ignores `next`
+   is the same as rest), its reference stored beside Sign in's, `check` green with a plant; the field table EQUAL; pictures
+   (`pictures.mjs --shots register-rest-1440,register-rest-390`) pushed ALONE, the sha to the chair at once. Register is
+   taller (Confirm password): expect the first-screen rule to bind there first.
+3. The modal last, as ruled (its band is the dialog's frame; the panel only; the proof tool shows `auth-modal` equal today).
+4. Before the close: merge the join, the recipe's step 9, gates again; the pictures removed in the commit before the close.
+SETUP for a successor (as this seat did it): `npm ci`; `git worktree add --detach ../base 15a9dfd50b` with `node_modules`
+linked; `proofPages.mjs build --tree <tree> --work <dir>` for base and tip (about 4 minutes each); `take` needs `--chromium
+/opt/pw-browsers/chromium`; the site-ground tools take `--base http://localhost:<port>` of a configured build served with
+an SPA fallback.
+
+SITE-PAGE SIGNIN STOP <(2), the scroll share at 1440>
