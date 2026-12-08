@@ -608,4 +608,12 @@ f4e89b5733a0eac7 -> **80a4e3c7cb63805f**. The door appends, so the row now stand
 sha256 of the widened register a62a5403…30b2 -> c4c38d72…ae52. `--check` after: `fresh 0 · stale 0 · first-register stale 0 · banked 4633 · strips
 fresh 0 stale 0 banked 108`. **`tests/lint/presumedThings.walker.test.js` by name: 43 of 43, green** (20:31:59Z, exit 0). CONFIRMED.
 
-Next: unit (2), `git merge --no-ff ddcfaff3d5` (lane A's remainder).
+
+### UNIT (2): LANE A'S REMAINDER (written 20:43Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:39:27Z, 148 s) |
+|---|---|---|---|---|
+| WORDS-A rest | words-build-a @ **ddcfaff3d5** (= its remote tip at 20:37Z; four commits beyond 293f7d447b's c2d0ad6af9: T-40 (1) 62fede92a, T-40 (2) 3101527a5, two STATE) | **a359917911** | none (merge-tree dry run clean; the merge) | 5 files by name, **92 passed of 92**, exit 0 |
+The five: `tests/components/welcomeJourney.test.jsx` (re-cast by T-40 (1); first run on the join), `tests/lint/presumptionClasses.walker.test.js`
+(T-40 (2)), `tests/lint/presumedThings.walker.test.js`, `tests/domain/bar6CultureLines.test.js`, `tests/domain/bar6SeamDesks.test.js`. All green. CONFIRMED.
+
+Next: unit (3), `git merge --no-ff 42bf27da64` (SITE-DEFECTS D).
