@@ -373,3 +373,21 @@ DOORS 21 BUILT: UNIT 1 (5fd303f89c), the subtitle (11dd8e6a38), UNIT 5 (4fa78216
 4 measured (07d96f0a10) and sent; the chair rules it. Named for the chair, red on the base and not this lane's:
 `phoneChromeFloor.census` (7 rows), `proseWiringCensus.walker` (9 of 79), `engineBundleReplay` (3 of 7, the committed
 bundle), the sovereignty walker's census (4162 at the base, 4163 at the tip: +1, `doorsCuresShareLink`).
+
+## THE CHAIR'S RULING ON UNIT 4 (message queued 20:12 UTC; read after this seat's close)
+
+THE FIRST GUARANTEE IS NARROWED TO A PAGE'S OWN REQUESTS: WHILE A DOOR IS CLOSED, THE PAGE THAT SHOWS IT ASKS THE SERVER
+FOR NOTHING OF WHAT IS BEHIND IT. The signed-in load of a person's own rows is the app's and no page's.
+- (a) SAVED MAPS: the read stays; nothing built. The Library is an open page and campaigns are its own. ITS WEIGHT (every
+  map's whole `map_data`, on every page, no limit) IS BANKED AS THE REALM DOOR'S DEBT, to be cured before that door opens.
+- (b) CUSTOM CONTENT'S THREE READS (definitions, environment revisions, environment activations): stay; nothing built
+  (one half of a two-way sync). BANKED AS THE CUSTOM CONTENT DOOR'S DEBT.
+- (c) UNIT 4b, TO BUILD, NOT BUILT (this seat's context line): WHILE CUSTOM CONTENT IS CLOSED, THE COMPENDIUM'S FRONT
+  PAGE PRINTS NO COUNT ON THE CUSTOM CONTENT TILE. Today `CompendiumPanel.jsx:200` passes `getCustomContentCount()` to
+  the hub, which prints it (:349) whenever above zero. THE FORM: one condition at that one site, by the custom content
+  door's own reader (`doorClosed(DOOR.CUSTOM_CONTENT)`, as units 2 and 3), no second flag. The tile's chip (keyed to
+  purchases) is not touched. RED FIRST by execution on a signed-in top-tier fixture whose store holds definitions: the
+  count prints at the base, not at the tip; door open, it prints as today. One plant. If the form needs more than that
+  one seam, STOP. The Library card's traditions reader is the other doors lane's: not this lane's.
+
+LEFT FOR A SUCCESSOR: UNIT 4b only. Unit 5 is accepted by the chair; unit 6 and the join merge are done above.
