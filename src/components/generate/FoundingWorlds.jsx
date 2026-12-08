@@ -68,7 +68,10 @@ const SAMPLE_PLATE_IMAGE_H = 120;
 // and the fork's justification is dissolved rather than tolerated.
 import { migrateSettlementConfig as normalizeConfig } from '../../lib/settlementConfigMigration.js';
 
-export default function FoundingWorlds({ onNavigate }) {
+// `face`: 'create' (the default, /create to the pixel) or 'landing'. On the landing each "Visit"
+// button takes the plain face, so its screen holds one gold action (site-page landing step 4, 2026-12-08).
+export default function FoundingWorlds({ onNavigate, face = 'create' }) {
+  const onLanding = face === 'landing';
   const mobile = useIsMobile();
   const generate = useStore((s) => s.generateSettlement);
   const updateConfig = useStore((s) => s.updateConfig);
@@ -165,7 +168,7 @@ export default function FoundingWorlds({ onNavigate }) {
             </ul>
             <div style={{ flex: 1 }} />
             <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, background: CARD }}>
-              <Button variant="primary" size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
+              <Button variant={onLanding ? 'secondary' : 'primary'} size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
                 {busyId === sample.id ? 'Visiting…' : `Visit ${sample.name}`}
               </Button>
             </div>

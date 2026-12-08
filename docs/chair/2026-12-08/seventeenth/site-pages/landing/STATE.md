@@ -952,3 +952,15 @@ THE PIN RE-POINTED (for the reader seat; the guarantee word for word unchanged):
 FOR THE OWNER (step 3): "The cards along the road are square with a thin brown line round them, no soft shadow, and solid paper behind their text. The small tags (Draft, Raw, Narrated, the population, the road's stop names) are square too. The three price cards at the bottom sit on paper with dark type instead of on the dark painting; the 'Under development' words on the Cartographer card are in the darker gold that reads on paper."
 
 First paint, old beside new: step 3 touches only `LandingBelowFold.jsx` and `LandingArtifacts.jsx`, both lazy (below the fold, desk only); measured on the build in the next push's table.
+
+### Step 4, ONE GOLD ACTION A SCREEN (built)
+
+What: the commons' three "Visit" buttons wear the product's plain (secondary) face on the landing; the realm clock's "Advance time" (a decorative span, kept a span) wears the same plain face (`--oc-btn-fill`, `--oc-btn-ink`, `--oc-btn-border`, the pair pinned AA in `contrast.test.js`). `FoundingWorlds.jsx` takes a new prop `face` ('create', the default, leaves /create to the pixel; 'landing' gives the plain face), passed by `LandingBelowFold.jsx`. The gold fill on the desk landing is now on the two "Forge your first settlement" buttons only (the hero's and the closer's).
+
+Guard: new describe in `tests/ui/homeLanding.test.jsx` (the gold fill's texts equal exactly [hero CTA, closer CTA]; the three Visit buttons and "Advance time" on the plain face). On the base: 2 red (gold on "Advance time" and the three Visits). Tip: green. New describe in `tests/components/foundingWorlds.test.jsx`: /create with no prop keeps three gold Visits (a hold, green on the base and the tip); the landing's face gives three plain. Plant (the prop's default set to the landing's face): the /create arm red; restored, sha256 equal (f92c89d16ec1f8bd).
+
+A correction carried in this commit: step 3's square labels were set at 11 px bare, which raised `phoneChromeFloor.census`'s `/home` bare 19 to 20 (a rise, on the landing's own row). Cured here by setting the square label at 14 (`FS['14']`, the desk floor of step 6; the below-fold is desk only): `/home` bare 19 holds. The same census measured `/home` ruled 4 to 2 (the landing stopped drawing `StateBadge` and `Badge`); the row is re-recorded `ruled: 2` (a fall, banked; FOR THE OWNER: old 4, new 2). The census stays red on the base's other rows (`/create`, `/settlements`, `/realm`, `/map`, `/account`, `/gallery`, `/terms`, `/privacy`, said once, not this seat's); its `/home` row is green on the tip.
+
+Gates by name (30 files: every test that names `FoundingWorlds`, step 3's fifteen, `contrast`, `rawButtonBaseline`): 328 of 332 green; the 4 red are the base's (`landingFixtureForgeRoad` (a)(b), `proseNumerics`, `phoneChromeFloor.census` on its other rows).
+
+FOR THE OWNER (step 4): "The three 'Visit' buttons in Towns others have forged are cream with a gold edge, not solid gold, and so is 'Advance time' on the realm's clock; only the two 'Forge your first settlement' buttons are gold."

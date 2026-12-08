@@ -325,7 +325,7 @@ function GalleryCards({ onNavigate }) {
   if (real.length < COMMONS_MIN_REAL) {
     return (
       <Suspense fallback={<FoundingWorldsReserve />}>
-        <FoundingWorlds onNavigate={onNavigate} />
+        <FoundingWorlds onNavigate={onNavigate} face="landing" />
       </Suspense>
     );
   }

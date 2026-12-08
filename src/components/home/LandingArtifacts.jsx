@@ -467,10 +467,10 @@ export function RealmMapCard() {
           <div style={{ fontFamily: serif_, fontSize: FS['22'], fontWeight: 600, color: INK, marginBottom: SP.sm }}>
             {tl('realm.clockValue', { week: fixture.weeks })}
           </div>
-          {/* Decorative — non-interactive span styled like a small primary button (§3.8). */}
+          {/* Decorative — non-interactive span in the plain face of a button (§3.8; step 4: one gold action a screen). */}
           <span style={{
             display: 'inline-flex', alignItems: 'center', fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
-            color: CARD, background: GOLD, border: `1px solid ${GOLD}`, padding: '5px 12px',
+            color: 'var(--oc-btn-ink)', background: 'var(--oc-btn-fill)', border: '1px solid var(--oc-btn-border)', padding: '5px 12px',
           }}>{tl('realm.clockCta')}</span>
         </div>
         <div style={{
@@ -602,7 +602,7 @@ const TAG_LEFTWARD = Object.freeze({ right: -10 });
 // hairline frame. The shared StateBadge and Badge draw a rounded tinted pill and take no
 // style, so the landing sets the same words, the same role and the same names here, square.
 const squareLabel = {
-  display: 'inline-flex', alignItems: 'center', fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
+  display: 'inline-flex', alignItems: 'center', fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
   color: BODY, background: CARD, border: `1px solid ${BORDER}`, padding: `${SP.xs}px ${SP.sm}px`,
 };
 const STATE_INK = { draft: '#6a4a1c', raw: '#6b5340', narrated: '#6a2a9a' };

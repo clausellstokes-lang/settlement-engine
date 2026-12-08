@@ -620,3 +620,26 @@ describe('HomeLanding: the journey is square plates in hairline frames (site-pag
     }
   });
 });
+
+describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-12-08)', () => {
+  // A Button carries its fill in --sf-btn-bg (the class paints it); a span carries it inline.
+  const fill = (el) => el.style.getPropertyValue('--sf-btn-bg') || el.style.background;
+  const goldFilled = (el) => /^(#C9A24C|rgb\(201, 162, 76\))$/i.test(fill(el));
+  test('desk, signed out: the gold fill is on the two "Forge your first settlement" buttons and nothing else', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    const gold = [...container.querySelectorAll('*')].filter((el) => el.textContent.trim() && goldFilled(el));
+    expect(gold.map((el) => el.textContent)).toEqual([landing.hero.cta, landing.closer.cta]);
+  });
+  test('desk: the three "Visit" buttons and "Advance time" wear the plain face', async () => {
+    renderLanding({ isMobile: false });
+    const visits = await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    expect(visits).toHaveLength(3);
+    for (const v of visits) expect(v.style.getPropertyValue('--sf-btn-bg')).toBe('var(--oc-btn-fill)');
+    const advance = screen.getByText(landing.realm.clockCta);
+    expect(advance.tagName).toBe('SPAN');
+    expect(advance.style.background).toBe('var(--oc-btn-fill)');
+    expect(advance.style.color).toBe('var(--oc-btn-ink)');
+  });
+});
