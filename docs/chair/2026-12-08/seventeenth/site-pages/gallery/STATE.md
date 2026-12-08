@@ -1,0 +1,137 @@
+BASE ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 (the join `lane/fourth-join-2026-12-06`; `git rev-parse HEAD` at the seat's start, 2026-12-08)
+
+# SITE-PAGE GALLERY: STATE
+
+Seat: SITE-PAGE GALLERY of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Branch
+`lane/site-page-gallery-2026-12-08`, cut from the join at the base above. Family word `gallery`. Pages, in order, one a
+push: (1) the Gallery `/gallery` (search, filters, cards); (2) the Gallery empty, and when a search or a filter finds
+nothing. Not this seat's: the public frame `/gallery/<slug>`, the players' link, the dead-address notice, the report
+dialog, the hubs.
+
+Sample: sample 5, `docs/chair/2026-12-05/sixteenth/site-look-research/samples/gallery/` on the chair's record
+(`gallery-new.html`, `gallery-empty-new.html`, `extra.css`; SECOND-PASS rows 1 and 8; the rulings `samples/rulings/gallery.md`).
+
+## WHERE IT STANDS
+
+PART 0 measured and pushed (below and in `part0/`). NO PRODUCT FILE CHANGED. One question is with the chair (Q1). The
+seat closes `SITE-PAGE GALLERY STOP <the Gallery, part 1 red-first>` at its context line: a successor starts at
+RESUME PLAN below.
+
+## THE REDS ON THE BASE THAT ARE NOT THIS LANE'S (said once, not chased)
+
+`presumedThings.walker` (Privacy's row; the joiner re-keys it); `phoneChromeFloor` (rows waiting on the owner's signing);
+`voiceMechanics` (two, cured by a lane not yet joined); `architectureFreshness`'s doc counts (the final tree's);
+`tests/copy/hallWordsPin.test.jsx` (another lane); `tests/design/siteGrammarSheet.test.js`'s manifest totality
+(another lane's unit).
+
+## QUESTIONS TO THE CHAIR
+
+- Q1 (sent 2026-12-08): THE GROUND IS KEYED BY VIEW. `VIEW_GROUNDS` lists views; the view `gallery` renders the list AND
+  the public frame `/gallery/<slug>`, the hubs `/gallery/(terrain|tier)/<v>`, `/gallery/(at-war|most-alive)` and the
+  players' link (`src/lib/routes.js:187-189`). Listing `gallery` (prompt 5g) moves those pages too (the wash's veil,
+  main's padding taken away), which must stay to the pixel. Asked: (a) list it and let them move; (b) scope the ground to
+  the list's route (a change outside this lane's lines: `resolveViewBackground` or `App.jsx`); (c) another way. Until
+  ruled, `VIEW_GROUNDS` is left unlisted.
+- Q2: THE KICKER "From the community" (`gallery.eyebrow`, `en.js:1046`, printed by `PageHeader`). The roadmap (4.F1,
+  Words) proposes it cut and the chair accepted the first cut without it, but no words ruling (RULED-1 to RULED-10)
+  cuts it. By the sampled brief a GONE row no ruling names STAYS: it is kept as `sg-kicker` until ruled.
+- Q3: THE VOTE CONTROL ON A CARD. The fragment's card shows no vote button (the foot reads "0 votes, 12 views, 0
+  comments" and Share). The product's card has a vote button that prints the count (the "doubled vote figure"). A
+  control the fragment does not show is a question; it is kept until ruled.
+- Q4: THE EMPTY GALLERY'S FOUNDING WORLDS (page 2). The accepted sample shows "No public dossiers yet." then a
+  "Founding Worlds" section (three cards, forking into a draft). Today the empty list prints `gallery.emptyBody` with
+  "Forge your own"; `gallery.emptyTitle` exists in `en.js:1051` and no component prints it. Founding Worlds is Create's
+  component (`src/components/generate/FoundingWorlds.jsx`): carrying it onto the Gallery is behaviour, not layout.
+  Ruling wanted before page 2.
+
+## PART 0 (pushed before any change to the product)
+
+(a) the page today, measured: `part0/MEASURE.md` (with the tools in `tools/`).
+(c) anchors, (d) pins, (e) who else renders, (g) controls and behaviour, (h) states: `part0/SOURCE.md`.
+
+### (b) THE MAP: what a visitor sees today, top to bottom, beside the device it becomes
+
+| # | Today (the visitor's words) | Becomes | Source |
+|---|---|---|---|
+| 1 | Small capitals line "From the community" | 2 head: `sg-kicker` (kept, Q2) | `GalleryPage.jsx` GalleryHeader, `PageHeader` |
+| 2 | Title "Gallery" | 2 head: `h1` | same |
+| 3 | The line under the title | 2 head: `sg-deck` | same |
+| 4 | "Forge your own" (secondary button, sparkle icon) | 7 action row: the ONE gold action, at the head's right (`gx-headrow`) | same |
+| 5 | The view switch Settlements / Maps / Campaigns (a segmented pill box) | A RULE OF THE PAGE'S OWN: words in a row, the current one in strong ink over a rubric underline (`gx-tabs`, the sample's); same control and state as today | `GalleryPage.jsx` Segmented |
+| 6 | Search box "Search settlements" | 8 form field (a text field is the sample's `gx-input`, a rule of the page's own) | `GalleryTopbar.jsx` |
+| 7 | Sort select | 8 form field: native `select` | same |
+| 8 | The count "N public settlements" (live region) | `gx-count` line over the results (the sample's) | same |
+| 9 | Filters at the left: a bordered box headed "Filters" with Clear; groups Size, Terrain, Magic, Culture, Prosperity as chips; Surface as six tick boxes; signed in, "Yours" with two tick boxes. On a phone, a "Filters" button opening a sheet from the bottom | 9 folded filters: each group a native fold with a rubric head, its values as tick boxes; desk in a left column (`gx-side`), phone behind one "Filters" fold (`gx-phonefilters`) | `GallerySidebar.jsx`, `GalleryFilterShell.jsx` |
+| 10 | (none today) | 9: the applied line "Filters: <values>" with "Clear all" (RULED-1 G6) | new, ruled |
+| 11 | Cards in three columns, each a box | 11 cards at +1 (`sg-cards`, two columns on desk, one on a phone): picture, name, "Town, River Valley" (RULED-1 G3), facts, maker, figures | `GalleryCard.jsx` (shared with the hubs: the list gets a card of its own) |
+| 12 | "Load more" (gold) | 7: a plain button (one gold action a page) | `GalleryList.jsx` |
+| 13 | "Loading more settlements..." | the same line, `gx-line` | same |
+| 14 | Error line with a red left stripe and "Try again" | 13 notice: the house line, the retry beside it (stripe gone) | same |
+| 15 | Action error / notice lines (left stripe) | 13 notice (stripe gone), roles kept | same |
+| 16 | Empty: a tinted box, italic line, dismiss "x", "Forge your own" | 13 notice (page 2; Q4) | same |
+| 17 | Filtered nothing: "No settlements match your filters." with "Clear filters" | 13 notice with its one way onward (page 2) | same |
+| 18 | First load: six blank boxes | the same placeholders as cards at +1, aria-hidden | same |
+
+No row is a question of devices; Q2 to Q4 are questions of words and controls.
+
+## DECIDED FOR THIS FAMILY (the prompt, point 5), AND WHERE EACH STANDS
+
+| Item | Stands |
+|---|---|
+| (a) RULED-1 G3 (card line "Town, River Valley") and G6 ("Filters: Town" with "Clear all") built with the layout | NOT BUILT (part 1) |
+| (b) every filter value spelled as Create spells it; votes in words | checked on the base in `part0/SOURCE.md` (g) |
+| (c) a filter filters as today; an arm proves same choices give same cards base and tip | NOT BUILT (part 1) |
+| (d) a new guard first: a ceiling on filter values shown at once on opening, only falling | today's figure in `part0/MEASURE.md`; NOT BUILT |
+| (e) `tests/lint/uiA11yContract.walker.test.js` before and after; `safetyReaderBytes` hashes unmoved | before: `part0/SOURCE.md` (d) |
+| (f) cards from the server: the proof tool's configured build (mock backend, six listings) | `part0/MEASURE.md` header |
+| (g) one outline named `gallery`; the view at the working width | WAITS ON Q1 |
+
+## RESUME PLAN (a successor starts here, by STATE alone)
+
+1. Read the two start files on the chair's record (`docs/chair/2026-12-08/seventeenth/prompts/START-SITE-PAGE*.txt`),
+   this STATE, `part0/`, and the chair's answers to Q1 to Q4.
+2. THE GUARD FIRST (prompt 5d): `tests/design/galleryFilterCeiling.test.jsx` (or an arm in an existing gallery test):
+   render `GalleryList` with no filter applied at a desk and a phone width and count the filter values a visitor sees
+   without opening anything (inputs not inside a closed `details`, plus chips). Ceiling: today's figure
+   (`part0/MEASURE.md`, measure 7), may only fall; the tip's figure is 0 with nothing applied (every fold closed; a fold
+   opens on load only when it holds an applied value).
+3. RED FIRST, one arm for the list page (`tests/design/siteGrammarSheet.test.js`, AT THE END under a heading comment
+   `// gallery`): the list's root is `.sg`; no element of its body carries an inline font-size, a left stripe, a
+   radius, a shadow or a fill; each anchor of `part0/SOURCE.md` (c) is present (`#gallery-search` at least). Red at the
+   base, green at the tip; one plant each, restored byte for byte.
+4. THE BEHAVIOUR ARM (prompt 5c): for a fixed set of choices (none; Size Town; Size Town + Terrain River Valley;
+   Surface Has image; search "moss"; sort Newest), drive `useGalleryPageState` (or the list with a stubbed
+   `src/lib/gallery.js`) and record the query the server is asked for, and the address bar; the record at the tip
+   equals the base's (store the base's record as the arm's expectation, made at the base by execution).
+5. COMPOSE (layout only, no word): `GalleryPage.jsx` renders, ONLY when `tab === 'settlements'` on the list path, a
+   `<div className="sg">` with one `sg-sheet`: `gx-headrow` (head with kicker, h1, deck; `Button variant="gold"`
+   "Forge your own" calling `onNavigate('generate')` as today), `gx-tabs` (the same three buttons and the same state and
+   ARIA as `Segmented` gives today), then `GalleryList` recomposed: `gx-find` (search with id `gallery-search`, sort,
+   phone "Filters" fold), `gx-browse` (`gx-side` with the folds; `gx-results` with the applied line, the count live
+   region with its `countRef`, notices, cards, Load more as a plain button). The Maps and Campaigns tabs (closed doors)
+   keep today's header, switch and body to the pixel (branch on `tab`). New files: `src/components/gallery/GalleryListCard.jsx`
+   (the list's own card; `GalleryCard.jsx` stays for the hubs), `src/styles/galleryPage.css` (the sample's `extra.css`
+   gallery rules, every selector under `.sg`, minus the rules that exist only because the fragment is a drawing), with
+   its arm in `siteGrammarSheet.test.js`. `GalleryTopbar.jsx` and `GalleryFilterShell.jsx` are shared with Maps and
+   Campaigns: not changed; the list stops using them. Imports in the page's module: `siteGrammar.css`, `siteWash.css`,
+   `wash/wash-gallery.css` (after Q1).
+6. THE GROUND (after Q1): `WASH_NAMES` + `gallery`; `node scripts/generate-wash-outlines.mjs` then `--check`; the view's
+   row in `VIEW_GROUNDS` with `width: 'working'`; the phone position (`PHONE_POS` gallery 64% 0%) looked at and said.
+7. PICTURES (one commit under `pictures/`, at once to the chair by sha), then the proofs: the recipe's steps 7 and 8,
+   off-paper 0 with its plant, scroll and print base beside tip, the proof tool on the Gallery family and the fixed set,
+   `tests/design/contrast.test.js`, `tests/lint/pageClashCensus.walker.test.js`, the door tables' tests and
+   `tests/components/doorSites.walker.test.js` before and after, `uiA11yContract.walker` before and after.
+8. Page 2 (empty, filtered nothing) after Q4.
+
+## FOR THE OWNER
+
+Nothing on the site has changed yet.
+
+## FOR THE OWNER'S SIGNING
+
+Nothing yet.
+
+## FOR THE OWNER'S VETO (words)
+
+Nothing printed differently yet. To come with part 1: RULED-1 G3 and G6 (the card's line; the applied line with
+"Clear all", in place of the filter box's "Clear").
