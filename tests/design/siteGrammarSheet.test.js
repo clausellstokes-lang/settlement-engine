@@ -217,3 +217,12 @@ describe('the render-blocking sheet of a build carries neither the grammar nor t
     for (const f of holders) expect(f.startsWith('index-'), f).toBe(false);
   });
 });
+
+// ================================================================== COMPENDIUM (SITE-PAGE COMPENDIUM) ====
+describe('src/styles/compendiumPage.css: the Compendium\'s own rules, under the grammar\'s law', () => {
+  const file = join(ROOT, 'src/styles/compendiumPage.css');
+  it('exists and breaks none of the sheet\'s laws', () => {
+    expect(existsSync(file)).toBe(true);
+    expect(breaches(readFileSync(file, 'utf8'), '.sg')).toEqual([]);
+  });
+});

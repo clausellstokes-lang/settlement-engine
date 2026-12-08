@@ -16,6 +16,13 @@ import { TiersTab, EconomyTab, PowerTab_, ArcaneTab, StressTab, NeighbourTab, In
 import { OperationsHub, SystemsHub } from './compendium/RegistryHubs.jsx';
 import { CalamityHub } from './compendium/CatalogHubs.jsx';
 import { CompendiumHubGrid, AtoZIndex } from './compendium/CompendiumDashboard.jsx';
+// The site grammar and the Compendium's own rules (SITE-PAGE COMPENDIUM): imported here, so they arrive
+// with the Compendium's chunk and never with the landing's first paint. The grammar first: the page's
+// own sheet follows it.
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-compendium.css';
+import '../styles/compendiumPage.css';
 import { CustomContentManager, ReadOnlyCustomContentList, CUSTOM_CATEGORIES } from './compendium/CustomContent.jsx';
 import UnderDevelopment from './UnderDevelopment.jsx';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
@@ -337,17 +344,28 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     </div>
   );
 
+  // THE SITE GRAMMAR (SITE-PAGE COMPENDIUM, the accepted sample): the standalone front page and every
+  // section and entry page stand on the grammar's root; the custom content page (`/compendium/custom`,
+  // the door's page) is NOT rebuilt and keeps today's frame below, as does the embedded panel.
+  const grammar = standalone && activeTab !== 'custom';
+  // A section's own field (the sample's rule B), with its clear control inside it.
+  const searchField = (label) => (
+    <div className="cx-hubsearch cx-field">
+      <input className="cx-search" aria-label={label} value={search} onChange={e=>setSearch(e.target.value)} placeholder={label}/>
+      {search && <span className="cx-clear"><Button onClick={()=>setSearch('')} variant="ghost" size="sm" aria-label="Clear search">x</Button></span>}
+    </div>
+  );
+
   let body;
   if (!section) {
     // THE LANDING (ruling H1): the global search and the grid of twelve boxes. (The intro paragraph
     // and the sample-world line were removed by the owner's word of 2026-11-10: "remove the
     // everything here is rednedered by the deteremistic.... all the way to the sample world cnocby...")
+    // In the site grammar (the page's frame below): the field, then the painted tiles on the paper.
     body = (
       <>
         <CompendiumGlobalSearch onSelect={handleGlobalSelect} />
-        <div style={{ padding:'14px', background:CARD }}>
           <CompendiumHubGrid sections={SECTIONS} customCount={customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
-        </div>
       </>
     );
   } else if (activeTab !== 'custom') {
@@ -416,6 +434,46 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   );
 
   if (!standalone) return <>{back}{panel}</>;
+
+  if (grammar) {
+    // The front page (the sample's `hub-new.html`): the head (kicker, title, deck), the whole
+    // Compendium's field, the painted tiles. A section page (the sections' common frame): Back, the
+    // path line, the title, the section's own field, then the section's body as it stands.
+    const toLanding = (e) => { e.preventDefault(); backToLanding(); };
+    return (
+      <div className="sg">
+        <div className={section ? 'sg-sheet' : 'sg-sheet cx-hub'}>
+          {section && (
+            <div className="cx-back">
+              <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={backToLanding}>
+                Back
+              </Button>
+            </div>
+          )}
+          <header className="sg-head">
+            {section ? (
+              <ol className="cx-path" aria-label="Path">
+                <li><a href="/compendium" onClick={toLanding}>Compendium</a></li>
+                <li aria-current="page">{section.label}</li>
+              </ol>
+            ) : (
+              <div className="sg-kicker">Rules and data reference</div>
+            )}
+            <h1>{section ? section.label : 'Compendium'}</h1>
+            {!section && <p className="sg-deck">How the simulator builds and runs a settlement.</p>}
+          </header>
+          {section ? (
+            <>
+              {searchField('Search this section')}
+              <div ref={filterRoot} data-compendium-filter-root="" style={contentColumn}>
+                {renderTab()}
+              </div>
+            </>
+          ) : body}
+        </div>
+      </div>
+    );
+  }
 
   // Standalone page identity: the canonical Page frame + PageHeader. The landing keeps
   // the compendium's kicker, title and subtitle; a section page names its section.

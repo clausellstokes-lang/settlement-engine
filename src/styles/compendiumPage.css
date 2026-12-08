@@ -1,0 +1,76 @@
+/* compendiumPage.css: THE COMPENDIUM'S OWN RULES, where no device of the grammar serves (the recipe's step 6;
+   SITE-PAGE COMPENDIUM, seventeenth chair). Brought from the accepted sample's stylesheet
+   (site-look-research/samples/compendium/extra.css): A, the path line; B, the search field; D, the painted
+   tiles with the name on the paper; and the front page's tail. Under the grammar's law (held by
+   tests/design/siteGrammarSheet.test.js, the COMPENDIUM arm): every selector under .sg, colour only from the
+   house's tokens by var() with no fallback literal, nothing rounded, no shadow, no !important, no text under
+   14 px at desk width nor under 12 px on a phone.
+   Added here, beyond the sample (it draws one state, and these are the page's others): the field's clear
+   control and the front page's drop list of results, a ruled list on the paper under the field, its
+   category in ONE ink (the sample is silent on it). */
+
+/* ---- A. THE PATH LINE: the kicker's voice, each step a link but the last ---- */
+.sg .cx-path { margin: 0 0 var(--space-2); padding: 0; list-style: none; display: flex; flex-wrap: wrap;
+  font-family: 'Lora', Georgia, serif; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--oc-ink-body); }
+.sg .cx-path li { display: inline; }
+.sg .cx-path li + li::before { content: "/"; padding: 0 0.6em; color: var(--oc-ink-secondary); }
+.sg .cx-path a { display: inline-block; min-height: 24px; }
+.sg .cx-back { margin: 0 0 var(--space-5); }
+
+/* ---- B. THE SEARCH FIELD: device 8's edge and size, placeholder in ink-secondary ---- */
+.sg .cx-search { display: block; width: 100%; max-width: 34.5rem; min-height: 44px; margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong);
+  background: var(--sem-page-bg); border: 1px solid var(--oc-btn-border); border-radius: 0; }
+.sg .cx-search::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
+.sg .cx-hubsearch { margin: 0 0 var(--space-6); }
+/* the field with its clear control and (on the front page) its drop list */
+.sg .cx-field { position: relative; max-width: 34.5rem; }
+.sg .cx-field .cx-search { padding-right: var(--space-9); }
+.sg .cx-clear { position: absolute; top: 0; right: var(--space-1); height: 44px; display: flex; align-items: center; }
+.sg .cx-drop { position: absolute; left: 0; right: 0; top: 100%; z-index: 50; margin: 0; padding: 0;
+  background: var(--sem-page-bg); border: 1px solid var(--oc-ink-hairline); border-top: 0; overflow-y: auto; }
+.sg .cx-drop [role="option"] + [role="option"] { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .cx-opt { display: flex; align-items: baseline; gap: var(--space-3); width: 100%; min-height: 44px; margin: 0;
+  padding: var(--space-2) var(--space-3); border: 0; background: transparent; text-align: left; cursor: pointer;
+  font-family: 'Nunito', system-ui, sans-serif; }
+.sg .cx-opt-term { flex: 1; font-size: 16px; font-weight: 700; color: var(--oc-ink-strong); }
+.sg [aria-selected="true"] > .cx-opt .cx-opt-term { color: var(--oc-ink-deepest); text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.sg .cx-opt-cat { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+  color: var(--oc-ink-secondary); }
+.sg .cx-drop--none { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; padding: var(--space-2) var(--space-3);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body); }
+.sg .cx-drop--none > span:first-child { flex: 1; min-width: 180px; }
+
+/* ---- D. THE PAINTED TILES: the painting whole, its name and count on the paper under it ---- */
+.sg .cx-group { margin: 0 0 var(--space-3); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3; color: var(--oc-rubric); }
+.sg .cx-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5) var(--space-5); }
+.sg .cx-tiles a:not(.sg-btn) { display: block; text-decoration: none; }
+.sg .cx-tiles img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 320; object-fit: cover; border: 1px solid var(--oc-ink-hairline); }
+.sg .cx-tile-line { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-top: var(--space-2); }
+.sg .cx-tile-name { font-family: 'Lora', Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--oc-ink-deepest);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.sg .cx-tile-count { font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
+.sg .cx-tile-pill { display: block; margin-top: var(--space-1); max-width: 100%; }
+.sg .cx-hub-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-7) var(--space-5); }
+.sg .cx-hub-groups > section { grid-column: span 4; }
+.sg .cx-hub-groups > section.cx-half { grid-column: span 2; }
+.sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sg .cx-hub-groups .cx-nohead { padding-top: calc(14px * 1.3 + var(--space-3)); }
+@media (max-width: 900px) {
+  .sg .cx-hub-groups { grid-template-columns: 1fr; }
+  .sg .cx-hub-groups > section, .sg .cx-hub-groups > section.cx-half { grid-column: auto; }
+  .sg .cx-tiles, .sg .cx-hub-groups > section.cx-half .cx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+  .sg .cx-hub-groups .cx-nohead { padding-top: 0; }
+}
+@media (max-width: 600px) {
+  .sg .cx-group { font-size: 12px; }
+  .sg .cx-tile-name { font-size: 16px; }
+  .sg .cx-tile-line { flex-direction: column; gap: 0; }
+}
+
+/* ---- the front page's tail ---- */
+.sg .cx-hub .sg-head { max-width: none; margin-bottom: var(--space-5); }
+@media (min-width: 901px) { .sg .cx-hub .cx-hub-groups { row-gap: var(--space-5); } .sg .cx-hub .cx-tiles { row-gap: var(--space-4); } }

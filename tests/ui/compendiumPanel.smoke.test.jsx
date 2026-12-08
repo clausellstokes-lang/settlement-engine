@@ -121,9 +121,13 @@ describe('CompendiumPanel — decomposition smoke', () => {
       '/compendium/calamity', '/compendium/neighbours', '/compendium/operations',
       '/compendium/living-world', '/compendium/a-z', '/compendium/custom',
     ]);
-    expect(nav.querySelector('ul').style.gridTemplateColumns).toBe('repeat(3, minmax(0, 1fr))');
+    // SITE-PAGE COMPENDIUM (the accepted sample's hub-new.html): the tiles stand in the grammar's tile
+    // lists (four to a row at the working width, two on a phone: src/styles/compendiumPage.css), and
+    // each kicker is printed ONCE, as its group's head. Was: one grid of three columns, the kicker on
+    // every tile.
+    expect([...nav.querySelectorAll('ul.cx-tiles')].map((ul) => ul.children.length)).toEqual([8, 2, 2]);
     // The kickers: the owner's two approved words, eight then two then none.
-    const kickers = links.map((a) => a.querySelector('[data-tile-kicker]')?.textContent ?? null);
+    const kickers = links.map((a) => a.closest('section').querySelector('h2.cx-group')?.textContent ?? null);
     expect(kickers).toEqual([...Array(8).fill('The world'), 'How it works', 'How it works', null, null]);
     // H13: every tile is lettered over a painting of our stock — lazy, sized, decorative.
     for (const a of links) {
@@ -137,7 +141,7 @@ describe('CompendiumPanel — decomposition smoke', () => {
       expect(existsSync(join(ROOT, 'public', 'backgrounds', 'compendium', `${slug}.webp`)), slug).toBe(true);
     }
     // No tile carries a description line any more (H13): the name and the count only.
-    expect(links[0].textContent).toBe('The worldTiers & Routes6');
+    expect(links[0].textContent).toBe('Tiers & Routes6');
     // H14: with purchases closed (this test build), My Custom Content wears the launch skin
     // and the existing "Available at launch" pill; no other tile does.
     expect(links[11].getAttribute('data-skin')).toBe('launch');
