@@ -1,6 +1,10 @@
 {
  "signin 1440 rest": {
   "screen": 900,
+  "visible": [
+   41,
+   849
+  ],
   "doc": 1021,
   "controls": [
    {
@@ -91,6 +95,10 @@
  },
  "signin 1440 refusal": {
   "screen": 900,
+  "visible": [
+   41,
+   849
+  ],
   "doc": 1055,
   "controls": [
    {
@@ -175,12 +183,16 @@
     "top": 876,
     "bottom": 892,
     "height": 16,
-    "whole": true
+    "whole": false
    }
   ]
  },
  "signin 390 rest": {
   "screen": 844,
+  "visible": [
+   23,
+   799
+  ],
   "doc": 1227,
   "controls": [
    {
@@ -265,12 +277,16 @@
     "top": 804,
     "bottom": 820,
     "height": 16,
-    "whole": true
+    "whole": false
    }
   ]
  },
  "signin 390 refusal": {
   "screen": 844,
+  "visible": [
+   23,
+   799
+  ],
   "doc": 1284,
   "controls": [
    {
@@ -348,7 +364,7 @@
     "top": 775,
     "bottom": 819,
     "height": 44,
-    "whole": true
+    "whole": false
    },
    {
     "name": "a \"Create an account\"",

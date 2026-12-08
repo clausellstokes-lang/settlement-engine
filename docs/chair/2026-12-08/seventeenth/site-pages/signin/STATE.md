@@ -353,15 +353,21 @@ reveal button's 4 px corner stays.
 
 THE TOOL: `tools/firstScreen.mjs` (new). `measure` lists each control of the page's own (button, link, field, checkbox; the
 site's header, footer and floating buttons set aside) with its box at rest, no scroll, and WHOLE when the box lies inside the
-screen. `check --ref part0/firstScreen-base.json` holds every control WHOLE in today's measure to WHOLE on the tip, by name,
-at both sizes and both states, and exits 1 otherwise. `--plant` pushes the closing line down one screen.
+VISIBLE screen: the viewport less the fixed bars across it (the header above; the pinned footer at a desk, the bottom
+navigation on a phone, below). Visible screen: 41 to 849 at 1440 x 900; 23 to 799 at 390 x 844. `check --ref
+part0/firstScreen-base.json` holds every control WHOLE in today's measure to WHOLE on the tip, by name, at both sizes and both
+states, and exits 1 otherwise. `--plant` pushes the closing line down one screen.
+CORRECTED IN THIS UNIT: the first version measured against the whole viewport; the retaken pictures showed the pinned footer
+(1440) and the bottom navigation (390) covering the screen's last 51 and 45 px, so a control there is not seen. The reference
+was retaken with the visible screen; the figures below are the corrected ones (the first commit `2f36672c4` holds the old).
 
-TODAY (base, `part0/firstScreen-base.json`): every control whole at 1440 rest and refusal and at 390 rest; at 390 with the
-refusal line all whole but "Create an account" (861 to 877 of 844). 43 control-states in all.
+TODAY (base, `part0/firstScreen-base.json`), WHOLE: 1440 rest, all 11 controls (the last, "Create an account", 820 to 836);
+1440 refusal, all but "Create an account" (876 to 892, behind the footer); 390 rest, all but "Create an account" (804 to 820,
+behind the bottom navigation); 390 refusal, all but the sign-in link (775 to 819) and "Create an account". 40 control-states.
 
-THE REBUILT AS LEFT BY SIGNIN 2 (`f06bd129c`): 8 fall below. 1440 rest: "Create an account" 921 to 943 of 900. 1440 refusal:
-Google 865 to 909, the sign-in link 921 to 965, "Create an account" 999 to 1021. 390 rest: the sign-in link 814 to 858,
-"Create an account" 892 to 914 of 844. 390 refusal: Google 833 to 877, the sign-in link 889 to 933.
+THE REBUILT AS LEFT BY SIGNIN 2 (`f06bd129c`): 9 of the 40 fall out of the visible screen. 1440 rest: the sign-in link 843 to
+887 and "Create an account" 921 to 943. 1440 refusal: Discord 809 to 853, Google, the sign-in link. 390 rest: Google 758 to
+802, the sign-in link. 390 refusal: Discord 777 to 821, Google.
 Where the height went (1440, refusal): the sheet's own 48 px of padding above the name line (on top of the grammar's band of
 painting, 90 px, which stays); 16 px between every device of the column; 8 px under the deck, 8 above "OR", 12 between the
 three ways in, 32 above the closing line; the controls themselves are 44 px (today's are 32 to 48).
@@ -372,14 +378,15 @@ gap 8 (`--space-2`, was 16); a field's label 4 above its field (`--space-1`, was
 stand 8 apart); the deck's 8 below and the 8 above "OR" gone; the three ways in 8 apart (was 12; today's is 8); the
 refusal line 8 above (was 16); the closing line 16 above (`--space-4`, was 32).
 
-THE ARM, BY EXECUTION (the configured build of each):
+THE ARM, BY EXECUTION (the configured build of each; the visible screen):
 | build | result |
 |---|---|
-| base as reference | 43 control-states whole |
-| SIGNIN 2's tip `f06bd129c` | FAILS (8; 35 held), exit 1: red |
-| this commit's tip | HOLDS (43), exit 0: green |
-| this commit's tip, `--plant` | FAILS (3; 40 held), exit 1: red as it must be |
-Margins on the cured tip (the lowest control that must stand whole, against the screen): 1440 rest "Create an account" 795 of
-900; 1440 refusal 865 of 900; 390 rest 801 of 844; 390 refusal the sign-in link 828 of 844.
+| base as reference | 40 control-states whole |
+| SIGNIN 2's tip `f06bd129c` | FAILS (9; 31 held), exit 1: red |
+| the cured tip | HOLDS (40), exit 0: green |
+| the cured tip, `--plant` | FAILS (1; 39 held: 1440 rest, "Create an account" 1657 to 1679), exit 1: red as it must be |
+Margins on the cured tip (the lowest control that must stand whole, against the visible screen's foot): 1440 rest "Create an
+account" 795 of 849; 1440 refusal the sign-in link 825 of 849; 390 rest the sign-in link 774 of 799; 390 refusal Google 789
+of 799.
 The field table on this commit's build: `EQUAL (1354 lines)` against `part0/fieldTable-base-1440-presses.json`.
 Tests by name on this commit: `tests/design/siteGrammarSheet.test.js` and `tests/design/signinSheet.test.jsx`, green (exit 0).

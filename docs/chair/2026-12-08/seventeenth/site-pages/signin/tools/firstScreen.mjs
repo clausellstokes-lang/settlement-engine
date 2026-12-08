@@ -7,8 +7,8 @@
  *
  * A control is a visible button, link, input or labelled checkbox of the page's own (the site's header, its footer
  * and the two floating scroll buttons are set aside: they are not the page's and they do not move). It stands whole
- * when its box, at rest with no scroll, lies inside the screen: top >= 0, bottom <= the screen's height, left >= 0,
- * right <= the screen's width. A control is named by its role and its accessible words, so base and tip compare by
+ * when its box, at rest with no scroll, lies inside the VISIBLE screen: the viewport less the fixed bars across it (the
+ * header above; the pinned footer at a desk, the bottom navigation on a phone, below), left >= 0, right <= the width. A control is named by its role and its accessible words, so base and tip compare by
  * name. The sign-in service is answered by a refusal; nothing leaves the machine.
  *
  * RUN:
@@ -67,6 +67,18 @@ async function measurePage(browser, port, path, query, [w, h], plant) {
     const sel = 'a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=link], [role=tab]';
     const aside = (el) => el.closest('header, footer, nav, [data-scroll-fab], [data-floating]');
     const words = (el) => (el.getAttribute('aria-label') || el.innerText || el.value || el.placeholder || el.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
+    // The visible screen: the viewport less the fixed bars across it (the header above; the pinned footer at a desk and
+    // the bottom navigation on a phone below). A control behind a bar is not seen.
+    let top = 0; let bottom = innerHeight;
+    for (const el of document.querySelectorAll('body *')) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < innerWidth / 2 || r.height === 0 || r.height > innerHeight / 3 || cs.visibility === 'hidden') continue;
+      if (r.top <= 1 && r.bottom > top) top = r.bottom;
+      else if (r.bottom >= innerHeight - 1 && r.top < bottom) bottom = r.top;
+    }
+    top = Math.round(top); bottom = Math.round(bottom);
     const named = new Map();
     for (const el of document.querySelectorAll(sel)) {
       if (aside(el)) continue;
@@ -76,10 +88,10 @@ async function measurePage(browser, port, path, query, [w, h], plant) {
       if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden') continue;
       let name = `${el.tagName.toLowerCase()}${el.type && el.tagName === 'INPUT' ? `[${el.type}]` : ''} "${words(el)}"`;
       const n = (named.get(name) || 0) + 1; named.set(name, n); if (n > 1) name += ` #${n}`;
-      const whole = r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth;
+      const whole = r.top >= top && r.left >= 0 && r.bottom <= bottom && r.right <= innerWidth;
       out.push({ name, top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height), whole });
     }
-    return { screen: innerHeight, doc: document.documentElement.scrollHeight, controls: out };
+    return { screen: innerHeight, visible: [top, bottom], doc: document.documentElement.scrollHeight, controls: out };
   });
   await ctx.close();
   return rows;
@@ -101,7 +113,7 @@ if (mode === 'measure') {
   const res = await run(opt('dist'), pages, false);
   writeFileSync(resolve(opt('out')), `${JSON.stringify(res, null, 1)}\n`);
   for (const [k, v] of Object.entries(res)) {
-    console.log(`${k}: screen ${v.screen}, page ${v.doc}`);
+    console.log(`${k}: screen ${v.screen}, visible ${v.visible[0]} to ${v.visible[1]}, page ${v.doc}`);
     for (const c of v.controls) console.log(`  ${c.whole ? 'WHOLE ' : 'BELOW '} ${String(c.top).padStart(5)} to ${String(c.bottom).padStart(5)}  ${c.name}`);
   }
 } else if (mode === 'check') {
@@ -113,7 +125,7 @@ if (mode === 'measure') {
     for (const c of r.controls.filter((x) => x.whole)) {
       const t = v.controls.find((x) => x.name === c.name);
       if (!t) fails.push(`${k}: ${c.name}: not found on the tip`);
-      else if (!t.whole) fails.push(`${k}: ${c.name}: ${t.top} to ${t.bottom} against a screen of ${v.screen}`);
+      else if (!t.whole) fails.push(`${k}: ${c.name}: ${t.top} to ${t.bottom} against the visible screen ${v.visible[0]} to ${v.visible[1]}`);
       else held++;
     }
   }
