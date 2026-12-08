@@ -33,6 +33,7 @@
  */
 
 import { saves as savesService } from '../lib/saves.js';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { activeSaveCount } from '../lib/saveAccess.js';
 import {
   ensureNormalizeLoaded,
@@ -68,6 +69,22 @@ import {
 } from './campaignSliceShared.js';
 import { staffUnlocksPaidFeatures } from '../lib/staffEntitlements.js';
 import { realmNameOf } from '../domain/display/realmName.js';
+
+/**
+ * THE DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while custom content
+ * is closed, an import writes no custom content and says so in this one sentence, in place
+ * of the tier's line; the rest of the import runs as it does for an account the tier does
+ * not admit. Opened, the import is what it was.
+ */
+const CUSTOM_CONTENT_CLOSED = 'Custom content in this export was not imported: that feature is under development.';
+
+/** Whether an admitted archive's ledger holds any custom content (a definition, revision, pack or environment). */
+function archiveHoldsCustomContent(archive) {
+  const ledger = archive && typeof archive === 'object' ? archive.ledger : null;
+  if (!ledger || typeof ledger !== 'object') return false;
+  return ['definitions', 'revisions', 'packs', 'packVersions', 'packEntryDefinitions', 'packVersionEntries', 'environments']
+    .some((key) => Array.isArray(ledger[key]) && ledger[key].length > 0);
+}
 
 /** Whether the importing user may create campaigns (premium / elevated only). */
 function canImportCampaigns(auth) {
@@ -165,13 +182,18 @@ export const createAccountImportSlice = (set, get) => ({
     const {
       settlements: rawSettlements,
       campaigns: rawCampaigns,
-      customContentArchive,
+      customContentArchive: admittedArchive,
       customContentPack,
     } = validated.value;
     const contentImportNamespace = accountContentImportNamespace(
-      customContentArchive || customContentPack,
+      admittedArchive || customContentPack,
       rawCampaigns,
     );
+    // THE DOOR: every account export carries an archive, most with an empty ledger. While
+    // custom content is closed, an archive that holds none is no custom content at all.
+    const customContentArchive = doorClosed(DOOR.CUSTOM_CONTENT) && !archiveHoldsCustomContent(admittedArchive)
+      ? null
+      : admittedArchive;
     // Even an export without an editable pack may carry portable, embedded
     // campaign snapshots. Start with an empty receipt map so those identities
     // are deterministically re-namespaced rather than copied from the source
@@ -203,7 +225,9 @@ export const createAccountImportSlice = (set, get) => ({
         typeof stateAtStart.canUseCustomContent === 'function'
           ? stateAtStart.canUseCustomContent()
           : canImportCampaigns(stateAtStart.auth);
-      if (!canUseCustomContent) {
+      if (doorClosed(DOOR.CUSTOM_CONTENT)) {
+        customContentSkipped.push({ name: 'Full custom-content archive', reason: CUSTOM_CONTENT_CLOSED });
+      } else if (!canUseCustomContent) {
         customContentSkipped.push({
           name: 'Full custom-content archive',
           reason: 'Custom-content import needs premium.',
@@ -223,7 +247,9 @@ export const createAccountImportSlice = (set, get) => ({
       const canUseCustomContent = typeof stateAtStart.canUseCustomContent === 'function'
         ? stateAtStart.canUseCustomContent()
         : canImportCampaigns(stateAtStart.auth);
-      if (!canUseCustomContent) {
+      if (doorClosed(DOOR.CUSTOM_CONTENT)) {
+        customContentSkipped.push({ name: customContentPack.name || 'Custom content pack', reason: CUSTOM_CONTENT_CLOSED });
+      } else if (!canUseCustomContent) {
         customContentSkipped.push({
           name: customContentPack.name || 'Custom content pack',
           reason: 'Custom-content import needs premium.',

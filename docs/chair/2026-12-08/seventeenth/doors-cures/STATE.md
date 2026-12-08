@@ -10,10 +10,10 @@ ORDER OF UNITS (seating prompt): UNIT 2, UNIT 1, UNIT 3, UNIT 5, UNIT 4's measur
 
 | unit | status | commit |
 |---|---|---|
-| 2 (no stage of the workshop starts or prices the compile while custom content is closed) | BUILT, CONFIRMED | this commit |
+| 2 (no stage of the workshop starts or prices the compile while custom content is closed) | BUILT, CONFIRMED | 62591fc291 |
 | 1 (the share pages ask for nothing of the share while a share door is closed) | STOP, sent to the chair by message; awaits the ruling | |
-| 3 (an account import makes no custom content while it is closed) | NEXT | |
-| 5 (census rows D10, D11, D12, the DM Screen's empty line, SB3) | not started | |
+| 3 (an account import makes no custom content while it is closed) | BUILT, CONFIRMED | this commit |
+| 5 (census rows D10, D11, D12, the DM Screen's empty line, SB3) | NEXT | |
 | 4 (measure: the signed-in load's reads) | not started | |
 
 ## UNIT 2: BUILT
@@ -45,6 +45,56 @@ the helper, the stage mounts its body as before, and its draft asks the compile'
   43; not re-run alone.)
 - WORDS: none changed in this unit.
 
+## UNIT 3: BUILT
+
+GUARANTEE: while custom content is closed, an import of an account's export writes no custom content (neither the
+archive writer nor the pack writer is called) and says so in one sentence, in place of the tier's line; no line of the
+result names the paid tier. An export that holds no custom content imports as before, with no notice. With the door
+opened by the helper, the import is what it was.
+
+- CURE: `src/store/accountImportBody.js`: the registry is asked before the tier in the archive branch and in the pack
+  branch; an archive whose ledger holds nothing (no definition, revision, pack, pack version, pack entry or environment)
+  is no custom content while the door is closed.
+- MEASURED FIRST (CONFIRMED, executed): every account export calls the archive export, and an account with no custom
+  content exports an archive whose ledger is EMPTY (`definitions:0 revisions:0 packs:0 packVersions:0
+  packEntryDefinitions:0 packVersionEntries:0 environments:0 commandReceipts:0`). So a cure that skipped every archive
+  would have stopped every import of a current export. Hence the empty-ledger rule.
+- WHAT THE REST OF THE IMPORT DOES, named for the chair: an archive that HOLDS custom content stops the whole import,
+  as the base does for any archive it cannot restore ("... No dependent settlements or campaigns were imported."): the
+  base's own rule, since the settlements carry provenance receipts that need the archive's ids. An older envelope's
+  pack is skipped with the sentence and the rest imports.
+- FOUND ON THE BASE, NOT THIS LANE'S (CONFIRMED by the test's free arm at the base): an account the tier does not admit
+  cannot import ANY current export, because the empty archive meets the tier's refusal and stops the import with
+  "Custom-content import needs premium. No dependent settlements or campaigns were imported." While the door is closed
+  the empty archive no longer meets that refusal, so the free account's import runs; with the door open the base's
+  behaviour returns whole, this defect with it. The chair's to rule.
+- RED FIRST (CONFIRMED): `tests/store/doorsCuresAccountImport.test.js`, the import EXECUTED on fixtures holding custom
+  content (a full archive from `tests/fixtures/customContentArchiveFixtures.js`; a v2 envelope's pack from
+  `buildContentPack`) and on an empty-ledger archive from the export's own writer, with recording doubles of the two
+  writers. At the base: 4 failed, 3 passed of 7 (the four closed arms red; the three opened arms green). At the tip: 7
+  of 7.
+- PLANTS (CONFIRMED), each restored sha256 equal (f7368439bf0250f2): the archive branch's door row struck: 1 red; the
+  empty-ledger rule struck: 2 red; the pack branch's door row struck: 1 red.
+- RE-CAST: `tests/store/accountImportSlice.test.js` holds the import with custom content OPEN (archive restore, roster
+  remap); it now opens the custom content door by the one helper's module double (`tests/helpers/openDoors.js`), no
+  case or assertion changed. Its four archive cases were red at the cure without it; 40 of 40 with it (with the two
+  door walkers).
+- TABLE ROW: `tests/helpers/doorSites/customContent.js`, `src/store/accountImportBody.js`, cure `withheld`.
+- READERS OF THE CHANGED FILE, by name (22 files; `grep -rl "accountImportBody|accountImportSlice|importAccountData"
+  tests`): all green but the four re-cast cases above (green re-cast) and the sovereignty walker's census (the base's
+  red: 4161 at this unit's tip against 3996 recorded, 4159 at the base; +2 this lane's two test files so far).
+- GATES (CONFIRMED): the doors' tests and walkers by name, 54 files (UNIT 2's 53 and this unit's test): 54 of 54, 460
+  passed, 2 skipped. `presumedThings.walker`, `styleLaw.walker`, `negativeAssertionAnchor.walker` by name: green (the
+  four with the sovereignty walker: 105 passed, 1 failed, that census).
+
+| row | where | old | new (while custom content is closed) |
+|---|---|---|---|
+| DA12 | `accountImportBody.js`, archive branch | "Custom-content import needs premium." | "Custom content in this export was not imported: that feature is under development." |
+| DA12 | `accountImportBody.js`, pack branch | "Custom-content import needs premium." | the same sentence |
+
+Opened, each line prints as on the base. The archive case's error line reads the sentence followed by the base's own
+"No dependent settlements or campaigns were imported."
+
 ## UNIT 1: STOP
 
 The page cannot know, before it asks the server, that an address under `/gallery/<slug>` or `/gallery?slug=` is a
@@ -54,9 +104,10 @@ invented; the ways seen, each with its cost, went to the chair by message. Nothi
 
 ## NEXT STEP
 
-UNIT 3: `src/**/accountImportBody.js` (custom content written by an account import). Red first by executing the import
-on a fixture that holds custom content; the sentence is the start file's. Then UNIT 5, then UNIT 4's measure. UNIT 1
-waits for the chair's ruling on the ways sent.
+UNIT 5: the DM Screen's D10, D11, D12 withheld while the Realm is closed (each asks the registry; no door drawn inside
+the page; the page closes over them with no gap); its empty line's closed form (the start file's sentence; STOP if
+another lane changed the line); SB3 in `AccountSubscriptionSection.jsx` as two sentences, the mark (W-146) at the end
+of the second while either door is closed. Then UNIT 4's measure. UNIT 1 waits for the chair's ruling.
 
 ## TOOLS
 

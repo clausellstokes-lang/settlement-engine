@@ -21,6 +21,7 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/store/settlementContentRuntime.js', doors: ['custom-content'], cure: 'draw', what: 'a generation and a re-roll draw nothing' },
   { file: 'src/store/settlementGenerateAction.js', doors: ['custom-content'], cure: 'draw', what: 'a stored patron is not given to a new town' },
   { file: 'src/store/settlementDeityHelpers.js', doors: ['custom-content'], cure: 'draw', what: 'no library deity given; clearing still runs' },
+  { file: 'src/store/accountImportBody.js', doors: ['custom-content'], cure: 'withheld', what: "an account import writes no custom content and says so in one sentence, with no upgrade line" },
 ]);
 
 /** The rows that ask the one helper rather than the registry itself. */
