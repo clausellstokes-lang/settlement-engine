@@ -929,3 +929,41 @@ base|accepted` sets how (ii) bounds). The counting (an interval over 25 ms) is t
 PROOF (tip build, /terms 1440, one run, `--save`): the live line and the `--from` line are equal byte for byte; the
 line's keys equal the old tool's (run from HEAD's copy, then deleted); with `--frames` on the same run file: dropped 10,
 named 10 (start 2 + rest 8 = 10), the first named `p1#4:33.3 p1#44:33.4 p1#45:33.3 p1#46:33.4 p1#48:33.3 p2#2:33.3`.
+
+### SITE-GROUND 6: CLOSE (`SITE-GROUND 6 STOP <unit 2: the chair's proofs (a) to (c), the named case on the join, (i), (iii)>`)
+
+Built and pushed: unit 1 e4fe25002, unit 2 ffe61c76e (the cure), unit 3 cf9431f39, unit 4 759c87e64. The seat closes at
+its context line; a successor builds from here. THE CHAIR'S RULING, 2026-12-08 23:12 UTC (recorded whole in substance):
+1. THE NAMED CASE. Do not edit the spec. JOIN-REDS 4's commit 057d844dc (`lane/join-reds-build-2026-12-08`) re-points the
+   helper's locator to `a[href]`; JOINER 14 merges that lane into the join and the chair sends its sha. THEN merge the
+   join (`git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`): the case as the join then
+   holds it is the red first: RED on the merged tree with the cure's commit (ffe61c76e's siteWash.css hunk) reverted in a
+   scratch worktree, GREEN at the tip. Until then the scratch copy (button read as a) stands as the evidence. The
+   chair corrects the record "green at ef60705866" (red there for the locator).
+2. THREE PROOFS THE CURE NEEDS BESIDE THE TABLE:
+   (a) AN AUTHORED POSITION WINS: write the rule at zero specificity, e.g. `.page-wash main#main-content > :where(*)` is
+   NOT zero (it is (1,1,1)); the rule must be `:where(.page-wash main#main-content > *) { position: relative; }` or
+   another zero-specificity form, and the sheet's law (`tests/design/siteGrammarSheet.test.js`: every selector begins
+   with `.page-wash`) must be read for whether `:where(` is admitted (if not: a STOP row to the chair, not a change of the
+   law). The rule as written today: `.page-wash main#main-content > *`, specificity (1,1,1). Hold it with an arm: a direct
+   child of `<main>` whose own class says `position: sticky` computes `sticky` on a washed page.
+   (b) NO z-index WAKES UP: on every washed page (terms, refunds, privacy, first-hundred, about-what-this-is, roadmap,
+   about-guide, and generate's listed pages), each direct child of `<main>`: computed `position` and `z-index`, base
+   beside tip; a child whose z-index at the tip is not `auto` is named, with `paintOrder.mjs` run on that page.
+   (c) NO BOX MOVES BECAUSE ITS CONTAINING BLOCK DID: at the base, every element under `<main>` whose offsetParent is
+   `<main>` (at rest, and once with each control that opens something pressed: `aria-haspopup`, `aria-expanded`, a help
+   mark): its box base beside tip, equal or named. Where `<main>` has one child whose box equals `<main>`'s own, say so.
+3. UNIT 4's item 10 then carries (a), (b) and (c) for the lane's own washed pages, and the proof tool on the lane's
+   pages before the cure beside after: 0 pixels.
+STILL OPEN FROM UNIT 2: (i) THE PIXEL PROOF was running at the close (base e4fe25002 beside the tip with the cure, every
+page of the list at 1440 and 390) and its result is not recorded: run it again (proofPages.mjs build/take/compare, base
+e4fe25002 or the merge before ffe61c76e, beside the tip; `--chromium /opt/pw-browsers/chromium`). (iii) THE SCROLL PROOF
+by item 11 of "HOW A PAGE TAKES THE GROUND" on /terms, /about/guide and the longest washed page (the guide by the proof
+tool's heights: 21 screens at 1440), base beside tip, `--frames --ref <base build>/<route>`, three runs at least.
+HOW THIS SEAT RAN THINGS (the container had no `node_modules`: `npm ci` first): e2e by name with the installed browser,
+the repository pins Playwright 1.60 whose build 1223 is not installed: make a scratch folder with
+`ln -s /opt/pw-browsers/chromium_headless_shell-1243 <dir>/chromium_headless_shell-1223`, the same for `chromium-1223`
+and `ffmpeg-1011`, then `PLAYWRIGHT_BROWSERS_PATH=<dir> sh scripts/gate-tail.sh npx playwright test
+e2e/pinned-footer.spec.js --project=chromium -g "<name>" --trace off --reporter=line`.
+WHAT A PAGE LANE DOES NEXT: Create's forms may take the wash once (a) to (c), (i) and (iii) stand and the named case is
+green on the join; until then a page lane follows items 10 and 11 and gives `<main>` and its wrapper no stacking context.
