@@ -1,6 +1,6 @@
 JOIN-REDS 3 STATE. Tree: `lane/fourth-join-2026-12-06` at 23ff6b4b62 (git rev-parse HEAD: 23ff6b4b62d6f20f5c29c866cb75f0478816f116, which holds 741fe2e3c0). Branch `lane/join-reds-domain-2026-12-08`.
 
-**LATEST (22:31Z): the new one laid (e0e9748cc); 2.1 governmentNameClassifiers127 FIGURE; 2.2 townCartographyCalibration FIGURE. Next: 2.3 worldFactRederive.**
+**LATEST (22:22Z): the new one laid (e0e9748cc); 2.1 governmentNameClassifiers127 FIGURE; 2.2 townCartographyCalibration FIGURE; 2.3 worldFactRederive FIGURE. Next: 2.4 editWorldFactResources.**
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -52,3 +52,14 @@ History: this checkout was shallow (cut at 7087d60b7); deepened by `git fetch --
 | village slavic desert road civilized cg1-seed-05 | institutions / cartoInstitutionRefs | 15 / 15 | 14 / 14 |
 
 (W2 samples the manifest; unsampled desert rows of the 504 may move too. A re-record through the signed door is the owner's.)
+
+### 2.3 `worldFactRederive` "EM-B2b … A7 THE GOLDENS CANNOT SEE ANY OF IT: both fixtures are byte-identical and a no-layer re-derivation is still the committed golden"
+
+- (a) ALONE: 1 red of 7: "the stride is non-empty, or the absence above is vacuous: expected 7 to be +0". Both fixtures' sha256 pins hold; all 7 rows of the stride (every 75th golden row) miss the committed generator golden master.
+- (b) PLACED, CONFIRMED by `git bisect run` (A7 by name; first-parent from a7a25bd39, the golden master's last recording 2026-11-19, then into the merged side): the first-parent step is 60075eaf5 "landing(point 77): NAMES at 37b90e66b" (2026-11-20; monotonic on that line: 4b9ca37e0, 741c595a0 green before it, every sampled step after it red); within it, red at e8304992a "feat(NAMES-1): a person's second mention, and a power's article in goals (CN2; CN1's helper)", green at its parent 48c3c4dec (run alone, 1 of 1). Its own body names golden-corpus rows moving and "Named, not re-frozen".
+- (c) LAID: A FIGURE. A ruled change (NAMES, landed as point 77) moved generated prose; the generator golden master was not re-recorded after it (nor after later ruled moves, e.g. 2.2's desert withholding), so its row digests are stale: the same shape as tests/generators' golden-digest reds. THE GUARANTEE HOLDS FOR THE NEW THING, by execution (a scratch probe at the tip, not committed, removed): for each of the 7 stride rows, `rederive(record, config, EMPTY_DM_LAYER, …)` is byte-identical (sha256) to the fresh `generateSettlementPipeline` record, 7 of 7; what differs is fresh generation against the committed digest, 7 of 7. No layer moves no world fact; only the stored golden is behind. Re-recorded nothing.
+
+| | old (committed golden master, a7a25bd39) | new (the tip) |
+|---|---|---|
+| A7 stride rows matching the golden master | 7 of 7 | 0 of 7 (fresh generation moved; no-layer rederive = fresh, 7 of 7) |
+| the golden master's file sha256 pin | holds | holds (the file is unmoved; its rows are behind the generator) |
