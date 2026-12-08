@@ -69,3 +69,104 @@ keeps its painting). The "?" ink gold-700/GOLD_DEEP to gold-800 #6A511F on Creat
    product's screen, so its words are the product's text with the script's swaps: build (f) from the swaps list
    (`swap(...)` lines) against `<run>/create@1440.txt` and `create-member@1440.txt`.
 3. Then the close message (prompt point 9 of the seating message).
+
+## SITE-PAGE CREATE B (builder of the shared frame and Basic; 2026-12-08 from 21:35 UTC)
+
+STATE's first line: `git rev-parse HEAD` at seating = `0ff5b9aa589f68ccfdd8d593fb089efc4e20f37d`. Merged M2's lane at
+07522b034b (nothing under `src`, `tests` or `scripts`: CONFIRMED by `git diff --stat`) = 514858848; merged the join at
+be48e037e3 = 1f8c5e289 (the base of every figure below).
+
+THE JOIN DOES NOT HOLD UNIT 1b (CONFIRMED by reading, said to the chair at 21:40 UTC). The prompt's check
+`git show FETCH_HEAD:src/config/pageBackgrounds.js | grep -c wizardMode` prints 6, but the six are today's parameters of
+`resolveTodayBackground` and its doc lines: `viewPage` has no `generate` branch and `resolveViewBackground` still refuses
+every flow page (`!today.isFlow`, pageBackgrounds.js:270). So unit (E) is its second branch: the ground for pictures by
+an override NEVER COMMITTED. A better check for a successor: `grep -n "view === 'generate'" src/config/pageBackgrounds.js`
+inside `viewPage`, and `node -e` on `resolveViewBackground({view:'generate',wizardMode:'basic'}, {generate:{pages:{basic:{wash:'x',width:'working'}}}})`
+answering `ground: 'wash'`.
+
+### UNIT (A), THE GUARDS: BUILT (this commit)
+
+1. `tests/components/createBasicCensus.test.jsx` + `createBasicCensus.expected.json` (NEW). THE CENSUS: GenerateWizard
+   rendered on the REAL store, mode `basic`, free and paid, desk and phone (four arms): every control (button, input,
+   select, textarea, link) top to bottom with its kind, its spoken name, its printed text, `aria-pressed`, a select's
+   choices and starting value, an input's value, placeholder and limit. 37 rows; 43 with Size "Custom…", themes
+   "Custom boundaries" and Age "Custom years" chosen. The expectation is the base's own (taken through the same code at
+   1f8c5e289; the four renders are byte-identical: md5 065427bf... folded, cf1c50c0... unfolded) and equals
+   part0/basic.md (ii) row for row. THE FORGE'S REQUEST (fifth arm): press "Mining Colony", type "Ashford", choose one
+   non-starting answer in each of the eight selects (found by the choice's text, so a field's name may move and its
+   choices may not), press "Forge a draft": the forge (`generateSettlement`) is called once with `[null, {at:
+   'generateWizard'}]` and the store's config at that moment equals the recorded request (settType city, port, norse,
+   grim, new, plagued, magicExists false, priorityMagic 0, terrainOverride coastal, customName Ashford, the preset's
+   priorities 68/72/35/52). Deterministic: green twice in a row (5/5, 5/5).
+   PLANT, CONFIRMED: the two answers of "Magic in the World?" swapped in ConfigurationPanel.jsx: 4 of 5 red (the census
+   arms); restored, sha256 d5200eaafe78a5b5 before = after.
+   WHAT THE CENSUS HOLDS TODAY THAT RULINGS (2), (3), (4) WILL MOVE (each in its own commit, the expectation re-recorded
+   in that commit, old beside new in this section): the chip's text "✓ Balanced"; the "○ No. Historical mode" choice;
+   the help marks' names "Help: Settlement size", "Help: Trade Route", "Help: Terrain", "Help: Culture",
+   "Help: settlement-age" (the raw id), "Help: Monster Threat", "Help: Magic Level"; and FIVE selects with no
+   programmatic name (empty in the census): Size, Trade Route, Terrain, Cultural tradition, Age. Ruling (4) names four;
+   Basic mounts all five unnamed (Cultural tradition is the fifth, CONFIRMED by the census): the cure takes the five,
+   said to the chair. Regional Threat and Magic in the World carry an aria-label today.
+2. `tests/components/createHeadersOnPlates.test.jsx`, RE-CAST (ruling (6)). OLD: a text node of the form passes when an
+   opaque house surface (CARD, CARD_HDR, PARCH, CARD_ALT, the parchment swatch, a filled `.sf-btn`, `.sf-readable-strip`)
+   stands between it and the page. NEW: the same, OR it stands inside the grammar's sheet (`.sg` > `.sg-sheet`) AND
+   `resolveViewBackground({view:'generate', wizardMode})` answers `ground: 'wash'` for that form. A sheet on the bare
+   painting is not paper. Anchors: the Advanced arm unchanged (its named headers, a floor of 60); a NEW Basic arm, desk and
+   phone (the heads, "Settlement Name (optional)", "Size", "Cultural tradition", "Generated themes", "Forge a draft", a
+   floor of 40). The first-screen arm (Founding Worlds) untouched. Green at the base 3/3.
+   CONSEQUENCE, SAID PLAINLY: once unit (B) puts the form on a sheet, this test is RED until the ground lists the forms
+   (the join's unit 1b, then unit (E) here). That red is the truth: a sheet without the wash is text on the painting,
+   the owner's 2026-11-10 complaint. It is not a test to re-record.
+3. THE DRAFT'S AND THE FORGE'S EXISTING TESTS, named (run by name, list in the resume plan below):
+   `tests/ui/createModeAsksBeforeDiscard.test.jsx` (the ask before an unsaved draft, four arms), `tests/ui/anonPreGenLocked.test.jsx`
+   (the visitor's locked form), `tests/components/generateWizardFocus.test.jsx`, `tests/ui/generateWizard.smoke.test.jsx`,
+   `tests/ui/wizard.smoke.test.jsx`, `tests/ui/wizardBackOrigin.test.jsx`, `tests/components/refusalSaysItOnce.test.jsx`,
+   `tests/components/silentRefusalSurfaces.test.jsx`, `tests/components/dossierRegenerateRefusal.test.jsx`,
+   `tests/components/layeredConfigurationPanel.test.jsx`, `tests/components/characterPresetCard.test.jsx`,
+   `tests/components/customPopulationNoCap.test.jsx`, `tests/components/magicOneAnswer.test.jsx`.
+4. THE PINS AT THE BASE (44 files: every test under `tests/` that reads a file units (B) to (D) change, plus the recipe's,
+   the doors walker, the clash census and the two new): 2 failed | 405 passed | 2 skipped (409). The two reds are the
+   join's, not this lane's: `phoneChromeFloor.census.test.js` (rows waiting on the owner's signing) and
+   `siteCoherenceRatchet.test.js` C1 (the engine's terrain inventory, "desert|mountain-flank|ore: 14 → 15").
+5. WALKERS for the new test file: `negativeAssertionAnchor.walker.test.js` red at the base and the tip on the join's
+   washOutlines lines only (it names neither new file); `sovereigntyLightingContract.walker.test.js`'s estate count red
+   at the base (4177, banked 3996: the join's) and 4178 at the tip (+1, the census's own file); `sovereigntyKindPools`
+   green. Nothing re-recorded.
+
+### RESUME PLAN (for a successor, from this section alone)
+
+0. `cd` the lane; `npm ci` if `node_modules` is missing. The pins list:
+   `cat` the names in point 3 and 4 above, or rebuild it: every file `grep -rlE "GenerateWizard|ConfigurationPanel|CharacterPresetCard|ChangeModeBar|LayeredConfigurationPanel" tests`
+   plus `tests/components/doorSites.walker.test.js tests/lint/pageClashCensus.walker.test.js tests/design/siteGrammarSheet.test.js tests/design/contrast.test.js`.
+   Run them through `sh scripts/gate-tail.sh npx vitest run <files>` to a file; the base is "2 failed | 405 passed | 2 skipped".
+1. UNIT (B), THE FRAME (GenerateWizard.jsx's pre-generate branch, today lines 388-501; ChangeModeBar.jsx; a new
+   `src/styles/createForms.css`, every selector under `.sg`, with one arm in `tests/design/siteGrammarSheet.test.js`
+   (`breaches(css, '.sg')` equal `[]`)). The column `<div style={{maxWidth: PAGE_MAX ...}}>` becomes
+   `<div className="sg"><div className="sg-sheet">`; the mode bar is the sheet's first line, above the head: the crumb
+   "Create" first as the grammar's plain link (word, aria-label "Create, change mode" and `onChangeMode(null)` unchanged),
+   the "·" kept, then Basic and Advanced as `cr-chip`s inside the Segmented's own `role="group"` "Generation mode" with
+   `aria-pressed` (the census holds this). The head: `sg-head` with `h1` (ruling (1): "above the h1"; today PageHeader
+   `as="h2"`: check `getByRole('heading'` pins first) and `sg-deck` (both subtitles kept). The intro plate's CARD goes.
+   The error and the refusal as `sg-notice`; "Forge a draft" in `sg-actions` as the ONE gold `Button variant="primary"`
+   (ruling (7)); the line under it `cr-after` (no plate). Import `siteGrammar.css`, `siteWash.css` and the page's sheet in
+   GenerateWizard's module. Say every changed line of GenerateWizard.jsx in this section (another lane changes its
+   first-screen branch, lines 340-386). Gates: the pins list equal to the base but createHeadersOnPlates (red, point 2).
+2. UNIT (C): CharacterPresetCard.jsx's basic path: the chips as `cr-chip` (ink AND weight for the chosen, never a hue
+   alone; `aria-pressed` as today); then RULING (2) ALONE in one commit: the "✓ " off the chosen chip AND the "○ " off
+   "No. Historical mode" (ConfigurationPanel.jsx), the census's expectation re-recorded in that commit, old beside new.
+3. UNIT (D): LayeredConfigurationPanel.jsx's Foundations band (h2 "Foundations", its subtitle kept, the "1 · " ruled off by
+   ruling (5)? NO: ruling (5) keeps "Foundations" WITHOUT its number as the product's; check what prints today) and
+   ConfigurationPanel.jsx's grid as `cr-grid` of `sg-field`s (2 columns, 1 under 600 px). RULING (3) in its own commit,
+   red first: `HelpPopover` gains an optional `name` prop (aria-label `${label}: ${name || title || topic}`; every other
+   caller unchanged) and `Lbl` passes its printed label; the arm: every help mark's name equals "Help: " + the label the
+   field prints. RULING (4) in its own commit, red first: `Sel` takes the printed label as `ariaLabel` for Size, Trade
+   Route, Terrain, Cultural tradition, Age. The "?" INK is NOT this lane's (the shared controls' lane).
+4. UNIT (E): blocked on the join's 1b (see above). For the pictures: an uncommitted override (in `VIEW_GROUNDS` a
+   `generate` pages entry AND the flow guard opened, plus `create` in `WASH_NAMES` and the generator run), reverted
+   byte for byte after the shots.
+5. PICTURES (at most ten; Basic at 1440 and 390, base beside tip, the sample as a third panel in the first of each width;
+   the proof tool `docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs`, route `create-basic`), pushed
+   ALONE; the sha to the chair at once. Then the proofs of START-SITE-PAGE.txt and ruling (6)'s browser table (each
+   header, subtitle, label, help line against the darkest pixel behind it, 1440 and 390, floor 4.5).
+
+SITE-PAGE CREATE B STOP (B): unit (A) built and pushed; this seat's context would not carry unit (B) whole.

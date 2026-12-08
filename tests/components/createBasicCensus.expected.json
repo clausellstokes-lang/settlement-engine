@@ -1,0 +1,617 @@
+{
+ "_note": "The base's census (lane tip 1f8c5e289, the join be48e037e3 merged): taken through the real store by createBasicCensus.test.jsx; free = paid, desk = phone. part0/basic.md (ii).",
+ "folded": [
+  {
+   "kind": "button",
+   "name": "Create, change mode",
+   "text": "Create"
+  },
+  {
+   "kind": "button",
+   "name": "Basic",
+   "text": "Basic",
+   "pressed": "true"
+  },
+  {
+   "kind": "button",
+   "name": "Advanced",
+   "text": "Advanced",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "✓ Balanced",
+   "text": "✓ Balanced",
+   "pressed": "true"
+  },
+  {
+   "kind": "button",
+   "name": "Merchant Republic",
+   "text": "Merchant Republic",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Trade Crossroads",
+   "text": "Trade Crossroads",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Mining Colony",
+   "text": "Mining Colony",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Military Fortress",
+   "text": "Military Fortress",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Frontier Outpost",
+   "text": "Frontier Outpost",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Besieged Holdout",
+   "text": "Besieged Holdout",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Embattled: Creature Threat",
+   "text": "Embattled: Creature Threat",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Theocracy",
+   "text": "Theocracy",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Holy Sanctuary",
+   "text": "Holy Sanctuary",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Crusader Chapter",
+   "text": "Crusader Chapter",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Mage City",
+   "text": "Mage City",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Arcane Academy",
+   "text": "Arcane Academy",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Monster Hunters' Lodge",
+   "text": "Monster Hunters' Lodge",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Lawless Frontier",
+   "text": "Lawless Frontier",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Criminal Haven",
+   "text": "Criminal Haven",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Safe Province Capital",
+   "text": "Safe Province Capital",
+   "pressed": "false"
+  },
+  {
+   "kind": "input:text",
+   "name": "Settlement Name (optional)",
+   "value": "",
+   "placeholder": "Leave blank for a random name",
+   "maxLength": 25
+  },
+  {
+   "kind": "button",
+   "name": "Help: Settlement size",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Random",
+    "Thorpe (5–30)",
+    "Hamlet (20–100)",
+    "Village (75–400)",
+    "Town (300–2,500)",
+    "City (2,000–15,000)",
+    "Metropolis (15,000+)",
+    "Custom…"
+   ],
+   "value": "Random"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Trade Route",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Random",
+    "Road",
+    "River",
+    "Port",
+    "Crossroads",
+    "Isolated",
+    "Mountain Pass"
+   ],
+   "value": "Random"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Terrain",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Auto (from route)",
+    "Plains / Farmland",
+    "Forest / Woodland",
+    "Rolling Hills",
+    "River Valley",
+    "Coastal",
+    "Mountain",
+    "Desert / Arid"
+   ],
+   "value": "Auto (from route)"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Culture",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Random",
+    "Mixed",
+    "Germanic-inspired",
+    "Latin-inspired",
+    "Celtic-inspired",
+    "Arabic-inspired",
+    "Norse-inspired",
+    "Slavic-inspired",
+    "East-Asian-inspired",
+    "Mesoamerican-inspired",
+    "South-Asian-inspired",
+    "Steppe-inspired",
+    "Greek-inspired"
+   ],
+   "value": "Random"
+  },
+  {
+   "kind": "select",
+   "name": "Generated themes",
+   "options": [
+    "Heroic",
+    "Grounded",
+    "Grim",
+    "Custom boundaries"
+   ],
+   "value": "Grounded"
+  },
+  {
+   "kind": "button",
+   "name": "Help: settlement-age",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Random",
+    "Newly founded",
+    "Custom years"
+   ],
+   "value": "Random"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Monster Threat",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "Regional Threat",
+   "options": [
+    "Random",
+    "Safe Heartland",
+    "Active Frontier",
+    "Embattled Region"
+   ],
+   "value": "Random"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Magic Level",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "Magic in the World",
+   "options": [
+    "Yes. Magic exists",
+    "○ No. Historical mode"
+   ],
+   "value": "Yes. Magic exists"
+  },
+  {
+   "kind": "button",
+   "name": "Forge a draft",
+   "text": "Forge a draft"
+  }
+ ],
+ "unfolded": [
+  {
+   "kind": "button",
+   "name": "Create, change mode",
+   "text": "Create"
+  },
+  {
+   "kind": "button",
+   "name": "Basic",
+   "text": "Basic",
+   "pressed": "true"
+  },
+  {
+   "kind": "button",
+   "name": "Advanced",
+   "text": "Advanced",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "✓ Balanced",
+   "text": "✓ Balanced",
+   "pressed": "true"
+  },
+  {
+   "kind": "button",
+   "name": "Merchant Republic",
+   "text": "Merchant Republic",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Trade Crossroads",
+   "text": "Trade Crossroads",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Mining Colony",
+   "text": "Mining Colony",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Military Fortress",
+   "text": "Military Fortress",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Frontier Outpost",
+   "text": "Frontier Outpost",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Besieged Holdout",
+   "text": "Besieged Holdout",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Embattled: Creature Threat",
+   "text": "Embattled: Creature Threat",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Theocracy",
+   "text": "Theocracy",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Holy Sanctuary",
+   "text": "Holy Sanctuary",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Crusader Chapter",
+   "text": "Crusader Chapter",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Mage City",
+   "text": "Mage City",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Arcane Academy",
+   "text": "Arcane Academy",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Monster Hunters' Lodge",
+   "text": "Monster Hunters' Lodge",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Lawless Frontier",
+   "text": "Lawless Frontier",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Criminal Haven",
+   "text": "Criminal Haven",
+   "pressed": "false"
+  },
+  {
+   "kind": "button",
+   "name": "Safe Province Capital",
+   "text": "Safe Province Capital",
+   "pressed": "false"
+  },
+  {
+   "kind": "input:text",
+   "name": "Settlement Name (optional)",
+   "value": "",
+   "placeholder": "Leave blank for a random name",
+   "maxLength": 25
+  },
+  {
+   "kind": "button",
+   "name": "Help: Settlement size",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Random",
+    "Thorpe (5–30)",
+    "Hamlet (20–100)",
+    "Village (75–400)",
+    "Town (300–2,500)",
+    "City (2,000–15,000)",
+    "Metropolis (15,000+)",
+    "Custom…"
+   ],
+   "value": "Custom…"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Trade Route",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Random",
+    "Road",
+    "River",
+    "Port",
+    "Crossroads",
+    "Isolated",
+    "Mountain Pass"
+   ],
+   "value": "Random"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Terrain",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Auto (from route)",
+    "Plains / Farmland",
+    "Forest / Woodland",
+    "Rolling Hills",
+    "River Valley",
+    "Coastal",
+    "Mountain",
+    "Desert / Arid"
+   ],
+   "value": "Auto (from route)"
+  },
+  {
+   "kind": "input:number",
+   "name": "Custom Population",
+   "value": "1500"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Culture",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Random",
+    "Mixed",
+    "Germanic-inspired",
+    "Latin-inspired",
+    "Celtic-inspired",
+    "Arabic-inspired",
+    "Norse-inspired",
+    "Slavic-inspired",
+    "East-Asian-inspired",
+    "Mesoamerican-inspired",
+    "South-Asian-inspired",
+    "Steppe-inspired",
+    "Greek-inspired"
+   ],
+   "value": "Random"
+  },
+  {
+   "kind": "select",
+   "name": "Generated themes",
+   "options": [
+    "Heroic",
+    "Grounded",
+    "Grim",
+    "Custom boundaries"
+   ],
+   "value": "Custom boundaries"
+  },
+  {
+   "kind": "input:checkbox",
+   "name": "Allow generated human trafficking",
+   "checked": false
+  },
+  {
+   "kind": "input:checkbox",
+   "name": "Allow generated slavery and forced labour",
+   "checked": false
+  },
+  {
+   "kind": "input:checkbox",
+   "name": "Allow generated torture",
+   "checked": false
+  },
+  {
+   "kind": "input:checkbox",
+   "name": "Allow generated hard-drug trade and use",
+   "checked": true
+  },
+  {
+   "kind": "button",
+   "name": "Help: settlement-age",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "",
+   "options": [
+    "Random",
+    "Newly founded",
+    "Custom years"
+   ],
+   "value": "Custom years"
+  },
+  {
+   "kind": "input:number",
+   "name": "Custom years",
+   "value": "0"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Monster Threat",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "Regional Threat",
+   "options": [
+    "Random",
+    "Safe Heartland",
+    "Active Frontier",
+    "Embattled Region"
+   ],
+   "value": "Random"
+  },
+  {
+   "kind": "button",
+   "name": "Help: Magic Level",
+   "text": "?"
+  },
+  {
+   "kind": "select",
+   "name": "Magic in the World",
+   "options": [
+    "Yes. Magic exists",
+    "○ No. Historical mode"
+   ],
+   "value": "Yes. Magic exists"
+  },
+  {
+   "kind": "button",
+   "name": "Forge a draft",
+   "text": "Forge a draft"
+  }
+ ],
+ "request": {
+  "args": [
+   null,
+   {
+    "at": "generateWizard"
+   }
+  ],
+  "config": {
+   "settType": "city",
+   "population": 1500,
+   "tradeRouteAccess": "port",
+   "culture": "norse",
+   "contentProfile": "grim",
+   "contentBoundaries": null,
+   "settlementAgeMode": "new",
+   "settlementAgeYears": 0,
+   "monsterThreat": "plagued",
+   "priorityEconomy": 68,
+   "priorityMilitary": 72,
+   "priorityMagic": 0,
+   "priorityReligion": 35,
+   "priorityCriminal": 52,
+   "magicExists": false,
+   "nearbyResourcesRandom": true,
+   "nearbyResources": null,
+   "nearbyResourcesDepleted": [],
+   "nearbyResourcesState": {},
+   "selectedStresses": [],
+   "selectedStressesRandom": true,
+   "customName": "Ashford",
+   "customInstitutions": [],
+   "customResources": [],
+   "customTradeRoutes": [],
+   "powerDynamicsConfig": null,
+   "defenseScenarioConfig": null,
+   "terrainOverride": "coastal"
+  }
+ }
+}
