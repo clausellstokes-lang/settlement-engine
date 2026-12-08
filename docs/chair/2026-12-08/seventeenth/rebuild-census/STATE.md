@@ -93,4 +93,4 @@ A source census of text set under 14 px outside the dossier's directories (`cens
 None of T-2's test files is touched by this lane; no test was added (part 3 not started). `npx eslint` on `census.mjs` ran in the commit hook (lint-staged, `eslint --fix`): clean. The tool's own check: `agree` exit 0 (above).
 
 ## NEXT STEP
-Push; report part 1 to the chair; close `REBUILD-GUARD 2 STOP part 2`. A successor starts at part 2 with the command block above.
+CLOSED `REBUILD-GUARD 2 STOP part 2` at the chair's word (2026-12-08: the platform counted this seat's context at 205,000). Part 1 is at 7b500da59a. A successor starts at part 2 with the command block in part 1 (build, take twice, agree, trace), then part 3.
