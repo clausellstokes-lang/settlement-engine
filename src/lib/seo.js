@@ -91,7 +91,7 @@ export const VIEW_DESCRIPTIONS = {
   gallery:    'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
-  founders:   "The Founders' Hall: thirty chairs, given by invitation and never sold, to the people who carried SettlementForge before it could carry itself.",
+  founders:   "The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.",
   terms:      'The SettlementForge terms of service: your account, acceptable use, subscriptions, cancellation, and refunds.',
   privacy:    'The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-in, and how to request deletion.',
   // /refunds is a back-compat alias that renders the Terms "Refunds and

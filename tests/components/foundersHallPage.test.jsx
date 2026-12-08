@@ -62,6 +62,25 @@ describe('the pre-launch Hall (fail-closed, and still complete)', () => {
     expect(screen.getByRole('heading', { name: 'The Founders’ Covenant' })).toBeTruthy();
   });
 
+  // RULED-4 row HC4 (a builder's condition): the empty line and the count print only on the
+  // server's own answer. With no answer (no backend, an error, a malformed reply) the Hall
+  // cannot know how many chairs are held, so it prints no count and no "No chair has been
+  // taken yet", and the rest of the Hall still renders.
+  test('with no answer from the server: no count and no empty line, the Hall still renders', async () => {
+    vi.spyOn(hall, 'fetchFounderChairs').mockResolvedValue(null);
+    render(<FoundersHallPage onNavigate={() => {}} />);
+    await act(async () => { await Promise.resolve(); });
+    expect(screen.getByRole('heading', { name: /The Founders’ Hall/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'The Founders’ Covenant' })).toBeTruthy();
+    expect(document.body.textContent).not.toContain('No chair has been taken yet');
+    expect(document.body.textContent).not.toMatch(/chairs stand ready|chairs held/);
+  });
+
+  test('with an empty answer from the server: the empty line prints', async () => {
+    await renderHall([]);
+    expect(screen.getByText('No chair has been taken yet.')).toBeTruthy();
+  });
+
   test('ZERO UNFILLED CHAIRS reach the DOM — no vacant pedestals, ever', async () => {
     await renderHall([]);
     expect(screen.queryAllByRole('listitem')).toHaveLength(0);
@@ -89,8 +108,10 @@ describe('the pre-launch Hall (fail-closed, and still complete)', () => {
     // Non-vacuity: the page HAS text, and it says the things it should.
     expect(text.length).toBeGreaterThan(200);
     expect(text).toContain('by invitation');
-    expect(text).toContain('given, never sold');
-    expect(text).toContain('transferred'); // the DENIAL is present — the pin above is not blind to the word
+    // RULED-4 HC1, HC3: the Hall says a chair is not for sale; the denial of a transfer
+    // went with the pledge words, and the dead sentences above stay absent.
+    expect(text).toContain('are not for sale');
+    expect(text).toContain('Each is held by one founder');
   });
 });
 
@@ -246,7 +267,7 @@ describe('THE PRESENCE LAW (§5b) — both arms, one ledger fixture', () => {
   test('held < thirty ⇒ the Request control is PRESENT', async () => {
     await renderHall(fill(29));
     expect(screen.getByRole('heading', { name: 'Request a chair' })).toBeTruthy();
-    expect(screen.getByText(/Every letter is read/)).toBeTruthy();
+    expect(screen.getByText(/A letter may not be answered with a chair/)).toBeTruthy();
     expect(screen.queryByText(/The Hall is full/)).toBeNull();
   });
 
@@ -324,6 +345,6 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
       expect(text.includes(promise), `the letterbox promised "${promise}"`).toBe(false);
     }
     expect(text).toContain('may not be answered with a chair');
-    expect(text).toContain('every letter is read');
+    expect(text, 'RULED-4 HC6 cut this pledge').not.toContain('every letter is read');
   });
 });
