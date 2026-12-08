@@ -207,7 +207,9 @@ the DM Screen's subtitle (T-40), UNIT 4's measure.
 | unit | status | commit |
 |---|---|---|
 | 1 (both share doors closed: a link's page asks for no share) | BUILT, CONFIRMED | 5fd303f89c |
-| subtitle (T-40) | BUILT, CONFIRMED | this unit's commit |
+| subtitle (T-40) | BUILT, CONFIRMED | 11dd8e6a38 |
+| 5 (chair's message 19:49 UTC: `moduleScopeCwdRatchet`) | BUILT, CONFIRMED | this unit's commit |
+| 6 (chair's message: `observedShapeReaders`) | NEXT | |
 | 4 (measure only) | NEXT | |
 
 ## UNIT 1: BUILT
@@ -294,3 +296,13 @@ asked of the registry by the page's one question (`realmOpen`, UNIT 5's), no fla
 | row | old | new (the Realm closed) |
 |---|---|---|
 | the DM Screen's subtitle | "Your letter, your dossier, and the two faces of the table." | "Your dossier and the two faces of the table." (opened: the old line) |
+
+## UNIT 5 (the chair's added unit, from the join's gates): `moduleScopeCwdRatchet`: BUILT
+
+- RED FIRST (CONFIRMED): `tests/lint/moduleScopeCwdRatchet.test.js` by name at 11dd8e6a38: 1 failed, 5 passed of 6,
+  "tests/build: 30 module-scope working-directory roots, banked at 29".
+- CURE: `tests/build/accountGalleryLazy.test.js:22`, `const ROOT = process.cwd()` becomes the directory's own form,
+  `join(dirname(fileURLToPath(import.meta.url)), '../..')` (as `tests/build/arrowHeaderAssets.test.js:56`). Nothing
+  re-recorded.
+- AFTER (CONFIRMED): the walker 6 of 6; the test itself by name: 1 passed, 1 skipped (its BUILD arm runs only under
+  VERIFY_DIST=1 after a build, as on the base).
