@@ -440,4 +440,4 @@ if (isMain) {
     } else { process.stderr.write('usage: proofPages.mjs build|take|compare|list (see the header)\n'); process.exitCode = 2; }
   } catch (e) { process.stderr.write(`${e.stack || e}\n`); process.exitCode = 2; }
 }
-export { build, take, compare, ROOT };
+export { build, take, compare, ROOT, serve, CONFIGURED_ENV };
