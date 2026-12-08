@@ -1,3 +1,5 @@
+SITE-PAGE FOUNDERS 3 STOP <d, three proofs fail or differ: scroll at 390, print with backgrounds, one empty line of text> (seat start `git rev-parse HEAD` = 1fdeda6923e1aa15517cd181bb8b50618cc1e1d4)
+
 # SITE-PAGE FOUNDERS: STATE
 
 Seat: SITE-PAGE FOUNDERS of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Branch
@@ -374,3 +376,86 @@ STOPPED by SITE-PAGE FOUNDERS 2 at its context line (110,000 by its own estimate
 sent. Nothing of (d) has run; the join is not merged; the pictures are in the tree (the owner needs them).
 
 SITE-PAGE FOUNDERS 2 STOP <d, the proofs not begun>
+
+## SITE-PAGE FOUNDERS 3
+
+Seat start: `git rev-parse HEAD` = `1fdeda6923e1aa15517cd181bb8b50618cc1e1d4` (the expected tip; the local branch was at
+`a3dc68a866`, fast-forwarded to the remote's tip, no local change). This lane's one writer from 2026-12-08T21:53Z. Ruled
+and standing: the Hall on FLAT PAPER by its own rule, no wash, no listing on the ground; the dark alternative NOT built.
+
+### (d) EVERY PROOF, base `a3dc68a866` beside tip `1fdeda692` (code tip `bbca06466`) (CONFIRMED by the runs named)
+
+Builds: `proofPages.mjs build` on a base worktree at `a3dc68a866` and on this tree (both builds clean, the tree unchanged
+by the build). Served by `vite preview`: base e2e 4181, tip e2e 4182, base configured 4183, tip configured 4184.
+
+| Proof | Base `a3dc68a866` | Tip `1fdeda692` | Verdict |
+|---|---|---|---|
+| Proof tool (`proofPages.mjs take`, then `compare`), the fixed set | | create, compendium-entry, public-frame, pricing, terms: 0 pixels changed at 1440 and at 390, text equal, words equal; first-hundred also 0 pixels, text equal, 124 -> 124 | EQUAL TO THE PIXEL |
+| Proof tool, the Hall (no chair held: the e2e build has no backend) | 1440 height 1021; 390 height 1125 | 1440 height 1298, 1,451,424 px changed (77.653%); 390 height 1507, 524,285 px (89.205%); words 111 -> 111 at both; shell words 13 -> 13, 18 -> 18 | MOVED as ruled; TEXT NOT EQUAL BY THE TOOL: "-1 +0 lines" at both widths (FINDING 3) |
+| Text off the paper (`offPaperSheet.mjs`, root `.sg.sg-hall .sg-sheet`, tip e2e) | (no sheet) | 0 at 1440 (21 boxes, 21 measured, 2 screens); 0 at 390 (26, 26, 3 screens) | PASS |
+| Its plants (an injected stylesheet each; no file touched) | | 1440 `.sg.sg-hall .sg-head{transform:translateX(-400px)}`: 30,623 px off, 5 boxes; 390 `...{transform:translateY(-150px)}`: 12,574 px off, 2 boxes. (A first plant at 1440, -600px, moved the head off the screen: 16 of 21 boxes measured, 0 off; not a bite, replaced by -400px.) | THE MEASURE BITES |
+| Contrast, today (`pageMeasures.mjs`: every text line box against every third pixel under it, its worst) | 5.19 at 1440 (16 of 16 boxes) and at 390 (21 of 21) | 7.61 at 1440 (19 of 19) and at 390 (23 of 23) | PASS (floor 4.5) |
+| Contrast, three chairs held (`heldMeasures.mjs`, new in this lane's tools: the configured build, the call answered by the tests' fixture) | 4.63 at 1440 (30 of 30) and at 390 (35 of 35); words 138 | 6.57 at 1440 (33 of 33) and at 390 (37 of 37); words 133 | PASS. The 5 words fewer are the count of the cut fold's line "The roll, as a table" (INFERRED by the count, not read word by word) |
+| `tests/design/contrast.test.js` + `tests/lint/pageClashCensus.walker.test.js` by name | 82 of 82 | 82 of 82 | PASS |
+| Print, PDF as a browser prints by default (no background graphics), 1440 | 2 pages; no painting (seen) | 2 pages; no painting (seen): the sheet's words on white | PASS |
+| Print, the measure's worst case (`printMeasure.mjs`: background graphics on; share of main's box not paper) | 100% at 1440, 100% at 390 (the slab and the painting); PDF 2 pages each | 48.52% at 1440 (793,711 of 1,635,840 px), 21.69% at 390 (101,667 of 468,780); PDF 2 pages each | FAILS "a print shows no painting" in the worst case (FINDING 2) |
+| Scrolling, the share (below) | | | 1440 PASS; 390 FAILS (FINDING 1) |
+
+THE SCROLL PROOF, read as a share (the chair's rule of 21:55 UTC). `scrollCost.mjs`, 3 runs each, one series (22:00 to
+22:04 UTC): CPU slowed four times, 30 px a frame, three passes; a frame over 25 ms dropped. The base's Hall is shorter than
+two screens (1.1 at 1440, 1.3 at 390, `pageMeasures`), so the tip is held in shares against /terms and /pricing of the TIP
+build measured in the same series. Raster a frame = the run's raster ms divided by its frames.
+
+| Width | Page (build) | Dropped, runs 1 / 2 / 3 | Worst share | Raster a frame, runs 1 / 2 / 3 (ms) |
+|---|---|---|---|---|
+| 1440 | /founders (base) | 0 of 18, 0 of 18, 1 of 18 | 5.56% (1 of 18) | 12.117, 9.939, 11.783 |
+| 1440 | /founders (tip) | 1 of 45, 0 of 45, 0 of 45 | 2.22% (1 of 45) | 11.411, 12.118, 11.038 |
+| 1440 | /terms (tip) | 0 of 369, 3 of 369, 2 of 369 | 0.81% (3 of 369) | 15.154, 15.081, 15.953 |
+| 1440 | /pricing (tip) | 7 of 273, 3 of 273, 3 of 273 | 2.56% (7 of 273) | 15.866, 14.405, 16.026 |
+| 390 | /founders (base) | 0 of 33, 0 of 33, 0 of 33 | 0.00% (0 of 33) | 3.373, 3.558, 3.600 |
+| 390 | /founders (tip) | 0 of 72, 0 of 72, 1 of 72 | 1.39% (1 of 72) | 3.499, 3.904, 3.753 |
+| 390 | /terms (tip) | 1 of 510, 3 of 510, 0 of 510 | 0.59% (3 of 510) | 1.532, 1.604, 1.427 |
+| 390 | /pricing (tip) | 6 of 510, 3 of 510, 3 of 510 | 1.18% (6 of 510) | 4.969, 4.844, 4.937 |
+
+1440: the tip's worst 2.22% (1 of 45) is no more than the worse of /terms and /pricing, 2.56% (7 of 273): PASS. Raster a
+frame, worst tip 12.118 against worst base 12.117 (+0.01%): within a quarter.
+390: the tip's worst 1.39% (1 of 72) is MORE than the worse of /terms and /pricing, 1.18% (6 of 510): FAILS. Raster a
+frame, worst tip 3.904 against worst base 3.600 (+8.4%): within a quarter.
+
+### THE FINDINGS (a STOP: nothing loosened, nothing re-recorded, no run added; each for the chair's ruling)
+
+FINDING 1, THE SCROLL SHARE AT 390. One dropped frame of 72 in the third run (0 in the first two) puts the tip's worst share
+at 1.39% against the bar of 1.18% (6 of 510, /pricing). The rule fails as written. My read (vetoable, an inference): a
+single frame on a 72-frame run is the measure's grain (/terms on the same build swings 0 to 3 of 510 run to run), and the
+raster cost a frame is within 8.4% of the base; I do not re-run, because adding runs after a fail is the loosening the rule
+forbids. The chair's to rule: accept on these figures, or order a fresh series of a stated size for all four rows.
+FINDING 2, THE PRINT WITH BACKGROUND GRAPHICS ON. By the browser's default print, no painting (seen, both trees). With
+background graphics on (the measure's worst case), the full painting round the sheet prints: 48.52% of main's box at 1440,
+21.69% at 390 (base 100% / 100%: worse there). The First Hundred passes this measure (0.71%) because the wash hides its
+painting in print; the Hall takes no wash by ruling, and no rule of its own hides the painting in print. Curing it would be
+a layout rule of the Hall's own (e.g. the page's painting set to none under `@media print`), which this seat may not add
+("YOU CHANGE NO LAYOUT"). The chair's to rule: accept (the default print is clean; base was worse), or seat that rule.
+FINDING 3, ONE EMPTY LINE IN THE PROOF TOOL'S TEXT. At both widths the Hall's text loses one empty line after "BY
+INVITATION, I-XXX": the kicker was a `<p>` and is the grammar's `div.sg-kicker` (built by SITE-PAGE FOUNDERS 2, layout
+`991ca76eeb`), and a reader's text puts a blank line after a paragraph and not after a block. EVERY CHARACTER IS EQUAL
+(checked: the two texts equal with empty lines set aside, and equal with all spaces and line ends set aside, at both
+widths); words 111 -> 111. STATE did not list it as ruled. The chair's to rule: accept as layout (my recommendation), or
+order the kicker a paragraph (a layout change).
+
+### RESUME PLAN FOR A SUCCESSOR (from the chair's ruling on the three findings)
+
+The runs' folders and logs are in this seat's scratchpad only; every figure is in the tables above. To rebuild: base worktree
+at `a3dc68a866` (`git worktree add --detach ../fbase a3dc68a866`, link node_modules), `proofPages.mjs build` both, serve
+the e2e and configured builds as above. Then, by the ruling: (1) if a fresh scroll series is ordered, run it as ordered,
+all four rows; (2) if a print rule is seated, a new seat builds it and re-runs (d) whole; (3) then (e): merge
+`lane/fourth-join-2026-12-06`, the guards by name on the merged tree (`foundersHallGrammar`, `foundersHallPage`,
+`foundersHall` lib, `hallWordsPin`, `uiA11yContract.walker`, and STATE's named pins), a red alike on the join's tip named
+with its count on both; (f) the pictures out in a commit of their own (`81236896b` keeps them), STATE's first line
+`SITE-PAGE FOUNDERS 3 BUILT <sha>`, the closing section for the owner (veto rows old beside new with wave; figures moved).
+
+## NEXT STEP
+
+STOPPED by SITE-PAGE FOUNDERS 3 at (d) with its figures: three findings for the chair's ruling. (e) and (f) not begun; the
+join not merged; the pictures still in the tree.
+
+SITE-PAGE FOUNDERS 3 STOP <d, three findings for the chair>
