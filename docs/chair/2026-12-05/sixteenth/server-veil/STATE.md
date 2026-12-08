@@ -880,3 +880,31 @@ GROWTH = median at 570 / median at 64; the guarantee reads tip growth / 216 grow
    `sh scripts/gate-tail.sh npx vitest run tests/security/servedReadCost.pglite.test.js tests/security/servedVeilHelperGrants.pglite.test.js tests/security/hiddenPowerAnyCase.pglite.test.js tests/lint/migrationSearchPathPin.test.js`.
 2. UNITS H, I AND J: NOT STARTED. Their particulars came by the chair's message (rule 13) and are in no pushed file; the
    successor takes them from the chair. Order as the chair gave it: I, then J, then H's measure and its stop.
+
+
+# SERVER-VEIL 10 (seat of the seventeenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over 1f6f38b3424bc0e417c87692711fa91e252ad8d3, CONFIRMED by `git rev-parse HEAD`; opened 2026-12-08)
+
+The sections above stand as written. This seat's ONE UNIT (the chair's ruling T-38, a guarantee of unit H): A SERVED STRING
+CARRIES NO REFERENCE TO A THING THE SERVED RECORD DOES NOT KEEP, on both sides by one rule. Its particulars came by the
+chair's message (rule 13) and are in no pushed file. Times and counts are of LOCAL PGlite chains in this container, never of
+the live site. CONFIRMED = executed here.
+
+## H0, MEASURE FIRST (written 2026-12-08 at the push of this section; CONFIRMED; the chain at the base, hosted defaults)
+A reference here is a token of the tokenizer's one pattern (`src/lib/entityRefTokenizer.js`: an entity or pronoun link,
+an id and a display half). Records of this seat's own making, narrated shares (the narrated-share flag on): 40 records that
+hide a power; their 40 shown twins (the same record, nothing hidden); 20 records that hide nothing whose narration names a
+power that was then removed from the narrated record. Every string of every answer scanned, each reference's id judged
+by the client's own index of the record served (`dossier/entityLinks.js :: buildDossierEntityIndex`), by home:
+
+| road (as served, then the page's record at rest) | references | ids the served record keeps no entity of |
+|---|---|---|
+| the gallery dossier (visitor), the party link (visitor), the import (signed in) | 46 each, all at `thesis` | 46 each, in 40 of 40 records |
+| the page's record at rest, gallery and party link | 46 each, at `settlement.thesis` | 46 each, in 40 of 40 records |
+| the shown twins, every road above | 46 each | 0 (served whole; their links resolve) |
+| the records that hide nothing, an entity removed, every road above | 20 each | 20 each, in 20 of 20 records |
+| a shared map's member page; the row's other columns | 0 (the map serves the record, not the narration) | 0 |
+
+The other homes a narration fills (the per-tab notes, a person's short goal) are cut by the projection's allowlists on both
+sides: no reference stands in them on any road. AFTER THE RULE (to be shown at the cure): an unkept reference is served as its
+display half, then masked as text; on the records that hide nothing, the 20 removed entities' references print their display
+half (the page already printed that half, an unresolved id prints as plain text).
