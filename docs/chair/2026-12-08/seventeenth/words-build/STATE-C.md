@@ -246,3 +246,20 @@ the readers (`grep -rln` of the changed files' names under `tests`), red first b
 gates again, and the close.
 
 ALSO LEFT: the proof tool's run (COMMON-REBUILD point 9) when REBUILD-GUARD 1's tool has joined; the two asks above.
+
+### C2-2. The presumed-things walker (T-31 by message), CONFIRMED
+
+`tests/lint/presumedThings.walker.test.js` run by name at the seat's base (b58a9d915): RED, 2 arms. Fresh hits, all
+"house: library": X2 (AccountDataPrivacySection), LD2 (AvailableAtLaunchDialog), D6 (DmScreen), F11 (CampaignFolder),
+N8 (DestroySettlementControl), each a line that names the site's own Library page (case (ii)); and
+`src/components/generate/PlaceInRegionCard.jsx` "No campaigns yet. Create one in the Library, then return here.", which
+came with the doors' 7a0b0c124a, stands in the fourth join's base e5ce0621e7 with no row there, and is no file of this
+lane: THE BASE'S RED, not banked here. Stale rows: DmScreen 2999d5f98d5744b9, DestroySettlementControl c7bddc311f4de38c,
+SampleDashboard feb39e6fa6d31abd (V5's old line).
+DONE: the two reasons appended as the last two keys of `reasons`, in the ruled order and texts; the three stale rows out
+by `node scripts/presumed-things-door.mjs --shrink` ("removed 3 stale rows"); the five lines banked BY HAND under
+`after-base: site-library-2026-12` by `node docs/chair/2026-12-08/seventeenth/words-build/tools/presumedHandBankC.mjs
+'after-base: site-library-2026-12' <list.tsv>` (each list line must match exactly one fresh hit). The pins file's
+`HAND_BANKED` lists the rows; an arm asserts the register's rows under each reason, in those files, equal it.
+After: the walker red by ONE arm, ONE hit, the base's PlaceInRegionCard line; no stale row. The reason
+`after-base: words-2026-12` has no row yet and the walker does not red on it.

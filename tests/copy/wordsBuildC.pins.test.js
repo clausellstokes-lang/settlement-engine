@@ -120,3 +120,35 @@ describe('WORDS-BUILD C: every ruled row it built stands in the source', () => {
     });
   }
 });
+
+/**
+ * The presumed-things walker's rows this lane wrote BY HAND (the seventeenth chair's ruling T-31): per reason, the
+ * file and the hash of each row. The register's rows under that reason, in the files this list names, equal the list.
+ * `after-base: words-2026-12`: a ruled rewording naming the same thing as its shrunk row (file, thing, old hash, new
+ * hash in STATE-C.md). `after-base: site-library-2026-12`: a line that names the site's own Library page.
+ * @type {Record<string, Array<[file: string, thing: string, hash: string]>>}
+ */
+export const HAND_BANKED = {
+  'after-base: site-library-2026-12': [
+    ['src/components/account/AccountDataPrivacySection.jsx', 'house: library', '91bcd9571c79f9cb'],
+    ['src/components/primitives/AvailableAtLaunchDialog.jsx', 'house: library', '07a3472be8c7d003'],
+    ['src/components/screen/DmScreen.jsx', 'house: library', '6b4073c49958532e'],
+    ['src/components/settlements/CampaignFolder.jsx', 'house: library', 'fe1ffd9e6115b12f'],
+    ['src/components/settlements/DestroySettlementControl.jsx', 'house: library', '78021194a1fc27e8'],
+  ],
+  'after-base: words-2026-12': [],
+};
+
+describe('WORDS-BUILD C: the walker rows it banked by hand are exactly its list', () => {
+  const reg = JSON.parse(read('tests/lint/presumedThings.widened.register.json'));
+  for (const [reason, rows] of Object.entries(HAND_BANKED)) {
+    test(reason, () => {
+      expect(reg.reasons[reason], `${reason}: the reason is missing`).toBeTypeOf('string');
+      const files = new Set(rows.map((r) => r[0]));
+      const banked = Object.entries(reg.arm1)
+        .filter(([f]) => files.has(f))
+        .flatMap(([f, list]) => list.filter((r) => r[1] === reason).map((r) => [f, r[0], r[3]]));
+      expect(banked.map((r) => r.join('\t')).sort()).toEqual(rows.map((r) => r.join('\t')).sort());
+    });
+  }
+});
