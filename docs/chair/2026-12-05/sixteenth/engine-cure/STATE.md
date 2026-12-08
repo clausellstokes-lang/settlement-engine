@@ -949,3 +949,124 @@ while the banner shows; a successor builds B3 by that ruling with its two arms a
 Checked against the words rules by the copy tests at 454a365ce1 (`errorCopyBaseline`, `voiceMechanics`,
 `localeParity`, `proseLeak`, `composedProseSeams`, `wordsBuildC.pins`, `styleLaw`): green. The new banner row is not in
 the tree, so no copy test has read it.
+
+## ENGINE-CURE 8: seat started
+
+- `git rev-parse HEAD` at the start: 2179aceaf458b8205c2411aeb46ce06258e1d36c (the container's clone stood at
+  37afa816; fast-forwarded to the remote lane tip, nothing local lost). Written 2026-12-08 22:06 UTC.
+- Seat: ENGINE-CURE 8, a builder of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3), the lane's one writer.
+  Unit B3-1 (the banner: one sentence, no test of state), then unit B3-2 (does a saved town come loose from its save).
+
+## ENGINE-CURE 8: UNIT B3-1, THE BANNER. BUILT.
+
+### Every clause re-run on this tree first (CONFIRMED by execution, 2026-12-08 22:00 UTC, at 2179aceaf4)
+`evictionDraft.measure.mjs`, `b3Draft.measure.mjs` (vitest, the tools config) and `signInRoads.measure.mjs` (the
+pre-installed Chromium, `PW_CHROMIUM=/opt/pw-browsers/chromium`):
+| Clause | Measure | Holds? |
+|---|---|---|
+| Signed out because your account signed in on another device. | the banner shows only on `evictSession` | yes |
+| Anything on this page that is not saved yet is kept only while this page stays open. | after SIGNED_OUT the made, unsaved settlement stays in the editor; a staged edit on a saved one stays in memory; the persisted blob carries neither (`anonDraft` null, no settlement key), so a page loaded again has neither | yes (see the note) |
+| To keep it, sign in again here with your password, | password in the same tab: no reload, SIGNED_IN heard, the settlement kept | yes |
+| or open an emailed sign-in link in another tab. | the link in another tab: this tab not reloaded, hears SIGNED_IN, keeps it | yes |
+| Any other way of signing in reloads this page and loses it. | a provider's redirect (1 reload) and the link in this tab (2 reloads): the in-memory marker lost | yes |
+NOTE, for the chair: the settings of the form (filled, not forged) ARE carried by the persisted blob and survive a
+reload. They are saved to this browser, so I read them as saved and the clause as true; if the chair reads a filled
+form as "not saved yet", the clause overstates the loss for it (the safe direction: nothing is lost that it says is
+kept). A staged edit KEPT across the password sign-in is on screen but does not reach its save: unit B3-2.
+
+### What changed
+- `src/components/SessionEvictedBanner.jsx`: the sentence, to the character as ruled; a header paragraph naming
+  why it reads nothing but the eviction flag. The New control is not touched.
+- `tests/ui/sessionEvictedBannerOneSentence.test.jsx` (new): RED FIRST at 2179aceaf4 (4 of 5 red: each sentence arm;
+  the source arm green, today's banner already reads only the flag). Arms: the sentence whole over a draft, a
+  saved town with nothing staged, a saved town with a staged edit, no settlement; and the source's one store read
+  is `s.sessionEvicted` (no `getState`, no settlement field named).
+- Re-pointed (found by search for "on this page is kept"): `tests/copy/wordsBuildC.pins.test.js` row SE1 and
+  `tests/store/sessionEvictionWorkKept.test.js` (its header and describe text only; its assertions unchanged).
+
+### Plants (`tools/plants-ec8.mjs`, each restored byte for byte; CONFIRMED)
+| Plant | Fault | Reds |
+|---|---|---|
+| E-37 | the banner chooses its words by a draft test (settlement, no save id) | the draft arm; the source arm |
+| E-38 | the sentence loses its last clause | all four sentence arms |
+| E-39 | the banner reads the save id with no visible effect | the source arm |
+
+### Gates (CONFIRMED, by name)
+`sessionEvictedBannerOneSentence`, `wordsBuildC.pins`, `sessionEvictionWorkKept`, `lucideTotality`: 187 of 187.
+The copy tests: `composedProseSeams`, `copy`, `localeParity`, `proseLeak`, `spellBreakCensus`, `voiceMechanics`,
+`guidanceRegistry.walker`, `dialogExit.walker`, `errorCopyBaseline`, `styleLaw.walker`, `ui/dialogExit`,
+`sessionEvictionLifecycle.pin`: 173 of 173 (which of them read a literal in a component was not established).
+
+## ENGINE-CURE 8: UNIT B3-2, DOES A SAVED TOWN COME LOOSE FROM ITS SAVE? MEASURED: IT DOES (a defect). NOT BUILT: `STOP B3-2` (the seat's context line)
+
+### The measure (CONFIRMED by execution, `tools/b3Resign.measure.mjs`, new, 2026-12-08 22:03 UTC)
+The real store and its own auth listener; the auth service stood in for; the save service's write methods wrapped
+to record each write and its row (they still run, local mode). A saved town opened by `hydrateFromSave`, a
+`rename-npc` staged, then `evictSession`, SIGNED_OUT, SIGNED_IN by the SAME account; then the Library's list
+(`setSavedSettlements`) as its hydration would; then a commit; then a fresh edit staged and committed.
+| | Control (no eviction) | Eviction, same account by password, same tab |
+|---|---|---|
+| (i) `activeSaveId` after SIGNED_IN | the save's id | NULL (and still null after the Library lists the save) |
+| (iii) the rename staged before | commit applied; two writes to the save | commit answers `empty`; not on screen; stays in memory under owner `save:<id>`, unselectable; nothing said |
+| (ii) an edit made after | staged under `save:<id>`; two writes to the save | staged under `draft:<settlement id>`; applied on screen; NO write to the save |
+The one save left on that page is "Save to Library": `SaveToLibraryButton.jsx` calls `savesService.save`
+unconditionally, an insert (`supabaseSave`): a second row. That step is read from the code, not executed.
+
+### The cure, as ruled, for a successor (NOT BUILT)
+- Where: `src/store/authSlice.js`. In the SIGNED_OUT branch of the listener, when `sessionEvicted` is up and BEFORE
+  `clearAuth`, remember in a module variable (memory only) `{ userId: auth.user.id, saveId: activeSaveId }` if both
+  are set. In the SIGNED_IN branch, if `user.id === remembered.userId` and the editor still holds a settlement with
+  `activeSaveId == null`, set `activeSaveId = remembered.saveId` DIRECTLY (not by `setActiveSaveId`:
+  `bindActiveSaveId` would treat it as a draft becoming a save and move a draft timeline onto the row), then drop
+  the memory. The staged edits' owner key `save:<id>` then matches again, so they go on.
+- Drops the memory: a SIGNED_IN by any other account (before anything else in that branch); `authSignOut` (the
+  person asked); leaving the town (`setSettlement`, `clearSettlement`, `hydrateFromSave`, a new generation): one
+  exported `forgetEvictedSave()` called from each, or the SIGNED_IN check that the settlement on screen is the
+  same object the memory was taken with.
+- Arms owed (each with a plant): same account gets its save back and the staged rename commits to it; another
+  account: `activeSaveId` stays null and NO write names the first account's save (the cross-account arm: the
+  write recorder above, every call's row and owner); a sign-out asked for drops it; leaving the town drops it.
+- The three stops, as I read the design: nothing written to storage (a module variable); nothing on the server;
+  the other account's sign-in drops the memory before `activeSaveId` could be set, which the cross-account arm
+  must show.
+- Open for the successor: whether the Library's own hydration after the sign-in, or the detail view
+  (`SettlementDetail.jsx`, which binds the live settlement only when `activeSaveId` equals its `saveId`), needs
+  anything more once the id is back; measure with the tool above after the cure.
+
+### Not built, named for the owner (as ENGINE-CURE 7 named them)
+- Keeping a made, unsaved settlement across a sign-in that reloads the page: a new stored shape, the owner's.
+- A committed write still in the durable outbox at the eviction: not measured.
+- THE SURVEYOR'S DOOR'S DEBT (ENGINE-CURE 6): the derive road takes neither B1 nor B2 while its door is closed.
+
+## ENGINE-CURE 8: CLOSE. `ENGINE-CURE 8 STOP B3-2`
+B3-1 built (the commit that carries this line). B3-2 measured, a defect, not built: the cure needs a seat with room
+for its five arms and plants. NEXT: a successor builds B3-2 from the design above, red first.
+
+### For the reader seat: the lane's units, whole
+| Unit | Commit | Guarantee | Arms, by file | Plants |
+|---|---|---|---|---|
+| A | 1050feee45 (ENGINE-CURE 3 parts 1 and 4: 4988fdcd6, 37afa8169) | every failure of a section re-roll through the service is said, and nothing is written | `tests/lib/engineRemoteRegenSectionSaid.test.js`, `tests/lib/engineRemoteRegenSection.test.js` | E-20 to E-29 (`plants-ec3.mjs`, `plants-ec4.mjs`) |
+| B1 | 6135766f3a | a refusal marked as a superseded session hands the page to the eviction banner | `tests/lib/engineSessionSuperseded.test.js`, `tests/ui/homeHeroEngineRefusal.test.jsx` | `plants-ec5.mjs` |
+| B2 | d412ecb23f | a refusal marked as an inactive account says so on the forge and each re-roll | `tests/lib/engineAccountInactive.test.js` | E-34 to E-36 (`plants-ec5-b2.mjs`) |
+| B3-1 | this close's commit | the eviction banner says one sentence in every state and reads nothing but the eviction flag | `tests/ui/sessionEvictedBannerOneSentence.test.jsx` | E-37 to E-39 (`plants-ec8.mjs`) |
+| B3-2 | not built (this seat's STOP) | a saved town gets its save back when the same account signs in again in the tab | none yet | none yet |
+| C | 640430d22f | a caller with no account is counted once, an IPv6 caller by its network | `tests/build/engineGenerateCallerBucket.test.js`; the `rate:` arms of `supabase/functions/engine-generate/index.test.ts` | `plants-ec4.mjs` |
+| D | a13fed4da9 | the function's header names everything the function keeps or prints | none (ENGINE-CURE 4 unit D) | none |
+| merge | 454a365ce1 | the release candidate be48e037e3 merged; every arm and plant re-run | as above | E-20 to E-36 |
+TESTS WHOSE TEXT THIS SEAT EDITED (each guarantee before and after, word for word):
+- `tests/copy/wordsBuildC.pins.test.js`, row SE1. Before: the banner holds "another device. Your work on this page
+  is kept." and not "another device. Your work is saved.". After: the banner holds "Anything on this page that is
+  not saved yet is kept only while this page stays open." and not "another device. Your work is saved.".
+- `tests/store/sessionEvictionWorkKept.test.js`. Before: "SE1: the work on the page is kept through eviction and a
+  new sign-in". After: "SE1 (B3-1): the work on the page is kept through eviction and a sign-in in the same tab".
+  Its assertions are unchanged; its header now quotes the new sentence's keeping clauses.
+
+### For the owner: every sentence the lane changes or adds (old beside new; each the owner's to veto)
+| Where | Old (rubric / body) | New (rubric / body) |
+|---|---|---|
+| a re-roll refused for its size | nothing said | Too large to reroll / This settlement is too large for the forge to reroll, so it is unchanged. A second reroll meets the same limit. |
+| any other failed re-roll through the service | nothing said; for a server failure or a dropped connection: Forge unreachable / The forge could not be reached, so no settlement was made. Check your connection, then forge again. | Reroll failed / The forge could not reroll that section, so the settlement is unchanged. Try once more. |
+| the forge, an account not active | Generation failed / The forge stalled before your settlement took shape. Try once more. | Account not active / The forge needs an active account, so no settlement was made. |
+| a re-roll, an account not active | Reroll failed / The forge could not reroll that section, so the settlement is unchanged. Try once more. | Account not active / The forge needs an active account, so the settlement is unchanged. |
+| a superseded session, forge or re-roll | that road's own failure sentence (advising a retry) | the eviction banner |
+| the eviction banner: SE1 (the words lane's row) and its NEW row (B3-1, ruled by the chair), every state | SE1: Signed out because your account signed in on another device. Your work on this page is kept. Sign in again to continue. | Signed out because your account signed in on another device. Anything on this page that is not saved yet is kept only while this page stays open. To keep it, sign in again here with your password, or open an emailed sign-in link in another tab. Any other way of signing in reloads this page and loses it. |
