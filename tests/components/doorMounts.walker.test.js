@@ -69,12 +69,22 @@ describe('the doors walker', () => {
     expect(CLOSED_DOORS.every((d) => Object.values(DOOR).includes(d))).toBe(true);
   });
 
-  test.each(Object.entries(MOUNTS))('door %s has its mount: it asks the registry and mounts the door', (door, files) => {
-    for (const rel of files) {
-      const src = read(rel);
-      expect(asks(src, door), `${rel} asks doorClosed(DOOR.${KEY[door]})`).toBe(true);
-      expect(src.includes(`<UnderDevelopment door={DOOR.${KEY[door]}}`), `${rel} mounts the door`).toBe(true);
+  test('every door has its mount: it asks the registry and mounts the door', () => {
+    // One plain test over the rows (the lighting walker's prescription for a table-driven test):
+    // every row is checked and every failing door is named, never only the first.
+    const problems = [];
+    let checked = 0;
+    for (const [door, files] of Object.entries(MOUNTS)) {
+      if (files.length === 0) problems.push(`door ${door}: no mount file listed`);
+      for (const rel of files) {
+        const src = read(rel);
+        checked += 1;
+        if (!asks(src, door)) problems.push(`door ${door}: ${rel} does not ask doorClosed(DOOR.${KEY[door]})`);
+        if (!src.includes(`<UnderDevelopment door={DOOR.${KEY[door]}}`)) problems.push(`door ${door}: ${rel} does not mount the door`);
+      }
     }
+    expect(checked, 'every listed mount file was read').toBe(Object.values(MOUNTS).flat().length);
+    expect(problems, 'each door asks the registry and mounts the door in its page\'s place').toEqual([]);
   });
 
   test('every render site of a closed page sits in a file that asks the registry for its door', () => {
@@ -108,19 +118,42 @@ describe('the doors walker', () => {
 
   test('the registry is code: a leaf that reads no environment, global, address or storage', () => {
     const src = read('src/lib/underDevelopment.js');
+    expect(src).toMatch(/export function doorClosed\(name\) \{\s*return CLOSED_DOORS\.includes\(name\);/);
+    // anchored: the same source is read live one line up (the registry's one question, its body whole)
     expect(src).not.toMatch(/\bimport\b/);
+    // anchored: the same source is read live two assertions up (the registry's one question, its body whole)
     expect(src).not.toMatch(/import\.meta|process\.env|window|globalThis|localStorage|sessionStorage|location|document/);
   });
 
   test('the door imports no closed feature and stays a leaf', () => {
     const src = read('src/components/UnderDevelopment.jsx');
     const imports = [...src.matchAll(/from\s+'([^']+)'/g)].map((m) => m[1]).sort();
-    expect(imports).toEqual(['../copy/index.js', './primitives/Page.jsx', './theme.js']);
+    expect(imports).toEqual([
+      '../copy/index.js', '../hooks/useIsMobile.js', './doorLetteringOutline.js', './primitives/Page.jsx', './theme.js', 'react',
+    ]);
+  });
+
+  test("the lettering's outlines are data, imported by the door alone (so they ride only the door's lazy chunk)", () => {
+    const outline = read('src/components/doorLetteringOutline.js');
+    expect(outline).toMatch(/export const DOOR_LETTERING_VIEWBOX = '0 0 18036 1474';\s*export const DOOR_LETTERING_PATH =/);
+    // anchored: the same source is read live one line up (both of its exports, in order)
+    expect(outline).not.toMatch(/\bimport\b/);
+    const importers = [];
+    const walk = (dir) => {
+      for (const name of readdirSync(join(ROOT, dir))) {
+        const rel = `${dir}/${name}`;
+        if (statSync(join(ROOT, rel)).isDirectory()) walk(rel);
+        else if (/\.(?:js|jsx|mjs|ts|tsx)$/.test(name) && /doorLetteringOutline/.test(read(rel))) importers.push(rel);
+      }
+    };
+    walk('src');
+    expect(importers).toEqual(['src/components/UnderDevelopment.jsx']);
   });
 
   test('the eager shell takes the door lazily', () => {
     const src = read('src/AppViews.jsx');
     expect(src).toMatch(/const UnderDevelopment = lazy\(\(\) => import\('\.\/components\/UnderDevelopment\.jsx'\)\)/);
+    // anchored: the same source is shown one line up to take the door by its lazy import
     expect(src).not.toMatch(/import UnderDevelopment from/);
   });
 });

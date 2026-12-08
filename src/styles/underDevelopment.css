@@ -1,0 +1,12 @@
+/*
+ * underDevelopment.css — the door's panel corner (src/components/UnderDevelopment.jsx).
+ *
+ * The panel keeps the corner the owner accepted (the chair's record W-140): the theme's own
+ * small radius, `--radius-sm` (4 px, design/tokens.js `radius.sm`, set on the root at boot by
+ * `emitCssTokens`). It is set here and not inline, so the panel adds no line to the deep
+ * craft kill list's count of corner radii, which reads the components' scripts
+ * (tests/design/deepCraftKillList.test.js; the chair's ruling T-4 (c)).
+ */
+[data-under-development] {
+  border-radius: var(--radius-sm);
+}

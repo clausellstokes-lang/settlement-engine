@@ -1745,6 +1745,10 @@
       "kind": "rationale",
       "ref": "pglite-executed"
     },
+    "tests/security/accountShareEnd.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-executed"
+    },
     "tests/security/accountStatusDirectWrites.pglite.test.js": {
       "kind": "rationale",
       "ref": "pglite-executed"
