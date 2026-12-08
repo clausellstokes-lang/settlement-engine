@@ -17,7 +17,8 @@ import { institutionDisplayName } from '../../domain/display/institutionDisplayN
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { useDeskFloor } from '../../design/deskFloor.js';
+import { chromeFontSize, proseFontSize, deskWorkingSize } from '../../design/proseScale.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
@@ -124,6 +125,7 @@ export function EconomyTab() {
 
 export function PowerTab_({ search='' }) {
   const mobile = useIsMobile();
+  const deskFloor = useDeskFloor();
   const cats = ['All', ...CD.archetypes.categories];
   const [cat, setCat] = useState('All');
   // Dead-first-click guard: a routed global-search jump (search prop present)
@@ -135,13 +137,13 @@ export function PowerTab_({ search='' }) {
   const effectiveCat = search ? 'All' : cat;
   const filtered = CD.archetypes.entries.filter(a => (effectiveCat==='All'||a.cat===effectiveCat) && (!search||a.name.toLowerCase().includes(search)||a.desc.toLowerCase().includes(search)));
   return <>
-    <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>Archetypes are never picked: no single slider names one, and an archetype appears only once several world inputs have settled far enough into the shape it needs. A power's strength starts from the institutions it holds, then rises or falls with how the public sees the ruling seat.</p>
+    <p style={{ fontSize:deskWorkingSize(FS.sm, deskFloor), color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>Archetypes are never picked: no single slider names one, and an archetype appears only once several world inputs have settled far enough into the shape it needs. A power's strength starts from the institutions it holds, then rises or falls with how the public sees the ruling seat.</p>
     <div style={{ display:'flex', gap:5, flexWrap:'wrap', marginBottom:12 }}>
       {cats.map(c => <Button key={c} onClick={() => setCat(c)} variant={effectiveCat===c?'primary':'ghost'} size="sm" aria-pressed={effectiveCat===c}>{c}</Button>)}
     </div>
     {filtered.length === 0 ? (
       <div style={{ padding:'20px 16px', textAlign:'center' }}>
-        <div style={{ fontSize:FS.sm, color:BODY, marginBottom:10 }}>No archetypes match the current filter.</div>
+        <div style={{ fontSize:deskWorkingSize(FS.sm, deskFloor), color:BODY, marginBottom:10 }}>No archetypes match the current filter.</div>
         <Button onClick={() => setCat('All')} variant="secondary" size="sm">Clear filter</Button>
       </div>
     ) : (
@@ -149,11 +151,11 @@ export function PowerTab_({ search='' }) {
       {filtered.map(a => (
         <div key={a.name} style={{ border:`1px solid ${BOR}`, borderLeft:`3px solid ${CAT_COLORS[a.cat]||GOLD}`, padding:'10px 12px' }}>
           <div style={{ display:'flex', alignItems:'center', gap:6, marginBottom:4 }}>
-            <span style={{ fontFamily:serif_, fontSize:FS.md, fontWeight:700, color:INK, flex:1 }}>{a.name}</span>
+            <span style={{ fontFamily:serif_, fontSize:deskWorkingSize(FS.md, deskFloor), fontWeight:700, color:INK, flex:1 }}>{a.name}</span>
             <Tag label={a.cat} color={CAT_COLORS[a.cat]||GOLD}/>
           </div>
-          <div style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUT, fontStyle:'italic', marginBottom:4 }}>{a.cond}</div>
-          <div style={{ fontSize: proseFontSize(FS['11.5'], mobile), color:SEC, lineHeight:1.5 }}>{a.desc}</div>
+          <div style={{ fontSize:deskWorkingSize(chromeFontSize(FS.xxs, mobile), deskFloor), color:MUT, fontStyle:'italic', marginBottom:4 }}>{a.cond}</div>
+          <div style={{ fontSize: deskWorkingSize(proseFontSize(FS['11.5'], mobile), deskFloor), color:SEC, lineHeight:1.5 }}>{a.desc}</div>
         </div>))}
     </div>
     )}
@@ -164,16 +166,16 @@ export function PowerTab_({ search='' }) {
         <BandLadder key={l.id} concept={l.concept} blurb={l.blurb} levels={l.levels} accent={CAT_COLORS.Criminal} />))}
     </div>
     <SectionHeading id="factions" accent={INK}>Kinds of power</SectionHeading>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>A power's category, not its name, decides its kind. These drive coup logic, power profiles, NPC roles, and event responses.</p>
+    <p style={{ fontSize:deskWorkingSize(proseFontSize(FS.xs, mobile), deskFloor), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>A power's category, not its name, decides its kind. These drive coup logic, power profiles, NPC roles, and event responses.</p>
     {CD.factionArchetypes.map((f)=>(<Row key={f.id} label={f.label} lw={110}>{f.reading}</Row>))}
     <SectionHeading accent={INK}>Governance stability</SectionHeading>
     {CD.governance.labels.map((g)=>(<Row key={g.label} label={g.label} lw={130}>{g.reading}</Row>))}
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'8px 0 0' }}>{CD.governance.note}</p>
+    <p style={{ fontSize:deskWorkingSize(proseFontSize(FS.xs, mobile), deskFloor), color:MUT, fontStyle:'italic', margin:'8px 0 0' }}>{CD.governance.note}</p>
     <SectionHeading accent={INK}>How power changes hands</SectionHeading>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>{CD.powerStructure.note}</p>
+    <p style={{ fontSize:deskWorkingSize(proseFontSize(FS.xs, mobile), deskFloor), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>{CD.powerStructure.note}</p>
     {CD.powerStructure.transferCauses.map((c)=>(<Row key={c.id} label={c.label} lw={130}>{c.reading}</Row>))}
     <SectionHeading accent={INK}>How corruption moves</SectionHeading>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:SEC, lineHeight:1.55, margin:'0 0 8px' }}>{CD.corruption.note}</p>
+    <p style={{ fontSize:deskWorkingSize(proseFontSize(FS.xs, mobile), deskFloor), color:SEC, lineHeight:1.55, margin:'0 0 8px' }}>{CD.corruption.note}</p>
     {CD.corruption.vectors.map((v)=>(<Row key={v.label} label={v.label} lw={130}>{v.reading}</Row>))}
   </>;
 }

@@ -105,3 +105,30 @@ export function chromeFontSize(desktopSize, mobile) {
   if (!mobile) return desktopSize;
   return desktopSize < PHONE_CHROME_FLOOR ? PHONE_CHROME_FLOOR : desktopSize;
 }
+
+/**
+ * ⭐ WAVE 2 OF THE SITE'S REBUILD — THE DESK FLOORS (the owner's item 5; the seventeenth
+ * chair's rulings T-38 and T-41). At desk width working text (a row, a control's label, a
+ * paragraph of a working page) has a floor of 14 px and a mark (a badge, a chip, a tag, a
+ * count, an eyebrow) one of 12 px. The phone's two floors above do not move.
+ *
+ * They act only where `desk` is true, which `useDeskFloor()` (`./deskFloor.js`) answers:
+ * inside a page family that has taken the floor AND at desk width. Flag off, both are the
+ * identity, so a site answers exactly what it answered before. Each site wraps its present
+ * expression WHOLE, as the outermost call, so a phone helper inside still does its work
+ * at phone width and a size computed by arithmetic is floored as the number it comes to.
+ */
+export const DESK_WORKING_FLOOR = 14;
+export const DESK_MARK_FLOOR = 12;
+
+/** @param {number} size the size the site sets today @param {boolean} desk `useDeskFloor()` */
+export function deskWorkingSize(size, desk) {
+  if (!desk) return size;
+  return size < DESK_WORKING_FLOOR ? DESK_WORKING_FLOOR : size;
+}
+
+/** @param {number} size the size the site sets today @param {boolean} desk `useDeskFloor()` */
+export function deskMarkSize(size, desk) {
+  if (!desk) return size;
+  return size < DESK_MARK_FLOOR ? DESK_MARK_FLOOR : size;
+}

@@ -15,7 +15,8 @@ import { slug } from './registrySlug.js';
 import { sectionSlugForTab } from '../../lib/compendiumSections.js';
 import { compareCodepoint } from '../../domain/deterministicSort.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { useDeskFloor } from '../../design/deskFloor.js';
+import { chromeFontSize, deskMarkSize } from '../../design/proseScale.js';
 import { color } from '../../design/tokens.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 
@@ -69,6 +70,7 @@ const LAUNCH_SCRIM = `color-mix(in srgb, ${color['launch-900']} 86%, transparent
  */
 export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLocked = false }) {
   const mobile = useIsMobile();
+  const deskFloor = useDeskFloor();
   return (
     <nav aria-label="Compendium sections">
       <ul data-compendium-grid="" style={{ listStyle:'none', margin:0, padding:0, display:'grid',
@@ -90,7 +92,7 @@ export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLoc
                   style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', zIndex:0 }} />
                 <span aria-hidden="true" style={{ position:'absolute', inset:0, background: locked ? LAUNCH_SCRIM : SCRIM, zIndex:0 }} />
                 {kicker && !mobile && (
-                  <span data-tile-kicker="" style={{ position:'relative', zIndex:1, fontFamily:sans, fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700,
+                  <span data-tile-kicker="" style={{ position:'relative', zIndex:1, fontFamily:sans, fontSize:deskMarkSize(chromeFontSize(FS.xxs, mobile), deskFloor), fontWeight:700,
                     letterSpacing:'0.08em', textTransform:'uppercase', color:GOLD_B }}>{kicker}</span>
                 )}
                 {/* On a phone the count takes its own line, so a long name ("Institutions") wraps

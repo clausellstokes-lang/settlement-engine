@@ -2,7 +2,8 @@ import { Children, isValidElement } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { chromeFontSize, deskWorkingSize } from '../../design/proseScale.js';
+import { useDeskFloor } from '../../design/deskFloor.js';
 import {
   AMBER, AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG, FS,
   GOLD, GOLD_SOFT, GOLD_TXT, GREEN, GREEN_BG, INK, RED, RED_BG, R, SECOND, SP,
@@ -158,6 +159,7 @@ export default function Button({
   // unchanged: the existing SIZES.minHeight (sm 32 / md 40 / lg 44) win there.
   // Reads the ONE shared reactive flag, so a rotate past 640 re-floors live.
   const isMobile = useIsMobile();
+  const deskFloor = useDeskFloor();
   const minHeight = isMobile ? Math.max(s.minHeight, 44) : s.minHeight;
   const inert = disabled || busy;
   // Icons-off everywhere but the Realm map (IconsContext). The busy spinner is
@@ -192,7 +194,7 @@ export default function Button({
         '--sf-btn-bg': v.bg,
         color: v.fg,
         fontFamily: sans,
-        fontSize: chromeFontSize(s.fontSize, isMobile),
+        fontSize: deskWorkingSize(chromeFontSize(s.fontSize, isMobile), deskFloor),
         fontWeight: 800,
         cursor: inert ? 'not-allowed' : 'pointer',
         opacity: inert ? 0.62 : 1, // a launch-locked control is re-set to 1 below: the register IS its state

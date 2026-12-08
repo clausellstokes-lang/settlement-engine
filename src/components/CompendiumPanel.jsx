@@ -8,6 +8,7 @@ import Page from './primitives/Page.jsx';
 import PageHeader from './primitives/PageHeader.jsx';
 import DesktopOnlyGate from './primitives/DesktopOnlyGate.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
+import { DeskFloor } from '../design/deskFloor.js';
 import { navigate } from '../hooks/useRoute.js';
 import { purchasesOpen } from '../lib/launchGate.js';
 import { useStore } from '../store/index.js';
@@ -419,7 +420,10 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
 
   // Standalone page identity: the canonical Page frame + PageHeader. The landing keeps
   // the compendium's kicker, title and subtitle; a section page names its section.
+  // WAVE 2, the type floor (T-41): the Compendium is the first family to take the desk
+  // floor; every sized site under it reads `useDeskFloor()` (design/deskFloor.js).
   return (
+    <DeskFloor>
     <Page>
       {back}
       {section ? (
@@ -433,5 +437,6 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       )}
       {panel}
     </Page>
+    </DeskFloor>
   );
 }
