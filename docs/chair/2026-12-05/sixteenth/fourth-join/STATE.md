@@ -789,3 +789,14 @@ CONFIRMED.
 |---|---|---|---|---|
 | SITE-GROUND close (STATE only) | site-ground @ **04e83c59b6** (one commit atop 947dc07ca: its unit 4, the scroll cost and the sizes for the owner, PASSED by the chair's ruling) | **e1532ffb32** | none; 1 file, the lane's STATE, +52 lines | `phoneChromeFloor.census` by name: 1/9 red, the same 17 rows; none newly moved |
 CONFIRMED.
+
+### UNIT (4): LANE C'S CURE (the chair's message of 22:00Z; written 22:00Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 22:00:35Z) |
+|---|---|---|---|---|
+| WORDS-BUILD C3 | words-build-c @ **8fb1044f0c** (= its remote tip) | **c3cda67b38** | 2, both append-only, both sides kept (the join's first): manifest (the join's three rows and the lane's `wordsBuildC.pins` row; parses), sweep (the join's 169, 169, 170 and the lane's 169; `bash -n` clean; a THIRD comment "169", NAMED, not renumbered). Merge tree = `git merge-tree` but for the six marker lines | 9 files by name, 256 passed, 1 failed (257); 8 of 9 green |
+- **`negativeAssertionAnchor.walker` 9 of 9, GREEN**: none of lane C's five remain, and nothing else (the ground's went at unit (2)). The walker is green on the join.
+- **`mutationCoverageManifest` 10 of 10, GREEN**: TOTALITY green (`wordsBuildC.pins` has its row; `siteGrammarSheet`'s came at unit (2)).
+- **`wordsBuildC.pins` 169 of 169**, green. **The copy ceiling**: `copy.test.js` 26 of 26, and the walker's inventory-honesty arm green with its
+  frozen ceiling 3, so 3 of 3. The lane's four other files green: `accountMenuRows` 24, `accountSeatTransferPanelSilent` 2, `phantomQuota` 7, `rootCardProduction` 1.
+- `phoneChromeFloor.census` 1/9: the same 17 rows; /account 107 beside 103 unchanged; none newly moved.
+CONFIRMED.
