@@ -22,6 +22,31 @@ player view can print (both sides hand the page no sentence). CONFIRMED.
   (the arm alone, by name: 734 said lines in the player view); restored, sha256 equal. CONFIRMED.
 - What else the measure found, off the voices' road, went to the chair by message; nothing is built for it.
 
+### (ii) UNIT B: RULING 4, UNIT 7b, FORM (a): THE NUMBER RULE'S ARM CAN RED (written 2026-12-08 23:55 UTC)
+THE FORM, AS RULED: the arm's corpus gains CONSTRUCTED FAULT ROWS in its own fixture (never in product data): a real record with
+one figure added under a key a players' row keeps (a power's kind), in each shape the rule walks (an object's own value; inside
+a nested object; inside a list that is not a face's positions), each on two records, run on every road. The arm also holds the
+exemption's edge: on the owner's opted-in full share the face's list of positions survives whole, and a list that is not a
+face's positions is still emptied. Nothing in `src/` changes.
+| arm (`tests/security/playersRowsCarryOnlyPrintedShare.test.js`) | base a85181584 | tip | word |
+|---|---|---|---|
+| every players' record the re-take returns, the fault rows among them: no row carries a figure but its printed share | (the fault rows are new) | green | CONFIRMED |
+| the exemption's edge (new) | (new) | green | CONFIRMED |
+| the file | 7 passed (read with plant #175 in; the file is unchanged since e9f84bc7d) | 8 passed (scratch worktree of the tip, the file copied in) | CONFIRMED |
+- Plant #175 (`printedFigures.js`, the rule switched off inside a kept key: `out[k] = x`): GREEN on the arm without the fault rows
+  (7 of 7, at the tip), RED with them (2: the arm and the edge); restored, sha256 equal. Plant #176 (the exemption widened to every
+  list of the kind): red, 2 (the arm and the edge); restored, sha256 equal. Both run in a scratch worktree of the tip. CONFIRMED.
+- No test file is added, so the estate's file count is as FIGURES 10 left it: named, not re-recorded.
+
+### What changed, file by file (FIGURES 11)
+- `tests/security/powerFaceOnShare.test.jsx`: the block "(V) widened: the player view's voices", one arm (unit A).
+- `tests/security/playersRowsCarryOnlyPrintedShare.test.js`: the fault rows and the exemption's edge (unit B).
+
+### FIGURES 11 BUILT (closed 2026-12-08 23:55 UTC)
+Units A and B are built and pushed. Plants used: #174, #175, #176; the next free is #177. Not started, as ruled: unit 7d. The
+reds alike at the base on the files reading `publicSafe.js` and `printedFigures.js` stay named, not chased. One find off the
+voices' road went to the chair by message; nothing is built for it until the chair rules.
+
 ## FIGURES 10: THE CHAIR'S RULINGS 2, 3 AND 4 (THE VEILED RECORD BY ITS CLASS; A THIRD TABLE; 7b), from 5d9114c850 on 2026-12-08 (opened 21:10 UTC)
 HEAD taken: `git rev-parse HEAD` = 5d9114c85035705f63a73e2accdd86068bb8b71c (fast-forwarded from f1c9f785c9, the expected tip).
 Setup: `npm ci` (exit 0). Rulings 2, 3 and 4 reached this seat by its prompt; their particulars stay out of this file (rule 13).

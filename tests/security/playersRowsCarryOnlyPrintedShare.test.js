@@ -117,6 +117,23 @@ function figuresBesides(row, printedKey) {
   return out;
 }
 
+/**
+ * CONSTRUCTED FAULT ROWS (FIGURES unit 7b, form (a), the chair's ruling 4): a real record with one figure added under a key
+ * a players' row keeps (a power's kind), in each shape the number rule walks, so the rule switched off inside a kept key reds
+ * the arm. Built in this fixture alone, never in product data. The key names carry no token the sanitizer strips.
+ */
+const FAULT_SHAPES = Object.freeze({
+  'an object\'s own value': (kind) => ({ ...kind, figuresFaultOwn: 7 }),
+  'inside a nested object': (kind) => ({ ...kind, figuresFaultNested: { figure: 7 } }),
+  'inside a list that is not a face\'s positions': (kind) => ({ ...kind, figuresFaultList: [7] }),
+});
+/** The first power a players' page prints, on a copy. @param {any} s @returns {{ t: any, f: any }} */
+function printedPowerOf(s) {
+  const t = structuredClone(s);
+  const f = powersOf(t).find((x) => x && typeof x === 'object' && x.hidden !== true && !isVeiledPower(x) && x.isGoverning !== true);
+  return { t, f };
+}
+
 /** Every road that hands a players' record through the re-take, for one town. */
 function runRoads(seed, s) {
   const row = (data, dm = false) => ({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data, gallery_share_dm: dm });
@@ -164,10 +181,43 @@ describe('a players\' income row and power row carry no figure but the share the
         for (const r of powersOf(rec)) { if (!r || typeof r !== 'object') continue; powerRows += 1; const f = figuresBesides(r, 'power'); if (f.length) bad.push(`${seed} #${k} power "${r.faction}": ${f.join(', ')}`); }
       });
     }
+    // the constructed fault rows (unit 7b): each shape on a real record, the faulted row printed on the roads it reaches
+    let faults = 0;
+    for (const [shape, add] of Object.entries(FAULT_SHAPES)) for (const { seed, s } of TOWNS.filter((x) => printedPowerOf(x.s).f).slice(0, 2)) {
+      const { t, f } = printedPowerOf(s);
+      f.kind = add(f.kind ?? {});
+      RETURNED.length = 0;
+      runRoads(`${seed}-fault`, t);
+      if (RETURNED.some((rec) => powersOf(rec).some((r) => r?.faction === f.faction && r.kind))) faults += 1;
+      RETURNED.forEach((rec, k) => {
+        for (const r of powersOf(rec)) { if (!r || typeof r !== 'object') continue; const fig = figuresBesides(r, 'power'); if (fig.length) bad.push(`${seed} (fault, ${shape}) #${k} power "${r.faction}": ${fig.join(', ')}`); }
+      });
+    }
     expect(records).toBeGreaterThan(TOWNS.length * 6);
     expect(incomeRows).toBeGreaterThan(500);
     expect(powerRows).toBeGreaterThan(500);
     expect(withheldIncome, 'towns whose players\' page withholds an income row (the arm bites on them)').toBeGreaterThan(0);
+    expect(faults, 'fault rows, each shape on two records, whose faulted row a players\' record prints').toBe(Object.keys(FAULT_SHAPES).length * 2);
+    expect(bad.slice(0, 20)).toEqual([]);
+  }, 1800000);
+
+  test('the exemption\'s edge: on the owner\'s opted-in full share the face\'s list of positions survives whole, and a list that is not a face\'s positions is still emptied', () => {
+    const bad = [];
+    let witnesses = 0;
+    for (const { seed, s } of TOWNS.filter((x) => printedPowerOf(x.s).f).slice(0, 6)) {
+      const { t, f } = printedPowerOf(s);
+      f.kind = { ...(f.kind ?? {}), dmFace: [0, 2], figuresFaultList: [7] };
+      RETURNED.length = 0;
+      atRestDossier({ id: seed, public_slug: seed, name: t.name, tier: t.tier, data: t, gallery_share_dm: true });
+      const rows = RETURNED.flatMap((rec) => powersOf(rec).filter((r) => r?.faction === f.faction));
+      if (!rows.length) continue;
+      witnesses += 1;
+      for (const r of rows) {
+        if (JSON.stringify(r.kind?.dmFace) !== JSON.stringify([0, 2])) bad.push(`${seed} "${f.faction}": the face's positions are ${JSON.stringify(r.kind?.dmFace)}`);
+        if (JSON.stringify(r.kind?.figuresFaultList) !== '[]') bad.push(`${seed} "${f.faction}": the other list is ${JSON.stringify(r.kind?.figuresFaultList)}`);
+      }
+    }
+    expect(witnesses, 'full shares that print the power given the face and the other list').toBeGreaterThan(2);
     expect(bad.slice(0, 20)).toEqual([]);
   }, 1800000);
 
