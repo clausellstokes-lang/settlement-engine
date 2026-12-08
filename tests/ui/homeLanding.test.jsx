@@ -655,3 +655,24 @@ describe('HomeLanding: pale text on paper takes the secondary ink (site-page lan
     expect(screen.getByText(landing.realm.derivedLine).style.color).toBe('var(--oc-ink-secondary)');
   });
 });
+
+describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the phone (site-page landing step 6, 2026-12-08)', () => {
+  const px = (el) => { const m = /^([\d.]+)px$/.exec(el.style.fontSize || ''); return m ? Number(m[1]) : null; };
+  // A door's mark keeps the face its lane built (the doors' marks stay): its own wrapper is not the landing's type.
+  const isMarkWrapper = (el) => el.matches('[data-under-development-mark]') || (el.children.length === 1 && el.firstElementChild.matches('[data-under-development-mark]'));
+  test('desk: every inline size on the landing is 14 px or more', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    const small = [...container.querySelectorAll('*')].filter((el) => px(el) !== null && px(el) < 14 && !isMarkWrapper(el))
+      .map((el) => `${el.style.fontSize} "${el.textContent.slice(0, 30)}"`);
+    expect(small).toEqual([]);
+  });
+  test('phone: the first screen keeps its sizes, none under 12', () => {
+    const { container } = renderLanding({ isMobile: true });
+    const sizes = [...container.querySelectorAll('*')].map(px).filter((n) => n !== null);
+    expect(sizes.length).toBeGreaterThan(3);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(12);
+    expect(screen.getByText(landing.hero.reassure).style.fontSize).toBe('12px');
+  });
+});

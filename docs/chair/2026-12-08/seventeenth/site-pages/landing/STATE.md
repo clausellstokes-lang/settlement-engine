@@ -972,3 +972,15 @@ What: every note the landing set in `MUTED` (#9C8068, "chrome only", under AA on
 Guard: new describe in `tests/ui/homeLanding.test.jsx` (no element of the five stops is coloured #9C8068; the derived line is the secondary ink). On 6fbd84e61: red. Tip: green. Plant (`FoundingWorlds`' landing note ink back to `MUTED`): 1 red; restored, sha256 equal (6c31b75034d94d2a).
 
 FOR THE OWNER (step 5): "The small grey notes in the cards are a darker brown, easier to read."
+
+### Step 6, NOTHING UNDER 14 PX AT A DESK (built)
+
+What: at desk width every text of the landing's own is 14 px or more. The hero (desk only; the phone keeps 12 for the free line and 13 for its buttons): the free line 12 to 14 (the "Credit pricing" link inherits it), the two hero buttons 13 to 14, the scroll cue 11 to 14. The below-fold (desk only): every `FS.xs` (11), `FS.sm` (12), `FS.md` (13) and `FS['12.5']` of `LandingBelowFold.jsx` (13 sites) and `LandingArtifacts.jsx` (19 sites, in place) set to `FS['14']`, and its own buttons ("Forge this exact town", "Narrate", each tile's "Open", the closer's "Forge your first settlement") given `fontSize: 14` through the primitive's `style`. `FoundingWorlds.jsx` on the landing's face only: its lead, the towns' names, the tier line, the teaser, the tags and the Visit buttons at 14 (the census-visible `chromeFontSize`/`proseFontSize` calls kept as they are, the landing's size spread after them, so `publicChromeFloor`'s roster stays chrome 2, prose 1). LEFT AT THEIR SIZE: the waypoint's door mark wrapper (12, the doors' own face; the mark on the Cartographer line inherits its line's 14); the refusal notices' shared part (`ClerkNote`, ruling 2: not this lane's; not drawn at rest); "See Cartographer" and its pill (withheld while the Realm's door is closed; a selling control). `HomeLanding.jsx` no longer imports `useIsMobile` or `chromeFontSize` (its one use was the desk-only cue).
+
+Guard: new describe in `tests/ui/homeLanding.test.jsx`: desk, every inline size on the landing at 14 or more (a door's mark wrapper excepted); phone, the first screen none under 12 and the free line still 12 (a hold). On 6fbd84e61: the desk arm red (87 sizes under 14), the phone arm green. Tip: green. Plant (the free line's desk size back to 12): 1 red; restored, sha256 equal (97eab43710ae2c17).
+
+CENSUS: `phoneChromeFloor.census` `/home` floored 8 to 7 (the cue), re-recorded (a fall, banked; FOR THE OWNER: old 8, new 7); `/home` bare 19 holds; ruled 2 (step 4's) holds. `publicChromeFloor.census` roster for `FoundingWorlds.jsx` unchanged (chrome 2, prose 1): green.
+
+Gates by name (38 files: step 4's thirty, every test that names `HomeLanding`, `phoneChromeFloor.census`): green but the base's reds (`landingFixtureForgeRoad` (a)(b), `proseNumerics`, `phoneChromeFloor.census` on its other rows).
+
+FOR THE OWNER (step 6): "All the small print along the road (labels, tags, the grey notes, the buttons) is a size larger at a desk; nothing is tiny any more. On a phone the first screen is as it was."

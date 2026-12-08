@@ -86,7 +86,7 @@ const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, f
 const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xl, lineHeight: 1.65, color: BODY };
 const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, padding: '28px 30px' };
 const capsLink = {
-  fontFamily: sans, fontSize: FS.sm, fontWeight: 800, letterSpacing: '0.04em',
+  fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.04em',
   textTransform: 'uppercase', color: GOLD_TXT,
 };
 
@@ -116,7 +116,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
       }} />
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span style={{
-          fontFamily: MONO, fontSize: FS.xs, letterSpacing: '0.12em', textTransform: 'uppercase',
+          fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
           color: BODY, background: CARD, border: `1px solid ${BORDER}`,
           padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
         }}>
@@ -124,7 +124,7 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
         </span>
         {goldPill && (
           <span style={{
-            fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em',
+            fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em',
             textTransform: 'uppercase', color: BODY, background: CARD,
             border: `1px solid ${BORDER}`, padding: '4px 12px',
             whiteSpace: 'nowrap', lineHeight: 1.4,
@@ -343,7 +343,7 @@ function GalleryCards({ onNavigate }) {
             backgroundSize: 'cover', backgroundPosition: 'center',
           }}>
             <span style={{
-              position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
+              position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
               letterSpacing: '0.05em', textTransform: 'uppercase', color: PARCH_100,
               background: 'rgba(27,20,8,0.6)', padding: '2px 8px',
             }}>{tile.tier}</span>
@@ -354,14 +354,14 @@ function GalleryCards({ onNavigate }) {
             }}>{tile.name}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, padding: '7px 14px', minHeight: 52 }}>
-            <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECONDARY_INK }}>
+            <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECONDARY_INK }}>
               {tl('commons.votes', { n: tile.netVotes ?? 0 })}
             </span>
-            <span style={{ marginLeft: 'auto', fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: SECOND }}>
+            <span style={{ marginLeft: 'auto', fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>
               {tile.population ?? ''}
             </span>
             {/* Real tile → a real route (§3.8): the gallery detail view. */}
-            <Button variant="secondary" size="sm" onClick={() => onNavigate('gallery', { params: { slug: tile.slug } })}>
+            <Button variant="secondary" size="sm" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('gallery', { params: { slug: tile.slug } })}>
               {tl('commons.open')}
             </Button>
           </div>
@@ -397,7 +397,7 @@ function FounderSeatLine() {
   const remaining = seats?.remaining;
   return (
     <div style={{
-      marginTop: SP.sm, fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
+      marginTop: SP.sm, fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
       letterSpacing: '0.06em', textTransform: 'uppercase', color: GOLD_TXT,
     }}>
       {typeof remaining === 'number'
@@ -468,7 +468,7 @@ function TierStrip() {
                 the tier's accent. Founder reads "By invitation" and is therefore
                 deliberately NOT gold: it is not a purchasable premium segment. */}
             <span style={{
-              fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
+              fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
             }}>
               {String(tier.badge).split(' · ').map((seg, i) => (
                 <span key={seg}>
@@ -480,7 +480,7 @@ function TierStrip() {
               ))}
             </span>
           </div>
-          <div style={{ fontFamily: sans, fontSize: FS.md, fontWeight: 600, lineHeight: 1.55, color: BODY }}>
+          <div style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 600, lineHeight: 1.55, color: BODY }}>
             {withTierMark(tier.name, fillTierBody(tier.body))}
           </div>
           {tier.seatLive && <FounderSeatLine />}
@@ -539,10 +539,10 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 top, one at the end), so the promise and its disclosure now stand
                 as one block — which is what they always were. Always visible: no
                 cap, no state, no hover, same understated idiom as §03's aiNote. */}
-            <p style={{ margin: 0, fontFamily: sans, fontSize: FS.sm, fontWeight: 800, color: SECOND }}>
+            <p style={{ margin: 0, fontFamily: sans, fontSize: FS['14'], fontWeight: 800, color: SECOND }}>
               {tl('forge.micro')}
             </p>
-            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>
+            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
               {tl('forge.ceiling')}
             </p>
           </div>
@@ -585,7 +585,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             <h2 id="sf-voice-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('voice.h2')}</h2>
             <p style={{ ...proseStyle, margin: 0 }}>{tl('voice.body')}</p>
             {/* AI disclosure: upfront, deliberately understated (owner). */}
-            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>
+            <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>
               {tl('voice.aiNote')}
             </p>
           </div>
@@ -641,7 +641,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                   {tl('realm.cta')}
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
-                <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
+                <span style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
               </div>
             )}
           </div>
@@ -688,7 +688,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
+            <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
           </div>
         </div>
         <TierStrip />

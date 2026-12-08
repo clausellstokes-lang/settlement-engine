@@ -39,8 +39,6 @@ import Button from './primitives/Button.jsx';
 import { PARCH, PARCH_100, GOLD, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
-import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize } from '../design/proseScale.js';
 import { NAV } from '../lib/routes.js';
 
 // The Library's name as the header's station prints it (site defects B, P29).
@@ -50,6 +48,8 @@ const LIBRARY_LABEL = NAV.find(n => n.id === 'settlements')?.label;
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
 
 // The pointer to prices beside the free line: a text link in the free line's own voice.
+// Desk type (site-page landing step 6, 2026-12-08): nothing under 14 px at desk width; the phone keeps its sizes.
+const DESK_TYPE = { fontSize: FS['14'] };
 const PRICE_LINK = {
   display: 'inline', minHeight: 0, padding: 0, border: 0, verticalAlign: 'baseline',
   fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit', color: 'inherit',
@@ -81,7 +81,6 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
   // pattern — landing_funnel_used feature:'view', once per session, via the
   // lazy helper (lib/landingFunnelAnalytics.js). This LANDS the previously
   // dormant Funnel.welcomeView seam.
-  const mobile = useIsMobile();
   useEffect(() => {
     trackLandingView();
   }, []);
@@ -152,7 +151,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             {tl('hero.sub')}
           </p>
           <div style={{ display: 'flex', gap: SP.md, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')}>
+            <Button variant="primary" size="lg" onClick={() => onNavigate('generate')} style={isMobile ? undefined : DESK_TYPE}>
               {tl('hero.cta')}
             </Button>
             {/* Sign in — the app's dark-hero ghost treatment (translucent cream
@@ -168,12 +167,13 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
               style={{
                 background: 'rgba(251,245,230,0.1)', color: PARCH_100,
                 borderColor: isMobile ? 'rgba(232,217,176,0.7)' : 'rgba(232,217,176,0.45)',
+                ...(isMobile ? null : DESK_TYPE),
               }}
             >
               {signedIn ? LIBRARY_LABEL : tl('hero.signin')}
             </Button>
           </div>
-          <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
+          <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: isMobile ? FS.sm : FS['14'], fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
             {tl('hero.reassure')}{' '}
             {/* THE PAGE'S POINTER TO PRICES, BESIDE THE FREE LINE (sample 6, roadmap 4.A Add 2;
                 ruled by the seventeenth chair, 2026-12-08, question 7): both widths, in the free
@@ -206,7 +206,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             style={{ marginTop: 'auto', paddingTop: SP.xxl, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textDecoration: 'none' }}
           >
             <span style={{
-              fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase',
+              fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase',
               color: 'rgba(251,245,230,0.65)', whiteSpace: 'nowrap',
             }}>
               {tl('hero.scrollCue')}

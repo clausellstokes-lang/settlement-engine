@@ -392,7 +392,8 @@ const ROUTE_BASELINE = Object.freeze({
   // `floored` -1 on the three, 625 -> 624, 870 -> 869, 670 -> 669; `bare` unmoved; re-measured by this census.
   '/create':                { roots: 1, files: 162, floored: 624, ruled: 5, bare: 97, owner: 'lane 28 — the create page + the tier picker' },
   // /home ruled 4 -> 2 (SITE-PAGE LANDING 3, 2026-12-08): the landing stopped drawing the shared StateBadge and Badge.
-  '/home':                  { roots: 1, files: 19, floored: 8, ruled: 2, bare: 19, owner: 'lane 28 — the landing' },
+  // /home floored 8 -> 7 (the same seat, step 6): the hero's scroll cue (desk only) is set at 14, no longer floored.
+  '/home':                  { roots: 1, files: 19, floored: 7, ruled: 2, bare: 19, owner: 'lane 28 — the landing' },
   // The Realm lazily mounts the create flow's ClerkNote for its one advisory
   // line, so lane 28's file lands on a route it does not own. One site.
   // ⭐ RE-MEASURED AT THE TRAIN TIP (2026-09-23, the chair; U25): /realm and /map floored 484 -> 485 —
