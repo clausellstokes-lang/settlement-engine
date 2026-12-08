@@ -178,6 +178,16 @@ chunk at rest; the Library fetches two small realm chunks.
 - The doors' walkers were accepted (W-136, W-137, W-150, W-161) without W-124's walkers' rule being
   planted against them; on these plants they do not meet it (4).
 
+## RUN TIMES (for a successor re-running any part; this container, 4 cores)
+
+The draw harness about 25 s per mode (three modes); the builders' test files by name under 1 min; the
+pglite chain scenario under 1 min; the 54 plants about 6 min in all; the browser seed about 1 min; each
+recorded session about 10 min (26 routes, 150 s budget a route); each save write or read about 30 s;
+the production build with source maps 63 s and its analysis about 1 min; the fetch log about 2 min; the
+push hook (type ratchet and lint) about 4 min.
+
 ## RESUME
 
-Nothing is left of this read. Re-run any part with the tools above at `1aeee92d6a`.
+Nothing is NOT READ: all four guarantees and the measure were read by execution before the chair's
+close order of 18:25 UTC reached this seat (it arrived at 18:33, after the report was sent). Re-run any
+part with the tools above at `1aeee92d6a`.
