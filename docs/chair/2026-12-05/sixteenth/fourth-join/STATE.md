@@ -898,3 +898,15 @@ outside the tree, as the build reds' lane linked them. Units: (1) the build reds
 - `phoneChromeFloor.census` 8 of 9 (the registry rows red): its 20 lines are JOINER 13's 20, row for row (JOINER 12's 14, About's 3, the Guide's 3). NONE NEWLY MOVED.
 - Not re-run, stay red as they were (figures for the owner, nothing re-recorded): `vendorPdfLazy`, `generationWorkerLazy`, `dossierProseManifest`.
 CONFIRMED.
+
+### UNIT (2): THE DOORS' CURES (the chair's message of 23:14Z; written 23:18Z by date -u)
+`lane/doors-cures-2026-12-08` @ **753e6cd6d8** (DOORS 22 BUILT), merge base 42626583b7. `git merge --no-ff` at 4681de04e7: four of the seven shared files merged
+by themselves (`CompendiumPanel.jsx`, `AccountSubscriptionSection.jsx`, `accountImportBody.js`, `tests/helpers/doorSites/selling.js`); THREE CONFLICTS:
+- `src/store/settlementContentRuntime.js`: the same code on both sides (`const enabled` read once, hoisted); the join adds one comment line. Mechanical.
+- `src/components/screen/DmScreen.jsx`: NOT APPEND-ONLY. The join's Words RULED-7 (165dfa3aa) rewrote the empty line ("Open a settlement from the Library to show it here.",
+  link words "the Library") and removed the header's subtitle and eyebrow; the doors' lane keeps the OLD line and adds a Realm-closed variant of it
+  (T-35) and a subtitle with a Realm-closed variant (T-40). Its arm `tests/components/doorsCuresCensusRows.test.jsx` pins the old words (lines 47 to 53).
+- `tests/lint/presumedThings.widened.register.json`: DmScreen's rows follow the same words, so it rides on the DmScreen ruling.
+**MERGE ABORTED (`git merge --abort`), the join's tip unchanged at 4681de04e7; the hunks sent to the chair.** Nothing read on a merged tree.
+
+## JOINER 14 STOP (2): the doors' cures, a DmScreen words conflict for the chair's ruling (written 23:18Z)
