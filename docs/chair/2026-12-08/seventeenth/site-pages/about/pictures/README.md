@@ -17,3 +17,19 @@ section sits under a thin rule with its heading. The two diagrams stand as frame
 them, a little smaller on a desk than before; nothing inside them is redrawn. The four boxes with gold or slate
 stripes down their left side are gone: their words are ordinary paragraphs in place, the two comparisons keep their
 small capitals labels as heads, and "See it for yourself" is a heading with its button under it. No word is changed.
+
+# The Roadmap, before and after
+
+| File | What it shows |
+|---|---|
+| `roadmap-1440-top-base.jpg`, `roadmap-1440-top-tip.jpg` | The top of `/roadmap` on a desk |
+| `roadmap-1440-middle-base.jpg`, `roadmap-1440-middle-tip.jpg` | The list from its first item, on a desk |
+| `roadmap-390-top-base.jpg`, `roadmap-390-top-tip.jpg` | The top on a phone |
+| `roadmap-390-middle-base.jpg`, `roadmap-390-middle-tip.jpg` | The list from its first item, on a phone |
+
+What you would see changed: the Roadmap stands on clear paper over its painting, in the same reading column as About.
+The seven items are no longer boxed cards: each is its title with its status tag beside it (drawn as before) and its
+line under it in the reading serif. A thin rule separates what is available now, what is being built and what is
+being explored; no heading was added for them. The gold band around "What ships, ships when it is ready." is gone; the
+line stands as a paragraph. The gold "Forge a settlement" button stays, under a rule, with its line beside it in the
+reading serif. No word is changed.
