@@ -1,0 +1,362 @@
+{
+ "signin 1440 rest": {
+  "screen": 900,
+  "doc": 1021,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 147,
+    "bottom": 171,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "input[email] \"\"",
+    "top": 318,
+    "bottom": 366,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\"",
+    "top": 398,
+    "bottom": 446,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\"",
+    "top": 400,
+    "bottom": 444,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "input[checkbox] \"Remember me on this device\"",
+    "top": 461,
+    "bottom": 485,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "button \"Sign in\"",
+    "top": 500,
+    "bottom": 544,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Forgot password?\"",
+    "top": 556,
+    "bottom": 588,
+    "height": 32,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Discord\"",
+    "top": 630,
+    "bottom": 674,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Google\"",
+    "top": 682,
+    "bottom": 726,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Email me a sign-in link\"",
+    "top": 734,
+    "bottom": 778,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "a \"Create an account\"",
+    "top": 820,
+    "bottom": 836,
+    "height": 16,
+    "whole": true
+   }
+  ]
+ },
+ "signin 1440 refusal": {
+  "screen": 900,
+  "doc": 1055,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 147,
+    "bottom": 171,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "input[email] \"\"",
+    "top": 374,
+    "bottom": 422,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\"",
+    "top": 454,
+    "bottom": 502,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\"",
+    "top": 456,
+    "bottom": 500,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "input[checkbox] \"Remember me on this device\"",
+    "top": 517,
+    "bottom": 541,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "button \"Sign in\"",
+    "top": 556,
+    "bottom": 600,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Forgot password?\"",
+    "top": 612,
+    "bottom": 644,
+    "height": 32,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Discord\"",
+    "top": 686,
+    "bottom": 730,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Google\"",
+    "top": 738,
+    "bottom": 782,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Email me a sign-in link\"",
+    "top": 790,
+    "bottom": 834,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "a \"Create an account\"",
+    "top": 876,
+    "bottom": 892,
+    "height": 16,
+    "whole": true
+   }
+  ]
+ },
+ "signin 390 rest": {
+  "screen": 844,
+  "doc": 1227,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 97,
+    "bottom": 121,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "input[email] \"\"",
+    "top": 288,
+    "bottom": 336,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\"",
+    "top": 368,
+    "bottom": 416,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\"",
+    "top": 370,
+    "bottom": 414,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "input[checkbox] \"Remember me on this device\"",
+    "top": 431,
+    "bottom": 455,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "button \"Sign in\"",
+    "top": 470,
+    "bottom": 514,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Forgot password?\"",
+    "top": 526,
+    "bottom": 570,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Discord\"",
+    "top": 614,
+    "bottom": 658,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Google\"",
+    "top": 666,
+    "bottom": 710,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Email me a sign-in link\"",
+    "top": 718,
+    "bottom": 762,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "a \"Create an account\"",
+    "top": 804,
+    "bottom": 820,
+    "height": 16,
+    "whole": true
+   }
+  ]
+ },
+ "signin 390 refusal": {
+  "screen": 844,
+  "doc": 1284,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 97,
+    "bottom": 121,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "input[email] \"\"",
+    "top": 345,
+    "bottom": 393,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\"",
+    "top": 425,
+    "bottom": 473,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\"",
+    "top": 427,
+    "bottom": 471,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "input[checkbox] \"Remember me on this device\"",
+    "top": 488,
+    "bottom": 512,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "button \"Sign in\"",
+    "top": 527,
+    "bottom": 571,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Forgot password?\"",
+    "top": 583,
+    "bottom": 627,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Discord\"",
+    "top": 671,
+    "bottom": 715,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Google\"",
+    "top": 723,
+    "bottom": 767,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Email me a sign-in link\"",
+    "top": 775,
+    "bottom": 819,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "a \"Create an account\"",
+    "top": 861,
+    "bottom": 877,
+    "height": 16,
+    "whole": false
+   }
+  ]
+ }
+}
