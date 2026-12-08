@@ -363,3 +363,119 @@ so Advanced at a desk stays equal to the base: its arm green). THE CENSUS, re-re
 chosen, printed bare: expected [ '✓ Balanced' ] to deeply equal [ 'Balanced' ]`), green after. PLANT, CONFIRMED: the
 chosen chip's weight set to 600 in crChip.js: 2 red (`expected '600' to be '800'`); restored, sha256
 35a669269a8977ee = . The chosen chip is told by its ink, its weight (800 against 600) and `aria-pressed`.
+
+### UNIT (6), PICTURES: PUSHED 7f330a7ed (sent to the chair at once)
+
+`pictures/` beside this file: twelve JPEGs at quality 70 (34 to 137 KB each) and a README in a visitor's words:
+Basic today (934b5fc4d) beside rebuilt (80f606535) beside the accepted sample mounted on the rebuilt build, at 1440 and
+390, the top of the page and one screen from Foundations' heading. Taken by the scratch script `shoot.mjs` (the proof
+tool's `prepare`, `settle`, `ACTIONS.modeBasic`, `loadEverything`, `bringToRest` from `e2e/support/pageProof.js`, page
+`create-basic` of `rebuild-guard/tools/pages.mjs`, builds by `proofPages.mjs build`); the sample by replacing
+`.sg > .sg-sheet` with `samples/create/basic.html` and adding its `extra.css`. The build differs from the sample only
+in words the sample proposed and no ruling granted (listed in the README). TO BE REMOVED in a commit of their own
+before the close.
+
+### UNIT (7), THE BROWSER PROOF OF THE OWNER'S ORDER OF 2026-11-10: PASSED (2026-12-08 about 23:05 UTC)
+
+Method (CONFIRMED by execution on the build of 80f606535, the configured build, a signed-in free member, Basic): every
+element of the sheet matching `h1, .sg-deck, h2, .sg-help-line, .sg-label, .sg-field-label > span, .cr-after` (and the
+"?" mark apart), its computed ink read; the text made transparent, the footer laid in its own place (as the proof tool
+does), the whole page taken; within the text's own line boxes (a Range's client rects) the DARKEST pixel found; the
+ratio of the ink to that pixel. At 1440 and at 390: 34 elements each, 68 readings. EVERY HEADER, SUBTITLE, LABEL AND
+HELP LINE PASSES 4.5: the least is 6.57 to 1 ("Pick a settlement archetype to shape it in one tap", ink-secondary
+#6B5340 on the paper #FBF5E6). The paper behind is the wash's #FBF5E6 everywhere but one reading (the group label
+"Military" at 390 over #CAC6B9, 9.15: a floating scroll button's shade).
+
+THE "?" MARK (not a header, subtitle, label or help line; its ink is the shared controls' lane's, not this lane's): its
+glyph is gold-700 #8C6F32 and reads 4.35 to 1 on the paper at both widths, as the sample's ruling (2) foresaw (gold-800
+#6A511F reads 6.87: the change named there for the owner's veto). FOR THE CHAIR: not a STOP of this unit by the
+prompt's list; it waits on the shared controls' lane.
+
+THE TABLE (the least reading of each line at each width; "x7" a line printed seven times):
+
+| what | words | ink | darkest behind (1440) | ratio 1440 | darkest behind (390) | ratio 390 |
+|---|---|---|---|---|---|---|
+| header (h1) | Forge a settlement | #1b1408 | #fbf5e6 | 16.78 | #fbf5e6 | 16.78 |
+| subtitle (deck) | Pick a character and set the foundations, then generate. The | #4a3b22 | #fbf5e6 | 9.95 | #fbf5e6 | 9.95 |
+| header (h2) | Character | #1b1408 | #fbf5e6 | 16.78 | #fbf5e6 | 16.78 |
+| help line | Pick a settlement archetype to shape it in one tap | #6b5340 | #fbf5e6 | 6.57 | #fbf5e6 | 6.57 |
+| help line | Pick an archetype to shape the settlement. The simulator rol | #6b5340 | #fbf5e6 | 6.57 | #fbf5e6 | 6.57 |
+| label (group) | Neutral | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| label (group) | Economic | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| label (group) | Military | #2c2210 | #fbf5e6 | 14.37 | #cac6b9 | 9.15 |
+| label (group) | Religious | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| label (group) | Arcane | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| label (group) | Criminal | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| label (group) | Civic | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| header (h2) | Foundations | #1b1408 | #fbf5e6 | 16.78 | #fbf5e6 | 16.78 |
+| help line | size, route, culture: the essentials | #6b5340 | #fbf5e6 | 6.57 | #fbf5e6 | 6.57 |
+| label (field) | Settlement Name (optional) | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| label (field) | Size | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| the "?" mark (its ink not this lane's) | ? (x7) | #8c6f32 | #fbf5e6 | 4.35 | #fbf5e6 | 4.35 |
+| label (field) | Trade Route | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| label (field) | Terrain | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| label (field) | Cultural tradition | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| help line | Sets names and a local design grammar for built form, civic  | #6b5340 | #fbf5e6 | 6.57 | #fbf5e6 | 6.57 |
+| label (field) | Generated themes | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| help line | Grounded is the default. Grim explicitly permits generated s | #6b5340 | #fbf5e6 | 6.57 | #fbf5e6 | 6.57 |
+| label (field) | Age | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| label (field) | Regional Threat | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| help line | Heartland is quiet. Frontier sees raids and patrols. Embattl | #6b5340 | #fbf5e6 | 6.57 | #fbf5e6 | 6.57 |
+| label (field) | Magic in the World? | #2c2210 | #fbf5e6 | 14.37 | #fbf5e6 | 14.37 |
+| help line (under the action) | Roughly 10 to 20 seconds. Watch the pipeline as it runs. | #4a3b22 | #fbf5e6 | 9.95 | #fbf5e6 | 9.95 |
+
+The two scripts are kept beside this file in `tools/` (`shoot.mjs`: the pictures; `contrast.mjs`: this table), run
+from any directory as `node <script> <proofPages work dir> ...` (their first lines say the arguments); both need the
+repository at `/home/user/settlement-engine` (the path at their top) and the browser at `/opt/pw-browsers/chromium`.
+
+### WHAT A VISITOR NOW SEES (Basic, and Advanced on a phone, before a town is made)
+
+The whole form is one sheet of paper over the mode's painting: the mode line, "Forge a settlement" and its line,
+Character with its archetypes as square chips (the chosen one dark and heavier, no tick), then Foundations as a heading
+with its line, and the fields in two columns at a desk (one on a phone, where today three columns cut the choices
+off), each label in plain bold over a square box in larger type, the name across the full width, the help lines in the
+page's help voice. "No. Historical mode" has lost its ring. "Forge a draft" and the line under it close the sheet.
+Advanced at a desk is unchanged below Character's frame (its bands and cards are a later seat's).
+
+### FOR THE OWNER'S VETO / FOR THE CHAIR
+- The "?" mark's glyph reads 4.35 to 1 on the paper (gold-700); the sample's ruling named gold-800 (6.87) for the
+  owner's veto; the ink is the shared controls' lane's.
+- The two marks of ruling (2) are off on the sheet only; Advanced at a desk still prints "✓ Random", "✓ " on its chosen
+  archetype and "○ No. Historical mode" (the later seat's, so its arm holds the base).
+- Words the sample proposed and the build does not print (no ruling): "1 · Foundations", "Settlement name" with
+  "(optional)" lighter, "Trade route", "Regional threat", "Magic in the world?", "Random (from route)", a shorter
+  themes line. Today's words stand.
+
+### RESUME PLAN (for a successor, from this section alone; supersedes C's points 2 to 4)
+0. `npm ci`; the pins list as C's point 0 (70 files). CONFIRMED on 80f606535 (about 23:10 UTC): 6 failed | 965
+   passed | 16 skipped (987), 67 files passed and none skipped; at ed0726a80 6 | 942 | 37 (985) with one file skipped.
+   987 = 985 + the ruling-(2) arm's two tests; the 21 fewer skipped are, I infer (not traced), a file that skips
+   without a built `dist/`, which the pictures' build left in the tree. The six reds are the join's (engineServiceStoreParity
+   x4, phoneChromeFloor census x1, siteCoherenceRatchet x1); neither of the last two names a file of this lane.
+1. UNIT (8), NOT STARTED. (a) Merge the join: `git fetch origin <the join's branch, as the chair names it>`; read what
+   it holds by ANCESTRY of a named sha (`git merge-base --is-ancestor <sha> FETCH_HEAD && echo HELD`), never by a text
+   search; `git merge --no-edit FETCH_HEAD`; say the sha merged (25593112d2 at the chair's writing). (b) The recipe's
+   step 9 on the merge (site-ground STATE "HOW A PAGE TAKES THE GROUND"): `src/config/pageBackgrounds.js` keeps every
+   lane's entries (`WASH_NAMES` with `create`; `VIEW_GROUNDS.generate.pages` `basic` and `advanced`; the first screen is
+   listed NOWHERE and keeps today's painting, by the chair's ruling); `node scripts/generate-wash-outlines.mjs` then
+   `--check`. (c) THE PROOFS: text off the paper 0 at both widths with its plant; the proof tool
+   (`rebuild-guard/tools/proofPages.mjs build/take/compare`, base 934b5fc4d beside the tip) on `create-basic`,
+   `create-advanced` and the fixed set: Basic's printed text equal but for ruling (2)'s two marks, words counted;
+   every other page equal to the pixel at both widths (Advanced at a desk below the frame, too); the print;
+   THE SCROLL PROOF read as a SHARE: frames dropped among frames scrolled, worst of at least three runs, raster time a
+   frame beside it; PASS when the tip's worst share is no more than twice the base's worst share AND its raster time a
+   frame no more than a quarter above the base's; where one dropped frame alone exceeds the bar, PASS when the worst
+   run dropped at most one frame, the middle run none, and raster time a frame no more than a quarter above; write the
+   counts and frames beside every share. `tests/design/contrast.test.js` and `tests/lint/pageClashCensus.walker.test.js`
+   by name; for each changed file a door's table names (`ConfigurationPanel.jsx` is named by
+   `tests/helpers/doorSites/customContent.js`): that table's tests and `tests/components/doorSites.walker.test.js` by
+   name, the walker's count of sites said (it was green in the 70 pins at ed0726a80). (d) The gates again (the pins,
+   lint on the changed files). (e) THE PICTURES OUT: `git rm -r docs/chair/2026-12-08/seventeenth/site-pages/create/pictures`
+   in a commit of its own. (f) Close `SITE-PAGE CREATE BUILT <sha>`.
+2. Advanced's own controls (bands, Fine-tune, the three constraint sections, Place in Region, the advanced Character
+   card with its ticks): a later seat, starting from `ConfigurationPanel`'s `sheet` prop (it already draws Foundations'
+   fields on the sheet; Fine-tune is wrapped `cr-wide`), the sample's extra.css D and E, and
+   `createFormFrame.advancedDesk.base.json`, which that seat re-records for its own change only, old beside new.
+
+SITE-PAGE CREATE D STOP (8): units 5, ruling (2), 6 and 7 built and pushed; this seat's context would not carry unit 8
+whole.
