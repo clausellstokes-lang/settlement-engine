@@ -290,6 +290,24 @@ neither side stamps"; "derive: the remote re-derivation of a store-born world eq
 passes over the wire body equal the local passes over the store-born world". RED ALIKE, 4 of 4, at c0a157a5ce (scratch), after
 D-draw, and after D-works. The stale bundles' (the base's): NAMED for the rebuild at the final tree (W-138). The merges add none.
 
+**The chair's word (T-13, 16:08Z):** merges 1 and 2 ACCEPTED; the four pins accepted as the stale bundles', NAMED for the rebuild.
+THE ORDER CHANGED: D-guide third (cut from the mark's commit 748421724a on the cures lane), then D-cures and D-doors.
+
+### THE DOORS STEP, merge 3 (written 16:13Z)
+| merge | lane @ sha | merge commit | conflicts | gate at the merge |
+|---|---|---|---|---|
+| D-guide | doors-guide @ 9fe9ff85571c (DOORS 15 BUILT; merge base 1cdf61283b; 12 commits, the mark's 748421724a among them) | 149b642c5c | none. All 22 files the lane changes from 1cdf61283b arrive byte-equal to its tip; it touches neither the manifest nor the sweep | the lane's 10 test files (its sites walker `doorsGuideSites` among them) + mutationCoverageManifest + `doorMounts.walker` (16:07:09Z to 16:07:19Z): 12 files, 57 of 57 |
+
+**The two walkers DOORS 15 measured** (`tests/lint/negativeAssertionAnchor.walker.test.js`, `tests/lint/sovereigntyLightingContract.walker.test.js`),
+read on the joined tree 149b642c5c (16:07:30Z to 16:07:38Z): 3 red of 43. The offenders listed by two temporary probe copies of the
+walkers (a print added, deleted at once, `git status` clean after). Each lane's tip read alone (the two files, in `/home/user/wt-base`):
+| arm | on the join | by file, with its lane (CONFIRMED red at that lane's own tip) |
+|---|---|---|
+| anchor walker, "no NEW un-anchored negative" (green at c0a157a5ce) | 5 files | `tests/components/doorMounts.walker.test.js` lines 111, 112, 124 (DOORS 1's; red at 1cdf61283b, the guide tip, the works tip, the draw tip; the doors lane anchors it, 26ed3c53 there); `tests/components/customContentDrawComposer.test.jsx` 116, 117, 118, 124, 125, `tests/components/deityAssignmentPanel.test.jsx` 100, 160, 181, 193, 221, `tests/store/customContentDrawRemote.test.js` 104, 105, 106 (DOORS-DRAW's: 4 files red at 87863c1aab); `tests/components/doorsWorksRows.test.jsx` 143, 158 (DOORS-WORKS': 2 files red at f67d36ac37) |
+| sovereignty, "EACH-FAMILY PARK DEBT ONLY SHRINKS" (106 at c0a157a5ce, the ceiling) | 108 | +`tests/components/doorMounts.walker.test.js` (DOORS 1's; 107 at 1cdf61283b and at the guide and works tips) and +`tests/store/customContentDrawRuntime.test.js` (DOORS-DRAW's; 108 at 87863c1aab). No other file enters or leaves the list |
+| sovereignty, "THE CENSUS IS AN ASSERTION" (already red) | the estate's file count 4,117 (4,096 at c0a157a5ce) | the doors' new files; the owner's signing; NAMED, not moved |
+
 ### Next (JOINER 9)
-WAITING for the chair's message with D-cures, D-guide, D-doors (their closed tips, in its order). Then the one set of runs after
+WAITING for the chair's message with D-cures and D-doors (their closed tips). After D-doors: say by name whether the doors' mounts
+walker's 3 anchor lines and its park row cleared. Then the one set of runs after
 the fifth merge (the start file's list), first paint and the Account page's load at c0a157a5ce and at the joined tree.
