@@ -776,3 +776,74 @@ NAMED, NOT BUILT (the chair's list): the rubric a refused re-roll shows on a con
 service's own logs (the owner's legal text); a bound on the log rows the two early refusals write; the two rarer
 address forms unit C counts by their network; and (this seat's) the derive road, not touched by B1 or B2.
 NEXT: nothing left on this lane's list; the join's runs are the joiner's.
+
+## ENGINE-CURE 6: seat started
+
+- Seat: ENGINE-CURE 6, a builder of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3), the lane's one writer.
+  One unit: B3 (the eviction banner says nothing untrue of what is on screen).
+- `git rev-parse HEAD` at the start: 3ebc938877e779c4ca2732d8d54b933d68cd8419 (the container's clone stood at
+  37afa816; fast-forwarded to the remote lane tip, nothing local lost). Written 2026-12-08 21:17 UTC.
+
+## ENGINE-CURE 6: UNIT B3, THE BANNER'S SECOND FORM. `ENGINE-CURE 6 STOP B3` (a clause is untrue as measured; nothing built)
+
+THE RULING asked, before any word is printed, that each clause of the second form be confirmed by running: a password
+sign-in in the same tab keeps the settlement; each other way in (each provider, the mailed link) loses it. ONE IS NOT.
+
+### The measure (CONFIRMED by execution, 2026-12-08 21:17 UTC)
+Two halves. THE STORE (`tools/evictionDraft.measure.mjs`, ENGINE-CURE 5's, re-run at 3ebc938877): after
+`evictSession` and SIGNED_OUT the made, unsaved settlement stays in the editor; a SIGNED_IN heard by that tab keeps it
+(the same world); the persisted blob does not carry it, so a new document does not have it. THE TABS
+(`tools/signInRoads.measure.mjs`, new: the app's own auth client with the app's options and default flow, a stub of
+the auth service on 127.0.0.1, two tabs of one Chromium; the evicted tab holds a marker for the unsaved settlement):
+| Way of signing in again | The evicted tab reloaded? | It hears SIGNED_IN? | Its settlement |
+|---|---|---|---|
+| password, in that tab | no | yes | KEPT |
+| a provider (the redirect) | yes | yes, as a new document | LOST |
+| the mailed link, opened in that same tab | yes | yes, as a new document | LOST |
+| the mailed link, opened in ANOTHER tab of the same browser (that tab open) | no | YES: the auth client tells every tab of the origin | KEPT (the new tab has none) |
+So "any other way of signing in reloads the page and loses it" is UNTRUE for the mailed link in the common case: a
+mail client or a webmail tab opens the link in another tab, and the evicted tab, if left open, signs in again with
+the settlement on screen. The clause holds for each provider and for the link opened in the same tab; closing the
+tab loses it on every road.
+ALSO FOR THE CHAIR: the New control's test as written (`GenerateWizard.jsx`, `requestExit`) is
+`settlement && !activeSaveId && authTier !== 'anon'`; after the eviction's SIGNED_OUT the tier IS 'anon', so that
+test whole reads "no unsaved draft" for the whole time the banner shows. Only its first two clauses name the draft
+(the third is whether the visitor has a save path). Building B3 by "the New control's own test" would mean lifting
+those two clauses into one shared predicate both read; the ruling should say so. (The confirm's title is "Leave this
+settlement?", not "Leave this draft?".)
+
+### Nothing built
+No source file, no test, no word changed. The banner is today's to the character. The red-first arms and the plants
+were not written: the form they would pin is the one the measure refutes.
+
+### A sentence for the chair's ruling (PROPOSED, not built, not yet checked against WORDS-RULES)
+| | Banner, with a made, unsaved settlement on screen |
+|---|---|
+| today | Signed out because your account signed in on another device. Your work is saved. Sign in again to continue. |
+| ruled (refuted in one clause) | Signed out because your account signed in on another device. This settlement is not saved yet. Sign in again with your password to keep it; any other way of signing in reloads the page and loses it. |
+| proposed (the measured facts) | Signed out because your account signed in on another device. This settlement is not saved yet, so keep this tab open. Signing in again with your password, or by an emailed link opened in another tab, keeps it; signing in with a provider reloads this page and loses it. |
+For a visitor: the second form shows only when the banner is up and a settlement made in this tab has never been saved.
+
+### The derive road (the Surveyor, behind its closed door)
+THAT DOOR'S DEBT: the derive road (`settlementRederiveAction.js`, `ConstructionPanel.jsx`) takes neither B1 (a
+superseded session hands the page to the eviction banner) nor B2 (an inactive account is said), and stays so while
+the door is closed; opening it owes both.
+
+### The lane's gates
+No file the gates read changed (this seat adds one measure script under `tools/` and this STATE). The code tree at
+this seat's tip is ENGINE-CURE 5's at 3ebc938877; its part 2 (at d412ecb23f, the same code) stands, not re-run.
+
+### For the reader seat: the lane's units
+| Unit | Commit | Guarantee |
+|---|---|---|
+| A | 1050feee45 | a server failure and a thrown fetch on a section re-roll say the re-roll's general failure, and nothing is written |
+| B1 | 6135766f3a | a refusal marked as a superseded session hands the page to the eviction banner; nothing advises trying again |
+| B2 | d412ecb23f | a refusal marked as an inactive account says so on the forge and each re-roll (three strings, the owner's veto) |
+| B3 | not built (this seat's STOP) | the eviction banner says nothing untrue of what is on screen: waiting on the chair's ruling of the measure above |
+| C | 640430d22f | a caller with no account is counted once, an IPv6 caller by its network |
+| D | a13fed4da9 | the function's header names everything the function keeps or prints |
+
+## ENGINE-CURE 6: CLOSE. `ENGINE-CURE 6 STOP B3`
+B3 measured and stopped: the mailed-link clause is untrue when the link opens in another tab. Nothing built. NEXT: the
+chair rules the sentence (and the shared draft test); a successor builds B3 by that ruling with its two arms and
+plants.
