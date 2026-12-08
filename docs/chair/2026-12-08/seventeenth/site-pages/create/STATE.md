@@ -479,3 +479,24 @@ Advanced at a desk is unchanged below Character's frame (its bands and cards are
 
 SITE-PAGE CREATE D STOP (8): units 5, ruling (2), 6 and 7 built and pushed; this seat's context would not carry unit 8
 whole.
+
+## SITE-PAGE CREATE E (unit 8: the join, the proofs, the gates, the pictures out, the close; 2026-12-08 from 23:24 UTC)
+
+Started on the lane's tip `cbaa65afa921fe17cc2d60e761e1357eeb38187e` (the checkout stood at 0ff5b9aa5; fast-forwarded to
+the lane's own remote tip, no other writer). The chair's rulings for this seat: (A) the scroll proof re-ruled (three
+readings, below); (B) the join is `lane/fourth-join-2026-12-06`, one case of `e2e/pinned-footer.spec.js` red there and
+not this lane's; (C) the "?" mark's ink stays named for the owner as D wrote it; (D) nothing re-recorded, a failing
+proof is a STOP.
+
+### (a) THE JOIN MERGED: 36da4bddd50fa3510a248b78cf6b2f819630c07f (merge commit 826cc547d)
+Read by ancestry: `git merge-base --is-ancestor 36da4bddd5 FETCH_HEAD` HELD (the fetched tip IS 36da4bddd5); 72 commits
+new to this lane. One conflict, `src/config/pageBackgrounds.js`, the two shared lines: `WASH_NAMES` now
+`terms, privacy, first-hundred, about, roadmap, guide, create`; `VIEW_GROUNDS` keeps the join's `about-guide` and this
+lane's `generate.pages` `basic` and `advanced`. The first screen stays listed nowhere.
+
+### (b) THE RECIPE'S STEP 9: GREEN
+`node scripts/generate-wash-outlines.mjs` wrote every outline; `wash-create.css` byte-equal to what stood (no diff);
+`--check` exit 0. THE PINS on the merge (C's point 0 list, 70 test files): 6 failed | 949 passed | 37 skipped (992);
+files 3 failed | 66 passed | 1 skipped (70). The six reds are exactly point 0's (engineServiceStoreParity x4,
+phoneChromeFloor census x1, siteCoherenceRatchet C1 x1), none of this lane. 992 against D's 987: the join's own tests
+in the listed files; the one skipped file is the one that skips without a built `dist/` (none in this fresh tree).
