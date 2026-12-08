@@ -815,3 +815,65 @@ owner list is refused (87 lines), the same on all three trees.
 
 ## NEXT
 Step 3, the medians (`sh measure/medians.sh`, ALONE), the listing's measure; the files that execute 217 by name.
+
+## A THIRD TOOL FIX (CONFIRMED)
+784d8c447: `medians.sh` passed the rows and the chain's head to `roads.mjs median` swapped (`one tip 216 64` booted the chain
+to 064 and asked for 216 rows); all four runs exited 1 within seconds. Fixed to the tool's order; the output names were
+already tree-rows-head. Rerun from 18:16 UTC.
+
+## STEP 3, THE MEDIANS (written 2026-12-08 18:40 UTC; CONFIRMED; LOCAL PGlite chains in this container, never the live site)
+`sh measure/medians.sh` alone on the machine (2 chains at once at 64, 3 at once at 570; the reader's records; hosted
+defaults). Median of 21 after 3 warm reads, ms. "216" is the chain through 216 on the tip's tree; "tip" the whole chain.
+GROWTH = median at 570 / median at 64; the guarantee reads tip growth / 216 growth (at most 1.25).
+
+| road | role | 216@64 | tip@64 | ratio | 216@570 | tip@570 | ratio | growth 216 | growth tip | tip/216 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tile_rows (definer) | postgres | 509.7 | 624.2 | 1.22 | 3687 | 4242.5 | 1.15 | 7.23 | 6.80 | 0.94 |
+| dossier.plain | anon | 603.8 | 61.3 | 0.10 | 3654.4 | 69.5 | 0.02 | 6.05 | 1.13 | 0.19 |
+| dossier.plain | authenticated | 623.4 | 63.3 | 0.10 | 3642.1 | 61.2 | 0.02 | 5.84 | 0.97 | 0.17 |
+| dossier.hiding | anon | 586.1 | 97.9 | 0.17 | 3705.3 | 91.7 | 0.02 | 6.32 | 0.94 | 0.15 |
+| dossier.hiding | authenticated | 558.4 | 95.9 | 0.17 | 3631.8 | 84 | 0.02 | 6.50 | 0.88 | 0.13 |
+| link.plain | anon | 92 | 92.8 | 1.01 | 90.7 | 90.3 | 1.00 | 0.99 | 0.97 | 0.99 |
+| link.plain | authenticated | 92.9 | 95.7 | 1.03 | 94.3 | 102.9 | 1.09 | 1.02 | 1.08 | 1.06 |
+| link.hiding | anon | 113.7 | 159.9 | 1.41 | 116.9 | 139.9 | 1.20 | 1.03 | 0.87 | 0.85 |
+| link.hiding | authenticated | 125.1 | 149.4 | 1.19 | 107.6 | 154.8 | 1.44 | 0.86 | 1.04 | 1.20 |
+| listing | anon | 486.9 | 627.3 | 1.29 | 3554.7 | 4012.2 | 1.13 | 7.30 | 6.40 | 0.88 |
+| listing | authenticated | 513.2 | 586.7 | 1.14 | 3546 | 4165.8 | 1.17 | 6.91 | 7.10 | 1.03 |
+| more_by_creator | anon | 484.7 | 88 | 0.18 | 3573.8 | 197.4 | 0.06 | 7.37 | 2.24 | 0.30 |
+| more_by_creator | authenticated | 500.6 | 80.1 | 0.16 | 3676.3 | 204.4 | 0.06 | 7.34 | 2.55 | 0.35 |
+| list_mine | anon | 496.8 | 1.4 | 0.00 | 3529 | 2.1 | 0.00 | 7.10 | 1.50 | 0.21 |
+| list_mine | authenticated | 509.1 | 190.6 | 0.37 | 3505.8 | 795.9 | 0.23 | 6.89 | 4.18 | 0.61 |
+| map | anon | 1236.9 | 1775 | 1.44 | 785.7 | 845 | 1.08 | 0.64 | 0.48 | 0.75 |
+| map | authenticated | 1199.2 | 1846.3 | 1.54 | 784.6 | 837.7 | 1.07 | 0.65 | 0.45 | 0.69 |
+| import_map | authenticated | 1254.6 | 1770.7 | 1.41 | 765.2 | 791.9 | 1.03 | 0.61 | 0.45 | 0.73 |
+| import_dossier.plain | authenticated | 54.8 | 56.2 | 1.03 | 55.8 | 53.6 | 0.96 | 1.02 | 0.95 | 0.94 |
+| import_dossier.hiding | authenticated | 61.6 | 78.5 | 1.27 | 62.1 | 80.2 | 1.29 | 1.01 | 1.02 | 1.01 |
+
+(A visitor's import and map import answer nothing in about 1 ms on every chain; left out.)
+- THE GUARANTEE ON GROWTH HOLDS ON EVERY ROAD: tip/216 at most 1.20 (link.hiding, signed in); every call ended inside its
+  bound (no run near its 7,000 s). The four set readers that grew about 7 times on 216 grow 1 to 4 times on the tip, but
+  the listing (6.4 to 7.1, as 216: THE LISTING'S MEASURE, it masks each filtered hiding row, SERVER-VEIL 6 point 5).
+- NAMED FOR THE CHAIR, NOT GROWTH: a few roads stand over a quarter of 216 at a fixed size and do not grow with the rows:
+  the party link of a hiding record (1.41 visitor at 64; 1.44 signed in at 570), the map and its import at 64 (1.41 to 1.54;
+  1.03 to 1.08 at 570), the signed-in import of a hiding record (1.27, 1.29), the visitor's listing at 64 (1.29). These are
+  the sanitizer's per-record mask on hiding records (unit L leaves that body as it is; SERVER-VEIL 6 named the map's).
+- The answer hashes in median mode differ between 216 and the tip by design (217's mask; the pseudonym is not blanked in
+  that mode): the byte identity is steps 1 and 2, not this table.
+- b76253a2a5 (before L) at 570: see the line below (its run was the last to end).
+
+## LEFT FOR A SUCCESSOR (this seat closes at its context line; the chair's word, 18:25 UTC)
+1. THE FILES THAT EXECUTE 217, by name, NOT RUN. Find them with the tracer committed beside the tools
+   (`measure/trace217.mjs`: run vitest with `NODE_OPTIONS="--import <abs path>/trace217.mjs" TRACE217=<log>`; each line
+   names the test file that read 217's text). The candidates by search (each reads the migrations directory or names
+   217; run by name, NEVER `tests/security` or `tests/lint` whole): the files under tests/security that boot by
+   `migrationChainPglite.js`, `hostedDefaultHarness.js` or `servedRecordPglite.js` (allegianceVeil, closeBareOrderEquivalence,
+   closeCarryLikeWithLike, closeHead214, factionMemberPublicParity, gallerySanitize, gallerySanitizer, gallerySeedLeak,
+   hiddenPowerAnyCase, hiddenPowerAnyCaseOnHistoryTab, hostedDefaultGrants, ledgerLeakSql, logMask,
+   migration213AccessClosures, oldRosterShapeOnPlayersPage, partyLiveVersion, pendingChainHeads, pgliteHookTimeoutRatchet,
+   powerDmKindNeverServed, profileColumnGrants, savedMapsGuardGrant, servedReadCost, servedVeilHelperGrants,
+   serverOwnedColumns, traditionsPublicProse, veilNamesInCampaignRecord, caseFoldEngineDifferences, migrationSequenceAll),
+   `tests/ops/migrationRehearsal.test.js`, `tests/docs/deployRunbookFreshness.test.js`,
+   `tests/docs/migrationRollbackDiscipline.test.js`, and `tests/lint/migrationSearchPathPin.test.js`. First command:
+   `sh scripts/gate-tail.sh npx vitest run tests/security/servedReadCost.pglite.test.js tests/security/servedVeilHelperGrants.pglite.test.js tests/security/hiddenPowerAnyCase.pglite.test.js tests/lint/migrationSearchPathPin.test.js`.
+2. UNITS H, I AND J: NOT STARTED. Their particulars came by the chair's message (rule 13) and are in no pushed file; the
+   successor takes them from the chair. Order as the chair gave it: I, then J, then H's measure and its stop.
