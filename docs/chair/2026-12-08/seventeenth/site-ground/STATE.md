@@ -581,3 +581,13 @@ base 7 red in 4 files, tip the same 7 in the same 4 (phoneChromeFloor census, it
 negative-assertion walker on washOutlines.test.js lines 78-79; proseCorpusBytes x2; dossierProseManifest x3): none
 names a file of this unit; they are the join's (the census and the walker name SITE-GROUND 1/2 files). Typecheck
 ratchet OK (167, ceiling 167). Lint clean on the five files.
+
+### UNIT 3b (the chair's addition): washOutlines.test.js takes its root from its own place
+
+`tests/build/washOutlines.test.js` line 22 read `const ROOT = resolve(process.cwd());` at module scope; now
+`const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');` (the ratchet's own cure). CONFIRMED,
+`npx vitest run tests/lint/moduleScopeCwdRatchet.test.js`: before, `tests/build: 31 module-scope working-directory
+roots, banked at 29` (red); after, `30 ..., banked at 29` (still red, A4 only). The join's tip 692d26669e counts 31
+as well, with the same set of files: the other root above the bank is `tests/build/accountGalleryLazy.test.js`
+(DOORS 14, b5d9a7860), not this lane's. The ceiling is not raised. washOutlines.test.js green, 7/7, and green run from
+`/tmp` as its working directory (7/7).
