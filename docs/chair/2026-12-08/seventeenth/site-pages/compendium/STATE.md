@@ -1,0 +1,215 @@
+BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at its tip, 2026-12-08). Branch `lane/site-page-compendium-2026-12-08`.
+
+# SITE-PAGE COMPENDIUM: STATE
+
+SITE-PAGE COMPENDIUM STOP <hub, part 1 (red-first arms), not begun>. Part 0 is measured and pushed; no product file is
+changed. The seat reached its context line in part 0 (reading the start files, the sample and the code took most of it).
+A successor starts at RESUME PLAN below, from this file alone.
+
+## THE SECTIONS (the front page's order; `src/lib/compendiumSections.js` COMPENDIUM_SECTIONS)
+
+Entries: reachable entries by the census (part 0 (a2)). Component: what draws the section's body inside the panel.
+
+| # | Slug | Tile label | Component (file) | Entries | Page order | Done |
+|---|---|---|---|---|---|---|
+| 0 | (hub) `/compendium` | - | `CompendiumPanel.jsx` landing + `CompendiumHubGrid` and `CompendiumGlobalSearch` (`compendium/CompendiumDashboard.jsx`, `compendium/CompendiumGlobalSearch.jsx`) | - | page 1 | no |
+| 1 | `tiers` | Tiers & Routes | `TiersTab` (`compendium/CatalogTabs.jsx`) | 15 | page 3 (THE ENTRY: `/compendium/tier-village`) | no |
+| 2 | `economy` | Economy | `EconomyTab` (CatalogTabs) | 10 | after | no |
+| 3 | `powers` | Powers | `PowerTab_` (CatalogTabs) | 32 | after | no |
+| 4 | `institutions` | Institutions | `InstitutionsTab` (CatalogTabs) | 282 | page 2 (THE SECTION) | no |
+| 5 | `magic-and-religion` | Magic & Religion | `ArcaneTab` (CatalogTabs) | 8 | after | no |
+| 6 | `stress` | Stress | `StressTab` (CatalogTabs) | 10 | after | no |
+| 7 | `calamity` | Calamity | `CalamityHub` (`compendium/CatalogHubs.jsx`) | 4 | after | no |
+| 8 | `neighbours` | Neighbour System | `NeighbourTab` (CatalogTabs) | 12 | after | no |
+| 9 | `operations` | Operations | `OperationsHub` (`compendium/RegistryHubs.jsx`) | 158 | after | no |
+| 10 | `living-world` | Living World | `SystemsHub` (RegistryHubs) | 25 | after | no |
+| 11 | `a-z` | A–Z Index | `AtoZIndex` (CompendiumDashboard) | 0 own (an index of links into the others) | after | no |
+| 12 | `custom` | My Custom Content | behind the CUSTOM_CONTENT door: `UnderDevelopment` | - | NOT REBUILT (decided (c)) | n/a |
+
+Sum of entries: 556 (274 search-index entries, each with its own address `/compendium/<id>`, plus 282 institutions,
+each an anchored row `inst-<slug>` of the Institutions page with no address of its own).
+
+## PART 0 (measured on the base; CONFIRMED = executed)
+
+### (a1) Each page today (proof tool `rebuild-guard/tools/proofPages.mjs take`, base build `ea155aa2ad`)
+
+Run folder (scratch, not committed, lost with this container): words and heights as the tool printed them. Signs today, from the sample's MEASURES.md (V2 `tell`, house/12 to 14): hub 19 at 1440 and
+8 at 390 (nesting 12, gradients 5, gradient text 1, motion 1); a section 4 and 5; an entry 7 and 6.
+
+| Page@width | Page words | Height px |
+|---|---|---|
+| compendium@1440 | 58 | 1042 |
+| compendium@390 | 36 | 1336 |
+| compendium-tiers@1440 | 303 | 1531 |
+| compendium-tiers@390 | 303 | 2385 |
+| compendium-economy@1440 | 677 | 2254 |
+| compendium-economy@390 | 677 | 3622 |
+| compendium-powers@1440 | 1013 | 3148 |
+| compendium-powers@390 | 1013 | 7105 |
+| compendium-institutions@1440 | 1407 | 18864 |
+| compendium-institutions@390 | 311 | 69687 |
+| compendium-magic-and-religion@1440 | 592 | 2270 |
+| compendium-magic-and-religion@390 | 592 | 3239 |
+| compendium-stress@1440 | 1139 | 3155 |
+| compendium-stress@390 | 1139 | 5417 |
+| compendium-calamity@1440 | 118 | 1168 |
+| compendium-calamity@390 | 118 | 1443 |
+| compendium-neighbours@1440 | 181 | 1039 |
+| compendium-neighbours@390 | 181 | 1797 |
+| compendium-operations@1440 | 3377 | 5757 |
+| compendium-operations@390 | 3377 | 21282 |
+| compendium-living-world@1440 | 2096 | 3089 |
+| compendium-living-world@390 | 2096 | 10572 |
+| compendium-a-z@1440 | 1025 | 2916 |
+| compendium-a-z@390 | 1025 | 7379 |
+| compendium-entry@1440 | 1013 | 3148 |
+| compendium-entry@390 | 1013 | 7105 |
+| compendium-custom@1440 | 5 | 1021 |
+| compendium-custom@390 | 5 | 1125 |
+
+CONFIRMED (the take, exit 0, 28 of 28). `compendium-institutions@390` reads 311 words against 1407 at 1440: its cards
+carry `contentVisibility: auto`, so the tool reads only the cards drawn; the same at the tip is the like-for-like.
+
+Body text today (code, CONFIRMED by reading): hub tile names Lora (serif_) FS.lg at desk / FS.sm on a phone in gold-400
+on an ink scrim; the section search 12 px icon + FS.sm input; tab bodies Nunito FS.sm (12 px, MEASURES.md). Line length:
+no body paragraph of three lines on the hub; the sections' figures are the sample's MEASURES.md "today" column.
+Signs in the code of the hub (CONFIRMED by reading): the panel box (CARD fill, 1 px border, `overflow:hidden`) = a tinted
+box; the global search's band (PARCH fill) and its boxed input (CARD fill); 12 tile scrims (ink 80 %; the custom tile's
+launch-900 86 %); the custom tile's `launchSkin.shimmer` (gradient text); no rounded corner, no shadow, no left stripe
+on the hub. The sections: `SectionHeading` in CatalogTabs.jsx:45 is a LEFT STRIPE (`borderLeft: 3px solid accent`) with
+a per-heading accent ink (gold, rubric, ink); the stress lead box (CatalogTabs.jsx:226) is a tinted box with a left
+stripe; the institution cards (CatalogTabs.jsx:357) are boxes.
+
+### (a2) THE CENSUS OF ENTRIES (CONFIRMED by execution; the arm is written and green at the base)
+
+`tests/ui/compendiumEntryCensus.test.jsx` with its pin `tests/ui/compendiumEntryCensus.base.json`. It renders the hub,
+reads its section links, renders each linked section page from its own address, and counts an entry REACHABLE when its
+anchor stands in its section's DOM and its own address `/compendium/<id>` opens that section with the anchor present.
+Count at the base: **556** = tiers 15, economy 10, powers 32, magic-and-religion 8, living-world 25, stress 10,
+neighbours 12, operations 158, calamity 4 (274 = every entry of `COMPENDIUM_INDEX`), institutions 282. The roadmap
+counted 289 (INV:21); the index today holds 274 and the institutions are a second list of 282: the 289 is an older
+count of another set, said here, not chased. The second arm pins every element id of the hub (0) and of each section
+page (a-z 1, calamity 5, custom 1, economy 1, institutions 282, living-world 34, magic-and-religion 3, neighbours 1,
+operations 159, powers 3, stress 1, tiers 10): every anchor that resolves today must resolve at the tip.
+Plant (CONFIRMED): `CatalogTabs.jsx` `id={`tier-${t.id}`}` to `tierx-` reds the census; restored, sha256 equal
+(`480d7d27…`).
+
+### (b) THE MAP, THE HUB (today, top to bottom, beside the device)
+
+| # | What the visitor sees | Device (grammar / the sample's rule) |
+|---|---|---|
+| 1 | small capitals line "RULES AND DATA REFERENCE" | `sg-kicker` (device 2). The fragment drops it: GONE, no ruling cuts it, so it STAYS until the chair rules (QUESTION 1) |
+| 2 | "Compendium" | `h1` in `sg-head` |
+| 3 | "How the simulator builds and runs a settlement." | `sg-deck` (RULED K1: the product's line holds over the fragment's longer one) |
+| 4 | the search box "Search the whole Compendium" in a tinted band, with its drop list of results (a category chip in a colour per category) and its empty line | `cx-search` field (the sample's rule B, page's own stylesheet); the drop list as a ruled list under the field, the category in ONE ink (decided (e): the fragment is silent) |
+| 5 | the panel's tinted box with a border around the grid | goes (the paper is the ground) |
+| 6 | twelve dark tiles, flush, three to a row (two on a phone), each a painting under a scrim, a kicker "THE WORLD" / "HOW IT WORKS" (desk only), the name and the count in gold | two group heads `h2.cx-group` "The world" and "How it works" (the tiles' own kickers, printed once each: case changes no word); tiles four to a row at the working width (two at 390), the painting whole with a hairline ring, name and count on the paper under it (the sample's rule D). Counts from `BOX_COUNTS` as today (decided (d)) |
+| 7 | the A–Z tile and the custom tile (no kicker) | the sample's headless half-row (`cx-nohead`) |
+| 8 | the custom tile: launch scrim, shimmer on its name, the "Available at launch" chip | the chip `AvailableAtLaunchPill` and `data-skin="launch"` kept as the doors' lanes built them (decided (c)); the name on paper in ink like every tile; the scrim and the shimmer go with the scrims (QUESTION 2) |
+
+Sections and the entry (pages 2 and 3), map in short (to be completed by the successor before page 2): Back button
+(kept, `sg-btn--plain` as the fragment, the product's own `Button` per the recipe) and a PATH LINE (the sample's rule A:
+"Compendium / <section>" and on an entry "/ <entry name>"); `PageHeader` eyebrow "COMPENDIUM" + title becomes the path
+line + `h1` (the eyebrow's word is the path's first step); the search bar "Search this section" becomes `cx-search`;
+the panel box goes; Institutions: 282 cards in five columns become the folded roll with an index by class and one `h2`
+per class (rule C; a "Size" column head in `.cx-rollhead` is SAMPLE-NEW and is not built until ruled); Tiers: the rows
+become `dl.sg-fields.cx-side`, the left-striped `SectionHeading`s become `h2.cx-sec` under the grammar's rule, the five
+tier inks become one (the roadmap's 4.E2 take out 3).
+
+### (c) IDS, ANCHORS AND ADDRESSES (CONFIRMED by execution: the census's second arm holds them)
+
+Addresses: `/compendium` (hub), `/compendium/<section>` (12), `/compendium/<entryId>` (274), and the old forms the
+panel redirects (`legacyCompendiumTarget`: `?tab=`, `?mode=custom`, `?cat=`, a bare `#anchor` of `ANCHOR_TO_TAB`),
+untouched by a layout change. Links into the Compendium from outside it (search under `src`): `HowToUse.jsx` (3),
+`howto/AboutManifesto.jsx` (2), `guidance/SurveyorGlossary.jsx` (2), `settlement/eventComposer/EventComposerDeityField.jsx`
+(navigate with a search), `lib/seoCompendium.js`, `lib/routes.js` (the route builders). All land on an address above.
+
+### (d) THE PINS (tests that read a file the hub's page would change; search, 27 files read the panel, dashboard or
+global search; 24 read CatalogTabs)
+
+The hub's change touches `CompendiumPanel.jsx`, `compendium/CompendiumDashboard.jsx`, `compendium/CompendiumGlobalSearch.jsx`,
+`src/config/pageBackgrounds.js` (shared lines), a new `src/styles/compendiumPage.css` and its generated wash outline.
+Run each BY NAME before and after (the list is `grep -rln "CompendiumPanel\|CompendiumDashboard\|CompendiumGlobalSearch" tests`):
+among them `tests/ui/compendiumHubNavigation.test.jsx`, `tests/ui/compendiumPanel.smoke.test.jsx`,
+`tests/ui/compendiumHubs.test.jsx`, `tests/design/compendiumHubPhone.test.jsx` (pins the phone's two columns and the
+kicker hidden on a phone: WILL MOVE, its assertions on inline styles), `tests/design/compendiumSearchWords.test.jsx`,
+`tests/components/launchLock.libraryHeaderLanding.test.jsx` (the custom tile's lock), `tests/lint/launchPillHostWrap.walker.test.js`,
+`tests/components/washWrapper.test.jsx`, `tests/config/viewGrounds.test.js`, `tests/build/washOutlines.test.js`,
+`tests/compendiumGlobalSearch.test.jsx`; and the lints `deepCraftKillList`, `samenessCensus.walker`, `contrast`,
+`pageClashCensus.walker`. Today's figures of each: NOT YET RUN (the successor's first step).
+
+THE WALKERS FOR THE NEW TEST FILE (CONFIRMED, by name, base = without the file, tip = with it): 
+`negativeAssertionAnchor.walker` 1 failed / 8 passed at both (the same red, "no NEW un-anchored negative assertion",
+neither log names the census file); `sovereigntyKindPools.walker` 53 passed at both; `sovereigntyLightingContract.walker`
+1 failed / 33 passed at both (the same red, "THE CENSUS IS AN ASSERTION"; the census file not named). Both reds stand on
+the base and are not this lane's; said once, not chased.
+
+### (e) WHO ELSE RENDERS THEM
+
+`CompendiumPanel` is rendered by `AppViews.jsx` (the page) and in the non-standalone form (a panel, `standalone=false`)
+by no other view today (search: the other files naming it are imports of its exports, `legacyCompendiumTarget`,
+and comments: `HowToUse.jsx`, `dossier/useNavigateToEntity.js`, `EntityPicker.jsx`, `legal/TermsPage.jsx`, `App.jsx`:
+to be confirmed per file by the successor before the change). `CompendiumHubGrid` and `AtoZIndex` are rendered only by
+the panel. `CatalogTabs`'s tabs: only by the panel (to confirm by search).
+
+### (f), (g), (h) (the sampled family's three tables)
+
+(f) THE WORDS, the hub (by reading; the script for every page is the successor's, under `tools/`):
+SAME: "Compendium", "Search the whole Compendium", the twelve labels, the counts (6, 30, 282, 158, 21, 4, 8; drawn from
+`BOX_COUNTS`), "Available at launch". RULED: the deck (K1, the product's line). GONE: "RULES AND DATA REFERENCE"
+(QUESTION 1); the per-tile kickers stand once each as group heads (same words). SAMPLE-NEW: none on the hub.
+(g) THE CONTROLS, the hub: the search field (typing filters the drop list of the index; Enter / a click opens the entry's
+section at its anchor, pre-filling that section's search; Escape and "Clear search" clear it): kept, same behaviour;
+twelve tile links (a click opens the section page; the custom tile opens its door page while the door is closed):
+kept. Signed in or out, tier, purchases: only the custom tile changes (its chip while purchases are closed; its count
+only when `customContentCount > 0`, which another lane is making zero while the door is closed: the count's source
+stays ONE expression, `customCount={customContentCount}` in `CompendiumPanel.jsx`, so the two changes merge).
+(h) THE STATES, the hub: search empty / with results / no match (the empty line and its Clear) / the custom tile locked
+(purchases closed) or open, with or without a count. The fragment shows the first; the rest take the same devices (the
+drop list and the no-match line as ruled lines under the field, a notice for none).
+
+## QUESTIONS FOR THE CHAIR (sent by message)
+
+1. The hub's small capitals line "RULES AND DATA REFERENCE": the fragment drops it and no ruling cuts it. Kept as the
+   kicker until ruled?
+2. The custom tile: decided (c) keeps the chip and the lock; the fragment sets the name on paper in ink. Reading taken:
+   the chip `AvailableAtLaunchPill` as drawn and `data-skin="launch"` kept; the launch scrim and the shimmer on the
+   name go with the other scrims. Right?
+3. The wash is keyed by VIEW: taking it for `compendium` changes the ground of every Compendium address at once,
+   the custom door page included, and the wash takes main's padding, so the sections' frame must come into the grammar
+   in the same push as the hub (their bodies each in their own push after). The door page's line itself unchanged.
+   Accepted?
+
+## THE REDS ON THE BASE THAT ARE NOT THIS LANE'S (not chased)
+
+`presumedThings.walker` (one row of Privacy; the joiner re-keys it); `phoneChromeFloor` (rows waiting on the owner's
+signing); `voiceMechanics` (two, cured by a lane not yet joined); `architectureFreshness`'s doc counts (the final
+tree's); `tests/copy/hallWordsPin.test.jsx` (cured on another lane); the manifest's totality for
+`tests/design/siteGrammarSheet.test.js` (another lane's unit).
+
+## FOR THE OWNER
+
+Nothing a visitor sees has changed on this lane yet.
+
+## FOR THE OWNER'S SIGNING
+
+Nothing.
+
+## RESUME PLAN (a successor starts here)
+
+1. Set up (COMMON-FOURTEENTH point 4), `git fetch origin lane/site-page-compendium-2026-12-08` and check it out; read
+   this file, the two start files, the seating prompt's points 1 to 10 (the chair re-sends them), GRAMMAR.md, the
+   sample (`hub-new.html`, `extra.css`, MEASURES.md, SECOND-PASS.md) and site-ground STATE "HOW A PAGE TAKES THE GROUND".
+2. Run `tests/ui/compendiumEntryCensus.test.jsx` (green, 556) and every pin of (d) by name, saying today's figures here.
+3. Read the chair's answers to QUESTIONS 1 to 3.
+4. THE HUB: red-first arms (a new test: the hub's root is `.sg`, its sheet `sg-sheet`, its body in the devices with no
+   inline size, stripe, corner, shadow or fill; the census arm stays green); then the recipe's steps 3 to 6: `WASH_NAMES`
+   + `compendium`, `node scripts/generate-wash-outlines.mjs` and `--check`; `VIEW_GROUNDS.compendium = { wash:
+   'compendium', width: 'working' }` (decided (f)); `src/styles/compendiumPage.css` from the sample's `extra.css` (rules A,
+   B, D and the hub's tail; every selector under `.sg`), with its arm at the END of `tests/design/siteGrammarSheet.test.js`
+   under a heading comment "COMPENDIUM"; the hub composed as `hub-new.html` in `CompendiumPanel.jsx` and
+   `CompendiumHubGrid`; the sections' frame (Back, path line, `h1`, `cx-search`) in the same push (QUESTION 3).
+5. Pictures (start file: one commit under `pictures/`, base beside tip and the fragment mounted, JPEG 70), push, the sha
+   to the chair in one line; then the proofs (offPaper, scrollCost, printMeasure, the proof tool base beside tip on the
+   Compendium pages and the fixed set; contrast and pageClashCensus by name), STATE, push.
+6. Then page 2 (Institutions, `sample section-new.html`) and page 3 (`/compendium/tier-village`, `entry-new.html`), one a push.

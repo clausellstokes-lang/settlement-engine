@@ -1,0 +1,3326 @@
+{
+ "count": 556,
+ "base": "ea155aa2ad (lane/fourth-join-2026-12-06), counted by execution 2026-12-08",
+ "bySection": {
+  "tiers": 15,
+  "economy": 10,
+  "powers": 32,
+  "magic-and-religion": 8,
+  "living-world": 25,
+  "stress": 10,
+  "neighbours": 12,
+  "operations": 158,
+  "calamity": 4,
+  "institutions": 282
+ },
+ "entries": [
+  {
+   "id": "tier-thorp",
+   "term": "Thorpe",
+   "section": "tiers"
+  },
+  {
+   "id": "tier-hamlet",
+   "term": "Hamlet",
+   "section": "tiers"
+  },
+  {
+   "id": "tier-village",
+   "term": "Village",
+   "section": "tiers"
+  },
+  {
+   "id": "tier-town",
+   "term": "Town",
+   "section": "tiers"
+  },
+  {
+   "id": "tier-city",
+   "term": "City",
+   "section": "tiers"
+  },
+  {
+   "id": "tier-metropolis",
+   "term": "Metropolis",
+   "section": "tiers"
+  },
+  {
+   "id": "route-road",
+   "term": "Road",
+   "section": "tiers"
+  },
+  {
+   "id": "route-crossroads",
+   "term": "Crossroads",
+   "section": "tiers"
+  },
+  {
+   "id": "route-port",
+   "term": "Port",
+   "section": "tiers"
+  },
+  {
+   "id": "route-river",
+   "term": "River",
+   "section": "tiers"
+  },
+  {
+   "id": "route-mountain-pass",
+   "term": "Mountain Pass",
+   "section": "tiers"
+  },
+  {
+   "id": "route-isolated",
+   "term": "Isolated",
+   "section": "tiers"
+  },
+  {
+   "id": "threat-safe-heartland",
+   "term": "Safe Heartland",
+   "section": "tiers"
+  },
+  {
+   "id": "threat-active-frontier",
+   "term": "Active Frontier",
+   "section": "tiers"
+  },
+  {
+   "id": "threat-embattled-region",
+   "term": "Embattled Region",
+   "section": "tiers"
+  },
+  {
+   "id": "econ-prosperity-tiers",
+   "term": "Prosperity Tiers",
+   "section": "economy"
+  },
+  {
+   "id": "econ-priority-sliders",
+   "term": "Priority Sliders",
+   "section": "economy"
+  },
+  {
+   "id": "econ-exports-imports",
+   "term": "Exports & Imports",
+   "section": "economy"
+  },
+  {
+   "id": "econ-supply-chains",
+   "term": "Supply Chains",
+   "section": "economy"
+  },
+  {
+   "id": "econ-coherence-check",
+   "term": "Coherence Check",
+   "section": "economy"
+  },
+  {
+   "id": "arch-merchant-republic",
+   "term": "Merchant Republic",
+   "section": "powers"
+  },
+  {
+   "id": "arch-trade-crossroads",
+   "term": "Trade Crossroads",
+   "section": "powers"
+  },
+  {
+   "id": "arch-merchant-army",
+   "term": "Merchant Army",
+   "section": "powers"
+  },
+  {
+   "id": "arch-theocratic-economy",
+   "term": "Theocratic Economy",
+   "section": "powers"
+  },
+  {
+   "id": "arch-military-fortress",
+   "term": "Military Fortress",
+   "section": "powers"
+  },
+  {
+   "id": "arch-frontier-outpost",
+   "term": "Frontier Outpost",
+   "section": "powers"
+  },
+  {
+   "id": "arch-besieged-holdout",
+   "term": "Besieged Holdout",
+   "section": "powers"
+  },
+  {
+   "id": "arch-secular-brutalism",
+   "term": "Secular Brutalism",
+   "section": "powers"
+  },
+  {
+   "id": "arch-state-crime",
+   "term": "State Crime",
+   "section": "powers"
+  },
+  {
+   "id": "arch-theocracy",
+   "term": "Theocracy",
+   "section": "powers"
+  },
+  {
+   "id": "arch-holy-sanctuary",
+   "term": "Holy Sanctuary",
+   "section": "powers"
+  },
+  {
+   "id": "arch-crusader-synthesis",
+   "term": "Crusader Synthesis",
+   "section": "powers"
+  },
+  {
+   "id": "arch-heresy-suppression",
+   "term": "Heresy Suppression",
+   "section": "powers"
+  },
+  {
+   "id": "arch-religious-fraud",
+   "term": "Religious Fraud",
+   "section": "powers"
+  },
+  {
+   "id": "arch-crusader-chapter",
+   "term": "Crusader Chapter",
+   "section": "powers"
+  },
+  {
+   "id": "arch-mage-city",
+   "term": "Mage City",
+   "section": "powers"
+  },
+  {
+   "id": "arch-arcane-academy",
+   "term": "Arcane Academy",
+   "section": "powers"
+  },
+  {
+   "id": "arch-magic-fills-void",
+   "term": "Magic Fills Void",
+   "section": "powers"
+  },
+  {
+   "id": "arch-arcane-black-market",
+   "term": "Arcane Black Market",
+   "section": "powers"
+  },
+  {
+   "id": "arch-mage-theocracy",
+   "term": "Mage Theocracy",
+   "section": "powers"
+  },
+  {
+   "id": "arch-magic-militarized",
+   "term": "Magic Militarized",
+   "section": "powers"
+  },
+  {
+   "id": "arch-crime-fills-vacuum",
+   "term": "Crime Fills Vacuum",
+   "section": "powers"
+  },
+  {
+   "id": "arch-criminal-haven",
+   "term": "Criminal Haven",
+   "section": "powers"
+  },
+  {
+   "id": "arch-merchant-criminal-blur",
+   "term": "Merchant-Criminal Blur",
+   "section": "powers"
+  },
+  {
+   "id": "arch-lawless-frontier",
+   "term": "Lawless Frontier",
+   "section": "powers"
+  },
+  {
+   "id": "arch-safe-province-capital",
+   "term": "Safe Province Capital",
+   "section": "powers"
+  },
+  {
+   "id": "arch-balanced",
+   "term": "Balanced",
+   "section": "powers"
+  },
+  {
+   "id": "arch-merchant-hunters-lodge",
+   "term": "Merchant Hunters Lodge",
+   "section": "powers"
+  },
+  {
+   "id": "arch-mining-colony",
+   "term": "Mining Colony",
+   "section": "powers"
+  },
+  {
+   "id": "arch-plague-of-beasts",
+   "term": "Plague of Beasts",
+   "section": "powers"
+  },
+  {
+   "id": "arcane-magic-as-economic-buffer",
+   "term": "Magic as Economic Buffer",
+   "section": "magic-and-religion"
+  },
+  {
+   "id": "arcane-magic-suppression",
+   "term": "Magic Suppression",
+   "section": "magic-and-religion"
+  },
+  {
+   "id": "arcane-arcane-criminal-ecosystem",
+   "term": "Arcane-Criminal Ecosystem",
+   "section": "magic-and-religion"
+  },
+  {
+   "id": "arcane-religion-governance",
+   "term": "Religion & Governance",
+   "section": "magic-and-religion"
+  },
+  {
+   "id": "arcane-magic-faith-unified",
+   "term": "Magic & Faith Unified",
+   "section": "magic-and-religion"
+  },
+  {
+   "id": "living-advance-time",
+   "term": "Advance Time",
+   "section": "living-world"
+  },
+  {
+   "id": "living-the-self-ending-war",
+   "term": "The Self-Ending War",
+   "section": "living-world"
+  },
+  {
+   "id": "living-the-living-pantheon",
+   "term": "The Living Pantheon",
+   "section": "living-world"
+  },
+  {
+   "id": "living-the-chronicle",
+   "term": "The Chronicle",
+   "section": "living-world"
+  },
+  {
+   "id": "system-doctrine",
+   "term": "Doctrine — supply-web warfare",
+   "section": "living-world"
+  },
+  {
+   "id": "system-momentum",
+   "term": "Momentum",
+   "section": "living-world"
+  },
+  {
+   "id": "system-upswing",
+   "term": "Upswing arcs",
+   "section": "living-world"
+  },
+  {
+   "id": "system-resources",
+   "term": "Resource dynamics",
+   "section": "living-world"
+  },
+  {
+   "id": "system-generosity",
+   "term": "Constructive flows — generosity",
+   "section": "living-world"
+  },
+  {
+   "id": "system-peace",
+   "term": "The peace engine",
+   "section": "living-world"
+  },
+  {
+   "id": "system-navy",
+   "term": "The naval layer",
+   "section": "living-world"
+  },
+  {
+   "id": "system-convergence",
+   "term": "Foreign intervention",
+   "section": "living-world"
+  },
+  {
+   "id": "system-lifecycle",
+   "term": "Settlement lifecycle",
+   "section": "living-world"
+  },
+  {
+   "id": "system-corruption",
+   "term": "The corruption web",
+   "section": "living-world"
+  },
+  {
+   "id": "system-infostatecraft",
+   "term": "Information statecraft",
+   "section": "living-world"
+  },
+  {
+   "id": "system-distancepricednews",
+   "term": "News pays for distance",
+   "section": "living-world"
+  },
+  {
+   "id": "system-reframe",
+   "term": "Gifts and debts remembered",
+   "section": "living-world"
+  },
+  {
+   "id": "system-spatialconsequence",
+   "term": "Spatial consequence",
+   "section": "living-world"
+  },
+  {
+   "id": "system-provenance",
+   "term": "The provenance ledger",
+   "section": "living-world"
+  },
+  {
+   "id": "system-urbanfabric",
+   "term": "Urban fabric",
+   "section": "living-world"
+  },
+  {
+   "id": "system-npcgrowth",
+   "term": "NPC growth",
+   "section": "living-world"
+  },
+  {
+   "id": "system-npcladder",
+   "term": "The contested court",
+   "section": "living-world"
+  },
+  {
+   "id": "system-traditions",
+   "term": "Living traditions",
+   "section": "living-world"
+  },
+  {
+   "id": "system-roads",
+   "term": "Named travellers on the roads",
+   "section": "living-world"
+  },
+  {
+   "id": "system-calamity",
+   "term": "The Great Calamity",
+   "section": "living-world"
+  },
+  {
+   "id": "stress-famine",
+   "term": "Famine",
+   "section": "stress"
+  },
+  {
+   "id": "stress-plague",
+   "term": "Plague",
+   "section": "stress"
+  },
+  {
+   "id": "stress-siege",
+   "term": "Siege",
+   "section": "stress"
+  },
+  {
+   "id": "stress-political-fracture",
+   "term": "Political Fracture",
+   "section": "stress"
+  },
+  {
+   "id": "rel-trade-partner",
+   "term": "Trade Partner",
+   "section": "neighbours"
+  },
+  {
+   "id": "rel-allied",
+   "term": "Allied",
+   "section": "neighbours"
+  },
+  {
+   "id": "rel-patron",
+   "term": "Patron",
+   "section": "neighbours"
+  },
+  {
+   "id": "rel-client",
+   "term": "Client",
+   "section": "neighbours"
+  },
+  {
+   "id": "rel-rival",
+   "term": "Rival",
+   "section": "neighbours"
+  },
+  {
+   "id": "rel-cold-war",
+   "term": "Cold War",
+   "section": "neighbours"
+  },
+  {
+   "id": "rel-hostile",
+   "term": "Hostile",
+   "section": "neighbours"
+  },
+  {
+   "id": "rel-neutral",
+   "term": "Neutral",
+   "section": "neighbours"
+  },
+  {
+   "id": "xset-npc-contacts",
+   "term": "NPC Contacts",
+   "section": "neighbours"
+  },
+  {
+   "id": "xset-cross-settlement-conflicts",
+   "term": "Cross-Settlement Conflicts",
+   "section": "neighbours"
+  },
+  {
+   "id": "xset-bidirectional-cascade",
+   "term": "Bidirectional Cascade",
+   "section": "neighbours"
+  },
+  {
+   "id": "xset-delink-cleanup",
+   "term": "Delink Cleanup",
+   "section": "neighbours"
+  },
+  {
+   "id": "ladder-prosperity",
+   "term": "Prosperity",
+   "section": "economy"
+  },
+  {
+   "id": "ladder-priority",
+   "term": "Priority Bands",
+   "section": "economy"
+  },
+  {
+   "id": "ladder-chain-status",
+   "term": "Chain Status",
+   "section": "economy"
+  },
+  {
+   "id": "ladder-coherence",
+   "term": "Coherence Check",
+   "section": "economy"
+  },
+  {
+   "id": "ladder-food-security",
+   "term": "Food Security",
+   "section": "economy"
+  },
+  {
+   "id": "ladder-stability",
+   "term": "Settlement Stability",
+   "section": "stress"
+  },
+  {
+   "id": "ladder-strain",
+   "term": "Capacity Strain",
+   "section": "stress"
+  },
+  {
+   "id": "ladder-severity",
+   "term": "Stressor Severity",
+   "section": "stress"
+  },
+  {
+   "id": "ladder-magnitude",
+   "term": "Relief Magnitude",
+   "section": "stress"
+  },
+  {
+   "id": "ladder-safety",
+   "term": "Safety",
+   "section": "stress"
+  },
+  {
+   "id": "ladder-defense-readiness",
+   "term": "Defense Readiness",
+   "section": "stress"
+  },
+  {
+   "id": "ladder-legitimacy",
+   "term": "Public Legitimacy",
+   "section": "powers"
+  },
+  {
+   "id": "ladder-capture",
+   "term": "Criminal Capture",
+   "section": "powers"
+  },
+  {
+   "id": "ladder-pantheon-rank",
+   "term": "Pantheon Rank",
+   "section": "magic-and-religion"
+  },
+  {
+   "id": "ladder-magic-level",
+   "term": "Magic Level",
+   "section": "magic-and-religion"
+  },
+  {
+   "id": "ladder-magic-legality",
+   "term": "Magic Legality",
+   "section": "magic-and-religion"
+  },
+  {
+   "id": "op-applyevent",
+   "term": "Apply an event",
+   "section": "operations"
+  },
+  {
+   "id": "op-undolastevent",
+   "term": "Undo last event",
+   "section": "operations"
+  },
+  {
+   "id": "op-charteruserroute",
+   "term": "Charter a road",
+   "section": "operations"
+  },
+  {
+   "id": "op-recordsnapshot",
+   "term": "Record a snapshot",
+   "section": "operations"
+  },
+  {
+   "id": "op-reverttosnapshot",
+   "term": "Revert to a snapshot",
+   "section": "operations"
+  },
+  {
+   "id": "op-destroysavedsettlement",
+   "term": "Destroy a saved settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-generatesettlement",
+   "term": "Generate a settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-regensection",
+   "term": "Regenerate a section",
+   "section": "operations"
+  },
+  {
+   "id": "op-canonize",
+   "term": "Canonize the settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-uncanonize",
+   "term": "Uncanonize the settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-applyeventbatch",
+   "term": "Apply a batch of events",
+   "section": "operations"
+  },
+  {
+   "id": "op-canonizesavedsettlement",
+   "term": "Canonize a saved settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-commitpendingedits",
+   "term": "Commit pending edits",
+   "section": "operations"
+  },
+  {
+   "id": "op-refreshpendingedits",
+   "term": "Review pending edits again",
+   "section": "operations"
+  },
+  {
+   "id": "op-importgallerymapwithcampaign",
+   "term": "Import a gallery map with its campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-instantworld",
+   "term": "Build an instant world",
+   "section": "operations"
+  },
+  {
+   "id": "op-importgallerysettlement",
+   "term": "Import a gallery settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-rebuildcampaignregionalgraph",
+   "term": "Rebuild the regional graph",
+   "section": "operations"
+  },
+  {
+   "id": "op-injectcampaignstressor",
+   "term": "Inject a regional stressor",
+   "section": "operations"
+  },
+  {
+   "id": "op-resolvecampaignstressor",
+   "term": "Resolve a regional stressor",
+   "section": "operations"
+  },
+  {
+   "id": "op-undocampaignstressorbridge",
+   "term": "Undo a stressor change",
+   "section": "operations"
+  },
+  {
+   "id": "op-applyqueuedregionalimpact",
+   "term": "Apply a queued regional impact",
+   "section": "operations"
+  },
+  {
+   "id": "op-resolveregionalimpact",
+   "term": "Resolve a regional impact",
+   "section": "operations"
+  },
+  {
+   "id": "op-requestnarrative",
+   "term": "Request narrative refinement",
+   "section": "operations"
+  },
+  {
+   "id": "op-requestprogression",
+   "term": "Request a progression account",
+   "section": "operations"
+  },
+  {
+   "id": "op-applycosmeticrename",
+   "term": "Apply a cosmetic rename",
+   "section": "operations"
+  },
+  {
+   "id": "op-revertcurrenttoraw",
+   "term": "Revert to the raw text",
+   "section": "operations"
+  },
+  {
+   "id": "op-applycustomcontentcommand",
+   "term": "Apply a custom-content command",
+   "section": "operations"
+  },
+  {
+   "id": "op-applyreviewedsupplychaincommand",
+   "term": "Apply a reviewed supply-chain command",
+   "section": "operations"
+  },
+  {
+   "id": "op-importcustomcontentarchive",
+   "term": "Import a custom-content archive",
+   "section": "operations"
+  },
+  {
+   "id": "op-loadcustomcontentfromcloud",
+   "term": "Load custom content from the cloud",
+   "section": "operations"
+  },
+  {
+   "id": "op-migratelocalcustomcontenttocloud",
+   "term": "Migrate local custom content to the cloud",
+   "section": "operations"
+  },
+  {
+   "id": "op-importaccountdata",
+   "term": "Import account data",
+   "section": "operations"
+  },
+  {
+   "id": "op-canonizecampaignworld",
+   "term": "Canonize the campaign world",
+   "section": "operations"
+  },
+  {
+   "id": "op-canonizecampaignworldspatial",
+   "term": "Canonize the spatial world",
+   "section": "operations"
+  },
+  {
+   "id": "op-updatecampaignsimulationrules",
+   "term": "Update the simulation rules",
+   "section": "operations"
+  },
+  {
+   "id": "op-advancecampaignworld",
+   "term": "Advance the world",
+   "section": "operations"
+  },
+  {
+   "id": "op-catchupcampaignworld",
+   "term": "Catch the world up",
+   "section": "operations"
+  },
+  {
+   "id": "op-applycampaigncontentbindingmigration",
+   "term": "Apply a campaign content migration",
+   "section": "operations"
+  },
+  {
+   "id": "op-resolveintervalmajors",
+   "term": "Resolve interval majors",
+   "section": "operations"
+  },
+  {
+   "id": "op-applyworldpulseproposal",
+   "term": "Apply a world-pulse proposal",
+   "section": "operations"
+  },
+  {
+   "id": "op-recordpartyimpact",
+   "term": "Record a party impact",
+   "section": "operations"
+  },
+  {
+   "id": "op-recordcanonrelationshipripple",
+   "term": "Record a relationship ripple",
+   "section": "operations"
+  },
+  {
+   "id": "op-reversecanonrelationshipripple",
+   "term": "Reverse a relationship ripple",
+   "section": "operations"
+  },
+  {
+   "id": "op-dismissworldpulseproposal",
+   "term": "Dismiss a world-pulse proposal",
+   "section": "operations"
+  },
+  {
+   "id": "op-stagerealmverb",
+   "term": "Stage a realm action",
+   "section": "operations"
+  },
+  {
+   "id": "op-undolastpulse",
+   "term": "Undo last pulse",
+   "section": "operations"
+  },
+  {
+   "id": "op-undolastproposalapply",
+   "term": "Undo a proposal apply",
+   "section": "operations"
+  },
+  {
+   "id": "op-assignnpc",
+   "term": "Settle a wanderer",
+   "section": "operations"
+  },
+  {
+   "id": "op-killnpc",
+   "term": "Record a death",
+   "section": "operations"
+  },
+  {
+   "id": "op-pardonnpc",
+   "term": "Pardon a wanderer",
+   "section": "operations"
+  },
+  {
+   "id": "op-undolastnpcverb",
+   "term": "Undo the last ruling",
+   "section": "operations"
+  },
+  {
+   "id": "op-setrealmmagicchoice",
+   "term": "Remember the realm magic answer",
+   "section": "operations"
+  },
+  {
+   "id": "op-setinstantknobpin",
+   "term": "Pin a realm knob against Surprise me",
+   "section": "operations"
+  },
+  {
+   "id": "op-setadvanceautoresolve",
+   "term": "Set the auto-resolve mode",
+   "section": "operations"
+  },
+  {
+   "id": "op-queueedit",
+   "term": "Queue an edit",
+   "section": "operations"
+  },
+  {
+   "id": "op-revertsingleedit",
+   "term": "Revert a single edit",
+   "section": "operations"
+  },
+  {
+   "id": "op-revertpendingedits",
+   "term": "Revert all pending edits",
+   "section": "operations"
+  },
+  {
+   "id": "op-setsettlement",
+   "term": "Set the settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearsettlement",
+   "term": "Clear the settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-setsavedsettlements",
+   "term": "Set the saved settlements",
+   "section": "operations"
+  },
+  {
+   "id": "op-setactivesaveid",
+   "term": "Set the active save",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearsavedsettlements",
+   "term": "Clear saved settlements",
+   "section": "operations"
+  },
+  {
+   "id": "op-removesavedsettlement",
+   "term": "Remove a saved settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-updatesavedsettlement",
+   "term": "Update a saved settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-renamenpc",
+   "term": "Rename an NPC",
+   "section": "operations"
+  },
+  {
+   "id": "op-renamefaction",
+   "term": "Rename a power",
+   "section": "operations"
+  },
+  {
+   "id": "op-applyusereditaction",
+   "term": "Apply a manual edit",
+   "section": "operations"
+  },
+  {
+   "id": "op-revertusereditaction",
+   "term": "Revert a manual edit",
+   "section": "operations"
+  },
+  {
+   "id": "op-persistactivesaveedit",
+   "term": "Persist an edit to the active save",
+   "section": "operations"
+  },
+  {
+   "id": "op-markexported",
+   "term": "Mark as exported",
+   "section": "operations"
+  },
+  {
+   "id": "op-hydratefromsave",
+   "term": "Load state from a save",
+   "section": "operations"
+  },
+  {
+   "id": "op-renamesettlement",
+   "term": "Rename the settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-retryoutbox",
+   "term": "Retry the sync outbox",
+   "section": "operations"
+  },
+  {
+   "id": "op-loadcampaigns",
+   "term": "Load campaigns",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearcampaigns",
+   "term": "Clear campaigns",
+   "section": "operations"
+  },
+  {
+   "id": "op-invalidatecampaignsession",
+   "term": "Invalidate the campaign session",
+   "section": "operations"
+  },
+  {
+   "id": "op-createcampaign",
+   "term": "Create a campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-createimportedcampaign",
+   "term": "Create an imported campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-renamecampaign",
+   "term": "Rename a campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-deletecampaign",
+   "term": "Delete a campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-togglecampaigncollapsed",
+   "term": "Collapse or expand a campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-addtocampaign",
+   "term": "Add a settlement to a campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-removefromcampaign",
+   "term": "Remove a settlement from a campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-withsettlementdeletionlock",
+   "term": "Guard a settlement deletion",
+   "section": "operations"
+  },
+  {
+   "id": "op-executeimportreconciliationdraft",
+   "term": "Apply an import reconciliation command",
+   "section": "operations"
+  },
+  {
+   "id": "op-savecampaignmap",
+   "term": "Save the campaign map",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearcampaignmap",
+   "term": "Clear the campaign map",
+   "section": "operations"
+  },
+  {
+   "id": "op-updatesavedcampaign",
+   "term": "Update a campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-appendcampaignchronicle",
+   "term": "Append to the campaign chronicle",
+   "section": "operations"
+  },
+  {
+   "id": "op-markcampaignlettersread",
+   "term": "Mark campaign letters read",
+   "section": "operations"
+  },
+  {
+   "id": "op-importtableevents",
+   "term": "Import table events",
+   "section": "operations"
+  },
+  {
+   "id": "op-setactivecampaign",
+   "term": "Set the active campaign",
+   "section": "operations"
+  },
+  {
+   "id": "op-queuesettlementevent",
+   "term": "Queue a settlement event",
+   "section": "operations"
+  },
+  {
+   "id": "op-cancelqueuedevent",
+   "term": "Cancel a queued event",
+   "section": "operations"
+  },
+  {
+   "id": "op-updatequeuedevent",
+   "term": "Update a queued event",
+   "section": "operations"
+  },
+  {
+   "id": "op-stagecomposerintent",
+   "term": "Stage a composer intent",
+   "section": "operations"
+  },
+  {
+   "id": "op-setregionalchannelstatus",
+   "term": "Set a regional channel status",
+   "section": "operations"
+  },
+  {
+   "id": "op-setcampaignregionalgraph",
+   "term": "Set the regional graph",
+   "section": "operations"
+  },
+  {
+   "id": "op-setregionalimpactstatus",
+   "term": "Set a regional impact's status",
+   "section": "operations"
+  },
+  {
+   "id": "op-setaisettlement",
+   "term": "Set the AI settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearaisettlement",
+   "term": "Clear the AI settlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-hydrateaifromsave",
+   "term": "Load AI content from a save",
+   "section": "operations"
+  },
+  {
+   "id": "op-setauth",
+   "term": "Set the auth session",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearauth",
+   "term": "Clear the auth session",
+   "section": "operations"
+  },
+  {
+   "id": "op-setavatarurl",
+   "term": "Set the profile image",
+   "section": "operations"
+  },
+  {
+   "id": "op-cleardossierentitlements",
+   "term": "Clear dossier entitlements",
+   "section": "operations"
+  },
+  {
+   "id": "op-refreshdossierentitlement",
+   "term": "Refresh a dossier entitlement",
+   "section": "operations"
+  },
+  {
+   "id": "op-initauth",
+   "term": "Initialize sign-in",
+   "section": "operations"
+  },
+  {
+   "id": "op-authsignup",
+   "term": "Sign up",
+   "section": "operations"
+  },
+  {
+   "id": "op-authsignin",
+   "term": "Sign in",
+   "section": "operations"
+  },
+  {
+   "id": "op-listcustomcontentrevisions",
+   "term": "Load custom-content revision history",
+   "section": "operations"
+  },
+  {
+   "id": "op-loadarchivedcustomcontent",
+   "term": "Load archived custom content",
+   "section": "operations"
+  },
+  {
+   "id": "op-loadcustomcontentenvironments",
+   "term": "Load custom-content environments",
+   "section": "operations"
+  },
+  {
+   "id": "op-rollbackcustomcontentenvironment",
+   "term": "Roll back a custom-content environment",
+   "section": "operations"
+  },
+  {
+   "id": "op-pinlegacycampaigncontentbindings",
+   "term": "Pin legacy campaign content",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearcloudcustomcontent",
+   "term": "Clear cloud custom content",
+   "section": "operations"
+  },
+  {
+   "id": "op-stagecorpuscandidates",
+   "term": "Stage corpus candidates",
+   "section": "operations"
+  },
+  {
+   "id": "op-reviewcorpuscandidate",
+   "term": "Review a corpus candidate",
+   "section": "operations"
+  },
+  {
+   "id": "op-removecorpuscandidate",
+   "term": "Remove a corpus candidate",
+   "section": "operations"
+  },
+  {
+   "id": "op-addplacement",
+   "term": "Add a map placement",
+   "section": "operations"
+  },
+  {
+   "id": "op-removeplacementlocal",
+   "term": "Remove a map placement",
+   "section": "operations"
+  },
+  {
+   "id": "op-updateplacement",
+   "term": "Update a map placement",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearallplacementslocal",
+   "term": "Clear all map placements",
+   "section": "operations"
+  },
+  {
+   "id": "op-applyautoplacement",
+   "term": "Place every settlement at once",
+   "section": "operations"
+  },
+  {
+   "id": "op-addlabel",
+   "term": "Add a map label",
+   "section": "operations"
+  },
+  {
+   "id": "op-updatelabel",
+   "term": "Update a map label",
+   "section": "operations"
+  },
+  {
+   "id": "op-deletelabel",
+   "term": "Delete a map label",
+   "section": "operations"
+  },
+  {
+   "id": "op-addmarker",
+   "term": "Add a map marker",
+   "section": "operations"
+  },
+  {
+   "id": "op-updatemarker",
+   "term": "Update a map marker",
+   "section": "operations"
+  },
+  {
+   "id": "op-deletemarker",
+   "term": "Delete a map marker",
+   "section": "operations"
+  },
+  {
+   "id": "op-addforest",
+   "term": "Add a map forest",
+   "section": "operations"
+  },
+  {
+   "id": "op-updateforest",
+   "term": "Update a map forest",
+   "section": "operations"
+  },
+  {
+   "id": "op-deleteforest",
+   "term": "Delete a map forest",
+   "section": "operations"
+  },
+  {
+   "id": "op-setmapsnapshot",
+   "term": "Set the map snapshot",
+   "section": "operations"
+  },
+  {
+   "id": "op-setmapbackdrop",
+   "term": "Set the map backdrop",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearmapbackdrop",
+   "term": "Clear the map backdrop",
+   "section": "operations"
+  },
+  {
+   "id": "op-bumpgeometryversion",
+   "term": "Bump the map geometry version",
+   "section": "operations"
+  },
+  {
+   "id": "op-replacemapstate",
+   "term": "Replace the map state",
+   "section": "operations"
+  },
+  {
+   "id": "op-resetmapstate",
+   "term": "Reset the map state",
+   "section": "operations"
+  },
+  {
+   "id": "op-pushmapundo",
+   "term": "Push a map undo step",
+   "section": "operations"
+  },
+  {
+   "id": "op-mapundo",
+   "term": "Undo a map change",
+   "section": "operations"
+  },
+  {
+   "id": "op-mapredo",
+   "term": "Redo a map change",
+   "section": "operations"
+  },
+  {
+   "id": "op-clearneighbour",
+   "term": "Clear a neighbour",
+   "section": "operations"
+  },
+  {
+   "id": "op-setcreditbalance",
+   "term": "Set the credit balance",
+   "section": "operations"
+  },
+  {
+   "id": "op-updateconfig",
+   "term": "Update the generation settings",
+   "section": "operations"
+  },
+  {
+   "id": "op-toggleinstitution",
+   "term": "Toggle an institution",
+   "section": "operations"
+  },
+  {
+   "id": "op-setinstitutiontoggles",
+   "term": "Set institution choices",
+   "section": "operations"
+  },
+  {
+   "id": "op-togglecategory",
+   "term": "Toggle a category",
+   "section": "operations"
+  },
+  {
+   "id": "op-setcategorytoggles",
+   "term": "Set category choices",
+   "section": "operations"
+  },
+  {
+   "id": "op-togglegood",
+   "term": "Toggle a trade good",
+   "section": "operations"
+  },
+  {
+   "id": "op-setgoodstoggles",
+   "term": "Set trade-good choices",
+   "section": "operations"
+  },
+  {
+   "id": "op-toggleservice",
+   "term": "Toggle a service",
+   "section": "operations"
+  },
+  {
+   "id": "op-setservicetoggles",
+   "term": "Set service choices",
+   "section": "operations"
+  },
+  {
+   "id": "op-resetalltoggles",
+   "term": "Reset every toggle",
+   "section": "operations"
+  },
+  {
+   "id": "op-bulksetinstitutions",
+   "term": "Bulk-set institutions",
+   "section": "operations"
+  },
+  {
+   "id": "op-bulksetservices",
+   "term": "Bulk-set services",
+   "section": "operations"
+  },
+  {
+   "id": "op-bulksetgoods",
+   "term": "Bulk-set trade goods",
+   "section": "operations"
+  },
+  {
+   "id": "calamity-flood",
+   "term": "Great Flood",
+   "section": "calamity"
+  },
+  {
+   "id": "calamity-fire",
+   "term": "Great Fire",
+   "section": "calamity"
+  },
+  {
+   "id": "calamity-quake",
+   "term": "Great Quake",
+   "section": "calamity"
+  },
+  {
+   "id": "calamity-storm",
+   "term": "Great Storm",
+   "section": "calamity"
+  },
+  {
+   "id": "inst-subsistence-farming",
+   "term": "Subsistence farming",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-communal-root-cellar",
+   "term": "Communal root cellar",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-fishing-community",
+   "term": "Fishing community",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-shepherd-collective",
+   "term": "Shepherd collective",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-woodcutter-s-camp",
+   "term": "Woodcutter's camp",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-common-grazing-land",
+   "term": "Common grazing land",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-fisher-s-landing",
+   "term": "Fisher's landing",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-shepherd",
+   "term": "Shepherd",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-dairy-farmer",
+   "term": "Dairy farmer",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-charcoal-burner",
+   "term": "Charcoal burner",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-peat-cutter",
+   "term": "Peat cutter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mine-open-cast",
+   "term": "Mine (open cast)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-stone-quarry",
+   "term": "Stone quarry",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-salt-works",
+   "term": "Salt works",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-hunter-s-lodge",
+   "term": "Hunter's lodge",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-periodic-market",
+   "term": "Periodic market",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-pawnbroker",
+   "term": "Pawnbroker",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-wayside-inn",
+   "term": "Wayside inn",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-alehouse",
+   "term": "Alehouse",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-caravanserai",
+   "term": "Caravanserai",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-pack-animal-trader",
+   "term": "Pack animal trader",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-stable-yard",
+   "term": "Stable yard",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-farmland",
+   "term": "Farmland",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-fishmonger",
+   "term": "Fishmonger",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-fish-market",
+   "term": "Fish market",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-beekeeper",
+   "term": "Beekeeper",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-wildfowler",
+   "term": "Wildfowler",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mine",
+   "term": "Mine",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-weekly-market",
+   "term": "Weekly market",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-travelers-inn",
+   "term": "Travelers' inn",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-ale-house",
+   "term": "Ale house",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-waystation",
+   "term": "Waystation",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-carriers-hiring-hall",
+   "term": "Carriers' hiring hall",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-stable-master",
+   "term": "Stable master",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-river-ferry",
+   "term": "River ferry",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-river-boatyard",
+   "term": "River boatyard",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-toll-bridge",
+   "term": "Toll bridge",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-market-square",
+   "term": "Market square",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-annual-fair",
+   "term": "Annual fair",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-merchant-guilds-3-8",
+   "term": "Merchant guilds (3-8)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-money-changers",
+   "term": "Money changers",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-inn-multiple",
+   "term": "Inn (multiple)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-taverns-5-20",
+   "term": "Taverns (5-20)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-coaching-inn",
+   "term": "Coaching inn",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-caravaneer-s-post",
+   "term": "Caravaneer's post",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-carriers-guild",
+   "term": "Carriers' guild",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-stable-district",
+   "term": "Stable district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-beast-trainers",
+   "term": "Beast trainers",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-post-relay-station",
+   "term": "Post relay station",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-shipyard",
+   "term": "Shipyard",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-barge-and-river-transport-company",
+   "term": "Barge and river transport company",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-docks-port-facilities",
+   "term": "Docks/port facilities",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-harbour-master-s-office",
+   "term": "Harbour master's office",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-customs-house",
+   "term": "Customs house",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-town-granary",
+   "term": "Town granary",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-merchant-warehouses",
+   "term": "Merchant warehouses",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-public-bathhouse",
+   "term": "Public bathhouse",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-slave-market",
+   "term": "Slave market",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-auction-house",
+   "term": "Auction house",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-assay-office",
+   "term": "Assay office",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mint",
+   "term": "Mint",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-listening-post",
+   "term": "Listening post",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-furrier-s-district",
+   "term": "Furrier's district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-daily-markets",
+   "term": "Daily markets",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-multiple-market-squares",
+   "term": "Multiple market squares",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-major-annual-fairs",
+   "term": "Major annual fairs",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-merchant-guilds-15-40",
+   "term": "Merchant guilds (15-40)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-banking-houses",
+   "term": "Banking houses",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-inns-and-taverns-district",
+   "term": "Inns and taverns (district)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-caravan-masters-exchange",
+   "term": "Caravan masters' exchange",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-city-granaries",
+   "term": "City granaries",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-warehouse-district",
+   "term": "Warehouse district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-slave-market-district",
+   "term": "Slave market district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mint-official",
+   "term": "Mint (official)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-chroniclers-exchange",
+   "term": "Chroniclers' exchange",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-district-markets-5-10",
+   "term": "District markets (5-10)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-international-trade-center",
+   "term": "International trade center",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-merchant-guilds-50-100",
+   "term": "Merchant guilds (50-100+)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-banking-district",
+   "term": "Banking district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-state-granary-complex",
+   "term": "State granary complex",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-access-to-external-mill",
+   "term": "Access to external mill",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-maltster",
+   "term": "Maltster",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-resident-smith-part-time",
+   "term": "Resident smith (part-time)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-carpenter-part-time",
+   "term": "Carpenter (part-time)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mill",
+   "term": "Mill",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-blacksmith",
+   "term": "Blacksmith",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-carpenter",
+   "term": "Carpenter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-thatcher",
+   "term": "Thatcher",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-cooper",
+   "term": "Cooper",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-apothecary",
+   "term": "Apothecary",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-bowyer-fletcher",
+   "term": "Bowyer & fletcher",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-sawmill",
+   "term": "Sawmill",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-brewer",
+   "term": "Brewer",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-tannery",
+   "term": "Tannery",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-fuller",
+   "term": "Fuller",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-dyer",
+   "term": "Dyer",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-potter",
+   "term": "Potter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-brickmaker",
+   "term": "Brickmaker",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-cobbler",
+   "term": "Cobbler",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-tailor",
+   "term": "Tailor",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-midwife",
+   "term": "Midwife",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-woodcarver",
+   "term": "Woodcarver",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-village-scribe",
+   "term": "Village scribe",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-cartographer-s-workshop",
+   "term": "Cartographer's workshop",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mills-2-5",
+   "term": "Mills (2-5)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-blacksmiths-3-10",
+   "term": "Blacksmiths (3-10)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-jeweller",
+   "term": "Jeweller",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-carpenters-5-15",
+   "term": "Carpenters (5-15)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-apothecary-established",
+   "term": "Apothecary (established)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-bowyers-fletchers-guild",
+   "term": "Bowyers & fletchers (guild)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-sawmill-commercial",
+   "term": "Sawmill (commercial)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-brewery",
+   "term": "Brewery",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-vintner",
+   "term": "Vintner",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-tanners",
+   "term": "Tanners",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-tanner-established",
+   "term": "Tanner (established)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-weavers-textile-workers",
+   "term": "Weavers/Textile workers",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-cobbler-s-guild",
+   "term": "Cobbler's guild",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-tailor-s-guild",
+   "term": "Tailor's guild",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-butchers-3-8",
+   "term": "Butchers (3-8)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-bakers-5-15",
+   "term": "Bakers (5-15)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-smelter",
+   "term": "Smelter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-chandler",
+   "term": "Chandler",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-glassblower",
+   "term": "Glassblower",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-ropemaker",
+   "term": "Ropemaker",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-printing-house",
+   "term": "Printing house",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-craft-guilds-5-15",
+   "term": "Craft guilds (5-15)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-alchemist-shop",
+   "term": "Alchemist shop",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-specialized-metalworkers",
+   "term": "Specialized metalworkers",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-luxury-goods-quarter",
+   "term": "Luxury goods quarter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-apothecary-district",
+   "term": "Apothecary district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-glassmakers",
+   "term": "Glassmakers",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-cartographer-s-guild",
+   "term": "Cartographer's guild",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-craft-guilds-30-80",
+   "term": "Craft guilds (30-80)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-alchemist-quarter",
+   "term": "Alchemist quarter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-craft-guilds-100-150",
+   "term": "Craft guilds (100-150+)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-wayside-shrine",
+   "term": "Wayside shrine",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-access-to-parish-church",
+   "term": "Access to parish church",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-burial-ground",
+   "term": "Burial ground",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-parish-church",
+   "term": "Parish church",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-graveyard",
+   "term": "Graveyard",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-priest-resident",
+   "term": "Priest (resident)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-druid-circle",
+   "term": "Druid Circle",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-parish-churches-2-5",
+   "term": "Parish churches (2-5)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-parish-burial-grounds",
+   "term": "Parish burial grounds",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-monastery-or-friary",
+   "term": "Monastery or friary",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-small-hospital",
+   "term": "Small hospital",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-almshouse",
+   "term": "Almshouse",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-foundling-home",
+   "term": "Foundling home",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-elder-grove-council",
+   "term": "Elder Grove Council",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-parish-churches-10-30",
+   "term": "Parish churches (10-30)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-burial-grounds-and-charnel-house",
+   "term": "Burial grounds and charnel house",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-multiple-monasteries",
+   "term": "Multiple monasteries",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-cathedral-10-000-only",
+   "term": "Cathedral (10,000+ only)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-major-hospital",
+   "term": "Major hospital",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-parish-churches-50-100",
+   "term": "Parish churches (50-100+)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-cemetery-network",
+   "term": "Cemetery network",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-major-monasteries-5-10",
+   "term": "Major monasteries (5-10)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-great-cathedral",
+   "term": "Great cathedral",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-hospital-network",
+   "term": "Hospital network",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-informal-elder-consensus",
+   "term": "Informal elder consensus",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-head-of-household-consensus",
+   "term": "Head-of-household consensus",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-lord-s-reeve",
+   "term": "Lord's reeve",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-household-elder",
+   "term": "Household elder",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-lord-s-steward",
+   "term": "Lord's steward",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-village-headman",
+   "term": "Village headman",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-village-reeve",
+   "term": "Village reeve",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-village-elder",
+   "term": "Village elder",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-lord-s-appointee",
+   "term": "Lord's appointee",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-town-council",
+   "term": "Town council",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mayor-and-council",
+   "term": "Mayor and council",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-guild-governance",
+   "term": "Guild governance",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-merchant-oligarchy",
+   "term": "Merchant oligarchy",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-town-crier",
+   "term": "Town crier",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-noble-governor",
+   "term": "Noble governor",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-city-administration",
+   "term": "City administration",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-guild-consortium",
+   "term": "Guild consortium",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-city-state-government",
+   "term": "City-state government",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-democratic-assembly",
+   "term": "Democratic assembly",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-royal-seat",
+   "term": "Royal seat",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-dwellings-1-8",
+   "term": "Dwellings (1-8)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-water-source",
+   "term": "Water source",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-dwellings-5-25",
+   "term": "Dwellings (5-25)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-dwellings-15-100",
+   "term": "Dwellings (15-100)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-multiple-water-sources",
+   "term": "Multiple water sources",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-housing-75-650-households",
+   "term": "Housing (75-650 households)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-town-hall",
+   "term": "Town hall",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-courthouse",
+   "term": "Courthouse",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-small-prison-stocks",
+   "term": "Small prison/stocks",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-workhouse",
+   "term": "Workhouse",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-housing-500-4000-households",
+   "term": "Housing (500-4000 households)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-aqueduct-or-water-system",
+   "term": "Aqueduct or water system",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-city-hall",
+   "term": "City hall",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-multiple-courthouses",
+   "term": "Multiple courthouses",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-large-prison",
+   "term": "Large prison",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-sewage-system",
+   "term": "Sewage system",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-housing-3500-households",
+   "term": "Housing (3500+ households)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-advanced-water-infrastructure",
+   "term": "Advanced water infrastructure",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-palace-government-complex",
+   "term": "Palace/government complex",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-multiple-court-buildings",
+   "term": "Multiple court buildings",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-massive-prison",
+   "term": "Massive prison",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-great-library",
+   "term": "Great library",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-palisade",
+   "term": "Palisade",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-household-levy",
+   "term": "Household levy",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-palisade-or-earthworks",
+   "term": "Palisade or earthworks",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-citizen-militia",
+   "term": "Citizen militia",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-village-watch",
+   "term": "Village watch",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-veteran-s-lodge",
+   "term": "Veteran's lodge",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-town-walls",
+   "term": "Town walls",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-gates-if-walled",
+   "term": "Gates (if walled)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-town-watch",
+   "term": "Town watch",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-barracks",
+   "term": "Barracks",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-citadel",
+   "term": "Citadel",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-free-company-hall",
+   "term": "Free company hall",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-warden-s-lodge",
+   "term": "Warden's Lodge",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-city-walls-and-gates",
+   "term": "City walls and gates",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-professional-city-watch",
+   "term": "Professional city watch",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-garrison",
+   "term": "Garrison",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mercenary-quarter",
+   "term": "Mercenary quarter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-massive-walls-and-fortifications",
+   "term": "Massive walls and fortifications",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-multiple-garrisons",
+   "term": "Multiple garrisons",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-local-fence",
+   "term": "Local fence",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-outlaw-shelter",
+   "term": "Outlaw shelter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-fence-word-of-mouth",
+   "term": "Fence (word of mouth)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-bandit-affiliate",
+   "term": "Bandit affiliate",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-smuggling-waypoint",
+   "term": "Smuggling waypoint",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-underground-network",
+   "term": "Underground network",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-smuggling-operation",
+   "term": "Smuggling operation",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-street-gang",
+   "term": "Street gang",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-front-businesses",
+   "term": "Front businesses",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-rookery",
+   "term": "Rookery",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-smuggling-network",
+   "term": "Smuggling network",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-multiple-criminal-factions",
+   "term": "Multiple criminal factions",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-thieves-guild-chapter",
+   "term": "Thieves' guild chapter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-whisper-market",
+   "term": "Whisper market",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-black-market",
+   "term": "Black market",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-contract-killer",
+   "term": "Contract killer",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-kidnapping-ring",
+   "term": "Kidnapping ring",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-human-trafficking-network",
+   "term": "Human trafficking network",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-thieves-guild-powerful",
+   "term": "Thieves' guild (powerful)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-underground-city",
+   "term": "Underground city",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-black-market-bazaar",
+   "term": "Black market bazaar",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-assassins-guild",
+   "term": "Assassins' guild",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-traveling-hedge-wizard",
+   "term": "Traveling hedge wizard",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-hedge-wizard",
+   "term": "Hedge wizard",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-healer-divine-1st-level",
+   "term": "Healer (divine, 1st level)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-wizard-s-tower",
+   "term": "Wizard's tower",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mages-guild",
+   "term": "Mages' guild",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-scroll-scribe",
+   "term": "Scroll scribe",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-teleportation-circle",
+   "term": "Teleportation circle",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-enchanter-s-shop",
+   "term": "Enchanter's shop",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-mages-district",
+   "term": "Mages' district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-academy-of-magic",
+   "term": "Academy of magic",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-planar-embassy",
+   "term": "Planar embassy",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-adventurers-charter-hall",
+   "term": "Adventurers' charter hall",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-hireling-hall",
+   "term": "Hireling hall",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-hired-blades",
+   "term": "Hired blades",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-multiple-adventurers-guilds",
+   "term": "Multiple adventurers' guilds",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-dungeon-delving-supply-district",
+   "term": "Dungeon delving supply district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-sage-s-quarter",
+   "term": "Sage's quarter",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-village-musician",
+   "term": "Village musician",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-traveling-performers",
+   "term": "Traveling performers",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-theaters",
+   "term": "Theaters",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-gambling-den",
+   "term": "Gambling den",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-brothel",
+   "term": "Brothel",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-fighting-pits",
+   "term": "Fighting pits",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-gladiatorial-school",
+   "term": "Gladiatorial school",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-charlatan-fortune-tellers",
+   "term": "Charlatan fortune tellers",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-bardic-college",
+   "term": "Bardic college",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-gambling-halls",
+   "term": "Gambling halls",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-brothel-red-light-district",
+   "term": "Brothel (red light district)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-red-light-district",
+   "term": "Red light district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-multiple-theaters",
+   "term": "Multiple theaters",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-opera-house",
+   "term": "Opera house",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-gambling-district",
+   "term": "Gambling district",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-colosseum-arena",
+   "term": "Colosseum/arena",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-golem-workforce",
+   "term": "Golem workforce",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-undead-labor",
+   "term": "Undead labor",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-planar-traders",
+   "term": "Planar traders",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-dragon-resident",
+   "term": "Dragon resident",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-dream-parlors-high-magic",
+   "term": "Dream parlors (high magic)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-airship-docking-high-magic",
+   "term": "Airship docking (high magic)",
+   "section": "institutions"
+  },
+  {
+   "id": "inst-message-network-high-magic",
+   "term": "Message network (high magic)",
+   "section": "institutions"
+  }
+ ],
+ "anchors": {
+  "hub": [],
+  "a-z": [
+   "az"
+  ],
+  "calamity": [
+   "calamity",
+   "calamity-fire",
+   "calamity-flood",
+   "calamity-quake",
+   "calamity-storm"
+  ],
+  "custom": [
+   "_r_0_"
+  ],
+  "economy": [
+   "economy"
+  ],
+  "institutions": [
+   "inst-academy-of-magic",
+   "inst-access-to-external-mill",
+   "inst-access-to-parish-church",
+   "inst-advanced-water-infrastructure",
+   "inst-adventurers-charter-hall",
+   "inst-airship-docking-high-magic",
+   "inst-alchemist-quarter",
+   "inst-alchemist-shop",
+   "inst-ale-house",
+   "inst-alehouse",
+   "inst-almshouse",
+   "inst-annual-fair",
+   "inst-apothecary",
+   "inst-apothecary-district",
+   "inst-apothecary-established",
+   "inst-aqueduct-or-water-system",
+   "inst-assassins-guild",
+   "inst-assay-office",
+   "inst-auction-house",
+   "inst-bakers-5-15",
+   "inst-bandit-affiliate",
+   "inst-banking-district",
+   "inst-banking-houses",
+   "inst-bardic-college",
+   "inst-barge-and-river-transport-company",
+   "inst-barracks",
+   "inst-beast-trainers",
+   "inst-beekeeper",
+   "inst-black-market",
+   "inst-black-market-bazaar",
+   "inst-blacksmith",
+   "inst-blacksmiths-3-10",
+   "inst-bowyer-fletcher",
+   "inst-bowyers-fletchers-guild",
+   "inst-brewer",
+   "inst-brewery",
+   "inst-brickmaker",
+   "inst-brothel",
+   "inst-brothel-red-light-district",
+   "inst-burial-ground",
+   "inst-burial-grounds-and-charnel-house",
+   "inst-butchers-3-8",
+   "inst-caravan-masters-exchange",
+   "inst-caravaneer-s-post",
+   "inst-caravanserai",
+   "inst-carpenter",
+   "inst-carpenter-part-time",
+   "inst-carpenters-5-15",
+   "inst-carriers-guild",
+   "inst-carriers-hiring-hall",
+   "inst-cartographer-s-guild",
+   "inst-cartographer-s-workshop",
+   "inst-cathedral-10-000-only",
+   "inst-cemetery-network",
+   "inst-chandler",
+   "inst-charcoal-burner",
+   "inst-charlatan-fortune-tellers",
+   "inst-chroniclers-exchange",
+   "inst-citadel",
+   "inst-citizen-militia",
+   "inst-city-administration",
+   "inst-city-granaries",
+   "inst-city-hall",
+   "inst-city-state-government",
+   "inst-city-walls-and-gates",
+   "inst-coaching-inn",
+   "inst-cobbler",
+   "inst-cobbler-s-guild",
+   "inst-colosseum-arena",
+   "inst-common-grazing-land",
+   "inst-communal-root-cellar",
+   "inst-contract-killer",
+   "inst-cooper",
+   "inst-courthouse",
+   "inst-craft-guilds-100-150",
+   "inst-craft-guilds-30-80",
+   "inst-craft-guilds-5-15",
+   "inst-customs-house",
+   "inst-daily-markets",
+   "inst-dairy-farmer",
+   "inst-democratic-assembly",
+   "inst-district-markets-5-10",
+   "inst-docks-port-facilities",
+   "inst-dragon-resident",
+   "inst-dream-parlors-high-magic",
+   "inst-druid-circle",
+   "inst-dungeon-delving-supply-district",
+   "inst-dwellings-1-8",
+   "inst-dwellings-15-100",
+   "inst-dwellings-5-25",
+   "inst-dyer",
+   "inst-elder-grove-council",
+   "inst-enchanter-s-shop",
+   "inst-farmland",
+   "inst-fence-word-of-mouth",
+   "inst-fighting-pits",
+   "inst-fish-market",
+   "inst-fisher-s-landing",
+   "inst-fishing-community",
+   "inst-fishmonger",
+   "inst-foundling-home",
+   "inst-free-company-hall",
+   "inst-front-businesses",
+   "inst-fuller",
+   "inst-furrier-s-district",
+   "inst-gambling-den",
+   "inst-gambling-district",
+   "inst-gambling-halls",
+   "inst-garrison",
+   "inst-gates-if-walled",
+   "inst-gladiatorial-school",
+   "inst-glassblower",
+   "inst-glassmakers",
+   "inst-golem-workforce",
+   "inst-graveyard",
+   "inst-great-cathedral",
+   "inst-great-library",
+   "inst-guild-consortium",
+   "inst-guild-governance",
+   "inst-harbour-master-s-office",
+   "inst-head-of-household-consensus",
+   "inst-healer-divine-1st-level",
+   "inst-hedge-wizard",
+   "inst-hired-blades",
+   "inst-hireling-hall",
+   "inst-hospital-network",
+   "inst-household-elder",
+   "inst-household-levy",
+   "inst-housing-3500-households",
+   "inst-housing-500-4000-households",
+   "inst-housing-75-650-households",
+   "inst-human-trafficking-network",
+   "inst-hunter-s-lodge",
+   "inst-informal-elder-consensus",
+   "inst-inn-multiple",
+   "inst-inns-and-taverns-district",
+   "inst-international-trade-center",
+   "inst-jeweller",
+   "inst-kidnapping-ring",
+   "inst-large-prison",
+   "inst-listening-post",
+   "inst-local-fence",
+   "inst-lord-s-appointee",
+   "inst-lord-s-reeve",
+   "inst-lord-s-steward",
+   "inst-luxury-goods-quarter",
+   "inst-mages-district",
+   "inst-mages-guild",
+   "inst-major-annual-fairs",
+   "inst-major-hospital",
+   "inst-major-monasteries-5-10",
+   "inst-maltster",
+   "inst-market-square",
+   "inst-massive-prison",
+   "inst-massive-walls-and-fortifications",
+   "inst-mayor-and-council",
+   "inst-mercenary-quarter",
+   "inst-merchant-guilds-15-40",
+   "inst-merchant-guilds-3-8",
+   "inst-merchant-guilds-50-100",
+   "inst-merchant-oligarchy",
+   "inst-merchant-warehouses",
+   "inst-message-network-high-magic",
+   "inst-midwife",
+   "inst-mill",
+   "inst-mills-2-5",
+   "inst-mine",
+   "inst-mine-open-cast",
+   "inst-mint",
+   "inst-mint-official",
+   "inst-monastery-or-friary",
+   "inst-money-changers",
+   "inst-multiple-adventurers-guilds",
+   "inst-multiple-court-buildings",
+   "inst-multiple-courthouses",
+   "inst-multiple-criminal-factions",
+   "inst-multiple-garrisons",
+   "inst-multiple-market-squares",
+   "inst-multiple-monasteries",
+   "inst-multiple-theaters",
+   "inst-multiple-water-sources",
+   "inst-noble-governor",
+   "inst-opera-house",
+   "inst-outlaw-shelter",
+   "inst-pack-animal-trader",
+   "inst-palace-government-complex",
+   "inst-palisade",
+   "inst-palisade-or-earthworks",
+   "inst-parish-burial-grounds",
+   "inst-parish-church",
+   "inst-parish-churches-10-30",
+   "inst-parish-churches-2-5",
+   "inst-parish-churches-50-100",
+   "inst-pawnbroker",
+   "inst-peat-cutter",
+   "inst-periodic-market",
+   "inst-planar-embassy",
+   "inst-planar-traders",
+   "inst-post-relay-station",
+   "inst-potter",
+   "inst-priest-resident",
+   "inst-printing-house",
+   "inst-professional-city-watch",
+   "inst-public-bathhouse",
+   "inst-red-light-district",
+   "inst-resident-smith-part-time",
+   "inst-river-boatyard",
+   "inst-river-ferry",
+   "inst-rookery",
+   "inst-ropemaker",
+   "inst-royal-seat",
+   "inst-sage-s-quarter",
+   "inst-salt-works",
+   "inst-sawmill",
+   "inst-sawmill-commercial",
+   "inst-scroll-scribe",
+   "inst-sewage-system",
+   "inst-shepherd",
+   "inst-shepherd-collective",
+   "inst-shipyard",
+   "inst-slave-market",
+   "inst-slave-market-district",
+   "inst-small-hospital",
+   "inst-small-prison-stocks",
+   "inst-smelter",
+   "inst-smuggling-network",
+   "inst-smuggling-operation",
+   "inst-smuggling-waypoint",
+   "inst-specialized-metalworkers",
+   "inst-stable-district",
+   "inst-stable-master",
+   "inst-stable-yard",
+   "inst-state-granary-complex",
+   "inst-stone-quarry",
+   "inst-street-gang",
+   "inst-subsistence-farming",
+   "inst-tailor",
+   "inst-tailor-s-guild",
+   "inst-tanner-established",
+   "inst-tanners",
+   "inst-tannery",
+   "inst-taverns-5-20",
+   "inst-teleportation-circle",
+   "inst-thatcher",
+   "inst-theaters",
+   "inst-thieves-guild-chapter",
+   "inst-thieves-guild-powerful",
+   "inst-toll-bridge",
+   "inst-town-council",
+   "inst-town-crier",
+   "inst-town-granary",
+   "inst-town-hall",
+   "inst-town-walls",
+   "inst-town-watch",
+   "inst-travelers-inn",
+   "inst-traveling-hedge-wizard",
+   "inst-traveling-performers",
+   "inst-undead-labor",
+   "inst-underground-city",
+   "inst-underground-network",
+   "inst-veteran-s-lodge",
+   "inst-village-elder",
+   "inst-village-headman",
+   "inst-village-musician",
+   "inst-village-reeve",
+   "inst-village-scribe",
+   "inst-village-watch",
+   "inst-vintner",
+   "inst-warden-s-lodge",
+   "inst-warehouse-district",
+   "inst-water-source",
+   "inst-wayside-inn",
+   "inst-wayside-shrine",
+   "inst-waystation",
+   "inst-weavers-textile-workers",
+   "inst-weekly-market",
+   "inst-whisper-market",
+   "inst-wildfowler",
+   "inst-wizard-s-tower",
+   "inst-woodcarver",
+   "inst-woodcutter-s-camp",
+   "inst-workhouse"
+  ],
+  "living-world": [
+   "lifecycle",
+   "living-world",
+   "npc-goals",
+   "preset-dramatic-campaign",
+   "preset-full-simulation",
+   "preset-living-realm",
+   "preset-narrative-campaign",
+   "preset-quiet-local",
+   "preset-realistic-regional",
+   "preset-static-campaign",
+   "presets",
+   "pressures",
+   "system-calamity",
+   "system-convergence",
+   "system-corruption",
+   "system-distancepricednews",
+   "system-doctrine",
+   "system-generosity",
+   "system-infostatecraft",
+   "system-lifecycle",
+   "system-momentum",
+   "system-navy",
+   "system-npcgrowth",
+   "system-npcladder",
+   "system-peace",
+   "system-provenance",
+   "system-reframe",
+   "system-resources",
+   "system-roads",
+   "system-spatialconsequence",
+   "system-traditions",
+   "system-upswing",
+   "system-urbanfabric",
+   "systems"
+  ],
+  "magic-and-religion": [
+   "cultures",
+   "faith",
+   "magic"
+  ],
+  "neighbours": [
+   "neighbours"
+  ],
+  "operations": [
+   "op-addforest",
+   "op-addlabel",
+   "op-addmarker",
+   "op-addplacement",
+   "op-addtocampaign",
+   "op-advancecampaignworld",
+   "op-appendcampaignchronicle",
+   "op-applyautoplacement",
+   "op-applycampaigncontentbindingmigration",
+   "op-applycosmeticrename",
+   "op-applycustomcontentcommand",
+   "op-applyevent",
+   "op-applyeventbatch",
+   "op-applyqueuedregionalimpact",
+   "op-applyreviewedsupplychaincommand",
+   "op-applyusereditaction",
+   "op-applyworldpulseproposal",
+   "op-assignnpc",
+   "op-authsignin",
+   "op-authsignup",
+   "op-bulksetgoods",
+   "op-bulksetinstitutions",
+   "op-bulksetservices",
+   "op-bumpgeometryversion",
+   "op-cancelqueuedevent",
+   "op-canonize",
+   "op-canonizecampaignworld",
+   "op-canonizecampaignworldspatial",
+   "op-canonizesavedsettlement",
+   "op-catchupcampaignworld",
+   "op-charteruserroute",
+   "op-clearaisettlement",
+   "op-clearallplacementslocal",
+   "op-clearauth",
+   "op-clearcampaignmap",
+   "op-clearcampaigns",
+   "op-clearcloudcustomcontent",
+   "op-cleardossierentitlements",
+   "op-clearmapbackdrop",
+   "op-clearneighbour",
+   "op-clearsavedsettlements",
+   "op-clearsettlement",
+   "op-commitpendingedits",
+   "op-createcampaign",
+   "op-createimportedcampaign",
+   "op-deletecampaign",
+   "op-deleteforest",
+   "op-deletelabel",
+   "op-deletemarker",
+   "op-destroysavedsettlement",
+   "op-dismissworldpulseproposal",
+   "op-executeimportreconciliationdraft",
+   "op-generatesettlement",
+   "op-hydrateaifromsave",
+   "op-hydratefromsave",
+   "op-importaccountdata",
+   "op-importcustomcontentarchive",
+   "op-importgallerymapwithcampaign",
+   "op-importgallerysettlement",
+   "op-importtableevents",
+   "op-initauth",
+   "op-injectcampaignstressor",
+   "op-instantworld",
+   "op-invalidatecampaignsession",
+   "op-killnpc",
+   "op-listcustomcontentrevisions",
+   "op-loadarchivedcustomcontent",
+   "op-loadcampaigns",
+   "op-loadcustomcontentenvironments",
+   "op-loadcustomcontentfromcloud",
+   "op-mapredo",
+   "op-mapundo",
+   "op-markcampaignlettersread",
+   "op-markexported",
+   "op-migratelocalcustomcontenttocloud",
+   "op-pardonnpc",
+   "op-persistactivesaveedit",
+   "op-pinlegacycampaigncontentbindings",
+   "op-pushmapundo",
+   "op-queueedit",
+   "op-queuesettlementevent",
+   "op-rebuildcampaignregionalgraph",
+   "op-recordcanonrelationshipripple",
+   "op-recordpartyimpact",
+   "op-recordsnapshot",
+   "op-refreshdossierentitlement",
+   "op-refreshpendingedits",
+   "op-regensection",
+   "op-removecorpuscandidate",
+   "op-removefromcampaign",
+   "op-removeplacementlocal",
+   "op-removesavedsettlement",
+   "op-renamecampaign",
+   "op-renamefaction",
+   "op-renamenpc",
+   "op-renamesettlement",
+   "op-replacemapstate",
+   "op-requestnarrative",
+   "op-requestprogression",
+   "op-resetalltoggles",
+   "op-resetmapstate",
+   "op-resolvecampaignstressor",
+   "op-resolveintervalmajors",
+   "op-resolveregionalimpact",
+   "op-retryoutbox",
+   "op-reversecanonrelationshipripple",
+   "op-revertcurrenttoraw",
+   "op-revertpendingedits",
+   "op-revertsingleedit",
+   "op-reverttosnapshot",
+   "op-revertusereditaction",
+   "op-reviewcorpuscandidate",
+   "op-rollbackcustomcontentenvironment",
+   "op-savecampaignmap",
+   "op-setactivecampaign",
+   "op-setactivesaveid",
+   "op-setadvanceautoresolve",
+   "op-setaisettlement",
+   "op-setauth",
+   "op-setavatarurl",
+   "op-setcampaignregionalgraph",
+   "op-setcategorytoggles",
+   "op-setcreditbalance",
+   "op-setgoodstoggles",
+   "op-setinstantknobpin",
+   "op-setinstitutiontoggles",
+   "op-setmapbackdrop",
+   "op-setmapsnapshot",
+   "op-setrealmmagicchoice",
+   "op-setregionalchannelstatus",
+   "op-setregionalimpactstatus",
+   "op-setsavedsettlements",
+   "op-setservicetoggles",
+   "op-setsettlement",
+   "op-stagecomposerintent",
+   "op-stagecorpuscandidates",
+   "op-stagerealmverb",
+   "op-togglecampaigncollapsed",
+   "op-togglecategory",
+   "op-togglegood",
+   "op-toggleinstitution",
+   "op-toggleservice",
+   "op-uncanonize",
+   "op-undocampaignstressorbridge",
+   "op-undolastevent",
+   "op-undolastnpcverb",
+   "op-undolastproposalapply",
+   "op-undolastpulse",
+   "op-updatecampaignsimulationrules",
+   "op-updateconfig",
+   "op-updateforest",
+   "op-updatelabel",
+   "op-updatemarker",
+   "op-updateplacement",
+   "op-updatequeuedevent",
+   "op-updatesavedcampaign",
+   "op-updatesavedsettlement",
+   "op-withsettlementdeletionlock",
+   "operations"
+  ],
+  "powers": [
+   "archetypes",
+   "factions",
+   "power"
+  ],
+  "stress": [
+   "stress"
+  ],
+  "tiers": [
+   "terrain",
+   "threat",
+   "tier-city",
+   "tier-hamlet",
+   "tier-metropolis",
+   "tier-thorp",
+   "tier-town",
+   "tier-village",
+   "tiers",
+   "trade-routes"
+  ]
+ }
+}

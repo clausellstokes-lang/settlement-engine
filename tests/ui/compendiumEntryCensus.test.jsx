@@ -1,0 +1,125 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * THE COMPENDIUM'S ENTRY CENSUS (SITE-PAGE COMPENDIUM, part 0; the roadmap's 4.E2 guard: "all 289
+ * reachable from their section before and after"). Written FIRST, on the base, before any change to
+ * the Compendium's layout.
+ *
+ * By execution: the hub is rendered and its section links read; each section page is rendered from
+ * its own address; an entry of the search index (COMPENDIUM_INDEX) is REACHABLE when its section is
+ * linked from the hub AND its anchor stands in that section page's DOM AND its own address
+ * (/compendium/<id>) opens that section. The list of reachable entries, by id and name, is pinned in
+ * compendiumEntryCensus.base.json beside this file, as the base counted it: the tip must reach the
+ * same entries, entry for entry. Re-recording it is not this test's to do (CENSUS_RECORD=1 prints
+ * the list; it never writes the pin).
+ */
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, cleanup } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const storeState = {
+  getCustomContentCount: () => 0,
+  customContent: { institutions: [], services: [], resources: [], stressors: [], tradeGoods: [], deities: [], factions: [], supplyChains: [] },
+  addCustomItem: vi.fn(), updateCustomItem: vi.fn(), deleteCustomItem: vi.fn(),
+  canUseCustomContent: () => true,
+  auth: { tier: 'premium' },
+  customContentLoading: false, customContentError: null,
+  loadCustomContentFromCloud: vi.fn(),
+};
+vi.mock('../../src/store/index.js', () => {
+  function useStore(selector) { return selector(storeState); }
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => storeState;
+  return { useStore };
+});
+vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
+vi.mock('../../src/lib/analytics.js', () => ({
+  track: vi.fn(), Funnel: { track: vi.fn() },
+  EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+}));
+
+const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
+const { COMPENDIUM_INDEX } = await import('../../src/domain/compendium/searchIndex.js');
+const { sectionSlugForTab } = await import('../../src/lib/compendiumSections.js');
+const { distinctInstitutions, institutionAnchor } = await import('../../src/components/compendium/institutionSearchEntries.js');
+
+const here = dirname(fileURLToPath(import.meta.url));
+const PIN = JSON.parse(readFileSync(join(here, 'compendiumEntryCensus.base.json'), 'utf8'));
+
+afterEach(cleanup);
+
+function hubSectionSlugs() {
+  const { container } = render(<CompendiumPanel standalone />);
+  const slugs = [...container.querySelectorAll('a[href^="/compendium/"]')]
+    .map((a) => a.getAttribute('href').replace(/^\/compendium\//, '').split(/[#?]/)[0]);
+  cleanup();
+  return new Set(slugs);
+}
+
+function idsOfSection(slug) {
+  const { container } = render(<CompendiumPanel standalone routeSection={slug} />);
+  const ids = new Set([...container.querySelectorAll('[id]')].map((el) => el.id));
+  cleanup();
+  return ids;
+}
+
+function entryOpensSection(entry) {
+  const { container } = render(<CompendiumPanel standalone routeEntry={entry.id} />);
+  const found = !![...container.querySelectorAll("[id]")].some((el) => el.id === entry.anchor);
+  cleanup();
+  return found;
+}
+
+/** The census, by execution: every reachable entry, in the index's order, as { id, term, section }. */
+export function census() {
+  const linked = hubSectionSlugs();
+  const idsBySlug = new Map();
+  const out = [];
+  for (const e of COMPENDIUM_INDEX) {
+    const slug = sectionSlugForTab(e.tab);
+    if (!slug || !linked.has(slug)) continue;
+    if (!idsBySlug.has(slug)) idsBySlug.set(slug, idsOfSection(slug));
+    if (!idsBySlug.get(slug).has(e.anchor)) continue;
+    if (!entryOpensSection(e)) continue;
+    out.push({ id: e.id, term: e.term, section: slug });
+  }
+  // The institutions: no address of their own (institutionSearchEntries.js), each an anchored row of
+  // the Institutions section, reached from the hub's Institutions tile and from the global search.
+  if (linked.has('institutions')) {
+    const ids = idsOfSection('institutions');
+    for (const inst of distinctInstitutions()) {
+      const anchor = institutionAnchor(inst.name);
+      if (ids.has(anchor)) out.push({ id: anchor, term: inst.name, section: 'institutions' });
+    }
+  }
+  return out;
+}
+
+/** Every element id on the hub and on each section page the hub links (table (c): every anchor that resolves today). */
+export function anchors() {
+  const out = {};
+  const { container } = render(<CompendiumPanel standalone />);
+  out.hub = [...new Set([...container.querySelectorAll('[id]')].map((el) => el.id))].sort();
+  cleanup();
+  for (const slug of [...hubSectionSlugs()].sort()) out[slug] = [...idsOfSection(slug)].sort();
+  return out;
+}
+
+describe('the Compendium entry census (every entry reachable from the hub, entry for entry)', () => {
+  it('reaches the same entries as the base, by id and name, in the same sections', () => {
+    const got = census();
+    if (process.env.CENSUS_RECORD === '1') console.log(JSON.stringify({ count: got.length, entries: got }, null, 1));
+    expect(got.length).toBe(PIN.count);
+    expect(got).toEqual(PIN.entries);
+  }, 120_000);
+  it('keeps every element id of the hub and of each section page (no anchor lost)', () => {
+    const got = anchors();
+    if (process.env.CENSUS_RECORD === '1') console.log('ANCHORS' + JSON.stringify(got));
+    for (const [page, ids] of Object.entries(PIN.anchors)) {
+      const have = new Set(got[page] || []);
+      expect({ page, missing: ids.filter((id) => !have.has(id)) }).toEqual({ page, missing: [] });
+    }
+  }, 120_000);
+});
