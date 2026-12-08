@@ -1,9 +1,9 @@
-be48e037e3faa304a1d468331358c342d1ddeec4
+5796fe3466e6fdb77ac479f2690a47fe322ed683
 
-# SHARED CONTROLS 1: STATE
+# SHARED CONTROLS: STATE (seat 1 wrote part 1; seat 2 writes parts 2, 3 and 4)
 
 Seat: SHARED CONTROLS 1 of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Branch `lane/shared-controls-2026-12-08`,
-cut from the join `lane/fourth-join-2026-12-06` at the sha on line 1. No product file is changed by this lane; every file
+cut from the join `lane/fourth-join-2026-12-06` at be48e037e3. Line 1 is the tip seat 2 took the lane at. No product file is changed by this lane; every file
 it commits is under `docs/chair/2026-12-08/seventeenth/shared-controls/`. Part 1 written 2026-12-08T21:47Z.
 
 ## THE TOOLS (committed; commands from the repository's root)
@@ -263,7 +263,7 @@ width 1440
    it. Eleven faces, one corner (4 px), one size of text at desk width for `md` (12 px, under the 14 px working floor), 40 px
    high at desk, floored to 44 at 390. Hover darkens the ground (a colour mix) on every face but the launch skin; PRESSED
    READS THE SAME AS HOVER (no face of its own). One reading to repeat: `primary md`, the page's first specimen, read
-   "no change" on hover while `primary sm` and `lg` read the darkening (PLAUSIBLE: the first specimen's timing).
+   "no change" on hover while `primary sm` and `lg` read the darkening. REFUTED IN PART 2 (2(d) below): it darkens.
    Keyboard focus draws a 3 px outline in rgb(160,118,42), on every face. Disabled and busy are told by
    opacity 0.62 (busy adds the spinner). Its variants by the files that ask for them: see the table under (i).
    A SECOND BUTTON exists: `auth/authUI.jsx` exports its own `Button` (13 px, 44 high, gold), with its own `Input`, `Select`,
@@ -300,31 +300,127 @@ width 1440
 10. CLASSES: of the shared stylesheets' classes, nine are used by two or more views (table under (i)); the control classes
    are `.oc-m-press`, `.sf-btn` and `.sf-spin` (the Button's), on 22 views.
 
-## STOP part 2 (2026-12-08T21:55Z): the seat's context will not carry part 2 whole, so part 2 is not started
+## PART 2: THE THREE TABLES (DONE, 2026-12-08T22:05Z, seat 2)
 
-THE RESUME PLAN, for a successor from this file alone:
+Every number below is a tool's, printed verbatim; the words in the last column of (a) are this seat's reading.
 
-1. `git fetch origin lane/shared-controls-2026-12-08 && git checkout lane/shared-controls-2026-12-08`; `npm ci`. Run the two
-   tools above once and see their tables equal (i) and (ii) here (a difference is the tree's, say it).
-2. PART 2 (a) VIEW BY MAIN ACTION: `npm run build`; `npx vite preview --port 4181 --strictPort`; for each of the 24 views'
-   routes (`src/lib/routes.js`, `viewToPath`), at 1440 and at 390, count in the first screen the buttons and links whose
-   computed ground is GOLD (rgb(201,162,76)) or GOLD_SOFT with a GOLD border (the `gold` face): write it as
-   `tools/goldCount.mjs` beside the others, committed. A view that needs a signed-in account (account, admin,
-   settlements' own rows) is said "not reached signed out", never guessed. The column "keeps gold under decision (5)":
-   the one action the view exists for.
-   (b) THE GOLD TOKENS: every token in `src/components/theme.js` and `src/design/tokens.js` whose name holds GOLD (and the
-   `--oc-btn-*` and `launchSkin` golds), its value, its count of uses in `src/` (by name), and its contrast as ink on the
-   paper (the wash's cleared paper: read its value from `src/styles/siteWash.css` / `src/styles/siteGrammar.css` tokens)
-   and on the header's dark ground (read from `src/components/nav/ArrowHeader.jsx`). By script, `tools/goldTokens.mjs`.
-   The help mark's ruled ink is "the darker of the two gold tokens the sample compared, about 6.9 to 1 on paper against
-   about 4.35 today": today's is GOLD_DEEP #8C6F32; the table names which token is the 6.9.
-   (c) TYPE UNDER THE FLOOR IN SHARED PARTS: from (ii) and (iii) above, every text run under 14 px per part, beside the
-   part's count of views and sites from (i). It can be made by a few lines over `measure.mjs --json` and `census.mjs --json`.
-3. Part 3 and part 4 as the start file says. The sample page has the hook for the proposal already
-   (`?proposal=1` loads `sample/proposal.css`; `?ground=painting` sets `data-ground` on the root for a painting behind).
+### (a) View by main action: gold actions in the first screen, signed out, production build (`tools/goldCount.mjs`)
+
+`npm run build && npx vite preview --port 4181 --strictPort`, then `node docs/chair/2026-12-08/seventeenth/shared-controls/tools/goldCount.mjs`. Gold = a visible
+action whose ground is gold-500 (the `primary` face) or gold-100 under a gold-500 border (the `gold` face).
+
+| view | address | reached at | gold 1440 | gold 390 | the gold actions at 1440 (words) | the gold actions at 390 (words) | keeps gold under decision (5) |
+|---|---|---|---|---|---|---|---|
+| generate | /create | same | 1 | 1 | "Forge a town →" | "Forge a town →" | "Forge a town" |
+| home | /home | same | 1 | 1 | "Forge your first settlement" | "Forge your first settlement" | "Forge your first settlement" |
+| settlements | /settlements | same | 3 | 2 | "New settlement", "Sign in", "Visit Cnocby" | "New settlement", "Sign in" | "New settlement"; "Sign in" and "Visit Cnocby" take the plain face |
+| realm | /realm | same | 0 | 0 | - | - | none printed signed out |
+| compendium | /compendium | same | 0 | 0 | - | - | none: a reading page |
+| about-what-this-is | /about/what-this-is | same | 0 | 0 | - | - | none: a reading page |
+| about-guide | /about/guide | same | 0 | 0 | - | - | none: a reading page |
+| account | /account | /signin | 2 | 2 | "Sign in", "Email me a sign-in link" | "Sign in", "Email me a sign-in link" | not reached signed out (sent to /signin) |
+| admin | /admin | same | 0 | 0 | - | - | not reached signed out (same address, its signed-out face) |
+| pricing | /pricing | same | 0 | 0 | - | - | the buy actions wear the launch skin (decided, left alone) |
+| gallery | /gallery | same | 1 | 1 | "Forge your own" | "Forge your own" | "Forge your own" |
+| founders | /founders | same | 0 | 0 | - | - | none printed |
+| first-hundred | /first-hundred | same | 1 | 1 | "Forge your first settlement" | "Forge your first settlement" | "Forge your first settlement" |
+| roadmap | /roadmap | same | 0 | 0 | - | - | none: a reading page |
+| terms | /terms | same | 0 | 0 | - | - | none: a reading page |
+| privacy | /privacy | same | 0 | 0 | - | - | none: a reading page |
+| screen | /screen | same | 0 | 0 | - | - | none printed |
+| dossier-success | /checkout/success | same | 1 | 1 | "Email support" | "Email support" | "Email support" on the face a visitor without a purchase sees; the owner may want none here |
+| signin | /signin | same | 2 | 2 | "Sign in", "Email me a sign-in link" | "Sign in", "Email me a sign-in link" | "Sign in"; "Email me a sign-in link" takes the plain face (the sign-in lane's own rebuild) |
+| register | /register | same | 1 | 1 | "Create account" | "Create account" | "Create account" |
+| reset-password | /reset-password | same | 1 | 1 | "Continue" | "Continue" | "Continue" |
+| set-new-password | /set-new-password | same | 1 | 1 | "Set new password" | "Set new password" | "Set new password" |
+| verify-email | /verify-email | same | 1 | 1 | "Go to sign in" | "Go to sign in" | "Go to sign in" |
+| confirm-email | /confirm-email | same | 1 | 1 | "Go to sign in" | "Go to sign in" | "Go to sign in" |
+
+In words: two views print more than one gold action signed out, the library (3 at 1440, 2 at 390) and sign-in (2; the
+account view sends a signed-out visitor there). Fourteen views print none signed out. Decision (5) moves two actions on
+the library to the plain face and one on sign-in (the sign-in lane's own rebuild, said to it, not done here). The views
+behind sign-in (account, admin, the library's own rows) are not reached signed out: their counts are open for a pass
+with a signed-in account, which this seat does not have.
+
+### (b) The gold tokens (`tools/goldTokens.mjs`)
+
+Paper is `semantic.pageBg` (the wash's paper). The header's ground is a painting; the tool reads the MEDIAN pixel of
+the painted header strip at 1440 as its ground, so that column is a guide, not a single ground's truth. A translucent
+token is laid over the ground first.
+
+paper (semantic.pageBg) #FBF5E6; header dark ground (median pixel of the painted header at 1440) #6A4D2D
+
+| token | value | uses in src/ (by name) | as ink on paper | as ink on the header |
+|---|---|---|---|---|
+| theme.GOLD | #C9A24C | 649 in 178 files | 2.20 | 3.23 |
+| theme.GOLD_B | #D9B566 | 18 in 7 files | 1.80 | 3.96 |
+| theme.GOLD_BG | RGBA(201,162,76,0.12) | 79 in 34 files | 1.09 | 1.17 |
+| theme.GOLD_DEEP | #8C6F32 | 69 in 26 files | 4.35 | 1.64 |
+| theme.GOLD_SOFT | #F3E7C6 | 26 in 10 files | 1.13 | 6.29 |
+| theme.GOLD_TXT | #6A511F | 99 in 37 files | 6.87 | 1.04 |
+| theme.GOLD_TXT_PAINTED | #5C461B | 6 in 3 files | 8.23 | 1.16 |
+| color['gold-500'] / --color-gold-500 | #C9A24C | 19 in 8 files | 2.20 | 3.23 |
+| color['gold-400'] / --color-gold-400 | #D9B566 | 14 in 4 files | 1.80 | 3.96 |
+| color['gold-700'] / --color-gold-700 | #8C6F32 | 5 in 3 files | 4.35 | 1.64 |
+| color['gold-800'] / --color-gold-800 | #6A511F | 9 in 4 files | 6.87 | 1.04 |
+| color['gold-900'] / --color-gold-900 | #5C461B | 4 in 2 files | 8.23 | 1.16 |
+| color['gold-100'] / --color-gold-100 | #F3E7C6 | 4 in 1 files | 1.13 | 6.29 |
+| launchSkin.rule | #C9A24C | 2 in 2 files | 2.20 | 3.23 |
+| launchSkin.ink | #D9B566 | 12 in 7 files | 1.80 | 3.96 |
+| --oc-btn-border | #A6863C | 6 in 5 files | 3.17 | 2.25 |
+| --oc-btn-primary | #C9A24C | 2 in 2 files | 2.20 | 3.23 |
+
+THE HELP MARK'S RULED INK is `theme.GOLD_TXT` = `color['gold-800']` = #6A511F, 6.87 to 1 on paper; today's is
+`theme.GOLD_DEEP` = `color['gold-700']` = #8C6F32, 4.35 to 1 (the two the sample compared). Gold-500, the face of every
+main action, is 2.20 to 1 as ink on paper: it is a ground, never an ink, on paper. On the painted header the light golds
+read and the dark golds do not (gold-800 1.04 to 1): a gold ink is chosen by its ground, never one ink for both.
+
+### (c) Type under the 14 px floor in shared parts (`tools/underFloor.mjs` over `measure.mjs` and `census.mjs`)
+
+`node .../tools/underFloor.mjs <measure 1440 json> <measure 390 json> <census json>`. Views = the views that mount the part
+(the shell, "yes", is on every view); sites = its importing files.
+
+| part | file | shell | views | sites | variants with a run under 14 px (1440) | runs under 14 px at 1440 (px:count, all variants) | at 390 |
+|---|---|---|---|---|---|---|---|
+| Button | `src/components/primitives/Button.jsx` | yes | 22 | 251 | 16 of 16 | 11:2 12:14 13:1 | 12:16 13:1 |
+| Badge | `src/components/primitives/Badge.jsx` | yes | 9 | 11 | 9 of 9 | 10:8 11:1 | 12:9 |
+| Pill | `src/components/primitives/Pill.jsx` | yes | 8 | 3 | 1 of 1 | 11:1 | 12:1 |
+| AvailableAtLaunchPill | `src/components/primitives/AvailableAtLaunchPill.jsx` | yes | 8 | 32 | 1 of 1 | 11:1 | 12:1 |
+| RefusalNotice | `src/components/primitives/RefusalNotice.jsx` | yes | 7 | 12 | 2 of 2 | 11:3 12:2 | 12:5 |
+| Segmented | `src/components/primitives/Segmented.jsx` | yes | 6 | 11 | 2 of 2 | 12:2 13:3 | 12:2 13:3 |
+| PageHeader | `src/components/primitives/PageHeader.jsx` | no | 13 | 14 | 1 of 1 | 11:1 12:1 | 12:2 |
+| MobileTabStrip | `src/components/primitives/MobileTabStrip.jsx` | no | 4 | 2 | 1 of 1 | 12:3 | 12:3 |
+| Disclosure | `src/components/primitives/Disclosure.jsx` | no | 4 | 4 | 1 of 1 | 10:1 11:1 12:2 | 12:4 |
+| InfoPill | `src/components/primitives/InfoPill.jsx` | no | 3 | 6 | 1 of 1 | 10:1 11:1 | 12:1 |
+| HelpPopover | `src/components/compendium/HelpPopover.jsx` | no | 1 | 1 | 1 of 1 | 11:1 | 12:1 |
+| StateBadge | `src/components/primitives/StateBadge.jsx` | no | 2 | 2 | 4 of 4 | 11:4 | 11:4 |
+| Toast | `src/components/primitives/Toast.jsx` | no | 0 | 0 | 2 of 2 | 12:2 | 12:2 |
+| FeatureErrorBoundary | `src/components/FeatureErrorBoundary.jsx` | yes | 4 | 5 | 1 of 1 | 11:1 12:2 | 12:3 |
+| EmptyState | `src/components/primitives/EmptyState.jsx` | no | 4 | 7 | 1 of 1 | 12:1 13:1 | 12:1 13:1 |
+| FounderBadge | `src/components/primitives/FounderBadge.jsx` | no | 2 | 3 | 1 of 1 | 10:1 | 12:1 |
+| authUI.Input | `src/components/auth/authUI.jsx` | yes | 7 | 9 | 1 of 1 | 12:1 | 12:1 |
+| authUI.Checkbox | `src/components/auth/authUI.jsx` | yes | 7 | 9 | 1 of 1 | 12:1 | 12:1 |
+| authUI.Button | `src/components/auth/authUI.jsx` | yes | 7 | 9 | 1 of 1 | 13:1 | 13:1 |
+| authUI.Alert | `src/components/auth/authUI.jsx` | yes | 7 | 9 | 1 of 1 | 12:1 | 12:1 |
+
+In words: every shared part that prints words prints them under 14 px somewhere, save the "Under development" mark (16,
+decided) and the loading mark (16). At 390 the house's phone floor lifts most runs to 12, not 14; the state badge stays
+at 11 on a phone. The parts that reach the most surfaces under the floor are the button (22 views, 251 sites, 12 px at a
+desk in `md`), the "Available at launch" pill (8 views and the shell, 32 sites, 11 px), the refusal notice (7 views and
+the shell, 12 sites, 11 and 12 px) and the badge (9 views and the shell, 11 sites, 10 px).
+
+### (d) The main button under the pointer, measured again (the census's PLAUSIBLE reading)
+
+A probe hovered `primary` md alone, after `primary-sm`, and before it, 400 ms each: in all three `:hover` matched and the
+ground went from gold-500 `rgb(201,162,76)` to `color(srgb 0.734 0.591 0.277)` (gold mixed 8% with ink, the `.sf-btn`
+hover rule in `src/styles/a11y.css`). THE MAIN BUTTON DOES CHANGE UNDER THE POINTER (CONFIRMED). The census's "no
+change" was the measuring tool's first hover landing inside the button's 120 ms transition. PRESSED is told by motion
+only: `.oc-m-press:active` (`src/styles/organic.css`) drops the button 1 px and shrinks it 1.5%; its ink and ground are
+hover's. Disabled and busy are both `opacity: 0.62` (busy adds the spinner): two states, one look.
 
 ## WHAT IS LEFT (a successor goes on from here alone)
 
-Part 2 (the three tables), part 3 (the proposal and at most twelve pictures; SEND THE PICTURES' SHA TO THE CHAIR AT ONCE),
-part 4 (the build order). The chair's start file is
+Part 3 (the proposal and at most twelve pictures; SEND THE PICTURES' SHA TO THE CHAIR AT ONCE), part 4 (the build
+order). The tools: `npx vite --port 4190 --strictPort` serves the sample (`?proposal=1` lays `sample/proposal.css`
+over it; `?ground=painting` sets a painting behind). The chair's start file is
 `git fetch origin lane/chair-2026-11-08 && git show FETCH_HEAD:docs/chair/2026-12-08/seventeenth/prompts/START-SHARED-CONTROLS-1.txt`.
