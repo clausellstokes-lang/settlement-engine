@@ -1037,3 +1037,28 @@ The pins re-pointed above (`sellingDoors` closer mark colour; `landingClaimsPari
 Built and pushed: steps 3, 4, 5, 6, the pictures, step 7, the Realm's cut, ruling 4. NOT STARTED (this seat's context would not carry it): RULING 1, THE FILM'S DOUBLE FETCH (its cause measured first with `tools/netMeasure.mjs --walk` on a base build beside the tip; a commit of its own; each leg starting no later than today; no new observer; `welcomeFilmNearing`, `loadingJourneyLazy`, `firstPaintNonJs` by name with `VERIFY_DIST=1`; the scroll proof read as a share of dropped frames on the worst of three runs, base beside tip, the counts beside each share). Then LAST the commons' three "Visit" actions through the shared cards, ONLY IF the join holds them (`lane/site-page-create-first-2026-12-08`); not checked by this seat. Then BEFORE YOU CLOSE: merge the join, the recipe's step 9, the gates again. Setup: `npm ci`; builds with `npx vite build --outDir <dir>` outside the tree; `vite preview --outDir <dir> --port <n>`; the picture script this seat used is not in the tree (Playwright, pairs composed by a page screenshot).
 
 SITE-PAGE LANDING STOP ruling 1, the film (steps 3 to 7, the Realm's cut and ruling 4 built; the film, the commons and the close remain)
+
+
+## SITE-PAGE LANDING 4
+
+`git rev-parse HEAD` at seating: 6cea367ed45bdba090983d1c058969fb697ce3be (the local checkout was at 6c450fa070 and was fast-forwarded to the lane tip). The seat builds: the three pictures (first, alone), ruling 1 (the film's double fetch: measured first, then the cure in a commit of its own), the commons' cards only if the join holds them, the proofs and the close. Every run through `sh scripts/gate-tail.sh` or to a file, tests by name.
+
+### PICTURES (pushed alone): fbf3e2eca054d9fb4147033a7a2748e754796543
+
+`pictures/` 15 (the Forge), 16 (the Realm), 17 (the closer), at 1440 by 900, today (6fbd84e61) beside rebuilt (6cea367ed: step 7's headings and the Realm's 61 words). They replace 02, 04 and 06 (which stand in abb236f2a), so the folder holds 14 pictures and its README (the sampled start file's sixteen). Each under 200 KB (175,543; 185,562; 173,966 B), JPEG 70. Taken by `tools/pictures.mjs` (in this folder, Playwright with the pre-installed Chromium). The sha was sent to the chair at once.
+
+### RULING 1, THE FILM'S DOUBLE FETCH: THE MEASURE (before any change)
+
+How: `tools/netMeasure.mjs` (this folder; it always walks the page by real screens, 1,500 ms at each) on two production builds served by `vite preview`, signed out, 1440, a cold context, requests off localhost 0: today (the lane at 6fbd84e61, port 4181) and the tip (6cea367ed, port 4182). The film's code is the same file in both (the lane has not touched `JourneyFilm.jsx` or `WelcomeJourneyBackdrop.jsx`).
+
+| Leg (file bytes) | Today: requests / KB fetched | Tip: requests / KB fetched |
+|---|---|---|
+| 1 (6,387 KB) | 3 / 4,208 | 5 / 4,787 |
+| 2 (6,100 KB) | 6 / 11,953 | 6 / 9,923 |
+| 3 (7,458 KB) | 6 / 14,004 | 7 / 17,364 |
+| 4 (7,266 KB) | 6 / 16,856 | 6 / 14,538 |
+| 5 (7,016 KB) | 6 / 12,641 | 6 / 13,928 |
+| 6 (6,902 KB) | 6 / 13,085 | 6 / 13,597 |
+| the walk | 33 / 72,746 KB for 41,128 KB of files | 36 / 74,137 KB |
+
+THE CAUSE (CONFIRMED by the requests' ranges, screen by screen): when leg N becomes current, `JourneyFilmView` mounts a NEW `<video key="leg-N">` for it, while the hidden `<video key="prefetch-N">` that had already fetched leg N (as the next leg) is unmounted; the media cache is the element's, so each of legs 2 to 6 is fetched twice, once by each element (each pair: an open `bytes=0-` cancelled, the tail's `moov` read, then the body). Leg 1 is never prefetched, so it is fetched once. Before any scroll: nothing (both builds). The second fetch is there on a production build: the cure is built.
