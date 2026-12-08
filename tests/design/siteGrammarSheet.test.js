@@ -217,3 +217,12 @@ describe('the render-blocking sheet of a build carries neither the grammar nor t
     for (const f of holders) expect(f.startsWith('index-'), f).toBe(false);
   });
 });
+
+// ── pricing (SITE-PAGE PRICING, seventeenth chair): the Pricing page's own stylesheet, carried from sample 2's
+// extra.css under the recipe's step 6, is under `.sg` and under the same law.
+describe('pricing: the page\'s own stylesheet (src/styles/pricingPage.css)', () => {
+  const PRICING_CSS = join(ROOT, 'src/styles/pricingPage.css');
+  it.runIf(existsSync(PRICING_CSS))('every rule is under .sg and breaks none of the grammar\'s laws', () => {
+    expect(breaches(readFileSync(PRICING_CSS, 'utf8'), '.sg')).toEqual([]);
+  });
+});

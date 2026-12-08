@@ -302,7 +302,7 @@ const CEILINGS = Object.freeze({
   rgbaLiterals: 157,    // off-palette translucent washes — ink tones come from the ramp
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 160,  // the tinted callout box — replaced by rubric-headed clerk's notes
+  tintedCallouts: 157,  // (SITE-PAGE PRICING 3, layout L: 160 -> 157, the cards and the one-time band) the tinted callout box - replaced by rubric-headed clerk's notes
 });
 
 const PATTERNS = Object.freeze({

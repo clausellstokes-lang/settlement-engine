@@ -34,50 +34,30 @@ import { tp } from '../copy/pricingPage.js';
 import { t } from '../copy/index.js';
 import { useCopy } from '../hooks/useCopy.js';
 import { useFlag } from '../lib/flags.js';
-import { GOLD, INK, PARCH, sans, serif_, SP, FS, BODY, PROSE_MAX, FORM_MAX } from './theme.js';
-import { space } from '../design/tokens.js';
-import useIsMobile from '../hooks/useIsMobile.js';
-import { proseFontSize } from '../design/proseScale.js';
+import { purchasesOpen } from '../lib/launchGate.js';
+// The site grammar and the wash (SITE-PAGE PRICING): imported here, so they arrive with this
+// page's chunk and never with the landing's first paint.
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-pricing.css';
+import '../styles/pricingPage.css';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the page's subtitle
 // ("…Then run the region for years.") and the service line ("…your realm keeps living…")
 // say the Realm runs, so each wears the two words at its end while the Realm's door is closed.
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
 import { DOOR } from '../lib/underDevelopment.js';
 
-// Between-section rhythm: SP tops out at xxl=24, which also appears as
-// within-block spacing — so "looser between clusters" reads the same as
-// "tight within." Pull the larger steps straight from the 8-pt scale
-// (space-7=32 / space-8=48) so the squint test yields distinct chunks
-// from spacing alone (P5).
-const SECTION_GAP = space['space-8']; // 48 — between major page regions
-const HEADER_GAP = space['space-7']; // 32 — header → first region
-
-// P12 — a deliberate inner cap for the three-up tier row so the tiers and the
-// credit-packs grid below share ONE column edge under the 1200 page frame
-// (the packs grid is capped to PROSE_MAX; an uncapped tier row let the page's
-// vertical spine wander). Sized to fit three maxWidth-320 cards + 2×SP.lg(16)
-// gaps = 992; the row stays centered, so narrower viewports still wrap+center.
-const TIER_ROW_MAX = 3 * 320 + 2 * 16; // 992
 import Button from './primitives/Button.jsx';
-import Page from './primitives/Page.jsx';
-import PageHeader from './primitives/PageHeader.jsx';
 import RedeemCodeField from './purchase/RedeemCodeField.jsx';
 import ReferralIntentField from './purchase/ReferralIntentField.jsx';
-import { TierCard, PackTile } from './pricing/PricingTierCards.jsx';
+import { PackRow } from './pricing/PricingTierCards.jsx';
 import {
-  SurveyorBand, FounderCharterBand, TaskMenu, ComparisonTable, PricingFaq,
+  SurveyorBand, FounderCharterBand, ComparisonTable, PricingFaq,
 } from './pricing/PricingBands.jsx';
-import { ClerkNote } from './generate/ClerkNote.jsx';
 
 
 
 export default function PricingPage({ onNavigate }) {
-  // ⭐ THE ESTATE'S FLOORS REACH THE PAGE THAT ASKS FOR MONEY (ODQ §934.63 F9, under
-  // §934.24 item 4). Bound ABOVE every early return and every hook that could throw,
-  // because a floor helper reading an unbound flag is a ReferenceError on first render
-  // rather than a small line — the shape tests/components/phoneChromeFloor.census.test.js
-  // calls `outOfScope`. Desktop is untouched: both helpers are the identity there.
-  const mobile = useIsMobile();
   const isElevated = useStore(s => s.isElevated());
   const authTier   = useStore(s => s.auth.tier);
   const isFounder  = useStore(s => s.auth.isFounder);
@@ -240,7 +220,7 @@ export default function PricingPage({ onNavigate }) {
       // can no longer elect Founder as the page's loud conversion action, and
       // FounderCharterBand's supabase-configured disable no longer applies to a
       // link. The letterbox is not rendered inline here on purpose — that would
-      // drag components/founders/* and lib/foundersHall.js into the pricing
+      // drag components/founders/ and lib/foundersHall.js into the pricing
       // chunk, and the Hall is deliberately lazy (J-TC22-4).
       return {
         label: isFounder ? 'Founder active' : t('pricing.tiers.founder.cta'),
@@ -257,293 +237,129 @@ export default function PricingPage({ onNavigate }) {
     };
   }
 
+  // THE ONE GOLD ACTION (the chair's 7(a)): while purchases are open it is Subscribe (the
+  // Cartographer's 'purchase' CTA); while they are closed it is Start free. Every other button
+  // takes the plain face. What each button DOES is unchanged.
+  const purchasesAreOpen = purchasesOpen();
+  const rowTiers = tiers.filter(tier => !isInvitationOnly(tier));
+  const plans = rowTiers.map((tier) => {
+    const cta = ctaFor(tier);
+    return {
+      tier,
+      cta,
+      gold: purchasesAreOpen
+        ? (tier.key === pricingPrimaryKey && cta.kind === 'purchase')
+        : cta.kind === 'navigate' && tier.key === 'wanderer',
+      // Wanderer has no in-flight checkout product (its CTA only navigates): a sentinel that
+      // buy()/manageBilling() never pass to setLoading.
+      loading: loading === (tier.key === 'cartographer' ? 'premium' : 'wanderer'),
+      // THE HYDRATION GATE, narrowed to the CHECKOUT action only.
+      ctaDisabled: Boolean(authLoading) && cta.kind === 'purchase',
+      audienceLine: audienceLineFor(tier.key),
+    };
+  });
+
   return (
-    <Page style={{ fontFamily: sans, color: INK }}>
-      <PageHeader
-        eyebrow={t('pricing.eyebrow')}
-        title={t('pricing.pageTitle')}
-        subtitle={<>{pageSubtitle}<UnderDevelopmentMark doors={DOOR.REALM} /></>}
-      />
+    <div className="sg">
+      <div className="sg-sheet pr">
+        <header className="sg-head">
+          <div className="sg-kicker">{t('pricing.eyebrow')}</div>
+          <h1>{t('pricing.pageTitle')}</h1>
+          <p className="sg-deck">{pageSubtitle}<UnderDevelopmentMark doors={DOOR.REALM} /></p>
+        </header>
 
-      {/* ── Anti-AI positioning ──────────────────────────────────────── */}
-      {/* P1/P12 — the "simulates, not generates" claim is the page's core
-          credibility line, not small print. Re-homed from inside the old
-          centered header into its own block under PageHeader, left-aligned
-          with the single gold left-border idiom intact. The line is body
-          prose, so it carries the BODY token (not a muted aside). */}
-      <p style={{
-        margin: `0 0 ${SP.md}px`, maxWidth: PROSE_MAX,
-        padding: `${SP.xs}px ${SP.md}px`,
-        borderLeft: `2px solid ${GOLD}`,
-        fontSize: proseFontSize(FS.md, mobile), color: BODY,
-        fontFamily: sans, fontStyle: 'italic', lineHeight: 1.55,
-      }}>
-        {t('pricing.antiAi')}
-      </p>
+        {/* The "simulates, not generates" claim: the page's lead, in the reading serif. */}
+        <div className="sg-prose sg-block pr-lead"><p>{t('pricing.antiAi')}</p></div>
 
-      {/* Band 1 (brief §3) — the no-hidden-fees sentence (the Stripe pattern):
-          one plain declarative line, document register, no box. */}
-      <p style={{
-        margin: `0 0 ${HEADER_GAP}px`, maxWidth: PROSE_MAX,
-        fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, lineHeight: 1.55,
-      }}>
-        {tp('band1.noHiddenFees')}
-      </p>
+        {checkoutError && (
+          // One state, one way onward: the failure in the notice, its retry beneath (P10).
+          <div className="sg-notice" role="alert">
+            <p className="sg-label">Checkout</p>
+            <p>{checkoutError}</p>
+            {lastAttempt && (
+              <p className="sg-actions">
+                <Button type="button" variant="secondary" size="lg" onClick={retryLastAttempt} disabled={!!loading}>
+                  Try again
+                </Button>
+              </p>
+            )}
+          </div>
+        )}
 
-      {checkoutError && (
-        // The tinted danger callout becomes a rubric-headed clerk's note (the
-        // C1c idiom): the apparatus speaks the failure in one oxblood rubric
-        // voice on a drawn left rule — no wash, no radius. Text + retry action
-        // + alert semantics unchanged.
-        <ClerkNote
-          rubric="Checkout"
-          role="alert"
-          style={{ margin: `0 auto ${HEADER_GAP}px`, maxWidth: FORM_MAX }}
-          actions={lastAttempt && (
-            <Button
-              type="button"
-              variant="danger"
-              size="sm"
-              onClick={retryLastAttempt}
-              disabled={!!loading}
-            >
-              Try again
-            </Button>
-          )}
-        >
-          {checkoutError}
-        </ClerkNote>
-      )}
+        {/* THE PLAN TABLE: the plans, their prices and buttons, and the ladder's rows. */}
+        <section className="sg-block" aria-labelledby="comparison-heading">
+          <h2 id="comparison-heading">{tp('band4.heading')}</h2>
+          <div className="sg-prose"><p>{tp('band4.engineNote')}</p></div>
+          <ComparisonTable plans={plans} simulationVariant={simulationVariant} />
+          {/* The no-hidden-fees sentence, directly under the prices it speaks of. */}
+          <div className="sg-prose pr-after"><p>{tp('band1.noHiddenFees')}</p></div>
 
-      {/* ── Checkout riders (107): redeem code + referral intent ────────── */}
-      {/* A quiet strip above the tiers: both are optional inputs that attach
-          to whichever purchase follows, so they must be set BEFORE a tier or
-          pack CTA is clicked. Neither ever blocks checkout. */}
-      {isConfigured && (
-        <div style={{
-          margin: `0 auto ${HEADER_GAP}px`, maxWidth: FORM_MAX,
-          display: 'flex', flexDirection: 'column', gap: SP.md,
-        }}>
-          <RedeemCodeField code={redeemCode} onChange={handleRedeemChange} idPrefix="pricing" />
-          {redeemNotice && (
-            <div role="status" style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, fontFamily: sans }}>
-              {redeemNotice}
+          {/* ── Checkout riders (107): redeem code + referral intent ── Both attach to
+              whichever purchase follows; neither ever blocks checkout. Under the price
+              paragraph, never above the table (on a phone they would push the prices off
+              the first screen). */}
+          {isConfigured && (
+            <div className="pr-riders pr-after">
+              <div className="sg-field">
+                <RedeemCodeField code={redeemCode} onChange={handleRedeemChange} idPrefix="pricing" />
+              </div>
+              {redeemNotice && <p role="status" className="pr-terms">{redeemNotice}</p>}
+              <div className="sg-field pr-after">
+                <ReferralIntentField referral={referral} idPrefix="pricing" />
+              </div>
             </div>
           )}
-          <ReferralIntentField referral={referral} idPrefix="pricing" />
-        </div>
-      )}
+        </section>
 
-      {/* ── Subscription tiers ──────────────────────────────────────────── */}
-      <section
-        aria-labelledby="pricing-tiers-heading"
-        style={{
-          display: 'flex', gap: SP.lg, flexWrap: 'wrap', justifyContent: 'center',
-          maxWidth: TIER_ROW_MAX, margin: '0 auto',
-          marginBottom: SECTION_GAP,
-        }}
-      >
-        {/* The tier row carries no visible title by design, but the document
-            outline needs a real section heading between the page h1 and the
-            tier-card h3s so the level is never skipped (WCAG 1.3.1) and the
-            Credit Packs h2 below reads as a sibling section, not a deeper one. */}
-        <h2 id="pricing-tiers-heading" className="sr-only">
-          {t('pricing.tiers.heading')}
-        </h2>
-        {(() => {
-          // W-DOC (brief §3 band 2): the subscription row is the THREE-way scan
-          // Free / Cartographer / Surveyor — the Founder leaves the row and
-          // renders below as the charter band (a different KIND of object), so
-          // the subscription decision stays a three-way scan (ruling #3).
-          //
-          // ⛔ BY THE TIER'S OWN FLAG, NOT BY ITS NAME (the owner, 2026-09-19). This read
-          // `tier.key !== 'founder'`, which is a fact about ONE SPELLING — and the Create
-          // page's teaser, which had no such line, drew the card it was excluding. The
-          // predicate now lives in config/pricing.js and both surfaces read it, so the
-          // rule holds for a fourth tier of the same kind. Behaviour here is unchanged:
-          // the Founder is still the only invitation-only tier, and the charter band
-          // below is untouched.
-          const rowTiers = tiers.filter(tier => !isInvitationOnly(tier));
-          const ctas = rowTiers.map(tier => ({ tier, cta: ctaFor(tier) }));
-          // P8 — the region carries EXACTLY ONE dominant primary, chosen for the
-          // most important purchasable action (never a manage/current self-state,
-          // never picked by card position alone). Prefer the emphasised
-          // Cartographer card when it is still purchasable; otherwise fall back
-          // (the charter band below handles the already-premium Founder case via
-          // pricingPrimaryKey).
-          return ctas.map(({ tier, cta }) => (
-            <TierCard
-              key={tier.key}
-              tier={tier}
-              ctaLabel={cta.label}
-              ctaKind={cta.kind}
-              isPrimaryCta={tier.key === pricingPrimaryKey}
-              onCta={cta.onCta}
-              // Wanderer has no in-flight checkout product (its CTA only
-              // navigates), so map it to a sentinel that buy()/manageBilling()
-              // never pass to setLoading. Mapping to null instead matched the
-              // page's initial loading===null at rest, which left the free
-              // tier's button permanently disabled showing 'Redirecting…'.
-              loading={loading === (tier.key === 'cartographer' ? 'premium' : 'wanderer')}
-              // THE HYDRATION GATE, narrowed to the CHECKOUT action only: a
-              // 'navigate' or 'current' CTA is not a purchase and stays live, and
-              // a 'manage' CTA is never reachable while unhydrated (currentPaid
-              // is false), so the billing path is untouched — a subscriber must
-              // always be able to reach billing.
-              ctaDisabled={Boolean(authLoading) && cta.kind === 'purchase'}
-              emphasised={tier.key === 'cartographer'}
-              audienceLine={audienceLineFor(tier.key)}
-              simulationVariant={simulationVariant}
-            />
-          ));
-        })()}
-        {/* The Surveyor band — walled violet, AT LAST (ruling #3): the AI lane
-            is task-priced + BYOK, never a lookalike subscription. */}
-        <SurveyorBand onSeeMenu={() => {
-          const el = typeof document !== 'undefined' && document.getElementById('task-menu');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }} />
-      </section>
+        {/* THE FOUNDER CHARTER: a chair is given, not sold; the Hall is the proof. */}
+        <FounderCharterBand
+          founderSeatsRemaining={founderSeatsRemaining}
+          cta={ctaFor(TIERS.founder)}
+          isPrimaryCta={pricingPrimaryKey === 'founder'}
+          onVisitHall={() => onNavigate?.('founders')}
+        />
 
-      {/* Cartographer framed as SERVICE, not unlock (brief §3 / the Forge
-          precedent): the recurring fee maps to a recurring service, said once. */}
-      <p style={{
-        margin: `0 auto ${SECTION_GAP}px`, maxWidth: PROSE_MAX,
-        padding: `${SP.xs}px ${SP.md}px`, borderLeft: `2px solid ${GOLD}`,
-        fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, lineHeight: 1.6,
-      }}>
-        {tp('band2.serviceLine')}
-        <UnderDevelopmentMark doors={DOOR.REALM} />
-      </p>
+        {/* THE ONE-TIME LANE: the $2.99 bundle, then the packs. */}
+        <section className="sg-block" aria-labelledby="one-time-heading">
+          <hr className="sg-rule" />
+          <h2 id="one-time-heading">{tp('band3.heading')}</h2>
+          <h3>{tp('band3.bundle.name')}</h3>
+          <div className="sg-prose">
+            <p>{tp('band3.bundle.lead', { price: SINGLE_DOSSIER.priceLabel })}</p>
+            <p>{tp('band3.bundle.body')}</p>
+            <p>{tp('band3.bundle.where')}</p>
+          </div>
+          <p className="sg-actions pr-gap">
+            <Button variant="secondary" size="lg" style={{ minHeight: 44 }} onClick={() => onNavigate?.('generate')}>
+              {tp('band3.bundle.cta')}
+            </Button>
+          </p>
+          <h3 className="pr-h3-gap">{tp('band3.packs.heading')}</h3>
+          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead')}</p></div>
+          <div className="sg-table-wrap">
+            <table className="sg-table pr-packs">
+              <tbody>
+                {packs.map(pack => (
+                  <PackRow key={pack.key} pack={pack} onBuy={() => buy(pack.key)} loading={loading === pack.key} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {/* Expiry honesty, beside the prices (never a help-article footnote). */}
+          <p className="pr-terms">{tp('band3.packs.note')}</p>
+          {!isConfigured && (
+            <div className="sg-notice pr-after">
+              <p>Payments are not available in local mode. Configure Supabase + Stripe to enable purchases.</p>
+            </div>
+          )}
+        </section>
 
-      {/* THE FOUNDER CHARTER (brief §3 band 2): live meter + the arithmetic and
-          sustainability sentences, all config-derived. */}
-      <FounderCharterBand
-        founderSeatsRemaining={founderSeatsRemaining}
-        cta={ctaFor(TIERS.founder)}
-        isPrimaryCta={pricingPrimaryKey === 'founder'}
-      />
+        {/* THE SURVEYOR, with the task menu directly under it. */}
+        <SurveyorBand livePricing={livePricing} />
 
-      {/* The Founder tier's proof surface: THE FOUNDERS' HALL. A quiet link so a
-          visitor can see who is already seated — the Hall is the proof.
-          ⭐ THE PRECONDITION THAT GATED THIS IS DISCHARGED. A prior lane recorded
-          that abolishing the purchase path (DESIGN_FOUNDERS_HALL §1/§5) was a
-          paid-surface change gated on a build-time never-sold verification
-          against the seat ledger and purchase history — a check that is
-          owner-side and cannot be run from the repo. The owner ran it and
-          attested on 2026-08-15 that no founder seat has ever been sold, test
-          purchases included: OWNER_DECISION_QUEUE §118. The DESIGN_FOUNDERS_HALL
-          §1 grandfather arm is therefore DEAD, and the door above is removed
-          rather than merely relabelled. */}
-      <div style={{ textAlign: 'center', marginTop: `-${SP.md}px`, marginBottom: SECTION_GAP }}>
-        <Button variant="ghost" size="sm" onClick={() => onNavigate?.('founders')}>
-          Visit the Founders&rsquo; Hall &rarr;
-        </Button>
+        {/* The objection-first FAQ. */}
+        <PricingFaq />
       </div>
-
-      {/* ── Credit packs ────────────────────────────────────────────────── */}
-      {/* P5 — the section is grouped by its parchment tint + the larger top gap
-          (SECTION_GAP) alone, NOT by a border. The earlier 1px section border sat
-          around tinted tiles on a page of bordered tier cards = three concentric
-          parchment-family box levels; differential spacing carries the grouping
-          without the third fence. */}
-      {/* ── Band 3 (brief §3): the ONE-TIME LANE — led by the $2.99 bundle (the
-          a-la-carte pattern this market mourned), then packs, then THE TASK
-          MENU. One clearly-labeled lane: "no subscription required". */}
-      <section
-        aria-labelledby="one-time-heading"
-        style={{
-          background: PARCH,
-          padding: `${SP.xl}px ${SP.lg}px`,
-          marginBottom: SECTION_GAP,
-        }}
-      >
-        <header style={{ textAlign: 'center', marginBottom: SP.lg }}>
-          <h2 id="one-time-heading" style={{ margin: 0, fontFamily: serif_, fontSize: FS.xxl, color: INK }}>
-            {tp('band3.heading')}
-          </h2>
-        </header>
-
-        {/* The bundle LEADS. Informational-with-a-path: the buy itself lives on
-            a forged settlement's dossier (the in-context purchase), so the CTA
-            routes to the forge instead of a contextless checkout. */}
-        <div style={{ maxWidth: PROSE_MAX, margin: `0 auto ${SP.xl}px`, textAlign: 'center' }}>
-          <h3 style={{ margin: `0 0 ${SP.xs}px`, fontFamily: serif_, fontSize: FS.xl, color: INK }}>
-            {tp('band3.bundle.name')}
-          </h3>
-          <p style={{ margin: `0 0 ${SP.xs}px`, fontSize: FS.lg, fontWeight: 700, color: INK, fontFamily: sans, lineHeight: 1.5 }}>
-            {tp('band3.bundle.lead', { price: SINGLE_DOSSIER.priceLabel })}
-          </p>
-          <p style={{ margin: `0 0 ${SP.xs}px`, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.55 }}>
-            {tp('band3.bundle.body')}
-          </p>
-          <p style={{ margin: `0 0 ${SP.md}px`, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.55 }}>
-            {tp('band3.bundle.where')}
-          </p>
-          <Button variant="secondary" size="lg" style={{ minHeight: 44 }} onClick={() => onNavigate?.('generate')}>
-            {tp('band3.bundle.cta')}
-          </Button>
-        </div>
-
-        <header style={{ textAlign: 'center', marginBottom: SP.lg }}>
-          <h3 style={{ margin: 0, fontFamily: serif_, fontSize: FS.xl, color: INK }}>
-            {tp('band3.packs.heading')}
-          </h3>
-          <p style={{
-            margin: `${SP.xs}px auto 0`, maxWidth: PROSE_MAX,
-            fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5,
-          }}>
-            {t('pricing.creditPacks.subhead')}
-          </p>
-        </header>
-
-        <div style={{
-          display: 'flex', gap: SP.md, flexWrap: 'wrap', justifyContent: 'center',
-          maxWidth: PROSE_MAX, margin: '0 auto',
-        }}>
-          {packs.map(pack => (
-            <PackTile
-              key={pack.key}
-              pack={pack}
-              onBuy={() => buy(pack.key)}
-              loading={loading === pack.key}
-              emphasised={pack.tier === 'best'}
-            />
-          ))}
-        </div>
-        {/* Expiry honesty, in the same visual block as the prices (never a
-            help-article footnote): no expiry machinery exists — say so. */}
-        <p style={{ margin: `${SP.md}px 0 0`, textAlign: 'center', fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontWeight: 600 }}>
-          {tp('band3.packs.note')}
-        </p>
-
-        <TaskMenu livePricing={livePricing} />
-
-        {!isConfigured && (
-          <p style={{
-            margin: `${SP.lg}px 0 0`, textAlign: 'center',
-            fontSize: proseFontSize(FS.xs, mobile), color: BODY, fontStyle: 'italic',
-          }}>
-            Payments are not available in local mode. Configure Supabase + Stripe to enable purchases.
-          </p>
-        )}
-      </section>
-
-      {/* ── Band 4: the comparison table (THE ENTITLEMENT LADDER, ruled
-          2026-07-17, rendered from config). ── */}
-      <ComparisonTable />
-
-      {/* ── Band 5: the objection-first FAQ. ── */}
-      <PricingFaq />
-
-      {/* P9 — the page-end onward path was a SECOND copy of the Wanderer tier's
-          exact CTA (same label + same onNavigate('generate')), so the page
-          closed on a duplicate of a control already visible above rather than a
-          distinct next step. Removed: the Wanderer card already offers the
-          "Begin a settlement" generate path as its own primary, so the footer
-          repeat only added an ambiguous twin. The single-dossier ($2.99
-          one-shot) stays intentionally absent — it's the in-context one-shot on
-          a freshly generated dossier (BuyThisDossier), not a pricing-page CTA. */}
-    </Page>
+    </div>
   );
 }
