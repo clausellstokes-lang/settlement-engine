@@ -546,3 +546,67 @@ otherwise.
     a re-cast; a picture baseline, a ceiling that would rise and every stored figure stay the owner's to sign and
     are listed (COMMON-REBUILD point 7).
 
+- **T-27 THE WORDS BUILDERS' LISTS AND FOUR QUESTIONS RULED; ONE MORE DEBT FROM WAVE 0 (written 16:58 UTC).**
+  - THE LISTS, each made by script on the join at e5ce0621e7: WORDS-BUILD A 63 rows, 62 after the row T-25 withdrew
+    (it had taken `landingProseGrounding` from T-23; told to run that test once and drop the row if green);
+    WORDS-BUILD B 439 rows; WORDS-BUILD C 436 rows, of which 134 to build, 220 kept, 17 listed, 33 not built (19
+    behind a door, 14 ruled by message in the file this chair does not have), 5 dossier lines held, 7 another
+    builder's.
+  - RULED, ONE RULE FOR ALL THREE: A PAGE'S TITLE IS BUILT BY THE BUILDER WHOSE PAGE IT TITLES. C's start file gave
+    "the pages' titles" whole to C: the chair's error, corrected by message to all three. B builds the titles of its
+    pages in `src/lib/routes.js` with their pins; C builds its own, and the site-wide title and description. They
+    change different lines of one file and of the title tests, and each keeps both sides when it merges the join.
+  - RULED: `AccountFAQ.jsx` and every key it prints are B's, RULED-1's B5 included (it prints on the Guide and on the
+    Account page): one file, one builder.
+  - RULED, THE TABLE LEDGER'S ROWS (RULED-7 L1, L2, L9, L10 and half of DS4, in `src/components/tableLedger/`, which the
+    study counted on the dossier's side though the panel is the DM Screen's): BUILT ONLY ON A MEASURE C MAKES FIRST.
+    If anything a saved or shared settlement's page is drawn from imports that folder, the rows are held. If it
+    mounts on the DM Screen alone, they are built in a commit of their own, with the safety reader's hashes and every
+    other pin on those files' output equal before and after; a hash that moves reverts the commit and holds the
+    rows. The words ruling is later than the roadmap and names these files; the roadmap's rule is there so that the
+    dossier's bytes do not move, and this keeps it.
+  - HELD AND LISTED FOR THE OWNER: five rows the ninth ruling accepted sit in the dossier's own files (RULED-9's E8,
+    E10, E12, E14 and DE1). C did not build them, rightly: no wave touches a file the dossier is drawn from.
+  - FOR THE PAGE LANES' BRIEFS, NOT YET WRITTEN: the six samples carry new words of their own that no words ruling
+    took up (a table's heads, a filter's line, the cuts that came with a recomposed page). The rulings supersede a
+    sample's words only where they speak (W-107). What is left comes with its page's lane, in wording commits of
+    their own, old beside new for the owner.
+  - THE JOIN'S FIFTH DOORS MERGE ACCEPTED (D-doors at 228919a16f, no conflict; its own tests 67 passed, one skipped
+    that reads the build). ONE MORE DEBT, WAVE 0's: `tests/components/surveyorDoorPress.test.js` line 34, an
+    un-anchored negative that came with the second defects lane (its seat is of the sixteenth chair and cannot be
+    reached). It goes to DOORS 18 as one more small unit: it merges the join's tip into its lane, anchors the line
+    with a plant, closes again. D-DEBTS THEREFORE JOINS IN TWO MERGES (eec9dfaa48 now, the new tip after), AND THE
+    ONE SET OF WHOLE-DIRECTORY RUNS STARTS AFTER THE SECOND. The two doors readers are seated on that sha.
+
+- **T-28 ONE LINE OF PRICING RULED ON WHAT THE PURCHASE GIVES; THE TABLE OF ONE VERB AND ONE NAME RULED (written 17:11 UTC).**
+  - PR1, RULED-5's CONDITION PAID (asked by WORDS-BUILD A). What the one-time purchase delivers, read by the chair at the
+    join's tip e5ce0621e7: a PDF. The config says so (`src/config/pricing.js:320`), the page after the purchase builds
+    a PDF and nothing else (`SingleDossierSuccessPage.jsx:186`), the dossier's button says "as a PDF"
+    (`BuyThisDossier.jsx:229`), the Terms say "a settlement's PDF" (`TermsPage.jsx:170-175`), and the map's exports
+    the word "bundle" once covered are withheld (`SettlementDetailActions.jsx:83`). So "complete export bundle" says
+    more than this release delivers. RULED, in the band's own two slots (`src/copy/pricingPage.js:77-78`):
+    - the lead, OLD "{price} buys one settlement's complete export bundle. Pay for the thing, own the thing." NEW
+      "{price} buys one settlement's dossier as a PDF. Pay for the thing, own the thing." (the second sentence is
+      unruled and stays);
+    - the body, NEW "No account is needed. If you buy it with an account, you can download it again for as long as
+      the settlement stays in your Library, on any plan." This amends RULED-4's sentence by four words: the code keeps
+      the later attach of a purchase made with no account as "a grace we never promise up front" (the note over
+      `dossierExport` in `src/copy/en.js`), and "With an account, you can download it again" read as that promise.
+    - NOT CHANGED, HIS: the lane's name "The settlement bundle" and the table's row "The settlement export bundle".
+      FOR THE OWNER'S LIST: both rows as "what the purchase gives", old beside new; and whether "bundle" stays the
+      lane's name while it holds the PDF alone (the chair's view: it stays, and the sentence under it is true now).
+    - NAMED FOR LAUNCH, no reader sees it before: the unlock dialog's line on a saved settlement
+      (`dossierExport.buySaved.subline`) lists the town-map images, the single-map PDF and the VTT token map among
+      what the purchase unlocks. Those exports are withheld. The dialog cannot open while purchases are closed, so it
+      is not this release's defect; it is on the list of what must be true before purchases open.
+  - SITE-WORDS 11 CLOSED (`SITE-WORDS 11 BUILT` 3b622a9e3, `lane/site-words-11-2026-12-08`; 58 rows: 47 changed, 3
+    kept, 8 listed). RULED AS THE TENTH WORDS RULING, `words/RULED-10.md`, after reading its table whole and the code
+    under each amendment. In short: "Draft" stays the name of a settlement that is not canon, saved or not, so the
+    Library keeps "Draft" and "Drafts" (against the table's "Saved"); "Size" is the one name for size; the modes are
+    "Basic" and "Advanced" and the Guide's lines of RULED-2 and RULED-3 follow; "Forge again", not "Reforge"; the
+    essays' "town" is not reached. Eight rows amended, three not changed against the table, one held on a measure
+    (S7, a strip the dossier's grids share). The table stays on its seat's lane; the ruling is on the record.
+  - THE ROWS WENT TO THE THREE WORDS BUILDERS BY PAGE (RULED-10, section 8): most to A, the Guide's to B, the
+    Account's, the Library's and the Surveyor's to C.
+  - FOR THE PAGE LANES' BRIEFS: wave 4's lane reads About's and the Guide's sentences against RULED-10's rule for
+    "town"; the Compendium's lane takes "Tiers & Routes", its reference text and its search description to "sizes".
