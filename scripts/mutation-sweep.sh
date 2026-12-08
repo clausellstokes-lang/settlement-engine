@@ -182,6 +182,7 @@ MUTATED_FILES=(
   src/components/CompendiumPanel.jsx
   src/components/founders/HallCovenant.jsx
   src/components/howto/AboutManifesto.jsx
+  src/components/howto/RoadmapPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -2197,6 +2198,13 @@ check_caught "site-defects-c/P38 the Compendium says Thorpe" src/domain/compendi
 #      restored byte-identically (sha256) => 5 passed.
 perl -0pi -e 's/\{!first && <hr className="sg-rule" \/>\}//' src/components/howto/AboutManifesto.jsx
 check_caught "site-page-about every section of About stands under the grammar rule" src/components/howto/AboutManifesto.jsx "npx vitest run tests/design/aboutGrammar.test.jsx --no-file-parallelism" "the two drawings stand as plates"
+
+# 170. EACH STATE OF THE ROADMAP STANDS UNDER THE GRAMMAR'S RULE (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08).
+#      The rule before each state's section is dropped; tests/design/roadmapGrammar.test.jsx must red (arm (c)).
+#      Measured in this checkout (2026-12-08): clean => 4 passed; planted => 1 red, 3 passed;
+#      restored byte-identically (sha256) => 4 passed.
+perl -0pi -e 's/            <hr className="sg-rule" \/>\n            <section/            <section/' src/components/howto/RoadmapPage.jsx
+check_caught "site-page-about each state of the Roadmap stands under the grammar rule" src/components/howto/RoadmapPage.jsx "npx vitest run tests/design/roadmapGrammar.test.jsx --no-file-parallelism" "each state is a section under the rule"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
