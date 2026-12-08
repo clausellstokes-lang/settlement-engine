@@ -3,6 +3,7 @@
 Pages: the frame of every page (the account menu, the footer, the banners, the feedback panel, the error cards, the launch dialog); the Account page with its privacy settings; the Library; the DM Screen: lane C's part.
 Compares: e5ce0621e7 (the commit lane C was cut from) with fcc5aa28ad (lane C's tip). Only the lane's own commits are read; what its one merge brought is left out.
 The frame of every page: 20 rows: 18 changed, 1 new, 1 cut. Printed words: the builder did not measure the pages; the words of these rows are 170 before, 147 after.
+The Account page: 96 rows: 8 cut, 86 changed, 2 new. Printed words: the builder did not measure the page; the words of these rows are 1103 before, 1035 after.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row's id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-C-CUTS.md under the same id.
 
@@ -111,14 +112,513 @@ OLD: “Exports open when the site launches; your settlement is saved and will b
 NEW: “Exports open at launch. Your saved work stays in your Library.”
 CHANGED · LD2 · wave 1
 
+## The Account page
+
+Its parts as the rail at its left names them: Profile, Security, Subscription, Messages, Support, Data, Preferences, and AI & keys (which only an account with Surveyor sees). The Sign out button stands at the foot of every part.
+
+The small label above the page’s heading, “Account”
+OLD: “Your account”
+CUT · A1 · wave 1
+
+Profile, when the profile was not saved and the server gave no reason of its own
+OLD: “Profile update failed”
+NEW: “Your profile was not saved. Try again.”
+CHANGED · E1 · wave 1
+
+Profile, when a display name is refused
+OLD: “That name can’t be used here. Think this is wrong? Feedback & support.”
+NEW: “That name can’t be used here. If you think this is wrong, write to Customer Support.”
+CHANGED · PS5 · wave 1
+
+Profile, the line under the image’s buttons
+OLD: “PNG, JPEG, or WebP, at least 128 pixels square. You’ll crop it to a circle. Cropping happens on your device. The original file, and anything your camera recorded in it, never leaves this browser.”
+NEW: “PNG, JPEG, or WebP, at least 128 pixels square. You’ll crop it to a circle. Cropping happens on your device. The original file, and anything your camera recorded in it, stays in this browser.”
+CHANGED · ID3 · wave 1
+
+Profile, under that line, when there is no image
+OLD: “Without an image you keep your initial, which is a perfectly good way to appear.”
+NEW: “Without an image you keep your initial.”
+CHANGED · ID4 · wave 1
+
+Profile, the last line under the image
+OLD: “Your name and image appear on your published settlements, maps, and campaigns, and (if you hold a chair) the Founders’ Hall. Turn this off and both disappear from every public page at once; your image stays in your account.”
+NEW: “Your public name appears on what you publish to the Gallery. Your image is shown only on this page.”
+The switch above the old line, “Show my name and image publicly”, is gone with it.
+CHANGED · ID7 · wave 1
+
+Profile, for an account that holds a founder’s chair: the line under “Your line in the Founders’ Hall”
+OLD: “Optional. It appears on your chair’s plate, under the same display consent as your name. Leave it empty and the chair speaks for itself.”
+NEW: “Optional. It appears on your chair’s plate, under the same display consent as your name.”
+CHANGED · FB2 · wave 1
+
+The same, when that line is too short
+OLD: “A little more, please: at least 20 characters.”
+NEW: “Write at least 20 characters.”
+CHANGED · FB3 (short) · wave 1
+
+The same, when that line is too long
+OLD: “A plate is not a blog: keep this under 600 characters.”
+NEW: “Keep this under 600 characters.”
+CHANGED · FB3 (long) · wave 1
+
+The same, when that line’s wording is refused
+OLD: “That wording can’t be used here. Think this is wrong? Feedback & support.”
+NEW: “That wording can’t be used here. If you think this is wrong, write to Customer Support.”
+CHANGED · FB4 · wave 1
+
+Security, the line in the password form
+OLD: “For your security we re-check your current password before changing it.”
+NEW: “Your current password is checked before it is changed.”
+CHANGED · SE5 · wave 1
+
+Security, under the linked sign-ins
+OLD: “Email & password is connected. You can also sign in with a one-time magic link from the sign-in screen.”
+NEW: “Email & password is connected. You can also ask the sign-in screen to email you a sign-in link.”
+CHANGED · SE10 · wave 1
+
+Security, the two-factor block: its heading “Two-factor authentication”, a “Coming soon” tag, its line, and a “Set up” button that could not be pressed
+OLD: “Add an authenticator-app code on top of your password. We will let you know when it is ready.”
+The whole block is gone, its heading, tag and button with the line.
+CUT · SE11 · wave 1
+
+Security, the line under this device’s session
+OLD: “Your account allows one active session at a time. Signing in on another device signs this one out. Lost a device? Sign out everywhere to revoke every session.”
+NEW: “Your account allows one active session at a time. Signing in on another device signs this one out. If you lose a device, press Sign out everywhere.”
+CHANGED · SE13 · wave 1
+
+Security, the button under it
+OLD: “Sign out all”
+NEW: “Sign out everywhere”
+CHANGED · SE14 · wave 1
+
+Security, under “Account recovery questions”, the line under the heading
+OLD: “Set two questions and answers. If you ever forget your password, we will ask one of them at random to confirm the account is yours.”
+NEW: “Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.”
+CHANGED · SQ7 · wave 1
+
+The same part, the status line, when the questions could not be read
+OLD: “You have not set any recovery questions yet.”
+NEW: “Your recovery questions did not load. Reload the page to try again.”
+When they are read and none is set, it reads “You have not set any recovery questions yet.” as before.
+CHANGED · RQ2 · wave 1
+
+The same part, the line at the top of the form that sets the questions
+OLD: “Pick two questions and answer them. We will ask one of them at random if you ever need to recover your account.”
+NEW: “Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random.”
+CHANGED · SQ2 · wave 1
+
+Subscription, the small label over the first card
+OLD: “Current Tier”
+NEW: “Current tier”
+CHANGED · SB2 (tier) · wave 1
+
+The same card’s value, for a staff account
+OLD: “Full Access”
+NEW: “Full access”
+CHANGED · SB2 (full access) · wave 1
+
+The small label over the second card
+OLD: “Narrative Credits”
+NEW: “Narrative credits”
+CHANGED · SB2 (credits) · wave 1
+
+The line under the second card, when the balance is nothing
+OLD: “Try Narrate. Turn this town's data into table-ready prose. First credit free.”
+NEW: “Try Narrate. Turn a settlement's data into table-ready prose. Your first narration is free.”
+The last sentence prints only while the first narration is unused; once it is used, the line ends at “prose.”
+CHANGED · SB4 and N5 · wave 1
+
+The small label over the third card
+OLD: “Saved Settlements”
+NEW: “Saved settlements”
+CHANGED · SB2 (saves) · wave 1
+
+The line under the third card, one save from the limit
+OLD: “One save left. Cartographer = unlimited saves.”
+NEW: “One save left. Cartographer has unlimited saves.”
+At the limit it begins “Saves full.” instead, as before.
+CHANGED · SB6 · wave 1
+
+Subscription, the heading over the credit packs
+OLD: “Purchase Credits (Volume Discounts)”
+NEW: “Buy credits”
+CHANGED · SB9 · wave 1
+
+Subscription, when the billing page did not open and the server gave no reason of its own
+OLD: “Billing portal failed”
+NEW: “The billing page did not open. Try again, or write to Customer Support.”
+CHANGED · E2 · wave 1
+
+Subscription, the list of past purchases, when it could not be read
+OLD: “Couldn't load your purchases just now.”
+NEW: “Your purchases did not load. Reload the page to try again.”
+CHANGED · PH2 · wave 1
+
+Subscription, under “Automatic credit reload”, its line
+OLD: “When your balance falls below the threshold we top it back up to your target and charge your saved card. Off by default. To save or change a card, buy a credit pack with the “save my card” box checked, or use the billing portal above.”
+NEW: “When your balance falls below the threshold, it is topped up to your target and your saved card is charged. Off by default. To save or change a card, buy a credit pack with “Save my card” checked.”
+CHANGED · AR2 · wave 1
+
+The same, when its settings could not be read
+NEW: “Your auto-reload settings did not load. Reload the page to try again.”
+Before, a failed read showed the form filled with the defaults, as if they were stored.
+NEW · AR6 · wave 1
+
+Subscription, for a founder, under “Founder seat transfer”
+OLD: “Founder seats can change hands through the official transfer process. Transfers are coming under the published terms.”
+With the transfer switch off, as it is, the whole panel is gone: its heading too, and the “Loading…” it showed while it read.
+CUT · T-1 (G9) · wave 1
+
+Subscription, the referral block’s heading
+OLD: “Refer a Friend”
+NEW: “Refer a friend”
+CHANGED · RF1 · wave 1
+
+The referral block’s line, for an account that is not a founder’s
+OLD: “Share your account ID. When someone subscribes for the first time and names it, you both get a month on us.”
+NEW: “Share your account ID. When someone subscribes for the first time and names it, you each get a reward: a free month of Cartographer, or 10 credits for a founder.”
+CHANGED · RF2 · wave 1
+
+Subscription, the code block’s heading
+OLD: “Redeem a Code”
+NEW: “Redeem a code”
+CHANGED · RD1 · wave 1
+
+The code block’s line
+OLD: “Enter a code and we will check it before you pick a purchase.”
+NEW: “Enter a code to check it before you choose a purchase.”
+CHANGED · RD2 · wave 1
+
+The code block, when a code is accepted
+OLD: “Code accepted. It will be applied at checkout.”
+NEW: “Code accepted. Choose a purchase to use it.”
+CHANGED · RD4 · wave 1
+
+The code block, when a code is refused
+OLD: “That code is not live.”
+NEW: “That code is not valid.”
+CHANGED · RD6 · wave 1
+
+Messages, when the messages could not be read
+OLD: “Messages could not be loaded.”
+NEW: “Your messages did not load. Press Retry.”
+CHANGED · MS2 · wave 1
+
+Messages, an open message’s sender
+OLD: “SettlementForge · Developer team”
+NEW: “SettlementForge, Developer team”
+It changed the same way where the sender is “Administration” or “System notice”.
+CHANGED · MS5 · wave 1
+
+Messages, the reply button under an open message
+OLD: “Reply via Feedback & support”
+NEW: “Reply in Customer Support”
+CHANGED · MS6 · wave 1
+
+Messages, the button under the list while earlier messages load
+OLD: “Bringing in earlier messages…”
+NEW: “Loading…”
+CHANGED · MS8 · wave 1
+
+Messages, when earlier messages could not be read
+OLD: “Messages returned an invalid pagination cursor.”
+NEW: “Earlier messages did not load. Press Retry.”
+A second failure of the same kind read “More messages could not be loaded.” and now reads the same new line.
+CHANGED · MS3 · wave 1
+
+Support, the line under “Frequently asked questions”
+OLD: “Most questions are answered below. If none of these solve it, open a ticket and we will follow up here and by email. You can also email us directly at [the support address].”
+NEW: “Most questions are answered below. If yours is not, open a ticket. Replies appear here and are sent to you by email. You can also write to [the support address].”
+The support address prints where the brackets stand.
+CHANGED · SU2 · wave 1
+
+Support, when your tickets could not be read
+OLD: “Failed to load tickets”
+NEW: “Your tickets did not load. Press Refresh.”
+CHANGED · TK2 · wave 1
+
+Support, when one ticket could not be read
+OLD: “Failed to load thread”
+NEW: “This ticket did not load. Go back to tickets and open it again.”
+CHANGED · TK3 · wave 1
+
+Support, when a ticket was not created
+OLD: “Failed to create ticket”
+NEW: “Your ticket was not created. Try again.”
+CHANGED · TK4 · wave 1
+
+Support, when a reply was not sent
+OLD: “Failed to send reply”
+NEW: “Your reply was not sent. Try again.”
+CHANGED · TK5 · wave 1
+
+Support, the note over the ticket form, when you reply to a message
+OLD: “Replying to a direct message from SettlementForge. This support ticket will stay linked to that notice.”
+NEW: “You are replying to a direct message from SettlementForge. This ticket is linked to it.”
+CHANGED · TK7 · wave 1
+
+Support, under the button that creates a ticket
+NEW: “The ticket also records which browser and system you use.”
+NEW · TK9 · wave 1
+
+Data, when an export could not read your saved settlements
+OLD: “Your saved settlements could not be loaded. Please try again.”
+NEW: “Your saved settlements did not load, so nothing was exported. Try again.”
+CHANGED · D9 · wave 1
+
+Data, when a file to import is too large
+OLD: “That file is too large to import safely.”
+NEW: “That file is too large to import.”
+The Library prints the same line when a campaign file is too large.
+CHANGED · DA1 · wave 1
+
+Data, the line under “Import”
+OLD: “Imported records are added under this account, never overwriting unrelated work.”
+NEW: “Imported records are added to this account. Nothing you have is overwritten.”
+CHANGED · D4 · wave 1
+
+Data, the import’s preview, when the file holds campaigns and the account cannot import them
+OLD: “Campaign import needs premium; campaigns in this file will be skipped.”
+NEW: “Importing campaigns needs Cartographer, so the campaigns in this file are skipped.”
+CHANGED · DA10 · wave 1
+
+Data, the import’s result, the reason beside each campaign it skipped
+OLD: “Campaign import needs premium.”
+NEW: “Importing campaigns needs Cartographer.”
+CHANGED · DA11 · wave 1
+
+Data, when an import did not finish
+OLD: “Import failed. Please try again.”
+NEW: “The import did not finish. Check your Library before you try again.”
+CHANGED · DA3 · wave 1
+
+Data, the privacy settings, the first sentence of their line
+OLD: “Your private campaign text, NPC secrets, and notes are never collected.”
+NEW: “Your own campaign text and notes are not collected for this.”
+CHANGED · P5 · wave 1
+
+The same line, its second sentence (with the row above)
+OLD: “Research is anonymous and off by default; you can change this anytime, and deleting your account erases your data.”
+NEW: “Research is off by default and pseudonymous; you can change it at any time.”
+CHANGED · P6 (and X9) · wave 1
+
+The privacy settings, when the browser asks not to be tracked
+OLD: “Your browser sends “Do Not Track”, so all telemetry is off regardless of these toggles.”
+NEW: “Your browser sends “Do Not Track”, so these switches are off and no usage or research data is sent.”
+CHANGED · P7 · wave 1
+
+The first switch’s name
+OLD: “You're helping improve the generator”
+NEW: “Generator research”
+CHANGED · P10 · wave 1
+
+The first switch’s line
+OLD: “SettlementForge studies the anonymous structure of settlements (tiers, counts, conditions) to make generation better. Never your names, prose, or secrets. It's off by default; you can turn it on or off here at any time.”
+NEW: “SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off by default; you can turn it on here at any time.”
+CHANGED · P11 · wave 1
+
+The second switch’s name
+OLD: “Anonymous market research”
+NEW: “Market research”
+CHANGED · P12 · wave 1
+
+The second switch’s line
+OLD: “Include your usage in anonymous, aggregate market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Aggregate-only and never tied to you: no names, prose, seeds, or campaign content. Off by default.”
+NEW: “Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared. Off by default.”
+CHANGED · P13 · wave 1
+
+The third switch’s name
+OLD: “AI-prose research (coming later)”
+NEW: “AI-prose research”
+CHANGED · P14 · wave 1
+
+The third switch’s line
+OLD: “Reserved for future prose-quality research. Off, and gates nothing today.”
+NEW: “This switch is off and controls nothing.”
+CHANGED · P15 · wave 1
+
+The third switch’s note under its line
+OLD: “Not used yet.”
+CUT · P16 · wave 1
+
+Data, the line under “Delete content”
+OLD: “Permanently remove all your saved content. This cannot be undone.”
+NEW: “Remove all your saved settlements or all your campaigns. This cannot be undone.”
+CHANGED · D11 · wave 1
+
+Data, the question before all settlements are deleted
+OLD: “Delete all settlements? This permanently removes 12 settlements.”
+NEW: “Delete all settlements? This removes 12 settlements.”
+The count is an example.
+CHANGED · D12 · wave 1
+
+The same question before all campaigns are deleted
+OLD: “Delete all campaigns? This permanently removes 3 campaigns.”
+NEW: “Delete all campaigns? This removes 3 campaigns. The settlements in them stay in your Library.”
+The count is an example.
+CHANGED · X2 · wave 1
+
+Data, when not everything could be deleted
+OLD: “Could not delete your content. Please try again.”
+NEW: “Not everything was deleted. Try again.”
+CHANGED · DA4 · wave 1
+
+Data, the line under “Delete my account”
+OLD: “This requests permanent deletion of your account and all associated data. There is a short grace window during which you can contact support to cancel.”
+NEW: “This asks for your account to be closed. After a short grace window your sign-in, email address and display name are removed; you can ask Customer Support to stop it before then. It does not delete your saved work or unpublish what you have shared: do that first. The Privacy page lists what is kept.”
+“Privacy page” is a link.
+CHANGED · D15 · wave 1
+
+Data, the button that sends the request
+OLD: “Permanently delete”
+NEW: “Delete my account”
+CHANGED · D16 · wave 1
+
+Data, when the request was not sent
+OLD: “Could not submit your request. Please contact support.”
+NEW: “Your deletion request was not sent, and you are still signed in. Try again, or write to Customer Support.”
+CHANGED · DA5 · wave 1
+
+Data, after the request is sent
+OLD: “Your deletion request has been received. Your account is scheduled for removal and we are signing you out now. Contact support if this was a mistake.”
+NEW: “Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake.”
+CHANGED · D17 and X7 · wave 1
+
+Data, the line under the block that deletes the account
+OLD: “Deleting your account erases your data per our privacy policy.”
+CUT · D18 · wave 1
+
+The browser tab’s title, on Preferences
+OLD: “Product Preferences · Account”
+NEW: “Email preferences · Account”
+CHANGED · PP1-PP6 (the tab) · wave 1
+
+Preferences, the “Product Preferences” block above the email settings: its line
+OLD: “Defaults for new settlements, campaigns, and exports. These do not change anything you have already made.”
+The whole block is gone: its heading; its two settings, “Narrate new settlements by default (uses credits)” with the line “Pre-check the narrated prose pass on the generator.” and “Default PDF / export style” with “The look applied to new PDF and print exports.”; and its footnote, “Preferences save automatically.” A third setting printed only behind a closed door.
+CUT · PP1-PP6 · wave 1
+
+Preferences, when the email settings could not be read
+OLD: “Email preferences could not be loaded. No consent setting was assumed.”
+NEW: “Email preferences did not load. Nothing was changed; press Retry.”
+CHANGED · EP3 · wave 1
+
+Preferences, the line under “Product updates”
+OLD: “Occasional notes when a meaningful new feature ships. Rare, never a newsletter.”
+NEW: “Notes when a new feature ships.”
+CHANGED · EP6 · wave 1
+
+Preferences, the switch “Referral rewards” and its line
+OLD: “When a friend you referred subscribes and a reward lands on your account.”
+The switch is gone with its line.
+CUT · EP7 · wave 1
+
+Preferences, the switch “Realm activity” and its line
+OLD: “Nudges when a saved realm has stirred and there is something new to review.”
+The switch is gone with its line.
+CUT · EP8 · wave 1
+
+Preferences, the footnote
+OLD: “Account and payment emails (receipts, password resets, and email confirmations) are always sent and are not affected by these settings.”
+NEW: “Other mails about your account are sent whatever these settings say.”
+CHANGED · EP9 · wave 1
+
+AI & keys, the heading
+OLD: “AI provider & keys”
+NEW: “AI provider and keys”
+CHANGED · AK1 · wave 1
+
+The browser tab’s title, on AI & keys
+OLD: “AI provider & keys · Account”
+NEW: “AI provider and keys · Account”
+CHANGED · AK1 (the tab) · wave 1
+
+AI & keys, the line under the heading, its first sentence
+OLD: “Bring your own provider key so Surveyor runs inference on your account.”
+NEW: “Add your own provider key, and Surveyor’s AI requests run on your provider account.”
+CHANGED · AK2 · wave 1
+
+The same line, the rest (with the row above)
+OLD: “Your key is stored encrypted, used only server-side, and never shown again after you save it.”
+NEW: “Your key is stored encrypted and read only on the server. It is not shown again after you save it.”
+CHANGED · AC4 · wave 1
+
+AI & keys, the button that runs the check
+OLD: “Run capability probe”
+NEW: “Run the capability check”
+Once a check has run it reads “Check again”, as before.
+CHANGED · AK4 · wave 1
+
+AI & keys, the line under the check
+OLD: “The check files three sample requests through your key and reads the result against the same rules the app itself enforces, so what it reports is what your model did, not what it says about itself. It costs no credits, though your provider does charge you for the three requests.”
+NEW: “The check sends three sample requests through your key and grades the answers by the rules the app enforces. It costs no credits. Your provider charges you for the three requests.”
+CHANGED · AK6 · wave 1
+
+AI & keys, each model in the list
+OLD: “[model] · retention: [class]”
+NEW: “[model], retention: [class]”
+The model’s name and its retention class print where the brackets stand.
+CHANGED · AK8 · wave 1
+
+AI & keys, the line under the list
+OLD: “Retention is your provider’s data-retention posture for that model, shown honestly.”
+NEW: “Retention is your provider’s data-retention class for that model.”
+CHANGED · AK9 · wave 1
+
+AI & keys, the name of the daily cap
+OLD: “Daily est-$”
+NEW: “Daily cost estimate ($)”
+The weekly cap’s name changed the same way: “Weekly est-$” is now “Weekly cost estimate ($)”.
+CHANGED · AK11 · wave 1
+
+AI & keys, the pause button
+OLD: “Pause all AI usage”
+NEW: “Pause Surveyor”
+Its name as a screen reader speaks it changed the same way.
+CHANGED · AK13 · wave 1
+
+The same button, while paused
+OLD: “AI usage is PAUSED”
+NEW: “Surveyor is paused”
+CHANGED · AK13 (paused) · wave 1
+
+AI & keys, the line under the caps
+OLD: “Caps are enforced at the edge before anything runs. Over a cap or paused, a request is refused before it costs you (and nothing is charged). Blank fields mean uncapped.”
+NEW: “Caps and the pause apply to Surveyor. Over a cap or paused, a Surveyor request is refused before it runs, and nothing is charged. Blank fields mean no cap.”
+CHANGED · AK14 · wave 1
+
+AI & keys, when an action fails and the server gave no reason of its own
+OLD: “Something went wrong.”
+NEW: “That did not finish. Try again.”
+CHANGED · AK15 · wave 1
+
+AI & keys, the usage meter, when it could not be read
+OLD: “Could not load usage.”
+NEW: “Your usage did not load. The figures below are empty.”
+CHANGED · AU2 · wave 1
+
+The usage meter, the line under it
+OLD: “Costs are estimates from a maintained price table. No provider exposes a live balance, so this meter is your trend. Your provider’s console is the source of truth.”
+NEW: “Costs are estimates from a price table. Your provider’s console shows what you were charged.”
+CHANGED · AU3 · wave 1
+
+The Sign out button at the foot of the page
+OLD: “Sign Out”
+NEW: “Sign out”
+CHANGED · SO1 · wave 1
+
 ## Ruled and not yet built
 
 The frame: E8 and E10 (two cuts), E12, E14 and DE1: each is a line of a town's own pages, which are not this lane's.
+
+The Account page: SB3, the clauses of DA8, DA9, DA12, DA14 and DA15: each waits on the doors' reader. PP5: the setting behind the realm's closed door, in a block now withheld. SB1's names, SB7, PH4, AR4 and TK10: the ruling lists them for the owner and builds none.
 
 ## Behind a closed door
 
 The frame: NV2, FE5, T4 and LD4 print only behind a closed door; the ruling gives them to the doors and rules no wording for them.
 
+The Account page: none. The block withheld from Preferences held one setting behind a closed door (the row of the Product Preferences block says so).
+
 ## Changed, and printed nowhere today
 
-None on the frame.
+None on the frame or the Account page.

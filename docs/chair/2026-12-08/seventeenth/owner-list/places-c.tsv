@@ -36,3 +36,146 @@ LD2		The frame of every page	the dialog that opens when an export is pressed bef
 k383		SKIP						carried by CS4 (its first sentence)				
 k385		SKIP						carried by CS4 (its first sentence)				
 k376		The Library	the browser tab’s title on the Library	N1			wave 1		1		Your Library · SettlementForge	Library · SettlementForge
+PAGE		The Account page						Its parts as the rail at its left names them: Profile, Security, Subscription, Messages, Support, Data, Preferences, and AI & keys (which only an account with Surveyor sees). The Sign out button stands at the foot of every part.				
+A1		The Account page	the small label above the page’s heading, “Account”						1			
+E1		The Account page	Profile, when the profile was not saved and the server gave no reason of its own						2			
+HAND		The Account page	Profile, when a display name is refused	PS5					3		key:en.js:en.errors.civilityName	key:en.js:en.errors.civilityName
+ID3		The Account page	Profile, the line under the image’s buttons						4		PNG, JPEG, or WebP, at least 128 pixels square. You’ll crop it to a circle. Cropping happens on your device. The original file, and anything your camera recorded in it, never leaves this browser.	PNG, JPEG, or WebP, at least 128 pixels square. You’ll crop it to a circle. Cropping happens on your device. The original file, and anything your camera recorded in it, stays in this browser.
+ID4		The Account page	Profile, under that line, when there is no image						5			
+ID7		The Account page	Profile, the last line under the image					The switch above the old line, “Show my name and image publicly”, is gone with it.	6		Your name and image appear on your published settlements, maps, and campaigns, and (if you hold a chair) the Founders’ Hall. Turn this off and both disappear from every public page at once; your image stays in your account.	Your public name appears on what you publish to the Gallery. Your image is shown only on this page.
+FB2		The Account page	Profile, for an account that holds a founder’s chair: the line under “Your line in the Founders’ Hall”						7		Optional. It appears on your chair’s plate, under the same display consent as your name. Leave it empty and the chair speaks for itself.	Optional. It appears on your chair’s plate, under the same display consent as your name.
+k228		The Account page			FB3 (short)							
+k229		The Account page			FB3 (short)							
+FB3 (short)		The Account page	the same, when that line is too short						8		A little more, please: at least 20 characters.	Write at least 20 characters.
+k230		The Account page			FB3 (long)							
+k231		The Account page			FB3 (long)							
+FB3 (long)		The Account page	the same, when that line is too long						9		A plate is not a blog: keep this under 600 characters.	Keep this under 600 characters.
+k232		The Account page			FB4							
+k233		The Account page			FB4							
+k234		The Account page			FB4							
+FB4		The Account page	the same, when that line’s wording is refused						10		That wording can’t be used here. Think this is wrong? Feedback & support.	That wording can’t be used here. If you think this is wrong, write to Customer Support.
+SE5		The Account page	Security, the line in the password form						11			
+SE10		The Account page	Security, under the linked sign-ins						12		Email & password is connected. You can also sign in with a one-time magic link from the sign-in screen.	Email & password is connected. You can also ask the sign-in screen to email you a sign-in link.
+k181		The Account page			SE11							
+k184		The Account page			SE11							
+k185		The Account page			SE11							
+SE11		The Account page	Security, the two-factor block: its heading “Two-factor authentication”, a “Coming soon” tag, its line, and a “Set up” button that could not be pressed			CUT		The whole block is gone, its heading, tag and button with the line.	13		Add an authenticator-app code on top of your password. We will let you know when it is ready.	
+SE13		The Account page	Security, the line under this device’s session						14		Your account allows one active session at a time. Signing in on another device signs this one out. Lost a device? Sign out everywhere to revoke every session.	Your account allows one active session at a time. Signing in on another device signs this one out. If you lose a device, press Sign out everywhere.
+SE14		The Account page	Security, the button under it						15			
+HAND		The Account page	Security, under “Account recovery questions”, the line under the heading	SQ7					16		key:en.js:en.auth.security.account.prose	key:en.js:en.auth.security.account.prose
+HAND		The Account page	the same part, the status line, when the questions could not be read	RQ2				When they are read and none is set, it reads “You have not set any recovery questions yet.” as before.	17		You have not set any recovery questions yet.	key:en.js:en.auth.security.account.statusLoadFailed
+HAND		The Account page	the same part, the line at the top of the form that sets the questions	SQ2					18		key:en.js:en.auth.security.prose	key:en.js:en.auth.security.prose
+HAND		The Account page	Subscription, the small label over the first card	SB2 (tier)					19		key:en.js:en.account.cardCurrentTier	key:en.js:en.account.cardCurrentTier
+HAND		The Account page	the same card’s value, for a staff account	SB2 (full access)					20		key:en.js:en.account.fullAccess	key:en.js:en.account.fullAccess
+HAND		The Account page	the small label over the second card	SB2 (credits)					21		key:en.js:en.account.cardCredits	key:en.js:en.account.cardCredits
+SB4		The Account page		SB4 and N5								
+N5		The Account page		SB4 and N5								
+SB4 and N5		The Account page	the line under the second card, when the balance is nothing					The last sentence prints only while the first narration is unused; once it is used, the line ends at “prose.”	22		Try Narrate. Turn this town's data into table-ready prose. First credit free.	Try Narrate. Turn a settlement's data into table-ready prose. Your first narration is free.
+HAND		The Account page	the small label over the third card	SB2 (saves)					23		key:en.js:en.account.cardSaves	key:en.js:en.account.cardSaves
+k195		The Account page			SB6							
+k196		The Account page			SB6							
+SB6		The Account page	the line under the third card, one save from the limit					At the limit it begins “Saves full.” instead, as before.	24		One save left. Cartographer = unlimited saves.	One save left. Cartographer has unlimited saves.
+HAND		The Account page	Subscription, the heading over the credit packs	SB9					25		key:en.js:en.account.purchaseCreditsLabel	key:en.js:en.account.purchaseCreditsLabel
+E2		The Account page	Subscription, when the billing page did not open and the server gave no reason of its own						26			
+HAND		The Account page	Subscription, the list of past purchases, when it could not be read	PH2					27		Couldn't load your purchases just now.	Your purchases did not load. Reload the page to try again.
+AR2		The Account page	Subscription, under “Automatic credit reload”, its line						28		When your balance falls below the threshold we top it back up to your target and charge your saved card. Off by default. To save or change a card, buy a credit pack with the “save my card” box checked, or use the billing portal above.	When your balance falls below the threshold, it is topped up to your target and your saved card is charged. Off by default. To save or change a card, buy a credit pack with “Save my card” checked.
+k101		The Account page			AR6							
+AR6		The Account page	the same, when its settings could not be read					Before, a failed read showed the form filled with the defaults, as if they were stored.	29			
+k173		The Account page			T-1 (G9)							
+T-1 (G9)		The Account page	Subscription, for a founder, under “Founder seat transfer”			CUT		With the transfer switch off, as it is, the whole panel is gone: its heading too, and the “Loading…” it showed while it read.	30		Founder seats can change hands through the official transfer process. Transfers are coming under the published terms.	
+HAND		The Account page	Subscription, the referral block’s heading	RF1					31		key:en.js:en.account.referralLabel	key:en.js:en.account.referralLabel
+HAND		The Account page	the referral block’s line, for an account that is not a founder’s	RF2					32		key:en.js:en.account.referralBody	key:en.js:en.account.referralBody
+HAND		The Account page	Subscription, the code block’s heading	RD1					33		key:en.js:en.account.redeemLabel	key:en.js:en.account.redeemLabel
+HAND		The Account page	the code block’s line	RD2					34		key:en.js:en.account.redeemHint	key:en.js:en.account.redeemHint
+HAND		The Account page	the code block, when a code is accepted	RD4					35		key:en.js:en.account.redeemValid	key:en.js:en.account.redeemValid
+HAND		The Account page	the code block, when a code is refused	RD6					36		key:en.js:en.account.redeemInvalid	key:en.js:en.account.redeemInvalid
+MS2		The Account page	Messages, when the messages could not be read						37		Messages could not be loaded.	Your messages did not load. Press Retry.
+k169		The Account page			MS5							
+k170		The Account page			MS5							
+MS5		The Account page	Messages, an open message’s sender					It changed the same way where the sender is “Administration” or “System notice”.	38		SettlementForge · Developer team	SettlementForge, Developer team
+MS6		The Account page	Messages, the reply button under an open message						39			
+HAND		The Account page	Messages, the button under the list while earlier messages load	MS8					40		Bringing in earlier messages…	Loading…
+MS3		The Account page	Messages, when earlier messages could not be read					A second failure of the same kind read “More messages could not be loaded.” and now reads the same new line.	41		Messages returned an invalid pagination cursor.	Earlier messages did not load. Press Retry.
+SU2		The Account page	Support, the line under “Frequently asked questions”					The support address prints where the brackets stand.	42		Most questions are answered below. If none of these solve it, open a ticket and we will follow up here and by email. You can also email us directly at [the support address].	Most questions are answered below. If yours is not, open a ticket. Replies appear here and are sent to you by email. You can also write to [the support address].
+TK2		The Account page	Support, when your tickets could not be read						43			
+TK3		The Account page	Support, when one ticket could not be read						44			
+TK4		The Account page	Support, when a ticket was not created						45			
+TK5		The Account page	Support, when a reply was not sent						46			
+TK7		The Account page	Support, the note over the ticket form, when you reply to a message						47			
+k214		The Account page			TK9							
+k215		The Account page			TK9							
+TK9		The Account page	Support, under the button that creates a ticket						48			The ticket also records which browser and system you use.
+D9		The Account page	Data, when an export could not read your saved settlements						49			
+HAND		The Account page	Data, when a file to import is too large	DA1				The Library prints the same line when a campaign file is too large.	50		key:en.js:en.errors.importTooLarge	key:en.js:en.errors.importTooLarge
+D4		The Account page	Data, the line under “Import”						51			
+DA10		The Account page	Data, the import’s preview, when the file holds campaigns and the account cannot import them						52			
+k381		The Account page			DA11							
+k382		The Account page			DA11							
+DA11		The Account page	Data, the import’s result, the reason beside each campaign it skipped						53			
+k110		The Account page			DA3							
+k111		The Account page			DA3							
+k114		The Account page			DA3							
+k115		The Account page			DA3							
+DA3		The Account page	Data, when an import did not finish						54		Import failed. Please try again.	The import did not finish. Check your Library before you try again.
+P5		The Account page	Data, the privacy settings, the first sentence of their line						55			
+P6 (and X9)		The Account page	the same line, its second sentence						56	y		
+P7		The Account page	the privacy settings, when the browser asks not to be tracked						57			
+P10		The Account page	the first switch’s name						58			
+P11		The Account page	the first switch’s line						59			
+P12		The Account page	the second switch’s name						60			
+P13		The Account page	the second switch’s line						61		Include your usage in anonymous, aggregate market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Aggregate-only and never tied to you: no names, prose, seeds, or campaign content. Off by default.	Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared. Off by default.
+P14		The Account page	the third switch’s name						62			
+P15		The Account page	the third switch’s line						63			
+P16		The Account page	the third switch’s note under its line						64			
+D11		The Account page	Data, the line under “Delete content”						65		Permanently remove all your saved content. This cannot be undone.	Remove all your saved settlements or all your campaigns. This cannot be undone.
+k133		The Account page			D12							
+k134		The Account page			D12							
+D12		The Account page	Data, the question before all settlements are deleted					The count is an example.	66		Delete all settlements? This permanently removes 12 settlements.	Delete all settlements? This removes 12 settlements.
+HAND		The Account page	the same question before all campaigns are deleted	X2				The count is an example.	67		Delete all campaigns? This permanently removes 3 campaigns.	Delete all campaigns? This removes 3 campaigns. The settlements in them stay in your Library.
+DA4		The Account page	Data, when not everything could be deleted						68			
+k142		The Account page			D15							
+D15		The Account page	Data, the line under “Delete my account”					“Privacy page” is a link.	69		This requests permanent deletion of your account and all associated data. There is a short grace window during which you can contact support to cancel.	This asks for your account to be closed. After a short grace window your sign-in, email address and display name are removed; you can ask Customer Support to stop it before then. It does not delete your saved work or unpublish what you have shared: do that first. The Privacy page lists what is kept.
+D16		The Account page	Data, the button that sends the request						70			
+k125		The Account page			DA5							
+DA5		The Account page	Data, when the request was not sent						71			
+D17		The Account page		D17 and X7								
+k138		The Account page			D17 and X7							
+D17 and X7		The Account page	Data, after the request is sent						72		Your deletion request has been received. Your account is scheduled for removal and we are signing you out now. Contact support if this was a mistake.	Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake.
+D18		The Account page	Data, the line under the block that deletes the account						73			
+k6		The Account page			PP1-PP6 (the tab)							
+k7		The Account page			PP1-PP6 (the tab)							
+PP1-PP6 (the tab)		The Account page	the browser tab’s title, on Preferences						74		Product Preferences · Account	Email preferences · Account
+HAND		The Account page	Preferences, the “Product Preferences” block above the email settings: its line	PP1-PP6		CUT		The whole block is gone: its heading; its two settings, “Narrate new settlements by default (uses credits)” with the line “Pre-check the narrated prose pass on the generator.” and “Default PDF / export style” with “The look applied to new PDF and print exports.”; and its footnote, “Preferences save automatically.” A third setting printed only behind a closed door.	75		Defaults for new settlements, campaigns, and exports. These do not change anything you have already made.	
+EP3		The Account page	Preferences, when the email settings could not be read						76		Email preferences could not be loaded. No consent setting was assumed.	Email preferences did not load. Nothing was changed; press Retry.
+EP6		The Account page	Preferences, the line under “Product updates”						77			
+k372		The Account page			EP7							
+EP7		The Account page	Preferences, the switch “Referral rewards” and its line			CUT		The switch is gone with its line.	78		When a friend you referred subscribes and a reward lands on your account.	
+k374		The Account page			EP8							
+EP8		The Account page	Preferences, the switch “Realm activity” and its line			CUT		The switch is gone with its line.	79		Nudges when a saved realm has stirred and there is something new to review.	
+EP9		The Account page	Preferences, the footnote						80			
+AK1		The Account page	AI & keys, the heading						81			
+k8		The Account page			AK1 (the tab)							
+k9		The Account page			AK1 (the tab)							
+AK1 (the tab)		The Account page	the browser tab’s title, on AI & keys						82		AI provider & keys · Account	AI provider and keys · Account
+AK2		The Account page	AI & keys, the line under the heading, its first sentence						83			
+AC4		The Account page	the same line, the rest						84	y		
+HAND		The Account page	AI & keys, the button that runs the check	AK4				Once a check has run it reads “Check again”, as before.	85		Run capability probe	Run the capability check
+AK6		The Account page	AI & keys, the line under the check						86			
+k88		The Account page			AK8							
+k89		The Account page			AK8							
+AK8		The Account page	AI & keys, each model in the list					The model’s name and its retention class print where the brackets stand.	87		[model] · retention: [class]	[model], retention: [class]
+AK9		The Account page	AI & keys, the line under the list						88			
+HAND		The Account page	AI & keys, the name of the daily cap	AK11				The weekly cap’s name changed the same way: “Weekly est-$” is now “Weekly cost estimate ($)”.	89		Daily est-$	Daily cost estimate ($)
+k92		The Account page			AK13							
+k93		The Account page			AK13							
+AK13		The Account page	AI & keys, the pause button					Its name as a screen reader speaks it changed the same way.	90		Pause all AI usage	Pause Surveyor
+HAND		The Account page	the same button, while paused	AK13 (paused)					91		AI usage is PAUSED	Surveyor is paused
+AK14		The Account page	AI & keys, the line under the caps						92			
+k74		The Account page			AK15							
+k75		The Account page			AK15							
+AK15		The Account page	AI & keys, when an action fails and the server gave no reason of its own						93		Something went wrong.	That did not finish. Try again.
+AU2		The Account page	AI & keys, the usage meter, when it could not be read						94			
+AU3		The Account page	the usage meter, the line under it						95			
+k17		The Account page			SO1							
+k18		The Account page			SO1							
+SO1		The Account page	the Sign out button at the foot of the page						96			
