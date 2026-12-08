@@ -1379,3 +1379,81 @@ before it joins.
   3. Measured row (the same mechanism, reached through the eviction with no Library mounted): the other device's
      rename of a person this page renamed, and of one it never touched, are both gone from the stored row after the
      commit; the page said only that its two older staged edits need attention.
+
+## ENGINE-CURE 11: seat started
+`git rev-parse HEAD` at the start: b5226c84910e8c030e3d13fa875dbefb36129699 (the local checkout was at 37afa8169, an
+ancestor; fast-forwarded, nothing local lost). Times UTC, 2026-12-08 23:47 onward. Units in the chair's order: 1b, 3,
+then 2 only if context carries it.
+
+## ENGINE-CURE 11: UNIT 1b, THE GIVE-BACK WITH NO LIBRARY MOUNTED. MEASURED; BRANCH (2): NOTHING BUILT
+Read from the code at b5226c849 (CONFIRMED by reading; the changed-row cost below is ENGINE-CURE 10's executed row).
+(a) WHERE A SAVED TOWN IS ON SCREEN WITH THE LIBRARY NOT MOUNTED (`src/AppViews.jsx`): the generate page
+(`GenerateWizard.jsx` renders the live `settlement` through `OutputContainer`, with `SaveToLibraryButton` under it) and
+the DM screen (`screen/DmScreen.jsx` reads `s.settlement`). The Library (`SettlementsPanel`, which mounts
+`useOwnerScopedSaves`) is mounted only on the `settlements` view.
+(b) CAN THE GIVEN-BACK SAVE BE REOPENED THERE THROUGH THE PRODUCT'S OWN OPEN? NO, not without a read I would write.
+`hydrateFromSave(save)` (`settlementSlice.js`) does not read the stored row: it takes a row its caller already holds.
+The save service has no read by id (`saves` in `src/lib/saves.js`: `list`, `listMeta`, `save`, `upsert`, `update`,
+`delete`, `count`, ...). Every read of the stored rows is a `savesService.list()` called by a mounted surface: the
+Library's hook (`useOwnerScopedSaves`), `useEnsureSavedSettlementsLoaded` (mounted only by `WorldMap.jsx` and
+`useGalleryPageState.js`), `CommandPalette.jsx`, the account privacy section. On the generate page and the DM screen
+none is mounted, and the sign-in's owner boundary (`alignSavedSettlementsOwner`) has just emptied the cached list. So
+the reopen needs either a `savesService.list()` call written into the give-back (a fetch at a new call site) or the
+loader hook mounted on those two pages, or a navigation to the Library written into the give-back (new paths). Each is
+the line the chair drew.
+(c) WHAT THAT OPEN WOULD DO to what the page holds that is neither stored nor staged (`hydrateFromSave`): the town on
+screen is replaced by the stored row's; the AI block (narrative, daily life, mode) by the row's; phase, event log,
+locks and the lifecycle times by the row's `campaignState`; the identity residue (draft timeline, successor, pipeline
+residue) cleared by `resetSettlementIdentity` (staged edits kept). So an edit COMMITTED while signed out (case 4: on
+screen, written nowhere, not staged) and anything made on the page and not yet written would be dropped, and nothing
+says so. The same is true TODAY on the Library road unit 1 built (it reopens through the same open): named for unit 2,
+whose ruled form (a commit while the memory is held applies nothing; the edits stay staged) would close it there too.
+THE TWO CHOICES, in a person's terms (the chair's to rule; sent by message 2026-12-08):
+(i) THE ROAD AS ENGINE-CURE 9 BUILT IT (today): signed in again on the generate page or the DM screen, the person's
+town is its save's again and every edit staged before, between and after commits to the save's own row; no second
+row. BUT if they changed that save on the other device meanwhile, this page's next commit writes its older town over
+that change, and nothing says so (measured, both runs: ENGINE-CURE 10's added row).
+(ii) THE GIVE-BACK WITHHELD ON THAT ROAD: the banner's sentence was the last thing said ("Signed out because your
+account signed in on another device. Anything on this page that is not saved yet is kept only while this page stays
+open. To keep it, sign in again here ..."); the sign-in takes the banner down and says nothing more. The town on screen
+is then a draft (ENGINE-CURE 8's executed measure): the edits staged before the eviction commit as `empty`, stay in
+memory under the save's key, unselectable, NOT SAID; an edit made after is staged as the draft's and applied on screen,
+written to no save. The only save on the generate page is "Save to Library", which inserts: A SECOND ROW for the same
+town (read from the code, not executed). The other device's write is kept. If
+the person instead opens the save from the Library, they get the stored row and their before edits (said at commit if
+stale); what they did on the draft stays with the draft, unsaid.
+THE CROSSING (my recommendation, vetoable): (i). The crux: (i) loses the other device's change (the chair names that
+write the likely case on this road), which the person can still see and redo there; (ii) loses this page's edits with
+no word and leaves a road to a duplicate row. If the other device's write is weighed the work more worth keeping, (ii)
+is the choice. Neither meets the corrected clause whole; its second sentence is held only by a reopen that reads the
+stored row, and that read is a new call site, the owner's.
+
+## ENGINE-CURE 11: UNIT 3, A WRITE QUEUED AT THE EVICTION. MEASURED: IT CANNOT LEAVE UNDER ANOTHER ACCOUNT. An arm holds it
+### The measure (CONFIRMED by execution, tool `tools/b3Outbox.measure.mjs`, new; each case its own process)
+The real store and its auth listener; the save service marked configured, so the commit's whole-town write rides the
+durable outbox (`persistSaveUpdate`; in the unconfigured build it bypasses the outbox and writes directly), its
+writers replaced by a recorder. A rename committed on a saved town; its write (fail) failed its first attempt and
+queued on the backoff ladder with a retry timer, or (inflight) still in flight. Then the eviction's sign-out and the
+app's own `initOutbox(null)`. After each sign-in: `initOutbox(<account>)` (App.jsx), every captured retry timer fired,
+the chip's Retry (`retryOutboxPersist`) pressed, the in-flight request answered.
+| Case | fail | inflight |
+|---|---|---|
+| ANOTHER account signs in | ZERO calls; its queue empty | ZERO calls; its queue empty |
+| the SAME account signs in again | both queued writes sent to the save's own row, once each, under that account; queue empty | the request in flight at the eviction sent AGAIN (same payload, same row, in order), then the queued write once; queue empty |
+| another account, then the first again | nothing under the other; the first's writes sent once each under it on its return | the same |
+WHY IT CANNOT: the sign-out's `activateOutboxOwner(null)` detaches the account's ops to its own memory and its own
+mirror; the next account's activation loads only its own; a stale retry timer's op is not in that account's queue and
+`attemptOps` refuses it (`ownerCanRun`: the op's owner must be the active one), and a result that settles under an old
+owner epoch is discarded. THE SAME ACCOUNT AGAIN: the queued write is sent to the save's row, once (a request in flight
+at the eviction is sent once more, harmlessly, before it); nothing is dropped, so there is nothing to say. This holds
+even when the give-back's memory was spent by another account's sign-in in between (the save id is then not given
+back, but the committed write still lands on its row, under its own account).
+### Arms (`tests/store/evictedSaveOutboxOwner.test.js`, new, 5) and plant (`tools/plants-ec11.mjs`)
+| # | Arm | Plant that reds it |
+|---|---|---|
+| 1, 2 | another account signing in (fail; inflight): no call at all, none naming the first save or carrying its content, nothing of it queued | E-60 |
+| 3, 4 | the same account again (fail; inflight): the queued content reaches the save's own row once, under that account; every call an update of that row under that account; queue empty | (green on E-60: the account's own queue) |
+| 5 | another account in between, then the first: nothing under the other; the first's write sent once under it | E-60 |
+E-60: the next account to sign in adopts the queue a previous account left detached: reds arms 1, 2, 5; restored
+byte for byte (sha). E-61 (the attempt's owner check removed) was tried and reds nothing: the stale op is not in the
+signed-in account's queue, and `attemptOps` then treats it as covered and sends nothing (a second wall). Not kept.
