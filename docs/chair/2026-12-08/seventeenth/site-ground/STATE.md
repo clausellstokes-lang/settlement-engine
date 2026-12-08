@@ -333,7 +333,9 @@ with it if it teaches a step. Commands from the repository's root. A page behind
    frame or helper SHARED with another page moves that page too: list every page that renders it, or keep it apart.
    Inline styles on the page's own elements beat the grammar: take them off where the grammar must set the type.
 5. LIST THE VIEW. In `VIEW_GROUNDS` (same file): `'<view>': { wash: '<name>', width: 'reading' | 'working' }`, for EVERY
-   view id that renders the page (an alias too: `refunds` renders Terms). The width is the page's sheet: `reading` only
+   view id that renders the page (an alias too: `refunds` renders Terms). AMENDED (SITE-GROUND 4): a view that renders
+   more than one page (`gallery`, `compendium`) is listed BY ITS PAGES, never whole: see "HOW A VIEW LISTS ITS PAGES"
+   (SITE-GROUND 4's section, below), and run `tests/config/viewPages.test.js` and `tests/components/viewPageGround.test.jsx`. The width is the page's sheet: `reading` only
    when every sheet on it is `sg-sheet--reading`. App.jsx then gives the painted wrapper `page-wash`, `data-wash` and
    `data-sheet`, and takes main's padding away (the `.sg` root carries the room). DO NOT TOUCH `src/App.jsx` (it is at its
    600-line ceiling and owns nothing per page) nor `src/index.css` nor `siteWash.css`'s veil (one value, 0.62, for every
@@ -510,3 +512,72 @@ Base `git rev-parse HEAD` = 67b65aa1d9386107c0e769f484e98aff720d552c (2026-12-08
 
 UNIT 0: the pictures leave the branch. Both sets removed (`git rm`); the README stays and names the commits that hold
 them: 5455f30c52 (first set) and 5d1182b007 (second set).
+
+### UNIT 1a, MEASURED FIRST: the pages of `gallery` and `compendium`, and what tells each apart (base 67b65aa1d9)
+
+`gallery` renders `GalleryPage` (`src/AppViews.jsx:210`, props `routeSlug = params.slug`, `routeHub = params.hub`);
+which page it shows is decided in `src/components/GalleryPage.jsx:97-168` from `activeSlug` (hook state,
+`src/hooks/useGalleryPageState.js:89`, initialised from `routeSlug`) and from the fetch's answer:
+
+| Page | Address that opens it | What the component reads |
+|---|---|---|
+| the list (tabs inside are local state) | `/gallery`, `/?view=gallery` | no slug, no hub |
+| a hub page (and its own not-found for an unknown value) | `/gallery/terrain/<v>`, `/gallery/tier/<v>`, `/gallery/at-war`, `/gallery/most-alive` | `params.hub` |
+| the public frame over a shared settlement (`GalleryDetail`) | `/gallery/<slug>`; `/?view=gallery&slug=<s>` (params.slug); `/gallery?slug=<s>` (the query: params empty; the first render shows the LIST, an effect then opens the frame on the same address; the canonical upgrade writes legacy links into this form) | `activeSlug`, then the fetch |
+| the players' link (`CampaignPlayerView`, or the door's two words) | the same address as a frame | `unlistedCampaign`: hook state set by a SECOND fetch when the first finds no settlement |
+| the notice for a dead address (`GalleryDetail` with `error`) | the same address as a frame | `dossierError`: hook state set by the fetch |
+
+No value of the store tells the frame, the players' link and the dead address apart (the hook keeps them in its own
+state, after a network answer). So by the address and the store alone they are ONE page, named `frame`.
+
+`compendium` renders `CompendiumPanel standalone` (`src/AppViews.jsx:182`, `routeEntry = params.entry`,
+`routeSection = params.section`); the page is decided by those two props alone (`CompendiumPanel.jsx:146-152`):
+
+| Page | Address | Reads |
+|---|---|---|
+| the front page | `/compendium` (and `?tab=`, `?mode=custom`, `?cat=`, `#anchor`: an effect replaces each with its section page AFTER a first render of the front page) | neither |
+| a section | `/compendium/<slug>` for the eleven slugs of `COMPENDIUM_SECTION_SLUGS` but `custom` | `params.section` |
+| an entry | `/compendium/<entry-id>` | `params.entry` (an id NOT in the index renders the front page; the index is a generated module of the panel's chunk, so it cannot be read in App's chunk: an unknown id is named `entry`) |
+| custom content (behind the door: `UnderDevelopment`) | `/compendium/custom`, `?cat=` kept | `params.section === 'custom'` (no indexed entry lives in the custom tab: `searchIndex.js` excludes it) |
+
+`generate`: unit 1b, below.
+
+### HOW A VIEW LISTS ITS PAGES
+
+1. An entry of `VIEW_GROUNDS` is a ground for the whole view, `'<view>': { wash, width }`, or a ground per page:
+   `'<view>': { pages: { '<page>': { wash, width }, ... } }`. A page not named keeps today's ground, field for field.
+2. `viewPage({ view, params, search })` (exported, pure, `src/config/pageBackgrounds.js`) names the page from the
+   address alone: `gallery`: `list`, `hub`, `frame` (a frame, the players' link and a dead address share it);
+   `compendium`: `hub`, `section`, `entry`, `custom`. Every other view: `null` (list it whole).
+3. App.jsx passes the route's `params` and `window.location.search` at both calls; the first render decides.
+4. The painting fields stay today's; only `ground`, `washName` and `width` change for a named page.
+5. Held by `tests/config/viewPages.test.js` (names; a named page washed, every other today's; every listed page a
+   name `viewPage` returns; the equality arm over every address, `viewPages.today.json`) and
+   `tests/components/viewPageGround.test.jsx` (App's first render). Run both by name with the recipe's gates.
+6. EXAMPLE, the Gallery's list alone on the wash, its frames on today's ground:
+   `gallery: Object.freeze({ pages: Object.freeze({ list: Object.freeze({ wash: 'gallery', width: 'working' }) }) }),`
+
+### UNIT 1a, BUILT: a ground for one page within a view
+
+`src/config/pageBackgrounds.js`: `viewPage` (exported, pure) and `resolveViewBackground({ ..., params, search },
+grounds = VIEW_GROUNDS)` (the second argument is the test's seam; App passes none). `src/App.jsx`: the two calls pass
+`params` and `window.location.search`; the preload effect's dependency list gains `params` (the only other change:
+the effect's answer cannot differ by page, since a page's wash keeps the painting fields, and a same-value write to the
+link fetches nothing: CONFIRMED in Chromium, 1 request after the append, still 1 after five same-value writes with
+`cache-control: no-store`). No entry added. No door table names either file.
+RED FIRST, CONFIRMED on 67b65aa1d9: `viewPages.test.js` 17 of 264 red (the 14 names; the three named pages not washed),
+`viewPageGround.test.jsx` 2 of 6 red (the list not washed in App's first render: `expected 'today' to be 'wash'`).
+THE EQUALITY TABLE: `node docs/chair/2026-12-08/seventeenth/site-ground/tools/viewGroundTable.mjs` run on the base
+(48 addresses: the bare root, the 42 exact paths, one per param route and four more; five store states each: 240
+rows) = `tests/config/viewPages.today.json`. GREEN on the tip: the two files 272/272 with the existing five.
+THE PLANT, CONFIRMED: `viewPage` answering `list` for a slug: 10 red (names, the unnamed frame's fields, App's first
+render on both addresses at both widths); restored, sha256 0e6ecf68de1a86c7 before = after. A temporary `pages` entry
+for the Gallery's list: green (308/308); the same entry misspelt `lists`: 1 red; file restored to the same sha.
+THE LANE'S EXISTING TESTS by name (viewGrounds, pageBackgrounds, washWrapper, washOutlines, siteGrammarSheet): base
+87 passed 2 skipped = tip 87 passed 2 skipped. `viewGrounds.test.js`'s listed-view arm skips a `pages` entry (held in
+viewPages.test.js); its TODAY table untouched.
+EVERY TEST THAT READS App.jsx OR pageBackgrounds.js (47 files, `grep -rlE "src/App\.jsx|/App\.jsx'|pageBackgrounds" tests`):
+base 7 red in 4 files, tip the same 7 in the same 4 (phoneChromeFloor census, its 13 rows identical; the
+negative-assertion walker on washOutlines.test.js lines 78-79; proseCorpusBytes x2; dossierProseManifest x3): none
+names a file of this unit; they are the join's (the census and the walker name SITE-GROUND 1/2 files). Typecheck
+ratchet OK (167, ceiling 167). Lint clean on the five files.
