@@ -11,9 +11,9 @@ ORDER OF UNITS (seating prompt): UNIT 2, UNIT 1, UNIT 3, UNIT 5, UNIT 4's measur
 | unit | status | commit |
 |---|---|---|
 | 2 (no stage of the workshop starts or prices the compile while custom content is closed) | BUILT, CONFIRMED | 62591fc291 |
-| 1 (the share pages ask for nothing of the share while a share door is closed) | STOP, sent to the chair by message; awaits the ruling | |
+| 1 (the share pages ask for nothing of the share while a share door is closed) | RULED by the chair (18:34 UTC); NOT BUILT, for a successor, after UNIT 4 or before it as the chair says | |
 | 3 (an account import makes no custom content while it is closed) | BUILT, CONFIRMED | 794d7a8e3d |
-| 5 (census rows D10, D11, D12, the DM Screen's empty line, SB3) | BUILT, CONFIRMED | this commit |
+| 5 (census rows D10, D11, D12, the DM Screen's empty line, SB3) | BUILT, CONFIRMED | 27b9b56dd4 |
 | 4 (measure: the signed-in load's reads) | NEXT, for a successor (this seat's context line) | |
 
 ## UNIT 2: BUILT
@@ -142,7 +142,29 @@ which is withheld while the Realm is closed; it is in no census row, so it is le
 REOPENED DIFFERENCE, named as W-157 names its own: with every door open, SB3 prints the two ruled sentences, not the
 base's one.
 
-## UNIT 1: STOP
+## UNIT 1: RULED, NOT BUILT (the chair's message of 18:34 UTC; this seat was at its context line)
+
+THE RULING, as the guarantee to build:
+- WHILE BOTH SHARE DOORS ARE CLOSED (the release's state), the Gallery page's hook
+  (`src/hooks/useGalleryPageState.js`, `openDossier`) never asks the server for a map's or a campaign's share. When
+  both of the settlement's reads miss, the page prints in place of today's sentence: "This link is not available.
+  Shared maps and campaigns are under development." No door panel is drawn there (the page cannot know the link's
+  kind). The Gallery's Maps and Campaigns tabs keep their doors, untouched.
+- WHILE EITHER SHARE DOOR IS OPEN: today's behaviour whole, the request included (the page must ask to serve the open
+  kind), and an answer of a closed kind shows its door as today. THE GUARANTEE'S EDGE, to be said here when built: it
+  holds while both are closed.
+- WITH BOTH OPEN (the helper): the base's behaviour whole, held by a test.
+- RED FIRST by the recording double, both doors closed: a campaign's party link and a plain map's make no request for
+  the share, and the sentence prints; a live settlement's party link still opens its dossier by its two reads.
+- RE-CAST: every test that held a door on a campaign's party link, each named here with what it held and what it holds
+  now (search `tests` for the hook, `PartyLinkView`, `unlistedCampaign` and `share-campaign`); a doorSites row for that
+  link follows the ruling, said here.
+- WORDS, for the owner's veto: old "This settlement is not available." (still printed whenever a share door is open);
+  new "This link is not available. Shared maps and campaigns are under development." Read the presumed-things walker
+  on it. A change that would fall in a file of the map's is a STOP row.
+
+THE STOP THAT LED TO IT: the page cannot know, before it asks the server, whether an address under `/gallery/<slug>`
+or `/gallery?slug=` is a share or a settlement's party link; the ways seen went to the chair by message.
 
 The page cannot know, before it asks the server, that an address under `/gallery/<slug>` or `/gallery?slug=` is a
 campaign's or a map's share: the open settlement party link and the two closed shares use the same address forms and
@@ -165,7 +187,7 @@ who rules. Found so far (read in the code, UNVERIFIED by execution):
 - Readers among the OPEN pages, by file, to list: the Library, the save meter (`SaveQuotaMeter.jsx`), the Account's
   export and import (`AccountDataPrivacySection.jsx` calls `loadCampaigns` at :172 for the export), the Compendium's
   open sections, the Gallery's import.
-UNIT 1 waits for the chair's ruling on the ways sent by message. BEFORE CLOSING: merge the join's tip into the lane
+UNIT 1 is ruled (above) and waits to be built. BEFORE CLOSING: merge the join's tip into the lane
 (the seating prompt says the base 42626583b7 IS what the join will be; fetch the joiner's branch if the chair names a
 newer tip) and run this lane's four test files on it.
 
