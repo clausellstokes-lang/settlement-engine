@@ -121,6 +121,9 @@ export const ROWS = [
   ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', 'Deleting it will remove those relationships from linked settlements.', "? `Deleting it removes its ${s.settlement.neighbourNetwork.length} neighbour link${s.settlement.neighbourNetwork.length === 1 ? '' : 's'}. This cannot be undone. Export a copy first if you want one.`"],
   ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', "'This settlement will be gone for good.", ": 'This cannot be undone. Export a copy first if you want one.'}"],
   ['BY-MESSAGE', 'B6', 'src/components/settlements/BulkActionBar.jsx', 'These settlements will be gone for good', "details={`This deletes ${selectedCount} settlement${selectedCount === 1 ? ' and its' : 's and their'} neighbour links. This cannot be undone. Export a copy first if you want one.`}"],
+  // L11 (ruled by message): the clerk's affordance is withheld; the panel renders it only behind the constant.
+  ['BY-MESSAGE', 'L11', 'src/components/tableLedger/TableLedgerPanel.jsx', '        <TableClerkAffordance\n', '{clerkOffered && <TableClerkAffordance'],
+  ['BY-MESSAGE', 'L11', 'src/lib/tableClerk.js', 'export const TABLE_CLERK_OFFERED = true;', 'export const TABLE_CLERK_OFFERED = false;'],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');

@@ -38,6 +38,14 @@ import {
 export const TABLE_CLERK_FINGERPRINT = '::table-clerk:v1';
 
 /**
+ * L11 (ruled by message): whether the Session Ledger offers the clerk's affordance. While it is false the panel
+ * shows no clerk control and makes no clerk request; the manual bucket picker is unaffected. The panel reads it
+ * through its one dynamic import of this module (tests/build/tableClerkLazy.test.js forbids a static one), so the
+ * control is absent until the read answers true. Held by tests/components/tableLedgerClerkWithheld.test.jsx.
+ */
+export const TABLE_CLERK_OFFERED = false;
+
+/**
  * Ask the clerk to bucket the DM's free text. Returns the schema-walled review
  * ({ accepted, rejected }) — the CLIENT re-validates the edge's raw proposals, so
  * only vocabulary-valid buckets ever reach the human's confirm step. Never throws.

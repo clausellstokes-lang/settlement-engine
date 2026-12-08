@@ -332,3 +332,22 @@ exports (the PDF and the bulk export) are wrapped in `LaunchGatedExport` and ope
 `VITE_PURCHASES_OPEN`), so a free account cannot make them in this release. An export is open: the sentence STAYS.
 Red first: the pins table on the old source 3 red of 98; diff sha256 equal (04d37bc0). Green: the 23 readers of
 SettlementCard and BulkActionBar by name, 309 of 309. No door table names either file.
+
+### C2-5. L11 (ruled by message): the Session Ledger's clerk withheld, in a commit of its own, CONFIRMED
+
+No new wording. THE CONDITION: no `table-clerk` function under `supabase/functions` at the tip (`ls supabase/functions`,
+35 entries, none of them; `grep -rn table-clerk supabase` empty). BUILT: `src/lib/tableClerk.js` ::
+`TABLE_CLERK_OFFERED = false`; the panel renders `TableClerkAffordance` only when it reads true. THE FORM, NAMED: the
+panel reads the constant through the module's one dynamic `import()` (in an effect at mount), because
+`tests/build/tableClerkLazy.test.js` reds on any static import of `lib/tableClerk.js`; the control is absent until the
+read answers, so with the constant false it never shows. Consequence: the transport's lazy chunk now loads when the
+panel mounts, not when "Ask the clerk" is pressed; it stays off first paint (tableClerkLazy green). The manual picker
+is unchanged.
+Arm: `tests/components/tableLedgerClerkWithheld.test.jsx` (a recording double of the supabase client: no
+`functions.invoke`; no "Let the clerk sort your words", no "Ask the clerk", no clerk text box; the manual picker and
+"Record it" present). PLANT: the constant set true reds it on the control ("expected <span> to be null"), restored
+sha256 equal. Red first: pins and arm on the old source, 3 red of 101; diff sha256 equal (595c50de).
+THE HASH CONDITION (T-27, the Ledger's own commit): the seven tests of the Ledger's commit by name, before and after:
+29 passed, 2 skipped, and `tests/ui/safetyReaderBytes.test.jsx` red at the base by the same list, 3,238 lines, sha256 of
+the list 78866e5114cc2f9a before and after: EQUAL. Also green: tableClerkLazy, aiSurfaceSourceScan, aiFallbackTotality,
+pendingEditProseLazy, the pins (134 passed, 4 skipped).
