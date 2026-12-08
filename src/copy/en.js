@@ -543,7 +543,7 @@ export const en = Object.freeze({
     // why this reason offers no second control of its own.
     authRequired: {
       rubric: 'Sign in to continue',
-      body:   '{page} belongs to an account. Sign in below and you land there.',
+      body:   'Sign in below, and the {page} page opens.',
     },
     // ⛔ A DEAD LINK LOOKED LIKE IT WORKED (REVIEW-P F11). The address is quoted back
     // because it is the only fact the reader can act on: it tells them whether they
