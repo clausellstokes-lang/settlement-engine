@@ -734,3 +734,29 @@ READINGS:
   middle 3 (1.00 a pass) against base middle 1 (0.33 a pass): FAILS.
 THREE READINGS FAIL: A FINDING. By the ruling: one fresh sitting of ten runs of every row (below), the figures to the chair;
 it holds the close.
+
+## (2) THE SCROLL: THE FRESH SITTING OF TEN RUNS OF EVERY ROW (2026-12-08 23:26:40Z to 23:34:35Z by `date -u`)
+
+The same tool, servers and order (turn about, base then tip, ten runs each, 1440 then 390); nothing else ran on the machine.
+Runs in order; the whole lines are the seat's scratchpad `scroll10.log`.
+
+| Width | Row | Frames | Dropped, runs 1 to 10 | Raster ms a frame, runs 1 to 10 | Start dropped (of 12) | Rest dropped |
+|---|---|---|---|---|---|---|
+| 1440 | base | 270 | 6 7 10 3 4 3 3 6 12 3 | 15.341 15.520 15.626 15.376 15.328 15.247 14.802 15.042 15.750 15.662 | 3 2 4 2 2 2 1 3 2 3 (middle 2) | 3 5 6 1 2 1 2 3 10 0 (of 258) |
+| 1440 | tip | 444 | 12 13 8 8 7 13 16 8 13 14 | 17.872 18.758 18.795 17.271 17.637 18.557 19.230 18.190 18.358 18.996 | 4 5 5 4 4 6 7 4 6 5 (middle 5) | 8 8 3 4 3 7 9 4 7 9 (of 432) |
+| 390 | base | 507 | 3 4 1 9 3 3 2 2 3 3 | 5.330 5.423 4.608 5.206 5.537 4.714 4.854 4.850 5.190 5.115 | 2 1 1 1 1 1 0 1 1 0 (middle 1) | 1 3 0 8 2 2 2 1 2 3 (of 495) |
+| 390 | tip | 531 | 6 5 6 2 4 5 3 3 7 4 | 2.274 2.316 2.325 2.350 2.231 2.369 2.251 2.306 2.493 2.452 | 2 4 4 2 2 1 1 2 2 2 (middle 2) | 4 1 2 0 2 4 2 1 5 2 (of 519) |
+
+WHERE THE START'S DROPS FALL (pass, place: count over ten runs): 1440 tip (1,0) 10, (2,0) 10, (1,2) 6, (0,2) 5, (0,3) 5,
+(2,1) 5, (1,1) 4, (2,2) 2; 1440 base (0,3) 8, (1,1) 4, (2,1) 4, (1,2) 4, (2,2) 3, (0,2) 1, NEVER place 0. 390 tip (1,1) 6,
+(0,3) 6, (2,1) 4, (0,2) 2, (2,0) 2, (1,2) 1, (1,0) 1; 390 base (0,3) 5, (0,2) 2, (1,3) 1, (1,1) 1.
+
+READINGS (ten runs):
+- (i) 1440 tip worst 19.230 against base worst 15.750: +22.1%, PASSES (against the base's middle 15.36: +25.2%; against
+  its best 14.802: +29.9%: the ruling's "the reference's" read as its worst run, as the page's is). 390: tip below base, PASSES.
+- (ii) 1440 tip worst 9/432 = 2.08% against twice base worst 10/258 = 7.75%: PASSES. 390 tip worst 5/519 = 0.96%
+  against twice base worst 8/495 = 3.23%: PASSES. (The first sitting's 390 fail is not repeated.)
+- (iii) 1440 tip middle 5 against base middle 2: FAILS. 390 tip middle 2 against base middle 1: FAILS.
+THE FINDING THAT HOLDS: (iii) at both widths. Its place: at 1440 the rebuilt page drops THE FIRST FRAME OF EVERY PASS AFTER
+THE FIRST (the jump from the foot back to the top), in all ten runs, at 56.7 to 89.8 ms in the first sitting; the base never
+drops place 0. The close is held (the ruling); this seat changes nothing for it (no cure is ruled; the page is built).
