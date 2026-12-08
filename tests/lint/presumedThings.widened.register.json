@@ -718,26 +718,18 @@
     "56be387813fdc240"
    ]
   ],
-  "src/components/legal/BountyPage.jsx": [
-   [
-    "famine",
-    "word",
-    "This world is built on one promise: nothing it states is left unexplained. Every event has a cause, every figure a sourc",
-    "d858d50a2e21a144"
-   ]
-  ],
   "src/components/legal/PrivacyPage.jsx": [
-   [
-    "market",
-    "root",
-    "Telemetry consent has four plain-language settings in Account then Privacy and data: essential product telemetry, the an",
-    "0542a2e18869fdbc"
-   ],
    [
     "market",
     "after-base: owner-129-s14",
     "Your private campaign text, NPC secrets, and personal notes are never collected. The research tier captures settlement s",
     "a01c5a1a3fba1974"
+   ],
+   [
+    "market",
+    "after-base: words-2026-12",
+    "Telemetry consent has four plain-language settings in Account then Privacy and data: essential product telemetry, the an",
+    "70b2fc8bffc0c89b"
    ]
   ],
   "src/components/library/LibraryToolbar.jsx": [
