@@ -36,3 +36,7 @@ note stays.
 | `terms-1440-middle-after-norule.jpg` | "Acceptable use" and its list, then "Your content" and "Subscriptions and purchases", parted by space alone. |
 | `terms-390-top-before-after-norule.jpg` | The top of Terms on a phone, today beside rebuilt. |
 | `terms-390-middle-before-after-norule.jpg` | "Acceptable use" and its list on a phone, today beside rebuilt. |
+
+THE SECOND SET IS NO LONGER ON THE BRANCH EITHER (SITE-GROUND 4's unit 0). It can be read at commit
+5d1182b007449ece (`git show 5d1182b007:docs/chair/2026-12-08/seventeenth/site-ground/pictures/<file> > <file>`); the first
+set at 5455f30c52, as above.

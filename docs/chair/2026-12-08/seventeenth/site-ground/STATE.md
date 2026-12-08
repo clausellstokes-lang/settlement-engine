@@ -502,3 +502,11 @@ join because `tests/design/siteGrammarSheet.test.js` has no entry. Measure first
 arm (`grep -rln "totality" tests/`), run that arm by name red on the tip, add the entry in the form of its last entries
 (with the test's plant if it asks one), arm green, one commit on this lane. Also still left: the scroll cost, part 3's
 gates and sizes, and the join merged ("WHAT IS LEFT" items 3, 5, 6).
+
+## SITE-GROUND 4
+
+Base `git rev-parse HEAD` = 67b65aa1d9386107c0e769f484e98aff720d552c (2026-12-08; the container's checkout stood at
+91ebd67cfb, fast-forwarded to the lane's tip before any change).
+
+UNIT 0: the pictures leave the branch. Both sets removed (`git rm`); the README stays and names the commits that hold
+them: 5455f30c52 (first set) and 5d1182b007 (second set).
