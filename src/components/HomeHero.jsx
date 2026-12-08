@@ -36,7 +36,7 @@ import { engineRefusalOf } from '../lib/engineRefusal.js';
 import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
-import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, GOLD_DEEP, GOLD_TXT, LANDING_MAX } from './theme.js';
+import { GOLD, INK, BODY, BORDER, sans, serif_, SP, FS, GOLD_DEEP, LANDING_MAX } from './theme.js';
 import {
   ANON_SIZES, SIZE_LADDER, SINGLE_DOSSIER_PRICE, signInUnlocksClause,
 } from '../config/tierFacts.js';
@@ -529,28 +529,6 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
           fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5,
         }}>
           {t('hero.note')}
-          {onSignIn && (
-            <>
-              {' '}
-              {/* Inline link on the Button primitive (ghost) so HomeHero leaves
-                  the raw-button baseline; the gold-text underline + 44px target
-                  are preserved via style overrides. */}
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onSignIn}
-                style={{
-                  display: 'inline-flex', alignItems: 'center',
-                  padding: `0 ${SP.xs}px`, minHeight: 44, minWidth: 44,
-                  color: GOLD_TXT, fontFamily: 'inherit', fontSize: 'inherit',
-                  fontWeight: 'inherit', textDecoration: 'underline',
-                }}
-              >
-                Sign in
-              </Button>
-              .
-            </>
-          )}
         </p>
       )}
 
