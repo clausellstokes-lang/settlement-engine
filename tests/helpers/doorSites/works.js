@@ -11,7 +11,7 @@ export const DOOR_SITES = Object.freeze([
     file: 'src/components/surveyor/SurveyorWorkshop.jsx',
     doors: ['custom-content', 'realm'],
     cure: 'door',
-    what: "the workshop's Content and Run stages, and Build routed to its realm scope",
+    what: "the workshop's Content, Corpus and Run stages, and Build routed to its realm scope",
   },
   {
     file: 'src/components/surveyor/ConstructionPanel.jsx',
