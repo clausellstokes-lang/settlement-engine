@@ -73,7 +73,7 @@ function popFigure(size) {
   return isTop ? `${fmt(r.min)}+` : `${fmt(r.min)}–${fmt(r.max)}`;
 }
 
-function GaugeStation({ value, label, active, onClick, onHover }) {
+function GaugeStation({ value, label, active, onClick, onHover, lower = false }) {
   // Bound HERE rather than threaded from HomeHero: the station is a real component
   // and the hook fans into the one shared matchMedia store, so a sixth station costs
   // no listener.
@@ -92,7 +92,11 @@ function GaugeStation({ value, label, active, onClick, onHover }) {
         // wrapped under Thorpe). On a phone a station claims only its content's own
         // minimum (`auto`: no word is ever cut) and the group's gap keeps the names apart;
         // the desktop station is unchanged.
-        flex: '1 1 0', minWidth: mobile ? 'auto' : 76,
+        // AT PHONE WIDTH THE NAMES ALTERNATE (SITE-PAGE CREATE FIRST, unit F; the accepted sample's first-in.css):
+        // a station takes no width of its own text (0, its overflow shown), every second name stands on a lower
+        // line with a hairline leader in the rule's gold-700, so each name has two stations' width, as figures
+        // alternate on a scale rule; neither the name nor the figure wraps. Desktop is unchanged.
+        flex: '1 1 0', minWidth: mobile ? 0 : 76, overflow: mobile ? 'visible' : undefined,
         padding: `0 ${mobile ? 0 : SP.xs}px ${SP.sm}px`,
         background: 'transparent', border: 'none',
         cursor: 'pointer',
@@ -102,7 +106,7 @@ function GaugeStation({ value, label, active, onClick, onHover }) {
       {/* The station marker sits ON the rule (pulled up over the strip's
           drawn border). Filled = chosen; open = available. */}
       <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" focusable="false"
-        style={{ display: 'block', margin: '-7px auto 4px' }}>
+        style={{ display: 'block', margin: mobile && lower ? '-7px auto 38px' : '-7px auto 4px' }}>
         <circle cx="6.5" cy="6.5" r={active ? 5 : 3.5}
           fill={active ? INK : '#FBF5E6'}
           stroke={active ? INK : GOLD_DEEP}
@@ -111,7 +115,14 @@ function GaugeStation({ value, label, active, onClick, onHover }) {
       <div style={{
         fontFamily: serif_, fontSize: FS.md, fontWeight: active ? 700 : 500,
         color: active ? INK : BODY, lineHeight: 1.2,
+        position: mobile && lower ? 'relative' : undefined, whiteSpace: mobile ? 'nowrap' : undefined,
       }}>
+        {mobile && lower && (
+          <span aria-hidden="true" style={{
+            position: 'absolute', left: '50%', top: -36, height: 30,
+            borderLeft: `1px solid ${GOLD_DEEP}`,
+          }} />
+        )}
         {label}
       </div>
       <div style={{
@@ -120,7 +131,7 @@ function GaugeStation({ value, label, active, onClick, onHover }) {
         // figure under a label, and raising it to the prose step would flatten it into
         // the station name above it.
         fontSize: chromeFontSize(FS.xxs, mobile), color: BODY, marginTop: 1,
-        fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em',
+        fontVariantNumeric: 'oldstyle-nums', letterSpacing: '0.01em', whiteSpace: mobile ? 'nowrap' : undefined,
         opacity: active ? 1 : 0.8,
       }}>
         {popFigure(value)}
@@ -410,9 +421,10 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
             columnGap: mobile ? SP.xs : undefined,
           }}
         >
-          {sizes.map(size => (
+          {sizes.map((size, i) => (
             <GaugeStation
               key={size}
+              lower={i % 2 === 1}
               value={size}
               label={t(`generate.sizes.${size}`)}
               active={pickedSize === size}
