@@ -69,8 +69,12 @@ const WRAPS = Object.freeze({
   // longer appears here and RealmLockedGate does.
   'src/components/map/RealmLockedGate.jsx': 1,
   'src/components/pricing/PricingMomentCard.jsx': 1,
-  // the Subscribe CTA wraps; the credit-pack tile's pill sets whiteSpace: 'normal'
-  'src/components/pricing/PricingTierCards.jsx': 2,
+  // RE-POINTED (SITE-PAGE PRICING 4, 2026-12-08, the plan table): the tier card and the pack tile are
+  // gone. Their two hosts moved: the Subscribe CTA is now PlanButton in the plan table's action row
+  // (PricingBands, below), and the credit-pack pill now sits in PackRow's buy button; both carry the
+  // closed-only flexWrap idiom. The sites that wrap: 2 before, 1 + 1 after.
+  'src/components/pricing/PricingBands.jsx': 1, // PlanButton (Subscribe)
+  'src/components/pricing/PricingTierCards.jsx': 1, // PackRow's buy button
   'src/components/settlement/DeityAssignmentPanel.jsx': 2,
   'src/components/settlement/FaithSection.jsx': 1,
   'src/components/settlement/eventComposer/EventComposerDeityField.jsx': 1,
@@ -107,7 +111,9 @@ const OTHER_HOSTS = Object.freeze({
   // sidebar clipped "ee Premium", because the cure carries its own geometry: the cell
   // drops `whiteSpace: 'nowrap'` to `'normal'` exactly where the pill joins the figure,
   // so the pill takes its own line inside a narrow column instead of spilling out of one.
-  'src/components/pricing/PricingBands.jsx': 2, // the ladder's free + cartographer <td> cells
+  // RE-POINTED (SITE-PAGE PRICING 4, 2026-12-08): the two cells are now drawn by ONE source site,
+  // `valueCell` in the plan table, rendered once per plan column: 2 source sites before, 1 after.
+  'src/components/pricing/PricingBands.jsx': 1, // the ladder's value <td> (free + cartographer columns)
   // TWO TEASER CARDS, LOOKED AT (cure lane T10, 2026-10-30; owner addendum X-7a..c, landed
   // by T3's 252530c3). The War and Rumors tabs' launch teasers carry the pill bare, as the
   // first child of a block <div> card (`war-teaser`, `rumors-teaser`) the full width of the

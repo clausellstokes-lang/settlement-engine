@@ -164,7 +164,10 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
     const section = container.querySelector('section[aria-labelledby="comparison-heading"]');
     expect(section, 'the comparison section did not render').toBeTruthy();
     /** Every value cell in the ladder, with its rendered words. */
-    const cells = [...section.querySelectorAll('td')];
+    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the ladder now shares one table with the plans' head rows (names
+    // and prices, the buttons, the kept lines) and the service note; those are not ladder cells (the price slot's
+    // lock is the price-slot census's), so the scan reads the ladder's own rows only.
+    const cells = [...section.querySelectorAll('tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td')];
     expect(cells.length, 'the ladder rendered no cells: the scan broke').toBeGreaterThanOrEqual(12);
 
     const priced = cells.filter((td) => /[$£€]/.test(td.textContent || ''));

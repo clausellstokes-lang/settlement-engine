@@ -18,7 +18,7 @@ import { describe, it, expect, afterEach, beforeAll } from 'vitest';
 import { render, cleanup, screen } from '@testing-library/react';
 import Button from '../../src/components/primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../../src/components/primitives/AvailableAtLaunchPill.jsx';
-import { PackTile } from '../../src/components/pricing/PricingTierCards.jsx';
+import { PackRow } from '../../src/components/pricing/PricingTierCards.jsx';
 import { CARD, INK, launchSkin } from '../../src/components/theme.js';
 
 beforeAll(() => {
@@ -70,14 +70,19 @@ describe('the Button primitive and the launch skin', () => {
 
   it('a locked credit-pack tile gives its parchment inks to the skin (the price shimmers, the rest is gold)', () => {
     const pack = { key: 'starter', credits: 25, price: '$4.99', perCredit: '$0.20', discount: null, tier: 'starter' };
-    render(<PackTile pack={pack} onBuy={() => {}} loading={false} emphasised={false} />);
+    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the tile is now a row of the packs' ruled table (PackRow); its
+    // locked control is the row's buy button, whose words ARE the price. The price shimmers as the button's own
+    // text (the skin clips its gold gradient to the button's direct text node); the rest of the control (the pill)
+    // keeps the skin's gold. The per-credit figure has left the control: it is the row's "each" cell.
+    render(<table><tbody><PackRow pack={pack} onBuy={() => {}} loading={false} /></tbody></table>);
     const tile = screen.getByRole('button', { name: new RegExp(AVAILABLE_AT_LAUNCH) });
     expect(skinned(tile)).toBe(true);
-    const price = tile.querySelector('[data-testid="pack-price"]');
-    const per = tile.querySelector('[data-testid="pack-per-credit"]');
-    expect(cssBackground(price.style.backgroundImage)).toBe(SHIMMER());
-    expect(price.style.color).toBe('transparent');
-    expect(per.style.color.toLowerCase()).toBe(cssColor(launchSkin.ink).toLowerCase());
+    const priceText = [...tile.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('');
+    expect(priceText).toBe(pack.price);
+    expect(cssBackground(tile.style.backgroundImage)).toBe(LAYERS());
+    expect(tile.style.color).toBe('transparent');
+    const inked = [...tile.querySelectorAll('*')].filter((el) => !el.closest('[data-launch-pill]') && el.style.color && el.style.color !== 'transparent');
+    expect(inked.map((el) => el.style.color.toLowerCase()).filter((c) => c !== cssColor(launchSkin.ink).toLowerCase())).toEqual([]);
   });
 
   it('variant="launch" wears the skin without the pill (the AI pass button), and a disabled one dims nothing', () => {

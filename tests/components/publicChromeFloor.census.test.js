@@ -135,15 +135,20 @@ const ROSTER = Object.freeze({
   // surface, which is what this file is for.
   'src/components/PricingPage.jsx': {
     surface: 'the /pricing page frame: the anti-AI line, the no-hidden-fees sentence, the redeem notice, the one-time band and the local-mode note',
-    chrome: 0, prose: 2, ruled: 0,
+    // FELL 0/2/0 -> 0/0/0 (SITE-PAGE PRICING 4, 2026-12-08): the page is composed in the site grammar
+    // under `.sg`; every size it prints is declared in its stylesheet (PROSE_FLOOR_STYLESHEETS below).
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/pricing/PricingBands.jsx': {
     surface: "/pricing bands 2 to 5: the Surveyor band, the Founder charter's chair meter, the task menu, the entitlement ladder and the FAQ",
-    chrome: 2, prose: 2, ruled: 0,
+    // FELL 2/2/0 -> 0/0/0 (SITE-PAGE PRICING 4, 2026-12-08): as the page frame above.
+    chrome: 0, prose: 0, ruled: 0,
   },
   'src/components/pricing/PricingTierCards.jsx': {
     surface: "/pricing's tier cards and credit-pack tiles: the recommended stamp, the taglines, the feature rows, the seat line, the discount and pack labels",
-    chrome: 3, prose: 1, ruled: 0,
+    // FELL 3/1/0 -> 0/0/0 (SITE-PAGE PRICING 4, 2026-12-08): the cards and tiles are gone; what the file
+    // still draws (the plan lines, the pack rows) takes its sizes from the page's stylesheet.
+    chrome: 0, prose: 0, ruled: 0,
   },
 });
 
@@ -170,10 +175,42 @@ const ROSTER = Object.freeze({
  * EXACT in both directions, for the reason the chrome roster's own baselines are.
  */
 const PROSE_FLOOR_ROSTER = Object.freeze({
-  'src/components/PricingPage.jsx': { floored: 9 },
-  'src/components/pricing/PricingBands.jsx': { floored: 12 },
-  'src/components/pricing/PricingTierCards.jsx': { floored: 3 },
+  // FELL 9, 12 and 3 -> 0, 0 and 0 (SITE-PAGE PRICING 4, 2026-12-08, the chair's ruling on the pricing
+  // lane's question): the page is composed in the site grammar and no longer sizes a line inline. The
+  // rows stay at zero, exact, so a size written back into these files is seen.
+  'src/components/PricingPage.jsx': { floored: 0 },
+  'src/components/pricing/PricingBands.jsx': { floored: 0 },
+  'src/components/pricing/PricingTierCards.jsx': { floored: 0 },
 });
+
+/**
+ * ⭐ THE PROSE FLOOR, RE-POINTED TO WHERE THE PAGE NOW DECLARES ITS SIZES (SITE-PAGE PRICING 4,
+ * 2026-12-08; the chair's ruling: "the prose arm reads the page's own stylesheet: no size declared
+ * there is under the phone's prose floor").
+ *
+ * /pricing's sizes left the JSX for the page's own stylesheet under `.sg`, so the JSX walk above now
+ * judges nothing there. A stylesheet's size is a literal, and a literal can be judged from source:
+ * EVERY `font-size` this sheet declares, at any width, is a pixel figure at or above the phone's prose
+ * floor. A size in any other unit cannot be judged here and reds as such. (The grammar's own 12 px
+ * chrome labels, the table's group heads and column heads, are declared in `siteGrammar.css`, which
+ * is the grammar's and not this page's.)
+ *
+ * `judged` is the ANCHOR AGAINST A VACUOUS PASS: the count of size declarations the arm judged in the
+ * sheet when it was re-pointed, pinned as a floor. A sheet that stopped declaring sizes, or a parse
+ * that stopped finding them, reads as fewer and reds.
+ */
+const PROSE_FLOOR_STYLESHEETS = Object.freeze({
+  'src/styles/pricingPage.css': { surface: '/pricing, composed in the site grammar', judged: 10 },
+});
+
+/** Every `font-size` a stylesheet declares (comments stripped): its figure in px, or null if not px. */
+function sizesOfStylesheet(css) {
+  const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  return [...body.matchAll(/font-size\s*:\s*([^;}]+)/g)].map((m) => {
+    const px = /^\s*(\d+(?:\.\d+)?)px\s*(?:!important)?\s*$/.exec(m[1]);
+    return { decl: m[1].trim(), px: px ? Number(px[1]) : null };
+  });
+}
 
 /**
  * ⛔ THE EXCEPTION REGISTER (the chair's ruling on lane 28's stop, ODQ §934.26).
@@ -395,10 +432,25 @@ describe('THE PHONE FLOORS ON THE PUBLIC CHROME — the bottom nav and /create',
       SUB_PROSE_KEYS.size,
       'no FS token reads below the prose floor — the token table or the floor moved',
     ).toBeGreaterThan(SUB_FLOOR_KEYS.size);
-    expect(
-      PROSE_CENSUS.prose.length,
-      'the prose-floor walk judged nothing — the roster files stopped carrying floored prose',
-    ).toBeGreaterThanOrEqual(20);
+    // RE-STATED ON THE NEW HOST (SITE-PAGE PRICING 4, 2026-12-08): the roster files carry no floored
+    // prose now (">= 20" judged held until the page took the grammar); the anchor is the stylesheet's
+    // count of size declarations judged, pinned as a floor at its actual count.
+    for (const [rel, row] of Object.entries(PROSE_FLOOR_STYLESHEETS)) {
+      expect(existsSync(join(ROOT, rel)), `${rel} is gone: re-point the row`).toBe(true);
+      const sizes = sizesOfStylesheet(readFileSync(join(ROOT, rel), 'utf8'));
+      expect(
+        sizes.length,
+        `the prose-floor walk judged fewer size declarations in ${rel} than when it was pinned`,
+      ).toBeGreaterThanOrEqual(row.judged);
+      expect(
+        sizes.filter((d) => d.px === null).map((d) => d.decl),
+        `${rel} declares a size this arm cannot judge (not a px figure)`,
+      ).toEqual([]);
+      expect(
+        sizes.filter((d) => d.px < PHONE_PROSE_FLOOR).map((d) => d.decl),
+        `${rel} declares a size under the ${PHONE_PROSE_FLOOR}px phone prose floor`,
+      ).toEqual([]);
+    }
 
     expect(
       PROSE_CENSUS.bare,

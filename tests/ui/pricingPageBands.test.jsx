@@ -15,7 +15,8 @@
  *      ceil(founder / cartographer) from config; the seat cap renders.
  *   4. THE BUNDLE: band 3's lead carries SINGLE_DOSSIER.priceLabel.
  *   5. LADDER WALKER: every ENTITLEMENT_LADDER row renders in the comparison
- *      table (a new ruled entitlement cannot silently vanish from display).
+ *      table (a new ruled entitlement cannot silently vanish from display),
+ *      save the one row the sample's ruling 5 cut (pinned by name).
  *   6. NO ORPHAN TOKENS: no un-interpolated {token} survives to the DOM.
  *   7. THE RETENTION PIN: RETENTION_MONTHS matches migration 023's actual
  *      interval — the FAQ's data-longevity number can never drift from the SQL.
@@ -24,7 +25,9 @@
  *   9. NO DEAD GAP MID-CARD (owner orders 2026-09-17): in every tier-row card the
  *      CTA is the last child and the card's spare height sits directly above it,
  *      either in the one growing child just before it or in the CTA's own auto
- *      top margin, so the card reads straight down and CTAs stay level.
+ *      top margin, so the card reads straight down and CTAs stay level. Since
+ *      the plan table (2026-12-08): each plan's button alone in its cell of the
+ *      action row, directly after the plans' prices.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -65,6 +68,7 @@ import {
 } from '../../src/config/pricingDisplay.js';
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
 import { pricingPage, tp } from '../../src/copy/pricingPage.js';
+import { LADDER_ROWS_NOT_PRINTED } from '../../src/components/pricing/PricingBands.jsx';
 
 const REPO = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..', '..');
 
@@ -122,18 +126,30 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(text).toContain(tp('band3.taskMenu.failurePolicy'));
   });
 
-  // ⛔ SURVEYOR SITS IN THE TIER ROW AND HAS NO COLUMN IN THE PLAN TABLE, so a
-  // reader comparing plans was left to guess what happened to the third band. The
-  // table takes a note rather than a column: the ladder's surveyor-stages row
-  // already reads 'per task' under both plan columns, and a third column would
-  // repeat one value down an empty table and imply a subscription that does not
-  // exist.
+  // ⛔ SURVEYOR HAS NO COLUMN IN THE PLAN TABLE, so a reader comparing plans must not be left to
+  // guess what happened to it. RE-CAST (SITE-PAGE PRICING 4, 2026-12-08): the table's own note was
+  // cut by the chair's ruling on the pricing lane's Q1 (the sample's plan table carries no note);
+  // what says where Surveyor went is now the ladder's own `surveyor-stages` row, which reads
+  // 'per task' in the table, and the Surveyor's own section, which follows the table on the page.
   it('the comparison table says where Surveyor went', () => {
     const { container } = renderPage();
     const table = container.querySelector('#comparison-heading').closest('section');
     expect(table, 'the comparison band did not render').toBeTruthy();
     expect(table.textContent).toContain(tp('band4.heading'));
-    expect(table.textContent, 'Surveyor is unexplained in the plan table').toContain(tp('band4.surveyorNote'));
+    const row = [...table.querySelectorAll('tbody tr')]
+      .find((tr) => tr.querySelector('th')?.textContent === tp('band4.rows')['surveyor-stages']);
+    expect(row, 'Surveyor is unexplained in the plan table: its row is gone').toBeTruthy();
+    const surveyor = ENTITLEMENT_LADDER.flatMap((g) => g.rows).find((r) => r.id === 'surveyor-stages');
+    expect(row.textContent, 'the Surveyor row does not say how it is priced').toContain(surveyor.cartographer);
+    // anchored: the cut is real, the note prints nowhere; the same text contains the Surveyor row two lines above
+    expect(container.textContent).not.toContain(tp('band4.surveyorNote'));
+    // …and the Surveyor's own section follows the plan table on the page
+    const section = container.querySelector('#tier-surveyor-name')?.closest('section');
+    expect(section, 'the Surveyor section did not render').toBeTruthy();
+    expect(
+      table.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING,
+      'the Surveyor section does not follow the plan table',
+    ).toBeTruthy();
   });
 
   it('the bundle lead carries the single-dossier price label', () => {
@@ -147,8 +163,17 @@ describe('PricingPage — the five-band drift contract', () => {
     const { container } = renderPage();
     const text = container.textContent;
     const rowLabels = tp('band4.rows');
+    // RE-CAST (SITE-PAGE PRICING 4, 2026-12-08): ONE row is not printed, by the sample's ruling 5
+    // ("The full deterministic engine" goes; the sentence "Every tier runs the same simulation."
+    // stays). The skip is the product's own list, pinned here to exactly that one row, so it
+    // cannot grow without this file changing; the row's fact is held by the sentence.
+    expect(LADDER_ROWS_NOT_PRINTED).toEqual(['same-engine']);
+    // anchored: the same text contains the engine sentence on the next line and every other ladder row below
+    expect(text, 'the cut row printed after all').not.toContain(rowLabels['same-engine']);
+    expect(text, 'the engine sentence that replaces the row is gone').toContain(tp('band4.engineNote'));
     for (const group of ENTITLEMENT_LADDER) {
       for (const row of group.rows) {
+        if (LADDER_ROWS_NOT_PRINTED.includes(row.id)) continue;
         expect(rowLabels[row.id], `ladder row ${row.id} has no display label`).toBeTruthy();
         expect(text, `ladder row ${row.id} missing from the table`).toContain(rowLabels[row.id]);
         for (const v of [row.free, row.cartographer]) {
@@ -190,29 +215,25 @@ describe('PricingPage — the five-band drift contract', () => {
     ).toContain(`interval '${RETENTION_MONTHS} months'`);
   });
 
+  // RE-CAST (SITE-PAGE PRICING 4, 2026-12-08): the cards are gone; the plans are the plan table's
+  // columns. The order still holds that the plans' buttons stay level and read straight down: each
+  // plan's button stands alone in its cell of the action row, the row directly after the plans'
+  // names and prices, so the buttons share one row and nothing sits between a price and its button.
   it('tier-row cards: the CTA is last and the spare height sits directly above it, never mid-card', () => {
     const { container } = renderPage();
-    const row = container.querySelector('section[aria-labelledby="pricing-tiers-heading"]');
-    const cards = [...row.querySelectorAll(':scope > article')];
-    expect(cards.map((card) => card.getAttribute('aria-labelledby'))).toContain('tier-surveyor-name');
-    expect(cards.length).toBe(3);
-    const grows = (el) => {
-      const grow = el.style.flexGrow || String(el.style.flex || '').trim().split(/\s+/)[0];
-      return Number.parseFloat(grow) > 0;
-    };
-    for (const card of cards) {
-      const name = card.getAttribute('aria-labelledby');
-      const children = [...card.children];
-      const cta = children[children.length - 1];
-      expect(cta.tagName, `${name}: the CTA is the card's last child`).toBe('BUTTON');
-      const growers = children.filter(grows);
-      if (growers.length === 0) {
-        expect(cta.style.marginTop, `${name}: with no growing child, the CTA carries the spare height`).toBe('auto');
-      } else {
-        expect(growers.length, `${name}: one growing child at most`).toBe(1);
-        expect(growers[0], `${name}: the growing child sits directly above the CTA`).toBe(children[children.length - 2]);
-      }
-    }
+    const table = container.querySelector('#pricing-tiers-heading').closest('table');
+    const priceRow = table.querySelector('tr.pr-price-row');
+    const actRow = table.querySelector('tr.pr-act-row');
+    expect(priceRow, 'the plans\' names and prices row did not render').toBeTruthy();
+    expect(actRow, 'the action row did not render').toBeTruthy();
+    expect(priceRow.nextElementSibling, 'the action row is not directly after the prices').toBe(actRow);
+    const cells = [...actRow.querySelectorAll(':scope > td:not(.pr-label)')];
+    expect(cells.length, 'one action cell per plan').toBe(2);
+    cells.forEach((td, i) => {
+      const plan = priceRow.querySelectorAll(':scope > td:not(.pr-label)')[i].querySelector('.pr-name').id;
+      expect(td.children.length, `${plan}: the button is alone in its cell`).toBe(1);
+      expect(td.children[0].tagName, `${plan}: the action cell holds the CTA`).toBe('BUTTON');
+    });
   });
 
   it('copy-source guard: no hand-typed money or fact-counts in pricingPage strings', () => {

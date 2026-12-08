@@ -52,8 +52,13 @@ describe('PricingPage — A/B copy variant', () => {
     const text = container.textContent.toLowerCase();
     // Both flag states now lead with the one simulation-led subtitle.
     expect(text).toContain('run the region for years');
-    // Flag OFF keeps the default tier feature framing (unlimited saves wording).
-    expect(text).toContain('unlimited saves');
+    // Flag OFF keeps the default tier feature framing. RE-CAST (SITE-PAGE PRICING 4, 2026-12-08):
+    // the default card's "Unlimited saves" is now the ladder's "Library saves" cell, which prints
+    // under both flags and so tells them apart no more; the default framing is read from a default
+    // feature line the Cartographer's column still prints, and the variant's line is absent.
+    expect(text).toContain('campaigns: link settlements into one living world');
+    // anchored: the same text contains the default feature line on the line above
+    expect(text).not.toContain('a chronicle that writes itself');
   });
 
   it('flag ON renders the simulation-led subtitle + features', async () => {

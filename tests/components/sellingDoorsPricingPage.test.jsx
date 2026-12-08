@@ -43,7 +43,9 @@ import { tp } from '../../src/copy/pricingPage.js';
 
 const WORDS = 'Under development';
 /** The element whose own text begins with the given line. */
-const lineOf = (text) => [...document.querySelectorAll('p')].find((p) => (p.textContent || '').startsWith(text));
+// RE-POINTED (SITE-PAGE PRICING 3, layout L): the service line now stands in the plan table, as the note row under
+// the Simulation group (`tr.pr-note td`), not in a paragraph; the subtitle is still a paragraph (the deck).
+const lineOf = (text) => [...document.querySelectorAll('p, tr.pr-note td')].find((p) => (p.textContent || '').startsWith(text));
 
 beforeEach(() => { H.open = null; });
 afterEach(() => { cleanup(); });
