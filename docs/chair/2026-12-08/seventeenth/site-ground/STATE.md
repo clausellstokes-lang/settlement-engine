@@ -800,3 +800,55 @@ remainder (947dc07ca). Left: the chair's ruling on the scroll cost; then the joi
 (`git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`, the gates of part 3 and the 49
 again, its sha said). WHAT A PAGE LANE DOES NEXT: Create's lane lists its two forms by "HOW A VIEW LISTS ITS PAGES"
 item 7; the Gallery and the Compendium list their pages by items 1 to 6.
+
+## SITE-GROUND 6
+
+HEAD c9d474ebd5e625547bc32a77dddbab1dc85182e4 (the lane's tip 04e83c59b6320a0cb91da83354c0ebfe59c37198 merged with the
+join `lane/fourth-join-2026-12-06` at c9d474ebd5e625547bc32a77dddbab1dc85182e4: a fast-forward, the join holds the tip).
+Seated 2026-12-08 ~22:45 UTC to cure THE DEFECT OF THE WASH: `isolation: isolate` on a washed `main#main-content` makes
+`<main>` a stacking context, so every fixed layer mounted inside it is painted under the shell's parts whatever its own
+z-index (the e2e case "the generation reveal covers the in-flow phone footer; ..." in `e2e/pinned-footer.spec.js`).
+The container had no `node_modules`: `npm ci` (589 packages) before any build.
+
+### UNIT 1 (a): THE CENSUS OF FIXED LAYERS (`tools/fixedLayers.mjs`; its output `paint-order/census.txt`)
+
+`node docs/chair/2026-12-08/seventeenth/site-ground/tools/fixedLayers.mjs` scans `src` (tests excluded) for every
+`position: fixed`, and every sticky that carries a z-index, in CSS and in style objects; reads the z-index of the same
+rule or object; and says where the layer mounts by the import graph from `src/App.jsx`: `main` (App's route block,
+`<main id="main-content">` at App.jsx 750 to 817, and all it reaches), `shell` (App outside that block, and all it
+reaches), `body` (a file that calls `createPortal`). A stylesheet's layer mounts where its rule's classes are used.
+Its figures: 66 declarations; mounted in main 40, in the shell 27 (a module reached both ways counts in both), carried
+to the body 1 (`AvailableAtLaunchDialog`, z 310), not reached from App 3 (`StaleDeployNotice`, `Toast`, the door tab).
+Distinct z-index inside `<main>`: auto, 0, 1, 10, 40, 45, 60, 90, 100, 120, 300, 310, 420, 900, 1000, 1100, 4000, 9100.
+In the shell: auto, 35, 50, 60, 100, 200, 260, 300, 900, 910, 1000, 1100, 2000, 9500, 10000, 99999 (and the footer's
+own `narrow ? 2 : 50`). The shell's parts by the census: the header (ArrowHeader.jsx 198, sticky, z 50; its hang 231,
+z 35), the footer (App.jsx 842: sticky z 50 on the desk, the pinned form; relative z 2 below 1024, the in-flow form),
+the phone's bar (App.jsx 665, fixed z 100), the scroll buttons' stack (App.jsx 862, fixed z 200).
+Read with care: a row reads `auto` when its own style object names no z-index (PostGenCoach 253 is the dragged branch
+of the object whose z 900 the script reads at 255; WorldMapTour 85 to 97 sit inside its own z 4000 layer;
+`useFloatingCard` returns a position its caller layers). No layer the census finds carries `z-index` below 0.
+
+### UNIT 1 (b): THE PAINT ORDER TABLE (`tools/paintOrder.mjs`; outputs `paint-order/terms-<width>-base.json`)
+
+`node <tools>/paintOrder.mjs --base http://localhost:4181 --route /terms --width 1440|390 [--json]`, on the production
+build of c9d474ebd served by `vite preview`. The shell's parts, and a stand-in (fixed, inset 0, opaque) at every
+distinct z-index of the census at each mount point (35 stand-ins: main 18, shell 16, body 1). For every part against
+every stand-in (at the part's centre) and every stand-in against every stand-in of ANOTHER mount point (at the
+screen's centre): which is PAINTED on top, by the e2e's own probe (pointer-events lifted for one hit-test), first on
+the washed page and then on the same page with `page-wash` taken off the wrapper. Pairs within one mount point share
+every ancestor and are not read. Desk: scrolled a third down (header, pinned footer, both buttons in view); phone: a
+third down and at the end (the in-flow footer in view).
+
+| width, place | cells | DIFFER |
+| --- | --- | --- |
+| 1440, a third down | 462 | 146 |
+| 390, a third down | 429 | 136 |
+| 390, at the end | 463 | 151 |
+
+THE DIFFERING CELLS (the same law at both widths): on the washed page every layer mounted inside `<main>` with a
+z-index above 0 is painted UNDER every shell part and every shell layer and body layer that it should be over:
+under the header and the pinned footer (main z 60 to 9100), under the phone's bar (main z 100 to 9100), under the
+in-flow footer (main z 10 to 9100: the reveal's 45 among them, the e2e's red), under the scroll buttons (main z 300 to
+9100), under a shell layer of z s (every main z above s, and main z 1 to 9100 against a shell layer of z auto), and
+under the body's dialog at 310 (main z 420 to 9100). Unwashed, each of those is on top. main z auto and z 0 do not
+differ (they lie at level 0 either way). No cell where the shell or body is on top unwashed turns over.
