@@ -230,6 +230,20 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | JOIN-REDS 1 (T-47) | session_019yED1Re2hTqsdSpZ59bBUk, `lane/join-reds-2026-12-08` cut from the join: the base's three reds read, placed and laid |
 | SHARED CONTROLS 1 (T-47) | session_019yED1S1BRK7gkjzSkWFnS2, `lane/shared-controls-2026-12-08` cut from the join: a census and a proposal; no product file; its builders follow its ruled proposal |
 | closed in T-46, T-47 | SITE-PAGE CREATE M1 0ff5b9aa58; SITE-PAGE CREATE M2 07522b034b; SITE-PAGE LANDING 6c450fa070; SITE-PAGE PRICING 3 e014024de; ENGINE-CURE 6 cbe08fd1fa (nothing built); OWNER-LIST C2 `WRITTEN` f90b38c76; SERVER-VEIL 10 interrupted at the chair's line (close awaited) |
+| JOINER 13, further units (T-48) | session_019yED1NzQDcZBvWGT1QjY9o: (1) cb61524ef0 and (2) a87d69e4c0 done, the join's tip 741fe2e3c0; (3) the ground's STATE 04e83c59b and (4) lane C at 8fb1044f0 ordered; next by message as lanes close: the Guide, the Hall, the Gallery's list, JOIN-REDS 1's cure |
+| SITE-PAGE GUIDE 4 (T-48) | session_019yED1SsfXFZE9hjnqXd7Jw, `lane/site-page-guide-2026-12-08` from b751bc6e8: the scroll proof passed by the share rule; the join merged, the pictures removed, the close |
+| SITE-PAGE GALLERY 3 (T-48) | session_019yED1SbMzWeMwhS2XNRZ8J, `lane/site-page-gallery-2026-12-08` from 8517b0723: the scoped ground for the list alone, every proof, the close; pages 2 and 3 and the frames are later seats' |
+| SITE-PAGE SIGNIN 3 (T-48) | session_019yED1RKx1UD14mQdEaW8rD, `lane/site-page-signin-2026-12-08` from f06bd129c: THE FIRST SCREEN HELD FIRST (new pictures), Sign in's proofs, then the five other pages, the modal last with the dialog's frame untouched; A READER before it joins |
+| SITE-PAGE FOUNDERS 3 (T-48) | session_019yED1QDkR5TtVLpAJEjFR1, `lane/site-page-founders-2026-12-08` from 1fdeda692: every proof, the join merged, the close |
+| SITE-PAGE COMPENDIUM 4 (T-48) | session_019yED1Nq2A8g7CrJR8H4UFt, `lane/site-page-compendium-2026-12-08` from 7e4db70d5: the counts and the Size head as the accepted sample has them (pictures), the entry page, every proof; the ten other sections follow |
+| SITE-PAGE CREATE C (T-48) | session_019yED1Qft3eL1Qxnx2dsmex, `lane/site-page-create-2026-12-08` from 51fed9f7b: the join merged, five selects named, the help marks' spoken names, the frame with its listing, Character, Basic, pictures first; Advanced's seat follows ON THIS LANE |
+| SITE-PAGE LANDING 3 (T-48) | session_019yED1PMH4y4M2yatL7ejhu, `lane/site-page-landing-2026-12-08` from 6fbd84e614: steps 3 to 6, pictures, then step 7, the tap target, the film's double fetch, the commons last; A READER reads its re-cast pins |
+| ENGINE-CURE 8 (T-48) | session_019yED1PCoqMZ3kQLc8jmGB9, `lane/engine-cure-2026-12-06` from 2179aceaf4: the banner's one sentence in every state; whether a saved town comes loose from its save, measured, cured in memory only if it does; a reader after |
+| SERVER-VEIL 11 (T-48) | session_019yED1ReoLb8JEcdSbN94oq, `lane/server-veil-2026-12-06` from 734679fc5: the lane's own test cured, a second place measured (particulars by message, the private file's part 18n), the base's four reds placed |
+| JOIN-REDS 2 (T-48) | session_019yED1NEB9rrmQYngzKyCcr, `lane/join-reds-generators-2026-12-08` cut from the join: the generators' eleven reds in eight files; no golden re-recorded |
+| JOIN-REDS 3 (T-48) | session_019yED1Snu2EczKys3HmQwTL, `lane/join-reds-domain-2026-12-08` cut from the join: the domain suite's nine reds, the selling pin first |
+| SHARED CONTROLS 2 (T-48) | session_019yED1Rf7BXQAJnjPu8zttE, `lane/shared-controls-2026-12-08` from 5796fe3466: the three tables, the proposal with pictures, the build order; no product file |
+| closed in T-48 | SITE-GROUND 5 04e83c59b (the ground is DONE; unit 4 passed by the share rule); SITE-PAGE GUIDE 3 b751bc6e8; SITE-PAGE GALLERY 2 8517b0723; SITE-PAGE SIGNIN 2 f06bd129c; SITE-PAGE FOUNDERS 2 1fdeda692; SITE-PAGE COMPENDIUM 3 7e4db70d5; SITE-PAGE CREATE B 51fed9f7b; SITE-PAGE LANDING 2 6fbd84e614; ENGINE-CURE 7 2179aceaf4 (the join merged; B3 stopped rightly); SERVER-VEIL 10 `BUILT` dbe752d2d, closed 734679fc5; WORDS-BUILD C3 `BUILT` 8fb1044f0; SHARED CONTROLS 1 5796fe3466 (part 1); JOIN-REDS 1 `READ` 5bd822d0c (two small cures ordered by message) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -379,6 +393,19 @@ the owner's deploy order.
    sign-in that reloads the page would be a new stored shape, his to order. WITH HIM ALREADY (pictures): the
    Guide, the Compendium's front page, Pricing; and his word list WHOLE, parts A, B and C (T-47).
    CORRECTED in T-47: the banner's words are the join's (his list's row SE1), and its second form is re-ruled.
+
+17. NAMED FOR HIM (T-48), each built or being built as said and his to strike: SIGN IN's rebuilt plate was taller
+   than today's at a desk and pushed two of its controls below the first screen; the chair has ordered that every
+   control on today's first screen stays on the rebuilt's, and new pictures follow. THE SIGNED-OUT BANNER takes a
+   new sentence in place of the word list's row SE1 (T-48 gives it whole): it says that what is not saved is kept
+   only while the page stays open and which ways of signing in keep it. THE COMPENDIUM's sections print a count
+   beside each class link and each entry's size on its row under one head "Size", as the sample he accepted has
+   them. THE GALLERY's list cuts the kicker, the gold votes badge and the card's date and joins the card's facts
+   on one line. THE LANDING prints "Credit pricing" as a link after the free line and no longer as a button under
+   The voice. FOR HIS SIGNING WITH THE OTHERS AT THE FINAL TREE: the served veil's lane moves one server
+   function's body and adds four (names and hashes in that lane's STATE); the sizes as T-48 gives them. MEASURED
+   AND NOT CHANGED, HIS: how widely a hidden name is masked inside other words (the served veil's lane measures
+   it; the figures reach him by the private file).
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
