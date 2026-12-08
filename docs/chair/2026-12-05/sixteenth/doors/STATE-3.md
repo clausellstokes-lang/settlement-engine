@@ -224,4 +224,51 @@ pricing-subtitle, tier-cards, comparison-rows, task-menu, visitor-teaser at 1440
 
 - Readers of the changed files, run by name (17 files): 150 of 151 green; the one red was `tests/lint/negativeAssertionAnchor.walker.test.js`, naming this lane's new negative (line 152) and DOORS 12's (line 216, the meter's `living world`) in `sellingDoors.test.jsx`, and three in DOORS 1's `tests/components/doorMounts.walker.test.js` (lines 111, 112, 124; from 819b47fe65, the base's, laid in part 3). CURED for this lane's two: each now goes through `expectAbsentWithAnchor` with a live sibling ('then they are removed.'; 'Unlimited saves'). After: sellingDoors 23/23, doorSites walker green, the anchor walker red ONLY on doorMounts (CONFIRMED).
 - Files read for this part: `tests/components/copyRawKeyRender.test.jsx tests/components/doorSites.walker.test.js tests/components/founderPurchasePathAbsent.test.jsx tests/components/invitationOnlyTiers.census.test.jsx tests/components/launchLock.pricing.test.jsx tests/components/publicChromeFloor.census.test.js tests/components/referralFunnelTelemetry.test.jsx tests/components/sellingDoors.test.jsx tests/components/sellingDoorsPricingPage.test.jsx tests/config/entitlementLadder.enforcement.test.js tests/lint/launchPillHostWrap.walker.test.js tests/lint/premiumGateSingleSource.test.js tests/store/campaignRuntimeRouteGate.test.js tests/ui/pricingPageBands.test.jsx tests/ui/pricingPageHydrationGate.test.jsx tests/ui/pricingPageVariant.test.jsx tests/lint/negativeAssertionAnchor.walker.test.js` (`tests/design/contrast.test.js` and `deepCraftKillList.test.js` also read PricingBands: run with `tests/design` in part 3).
-- NEXT: part 2, the measuring tool under `tools/` beside this file.
+- Pushed 46dc326099 (hook green: type ratchet, domain strict, lint).
+
+### Part 2, the mark's measuring tool — COMMITTED, RUN (2026-12-08 16:06 UTC)
+- `tools/markContrast.mjs` beside this file (with `tools/ladderHarness.jsx`). For every `[data-under-development-mark]` on the pages the sites table's 'marked' rows name (/, /pricing, /create; the dossier ladder), at 1440 x 900 and 390 x 844, scale 1: the WCAG contrast between the mark's computed colour and every pixel of its box photographed with its text made transparent; median and 5th percentile. Visitor pages on `vite preview` of a fresh build; the ladder, which a visitor cannot open while purchases are locked, mounted by the harness on the vite dev server (as DOORS 12 did). `/create`'s teaser shows only to a visitor at the day's cap, so the tool seeds `sf.anon.gens` (one full, two re-rolls) before load. Coverage guard: exit 2 if a 'marked' row's file maps to no page, or a page has no mark at 1440. `--compare` pairs each mark with DOORS 12's row (width, page, words; then order) and names any move over 0.1.
+- THE COMMAND (from the repository root):
+  `npm run build && (npx vite preview --port 4173 --strictPort &) && (npx vite --port 5173 --strictPort &)` then
+  `node docs/chair/2026-12-05/sixteenth/doors/tools/markContrast.mjs --preview http://localhost:4173 --dev http://localhost:5173 --compare docs/chair/2026-12-05/sixteenth/doors/STATE-3.md --json <out> --chromium /opt/pw-browsers/chromium` (`--chromium` because the repository's pinned Playwright finds no browser of its own in these containers).
+- RUN ON 46dc326099 + this tool (CONFIRMED, exit 0): 35 marks (17 at 1440, 16 at 390; the landing's below-fold is not rendered at 390, as DOORS 12 found). EVERY SITE AT 4.5 TO 1 OR BETTER AT p5; the worst, Map chains at 1440, 4.52 (DOORS 12: 4.53). AGAINST DOORS 12: 35 of 35 paired, every median and p5 within 0.1 and every colour the same; NO FIGURE NAMED. The largest moves: the ladder 7.89 -> 7.94 (+0.05), several 0.01 to 0.02.
+
+| width | page | mark beside | colour | median | p5 |
+|---|---|---|---|---|---|
+| 1440 | /pricing | Generate a town in seconds. Then run the reg | #5C461B | 6.29 | 6.23 |
+| 1440 | /pricing | Generate a town in seconds, then run the reg | #5C461B | 4.99 | 4.87 |
+| 1440 | /pricing | Advance time and the region runs for years | #5C461B | 5.00 | 4.88 |
+| 1440 | /pricing | The self-ending war layer: sieges, coalition | #5C461B | 5.00 | 4.93 |
+| 1440 | /pricing | The living pantheon: deities contest convert | #5C461B | 5.00 | 4.88 |
+| 1440 | /pricing | A chronicle that writes itself | #5C461B | 5.06 | 5.00 |
+| 1440 | /pricing | Custom content | #5C461B | 5.05 | 4.94 |
+| 1440 | /pricing | Cartographer is a service, not a feature key | #5C461B | 4.87 | 4.63 |
+| 1440 | /pricing | Compile homebrew content | #5C461B | 8.23 | 8.23 |
+| 1440 | /pricing | Construct a realm from intent | #5C461B | 8.23 | 8.23 |
+| 1440 | /pricing | Custom gods, guilds, and goods | #5C461B | 4.82 | 4.57 |
+| 1440 | /pricing | The living Realm (advance time, neighbours) | #5C461B | 4.83 | 4.63 |
+| 1440 | /pricing | Map chains | #5C461B | 4.66 | 4.52 |
+| 1440 | /create | · Advance time and run the region for years | #5C461B | 7.67 | 7.67 |
+| 1440 | /create | · The self-ending war layer + the living pan | #5C461B | 7.60 | 7.60 |
+| 1440 | ladder | Unlimited PDFs of every settlement you save, | #5C461B | 7.94 | 7.94 |
+| 1440 | / | (waypoint) | #5C461B | 7.16 | 6.91 |
+| 1440 | / | (under the heading) | #5C461B | 8.47 | 8.40 |
+| 1440 | / | Unlimited saves and unlimited exports. The l | #D9B566 | 4.84 | 4.69 |
+| 390 | /pricing | Generate a town in seconds. Then run the reg | #5C461B | 6.48 | 6.41 |
+| 390 | /pricing | Generate a town in seconds, then run the reg | #5C461B | 5.16 | 5.10 |
+| 390 | /pricing | Advance time and the region runs for years | #5C461B | 5.14 | 4.99 |
+| 390 | /pricing | The self-ending war layer: sieges, coalition | #5C461B | 5.17 | 5.10 |
+| 390 | /pricing | The living pantheon: deities contest convert | #5C461B | 5.16 | 5.10 |
+| 390 | /pricing | A chronicle that writes itself | #5C461B | 5.14 | 5.04 |
+| 390 | /pricing | Custom content | #5C461B | 5.16 | 5.10 |
+| 390 | /pricing | Cartographer is a service, not a feature key | #5C461B | 5.09 | 4.97 |
+| 390 | /pricing | Compile homebrew content | #5C461B | 8.23 | 8.23 |
+| 390 | /pricing | Construct a realm from intent | #5C461B | 8.23 | 8.23 |
+| 390 | /pricing | Custom gods, guilds, and goods | #5C461B | 5.09 | 4.97 |
+| 390 | /pricing | The living Realm (advance time, neighbours) | #5C461B | 5.11 | 5.03 |
+| 390 | /pricing | Map chains | #5C461B | 5.11 | 4.99 |
+| 390 | /create | · Advance time and run the region for years | #5C461B | 7.62 | 7.60 |
+| 390 | /create | · The self-ending war layer + the living pan | #5C461B | 7.60 | 7.54 |
+| 390 | ladder | Unlimited PDFs of every settlement you save, | #5C461B | 7.94 | 7.94 |
+
+- NEXT: part 3, the small suites, each to its own file.
