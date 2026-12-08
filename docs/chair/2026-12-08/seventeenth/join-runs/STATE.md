@@ -59,3 +59,23 @@ base's, 6 PLAUSIBLE the base's. tests/domain: 1,455 files, 21,182 tests; **9 red
 (governmentNameClassifiers127 F3 with the same offender, townCartographyCalibration 1, worldFactRederive 1, editWorldFactResources 2,
 mergeLadderHeldKeys 3; shards 3 + 0 + 5 + 0 as at step 12) **+ ONE NEW, THE DOORS' (DOORS-DRAW): `customContentTierGates` PIN 3**
 (green at c0a157a5ce; `EventComposer.jsx` a74e3ffee reads `library?.factions`). One load timeout (`editDeclarations`), green alone.
+
+## PART 3 ON 42626583b7
+
+Command: `TMPDIR=<scratch>/tmp RUNS_DIR=<scratch>/runs setsid nohup sh one-set-of-runs.sh 3` (21:38:56Z): `sh scripts/gate-tail.sh -n 40
+npm run build`; then `VERIFY_DIST=1 sh scripts/gate-tail.sh -n 60 npx vitest run tests/build`; then each e2e spec alone,
+`sh scripts/gate-tail.sh -n 40 npx playwright test e2e/<spec>.spec.js --trace off --reporter=list` (the installed Chromium, linked;
+nothing installed). NO EDGE BUNDLE REBUILT: no step of part 3 asks for one; the bundle reds below are named, not cured.
+
+**`npm run build`** (21:38:56Z to 21:39:46Z): exit 0, "built in 48.84s". `git status` clean after it (no tracked file written).
+
+### `VERIFY_DIST=1` tests/build (to 21:45:04Z; exit 1): 15 red in 6 files of 73; 615 passed, 6 skipped of 636
+Every red test file unchanged since c0a157a5ce (`git log` empty for all six), and so is `supabase/functions/_shared/engineBundle.js`.
+| file | red tests (title, shortened) | first line of the failure | whose |
+|---|---|---|---|
+| `engineServiceStoreParity` (4) | generate: the bundle's birth for the wire body equals the local core …; generate: an account that may customize, with custom content turned off — neither side stamps; derive: the remote re-derivation of a store-born world equals the local one; regenSection: the bundle's passes over the wire body equal the local passes … | "2 of the seeds failed; every seed ran"; then three `expected '{"name":"Kulubtepec"…' / '{"record":{"name":"Morkås"…' / '{"npcs":[…' to be …` | THE FOUR PINS: RULED the final tree's (W-138), red alike at c0a157a5ce by JOINER 9's record (PLAUSIBLE here, not re-run) |
+| `engineBundleReplay` (3) | every golden-corpus config: the committed bundle's settlement JSON equals the in-process pipeline's; the espionage fence's 360-settlement driven corpus …; the engine-generate birth: for the three service cases … | "525 of 525 rows differ between supabase/functions/_shared/engineBundle.js and the in-process pipeline. If src/ changed, the bundle is stale: run `npm run build:edge-shared` …"; "360 of 360 fence settlements differ …"; "3 of 3 case(s) failed" | THE STALE BUNDLE (the same cause as the four pins; rebuilding it is forbidden here). PLAUSIBLE the base's: the bundle is unchanged since c0a157a5ce and `src/generators` too (generators' golden reds above are the same drift in-process); not run at the base (305 s) |
+| `engineServiceCore` (1) | the service runs the same core as the worker: the bundle's runGenerationRequest equals the in-process core | "the bundle's core answers the in-process core's settlement and step list — 3 of 3 case(s) failed" | the stale bundle; PLAUSIBLE the base's |
+| `landingFixtureForgeRoad` (2) | (a) under the tree's own dials, the script's birth EQUALS the store's forge of the replayed { seed, config }, whole; (b) LIT: … the script's birth EQUALS the store's forge, whole | "expected { name: 'Cnocby', …(39) } to deeply equal { name: 'Cnocby', …(40) }" | **NEW, THE DOORS' (DOORS-DRAW). CONFIRMED NOT THE BASE'S:** the file alone at c0a157a5ce (21:46Z) 2 of 2 green. The store's forge (`expected`, 40 keys) now carries `customContentProvenance` (environment `system:vanilla`, `materializedDefinitions: []`) that the script's birth (39) does not. The store's generation lane changed since the base in 7a0b0c124 "DOORS STOP Part 2 (context): the draw closed while custom content is closed; path A, stored patron, deity entries" (`src/store/settlementGenerateAction.js`, `src/store/settlementContentRuntime.js`, `src/lib/customContentDraw.js`; DOORS-DRAW, by the D-draw merge) |
+| `generationWorkerLazy` (1) | the generation worker bundle stays under its measured ceiling (monotone-down; WORKER_BUNDLE_CEILING_BYTES) | "generation worker bundle generation.worker-DhNuMfhL.js is 2766090 B; the ceiling is 2579708 B" | read at the base's build below |
+| `vendorPdfLazy` (4) | the engine chunk still exists (lazy) and remains large; entry static closure raw / gzip / Brotli under the first-paint budget | "expected 939443 to be less than 909928"; "first-paint static closure = 1221271 bytes (budget 1175492)"; "first-paint gzip transfer = 390829 B (budget 373999)"; "first-paint Brotli transfer = 327655 B (budget 313994)" | read at the base's build below (first paint) |
