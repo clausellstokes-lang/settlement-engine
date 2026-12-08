@@ -3,7 +3,7 @@
    is under .sg and none reads the sheet's edge (tests/design/siteGrammarSheet.test.js, the `pricing` arm).
    Not carried: .pr-ghost (the page draws the product's own ghost Button) and .pr-key-top (no key is printed
    until its word is ruled). Added for the product's states: the plan's kept lines (.pr-standing, .pr-also),
-   the name beside its price (.pr-name), the empty label cell (.pr-label), the checkout riders. */
+   the empty label cell (.pr-label), the buttons' row's spoken label (.pr-act-label), the checkout riders. */
 
 /* A. The plan table: the ruled table (device 5), two plan columns (ruling 1). Plan columns are set left so that a
    price, a button and a tick share one left edge. 50rem lets the locked Subscribe button hold its label and its
@@ -66,13 +66,13 @@
   .sg .pr-plans tr.pr-stack > th { grid-column: 1 / -1; padding-bottom: 0; }
   .sg .pr-plans tr.pr-stack > td { padding-top: var(--space-2, 8px); padding-right: 0; }
   .sg .pr-plans tr > .pr-label { display: none; }   /* an empty label cell: the row is its values */
+  .sg .pr-plans tr > .pr-act-label { padding: 0; }  /* the buttons' row's label is heard, not seen: it takes no height */
   .sg .pr-act-row > td { padding-top: var(--space-1, 4px); }
   .sg .pr-packs .pr-buy { width: auto; padding-left: var(--space-4, 16px); }
 }
 .sg .pr-packs tbody th { white-space: nowrap; }
 
 /* F. The product's own states and lines (not drawn by the fragment). */
-.sg .pr-name { display: block; margin: 0 0 var(--space-1, 4px); font-family: 'Lora', Georgia, serif; font-size: 16px; font-weight: 600; color: var(--oc-ink-strong); }
 .sg .pr-lines td { vertical-align: top; padding-bottom: var(--space-5, 20px); }
 .sg .pr-price-row .pr-standing { display: block; margin: 0 0 var(--space-2, 8px); }
 .sg .pr-also { margin: 0; padding-left: 1.1em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }

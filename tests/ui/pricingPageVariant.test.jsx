@@ -59,6 +59,10 @@ describe('PricingPage — A/B copy variant', () => {
     expect(text).toContain('campaigns: link settlements into one living world');
     // anchored: the same text contains the default feature line on the line above
     expect(text).not.toContain('a chronicle that writes itself');
+    // SITE-PAGE PRICING 5: the default card's monthly-credits line left with the page's own row (ruling (a)).
+    expect(text).toContain('narrative credits every month');
+    // anchored: the row's label is in the same text on the line above; only the card line's tail is gone
+    expect(text).not.toContain('narrative credits every month, then');
   });
 
   it('flag ON renders the simulation-led subtitle + features', async () => {

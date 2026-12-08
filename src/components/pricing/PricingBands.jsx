@@ -14,7 +14,7 @@
  * pricing.* keys where the old cards already own them. Numbers: config only.
  */
 
-import { getActiveAiCosts, getTierDisplayName } from '../../config/pricing.js';
+import { getActiveAiCosts, getTierDisplayName, TIERS } from '../../config/pricing.js';
 import { resolveLiveStandardCost } from '../../config/livePricing.js';
 import {
   getCreditAnchor, approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
@@ -129,11 +129,16 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
     <div className="sg-table-wrap">
       <table className="sg-table pr-plans">
         <caption id="pricing-tiers-heading" className="sg-vh">{t('pricing.tiers.heading')}</caption>
+        {/* Each plan's name is its column's head, printed once (the chair's ruling (b)); its tagline
+            and its price stand under it in the price row. */}
         <thead>
           <tr>
             <th scope="col">{tp('band4.columns.feature')}</th>
-            <th scope="col">{tp('band4.columns.free')}</th>
-            <th scope="col">{tp('band4.columns.cartographer')}</th>
+            {plans.map(({ tier }) => (
+              <th key={tier.key} scope="col" id={`tier-${tier.key}-name`}>
+                {getTierDisplayName(tier.legacyKey) || t(`pricing.tiers.${tier.key}.name`)}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -141,10 +146,8 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
             <td className="pr-label" aria-hidden="true" />
             {plans.map(({ tier, audienceLine }) => {
               const { label, sub } = tierPriceSlot(tier.key);
-              const name = getTierDisplayName(tier.legacyKey) || t(`pricing.tiers.${tier.key}.name`);
               return (
                 <td key={tier.key}>
-                  <span id={`tier-${tier.key}-name`} className="pr-name">{name}</span>{' '}
                   <PlanTagline tierKey={tier.key} audienceLine={audienceLine} simulationVariant={simulationVariant} />
                   <span className="pr-price">{label}</span>
                   {sub && <> <span className="pr-per">{sub}</span></>}
@@ -153,9 +156,14 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
             })}
           </tr>
           <tr className="pr-act-row pr-stack">
-            <td className="pr-label" aria-hidden="true" />
+            {/* The buttons' row heard by a screen reader as "Action"; no visible word (the sample's). */}
+            <th scope="row" className="pr-act-label"><span className="sg-vh">{tp('band4.columns.action')}</span></th>
             {plans.map((p) => (
-              <td key={p.tier.key}><PlanButton {...p} /></td>
+              <td key={p.tier.key}>
+                <PlanButton {...p} />
+                {/* Under the subscribing plan's button: when the charge falls and how to stop it (the Terms'). */}
+                {p.tier.billing === 'monthly' && <p className="pr-terms">{tp('band4.billing')}</p>}
+              </td>
             ))}
           </tr>
           <tr className="pr-lines pr-stack">
@@ -172,6 +180,15 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
             <tr className="sg-group">
               <th scope="rowgroup" colSpan={3}>{areas[group.area] || group.area}</th>
             </tr>
+            {group.area === 'ai' && (
+              // THE PAGE'S OWN ROW, NOT A LADDER ROW (the chair's ruling (a)): the monthly allowance a card
+              // line used to state, its figure from the pricing configuration, "Not included" the ladder's own.
+              <tr>
+                <th scope="row">{tp('band4.narrativeCreditsRow')}</th>
+                {valueCell(false, 'free')}
+                {valueCell(TIERS.cartographer.monthlyCredits, 'cartographer')}
+              </tr>
+            )}
             {group.area === 'simulation' && (
               <tr className="pr-note">
                 <td colSpan={3}>

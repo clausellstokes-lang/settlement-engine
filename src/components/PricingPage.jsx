@@ -338,6 +338,13 @@ export default function PricingPage({ onNavigate }) {
           <div className="sg-prose"><p>{t('pricing.creditPacks.subhead')}</p></div>
           <div className="sg-table-wrap">
             <table className="sg-table pr-packs">
+              <thead>
+                <tr>
+                  <th scope="col">{tp('band3.packs.heads.pack')}</th>
+                  <th scope="col" className="sg-num">{tp('band3.packs.heads.each')}</th>
+                  <th scope="col"><span className="sg-vh">{tp('band3.packs.heads.buy')}</span></th>
+                </tr>
+              </thead>
               <tbody>
                 {packs.map(pack => (
                   <PackRow key={pack.key} pack={pack} onBuy={() => buy(pack.key)} loading={loading === pack.key} />
@@ -345,6 +352,7 @@ export default function PricingPage({ onNavigate }) {
               </tbody>
             </table>
           </div>
+          <p className="pr-terms">{tp('band3.packs.oneTime')}</p>
           {/* Expiry honesty, beside the prices (never a help-article footnote). */}
           <p className="pr-terms">{tp('band3.packs.note')}</p>
           {!isConfigured && (

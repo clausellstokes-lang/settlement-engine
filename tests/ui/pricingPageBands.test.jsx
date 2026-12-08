@@ -229,11 +229,40 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(priceRow.nextElementSibling, 'the action row is not directly after the prices').toBe(actRow);
     const cells = [...actRow.querySelectorAll(':scope > td:not(.pr-label)')];
     expect(cells.length, 'one action cell per plan').toBe(2);
+    // RE-CAST (SITE-PAGE PRICING 5): each plan's name is its column's head (printed once), and the
+    // subscribing plan's billing line stands UNDER its button (the sample's). So: the button is its cell's
+    // first child and the cell's only control; whatever follows it is that plan's terms line, no control.
+    const heads = [...table.querySelectorAll('thead th')].slice(1);
+    expect(heads.length, 'one head per plan').toBe(2);
     cells.forEach((td, i) => {
-      const plan = priceRow.querySelectorAll(':scope > td:not(.pr-label)')[i].querySelector('.pr-name').id;
-      expect(td.children.length, `${plan}: the button is alone in its cell`).toBe(1);
+      const plan = heads[i].id;
+      expect(plan, 'each plan\'s head carries its name\'s id').toMatch(/^tier-.+-name$/);
       expect(td.children[0].tagName, `${plan}: the action cell holds the CTA`).toBe('BUTTON');
+      expect(td.querySelectorAll('button, a, input, select').length, `${plan}: the button is alone in its cell`).toBe(1);
+      [...td.children].slice(1).forEach((el) => {
+        expect(el.matches('p.pr-terms'), `${plan}: only the terms line follows the button`).toBe(true);
+      });
     });
+  });
+
+  // SITE-PAGE PRICING 5 (the chair's ruling (a)): the page's own row in the AI group, NOT a ladder row. Its
+  // figure is the pricing configuration's monthly allowance, its other cell the ladder's own "Not included";
+  // the card line that printed the figure inside its words is gone from the page.
+  it('the narrative-credits row: the page composes it from the pricing configuration, and the card line is gone', () => {
+    const { container } = renderPage();
+    const table = container.querySelector('#pricing-tiers-heading').closest('table');
+    const row = [...table.querySelectorAll('tbody tr')]
+      .find((tr) => tr.querySelector('th[scope="row"]')?.textContent === tp('band4.narrativeCreditsRow'));
+    expect(row, 'the narrative-credits row did not render').toBeTruthy();
+    const group = row.closest('tbody').querySelector('tr.sg-group th').textContent;
+    expect(group, 'the row stands in the AI group').toBe(tp('band4.areas').ai);
+    const cells = [...row.querySelectorAll('td')].map((td) => td.textContent);
+    expect(cells).toEqual([tp('band4.notIncluded'), String(TIERS.cartographer.monthlyCredits)]);
+    // anchored: the row was found and its cells read live above; no ladder row carries its figure
+    expect(ENTITLEMENT_LADDER.flatMap((g) => g.rows).some((r) => r.cartographer === TIERS.cartographer.monthlyCredits),
+      'the row is the page\'s, not a ladder row').toBe(false);
+    // anchored: the same container printed the row above, so an empty page cannot pass this
+    expect(container.textContent, 'the card line left with the row').not.toContain('narrative credits every month, then');
   });
 
   it('copy-source guard: no hand-typed money or fact-counts in pricingPage strings', () => {

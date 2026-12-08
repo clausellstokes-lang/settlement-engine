@@ -32,8 +32,8 @@ function LineMark({ line }) {
  * STATE (site-pages/pricing) table 3(a) names, for each, the row or line that states it.
  */
 export const STATED_ELSEWHERE = Object.freeze({
-  base: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 3, 5, 6] }),
-  variant: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 5, 7, 8] }),
+  base: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 3, 5, 6, 7] }),
+  variant: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 5, 7, 8, 9] }),
 });
 
 /** A plan's card lines that nothing else on the page states (variant-aware, as the cards read them). */

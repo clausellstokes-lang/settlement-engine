@@ -200,7 +200,9 @@ const PROSE_FLOOR_ROSTER = Object.freeze({
  * that stopped finding them, reads as fewer and reds.
  */
 const PROSE_FLOOR_STYLESHEETS = Object.freeze({
-  'src/styles/pricingPage.css': { surface: '/pricing, composed in the site grammar', judged: 10 },
+  // judged 10 -> 9 (SITE-PAGE PRICING 5): the plan's name left the price row for its column's head, and its
+  // 16 px rule (.pr-name) left the sheet with it; the actual count is 9.
+  'src/styles/pricingPage.css': { surface: '/pricing, composed in the site grammar', judged: 9 },
 });
 
 /** Every `font-size` a stylesheet declares (comments stripped): its figure in px, or null if not px. */

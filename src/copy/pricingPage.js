@@ -81,6 +81,9 @@ export const pricingPage = {
     },
     packs: {
       heading: 'Credit packs',
+      // The packs table's column heads (the sample's; `buy` for a screen reader only).
+      heads: { pack: 'Pack', each: 'Each', buy: 'Buy' },
+      oneTime: 'A one-time purchase.',
       note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
     },
     taskMenu: {
@@ -124,7 +127,9 @@ export const pricingPage = {
   band4: {
     heading: 'What each plan includes',
     engineNote: 'Every tier runs the same simulation.',
-    columns: { feature: 'Capability', free: 'Free', cartographer: 'Cartographer' },
+    // The plan table's head: its first column's word; each plan's own head is the plan's name
+    // (config/pricing.js), printed once. `action` heads the buttons' row for a screen reader only.
+    columns: { feature: 'Capability', action: 'Action' },
     areas: {
       'world-generation': 'World generation',
       'simulation':       'Simulation',
@@ -148,6 +153,11 @@ export const pricingPage = {
       'export-bundle':    'The settlement export bundle',
       'surveyor-stages':  'The Surveyor AI stages',
     },
+    // The page's own row in the AI group (the sixteenth chair's third pass, order 11): NOT a ladder
+    // row; its figure is config/pricing.js TIERS.cartographer.monthlyCredits.
+    narrativeCreditsRow: 'Narrative credits every month',
+    // Under the subscribing plan's button: the Terms' own two halves (TermsPage, Cartographer subscription).
+    billing: 'Billed monthly. Cancel at any time; access continues to the end of the period paid for.',
     included: 'Included',
     notIncluded: 'Not included',
     // ⛔ SURVEYOR SITS IN THE TIER ROW AND HAD NO COLUMN HERE, so a reader who
