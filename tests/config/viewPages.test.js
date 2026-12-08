@@ -13,6 +13,10 @@
  *      viewPages.today.json was taken by execution there:
  *      `node docs/chair/2026-12-08/seventeenth/site-ground/tools/viewGroundTable.mjs`).
  * App.jsx's first render of a frame's address is held in tests/components/viewPageGround.test.jsx.
+ *
+ * UNIT 1b (SITE-GROUND 5, the chair's ruling): `generate` names its pages from the store, not the address (`first`,
+ * `basic`, `advanced`, `settlement`), and THE FLOW GUARD holds: a flow page takes the wash only when a `pages` entry
+ * names it, and a whole-view entry never washes the flow. The painting fields stay today's for every page.
  */
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
@@ -25,13 +29,20 @@ const at = (address) => {
   const { view, params } = resolveLocation(address);
   return { view, params, search: address.includes('?') ? address.slice(address.indexOf('?')) : '' };
 };
-const listedGround = ({ view, params, search }) => {
-  const e = Object.hasOwn(VIEW_GROUNDS, view) ? VIEW_GROUNDS[view] : null;
+// A key of the table, `<address> <mode>/<settled>`, as the resolver's arguments (the store's two values beside the route).
+const argsOf = (key) => {
+  const address = key.slice(0, key.lastIndexOf(' '));
+  const [mode, settled] = key.slice(key.lastIndexOf(' ') + 1).split('/');
+  return { ...at(address), wizardMode: mode === 'null' ? null : mode, settlement: settled === 'true' };
+};
+const listedGround = (args) => {
+  const e = Object.hasOwn(VIEW_GROUNDS, args.view) ? VIEW_GROUNDS[args.view] : null;
   if (!e || !e.pages) return e;
-  const page = viewPage({ view, params, search });
+  const page = viewPage(args);
   return page !== null && Object.hasOwn(e.pages, page) ? e.pages[page] : null;
 };
 const pageOf = (address) => (typeof viewPage === 'function' ? viewPage(at(address)) : undefined);
+const pageAt = (key) => (typeof viewPage === 'function' ? viewPage(argsOf(key)) : undefined);
 
 describe('viewPage names the page a view shows, from the address alone', () => {
   for (const [address, page] of [
@@ -48,9 +59,52 @@ describe('viewPage names the page a view shows, from the address alone', () => {
     ['/compendium/tier-thorpe', 'entry'],
     ['/compendium?mode=custom', 'hub'],
     ['/terms', null],
-    ['/create', null],
+    ['/pricing', null],
   ]) {
     it(`${address} -> ${page}`, () => expect(pageOf(address)).toBe(page));
+  }
+});
+
+describe('viewPage names the pages of `generate` from the store (unit 1b)', () => {
+  // The five store states of the table, and a settlement made in a chosen mode (the settlement names the page).
+  for (const [key, page] of [
+    ['/create null/false', 'first'],
+    ['/create basic/false', 'basic'],
+    ['/create advanced/false', 'advanced'],
+    ['/create custom/false', null],
+    ['/create null/true', 'settlement'],
+    ['/create basic/true', 'settlement'],
+    ['/create advanced/true', 'settlement'],
+  ]) {
+    it(`${key} -> ${page}`, () => expect(pageAt(key)).toBe(page));
+  }
+  it('a store value names no page of another view', () => {
+    expect(pageAt('/pricing basic/true')).toBe(null);
+    expect(pageAt('/gallery basic/false')).toBe('list');
+  });
+});
+
+describe('THE FLOW GUARD: `generate` washes the forms only where a `pages` entry names them (unit 1b)', () => {
+  const W = Object.freeze({ wash: 'terms', width: 'working' });
+  const PAGES = Object.freeze({ ...VIEW_GROUNDS, generate: Object.freeze({ pages: Object.freeze({ basic: W, advanced: W }) }) });
+  const WHOLE = Object.freeze({ ...VIEW_GROUNDS, generate: W });
+  for (const [grounds, label, washed] of [
+    [PAGES, '{ pages: { basic, advanced } }', ['basic', 'advanced']],
+    [WHOLE, 'a whole-view entry', ['null']],
+  ]) {
+    for (const state of ['null/false', 'basic/false', 'advanced/false', 'custom/false', 'null/true']) {
+      const key = `/create ${state}`;
+      const named = washed.includes(state.split('/')[0]) && state.endsWith('/false');
+      it(`${label}: ${key} ${named ? 'takes the wash over today\'s painting' : "keeps today's ground, field for field"}`, () => {
+        const r = resolveViewBackground(argsOf(key), grounds);
+        if (named) {
+          expect([r.ground, r.washName, r.width]).toEqual(['wash', 'terms', 'working']);
+          expect(FIELDS.slice(0, 7).map((f) => r[f])).toEqual(TODAY[key].slice(0, 7));
+        } else {
+          expect(FIELDS.map((f) => r[f])).toEqual(TODAY[key]);
+        }
+      });
+    }
   }
 });
 
@@ -91,12 +145,13 @@ describe('THE EQUALITY ARM: every address resolves field for field as on the bas
   });
   for (const [key, want] of Object.entries(TODAY)) {
     it(key, () => {
-      const address = key.slice(0, key.lastIndexOf(' '));
-      const [mode, settled] = key.slice(key.lastIndexOf(' ') + 1).split('/');
-      const r = resolveViewBackground({ ...at(address), wizardMode: mode === 'null' ? null : mode, settlement: settled === 'true' });
+      const args = argsOf(key);
+      const r = resolveViewBackground(args);
       // A page a lane has since put on the wash keeps the base's painting fields and takes its entry's wash; every
-      // other address (all of them, while no entry is added) is the base's, field for field.
-      const g = want[3] ? null : listedGround(at(address));
+      // other address (all of them, while no entry is added) is the base's, field for field. A flow page (want[3])
+      // is washed only by a `pages` entry that names it (THE FLOW GUARD, unit 1b).
+      const e = Object.hasOwn(VIEW_GROUNDS, args.view) ? VIEW_GROUNDS[args.view] : null;
+      const g = want[3] && !(e && e.pages) ? null : listedGround(args);
       if (g) {
         expect(FIELDS.slice(0, 7).map((f) => r[f])).toEqual(want.slice(0, 7));
         expect([r.ground, r.washName, r.width]).toEqual(['wash', g.wash, g.width]);
@@ -107,10 +162,14 @@ describe('THE EQUALITY ARM: every address resolves field for field as on the bas
   }
 });
 
-// One address for each page a view names (the page seats' entries are held against it).
+// One key of the table (an address and a store state) for each page a view names (the page seats' entries are held
+// against it). `generate`'s pages are told apart by the store, so its keys share the address.
 const ADDRESS_OF = Object.freeze({
-  gallery: { list: '/gallery', hub: '/gallery/at-war', frame: '/gallery/some-slug' },
-  compendium: { hub: '/compendium', section: '/compendium/tiers', entry: '/compendium/tier-thorpe', custom: '/compendium/custom' },
+  gallery: { list: '/gallery null/false', hub: '/gallery/at-war null/false', frame: '/gallery/some-slug null/false' },
+  compendium: { hub: '/compendium null/false', section: '/compendium/tiers null/false',
+    entry: '/compendium/tier-thorpe null/false', custom: '/compendium/custom null/false' },
+  generate: { first: '/create null/false', basic: '/create basic/false', advanced: '/create advanced/false',
+    settlement: '/create null/true' },
 });
 
 describe('every entry listed by its pages names pages its view renders', () => {
@@ -122,17 +181,17 @@ describe('every entry listed by its pages names pages its view renders', () => {
         expect(Object.keys(ADDRESS_OF[view]), `${view}.${page}`).toContain(page);
         expect(WASH_NAMES).toContain(g.wash);
         expect(WASH_WIDTHS).toContain(g.width);
-        const address = ADDRESS_OF[view][page];
-        expect(pageOf(address)).toBe(page);
-        const r = resolveViewBackground(at(address));
+        const key = ADDRESS_OF[view][page];
+        expect(pageAt(key)).toBe(page);
+        const r = resolveViewBackground(argsOf(key));
         expect([r.ground, r.washName, r.width]).toEqual(['wash', g.wash, g.width]);
-        expect(FIELDS.slice(0, 7).map((f) => r[f])).toEqual(TODAY[`${address} null/false`].slice(0, 7));
+        expect(FIELDS.slice(0, 7).map((f) => r[f])).toEqual(TODAY[key].slice(0, 7));
       }
     });
   }
   it('ADDRESS_OF names the pages viewPage names', () => {
     for (const [view, pages] of Object.entries(ADDRESS_OF)) {
-      for (const [page, address] of Object.entries(pages)) expect(pageOf(address), `${view}.${page}`).toBe(page);
+      for (const [page, key] of Object.entries(pages)) expect(pageAt(key), `${view}.${page}`).toBe(page);
     }
   });
 });

@@ -291,7 +291,13 @@ const CEILINGS = Object.freeze({
   // keep the same token radii they already had. The shrink-only rule reads a shrink as a
   // win to LOCK, so it is lowered here rather than left slack. boxShadow, rgbaLiterals
   // and tintedCallouts measured unchanged by the same act.
-  borderRadius: 64,     // the rounded-card tell — plates are rule-framed, not rounded
+  // LOWERED BY SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4; 2026-12-08): borderRadius 82->77. The
+  // Guide composed in the site grammar: HowToUse.jsx's two rounded marks (the numbered gold circle, the aside's dot)
+  // and LivingWorldTab.jsx's three (the two premium pills, the system card's pill) struck; nothing rounded added.
+  // BANKED AT THE LANDING LANE'S MERGE OF THE JOIN (SITE-PAGE LANDING 5, 2026-12-08): the two
+  // lowerings were cut from the same 82 by two lanes (the Guide's 5, the landing's 18); the merged
+  // tree measures 59 (82 - 5 - 18), so the ceiling is 59: nothing restyled by the merge.
+  borderRadius: 59,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15

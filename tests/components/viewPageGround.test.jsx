@@ -5,6 +5,8 @@
  * wash and a public frame's address opened directly keeps today's ground, both in the first render, decided from the
  * address and the store alone (no effect, no second render). The resolver is wrapped so that the entry stands
  * whatever the config lists (the page seats add their own); the harness is washWrapper.test.jsx's.
+ * UNIT 1b (SITE-GROUND 5): the same seam lists `generate`'s two forms; App's first render with the mode `basic`
+ * washes the form over the mode's own scene, and the first screen and a made settlement keep today's ground.
  */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -20,7 +22,11 @@ const H = vi.hoisted(() => ({
 vi.mock('../../src/config/pageBackgrounds.js', async (importOriginal) => {
   const actual = await importOriginal();
   const W = Object.freeze({ wash: 'terms', width: 'working' });
-  const GROUNDS = Object.freeze({ ...actual.VIEW_GROUNDS, gallery: Object.freeze({ pages: Object.freeze({ list: W }) }) });
+  const GROUNDS = Object.freeze({
+    ...actual.VIEW_GROUNDS,
+    gallery: Object.freeze({ pages: Object.freeze({ list: W }) }),
+    generate: Object.freeze({ pages: Object.freeze({ basic: W, advanced: W }) }),
+  });
   return {
     ...actual,
     resolveViewBackground: (args) => {
@@ -72,6 +78,9 @@ vi.mock('../../src/components/pricing/PricingMomentCard.jsx', () => ({
 // band's lost footer row are part of the contract.
 vi.mock('../../src/components/GalleryPage.jsx', () => ({
   default: () => <div data-testid="gallery-view">gallery</div>,
+}));
+vi.mock('../../src/components/GenerateWizard.jsx', () => ({
+  default: () => <div data-testid="generate-view">generate</div>,
 }));
 
 function makeState(overrides = {}) {
@@ -140,6 +149,32 @@ describe('the first render gives the page its own ground', () => {
         expect(w.getAttribute('data-wash')).toBe(wash ? 'terms' : null);
         expect(w.getAttribute('data-sheet')).toBe(wash ? 'working' : null);
         // Every call of the visit agrees with the first (no second answer after an effect).
+        for (const r of H.calls) expect(r.ground).toBe(H.calls[0].ground);
+      });
+    }
+  }
+});
+
+describe('the first render gives each page of `generate` its own ground (unit 1b)', () => {
+  for (const [label, store, wash, classes, scene] of [
+    ['the mode basic: the form takes the wash', { wizardMode: 'basic' }, true, ['parchment-bg', 'page-bg', 'is-flow', 'page-wash'], 'thorpe'],
+    ['no mode: the first screen keeps today\'s ground', {}, false, ['parchment-bg', 'page-bg'], 'create'],
+    ['a made settlement keeps today\'s ground', { wizardMode: 'basic', settlement: { name: 'x' } }, false, ['parchment-bg', 'page-bg', 'is-flow'], 'thorpe'],
+  ]) {
+    for (const isMobile of [false, true]) {
+      test(`/create (${isMobile ? 'phone' : 'desk'}), ${label}`, () => {
+        H.route = { view: 'generate', params: {}, legacy: false, notFound: false };
+        H.isMobile = isMobile;
+        H.storeState = makeState(store);
+        window.history.replaceState(null, '', '/create');
+        const { container } = render(<App />);
+        expect(H.calls[0].ground).toBe(wash ? 'wash' : 'today');
+        // The painting stays the mode's scene (or the first screen's), as today.
+        expect(H.calls[0].href).toBe(`/backgrounds/${scene}.jpg`);
+        const w = wrapperOf(container);
+        expect([...w.classList]).toEqual(classes);
+        expect(w.getAttribute('data-wash')).toBe(wash ? 'terms' : null);
+        expect(w.getAttribute('data-sheet')).toBe(wash ? 'working' : null);
         for (const r of H.calls) expect(r.ground).toBe(H.calls[0].ground);
       });
     }
