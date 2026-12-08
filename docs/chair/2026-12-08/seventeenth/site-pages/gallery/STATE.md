@@ -268,4 +268,17 @@ TEMPORARY; the pictures are taken on it; no "every other page" proof on that tre
 
 ### WHERE IT STANDS (SITE-PAGE GALLERY 2)
 
-(a) the guards: IN HAND.
+(a) THE GUARDS: BUILT (`tests/design/galleryListGuards.test.jsx`, its base record `galleryListGuards.base.json`, a
+rationale row in `scripts/mutation-coverage-manifest.json`). Executed at the base (53a5dca541 plus the test alone):
+- THE CEILING (filter values a visitor sees at once on opening, nothing applied, signed out; may ONLY FALL: the figure
+  must EQUAL the ceiling): desk 40, phone 0, GREEN at the base. Plant: ceiling 39, red (1 failed); restored, `cmp` equal.
+- THE COMPOSITION (root `.sg` with one `.sg-sheet`; no inline font size, left stripe, corner, shadow or fill in its
+  body; `#gallery-search`, the group "Gallery view", the polite count line "2 public settlements"): RED at the base,
+  desk and phone (2 failed: the root is not `.sg`). This is its plant.
+- THE BEHAVIOUR (six choices: none; Size Town; Town + River Valley; Has image; search "moss"; sort Newest; every RPC
+  name and argument in order, the address, every navigate call): recorded at the base by execution
+  (`GALLERY_GUARD_RECORD=1`); every choice asks `list_gallery_dossiers` only, the address stays `/gallery`, nothing
+  navigates. Plant: one argument altered in the record ("newest" to "relevant"), red (1 failed); restored, `cmp` equal.
+- `tests/lint/mutationCoverageManifest.test.js`: the new file has its row; the one red left is the base's own
+  (`tests/design/siteGrammarSheet.test.js` has none: another lane's, said once).
+(b) THE COMPOSITION: IN HAND.

@@ -1,0 +1,170 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/design/galleryListGuards.test.jsx: the Gallery's list (`/gallery`), the guards its recomposition in the
+ * site grammar stands behind (SITE-PAGE GALLERY, seventeenth chair; lane STATE
+ * `docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md`).
+ *
+ * THREE ARMS, each driven through the real GalleryPage, the real useGalleryPageState and the real
+ * src/lib/gallery.js against a mocked Supabase client (the seam galleryListErrorSurface.test.jsx uses):
+ *
+ * 1. THE CEILING: the filter values a visitor sees at once on opening the page, with nothing applied, at a desk
+ *    and on a phone (a tick box or a pressed-state chip not inside a closed fold). A ceiling that may ONLY FALL:
+ *    the figure must equal the ceiling, so a fall is recorded by lowering the ceiling in the same change.
+ *    Base (the join ea155aa2ad, measured in part 0): 40 at a desk (34 chips, 6 tick boxes), 0 on a phone.
+ * 2. THE COMPOSITION: the list's root is the grammar's (`.sg` holding one `.sg-sheet`); no element of its body
+ *    carries an inline font size, a left stripe, a rounded corner, a shadow or a fill of its own; the page's
+ *    anchors resolve (`#gallery-search`, the polite count line, the tabs' group "Gallery view"). RED at the base.
+ * 3. THE BEHAVIOUR: for a fixed set of choices the page asks the server the same question (every RPC name and its
+ *    arguments, in order) and leaves the address as it was, equal to the record made at the base by execution
+ *    (`galleryListGuards.base.json`; `GALLERY_GUARD_RECORD=1` rewrites it, at the base only).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+
+const mocks = vi.hoisted(() => ({
+  supa: { rpc: null },
+  nav: { navigate: null },
+  mobile: false,
+  storeState: {
+    auth: { user: null },
+    savedSettlementsLoaded: true,
+    savedSettlementsOwnerId: null,
+    savedSettlementsHydrationGeneration: 0,
+    setSavedSettlements: () => {},
+  },
+}));
+
+vi.mock('../../src/lib/supabase.js', () => ({
+  isConfigured: true,
+  supabase: { rpc: (...args) => mocks.supa.rpc(...args), from: () => ({}) },
+  setSessionPersistence: () => {},
+  hasActiveRecoveryFlow: () => false,
+  consumeRecoveryFlow: () => null,
+}));
+vi.mock('../../src/lib/saves.js', () => ({ saves: { list: () => Promise.resolve([]) } }));
+vi.mock('../../src/hooks/useRoute.js', () => ({ navigate: (...a) => mocks.nav.navigate(...a) }));
+vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => mocks.mobile, isMobileNow: () => mocks.mobile }));
+vi.mock('../../src/store/index.js', () => ({
+  useStore: Object.assign(selector => selector(mocks.storeState), { getState: () => mocks.storeState }),
+}));
+vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: () => <div data-testid="public-dossier" /> }));
+
+import GalleryPage from '../../src/components/GalleryPage.jsx';
+
+// The ceiling (arm 1). Lowered, never raised: equal to the figure the page shows.
+const CEILING = { desk: 40, phone: 0 };
+
+const ROWS = [
+  { id: 'd1', public_slug: 'dunham', name: 'Dunham', tier: 'town', terrain: 'riverside', population: 141, total_count: 2 },
+  { id: 'm1', public_slug: 'mossgate', name: 'Mossgate', tier: 'town', terrain: 'coastal', population: 2392, total_count: 2 },
+];
+
+let calls;
+beforeEach(() => {
+  calls = [];
+  mocks.mobile = false;
+  mocks.nav.navigate = vi.fn();
+  mocks.supa.rpc = vi.fn(async (name, args) => {
+    calls.push([name, args ?? null]);
+    return { data: name === 'list_gallery_dossiers' ? ROWS : [], error: null };
+  });
+  window.localStorage.clear();
+  window.history.replaceState(null, '', '/gallery');
+});
+afterEach(() => { cleanup(); });
+
+/** The filter values shown at once: a tick box or a pressed-state chip, not a tab, not inside a closed fold. */
+function shownFilterValues() {
+  const all = [...document.querySelectorAll('input[type="checkbox"], button[aria-pressed]')];
+  return all.filter(el => !el.closest('[aria-label="Gallery view"]')
+    && !el.closest('details:not([open])')
+    && !/^(Upvote|Remove upvote|Sign in to vote)/.test(el.getAttribute('aria-label') || ''));
+}
+
+async function settle() {
+  await waitFor(() => expect(screen.getByText(/2 public settlements/)).toBeTruthy());
+}
+
+/** A filter value by its printed name, whichever control draws it (a chip at the base, a tick box at the tip). */
+function filterControl(name) {
+  const box = screen.queryAllByRole('checkbox', { name, hidden: true });
+  if (box.length) return box[0];
+  return screen.getAllByRole('button', { name, hidden: true }).find(b => b.hasAttribute('aria-pressed'));
+}
+
+describe('THE CEILING: filter values shown at once on opening, nothing applied (may only fall)', () => {
+  for (const width of ['desk', 'phone']) {
+    test(`${width}: the figure equals the ceiling ${CEILING[width]}`, async () => {
+      mocks.mobile = width === 'phone';
+      render(<GalleryPage onNavigate={() => {}} />);
+      await settle();
+      expect(shownFilterValues().length).toBe(CEILING[width]);
+    });
+  }
+});
+
+describe('THE COMPOSITION: the list stands in the grammar', () => {
+  for (const width of ['desk', 'phone']) {
+    test(`${width}: root .sg with one .sg-sheet; no inline size, stripe, corner, shadow or fill; anchors present`, async () => {
+      mocks.mobile = width === 'phone';
+      const { container } = render(<GalleryPage onNavigate={() => {}} />);
+      await settle();
+      const root = container.firstElementChild;
+      expect(root?.classList.contains('sg')).toBe(true);
+      expect(root.querySelectorAll(':scope > .sg-sheet').length).toBe(1);
+      const offenders = [...root.querySelectorAll('[style]')].filter((el) => {
+        const s = el.style;
+        return s.fontSize || s.borderLeft || s.borderLeftWidth || s.borderRadius || s.boxShadow
+          || s.background || s.backgroundColor || s.backgroundImage;
+      }).map(el => `${el.tagName.toLowerCase()}.${el.className}: ${el.getAttribute('style')}`);
+      expect(offenders).toEqual([]);
+      expect(root.querySelector('#gallery-search')).not.toBeNull();
+      expect(within(root).getByRole('group', { name: 'Gallery view' })).toBeTruthy();
+      const status = root.querySelector('[role="status"][aria-live="polite"]');
+      expect(status?.textContent).toBe('2 public settlements');
+    });
+  }
+});
+
+const RECORD = path.join(path.dirname(new URL(import.meta.url).pathname), 'galleryListGuards.base.json');
+const CHOICES = {
+  none: [],
+  sizeTown: [['filter', 'Town']],
+  sizeTownRiverValley: [['filter', 'Town'], ['filter', 'River Valley']],
+  hasImage: [['filter', 'Has image']],
+  searchMoss: [['search', 'moss']],
+  sortNewest: [['sort', 'newest']],
+};
+
+describe('THE BEHAVIOUR: the same choices ask the server the same question and leave the address as it was', () => {
+  const record = {};
+  for (const [key, steps] of Object.entries(CHOICES)) {
+    test(key, async () => {
+      render(<GalleryPage onNavigate={() => {}} />);
+      await settle();
+      for (const [kind, value] of steps) {
+        const before = calls.length;
+        if (kind === 'filter') fireEvent.click(filterControl(value));
+        if (kind === 'search') fireEvent.change(document.querySelector('#gallery-search'), { target: { value } });
+        if (kind === 'sort') fireEvent.change(screen.getByRole('combobox', { name: 'Sort settlements' }), { target: { value } });
+        await waitFor(() => expect(calls.length).toBeGreaterThan(before), { timeout: 2000 });
+        await settle();
+      }
+      const got = {
+        calls,
+        address: `${window.location.pathname}${window.location.search}`,
+        navigated: mocks.nav.navigate.mock.calls,
+      };
+      record[key] = got;
+      if (process.env.GALLERY_GUARD_RECORD === '1') {
+        const prior = fs.existsSync(RECORD) ? JSON.parse(fs.readFileSync(RECORD, 'utf8')) : {};
+        fs.writeFileSync(RECORD, `${JSON.stringify({ ...prior, [key]: got }, null, 2)}\n`);
+        return;
+      }
+      const base = JSON.parse(fs.readFileSync(RECORD, 'utf8'));
+      expect(got).toEqual(base[key]);
+    });
+  }
+});
