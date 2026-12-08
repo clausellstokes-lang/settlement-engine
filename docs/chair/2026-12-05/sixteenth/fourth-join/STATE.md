@@ -850,3 +850,29 @@ discarded, and every base figure above was rerun with the worktree's own root. C
   `/founders` floored 8 -> 5, `/first-hundred` files 6 -> 4 and floored 4 -> 0 (its STATE: "CEILINGS MOVED"). They are recorded, not measured-against,
   so they do not show among the census's 20 rows. This seat re-recorded nothing.
 CONFIRMED.
+
+### UNIT (7): JOIN-REDS 1'S CURE (the chair's message of 22:31Z; written 22:47Z by date -u)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 22:43:33Z) |
+|---|---|---|---|---|
+| JOIN-REDS 1 (BUILT 530c7d3f0) | join-reds @ **6f7cbcb045** (= its remote tip; eff06c6fc the switch read once, 530c7d3f0 the plants re-cast) | **a639d50cb5** | none (merge-tree dry run clean); 3 files: `src/store/settlementContentRuntime.js`, `silentFamilyRenders.test.jsx`, its STATE | 25 files by name, 553 passed, 10 failed, 13 skipped (576); 21 of 25 green |
+- **`observedShapeReaders.walker` 47 of 47, GREEN** (2 red at the pre-merge tip c9d474ebd5, run alone there). **`silentFamilyRenders` 1 of 1, GREEN**
+  (0 of 1 at c9d474ebd5). **The doors' switch tests its STATE lists, 35 of 35**: `customContentDrawRuntime` 4, `customContentDrawRemote` 4,
+  `customContentTunablesRuntime` 5, `engineRemoteTransport` 20, `customContentDrawConfigSwitch` 2. The file's other readers green: `customRegistryLazy`,
+  `generationWorkerLazy`, `customContentReaders.walker` 5, `engineRemoteStorePreflight` 7, `institutionDescChurchTwins` 4, `chainNeedCultureWord` 2,
+  `troubleLawWeights` 18, `headlinesStanding.walker` 24.
+- The named gates green: anchor walker 9/9 (copy ceiling 3 of 3, `copy.test.js` 26), manifest 10/10 TOTALITY green, `siteGrammarSheet`, `viewGrounds` 43, `viewPages` 283.
+- The four reds, each red alike at c9d474ebd5 (scratch worktree, its own root), none the lane's:
+  `dossierPhoneFloorAllViews` 2/2 (a FIGURE for the owner, not cured, as the chair said); `phoneChromeFloor.census` (its 20 lines identical to (6), diffed;
+  none newly moved); `engineServiceStoreParity` 4/4 (the four parity pins, the rebuild's at the final tree) and **`engineBundleReplay` 3 of 7** (525 of 525
+  corpus rows, 360 of 360 fence settlements, 3 of 3 births: the committed edge bundle against the join's engine; the same rebuild; NEW TO THIS STATE, named).
+CONFIRMED.
+
+## JOINER 13 CLOSED (written 22:47Z): the context line
+Seven units, each pushed and its sha sent: (1) cb61524ef0 About and the Roadmap; (2) a87d69e4c0 the ground's 1b; (3) e1532ffb32 the ground's close;
+(4) c3cda67b38 lane C's cure; (5) 51de964849 the Guide; (6) 99ea369536 the Hall; (7) a639d50cb5 JOIN-REDS 1. No cure written; nothing re-recorded.
+THE JOIN'S REDS NOW (by name, each red alike before its unit): `phoneChromeFloor.census` (20 rows for the owner: JOINER 12's 14 + About's 3 + the
+Guide's 3); `dossierPhoneFloorAllViews` (a figure); `dossierProseManifest` 3 (the base's); `proseNumerics` (the final tree's re-key, the Guide's four
+LivingWorldTab rows among it); `sovereigntyLightingContract` count 4182 (named); `sourceCitationIntegrity` ARM 2, 32 in WORDS-BUILD B's `parts/ABOUT.md`
+(for a seat); `engineServiceStoreParity` 4 and `engineBundleReplay` 3 (the bundle rebuild). Cured on the join this seat: the anchor walker, the manifest's
+totality, `hallWordsPin`, `observedShapeReaders`, `silentFamilyRenders`. NOT TO MERGE YET (the chair, 22:31Z): no Create lane and no lane that lists a
+generation-flow page on the wash before the ground's next cure. Further units are a JOINER 14's, in this STATE's form.
