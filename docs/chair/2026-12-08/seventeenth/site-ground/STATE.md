@@ -352,7 +352,9 @@ with it if it teaches a step. Commands from the repository's root. A page behind
    `node <tools>/offPaper.mjs --base http://localhost:4182 --route <route> --width 1440` (and 390) prints
    `offPaper`; show it bites with `--plant "<a rule that moves one block off the paper>"`. Then `scrollCost.mjs` and
    `printMeasure.mjs` base beside tip (STOP if dropped frames pass twice today's worst; print shows no painting), and the
-   guard lane's proof tool on the page and the fixed set, base beside tip.
+   guard lane's proof tool on the page and the fixed set, base beside tip. THE HEADER STRIP (SITE-GROUND 4, unit 2) is
+   compared with everything under it hidden (main's children invisible, main's ::before/::after removed: the wash's
+   paper reaches up behind the transparent header): `node <tools>/headerProbe.cjs`, its `flat+main` rows must be 0.
 9. ON A MERGE: `WASH_NAMES` and `VIEW_GROUNDS` are shared lines; keep every lane's entries, then run the generator and its
    `--check` again (a name merged in without its file fails the check).
 
@@ -591,3 +593,21 @@ roots, banked at 29` (red); after, `30 ..., banked at 29` (still red, A4 only). 
 as well, with the same set of files: the other root above the bank is `tests/build/accountGalleryLazy.test.js`
 (DOORS 14, b5d9a7860), not this lane's. The ceiling is not raised. washOutlines.test.js green, 7/7, and green run from
 `/tmp` as its working directory (7/7).
+
+### UNIT 2: THE HEADER'S TWO ROWS (STOP (c) of SITE-GROUND 3), DONE: the header is equal
+
+CONFIRMED, `node docs/chair/2026-12-08/seventeenth/site-ground/tools/headerProbe.cjs` (base ef60705866 on 4181, tip
+2091b27206 on 4182, both `npm run build`, `npx vite preview`; no request off localhost).
+(1) COMPUTED STYLE, base = tip at 1440 and 390: the header (`background-color: rgba(0, 0, 0, 0)`, background-image
+none, backdrop-filter none, border none, box-shadow none, opacity 1, sticky, z 50, 40.8 / 23.36 px high) and the
+zero-height layer after it (the same transparent values, sticky, z 35, at 40.8 / 23.37 px) are EQUAL in every property
+read. What differs is under them: on the tip `main::before` is the wash's paper, `background-color: rgb(251, 245, 230)`,
+absolute, z -1, with `top: -40.8px` at 1440 (it reaches up BEHIND the header to the page's top) and `top: 26px` at 390.
+(2) THE STRIP, on bandsFlat's flat ground: `flat` and `flat+children` (main's children invisible): Terms 435 / 57,600
+px, Privacy 536, rows 38-39, at 1440; 0 at 390. `flat+main` (main's children invisible AND its ::before/::after
+removed): 0 of 57,600 on both pages at 1440 and 0 of 8,970 at 390.
+CAUSE: the header's own background is transparent (`background-color: rgba(0, 0, 0, 0)`, no backdrop filter); the
+painting's last two rows are partly transparent, so what lies behind them shows: the flat grey on the base, the
+wash's paper on the tip (which `.page-painted::before`-style flattening does not reach: it is main's own ::before).
+At 390 the paper starts 26 px down, below the header's 23.4, hence equal there. Nothing changed in the product.
+RECIPE AMENDED (step 8 of HOW A PAGE TAKES THE GROUND): the header strip is compared with what lies under it hidden.
