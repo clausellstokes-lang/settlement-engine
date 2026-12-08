@@ -551,3 +551,11 @@ fold on Terms' pin (a9b4c56beb against unit (iii)): equal, 793e5ba273d0…. `tes
 
 STRAIGHT DOUBLE QUOTATION MARKS PRINTED, COUNTED, NOT CHANGED (in each page's pin, the printed text): **Terms 0, Privacy 0**. (Terms prints 10
 curly double marks; Privacy none of either kind.)
+
+## JOINER 11 CLOSE (written 20:10Z)
+THE JOIN'S TIP: 7dbe0128fa (WORDS-B, the signed floor, GROUND, Privacy's apostrophes) + this close. The page builders' seat: 954738e697 (sent
+19:58Z); 7dbe0128fa differs from it only by the eight apostrophes and STATE. LEFT, for the seat that carries the join on: the two GROUND reds
+(`hallWordsPin`'s stale line 5; the manifest's TOTALITY row for `siteGrammarSheet`) go to that lane by the chair; the base's reds as unit (i)
+names them (voiceMechanics' CampaignStatePanel, phoneChromeFloor's five unsigned rows); the legal pages' version stamp (signed 2 -> 3) set once at
+the final tree on the owner's day; everything JOINER 10's close left (the one set of runs at the final tree, proseNumerics' re-key, docCounts,
+the four parity pins at the rebuild).
