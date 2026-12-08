@@ -1,5 +1,7 @@
 # REBUILD-GUARD 1: STATE
 
+CLOSED `REBUILD-GUARD 1 STOP part 1 (the three plants) and part 2`, on the chair's order of 17:50 UTC (the seat's context line). Done: the tool, its list, its stillness proof (below); part 3. Left, in order: the three plants; part 2. Each is written out below for a successor.
+
 STATE: base `318729abca89fa8844f78a504cdeb3340e4cadb3` (the tip of `lane/fourth-join-2026-12-06` when seated; wave 0's three lanes joined). Branch `lane/rebuild-guard-2026-12-08`. Seated 2026-12-08 by the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file: `docs/chair/2026-12-08/seventeenth/prompts/START-REBUILD-GUARD-1.txt` on `lane/chair-2026-11-08` (read at 13f8d3ebd). Nothing under `src` is changed by this lane.
 
 CONFIRMED means executed in this seat's container; UNVERIFIED otherwise.
@@ -48,7 +50,7 @@ The picture lays the footer in its own place at the end (its links row is sticky
 THE BUILD IS STILL TOO: two builds of the same tree are byte-identical (`diff -rq` of both variants, 0 files differ; CONFIRMED). The build leaves the tree as it found it (`git status` equal before and after; the prebuild rewrites `public/sitemap.xml` to the same bytes).
 
 ### THE GUARANTEE (two runs on one tree)
-Runs on the final code: run 6 on build 1 and run 7 on build 2 (a second build of the same tree, byte-identical to the first), then `compare`. Run 6 CONFIRMED complete: 150 of 150 taken, no request refused, no page error. Run 7 and its compare WERE STILL RUNNING at this push; the result is written below at the close.
+Runs on the final code: run 6 on build 1 and run 7 on build 2 (a second build of the same tree, byte-identical to the first), then `compare`. CONFIRMED: run 6 150 of 150 taken, run 7 150 of 150 taken, no request refused, no page error; `compare run6 run7`: **150 page-widths compared, 0 differ, in no pixel and no character** (exit 0). Movement inside the mask only: `account-menu`, `account-messages`, `account-support`, `admin-refusal`, each at 390, 210 px each.
 
 What each earlier pair found, and what the tool now does about it (CONFIRMED, each by a pair of runs):
 - The account chip at 390 (`create-member`, `account-messages`, `account-support`, `admin-refusal`, `account-security`: 210 px, rows 7 to 13, 0.02 to 0.05 per cent of the page; text equal): THE PRODUCT'S OWN RACE. `src/components/AccountMenu.jsx` fits the signed-in name to its slip on `document.fonts.ready`, which can resolve before the name's face is asked for, so the name reads whole ("Wanderer") or cut ("Wande...") by timing. Seen at 390 only, on signed-in pages; in six repeats of two pages: `create-member@390` 6 of 6 one state, `account-security@390` 4 of 6 one and 2 of 6 the other; at 1440 never seen to move. A cure needs a hook in the product (fit again when the face loads), which this lane may not add: the tool MASKS that control's box (recorded per take in the manifest, about 89 x 45 px at 390) on every signed-in page and counts the pixels inside apart (the compare's "Masked, moved" column). Ruled ACCEPTED by the chair (its message of 17:50 UTC). It is a defect for the shell's lane.
@@ -56,7 +58,7 @@ What each earlier pair found, and what the tool now does about it (CONFIRMED, ea
 - The terrain hub (`/gallery/terrain/river`) was a dead hub ("That gallery collection does not exist"); the list now takes `/gallery/terrain/riverside` and a tier hub `/gallery/tier/town`.
 - No other page differed in a pixel or a character between two runs: films, clocks, random samples, fonts and lazy pictures were each held by the measures above before the first pair ran.
 
-NOT STILL, THE LIST: the signed-in name's slip, masked as above. Every other part of every page of the list: still (run 6 beside run 7: see the close).
+NOT STILL, THE LIST: the signed-in name's slip on the 21 signed-in pages, masked as above (at 390 about 89 x 45 px, 0.1 to 0.2 per cent of a page). THE GUARANTEE: on one tree, two runs differ in no pixel and no character on every page of the list outside that box.
 
 ### THE THREE PLANTS (NOT DONE: for a successor)
 The script is committed: `tools/plants.sh` (`S=<scratch> sh tools/plants.sh`). What it does: on a scratch copy of the tree (`git archive HEAD | tar -x`, `node_modules` linked), for each plant: sha256 the file, apply, `build`, restore and show the sha256 equal, `take`, `compare` against an unplanted run. The three: (1) one word: `src/components/howto/RoadmapPage.jsx`, `title: 'Where the world is going'` to `'Where the world is going next'` (expect: only `roadmap` at both widths differs in text, page words 321 to 322); (2) one size in one stylesheet rule: `src/index.css`, `.sf-readable-strip` `padding: 6px 12px` to `6px 14px` (expect: pixels on the pages that use it, no text); (3) one shared token: `src/design/tokens.js` `BORDER: '#C8B89A'` to `'#C8B89B'` (count the pages that move). Note: the drop-cap rule (`.oc-dropcap-prose::first-letter` font-size 2.4em) is NOT a usable plant: it sits under `@supports not (initial-letter: 2)`, which Chromium does not apply.
@@ -87,5 +89,7 @@ THE COUNTS BESIDE THE STUDY'S (CONFIRMED, 1440): the study's method (`document.b
 - Walkers that read new test files, run by name: `mutationCoverageManifest.test.js` green; `negativeAssertionAnchor.walker.test.js` and `sovereigntyLightingContract.walker.test.js` (two arms) are RED ON THE BASE ALREADY (a pristine copy of 318729abca: the same three reds). The lane adds nothing to them but the estate's file count, already red (4,154 on the base, 4,156 here: the two new test files). That figure is not this lane's to re-record.
 - The hook's three gates run at the push.
 
-## NEXT STEP
-Write run 7's compare into THE GUARANTEE; close. Then, for a successor: the three plants; part 2 (above, in order).
+## NEXT STEP (for a successor)
+1. The three plants: `S=<scratch> sh tools/plants.sh` after making `S/plant` (a `git archive` copy, `node_modules` linked) and an unplanted run `S/r2` with `take`; write each compare's result here.
+2. Part 2: as written above, in order (move the draft into `e2e/`, run it green, plant it red, time it, commit).
+3. The second unit (the counts lowered when the words builders have joined) waits for the chair's message.
