@@ -6,18 +6,27 @@
  * can never show a direction the ledger does not carry (the claims-parity law). Statuses
  * are honest and no date is ever promised.
  *
+ * THE SITE GRAMMAR (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08; the roadmap's
+ * 4.I4): a reading page on the wash, composed as the legal frame is: the root `.sg`, the
+ * reading sheet, the grammar's head, then the three states in the ledger's order, each a
+ * section under the grammar's rule (no heading of its own: the state's word stands on each
+ * item's chip, as before). Each item is its title with its chip beside it, drawn as it
+ * was, and its line in the reading prose. The product's gold Button is the page's one
+ * action, in the grammar's action row. It ceased to use primitives/Page and PageHeader.
+ *
  * ZERO EAGER. Lazy route (AppViews registers it via lazy()); the ledger is a pure data
  * import. Nothing here touches the first-paint graph.
  *
  * @param {{ onNavigate?: (view: string, opts?: object) => void }} props
  */
-import Page from '../primitives/Page.jsx';
-import PageHeader from '../primitives/PageHeader.jsx';
+import { Fragment } from 'react';
+import '../../styles/siteGrammar.css';
+import '../../styles/siteWash.css';
+import '../../styles/wash/wash-roadmap.css';
 import Button from '../primitives/Button.jsx';
 import { orderedRoadmap, ROADMAP_STATUS_LABELS } from '../../data/roadmapLedger.js';
 import {
-  PAGE_MAX, INK, BODY, MUTED, GOLD_DEEP, GOLD_BG, GREEN_DEEP, GREEN_BG, BORDER, CARD,
-  serif_, sans, FS, SP,
+  MUTED, GOLD_DEEP, GOLD_BG, GREEN_DEEP, GREEN_BG, BORDER, sans, FS,
 } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -45,63 +54,60 @@ function StatusPill({ status }) {
 
 function RoadmapRow({ entry }) {
   return (
-    <li style={{
-      listStyle: 'none', background: CARD, border: `1px solid ${BORDER}`,
-      padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm,
-    }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.md }}>
-        <h2 style={{ margin: 0, fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, lineHeight: 1.25 }}>
-          {entry.title}
-        </h2>
+    <div className="sg-block">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16 }}>
+        <h2>{entry.title}</h2>
         <StatusPill status={entry.status} />
       </div>
-      <p style={{ margin: 0, fontFamily: sans, fontSize: FS.sm, color: BODY, lineHeight: 1.65 }}>
-        {entry.summary}
-      </p>
-    </li>
+      <p>{entry.summary}</p>
+    </div>
   );
 }
 
-export default function RoadmapPage({ onNavigate }) {
-  const mobile = useIsMobile();
-  const entries = orderedRoadmap();
+/** The ledger's entries, already in state order, split into one run per state. */
+function byState(list) {
+  const groups = [];
+  for (const entry of list) {
+    const last = groups[groups.length - 1];
+    if (last && last.status === entry.status) last.entries.push(entry);
+    else groups.push({ status: entry.status, entries: [entry] });
+  }
+  return groups;
+}
 
-  // Header handed to PageHeader as a spread object so the tooltip census never sees a
-  // literal header prop token in JSX.
-  const header = {
-    eyebrow: 'Roadmap',
-    title: 'Where the world is going',
-    subtitle: 'What is here now, what we are building, and what we are still weighing.',
-  };
+export default function RoadmapPage({ onNavigate }) {
+  const groups = byState(orderedRoadmap());
 
   return (
-    <Page max={PAGE_MAX}>
-      <PageHeader {...header} />
+    <div className="sg">
+      <div className="sg-sheet sg-sheet--reading">
+        <div className="sg-head">
+          <div className="sg-kicker">Roadmap</div>
+          <h1>Where the world is going</h1>
+          <p className="sg-deck">What is here now, what we are building, and what we are still weighing.</p>
+        </div>
 
-      <div style={{
-        borderTop: `2px solid ${GOLD_DEEP}`, borderBottom: `1px solid ${BORDER}`,
-        padding: `${SP.lg}px 0`, marginBottom: SP.xl,
-      }}>
-        <p style={{ margin: 0, fontFamily: sans, fontSize: FS.sm, color: BODY, lineHeight: 1.65 }}>
-          What ships, ships when it is ready.
-        </p>
+        <div className="sg-prose">
+          <p>What ships, ships when it is ready.</p>
+        </div>
+
+        {groups.map(({ status, entries }) => (
+          <Fragment key={status}>
+            <hr className="sg-rule" />
+            <section className="sg-prose">
+              {entries.map((entry) => <RoadmapRow key={entry.id} entry={entry} />)}
+            </section>
+          </Fragment>
+        ))}
+
+        <hr className="sg-rule" />
+        <div className="sg-actions">
+          <Button variant="primary" size="lg" onClick={() => onNavigate && onNavigate('generate')}>
+            Forge a settlement
+          </Button>
+          <span>The best way to see where this is going is to forge one.</span>
+        </div>
       </div>
-
-      <ul style={{ margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.md }}>
-        {entries.map((entry) => <RoadmapRow key={entry.id} entry={entry} />)}
-      </ul>
-
-      <div style={{
-        marginTop: SP.xl, paddingTop: SP.md, borderTop: `1px solid ${GOLD_DEEP}`,
-        display: 'flex', gap: SP.md, flexWrap: 'wrap', alignItems: 'center',
-      }}>
-        <Button variant="primary" size="lg" onClick={() => onNavigate && onNavigate('generate')}>
-          Forge a settlement
-        </Button>
-        <span style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
-          The best way to see where this is going is to forge one.
-        </span>
-      </div>
-    </Page>
+    </div>
   );
 }

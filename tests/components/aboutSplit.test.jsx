@@ -302,9 +302,12 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
     'src/components/CompendiumPanel.jsx',
     // RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): GalleryPage left this list for the site grammar's head (below).
     'src/components/SettlementsPanel.jsx',
-    'src/components/about/AboutWhatThisIs.jsx',
     'src/components/HowToUse.jsx',
   ];
+  // THE SITE GRAMMAR (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08: About ceases to use
+  // primitives/Page and PageHeader, as the legal frame did). What this Is is held instead to the
+  // grammar's head, the one writer of its h1: `.sg-head` with exactly one <h1>, no PageHeader beside it.
+  const GRAMMAR_HEAD_PAGES = ['src/components/about/AboutWhatThisIs.jsx'];
 
   it('the Gallery writes ONE head, the site grammar\'s (the owner accepted sample 5)', () => {
     const src = read('src/components/GalleryPage.jsx');
@@ -319,6 +322,22 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
     }
   });
 
+  // RE-CAST BY THE CHAIR'S RULING (the seventeenth chair, 2026-12-08, for every page composed in the grammar): the
+  // page's head is the grammar's (`.sg-head` holds exactly one h1, and the page renders no other h1), and the page
+  // does not render the shared page header.
+  it('What this Is: its head is the grammar\'s (one h1, in .sg-head, no other) and it renders no shared page header', async () => {
+    const { container } = await renderWhatThisIs();
+    const head = container.querySelector('.sg-head');
+    expect(head, 'the grammar\'s head').toBeTruthy();
+    expect(head.querySelectorAll('h1'), '.sg-head holds exactly one h1').toHaveLength(1);
+    expect(container.querySelectorAll('h1'), 'the page renders no other h1').toHaveLength(1);
+    for (const f of GRAMMAR_HEAD_PAGES) {
+      const src = read(f);
+      expect(src, `${f} renders the grammar's head`).toMatch(/className="sg-head"/);
+      expect(src, `${f} does not render the shared page header`).not.toMatch(/primitives\/PageHeader\.jsx|<PageHeader\b/); // anchored: the head is asserted present just above
+    }
+  });
+
   // THE LIVENESS ANCHOR for every source scan below (the vacuous-negative class).
   // A source-scan negative is TRUE for two reasons — the file really is free of
   // the forbidden markup, or `read(f)` drifted out from under the test (the file
@@ -329,7 +348,7 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
   // vanishes under the same drift. A hardcoded constant the renderer never emits
   // would re-introduce the vacuity one level up, so each anchor is real markup.
   const LIVE_ANCHOR = Object.freeze({
-    'src/components/about/AboutWhatThisIs.jsx': /<PageHeader\b/,
+    'src/components/about/AboutWhatThisIs.jsx': /className="sg-head"/,
     'src/components/HowToUse.jsx': /<PageHeader\b/,
     'src/components/about/CompareSection.jsx': /<h2[\s>]/,
     'src/components/howto/AboutManifesto.jsx': /<h2[\s>]/,
@@ -351,7 +370,8 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
     // The projection-as-second-truth class applied to chrome: a hand-rolled <h1>
     // beside the shared header is how a "shared" idiom quietly forks. The pages
     // may render section h2/h3; the h1 belongs to PageHeader alone.
-    for (const f of ['src/components/about/AboutWhatThisIs.jsx', 'src/components/HowToUse.jsx',
+    // What this Is writes its h1 in the grammar's head: the arm above holds it to exactly one.
+    for (const f of ['src/components/HowToUse.jsx',
       'src/components/about/CompareSection.jsx', 'src/components/howto/AboutManifesto.jsx']) {
       const src = readLive(f);
       // anchored: readLive() just proved this source renders its own PageHeader/h2 markup, so an absent <h1> is a real exclusion and not an empty read.

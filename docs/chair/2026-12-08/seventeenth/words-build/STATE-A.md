@@ -1,6 +1,6 @@
 # WORDS-BUILD A: STATE
 
-**WORDS-BUILD A3 BUILT** (see "(iv)" below for the closing sha in the commit that carries this line; both walkers green: presumed-things 43 of 43, style law 20 of 20). Two lane reds found at seating are asked of the chair, not built.
+**WORDS-BUILD A3 BUILT** (see "(iv)" below for the closing sha in the commit that carries this line; both walkers green: presumed-things 43 of 43, style law 20 of 20). The two lane reds found at seating are cured as the chair ruled them (T-40): 62fede92ad, 3101527a53.
 
 **WORDS-BUILD A3 (the second successor, session_019yED1PBA8BvBYfvM8zCpmx), seated 2026-12-08; `git rev-parse HEAD` at seating: 41a47510404003d4bf2274b4a0247ec6efd3c369 (the base the chair named).** Its work: the rows section (4) marks LEFT, in four pushes: (i) the landing with T-10a; (ii) the Gallery; (iii) the Compendium and the search descriptions; (iv) the join merged and the close. Its progress is in "WORDS-BUILD A3" just below.
 
@@ -82,7 +82,29 @@ GATES on the merged tree: `tools/gates-A.txt` with this seat's three page lists,
 
 BOTH WALKERS BY NAME on 29aff29f3f: `presumedThings.walker` 43 passed of 43 (the join's `PlaceInRegionCard.jsx` red left with the join); `styleLaw.walker` 20 passed of 20. No STOP row of either.
 
-STILL ASKED OF THE CHAIR (not built): the two lane reds at the head of this section.
+STILL ASKED OF THE CHAIR at the close: the two lane reds at the head of this section (ruled as T-40 after the close; see (v)).
+
+### (v) T-40, the chair's rulings on the two lane reds (its message of 19:20 UTC, read at 19:54 UTC after the close)
+
+(1) `welcomeJourney`: BUILT 62fede92ad, CONFIRMED (executed). The arm held that the two "Read on" signposts (`landing.forge.readOn` "Read on: the voice", `landing.commons.readOn` "Read on: set out") were real buttons; RULED-1 L7 cut both with their controls (d68591937d). The named map drops both (the ruling names `forgeReadOn`; `commonsReadOn` left with the same row, so it goes too); the arm now holds both keys undefined and no button whose name begins "Read on". No other arm walks the page through the cut controls. Before: 4 tests, 1 failed; after: 4 passed. Plant: `readOn: 'Read on: the voice'` put back under `forge` in `src/copy/landing.js` reds it (1 of 4); restored, sha256 equal (7bbb7eabe000343c).
+
+(2) `presumptionClasses`: THE MEASURE, before the edit (`node docs/chair/2026-12-08/seventeenth/words-build/tools/literals-4w.mjs src/components/GenerateWizard.jsx`): 7 literals of four words or more, all in the component `GenerateWizard`, which mounts in one place only (`src/AppViews.jsx:160`, `view === 'generate'`, the /create page):
+
+| Line | Literal | Where it prints |
+|---|---|---|
+| 349 | A save was interrupted | the interrupted-save note's rubric, on /create |
+| 570 | Laying out the settlement dossier… | the wizard's loading fallback while the draft's dossier chunk loads, on /create (the wizard's frame, not the dossier's text) |
+| 621 | This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again. | the leave dialog's body, on /create |
+| 622 | Discard and start new | the leave dialog's button, on /create |
+| 622 | Discard and go back | the leave dialog's button, on /create |
+| 659 | Or start a new settlement | the "start another" block, on /create |
+| 662 | Pick a mode to forge another. | the same block, on /create |
+
+None prints on a town's page (the dossier's own text, a shared town, a public frame): no STOP. The register's door before: `node scripts/presumption-classes-door.mjs --check` exit 1, "hits 1773 · banked 1772 · fresh 1 · stale 0 · ceiling 1772" (the fresh hit: the A9 line, goods, e74149a73c8d79e7). Gates before, by name (the walker; `presumedThings.walker`; the readers of the rule book under `tests` and `scripts`: `tests/domain/bar6CultureLines.test.js`, `tests/domain/bar6SeamDesks.test.js`, `scripts/presumption-classes-door.mjs`): 4 files, 88 tests, 1 failed (the walker's no-new-line arm, the A9 line).
+
+(2) BUILT 3101527a53, CONFIRMED (executed): `src/components/GenerateWizard.jsx` joins `NOT_PAGE` in `tests/lint/presumptionClasses.shared.mjs` (after `ConfigurationPanel.jsx`) with the reason "the generation form: the wizard's own chrome (the seventeenth chair's ruling T-40, 2026-12-08)"; the walker's length pin 21 to 22 with the ruling named in its comment; the `notPage` arm gains the file as true. No row banked; the register file untouched. Door after: `--check` exit 0, "hits 1772 · banked 1772 · fresh 0 · stale 0 · ceiling 1772". Gates after, the same four files: 88 passed of 88. Plant: the new row removed reds the walker on the wizard's sentence (no-new-line arm, the A9 line) and on the scope arm's length pin, 2 of 17; restored, sha256 equal (a408270eb9c0c4fe).
+
+THE OWNER'S LIST, T-40 (his veto): the two "Read on" links are gone from the landing (already row L7; the test now holds them gone). The generation wizard (`GenerateWizard.jsx`) is ruled no town page for the presumption walker, under BG1 for that one rule.
 
 **WORDS-BUILD A3 BUILT** (every row section (4) marked LEFT, and T-10a): the landing e6ac990e7c, the Gallery aa686f9a45, the Compendium and the search descriptions e956a2e8f4, the join merged 29aff29f3f. Words of the changed lines (the owner's lists above, PLAUSIBLE count): 162 before, 149 after across the 13 rows. The proof tool of REBUILD-GUARD 1 was not on this tree: no picture, no page count.
 

@@ -27,7 +27,8 @@
  */
 
 export const footer = {
-  antiAi:   'Simulated, not AI-generated.',
+  // RULED-1 row F (RULE B): the mark says how a town is made, nothing about AI.
+  antiAi:   'Simulated from constraints.',
   about:    'About',
   // The Practical Guide (/about/guide) and the public roadmap (/roadmap) had ZERO
   // inbound links outside the route registry: reachable only by typing the URL or
@@ -40,7 +41,7 @@ export const footer = {
   terms:    'Terms',
   refunds:  'Refunds',
   contact:  'Feedback & support',
-  copyright: '© {year} SettlementForge',
+  copyright: '© {year} SettlementForge.',
 };
 // DELETED 2026-09-18 with the orphan-route sweep: `tagline`, `compendium`,
 // `gallery` and `discord` were resolved by nothing. This module is EAGER (the
