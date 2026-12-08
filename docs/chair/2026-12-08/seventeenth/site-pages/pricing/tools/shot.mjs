@@ -1,4 +1,5 @@
-// shot.mjs <workdir> <out-prefix>: the plan table of /pricing at 1440 and 390, on the e2e build (anon).
+// shot.mjs <workdir> <out-prefix> [selector] [text]: one element of /pricing at 1440 and 390, on the e2e build (anon):
+// the first match of the selector (default the plan table) whose text holds the given text, if one is given.
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
@@ -6,7 +7,7 @@ import { createRequire } from 'node:module';
 const ROOT = '/home/user/settlement-engine';
 const { prepare, settle, loadEverything, bringToRest, makeSettlement } = await import(ROOT + '/e2e/support/pageProof.js');
 const { chromium } = createRequire(ROOT + '/package.json')('playwright');
-const [work, outPrefix] = process.argv.slice(2);
+const [work, outPrefix, sel = 'table.pr-plans', has = ''] = process.argv.slice(2);
 const dist = join(work, 'e2e');
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const server = createServer((req, res) => {
@@ -29,10 +30,10 @@ for (const w of [1440, 390]) {
   // The picture is of the table alone: a bar fixed to the viewport (the phone's tab bar, the scroll buttons)
   // would be drawn over it in a full-page shot, so fixed elements are hidden for the shot.
   await page.evaluate(() => { for (const el of document.querySelectorAll('body *')) { if (getComputedStyle(el).position === 'fixed') el.style.visibility = 'hidden'; } });
-  const box = await page.evaluate(() => {
-    const t = document.querySelector('table.pr-plans'); const r = t.getBoundingClientRect();
+  const box = await page.evaluate(([sel, has]) => {
+    const t = [...document.querySelectorAll(sel)].find((el) => el.textContent.includes(has)); const r = t.getBoundingClientRect();
     return { x: Math.max(0, r.left - 16), y: r.top + window.scrollY - 16, width: Math.min(document.documentElement.clientWidth, r.width + 32), height: r.height + 32 };
-  });
+  }, [sel, has]);
   await page.screenshot({ path: `${outPrefix}-${w}.png`, clip: box, fullPage: true, animations: 'disabled', caret: 'hide' });
   console.log(w, JSON.stringify(box));
   await ctx.close();
