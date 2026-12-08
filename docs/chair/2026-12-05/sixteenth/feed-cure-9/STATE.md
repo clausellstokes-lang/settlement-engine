@@ -55,3 +55,16 @@ literal standing twice in one file is one hit there; an OCCURRENCE here is one l
 (1) every hit at the new path has the same whole literal under the same thing at the old path before: holds. (2) per thing
 the occurrences across the two files are equal before and after: holds for every thing (academy 2 -> 2). The one count that
 rises is academy's HITS, 1 -> 2, which is the ruled row 11 -> 12 (the owner told, his to veto). No rise by occurrence.
+
+## ARM (v) OF `tests/security/presenceFlagsShownHouses.test.js`: BUILT (a0dd8fba2; CONFIRMED; 2026-12-08 19:15 UTC)
+| step | proof |
+|---|---|
+| the fault (T-15 point 4) | (v) looped over `hidesAHouse()` alone and asserted no count. MEASURED FIRST (plant worktree at cf57e3741): the plant that writes the players' roster back onto the owner's record (`playersRecordAtRest.js`: `if (settlement) settlement.institutions = page.institutions;`) empties that set; the presence test then reads 2 red of 7, (ii) births and (vi); (v) GREEN |
+| the cure | (v) reads EVERY birth of the corpus (`TOWNS`, 25) and asserts `read === CORPUS.length`; the header's (v) line says so. Title unchanged, so #193's entry still names it. eslint clean |
+| on every birth | 7 of 7 green: on all 25 births the deep-frozen owner's record does not move and the players' record is the same. NO FIND |
+| the plant against the cured arm (plant worktree, restored by sha256 1cc66ee0f8adee80) | 3 red of 7: (ii) births, (vi), and (v) BY NAME with 25 of 25 births (`TypeError: Cannot assign to read only property 'institutions'`) |
+| in the sweep | entry #211, `check_caught "feed-cure-9/the record at rest writes the players' roster back onto the owner's record"`, expected title (v); its target already in `MUTATED_FILES`; manifest row `meta:feed-cure-9-roster-back` added after #193's (the diff of the sweep and the manifest: added lines only). Run once by `tools/sweepOne.mjs` (FEED-CURE 8's), with #193 beside it on the new (v): 2 CAUGHT, exit 0, tree clean |
+| the manifest test | 9 of 10: the totality arm red on the same two files as at FEED-CURE 8's tip (`figurelessRosterReadsEmpty`, `incomeMixFollowsPrintedShares`, the figures lane's, their rows on the join); every other arm green |
+
+Note on the pushes: `git push origin lane/feed-cure-2026-12-06` for unit (c) printed `51246173a..cf57e3741`, but the remote
+read a0dd8fba2 right after (this unit's commit, made while that push's hook ran). Every commit on the remote is this seat's.
