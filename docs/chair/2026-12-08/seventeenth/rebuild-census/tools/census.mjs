@@ -45,9 +45,16 @@ export const LEFT_OUT = Object.freeze({
 
 /**
  * THE READING PAGES (T-38 (2)): on these, every paragraph and list item of the page's body is reading
- * text, whatever its length. A listed set, by page id (STATE.md, "the wave-2 classes").
+ * text, whatever its length. A listed set, by page id (STATE.md, "the wave-2 classes"); the chair's T-41
+ * (2026-12-08) ruled the list: a Compendium entry is NOT a reading page (its text is working text).
  */
-export const READING_PAGES = new Set(['about', 'guide', 'roadmap', 'founders', 'first-hundred', 'terms', 'refunds', 'privacy', 'covenant', 'bounty', 'compendium-entry']);
+export const READING_PAGES = new Set(['about', 'guide', 'roadmap', 'founders', 'first-hundred', 'terms', 'refunds', 'privacy', 'covenant', 'bounty']);
+
+/**
+ * THE WORKING PAGES (the chair's T-41, 2026-12-08): a page where a visitor works. On these, every
+ * paragraph, list item and definition of the body is WORKING text (floor 14), whatever its length.
+ */
+export const WORKING_PAGES = new Set(['compendium-entry']);
 
 /** The dossier's own directories and files (house/MEASURES.md :: 92-95, MEAS:85-90). */
 export const DOSSIER_DIRS = ['dossier', 'settlement', 'settlementDetail', 'new', 'edit', 'interior', 'tableLedger', 'townMap', 'session', 'map', 'region', 'auspice', 'temperament'];
@@ -67,6 +74,7 @@ export function isDossierFile(rel) {
  */
 export function collectRuns(opts = {}) {
   const readingPage = !!(opts && opts.reading);
+  const workingPage = !!(opts && opts.working);
   const main = document.querySelector('main#main-content') || document.querySelector('main');
   const cs = (el) => getComputedStyle(el);
   const hiddenCache = new Map();
@@ -150,6 +158,9 @@ export function collectRuns(opts = {}) {
     if (isMark(el, text)) return 'mark';
     // On a reading page every paragraph and list item of the body is reading text, whatever its length.
     if (readingPage && inMain && el.closest('p,li,[role=listitem],dd,blockquote,figcaption')) return 'reading';
+    // On a working page (T-41) every paragraph, list item and definition of the body is working text,
+    // and so is a run in a block of 80 characters or more.
+    if (workingPage && inMain && (el.closest('p,li,[role=listitem],dd,dt,blockquote,figcaption') || collapse(blockOf(el).innerText).length >= 80)) return 'working';
     if (el.closest('[role=tab],[role=menuitem],[role=menuitemradio],[role=menuitemcheckbox],[role=option],option,label,legend,td,[role=cell],[role=gridcell],[role=row],dt,form,fieldset')) return 'working';
     for (let e = el; e && e !== document.body; e = e.parentElement) if (e.id && described.has(e.id)) return 'working';
     // The rows of a list or a table that a person reads are working text, with list markup or without.
@@ -240,7 +251,7 @@ export async function runPages(o, servers, tree, onPage) {
       try {
         await prepare(page, p, st, key, ['127.0.0.1', 'localhost']);
         await bringStill(page, p, servers[p.server].url);
-        const runs = await page.evaluate(collectRuns, { reading: READING_PAGES.has(p.id) });
+        const runs = await page.evaluate(collectRuns, { reading: READING_PAGES.has(p.id), working: WORKING_PAGES.has(p.id) });
         const extra = onPage ? await onPage(page, runs, w) : {};
         writeFileSync(join(out, `${key}.json`), JSON.stringify({ id: p.id, width: w, path: p.path, who: p.who, door: p.door || null, runs, ...extra }) + '\n');
         log(`${key.padEnd(34)} ${String(runs.length).padStart(5)} runs ${String(runs.filter((r) => r.size < FLOOR).length).padStart(5)} under ${FLOOR}`);

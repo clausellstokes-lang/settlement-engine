@@ -29,7 +29,9 @@
  * Options: --run <dir> reads a census take already made at 1440 instead of taking one; --only id,id
  * holds those pages alone; --baseline <file> another baseline (the plants); --tree <dir> the tree the
  * trace reads (default .); --no-trace names the new runs without their source line; lower --admit id,id
- * records pages new to the list as they stand; lower --init writes the first baseline.
+ * records pages new to the list as they stand; lower --init writes the first baseline; lower --record id
+ * --ruling <the chair's ruling> records ONE page again as it stands, when a ruling has moved its runs
+ * between classes (the ruling is written into the baseline's record of such recordings).
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -153,6 +155,17 @@ async function lower(o) {
     writeBaselineFile(file, meas.pages);
     log(`WROTE the first baseline: ${Object.keys(meas.pages).length} pages`); return 0;
   }
+  if (o.record) {
+    const id = String(o.record);
+    if (!o.ruling || o.ruling === true || String(o.ruling).length < 8) { log('REFUSED: --record needs --ruling <the ruling that moved the page\'s classes>'); return 1; }
+    if (!only || only.size !== 1 || !only.has(id)) { log('REFUSED: --record takes one page, and --only must name that page alone'); return 1; }
+    if (!base.pages[id] || !meas.pages[id]) { log(`REFUSED: ${id} is not in both the baseline and the take`); return 1; }
+    const before = base.pages[id];
+    writeBaselineFile(file, { ...base.pages, [id]: meas.pages[id] }, [...(base.recorded || []), { page: id, ruling: String(o.ruling), at: new Date().toISOString().slice(0, 10) }]);
+    const fig = (by) => CLASSES.filter((c) => by[c]).map((c) => `${c} ${by[c].n}`).join(', ') || 'none';
+    log(`RECORDED AGAIN ${id} by "${o.ruling}": before ${fig(before)}; after ${fig(meas.pages[id])}`);
+    return 0;
+  }
   const admit = new Set(o.admit ? String(o.admit).split(',') : []);
   const { rises, falls } = compare(base, meas, only);
   const refused = rises.filter((r) => !(r.newPage && admit.has(r.id)));
@@ -162,18 +175,18 @@ async function lower(o) {
   }
   const pages = { ...base.pages };
   for (const id of Object.keys(meas.pages)) pages[id] = meas.pages[id];
-  writeBaselineFile(file, pages);
+  writeBaselineFile(file, pages, base.recorded);
   log(`LOWERED: ${falls.length} figure(s) fell${admit.size ? `; admitted ${[...admit].join(', ')}` : ''}`);
   return 0;
 }
 
-function writeBaselineFile(file, pages) {
+function writeBaselineFile(file, pages, recorded = []) {
   const sorted = Object.fromEntries(Object.keys(pages).sort().map((k) => [k, pages[k]]));
   const totals = {};
   for (const by of Object.values(sorted)) for (const [c, v] of Object.entries(by)) totals[c] = (totals[c] || 0) + v.n;
   writeFileSync(file, `${JSON.stringify({
     about: 'typeFloor.guard.mjs: runs under their class floor at 1440, page by page and class by class. WRITTEN ONLY BY THE DOOR (lower); a hand edit reds the check.',
-    width: WIDTH, floors: FLOORS, totals, digest: digestOf(sorted), pages: sorted,
+    width: WIDTH, floors: FLOORS, totals, ...(recorded.length ? { recorded } : {}), digest: digestOf(sorted), pages: sorted,
   })}\n`);
 }
 
