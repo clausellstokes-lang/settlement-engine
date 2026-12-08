@@ -113,7 +113,7 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
   // Non-default enum picks — the user explicitly chose these rather than letting
   // the simulator roll them, so they count as deliberate steering.
   const nonDefaultEnums = [
-    ['Tier',        config.settType],
+    ['Size',        config.settType],
     ['Tradition',   config.culture],
     ['Trade route', config.tradeRouteAccess],
     ['Threat',      config.monsterThreat],
@@ -129,7 +129,7 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
 
   return {
     facts: [
-      { label: 'Tier',        value: humanize(config.settType) },
+      { label: 'Size',        value: humanize(config.settType) },
       { label: 'Tradition',   value: humanize(config.culture) },
       { label: 'Themes',      value: humanize(config.contentProfile || 'grounded') },
       { label: 'Trade route', value: humanize(config.tradeRouteAccess) },
@@ -197,7 +197,7 @@ export default function WizardCloseout() {
         {/* Keyword-first eyebrow demoted; the readiness verb is chrome, not the
             scannable content. */}
         <span style={{ fontSize: FS.sm, color: BODY, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-          Ready to generate
+          Your settings
         </span>
       </div>
 
@@ -230,7 +230,7 @@ export default function WizardCloseout() {
               // Deviated only via non-default enum picks (e.g. a fixed Tier);
               // those are the chips below — name the steering plainly here.
               <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 400, color: BODY }}>
-                Generating from your chosen foundations below.
+                Forging from your chosen foundations below.
               </span>
             )}
           </div>

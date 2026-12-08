@@ -123,12 +123,12 @@ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx
   });
 });
 
-describe("the FAQ's answer on cancelling (PricingBands.jsx; the chair's T-4 (d) as corrected, class W)", () => {
-  // TODAY'S ANSWER, word for word (copy/pricingPage.js band5.items[0].a), its two figures from config.
+describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-4 PR5 as ruled in T-29)", () => {
+  // TODAY'S ANSWER, word for word (copy/pricingPage.js band5.items[0].a), its two figures from config. PR5 cut the
+  // sentence the Realm's door used to withhold, in every state of the doors, so the answer is one text everywhere and
+  // CLOSED_FAQ_SENTENCES holds none (its mechanism kept for the next sentence that says a closed thing runs).
   const FILLED = (s) => s.replace('{freeSaves}', String(FREE_SAVE_LIMIT)).replace('{retentionMonths}', String(RETENTION_MONTHS));
-  const LAST = 'Canceling stops the living simulation service, never your ownership of what you exported.';
-  const TODAY = FILLED('Exports you bought are yours. Downloaded artifacts survive anything we do. Your Library keeps the free tier’s {freeSaves} saves active; settlements beyond that stay retrievable for {retentionMonths} months after downgrade (export them or re-subscribe), then they are removed. ' + LAST);
-  const WITHOUT_LAST = TODAY.slice(0, TODAY.length - LAST.length - 1);
+  const TODAY = FILLED('When a subscription ends, the free tier’s {freeSaves} saves stay active. The rest can be exported or deleted for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.');
   const Q = 'What happens to my worlds if I cancel?';
   const answerOf = (q) => [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === q)?.querySelector('p');
   /** Every other answer, as the copy fills it: the cure touches none of them. */
@@ -139,23 +139,22 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; the chair's T-4 (d) 
     }
   };
 
-  test('the copy still holds the sentence, after a space, in the answer to that question (the key follows the words)', () => {
+  test('the copy holds PR5\'s answer, and the table withholds nothing (it holds no sentence today)', () => {
     const item = tp('band5.items').find((i) => i.q === Q);
     expect(FILLED(item.a)).toBe(TODAY);
-    expect(Object.keys(CLOSED_FAQ_SENTENCES || {})).toEqual([LAST]);
-    expect(CLOSED_FAQ_SENTENCES[LAST]).toEqual([DOOR.REALM]);
-    expect(item.a.endsWith(` ${LAST}`)).toBe(true);
+    expect(Object.keys(CLOSED_FAQ_SENTENCES || {})).toEqual([]);
   });
 
-  test("every door closed: the last sentence is not rendered; the rest of the answer stands, no mark", () => {
+  test("every door closed: the answer is PR5's, whole, and names no living simulation; no mark", () => {
     render(<PricingFaq />);
-    expect(answerOf(Q).textContent).toBe(WITHOUT_LAST);
-    expectAbsentWithAnchor(document.body.textContent, 'living simulation service', 'then they are removed.', 'the FAQ answer, Realm closed');
+    expect(answerOf(Q).textContent).toBe(TODAY);
+    // A sentence naming the living simulation that came back into this answer with the Realm closed reds here.
+    expectAbsentWithAnchor(answerOf(Q).textContent, 'living simulation', 'then removed.', 'the FAQ answer, Realm closed');
     expect(marks()).toEqual([]);
     othersRead();
   });
 
-  test("the Realm's door opened, every other door closed: the answer is byte for byte today's", () => {
+  test("the Realm's door opened, every other door closed: the same answer", () => {
     H.open = [DOOR.REALM];
     render(<PricingFaq />);
     expect(answerOf(Q).textContent).toBe(TODAY);
@@ -163,7 +162,7 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; the chair's T-4 (d) 
     othersRead();
   });
 
-  test('every door opened by the double: the answer is byte for byte today\'s', () => {
+  test('every door opened by the double: the same answer', () => {
     ALL_OPEN();
     render(<PricingFaq />);
     expect(answerOf(Q).textContent).toBe(TODAY);
@@ -255,7 +254,7 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     const [line] = marks(closer);
     expect(marks(closer)).toHaveLength(1);
     expect(line.style.color).toBe('rgb(217, 181, 102)');
-    expect(line.parentElement.textContent).toBe('Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import.Under development');
+    expect(line.parentElement.textContent).toBe('Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content.Under development');
     expect(line.nextSibling).toBeNull();
     expect(marks().length).toBe(3);
   });
@@ -281,12 +280,12 @@ describe("row 39 — the price page's search description (seo.js)", () => {
   test('door closed: the clause that sells the Realm is withheld', async () => {
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Generate and save settlements for free, or unlock AI narration.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock AI narration.');
   });
   test('door opened by the double: the description as it read', async () => {
     H.open = [DOOR.REALM];
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Generate and save settlements for free, or unlock the Realm, AI narration, and cross-settlement simulation.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock the Realm, AI narration, and cross-settlement simulation.');
   });
 });

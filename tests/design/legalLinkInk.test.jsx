@@ -26,7 +26,9 @@ const PAGES = [
   // Privacy 22b8bb90…d834. Terms re-pinned at the fourth join (JOINER 11, 2026-12-08) for ONE character, the chair's
   // apostrophe rule (one kind on the legal pages, the curly one): "within your plan's limits" -> "plan’s". Before: c2851136…ba53.
   ['Terms', TermsPage, '18e0c1b46f904e5c47798b60c825a04ddcee18ebaac230385ed91192ccf9ba00'],
-  ['Privacy', PrivacyPage, '2206269a845ed3ff2b444eadc653ec5061855fc1cd02f9d0ecc55cda767c8bee'],
+  // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
+  // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
+  ['Privacy', PrivacyPage, 'bafdeb5d014eb455972a79cc970bf8ddd33852d25f8d04e1cfbeced1f250cc45'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

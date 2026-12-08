@@ -186,7 +186,7 @@ export default function GalleryDetail({
             Your gallery listing
           </div>
           <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-            This is your published settlement. Edit the listing details (image, description, tags, DM-private visibility) or remove it from the gallery. The public dossier always reflects your current saved settlement.
+            This is your published settlement. Edit the listing details (image, description, tags, DM-private visibility) or remove it from the gallery.
           </p>
           {/* The listing editor (image crop, description, tags, visibility) is a
               full authoring form, so on mobile it defers to desktop. The public

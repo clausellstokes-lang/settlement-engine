@@ -23,7 +23,7 @@ import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 const KLASS_COLOR = { canon: '#8b1a1a', macro: '#3a1a7a', mechanical: '#6b5340' };
 const KLASS_MEANING = {
-  canon: 'writes to your world’s canon (the receipt-bearing, undoable core)',
+  canon: 'writes to your world’s canon',
   macro: 'orchestrates a batch of changes as one intent',
   mechanical: 'moves store or view state without touching canon',
 };
@@ -62,16 +62,16 @@ export function OperationsHub() {
     <div id="operations" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
       <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.65, margin: '0 0 10px', fontFamily: sans, maxWidth: '40em' }}>
         This is every operation the engine can perform: the complete list of ways your world can
-        change. It is the proof behind the covenant: canon changes flow only through these named
-        operations, each carrying the receipt it leaves and whether it can be undone.
+        change. Each shows its class and whether it can be undone. Show keys adds its scope and the
+        receipt it leaves.
       </p>
       <div style={{ borderLeft: `3px solid ${GOLD}`, paddingLeft: 12, margin: '0 0 12px', maxWidth: '40em' }}>
         <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: 0, fontFamily: sans }}>
-          The AI never appears in this list as an author. It works in three stages: an analyst
+          The AI works in three stages: an analyst
           <strong style={{ color: INK }}> reads </strong> the state, a compiler
           <strong style={{ color: INK }}> proposes </strong> a plan or prose, and only the
           deterministic engine <strong style={{ color: INK }}> writes</strong>, through these
-          operations. Read, propose, write: the model narrates, it never decides.
+          operations. Read, propose, write.
         </p>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 12 }}>
@@ -148,7 +148,7 @@ export function SystemsHub() {
     <div id="living-world" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
       <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: '0 0 14px', fontFamily: sans, maxWidth: '40em' }}>
         {/* The living world runs on the closed Realm (lib/underDevelopment.js): the mark at the sentence's end. */}
-        The generator builds a town in seconds; the living world then runs the region for years.
+        A settlement is forged; the living world then runs its region for years.
         <UnderDevelopmentMark doors={DOOR.REALM} />{' '}
         These systems wake once a campaign advances. Each is opt-in and off by default. A
         non-campaign save stays byte-identical.

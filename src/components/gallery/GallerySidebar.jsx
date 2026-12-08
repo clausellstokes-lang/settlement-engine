@@ -78,7 +78,7 @@ function FilterBody({ filters, onToggleArray, onToggleBool, isSignedIn }) {
         </SidebarSection>
       )}
       {!filters.mine && !filters.unlistedMine && (<>
-      <SidebarSection title="Tier" count={filters.tier?.length || 0}>
+      <SidebarSection title="Size" count={filters.tier?.length || 0}>
         <FilterChips options={TIER_OPTIONS} value={filters.tier} onToggle={option => onToggleArray('tier', option)} />
       </SidebarSection>
       <SidebarSection title="Terrain" count={filters.terrain?.length || 0}>

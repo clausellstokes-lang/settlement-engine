@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           Telemetry never includes your private campaign text, NPC secrets, or
           personal notes. What you save to your account is stored so that you can
           open it again. When you use an AI feature, the content it works on is
-          sent to the AI provider that writes the result. The research tier captures a settlement's structure and its
+          sent to the AI provider that writes the result. The research tier captures a settlement’s structure and its
           seed, never your own names, prose, or secrets. Generation seeds and private configuration are
           not shown on shared or gallery pages. We do not sell your
           personal data; if you opt in to anonymous market research, aggregate
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
           signing in (confirming your address, a sign-in link, a password reset)
           may record whether they were opened. Message receipts may be created when a notice reaches Account Messages or its
           email courier. An in-product read is recorded only when you open that
-          message's detail. These are service records, not product analytics.
+          message’s detail. These are service records, not product analytics.
           Message bodies never enter analytics.
         </LegalP>
       </LegalSection>
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           Crash reports are separate: when the app fails it sends the error, the
-          page's address, your browser's name and the settlement's seed, and a
+          page’s address, your browser’s name and the settlement’s seed, and a
           hashed IP address is kept with it for 30 days.
         </LegalP>
       </LegalSection>
@@ -100,14 +100,14 @@ export default function PrivacyPage() {
         <LegalP>
           Purchases and subscriptions are processed by Stripe. Your card details
           go to Stripe, not to us. We store the record of what you bought, the
-          entitlement it granted, and the ids that link your account to Stripe's
+          entitlement it granted, and the ids that link your account to Stripe’s
           records, so we can honor it.
         </LegalP>
       </LegalSection>
 
       <LegalSection heading="Cookies and local storage" id="privacy-cookies">
         <LegalP>
-          Our analytics are cookieless. We use your browser's local storage to
+          Our analytics are cookieless. We use your browser’s local storage to
           keep you signed in, to remember settings such as your telemetry
           choices, to hold work you have not saved to an account, and to keep a
           random device token with the usage events waiting to be sent. When you are signed in, your consent settings are also mirrored
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
           remain as operator records without a receipt tied to you.
         </LegalP>
         <LegalP>
-          If a paid plan lapses, the free tier's {FREE_SAVE_LIMIT} saves stay active and
+          If a paid plan lapses, the free tier’s {FREE_SAVE_LIMIT} saves stay active and
           the rest enter a three-month retention window. Export or delete them during
           that window, or resubscribe to keep them; when the window ends they are
           permanently cleared. A settlement whose PDF you bought is kept.

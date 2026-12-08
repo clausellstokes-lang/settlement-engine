@@ -24,6 +24,11 @@
  * live value by identity and by key).
  */
 import { describe, test, expect, afterEach, beforeEach, beforeAll, vi } from 'vitest';
+// The custom content page is closed (src/lib/underDevelopment.js). This file pins its pages as they are
+// with it opened, by the shared helper (tests/helpers/openDoors.js); every assertion is held. The closed
+// page is held by tests/components/doorsCuresShownTraditions.test.jsx.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
 import { render, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 

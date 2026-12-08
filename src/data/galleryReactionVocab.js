@@ -7,8 +7,8 @@
  * is the separate, already-shipped comments surface; anything beyond it stays
  * deferred post-launch per the standing ruling).
  *
- * The LABELS are the owner-approved wording VERBATIM — do not editorialize,
- * re-case, or "fix" them. The KEYS are the storage identity: they appear in
+ * The LABELS are the owner's wording VERBATIM (reworded by RULED-1 G2, 2026-12-08,
+ * under his veto) — do not editorialize, re-case, or "fix" them. The KEYS are the storage identity: they appear in
  * the gallery_reactions.reaction_key CHECK constraint AND the
  * toggle_gallery_reaction vocabulary guard (supabase/migrations/
  * 145_gallery_reactions.sql). tests/data/galleryReactionVocab.test.js pins all
@@ -19,12 +19,12 @@
  */
 
 export const REACTION_VOCAB = Object.freeze([
-  Object.freeze({ key: 'worth_walking',   label: 'A world worth walking' }),
-  Object.freeze({ key: 'finely_wrought',  label: 'Finely wrought' }),
-  Object.freeze({ key: 'steeped_history', label: 'Steeped in history' }),
+  Object.freeze({ key: 'worth_walking',   label: 'Worth exploring' }),
+  Object.freeze({ key: 'finely_wrought',  label: 'Well made' }),
+  Object.freeze({ key: 'steeped_history', label: 'Good history' }),
   Object.freeze({ key: 'run_campaign',    label: "I'd run a campaign here" }),
-  Object.freeze({ key: 'map_speaks',      label: 'The map speaks' }),
-  Object.freeze({ key: 'true_to_life',    label: 'True to life' }),
+  Object.freeze({ key: 'map_speaks',      label: 'Good map' }),
+  Object.freeze({ key: 'true_to_life',    label: 'Believable' }),
 ]);
 
 /** The key set, frozen, for clamps and membership checks. */
