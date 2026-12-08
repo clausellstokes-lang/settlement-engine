@@ -1,12 +1,13 @@
-# Lane B's words, old beside new: About, the Guide, the Roadmap, the Founders’ Hall and sign in
+# Lane B's words, old beside new: About, the Guide, the Roadmap, the Founders’ Hall, sign in, the legal pages’ labels
 
-Pages: About, the Guide, the Roadmap, the Founders’ Hall and the sign-in form in this push. The two legal pages’ labels, and the retired /covenant and /bounty pages follow in later pushes.
+Pages: About, the Guide, the Roadmap, the Founders’ Hall, the sign-in form and the labels of Terms and Privacy in this push. The retired /covenant and /bounty pages follow in the next push.
 Compares: 1aeee92d6a (the base) with 7e8993ff8f (lane B’s tip).
 About: 56 rows: 31 changed, 20 cut, 5 new, 0 moved. Printed words on About, signed out, as the builder measured them: 2,779 before, 1,578 after.
 The Guide: 80 rows: 13 cut, 66 changed, 1 new, 0 moved. Printed words on the Guide, signed out, as the builder measured them on its own branch from an earlier base (e5ce0621e7), before its last ten Guide rows: 2,324 before, 2,013 after; not measured at these two commits.
 The Roadmap: 4 rows: 2 cut, 2 changed, 0 moved. Printed words: not measured by the builder.
 The Founders’ Hall: 8 rows: 7 changed, 1 cut, 0 moved. Printed words: not measured by the builder.
 Sign in: 11 rows: 9 changed, 1 new, 1 cut, 0 moved. Printed words: not measured at the page; by the builder’s count of the changed lines alone, 5 fewer on /signin.
+Terms: 1 row: 1 changed, 0 moved. Privacy: 1 row: 1 changed, 0 moved. Labels only; the legal text’s sentences are in their own list.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-B-CUTS.md under the same id.
 
@@ -794,6 +795,25 @@ OLD: “Forgot your password?”
 The form’s own “Forgot password?” stands.
 CUT · S13 · wave 1
 
+## Terms (legal)
+
+The page at /terms. Only its labels are here; its ruled sentences (T2, T4, L1, L5) are in the list of the legal text. Its tab’s title, “Terms of Service”, and its section headings are the same at both commits.
+
+The words of the links in the second paragraph under “Your content”
+OLD: “Portability Covenant”
+NEW: “Account page; Privacy page”
+One link that led to /covenant becomes two, to the Account page and to the Privacy page; the sentence around them is L1, in the list of the legal text.
+CHANGED · L1 (its links) · legal
+
+## Privacy (legal)
+
+The page at /privacy. Only its labels are here; its ruled sentences (P6, P12, L7h) are in the list of the legal text. Its tab’s title, “Privacy Policy”, and its section headings are the same at both commits.
+
+The description search engines show under the page’s link
+OLD: “The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-out, and how to request deletion.”
+NEW: “The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-in, and how to request deletion.”
+CHANGED · S2 · legal
+
 ## Ruled and not yet built (About)
 
 The search description of About (H2: “Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.”): left as it stands, listed for the owner because it says who made the site.
@@ -820,3 +840,7 @@ HC0 (the heading of the Hall’s covenant section, “The covenant” to “The 
 
 S23 (“Remembered it? Back to Sign In” on the reset page, cut), S24 (the reset page’s line, “a secure link” to “a link”) and S27 (the new-password error’s “Request a fresh one.”): not built; a plain defect’s fix on another lane already changed each line (they now read “Remembered it? Back to sign in”, “We will email you a reset link to set a new password.” and “… The reset link may have expired. Request a new one.”), so the ruled old words no longer stand.
 S9 (the form’s placeholders, cut), S21 (“Back to sign in”), S28 and S30 (“a new link”, “a new one”) and S29 (“Go to sign in”): already as ruled at the base, by the same lane’s fix; nothing to build.
+
+## Ruled and not yet built (the legal pages’ labels)
+
+The notice at the top of Terms and of Privacy still reads “Last updated 2026-08-02.” over the changed text, and the policy’s version stays 2: the new date and version 3 are left for the owner’s signing.

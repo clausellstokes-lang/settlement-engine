@@ -24,3 +24,7 @@ HC0 (the heading of the Hall’s covenant section, “The covenant” to “The 
 
 S23 (“Remembered it? Back to Sign In” on the reset page, cut), S24 (the reset page’s line, “a secure link” to “a link”) and S27 (the new-password error’s “Request a fresh one.”): not built; a plain defect’s fix on another lane already changed each line (they now read “Remembered it? Back to sign in”, “We will email you a reset link to set a new password.” and “… The reset link may have expired. Request a new one.”), so the ruled old words no longer stand.
 S9 (the form’s placeholders, cut), S21 (“Back to sign in”), S28 and S30 (“a new link”, “a new one”) and S29 (“Go to sign in”): already as ruled at the base, by the same lane’s fix; nothing to build.
+
+## Ruled and not yet built (the legal pages’ labels)
+
+The notice at the top of Terms and of Privacy still reads “Last updated 2026-08-02.” over the changed text, and the policy’s version stays 2: the new date and version 3 are left for the owner’s signing.

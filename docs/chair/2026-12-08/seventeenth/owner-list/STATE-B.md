@@ -72,8 +72,15 @@ with "(" unquoted: what printed there was the sign-in service's own message, not
 HAND rows). S34 is split by the error line's cases (AuthPanel.jsx signInErrorLine at the tip); T-29 is NEW with the
 service's "Email not confirmed" in its note. S15's new "or" is set by hand (one word, an extractor gap). Register and
 recovery change no words of lane B; S23/S24/S27 (MOVED) and S9/S21/S28/S29/S30 (standing) are in the tail.
-LEFT: Terms and Privacy (legal labels only); /covenant and /bounty.
+DONE: Terms and Privacy, the labels only (Terms 1 changed: the links of L1, "Portability Covenant" to "Account page"
+and "Privacy page"; Privacy 1 changed: S2, the search description), pushed by B3. Their ruled sentences (k449 to k466,
+k470, k471: T2, T4, L1, L5, P12, L7h) are SKIP here, carried by the legal list; P6 is not in diff-b (a string in an
+array; the extractor's gap) and is the legal list's too. The "Last updated 2026-08-02" notice is unchanged (the
+owner's signing), listed in the tail.
+LEFT: /covenant and /bounty. Their rows are already in places-b.tsv (one group per ruled id, PC0 to PC7, BY0 to BY5,
+SD1, the tab's title; old text given whole with " / " between printed lines, list items by hand, every piece checked
+verbatim against the base files); the next push renders them and closes.
 
 ## Close
 
-OWNER-LIST B3 STOP Terms and Privacy (the legal labels)
+OWNER-LIST B3 STOP /covenant and /bounty

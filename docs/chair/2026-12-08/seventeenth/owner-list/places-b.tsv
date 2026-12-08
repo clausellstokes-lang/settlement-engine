@@ -532,3 +532,96 @@ k474		Sign in		S15
 S15		Sign in	the word on the divider under the password form, above the other ways to sign in (Discord, Google, “Email me a sign-in link”)						10			or
 k169		Sign in		S13								
 S13		Sign in	the link at the foot of the page, beside “New here? Create an account”					The form’s own “Forgot password?” stands.	11			
+PAGE		Terms (legal)						The page at /terms. Only its labels are here; its ruled sentences (T2, T4, L1, L5) are in the list of the legal text. Its tab’s title, “Terms of Service”, and its section headings are the same at both commits.				
+PAGE		Privacy (legal)						The page at /privacy. Only its labels are here; its ruled sentences (P6, P12, L7h) are in the list of the legal text. Its tab’s title, “Privacy Policy”, and its section headings are the same at both commits.				
+k449		SKIP										
+k450		SKIP										
+k451		SKIP										
+k452		SKIP										
+k453		SKIP										
+k454		SKIP										
+k455		SKIP										
+k456		SKIP										
+k457		SKIP										
+k458		SKIP										
+k459		SKIP										
+k460		SKIP										
+k461		SKIP										
+k462		SKIP										
+k463		SKIP										
+k464		SKIP										
+k465		SKIP										
+k466		SKIP										
+k470		SKIP										
+k471		SKIP										
+k467		Terms (legal)		L1 (its links)								
+k468		Terms (legal)		L1 (its links)								
+k469		Terms (legal)		L1 (its links)								
+L1 (its links)		Terms (legal)	the words of the links in the second paragraph under “Your content”					One link that led to /covenant becomes two, to the Account page and to the Privacy page; the sentence around them is L1, in the list of the legal text.	1			Account page; Privacy page
+k574		Privacy (legal)		S2								
+k575		Privacy (legal)		S2								
+S2		Privacy (legal)	the description search engines show under the page’s link						1			
+PAGE		/covenant (retired)						The address /covenant now opens the Privacy page, and the tab reads that page’s title, “Privacy Policy”. The Portability Covenant page is gone whole; every row below is cut. A slash marks where one printed line ends and the next begins.				
+PAGE		/bounty (retired)						The address /bounty now opens About, and the tab reads “About”. The Contradiction Bounty page is gone whole; every row below is cut. About’s closing section carries the one line kept from it, in its own words (X-1b, under About above). A slash marks where one printed line ends and the next begins.				
+k567		SKIP										
+k429		/covenant (retired)		PC0								
+k430		/covenant (retired)		PC0								
+k431		/covenant (retired)		PC0								
+PC0		/covenant (retired)	the top of the page: its small label, its heading and the line under it			CUT			1		Your world is yours / The Portability Covenant / A world you build here is yours to keep, to carry, and to leave with.	
+k432		/covenant (retired)		PC1								
+k433		/covenant (retired)		PC1								
+k434		/covenant (retired)		PC1								
+k435		/covenant (retired)		PC1								
+PC1		/covenant (retired)	the first section, its heading and its paragraph			CUT			2		It begins on your device / You can generate and save settlements without ever making an account. Your worlds live in your browser; you sign in only when you want them kept in the cloud and carried between devices. Nothing here holds your worlds hostage to a login.	
+k436		/covenant (retired)		PC2 to PC4								
+k437		/covenant (retired)		PC2 to PC4								
+PC2 to PC4		/covenant (retired)	the second section, its heading, its first line and its list of three			CUT			3		Take it with you / Everything you make, you can carry out in plain, open formats: / Export every settlement and campaign you own as a single JSON file, any time, from your account. / Import that file back into this browser, another machine, or a fresh account. A world that leaves can return. / Bind any settlement into a PDF dossier to keep, print, or hand across the table.	
+k438		/covenant (retired)		PC5								
+k439		/covenant (retired)		PC5								
+k440		/covenant (retired)		PC5								
+k441		/covenant (retired)		PC5								
+PC5		/covenant (retired)	the third section, its heading and its paragraph			CUT			4		Delete means gone / You can delete your settlements and campaigns, or ask to close your account entirely. What you remove is removed. We do not keep a shadow copy to win you back.	
+k442		/covenant (retired)		PC6								
+k443		/covenant (retired)		PC6								
+k444		/covenant (retired)		PC6								
+k445		/covenant (retired)		PC6								
+k446		/covenant (retired)		PC6								
+PC6		/covenant (retired)	the fourth section, its heading and its paragraph			CUT		“Contradiction Bounty” was a link to /bounty.	5		No lock-in / The simulation is deterministic: a saved world rebuilds the same way, every time. Your data is not a hostage and your history is not a trade secret. If a receipt ever fails to trace, that is a bug we want to hear about. See the Contradiction Bounty.	
+k447		/covenant (retired)		PC7								
+k448		/covenant (retired)		PC7								
+PC7		/covenant (retired)	the italic line at the foot of the page			CUT			6		Build a world worth keeping. It will always be yours to keep.	
+k568		/covenant (retired)		RULED-4 1.2 (the tab’s title)								
+RULED-4 1.2 (the tab’s title)		/covenant (retired)	the tab’s title			CUT			7		Portability Covenant	
+k576		/covenant (retired)		SD1								
+SD1		/covenant (retired)	the description search engines showed under the page’s link			CUT			8		The SettlementForge portability covenant: generate without an account, export everything as JSON, import it back, and delete means gone.	
+k409		/bounty (retired)		BY0								
+k410		/bounty (retired)		BY0								
+k411		/bounty (retired)		BY0								
+k412		/bounty (retired)		BY0								
+BY0		/bounty (retired)	the top of the page: its small label, its heading and the line under it			CUT			1		A standing invitation / The Contradiction Bounty / Find a receipt that doesn’t trace. Tell us.	
+k413		/bounty (retired)		BY1								
+k414		/bounty (retired)		BY1								
+k415		/bounty (retired)		BY1								
+k416		/bounty (retired)		BY1								
+k417		/bounty (retired)		BY1								
+BY1		/bounty (retired)	the first section, its heading and its paragraph			CUT			2		Every claim carries its enforcer / This world is built on one promise: nothing it states is left unexplained. Every event has a cause, every figure a source, every consequence a receipt you can follow back to the decision that made it. A famine traces to a failed harvest; a coup traces to the coin that bought it. The world is meant to be legible all the way down.	
+k418		/bounty (retired)		BY2								
+k419		/bounty (retired)		BY2								
+k420		/bounty (retired)		BY2								
+BY2		/bounty (retired)	the second section, its heading, its first line and its list of three			CUT			3		The bounty / So we invite you to try to break that promise. Send us: / A receipt that does not trace: a stated fact with no cause you can follow. / A number that contradicts the history that supposedly produced it. / A claim on any page that the product cannot actually back.	
+k421		/bounty (retired)		BY3								
+BY3		/bounty (retired)	the second section’s last line, after the list			CUT			4		Tell us what you were looking at, and send it from the feedback button inside that town.	
+k422		/bounty (retired)		BY4								
+k423		/bounty (retired)		BY4								
+k424		/bounty (retired)		BY4								
+k425		/bounty (retired)		BY4								
+k426		/bounty (retired)		BY4								
+k427		/bounty (retired)		BY4								
+BY4		/bounty (retired)	the third section, its heading and its paragraph			CUT		“our support inbox” was a link that opened a mail headed “Contradiction bounty: a receipt that does not trace”.	5		How to report it / Write to our support inbox with the details above. We read every one. Finding the world in a contradiction is not a failure of the tool. It is exactly the thing we most want to know.	
+k428		/bounty (retired)		BY5								
+BY5		/bounty (retired)	the italic line at the foot of the page			CUT			6		A world that can be checked is a world you can trust at the table.	
+k569		/bounty (retired)		RULED-4 1.2 (the tab’s title)								
+RULED-4 1.2 (the tab’s title)		/bounty (retired)	the tab’s title			CUT			7		Contradiction Bounty	
+k577		/bounty (retired)		SD1								
+k578		/bounty (retired)		SD1								
+SD1		/bounty (retired)	the description search engines showed under the page’s link			CUT			8		The SettlementForge contradiction bounty: every fact traces to a cause. Find a receipt that does not trace, and tell us.	
