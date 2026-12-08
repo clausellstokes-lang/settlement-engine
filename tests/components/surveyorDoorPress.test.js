@@ -31,7 +31,7 @@ describe('the Surveyor door and the press give (P16b)', () => {
   test('the door centres itself by a property the press cannot replace', () => {
     const door = rule(read('src/index.css'), '.sf-door-tab');
     expect(door, 'anchor: the door has its rule').toBeTruthy();
-    expect(door, 'the door is centred by `transform`, which the press replaces (P16b)').not.toMatch(/(^|[;\s])transform\s*:/);
+    expect(door, 'the door is centred by `transform`, which the press replaces (P16b)').not.toMatch(/(^|[;\s])transform\s*:/); // anchored: door is the live .sf-door-tab rule body, proven present on the line above and matched for `translate` below
     expect(door).toMatch(/(^|[;\s])translate\s*:\s*0\s+-50%/);
   });
 });
