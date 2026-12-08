@@ -1,0 +1,30 @@
+# Pricing: the new layout beside today's page (NOT YET LANDED)
+
+These pictures show the Pricing page as it is today beside the new layout that is written but not yet in the product.
+The new layout is the saved work `../wip-L.patch`, applied to this branch's tree and built; nothing on the live site has
+changed. Each picture is one screen (never the whole page): on the left what a visitor sees today, on the right what they
+would see with the new layout. The first picture at each width adds a third screen: the accepted sample, drawn on the same
+build, so the sample the owner accepted stands beside what is built. Taken 2026-12-08 from a local production build.
+
+Files ending `1440` show a desk screen 1440 wide; files ending `390` show a phone 390 wide.
+
+| File | What the screen shows |
+|---|---|
+| `1440-01-top.jpg`, `390-01-top.jpg` | The top of the page, signed out: today, the new layout, the accepted sample |
+| `1440-02-signed-in-free.jpg`, `390-02-signed-in-free.jpg` | The top of the page for a member signed in on the free plan |
+| `1440-03-price-and-code.jpg`, `390-03-price-and-code.jpg` | The line "The price on this page is the price at checkout..." with the redeem code field opened (a build with accounts switched on) |
+| `1440-04-charter.jpg`, `390-04-charter.jpg` | The Founder Charter |
+| `1440-05-packs.jpg`, `390-05-packs.jpg` | The credit packs |
+| `1440-06-task-menu.jpg`, `390-06-task-menu.jpg` | The Surveyor and its task menu |
+| `1440-07-questions.jpg`, `390-07-questions.jpg` | The questions at the foot of the page |
+
+What a visitor would see changed: the page stands on one sheet of paper over the painting instead of boxes and cards; the
+two plan cards and the comparison table become one table (each plan's name and price at its head, its button under it,
+then each thing the plans include row by row); the line about the price at checkout moves under that table, with the code
+field under it; the Founder Charter, the one-time purchases, the credit packs (now a ruled table), the Surveyor with its
+task menu, and the questions follow, each under a rule. "MOST POPULAR", the "17% OFF" and "34% OFF" marks and the coloured
+boxes are gone.
+
+Not yet as it will land: in these pictures each plan's one line (for example "Generate any size from hamlet to metropolis,
+free. See if a campaign takes root.") stands in the table's third row; the chair has ruled that it stands under the plan's
+name in the table's head, and the landed page will set it there. These pictures are removed before the lane closes.
