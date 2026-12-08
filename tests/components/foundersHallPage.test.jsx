@@ -72,8 +72,9 @@ describe('the pre-launch Hall (fail-closed, and still complete)', () => {
     await act(async () => { await Promise.resolve(); });
     expect(screen.getByRole('heading', { name: /The Founders’ Hall/ })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'The Founders’ Covenant' })).toBeTruthy();
+    // anchored: the Hall's heading and its covenant are asserted present just above; the next arm asserts the line present on an empty answer
     expect(document.body.textContent).not.toContain('No chair has been taken yet');
-    expect(document.body.textContent).not.toMatch(/chairs stand ready|chairs held/);
+    expect(document.body.textContent).not.toMatch(/chairs stand ready|chairs held/);  // anchored: the counter is asserted present on an empty answer in the arm above this one's sibling
   });
 
   test('with an empty answer from the server: the empty line prints', async () => {
@@ -345,6 +346,6 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
       expect(text.includes(promise), `the letterbox promised "${promise}"`).toBe(false);
     }
     expect(text).toContain('may not be answered with a chair');
-    expect(text, 'RULED-4 HC6 cut this pledge').not.toContain('every letter is read');
+    expect(text, 'RULED-4 HC6 cut this pledge').not.toContain('every letter is read');  // anchored: the letterbox's line is asserted present just above
   });
 });
