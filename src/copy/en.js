@@ -347,6 +347,8 @@ export const en = Object.freeze({
         prose:       'Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.',
         statusSet:    'Your recovery questions are set.',
         statusNotSet: 'You have not set any recovery questions yet.',
+        // RULED-8 RQ2: the read failed, so the page does not know whether questions are set.
+        statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.',
         currentLabel: 'Current questions',
         edit:        'Set recovery questions',
         replace:     'Replace recovery questions',
@@ -1244,7 +1246,7 @@ export const en = Object.freeze({
     // surface can. Each carries a mistake path in the same breath, because false
     // positives are support tickets, not an appeals court. The guard rejects a
     // string, never a person, and the copy has to sound like that is true.
-    civilityName:        'That name can’t be used here. Think this is wrong? Feedback & support.',
+    civilityName:        'That name can’t be used here. If you think this is wrong, write to Customer Support.',
     civilityComment:     'That comment can’t be posted. Think this is wrong? Feedback & support.',
     civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a

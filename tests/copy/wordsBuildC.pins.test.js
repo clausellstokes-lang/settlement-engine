@@ -124,6 +124,18 @@ export const ROWS = [
   // L11 (ruled by message): the clerk's affordance is withheld; the panel renders it only behind the constant.
   ['BY-MESSAGE', 'L11', 'src/components/tableLedger/TableLedgerPanel.jsx', '        <TableClerkAffordance\n', '{clerkOffered && <TableClerkAffordance'],
   ['BY-MESSAGE', 'L11', 'src/lib/tableClerk.js', 'export const TABLE_CLERK_OFFERED = true;', 'export const TABLE_CLERK_OFFERED = false;'],
+  // RULED-8 (group 1): Profile, the founder's bio, Security, the recovery questions.
+  ['RULED-8', 'PS5', 'src/copy/en.js', "civilityName:        'That name can’t be used here. Think this is wrong? Feedback & support.'", "'That name can’t be used here. If you think this is wrong, write to Customer Support.'"],
+  ['RULED-8', 'FB2', 'src/components/account/FounderChairBio.jsx', 'Leave it empty and the chair speaks for itself.', 'under the same display consent\n          as your name.\n'],
+  ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A little more, please', 'return `Write at least ${HALL_BIO_MIN} characters.`;'],
+  ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A plate is not a blog', 'return `Keep this under ${HALL_BIO_MAX} characters.`;'],
+  ['RULED-8', 'FB4', 'src/components/account/FounderChairBio.jsx', 'That wording can’t be used here. Think this is wrong?', "'That wording can’t be used here. If you think this is wrong, write to Customer Support.'"],
+  ['RULED-8', 'SE5', 'src/components/account/AccountSecuritySection.jsx', 'For your security we re-check', 'Your current password is checked before it is changed.'],
+  ['RULED-8', 'SE10', 'src/components/account/AccountSecuritySection.jsx', 'one-time magic link', 'You can also ask the sign-in screen to email you a sign-in link.'],
+  ['RULED-8', 'SE11', 'src/components/account/AccountSecuritySection.jsx', 'Two-factor authentication', null],
+  ['RULED-8', 'SE13', 'src/components/account/AccountSecuritySection.jsx', 'Lost a device? Sign out everywhere to revoke every session.', 'If you lose a device, press Sign out everywhere.'],
+  ['RULED-8', 'SE14', 'src/components/account/AccountSecuritySection.jsx', 'Sign out all', '              Sign out everywhere\n'],
+  ['RULED-8', 'RQ2', 'src/copy/en.js', "statusLoadFailed: 'You have not set", "statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.'"],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');

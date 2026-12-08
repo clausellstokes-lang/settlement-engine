@@ -351,3 +351,28 @@ THE HASH CONDITION (T-27, the Ledger's own commit): the seven tests of the Ledge
 29 passed, 2 skipped, and `tests/ui/safetyReaderBytes.test.jsx` red at the base by the same list, 3,238 lines, sha256 of
 the list 78866e5114cc2f9a before and after: EQUAL. Also green: tableClerkLazy, aiSurfaceSourceScan, aiFallbackTotality,
 pendingEditProseLazy, the pins (134 passed, 4 skipped).
+
+### C2-6. RULED-8, group 1: Profile, the founder's bio, Security, the recovery questions (11 rows), CONFIRMED
+
+| Row | Where | Old | New |
+|---|---|---|---|
+| PS5 | Profile, a name refused (`errors.civilityName`) | That name can’t be used here. Think this is wrong? Feedback & support. | That name can’t be used here. If you think this is wrong, write to Customer Support. |
+| FB2 | the founder's bio line | Optional. It appears on your chair’s plate, under the same display consent as your name. Leave it empty and the chair speaks for itself. | Optional. It appears on your chair’s plate, under the same display consent as your name. |
+| FB3 | the bio's length errors | A little more, please: at least {20} characters.; A plate is not a blog: keep this under {600} characters. | Write at least {20} characters.; Keep this under {600} characters. |
+| FB4 | the bio refused | That wording can’t be used here. Think this is wrong? Feedback & support. | That wording can’t be used here. If you think this is wrong, write to Customer Support. |
+| SE5 | Security, the password form | For your security we re-check your current password before changing it. | Your current password is checked before it is changed. |
+| SE10 | Security, linked accounts | Email & password is connected. You can also sign in with a one-time magic link from the sign-in screen. | Email & password is connected. You can also ask the sign-in screen to email you a sign-in link. |
+| SE11 | Security, two-factor | Two-factor authentication; Coming soon; Add an authenticator-app code on top of your password. We will let you know when it is ready.; Set up (disabled) | (the block cut; nothing stored changes) |
+| SE13 | Security, the active session | ... Lost a device? Sign out everywhere to revoke every session. | ... If you lose a device, press Sign out everywhere. |
+| SE14 | Security, the button | Sign out all | Sign out everywhere |
+| RQ2 | Recovery questions, a failed read | (prints) You have not set any recovery questions yet. | Your recovery questions did not load. Reload the page to try again. (NEW; "not set" stays for a read that answers none) |
+
+PS5's key prints in one place (`src/components/AccountPage.jsx:197`); its two sibling keys (a comment, a share's text)
+are not ruled here and are unchanged. RQ2's CONDITION, read: the read swallowed every failure into an empty list
+(`src/lib/auth.js` :: `supabaseGetSecurityQuestionIds`), so the page could not tell a failure from none set. BUILT: it
+returns null on a failure (its one caller is the store's `authGetSecurityQuestionIds`, read only by this section), and
+the section prints the new line on null or a throw. New arm `tests/components/recoveryQuestionsLoadFailed.test.jsx`
+(null, a throw, and an empty answer). Pins moved: `tests/ui/accountSecuritySection.test.jsx:122` and its two-factor arm
+RE-CAST to assert the block is absent (anchored on the section's own button); `tests/ui/accountW4d.test.jsx:92-97`.
+Red first: 16 red of 129 on the old source; diff sha256 equal (28e52a53). Green: 18 files by name (the readers of the
+changed files, `tests/copy/copy.test.js`, `copyKeyResolution.walker`), 232 of 232.
