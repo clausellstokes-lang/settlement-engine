@@ -6,5 +6,6 @@ The landing: {COUNTS:The landing}, 0 moved. Printed words: the builder did not m
 Create: {COUNTS:Create}, 0 moved. Printed words: the builder did not measure the page; the words of these rows are {WORDS:Create}.
 The buying dialog: {COUNTS:The buying dialog}, 0 moved. Printed words: the builder did not measure the dialog; the words of these rows are {WORDS:The buying dialog}.
 The Gallery: {COUNTS:The Gallery}, 0 moved. Printed words: the builder did not measure the page; the words of these rows are {WORDS:The Gallery}.
+The Compendium: {COUNTS:The Compendium}, 0 moved. Printed words: the builder did not measure the page; the words of these rows are {WORDS:The Compendium}.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-A-CUTS.md under the same id.

@@ -17,7 +17,10 @@ PAGES DONE BY A2 (each pushed alone):
 
 - The Gallery: 14 rows (13 changed, 1 cut): G1, S5, GL1, the five reaction labels (G2; "Believable" is a one-word string the extractor missed), GD1, N2 in three places (the Share panel twice, the Guide's "Share to Gallery"), N3, N4 (`UnlistedShareBar` prints inside the Share panel). k33, k34, k44 to k47, k62 to k68, k139 to k144, k249 to k257 SKIP. B4 (`gallery.antiAi`) was read by no page at the base: closing section.
 
-PAGES LEFT (A2): the Compendium; Pricing; N8; then the closed-door section completed.
+- The Compendium: 7 rows (7 changed): K1, A23, CP2, B18, CP1, CP3, B19 (the registry page's search description). k1, k2, k50 to k61, k268 SKIP. No entry changed.
+- Create gained A24 (its search description, order 11.5; k262, k263 SKIP) in the Compendium's push: Create is 47 rows (44 changed, 3 cut), words 380 before, 341 after.
+
+PAGES LEFT (A2): Pricing (with A25, its search description); N8; then the closed-door section completed.
 
 ## OWNER-LIST A (the predecessor)
 

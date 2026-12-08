@@ -256,3 +256,29 @@ k254		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere
 k255		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
 k256		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
 k257		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+HAND		Create	the description of Create that a search engine shows under its link (and a shared link’s preview)	A24			wave 1		11.5		Generate a living tabletop-RPG settlement in seconds: economy, factions, NPCs, institutions, and history, ready for the table.	Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.
+PAGE		The Compendium						The Compendium at /compendium: its front, then two of its sections, the living world and the operation registry, and the search description of the registry’s page. No entry of the Compendium changed.				
+HAND		The Compendium	the line under the Compendium’s heading	K1			wave 1		1		How the simulator builds and runs a settlement: the rules behind every dossier.	How the simulator builds and runs a settlement.
+HAND		The Compendium	the living world section, its first sentence	A23			wave 1	At both commits the two words “Under development” follow the sentence.	2		The generator builds a town in seconds; the living world then runs the region for years.	A settlement is forged; the living world then runs its region for years.
+HAND		The Compendium	the operation registry section, its first paragraph after the opening sentence	CP2			wave 1	The paragraph begins “This is every operation the engine can perform: the complete list of ways your world can change.”, the same at both commits.	3		It is the proof behind the covenant: canon changes flow only through these named operations, each carrying the receipt it leaves and whether it can be undone.	Each shows its class and whether it can be undone. Show keys adds its scope and the receipt it leaves.
+HAND		The Compendium	the boxed paragraph under it, its first sentences	B18			wave 1		4		The AI never appears in this list as an author. It works in three stages: an analyst reads the state, a compiler proposes a plan or prose, and only the deterministic engine writes, through these operations.	The AI works in three stages: an analyst reads the state, a compiler proposes a plan or prose, and only the deterministic engine writes, through these operations.
+HAND		The Compendium	the same box, its last sentence	CP1			wave 1		5	x	Read, propose, write: the model narrates, it never decides.	Read, propose, write.
+HAND		The Compendium	the key to the operations’ classes, the line for “canon”	CP3			wave 1	The line prints the class’s small tag, then this text.	6		writes to your world’s canon (the receipt-bearing, undoable core).	writes to your world’s canon.
+HAND		The Compendium	the description of the operation registry’s page that a search engine shows under its link	B19			wave 1		7		Every operation the engine can perform, with its class (canon / macro / mechanical), scope, the receipt it leaves, and whether it can be undone. The AI never appears as an author.	Every operation the engine can perform, with its class (canon / macro / mechanical), scope, the receipt it leaves, and whether it can be undone.
+k1		SKIP						The Compendium or Create, a HAND row				
+k2		SKIP						The Compendium or Create, a HAND row				
+k50		SKIP						The Compendium or Create, a HAND row				
+k51		SKIP						The Compendium or Create, a HAND row				
+k52		SKIP						The Compendium or Create, a HAND row				
+k53		SKIP						The Compendium or Create, a HAND row				
+k54		SKIP						The Compendium or Create, a HAND row				
+k55		SKIP						The Compendium or Create, a HAND row				
+k56		SKIP						The Compendium or Create, a HAND row				
+k57		SKIP						The Compendium or Create, a HAND row				
+k58		SKIP						The Compendium or Create, a HAND row				
+k59		SKIP						The Compendium or Create, a HAND row				
+k60		SKIP						The Compendium or Create, a HAND row				
+k61		SKIP						The Compendium or Create, a HAND row				
+k262		SKIP						The Compendium or Create, a HAND row				
+k263		SKIP						The Compendium or Create, a HAND row				
+k268		SKIP						The Compendium or Create, a HAND row				

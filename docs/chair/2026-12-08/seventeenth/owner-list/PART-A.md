@@ -3,9 +3,10 @@
 Pages: the landing (signed out, at desk width and on a phone); Create, its buying dialog and what follows a purchase; the Gallery and its share panels; the Compendium and its search descriptions; Pricing: lane A’s part.
 Compares: e5ce0621e7 (the commit lane A was cut from) with ddcfaff3d5 (lane A’s tip). Only the lane’s own commits are read; what its two merges brought is left out.
 The landing: 20 rows: 17 changed, 3 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 283 before, 229 after.
-Create: 46 rows: 43 changed, 3 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 363 before, 326 after.
+Create: 47 rows: 44 changed, 3 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 380 before, 341 after.
 The buying dialog: 3 rows: 2 changed, 1 new, 0 moved. Printed words: the builder did not measure the dialog; the words of these rows are 8 before, 27 after.
 The Gallery: 14 rows: 13 changed, 1 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 149 before, 130 after.
+The Compendium: 7 rows: 7 changed, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 140 before, 99 after.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-A-CUTS.md under the same id.
 
@@ -170,6 +171,11 @@ The tab’s title in the browser
 OLD: “Create a settlement · SettlementForge”
 NEW: “Forge a settlement · SettlementForge”
 CHANGED · A6 · wave 1
+
+The description of Create that a search engine shows under its link (and a shared link’s preview)
+OLD: “Generate a living tabletop-RPG settlement in seconds: economy, factions, NPCs, institutions, and history, ready for the table.”
+NEW: “Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.”
+CHANGED · A24 · wave 1
 
 Basic or Advanced: the name a screen reader gives the bar that changes mode (not shown on the screen)
 OLD: “Create, change generation mode”
@@ -449,6 +455,48 @@ OLD: “It stays the same for as long as this settlement exists and shows the to
 NEW: “It stays the same for as long as this settlement exists and shows the settlement as it changes. Listing it in the gallery neither ends nor changes it.”
 The line begins “Only people with this exact link can open it.”, the same at both commits.
 CHANGED · N4 · wave 1
+
+## The Compendium
+
+The Compendium at /compendium: its front, then two of its sections, the living world and the operation registry, and the search description of the registry’s page. No entry of the Compendium changed.
+
+The line under the Compendium’s heading
+OLD: “How the simulator builds and runs a settlement: the rules behind every dossier.”
+NEW: “How the simulator builds and runs a settlement.”
+CHANGED · K1 · wave 1
+
+The living world section, its first sentence
+OLD: “The generator builds a town in seconds; the living world then runs the region for years.”
+NEW: “A settlement is forged; the living world then runs its region for years.”
+At both commits the two words “Under development” follow the sentence.
+CHANGED · A23 · wave 1
+
+The operation registry section, its first paragraph after the opening sentence
+OLD: “It is the proof behind the covenant: canon changes flow only through these named operations, each carrying the receipt it leaves and whether it can be undone.”
+NEW: “Each shows its class and whether it can be undone. Show keys adds its scope and the receipt it leaves.”
+The paragraph begins “This is every operation the engine can perform: the complete list of ways your world can change.”, the same at both commits.
+CHANGED · CP2 · wave 1
+
+The boxed paragraph under it, its first sentences
+OLD: “The AI never appears in this list as an author. It works in three stages: an analyst reads the state, a compiler proposes a plan or prose, and only the deterministic engine writes, through these operations.”
+NEW: “The AI works in three stages: an analyst reads the state, a compiler proposes a plan or prose, and only the deterministic engine writes, through these operations.”
+CHANGED · B18 · wave 1
+
+The same box, its last sentence (with the row above)
+OLD: “Read, propose, write: the model narrates, it never decides.”
+NEW: “Read, propose, write.”
+CHANGED · CP1 · wave 1
+
+The key to the operations’ classes, the line for “canon”
+OLD: “writes to your world’s canon (the receipt-bearing, undoable core).”
+NEW: “writes to your world’s canon.”
+The line prints the class’s small tag, then this text.
+CHANGED · CP3 · wave 1
+
+The description of the operation registry’s page that a search engine shows under its link
+OLD: “Every operation the engine can perform, with its class (canon / macro / mechanical), scope, the receipt it leaves, and whether it can be undone. The AI never appears as an author.”
+NEW: “Every operation the engine can perform, with its class (canon / macro / mechanical), scope, the receipt it leaves, and whether it can be undone.”
+CHANGED · B19 · wave 1
 
 ## Ruled and not yet built (the landing)
 
