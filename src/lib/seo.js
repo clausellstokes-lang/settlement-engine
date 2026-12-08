@@ -107,7 +107,7 @@ export const VIEW_DESCRIPTIONS = {
   // its scraper-facing card is built by api/_metaShell.js from the decoded code.
   covenant:   'The SettlementForge portability covenant: generate without an account, export everything as JSON, import it back, and delete means gone.',
   bounty:     'The SettlementForge contradiction bounty: every fact traces to a cause. Find a receipt that does not trace, and tell us.',
-  roadmap:    'The public SettlementForge roadmap: what is available, what is being built, and what is being explored. No promised dates.',
+  roadmap:    'The public SettlementForge roadmap: what is available, what is being built, and what is being explored.',
   'first-hundred': 'The First Hundred: an honor roll of the first hundred people to make a home in SettlementForge, distinct from the Founder seats.',
 };
 

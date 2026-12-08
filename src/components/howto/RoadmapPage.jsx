@@ -71,7 +71,7 @@ export default function RoadmapPage({ onNavigate }) {
   const header = {
     eyebrow: 'Roadmap',
     title: 'Where the world is going',
-    subtitle: 'What is here now, what we are building, and what we are still weighing. Honest status, no promised dates.',
+    subtitle: 'What is here now, what we are building, and what we are still weighing.',
   };
 
   return (
@@ -83,8 +83,7 @@ export default function RoadmapPage({ onNavigate }) {
         padding: `${SP.lg}px 0`, marginBottom: SP.xl,
       }}>
         <p style={{ margin: 0, fontFamily: sans, fontSize: FS.sm, color: BODY, lineHeight: 1.65 }}>
-          A new direction never disturbs an old world. Everything here arrives dormant, so a
-          world you saved today reads the same tomorrow. What ships, ships when it is ready.
+          What ships, ships when it is ready.
         </p>
       </div>
 
