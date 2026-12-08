@@ -35,7 +35,6 @@ export const ROWS = [
   ['RULED-9', 'CS4', 'src/store/campaignEntryReporting.js', 'They are applied locally but may not persist', "'Some changes could not be saved to your account. '\n  + 'Check your connection, then press Retry.'"],
   ['RULED-9', 'CS5', 'src/store/campaignLoadSession.js', 'Campaign data could not be safely loaded.', "'Your campaigns could not be loaded. Press Retry.'"],
   ['RULED-9', 'CS6', 'src/components/CampaignSyncBanner.jsx', 'Dismiss cloud-sync warning', 'label="Dismiss this warning"'],
-  ['RULED-9', 'T5', 'src/lib/routes.js', "title: 'What this Is'", "path: '/about/what-this-is',    title: 'About',"],
   ['RULED-9', 'EA3', 'src/components/surveyor/surveyorPanelKit.jsx', '>Early access</Badge>', '>In testing</Badge>'],
   // RULED-7: the Library and the DM Screen.
   ['RULED-7', 'N1', 'src/lib/routes.js', "title: 'Your Library'", "path: '/settlements',           title: 'Library',"],
