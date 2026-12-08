@@ -238,7 +238,7 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // AND WHAT STANDS IN ITS PLACE: the first-run face an empty library has always got.
     // Read off the shelf this library IS empty — the same reading EM-F1b already made of
     // the quota, where a phantom is the estate's row and not the user's.
-    expect(screen.getByText('Start from a sample. Or roll your own'),
+    expect(screen.getByText('Start from a sample'),
       'the empty library greets the keeper instead of accusing their filters').toBeTruthy();
     expect(screen.queryByLabelText('Search settlements, NPCs, and powers'),
       'and no toolbar offers to search a shelf with nothing on it').toBe(null);
@@ -305,7 +305,7 @@ describe('U50 — the panel\'s render reads the shelf\'s count', () => {
     // THE THRESHOLD VALUE IS THE OWNER'S. Five saves is the full face, as it has been
     // since the legibility wave — this unit moved the COUNT that is compared, never the 5.
     expect(searchBox().placeholder, 'five saves still draws the full face')
-      .toBe('Search 5 settlements + NPCs + powers…');
+      .toBe('Search 5 settlements, NPCs and powers…');
     expect(selectToggle(), 'with its Select toggle').toBeTruthy();
 
     fireEvent.change(searchBox(), { target: { value: 'zzzz' } });

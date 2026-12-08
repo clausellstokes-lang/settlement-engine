@@ -322,7 +322,7 @@ export const en = Object.freeze({
     // contractions (auth/security copy).
     security: {
       heading:     'Security questions',
-      prose:       'Pick two questions and answer them. We will ask one of them at random if you ever need to recover your account.',
+      prose:       'Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random.',
       question1:   'First question',
       question2:   'Second question',
       answer1:      'Answer to the first question',
@@ -340,9 +340,11 @@ export const en = Object.freeze({
       // recovery questions here. Formal register, no contractions.
       account: {
         heading:     'Account recovery questions',
-        prose:       'Set two questions and answers. If you ever forget your password, we will ask one of them at random to confirm the account is yours.',
+        prose:       'Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.',
         statusSet:    'Your recovery questions are set.',
         statusNotSet: 'You have not set any recovery questions yet.',
+        // RULED-8 RQ2: the read failed, so the page does not know whether questions are set.
+        statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.',
         currentLabel: 'Current questions',
         edit:        'Set recovery questions',
         replace:     'Replace recovery questions',
@@ -1009,30 +1011,30 @@ export const en = Object.freeze({
     setDisplayName:        'Set display name',
     subscriptionHeading:   'Subscription',
     profileHeading:        'Profile',
-    cardCurrentTier:       'Current Tier',
-    cardCredits:           'Narrative Credits',
-    cardSaves:             'Saved Settlements',
-    fullAccess:            'Full Access',
-    purchaseCreditsLabel:  'Purchase Credits (Volume Discounts)',
+    cardCurrentTier:       'Current tier',
+    cardCredits:           'Narrative credits',
+    cardSaves:             'Saved settlements',
+    fullAccess:            'Full access',
+    purchaseCreditsLabel:  'Buy credits',
     purchaseErrorTitle:    'Purchase could not start. Try again or refresh the page.',
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
-    referralLabel:         'Refer a Friend',
-    referralBody:          'Share your account ID. When someone subscribes for the first time and names it, you both get a month on us.',
+    referralLabel:         'Refer a friend',
+    referralBody:          'Share your account ID. When someone subscribes for the first time and names it, you each get a reward: a free month of Cartographer, or 10 credits for a founder.',
     referralBodyFounder:   'Share your account ID. When someone subscribes for the first time and names it, you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
     referralNoId:          'Your account ID is assigned shortly after sign-up. Check back in a moment.',
     // Redeem block (107). Unknown / expired / exhausted codes all read the
     // same line on purpose, mirroring the validator's anti-enumeration.
-    redeemLabel:           'Redeem a Code',
-    redeemHint:            'Enter a code and we will check it before you pick a purchase.',
+    redeemLabel:           'Redeem a code',
+    redeemHint:            'Enter a code to check it before you choose a purchase.',
     redeemPlaceholder:     'SFC-XXXXXXXXXXXX',
     redeemApply:           'Apply',
     redeemChecking:        'Checking...',
-    redeemValid:           'Code accepted. It will be applied at checkout.',
+    redeemValid:           'Code accepted. Choose a purchase to use it.',
     redeemAlreadyUsed:     'That code has already been redeemed on this account.',
-    redeemInvalid:         'That code is not live.',
+    redeemInvalid:         'That code is not valid.',
     redeemCheckFailed:     'The code could not be checked. Try once more.',
     redeemUnavailable:     'Codes cannot be checked in this environment.',
     redeemChoosePurchase:  'Choose a purchase',
@@ -1185,10 +1187,10 @@ export const en = Object.freeze({
     dossierSection:      'This section of the dossier could not be displayed.',
     exportFail:          '{kind} export failed: {detail}',
     libraryLoadFail:     'Your library could not be loaded. Check your connection and reload.',
-    reactivateNeedsSlot: 'Choose an inactive settlement after freeing one of your three free slots.',
-    reactivateSlotsFull: 'Your three free settlement slots are already active.',
-    reactivateFail:      'That settlement could not be reactivated.',
-    persistFail:         'That change could not be saved. The library was restored to its previous state.',
+    reactivateNeedsSlot: 'Free one of your 3 active slots, then reactivate this settlement.',
+    reactivateSlotsFull: 'Your 3 active slots are in use. Free one, then try again.',
+    reactivateFail:      'That settlement could not be reactivated. Try again.',
+    persistFail:         'That change could not be saved. The Library was restored to its previous state.',
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
     publishBlocked:      'Can’t publish yet: {count} consistency {issues} to resolve: {details}',
     mapPlaceFail:        'That placement could not be saved. Try once more.',
@@ -1197,7 +1199,7 @@ export const en = Object.freeze({
     mapSaveFail:         'The map could not be saved. Try once more.',
     mapRegenFail:        'The map could not be regenerated. Try once more.',
     mapRender:           'The map could not be displayed.',
-    importTooLarge:      'That file is too large to import safely.',
+    importTooLarge:      'That file is too large to import.',
     importUnreadable:    'That file could not be read. Try downloading a fresh export.',
     importReconcileFail: 'This export could not be reconciled.',
     importUnsupported:   'That file is not a supported SettlementForge export.',
@@ -1232,7 +1234,7 @@ export const en = Object.freeze({
     // surface can. Each carries a mistake path in the same breath, because false
     // positives are support tickets, not an appeals court. The guard rejects a
     // string, never a person, and the copy has to sound like that is true.
-    civilityName:        'That name can’t be used here. Think this is wrong? Feedback & support.',
+    civilityName:        'That name can’t be used here. If you think this is wrong, write to Customer Support.',
     civilityComment:     'That comment can’t be posted. Think this is wrong? Feedback & support.',
     civilityShareText:   'Some of that wording can’t be published. Think this is wrong? Feedback & support.',
     // THE PROFILE-IMAGE PIPELINE (DESIGN_PROFILE_IMAGE.md §3). Registered as a

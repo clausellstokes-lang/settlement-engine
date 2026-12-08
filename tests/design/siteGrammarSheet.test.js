@@ -30,6 +30,8 @@ import { join, resolve } from 'node:path';
 const ROOT = resolve(process.cwd());
 const GRAMMAR = join(ROOT, 'src/styles/siteGrammar.css');
 const WASH = join(ROOT, 'src/styles/siteWash.css');
+const LEGAL = join(ROOT, 'src/styles/legalPages.css');
+const LEGAL_FRAME = join(ROOT, 'src/components/legal/LegalPage.jsx');
 
 // ── a small CSS reader: rules with their selectors, declarations and enclosing @media ─────────────
 export function readRules(css) {
@@ -170,6 +172,23 @@ describe('src/styles/siteGrammar.css: the grammar under one root class, at the h
         expect(/^(background|border)/.test(d.prop), `${r.selectors.join(', ')} { ${d.prop} }`).toBe(false);
       }
     }
+  });
+});
+
+describe('src/styles/legalPages.css: Terms and Privacy carry type only (the chair\'s ruling (a), 2026-12-08)', () => {
+  it('exists and breaks none of the sheet\'s laws', () => {
+    expect(existsSync(LEGAL), 'src/styles/legalPages.css is missing').toBe(true);
+    const css = readFileSync(LEGAL, 'utf8');
+    expect(readRules(css).length).toBeGreaterThan(0);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+
+  it('sections part by 28 px above the heading, as the accepted sample parted them, and by no rule', () => {
+    const decls = readRules(readFileSync(LEGAL, 'utf8')).filter((r) => r.selectors.includes('.sg .sg-prose.sg-legal')).flatMap((r) => r.decls);
+    expect(decls).toEqual([{ prop: 'margin-top', value: '28px' }]);
+    const frame = readFileSync(LEGAL_FRAME, 'utf8');
+    expect(frame.includes('sg-rule'), 'the legal frame still draws the grammar\'s rule').toBe(false);
+    expect(frame).toMatch(/className="sg-prose sg-legal"/);
   });
 });
 
