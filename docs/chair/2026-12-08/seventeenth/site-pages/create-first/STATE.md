@@ -1,5 +1,8 @@
 # SITE-PAGE CREATE FIRST: STATE (base `be48e037e3faa304a1d468331358c342d1ddeec4`)
 
+CLOSED `SITE-PAGE CREATE-FIRST STOP (D)` at the seat's context line (2026-12-08). Built and pushed: (A), (B), (C). Not
+started: (D), (E), (F), the pictures, the proofs. A successor starts from the RESUME PLAN below and this file alone.
+
 A BUILDER seat of the seventeenth chair: Create's first screen (what a visitor or a member sees at /create before a
 mode is chosen), as the accepted sample draws it. A FULL PAINTING: no wash. Branch
 `lane/site-page-create-first-2026-12-08`, cut from the join `lane/fourth-join-2026-12-06` at be48e037e3. The two forms
@@ -13,10 +16,10 @@ are `lane/site-page-create-2026-12-08`'s. The measure of this screen is that lan
 |---|---|---|
 | (A) | Tables (c) to (f) of the first screen | c932dd2c7 |
 | (B) | Guards: the census, the act, the old component's markup (`tests/components/createFirstScreen.guards.test.jsx`, fixtures `tests/components/__fixtures__/foundingWorlds.{idle,refused}.html` recorded at the base) | 28d51db2e |
-| (C) | The hook `src/hooks/useSampleFork.js`; FoundingWorlds.jsx on it, its markup unchanged | this push |
-| (D) | The cards, mounted on this screen | not yet |
-| (E) | The two cuts (each its own commit); one gold action | not yet |
-| (F) | At 390, the gauge on one row | not yet |
+| (C) | The hook `src/hooks/useSampleFork.js`; FoundingWorlds.jsx on it, its markup unchanged | 5a115e8ff (sent to the chair) |
+| (D) | The cards, mounted on this screen | NOT STARTED (STOP here; resume plan step 1) |
+| (E) | The two cuts (each its own commit); one gold action | NOT STARTED (step 2) |
+| (F) | At 390, the gauge on one row | NOT STARTED (step 3) |
 
 ## PART 0, THE FIRST SCREEN'S TABLES (c) TO (f)
 
@@ -119,7 +122,88 @@ None yet.
 `tests/lint/observedShapeReaders.walker.test.js` (2 arms: reads 2198 against 2197), `tests/lint/writerReach.walker.test.js`
 (stressTypes on _config). Compared failure text base beside tip: identical.
 
-## RESUME PLAN
+## RESUME PLAN (from this file alone; the branch tip is 5a115e8ff or later)
 
-1. `npm ci`; a base worktree at be48e037e3 (`git worktree add --detach ../base be48e037e3`, `ln -s ../settlement-engine/node_modules ../base/node_modules`); the base's proof run as in part 0.
-2. Units in order (B) to (F), one push each with this file current. Gates by name through `sh scripts/gate-tail.sh`.
+0. SET UP. `git checkout lane/site-page-create-first-2026-12-08 && npm ci`. A base worktree:
+   `git worktree add --detach ../base be48e037e3 && ln -s ../settlement-engine/node_modules ../base/node_modules`. The
+   base's proof run (about 15 minutes, background it): `T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs;
+   node $T build --tree ../base --work <pb> && node $T take --work <pb> --out <run-base> --chromium /opt/pw-browsers/chromium`.
+   Read, and no more: the chair's prompt (the seating message's rulings 1 to 7), the start files
+   (`git show origin/lane/chair-2026-11-08:docs/chair/2026-12-08/seventeenth/prompts/START-SITE-PAGE-SAMPLED.txt` and
+   `START-SITE-PAGE.txt`), the grammar `docs/chair/2026-12-05/sixteenth/site-look-research/samples/grammar/GRAMMAR.md`
+   (chair's record) with `src/styles/siteGrammar.css` and `src/components/legal/LegalPage.jsx` (the worked example), the
+   sample `samples/create/first-edits.js`, `first-in.css`, `extra.css`, and `src/components/generate/FoundingWorlds.jsx`
+   (the markup the cards redraw), `src/hooks/useSampleFork.js`, `tests/components/createFirstScreen.guards.test.jsx`.
+
+1. UNIT (D), THE CARDS. A new file `src/components/generate/FoundingWorldsCards.jsx` (THE NAME IS CHOSEN: the wiring
+   pin `tests/components/refusalSaysItOnce.test.jsx:233` asks GenerateWizard's source for `/<FoundingWorlds/`, which
+   `<FoundingWorldsCards` meets, and the cards are the sample strip, so that pin holds unedited). It takes
+   `{ onNavigate }`, calls `useSampleFork({ onNavigate })` and reads NOTHING else of the store and no page's class (the
+   empty Gallery and the landing will mount it later). Draw, in the grammar, every word FoundingWorlds.jsx prints, to
+   the character: "Founding Worlds" (h2); "Fork one of these curated settlements into your own draft, all deterministic
+   from their seed."; per sample (from `SAMPLE_SETTLEMENTS`) the picture (`tierStockImage(sample.tier)`, alt
+   `A ${sample.tier} of the kind ${sample.name} is`) as a PLATE in a hairline frame, square, no shadow; the name (h3);
+   `${sample.tier} · ${sample.terrain}` (capitalised by class, no word changed); the teaser; the tags as a list;
+   "Visit <name>" ("Visiting…" while busy) in the PLAIN face (Button primitive `variant="secondary"`, the sample's
+   `--oc-btn-*` face; NOT primary). The `<RefusalNotice refusal={refusal}>` above the cards, as today. ON PAPER THAT IS
+   OPAQUE: the header and the cards stand on a house surface (inline `background` of a theme token such as CARD or
+   CARD_HDR, so the plates test's walker would find it) and never bare on the painting (ruling 5). A rule the grammar
+   lacks goes in a stylesheet of this component's own under `.sg` (never `siteGrammar.css`). Keep a fixed picture
+   height only if the landing's reserve will need it (it is not mounted there yet; say so in STATE).
+   MOUNT: in `src/components/GenerateWizard.jsx`, the first-screen branch ONLY (today line 375,
+   `<FoundingWorlds onNavigate={onNavigate} />`, and its import at line 36) becomes `<FoundingWorldsCards ...>`; say in
+   STATE every line changed (the forms' lane changes the form's section of the same file).
+   GUARDS: add `['generate/FoundingWorldsCards.jsx (Create\'s first screen)', FoundingWorldsCards]` to `CARD_MOUNTS` in
+   the guards file (the act must hold on both); the census arms stay as they are (6 and 12). Add an arm of your own
+   that the new cards' header and every card's text stand on an opaque house surface (the same walk as
+   `createHeadersOnPlates.test.jsx`'s `bareTexts`; THAT FILE IS NOT YOURS: it stays green as written because it renders
+   the old component). Then, by name: the guards; createHeadersOnPlates; refusalSaysItOnce; refusalNoticeCoverage.walker
+   (its denominator rises by one, 7 to 8: say it); createModeAsksBeforeDiscard and wizardBackOrigin (they mock
+   FoundingWorlds.jsx to null: once the cards are mounted they render the real cards; if red for a store field, the
+   mock list is theirs to keep: STOP and send the case rather than editing them); generateWizard.smoke, wizard.smoke;
+   deepCraftKillList; lucideTotality; rawButtonBaseline; phoneChromeFloor and publicChromeFloor censuses (a new file
+   with chrome sizes may need a row: that is a figure for the owner's signing, list it, do not sign); the anchor walker
+   `tests/lint/negativeAssertionAnchor.walker.test.js` (6 files red at base and tip today, the same six) and the
+   sovereignty walker `-t "EACH-FAMILY PARK DEBT"` (green). Push with STATE.
+
+2. UNIT (E). Each its own commit, the census in the guards file moving in the commit that moves it.
+   (E1) THE ARROW: the visitor's button prints `t('hero.v2.ctaTemplate')` = `'Forge a {tier} →'` (`src/copy/en.js:80`);
+   the arrow is in that string, not the icon (the `trailingIcon` ArrowRight does not render: the signed-in button
+   prints none). Cut ` →` from the string; `tests/ui/homeHeroAnonGauge.test.jsx:86` finds the button by the key, so it
+   follows. Census: 'Forge a town →' becomes 'Forge a town'.
+   (E2) THE TRAILING "Sign in": `src/components/HomeHero.jsx`, the anon footnote, the block `{onSignIn && (<> {' '}
+   <Button variant="ghost" ...>Sign in</Button> . </>)}` after `{t('hero.note')}` (about lines 526 to 552): remove it
+   and its full stop; "Sign in to push further." stays (it is `hero.note`). Census: the visitor's 6 becomes 5.
+   (E3) ONE GOLD ACTION (ruling 3): "Forge a town" stays `variant="primary"`; on the first screen every other action is
+   plain: the three "Visit" are plain on the cards already (D); ALSO, in GenerateWizard's first-screen branch, the
+   interrupted-save note's "Restore" (`<Button variant="primary" size="sm" onClick={handleRestoreDraft}>`, about line
+   355) is a second gold action when it shows: make it `variant="secondary"` and list it for the veto. At the day's cap
+   the hero shows "Create free account →" (primary) in place of "Forge a town": it is then the screen's one gold
+   action; leave it, and say so in STATE (a state for the chair to confirm).
+   Rows for the owner's veto (wave 1): "Forge a town →" to "Forge a town" (the visitor's button); "Free anonymous
+   generations are capped at town size. Sign in to push further. Sign in ." to "... Sign in to push further." (the
+   header's "Sign in" stays); the three "Visit <name>" gold to plain; "Restore" gold to plain.
+
+3. UNIT (F), AT 390 THE GAUGE ON ONE ROW (the measure's item 21; the sample's `first-in.css`). FIRST LOOK: HomeHero's
+   `GaugeStation` already carries "SIX ON ONE ROW AT PHONE WIDTH (P17, measured 2026-12-06)" (a station's minimum width
+   `auto` on a phone) and `tests/ui/homeHeroGaugeOneRow.test.jsx` exists: take `create-member@390` on the base and see
+   whether the six stand on one row. What the sample adds beyond that: the names alternating on two lines below the rule
+   with a hairline leader in gold-700, and the figures 10 px to 12 px. Build only what the base lacks, in HomeHero (Create
+   only) or a stylesheet of the first screen's own under `.sg`; the 12 px figure is a size: if a token table pins it,
+   list it for the owner's signing.
+
+4. PICTURES FIRST (after D to F): the screen for a visitor and for a member, at 1440 and at 390, the base beside the
+   build, the accepted sample as a third panel in the first picture of each width (mount the fragment by
+   `samples/grammar/mount.cjs`, GRAMMAR.md says how); at most eight; JPEG 70, each under 200 KB, in
+   `docs/chair/2026-12-08/seventeenth/site-pages/create-first/pictures/` with a README in a visitor's words; committed
+   and pushed ALONE; send the chair that sha at once.
+
+5. THE PROOFS: `node $T build --tree . --work <pt> && node $T take --work <pt> --out <run-tip> --chromium /opt/pw-browsers/chromium`,
+   `node $T compare <run-base> <run-tip> --md <proof.md>`: every page outside the first screen equal to the pixel at
+   both widths, the two forms (create-basic, create-advanced) and a made settlement (create-made) among them, the
+   landing equal (the commons fallback is the old component). Then `tests/design/contrast.test.js` and
+   `tests/lint/pageClashCensus.walker.test.js` by name; text off the paper 0; the measures beside the sample's
+   (`samples/create/MEASURES.md`). Merge the join (`git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit
+   FETCH_HEAD`), gates again, the pictures removed in the commit before the close, close `SITE-PAGE CREATE-FIRST BUILT
+   <sha>` and report to the chair (session_019yED1SKqbHW8cJMgVvEVp3): the sha first, at most fifteen lines, ending with
+   the rows for the owner's veto, old beside new.
