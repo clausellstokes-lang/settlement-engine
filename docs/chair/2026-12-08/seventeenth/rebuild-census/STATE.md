@@ -15,11 +15,14 @@ The class is the FIRST of these that holds, in this order:
 1. **shell**: outside `<main id="main-content">` and inside `header`, `footer`, `[role=banner]`, `[role=contentinfo]` or a `nav` that is not inside a dialog.
 2. **working text (control contents)**: the run of an `input`, `textarea` or `select`.
 3. **heading**: inside `h1` to `h6` or `[role=heading]`.
-4. **mark**: three characters or fewer; or digits and signs only (`0-9 . , % / : + - −` and space) and eight characters or fewer; or inside an `svg`.
-5. **control label**: inside `button`, `[role=button]`, `summary`, `[role=switch]`; or an `a` whose text is the whole text of its nearest block (a link standing alone).
-6. **working text**: inside `[role=tab]`, `[role=menuitem]` (and its radio and checkbox kinds), `[role=option]`, `option`, `label`, `legend`, `td`, `th`, `[role=cell]`, `[role=gridcell]`, `[role=row]`, `dt`; inside a `form` or a `fieldset`; the text of an element another names by `aria-describedby` (a help line); inside an `li`, `[role=listitem]` or `dd` whose own block text is under 120 characters.
-7. **reading prose**: inside `p`, `blockquote`, `figcaption`, an `li` or `dd` of 120 characters or more; or a run whose nearest block holds 80 characters or more.
-8. **unclassed**: none of the above. Listed, never forced.
+4. **control label (a word)**: inside a control (`button`, `[role=button]`, `summary`, `[role=switch]`, or an `a` whose text is the whole text of its nearest block, a link standing alone) and holding a word of two or more letters, whatever its length.
+5. **mark**: digits and signs only (`0-9 . , % / : + - −` and space) and eight characters or fewer; a single character; inside an `svg`; or, outside a control, three characters or fewer.
+6. **control label**: any other text inside a control.
+
+(Points 4 to 6 as the chair RULED them on 2026-12-08, before the first full run: a control's word is its label whatever its length; the circled "?" stays a mark by the single-character rule. The rule as first sent had mark before control label.)
+7. **working text**: inside `[role=tab]`, `[role=menuitem]` (and its radio and checkbox kinds), `[role=option]`, `option`, `label`, `legend`, `td`, `th`, `[role=cell]`, `[role=gridcell]`, `[role=row]`, `dt`; inside a `form` or a `fieldset`; the text of an element another names by `aria-describedby` (a help line); inside an `li`, `[role=listitem]` or `dd` whose own block text is under 120 characters.
+8. **reading prose**: inside `p`, `blockquote`, `figcaption`, an `li` or `dd` of 120 characters or more; or a run whose nearest block holds 80 characters or more.
+9. **unclassed**: none of the above. Listed, never forced.
 
 Where it sits, for every run: the nearest heading before it in the page's order, and of the element or its nearest ancestor that has one: the role, the `data-testid`, the class. Nothing is added to the product.
 
@@ -43,6 +46,8 @@ The meaning is the FIRST of these that holds for the element that carries the co
 10. **structure**: a border or `hr` not on a control; the text of a heading; a rubric (capitals with letter spacing).
 11. **decoration**: an element hidden from the reader's assistive tools (`aria-hidden`) that shows a glyph or a fill; a fill of a box that is not a control.
 12. **unclassed**: none of the above. The text colour of ordinary running text in a hue falls here and is listed.
+
+The chair's ruling on part 2 (2026-12-08): "a control's own chrome" STAYS; table (c) lists every control's chrome in a ruled family (gold, oxblood and the reds, green, purple, slate) where the family's one meaning is not what the control does; table (b) shows the class among each family's meanings. The main action stays a guess by size; a table names, for each page, the control the rule took (its label), both where two tie.
 
 ## PART 1: THE SIZES
 

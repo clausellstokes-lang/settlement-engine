@@ -93,10 +93,12 @@ export function collectRuns() {
     if (!inMain && el.closest('nav') && !el.closest('[role=dialog],dialog')) return 'shell';
     if (isControl) return 'working';
     if (el.closest('h1,h2,h3,h4,h5,h6,[role=heading]')) return 'heading';
-    if (text.length <= 3 || (text.length <= 8 && /^[0-9.,%/:+\-−\s]+$/.test(text)) || el.closest('svg')) return 'mark';
-    if (el.closest('button,[role=button],summary,[role=switch]')) return 'control';
     const a = el.closest('a');
-    if (a && collapse(blockOf(a).innerText) === collapse(a.innerText)) return 'control';
+    const inControl = !!el.closest('button,[role=button],summary,[role=switch]') || !!(a && collapse(blockOf(a).innerText) === collapse(a.innerText));
+    // The chair's ruling of 2026-12-08 (STATE.md): a control's text with a word of letters is its label, whatever its length.
+    if (inControl && /[A-Za-z]{2,}/.test(text)) return 'control';
+    if ((text.length <= 8 && /^[0-9.,%/:+\-−\s]+$/.test(text)) || text.length === 1 || el.closest('svg') || (!inControl && text.length <= 3)) return 'mark';
+    if (inControl) return 'control';
     if (el.closest('[role=tab],[role=menuitem],[role=menuitemradio],[role=menuitemcheckbox],[role=option],option,label,legend,td,th,[role=cell],[role=gridcell],[role=row],dt,form,fieldset')) return 'working';
     for (let e = el; e && e !== document.body; e = e.parentElement) if (e.id && described.has(e.id)) return 'working';
     const li = el.closest('li,[role=listitem],dd');
