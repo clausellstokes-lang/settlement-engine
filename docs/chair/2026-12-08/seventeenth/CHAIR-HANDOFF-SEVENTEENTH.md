@@ -881,7 +881,9 @@ otherwise.
   - READER CLOSE 18 CLOSED `R18 AMEND` (its STATE at 2bef4a7df6 on `lane/reader-close-o-2026-12-08`). Guarantee 4
     STANDS (10,944 pages parent beside tip, 0 moved; the PDF 16 of 16 identical). Guarantees 1, 2, 3 and 5 are
     amended. ACCEPTED AS READ and ruled as four units of the feed lane, after its present list, sent to FEED-CURE 9
-    by message at 18:06 UTC:
+    by message at about 18:02 UTC (that message's own head says 18:06, and the one to the joiner 18:02: labels the
+    chair typed and did not read from a clock, against rule 29; the seating of WORDS-BUILD A2 is stamped 18:00:34
+    by the platform and both messages followed it within three minutes):
     - 7a. Unit 6's number rule emptied a list of positions it was not written for, on the two roads that keep the
       owner's keys, and a face stopped printing there (0 of 30 on DM-edited records; 30 of 30 before the rule). TWO
       GUARANTEES: the owner's opted-in full share prints the owner's own face (K3-2 (7)); the veiled projection
@@ -914,7 +916,7 @@ otherwise.
     label differing from the label one save under the cap, and by no "at cap". One plant.
   - DOORS 18's LAST UNIT ACCEPTED (b4238f51c5, tip 42626583b7): one row banked under `after-base:
     site-library-2026-12`, with T-31's three reasons as the last keys; the door's check exits 0; the walker reads
-    43 of 43. It joins as D-DEBTS (3), ordered of JOINER 9 at 18:02 UTC: AFTER its whole-directory runs end and
+    43 of 43. It joins as D-DEBTS (3), ordered of JOINER 9 at about 18:01 UTC: AFTER its whole-directory runs end and
     their reds are sent by name. The tree is not moved under a running gate.
   - FEED-CURE 9, part 1 (b) BUILT (51246173a2): the fact-layers register moved by the door's move mode, 19 rows,
     totals 8, 12 and 463 before and after, its walker 17 of 17.
