@@ -207,3 +207,15 @@ None yet.
    FETCH_HEAD`), gates again, the pictures removed in the commit before the close, close `SITE-PAGE CREATE-FIRST BUILT
    <sha>` and report to the chair (session_019yED1SKqbHW8cJMgVvEVp3): the sha first, at most fifteen lines, ending with
    the rows for the owner's veto, old beside new.
+
+6. THE CHAIR, 2026-12-08 21:57 UTC (arrived after the STOP; for the successor):
+   (a) THE SCROLL PROOF IS READ AS A SHARE, NOT A COUNT: the share of frames dropped among the frames the run scrolled,
+   on the WORST of at least three runs, with the raster time a frame beside it where the tool gives it. A page PASSES
+   when the tip's worst share is no more than twice the base's worst share AND its raster time a frame is no more than a
+   quarter above the base's. Where the base's page is shorter than two screens, the tip is held, in shares, against
+   /terms and /pricing measured in the same run, and passes when its worst share is no more than the worse of those
+   two. Write the counts and the frames beside every share.
+   (b) WHAT THE JOIN HOLDS IS READ BY ANCESTRY, never by a search of its text. The ground for Create's pages (unit 1b,
+   bd50d18cc) is held since the join's merge a87d69e4c0 (tip 741fe2e3c0): `git fetch origin lane/fourth-join-2026-12-06
+   && git merge-base --is-ancestor bd50d18cc FETCH_HEAD && echo HELD`. With it the view's page `first` can be listed on
+   the ground by the recipe's item 7: merge the join before listing it, and say the sha.
