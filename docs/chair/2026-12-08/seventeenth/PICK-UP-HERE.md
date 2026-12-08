@@ -46,6 +46,16 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (T-13 and after; the table above is t
 - DOORS 15 CLOSED `DOORS 15 BUILT` at 9fe9ff8557, accepted (T-13): nothing left on that lane.
 - DOORS 14 asked on its Part 2 and was answered (T-14): the fallback, one arm re-cast, one arm added (a failed
   import says the take-down's failure sentence). FEED-CURE 8 stopped on its Part 1 and was answered (T-15).
+- THE OWNER'S ORDER OF 2026-12-08 (T-18): THE REBUILD OF THE SITE'S PAGES GOES BEFORE THE RELEASE. Its lanes are T-20.
+  The pictures (DOORS 17) move to the end, on the rebuilt pages.
+- THE JOIN is at 21297794ce since 16:30 UTC's writing: D-guide merged and accepted (T-17). ORDERED: D-cures at 45d080a126; then
+  the three defects lanes (wave 0, T-20); D-doors and D-debts as their seats close; then the one set of runs.
+- DOORS 16 CLOSED `DOORS 16 BUILT` at d455bffc57 (record commit 45d080a126), accepted (T-19). ENGINE-CURE 3 CLOSED
+  `ENGINE-CURE 3 BUILT` at 1d0cc6ea0a, accepted (T-19); one more unit (part 4) was sent to it by message.
+- SITE-WORDS 10 CLOSED and RULED: `words/RULED-9.md` (T-16).
+- DOORS 18, a small seat for the walkers' debts of two closed lanes (T-17): `prompts/START-DOORS-18.txt`, on
+  `lane/doors-debts-2026-12-08` from 21297794ce; joins as D-debts.
+- THE CHAIR'S PRIVATE HAND-OVER has begun (part 18a). It is not in any branch: the owner keeps it.
 - STILL TO WRITE of the second wave: the reader of 217 whole. The feed's reader's brief is written
   (`prompts/START-READER-CLOSE-19.txt`), seated after FEED-CURE 8 closes, on a scratch merge of the join with the feed.
 
@@ -74,19 +84,23 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 |---|---|---|---|
 | DOORS CHECK 1 (reader) | `prompts/START-DOORS-CHECK-1.txt` | the doors' fifth merge is pushed | the join at that sha |
 | DOORS CHECK 2 (reader) | `prompts/START-DOORS-CHECK-2.txt` | the same | the same |
-| DOORS 17 (the pictures) | `prompts/START-DOORS-17.txt` | the same, and DOORS 16's measuring tool is on the join | the same |
+| DOORS 17 (the pictures) | `prompts/START-DOORS-17.txt`, to be amended for the rebuilt pages | AFTER THE REBUILD'S WAVES HAVE JOINED (T-18); the measuring tool is `docs/chair/2026-12-05/sixteenth/doors/tools/markContrast.mjs` | the final tree |
 | ENGINE CHECK 2 (reader) | `prompts/START-ENGINE-CHECK-2.txt` | the doors are joined AND ENGINE-CURE 3 has closed | a scratch merge of the join with the cure's tip |
 
 A reader is seated as the first wave's reader was (the reader's effort, its own new branch cut from the tree it reads,
 its files only under its own folder). READER CLOSE 19 (the feed's reader, `prompts/START-READER-CLOSE-19.txt`) is
 seated after FEED-CURE 8 closes. Still to write: the reader of 217 whole.
 
-### THE LINE FROM HERE
-The doors joined and read once; the doors' reader and the engine's second reader on that tree; the feed's reader, then
-step 13; R18 ruled, then step 14; the server lane's units H, I and J, its reader of 217 whole, unit 3 after step 14; the
-engine cure's join step; the five edge bundles rebuilt at the final tree in a clean checkout; part E once, on both
-builds; then the declaration. After it: the sizes to the owner, the stored figures refreshed once, the whole suite in
-four shards, the release line moved by fast-forward, CI on pull request 75, its description, the owner's deploy order.
+### THE LINE FROM HERE (as the owner's order of 2026-12-08 changed it, T-18 and T-20)
+The doors joined (D-cures, D-doors, D-debts) and run once; the doors' two readers on that tree. BESIDE THEM, THE
+REBUILD: wave 0's three lanes joined; the words (three builders); the type floor and the hues (one lane) with the wash
+beside them; the five page lanes; the landing; then the pictures once and the owner's viewing. BESIDE BOTH: the feed's
+reader, then step 13; R18 ruled, then step 14; the server lane's units H, I and J, its reader of 217 whole, unit 3
+after step 14; the engine's second reader and the engine cure's join step. THEN, ON THE FINAL TREE: the whole-directory
+runs again, the census read once more, the five edge bundles rebuilt in a clean checkout, part E once on both builds,
+the declaration. After it: the sizes and every figure the rebuild moved to the owner, the stored figures refreshed
+once, the whole suite in four shards, the release line moved by fast-forward, CI on pull request 75, its description,
+the owner's deploy order.
 
 ## The owner: what is with him now
 1. The private hand-over file, asked for in this chat.
@@ -97,6 +111,10 @@ four shards, the release line moved by fast-forward, CI on pull request 75, its 
    figures.
 3. The link to his Kickstarter page, and whether that page is live or pre-launch (W-167). Nothing of the landing's
    "Early access" label is built until he gives it.
+3a. THE CAP'S FIGURES ARE IN (T-19): the chair's advice goes to him in chat with them; the decision is his.
+3b. HIS VETO ON THE WORDS is a veto and not a gate (T-18): the nine rulings are built as ruled; he strikes a row by its
+   number. ENGINE-CURE 3's two new sentences (T-19) are on the same list.
+3c. He may say "closures first" and the release is split from the rebuild (T-18).
 4. NAMED FOR HIS VETO, told in chat: the three lint registers moved with the feed lane's classifier (T-15): one
    register's rows go 11 to 12 with its occurrences unchanged, which the chair ruled a move and not a rise; one
    walker's home exclusion walks one named file; a register's door gained a move mode that raises nothing.

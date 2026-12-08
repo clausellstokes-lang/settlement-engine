@@ -25,6 +25,15 @@ otherwise.
   wordings. He chose the answer **"Same grants (Recommended)"** (an option of the question, chosen by him; not typed words).
   Its text told him that one successor is seated on each of the ten paused lanes and that the private hand-over file is
   asked of him in his next message.
+- Between 16:16 and 16:22 UTC on 2026-12-08, typed: "Are you also working on rebuilding the remaining site pages?" The
+  chair answered no (nothing of the site's roadmap is built in the product; the sixteenth chair's record held the sweep
+  behind the release) and recommended keeping it behind the declaration. He typed: **"Before the release"**.
+- The chair restated its reading (the whole roadmap of 2026-12-05 built in the product before the declaration) and asked
+  whether the nine words rulings should be built as ruled with his veto afterwards. He typed: **"Don't you have the
+  roadmap?"** The chair then read the roadmap's governing sections (0, 1, 7 and 8) and his list whole, withdrew the
+  question, and told him how it reads them (T-18). The chair had also told him one cost it had not named before: the
+  release carries the closures of the reported findings, none of them deployed, and they wait with it; he may say
+  "closures first" and the release is split.
 - **THE PRIVATE HAND-OVER FILE (the sixteenth chair's, through part 17v) HAS NOT BEEN RECEIVED at this writing.** Until it
   comes, nothing that rests on a particular kept by message is briefed or ruled: the server lane's units H, I and J; the
   figures reader's first reading (part 17u) and the chair's question to it; the engine cure's part D; the feed's nuance of
@@ -261,3 +270,123 @@ otherwise.
   - NAMED FOR THE OWNER'S LIST with these: one walker's home exclusion now walks one named file; one door (two if the
     presumed-things door needs it) gained a move mode that raises nothing. No FIRST total, ceiling or pinned list moved.
 
+- **T-16 SITE-WORDS 10 CLOSED `SITE-WORDS 10 BUILT` AT 4b75e67c1, RULED (written 16:27 UTC).** Its two tables (the site's frame,
+  88 rows; the places that say "early access", 10 rows) were read whole by the chair, with the launch dialog, its gate
+  and the signed-out banner read in the code. The ruling is `docs/chair/2026-12-05/sixteenth/site-look-research/words/
+  RULED-9.md`, the ninth words ruling, in the eighth's form. One row is ruled by message (the root card's second line;
+  the chair's private hand-over, part 18a). Nothing is left on that lane.
+
+- **T-17 THE JOIN'S THIRD DOORS MERGE ACCEPTED (149b642c5c, D-guide; STATE at 21297794ce), AND THE WALKERS' DEBTS RULED
+  (written 16:27 UTC).** The joiner read two walkers by name on the joined tree: the anchor walker's "no NEW un-anchored
+  negative" red by five files, and the sovereignty walker's each-family park debt at 108 against its ceiling of 106. The
+  chair read the anchor walker's head and the park arm. THEY ARE DEBTS OF T-2's GATES, NOT OF A MERGE: the lanes closed
+  without `tests/lint`, as T-2 told them to, and each is red by the same name at its lane's own tip.
+  - The mounts walker (`tests/components/doorMounts.walker.test.js`, the doors lane's): its three negatives are anchored
+    on that lane already (26ed3c53) and clear at D-doors; its one `test.each` parks the file and is sent to DOORS 14 in
+    its own lane, by message, if it has room.
+  - The draw and works lanes' five test files (fifteen negatives in four files; two `it.each` in one) go to ONE SMALL
+    SEAT, DOORS 18, on `lane/doors-debts-2026-12-08` cut from the join's tip 21297794ce
+    (`prompts/START-DOORS-18.txt`). It changes those five test files only. The cure of a negative is a real anchor
+    first, the one-line marker with a true reason second; of a park, the walker's own prescription. No assertion is
+    weakened, no ceiling, frozen list or census figure is touched; a plant per file. It joins as one more merge,
+    D-DEBTS, after D-doors and before the one set of runs.
+  - NAMED: a file that leaves the park puts its tests into the sovereignty walker's census, which is already red and is
+    the owner's figure. The seats say it before and after and re-pin nothing.
+  - Three reds two seats called "the base's" (`tests/copy/landingProseGrounding.test.js`, `tests/copy/
+    voiceMechanics.test.js`, `tests/docs/docCounts.test.js`) are with the joiner to read by name at the join's base and
+    on its tip, with the first commit that reds each. Nothing is cured until that is read.
+
+- **T-18 THE OWNER'S ORDER: THE REBUILD OF THE SITE'S PAGES GOES BEFORE THE RELEASE (written 16:27 UTC; his words are in
+  section 1).** It reverses the sixteenth chair's "the sweep waits for the release". READ BY THE CHAIR, each line his to
+  correct:
+  - WHAT IT IS: the site's roadmap (`docs/chair/2026-12-05/sixteenth/site-look-research/roadmap/SITE-ROADMAP-DRAFT.md`,
+    read whole and corrected by the sixteenth chair on 2026-12-06; his list with the fourteen decisions he deferred to
+    the chair is `OWNER-LIST.md` beside it) built in the product, waves 0 to 9 of its section 8.3, before the
+    declaration. Not more samples: the roadmap asks one sample for each wave and the six exist and passed.
+  - HIS "BEFORE THE RELEASE" IS THE WORD THAT STARTS THE WAVES. The roadmap held every wave after wave 0 until he had
+    read it.
+  - THE WORDS: the roadmap says every changed wording goes to him old beside new WITH ITS WAVE, UNDER HIS VETO. A veto,
+    not a gate. So the words wave builds the nine rulings (`words/RULED-1.md` to `RULED-9.md`) as ruled, and he strikes
+    a row by its number at any time; a struck row is put back by a builder. NOT BUILT, AND LISTED: a row that needs a
+    fact only he holds (the Kickstarter link and its state; the currency he charges in), a row marked his word, his
+    fact or his pick where no pick of the chair's is recorded, and every row ruled by message in the private hand-over
+    the chair has not received.
+  - THE GROUND: where the roadmap or a sample's plan says "sheet", read the wash at strength 62 (the sixteenth chair's
+    record, W-63, W-70 and W-107).
+  - WHAT STAYS HIS in it, by the roadmap's own section 1 and 8.1: every wording (his veto), every size and the signing
+    of any stored figure a wave moves, the legal text, merges, deploys and production. A ceiling that only falls is
+    lowered by the builder that lowers the count.
+  - WHAT IT CHANGES IN THE RELEASE'S ORDER. (a) The rebuild's lanes are cut from the fourth join once it holds the
+    doors, and each comes back to the joiner as a merge. (b) THE PICTURES (DOORS 17, T-12) are not taken after the
+    doors' fifth merge: they are taken once, at the end, on the rebuilt pages, the doors' pictures among them. (c) THE
+    DOORS' TWO READERS still read when the doors are joined (their guarantees are what a closed door does, which the
+    rebuild must not change); the census is read once more on the final tree. (d) The feed, engine and server lanes,
+    their readers and steps 13 and 14 go on beside the rebuild: they touch other files. (e) The whole-directory runs
+    are made again on the final tree, and the sizes and stored figures go to him once, after the rebuild.
+  - THE COST HE WAS TOLD: the declaration moves out by the rebuild's length, and the closures of the reported findings
+    wait with it unless he says "closures first".
+
+- **T-19 TWO SEATS CLOSED (written 16:27 UTC).**
+  - DOORS 16 CLOSED `DOORS 16 BUILT` at d455bffc57 (its record commit 45d080a126), ACCEPTED. The chair read its product
+    change whole: `PricingBands.jsx` keeps a table of the FAQ's sentences that say a closed thing runs, keyed by each
+    sentence's own words, and does not render one while any of its doors is closed; no word changed; with the door open
+    the answer is today's (asserted); a row in the selling table; four arms, three plants. Its measuring tool is
+    committed (`docs/chair/2026-12-05/sixteenth/doors/tools/markContrast.mjs`; it takes `--chromium
+    /opt/pw-browsers/chromium` in these containers): 35 marks, the worst at 4.52 to 1. Sent to the joiner as D-cures.
+  - ENGINE-CURE 3 CLOSED `ENGINE-CURE 3 BUILT` at 1d0cc6ea0a, ACCEPTED. The chair read its STATE's three parts whole.
+    Part 1 (T-3): every failure of a re-roll through the service is now said and settled in one place
+    (`settlementRegenAction.js :: remoteRegenPartsSaid`), a refusal for size by its own sentence, any other by a general
+    one, nothing written; six plants; one existing arm moved from "rejects" to "is refused", its codes held. Part 2: the
+    lane's gates, and the function's own Deno arms executed for the first time, 35 of 35. Part 3: the cost of one call
+    (below).
+  - ITS WORDS, FOR THE OWNER'S VETO (old: nothing was said): "Too large to reroll" / "This settlement is too large for
+    the forge to reroll, so it is unchanged. A second reroll meets the same limit." and "Reroll failed" / "The forge
+    could not reroll that section, so the settlement is unchanged. Try once more."
+  - ITS FINDING, RULED IN AS PART 4, sent to it by message: a served reply that does not carry the section asked for
+    passes the transport's check and is WRITTEN (history saved as undefined). By T-3's own guarantee that is a failure:
+    said by the general sentence, nothing written, both sections; no new sentence, reason or code. Only a break of the
+    service's contract makes that reply, so this completes the guarantee and adds no hardening.
+  - NAMED, NOT BUILT: a failed re-roll through the service no longer reaches the page's error reporter (it reached it
+    only as an unhandled rejection). Accepted for this release; on the owner's list.
+  - THE COST OF ONE CALL, FOR THE OWNER'S DECISION ON THE CAP (the seat's table, ten runs each, median and worst; Node in
+    the seat's container, NOT the platform's runtime, never the live site): the largest town with everything excluded
+    posts 851 KB and is served in 79 / 108 ms at 107 MB peak; with everything forced it posts 1.68 MB (1.87 MB with a
+    DM's edits) and is refused by the cap as it stands in 30 to 50 ms; with the cap lifted in the harness only, its
+    roster re-roll takes 469 / 545 ms (518 / 744 ms edited) at 152 to 156 MB peak and answers 0.61 MB; its history
+    re-roll stays near the small town's cost. THE PLATFORM'S LIMITS ARE NOT CONFIRMED: the repository says only "2 s of
+    CPU"; the platform's pages could not be reached from the seat; a search's extract (not the page) gives 256 MB and
+    2 s of CPU. No limit on a request body's size was found. The chair's advice goes to him in chat with these figures.
+
+- **T-20 THE REBUILD'S LANES (written 16:30 UTC; the chair read the roadmap's sections 0, 1, 3.1, 3.2, 4.C, 4.D, 4.H, 4.I, 4.J,
+  7, 8 and 9 and the owner's list whole; each wave's own page section is read before that wave is briefed).** The waves
+  and their order are the roadmap's (8.3) and its reasons stand: words first, sizes and colours before any page is
+  recomposed, the landing last. WHERE A LATER RULING DIFFERS FROM THE ROADMAP, THE LATER RULING HOLDS: the wash for the
+  sheet (W-63, W-70, W-107); the nine words rulings; the promises ruling (`words/RULED-4.md`: `/covenant` and `/bounty`
+  retired with redirects, About's covenant band gone), where the roadmap's 4.I6 kept both pages; the four doors (a
+  closed page is not rebuilt: THE REALM IS LEFT AS IT IS, behind its door, and map work is tabled by the owner's word
+  of 2026-12-02).
+  - WAVE 0 IS BUILT AND NOT JOINED: `lane/site-defects-a-2026-12-06` (3676c824e5), `-b-` (e51af968ba), `-c-`
+    (ff360fee11), closed and accepted by the sixteenth chair (W-68, W-72, W-74, W-75), merge-base fcc2894aa7. They join
+    now, as S-0a, S-0b and S-0c, straight after D-cures. The chair's trial merges at the join's tip 21297794ce, each
+    lane alone in a scratch worktree, nothing pushed: one conflicted file each, a register (`scripts/mutation-sweep.sh`
+    for a and c, `scripts/mutation-coverage-manifest.json` for b); both sides' entries are kept, as for the doors.
+  - WAVE 1, THE WORDS: THREE BUILDERS SIDE BY SIDE, SPLIT BY PAGE so that no two change one page. Each takes every
+    ruled row whose file is in its family, from all nine rulings. WORDS-BUILD A: the landing, Pricing and buying, the
+    Compendium, Create, the Gallery and its public frames. WORDS-BUILD B: the About family (About, the Guide, the
+    Hall, the First Hundred, the Roadmap page, the two retired pages), the legal pages, the sign-in family, the mails.
+    WORDS-BUILD C: the Account page, the Library and the DM Screen, the shell (the header's and footer's words, the
+    banners, the error cards, the feedback panel, the launch dialog, the pages' titles). Each is cut from the join once
+    wave 0 is merged; a row whose "old" no longer matches the tree is not guessed: it is listed. Each merges the join's
+    tip into its own lane before it closes and resolves its own conflicts, so the joiner's merge is clean.
+  - WAVES 2 AND 3 (the type floor, one meaning for each hue) are ONE lane, one seat after the other: they change the
+    same style lines. Cut when wave 1 has joined. THE WASH is built once, as a shared piece, on its own lane beside
+    them, from `samples/grammar/ground/` and `samples/wash2/`.
+  - WAVES 4 TO 8 (the reading pages; Pricing and the Account page; the Compendium; the Gallery and the public frames;
+    the shell) are five lanes side by side, cut when waves 2 and 3 and the wash have joined. WAVE 9, the landing, last.
+  - HOW IT IS HELD (the roadmap's 9.1): layout and wording in separate commits; a guard written before the change it
+    holds; the same fixed set of captures before and after every wave; the legal text pinned to the character; the
+    dossier's hashes, the engine's goldens and the provenance register unmoved; no file of the dossier or the engine in
+    any wave's list.
+  - WHAT THE OWNER SEES: the built pages old beside new at 1440 and at 390, taken once by the pictures seat when the
+    waves have joined, with each wave's words old beside new. A ceiling that only falls is lowered by its builder; a
+    size or a stored figure that moves is listed for his signing and is not signed by anyone else.
