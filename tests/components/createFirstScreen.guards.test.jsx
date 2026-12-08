@@ -108,7 +108,7 @@ describe('the census of the first screen\'s controls, by name', () => {
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     expect(controlNames(container)).toEqual([
       'Town300–2,500',
-      'Forge a town →',
+      'Forge a town',
       'Sign in',
       ...SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`),
     ]);
