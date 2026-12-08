@@ -17,8 +17,9 @@
  * THE LADDER HOLDS EVEN HERE (§2b):
  *   glance    — how many chairs are held, of thirty;
  *   sentence  — any plate, read aloud (each plate's accessible name is the sentence);
- *   table     — the roll as a real table beneath the ceremony, so the Hall is never
- *               the only path to the facts.
+ *   list      — the roll as the grammar's ruled list, one row a held chair, so the
+ *               facts are plain text in reading order (it replaced the folded table,
+ *               which repeated it: the chair's ruling, SITE-PAGE FOUNDERS 2).
  *
  * COMPOSED IN THE SITE GRAMMAR (SITE-PAGE FOUNDERS 2; the seventeenth chair's ruling on the Hall,
  * recorded in docs/chair/2026-12-08/seventeenth/site-pages/founders/STATE.md). The dark slab went: the
@@ -46,11 +47,9 @@ import HallCovenant from './HallCovenant.jsx';
 import RequestChairLetter from './RequestChairLetter.jsx';
 import {
   HALL_CHAIR_COUNT, buildHallRoll, hallCount, showsRequestControl,
-  chairNumeral, seatedLabel,
 } from '../../lib/foundersHall.js';
 import { viewToPath } from '../../lib/routes.js';
 import HouseDevice from '../brand/HouseDevice.jsx';
-import { EMPTY_VALUE } from '../theme.js';
 
 /** The glance line. Held and open come from ONE count object — they cannot drift. */
 function HallCounter({ count }) {
@@ -60,37 +59,6 @@ function HallCounter({ count }) {
         ? `${count.total} chairs stand ready`
         : `${count.held} of ${count.total} chairs held`}
     </div>
-  );
-}
-
-/** The table rung of the ladder — folded away, but always reachable. */
-function HallTable({ roll }) {
-  if (roll.length === 0) return null;
-  return (
-    <details className="sg-prose">
-      <summary>The roll, as a table</summary>
-      <div className="sg-table-wrap">
-        <table className="sg-table">
-          <caption>Every held chair, in the order the Hall shows them.</caption>
-          <thead>
-            <tr>
-              <th scope="col">Chair</th>
-              <th scope="col">Founder</th>
-              <th scope="col">Seated</th>
-            </tr>
-          </thead>
-          <tbody>
-            {roll.map((c) => (
-              <tr key={c.chair}>
-                <th scope="row">{chairNumeral(c.chair)}</th>
-                <td>{c.displayName || 'Held'}</td>
-                <td>{seatedLabel(c.seatedAt) || EMPTY_VALUE}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </details>
   );
 }
 
@@ -161,7 +129,6 @@ export default function FoundersHallPage({ onNavigate }) {
             <div className="sg-prose"><p>No chair has been taken yet.</p></div>
           ) : null}
 
-          <HallTable roll={roll} />
 
           <hr className="sg-rule" />
           <HallCovenant />
