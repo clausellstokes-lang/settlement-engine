@@ -80,7 +80,69 @@ reason: the narrator's regeneration (`StaleNarrativeModal` asks the AI narrative
 (the Realm's, closed, and in the browser by ruling). No generation was found by search on the DM screen, the Gallery,
 Pricing, the Account or the legal pages: each is opened in the run to confirm.
 
-## Next
-The stand-in (fresh edge bundles in the scratch worktree, three builds byte-equal; a flagged client; the real
-handlers behind a local server with a recording double), then guarantee 1 row by row, the measure with (i) to (iii),
-guarantee 2, guarantee 3.
+## STATE 2: STOPPED AT THE LINE (written 2026-12-08 18:40 UTC, by the chair's order; context past the program's line)
+
+CLOSE: `ENGINE CHECK 2 STOP F4`. Guarantee 1 is read in part; the measure, guarantee 2 and guarantee 3 are NOT READ
+(only (ii) of the three was run). Particulars and one wording observation went to the chair by message.
+
+### How the tree, the bundles, the seed and the stand-in are made (CONFIRMED; times of this container, never the site)
+1. Scratch merge, outside the checkout: `git worktree add --detach ../merged 1aeee92d6a89164e7519ff5687c34e28f90cf152`,
+   then in it `git merge --no-ff 37afa816946c2acf5f6a978b56c0424a21269a08`; resolve the two hunks exactly as STATE 1
+   says (no other conflict); `git add` the two files; commit locally (the hook changes nothing: tree 735d87ec35).
+   `npm ci` in it (its own install, about two minutes).
+2. Fresh edge bundles: `sh tools/rebuild-edge.sh ../merged <outdir>` (three runs, byte-equal, about a minute).
+   At this tree: engine sourceHash 8eb470a185dfdc2e, engineVersion 397547f2d0b01f6e (the same as the first reader's at
+   582b51b569: no engine input moved), 498 inputs, none outside the tree; five bundles move from the committed ones
+   (aiCharter, aiGrounding, aiOutputSchema, engine, intentAtlas). Restore: `sh tools/rebuild-edge.sh --restore ../merged`
+   (done at 18:38 UTC; the folder's status is empty).
+3. The client as served: in `../merged`, `VITE_ENGINE_REMOTE=true VITE_SUPABASE_URL=http://localhost:54321
+   VITE_SUPABASE_ANON_KEY=standin-anon-key npx vite build --outDir <scratch>/dist-flagged --emptyOutDir` (43.8 s).
+4. Seed: `node tools/make-seed.mjs <scratch>/seed.json` (accounts free, premium, staff, cc; JWT-shaped tokens with a
+   session claim; profile and current-session rows).
+5. Stand-in (from `../merged`, bundles fresh): `node tools/standin.mjs --root ../merged --dist <scratch>/dist-flagged
+   --seed <scratch>/seed.json --record <scratch>/record.jsonl` (up in about five seconds; api :54321, client :4173).
+   What stands in for the platform: the server sets `cf-connecting-ip` from the socket on every function call.
+6. Runs: `node tools/g1.mjs <seed> <who> <flow...>` from `../merged` (Playwright, the pre-installed Chromium by path;
+   about 10 to 30 s a flow). One line per flow: service calls (op:status:code, town and stamp), what the page says,
+   client writes, page errors. Commands it takes: named flows (F1, F2, FORCEALL, SAVE, R_NPCS, R_HIST, VISIT,
+   LANDING_HERO, LANDING_ART, ABOUT_EXACT, LIBRARY), `FAIL:<kind>:<npcs|history>`, and steps `GO:`, `CLICK:`,
+   `CLICKLAST:`, `SELECT:`, `FILL:`, `PRESS:`, `MARK:`/`LINE:`, `EVAL:`. The stand-in keeps its tables in memory
+   while it runs; a browser context is fresh per process (campaigns live in the browser).
+
+### Guarantee 1, flow by flow (as a visitor V and signed in S; the flagged client against the real handler)
+| # | Word | What was run (CONFIRMED unless said) |
+|---|---|---|
+| F1 Create forge | STANDS | V and S: one generate, 200, the town shown |
+| F2 forge again | STANDS | V and S: one generate, 200, a new town |
+| F3 inside a campaign | STANDS | S (premium; campaign made in the Library, picked in Advanced): generate 200, stamp standalone (vanilla), saved. Membership in the campaign not read |
+| F4 neighbour active | NOT RUN | READ: no open page sets a neighbour in this tree (the store's `importedNeighbour` has no writer but its clear, and is not persisted). Store arm green: `tests/lib/engineRemoteStorePreflight.test.js` |
+| F5 founding world (Create, "Visit …") | STANDS | V and S: generate 200 |
+| F6 Library sample card | NOT RUN | `node tools/g1.mjs <seed> free GO:/settlements MARK:F6 "CLICK:^Visit Cnocby" LINE:F6` (a fresh account's Library) |
+| F7 apply saved configuration | NOT RUN (its forge) | S: the edit mode's "Apply Saved Configuration & Regenerate" loads the town and its config onto Create, no call. The forge after it: `… "CLICK:^Open <town>" "CLICK:^Edit Dossier" "CLICK:^↩ Apply Saved Configuration" MARK:F7 "CLICK:^Regenerate draft" LINE:F7` after a `F1 SAVE` in the same stand-in |
+| F8 landing hero | STANDS | V: the button goes to Create, no call (the forge there is F1). S: the landing is not served to an account (Create is) |
+| F9 landing exact town | STANDS | V: generate 200, to Create |
+| F10 forge a follow-up | NOT RUN | not reached: an account's landing address goes to Create; where the welcome-back card mounts for an account is to be found first |
+| F11 About exact town | STANDS | V and S: generate 200 |
+| F12 / F13 rerolls | STANDS | V: no reroll control is offered. S, small town, unsaved and saved: regenSection 200, the section changed, the save written. Force-all town, unsaved and saved: both sections refused for size by the real handler and said by the size sentence, nothing written. Saved small town: a refusal by the real handler (401), a server failure (503; 500 without JSON), an unreadable reply (200 not JSON; 200 without the section, both sections) and a fetch that throws (the connection dropped): each said a sentence, the town unchanged, nothing written. One wording observation by message |
+| F14 re-derivation | (not on an open page) | READ: the re-derivation lane (`regenerateWithLayer`) is reached only through the campaign advance (`applyRosterDecreesAtTick` ← `campaignAdvanceSession`), behind the Realm's door. Run: an open-page edit (the event composer) applied locally and wrote the save with no service call. Store arm green: `tests/lib/engineRemoteRederive.test.js` |
+| F15 Surveyor preview | NOT RUN | not reached: "Ask the Surveyor" opens a text entry that did not route to the Build stage by the words tried. READ: `ConstructionPanel.jsx` posts derive through the service. Store arm green: `tests/lib/engineRemoteSurveyorPreview.test.js`. Next: find the Build stage's entry (`SurveyorDoor`, `FloatingAffordances`, `InterviewPanel`) |
+| F16 Instant World | STANDS (closed) | reached only from the map; `/realm` and `/map` show the Realm's door |
+| The four doors | STANDS | `/realm`, `/map`: realm; `/compendium/custom`: custom-content; the Gallery's Maps and Campaigns tabs: share-maps, share-campaign (`[data-under-development]`) |
+Store-level arms run green on the merged tree: `tests/lib/engineRemoteStorePreflight`, `engineRemoteSurveyorPreview`,
+`engineRemoteRederive`, `engineRemoteTransport` (4 files, 34 tests).
+
+### The measure and the three things
+- (B), (C), (D): NOT READ. (i): NOT READ. (iii): NOT READ.
+- (ii): PROVEN by run. The pin with the switch explicitly off is `tests/build/engineServiceStoreParity.test.js` (its
+  `useCustomContent: false` arm); with `tests/build/engineBundleReplay.test.js` and `engineServiceCore.test.js`, green on
+  the merged tree with fresh bundles in the working tree (3 files, 10 passed, 2 skipped by the known-stale rule).
+
+### Guarantee 2 and guarantee 3: NOT READ
+Seen in passing only: the real handler refused the force-all re-roll body as too large and a superseded session with
+401. Guarantee 3's commands: `VITE_ENGINE_REMOTE=true npx vite build --outDir node_modules/.cache/engine-remote-dist
+--emptyOutDir`, then `VERIFY_ENGINE_REMOTE_DIST=1 sh scripts/gate-tail.sh npx vitest run
+tests/build/engineAbsentWhenRemote.test.js`; the module scan and the shared-helper list are owed.
+
+### What a successor runs first
+Steps 1 to 5 above, then F6, F7's forge, F10 and F15 (guarantee 1's rest), then the measure with (i) and (iii), then
+guarantee 2, then guarantee 3. Tools committed beside this file under `tools/`; nothing of a by-message finding is in them.
