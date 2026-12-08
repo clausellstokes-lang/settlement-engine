@@ -67,6 +67,11 @@
 .sg .sg-signin-or { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--oc-ink-secondary); }
 .sg .sg-signin-or-line { flex: 1; height: 0; border-top: 1px solid var(--oc-ink-hairline); }
 
+/* a line of the form's own prose (Reset's lookup and question lines): the body's reading voice, 16 px; the question
+   itself in the weight it has today */
+.sg .sg-signin-form .sg-signin-prose { margin: 0; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); }
+.sg .sg-signin-form .sg-signin-prose.sg-signin-question { font-weight: 600; }
+
 /* the local-mode line (a build with no sign-in service) */
 .sg .sg-signin-form .sg-help-line { margin: 0; }
 

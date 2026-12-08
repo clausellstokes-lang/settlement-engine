@@ -267,7 +267,7 @@ export default function AuthPanel({
   // NOT a bare "email me a link". The self-contained flow owns its own steps;
   // decision 8's "security questions + gated recovery" posture, as-shipped.
   if (mode === 'reset') {
-    return <ForgotPasswordFlow onBackToSignIn={() => requestMode('signin')} />;
+    return <ForgotPasswordFlow sheet={sheet} onBackToSignIn={() => requestMode('signin')} />;
   }
 
   // ── Sign-in / Sign-up ─────────────────────────────────────────────────────

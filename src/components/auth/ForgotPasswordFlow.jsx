@@ -26,6 +26,11 @@
  * Conventions: calm voice via the copy registry, no icons, theme tokens, every
  * control labelled, no raw button elements (the authUI Button/Input wrap the DS
  * primitives), under the 600-line ratchet.
+ *
+ * THE TWO DRAWINGS (SITE-PAGE SIGNIN 5, 2026-12-08), as AuthPanel has them: `sheet` off (the default: the modal and any
+ * page not rebuilt) draws exactly as before; `sheet` on (/reset-password, on the site grammar's sheet) draws each
+ * control by its twin in sheetControls.jsx and each line of prose by the grammar's class. Same elements, kinds, words,
+ * order and handlers; only the drawing differs.
  */
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
@@ -34,9 +39,20 @@ import { t } from '../../copy/index.js';
 import { securityQuestionText } from '../../data/securityQuestions.js';
 import { RECOVERY_RATE_LIMITED } from '../../lib/auth.js';
 import Button from '../primitives/Button.jsx';
-import { Input, Button as AuthCTAButton, Alert } from './authUI.jsx';
+import { Input as PanelInput, Button as PanelCTAButton, Alert as PanelAlert } from './authUI.jsx';
+import { SheetInput, SheetButton, SheetAlert, SheetPlainButton } from './sheetControls.jsx';
 
-export default function ForgotPasswordFlow({ onBackToSignIn }) {
+const PanelPlainButton = ({ onClick, disabled, children }) => (
+  <Button variant="ghost" size="sm" onClick={onClick} disabled={disabled}>{children}</Button>
+);
+const PANEL_UI = Object.freeze({ Input: PanelInput, AuthCTAButton: PanelCTAButton, Alert: PanelAlert, PlainButton: PanelPlainButton });
+const SHEET_UI = Object.freeze({ Input: SheetInput, AuthCTAButton: SheetButton, Alert: SheetAlert, PlainButton: SheetPlainButton });
+const PROSE = { fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 };
+
+export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
+  const { Input, AuthCTAButton, Alert, PlainButton } = sheet ? SHEET_UI : PANEL_UI;
+  // On the sheet a wrapper or a line takes the grammar's class in place of its inline drawing; off it, the style as before.
+  const box = (style, className) => (sheet ? { className } : { style });
   const authRecoveryLookup = useStore(s => s.authRecoveryLookup);
   const authRecoveryVerify = useStore(s => s.authRecoveryVerify);
 
@@ -126,11 +142,11 @@ export default function ForgotPasswordFlow({ onBackToSignIn }) {
   // ── Terminal success: the reset link is on its way ──────────────────────────
   if (step === 'sent') {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }}>
+      <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
         <Alert type="success">{t('auth.recovery.sent')}</Alert>
-        <Button variant="ghost" size="sm" onClick={onBackToSignIn}>
+        <PlainButton onClick={onBackToSignIn}>
           {t('auth.button.backToSignIn')}
-        </Button>
+        </PlainButton>
       </div>
     );
   }
@@ -139,13 +155,13 @@ export default function ForgotPasswordFlow({ onBackToSignIn }) {
   if (step === 'question') {
     const questionText = securityQuestionText(questionId) || t('auth.recovery.questionProse');
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
-        <p style={{ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }}>
+      <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg }, 'sg-signin-form')}>
+        <p {...box(PROSE, 'sg-signin-prose')}>
           {t('auth.recovery.questionProse')}
         </p>
         {error && <Alert type="error">{error}</Alert>}
         {notice && <Alert type="info">{notice}</Alert>}
-        <p style={{ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5, fontWeight: 600 }}>
+        <p {...box({ ...PROSE, fontWeight: 600 }, 'sg-signin-prose sg-signin-question')}>
           {questionText}
         </p>
         <Input
@@ -158,17 +174,17 @@ export default function ForgotPasswordFlow({ onBackToSignIn }) {
         <AuthCTAButton onClick={handleVerify} disabled={loading || rateLimited || !answer.trim()}>
           {loading ? t('auth.button.working') : t('auth.recovery.verifyCta')}
         </AuthCTAButton>
-        <Button variant="ghost" size="sm" onClick={startOver}>
+        <PlainButton onClick={startOver}>
           {t('auth.recovery.startOver')}
-        </Button>
+        </PlainButton>
       </div>
     );
   }
 
   // ── Step 1: enter an email ──────────────────────────────────────────────────
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
-      <p style={{ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }}>
+    <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg }, 'sg-signin-form')}>
+      <p {...box(PROSE, 'sg-signin-prose')}>
         {t('auth.recovery.lookupProse')}
       </p>
       {error && <Alert type="error">{error}</Alert>}
@@ -183,9 +199,9 @@ export default function ForgotPasswordFlow({ onBackToSignIn }) {
       <AuthCTAButton onClick={handleLookup} disabled={loading}>
         {loading ? t('auth.button.working') : t('auth.recovery.lookupCta')}
       </AuthCTAButton>
-      <Button variant="ghost" size="sm" onClick={onBackToSignIn}>
+      <PlainButton onClick={onBackToSignIn}>
         {t('auth.button.backToSignIn')}
-      </Button>
+      </PlainButton>
     </div>
   );
 }

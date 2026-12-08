@@ -17,12 +17,14 @@
  * at the tip.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, fireEvent, act } from '@testing-library/react';
 
 vi.mock('../../src/hooks/useRoute.js', () => ({ navigate: vi.fn(), navigatePath: vi.fn() }));
 
 import SignInPage from '../../src/components/auth/SignInPage.jsx';
 import RegisterPage from '../../src/components/auth/RegisterPage.jsx';
+import ResetPasswordPage from '../../src/components/auth/ResetPasswordPage.jsx';
+import { useStore } from '../../src/store/index.js';
 
 afterEach(cleanup);
 
@@ -117,5 +119,55 @@ describe('/register stands on the grammar (red before its rebuild, green after)'
     expect(container.querySelectorAll('input[type="password"]').length).toBe(2);
     expect([...container.querySelectorAll('button')].some((b) => b.textContent === 'Create account')).toBe(true);
     expect(plateBreaches(container)).toEqual([]);
+  });
+});
+
+// /reset-password (SITE-PAGE SIGNIN 5, 2026-12-08): held as /register is, and its two later phases too. The question
+// phase and the closing notice need the recovery service to answer, which no browser tool here reaches (the chair's
+// ruling (B)): the service's two answers are stubbed on the store, no account and no service is touched, and the plate
+// is read on each phase as rendered.
+describe('/reset-password stands on the grammar, each phase (red before its rebuild, green after)', () => {
+  it("the page's root is the grammar's `.sg`, its sheet the reading sheet, the line under the title the deck", () => {
+    const { container } = render(<ResetPasswordPage />);
+    const root = container.firstElementChild;
+    expect(root, 'the page rendered nothing').toBeTruthy();
+    expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
+    const sheet = root.querySelector('.sg-sheet');
+    expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
+    expect(sheet.querySelector('h1')?.textContent).toBe('Reset your password');
+    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent).toBe('We will email you a reset link to set a new password.');
+  });
+
+  it('the plate carries no band, card, corner, shadow, gradient or inline size: the email phase, the question, the close', async () => {
+    const saved = useStore.getState();
+    useStore.setState({
+      authRecoveryLookup: vi.fn(async () => ({ exists: true, slot: 1, questionId: 'first_street' })),
+      authRecoveryVerify: vi.fn(async () => ({ ok: true })),
+    });
+    try {
+      const { container } = render(<ResetPasswordPage />);
+      // Anchor: the email phase drew its field and its gold action.
+      expect(container.querySelector('input[type="email"]')).toBeTruthy();
+      const press = (name) => [...container.querySelectorAll('button')].find((b) => b.textContent === name);
+      expect(press('Continue')).toBeTruthy();
+      expect(plateBreaches(container)).toEqual([]);
+
+      fireEvent.change(container.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
+      await act(async () => { fireEvent.click(press('Continue')); });
+      // Anchor: the question phase drew the question, the answer field and its action.
+      expect(container.textContent).toContain('What was the name of the first street you lived on?');
+      const answer = container.querySelector('input[type="text"]');
+      expect(answer).toBeTruthy();
+      expect(plateBreaches(container)).toEqual([]);
+
+      expect(press('Verify answer')).toBeTruthy();
+      fireEvent.change(answer, { target: { value: 'x' } });
+      await act(async () => { fireEvent.click(press('Verify answer')); });
+      // Anchor: the close drew its notice.
+      expect(container.querySelector('[role="status"]')).toBeTruthy();
+      expect(plateBreaches(container)).toEqual([]);
+    } finally {
+      useStore.setState({ authRecoveryLookup: saved.authRecoveryLookup, authRecoveryVerify: saved.authRecoveryVerify });
+    }
   });
 });

@@ -603,3 +603,126 @@ SETUP as SIGNIN 3's; the scroll proof: `sh` a sitting as `(1)` says (base and ti
 `scrollFrames.mjs --runs 1 --label <row>` turn about), then `tools/scrollReadings.mjs`.
 
 SITE-PAGE SIGNIN STOP <(2), Reset>
+
+## SITE-PAGE SIGNIN 5
+
+`git rev-parse HEAD` at seating: **`38b5e9d156d3a5890da3e64fa9d635a8aca11d0a`** (the expected tip `38b5e9d156`; this checkout
+stood at `3cc1b2db4` and was brought forward to it by a fast-forward). Seat: SITE-PAGE SIGNIN 5, the seventeenth chair's
+builder, this lane's one writer, from 2026-12-08 23:15 UTC. Base of every "before": `15a9dfd50b` (`../base`,
+`node_modules` linked). The starting tip's own build (for "Sign in and Register do not move"): a worktree at `38b5e9d15`.
+
+### THE CHAIR'S RULINGS FOR THIS SEAT (2026-12-08, recorded whole in substance)
+
+(A) THE FIRST-SCREEN RULE, each page: every control whole on today's first screen stands whole rebuilt, at 1440 x 900 and
+390 x 844, in each state the tools reach; cured inside the plate's rhythm on the grammar's steps; if it cannot be, the two
+best layouts as pictures to the chair and STOP that page. (B) A STATE THE TOOLS CANNOT REACH (Reset's question phase needs
+the recovery service): no real account, the service never called with one; measure what the tools reach, render the rest
+in a test, and say here that its first screen was not measured in a browser. (C) THE SCROLL PROOF, THE RULE WHOLE: does
+the rebuilt page paint a scrolled frame slower than a page already accepted? One sitting, page and reference turn about,
+three runs each at least; THE REFERENCE is the page's own base where that is at least two screens long, else /terms and
+/pricing as they stand in the tree, the worse of the two; (i) raster ms a frame, worst run, at most a quarter above the
+reference's; (ii) frames after the fourth of each pass: the page's dropped share on its worst run at most TWICE its own
+base's on its worst run (against /terms and /pricing: at most the worse of them); a worst run of at most one dropped frame
+passes whatever the reference read; (iii) the first four frames of each pass: no more dropped a pass on the page's middle
+run than on the reference's middle run. A failing reading: ten fresh runs a row, the figures to the chair; it holds the
+close, not the building. Taken for each rebuilt page AT THE CLOSE. (D) The Terms and Privacy line under Register is NOT
+built; the shell's "↓" on Sign in with a refusal at a desk is ACCEPTED. THE MODAL (unit 5): the dialog's dark band is the
+dialog's frame (shared, not this lane's: not its band, width, close control or key guard); the panel inside may take the
+plate only with the field table EQUAL and the proof tool showing the dialog's frame equal to the pixel; if the form needs
+the band changed, do not build it: a picture of the proposal here, named for the shared controls' lane.
+
+### (1) RESET (`/reset-password`), the second of five
+
+BUILT (layout only; no word, no `name`, no `autocomplete`, no order, no press changed):
+- `SignInSheet.jsx` takes a `subtitle`, printed as the grammar's deck (`p.sg-deck`) under the h1 in the head; a page that
+  passes none draws nothing there. Sign in and Register pass none and did not move: the proof tool, the starting tip
+  `38b5e9d15` beside this commit, `signin`, `signin-next` and `register` EQUAL TO THE PIXEL at 1440 and 390 (0 px, text
+  equal).
+- `ForgotPasswordFlow.jsx` takes a `sheet` switch, OFF BY DEFAULT: off, it draws exactly as before (the same authUI
+  controls and the house's ghost Button, the same inline styles in the same key order); on, each control by its twin in
+  `sheetControls.jsx` (Input to SheetInput, the gold Button to SheetButton, Alert to SheetAlert, the ghost "Back to sign
+  in" and "Start over with a different email" to SheetPlainButton, as AuthPanel's PlainButton pairs them) and each line of
+  prose by a class (`sg-signin-form` for the column, `sg-signin-prose` for the step's sentence, `sg-signin-question` for
+  the question in its weight of today, 600). `AuthPanel.jsx`'s reset branch passes its own `sheet` through (the modal
+  passes none, so the modal did not move: `auth-modal` EQUAL TO THE PIXEL at both widths).
+- `ResetPasswordPage.jsx` takes SignInSheet with the subtitle `t('auth.resetPageSubtitle')` as its deck; AuthPanel
+  `sheet`; the closing line "Remembered it? Back to sign in" is SignInSheet's `footer` (its wrapping span gone, the words
+  and the link as they were). Both ways back are kept (the one inside the flow and the closing line): cutting one is a
+  words matter, not this lane's.
+- `signinSheet.css`: `.sg .sg-signin-form .sg-signin-prose` (margin 0, 16 px, 1.5, the body's ink) and its
+  `.sg-signin-question` (weight 600). No grammar file changed.
+- The ground: `'reset-password': { wash: 'signin', width: 'reading' }` in `VIEW_GROUNDS` (the outline `signin` is shared;
+  WASH_NAMES unchanged, so the generator has nothing new to write).
+
+THE GUARD, RED FIRST (`tests/design/signinSheet.test.jsx`, one describe of two arms added): at the starting tip
+`38b5e9d15` (this test file in place, the product as it stood) 2 failed, 6 passed (the root is AuthPageShell's; the plate
+reader named the band, the card fill and border, the gradient, the inline sizes, the field's card border, the 4 px
+corners: 14 breaches); on this commit 8 passed, exit 0. The second arm reads the plate on ALL THREE PHASES: the email
+step, the question step and the closing notice, the recovery service's two answers stubbed on the store (`useStore.
+setState`, restored after; no account, no service touched), each phase anchored (its field, its question, its notice).
+
+THE FIRST SCREEN (`firstScreen.mjs`, reference `part0/firstScreen-base-reset-password.json`, measured on the base; states
+rest and `?next=%2Faccount`, the same page on Reset): today 5 controls whole in each of the 4 page, width and state cells
+(20). Rebuilt: `check` HOLDS, 20 of 20, exit 0; `--plant` FAILS (the closing link pushed a screen down: 1371 to 1393 at
+1440, 1364 to 1386 at 390), exit 1. The lowest control, the closing "Back to sign in": 541 to 557 today, 487 to 509 rebuilt,
+of a visible screen ending at 849 (1440); 522 to 538 today, 536 to 558 rebuilt, of 799 (390). No cure needed.
+BY RULING (B): THE QUESTION STEP AND THE CLOSING NOTICE WERE NOT MEASURED IN A BROWSER (they need the recovery service to
+answer, which no tool here does, and no real account is used); they are rendered in the guard's test on the sheet's drawing.
+Their first screen is for the owner's eye on a live account, not proved here.
+
+THE FIELD TABLE on this commit's configured build: `EQUAL (1354 lines)` against `part0/fieldTable-base-1440-presses.json`,
+exit 0 (Reset's email field, "Continue", the inner "Back to sign in" and the closing link, by kind, name and press).
+
+THE PROOF TOOL (the starting tip `38b5e9d15` beside this commit, both configured builds): `signin`, `signin-next`,
+`register`, `auth-modal` equal to the pixel at 1440 and 390; `reset-password` moved (rebuilt), words 52 to 52, shell 13 to 13
+(1440) and 18 to 18 (390); its text +2 blank lines (paragraph breaks: the deck and the step's sentence are now paragraphs of
+their own), as Sign in's were.
+
+GATES BY NAME on this commit (each through `gate-tail.sh` to its own file): `signinSheet.test.jsx` 8 passed;
+`pageBackgroundsAssets` 14, `washOutlines` 8, `authModalKeyGuard` 4, `signInNextReason` 4, `pageBackgrounds` 13,
+`viewGrounds` 43, `siteGrammarSheet` 11 (2 skipped, as before), `boundBookReport` 28, `errorCopyBaseline` 2,
+`rawButtonBaseline` 2, `authLabelPlaceholderContract` 2, `authLinkBackSpellingContract` 3, `authMobileReflow` 5,
+`authPanel.confirmPassword` 2, `authPanelOAuth` 8, `authPanelSignInErrorWords` 8, `forgotPasswordFlow` 5,
+`landingRealmTwins` 5, `routeTitleContract` 5, `authUiShell` 3, `routes` 37, `washWrapper` 12, `authCrossLinkContract` 3:
+all passed. ONE RED THAT IS NOT THIS LANE'S: `tests/components/phoneChromeFloor.census.test.js` 1 failed, 8 passed, red
+WORD FOR WORD THE SAME at the starting tip `38b5e9d15` without this change (an inventory drift across /create,
+/settlements, /realm, /map, /gallery, /terms, /privacy, /refunds, /register and /reset-password: "floored 6 -> 7" on both
+family pages, the legal pages "files COLLAPSED 5 -> 3"); left by the rule, for the chair. SIGNIN 4's two (the anchor walker
+on washOutlines, the dossier manifest) were not this seat's to re-run.
+
+THE TABLE FOR THE READER SEAT (point 5), this seat's edits:
+| test | before | after |
+|---|---|---|
+| `tests/design/signinSheet.test.jsx` | /signin and /register stand on the grammar (root `.sg`, the reading sheet, their h1; no band, card, corner, shadow, gradient or inline size); the plate reader's two controls | the same, word for word, and added: "/reset-password stands on the grammar, each phase": its root is `.sg` with the reading sheet, h1 "Reset your password" and the deck "We will email you a reset link to set a new password." in the head; with the recovery service's two answers stubbed on the store, the email step, the question step and the closing notice each carry no band, card, corner, shadow, gradient or inline size. (Imports added: `fireEvent`, `act`, ResetPasswordPage, `useStore`.) |
+
+## FOR THE OWNER (added by SIGNIN 5)
+
+10. RESET PASSWORD now stands on the same paper as Sign in and Register: the dark band and the box are gone; the product's
+    name, "Reset your password", its line in the italic serif, the step's sentence, the email field, the gold "Continue",
+    a plain square "Back to sign in" and "Remembered it? Back to sign in" read down one column, every word as today, all on
+    the first screen. The question step and the "check your email" notice take the same drawing; they need the recovery
+    service to answer, so no picture of them was taken and their first screen was not measured in a browser (a test
+    renders them). Pictures (1440, 390).
+
+## RESUME PLAN (SITE-PAGE SIGNIN 5, after Reset)
+
+Built by this seat: (1) Reset (its code commit and its pictures' commit, both named in the chair's report). LEFT, in order:
+1. New password (`SetNewPasswordPage.jsx`), Verify (`VerifyEmailPage.jsx`), Confirmed (`ConfirmEmailPage.jsx`): their own
+   inline drawing (a notice and one action; New password's ready phase has two password fields and a gold action): each
+   takes SignInSheet (with `subtitle` where it passes one to AuthPageShell today) and the sheet's twins (`SheetAlert`,
+   `SheetInput`, `SheetButton`, `SheetPlainButton`), one `VIEW_GROUNDS` row each. Read each page whole first.
+2. For each: the guard arm in `signinSheet.test.jsx` red first (a worktree at the previous tip, the test copied in), the
+   first-screen reference on the base (`firstScreen.mjs measure --dist <base configured> --pages <id>`) and `check` with
+   its `--plant`, the field table EQUAL (`fieldTable.mjs --dist <tip configured>` then `--compare` against
+   `part0/fieldTable-base-1440-presses.json`), the proof tool previous tip beside the new (every other page of the family
+   and `auth-modal` equal to the pixel), the gates by name (the list in (1) above; `phoneChromeFloor.census` is red before
+   this lane), the picture pair (`pictures.mjs --shots <id>-rest-1440,<id>-rest-390`) committed and pushed ALONE with the
+   README's section, the sha to the chair.
+3. The modal last, as ruled (above).
+4. The close: SIGNIN 3's resume plan item 4, the start file's "BEFORE YOU CLOSE", and ruling (C) for each rebuilt page
+   (SIGNIN 4's (1) for the sitting's commands).
+SETUP as SIGNIN 3's (`npm ci`; `git worktree add --detach ../base 15a9dfd50b`, `node_modules` linked; `proofPages.mjs build
+--tree <tree> --work <dir>` for base, previous tip and tip, about 4 minutes each; `take --only <ids> --chromium
+/opt/pw-browsers/chromium`).
+
+SITE-PAGE SIGNIN STOP <(2), New password>
