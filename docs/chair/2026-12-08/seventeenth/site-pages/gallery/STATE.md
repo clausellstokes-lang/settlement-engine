@@ -32,6 +32,14 @@ RESUME PLAN below.
   main's padding taken away), which must stay to the pixel. Asked: (a) list it and let them move; (b) scope the ground to
   the list's route (a change outside this lane's lines: `resolveViewBackground` or `App.jsx`); (c) another way. Until
   ruled, `VIEW_GROUNDS` is left unlisted.
+  RULED by the chair (2026-12-08, message): (b), NOT BUILT BY THIS LANE. The ground's lane builds a per-page form of a
+  view's entry; the chair sends the join's sha. Until then: (i) build the composition; (ii) list `gallery` WHOLE in ONE
+  COMMIT OF ITS OWN marked TEMPORARY, take the list's pictures on it and send their sha; (iii) NO long proofs on that
+  tree. When the sha comes: merge the join, replace the temporary line by the scoped form (`gallery: { pages: { list:
+  { wash: 'gallery', width: 'working' } } }`, or what the ground lane's STATE names under "HOW A VIEW LISTS ITS
+  PAGES"), THEN the proofs, every other page of the view equal to the pixel. The frame, the players' link and the
+  notice keep today's ground. The hubs: part 0 says what a hub is made of and proposes how it takes the list's form
+  (below, HUBS); a hub is this lane's page (3) only after the chair's ruling.
 - Q2: THE KICKER "From the community" (`gallery.eyebrow`, `en.js:1046`, printed by `PageHeader`). The roadmap (4.F1,
   Words) proposes it cut and the chair accepted the first cut without it, but no words ruling (RULED-1 to RULED-10)
   cuts it. By the sampled brief a GONE row no ruling names STAYS: it is kept as `sg-kicker` until ruled.
@@ -43,6 +51,25 @@ RESUME PLAN below.
   "Forge your own"; `gallery.emptyTitle` exists in `en.js:1051` and no component prints it. Founding Worlds is Create's
   component (`src/components/generate/FoundingWorlds.jsx`): carrying it onto the Gallery is behaviour, not layout.
   Ruling wanted before page 2.
+
+## HUBS (the chair's point 4): WHAT A HUB IS MADE OF, AND A PROPOSAL
+
+`GalleryHubPage.jsx` (204 lines), routes `/gallery/(terrain|tier)/<v>`, `/gallery/at-war`, `/gallery/most-alive`
+(`src/lib/galleryHubs.js` GALLERY_HUBS). Top to bottom: a ghost button "Back to gallery" (`gallery.backToList`); h1
+the hub's title (28 px inline); its blurb (14 px, max 640); "N settlements"; a polite live region (a bordered tinted
+box when a notice shows); "Opening the settlement archive…" / an alert / "No public settlements here yet. Share one to
+found this collection."; a grid of `GalleryCard` (auto-fill, min 260 px); "Load more" (secondary); a nav "More
+collections" (14 px capitals label over a top border) with a link to every other hub. Unknown hub: "That gallery
+collection does not exist." with a gold "Browse the full gallery". SHARED WITH THE LIST: `GalleryCard.jsx` and
+`galleryUtils.js`'s `GALLERY_RESPONSIVE_CSS`; nothing else. This lane's page (1) gives the list a card of its own
+(`GalleryListCard.jsx`) and leaves `GalleryCard.jsx` and `GALLERY_RESPONSIVE_CSS` unchanged, so NO HUB MOVES under page (1).
+
+PROPOSAL (three lines, for the chair's ruling): (1) a hub is the list's sheet without the search, the switch and the
+folds: head (`sg-kicker`-less: "Back to gallery" as a plain link-button above the h1, the blurb as `sg-deck`, the count
+as `gx-count`), then the list's own cards (`GalleryListCard`) in the same two columns. (2) "More collections" becomes a
+rule and a rubric head over a ruled list of links (device 12, `sg-roll`), and the notice/empty/unknown-hub lines become
+the notice (device 13), "Browse the full gallery" its one way onward. (3) Load more plain; the hub takes the list's
+outline `gallery` and working width through the scoped entry (`pages: { hub: ... }`), and the hub's words unchanged.
 
 ## PART 0 (pushed before any change to the product)
 
@@ -84,7 +111,7 @@ No row is a question of devices; Q2 to Q4 are questions of words and controls.
 | (d) a new guard first: a ceiling on filter values shown at once on opening, only falling | today's figure in `part0/MEASURE.md`; NOT BUILT |
 | (e) `tests/lint/uiA11yContract.walker.test.js` before and after; `safetyReaderBytes` hashes unmoved | before: `part0/SOURCE.md` (d) |
 | (f) cards from the server: the proof tool's configured build (mock backend, six listings) | `part0/MEASURE.md` header |
-| (g) one outline named `gallery`; the view at the working width | WAITS ON Q1 |
+| (g) one outline named `gallery`; the view at the working width | Q1 RULED: temporary whole listing for the pictures; the scoped form after the ground lane's join |
 
 ## RESUME PLAN (a successor starts here, by STATE alone)
 
