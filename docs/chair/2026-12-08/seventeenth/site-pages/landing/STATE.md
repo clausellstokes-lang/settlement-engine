@@ -1134,3 +1134,57 @@ Cured by the merge: `landingFixtureForgeRoad` (a) and (b) GREEN (the script's bi
 ### 2. THE KILL LIST ON THE MERGE
 
 `tests/design/deepCraftKillList.test.js` 4 of 4 green on the merge. borderRadius FELL and is banked old beside new: lane 64, join 77, merge measured 59, ceiling 59. boxShadow 48, rgbaLiterals 138, tintedCallouts 158: the lane's figures, measured equal on the merge (the join's 59, 157, 160 were the base's). No ceiling rose.
+
+### 3. THE PROOF TOOL (the rebuild guard's `proofPages.mjs`, unchanged), two comparisons
+
+The tool's list holds the landing signed out only; for SIGNED IN a scratch row was added in a scratch worktree's copy of `pages.mjs` (`landing-member`: `/home`, `who: 'free'`), never committed. Builds by the tool's `build`; pictures by `take --chromium /opt/pw-browsers/chromium`; `--only landing,landing-member` and `--fixed`.
+
+(a) THE PLAN'S PAIR, the lane's base ea155aa2a beside the tip c5f8eef03: every page differs, the fixed set too (create, compendium-entry, public-frame, pricing: 1,828 px each, the footer's words "© 2026 SettlementForge · Simulated, not AI-generated." now "© 2026 SettlementForge. Simulated from constraints."; terms: its height 4,548 to 4,102 at 1440). Those are the JOIN'S changes (its footer and the legal pages' ground), not the lane's: the base predates the join. So:
+
+(b) THE LANE ALONE, the join's tip 36da4bddd beside the merge c5f8eef03:
+
+| Page @ width | Pixels changed | Text | Page words join to merge | Shell words |
+|---|---|---|---|---|
+| create, compendium-entry, public-frame, pricing, terms @ 1440 and @ 390 (the fixed set, 10) | 0 each | equal each | equal (169, 1,013, 303, 754, 1,062) | equal (13 at 1440, 18 at 390) |
+| landing @ 1440, signed out | 4,605,366 (34.3%; height 9,074 to 9,312) | -6 +8 lines | 1,080 to 1,058 | 13 = 13 |
+| landing @ 390, signed out | 2,309 (0.5%) | -1 +1 | 48 to 50 | 18 = 18 |
+| landing @ 1440, signed in | 4,605,341 (34.3%; same heights) | -6 +8 | 1,079 to 1,057 | 12 = 12 |
+| landing @ 390, signed in | 2,309 (0.5%; the masked name moved 210 px, the tool's mask) | -1 +1 | 47 to 49 | 17 = 17 |
+
+THE LANDING'S TEXT DIFF, every line (both signed states alike): the free line gains "Credit pricing" (the hero's link, both widths: +2 words) and the below-fold "CREDIT PRICING" button goes (-2 words at 1440); three headings print their sentences on lines of their own (Forge, Realm, the closer: lines, no word); the Realm's second paragraph 83 to 61 words (-22). Nothing else. So at 1440 1,080 - 22 = 1,058, and at 390 48 + 2 = 50. Every other page of the fixed set: equal to the pixel and the character.
+
+### 4. THE SCROLL PROOF, AS RE-RULED (one sitting, 23:42 to 23:46 UTC)
+
+THE TWO-SCREEN TEST, MEASURED (scrollHeight over innerHeight, `vite preview` of each build, signed out): the base landing at 1440 is 10,694 px over 900, 11.88 screens (the tip 10,932, 12.15): at least two, so THE BASE BUILD BESIDE THE TIP at 1440. The base landing at 390 is 1,125 over 844, 1.33 screens (the tip the same): under two, so at 390 THE TIP'S LANDING BESIDE /terms (5,459 px) AND /pricing (5,857 px) of the tip tree.
+
+THE FILM'S STATE, HELD THE SAME: the film behind the landing held AT ITS STILLS FLOOR in both builds, by refusing every request for a video file (`--hold-film`, a route abort of `.mp4`/`.webm`/`.mov`): no video byte reaches either build, so neither decodes a frame of film; the floor's stills paint as they do for every visitor before a leg arrives. The page itself is the motion page a desk visitor gets (reduced motion was NOT used: it changes the page's own height, 10,694 to 9,074 on the base). Before the first scroll neither build asks for video (ruling 1's measure). Requests refused over a run: base 33, tip 18 (the base's elements ask twice: ruling 1's cause), each refused alike. At 390 no film is mounted (0 refused).
+
+THE TOOL: `tools/scrollPasses.mjs` (this folder), a copy of the site ground's `scrollCost.mjs` whose counting is not changed (CPU slowed four times, 30 px a frame by requestAnimationFrame, three passes a run, a frame over 25 ms dropped, raster tasks from the trace); it keeps each interval with its pass and place, and adds `--hold-film`. Builds: `npx vite build --outDir` of ea155aa2a (port 4181) and of c5f8eef03 (port 4182). Order: base, tip, base, tip, base, tip at 1440; then landing, /terms, /pricing three times about at 390.
+
+| Run | Frames | Dropped (places by pass, 0-based) | Raster ms / a frame | After the 4th: dropped / frames | First four: drops a pass |
+|---|---|---|---|---|---|
+| base 1 @1440 | 984 | 5 ([3,4] [1,75] [1]) | 1.030 | 2 / 972 (0.21%) | 1.00 |
+| tip 1 @1440 | 1,008 | 3 ([3,4] [1] []) | 0.944 | 1 / 996 (0.10%) | 0.67 |
+| base 2 @1440 | 984 | 4 ([3,16] [1,2] []) | 1.049 | 1 / 972 (0.10%) | 1.00 |
+| tip 2 @1440 | 1,008 | 6 ([3,4,16,17] [2] [4]) | 1.026 | 4 / 996 (0.40%) | 0.67 |
+| base 3 @1440 | 984 | 5 ([3,4,132] [] [170,172]) | 1.101 | 4 / 972 (0.41%) | 0.33 |
+| tip 3 @1440 | 1,008 | 5 ([3,5,23] [1] [1]) | 0.965 | 2 / 996 (0.20%) | 1.00 |
+| landing 1 @390 | 33 | 0 | 3.199 | 0 / 21 | 0 |
+| terms 1 @390 | 465 | 0 | 1.387 | 0 / 453 | 0 |
+| pricing 1 @390 | 507 | 0 | 4.388 | 0 / 495 | 0 |
+| landing 2 @390 | 33 | 0 | 2.889 | 0 / 21 | 0 |
+| terms 2 @390 | 465 | 1 ([] [1] []) | 1.545 | 0 / 453 | 0.33 |
+| pricing 2 @390 | 507 | 2 ([3] [] [16]) | 5.084 | 1 / 495 (0.20%) | 0.33 |
+| landing 3 @390 | 33 | 0 | 2.279 | 0 / 21 | 0 |
+| terms 3 @390 | 465 | 2 ([16] [1] []) | 1.356 | 1 / 453 (0.22%) | 0.33 |
+| pricing 3 @390 | 507 | 1 ([99] [] []) | 4.377 | 1 / 495 (0.20%) | 0 |
+
+THE THREE READINGS:
+
+| Reading | 1440: tip against the base | 390: the landing against /terms and /pricing (the worse) | Verdict |
+|---|---|---|---|
+| (i) raster a frame, worst run, no more than a quarter above the reference's | tip worst 1.026 against base worst 1.101 (the bar 1.376): 0.93 of it | landing worst 3.199 against /pricing's worst 5.084 (the bar 6.355); /terms' worst is 1.545 | PASS both |
+| (ii) after the fourth frame, worst run's share, no more than twice the reference's worst | tip worst 0.40% (4 of 996) against base worst 0.41% (4 of 972; the bar 0.82%) | landing worst 0 dropped (passes at one or fewer, whatever the reference) | PASS both |
+| (iii) the first four frames, drops a pass, middle run, no more than the reference's middle | tip middle 0.67 against base middle 1.00 | landing middle 0 against /terms' 0.33 and /pricing's 0 | PASS both |
+
+No reading failed: no ten-run sitting was owed. (The landing's raster a frame at 390 is high for a small count: its 33 frames carry the first tiles' paint of a 1.33-screen page.)
