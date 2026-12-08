@@ -1,6 +1,6 @@
 # WORDS-BUILD C: STATE
 
-CLOSING WORD: WORDS-BUILD C2 STOP PQ-F3 (C2: D15 replaced; the rows ruled by message; L11; RULED-8 whole built. Left: the reader's cure, RULED-10, the join merged, the close: see "C2: WHERE THIS SEAT STOPS" at the end). The predecessor's word was WORDS-BUILD C STOP RULED-8.
+CLOSING WORD: (C3 at work; see "WORDS-BUILD C3" at the end). C2 closed WORDS-BUILD C2 STOP PQ-F3 (C2: D15 replaced; the rows ruled by message; L11; RULED-8 whole built). The predecessor's word was WORDS-BUILD C STOP RULED-8.
 
 ## WORDS-BUILD C2 (the successor; seated 2026-12-08 17:3x UTC)
 
@@ -517,3 +517,27 @@ NOT STARTED, in the order to take them:
 5. COMMON-REBUILD point 11: the join merged, the gates, the proof tool, the close.
 STOPPED: none. ASKED AND OPEN: the "market" rows 2 to 1 (C2-3); L11's dynamic read (C2-5). FOR THE OWNER'S SIGNING:
 proseNumerics (C2-7). Close: WORDS-BUILD C2 STOP PQ-F3.
+
+## WORDS-BUILD C3 (the second successor; seated 2026-12-08 18:5x UTC)
+
+STATE: `git rev-parse HEAD` at seating = 43e851d7c6d8ae1c1fcc0f7f9053268eb533188f (the base the chair named). Units in the
+seating prompt's order: (1) the reader's cure; (2) the walker's three reasons; (3) PQ-F3; (4) L11's form; (5) RULED-10's
+five rows; (6) the join merged and the close. Each pushed with STATE before the next.
+
+### C3-1. THE READER'S CURE, CONFIRMED (test files only; no product line)
+
+`tests/helpers/jsxLiteralWalk.js :: extractJsxProseStrings` (read by `scanJsxTree`) now skips the first argument of
+`RegExp(…)` / `new RegExp(…)` exactly as the `.js` reader's E10 does (`stringLiteralContents`): a string, a template's
+text (its holes still walked), a `+` of those; the flags and every other argument still read. The segment walk
+(`extractJsxProseSegments`) is unchanged. One arm added to E10's block in `tests/copy/voiceMechanics.test.js` (the `.jsx`
+reader on a planted source: the pattern skipped; JSX text, an attribute, the flags and a hole's literal read).
+WHAT LEAVES THE WALK (the whole `src` scan dumped before and after, 68,567 to 68,559 strings): 8 strings, every one a
+pattern's text: `CampaignStatePanel.jsx` `(?<![\p{L}\p{N}_-])` and `(?![\p{L}\p{N}_-])` (the two marks), and in
+`WhoRunsThisTown.jsx`, `WhoRunsThisTownPanel.jsx` (two each) and `DefenseTab.jsx` (`^`, `\b`) pattern pieces with no mark.
+RED FIRST: the reader's diff reversed (sha256 f638d97e equal after re-apply): voiceMechanics 3 red of 34 (the new arm and
+the two false reds by `CampaignStatePanel.jsx` bang 2). GREEN AT THE TIP: 34 of 34.
+EVERY TEST THAT IMPORTS THE HELPER, by name, before / after: `tests/copy/voiceMechanics.test.js` 31 passed 2 red / 34
+passed (33 old arms green, one new); `tests/copy/proseLeak.test.js` 19 / 19; `tests/components/decreeRegistryPage.test.jsx`
+11 / 11; `tests/lint/seedNeverRendered.walker.test.js` 8 / 8. Their baselines are exact-match and were not touched.
+PLANT: `CampaignStatePanel.jsx:246` "World Clock" made "World Clock!": voiceMechanics reds 2 ("current em:0 bang:1");
+restored, sha256 equal.
