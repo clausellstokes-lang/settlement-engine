@@ -69,8 +69,21 @@ First paint is 8 files on both. Against DOORS 2's tip before the take-down (32 f
 
 GATES OF PART 2 (by name; CONFIRMED): 16 files, 94 passed, 1 skipped (the build arm without VERIFY_DIST, run green with it): `tests/build/accountGalleryLazy`, `accountImportLazy`; `tests/components/accountShareTakeDown`, `accountShareTakeDownImport`; `tests/lib/accountShareCalls`; `tests/security/accountShareEnd.pglite`; `tests/lint/premiumGateSingleSource`, `negativeAssertionAnchor.walker` (it first caught one bare negative in the new build arm, anchored on its line), `mutationCoverageManifest`; `tests/store/phantomQuota`; `tests/ui/accountDataPrivacySection`, `accountPage.deleteAllCampaigns`, `accountPage.deleteAllScrub`, `accountPage.deleteAllSettlements`, `accountPage.smoke`, `accountW4d`.
 
-## LEFT, IN ORDER (to resume)
-1. `sh docs/chair/2026-12-05/sixteenth/doors/tools/e2e-five.sh <outdir>` on the final tree (all three parts); then close `DOORS 14 BUILT <sha>`; one report to the chair.
+## T-17, THE DOOR WALKER LEAVES THE EACH-FAMILY PARK — BUILT
+THE CURE (the lighting walker's own prescription; `tests/components/doorMounts.walker.test.js` only). OLD: `test.each(Object.entries(MOUNTS))('door %s has its mount: it asks the registry and mounts the door', (door, files) => …)`, two `expect`s per file. NEW: one plain test, its callback with no parameter, `'every door has its mount: it asks the registry and mounts the door'`, looping over `MOUNTS` and gathering per-door problems: `door <name>: <file> does not ask doorClosed(DOOR.<KEY>)`, `door <name>: <file> does not mount the door`, and, newly, `door <name>: no mount file listed` (the `each` passed an empty list in silence). Then `checked` equals every listed file, and `problems` equals `[]`. The file reads 9 tests where it read 12: the four `each` instances are one test now, which is the cost the prescription names. Green 9 of 9 (CONFIRMED).
+
+| plant | fault | red |
+|---|---|---|
+| D-42 | the share-maps mount line removed (`<UnderDevelopment door={DOOR.SHARE_MAPS} />` → `null` in `GalleryPage.jsx`) | 1: "door share-maps: src/components/GalleryPage.jsx does not mount the door" |
+| D-43 | a file dropped from one door's list (`[DOOR.SHARE_CAMPAIGN]: []`) | 1: "door share-campaign: no mount file listed" |
+Each restored byte for byte (sha256 checked by the tool).
+THE LIGHTING WALKER, BEFORE AND AFTER (`tests/lint/sovereigntyLightingContract.walker.test.js` whole, each run once; BEFORE at b5d9a7860b in a detached worktree outside the tree, AFTER at 1e3593a5bb; CONFIRMED): BEFORE 2 red of 34: "THE EACH-FAMILY PARK DEBT ONLY SHRINKS" reads 107 against its ceiling 106, and the census. AFTER 1 red of 34: the park arm GREEN (106 or under, the ceiling not moved), the census red. NAMED, NOT MOVED: (1) on the joined tree the draw lane's `tests/store/customContentDrawRuntime.test.js` still parks; it is not on this branch, so this tip reads within the ceiling without it and the join will read one over (107 by this arithmetic, inferred, not run). (2) THE CENSUS: the arm stops at its first figure, the estate's file count: 4100 against the stored 3996 both BEFORE and AFTER (a re-cast adds no file). `parked` falls by one and `credited` rises by one (INFERRED from the park arm's move; the arm did not reach those figures). Nothing re-pinned, no ceiling touched: the census is the owner's figure.
+
+## THE FINAL RUN (`sh docs/chair/2026-12-05/sixteenth/doors/tools/e2e-five.sh`, at b5d9a7860b with all three parts; CONFIRMED)
+`open-doors` 6 of 6; `landing-realm-capture` 2 skipped as it stands, 1 of 1 with its flag (its public files restored, sha256 equal); `realm-herald-gate` 4 of 4; `regional-causality` Chromium 4 of 4 (its 4 `mobile-safari` rows red: no WebKit in this container); `visual-polish` 7 of 7; `pinned-footer` 21 of 21.
+
+## CLOSED: DOORS 14 BUILT 1e3593a5bb (2026-12-08)
+Parts 1, 2 and 3 and the chair's T-14 and T-17 built; nothing left to build on this lane by this start file. Offered to the chair: whether `pinned-footer`'s every-route `/realm` row should measure the Realm page (today it names no door and measures the door page a visitor meets). Not run here, as T-2 rules: the whole directories, the size gate whole tip beside base (the joiner's).
 
 # DOORS 11 — state (opened 2026-12-06 22:41 UTC)
 
