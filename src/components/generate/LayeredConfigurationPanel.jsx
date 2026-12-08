@@ -164,7 +164,7 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
           @enforced-by tests/components/createHeadersOnPlates.test.jsx */}
       <div data-section-id="config" style={{ marginBottom: SP.sm }}>
         <div data-testid="foundations-band" style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, padding: `${SP.sm}px ${SP.lg}px`, background: CARD_HDR, border: `1px solid ${BORDER2}`, borderBottom: 0, flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>1 · Foundations</span>
+          <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>Foundations</span>
           {/* Subtitles at the passing ink (BODY) and FS.sm, never MUTED (3.3:1 on these
               plates, the theme's own "fails 4.5:1"). 2026-11-10. */}
           <span style={{ fontSize: FS.sm, color: BODY }}>size, route, culture: the essentials</span>
@@ -191,7 +191,7 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
               edge, the first disclosure joined flush beneath it. Clear all keeps its place. */}
           <div data-testid="constraints-band" style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, padding: `${SP.sm}px ${SP.lg}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, borderBottom: 0, flexWrap: 'wrap' }}>
             <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>
-              2 · Institutions, services &amp; trade
+              Institutions, services and trade
             </span>
             <span style={{ fontSize: FS.sm, color: BODY }}>force or forbid specifics</span>
             {/* The group-level undo for the three grids below: each grid's own

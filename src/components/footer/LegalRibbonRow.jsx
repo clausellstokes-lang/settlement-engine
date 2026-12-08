@@ -2,7 +2,7 @@
  * LegalRibbonRow.jsx — the app's one legal/commercial footer row (LD-3).
  *
  * Pricing · Feedback & support · Terms · Privacy · About · Guide · Roadmap, above the
- * copyright and the "Simulated, not AI-generated." line. Lifted VERBATIM out of App.jsx's global
+ * copyright and the "Simulated from constraints." line. Lifted VERBATIM out of App.jsx's global
  * footer when LD-3 (2026-08-01) ordered the landing page to end on its painting:
  * the landing stopped rendering the global footer, so this row became something
  * the landing band could carry WITHOUT forking the copy or the routes.
@@ -200,7 +200,6 @@ export default function LegalRibbonRow({
       )}
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap' }}>
         <span>{t('footer.copyright', { year: 2026 })}</span>
-        <span aria-hidden="true" style={{ color: SEP }}>·</span>
         <span style={{ fontStyle: 'italic' }}>{t('footer.antiAi')}</span>
       </div>
     </div>

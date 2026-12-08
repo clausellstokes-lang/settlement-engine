@@ -86,7 +86,7 @@ export default function FoundingWorlds({ onNavigate }) {
   // A signed-out reader has no id, and this door used to let forkSeedFor fall back to
   // the constant 'anon' — one constant in every browser on earth, so two anonymous
   // visitors forking Cnocby were handed the same seed and byte-identically the same
-  // town, while the lead-in below promises "no two the same" (REVIEW-P F1).
+  // town, while the lead-in below promised "no two the same" (REVIEW-P F1; the claim was cut, RULED-1 L10).
   // The auto-save-to-Library and purchase-modal branches are Library-dashboard concerns
   // and do not apply on the create-landing strip; a tier-gated null result still routes
   // to the wizard where the existing upgrade path lives.
@@ -130,7 +130,7 @@ export default function FoundingWorlds({ onNavigate }) {
           <h2 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>Founding Worlds</h2>
         </div>
         <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5 }}>
-          Start somewhere already alive. Fork one of these curated settlements into your own draft: no two the same, all deterministic from their seed.
+          Fork one of these curated settlements into your own draft, all deterministic from their seed.
         </p>
       </div>
       {/* The refusal sits directly under the lead-in, above the cards the reader

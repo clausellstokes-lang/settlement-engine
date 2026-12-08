@@ -89,12 +89,12 @@ describe('W4d — Security section wires the auth methods', () => {
     expect(screen.getByText('Active session')).toBeTruthy();
   });
 
-  test('"Sign out all" calls signOutEverywhere', async () => {
+  test('"Sign out everywhere" calls signOutEverywhere', async () => {
     const AccountSecuritySection = (await import('../../src/components/account/AccountSecuritySection.jsx')).default;
     const onSignOut = vi.fn();
     render(<AccountSecuritySection auth={{ user: { email: 'x@y.z' } }} onSignOut={onSignOut} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /sign out all/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^sign out everywhere$/i }));
     await waitFor(() => expect(authMock.signOutEverywhere).toHaveBeenCalled());
   });
 

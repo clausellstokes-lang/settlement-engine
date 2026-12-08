@@ -20,7 +20,6 @@ import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import Button from '../primitives/Button.jsx';
-import { GOLD, INK, SECOND as SEC, BORDER as BOR, PARCH, serif_, sans, FS } from '../theme.js';
 
 export default function ForgeExactDemo() {
   const generate = useStore((s) => s.generateSettlement);
@@ -60,25 +59,24 @@ export default function ForgeExactDemo() {
     }
   };
 
+  // THE SITE GRAMMAR (SITE-PAGE ABOUT, 2026-12-08): what stood in a gold-striped,
+  // parchment box is its heading (the grammar's h3) over its line in the reading prose,
+  // and the product's own Button as it is drawn, in the grammar's action row; the
+  // stripe and the box are gone. It renders inside About's close section (`.sg-prose`).
   return (
-    <div style={{ border: `1px solid ${BOR}`, borderLeft: `3px solid ${GOLD}`,
-      padding: '16px 18px', background: PARCH, display: 'flex', flexWrap: 'wrap',
-      alignItems: 'center', gap: 16, justifyContent: 'space-between' }}>
-      <div style={{ flex: '1 1 320px', minWidth: 0 }}>
-        <div style={{ fontFamily: serif_, fontSize: FS.md, fontWeight: 600, color: INK, marginBottom: 4 }}>
-          See it for yourself
-        </div>
-        <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: 0, fontFamily: sans }}>
-          This forges <strong style={{ color: INK }}>{fixture.town.name}</strong>: the exact town
-          the landing page shows, every time. Same seed, same world. No re-roll behind your back.
-        </p>
+    <>
+      <h3>See it for yourself</h3>
+      <p>
+        This forges <strong>{fixture.town.name}</strong>, the exact town
+        the landing page shows, every time.
+      </p>
+      <div className="sg-actions">
+        <Button variant="secondary" size="md" busy={forging} onClick={forge}>
+          Forge this exact town
+        </Button>
       </div>
-      <Button variant="secondary" size="md" busy={forging} onClick={forge}>
-        Forge this exact town
-      </Button>
-      {/* Full-width in the demo's flex row, so the refusal reads under the control
-          that raised it rather than squeezed beside it. */}
-      {lastRefusal && <div style={{ flexBasis: '100%' }}><RefusalNotice refusal={lastRefusal} /></div>}
-    </div>
+      {/* The refusal reads under the control that raised it. */}
+      {lastRefusal && <RefusalNotice refusal={lastRefusal} />}
+    </>
   );
 }

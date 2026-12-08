@@ -523,7 +523,7 @@ export default function App() {
   // visitor on their way to the landing page.
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const bg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement });
+    const bg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement, params, search: window.location.search });
     const ID = 'page-bg-preload';
     let link = document.getElementById(ID);
     if (!routeSettled || !paintsPageBackground(bg) || !bg.href) { link?.remove(); return; }
@@ -537,7 +537,7 @@ export default function App() {
     link.type = bg.type;
     link.href = bg.href;
     if (pending) document.head.appendChild(link);
-  }, [view, wizardMode, hasSettlement, routeSettled]);
+  }, [view, wizardMode, hasSettlement, routeSettled, params]);
 
   useCustomContentCloudSync({
     authTier,
@@ -602,7 +602,7 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement });
+  const pageBg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
 
   return (
     <>
@@ -621,7 +621,10 @@ export default function App() {
           pageBg.clean ? '' : 'page-bg',
           pageBg.isFlow ? 'is-flow' : '',
           pageBg.paintedBelowHeader ? `page-painted scrim-${pageBg.scrimProfile}` : '',
-        ].filter(Boolean).join(' ')}
+          // THE WASH (config/pageBackgrounds.js VIEW_GROUNDS; styles/siteWash.css): a listed view's wrapper carries
+          // `page-wash`, its outline's name and its sheet's width; every other view's wrapper is today's (null: no attribute).
+          pageBg.ground === 'wash' ? 'page-wash' : '',
+        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width}
         // From 640 to 1023 px the fixed bottom bar holds the viewport's bottom edge above an
         // in-flow footer, so the page ends BOTTOM_NAV_H lower (0px from 1024 up; phones keep
         // their own main and footer clearances).
@@ -757,7 +760,8 @@ export default function App() {
           // that reserve and the bar's own measured height plus its safe-area inset, so it
           // can never be smaller than the chrome it clears and never shrinks from today.
           paddingBottom: isMobile ? `max(${CHROME.mainPadMobile}px, ${BOTTOM_NAV_H})` : `${SP.lg}px`,
-          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`,
+          // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page.
+          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),
         }}>
           {/* A lazy chunk-load failure (stale deploy, dropped connection) throws
               from inside Suspense. Without a boundary here that throw escapes to the
@@ -776,7 +780,7 @@ export default function App() {
                 <RouteErrorTitle view={view} />
                 <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{ROUTE_ERROR_HEADING}.</div>
                 <div style={{ marginBottom: SP.sm, color: swatch.mutedBrown }}>
-                  This can happen after an update. Reload to pull the latest, or try again.
+                  This can happen after an update. Reload the page, or try again.
                 </div>
                 <div style={{ display: 'flex', gap: SP.sm }}>
                   <Button variant="danger" size="sm" onClick={() => window.location.reload()} style={{ minHeight: 44 }}>

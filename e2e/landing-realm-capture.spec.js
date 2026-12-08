@@ -295,7 +295,7 @@ test('the landing realm map is captured from the running Realm view', async ({ p
     bytes,
     tip,
     capturedAt: new Date().toISOString().slice(0, 10),
-    note: 'Not AI art and not a drawing: a screenshot of the product rendering its own realm. Re-cut with `node scripts/capture-landing-realm.mjs`.',
+    note: 'A screenshot of the product rendering its own realm. Re-cut with `node scripts/capture-landing-realm.mjs`.',
   }, null, 2)}\n`);
 
   // Reported rather than asserted at a hard ceiling: the target is 400 kB and the

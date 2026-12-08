@@ -25,13 +25,10 @@
  */
 import { useEffect, useState } from 'react';
 import Button from '../primitives/Button.jsx';
-import { HALL, covenantProseStyle, quietLineStyle } from './hallRegister.js';
 import {
   HALL_LETTER_PROMPTS, HALL_LETTER_MAX,
   validateChairLetterAnswer, HALL_CIVILITY_GUARD,
 } from '../../lib/foundersHall.js';
-import { SP, FS, sans, serif_ } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
 
 const SIGN_IN_HREF = `/signin?next=${encodeURIComponent('/founders')}`;
 
@@ -52,7 +49,6 @@ function refusal(reason) {
  * @param {((text: string) => { blocked: boolean })|null} [props.civilityGuard]
  */
 export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civilityGuard = HALL_CIVILITY_GUARD }) {
-  const mobile = useIsMobile();
   const userId = auth?.user?.id || null;
   const [standing, setStanding] = useState(null);
   const [writing, setWriting] = useState(false);
@@ -87,58 +83,41 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
     if (res?.ok) { setSent(true); setWriting(false); } else setSendError(res?.error || 'Your letter could not be sent.');
   };
 
+  // COMPOSED IN THE SITE GRAMMAR (SITE-PAGE FOUNDERS 2): a section under the grammar's rule, its heading
+  // the grammar's h2, its lines prose, its one way onward the page's one gold action (the sign-in as the
+  // grammar's gold button; signed in, the shared Button, as it is); the letter's fields at the grammar's
+  // measures (src/styles/foundersHall.css, 4).
   return (
-    <section aria-label="Request a chair" style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-      <h2 style={{
-        margin: 0, fontFamily: serif_, fontSize: FS.lg, fontWeight: 700,
-        letterSpacing: '0.04em', color: HALL.gold,
-      }}>
-        Request a chair
-      </h2>
+    <section aria-label="Request a chair">
+      <h2>Request a chair</h2>
 
       {/* EXPECTATION HONESTY — stated before the control, never after it. */}
-      <p style={covenantProseStyle}>
-        Chairs are few and invitations are rare. A letter may not be answered with a
-        chair. Every letter is read.
-      </p>
+      <div className="sg-prose">
+        <p>A letter may not be answered with a chair.</p>
+      </div>
 
       {sent ? (
-        <p style={{ ...covenantProseStyle, color: HALL.ink }}>
-          Your letter is in. There is nothing to track and nothing more to do. If a
-          chair is ever offered, it will come to you.
-        </p>
+        <div className="sg-prose"><p>Your letter is in. There is nothing to track.</p></div>
       ) : !userId ? (
-        <a
-          href={SIGN_IN_HREF}
-          style={{
-            alignSelf: 'flex-start', fontFamily: sans, fontSize: FS.sm, fontWeight: 700,
-            color: HALL.gold, textDecoration: 'underline', textUnderlineOffset: 4,
-          }}
-        >
-          Sign in to write a letter
-        </a>
+        <div className="sg-actions">
+          <a href={SIGN_IN_HREF} className="sg-btn sg-btn--main">Sign in to write a letter</a>
+        </div>
       ) : standing && standing.state === 'open' ? (
-        <p style={{ ...quietLineStyle(mobile), color: HALL.faint }}>
-          Your letter is already in hand.
-        </p>
+        <div className="sg-prose"><p>Your letter is already in hand.</p></div>
       ) : standing && standing.state === 'cooling' ? (
-        <p style={{ ...quietLineStyle(mobile), color: HALL.faint }}>
-          You may write again in {standing.daysLeft} days.
-        </p>
+        <div className="sg-prose"><p>You may write again in {standing.daysLeft} days.</p></div>
       ) : !writing ? (
-        <Button variant="primary" size="lg" onClick={() => setWriting(true)} style={{ alignSelf: 'flex-start' }}>
-          Request a chair
-        </Button>
+        <div className="sg-actions">
+          <Button variant="primary" size="lg" onClick={() => setWriting(true)}>
+            Request a chair
+          </Button>
+        </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, maxWidth: 640 }}>
+        <div className="sg-hall-letter">
           {HALL_LETTER_PROMPTS.map((p) => (
-            <label
-              key={p.key}
-              htmlFor={`sf-hall-letter-${p.key}`}
-              style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}
-            >
-              <span style={{ fontFamily: serif_, fontSize: FS.md, color: HALL.ink }}>{p.label}</span>
-              <span style={{ ...quietLineStyle(mobile), color: HALL.faint }}>{p.help}</span>
+            <label key={p.key} htmlFor={`sf-hall-letter-${p.key}`} className="sg-field">
+              <span className="sg-field-label">{p.label}</span>
+              <span className="sg-help-line">{p.help}</span>
               <textarea
                 id={`sf-hall-letter-${p.key}`}
                 // The <label htmlFor> above already binds this control; the
@@ -150,20 +129,15 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
                 rows={5}
                 value={answers[p.key] || ''}
                 onChange={(e) => setAnswers((a) => ({ ...a, [p.key]: e.target.value }))}
-                style={{
-                  fontFamily: serif_, fontSize: FS.sm, lineHeight: 1.6,
-                  color: HALL.ink, background: HALL.panel,
-                  border: `1px solid ${errors[p.key] ? HALL.goldSoft : HALL.rule}`,
-                  padding: SP.sm, resize: 'vertical',
-                }}
+                className={errors[p.key] ? 'is-refused' : undefined}
               />
               {errors[p.key] && (
-                <span role="alert" style={{ ...quietLineStyle(mobile), color: HALL.goldSoft }}>{errors[p.key]}</span>
+                <span role="alert" className="sg-help-line sg-hall-refusal">{errors[p.key]}</span>
               )}
             </label>
           ))}
-          {sendError && <p role="alert" style={{ ...quietLineStyle(mobile), color: HALL.goldSoft }}>{sendError}</p>}
-          <div style={{ display: 'flex', gap: SP.md, alignItems: 'center' }}>
+          {sendError && <p role="alert" className="sg-help-line sg-hall-refusal">{sendError}</p>}
+          <div className="sg-actions">
             <Button variant="primary" size="lg" onClick={handleSubmit} busy={sending}>
               Send the letter
             </Button>

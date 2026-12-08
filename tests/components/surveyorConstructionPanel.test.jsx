@@ -70,7 +70,7 @@ describe('ConstructionPanel', () => {
   it('lists comparator deviations honestly after a deterministic generate', async () => {
     compile();
     await waitFor(() => screen.getByTestId('construct-config'));
-    fireEvent.click(screen.getByRole('button', { name: /generate & compare/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^forge and compare$/i }));
     const dev = await waitFor(() => screen.getByTestId('construct-deviations'));
     // resilience: actual low, asked high → "raise"; volatility: actual high, asked low → "lower"
     expect(dev.textContent).toMatch(/resilience/i);
@@ -80,7 +80,7 @@ describe('ConstructionPanel', () => {
   it('a revise pass is DELTA-ONLY (the _noSlices marker is carried, no re-grounding)', async () => {
     compile();
     await waitFor(() => screen.getByTestId('construct-config'));
-    fireEvent.click(screen.getByRole('button', { name: /generate & compare/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^forge and compare$/i }));
     await waitFor(() => screen.getByTestId('construct-deviations'));
     fireEvent.click(screen.getByRole('button', { name: /revise \(delta-only\)/i }));
     await waitFor(() => expect(reviseRef.fn).toHaveBeenCalled());
@@ -104,12 +104,12 @@ describe('ConstructionPanel', () => {
   it('commits a settlement through the existing save path', async () => {
     compile();
     await waitFor(() => screen.getByTestId('construct-config'));
-    fireEvent.click(screen.getByRole('button', { name: /generate & compare/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^forge and compare$/i }));
     await waitFor(() => screen.getByTestId('construct-deviations'));
-    fireEvent.click(screen.getByRole('button', { name: /create the settlement/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^save the settlement$/i }));
     await waitFor(() => screen.getByTestId('construct-committed'));
     expect(saveRef.fn).toHaveBeenCalledTimes(1);
     expect(storeRef.current.setActiveSaveId).toHaveBeenCalledWith('save-1');
-    expect(screen.getByTestId('construct-committed').textContent).toMatch(/draft save/i);
+    expect(screen.getByTestId('construct-committed').textContent).toBe('◆ Saved to your Library as a draft.');
   });
 });

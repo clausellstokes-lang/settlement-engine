@@ -1,0 +1,376 @@
+{
+  "note": "The count of each page's own printed words at 1440 x 900 (the shell row: the header's and footer's). It may only fall: e2e/page-words.spec.js. Written by proofPages.mjs words-table, which never raises a row.",
+  "takenAt": "318729abca89fa8844f78a504cdeb3340e4cadb3",
+  "lastRun": "318729abca89fa8844f78a504cdeb3340e4cadb3",
+  "rows": [
+    {
+      "id": "landing",
+      "path": "/home",
+      "words": 1133
+    },
+    {
+      "id": "create",
+      "path": "/create",
+      "words": 185
+    },
+    {
+      "id": "create-anon-cap",
+      "path": "/create",
+      "seed": [
+        "anonCap"
+      ],
+      "words": 275
+    },
+    {
+      "id": "create-member",
+      "path": "/create",
+      "who": "free",
+      "words": 183
+    },
+    {
+      "id": "create-member-back",
+      "path": "/create",
+      "who": "free",
+      "seed": [
+        "save"
+      ],
+      "words": 183
+    },
+    {
+      "id": "create-basic",
+      "path": "/create",
+      "who": "free",
+      "action": "modeBasic",
+      "words": 253
+    },
+    {
+      "id": "create-advanced",
+      "path": "/create",
+      "who": "free",
+      "action": "modeAdvanced",
+      "words": 349
+    },
+    {
+      "id": "library-anon",
+      "path": "/settlements",
+      "words": 202
+    },
+    {
+      "id": "library-empty",
+      "path": "/settlements",
+      "who": "free",
+      "words": 197
+    },
+    {
+      "id": "library",
+      "path": "/settlements",
+      "who": "free",
+      "seed": [
+        "save"
+      ],
+      "words": 42
+    },
+    {
+      "id": "screen",
+      "path": "/screen",
+      "who": "free",
+      "words": 49
+    },
+    {
+      "id": "realm",
+      "path": "/realm",
+      "who": "free",
+      "words": 2
+    },
+    {
+      "id": "compendium",
+      "path": "/compendium",
+      "words": 63
+    },
+    {
+      "id": "compendium-tiers",
+      "path": "/compendium/tiers",
+      "words": 303
+    },
+    {
+      "id": "compendium-economy",
+      "path": "/compendium/economy",
+      "words": 677
+    },
+    {
+      "id": "compendium-powers",
+      "path": "/compendium/powers",
+      "words": 1013
+    },
+    {
+      "id": "compendium-institutions",
+      "path": "/compendium/institutions",
+      "words": 1407
+    },
+    {
+      "id": "compendium-magic-and-religion",
+      "path": "/compendium/magic-and-religion",
+      "words": 592
+    },
+    {
+      "id": "compendium-stress",
+      "path": "/compendium/stress",
+      "words": 1139
+    },
+    {
+      "id": "compendium-calamity",
+      "path": "/compendium/calamity",
+      "words": 118
+    },
+    {
+      "id": "compendium-neighbours",
+      "path": "/compendium/neighbours",
+      "words": 181
+    },
+    {
+      "id": "compendium-operations",
+      "path": "/compendium/operations",
+      "words": 3403
+    },
+    {
+      "id": "compendium-living-world",
+      "path": "/compendium/living-world",
+      "words": 2099
+    },
+    {
+      "id": "compendium-a-z",
+      "path": "/compendium/a-z",
+      "words": 1025
+    },
+    {
+      "id": "compendium-entry",
+      "path": "/compendium/arch-merchant-republic",
+      "words": 1013
+    },
+    {
+      "id": "compendium-custom",
+      "path": "/compendium/custom",
+      "who": "paid",
+      "words": 7
+    },
+    {
+      "id": "gallery-empty",
+      "path": "/gallery",
+      "words": 127
+    },
+    {
+      "id": "gallery",
+      "path": "/gallery",
+      "server": "configured",
+      "words": 205
+    },
+    {
+      "id": "gallery-maps",
+      "path": "/gallery",
+      "server": "configured",
+      "action": "tabMaps",
+      "words": 28
+    },
+    {
+      "id": "gallery-campaigns",
+      "path": "/gallery",
+      "server": "configured",
+      "action": "tabCampaigns",
+      "words": 28
+    },
+    {
+      "id": "gallery-hub-war",
+      "path": "/gallery/at-war",
+      "server": "configured",
+      "words": 151
+    },
+    {
+      "id": "gallery-hub-terrain",
+      "path": "/gallery/terrain/riverside",
+      "server": "configured",
+      "words": 153
+    },
+    {
+      "id": "gallery-hub-tier",
+      "path": "/gallery/tier/town",
+      "server": "configured",
+      "words": 150
+    },
+    {
+      "id": "public-frame",
+      "path": "/gallery/dunham",
+      "server": "configured",
+      "words": 309
+    },
+    {
+      "id": "party-link",
+      "path": "/gallery/party-dunham",
+      "server": "configured",
+      "words": 277
+    },
+    {
+      "id": "pricing",
+      "path": "/pricing",
+      "words": 757
+    },
+    {
+      "id": "checkout-success",
+      "path": "/checkout/success",
+      "words": 38
+    },
+    {
+      "id": "signin",
+      "path": "/signin",
+      "words": 55
+    },
+    {
+      "id": "signin-next",
+      "path": "/account",
+      "words": 71
+    },
+    {
+      "id": "register",
+      "path": "/register",
+      "words": 38
+    },
+    {
+      "id": "reset-password",
+      "path": "/reset-password",
+      "words": 52
+    },
+    {
+      "id": "set-new-password",
+      "path": "/set-new-password",
+      "words": 27
+    },
+    {
+      "id": "verify-email",
+      "path": "/verify-email",
+      "words": 30
+    },
+    {
+      "id": "confirm-email",
+      "path": "/confirm-email",
+      "words": 27
+    },
+    {
+      "id": "account-profile",
+      "path": "/account",
+      "who": "free",
+      "words": 100
+    },
+    {
+      "id": "account-security",
+      "path": "/account?section=security",
+      "who": "free",
+      "words": 188
+    },
+    {
+      "id": "account-subscription",
+      "path": "/account?section=subscription",
+      "who": "free",
+      "words": 199
+    },
+    {
+      "id": "account-messages",
+      "path": "/account?section=messages",
+      "who": "free",
+      "words": 23
+    },
+    {
+      "id": "account-support",
+      "path": "/account?section=support",
+      "who": "free",
+      "words": 120
+    },
+    {
+      "id": "account-data",
+      "path": "/account?section=data",
+      "who": "free",
+      "words": 303
+    },
+    {
+      "id": "account-preferences",
+      "path": "/account?section=preferences",
+      "who": "free",
+      "words": 113
+    },
+    {
+      "id": "account-ai",
+      "path": "/account?section=ai",
+      "who": "paid",
+      "words": 106
+    },
+    {
+      "id": "admin-refusal",
+      "path": "/admin",
+      "who": "free",
+      "words": 30
+    },
+    {
+      "id": "about",
+      "path": "/about/what-this-is",
+      "words": 2877
+    },
+    {
+      "id": "guide",
+      "path": "/about/guide",
+      "words": 2535
+    },
+    {
+      "id": "founders",
+      "path": "/founders",
+      "words": 206
+    },
+    {
+      "id": "first-hundred",
+      "path": "/first-hundred",
+      "words": 124
+    },
+    {
+      "id": "roadmap",
+      "path": "/roadmap",
+      "words": 321
+    },
+    {
+      "id": "covenant",
+      "path": "/covenant",
+      "words": 229
+    },
+    {
+      "id": "bounty",
+      "path": "/bounty",
+      "words": 204
+    },
+    {
+      "id": "surveyor",
+      "path": "/create",
+      "who": "paid",
+      "words": 183
+    },
+    {
+      "id": "not-found",
+      "path": "/no-such-page",
+      "words": 214
+    },
+    {
+      "id": "route-loading",
+      "path": "/create",
+      "action": "routeLoading",
+      "holdsLoading": true,
+      "words": 1
+    },
+    {
+      "id": "route-error",
+      "path": "/create",
+      "action": "routeError",
+      "words": 22
+    },
+    {
+      "id": "shell",
+      "path": "/create",
+      "part": "shell",
+      "words": 13
+    }
+  ]
+}

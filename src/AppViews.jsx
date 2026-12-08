@@ -95,8 +95,6 @@ const ConfirmEmailPage  = lazy(() => import('./components/auth/ConfirmEmailPage.
 const TermsPage         = lazy(() => import('./components/legal/TermsPage.jsx'));
 const PrivacyPage       = lazy(() => import('./components/legal/PrivacyPage.jsx'));
 // R-7/R-9 trust pages + V-18 the DM Screen — all lazy (off the first-paint graph).
-const CovenantPage      = lazy(() => import('./components/legal/CovenantPage.jsx'));
-const BountyPage        = lazy(() => import('./components/legal/BountyPage.jsx'));
 const DmScreen          = campaignLazy(() => import('./components/screen/DmScreen.jsx'));
 // THE FOUNDERS' HALL (/founders) — thirty chairs, all by invitation, none ever
 // sold. Lazy — off the first-paint graph; its chair read (lib/foundersHall.js) and
@@ -215,8 +213,6 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
       {view === 'roadmap'     && <RoadmapPage onNavigate={setView} />}
       {view === 'terms'       && <TermsPage />}
       {view === 'privacy'     && <PrivacyPage />}
-      {view === 'covenant'    && <CovenantPage />}
-      {view === 'bounty'      && <BountyPage />}
       {view === 'screen'      && <DmScreen />}
       {/* /refunds is retired as a standalone page — its content is now the Terms
           "Refunds and cancellation" section. The old URL still resolves: it

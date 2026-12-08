@@ -36,6 +36,7 @@ export function settlementContentRuntimeOptions(
 ) {
   // A switch set off already draws nothing and stamps nothing; that answer stands, so the
   // edge function's mirror (`storeVanillaContentRuntime`) keeps reading the same rule.
+  // The switch is read once, here, for both answers below.
   const enabled = state.config?.useCustomContent !== false;
   if (!customContentMayDraw() && enabled) {
     const vanilla = vanillaRuntime();

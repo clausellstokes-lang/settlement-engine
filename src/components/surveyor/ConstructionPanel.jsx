@@ -175,7 +175,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
         const dossier = generated?.dossier;
         const saveId = await saves.save({ name: dossier?.name, tier: dossier?.tier, settlement: dossier, config: result.config });
         if (saveId) setActiveSaveId?.(saveId);
-        setCommitted({ kind: 'settlement', detail: saveId ? 'Created as a draft save in your library.' : 'Could not save the settlement.' });
+        setCommitted({ kind: 'settlement', detail: saveId ? 'Saved to your Library as a draft.' : 'Could not save the settlement.' });
       }
     } catch {
       setCommitted({ kind: 'error', detail: 'Commit failed.' });
@@ -252,7 +252,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
           )}
 
           <Button variant="secondary" size="sm" busy={generating} disabled={generating} onClick={() => generate(result.config, result.constraints)}>
-            {generating ? 'Generating…' : 'Generate & compare'}
+            {generating ? 'Forging…' : 'Forge and compare'}
           </Button>
         </div>
       )}
@@ -295,7 +295,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
           )}
 
           <Button variant="primary" size="sm" busy={committing} disabled={committing} onClick={commit}>
-            {scope === 'realm' ? 'Place the realm' : 'Create the settlement'}
+            {scope === 'realm' ? 'Place the realm' : 'Save the settlement'}
           </Button>
           {committed && (
             <div data-testid="construct-committed" style={{ fontSize: proseFontSize(FS.xs, mobile), color: committed.kind === 'error' ? RED : MUTED, fontFamily: sans, lineHeight: 1.5 }}>

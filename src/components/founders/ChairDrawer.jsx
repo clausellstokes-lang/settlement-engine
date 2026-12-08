@@ -118,8 +118,7 @@ export default function ChairDrawer({ chair, onClose }) {
         )}
 
         <p style={{ ...quietLineStyle(mobile), color: HALL.faint, marginTop: 'auto' }}>
-          A chair is held by one founder, permanently. Nothing on this plate is shown
-          without its holder&rsquo;s consent.
+          Nothing on this plate is shown without its holder&rsquo;s consent.
         </p>
       </div>
     </>

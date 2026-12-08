@@ -17,6 +17,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 const mocks = vi.hoisted(() => ({
   state: { auth: { user: null }, generationId: null, lastSeed: null, generatedAt: null },
   insert: vi.fn(() => Promise.resolve({ error: null })),
+  configured: true,
 }));
 vi.mock('../../src/store/index.js', () => {
   const useStore = (selector) => selector(mocks.state);
@@ -24,7 +25,7 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 vi.mock('../../src/lib/supabase.js', () => ({
-  isConfigured: true,
+  get isConfigured() { return mocks.configured; },
   supabase: { from: () => ({ insert: mocks.insert }) },
 }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
@@ -35,6 +36,7 @@ afterEach(() => {
   cleanup();
   mocks.insert.mockClear();
   mocks.state.auth = { user: null };
+  mocks.configured = true;
 });
 
 function openPanel() {
@@ -55,7 +57,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     expect(await screen.findByRole('dialog')).toBeTruthy();
     expect(screen.getByText('Feedback & support')).toBeTruthy();
     expect(
-      screen.getByText(/Feedback, questions, comments, concerns, or troubleshooting\./),
+      screen.getByText('Tell us what you found, or ask a question.'),
     ).toBeTruthy();
   });
 
@@ -64,7 +66,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     openPanel();
     await screen.findByRole('dialog');
     expect(screen.getByLabelText(/your email address/i)).toBeTruthy();
-    expect(screen.queryByText(/Sent from your account/)).toBeNull();
+    expect(screen.queryByText(/Sent with your account/)).toBeNull();
   });
 
   test('signed-in: discloses the account attach and posts user_id server-honest', async () => {
@@ -73,7 +75,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     openPanel();
     await screen.findByRole('dialog');
     // The disclosure microcopy (same voice as the settlement-reference line).
-    expect(screen.getByText('Sent from your account, so we can follow up.')).toBeTruthy();
+    expect(screen.getByText("Sent with your account's ID and email address.")).toBeTruthy();
     // No email field — the account email is used implicitly.
     expect(screen.queryByLabelText(/your email address/i)).toBeNull();
     // Submit and confirm the payload carries the account's unique id.
@@ -84,5 +86,20 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
       user_id: 'acct-123',
       email: 'keeper@example.com',
     });
+    expect(await screen.findByText('Thank you. Your note was sent.')).toBeTruthy();
+  });
+
+  // RULED-9 FW3's condition: the thank-you follows only a write that did not fail.
+  test('with no server set up nothing is written, so no thank-you prints', async () => {
+    mocks.configured = false;
+    mocks.state.auth = { user: { id: 'acct-123', email: 'keeper@example.com' } };
+    render(<FeedbackWidget />);
+    openPanel();
+    await screen.findByRole('dialog');
+    fireEvent.change(screen.getByLabelText(/your feedback/i), { target: { value: 'Great tool' } });
+    fireEvent.click(screen.getByRole('button', { name: /send feedback/i }));
+    expect(await screen.findByText('Could not send your feedback. Please try again.')).toBeTruthy();
+    expect(screen.queryByText('Thank you. Your note was sent.')).toBeNull();
+    expect(mocks.insert).not.toHaveBeenCalled();
   });
 });

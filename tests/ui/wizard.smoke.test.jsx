@@ -112,7 +112,7 @@ describe('GenerateWizard — wizard decomposition smoke', () => {
     // renders the extracted ModeSelector. Pinning its stable card labels
     // means a broken extraction (e.g. a wrong relative import in one of the
     // new generate/Wizard*.jsx files) surfaces here.
-    expect(await screen.findByText('Basic Generate')).toBeTruthy();
-    expect(await screen.findByText('Advanced Generate')).toBeTruthy();
+    expect(await screen.findByText('Basic')).toBeTruthy();
+    expect(await screen.findByText('Advanced')).toBeTruthy();
   });
 });

@@ -41,15 +41,9 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 // reads it as it always did, and it is split around the words that become the link, the
 // house's pattern for one string with an element inside it (components/edit/FreeField.jsx,
 // `t('edit.field.uncovered').split('{chars}')`). The link's words are the sentence's own.
-const EMPTY_LINE = 'Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.';
-// THE DOOR (lib/underDevelopment.js; the seventeenth chair's ruling T-35): while the Realm is
-// closed the auspices cannot gather, so the line does not name them. Opened, the line above.
-const EMPTY_LINE_REALM_CLOSED = 'Open a settlement from your library to set the table: its dossier and its ledger will gather here.';
-const LIBRARY_WORDS = 'your library';
-// THE PAGE'S SUBTITLE (the seventeenth chair's ruling T-40): it names the letter, which the
-// Realm's door withholds; while the Realm is closed it does not. Opened, the first line.
-const SUBTITLE = 'Your letter, your dossier, and the two faces of the table.';
-const SUBTITLE_REALM_CLOSED = 'Your dossier and the two faces of the table.';
+const EMPTY_LINE = 'Open a settlement from the Library to show it here.';
+const LIBRARY_WORDS = 'the Library';
+const [EMPTY_BEFORE, EMPTY_AFTER] = EMPTY_LINE.split(LIBRARY_WORDS);
 
 const AUDIENCE_OPTIONS = [
   { id: 'dm', label: 'DM view' },
@@ -66,7 +60,7 @@ function DossierSummary({ view, audience }) {
   const institutions = Array.isArray(view.institutions) ? view.institutions.length : 0;
   const npcs = Array.isArray(view.npcs) ? view.npcs.length : 0;
   return (
-    <Card title="Dossier" kicker={audience === 'player' ? 'What the table sees' : 'At a glance'}
+    <Card title="Dossier"
       actions={audience === 'player' ? <Badge tone="info" size="sm">Player-safe</Badge> : null}>
       <div style={{ fontFamily: serif_, fontSize: FS.xl, color: INK, marginBottom: SP.xs }}>{name}</div>
       <div style={{ display: 'flex', gap: SP.md, flexWrap: 'wrap', fontFamily: sans, fontSize: FS.sm, color: BODY }}>
@@ -97,21 +91,18 @@ export default function DmScreen() {
   // campaign, which only the Realm makes; while it is closed they are withheld (census rows
   // D10, D11, D12), the grid closes over them, and no door is drawn inside this page.
   const realmOpen = !doorClosed(DOOR.REALM);
-  const [EMPTY_BEFORE, EMPTY_AFTER] = (realmOpen ? EMPTY_LINE : EMPTY_LINE_REALM_CLOSED).split(LIBRARY_WORDS);
 
   return (
     <Page>
       <PageHeader
-        eyebrow="At the table"
         title="The DM Screen"
-        subtitle={realmOpen ? SUBTITLE : SUBTITLE_REALM_CLOSED}
         actions={<Segmented options={AUDIENCE_OPTIONS} value={audience} onChange={setAudience} ariaLabel="Screen audience" />}
       />
 
       {!settlement && (
-        <Card title="Open a settlement" kicker="Nothing on the table yet">
+        <Card title="Open a settlement">
           {/* ONE LINK (site defects B, P28, 2026-12-06): the card named the library and gave
-              no way there. "your library" is the link, no word added, in the paragraph's own
+              no way there. "the Library" is the link, no word added, in the paragraph's own
               ink and underlined; a plain click navigates in place. */}
           <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: 0 }}>
             {EMPTY_BEFORE}
