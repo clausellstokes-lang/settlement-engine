@@ -105,11 +105,31 @@ is cut by the same seam. Every town the generator makes today carries no mirror.
 - The readers' walker reds at the tip exactly as part 0 (d) predicted (one unknown reader, the
   helper's file; seven stale DISPLAY rows), and its register moved by that red in its own commit:
   DRAW 6→7, DISPLAY 9→2, CLOSED 16, MEASURED 9. The doors' sites walker: 4 of 4, unmoved.
-- THE PINNED TESTS (the 119 test files of `tools/pins.txt`, in four runs): 18 red, every red under
-  reading (UNVERIFIED until read one by one).
+- THE PINNED TESTS (the 119 test files of `tools/pins.txt`, four runs, a JSON report; CONFIRMED):
+  20 red tests in 16 files at the tip before the re-casts.
+  - SIX FILES RED AT THE BASE TOO, the failure detail identical at both trees (not this lane's; named
+    for the joiner): `tests/docs/docCounts.test.js`, `tests/components/dossierPhoneFloorAllViews.test.jsx`,
+    `tests/components/phoneChromeFloor.census.test.js`, `tests/components/silentFamilyRenders.test.jsx`,
+    `tests/lint/observedShapeReaders.walker.test.js`, `tests/lint/proseNumerics.test.js`.
+  - TEN FILES that pin the library's traditions on a town's pages with the door at its real state:
+    RE-CAST by the shared helper to the opened custom content door (the rule of a re-cast, W-126; the
+    precedent 28a86f5fe), every assertion held, 36 of 36 green on the base and on the tip (49a4a1dc2):
+    cardVoiceSessionPlan, customRiteNoInventedSeason, exportDraftButton, sessionModeCustomRites,
+    traditionsTabCustomMerge, voicesFollowRiteEdit, voicesShareSilent (under tests/components);
+    frozenExportNoLiveRites, frozenExportRightsFloor, settlementDetailPdfThreading (under tests/ui).
+    Two arms of the last group pin `customTraditions: null` for a mocked store with no library key;
+    closed, the tip hands the frozen empty list, which is what the real store holds for an account
+    with none (`loadAll` fills every family with `[]`), and the print is the same for both (no rites).
+- THE PLANT (CONFIRMED): `ExportDraftButton.jsx` back to its inline read: the closed export arm and
+  the census red; restored, sha256 equal (e19f7306…).
+- THE DOORS' TESTS (every test file naming the registry, 58 files): 413 of 413 green at the tip.
+- `node scripts/check-domain-strict.mjs`: exit 0. No file under `src/domain` or `src/pdf` changed.
+- THE ANCHOR WALKER (`tests/lint/negativeAssertionAnchor.walker.test.js`): green at base and tip (the
+  new negative is anchored). THE SOVEREIGNTY WALKER (`tests/lint/sovereigntyLightingContract.walker.test.js`):
+  one arm red at BOTH, the estate's file count, recorded 3996: base 4159, tip 4160 (the new test file).
+  Not re-recorded: the chair's.
+- Not done: an end-to-end spec with the e2e helper; the opened arm is held by the shared unit double.
 
-## NEXT
+## CLOSE
 
-Read each red: an existing test that pins the library's traditions on a town's page with the door at
-its real state now meets the closed door. Each is named to the chair, not changed without a ruling.
-Then the plant, the anchor and sovereignty walkers before and after, the domain gate.
+DOORS 20 BUILT. Nothing left in this unit. The joiner's runs: the whole directories, once.
