@@ -16,6 +16,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const H = vi.hoisted(() => ({
   open: null, // null: the real registry; an array: those doors opened by the double
@@ -140,7 +141,7 @@ describe('closed: the Realm is offered nowhere as a next step', () => {
     const { container } = render(<FaithSection settlement={{ config: {} }} />);
     expect(screen.getByTestId('faith-teaser')).toBeTruthy();
     expect(screen.queryByTestId('faith-upsell')).toBeNull();
-    expect(container.textContent).not.toMatch(/Awaken/);
+    expectAbsentWithAnchor(container.textContent, 'Awaken', 'Faith', 'row 18: the faith teaser');
     expect(triggerPricingMoment).not.toHaveBeenCalled();
   });
 
@@ -155,7 +156,7 @@ describe('closed: the Realm is offered nowhere as a next step', () => {
     const { container } = linkCard();
     expect(screen.queryByRole('tablist')).toBeNull();
     expect(screen.queryByRole('tab')).toBeNull();
-    expect(container.textContent).not.toMatch(/Charter a road/);
+    expectAbsentWithAnchor(container.textContent, 'Charter a road', 'Link as Neighbour', 'row 19: the link card');
     expect(container.textContent).toContain('Link as Neighbour');
     expect(screen.getByRole('button', { name: /Brookmere/ })).toBeTruthy();
   });
