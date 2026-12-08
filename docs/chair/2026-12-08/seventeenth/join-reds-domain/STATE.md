@@ -1,6 +1,6 @@
 JOIN-REDS 5 STATE (seated 2026-12-08 22:45Z). Tree at seating: `git rev-parse HEAD` a50345d2033f17aca12d73fe57e410b52223d216. Branch `lane/join-reds-domain-2026-12-08`. (JOIN-REDS 3's tree line, carried: `lane/fourth-join-2026-12-06` at 23ff6b4b62, which holds 741fe2e3c0.)
 
-**LATEST (23:01Z): units 1 (e32635e4a), 3 (b9d7b9dba) and 4 (7.4) BUILT; unit 2 (mergeLadderHeldKeys) being placed by bisect in `../scratch`.** (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.)
+**LATEST (23:31Z): JOIN-REDS 5 BUILT 1a2f20089d. Units 1 (e32635e4a), 2 (7.2, a FIGURE, placed CONFIRMED at 19a5855f35), 3 (b9d7b9dba) and 4 (1a2f20089d) done; the finished table in 7.5, the reader table in 7.6.** (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.)
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -82,7 +82,7 @@ History: this checkout was shallow (cut at 7087d60b7); deepened by `git fetch --
 
 ALONE at the tip, three times (22:29Z to 22:30Z, load 1.2): 6 of 6 green each time; Duration 8.63 s, 9.05 s, 9.33 s; tests 6.23 s, 6.45 s, 6.63 s. Its one `beforeAll` (line 282) generates the A1 corpus (CORPUS_SEED_COUNT 8 over CORPUS_TIERS) by `generateSettlementPipeline`; with the tests' own times summing to about 2.8 s, the hook takes about 3.4 s alone. The budget it broke is vitest's DEFAULT hookTimeout, 10,000 ms (no `hookTimeout` in the vitest config): about 3x headroom alone, exceeded only under the whole shard's load (shard 4/4 ran beside the runs seat's push hook). LAID: THE TEST'S BUDGET UNDER LOAD, NOT A REAL SLOWNESS OF THE TREE. No budget changed. What it would take, for a ruling: a per-hook budget on that `beforeAll` (its corpus is the work), or the shard run without a concurrent push.
 
-## 4. THE TABLE
+## 4. THE TABLE (JOIN-REDS 3's, as it stood; carried forward and finished in 7.5)
 
 | file | test | what it guards (its header) | red since | laid as |
 |---|---|---|---|---|
@@ -134,3 +134,46 @@ No DEFECT found; no product file changed. The one test edit is PIN 3's re-point 
   - 24 LOST THEIR LINE, the cited words removed or rewritten by the rebuild: each now reads `` `<file>` (lines as read at bc60ea96bc) ``: lines 28, 29, 98, 101, 104, 105, 106, 107, 109, 110, 111, 112, 113, 114, 115, 116, 119, 128, 129, 130, 131, 132, 133, 153. Two NOT BUILT rows are among them (101 M5, 107 M8): another lane rewrote those paragraphs after this record (M5 "isn't only scarcity" now "becomes"; M8's closing clause cut), so their words as cited do not stand. ONE JUDGMENT, for the chair's veto: line 110 (AI-e, the eyebrow "Where the AI fits") loses its line though the same four words stand at 263, because there they are the h2 (row AI-h's new words), not the eyebrow the row cites, which was cut.
 - No finding, figure or sentence of the record changed; the gate's text unedited; no exemption added.
 - PROOF: ARM 2's ABOUT.md rows 32 to 0 by running (walker 18 of 18 green, exit 0). PLANT: line 99's re-pointed `AboutManifesto.jsx:225-229` pushed to `:9225-9229` REDS (1 failed of 18, "ABOUT.md:99 cites AboutManifesto.jsx:9225-9229 but ... has 301 lines"); restored from a copy.
+
+### 7.2 Unit 2: `mergeLadderHeldKeys` A2, A5, A6, PLACED CONFIRMED AT 19a5855f35, LAID AS A FIGURE (23:05Z to 23:31Z)
+
+- READ, the whole failure (A2, A5, A6 at 041edb4d0, 19a5855f35, 38e92b68e7, 7d8b79401b and the tip, the same): A2 `[["E7 terrain to desert", 23], ["E8 culture to norse", 4]]` received E7 24; A5 "the trials in which no rung fires at all: expected 470 to be 471"; A6 "the quiet trials ... expected 470 to be 471". One more config-channel trial escalates; every arm's red is that one trial.
+- PLACED, by running (scratch worktree `../scratch`, `npm ci` once; the green end 11266dd3b5, the file's last change, A6 green): `git bisect --first-parent` from e32635e4a to 11266dd3b5 by A6, 10 steps, first red 7d8b79401b "merge(119): B1(i)c-2: the Furrier's district lives on furs" (first parent 156b0ce489 green). Into its merged side (two commits over the merge base 9d22f040e4), A2, A5 and A6 run at each: **19a5855f35 "B1(i)c (G52, G60): the Furrier's district stands where furs reach the place": 3 failed; its parent 9d22f040e4: 3 passed. CONFIRMED.** (38e92b68e7, B1(i)c-2, and the merge are red the same; 156b0ce489 green, 3 of 3.)
+- LAID: A FIGURE. THE GUARANTEE HOLDS, by execution at the tip (1a2f20089d) in the scratch copy only, never committed: the five figure lines made `expect.soft` (A2's byEdit and liveById, A5's and A6's quiet count, A6's noisy count), A2, A5 and A6 run: exactly five assertion failures, the five soft figure lines, and every guarantee line green in the same run: the layer channel silent (no escalation, no live violation on 378 trials), every config escalation EXHAUSTS, no repairs moved on a quiet trial and none unexplained or moved at all, every quiet trial's merged record IS the post-pass pipeline. The same five figures at 9d22f040e4: green. The moved figure is one config-channel (world-fact, layer dormant) trial that now escalates after B1(i)c re-placed the Furrier's district (a ruled cure of the point-119 round). The joining trial's key is not named here (the parent run's console line was not captured): PLAUSIBLE that it is an E7 desert row, as A2's by-edit count says E7.
+- RE-RECORDED NOTHING. For the owner at the final tree:
+
+| arm | expectation | old | new |
+|---|---|---|---|
+| A2 | the config channel by edit | `[['E7 terrain to desert', 23], ['E8 culture to norse', 4]]` | `[['E7 terrain to desert', 24], ['E8 culture to norse', 4]]` |
+| A2 | what the cure leaves | `[['V-DEFENSE-INST', 27]]` | `[['V-DEFENSE-INST', 28]]` |
+| A5 | the trials in which no rung fires | 471 | 470 |
+| A6 | the quiet trials | 471 | 470 |
+| A6 | the blast radius (noisy) | 27 | 28 |
+
+### 7.5 THE TABLE, carried forward whole and finished
+
+| file | test | what it guards (its header) | red since | laid as |
+|---|---|---|---|---|
+| customContentTierGates | PIN 3 "the factions-bucket reader set is exactly the Event Composer" | nothing but the Event Composer reads the factions bucket; no generation module | a74e3ffee (DOORS-DRAW), CONFIRMED | THE TEST'S FAULT (the pin's reading of a moved line), re-pointed by ruling at e0e9748cc |
+| governmentNameClassifiers127 | 127-31 F3 "no more short literals of a renamed word than listed" | no new renamed-word literal where a power's name is read (closed list, shrink-only) | aa5557707 (CL-3a), CONFIRMED | THE SCAN'S FAULT (ruled): cured at e32635e4a; LISTED unchanged |
+| townCartographyCalibration | W2 "every sampled row reproduces its manifest record exactly" | a frozen measurement cannot silently decay | c6c244964 (CLOSE-7 B1(i), R24), CONFIRMED | FIGURE: three desert rows, institutions 83 -> 80, 98 -> 95, 15 -> 14 (2.2) |
+| worldFactRederive | EM-B2b A7 "a no-layer re-derivation is still the committed golden" | the goldens cannot see a world-fact edit | e8304992a (NAMES-1), CONFIRMED | FIGURE: stride 7 of 7 -> 0 of 7 against the golden master (2.3) |
+| editWorldFactResources | EM-B2b2 A2 "the no-edit path is unmoved" | a dormant re-derivation moves no byte | e8304992a (NAMES-1), CONFIRMED | FIGURE: three rows' derived digests (2.4) |
+| editWorldFactResources | EM-B2b2 A6 "the mark is not the echo" | a replay of the resolved config is never the DM's word | e8304992a (NAMES-1), CONFIRMED | FIGURE: three rows' replay digests (2.4) |
+| mergeLadderHeldKeys | EM-R8 A2 "the escalation census by channel" | the ladder never overwrites a held key | 19a5855f35 (B1(i)c, G52 G60), CONFIRMED | FIGURE: E7 23 -> 24, V-DEFENSE-INST 27 -> 28 (7.2) |
+| mergeLadderHeldKeys | EM-R8 A5 "THE PROMISE: the repairs sub-path is never read and never written" | (the same) | 19a5855f35, CONFIRMED | FIGURE: quiet 471 -> 470 (7.2) |
+| mergeLadderHeldKeys | EM-R8 A6 "where no rung fires the merged record IS the post-pass pipeline" | (the same) | 19a5855f35, CONFIRMED | FIGURE: quiet 471 -> 470, noisy 27 -> 28 (7.2) |
+| editDeclarations | (file-level) "Hook timed out in 10000ms" | (the EM-A1 declarations) | not red alone (load) | THE TEST'S FAULT (its budget, ruled): cured at b9d7b9dba, 30 s |
+| sourceCitationIntegrity | ARM 2 "no NEW past-EOF citation in a live document" | a live document never cites past the end of a file | 26 at be48e037e3, 32 since cb61524ef0 (the joiner's count; not re-placed by this seat) | THE RECORD'S CITATIONS: cured at 1a2f20089d, 32 -> 0, 8 re-pointed, 24 unlined (7.4); the gate unedited |
+
+No DEFECT found; no product file changed by this lane.
+
+### 7.6 FOR A READER SEAT: every test whose text a seat of this lane edited
+
+| test | commit | its guarantee before | its guarantee after |
+|---|---|---|---|
+| `tests/domain/customContentTierGates.test.js` PIN 3 | e0e9748cc (JOIN-REDS 3) | "the factions-bucket reader set is exactly the Event Composer" | "the factions-bucket reader set is exactly the Event Composer" (word for word; READ_PATTERNS 4 -> 5, `/\blibrary\s*\??\.\s*factions\b/`, and one synthetic example added; ALLOWED_READERS unchanged) |
+| `tests/domain/governmentNameClassifiers127.test.js` 127-31 F3 | e32635e4a (JOIN-REDS 5) | "a file that reads a power's name holds no more short literals of a renamed word than listed" | the same, word for word; LISTED figure for figure; the count no longer reads an import/export specifier (`specifiersOff`) |
+| `tests/domain/editDeclarations.test.js` (the A1 corpus `beforeAll`) | b9d7b9dba (JOIN-REDS 5) | every assertion of the file | the same, every assertion unchanged; the hook's budget 10 s (default) -> 30 s |
+
+`JOIN-REDS 5 BUILT 1a2f20089d`
