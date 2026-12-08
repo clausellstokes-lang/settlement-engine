@@ -294,9 +294,10 @@ back to the base's one red (the ground lane's `siteGrammarSheet` totality). The 
 - `tests/lint/.prose-numerics-baseline.json`: four LivingWorldTab rows keyed by line move with the recomposition:
   `{d.share}` x2 and `{d.standing}` 188 -> 144; `` `${i > 0 ? ', ' : ''}${c.name} ${c.odds}%` `` 196 -> 153. The test is
   red on the base already (exact identity); these four rows are added to its diff by this lane.
-- `sourceCitationIntegrity.walker`: the citation `HowToUse.jsx:73-81` (GuideSection, cited in
-  `tests/components/handbookVoice.test.jsx:114`) now finds GuideSection at 83 (the lane's line shift). Whether the base
-  already reds on this row: being checked (part 0 (d) named the citation; result in the next STATE).
+- (CHECKED, NOT THIS LANE'S) `sourceCitationIntegrity.walker`: the citation `HowToUse.jsx:73-81` (GuideSection,
+  `tests/components/handbookVoice.test.jsx:114`) finds GuideSection at 83 ON THE BASE too (the same red, 1 of 18, at
+  954738e697 and at the tip): nothing for the owner from this lane. `observedShapeReaders.walker`: 2 of 47 red at base
+  and tip, no row of this lane's files.
 
 ### Measured (CONFIRMED, `guideMeasure.mjs`, base 4181 beside tip 4182)
 
@@ -316,7 +317,8 @@ this seat): the same sentences, to the character, from the same keys (`guideGram
 
 ## RESUME PLAN (SITE-PAGE GUIDE 2)
 
-Done: (i), (ii), (iii) (this commit). Next: (iv) the full pictures (`tools/fullPictures.mjs --base
+Done: (i), (ii), (iii) at 0c07338c3 (pushed, sent); (iv) the full pictures in the next commit (fifteen files: 1440
+base and tip apart, 390 base beside tip in one file; the first four removed). Next was: (iv) the full pictures (`tools/fullPictures.mjs --base
 http://localhost:4181 --tip http://localhost:4182 --out <pictures>`, fifteen files, the first four removed), one
 commit, its sha to the chair; then (v): the proof tool (rebuild-guard `proofPages.mjs`) base beside tip on `guide` and
 the fixed set; `offPaper.mjs` 0 at both widths with its plant; `scrollCost.mjs` (STOP if dropped frames > 46 at 1440,
