@@ -877,3 +877,75 @@ plants.
   `tests/store/sessionEvictionWorkKept.test.js`): 14 files, 343 of 343.
 - THE PLANTS, each run once (`tools/plants-ec3.mjs`, `plants-ec4.mjs`, `plants-ec5.mjs`, `plants-ec5-b2.mjs`): E-20
   to E-36, every one reds the arms its STATE names and is restored byte for byte; the tree clean at 454a365ce1.
+
+## ENGINE-CURE 7: UNIT B, B3 AS RE-RULED. `ENGINE-CURE 7 STOP B3` (the draft test is untrue while the banner shows; nothing built)
+
+### The sentence's clauses, re-run on the merged tree (CONFIRMED, 2026-12-08)
+`tools/evictionDraft.measure.mjs` and `tools/signInRoads.measure.mjs` (the pre-installed Chromium) at 454a365ce1: the
+password in this tab keeps the made, unsaved settlement; a provider's redirect and the mailed link opened in this tab
+reload the page and lose it; the mailed link opened in another tab does not reload this page and the tab keeps it; the
+persisted blob does not carry it, so a page loaded fresh does not have it. EVERY CLAUSE OF THE RULED SENTENCE HOLDS.
+
+### The test that names the draft does not hold while the banner shows (CONFIRMED, `tools/b3Draft.measure.mjs`, new)
+The real store and its persist middleware, the store's own auth listener driven through the eviction's SIGNED_OUT.
+| On screen | Before the eviction: a settlement, its save id, the draft test | After SIGNED_OUT: the same three |
+|---|---|---|
+| a settlement made and not saved | yes; none; DRAFT | yes; none; DRAFT |
+| a settlement with a save | yes; its id; not a draft | yes; NONE (the sign-out clears the library and the save id, `clearAuth` through `clearSavedSettlementsCache`); DRAFT |
+So the New control's first two clauses, read while the banner is up (it shows only after the sign-out), read a SAVED
+settlement as a draft: the banner's second form, built as ruled, would say "This settlement is not saved yet" over a
+saved one. NOTHING BUILT: no source, no test, no word changed; the banner is the join's to the character. The arms and
+plants were not written: the test they would pin is the one the measure refutes. Which state names the draft while the
+banner shows is the chair's to rule.
+
+### Clause (d), measured, not built
+A settlement WITH a save can hold a change not yet saved when the eviction's sign-out runs: an edit staged and not yet
+committed (a rename, `queueEdit`) stays in the store's queue of staged edits after SIGNED_OUT, and the store can tell
+(that queue is non-empty). The persisted blob does not carry that queue, so a page loaded again does not have it. The
+measure covers a staged edit only; a committed write still in the durable outbox was not measured.
+
+### Not built, named for the owner (the ruling's (f))
+- Keeping a made, unsaved settlement across a sign-in that reloads the page would be a new stored shape: the owner's
+  to order.
+- THE SURVEYOR'S DOOR'S DEBT: the derive road (`settlementRederiveAction.js`, `ConstructionPanel.jsx`) takes neither B1
+  nor B2 while its door is closed; opening it owes both.
+
+## ENGINE-CURE 7: THE LANE'S GATES, at 454a365ce1 (the merged tree; B3 changed no file the gates read). CONFIRMED.
+| # | Gate | Result |
+|---|---|---|
+| 1 | the ledger branch fetched, then `tests/lint/ledgerCitationIntegrity.test.js` | green, 10 of 10 |
+| 2 | `tests/edgeFunctions` whole | 36 files green, 5 red (11 tests of 957): the same five stale-bundle files every seat of this lane named (`aiCharterBundle`, `aiGroundingBundle`, `aiOutputSchemaBundle`, `intentAtlasBundle` freshness; `edgeSharedBundleReproducibility`). Not this lane's; no bundle rebuilt (W-138). |
+| 3 | `npm run validate:edge` | green (82 files; 45 test suites env-scope clean) |
+| 4 | `tests/build/engineGenerate*`, `tests/lib/engineRemote*`, `tests/lib/engineRefusal.test.js`, `engineSessionSuperseded`, `engineAccountInactive`, `homeHeroEngineRefusal` | green, 15 files, 102 tests |
+| 5 | THE DENO ARMS, `supabase/functions/engine-generate/index.test.ts`, CI's permissions, deno 2.9.6 from the npm package in scratch outside the repository | 40 passed, 0 failed; no file of the repository changed |
+NOT run here (the joiner's): `tests/security` and `tests/lint` whole.
+
+## ENGINE-CURE 7: CLOSE. `ENGINE-CURE 7 STOP B3`
+Unit A built and pushed (fbe6a0f0e8). B3 stopped by its measure: the test the ruling names reads a saved settlement as
+a draft once the eviction's sign-out has run. Nothing of B3 built. NEXT: the chair rules which state names the draft
+while the banner shows; a successor builds B3 by that ruling with its two arms and plants.
+
+### For the reader seat: the lane's units
+| Unit | Commit | Guarantee | Arms, by file |
+|---|---|---|---|
+| A | 1050feee45 (ENGINE-CURE 3 part 1 and 4 before it: 4988fdcd6, 37afa8169) | every failure of a section re-roll through the service is said, and nothing is written; a server failure and a thrown fetch say the re-roll's general failure | `tests/lib/engineRemoteRegenSectionSaid.test.js`, `tests/lib/engineRemoteRegenSection.test.js` |
+| B1 | 6135766f3a | a refusal marked as a superseded session hands the page to the eviction banner; nothing advises trying again | `tests/lib/engineSessionSuperseded.test.js`, `tests/ui/homeHeroEngineRefusal.test.jsx` |
+| B2 | d412ecb23f | a refusal marked as an inactive account says so on the forge and each re-roll | `tests/lib/engineAccountInactive.test.js` |
+| B3 | not built (ENGINE-CURE 6 and 7 STOP) | the eviction banner says nothing untrue of what is on screen | none yet |
+| C | 640430d22f | a caller with no account is counted once, an IPv6 caller by its network | `tests/build/engineGenerateCallerBucket.test.js`; the `rate:` arms of `supabase/functions/engine-generate/index.test.ts` |
+| D | a13fed4da9 | the function's header names everything the function keeps or prints | none (STATE, ENGINE-CURE 4 unit D) |
+| merge | 454a365ce1 | the release candidate be48e037e3 merged; every arm above and plants E-20 to E-36 re-run on it | as above |
+
+### For the owner: every sentence the lane changes or adds (old beside new; each the owner's to veto)
+| Where | Old (rubric / body) | New (rubric / body) |
+|---|---|---|
+| a re-roll refused for its size | nothing said | Too large to reroll / This settlement is too large for the forge to reroll, so it is unchanged. A second reroll meets the same limit. |
+| any other failed re-roll through the service | nothing said; for a server failure or a dropped connection: Forge unreachable / The forge could not be reached, so no settlement was made. Check your connection, then forge again. | Reroll failed / The forge could not reroll that section, so the settlement is unchanged. Try once more. |
+| the forge, an account not active | Generation failed / The forge stalled before your settlement took shape. Try once more. | Account not active / The forge needs an active account, so no settlement was made. |
+| a re-roll, an account not active | Reroll failed / The forge could not reroll that section, so the settlement is unchanged. Try once more. | Account not active / The forge needs an active account, so the settlement is unchanged. |
+| a superseded session, forge or re-roll | that road's own failure sentence (advising a retry) | the eviction banner, SE1, the join's words unchanged |
+| the eviction banner, SE1 (no unsaved settlement on screen) | Signed out because your account signed in on another device. Your work on this page is kept. Sign in again to continue. | unchanged |
+| the eviction banner, a NEW row beside SE1 (an unsaved settlement on screen): NOT BUILT, waiting on the ruling | (SE1) | Signed out because your account signed in on another device. This settlement is not saved yet and is kept only while this page stays open. Sign in again here with your password to keep it; a sign-in that reloads this page loses it. |
+Checked against the words rules by the copy tests at 454a365ce1 (`errorCopyBaseline`, `voiceMechanics`,
+`localeParity`, `proseLeak`, `composedProseSeams`, `wordsBuildC.pins`, `styleLaw`): green. The new banner row is not in
+the tree, so no copy test has read it.
