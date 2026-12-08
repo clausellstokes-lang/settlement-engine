@@ -389,7 +389,9 @@ function sizes(runDir, o) {
     const groups = new Map();
     for (const k of Object.keys(T)) {
       const t = T[k]; const pr = R[k];
-      const under = t.runs.filter((r) => r.size < FLOOR);
+      // The dev server adds one control of its own to every page, a "flags" button (system-ui, 12 px):
+      // not in the production build, so it is set aside here.
+      const under = t.runs.filter((r) => r.size < FLOOR && !(r.text === 'flags' && r.face === 'system-ui'));
       agreeRows.push([k, pr ? pr.runs.filter((r) => r.size < FLOOR).length : null, under.length]);
       for (const r of under) {
         const s = (t.sources || {})[r.i] || { kind: 'untraced' };
@@ -410,7 +412,7 @@ function sizes(runDir, o) {
       L.push('');
     }
     const off = agreeRows.filter(([, a, b]) => a !== b);
-    L.push(`The trace beside the production run, runs under ${FLOOR} at 1440: ${agreeRows.length - off.length} of ${agreeRows.length} pages equal.${off.length ? ` Differing: ${off.map(([k, a, b]) => `${k} ${a} vs ${b}`).join('; ')}.` : ''}`, '');
+    L.push(`The trace beside the production run, runs under ${FLOOR} at 1440 (the dev server's own "flags" button set aside): ${agreeRows.length - off.length} of ${agreeRows.length} pages equal.${off.length ? ` Differing: ${off.map(([k, a, b]) => `${k} ${a} vs ${b}`).join('; ')}.` : ''}`, '');
   }
   // (d)
   L.push('## (d) At 390, beside the two censuses of the phone\'s floors', '', 'The phone\'s floors (`src/design/proseScale.js`, which do not move): 12 px for chrome, 14 px for prose. The two censuses (`tests/components/phoneChromeFloor.census.test.js`, the dossier; `tests/components/publicChromeFloor.census.test.js`, the phone\'s bottom bar and Create) read SOURCE: a `fontSize` literal under the floor that is not passed through `chromeFontSize` or `proseFontSize` and not ruled. This count reads what RENDERS at 390 on every page: runs under 12 px of any class, and reading or working runs under 14 px. The dossier is outside this count, so the first census has no page here; Create\'s pages and the shell are where the second can be read beside it.', '');

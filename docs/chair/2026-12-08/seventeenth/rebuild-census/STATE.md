@@ -49,9 +49,48 @@ The meaning is the FIRST of these that holds for the element that carries the co
 
 The chair's ruling on part 2 (2026-12-08): "a control's own chrome" STAYS; table (c) lists every control's chrome in a ruled family (gold, oxblood and the reds, green, purple, slate) where the family's one meaning is not what the control does; table (b) shows the class among each family's meanings. The main action stays a guess by size; a table names, for each page, the control the rule took (its label), both where two tie.
 
-## PART 1: THE SIZES
+## PART 1: THE SIZES (DONE; CONFIRMED)
 
-NOT BUILT YET.
+THE TOOL: `tools/census.mjs`, a second file beside the proof tool that forks nothing: it imports the list (`../../rebuild-guard/tools/pages.mjs :: PAGES`), the builds' server and the configured build's environment (`proofPages.mjs :: serve, CONFIGURED_ENV`), and every step that holds a page still (`e2e/support/pageProof.js :: prepare, settle, loadEverything, bringToRest, makeSettlement, ACTIONS`). THE ONE CHANGE TO THE PROOF TOOL: its export line, `proofPages.mjs:443`, `export { build, take, compare, ROOT };` became `export { build, take, compare, ROOT, serve, CONFIGURED_ENV };`. The classing rule as it ran is `collectRuns :: classOf` in `census.mjs` (the rule above, with the chair's ruling).
+
+```sh
+T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs
+C=docs/chair/2026-12-08/seventeenth/rebuild-census/tools/census.mjs
+node $T build --tree . --work <w>                                              # about 4 minutes: two production builds
+node $C take  --work <w> --out <runA> --chromium /opt/pw-browsers/chromium     # about 5 minutes: 68 pages x 1440, 390
+node $C take  --work <w> --out <runB> --chromium /opt/pw-browsers/chromium
+node $C agree <runA> <runB>                                                    # the tool's check: exit 0 when every run is equal
+node $C trace --tree . --out <trace> --chromium /opt/pw-browsers/chromium      # about 6 minutes: two vite dev servers (ports 5391, 5392), 1440 only
+node $C sizes <runA> --trace <trace> --md docs/chair/2026-12-08/seventeenth/rebuild-census/SIZES.md
+```
+Options of take and trace: `--only id,id`, `--widths 1440,390`. Run folders are scratch, outside the tree, not committed.
+
+HOW THE SOURCE IS FOUND (trace): on the vite dev server (`--mode e2e`; a second with the configured environment), for each run under 14 px at 1440 the Chrome DevTools protocol's matched styles of the element and of each ancestor in turn give the nearest level that declares `font-size` (or `font`): an inline style, a stylesheet rule (its file from the dev server's `data-vite-dev-id`, its line from the rule's range), or the browser's own style. For an inline style, React 19's own record of where the element was written (`fiber._debugStack`) is mapped back through the dev server's source map to the file and line, and the line of its `fontSize` is read from the source after it; where the size comes through a style object (e.g. `primitives/Button.jsx:170`) the element's line is given and the table says so.
+
+CONFIRMED, executed 2026-12-08 18:20 to 18:37 UTC on 1e343d9f76 (the census lane's base; the product is unchanged on this lane):
+- Runs A and B (two takes of one build): 136 page-widths, 0 failed; `agree` exit 0, every run equal.
+- The trace: 67 of 68 pages taken; `route-error` FAILED on the dev server (its action's locator timed out at 15 s: the dev server does not fail a lazy load as the stale build does), so its runs have no source line. Beside the production run, runs under 14 at 1440 are equal on 66 of 67 pages once the dev server's own "flags" button (a system-ui control at 12 px that only the dev server adds) is set aside; `route-loading` differs (15 in production, 166 on the dev server: the dev server does not hold the loading state, so its trace shows the loaded page). Untraced runs: 0.
+- Left out (both widths): `create-made`, `moment-card`, `stale-deploy` (a made or saved settlement fills the page), `public-frame`, `party-link`, `gallery-report` (a shared settlement's page), `admin-refusal` (Admin). Counted as it shows: the Realm's closed door. The signed-in name slip at 390 (the proof tool masks it in pictures) is counted here as it stands: one shell run on signed-in pages.
+
+THE FIGURES (SIZES.md, written by the tool):
+- (a) At 1440, every page together, runs / characters under 14 px by class: reading 829 / 108,613; working 299 / 7,073; control 1,115 / 15,022; heading 63 / 739; mark 161 / 314; shell 1,026 / 7,726; UNCLASSED 5,237 / 118,153. At 390: reading 472 / 66,804; working 231 / 5,867; control 1,012 / 13,558; heading 47 / 661; mark 139 / 285; shell 1,026 / 9,766; unclassed 4,804 / 85,122. Largest pages at 1440 (runs under 14): compendium-institutions 3,437; compendium-operations 674; compendium-a-z 472; guide 291; compendium-powers 231.
+- (b) At 1440: 2 to 17 sizes a page, median 6, over 68 pages (the roadmap: 3 to 17, median 7). Most: landing 17; pricing 10; account-profile 10; guide 9; create-anon-cap 9.
+- (c) 89 files. Largest sites: `compendium/CatalogTabs.jsx:269` `FS.sm` 2,520 runs (unclassed 2,476); `compendium/primitives.jsx:18` `chromeFontSize(FS.xs, mobile)` 556; `footer/LegalRibbonRow.jsx:150` `FS.sm` 536 (shell); `primitives/Button.jsx:170` 11 px through a style object 264 runs and 12 px 166; `footer/LegalRibbonRow.jsx:183` 12 px 335 (shell).
+- (d) At 390: 152 runs under 12 px (68 of them shell), 472 reading and 231 working runs under 14. Largest: create-advanced 43 under 12 (sizes 10, 11), create-basic 31, compendium 8, about 5 (and 67 reading runs under 14), library 2.
+
+WHAT IS UNSETTLED (for the chair):
+1. UNCLASSED is the largest class by far: 4,913 of its 5,237 runs at 1440 are bare `span` and `div` in `<main>` with no list, table, form or paragraph around them, nearly all the Compendium's catalog rows (`CatalogTabs.jsx:269, 359, 363`). They read as "a row of a list" drawn without list markup. The rule did not force them; the chair rules whether they are working text.
+2. Legal lists: a Terms `li` under 120 characters is working text by the rule (13 px). The chair rules whether a legal page's list item is reading prose.
+3. (d) shows Create's phone pages render 43 and 31 runs at 10 and 11 px, under the 12 px chrome floor, while `publicChromeFloor.census` holds Create's source. NOT INVESTIGATED (the census tests were not run by this seat; it may be ruled sites, helpers or sizes set in CSS, which that census does not read). A successor runs both censuses by name and reads the rows of (d) against them.
+
+## PART 2: THE HUES (NOT STARTED: a successor's)
+The rule is written above (with the chair's ruling). What the successor needs from part 1: `collectRuns` already finds every run and its class (part 2's meaning 9 reads class 8, reading prose); add a collector of colours in the same file (text, each border side, fill; computed), named by token, its family by hue, then its meaning by the rule; and the tables (a) to (e) of the start file, plus the chair's column naming the main action per page. Read the four tests of (e) whole. Run the same way: take twice, `agree`, trace for (c) (the trace's CSS and inline lookup works for `color`, `border-*-color`, `background-color` as it does for `font-size`: change `FONT_PROPS`).
+
+## PART 3: THE TEST THAT HOLDS WAVE 2 (NOT STARTED: a successor's)
+A source census of text set under 14 px outside the dossier's directories (`census.mjs :: DOSSIER_DIRS, DOSSIER_FILES, isDossierFile` hold the list), in the manner of `tests/components/phoneFloorCensus.shared.mjs` (espree over `src/**/*.{js,jsx}`, `literalPx`, and `src/index.css` rules), today's count a ceiling that may only fall, one door that lowers it, its classes taken as ONE TABLE the chair's ruling fills. SIZES.md (c) is the list of sites it should find; three plants.
+
+## GATES
+None of T-2's test files is touched by this lane; no test was added (part 3 not started). `npx eslint` on `census.mjs` ran in the commit hook (lint-staged, `eslint --fix`): clean. The tool's own check: `agree` exit 0 (above).
 
 ## NEXT STEP
-Build the census mode beside the proof tool; send the two lists to the chair; first run.
+Push; report part 1 to the chair; close `REBUILD-GUARD 2 STOP part 2`. A successor starts at part 2 with the command block above.
