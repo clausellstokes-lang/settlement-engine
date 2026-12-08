@@ -189,8 +189,7 @@ export default function AccountEmailPreferencesSection() {
         ) : null}
 
         <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: 0, lineHeight: 1.5 }}>
-          Account and payment emails (receipts, password resets, and email confirmations)
-          are always sent and are not affected by these settings.
+          Other mails about your account are sent whatever these settings say.
         </p>
       </div>
     </Section>

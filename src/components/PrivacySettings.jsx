@@ -167,14 +167,14 @@ export default function PrivacySettings({ bare = false }) {
         </h3>
       )}
       <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
-        Usage and settlement <em>structure</em> help improve the generator. Your private campaign
-        text, NPC secrets, and notes are never collected. Research is anonymous and off by default;
-        you can change this anytime, and deleting your account erases your data.
+        Usage and settlement <em>structure</em> help improve the generator. Your own campaign text
+        and notes are not collected for this. Research is off by default and pseudonymous; you can
+        change it at any time.
       </p>
 
       {dnt && (
         <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `0 0 ${SP.sm}px`, fontStyle: 'italic' }}>
-          Your browser sends “Do Not Track”, so all telemetry is off regardless of these toggles.
+          Your browser sends “Do Not Track”, so these switches are off and no usage or research data is sent.
         </p>
       )}
 
@@ -186,13 +186,13 @@ export default function PrivacySettings({ bare = false }) {
       />
       <Row
         id="research" title="Generator research"
-        desc="SettlementForge studies the anonymous structure of settlements (tiers, counts, conditions) to make generation better. Never your names, prose, or secrets. It's off by default; you can turn it on or off here at any time."
+        desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off by default; you can turn it on here at any time."
         on={consent.research} disabled={dnt}
         onToggle={update}
       />
       <Row
-        id="market" title="Anonymous market research"
-        desc="Include your usage in anonymous, aggregate market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Aggregate-only and never tied to you: no names, prose, seeds, or campaign content. Off by default."
+        id="market" title="Market research"
+        desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared. Off by default."
         on={consent.market} disabled={dnt}
         onToggle={update}
       />

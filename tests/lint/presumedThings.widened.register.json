@@ -130,15 +130,9 @@
   "src/components/PrivacySettings.jsx": [
    [
     "market",
-    "root",
-    "Anonymous market research",
-    "3317f0f84e18e01b"
-   ],
-   [
-    "market",
-    "root",
-    "Include your usage in anonymous, aggregate market research (which systems and settlement shapes players build) that may ",
-    "1011d9def0e473a6"
+    "after-base: words-2026-12",
+    "Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed",
+    "8275a63547c9e66d"
    ]
   ],
   "src/components/ShareToGallery.jsx": [

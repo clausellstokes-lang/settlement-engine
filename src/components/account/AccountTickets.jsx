@@ -289,6 +289,9 @@ export default function AccountTickets({ operatorMessage = null }) {
             onClick={submitCreate} disabled={creating || !subject.trim() || !message.trim()}>
             {creating ? 'Creating…' : 'Create ticket'}
           </Button>
+          <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>
+            The ticket also records which browser and system you use.
+          </span>
         </div>
       )}
 

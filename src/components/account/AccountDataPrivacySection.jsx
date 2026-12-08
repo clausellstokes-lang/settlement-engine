@@ -625,7 +625,7 @@ export default function AccountDataPrivacySection({
           </div>
           {deleteQueued ? (
             <div role="status" style={{ marginTop: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS.sm, color: swatch.success, lineHeight: 1.5 }}>
-              Your deletion request has been received. Your account is scheduled for removal, and you are being signed out. Write to Customer Support if this was a mistake.
+              Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake.
             </div>
           ) : !deleteOpen ? (
             <>

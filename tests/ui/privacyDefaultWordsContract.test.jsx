@@ -33,7 +33,8 @@ describe('the Data section states each default as the switch holds it (P9)', () 
 
   test('the research row and the lead say off by default', () => {
     const { container } = render(<PrivacySettings bare />);
-    expect(container.textContent).toMatch(/Research is anonymous and off by default/);
-    expect(container.textContent).toMatch(/It's off by default; you can turn it on or off here at any time\./);
+    // P6 and P11 (ruled by message): the lead and the row still say off by default.
+    expect(container.textContent).toMatch(/Research is off by default and pseudonymous; you can\s+change it at any time\./);
+    expect(container.textContent).toMatch(/It is off by default; you can turn it on here at any time\./);
   });
 });

@@ -79,7 +79,9 @@ export const ROWS = [
   ['BY-MESSAGE', 'D15', 'src/components/account/AccountDataPrivacySection.jsx', 'This requests permanent deletion', 'This asks for your account to be closed. After a short grace window your sign-in, email address\n                and display name are removed; you can ask Customer Support to stop it before then. It does not\n                delete your saved work or unpublish what you have shared: do that first. The{\' \'}'],
   ['BY-MESSAGE', 'D15', 'src/components/account/AccountDataPrivacySection.jsx', 'and its saved work to be deleted', 'lists what is kept.'],
   ['RULED-4', 'D16', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently delete', '                  Delete my account\n                </Button>'],
-  ['RULED-4', 'D17', 'src/components/account/AccountDataPrivacySection.jsx', 'we are signing you out now. Contact support', 'Your account is scheduled for removal, and you are being signed out. Write to Customer Support if this was a mistake.'],
+  // X7 (D17's line, ruled by message after RULED-4's D17).
+  ['BY-MESSAGE', 'X7', 'src/components/account/AccountDataPrivacySection.jsx', 'we are signing you out now. Contact support', 'Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake.'],
+  ['BY-MESSAGE', 'X7', 'src/components/account/AccountDataPrivacySection.jsx', 'Your account is scheduled for removal', 'and you are being signed out.'],
   ['RULED-4', 'D18', 'src/components/account/AccountDataPrivacySection.jsx', 'erases your data per our privacy policy', null],
   ['RULED-4', 'AC4', 'src/components/account/AccountAiKeysSection.jsx', 'used only server-side, and never shown again', 'encrypted and read only on the server. It is not shown again after you save it.'],
   ['RULED-4', 'T-1', 'src/components/account/AccountSeatTransferPanel.jsx', 'Transfers\n            are coming under the published terms.', 'if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;'],
@@ -103,6 +105,17 @@ export const ROWS = [
   ['RULED-7', 'L10', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Let the world feel it', 'onClick={commitTableEvents}>Apply them</Button>'],
   ['RULED-4', 'DS4', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Never fed to the engine.', 'Kept verbatim on the receipt. Flavor only: the engine does not read it.'],
   ['RULED-6', 'X2', 'src/components/account/AccountDataPrivacySection.jsx', 'They will become unassigned', "{confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}"],
+  // The rows ruled by message: the privacy panel, Preferences, Profile, Support.
+  ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', 'Your own campaign text\n        and notes are not collected for this.'],
+  ['BY-MESSAGE', 'P6', 'src/components/PrivacySettings.jsx', 'deleting your account erases your data', 'Research is off by default and pseudonymous; you can\n        change it at any time.'],
+  ['BY-MESSAGE', 'P7', 'src/components/PrivacySettings.jsx', 'so all telemetry is off regardless of these toggles', 'so these switches are off and no usage or research data is sent.'],
+  ['BY-MESSAGE', 'P11', 'src/components/PrivacySettings.jsx', 'studies the anonymous structure of settlements', 'desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off by default; you can turn it on here at any time."'],
+  ['BY-MESSAGE', 'P12', 'src/components/PrivacySettings.jsx', 'title="Anonymous market research"', 'id="market" title="Market research"'],
+  ['BY-MESSAGE', 'P13', 'src/components/PrivacySettings.jsx', 'anonymous, aggregate market research', 'desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared. Off by default."'],
+  ['BY-MESSAGE', 'EP7', 'src/lib/emailPreferences.js', "label: 'Referral rewards'", null],
+  ['BY-MESSAGE', 'EP9', 'src/components/account/AccountEmailPreferencesSection.jsx', 'are always sent and are not affected by these settings', 'Other mails about your account are sent whatever these settings say.'],
+  ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'],
+  ['BY-MESSAGE', 'TK9', 'src/components/account/AccountTickets.jsx', "{creating ? 'Creating…' : 'Create ticket'}\n          </Button>\n        </div>", 'The ticket also records which browser and system you use.'],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
@@ -136,7 +149,11 @@ export const HAND_BANKED = {
     ['src/components/settlements/CampaignFolder.jsx', 'house: library', 'fe1ffd9e6115b12f'],
     ['src/components/settlements/DestroySettlementControl.jsx', 'house: library', '78021194a1fc27e8'],
   ],
-  'after-base: words-2026-12': [],
+  'after-base: words-2026-12': [
+    // P13 (by message): re-keyed by identity from 1011d9def0e473a6; P12's row 3317f0f84e18e01b left with no successor
+    // (its new title, "Market research", is under the walker's three-word floor and is not read).
+    ['src/components/PrivacySettings.jsx', 'market', '8275a63547c9e66d'],
+  ],
 };
 
 describe('WORDS-BUILD C: the walker rows it banked by hand are exactly its list', () => {
@@ -151,4 +168,11 @@ describe('WORDS-BUILD C: the walker rows it banked by hand are exactly its list'
       expect(banked.map((r) => r.join('\t')).sort()).toEqual(rows.map((r) => r.join('\t')).sort());
     });
   }
+});
+
+describe('WORDS-BUILD C: EP7, the email preferences list as it prints', () => {
+  test('the list holds product updates alone (EP7 and EP8 cut); the stored columns are not read from it', async () => {
+    const { EMAIL_CATEGORIES } = await import('../../src/lib/emailPreferences.js');
+    expect(EMAIL_CATEGORIES.map((c) => c.id)).toEqual(['product_updates']);
+  });
 });

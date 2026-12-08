@@ -21,15 +21,13 @@
  * The consent column and the avatars bucket ship with migration 195, which is
  * DARK and undeployed. So each half feature-detects independently and hides
  * rather than spewing errors at a user for a migration that is not their fault:
- * the consent switch hides when the column is absent, and the uploader reports a
- * plain sentence when the bucket is absent. avatar_url itself is long deployed,
+ * the uploader reports a plain sentence when the bucket is absent. avatar_url itself is long deployed,
  * so uploading works the moment the bucket exists.
  *
- * ── ONE CONSENT, NOT TWO SWITCHES (§1)
- * There is exactly one opt-in here, and its copy states plainly where the PAIR
- * appears. There is deliberately no separate "show my image" toggle beside a
- * "show my name" toggle: two switches is how a surface ends up publishing half
- * an identity, and how withdrawal leaves a face behind somewhere.
+ * ── THE CONSENT SWITCH (ID7, ruled by message)
+ * The public-identity switch and its sentence are cut from this section; one
+ * line says where the public name appears and that the image is shown only on
+ * this page. The column and every stored value stay.
  *
  * ── PRIVACY POSTURE OF THE PIPELINE ITSELF
  * Cropping and scaling happen ENTIRELY in this browser. The bytes that leave the
@@ -38,7 +36,7 @@
  * reaching it and being deleted. That is §3.4 as a property of where the work
  * happens.
  */
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import ImageCropper from '../gallery/ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
@@ -53,7 +51,7 @@ import {
   validateAvatarDimensions, validateAvatarFile,
 } from '../../lib/avatarUpload.js';
 import { AVATAR_RUNGS } from '../../lib/publicIdentity.js';
-import { BORDER, BORDER2, CARD, CARD_ALT, GOLD, MUTED, RED, SECOND, SP, FS, sans } from '../theme.js';
+import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -75,32 +73,9 @@ export default function AccountIdentitySection() {
   const [editUrl, setEditUrl] = useState(null);   // object URL while cropping
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
-  const [optedIn, setOptedIn] = useState(null);   // null = unknown
-  const [consentAvailable, setConsentAvailable] = useState(true);
-  const [consentSaving, setConsentSaving] = useState(false);
-  const consentId = useId();
 
   useEffect(() => () => {
     if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
-  }, []);
-
-  // Feature-detect the consent column (dark migration 195).
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const { data: { user } } = await supabase.auth.getUser();
-        if (!user) { if (alive) setConsentAvailable(false); return; }
-        const { data, error: readError } = await supabase
-          .from('profiles').select('public_identity_opt_in').eq('id', user.id).maybeSingle();
-        if (!alive) return;
-        if (readError) { setConsentAvailable(false); return; } // column undeployed → hide
-        setOptedIn(data?.public_identity_opt_in === true);
-      } catch {
-        if (alive) setConsentAvailable(false);
-      }
-    })();
-    return () => { alive = false; };
   }, []);
 
   const closeCropper = useCallback(() => {
@@ -204,22 +179,6 @@ export default function AccountIdentitySection() {
     }
   }, [avatarUrl, setAvatarUrl]);
 
-  const onConsentChange = useCallback(async (next) => {
-    setConsentSaving(true);
-    try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { setConsentAvailable(false); return; }
-      const { error: writeError } = await supabase
-        .from('profiles').update({ public_identity_opt_in: next }).eq('id', user.id);
-      if (writeError) { setConsentAvailable(false); return; } // column undeployed → hide
-      setOptedIn(next);
-    } catch {
-      setConsentAvailable(false);
-    } finally {
-      setConsentSaving(false);
-    }
-  }, []);
-
   // The previews render through the SAME component every public surface uses, at
   // BOTH shipped rungs (§4: "the current image always previewed in the circular
   // frame at 128 and 32 so the user sees every size they ship"). Because
@@ -301,31 +260,10 @@ export default function AccountIdentitySection() {
         style={{ display: 'none' }}
       />
 
-      {consentAvailable && optedIn !== null && (
-        <div style={{
-          display: 'flex', flexDirection: 'column', gap: 4,
-          marginTop: SP.xs, padding: SP.sm,
-          border: `1px solid ${optedIn ? GOLD : BORDER2}`, background: CARD,
-        }}>
-          <label
-            htmlFor={consentId}
-            style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS.sm, color: SECOND, fontWeight: 700, fontFamily: sans }}
-          >
-            <input
-              id={consentId} type="checkbox" checked={optedIn} disabled={consentSaving}
-              aria-label="Show my name and image publicly"
-              onChange={(e) => onConsentChange(e.target.checked)}
-            />
-            Show my name and image publicly
-          </label>
-          <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, paddingLeft: 24 }}>
-            Your name and image appear on your published settlements, maps, and
-            campaigns, and (if you hold a chair) the Founders’ Hall. Turn this
-            off and both disappear from every public page at once; your image
-            stays in your account.
-          </span>
-        </div>
-      )}
+      {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
+      <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, marginTop: SP.xs }}>
+        Your public name appears on what you publish to the Gallery. Your image is shown only on this page.
+      </span>
     </div>
   );
 }

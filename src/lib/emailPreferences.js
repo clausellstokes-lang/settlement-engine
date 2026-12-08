@@ -27,11 +27,8 @@ export const EMAIL_CATEGORIES = Object.freeze([
     label: 'Product updates',
     description: 'Notes when a new feature ships.',
   },
-  {
-    id: 'referral',
-    label: 'Referral rewards',
-    description: 'When a friend you referred subscribes and a reward lands on your account.',
-  },
+  // EP7 (ruled by message): the "Referral rewards" switch is cut from the list. Its column and every
+  // stored value stay; nothing stored changes.
   // RULED-6 EP8: the "Realm activity" switch is cut. Nothing in the tree sends a mail of that
   // kind, so the switch controlled nothing. Nothing stored changes.
 ]);

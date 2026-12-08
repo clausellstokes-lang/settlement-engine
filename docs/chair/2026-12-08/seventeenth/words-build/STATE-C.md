@@ -263,3 +263,55 @@ by `node scripts/presumed-things-door.mjs --shrink` ("removed 3 stale rows"); th
 `HAND_BANKED` lists the rows; an arm asserts the register's rows under each reason, in those files, equal it.
 After: the walker red by ONE arm, ONE hit, the base's PlaceInRegionCard line; no stale row. The reason
 `after-base: words-2026-12` has no row yet and the walker does not red on it.
+
+### C2-3. The Account page's rows ruled by message (11 rows), CONFIRMED
+
+| Row | Where | Old | New |
+|---|---|---|---|
+| X7 (D17) | Data, after the deletion request | Your deletion request has been received. Your account is scheduled for removal, and you are being signed out. Write to Customer Support if this was a mistake. | Your deletion request has been received, and you are being signed out. Write to Customer Support if this was a mistake. |
+| P5 | the privacy panel's lead | Your private campaign text, NPC secrets, and notes are never collected. | Your own campaign text and notes are not collected for this. |
+| P6 (and X9) | the privacy panel's lead | Research is anonymous and off by default; you can change this anytime, and deleting your account erases your data. | Research is off by default and pseudonymous; you can change it at any time. |
+| P7 | the privacy panel, Do Not Track sent | Your browser sends "Do Not Track", so all telemetry is off regardless of these toggles. | Your browser sends "Do Not Track", so these switches are off and no usage or research data is sent. |
+| P11 | Generator research, its line | SettlementForge studies the anonymous structure of settlements (tiers, counts, conditions) to make generation better. Never your names, prose, or secrets. It's off by default; you can turn it on or off here at any time. | SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off by default; you can turn it on here at any time. |
+| P12 | the market switch's title and name | Anonymous market research | Market research |
+| P13 | the market switch's line | Include your usage in anonymous, aggregate market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Aggregate-only and never tied to you: no names, prose, seeds, or campaign content. Off by default. | Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared. Off by default. |
+| EP7 | Preferences, the "Referral rewards" switch | Referral rewards; When a friend you referred subscribes and a reward lands on your account. | (the switch cut from the list; its column and stored values stay) |
+| EP9 | Preferences, the footnote | Account and payment emails (receipts, password resets, and email confirmations) are always sent and are not affected by these settings. | Other mails about your account are sent whatever these settings say. |
+| ID7 | Profile, the public identity | the switch "Show my name and image publicly" and its sentence "Your name and image appear on your published settlements, maps, and campaigns, and (if you hold a chair) the Founders' Hall. Turn this off and both disappear from every public page at once; your image stays in your account." | (the switch and the sentence cut; the column and every stored value stay) and one line: "Your public name appears on what you publish to the Gallery. Your image is shown only on this page." |
+| TK9 | Support, under the ticket form | (nothing) | The ticket also records which browser and system you use. (NEW) |
+
+ID7's CONDITION, read first (CONFIRMED by search at b58a9d915 plus this lane's commits): the image mounts through
+`PublicAvatar` only in `src/components/account/AccountIdentitySection.jsx:259-260` and
+`src/components/account/AccountProfileSection.jsx:80` (the Account page); `publicIdentityOf` (src/lib/publicIdentity.js)
+has no caller outside its own file; the switch's column `public_identity_opt_in` is read in `src` only by the section
+itself and the resolver (also held by `tests/lint/publicIdentitySingleRender.walker.test.js`, "the consent flag is read
+ONLY through the resolver"); no file under `supabase/functions` names `avatar_url` or `public_identity_opt_in`. No public
+page shows the image or reads the switch: BUILT. The section no longer reads or writes the column.
+X12 (the mail after the request, `supabase/functions/account-actions/index.ts:498-503`): SERVER TEXT, listed and not
+built. Its ruled words: "After a {n}-day grace period your sign-in, email address and display name are removed and the
+account is locked. Your saved work and what you have shared are not deleted." X8 (D18) was cut already (RULED-4).
+
+Red first: the moved pins and the pins table against the old source, 17 red of 115; the source diff's sha256 equal after
+(f50546ee). Green after: the 23 readers of the changed files by name (list below) 249 of 250; the one red is
+`tests/store/phantomQuota.test.js` F3, RED AT THE BASE b58a9d915 (CONFIRMED in a worktree of it): RULED-7 H3 cut "· at
+cap" and line 229 asserts /at cap/. Asked of the chair (17:5x UTC); not touched.
+Pins moved: `tests/ui/privacySettings.test.jsx:76-82,137`, `tests/ui/privacyDefaultWordsContract.test.jsx:36-37`,
+`tests/ui/accountDataPrivacySection.test.jsx:336`; the pins table's D17 row became X7; 12 new rows and one arm (EP7, the
+list as it prints).
+Readers run: accountShareTakeDown, privacyPolicyParity, wordsBuildC.pins, consent, emailPreferences (lib),
+premiumGateSingleSource, publicIdentitySingleRender.walker, emailPreferences.pglite, profileColumnGrants.pglite,
+customContentReaders.walker, phantomQuota, accountDataPrivacySection, accountEmailPreferences, accountPage.deleteAll*
+(3), accountPage.smoke, accountTicketsUnconfigured, accountW4d, privacyDefaultWordsContract, privacySettings,
+publicAvatar, publicIdentity.
+
+THE WALKER (T-31 case (i)), the re-key table:
+
+| File | Thing | Old hash (shrunk) | New hash | Rows before / after |
+|---|---|---|---|---|
+| src/components/PrivacySettings.jsx | market | 1011d9def0e473a6 (P13's old line, `root`) | 8275a63547c9e66d (P13's line, `after-base: words-2026-12`) | |
+| src/components/PrivacySettings.jsx | market | 3317f0f84e18e01b (P12's old title, `root`) | (none) | 2 / 1 |
+
+NOT EQUAL, NAMED: the per-file, per-thing count falls 2 to 1, because the ruled title "Market research" is two words,
+under the walker's three-word floor, and the walker reads no hit on it (the door's `--check` lists no fresh hit for it).
+No thing is newly named; one row leaves with no successor, as culture-true-127's (b) did. The chair's to rule if the
+count must be equal.

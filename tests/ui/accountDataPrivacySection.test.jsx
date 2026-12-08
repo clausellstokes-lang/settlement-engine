@@ -333,7 +333,7 @@ describe('AccountDataPrivacySection — delete account (soft-delete request, gat
 
     await waitFor(() => expect(requestAccountDeletion).toHaveBeenCalledTimes(1));
     expect(requestAccountDeletion).toHaveBeenCalledWith(AUTH.user);
-    await screen.findByText(/scheduled for removal/i);
+    await screen.findByText(/your deletion request has been received, and you are being signed out/i);
   });
 });
 
