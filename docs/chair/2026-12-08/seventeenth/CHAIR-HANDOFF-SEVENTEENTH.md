@@ -610,3 +610,97 @@ otherwise.
     Account's, the Library's and the Surveyor's to C.
   - FOR THE PAGE LANES' BRIEFS: wave 4's lane reads About's and the Guide's sentences against RULED-10's rule for
     "town"; the Compendium's lane takes "Tiers & Routes", its reference text and its search description to "sizes".
+- **T-29 THE DEBTS SEAT'S SECOND CLOSE; TWO MORE WORDS QUESTIONS RULED; ONE ROW MOVED (written 17:14 UTC).**
+  - DOORS 18 CLOSED AGAIN, `DOORS 18 BUILT` at f5fb5ef27c (`lane/doors-debts-2026-12-08`), ACCEPTED: the chair read
+    its diff against its own merge of the join's tip (c7b202ed53): one test line, a marker on
+    `tests/components/surveyorDoorPress.test.js:34` that is true of the line above it, with its STATE and its plants
+    tool; nothing under `src`. The seat says the anchor walker's list is empty on its tip. D-DEBTS (1) IS IN THE JOIN
+    at 94af04e787 (the joiner: park arm 106, the same 106 files; census 4,159; the walker listed that one line
+    alone). The joiner has the new tip for D-debts (2); the two doors readers are seated on that merge's sha, and the
+    one set of whole-directory runs starts on it.
+  - RULED-1 L4, "the builder counts the form's dials" (asked by WORDS-BUILD A: the code has no definition of a dial).
+    RULED: a dial is one named setting on Create's form, in Advanced at desk width with an account signed in, that
+    changes what is forged. Each labelled select, slider or switch counts once; a set of toggles under one name counts
+    once. Not counted: the name field, the character preset (it sets the five priorities, which are counted),
+    buttons, the mode's switch, anything behind a closed door. By the builder's list that is 8 + 5 + 2 + 3 = 18; it
+    counts once more by this rule, lists the settings in its STATE and prints the number as a word. FOR THE OWNER'S
+    LIST: "Twenty" becomes the counted number, with the rule; the chair's alternative if he would rather the line
+    carried no number is "Pick a size and forge. Every dial when you want it."
+  - RULED-3 S34, THE SIGN-IN ERRORS (asked by WORDS-BUILD B). Wiring the site's own lines took the reason away from one
+    reader: a sign-in refused because the address is not confirmed printed the service's message before and the
+    general line after. RULED: a wording row may not take a reason from a reader. ONE NEW LINE, kind (c), under the
+    owner's veto: "Your email address is not confirmed yet. Check your inbox for the confirmation link." It prints
+    for that one case, told apart by the service's error code where it carries one; a test with a plant holds it.
+  - N8 MOVED: RULED-10's section 8 gave the site's search description to WORDS-BUILD C. It is A's: A already changes
+    `src/lib/seo.js` for two other rows, and one file has one builder. Both were told.
+  - RULED-4 PR5 MEETS A DOOR (asked by WORDS-BUILD A). The sentence PR5 cuts from Pricing's answer on a subscription's
+    end, "Canceling stops the living simulation service, never your ownership of what you exported.", is the one
+    sentence the selling doors withhold there (`PricingBands.jsx`, `CLOSED_FAQ_SENTENCES`; its row in
+    `tests/helpers/doorSites/selling.js`). RULED: RULED-4 cuts it by name in every state of the doors, so it goes. The
+    withholding table stays, empty, with its function, for the next sentence that says a closed thing runs. THE DOOR
+    TABLE'S ROW GOES WITH THE SENTENCE: a row is a place changed for a door, and a row that says something is
+    withheld where nothing is would be false; a count pinned on that table moves with the row (the doors' own
+    register, not a stored figure of the owner's). The four test arms are re-cast: the new answer reads the same with
+    every door closed and open, and one arm reds if a sentence naming the living simulation returns to it while the
+    Realm's door is closed. OWED BEFORE THE REALM'S DOOR REOPENS, one more line for that list: Pricing's answer on a
+    subscription's end then says nothing of the living realm; one sentence on what stops is owed, and ruled then.
+  - "EXPORT BUNDLE" IN THE RULED LINES FOLLOWS PR1 (T-28): where a ruled line names what was bought, it says "PDF".
+    PR5's last sentence is built as "A settlement whose PDF you bought is kept." The retention notice's new sentence
+    (RULED-4's trace; a mail, `lib/emailTemplates.js:173-174`, listed and not built in this unit) takes the same form
+    when the mails are built.
+
+- **T-30 THREE WORDS OF THE OWNER'S, THE SIXTEENTH CHAIR'S PRIVATE FILE RECEIVED, TWO STOPS RULED, THREE SEATS (written 17:29 UTC).**
+  - THE OWNER, about 17:20 UTC, ON T-23's QUESTION FOR HIS VIEWING ("whether the door's panel is squared with the rest
+    of the rebuilt site"): "yes". THE "UNDER DEVELOPMENT" PANEL IS SQUARE, on all four doors. It overrules W-140's
+    accepted corner and T-4 (c) on that one point. One more unit to DOORS 18 on `lane/doors-debts-2026-12-08`: a guard
+    first (no radius on the panel by any road: its own style, any stylesheet under `src`, no stylesheet imported by
+    the door), then `src/styles/underDevelopment.css` goes with its import, a plant. It joins as D-debts (3) when the
+    joiner's runs are done. FOR THE REBUILD'S PROOF: from that merge on, the door's four corners differ on every page
+    that shows a door; the seats that compare pictures across that merge are told its sha.
+  - THE OWNER, about 17:24 UTC, GAVE THE CHAIR THE SIXTEENTH CHAIR'S PRIVATE HAND-OVER (through its part 17w). THE
+    CHAIR READ IT WHOLE. It is in no branch and nothing of it is in this file. WHAT IT RELEASES: (a) the server lane's
+    units H, I and J are briefed BY MESSAGE to the lane's seat; VEIL-FIND 1 goes on, told nothing, as a second and
+    independent measure, and its finds are set beside the file's when it closes; (b) the words rows that RULED-5 to
+    RULED-9 sent "by message" go to their builders in a seating prompt or a message and are built like any ruled
+    row, under the owner's veto, their reasons in no pushed file; the root card's row (RULED-9's RT2) goes the same
+    way; (c) the engine's by-message particulars go into ENGINE CHECK 2's seating; (d) the checks owed at the
+    owner's deploy sitting are carried in the chair's private file, for him.
+  - THE OWNER, about 17:25 UTC: "The currency you charge in: USD". RULED-1 P1 is built whole ("The price on this
+    page is the price at checkout, before tax. Prices are in US dollars."); WORDS-BUILD A was told. STILL HIS: the
+    Kickstarter link and whether it is live.
+  - A CORRECTION TO T-20 AND T-25, SAID OUT LOUD: THE PAGE LANES ARE SIX, NOT FIVE. Create's two forms (sample 4:
+    Basic and Advanced on one ground, on the wash; accepted in W-70, passed in W-107 (1)) were left out of T-20's
+    list of lanes. The six: the reading pages (wave 4); Pricing and the Account (wave 5); the Compendium (wave 6);
+    Create's forms (sample 4, beside wave 6: it needs waves 2 and 3 and the ground, and no other page lane);
+    the Gallery and the public frames (wave 7); the shell (wave 8). The landing (wave 9) is last and is not one of
+    the six.
+  - THE JOIN IS AT 1aeee92d6a (17:16 UTC): D-debts (2) merged, every file equal to the lane's tip; the anchor
+    walker's list is EMPTY. THE ONE SET OF WHOLE-DIRECTORY RUNS STARTED THERE. DOORS CHECK 1
+    (session_019yED1R5XLeSs1iWZDXcEhD) and DOORS CHECK 2 (session_019yED1PhnridbkztEwdSV6F) SEATED at 17:24 UTC on
+    exactly that sha. Their seating prompts name the rulings newer than their start files (T-13, T-14, T-17, T-19,
+    T-23, T-24, T-26), say that the join also holds lanes that are not doors (a difference such a lane's commit
+    makes is named once with its commit and passed over), and say what is ruled and not yet in their tree: the
+    squared panel; the Pricing answer's sentence cut with its row (T-29); the words builders' lanes.
+  - FEED-CURE 8's `STOP 1` (61b5638ab3), RULED. The chair read its STATE whole and the two arms. (1) Its part 1 had
+    been ruled at 16:11 UTC (T-15); the message was delivered while the seat was inside its turn and reached it only
+    at its stop: T-15 stands as written. (2) ARM (f)'s PIN 24 TO 26, SIGNED BY THE CHAIR AND NAMED FOR THE OWNER, by
+    T-15's reading: the census sees two more readers because W-124's point 3 widened its surface; both stood before
+    the seat, both read through the players' feed, each is listed with its reason; the seat adds for each the commit
+    that first made it a reader, as the receipt. (3) Plants #194 to #210 enter the sweep, the seat's own if it is
+    under its line when part 1 is pushed, else a successor's. (4) Arm (v) of `presenceFlagsShownHouses` looped over
+    the births that hide a house and asserted no count, so a fault that empties that set passed it: it reads every
+    birth and asserts the corpus's count; the seat's plant is shown red in that arm by name. (5) One presumed-things
+    hit in a file the lane never touched is run once on the bare join to say whose it is.
+  - WORDS-BUILD C STOPPED AT ITS LINE, `WORDS-BUILD C STOP RULED-8` at ce97ffaf6e. The chair read its STATE whole.
+    BUILT: RULED-1's footer row, RULED-9 (19 rows), RULED-7 (30), RULED-4's section 5 with T-1 and DS4 (14),
+    RULED-6 (12): 76 lines old beside new, each ruling shown red first. LEFT: RULED-8 whole. ONE LINE WAS BUILT
+    AGAINST A RULING, FOUND AT THIS READ: RULED-4's D15, which RULED-5 withdrew ("No builder applies RULED-4's D15").
+    It is on that lane and in no join. Its successor replaces it first, with the line ruled by message. ITS TWO
+    ASKS: (1) the table ledger's rows are BUILT, T-27's condition being met by its measure (the panel mounts on the
+    DM Screen alone), in a commit of their own with the hashes equal before and after; (2) RULED-1 B5 is WORDS-BUILD
+    B's (the questions list is one component, B's by T-27): B was told. ITS MEASURE OF THE BASE'S RED IN
+    `voiceMechanics` (two marks that are a regular expression's syntax in a `.jsx` file, read as text): RULED a cure
+    in the test's reader, the same skip the `.js` reader has, with a plant; no product line.
+  - ITS SUCCESSOR IS BRIEFED: `prompts/START-WORDS-BUILD-C2.txt` (the same branch; the wrong line first; the rows
+    ruled by message, from its seating prompt; the table ledger's rows; RULED-8; the reader's cure; the join merged;
+    the close). It is seated when this record is pushed.

@@ -8,8 +8,9 @@ itself; the next chair rules on each step.
 1. Read `docs/OPERATING_STANDARD.md` on master, then this file, then `CHAIR-HANDOFF-SEVENTEENTH.md` beside it (the
    rulings T-1 and after), then the sixteenth chair's `docs/chair/2026-12-05/sixteenth/PICK-UP-HERE.md` for each lane's
    history and its record's rulings W-123 to W-168. All of it is on this branch, `lane/chair-2026-11-08`.
-2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair (through part 17v) and for anything this chair
-   added to it. It holds what a public file must not say (rule 13). Do not paste it into any file that is pushed.
+2. Ask the owner for TWO private files: the sixteenth chair's hand-over (through its part 17w; he gave it to this
+   chair on 2026-12-08, T-30) and this chair's own (parts 18a and after). They hold what a public file must not say
+   (rule 13). Nothing of either goes into any file that is pushed; a seat's prompt and a message count as message.
 3. A seat of another account cannot be reached. Each seat's work is on its branch with its STATE file. Seat fresh
    sessions from those tips.
 4. The grants: ask the owner to confirm them in the new chat (rule 17: a recorded approval is history, not a grant).
@@ -83,6 +84,23 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (T-13 and after; the table above is t
   tip once the proof tool is pushed. The chair rules on its tables before the waves' builder is briefed.
 - STILL TO WRITE of the second wave: the reader of 217 whole. The feed's reader's brief is written
   (`prompts/START-READER-CLOSE-19.txt`), seated after FEED-CURE 8 closes, on a scratch merge of the join with the feed.
+- THE WORDS BUILDERS' LISTS RULED (T-27), ONE LINE OF PRICING RULED ON WHAT THE PURCHASE GIVES (T-28), AND THE TENTH
+  WORDS RULING, `words/RULED-10.md` (one verb and one name; T-28). Four more builder questions ruled in T-29.
+- THE JOIN IS AT 1aeee92d6a since 17:16 UTC (T-30): D-debts in two merges; THE ONE SET OF WHOLE-DIRECTORY RUNS IS BEING
+  MADE THERE by the joiner. Its reds come back by name, each to its lane or to the base.
+- DOORS CHECK 1 AND DOORS CHECK 2 SEATED at 17:24 UTC on that sha (T-30); sessions in the table below.
+- THE OWNER'S THREE WORDS OF 17:20 TO 17:26 UTC (T-30): the door's panel is SQUARED (a third unit to DOORS 18, joins
+  as D-debts (3) after the runs); the sixteenth chair's private file is IN THE CHAIR'S HANDS, read whole; the
+  currency is US dollars.
+- FEED-CURE 8 stopped once more (`STOP 1`, 61b5638ab3) and was ruled (T-30); it is on its part 1. Its close seats
+  READER CLOSE 19.
+- WORDS-BUILD C STOPPED AT ITS LINE at ce97ffaf6e with RULED-8 left (T-30). ITS SUCCESSOR, WORDS-BUILD C2
+  (`prompts/START-WORDS-BUILD-C2.txt`, the same branch), is seated when the record holding that file is pushed; the
+  rows ruled by message are in its seating prompt, not in any file.
+- THE SERVER LANE'S UNITS H, I AND J are briefed by message from the private file (T-30); VEIL-FIND 1 goes on blind as
+  the second measure.
+- THE PAGE LANES ARE SIX (T-30's correction): Create's two forms (sample 4) are a lane of their own.
+- THIS FILE WAS LAST BROUGHT UP TO DATE at 17:29 UTC on 2026-12-08.
 
 EACH SEAT'S BRIEF is `prompts/START-<SEAT>.txt` beside this file, with `COMMON-SEVENTEENTH.md` (T-9). AFTER THE DOORS' FIFTH
 MERGE one seat takes every doors picture and measures every mark on the joined tree (T-6 as amended).
@@ -110,13 +128,17 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | WORDS-BUILD B | session_019yED1NhdARneUGPzyMtnY5 |
 | WORDS-BUILD C | session_019yED1Nn8XWLqcRGLqJNBAG |
 | SITE-GROUND 1 | session_019yED1PtzoRct5jop7BVwR7 |
+| DOORS CHECK 1 | session_019yED1R5XLeSs1iWZDXcEhD |
+| DOORS CHECK 2 | session_019yED1PhnridbkztEwdSV6F |
 
 ### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
 
 | seat | its start file | seated when | its tree |
 |---|---|---|---|
-| DOORS CHECK 1 (reader) | `prompts/START-DOORS-CHECK-1.txt` | the doors' fifth merge is pushed | the join at that sha |
-| DOORS CHECK 2 (reader) | `prompts/START-DOORS-CHECK-2.txt` | the same | the same |
+| DOORS CHECK 1 (reader) | `prompts/START-DOORS-CHECK-1.txt` | SEATED 17:24 UTC (T-30) | the join at 1aeee92d6a |
+| DOORS CHECK 2 (reader) | `prompts/START-DOORS-CHECK-2.txt` | SEATED 17:24 UTC (T-30) | the same |
+| REBUILD-GUARD 2 (the count for waves 2 and 3) | `prompts/START-REBUILD-GUARD-2.txt` | REBUILD-GUARD 1 has pushed its proof tool | the guard lane's tip |
+| WORDS-BUILD C2 | `prompts/START-WORDS-BUILD-C2.txt` | this record is pushed | `lane/words-build-c-2026-12-08` at ce97ffaf6e |
 | DOORS 17 (the pictures) | `prompts/START-DOORS-17.txt`, to be amended for the rebuilt pages | AFTER THE REBUILD'S WAVES HAVE JOINED (T-18); the measuring tool is `docs/chair/2026-12-05/sixteenth/doors/tools/markContrast.mjs` | the final tree |
 | ENGINE CHECK 2 (reader) | `prompts/START-ENGINE-CHECK-2.txt` | the doors are joined AND ENGINE-CURE 3 has closed | a scratch merge of the join with the cure's tip |
 
@@ -127,7 +149,7 @@ seated after FEED-CURE 8 closes. Still to write: the reader of 217 whole.
 ### THE LINE FROM HERE (as the owner's order of 2026-12-08 changed it, T-18 and T-20)
 The doors joined (D-cures, D-doors, D-debts) and run once; the doors' two readers on that tree. BESIDE THEM, THE
 REBUILD: wave 0's three lanes joined; the words (three builders); the type floor and the hues (one lane) with the wash
-beside them; the five page lanes; the landing; then the pictures once and the owner's viewing. BESIDE BOTH: the feed's
+beside them; the six page lanes (T-30); the landing; then the pictures once and the owner's viewing. BESIDE BOTH: the feed's
 reader, then step 13; R18 ruled, then step 14; the server lane's units H, I and J, its reader of 217 whole, unit 3
 after step 14; the engine's second reader and the engine cure's join step. THEN, ON THE FINAL TREE: the whole-directory
 runs again, the census read once more, the five edge bundles rebuilt in a clean checkout, part E once on both builds,
@@ -136,14 +158,15 @@ once, the whole suite in four shards, the release line moved by fast-forward, CI
 the owner's deploy order.
 
 ## The owner: what is with him now
-1. The private hand-over file, asked for in this chat.
+1. The sixteenth chair's private hand-over: GIVEN on 2026-12-08 (T-30). This chair's own private file goes to him
+   in chat each time it gains a part; he keeps both for the next chair.
 2. The section re-roll's cap: his alone (security posture and cost). The chair's first advice, 2 MiB for that one
    operation, is WITHDRAWN (the handoff's correction to T-3): it was given before the chair read why the cap exists
    and before anything was measured. As it stands: the cap stays for this release; the re-roll says its own sentence
    (T-3's guarantee, being built); ENGINE-CURE 3 measures what one call costs; the decision comes to him with those
    figures.
 3. The link to his Kickstarter page, and whether that page is live or pre-launch (W-167). Nothing of the landing's
-   "Early access" label is built until he gives it.
+   "Early access" label is built until he gives it. (The currency is answered: US dollars, T-30.)
 3a. THE CAP'S FIGURES ARE IN (T-19): the chair's advice goes to him in chat with them; the decision is his.
 3b. HIS VETO ON THE WORDS is a veto and not a gate (T-18): the nine rulings are built as ruled; he strikes a row by its
    number. ENGINE-CURE 3's two new sentences (T-19) are on the same list.
