@@ -20,7 +20,14 @@ player view can print (both sides hand the page no sentence). CONFIRMED.
 | the player view's pages and said lines are the same with every owner-only key stripped from the record the voices read, and the player view says no line (66 records, six tabs) | (new arm; the guarantee holds at the base: nothing is cured) | green, 7 of 7 in the file | CONFIRMED |
 - Plant #174 (`CardVoice.jsx`: the voices' audience gate opened, so the player view's voices read the owner's record): red
   (the arm alone, by name: 734 said lines in the player view); restored, sha256 equal. CONFIRMED.
-- What else the measure found, off the voices' road, went to the chair by message; nothing is built for it.
+- A second measure stripped every owner-only key from the PAGE's record too (all 19 tabs, the `player` road; three of four
+  shards ran, one worker exited). The measure is not blind: on constructed rows the owner's own page says a line an owner-only
+  key decides (23 rows), and the player view says none. Substrate moved on 56 edited records: a FIXTURE ARTIFACT (the record
+  beside a plain copy of itself moves the same; the stripped copy beside the plain copy moves on none), accepted by the chair,
+  not chased. The Power tab moved on 2 edited records, through one owner-only key: the find below.
+- THE POWER TAB, OFF THE VOICES' ROAD (measured, NOT BUILT; the chair rules it for the next seat). THE GUARANTEE NOT YET HELD:
+  in the owner's player view the Power tab prints nothing drawn from a key the share withholds. Today the tab reads the
+  owner's own record there, not the veiled record. The reader, the witness and the smallest cure went to the chair by message.
 
 ### (ii) UNIT B: RULING 4, UNIT 7b, FORM (a): THE NUMBER RULE'S ARM CAN RED (written 2026-12-08 23:55 UTC)
 THE FORM, AS RULED: the arm's corpus gains CONSTRUCTED FAULT ROWS in its own fixture (never in product data): a real record with
@@ -42,10 +49,10 @@ face's positions is still emptied. Nothing in `src/` changes.
 - `tests/security/powerFaceOnShare.test.jsx`: the block "(V) widened: the player view's voices", one arm (unit A).
 - `tests/security/playersRowsCarryOnlyPrintedShare.test.js`: the fault rows and the exemption's edge (unit B).
 
-### FIGURES 11 BUILT (closed 2026-12-08 23:55 UTC)
-Units A and B are built and pushed. Plants used: #174, #175, #176; the next free is #177. Not started, as ruled: unit 7d. The
-reds alike at the base on the files reading `publicSafe.js` and `printedFigures.js` stay named, not chased. One find off the
-voices' road went to the chair by message; nothing is built for it until the chair rules.
+### FIGURES 11 BUILT 32ce413b1 (closed 2026-12-09 00:05 UTC)
+Units A and B are built and pushed (unit A at a85181584, unit B at 32ce413b1); unit A and the artifact are ACCEPTED by the chair. Plants used: #174, #175, #176; the next free is #177. Not started, as ruled: unit 7d. The
+reds alike at the base on the files reading `publicSafe.js` and `printedFigures.js` stay named, not chased. The Power tab
+find is ruled for the next seat; scratch files deleted.
 
 ## FIGURES 10: THE CHAIR'S RULINGS 2, 3 AND 4 (THE VEILED RECORD BY ITS CLASS; A THIRD TABLE; 7b), from 5d9114c850 on 2026-12-08 (opened 21:10 UTC)
 HEAD taken: `git rev-parse HEAD` = 5d9114c85035705f63a73e2accdd86068bb8b71c (fast-forwarded from f1c9f785c9, the expected tip).
