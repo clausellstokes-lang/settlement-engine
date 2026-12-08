@@ -120,7 +120,17 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (T-13 and after; the table above is t
 - OWED BY THE CHAIR, NOT YET SENT: the Privacy page's sentences ruled by message, to WORDS-BUILD B or its successor
   in one message (the chair's private file says where they are); one more server-lane unit, named in that file
   and not yet ruled; ENGINE CHECK 2's seating with the engine's by-message particulars.
-- THIS FILE WAS LAST BROUGHT UP TO DATE at 17:44 UTC on 2026-12-08.
+- ENGINE CHECK 2 SEATED at 17:49 UTC (T-32) on a scratch merge of the join (1aeee92d6a) with the engine cure
+  (37afa81694). THAT MERGE NOW CONFLICTS IN TWO PLACES, BOTH RULED IN T-32: the joiner makes the same two
+  resolutions when the cure joins. The reader reads blind; the chair lays its table beside the private file.
+- REBUILD-GUARD 1 was past its line with nothing pushed at 17:50 UTC and was ordered to push, send its sha and close
+  (T-32). If it closes STOP, a successor is seated on its tip from its STATE. Its sha is owed to SITE-GROUND 1,
+  WORDS-BUILD B and C2, and REBUILD-GUARD 2 is seated on it.
+- THE PRIVACY PAGE'S BY-MESSAGE ROWS were sent to WORDS-BUILD B at 17:47 UTC (T-32); if B is over its line they go
+  to its successor from the chair's private file (part 18c says where).
+- A DEFECT FOR THE SHELL'S LANE (T-32): at 390 a signed-in name in the header is cut or whole by the timing of its
+  face.
+- THIS FILE WAS LAST BROUGHT UP TO DATE at 17:50 UTC on 2026-12-08.
 
 EACH SEAT'S BRIEF is `prompts/START-<SEAT>.txt` beside this file, with `COMMON-SEVENTEENTH.md` (T-9). AFTER THE DOORS' FIFTH
 MERGE one seat takes every doors picture and measures every mark on the joined tree (T-6 as amended).
@@ -152,6 +162,7 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | DOORS CHECK 2 | session_019yED1PhnridbkztEwdSV6F |
 | WORDS-BUILD C2 | session_019yED1SasimrMoQ3ckRdh8D |
 | FEED-CURE 9 | session_019yED1NYtYWbtwE6zpAwefr |
+| ENGINE CHECK 2 | session_019yED1SfZVYkA9H2JofiTkz |
 
 ### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
 
@@ -163,7 +174,7 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | WORDS-BUILD C2 | `prompts/START-WORDS-BUILD-C2.txt` | SEATED 17:34 UTC (T-31) | `lane/words-build-c-2026-12-08` at b58a9d915d |
 | FEED-CURE 9 | `prompts/START-FEED-CURE-8.txt`, with its seating prompt's order | SEATED 17:42 UTC (T-31) | `lane/feed-cure-2026-12-06` at 776ad717c9 |
 | DOORS 17 (the pictures) | `prompts/START-DOORS-17.txt`, to be amended for the rebuilt pages | AFTER THE REBUILD'S WAVES HAVE JOINED (T-18); the measuring tool is `docs/chair/2026-12-05/sixteenth/doors/tools/markContrast.mjs` | the final tree |
-| ENGINE CHECK 2 (reader) | `prompts/START-ENGINE-CHECK-2.txt` | the doors are joined AND ENGINE-CURE 3 has closed | a scratch merge of the join with the cure's tip |
+| ENGINE CHECK 2 (reader) | `prompts/START-ENGINE-CHECK-2.txt` | SEATED 17:49 UTC (T-32) | a scratch merge of the join at 1aeee92d6a with the cure at 37afa81694, two conflicts resolved as T-32 rules |
 
 A reader is seated as the first wave's reader was (the reader's effort, its own new branch cut from the tree it reads,
 its files only under its own folder). READER CLOSE 19 (the feed's reader, `prompts/START-READER-CLOSE-19.txt`) is

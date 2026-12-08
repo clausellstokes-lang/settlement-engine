@@ -807,3 +807,52 @@ otherwise.
     the phone, where the painting scrolls with the page; at desk width the painting stays fixed under the veil, as
     the sample the owner passed has it. Part 3 waits for the guard lane's sha; REBUILD-GUARD 1 had pushed no branch
     at 17:38 UTC.
+
+- **T-32 THE ENGINE'S SECOND READER SEATED ON A RULED MERGE; THE GUARD SEAT PAST ITS LINE; THE PRIVACY PAGE'S ROWS SENT (written 17:50 UTC).**
+  - THE JOIN AND THE ENGINE CURE NOW CONFLICT IN TWO PLACES (the chair's dry run of 17:48 UTC, `git merge-tree` of
+    1aeee92d6a with 37afa81694; the first dry run, before the doors and wave 0 joined, had found none). BOTH RULED,
+    for the reader's scratch merge now and for the joiner when the cure joins:
+    (a) `src/copy/en.js`, above the entry `staffOnly`: both sides stand. The cure's two entries (`rerollTooLarge`,
+    `rerollFailed`) with their comments, then the join's comment over `staffOnly` (the one P27 wrote); the cure's
+    older comment there goes.
+    (b) `src/store/settlementRegenAction.js`, the imports: the cure's line from `../lib/engineRefusal.js`
+    (`sectionRerollRefusalOf`, `SECTION_REROLL_REFUSAL_REASONS`) and the join's line from
+    `../lib/underDevelopment.js` (`DOOR`, `doorClosed`). The join's import of `engineRefusalOf` and
+    `ENGINE_REFUSAL_REASONS` goes: the chair read the merged body and it uses neither. After the resolution: the
+    two files lint clean and both lanes' tests on that action are green, or it is a STOP.
+  - ENGINE CHECK 2 SEATED at 17:49 UTC (session_019yED1SfZVYkA9H2JofiTkz), on the join at 1aeee92d6a with the cure
+    at 37afa81694, from `prompts/START-ENGINE-CHECK-2.txt`. ITS SEATING PROMPT ADDS: the two resolutions above; the
+    rulings newer than its start file (T-19, T-23, T-29, T-30, T-31); and three things the sixteenth chair left
+    "not proven, for the engine's second reader", as additions to its measure, each stated as a guarantee: an
+    account that holds custom content births, with that door closed, the same town byte for byte as one that
+    holds none; the replay pin is unaffected by the doors' switch-off path; what a campaign's content review says,
+    once the door reopens, of a town born inside it while the door was closed.
+  - T-30 (c) IS CHANGED, SAID OUT LOUD: the engine's by-message particulars are NOT put into that reader's seating.
+    Its start file orders a blind read (it lists the flows itself); two of its sentences said the particulars "are
+    not in this chair's hands", which stopped being true at 17:24 UTC, and its seating prompt says so. The chair
+    lays the reader's list and table beside the private file when it reports and sends back what it missed. A
+    reader that finds the same things unprompted is the stronger proof; one that misses them is told.
+  - REBUILD-GUARD 1 IS PAST ITS LINE WITH NOTHING PUSHED (the chair read its last events at 17:50 UTC: about 425,000
+    by the platform's count; it was on its last stillness pair). ORDERED by a message that joins its turn: push now
+    what stands (the tool, the pin on the legal text, STATE), send the sha, finish only the pair in hand, close
+    BUILT or STOP, start no new part. WHAT ITS MEASURE FOUND, a defect of the product for the shell's lane: at 390
+    a signed-in name in the header is fitted before its face has loaded, so by timing it reads whole or cut. The
+    tool masks that one control and counts its pixels apart: accepted.
+  - A LESSON ON READING A SEAT: `list_events` with the assistant's turns returns every tool input whole; forty
+    events were very large. A seat's state is read from `list_sessions` (its summary line) and, where that is not
+    enough, from at most five events.
+  - THE PRIVACY PAGE'S SENTENCES RULED BY MESSAGE (RULED-5 section 4) WERE SENT TO WORDS-BUILD B at 17:47 UTC, in
+    one message, to be built only if its context is under 200,000 by the platform's count, else left for a
+    successor by id alone. THE CHAIR'S OWN RULINGS ON THEM, as far as a public file may say: every pin that holds
+    one of those lines moves in the same commit; one sentence on a crash report prints a number only after the
+    builder has read it off the code; a new short section, "Services we use", names each service only where the
+    builder finds its call in the tree; any sentence on the map editor is withheld while the Realm's door is
+    closed, and is owed when it reopens; one sentence of the paragraph on deleting an account is this chair's,
+    added so that the Account page's line "The Privacy page lists what is kept." is true. FOR THE OWNER, told in
+    chat at 17:48 UTC: these ten rows are legal text and his to veto; the sixteenth chair's advice of a lawyer's
+    view on the deletion paragraph stands; the names in the new section are his to confirm against the live build.
+  - TOLD TO THE OWNER IN CHAT at 17:48 UTC, with this chair's private file (now with its part 18c): his three words
+    and what each did; the corrections of T-30 and T-31; the rulings of T-31 and the pin of T-30, each his to veto.
+    ASKED OF HIM: the Kickstarter link and its state; whether open tracking is on for his sending domain; whether
+    his mail sender is the one the new section names.
+
