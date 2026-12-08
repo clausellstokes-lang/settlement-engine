@@ -1023,3 +1023,48 @@ otherwise.
     - COMPARED WITH THE ROWS THE SIXTEENTH CHAIR HELD BACK (the private file): the reader's second find is the first
       of those rows, left open by W-145; the other two hold as built by the reader's execution. Its first, third
       and fourth finds are new.
+
+- **T-36 DOORS 19 SEATED; THE PLATFORM'S COUNTS AT THE CHECK; A SEAT DOES ABOUT ONE UNIT; THE LEGAL LANE'S TWO HELD
+  ROWS RULED (written 18:26 UTC).**
+  - DOORS 19 IS SEATED (session_019yED1PHufVMnkUbKUHdyfp), after the record's push that carries its start file
+    landed. ITS BASE IS 42626583b7, the tip of the doors' debts lane, and not the join's tip as its start file
+    says: that lane stands on the join's tip with four commits of its own, the joiner merges exactly that sha
+    next, and the cures' tests sit in files those four commits change. The seating prompt is newer than the start
+    file. THE ORDER OF ITS UNITS: 2, 1, 3, 5, then 4's measure; one push with STATE current after each. For unit
+    1 it stops and asks if the page cannot know that an address is a share's before it asks the server: it invents
+    no address form and no new call. The steps of the reader's finds went in its seating prompt (the chair's
+    private file, part 18e).
+  - THE PLATFORM'S COUNTS, READ BETWEEN 18:20 AND 18:24 UTC (each from the seat's own events): VEIL-FIND 1 521,000;
+    DOORS CHECK 2 360,000; ENGINE CHECK 2 343,000; WORDS-BUILD C2 319,000; JOINER 9 316,000; FEED-CURE 9 245,000;
+    SERVER-VEIL 9 241,000; SITE-GROUND 2 208,000, seventeen minutes after its seating; WORDS-BUILD A2 207,000,
+    twenty-one minutes after; REBUILD-GUARD 2 205,000, fourteen minutes after; REBUILD-GUARD 3 136,000, thirteen
+    minutes after. EVERY SEAT OVER THE LINE IS ORDERED CLOSED at the end of the thing in hand, with a STATE written
+    for a successor who has nothing else; the four under it close at 250,000.
+  - WHAT THE COUNTS SHOW, AND THE RULE FROM HERE (it adds to T-34). A seat's context passes 200,000 after about
+    fifteen to twenty minutes of work, whatever its start file's length: the reading of the tree and the output of
+    its runs fill it, not the common files (those three are under 14,000 characters together). So A SEAT DOES ABOUT
+    ONE UNIT. (i) A seating prompt gives ONE unit, or a short ordered list in which the first unit is the one
+    that must land and each is pushed with STATE before the next begins. (ii) A successor's prompt says what it
+    reads of the start file and of the record, and it reads no more: its predecessor's STATE, the files it
+    changes, the rulings its unit rests on. (iii) A unit whose proof is a long run (a production build, a whole
+    take of the proof tool) is a seat's only unit. (iv) A reader is given ONE guarantee, or two that share one
+    method. The line itself is the operating standard's rule 14 and does not move.
+  - SITE-GROUND 2, step 5a ACCEPTED: the words lane B's tip merged at 572c443809 and the legal pin re-cast alone at
+    a2fc2fe308; seven lines of the pin moved (Terms four, Privacy three), each one of B's legal rows, and no other
+    line moved; the five legal tests green. ITS TWO HELD ROWS: (1) row BM4 REPLACES the first sentence of the
+    Privacy page's section "What we never collect"; the heading stands. (2) A NEW ROW, BM8b, on the seat's find:
+    the sentence after the deletion sentence called the profile "anonymised", which the ruled deletion sentence
+    no longer says. OLD: "The anonymised shell can never be signed into or written to again." NEW: "The locked
+    profile can never be signed into or written to again." Two words change; for the owner's veto with the rest.
+    ITS UNIT IS NOW THE WORDS ALONE (it closes `STOP layout` with the old-beside-new table in its STATE); THE
+    LAYOUT OF THE TWO LEGAL PAGES IS SITE-GROUND 3's, seated on its close.
+  - ENGINE CHECK 2's list of flows (its STATE at 97fd0ddd55) was laid beside what the sixteenth chair's readers
+    found (the private file, parts 17l, 17m, 17s and 17w). Three things it lacked went to it by message; it had
+    passed its line when they reached it and closes `STOP` at the first flow not run, so THEY ARE ENGINE CHECK 3's
+    FIRST FLOWS: a forge and a re-roll by an account that holds custom content from before that door closed; a
+    town inside a campaign; and, for every refusal by name, the sentence a person reads and whether anything is
+    counted or written on it.
+  - SUCCESSORS TO SEAT, each on its predecessor's close and STATE: JOINER 10; WORDS-BUILD C3 (and A3 if A2 leaves
+    rows); FEED-CURE 10; SITE-GROUND 3 (the layout); REBUILD-GUARD 4 (the hues; the test that holds the type
+    floor comes after the chair's ruling on part 1's tables); ENGINE CHECK 3; SERVER-VEIL 10 if 9 leaves a unit;
+    one reader for each NOT READ guarantee of VEIL-FIND 1, DOORS CHECK 1 and DOORS CHECK 2.

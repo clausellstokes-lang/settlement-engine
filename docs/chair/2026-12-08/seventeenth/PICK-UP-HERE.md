@@ -167,6 +167,7 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-GROUND 2 | session_019yED1QNfwv7Q4rjV1LBVo8 |
 | REBUILD-GUARD 2 | session_019yED1Sg9DmqoKzhYneMkzb |
 | REBUILD-GUARD 3 | session_019yED1NwLAKvbDjqUWU1yKB |
+| DOORS 19 | session_019yED1PHufVMnkUbKUHdyfp | seated 18:23 UTC on 42626583b7 (T-36); its units in the order 2, 1, 3, 5, 4 |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -189,6 +190,14 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
   seated when A2 and C2 close.
 - DOORS CHECK 1 CLOSED `DC1 AMEND` (T-35): five units for DOORS 19; three things are the owner's (the map's
   address, tabled; a Terms sentence; the refusal to delete a town with a paused advance).
+- A SEAT DOES ABOUT ONE UNIT (T-36): its context passes 200,000 after fifteen to twenty minutes of work. A seating
+  prompt gives one unit, or a short ordered list pushed unit by unit; a successor reads its predecessor's STATE,
+  the files it changes and the rulings its unit rests on, and no more; a reader is given one guarantee. Every seat
+  that was over the line at 18:24 UTC is ordered closed with a STATE for a successor; the successors are in the
+  table below and in T-36's last point.
+- THE LEGAL PAGES (T-36): SITE-GROUND 2 has the words alone (the rows of the private file's parts 18c and 18d,
+  with BM4 ruled and one new row, BM8b) and closes `STOP layout`; its STATE's old-beside-new table is the owner's
+  reading for his veto. SITE-GROUND 3 takes the layout.
 
 ### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
 
@@ -206,7 +215,11 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-GROUND 2 | `prompts/START-SITE-GROUND-1.txt`, with its seating prompt; the legal rows by message (the chair's private file, parts 18c and 18d) | SEATED 18:06 UTC (T-34) | `lane/site-ground-2026-12-08` at 27c7849f4e |
 | REBUILD-GUARD 3 | `prompts/START-REBUILD-GUARD-1.txt`, with its seating prompt | SEATED 18:09 UTC (T-34) | `lane/rebuild-guard-2026-12-08` at 1d81836a5d |
 | JOINER 10 | `prompts/START-JOINER-9.txt`, with its seating prompt and JOINER 9's STATE | when JOINER 9 closes (T-34) | `lane/fourth-join-2026-12-06` at its tip; first merge D-debts (3) at 42626583b7 |
-| DOORS 19 (the cures of the doors' first reader) | `prompts/START-DOORS-19.txt`; the steps of the finds by message (the chair's private file, part 18e) | when this file is pushed (T-35) | `lane/doors-cures-2026-12-08`, cut from the join's tip |
+| DOORS 19 (the cures of the doors' first reader) | `prompts/START-DOORS-19.txt`; the steps of the finds by message (the chair's private file, part 18e) | SEATED 18:23 UTC (T-36) | `lane/doors-cures-2026-12-08`, cut from the doors' debts lane at 42626583b7 |
+| SITE-GROUND 3 (the two legal pages' layout) | `prompts/START-SITE-GROUND-1.txt`, its part 3 alone, with its seating prompt and SITE-GROUND 2's STATE | when SITE-GROUND 2 closes `STOP layout` (T-36) | `lane/site-ground-2026-12-08` at its tip |
+| ENGINE CHECK 3 (reader) | `prompts/START-ENGINE-CHECK-2.txt`, with its seating prompt and ENGINE CHECK 2's STATE; three flows by message (T-36) | when ENGINE CHECK 2 closes | its own branch, cut from `lane/engine-check-2-2026-12-08` at its tip |
+| REBUILD-GUARD 4 (the hues) | `prompts/START-REBUILD-GUARD-2.txt`, its part 2 alone, with its seating prompt and REBUILD-GUARD 2's STATE | when REBUILD-GUARD 2 closes (T-36) | `lane/rebuild-census-2026-12-08` at its tip |
+| WORDS-BUILD C3; FEED-CURE 10; SERVER-VEIL 10 | each its predecessor's start file, with its seating prompt and its predecessor's STATE | each on its predecessor's close (T-36) | each its lane at its tip |
 
 A reader is seated as the first wave's reader was (the reader's effort, its own new branch cut from the tree it reads,
 its files only under its own folder). READER CLOSE 19 (the feed's reader, `prompts/START-READER-CLOSE-19.txt`) is
