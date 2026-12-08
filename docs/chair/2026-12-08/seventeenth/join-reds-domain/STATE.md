@@ -1,6 +1,6 @@
 JOIN-REDS 5 STATE (seated 2026-12-08 22:45Z). Tree at seating: `git rev-parse HEAD` a50345d2033f17aca12d73fe57e410b52223d216. Branch `lane/join-reds-domain-2026-12-08`. (JOIN-REDS 3's tree line, carried: `lane/fourth-join-2026-12-06` at 23ff6b4b62, which holds 741fe2e3c0.)
 
-**LATEST (22:57Z): JOIN-REDS 5 unit 1 (2.1) CURED at e32635e4a (7.1); unit 3 (editDeclarations) BUDGETED at b9d7b9dba (7.3); unit 2 (mergeLadderHeldKeys) being placed; unit 4 next.** (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.)
+**LATEST (23:01Z): units 1 (e32635e4a), 3 (b9d7b9dba) and 4 (7.4) BUILT; unit 2 (mergeLadderHeldKeys) being placed by bisect in `../scratch`.** (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.)
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -122,3 +122,15 @@ No DEFECT found; no product file changed. The one test edit is PIN 3's re-point 
 - The one change, a commit of its own: the file's one `beforeAll` (the A1 corpus, line 282) takes an explicit budget of 30,000 ms, on its closing line (`}, 30_000);` and a comment on that line). No assertion and no other line changed.
 - The three times it rests on (JOIN-REDS 3, alone at the tip, 22:29Z to 22:30Z): 8.63 s, 9.05 s, 9.33 s, against vitest's default hookTimeout of 10 s. The new budget: 30 s.
 - PROOF: the file alone after the change, 6 of 6 green (Duration 12.56 s, tests 8.54 s, run beside this seat's placement bisect). PLANT: line 450's `expect(Object.isFrozen(results[0])).toBe(true)` inverted to `toBe(false)` REDS (1 failed of 6, "expected true to be false"); restored from a copy.
+
+### 7.4 Unit 4: `sourceCitationIntegrity` ARM 2, 32 past-EOF citations in `words-build/parts/ABOUT.md` (22:58Z to 23:01Z)
+
+- THE JOIN MERGED FIRST: `lane/fourth-join-2026-12-06` at 89a900ebd9 into this branch at 02909912f3, clean, merge c94c7a3bd5 (the join had moved past the c9d474ebd5 this seat first fetched).
+- RED at c94c7a3bd5: the walker 1 failed of 18, ARM 2 ("no NEW past-EOF citation in a live document"), 32 rows, every one in ABOUT.md (AboutManifesto.jsx 301 lines, CompareSection.jsx 79, FoundersRoll.jsx 51).
+- THE GATE'S PAST-TREE FORM, read: its only one is a whole-document pin (`**Snapshot base:**` in the opening lines), which would exclude the document. Not used (it is an exclusion); per citation, as ruled.
+- WHICH TREE THE LINES WERE READ AT, by execution: not the record's stated base e5ce0621e7 nor 50b24f8ff (nor 318729abca or 2cf9d4fc90, each checked line by line), but the files as they stood before DOORS 7 (c2b3049224, 2026-12-06 22:22Z) moved AboutManifesto by four lines: at bc60ea96bc every AboutManifesto and CompareSection range holds its row's old words (headings in their `title=`/`eyebrow=`/`heading=` props). FoundersRoll.jsx has had 50 to 51 lines since 2026-11-13; its `:120-125` never fitted; its words stand today.
+- THE EDIT, in that one document only, the citation token and nothing else (word diff: 32 tokens out, 32 in):
+  - 8 RE-POINTED, the cited words standing today: lines 99 (M4, to 225-229), 100 (M5-h, 231), 102 (M6-h, 237), 103 (M6, 238-241), 108 (M9-h, 256), 117 (X-h, 285), 118 (X-1a, 287-288), 123 (the founders, `FoundersRoll.jsx:38-41`).
+  - 24 LOST THEIR LINE, the cited words removed or rewritten by the rebuild: each now reads `` `<file>` (lines as read at bc60ea96bc) ``: lines 28, 29, 98, 101, 104, 105, 106, 107, 109, 110, 111, 112, 113, 114, 115, 116, 119, 128, 129, 130, 131, 132, 133, 153. Two NOT BUILT rows are among them (101 M5, 107 M8): another lane rewrote those paragraphs after this record (M5 "isn't only scarcity" now "becomes"; M8's closing clause cut), so their words as cited do not stand. ONE JUDGMENT, for the chair's veto: line 110 (AI-e, the eyebrow "Where the AI fits") loses its line though the same four words stand at 263, because there they are the h2 (row AI-h's new words), not the eyebrow the row cites, which was cut.
+- No finding, figure or sentence of the record changed; the gate's text unedited; no exemption added.
+- PROOF: ARM 2's ABOUT.md rows 32 to 0 by running (walker 18 of 18 green, exit 0). PLANT: line 99's re-pointed `AboutManifesto.jsx:225-229` pushed to `:9225-9229` REDS (1 failed of 18, "ABOUT.md:99 cites AboutManifesto.jsx:9225-9229 but ... has 301 lines"); restored from a copy.
