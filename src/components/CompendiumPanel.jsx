@@ -444,6 +444,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     // Compendium's field, the painted tiles. A section page (the sections' common frame): Back, the
     // path line, the title, the section's own field, then the section's body as it stands.
     const toLanding = (e) => { e.preventDefault(); backToLanding(); };
+    const toSection = (e) => { e.preventDefault(); openSection(activeTab); };
     // A section rebuilt in the sample's form names its sheet and its deck (CompendiumRoll.jsx).
     const rebuilt = section ? REBUILT_SECTIONS[section.slug] : null;
     const sheetClass = !section ? 'sg-sheet cx-hub' : rebuilt?.reading ? 'sg-sheet sg-sheet--reading' : 'sg-sheet';
@@ -461,7 +462,10 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
             {section ? (
               <ol className="cx-path" aria-label="Path">
                 <li><a href="/compendium" onClick={toLanding}>Compendium</a></li>
-                <li aria-current="page">{section.label}</li>
+                {/* An entry page (the sample's `entry-new.html`): the section a link, the entry's own word last. */}
+                {entryFromRoute
+                  ? <><li><a href={`/compendium/${section.slug}`} onClick={toSection}>{section.label}</a></li><li aria-current="page">{entryFromRoute.term}</li></>
+                  : <li aria-current="page">{section.label}</li>}
               </ol>
             ) : (
               <div className="sg-kicker">Rules and data reference</div>

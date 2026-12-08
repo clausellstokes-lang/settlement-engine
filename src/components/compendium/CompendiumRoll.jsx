@@ -96,4 +96,5 @@ export function revealFold(el) {
 /** The frame's per-section settings for a section rebuilt in this form: its sheet and its deck. */
 export const REBUILT_SECTIONS = {
   institutions: { reading: true, deck: 'Every institution the simulator can generate, and what selects it.' },
+  tiers: { reading: true },
 };

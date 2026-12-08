@@ -104,3 +104,17 @@
   .sg .cx-facts dt { font-size: 12px; } /* PHONE_CHROME_FLOOR */
   .sg .cx-body { padding-left: 0; }
 }
+
+/* ---- E. THE ENTRY'S FIELD LISTS (the sample's `entry-new.html`, SITE-PAGE COMPENDIUM 5): a tier's band under its
+   label, in the label's own column; the page's notes and headings; each tier row a landing clear of the header ---- */
+.sg .cx-pop { display: block; margin-top: 2px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400;
+  letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); font-variant-numeric: tabular-nums lining-nums; }
+.sg .cx-note { margin: 0 0 var(--space-4); max-width: 34.5rem; }
+.sg h2.cx-sec { margin-top: var(--space-8); }
+.sg .sg-fields.cx-side > div[id] { scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
+/* the chair's ruling 2 on the sample: at 390 a label of one or two short words sits beside its value (a label column of
+   about 112 px, as today's page set it); a longer label (`cx-long`) stays above */
+@media (max-width: 600px) {
+  .sg .sg-fields.cx-side > div { grid-template-columns: 112px 1fr; column-gap: var(--space-3); row-gap: 0; }
+  .sg .sg-fields.cx-side > div.cx-long { grid-template-columns: 1fr; row-gap: var(--space-1); }
+}

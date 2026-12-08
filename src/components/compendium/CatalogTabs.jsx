@@ -49,56 +49,52 @@ function SectionHeading({ id, accent=INK, children }) {
   );
 }
 
-// Per-tier display metadata — the population BANDS render from CD.tiers (the engine
+// Per-tier display metadata: the population BANDS render from CD.tiers (the engine
 // POPULATION_RANGES, corrected: the old inline bands were wrong, e.g. Thorp 20-80 vs
-// the engine's then 8-60; since X-46 car 1 the owner's historical table, Thorp 5-30). Only the colour + institution-count prose stays authored here.
+// the engine's then 8-60; since X-46 car 1 the owner's historical table, Thorp 5-30). Only the institution-count
+// prose stays authored here. One colour for the tiers (the chair's ruling on the sample): no tier ink.
 const TIER_META = {
-  thorp:      { color:'#8b1a1a', desc:'Single institution. Subsistence only.' },
-  hamlet:     { color:'#a05010', desc:'2-3 institutions. Local subsistence. Minimal trade.' },
-  village:    { color:ECON_TXT, desc:'4-6 institutions. Surplus production begins. Weekly market.' },
-  town:       { color:'#1a5a28', desc:'7-10 institutions. Specialization appears. Guilds form.' },
-  city:       { color:'#1a3a7a', desc:'11-14 institutions. Full institutional diversity. Politics between the powers.' },
-  metropolis: { color:'#4a1a6a', desc:'15+ institutions. All systems active. Complex power dynamics.' },
+  thorp:      { desc:'Single institution. Subsistence only.' },
+  hamlet:     { desc:'2-3 institutions. Local subsistence. Minimal trade.' },
+  village:    { desc:'4-6 institutions. Surplus production begins. Weekly market.' },
+  town:       { desc:'7-10 institutions. Specialization appears. Guilds form.' },
+  city:       { desc:'11-14 institutions. Full institutional diversity. Politics between the powers.' },
+  metropolis: { desc:'15+ institutions. All systems active. Complex power dynamics.' },
 };
+const TRADE_ROUTES = [['Road','Standard land access. Moderate trade volume.'],['Crossroads','Multiple road intersections. Higher institution diversity.'],['Port','Sea or river access. Maritime exports, fishing, naval institutions.'],['River','Inland waterway. Cheaper bulk movement. Mill and granary likely.'],['Mountain Pass','Strategic chokepoint. Toll and garrison institutions likely.'],['Isolated','No trade route. Subsistence by necessity.']];
+const THREATS = [['Safe Heartland','Monsters are rumor. Civilian institutions dominate and the militia is law enforcement.'],['Active Frontier','A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.'],['Embattled Region','Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.']];
 
+// The Tiers & Routes page in the sample's `entry-new.html` (SITE-PAGE COMPENDIUM 5): each list a field list of the
+// grammar (`dl.sg-fields`, `cx-side`: at 390 a short label beside its value, a long one (`cx-long`) above it), the
+// headings `h2.cx-sec` keeping their anchors; the words as the page printed them.
 export function TiersTab({ _search='' }) {
-  const mobile = useIsMobile();
   return <>
-    <p id="tiers" style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>
-      Tier determines the maximum institution count, population band, and available institution categories.
-    </p>
-    {CD.tiers.map((t)=>{
-      const meta = TIER_META[t.id] || { color:GOLD, desc:'' };
-      // The top tier is open ("15,000+", X-46 car 1b): its `max` is the roll's body, never a ceiling.
-      const pop = t.id === 'metropolis' ? `${formatCount(t.min)}+` : `${formatCount(t.min)}–${formatCount(t.max)}`;
-      return (
-      // P19 (2026-12-06): each tier row is its own landing, as each institution card is,
-      // so /compendium/tier-village opens on the Village row (searchIndex.js anchors here).
-      <div key={t.id} id={`tier-${t.id}`} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start', scrollMarginTop:ANCHOR_OFFSET }}>
-        <div style={{ minWidth:96, flexShrink:0 }}><div style={{fontSize:FS.md,fontWeight:700,color:meta.color}}>{SIZE_LABEL[t.id] || t.label}</div><div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUT}}>{pop} pop.</div></div>
-        <div style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{meta.desc}</div>
-      </div>);
-    })}
-    <SectionHeading id="trade-routes" accent={swatch['#A0762A']}>Trade Route Access</SectionHeading>
-    {[['Road','Standard land access. Moderate trade volume.','#6b5340'],['Crossroads','Multiple road intersections. Higher institution diversity.',ECON_TXT],['Port','Sea or river access. Maritime exports, fishing, naval institutions.','#1a3a7a'],['River','Inland waterway. Cheaper bulk movement. Mill and granary likely.','#1a5a28'],['Mountain Pass','Strategic chokepoint. Toll and garrison institutions likely.','#8b1a1a'],['Isolated','No trade route. Subsistence by necessity.','#4a1a4a']].map(([name,desc,color])=>(
-      <div key={name} style={{ display:'flex', gap:10, padding:'6px 0', borderBottom:`1px solid ${BOR}` }}>
-        <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color, minWidth:110, flexShrink:0 }}>{name}</span>
-        <span style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{desc}</span>
-      </div>))}
-    <SectionHeading id="threat" accent={swatch['#8B1A1A']}>Monster Threat</SectionHeading>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>The regional threat set at generation. The engine has three arms (heartland, frontier, plagued).</p>
-    {[['Safe Heartland','Monsters are rumor. Civilian institutions dominate and the militia is law enforcement.','#1a5a28'],['Active Frontier','A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.',ECON_TXT],['Embattled Region','Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.','#8b1a1a']].map(([name,desc,color])=>(
-      <div key={name} style={{ display:'flex', gap:10, padding:'6px 0', borderBottom:`1px solid ${BOR}` }}>
-        <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color, minWidth:110, flexShrink:0 }}>{name}</span>
-        <span style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{desc}</span>
-      </div>))}
-    <SectionHeading id="terrain" accent={INK}>Terrain</SectionHeading>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>Terrain steers which resources are nearby, how far a settlement leans on imported food, and which calamity flavour it draws.</p>
-    {CD.terrain.map((t)=>(
-      <div key={t.id} style={{ display:'flex', gap:10, padding:'6px 0', borderBottom:`1px solid ${BOR}` }}>
-        <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:INK, minWidth:110, flexShrink:0, textTransform:'capitalize' }}>{t.id}</span>
-        <span style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{t.reading}</span>
-      </div>))}
+    <div id="tiers" className="sg-prose cx-note"><p>Tier determines the maximum institution count, population band, and available institution categories.</p></div>
+    <dl className="sg-fields cx-side">
+      {CD.tiers.map((t)=>{
+        const meta = TIER_META[t.id] || { desc:'' };
+        // The top tier is open ("15,000+", X-46 car 1b): its `max` is the roll's body, never a ceiling.
+        const pop = t.id === 'metropolis' ? `${formatCount(t.min)}+` : `${formatCount(t.min)}–${formatCount(t.max)}`;
+        // P19 (2026-12-06): each tier row is its own landing, as each institution row is,
+        // so /compendium/tier-village opens on the Village row (searchIndex.js anchors here).
+        return (
+          <div key={t.id} id={`tier-${t.id}`}><dt>{SIZE_LABEL[t.id] || t.label}<span className="cx-pop">{pop} pop.</span></dt><dd>{meta.desc}</dd></div>);
+      })}
+    </dl>
+    <h2 className="cx-sec" id="trade-routes">Trade Route Access</h2>
+    <dl className="sg-fields cx-side">
+      {TRADE_ROUTES.map(([name,desc])=>(<div key={name}><dt>{name}</dt><dd>{desc}</dd></div>))}
+    </dl>
+    <h2 className="cx-sec" id="threat">Monster Threat</h2>
+    <div className="sg-prose cx-note"><p>The regional threat set at generation. The engine has three arms (heartland, frontier, plagued).</p></div>
+    <dl className="sg-fields cx-side">
+      {THREATS.map(([name,desc])=>(<div key={name} className="cx-long"><dt>{name}</dt><dd>{desc}</dd></div>))}
+    </dl>
+    <h2 className="cx-sec" id="terrain">Terrain</h2>
+    <div className="sg-prose cx-note"><p>Terrain steers which resources are nearby, how far a settlement leans on imported food, and which calamity flavour it draws.</p></div>
+    <dl className="sg-fields cx-side">
+      {CD.terrain.map((t)=>(<div key={t.id}><dt>{t.id}</dt><dd>{t.reading}</dd></div>))}
+    </dl>
   </>;
 }
 
