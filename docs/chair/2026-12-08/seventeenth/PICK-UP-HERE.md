@@ -175,6 +175,13 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-DEFECTS D (T-38) | session_019yED1QeSiSax78CVTsdtY9, `lane/site-defects-d-2026-12-08` from 41a4751040: P39 alone |
 | JOINER 10 (T-38) | session_019yED1NDN3mvhk16gLt17Uv, `lane/fourth-join-2026-12-06` from 8558d1ead5 |
 | JOIN-RUNS 1 (T-38) | session_019yED1SEQugDrwbURaoHzWe, `lane/join-runs-2026-12-08` from 42626583b7: parts 2 and 3, first paint |
+| ENGINE CHECK 3, 4, 5 (T-39) | session_019yED1QsQ5bQf9Mfts8drnM, session_019yED1QftXtYoks9dh63s4Z, session_019yED1SoMYuDWfMb2vDf3AA: one guarantee each, `lane/engine-check-3`, `-4`, `-5-2026-12-08` from cc86fe3d01 |
+| FEED-CURE 10, 11 (T-39) | session_019yED1RdGobe1LpAB1mfcoD (the feed lane: pre-check, 7a, 7b); session_019yED1P8vfpSYScKTNpSW73 (`lane/feed-cure-d-2026-12-08`: 7d's measure) |
+| SERVER-VEIL 10, 11 (T-39) | session_019yED1SRfLGspLhRJBYeuPP (the server lane: unit H's new guarantee); session_019yED1NxNB7QRM18pEqTw1d (`lane/server-veil-h-2026-12-08`: H's measure) |
+| WORDS CHECK B2 (T-39) | session_019yED1RY2XqpwfcRw6c7HtB, `lane/words-check-b-2026-12-08` from d9e57a12a8 |
+| OWNER-LIST B (T-39) | session_019yED1QthimLtVVeSwnvbVe, `lane/owner-list-b-2026-12-08` from 7e8993ff8f |
+| REBUILD-GUARD 4, 5 (T-39) | session_019yED1QuGh6uX2JWQYZB4eK (the census lane: the floor's test); session_019yED1NDTkhy3hSkkWWJJXn (`lane/rebuild-hues-2026-12-08`: the hues) |
+| TYPE-FLOOR 1 (T-39) | to seat when `prompts/START-TYPE-FLOOR-1.txt` is pushed: wave 2, on 42626583b7, `lane/type-floor-2026-12-08` |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.

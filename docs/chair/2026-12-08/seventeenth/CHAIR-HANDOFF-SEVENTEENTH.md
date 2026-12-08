@@ -1240,3 +1240,44 @@ otherwise.
   - READING A SEAT'S COUNT, CHEAPER: `get_session` gives `external_metadata.context_usage.used_tokens` where the
     platform fills it, and the seat's cost; else `list_events`, kinds ["assistant"], limit 3. NEVER list every child
     session in one call: one such listing cost the chair several thousand tokens.
+- **T-39 THE SECOND BATCH SEATED; WAVE 2 OF THE REBUILD BRIEFED (written 19:08 UTC).**
+  - SEATED 19:02 to 19:05 UTC, one unit a seat (T-36):
+    ENGINE CHECK 3 (session_019yED1QsQ5bQf9Mfts8drnM, `lane/engine-check-3-2026-12-08`): the rest of guarantee 1 (F6,
+    F7's forge, F10, F15; the account that holds custom content from before its door closed, with its re-roll and
+    its edit; the byte comparison of a birth by such an account against one that holds none; every refusal by name
+    with what is written and counted). ENGINE CHECK 4 (session_019yED1QftXtYoks9dh63s4Z,
+    `lane/engine-check-4-2026-12-08`): guarantee 2, clause by clause. ENGINE CHECK 5
+    (session_019yED1SoMYuDWfMb2vDf3AA, `lane/engine-check-5-2026-12-08`): guarantee 3 and the list of helper modules
+    that ship. All three are cut from the second reader's tip cc86fe3d01 and make the two ruled resolutions of T-32.
+    BANKED WITH THE DOORS' DEBTS, not read for this release: what a campaign's content review says, once the custom
+    content door is open again, of a town born while it was closed.
+    FEED-CURE 10 (session_019yED1RdGobe1LpAB1mfcoD, the feed lane from 2b815846b4): the pre-check, unit 7a, unit 7b.
+    7a's FORM IS RULED IN ADVANCE: on the owner's full share the number rule does not descend into the list of a
+    face's positions; on the veiled road that owner-only key leaves the served record and the face is the one the
+    page at rest prints. FEED-CURE 11 (session_019yED1P8vfpSYScKTNpSW73, `lane/feed-cure-d-2026-12-08`): unit 7d's
+    measure, STATE only.
+    SERVER-VEIL 10 (session_019yED1SRfLGspLhRJBYeuPP, the server lane from 1f6f38b342): unit H's new guarantee
+    (T-38), built in migration 217 in place and in its client twin; applying a migration stays the owner's.
+    SERVER-VEIL 11 (session_019yED1NxNB7QRM18pEqTw1d, `lane/server-veil-h-2026-12-08`): unit H's measure on records
+    that hold a capture of a hidden power, STATE only; the chair rules the matcher on its table.
+    WORDS CHECK B2 (session_019yED1RY2XqpwfcRw6c7HtB, the reader's branch from d9e57a12a8): the 27 rows, parts 3
+    and 4, the retirement of the two pages, part 5; it closes the lane B's read whole.
+    OWNER-LIST B (session_019yED1QthimLtVVeSwnvbVe, `lane/owner-list-b-2026-12-08` from 7e8993ff8f): the owner's
+    veto document for the words lane B, by `prompts/START-OWNER-LIST.txt`. The legal pages' sentences are a part of
+    their own, from the site's ground lane.
+    REBUILD-GUARD 4 (session_019yED1QuGh6uX2JWQYZB4eK, the census lane from 7283492efd): the classes of T-38 written
+    into the census tool; the test that holds the type floor; Create's 74 small runs at 390 laid to their source.
+    REBUILD-GUARD 5 (session_019yED1NDTkhy3hSkkWWJJXn, `lane/rebuild-hues-2026-12-08`): the count of what each hue is
+    used to mean (the start file's part 2), with a copy of the census tool.
+  - WAVE 2, THE TYPE FLOOR, IS BRIEFED: `prompts/START-TYPE-FLOOR-1.txt`. Its guarantee: at desk width no working
+    text of an open page is set under 14 px and no mark under 12; at 390 wide every page is, to the pixel, what it
+    was. HOW IT RUNS: part 0 is a measure (the sizes as they are set; how the phone's floors are held; the smallest
+    mechanism; THE TABLE FOR THE OWNER, old beside new, in a visitor's words; what would break; the pins), and the
+    seat stops for the chair's ruling; part 1 is the roadmap's sample for this wave, a Compendium entry with its
+    hub; part 2, the rest of the site, is a successor's, AFTER THE OWNER HAS SEEN THE SAMPLE. THE SIZES ARE HIS
+    SIGNING: the wave is built on its lane and joins nothing until he has signed the table on the sample. No stored
+    picture is re-recorded by a seat. The dossier's own files and the engine's are not touched (the roadmap).
+  - THE REBUILD'S LINE FROM HERE: wave 2's part 0 now; wave 3 (one meaning for each hue) is briefed on REBUILD-GUARD
+    5's tables; wave 4's legal pages are on the ground lane (SITE-GROUND 2 closing, a successor for the layout); the
+    briefs of the page lanes (waves 4 to 9) are written when wave 2's mechanism is ruled, so that each page is
+    composed once.
