@@ -1,4 +1,4 @@
-SITE-PAGE LANDING BUILT 9ad81c362 (SITE-PAGE LANDING 5, 2026-12-08; the join 36da4bddd merged; one red of the merge awaits the chair: section 1 of LANDING 5)
+SITE-PAGE LANDING BUILT 9ad81c362 (SITE-PAGE LANDING 5, 2026-12-08; the join 36da4bddd merged; the merge's one red, the phone census's floor, ruled by the chair the owner's figure: LANDING 5's last section)
 
 Base: `git rev-parse HEAD` at seating = ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 (the join `lane/fourth-join-2026-12-06`, JOINER 11 CLOSED). Branch `lane/site-page-landing-2026-12-08`.
 
@@ -1247,6 +1247,10 @@ THE FIGURES THAT MOVED:
 | the landing's height at 1440 (the proof tool) | 9,074 px | 9,312 px |
 | the scroll proof at 1440, worst run: raster ms a frame; share dropped after the 4th frame | base 1.101; 0.41% | tip 1.026; 0.40% |
 
-FOR THE CHAIR, OPEN: `phoneChromeFloor.census` "the walk is live" reads 1,985 sub-floor sizes on the merge against its floor of 2,000 (the lane's tip 2,000, the join 2,005): the merge's own red, not moved by this seat (section 1 above).
+THE KILL LIST'S CEILING BANKED AT THE MERGE: borderRadius 64 (this lane) and 77 (the join) to 59, the merged tree's count (82 less the Guide's 5 and the landing's 18).
+
+THE PHONE CENSUS'S FLOOR (the chair's ruling, 2026-12-08 23:39 UTC: not moved by this seat, does not hold the close, the owner's figure to sign at the final tree). `phoneChromeFloor.census`, "the walk is live", requires at least 2,000 sub-floor font sizes judged. Measured: the common ancestor of the lane and the join (be48e037e) 2,020; the lane's tip 2,000 (the landing removed 20); the join's tip 2,005 (the join's lanes removed 15); the merge 1,985 (both: 35 removed). Its comment reads "never relaxed to admit a budget"; the count falls because pages rebuilt take their small sizes away, and it can only fall further as more pages are rebuilt.
+
+FOR THE JOINER, one line: from the day this lane is joined, `phoneChromeFloor.census` "the walk is live" is red on the join (1,985 against 2,000), and that floor is the owner's figure, not a lane's.
 
 SITE-PAGE LANDING BUILT 9ad81c362
