@@ -1,4 +1,4 @@
-SITE-PAGE GALLERY 3 STOP <the Gallery's list, (e) the proof tool: one difference not ruled>. `git rev-parse HEAD` at the seat's start: 8517b0723d1c25e8efb27044f05385f52f596cde (2026-12-08)
+SITE-PAGE GALLERY 4 IN HAND <(c') merged; (d') next>. `git rev-parse HEAD` at the seat's start: 24be3e1791ca5a5477122a2c968f7e04598a5d74 (2026-12-08)
 BASE ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 (the join `lane/fourth-join-2026-12-06`; `git rev-parse HEAD` at the seat's start, 2026-12-08)
 
 # SITE-PAGE GALLERY: STATE
@@ -454,3 +454,35 @@ it; passes at no more than twice the base's worst share and raster a frame no mo
 shorter than two screens held against `/terms` and `/pricing` in the same run; counts beside every share); print;
 then (f): the pictures out in a commit of their own, the gathered veto rows (wave 7) and moved figures, close
 `SITE-PAGE GALLERY 4 BUILT <sha>`.
+
+## SITE-PAGE GALLERY 4
+
+Seat: SITE-PAGE GALLERY 4, this lane's one writer, from 24be3e179 (2026-12-08 22:44 UTC). Units in order: (c') the join
+merged first, (d') the span the chair ruled (CHOICE (1)), (e) every proof on that tip, (f) the close. No other word and
+no layout of the predecessors' is changed.
+
+THE CHAIR'S RULING ON GALLERY 3's CHOICE (2026-12-08, the seating prompt, point 3), recorded whole: CHOICE (1). A value
+outside the vocabulary is cased on the card as the base cased it. In the facts line of `GalleryListCard.jsx`, a tier
+or a terrain that has no label prints through `.gx-cap` (as the tick boxes, the applied line and the tags); a value
+that has a label prints its label to the character, unwrapped. The fixture's line reads "Town, River, 141 pop."; its
+only difference from the base is the ruled commas (G3). The veto row is corrected: "River Valley" is `riverside`'s
+label alone.
+
+### (c') THE JOIN MERGED: BUILT
+
+- MERGED: `lane/fourth-join-2026-12-06` at c9d474ebd5e625547bc32a77dddbab1dc85182e4 (57 commits past 741fe2e3c0: About
+  and the Roadmap, the ground's unit 1b and closing STATE, lane C's cure, the Guide at d9f1f9137, the Hall at
+  84055aa23), the merge 227bb84314eb73a135fc66728ecaf4d33c102d8d. What the join holds is read by ancestry:
+  `git merge-base --is-ancestor c9d474ebd5 227bb84314` HELD.
+- TWO CONFLICTS, both shared lines, no word judged: `src/config/pageBackgrounds.js` (`WASH_NAMES` now
+  `['terms', 'privacy', 'first-hundred', 'about', 'roadmap', 'guide', 'gallery']`; `VIEW_GROUNDS` keeps the join's
+  `first-hundred` and `about-guide` entries beside the gallery's scoped entry) and `tests/design/siteGrammarSheet.test.js`
+  (the Gallery's step-6 arm and the Guide's step-6 arm, both kept whole, one after the other).
+  `node scripts/generate-wash-outlines.mjs` wrote the seven outlines, `wash-gallery.css` unchanged (seed 11246);
+  `--check` OK, 7 outlines.
+- THE RECIPE'S TESTS by name (`sh scripts/gate-tail.sh npx vitest run` `viewGrounds`, `pageBackgrounds`, `washOutlines`,
+  `washWrapper`, `siteGrammarSheet`, `viewPages`, `viewPageGround`, `galleryListGuards`): at the merge 8 files, 429
+  passed, 2 skipped (`siteGrammarSheet`'s two build arms, no `dist`), exit 0 (`viewPages` 284, `galleryListGuards` 37,
+  `siteGrammarSheet` 17, `viewPageGround` 12). At the join c9d474ebd5 (its own checkout; `galleryListGuards` is not
+  there): 7 files, 390 passed, 2 skipped, exit 0. Green alike.
+
