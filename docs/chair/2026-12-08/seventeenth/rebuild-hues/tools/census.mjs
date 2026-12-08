@@ -762,7 +762,128 @@ function agreeHues(a, b) {
   return diffs ? 1 : 0;
 }
 
-async function hues() { return 0; }
+// ── hues: the tables ──
+
+const ROADMAP_COLOUR = 'ours, 9 text colours on the median page; 19 on the landing, 15 on Advanced, 24 to 28 on the two frames; class 1 alone, 7 (5 to 14); weighted 7; all alike 5.5 (roadmap 3.1, Colour, lines 364-367)';
+async function hues(runDir, o) {
+  const tree = resolve(o.tree || '.');
+  const tokens = await tokenMap(tree);
+  const R = readRun(runDir); const T = o.trace ? readRun(o.trace) : {};
+  for (const j of [...Object.values(R), ...Object.values(T)]) if (j.hues) nameUses(j.hues, tokens);
+  const order = (x, y) => (R[x].id === R[y].id ? R[y].width - R[x].width : PAGES.findIndex((p) => p.id === R[x].id) - PAGES.findIndex((p) => p.id === R[y].id));
+  const keys = Object.keys(R).filter((k) => R[k].hues).sort(order);
+  const ids = [...new Set(keys.map((k) => R[k].id))];
+  const off = (u) => RULED[u.fam] && !RULED[u.fam].includes(u.m);
+  const L = []; const fmt = (n) => (n ? String(n) : '·');
+  const esc = (x) => String(x).replace(/\|/g, '\\|');
+  const roleOf = (k) => (/^border|^hr/.test(k) ? 'border' : k);
+  L.push('# HUES: what each hue is used to mean (REBUILD-GUARD 5, part 2 of the census)', '');
+  L.push(`Written by \`tools/census.mjs hues\` from run \`${relative(process.cwd(), runDir)}\`${o.trace ? ` and trace \`${relative(process.cwd(), o.trace)}\`` : ''}. Do not edit by hand above the line "NOTES". The rule: \`STATE.md\` (this seat's reading of \`../rebuild-census/STATE.md\` part 2, with the chair's ruling). A USE is one colour on one element in one role (a run's text; each border side; a fill; and, the two additions the chair may strike, a gradient's stops and an svg shape's fill or stroke). Families by the token's name, else by OKLCH hue. THE ONE MEANING (item 7): gold, the main action; reds (oxblood), structure or danger; slate, the AI register; purple, paid or launch; green, success. Left out: ${Object.keys(LEFT_OUT).map((k) => `\`${k}\``).join(', ')} (the dossier, a shared settlement, Admin; as part 1).`, '');
+
+  // ── (c) FIRST: the table a builder works from ──
+  if (o.trace) {
+    const tk = Object.keys(T).filter((k) => T[k].hues);
+    const sites = new Map(); let untraced = 0; let total = 0;
+    const siteOf = (s) => (s.kind === 'inline' ? `${s.file || '?'}:${s.line || '?'}${s.set ? ` \`${s.set}\`` : ` (element; through a style object, \`${s.value}\`)`}`
+      : s.kind === 'css' ? `${s.file}:${s.line} \`${s.selector}\``
+        : s.kind === 'browser' ? `the browser's own \`${s.selector}\`` : s.kind === 'currentcolor' ? 'currentColor (a border with no colour of its own: the text colour)' : s.kind === 'default' ? 'the document default' : 'UNTRACED');
+    for (const k of tk) {
+      const t = T[k];
+      t.hues.uses.forEach((u, ui) => {
+        if (!off(u)) return;
+        total += 1;
+        const s = (t.sources || {})[ui] || { kind: 'untraced' };
+        if (s.kind === 'untraced') untraced += 1;
+        const site = siteOf(s);
+        if (!sites.has(site)) sites.set(site, { n: 0, fam: {}, tok: {}, m: {}, role: {}, pages: new Set(), dossier: isDossierFile(s.file), file: s.file || `(${s.kind})` });
+        const e = sites.get(site); e.n += 1; e.pages.add(t.id);
+        for (const [f, v] of [['fam', u.fam], ['tok', u.tok || u.key], ['m', u.m], ['role', roleOf(u.k)]]) e[f][v] = (e[f][v] || 0) + 1;
+      });
+    }
+    const list = [...sites.entries()].sort((a, b) => b[1].n - a[1].n);
+    const top = (obj, n = 3) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n).map(([x, v]) => `${x} ${v}`).join(', ');
+    L.push('## (c) BY SOURCE: every use of a ruled hue whose meaning by the rule is not that hue\'s one meaning (1440)', '');
+    L.push(`From the trace (dev servers, the same pages and states, 1440 only). ${total} such uses on ${tk.length} pages, at ${list.length} source sites; untraced: ${untraced}. Each row: where the colour is set (\`inline\`: the line of the property in the element's style, or the element's line when it comes through a style object; a CSS rule by its sheet and line; \`currentColor\`: a border that takes the text colour), the family, today's token or literal, the meanings the rule gives it, the role, the count, the pages. A source in the dossier's own directories is marked and is outside the count's pages by construction (it prints here inside a page that is counted).`, '');
+    L.push('| # | where the colour is set | family | token or literal | meaning by the rule | role | uses | pages |', '|---|---|---|---|---|---|---|---|');
+    list.forEach(([site, e], i) => L.push(`| ${i + 1} | ${esc(site)}${e.dossier ? ' (DOSSIER)' : ''} | ${top(e.fam)} | ${esc(top(e.tok))} | ${top(e.m, 4)} | ${top(e.role)} | ${e.n} | ${[...e.pages].slice(0, 5).join(', ')}${e.pages.size > 5 ? ` and ${e.pages.size - 5} more` : ''} |`));
+    L.push('');
+    // by file
+    const files = new Map(); for (const [, e] of list) files.set(e.file, (files.get(e.file) || 0) + e.n);
+    L.push('By file (the same uses):', '', '| file | uses |', '|---|---|');
+    for (const [f, n] of [...files.entries()].sort((a, b) => b[1] - a[1])) L.push(`| ${esc(f)} | ${n} |`);
+    L.push('');
+    // trace beside production
+    const agreeRows = tk.map((k) => [k, R[k] ? R[k].hues.uses.filter(off).length : null, T[k].hues.uses.filter(off).length]);
+    const diff = agreeRows.filter(([, a, b]) => a !== b);
+    L.push(`The trace beside the production run, uses outside the one meaning at 1440: ${agreeRows.length - diff.length} of ${agreeRows.length} pages equal.${diff.length ? ` Differing: ${diff.map(([k, a, b]) => `${k} ${a} vs ${b}`).join('; ')}.` : ''}`, '');
+  }
+
+  // ── (a) per page ──
+  L.push('## (a) Each page: different text colours, uses, and the main action the rule took', '', `Text colours: the different colours of every visible run (any family, neutral included; alpha kept). The roadmap: ${ROADMAP_COLOUR}. "outside": uses of a ruled family (gold, reds, green, purple, slate) not in its one meaning. "unruled": uses in blue, lavender, pink, amber. The main action: the label of the control the rule took (the largest filled control in <main>, or in an open dialog); two where two tie.`, '');
+  L.push('| page | text colours 1440 | 390 | uses 1440 | hued | outside | unruled | the main action at 1440 | at 390 |', '|---|---|---|---|---|---|---|---|---|');
+  const tc = [];
+  const ma = (j) => (j && j.hues.mainAction.length ? j.hues.mainAction.map((x) => `"${esc(x.label || `(${x.tag}, no text)`)}"${x.scope === 'dialog' ? ' (dialog)' : ''}`).join(' and ') : 'none');
+  for (const id of ids) {
+    const d = R[`${id}@1440`]; const m = R[`${id}@390`];
+    const n = (j) => (j ? new Set(j.hues.uses.filter((u) => u.k === 'text').map((u) => u.key)).size : 0);
+    const du = d ? d.hues.uses : [];
+    tc.push(n(d));
+    L.push(`| ${id} | ${n(d)} | ${n(m)} | ${du.length} | ${du.filter((u) => u.fam !== 'neutral').length} | ${fmt(du.filter(off).length)} | ${fmt(du.filter((u) => ['blue', 'lavender', 'pink', 'amber'].includes(u.fam)).length)} | ${ma(d)} | ${ma(m)} |`);
+  }
+  const s = [...tc].sort((x, y) => x - y);
+  L.push('', `At 1440: ${s[0]} to ${s[s.length - 1]} text colours a page, median ${s[Math.floor(s.length / 2)]} (${s.length} pages). Most: ${ids.map((id, i) => [id, tc[i]]).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([id, v]) => `${id} ${v}`).join('; ')}.`, '');
+
+  // ── (b) each family, every meaning ──
+  L.push('## (b) Each family: every meaning it carries today, with counts', '', 'Uses on every page counted together; each cell: uses at 1440 / at 390, and (in brackets) pages at 1440 where it occurs. The cell in **bold** is the family\'s one meaning by item 7.', '');
+  const fams = HUE_ORDER.filter((f) => f !== 'unparsed');
+  L.push(`| family | ${MEANINGS.map((m) => MEANING_NAME[m]).join(' | ')} | all | in its one meaning |`, `|---|${MEANINGS.map(() => '---|').join('')}---|---|`);
+  const cell = {}; const pages = {};
+  for (const k of keys) { const j = R[k]; for (const u of j.hues.uses) { const c = `${u.fam}|${u.m}|${j.width}`; cell[c] = (cell[c] || 0) + 1; if (j.width === 1440) { pages[`${u.fam}|${u.m}`] = pages[`${u.fam}|${u.m}`] || new Set(); pages[`${u.fam}|${u.m}`].add(j.id); } } }
+  const famTot = {};
+  for (const f of fams) {
+    const row = MEANINGS.map((m) => { const a = cell[`${f}|${m}|1440`] || 0; const b = cell[`${f}|${m}|390`] || 0; const txt = a || b ? `${a} / ${b} (${pages[`${f}|${m}`] ? pages[`${f}|${m}`].size : 0})` : '·'; return RULED[f] && RULED[f].includes(m) ? `**${txt}**` : txt; });
+    const all = MEANINGS.reduce((acc, m) => acc + (cell[`${f}|${m}|1440`] || 0), 0);
+    const inOne = RULED[f] ? RULED[f].reduce((acc, m) => acc + (cell[`${f}|${m}|1440`] || 0), 0) : null;
+    famTot[f] = { all, inOne };
+    L.push(`| ${f} | ${row.join(' | ')} | ${all} | ${inOne === null ? (f === 'neutral' ? 'not ruled' : 'none (no meaning under item 7)') : `${inOne} (${all ? Math.round((100 * inOne) / all) : 0}%)`} |`);
+  }
+  L.push('');
+  L.push('The same at 1440, by role (text, border, fill, and the two additions):', '', `| family | ${['text', 'border', 'fill', 'gradient', 'svg'].join(' | ')} |`, '|---|---|---|---|---|---|');
+  for (const f of fams) { const c = {}; for (const k of keys) if (R[k].width === 1440) for (const u of R[k].hues.uses) if (u.fam === f) c[roleOf(u.k)] = (c[roleOf(u.k)] || 0) + 1; L.push(`| ${f} | ${['text', 'border', 'fill', 'gradient', 'svg'].map((r) => fmt(c[r])).join(' | ')} |`); }
+  L.push('');
+  L.push('Each family\'s tokens and literals at 1440 (the ten most used):', '', '| family | tokens and literals, uses |', '|---|---|');
+  for (const f of fams.filter((x) => x !== 'neutral')) { const c = {}; for (const k of keys) if (R[k].width === 1440) for (const u of R[k].hues.uses) if (u.fam === f) c[u.tok || u.key] = (c[u.tok || u.key] || 0) + 1; L.push(`| ${f} | ${esc(Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t, v]) => `\`${t}\` ${v}`).join(', '))} |`); }
+  L.push('');
+
+  // ── (d) the families item 7 has no meaning for: every use, by source ──
+  if (o.trace) {
+    L.push('## (d) Blue, lavender, pink and amber today (1440, by source)', '', 'Item 7 gives these families no meaning; the roadmap (371) says lavender, light blue, pink and the browser\'s own blue leave. Every use at 1440, by the line that sets it. The roadmap\'s own list, and where the sliders\' hues and the tier names\' inks stand, follow under NOTES.', '');
+    const sites = new Map();
+    for (const k of Object.keys(T).filter((x) => T[x].hues)) {
+      const t = T[k];
+      t.hues.uses.forEach((u, ui) => {
+        if (!['blue', 'lavender', 'pink', 'amber'].includes(u.fam)) return;
+        const sx = (t.sources || {})[ui] || { kind: 'untraced' };
+        const site = sx.kind === 'inline' ? `${sx.file || '?'}:${sx.line || '?'}${sx.set ? ` \`${sx.set}\`` : ' (element)'}` : sx.kind === 'css' ? `${sx.file}:${sx.line} \`${sx.selector}\`` : sx.kind === 'browser' ? `the browser's own \`${sx.selector}\`` : sx.kind;
+        const key = `${u.fam}|${site}`;
+        if (!sites.has(key)) sites.set(key, { fam: u.fam, site, n: 0, tok: {}, m: {}, pages: new Set() });
+        const e = sites.get(key); e.n += 1; e.pages.add(t.id); e.tok[u.tok || u.key] = (e.tok[u.tok || u.key] || 0) + 1; e.m[u.m] = (e.m[u.m] || 0) + 1;
+      });
+    }
+    const top = (obj, n = 3) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n).map(([x, v]) => `${x} ${v}`).join(', ');
+    L.push('| family | where the colour is set | token or literal | meaning by the rule | uses | pages |', '|---|---|---|---|---|---|');
+    for (const e of [...sites.values()].sort((a, b) => (a.fam === b.fam ? b.n - a.n : HUE_ORDER.indexOf(a.fam) - HUE_ORDER.indexOf(b.fam)))) L.push(`| ${e.fam} | ${esc(e.site)} | ${esc(top(e.tok))} | ${top(e.m, 4)} | ${e.n} | ${[...e.pages].slice(0, 5).join(', ')}${e.pages.size > 5 ? ` and ${e.pages.size - 5} more` : ''} |`);
+    L.push('');
+  }
+  L.push('---', '', 'NOTES', '');
+  for (const f of (o.append ? String(o.append).split(',') : [])) L.push(readFileSync(f, 'utf8'), '');
+  writeFileSync(o.md, L.join('\n'));
+  log(`wrote ${o.md}`);
+  const summary = {};
+  for (const f of Object.keys(RULED)) summary[f] = famTot[f];
+  log(JSON.stringify(summary));
+  return 0;
+}
 
 function parseArgs(argv) {
   const a = { _: [] };
