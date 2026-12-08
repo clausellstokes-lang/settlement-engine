@@ -75,7 +75,7 @@ read a0dd8fba2 right after (this unit's commit, made while that push's hook ran)
 | the entries | 17 `check_caught_planted` entries after #193, generated from FEED-CURE 8's `tools/wPlants.json` (the control, plant null, is not an entry). Bodies in bash `$'...'` quoting, round-tripped against the JSON: 17 of 17 byte for byte (CONFIRMED). Each check narrowed to the arm its form proves: (g) `-t listed` for #194-#196; (d) `-t producer` for #197-#200; (f) `-t census` for #201-#210. Labels `feed-cure-8/...` (the seat that proved them, as #183's carry `feed-cure-4/`) |
 | the manifest | 17 meta rows `meta:feed-cure-8-w-194` .. `-210` added after #193's; `tools/manifestRead.mjs diff a0dd8fba2^` (FEED-CURE 8's): ADDED rows only; `uncoveredBaseline` 186, unmoved (CONFIRMED) |
 | the manifest test | 9 of 10: the label join green with the 17 rows; the totality arm red on the same two files only (the figures lane's) (CONFIRMED) |
-| each run once | `tools/sweepOne.mjs` over the 17 labels, in a scratch worktree at 5ede0c7b2: STARTED 18:24 UTC, NOT FINISHED when the seat closed (the run is slow beside a push hook); its result goes to the chair by message if it ends before this seat does, else item 0 below runs it again |
+| each run once | `tools/sweepOne.mjs` over the 17 labels, in a scratch worktree at 5ede0c7b2: **17 CAUGHT, 0 MISSED/BROKEN, exit 0**; the scratch clean after (CONFIRMED; ended after 18:40 UTC) |
 
 ## THE PRE-CHECK: NOT RUN (LEFT)
 A scratch worktree merged 5ede0c7b2 into the join at 1aeee92d6a (its tip at 18:24 UTC): four conflict hunks, all appends on
@@ -90,7 +90,7 @@ run on it: the seat closed at the chair's word first. DISCLOSED: that scratch me
 Base: this branch's tip. Set up: `npm ci`. Tools: FEED-CURE 8's `docs/chair/2026-12-05/sixteenth/feed-cure-8/tools/`
 (`sweepOne.mjs`, `manifestRead.mjs`, `wPlants.json`) and this seat's `tools/ptMoveProof.mjs`.
 
-0. If the line below does not say 17 CAUGHT, run the 17 entries once first:
+0. DONE (17 CAUGHT, above). To re-run them:
    `node docs/chair/2026-12-05/sixteenth/feed-cure-8/tools/sweepOne.mjs --list | grep feed-cure-8/` for the labels, then
    `sweepOne.mjs "<label>" ...` over them, in a scratch worktree (planted files must not meet a push's hook).
 1. THE PRE-CHECK (point 5 of the seat's prompt): in a scratch worktree, `git fetch origin lane/fourth-join-2026-12-06`,
