@@ -78,10 +78,32 @@ CONFIRMED by reading their walks: NONE of the three reads a stylesheet. `tests/l
 (part 1) holds both new stylesheets to the same law: no rounded corner, no shadow, no colour that is not a token, no
 `!important`, every selector under its root class.
 
-## PART 1: THE GRAMMAR'S STYLESHEET
+## PART 1: THE GRAMMAR'S STYLESHEET (BUILT)
 
-(see below once built)
+- GUARD FIRST, CONFIRMED RED: `tests/design/siteGrammarSheet.test.js` before the sheet existed: 4 failed (exists; the
+  laws; the three widths; device 1 without paper), its 3 control arms green (the checker binds on control strings).
+- `src/styles/siteGrammar.css`: the sample's `site-grammar.css`, every rule under `.sg` (the sample's `.sg-sheet`,
+  `.sg-label` etc. are now `.sg .sg-sheet`, `.sg .sg-label`), every value a token by `var()` with NO fallback literal,
+  no `!important`. Device 1: the sheet keeps its box (1040 / 666) and padding, no `background`, no `border`; the
+  sample's `main#main-content:has(> .sg) { padding: 0 !important }` is gone (main's padding belongs to the wash, part 2).
+  The three widths are three named values on `.sg`: `--sg-sheet-work: 1040px`, `--sg-sheet-read: 666px`,
+  `--sg-read: 34.5rem` (552 px). CONFIRMED GREEN: 7 passed, 3 skipped (the wash's arm and the two build arms wait for
+  their files).
+- WHERE THE SHEET DIFFERS FROM THE SAMPLE, by the chair's rules for the product (FOR THE CHAIR TO SEE):
+  1. the gold and plain buttons (`.sg-btn`, device 7) have NO CORNER: the sample kept Button.jsx's 4 px, and the guard
+     allows no `border-radius` but 0. A page lane that needs the product's own button uses `Button.jsx`;
+  2. the "?" mark (`.sg-q`, device 8) is not redrawn: its ring rests on legacy CARD #FFFBF5, which has no CSS token;
+     the product's `InfoPill.jsx` draws it;
+  3. links are `.sg a:not(.sg-btn)` so the button's colours win by specificity, not by `!important`;
+  4. `.sg-vh` (visually hidden) and the reduced-motion rule lose their `!important`; the specimen's label is dropped.
+- THREE PLANTS, CONFIRMED, each red and restored byte for byte (sha256 `56a98216aa0f1b57...` before and after, by
+  `tools/plant.mjs`): (1) `border-radius: 4px` on `.sg .sg-cards` -> "rounded"; (2) `--sg-sheet-read: 708px` -> the
+  widths arm; (3) an appended `.sg-note { color: #4A3B22; font-size: 13px !important; }` -> `!important`, selector
+  outside `.sg`, colour literal, text under 14 px.
+- Commands: `npx vitest run tests/design/siteGrammarSheet.test.js`;
+  `node docs/chair/2026-12-08/seventeenth/site-ground/tools/plant.mjs <file> <test> <find> <replace>`.
 
 ## NEXT STEP
 
-Part 1: the guard `tests/design/siteGrammarSheet.test.js` red first, then `src/styles/siteGrammar.css`, three plants.
+Part 2: the wash (generator with `--check` and its test; `siteWash.css`; the config; `App.jsx` two places; the
+off-paper tool; print; the cost; a production build).
