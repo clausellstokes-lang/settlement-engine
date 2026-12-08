@@ -322,6 +322,47 @@ scopedEnv.test('rate: no limiter key holds the address (IPv4 and IPv6); two addr
   assertEquals(perMinute[0], `engm:u:ip:${ADDR_CALLER_HASH}`);
 });
 
+// A CALLER WITH NO ACCOUNT IS COUNTED ONCE (ENGINE-CURE 4, unit C): an IPv4 caller by its address, as
+// before; an IPv6 caller by its network, the first 64 bits, whatever form the address is written in;
+// an IPv4 address written inside an IPv6 one by that IPv4 address. An absent or malformed value as before.
+scopedEnv.test('rate: seven addresses of one IPv6 network, in any written form, share one bucket; the seventh is refused', async () => {
+  const network = ['2001:db8:1:2::1', '2001:db8:1:2::2', '2001:0db8:0001:0002:0000:0000:0000:0003', '2001:DB8:1:2::4',
+    '2001:db8:1:2:ffff:ffff:ffff:fffe', '2001:db8:1:2:0:0:0:6', '2001:db8:1:2::7'];
+  const { admin, statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': network[i] }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys.length, 1);
+  assert(HASHED_IP_KEY.test(keys[0]), keys[0]);
+  // The cost log counts the same caller, by the limiter key's own 16 hex.
+  assertEquals([...new Set(admin.inserts.map((x) => (x.row.props as Record<string, unknown>).caller_hash))], [keys[0].slice(-16)]);
+});
+
+scopedEnv.test('rate: two IPv6 networks hold two buckets', async () => {
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': i % 2 ? `2001:db8:1:3::${i + 1}` : `2001:db8:1:2::${i + 1}` }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 200]);
+  assertEquals(keys.length, 2);
+});
+
+scopedEnv.test('rate: an IPv4 caller is counted as before, by its own address', async () => {
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': i % 2 ? '203.0.113.8' : '203.0.113.7' }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 200]);
+  assertEquals(keys.length, 2);
+  assert(keys.includes(`engm:u:ip:${ADDR_CALLER_HASH}`));
+});
+
+scopedEnv.test('rate: an IPv4 address written inside an IPv6 one is counted with its IPv4 form', async () => {
+  const forms = ['203.0.113.7', '::ffff:203.0.113.7', '::FFFF:cb00:7107', '0:0:0:0:0:ffff:203.0.113.7', '203.0.113.7', '::ffff:cb00:7107', '203.0.113.7'];
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': forms[i] }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, [`engm:u:ip:${ADDR_CALLER_HASH}`]);
+});
+
+scopedEnv.test('rate: an absent or malformed value answers as before (a zone, brackets, a port among them)', async () => {
+  const malformed = ['fe80::1%eth0', '[2001:db8:1:2::1]', '203.0.113.7:443', '[2001:db8:1:2::1]:443', '', '', '2001:db8:1:2::1/64'];
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': malformed[i] }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, ['engm:u:ip:0.0.0.0']);
+});
+
 scopedEnv.test('rate: the signed-in key is as it was, whatever the address headers say', async () => {
   const admin = makeAdmin({ users: { 'jwt-u1': 'user-1' }, roles: { 'user-1': 'user' } });
   const res = await handleEngineGenerate(

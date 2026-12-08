@@ -479,3 +479,100 @@ No test file added (the anchor and sovereignty walkers are not moved by this uni
 A re-roll that fails because the server faltered or the connection dropped now reads "Reroll failed / The forge
 could not reroll that section, so the settlement is unchanged. Try once more." It read "Forge unreachable / The
 forge could not be reached, so no settlement was made. Check your connection, then forge again."
+
+## ENGINE-CURE 4 — UNIT B: THE REFUSALS BEFORE THE CALLER IS IDENTIFIED — `ENGINE-CURE 4 STOP B` (nothing built)
+
+### The measure (CONFIRMED)
+Client: `tools/refusalsBeforeIdentity.measure.mjs` (the transport's own typed rejection from the function's own
+status and body; the real generation lane; the store's own `regenSection`, the switch on). Server: the real
+handler through the repository's loader with a recording double (ENGINE CHECK 4's tool, run from scratch, not
+committed).
+| Refusal (server: status, body) | Forge says (notice; the hero's line) | Each re-roll says | Written | Counted |
+|---|---|---|---|---|
+| a session that is no longer the account's (401 `session_superseded`) | "Generation failed / The forge stalled before your settlement took shape. Try once more." (both) | "Reroll failed / … Try once more." (npcs and history) | nothing to the town or either save; the function writes one cost-log row (outcome refused) | no: the limiter is not reached |
+| an account that is not active (403) | the same | the same | the same | no |
+The advice to try again is false in both: a retry meets the same refusal.
+
+### What the product already says (by search of `src/copy/en.js` and the sign-in family)
+- A superseded session: ONE sentence, not in the copy file but in `src/components/SessionEvictedBanner.jsx`
+  (raised by `authSlice.js :: evictSession`): "Signed out because your account signed in on another device. Your
+  work is saved. Sign in again to continue."
+- An account that is not active: NO sentence for it. Nearest: `account.referralInactive` ("Referrals need an
+  active account, so this one was not recorded."); `auth` confirmation `expired` ("… If your account is not
+  active yet, request a fresh link.", which is of an unconfirmed address, not a closed account); the rubric "Not
+  this account" (`refusals.staffOnly`, of the admin panel).
+STOPPED by the seating message's rule (no new word): the candidates went to the chair by message, old beside new.
+
+### THE CHAIR'S RULING ON B (by message, received 20:09 UTC): BOTH HALVES TO BE BUILT, EACH A COMMIT OF ITS OWN
+- B1, a session that is no longer the account's: by the existing `authSlice.js :: evictSession`, no new word. THE
+  GUARANTEE: when the server refuses because another device holds the account's session, the device is signed out
+  and the banner says why; no sentence tells the person to try again. Taken ONLY on the refusal's own marker in its
+  body (`session_superseded`), never on the status alone: a 401 without it prints what it prints today (an arm holds
+  that). Red first, by execution, on each road that calls the function (generate, regenSection both sections,
+  derive). ONE MEASURE MORE, by execution: with an UNSAVED draft on the page when `evictSession` runs, what is on the
+  page after the person signs in again. If the draft does not survive, change no word and nothing of the eviction:
+  list it for the owner as an existing sentence ("Your work is saved.") untrue in that case.
+- B2, an inactive account: rubric "Account not active"; the forge: "The forge needs an active account, so no
+  settlement was made."; the re-roll: "The forge needs an active account, so the settlement is unchanged." Only on
+  the refusal's own marker for an inactive account (the body `Account is not active`), never on 403 alone. If a
+  third road (derive) fits neither sentence, say so in one line before building; write no third. The keys in a block
+  of their own in `src/copy/en.js`, away from the forge's existing keys; named in STATE; checked against
+  WORDS-RULES.md; every census or pin that counts the strings file, by name, before and after (a figure that must
+  rise listed for the owner's signing). FOR THE OWNER'S VETO, wave 0: OLD "Generation failed / The forge stalled
+  before your settlement took shape. Try once more." and the re-roll's "Reroll failed / … Try once more."; NEW the
+  three above.
+- The chair asked for the sha after B1 and after B2.
+NOT BUILT BY THIS SEAT (its context line; see the close). Unit C follows.
+
+## ENGINE-CURE 4 — UNIT C: A CALLER WITH NO ACCOUNT IS COUNTED ONCE (ENGINE CHECK 4, clause (ii)) — ITS OWN COMMIT
+
+THIS UNIT CHANGES WHO SHARES A LIMIT; the owner is told by the chair and may strike it whole (this commit alone).
+The particulars of the reader's finding went by message (rule 13); this section says the forms and the guarantee.
+
+### The measure, before any change (CONFIRMED; the real handler through the repository's loader, a recording double)
+THE ONE PLACE THE KEY IS MADE: `index.ts :: addressIdentity` (`ip:` and the keyed hash of the address; the shared
+sentinel stays the literal `ip:0.0.0.0`), fed `callerIp = edgeClientIp(req)` (`_shared/requestMeta.ts`: the edge
+header `cf-connecting-ip` only, held to an IPv4 or IPv6 shape, else the sentinel).
+| The edge header holds | Today |
+|---|---|
+| an IPv4 address | its own key |
+| an IPv6 address, compressed | its own key |
+| the same IPv6 address expanded with leading zeros; the same in upper case | each its OWN key (one address, three keys) |
+| an IPv4 address written inside an IPv6 one (`::ffff:` dotted, or in hex) | its own key, apart from the IPv4 form's |
+| `::` and a dotted IPv4 tail (the deprecated compatible form) | its own key |
+| a zone suffix; brackets; an IPv4 address with a port; brackets with a port; empty; absent | the shared bucket |
+THE OTHER READERS OF THE CALLER'S ADDRESS in the function: (1) the cost log (`logGeneration`: `caller_hash` is the
+keyed hash of `ip:` and the same `callerIp`, so it equals the limiter key's 16 hex); (2) the bot guard
+(`requestMeta.ts :: readRequestMeta`, its own read of the edge header, then the first `x-forwarded-for` entry, then
+`x-real-ip`), whose 403 prints the address masked (`log.ts :: maskIp`: IPv4 to the /24, IPv6 to three groups):
+UNCHANGED by this unit. Nothing else in the function reads it.
+
+### The guarantee and the cure (BUILT)
+`index.ts :: countedAddress` (exported), applied once where the address is read: `callerIp =
+countedAddress(edgeClientIp(req))`, so the limiter key AND the cost log's `caller_hash` follow it and stay the same
+16 hex (the header's own claim). An IPv4 address is itself (its key and caller_hash unchanged: pinned by the arm
+that holds the base's value). An IPv6 address is its network, the first 64 bits, written one way
+(`<g0>:<g1>:<g2>:<g3>::/64`, lower-case hex, no leading zeros), whatever form the edge wrote it in. An address in
+`::ffff:0:0/96` is its IPv4 address. The sentinel is itself. `edgeClientIp` is UNCHANGED: what was malformed
+stays malformed (the shared bucket). NOT taken as IPv4: the deprecated compatible form (`::a.b.c.d`) and the
+translation prefix `64:ff9b::/96` are counted by their /64 like any IPv6 address (the guarantee names one form;
+naming the others is the chair's). Nothing kept holds a raw address, as before. The header (lines 63-69 and the
+cost-log paragraph) now says so.
+
+### Proofs (CONFIRMED) — `tests/build/engineGenerateCallerBucket.test.js` (extended; no new file)
+| Arm | Base 1050feee45 | Tip | E-29 |
+|---|---|---|---|
+| seven addresses of one IPv6 network, in mixed written forms, share one bucket: 6 served, the 7th 429; the cost log one caller_hash, the key's own | red (7 served) | green | red |
+| two IPv6 networks hold two buckets | red (seven keys) | green | red |
+| an IPv4 caller is counted as before: by its own address, the base's pinned hash | green (a guard) | green | green |
+| an IPv4 address written inside an IPv6 one (dotted, hex, upper case, uncompressed) is counted with its IPv4 form | red (7 served) | green | red |
+| an absent or malformed value answers as before (a zone, brackets, a port, a prefix length, empty, absent): the shared bucket | green (a guard) | green | green |
+| MOVED, NOT LOOSENED: "no key the limiter is called with holds the address…", its IPv6 line expected the hash of the whole address; it now expects the hash of the address as counted (`COUNTED`), every other line unchanged | red | green | red |
+THE DENO ARMS beside them (`supabase/functions/engine-generate/index.test.ts`, five, the same titles under `rate:`),
+EXECUTED as ENGINE-CURE 3 executed its own (deno 2.9.6 from the npm package in scratch, OUTSIDE the repository;
+`deno test --allow-env --allow-net --no-check --frozen`, CI's own): at the tip 40 passed, 0 failed (35 before + 5);
+the same test file against the base's `index.ts` (a scratch worktree at 1050feee45, outside the tree): 37 passed, 3
+failed (the seven-addresses, two-networks and IPv4-inside arms; the two guards green).
+E-29 (`tools/plants-ec4.mjs`): the cure undone (the whole address again); reds the four arms marked; restored,
+sha256 equal.
+NO EDGE BUNDLE REBUILT (W-138): the committed engine bundle differs from `index.ts` until the joiner rebuilds it.

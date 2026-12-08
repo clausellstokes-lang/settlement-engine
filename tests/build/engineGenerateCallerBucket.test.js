@@ -24,6 +24,8 @@ const ENV = { SUPABASE_URL: 'https://stub.supabase.co', SUPABASE_SERVICE_ROLE_KE
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const ADDR = '203.0.113.7';
 const ADDR_V6 = '2001:db8::7';
+/** Each address as the function counts it (ENGINE-CURE 4, unit C): IPv4 itself; IPv6 its first 64 bits. */
+const COUNTED = { [ADDR]: ADDR, [ADDR_V6]: '2001:db8:0:0::/64' };
 /**
  * The cost log's caller_hash for ADDR under SERVICE_KEY, read from the handler at the base the
  * cure was cut from (d96fd003fa), before any change: the admin line joins on this value.
@@ -146,7 +148,9 @@ describe('engine-generate counts a caller with no account by the edge-set addres
         // Keyed: not a plain digest anyone could recompute from the address alone.
         expect(hash).not.toBe(createHash('sha256').update(addr).digest('hex').slice(0, 16));
         expect(hash).not.toBe(createHash('sha256').update(`ip:${addr}`).digest('hex').slice(0, 16));
-        expect(hash).toBe(keyedHash(`ip:${addr}`));
+        // The keyed hash of the address AS COUNTED: an IPv4 address itself, an IPv6 address's
+        // network (ENGINE-CURE 4, unit C).
+        expect(hash).toBe(keyedHash(`ip:${COUNTED[addr]}`));
       }
     }
   }, 240_000);
@@ -185,5 +189,56 @@ describe('engine-generate counts a caller with no account by the edge-set addres
     // anchored: the row is live, its caller_hash pinned to the base's value just above.
     expect(JSON.stringify(admin.inserts[0])).not.toContain(ADDR);
     expect(admin.rpcCalls.map((c) => c.p_key)).toEqual([`engm:u:ip:${ADDR_CALLER_HASH_AT_BASE}`, `engd:u:ip:${ADDR_CALLER_HASH_AT_BASE}`]);
+  }, 240_000);
+  // ── A CALLER WITH NO ACCOUNT IS COUNTED ONCE (ENGINE-CURE 4, unit C; ENGINE CHECK 4, clause (ii)) ──
+  // An IPv4 caller by its address, as before; an IPv6 caller by its network, the first 64 bits of
+  // its address, whatever form the address is written in; an IPv4 address written inside an IPv6
+  // one by that IPv4 address. The key is made from that as before (`ip:` and the keyed hash), and
+  // the cost log's caller_hash is the same 16 hex. An absent or malformed value answers as before.
+  it('seven addresses of one IPv6 network, in any written form, share one bucket: the seventh in a minute is refused', async () => {
+    const network = [
+      '2001:db8:1:2::1', '2001:db8:1:2::2', '2001:0db8:0001:0002:0000:0000:0000:0003', '2001:DB8:1:2::4',
+      '2001:db8:1:2:ffff:ffff:ffff:fffe', '2001:db8:1:2:0:0:0:6', '2001:db8:1:2::7',
+    ];
+    const admin = makeAdmin();
+    const statuses = await sevenCalls(admin, (i) => ({ 'cf-connecting-ip': network[i] }));
+    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+    expect(perMinuteKeys(admin)).toEqual([`engm:u:ip:${keyedHash('ip:2001:db8:1:2::/64')}`]);
+    // The cost log counts the same caller: one caller_hash, the limiter key's own 16 hex.
+    expect(new Set(admin.inserts.map((row) => row.props.caller_hash))).toEqual(new Set([keyedHash('ip:2001:db8:1:2::/64')]));
+  }, 240_000);
+
+  it('two IPv6 networks hold two buckets', async () => {
+    const admin = makeAdmin();
+    const statuses = await sevenCalls(admin, (i) => ({ 'cf-connecting-ip': i % 2 ? `2001:db8:1:3::${i + 1}` : `2001:db8:1:2::${i + 1}` }));
+    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 200]);
+    expect(new Set(perMinuteKeys(admin))).toEqual(new Set([
+      `engm:u:ip:${keyedHash('ip:2001:db8:1:2::/64')}`, `engm:u:ip:${keyedHash('ip:2001:db8:1:3::/64')}`,
+    ]));
+  }, 240_000);
+
+  it('an IPv4 caller is counted as before: by its own address, two addresses two buckets', async () => {
+    const admin = makeAdmin();
+    const statuses = await sevenCalls(admin, (i) => ({ 'cf-connecting-ip': i % 2 ? '203.0.113.8' : ADDR }));
+    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 200]);
+    expect(new Set(perMinuteKeys(admin))).toEqual(new Set([
+      `engm:u:ip:${ADDR_CALLER_HASH_AT_BASE}`, `engm:u:ip:${keyedHash('ip:203.0.113.8')}`,
+    ]));
+  }, 240_000);
+
+  it('an IPv4 address written inside an IPv6 one is counted with its IPv4 form', async () => {
+    const forms = [ADDR, '::ffff:203.0.113.7', '::FFFF:cb00:7107', '0:0:0:0:0:ffff:203.0.113.7', ADDR, '::ffff:cb00:7107', ADDR];
+    const admin = makeAdmin();
+    const statuses = await sevenCalls(admin, (i) => ({ 'cf-connecting-ip': forms[i] }));
+    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+    expect(perMinuteKeys(admin)).toEqual([`engm:u:ip:${ADDR_CALLER_HASH_AT_BASE}`]);
+  }, 240_000);
+
+  it('an absent or malformed value answers as before: one shared bucket (a zone, brackets, a port among them)', async () => {
+    const malformed = ['fe80::1%eth0', '[2001:db8:1:2::1]', `${ADDR}:443`, '[2001:db8:1:2::1]:443', '', null, '2001:db8:1:2::1/64'];
+    const admin = makeAdmin();
+    const statuses = await sevenCalls(admin, (i) => (malformed[i] === null ? {} : { 'cf-connecting-ip': malformed[i] }));
+    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+    expect(perMinuteKeys(admin)).toEqual(['engm:u:ip:0.0.0.0']);
   }, 240_000);
 });

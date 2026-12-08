@@ -64,8 +64,10 @@
  * Anonymous callers are served (verify_jwt = false in supabase/config.toml): generation
  * spends no credits and touches no account row, so the rate guard is its only ceiling,
  * keyed per account when signed in and otherwise by `ip:` and the keyed hash of the edge-set
- * address (`_shared/requestMeta.ts :: edgeClientIp`); a caller with no such address shares the
- * one literal `ip:0.0.0.0` bucket. The guard FAILS CLOSED (a limiter error is a 429), per
+ * address (`_shared/requestMeta.ts :: edgeClientIp`) AS COUNTED (`countedAddress`): an IPv4
+ * address itself, an IPv6 address its network (the first 64 bits), an IPv4 address written
+ * inside an IPv6 one its IPv4 address; a caller with no such address shares the one literal
+ * `ip:0.0.0.0` bucket. The guard FAILS CLOSED (a limiter error is a 429), per
  * `_shared/rateLimit.ts`.
  *
  * THE COST LOG (ENGINE-5 unit 4). Every METERED call — generate, derive, regenSection, from
@@ -73,8 +75,9 @@
  * own name, `src/lib/analyticsEvents.js`, through the edge bundle): props { op, outcome
  * ('ok' | 'failed' | 'rate_limited' | 'refused'), duration_ms (from the request's arrival),
  * engine_version, caller ('account' | 'ip'), caller_hash, staff }. caller_hash is a keyed
- * HMAC-SHA-256 of the account id or the IP, 16 hex: the table's contract is that an IP is never
- * stored, and `actor_id` is the pseudonymous actor spine, not an account, so it stays null. A
+ * HMAC-SHA-256 of the account id or the address as counted, 16 hex: the table's contract is
+ * that an IP is never stored, and `actor_id` is the pseudonymous actor spine, not an account,
+ * so it stays null. A
  * stepMeta call and a shape refusal are not logged (no account, no generation). A call the rate
  * guard refuses writes at most one row per limiter key per limiter window (`firstRefusalInWindow`).
  * A log failure is
@@ -261,9 +264,52 @@ async function callerHash(identity: string): Promise<string> {
 }
 
 /**
+ * THE ADDRESS A CALLER WITH NO ACCOUNT IS COUNTED BY (ENGINE-CURE 4, unit C): counted once.
+ * An IPv4 address is itself, as before. An IPv6 address is its network, the first 64 bits,
+ * written one way whatever way the edge wrote it (`<g0>:<g1>:<g2>:<g3>::/64`, lower-case hex,
+ * no leading zeros). An IPv4 address written inside an IPv6 one (`::ffff:0:0/96`, dotted or in
+ * hex) is its IPv4 address. The shared sentinel stays itself. `edgeClientIp` has already held
+ * the value to an address's shape, so anything else is the sentinel.
+ */
+export function countedAddress(ip: string): string {
+  if (ip === UNKNOWN_CLIENT_IP || !ip.includes(':')) return ip;
+  const groups = ipv6Groups(ip);
+  if (!groups) return UNKNOWN_CLIENT_IP;
+  if (groups.slice(0, 5).every((g) => g === 0) && groups[5] === 0xffff) {
+    return [groups[6] >> 8, groups[6] & 0xff, groups[7] >> 8, groups[7] & 0xff].join('.');
+  }
+  return `${groups.slice(0, 4).map((g) => g.toString(16)).join(':')}::/64`;
+}
+
+/** The eight 16-bit groups of an IPv6 address of `edgeClientIp`'s shape (an IPv4 tail allowed), or null. */
+function ipv6Groups(ip: string): number[] | null {
+  let text = ip;
+  const tail: number[] = [];
+  const last = text.slice(text.lastIndexOf(':') + 1);
+  if (last.includes('.')) {
+    const o = last.split('.').map(Number);
+    if (o.length !== 4 || o.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return null;
+    tail.push((o[0] << 8) | o[1], (o[2] << 8) | o[3]);
+    const head = text.slice(0, text.lastIndexOf(':') + 1); // ends '::' or one ':' to drop
+    text = head.endsWith('::') ? head : head.slice(0, -1);
+  }
+  const halves = text.split('::');
+  if (halves.length > 2) return null;
+  const part = (h: string) => (h === '' ? [] : h.split(':').map((g) => parseInt(g, 16)));
+  const head = part(halves[0]);
+  const rest = halves.length === 2 ? part(halves[1]) : [];
+  const want = 8 - tail.length;
+  const fill = halves.length === 2 ? want - head.length - rest.length : 0;
+  const groups = [...head, ...new Array(Math.max(0, fill)).fill(0), ...rest, ...tail];
+  if (groups.length !== 8 || groups.some((g) => !Number.isInteger(g) || g < 0 || g > 0xffff)) return null;
+  return groups;
+}
+
+/**
  * The rate guard's identity for a caller with no account: `ip:` and the keyed hash of the
- * edge-set address (the same 16 hex the cost log writes as caller_hash), so the limiter's key
- * holds no address. The shared sentinel stays the literal `ip:0.0.0.0`: one bucket.
+ * edge-set address AS COUNTED (`countedAddress`; the same 16 hex the cost log writes as
+ * caller_hash), so the limiter's key holds no address. The shared sentinel stays the literal
+ * `ip:0.0.0.0`: one bucket.
  */
 async function addressIdentity(ip: string): Promise<string> {
   return ip === UNKNOWN_CLIENT_IP ? `ip:${UNKNOWN_CLIENT_IP}` : `ip:${await callerHash(`ip:${ip}`)}`;
@@ -353,8 +399,9 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
 
   const guard = botGuard(req, FN);
   if (guard.reject) return guard.reject;
-  /** The edge-set address alone, for the rate guard and the cost log (never a caller's own header). */
-  const callerIp = edgeClientIp(req);
+  /** The edge-set address alone (never a caller's own header), AS COUNTED (`countedAddress`), for
+   *  the rate guard and the cost log. */
+  const callerIp = countedAddress(edgeClientIp(req));
 
   // ── Body: capped, parsed, shaped ───────────────────────────────────────────────────
   // The larger cap is read first (no body exceeds it); a `generate` body is then held to its

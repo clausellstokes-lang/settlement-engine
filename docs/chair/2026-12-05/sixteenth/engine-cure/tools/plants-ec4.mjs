@@ -13,6 +13,8 @@ import { spawnSync } from 'node:child_process';
 
 const MAP = 'src/lib/engineRefusal.js';
 const SAID = 'tests/lib/engineRemoteRegenSectionSaid.test.js';
+const FN = 'supabase/functions/engine-generate/index.ts';
+const BUCKET = 'tests/build/engineGenerateCallerBucket.test.js';
 
 const PLANTS = [
   {
@@ -20,6 +22,12 @@ const PLANTS = [
     from: '  if (own && !GENERATION_ONLY_REASONS.has(own.reason)) return own;',
     to: '  if (own) return own;',
     tests: [SAID],
+  },
+  {
+    id: 'E-29', what: 'unit C: a caller with no account is counted by its whole address again', file: FN,
+    from: '  const callerIp = countedAddress(edgeClientIp(req));',
+    to: '  const callerIp = edgeClientIp(req);',
+    tests: [BUCKET],
   },
 ];
 
