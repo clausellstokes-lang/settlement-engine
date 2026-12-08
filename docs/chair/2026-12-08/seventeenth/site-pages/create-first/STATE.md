@@ -1,9 +1,14 @@
 # SITE-PAGE CREATE FIRST: STATE (seat 2 started at `git rev-parse HEAD` = 8954094bcf296899358dcafa58042a8903d5a4ac; base `be48e037e3faa304a1d468331358c342d1ddeec4`)
 
-SEAT 2 (SITE-PAGE CREATE FIRST 2, 2026-12-08 from 22:07 UTC): the join merged first (25593112d2, bd50d18cc HELD by
-ancestry; the merge fe923b10cc); unit (D) built. Seat 1 closed `STOP (D)` after (A), (B), (C).
+CLOSED `SITE-PAGE CREATE-FIRST STOP proofs` by seat 2 at its context line (2026-12-08, about 23:20 UTC), as the chair's
+22:40 message allows. BUILT AND PUSHED by seat 2: (D), (E1), (E2), (E3), (F), the chair's correction of the picture
+(a8e454026), the pictures (19c5cc3e5, sent; the first set 110c09b00 is superseded). NOT DONE: the proofs on the
+corrected tree, the pictures' removal, the close. A successor starts from the RESUME PLAN below.
+SEAT 2's merges of the join: 25593112d2 at fe923b10cc (bd50d18cc HELD by ancestry), then its new tip 069debb206 at
+f86847db28 (the Guide; `WASH_NAMES` and `VIEW_GROUNDS` taken whole, nothing of this lane's in them; the outline
+generator's `--check` green).
 
-THE GROUND, HELD (asked of the chair 2026-12-08 about 22:15 UTC, no answer yet): the chair's item 4 lists the page
+THE GROUND, HELD (asked of the chair about 22:15 UTC; ANSWERED 22:17: `first` is listed nowhere on the ground): the chair's item 4 lists the page
 `first` in `VIEW_GROUNDS.generate.pages`; any line there puts the first screen ON THE WASH (the veil and the paper's
 outline), against the sixteenth chair's ruling 4 on Create ("it stays a full painting"), this file's "A FULL PAINTING"
 and the recipe's item 7(b). NO LINE IS ADDED; the first screen stands on today's ground. If the chair names an outline
@@ -122,8 +127,10 @@ reads nothing else of the store, brings its own `.sg` root and both stylesheets 
 `src/styles/foundingWorldsCards.css`, every selector under `.sg`). Drawn in the grammar: a working sheet with the house
 hairline on the CARD surface (inline, ruling 5: never bare on the painting); `sg-head` with the h2 "Founding Worlds" and
 the lead as `sg-deck`; the RefusalNotice under the lead; `sg-cards` (three across, one at 900 px and under), each an
-`sg-card` with the picture as a SQUARE plate in the house ring (no fixed height: no page reserves this strip; the
-landing's SAMPLE_PLATE_H is the old component's), the h3 name, "tier · terrain" capitalised by class, the teaser, the
+`sg-card` with the picture as THE OLD STRIP in the house ring (the chair, 22:40 UTC, correcting "square" to square
+corners: the card's full width at FoundingWorlds.jsx's SAMPLE_PLATE_IMAGE_H, cover, the same crop; the new file holds
+the constant and `tests/components/foundingWorldsCardsPlate.test.jsx` holds it equal to the old file's, read from its
+source, at 1440 and at 390: 2 of 3 red on the 1:1 tree, green after; the 1:1 rule planted back: 2 red), the h3 name, "tier · terrain" capitalised by class, the teaser, the
 tags as a list, and "Visit <name>" ("Visiting…" while busy) in the PLAIN face (Button `variant="secondary"`) at the
 card's foot. Every word is the old component's, to the character. `generate/FoundingWorlds.jsx` is unchanged byte for
 byte (the landing keeps it; the guards' markup files equal).
@@ -154,7 +161,7 @@ HOW ANOTHER PAGE MOUNTS THE CARDS (the empty Gallery, the landing's commons):
 3. It is its own `.sg` root with its own room (`.sg.sg-fw`): do not wrap it in another `.sg`; on a wash it may drop the
    inline CARD only by a ruling (ruling 5 holds it on a painting).
 4. Add the mount to `CARD_MOUNTS` in `tests/components/createFirstScreen.guards.test.jsx` (the act held on it).
-5. The landing reserves the old strip's height (SAMPLE_PLATE_H, 120 px pictures): measure the square plates and move the reserve with it.
+5. The landing's reserve (SAMPLE_PLATE_H) need not move: the picture is the old strip's height (the chair, 22:40 UTC).
 
 ## THE CUTS, ONE GOLD ACTION, THE GAUGE (units E and F), BY EXECUTION
 
@@ -198,21 +205,58 @@ F and E move it no further.
 | A visitor's footnote | "Free anonymous generations are capped at town size. Sign in to push further. Sign in ." | "Free anonymous generations are capped at town size. Sign in to push further." (the header's "Sign in" stays) |
 | The sample towns' "Visit <name>" (three) | gold | plain |
 | The interrupted save's "Restore" | gold | plain, told by ink and weight |
-| The sample towns' cards | stacked plates, 120 px pictures | three cards in the grammar on one paper, square pictures |
+| The sample towns' cards | plates bare on the painting | three cards in the grammar on one sheet of paper, today's picture strip |
+| The first screen's length | 1188 px at 1440, 2329 at 390 | 1453 at 1440, 2532 at 390 (the grammar's type and room) |
 | The size gauge at 390 (a member) | six names on one line, figures wrapping | names alternate on two lines under a gold leader, nothing wraps |
 | At the day's cap | "Create free account →" | the same, the screen's one gold action; the cap's button keeps its arrow |
 
 ## FOR THE OWNER'S SIGNING
 
-None yet.
+`tests/components/phoneChromeFloor.census.test.js`, the row `/create`: recorded 624, the base 625 (red already), the
+tip 622, and `ruled` 5 to 4 (unit D: the old cards' inline sizes left Create; the new cards set theirs by class, 14 px
+and up). Not re-recorded: the figure is the owner's to sign.
 
 ## REDS AT THE BASE THAT ARE NOT MINE (same at base and tip, said once)
 
 `tests/components/phoneChromeFloor.census.test.js` (/create floored 624 to 625, /settlements 869 to 870),
 `tests/lint/observedShapeReaders.walker.test.js` (2 arms: reads 2198 against 2197), `tests/lint/writerReach.walker.test.js`
 (stressTypes on _config). Compared failure text base beside tip: identical.
+Seat 2 adds: `tests/lint/sovereigntyLightingContract.walker.test.js`'s arm "THE CENSUS IS AN ASSERTION" (red at
+fe923b10cc and on the tip alike); the phone census's rows for /about/guide, /roadmap, /terms, /privacy, /refunds,
+/about/what-this-is, /account, /gallery, /realm, /map, /settlements (the join's, unchanged by this lane).
 
-## RESUME PLAN (from this file alone; the branch tip is 5a115e8ff or later)
+## THE PROOFS SO FAR (ON THE 1:1 TREE dbcc8089f, BEFORE THE CORRECTION: A REFERENCE, NOT THE PROOF)
+
+The proof tool, fe923b10cc beside dbcc8089f, 150 page-widths: 130 equal to the pixel (the landing, create-basic,
+create-advanced, create-made among them); the 20 that moved are all /create's first screen: create, create-anon-cap,
+create-member, create-member-back, and auth-modal, account-menu, palette, feedback, surveyor (overlays on /create) and
+not-found (/no-such-page draws the first screen under its notice), each at 1440 and 390. Words: a visitor 169 to 167,
+at the cap 258 to 256, a member 168 to 168. contrast.test.js and pageClashCensus.walker green.
+SCROLL (scrollCost.mjs, 3 runs, worst share, max raster a frame; dropped/frames per run), same served builds:
+/create 1440 base 9.09% 21.3 ms (3/33, 1/33, 1/33), tip 15.48% 21.0 ms (13/84, 12/84, 12/84); /create 390 base 0.00%
+5.2 ms (0/153 x3), tip 0.00% 5.1 ms (0/246 x3); /terms 1440 base 6.17% 21.7 ms (2, 20, 2 of 324), tip 27.47% 29.5 ms
+(38, 89, 4 of 324); /pricing 1440 base 9.26% 19.1 ms (4, 8, 25 of 270), tip 2.22% 18.1 ms (3, 1, 6 of 270); /terms
+390 0.43% / 0.22%; /pricing 390 0.39% / 0.59%. /terms and /pricing are unchanged pages: their spread (6% to 27%) is
+the run's noise. Read by the rule: /create at 1440 is under two screens on the base (1188 of 900), so it is held
+against the worse of /terms and /pricing in the same run (27.47%): 15.48% passes; at 390 0.00% beside 0.00% passes.
+THESE ARE ON THE 1:1 TREE: retake them on the corrected tree.
+
+## RESUME PLAN (from this file alone; the branch tip is 19c5cc3e5 or later)
+
+0. SET UP: `npm ci`; a base worktree at fe923b10cc (`git worktree add --detach ../base fe923b10cc`, node_modules
+   linked); `T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs`.
+1. THE PROOFS ON THE CORRECTED TREE: `node $T build --tree ../base --work <pb> && node $T take ...` and the same for
+   the tip, `node $T compare <run-base> <run-tip> --md <proof.md>`: expect the same 130 equal and only the first
+   screen's 20 moved. Scroll: serve both e2e builds, `site-ground/tools/scrollCost.mjs --route /create|/terms|/pricing
+   --width 1440|390 --runs 3`, read by the share rule above, counts and frames beside every share.
+2. Merge the join again if it moved (step 9: keep every lane's `WASH_NAMES`/`VIEW_GROUNDS` lines; this lane adds
+   none), the gates by name again (the list in units D, E, F above, the recipe's step 7, viewPages, viewPageGround).
+3. Remove the pictures in a commit of their own (`git rm -r .../create-first/pictures`), STATE current, close
+   `SITE-PAGE CREATE-FIRST BUILT <sha>` and report to the chair (session_019yED1SKqbHW8cJMgVvEVp3): the sha first, at
+   most twelve lines, what a visitor now sees, then the rows for the owner's veto.
+
+## THE OLDER RESUME PLAN (seat 1's; steps 1 to 4 are DONE, kept for the record)
+
 
 0. SET UP. `git checkout lane/site-page-create-first-2026-12-08 && npm ci`. A base worktree:
    `git worktree add --detach ../base be48e037e3 && ln -s ../settlement-engine/node_modules ../base/node_modules`. The
