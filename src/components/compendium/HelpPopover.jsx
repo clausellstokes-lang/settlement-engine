@@ -23,6 +23,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FS, ELEV, PARCH_100, INK, BODY, GOLD, GOLD_DEEP, GOLD_TXT, sans, serif_ } from '../theme.js';
 import Button from '../primitives/Button.jsx';
+import { HelpMark } from '../primitives/InfoPill.jsx';
 import { flag } from '../../lib/flags.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
 import { whisperById } from '../../domain/display/guidanceRegistry.js';
@@ -38,6 +39,7 @@ function topicKeys(topic) {
 export default function HelpPopover({ topic, label = 'Help' }) {
   const enabled = flag('compendiumInlineHelp');
   const [open, setOpen] = useState(false);
+  const [hot, setHot] = useState(false);
   const ref = useRef(null);
 
   // Close on outside click + Esc
@@ -78,9 +80,14 @@ export default function HelpPopover({ topic, label = 'Help' }) {
         onClick={handleToggle}
         aria-label={`${label}: ${title || topic}`}
         aria-expanded={open}
-        style={{ minWidth: 0, padding: '0 6px', fontWeight: 800, color: GOLD_TXT /* the mark's ink: the ruled gold-800 */ }}
+        onMouseEnter={() => setHot(true)}
+        onMouseLeave={() => setHot(false)}
+        // THE ONE DRAWING (shared controls, unit 2): the square is HelpMark's, drawn inside the
+        // Button, which keeps its own box (its hit area: 32 px high at a desk, 44 at 390), its
+        // act and its name; the Button adds no ground of its own, at rest or under the pointer.
+        style={{ minWidth: 0, padding: 0, color: GOLD_TXT, '--sf-btn-hover-bg': 'transparent' }}
       >
-        ?
+        <HelpMark hot={hot} />
       </Button>
       {open && (
         <div
