@@ -1,0 +1,184 @@
+file	side+line	source line
+public/sitemap.xml	-130	<url>
+public/sitemap.xml	-134	</url>
+public/sitemap.xml	-135	<url>
+public/sitemap.xml	-139	</url>
+src/components/auth/AuthPanel.jsx	+52	/**
+src/components/auth/AuthPanel.jsx	+53	* The site's own line for a failed sign-in (the words ruling RULED-3, 1.3, row S34).
+src/components/auth/AuthPanel.jsx	+54	* The sign-in service's message never prints: a wrong password, too many attempts
+src/components/auth/AuthPanel.jsx	+55	* and no network each take the line the copy file already holds for them, and any
+src/components/auth/AuthPanel.jsx	+56	* other failure takes the catch site's own written fallback. No new words.
+src/components/auth/AuthPanel.jsx	+57	* Held by tests/ui/authPanelSignInErrorWords.test.jsx.
+src/components/auth/AuthPanel.jsx	+58	*
+src/components/auth/AuthPanel.jsx	+59	* @param {any} e the rejection from the store's sign-in action
+src/components/auth/AuthPanel.jsx	+60	* @param {string} fallbackKey the copy key for a failure of no known kind
+src/components/auth/AuthPanel.jsx	+61	* @returns {string}
+src/components/auth/AuthPanel.jsx	+62	*/
+src/components/auth/AuthPanel.jsx	+63	function signInErrorLine(e, fallbackKey) {
+src/components/auth/AuthPanel.jsx	+67	// An unconfirmed address is told so (T-29): by the service's code; by its message only when no code came.
+src/components/auth/AuthPanel.jsx	+71	return t(fallbackKey);
+src/components/auth/AuthPanel.jsx	+72	}
+src/components/auth/SignInPage.jsx	-87	// Two subordinate cross-links: the primary path stays the in-card CTA.
+src/components/auth/SignInPage.jsx	-88	// The direct "Forgot your password?" link (P8) makes reset a visible
+src/components/auth/SignInPage.jsx	-89	// first click on the page, instead of burying it behind the More-options
+src/components/auth/SignInPage.jsx	-90	// → password-method disclosure dance.
+src/components/auth/SignInPage.jsx	-101	<FooterLink
+src/components/auth/SignInPage.jsx	+87	// One subordinate cross-link: the primary path stays the in-card CTA.
+src/components/auth/SignInPage.jsx	+88	// The footer's "Forgot your password?" is gone (the words ruling RULED-3,
+src/components/auth/SignInPage.jsx	+89	// row S13): the panel above already prints "Forgot password?" as its own
+src/components/auth/SignInPage.jsx	+90	// control on this page, so the page offered reset twice.
+src/components/founders/FoundersHallPage.jsx	-104	const [chairs, setChairs] = useState([]);
+src/components/founders/FoundersHallPage.jsx	-121	const roll = useMemo(() => buildHallRoll(chairs), [chairs]);
+src/components/founders/FoundersHallPage.jsx	-161	<div style={{ marginBottom: SP.lg }}><HallCounter count={count} /></div>
+src/components/founders/FoundersHallPage.jsx	-175	) : (
+src/components/founders/FoundersHallPage.jsx	-180	)}
+src/components/founders/FoundersHallPage.jsx	+104	// null until the server answers (RULED-4 HC4): with no answer the Hall cannot know
+src/components/founders/FoundersHallPage.jsx	+105	// how many chairs are held, so it prints no count and no empty line.
+src/components/founders/FoundersHallPage.jsx	+106	const [chairs, setChairs] = useState(null);
+src/components/founders/FoundersHallPage.jsx	+123	const answered = Array.isArray(chairs);
+src/components/founders/FoundersHallPage.jsx	+124	const roll = useMemo(() => buildHallRoll(chairs ?? []), [chairs]);
+src/components/founders/FoundersHallPage.jsx	+164	{answered && <div style={{ marginBottom: SP.lg }}><HallCounter count={count} /></div>}
+src/components/founders/FoundersHallPage.jsx	+178	) : answered ? (
+src/components/founders/FoundersHallPage.jsx	+182	) : null}
+src/components/howto/AboutManifesto.jsx	-33	GOLD, GOLD_TXT, INK, SECOND as SEC, MUTED as MUT, BORDER as BOR, CARD,
+src/components/howto/AboutManifesto.jsx	-85	// A covenant promise: what CANNOT happen, the mechanism that forbids it, and the
+src/components/howto/AboutManifesto.jsx	-86	// receipt a skeptic can open. The receipt is the load-bearing element.
+src/components/howto/AboutManifesto.jsx	-87	function Covenant({ claim, mechanism, receipt }) {
+src/components/howto/AboutManifesto.jsx	-88	const mobile = useIsMobile();
+src/components/howto/AboutManifesto.jsx	-89	return (
+src/components/howto/AboutManifesto.jsx	-92	<div style={{ fontFamily: serif_, fontSize: FS.md, fontWeight: 700, color: INK, marginBottom: 6 }}>{claim}</div>
+src/components/howto/AboutManifesto.jsx	-96	<p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.55, margin: 0, fontFamily: sans }}>{receipt}</p>
+src/components/howto/AboutManifesto.jsx	-97	</div>
+src/components/howto/AboutManifesto.jsx	-98	);
+src/components/howto/AboutManifesto.jsx	-99	}
+src/components/howto/AboutManifesto.jsx	-229	</Band>
+src/components/howto/AboutManifesto.jsx	-231	{/* ── BAND 3 · THE COVENANT ──────────────────────────────────────────── */}
+src/components/howto/AboutManifesto.jsx	-238	<Covenant
+src/components/howto/AboutManifesto.jsx	-242	/>
+src/components/howto/AboutManifesto.jsx	-243	<Covenant
+src/components/howto/AboutManifesto.jsx	-247	/>
+src/components/howto/AboutManifesto.jsx	-248	<Covenant
+src/components/howto/AboutManifesto.jsx	-252	/>
+src/components/howto/AboutManifesto.jsx	-253	<Covenant
+src/components/howto/AboutManifesto.jsx	-257	/>
+src/components/howto/AboutManifesto.jsx	-258	<Covenant
+src/components/howto/AboutManifesto.jsx	-262	/>
+src/components/howto/AboutManifesto.jsx	-263	<Covenant
+src/components/howto/AboutManifesto.jsx	-267	/>
+src/components/howto/AboutManifesto.jsx	+33	GOLD_TXT, INK, SECOND as SEC, MUTED as MUT, BORDER as BOR,
+src/components/howto/HandbookVoiced.jsx	-75	// from the plain original ("Most generators roll on a table…").
+src/components/howto/HandbookVoiced.jsx	+72	// from the plain original: the voiced essay's second sentence. Both registers now open on
+src/components/howto/HandbookVoiced.jsx	+73	// the same line ("The town is simulated, so each piece explains the others."), RULED-1 C1.
+src/components/howto/LivingWorldTab.jsx	-34	// pitched as premium. The lens line tailors the headline to the reader.
+src/components/howto/LivingWorldTab.jsx	-36	const mobile = useIsMobile();
+src/components/howto/LivingWorldTab.jsx	-37	const audience = useReaderAudience();
+src/components/howto/LivingWorldTab.jsx	-52	{lensLine}
+src/components/howto/LivingWorldTab.jsx	-53	</p>
+src/components/howto/LivingWorldTab.jsx	-73	</div>
+src/components/howto/LivingWorldTab.jsx	-128	{/* P7: this qualifier carries the reversibility promise — raised to FS.xs
+src/components/howto/LivingWorldTab.jsx	-129	and BODY (was 9px MUT, failing on both contrast and the small-text floor). */}
+src/components/howto/LivingWorldTab.jsx	-132	</div>
+src/components/howto/LivingWorldTab.jsx	+34	// The Cartographer price as the config holds it, never typed (RULED-3 VL11, SY1).
+src/components/howto/LivingWorldTab.jsx	+38	/** The ladder's printed figures, each from the config: the no-account size, the
+src/components/howto/LivingWorldTab.jsx	+39	*  dossier's PDF price and the Cartographer price (RULED-3 VL5, VL8, VL11). */
+src/components/howto/LivingWorldTab.jsx	+40	export const LADDER_VARS = Object.freeze({
+src/components/howto/LivingWorldTab.jsx	+41	size: ANON_MAX_SIZE_LABEL, dossierPrice: SINGLE_DOSSIER_PRICE, price: CARTOGRAPHER_PRICE,
+src/components/howto/LivingWorldTab.jsx	+42	});
+src/components/howto/LivingWorldTab.jsx	+45	// pitched as premium.
+src/components/howto/LivingWorldTab.jsx	+117	<span title={CARTOGRAPHER_GLOSS}
+src/components/howto/LivingWorldTab.jsx	+126	{coherence}
+src/components/howto/LivingWorldTab.jsx	+169	<span title={CARTOGRAPHER_GLOSS}
+src/components/legal/BountyPage.jsx	-1	/**
+src/components/legal/BountyPage.jsx	-2	* legal/BountyPage.jsx — R-9 THE CONTRADICTION BOUNTY (/bounty).
+src/components/legal/BountyPage.jsx	-3	*
+src/components/legal/BountyPage.jsx	-4	* The product's confidence, made a public invitation: every fact the world states
+src/components/legal/BountyPage.jsx	-5	* traces to a cause. If you ever find a receipt that does not trace — a claim the
+src/components/legal/BountyPage.jsx	-6	* world cannot back with its own history — tell us. A coherence bug turned into a
+src/components/legal/BountyPage.jsx	-7	* standing challenge. Carries the support-surface line (the single support address,
+src/components/legal/BountyPage.jsx	-8	* via copy/support.supportMailto — no PII scattered in the UI).
+src/components/legal/BountyPage.jsx	-9	*/
+src/components/legal/BountyPage.jsx	-16	const linkStyle = { color: GOLD_DEEP, fontFamily: sans, fontWeight: 600 };
+src/components/legal/BountyPage.jsx	-18	export default function BountyPage() {
+src/components/legal/BountyPage.jsx	-19	return (
+src/components/legal/BountyPage.jsx	-20	<Page max={PROSE_MAX}>
+src/components/legal/BountyPage.jsx	-21	<PageHeader
+src/components/legal/BountyPage.jsx	-25	/>
+src/components/legal/BountyPage.jsx	-34	</LegalSection>
+src/components/legal/BountyPage.jsx	-38	<LegalList items={[
+src/components/legal/BountyPage.jsx	-42	]} />
+src/components/legal/BountyPage.jsx	-46	</LegalSection>
+src/components/legal/BountyPage.jsx	-57	</LegalSection>
+src/components/legal/BountyPage.jsx	-62	</Page>
+src/components/legal/BountyPage.jsx	-63	);
+src/components/legal/BountyPage.jsx	-64	}
+src/components/legal/CovenantPage.jsx	-1	/**
+src/components/legal/CovenantPage.jsx	-2	* legal/CovenantPage.jsx — R-7 THE PORTABILITY COVENANT (/covenant).
+src/components/legal/CovenantPage.jsx	-3	*
+src/components/legal/CovenantPage.jsx	-4	* "Your world is yours." A public promise of local-first, export, and no lock-in
+src/components/legal/CovenantPage.jsx	-5	* — and CLAIMS-PARITY BINDING: every promise on this page is one the code already
+src/components/legal/CovenantPage.jsx	-6	* keeps. Each claim maps to a real capability (anchored + pinned in
+src/components/legal/CovenantPage.jsx	-7	* tests/components/covenantClaimsParity.test.js): generate without an account,
+src/components/legal/CovenantPage.jsx	-8	* export everything as JSON (lib/accountData.downloadAccountExport), import it
+src/components/legal/CovenantPage.jsx	-9	* back (importAccountData), bind a settlement to a PDF (pdf/SettlementPDF), and
+src/components/legal/CovenantPage.jsx	-10	* delete your data (requestAccountDeletion). If a capability is removed, the pin
+src/components/legal/CovenantPage.jsx	-11	* reddens — the covenant can never over-promise.
+src/components/legal/CovenantPage.jsx	-12	*/
+src/components/legal/CovenantPage.jsx	-18	const linkStyle = { color: GOLD_DEEP, fontFamily: sans, fontWeight: 600 };
+src/components/legal/CovenantPage.jsx	-20	export default function CovenantPage() {
+src/components/legal/CovenantPage.jsx	-21	return (
+src/components/legal/CovenantPage.jsx	-22	<Page max={PROSE_MAX}>
+src/components/legal/CovenantPage.jsx	-23	<PageHeader
+src/components/legal/CovenantPage.jsx	-27	/>
+src/components/legal/CovenantPage.jsx	-35	</LegalSection>
+src/components/legal/CovenantPage.jsx	-39	<LegalList items={[
+src/components/legal/CovenantPage.jsx	-43	]} />
+src/components/legal/CovenantPage.jsx	-44	</LegalSection>
+src/components/legal/CovenantPage.jsx	-51	</LegalSection>
+src/components/legal/CovenantPage.jsx	-60	</LegalSection>
+src/components/legal/CovenantPage.jsx	-65	</Page>
+src/components/legal/CovenantPage.jsx	-66	);
+src/components/legal/CovenantPage.jsx	-67	}
+src/copy/en.js	-731	lens: {
+src/copy/en.js	-735	},
+src/copy/en.js	+389	// A sign-in refused because the address is not yet confirmed (RULED-3 S34, T-29).
+src/copy/en.js	+732	// {size} and {price} print from the config (LivingWorldTab.jsx :: LADDER_VARS).
+src/lib/foundersHall.js	-194	* Fetch the held chairs. Never throws; returns [] on any failure so the Hall
+src/lib/foundersHall.js	-195	* always renders (fail-closed to the pre-launch state).
+src/lib/foundersHall.js	-201	* @returns {Promise<HallChair[]>}
+src/lib/foundersHall.js	-204	if (!isConfigured) return [];
+src/lib/foundersHall.js	-210	return [];
+src/lib/foundersHall.js	-212	if (!Array.isArray(data)) return [];
+src/lib/foundersHall.js	-216	return [];
+src/lib/foundersHall.js	+194	* Fetch the held chairs. Never throws. Returns the server's answer as an array
+src/lib/foundersHall.js	+195	* (empty when it answers that no chair is held), or null when there is no answer
+src/lib/foundersHall.js	+196	* (not configured, an error, a malformed reply): the Hall then prints no count and
+src/lib/foundersHall.js	+197	* no empty line, since it cannot know either (RULED-4 HC4), and still renders.
+src/lib/foundersHall.js	+203	* @returns {Promise<HallChair[]|null>}
+src/lib/foundersHall.js	+206	if (!isConfigured) return null;
+src/lib/foundersHall.js	+212	return null;
+src/lib/foundersHall.js	+214	if (!Array.isArray(data)) return null;
+src/lib/foundersHall.js	+218	return null;
+src/lib/routes.js	-125	// R-7/R-9 — the portability covenant + the contradiction bounty. Public +
+src/lib/routes.js	-126	// indexable trust pages (no top-nav, no guard); content is claims-parity-bound
+src/lib/routes.js	-127	// to real product capabilities (components/legal/*). NEITHER IS FOOTER-LINKED,
+src/lib/routes.js	-128	// and this line said both were until 2026-09-18, when they got the real doors it
+src/lib/routes.js	-129	// was describing: /covenant from the Terms "Your content" section and the About
+src/lib/routes.js	-130	// page's lock-in promise, /bounty from the covenant's no-lock-in section and the
+src/lib/routes.js	-131	// About page's closing invitation.
+src/lib/routes.js	+125	// RETIRED (the words rulings, RULED-4 1.2): the Portability Covenant and the
+src/lib/routes.js	+126	// Contradiction Bounty pages are gone. The paths stay so an old link lands:
+src/lib/routes.js	+127	// redirectForView forwards /covenant to the Privacy page (export and deletion)
+src/lib/routes.js	+128	// and /bounty to About (its close carries the bounty's one sentence). Each title
+src/lib/routes.js	+129	// is its destination's, for the one pre-redirect frame.
+src/lib/routes.js	+456	*   - covenant  → the retired Portability Covenant; the Privacy page states export
+src/lib/routes.js	+457	*                 and deletion (RULED-4 1.2).
+src/lib/routes.js	+458	*   - bounty    → the retired Contradiction Bounty; About's close carries its line.
+src/lib/seo.js	-102	// DEFAULT_DESCRIPTION, so sharing /covenant or /roadmap unfurled with the
+src/lib/seo.js	-103	// whole-product tagline. Copy is receipt-true to each page's actual content
+src/lib/seo.js	-104	// (the covenant/bounty pages are claims-parity-bound). Guarded by the
+src/lib/seo.js	-131	// not indexable content. covenant/bounty ARE public content (absent here).
+src/lib/seo.js	+102	// DEFAULT_DESCRIPTION, so sharing /roadmap unfurled with the
+src/lib/seo.js	+103	// whole-product tagline. Copy is receipt-true to each page's actual content.
+src/lib/seo.js	+104	// Guarded by the
+src/lib/seo.js	+129	// not indexable content.
+src/lib/seo.js	+139	// RULED-4 1.2: the retired Covenant and Bounty pages redirect (routes.js redirectForView).
