@@ -1,5 +1,31 @@
 # REBUILD-GUARD 2: STATE
 
+## REBUILD-GUARD 4 (the successor; the lane's one writer)
+
+STATE: base `7283492efd2b12667b21b0a61cf9133a01869725` (`git rev-parse HEAD` at seating, the tip of `lane/rebuild-census-2026-12-08`). Seated 2026-12-08 by the seventeenth chair. Work: part 3 (the test that holds wave 2), the wave-2 classes (T-38), and point 4 of the seating prompt (Create's small text on a phone). Part 2 (the hues) is another seat's. No product file is changed.
+
+### POINT 4: CREATE'S SMALL TEXT ON A PHONE (CONFIRMED, executed 2026-12-08 19:06 to 19:20 UTC on 7283492efd)
+
+THE TWO PHONE CENSUSES, run by name (`sh scripts/gate-tail.sh npx vitest run tests/components/publicChromeFloor.census.test.js tests/components/phoneChromeFloor.census.test.js`, exit 1):
+- `publicChromeFloor.census.test.js`: 12 of 12 green. Its roster holds 13 files (the bottom bar, the Create hero, the pricing page); its one ruled exception is the painted Sign In slip (`EXCEPTIONS`, §934.26).
+- `phoneChromeFloor.census.test.js`: 8 of 9 green; ONE RED, `each surface matches its registry row, and an owned surface may only shrink`: `/create floored 624 -> 625`, `/settlements 869 -> 870`, `/realm roots 2 -> 3, floored 496 -> 497`, `/map` the same, `/gallery floored 669 -> 670`. The red is on the base as seated (this lane changes no product file; the last product commit is `318729abc`, the fourth join S-0c); a floored site was added without its rows re-recorded. Not this seat's to repair; the chair's to route. Its `/create` row: `bare: 97, owner: 'lane 28 — the create page + the tier picker'` (bare sites the census sees and lets stand, may only fall).
+
+THE 74 RUNS, traced: `census.mjs trace --only create-basic,create-advanced --widths 390` (the dev servers; React's record of where each element was written). The trace found 31 and 43 runs under 12 px, the same as part 1's production count. Each source line was then put through the census's own scanner (`phoneFloorCensus.shared.mjs :: censusOfSource`) and the route closure (`tests/helpers/routeClosure.js :: routeClosures`).
+
+| component | the line that sets the size | px | runs (Basic + Advanced) | what holds it |
+|---|---|---|---|---|
+| generate/CharacterPresetCard.jsx | `:53` `CHIP_STYLE.fontSize: FS.xs`, passed as `style` to `primitives/Button`, whose `...style` (Button.jsx:202) comes AFTER its own `chromeFontSize(s.fontSize, isMobile)` (:195) and undoes the floor | 11 | 17 + 17 = 34 | NEITHER: a bare literal the route census sees inside its `/create` row (bare 97, owned); not in the public roster |
+| ConfigurationPanel.jsx | `:65` `Lbl`'s `base.fontSize: FS.xs` (rendered at :69 and :70) | 11 | 9 + 9 = 18 | NEITHER: bare, inside `/create`'s row. (This file is in part 1's dossier list, `census.mjs :: DOSSIER_FILES`, yet it draws Create's options before any settlement exists) |
+| generate/WizardCloseout.jsx | `:247` the fact chips' `fontSize: FS.xs` | 11 | 0 + 12 = 12 | NEITHER: bare, inside `/create`'s row |
+| ConfigurationPanel.jsx | `:390` `<p>` `FS.xxs` (the tradition's help line) | 10 | 1 + 1 = 2 | NEITHER: bare, inside `/create`'s row |
+| ConfigurationPanel.jsx | `:414` `<p>` `FS.xxs` (the tone's help line) | 10 | 1 + 1 = 2 | NEITHER: bare, inside `/create`'s row |
+| ConfigurationPanel.jsx | `:481` `<p>` `FS.xs` (the region's help line) | 11 | 1 + 1 = 2 | NEITHER: bare, inside `/create`'s row |
+| generate/CharacterPresetCard.jsx | `:165` `<p>` `FS.xs` (the card's help line) | 11 | 1 + 1 = 2 | NEITHER: bare, inside `/create`'s row |
+| AccountMenu.jsx (the shell) | `:382` `fontSize: nameSize`: the signed-in name in the painted slip, starting at `slipFont(layout.s)` (:254) and fitted down | 10 | 1 + 1 = 2 | RULED EXCEPTION by its cause: `publicChromeFloor.census.test.js :: EXCEPTIONS['the painted Sign In slip']` (§934.26, the slip's geometry). The row's words name the Sign In slip; the signed-in name is the same slip's text, from the same `slipFont` |
+
+Totals: 74 runs; 2 a ruled exception; 0 set in a stylesheet; 72 neither. Every one of the 72 is a literal the scanner SEES and judges bare; none is in the public census's roster (so the census that "holds Create" does not hold these files), and all are inside the route census's `/create` row, which counts them and lets them stand as an owned debt (bare 97). The largest site is the floor undone by a caller: `Button` floors its own size on a phone, and a `style` passed to it overrides the floor (34 of 74).
+
+
 STATE: base `1e343d9f76eb4ff9b0f17edb8d686782a031f174` (`git rev-parse HEAD` at seating; the guard lane's tip, as the seating prompt named). Branch `lane/rebuild-census-2026-12-08`. Seated 2026-12-08 by the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file: `docs/chair/2026-12-08/seventeenth/prompts/START-REBUILD-GUARD-2.txt` on `lane/chair-2026-11-08`. No product file is changed by this lane.
 
 CONFIRMED means executed in this seat's container; UNVERIFIED otherwise.
