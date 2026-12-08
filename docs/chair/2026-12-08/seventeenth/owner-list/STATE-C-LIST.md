@@ -27,18 +27,28 @@ diff-c.tsv is committed: places-c.tsv names rows by key (k###), so DO NOT re-ext
 4. render reads `keys-c.tsv` beside `places-c.tsv`; the cuts file is headed for part C.
 5. keydiff-c.mjs keeps a key only if one of the lane's own commits changed it (each own commit's parent against it); a key only the merge changed is left out and counted.
 
+6. tools/check-c.mjs (new): a page's rows set against the builder's table, for the successor's measure (below).
+
 Known gaps kept from A and B: a one-word string or a JSX ternary in a component is not collected (a HAND row); a sentence set by a variable is placed by hand; a merge that changes a sentence's COUNT and not its set is not seen (k377).
 
 ## Pages
 
-DONE: the frame of every page (20 rows: 18 changed, 1 new, 1 cut). T5 (About's tab title) was built and returned to the base by the lane (12ae478e0): no change, no row.
-LEFT, in this order: the Account page with its privacy settings; the Library; the DM Screen; RULED-10 (N5, N6, A19, A20, A21) where a page above has not carried it; the closing sections.
+DONE: the frame of every page (20 rows: 18 changed, 1 new, 1 cut), pushed db9652f64. T5 (About's tab title) was built and returned to the base by the lane (12ae478e0): no change, no row.
+STOPPED at my own context line (past 90,000 by my estimate) before the Account page: its measure is below, unwritten as rows.
+LEFT, in this order: the Account page with its privacy settings; the Library; the DM Screen; RULED-10 (N5, N6, A19, A20, A21) where a page above has not carried it; the closing sections (the tail's three sections hold the frame's lines; add each page's).
 
 ## For the chair (product against the builder's table)
 
-- CS3 (the saving banner's counts): the builder writes "(2 syncing · 1 failed)" to "(2 saving, 1 not saved)"; the product agrees (the brackets and the leading space are the banner's, around the joined counts).
-- No other difference on the frame.
+- The frame: no row where the product and the builder's table differ.
+
+## For the successor: the Account page, measured before the stop (UNVERIFIED as rows)
+
+Run `node $O/tools/check-c.mjs $O/diff-c.tsv 'Account|account/|PrivacySettings|emailPreferences|FounderChair|accountImport' $O/keys-c.tsv`: 65 row ids; 33 SAME as the builder's table, 19 PART (the product's changed sentences inside the table's longer line: quote the whole line with the group's old/new columns), 13 DIFF, 36 unlabeled sentences (k3 to k5 are the account menu's, already SKIP; the rest: k6 k7 k17 k18 k74 k75 k88 k89 k92 k93 k110 k111 k114 k115 k133 k134 k142 k169 k170 k173 k181 k184 k185 k195 k196 k214 k215 k228 k229 k230 k231 k372 k374: give each a row id from STATE-C.md or mark it "no row" for the chair).
+- SKIP every extracted sentence of `src/copy/en.js` and give its 20 keys (keys-c.tsv) as HAND rows `key:en.js:<key>`, as part A did. Leads by new words: auth.security.prose SQ2; auth.security.account.prose SQ7; account.cardCurrentTier, cardCredits, cardSaves, fullAccess SB2 (Title Case to sentence case); purchaseCreditsLabel SB9; referralLabel RF1; referralBody RF2; redeemLabel RD1; redeemHint RD2; redeemValid RD4; redeemInvalid RD6; errors.importTooLarge DA1; errors.civilityName PS5; auth.security.account.statusLoadFailed (NEW, matched RT3 wrongly: RQ2, the recovery questions' load failure). errors.reactivateNeedsSlot S4, reactivateSlotsFull S5, reactivateFail S6 and errors.persistFail (matched N1 wrongly) print in the Library: place them there.
+- A sentence twice in the extract (AK1, E2, DA3, EP3, MS2, MS3, and CS2 on the frame) is one line in two places of a file, or two files: set the group's old/new to the one sentence and say where it prints in the place.
+- DIFF to read at the product's line: AR2 (the table's "Off by default." is unchanged, so not in the extract; quote the whole line); DA3 (the old "Import failed. Please try again." is not extracted: find where it was set); N5 (the old "Turn this town's data into table-ready prose." is not extracted: find it); ID3 and ID7 (the image's line, the public switch and its sentence cut, one line NEW; split them as the table does); SE11 (the two-factor block CUT whole: heading, the label "Coming soon", the line, the disabled "Set up"); SU2 (PART: the table's first sentence is unchanged).
+- D15: check-c.mjs reads the RULED-6 table's D15, which C2-1 (STATE-C.md line 16) replaced by message; the product's new agrees with C2-1's sentences 2 to 4; find where "This asks for your account to be closed." prints (unlabeled, or under D16) before you mark a difference.
 
 ## Close
 
-(open)
+OWNER-LIST C STOP the Account page
