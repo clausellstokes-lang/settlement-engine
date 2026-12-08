@@ -188,7 +188,11 @@ export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
  * ground, byte for byte (tests/config/viewGrounds.test.js holds that for every view). App.jsx gives the
  * painted wrapper of a listed view the class `page-wash` and the attributes `data-wash` and `data-sheet`.
  */
-export const VIEW_GROUNDS = Object.freeze({});
+export const VIEW_GROUNDS = Object.freeze({
+  terms: Object.freeze({ wash: 'terms', width: 'reading' }),
+  refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
+  privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
+});
 
 const DEFAULT_BG = 'create';
 

@@ -10,6 +10,9 @@
  * under-review banner).
  */
 import { useEffect } from 'react';
+import '../../styles/siteGrammar.css';
+import '../../styles/siteWash.css';
+import '../../styles/wash/wash-terms.css';
 import LegalPage, { LegalSection, LegalP, LegalList, LegalLink } from './LegalPage.jsx';
 import { INK } from '../theme.js';
 import { supportMailto } from '../../copy/support.js';

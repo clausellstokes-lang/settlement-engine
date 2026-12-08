@@ -20,19 +20,7 @@ const H = vi.hoisted(() => ({
   isMobile: false,
   narrow: null,
   storeState: null,
-  washTerms: false,
 }));
-
-vi.mock('../../src/config/pageBackgrounds.js', async (importOriginal) => {
-  const real = await importOriginal();
-  return {
-    ...real,
-    resolveViewBackground: (args) => {
-      const bg = real.resolveViewBackground(args);
-      return H.washTerms && args?.view === 'terms' ? { ...bg, ground: 'wash', washName: 'terms', width: 'reading' } : bg;
-    },
-  };
-});
 
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
@@ -124,7 +112,6 @@ beforeEach(() => {
   H.route = { view: 'terms', params: {}, legacy: false, notFound: false };
   H.isMobile = false;
   H.narrow = null;
-  H.washTerms = false;
   H.storeState = makeState();
   window.history.replaceState(null, '', '/terms');
 });
@@ -136,7 +123,7 @@ const PADS = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'];
 
 describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
   for (const [view, path, classes] of [
-    ['terms', '/terms', ['parchment-bg', 'page-painted', 'scrim-calm']],
+    ['pricing', '/pricing', ['parchment-bg', 'page-painted', 'scrim-calm']],
     ['compendium', '/compendium', ['parchment-bg', 'page-painted', 'scrim-dark']],
     ['signin', '/signin', ['parchment-bg', 'page-bg']],
   ]) {
@@ -157,21 +144,24 @@ describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
 });
 
 describe('a view on the wash', () => {
-  for (const isMobile of [false, true]) {
-    test(`terms (${isMobile ? 'phone' : 'desk'}): the wash class and both attributes from the config; main yields its padding`, () => {
-      H.washTerms = true;
-      H.isMobile = isMobile;
-      const { container } = render(<App />);
-      const w = wrapperOf(container);
-      expect([...w.classList]).toEqual(['parchment-bg', 'page-painted', 'scrim-calm', 'page-wash']);
-      expect(w.getAttribute('data-wash')).toBe('terms');
-      expect(w.getAttribute('data-sheet')).toBe('reading');
-      // The painting itself is today's (the wash veils it; it never changes which).
-      expect(w.style.getPropertyValue('--page-bg')).toMatch(/create|none/);
-      for (const p of PADS) expect(mainOf(container).style[p], p).toBe('');
-      // Everything else main carries is today's.
-      expect(mainOf(container).classList.contains('app-route-main')).toBe(true);
-      expect(mainOf(container).getAttribute('tabindex')).toBe('-1');
-    });
+  for (const [view, path, wash] of [['terms', '/terms', 'terms'], ['refunds', '/refunds', 'terms'], ['privacy', '/privacy', 'privacy']]) {
+    for (const isMobile of [false, true]) {
+      test(`${view} (${isMobile ? 'phone' : 'desk'}): the wash class and both attributes from the config; main yields its padding`, () => {
+        H.route = { view, params: {}, legacy: false, notFound: false };
+        H.isMobile = isMobile;
+        window.history.replaceState(null, '', path);
+        const { container } = render(<App />);
+        const w = wrapperOf(container);
+        expect([...w.classList]).toEqual(['parchment-bg', 'page-painted', 'scrim-calm', 'page-wash']);
+        expect(w.getAttribute('data-wash')).toBe(wash);
+        expect(w.getAttribute('data-sheet')).toBe('reading');
+        // The painting itself is today's (the wash veils it; it never changes which).
+        expect(w.style.getPropertyValue('--page-bg')).toMatch(/create|none/);
+        for (const p of PADS) expect(mainOf(container).style[p], p).toBe('');
+        // Everything else main carries is today's.
+        expect(mainOf(container).classList.contains('app-route-main')).toBe(true);
+        expect(mainOf(container).getAttribute('tabindex')).toBe('-1');
+      });
+    }
   }
 });

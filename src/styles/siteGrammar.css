@@ -100,6 +100,9 @@
 /* ------------------------------------------------------------------ 3. PROSE ------- */
 .sg .sg-prose { max-width: var(--sg-read); }
 .sg .sg-prose p { margin: 0 0 var(--space-4); font-size: 16px; line-height: 1.5; }
+.sg .sg-prose ul { margin: 0 0 var(--space-4); padding-left: var(--space-6); font-size: 16px; line-height: 1.5; }
+.sg .sg-prose li { margin: var(--space-1) 0 0; }
+.sg .sg-prose li:first-child { margin-top: 0; }
 .sg a:not(.sg-btn), .sg a:not(.sg-btn):visited {   /* links: the body's ink, underlined (OC 4) */
   color: var(--oc-ink-body);
   text-decoration: underline;
@@ -259,8 +262,9 @@
 @media (max-width: 600px) { .sg .sg-roll li { min-height: 44px; align-items: center; } }
 
 /* ------------------------------------------------------------------ 13. THE NOTICE - */
-.sg .sg-notice { max-width: var(--sg-read); margin: 0; padding: 0 0 var(--space-4);
+.sg .sg-notice { max-width: var(--sg-read); margin: 0 0 var(--space-6); padding: 0 0 var(--space-4);
   border-bottom: 1px solid var(--oc-ink-hairline); font-size: 16px; color: var(--oc-ink-body); }
+.sg .sg-notice + .sg-rule { display: none; }   /* the notice's own hairline stands for the rule after it */
 
 /* ------------------------------------------------------------------ rhythm --------- */
 .sg .sg-block { margin: 0 0 var(--space-8); }
