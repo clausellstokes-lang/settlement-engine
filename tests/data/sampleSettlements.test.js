@@ -326,7 +326,7 @@ describe('the fork doors — the forker is resolved, never assumed', () => {
     // A walk that found nothing would pass every assertion below forever.
     const files = sites.map(([f]) => f);
     expect(files).toContain('src/data/sampleSettlements.js');           // the definition
-    expect(files).toContain('src/components/generate/FoundingWorlds.jsx'); // door 1
+    expect(files).toContain('src/hooks/useSampleFork.js'); // door 1 (the act of every sample-town card; moved from generate/FoundingWorlds.jsx, ruling 1, 2026-12-08)
     expect(files).toContain('src/components/SettlementsPanel.jsx');        // door 2
     expect(files.length).toBeGreaterThanOrEqual(3);
   });

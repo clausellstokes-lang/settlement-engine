@@ -1,14 +1,17 @@
 /**
- * FoundingWorlds.jsx — CURATED FIRST SAMPLES: the create-landing surface.
+ * FoundingWorlds.jsx — CURATED FIRST SAMPLES: the landing's commons fallback.
  *
- * A small strip of hand-curated example settlements offered on the create flow so
- * a new DM witnesses depth in their first ten minutes. The trio is the SAME
- * Mossgate / Black Crag / Cnocby samples the Library's saves empty-state shows
- * (imported from src/data/sampleSettlements.js — single source, zero string
- * duplication); 'Visit <name>' (the owner's copy, 2026-10-30; was 'Fork this sample') drives the SAME fork wiring as the Library
- * (SettlementsPanel.forkSample): load the sample's config with a user-suffixed
- * seed, generate, and open the dossier. (Walk W1, owner order 2026-07-21, ledger
- * 13da1e95.)
+ * A small strip of hand-curated example settlements offered so a new DM witnesses
+ * depth in their first ten minutes. The trio is the SAME Mossgate / Black Crag /
+ * Cnocby samples the Library's saves empty-state shows (imported from
+ * src/data/sampleSettlements.js — single source, zero string duplication).
+ *
+ * THE ACT OF 'Visit <name>' IS hooks/useSampleFork.js (the seventeenth chair's
+ * ruling 1, 2026-12-08: one act for every set of the sample towns' cards; its
+ * history moved there with it). Create's first screen draws the same towns with
+ * generate/FoundingWorldsCards.jsx on that hook; this file is the landing's commons
+ * fallback (home/LandingBelowFold.jsx, lazily) and its rendered markup is held
+ * unchanged by tests/components/createFirstScreen.guards.test.jsx.
  *
  * The older editorial FOUNDING_SEEDS registry (src/data/foundingSeeds.js) is no
  * longer rendered here; the data and its claims-parity probe
@@ -16,34 +19,14 @@
  *
  * Rule-framed plate idiom (no radius, no tint fills) so the deep-craft kill-list
  * stays tolerance-0.
- *
- * ⛔ A FORK IS A CURATED SEED, NOT A FREE GENERATION (owner ruling, ODQ §934.24(b)).
- * It passes `intent: 'sampleFork'`, which the generation lane reads to skip the
- * anonymous daily cap AND to leave the day's allowance unspent. The TIER gate still
- * applies — a City sample is still beyond an account-less visit — and every real
- * generation still spends and is still bound by the cap.
- *
- * ⛔ AND NO REFUSAL IS SILENT (ODQ §934.24(c)). This action had THREE silent exits and
- * the 2026-09-19 walk found all of them at once: the cap check called
- * `onNavigate('generate')`, which on /create — where this strip renders — is a
- * navigation to the page the reader is already looking at; the null return from a
- * tier-gated generation was DISCARDED and it navigated anyway, with nothing forged;
- * and a throw had no catch at all, escaping as an unhandled rejection while `finally`
- * cleared the spinner as if the work had finished. Every one of them now raises the
- * lane's registered reason through primitives/RefusalNotice.jsx, above the cards,
- * and a refusal NEVER navigates.
  */
-import { useState } from 'react';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { INK, BODY, MUTED, BORDER, CARD, CARD_ALT, CARD_HDR, sans, serif_, FS, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
-import { useStore } from '../../store/index.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
-import { GENERATION_INTENT_SAMPLE_FORK } from '../../lib/generationIntent.js';
-import { raisedHere, REFUSAL_SURFACES } from '../../lib/refusalReasons.js';
-import { forkIdentity } from '../../lib/anonForkSalt.js';
-import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../data/sampleSettlements.js';
+import useSampleFork from '../../hooks/useSampleFork.js';
+import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
 
 /**
@@ -60,60 +43,9 @@ import { tierStockImage } from '../../domain/display/tierStockImage.js';
  */
 const SAMPLE_PLATE_IMAGE_H = 120;
 
-// MG-3f (leak L8): this file used to INLINE the Library's migrateConfig verbatim, for a
-// real reason it recorded — importing settlements/helpers.js dragged the whole saves-panel
-// helper set into this lazy create-surface chunk and pushed bytes toward the first-paint
-// closure (the recorded shared-chunk hazard). The rule now lives in a dependency-free leaf
-// that carries NOTHING else, so the import costs two statements instead of a helper set
-// and the fork's justification is dissolved rather than tolerated.
-import { migrateSettlementConfig as normalizeConfig } from '../../lib/settlementConfigMigration.js';
-
 export default function FoundingWorlds({ onNavigate }) {
   const mobile = useIsMobile();
-  const generate = useStore((s) => s.generateSettlement);
-  const updateConfig = useStore((s) => s.updateConfig);
-  const authUserId = useStore((s) => s.auth.user?.id);
-  // The lane records WHY it refused; this surface only renders it.
-  const lastRefusal = useStore((s) => s.lastRefusal);
-  const clearRefusal = useStore((s) => s.clearRefusal);
-  const [busyId, setBusyId] = useState(null);
-
-  // 'Visit <name>' — identical wiring to the Library's SettlementsPanel.forkSample:
-  // load the sample's config minus its seed (forkConfigFor), run the engine with a
-  // seed suffixed by WHO IS FORKING (so two people forking the same sample get
-  // mechanically-different towns), and reveal the dossier.
-  // ⛔ THE SUFFIX GOES THROUGH forkIdentity, AND A BARE auth id IS THE BUG IT CURES.
-  // A signed-out reader has no id, and this door used to let forkSeedFor fall back to
-  // the constant 'anon' — one constant in every browser on earth, so two anonymous
-  // visitors forking Cnocby were handed the same seed and byte-identically the same
-  // town, while the lead-in below promised "no two the same" (REVIEW-P F1; the claim was cut, RULED-1 L10).
-  // The auto-save-to-Library and purchase-modal branches are Library-dashboard concerns
-  // and do not apply on the create-landing strip; a tier-gated null result still routes
-  // to the wizard where the existing upgrade path lives.
-  const forkSample = (sample) => async () => {
-    if (busyId) return;
-    clearRefusal?.();
-    setBusyId(sample.id);
-    try {
-      const seed = forkSeedFor(sample, forkIdentity(authUserId));
-      // The seed is the generation argument, never a config key (forkConfigFor); the
-      // INTENT is an argument for the same reason — the config is persisted, so an
-      // exemption stamped there would outlive the fork that earned it.
-      updateConfig({ ...normalizeConfig(forkConfigFor(sample)), _forkedFromSample: sample.id });
-      // `at` names WHERE the reader clicked (REVIEW-P F12): this strip renders beside
-      // the hero on /create and beside the hero AND §02 on /home, and all three used to
-      // paint the same record. The gate stamps it; only this surface says it.
-      const forged = await generate(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
-      // A refusal is already recorded by the gate that made it; rendering it is all
-      // that is left, and NAVIGATING AWAY FROM IT is what left the reader with nothing.
-      if (!forged) return;
-      onNavigate?.('generate');
-    } catch {
-      // The lane records the reason before it re-throws; the notice below renders it.
-    } finally {
-      setBusyId(null);
-    }
-  };
+  const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
 
   if (!SAMPLE_SETTLEMENTS.length) return null;
 
@@ -135,7 +67,7 @@ export default function FoundingWorlds({ onNavigate }) {
       </div>
       {/* The refusal sits directly under the lead-in, above the cards the reader
           clicked, announced as well as shown (role=alert inside the notice). */}
-      <RefusalNotice refusal={raisedHere(lastRefusal, REFUSAL_SURFACES.FOUNDING_WORLDS) ? lastRefusal : null} style={{ marginBottom: SP.md }} />
+      <RefusalNotice refusal={refusal} style={{ marginBottom: SP.md }} />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: SP.md }}>
         {SAMPLE_SETTLEMENTS.map((sample) => (
           <article key={sample.id}

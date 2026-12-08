@@ -12,8 +12,8 @@ are `lane/site-page-create-2026-12-08`'s. The measure of this screen is that lan
 | Unit | What | Commit |
 |---|---|---|
 | (A) | Tables (c) to (f) of the first screen | c932dd2c7 |
-| (B) | Guards: the census, the act, the old component's markup (`tests/components/createFirstScreen.guards.test.jsx`, fixtures `tests/components/__fixtures__/foundingWorlds.{idle,refused}.html` recorded at the base) | this push |
-| (C) | The hook | not yet |
+| (B) | Guards: the census, the act, the old component's markup (`tests/components/createFirstScreen.guards.test.jsx`, fixtures `tests/components/__fixtures__/foundingWorlds.{idle,refused}.html` recorded at the base) | 28d51db2e |
+| (C) | The hook `src/hooks/useSampleFork.js`; FoundingWorlds.jsx on it, its markup unchanged | this push |
 | (D) | The cards, mounted on this screen | not yet |
 | (E) | The two cuts (each its own commit); one gold action | not yet |
 | (F) | At 390, the gauge on one row | not yet |
@@ -80,6 +80,30 @@ times three samples: `updateConfig` gets `{...migrateSettlementConfig(forkConfig
 then `onNavigate('generate')` once; a refusal and a throw never navigate); the old component's markup, idle and with a
 refusal, equal to the files recorded at the base. PLANT (the seed salted by the constant 'anon' and one margin changed in
 FoundingWorlds.jsx): 8 of 12 red; restored byte for byte (`git diff` empty).
+
+## THE HOOK (unit C), BY EXECUTION
+
+`src/hooks/useSampleFork.js` holds the act of "Visit <name>" (the store reads, the busy id, the fork, the refusal's
+attribution), moved unchanged from FoundingWorlds.jsx with its history; it returns `{ forkSample, busyId, refusal }`.
+FoundingWorlds.jsx keeps its markup line for line (only `refusal={refusal}` in place of the inline `raisedHere(...)`).
+Its store reads are the hook's only: `generateSettlement`, `updateConfig`, `auth.user?.id`, `lastRefusal`,
+`clearRefusal`. The landing's lazy edge pulls nothing new (the hook's imports were FoundingWorlds.jsx's own).
+
+PROOF. The guards: 12 of 12 green on the tip (the markup files equal). The proof tool, the base beside the tip's tree
+(built dirty, 6 files): landing@1440 and @390, create@1440 and @390, create-member@1440 and @390: 0 pixels changed,
+text equal, words equal (1080, 48, 169, 168). The landing at 1440 shows the commons (prints "Founding Worlds").
+Green by name: foundingWorlds, foundingWorldsForkRefusal, createHeadersOnPlates (both arms), refusalDoesNotTravel,
+refusalSaysItOnce, tierStockImageCards, silentRefusalSurfaces, generateStrayConfigSeed, sampleForkPriorities,
+sampleSettlements, refusalNoticeCoverage.walker (13 of 13). eslint clean on the changed files.
+
+FOUR GUARDS FOLLOW THE CODE TO THE HOOK (assertion unchanged; for the chair's veto). Each read FoundingWorlds.jsx's
+SOURCE for the fork's code, which now lives in the hook:
+- `tests/store/generateStrayConfigSeed.test.js:104` and `tests/store/sampleForkPriorities.test.js:109`: the path read
+  is `src/hooks/useSampleFork.js`.
+- `tests/data/sampleSettlements.test.js:329` (guard-the-guard: door 1 of the fork doors): `src/hooks/useSampleFork.js`.
+- `tests/lint/refusalNoticeCoverage.walker.test.js`: a component that calls `useSampleFork(` counts as a surface that
+  can be handed a refusal (else the floor of 7 falls to 6 and the cards leave the walk), and in arm 6a the hook's code
+  is judged with such a component's. PLANT (the hook renders `lastRefusal` unattributed): arms 6 and 6a red; restored.
 
 ## FOR THE OWNER'S VETO (old beside new, in a visitor's words; wave 1)
 

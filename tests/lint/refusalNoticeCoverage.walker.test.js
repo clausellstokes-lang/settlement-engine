@@ -144,7 +144,10 @@ const SOURCES = walkSource(join(ROOT, 'src'))
 function refusalSurfacesIn(files) {
   return files
     .filter(({ rel, src }) => rel.startsWith('src/components/') && rel !== NOTICE
-      && (GENERATION_ENTRY_RE.test(codeOnly(src)) || /\blastRefusal\b/.test(codeOnly(src))))
+      && (GENERATION_ENTRY_RE.test(codeOnly(src)) || /\blastRefusal\b/.test(codeOnly(src))
+        // A component that runs the sample towns' act through its hook (hooks/useSampleFork.js,
+        // which binds the entry point on its behalf; ruling 1, 2026-12-08) is handed the same refusal.
+        || /\buseSampleFork\(/.test(codeOnly(src))))
     .map((f) => f.rel)
     .sort();
 }
@@ -430,7 +433,13 @@ describe('THE REFUSAL REGISTER — every reason has words, a raiser and a render
     // shared pattern would skip every other file and quietly under-convict.
     const comparesKey = new RegExp(COMPARES_KEY_RE.source);
     const unattributed = refusalSurfacesIn(SOURCES)
-      .filter((rel) => !comparesKey.test(codeOnly(srcOf.get(rel) || '')))
+      // A card that runs the sample towns' act asks through the hook that owns the act
+      // (hooks/useSampleFork.js; ruling 1, 2026-12-08): the hook's code is judged with it.
+      .filter((rel) => {
+        const code = codeOnly(srcOf.get(rel) || '');
+        const hook = /\buseSampleFork\(/.test(code) ? codeOnly(srcOf.get('src/hooks/useSampleFork.js') || '') : '';
+        return !comparesKey.test(code + '\n' + hook);
+      })
       .filter((rel) => !(rel in ATTRIBUTION_EXEMPT));
     expect(
       unattributed,

@@ -101,7 +101,7 @@ describe('a stray config `seed` never breaks generation', () => {
     // anchored: the line above proves this block is the live fork patch (it loads forkConfigFor), so no seed here is a real absence
     expect(libraryBlock).not.toMatch(/\bseed\s*[,:}]/);
 
-    const landing = read('src/components/generate/FoundingWorlds.jsx');
+    const landing = read('src/hooks/useSampleFork.js') // the act moved here from generate/FoundingWorlds.jsx (ruling 1, 2026-12-08);
     const call = landing.slice(landing.indexOf('updateConfig({'));
     const landingPatch = call.slice(0, call.indexOf(');') + 2);
     expect(landingPatch).toContain('forkConfigFor(sample)');
