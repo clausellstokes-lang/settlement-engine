@@ -219,6 +219,10 @@ Set up: `npm ci`; base build served on 4181 (`git archive 954738e697` or build a
 
 # SITE-PAGE GUIDE 2 (successor seat, 2026-12-08 from ~22:00 UTC)
 
+SITE-PAGE GUIDE 2 STOP (v): the seat reached its context line (its own estimate) after (i) to (iv), with this STATE
+current and the lane pushed. Pushes: 0c07338c3 (layout, (i) to (iii)), 5166b9e90 (the full pictures), then this STATE.
+A successor starts at "RESUME PLAN (SITE-PAGE GUIDE 2)" below, step (v).
+
 Started at `git rev-parse HEAD` = 8df8ed29726334c1d8c6ecc40c485967bf540a0c (the lane's tip as the chair named it).
 Seated by the chair's prompt (rulings 1 to 3 above, the order (i) to (v)). Base for every comparison: 954738e697.
 
@@ -317,11 +321,21 @@ this seat): the same sentences, to the character, from the same keys (`guideGram
 
 ## RESUME PLAN (SITE-PAGE GUIDE 2)
 
-Done: (i), (ii), (iii) at 0c07338c3 (pushed, sent); (iv) the full pictures in the next commit (fifteen files: 1440
-base and tip apart, 390 base beside tip in one file; the first four removed). Next was: (iv) the full pictures (`tools/fullPictures.mjs --base
-http://localhost:4181 --tip http://localhost:4182 --out <pictures>`, fifteen files, the first four removed), one
-commit, its sha to the chair; then (v): the proof tool (rebuild-guard `proofPages.mjs`) base beside tip on `guide` and
-the fixed set; `offPaper.mjs` 0 at both widths with its plant; `scrollCost.mjs` (STOP if dropped frames > 46 at 1440,
-20 at 390) and `printMeasure.mjs`; `pageClashCensus.walker` by name; merge the join `lane/fourth-join-2026-12-06`
-(keep every lane's WASH_NAMES / VIEW_GROUNDS entries; the wash generator and `--check`); gates again; remove the
-pictures; close `SITE-PAGE GUIDE BUILT <sha>`.
+Done: (i), (ii), (iii) at 0c07338c3; (iv) the full pictures at 5166b9e90 (fifteen files and a README; both shas sent to
+the chair). LEFT, step (v), in this order:
+1. Set up: `npm ci`; base build: `git archive 954738e697 | tar -x -C <scratch>/base`, link node_modules, `npm run build`
+   there, copy `dist`; tip build likewise in the tree; serve `npx vite preview --outDir <copy> --port 4181|4182
+   --strictPort`. `node tools/guideMeasure.mjs --base http://localhost:4182 --width 1440` must give 2,408 words.
+2. Proofs: `../../site-ground/tools/offPaper.mjs` 0 at 1440 and 390 on the tip, with its plant; `scrollCost.mjs` base
+   beside tip, 3 runs each (STOP if dropped frames pass 46 at 1440 or 20 at 390: twice part 0's worst; the page is
+   now 12.4 screens at 1440, was 5.35) and `printMeasure.mjs` (a print shows no painting); the proof tool (REBUILD-GUARD's
+   `proofPages.mjs`, on the join) base beside tip on the Guide and the fixed set (Create's first screen, Pricing,
+   Terms, a Compendium entry, the public frame): the Guide differs and no other page does; its text differs exactly
+   by what "Measured" above says (N6's three words, the step digits, the carets and the questions' case, the six
+   answers: the same sentences to the character, from the same keys); `pageClashCensus.walker` by name.
+3. Merge the join: `git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD` (say its sha); keep
+   every lane's `WASH_NAMES` / `VIEW_GROUNDS` entries in `src/config/pageBackgrounds.js`; run the wash generator and
+   `--check` again; gates again by name (`tools/gates.txt` + `guideGrammar`); the join's known reds (prompt point 5)
+   named and left.
+4. Remove the pictures (`git rm` the folder's fifteen JPEGs and README) in the commit before the close; close
+   `SITE-PAGE GUIDE BUILT <sha>` at the head of the last commit's subject; report to the chair.
