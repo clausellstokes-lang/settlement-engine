@@ -59,19 +59,19 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
   { id: 'hero', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'what-this-is', heading: 'What this is' },
   { id: 'premise', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'the-premise', heading: 'What if the town remembered?' },
+    anchor: 'the-premise', heading: 'The premise' },
   // ── ADDED AFTER THE SPLIT (ABOUT-CURRENT A1, 2026-11-10) — not a pre-split unit,
   // so `source` names that and it has no legacy ?tab=. THE OWNER: "Treat
   // Settlementforge as both canvas and world to explore for everyone at the table."
   // The section sits after the premise and before the covenant.
   { id: 'table', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'for-everyone-at-the-table', heading: 'A canvas to build on. A world to explore.' },
+    anchor: 'for-everyone-at-the-table', heading: 'A canvas to build on and a world to explore' },
   { id: 'covenant', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'the-covenant', heading: 'The Portability Covenant' },
   { id: 'mechanism', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'how-it-works', heading: 'One tick, in dependency order' },
   { id: 'ai', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'where-the-ai-fits', heading: 'Caged by mechanism, not by promise' },
+    anchor: 'where-the-ai-fits', heading: 'Where the AI fits' },
   { id: 'close', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'examine-it', heading: 'Examine it thoroughly' },
 

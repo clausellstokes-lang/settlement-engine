@@ -45,7 +45,9 @@ describe('About manifesto — the trust page', () => {
     // One name for one covenant (P36, 2026-12-06): this pinned About's third "covenant".
     expect(text).toContain('The Portability Covenant');
     expect(text.toLowerCase()).toContain('one tick, in dependency order');
-    expect(text).toContain('Caged by mechanism, not by promise');
+    // RULED-2 AI-e/AI-h (2026-12-06): the eyebrow's words became the band's heading.
+    expect(text).toContain('Where the AI fits');
+    expect(text).not.toContain('Caged by mechanism');  // anchored: the band's new heading is asserted present just above
     expect(text).toContain('Examine it thoroughly');
   });
 

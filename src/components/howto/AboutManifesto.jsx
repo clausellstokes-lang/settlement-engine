@@ -124,10 +124,9 @@ export default function AboutManifesto() {
             (owner placement: the About page opens under the maker's seal). */}
         <div style={{ marginBottom: 18 }}><HouseColophon size={56} /></div>
         <p style={{ ...PROSE, margin: '0 0 24px' }}>
-          SettlementForge is a deterministic world simulator. You set the conditions (terrain,
-          trade, the pressures a region is under) and the engine derives the only coherent
-          settlement those conditions would produce: its institutions, its economy, its power
-          structure, the secrets its people carry. Then it holds still. The same seed yields the
+          You set the conditions (terrain, trade, the pressures a region is under) and the engine
+          derives a settlement that fits them: its institutions, its economy, its power
+          structure, the secrets its people carry. The same seed yields the
           same world, every time, so the town you prepped last week is byte-for-byte the town at
           the table tonight.
         </p>
@@ -135,13 +134,13 @@ export default function AboutManifesto() {
       <div style={{ maxWidth: 780, margin: '8px auto 0', padding: '0 8px' }}>
         <WholeLoopSchematic />
         <Caption>
-          One loop. The engine derives the dossier; the dossier draws the maps; the AI narrates
+          The engine derives the dossier; the dossier draws the maps; the AI narrates
           from that state and never writes to it; play sets the constraints for the next turn.
         </Caption>
       </div>
 
       {/* ── BAND 2 · THE PHILOSOPHY LADDER ─────────────────────────────────── */}
-      <Band id={anchorFor('premise')} eyebrow="The premise" title="What if the town remembered?">
+      <Band id={anchorFor('premise')} title="The premise">
         <p style={{ ...PROSE, margin: '0 0 14px' }}>
           Ask a table what happened after they burned the granary. In most worlds, nothing:
           the fire was a scene, and the scene is over. Here, the mill has no grain to turn, so
@@ -151,35 +150,16 @@ export default function AboutManifesto() {
         </p>
         <p style={{ ...PROSE, margin: '0 0 14px' }}>
           That is <strong style={{ color: INK }}>constraint-driven worldbuilding</strong>. You
-          don&rsquo;t describe what you want; you constrain what is possible, and the settlement that
-          comes out is the only one that satisfies every constraint at once. It is meaningfully
+          constrain what is possible, and the settlement that comes out satisfies every constraint
+          at once. It is meaningfully
           different from rolling on a table or picking from a list,
           and it is why the coherence holds up when players push on it.
         </p>
-        <blockquote style={{ margin: '18px 0', padding: '4px 0 4px 20px', borderLeft: `3px solid ${GOLD}`,
-          fontFamily: serif_, fontSize: FS.lg, fontStyle: 'italic', color: INK, lineHeight: 1.5 }}>
-          The settlement that emerges from your constraints isn&rsquo;t one you scripted. It&rsquo;s one
-          you uncovered.
-        </blockquote>
         <p style={{ ...PROSE, margin: '0 0 14px' }}>
-          You set the conditions of your world (the terrain, the trade pressures, the regional
-          history you&rsquo;ve established) and the generator derives what a settlement in those
-          conditions would actually look like. What appears is genuinely new to you, even though
-          you built the world it lives in. When a settlement has that internal logic (when the
-          blacksmith is poor because the iron supply chain is broken, not because the DM needed a
-          plot point) players feel it. The town seems to have existed before they arrived, and
-          like it will keep existing after they leave.
-        </p>
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
-          When a settlement doesn&rsquo;t have what a player is looking for, that isn&rsquo;t a hole in
-          your prep. It is the world being honest. The frontier town has no one to lift a curse
-          because no institution here provides one. Now the question writes itself: who would know
-          someone who does, how far would the party have to travel, what would it cost to bring that
-          help here? The constraint generates the question, and the question generates the session. A
-          world that always has exactly what players need isn&rsquo;t a world; it is a service.
-        </p>
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
-          And no settlement here is an island. Each one is a node in your world, tied to everything around it by trade, politics, and old grievances. Its exports point outward to whoever buys them; its imports point inward to wherever the need is met; its powers reach out to the regional powers you already run. The town becomes real when it has relationships with the rest of your world, and the engine hands you those threads to pull rather than a finished picture to drop in.
+          When a settlement lacks what a player is looking for, the gap is part of the world. The
+          frontier town has no one to lift a curse because no institution here provides one. So the
+          party asks who would know someone who does, how far they would have to travel, and what it
+          would cost to bring that help here.
         </p>
         <p style={{ ...PROSE, margin: '0 0 14px' }}>
           Sometimes what comes out is not what you pictured. You imagined a cathedral town; the
@@ -197,13 +177,13 @@ export default function AboutManifesto() {
           pending the owner's veto (ABOUT-CURRENT A1;
           its sentence-by-sentence census is in docs/chair/2026-11-10/
           ABOUT-CURRENT-2026-11-10.md). */}
-      <Band id={anchorFor('table')} eyebrow="For everyone at the table" title="A canvas to build on. A world to explore.">
+      <Band id={anchorFor('table')} title="A canvas to build on and a world to explore">
         <p style={{ ...PROSE, margin: '0 0 14px' }}>
           Homebrew rarely dies for want of ideas. It dies of bookkeeping. A world of thirty places
-          needs thirty economies, thirty casts of people with reasons and thirty histories, all of it
+          needs an economy, a cast of people with reasons and a history for each, all of it
           remembered a year later when the party doubles back. Here that work is done and kept true.
-          You set the frame: the land, the trade, the trouble, what the place cares about. A whole
-          town stands inside it in seconds, and from then on it is yours. Name it. Reroll the draft if
+          You set the frame: the terrain, the trade, the pressures, what the place cares about. A whole
+          town stands inside it, and from then on it is yours. Name it. Reroll the draft if
           it does not fit. Keep your own notes beside it. With Cartographer, rename anyone in it, add
           your own institutions and gods, and link your towns as neighbours.
           {/* The custom content page is closed (lib/underDevelopment.js): the mark at the sentence's end. */}
@@ -222,9 +202,6 @@ export default function AboutManifesto() {
           visitor would know it, its trade, its services, who governs, the faces worth knowing. Your
           secrets are left out, and so is anything you choose to hide. They read it between sessions
           and arrive with plans. The link stays the same for the life of the town.
-        </p>
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
-          One town, two ways in. You build on it. They explore it. It stays true for both.
         </p>
       </Band>
 
@@ -272,7 +249,7 @@ export default function AboutManifesto() {
       </Band>
 
       {/* ── BAND 4 · THE MECHANISM (tick diagram BEFORE the text) ──────────── */}
-      <Band id={anchorFor('mechanism')} eyebrow="How it works" title="One tick, in dependency order">
+      <Band id={anchorFor('mechanism')} title="One tick, in dependency order">
         <div style={{ margin: '4px auto 6px', maxWidth: 780 }}>
           <TickDiagram />
           <Caption>
@@ -280,16 +257,12 @@ export default function AboutManifesto() {
             change it makes lands in the ledger with its receipt. Nothing else touches the world.
           </Caption>
         </div>
-        <p style={{ ...PROSE, fontSize: FS.sm, margin: '14px 0 18px' }}>
-          You can skip the terms below and lose nothing. The town at your table works either way.
-          But if you want to know why it holds together, it is worth two minutes.
-        </p>
-        <Mechanism title="Constraints, not a die roll">
-          A random generator picks from tables. This engine resolves constraints. Your slider
+        <Mechanism title="The inputs">
+          Your slider
           values, trade route, terrain, stress conditions, forced or excluded institutions, and
           neighbour relationships are all constraints, and the engine finds the most internally
           coherent settlement that satisfies all of them at once. Change one constraint and you get
-          a systematically different settlement, not a random variation.
+          a systematically different settlement.
         </Mechanism>
         <Mechanism title="Sliders shift probability; supply chains create fragility">
           The five priority sliders don&rsquo;t guarantee institutions. They shift their probability
@@ -299,13 +272,13 @@ export default function AboutManifesto() {
           prosperous settlement can be one burned mill away from decline.
         </Mechanism>
         <Mechanism title="Magic can stand in for a broken supply chain">
-          A high-magic town doesn&rsquo;t only gain arcane institutions; magic also buffers against
+          A high-magic town gains arcane institutions, and its magic also buffers against
           material shortfall. Arcane supply can substitute for missing infrastructure, so a town with
           no farmland and no road access can still hold together on magic alone. Lower the magic and
           that same town tips into a viability warning. The dossier&rsquo;s viability view shows which
           supply chains are real and which are being propped up by magic or trade.
         </Mechanism>
-        <Mechanism title="Prosperity is an output, not a dial">
+        <Mechanism title="Prosperity is an output">
           You don&rsquo;t set how prosperous a town is. It falls out of export volume and value, the
           number of income sources, trade access, how complete the supply chains are, the safety
           profile, and the stresses in play. A comfortable-looking settlement can rest on a fragile
@@ -324,10 +297,10 @@ export default function AboutManifesto() {
           leaves the town partly dependent on what the patron demands. Two identical configurations
           become two different economies depending on who sits next door.
         </Mechanism>
-        <Mechanism title="Legitimacy bends the power structure">
-          A power’s raw strength comes from its institutions and priorities, but effective power bends to how legitimate the governing authority is. When governance falters, the ruling power weakens and criminal strength grows to fill the gap. So every economic and military swing quietly reshapes who really holds the town: through legitimacy, never by decree.
+        <Mechanism title="Legitimacy and the ruling power">
+          A power’s raw strength comes from its institutions and priorities, but effective power bends to how legitimate the governing authority is. When governance falters, the ruling power weakens and criminal strength grows to fill the gap. So every economic or military swing shifts who holds the town, through its legitimacy.
         </Mechanism>
-        <Mechanism title="Beneath it all: the causal substrate">
+        <Mechanism title="The causal variables">
           Once a campaign advances, {CD.causal.variableCount} live causal variables sit under every
           settlement (food security, public legitimacy, defense readiness, criminal opportunity,
           and the rest) each with a score, a band ({CD.causal.bands.join(' / ')}), and named
@@ -339,21 +312,16 @@ export default function AboutManifesto() {
           returns to, not a script.
         </Mechanism>
         <Mechanism title="Every change carries a why-trace">
-          The simulation never just changes a number. Each tick produces a before-and-after diff over
-          the causal variables, and every delta carries the same human-readable reasons the dossier
-          shows. The chronicle that writes itself is derived from those traces, so it can only ever
-          report what the simulation actually did. That is the difference between a living world and a
-          random event table.
+          Each tick writes a before-and-after diff over the causal variables, with the reasons the
+          dossier shows beside every delta.
         </Mechanism>
       </Band>
 
       {/* ── BAND 5 · THE AI SECTION ────────────────────────────────────────── */}
-      <Band id={anchorFor('ai')} eyebrow="Where the AI fits" title="Caged by mechanism, not by promise">
+      <Band id={anchorFor('ai')} title="Where the AI fits">
         <p style={{ ...PROSE, margin: '0 0 14px' }}>
-          This hobby&rsquo;s distrust of generative AI is earned. Players have watched policies about AI
-          get written and then quietly reversed, and the objection was never really about capability.
-          It was about provenance and consent. So we don&rsquo;t ask you to trust a policy. We show you
-          the architecture.
+          The optional features here use generative AI, and the architecture below limits what it
+          can do.
         </p>
         <div style={{ border: `1px solid ${BOR}`, borderLeft: `3px solid ${SLATE}`,
           padding: '14px 16px', background: `${SLATE}0A`, marginBottom: 16 }}>
@@ -364,21 +332,17 @@ export default function AboutManifesto() {
             <strong style={{ color: SLATE_DEEP }}> proposes </strong>
             table-ready prose or a plan, grounded in those facts. And only the deterministic engine
             <strong style={{ color: SLATE_DEEP }}> writes </strong>
-            to canon, through the same named operations everything else uses. There is no fourth
-            stage where the model edits your world. The model narrates; it never decides.
+            to canon, through the same named operations everything else uses.
           </p>
         </div>
         <p style={{ ...PROSE, fontSize: FS.sm, margin: '0 0 14px' }}>
           Because the brief the AI works from is coherent, the fiction it produces stays consistent
-          across many queries. Everything it needs is in the brief, not in its training. You can verify the
-          boundary rather than take it on faith: every operation the engine can perform, with its
-          class and its receipt, is public in the{' '}
-          <A href="/compendium?tab=operations">operation registry</A>.
+          across many queries. Everything it needs is in the brief.
         </p>
       </Band>
 
       {/* ── BAND 6 · THE CLOSE ─────────────────────────────────────────────── */}
-      <Band id={anchorFor('close')} eyebrow="The invitation" title="Examine it thoroughly">
+      <Band id={anchorFor('close')} title="Examine it thoroughly">
         <p style={{ ...PROSE, margin: '0 0 16px' }}>
           This is a tool built by one person for people who take their worlds seriously, and it is
           built to be inspected. Open the <A href="/compendium">Compendium</A> and read the catalogs

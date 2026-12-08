@@ -112,7 +112,8 @@ describe('What this Is — the trust page the manifesto moved to', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const text = container.textContent.toLowerCase();
-    expect(text).toContain('resolves constraints');
+    // RULED-2 M1 cut "This engine resolves constraints."; the paragraph keeps the method in its own words.
+    expect(text).toContain('are all constraints');
     expect(text).toContain('constraint-driven worldbuilding');
     expect(text).toContain('causal variables');
     // The mechanism band's slider line moved WITH the manifesto, not with the guide.

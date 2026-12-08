@@ -67,30 +67,20 @@ export default function CompareSection() {
         margin:'0 0 14px', lineHeight:1.2 }}>
         How SettlementForge compares
       </h2>
-      <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 14px' }}>
-        Two honest comparisons against the tools DMs commonly weigh. Each is
-        upfront about what the other tool does well. And where SettlementForge fits alongside
-        it rather than against it.
-      </p>
-      <Insight heading="vs Worldographer and map-first tools. Maps + settlements">
+      <Insight heading="Worldographer and map-first tools">
         Worldographer is a first-class map and hex editor, and it will populate a city with NPCs
         and shops as it draws. What it does not do is move time forward or tell you why the place
-        is the way it is. The two are complementary: draw the world there, then let SettlementForge
+        is the way it is. Draw the world there, then let SettlementForge
         simulate the economies, power structures, and history inside its towns, with every fact
         carrying the cause it came from.
       </Insight>
-      <Insight heading="vs Kanka and campaign wikis. Generate vs. store">
-        Kanka is excellent at organizing and cross-linking the lore you already have: entities,
-        relations, a campaign bible that holds together. It does not generate settlements, and it
+      <Insight heading="Kanka and campaign wikis">
+        Kanka is excellent at organizing and cross-linking the lore you already have. It does not
+        generate settlements, and it
         does not run time forward. Use SettlementForge to <strong>create</strong> coherent
         settlements and export the brief, then store and interlink them in Kanka as your living
         campaign bible.
       </Insight>
-      <Tip>
-        The throughline: SettlementForge owns the <em>generation</em> of mechanically-coherent
-        settlements. Map editors and campaign wikis each sit naturally downstream of that. Use them
-        together, not instead.
-      </Tip>
     </section>
   );
 }
