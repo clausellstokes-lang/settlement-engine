@@ -770,6 +770,9 @@ async function hues(runDir, o) {
   const tokens = await tokenMap(tree);
   const R = readRun(runDir); const T = o.trace ? readRun(o.trace) : {};
   for (const j of [...Object.values(R), ...Object.values(T)]) if (j.hues) nameUses(j.hues, tokens);
+  // The dev server adds one control of its own to every page, a "flags" button (gold, 5 uses): not in
+  // the production build, so it is set aside from the trace here (as part 1 set it aside).
+  for (const j of Object.values(T)) if (j.hues) { const src = j.sources || {}; const keep = []; const ns = {}; j.hues.uses.forEach((u, ui) => { const e = j.hues.els[u.e]; if (e.tag === 'button' && e.text === 'flags') return; if (src[ui]) ns[keep.length] = src[ui]; keep.push(u); }); j.hues.uses = keep; j.sources = ns; }
   const order = (x, y) => (R[x].id === R[y].id ? R[y].width - R[x].width : PAGES.findIndex((p) => p.id === R[x].id) - PAGES.findIndex((p) => p.id === R[y].id));
   const keys = Object.keys(R).filter((k) => R[k].hues).sort(order);
   const ids = [...new Set(keys.map((k) => R[k].id))];
@@ -815,7 +818,7 @@ async function hues(runDir, o) {
     // trace beside production
     const agreeRows = tk.map((k) => [k, R[k] ? R[k].hues.uses.filter(off).length : null, T[k].hues.uses.filter(off).length]);
     const diff = agreeRows.filter(([, a, b]) => a !== b);
-    L.push(`The trace beside the production run, uses outside the one meaning at 1440: ${agreeRows.length - diff.length} of ${agreeRows.length} pages equal.${diff.length ? ` Differing: ${diff.map(([k, a, b]) => `${k} ${a} vs ${b}`).join('; ')}.` : ''}`, '');
+    L.push(`The trace beside the production run, uses outside the one meaning at 1440: ${agreeRows.length - diff.length} of ${agreeRows.length} pages equal (the dev server's own "flags" button set aside).${diff.length ? ` Differing: ${diff.map(([k, a, b]) => `${k} ${a} vs ${b}`).join('; ')}.` : ''}`, '');
   }
 
   // ── (a) per page ──

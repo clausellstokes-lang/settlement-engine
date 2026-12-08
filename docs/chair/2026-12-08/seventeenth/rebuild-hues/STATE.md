@@ -36,6 +36,34 @@ THE ONE MEANING (roadmap item 7, as the seating prompt states it), the test of "
 ## PROGRESS
 - [x] the collector works on one page (CONFIRMED 2026-12-08: `take --only pricing` on a build of 7283492, both widths; 335 uses at 1440, the main action the $9.99 credit pack's button "Available at launch")
 - [x] take twice, agree (CONFIRMED 2026-12-08, on a production build of 7283492: runs A and B, 136 page-widths each, 0 failed; `agree-hues` exit 0, every use and every main action equal; part 1's `agree` exit 0 too)
-- [ ] trace (source lines)
-- [ ] HUES.md (a) to (e) and the main-action column (push after each)
+- [x] trace (CONFIRMED 2026-12-08: `hue-trace` on two vite dev servers, 1440; 67 of 68 pages; `route-error` FAILED on the dev server as in part 1 (its action's locator timed out at 15 s), so its uses have no source line. Beside the production run, uses outside the one meaning are equal on 66 of 67 pages once the dev server's own "flags" button (gold, 5 uses, not in the production build) is set aside; `route-loading` differs, 5 vs 118, as in part 1: the dev server does not hold the loading state. Untraced: 4 of 3,521, all svg fills, on `checkout-success` and `landing`.)
+- [x] HUES.md (c) first, then (a) with the main-action column, (b), (d); NOTES under the line: the roadmap's list of what leaves and where each stands in `src/` (for d), and the four tests read whole and run alone (e), each exit 0. Both notes were written by a helper agent of this seat from the roadmap on `lane/chair-2026-11-08` and the four test files; this seat read them and appends them unchanged.
 - [ ] report to the chair
+
+## THE FIGURES (HUES.md, at 1440, production run A; CONFIRMED)
+
+| family | uses | in its one meaning | outside |
+|---|---|---|---|
+| gold | 3,089 | 300 (main action) | 2,789: a control's chrome 1,460, structure 586, decoration 329, paid 144, unclassed 130 |
+| reds | 177 | 65 (structure 43, danger 22) | 112: main action 48, decoration 38, unclassed 24 |
+| slate | 73 | 16 | 57: tier ink 30, structure 14 |
+| purple | 416 | 97 | 319: structure 184, decoration 103 |
+| green | 136 | 0 | 136: tier ink 77, structure 32, decoration 15 |
+| blue (no meaning) | 242 | | decoration 104, structure 87, unclassed 44 |
+| amber (no meaning) | 27 | | |
+| lavender, pink | 0 | | by the rule's reading: see below |
+
+(a) 4 to 27 text colours a page, median 8, over 68 pages (the roadmap: median 9; landing 19). Most: landing 27, guide 17, create-advanced 16, compendium-tiers 16, account-subscription 15.
+(c) 3,521 uses outside the one meaning in the trace, at 208 source sites. Largest: `primitives/Button.jsx:190` (a button's border, `BORDER_STRONG` and `gold-500`) 900; `compendium/primitives.jsx:18` (the Compendium badge's tinted fill, `${color}18`) 388; `compendium/CompendiumDashboard.jsx:159` (`GOLD_TXT` on the A-Z terms) 227; `AccountMenu.jsx:307` (the menu's items, `gold-800` borders) 192; `compendium/primitives.jsx:18` (the badge's text, `gold-500`) 169.
+
+## WHAT IS UNSETTLED (for the chair)
+1. ALPHA SET ASIDE. The rule names a family by hue with alpha set aside, so the roadmap's LAVENDER (the violet `#7C3AED` at 6 to 25 per cent: `CustomContentGate.jsx:25-31`, the studio) counts as PURPLE, and lavender is 0. (d) lists the violet by name. The chair rules whether a tint is judged by its composite on the ground (lavender) or by its hue (purple).
+2. THE ROADMAP'S LIGHT BLUE AND PINK are, in the source, the slate (AI) tokens (`Button` variant `ai`, the Surveyor card) and `red-100`/`red-600` (the `danger` variant: Sign Out; the error box `swatch.danger`). They count as slate and reds here, not as blue or pink. The chair rules whether "light blue leaves" means slate leaves those controls.
+3. THE MAIN ACTION is a guess by size, and the rule's order puts AI and paid before it: on `pricing` the control taken is the $9.99 credit pack ("Available at launch"), so its gold counts as paid. (a) names the control taken on every page and width.
+4. AMBER (the warning ink, 27 uses) has no family in the rule; it is counted apart.
+5. THE TWO ADDITIONS (gradient stops; svg fill and stroke) are in their own columns of (b); the chair may strike them.
+6. Gold's largest class outside its meaning is a control's own chrome (1,460 of 3,089), almost all the secondary button's border (`Button.jsx:190`) and the account menu: what it becomes is the chair's.
+7. Green carries success NOWHERE on the counted pages; its uses are the tier chip of the account menu (`AccountMenu.jsx:307`, 76), the Compendium's category inks and decoration.
+
+## GATES
+No product file and no test is changed. The tool's own checks: `agree-hues` exit 0 and `agree` exit 0 (two takes, 136 page-widths). The four tests of (e) were run alone by name (each exit 0; NOTES).
