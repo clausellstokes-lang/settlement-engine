@@ -142,7 +142,7 @@ describe('the configuration before generation: no bare text on the painting', ()
     const { visited, bare } = bareTexts(root);
     // anchored: the walk reached the headers this rule is about.
     for (const must of [
-      'Create a settlement',
+      'Forge a settlement',
       'Character', 'Pick a settlement archetype to shape it in one tap',
       'Foundations', 'size, route, culture: the essentials',
       'Institutions, services and trade', 'force or forbid specifics', 'nothing forced or forbidden yet',

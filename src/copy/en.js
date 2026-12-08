@@ -154,8 +154,7 @@ export const en = Object.freeze({
     button:   'Generate',
     subline:  'Roughly 10 to 20 seconds. Watch the pipeline as it runs.',
     // Pre-generate config-screen header (canonical PageHeader idiom).
-    introEyebrow:  'Forge a settlement',
-    introTitle:    'Create a settlement',
+    introTitle:    'Forge a settlement',
     // Mode-specific guidance, chunked to one idea per sentence (voice rule 6).
     introSubtitleBasic:    'Pick a character and set the foundations, then generate. The simulator fills in everything else. To shape institutions, services, and trade yourself, switch to Advanced.',
     introSubtitleAdvanced: 'Pick a character and the foundations. Open Fine-tune and the deep constraints to control institutions, services, and trade. Generate when ready.',

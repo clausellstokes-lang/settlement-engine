@@ -4,10 +4,14 @@
 // rows for T-31's four cases are exactly these. Run from the repository root, with a detached worktree of BEFORE:
 //   git worktree add --detach ../walker-before <join-sha>
 //   node docs/chair/2026-12-08/seventeenth/words-build/tools/walker-lane-A.mjs ../walker-before <join-sha>
+// BANK BY HAND (T-31, cases (i) to (iii), each row named by the builder after reading its sentence):
+//   ... walker-lane-A.mjs ../walker-before <join-sha> --bank "after-base: site-verb-2026-12" <file>:<hash> ...
+// appends [thing, reason, first 120 characters, hash] for each named IN hit to the widened register's arm1[file] and
+// writes the file as its door does (files sorted, JSON.stringify(register, null, 1) and a newline). Never shrinks.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { bankedKeys, hitKey, literalHash, scanTree, WIDENED_REGISTER_REL } from '../../../../../../tests/lint/presumedThings.shared.mjs';
+import { bankedKeys, bankRow, hitKey, literalHash, scanTree, WIDENED_REGISTER_REL } from '../../../../../../tests/lint/presumedThings.shared.mjs';
 
 const ROOT = process.cwd();
 const BEFORE_ROOT = resolve(process.argv[2] || '../walker-before');
@@ -28,3 +32,21 @@ let out = 0, inn = 0, fresh = 0;
 for (const [k, h] of before) if (!after.has(k)) { out++; console.log(`OUT\t${h.file}\t${h.thing}\t${literalHash(h.text)}\tbanked:${bankedBefore.has(k)}\t${words(h.text)}`); }
 for (const [k, h] of after) if (!before.has(k)) { inn++; if (!bankedAfter.has(k)) fresh++; console.log(`IN\t${h.file}\t${h.thing}\t${literalHash(h.text)}\tbanked:${bankedAfter.has(k)}\t${words(h.text)}`); }
 console.log(`rows out ${out}, rows in ${inn}, of them unbanked ${fresh}`);
+
+const bi = process.argv.indexOf('--bank');
+if (bi > 0) {
+  const reason = process.argv[bi + 1];
+  const reg = JSON.parse(readFileSync(join(ROOT, WIDENED_REGISTER_REL), 'utf8'));
+  if (!Object.hasOwn(reg.reasons, reason)) throw new Error(`no such reason: ${reason}`);
+  for (const pick of process.argv.slice(bi + 2)) {
+    const [file, hash] = pick.split(':');
+    const hits = [...after.entries()].filter(([k, h]) => !before.has(k) && !bankedAfter.has(k) && h.file === file && literalHash(h.text) === hash);
+    if (hits.length !== 1) throw new Error(`${pick}: ${hits.length} unbanked IN hits match, not 1`);
+    (reg.arm1[file] ||= []).push(bankRow(hits[0][1], reason));
+    console.log(`BANKED\t${file}\t${hits[0][1].thing}\t${hash}\t${reason}`);
+  }
+  const arm1 = {};
+  for (const f of Object.keys(reg.arm1).sort()) if (reg.arm1[f].length) arm1[f] = reg.arm1[f];
+  reg.arm1 = arm1;
+  writeFileSync(join(ROOT, WIDENED_REGISTER_REL), `${JSON.stringify(reg, null, 1)}\n`);
+}

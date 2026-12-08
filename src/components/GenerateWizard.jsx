@@ -415,7 +415,6 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           <PageHeader
             as="h2"
             size="sm"
-            eyebrow={t('generate.introEyebrow')}
             title={t('generate.introTitle')}
             subtitle={wizardMode === 'advanced'
               ? t('generate.introSubtitleAdvanced')
@@ -485,7 +484,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           disabled={generating}
           busy={generating}
         >
-          {generating ? 'Generating draft…' : 'Generate Draft'}
+          {generating ? 'Forging…' : 'Forge a draft'}
         </Button>
         <p className="sf-readable-strip" style={{
           alignSelf: 'center',
@@ -618,8 +617,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           <ConfirmDialog
             open={!!pendingExit}
             tone="warning"
-            title="Leave this settlement?"
-            body="This settlement hasn't been saved yet. It's randomly generated, so the exact result won't come back, though your configuration is kept so you can regenerate."
+            title="Leave this draft?"
+            body="This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again."
             confirmLabel={pendingExit === 'new' ? 'Discard and start new' : 'Discard and go back'}
             onConfirm={() => doExit(pendingExit)}
             onCancel={() => setPendingExit(null)}
@@ -632,7 +631,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
         <>
           {/* The last-generated recall, as a clerk's note (green wash retired). */}
           <ClerkNote
-            rubric="Last generated"
+            rubric="Last forged"
             actions={
               <Button
                 variant="success"
@@ -661,7 +660,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
                 Or start a new settlement
               </div>
               <div style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED }}>
-                Pick a mode to begin a fresh generation. Your last settlement remains saved above.
+                Pick a mode to forge another.
               </div>
             </div>
             <ModeSelector

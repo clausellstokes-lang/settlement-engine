@@ -189,7 +189,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
           .isVisible()
           .catch(() => false);
         const configVisible = await page
-          .getByText(/Basic Generate|Advanced Generate|General Configuration|New settlement/i)
+          .getByText(/^Basic$|^Advanced$|General Configuration|New settlement/i)
           .first()
           .isVisible()
           .catch(() => false);

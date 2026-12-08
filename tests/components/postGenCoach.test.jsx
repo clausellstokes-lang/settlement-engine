@@ -9,7 +9,7 @@
  *   - the no-settlement gate + the dismissed gate,
  *   - each forward "what's next" move (save → export → refine → place) renders
  *     as its OWN step, with state-aware save framing,
- *   - "Generate another" (the detached footer) is never a coach step,
+ *   - "Forge another" (the detached footer) is never a coach step,
  *   - dismissal rides the UNIFIED sf:guidance store (not master's bespoke
  *     sf.postGenCoachDismissedAt), and the legacy sf:dismissed_whats_next
  *     dismissal read-once-migrates (WizardNextSteps' retained behaviour).
@@ -155,8 +155,8 @@ describe('PostGenCoach — what\'s-next steps', () => {
     expect(screen.getByText('Place it on your world map')).toBeTruthy();
     // The last forward move is the final step — "Done" replaces "Next".
     expect(screen.getByRole('button', { name: 'Done' })).toBeTruthy();
-    // "Generate another" is the detached footer, never a coach step.
-    expect(screen.queryByText('Generate another')).toBeNull();
+    // "Forge another" is the detached footer, never a coach step.
+    expect(screen.queryByText('Forge another')).toBeNull();
   });
 
   it('shows the free-account save framing for anonymous users', () => {

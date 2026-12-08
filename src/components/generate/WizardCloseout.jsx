@@ -230,7 +230,7 @@ export default function WizardCloseout() {
               // Deviated only via non-default enum picks (e.g. a fixed Tier);
               // those are the chips below — name the steering plainly here.
               <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 400, color: BODY }}>
-                Generating from your chosen foundations below.
+                Forging from your chosen foundations below.
               </span>
             )}
           </div>

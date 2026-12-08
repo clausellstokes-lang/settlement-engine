@@ -54,7 +54,7 @@ export function WizardEmptyState({
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, maxWidth: LANDING_MAX, margin: '0 auto', padding: `${SP.xl}px 0` }}>
       {merged ? (
         <section
-          aria-label="Create a settlement"
+          aria-label="Forge a settlement"
           style={{
             // ONE flat parchment plate holding both sections (the gold rule below
             // the instant-generator hero divides it from the mode picker).
@@ -79,9 +79,8 @@ export function WizardEmptyState({
         // header text bare on the painted page.
         <div style={{ background: CARD, border: `1px solid ${BORDER}`, padding: `${SP.lg}px ${SP.lg}px 0` }}>
           <PageHeader
-            eyebrow="Forge a settlement"
-            title="Create a settlement"
-            subtitle="Choose a generation mode to get started."
+            title="Forge a settlement"
+            subtitle="Pick a mode."
             size="lg"
           />
         </div>
