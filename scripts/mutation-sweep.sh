@@ -2043,6 +2043,81 @@ check_caught "feed-cure-6/the veil hands the cure the shown houses without their
 perl -0pi -e 's/  return projectShareVeil\(toPublicSafe\(settlement \|\| \{\}\), writeShareVeil\(\{\}, \[\]\)\);/  const page = projectShareVeil(toPublicSafe(settlement || {}), writeShareVeil({}, []));\n  if (settlement?.economicState) settlement.economicState = page.economicState;\n  return page;/' src/domain/display/playersRecordAtRest.js
 check_caught "feed-cure-6/the record at rest writes the players' economy back onto the owner's record" src/domain/display/playersRecordAtRest.js "npx vitest run tests/security/presenceFlagsShownHouses.test.js --no-file-parallelism" "(v) the owner's record is not touched: handed in deep-frozen, the players' record is the same"
 
+# 194-210. THE WALKERS' RULE (W-124 points 1 to 4; FEED-CURE 8, part W, 2026-12-08): each form a walker arm of
+#      tests/security/playerFilesAtRest.test.js did not see before, one plant per form. FEED-CURE 8 measured each in a plant
+#      worktree (unseen at 9da72605bf, red after 7529b32f8e, naming the planted file) and kept the bodies runnable in
+#      docs/chair/2026-12-05/sixteenth/feed-cure-8/tools/wPlants.json; FEED-CURE 9 enters them here from that file, byte for
+#      byte, each check narrowed to the arm the form proves ((g) -t listed, (d) -t producer, (f) -t census), each run once
+#      through this script's own mechanism. #194-#196 (g); #197-#200 (d) (each reds (g) too); #201-#210 (f).
+check_caught_planted "feed-cure-8/(g) sees the projection behind a string holding two slashes" \
+  src/domain/townMap/_mutsweepWStringSlashes.js \
+  $'const SEP = \'a//\'; import { toPublicSafe } from \'../display/publicSafe.js\'; export const plantSep = (s) => [toPublicSafe(s), SEP];' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+check_caught_planted "feed-cure-8/(g) sees the projection between two templates that open and close a comment" \
+  src/domain/townMap/_mutsweepWTemplateBlock.js \
+  $'const OPEN = `/*`;\nimport { toPublicSafe } from \'../display/publicSafe.js\';\nexport const plantTpl = (s) => toPublicSafe(s);\nconst CLOSE = `*/`;\nexport const marks = [OPEN, CLOSE];' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+check_caught_planted "feed-cure-8/(g) counts the projection's sibling in an unlisted file" \
+  src/domain/townMap/_mutsweepWSibling.js \
+  $'import { publicVeiledRecordOf } from \'../display/publicSafe.js\'; export const plantSibling = (s) => publicVeiledRecordOf(s);' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+check_caught_planted "feed-cure-8/(d) sees a producer take the projection by optional call" \
+  src/domain/briefs/_mutsweepWOptional.js \
+  $'import { toPublicSafe } from \'../display/publicSafe.js\'; export const plantOpt = (s) => toPublicSafe?.(s);' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t producer --no-file-parallelism"
+check_caught_planted "feed-cure-8/(d) sees a producer take the projection as a value" \
+  src/domain/briefs/_mutsweepWValue.js \
+  $'import { toPublicSafe } from \'../display/publicSafe.js\'; export const plantVal = (xs) => xs.map(toPublicSafe);' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t producer --no-file-parallelism"
+check_caught_planted "feed-cure-8/(d) sees a producer take the projection through call" \
+  src/domain/briefs/_mutsweepWCall.js \
+  $'import { toPublicSafe } from \'../display/publicSafe.js\'; export const plantCall = (s) => toPublicSafe.call(null, s);' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t producer --no-file-parallelism"
+check_caught_planted "feed-cure-8/(d) sees a producer's bare call behind a string holding two slashes" \
+  src/domain/briefs/_mutsweepWStringSlashes.js \
+  $'const SEP = \'a//\'; import { toPublicSafe } from \'../display/publicSafe.js\'; export const plantSep = (s) => [toPublicSafe(s), SEP];' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t producer --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees a tab read a reader by optional call" \
+  src/components/new/tabs/_mutsweepWOptional.jsx \
+  $'import { settlementBlocs } from \'../../../domain/display/politicsRead.js\'; export const plantOpt = (w) => settlementBlocs?.({ worldState: w, settlementId: \'x\' });' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees a tab read a reader through call" \
+  src/components/new/tabs/_mutsweepWCall.jsx \
+  $'import { settlementBlocs } from \'../../../domain/display/politicsRead.js\'; export const plantCall = (w) => settlementBlocs.call(null, { worldState: w, settlementId: \'x\' });' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees a tab hand a reader on as a value" \
+  src/components/new/tabs/_mutsweepWValue.jsx \
+  $'import { settlementBlocs } from \'../../../domain/display/politicsRead.js\'; export const plantVal = (args) => args.map(settlementBlocs);' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees a tab read a reader by a quoted key on a namespace" \
+  src/components/new/tabs/_mutsweepWQuoted.jsx \
+  $'import * as politics from \'../../../domain/display/politicsRead.js\'; export const plantQuoted = (w) => politics[\'settlementBlocs\']({ worldState: w, settlementId: \'x\' });' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees a tab read a reader by a renamed dynamic destructuring" \
+  src/components/new/tabs/_mutsweepWDynamic.jsx \
+  $'export async function plantDyn(w) { const { settlementBlocs: blocsOf } = await import(\'../../../domain/display/politicsRead.js\'); return blocsOf({ worldState: w, settlementId: \'x\' }); }' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees a tab read a reader through a default re-export imported back" \
+  src/components/new/tabs/_mutsweepWDefault.jsx \
+  $'export { realmPolitics as default } from \'../../../domain/display/politicsRead.js\'; import realmOf from \'./_mutsweepWDefault.jsx\'; export const plantDefault = (w) => realmOf({ worldState: w });' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees a tab read a reader through a namespace read by a computed key" \
+  src/components/new/tabs/_mutsweepWNamespace.jsx \
+  $'import * as politics from \'../../../domain/display/politicsRead.js\'; const KEY = [\'settlement\', \'Blocs\'].join(\'\'); export const plantNs = (w) => politics[KEY]({ worldState: w, settlementId: \'x\' });' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees a tab read a reader behind a string holding two slashes" \
+  src/components/new/tabs/_mutsweepWStringSlashes.jsx \
+  $'const SEP = \'a//\'; import { settlementBlocs } from \'../../../domain/display/politicsRead.js\'; export const plantSep = (w) => [settlementBlocs({ worldState: w, settlementId: \'x\' }), SEP];' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees the slicers' home read the realm feed" \
+  src/domain/ai/_mutsweepWSlicer.js \
+  $'export const plantSlice = (worldState) => (worldState?.wizardNews || []).map((e) => e.headline);' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-8/(f) sees a players' maker's home read the pulse history" \
+  src/domain/display/playersMutsweepWMaker.js \
+  $'export const plantMaker = (worldState) => (worldState?.pulseHistory || []).map((e) => e.summary);' \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+
 # 211. ARM (v) OF THE PRESENCE TEST READS EVERY BIRTH (the seventeenth chair's T-15 point 4; FEED-CURE 9, 2026-12-08): the
 #      players' record at rest writes the players' roster back onto the owner's record. That empties the births that hide a
 #      house, so (v), which looped over those births alone and asserted no count, passed it (measured before the cure: 2 red
