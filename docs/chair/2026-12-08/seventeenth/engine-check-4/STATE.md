@@ -131,8 +131,39 @@ Counts: 26 cap calls over HTTP, 4 streamed reads direct; every figure is the hea
 Over HTTP the stand-in reads the whole body before it builds the request, so the before-the-read half is proven only
 direct. Not mine (the seating prompt's item 4): the size of the caps themselves.
 
+## STATE 4 (written 2026-12-08 19:34 UTC): clause (iv)
+
+### CLAUSE (iv): STANDS (CONFIRMED); one observation by message
+"A refused call costs the caller what the header says it costs." What the header says (READ, index.ts): generation
+"spends no credits and touches no account row, so the rate guard is its only ceiling"; the spine puts every refusal but
+the guard's own before the limiter (bot 403, 405, 413, 400, 409, then the identity step's 401 and 403); the cost log
+writes one row per metered call from the identity step on, none for `stepMeta` or a shape refusal, and at most one per
+limiter key per limiter window for a rate refusal; a limiter error is a 429. Measured per refusal (`node tools/limits.mjs
+<seed> refusals`; each from a fresh address, the limiter counters and the cost-log table read before and after):
+| Refusal | Status | Limiter counted | Cost-log rows | Other writes |
+|---|---|---|---|---|
+| bot (a tool's user agent) | 403 | none | 0 | none |
+| GET | 405 | none | 0 | none |
+| whole body / generate cap / rest past 32 KB | 413 (each) | none | 0 | none |
+| invalid_json, invalid_op, invalid_seed, invalid_config, invalid_section | 400 (each) | none | 0 | none |
+| a pinned version not served | 409 `engine_version_retired` | none | 0 | none |
+| no service-role environment (direct) | 503 `engine_unavailable` | none | 0 | none |
+| a superseded session | 401 `session_superseded` | none | 1 (`refused`) | none |
+| an inactive account | 403 | none | 1 (`refused`) | none |
+| 20 calls past the minute (a visitor; an account) | 429 (each) | the refusing minute's own key and its refusal gate, 20 each; the DAY NOT AT ALL | 1 for the 20 | none |
+| the next minute, 8 calls | 6 × 200, 2 × 429 | minute 8, day 6, gate 2 | 7 (6 `ok`, 1 for the 2 refusals) | none |
+| past the day, 5 more in one minute | 429 (each) | minute 5, day 3, the day's gate 3, the minute's gate 2 (a call the day refuses has passed the minute's question, which counts it, in that minute only) | 1 (the minute gate's; the day gate's row was written at the first day refusal) | none |
+| a limiter error on the dial (the gate answers) / on both | 429 / 429 | the gate 1 / none | 1 / 0 | none |
+| for comparison, a generator throw (not a refusal) | 422 `generation_failed` | minute 1, day 1 (it passed the guard, as the spine orders) | 1 (`failed`) | none |
+THE DAY'S ALLOWANCE: a visitor served 6 and refused 20 in its first minute was served 200 in all that day before the
+day's 429 (`day 429 after 20 minute refusals`): no refusal spent any of the 200. No refusal touched a credit or an account row.
+Counts: 17 refusal kinds and one failure, about 630 calls in two runs of the scenario (the same figures; the table is
+the second's). One observation on the refusals at the identity step went to the chair by
+message; it does not move this clause's word, because the header names that row.
+
 ## Log
 - 19:03 UTC seat started; 19:10 the scratch merge (two ruled conflicts, tree 735d87ec35); 19:12 stand-in up;
   19:13-19:14 the HTTP runs; 19:15-19:20 the browser runs; 19:22 STATE 1 (clause (i)), pushed (1fbf4d7bca, 19:26; the hook's three lane gates green).
 - 19:15-19:25 the direct runs and the refusal costs (clauses (ii) to (v)); 19:26 STATE 2 (clause (ii)).
 - 19:29 STATE 2 pushed (7eb1eee6bd; the three lane gates green); 19:29 STATE 3 (clause (iii)).
+- 19:31 STATE 3 pushed (c6d9c7a0e2); 19:34 STATE 4 (clause (iv)).
