@@ -95,7 +95,8 @@ describe('value ladder — three lens-labeled rungs', () => {
   it('has tries / saves / simulates rungs each with tier + body, and no eyebrow (RULED-3 VL3)', () => {
     for (const rung of ['tries', 'saves', 'simulates']) {
       // VL3 cut the labels over the columns ("Try it. Save it. Run it."): the key is gone.
-      expect(tx(`valueLadder.rungs.${rung}`)).not.toHaveProperty('eyebrow');
+      expect(tx(`valueLadder.rungs.${rung}`), 'the rung is read').toHaveProperty('body');
+      expect(tx(`valueLadder.rungs.${rung}`)).not.toHaveProperty('eyebrow');  // anchored: the rung's body is asserted present just above
       expect(t(`valueLadder.rungs.${rung}.tier`).length).toBeGreaterThan(0);
       expect(t(`valueLadder.rungs.${rung}.body`).length).toBeGreaterThan(0);
     }
@@ -108,8 +109,9 @@ describe('value ladder — three lens-labeled rungs', () => {
   });
 
   it('carries no lens line and no subhead under its heading (RULED-3 VL2: each said the thesis again)', () => {
-    expect(tx('valueLadder')).not.toHaveProperty('lens');
-    expect(tx('valueLadder')).not.toHaveProperty('subhead');
+    expect(tx('valueLadder'), 'the ladder is read').toHaveProperty('rungs');
+    expect(tx('valueLadder')).not.toHaveProperty('lens');  // anchored: the ladder's rungs are asserted present just above
+    expect(tx('valueLadder')).not.toHaveProperty('subhead');  // anchored: the ladder's rungs are asserted present above
     expect(t('valueLadder.heading')).toBe('Accounts and tiers');
   });
 });
@@ -131,7 +133,8 @@ describe('About — The Living World tab copy', () => {
     }
     // RULED-3 SY0, SY3: the qualifier printed under each card is cut; what holds of all
     // four is said once, in the intro: time must advance, Cartographer, an advance undone.
-    expect(tx('aboutLiving')).not.toHaveProperty('qualifier');
+    expect(tx('aboutLiving'), 'the tab is read').toHaveProperty('systems');
+    expect(tx('aboutLiving')).not.toHaveProperty('qualifier');  // anchored: the tab's systems are asserted present just above
     const intro = t('aboutLiving.intro').toLowerCase();
     expect(intro).toContain('only when time advances');
     expect(intro).toContain('cartographer');

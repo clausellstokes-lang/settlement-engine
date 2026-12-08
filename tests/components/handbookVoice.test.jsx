@@ -58,7 +58,7 @@ describe('HowToUse — V-26b handbook voice (staged dark)', () => {
     expect(container.textContent).toContain(PLAIN_ONLY);
     // RULED-2 F1: the plain eyebrow is cut; the plain essay's own sentence stands in its place.
     expect(container.textContent).toContain('Every institution, NPC secret');
-    expect(container.textContent).not.toContain('The practical guide');
+    expect(container.textContent).not.toContain('The practical guide');  // anchored: the plain essay's own sentence is asserted present just above
     expect(container.textContent).not.toContain(VOICED_ONLY);
   });
 
@@ -70,7 +70,7 @@ describe('HowToUse — V-26b handbook voice (staged dark)', () => {
     expect(container.textContent).toContain(VOICED_ONLY);
     // RULED-2 G3: the voiced eyebrow is cut; the voiced essay's own anchor stands in its place.
     expect(container.textContent).toContain(VOICED_ANCHOR);
-    expect(container.textContent).not.toContain('The keeper’s craft');
+    expect(container.textContent).not.toContain('The keeper’s craft');  // anchored: the voiced anchor is asserted present just above
     expect(container.textContent).not.toContain(PLAIN_ONLY);
   });
 
@@ -156,7 +156,7 @@ describe('§906 — the voiced Handbook is READ on first paint of /about/guide',
     const h1 = screen.getByRole('heading', { level: 1 });
     expect(h1.textContent).toContain(VOICED_HEADER.title);
     // RULED-2 G3: the eyebrow is cut, so no eyebrow is read here; the cut is asserted.
-    expect(container.textContent).not.toContain('The keeper’s craft');
+    expect(container.textContent).not.toContain('The keeper’s craft');  // anchored: the h1's title is asserted present just above
     expect(container.textContent).toContain(VOICED_HEADER.subtitleLead);
     // …and one sentence of the voiced essay itself, five sections down the page.
     expect(container.textContent).toContain(VOICED_ANCHOR);
