@@ -33,8 +33,13 @@ import HistoryTab from '../../src/components/new/tabs/HistoryTab.jsx';
 import RumorsTab from '../../src/components/new/tabs/RumorsTab.jsx';
 import WarTab from '../../src/components/new/tabs/WarTab.jsx';
 import FaithTab from '../../src/components/new/tabs/FaithTab.jsx';
+import { FACE_STRESSES, editedAsTheOwnerEdits } from '../helpers/dmEditedRecords.js';
 
-const READER = { publicDossier: true, playerView: true };
+// The players' view (the page at rest). The owner's opted-in full share renders as the product renders it:
+// PublicDossierView passes `playerView={!shareDm}`, so that page is the DM's view of a public dossier (FIGURES 9).
+const PLAYER = { publicDossier: true, playerView: true };
+const DM_SHARE = { publicDossier: true, playerView: false };
+let READER = PLAYER;
 export const TABS = {
   overview: (s) => <OverviewTab settlement={s} narrativeNote={null} {...READER} />,
   substrate: (s) => <SubstrateTab settlement={s} reader />,
@@ -86,7 +91,7 @@ async function pageOf(rec, tab) {
 }
 const sha = (x) => createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex').slice(0, 16);
 
-export async function runShard({ shard, of, perTier, outDir, tree }) {
+export async function runShard({ shard, of, perTier, outDir, tree, edited = process.env.FIGCMP_EDITED === '1' }) {
   if (typeof window !== 'undefined' && !window.matchMedia) {
     window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   }
@@ -98,14 +103,22 @@ export async function runShard({ shard, of, perTier, outDir, tree }) {
   for (const tier of TIERS) for (let i = 0; i < perTier; i++, k++) {
     if (k % of !== shard) continue;
     const seed = `figcmp-${tier}-${i}`;
-    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier }), null, { seed, customContent: {} });
-    const birth = sha(s);
-    const row = (data) => ({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data, gallery_share_dm: false });
-    for (const [state, data] of [['unstamped', s], ['stamped', withPublicProse(structuredClone(s), composePublicProse(s))]]) {
-      const page = atRestDossier(row(data)).settlement;
-      for (const tab of Object.keys(TABS)) {
-        const entries = await pageOf(page, tab);
-        lines.push(JSON.stringify({ seed, state, tab, birth, h: sha(entries), entries }));
+    // FIGCMP_EDITED=1 (FIGURES 9): each birth under the i-th stress of the faces table, and the same record as its owner edits it
+    const stressed = edited ? { selectedStresses: [FACE_STRESSES[i % FACE_STRESSES.length]], selectedStressesRandom: false } : {};
+    const born = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...stressed }), null, { seed, customContent: {} });
+    for (const [rec, s] of edited ? [['birth', born], ['edited', editedAsTheOwnerEdits(born, seed)]] : [['birth', born]]) {
+      const birth = sha(s);
+      const row = (data, dm = false) => ({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data, gallery_share_dm: dm });
+      const roads = [['unstamped', row(s), PLAYER], ['stamped', row(withPublicProse(structuredClone(s), composePublicProse(s))), PLAYER]];
+      if (edited) roads.push(['full', row(s, true), DM_SHARE]); // the owner's opted-in full share, in the view its page renders
+      for (const [state, r, view] of roads) {
+        const page = atRestDossier(r).settlement;
+        READER = view;
+        for (const tab of Object.keys(TABS)) {
+          const entries = await pageOf(page, tab);
+          lines.push(JSON.stringify({ seed: edited ? `${seed}:${rec}` : seed, state, tab, birth, h: sha(entries), entries }));
+        }
+        READER = PLAYER;
       }
     }
   }

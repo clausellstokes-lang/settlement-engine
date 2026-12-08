@@ -7,7 +7,7 @@ executed in this seat; UNVERIFIED otherwise. Every gate below was read through `
 HEAD taken: `git rev-parse HEAD` = f1c9f785c964b97ca2f10faa0af5461b8297a508 (as the start file names). Setup: `npm ci` (exit 0), the
 repository unshallowed, the chair's record in a read-only worktree at `../chair`.
 
-### (i) THE MEASURE (written 2026-12-08 19:58 UTC, before any change to src)
+### (i) THE MEASURE (written 2026-12-08 19:52 UTC, before any change to src)
 Records: `tests/helpers/dmEditedRecords.js` (committed with the arms): births of the six sizes, each under one forced stress of
 the faces table (eleven stresses, 66 births), and each as its owner edits it (every power but the ruler renamed with `storeKind`;
 a power added in the draft, given a share, renamed; the ruler renamed). Roads read: the opted-in full share (`atRestDossier`,
@@ -22,6 +22,19 @@ inside a key the full share keeps (income rows and power rows, served rows only)
 **Table (2): every owner-only key the veiled projection serves today:** its rows (key, count, reader, what prints differently)
 went to the chair by message (rule 13), five rows on this corpus; the face's key is one of them and is the only one this unit
 strips. The chair rules the other rows; nothing is stripped for them here.
+
+### (ii) 7a's ARMS, RED AT THE BASE (written 2026-12-08 20:05 UTC)
+`tests/security/powerFaceOnShare.test.jsx`, on the edited records of `tests/helpers/dmEditedRecords.js` (66 births and the
+same as their owner edits them), through `sh scripts/gate-tail.sh`, at f1c9f785c9's src:
+| arm | the base (f1c9f785c9) | word |
+|---|---|---|
+| (F) the full share: every power answers to the face the owner's own page reads | red, 32 powers | CONFIRMED |
+| (V) the veiled projection: every power answers to the face the page at rest reads, and the face's owner-only key is not served | red, 338 (324 rows serving the key, 14 faces) | CONFIRMED |
+| (F) the witness: the full share's Power tab, in the view its page renders, prints the owner's line under a power with no one on its page | red, 14 of 14 | CONFIRMED |
+THE HARNESS MENDED (`harness/harness.jsx`, `harness/README.md`): the committed harness rendered the page at rest alone, and the
+lane's scratch variant (lost) rendered the full share in the player view. Now `FIGCMP_EDITED=1` renders edited records on
+three roads, the full share as `PublicDossierView` renders it (`publicDossier`, `playerView={false}`). What moved: the full
+share's tabs now take the DM's view, so its pages print what the owner's opted-in page prints (its DM sections).
 
 ## FIGURES 8: UNIT 6, PARTS 1-4 (`kind` MEASURED; THE GUARD'S ARM; THE GATES; THE PLANTS), from 5d927449cb on 2026-12-06 (opened 2026-12-06 21:17 UTC)
 **FIGURES UNIT 6 BUILT** (written 2026-12-06 23:13 UTC): parts 1-4 done; no code changed by this seat.

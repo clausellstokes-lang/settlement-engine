@@ -13,3 +13,10 @@ To re-run on a tree (a detached worktree of each side, with `node_modules` linke
 3. `node diff.mjs <out> <other-lines.tsv>`.
 
 Seeds: `figcmp-<tier>-<i>`, tiers thorp to metropolis, 100 each. Nothing here is a test of the suite; it is a measuring tool.
+
+FIGURES 9 (2026-12-08): `FIGCMP_EDITED=1` renders, for each birth (born under the i-th stress of the faces table), the birth
+and the same record as its owner edits it (`tests/helpers/dmEditedRecords.js`, which the tree must hold), each on three
+roads: at rest unstamped, at rest stamped, and the owner's opted-in full share. The full share renders as the product
+renders it: `PublicDossierView` passes `playerView={!shareDm}`, so its tabs take `publicDossier` with `playerView={false}`
+(the DM's view of a public dossier); the scratch harness before this rendered it in the player view. Seeds are
+`figcmp-<tier>-<i>:birth|edited`. Without the variable the harness runs as before.
