@@ -173,6 +173,20 @@ describe('src/styles/siteGrammar.css: the grammar under one root class, at the h
   });
 });
 
+describe('src/styles/foundersHall.css: the Hall\'s rules of its own, under the grammar (SITE-PAGE FOUNDERS 2)', () => {
+  const HALL_SHEET = join(ROOT, 'src/styles/foundersHall.css');
+  it('breaks none of the sheet\'s laws, every rule under the Hall\'s own root', () => {
+    const css = readFileSync(HALL_SHEET, 'utf8');
+    expect(readRules(css).length).toBeGreaterThan(5);
+    expect(breaches(css, '.sg')).toEqual([]);
+    for (const r of readRules(css)) for (const sel of r.selectors) expect(sel.startsWith('.sg.sg-hall'), sel).toBe(true);
+  });
+  it('its paper is the page tone, flat (the Hall takes no wash)', () => {
+    const sheet = readRules(readFileSync(HALL_SHEET, 'utf8')).find((r) => r.selectors.includes('.sg.sg-hall .sg-sheet'));
+    expect(sheet?.decls).toEqual([{ prop: 'background', value: 'var(--sem-page-bg)' }]);
+  });
+});
+
 describe('src/styles/siteWash.css: the wash, keyed on the painted wrapper\'s class', () => {
   it.runIf(existsSync(WASH))('breaks none of the sheet\'s laws', () => {
     const css = readFileSync(WASH, 'utf8');
