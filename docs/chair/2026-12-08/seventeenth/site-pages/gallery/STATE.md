@@ -1,4 +1,4 @@
-SITE-PAGE GALLERY 4 IN HAND <(c') merged; (d') next>. `git rev-parse HEAD` at the seat's start: 24be3e1791ca5a5477122a2c968f7e04598a5d74 (2026-12-08)
+SITE-PAGE GALLERY 4 IN HAND <(d') pushed; (e) next>. `git rev-parse HEAD` at the seat's start: 24be3e1791ca5a5477122a2c968f7e04598a5d74 (2026-12-08)
 BASE ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 (the join `lane/fourth-join-2026-12-06`; `git rev-parse HEAD` at the seat's start, 2026-12-08)
 
 # SITE-PAGE GALLERY: STATE
@@ -219,7 +219,7 @@ Nothing yet.
 - CUT: the gold "N votes" badge over a card's picture; the vote button in the card's foot is the count's one printing. Q3.
 - CUT: a card's date (e.g. "Nov 1, 2026"); it stays on the town's own page; the sorts "Newest" and "Recently
   updated" remain.
-- CHANGED: a card's facts "Town / 141 pop. / Riverside" (or "/ River", "/ Plains") becomes "Town, River Valley, 141
+- CHANGED: a card's facts "Town / 141 pop. / Riverside" (the terrain `riverside`) becomes "Town, River Valley, 141
   pop." (commas; the terrain in the filter's and Create's word: Riverside to River Valley, Plains to Plains /
   Farmland, Hills to Rolling Hills, Forest to Forest / Woodland, Desert to Desert / Arid; the population after the
   terrain). RULED-1 G3.
@@ -485,4 +485,29 @@ label alone.
   passed, 2 skipped (`siteGrammarSheet`'s two build arms, no `dist`), exit 0 (`viewPages` 284, `galleryListGuards` 37,
   `siteGrammarSheet` 17, `viewPageGround` 12). At the join c9d474ebd5 (its own checkout; `galleryListGuards` is not
   there): 7 files, 390 passed, 2 skipped, exit 0. Green alike.
+
+### (d') THE SPAN (CHOICE (1)): BUILT
+
+- THE LAYOUT COMMIT 6c32f25785617319a796bfb67e600c785c8fba08 (`GalleryListCard.jsx` and its arm, nothing else): the
+  facts line is built of three parts, each with its label and whether its class cases it; a tier or a terrain with no
+  label (`TIER_LABELS`, `TERRAIN_LABELS`) prints inside `<span className="gx-cap">`; a labelled one, and the
+  population, print as bare text. The commas and the order are as G3 ruled. The fixture's `river` prints "River" again
+  through `.gx-cap` (`text-transform: capitalize`, `galleryPage.css` line 33).
+- THE ARM (arm 5 of `tests/design/galleryListGuards.test.jsx`, no new file), on the real card: an unlabelled tier
+  (`outpost`) and an unlabelled terrain (`river`) each inside `.gx-cap`, the line's text "outpost, river, 141 pop.";
+  a labelled tier and terrain (`town`, `riverside`) print "Town, River Valley, 141 pop." with no element in the line.
+  RED FIRST at d39d88149: 1 failed (the unlabelled arm), 38 passed. At the span: 39 passed. PLANT (the wrapper removed,
+  the cased branch printing the bare label): 1 failed, 38 passed; restored, sha256 equal.
+- THE GUARDS AND THE PINS BY NAME, before the span (d39d88149, its own checkout) beside the span (31 files:
+  `aboutSplit`, `doorMounts.walker`, `doorSites.walker`, `galleryCampaignsTab`, `galleryFilterParity`,
+  `galleryListErrorSurface`, `galleryPage`, `galleryPageErrorBoundary`, `phoneChromeFloor.census`,
+  `underDevelopmentDoors`, `viewPageGround`, `contrast`, `galleryFilterNames.census`, `galleryFocusOrder`,
+  `galleryListGuards`, `guidanceOrigin.walker`, `lucideTotality`, `mutationCoverageManifest`,
+  `negativeAssertionAnchor.walker`, `observedShapeBaseline`, `observedShapeCorpus.graph`, `observedShapeMigration`,
+  `observedShapeReaders.walker`, `observedShapeSentinel`, `pageClashCensus.walker`, `presumedThings.walker`,
+  `rawButtonBaseline`, `uiA11yContract.walker`, `campaignRuntimeRouteGate`, `gallerySidebarRestore`,
+  `safetyReaderBytes`): before 5 failed, 552 passed; after 5 failed, 554 passed (the two new). THE SAME FIVE, their
+  failure text equal line for line (diffed): `phoneChromeFloor.census` (1), `negativeAssertionAnchor.walker` (1),
+  `observedShapeReaders.walker` (2), `safetyReaderBytes` (1); none names a gallery file and none moved. Said once,
+  not chased. The veto row on the facts line now names `riverside` alone (FOR THE OWNER'S VETO, above).
 
