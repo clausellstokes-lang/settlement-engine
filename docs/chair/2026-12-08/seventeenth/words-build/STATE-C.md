@@ -1,6 +1,6 @@
 # WORDS-BUILD C: STATE
 
-CLOSING WORD: (C3 at work; see "WORDS-BUILD C3" at the end). C2 closed WORDS-BUILD C2 STOP PQ-F3 (C2: D15 replaced; the rows ruled by message; L11; RULED-8 whole built). The predecessor's word was WORDS-BUILD C STOP RULED-8.
+CLOSING WORD: WORDS-BUILD C3 STOP (5) RULED-10 (C3 built units 1 to 4: the reader's cure, the walker's three reasons, PQ-F3, L11's form; see "C3: WHERE THIS SEAT STOPS" at the end). C2 closed WORDS-BUILD C2 STOP PQ-F3; the predecessor's word was WORDS-BUILD C STOP RULED-8.
 
 ## WORDS-BUILD C2 (the successor; seated 2026-12-08 17:3x UTC)
 
@@ -606,3 +606,21 @@ wordsBuildC.pins, aiFallbackTotality, aiSurfaceSourceScan, screenLetterFeedAtRes
 oracleRemoved: 227 passed, 6 skipped at the tip. THE HASH CONDITION (T-27): `tests/ui/safetyReaderBytes.test.jsx`
 red at the base and at the tip by the same list, 3,235 entries, sha256 of the list 46a79b11f5fa5f37 before and after:
 EQUAL.
+
+## C3: WHERE THIS SEAT STOPS, AND WHAT IS LEFT
+
+STOPPED AT ITS LINE (the seating prompt's point 7: this seat's own estimate of its context neared 120,000 after unit (4);
+unit (5) would not fit, so it was not started). No file of unit (5) or (6) is changed here.
+BUILT AND PUSHED (sha): (1) the reader's cure 3855ceb5e8 · (2) the walker's three reasons 6de0b1fc9 · (3) PQ-F3
+db5f8e6e5 · (4) L11's form 6ed74ef57 · this STATE line after it.
+LEFT, in order, for a successor:
+1. UNIT (5): RULED-10's five rows of this lane's pages, N5, N6, A19, A20, A21 as amended (`RULED-10.md` in the record's
+   words folder, its sections 1 to 4 and 8; the ruling holds over its table). Pins move with their lines and nothing
+   else. Run the style law (`scripts/lib/style-law-scan.mjs`) on each ruled line first; a struck phrase is a STOP row.
+2. UNIT (6): the join merged (`git fetch origin lane/fourth-join-2026-12-06`, its tip at that minute, the sha said); the
+   presumed-things walker, the style law's walker and the copy tests that read this lane's files, by name; the close.
+   A conflict in a product file: STOP and name the files to the chair. The register merges with the three reasons
+   byte-equal (lines 27 to 30 equal the doors lane's at 42626583b7). The PlaceInRegionCard hit leaves with the join.
+NOT THIS LANE'S (the seating prompt's point 5): `tests/lint/.prose-numerics-baseline.json` (the joiner re-keys it once
+on the final tree; red, named); the server text X12 (the joiner's at the final tree).
+ASKED OF THE CHAIR, OPEN: the gauge's spoken text at the cap (`SaveQuotaMeter.jsx:111`, ". at cap"; C3-3).
