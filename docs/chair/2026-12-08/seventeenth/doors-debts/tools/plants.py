@@ -32,6 +32,10 @@ PLANTS = {
            'tests/components/doorsGuideLivingWorld.test.jsx',
            "    color: ground === 'dark' ? GOLD_B : GOLD_TXT_PAINTED,\n",
            "    color: ground === 'dark' ? GOLD_TXT_PAINTED : GOLD_TXT_PAINTED, // PLANT M-45: the dark ground's gold changed\n"),
+  'M-46': ('src/index.css',
+           'tests/components/surveyorDoorPress.test.js',
+           ".sf-door-tab {\n  position: fixed;\n",
+           ".sf-door-tab {\n  position: fixed;\n  transform: translateY(-50%); /* PLANT M-46: centred by transform again */\n"),
 }
 
 def sha(p):

@@ -2,7 +2,9 @@
 
 STATE: base d455697c1a431b32e858c163dbf573a754710f18 (the fourth join's tip when seated: D-cures merged
 after the start file's 21297794ce, which is its ancestor). Part 1 BUILT (fb672be739), Part 2 BUILT (783ef8626b),
-Part 3 BUILT (88c69e0d7a). DOORS 18 BUILT 88c69e0d7a.
+Part 3 BUILT (88c69e0d7a); first close DOORS 18 BUILT 88c69e0d7a (accepted). Part 4 (the chair's third unit,
+16:57 UTC) BUILT after merging the join's tip 58358e2b8b (merge c7b202ed53); closed again at the head of the
+last commit's subject.
 
 Seat: DOORS 18 of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file:
 `docs/chair/2026-12-08/seventeenth/prompts/START-DOORS-18.txt` on `lane/chair-2026-11-08`.
@@ -129,10 +131,31 @@ doorsGuideDecreeRung, doorsGuideHowToUse, doorsGuideRegistryHubs, doorsGuideShar
 underDevelopmentMark): 9 files, 34 tests passed before and after. No other file reads the guide test.
 Anchor walker after Part 3: unchanged (red only by doorMounts.walker).
 
+## Part 4 — the wave-0 negative (the chair's third unit; BUILT, CONFIRMED)
+
+Merged `lane/fourth-join-2026-12-06` at 58358e2b8beed66b42e357d8f35ade40cb975d9f (FOURTH JOIN DOORS 5: D-doors
+clean) into this lane: clean, merge commit c7b202ed53; package files unchanged.
+
+Red first, the anchor walker by name on the merge: 1 failed | 8 passed, its list ONE file:
+`tests/components/surveyorDoorPress.test.js: 1 un-anchored negative assertion(s) at line(s) 34 (frozen ceiling 0)`
+(SITE-DEFECTS B, dfbe334d1e). No other wave-0 file listed; the mounts walker has left the list (D-doors).
+
+Cure: MARKER, on the assertion's own line. The negative is a regex with metacharacters
+(`/(^|[;\s])transform\s*:/`), which `toContain` cannot express, so the helper does not fit; its subject `door`
+(the `.sf-door-tab` rule body) is proven present on the line above (`toBeTruthy`, 'anchor: the door has its rule')
+and matched for `translate` on the line below. The assertion is unchanged.
+
+Plant M-46 (`plants.py M-46`; `transform: translateY(-50%)` added to `.sf-door-tab` in src/index.css): red at
+surveyorDoorPress.test.js:34 `expected '\n  position: fixed;\n  transform: tr…' not to match /(^|[;\s])transform\s*:/`.
+Restored, sha256 equal. The file by name: 2 passed. No other file reads it.
+
+The anchor walker by name after: 9 passed (exit 0); its list is EMPTY.
+
 ## Left red, and whose
 
-- Anchor walker "no NEW un-anchored negative": doorMounts.walker (3) — the doors lane's (DOORS 14 by T-17).
-- Park arm 107 > 106: doorMounts.walker's one `test.each` — the doors lane's.
+- (At the first close) anchor walker: doorMounts.walker (3); park arm 107 > 106 by its one `test.each` — the
+  doors lane's; D-doors cleared the anchor list (Part 4: the anchor walker is green on the merge). The park arm
+  was not re-run after the merge (not asked).
 - Census: already red before this seat (+124/+17/+107/+558/+159 against the register) — the owner's figure.
 
 ## LEFT, AND WHY
