@@ -1,3 +1,5 @@
+SITE-PAGE GUIDE 4 AT b751bc6e8eea3dcab6fc5b54498608bb7e3a7e36 (`git rev-parse HEAD` at its start); unit (a) done, the join merged at 36a4c7d82; (b) to (d) follow.
+
 # SITE-PAGE GUIDE: STATE
 
 SITE-PAGE GUIDE STOP (Guide, part 1: the Living world part not yet composed). The seat reached its context line
@@ -435,3 +437,47 @@ Set-up to repeat the proofs: `node <join>/docs/chair/2026-12-08/seventeenth/rebu
 --tree <tree> --work <dir>` (two builds, ~2 min each), `take --work <dir> --out <run> --only guide,create,
 compendium-entry,public-frame,pricing,terms --chromium /opt/pw-browsers/chromium`, `compare <runA> <runB> --md <md>`;
 serve `<dir>/e2e` by `npx vite preview --outDir <dir>/e2e --port 4181|4182 --strictPort`.
+
+# SITE-PAGE GUIDE 4 (successor seat, 2026-12-08 from 21:53 UTC)
+
+Started at `git rev-parse HEAD` = b751bc6e8eea3dcab6fc5b54498608bb7e3a7e36 (the container's checkout stood at
+8df8ed297 and was fast-forwarded to the pushed tip, nothing local lost).
+
+## THE SCROLL PROOF: THE CHAIR'S RULING AND ITS RESULT (the chair, 2026-12-08 21:55 UTC)
+
+THE RULE (it replaces the count wherever the count is written, the start file and this STATE included): the scroll
+proof is read as a SHARE, not a count. The measure is the share of frames dropped among the frames the run scrolled,
+on the WORST of at least three runs, with the raster time a frame beside it where the tool gives it. A page PASSES
+when its tip's worst share is no more than twice its base's worst share AND its raster time a frame is no more than a
+quarter above the base's. Where the base's page is shorter than two screens the base is no baseline: the tip is held,
+in shares, against /terms and /pricing measured in the same run, and passes when its worst share is no more than the
+worse of those two. A count alone fails nothing: a page the grammar lengthens scrolls more frames.
+
+THE RESULT: THE GUIDE PASSES, on GUIDE 3's measure as it stands (not measured again, by the chair's word). The base's
+page is 5.35 screens at 1440 and 12.15 at 390, so the base is the baseline at both widths.
+
+| width | base worst | tip worst | twice the base's share | raster ms a frame, base / tip (limit: base + 25%) | |
+|---|---|---|---|---|---|
+| 1440 (9 runs each) | 12 of 396 = 3.0% | 31 of 1,065 = 2.9% | 6.1% | 19.0 / 20.5 (limit 23.75) | PASS |
+| 390 (3 runs each) | 4 of 945 = 0.42% | 5 of 1,425 = 0.35% | 0.85% | not taken at 390 | PASS |
+
+GUIDE 3's STOP (a) is answered by this ruling and closed.
+
+## (a) THE JOIN MERGED (CONFIRMED)
+
+`git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`: the join's tip merged is
+741fe2e3c0a8ba622a1b4dca9682f96effb62551 (131 commits past the base 954738e697); the merge's own sha is
+36a4c7d82f272559f1386109bfa7f1ae93eaf00e. Two files conflicted; no word was judged in either:
+
+- `src/config/pageBackgrounds.js`: the shared lists. Every lane's entries kept: `WASH_NAMES` = terms, privacy, about,
+  roadmap, guide; `VIEW_GROUNDS` adds `about-what-this-is` (about), `roadmap` (roadmap) and `about-guide` (guide).
+  The generator (`node scripts/generate-wash-outlines.mjs`) rewrote the five outlines unchanged; `--check` OK, 5
+  outlines, exit 0 (through gate-tail).
+- `tests/components/aboutSplit.test.jsx`: both lanes took a page out of the shared page header (What this Is by
+  SITE-PAGE ABOUT, the Guide by this lane). Kept both: neither file is in `PAGE_FAMILIES`; both live anchors are
+  `className="sg-head"`; the join's `GRAMMAR_HEAD_PAGES` arm (What this Is) and this lane's `GRAMMAR_PAGES` arm (the
+  Guide) both stand; the no-hand-rolled-h1 scan keeps the two section files only.
+
+Auto-merged without conflict: `HowToUse.jsx`, `deepCraftKillList.test.js` (this lane's borderRadius 82 -> 77 beside
+the join's rgbaLiterals 158 -> 157), `siteGrammarSheet.test.js`. Before the commit: `aboutSplit`, `washOutlines`,
+`washWrapper`, `viewPages`, `deepCraftKillList`, `guideGrammar` by name through gate-tail: 6 files, 350 tests, exit 0.
