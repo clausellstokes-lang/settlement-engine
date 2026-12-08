@@ -12,23 +12,34 @@
 /** The id of a class's heading: `class-<word>` (the index's links land here). */
 export const classAnchor = (word) => `class-${String(word || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
-/** The index: one link to each class's heading, in the page's order. */
+/**
+ * The index: one link to each class's heading, in the page's order. An item's `count` (a figure the
+ * section computes from its rows, never a literal) prints beside its link, as the sample prints it.
+ */
 export function SectionIndex({ label, items }) {
   return (
     <nav className="sg-index" aria-label={label}>
-      {items.map(({ id, text }) => (
-        <span key={id} className="cx-ix"><a href={`#${id}`}>{text}</a></span>
+      {items.map(({ id, text, count }) => (
+        <span key={id} className="cx-ix"><a href={`#${id}`}>{text}</a>
+          {count != null && <span className="cx-count">{count}</span>}</span>
       ))}
     </nav>
   );
 }
 
-/** One class: its heading (anchored) and its ruled roll of rows. */
-export function RollGroup({ id, heading, children }) {
+/**
+ * One class: its heading (anchored) and its ruled roll of rows. `head` is the word over the rows' fact
+ * column (the sample's "Size"): drawn for the eye only, since each row's fact carries the same word as
+ * its own label for a screen reader (`RollRow`), so a reader of the list hears it once per row.
+ */
+export function RollGroup({ id, heading, head, children }) {
   return (
     <section>
       <h2 id={id}>{heading}</h2>
-      <ul className="cx-roll">{children}</ul>
+      <ul className="cx-roll">
+        {head && <li className="cx-rollhead" aria-hidden="true"><span className="sg-label">{head}</span></li>}
+        {children}
+      </ul>
     </section>
   );
 }
@@ -36,16 +47,25 @@ export function RollGroup({ id, heading, children }) {
 /**
  * One entry: an anchored row whose summary carries the name (and the Core mark, with its title), and whose
  * fold holds the entry's own text. `open` opens the fold (a search in progress, so what matched is shown).
+ * `fact` (`{ label, value }`) prints one fact on the row, under the roll's head of the same word; its label
+ * is hidden from the eye (the head shows it) and kept for a screen reader, so the row is heard as
+ * "<label> <value>", no less than the fold's field list said it.
  */
-export function RollRow({ id, name, core, coreTitle, open, children }) {
+export function RollRow({ id, name, core, coreTitle, open, fact, children }) {
+  const title = <>
+    <span className="cx-name">{name}</span>
+    {core && <span className="cx-core" title={coreTitle}>{core}</span>}
+  </>;
   return (
     <li id={id} data-filter-entry="">
       <details className="cx-fold" open={open || undefined}>
-        {/* The row's fact column (`cx-row` with `cx-fact` and the roll's head "Size") waits a ruling on
-            its words: the size stays, as today, a labelled fact inside the fold. */}
         <summary>
-          <span className="cx-name">{name}</span>
-          {core && <span className="cx-core" title={coreTitle}>{core}</span>}
+          {fact ? (
+            <span className="cx-row">
+              <span>{title}</span>
+              {fact.value && <span className="cx-fact" data-inst-fact={fact.label}><span className="sr-only">{`${fact.label} `}</span>{fact.value}</span>}
+            </span>
+          ) : title}
         </summary>
         <div className="cx-body">{children}</div>
       </details>

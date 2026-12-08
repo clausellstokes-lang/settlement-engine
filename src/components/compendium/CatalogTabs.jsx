@@ -266,10 +266,10 @@ export function NeighbourTab({ search='' }) {
 const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) || {}).label || null;
 const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
 // The facts as the field list of the entry's fold (CompendiumRoll.jsx `RollFacts`), in today's order.
+// The size is printed once, on the row under the roll's head "Size" (`RollRow`'s `fact`), not here.
 function InstitutionFacts({ inst }) {
   const f = institutionFacts(inst);
   return <RollFacts rows={[
-    ['Size', tierLabel(f.size)],
     ['Priority slider', f.priority && cap(f.priority)],
     // The powers named, largest share first — no figures (the owner, X-45: "just simply
     // saying which ones they back in that row is plenty enough").
@@ -319,6 +319,13 @@ export function InstitutionsTab({ _config, search }) {
     }
     return [...by.entries()].map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
   }, [filtered]);
+  // The index's count beside each class: the rows of the whole section under that class, computed from the
+  // list the page prints with no search. The sample is silent on a search, so the counts do not move with one.
+  const classCounts = useMemo(() => {
+    const n = new Map();
+    for (const inst of all) n.set(inst.category || '', (n.get(inst.category || '') || 0) + 1);
+    return n;
+  }, [all]);
   if (loadFailed && all.length === 0) {
     return (
       <div role="alert" className="sg-notice">
@@ -343,16 +350,17 @@ export function InstitutionsTab({ _config, search }) {
         No institutions match your search. Clear the search box above to see the full catalog.
       </p>
     ) : (<>
-      <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, text: k.word }))} />
+      <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, text: k.word, count: classCounts.get(k.word) }))} />
       {classes.map((k) => (
-        <RollGroup key={k.id} id={k.id} heading={k.word}>
+        <RollGroup key={k.id} id={k.id} heading={k.word} head="Size">
           {/* id: the global search's landing anchor for this institution (H6). */}
           {k.rows.map((inst) => (
             <RollRow key={inst.name} id={institutionAnchor(inst.name)}
               name={institutionDisplayName(inst)}
               core={inst.required ? 'Core' : null}
               coreTitle="Always present at this tier. Generated every time, never rolled by chance."
-              open={!!search}>
+              open={!!search}
+              fact={{ label: 'Size', value: tierLabel(institutionFacts(inst).size) }}>
               {inst.desc && <p>{inst.desc}</p>}
               <InstitutionFacts inst={inst} />
             </RollRow>))}

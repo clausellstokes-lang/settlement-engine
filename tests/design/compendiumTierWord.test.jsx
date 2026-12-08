@@ -43,10 +43,11 @@ describe('P38: the Compendium says "Thorpe"', () => {
     expect(az.container.textContent).not.toMatch(BARE);
     cleanup();
     const inst = render(<InstitutionsTab config={{}} search="" />);
-    // The size is a field list's pair since SITE-PAGE COMPENDIUM 3 (the label "Size" beside its value;
-    // the colon was the old card line's): a row's "Size" reads "Thorpe".
-    const sizes = [...inst.container.querySelectorAll('[data-inst-fact="Size"]')].map((d) => d.textContent);
-    expect(sizes).toContain('SizeThorpe');
+    // The size is printed once, on the row, under the roll's head "Size" since SITE-PAGE COMPENDIUM 4 (its
+    // label "Size" kept for a screen reader, hidden from the eye; the colon was the old card line's):
+    // a row's "Size" reads "Thorpe".
+    const sizes = [...inst.container.querySelectorAll('summary .cx-fact[data-inst-fact="Size"]')].map((d) => d.textContent);
+    expect(sizes).toContain('Size Thorpe');
     // anchored: the rows are shown to print Size beside Thorpe on the line above
     expect(inst.container.textContent).not.toMatch(BARE);
   });

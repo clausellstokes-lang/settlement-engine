@@ -77,15 +77,19 @@
 
 /* ---- C. THE FOLDED ROLL (the sample's rule C): a section's entries as rows of a ruled roll, each row
    folding the entry's own text; the index by class above. Built by `compendium/CompendiumRoll.jsx`.
-   The row's fact column and the roll's head wait a ruling on their words and are not carried. ---- */
+   The row carries one fact (the size) under the roll's head; the index carries each class's count. ---- */
 .sg .cx-lead { margin: 0 0 var(--space-6); }
 .sg .cx-lead p { margin: 0 0 var(--space-2); }
 .sg .cx-ix { display: inline-flex; align-items: center; min-height: 32px; }
+.sg .cx-count { font-family: 'Nunito', system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; color: var(--oc-ink-secondary); margin-left: 0.4em; }
 .sg .cx-roll { list-style: none; margin: 0 0 var(--space-7); padding: 0; max-width: 44rem; }
 .sg .cx-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
 .sg .cx-roll > li:first-child { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .cx-roll > li.cx-rollhead { border-top: 0; text-align: right; padding: 0 0 var(--space-1); color: var(--oc-ink-secondary); }
 .sg .cx-fold summary { display: list-item; cursor: pointer; padding: var(--space-2) 0; min-height: 44px; color: var(--oc-ink-strong); }
 .sg .cx-fold summary::marker { color: var(--oc-ink-secondary); }
+.sg .cx-row { display: inline-flex; width: calc(100% - 1.2em); justify-content: space-between; align-items: baseline; gap: var(--space-4); }
+.sg .cx-fact { flex-shrink: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-body); }
 .sg .cx-name { font-family: 'Lora', Georgia, serif; font-size: 16px; font-weight: 700; color: var(--oc-ink-deepest); }
 .sg .cx-core { margin-left: 0.6em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary); }
 .sg .cx-body { padding: 0 0 var(--space-4) 1.2em; }
