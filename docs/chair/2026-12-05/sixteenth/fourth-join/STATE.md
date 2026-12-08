@@ -801,7 +801,7 @@ CONFIRMED.
 - `phoneChromeFloor.census` 1/9: the same 17 rows; /account 107 beside 103 unchanged; none newly moved.
 CONFIRMED.
 
-### UNIT (5): THE GUIDE (the chair's message of 22:24Z; written 22:35Z)
+### UNIT (5): THE GUIDE (the chair's message of 22:24Z; written 22:29Z by date -u)
 | merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 22:24:20Z) |
 |---|---|---|---|---|
 | SITE-PAGE GUIDE 4 (BUILT bcde714036, STATE closed) | site-page-guide @ **d9f1f91378** (= its remote tip; it had merged the join at 741fe2e3c) | **51de964849** | none (merge-tree dry run clean; merge tree = merge-tree's exactly) | 47 files by name, 1,035 passed, 9 failed, 2 skipped (1,046); 41 of 47 green |
