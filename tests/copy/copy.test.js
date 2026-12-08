@@ -42,8 +42,9 @@ describe('t()', () => {
   });
 
   it('does not interpolate when no vars passed (preserves braces)', () => {
-    // footer.copyright = "© {year} SettlementForge"
-    expect(t('footer.copyright')).toBe('© {year} SettlementForge');
+    // footer.copyright = "© {year} SettlementForge." (RULED-1 row F: the mark reads
+    // "© 2026 SettlementForge. Simulated from constraints.")
+    expect(t('footer.copyright')).toBe('© {year} SettlementForge.');
   });
 });
 
@@ -135,6 +136,9 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     const line = t('footer.antiAi');
     expect(typeof line).toBe('string');
     expect(line.toLowerCase()).toContain('simulated');
+    // RULED-1 row F (RULE B): the footer says how a town is made and nothing about AI.
+    expect(line).toBe('Simulated from constraints.');
+    expect(line).not.toMatch(/\bAI\b/i);
   });
 
   it('hero subtitle uses "simulated in seconds" framing (not "generated")', () => {
