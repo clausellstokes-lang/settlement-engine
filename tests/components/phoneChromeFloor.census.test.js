@@ -480,7 +480,8 @@ const ROUTE_BASELINE = Object.freeze({
   // (12 px, not below the chrome floor, so the census no longer counts it as floored); it still renders 14 px
   // on a phone and 12 px on desktop, never smaller than the 12 px fact lines. A fall, said here.
   '/compendium':            { roots: 1, files: 50, floored: 203, ruled: 3, bare: 0 },
-  '/about/what-this-is':    { roots: 1, files: 16, floored: 7, ruled: 1, bare: 0 },
+  // RULED-2/RULED-4 on About (the words pass): floored 7 -> 6, one floored site left the page with its cut words; re-measured by this census.
+  '/about/what-this-is':    { roots: 1, files: 16, floored: 6, ruled: 1, bare: 0 },
   '/about/guide':           { roots: 1, files: 12, floored: 13, ruled: 3, bare: 0 },
   '/account':               { roots: 1, files: 46, floored: 107, ruled: 5, bare: 0 },
   // floored 86 -> 87 (GREEN-BASE, 2026-11-08, re-measured; red at the base 262e8b255 and on every wave lane): ENGINE-5's
