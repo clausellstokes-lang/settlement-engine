@@ -1,5 +1,9 @@
 # SITE-PAGE CREATE FIRST: STATE (seat 2 started at `git rev-parse HEAD` = 8954094bcf296899358dcafa58042a8903d5a4ac; base `be48e037e3faa304a1d468331358c342d1ddeec4`)
 
+The first screen is listed nowhere on the ground: it keeps today's painting. (The chair, 22:24 UTC; held by arm 6 of
+`tests/components/createFirstScreen.guards.test.jsx`: on a `generate.pages` table listing `basic` and `advanced`, no
+mode resolves to ground 'today', a form to the wash; `first` planted into the table: 1 red; restored.)
+
 CLOSED `SITE-PAGE CREATE-FIRST STOP proofs` by seat 2 at its context line (2026-12-08, about 23:20 UTC), as the chair's
 22:40 message allows. BUILT AND PUSHED by seat 2: (D), (E1), (E2), (E3), (F), the chair's correction of the picture
 (a8e454026), the pictures (19c5cc3e5, sent; the first set 110c09b00 is superseded). NOT DONE: the proofs on the

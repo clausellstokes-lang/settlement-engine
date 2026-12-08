@@ -40,6 +40,7 @@ import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import FoundingWorlds from '../../src/components/generate/FoundingWorlds.jsx';
 import FoundingWorldsCards from '../../src/components/generate/FoundingWorldsCards.jsx';
 import { CARD, GOLD } from '../../src/components/theme.js';
+import { resolveViewBackground, VIEW_GROUNDS } from '../../src/config/pageBackgrounds.js';
 import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
 import { forkIdentity } from '../../src/lib/anonForkSalt.js';
 import { migrateSettlementConfig } from '../../src/lib/settlementConfigMigration.js';
@@ -281,4 +282,29 @@ describe('one gold action on the first screen, with and without the note of an i
       expect(gold(container)).toEqual(['Forge a town']);
     });
   }
+});
+
+/**
+ * 6. THE FIRST SCREEN IS LISTED NOWHERE ON THE GROUND (the chair, 2026-12-08 22:24 UTC). When the forms lane lists
+ *    `basic` and `advanced` in `VIEW_GROUNDS.generate.pages`, the first screen keeps today's painting by being
+ *    absent from that table. Held on such a table, so it holds after the two lanes meet.
+ */
+describe('the first screen keeps today\'s painting when the forms are listed on the ground', () => {
+  const FORMS = Object.freeze({
+    generate: Object.freeze({ pages: Object.freeze({
+      basic: Object.freeze({ wash: 'create', width: 'working' }),
+      advanced: Object.freeze({ wash: 'create', width: 'working' }),
+    }) }),
+  });
+  test('no mode and no settlement: ground "today", no wash; a form on the same table: the wash (the control)', () => {
+    const first = resolveViewBackground({ view: 'generate', wizardMode: null, settlement: null }, FORMS);
+    expect(first.ground).toBe('today');
+    expect(first.washName).toBeNull();
+    const basic = resolveViewBackground({ view: 'generate', wizardMode: 'basic', settlement: null }, FORMS);
+    expect(basic.ground).toBe('wash');
+  });
+  test('the product\'s own table lists no `first`', () => {
+    expect(Object.hasOwn(VIEW_GROUNDS.generate?.pages || {}, 'first')).toBe(false);
+    expect(VIEW_GROUNDS.generate?.pages ? true : !VIEW_GROUNDS.generate).toBe(true);
+  });
 });
