@@ -1,5 +1,41 @@
 # WORDS-BUILD A: STATE
 
+**WORDS-BUILD A3 (the second successor, session_019yED1PBA8BvBYfvM8zCpmx), seated 2026-12-08; `git rev-parse HEAD` at seating: 41a47510404003d4bf2274b4a0247ec6efd3c369 (the base the chair named).** Its work: the rows section (4) marks LEFT, in four pushes: (i) the landing with T-10a; (ii) the Gallery; (iii) the Compendium and the search descriptions; (iv) the join merged and the close. Its progress is in "WORDS-BUILD A3" just below.
+
+## WORDS-BUILD A3
+
+### Found at seating: two reds the lane made, outside every earlier gate list (STOP, sent to the chair at once)
+
+Run by name at the base 41a4751040, CONFIRMED (executed): (1) `tests/components/welcomeJourney.test.jsx:103` reds "landing copy key for forgeReadOn is missing": `landing.forge.readOn` was cut by d68591937d (RULED-1 on the landing) and the test still asks for its control. (2) `tests/lint/presumptionClasses.walker.test.js:208` reds one NEW undeclared line, `src/components/GenerateWizard.jsx` · goods:none · "This draft isn't saved, and the same result won't come back. ..." (A9, 146226a547). Both are accepted rows' pin or register; (1) wants a pin re-cast to the cut, (2) a row in a shrink-only register (not this seat's to sign). Not touched; the chair's ruling asked.
+
+### (i) The landing, with T-10a: BUILT e6ac990e7c, CONFIRMED (executed)
+
+Rows A1, A3, A18, N1, T-10a. T-10a's constant read first (`LandingBelowFold.jsx` `withTierMark`): it only places the mark after the first occurrence of its text in the Cartographer body; 'custom content.' occurs once in the new body, at its end. Plant: the constant back to 'gallery import.' with the new body reds `sellingDoors` (1 of 23, the closer-line arm); restored, sha256 equal (3f84470056a8b48e).
+
+GATES, before (41a4751040) and after, 41 entries by name (`tests/copy` whole; the hero's, the landing's and the sample's readers found by search; `sellingDoors`, `sellingDoorsPricingPage`, `doorSites.walker`; `copyKeyResolution`, `samenessCensus`, `errorCopyBaseline`, `negativeAssertionAnchor`, `presumptionClasses`, `styleLaw`, `presumedThings`; `prerenderRoutes`, `metaShell`, `sitemap`; the kill list, contrast): 60 files, 675 tests; before 5 failed, after 5 failed, the same five by name and by message (the base's): `voiceMechanics` 2 (`CampaignStatePanel.jsx`), `presumedThings` 1 (`PlaceInRegionCard.jsx`), and the two above. `landingClaimsParity`, `landingProseGrounding` green before and after. A search for the old words: `sellingDoors.test.jsx:257` alone quoted T-10a's line; `homeHeroInstantOrigin.test.jsx` alone located the signed-in button by "Generate a". Not moved, named: the comment `e2e/flow-c-save-journey.spec.js:52` ("Signed-in CTA reads Generate a {size}"; its regex matches "Forge a" too).
+
+T-31, this page's lines (`walker-lane-A.mjs ../walker-before 41a4751040`, a worktree of the base): hits before 0, after 1; out 0, in 1.
+
+| File | Thing | Case | Old hash | New hash | The sentence | Commit |
+|---|---|---|---|---|---|---|
+| `src/components/HomeHero.jsx` | smith | (iii) | new | 5d42d9f4d60843c4 | "Pick a size and forge a settlement, from thorpe to metropolis." (A3, the signed-in hero's lead; the old line "Roll a settlement" had no row) | e6ac990e7c |
+
+`presumedThings.walker` after the bank: 43 tests, 1 failed, the base's `PlaceInRegionCard.jsx` line only.
+
+PROOF: `node docs/chair/2026-12-08/seventeenth/words-build/tools/proof-A.mjs` (rows added to `tools/rows-A.tsv`): "every built row proven", A1 :489, A3 :340, A18 :1719, N1 :110, T-10a :288 and its mark :43.
+
+THE OWNER'S LIST, page (i) (old beside new; his veto, by row):
+
+| Page | Row | Old | words | New | words |
+|---|---|---|---|---|---|
+| Landing, the signed-in hero's button | A1 | Generate a {size} | 3 | Forge a {size} | 3 |
+| Landing, the signed-in hero's lead | A3 | Pick a size. Roll a settlement: instant generation, every size from thorp to metropolis. | 14 | Pick a size and forge a settlement, from thorpe to metropolis. | 11 |
+| Landing, the sample's footer | A18 | A whole settlement from the simulator. Yours generates in eight seconds. | 11 | A whole settlement from the simulator. Yours is forged in about eight seconds. | 13 |
+| Landing, the brief card | N1 | Sign in free to keep your towns in your Library. | 10 | Sign in free to keep your settlements in your Library. | 10 |
+| Landing, the Cartographer card | T-10a | Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import. [mark] | 19 | Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content. [mark] | 19 |
+
+NEXT: (ii) the Gallery (N2 both halves, N3, N4, S5).
+
 **WORDS-BUILD A2 STOP A1** (the chair's word of about 18:40 UTC: the platform counted the seat's context near its line; finish the group in hand, start no new one). RULED-10 on Create and the buying flow BUILT (146226a547, 20ece066cd); the landing's, the Compendium's, the search descriptions' and the Gallery's rows LEFT (table below). Both walkers by name on 20ece066cd: presumed-things 42 of 43 (the one red the join's `PlaceInRegionCard.jsx` line), style law 20 of 20.
 
 **WORDS-BUILD A2 (the successor, session_019yED1S2a1tWZkVdtA8rJyz), seated 2026-12-08 18:00 UTC; `git rev-parse HEAD` at seating: 90c5b6f73cb5879136eb46b514d170c610ee379c (the base the chair named).** Its work is sections 2 to 5 of "LEFT FOR THE SUCCESSOR" at the end; its progress is in "WORDS-BUILD A2" just below. Everything under it is the predecessor's, accepted, not redone.
@@ -41,16 +77,16 @@ Per file, rows out and in: GenerateWizard.jsx 0 out, 3 in; WizardOutputToolbar.j
 | A7, A8, A9 with D2, A10, A11, A12, A13, A14, A15, A16 | BUILT | 146226a547 (A15 the success page's "Forge another"). A11's condition: picking a mode there calls `clearSettlement()` directly (`GenerateWizard.jsx`, the ModeSelector's `onModeChange`); it does NOT pass the leave dialog when the draft is unsaved. A DEFECT, named to the chair, not mended (the chair: it goes to another lane) |
 | A27 (with :87), A28, S1, S2, S3, S4, S6, X1, X2, X5 | BUILT | 20ece066cd |
 | S7 | BUILT on its measure | 20ece066cd. `ControlsStrip` mounts only in `InstitutionalGrid`, `ServicesTogglePanel`, `TradeDynamicsPanel`, each mounted only by `generate/LayeredConfigurationPanel.jsx` (Create's Advanced); "tiers" is the grid's all-sizes view (`tier === 'all'`). No dossier mount. The 85 test files that read the grids and `safetyReaderBytes` give the same reds before (146226a547) and after, line for line, all the base's |
-| A1 | LEFT (next) | `src/components/HomeHero.jsx:489` "Generate a ${size}" to "Forge a ${size}" |
-| A3 | LEFT | `src/components/HomeHero.jsx:340` to "Pick a size and forge a settlement, from thorpe to metropolis." |
-| A18 | LEFT | `src/copy/en.js:1720` (`footer`) to "A whole settlement from the simulator. Yours is forged in about eight seconds." |
-| N1 | LEFT | `src/copy/landing.js:110` "towns" to "settlements" |
+| A1 | BUILT (A3) e6ac990e7c | `src/components/HomeHero.jsx:489` "Generate a ${size}" to "Forge a ${size}" |
+| A3 | BUILT (A3) e6ac990e7c | `src/components/HomeHero.jsx:340` to "Pick a size and forge a settlement, from thorpe to metropolis." |
+| A18 | BUILT (A3) e6ac990e7c | `src/copy/en.js:1720` (`footer`) to "A whole settlement from the simulator. Yours is forged in about eight seconds." |
+| N1 | BUILT (A3) e6ac990e7c | `src/copy/landing.js:110` "towns" to "settlements" |
 | A23 | LEFT | `src/components/compendium/RegistryHubs.jsx:151` to "A settlement is forged; the living world then runs its region for years." (the mark stays at its end); re-cast only `tests/components/doorsGuideRegistryHubs.test.jsx:26`'s constant |
 | A24, A25, N8 | LEFT | `src/lib/seo.js:75`, `:83-84`, `:33`; pins `tests/components/sellingDoors.test.jsx:284, :290` |
 | N2 (two halves, ONE commit), N3, N4 | LEFT | `src/components/ShareToGallery.jsx:656` with `src/components/HowToUse.jsx:440` (that sentence only; `aboutCurrent.test.jsx` green before and after, not re-cast); `ShareToGallery.jsx:509`; `src/components/gallery/UnlistedShareBar.jsx:66`; pin `tests/components/doorsGuideShareCanon.test.jsx:64` |
 | S5 | LEFT | `src/components/gallery/GallerySidebar.jsx:81` "Tier" to "Size"; pins `tests/ui/gallerySidebarRestore.test.jsx:35, :39` |
 | A2, D1, D9, D10, the dead keys | NOT BUILT | RULED-10 section 4 |
-| T-10a (the chair's message of 18:16 UTC, T-35; it reached this seat only after its stop) | LEFT | `src/copy/landing.js:288` (the Cartographer card's body): OLD "Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import." NEW "Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content."; with `src/components/home/LandingBelowFold.jsx:43` `CLOSED_TIER_SENTENCE` Cartographer 'gallery import.' to 'custom content.' (read its use at `:427` first; STOP if it does more than place the mark). One commit; pins `sellingDoors`, `landingClaimsParity`, `landingProseGrounding` and a search for the old words, green before and after by name |
+| T-10a (the chair's message of 18:16 UTC, T-35; it reached this seat only after its stop) | BUILT (A3) e6ac990e7c | `src/copy/landing.js:288` (the Cartographer card's body): OLD "Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import." NEW "Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content."; with `src/components/home/LandingBelowFold.jsx:43` `CLOSED_TIER_SENTENCE` Cartographer 'gallery import.' to 'custom content.' (read its use at `:427` first; STOP if it does more than place the mark). One commit; pins `sellingDoors`, `landingClaimsParity`, `landingProseGrounding` and a search for the old words, green before and after by name |
 
 GATES for both commits, CONFIRMED (executed): every test file that imports a changed file (70 and 62 found by search, lists in the commits' runs), `tests/copy` whole, `copyKeyResolution`, `samenessCensus`, `errorCopyBaseline`, `negativeAssertionAnchor`, `doorSites.walker`, `prerenderRoutes`, `metaShell`, `sitemap`, `styleLaw`. Reds after are the base's only, each run at the base by name and equal: `voiceMechanics` 2 (`CampaignStatePanel.jsx`), `architectureFreshness` 2, `phoneChromeFloor.census` 1 (the same seven rows), `engineServiceStoreParity` 4, `siteCoherenceRatchet` 1, `sovereigntyLightingContract.walker` 1, `safetyReaderBytes` 1.
 
