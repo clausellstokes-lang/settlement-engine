@@ -34,7 +34,26 @@ THE OWNER'S LIST, page (i) (old beside new; his veto, by row):
 | Landing, the brief card | N1 | Sign in free to keep your towns in your Library. | 10 | Sign in free to keep your settlements in your Library. | 10 |
 | Landing, the Cartographer card | T-10a | Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import. [mark] | 19 | Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content. [mark] | 19 |
 
-NEXT: (ii) the Gallery (N2 both halves, N3, N4, S5).
+### (ii) The Gallery and the share panels: BUILT aa686f9a45, CONFIRMED (executed)
+
+Rows N2 (both halves in this one commit: the share dialog's two places, `ShareToGallery.jsx:656` and `:704`, and the Guide's one sentence of `SHARE_ENTRY_SENTENCES`, `HowToUse.jsx:440`, no other line of that file), N3, N4, S5. Plant: the Guide's half alone returned to its old words reds `aboutCurrent` (1 of 8); restored, sha256 equal (625e5d09ff0a5a00). `aboutCurrent` not re-cast, green before and after.
+
+GATES, before (2198d2811a) and after, 50 entries by name (`tests/copy` whole; every test file that reads `ShareToGallery`, `UnlistedShareBar`, `GallerySidebar` or `HowToUse`, found by search; `doorsGuideSites`, `doorSites.walker` (the guide table names `HowToUse.jsx`); the lint walkers as page (i)): 67 files, 652 tests; before 6 failed, after 6 failed, the same by name and by message, all the base's: `voiceMechanics` 2, `presumedThings` 1 (`PlaceInRegionCard.jsx`), `presumptionClasses` 1 (A9, asked), `phoneChromeFloor.census` 1, `playerFilesAtRest` 1 (the security file reads `ShareToGallery.jsx`; red at the base, equal after).
+
+T-31: no hit of this page's lines moved (`walker-lane-A.mjs`: out 0, in 0 beyond page (i)'s banked row).
+
+PROOF: `proof-A.mjs`: N2 :656 (and :704), the Guide :440, N3 :509, N4 :66, S5 :81, "every built row proven".
+
+THE OWNER'S LIST, page (ii):
+
+| Page | Row | Old | words | New | words |
+|---|---|---|---|---|---|
+| Share dialog (two places) and the Guide's sharing entry | N2 | A town can be listed in the gallery and have an unlisted link at the same time. | 15 | A settlement can be listed in the gallery and have an unlisted link at the same time. | 15 |
+| Share dialog, the import note | N3 | ... It copies the town as it is today, not the frozen copy. | 12 | ... It copies the settlement as it is today, not the frozen copy. | 12 |
+| The unlisted link's bar | N4 | ... shows the town as it changes. Listing the town in the gallery ... | 13 | ... shows the settlement as it changes. Listing it in the gallery ... | 12 |
+| Gallery, the filter's heading | S5 | Tier | 1 | Size | 1 |
+
+NEXT: (iii) the Compendium (A23) and the search descriptions (A24, A25, N8).
 
 **WORDS-BUILD A2 STOP A1** (the chair's word of about 18:40 UTC: the platform counted the seat's context near its line; finish the group in hand, start no new one). RULED-10 on Create and the buying flow BUILT (146226a547, 20ece066cd); the landing's, the Compendium's, the search descriptions' and the Gallery's rows LEFT (table below). Both walkers by name on 20ece066cd: presumed-things 42 of 43 (the one red the join's `PlaceInRegionCard.jsx` line), style law 20 of 20.
 
@@ -83,8 +102,8 @@ Per file, rows out and in: GenerateWizard.jsx 0 out, 3 in; WizardOutputToolbar.j
 | N1 | BUILT (A3) e6ac990e7c | `src/copy/landing.js:110` "towns" to "settlements" |
 | A23 | LEFT | `src/components/compendium/RegistryHubs.jsx:151` to "A settlement is forged; the living world then runs its region for years." (the mark stays at its end); re-cast only `tests/components/doorsGuideRegistryHubs.test.jsx:26`'s constant |
 | A24, A25, N8 | LEFT | `src/lib/seo.js:75`, `:83-84`, `:33`; pins `tests/components/sellingDoors.test.jsx:284, :290` |
-| N2 (two halves, ONE commit), N3, N4 | LEFT | `src/components/ShareToGallery.jsx:656` with `src/components/HowToUse.jsx:440` (that sentence only; `aboutCurrent.test.jsx` green before and after, not re-cast); `ShareToGallery.jsx:509`; `src/components/gallery/UnlistedShareBar.jsx:66`; pin `tests/components/doorsGuideShareCanon.test.jsx:64` |
-| S5 | LEFT | `src/components/gallery/GallerySidebar.jsx:81` "Tier" to "Size"; pins `tests/ui/gallerySidebarRestore.test.jsx:35, :39` |
+| N2 (two halves, ONE commit), N3, N4 | BUILT (A3) aa686f9a45 | `src/components/ShareToGallery.jsx:656` with `src/components/HowToUse.jsx:440` (that sentence only; `aboutCurrent.test.jsx` green before and after, not re-cast); `ShareToGallery.jsx:509`; `src/components/gallery/UnlistedShareBar.jsx:66`; pin `tests/components/doorsGuideShareCanon.test.jsx:64` |
+| S5 | BUILT (A3) aa686f9a45 | `src/components/gallery/GallerySidebar.jsx:81` "Tier" to "Size"; pins `tests/ui/gallerySidebarRestore.test.jsx:35, :39` |
 | A2, D1, D9, D10, the dead keys | NOT BUILT | RULED-10 section 4 |
 | T-10a (the chair's message of 18:16 UTC, T-35; it reached this seat only after its stop) | BUILT (A3) e6ac990e7c | `src/copy/landing.js:288` (the Cartographer card's body): OLD "Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import." NEW "Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content."; with `src/components/home/LandingBelowFold.jsx:43` `CLOSED_TIER_SENTENCE` Cartographer 'gallery import.' to 'custom content.' (read its use at `:427` first; STOP if it does more than place the mark). One commit; pins `sellingDoors`, `landingClaimsParity`, `landingProseGrounding` and a search for the old words, green before and after by name |
 
