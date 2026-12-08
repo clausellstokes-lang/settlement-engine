@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * welcomeFilmOnce.test.jsx — THE WELCOME'S FILM IS FETCHED ONCE A LEG (the landing's ruling 1).
+ * welcomeFilmOnce.test.jsx: THE WELCOME'S FILM IS FETCHED ONCE A LEG (the landing's ruling 1).
  *
  * MEASURED 2026-12-08 (SITE-PAGE LANDING 4, its STATE): /home at 1440, signed out, walked by
  * screens on a production build: 33 film requests, 72,746 KB for 41,128 KB of files. Each of
