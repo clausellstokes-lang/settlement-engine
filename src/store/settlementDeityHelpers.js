@@ -38,6 +38,7 @@ import { buildRegistry, mintDeityRef } from '../lib/customRegistry.js';
 import { reconcileCultImposition } from '../domain/worldPulse/religionState.js';
 import { deitySnapshotFrom, worldFaithsForSave } from '../domain/deitySnapshot.js';
 import { customContentForActiveContext } from './activeCustomContentContext.js';
+import { customContentMayDraw } from '../lib/customContentDraw.js';
 
 // The zero-import authority lives in domain so headless preview/event paths and
 // store intent paths share one source without reversing the engine dependency.
@@ -162,6 +163,10 @@ export function setPrimaryDeityImpl(get, deityRefId, opts = {}) {
     });
   }
 
+  // While the custom content page is closed (lib/customContentDraw.js) no deity is
+  // given to a town, from the library or the world's record; the clear above still runs.
+  if (!customContentMayDraw()) return null;
+
   // RESTORE-FROM-WORLD: resolve against the campaign's own recorded faiths for
   // this settlement, not the authoring registry. The dispatched ref is the
   // surviving STATE KEY verbatim — never re-minted — because the pantheon ledger
@@ -245,6 +250,10 @@ export function imposeCultImpl(get, deityRefId, removeRef = null) {
       payload: { deityRef: removeRef || null, snapshot: null },
     });
   }
+
+  // While the custom content page is closed (lib/customContentDraw.js) no cult is
+  // imposed from the library; the removal above still runs.
+  if (!customContentMayDraw()) return null;
 
   // Resolve the ref → authored deity → frozen snapshot (intent time, store layer).
   const registry = buildRegistry(customContentForActiveContext(state));

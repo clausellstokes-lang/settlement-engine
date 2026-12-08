@@ -2058,4 +2058,9 @@ export const en = Object.freeze({
       },
     },
   },
+  // ── THE DOORS (lib/underDevelopment.js; the owner's order of 2026-12-06) ─────
+  // The two words a closed page shows, and nothing else (components/UnderDevelopment.jsx).
+  doors: {
+    underDevelopment: 'Under development',
+  },
 });

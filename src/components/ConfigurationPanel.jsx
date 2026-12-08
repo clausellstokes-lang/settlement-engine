@@ -14,6 +14,7 @@ import Button from './primitives/Button.jsx';
 import Disclosure from './primitives/Disclosure.jsx';
 import { ClerkNote } from './generate/ClerkNote.jsx';
 import { useRealmMagicDefault } from './generate/useRealmMagicDefault.js';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
 const PARCHMENT=swatch['#F7F0E4'];
 const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
@@ -293,8 +294,11 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         <input type="text" aria-label="Settlement Name (optional)" maxLength={25} placeholder="Leave blank to generate automatically" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
         {config.customName&&<div style={{fontSize:FS.xs,color:MUTED,marginTop:3,textAlign:'right'}}>{25-(config.customName||'').length} characters remaining</div>}
       </div>
-      {/* §14b — Use custom content toggle (homebrew data layer). Default ON. */}
-      {canUseCustom && customCount > 0 && (() => {
+      {/* §14b — Use custom content toggle (homebrew data layer). Default ON.
+          Withheld while the custom content page is closed (src/lib/underDevelopment.js);
+          its stored value is left as it is, and no town draws on custom content then
+          (store/settlementContentRuntime.js). */}
+      {!doorClosed(DOOR.CUSTOM_CONTENT) && canUseCustom && customCount > 0 && (() => {
         const on = config.useCustomContent !== false;
         return (
           <label htmlFor="useCustomContent" style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',padding:'8px 10px',marginBottom:12,border:`1px solid ${on?swatch.magic:BORDER2}`,background:on?'rgba(124,58,237,0.06)':CARD}}>

@@ -20,6 +20,20 @@
  * existing suites use.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+// The Realm and custom content pages are closed (src/lib/underDevelopment.js). The
+// arms whose upsell those pages withhold open them by the shared helper
+// (tests/helpers/openDoors.js), by setting `doors.open = true`.
+const doors = vi.hoisted(() => ({ open: false }));
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const opened = (await import('../helpers/openDoors.js')).openDoors(actual, ['realm', 'custom-content']);
+  return {
+    ...actual,
+    doorClosed: (name) => (doors.open ? opened.doorClosed(name) : actual.doorClosed(name)),
+  };
+});
+beforeEach(() => { doors.open = false; });
 import { render, screen, cleanup, within } from '@testing-library/react';
 
 // ── Shared mocks ─────────────────────────────────────────────────────────────
@@ -112,6 +126,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   });
 
   it('PlaceInRegionCard: the non-premium "Upgrade" teaser CTA', () => {
+    doors.open = true;
     setStore({
       config: {},
       updateConfig: () => {},
@@ -171,6 +186,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   });
 
   it('DeityAssignmentPanel: the free-tier "Upgrade to premium" upsell', () => {
+    doors.open = true;
     setStore({
       settlement: { tier: 'town', config: {} },
       customContent: { deities: [] },
@@ -185,6 +201,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   });
 
   it('DeityAssignmentPanel: the lapsed renew "Upgrade to premium" is locked, the SHED Remove stays live', () => {
+    doors.open = true;
     setStore({
       settlement: {
         tier: 'town',
@@ -207,6 +224,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   });
 
   it('EventComposerDeityField: the patron and cult "Upgrade to premium" upsells', () => {
+    doors.open = true;
     const props = {
       settlement: { tier: 'town', config: {} },
       customContent: {},

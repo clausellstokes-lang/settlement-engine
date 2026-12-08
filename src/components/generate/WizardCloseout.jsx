@@ -16,6 +16,7 @@
 import { useMemo } from 'react';
 import { useStore } from '../../store/index.js';
 import { buildRegistry } from '../../lib/customRegistry.js';
+import { customContentMayDraw } from '../../lib/customContentDraw.js';
 import {
   GOLD_TXT, GOLD_BG, INK, BODY, MUTED, BORDER, CARD, CARD_HDR, sans, serif_, FS, SP } from '../theme.js';
 
@@ -145,7 +146,14 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
 }
 
 export default function WizardCloseout() {
-  const config              = useStore(s => s.config);
+  const storedConfig        = useStore(s => s.config);
+  // While the custom content page is closed (lib/customContentDraw.js) a stored patron
+  // is not given to the new town, so the summary names none; the stored config is untouched.
+  const mayDraw             = customContentMayDraw();
+  const config = useMemo(
+    () => (mayDraw ? storedConfig : { ...storedConfig, primaryDeityRef: null }),
+    [mayDraw, storedConfig],
+  );
   const institutionToggles  = useStore(s => s.institutionToggles);
   const servicesToggles     = useStore(s => s.servicesToggles);
   const goodsToggles        = useStore(s => s.goodsToggles);

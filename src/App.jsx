@@ -43,6 +43,7 @@ import LegalRibbonRow from './components/footer/LegalRibbonRow.jsx';
 import FeatureErrorBoundary from './components/FeatureErrorBoundary.jsx';
 import Button from './components/primitives/Button.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
+import { DOOR, doorClosed } from './lib/underDevelopment.js';
 import IconButton from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
@@ -568,7 +569,8 @@ export default function App() {
     // Free wanderers clicking Realm see a Cartographer-upgrade pitch (cooldown 24h
     // via the moments library; premium auto-skipped; anon is handled richer on the
     // Realm landing itself, so we fire the lighter moment here only for free users).
-    if (id === 'realm' && authTier !== 'anon' && authTier !== 'premium') {
+    // Not while the Realm's door stands (lib/underDevelopment.js): the pitch sells a closed page.
+    if (id === 'realm' && authTier !== 'anon' && authTier !== 'premium' && !doorClosed(DOOR.REALM)) {
       import('./lib/pricingMoments.js').then(({ triggerPricingMoment }) => {
         const setActive = useStore.getState().setActivePricingMoment;
         triggerPricingMoment('map_clicked', setActive, { tier: authTier });

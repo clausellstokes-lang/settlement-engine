@@ -17,6 +17,8 @@ import { OperationsHub, SystemsHub } from './compendium/RegistryHubs.jsx';
 import { CalamityHub } from './compendium/CatalogHubs.jsx';
 import { CompendiumHubGrid, AtoZIndex } from './compendium/CompendiumDashboard.jsx';
 import { CustomContentManager, ReadOnlyCustomContentList, CUSTOM_CATEGORIES } from './compendium/CustomContent.jsx';
+import UnderDevelopment from './UnderDevelopment.jsx';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 // The flat per-entry index (already in the compendium chunk via the global
 // search) + the lazy per-entry head helpers — V-19 long-tail routing.
 import { COMPENDIUM_INDEX } from '../domain/compendium/searchIndex.js';
@@ -359,6 +361,11 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
         </div>
       </>
     );
+  } else if (doorClosed(DOOR.CUSTOM_CONTENT)) {
+    // THE DOOR (lib/underDevelopment.js, the owner's order of 2026-12-06): at every width the
+    // custom content page shows the two words in place of its search, its manager, the phone's
+    // gate and its read-only list. No premium gate or pitch stands in their place.
+    body = <UnderDevelopment door={DOOR.CUSTOM_CONTENT} />;
   } else if (isMobile) {
     // MY CUSTOM CONTENT on a phone (ruling H4: its gates unchanged inside its page).
     // The manager is desktop-grade authoring; the phone can SEARCH and READ existing

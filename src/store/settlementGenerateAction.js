@@ -106,6 +106,7 @@ import {
   GENERATION_REQUEST_KIND,
 } from '../lib/generationProtocol.js';
 import { loadSettlementContentRuntimeOptions } from './settlementContentRuntime.js';
+import { customContentMayDraw } from '../lib/customContentDraw.js';
 import {
   carryLockedSections, remapLocksAfterGenerate,
 } from './settlementSliceHelpers.js';
@@ -481,6 +482,16 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
 
   const birthInputs = { ...config };
   delete birthInputs.seed;
+  // ⛔ A STORED PATRON IS NOT GIVEN TO A NEW TOWN WHILE THE CUSTOM CONTENT PAGE IS CLOSED
+  // (lib/customContentDraw.js). Every deity embed is custom content, and the stored config
+  // can hold one (the Place in Region card's choice, or a saved world's config applied
+  // through "Apply Saved Configuration"); the birth takes none, and the stored config is
+  // left as it is.
+  if (!customContentMayDraw()) {
+    delete birthInputs.primaryDeityRef;
+    delete birthInputs.primaryDeitySnapshot;
+    delete birthInputs.cultDeitySnapshots;
+  }
   // ⛔ A CAPPED ACCOUNT'S 'random' IS AIMED HERE, NOT IN THE GENERATOR (§934.34).
   //
   // The obvious cure was to thread the range into `resolveConfig` and let its own roll
@@ -902,7 +913,8 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       defense_readiness: reconciled?.defenseProfile?.readiness?.label,
       neighbour_present: !!(neighbor || reconciled?.neighborRelationship),
       neighbour_relationship_type: reconciled?.neighborRelationship?.relationshipType || resolvedConfig?._neighbourRelType,
-      custom_content_active: resolvedConfig?.useCustomContent !== false,
+      // A draw, not the switch: nothing is drawn while the custom content page is closed.
+      custom_content_active: customContentMayDraw() && resolvedConfig?.useCustomContent !== false,
       // per-type stressor genesis (forced-pre / emergent / post-gen / suppressed)
       stressor_genesis: extractStressorGenesis(reconciled),
     });
