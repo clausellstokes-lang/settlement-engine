@@ -168,6 +168,7 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | REBUILD-GUARD 2 | session_019yED1Sg9DmqoKzhYneMkzb |
 | REBUILD-GUARD 3 | session_019yED1NwLAKvbDjqUWU1yKB |
 | DOORS 19 | session_019yED1PHufVMnkUbKUHdyfp | seated 18:23 UTC on 42626583b7 (T-36); its units in the order 2, 1, 3, 5, 4 |
+| WORDS CHECK B | session_019yED1NHNeLKybLfuzkmR9R | seated 18:34 UTC on the words lane B at 7e8993ff8f (T-37) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -195,6 +196,15 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
   the files it changes and the rulings its unit rests on, and no more; a reader is given one guarantee. Every seat
   that was over the line at 18:24 UTC is ordered closed with a STATE for a successor; the successors are in the
   table below and in T-36's last point.
+- A MESSAGE DOES NOT REACH A RUNNING SEAT UNTIL ITS TURN ENDS (T-37). An order to a seat at its line, and a ruling
+  a running seat waits for, go as an INTERRUPT (`send_message` with priority "now"), worded so that no work in hand
+  is dropped. Never read a seat's events of kind "user": one page of tool results can be tens of thousands of
+  tokens.
+- DOORS CHECK 2 CLOSED `DC2 AMEND` (T-37): one cure, DOORS 20 (a town shows only what its own record holds while
+  custom content is closed); the walkers' blind forms are NOT built and are named for the owner; two guarantees are
+  amended in their words only. Two plain defects (P39 on Create, P40 on the Account page) go to SITE-DEFECTS D.
+- DOORS 19's unit 1 is ruled (T-37): no request for a share while both share doors are closed, and one new
+  sentence on a miss; a campaign's party link no longer draws the door's panel.
 - THE LEGAL PAGES (T-36): SITE-GROUND 2 has the words alone (the rows of the private file's parts 18c and 18d,
   with BM4 ruled and one new row, BM8b) and closes `STOP layout`; its STATE's old-beside-new table is the owner's
   reading for his veto. SITE-GROUND 3 takes the layout.
@@ -219,6 +229,9 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-GROUND 3 (the two legal pages' layout) | `prompts/START-SITE-GROUND-1.txt`, its part 3 alone, with its seating prompt and SITE-GROUND 2's STATE | when SITE-GROUND 2 closes `STOP layout` (T-36) | `lane/site-ground-2026-12-08` at its tip |
 | ENGINE CHECK 3 (reader) | `prompts/START-ENGINE-CHECK-2.txt`, with its seating prompt and ENGINE CHECK 2's STATE; three flows by message (T-36) | when ENGINE CHECK 2 closes | its own branch, cut from `lane/engine-check-2-2026-12-08` at its tip |
 | REBUILD-GUARD 4 (the hues) | `prompts/START-REBUILD-GUARD-2.txt`, its part 2 alone, with its seating prompt and REBUILD-GUARD 2's STATE | when REBUILD-GUARD 2 closes (T-36) | `lane/rebuild-census-2026-12-08` at its tip |
+| DOORS 20 (the doors' second cure) | `prompts/START-DOORS-20.txt`; the steps by message (the chair's private file, part 18g) | when this file is pushed (T-37) | `lane/doors-cures-b-2026-12-08`, cut from the doors' debts lane at 42626583b7 |
+| SITE-DEFECTS D (P40, then P39) | `prompts/START-SITE-DEFECTS-D.txt`; what was found by message (the private file, parts 18f and 18g) | P40 when this file is pushed; P39 when WORDS-BUILD A2 has closed, on that lane's tip (T-37) | P40: `lane/site-defects-d-2026-12-08` from 42626583b7 |
+| WORDS CHECK A, WORDS CHECK C (readers) | `prompts/START-WORDS-CHECK.txt`, with the lane in the seating prompt | each when its words lane closes (T-37) | its own branch, cut from the lane's tip |
 | WORDS-BUILD C3; FEED-CURE 10; SERVER-VEIL 10 | each its predecessor's start file, with its seating prompt and its predecessor's STATE | each on its predecessor's close (T-36) | each its lane at its tip |
 
 A reader is seated as the first wave's reader was (the reader's effort, its own new branch cut from the tree it reads,

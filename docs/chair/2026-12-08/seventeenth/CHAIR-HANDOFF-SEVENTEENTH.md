@@ -1068,3 +1068,62 @@ otherwise.
     rows); FEED-CURE 10; SITE-GROUND 3 (the layout); REBUILD-GUARD 4 (the hues; the test that holds the type
     floor comes after the chair's ruling on part 1's tables); ENGINE CHECK 3; SERVER-VEIL 10 if 9 leaves a unit;
     one reader for each NOT READ guarantee of VEIL-FIND 1, DOORS CHECK 1 and DOORS CHECK 2.
+
+- **T-37 A MESSAGE DOES NOT REACH A RUNNING SEAT; THE DOORS' SECOND READER CLOSED `DC2 AMEND` AND IS RULED; DOORS 19's
+  UNIT 1 RULED; TWO PLAIN DEFECTS NAMED (written 18:40 UTC).**
+  - A MESSAGE REACHES A RUNNING SEAT ONLY WHEN ITS TURN ENDS, whatever it is sent with short of an interrupt. Found
+    on SITE-GROUND 2 and ENGINE CHECK 2: orders sent ten and seventeen minutes earlier had not been read, and each
+    seat had gone on into new work. SO T-34's RULE (ii) IS CARRIED OUT BY AN INTERRUPT (the message's priority
+    "now"): a seat at its line is interrupted with a message that says drop no work in hand, finish the unit,
+    close. A ruling that a running seat is waiting for is sent the same way. An idle seat takes a plain message as
+    a new turn. Interrupted so between 18:35 and 18:40 UTC: ENGINE CHECK 2 (371,000), VEIL-FIND 1 (521,000), SITE-GROUND 2
+    and WORDS-BUILD A2.
+  - SITE-GROUND 2: its words commits are ACCEPTED as it reports them (Privacy at 162aa81d9f: rows BM1, BM2 with
+    BM10, BM3 with BM3a, BM5, BM6, BM7, BM9 and the mail sentence; Terms' mail sentence at f6cc43e3a4; the pin moved
+    by those rows' lines and no other). BM4 and BM8b reached it only by the interrupt. It had meanwhile written the
+    legal frame in the grammar, uncommitted. RULED, AMENDING T-36: after the words are pushed it finishes ONE step
+    of the layout (the frame, with Terms taking the ground, the legal tests green, the pin's words unmoved) or
+    saves it as a patch under its STATE's tools, and closes; SITE-GROUND 3 takes what is left.
+  - DOORS 19: unit 2 is built (62591fc291). UNIT 1 STOPPED, as its prompt told it to: the page cannot tell a
+    campaign's or a map's party link from a settlement's dead link before it asks the server, since the three
+    share one form of address and one shape of slug. RULED: while BOTH share doors are closed the page never asks
+    for the share; where both of the settlement's own reads miss, it prints "This link is not available. Shared
+    maps and campaigns are under development." in the place of "This settlement is not available."; no door's
+    panel is drawn there. While either share door is open: today's behaviour whole. THIS AMENDS THE SIXTEENTH
+    CHAIR'S READING D4 OF W-127: a campaign's party link no longer draws the door's panel; the Gallery's two tabs
+    keep theirs. NOT CHOSEN: drawing the door on every such miss, which would tell the holder of a dead link of an
+    OPEN feature that it is under development. For the owner's veto: the sentence, and the amended reading.
+  - DOORS CHECK 2 CLOSED `DC2 AMEND` (its STATE at f0ed774f78 on `lane/doors-check-2-2026-12-08`), read at the
+    join 1aeee92d6a against d7cff3c6d4. GUARANTEE BY GUARANTEE:
+    1. NOTHING STORED IS TOUCHED: holds as measured (recorded sessions on both trees, 26 routes each: no key, no
+       persisted field and no request that the base does not make). AMENDED IN ITS WORDS ONLY: it excepts the
+       take-down a person confirms (W-140 (B)), a write the base cannot make. Nothing built.
+    2. THE DRAW: holds as measured (264 towns: a town made closed equals the town of an account that holds
+       nothing, byte for byte; opened, it equals the base). AMENDED IN ITS WORDS: "against the same stored
+       switch", since a town's configuration echoes the switch's stored value, which the owner's order keeps. AND
+       ONE FIND: while the door is closed a town can SHOW content of the library that its own record does not hold
+       (the particulars are in the chair's private file, part 18g). THE GUARANTEE: while custom content is closed
+       a town shows only what its own record holds. RULED: DOORS 20, one unit, measure first, one seam or it
+       stops (`prompts/START-DOORS-20.txt`).
+    3. THE TAKE-DOWN: STANDS.
+    4. THE WALKERS: 27 of 28 arms go red under their plants; 18 of 26 disguised forms of a site, a mount or a
+       reader are not seen. NOT BUILT: the tree holds no such form (the reader found none, and the production
+       build holds no opener), and teaching three walkers to see them is hardening past the find, which the
+       owner's standing word of 2026-12-02 leaves to his asking. NAMED FOR HIM as a follow-up. The forms are in
+       the private file, not here.
+    - THE MEASURE: the first paint holds none of the closed features' code; 558,346 bytes of it sit in 53 later
+      chunks (the Realm's 420,424). W-133 stands: it stays in the build. Nothing built.
+  - TWO PLAIN DEFECTS OF OPEN PAGES, each one small unit by the intake rule (`prompts/START-SITE-DEFECTS-D.txt`):
+    - P39, CREATE. Under "Or start a new settlement", a click on a mode discards an unsaved draft without the
+      question the New control asks (RULED-10's condition on row A11, answered by WORDS-BUILD A2 at 146226a547;
+      read by the chair at its line; not run). RULED: with an unsaved draft that click asks "Leave this draft?"
+      as the New control does; with none, or a saved one, it asks nothing. No word changes. Built on the words
+      lane A's tip, which holds that file's ruled words.
+    - P40, THE ACCOUNT PAGE. Its section "Product Preferences" holds controls that cannot work (the reader's
+      census row 23, confirmed in its run; read by the chair: the store holds neither the value nor its setter,
+      and nothing reads the preference). RULED: the page no longer mounts the section; the section's file stays.
+      Making the preferences real would be a stored shape and new capability: the owner's to ask for. For his
+      veto: the section leaves the Account page.
+  - SEATED: WORDS CHECK B (session_019yED1NHNeLKybLfuzkmR9R, 18:34 UTC), the reader of the words lane B at
+    7e8993ff8f, by `prompts/START-WORDS-CHECK.txt`; one such reader a lane, A and C when they close. TO SEAT WHEN
+    THIS FILE IS PUSHED: DOORS 20 and SITE-DEFECTS D (P40 now; P39 when WORDS-BUILD A2 has closed).
