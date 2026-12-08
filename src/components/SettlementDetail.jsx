@@ -23,7 +23,7 @@ import { flag } from '../lib/flags.js';
 // resolver for BOTH export formats so PDF and Foundry can never drift.
 import { resolveExportSeam } from './settlementDetail/resolveExportSeam.js';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
-import { useStore } from '../store/index.js';
+import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 
 // W-Session — the distraction-free run-of-play takeover. Lazy like TableView:
 // the chunk loads only when the DM actually opens it (zero first-paint bytes).
@@ -435,7 +435,7 @@ export default function SettlementDetail({
         await generateSettlementPDF(currentSettlement, {
           ...exportOpts,
           isFounder: liveStore.isFounder?.() ?? false,
-          customTraditions: liveStore.customContent?.traditions ?? null,
+          customTraditions: shownCustomTraditions(liveStore) ?? null,
         });
       }
       liveStore.markExported?.();

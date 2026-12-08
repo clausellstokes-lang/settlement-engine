@@ -23,7 +23,7 @@ import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
 import { emblem } from '../../design/organic/ornament/compose.js';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { t } from '../../copy/index.js';
 import { relColor } from '../../domain/display/relationshipColors.js';
 import { track, EVENTS } from '../../lib/analytics.js';
@@ -117,7 +117,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const setUserPref = useStore(state => state.setUserPref);
   // THE DM'S AUTHORED RITES, the ONE live thing the frozen export reads (POINT 128 U5; the owner's decision (5),
   // OWNER-ANSWERS-2026-11-30.md: the frozen PDF prints the custom rites the DM authored, their own content, read-only).
-  const authoredRites = useStore(state => state.customContent?.traditions);
+  const authoredRites = useStore(shownCustomTraditions);
   // ⛔ THE SLICE IS REACHED DYNAMICALLY, which is this file's own idiom for a chunk it
   // must not carry (the destroy control and the PDF export above) and is what keeps the
   // whole edit volume out of the Library's closure: the KEY and the MODE are read out of
