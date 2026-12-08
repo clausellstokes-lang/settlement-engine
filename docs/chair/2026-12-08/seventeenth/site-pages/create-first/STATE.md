@@ -1,13 +1,15 @@
-# SITE-PAGE CREATE FIRST: STATE (seat 2 started at `git rev-parse HEAD` = 8954094bcf296899358dcafa58042a8903d5a4ac; base `be48e037e3faa304a1d468331358c342d1ddeec4`)
+# SITE-PAGE CREATE FIRST: STATE (seat 3 started at `git rev-parse HEAD` = bed672b49b353655b52518e0a5f733f0b469b863; seat 2 started at 8954094bcf; base `be48e037e3faa304a1d468331358c342d1ddeec4`)
 
 The first screen is listed nowhere on the ground: it keeps today's painting. (The chair, 22:24 UTC; held by arm 6 of
 `tests/components/createFirstScreen.guards.test.jsx`: on a `generate.pages` table listing `basic` and `advanced`, no
 mode resolves to ground 'today', a form to the wash; `first` planted into the table: 1 red; restored.)
 
-CLOSED `SITE-PAGE CREATE-FIRST STOP proofs` by seat 2 at its context line (2026-12-08, about 23:20 UTC), as the chair's
+CLOSED `SITE-PAGE CREATE-FIRST STOP proofs` by seat 2 at its context line (2026-12-08 22:52:19 UTC by its commit bed672b49b3, `git log -1 --format=%cd --date=iso-strict`; the "about 23:20" once written here was ahead of the clock, the chair's ruling (C)), as the chair's
 22:40 message allows. BUILT AND PUSHED by seat 2: (D), (E1), (E2), (E3), (F), the chair's correction of the picture
 (a8e454026), the pictures (19c5cc3e5, sent; the first set 110c09b00 is superseded). NOT DONE: the proofs on the
 corrected tree, the pictures' removal, the close. A successor starts from the RESUME PLAN below.
+SEAT 3 (the chair's three rulings of 22:42 UTC): unit (1), THE PROOFS ON THE CORRECTED TREE, DONE and all passing (the
+section of that name below); units (2) the join and (3) the close follow, by the RESUME PLAN (seat 3's).
 SEAT 2's merges of the join: 25593112d2 at fe923b10cc (bd50d18cc HELD by ancestry), then its new tip 069debb206 at
 f86847db28 (the Guide; `WASH_NAMES` and `VIEW_GROUNDS` taken whole, nothing of this lane's in them; the outline
 generator's `--check` green).
@@ -36,6 +38,7 @@ are `lane/site-page-create-2026-12-08`'s. The measure of this screen is that lan
 | (D) | The cards in the grammar on the hook (`generate/FoundingWorldsCards.jsx`), mounted on this screen | this push (seat 2) |
 | (E) | (E1) the arrow 7e6d7b35f; (E2) the trailing "Sign in" e9a2935a8; (E3) one gold action, the note in the grammar 9ac4540da | seat 2 |
 | (F) | At 390, the gauge's names alternate under a gold-700 leader (one row held since P17) | dbcc8089f (seat 2) |
+| (1) | Seat 3: the proofs on the corrected tree (scroll by the chair's ruling (A), 22:42 UTC) | seat 3, see THE PROOFS ON THE CORRECTED TREE |
 
 ## PART 0, THE FIRST SCREEN'S TABLES (c) TO (f)
 
@@ -245,19 +248,89 @@ the run's noise. Read by the rule: /create at 1440 is under two screens on the b
 against the worse of /terms and /pricing in the same run (27.47%): 15.48% passes; at 390 0.00% beside 0.00% passes.
 THESE ARE ON THE 1:1 TREE: retake them on the corrected tree.
 
-## RESUME PLAN (from this file alone; the branch tip is 19c5cc3e5 or later)
+## THE PROOFS ON THE CORRECTED TREE (seat 3, unit (1); tip bed672b49b3, base 069debb206)
 
-0. SET UP: `npm ci`; a base worktree at fe923b10cc (`git worktree add --detach ../base fe923b10cc`, node_modules
-   linked); `T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs`.
-1. THE PROOFS ON THE CORRECTED TREE: `node $T build --tree ../base --work <pb> && node $T take ...` and the same for
-   the tip, `node $T compare <run-base> <run-tip> --md <proof.md>`: expect the same 130 equal and only the first
-   screen's 20 moved. Scroll: serve both e2e builds, `site-ground/tools/scrollCost.mjs --route /create|/terms|/pricing
-   --width 1440|390 --runs 3`, read by the share rule above, counts and frames beside every share.
-2. Merge the join again if it moved (step 9: keep every lane's `WASH_NAMES`/`VIEW_GROUNDS` lines; this lane adds
-   none), the gates by name again (the list in units D, E, F above, the recipe's step 7, viewPages, viewPageGround).
-3. Remove the pictures in a commit of their own (`git rm -r .../create-first/pictures`), STATE current, close
-   `SITE-PAGE CREATE-FIRST BUILT <sha>` and report to the chair (session_019yED1SKqbHW8cJMgVvEVp3): the sha first, at
-   most twelve lines, what a visitor now sees, then the rows for the owner's veto.
+THE BASE is 069debb2065260b4c44dc2e4e6b44e11acb382b9, the join's commit this lane last merged (f86847db28) and the
+merge-base of the tip with the join: base beside tip differ by this lane alone. (The 1:1 run above used fe923b10cc, the
+join before the Guide; with the Guide merged, 069debb206 is the base.) Builds by `proofPages.mjs build`, the e2e builds
+served by `npx vite preview --outDir <run>/e2e --port 4181` (base) and `4182` (tip).
+
+THE PROOF TOOL (`rebuild-guard/tools/proofPages.mjs`, base beside tip): 150 page-widths compared; 130 EQUAL TO THE PIXEL
+with their printed text equal; 20 moved, ALL /create's first screen: create, create-anon-cap, create-member,
+create-member-back, and the overlays on /create (auth-modal, account-menu, palette, feedback, surveyor) and not-found
+(which draws the first screen under its notice), each at 1440 and 390. No page that is not Create's first screen moved.
+THE LANDING still mounts the old strip (`FoundingWorlds.jsx`, markup unchanged): landing@1440 and landing@390 0 pixels,
+text equal, words 1080 and 48 unchanged. Create's forms (create-basic, create-advanced, create-made) 0 pixels at both.
+Text on the screen: only the two ruled cuts move ("Forge a town →" to "Forge a town"; the footnote's trailing "Sign in ."
+gone) and three blank lines added; words: a visitor 169 to 167, at the cap 258 to 256, a member 168 to 168, not-found 198
+to 196. Heights (base to tip): a visitor 1188 to 1566 at 1440, 2329 to 2889 at 390; a member 1223 to 1628 and 2332 to
+2932; at the cap 1548 to 1926 and 2945 to 3504.
+
+THE SCROLL, BY THE CHAIR'S RULING (A), ONE SITTING 2026-12-08 23:22:17 to about 23:24 UTC, page and reference turn
+about, one run each a round, three rounds (`create-first/tools/scrollCostByPass.mjs`, a copy of
+`site-ground/tools/scrollCost.mjs` that names each dropped frame by pass and place; its counting unchanged: the diff
+adds only the record of [pass, place] and the derived figures). THE REFERENCES, MEASURED: the base's first screen is
+1188 px at 1440 by 900 (under two screens, 1800): references /terms and /pricing on the tip; at 390 by 844 it is 2329 px
+(over two screens, 1688): the reference is /create on the base. Frames are 3 passes a run; "rest" = places 5 on.
+
+| Row | Raster ms a frame, runs 1 2 3 (worst) | Rest: dropped/frames, runs 1 2 3 (worst share) | First four: dropped of 12, runs 1 2 3 (middle) | Dropped frames [pass, place] |
+|---|---|---|---|---|
+| /create 1440, tip | 16.20 15.08 14.38 (16.20) | 0/60 1/60 0/60 (1.67%, one frame) | 3 1 1 (1) | [1,4] [2,3] [3,3]; [1,4] [3,17]; [1,4] |
+| /terms 1440, tip | 19.47 18.51 18.15 (19.47) | 4/312 0/312 0/312 (1.28%) | 1 2 1 (1) | [1,4] [3,21] [3,22] [3,75] [3,98]; [1,4] [2,3]; [1,4] |
+| /pricing 1440, tip | 18.23 17.94 17.96 (18.23) | 1/258 3/258 0/258 (1.16%) | 2 3 2 (2) | [1,4] [2,17] [3,3]; [1,4] [1,5] [1,52] [1,78] [2,2] [3,2]; [1,4] [2,2] |
+| /create 390, tip | 5.07 5.12 4.93 (5.12) | 0/198 x3 (0.00%) | 0 0 0 (0) | none |
+| /create 390, base | 5.14 5.19 4.92 (5.19) | 0/141 x3 (0.00%) | 0 0 0 (0) | none |
+
+READ AT 1440 (against the worse of /terms and /pricing): (i) 16.20 against 19.47 (/terms; /pricing 18.23): at most 24.34
+allowed: PASSES. (ii) the worst run drops ONE frame after the fourth (1 of 60): passes by the one-frame clause (and
+1.67% is under twice the worse reference, 2.56%): PASSES. (iii) middle run 1 dropped in the first four of each pass,
+against 1 (/terms) and 2 (/pricing): PASSES. READ AT 390 (against its own base): (i) 5.12 against 5.19: PASSES. (ii) 0
+against 0: PASSES. (iii) 0 against 0: PASSES. No reading failed; no ten-run sitting was owed.
+
+THE PRINT (`site-ground/tools/printMeasure.mjs`, default print, /create's first screen, base beside tip): at 1440 PDF
+pages 2 to 2 (bytes 1044760 to 1054866; ground share with background graphics on 0.7935 to 0.7901); at 390 PDF pages 2
+to 3 (bytes 1056599 to 1079529; ground share 0.7177 to 0.7684). THE COUNTS DIFFER AT 390 (2 to 3: the screen is longer,
+2025 to 2584 px of main): written here; NO PRINT RULE ADDED. The screen keeps today's painting (no wash), as at the base.
+
+THE GUARDS ON THE TIP (each by name through `sh scripts/gate-tail.sh npx vitest run <file>`):
+createFirstScreen.guards 27 of 27; foundingWorldsCardsPlate 3 of 3; createHeadersOnPlates 2 of 2; refusalSaysItOnce 11
+of 11; the refusal walker (`tests/lint/refusalNoticeCoverage.walker.test.js`) 13 of 13; `tests/design/contrast.test.js`
+78 of 78; `tests/lint/pageClashCensus.walker.test.js` 4 of 4; `tests/config/viewPages.test.js` 283 of 283;
+`tests/components/viewPageGround.test.jsx` 12 of 12; `tests/components/publicChromeFloor.census.test.js` 12 of 12 at
+base and tip (it prints no figure); `tests/components/phoneChromeFloor.census.test.js` 8 of 9 at base and tip, its red
+arm's rows OLD BESIDE NEW: every row identical at base and tip but /create: base "floored 624 -> 625", tip "floored 624
+-> 622" and "ruled 5 -> 4" (FOR THE OWNER'S SIGNING); the other rows are the join's (REDS AT THE BASE).
+
+## FOR THE READER SEAT: EVERY TEST WHOSE TEXT A SEAT OF THIS LANE EDITED (guarantee before and after, word for word)
+
+Read from `git diff 069debb206 HEAD -- tests` (the lane's own changes against the join it last merged). A test's
+guarantee is its title; where the title is unchanged, the line that changed is quoted.
+
+| Test (file, title) | Before | After |
+|---|---|---|
+| `tests/data/sampleSettlements.test.js`, "guard-the-guard: the scan actually finds the fork doors" (title unchanged) | `expect(files).toContain('src/components/generate/FoundingWorlds.jsx'); // door 1` | `expect(files).toContain('src/hooks/useSampleFork.js'); // door 1 (the act of every sample-town card; moved from generate/FoundingWorlds.jsx, ruling 1, 2026-12-08)` |
+| `tests/store/generateStrayConfigSeed.test.js`, "neither fork surface puts `seed` into its config patch" (title unchanged) | `const landing = read('src/components/generate/FoundingWorlds.jsx');` | `const landing = read('src/hooks/useSampleFork.js') // the act moved here from generate/FoundingWorlds.jsx (ruling 1, 2026-12-08);` |
+| `tests/store/sampleForkPriorities.test.js`, "both fork doors pass the sample-fork intent (the condition is reached from each)" (title unchanged) | `const create = read('src/components/generate/FoundingWorlds.jsx');` | `const create = read('src/hooks/useSampleFork.js') // the act moved here from generate/FoundingWorlds.jsx (ruling 1, 2026-12-08);` |
+| `tests/lint/refusalNoticeCoverage.walker.test.js`, `refusalSurfacesIn` (read by "3. RENDERED: the notice is mounted on every surface that can receive a refusal", "3a. no stale admission: every named exception is still a generation surface", "3c. GUARD-THE-GUARD: the detector convicts a planted silent caller", "6a") | a surface is a component under src/components/ that names the generation entry or `lastRefusal` | the same, OR one that calls `useSampleFork(` ("A component that runs the sample towns' act through its hook (hooks/useSampleFork.js, which binds the entry point on its behalf; ruling 1, 2026-12-08) is handed the same refusal.") |
+| the same file, "6a. no store-fed mount goes unattributed without a named reason" (title unchanged) | a surface is unattributed when its own code does not compare the surface key | the same, with the hook's code judged with a component that calls `useSampleFork(` ("A card that runs the sample towns' act asks through the hook that owns the act (hooks/useSampleFork.js; ruling 1, 2026-12-08): the hook's code is judged with it.") |
+| `tests/design/siteGrammarSheet.test.js`, two arms ADDED (the census arms) | (none) | "src/styles/foundingWorldsCards.css: the sample towns' cards' own rules (SITE-PAGE CREATE FIRST), under .sg and the same law" / "carries its rules, and every one is under .sg with no breach"; "src/styles/interruptedSaveNote.css: the note of an interrupted save's own rules (SITE-PAGE CREATE FIRST), under .sg and the same law" / the same arm title |
+| `tests/components/createFirstScreen.guards.test.jsx`, NEW (unit B, arms added by D, E, F and the chair's 22:24 ruling) | (none) | "the census of the first screen's controls, by name": "a visitor: the hero's station and its action, and the three "Visit <name>" (five: the trailing "Sign in" is cut)"; "a member: the six stations, "Forge a town", the two modes and the three "Visit <name>"". "the act of "Visit <name>" on %s": "${tier}: "Visit ${name}" forks that sample's identity, configuration and seed, then navigates"; "a refusal (no town made) never navigates"; "a throw never navigates". "the old component's markup (the landing's commons fallback) does not move": "idle"; "with a refusal raised on this surface". "the new cards stand on an opaque house surface, never bare on the painting": "${tier}: the strip on the first screen is the new cards, and every word of it is on the paper"; "with a refusal raised: the notice is drawn inside the strip, on the paper". "one gold action on the first screen, with and without the note of an interrupted save": "${tier}: "Forge a town" is the one gold action, and the note's "Restore" is plain". "the first screen keeps today's painting when the forms are listed on the ground": "no mode and no settlement: ground "today", no wash; a form on the same table: the wash (the control)"; "the product's own table lists no `first`" |
+| `tests/components/foundingWorldsCardsPlate.test.jsx`, NEW (the chair's correction, 22:40) | (none) | "the new cards' picture is the old strip: full width, the old height, cropped by cover": "the old component still names its height"; "at ${label}: every picture's height is the old component's constant, its width the card's, cover" |
+| `tests/ui/createFirstGaugeAlternates.test.jsx`, NEW (unit F) | (none) | "the six-station gauge at phone width: the names alternate on two lines": "every second station drops its name below a gold hairline leader; the others stay on the rule"; "neither a name nor a figure wraps, and a station claims no width of its own text"; "CONTROL: at desk width no name drops and no leader is drawn" |
+| `tests/components/__fixtures__/foundingWorlds.{idle,refused}.html`, NEW (recorded at the base, unit B) | (none) | the old component's markup, read by the guard "the old component's markup ... does not move" |
+
+## RESUME PLAN (seat 3's; from this file alone)
+
+1. DONE (seat 3, unit (1)): the proofs on the corrected tree, above.
+2. THE JOIN: `git fetch origin lane/fourth-join-2026-12-06`; merge it if this lane does not hold its tip (by ancestry:
+   `git merge-base --is-ancestor <sha> HEAD`); the recipe's step 9 on the merge (keep every lane's `WASH_NAMES` and
+   `VIEW_GROUNDS` lines; this lane adds none; the outline generator and its `--check`); the gates by name again (the
+   list under THE GUARDS ON THE TIP above, with `tests/ui/createFirstGaugeAlternates.test.jsx`,
+   `tests/design/siteGrammarSheet.test.js` and the four edited tests in the reader table); the proof tool again ONLY if
+   the merge touched a file of this screen (the files of `git diff 069debb206 HEAD --stat -- src`). Say the sha merged.
+3. THE CLOSE: `git rm -r docs/chair/2026-12-08/seventeenth/site-pages/create-first/pictures` in a commit of its own;
+   STATE's first line `SITE-PAGE CREATE-FIRST BUILT <sha>`; a last section FOR THE OWNER (every veto row with its wave,
+   every figure that moved old beside new); report to the chair (session_019yED1SKqbHW8cJMgVvEVp3), the sha first.
 
 ## THE OLDER RESUME PLAN (seat 1's; steps 1 to 4 are DONE, kept for the record)
 
