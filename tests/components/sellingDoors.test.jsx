@@ -280,12 +280,12 @@ describe("row 39 — the price page's search description (seo.js)", () => {
   test('door closed: the clause that sells the Realm is withheld', async () => {
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Generate and save settlements for free, or unlock AI narration.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock AI narration.');
   });
   test('door opened by the double: the description as it read', async () => {
     H.open = [DOOR.REALM];
     vi.resetModules();
     const { VIEW_DESCRIPTIONS } = await import('../../src/lib/seo.js');
-    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Generate and save settlements for free, or unlock the Realm, AI narration, and cross-settlement simulation.');
+    expect(VIEW_DESCRIPTIONS.pricing).toBe('SettlementForge pricing. Forge and save settlements free, or unlock the Realm, AI narration, and cross-settlement simulation.');
   });
 });

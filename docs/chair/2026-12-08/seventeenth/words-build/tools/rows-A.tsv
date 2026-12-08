@@ -73,3 +73,7 @@ RULED-10	N2 Guide	src/components/HowToUse.jsx	A town can be listed in the galler
 RULED-10	N3	src/components/ShareToGallery.jsx	It copies the town as it is today	build	It copies the settlement as it is today, not the frozen copy.
 RULED-10	N4	src/components/gallery/UnlistedShareBar.jsx	shows the town as it changes. Listing the town	build	shows the settlement as it changes. Listing it in the gallery
 RULED-10	S5	src/components/gallery/GallerySidebar.jsx	<SidebarSection title="Tier"	build	<SidebarSection title="Size"
+RULED-10	A23	src/components/compendium/RegistryHubs.jsx	The generator builds a town in seconds	build	A settlement is forged; the living world then runs its region for years.
+RULED-10	A24	src/lib/seo.js	Generate a living tabletop-RPG settlement in seconds	build	Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.
+RULED-10	A25	src/lib/seo.js	Generate and save settlements for free	build	SettlementForge pricing. Forge and save settlements free, or unlock
+RULED-10	N8	src/lib/seo.js	SettlementForge generates living tabletop-RPG settlements	build	Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.

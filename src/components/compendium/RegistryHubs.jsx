@@ -148,7 +148,7 @@ export function SystemsHub() {
     <div id="living-world" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
       <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: '0 0 14px', fontFamily: sans, maxWidth: '40em' }}>
         {/* The living world runs on the closed Realm (lib/underDevelopment.js): the mark at the sentence's end. */}
-        The generator builds a town in seconds; the living world then runs the region for years.
+        A settlement is forged; the living world then runs its region for years.
         <UnderDevelopmentMark doors={DOOR.REALM} />{' '}
         These systems wake once a campaign advances. Each is opt-in and off by default. A
         non-campaign save stays byte-identical.
