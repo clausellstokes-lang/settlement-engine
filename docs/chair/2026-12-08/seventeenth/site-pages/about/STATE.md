@@ -168,3 +168,54 @@ FOR THE OWNER'S SIGNING: nothing.
 
 LEFT OUT / LISTED: the founders' roll (`FoundersRoll.jsx`, rendered at About's foot, dormant) is not touched: the
 founders' seat's. The maker's seal stays as drawn. Question 1 (the plate's width) sent to the chair.
+
+## PAGE 2, THE ROADMAP: BUILT, HELD AT STEP 8 (layout `65574dfc3`; pictures `4bacfec21`)
+
+FOR THE OWNER (what he would see changed): the Roadmap stands on clear paper over its painting, in About's reading
+column. The seven items are no longer boxed cards: each is its title with its status tag beside it (drawn as before)
+and its line under it in the reading serif at 16 px (it was 12 px). A thin rule parts what is available now, what is
+being built and what is being explored; no heading was added for them. The gold band round "What ships, ships when it
+is ready." is gone: the line is a paragraph. The gold "Forge a settlement" button stays under a rule, its line beside
+it in the reading serif. The page is longer: 1.4 screens become about 2.3 on a desk. No word changed.
+
+RED FIRST (`tests/design/roadmapGrammar.test.jsx`, four arms): at the base 4 of 4 RED; at the tip 4 of 4 GREEN. Plants
+(`tools/plants.sh roadmap`, from `tools/plants-roadmap.inc`), each reds its own arm alone, sha256 restored equal:
+(a) the sheet loses `sg-sheet--reading`; (b) an item's line takes `fontSize: 13`; (c) the rule before each state's
+section dropped; (d) the VIEW_GROUNDS row dropped. CONFIRMED. Manifest entry and sweep plant 170; `RoadmapPage.jsx`
+joins MUTATED_FILES. `tests/data/roadmapLedger.test.js` (claims parity: `orderedRoadmap()`, `entries.map(`, no title
+in the source) green.
+
+PROOFS (tip build of `65574dfc3` on 4182). CONFIRMED (executed):
+- Text off the paper: 0 at 1440 (40 boxes) and 390 (58). Plants bite: 1440 the action row 420 px left, 25,463 px;
+  390 the head 110 px up into the band, 15,078 px.
+- Print: ground share 0.857 -> 0.008 at 1440, 0.779 -> 0.071 at 390; 2 pages each, before and after.
+- The proof tool, base run against tip run (pages about, guide, roadmap and the fixed set): every page but About and
+  the Roadmap EQUAL to the pixel and in text at both widths. Roadmap: pixels moved (95.3% at 1440, height 1,231 ->
+  2,090; 97.1% at 390, 1,948 -> 2,614); TEXT EQUAL; words 294 -> 294. About as in page 1.
+- Gates (`tools/gates.txt`, 34 files): 30 green; the base's 4 red files and 7 red arms, each detail unchanged. With
+  the tree's own `dist/` built, `prerenderRoutes` and `sitemap` ran their dist arms too (skipped 7 -> 5): green.
+- SCROLL COST, THE STOP: /roadmap at 1440, base dropped frames 0,1,0 and 0,0,0,0,0 over 39 frames (the page barely
+  scrolls); tip 4,2,2 and 1,6,4,2,2 over 123 frames. Today's worst 1, twice 2: the tip passes it by the rule's letter.
+  At 390 both 0,0,0. For scale on the same machine: /terms (on the wash) 1,2,2 over 369; /pricing (no wash) 6,3,7 over
+  279; About base 2,6,4 / tip 6,3,8. SENT TO THE CHAIR for a ruling; nothing more changed on the Roadmap.
+
+CEILINGS MOVED: none (the chip keeps its `GOLD_BG`/`GREEN_BG` and its corner; the kill list exact and green).
+FOR THE OWNER'S SIGNING: nothing.
+NOT BUILT (T-41): the dated list of what shipped. LEFT OUT for want of a ruled word: a heading for each of the three
+states (question 2 to the chair).
+
+## SITE-PAGE ABOUT STOP (Roadmap, step 8: scroll cost)
+
+RESUME PLAN (a successor starts here, from this STATE alone):
+1. Read the chair's ruling on the Roadmap's scroll cost, and on questions 1 (the plate's width) and 2 (state headings).
+   If a heading word is given, it goes in a WORDING commit of its own (old beside new in STATE). If the plate is to
+   stand wider, it is a page stylesheet under `.sg` (recipe step 6) with an arm in `siteGrammarSheet.test.js`.
+2. Set up as COMMON-FOURTEENTH point 4; base worktree `../base` at `954738e697` with `node_modules` linked; build both
+   with `proofPages.mjs build` (header of `rebuild-guard/tools/proofPages.mjs`); serve each `configured/` with
+   `npx vite preview --outDir <dir> --port 4181|4182 --strictPort`.
+3. Merge the join: `git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`; keep every lane's
+   entries in `WASH_NAMES` and `VIEW_GROUNDS`; `node scripts/generate-wash-outlines.mjs && node
+   scripts/generate-wash-outlines.mjs --check`; the manifest and sweep entries (169, 170) and MUTATED_FILES rows kept
+   beside other lanes'. Rerun `npx vitest run $(cat docs/chair/2026-12-08/seventeenth/site-pages/about/tools/gates.txt)`
+   through `sh scripts/gate-tail.sh`, and both plant scripts.
+4. Remove `pictures/` in its own commit; close `SITE-PAGE ABOUT BUILT <sha>`; one report to the chair.
