@@ -720,3 +720,58 @@ joiner's, at the final tree). ASKED AND OPEN from C2, unchanged: the "market" ro
 (C2-5); FOR THE OWNER'S SIGNING: proseNumerics (C2-7).
 
 WORDS-BUILD C BUILT 8d70fef35
+
+## WORDS-BUILD C3, THE LINT CURE (a fifth seat, seated after the lane joined; 2026-12-08 21:38 UTC)
+
+Seated at `git rev-parse HEAD` = fcc5aa28ade69b79e7b9a559495bd4155eaab35a. (The name repeats the third seat's, C3 above;
+this section is the later one, the lint cure the joiner found.) No word of the product changes: every commit below is a
+test, the sweep script or the manifest.
+
+### Unit (1): the anchor walker, this lane's five files
+
+The walker by name on fcc5aa28a named six files. Five are this lane's; the sixth, `tests/build/washOutlines.test.js`
+(lines 78, 79), is SITE-GROUND's and arrived with the fourth join (C4-6); it is not touched here. Each plant was run by
+a script that replaces one exact string in a source file, runs the test by name, writes the file back, and checks the
+blob equals HEAD's (all five: equal).
+
+| File (line) | Anchor | Plant | Before | After | Commit |
+|---|---|---|---|---|---|
+| `tests/components/accountSeatTransferPanelSilent.test.jsx` (32) | the same panel rendered with its switch on, its heading read, then `expectPresentThenAbsent` on the heading, switch on then off; the cut-lines negative marked on the line above | `AccountSeatTransferPanel.jsx`: `if (!available) return` -> `if (true) return` (the panel never renders) | the arm GREEN: VACUOUS (only the other arm red) | RED, both arms | 5b66d9558 |
+| `tests/components/accountMenuRows.test.jsx` (167) | `expectAbsentWithAnchor(textContent, '1 credits', '1 credit')` | `AccountMenu.jsx`: the credits row's trailing balance -> `null` | RED (the toContain above it): live | RED | 81ac445ac |
+| `tests/store/phantomQuota.test.js` (231) | `// anchored:` on the line itself; the toBe above pins the label whole | `SaveQuotaMeter.jsx`: the label's text removed | RED: live | RED | 0589b0b7c |
+| `tests/ui/rootCardProduction.test.jsx` (65) | `// anchored:` on the line itself; the two toContain above read the card's live text | `main.jsx`: the card's two ruled lines removed | RED: live | RED | 4bdd91a9e |
+| `tests/copy/copy.test.js` (141, this lane's RULED-1 F) | `// anchored:` on the line itself; the toBe above pins the line whole | `src/copy/footer.js`: `antiAi` emptied | RED: live | RED | ddff0ab2d |
+
+`copy.test.js` stands at 3 against its ceiling of 3; THE CEILING DID NOT RISE. No assertion deleted, no guarantee
+sentence weakened (the seat-transfer arm keeps its toBe('') and its cut-lines regex, and gains the live render).
+The five files by name after: 2, 24, 7, 1, 26 passed.
+
+THE WALKER AFTER, by name: this lane's five are gone. One file remains: `tests/build/washOutlines.test.js: 2 un-anchored
+(lines 78, 79, ceiling 0)`, SITE-GROUND's, already anchored on `lane/site-ground-2026-12-08` (04e83c59b6).
+
+### Unit (2): the mutation manifest's totality, e24981a79
+
+`tests/copy/wordsBuildC.pins.test.js` joins `scripts/mutation-coverage-manifest.json` as a mutation, label
+"words-build-c/RULED-7 S6 the reactivation refusal says Try again", through the manifest's own door: sweep plant 169 in
+`scripts/mutation-sweep.sh` reverts RULED-7 S6 in `src/copy/en.js` (already in MUTATED_FILES, so the dirty guard holds).
+Run once, the check_caught way: clean 169 passed; planted 1 red, 168 passed, title_matches=1 on "RULED-7 S6:
+src/copy/en.js"; restored byte-identically (blob 038b29a4e9 = HEAD), 169 passed.
+
+THE MANIFEST'S TEST AFTER, by name: 9 of 10 green (label join, dirty guard, shrink-only and the rest). TOTALITY stays red
+on ONE file, `tests/design/siteGrammarSheet.test.js`, SITE-GROUND's (arrived with the fourth join); its row is on
+`lane/site-ground-2026-12-08` already. Not this lane's; not added here.
+
+### Unit (3): the phone census's /account row, a measure only
+
+`phoneChromeFloor.census` by name: /account floored 107 recorded, 103 measured. Every first-parent commit of the lane
+measured in a scratch worktree: 929084934 -1, 15d5eb13b +1, 04c9ff050 -1, 4f4d84e48 -3 (net -4).
+The -3 is 4f4d84e48 (RULED-8 PP1 to PP6): the Account page withholds AccountPreferencesSection, its mount and import go,
+and its three floored sites leave the page's reach. The three ones are lines cut or added by ruled rows on the Account page.
+RE-RECORDED NOTHING: the census's rows are the owner's signing at the final tree.
+
+### C3 (lint cure): THE CLOSE
+
+Reds this lane leaves on its own tip, each with its owner: the walker's washOutlines row and the manifest's
+siteGrammarSheet row (SITE-GROUND's, cured on its lane); the census's /account row 107 -> 103 (the owner's signing).
+
+WORDS-BUILD C3 BUILT e24981a79
