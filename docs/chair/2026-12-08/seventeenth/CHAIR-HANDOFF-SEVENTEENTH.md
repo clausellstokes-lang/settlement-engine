@@ -222,3 +222,42 @@ otherwise.
     material; the chair's dry run found no conflict for it. Said to the joiner by message at 16:07 UTC (the message is headed 16:08: the chair's slip, a time not read
     from the clock).
 
+- **T-14 DOORS 14's SURPRISE ON THE ACCOUNT PAGE'S LOAD, RULED (written 16:11 UTC).** Its measure: no leaf can carry
+  `unshareMap` and leave the take-down's component test as it is, so it took the fallback the start file allowed: that
+  one call stays in `gallery.js` and is imported when the person first confirms a removal. One existing arm pins the
+  take-down's exact static import list, `'../../lib/gallery.js'` in it; any cure of T-4 (a) turns it red. THE START FILE
+  WAS WRONG to say that file stays "green unchanged" (the chair's error). RULED: the fallback accepted; the one arm
+  re-cast as the seat proposed (the exact list without that module; the source imports it lazily exactly once and holds
+  no static import of it), proven as a re-cast (red on the old source, green on the cure, one plant). ADDED BY THE CHAIR,
+  because a lazy import is a new way for the act to fail: when the import itself fails, the person sees the take-down's
+  existing failure sentence, the row stays, nothing is shown as done, no call is made, and a second try works (W-140
+  (B)'s guarantee); no new sentence. And on the build: the Account page's entry reaches none of the gallery's reading
+  closure statically.
+
+- **T-15 FEED-CURE 8's STOP ON THE REGISTERS, RULED (written 16:11 UTC). The chair read the defence walker and both doors
+  whole, and the heads of the other two walkers.** THE PRINCIPLE: the classifier moved byte for byte (W-164's H1), so
+  each register holds after the move exactly what it held before it, occurrence for occurrence, each row in the register
+  it was in and with its reason; and no walker may see less because code moved into a directory it skips.
+  - (a) `defenceFactReaders`: the walker skips `src/domain/facts/` as the facts' home, and the classifier now lives
+    there, so its rows could not be held at any count; left so, the register would shrink by 9 with nothing cured, and
+    the walker's own header names this classifier as the private reader it exists to count. RULED as the seat planned:
+    the exclusion gains a named, exact list of files inside the home that ARE walked (one entry, never a directory),
+    and the three rows move to it at 5, 3 and 1 with their reasons; each member's total equal before and after; a plant.
+  - (b) `factLayers`: its door refuses every rise, so it cannot move a row. RULED: the door gains a guarded `--move
+    <from> <to>` for the readers arm, which writes only an exact move (every rise at one path, every fall at the other,
+    equal line for line and family for family, no other rise or fall anywhere, each reason kept) and refuses otherwise
+    with nothing written; its three refusals proven by execution. The precedents for a chair's hand in a shrink-only
+    register at a point where the code did not change are in that walker's own head (the rows re-based at points 49d
+    and D-9b); this one adds no list and raises no total.
+  - (c) `presumedThings`, the seat's right stop on "a rise by row": nine occurrences moved and eight rows went stale,
+    because one widened row had covered two occurrences of one literal in one file and only one of them moved. RULED A
+    MOVE, NOT A RISE: the register guards literals that name a thing; none is new to the tree and the occurrences are
+    equal; rows 11 to 12 because the door keys one row per whole literal per file. The door's own base check reads the
+    hit's own file, which did not exist before the move, so the proof is the seat's script: every fresh literal at the
+    new path stood in the old file at the move's parent under the same thing, and the occurrences per thing are equal.
+    Every row stays in its own register; the ninth is the twin of the row that stays behind. NAMED FOR THE OWNER, his
+    to veto: W-164 says "a rise stops and is the owner's", and the chair has read "rise" as a rise in what the register
+    guards, not in its row count.
+  - NAMED FOR THE OWNER'S LIST with these: one walker's home exclusion now walks one named file; one door (two if the
+    presumed-things door needs it) gained a move mode that raises nothing. No FIRST total, ceiling or pinned list moved.
+

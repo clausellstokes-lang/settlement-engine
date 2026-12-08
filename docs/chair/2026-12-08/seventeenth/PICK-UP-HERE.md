@@ -44,6 +44,8 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (T-13 and after; the table above is t
 - THE JOIN is at ac8a92c5e6: D-draw and D-works merged and accepted (T-13). D-guide ordered at 9fe9ff8557 (16:07 UTC).
   Then D-cures and D-doors when their seats close, then the one set of runs.
 - DOORS 15 CLOSED `DOORS 15 BUILT` at 9fe9ff8557, accepted (T-13): nothing left on that lane.
+- DOORS 14 asked on its Part 2 and was answered (T-14): the fallback, one arm re-cast, one arm added (a failed
+  import says the take-down's failure sentence). FEED-CURE 8 stopped on its Part 1 and was answered (T-15).
 - STILL TO WRITE of the second wave: the reader of 217 whole. The feed's reader's brief is written
   (`prompts/START-READER-CLOSE-19.txt`), seated after FEED-CURE 8 closes, on a scratch merge of the join with the feed.
 
@@ -95,7 +97,10 @@ four shards, the release line moved by fast-forward, CI on pull request 75, its 
    figures.
 3. The link to his Kickstarter page, and whether that page is live or pre-launch (W-167). Nothing of the landing's
    "Early access" label is built until he gives it.
-4. Everything the sixteenth chair's pick-up file lists under "Still with him" stands as written there.
+4. NAMED FOR HIS VETO, told in chat: the three lint registers moved with the feed lane's classifier (T-15): one
+   register's rows go 11 to 12 with its occurrences unchanged, which the chair ruled a move and not a rise; one
+   walker's home exclusion walks one named file; a register's door gained a move mode that raises nothing.
+5. Everything the sixteenth chair's pick-up file lists under "Still with him" stands as written there.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
