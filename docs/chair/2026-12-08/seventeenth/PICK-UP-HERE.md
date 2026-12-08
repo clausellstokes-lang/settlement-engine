@@ -181,7 +181,11 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | WORDS CHECK B2 (T-39) | session_019yED1RY2XqpwfcRw6c7HtB, `lane/words-check-b-2026-12-08` from d9e57a12a8 |
 | OWNER-LIST B (T-39) | session_019yED1QthimLtVVeSwnvbVe, `lane/owner-list-b-2026-12-08` from 7e8993ff8f |
 | REBUILD-GUARD 4, 5 (T-39) | session_019yED1QuGh6uX2JWQYZB4eK (the census lane: the floor's test); session_019yED1NDTkhy3hSkkWWJJXn (`lane/rebuild-hues-2026-12-08`: the hues) |
-| TYPE-FLOOR 1 (T-39) | to seat when `prompts/START-TYPE-FLOOR-1.txt` is pushed: wave 2, on 42626583b7, `lane/type-floor-2026-12-08` |
+| TYPE-FLOOR 1 (T-40) | session_019yED1SDJBnSdrBSqLGxbMk, wave 2, `lane/type-floor-2026-12-08` from 42626583b7 |
+| SITE-GROUND 3 (T-40) | session_019yED1NR4W3QnyeEJYvD4vC, `lane/site-ground-2026-12-08` from 91ebd67cfb |
+| DOORS 21 (T-40) | session_019yED1RBYjWW5oCVvY4fr4a, `lane/doors-cures-2026-12-08` from 34a5e6007a |
+| OWNER-LIST B2 (T-40) | session_019yED1S2CCNHae53b4RNg6r, `lane/owner-list-b-2026-12-08` from 4898a8dac3 |
+| FIGURES 9 (T-40) | to seat when `prompts/START-FIGURES-9.txt` is pushed: units 7a and 7b, `lane/figures-2026-12-05` from f1c9f785c9 |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.

@@ -1281,3 +1281,73 @@ otherwise.
     5's tables; wave 4's legal pages are on the ground lane (SITE-GROUND 2 closing, a successor for the layout); the
     briefs of the page lanes (waves 4 to 9) are written when wave 2's mechanism is ruled, so that each page is
     composed once.
+- **T-40 A UNIT MIS-ADDRESSED BY THE CHAIR, CORRECTED; SIX CLOSES RULED; FOUR SEATS (written 19:25 UTC).**
+  - CORRECTION (rule 18). The chair's ruling of 18:06 UTC to the feed lane's seat, and T-39 after it, sent units 7a
+    to 7d to the feed lane. They cure unit 6, and unit 6 is on the FIGURES lane alone (`lane/figures-2026-12-05`,
+    f1c9f785c9): neither the feed lane nor the join holds its first commit (da3bc76e06). FEED-CURE 10 found it and
+    stopped (`STOP 7a`, the feed lane at 18eedc57e7); the chair confirmed it on the refs. RULED:
+    units 7a (both guarantees) and 7b are built on the figures lane, by FIGURES 9 (`prompts/START-FIGURES-9.txt`);
+    unit 7d's measure (FEED-CURE 11) is taken on the figures' tip in a detached worktree, its STATE staying on its
+    own branch; the feed lane's own list is DONE, its pre-check ACCEPTED (the merge of 2b815846b4 into the join adds
+    no red and cures arm (f) at pin 26, unmoved; two appends, both kept), and it closes BUILT for its reader.
+    THE RULE FROM IT: before a unit is addressed to a lane, the chair checks that the lane's tip holds the commit
+    the unit cures (`git merge-base --is-ancestor`). The figures lane is not in the join: it joins after FIGURES 9's
+    close and its reader's word.
+  - SITE-GROUND 2 CLOSED `STOP part 3` at 91ebd67cfb. Terms, `/refunds` and Privacy are on the ground (the layout at
+    a9b4c56beb, their ruled words at ef60705866). ACCEPTED, with its one deviation: Privacy took the ground in the
+    same commit as Terms, because the two share one frame. The legal pin is green and was not moved by the layout;
+    15 test files, 167 of 167; every id of Terms is kept; `/refunds` lands on its heading, just under the header, at
+    both widths. The grammar sheet gained prose lists, the space under a notice, and no rule straight after a
+    notice. FOR THE OWNER: the legal rows in the lane's STATE; both pages still print version 2 and 2026-08-02 over
+    changed text, which is his signing. SITE-GROUND 3 (session_019yED1NR4W3QnyeEJYvD4vC, the same lane): the
+    measures, the proof on the tool's fixed pages, the print measure, and pictures for the owner in one commit that
+    the next commit removes (the release line carries no pictures).
+  - DOORS 19 CLOSED `STOP UNIT 1 / UNIT 4` at 34a5e6007a, units 2, 3 and 5 built, each red first. RULED on its five
+    points. (1) An archive that is empty is no custom content (T-38). An export whose archive HOLDS custom content
+    stops whole while that door is closed, by the base's own rule for an account its tier does not admit, and
+    prints the ruled sentence followed by the base's own "No dependent settlements or campaigns were imported.":
+    ACCEPTED. NAMED FOR THE OWNER as a consequence: an account that holds custom content cannot restore its own
+    export until that door opens. (2) The base's defect is banked (T-38). (3) The sovereignty walker's census of
+    files (3996 recorded, 4159 on the base) is a stored figure: his signing at the final tree; no seat records it.
+    (4) THE DM SCREEN'S SUBTITLE names the letter, which the Realm's door withholds: while that door is closed it
+    reads "Your dossier and the two faces of the table."; a doors row on his list. (5) The Cartographer line as
+    built, in its two sentences with both doors open too. DEBT: when one of the Realm and custom content opens
+    before the other, that line's second sentence is split.
+    DOORS 21 (session_019yED1RBYjWW5oCVvY4fr4a, the same lane): unit 1 as the lane's STATE holds it, the subtitle,
+    and unit 4's measure.
+  - SITE-DEFECTS D CLOSED `BUILT` at 42bf27da64 (P39): under "Or start a new settlement", Create asks before it
+    discards an unsaved draft, by the New control's own test and its own dialog, with no second copy of its words.
+    ACCEPTED, with the one more kind the pending question carries (the mode's id, so that the mode survives the
+    question): nothing stored, no new word. Its lane is cut from the words lane A at 41a47510 and joins after it.
+  - WORDS-BUILD A3 (the landing pushed at e6ac990e7c). ITS TWO REDS RULED. (1) `welcomeJourney`: RULED-1 L7 cut both
+    "Read on" signposts, and each control left with its label; the arm is re-cast to hold the cut. (2) The
+    presumption walker: the Create dialog's ruled sentence holds the product's verb "forge", which the walker's
+    lexicon reads as a smith's goods. No row is banked and no word changes: RULED UNDER BG1 FOR THIS ONE RULE, as
+    the rulings of 2026-11-20 and 2026-11-28 were, and vetoable by the owner: `src/components/GenerateWizard.jsx`
+    joins the rule book's list of surfaces that are no town page, under the rule already there for the generation
+    form (the list's pin 21 to 22), after the seat has measured that none of the file's sentences prints on a
+    town's page. That seat is the seat for this one rule.
+  - WORDS-BUILD C3: units (1) to (3) accepted (3855ceb5e8, 6de0b1fc9, db5f8e6e5). RULED on what it saw: A WORD A
+    PERSON HEARS IS A WORD OF THE PAGE, AND IT IS THE PRINTED ONE: the save meter's spoken text says what its label
+    prints, at the cap too.
+  - REBUILD-GUARD 3 CLOSED `STOP part 2` at 46dc6f470. Its three plants are seen (one word; one padding; one border
+    token: the tool sees each, and says how far it reaches). The spec that holds each page's count of printed
+    words, which may only fall, runs green on 66 rows and reds under one plant; alone it adds 223.9 s to the
+    end-to-end job, over the chair's line of three minutes. RULED: IT LANDS WHOLE, AT THE FINAL TREE, BY THE JOINER,
+    from `part2-draft/` at that sha, its table recorded once there; the line is amended to four minutes for this
+    spec. Why: the line was the chair's own, set before the measure; the rows run flat, so none is waste; the
+    smallest cut would drop the Library and the sign-in pages, where this release cut words; and a table recorded
+    on a lane would be recorded again at the join.
+  - REBUILD-GUARD 4 (the census lane at 8025ca6559), Create at 390 wide: of 74 runs under 12 px, 2 stand under a
+    ruled exception and 72 under none. RULED: THE 72 ARE DEFECTS AGAINST THE PHONE'S LAW, not exceptions. One cause
+    (a caller's style undoing a floored component's floor) is told to TYPE-FLOOR 1 for its part 0. The cure is a
+    later unit of the type floor's lane, after the sample, whose proof at 390 is to the pixel; its sizes go on the
+    owner's table under their own heading. The phone census's baseline, red on the base where the doors moved its
+    floored lines and its roots, stays his signing at the final tree.
+  - OWNER-LIST B CLOSED `STOP the Guide` at 4898a8dac3: About is written (56 rows: 31 changed, 20 cut, 5 new; 2,779
+    printed words before, 1,578 after). Its find on row AI-0 is ruled: the product holds; "limits" is the ruling's
+    own word and the builder's table carried the earlier one. OWNER-LIST B2 (session_019yED1S2CCNHae53b4RNg6r, the
+    same branch) continues from the Guide.
+  - TYPE-FLOOR 1 IS SEATED (session_019yED1SDJBnSdrBSqLGxbMk, `lane/type-floor-2026-12-08` from 42626583b7).
+  - STILL OWED: a seat on the engine cure's lane for the re-roll's sentence (T-38); the feed lane's reader on its
+    close, one guarantee or two to a seat (T-36); the figures' reader after FIGURES 9.
