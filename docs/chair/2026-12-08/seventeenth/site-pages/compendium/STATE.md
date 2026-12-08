@@ -2,6 +2,62 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 # SITE-PAGE COMPENDIUM: STATE
 
+## SITE-PAGE COMPENDIUM 3
+
+Started at `git rev-parse HEAD` = `bf24464a48efe4ae51b28af9139920105f0115d1`. The lane's one writer from 2026-12-08 21:16 UTC.
+
+### (a) THE GROUND: NOT YET (looked 2026-12-08 21:16 UTC)
+
+`git show <lane/fourth-join-2026-12-06 abf124ea2>:src/config/pageBackgrounds.js | grep -c "export function viewPage"`
+printed 0: the join does not hold the scoped listing. Step (a) skipped; look again before (c) and before the close.
+The tree stays TEMPORARY (`d55ca4409`): the wrapper test's two Compendium rows red by design.
+
+### (b) THE INSTITUTIONS SECTION'S BODY: BUILT, PICTURED (commits `d0dd14250` arm, `f7e01c419` layout, `5361f4f1c` pictures)
+
+What a visitor sees at `/compendium/institutions`: the reading sheet; the head (path line, "Institutions", and the
+product's own line "Every institution the simulator can generate, and what selects it." as the deck, moved up from
+under the search); the section's field; the lead (`div.sg-prose.cx-lead`: the count "282 institutions" or "N results",
+and the line on the roll); the index by class (`nav.sg-index`, eleven links "Economy" ... "Exotic" to `#class-<word>`);
+one `section` per class: `h2#class-<word>` and a ruled roll `ul.cx-roll`; each institution an anchored row
+`li#inst-<slug>[data-filter-entry]` > `details.cx-fold` > `summary` (`.cx-name`, `.cx-core` "Core" with today's title)
+and the fold's body (`.cx-body`: the description `p`, the facts `dl.cx-facts`: Size, Priority slider, Backing, Services,
+Flows into, today's order and sources). The load failure and the no-match line are `sg-notice`s (same words).
+BEHAVIOUR: folds closed; a search opens every row it keeps (`open={!!search}`); landing on a row's address (the hash,
+the entry route, the whole Compendium's search) opens its fold (`revealFold` at the panel's three scroll sites). The
+panel's in-place filter keeps a whole class when its heading holds the typed word (the class is a `section` of two
+children), as today's cards each printing their class did; a row is shown or hidden whole.
+NOT BUILT (SAMPLE-NEW, for the chair's ruling): the count beside each class link (`.cx-count`); the row's fact column
+with the roll's head "Size" (`.cx-row`/`.cx-fact`/`.cx-rollhead`): the head would replace today's "Size" label on each
+entry, a word change, so the size stays a labelled fact in the fold.
+
+THE SHARED FILE, FOR THE OTHER TEN SECTIONS: `src/components/compendium/CompendiumRoll.jsx`: `SectionIndex({label,
+items:[{id,text}]})`, `RollGroup({id, heading})`, `RollRow({id, name, core, coreTitle, open})` (children: the fold's
+body), `RollFacts({rows:[[label,value]]})` (a null value prints no line), `classAnchor(word)`, `revealFold(el)`, and
+`REBUILT_SECTIONS` (slug -> `{ reading, deck }`): a section joins the form by an entry there (the frame in
+`CompendiumPanel.jsx` reads it for the sheet class and the deck) and by drawing its body with these four parts. The
+look is `src/styles/compendiumPage.css` rule C (every selector under `.sg`).
+
+RED FIRST (CONFIRMED by execution): `tests/ui/compendiumGrammar.test.jsx` "the Institutions section in the sample's
+form", 4 arms: 4 red at `bf24464a4` (with the 6 earlier arms green), 10 of 10 green at the tip. Plant: OWED with (d).
+
+PINS (CONFIRMED, by name; the 24 tests that read `CatalogTabs.jsx` plus `doorSites.walker`, the census, the grammar
+arm and `siteGrammarSheet`): base 25 of 25 files, 136 passed, 2 skipped; tip 25 of 25, 140 passed, 2 skipped. The
+census: 556, every anchor present (`inst-*` 282 and the eleven new `class-*` beside them). The door table that names
+`CatalogTabs.jsx` (`tests/helpers/doorSites/guide.js`): `doorsGuideCatalogFaith` and `doorSites.walker` green before
+and after. MOVED (the old layout's own assertion; the promise kept; vetoable): `tests/design/compendiumTierWord.test.jsx`
+was `textContent` matches `/Size:\s*Thorpe/`; now a row's `[data-inst-fact="Size"]` reads "SizeThorpe" (the colon was
+the old card line's). `tests/lint/institutionLabelSeam.census` stays green (the raw key read kept on its own line).
+
+CEILINGS LOWERED (base / tip / difference; the joiner sets the sum):
+- `tests/lint/rawColorLiteral.test.js` BUDGET: committed 1193; walk 1184 at `bf24464a4` (the front page's shrink,
+  unbanked by the seat before), 1178 at the tip; -6 this step, -15 banked (1193 -> 1178).
+- `tests/components/phoneChromeFloor.census.test.js` `/compendium` floored: committed 203; 201 at `bf24464a4`, 199 at
+  the tip; -2 this step, -4 banked (203 -> 199). The register's other rows stay red as at the base (not this lane's).
+LINTS BY NAME (tip): `styleLaw.walker`, `samenessCensus.walker`, `samenessHideable.walker`, `contrast`,
+`pageClashCensus.walker` green; `negativeAssertionAnchor.walker` 1 red (`tests/build/washOutlines.test.js` lines 78,
+79: the join's, not this lane's).
+
+
 ## SITE-PAGE COMPENDIUM 2
 
 Started at `git rev-parse HEAD` = `92bb14d2a890d988165bb66ae7e2fea15faf5e28` (895f9809ab plus the predecessor's one
