@@ -504,7 +504,10 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-11-20, PAGE-4's merge of OUTPUT (-1, its Output chip): 665 -> 664, re-measured by this census at the merged tree.
   '/gallery':               { roots: 1, files: 151, floored: 669, ruled: 4, bare: 0 },
   '/founders':              { roots: 1, files: 13, floored: 8, ruled: 1, bare: 0 },
-  '/first-hundred':         { roots: 1, files: 6, floored: 4, ruled: 1, bare: 0 },
+  // SITE-PAGE FOUNDERS (2026-12-08): the First Hundred set in the site grammar; its sizes are the grammar's
+  // stylesheet's, so the page leaves Page, PageHeader and the phone-scale helpers: files 6 -> 4, floored 4 -> 0
+  // (a fall: the four floored sites left with the inline styles); `bare` unmoved; re-measured by this census.
+  '/first-hundred':         { roots: 1, files: 4, floored: 0, ruled: 1, bare: 0 },
   '/roadmap':               { roots: 1, files: 6, floored: 3, ruled: 1, bare: 0 },
   // '/world' DELETED (point 129, 2026-12-01): the route and its page are retired.
   '/terms':                 { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
