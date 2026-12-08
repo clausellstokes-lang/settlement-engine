@@ -776,7 +776,7 @@ export default function App() {
                 <RouteErrorTitle view={view} />
                 <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{ROUTE_ERROR_HEADING}.</div>
                 <div style={{ marginBottom: SP.sm, color: swatch.mutedBrown }}>
-                  This can happen after an update. Reload to pull the latest, or try again.
+                  This can happen after an update. Reload the page, or try again.
                 </div>
                 <div style={{ display: 'flex', gap: SP.sm }}>
                   <Button variant="danger" size="sm" onClick={() => window.location.reload()} style={{ minHeight: 44 }}>

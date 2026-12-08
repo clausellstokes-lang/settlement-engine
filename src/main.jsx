@@ -163,7 +163,8 @@ class ErrorBoundary extends Component {
     if (error) {
       return (
         <div className="root-error-boundary">
-          <h2>Render Error</h2>
+          <h2>This page could not be shown.</h2>
+          <p>Reload the page to try again.</p>
           <pre>{error.stack || error.message}</pre>
         </div>
       );

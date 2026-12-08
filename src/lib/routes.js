@@ -80,7 +80,7 @@ export const ROUTES = Object.freeze([
   // below, reading lib/aboutMapping.js — the one mapping writer), so no link
   // already in the world 404s or lands on the wrong half.
   { view: 'about',                 path: '/about',                 title: 'About' },
-  { view: 'about-what-this-is',    path: '/about/what-this-is',    title: 'What this Is',                  nav: { label: 'About',      order: 70 } },
+  { view: 'about-what-this-is',    path: '/about/what-this-is',    title: 'About',                         nav: { label: 'About',      order: 70 } },
   // The Practical Guide. FOOTER-LINKED as of 2026-09-18 (components/footer/
   // LegalRibbonRow.jsx, key footer.guide): before that it had no inbound link
   // anywhere outside this table, so the only ways in were the sitemap and typing
