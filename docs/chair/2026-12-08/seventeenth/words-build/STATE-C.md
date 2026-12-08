@@ -541,3 +541,30 @@ passed (33 old arms green, one new); `tests/copy/proseLeak.test.js` 19 / 19; `te
 11 / 11; `tests/lint/seedNeverRendered.walker.test.js` 8 / 8. Their baselines are exact-match and were not touched.
 PLANT: `CampaignStatePanel.jsx:246` "World Clock" made "World Clock!": voiceMechanics reds 2 ("current em:0 bang:1");
 restored, sha256 equal.
+
+### C3-2. THE WALKER'S THREE REASONS (T-31), CONFIRMED
+
+`tests/lint/presumedThings.widened.register.json`: the third reason `after-base: site-verb-2026-12` appended as the last
+key of `reasons`, its line and the comma above taken from `lane/doors-debts-2026-12-08` at 42626583b7 (`git show`, not
+typed): the last three keys there and here are `after-base: words-2026-12`, `after-base: site-library-2026-12`,
+`after-base: site-verb-2026-12`, lines 27 to 30 byte-equal to the doors lane's; the file equals
+`JSON.stringify(register, null, 1)` plus one newline (the door's form). `HAND_BANKED` in
+`tests/copy/wordsBuildC.pins.test.js` gains the reason with an empty list.
+THE WALKER BY NAME (`tests/lint/presumedThings.walker.test.js` with the pins file): 1 red of 206, arm 1, ONE fresh hit:
+`src/components/generate/PlaceInRegionCard.jsx` "No campaigns yet. Create one in the Library, then return here."
+(`house: library`, 22832a6b59d97ed1): THE JOIN'S, not this lane's file, not banked here; it leaves with unit (6). The
+door's `--check`: fresh 1, stale 0, first-register stale 0, banked 4,630.
+THIS LANE'S LINES, BY T-31's CASE:
+
+| Case | File | Thing | Old hash | New hash | The sentence (row) |
+|---|---|---|---|---|---|
+| (i) | src/components/PrivacySettings.jsx | market | 1011d9def0e473a6 | 8275a63547c9e66d | P13's line ("Include your usage in market research ...") |
+| (i), no successor | src/components/PrivacySettings.jsx | market | 3317f0f84e18e01b | (none) | P12's old title; "Market research" is under the three-word floor (accepted by the chair) |
+| (ii) | src/components/account/AccountDataPrivacySection.jsx | house: library | new | 91bcd9571c79f9cb | X2 ("... stay in your Library.") |
+| (ii) | src/components/account/AccountDataPrivacySection.jsx | house: library | new | 548ce1b13f578ee8 | DA3 ("... Check your Library before you try again.") |
+| (ii) | src/components/primitives/AvailableAtLaunchDialog.jsx | house: library | new | 07a3472be8c7d003 | LD2 ("Your saved work stays in your Library.") |
+| (ii) | src/components/screen/DmScreen.jsx | house: library | new | 6b4073c49958532e | D6 ("Open a settlement from the Library ...") |
+| (ii) | src/components/settlements/CampaignFolder.jsx | house: library | new | fe1ffd9e6115b12f | F11 ("... stay in your Library, unassigned.") |
+| (ii) | src/components/settlements/DestroySettlementControl.jsx | house: library | new | 78021194a1fc27e8 | N8 ("... stays in your Library") |
+| (iii) | (none) | smith | | | no line of this lane uses the verb: the lane's `src` diff from e5ce0621e7 carries "forge" only in "SettlementForge" and "forget" |
+| (iv) | (none) | | | | no fresh hit of this lane's lines |

@@ -212,6 +212,7 @@ describe('WORDS-BUILD C: every ruled row it built stands in the source', () => {
  * file and the hash of each row. The register's rows under that reason, in the files this list names, equal the list.
  * `after-base: words-2026-12`: a ruled rewording naming the same thing as its shrunk row (file, thing, old hash, new
  * hash in STATE-C.md). `after-base: site-library-2026-12`: a line that names the site's own Library page.
+ * `after-base: site-verb-2026-12`: a line of the site's chrome that uses the site's verb "forge" (none banked here).
  * @type {Record<string, Array<[file: string, thing: string, hash: string]>>}
  */
 export const HAND_BANKED = {
@@ -228,6 +229,7 @@ export const HAND_BANKED = {
     // (its new title, "Market research", is under the walker's three-word floor and is not read).
     ['src/components/PrivacySettings.jsx', 'market', '8275a63547c9e66d'],
   ],
+  'after-base: site-verb-2026-12': [],
 };
 
 describe('WORDS-BUILD C: the walker rows it banked by hand are exactly its list', () => {
