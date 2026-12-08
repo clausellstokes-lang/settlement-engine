@@ -153,44 +153,48 @@ describe('the Institutions section in the sample\'s form', () => {
   // UNIT (0), THE COUNTS UNDER A SEARCH (the chair's ruling, 2026-12-08): a count beside a class link is the
   // number of rows the page prints under that heading NOW. At rest, the class's whole count; under a search,
   // the rows the search keeps in that class, the counts adding to the count line's figure.
-  // The rows printed under a heading: those the page's in-place filter has not hidden INSIDE that heading's
-  // section. (The filter can hide a whole section, its heading with it, and the index and count line when
-  // their text lacks the typed word; inside a section that prints, a row it keeps prints.)
-  const shownWithin = (el, stop) => { for (let e = el; e && e !== stop; e = e.parentElement) if (e.style?.display === 'none') return false; return true; };
+  // THE GUARANTEE (the chair, 2026-12-08 23:00 UTC): a count that is DISPLAYED equals the number of rows DISPLAYED under
+  // its heading. Displayed: no `display: none` on the element or an ancestor (the page's in-place filter hides whole
+  // blocks, the index and the count line among them, when their text lacks the typed word). And every count, displayed
+  // or not, adds to the count line's figure.
+  const displayed = (el) => { for (let e = el; e; e = e.parentElement) if (e.style?.display === 'none') return false; return true; };
   const countsHold = (c, lineFor) => {
     const marks = [...c.querySelectorAll('nav.sg-index .cx-ix')];
     expect(marks.length).toBeGreaterThan(0);
-    let sum = 0;
+    let sum = 0, shown = 0;
     for (const ix of marks) {
       const id = ix.querySelector('a').getAttribute('href').replace(/^#/, '');
-      const n = Number(ix.querySelector('.cx-count')?.textContent);
-      const sec = c.querySelector(`h2[id="${id}"]`).parentElement;
-      const rows = [...sec.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter((li) => shownWithin(li, sec));
-      expect(n, id).toBe(rows.length);
+      const count = ix.querySelector('.cx-count');
+      const n = Number(count?.textContent);
       sum += n;
+      if (!displayed(count)) continue;
+      shown += 1;
+      const rows = [...c.querySelector(`h2[id="${id}"]`).parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(displayed);
+      expect(n, id).toBe(rows.length);
     }
     expect(c.querySelector('.cx-lead p').textContent).toBe(lineFor(sum));
-    return { marks: marks.length, sum };
+    return { marks: marks.length, shown, sum };
   };
   it('prints beside each class link the count of the rows under that class, the counts summing to the count line (at rest)', () => {
     const c = page();
-    const { marks, sum } = countsHold(c, (n) => `${n} institutions`);
+    const { marks, shown, sum } = countsHold(c, (n) => `${n} institutions`);
     expect(marks).toBe(11);
+    expect(shown).toBe(11);
     expect(sum).toBe(282);
   });
   it('under a search, each class link\'s count is the rows the search keeps under that heading, summing to the count line', () => {
     const c = page();
     const field = c.querySelector('input.cx-search');
-    // "Guild": a narrowing across several classes; "Crafts": a class's own word, so the index prints with it.
-    for (const q of ['Guild', 'Crafts']) {
+    // the chair's three: a class's whole name; a three-letter fragment of one; a word in one class's name and in
+    // the printed text of rows of other classes (under "Magic", rows of Crafts, Entertainment and Exotic print)
+    for (const q of ['Economy', 'Rel', 'Magic']) {
       fireEvent.change(field, { target: { value: q } });
-      const { marks, sum } = countsHold(c, (n) => `${n} results`);
+      const { shown, sum } = countsHold(c, (n) => `${n} results`);
       expect(sum, q).toBeGreaterThan(0);
       expect(sum, q).toBeLessThan(282);
-      expect(marks, q).toBeGreaterThan(1);
+      expect(shown, `${q}: a count is displayed`).toBeGreaterThan(0);
     }
-    const crafts = [...c.querySelectorAll('nav.sg-index .cx-ix')].find((ix) => ix.querySelector('a').textContent === 'Crafts');
-    expect(shownWithin(crafts, null), 'the index prints under "Crafts"').toBe(true);
+    expect(countsHold(c, (n) => `${n} results`).shown, 'under "Magic" four counts are displayed').toBe(4);
   });
 
   it('prints each institution\'s size once, on its row under the roll\'s head "Size", heard as "Size"', () => {

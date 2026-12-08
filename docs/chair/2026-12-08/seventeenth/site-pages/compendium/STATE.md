@@ -33,6 +33,25 @@ FOR THE OWNER'S VETO (wave 6; old beside new):
 |---|---|---|
 | Institutions, the class index, with a search typed | "Economy 80" over the 7 rows the search keeps | "Economy 7": under a search the counts follow the search, adding to the "results" line |
 
+### (0b) THE CHAIR'S MEASURE OF UNIT (0) (its message, 2026-12-08 23:00 UTC): EVERY DISPLAYED COUNT EQUALS ITS DISPLAYED ROWS
+
+Measured on the built Institutions page (`proofPages.mjs build` of `0fdd271d0`, whose counts are `96e78b748`'s), 1440 x
+900, each search typed and read 400 ms after (past the filter's second pass at 60 ms). Displayed: no `display: none`
+on the element or an ancestor (computed). "Hidden" is a count the filter hides with the index. The count line
+("N results") is hidden under all four.
+| Search | Class: count (displayed or hidden), rows displayed under its heading |
+|---|---|
+| "Economy" (a class's whole name) | Economy 80 displayed, 80 |
+| "Rel" (a three-letter fragment) | Religious 24 displayed, 24; Economy 2, Crafts 3, Defense 1, Criminal 1, Adventuring 1 hidden (their rows displayed: 2, 3, 1, 1, 1) |
+| "Magic" (one class's name, printed in rows of others) | Crafts 1, 1; Magic 11, 11; Entertainment 1, 1; Exotic 3, 3 (all displayed) |
+| "Crafts" (beside) | Economy 1, 1; Crafts 55, 55; Magic 1, 1 (all displayed) |
+So the first branch of the ruling: the arm now counts displayed rows only, holds each DISPLAYED count against them, and
+runs the three searches ("Economy", "Rel", "Magic"; under "Magic" four counts displayed); every count, displayed or
+not, still adds to the count line's figure. The plant (the count left whole) still reds it ("32 results" against
+"206 results"); restored, sha256 `2fb0ed38d7e5578e` equal. 18 of 18 green. The veto row stands: "under a search the
+counts follow the search". THE CHAIR'S RULINGS OF THE SAME MESSAGE: the "Weekly market" link NOT BUILT (the owner's to
+ask for); the in-place filter STAYS to the character (the owner's ruling of 2026-11-10), named for him as it is.
+
 ### (2) THE ENTRY PAGE `/compendium/tier-village`: BUILT, PICTURED (guards `49f3f1b66`, layout `0fdd271d0`, pictures `06d8a3298`)
 
 THE PAGE (`TiersTab`, `CatalogTabs.jsx`; `REBUILT_SECTIONS.tiers = { reading: true }`, so `/compendium/tiers` takes the
