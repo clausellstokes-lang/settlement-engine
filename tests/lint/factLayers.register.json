@@ -508,6 +508,100 @@
     }
    ]
   },
+  "src/domain/facts/institutionFlags.js": {
+   "market": [
+    {
+     "line": "hasBlackMarket: hasAny(names, ['black market','black market bazaar']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasCriminalInst: hasAny(names, [\"thieves' guild\",'black market','smuggling','assassins','street gang','front business','gambling den','underground city','multiple criminal']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ],
+   "faith": [
+    {
+     "line": "hasCathedral: hasAny(names, ['cathedral','great cathedral']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasChurch: hasAny(names, ['church','cathedral','temple','monastery','friary','shrine','priest','abbey']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasMonastery: hasAny(names, ['monastery','friary','major monasteries']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ],
+   "docks": [
+    {
+     "line": "hasNavy: hasAny(names, ['navy','major port']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ],
+   "granary": [
+    {
+     "line": "hasGranary: hasAny(names, ['granar']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ],
+   "bank": [
+    {
+     "line": "hasBank: hasAny(names, ['bank','money changer','counting','stock exchange']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ],
+   "guild": [
+    {
+     "line": "hasCharterHall: hasAny(names, [\"adventurers' charter hall\",\"adventurers' guild hall\",\"multiple adventurers'\",\"adventurers' guild\",\"hireling hall\"]),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasGuild: hasAny(names, ['guild','guild consortium','guild governance']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasMagesGuild: hasAny(names, [\"mages' guild\",'mages district','enchanting quarter']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasMerchantGuild: hasAny(names, ['merchant guild','merchant oligarchy']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ],
+   "crime": [
+    {
+     "line": "hasCriminalInst: hasAny(names, [\"thieves' guild\",'black market','smuggling','assassins','street gang','front business','gambling den','underground city','multiple criminal']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasSmuggling: hasAny(names, ['smuggling network','smuggling operation']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasThievesGuild: hasAny(names, [\"thieves' guild chapter\",\"thieves' guild (powerful)\"]),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ],
+   "magic": [
+    {
+     "line": "hasAlchemist: hasAny(names, ['alchemist shop','alchemist quarter']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasMagesGuild: hasAny(names, [\"mages' guild\",'mages district','enchanting quarter']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasMagicInst: hasAny(names, ['wizard','mage','alchemist','enchant','arcane','academy of magic','scroll scribe','spellcasting','hedge wizard']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    },
+    {
+     "line": "hasWizardTower: hasAny(names, [\"wizard's tower\",'multiple wizard towers']),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
   "src/domain/facts/market.js": {
    "guild": [
     {
@@ -2101,99 +2195,9 @@
    ]
   },
   "src/generators/priorityHelpers.js": {
-   "market": [
-    {
-     "line": "hasBlackMarket: hasAny(names, ['black market','black market bazaar']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasCriminalInst: hasAny(names, [\"thieves' guild\",'black market','smuggling','assassins','street gang','front business','gambling den','underground city','multiple criminal']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
-   "faith": [
-    {
-     "line": "hasCathedral: hasAny(names, ['cathedral','great cathedral']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasChurch: hasAny(names, ['church','cathedral','temple','monastery','friary','shrine','priest','abbey']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasMonastery: hasAny(names, ['monastery','friary','major monasteries']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
-   "docks": [
-    {
-     "line": "hasNavy: hasAny(names, ['navy','major port']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
-   "granary": [
-    {
-     "line": "hasGranary: hasAny(names, ['granar']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
-   "bank": [
-    {
-     "line": "hasBank: hasAny(names, ['bank','money changer','counting','stock exchange']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
-   "guild": [
-    {
-     "line": "hasCharterHall: hasAny(names, [\"adventurers' charter hall\",\"adventurers' guild hall\",\"multiple adventurers'\",\"adventurers' guild\",\"hireling hall\"]),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasGuild: hasAny(names, ['guild','guild consortium','guild governance']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasMagesGuild: hasAny(names, [\"mages' guild\",'mages district','enchanting quarter']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasMerchantGuild: hasAny(names, ['merchant guild','merchant oligarchy']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
-   "crime": [
-    {
-     "line": "hasCriminalInst: hasAny(names, [\"thieves' guild\",'black market','smuggling','assassins','street gang','front business','gambling den','underground city','multiple criminal']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasSmuggling: hasAny(names, ['smuggling network','smuggling operation']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasThievesGuild: hasAny(names, [\"thieves' guild chapter\",\"thieves' guild (powerful)\"]),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
    "magic": [
     {
      "line": "const hasMagicCat = instCategories.some(c => c === 'magic' || c === 'exotic');",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasAlchemist: hasAny(names, ['alchemist shop','alchemist quarter']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasMagesGuild: hasAny(names, [\"mages' guild\",'mages district','enchanting quarter']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasMagicInst: hasAny(names, ['wizard','mage','alchemist','enchant','arcane','academy of magic','scroll scribe','spellcasting','hedge wizard']),",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "hasWizardTower: hasAny(names, [\"wizard's tower\",'multiple wizard towers']),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
