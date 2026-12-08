@@ -1,10 +1,12 @@
 # Lane C's words, old beside new: the frame of every page, the Account page, the Library, the DM Screen
 
-Pages: the frame of every page (the account menu, the footer, the banners, the feedback panel, the error cards, the launch dialog); the Account page with its privacy settings; the Library; the DM Screen: lane C's part.
+Pages: the frame of every page (the account menu, the footer, the banners, the feedback panel, the error cards, the launch dialog); the Account page with its privacy settings; the Library; the DM Screen; the Surveyor's workshop, for RULED-10's rows that print on none of these: lane C's part.
 Compares: e5ce0621e7 (the commit lane C was cut from) with fcc5aa28ad (lane C's tip). Only the lane's own commits are read; what its one merge brought is left out.
 The frame of every page: 20 rows: 18 changed, 1 new, 1 cut. Printed words: the builder did not measure the pages; the words of these rows are 170 before, 147 after.
 The Account page: 96 rows: 8 cut, 86 changed, 2 new. Printed words: the builder did not measure the page; the words of these rows are 1103 before, 1035 after.
 The Library: 31 rows: 29 changed, 2 cut. Printed words: the builder did not measure the page; the words of these rows are 312 before, 259 after.
+The DM Screen: 11 rows: 6 cut, 5 changed. Printed words: the builder did not measure the page; the words of these rows are 101 before, 42 after.
+The Surveyor's workshop (the rows of RULED-10 that print on none of the pages above): 4 rows: 4 changed. The words of these rows are 15 before, 15 after.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row's id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-C-CUTS.md under the same id.
 
@@ -773,6 +775,89 @@ OLD: “The dossier stays in your library, marked destroyed, so the campaign can
 NEW: “The dossier stays in your Library, marked destroyed, so the campaign can still read what was there.”
 CHANGED · N8 (destroyed) · wave 1
 
+## The DM Screen
+
+The screen a DM keeps open at the table: a settlement’s dossier and its Session Ledger.
+
+The small label above the page’s heading
+OLD: “At the table”
+CUT · D1 · wave 1
+
+The line under the heading
+OLD: “Your letter, your dossier, and the two faces of the table.”
+CUT · D3 · wave 1
+
+The card shown before a settlement is open, the small label over its title “Open a settlement”
+OLD: “Nothing on the table yet”
+CUT · D5 · wave 1
+
+The same card, its line
+OLD: “Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.”
+NEW: “Open a settlement from the Library to show it here.”
+“the Library” is a link; before, “your library” was.
+CHANGED · D6 · wave 1
+
+The dossier card, the small label over its title “Dossier”
+OLD: “At a glance”
+In the players’ view it read “What the table sees”. The title and the “Player-safe” tag stay.
+CUT · D7 · wave 1
+
+The Session Ledger card, the small label over its title
+OLD: “At the table”
+CUT · L1 · wave 1
+
+The Session Ledger, the line under its title
+OLD: “Record what happened at your table. Each entry becomes a typed, bounded line the world remembers, and your own words are kept, verbatim, on the receipt.”
+NEW: “Record what happened at your table. Your own words are kept with each entry.”
+CHANGED · L2 · wave 1
+
+The Session Ledger, the line under the box for your own words
+OLD: “Kept verbatim on the receipt. Never fed to the engine. Flavor only.”
+NEW: “Kept verbatim on the receipt. Flavor only: the engine does not read it.”
+CHANGED · DS4 (the ledger) · wave 1
+
+The Session Ledger, the count over the entries waiting
+OLD: “3 recorded, awaiting the world”
+NEW: “3 to apply”
+The count is an example.
+CHANGED · L9 · wave 1
+
+The Session Ledger, the button under them
+OLD: “Let the world feel it”
+NEW: “Apply them”
+CHANGED · L10 · wave 1
+
+The Session Ledger, the fold-out “Let the clerk sort your words”: the grey hint in its box
+OLD: “Tell the clerk, in a sentence, what happened…”
+The whole fold-out is gone: its title, its box, and its button “Ask the clerk”. The picker filled by hand stays.
+CUT · L11 · wave 1
+
+## The Surveyor’s workshop
+
+The rows of RULED-10 that print on none of the pages above, and one tag of the same workshop. Only an account with Surveyor opens it.
+
+The small tag on each stage that writes
+OLD: “Early access”
+NEW: “In testing”
+CHANGED · EA3 · wave 1
+
+The Build stage, its button
+OLD: “Generate & compare”
+NEW: “Forge and compare”
+While it works it read “Generating…” and now reads “Forging…”.
+CHANGED · A19 · wave 1
+
+The Build stage, the button that keeps a settlement
+OLD: “Create the settlement”
+NEW: “Save the settlement”
+For a realm it reads “Place the realm”, as before; that choice prints only behind a closed door.
+CHANGED · A20 · wave 1
+
+The line after that button saves
+OLD: “Created as a draft save in your library.”
+NEW: “Saved to your Library as a draft.”
+CHANGED · A21 · wave 1
+
 ## Ruled and not yet built
 
 The frame: E8 and E10 (two cuts), E12, E14 and DE1: each is a line of a town's own pages, which are not this lane's.
@@ -780,6 +865,8 @@ The frame: E8 and E10 (two cuts), E12, E14 and DE1: each is a line of a town's o
 The Account page: SB3, the clauses of DA8, DA9, DA12, DA14 and DA15: each waits on the doors' reader. PP5: the setting behind the realm's closed door, in a block now withheld. SB1's names, SB7, PH4, AR4 and TK10: the ruling lists them for the owner and builds none.
 
 The Library: V4, the Surveyor's note: the ruled line needs two files the ruling did not open, so the builder listed it. N3: not accepted for this release.
+
+The DM Screen and the Surveyor's workshop: none.
 
 ## Behind a closed door
 
@@ -789,6 +876,10 @@ The Account page: none. The block withheld from Preferences held one setting beh
 
 The Library: H4, H5, C13, F4, F14 and B7 print only behind a closed door; not built.
 
+The DM Screen: D10, D11 and D12 (the DM Screen's rows of those ids, not the Account page's) print only behind a closed door; not built.
+
+The Surveyor's workshop: the Build stage's choice for a realm, “Place the realm”, prints only behind a closed door; its wording did not change.
+
 ## Changed, and printed nowhere today
 
-None on the frame, the Account page or the Library.
+None on any page of this part.

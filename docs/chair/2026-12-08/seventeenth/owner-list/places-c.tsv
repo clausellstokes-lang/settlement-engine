@@ -277,18 +277,37 @@ HAND		The Library	when a deletion could not be saved and the Library was put bac
 k278		The Library			N8 (destroyed)							
 k279		The Library			N8 (destroyed)							
 N8 (destroyed)		The Library	the control that marks a campaign’s settlement destroyed, its line						31			
-k310		The DM Screen										
-k311		The DM Screen										
-k312		The DM Screen										
-k313		The DM Screen										
-k314		The DM Screen										
-k315		The DM Screen										
-k316		The DM Screen										
-k317		The DM Screen										
-k318		The DM Screen										
-k319		The DM Screen										
-k306		The Surveyor’s workshop										
-k307		The Surveyor’s workshop										
-k308		The Surveyor’s workshop										
-k309		The Surveyor’s workshop										
 PAGE		The Library						The page of saved settlements and campaigns, as a visitor opens it from the header.				
+PAGE		The DM Screen						The screen a DM keeps open at the table: a settlement’s dossier and its Session Ledger.				
+D1		The DM Screen	the small label above the page’s heading						1			
+D3		The DM Screen	the line under the heading						2			
+D5		The DM Screen	the card shown before a settlement is open, the small label over its title “Open a settlement”						3			
+k256		The DM Screen			D6							
+k257		The DM Screen			D6							
+D6		The DM Screen	the same card, its line					“the Library” is a link; before, “your library” was.	4		Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.	Open a settlement from the Library to show it here.
+HAND		The DM Screen	the dossier card, the small label over its title “Dossier”	D7		CUT		In the players’ view it read “What the table sees”. The title and the “Player-safe” tag stay.	5		At a glance	
+k310		The DM Screen			L1							
+L1		The DM Screen	the Session Ledger card, the small label over its title			CUT			6			
+k311		The DM Screen			L2							
+k312		The DM Screen			L2							
+L2		The DM Screen	the Session Ledger, the line under its title						7		Record what happened at your table. Each entry becomes a typed, bounded line the world remembers, and your own words are kept, verbatim, on the receipt.	Record what happened at your table. Your own words are kept with each entry.
+k313		The DM Screen			DS4 (the ledger)							
+k314		The DM Screen			DS4 (the ledger)							
+k315		The DM Screen			DS4 (the ledger)							
+DS4 (the ledger)		The DM Screen	the Session Ledger, the line under the box for your own words						8		Kept verbatim on the receipt. Never fed to the engine. Flavor only.	Kept verbatim on the receipt. Flavor only: the engine does not read it.
+k316		The DM Screen			L9							
+k317		The DM Screen			L9							
+L9		The DM Screen	the Session Ledger, the count over the entries waiting					The count is an example.	9		3 recorded, awaiting the world	3 to apply
+k318		The DM Screen			L10							
+k319		The DM Screen			L10							
+L10		The DM Screen	the Session Ledger, the button under them						10		Let the world feel it	Apply them
+HAND		The DM Screen	the Session Ledger, the fold-out “Let the clerk sort your words”: the grey hint in its box	L11		CUT		The whole fold-out is gone: its title, its box, and its button “Ask the clerk”. The picker filled by hand stays.	11		Tell the clerk, in a sentence, what happened…	
+PAGE		The Surveyor’s workshop						The rows of RULED-10 that print on none of the pages above, and one tag of the same workshop. Only an account with Surveyor opens it.				
+k309		The Surveyor’s workshop			EA3							
+EA3		The Surveyor’s workshop	the small tag on each stage that writes						1			
+HAND		The Surveyor’s workshop	the Build stage, its button	A19				While it works it read “Generating…” and now reads “Forging…”.	2		Generate & compare	Forge and compare
+HAND		The Surveyor’s workshop	the Build stage, the button that keeps a settlement	A20				For a realm it reads “Place the realm”, as before; that choice prints only behind a closed door.	3		Create the settlement	Save the settlement
+A21		The Surveyor’s workshop	the line after that button saves						4			
+k306		The Surveyor’s workshop			A21							
+k307		The Surveyor’s workshop			A21							
+k308		The Surveyor’s workshop			EA3							

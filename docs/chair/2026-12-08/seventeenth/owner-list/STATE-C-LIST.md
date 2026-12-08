@@ -72,3 +72,13 @@ For the chair, the Account page (product against the builder's table):
 C2, the Library: DONE, 31 rows: 29 changed, 2 cut; words of the rows 312 before, 259 after. Its rows are appended to places-c.tsv after the Account page's (generated the same way). Every extracted sentence of src/copy/en.js (k320 to k362) is now a SKIP row: the lane's keys are HAND rows, and two of those sentences (k326, the $2.99 line; k362, "Yes.") came by the merge. JSX ternaries read by hand: T5, T11, C7, C17 (both). The extractor's k278/k279 (labeled N1) are N8's "stays in your Library"; the Session Ledger's rows (k310 to k319) are set to the DM Screen and the Surveyor's (k306 to k309) to a new last page, "The Surveyor's workshop" (C2: added to the tool's PAGES). The awk's first page not done is now `## The DM Screen`.
 
 For the chair, the Library: the id N6 names two rows in two rulings (RULED-7: the list's heading "Settlements (n)" cut with no campaign; RULED-10: "Group towns into one world." under New campaign); the document shows them as "N6 (RULED-7)" and "N6 (RULED-10)". (Likewise D11 and D12 are Account rows in RULED-4 and DM Screen rows in RULED-7's door list.) No row where the product and the table differ; no row without a table row.
+
+C2, the DM Screen: DONE, 11 rows: 5 changed, 6 cut; words of the rows 101 before, 42 after. The Session Ledger prints on it (the extractor's k310 to k319 placed there by k rows). L11 (the clerk withheld) is a HAND row: the builder wrote "no new wording", but the fold-out a visitor saw is gone, so it is a CUT row.
+C2, RULED-10: N5 is on the Account page (with SB4), N6 on the Library; A19, A20 and A21, with the workshop's tag EA3, are on the last page, "The Surveyor's workshop": 4 rows, 4 changed; words 15 before, 15 after.
+The whole part: 162 rows (frame 20, Account 96, Library 31, DM Screen 11, Surveyor 4); words of the rows 1701 before, 1498 after. Every page is written; the awk is no longer needed (render, then copy the whole of P.md).
+
+For the chair, the DM Screen: L1, L2, L9 and L10 and DS4's ledger half have no row in the builder's tables (its prose names them, built by message at b7c48cf1a7): rows written from the product. L11: no table row and "no new wording" in the builder's words; the cut fold-out is written as a row.
+
+## Close
+
+OWNER-LIST C2 WRITTEN (the sha of this commit: see the branch's tip)

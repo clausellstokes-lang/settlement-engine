@@ -6,6 +6,8 @@ The Account page: SB3, the clauses of DA8, DA9, DA12, DA14 and DA15: each waits 
 
 The Library: V4, the Surveyor's note: the ruled line needs two files the ruling did not open, so the builder listed it. N3: not accepted for this release.
 
+The DM Screen and the Surveyor's workshop: none.
+
 ## Behind a closed door
 
 The frame: NV2, FE5, T4 and LD4 print only behind a closed door; the ruling gives them to the doors and rules no wording for them.
@@ -14,6 +16,10 @@ The Account page: none. The block withheld from Preferences held one setting beh
 
 The Library: H4, H5, C13, F4, F14 and B7 print only behind a closed door; not built.
 
+The DM Screen: D10, D11 and D12 (the DM Screen's rows of those ids, not the Account page's) print only behind a closed door; not built.
+
+The Surveyor's workshop: the Build stage's choice for a realm, “Place the realm”, prints only behind a closed door; its wording did not change.
+
 ## Changed, and printed nowhere today
 
-None on the frame, the Account page or the Library.
+None on any page of this part.
