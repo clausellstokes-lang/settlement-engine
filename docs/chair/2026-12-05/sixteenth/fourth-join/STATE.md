@@ -829,3 +829,24 @@ PHONE CENSUS, NEWLY MOVED (added to the table; NOTHING re-recorded):
 | /about/guide | ruled | 3 | 1 | SITE-PAGE GUIDE |
 A NOTE ON UNIT (5)'s FIRST BASE READS: a scratch config of mine set its root to the main tree, so its first runs "at the base" read the merged tree;
 discarded, and every base figure above was rerun with the worktree's own root. CONFIRMED.
+
+### UNIT (6): THE HALL (the chair's message of 22:31Z; written 22:40Z by date -u)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 22:36:56Z) |
+|---|---|---|---|---|
+| SITE-PAGE FOUNDERS 3 (BUILT 3c305593b) | site-page-founders @ **84055aa23a** (= its remote tip; it had merged the join at 25593112d2) | **99ea369536** | 1: `src/config/pageBackgrounds.js` `WASH_NAMES` (the Guide's `'guide'` on the join's side, the Hall's `'first-hundred'` on the lane's): resolved by the rule, the join's mechanism whole, the one list `terms, privacy, first-hundred, about, roadmap, guide` (the lane's place kept); `VIEW_GROUNDS` auto-merged with both entries. Merge tree = merge-tree's but for that hunk | 32 files by name, 877 passed, 9 failed, 2 skipped (888); 26 of 32 green |
+- `node scripts/generate-wash-outlines.mjs` rewrote nothing (no file modified after); `--check` exit 0, "6 outline(s) are the generator's own (terms,
+  privacy, first-hundred, about, roadmap, guide)".
+- **THE HALL'S WORDS PIN** (`tests/copy/hallWordsPin.test.jsx`): RED at the join's tip 5bbb074b5 (run alone there, scratch worktree, 0 of 1),
+  GREEN on the merge (1 of 1). The lane re-recorded the pin (`tests/copy/pins/hall-words.txt`, five RULED-4 lines, its STATE line 13 to 15): the
+  join takes the lane's record, as the chair named it.
+- GREEN by name: anchor walker 9/9 (copy ceiling 3 of 3; `copy.test.js` 26), manifest 10/10 TOTALITY green (the lane adds its two rows),
+  `siteGrammarSheet` 16 (2 skipped), `viewGrounds` 43, `viewPages` 283, `pageBackgrounds`, `washOutlines` 11, `washWrapper`, the Hall's arms
+  (`foundersHallGrammar` 17, `firstHundredGrammar` 10, `foundersHallPage` 24, `foundersHall` lib 39, `firstHundred` config 5, `uiA11yContract.walker` 14,
+  `covenantNames.census` 2, `founderPurchasePathAbsent` 7, `bottomAnchoredChrome.walker` 13, `rawButtonBaseline` 2, `contrast` 78, `pageClashCensus` 4,
+  `presumedThings.walker` 43, `boundBookReport`, `landingRealmTwins`, `pageBackgroundsAssets`).
+- The six reds are unit (5)'s, each the same: the census's failure lines IDENTICAL to (5)'s 20 (diffed), proseNumerics' measured rows identical to (5)'s
+  (hash of the actual list equal), `sourceCitationIntegrity` 32, `observedShapeReaders` 2, `dossierProseManifest` 3, the sovereignty count 4182 (4180 + the lane's two new tests).
+- **NAMED, A STORED FIGURE THE LANE MOVED IN ITS OWN LANE** (the shrink direction, which the census allows an owned surface): `ROUTE_BASELINE`
+  `/founders` floored 8 -> 5, `/first-hundred` files 6 -> 4 and floored 4 -> 0 (its STATE: "CEILINGS MOVED"). They are recorded, not measured-against,
+  so they do not show among the census's 20 rows. This seat re-recorded nothing.
+CONFIRMED.
