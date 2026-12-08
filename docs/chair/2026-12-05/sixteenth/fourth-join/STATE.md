@@ -653,4 +653,19 @@ walker `tests/store/customContentReaders.walker.test.js`), `tests/components/doo
   silentFamilyRenders, observedShapeReaders.walker, proseNumerics) and the sovereignty census (4159 -> 4160 at its base): read in the table after (5).
 CONFIRMED.
 
-Next: unit (5), `git merge --no-ff fcc5aa28ad` (lane C).
+
+### UNIT (5): LANE C (written 21:03Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:56:29Z) |
+|---|---|---|---|---|
+| WORDS-C | words-build-c @ **fcc5aa28ad** (= its remote tip at 20:37Z) | **4620d99921** | none; auto-merged `tests/copy/copy.test.js`, `tests/lint/presumedThings.widened.register.json` (parses), `tests/ui/frozenExportNoLiveRites.test.jsx` | 63 files by name, 733 passed, 1 failed, 6 skipped (740); 62 of 63 green |
+The 63, as STATE-C's gates list them (C4-1, C4-2): every file of `tests/copy` named one by one (22), `copyKeyResolution.walker`,
+`samenessCensus.walker`, `errorCopyBaseline`, `prerenderRoutes`, `metaShell`, `sitemap`, `presumedThings.walker`, `styleLaw.walker`,
+`tests/components/surveyorConstructionPanel.test.jsx`, and the lane's 37 added or changed test files.
+- **`tests/copy/voiceMechanics.test.js` alone, by name: 34 of 34, GREEN** (CONFIRMED: the join's two CampaignStatePanel reds are cured on the
+  merged tree, as lane C's builder reported).
+- `presumedThings.walker` green (the register auto-merged; the re-key of unit (1) stands). `styleLaw.walker` green. `surveyorConstructionPanel`
+  green in this run (STATE-C names 2 to 3 of its arms red at its base; not red here).
+- The one red: `tests/copy/hallWordsPin.test.jsx` 1 of 1, the Hall's words pin (GROUND's; with a seat, cured on the founders' page lane): not this seat's.
+CONFIRMED.
+
+Next: the table of the join's reds, by name.
