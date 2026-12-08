@@ -194,9 +194,13 @@ export const VIEW_GROUNDS = Object.freeze({
   terms: Object.freeze({ wash: 'terms', width: 'reading' }),
   refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
   privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
-  // TEMPORARY (SITE-PAGE COMPENDIUM, the chair's ruling of 2026-12-08): the whole view until the ground
-  // lane's scoped form joins (`compendium: { pages: { hub, section, entry } }`, the custom page unnamed).
-  compendium: Object.freeze({ wash: 'compendium', width: 'working' }),
+  // The Compendium by its pages (SITE-PAGE COMPENDIUM, the chair's ruling of 2026-12-08): the front page, a
+  // section and an entry; the custom content page (`custom`) is not named and keeps today's ground.
+  compendium: Object.freeze({ pages: Object.freeze({
+    hub: Object.freeze({ wash: 'compendium', width: 'working' }),
+    section: Object.freeze({ wash: 'compendium', width: 'working' }),
+    entry: Object.freeze({ wash: 'compendium', width: 'working' }),
+  }) }),
 });
 
 const DEFAULT_BG = 'create';
