@@ -201,16 +201,34 @@ No row is a question of devices; Q2 to Q4 are questions of words and controls.
 
 ## FOR THE OWNER
 
-Nothing on the site has changed yet.
+Nothing on the site has changed yet. ON THIS LANE (not merged): the Gallery's list stands on clear paper over its
+painting, in the accepted drawing's order: the title and its line with one gold "Forge your own" at the right; the three
+tabs as words over a rule; search, then sort; the filters closed at the left in named groups of tick boxes (on a phone
+behind one "Filters" button that folds them down); the chosen filters named in one line with "Clear all"; two cards a
+row at a desk, one on a phone, each with its picture, name, facts, the lines some towns have, and its vote, views,
+comments and Share at the foot. Empty and nothing-found say what they say today, as a notice.
 
 ## FOR THE OWNER'S SIGNING
 
 Nothing yet.
 
-## FOR THE OWNER'S VETO (words)
+## FOR THE OWNER'S VETO (words), wave 7, old beside new, where a visitor sees it
 
-Nothing printed differently yet. To come with part 1: RULED-1 G3 and G6 (the card's line; the applied line with
-"Clear all", in place of the filter box's "Clear").
+- CUT: the small line over the title, "From the community" (every state). Q2.
+- CUT: the gold "N votes" badge over a card's picture; the vote button in the card's foot is the count's one printing. Q3.
+- CUT: a card's date (e.g. "Nov 1, 2026"); it stays on the town's own page; the sorts "Newest" and "Recently
+  updated" remain.
+- CHANGED: a card's facts "Town / 141 pop. / Riverside" (or "/ River", "/ Plains") becomes "Town, River Valley, 141
+  pop." (commas; the terrain in the filter's and Create's word: Riverside to River Valley, Plains to Plains /
+  Farmland, Hills to Rolling Hills, Forest to Forest / Woodland, Desert to Desert / Arid; the population after the
+  terrain). RULED-1 G3.
+- CHANGED: the filter box's "Clear" (shown when a filter is on) becomes a line over the count, "Filters: <the applied
+  values>", with "Clear all". RULED-1 G6.
+- GONE WITH THE BOX: the desk's printed heading "Filters" (now the column's spoken name only); the gold figure beside
+  a group's head and beside the phone's "Filters" (the applied line names the values instead).
+- CHANGED FORM, SAME WORDS: the tags print as one line joined by commas ("Merchant Council, Low Magic, River Fish") where
+  each was its own chip; the reactions as one line ("Worth exploring 3, Well made 1"); the curated, unlisted and
+  living-world marks as one line in the card's body ("Curated, Living world 72"), off the picture.
 
 ## SITE-PAGE GALLERY 2
 
@@ -281,4 +299,50 @@ rationale row in `scripts/mutation-coverage-manifest.json`). Executed at the bas
   navigates. Plant: one argument altered in the record ("newest" to "relevant"), red (1 failed); restored, `cmp` equal.
 - `tests/lint/mutationCoverageManifest.test.js`: the new file has its row; the one red left is the base's own
   (`tests/design/siteGrammarSheet.test.js` has none: another lane's, said once).
-(b) THE COMPOSITION: IN HAND.
+(b) THE COMPOSITION: BUILT. Layout `d5346c462` (words unchanged), words `0a8ee1043` (the rulings), a layout fix
+`4a6f542b4` (the head's action on the product's solid gold face, `primary`, where `gold` drew a pale face; the card's
+picture edge to edge). Files: `GalleryPage.jsx` (all three tabs on one `.sg` working sheet: `gx-headrow` head with the
+one gold action, `gx-tabs` switch with Segmented's ARIA, the tab's body; a closed tab's door set in a `.sg-notice`,
+the door's panel unchanged), `gallery/GalleryList.jsx` (find row, folds, applied line, count line, notices, cards, Load
+more plain), `gallery/GallerySidebar.jsx` (folds of tick boxes; `appliedValues`), NEW `gallery/GalleryListCard.jsx`
+(the list's own card; GalleryCard stays the hubs'), `gallery/GalleryTopbar.jsx` (adds `countWords`, `searchOffWords`,
+`GalleryFindFields`, `GalleryCountLine`; its own render unchanged, so Maps and Campaigns are as they were), NEW
+`src/styles/galleryPage.css` (the sample's list rules under `.sg`; not carried: `.gx-cards3` with `!important` and the
+frame's rules). The desk/phone switch is `useIsMobile(901)` (the sample's 900 px): one form of the filters is mounted.
+THE GUARDS AT THE TIP: the ceiling 0 at a desk and 0 on a phone (lowered from 40 and 0 in the layout commit, the
+commit that lowers the count); the composition arm GREEN at both widths (the arm's exclusion, said here: a shared
+primitive, `.sf-btn`, and the picture, `.gx-pic`, are used as drawn and are not the page's body text); the behaviour
+record EQUAL for all six choices.
+EVERY PIN RUN BY NAME, base `2cba2da58` beside tip (31 files, `sh scripts/gate-tail.sh npx vitest run <files>`): base
+3 red (presumedThings 2, safetyReaderBytes 1: the base's own, the same failing lines at the tip, none in a gallery
+file); tip after re-keying the same 3 and no other (405 passed). PINS RE-KEYED (the accepted composition moves them;
+old beside new, none loosened):
+- `galleryFocusOrder` source order: old `gallery-main-layout` then `<GalleryTopbar` then `<GallerySidebar`; new for
+  GalleryList `gx-find` then `<GalleryFindFields` then `<GallerySidebar` (Maps and Campaigns keep the old). The sweep's
+  #160 anchor re-keyed to swap the find row's two lines; planted it reds the re-keyed test, restored `cmp` equal.
+- `galleryFilterNames.census`: old chips (buttons) under an h3 in a section; new tick boxes under a `summary` in its
+  `details`. Same expectation (Create's words, the vocabulary's order).
+- `gallerySidebarRestore`: old a pressed chip / a bottom sheet behind "Filters"; new a checked tick box in a fold open on
+  load / one "Filters" fold closed on opening that shows "Size" once opened.
+- `galleryFilterParity` (Settlements arm only): old the shell's bordered aside and h2 "Filters"; new `aside.gx-side`
+  named "Filters", no style of its own, folds, no glyph. The Maps arm unchanged.
+- `galleryPage.test` `getByText('Filters')` to the column named "Filters"; `galleryListErrorSurface` the chip "Town"
+  to the tick box "Town".
+- `aboutSplit` header parity: GalleryPage leaves the PageHeader list; a new arm holds that it writes ONE head, the
+  grammar's (`sg-head` once, no `<PageHeader`).
+- `lucideTotality`: GalleryPage's frozen row deleted (it no longer imports `Sparkles`), a shrink.
+- `economyReadModelCoverage`: GallerySidebar's classification deleted (no longer a reader), a shrink.
+UNMOVED, said: `loadingNarrationRatchet` 29 (the two literals stay, one each in GalleryList and GalleryTopbar);
+`rawButtonBaseline` (no raw `<button>` added: every control is the Button primitive); `tierWord.census`,
+`uiA11yContract.walker`, `doorSites.walker`, `doorMounts.walker`, `copy.test`, `mobileTapFloor`, `contrast`,
+`pageClashCensus.walker` green both sides. `siteGrammarSheet`: a `// gallery` arm reads `galleryPage.css` (green; plant
+`border-radius: 4px` reds it; restored `cmp` equal).
+NUMBERS AND THEIR SOURCES: the count (`countWords`: `total` from the RPC's `total_count`); votes `voteCountLabel`;
+views, comments `formatNumber`; population `populationLabel`; living world `clampAliveness`; reactions'
+names `REACTION_LABELS`, top three as the card's summary; terrain `TERRAIN_LABELS`; tier `TIER_LABELS`. None typed.
+(c) THE GROUND: the outline `gallery` named and GENERATED (`e85e6b3e8`, seed 11246, `--check` OK; `PHONE_POS.gallery
+64% 0%` kept: at 390 the painting's figures stand right of centre under the header, as the pictures show), and the view
+listed WHOLE in `f80dcc145` (TEMPORARY). Gates: viewGrounds, pageBackgrounds, washOutlines, washWrapper,
+siteGrammarSheet: 76 + 11 passed. NO "every other page" proof on this tree.
+(d) THE PICTURES: `824d5e3f3`, twelve frames and a README under `pictures/` (`tools/pictures.mjs`).
+(e) THE PROOFS: NOT BEGUN; they wait for the join's scoped form.
