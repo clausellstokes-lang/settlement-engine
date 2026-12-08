@@ -1042,3 +1042,63 @@ to (f)); unit 3 (the four other reds at the base: `ruinFilterRoster`, `writerRea
 `pdfCureIncomeMixServed`; each alone at the tip and at the merge-base with origin/lane/fourth-join-2026-12-06;
 `playerFilesAtRest` red by ruling). TO RESUME: `npm ci`; fetch this branch (fast-forward the local checkout to it); the
 particulars of unit 2 from the chair.
+
+# SERVER-VEIL 13 (seat of the seventeenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over ec4da07c91f61aae2a613f3e96dcffa39e10e80d, CONFIRMED by `git rev-parse HEAD` after a fast-forward of the local checkout; opened 2026-12-08 22:27 UTC)
+
+The sections above stand as written. One unit by the chair's prompt: unit 2(b), THE CURE, built by the chair's design; its
+particulars are by message only (rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## UNIT 2(b): BUILT (written 2026-12-08 22:53 UTC)
+THE GUARANTEE (217's header, (10) and (11)): when a power the maker hid is captured, the ids its capture mints are served
+with the faction's stable part read `an_unseen_interest` where that part is a hidden power's; every other string whose whole
+value is such an id takes the same new id, so every reference still joins; a maker's hide of an event card named from a
+hidden power's name names the card the served page mints from the served name. An id is parsed whole by its grammar and a
+string is compared whole: no part of an unparsed string moves, and no key moves. A record that hides nothing is served as
+before. Server: 217 (10) four new helpers, (11) two readers' one line each; the sanitizer's root and the log's projection
+call (10) last. Client twin: `src/domain/display/unseenCaptureIds.js`, called by `publicSafe.js :: publicVeilPass` after its
+mask and at the end of `maskChronicleHiddenNames`.
+THE ARMS (`tests/security/capturedHiddenPowerIds.pglite.test.jsx`, 8 of 8 green; each plant red, then the file restored and
+its sha equal):
+- (a) every road (gallery, party link, the shared map's member, the import), by the real writers: no string and no key
+  carries a minted form; the new ids join. PLANT the root's call dropped: red.
+- (b) the production door (`fetchPublicDossier`, `fetchPartyLinkDossier`, the client answering from the chain as anon): the
+  maker's hide of the capture's card strips its depth on both as the hide of an ordinary card does; the card stays. PLANT
+  the two readers' call dropped: red.
+- (c) as the maker: the row's data and overrides equal what was written. PLANT (harness) a trigger writing the cure into
+  the row: red.
+- (d) two hidden powers captured at one tick (the merge, accepted under the one mask): the served chronicle through
+  `buildChronicleFeed` and `collectChronicle`, and the public dossier's Chronicle and History tabs rendered from the served
+  record: nothing throws, no console error or warning. No product plant (a stop condition, held).
+- (e) the hard names (each on its own record, a public power beside one, the prose naming each): every served string but
+  the new ids and the rewritten addresses is byte equal to the same chain with (10)'s two outer functions read as the
+  identity (in a transaction undone), on every road; the prose format tag untouched; no key carries a minted id. PLANT the
+  refused substring walk: red.
+- TWIN PINS: the stable part, one id parsed whole, a value's ids and a maker's hides, chain against client over one case set
+  (the hard names among them). PLANT the client parsing an id with no colon: red.
+THE LEAVES THAT TAKE THE NEW IDS, by path shape (CONFIRMED on the arms' records): `chronicle[].id` (gallery, map member);
+`gallery_member_overrides.$veil.deltas[].address` (gallery, link); and on a name the base's mask leaves whole,
+`data.history.historicalEvents[].campaignEventId` (every road that serves the record). No other leaf of those records held
+such an id. A leaf the base's own name mask already changes is the base's: left as it is.
+THE MEASURE AFTER THE CURE (the chair's scratch script, once, not pushed): 0 hits.
+THE HASH RUN (base ec4da07c9 against the tip, both chains, the lane's 240 and the reader's 570, per record and at full size): RUNNING at this push; its count is the next push's)
+GREEN BY NAME: the 64 files under tests/security and tests/lint that read 217, the sanitizer, the grant register, the helper
+list or publicSafe, with `negativeAssertionAnchor.walker` and `pgliteHookTimeoutRatchet`: 1,038 of 1,041, the three reds
+`ruinFilterRoster.walker`, `writerReach.walker` (unit 3's, red at the base) and `partyLiveVersion.pglite` (its pin of the
+last definer of the party link's served object, now 217: re-run 35 of 35); the migration lints, `closeHead214`,
+`hiddenPowerAnyCase` and the arms: 167 of 167; `typecheck:domain:strict` (1113, the ceiling); eslint on the touched files.
+FOR THE OWNER'S SIGNING (md5 of each body, old at ec4da07c9 beside new, both chains alike; grants unchanged):
+  _gallery_sanitize_public_json(jsonb,text[])   12f879b55e07ff0ed4274d3153b1a6e6  ->  78fb90c67e19f500a2a876e74404d347
+  _gallery_public_chronicle_json(jsonb,jsonb)   10e350c014e02492ad791098b9b90fd1  ->  3ee6ac434aea848b2ae6f14dd84c66f7
+  get_gallery_dossier(text)                     3660657c538b4dca538eb116cfa39cad  ->  1e47ba729a89589799afcc94135d00bc
+  _party_link_served(settlements)               d42176e0eca74e18809fac80771b9222  ->  8cb61e5eaaa55494525f3706bc4057a2
+  NEW, each revoked from public, anon and authenticated (execute held by its owner alone; with the hosted defaults
+  service_role too, as every helper of the lane):
+  _gallery_stable_part(text)                    0dc1221ec9de3340939bff3b52372d4f
+  _gallery_unseen_capture_id(text,text[])       43d0402000acde365915b9415cd6311b
+  _gallery_unseen_capture_ids(jsonb,text[])     75a3d47d656aeb7784fcf80282a49227
+  _gallery_unseen_veil_addresses(jsonb,jsonb)   e3a7db4f20814e526c1a64e494386d8e
+  (`node measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new.)
+
+## SERVER-VEIL 13 CLOSES: IN PROGRESS (the hash run) (written 2026-12-08 22:53 UTC)
+LEFT: unit 3 (the four reds at the base: `ruinFilterRoster`, `writerReach`, `playerFilesAtRest`, `pdfCureIncomeMixServed`),
+a later seat's. TO RESUME: `npm ci`; fetch this branch; `npx vitest run tests/security/capturedHiddenPowerIds.pglite.test.jsx`.
