@@ -783,3 +783,9 @@ CONFIRMED.
   L167, `accountSeatTransferPanelSilent` L32, `copy.test.js` 4 of ceiling 3, `phantomQuota` L231, `rootCardProduction` L65): a seat has them.
 - `phoneChromeFloor.census` 1/9: the same 17 rows as after (1); none newly moved.
 CONFIRMED.
+
+### UNIT (3): THE GROUND'S CLOSING STATE (the chair's message of 21:57Z; written 21:58Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge |
+|---|---|---|---|---|
+| SITE-GROUND close (STATE only) | site-ground @ **04e83c59b6** (one commit atop 947dc07ca: its unit 4, the scroll cost and the sizes for the owner, PASSED by the chair's ruling) | **e1532ffb32** | none; 1 file, the lane's STATE, +52 lines | `phoneChromeFloor.census` by name: 1/9 red, the same 17 rows; none newly moved |
+CONFIRMED.
