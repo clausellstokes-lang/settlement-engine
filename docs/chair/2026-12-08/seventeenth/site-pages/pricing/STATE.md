@@ -585,14 +585,14 @@ the price). "AI · early access" over the Surveyor (the sample's; a claim about 
 "Price", the sample's visible label of the price row (ruling 9 lists it; no table the chair named prints it).
 "Credit packs", a row the sample draws in the AI group (a row the ladder does not hold; no ruling builds it).
 
-## THE PICTURES (2026-12-08T22:44Z): `ad640fea8`, alone
+## THE PICTURES (before 2026-12-08T22:46Z by `date -u`): `ad640fea8`, alone
 
 `pictures/1440-09-plan-table-words.jpg`, `390-09-plan-table-words.jpg`: the plan table whole, `cb7c31609` beside
 `44bb96996` (`tools/shot.mjs` on the proof tool's e2e builds, anon, its `prepare`/`settle`/`bringToRest`, the footer laid
 in its place as the tool lays it, and bars fixed to the screen hidden for the shot). The `08-top-landed` pair is removed
 there to hold the page at sixteen pictures (kept in `53ffa57dd`).
 
-## (d), BEGUN: ONE CURE THE 390 PICTURE SHOWED (2026-12-08T22:50Z): `65a399f03`
+## (d), BEGUN: ONE CURE THE 390 PICTURE SHOWED (before 2026-12-08T22:46Z by `date -u`): `65a399f03`
 
 A defect of the landing, before the words and after: five door marks in the plan table ran past their cells at 390
 (the Cartographer's kept lines; the labels of three ladder rows), 8 to 70 px. The phone rule that f7f56b8c6 wrote for the
