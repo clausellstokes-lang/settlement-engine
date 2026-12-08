@@ -64,3 +64,21 @@ the same names; the "base" pictures above do not move.
 What changed for a visitor: a count beside each class link; each institution's size on its row under one head
 "SIZE" per class, instead of "SIZE Thorpe" inside each opened entry. A screen reader still hears "Size Thorpe" on
 each row.
+
+# The entry page /compendium/tier-village (SITE-PAGE COMPENDIUM 5, unit 2)
+
+"Today" is the site today (`ea155aa2ad`); "rebuilt" is the lane at `0fdd271d0`. JPEG at quality 70; desk 1440 x 900,
+phone 390 x 844, one screen each. "Landed" is where the address opens (the page scrolls to the Village row);
+"top" is the page scrolled to its head. The sample is `entry-new.html` with its `extra.css`, mounted on the build in
+place of the sheet. Page height, today / rebuilt / the sample on the build: desk 1,531 / 2,887 / 2,878 px; phone
+2,385 / 3,512 / 3,467 px.
+
+| File | What you see |
+|---|---|
+| `entry-1440-today-top.jpg`, `entry-390-today-top.jpg` | Today: the page's head, the tiers in six colours. |
+| `entry-1440-today-landed.jpg`, `entry-390-today-landed.jpg` | Today, as the address opens it. |
+| `entry-1440-tip-top.jpg`, `entry-390-tip-top.jpg` | Rebuilt: Back; the path "COMPENDIUM / TIERS & ROUTES / VILLAGE" (the middle step a link back to the section); the title; the search; the line on tiers; the tiers as a ruled list, each tier's name in the one rubric colour with its population under it, its line beside it. |
+| `entry-1440-tip-landed.jpg`, `entry-390-tip-landed.jpg` | Rebuilt, as the address opens it: the Village row at the top, clear of the header; "Trade Route Access" as a plain heading over its own ruled list. On the phone each short label sits beside its line (the label column 112 px). |
+| `entry-1440-sample-on-tip-top.jpg`, `entry-390-sample-on-tip-top.jpg` | The sample you accepted, mounted on this build. |
+| `entry-1440-today-beside-rebuilt.jpg`, `entry-390-today-beside-rebuilt.jpg` | Today (left) beside rebuilt (right), as the address opens (desk at half size). |
+| `entry-1440-build-beside-sample.jpg`, `entry-390-build-beside-sample.jpg` | The build (left) beside the sample mounted on it (right), at the top (desk at half size). Two differences: the build's Back is the product's own small button (a shared control, kept as drawn), and the sample makes "Weekly market" a link to the institution, a new device not built (sent to the chair). |
