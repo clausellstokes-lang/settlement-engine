@@ -914,8 +914,8 @@ export const en = Object.freeze({
         body: 'None = magic is disabled. Low = rare and limited. Medium = a moderate, everyday presence. High = broad and pervasive. The level shapes institution distribution and NPC archetypes.',
       },
       tier: {
-        title: 'Settlement Tier',
-        body: 'Thorp through Metropolis. Each tier sets the institution count, NPC count, district count, and what kinds of stressors are likely. Bigger ≠ better; a thorp can carry one perfect hook better than a metropolis.',
+        title: 'Settlement size',
+        body: 'Thorpe through Metropolis. Each size sets the institution count, NPC count, district count, and what kinds of stressors are likely. Bigger ≠ better; a thorp can carry one perfect hook better than a metropolis.',
       },
     },
     // ── The Surveyor's-notes register (W-GUIDE-2, §4) ─────────────────────

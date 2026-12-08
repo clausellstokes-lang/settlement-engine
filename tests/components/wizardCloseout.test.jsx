@@ -54,7 +54,7 @@ describe('WizardCloseout — W-2 close-out card', () => {
     });
     render(<WizardCloseout />);
     // Labels + values both render; values are humanized.
-    expect(screen.getByText('Tier')).toBeTruthy();
+    expect(screen.getByText('Size')).toBeTruthy();
     expect(screen.getByText('City')).toBeTruthy();
     expect(screen.getByText('Germanic')).toBeTruthy();
     expect(screen.getByText('On')).toBeTruthy();

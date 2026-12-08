@@ -113,7 +113,7 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
   // Non-default enum picks — the user explicitly chose these rather than letting
   // the simulator roll them, so they count as deliberate steering.
   const nonDefaultEnums = [
-    ['Tier',        config.settType],
+    ['Size',        config.settType],
     ['Tradition',   config.culture],
     ['Trade route', config.tradeRouteAccess],
     ['Threat',      config.monsterThreat],
@@ -129,7 +129,7 @@ export function buildCloseoutSummary(config = {}, toggles = {}) {
 
   return {
     facts: [
-      { label: 'Tier',        value: humanize(config.settType) },
+      { label: 'Size',        value: humanize(config.settType) },
       { label: 'Tradition',   value: humanize(config.culture) },
       { label: 'Themes',      value: humanize(config.contentProfile || 'grounded') },
       { label: 'Trade route', value: humanize(config.tradeRouteAccess) },

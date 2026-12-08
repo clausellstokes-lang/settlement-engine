@@ -58,6 +58,14 @@
     "a6ec01d45b3125d9"
    ]
   ],
+  "src/components/ConfigurationPanel.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "A random compatible subset is selected each time you forge.",
+    "59758a94a32237cd"
+   ]
+  ],
   "src/components/GenerateWizard.jsx": [
    [
     "smith",
