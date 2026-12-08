@@ -616,4 +616,23 @@ fresh 0 stale 0 banked 108`. **`tests/lint/presumedThings.walker.test.js` by nam
 The five: `tests/components/welcomeJourney.test.jsx` (re-cast by T-40 (1); first run on the join), `tests/lint/presumptionClasses.walker.test.js`
 (T-40 (2)), `tests/lint/presumedThings.walker.test.js`, `tests/domain/bar6CultureLines.test.js`, `tests/domain/bar6SeamDesks.test.js`. All green. CONFIRMED.
 
-Next: unit (3), `git merge --no-ff 42bf27da64` (SITE-DEFECTS D).
+
+### UNIT (3): SITE-DEFECTS D (written 20:52Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:45:41Z) |
+|---|---|---|---|---|
+| SITE-DEFECTS D | site-defects-d @ **42bf27da64** (= its remote tip at 20:37Z) | **d48d17aa1c** | none (merge-tree dry run clean; the merge); the lane touches 3 files: `GenerateWizard.jsx`, its new test, its STATE | 35 files by name, 313 passed, 2 failed, 5 skipped (320); 32 of 35 green, 1 skipped |
+**What the lane carries:** P39 only (Create asks "Leave this draft?" before a mode change discards a signed-in unsaved draft). Its STATE line 6:
+"P40 is not this seat's, the Account page is untouched and unmeasured." The prompt's "the Account page mounts no control that cannot work" is
+NOT on this tip: said to the chair.
+The 35, as the lane's STATE lists them: its new `tests/ui/createModeAsksBeforeDiscard.test.jsx` (GREEN, 4 of 4); its two walkers
+(`negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`); the 29 files that name `GenerateWizard` at the lane's base plus the
+register's two readers (`presumedThings.walker`, `r3cRekeyedLinesTrue`); and `presumptionClasses.walker` (the 30th file naming `GenerateWizard`
+on the join, since unit (2)). The two reds, each run alone at the pre-merge tip 15a9dfd50b (detached scratch worktree, node_modules linked,
+20:49Z): red alike there, so THE MERGE ADDS NONE.
+- `tests/lint/negativeAssertionAnchor.walker.test.js` 1: `tests/build/washOutlines.test.js` lines 78, 79, two un-anchored negative assertions
+  (ceiling 0). **The GROUND lane's** (the file is its, 0e723c739, merged at unit (iii) 914e0a84d3; unit (iii) did not run this walker).
+- `tests/lint/sovereigntyLightingContract.walker.test.js` 1: "the estate's file count moved": expected 3996; **4165 at 15a9dfd50b, 4166 after**
+  (+1: the lane's new test file). The base's stale census (the lane read 4159 -> 4160 at its own base). A stored figure: NAMED, not re-recorded.
+CONFIRMED.
+
+Next: unit (4), `git merge --no-ff 6c9855bc5d` (DOORS 20).
