@@ -532,7 +532,7 @@ export const en = Object.freeze({
     // problem here is that there is no dossier to read.
     narrateNeedsTown: {
       rubric: 'Nothing to narrate yet',
-      body:   'The Narrative Layer reads a town that already exists; it never invents one. Forge a settlement first, and the voice is waiting on its dossier.',
+      body:   'The Narrative Layer reads a town that already exists. Forge a settlement first, and the voice is waiting on its dossier.',
     },
     // ⛔ THE DESTINATION WAS KEPT AND THE REASON DROPPED (REVIEW-P F10). `{page}` is the
     // guarded route's own label from lib/routes.js, so this sentence can never name a

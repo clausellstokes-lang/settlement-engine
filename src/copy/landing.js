@@ -133,15 +133,15 @@ export const landing = {
     // "The same TOWN", not "the same facts": one word, and it is what ties this
     // stop to the one above instead of restarting the pitch.
     h2:     'The same town, in a voice for the table.',
-    // ⚓ "never invents facts" is carried VERBATIM — tests/copy/landingClaimsParity
-    // binds it to src/domain/aiGrounding.js and its suites. ⚑ The four named
+    // "The Narrative Layer never invents facts." was cut (RULED-4 LN1, 2026-12-08); the
+    // aiNote below carries the disclosure. ⚑ The four named
     // receipts are voice.receipts[0], [1] and [2], in the order the card prints
     // (re-grounded 2026-09-30 with forge.body above; the conflict line came back with
     // the one-faction-set fixture, GS-2 of ODQ §934.101, re-grounded 2026-11-01; re-grounded
     // 2026-11-04 at the rung-1 landing: the Religious Authorities and the blacksmith; re-grounded
     // 2026-11-07 at the people car's landing: the conflict receipt left with the faction grouping, so three
     // facts remain — the road, the timber, the blacksmith. An OWNER VETO POINT.)
-    body:   'Left is what the engine derived about Cnocby: the road it rolled, the timber it marked out, the blacksmith it seated. Right is the same three facts for the table. The Narrative Layer never invents facts. Everything it needs is already in the brief.',
+    body:   'Left is what the engine derived about Cnocby: the road it rolled, the timber it marked out, the blacksmith it seated. Right is the same three facts for the table. Everything it needs is already in the brief.',
     // Owner directive: disclose the AI up front (not prominent). The Narrative
     // Layer is no longer the ONLY AI surface (the Surveyor workshop is another),
     // so this line evolved (W-DOC reconcile, brief §4) from the stale "only AI
@@ -285,7 +285,7 @@ export const landing = {
     tiers: [
       { name: 'Wanderer',     badge: 'Free account',      body: 'A free account unlocks every size with full settlement customization, a Library with up to {freeSaves} saves, and sharing to the Gallery.' },
       { name: 'Cartographer', badge: 'Premium',           body: 'Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import.', accent: true },
-      { name: 'Surveyor',     badge: 'AI · early access', body: 'The AI workshop, with Cartographer: an analyst for your world, prose briefs, and session interpretation that proposes edits for you to approve. It never writes canon. Bring your own key.', aiWall: true },
+      { name: 'Surveyor',     badge: 'AI · early access', body: 'The AI workshop, with Cartographer: an analyst for your world, prose briefs, and session interpretation that proposes edits for you to approve. Bring your own key.', aiWall: true },
       // ⛔ AN INVITATION-ONLY TIER LEAVES THE PUBLIC PATH (owner, ODQ §934.24
       // addendum). The Founders' Hall is given and never sold, so advertising it
       // to a logged-out visitor on the page whose job is to get them forging is
@@ -301,7 +301,7 @@ export const landing = {
       // that one. WHEN THE CHAIR COMPOSES 06d04c7c4 IN, repoint TierStrip's
       // filter at `isInvitationOnly` and delete nothing else — the flag is
       // already the right shape.
-      { name: 'Founder',      badge: 'By invitation', body: '{seats} chairs in the Founders’ Hall, given and never sold. Everything Cartographer runs, for as long as SettlementForge runs.', seatLive: true, invitationOnly: true },
+      { name: 'Founder',      badge: 'By invitation', body: '{seats} chairs in the Founders’ Hall, given by invitation. The paid Cartographer tier’s features, with no renewal.', seatLive: true, invitationOnly: true },
     ],
     fullPricing: 'Full pricing',
   },
