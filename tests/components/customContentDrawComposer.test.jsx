@@ -15,6 +15,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(cleanup);
 
@@ -113,16 +114,16 @@ describe('the event composer while the custom content page is closed', () => {
   it('closed: no custom institution, faction or stressor is offered as a target to add', () => {
     const o = offers();
     expect(o.institutions.length).toBeGreaterThan(0);
-    expect(o.institutions).not.toContain('Ashen Chapter House');
-    expect(o.factions).not.toContain('Order of Ash');
-    expect(o.factionGroups).not.toContain('custom');
+    expectAbsentWithAnchor(o.institutions, 'Ashen Chapter House', 'Access to parish church', 'closed: catalog institutions offered');
+    expectAbsentWithAnchor(o.factions, 'Order of Ash', 'The Faithful Assembly', 'closed: catalog factions offered');
+    expectAbsentWithAnchor(o.factionGroups, 'custom', 'religious', 'closed: catalog faction groups offered');
     expect(o.stressors).toEqual([]);
   });
 
   it('closed: the words and the filter that sell a custom target are not rendered', () => {
     expect(fieldText('ADD_FACTION')).toContain('Every catalogued power is already present.');
-    expect(fieldText('ADD_FACTION')).not.toMatch(/Compendium/);
-    expect(fieldText('APPLY_STRESSOR')).not.toMatch(/incl\. custom/);
+    expectAbsentWithAnchor(fieldText('ADD_FACTION'), 'Compendium', 'Every catalogued power is already present.', 'closed: the faction field');
+    expectAbsentWithAnchor(fieldText('APPLY_STRESSOR'), 'incl. custom', 'Pick from the full catalog', 'closed: the stressor field');
     cleanup();
     render(<EventComposer />);
     pickType('APPLY_STRESSOR');

@@ -126,6 +126,12 @@ async function nothingHeldAnswer() {
   return loadSettlementContentRuntimeOptions(useStore.getState());
 }
 
+/** Label a throw inside a table row with the row, as the `it.each` title once did. */
+const named = (at, error) => {
+  if (error instanceof Error && !error.message.startsWith(at)) error.message = `${at}: ${error.message}`;
+  return error;
+};
+
 beforeEach(() => { doors.open = false; });
 afterEach(() => { useStore.setState(pristine, true); doors.open = false; });
 
@@ -140,61 +146,78 @@ describe('path A while the custom content page is closed', () => {
     expect(STATES.length).toBe(36);
   });
 
-  it.each(STATES)('closed: $label draws nothing: the switch on or unset answers what an account holding nothing answers, vanilla stamp included', async (row) => {
-    doors.open = true;
-    const baseline = await nothingHeldAnswer();
-    doors.open = false;
-    put(row);
-    const before = JSON.stringify({
-      customContent: useStore.getState().customContent,
-      config: useStore.getState().config,
-      campaigns: useStore.getState().campaigns,
-    });
-    const answer = await loadSettlementContentRuntimeOptions(useStore.getState());
-    if (row.useCustomContent === false) {
-      // The switch off draws nothing and stamps nothing today; that answer stands.
-      expect(answer).toStrictEqual({
-        customContent: {}, contentTunables: {}, explicitConfigFields: baseline.explicitConfigFields, contentProvenance: null,
-      });
-      return;
+  // ONE PLAIN TEST PER TABLE, LOOPING OVER THE ROWS IN ITS BODY (the sovereignty walker's
+  // prescription for an `each` park): every row runs as it ran under `it.each`, in turn, each
+  // from the pristine store with the door closed (what the afterEach gave each row before),
+  // and every assertion carries its row's label, so a red names the row; a throw that is not
+  // an assertion of its own (a property read of a null answer) is labelled by `named` above.
+  it('closed: every account state draws nothing: the switch on or unset answers what an account holding nothing answers, vanilla stamp included', async () => {
+    for (const row of STATES) {
+      const at = `closed: ${row.label}`;
+      try {
+        useStore.setState(pristine, true);
+        doors.open = true;
+        const baseline = await nothingHeldAnswer();
+        doors.open = false;
+        put(row);
+        const before = JSON.stringify({
+          customContent: useStore.getState().customContent,
+          config: useStore.getState().config,
+          campaigns: useStore.getState().campaigns,
+        });
+        const answer = await loadSettlementContentRuntimeOptions(useStore.getState());
+        if (row.useCustomContent === false) {
+          // The switch off draws nothing and stamps nothing today; that answer stands.
+          expect(answer, at).toStrictEqual({
+            customContent: {}, contentTunables: {}, explicitConfigFields: baseline.explicitConfigFields, contentProvenance: null,
+          });
+          continue;
+        }
+        expect(answer, at).toStrictEqual(baseline);
+        expect(answer.contentProvenance, at).toStrictEqual({
+          scope: 'standalone', environment: VANILLA_CONTENT_ENVIRONMENT, bindingHash: null,
+        });
+        // Nothing stored is written: the library, the switch and the campaign pin stand.
+        expect(JSON.stringify({
+          customContent: useStore.getState().customContent,
+          config: useStore.getState().config,
+          campaigns: useStore.getState().campaigns,
+        }), at).toBe(before);
+      } catch (error) { throw named(at, error); }
     }
-    expect(answer).toStrictEqual(baseline);
-    expect(answer.contentProvenance).toStrictEqual({
-      scope: 'standalone', environment: VANILLA_CONTENT_ENVIRONMENT, bindingHash: null,
-    });
-    // Nothing stored is written: the library, the switch and the campaign pin stand.
-    expect(JSON.stringify({
-      customContent: useStore.getState().customContent,
-      config: useStore.getState().config,
-      campaigns: useStore.getState().campaigns,
-    })).toBe(before);
   });
 
-  it.each(STATES)('opened: $label answers what it answers with no door', async (row) => {
-    doors.open = true;
-    put(row);
-    const state = useStore.getState();
-    const answer = await loadSettlementContentRuntimeOptions(state);
-    const [schema, environment] = await Promise.all([
-      import('../../src/domain/customContentSchema.js'),
-      import('../../src/domain/content/contentEnvironment.js'),
-    ]);
-    expect(answer).toStrictEqual(answerWithNoDoor(
-      state, environment.contentRuntimeFromCampaignBinding, schema.eligibleCustomContent,
-    ));
-    // And the draw is real where the state holds one: the door changed nothing here.
-    if (row.useCustomContent === false) {
-      expect(answer.contentProvenance).toBeNull();
-    } else if (row.campaign) {
-      expect(answer.contentProvenance.scope).toBe('campaign');
-      expect(answer.contentTunables).toEqual({ priorityEconomy: 73 });
-      expect(answer.customContent.institutions.map((i) => i.name)).toEqual([INSTITUTION.name]);
-    } else if (row.environment) {
-      expect(answer.contentProvenance.environment).toEqual(row.environment);
-      expect(answer.customContent.deities).toEqual([DEITY]);
-    } else {
-      expect(answer.contentProvenance.environment).toEqual(VANILLA_CONTENT_ENVIRONMENT);
-      expect(answer.customContent).toEqual(emptyCustomContentGroups());
+  it('opened: every account state answers what it answers with no door', async () => {
+    for (const row of STATES) {
+      const at = `opened: ${row.label}`;
+      try {
+        useStore.setState(pristine, true);
+        doors.open = true;
+        put(row);
+        const state = useStore.getState();
+        const answer = await loadSettlementContentRuntimeOptions(state);
+        const [schema, environment] = await Promise.all([
+          import('../../src/domain/customContentSchema.js'),
+          import('../../src/domain/content/contentEnvironment.js'),
+        ]);
+        expect(answer, at).toStrictEqual(answerWithNoDoor(
+          state, environment.contentRuntimeFromCampaignBinding, schema.eligibleCustomContent,
+        ));
+        // And the draw is real where the state holds one: the door changed nothing here.
+        if (row.useCustomContent === false) {
+          expect(answer.contentProvenance, at).toBeNull();
+        } else if (row.campaign) {
+          expect(answer.contentProvenance.scope, at).toBe('campaign');
+          expect(answer.contentTunables, at).toEqual({ priorityEconomy: 73 });
+          expect(answer.customContent.institutions.map((i) => i.name), at).toEqual([INSTITUTION.name]);
+        } else if (row.environment) {
+          expect(answer.contentProvenance.environment, at).toEqual(row.environment);
+          expect(answer.customContent.deities, at).toEqual([DEITY]);
+        } else {
+          expect(answer.contentProvenance.environment, at).toEqual(VANILLA_CONTENT_ENVIRONMENT);
+          expect(answer.customContent, at).toEqual(emptyCustomContentGroups());
+        }
+      } catch (error) { throw named(at, error); }
     }
   });
 });

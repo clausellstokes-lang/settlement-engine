@@ -336,7 +336,7 @@ dark and `GOLD_TXT_PAINTED` on light ("the mark's two golds by measure"). The ot
 outside the two registers is a STOP; a door test that reds is a STOP. After each: the lane's own test files, `doorSites.walker`,
 `doorMounts.walker`; and here also mutationCoverageManifest and every test file the four doors lanes merged so far add or change (48 files).
 
-### WAVE 0 OF THE SITE'S REBUILD (written 16:42Z)
+### WAVE 0 OF THE SITE'S REBUILD (written 16:41Z; first stamped 16:42Z in error)
 | merge | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
 |---|---|---|---|---|
 | S-0a | site-defects-a @ 3676c824e5 | 6977295b99 | ONE, `scripts/mutation-sweep.sh`, two places, both kept, the join's first: MUTATED_FILES (+9 rows) and the plants (the lane's fifteen "SITE-DEFECTS A, Pn" plants, unnumbered, unchanged). Added lines equal the lane's; `bash -n` clean; 172 -> 187 `check_caught`; each of the 15 perl anchors applies on the joined tree (run on copies). Both-sides files merged clean, each patch-equal to the lane's diff: the manifest, `src/App.jsx`, `src/components/CommandPalette.jsx`, `src/copy/en.js`, `src/lib/seo.js`; the rest equal the lane's tip | its 20 test files + the two walkers + the manifest test (16:31:31Z to 16:31:42Z): 23 files, 147 of 147. The doors' 48: 462 of 463, the one red the D-cures red below |
@@ -374,7 +374,25 @@ Stale copy noticed, not touched: `src/components/organic/samples/fixtures.js` st
 **For the one set of runs:** S-0c changes `src/domain/compendium/searchIndex.js` and `tests/domain/compendiumSearchDrift.test.js`, so
 `tests/domain` runs in four shards.
 
+**The chair's word (T-23, queued 16:36Z, read 16:45Z):** merge 4 ACCEPTED. D-doors straight after S-0c; the words builders are cut
+from the tip that holds S-0a, S-0b, S-0c AND D-doors (the sha sent at once). The mark-colour red goes to DOORS 18 inside D-debts. Owners of
+item 5 (RULED): `landingProseGrounding` the landing's words builder (green since S-0c); `voiceMechanics` the shell's words builder;
+`docCounts` this seat's, ONCE, at the final tree; the four parity pins the final tree's (W-138).
+
+### THE DOORS STEP, merge 5 (written 16:50Z)
+| merge | lane @ sha | merge commit | conflicts | gate at the merge |
+|---|---|---|---|---|
+| D-doors | doors @ 36462b8f00 (DOORS 14 BUILT 1e3593a5bb + its STATE commit; merge base 1cdf61283b) | 228919a16f | none. 43 files: 42 equal the lane's tip; the manifest (both sides) patch-equal to the lane's diff, parses; the sweep untouched (198 `check_caught`) | its 8 test files: 7 + doorSites.walker + mutationCoverageManifest (16:48:47Z to 16:48:54Z): 9 files, 67 passed, 1 skipped (`accountGalleryLazy` "build: the Account page's static closure names none of the six chunks", it reads `dist`: read in the build run); `tests/security/accountShareEnd.pglite.test.js` alone: 8 of 8. Every doors test file (54, the five lanes) (to 16:49:41Z): 480 passed, 1 skipped, 1 red, the mark-colour red (DOORS 18) |
+| header | — | e5ce0621e7 (pushed 16:48Z; the sha sent to the chair at once) | `tests/store/customContentReaders.walker.test.js` line 2, a comment: "customContentReaders.test.js" -> "customContentReaders.walker.test.js". sha256 ca7149dcca48fe02… -> b3025f3c8b93bf00… | the file 5 of 5 |
+
+**The two lint walkers after D-doors, by name** (16:49:41Z to 16:49:48Z; probe copies, deleted at once):
+| arm | after D-doors | by file and lane |
+|---|---|---|
+| anchor walker "no NEW un-anchored negative" | 5 files | `doorMounts.walker` LEFT (D-doors cured it). Still: DOORS-DRAW's 3 (`customContentDrawComposer` 116-118, 124, 125; `deityAssignmentPanel` 100, 160, 181, 193, 221; `customContentDrawRemote` 104-106) and DOORS-WORKS' 1 (`doorsWorksRows` 143, 158): D-debts. NEW TO THE JOIN at S-0b: `tests/components/surveyorDoorPress.test.js` line 34 (SITE-DEFECTS B, its commit dfbe334d1e; red at the lane's own tip e51af968ba, green at its base fcc2894aa7); the walker was already red on the join, so no green test was turned red |
+| sovereignty "EACH-FAMILY PARK DEBT" | 107 (ceiling 106) | `doorMounts.walker` LEFT. Still: `tests/store/customContentDrawRuntime.test.js` (DOORS-DRAW: D-debts) |
+| sovereignty census | 4,159 (4,096 at c0a157a5ce) | the owner's signing; NAMED, not moved |
+
 ### Next (JOINER 9)
-WAITING for the chair's message with D-doors' sha (with it the readers' walker's header line 2), then D-debts'. After D-doors: say by name whether the doors' mounts
+WAITING for D-debts' sha; then the one set of runs (tests/domain in four shards). After D-doors: say by name whether the doors' mounts
 walker's 3 anchor lines and its park row cleared. Then the one set of runs after
 the fifth merge (the start file's list), first paint and the Account page's load at c0a157a5ce and at the joined tree.

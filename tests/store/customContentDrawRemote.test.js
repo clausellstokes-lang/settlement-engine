@@ -101,9 +101,10 @@ describe('the service path while the custom content page is closed', () => {
     const [first, reroll] = await storeRequests();
     for (const request of [first, reroll]) {
       const born = request.payload.fullConfig;
-      expect(born).not.toHaveProperty('primaryDeityRef');
-      expect(born).not.toHaveProperty('primaryDeitySnapshot');
-      expect(born).not.toHaveProperty('cultDeitySnapshots');
+      expect(born, 'the birth config is built from the stored config').toHaveProperty('settType', 'town');
+      expect(born).not.toHaveProperty('primaryDeityRef'); // anchored: born is proven built from the stored config (settType 'town') above
+      expect(born).not.toHaveProperty('primaryDeitySnapshot'); // anchored: born is proven built from the stored config (settType 'town') above
+      expect(born).not.toHaveProperty('cultDeitySnapshots'); // anchored: born is proven built from the stored config (settType 'town') above
     }
     const stored = useStore.getState().config;
     expect(stored.primaryDeityRef).toBe('deity:cc-deity-1:oru-of-the-ford');
