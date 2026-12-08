@@ -228,7 +228,7 @@ describe('EM-F1b — the surfaces that state the count', () => {
     // which differs from the label one save under the cap.
     expect(label, 'and the remaining-count sentence beside it is the honest one, the ruled label at the cap')
       .toBe('0 of 3 saves left on Wanderer.');
-    expect(label, 'the ruled label prints no "at cap"').not.toMatch(/at cap/);
+    expect(label, 'the ruled label prints no "at cap"').not.toMatch(/at cap/); // anchored: the toBe above pins this label whole
     // T-40: a word a person hears is a word of the page, and it is the printed one.
     expect(bar.getAttribute('aria-valuetext'), 'at the cap the spoken text is the printed label').toBe(label);
     cleanup();

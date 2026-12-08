@@ -5,7 +5,7 @@
  *
  * Guaranteed, door closed: the button "See the Realm" and the ladder's "See what the Realm
  * unlocks" are not rendered and nothing navigates; the mark stands after the Cartographer
- * rung's text and as its own line under the section's head (dark ground). Door opened by the
+ * rung's text and as its own line under the section's head. Door opened by the
  * registry's module double (tests/helpers/openDoors.js): both buttons return and navigate to
  * the Realm, and no mark is rendered.
  */
@@ -35,8 +35,8 @@ vi.mock('../../src/store/index.js', () => {
 import LivingWorldTab, { LADDER_VARS } from '../../src/components/howto/LivingWorldTab.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 // The mark's two golds, from where the mark imports them (src/components/UnderDevelopmentMark.jsx):
-// GOLD_B on a dark ground, GOLD_TXT_PAINTED on a light one. A re-colouring there moves these pins with it.
-import { GOLD_B, GOLD_TXT_PAINTED } from '../../src/components/theme.js';
+// GOLD_TXT_PAINTED on a light (paper) ground, the face both marks here take. A re-colouring there moves these pins with it.
+import { GOLD_TXT_PAINTED } from '../../src/components/theme.js';
 import { t } from '../../src/copy/index.js';
 
 const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`; };
@@ -56,11 +56,15 @@ describe('the Living World tab, the Realm closed', () => {
     expect(buttons(container)).toContain(t('valueLadder.rungs.saves.cta'));
     const m = marks(container);
     expect(m.length).toBe(2);
-    // row 47: its own line directly under the thesis head, gold on the dark plate
+    // row 47: its own line directly under the thesis head, with its words, in the face that fits its ground.
+    // RE-CAST by the seventeenth chair's ruling 1 (2026-12-08, SITE-PAGE GUIDE): the thesis's dark card is gone
+    // (the Guide is composed in the site grammar on paper), so the mark takes its default, paper face. This arm
+    // held the dark face's gold (GOLD_B); it holds the paper face's (GOLD_TXT_PAINTED) and the mark's words.
     const head = [...container.querySelectorAll('h2')].find((h) => h.textContent === t('aboutLiving.thesis'));
     expect(head.nextElementSibling).toBe(m[0]);
+    expect(m[0].textContent).toBe('Under development');
     expect(m[0].style.display).toBe('block');
-    expect(m[0].style.color).toBe(rgb(GOLD_B));
+    expect(m[0].style.color).toBe(rgb(GOLD_TXT_PAINTED));
     // row 6: after the rung's text, inside the same paragraph, gold text on light
     const body = t('valueLadder.rungs.simulates.body', LADDER_VARS);
     expect(m[1].parentElement.tagName).toBe('P');

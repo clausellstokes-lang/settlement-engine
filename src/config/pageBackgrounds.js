@@ -178,7 +178,7 @@ export const SCRIM_PROFILES = Object.freeze({
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'about', 'roadmap', 'create']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'first-hundred', 'about', 'roadmap', 'guide', 'create']);
 
 /** The two widths of a sheet (the grammar's reading 666 px box and working 1040 px box). */
 export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
@@ -194,8 +194,10 @@ export const VIEW_GROUNDS = Object.freeze({
   terms: Object.freeze({ wash: 'terms', width: 'reading' }),
   refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
   privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
+  'first-hundred': Object.freeze({ wash: 'first-hundred', width: 'reading' }),
   'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
   roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
+  'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),
   // Create's two forms, BY THEIR PAGES (site-ground STATE, "HOW A VIEW LISTS ITS PAGES" item 7): `first` (the first
   // screen) and `settlement` (the wait and a made settlement) keep today's ground; the painting under a form stays the
   // mode's scene.
