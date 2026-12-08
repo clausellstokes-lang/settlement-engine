@@ -97,3 +97,45 @@ otherwise.
 
 - **T-7 THE RECORD'S PUSHES.** One push of the record at a time; `git ls-remote` before each; no commit while a push is in
   its hook (the sixteenth chair's W-158).
+
+## 3. CORRECTIONS AND ADDITIONS (written 15:44 UTC on 2026-12-08)
+
+- **CORRECTION TO T-2 (the chair's own figure).** "`tests/security` takes up to two hours on a seat's four cores" was
+  wrong: two hours was the time ALLOWANCE the engine seat set for that run, not a measure. The joiner measured the whole
+  directories on the joined tree at steps 11 and 12 (its STATE): `tests/security` 15 to 17 minutes, `tests/lint` about
+  14, `tests/lib` 1, `tests/domain` in four shards 38. T-2 STANDS on what it rules: the same runs, tip beside base on
+  eight lanes, are made once at each lane's join step instead.
+
+- **T-4 (d) IS WITHDRAWN AND RULED AGAIN.** The chair wrote as if the Pricing page's answer on cancelling were not covered
+  by the words rulings. It is: RULED-4, row PR5 (the sixteenth chair's, for the owner's veto) rewrites that answer and
+  CUTS its last sentence. And the turn the chair first had in mind carried two signs the words rules forbid (a negative
+  parallel, and "never"). RULED NOW, CLASS W of the census (W-136): while the Realm's door is closed the answer's last
+  sentence ("Canceling stops the living simulation service, never your ownership of what you exported.") is not
+  rendered; no word changes; with the door open the answer is byte for byte today's. PR5 stands for the owner's veto
+  and replaces this when it is applied.
+
+- **T-6, AMENDED.** (i) DOORS 15 takes no pictures, and DOORS 16 commits the mark's measuring tool: every doors picture
+  for the owner's viewing, and the mark's contrast at every site, is taken ONCE on the joined tree by one seat after the
+  fifth merge (the lanes' own pictures were taken with the mark's earlier colour, or were lost at the pause). That seat
+  also measures the door inside the workshop's panel (T-4 (b)); the joiner does not. (ii) Nine seats are above the
+  standard's four lanes. As under the twelfth to sixteenth chairs, each seat has its own container and its own gate;
+  the owner was told the count when he gave the grants, and it is his to cut.
+
+- **T-8 A REGISTER IS READ BY SCRIPT, SOURCE BY EYE.** Two feed seats stopped before part S because
+  `scripts/mutation-coverage-manifest.json` (944 KB) "must be read whole". The standard's rule 13 says a register is
+  never printed whole into a context; its rule 1 asks that SOURCE a seat changes be read whole. RULED: the manifest is a
+  register. A seat reads it by a committed script (its shape, the forms a row takes, the rows it adds and their
+  neighbours), reads the test that holds it whole, and adds rows in the existing form only. `scripts/mutation-sweep.sh`
+  is source and is read whole.
+
+- **T-9 THE START FILES.** Each seat's brief is `prompts/START-<SEAT>.txt` beside this file, with
+  `COMMON-SEVENTEENTH.md` (what this chair adds to COMMON-FOURTEENTH). A seat's first message names the commit of this
+  record that holds its start file, so the brief it follows is the one recorded here. A successor chair re-seats from
+  these files.
+
+- **THE CHAIR'S DRY RUN OF THE MERGES** (plumbing only, `git merge-tree`; no branch, worktree or hook touched; the tips
+  of this morning). The doors' five into the join: two conflicts, `tests/components/launchLock.upsells.test.jsx` (the
+  draw's and the works' doubles of the registry) and `scripts/mutation-coverage-manifest.json` (rows appended on both
+  sides). The feed into the join: the sweep script and the manifest (appends). The figures, the engine cure and the
+  server lane into the join: none. Indicative only: the later doors merges were tried on a tree that held the first
+  conflict's markers.

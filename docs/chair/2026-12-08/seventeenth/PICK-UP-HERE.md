@@ -29,8 +29,8 @@ THE LIVE BUILD, the migrations applied (204), the release line (`lane/join-2026-
 |---|---|---|---|---|
 | JOINER 9 | `lane/fourth-join-2026-12-06` | c0a157a5ce | the doors' five branches as consecutive merges (draw and works at once; cures, guide and doors when their seats close), then ONE set of whole-directory runs on the joined tree (T-2); later steps by message | `FOURTH JOIN DOORS <sha>` or `FOURTH JOIN STOP <step>` |
 | DOORS 14 | `lane/doors-2026-12-06` | 0d894f3867 | the end-to-end helper and five specs; the Account page's load (T-4a); the kill list's red (T-4c) | `DOORS 14 BUILT <sha>` or `DOORS 14 STOP <part>` |
-| DOORS 15 | `lane/doors-guide-2026-12-06` | e9142f83fb | the two walkers' reds on its own files; its pictures | `DOORS 15 BUILT <sha>` or `DOORS 15 STOP <part>` |
-| DOORS 16 | `lane/doors-cures-2026-12-06` | 9383e70c8c | the Pricing page's answer on cancelling (T-4d); the small suites DOORS 12 left | `DOORS 16 BUILT <sha>` or `DOORS 16 STOP <part>` |
+| DOORS 15 | `lane/doors-guide-2026-12-06` | e9142f83fb | the two walkers' reds on its own test files | `DOORS 15 BUILT <sha>` or `DOORS 15 STOP <part>` |
+| DOORS 16 | `lane/doors-cures-2026-12-06` | 9383e70c8c | the Pricing page's answer on cancelling (T-4 (d) as corrected: its last sentence withheld while the Realm is closed); the mark's measuring tool committed; the small suites DOORS 12 left | `DOORS 16 BUILT <sha>` or `DOORS 16 STOP <part>` |
 | SERVER-VEIL 9 | `lane/server-veil-2026-12-06` | 95d8069f40 | L's and K's byte identity and the medians, by the committed tools; units H, I and J by message once the private file is here | `SERVER-VEIL 9 PROVEN <sha>` or `SERVER-VEIL 9 STOP <step>` |
 | FEED-CURE 8 | `lane/feed-cure-2026-12-06` | 9da72605bf | the three registers moved with their code; H4's measure (T-5); the plants as sweep entries; the walkers' rule | `FEED-CURE 8 BUILT <sha>` or `FEED-CURE 8 STOP <part>` |
 | ENGINE-CURE 3 | `lane/engine-cure-2026-12-06` | 88d7ad9af4 | the re-roll says every failure (T-3); the lane's own gates | `ENGINE-CURE 3 BUILT <sha>` or `ENGINE-CURE 3 STOP <part>` |
@@ -39,6 +39,9 @@ THE LIVE BUILD, the migrations applied (204), the release line (`lane/join-2026-
 
 `lane/doors-works-2026-12-06` (f67d36ac37) and `lane/doors-draw-2026-12-06` (87863c1aab) take no seat: they join as they
 stand.
+
+EACH SEAT'S BRIEF is `prompts/START-<SEAT>.txt` beside this file, with `COMMON-SEVENTEENTH.md` (T-9). AFTER THE DOORS' FIFTH
+MERGE one seat takes every doors picture and measures every mark on the joined tree (T-6 as amended).
 
 ### THE LINE FROM HERE
 The doors joined and read once; the doors' reader and the engine's second reader on that tree; the feed's reader, then
