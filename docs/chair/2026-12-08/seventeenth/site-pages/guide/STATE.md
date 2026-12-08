@@ -163,17 +163,39 @@ Nothing yet (sizes, first paint and the line-keyed registers are measured at the
 |---|---|---|---|
 | N6 | Guide, head | (the five boxes, no heading) | "In this guide" over the list of the five parts (RULED-2 row N6; roadmap 4.I2 add 1) |
 
-## OPEN QUESTIONS TO THE CHAIR (sent 2026-12-08 ~20:20 UTC; no answer yet)
+## THE CHAIR'S RULINGS ON THE THREE QUESTIONS (its message of 2026-12-08 20:17 UTC; map (b) accepted as stated, the ordered list's digits as markers included, the proof saying so)
 
-1. The Living world thesis mark `ground="dark"` -> the default (paper) face? (`doorsGuideLivingWorld:62-63` pins gold).
-2. `AccountFAQ` on the Guide: leave as is, a variant owned by Account's lane, or a Guide-own fold?
-3. `aboutSplit.test.jsx` pin 3: the successor guard for HowToUse (anchor `className="sg-head"`, one h1 there)?
+1. THE LIVING WORLD'S MARK: YES, the mark's own default (paper) face, same place, same words; the primitive is used as
+   drawn, not changed. `doorsGuideLivingWorld.test.jsx:62-63` (today: the thesis mark `display: block` and colour GOLD,
+   the dark face) is RE-CAST by this ruling to hold: the mark stands at that place (the thesis h2's next sibling) with
+   its words, in the face that fits its ground (the default face). STATE names the arm with what it held and holds.
+   Run `tests/components/doorSites.walker.test.js` before and after (its count of sites said, unchanged) and
+   `tests/design/contrast.test.js` on the mark's new ground.
+2. THE NINE QUESTIONS: on the Guide they are set OPEN, in the grammar, by a form of the Guide's own over the same copy
+   keys (`accountFaq.<key>.q` / `.a` with `ANSWER_VARS`, `Q_KEYS`, as `AccountFAQ.jsx` reads them): each question an h3
+   (the section's next level), its answer prose under it (roadmap 4.I2 add 3). No fold, no box, no corner, no type under
+   16 px. `AccountFAQ.jsx` NOT changed; the Account page equal to the pixel. Any address that lands on one of the nine
+   today lands after (search first). STATE says how many words the nine answers print and the screens they add; if more
+   than one screen at 1440, send the chair the figure and go on. NOTE: the answers are hidden in folds today, so the
+   printed text RISES by their words: the proof must say so (the chair's ruling, not a wording of this seat). The
+   closing line ("Customer Support is on your Account page.", italic) stays, as printed text.
+3. THE SHARED TEST `aboutSplit.test.jsx` pin 3: YES, for HowToUse's arms ONLY, in ONE FORM the About seat is given too
+   (the joiner's merge mechanical): for a page composed in the grammar, the arm holds that the page's head is the
+   grammar's (`.sg-head` holds exactly one h1, and the page renders no other h1) and that the page does not render the
+   shared page header. No other page's arms, no shared helper changed (a needed helper is added beside). STATE names
+   each re-cast arm with what it held (today: "every page family consumes primitives/PageHeader", "the About pages roll
+   NO lookalike header markup" and the readLive anchor `<PageHeader` for HowToUse, which reds "the retired accordion
+   machinery is gone").
+
+Then on as the start file orders: the page, the pictures commit and its sha to the chair at once, then the proofs.
 
 ## RESUME PLAN (a successor starts here)
 
 Set up: `npm ci`; base build served on 4181 (`git archive 954738e697` or build at the base), tip on 4182 (see the top).
+0. The rulings above: (3) the aboutSplit re-cast; (2) the Guide's own open form of the nine questions in `Faq()`
+   (drop the `data-guide-shared` wrapper and the `AccountFAQ` import; keep the italic closing line).
 1. `src/components/howto/LivingWorldTab.jsx` (the Guide alone renders it), by part 0's map L2 to L6: the thesis card's
-   fill off (h2 kept, the mark its next sibling, as `doorsGuideLivingWorld:60-61` reads; its `ground` waits on Q1); the
+   fill off (h2 kept, the mark its next sibling, as `doorsGuideLivingWorld:60-61` reads; its `ground` prop dropped, ruling 1); the
    diagram `<figure className="sg-plate"><div className="sg-plate-ring"><img ...></div></figure>` (img inline style off);
    the pantheon: `<div className="guide-rubric"><span className="guide-caps">Sample pantheon</span><span
    className="guide-caps" title=...>{chip}</span></div>`, h3, p, the deity rows as `.guide-rows` (two spans each), the two
