@@ -34,6 +34,25 @@ Guide and on Account; the rows name the Guide: built here).
 | ce0cef41be | RULED-2, the Guide's title and description | G1, G2 | routeTitleContract, prerenderRoutes, metaShell, sitemap, aboutSplit, howToUseLivingWorld, routeErrorTitleContract |
 | 1437a2c08e | RULED-9, About's title | T5 | as above |
 
+| (from wb/about) 2cf9d4fc90, f7c1003149, 1f1dcad3db, 50b24f8ff0 | RULED-1, RULED-2, RULED-4, RULED-6: About | 51 built (6 + 36 + 8 + 1), 24 standing, 5 not built (the walker STOP); `parts/ABOUT.md` whole | `parts/ABOUT.md`; About's printed words 2,779 to 1,578 (jsdom, signed out) |
+| 94eacdcbf9 | About's phone-floor row (floored 7 to 6, a figure that fell) | | phoneChromeFloor.census: only the base's own mismatches remain |
+| (from wb/guide) a0f470717c, 44b1008178, 8aa68a4b69 | RULED-1, RULED-2, RULED-3: the Guide | 78 built (5 + 33 + 40), 12 kept, 7 standing, 14 not built; `parts/GUIDE.md` whole | `parts/GUIDE.md`; the Guide's printed words 2,324 to 2,013 |
+| (the Hall's test) | three negatives anchored for the anchor walker | | negativeAssertionAnchor.walker: only the base's own five files remain |
+| (retirement) | RULED-4 1.2, PC0 to PC7, BY0 to BY5, SD1; RULED-9 T10: `/covenant` to the Privacy page, `/bounty` to About; noindex; out of the sitemap and the prerender list; the two pages deleted | | aboutSplit and seo.test (two new arms each, red on base), covenantClaimsParity (export and import arms kept), covenantNames, phoneChromeFloor (two rows to the retired set; live-route floor 28 to 26), negativeAssertionAnchor (the covenant test's row of 1 goes), prerenderRoutes, metaShell, sitemap, termsRefundsSection, routeTitleContract, landingClaimsParity, sellingDoors, doorSites.walker |
+| b7e1100560 | T-29: S34's one new line, an unconfirmed address | 1 NEW | authPanelSignInErrorWords (two arms; a plant reds both, restored sha256 equal); tests/copy; copyKeyResolution; errorCopyBaseline; samenessCensus |
+| 120eadd405 | RULED-10: the Guide | Q2, Q5, P2s3's verb, LW1 built; P2p, RF6, A22, LW3, P1s1, N2 held | pricingP9 (LW1's pin moved); howToUseLivingWorld; aboutCurrent; handbook tests; tests/copy |
+| (merge) | the join's tip 1aeee92d6a (D-debts 1 and 2) merged into the lane, no conflict | | see "Gates on the merged tree" |
+| (after the merge) | the Guide's tests: seven new bare negatives anchored; handbookVoice's frozen row 2 goes (0 left); /about/guide's phone-floor row 13 to 9 | | negativeAssertionAnchor.walker green |
+
+## Gates on the merged tree (40 files by name: tests/copy whole, the door walker, the anchor walker, the phone-floor
+census, About's, the Guide's, the Hall's, the legal and the sign-in tests, prerenderRoutes, metaShell, sitemap,
+seo.test, copyKeyResolution, samenessCensus, errorCopyBaseline, routeTitleContract)
+
+Red only where the base is red by the same name: voiceMechanics (2, `CampaignStatePanel.jsx`); phoneChromeFloor's
+/create, /settlements, /realm, /map, /gallery rows (the base's, run at e5ce0621e7). Red from this lane, waiting on
+the chair: presumedThings.walker (Privacy P12's row; the retired Bounty's stale row), beside the base's own
+PlaceInRegionCard row. observedShapeReaders: red at base and tip with the same figures (About's and the Guide's seats).
+
 STANDING (already the new text, by wave 0's P30): S1 to S5, T11, T12 (the sign-in family's tab titles).
 
 THE LEGAL PIN (start prompt point 4): no message from REBUILD-GUARD 1 has reached this seat. The pin that stood on the
@@ -72,13 +91,51 @@ The sign-in family's rows are in `parts/SIGNIN.md`; About's and the Guide's in `
 Apostrophes: the Hall's lines use the Hall's own curly apostrophe (HC2), as its other lines do; the legal lines keep the
 ruled straight one ("plan's", "tier's").
 
+## STOPPED, WAITING ON THE CHAIR (sent at once)
+
+THE PRESUMED-THINGS WALKER AND RULED WORDS. Its widened register keys each banked literal by the hash of its whole
+text and moves only by its door (`scripts/presumed-things-door.mjs`), which banks no line that did not stand at the
+widening's base. A ruled rewording of a banked line therefore leaves a stale row and a fresh hit; and the decided verb
+"forge" reads as a smithy (thing "smith"). NOT BUILT on it: About RULED-2 B2-6, M2, M5, M8, RULED-4 C1; the Guide
+RULED-2 P1s1, P1s2, P1s3, P2t, RULED-3 PT3, RF16; RULED-10 P2p, RF6, A22, LW3. BUILT AND RED on it: Privacy RULED-5 P12
+(the walker shows its fresh hit and the stale row 0542a2e18869fdbc; this seat had re-keyed the row by hand and undid
+it, bc2304b1df). The retired Bounty page's row (famine, d858d50a2e21a144) is stale and goes by the door's `--shrink`
+once the chair rules (the shrink removes every stale row at once, the Privacy row with it).
+THE STYLE LAW: RULED-3 SY7's ruled words hold "the record", which the style law strikes in `en.js` (1 to 2): NOT BUILT.
+N2 (RULED-10, the Guide's copy) is pinned word for word to the share panel (A's file) by `aboutCurrent.test.jsx`:
+it moves when A's copy moves.
+
 ## MOVED (the old no longer stands; not built on a guess)
 
 | Row | What stands now | Which lane |
 |---|---|---|
+| RULED-3 S23, S24, S27 (sign-in) | wave 0's "reset link", "a new one", "Back to sign in" | wave 0, site-defects A (a8a6996cd3, 5dab4333a5); `parts/SIGNIN.md` |
 | RULED-4 HC0, the Hall's heading ("The covenant" to "The chairs") | "The Founders’ Covenant" | wave 0, P36 (`lane/site-defects-c-2026-12-06`; pinned by `tests/design/covenantNames.census.test.jsx`) |
 
 ## NOT BUILT, AND LISTED
+
+- The rows each part file lists as NOT BUILT, with their reasons: `parts/ABOUT.md` (5: the walker), `parts/GUIDE.md`
+  (14: the walker 6, the style law 1, N0 and N6 a layout change, P3 and P3m two Realm door marks, P2s3 and RF4 name
+  controls that print nowhere, RF10 is A's), `parts/SIGNIN.md` (S1 to S5: built here as standing titles).
+- The Guide's SH1 (RF21) is pinned word for word to the share panel's sentences (A's file): not built.
+
+FOR THE OWNER'S SIGNING:
+- `tests/components/phoneChromeFloor.census.test.js`: the live-route floor 28 to 26 (the two retired routes).
+- POLICY_VERSION 2 to 3 and POLICY_EFFECTIVE (below).
+
+NEW WORDS (T-29, kind c), for his veto: on sign-in, an unconfirmed address. Before: the service's own message (in
+English, "Email not confirmed"). Without the new line: "We could not sign you in. Please try again." Now: "Your email
+address is not confirmed yet. Check your inbox for the confirmation link." Read by the error's `code`
+(`email_not_confirmed`); by its message only when no code came. A way to send the confirmation again exists on the
+verify screen after registering (`AuthPanel.jsx`, the verify mode's "resend" button), not from the sign-in error.
+
+RULED-10, for his veto: Guide Q2 "Signed in, pick a mode on the Create tab: Basic for minimal config (size, route,
+threat, terrain) or Advanced for the full step-by-step wizard ..."; Q5 "... in Advanced mode's Institutions step.";
+step 3 "... before generation." to "... before the settlement is forged."; LW1 "Forge a town, then run its region for
+years." to "Forge a settlement, then run its region for years."
+
+THE RETIRED PAGES, for his veto: `/covenant` lands on the Privacy page, `/bounty` on About; the two pages' words
+(about 300 and 270 printed) are gone.
 
 - POLICY_VERSION and POLICY_EFFECTIVE (`src/lib/policyVersion.js:22`, `:31`): RULED-5 6 says they move together when
   any sentence of either page changes, and proposes no date. FOR THE OWNER'S SIGNING: version 2 to 3, and the date
@@ -99,6 +156,8 @@ ruled straight one ("plan's", "tier's").
 
 ## Next step
 
-Build by page: About, the Guide, the sign-in family (each on its own worktree branch, cherry-picked here ruling by
-ruling); the legal pages (RULED-5, one commit holding nothing else); the Hall, the Roadmap, the titles, then the two
-retired pages after the Terms' L1.
+Wait for the chair's ruling on the presumed-things walker (and the style law for SY7). Then: build the held rows in
+their ruled forms (About B2-6, M2, M5, M8, C1; Guide P1s1, P1s2, P1s3, P2t, PT3, RF16, SY7; RULED-10 P2p, RF6, A22,
+LW3), run the door's `--shrink` for the Bounty's and Privacy's stale rows as ruled, run the proof tool if REBUILD-GUARD
+1 has pushed it (it had not at 17:55 UTC: `git ls-remote origin 'lane/rebuild-guard*'` was empty), merge the join's
+tip again, and close `WORDS-BUILD B BUILT <sha>`. Resume: read this file, `ROWS-B.tsv`, `parts/*.md`.
