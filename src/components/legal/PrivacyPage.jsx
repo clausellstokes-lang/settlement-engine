@@ -20,19 +20,19 @@ export default function PrivacyPage() {
           We keep data collection deliberately small and honest:
         </LegalP>
         <LegalList items={[
-          'Account data: if you register, your email address and account settings. Recovery answers are stored so you can regain access.',
+          'Account data: if you register, your email address and account settings; the names and picture you enter or your sign-in provider passes on; a public author name, shown on what you share; and an account number. Recovery answers are stored so you can regain access.',
           'Operator communications: service notices and announcements sent to your Account, plus whether you opened or dismissed them in the product. Direct notices are addressed to your account; broadcasts are one shared operator record.',
           'Consent history: when you change a privacy setting, we keep the setting changed, its prior and new values, and the time of the change as a compliance record.',
-          'Essential product telemetry: cookieless usage signals that keep the app working and let us find and fix problems. This is on by default and turns off if your browser sends Do Not Track, or if you opt out.',
-          'Research structure: anonymous, structural snapshots of generated settlements that help improve the generator. This tier is off by default (opt-in) and reversible at any time.',
+          'Essential product telemetry: cookieless usage events that keep the app working and let us find and fix problems. They are tied to a random token kept in your browser and, when you are signed in, to a pseudonymous id linked to your account. Each carries a session id and a country code, and a short summary of a settlement you generate or save (its size, prosperity and counts). Your IP address is used to limit abuse and is not stored with the events. This is on by default and turns off if your browser sends Do Not Track, or if you opt out.',
+          'Research structure: structural snapshots of generated settlements, with the seed that generates them, stored under the same pseudonymous id, that help improve the generator. This tier is off by default (opt-in) and reversible at any time.',
         ]} />
       </LegalSection>
 
       <LegalSection heading="What we never collect" id="privacy-never">
         <LegalP>
           Your private campaign text, NPC secrets, and personal notes are never
-          collected. The research tier captures settlement structure only, never
-          names, prose, or secrets. Generation seeds and private configuration are
+          collected. The research tier captures a settlement's structure and its
+          seed, never your own names, prose, or secrets. Generation seeds and private configuration are
           not shown on shared or gallery pages. We do not sell your
           personal data; if you opt in to anonymous market research, aggregate
           structural statistics may be shared or licensed to the worldbuilding
@@ -40,8 +40,10 @@ export default function PrivacyPage() {
           anything tied to you.
         </LegalP>
         <LegalP>
-          We do not place tracking pixels in email or measure email opens. Message
-          receipts may be created when a notice reaches Account Messages or its
+          We do not place tracking pixels in the notices and announcements we
+          email you, and we do not measure whether you open them. Emails about
+          signing in (confirming your address, a sign-in link, a password reset)
+          may record whether they were opened. Message receipts may be created when a notice reaches Account Messages or its
           email courier. An in-product read is recorded only when you open that
           message's detail. These are service records, not product analytics.
           Message bodies never enter analytics.
@@ -51,7 +53,7 @@ export default function PrivacyPage() {
       <LegalSection heading="Your consent and control" id="privacy-consent">
         <LegalP>
           Telemetry consent has four plain-language settings in Account then
-          Privacy and data: essential product telemetry, the anonymous research
+          Privacy and data: essential product telemetry, the research
           contribution, an opt-in anonymous market-research tier, and a reserved
           AI-prose research tier that is off and collects nothing today. The
           research contribution is off by default. The market-research tier is off by
@@ -65,6 +67,11 @@ export default function PrivacyPage() {
           opt-out of all telemetry, including the essential tier, regardless of
           these toggles. Every research snapshot is stamped with the version of
           the consent model it was captured under, so its basis is auditable.
+        </LegalP>
+        <LegalP>
+          Crash reports are separate: when the app fails it sends the error, the
+          page's address, your browser's name and the settlement's seed, and a
+          hashed IP address is kept with it for 30 days.
         </LegalP>
       </LegalSection>
 
@@ -87,16 +94,18 @@ export default function PrivacyPage() {
       <LegalSection heading="Payments" id="privacy-payments">
         <LegalP>
           Purchases and subscriptions are processed by Stripe. Your card details
-          go to Stripe, not to us. We store only the record of what you bought and
-          the entitlement it granted, so we can honor it.
+          go to Stripe, not to us. We store the record of what you bought, the
+          entitlement it granted, and the ids that link your account to Stripe's
+          records, so we can honor it.
         </LegalP>
       </LegalSection>
 
       <LegalSection heading="Cookies and local storage" id="privacy-cookies">
         <LegalP>
-          Our analytics are cookieless. We use your browser’s local storage to
-          keep you signed in and to remember settings such as your telemetry
-          choices. When you are signed in, your consent settings are also mirrored
+          Our analytics are cookieless. We use your browser's local storage to
+          keep you signed in, to remember settings such as your telemetry
+          choices, to hold work you have not saved to an account, and to keep a
+          random device token with the usage events waiting to be sent. When you are signed in, your consent settings are also mirrored
           to your account so an opt-out follows you across devices.
         </LegalP>
       </LegalSection>
@@ -121,6 +130,16 @@ export default function PrivacyPage() {
           the rest enter a three-month retention window. Export or delete them during
           that window, or resubscribe to keep them; when the window ends they are
           permanently cleared. A settlement whose PDF you bought is kept.
+        </LegalP>
+      </LegalSection>
+
+      <LegalSection heading="Services we use" id="privacy-services">
+        <LegalP>
+          Stripe takes payments. Our hosting and database providers run the site
+          and store your account. When you use an AI feature, the content it
+          works on goes to the provider that writes the result (Anthropic or
+          OpenAI). Our email provider sends our email. Cloudflare checks sign-ups
+          for automated abuse.
         </LegalP>
       </LegalSection>
 

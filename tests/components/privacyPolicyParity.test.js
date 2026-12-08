@@ -73,7 +73,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
   it('discloses operator-message records without claiming email-open tracking', () => {
     expect(policy).toMatch(/Operator communications/);
     expect(policy).toMatch(/consent-history record/);
-    expect(policy).toMatch(/do not place tracking pixels in email/);
+    expect(policy).toMatch(/do not place tracking pixels in the notices and announcements we\s+email you/);
     expect(policy).toMatch(/Message bodies never enter analytics/);
     expect(policy).toMatch(/Deletion removes your direct\s+notices, message receipts, and consent history/);
   });

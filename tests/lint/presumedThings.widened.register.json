@@ -722,14 +722,14 @@
    [
     "market",
     "after-base: owner-129-s14",
-    "Your private campaign text, NPC secrets, and personal notes are never collected. The research tier captures settlement s",
-    "a01c5a1a3fba1974"
+    "Your private campaign text, NPC secrets, and personal notes are never collected. The research tier captures a settlement",
+    "970c593c8824f505"
    ],
    [
     "market",
     "after-base: words-2026-12",
-    "Telemetry consent has four plain-language settings in Account then Privacy and data: essential product telemetry, the an",
-    "70b2fc8bffc0c89b"
+    "Telemetry consent has four plain-language settings in Account then Privacy and data: essential product telemetry, the re",
+    "12509f06279b88a4"
    ]
   ],
   "src/components/library/LibraryToolbar.jsx": [
