@@ -728,31 +728,23 @@ export const en = Object.freeze({
   // the reader (new DM → "a great town in seconds"; worldbuilder → "a living
   // region you can run").
   valueLadder: {
-    heading:  'Three rungs, one engine',
-    subhead:  'It generates a town in seconds, then it runs the region for years.',
-    lens: {
-      new:          'A great town in seconds, then a region that grows with you.',
-      intermediate: 'A town a week, then a campaign that runs itself.',
-      worldbuilder: 'A living region you can run for years.',
-    },
+    heading:  'Accounts and tiers',
+    // {size} and {price} print from the config (LivingWorldTab.jsx :: LADDER_VARS).
     rungs: {
       tries: {
-        eyebrow: 'Try it',
         tier:    'No account',
-        body:    'Generate a coherent town, no signup. See the moat before you commit.',
+        body:    'Forge a settlement with no account, up to a {size}.',
         cta:     'Forge a settlement',
       },
       saves: {
-        eyebrow: 'Save it',
         tier:    'Free account',
         // Full-size generation belongs to the FREE rung — size is not premium.
-        body:    'A free account generates any size, from thorpe to metropolis, and saves your work. Keep any dossier’s PDF for $2.99.',
+        body:    'Forge any size, from thorpe to metropolis, and save your work. Keep any dossier’s PDF for {dossierPrice}.',
         cta:     'Create a free account',
       },
       simulates: {
-        eyebrow: 'Run it',
         tier:    'Cartographer',
-        body:    'Advance time and the region runs for years: wars ignite and end, faiths rise, trade routes flip, and a chronicle writes itself. Off by default, opt-in, reversible.',
+        body:    'Advance time across a realm of your canon settlements, and save as many settlements as you like. {price} a month.',
         cta:     'See what the Realm unlocks',
       },
     },
@@ -1761,25 +1753,24 @@ export const en = Object.freeze({
   aboutLiving: {
     headerEyebrow: 'How the simulator works',
     headerTitle:   'About SettlementForge',
-    thesis:      'It generates a town in seconds, then it runs the region for years.',
-    thesisSub:   'The static dossier is the start. Advance time and the whole region becomes a living, self-consistent simulation: wars that end themselves, faiths that rise, a chronicle that writes itself.',
+    thesis:      'Forge a town, then run its region for years.',
+    thesisSub:   'The dossier is the start. Advance time and the whole region moves with it.',
     premiumChip: 'Cartographer',
-    qualifier:   'Off by default · opt-in · reversible',
-    intro:       'These are the systems the simulation runs once you advance time. Each one is premium, opt-in, and off until you turn it on. A peacetime, non-campaign save renders exactly as it does today.',
+    intro:       'These systems run only when time advances, and only with Cartographer. An advance can be undone.',
     systems: {
       advanceTime: {
-        title:     'Advance Time',
-        claim:     'Push the world forward a month at a time and the whole region responds at once.',
-        coherence: 'Every change is derived from the same causal substrate the dossier already shows. Nothing moves at random, and each shift carries its own record of what changed and why.',
+        title:     'Advance time',
+        claim:     'The realm moves a week, a month, a season or a year at a step, and the whole region responds at once.',
+        coherence: 'Each change follows from the readings the dossier’s Foundations tab shows, and each advance records what changed and why. Set a realm to Living or Autonomous, and when you reopen it the weeks you were away have passed, up to half a year.',
       },
       war: {
         title:     'The self-ending war',
-        claim:     'Sieges form, coalitions gather, settlements fall, yet wars burn themselves out.',
-        coherence: 'War drains the economy, which feeds war-exhaustion, which drives the realm back to peace. The homeostasis is the engine, not a script.',
+        claim:     'Sieges form, coalitions gather and settlements fall.',
+        coherence: 'War drains the economy, which feeds war-exhaustion, which drives the realm back to peace. The war layer is off until you turn it on.',
       },
       pantheon: {
         title:     'The living pantheon',
-        claim:     'Deities contest converts, win seats, and rise from cult to major across the region.',
+        claim:     'In each settlement, deities contest converts and the patron seat. Faith spreads between settlements only when you turn on Faith spread.',
         coherence: 'Faith couples back into the world: alignment shifts corruption, temperament shifts aggression, rank shifts magic legality. These are the same constants the dossier reads.',
       },
       chronicle: {
@@ -1814,7 +1805,7 @@ export const en = Object.freeze({
   accountFaq: {
     creditGrant: {
       q: 'How does the free first Narrative work?',
-      a: "Every account gets one free Narrative. It refines a saved settlement into prose, and it costs you nothing the first time. After that, AI actions spend credits. Each action shows its current price before you run it, and faster models cost less. Buy more from the Subscription panel.",
+      a: "Every account gets one free Narrative, which refines a saved settlement into prose. After that, AI actions spend credits. Each action shows its current price before you run it, and faster models cost less. Buy more from the Subscription panel.",
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',
@@ -1822,15 +1813,15 @@ export const en = Object.freeze({
     },
     refundWindow: {
       q: 'Do you offer refunds?',
-      a: 'If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support below with your Stripe receipt. Other refunds and cancellations follow the Terms and any rights required by applicable law.',
+      a: 'If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support on your Account page with your Stripe receipt. Other refunds and cancellations follow the Terms and any rights required by applicable law.',
     },
     founderLifetime: {
       q: 'What is a Founder chair?',
-      a: 'A place in the credits, and everything the paid Cartographer tier runs, for as long as SettlementForge runs. The Founders’ Hall holds {seats} chairs. They are given by invitation and have never been for sale; you can ask for one by letter in the Hall.',
+      a: 'A place in the credits and the paid Cartographer tier’s features, with no renewal. The Founders’ Hall holds {seats} chairs. They are given by invitation and are not for sale. You can ask for one by letter in the Hall.',
     },
     galleryPrivacy: {
       q: 'Is my settlement private when I save it?',
-      a: 'Yes by default. Only you can see saved settlements. Sharing to the public Gallery is an explicit opt-in per settlement. Use Share to Gallery in a saved settlement’s header, or Export to gallery in a live dossier’s action band.',
+      a: 'Yes. A saved settlement is private until you share it. To share one, use Share to Gallery in its header, or Export to gallery in a live dossier’s action band.',
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",

@@ -79,12 +79,12 @@ export default function AccountFAQ({ linkAccount = false, onNavigate } = {}) {
           // Off the Account page (public About > FAQ): make the destination a
           // real control so the first click lands instead of dead-ending in
           // text. Ghost keeps it a low-stakes inline link, not a second CTA.
-          ? <>Still stuck? Reach Customer Support from{' '}
+          ? <>Customer Support is on{' '}
               <Button variant="ghost" size="sm" onClick={() => onNavigate?.('account')}>
                 your Account page
               </Button>.
             </>
-          : 'Still stuck? Reach Customer Support from your Account page.'}
+          : 'Customer Support is on your Account page.'}
       </div>
     </div>
   );

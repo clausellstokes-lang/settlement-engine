@@ -15,7 +15,8 @@
 
 import { GOLD, GOLD_TXT, INK, BODY, SECOND as SEC, SLATE, GREEN, RED, PROSE_MAX, SP, serif_, FS, swatch, BORDER } from '../theme.js';
 import { t, tx } from '../../copy/index.js';
-import { useReaderAudience } from '../../hooks/useReaderAudience.js';
+import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../../config/tierFacts.js';
+import { TIERS } from '../../config/pricing.js';
 import Button from '../primitives/Button.jsx';
 import { navigate } from '../../hooks/useRoute.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -30,12 +31,19 @@ const NO_BREAK = { breakInside: 'avoid', WebkitColumnBreakInside: 'avoid' };
 // is a zero-pixel aliasing win that keeps these one-offs in the same channel as
 // the rest of the app instead of drifting.
 
+// The Cartographer price as the config holds it, never typed (RULED-3 VL11, SY1).
+const CARTOGRAPHER_PRICE = `$${(TIERS.cartographer.priceCents / 100).toFixed(2)}`;
+const CARTOGRAPHER_GLOSS = `Cartographer is the paid tier that runs the living simulation, ${CARTOGRAPHER_PRICE} a month.`;
+
+/** The ladder's printed figures, each from the config: the no-account size, the
+ *  dossier's PDF price and the Cartographer price (RULED-3 VL5, VL8, VL11). */
+export const LADDER_VARS = Object.freeze({
+  size: ANON_MAX_SIZE_LABEL, dossierPrice: SINGLE_DOSSIER_PRICE, price: CARTOGRAPHER_PRICE,
+});
+
 // 3-rung value ladder. Size is FREE — it lives on the FREE ("saves") rung, never
-// pitched as premium. The lens line tailors the headline to the reader.
+// pitched as premium.
 function ValueLadder() {
-  const mobile = useIsMobile();
-  const audience = useReaderAudience();
-  const lensLine = t(`valueLadder.lens.${audience}`) || t('valueLadder.subhead');
   const rungs = ['tries', 'saves', 'simulates'];
   const accentFor = { tries: GREEN, saves: GOLD, simulates: SLATE };
   // P9: the ladder names each next rung — wire the already-authored CTA so a GM
@@ -48,9 +56,6 @@ function ValueLadder() {
       <h2 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: '0 0 2px' }}>
         {t('valueLadder.heading')}
       </h2>
-      <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: '0 0 12px', fontStyle: 'italic' }}>
-        {lensLine}
-      </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.md, alignItems: 'stretch' }}>
         {rungs.map(key => {
           const accent = accentFor[key];
@@ -62,20 +67,15 @@ function ValueLadder() {
           // wins on size as well as hue. P7: the gold eyebrow ("saves") rides
           // GOLD_TXT as text; the eyebrow size is FS.xs to clear the label floor.
           const focal = key === 'simulates';
-          const eyebrowColor = key === 'saves' ? GOLD_TXT : accent;
           return (
             <div key={key} style={{ flex: focal ? '1.4 1 240px' : '1 1 200px', minWidth: 0,
               display: 'flex', flexDirection: 'column',
               borderTop: `3px solid ${accent}`, paddingTop: 10, paddingRight: 4 }}>
-              <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.12em',
-                textTransform: 'uppercase', color: eyebrowColor }}>
-                {t(`valueLadder.rungs.${key}.eyebrow`)}
-              </div>
               <h3 style={{ fontFamily: serif_, fontSize: focal ? FS.lg : FS.md, fontWeight: 600, color: INK, margin: '2px 0 6px' }}>
                 {t(`valueLadder.rungs.${key}.tier`)}
               </h3>
               <p style={{ fontSize: FS['12.5'], color: SEC, lineHeight: 1.6, margin: '0 0 10px' }}>
-                {t(`valueLadder.rungs.${key}.body`)}
+                {t(`valueLadder.rungs.${key}.body`, LADDER_VARS)}
                 {/* The Realm is closed (lib/underDevelopment.js): the mark after the rung's text. */}
                 {ctaTargetFor[key] === 'realm' && <UnderDevelopmentMark doors={DOOR.REALM} />}
               </p>
@@ -114,7 +114,7 @@ function LivingSystemCard({ id }) {
         {/* P7: chip text raised to FS.xs (was 9px, below the persistent-label floor).
             First-contact gloss: the bare tier name means nothing to a new GM, so a
             native title= names it plainly as the paid simulation tier. */}
-        <span title="Cartographer is the paid tier that runs the living simulation, $5.99 a month."
+        <span title={CARTOGRAPHER_GLOSS}
           style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
           color: SLATE, background: `${SLATE}14`, border: `1px solid ${SLATE}40`,
           borderRadius: 999, padding: '2px 8px' }}>
@@ -123,13 +123,8 @@ function LivingSystemCard({ id }) {
       </div>
       <p style={{ fontSize: FS.sm, color: INK, lineHeight: 1.6, margin: '0 0 6px' }}>{claim}</p>
       <p style={{ fontSize: FS['12.5'], color: SEC, lineHeight: 1.55, margin: '0 0 6px', fontStyle: 'italic' }}>
-        How it stays coherent: {coherence}
+        {coherence}
       </p>
-      {/* P7: this qualifier carries the reversibility promise — raised to FS.xs
-          and BODY (was 9px MUT, failing on both contrast and the small-text floor). */}
-      <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, letterSpacing: '0.04em', color: BODY }}>
-        {t('aboutLiving.qualifier')}
-      </div>
     </div>
   );
 }
@@ -142,14 +137,14 @@ function LivingSystemCard({ id }) {
 const SAMPLE_PANTHEON = Object.freeze({
   settlement: 'Highmoor',
   deities: Object.freeze([
-    { name: 'Aurelia, the Dawnmother', tags: 'peaceful · good', share: 47, standing: 'ascendant', legitimacy: 0.33, isPatron: true },
-    { name: 'Vorr, the Iron Maw', tags: 'warlike · evil', share: 36, standing: 'established', legitimacy: 0.58 },
-    { name: 'The Hollow Choir', tags: 'neutral · neutral', share: 17, standing: 'cult', legitimacy: 0.18 },
+    { name: 'Aurelia, the Dawnmother', tags: 'peaceful and good', share: 47, standing: 'ascendant', legitimacy: 0.33, isPatron: true },
+    { name: 'Vorr, the Iron Maw', tags: 'warlike and evil', share: 36, standing: 'established', legitimacy: 0.58 },
+    { name: 'The Hollow Choir', tags: 'neutral and neutral', share: 17, standing: 'cult', legitimacy: 0.18 },
   ]),
   contest: Object.freeze([
     { name: 'Vorr', odds: 55 }, { name: 'Aurelia', odds: 40 }, { name: 'The Hollow Choir', odds: 5 },
   ]),
-  mandate: 'A contested faith weakens the ruler’s divine mandate, and the throne wavers with it.',
+  mandate: 'weakened while the faith is contested.',
 });
 
 /** 0..1 legitimacy → band + colour. Mirrors WarFaithSection.legitimacyBand. */
@@ -171,7 +166,7 @@ function PantheonTeaser() {
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: SLATE }}>
           Sample pantheon
         </span>
-        <span title="Cartographer is the paid tier that runs the living simulation, $5.99 a month."
+        <span title={CARTOGRAPHER_GLOSS}
           style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
           color: SLATE, background: `${SLATE}14`, border: `1px solid ${SLATE}40`, borderRadius: 999, padding: '2px 8px' }}>
           {t('aboutLiving.premiumChip')}
@@ -192,7 +187,7 @@ function PantheonTeaser() {
               {d.name}{d.isPatron ? ' (patron)' : ''}
             </span>
             <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SEC }}>
-              {d.share}% · {d.standing} · {d.tags} · legitimacy{' '}
+              {d.share}%, {d.standing}, {d.tags}, legitimacy{' '}
               <span style={{ color: band.color, fontWeight: 700 }}>{band.label}</span>
             </span>
           </div>
@@ -200,7 +195,7 @@ function PantheonTeaser() {
       })}
       <p style={{ fontSize: FS['12.5'], color: BODY, lineHeight: 1.55, margin: '8px 0 3px' }}>
         <span style={{ fontWeight: 700, color: RED }}>Faith contest:</span> a rival presses the patron&apos;s claim.
-        Odds next turn: {contest.map((c, i) => `${i > 0 ? ', ' : ''}${c.name} ${c.odds}%`).join('')}.
+        Odds at the next advance: {contest.map((c, i) => `${i > 0 ? ', ' : ''}${c.name} ${c.odds}%`).join('')}.
       </p>
       <p style={{ fontSize: FS['12.5'], color: BODY, lineHeight: 1.55, margin: 0 }}>
         <span style={{ fontWeight: 700, color: RED }}>Divine mandate:</span> {mandate}

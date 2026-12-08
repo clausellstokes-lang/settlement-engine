@@ -92,9 +92,10 @@ describe('A/B seam — storage stays a secondary bullet either way', () => {
 });
 
 describe('value ladder — three lens-labeled rungs', () => {
-  it('has tries / saves / simulates rungs each with eyebrow + tier + body', () => {
+  it('has tries / saves / simulates rungs each with tier + body, and no eyebrow (RULED-3 VL3)', () => {
     for (const rung of ['tries', 'saves', 'simulates']) {
-      expect(t(`valueLadder.rungs.${rung}.eyebrow`).length).toBeGreaterThan(0);
+      // VL3 cut the labels over the columns ("Try it. Save it. Run it."): the key is gone.
+      expect(tx(`valueLadder.rungs.${rung}`)).not.toHaveProperty('eyebrow');
       expect(t(`valueLadder.rungs.${rung}.tier`).length).toBeGreaterThan(0);
       expect(t(`valueLadder.rungs.${rung}.body`).length).toBeGreaterThan(0);
     }
@@ -106,10 +107,10 @@ describe('value ladder — three lens-labeled rungs', () => {
     expect(body).not.toMatch(SIZE_AS_PREMIUM);
   });
 
-  it('has a lens-labeled headline for each reader archetype', () => {
-    for (const lens of ['new', 'intermediate', 'worldbuilder']) {
-      expect(t(`valueLadder.lens.${lens}`).length).toBeGreaterThan(0);
-    }
+  it('carries no lens line and no subhead under its heading (RULED-3 VL2: each said the thesis again)', () => {
+    expect(tx('valueLadder')).not.toHaveProperty('lens');
+    expect(tx('valueLadder')).not.toHaveProperty('subhead');
+    expect(t('valueLadder.heading')).toBe('Accounts and tiers');
   });
 });
 
@@ -128,10 +129,13 @@ describe('About — The Living World tab copy', () => {
       expect(t(`aboutLiving.systems.${k}.claim`).length).toBeGreaterThan(0);
       expect(t(`aboutLiving.systems.${k}.coherence`).length).toBeGreaterThan(0);
     }
-    // The opt-in / off-by-default / reversible qualifier.
-    const q = t('aboutLiving.qualifier').toLowerCase();
-    expect(q).toContain('off by default');
-    expect(q).toContain('reversible');
+    // RULED-3 SY0, SY3: the qualifier printed under each card is cut; what holds of all
+    // four is said once, in the intro: time must advance, Cartographer, an advance undone.
+    expect(tx('aboutLiving')).not.toHaveProperty('qualifier');
+    const intro = t('aboutLiving.intro').toLowerCase();
+    expect(intro).toContain('only when time advances');
+    expect(intro).toContain('cartographer');
+    expect(intro).toContain('can be undone');
   });
 });
 

@@ -77,7 +77,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     const HowToUse = (await import('../../src/components/HowToUse.jsx')).default;
     const { container } = render(<HowToUse />);
     const text = container.textContent;
-    expect(text).toContain('Settlement Detail Tabs');
+    expect(text).toContain('Dossier tabs'); // RULED-3 RF13
     expect(text, 'the DM Summary tab was removed (X-5)').not.toContain('DM Summary'); // anchored: the tab table heading is on this render
     expect(text, 'the Neighbours route was removed (X-6)').not.toMatch(/Neighbours tab/); // anchored: same render
     const cells = [...container.querySelectorAll('td, th, dt, strong, b, span, div')].map((n) => n.textContent.trim());
@@ -89,11 +89,11 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     const HowToUse = (await import('../../src/components/HowToUse.jsx')).default;
     const { getAllByText, container } = render(<HowToUse />);
     // The thesis line.
-    expect(container.textContent.toLowerCase()).toContain('runs the region for years');
+    expect(container.textContent.toLowerCase()).toContain('run its region for years'); // RULED-3 LW1
     // The value ladder rungs.
-    expect(getAllByText(/Try it|Save it|Run it/).length).toBeGreaterThan(0);
+    expect(getAllByText(/No account|Free account/).length).toBeGreaterThan(0); // RULED-3 VL3 cut the eyebrows; the tiers name the rungs
     // A premium chip on a living-world system.
-    expect(container.textContent).toContain('Advance Time');
+    expect(container.textContent).toContain('Advance time'); // RULED-3 SY4
   });
 
   it('the operational claims prose survived the split intact', async () => {

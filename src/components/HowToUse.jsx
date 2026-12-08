@@ -373,14 +373,14 @@ function CompendiumLink({ tab, label, desc }) {
 // EXPORTED FOR ITS TOTALITY PIN (tests/components/aboutCurrent.test.jsx): every NAV
 // seat has a line and no line names a seat the header does not have.
 export const NAV_DESCRIPTIONS = Object.freeze({
-  generate: 'The generation wizard. Two modes: Basic (minimal config) and Advanced (step-by-step with full control).',
-  settlements: 'Your saved settlement library. With Cartographer, group into campaigns, link as neighbours, edit, rename, and export without limit.',
+  generate: 'The form that makes a settlement, in Basic Generate or Advanced Generate.',
+  settlements: 'Your saved settlements. With Cartographer, group them into campaigns, link them as neighbours, edit, rename, and export without limit.',
   // The chair's ruling S4 (2026-11-10): each clause held by routes.js (the Realm hub: World
   // Map + Pulse + Chronicle + Pantheon) and the Guide's former World Map line.
   realm: 'The world map, with the region\'s Pulse, Chronicle and Pantheon beside it. With Cartographer, drag saved settlements onto the map to place them and toggle the relationship and supply-chain overlays.',
-  compendium: 'The reference spine: every catalog rendered live from the engine. See the deep-links below.',
+  compendium: 'How the simulator builds and runs a settlement.',
   gallery: t('gallery.pageSubtitle'),
-  'about-what-this-is': 'What this is (the trust page) and this Practical Guide.',
+  'about-what-this-is': 'What SettlementForge is, and this Guide.',
 });
 
 // THE DOSSIER'S TABS, as the dossier groups them (ABOUT-CURRENT A2, 2026-11-10).
@@ -407,7 +407,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
     ['power', 'Power', 'Government type, the leading power, the people\'s standing, political dynamics.'],
     ['defense', 'Defense', 'Walls, garrison, threat response, fortification profile.'],
     ['magic', 'Magic', null],
-    ['viability', 'Outlook', 'Economic stress analysis. What is working, what is fragile, what will break.'],
+    ['viability', 'Outlook', 'Economic stress: what is fragile and what will break.'],
   ]},
   { group: 'world', label: 'World', tabs: [
     ['npcs', 'NPCs', 'All named characters with personality, goals, secrets, and plot hooks.'],
@@ -439,7 +439,7 @@ export const SHARE_ENTRY_SENTENCES = Object.freeze([
 const SHARE_ENTRY = SHARE_ENTRY_SENTENCES.join(' ');
 
 const DOSSIER_TAB_SECTIONS = DOSSIER_TAB_GROUPS.map((g) => ({
-  heading: `Settlement Detail Tabs: ${g.label}`,
+  heading: `Dossier tabs: ${g.label}`,
   rows: g.tabs.map(([, label, desc]) => [label, desc]),
 }));
 
@@ -464,9 +464,6 @@ function Reference() {
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'Settlement Workflow', rows: [
       ['Campaigns',`With Cartographer, create named campaign folders in the ${LIBRARY} tab to group settlements together. Move settlements between campaigns using the arrow button. Export a whole campaign as PDF from its folder header.`],
-      ['Link Neighbour',`With Cartographer: in the ${LIBRARY} tab, open any saved settlement and use Link Neighbour to bidirectionally link it to another. Pick the relationship type (Trade Partner, Allied, Patron, Client, Rival, Cold War, Hostile).`],
-      ['Set as Neighbour','Tell the generator to bias a new settlement against an existing one. Opens the Create tab with the neighbour active.'],
-      ['Edit Names','With Cartographer, rename any NPC or power. Changes cascade bidirectionally to linked partners.'],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx, its private-state note; the button label is
       // SettlementDetailActions.jsx's). tests/components/aboutCurrent.test.jsx pins each
@@ -474,11 +471,11 @@ function Reference() {
       ['Share to Gallery', SHARE_ENTRY],
       ['Export PDF','Print-ready settlement briefing. Cover page, index, relationship diagram, NPC cards, and economic appendix.'],
     ]},
-    { heading: 'World Map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [
-      ['Drag to Place','Drag a saved settlement from the drawer below the map onto any location on the map. A new burg is created at that point, linked to your settlement.'],
-      ['Click for Detail',`Click any placed burg to see its linked SettlementForge data and jump to the detail view in the ${LIBRARY} tab.`],
-      ['Relationship Overlay','Toggle "Relations" to draw colored lines between linked settlements. Line color indicates relationship type.'],
-      ['Supply Chain Overlay','Toggle "Chains" to draw supply-chain routes between exporters and importers across your saved settlements.'],
+    { heading: 'The Realm\'s map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [
+      ['Place a settlement','Drag a saved settlement\'s card onto the map. A new burg is made at that point, linked to your settlement.'],
+      ['Open a placed settlement',`Click its burg to see its settlement and open it in the ${LIBRARY}.`],
+      ['Relationships','In Layers, turn on Relationships to draw colored lines between linked settlements. A line\'s color gives the relationship type.'],
+      ['Supply chains','In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements. Cartographer only.'],
     ]},
   ];
   return (
@@ -487,9 +484,8 @@ function Reference() {
       <div style={{ ...NO_BREAK, marginBottom:16 }}>
         <SubHead>Look it up in the Compendium</SubHead>
         <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.55, margin:'0 0 8px' }}>
-          Every catalog (tiers, institutions, stresses, powers, the living-world verbs) is rendered
-          live from the engine in the <a href="/compendium" style={{ color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>Compendium</a>,
-          so the reference can never drift from what the simulator actually does. Jump straight to a section:
+          Every catalog the engine uses is in the <a href="/compendium" style={{ color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>Compendium</a>.
+          Go straight to a section:
         </p>
         {COMPENDIUM_TABS.map(([tab, label, desc]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} />)}
         <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.55, margin:'8px 0 0' }}>
@@ -511,8 +507,7 @@ function Faq() {
   return (
     <div>
       <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 14px' }}>
-        Credits, billing, gallery privacy, and how the simulator relates to AI. Account-specific
-        controls (your plan, credit balance, billing portal) live on your Account page.
+        Your plan, credit balance and billing portal are on your Account page.
       </p>
       <AccountFAQ />
     </div>
