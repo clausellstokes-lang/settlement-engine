@@ -2305,6 +2305,21 @@
     "tests/store/sessionEvictionLifecycle.pin.test.js": {
       "kind": "uncovered"
     },
+    "tests/ui/authFieldFocusContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in family's typed fields leave the house focus ring in place" },
+    "tests/ui/authCrossLinkContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in and register cross-links are in the body ink and underlined" },
+    "tests/ui/authLinkBackSpellingContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in family's ways back to sign in are one sentence-case spelling" },
+    "tests/ui/confirmEmailHeadingContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the confirm-email heading follows the page's state" },
+    "tests/ui/checkoutTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the page after checkout titles itself by its state" },
+    "tests/ui/privacyDefaultWordsContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/account data states each default as the switch holds it" },
+    "tests/ui/paletteSignedOutContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the command palette offers no page a signed-out visitor cannot open" },
+    "tests/ui/staffRefusalOnwardContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the staff-only refusal ends in one link onward" },
+    "tests/ui/authLabelPlaceholderContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/no sign-in field repeats its label as its placeholder" },
+    "tests/copy/authMailedLinkNames.test.js": { "kind": "mutation", "label": "site-defects-a/the sign-in family names each mailed link once" },
+    "tests/ui/accountSubscriptionNameContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page names its subscription section one way" },
+    "tests/ui/routeTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/create is titled by its own heading" },
+    "tests/ui/accountSectionTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page is titled by the section it shows" },
+    "tests/components/routeErrorTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the route's error box titles the tab" },
+    "tests/ui/authSelectFocusContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-up question pickers leave the house focus ring in place" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },

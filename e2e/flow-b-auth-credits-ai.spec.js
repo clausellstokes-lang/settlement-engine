@@ -99,7 +99,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
   test('clicking Sign In opens the AuthModal in the signin view', async ({ page }) => {
     await openAuthModal(page);
     await expect(page.getByText('Sign in to keep your work', { exact: false })).toBeVisible();
-    await expect(page.getByPlaceholder(/Email address/i)).toBeVisible();
+    await expect(page.getByLabel('Email address', { exact: true })).toBeVisible();
   });
 
   test('AuthModal default view is signin (not signup)', async ({ page }) => {
@@ -230,7 +230,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     // interaction it exercises is the live one: fill the inline form, then work
     // the tab toggle. The subject (no console errors while interacting) is intact.
     await page.getByPlaceholder(/^Password$/).fill('test');
-    await page.getByPlaceholder(/Email address/i).fill('test@example.com');
+    await page.getByLabel('Email address', { exact: true }).fill('test@example.com');
     await page.getByRole('button', { name: /^Create Account$/ }).first().click();
     // Non-vacuity floor: prove the interaction actually moved the modal, so an
     // inert click can never make this a green over nothing.
@@ -309,7 +309,7 @@ async function readBalance(page) {
 async function liveSignIn(page) {
   await page.goto('/create');
   await openAuthModal(page);
-  await page.getByPlaceholder(/Email address/i).fill(LIVE_EMAIL);
+  await page.getByLabel('Email address', { exact: true }).fill(LIVE_EMAIL);
   await page.getByPlaceholder(/^Password$/i).fill(LIVE_PASSWORD);
   await page.getByRole('button', { name: /^Sign in$/i }).last().click();
   await expect.poll(

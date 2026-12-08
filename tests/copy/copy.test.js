@@ -177,7 +177,9 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
 describe('Tier 7.14 migration coverage', () => {
   it('exposes all account card labels', () => {
     expect(t('account.setDisplayName')).toBe('Set display name');
-    expect(t('account.subscriptionHeading')).toBe('Subscription & Credits');
+    // Section g (2026-12-06): the heading said 'Subscription & Credits' under the
+    // section list's 'Subscription'; one name now (accountSubscriptionNameContract).
+    expect(t('account.subscriptionHeading')).toBe('Subscription');
     expect(t('account.cardCurrentTier')).toBe('Current Tier');
     expect(t('account.cardCredits')).toBe('Narrative Credits');
     expect(t('account.cardSaves')).toBe('Saved Settlements');

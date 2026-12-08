@@ -221,7 +221,7 @@ export const en = Object.freeze({
     subtitle: 'Saves and every settlement size.',
     signinSubtitle: 'Sign in to keep your work: saves and every settlement size.',
     signupSubtitle: 'Create a free {tier} account to save your work and reach every settlement size.',
-    resetPageSubtitle: 'We will email you a secure link to set a new password.',
+    resetPageSubtitle: 'We will email you a reset link to set a new password.',
     discord: {
       label:       'Continue with Discord',
       placeholder: 'Coming soon. We’re finishing the OAuth review.',
@@ -287,13 +287,13 @@ export const en = Object.freeze({
     // to the request form. Formal register, no contractions (auth/security copy).
     setNew: {
       title:        'Set a new password',
-      prose:        'Choose a new password for your account. You are signed in through your recovery link.',
+      prose:        'Choose a new password for your account. You are signed in through your reset link.',
       requestProse: 'This page completes a password reset. Open it from the link in your reset email, or request a new link below.',
       newLabel:     'New password',
       confirmLabel: 'Confirm new password',
       submit:       'Set new password',
       success:      'Your password is set. Taking you to your settlements…',
-      failed:       'We could not set your password. The recovery link may have expired. Request a fresh one.',
+      failed:       'We could not set your password. The reset link may have expired. Request a new one.',
       requestLink:  'Send a reset link',
     },
     // Magic-link "check your inbox" close. {email} is interpolated; the link
@@ -311,9 +311,9 @@ export const en = Object.freeze({
       title:      'Verify your email',
       confirming: 'Confirming your email…',
       confirmed:  'Your email is confirmed. Taking you to your settlements…',
-      expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a fresh link.',
+      expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.',
       continue:   'Continue',
-      goSignIn:   'Go to Sign In',
+      goSignIn:   'Go to sign in',
       // The post-signup "check your inbox" screen now waits for the confirmation
       // link and signs the original window in automatically. These lines explain
       // that wait, calmly, with no countdown drama.
@@ -371,7 +371,7 @@ export const en = Object.freeze({
       // button is best-effort and we say so plainly.
       closeTab:    'Close this tab',
       closeNote:   'If this tab does not close, you can close it yourself.',
-      failed:      'We could not confirm this link. It may have expired. Return to sign in and request a fresh one.',
+      failed:      'We could not confirm this link. It may have expired. Return to sign in and request a new one.',
       goSignIn:    'Go to sign in',
     },
     placeholder: {
@@ -503,8 +503,9 @@ export const en = Object.freeze({
         campaign: 'inside a campaign',
       },
     },
-    // No door and no price: the admin panel is not sold, so this sentence must
-    // not read as an upgrade prompt. It says whose page it is and stops.
+    // No price: the admin panel is not sold, so this sentence must not read as an
+    // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
+    // onward to Create (the chair's ruling on P27, 2026-12-06).
     staffOnly: {
       rubric: 'Not this account',
       body:   'The developer admin panel is open to the team only. Nothing is missing from your account; this page simply is not part of it.',
@@ -1019,7 +1020,7 @@ export const en = Object.freeze({
   // ── Account page ─────────────────────────────────────────────────────────
   account: {
     setDisplayName:        'Set display name',
-    subscriptionHeading:   'Subscription & Credits',
+    subscriptionHeading:   'Subscription',
     profileHeading:        'Profile',
     cardCurrentTier:       'Current Tier',
     cardCredits:           'Narrative Credits',

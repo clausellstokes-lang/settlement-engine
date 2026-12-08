@@ -33,6 +33,7 @@ import { SINGLE_DOSSIER } from '../config/pricing.js';
 import { FREE_SAVE_LIMIT } from '../config/tierFacts.js';
 import { supportMailto } from '../copy/support.js';
 import { Funnel, EVENTS, track } from '../lib/analytics.js';
+import { setViewStateTitle } from '../lib/seo.js';
 import { flag } from '../lib/flags.js';
 import { GOLD, INK, BORDER, CARD, sans, serif_, SP, FS, swatch, GREEN, RED } from './theme.js';
 import Button from './primitives/Button.jsx';
@@ -210,6 +211,19 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
     autoDownloadedRef.current = true;
     handleDownload();
   }, [settlement, verification.status, handleDownload]);
+
+  // THE TAB SAYS WHAT THE PAGE SAYS (P6, 2026-12-06): it read "Purchase Complete"
+  // over "We couldn’t verify this dossier". Each state's own heading is its title.
+  const stateTitle = {
+    failed: 'We couldn’t verify this dossier',
+    retryable: 'Still confirming your purchase',
+    checking: 'Confirming your purchase',
+    verified: 'Your dossier is ready',
+  }[verification.status];
+  useEffect(() => {
+    setViewStateTitle('dossier-success', stateTitle);
+  }, [stateTitle]);
+  useEffect(() => () => setViewStateTitle('dossier-success', null), []);
 
   function handleKeep() {
     // The user has their PDF. Clear THIS dossier's stash (not every stash) so a

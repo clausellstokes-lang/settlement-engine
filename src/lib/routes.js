@@ -32,7 +32,8 @@ const DEFAULT_VIEW = 'generate';
 // ── The canonical table ─────────────────────────────────────────────────────
 // `view`  — internal id used by App's render switch + nav arrays.
 // `path`  — public URL.
-// `title` — document.title fragment (DEFAULT_VIEW renders bare SITE_NAME).
+// `title` — document.title fragment: the page's own heading, in its own case
+//           (P30, 2026-12-06; tests/ui/routeTitleContract.test.jsx).
 // `guard` — 'auth' (signed-in) | 'elevated' (developer/admin) | undefined.
 // `feedback` — false when route chrome must suppress the floating support widget.
 // `nav`   — top-nav metadata `{ label, order }` for the views that appear in the
@@ -41,7 +42,7 @@ const DEFAULT_VIEW = 'generate';
 //           adding/relabelling/reordering a nav tab is a one-place edit here
 //           instead of a parallel array that can silently drift.
 export const ROUTES = Object.freeze([
-  { view: 'generate',              path: '/create',                title: 'Create a Settlement',           nav: { label: 'Create',     order: 20 } },
+  { view: 'generate',              path: '/create',                title: 'Create a settlement',           nav: { label: 'Create',     order: 20 } },
   // The Welcome front door: a hero over the same generation flow as /create.
   // A bare root visit ('/') canonicalizes here for logged-out visitors (the
   // marketing CTAs); signed-in members are sent to /create — via App's front-door
@@ -150,16 +151,19 @@ export const ROUTES = Object.freeze([
   { view: 'compare-chatgpt',       path: '/compare/chatgpt',       title: 'About' },
   { view: 'compare-worldographer', path: '/compare/worldographer', title: 'About' },
   { view: 'compare-kanka',         path: '/compare/kanka',         title: 'About' },
-  { view: 'signin',                path: '/signin',                title: 'Sign In',             feedback: false },
-  { view: 'register',              path: '/register',              title: 'Create Your Account', feedback: false },
-  { view: 'reset-password',        path: '/reset-password',        title: 'Reset Password',      feedback: false },
+  // Titled by its function: its heading, "Welcome back", is a greeting, not a name (P30).
+  { view: 'signin',                path: '/signin',                title: 'Sign in',             feedback: false },
+  { view: 'register',              path: '/register',              title: 'Create your account', feedback: false },
+  { view: 'reset-password',        path: '/reset-password',        title: 'Reset your password', feedback: false },
   // The recovery-link landing: completes a forgot-password reset. The auth-
   // recovery edge function redirects its emailed link here; the page detects the
   // recovery session and shows the set-new-password form.
-  { view: 'set-new-password',      path: '/set-new-password',      title: 'Set a New Password',  feedback: false },
-  { view: 'verify-email',          path: '/verify-email',          title: 'Verify Your Email',   feedback: false },
-  { view: 'confirm-email',         path: '/confirm-email',         title: 'Email Confirmed',     feedback: false },
-  { view: 'dossier-success',       path: '/checkout/success',      title: 'Purchase Complete',   feedback: false },
+  { view: 'set-new-password',      path: '/set-new-password',      title: 'Set a new password',  feedback: false },
+  { view: 'verify-email',          path: '/verify-email',          title: 'Verify your email',   feedback: false },
+  // Titled as it opens, while the link is checked; the page names "Email confirmed"
+  // through lib/seo.js setViewStateTitle once it is (P30).
+  { view: 'confirm-email',         path: '/confirm-email',         title: 'Verify your email',   feedback: false },
+  { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase', feedback: false },
 ]);
 
 // Param routes — matched after exact paths, IN ORDER. Each declares a matcher
@@ -388,10 +392,13 @@ export function resolveLocation(location) {
   return { view: DEFAULT_VIEW, params: {}, notFound: true };
 }
 
-/** Per-route document title. DEFAULT_VIEW (home/create) gets bare SITE_NAME. */
+/**
+ * Per-route document title. Create is titled by its heading like every other page
+ * (P30, 2026-12-06: it was the bare site name); an unknown view gets SITE_NAME.
+ */
 export function titleForView(view) {
   const r = VIEW_TO_ROUTE[view];
-  if (!r || view === DEFAULT_VIEW) return SITE_NAME;
+  if (!r) return SITE_NAME;
   return `${r.title} · ${SITE_NAME}`;
 }
 

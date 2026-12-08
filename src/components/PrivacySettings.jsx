@@ -4,8 +4,8 @@
  * essential — product telemetry (default on unless DNT/opt-out). Cookieless,
  *             pseudonymous; powers funnels that tune the app.
  * research  — contribute anonymous STRUCTURAL data (no names/prose/secrets) to
- *             improve the generator. Consent model v2: ON by default (opt-OUT),
- *             one click to turn off; DNT is a hard override.
+ *             improve the generator. Consent model v3: OFF by default (opt-IN,
+ *             lib/consent.js), one click to turn on or off; DNT is a hard override.
  * market    — opt-IN (default off): include usage in aggregate anonymous market
  *             research that may be shared/licensed. Disclosed in the privacy
  *             policy (privacyPolicyParity.test.js pins policy ↔ this roster).
@@ -23,10 +23,14 @@
  * under the toggles and NOTHING reverts. A toggle that silently sprang back would be a
  * worse answer than a stale mirror.
  *
- * The research opt-out is SILENT — there is no pop-up or first-run notice. This
+ * The research choice is SILENT — there is no pop-up or first-run notice. This
  * section IS the disclosure surface: the owner's copy explains, in plain language,
  * that anonymous settlement structure is studied (never names/prose/secrets), it's
- * on by default, and it can be turned off here at any time.
+ * off by default, and it can be turned on or off here at any time.
+ *
+ * ⛔ THE WORDS FOLLOW THE STORED DEFAULT (P9, 2026-12-06). v3 turned research off
+ * by default, and this section still said "on by default" twice beside a switch
+ * drawn off; tests/ui/privacyDefaultWordsContract.test.jsx.
  */
 import { useEffect, useRef, useState } from 'react';
 import { getConsent, setConsent, dntEnabled } from '../lib/consent.js';
@@ -164,7 +168,7 @@ export default function PrivacySettings({ bare = false }) {
       )}
       <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
         Usage and settlement <em>structure</em> help improve the generator. Your private campaign
-        text, NPC secrets, and notes are never collected. Research is on by default and anonymous;
+        text, NPC secrets, and notes are never collected. Research is anonymous and off by default;
         you can change this anytime, and deleting your account erases your data.
       </p>
 
@@ -182,7 +186,7 @@ export default function PrivacySettings({ bare = false }) {
       />
       <Row
         id="research" title="You're helping improve the generator"
-        desc="SettlementForge studies the anonymous structure of settlements (tiers, counts, conditions) to make generation better. Never your names, prose, or secrets. It's on by default; you can turn it off here at any time."
+        desc="SettlementForge studies the anonymous structure of settlements (tiers, counts, conditions) to make generation better. Never your names, prose, or secrets. It's off by default; you can turn it on or off here at any time."
         on={consent.research} disabled={dnt}
         onToggle={update}
       />

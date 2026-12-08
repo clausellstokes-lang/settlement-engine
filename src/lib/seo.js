@@ -271,9 +271,40 @@ export function headForView(view, params) {
   };
 }
 
+// ⛔ THE TITLE FOLLOWS THE PAGE (P6, the sixteenth chair's site-defects lane A,
+// 2026-12-06). A route's title is fixed in the routing table, so /checkout/success
+// read "Purchase Complete" over "We couldn’t verify this dossier". A page whose head
+// depends on its own state names that state here, in its own words; App's per-route
+// pass (which runs AFTER the page's effects, and again on later renders) reads it
+// instead of the table's word, and a change while the page is open applies at once.
+// The page clears it on unmount. tests/ui/checkoutTitleContract.test.jsx.
+const stateTitles = new Map();
+let headView = null;
+
+function applyTitle(title) {
+  document.title = title;
+  upsertMeta('property', 'og:title', title);
+  upsertMeta('name', 'twitter:title', title);
+}
+
+/**
+ * Name the page's current state as its title (`null` returns it to the route's).
+ * @param {string} view the route view the page renders for
+ * @param {string|null} title the page's own heading for its state
+ */
+export function setViewStateTitle(view, title) {
+  if (title) stateTitles.set(view, title);
+  else stateTitles.delete(view);
+  if (typeof document !== 'undefined' && view === headView) {
+    applyTitle(title ? `${title} · ${SITE_NAME}` : titleForView(view));
+  }
+}
+
 export function applyDocumentHead(view, params) {
   if (typeof document === 'undefined') return;
   const h = headForView(view, params);
+  headView = view;
+  if (stateTitles.has(view)) h.title = `${stateTitles.get(view)} · ${SITE_NAME}`;
 
   // A per-entry Compendium route (/compendium/<id>) carries its OWN title / OG /
   // description — baked by the prerender and refined by CompendiumPanel's lazy
@@ -289,12 +320,10 @@ export function applyDocumentHead(view, params) {
   const entryOwned = view === 'compendium' && !!(params && (params.entry || params.section));
 
   if (!entryOwned) {
-    document.title = h.title;
+    applyTitle(h.title);
     upsertMeta('name', 'description', h.description);
     upsertMeta('property', 'og:type', h.ogType);
-    upsertMeta('property', 'og:title', h.title);
     upsertMeta('property', 'og:description', h.description);
-    upsertMeta('name', 'twitter:title', h.title);
     upsertMeta('name', 'twitter:description', h.description);
     // Image: the dynamic per-settlement card for a shared dossier, else the
     // site-default card. setSharedDossierMeta refines the alt text once named.

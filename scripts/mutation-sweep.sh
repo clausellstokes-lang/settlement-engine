@@ -163,6 +163,15 @@ MUTATED_FILES=(
   src/generators/economy/economicState.js
   src/components/new/publicProseCompose.js
   src/domain/display/printedFigures.js
+  src/components/auth/authUI.jsx
+  src/components/auth/ConfirmEmailPage.jsx
+  src/components/SingleDossierSuccessPage.jsx
+  src/components/PrivacySettings.jsx
+  src/components/CommandPalette.jsx
+  src/components/StaffOnlyPage.jsx
+  src/components/auth/AuthPanel.jsx
+  src/lib/routes.js
+  src/components/AccountPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1977,6 +1986,123 @@ check_caught "share/every snapshot the map share editor can make is stored, at p
 #      see the lane's STATE, SHARE 3's plants; restored byte-identically => 11 passed.
 perl -0pi -e 's/\{digest && <div style=\{\{ fontSize: FS\.sm, color: INK, fontStyle: \x27italic\x27, lineHeight: 1\.5 \}\}>\{digest\}<\/div>\}/{realmArcSummary && <div style={{ fontSize: FS.sm, color: INK, fontStyle: \x27italic\x27, lineHeight: 1.5 }}>{realmArcSummary}<\/div>}/' src/components/gallery/CampaignPlayerView.jsx
 check_caught "share/a map share prints a settlement by a name its page holds, or not at all, for any stored row" src/components/gallery/CampaignPlayerView.jsx "npx vitest run tests/security/mapShareStoredRowNames.test.jsx --no-file-parallelism" "A ROW STORED BEFORE THE CURE: no save id on the party link or on the gallery (the card, the opened detail, its header tabs), the panel and the stored digest each place it is printed"
+
+# SITE-DEFECTS A, P2. THE SIGN-IN FAMILY'S TYPED FIELDS DRAW THE HOUSE'S FOCUS MARK (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The Input primitive's inline `outline: none` is put back, which beats the ring in
+#      styles/a11y.css; tests/ui/authFieldFocusContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/        background: swatch\.white,\n        boxSizing: 'border-box',\n      }}\n    \/>/        background: swatch.white, outline: 'none',\n        boxSizing: 'border-box',\n      }}\n    \/>/" src/components/auth/authUI.jsx
+check_caught "site-defects-a/the sign-in family's typed fields leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authFieldFocusContract.test.jsx --no-file-parallelism" "the email field sets no inline outline of its own"
+
+# SITE-DEFECTS A, P3. ONE LINK EACH WAY BETWEEN SIGN IN AND REGISTER, IN THE BODY'S INK, UNDERLINED (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). FooterLink goes back to GOLD with no underline;
+#      tests/ui/authCrossLinkContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 3 passed; planted => 3 red, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e "s/        color: 'inherit', fontWeight: 600, textDecoration: 'underline', fontFamily: sans,/        color: GOLD, fontWeight: 600, textDecoration: 'none', fontFamily: sans,/" src/components/auth/authUI.jsx
+check_caught "site-defects-a/the sign-in and register cross-links are in the body ink and underlined" src/components/auth/authUI.jsx "npx vitest run tests/ui/authCrossLinkContract.test.jsx --no-file-parallelism" "a footer link takes the body ink and is underlined"
+
+# SITE-DEFECTS A, P23. THE SIGN-IN FAMILY'S WAYS BACK TO SIGN IN ARE ONE SPELLING, IN SENTENCE CASE (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). /verify-email's refusal goes back to "Go to Sign In";
+#      tests/ui/authLinkBackSpellingContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 3 passed; planted => 2 red, 1 passed,
+#      title_matches=1; restored byte-identically => 3 passed.
+perl -0pi -e "s/      goSignIn:   'Go to sign in',/      goSignIn:   'Go to Sign In',/" src/copy/en.js
+check_caught "site-defects-a/the sign-in family's ways back to sign in are one sentence-case spelling" src/copy/en.js "npx vitest run tests/ui/authLinkBackSpellingContract.test.jsx --no-file-parallelism" "verify and confirm offer the same words on the same refusal"
+
+# SITE-DEFECTS A, P7. THE CONFIRM-EMAIL HEADING FOLLOWS THE PAGE'S STATE (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The heading goes back to "Email confirmed" in every state;
+#      tests/ui/confirmEmailHeadingContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 3 passed; planted => 2 red, 1 passed,
+#      title_matches=1; restored byte-identically => 3 passed.
+perl -0pi -e "s/title=\{confirmed \? t\('auth\.confirm\.title'\) : t\('auth\.verify\.title'\)\}/title={t('auth.confirm.title')}/" src/components/auth/ConfirmEmailPage.jsx
+check_caught "site-defects-a/the confirm-email heading follows the page's state" src/components/auth/ConfirmEmailPage.jsx "npx vitest run tests/ui/confirmEmailHeadingContract.test.jsx --no-file-parallelism" "a link that could not be confirmed is not headed \"Email confirmed\""
+
+# SITE-DEFECTS A, P6. THE PAGE AFTER CHECKOUT TITLES ITSELF BY ITS STATE (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The page no longer names its state to lib/seo.js, so the tab keeps the routing table's word;
+#      tests/ui/checkoutTitleContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/    setViewStateTitle\('dossier-success', stateTitle\);/    void stateTitle;/" src/components/SingleDossierSuccessPage.jsx
+check_caught "site-defects-a/the page after checkout titles itself by its state" src/components/SingleDossierSuccessPage.jsx "npx vitest run tests/ui/checkoutTitleContract.test.jsx --no-file-parallelism" "a purchase that could not be verified is not titled complete"
+
+# SITE-DEFECTS A, P9. ACCOUNT › DATA STATES EACH DEFAULT AS THE SWITCH HOLDS IT (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The research row says "It's on by default" again beside the switch v3 draws off;
+#      tests/ui/privacyDefaultWordsContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/It's off by default; you can turn it on or off here at any time\./It's on by default; you can turn it off here at any time./" src/components/PrivacySettings.jsx
+check_caught "site-defects-a/account data states each default as the switch holds it" src/components/PrivacySettings.jsx "npx vitest run tests/ui/privacyDefaultWordsContract.test.jsx --no-file-parallelism" "research is off when untouched, and no line says it is on by default"
+
+# SITE-DEFECTS A, P15. THE COMMAND PALETTE OFFERS NO PAGE A SIGNED-OUT VISITOR CANNOT OPEN (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). The palette stops reading the router's 'auth' guard;
+#      tests/ui/paletteSignedOutContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed,
+#      title_matches=1; restored byte-identically => 2 passed.
+perl -0pi -e "s/    if \(r\.guard === 'auth' && !signedIn\) continue;\n//" src/components/CommandPalette.jsx
+check_caught "site-defects-a/the command palette offers no page a signed-out visitor cannot open" src/components/CommandPalette.jsx "npx vitest run tests/ui/paletteSignedOutContract.test.jsx --no-file-parallelism" "a signed-out visitor is not offered Account"
+
+# SITE-DEFECTS A, P27. THE STAFF-ONLY REFUSAL ENDS IN ONE LINK ONWARD (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The notice's link to Create is dropped, so it says whose page it is and stops;
+#      tests/ui/staffRefusalOnwardContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e 's/\n        actions=\{\(\n.*?\n        \)\}//s' src/components/StaffOnlyPage.jsx
+check_caught "site-defects-a/the staff-only refusal ends in one link onward" src/components/StaffOnlyPage.jsx "npx vitest run tests/ui/staffRefusalOnwardContract.test.jsx --no-file-parallelism" "it ends in one link onward, to Create, in the words the product prints"
+
+# SITE-DEFECTS A, SECTION G. NO SIGN-IN FIELD REPEATS ITS LABEL AS ITS PLACEHOLDER (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The email field's placeholder, "Email address" under the label "Email address", comes back;
+#      tests/ui/authLabelPlaceholderContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/<Input type=\"email\" label=\{t\('auth\.placeholder\.email'\)\} value=/<Input type=\"email\" label={t('auth.placeholder.email')} placeholder={t('auth.placeholder.email')} value=/" src/components/auth/AuthPanel.jsx
+check_caught "site-defects-a/no sign-in field repeats its label as its placeholder" src/components/auth/AuthPanel.jsx "npx vitest run tests/ui/authLabelPlaceholderContract.test.jsx --no-file-parallelism" "the signin form names each field once"
+
+# SITE-DEFECTS A, SECTION G. THE SIGN-IN FAMILY NAMES EACH MAILED LINK ONCE (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The reset page's subtitle calls the reset link a "secure link" again;
+#      tests/copy/authMailedLinkNames.test.js must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed,
+#      title_matches=1; restored byte-identically => 2 passed.
+perl -0pi -e "s/We will email you a reset link to set a new password\./We will email you a secure link to set a new password./" src/copy/en.js
+check_caught "site-defects-a/the sign-in family names each mailed link once" src/copy/en.js "npx vitest run tests/copy/authMailedLinkNames.test.js --no-file-parallelism" "every \"<kind> link\" in the auth copy is one of the three names"
+
+# SITE-DEFECTS A, SECTION G. THE ACCOUNT PAGE NAMES ITS SUBSCRIPTION SECTION ONE WAY (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The section heading goes back to "Subscription & Credits" under the list's "Subscription";
+#      tests/ui/accountSubscriptionNameContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e "s/    subscriptionHeading:   'Subscription',/    subscriptionHeading:   'Subscription & Credits',/" src/copy/en.js
+check_caught "site-defects-a/the account page names its subscription section one way" src/copy/en.js "npx vitest run tests/ui/accountSubscriptionNameContract.test.jsx --no-file-parallelism" "its heading is the word the section list prints"
+
+# SITE-DEFECTS A, P30. CREATE AND THE SIGN-IN FAMILY ARE TITLED BY THEIR OWN HEADINGS (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). Create goes back to the bare site name, and /confirm-email stops naming its
+#      confirmed state to lib/seo.js; tests/ui/routeTitleContract.test.jsx must red on each. The manifest joins one
+#      label per test file, so the sweep keeps the routing-table plant; the confirm-email plant's figures are in STATE-A.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row for both plants' figures.
+perl -0pi -e "s/  if \(!r\) return SITE_NAME;/  if (!r || view === DEFAULT_VIEW) return SITE_NAME;/" src/lib/routes.js
+check_caught "site-defects-a/create is titled by its own heading" src/lib/routes.js "npx vitest run tests/ui/routeTitleContract.test.jsx --no-file-parallelism" "the title is the heading Create prints"
+
+# SITE-DEFECTS A, P30. THE ACCOUNT PAGE IS TITLED BY THE SECTION IT SHOWS (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The page stops naming its section to lib/seo.js, so every section reads "Account" again;
+#      tests/ui/accountSectionTitleContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row.
+perl -0pi -e 's/signedIn \? `/false ? `/' src/components/AccountPage.jsx
+check_caught "site-defects-a/the account page is titled by the section it shows" src/components/AccountPage.jsx "npx vitest run tests/ui/accountSectionTitleContract.test.jsx --no-file-parallelism" "two sections are not titled alike"
+
+# SITE-DEFECTS A, P30. THE ROUTE'S ERROR BOX TITLES THE TAB (the sixteenth chair's site-defects lane A, 2026-12-06).
+#      The box stops naming itself to lib/seo.js, so the tab keeps the route's own title over the error;
+#      tests/components/routeErrorTitleContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row.
+perl -0pi -e "s/\{ setViewStateTitle\(view, ROUTE_ERROR_HEADING\); return/{ void ROUTE_ERROR_HEADING; return/" src/App.jsx
+check_caught "site-defects-a/the route's error box titles the tab" src/App.jsx "npx vitest run tests/components/routeErrorTitleContract.test.jsx --no-file-parallelism" "a page that could not be loaded is not titled as the page"
+
+# SITE-DEFECTS A, NOTE 4. THE SIGN-UP QUESTION PICKERS LEAVE THE HOUSE FOCUS RING IN PLACE (the sixteenth chair's
+#      site-defects lane A, 2026-12-06; P2's rule carried to the auth Select). The inline `outline: none` returns;
+#      tests/ui/authSelectFocusContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's note-4 row.
+perl -0pi -e "s/background: swatch\.white, color: INK,\n/background: swatch.white, color: INK, outline: 'none',\n/" src/components/auth/authUI.jsx
+check_caught "site-defects-a/the sign-up question pickers leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authSelectFocusContract.test.jsx --no-file-parallelism" "each question picker takes focus with no inline outline of its own"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
