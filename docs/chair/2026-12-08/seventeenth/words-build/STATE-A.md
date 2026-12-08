@@ -23,18 +23,25 @@ Compendium (not "My Custom Content"); Create; the Gallery and the public frames 
 ## Progress
 
 RULED-1 BUILT on all five pages (commits d68591937d landing, 6b4ce827d1 Pricing, 582d31c1f7 Create, 7448d1ce84
-Compendium, 5e7d0d50e2 Gallery, 8841a2c3c8 two new negative pins anchored). Gates after each, CONFIRMED (executed): the
-pages' own tests and the named suites; the only reds are the base's own (`voiceMechanics` 2 tests, C's file;
-`negativeAssertionAnchor.walker`, the same five files as at the base, none of mine).
+Compendium, 5e7d0d50e2 Gallery, 8841a2c3c8 two new negative pins anchored). RULED-4 BUILT but PR1 and PR5 (4b1b8b6191
+landing, 232e80967d Pricing and buying, f398813dc4 Gallery, 834651fec0 Compendium). RULED-9 BUILT (585c7c7680). The
+kill list's rgba ceiling lowered 158 to 157 (046559aed3): L9's cut paragraph carried the one rgba that left `src`.
 
-NEXT: RULED-4 (Pricing's terms, the landing's three pledges, the Gallery, the Compendium's registry), then RULED-9
-(EA1, EA2), then the join (COMMON-REBUILD point 11), the proof, the close.
+Gates after each commit, CONFIRMED (executed): each page's own tests, every test found to read a changed file or quote a
+changed line, `tests/copy` whole, the three lint walkers, `negativeAssertionAnchor.walker`, the door tables' tests and
+`doorSites.walker`, `deepCraftKillList`, `contrast`, `prerenderRoutes`, `metaShell`, `sitemap`. The only reds are the
+base's own, by name: `voiceMechanics` 2 tests (`CampaignStatePanel.jsx`, C's); `negativeAssertionAnchor.walker`, the same
+five files as at the base, none of mine.
+
+NEXT: the chair's answers on PR1, PR5 and L4; then the join (COMMON-REBUILD point 11), the proof, the close.
 
 ## Asked of the chair, waiting
 
 1. PR1 (RULED-5 section 7's condition): the $2.99 purchase delivers a PDF only (`src/config/pricing.js:320`;
    `BuyThisDossier.jsx:229`), so "export bundle" says more than the code; and PR1 would repeat the bundle's lead. PR1 HELD.
-2. L4: "dial" has no definition in the code; the count is asked. L4 HELD; L5 keeps "Pick a size and forge." at the head
+2. PR5 (asked 17:5x UTC): the sentence it cuts is DOORS 16's one withheld FAQ sentence (`PricingBands.jsx`
+   `CLOSED_FAQ_SENTENCES`, `sellingDoors.test.jsx:125-170`); and its last sentence says "export bundle" as PR1. PR5 HELD.
+3. L4: "dial" has no definition in the code; the count is asked. L4 HELD; L5 keeps "Pick a size and forge." at the head
    of its body so that the sentence is not lost until L4 moves it.
 
 ## THE OWNER'S LIST: every line changed, old beside new (his veto; name the row)
@@ -67,6 +74,25 @@ NEXT: RULED-4 (Pricing's terms, the landing's three pledges, the Gallery, the Co
 | Gallery, the lead | G1 | Settlements other DMs have shared. Browse for inspiration; click a tile to read the full dossier. | Settlements other DMs have shared. Click a tile to read its dossier. |
 | Gallery, the reactions | G2 | A world worth walking; Finely wrought; Steeped in history; I'd run a campaign here; The map speaks; True to life | Worth exploring; Well made; Good history; I'd run a campaign here; Good map; Believable |
 | (no page; unread key) | B4 | gallery.antiAi: Every dossier in the gallery was simulated, not AI-generated. ... | the key cut |
+| Landing, The voice | LN1 | ... Right is the same three facts for the table. The Narrative Layer never invents facts. Everything it needs is already in the brief. | ... Right is the same three facts for the table. Everything it needs is already in the brief. (NOTE FOR THE OWNER: "it" now leans on "the table"; the ruling cut only the one sentence) |
+| Landing, Set out's Surveyor card | RULED-4 3 | ... proposes edits for you to approve. It never writes canon. Bring your own key. | ... proposes edits for you to approve. Bring your own key. |
+| Landing, Founder card (prints nowhere while the tier is by invitation) | HC12 | {seats} chairs in the Founders’ Hall, given and never sold. Everything Cartographer runs, for as long as SettlementForge runs. | {seats} chairs in the Founders’ Hall, given by invitation. The paid Cartographer tier’s features, with no renewal. |
+| Landing, the Narrate notice | DS5 | The Narrative Layer reads a town that already exists; it never invents one. Forge a settlement first, ... | The Narrative Layer reads a town that already exists. Forge a settlement first, ... |
+| Pricing, the packs' note; the question "Do credits expire?"; the purchase modal | PR2, PU1 | Purchased credits never expire. / Purchased pack credits never expire. Monthly Cartographer credits arrive with each cycle. / Payments processed securely by Stripe. Credits never expire. | Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with. (the modal: "Payments are processed by Stripe." before it) |
+| Pricing, the packs' header | PR2 (G3) | ... Buy in bulk for a deeper discount. Purchased credits never expire. | ... Buy in bulk for a deeper discount. Credits bought in a pack do not expire. |
+| Pricing, the task menu; the question "What if an AI task fails?" | PR3 | You are never charged for a failed task. A run that produces nothing refunds its credits automatically. / A run that produces nothing refunds its credits automatically. If the core generation succeeds ... | A task that fails refunds its credits automatically. / the same, then the second sentence kept (traced: `supabase/functions/generate-narrative/refundPolicy.ts:13-15`) |
+| Pricing, the Founder Charter | HC8, HC9 | Everything Cartographer runs, for as long as SettlementForge runs. {seats} chairs, all by invitation. / A chair is given, never sold. | The paid Cartographer tier’s features, with no renewal. {seats} chairs, given by invitation. / The chairs are not for sale. |
+| Pricing, the Founder tile (unprinted path kept in step) | HC9, HC10 | A chair is a place in the credits, for as long as SettlementForge runs. / Thirty chairs, given by invitation and never sold. | A chair is a place in the credits. / 30 chairs, given by invitation. (the figure from `FOUNDER_SEAT_CAP`) |
+| Pricing, the question "Can I buy a Founder chair?" | HC11 | No. The {seats} chairs of the Founders’ Hall are given by invitation and have never been for sale. A chair is a place in the credits for as long as SettlementForge runs; you can ask for one by letter in the Hall. | A place in the credits and the paid Cartographer tier’s features, with no renewal. The Founders’ Hall holds {seats} chairs. They are given by invitation and are not for sale. You can ask for one by letter in the Hall. (FQ9's words, as HC11 rules) |
+| Founder tier lines (print nowhere while by invitation; two are closed-line keys, moved with their words) | HC10, HC13, HC14 | Thirty chairs in the credits, for as long as SettlementForge runs.; The whole living simulation, for as long as SettlementForge runs. By invitation.; For DMs running living regions. A place in the credits, for as long as SettlementForge runs.; Thirty chairs in the Founders’ Hall, given by invitation and never sold.; Everything in Cartographer, forever (two lists) | the same less the pledge: ... in the credits.; The whole living simulation. By invitation.; ... A place in the credits.; ... given by invitation.; Everything in Cartographer, with no renewal |
+| The pricing moment card "The Hall should know your name." | HC13 | ... The Founders’ Hall keeps thirty chairs, given by invitation and never sold. Ask for one by letter. | ... given by invitation. Ask for one by letter. |
+| Pricing, the Free tier | G7 | Free / forever; Any size, free forever. See if a session a week calls for more. | Free (no sub-line); Any size, free. See if a session a week calls for more. |
+| Gallery, empty | GL1 | Be the first to publish one. Every shared dossier becomes a permanent page anyone can find. | Be the first to publish one. A shared dossier gets its own page that anyone can find. |
+| Gallery, your own listing | GD1 | ... or remove it from the gallery. The public dossier always reflects your current saved settlement. | ... or remove it from the gallery. (cut: a snapshot share shows the copy frozen at export, `src/lib/gallery.js:888-903`) |
+| Compendium, the operation registry | CP2 | ... It is the proof behind the covenant: canon changes flow only through these named operations, each carrying the receipt it leaves and whether it can be undone. | ... Each shows its class and whether it can be undone. Show keys adds its scope and the receipt it leaves. |
+| Compendium, the canon class | CP3 | writes to your world’s canon (the receipt-bearing, undoable core) | writes to your world’s canon |
+| Compendium, the registry's note | CP1 | ... operations. Read, propose, write: the model narrates, it never decides. | ... operations. Read, propose, write. |
+| Landing tier strip; Pricing's Surveyor band | EA1, EA2 | AI · early access | AI |
 
 ## NOT BUILT, LISTED
 
@@ -79,6 +105,29 @@ NEXT: RULED-4 (Pricing's terms, the landing's three pledges, the Gallery, the Co
 | RULED-1 P3, P4 | superseded by RULED-9 EA2 and RULED-4 PR1 |
 | RULED-1 G3, G6 | the sample's lines: the product's card prints "Town / 2.4k Pop / River" (`GalleryCard.jsx:169`, no mid dot) and has no "Filters: ..." line |
 | RULED-1 G5 | the footer: WORDS-BUILD C's |
+| RULED-4 PR1 | held: asked (what the purchase delivers) |
+| RULED-4 PR5 | held: asked (DOORS 16's withheld sentence; "export bundle") |
+| RULED-4 GL2 | DOOR: `WorldSectionToggles.jsx` is mounted only by `MapShareEditor.jsx` and `CampaignWorldView.jsx` (Maps, Campaigns) |
+| RULED-4 G3's `purchase.subtitle` (`en.js`, "Purchased credits never expire and apply to every ...") | no component reads the key (`PurchaseModal.jsx` reads `purchase.title`, `packsHeading`, `failureMessage`); not changed, listed |
+| RULED-9 H1, H2 | the hero's "Early access" and the Kickstarter line: his; nothing built until he gives the link |
+| RULED-9 EA4, EA5 | print nowhere; his fact whether a founder was shown the perk |
+| T-23 landingProseGrounding | STANDING ALREADY: green at this base; wave 0 (SITE-DEFECTS C, P40) re-grounded `realm.body2` on the third join's timeline. Old (before wave 0): Uathach O'Neill and the broken trade routes at week twelve; now: "... then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets." The owner's veto stands on that line as on every other |
 | RULED-1 C1's other copies | the site description (`seo.js`) and the Guide: other seats' |
 
 SERVER TEXT: none so far. The reaction labels' old names also stand in a comment of `supabase/migrations/145_gallery_reactions.sql:15-17` (a comment, not printed; no file under `supabase/` is touched).
+
+## THE PINS MOVED WITH THEIR LINES (each in its line's commit)
+
+`tests/ui/homeLanding.test.jsx` (the hero's h1, the five stop labels); `tests/components/pinnedFooter.test.jsx:296` (the
+hero's presence control); `tests/components/createHeadersOnPlates.test.jsx` (Founding Worlds' lead, Create's section
+labels, the closeout); `tests/copy/landingClaimsParity.test.js` (the same-seed line; the never-invents arm now holds
+the line's absence and the grounding layer); `tests/copy/landingProseGrounding.test.js` (the closer's span arm holds
+that no span line came back; the retired keys' anchors moved to `waypoint`); `tests/copy/copy.test.js` (the hero.antiAi
+arm holds the key's absence); `tests/ui/wizardEmptyState.proofPair.test.jsx`; `tests/components/wizardCloseout.test.jsx`;
+`tests/components/layeredConfigurationPanel.test.jsx`; `tests/components/silentRefusalSurfaces.test.jsx`;
+`tests/data/galleryReactionVocab.test.js` (the six labels; keys unchanged); `tests/components/lockedPriceSlots.census.test.js`
+(the Free slot's sub-line, now none); `tests/ui/pricingPageBands.test.jsx:118` ("by invitation" once in the band);
+`e2e/flow-a-generate-save-export.spec.js:94-95`; `e2e/landing-realm-capture.spec.js:298` (the note's writer).
+Registers: `scripts/lib/style-law-scan.mjs` (the cut `gallery.antiAi` allow entry); `src/components/pricing/closedLines.js`
+(two keys follow their words); `tests/design/deepCraftKillList.test.js` rgbaLiterals 158 to 157.
+Not moved, read: `tests/build/prerenderRoutes.test.js:46,49` quotes C1's old line as the SITE DESCRIPTION (C's), unchanged.
