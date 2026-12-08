@@ -49,6 +49,39 @@ it moves), so each power answers to the face the page at rest prints. Nothing st
 | plant #169: the full share's face positions left to the number rule (the `withFacePositions` line removed) | (F) red 32, the witness red 14 of 14; (V) green; restored, sha256 equal | CONFIRMED |
 | plant #170: the veiled projection's strip removed (the return line as at the base) | (V) red 346; the two (F) arms green; restored, sha256 equal | CONFIRMED |
 
+### (v) THE GATES OF 7a (each through `sh scripts/gate-tail.sh`, each to its own file; written 2026-12-08 20:55 UTC)
+| gate | this tip (a9029907c7's src) | the reds | red at f1c9f785c9 too? | word |
+|---|---|---|---|---|
+| `tests/security/powerFaceOnShare.test.jsx` | 3 passed | none | (red there, 3 of 3: part ii) | CONFIRMED |
+| every existing test file importing `display/publicSafe` or `display/printedFigures` (127 files, by name in three runs) | 124 files passed; 2,427 tests passed, 3 red | `personRenameReachesSentences` (K12-S1), `ruinFilterRoster.walker` (119 against 118), `writerReach.walker` (the surfaceReach round trip) | yes, the same 3, the same figures | CONFIRMED |
+| the anchor walker (`negativeAssertionAnchor.walker`) | 2 red, the same two offenders as the base; neither new file named | | yes, the same 2 | CONFIRMED |
+| the sovereignty walkers (`sovereigntyLightingContract.walker`, `sovereigntyKindPools.walker`) | 1 red: the estate's file count, 4049 against its stated 3996 | | yes: 4047 there | CONFIRMED |
+- THE ESTATE'S FILE COUNT, NAMED, NOT RE-RECORDED: 4047 at f1c9f785c9, 4049 here (the two files this unit adds:
+  `tests/security/powerFaceOnShare.test.jsx`, `tests/helpers/dmEditedRecords.js`); the stated figure 3996 is the owner's to sign.
+THE PAGES (the mended harness, `FIGCMP_EDITED=1 FIGCMP_PER_TIER=10`, f1c9f785c9 beside this tip, each tree whole): 6,840 pages
+compared (60 births, each as born and as its owner edits it; at rest unstamped, stamped, and the full share in its page's view;
+19 tabs); 4 moved, each the Power tab of the full share of a record its owner edited (expected): the line the owner's page
+prints in place of a renamed power's people now prints there. No other page moved; no page threw on either tree.
+
+### (iv) 7b: FIGURES 9 STOP 7b (written 2026-12-08 20:55 UTC)
+With 7a's ruled form in place, the records the owner edited carry no number inside a kept key that the number rule should
+remove: the face's positions ride the full share by ruling and leave the veiled record before the rule. Built in scratch (not
+committed): the arm of the number rule (`playersRowsCarryOnlyPrintedShare`, "every players' record the re-take returns ...")
+reading the edited records of `helpers/dmEditedRecords.js` beside its corpus, the face's positions spared as no figure: green at
+this tip; plant #171 (`out[k] = withoutNumbers(x)` to `out[k] = x`, in `rowsWithShares`): GREEN (CONFIRMED), restored, sha256
+equal. So the unit as written cannot red at the tip. Sent to the chair with the measure: a corpus that carries the fault needs
+rows holding a figure inside a kept key (option (a)), or another form. Nothing of 7b is committed; the next step waits on the
+chair's ruling.
+
+### What changed, file by file (FIGURES 9)
+- `src/domain/display/printedFigures.js`: `withFacePositions`, read by `rowsWithShares` for `kind`; the header's sentence.
+- `src/domain/display/publicSafe.js`: `publicVeiledRecordOf`'s return line reads `withoutOwnerFace`, appended at the end.
+- `tests/security/powerFaceOnShare.test.jsx` (new), `tests/helpers/dmEditedRecords.js` (new).
+- `docs/chair/2026-12-04/fifteenth/figures/harness/{harness.jsx,README.md}`: edited records, the full share in its page's view.
+### THE NEXT STEP
+The chair's ruling on 7b; then 7b's arm (its plant #171 red at the tip), its gate (the pin file by name), and the close.
+Plants used: #169, #170, #171. To resume the pages: README above, `FIGCMP_EDITED=1 FIGCMP_PER_TIER=10`.
+
 ## FIGURES 8: UNIT 6, PARTS 1-4 (`kind` MEASURED; THE GUARD'S ARM; THE GATES; THE PLANTS), from 5d927449cb on 2026-12-06 (opened 2026-12-06 21:17 UTC)
 **FIGURES UNIT 6 BUILT** (written 2026-12-06 23:13 UTC): parts 1-4 done; no code changed by this seat.
 HEAD taken: 5d927449cb6c (the lane's tip, FIGURES 7's STOP 6e-id), fast-forwarded from the local 71d10e28a8.
