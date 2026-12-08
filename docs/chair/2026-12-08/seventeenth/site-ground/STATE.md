@@ -449,3 +449,20 @@ width, rows 760 to 850). Those are the same count on both pages. The scroll butt
 the bar is the shell's; neither is this lane's, and both are seen only with background graphics on. On the base the
 painting prints (38 % of main at 1440). A printed Terms page is 3 sheets (base 2) from a wide window, 5 (base 3) from a
 phone: the larger type. Not a finding against the three; said for the owner.
+
+### (iv) THE PICTURES, AND THE CLOSE OF SITE-GROUND 3
+
+Pictures: commit 5455f30c52 (14 JPEG viewports, q70, each under 200 KB: Terms and Privacy at 1440 as separate before and
+after files, at 390 side by side, top and one middle screen each; `/refunds` at both widths, tip only), sent to the
+chair. Removed in this lane's closing commit; the README stays in `pictures/` with the sha and the command that shows
+them. CONFIRMED at 2026-12-08 20:04 UTC on the closing tree: the five legal tests, 5 files, 25/25 green (no product
+file changed by this seat).
+
+FOR THE CHAIR'S RULING (from (i)): (a) Terms is 5.1 screens against the sample's 4.1 at 1440; (b) 43 characters to a
+line at 390 against 40; (c) the header strip differs from the base by 3,329 px at 1440 and 835 at 390 (asked equal),
+cause unverified; the footer at 1440 equal only PLAUSIBLY (a sub-pixel offset defeats a straight comparison).
+
+STILL LEFT ON THE LANE (not in this seat's unit; from "WHAT IS LEFT" above): item 3's scroll cost (`scrollCost.mjs`,
+base beside tip, `--runs 3`, STOP if dropped frames pass twice the base's worst); item 5, the gates of part 3 by name
+(the 15, `tools/gates.txt`, `prerenderRoutes`, `metaShell`, `sitemap`, `firstPaintNonJs`) and one production build's
+sizes for the owner; item 6, COMMON-REBUILD 11 (merge `lane/fourth-join-2026-12-06`'s tip, gates again).

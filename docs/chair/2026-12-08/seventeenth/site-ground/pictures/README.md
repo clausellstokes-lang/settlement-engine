@@ -19,6 +19,7 @@ stand side by side in one file, Before on the left. JPEG at quality 70.
 
 No word changes between Before and After: the printed text of each page has the same fingerprint on both builds.
 
-These pictures are removed from the branch in the commit after the one that adds them (the release line does not carry
-pictures). To see them again: `git show <sha>:docs/chair/2026-12-08/seventeenth/site-ground/pictures/<file>`, where
-`<sha>` is the commit that added them, recorded in the lane's STATE.
+THE PICTURES ARE NO LONGER ON THE BRANCH (the release line does not carry pictures). They were added by commit
+5455f30c520208a250f5429571fc05b42336874f and removed in the next commit that touches this folder. To see one:
+`git show 5455f30c52:docs/chair/2026-12-08/seventeenth/site-ground/pictures/<file> > <file>`, or all of them:
+`git restore --source 5455f30c52 --worktree -- docs/chair/2026-12-08/seventeenth/site-ground/pictures/` in a scratch checkout.
