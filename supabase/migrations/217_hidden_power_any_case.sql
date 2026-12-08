@@ -33,6 +33,13 @@
 --     pattern ANY_REF_PATTERN) whose id is not the id of an entity the served record keeps. The root pass rewrites such a
 --     token to its display half after the rows it drops have left and before the mask (the display half is then masked as
 --     text); a token whose id the record keeps is served whole, so its link still resolves. One rule on both sides.
+--   (10; SERVER-VEIL 13) A CAPTURED HIDDEN POWER'S MINTED IDS NAME NO HIDDEN POWER: an id a capture mints (its history
+--     line's and its news line's, worldPulse/factionCapture.js) is served with its faction's stable part read
+--     'an_unseen_interest' where that part is a hidden power's; every other string whose whole value is such an id takes
+--     the same new id, so every reference still joins; and a maker's hide of an event card named from a hidden power's
+--     name names the card the served page mints from the served name. An id is parsed whole by its grammar and a string
+--     is compared whole: no part of a string that is not parsed moves, and no key moves. A record that hides nothing, or
+--     holds no such id, is served as before.
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -100,6 +107,14 @@
 --   The client twin: src/domain/display/publicSafe.js :: CASE_FOLD, foldCase, maskText, hiddenPowerNamesOf,
 --   maskChronicleHiddenNames, publicVeilPass (the same table, the same order, the same phrase), each power's name by
 --   src/domain/factionRefs.js :: factionDisplayNameOf, and each reference to a power by the same (powerRefName).
+--   (10) public._gallery_stable_part(text) (worldPulse/stablePart.js :: stablePart's twin); public._gallery_unseen_capture_id(
+--       text, text[]) (one id parsed whole); public._gallery_unseen_capture_ids(jsonb, text[]) (a value's ids, called last in
+--       (6)'s root and at the end of (5)); public._gallery_unseen_veil_addresses(jsonb, jsonb) (a maker's hides). NEW, closed
+--       to every client role. Client twin: src/domain/display/unseenCaptureIds.js, called by publicSafe.js :: publicVeilPass
+--       after its mask and at the end of maskChronicleHiddenNames.
+--   (11) public.get_gallery_dossier: 216's body but for its overrides column; public._party_link_served: 215's body but
+--       for the overrides it serves: each passed through (10)'s _gallery_unseen_veil_addresses with the record served
+--       (none where the maker shares the DM's whole record). Their grants stand.
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -114,6 +129,9 @@
 --   drop function if exists public._gallery_kept_entity_ids(jsonb); drop function if exists public._gallery_entity_text(jsonb, text[]);
 --   drop function if exists public._gallery_entity_slug(text); and re-apply 147's body of _gallery_public_tile_rows verbatim
 --   (with 212's revoke).
+--   (10), (11): re-apply 216's body of get_gallery_dossier and 215's body of _party_link_served verbatim, then drop
+--   function if exists public._gallery_unseen_veil_addresses(jsonb, jsonb), public._gallery_unseen_capture_ids(jsonb, text[]),
+--   public._gallery_unseen_capture_id(text, text[]), public._gallery_stable_part(text) (after the bodies above that call them).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 --   (8) and (9): none (a revoke stands; no client calls them), and do NOT revoke (8)'s grant on reversal: on a hosted project the same grant stood before this file by the
 --   default privileges, and a revoke would refuse every owner's save of a map.
@@ -125,6 +143,8 @@
 --   tests/security/servedVeilHelperGrants.pglite.test.js (K: the direct calls as a visitor and as a signed-in user).
 --   tests/security/servedRefsKept.pglite.test.js (H: the narrated share's roads; the pattern, the slug, the kept ids and
 --   the rewrite, client against chain).
+--   tests/security/capturedHiddenPowerIds.pglite.test.jsx ((10), (11): the roads, the production door, the maker's row, the
+--   hard names against the chain without (10), and the twin).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
