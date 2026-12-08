@@ -1018,3 +1018,27 @@ BUILT: unit 1 (ad2317595). LEFT, IN ORDER: unit 2 (b) and (d); unit 3 (the four 
 `writerReach`, `playerFilesAtRest`, `pdfCureIncomeMixServed`; each alone at the tip and at the merge-base with
 origin/lane/fourth-join-2026-12-06; `playerFilesAtRest` red by ruling). TO RESUME: `npm ci`; fetch this branch; the
 particulars of unit 2 from the chair; then build 2(b) red first as above.
+
+# SERVER-VEIL 12 (seat of the seventeenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over 4696875222d1a28ccada9cccaf191c39b2efa201, CONFIRMED by `git rev-parse HEAD`; opened 2026-12-08 22:10 UTC)
+
+The sections above stand as written. Units by the chair's prompt: 2(b), the cure; then unit 3, the four reds. Its
+particulars are by message only (rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## UNIT 2(b): STOP, NOT STARTED (written 2026-12-08 22:18 UTC)
+- THE MEASURE REPEATED at the take-over (CONFIRMED; the chair's scratch script, not pushed): the counts the chair holds,
+  reproduced exactly; sent by message.
+- CONDITION (b), SETTLED (CONFIRMED, sent by message): a maker's hide of an ordinary event card hides that card's depth on
+  the gallery road and the party link, through the page's own door; the card stays at its identity floor, as the veil's
+  design states (existence is public). The map member page takes the default veil, by design. Nothing of the base's to cure.
+- CONDITION (d), BY READING (PLAUSIBLE): the cost is named to the chair by message, for the chair's ruling; the arm that
+  executes it is the successor's.
+- THE CURE: designed, NOT built; the build sheet is with the chair by message. The guarantee it is to build, as a pushed file
+  may say it: no leaf and no key of a served record carries a hidden entity's name, its slug or the stable part of its name.
+- the mask's bounds: for the owner.
+
+## SERVER-VEIL 12 CLOSES: STOP 2(b) (written 2026-12-08 22:18 UTC)
+BUILT: nothing in code; this section. LEFT, IN ORDER: unit 2(b) (the build sheet from the chair; red first; conditions (a)
+to (f)); unit 3 (the four other reds at the base: `ruinFilterRoster`, `writerReach`, `playerFilesAtRest`,
+`pdfCureIncomeMixServed`; each alone at the tip and at the merge-base with origin/lane/fourth-join-2026-12-06;
+`playerFilesAtRest` red by ruling). TO RESUME: `npm ci`; fetch this branch (fast-forward the local checkout to it); the
+particulars of unit 2 from the chair.
