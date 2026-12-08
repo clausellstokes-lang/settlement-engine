@@ -213,3 +213,46 @@ k38		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed doo
 k39		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
 k48		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
 k49		SKIP						The buying dialog, a HAND row; k48, k49 (A15) behind a closed door				
+PAGE		The Gallery						The Gallery at /gallery and a town’s page in it; then the Share panel on a town’s own page, where its maker lists it in the Gallery or gives players a link. The Guide repeats two of these lines; each is said in its row.				
+HAND		The Gallery	the line under the Gallery’s heading	G1			wave 1	The Guide prints the same line as its description of the Gallery, changed with it.	1		key:en.js:en.gallery.pageSubtitle	key:en.js:en.gallery.pageSubtitle
+HAND		The Gallery	the filters beside the tiles, the heading of the size filter	S5			wave 1		2		Tier	Size
+HAND		The Gallery	the text when the Gallery has no settlement to show and no filter is set	GL1			wave 1		3		key:en.js:en.gallery.emptyBody	key:en.js:en.gallery.emptyBody
+HAND		The Gallery	a town’s page in the Gallery: the first of the six reaction buttons	G2			wave 1	Each reaction also prints on a tile when the town has had it.	4		A world worth walking	Worth exploring
+HAND		The Gallery	the second reaction button	G2			wave 1		5		Finely wrought	Well made
+HAND		The Gallery	the third reaction button	G2			wave 1		6		Steeped in history	Good history
+HAND		The Gallery	the fifth reaction button	G2			wave 1	The fourth, “I'd run a campaign here”, is the same at both commits.	7		The map speaks	Good map
+HAND		The Gallery	the sixth reaction button	G2			wave 1		8		True to life	Believable
+HAND		The Gallery	a visitor’s own town in the Gallery: the line at the top of its page, its last sentence	GD1		CUT	wave 1	The line now ends “… or remove it from the gallery.”	9		The public dossier always reflects your current saved settlement.	
+HAND		The Gallery	a town’s Share panel: the grey italic line under its buttons (it begins “Public dossiers appear in the gallery.”), its last sentence	N2			wave 1		10		A town can be listed in the gallery and have an unlisted link at the same time.	A settlement can be listed in the gallery and have an unlisted link at the same time.
+HAND		The Gallery	the Share panel: the line that begins “Your settlement's event chronicle (event titles and summaries) is publicly visible on the gallery page.”, its last sentence	N2			wave 1		11		A town can be listed in the gallery and have an unlisted link at the same time.	A settlement can be listed in the gallery and have an unlisted link at the same time.
+HAND		The Gallery	the Guide, the entry “Share to Gallery”, its last sentence	N2			wave 1		12		A town can be listed in the gallery and have an unlisted link at the same time.	A settlement can be listed in the gallery and have an unlisted link at the same time.
+HAND		The Gallery	the Share panel: the line beside “Allow others to import this settlement”, its last sentence (not on a live page)	N3			wave 1	The sentence before it, “An import copies the public dossier as the server sends it, which still includes what you hide from visitors.”, is the same at both commits.	13		It copies the town as it is today, not the frozen copy.	It copies the settlement as it is today, not the frozen copy.
+HAND		The Gallery	the Share panel while a players’ link is active: the italic line under its buttons, its second and third sentences	N4			wave 1	The line begins “Only people with this exact link can open it.”, the same at both commits.	14		It stays the same for as long as this settlement exists and shows the town as it changes. Listing the town in the gallery neither ends nor changes it.	It stays the same for as long as this settlement exists and shows the settlement as it changes. Listing it in the gallery neither ends nor changes it.
+k33		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k34		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k44		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k45		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k46		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k47		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k62		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k63		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k64		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k65		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k66		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k67		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k68		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k139		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k140		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k141		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k142		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k143		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k144		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k249		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k250		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k251		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k252		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k253		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k254		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k255		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k256		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				
+k257		SKIP						The Gallery, a HAND row; k141, k142 (B4) printed nowhere				

@@ -5,6 +5,7 @@ Compares: e5ce0621e7 (the commit lane A was cut from) with ddcfaff3d5 (lane A’
 The landing: 20 rows: 17 changed, 3 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 283 before, 229 after.
 Create: 46 rows: 43 changed, 3 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 363 before, 326 after.
 The buying dialog: 3 rows: 2 changed, 1 new, 0 moved. Printed words: the builder did not measure the dialog; the words of these rows are 8 before, 27 after.
+The Gallery: 14 rows: 13 changed, 1 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 149 before, 130 after.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-A-CUTS.md under the same id.
 
@@ -370,6 +371,85 @@ The same line, a third sentence (with the row above)
 NEW: “Monthly Cartographer credits last until the end of the billing period they came with.”
 NEW · PR2, PU1 · wave 1
 
+## The Gallery
+
+The Gallery at /gallery and a town’s page in it; then the Share panel on a town’s own page, where its maker lists it in the Gallery or gives players a link. The Guide repeats two of these lines; each is said in its row.
+
+The line under the Gallery’s heading
+OLD: “Settlements other DMs have shared. Browse for inspiration; click a tile to read the full dossier.”
+NEW: “Settlements other DMs have shared. Click a tile to read its dossier.”
+The Guide prints the same line as its description of the Gallery, changed with it.
+CHANGED · G1 · wave 1
+
+The filters beside the tiles, the heading of the size filter
+OLD: “Tier”
+NEW: “Size”
+CHANGED · S5 · wave 1
+
+The text when the Gallery has no settlement to show and no filter is set
+OLD: “Be the first to publish one. Every shared dossier becomes a permanent page anyone can find.”
+NEW: “Be the first to publish one. A shared dossier gets its own page that anyone can find.”
+CHANGED · GL1 · wave 1
+
+A town’s page in the Gallery: the first of the six reaction buttons
+OLD: “A world worth walking”
+NEW: “Worth exploring”
+Each reaction also prints on a tile when the town has had it.
+CHANGED · G2 · wave 1
+
+The second reaction button
+OLD: “Finely wrought”
+NEW: “Well made”
+CHANGED · G2 · wave 1
+
+The third reaction button
+OLD: “Steeped in history”
+NEW: “Good history”
+CHANGED · G2 · wave 1
+
+The fifth reaction button
+OLD: “The map speaks”
+NEW: “Good map”
+The fourth, “I'd run a campaign here”, is the same at both commits.
+CHANGED · G2 · wave 1
+
+The sixth reaction button
+OLD: “True to life”
+NEW: “Believable”
+CHANGED · G2 · wave 1
+
+A visitor’s own town in the Gallery: the line at the top of its page, its last sentence
+OLD: “The public dossier always reflects your current saved settlement.”
+The line now ends “… or remove it from the gallery.”
+CUT · GD1 · wave 1
+
+A town’s Share panel: the grey italic line under its buttons (it begins “Public dossiers appear in the gallery.”), its last sentence
+OLD: “A town can be listed in the gallery and have an unlisted link at the same time.”
+NEW: “A settlement can be listed in the gallery and have an unlisted link at the same time.”
+CHANGED · N2 · wave 1
+
+The Share panel: the line that begins “Your settlement's event chronicle (event titles and summaries) is publicly visible on the gallery page.”, its last sentence
+OLD: “A town can be listed in the gallery and have an unlisted link at the same time.”
+NEW: “A settlement can be listed in the gallery and have an unlisted link at the same time.”
+CHANGED · N2 · wave 1
+
+The Guide, the entry “Share to Gallery”, its last sentence
+OLD: “A town can be listed in the gallery and have an unlisted link at the same time.”
+NEW: “A settlement can be listed in the gallery and have an unlisted link at the same time.”
+CHANGED · N2 · wave 1
+
+The Share panel: the line beside “Allow others to import this settlement”, its last sentence (not on a live page)
+OLD: “It copies the town as it is today, not the frozen copy.”
+NEW: “It copies the settlement as it is today, not the frozen copy.”
+The sentence before it, “An import copies the public dossier as the server sends it, which still includes what you hide from visitors.”, is the same at both commits.
+CHANGED · N3 · wave 1
+
+The Share panel while a players’ link is active: the italic line under its buttons, its second and third sentences
+OLD: “It stays the same for as long as this settlement exists and shows the town as it changes. Listing the town in the gallery neither ends nor changes it.”
+NEW: “It stays the same for as long as this settlement exists and shows the settlement as it changes. Listing it in the gallery neither ends nor changes it.”
+The line begins “Only people with this exact link can open it.”, the same at both commits.
+CHANGED · N4 · wave 1
+
 ## Ruled and not yet built (the landing)
 
 H1, H2 (a new “Early access” line and a Kickstarter line in the headline’s block): not built, they wait on the owner’s link.
@@ -397,3 +477,5 @@ HC12 with HC8, the Founder card’s text in the landing’s closing section (“
 A4, A5 on Create’s first screen (a header “Forge a settlement” over “Create a settlement” and “Choose a generation mode to get started.”, now “Forge a settlement” and “Pick a mode.”): the first screen shows the hero in its place in every case, at both commits; the same title prints on the form, in its own row.
 
 B3 (“Simulated, not AI-generated. The town is derived from constraints, coherent because it has to be.”, cut): no page read it at the base.
+
+B4, the Gallery’s line “Every dossier in the gallery was simulated, not AI-generated. The settlements are derived from the same constraint engine, coherent because the simulator made them so.” (cut): no page read it at the base.

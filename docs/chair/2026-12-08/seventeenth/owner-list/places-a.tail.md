@@ -25,3 +25,5 @@ HC12 with HC8, the Founder card’s text in the landing’s closing section (“
 A4, A5 on Create’s first screen (a header “Forge a settlement” over “Create a settlement” and “Choose a generation mode to get started.”, now “Forge a settlement” and “Pick a mode.”): the first screen shows the hero in its place in every case, at both commits; the same title prints on the form, in its own row.
 
 B3 (“Simulated, not AI-generated. The town is derived from constraints, coherent because it has to be.”, cut): no page read it at the base.
+
+B4, the Gallery’s line “Every dossier in the gallery was simulated, not AI-generated. The settlements are derived from the same constraint engine, coherent because the simulator made them so.” (cut): no page read it at the base.

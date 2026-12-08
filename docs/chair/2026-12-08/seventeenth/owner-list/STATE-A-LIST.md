@@ -15,7 +15,9 @@ PAGES DONE BY A2 (each pushed alone):
 - The buying dialog: 3 rows (2 changed, 1 new): PU1, PR2 and the new third sentence of its foot line (k35 to k39 SKIP). The dialog opens while purchases are closed (its pack buttons are disabled); its foot line prints either way. PAGES renames "After a purchase" to "The buying dialog" (tool, marked A2). A15 (the success page's "Forge another", k48, k49 SKIP) is in "Behind a closed door" (tail): the page opens only after a purchase, and purchases are closed unless `VITE_PURCHASES_OPEN` is "true" (`src/lib/launchGate.js`; the deployed value is not in the repository: inferred closed, as the dialog's launch pills say).
 - The tail's closed-door section is now one section for every page ("Behind a closed door"), the landing's L8 first.
 
-PAGES LEFT (A2): the Gallery; the Compendium; Pricing; N8; then the closed-door section completed.
+- The Gallery: 14 rows (13 changed, 1 cut): G1, S5, GL1, the five reaction labels (G2; "Believable" is a one-word string the extractor missed), GD1, N2 in three places (the Share panel twice, the Guide's "Share to Gallery"), N3, N4 (`UnlistedShareBar` prints inside the Share panel). k33, k34, k44 to k47, k62 to k68, k139 to k144, k249 to k257 SKIP. B4 (`gallery.antiAi`) was read by no page at the base: closing section.
+
+PAGES LEFT (A2): the Compendium; Pricing; N8; then the closed-door section completed.
 
 ## OWNER-LIST A (the predecessor)
 
