@@ -54,8 +54,10 @@
   text-transform: uppercase;
   color: var(--oc-ink-secondary);
 }
+.sg.sg-hall .sg-roll .sg-num { white-space: nowrap; }
 @media (max-width: 600px) {
   .sg.sg-hall .sg-hall-seat, .sg.sg-hall .sg-hall-role { font-size: 12px; } /* PHONE_CHROME_FLOOR */
+  .sg.sg-hall .sg-hall-chair { flex-direction: column; align-items: flex-start; } /* the seat over the name on a phone */
 }
 
 /* 4. THE LETTER */
