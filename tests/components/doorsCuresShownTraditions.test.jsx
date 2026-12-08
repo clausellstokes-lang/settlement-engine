@@ -109,6 +109,7 @@ describe('custom content closed: a town shows only what its own record holds', (
   it("the Traditions tab: the library's tradition is not shown, and the tab equals an empty library's", () => {
     const withLibrary = tabText(LIBRARY);
     const withNone = tabText([]);
+    // anchored: the opened arm below renders this same tab and finds RITE.name; the next line pins the whole text
     expect(withLibrary).not.toContain(RITE.name);
     expect(withLibrary).toBe(withNone);
   });
