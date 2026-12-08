@@ -161,7 +161,7 @@ describe('the configuration before generation: no bare text on the painting', ()
     const { container } = render(<FoundingWorlds onNavigate={() => {}} />);
     const { visited, bare } = bareTexts(container.firstElementChild);
     expect(visited).toContain('Founding Worlds');
-    expect(visited.some((t) => t.startsWith('Start somewhere already alive'))).toBe(true);
+    expect(visited.some((t) => t.startsWith('Fork one of these curated settlements'))).toBe(true);
     // anchored: the two lines above are proven visited on this render.
     expect(bare, 'text stands bare on the painted page').toEqual([]);
   });

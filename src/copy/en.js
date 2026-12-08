@@ -64,7 +64,6 @@ export const en = Object.freeze({
     eyebrow:    'A simulator for Dungeon Masters',
     title:      'Forge a settlement worth running a campaign in.',
     subtitle:   'Every street, every power, every reason the place hasn’t collapsed yet. Simulated in seconds, exported in a click.',
-    antiAi:     'Simulated, not AI-generated. The town is derived from constraints, coherent because it has to be.',
     cta:        'Begin a settlement',
     // ⚠ THE PROMISE IS SCOPED TO WHAT THE CODE ACTUALLY DOES (2026-09-18). It read
     // "Your first dossier is yours to keep", which claims durable ownership, and

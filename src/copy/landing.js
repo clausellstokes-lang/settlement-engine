@@ -31,16 +31,15 @@ export const landing = {
   // removed entirely — no replacement — so the category framing doesn't exclude
   // simulation fans, worldbuilders, and would-be DMs. The H1 leads.
   hero: {
-    // Two lines, one sentence each (rendered with a <br> in HomeLanding).
-    h1a:       'Your players have a thousand choices.',
-    h1b:       'Now you have every answer.',
+    // One line (RULED-1 L1, 2026-12-08): the social card's own line.
+    h1a:       'Living settlements for game masters.',
     // ⛔ THE PAGE IS ONE ACCOUNT NOW, NOT FIVE PITCHES (owner order ODQ §934.30
     // item 3: "the voice needs work to be one cohesive narrative rather than
     // disconnected ideas"; the draft approved 2026-09-19). The old sub listed
     // four nouns and ended on "Then it simulates how they change" — the
     // MECHANISM. "The town answers for it" is the thing the four stops below
     // actually demonstrate, in order, about one town: Cnocby.
-    sub:       'One click makes a town: its economy, its people, the quarrel it is having this week. Then time runs, and the town answers for it. A world that holds together.',
+    sub:       'Forge a town and it comes with its economy, its people and the quarrel it is having this week. Then time runs, and the town answers for it.',
     cta:       'Forge your first settlement',
     signin:    'Sign in',
     reassure:  'Free. No account needed to forge your first town.',
@@ -49,7 +48,7 @@ export const landing = {
 
   // ── 01 · Forge ──────────────────────────────────────────────────────────────
   forge: {
-    waypoint: '01 · Forge',
+    waypoint: 'Forge',
     h2:    'A living town in one click. Twenty dials when you want them.',
     // Every concrete noun here is a FACT THE FIXTURE CARRIES, so §02 can print
     // the same receipts a screen later and the reader recognises them:
@@ -60,7 +59,7 @@ export const landing = {
     // 2026-10-31 derives a quarrel again, voice.receipts.conflict, which §02 names.
     // Re-grounded 2026-11-04 at the rung-1 landing: the travellers' inn gave way to a blacksmith
     // lifted by the nearby resources and terrain. An OWNER VETO POINT.)
-    body:  'Pick a size and forge. Everything after that is derived, not drawn from a table: where the road goes, which smith the hills make worth seating, which power is owed a favour, what was cut down a generation ago and never grew back. Open the Advanced panel and set terrain, age, wealth and trouble yourself.',
+    body:  'Pick a size and forge. Everything after the size is worked out from the place: where the road goes, which smith the hills make worth seating, which power is owed a favour, what was cut down a generation ago and never grew back. Open the Advanced panel and set terrain, age, wealth and trouble yourself.',
     axiom: 'Every dossier answers the same question: given these constraints, what must this place be?',
     // ⛔ THE SECTION-LEVEL ASK IS GONE (owner, 2026-09-19, taking the draft's
     // recommendation): ONE ask at the top and ONE at the end. `cta` ("Forge a
@@ -69,7 +68,6 @@ export const landing = {
     // one click away from here: the hero CTA, the closer CTA, and the brief
     // card's own "Forge this exact town". What replaces it is the narrative
     // hand-off to the next stop, in the estate's caps-link idiom.
-    readOn: 'Read on: the voice',
     micro: 'No account needed',
     ceiling: 'Without an account, forge a Town. Sign in free for every size, saving, and full Basic / Advanced control.',
     draftTitle: 'Instant draft',
@@ -123,7 +121,7 @@ export const landing = {
     // fixture's exact seed + config through the SAME forge action as every
     // other generation — same anon cap, no special path. Determinism, quietly.
     forgeExact:    'Forge this exact town',
-    deterministic: 'Same seed, same town. Every time.',
+    deterministic: 'The same seed makes the same town every time.',
   },
 
   // ── 03 · The voice ──────────────────────────────────────────────────────────
@@ -131,7 +129,7 @@ export const landing = {
   // are real trace output; the narration is owner-sanctioned stock prose
   // grounded exclusively in them.
   voice: {
-    waypoint: '02 · The voice',
+    waypoint: 'The voice',
     // "The same TOWN", not "the same facts": one word, and it is what ties this
     // stop to the one above instead of restarting the pitch.
     h2:     'The same town, in a voice for the table.',
@@ -169,7 +167,7 @@ export const landing = {
   // from the fixture module — real band deltas with real engine causes, real
   // generated neighbor names. Only connective strings live here.
   realm: {
-    waypoint:     '03 · The Realm',
+    waypoint:     'The Realm',
     waypointPill: 'Cartographer',
     // "let the world RUN" describes a machine starting; "let the world HAPPEN TO
     // IT" keeps Cnocby the subject, which is what the card beside it now shows.
@@ -240,7 +238,7 @@ export const landing = {
   // actually tracks). Below three real rows the strip shows the three curated
   // Founding Worlds instead — the Create page's own samples, forkable, real.
   commons: {
-    waypoint: '04 · The commons',
+    waypoint: 'The commons',
     // Owner amendment: was 'Towns other DMs have forged.' — softened to not
     // gatekeep the audience, keeping the knowing/dry voice.
     h2:   'Towns others have forged.',
@@ -252,7 +250,6 @@ export const landing = {
     // ⛔ The section ask ('Browse the gallery') is DELETED with the other two. The
     // gallery is still one click from this very section: every real published row
     // in the strip carries its own 'Open' button (commons.open, below).
-    readOn: 'Read on: set out',
     open: 'Open',
     votes: '{n} votes',
     // ⛔ THE DECORATIVE CARDS ARE DELETED (2026-09-18, owner order "impliment every
@@ -269,12 +266,11 @@ export const landing = {
 
   // ── 06 · Set out (closer) ────────────────────────────────────────────────────
   closer: {
-    waypoint: '05 · Set out',
+    waypoint: 'Set out',
     h2:       'The world holds together. Yours can too.',
     // ⚑ The closer is the one place the page may say what it just did. The week
     // count is fixture.weeks; "before the kettle boils" is the best line in the
     // old closer and is kept whole.
-    sub:      'Cnocby took one click and twelve weeks. Yours can start before the kettle boils.',
     cta:      'Forge your first settlement',
     // 'Free. No account needed.' removed here (owner) — the hero already says it.
     // Walk W1 (owner order 2026-07-21, ledger): the ANONYMOUS tier card was REMOVED
@@ -287,7 +283,7 @@ export const landing = {
     // as the WALLED violet AI-channel early-access band (ruling #3), not a subscription
     // tier — it is the optional AI workshop, priced per task.
     tiers: [
-      { name: 'Wanderer',     badge: 'Free · account',    body: 'A free account unlocks every size with full settlement customization, a Library with up to {freeSaves} saves, and sharing to the Gallery.' },
+      { name: 'Wanderer',     badge: 'Free account',      body: 'A free account unlocks every size with full settlement customization, a Library with up to {freeSaves} saves, and sharing to the Gallery.' },
       { name: 'Cartographer', badge: 'Premium',           body: 'Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import.', accent: true },
       { name: 'Surveyor',     badge: 'AI · early access', body: 'The AI workshop, with Cartographer: an analyst for your world, prose briefs, and session interpretation that proposes edits for you to approve. It never writes canon. Bring your own key.', aiWall: true },
       // ⛔ AN INVITATION-ONLY TIER LEAVES THE PUBLIC PATH (owner, ODQ §934.24

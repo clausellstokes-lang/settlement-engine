@@ -115,8 +115,8 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     expect(has('tests/edgeFunctions/aiGroundingContract.test.js'), 'edge grounding contract missing').toBe(true);
   });
 
-  it("'Same seed, same town. Every time.' is backed by the golden master", () => {
-    expect(landing.brief.deterministic).toBe('Same seed, same town. Every time.');
+  it("'The same seed makes the same town every time.' is backed by the golden master", () => {
+    expect(landing.brief.deterministic).toBe('The same seed makes the same town every time.');
     expect(has('tests/property/generatorGoldenMaster.test.js'), 'golden-master suite missing — the determinism claim is no longer proven').toBe(true);
     expect(has('tests/fixtures/generator-golden-master.json'), 'golden-master fixture missing').toBe(true);
   });

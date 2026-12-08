@@ -88,37 +88,11 @@ const capsLink = {
   textTransform: 'uppercase', color: GOLD_TXT,
 };
 
-/**
- * ⛔ ONE ASK AT THE TOP, ONE AT THE END (owner, 2026-09-19, taking the copy
- * draft's recommendation). The page used to close every section with its own
- * primary button — five asks in five stops, which is what made it read as five
- * pitches instead of one account. The three MIDDLE asks are gone; what stands in
- * their place carries the reader to the NEXT STOP of the same account.
- *
- * ⚠ NOTHING BECAME UNREACHABLE, and that was the condition for doing it:
- *   • forging  — the hero CTA, the closer CTA, and the brief card's own
- *                "Forge this exact town" all still forge;
- *   • pricing  — `voice.pricingLink` and `closer.fullPricing` both still route;
- *   • gallery  — every real published row in the commons strip carries its own
- *                'Open' button (commons.open).
- * If any of those three doors is ever removed, the ask it replaced has to come
- * back with it.
- *
- * It scrolls rather than navigates because that is what "read on" means, and it
- * is a real control (a button, not a decorative span — §3.8).
- */
-function ReadOn({ to, children }) {
-  return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => document.getElementById(to)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-      style={{ ...capsLink }}
-    >
-      {children}
-    </Button>
-  );
-}
+// ⛔ ONE ASK AT THE TOP, ONE AT THE END (owner, 2026-09-19). The two "Read on" links that
+// carried the reader between stops were cut as signposts (RULED-1 L7, 2026-12-08): the
+// section label below each stop already says where the reader is. Forging, pricing and the
+// gallery stay reachable: the hero and closer CTAs, the brief card's "Forge this exact town",
+// `voice.pricingLink`, `closer.fullPricing`, and each commons row's own 'Open' button.
 
 // The track minimum is capped at the column's own width: on a 390px phone the stop's
 // content box is 366px, and a bare 380px minimum pushed the page 2px sideways.
@@ -576,9 +550,6 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>
               {tl('forge.ceiling')}
             </p>
-            <div style={{ marginTop: SP.lg }}>
-              <ReadOn to="voice">{tl('forge.readOn')}</ReadOn>
-            </div>
           </div>
           {/* Owner order (2026-07-22): the Instant Draft widget slot now hosts the
               Cnocby sample-draft card (MiniDossierCard), relocated from §02. The
@@ -706,9 +677,6 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             <p style={{ ...proseStyle, margin: 0 }}>{tl('commons.body')}</p>
           </div>
           <GalleryCards onNavigate={onNavigate} />
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: SP.xxl }}>
-            <ReadOn to="closer">{tl('commons.readOn')}</ReadOn>
-          </div>
         </div>
       </section>
 
@@ -732,9 +700,6 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : FS['44'],
             fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
-          <p style={{ margin: `0 0 ${SP.xl}px`, fontFamily: serif_, fontStyle: 'italic', fontSize: FS['18'], lineHeight: 1.6, color: 'rgba(251,245,230,0.85)' }}>
-            {tl('closer.sub')}
-          </p>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
           </div>
