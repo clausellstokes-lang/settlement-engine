@@ -307,3 +307,70 @@ build (the proof tool's `build`: Supabase at the mock host) with a ROUTE STUB in
 `list_founder_chairs_public` by the tests' three-chair fixture; "today" lets that call fail, as the live site answers now. The
 dark alternative: an override stylesheet injected by the picture tool on the tip (FIELD_INK ground and inks, gold-500 for the
 rubric voices), never in the product.
+
+### FOR THE OWNER (the Hall)
+
+- THIS PAGE CHANGES CHARACTER MORE THAN ANY OTHER REBUILT SO FAR: a dark slab becomes a paper sheet over the painting.
+  The gold-on-dark ceremony is gone; the Hall's grandeur is now its full painting round one sheet of plain paper.
+- What a visitor sees: every word on one cream sheet at reading width over the painting (painting both sides at a desk, a
+  band across the top on a phone); the covenant's three sentences numbered 1 to 3 at one reading size (the third was small
+  and faint); the held chairs as a ruled list under "3 of 30 chairs held", one line a chair (seat, name, seated line), a
+  line opening the same plate from the right as a plate did, a staff founder's line keeping its coloured ring and its word;
+  "Sign in to write a letter" a gold button (was a gold underlined link); the First Hundred line at reading size.
+- The clauses are numbered on screen but are not a list to a screen reader, because his display law's test holds the page
+  to no list item but a held chair; an ordered list is his to order, with that test's signing.
+
+### FOR THE OWNER'S VETO
+
+- CUT, wave 4, old beside new, reason: the roll is now set as a ruled list, which states every fact the folded table did.
+  OLD: the fold "The roll, as a table"; its caption "Every held chair, in the order the Hall shows them."; the heads
+  "Chair", "Founder", "Seated"; the cell word "Held" (an unnamed chair); the empty-value dash (no seated date). NEW: none.
+  The test that held it, `foundersHallPage.test.jsx`: OLD "the table rung of the ladder carries the same roll" (6 table
+  rows, a "Chair" column head); NEW "the roll is one ruled list: the folded table that repeated it is cut" (5 rows of
+  `ul.sg-roll`, each with its seat, no table row, no fold) (commit `a38a16e6d`).
+- THE CHANGE OF CHARACTER (above), and its one alternative to choose by looking: `pictures/hall-1440-tip-today-dark-alternative.jpg`.
+- Also his to veto: the plates' rise on entering (the "Hall is entered" motion, `HALL_CEREMONY_CSS`) went with the plates.
+
+### FOR THE OWNER'S SIGNING
+
+Nothing so far: no figure rises (the one ceiling moved fell). The proofs of (d) are not yet run; a successor adds any here.
+
+### RESUME PLAN FOR A SUCCESSOR (from (d))
+
+Tip `858a6931b` (code tip `bbca06466`). Builds exist only in the closed seat's scratchpad: rebuild with
+`node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build --tree <base worktree at a3dc68a866> --work <pb>`
+and `--tree . --work <pt>` (about 3 minutes each; link the base worktree's node_modules).
+(d) THE PROOFS, each base beside tip:
+  1. `tests/lint/uiA11yContract.walker.test.js` by name after (14/14 at `a38a16e6d`; run again at the tip).
+  2. `tests/copy/hallWordsPin.test.jsx` (green, unmoved at `a38a16e6d`; again at the tip).
+  3. Contrast, the worst pair on the sheet with its figure: `tools/pageMeasures.mjs --route /founders` at 1440 and 390 on the
+     tip's e2e build (base: 5.19 at both, the faint lines on the slab). Also `tests/design/contrast.test.js` and
+     `tests/lint/pageClashCensus.walker.test.js` by name.
+  4. Every other page to the pixel: `proofPages.mjs take` on both, then `compare`; founders moves (text equal, words equal:
+     the cut fold never prints without an answer), every other page equal at 1440 and 390, the First Hundred's among them.
+  5. Off the paper 0 with its plant: `tools/offPaperSheet.mjs --route /founders --width 1440` and `390` (the ground lane's
+     measure; content hidden inside the sheet, the sheet's paper kept); plant e.g. `--plant ".sg.sg-hall .sg-head{transform:translateX(-600px)}"`.
+  6. Scroll and print, base beside tip: the ground lane's `scrollCost.mjs` (3 runs) and `printMeasure.mjs` on /founders. The
+     base's Hall is about 1.1 screens (under two), so the base is no baseline: hold the tip against `/terms` and `/pricing`
+     measured in the same run; it passes if its worst run drops no more frames than the worse of those two. A print shows no
+     painting.
+  7. Gates by name again at the tip: foundersHallGrammar (17), foundersHallPage (24), foundersHall lib (39), covenantNames,
+     founderPurchasePathAbsent, bottomAnchoredChrome, rawButtonBaseline, presumedThings, siteGrammarSheet, firstHundredGrammar,
+     phoneChromeFloor (only its other rows red), the anchor walker and the sovereignty walker (+1 file: the new test; nothing
+     re-recorded), mutationCoverageManifest (one entry added; its base red unmoved).
+  8. PLANTS for foundersHallGrammar, one an arm, restored sha256-equal (pattern `tools/plants-first-hundred.sh`): the reading
+     sheet's class; the kicker's class; an inline size on a clause; the First Hundred href; `sg-clauses` dropped; `sg-roll`
+     dropped; the counter's class dropped.
+(e) STATE's three lists (above, current); merge the join (`git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit
+FETCH_HEAD`), keep both sides on a conflict and say each, say what the join's Hall pin reads against this lane's; the pictures
+removed in a commit of their own (the commit that keeps them: `81236896b`); close `SITE-PAGE FOUNDERS BUILT <sha>`.
+Reds not this lane's (say once, do not chase): on the join `moduleScopeCwdRatchet` (30 against 29), the negative-assertion
+walker on `washOutlines.test.js`, `phoneChromeFloor` rows awaiting the owner's signing, the sovereignty census's count, the doc
+counts.
+
+## NEXT STEP
+
+STOPPED by SITE-PAGE FOUNDERS 2 at its context line (110,000 by its own estimate) after (c), with (c) pushed and its sha
+sent. Nothing of (d) has run; the join is not merged; the pictures are in the tree (the owner needs them).
+
+SITE-PAGE FOUNDERS 2 STOP <d, the proofs not begun>
