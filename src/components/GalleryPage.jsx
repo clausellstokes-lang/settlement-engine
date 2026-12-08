@@ -37,7 +37,7 @@ function GalleryHead({ onNavigate }) {
         <p className="sg-deck">{tr('gallery.pageSubtitle')}</p>
       </header>
       <p className="sg-actions">
-        <Button variant="gold" onClick={() => onNavigate?.('generate')}>
+        <Button variant="primary" onClick={() => onNavigate?.('generate')}>
           {tr('gallery.forgeYourOwn')}
         </Button>
       </p>
