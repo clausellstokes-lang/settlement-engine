@@ -508,3 +508,79 @@ NOT THIS LANE'S, left red: `mutationCoverageManifest` (siteGrammarSheet's totali
 (`washOutlines`), `sovereigntyLightingContract` (the estate count), and the base's reds listed in part 0.
 
 SITE-PAGE PRICING 4 STOP <(C), the words: not started>
+
+----
+# SITE-PAGE PRICING 5
+
+HEAD at start: `cb7c3160918b786d01cf1597c00bbfa3185df884` (`git rev-parse HEAD`). The lane's one writer.
+Seated with the chair's rulings on the words (unit (c), (a) to (g)); they bind this lane and are not repeated here.
+
+## (C) THE WORDS (2026-12-08T22:31Z): three commits, the last two each one revert
+
+- `3ebd9d037` (a) (b) (d: the packs) (e) (f) (g): the plan table's head is each plan's name (printed once, from
+  `getTierDisplayName`, the id `tier-<key>-name` on the head cell); the price row keeps the tagline, then the price;
+  the buttons' row has a header cell "Action" spoken only (`sg-vh`; the sample's is `sg-vh` too, so no visible
+  word: FOUND HIDDEN); the AI group's first row, the page's own (not a ladder row): "Narrative credits every
+  month", cells `band4.notIncluded` and `TIERS.cartographer.monthlyCredits` (30), where the sample draws it (first
+  in the AI group); the card line leaves (`STATED_ELSEWHERE` base cartographer `[0,3,5,6]` -> `[0,3,5,6,7]`,
+  variant `[0,5,7,8]` -> `[0,5,7,8,9]`; TABLE 3(a) GAINS: base 7 / variant 9 "30 narrative credits every month,
+  then pay-per-use packs": stated by the row "Narrative credits every month"); the packs' heads; "A one-time
+  purchase." directly under the packs' table (above the kept expiry note); the billing line under the button of
+  the plan whose `billing` is `'monthly'` (the Cartographer). `.pr-name` (its 16 px rule) left the sheet.
+- `ee34dc9f7` (d: the task menu): heads Task / Credits / Estimate; the one cell "3 credits · ≈ $0.60" is two
+  cells "3" and "≈ $0.60", as the sample draws them under its heads (WORDS.md row 82, "changed"). A JUDGMENT CALL
+  OF THIS SEAT: the chair's "build the heads exactly as the sample prints them" against "nothing else of the
+  words changes"; three heads cannot stand over one cell, so the cell split is the heads' consequence; in a
+  commit of its own so that a veto is one revert. `band3.taskMenu.perTask` is gone from the copy.
+- `bb8a109bd` (c): `entitlementLadder.js` display strings only: `${saveLimit} saves` -> `${saveLimit}` (still
+  read from the tier facts), `'unlimited'` -> `'Unlimited'`, `'per task'` -> `'Per task'`. No pin read those
+  strings (the pin list green before and after unchanged); every entitlement pin untouched and green. The
+  `PricingBands.jsx` comment now says "3" (the free plan's 3 saves) and stays true. Left as written: three
+  comments in pins (`launchLock.pricing`, `lockedPriceSlots.census`, `entitlementLadder.enforcement`) cite
+  "3 saves" / 'per task' as historical examples; no assertion reads them.
+
+(f) THE TERMS, to the letter (`src/components/legal/TermsPage.jsx` 182-187): "The Cartographer plan is billed
+monthly through Stripe. You can cancel at any time from your account. When you cancel, your access continues to
+the end of the billing period you have already paid for, and you are not charged again." Both halves said:
+BUILT. The Account page's cancel answer (`src/copy/en.js` accountFaq `cancelAnytime`): "Cancellation takes effect
+at the end of your current billing period; you keep access until then." Nothing against it.
+
+Gates: the pin list (29 files by name: part 0 (d) + `pricingGround`, `siteGrammarSheet`, the reader table's files)
+323 passed, 2 skipped, 0 failed after each commit (CONFIRMED, `gate-tail` exit 0); eslint on the changed files 0;
+`negativeAssertionAnchor` red on the base's `washOutlines` 78/79 only. Door sites: no `doorClosed(`/mark site
+added or removed (the walker green in the pin list). Long dashes added: 0.
+
+## READER TABLE, CONTINUED (rows 20 to 24; plants by `tools/plant.py` in this seat's scratchpad: anchor once,
+run by name, restore, sha1 equal: all "restored=same")
+
+| # | File | Guarantee sentence | Old pointer | New pointer | Figure moved | Plant |
+|---|---|---|---|---|---|---|
+| 20 | `tests/ui/pricingPageBands.test.jsx` CTA arm (row 16 re-cast again) | tier-row cards: the CTA is last and the spare height sits directly above it, never mid-card (UNCHANGED) | the plan from the price row's `.pr-name` id; the button the cell's only child | the plan from its head cell's id (`tier-<key>-name`); the button the cell's first child and its only control; whatever follows only `p.pr-terms` | none | a `<span>` after the button: red; an `<a>` after it: red |
+| 21 | `tests/components/publicChromeFloor.census.test.js` prose arm's anchor | (unchanged) | `judged: 10` | `judged: 9` (`.pr-name` left the sheet) | A FALL 10 -> 9 | `.pr-per`'s size removed (8 < 9): red |
+| 22 | `tests/ui/pricingPageBands.test.jsx` (new arm) | the narrative-credits row: the page composes it from the pricing configuration, and the card line is gone | (new) | (new) | none | the row's group renamed: red; the variant's card line restored: red |
+| 23 | `tests/ui/pricingPageVariant.test.jsx` flag OFF (two lines added) | (unchanged) | (none) | the row's label present, the card line's tail absent | none | the base card line restored: red |
+| 24 | `tests/ui/pricingPageBands.test.jsx` task-menu walker | every configured task renders with its exact cost + ≈$ (UNCHANGED) | the text contains `perTask`'s line | one row per task; its two cells equal `[credits, approxDollarsForCredits(credits)]` | none | a typed `+ 1` on the credits: red; the estimate cell dropped: red |
+
+None of the five guards a selling door, a lock, a launch state or a premium gate.
+
+## FOR THE OWNER'S VETO, WAVE 5 (every string the tip prints that the base did not, and the reverse)
+
+| Where it prints | Old (base `cb7c31609`) | New | Mark |
+|---|---|---|---|
+| The plan table's head, first plan column | FREE | Wanderer | RULED (the chair's (b); the sample) |
+| The price row, over each tagline | Wanderer / Cartographer (the name's second printing) | (gone: the name prints once, in the head) | RULED (b) |
+| The buttons' row, its label | (nothing) | "Action", heard by a screen reader only, no visible word | NEW |
+| The plan table, AI group, first row | (none) | Narrative credits every month: Not included / 30 | RULED (third pass, order 11) |
+| The Cartographer's column, its kept lines (both copy flags) | 30 narrative credits every month, then pay-per-use packs | (gone: the row above states it) | RULED (a) |
+| Under Subscribe | (nothing) | Billed monthly. Cancel at any time; access continues to the end of the period paid for. | NEW (the Terms' two halves, above) |
+| The packs' table, its heads | (none) | Pack / Each / "Buy" heard only | NEW ("Each" stands over the kept "$0.20/ea": the sample prints "$0.20"; the cell's "/ea" not changed, as nothing ruled it) |
+| Under the packs' table | (nothing) | A one-time purchase. | NEW |
+| The task menu, its heads | (none) | Task / Credits / Estimate | NEW (`ee34dc9f7`) |
+| The task menu, each task's cost | 3 credits · ≈ $0.60 (eleven rows) | 3 / ≈ $0.60, two cells | CHANGED with its heads (`ee34dc9f7`, one revert) |
+| Library saves | 3 saves / unlimited | 3 / Unlimited | RULED (order 12; `bb8a109bd`, one revert) |
+| The Surveyor AI stages, Cartographer | per task | Per task | RULED (the sample's casing; `bb8a109bd`) |
+
+NOT BUILT, FOR THE OWNER, one line each: "forever" after "Free" in the price row (the sample's; a promise about
+the price). "AI · early access" over the Surveyor (the sample's; a claim about the Surveyor; the page prints "AI").
+"Price", the sample's visible label of the price row (ruling 9 lists it; no table the chair named prints it).
+"Credit packs", a row the sample draws in the AI group (a row the ladder does not hold; no ruling builds it).
