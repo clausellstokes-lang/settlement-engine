@@ -437,3 +437,113 @@ file, being cured there; not this lane's). The scratch worktree removed; nothing
 
 DOORS 22 BUILT: UNIT 4b (bf1b101b4) pushed; the join merged in scratch with no conflict. Nothing left on this lane's
 units.
+
+# DOORS 23
+
+STATE: base `git rev-parse HEAD` = 753e6cd6d88605b41055368cfd0058d15215d662 (DOORS 22 BUILT; the container's clone stood
+at 34a5e6007a and was fast-forwarded to the lane's remote tip, no local change). Start file `START-DOORS-19.txt` on
+`lane/chair-2026-11-08`, with the seating prompt's additions. No pull request. One unit: the join merged into the lane.
+Time labels `date -u`: began 23:24 UTC, 2026-12-08.
+
+## THE MERGE: BUILT (d46359dd0)
+
+`lane/fourth-join-2026-12-06` fetched; its tip 36da4bddd50fa3510a248b78cf6b2f819630c07f (the sha the prompt named) merged
+by `git merge --no-ff`, with the hooks. Seven files changed on both sides; three conflicted, resolved by the ruling;
+four merged by themselves. THE MERGE COMMIT HOLDS (a), (b), (c) AND NOTHING MORE: against git's own merge of the same
+two parents (`git merge-tree --write-tree`), the commit differs in exactly the three ruled files, by deletions only
+(DmScreen 17 lines, the runtime 3, the register 12).
+
+The four that merged by themselves, each read once on the merged result: `CompendiumPanel.jsx` (the lane's count
+condition, UNIT 4b, and the join's shorter subtitle both stand); `AccountSubscriptionSection.jsx` (the lane's SB3 two
+sentences and mark, and the join's RULED-8 words and free-narration read, both stand); `accountImportBody.js` (the
+lane's door and its one sentence, UNIT 3, and the join's campaign reason both stand); `tests/helpers/doorSites/selling.js`
+(the lane's SB3 row stands, and the join's removal of the Pricing FAQ row stands).
+
+FOR THE READER SEAT: the conflicting files.
+
+| file | the lane held (753e6cd6d8) | the join held (36da4bddd5) | the merged file holds | by |
+|---|---|---|---|---|
+| `src/store/settlementContentRuntime.js` | the switch read once (DOORS 21 UNIT 6), no comment line over it | the same code, with one comment line: "The switch is read once, here, for both answers below." | the join's, byte for byte | the prompt's (a): keep the join's |
+| `src/components/screen/DmScreen.jsx` | `EMPTY_LINE` (the base's line naming the auspices) and `EMPTY_LINE_REALM_CLOSED` (T-35), link words "your library", split in the component by `realmOpen`; `SUBTITLE` and `SUBTITLE_REALM_CLOSED` (T-40) on the head, under the eyebrow "At the table" (the eyebrow's removal merged by itself, the join's side, outside the conflict); `realmOpen` from the registry; "Session prep", the Auspice and the temper picker withheld while the Realm is closed | one `EMPTY_LINE`, "Open a settlement from the Library to show it here.", link words "the Library", split once at module scope; no eyebrow, no subtitle; no door | the join's words whole (its one line, its module-scope split, no eyebrow, no subtitle); the lane's two variants and their four constants gone, and the in-component split with them; the lane's door as built (the registry import, `realmOpen`, the three withheld panels). Against the join, the file differs only by the door | the chair's ruling of 2026-12-08: the join's words stand |
+| `tests/lint/presumedThings.widened.register.json` | two DmScreen rows, `house: library`: 2999d5f98d5744b9 (the base's line, `family`) and 8f2cadf9db5a7c46 (T-35's line, `after-base: site-library-2026-12`) | one DmScreen row, `house: library`, `after-base: site-library-2026-12`, "Open a settlement from the Library to show it here.", 6b4073c49958532e | the join's one row; the lane's two gone; the file is the join's byte for byte | (b) followed: (c) |
+
+THE REGISTER'S TEST, by name on the merge: `tests/lint/presumedThings.walker.test.js` 43 of 43, exit 0; the register
+door's `node scripts/presumed-things-door.mjs --check` exit 0 (fresh 0, stale 0, banked 4636). GREEN, no STOP.
+
+WHAT THE SPENT VARIANTS GUARANTEED, NOW TRUE OF THE ONE LINE: with nothing open the page names neither the auspices nor
+the letter in either state, and there is no subtitle to name them. The arm below holds it.
+
+## THE ARM: RE-CAST (the commit after the merge)
+
+`tests/components/doorsCuresCensusRows.test.jsx`. ON THE MERGE COMMIT ALONE: RED, 4 failed, 6 passed of 10; the four
+red are exactly the four rows that pinned the lane's strings; the three panels' rows and SB3's rows green. AT THE TIP:
+GREEN, 8 of 8. Only those four rows and the header changed; the rows on "Session prep", the dossier and the ledger, and
+the Account's subscription rows, not touched. Both new rows read the page as rendered.
+
+| before (the rows that pinned the lane's four strings) | after |
+|---|---|
+| Realm closed: "nothing open: the empty line does not name the auspices" (equals `EMPTY_CLOSED`, link words "your library") | Realm closed: "nothing open: the page as rendered names neither the auspices nor the letter" (the empty line is there; the page's whole text, lower-cased, holds neither `auspic` nor `letter`, each by `expectAbsentWithAnchor` with the empty line as its anchor) |
+| Realm opened: "nothing open: the empty line as on the base" (equals `EMPTY_OPEN`) | Realm opened: "nothing open: the empty line needs no variant, the same line as with the Realm closed" (rendered closed, then opened by the helper: the same text, not empty) |
+| T-40, Realm closed, a settlement open and nothing open: the subtitle equals `SUBTITLE_CLOSED`, the head reads eyebrow, title, subtitle, no "letter" | re-cast into the first row above (the guarantee is now of the page with nothing open) |
+| T-40, Realm opened: the subtitle equals `SUBTITLE_OPEN` | re-cast into the second row above |
+
+The constants `EMPTY_OPEN`, `EMPTY_CLOSED`, `SUBTITLE_OPEN`, `SUBTITLE_CLOSED` and the head helpers go; one list,
+`CLOSED_THINGS`, comes, read by the house's anchored negative. The arm pins no word of the join's line: its words are the join's ruling's.
+
+THE GUARANTEE, WORD FOR WORD.
+- BEFORE (the header): "With nothing open, the empty line does not name the auspices. [...] With the doors opened by
+  the one helper (tests/helpers/openDoors.js), the three panels and the empty line return as on the base, and no mark
+  shows." and "THE SUBTITLE (the seventeenth chair's ruling T-40): while the Realm is closed the page's subtitle does
+  not name the letter, which the Realm's door withholds; opened, the base's line."
+- AFTER: "WITH NOTHING OPEN, THE DM SCREEN NAMES NEITHER THE AUSPICES NOR THE LETTER WHILE THE REALM IS CLOSED; AND ITS
+  EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE WITH THE REALM CLOSED AND WITH IT OPENED." The opened sentence now
+  reads "the three panels return as on the base, and no mark shows."
+
+PLANTS (CONFIRMED), numbered on from DOORS 22's PLANT 6, each in `DmScreen.jsx`, each taken out, sha256 restored equal
+(aaeb33d03d39d9c1):
+
+| plant | what | red |
+|---|---|---|
+| 7 | the old open line put back (the base's line naming the auspices, link words "your library") | 1 of 8: "names neither the auspices nor the letter" |
+| 8 | a Realm-closed variant of the empty line (another line chosen by `realmOpen`) | 1 of 8: "the same line as with the Realm closed" |
+| 9 | a subtitle that names the letter (the base's T-40 line put on the head) | 1 of 8: "names neither the auspices nor the letter" |
+
+## THE RUNS ON THE TIP, by name
+
+One run through `sh scripts/gate-tail.sh` of 78 files (every test naming the registry, every test naming `DmScreen`,
+the lane's own files of DOORS 21 and 22, `customContentReaders.walker`, the register's test, `styleLaw.walker`, the two
+re-cast DM Screen readers): 76 passed, 1 skipped (`pendingEditProseLazy`, whole file skipped as before), 1 failed; 786
+passed, 7 skipped, 1 failed of 794. Read again per file by the JSON reporter:
+
+- The lane's own: `doorsCuresCensusRows` 8/8, `doorsCuresShareLink` 7/7, `doorsCuresCorpusCompile` 4/4,
+  `doorsCuresCompendiumCount` 3/3 (the Compendium's count arm of UNIT 4b), `doorsCuresAccountImport` 7/7,
+  `doorsWorksSurveyor` 12/12, `underDevelopmentDoors` 28/28, `doorSites.walker` 4/4, `moduleScopeCwdRatchet` 6/6 (the
+  join's tests/build root cured on the join: green here), `observedShapeReaders.walker` 47/47, `accountGalleryLazy` 1
+  passed, 1 skipped as before; `screenLetterFeedAtRest` 4/4, `dmScreenWizardNewsPrivacy` 1/1.
+- `customContentReaders.walker` 5/5: no direct reader named. No STOP.
+- The register's test `presumedThings.walker` 43/43; `styleLaw.walker` 20/20.
+- THE ONE RED: `tests/store/accountImportSlice.test.js`, 1 of 27, "non-premium skips campaigns with a notice":
+  expects the reason to match /premium/i; the join's words build (4f4d84e48, RULED-8) made it "Importing campaigns needs
+  Cartographer." RED ON THE JOIN'S TIP 36da4bddd5 ALONE, identically (scratch worktree, 1 of 27). NOT ON THE JOIN'S LIST:
+  its STATE names no `accountImportSlice` (searched); the join's, not this lane's; nothing touched.
+- `negativeAssertionAnchor.walker`, by name because the arm now carries a negative: 9/9 with the arm. SAID: the arm's
+  first cast read the page with a bare `not.toMatch` and this walker named it (1 un-anchored, ceiling 0); re-cast to the
+  house's `expectAbsentWithAnchor`, the three plants re-run on it, each red as in the table.
+- Not run, as the prompt says: `e2e/pinned-footer.spec.js`.
+
+THE DOORS' TABLES AND THE WALKER'S COUNT, before the merge beside after (counted by the walker's own scan and tables):
+
+| | before (753e6cd6d8) | the join alone (36da4bddd5) | after (the tip) |
+|---|---|---|---|
+| rows: customContent, guide, selling, works | 12, 15, 12, 12 = 51 | 11, 15, 10, 11 = 47 | 12, 15, 11, 12 = 50 |
+| files under src/ that ask the registry or mount the door | 46 | 43 | 46 |
+
+WHY IT MOVED: `selling.js` 12 to 11, the join's own act: WORDS-BUILD A (4f8c1a18c, RULED-4 PR5, T-29) took off the
+Pricing FAQ's cancelling sentence with its row ("the door's withheld sentence with it"). The same 46 files ask the
+registry before and after (the two lists diffed equal: `PricingBands.jsx` still asks for its other rows). This unit adds
+no row and no asking file.
+
+## CLOSE
+
+DOORS 23 BUILT: the merge d46359dd0 (the join 36da4bddd5) and the arm's re-cast pushed together; the joiner may now
+merge the lane without a conflict.

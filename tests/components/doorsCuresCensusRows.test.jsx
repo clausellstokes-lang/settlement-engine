@@ -1,19 +1,21 @@
 /** @vitest-environment jsdom */
 /**
- * doorsCuresCensusRows.test.jsx — THE CENSUS ROWS THE DOORS' FIRST READER CLASSED, AS THE
+ * doorsCuresCensusRows.test.jsx: THE CENSUS ROWS THE DOORS' FIRST READER CLASSED, AS THE
  * CHAIR RULES EACH (src/lib/underDevelopment.js; the seventeenth chair's ruling T-35, unit 5).
  *
  * Guaranteed while the Realm is closed, on the DM Screen with a settlement open: "Session
  * prep" over the Chronicler's Letter (D10), the Auspice (D11) and the temper picker (D12)
- * are withheld; the dossier and the ledger stand; no door is drawn inside the page. With
- * nothing open, the empty line does not name the auspices. On the Account's subscription
- * section (SB3), the line of what the top tier unlocks is two sentences, and the mark ends
- * the second, which names only closed things, while either of its doors is closed. With the
- * doors opened by the one helper (tests/helpers/openDoors.js), the three panels and the
- * empty line return as on the base, and no mark shows.
+ * are withheld; the dossier and the ledger stand; no door is drawn inside the page. On the
+ * Account's subscription section (SB3), the line of what the top tier unlocks is two
+ * sentences, and the mark ends the second, which names only closed things, while either of
+ * its doors is closed. With the doors opened by the one helper (tests/helpers/openDoors.js),
+ * the three panels return as on the base, and no mark shows.
  *
- * THE SUBTITLE (the seventeenth chair's ruling T-40): while the Realm is closed the page's
- * subtitle does not name the letter, which the Realm's door withholds; opened, the base's line.
+ * WITH NOTHING OPEN, THE DM SCREEN NAMES NEITHER THE AUSPICES NOR THE LETTER WHILE THE REALM
+ * IS CLOSED; AND ITS EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE WITH THE REALM CLOSED
+ * AND WITH IT OPENED. (The chair's ruling of 2026-12-08 on the fourth join's words: the
+ * empty line is one line and the page's head has no subtitle; T-35's and T-40's variants
+ * are spent.) Both are read off the page as rendered.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -42,18 +44,14 @@ vi.mock('../../src/hooks/useFounderTileEligible.js', () => ({ useFounderTileElig
 import DmScreen from '../../src/components/screen/DmScreen.jsx';
 import AccountSubscriptionSection from '../../src/components/account/AccountSubscriptionSection.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const SETTLEMENT = { name: 'Anyuan', tier: 'village', population: 624, institutions: [], npcs: [] };
-const EMPTY_OPEN = 'Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.';
-const EMPTY_CLOSED = 'Open a settlement from your library to set the table: its dossier and its ledger will gather here.';
 const SB3_FIRST = 'Cartographer unlocks: unlimited saves and unlimited PDF/JSON export.';
 const SB3_SECOND = 'It also unlocks neighbours and custom content.';
 const MARK = 'Under development';
-const SUBTITLE_OPEN = 'Your letter, your dossier, and the two faces of the table.';
-const SUBTITLE_CLOSED = 'Your dossier and the two faces of the table.';
-/** The page's head: the block that holds its eyebrow, its title and its subtitle. */
-const pageHead = () => screen.getByRole('heading', { level: 1, name: 'The DM Screen' }).parentElement;
-const subtitleOf = () => pageHead().querySelector('p')?.textContent;
+/** The auspices and the letter, in any of their forms ("auspice", "Auspices", "Letter"), read lower-cased. */
+const CLOSED_THINGS = ['auspic', 'letter'];
 const SUB_PROPS = {
   creditBalance: 0, activeSaves: 1, inactiveSaves: 0, maxSaves: 3, portalBusy: false,
   handleManageBilling: vi.fn(), purchaseError: null, purchasing: null, handlePurchase: vi.fn(),
@@ -77,11 +75,14 @@ describe('the Realm closed: the DM Screen withholds D10, D11 and D12 and draws n
     expect(document.querySelector('[data-under-development-mark]')).toBeNull();
   });
 
-  test('nothing open: the empty line does not name the auspices', () => {
+  test('nothing open: the page as rendered names neither the auspices nor the letter', () => {
     H.state = { settlement: null, campaigns: [], activeCampaignId: null };
     const { container } = render(<DmScreen />);
-    expect(emptyLine(container)).toBe(EMPTY_CLOSED);
-    expect(container.querySelector('a')?.textContent).toBe('your library');
+    const line = emptyLine(container);
+    expect(line).toBeTruthy();
+    // The page's whole text, the empty line its anchor: the empty state is what rendered.
+    const page = container.textContent.toLowerCase();
+    for (const closedThing of CLOSED_THINGS) expectAbsentWithAnchor(page, closedThing, line.toLowerCase(), 'the DM Screen, nothing open');
   });
 });
 
@@ -94,11 +95,14 @@ describe('the Realm opened by the helper: the DM Screen is what it was', () => {
     expect(screen.getByText('Session prep')).toBeTruthy();
   });
 
-  test('nothing open: the empty line as on the base', () => {
-    H.open = [DOOR.REALM];
+  test('nothing open: the empty line needs no variant, the same line as with the Realm closed', () => {
     H.state = { settlement: null, campaigns: [], activeCampaignId: null };
-    const { container } = render(<DmScreen />);
-    expect(emptyLine(container)).toBe(EMPTY_OPEN);
+    const closed = emptyLine(render(<DmScreen />).container);
+    cleanup();
+    H.open = [DOOR.REALM];
+    const opened = emptyLine(render(<DmScreen />).container);
+    expect(closed).toBeTruthy();
+    expect(opened).toBe(closed);
   });
 });
 
@@ -126,28 +130,5 @@ describe('SB3: what the top tier unlocks, two sentences, the mark ending the one
     const line = unlocksLine();
     expect(line.textContent).toBe(`${SB3_FIRST} ${SB3_SECOND}`);
     expect(line.querySelectorAll('[data-under-development-mark]').length).toBe(0);
-  });
-});
-
-describe("the subtitle (T-40): it does not name the letter while the Realm is closed", () => {
-  test('the Realm closed, with a settlement open and with nothing open: the new line; no "letter" in the head', () => {
-    for (const settlement of [SETTLEMENT, null]) {
-      H.state = { settlement, campaigns: [], activeCampaignId: null };
-      render(<DmScreen />);
-      expect(subtitleOf()).toBe(SUBTITLE_CLOSED);
-      expect(pageHead().textContent).toBe(`At the tableThe DM Screen${SUBTITLE_CLOSED}`);
-      expect(/letter/i.test(pageHead().textContent)).toBe(false);
-      cleanup();
-    }
-  });
-
-  test("the Realm opened by the helper, with a settlement open and with nothing open: the base's line", () => {
-    H.open = [DOOR.REALM];
-    for (const settlement of [SETTLEMENT, null]) {
-      H.state = { settlement, campaigns: [], activeCampaignId: null };
-      render(<DmScreen />);
-      expect(subtitleOf()).toBe(SUBTITLE_OPEN);
-      cleanup();
-    }
   });
 });
