@@ -202,9 +202,12 @@ export default function AboutManifesto() {
           {CD.operations.count} operations the engine can perform, each with its class and whether it
           can be undone.
         </p>
-        <p style={{ ...PROSE, margin: '0 0 18px' }}>
+        <p style={{ ...PROSE, margin: '0 0 14px' }}>
           The simulation moves world-level state: economies, institutions, the powers and who holds
           them. It kills no named character: that story is yours to tell.
+        </p>
+        <p style={{ ...PROSE, margin: '0 0 18px' }}>
+          The town map is drawn from the same settlement as the dossier.
         </p>
         <Mechanism title="The inputs">
           Your slider

@@ -46,6 +46,9 @@ describe('About manifesto — the trust page', () => {
     // page names no covenant. (P36's one-name pin held the band's heading until then.)
     expect(text).toContain('operations the engine can perform, each with its class and whether it can be undone.');
     expect(text).not.toMatch(/covenant/i);  // anchored: the registry's fact, moved from the band, is asserted present just above
+    // RULED-6 (C6 narrowed): the map's fact, said of the town map alone.
+    expect(text).toContain('The town map is drawn from the same settlement as the dossier.');
+    expect(text).not.toContain('Every map renders');  // anchored: the narrowed line is asserted present just above
     expect(text.toLowerCase()).toContain('one tick, in dependency order');
     // RULED-2 AI-e/AI-h (2026-12-06): the eyebrow's words became the band's heading.
     expect(text).toContain('Where the AI fits');
