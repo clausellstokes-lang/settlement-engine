@@ -60,7 +60,7 @@ describe('applyDocumentHead — per-route OG + Twitter', () => {
   // crawler got one INDEXABLE frame per path, all four carrying the generic site
   // description, for content that is a section of another page.
   it('a retired compare path is marked noindex, not left as a soft duplicate', () => {
-    for (const view of ['compare', 'compare-chatgpt', 'compare-worldographer', 'compare-kanka']) {
+    for (const view of ['compare', 'compare-chatgpt', 'compare-worldographer', 'compare-kanka', 'covenant', 'bounty']) {
       applyDocumentHead(view);
       expect(meta('name', 'robots'), `${view} is indexable`).toBe('noindex, nofollow');
     }

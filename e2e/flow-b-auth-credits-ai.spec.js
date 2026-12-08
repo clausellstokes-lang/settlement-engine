@@ -74,9 +74,9 @@ async function openAuthModal(page) {
   const signInBtn = page.getByRole('button', { name: /^Sign[\s-]?In$/i }).first();
   await expect(signInBtn).toBeVisible();
   await signInBtn.click();
-  // Wait for modal content to render — "Sign in to keep your work" is
+  // Wait for modal content to render — "Sign in to save your work" is
   // the canonical opening line.
-  await page.waitForSelector('text=/Sign in to keep your work|Create a free .* account/i', { timeout: 5_000 });
+  await page.waitForSelector('text=/Sign in to save your work|Create a free .* account/i', { timeout: 5_000 });
 }
 
 test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
@@ -98,14 +98,14 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
 
   test('clicking Sign In opens the AuthModal in the signin view', async ({ page }) => {
     await openAuthModal(page);
-    await expect(page.getByText('Sign in to keep your work', { exact: false })).toBeVisible();
+    await expect(page.getByText('Sign in to save your work', { exact: false })).toBeVisible();
     await expect(page.getByLabel('Email address', { exact: true })).toBeVisible();
   });
 
   test('AuthModal default view is signin (not signup)', async ({ page }) => {
     await openAuthModal(page);
     // Signin copy is present; signup copy isn't.
-    await expect(page.getByText('Sign in to keep your work', { exact: false })).toBeVisible();
+    await expect(page.getByText('Sign in to save your work', { exact: false })).toBeVisible();
     await expect(page.getByText(/Create a free .* account/i)).toHaveCount(0);
   });
 
@@ -169,7 +169,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     await page.keyboard.press('Escape');
     // The modal MAY or MAY NOT close on Escape depending on
     // implementation. Try clicking the backdrop as fallback.
-    const stillOpen = await page.getByText('Sign in to keep your work', { exact: false }).isVisible();
+    const stillOpen = await page.getByText('Sign in to save your work', { exact: false }).isVisible();
     if (stillOpen) {
       // Backdrop click — top-left corner outside the modal box.
       await page.mouse.click(2, 2);
@@ -186,7 +186,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
     const ctaBtn = page.getByRole('button', { name: /Sign in to continue|Create free account/i });
     await expect(ctaBtn).toBeVisible();
     await ctaBtn.click();
-    await expect(page.getByText('Sign in to keep your work', { exact: false })).toBeVisible();
+    await expect(page.getByText('Sign in to save your work', { exact: false })).toBeVisible();
   });
 
   test('after generation: anonymous Save attempt routes through auth (no silent save)', async ({ page }) => {
@@ -205,7 +205,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
       await saveToLibrary.click();
       // Either auth modal opens OR a sign-in nudge appears inline.
       await expect.poll(async () => {
-        const authOpened = await page.getByText('Sign in to keep your work', { exact: false })
+        const authOpened = await page.getByText('Sign in to save your work', { exact: false })
           .isVisible().catch(() => false);
         const nudgeShown = await page.getByText(/[Ss]ign in|free account/i).first()
           .isVisible().catch(() => false);

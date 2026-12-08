@@ -67,20 +67,24 @@ describe('TermsPage — Refunds and cancellation subsection', () => {
   });
 });
 
-describe('TermsPage — the trust page it points at', () => {
+describe('TermsPage — where ownership is exercised', () => {
   afterEach(() => cleanup());
 
-  // /covenant was a declared public route with no inbound link outside
-  // lib/routes.js, whose comment called it "footer-linked" while no footer carried
-  // it. The Terms "Your content" section is where ownership is stated, so it is
-  // where the covenant that spells ownership out belongs.
-  it('the content section opens the Portability Covenant', () => {
+  // RULED-5 row L1: the Portability Covenant is retired (RULED-4 1.2), so the Terms
+  // "Your content" section names where export, import and deletion are done (the
+  // Account page) and where deletion's reach is set out (the Privacy page), and it
+  // links no retired address.
+  it('the content section opens the Account page and the Privacy page, not /covenant', () => {
     const { container } = render(<TermsPage />);
     expect(container.textContent.length, 'the Terms page rendered almost nothing').toBeGreaterThan(400);
     const section = container.querySelector('#terms-content').closest('section');
-    const link = section.querySelector('a[href="/covenant"]');
-    expect(link, 'the covenant has no door from the Terms content section').toBeTruthy();
-    expect(link.textContent).toBe('Portability Covenant');
+    const account = section.querySelector('a[href="/account"]');
+    expect(account, 'the content section has no door to the Account page').toBeTruthy();
+    expect(account.textContent).toBe('Account page');
+    const privacy = section.querySelector('a[href="/privacy"]');
+    expect(privacy, 'the content section has no door to the Privacy page').toBeTruthy();
+    expect(privacy.textContent).toBe('Privacy page');
+    expect(section.querySelector('a[href="/covenant"]'), 'the Terms still link the retired covenant').toBeNull();
   });
 });
 

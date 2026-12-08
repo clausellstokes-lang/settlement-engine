@@ -621,7 +621,10 @@ export default function App() {
           pageBg.clean ? '' : 'page-bg',
           pageBg.isFlow ? 'is-flow' : '',
           pageBg.paintedBelowHeader ? `page-painted scrim-${pageBg.scrimProfile}` : '',
-        ].filter(Boolean).join(' ')}
+          // THE WASH (config/pageBackgrounds.js VIEW_GROUNDS; styles/siteWash.css): a listed view's wrapper carries
+          // `page-wash`, its outline's name and its sheet's width; every other view's wrapper is today's (null: no attribute).
+          pageBg.ground === 'wash' ? 'page-wash' : '',
+        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width}
         // From 640 to 1023 px the fixed bottom bar holds the viewport's bottom edge above an
         // in-flow footer, so the page ends BOTTOM_NAV_H lower (0px from 1024 up; phones keep
         // their own main and footer clearances).
@@ -757,7 +760,8 @@ export default function App() {
           // that reserve and the bar's own measured height plus its safe-area inset, so it
           // can never be smaller than the chrome it clears and never shrinks from today.
           paddingBottom: isMobile ? `max(${CHROME.mainPadMobile}px, ${BOTTOM_NAV_H})` : `${SP.lg}px`,
-          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`,
+          // Under the wash main has no padding of its own: styles/siteWash.css owns the room around the page.
+          paddingLeft: `${isMobile ? SP.md : SP.xxl}px`, ...(pageBg.ground === 'wash' && { paddingTop: undefined, paddingRight: undefined, paddingBottom: undefined, paddingLeft: undefined }),
         }}>
           {/* A lazy chunk-load failure (stale deploy, dropped connection) throws
               from inside Suspense. Without a boundary here that throw escapes to the

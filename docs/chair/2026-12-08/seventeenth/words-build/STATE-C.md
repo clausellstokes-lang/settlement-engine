@@ -686,3 +686,26 @@ A BASE'S RED NAMED, NOT CHASED: `tests/components/surveyorConstructionPanel.test
 and "a revise pass is DELTA-ONLY ..." red at the base with the old words (2 of 5, `construct-deviations` never renders);
 the same two at the tip. Under a loaded parallel run its third ("commits a settlement ...") times out the same way; alone
 it is green.
+
+### C4-2. UNIT (6): THE JOIN MERGED, CONFIRMED
+
+`git fetch origin lane/fourth-join-2026-12-06` at 20:13 UTC: its tip 870074f279 (JOINER 11 CLOSED 7dbe0128fa), 71
+commits this lane lacked. Merged with no conflict (auto-merged `src/copy/en.js`, `src/lib/routes.js`,
+`tests/copy/copy.test.js`, `tests/lint/presumedThings.widened.register.json`); 115 files moved (34 under docs/chair, 22
+src/components, 18 tests/components, 8 tests/copy, 5 src/styles, 4 src/lib, the rest tests).
+THE REGISTER after the merge: in the door's form (`JSON.stringify(register, null, 1)` plus one newline: true); its lines
+27 to 30 byte-equal to the doors lane's at 42626583b7 (`diff`: equal). The door's `--check`: fresh 1, stale 1, banked
+4,630. The PlaceInRegionCard hit LEFT WITH THE JOIN, as C3 said. THE ONE PAIR LEFT IS THE JOIN'S: PrivacyPage.jsx
+`market` fresh 80a4e3c7cb63805f, stale f4e89b5733a0eac7 (JOINER 11's apostrophes curled, 7dbe0128f, moved the line's
+hash); the same pair, the same counts, on the join's own tip in a worktree (banked 4,627 there). No file of this lane;
+not banked here.
+THE GATES BY NAME, merged tree against the join's tip in a worktree, same files (`tests/copy` whole, copyKeyResolution,
+samenessCensus, errorCopyBaseline, prerenderRoutes, metaShell, sitemap, the presumed-things walker, the style law's
+walker, and the three component tests that read this lane's lines): merged 6 red of 510, join 8 red of 335. The six are
+on both: `tests/copy/hallWordsPin.test.jsx` (the Founders' Hall's pinned words: the join's), the presumed-things
+walker's two arms (the PrivacyPage pair: the join's), the Surveyor file's three (the base's, C4-1; the third under load).
+The join's two `tests/copy/voiceMechanics.test.js` reds are gone on the merged tree (this lane's reader cure, C3-1). The
+style law's walker: green on both.
+NOT THIS LANE'S, NAMED AND LEFT RED: `tests/lint/proseNumerics.test.js` 1 red of 65 with `tests/ui/economicsTabFlow.test.js`
+(the baseline `tests/lint/.prose-numerics-baseline.json` is re-keyed once by the joiner at the final tree); the server text
+X12 (the joiner's, at the final tree).
