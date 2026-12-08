@@ -7,7 +7,7 @@
  * no form, no upgrade pitch. The pages promise nothing.
  *
  * A LEAF: it imports React's id hook, the copy registry, theme tokens, the shared phone
- * flag, the lettering's outlines and its own stylesheet only, never a closed feature, so mounting it
+ * flag and the lettering's outlines only, never a closed feature, so mounting it
  * fetches nothing of the page it stands in front of. Every mount takes it lazily (the
  * eager shell, and the Gallery and Compendium chunks, which are lazy themselves), so it
  * and the outlines stay off the first-paint closure.
@@ -22,8 +22,8 @@
  *
  * THE GROUND: the theme's gold measures under 3 to 1 on the light grounds of the four
  * pages, so the door stands on one plain panel of the theme's darkest ground (INK),
- * the same on all four. Its corner is the theme's small radius token, set by the door's
- * own stylesheet (../styles/underDevelopment.css, which rides the door's lazy chunk).
+ * the same on all four. The panel is square, no rounded corner, by the owner's word of
+ * 2026-12-08 (squared with the rest of the rebuilt site).
  */
 import { useId } from 'react';
 import { t } from '../copy/index.js';
@@ -31,7 +31,6 @@ import { GOLD, INK } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { DOOR_LETTERING_PATH, DOOR_LETTERING_VIEWBOX } from './doorLetteringOutline.js';
 import Page from './primitives/Page.jsx';
-import '../styles/underDevelopment.css';
 
 /** The hairline above and below the lettering: the same gold, fading out at both ends. */
 function hairline(gap, side) {

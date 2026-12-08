@@ -12,6 +12,9 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const H = vi.hoisted(() => ({
   open: null, // null: the real registry; an array: those doors opened by the double
@@ -267,5 +270,50 @@ describe('the door itself', () => {
     // The hairlines are drawn, not said.
     const lettering = container.querySelector('[data-door-lettering]');
     expect([...lettering.children].map((el) => el.getAttribute('aria-hidden'))).toEqual(['true', null, 'true']);
+  });
+});
+
+// ── THE SQUARE DOOR (the owner's word of 2026-12-08, answering the question T-23 kept for him:
+// the door's panel is squared with the rest of the rebuilt site). No rounded corner by any road:
+// not in the panel's own style, not by any stylesheet under src, not by a stylesheet of its own.
+const blankComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+function* cssUnder(dir) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) yield* cssUnder(p);
+    else if (name.endsWith('.css')) yield p;
+  }
+}
+/** Every rule whose selector names the door's panel (not the mark) and sets any corner radius. */
+const doorRadiusRules = (rel, css) => [...blankComments(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+  .filter(([, selector, body]) => /data-under-development(?![-\w])/.test(selector)
+    && /(^|[;\s])border(-[a-z]+)*-radius\s*:/i.test(body))
+  .map(([, selector]) => `${rel}: ${selector.trim()}`);
+
+describe('the door is square (the owner, 2026-12-08)', () => {
+  test('the panel has no rounded corner by any road: its own style, any stylesheet under src, a stylesheet of its own', async () => {
+    const { default: UnderDevelopment } = await import('../../src/components/UnderDevelopment.jsx');
+    // (i) the rendered panel, all four doors: its own style carries no radius.
+    for (const door of CLOSED_DOORS) {
+      const { container } = render(<UnderDevelopment door={door} />);
+      const panel = container.querySelector(`[data-under-development="${door}"]`);
+      expect(panel, `the ${door} door renders its panel`).toBeTruthy();
+      expectAbsentWithAnchor((panel.getAttribute('style') || '').toLowerCase(), 'radius', 'background', `the ${door} panel's own style`);
+      cleanup();
+    }
+    // (ii) no stylesheet under src rounds it; the detector is shown to bite first.
+    expect(doorRadiusRules('probe.css', '[data-under-development] { border-radius: var(--radius-sm); }')).toHaveLength(1);
+    expect(doorRadiusRules('probe.css', '@media (min-width: 1px) { .a, [data-under-development="realm"] { border-top-left-radius: 2px } }')).toHaveLength(1);
+    expect(doorRadiusRules('probe.css', '[data-under-development-mark] { border-radius: 4px; }')).toHaveLength(0);
+    const root = process.cwd();
+    const walked = [...cssUnder(join(root, 'src'))].map((p) => relative(root, p).replace(/\\/g, '/'));
+    expect(walked.length, 'the stylesheets walked under src').toBeGreaterThan(0);
+    const rounded = walked.flatMap((rel) => doorRadiusRules(rel, readFileSync(join(root, rel), 'utf8')));
+    expect(rounded, `a stylesheet under src rounds the door's panel (${walked.length} walked)`).toEqual([]);
+    // (iii) the door imports no stylesheet.
+    const source = readFileSync(join(root, 'src/components/UnderDevelopment.jsx'), 'utf8');
+    const imports = [...source.matchAll(/^import\s+(?:[^'"]*?\sfrom\s+)?['"]([^'"]+)['"]/gm)].map(([, spec]) => spec);
+    expect(imports, "the door's imports are read").toContain('./theme.js');
+    expect(imports.filter((spec) => /\.(css|scss|sass|less)(\?|$)/.test(spec)), 'the door imports a stylesheet').toEqual([]);
   });
 });
