@@ -1056,7 +1056,7 @@ export const en = Object.freeze({
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
     emptyTitle:   'No public dossiers yet.',
-    emptyBody:    'Be the first to publish one. Every shared dossier becomes a permanent page anyone can find.',
+    emptyBody:    'Be the first to publish one. A shared dossier gets its own page that anyone can find.',
     emptyFilteredBody: 'No settlements match your filters.',
     clearFilters: 'Clear filters',
     loadError:    'The gallery could not be loaded. Try again in a moment.',
