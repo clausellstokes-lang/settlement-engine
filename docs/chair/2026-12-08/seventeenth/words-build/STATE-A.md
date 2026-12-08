@@ -1,7 +1,8 @@
 # WORDS-BUILD A: STATE
 
-**WORDS-BUILD A BUILT 8236666698** (the join 1aeee92d6a merged at 31cc01212e). Three rows held on the chair's rulings
-(PR1, PR5, L4): asked, listed below; they are built as a further unit when ruled.
+**WORDS-BUILD A STOP RULED-10** (at my line, about 300k tokens; COMMON-SEVENTEENTH point 6). Built and pushed: RULED-1, 4
+and 9 whole, with the chair's rulings T-28 (PR1), T-29 (L4, PR5) and the owner's USD (P1); the join 1aeee92d6a merged
+at 31cc01212e. LEFT: the tenth words ruling (RULED-10) on my pages, NOT STARTED. See "FOR THE SUCCESSOR" at the end.
 
 The seventeenth chair's words builder A (wave 1 of the site's rebuild). Pages: the landing; Pricing and buying; the
 Compendium (not "My Custom Content"); Create; the Gallery and the public frames (not Maps or Campaigns).
@@ -50,7 +51,17 @@ Pricing 232 to 172, with the Founder lines that print nowhere 55 to 28 and the m
 Compendium 83 to 49; Gallery 67 to 49; the unread keys 26 to 0; the realm picture's record 16 to 9.
 NOT RUN: the guard's base-beside-tip run of every page and the fixed set (the tool is not on the join).
 
-## Asked of the chair, waiting
+## The chair's later rulings, built (after the first close at 8236666698)
+
+| Commit | What |
+|---|---|
+| a524fd632b | PR1 as T-28 rules (lead and body); P1 whole on the owner's fact "USD" (2026-12-08) |
+| 881deffdb8 | L4 and L5 as T-29 rules. THE COUNT, by T-29's rule at the tip: Population (`ConfigurationPanel.jsx:312`), Trade Route (:342), Terrain (:367), Cultural tradition (:382), Generated themes (:395), Age (:455), Regional Threat (:474), Magic in the World? (:484); Economy, Military, Magic, Religion, Criminal (`PrioritySliders.jsx:34-38`, mounted at `CharacterPresetCard.jsx:234`); nearby resources (`ConfigurationPanel.jsx:523`), stresses (:524); Institutions, Available Services, Trade Dynamics (`LayeredConfigurationPanel.jsx:61-63`). NOT counted: the name (:293), Custom Population (:380, shown only for a custom size), the character preset, the custom-content switch (a closed door), Place in Region (`LayeredConfigurationPanel.jsx:225`, census row 10, a closed door). 18 |
+| 4f8c1a18cc | PR5 as T-29 rules. Door tests (`sellingDoors`, `sellingDoorsPricingPage`, `doorSites.walker`, `doorMounts.walker`): before, 4 files 38 tests green; after, green. Plant: a living-simulation sentence appended to the answer reds 4 arms; restored, sha256 equal (cdf35d0c5ac1ff4f) |
+
+T-25: the `landingProseGrounding` row is WITHDRAWN (green at my base, run by name): the list is 62.
+
+## Asked of the chair (all answered)
 
 1. PR1 (RULED-5 section 7's condition): the $2.99 purchase delivers a PDF only (`src/config/pricing.js:320`;
    `BuyThisDossier.jsx:229`), so "export bundle" says more than the code; and PR1 would repeat the bundle's lead. PR1 HELD.
@@ -108,20 +119,22 @@ NOT RUN: the guard's base-beside-tip run of every page and the fixed set (the to
 | Compendium, the canon class | CP3 | writes to your world’s canon (the receipt-bearing, undoable core) | writes to your world’s canon |
 | Compendium, the registry's note | CP1 | ... operations. Read, propose, write: the model narrates, it never decides. | ... operations. Read, propose, write. |
 | Landing tier strip; Pricing's Surveyor band | EA1, EA2 | AI · early access | AI |
+| Pricing, the bundle (PAID SURFACE: WHAT THE PURCHASE GIVES) | PR1 lead | {price} buys one settlement’s complete export bundle. Pay for the thing, own the thing. | {price} buys one settlement’s dossier as a PDF. Pay for the thing, own the thing. |
+| Pricing, the bundle (PAID SURFACE: WHAT THE PURCHASE GIVES) | PR1 body | The artifact is yours: it downloads, it prints, and it survives cancellation. No account required. | No account is needed. If you buy it with an account, you can download it again for as long as the settlement stays in your Library, on any plan. |
+| Pricing, under the header | P1 whole | (after the first build) The price on this page is the price at checkout, before tax. | The price on this page is the price at checkout, before tax. Prices are in US dollars. |
+| Landing, Forge | L4 | A living town in one click. Twenty dials when you want them. | Pick a size and forge. Eighteen dials when you want them. (the rule: T-29; THE CHAIR'S ALTERNATIVE, if he would rather no number: "Pick a size and forge. Every dial when you want it.") |
+| Landing, Forge | L5 whole | Pick a size and forge. Everything after the size is worked out ... | Everything after the size is worked out from the place: ... |
+| Pricing, "What happens to my worlds if I cancel?" | PR5 | Exports you bought are yours. Downloaded artifacts survive anything we do. Your Library keeps the free tier’s {freeSaves} saves active; settlements beyond that stay retrievable for {retentionMonths} months after downgrade (export them or re-subscribe), then they are removed. Canceling stops the living simulation service, never your ownership of what you exported. | When a subscription ends, the free tier’s {freeSaves} saves stay active. The rest can be exported or deleted for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept. |
 
 ## NOT BUILT, LISTED
 
 | Row | Why |
 |---|---|
-| RULED-1 L4 | held: the dial count (asked) |
 | RULED-1 L8 | DOOR: realm.micro prints only beside "See Cartographer", both withheld while the Realm is closed (`LandingBelowFold.jsx`, `!doorClosed(DOOR.REALM)`; the selling door table's row) |
-| RULED-1 P1, second sentence | "Prices are in US dollars.": the currency is the owner's fact |
 | RULED-1 P2 | MOVED by wave 0: today `band2.serviceLine` reads "Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written." (neither the old nor the new) |
 | RULED-1 P3, P4 | superseded by RULED-9 EA2 and RULED-4 PR1 |
 | RULED-1 G3, G6 | the sample's lines: the product's card prints "Town / 2.4k Pop / River" (`GalleryCard.jsx:169`, no mid dot) and has no "Filters: ..." line |
 | RULED-1 G5 | the footer: WORDS-BUILD C's |
-| RULED-4 PR1 | held: asked (what the purchase delivers) |
-| RULED-4 PR5 | held: asked (DOORS 16's withheld sentence; "export bundle") |
 | RULED-4 GL2 | DOOR: `WorldSectionToggles.jsx` is mounted only by `MapShareEditor.jsx` and `CampaignWorldView.jsx` (Maps, Campaigns) |
 | RULED-4 G3's `purchase.subtitle` (`en.js`, "Purchased credits never expire and apply to every ...") | no component reads the key (`PurchaseModal.jsx` reads `purchase.title`, `packsHeading`, `failureMessage`); not changed, listed |
 | RULED-9 H1, H2 | the hero's "Early access" and the Kickstarter line: his; nothing built until he gives the link |
@@ -146,3 +159,29 @@ arm holds the key's absence); `tests/ui/wizardEmptyState.proofPair.test.jsx`; `t
 Registers: `scripts/lib/style-law-scan.mjs` (the cut `gallery.antiAi` allow entry); `src/components/pricing/closedLines.js`
 (two keys follow their words); `tests/design/deepCraftKillList.test.js` rgbaLiterals 158 to 157.
 Not moved, read: `tests/build/prerenderRoutes.test.js:46,49` quotes C1's old line as the SITE DESCRIPTION (C's), unchanged.
+
+## FOR THE SUCCESSOR: RULED-10, NOT STARTED
+
+The chair's message of 17:12 UTC binds it (read it in this session's transcript or ask the chair to resend it). Read
+whole: `git fetch origin lane/site-words-11-2026-12-08 && git show FETCH_HEAD:docs/chair/2026-12-05/sixteenth/site-look-research/words/NAMES-AND-VERBS.md`,
+then `git fetch origin lane/chair-2026-11-08 && git show FETCH_HEAD:docs/chair/2026-12-05/sixteenth/site-look-research/words/RULED-10.md`
+(the ruling stands over the table). Rows on these pages: A1, A3 to A8, A9 with D2, A10 to A16, A18, A23, A24, A25, A27, A28,
+N1 to N3 (`ShareToGallery.jsx` :654, :704, :509), N4, N8 (`src/lib/seo.js` is this lane's for A24, A25, N8), S1 to S6, X1,
+X2, X5; S7 on a measure. The chair's amended forms (build these): A9 with D2 title "Leave this draft?", body "This draft
+isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again."; A11 "Pick a mode
+to forge another." with "Your last settlement remains saved above." CUT (say whether picking a mode passes the leave
+dialog when unsaved; if not, name the defect, mend nothing); A13 "Forge again"; A14 "Forge another", under it "Same
+settings for a new draft, or switch modes to start over."; A23 "A settlement is forged; the living world then runs its
+region for years." (the mark stays at the end; re-cast only `tests/components/doorsGuideRegistryHubs.test.jsx:26`'s
+constant); A27 adds `ConfigurationPanel.jsx:87` "Each selected stress is applied to the settlement."; A28 "... fresh for
+each settlement."; "... to roll them for each settlement ..."; "Roll all five priorities fresh for each settlement"; S2
+the note's title "Settlement size". NOT BUILT: A2, D1, D9, D10; no dead key of `en.js` cut. S7 ("All tiers" to "All
+sizes", `ControlsStrip.jsx:84`): first say where the strip mounts and what it filters; build only if no mount is in the
+dossier's own files or `tests/ui/safetyReaderBytes.test.jsx` and every test reading those grids is equal before and
+after. A4, A5: read `tests/components/createHeadersOnPlates.test.jsx:145` first; STOP on the row if it holds the small
+capitals line for the plate's sake. Titles of these pages in `src/lib/routes.js` are this lane's where a row changes one.
+Wording commits of their own; one line to the chair with the sha when in.
+
+TO RESUME: check out `lane/words-build-a-2026-12-08`; `npm ci`; the gates are `tools/gates-A.txt` (one vitest run of its
+entries); the proof is `node docs/chair/2026-12-08/seventeenth/words-build/tools/proof-A.mjs` (add RULED-10's rows to
+`tools/rows-A.tsv` with their new fragments); merge the join's tip again before the close (COMMON-REBUILD point 11).
