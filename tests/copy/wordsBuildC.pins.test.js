@@ -95,6 +95,12 @@ export const ROWS = [
   ['RULED-6', 'EP3', 'src/components/account/AccountEmailPreferencesSection.jsx', 'No consent setting was assumed.', "'Email preferences did not load. Nothing was changed; press Retry.'"],
   ['RULED-6', 'EP6', 'src/lib/emailPreferences.js', 'Rare, never a newsletter.', "description: 'Notes when a new feature ships.',"],
   ['RULED-6', 'EP8', 'src/lib/emailPreferences.js', "label: 'Realm activity'", null],
+  // RULED-7 the Session Ledger and DS4's ledger half (the chair's ruling by measure: mounted only on the DM Screen).
+  ['RULED-7', 'L1', 'src/components/tableLedger/TableLedgerPanel.jsx', '  return (\n    <Card title="The Session Ledger" kicker="At the table">', '  return (\n    <Card title="The Session Ledger">'],
+  ['RULED-7', 'L2', 'src/components/tableLedger/TableLedgerPanel.jsx', 'typed, bounded line the world', 'Record what happened at your table. Your own words are kept with each entry.'],
+  ['RULED-7', 'L9', 'src/components/tableLedger/TableLedgerPanel.jsx', 'recorded, awaiting the world', '{tableEvents.length} to apply</span>'],
+  ['RULED-7', 'L10', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Let the world feel it', 'onClick={commitTableEvents}>Apply them</Button>'],
+  ['RULED-4', 'DS4', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Never fed to the engine.', 'Kept verbatim on the receipt. Flavor only: the engine does not read it.'],
   ['RULED-6', 'X2', 'src/components/account/AccountDataPrivacySection.jsx', 'They will become unassigned', "{confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}"],
 ];
 

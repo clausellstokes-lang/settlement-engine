@@ -175,10 +175,9 @@ export default function TableLedgerPanel() {
   }
 
   return (
-    <Card title="The Session Ledger" kicker="At the table">
+    <Card title="The Session Ledger">
       <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: `0 0 ${SP.md}px` }}>
-        Record what happened at your table. Each entry becomes a typed, bounded line the world
-        remembers, and your own words are kept, verbatim, on the receipt.
+        Record what happened at your table. Your own words are kept with each entry.
       </p>
 
       <div style={{ marginBottom: SP.md }}>
@@ -222,7 +221,7 @@ export default function TableLedgerPanel() {
           style={{ ...selectStyle, resize: 'vertical', minHeight: 44 }}
         />
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `${SP.xs}px 0 0` }}>
-          Kept verbatim on the receipt. Never fed to the engine. Flavor only.
+          Kept verbatim on the receipt. Flavor only: the engine does not read it.
         </p>
       </div>
 
@@ -263,7 +262,7 @@ export default function TableLedgerPanel() {
 
       {tableEvents.length > 0 && (
         <div style={{ marginTop: SP.lg, borderTop: `1px solid ${SLATE_BG}`, paddingTop: SP.md }}>
-          <span style={labelStyle(mobile)}>{tableEvents.length} recorded, awaiting the world</span>
+          <span style={labelStyle(mobile)}>{tableEvents.length} to apply</span>
           <ul style={{ listStyle: 'none', margin: `${SP.xs}px 0 ${SP.md}px`, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.xs }}>
             {tableEvents.map((e) => (
               <li key={e.id} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontFamily: sans, fontSize: FS.sm, color: INK }}>
@@ -275,7 +274,7 @@ export default function TableLedgerPanel() {
             ))}
           </ul>
           <div style={{ display: 'flex', gap: SP.sm }}>
-            <Button variant="primary" size="sm" onClick={commitTableEvents}>Let the world feel it</Button>
+            <Button variant="primary" size="sm" onClick={commitTableEvents}>Apply them</Button>
             <Button variant="ghost" size="sm" onClick={discardTableEvents} style={{ color: SLATE }}>Discard</Button>
           </div>
         </div>
