@@ -770,3 +770,16 @@ PHONE CENSUS, NEWLY MOVED (added to JOINER 12's table; NOTHING re-recorded):
 | /roadmap | files | 6 | 4 (COLLAPSED) | SITE-PAGE ABOUT |
 | /roadmap | floored | 3 | 1 | SITE-PAGE ABOUT |
 CONFIRMED.
+
+### UNIT (2): THE GROUND'S UNIT 1b AND ITS WALKER CURE (written 21:51Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 21:47:30Z) |
+|---|---|---|---|---|
+| SITE-GROUND 5 unit 1b + 3b remainder | site-ground @ **947dc07ca3** (the named sha, NOT the branch's tip: bd50d18cc generate names its pages, 947dc07ca the anchor cure) | **a87d69e4c0** | none (merge-tree dry run clean; the merge); 5 files: `pageBackgrounds.js`, `washOutlines.test.js`, `viewPageGround.test.jsx`, `viewPages.test.js`, the lane's STATE | 9 files by name, 401 passed, 2 failed, 2 skipped (405); 7 of 9 green |
+- `git diff --stat 53d40850b7 HEAD -- src/App.jsx`: EMPTY (0 lines). `src/config/pageBackgrounds.js` after: About's `WASH_NAMES` and its two
+  `VIEW_GROUNDS` entries stand beside the ground's change. `node scripts/generate-wash-outlines.mjs --check`: exit 0, "4 outline(s) are the generator's own (terms, privacy, about, roadmap)".
+- The seven of unit (1), GREEN: `viewPages` 283 (265 after (1): +18), `viewPageGround` 12 (6: +6; the lane's 24 new arms), `viewGrounds` 43,
+  `pageBackgrounds` 13, `washOutlines` 9, `washWrapper` 12, `siteGrammarSheet` 13 (2 skipped).
+- **The anchor walker** 1/9 red: `tests/build/washOutlines.test.js` GONE from its list (GROUND's red CURED); lane C's five remain (`accountMenuRows`
+  L167, `accountSeatTransferPanelSilent` L32, `copy.test.js` 4 of ceiling 3, `phantomQuota` L231, `rootCardProduction` L65): a seat has them.
+- `phoneChromeFloor.census` 1/9: the same 17 rows as after (1); none newly moved.
+CONFIRMED.
