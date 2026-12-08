@@ -442,3 +442,15 @@ no new run at the base was made, by the chair's word):
 **THE FOUR PINS** (`tests/build/engineServiceStoreParity.test.js`): 4 of 4 red alike at c0a157a5ce and after each doors merge; RULED the
 final tree's (W-138). **docCounts** (`ARCHITECTURE.md` 215 migrations against 217; red since step 3, 32c9de348e): RULED the joiner's,
 ONCE, at the final tree.
+
+## JOINER 10 (the seventeenth chair's joiner seat; start file JOINER 9's, read as JOINER 10, with the chair's prompt of 18:48Z, which wins where they differ)
+
+Seated 2026-12-08 18:55 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (= the prompt's base; equal to the remote). Set up:
+`npm ci`, unshallowed, the ledger ref fetched, the chair's record read-only at `../chair`. Units, in order: (1) D-debts (3); (2) lay the new lint
+reds (no cure); (3) close, unless the chair names a further merge. Part 1 is NOT run whole again (RULED); parts 2 and 3 and first paint are
+JOIN-RUNS 1's, not this seat's.
+
+### UNIT (1): D-DEBTS (3) (written 19:02Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (each through `sh scripts/gate-tail.sh`, 18:56:37Z to 19:00:26Z) |
+|---|---|---|---|---|
+| D-debts (3) | doors-debts @ 42626583b7 (DOORS 18 BUILT b4238f51c5 + its STATE commit; 4 commits after f5fb5ef27c) | **e4118fcd94** | none; 7 files: 6 equal the lane's tip (blob ids), `src/styles/underDevelopment.css` DELETED as at the tip | `tests/lint/presumedThings.walker.test.js` 43 of 43, exit 0: **the PlaceInRegionCard red LEFT** (banked under `after-base: site-library-2026-12`); `node scripts/presumed-things-door.mjs --check` exit 0 (fresh 0, stale 0, first-register stale 0, banked 4629; strips fresh 0, stale 0, banked 108). The readers, by search (`components/UnderDevelopment`, `UnderDevelopment.jsx`, `underDevelopment.css`, `styles/underDevelopment` over tests, e2e, scripts): `underDevelopmentDoors`, `doorMounts.walker`; with the lane's own gate set `doorSites.walker`, `deepCraftKillList` and `shippedAssetLicence` (it walks shipped `.css`): 5 files, 52 of 52, exit 0. NOT run here: `VERIFY_DIST=1 tests/build/firstPaintNonJs` (reads dist; the build is JOIN-RUNS 1's) |
