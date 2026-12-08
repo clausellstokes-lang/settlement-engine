@@ -21,7 +21,7 @@ export const pricingPage = {
   // one source; this module adds only the new bands' strings.)
   band1: {
     // The no-hidden-fees line (Stripe pattern), rendered under the header.
-    noHiddenFees: 'The price on this page is the price at checkout. No setup fees, no seat math, no surprise renewals.',
+    noHiddenFees: 'The price on this page is the price at checkout, before tax.',
   },
 
   // ── Band 2 — subscriptions ────────────────────────────────────────────────
@@ -76,7 +76,7 @@ export const pricingPage = {
       name: 'The settlement bundle',
       lead: '{price} buys one settlement’s complete export bundle. Pay for the thing, own the thing.',
       body: 'The artifact is yours: it downloads, it prints, and it survives cancellation. No account required.',
-      where: 'The buy lives on the settlement itself. Forge a town, and the bundle is one click on its dossier.',
+      where: 'You buy it from the settlement’s dossier.',
       cta: 'Forge a settlement',
     },
     packs: {
@@ -123,7 +123,7 @@ export const pricingPage = {
   // ── Band 4 — the comparison table ─────────────────────────────────────────
   band4: {
     heading: 'What each plan includes',
-    engineNote: 'Every tier runs the same simulation. The engine itself is never tier-gated.',
+    engineNote: 'Every tier runs the same simulation.',
     columns: { feature: 'Capability', free: 'Free', cartographer: 'Cartographer' },
     areas: {
       'world-generation': 'World generation',
@@ -162,7 +162,7 @@ export const pricingPage = {
 
   // ── Band 5 — the objection-first FAQ ─────────────────────────────────────
   band5: {
-    heading: 'The questions that matter',
+    heading: 'Questions',
     items: [
       {
         q: 'What happens to my worlds if I cancel?',
