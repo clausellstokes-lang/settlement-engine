@@ -147,10 +147,8 @@ export default function AboutManifesto() {
         </p>
         <p style={{ ...PROSE, margin: '0 0 14px' }}>
           Sometimes what comes out is not what you pictured. You imagined a cathedral town; the
-          constraints gave you a garrison and a black market. That is not the tool arguing with you.
-          It is a variation worth sitting with. Why didn&rsquo;t the church reach this far, and what
-          fills the space where it didn&rsquo;t? In worldbuilding the unexpected result usually deepens
-          the setting more than the expected one would have, precisely because you had to earn it.
+          constraints gave you a garrison and a black market. Ask why the church never reached this
+          far, and what fills the space where it did not.
         </p>
       </Band>
 
@@ -198,6 +196,11 @@ export default function AboutManifesto() {
           </Caption>
         </div>
         <p style={{ ...PROSE, margin: '14px 0 14px' }}>
+          The same seed and the same history give the same world. The landing&rsquo;s town,{' '}
+          {CD.meta.demoWorld.name}, is forged from a fixed seed, and a test fails the build if it
+          comes out different. You can forge it yourself at the bottom of this page.
+        </p>
+        <p style={{ ...PROSE, margin: '14px 0 14px' }}>
           The <A href="/compendium?tab=operations">operation registry</A> lists all{' '}
           {CD.operations.count} operations the engine can perform, each with its class and whether it
           can be undone.
@@ -220,8 +223,7 @@ export default function AboutManifesto() {
           The five priority sliders don&rsquo;t guarantee institutions. They shift their probability
           and interact, so a high-Religion, low-Magic town tips toward heresy suppression. Production
           is sequential: a tannery needs hides, a leatherworker needs tanned leather, an armorer needs
-          both leather and metal. Break one link and the downstream chain fails, which is why a
-          prosperous settlement can be one burned mill away from decline.
+          both leather and metal. Break one link and the downstream chain fails.
         </Mechanism>
         <Mechanism title="Magic can stand in for a broken supply chain">
           A high-magic town gains arcane institutions, and its magic also buffers against
@@ -239,9 +241,9 @@ export default function AboutManifesto() {
         </Mechanism>
         <Mechanism title="Stresses compound into new conditions">
           Two stresses together make a third, named thing. Famine in a politically fractured town
-          isn&rsquo;t only scarcity. It is food distribution contested by powers, which changes who
-          is hoarding, which bloc controls the grain, and where the danger sits. The dossier names the
-          compound condition, not just its parts, so you always know what you are actually running.
+          becomes food distribution contested by powers, which changes who is hoarding, which bloc
+          controls the grain, and where the danger sits. The dossier names the compound condition
+          beside its parts.
         </Mechanism>
         <Mechanism title="Who your neighbour is changes the economy">
           A settlement is shaped by its neighbour before its own institutions are even chosen. A trade
@@ -260,8 +262,7 @@ export default function AboutManifesto() {
           the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo; always names
           the deployment or the famine driving it. Advance time and they shift together: a war drains
           economic capacity, which lowers the settlement&rsquo;s strength, which feeds the drive back
-          toward peace. That loop is why the war layer ends its own wars; peace is the equilibrium it
-          returns to, not a script.
+          toward peace. That loop is why the war layer ends its own wars.
         </Mechanism>
         <Mechanism title="Every change carries a why-trace">
           Each tick writes a before-and-after diff over the causal variables, with the reasons the
