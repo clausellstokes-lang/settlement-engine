@@ -709,3 +709,14 @@ style law's walker: green on both.
 NOT THIS LANE'S, NAMED AND LEFT RED: `tests/lint/proseNumerics.test.js` 1 red of 65 with `tests/ui/economicsTabFlow.test.js`
 (the baseline `tests/lint/.prose-numerics-baseline.json` is re-keyed once by the joiner at the final tree); the server text
 X12 (the joiner's, at the final tree).
+
+### C4: THE LANE'S CLOSE
+
+Every ruled row of this lane is built, listed under MOVED, or listed as a STOP row. Unit (5) 6b4883b91: RULED-10's
+five rows built; no STOP row (the style law: 0 hits); no MOVED row; N8 moved to WORDS-BUILD A by the chair. Unit (6)
+8d70fef35: the join's tip 870074f279 merged. Reds that stand, each with its owner: the PrivacyPage pair and
+`hallWordsPin` (the join's); the Surveyor file's two, three under load (the base's); proseNumerics and X12 (the
+joiner's, at the final tree). ASKED AND OPEN from C2, unchanged: the "market" rows 2 to 1 (C2-3); L11's dynamic read
+(C2-5); FOR THE OWNER'S SIGNING: proseNumerics (C2-7).
+
+WORDS-BUILD C BUILT 8d70fef35
