@@ -40,6 +40,8 @@ Which runs of 10, 11 and 12 px are marks and which are working text is being cou
 
 The entry grows about 14% longer (2,986 to 3,402 px at 1440). Nothing is cut and nothing wraps under its control.
 
+MEASURED BY THE BUILD (ruling 6; the proof tool's production builds, the whole page at 1440, base d5a7a2ae29 beside tip 473cf071df): the entry 3,148 to 3,564 px (+416, about 13%); the hub 1,042 to 1,043 px. At 390 neither moved by a pixel.
+
 ## Different sizes a page uses
 
 | Pages | Today | After |
