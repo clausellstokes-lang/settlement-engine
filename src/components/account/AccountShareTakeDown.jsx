@@ -19,10 +19,15 @@
  * Nothing renders without a person, while the lists are read, or when nothing is shared.
  * It imports nothing of the closed features and stands whether their doors are open or
  * closed.
+ *
+ * THE PAGE'S LOAD (the chair's ruling T-4 (a)): the two reads and "End link" come from
+ * `lib/galleryUnlisted.js`, which carries only the client. `unshareMap` stays in
+ * `lib/gallery.js` and is imported when the person first confirms a removal, so opening the
+ * Account page loads none of the gallery's reading code (held by
+ * tests/build/accountGalleryLazy.test.js).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchMyListedMaps, fetchMyUnlistedMaps, revokeMapUnlisted } from '../../lib/galleryUnlisted.js';
-import { unshareMap } from '../../lib/gallery.js';
 import {
   ACCOUNT_SHARES as W, controlLabel, endQuestion, removeQuestion,
 } from '../../copy/accountShares.js';
@@ -128,8 +133,12 @@ export default function AccountShareTakeDown({ userId }) {
     setBusy(true);
     setFailed(false);
     try {
-      if (act === 'unlist') await unshareMap(id);
-      else await revokeMapUnlisted(id);
+      if (act === 'unlist') {
+        // Loaded at the first removal, not with the page: the gallery's module carries its
+        // reading code, which the Account page does not need (the chair's ruling T-4 (a)).
+        const { unshareMap } = await import('../../lib/gallery.js');
+        await unshareMap(id);
+      } else await revokeMapUnlisted(id);
       const flag = ACTS[act].flag;
       setRows((prev) => prev
         .map((row) => (row.id === id ? { ...row, [flag]: false } : row))

@@ -38,19 +38,39 @@ GREEN: `tests/design` whole, 18 files, 243 of 243; with the door's two test file
 |---|---|---|
 | D-39 | the literal back (`borderRadius: 4,` on the panel) | the kill list 1 (83 against 82); restored, sha256 `a9a5ab690470…` equal |
 
-## PART 2, THE ACCOUNT PAGE'S LOAD (T-4 (a)) — BUILT, NOT COMMITTED: ASKED OF THE CHAIR (16:01 UTC)
-MEASURED: the three listing and revoking calls live in `src/lib/galleryUnlisted.js`, which imports only `./supabase.js`; `unshareMap` lives in `src/lib/gallery.js` and uses its `track`/`EVENTS`. TAKEN: THE FALLBACK. `unshareMap` stays where it is and is imported when the person first confirms a removal. Why, in one line: the take-down's component test doubles `unshareMap` only on `gallery.js` (its double of `galleryUnlisted.js` carries no `unshareMap`), so a call read from any leaf would leave that test red. Under the fallback the test's double still answers the lazy import.
-RED FIRST (the source arm, `tests/build/accountGalleryLazy.test.js`, at 0d894f3867): a static path AccountPage → AccountDataPrivacySection → AccountShareTakeDown → gallery.js (CONFIRMED). On the cure: green.
-THE CONFLICT, SENT TO THE CHAIR: one arm of `tests/components/accountShareTakeDown.test.jsx` ("the section mounts it beside the bulk delete, and it imports nothing of the closed features") pins the exact static import list (`from '…'`) with `'../../lib/gallery.js'` in it. Any cure that takes the gallery off the static path turns it red, the preferred one included. The other 10 arms are green, and so is the lib test (4). PROPOSED: the list loses `'../../lib/gallery.js'`, and the same arm asserts that the source takes it only by `import('../../lib/gallery.js')`, once, with no `from` of it.
+## PART 2, THE ACCOUNT PAGE'S LOAD (T-4 (a); RULED BY THE CHAIR'S T-14) — BUILT
+MEASURED: the three listing and revoking calls live in `src/lib/galleryUnlisted.js`, which imports only `./supabase.js`; `unshareMap` lives in `src/lib/gallery.js` and uses its `track`/`EVENTS`. TAKEN: THE FALLBACK (accepted, T-14 (1)). `unshareMap` stays where it is and is imported when the person first confirms a removal (`await import('../../lib/gallery.js')` inside the act's own `try`). Why, in one line: the take-down's component test doubles `unshareMap` only on `gallery.js` (its double of `galleryUnlisted.js` carries no `unshareMap`), so a call read from any leaf would leave that test red; under the fallback the test's double still answers the lazy import. No other importer changed; `gallery.js` and `galleryUnlisted.js` are not changed.
+
+THE SOURCE ARM (`tests/build/accountGalleryLazy.test.js`, new): no static path from `src/components/AccountPage.jsx` to `src/lib/gallery.js` (its walk is shown live: it reaches the take-down and `galleryUnlisted.js`). RED FIRST at 0d894f3867: AccountPage → AccountDataPrivacySection → AccountShareTakeDown → gallery.js (CONFIRMED); green on the cure.
+
+THE ONE ARM RE-CAST (T-14 (2); `tests/components/accountShareTakeDown.test.jsx`, "the section mounts it beside the bulk delete, and it imports nothing of the closed features"; nothing else in the file changes). OLD: the exact static list `'../../copy/accountShares.js', '../../design/proseScale.js', '../../hooks/useIsMobile.js', '../../lib/gallery.js', '../../lib/galleryUnlisted.js', '../primitives/Button.jsx', '../theme.js', 'react'`. NEW: the same list without `'../../lib/gallery.js'`, then `src.match(/import\('\.\.\/\.\.\/lib\/gallery\.js'\)/g)` has length 1, then (anchored on it) no `from '../../lib/gallery.js'`. RED on the source at 0d894f3867 (the base's take-down beside the re-cast test, in a detached worktree outside the tree: that arm red, the other 10 green; CONFIRMED); green on the cure.
+
+THE FAILED IMPORT (T-14 (3); `tests/components/accountShareTakeDownImport.test.jsx`, new, one arm). MEASURED FIRST on the cure: the import stands inside the same `try` as the call, so a rejected import lands in the same `catch` as a failed call. The arm, its double of `gallery.js` refusing the first load: the take-down's own sentence (`removeFailed`, "Could not remove it. Try again."; no new sentence), the row and its question stay, the status line says nothing, no call is made (`unshareMap`, `revokeMapUnlisted`); the second try loads, calls `unshareMap('m-1')` once, says "Removed from the gallery." and drops the row. Green on the cure: it was already handled, so no red first is owed; the plant stands in.
+
+THE BUILD (T-14 (4); ONE build, `npm run build -- --manifest`, exit 0; `tools/accountLoad.mjs`). By the build's own manifest: the Account page's chunk (`_AccountPage-yqVYvSFy.js`) reaches 40 entries by static `imports`, and the gallery's chunk (`_gallery-DwGEOxr3.js`) is not among them; it is among the page's `dynamicImports`. The chunk holding `gallery.js` is `gallery-DwGEOxr3.js`, read from the build itself: the Account page's lazy import whose module namespace carries `unshareMap`. (A local build has no backend address, so the call bodies are folded away and their names are not in the build; the arm reads the namespace, not the names.) The Account page does not fetch it at rest: it is not in the page's static closure, and only `import()` names it. The build arm (VERIFY_DIST=1): the Account page's static closure names none of the six (`gallery`, `galleryVeil`, `coherence-lazy`, `fortune-law`, `fortune-merits`, `ageBands`), all six are still in the build, exactly one lazy import of the page holds `gallery.js`, and the static closure does not hold it. 2 of 2 with `accountImportLazy` beside it.
+
+FIGURES (the size gate's arithmetic: raw, gzip level 9, Brotli quality 11, per file summed; nothing re-recorded, no ceiling moved):
+
+| | before: DOORS 11, HEAD 5a376f3c1 | after: this tree (2606a29d52 + Part 2) | named |
+|---|---|---|---|
+| opening the Account page, beyond first paint | 36 files, 2,827,338 / 788,875 / 635,741 | 32 files, 2,402,909 / 638,125 / 509,731 | −4 files, −424,429 raw / −150,750 gzip / −126,010 Brotli |
+| the Account page's own chunk | 132,364 / 37,322 / 31,585 | 132,610 / 37,403 / 31,723 | +246 / +81 / +138 (the lazy import's preload wrapper) |
+| FIRST PAINT, raw | 1,219,435 | 1,219,587 | +152 |
+| FIRST PAINT, gzip | 390,200 | 390,223 | +23 |
+| FIRST PAINT, Brotli | 327,194 | 327,211 | +17 |
+First paint is 8 files on both. Against DOORS 2's tip before the take-down (32 files, 2,399,276 / 637,059 / 508,851) the load is +3,633 raw / +1,066 gzip / +880 Brotli, the take-down itself. NAMED, not traced file by file: first paint moved by +152 raw between 5a376f3c1 and this tree. That span holds this seat's three parts and DOORS 11's last commits (the entry carries the lazy chunks' hashed names and their preload lists; the door now has a stylesheet of its own). The size gate's four reds stand as DOORS 11 found them (the base's). Not re-run whole here (the joiner's).
 
 | plant | fault | red |
 |---|---|---|
 | D-37 | the static import back in the take-down | the source arm 1; restored, sha256 `02a0e706caab…` equal |
+| D-38 | the built Account chunk given a static `import"./gallery-DwGEOxr3.js"` | the build arm 1 (six named); restored, sha256 `12c40718814b…` equal |
+| D-40 | the static import back in the take-down | the re-cast arm 1 (10 others green); restored, sha256 equal |
+| D-41 | the rejection swallowed (`.catch(() => ({ unshareMap: async () => {} }))`) | the failed-import arm 1; restored, sha256 equal |
+
+GATES OF PART 2 (by name; CONFIRMED): 16 files, 94 passed, 1 skipped (the build arm without VERIFY_DIST, run green with it): `tests/build/accountGalleryLazy`, `accountImportLazy`; `tests/components/accountShareTakeDown`, `accountShareTakeDownImport`; `tests/lib/accountShareCalls`; `tests/security/accountShareEnd.pglite`; `tests/lint/premiumGateSingleSource`, `negativeAssertionAnchor.walker` (it first caught one bare negative in the new build arm, anchored on its line), `mutationCoverageManifest`; `tests/store/phantomQuota`; `tests/ui/accountDataPrivacySection`, `accountPage.deleteAllCampaigns`, `accountPage.deleteAllScrub`, `accountPage.deleteAllSettlements`, `accountPage.smoke`, `accountW4d`.
 
 ## LEFT, IN ORDER (to resume)
-1. ONE `npm run build`; `node docs/chair/2026-12-05/sixteenth/doors/tools/accountLoad.mjs`; `VERIFY_DIST=1 npx vitest run tests/build/accountGalleryLazy.test.js tests/build/accountImportLazy.test.js` (through `sh scripts/gate-tail.sh`); plant D-38 on the built Account chunk.
-2. Part 2 by the chair's ruling on the one arm; its gates (`gates p2`: the take-down's three files, the Account page's readers, the anchor walker, the manifest test); its commit.
-3. `sh docs/chair/2026-12-05/sixteenth/doors/tools/e2e-five.sh <outdir>` on the final tree; close `DOORS 14 BUILT <sha>`; one report.
+1. `sh docs/chair/2026-12-05/sixteenth/doors/tools/e2e-five.sh <outdir>` on the final tree (all three parts); then close `DOORS 14 BUILT <sha>`; one report to the chair.
 
 # DOORS 11 — state (opened 2026-12-06 22:41 UTC)
 

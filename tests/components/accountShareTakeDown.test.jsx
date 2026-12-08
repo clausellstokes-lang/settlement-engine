@@ -257,8 +257,12 @@ describe('the take-down on the Account page', () => {
     const imports = [...src.matchAll(/from\s+'([^']+)'/g)].map((m) => m[1]).sort();
     expect(imports).toEqual([
       '../../copy/accountShares.js', '../../design/proseScale.js', '../../hooks/useIsMobile.js',
-      '../../lib/gallery.js', '../../lib/galleryUnlisted.js', '../primitives/Button.jsx', '../theme.js', 'react',
+      '../../lib/galleryUnlisted.js', '../primitives/Button.jsx', '../theme.js', 'react',
     ]);
+    // The gallery's module is taken lazily, exactly once, at the person's first confirmed removal (T-4 (a)).
+    expect(src.match(/import\('\.\.\/\.\.\/lib\/gallery\.js'\)/g)).toHaveLength(1);
+    // anchored: the same source was just read for its one lazy import of the gallery's module
+    expect(src).not.toMatch(/from\s+'\.\.\/\.\.\/lib\/gallery\.js'/);
     // anchored: the same source was just read for its exact import list above
     expect(src).not.toMatch(/underDevelopment|WorldMap|components\/map\/|CustomContent|GalleryMaps|GalleryCampaigns|Campaign[A-Z]|MapShare|rotateMapUnlistedSlug/);
   });
