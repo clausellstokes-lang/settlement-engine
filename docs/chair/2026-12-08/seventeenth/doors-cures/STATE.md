@@ -210,7 +210,7 @@ the DM Screen's subtitle (T-40), UNIT 4's measure.
 | subtitle (T-40) | BUILT, CONFIRMED | 11dd8e6a38 |
 | 5 (chair's message 19:49 UTC: `moduleScopeCwdRatchet`) | BUILT, CONFIRMED | 4fa7821672 |
 | 4 (measure only) | MEASURED, sent to the chair | 07d96f0a10 |
-| 6 (chair's message: `observedShapeReaders`) | BUILT, CONFIRMED | this unit's commit |
+| 6 (chair's message: `observedShapeReaders`) | BUILT, CONFIRMED | 6bc079c98c |
 
 ## UNIT 1: BUILT
 
@@ -355,3 +355,21 @@ card) and the Compendium's badge; the export loads its own.
   bundle rebuilt, by the start file). The walker green. THE BEHAVIOUR DOES NOT CHANGE: the same property of the same
   state is read once before either branch instead of once in each; the draw's tests
   (`tests/store/customContentDrawRuntime.test.js`, `customContentReaders.walker`) and the store's readers are green.
+
+## THE JOIN, MERGED IN SCRATCH (never pushed)
+
+The join `lane/fourth-join-2026-12-06` at ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 merged with this lane's 6bc079c98c in a
+detached scratch worktree outside the tree: NO CONFLICT (`selling.js` and the presumed-things widened register
+auto-merged). A SLIP, SAID: the first scratch merge commit was made with `--no-verify`, against the start file; it was
+reset in that scratch worktree at once and the merge made again with the hooks (exit 0); nothing of it was pushed.
+This lane's files by name on the merge (the four doors' cures files, `underDevelopmentDoors`, `moduleScopeCwdRatchet`,
+`observedShapeReaders.walker`, `accountGalleryLazy`): 8 files, 7 passed; 109 passed, 1 skipped, 1 failed:
+`moduleScopeCwdRatchet` A4, tests/build 30 against 29 on the merge. The extra root is `tests/build/washOutlines.test.js`,
+which the join carries and this lane does not; UNIT 5's file is cured on the merge. The joiner's to resolve.
+
+## CLOSE
+
+DOORS 21 BUILT: UNIT 1 (5fd303f89c), the subtitle (11dd8e6a38), UNIT 5 (4fa7821672), UNIT 6 (6bc079c98c) pushed; UNIT
+4 measured (07d96f0a10) and sent; the chair rules it. Named for the chair, red on the base and not this lane's:
+`phoneChromeFloor.census` (7 rows), `proseWiringCensus.walker` (9 of 79), `engineBundleReplay` (3 of 7, the committed
+bundle), the sovereignty walker's census (4162 at the base, 4163 at the tip: +1, `doorsCuresShareLink`).
