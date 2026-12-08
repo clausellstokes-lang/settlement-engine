@@ -11,7 +11,7 @@ ORDER OF UNITS (seating prompt): UNIT 2, UNIT 1, UNIT 3, UNIT 5, UNIT 4's measur
 | unit | status | commit |
 |---|---|---|
 | 2 (no stage of the workshop starts or prices the compile while custom content is closed) | BUILT, CONFIRMED | 62591fc291 |
-| 1 (the share pages ask for nothing of the share while a share door is closed) | RULED by the chair (18:34 UTC); NOT BUILT, for a successor, after UNIT 4 or before it as the chair says | |
+| 1 (the share pages ask for nothing of the share while a share door is closed) | BUILT by DOORS 21, CONFIRMED (see DOORS 21) | below |
 | 3 (an account import makes no custom content while it is closed) | BUILT, CONFIRMED | 794d7a8e3d |
 | 5 (census rows D10, D11, D12, the DM Screen's empty line, SB3) | BUILT, CONFIRMED | 27b9b56dd4 |
 | 4 (measure: the signed-in load's reads) | NEXT, for a successor (this seat's context line) | |
@@ -197,3 +197,69 @@ No script. The four tests by name: `npx vitest run tests/components/doorsCuresCo
 tests/store/doorsCuresAccountImport.test.js tests/components/doorsCuresCensusRows.test.jsx` (and the re-cast files named
 above). The base for a red-first run: a detached worktree outside the tree (`git worktree add --detach ../base
 42626583b7`, `node_modules` linked), the test file copied in, run, and removed.
+
+# DOORS 21
+
+STATE: base `git rev-parse HEAD` = 34a5e6007a8610637ab89aba154d41afeb86c680 (DOORS 19's close on this lane). Start file
+`START-DOORS-19.txt` on `lane/chair-2026-11-08`, with the seating prompt's additions. No pull request. Order: UNIT 1,
+the DM Screen's subtitle (T-40), UNIT 4's measure.
+
+| unit | status | commit |
+|---|---|---|
+| 1 (both share doors closed: a link's page asks for no share) | BUILT, CONFIRMED | this unit's commit |
+| subtitle (T-40) | NEXT | |
+| 4 (measure only) | after the subtitle | |
+
+## UNIT 1: BUILT
+
+GUARANTEE: while BOTH share doors are closed (share maps and share campaign: the release's state), the Gallery page for
+an address under `/gallery/<slug>` (or `/gallery?slug=`) whose two settlement reads both miss (`get_gallery_dossier`,
+then `get_unlisted_dossier`) makes NO request for the share (`get_unlisted_map`, the read behind a campaign's and a
+plain map's party link), and prints "This link is not available. Shared maps and campaigns are under development." No
+door panel is drawn there. A live settlement's party link still opens its dossier by its two reads. THE EDGE: the
+guarantee holds while both share doors are closed. While either is open the page asks for the share as on the base,
+and an answer of a closed kind shows its door as on the base. Both opened by the helper: the base whole, the request
+included. The Gallery's Maps and Campaigns tabs keep their doors, untouched.
+
+- CURE: `src/hooks/useGalleryPageState.js` `openDossier`: on the settlement's miss, the registry is asked for both share
+  doors before `fetchUnlistedCampaign`; both closed, the ruled sentence is the page's error and nothing more is asked.
+  The live refresh (`refreshDossier`) reads only the settlement's party link and is unchanged.
+- RED FIRST (CONFIRMED): `tests/components/doorsCuresShareLink.test.jsx`, the real Gallery page, hook and client
+  (`gallery.js`, `galleryUnlisted.js`) over a RECORDING DOUBLE of the backend (every rpc with its arguments, every table
+  read, every fetch); only the two faces a link opens (the campaign player view, the party link view) are doubled to
+  count a mount. At the base: 2 failed, 5 passed of 7 (the two closed arms, a campaign's link and a plain map's, red:
+  the share was asked for and the base's line or door printed; the live settlement arm, the two one-door-open arms and
+  the two both-open arms green). At the tip: 7 of 7.
+- PLANTS (CONFIRMED), restored sha256 equal (23b7d456665e2b02): the guard struck: 4 red (this file's two closed arms and
+  the re-cast's closed arm at a desk and at a phone); the guard asking share campaign alone: 3 red (the share-maps-open
+  arm here and the re-cast's share-maps-open arm, desk and phone).
+- RE-CAST: `tests/components/underDevelopmentDoors.test.jsx`, "D4 a party link: the page shows the two words; nothing
+  of the campaign is rendered or kept" (desk and phone). IT HELD: with every door closed, a campaign's party link
+  showed the two words after one `fetchUnlistedCampaign`, kept nothing of the campaign, no player view, no party-link
+  read. IT HOLDS NOW, as two cases: (a) both share doors closed: no `fetchUnlistedCampaign`, the ruled sentence, no
+  two words, nothing of the campaign, no player view, no party-link read; (b) share maps opened by the double: the
+  old case whole (the two words after one `fetchUnlistedCampaign`, the rest as before). Nothing dropped. At the base:
+  (a) red at desk and phone, (b) green.
+- DOORSITES: no table row names the party link (`useGalleryPageState.js` is one of DOORS 1's mounts in the doorSites
+  walker's list, held by `doorMounts.walker`, whose hook test still finds `fetchUnlistedCampaign(` asking the share
+  campaign door). No row added or changed.
+- READERS AND DOORS by name (72 files: `grep -rl underDevelopment tests`, every test naming the hook, the page,
+  `PartyLinkView`, `unlistedCampaign`, `fetchUnlistedCampaign`, `share-campaign` or the base's line): 70 passed, 2
+  failed before the re-cast: the re-cast file above, and `tests/components/phoneChromeFloor.census.test.js`, RED ON
+  THE BASE identically (run at 34a5e6007a in a detached worktree: /create floored 624->625, /settlements 869->870,
+  /realm and /map roots 2->3 and floored 496->497, /gallery 669->670), not this lane's (this unit changes no style);
+  nothing re-recorded, named for the chair. After the re-cast: the re-cast file and this unit's file 35 of 35.
+- WALKERS (this unit adds a test file): `negativeAssertionAnchor.walker` green (no `not.toContain`, `not.toMatch`,
+  `not.toHaveProperty`). `sovereigntyLightingContract.walker`: the census figure, the base's red, 4162 at the base,
+  4163 at the tip (+1, this file). Its each-family debt went red on a first draft that used `test.each`; the file was
+  re-written with plain tests and the debt is green; nothing re-recorded.
+- `presumedThings.walker` and `styleLaw.walker` on the new line, by name: green (with the anchor walker, the
+  sovereignty walker, this unit's file and the re-cast file: 140 passed, 1 failed, that census). The line is no fresh
+  hit; nothing banked.
+
+| row | where | old | new (both share doors closed) |
+|---|---|---|---|
+| a share's link (a campaign's or a plain map's party link) | `useGalleryPageState.js`, `openDossier` | a campaign's link: the door's two words "Under development"; a plain map's link: "This settlement is not available." | "This link is not available. Shared maps and campaigns are under development." |
+
+While either share door is open, each prints as on the base ("This settlement is not available." for a miss; the
+campaign's door while share campaign is closed). The live refresh's "This settlement is not available." is unchanged.
