@@ -75,7 +75,9 @@ export const ROWS = [
   ['RULED-4', 'D9', 'src/components/account/AccountDataPrivacySection.jsx', 'could not be loaded. Please try again.', "'Your saved settlements did not load, so nothing was exported. Try again.'"],
   ['RULED-4', 'D11', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently remove all your saved content.', 'Remove all your saved settlements or all your campaigns. This cannot be undone.'],
   ['RULED-4', 'D12', 'src/components/account/AccountDataPrivacySection.jsx', 'This permanently removes', 'Delete all {confirmWipe}? This removes\n'],
-  ['RULED-4', 'D15', 'src/components/account/AccountDataPrivacySection.jsx', 'This requests permanent deletion', 'This asks for your account and its saved work to be deleted. It is carried out after a short grace\n                window, during which you can ask Customer Support to stop it.'],
+  // D15: RULED-5 withdrew RULED-4's D15; the line is ruled by message. The withdrawn line must be gone too.
+  ['BY-MESSAGE', 'D15', 'src/components/account/AccountDataPrivacySection.jsx', 'This requests permanent deletion', 'This asks for your account to be closed. After a short grace window your sign-in, email address\n                and display name are removed; you can ask Customer Support to stop it before then. It does not\n                delete your saved work or unpublish what you have shared: do that first. The{\' \'}'],
+  ['BY-MESSAGE', 'D15', 'src/components/account/AccountDataPrivacySection.jsx', 'and its saved work to be deleted', 'lists what is kept.'],
   ['RULED-4', 'D16', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently delete', '                  Delete my account\n                </Button>'],
   ['RULED-4', 'D17', 'src/components/account/AccountDataPrivacySection.jsx', 'we are signing you out now. Contact support', 'Your account is scheduled for removal, and you are being signed out. Write to Customer Support if this was a mistake.'],
   ['RULED-4', 'D18', 'src/components/account/AccountDataPrivacySection.jsx', 'erases your data per our privacy policy', null],

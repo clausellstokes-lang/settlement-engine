@@ -2,6 +2,22 @@
 
 CLOSING WORD: WORDS-BUILD C STOP RULED-8 (RULED-1 F, -9, -7, -4 s5 with T-1 and DS4, -6 built; RULED-8 whole left; see LEFT below).
 
+## WORDS-BUILD C2 (the successor; seated 2026-12-08 17:3x UTC)
+
+STATE: `git rev-parse HEAD` at seating = b58a9d915dfc652254d8bc4ce8a38dbcf439aad6. The seating prompt named ce97ffaf6e as the
+base; the branch's tip had moved four commits past it (495ba5593 RT2, b7c48cf1a the Session Ledger, 12ae478e0 T5 returned,
+b58a9d915 STATE), the predecessor's own work after the chair's messages. A plain push can only build on the tip, so C2
+builds on b58a9d915 and builds nothing those commits built.
+
+### C2-1. D15 replaced (the line RULED-5 withdrew), CONFIRMED
+
+| Row | Where | Old (built against the withdrawal) | New (ruled by message) |
+|---|---|---|---|
+| D15 | Account, Data and privacy, under "Delete my account" | This asks for your account and its saved work to be deleted. It is carried out after a short grace window, during which you can ask Customer Support to stop it. The Privacy page lists what is kept. | This asks for your account to be closed. After a short grace window your sign-in, email address and display name are removed; you can ask Customer Support to stop it before then. It does not delete your saved work or unpublish what you have shared: do that first. The Privacy page lists what is kept. ("Privacy page" stays the link) |
+
+Red first: the pins table against the old source, 2 red of 81 (the two D15 rows); green after, with the six Account tests
+that read the file: 117 of 117. The source diff's sha256 equal before and after the reversal (852c6ae9).
+
 ## AFTER THE STOP: THE CHAIR'S THREE MESSAGES (16:51, 16:57, 17:12 UTC, read at 17:18 UTC)
 
 - RT2: built, by message (495ba55932). Arm `tests/ui/rootCardProduction.test.jsx`, red first, green after, a plant reds it, restored sha256 equal.
