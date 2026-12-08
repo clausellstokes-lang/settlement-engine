@@ -38,3 +38,16 @@ name in the table's head, and the landed page will set it there. These pictures 
 The earlier pictures showed each plan's one line in the table's third row; on the landed page it stands under the plan's
 name in the table's head, above its price (here: "Generate any size from hamlet to metropolis, free. See if a campaign takes
 root." under Wanderer). On a phone the Cartographer's line ends with "Under development" on a line of its own.
+
+## Added 2026-12-08 by SITE-PAGE PRICING 5: the plan table, before the words beside after them
+
+| File | What the screen shows |
+|---|---|
+| `1440-09-plan-table-words.jpg`, `390-09-plan-table-words.jpg` | The plan table whole, from its head to its last row, signed out: on the left the landed page before the words (`cb7c31609`), on the right after them (`44bb96996`) |
+
+What to look for: the head reads Capability / Wanderer / Cartographer, each plan's name once (the second printing above the
+tagline is gone); under Subscribe "Billed monthly. Cancel at any time; access continues to the end of the period paid for.";
+the Cartographer's kept lines without "30 narrative credits every month, then pay-per-use packs"; "Library saves" 3 /
+Unlimited; the AI group's new first row "Narrative credits every month" Not included / 30; "Per task". The table only:
+bars fixed to the screen (the phone's tab bar) are hidden for the shot. To keep this page at sixteen pictures, the two
+`08-top-landed` pictures are removed here (they stay in `53ffa57dd`); the left half of each new picture is that landed page.
