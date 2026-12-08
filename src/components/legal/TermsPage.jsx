@@ -10,6 +10,9 @@
  * under-review banner).
  */
 import { useEffect } from 'react';
+import '../../styles/siteGrammar.css';
+import '../../styles/siteWash.css';
+import '../../styles/wash/wash-terms.css';
 import LegalPage, { LegalSection, LegalP, LegalList, LegalLink } from './LegalPage.jsx';
 import { INK } from '../theme.js';
 import { supportMailto } from '../../copy/support.js';
@@ -72,7 +75,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           These are not marketing messages. Product announcements always appear in
           Account Messages and are emailed only when you have explicitly opted in
           to Product updates; announcement email includes an unsubscribe path.
-          We do not track email opens.
+          We do not track opens of these emails.
         </LegalP>
       </LegalSection>
 
@@ -99,7 +102,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         <LegalP>
           From the Data and privacy section of your{' '}
           <LegalLink href="/account">Account page</LegalLink> you can export your saved
-          work as one file, import such a file within your plan's limits, and delete
+          work as one file, import such a file within your plan’s limits, and delete
           saved work. You can also ask there for your account to be deleted; the{' '}
           <LegalLink href="/privacy">Privacy page</LegalLink> sets out what that removes
           and what is kept.

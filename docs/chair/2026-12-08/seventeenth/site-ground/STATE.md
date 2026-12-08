@@ -1,0 +1,245 @@
+# SITE-GROUND 1: STATE
+
+STATE: seated 2026-12-08 16:5x UTC; BASE `58358e2b8beed66b42e357d8f35ade40cb975d9f` (the fourth join's tip as checked out:
+"FOURTH JOIN DOORS 5 228919a16f", one commit after the chair's e5ce0621e7, which it holds). Branch
+`lane/site-ground-2026-12-08`. Chair: session_019yED1SKqbHW8cJMgVvEVp3. Start file:
+`docs/chair/2026-12-08/seventeenth/prompts/START-SITE-GROUND-1.txt` on `lane/chair-2026-11-08`.
+
+CONFIRMED = executed by this seat; UNVERIFIED = not.
+
+## PART 0: MEASURED FIRST (before any change; base `58358e2b8b`, built at `/home/user/base`, 2026-12-08 ~16:58 UTC)
+
+### (a) How the two legal views reach the browser; the landing's first paint
+
+- CONFIRMED. `/terms`, `/privacy` and `/refunds` are lazy views: `src/AppViews.jsx:95-96` `lazy(() => import('./components/legal/TermsPage.jsx'))`
+  and `PrivacyPage.jsx`; `/refunds` renders `<TermsPage scrollToId="terms-refunds" />` (`AppViews.jsx:225`). Built chunks:
+  `TermsPage-*.js` 8,755 B, `PrivacyPage-*.js` 6,679 B, both importing a shared `LegalPage-*.js` 1,618 B (which
+  `CovenantPage` and `BountyPage` also import: they use `LegalSection`, `LegalP`, `LegalList`). No legal chunk carries a
+  stylesheet today.
+- CONFIRMED. The prerendered `dist/terms/index.html` (8,256 B) carries the shell only (`<div id="root"></div>`, the same
+  one render-blocking stylesheet `index-*.css` and the same modulepreloads as the landing); the page's body comes with its chunk.
+- CONFIRMED (the mechanism, read in the build): a stylesheet imported by a lazy module is emitted as its own CSS file and
+  listed in the dynamic import's dependency array (precedent: `src/components/UnderDevelopment.jsx` imports
+  `styles/underDevelopment.css` -> `assets/UnderDevelopment-*.css`, listed beside its chunk in `index-*.js`). Vite's preload
+  helper (in `vendor-state-*.js`) appends `<link rel="stylesheet">` for each such CSS file and WAITS for its `load` before the
+  chunk runs. So a stylesheet a page imports arrives WITH that page, before it renders, and never before it: never with
+  the landing's first paint.
+- CONFIRMED. The landing's first paint today (`dist/index.html` and `tests/build/firstPaintNonJs.test.js` with
+  `VERIFY_DIST=1`): index.html 8,345 B (budget 8,600); ONE render-blocking stylesheet `index-CgM5Al90.css` 19,742 B
+  (budget 19,800: 58 B of headroom); preloaded fonts Nunito-Regular 42,124 + Lora-Bold 46,036 = 88,160 B (budget 90,000).
+  THE GATE IS GREEN ON THE BASE, 8 of 8 (the record said it was over its line: on this base it is not; it is 58 B under).
+
+### (b) What each named test pins today (read whole)
+
+| Test | What it pins that my files touch |
+|---|---|
+| `tests/config/pageBackgrounds.test.js` | every CLEAN_VIEW resolves a `/backgrounds/*.jpg` url; every clean view but `home` paints below the header with a profile in busy/dark/calm; SCRIM_PROFILES keys only painted clean views; the five named profiles; admin shares account's painting; generate-flow and `map` not painted-below-header; `index.css` defines `.page-painted.scrim-{busy,dark,calm}` and `.hero-dark`; no hex literal in the config's code; `paintsPageBackground` agrees with the two classes for every known view; `home` the ONE view that paints nothing; no file under `src` (js/jsx/css) but the config names `hero-dark` |
+| `tests/build/pageBackgroundsAssets.test.js` | every painting named by `PAGE_BACKGROUNDS`/`MODE_BACKGROUNDS` ships jpg + webp; webp under 480 KB; webp smaller than jpg (no painting file may change: none will) |
+| `tests/design/legalLinkInk.test.jsx` | on Terms and Privacy every `a[href]` carries the INLINE body ink and underline (`a.style.color` = BODY); the sha256 of each page's whole `textContent` (Terms `5167421c...`, Privacy `22b8bb90...`): the legal text to the character |
+| `tests/components/termsRefundsSection.test.jsx` | `#terms-refunds` is an `H2` inside a `section` with "Refunds and cancellation"; the five refund lead-ins and three load-bearing clauses; a Refund mailto in that section; `#terms-content`'s section holds `a[href="/covenant"]`; `scrollToId` scrolls (smooth / reduced-motion auto / none without the prop) |
+| `tests/components/privacyPolicyParity.test.js` | reads `PrivacyPage.jsx`'s SOURCE for wordings (settings count, market tier, deletion, retention, operator messages) |
+| `tests/components/founderPurchasePathAbsent.test.jsx` | renders TermsPage; its text states the covenant, not a sale (words only) |
+| `tests/components/pinnedFooter.test.jsx` | renders `App` (TermsPage mocked) at `/terms` on phone and 640-1023: the footer's position/z/padding, the wrapper `.parchment-bg` padding-bottom = BOTTOM_NAV_H, one ribbon row; `index.css` carries none of the footer's rules |
+| `e2e/visual-polish.spec.js` | the Realm's locked gate, Pricing's Surveyor card, the landing's cream stops; its arm (c) notes `home` carries neither painting class. Nothing on the legal pages |
+| others found by search | 74 files in all name `src/App.jsx`, `pageBackgrounds`, `TermsPage`, `PrivacyPage`, `index.css` or `src/styles`, plus the lints, the kill list, the build suites, `contrast`, `doorSites.walker`: list in `tools/gates.txt`. No door table (`tests/helpers/doorSites/*.js`) names any file of mine |
+
+BASE RUN OF THOSE 74 FILES (CONFIRMED, `VERIFY_DIST=1`, at `/home/user/base` with its own dist): 69 files green, 5 red by
+9 tests, ALL RED ON THE BASE before any change of mine: `architectureFreshness` (2: the migration count/head),
+`phoneChromeFloor.census` (1: the seven stored rows T-25 names), `negativeAssertionAnchor.walker` (1),
+`proseCorpusBytes` (2), `dossierProseManifest` (3). The tip is held to the same 9 and no other.
+
+### (c) The tokens the sample's stylesheets name
+
+| Token | Defined in the product | Value |
+|---|---|---|
+| `--sem-page-bg` | `src/design/tokens.js:137` (`semantic.pageBg = color['parchment-50']`, :45), emitted by `emitCssTokens` (:618-623, called `src/main.jsx:25`) | #FBF5E6 |
+| `--parchment-step-card` | `tokens.js:533` (`PARCHMENT_STEPS.card = parchment-100`, :46), emitted :627 | #F4EAD0 |
+| `--parchment-step-page`, `--parchment-step-nested` | `tokens.js:532`, `:534` (named in the sample's comment only) | #FBF5E6, #E8D9B0 |
+| `--oc-ink-deepest` / `-strong` / `-body` / `-secondary` / `-hairline` | `src/styles/organicVars.css:8-12` (eager, `main.jsx:10`) | #1B1408 / #2C2210 / #4A3B22 / #6B5340 / #C8B89A |
+| `--oc-rubric` | `organicVars.css:20` | #8B2E2E |
+| `--oc-btn-fill` / `-ink` / `-border` | `organicVars.css:24-26` | #F4EAD0 / #2C2210 / #A6863C |
+| `--color-gold-500`, `--color-gold-700` | `tokens.js:55`, `:57`, emitted :621 | #C9A24C, #8C6F32 |
+| `--sf-focus` | `src/styles/a11y.css:27` (eager, `main.jsx:5`) | #a0762a |
+| `--sf-header-h` | written by `src/components/nav/ArrowHeader.jsx:148` (`HEADER_HEIGHT_VAR`, `src/lib/chromeInsets.js:75`) | the band's height, per width |
+| `--sf-bottom-nav-h` | `ArrowHeader.jsx:152` (`chromeInsets.js:79`) | `0px` at full width, else `calc(45px + env(safe-area-inset-bottom))` |
+| `--space-1` .. `--space-10` | `tokens.js:494-507`, emitted :624 | 4 8 12 16 20 24 32 48 64 96 px |
+| `--page-bg` | `src/App.jsx:630` (the painting's `url()`) | per view |
+
+NO STOP ROW: every token the samples name is defined. ONE LITERAL WITHOUT A TOKEN, named for the chair (not a token the
+sample names, a value it writes): the "?" mark's ring (`.sg-q`, device 8) is drawn on legacy `CARD` #FFFBF5
+(`tokens.js` legacy, no CSS custom property). It is NOT carried into the product sheet: the product's own `InfoPill.jsx`
+draws that mark, and a page uses it.
+
+### (d) The lints
+
+CONFIRMED by reading their walks: NONE of the three reads a stylesheet. `tests/lint/rawColorLiteral.test.js:182-186` walks
+`src/**` for `.js/.jsx/.ts/.tsx`; `tests/lint/forkedColorBaseline.test.js:33-42` walks `src/components/**` `.js/.jsx/.ts/.tsx`;
+`tests/design/deepCraftKillList.test.js:26-31` walks `src/components/**` `.js/.jsx`. So `tests/design/siteGrammarSheet.test.js`
+(part 1) holds both new stylesheets to the same law: no rounded corner, no shadow, no colour that is not a token, no
+`!important`, every selector under its root class.
+
+## PART 1: THE GRAMMAR'S STYLESHEET (BUILT)
+
+- GUARD FIRST, CONFIRMED RED: `tests/design/siteGrammarSheet.test.js` before the sheet existed: 4 failed (exists; the
+  laws; the three widths; device 1 without paper), its 3 control arms green (the checker binds on control strings).
+- `src/styles/siteGrammar.css`: the sample's `site-grammar.css`, every rule under `.sg` (the sample's `.sg-sheet`,
+  `.sg-label` etc. are now `.sg .sg-sheet`, `.sg .sg-label`), every value a token by `var()` with NO fallback literal,
+  no `!important`. Device 1: the sheet keeps its box (1040 / 666) and padding, no `background`, no `border`; the
+  sample's `main#main-content:has(> .sg) { padding: 0 !important }` is gone (main's padding belongs to the wash, part 2).
+  The three widths are three named values on `.sg`: `--sg-sheet-work: 1040px`, `--sg-sheet-read: 666px`,
+  `--sg-read: 34.5rem` (552 px). CONFIRMED GREEN: 7 passed, 3 skipped (the wash's arm and the two build arms wait for
+  their files).
+- WHERE THE SHEET DIFFERS FROM THE SAMPLE, by the chair's rules for the product (FOR THE CHAIR TO SEE):
+  1. the gold and plain buttons (`.sg-btn`, device 7) have NO CORNER: the sample kept Button.jsx's 4 px, and the guard
+     allows no `border-radius` but 0. A page lane that needs the product's own button uses `Button.jsx`;
+  2. the "?" mark (`.sg-q`, device 8) is not redrawn: its ring rests on legacy CARD #FFFBF5, which has no CSS token;
+     the product's `InfoPill.jsx` draws it;
+  3. links are `.sg a:not(.sg-btn)` so the button's colours win by specificity, not by `!important`;
+  4. `.sg-vh` (visually hidden) and the reduced-motion rule lose their `!important`; the specimen's label is dropped.
+- THREE PLANTS, CONFIRMED, each red and restored byte for byte (sha256 `56a98216aa0f1b57...` before and after, by
+  `tools/plant.mjs`): (1) `border-radius: 4px` on `.sg .sg-cards` -> "rounded"; (2) `--sg-sheet-read: 708px` -> the
+  widths arm; (3) an appended `.sg-note { color: #4A3B22; font-size: 13px !important; }` -> `!important`, selector
+  outside `.sg`, colour literal, text under 14 px.
+- Commands: `npx vitest run tests/design/siteGrammarSheet.test.js`;
+  `node docs/chair/2026-12-08/seventeenth/site-ground/tools/plant.mjs <file> <test> <find> <replace>`.
+
+## PART 2: THE WASH (BUILT; NOTHING A VISITOR SEES CHANGES: no view is listed yet)
+
+FILES. New: `scripts/generate-wash-outlines.mjs`; `src/styles/wash/wash-terms.css`, `wash-privacy.css` (generated);
+`src/styles/siteWash.css`; `tests/config/viewGrounds.test.js`, `tests/build/washOutlines.test.js`,
+`tests/components/washWrapper.test.jsx`; tools `lib/open.mjs`, `offPaper.mjs`, `scrollCost.mjs`, `printMeasure.mjs`,
+`samePixels.mjs`, `compareOutlines.mjs`. Changed: `src/config/pageBackgrounds.js`, `src/App.jsx` (two places),
+`tests/design/siteGrammarSheet.test.js` (two arms for the wash). NOT changed: `src/index.css` (the wash wins over
+today's ground by specificity, `.page-wash.page-painted.parchment-bg` 0,3,0 against `.page-painted.scrim-*` 0,2,0, so no
+rule of today's ground needed to yield), every painting file, `PageHeader.jsx`, the floating buttons.
+
+- THE CONFIG. `WASH_NAMES = ['terms', 'privacy']` (the ONE list the generator reads), `WASH_WIDTHS = ['reading',
+  'working']`, `VIEW_GROUNDS = {}` (view -> `{ wash, width }`; empty in this part). `resolveViewBackground` returns
+  today's seven fields unchanged plus `ground` ('today' | 'wash'), `washName`, `width`; the generation flow never takes
+  the wash. GUARD FIRST, CONFIRMED RED (the exports absent), then green: `viewGrounds.test.js` holds every view the router
+  declares, plus one that is no view, to its base resolution (read off the base into the test) with today's ground,
+  and every listed view to a known name, a decided width and today's painting. Plants (each red, restored sha-equal):
+  an unlisted view given a width; a listed view with an unknown name.
+- THE OUTLINES, GENERATED. The generator is the sample's `gen-wash.cjs` at its final settings (A), seeded as the sample
+  (FNV-1a of "<name>:wash", xorshift32); it writes `.page-wash[data-wash="<name>"] { --wash-dl/dr/dt/db; --wash-mask }`
+  and the phone's pair, and `--wash-phone-pos` where the sample had a phone position. `--check` exits 1 on a missing
+  file, a file not the generator's own, or an unlisted file. COMPARED WITH THE SAMPLE (CONFIRMED,
+  `tools/compareOutlines.mjs <chair record>/site-look-research/samples/grammar/ground/css terms privacy`): for both names
+  the four desk bands, the two phone bands and both masks' data URIs are EQUAL character for character (terms 187/204/
+  121/191, phone 96/153; privacy 209/190/113/186, phone 90/149; mask sha256 terms 59be4e40.., b6e07364..; privacy
+  7fc8edbb.., 8794c5f0..). `washOutlines.test.js` runs `--check`, holds the four mask hashes and the seeds, and holds each
+  outline to the law. NOT RED FIRST: this test was written after the generator; its bite is shown by a plant
+  (`--wash-dl: 186px` typed into wash-terms.css: red, restored).
+- `src/styles/siteWash.css`: the sample's `wash.css` + `wash-grammar.css` as product rules, every selector under
+  `.page-wash`. THE VEIL'S STRENGTH is ONE named value `.page-wash { --wash-veil: 0.62; }`; its tone is
+  `color-mix(in srgb, var(--sem-page-bg) calc(var(--wash-veil) * 100%), transparent)` (computed by Chromium as
+  `color(srgb 0.984 0.961 0.902 / 0.62)`, the sample's rgba(251,245,230,.62)). The clearing's width from `data-sheet`
+  (666 / 1040, held equal to the grammar's two boxes). The paper is `main::before` on its own layer (`will-change`).
+  Phone: the painting whole across the head, `100% auto`, `background-attachment: scroll`; the sheet's top padding 12 px.
+  PRINT: no veil, no painting, no paper layer. Guarded by `siteGrammarSheet.test.js` (the law; one veil value; the two
+  widths). Plants: veil 0.5; a `box-shadow` added: each red, restored.
+- `src/App.jsx`, TWO PLACES, NET ONE COUNTED LINE (the file is at 599 of its 600 ceiling, `max-lines`; it is now AT 600,
+  so A PAGE LANE CANNOT ADD A LINE TO App.jsx): the wrapper's class list takes `page-wash` and its tag
+  `data-wash={pageBg.washName} data-sheet={pageBg.width}` (null for today's views: React writes no attribute); `main`'s
+  style spreads the four paddings to `undefined` under the wash. GUARD FIRST, CONFIRMED RED (2 failed, the 6 today arms
+  green), then green: `washWrapper.test.jsx` (pinnedFooter's harness) holds Terms, the Compendium and sign-in on today's
+  ground at desk and phone (classes exactly today's, no attribute, main's four paddings set) and Terms put on the wash
+  (classes + `page-wash`, both attributes, main without padding). Three plants red, restored.
+- PARTS 1 AND 2 CHANGE NOTHING A VISITOR SEES (CONFIRMED, my interim check `tools/samePixels.mjs`, base build on 4181
+  beside this tip's build on 4182; the guard lane's proof tool replaces it when its sha comes): /create, /pricing,
+  /terms, /privacy, /refunds, a Compendium entry, /gallery, /about/what-this-is at 1440 and 390: 16 of 16 first screens
+  0 pixels changed; whole pages 0 changed but two: /pricing at 390 (200 px; base against BASE gives 138, so noise of
+  that page) and /refunds at 390 (283,217 px on the first run: its smooth scroll to the section; re-run 0). Printed
+  text equal on all 16. The public frame is not in this check (it needs a server).
+- THE COST (CONFIRMED, `tools/scrollCost.mjs`, 3 runs each; Terms with the wash forced on this tip's build by
+  `--force-wash terms:reading`, today's legal frame unchanged on it):
+
+  | | 1440 today | 1440 wash | 390 today | 390 wash |
+  |---|---|---|---|---|
+  | frames dropped (over 25 ms) | 2, 5, 1 of 150 | 6, 4, 4 of 141 | 2, 1, 0 of 324 | 0, 1, 1 of 291 |
+  | paints / ms | 333 / 307-369 | 314 / 241-269 | 1299 / 865-952 | 21 / 18-28 |
+  | raster ms | 2424-2435 | 2512-2726 | 1633-1687 | 251-304 |
+
+  Worst today at 1440 is 5; twice that is 10; the wash's worst is 6. NO STOP. (The sample: 1 to 27 of 327 against today's
+  0 to 14.) On a phone the wash is cheaper: the painting scrolls with the page and is no longer repainted each frame.
+- PRINT (CONFIRMED, `tools/printMeasure.mjs`: print media, text made transparent, the whole page photographed, which
+  draws backgrounds as a printer does with "background graphics" on; share of main's pixels that are neither white nor
+  the page tone): Terms TODAY 38.9% at 1440, 21.3% at 390 (the painting under its veil prints); UNDER THE WASH 1.1% and
+  4.8%, and those pixels are the old note's tinted box (Part 3 takes it out) and, at 390, the fixed phone bar drawn into
+  the full-page shot. PDF (default, no backgrounds): 2 pages at 1440 and 3 at 390, both trees.
+- THE OFF-PAPER TOOL `tools/offPaper.mjs` is committed; its bite is shown in Part 3 on the built page (it needs `.sg`).
+- SIZES (production build, CONFIRMED): index.html 8,345 B and the render-blocking CSS 19,742 B, EQUAL to the base;
+  fonts equal; the entry chunk `index-*.js` 490,007 -> 490,467 B (+460 B: the config and App); all assets
+  26,736,584 -> 26,737,044 B. No stylesheet of mine ships yet (no page imports one). FOR THE OWNER'S LIST.
+
+- GATES AT PART 2 (CONFIRMED, `VIEW_GROUNDS` empty, `VERIFY_DIST=1` on this tip's build; `tools/gates.txt`, 80 files,
+  plus my four test files): 78 files green, 6 red by 13 tests, EVERY ONE RED ON THE BASE BY THE SAME NAME: the base's 9
+  (part 0 (b)) and `tests/build/vendorPdfLazy.test.js` (4: the engine chunk 939,443 against 909,928, and the entry's
+  static closure over its three budgets; the base reads raw 1,221,322 / gzip 390,821 / br 327,625, this tip 1,221,782 /
+  390,971 / 327,729). The five other files added to the list after part 0 (`contractTestAntiVacuity`, `controlBytes`,
+  `goldenFreeze`, `engineGatedRuleKeys`, `sizeBaseline`) are green on base and tip.
+
+## FOR THE OWNER'S SIGNING (a figure that rises; nothing signed by this seat)
+
+| Figure | Test | Base | Tip (part 2) |
+|---|---|---|---|
+| first-paint JS closure, raw / gzip / brotli | `tests/build/vendorPdfLazy.test.js` (already over its budgets on the base: 1,175,492 / 373,999 / 313,994) | 1,221,322 / 390,821 / 327,625 | 1,221,782 / 390,971 / 327,729 (+460 / +150 / +104) |
+| entry chunk `index-*.js` | (no gate of its own) | 490,007 | 490,467 |
+
+## NEXT STEP
+
+Wait for REBUILD-GUARD 1's sha from the chair (part 3 starts only then): merge it, see its pin green, then build the
+legal frame on the grammar and list `terms`, `refunds` (Terms at its section) and `privacy` in `VIEW_GROUNDS`.
+The chair ruled my reading (17:41 UTC): "never pinned" binds the phone; the desk's painting stays fixed under the veil.
+
+## HOW A PAGE TAKES THE GROUND
+
+For the page lanes (six: the reading pages, Pricing and Account, the Compendium, the Gallery and the frames, the shell,
+Create's forms). Written from parts 1 and 2; part 3 (the legal pages) is the worked example and this list is amended
+with it if it teaches a step. Commands from the repository's root. A page behind a closed door takes nothing.
+
+1. STAND ON THE JOIN THAT HOLDS THIS LANE. `git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`.
+   Check: `ls src/styles/siteGrammar.css src/styles/siteWash.css scripts/generate-wash-outlines.mjs`.
+2. MEASURE THE PAGE TODAY, before any change (base build: `npm run build`, copy `dist` aside, serve it:
+   `npx vite preview --outDir <base dist> --port 4181 --strictPort`). Tools under
+   `docs/chair/2026-12-08/seventeenth/site-ground/tools/` (they launch the installed Chromium by path):
+   `node <tools>/scrollCost.mjs --base http://localhost:4181 --route <route> --width 1440 --runs 3` (and `--width 390`);
+   `node <tools>/printMeasure.mjs --base http://localhost:4181 --route <route> --width 1440` (and 390).
+3. NAME THE PAGE'S OUTLINE. Add ONE name to `WASH_NAMES` in `src/config/pageBackgrounds.js` (lower-case letters, digits,
+   dashes; the page's own word: the outline is seeded by it, so a name is never reused or renamed later). Then generate,
+   never type: `node scripts/generate-wash-outlines.mjs` writes `src/styles/wash/wash-<name>.css`;
+   `node scripts/generate-wash-outlines.mjs --check` must print OK. Never edit a `wash-*.css` by hand.
+   The sample's phone positions (`PHONE_POS` in the generator: pricing 18% 0%, gallery 64% 0%, terms 50% 0%) are now
+   HONOURED through `--wash-phone-pos`; in the sample's own pictures they were overridden by a stronger selector, so the
+   owner saw the centre top on every page. A lane whose name has a position looks at its page at 390 and says which it
+   keeps; a change there is a change to the generator and its outline, re-generated, and is said in STATE.
+4. COMPOSE THE PAGE IN THE GRAMMAR (`site-look-research/samples/grammar/GRAMMAR.md`, the thirteen devices). The page's
+   root is `<div className="sg">`, its sheet `<div className="sg-sheet">` (working, 1040 px box) or
+   `<div className="sg-sheet sg-sheet--reading">` (reading, 666 px box, 552 px line); the devices are the sample's class
+   names (`sg-head`, `sg-kicker`, `sg-deck`, `sg-prose`, `sg-rule`, `sg-table`, `sg-fields`, `sg-actions`, `sg-btn--main`,
+   `sg-notice`, ...). THE ONE RULE: nothing may depend on the sheet's edge (it has no paper, no hairline, no background).
+   In the product: the gold button has no corner (use `primitives/Button.jsx` for the product's own); the "?" mark is
+   `InfoPill.jsx`; links in `.sg` are the body ink, underlined. Import in the page's own module, so they arrive with its
+   chunk and never with the landing's first paint:
+   `import '<rel>/styles/siteGrammar.css'; import '<rel>/styles/siteWash.css'; import '<rel>/styles/wash/wash-<name>.css';`
+   LAYOUT AND WORDING IN SEPARATE COMMITS; the page's printed text equal before and after.
+5. LIST THE VIEW. In `VIEW_GROUNDS` (same file): `'<view>': { wash: '<name>', width: 'reading' | 'working' }`, for EVERY
+   view id that renders the page (an alias too: `refunds` renders Terms). The width is the page's sheet: `reading` only
+   when every sheet on it is `sg-sheet--reading`. App.jsx then gives the painted wrapper `page-wash`, `data-wash` and
+   `data-sheet`, and takes main's padding away (the `.sg` root carries the room). DO NOT TOUCH `src/App.jsx` (it is at its
+   600-line ceiling and owns nothing per page) nor `src/index.css` nor `siteWash.css`'s veil (one value, 0.62, for every
+   painting). A view that paints nothing at page level (`home`) or the generation flow cannot take the wash.
+6. A RULE OF THE PAGE'S OWN, only if no device serves: in a stylesheet of its own under `src/styles/`, every selector
+   under `.sg`, under the same law, and add one arm to `tests/design/siteGrammarSheet.test.js` that reads it and expects
+   `breaches(css, '.sg')` to equal `[]`.
+7. THE GATES, by name: `npx vitest run tests/config/viewGrounds.test.js tests/config/pageBackgrounds.test.js
+   tests/build/washOutlines.test.js tests/components/washWrapper.test.jsx tests/design/siteGrammarSheet.test.js`, plus the
+   page's own tests and every test that reads a file it changes. `viewGrounds.test.js` keeps holding the listed view's
+   painting fields to the base's and every other view to today's ground; do not edit its TODAY table (it is the base's).
+8. MEASURE ON THE TIP (`npm run build`, serve on 4182): text OFF THE PAPER must be 0 at both widths:
+   `node <tools>/offPaper.mjs --base http://localhost:4182 --route <route> --width 1440` (and 390) prints
+   `offPaper`; show it bites with `--plant "<a rule that moves one block off the paper>"`. Then `scrollCost.mjs` and
+   `printMeasure.mjs` base beside tip (STOP if dropped frames pass twice today's worst; print shows no painting), and the
+   guard lane's proof tool on the page and the fixed set, base beside tip.
+9. ON A MERGE: `WASH_NAMES` and `VIEW_GROUNDS` are shared lines; keep every lane's entries, then run the generator and its
+   `--check` again (a name merged in without its file fails the check).

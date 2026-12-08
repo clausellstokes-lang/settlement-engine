@@ -23,9 +23,10 @@ import { BODY } from '../../src/components/theme.js';
 const PAGES = [
   // Re-pinned with RULED-5's sentences (Terms T2, T4, L1, L5; Privacy P6, P12, L7h), in the
   // same commit as the words (COMMON-WORDS-BUILD point 7). Before: Terms 5167421c…ce48,
-  // Privacy 22b8bb90…d834.
-  ['Terms', TermsPage, '9fcb169a76683ffee8a95e362eaa7313d5d710a19d5a60acf6094107449843bc'],
-  ['Privacy', PrivacyPage, 'f8b31871e849315a1f067ae9ff125b6cd0b72f7ca9f134938e63ddf4a4b53463'],
+  // Privacy 22b8bb90…d834. Terms re-pinned at the fourth join (JOINER 11, 2026-12-08) for ONE character, the chair's
+  // apostrophe rule (one kind on the legal pages, the curly one): "within your plan's limits" -> "plan’s". Before: c2851136…ba53.
+  ['Terms', TermsPage, '18e0c1b46f904e5c47798b60c825a04ddcee18ebaac230385ed91192ccf9ba00'],
+  ['Privacy', PrivacyPage, '2206269a845ed3ff2b444eadc653ec5061855fc1cd02f9d0ecc55cda767c8bee'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

@@ -1,0 +1,91 @@
+# REBUILD-GUARD 1: STATE
+
+STATE: base `318729abca89fa8844f78a504cdeb3340e4cadb3` (the tip of `lane/fourth-join-2026-12-06` when seated; wave 0's three lanes joined). Branch `lane/rebuild-guard-2026-12-08`. Seated 2026-12-08 by the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file: `docs/chair/2026-12-08/seventeenth/prompts/START-REBUILD-GUARD-1.txt` on `lane/chair-2026-11-08` (read at 13f8d3ebd). Nothing under `src` is changed by this lane.
+
+CONFIRMED means executed in this seat's container; UNVERIFIED otherwise.
+
+## PART 1: THE PROOF TOOL
+
+`tools/proofPages.mjs` (the command is in its header), `tools/pages.mjs` (the list), and the module both it and part 2 take pages with, `e2e/support/pageProof.js` (the states, what holds a page still, the counter).
+
+```sh
+T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs
+node $T build --tree <checkout> --work <dir>        # two production builds, mode e2e: local data, and the same build believing in a backend the tool answers
+node $T take  --work <dir> --out <run> --chromium /opt/pw-browsers/chromium
+node $T compare <run A> <run B> --md proof.md [--diffs <dir>]   # exit 0 when nothing differs
+node $T list                                        # the list, and what is not taken and why
+```
+
+A seat's proof, base beside tip: build and take each tree into its own run folder, then compare. `--fixed` takes the fixed set alone; `--only id,id` named pages; `--entries all` adds every Compendium entry the build prerendered. Pictures and run folders are written outside the tree and are not committed.
+
+### The list (CONFIRMED by `list` and by every run)
+
+75 pages, each at 1440 x 900 and 390 x 844 (150 pictures and 150 text files a run; about 8 minutes a run here). 21 are signed in; 9 use the configured build. Fixed set (marked `*` by `list`): `create` (Create's first screen), `pricing`, `terms`, `compendium-entry` (`/compendium/arch-merchant-republic`), `public-frame` (`/gallery/dunham`).
+
+MEASURED, how a page is reached:
+- Signed in: the e2e build's own mock-auth seam (localStorage `settlement_mock_auth`, `src/lib/auth.js`), as `e2e/*.spec.js` use it. `free` is the Wanderer; `paid` is tier premium (the Cartographer), which also opens the Surveyor's door and Account's AI section (`useAccountSurveyorGate.js`).
+- A saved settlement: one village made at the tool's start by the measured tree's own engine on the landing button's road (`scripts/generate-landing-fixture.mjs :: birthOnTheButtonsRoad`, seed `proof-guard-1`; 1 s, 55 KB, the same bytes twice), laid in the local saves (`dnd_settlement_saves`).
+- The Gallery's family (the list with listings, the hubs, the public frame, the party link, the report dialog): a second build believing its backend is `mock.supabase.co`, every request to it answered from fixed data (six listings built on the saved village), as `e2e/flow-e` and `flow-f` stub theirs and as the study's `cap-v2.cjs` did. In local mode the gallery has nothing to list (`src/lib/gallery.js` returns empty when not configured).
+- Behind a closed door (`src/lib/underDevelopment.js`): the Realm (`/realm`; at 390 its phone notice would show, the door shows instead), custom content (`/compendium/custom`, a paid member), the Gallery's Maps and Campaigns tabs. Each is taken as its door shows it.
+
+NOT TAKEN, with the reason (`list` prints these):
+- 9, the wait (the generation overlay): it moves while a town is made and cannot be held still; the pages before and after it are taken (`create`, `create-made`).
+- 31, the purchase dialog: every purchase button reads "Available at launch", so no visitor or member can open it.
+- 43, the Admin panel: staff only; Admin is outside the rebuild (COMMON-REBUILD 3). The refusal a member meets (44) is taken.
+- 61, the session-evicted banner, and 62, the campaign-sync banner: each needs the server (a sign-in elsewhere; a failed cloud outbox); the local build has none, and reaching them would need a hook in the product, which this lane may not add.
+- 10, 66, 67, 68: outside the study (4.K). The dossier shows as it stands inside `create-made`, `public-frame` and `party-link`.
+
+### The text and its count (CONFIRMED)
+One counter, `e2e/support/pageProof.js :: readPrintedText` (its header says what is counted): the page's own words are the `innerText` of `<main id="main-content">`, the shell's are the rest of `<body>`, after setting aside what a reader cannot see (opacity 0; screen-reader-only boxes; a box parked off the page, the skip link). A word is the study's (`/[A-Za-z][A-Za-z'’-]*/`, anatomy.cjs). Two repairs found by measuring, each in the counter: (1) the skip link "Skip to content" was read as shell words (off-page, now set aside); (2) an inline box set off by its own margin with no space in the source read as one word with its neighbour ("content" + the doors' mark "Under development" read "contentUnder": 10 on Pricing, 8 on the Guide); a space is now put between, so Pricing reads 757, not 747.
+
+### What holds a page still (CONFIRMED in code; its proof is below)
+Date fixed at 2026-12-01 12:00 UTC (timers run); `Math.random`, `crypto.getRandomValues` and `crypto.randomUUID` drawn from one seeded stream per page and width, set before any script runs (a made town's seed is minted from `crypto.getRandomValues`, `src/kernel/prng.js`); motion reduced, and the picture taken with animations finished or cancelled and the caret hidden; fonts awaited; the page scrolled through once so lazy pictures load, every picture awaited and decoded, every film paused at its first frame; the height held for ten frames; every request leaving the machine refused (none was made: every run's `refused` list is empty).
+
+Then the page is brought to rest (`bringToRest`): with every face loaded the viewport is nudged one pixel wider and back, so code that measured with the fallback face measures again, and the pointer is parked outside the page (after a tap on the report dialog the pointer sat over "0 votes" and left it in its hover in one run and not the other).
+
+The picture lays the footer in its own place at the end (its links row is sticky and floats over the page's foot); without that, a band of every page sat under it unseen. The header's station names are painted, so they are in the picture and not in the text.
+
+THE BUILD IS STILL TOO: two builds of the same tree are byte-identical (`diff -rq` of both variants, 0 files differ; CONFIRMED). The build leaves the tree as it found it (`git status` equal before and after; the prebuild rewrites `public/sitemap.xml` to the same bytes).
+
+### THE GUARANTEE (two runs on one tree)
+Runs on the final code: run 6 on build 1 and run 7 on build 2 (a second build of the same tree, byte-identical to the first), then `compare`. Run 6 CONFIRMED complete: 150 of 150 taken, no request refused, no page error. Run 7 and its compare WERE STILL RUNNING at this push; the result is written below at the close.
+
+What each earlier pair found, and what the tool now does about it (CONFIRMED, each by a pair of runs):
+- The account chip at 390 (`create-member`, `account-messages`, `account-support`, `admin-refusal`, `account-security`: 210 px, rows 7 to 13, 0.02 to 0.05 per cent of the page; text equal): THE PRODUCT'S OWN RACE. `src/components/AccountMenu.jsx` fits the signed-in name to its slip on `document.fonts.ready`, which can resolve before the name's face is asked for, so the name reads whole ("Wanderer") or cut ("Wande...") by timing. Seen at 390 only, on signed-in pages; in six repeats of two pages: `create-member@390` 6 of 6 one state, `account-security@390` 4 of 6 one and 2 of 6 the other; at 1440 never seen to move. A cure needs a hook in the product (fit again when the face loads), which this lane may not add: the tool MASKS that control's box (recorded per take in the manifest, about 89 x 45 px at 390) on every signed-in page and counts the pixels inside apart (the compare's "Masked, moved" column). Ruled ACCEPTED by the chair (its message of 17:50 UTC). It is a defect for the shell's lane.
+- The report dialog at 390 (`gallery-report`, 2,335 px): the pointer left over "0 votes" after the tap, in its hover. Cured: the pointer is parked outside the page before the picture.
+- The terrain hub (`/gallery/terrain/river`) was a dead hub ("That gallery collection does not exist"); the list now takes `/gallery/terrain/riverside` and a tier hub `/gallery/tier/town`.
+- No other page differed in a pixel or a character between two runs: films, clocks, random samples, fonts and lazy pictures were each held by the measures above before the first pair ran.
+
+NOT STILL, THE LIST: the signed-in name's slip, masked as above. Every other part of every page of the list: still (run 6 beside run 7: see the close).
+
+### THE THREE PLANTS (NOT DONE: for a successor)
+The script is committed: `tools/plants.sh` (`S=<scratch> sh tools/plants.sh`). What it does: on a scratch copy of the tree (`git archive HEAD | tar -x`, `node_modules` linked), for each plant: sha256 the file, apply, `build`, restore and show the sha256 equal, `take`, `compare` against an unplanted run. The three: (1) one word: `src/components/howto/RoadmapPage.jsx`, `title: 'Where the world is going'` to `'Where the world is going next'` (expect: only `roadmap` at both widths differs in text, page words 321 to 322); (2) one size in one stylesheet rule: `src/index.css`, `.sf-readable-strip` `padding: 6px 12px` to `6px 14px` (expect: pixels on the pages that use it, no text); (3) one shared token: `src/design/tokens.js` `BORDER: '#C8B89A'` to `'#C8B89B'` (count the pages that move). Note: the drop-cap rule (`.oc-dropcap-prose::first-letter` font-size 2.4em) is NOT a usable plant: it sits under `@supports not (initial-letter: 2)`, which Chromium does not apply.
+
+## PART 2: THE COUNT OF WORDS THAT MAY ONLY FALL (WRITTEN, NOT RUN: for a successor)
+MEASURED, which suite can count faithfully: the unit suite cannot (jsdom 29.1.1 has no `innerText`, and its `textContent` counts what CSS hides: a hidden paragraph and a screen-reader-only span both counted; CONFIRMED). So the test is an end-to-end spec, run in CI's "Chromium end-to-end" job (a deploy gate), NOT in the pre-push lane hook (type ratchet, strict domain, lint) and NOT in `npm run check` (vitest).
+The draft is parked OUTSIDE Playwright's reach: `part2-draft/page-words.spec.js` and `part2-draft/page-words.table.json` (65 rows: each page's own words at 1440 from run 4, the legal pages and the dialog states apart (`pages.mjs :: CEILING_EXCLUDED`), and one row for the shell's 13 words). TO FINISH: move both into `e2e/`; run the spec on the dev servers (`playwright test e2e/page-words.spec.js --project=chromium` with `launchOptions.executablePath: '/opt/pw-browsers/chromium'` in a local wrapper config); see it green on this tree (equal counts prove the dev server prints as the production build does), red under a plant (one word added to a page), and the time it adds to the job; then commit. `proofPages.mjs words-table <run>...` rewrites the table from runs and never raises a row.
+
+THE COUNTS BESIDE THE STUDY'S (CONFIRMED, 1440): the study's method (`document.body.innerText`, nothing set aside) run on this tree gives Terms 1,077 and Privacy 887, exactly the study's. Our page's own count is the study's less 22 (13 visible shell words, the 6 station names painted in the header and read only by screen readers, the 3 words of the skip link) plus the doors' marks the study's method glued to a neighbour:
+
+| Page | Study (3.2) | Study's method on this tree | Page's own words, this tool | Why it differs from the study |
+|---|---|---|---|---|
+| Landing | 1,175 | 1,155 | 1,133 | the page changed since the study (wave 0); 3 marks |
+| Pricing | 759 | 771 | 757 | 13 doors' marks added since (10 glued in the study's method) and wave 0 |
+| Guide | 2,543 | 2,549 | 2,535 | 8 doors' marks added since (all glued) |
+| About | 2,896 | 2,899 | 2,877 | 1 mark added since |
+| Terms | 1,077 | 1,077 | 1,055 | none: unchanged since the study |
+
+## PART 3: TWO PINS (DONE)
+- (a) `tests/copy/legalTextPin.test.jsx` with `tests/copy/printedTextPin.js`: the Terms and the Privacy page rendered, their printed text one block a line (whitespace collapsed as printed), equal to `tests/copy/pins/legal-terms.txt` and `legal-privacy.txt` to the character. Its words equal the browser's printed words of both pages (1,055 and 865; CONFIRMED). Re-pin: `PIN_WRITE=1 npx vitest run tests/copy/legalTextPin.test.jsx` rewrites and FAILS, so a write never passes for a check.
+- (b) `tests/copy/hallWordsPin.test.jsx`: the Founders' Hall before any chair is taken; its words, in order, equal those of `tests/copy/pins/hall-words.txt`; setting the covenant as clauses changes none.
+- CONFIRMED: red with no pins (3 of 3); green with them; on a scratch copy of the base: one comma in the Terms reds the Terms arm only; one word in the Hall ("given" to "granted") reds the Hall; the covenant's first two paragraphs set as an ordered list of clauses stays GREEN; each file restored, sha256 equal.
+- Registered in `scripts/mutation-coverage-manifest.json` as two rationale rows (the lanes' standing reason: the sweep's revert is a git checkout on a shared tree); `tests/lint/mutationCoverageManifest.test.js` 10 of 10 green with them (red without: TOTALITY).
+
+## GATES (CONFIRMED unless said)
+- `npx eslint --no-ignore` on every file this lane adds: clean.
+- `tests/copy/legalTextPin.test.jsx`, `tests/copy/hallWordsPin.test.jsx`: 3 of 3 green.
+- Walkers that read new test files, run by name: `mutationCoverageManifest.test.js` green; `negativeAssertionAnchor.walker.test.js` and `sovereigntyLightingContract.walker.test.js` (two arms) are RED ON THE BASE ALREADY (a pristine copy of 318729abca: the same three reds). The lane adds nothing to them but the estate's file count, already red (4,154 on the base, 4,156 here: the two new test files). That figure is not this lane's to re-record.
+- The hook's three gates run at the push.
+
+## NEXT STEP
+Write run 7's compare into THE GUARANTEE; close. Then, for a successor: the three plants; part 2 (above, in order).
