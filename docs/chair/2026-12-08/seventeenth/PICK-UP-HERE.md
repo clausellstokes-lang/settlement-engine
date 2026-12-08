@@ -195,6 +195,17 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | WORDS-BUILD C4 (T-42) | session_019yED1PocMLSdyoUwEhdn26, `lane/words-build-c-2026-12-08` from a91e69a1f9 |
 | OWNER-LIST B3 (T-42) | session_019yED1RTct7YBEwwLb1PdzR, `lane/owner-list-b-2026-12-08` from 910840e84c |
 | THE FIVE SAMPLED FAMILIES (T-43) | to seat on the join after JOINER 11's unit (vi), by `prompts/START-SITE-PAGE.txt` AND `prompts/START-SITE-PAGE-SAMPLED.txt` with each sample's folder: Pricing, the Compendium, Create, the Gallery (its public frames a second seat's), the landing (measure, proposal, stop); lanes `lane/site-page-<family>-2026-12-08` |
+| JOINER 12 (T-44) | session_019yED1P8iX7u7BF2Dag2d9H, `lane/fourth-join-2026-12-06` from ea155aa2ad: five units, each merge by sha |
+| SITE-PAGE PRICING, then PRICING 2 (T-44) | session_019yED1NUm1AfhkPyGPYkaBK (part 0, stopped at 3edb2ea766); the builder session_019yED1PoxBr4mrW9RFmii59; `lane/site-page-pricing-2026-12-08` cut from the join at ea155aa2ad |
+| SITE-PAGE COMPENDIUM, then COMPENDIUM 2 (T-44) | session_019yED1Q6hkMXFLyGvK7yjra (part 0 and the census, stopped at 895f9809ab); the builder session_019yED1RH29rKRgZcKxG124e; `lane/site-page-compendium-2026-12-08` cut from the join at ea155aa2ad; a successor a few sections until all twelve are in the grammar |
+| SITE-PAGE GALLERY (T-44) | session_019yED1Qht6fUYpSnj2e8tH5, `lane/site-page-gallery-2026-12-08` cut from the join at ea155aa2ad: part 0; a builder follows |
+| SITE-PAGE LANDING (T-44) | session_019yED1QeWCRZkLMonoH9s2L, `lane/site-page-landing-2026-12-08` cut from the join at ea155aa2ad: a measure, the gate confirmed, a proposal, a stop |
+| SITE-PAGE GUIDE 2 (T-44) | session_019yED1REAWGmBTMMJcpmL7k, `lane/site-page-guide-2026-12-08` from 8df8ed2972 |
+| SITE-GROUND 4 (T-44) | session_019yED1SmKXQDniL3nKRDE3B, `lane/site-ground-2026-12-08` from 67b65aa1d9: unit 1a first (three page seats wait on it) |
+| ENGINE-CURE 5 (T-44) | session_019yED1QsF9xRSrpqT4yc67z, `lane/engine-cure-2026-12-06` from 01888b56d5: B1, B2, the lane's gates |
+| DOORS 22 (T-44) | session_019yED1Sp6xaXEYBNmYm1Vne, `lane/doors-cures-2026-12-08` from 77e91984e8: unit 4b alone |
+| OWNER-LIST A, then A2 (T-44) | session_019yED1N5ntFqad3esrvuiKo (the tools and the landing, stopped at 81f7d5e4c1); session_019yED1N8pCbvz3FfCHHWHNF; `lane/owner-list-a-2026-12-08` |
+| OWNER-LIST C (T-44) | session_019yED1QAsXNE58ZFbNpo8Pz, `lane/owner-list-c-2026-12-08` cut from lane C at fcc5aa28ad |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -318,6 +329,13 @@ the owner's deploy order.
 13. BANKED AND NAMED FOR HIM (T-43): a printed page shows the two scroll buttons and the phone's bar when
    background graphics are on (wave 8); the load of saved maps brings every map's whole data on every page
    (the Realm's door's debt, before that door opens).
+14. HIS TO STRIKE ON PRICING, BY ROW, WHEN IT IS BUILT (T-44): the old cards' lines cut with the cards (each
+   beside the table's row that states its fact); eight lines cut by name; the cell words "3", "Unlimited", "Not
+   included", "30", "Per task"; eight new table heads; one new line beside Subscribe on cancelling; the code
+   fields moved under the price paragraph; with purchases open, Subscribe as the page's one gold action.
+15. NAMED FOR HIM (T-44): the Privacy page has no sentence on what the service's own logs hold (his legal text);
+   the First Hundred's small capitals line says its title's own words; the Guide's nine questions are set open
+   (the page grows by their answers); the Roadmap page's states carry no heading of their own.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

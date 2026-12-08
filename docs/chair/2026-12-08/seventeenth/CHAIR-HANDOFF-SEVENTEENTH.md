@@ -1624,3 +1624,137 @@ otherwise.
     Unit 5 is accepted at 4fa7821672.
   - OWNER-LIST B3: the sign-in family is written (8e092aa366: 11 rows, 9 changed, 1 cut, 1 new) and the two legal
     pages' labels (972436a441: 2 rows); the two retired addresses follow.
+
+- **T-44 FOUR SAMPLED FAMILIES SEATED; A FAMILY'S PART 0 FILLS A SEAT; A GROUND FOR ONE PAGE WITHIN A VIEW;
+  NINE SUCCESSORS (written 20:49 UTC).**
+  - A CORRECTION OF T-43 (rule 18). It said unit 4b "IS BUILT". It was RULED AND NOT BUILT: DOORS 21 had closed
+    (`BUILT` 726a7bd0d4, its unit 6 at 6bc079c98c, the join merged in scratch with no conflict) before the ruling
+    reached it; it recorded the ruling in STATE (77e91984e8) and DOORS 22 builds 4b alone. A SLIP DOORS 21 SAID
+    ITSELF: one scratch merge commit made with `--no-verify`, reset at once in that scratch worktree, nothing of
+    it pushed. Every later prompt says "not even on a scratch commit in a scratch worktree".
+  - THE JOIN. JOINER 11 closed at ea155aa2ad. Its unit (iv), 524c9f1f13, merged lane A at c2d0ad6af9 and NOT at
+    its tip: the chair's unit said "at its tip", and the lane moved after the joiner had fetched. LESSON: A MERGE
+    IS NAMED BY ITS SHA, never by "its tip". JOINER 12 is seated on ea155aa2ad with five units, each by sha:
+    (1) the Privacy row of the presumed-things register re-keyed through the register's own door, DONE at
+    cbf3ae2d01 (the walker 43 of 43); (2) lane A's remainder at ddcfaff3d5, DONE at 15a9dfd50b (no conflict);
+    (3) SITE-DEFECTS D at 42bf27da64 (Create's seat waits on its sha); (4) DOORS 20 at 6c9855bc5d; (5) lane C at
+    fcc5aa28ad; then one table of the join's reds by name. All four merges ran clean in the chair's dry run.
+    A RED ON THE JOIN THAT NO CLOSE HAD NAMED: `tests/lint/moduleScopeCwdRatchet.test.js` counts 30 files against
+    its ceiling of 29 in `tests/build` since the ground was joined (`tests/build/washOutlines.test.js` takes its
+    root from the working directory at module scope). The ground's lane cures its file (SITE-GROUND 4, unit 3b);
+    the ceiling is not raised.
+  - FOUR SAMPLED FAMILIES SEATED ON THE JOIN AT ea155aa2ad, each by `prompts/START-SITE-PAGE.txt` and
+    `prompts/START-SITE-PAGE-SAMPLED.txt`: PRICING, THE COMPENDIUM, THE GALLERY (its list, then its empty states),
+    and THE LANDING (a measure, each of wave 9's four guards confirmed red under a plant that is never committed,
+    a proposal in build order, a stop). CREATE waits on JOINER 12's unit (3). The public frames wait on the
+    doors' lane.
+  - A LESSON (T-36 again): A SAMPLED FAMILY'S PART 0 FILLS A SEAT. Pricing's seat and the Compendium's each read
+    the two start files, the sample and the code, measured part 0, sent their questions and stopped at their
+    context line with no product file changed (Pricing 3edb2ea766; the Compendium 895f9809ab). THAT IS THE RIGHT
+    UNIT: the measure is pushed, the chair rules on it, and A SUCCESSOR BUILDS, seated with a prompt that says
+    READ LESS (the predecessor's STATE whole, the fragment, the grammar, the recipe; not the roadmap, not the
+    words rulings, not the sample's history). SITE-PAGE PRICING 2 and SITE-PAGE COMPENDIUM 2 are seated so. Seat
+    the next sampled family as two seats from the start: the measure, then the build.
+  - A GROUND FOR ONE PAGE WITHIN A VIEW (the Gallery's seat found it). `VIEW_GROUNDS` is keyed by view, and three
+    views render more than one page: `gallery` (the list, the hubs, the public frame, the players' link, the
+    notice), `compendium` (the front page, a section, an entry, the custom content door's page), `generate` (the
+    first screen, the Basic form, the Advanced form, the wait, a made settlement). Listing a view would wash every
+    page of it. RULED: ONE MECHANISM, ONE LANE, THE GROUND'S (SITE-GROUND 4, unit 1a). An entry is a ground or
+    `{ pages: { <page>: ground } }`; one exported pure function names the page a view shows; the resolver takes
+    the route's params and `src/App.jsx` passes them at its two calls; it is decided in the first render, with no
+    effect and no state; WITH NO ENTRY ADDED EVERY ADDRESS RESOLVES AS TODAY, FIELD FOR FIELD (an arm over the
+    routes table). Each page seat adds its own entry. UNTIL THE JOIN HOLDS IT a page seat lists its view WHOLE in
+    one commit marked TEMPORARY, takes its pictures on it, and runs no proof of "every other page" on that tree;
+    when the chair sends the join's sha it merges, scopes its entry and proves. `generate` IS UNIT 1b: measured
+    and PROPOSED, not built without the chair's ruling (today the resolver never gives the wash to the generation
+    flow; the accepted sample set the two forms on the wash and left the first screen, the wait and a made
+    settlement as they are).
+  - THE GALLERY. The roadmap's 4.F1 sets the hubs with the list, and the sample drew none: the seat says what a
+    hub is made of and proposes how it takes the list's form; a hub is its page (3) only after the chair's ruling.
+    The frame, the players' link and the notice keep today's ground and are another seat's.
+  - PRICING, RULED ON ITS PART 0. The base still prints "MOST POPULAR"; it already prints the currency and tax
+    line; the moment card renders on every view BUT Pricing and is not this lane's.
+    Q1, THE LINES THE SAMPLE DOES NOT PRINT. The cards go and their lines with them UNDER ONE CONDITION: a table
+    in STATE, each of the cards' lines (two taglines, two lead lines, thirteen bullets) beside the row of the plan
+    table or the line of the page that states the same fact; a line whose fact nothing else states is NOT cut and
+    comes to the chair. NO THING BEHIND A CLOSED DOOR IS NAMED ON THE PAGE WITHOUT ITS MARK: the selling doors'
+    table of sites is re-cast row by row and the walker's count said before and after. The kicker "PLANS" is KEPT
+    if at 390 both actions still end above the phone's pinned bar on the first screen (the sample: by 775 against
+    799); else it is cut with that measure. CUT: "MOST POPULAR", the row "The full deterministic engine" and the
+    packs' two percent-off marks (all ruled on the sample); the Surveyor's body line (the sample's ruling 6);
+    "See the task menu" with its control (the menu now stands directly under; its id stays); the badge "FOUNDER";
+    "A seated chair carries {credits} credits." (the sample's ruling 1); the note on why the Surveyor has no
+    column. KEPT as prose in the Charter's section: "The Hall is a place in the credits, not a revenue lane." and
+    "The chairs are not for sale."
+    Q2, THE THIRD PASS'S CELL WORDS: built, in a commit of their own (W1): "3" and "Unlimited" under "Library
+    saves"; "Not included" and "30" under "Narrative credits every month"; "Per task"; the figures still drawn
+    from the configuration. The head row carries the plans' names as their cards print them today ("Wanderer",
+    "Cartographer": moved, not new). With them the NEW table heads: "Price", "Action", "Pack", "Each", "Buy",
+    "Task", "Credits", "Estimate".
+    THE SAMPLE'S NEW LINES. BUILT, a commit of its own (W2): "Billed monthly. Cancel at any time; access continues
+    to the end of the period paid for.", beside Subscribe. Its fact is the product's own: the Terms and the
+    Account page's answer on cancelling say the same. NOT BUILT: "forever" in "Free forever"; "A one-time
+    purchase." (the section's heading says it); "AI · early access" (the product's badge holds); "No setup fees,
+    no seat math, no surprise renewals." (the product's line holds).
+    Q3, THE CONTROLS THE SAMPLE LEAVES OUT. The redeem code and referral fields stand directly UNDER the price
+    paragraph, which stands directly under the plan table; not above the table, where on a phone they would push
+    the prices off the first screen. Named for the owner: a code is attached by the server to the next checkout,
+    and the checkout itself offers no code field.
+    STATES THE FRAGMENT DOES NOT DRAW. With purchases OPEN the one gold action is Subscribe and every other button
+    takes the plain face; pictured for the owner. The copy flag and the audience line that switch the cards'
+    lines: their reads and events are LEFT AS THEY ARE; removing one is the chair's ruling on the seat's facts.
+  - THE COMPENDIUM, RULED ON ITS PART 0. "RULES AND DATA REFERENCE" is kept as the kicker. The custom content
+    tile's name stands on paper in ink; its scrim and shimmer go with the others; "Available at launch" as the
+    fragment draws it if the shared pill offers that face, else the pill as drawn, listed for the shared controls'
+    lane. The sections' common frame comes into the grammar with the front page's push and each section's body in
+    a push of its own; THE LANE DOES NOT JOIN UNTIL ALL TWELVE BODIES ARE IN THE GRAMMAR. The custom content page
+    is not rebuilt and keeps today's ground. THE CENSUS, by execution: 556 entries are reached from the front
+    page (274 with an address of their own; 282 institutions as anchored rows of their section), held entry for
+    entry by `tests/ui/compendiumEntryCensus.test.jsx`; the roadmap's 289 is superseded by the measure.
+  - THE GUIDE. SITE-PAGE GUIDE stopped at its line with the Living world left (d57d2f821; STATE 8df8ed2972). The
+    chair's three rulings: (1) the Living world's mark of the closed door takes its paper face, and the doors' arm
+    that pinned the dark face's colour is re-cast to hold the mark at that place with its words; (2) the nine
+    questions are SET OPEN by a form of the Guide's own over the same copy keys, `AccountFAQ` untouched (the
+    page's printed text grows by the nine answers that stood in closed folds: a look change, the owner's to
+    strike); (3) `aboutSplit.test.jsx` is re-cast by each lane for its own arms in one form: the page's head is
+    the grammar's (`.sg-head` holds exactly one h1, the page has no other) and the page does not render the
+    shared page header. SITE-PAGE GUIDE 2 is seated.
+  - ABOUT. (1) At desk width the loop's plate spans the SHEET, not the line, by a rule of the page's own (labels
+    12 px or more at 1440; at 390 nothing changes and the small labels are a debt named, not built). (2) THE
+    ROADMAP PAGE: its three states are parted by a rule and carry NO heading (a head over a group would say the
+    chip's word twice: T-41 amended); the chips are kept. About is built and proven (688333ad42); the Roadmap
+    page's layout is 65574dfc3, its pictures 4bacfec21, SENT TO THE OWNER.
+  - THE FIRST HUNDRED is composed (the same 124 words); pictures 5305a6d481 SENT TO THE OWNER. Named for him: the
+    small capitals line over its title says the title's own words (the page prints both today), and a shared
+    button keeps its rounded corner until the shared controls are squared in one pass.
+  - THE GROUND. SITE-GROUND 3 stopped at its line (67b65aa1d9). Built: the rules off the two legal pages
+    (5ba921e2ce; pictures 5d1182b007, sent). Measured again: Terms 4.6 screens at 1440 (the sample 4.1) and 6.5 at
+    390 (the sample 6.4); off the paper 0. ITS STOP (c): on one flat ground at 1440 the header strip differs
+    between base and tip in its two lowest rows (435 px of 57,600 on Terms, 536 on Privacy), the same layers under
+    that point on both; cause not found. RULED: TWO PROBES AND NO PRODUCT CHANGE: the header's computed style on
+    both builds, and the same comparison with everything under the header hidden. If the second gives 0, the
+    header is equal and the recipe's comparison is made with what is under hidden; if not, a STOP with the
+    property that differs. SITE-GROUND 4 is seated: unit 0 (the pictures leave the branch), 1a, 1b (a proposal),
+    2 (the probes), 3 (the manifest's entry for the grammar's test), 3b (the ratchet), 4 (what part 3 left).
+  - THE ENGINE CURE. ENGINE-CURE 4 stopped at B (01888b56d5). A, 1050feee45: a re-roll that fails on a server
+    fault or a dropped connection says the re-roll's own general failure and no longer the forge's sentence; no
+    new word. C, 640430d22f, strikable whole: a caller with no account is counted once (an IPv4 caller as today).
+    D, a13fed4da9: the function's header names everything the function keeps or prints, each item confirmed by
+    running. NAMED FOR THE OWNER, his legal text: the Privacy page has no sentence on what the service's own logs
+    hold. ENGINE-CURE 5 is seated: B1 and B2 as T-42 ruled them, each a commit, then the lane's own gates.
+  - THE OWNER'S LISTS. Part B is WRITTEN (fdaef367e9) and sent to him: About 56 rows, the Guide 80, the Roadmap 4,
+    the Founders' Hall 8, sign in 11, the legal labels 2, the retired pages 16. Part A: OWNER-LIST A built its
+    tools, wrote the landing (601264785: 20 rows, 17 changed, 3 cut) and stopped at its line (81f7d5e4c1). ITS
+    THREE NOTES RULED: two changed lines that no visitor reads today (a component no file imports; a card the
+    tier strip leaves out) are not rows and go in a closing section, "Changed, and printed nowhere today"; the
+    mark that now follows the other closed-tier sentence is carried in its row's note. OWNER-LIST A2 is seated on
+    that lane; OWNER-LIST C on lane C (cut at e5ce0621e7; tip fcc5aa28ad).
+  - WORDS-BUILD C IS BUILT (8d70fef35; the lane's tip fcc5aa28ad), with the last words ruling's five rows
+    (RULED-10: N5, N6, A19, A20, A21). Its standing reds, named: the Surveyor's construction panel's reds of the
+    base; `proseNumerics` and the server text of X12, both the final tree's; two items of its second seat still
+    open (the "market" rows; one line read through a variable).
+  - STILL OWED. The Gallery's part 0 and its successor; Create's two seats when the join holds SITE-DEFECTS D;
+    the join of the ground's unit 1a and the page seats told its sha; the Hall's proposal; the landing's
+    proposal; DOORS CHECK 3 after DOORS 22, then the joiner's unit and the public frames' seat; SERVER-VEIL 10's
+    close and its successor's table; FIGURES 10 for unit 7d; the shared controls' lane; the census of line
+    length; the unruled observations of ENGINE CHECK 3 and 5; JOIN-RUNS 1's reds; the owner's lists parts A and C.
