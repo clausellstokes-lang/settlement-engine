@@ -10,6 +10,7 @@
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, waitFor } from '@testing-library/react';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const mocks = vi.hoisted(() => ({ transfer: false, buyback: false, calls: 0 }));
 vi.mock('../../src/lib/founderTransferClient.js', () => ({
@@ -25,10 +26,21 @@ const FOUNDER = { user: { id: 'f1' }, isFounder: true };
 
 describe('T-1: the transfer panel prints nothing while its switch is off', () => {
   test('both switches off: nothing at all, and neither of the cut lines', async () => {
+    // The anchor: the same panel, its switch on, prints its heading, so the silence below is the switch's.
+    mocks.transfer = true;
+    const live = render(<AccountSeatTransferPanel auth={FOUNDER} />);
+    expect(await live.findByText('Founder seat transfer')).toBeTruthy();
+    const liveText = live.container.textContent;
+    live.unmount();
+    mocks.transfer = false;
+    mocks.calls = 0;
+
     const { container } = render(<AccountSeatTransferPanel auth={FOUNDER} />);
     await waitFor(() => expect(mocks.calls).toBeGreaterThan(0));
     await new Promise((r) => setTimeout(r, 0));
     expect(container.textContent).toBe('');
+    expectPresentThenAbsent(liveText, container.textContent, 'Founder seat transfer', 'T-1: the switch off silences the panel');
+    // anchored: the heading read present with the switch on and absent with it off, just above
     expect(container.textContent).not.toMatch(/change hands|Transfers are coming/);
   });
 
