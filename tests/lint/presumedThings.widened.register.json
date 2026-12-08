@@ -1184,6 +1184,12 @@
     "family",
     "Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.",
     "2999d5f98d5744b9"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Open a settlement from your library to set the table: its dossier and its ledger will gather here.",
+    "8f2cadf9db5a7c46"
    ]
   ],
   "src/components/session/SessionMode.jsx": [

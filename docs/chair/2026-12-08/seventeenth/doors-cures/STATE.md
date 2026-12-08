@@ -12,9 +12,9 @@ ORDER OF UNITS (seating prompt): UNIT 2, UNIT 1, UNIT 3, UNIT 5, UNIT 4's measur
 |---|---|---|
 | 2 (no stage of the workshop starts or prices the compile while custom content is closed) | BUILT, CONFIRMED | 62591fc291 |
 | 1 (the share pages ask for nothing of the share while a share door is closed) | STOP, sent to the chair by message; awaits the ruling | |
-| 3 (an account import makes no custom content while it is closed) | BUILT, CONFIRMED | this commit |
-| 5 (census rows D10, D11, D12, the DM Screen's empty line, SB3) | NEXT | |
-| 4 (measure: the signed-in load's reads) | not started | |
+| 3 (an account import makes no custom content while it is closed) | BUILT, CONFIRMED | 794d7a8e3d |
+| 5 (census rows D10, D11, D12, the DM Screen's empty line, SB3) | BUILT, CONFIRMED | this commit |
+| 4 (measure: the signed-in load's reads) | NEXT, for a successor (this seat's context line) | |
 
 ## UNIT 2: BUILT
 
@@ -95,6 +95,53 @@ opened by the helper, the import is what it was.
 Opened, each line prints as on the base. The archive case's error line reads the sentence followed by the base's own
 "No dependent settlements or campaigns were imported."
 
+## UNIT 5: BUILT
+
+GUARANTEES: while the Realm is closed, the DM Screen with a settlement open withholds "Session prep" over the
+Chronicler's Letter (D10), the Auspice (D11) and the temper picker (D12); each asks the registry; the grid closes over
+them (an auto-fit grid: no empty cell); no door and no mark is drawn inside the page; the dossier and the ledger stand.
+With nothing open, the empty line does not name the auspices. SB3 on the Account's subscription section is two
+sentences, the mark ending the second while either the Realm or custom content is closed (W-146: at the sentence's
+end). Opened by the helper: the three panels and the empty line return as on the base, and no mark shows.
+
+- CURES: `src/components/screen/DmScreen.jsx` (one registry question, `realmOpen`; the empty line chosen by it, the
+  same split around "your library"); `src/components/account/AccountSubscriptionSection.jsx` (the two sentences; the
+  mark `UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]}`). READ AS MINE: "neighbours" is the Realm's
+  door (the link-a-neighbour card's "Charter a road" tab is withheld under the Realm, `works.js`), custom content its
+  own; the chair may name other doors.
+- RED FIRST (CONFIRMED): `tests/components/doorsCuresCensusRows.test.jsx`. At the base: 6 failed, 2 passed of 8 (the two
+  door-open DM Screen arms green). At the tip: 8 of 8.
+- PLANTS (CONFIRMED), restored sha256 equal (DmScreen 0b6ea400997c0084, AccountSubscriptionSection dce56383a7f098a9):
+  `realmOpen` forced true: 2 red; the mark asking only custom content: 1 red.
+- RE-CAST: `tests/security/screenLetterFeedAtRest.test.jsx` and `tests/ui/dmScreenWizardNewsPrivacy.test.jsx` read the
+  DM Screen's letter, which shows only while the Realm is open; each now opens the Realm door by the one helper's
+  module double, no case or assertion changed (4 cases red at the cure without it; 26 of 26 with it, with the two door
+  walkers and this unit's test).
+- TABLE ROWS: `tests/helpers/doorSites/works.js` (DmScreen, withheld, realm); `tests/helpers/doorSites/selling.js`
+  (AccountSubscriptionSection, marked, realm and custom content).
+- READERS AND DOORS by name (70 files: the doors' list and `grep -rl "DmScreen|AccountSubscriptionSection|Cartographer
+  unlocks" tests`): 67 passed, 1 skipped, 2 failed before the re-cast (the two files above), green after.
+- T-31 (the presumed-things walker): the new empty line names the site's own Library page ("your library" is the link
+  to it): a fresh hit `house: library`, case (ii), BANKED BY HAND in `tests/lint/presumedThings.widened.register.json`
+  under `after-base: site-library-2026-12`, beside the open line's own row (kept: that line still prints when open).
+  The three reasons' bytes untouched. The walker and the style law by name: 63 of 63; the register door's `--check`: exit 0.
+
+| file | thing | case | old hash | new hash | the sentence |
+|---|---|---|---|---|---|
+| `src/components/screen/DmScreen.jsx` | house: library | (ii) | new (the open line's row 2999d5f98d5744b9 stays) | 8f2cadf9db5a7c46 | "Open a settlement from your library to set the table: its dossier and its ledger will gather here." |
+
+WORDS, old beside new, for the owner's veto:
+
+| row | old | new |
+|---|---|---|
+| DM Screen empty line, Realm closed | "Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here." | "Open a settlement from your library to set the table: its dossier and its ledger will gather here." (opened: the old line) |
+| SB3 | "Cartographer unlocks: unlimited saves, neighbours, custom content, and unlimited PDF/JSON export." | "Cartographer unlocks: unlimited saves and unlimited PDF/JSON export. It also unlocks neighbours and custom content." and the mark while either door is closed |
+
+SEEN, NOT MINE: the DM Screen's subtitle "Your letter, your dossier, and the two faces of the table." names the letter,
+which is withheld while the Realm is closed; it is in no census row, so it is left as it prints, for the chair.
+REOPENED DIFFERENCE, named as W-157 names its own: with every door open, SB3 prints the two ruled sentences, not the
+base's one.
+
 ## UNIT 1: STOP
 
 The page cannot know, before it asks the server, that an address under `/gallery/<slug>` or `/gallery?slug=` is a
@@ -102,13 +149,29 @@ campaign's or a map's share: the open settlement party link and the two closed s
 slugs of one shape, made by one server function. As the start file says, no address form and no server call is
 invented; the ways seen, each with its cost, went to the chair by message. Nothing of this unit is built.
 
-## NEXT STEP
+## NEXT STEP (for a successor: this seat stopped at its context line)
 
-UNIT 5: the DM Screen's D10, D11, D12 withheld while the Realm is closed (each asks the registry; no door drawn inside
-the page; the page closes over them with no gap); its empty line's closed form (the start file's sentence; STOP if
-another lane changed the line); SB3 in `AccountSubscriptionSection.jsx` as two sentences, the mark (W-146) at the end
-of the second while either door is closed. Then UNIT 4's measure. UNIT 1 waits for the chair's ruling.
+UNIT 4, MEASURE ONLY (the start file's UNIT 4): one table of the signed-in load's reads, then a few lines to the chair,
+who rules. Found so far (read in the code, UNVERIFIED by execution):
+- `src/App.jsx:353`: once auth resolves and the tier is not anon, `loadCampaigns()` (store `campaignSliceEntry.js:101`,
+  `campaignEntryDelegates.js`) reaches `src/lib/campaigns.js:491` `supabaseList`: `saved_maps` with `map_data`,
+  `burg_settlement_map` and `supply_chain_config`, every row of the account.
+- The custom content reads (definitions, revisions, environments) are in `src/lib/customContentServiceRuntime.js`
+  (`custom_content_definitions` :149, `custom_content_revisions` :179, and :205, :212, :293); WHO calls them at sign-in
+  for the top tier is NOT yet found: search the auth hydrate and the custom content slice's load.
+- The double: the reader's `tools/lib.cjs` on `lane/doors-check-1-2026-12-08` answers every table empty, so the weight
+  "on the double's fixture" is an empty answer; say so, and give rows and bytes for a fixture of your own if you build
+  one (a saved map row carries its whole `map_data`).
+- Readers among the OPEN pages, by file, to list: the Library, the save meter (`SaveQuotaMeter.jsx`), the Account's
+  export and import (`AccountDataPrivacySection.jsx` calls `loadCampaigns` at :172 for the export), the Compendium's
+  open sections, the Gallery's import.
+UNIT 1 waits for the chair's ruling on the ways sent by message. BEFORE CLOSING: merge the join's tip into the lane
+(the seating prompt says the base 42626583b7 IS what the join will be; fetch the joiner's branch if the chair names a
+newer tip) and run this lane's four test files on it.
 
 ## TOOLS
 
-None yet beyond the tests named above (`npx vitest run <file>`).
+No script. The four tests by name: `npx vitest run tests/components/doorsCuresCorpusCompile.test.jsx
+tests/store/doorsCuresAccountImport.test.js tests/components/doorsCuresCensusRows.test.jsx` (and the re-cast files named
+above). The base for a red-first run: a detached worktree outside the tree (`git worktree add --detach ../base
+42626583b7`, `node_modules` linked), the test file copied in, run, and removed.

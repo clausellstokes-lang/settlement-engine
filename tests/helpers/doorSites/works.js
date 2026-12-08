@@ -28,4 +28,5 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx', doors: ['realm'], cure: 'withheld', what: 'the "Charter a road" tab of the link-a-neighbour card' },
   { file: 'src/components/account/AccountPreferencesSection.jsx', doors: ['realm'], cure: 'withheld', what: 'the campaign map auto-save control' },
   { file: 'src/store/settlementRegenAction.js', doors: ['realm'], cure: 'withheld', what: 'the regen burst pricing moment' },
+  { file: 'src/components/screen/DmScreen.jsx', doors: ['realm'], cure: 'withheld', what: "the DM Screen's letter under Session prep, the Auspice and the temper picker (D10, D11, D12), and the empty line's auspices" },
 ]);

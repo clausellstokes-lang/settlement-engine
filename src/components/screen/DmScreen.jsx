@@ -34,6 +34,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import { proseFontSize } from '../../design/proseScale.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 // THE EMPTY TABLE'S SENTENCE, KEPT WHOLE (site defects B, the sixteenth chair's ruling on
 // P28's walker red): the sentence is one literal, so tests/lint/presumedThings.walker.test.js
@@ -41,8 +42,10 @@ import { proseFontSize } from '../../design/proseScale.js';
 // house's pattern for one string with an element inside it (components/edit/FreeField.jsx,
 // `t('edit.field.uncovered').split('{chars}')`). The link's words are the sentence's own.
 const EMPTY_LINE = 'Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.';
+// THE DOOR (lib/underDevelopment.js; the seventeenth chair's ruling T-35): while the Realm is
+// closed the auspices cannot gather, so the line does not name them. Opened, the line above.
+const EMPTY_LINE_REALM_CLOSED = 'Open a settlement from your library to set the table: its dossier and its ledger will gather here.';
 const LIBRARY_WORDS = 'your library';
-const [EMPTY_BEFORE, EMPTY_AFTER] = EMPTY_LINE.split(LIBRARY_WORDS);
 
 const AUDIENCE_OPTIONS = [
   { id: 'dm', label: 'DM view' },
@@ -86,6 +89,11 @@ export default function DmScreen() {
   const activeCampaign = (campaigns || []).find((c) => c.id === activeCampaignId) || null;
   const view = toScreenView(settlement, audience);
   const isDm = audience === 'dm';
+  // THE DOOR: the letter's frame, the Auspice and the temper picker fill only from a living
+  // campaign, which only the Realm makes; while it is closed they are withheld (census rows
+  // D10, D11, D12), the grid closes over them, and no door is drawn inside this page.
+  const realmOpen = !doorClosed(DOOR.REALM);
+  const [EMPTY_BEFORE, EMPTY_AFTER] = (realmOpen ? EMPTY_LINE : EMPTY_LINE_REALM_CLOSED).split(LIBRARY_WORDS);
 
   return (
     <Page>
@@ -127,14 +135,16 @@ export default function DmScreen() {
               both faces through its audience projection; renders null with no active
               campaign. The panel carries its own header, so the Card supplies only
               the frame + kicker (no dup title). */}
-          <Card kicker="Session prep">
-            <ChroniclersLetterPanel campaign={activeCampaign} audience={audience} />
-          </Card>
+          {realmOpen && (
+            <Card kicker="Session prep">
+              <ChroniclersLetterPanel campaign={activeCampaign} audience={audience} />
+            </Card>
+          )}
 
           {/* DM-only tools. The player face never renders these. */}
-          {isDm && <AuspicePanel campaign={activeCampaign} />}
+          {isDm && realmOpen && <AuspicePanel campaign={activeCampaign} />}
           {isDm && <TableLedgerPanel />}
-          {isDm && <TemperamentPicker />}
+          {isDm && realmOpen && <TemperamentPicker />}
         </div>
       )}
     </Page>
