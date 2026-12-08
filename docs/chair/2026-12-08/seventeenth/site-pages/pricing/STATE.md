@@ -457,3 +457,49 @@ the base's row only; `negativeAssertionAnchor` red on the base's `washOutlines` 
   PricingTierCards) are 0, 0 and 0; its chrome roster's Pricing rows 0/2/0, 2/2/0, 3/1/0 are 0/0/0; the prose arm now
   also reads `src/styles/pricingPage.css` (10 size declarations, none under the 14 px phone prose floor).
 - The premium census's exemptions 34 -> 33; the launch pill's other hosts in PricingBands 2 -> 1 source site.
+
+## (B) THE PICTURES AND ONE CURE THEY SHOWED (2026-12-08T22:06Z)
+
+`53ffa57dd`: two pictures alone (`pictures/1440-08-top-landed.jpg` 197 KB, `390-08-top-landed.jpg` 84 KB, JPEG q70, one
+viewport each, base `e014024de` beside the tip, the proof tool's `build` and `prepare`, anon, the e2e build) and the README's
+rows. The 390 picture first showed a DEFECT of the landing: the Cartographer's tagline mark "Under development" ran past its
+column and was clipped (the mark is `nowrap` with no break before it). Cured in `f7f56b8c6`, before the pictures: the page's
+own sheet sets the mark in the plan head `display: inline-block`, so it takes the next line whole (`!important` was tried
+first and refused by `siteGrammarSheet`'s law). Measured at the tip, 390: the group heads' computed size 12 px (CONFIRMED,
+the cure of (A) changed no pixel there). Gates after the cure: `siteGrammarSheet`, `publicChromeFloor`, `pricingGround`,
+`sellingDoors` 52 of 52 green.
+
+## RESUME PLAN (SITE-PAGE PRICING 5 starts here; unit (C) NOT STARTED: this seat's context would not carry it)
+
+Builds for the proofs exist only in this seat's container; rebuild: base = `e014024de` (a scratch worktree with
+`node_modules` linked), tip = the lane's tip, `node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build
+--tree <tree> --work <dir>` (about 3 minutes each, one at a time).
+1. (c) THE WORDS. W1, as the chair ruled: the row "Narrative credits every month" composed by the PAGE in `ComparisonTable`
+   (`src/components/pricing/PricingBands.jsx`, under the AI group or after the ladder: say which), cells "Not included" (the
+   ladder's `band4.notIncluded`) and `TIERS.cartographer.monthlyCredits` (`src/config/pricing.js`, 30); NOT a ladder row
+   (`ENTITLEMENT_LADDER` is the owner's). In the SAME commit the card line "30 narrative credits every month, then
+   pay-per-use packs" leaves the Cartographer's kept lines: add its index to `STATED_ELSEWHERE` (`PricingTierCards.jsx`, base
+   and variant; the line is `src/copy/en.js` ~614 and the variant ~702) and say it in table 3(a). The row's label
+   "Narrative credits every month" is the page's own words (the sample's third pass, item 11): check the label's home in
+   `src/copy/pricingPage.js` before writing it; if no ruled string exists, STOP for the chair (a new word). Re-run the pin
+   list (`pins.txt` = part 0 (d)'s 32 files + `pricingGround` + `siteGrammarSheet`): `sellingDoors` 33/35 counts the kept
+   lines and `pricingPageBands`' ladder walker reads the table; plants for any arm that moves.
+   OPEN, ASK THE CHAIR before building: whether "the heads and cells the ladder holds" (Q2: the head "Wanderer" for "Free";
+   "3"/"Unlimited" for "3 saves"/"unlimited") are W1's. The saves cells are the ladder's own strings and
+   `pricingPageBands`' walker pins them: changing them is the ladder's (the owner's), so this seat would build only the head.
+   W2: compare the sample's "Billed monthly. Cancel at any time; access continues to the end of the period paid for." against
+   the Terms and the Account page's cancel answer; SAMPLE-NEW until ruled (not built).
+2. (d) THE PROOFS: text off the paper 0 at both widths with its plant; `scrollCost.mjs --runs 3` base beside tip (base worst
+   13 dropped frames at both widths; STOP at 26); the print (base 3 pages at 1440, 5 at 390); the proof tool `take` and
+   `compare` base beside tip on the fixed set (every page but Pricing equal to the pixel at both widths) and Pricing's printed
+   text and words; `tests/design/contrast.test.js`, `tests/lint/pageClashCensus.walker.test.js`; door tables before/after.
+3. (e) THE MEASURES beside the sample's `MEASURES.md` (page length: at the patch, 1440 5142 px against ~4950, 390 6032
+   against ~5650; re-measure on the landed page: more than a tenth over is a STOP).
+4. (f) THE CLOSE: merge the join (COMMON-REBUILD point 11), the recipe's step 9 on the merge (`WASH_NAMES`, `VIEW_GROUNDS`:
+   keep every lane's entries, run the wash generator and its `--check`), the gates again, the pictures removed in the commit
+   before the close, FOR THE OWNER'S VETO (every string old beside new, wave 5), close `SITE-PAGE PRICING BUILT <sha>`.
+
+NOT THIS LANE'S, left red: `mutationCoverageManifest` (siteGrammarSheet's totality), `negativeAssertionAnchor`
+(`washOutlines`), `sovereigntyLightingContract` (the estate count), and the base's reds listed in part 0.
+
+SITE-PAGE PRICING 4 STOP <(C), the words: not started>
