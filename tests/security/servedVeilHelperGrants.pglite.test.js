@@ -13,8 +13,9 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { bootHostedChain, ENVIRONMENTAL_FAILURE } from './hostedDefaultHarness.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
-const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
+const PGLITE_TWO_BOOTS_TIMEOUT_MS = 360_000; // the one hook boots two chains: deadlock guard, not a perf budget
 
 const OWNER = '5e7a1c0d-2b4f-4c1a-9e3d-5f6a7b8c9d11';
 const READER = '5e7a1c0d-2b4f-4c1a-9e3d-5f6a7b8c9d12';
@@ -80,7 +81,7 @@ const SERVED = [
 beforeAll(async () => {
   chains.hosted = await boot(true);
   chains.none = await boot(false);
-}, PGLITE_BOOT_TIMEOUT_MS * 2);
+}, PGLITE_TWO_BOOTS_TIMEOUT_MS);
 
 afterAll(async () => {
   await chains.hosted?.db.close();
@@ -120,7 +121,7 @@ describe.each([
         expect(r.rows.length).toBe(rows);
         const text = JSON.stringify(r.rows);
         expect(text).toContain(town);
-        expect(text.toLowerCase()).not.toContain(HIDDEN.toLowerCase());
+        expectAbsentWithAnchor(text.toLowerCase(), HIDDEN.toLowerCase(), town.toLowerCase(), `${name} as ${role}`);
       });
     }
   }
@@ -129,6 +130,6 @@ describe.each([
     const r = await as(chains[key].db, 'authenticated', 'select * from public.import_gallery_dossier($1)', ['k-ashford']);
     expect(r.error).toBeUndefined();
     expect(r.rows.length).toBe(1);
-    expect(JSON.stringify(r.rows).toLowerCase()).not.toContain(HIDDEN.toLowerCase());
+    expectAbsentWithAnchor(JSON.stringify(r.rows).toLowerCase(), HIDDEN.toLowerCase(), 'ashford', 'the import');
   });
 });

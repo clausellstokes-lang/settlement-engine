@@ -980,3 +980,24 @@ HOW TO REPEAT THIS UNIT'S PROOFS: `npx vitest run tests/security/servedRefsKept.
 TO RESUME (worktrees `base` = 7bbfd0d16 and `tip` = dbe752d2d under S, `node_modules` linked, records by `gen-records.mjs`,
 `run1.sh` per job line `<tree> <hosted|nodefaults> <lane|reader> <a:b|240|570> <per|set>`, then `python3 measure/compare.py base tip`);
 the hashes: `node measure/catalog.mjs <out> hosted|nodefaults` in each worktree, then diff.
+
+# SERVER-VEIL 11 (seat of the seventeenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over 734679fc5fbbfd29abb974e2755b079998ce3616, CONFIRMED by `git rev-parse HEAD`; opened 2026-12-08 21:56 UTC)
+
+The sections above stand as written. Three units by the chair's prompt, a push with STATE after each: (1) the lane's own
+test; (2) a second place, its particulars by message only (rule 13); (3) the four other reds at the base. CONFIRMED =
+executed here. Times and counts are of LOCAL PGlite chains in this container, never of the live site.
+
+## UNIT 1, THE LANE'S OWN TEST (written 2026-12-08 21:59 UTC; CONFIRMED)
+`tests/security/servedVeilHelperGrants.pglite.test.js` only. Its guarantee and every test title stand word for word.
+- THE BOOT HOOK: its timeout was `PGLITE_BOOT_TIMEOUT_MS * 2`, an expression the ratchet does not resolve (its header: an
+  in-file `const NAME = <number>` >= 60_000). Now `PGLITE_TWO_BOOTS_TIMEOUT_MS = 360_000` (the same value; the hook boots two
+  chains), passed as the hook's second argument; the unused single constant removed.
+- THE TWO NEGATIVES (the served roads; the import): each through `expectAbsentWithAnchor` (the walker's form 1), the
+  anchor the town's name, which travels the same served text.
+- THE PLANTS (each red, then the cured file restored byte for byte, `cmp` equal): the hidden power shown (its row's flag
+  false): 14 of 36 red (dossier, party link, map, import, both roles, both chains; the listing and the creator's works serve
+  no record body); the same and its name in each row's own description: 22 of 36 red (every anchored site); the hook's
+  timeout removed: `pgliteHookTimeoutRatchet` red naming this file (1 unguarded hook); the two negatives bare again:
+  `negativeAssertionAnchor` red naming this file (2 un-anchored, the two sites).
+- GREEN: the file, 36 of 36; `sh scripts/gate-tail.sh npx vitest run tests/security/pgliteHookTimeoutRatchet.test.js tests/lint/negativeAssertionAnchor.walker.test.js`
+  31 of 31 (red at take-over, 2 of 31, both naming this file); eslint on the file clean.
