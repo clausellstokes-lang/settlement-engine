@@ -45,3 +45,8 @@ npx vitest run <dir> [--shard=k/4] --reporter=default --reporter=json`). Reds re
 One shape: the generator's output no longer matches the stored golden digests (41 of 41 rows; 60 of 60 seeds), with no file of the
 test, the golden or `src/generators` changed by the doors. Two of the eight are confirmed red at the base; the other six are the same
 shape and are PLAUSIBLE the base's (not run there: each is a long run). The generator lane's, not the doors'.
+
+### tests/domain, four shards (step 12's table, on c0a157a5ce's line: 8 red in 5 files of 21,182, shards 3 + 0 + 5 + 0; all the third join's)
+| shard (time) | result | reds by name; each file unchanged since c0a157a5ce (`git log` empty) unless said |
+|---|---|---|
+| 1/4 (20:27:47Z to 20:41:08Z; exit 1) | 3 red in 3 files of 364; 4,921 of 4,924 passed | `governmentNameClassifiers127` "127-31 F3: NO NEW RENAMED-WORD TEST LITERAL WHERE A POWER'S NAME IS READ … a file that reads a power's name holds no more short literals of a renamed word than listed": "a NEW renamed-word literal where a name is read: expected [ Array(1) ] to deeply equal []", the one offender `src/domain/display/institutionDescShown.js: 1 (listed 0)`, step 12's by name. `townCartographyCalibration` "W2 the frozen measurement is re-measured live every sampled row reproduces its manifest record exactly": "expected [ …(3) ] to deeply equal []", step 12's. `worldFactRederive` "EM-B2b … A7 — THE GOLDENS CANNOT SEE ANY OF IT: both fixtures are byte-identical and a no-layer re-derivation is still the committed golden": "the stride is non-empty, or the absence above is vacuous: expected 7 to be +0", step 12's. NONE NEW |
