@@ -7,9 +7,34 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 Started at `git rev-parse HEAD` = `92bb14d2a890d988165bb66ae7e2fea15faf5e28` (895f9809ab plus the predecessor's one
 STATE-only commit recording the chair's ruling on the ground). The lane's one writer from 2026-12-08.
 
-STATUS: SITE-PAGE COMPENDIUM 2, page 1 (the front page and the sections' frame) BUILT and PICTURED on the TEMPORARY
-ground (`28b16260a0`); its proofs WAIT for the join's sha (the chair's ruling: no proof of "every other page" on the
-temporary tree). Next: page 2, Institutions' body.
+SITE-PAGE COMPENDIUM 2 STOP <institutions> (the seat's own context estimate passed 90,000 with page 1's proofs
+waiting on the join's sha). Page 1 (the front page and the sections' common frame) is BUILT and PICTURED on the
+TEMPORARY ground (pictures `28b16260a0`, lane `f9dc8b141`); its proofs are OWED after the join. A successor starts at
+RESUME PLAN 2 just below, from this file alone.
+
+### RESUME PLAN 2 (supersedes the predecessor's RESUME PLAN at the foot of this file)
+
+1. Set up: `npm ci`; the chair's record in `../chair` as the seating prompt says. Read this section, the predecessor's
+   tables below ((a1), (a2), (b) to (h)), the sample's `section-new.html` BY SEARCH (it is 182 KB: grep its head and
+   one class at a time), `extra.css` rule C, and `InstitutionsTab` in `src/components/compendium/CatalogTabs.jsx`.
+2. IF the chair has sent the join's sha: `git fetch origin <join branch> && git merge --no-edit <sha>`; keep every lane's
+   `WASH_NAMES` / `VIEW_GROUNDS` lines; replace the TEMPORARY `compendium` line (commit `d55ca4409`) by the scoped form
+   the ground lane's STATE names under "HOW A VIEW LISTS ITS PAGES" (hub, section, entry; custom unnamed); generator
+   and `--check`; `tests/components/washWrapper.test.jsx` green again. THEN PAGE 1's PROOFS on that tree: the plant of
+   `compendiumGrammar.test.jsx` (e.g. drop `className="sg"` in the grammar frame; red; restore byte for byte);
+   offPaper 0 at 1440 and 390 with its plant; scrollCost and printMeasure base beside tip; the proof tool
+   (`rebuild-guard/tools/proofPages.mjs`) on the Compendium pages (printed text and word count equal: (a1)'s table is
+   the base) and the fixed set (every other page equal to the pixel; `/compendium/custom` EQUAL TO THE PIXEL);
+   contrast and pageClashCensus by name; the five lints of "Pins (d)" by name; MEASURES rows beside the sample's
+   (hub 1 screen at 1440). Base build: `npm run build` on `ea155aa2ad` (or the merge's first parent for the base).
+3. PAGE 2, Institutions (`/compendium/institutions`): its body in the grammar per `section-new.html` (rule C, the folded
+   roll with its index by class and one `h2` per class; the sheet is the fragment's `sg-sheet--reading`, so the frame
+   takes a reading flag for a rebuilt section); the deck "Every institution the simulator can generate, and what
+   selects it." prints ONLY if the product prints it today (else leave it out and list it); the "Size" column head is
+   SAMPLE-NEW, not built; all 282 `inst-<slug>` anchors stay (the census arm); the search still filters each card
+   whole (`data-filter-entry`). Red first, build, pictures (sha to the chair at once), proofs, STATE, push.
+4. Page 3, the entry `/compendium/tier-village` (`entry-new.html`: path "Compendium / Tiers & Routes / Village", the
+   tiers as `dl.sg-fields.cx-side`); then the other sections in the front page's order while under 90,000.
 
 ### The chair's answers (2026-12-08, the seating prompt of SITE-PAGE COMPENDIUM 2)
 
