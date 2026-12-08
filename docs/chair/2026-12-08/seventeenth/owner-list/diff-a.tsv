@@ -1,0 +1,269 @@
+key	file	side	bline	tline	kind	id	idsrc	ruling	text	section
+k1	src/components/CompendiumPanel.jsx	-	431	431	@subtitle	K1	STATE-A.md	K1	How the simulator builds and runs a settlement: the rules behind every dossier.	
+k2	src/components/CompendiumPanel.jsx	+	431	431	@subtitle	K1	rows-A.tsv	RULED-1	How the simulator builds and runs a settlement.	
+k3	src/components/ConfigurationPanel.jsx	+		91	<Button>	?			Random	
+k4	src/components/ConfigurationPanel.jsx	+		175	<Button>	?			Random	
+k5	src/components/ConfigurationPanel.jsx	-	204	204	@title	A27	STATE-A.md	A27	Eligible for this generation.	
+k6	src/components/ConfigurationPanel.jsx	-	204	204	@title	A27	STATE-A.md	A27	Actual selection happens at generation time based on route and terrain.	
+k7	src/components/ConfigurationPanel.jsx	+	204	204	@title	A27	STATE-A.md	A27	Eligible for this settlement.	
+k8	src/components/ConfigurationPanel.jsx	+	204	204	@title	A27	STATE-A.md	A27	The pick is made when it is forged, based on route and terrain.	
+k9	src/components/ConfigurationPanel.jsx	-	294		@placeholder	X1, X2, X5	STATE-A.md	X1,	Leave blank to generate automatically	
+k10	src/components/ConfigurationPanel.jsx	+		294	@placeholder	X1, X2, X5	STATE-A.md	X1,	Leave blank for a random name	
+k11	src/components/ConfigurationPanel.jsx	-	312		<Lbl>	?			Population	
+k12	src/components/ConfigurationPanel.jsx	+		312	<Lbl>	?			Size	
+k13	src/components/ConfigurationPanel.jsx	-	324		@aria-label	?			Population	
+k14	src/components/ConfigurationPanel.jsx	+		324	@aria-label	?			Size	
+k15	src/components/ConfigurationPanel.jsx	-	457		<option>	?			Auto	
+k16	src/components/ConfigurationPanel.jsx	+		457	<option>	?			Random	
+k17	src/components/ControlsStrip.jsx	-	84	84	<span>	?			All tiers	
+k18	src/components/ControlsStrip.jsx	+	84	84	<span>	?			All sizes	
+k19	src/components/GenerateWizard.jsx	-	621	620	@title	A9, D2	STATE-A.md	A9,	Leave this settlement?	
+k20	src/components/GenerateWizard.jsx	+	621	620	@title	A9, D2	(inherited)	A9,	Leave this draft?	
+k21	src/components/GenerateWizard.jsx	-	622	621	@body	A9, D2	STATE-A.md	A9,	This settlement hasn't been saved yet.	
+k22	src/components/GenerateWizard.jsx	-	622	621	@body	A9, D2	STATE-A.md	A9,	It's randomly generated, so the exact result won't come back, though your configuration is kept so you can regenerate.	
+k23	src/components/GenerateWizard.jsx	+	622	621	@body	A9, D2	STATE-A.md	A9,	This draft isn't saved, and the same result won't come back.	
+k24	src/components/GenerateWizard.jsx	+	622	621	@body	A9, D2	STATE-A.md	A9,	Your configuration is kept, so you can forge again.	
+k25	src/components/GenerateWizard.jsx	-	635	634	@rubric	A10	STATE-A.md	A10	Last generated	
+k26	src/components/GenerateWizard.jsx	+	635	634	@rubric	A10	(inherited)	A10	Last forged	
+k27	src/components/GenerateWizard.jsx	+		662	<div>	A11	STATE-A.md	A11	Pick a mode to forge another.	
+k28	src/components/GenerateWizard.jsx	-	663		<div>	A11	STATE-A.md	A11	Pick a mode to begin a fresh generation.	
+k29	src/components/GenerateWizard.jsx	-	663		<div>	A11	STATE-A.md	A11	Your last settlement remains saved above.	
+k30	src/components/HomeHero.jsx	-	343	335	<p>	A3	(inherited)	A3	Pick a size.	
+k31	src/components/HomeHero.jsx	-	343	335	<p>	A3	STATE-A.md	A3	Roll a settlement: instant generation, every size from thorp to metropolis.	
+k32	src/components/HomeHero.jsx	+	343	335	<p>	A3	rows-A.tsv	RULED-10	Pick a size and forge a settlement, from thorpe to metropolis.	
+k33	src/components/HowToUse.jsx	-	440	440	str	N2	STATE-A.md	N2	A town can be listed in the gallery and have an unlisted link at the same time.	
+k34	src/components/HowToUse.jsx	+	440	440	str	N2	rows-A.tsv	RULED-10	A settlement can be listed in the gallery and have an unlisted link at the same time.	
+k35	src/components/PurchaseModal.jsx	-	353		<div>	PU1	rows-A.tsv	RULED-4	Payments processed securely by Stripe.	
+k36	src/components/PurchaseModal.jsx	-	353		<div>	PR2	rows-A.tsv	RULED-4	Credits never expire.	
+k37	src/components/PurchaseModal.jsx	+		353	<div>	PU1	rows-A.tsv	RULED-4	Payments are processed by Stripe.	
+k38	src/components/PurchaseModal.jsx	+		353	<div>	PR2	rows-A.tsv	RULED-4	Credits bought in a pack do not expire.	
+k39	src/components/PurchaseModal.jsx	+		353	<div>	PR2, PU1	STATE-A.md	PR2,	Monthly Cartographer credits last until the end of the billing period they came with.	
+k40	src/components/ServicesTogglePanel.jsx	-	157	157	@heading	S1, S2, S3, S4, S6, S7	STATE-A.md	S1,	No services at this tier.	
+k41	src/components/ServicesTogglePanel.jsx	+	157	157	@heading	S1, S2, S3, S4, S6, S7	STATE-A.md	S1,	No services at this size.	
+k42	src/components/ServicesTogglePanel.jsx	-	158	158	@body	S1, S2, S3, S4, S6, S7	STATE-A.md	S1,	Raise the tier, or widen the filters above, and the services return to the roster.	
+k43	src/components/ServicesTogglePanel.jsx	+	158	158	@body	S1, S2, S3, S4, S6, S7	STATE-A.md	S1,	Raise the size, or widen the filters above, and the services return to the roster.	
+k44	src/components/ShareToGallery.jsx	-	610	610	<div>	N2	STATE-A.md	N2	A town can be listed in the gallery and have an unlisted link at the same time.{partyControl}{managePanel}	
+k45	src/components/ShareToGallery.jsx	+	610	610	<div>	N2	rows-A.tsv	RULED-10	A settlement can be listed in the gallery and have an unlisted link at the same time.{partyControl}{managePanel}	
+k46	src/components/ShareToGallery.jsx	-	666	666	<div>	N2	STATE-A.md	N2	A town can be listed in the gallery and have an unlisted link at the same time.{aiOverlayNote}{detailsForm}	
+k47	src/components/ShareToGallery.jsx	+	666	666	<div>	N2	rows-A.tsv	RULED-10	A settlement can be listed in the gallery and have an unlisted link at the same time.{aiOverlayNote}{detailsForm}	
+k48	src/components/SingleDossierSuccessPage.jsx	-	444	444	<Button>	A14	STATE-A.md	A14	Generate another	
+k49	src/components/SingleDossierSuccessPage.jsx	+	444	444	<Button>	A14	STATE-A.md	A14	Forge another	
+k50	src/components/compendium/RegistryHubs.jsx	-	26	26	.canon	CP3	STATE-A.md	CP3	writes to your world’s canon (the receipt-bearing, undoable core)	
+k51	src/components/compendium/RegistryHubs.jsx	+	26	26	.canon	CP3	rows-A.tsv	RULED-4	writes to your world’s canon	
+k52	src/components/compendium/RegistryHubs.jsx	-	63	63	<p>	CP2	STATE-A.md	CP2	It is the proof behind the covenant: canon changes flow only through these named operations, each carrying the receipt it leaves and whether it can be undone.	
+k53	src/components/compendium/RegistryHubs.jsx	+	63	63	<p>	CP2	STATE-A.md	CP2	Each shows its class and whether it can be undone.	
+k54	src/components/compendium/RegistryHubs.jsx	+	63	63	<p>	CP2	STATE-A.md	CP2	Show keys adds its scope and the receipt it leaves.	
+k55	src/components/compendium/RegistryHubs.jsx	-	69	69	<p>	B18	rows-A.tsv	RULED-1	The AI never appears in this list as an author.	
+k56	src/components/compendium/RegistryHubs.jsx	-	69	69	<p>	B18	(inherited)	RULED-1	It works in three stages: an analyst reads the state, a compiler proposes a plan or prose, and only the deterministic engine writes, through these operations.	
+k57	src/components/compendium/RegistryHubs.jsx	-	69	69	<p>	CP1	STATE-A.md	CP1	Read, propose, write: the model narrates, it never decides.	
+k58	src/components/compendium/RegistryHubs.jsx	+	69	69	<p>	B18	STATE-A.md	B18	The AI works in three stages: an analyst reads the state, a compiler proposes a plan or prose, and only the deterministic engine writes, through these operations.	
+k59	src/components/compendium/RegistryHubs.jsx	+	69	69	<p>	CP1	rows-A.tsv	RULED-4	Read, propose, write.	
+k60	src/components/compendium/RegistryHubs.jsx	-	149	149	<p>	A23	STATE-A.md	A23	The generator builds a town in seconds; the living world then runs the region for years.	
+k61	src/components/compendium/RegistryHubs.jsx	+	149	149	<p>	A23	rows-A.tsv	RULED-10	A settlement is forged; the living world then runs its region for years.	
+k62	src/components/gallery/GalleryDetail.jsx	-	188	188	<p>	GD1	STATE-A.md	GD1	The public dossier always reflects your current saved settlement.	
+k63	src/components/gallery/GallerySidebar.jsx	-	81		@title	?			Tier	
+k64	src/components/gallery/GallerySidebar.jsx	+		81	@title	?			Size	
+k65	src/components/gallery/UnlistedShareBar.jsx	-	27	27	<div>	?			It stays the same for as long as this settlement exists and shows the town as it changes.	
+k66	src/components/gallery/UnlistedShareBar.jsx	-	27	27	<div>	?			Listing the town in the gallery neither ends nor changes it.	
+k67	src/components/gallery/UnlistedShareBar.jsx	+	27	27	<div>	?			It stays the same for as long as this settlement exists and shows the settlement as it changes.	
+k68	src/components/gallery/UnlistedShareBar.jsx	+	27	27	<div>	?			Listing it in the gallery neither ends nor changes it.	
+k69	src/components/generate/ChangeModeBar.jsx	-	42	42	@aria-label	A16	STATE-A.md	A16	Create, change generation mode	
+k70	src/components/generate/ChangeModeBar.jsx	+	42	42	@aria-label	A16	STATE-A.md	A16	Create, change mode	
+k71	src/components/generate/CharacterPresetCard.jsx	-	154	154	str	A28	STATE-A.md	A28	Pick an archetype to shape the five priorities, choose Random to roll them per generation, or set Custom and tune the sliders yourself.	
+k72	src/components/generate/CharacterPresetCard.jsx	+	154	154	str	A28	STATE-A.md	A28	Pick an archetype to shape the five priorities, choose Random to roll them for each settlement, or set Custom and tune the sliders yourself.	
+k73	src/components/generate/CharacterPresetCard.jsx	-	177	177	@title	A28	STATE-A.md	A28	Roll all five priorities fresh each generation	
+k74	src/components/generate/CharacterPresetCard.jsx	+	177	177	@title	A28	STATE-A.md	A28	Roll all five priorities fresh for each settlement	
+k75	src/components/generate/FoundingWorlds.jsx	-	132	132	<p>	L10, G4	STATE-A.md	L10,	Start somewhere already alive.	
+k76	src/components/generate/FoundingWorlds.jsx	-	132	132	<p>	L10, G4	STATE-A.md	L10,	Fork one of these curated settlements into your own draft: no two the same, all deterministic from their seed.	
+k77	src/components/generate/FoundingWorlds.jsx	+	132	132	<p>	L10, G4	STATE-A.md	L10,	Fork one of these curated settlements into your own draft, all deterministic from their seed.	
+k78	src/components/generate/LayeredConfigurationPanel.jsx	-	166	166	<div>	C3	rows-A.tsv	RULED-1	1 · Foundationssize, route, culture: the essentials	
+k79	src/components/generate/LayeredConfigurationPanel.jsx	+	166	166	<div>	C3	(inherited)	RULED-1	Foundationssize, route, culture: the essentials	
+k80	src/components/generate/LayeredConfigurationPanel.jsx	-	192	192	<div>	?			2 · Institutions, services & tradeforce or forbid specifics	
+k81	src/components/generate/LayeredConfigurationPanel.jsx	+	192	192	<div>	?			Institutions, services and tradeforce or forbid specifics	
+k82	src/components/generate/ModeSelector.jsx	-	24		.label	?			Basic Generate	
+k83	src/components/generate/ModeSelector.jsx	-	25		.label	?			Advanced Generate	
+k84	src/components/generate/PrioritySliders.jsx	-	48	48	<p>	A28	STATE-A.md	A28	Random rolls these five priorities fresh each generation.	
+k85	src/components/generate/PrioritySliders.jsx	+	48	48	<p>	A28	STATE-A.md	A28	Random rolls these five priorities fresh for each settlement.	
+k86	src/components/generate/WizardCloseout.jsx	-	193		<div>	C4	rows-A.tsv	RULED-1	Ready to generate	
+k87	src/components/generate/WizardCloseout.jsx	+		193	<div>	C4	rows-A.tsv	RULED-1	Your settings	
+k88	src/components/generate/WizardCloseout.jsx	-	232	232	<span>	A12	STATE-A.md	A12	Generating from your chosen foundations below.	
+k89	src/components/generate/WizardCloseout.jsx	+	232	232	<span>	A12	STATE-A.md	A12	Forging from your chosen foundations below.	
+k90	src/components/generate/WizardEmptyState.jsx	-	44		<h2>	C2	STATE-A.md	C2	Want full control?	
+k91	src/components/generate/WizardEmptyState.jsx	+		44	<h2>	C2	rows-A.tsv	RULED-1	For full control, pick a mode below.	
+k92	src/components/generate/WizardEmptyState.jsx	-	47		<p>	C2	STATE-A.md	C2	Use one of the modes below.	
+k93	src/components/generate/WizardEmptyState.jsx	-	60		@aria-label	A4, A5, A6	STATE-A.md	A4,	Create a settlement	
+k94	src/components/generate/WizardEmptyState.jsx	+		83	@subtitle	?			Pick a mode.	
+k95	src/components/generate/WizardEmptyState.jsx	-	86	82	@title	A4, A5, A6	STATE-A.md	A4,	Create a settlement	
+k96	src/components/generate/WizardEmptyState.jsx	+	86	82	@title	A4, A5, A6	STATE-A.md	A4,	Forge a settlement	
+k97	src/components/generate/WizardEmptyState.jsx	-	87		@subtitle	A4, A5, A6	STATE-A.md	A4,	Choose a generation mode to get started.	
+k98	src/components/generate/WizardOutputToolbar.jsx	-	99		@aria-label	?			Regenerate draft	
+k99	src/components/generate/WizardOutputToolbar.jsx	+		99	@aria-label	?			Forge again	
+k100	src/components/generate/WizardOutputToolbar.jsx	-	100	100	@title	A13	STATE-A.md	A13	Roll a fresh draft from the same configuration.	
+k101	src/components/generate/WizardOutputToolbar.jsx	+	100	100	@title	A13	STATE-A.md	A13	Forge a new draft from the same configuration.	
+k102	src/components/generate/nextSteps.js	-	98	98	.label	A14	STATE-A.md	A14	Generate another	
+k103	src/components/generate/nextSteps.js	+	98	98	.label	A14	STATE-A.md	A14	Forge another	
+k104	src/components/generate/nextSteps.js	-	99	99	.hint	A14	STATE-A.md	A14	Same settings for a fresh roll, or switch modes to start over.	
+k105	src/components/generate/nextSteps.js	+	99	99	.hint	A14	STATE-A.md	A14	Same settings for a new draft, or switch modes to start over.	
+k106	src/components/home/LandingBelowFold.jsx	-	43		.Cartographer	?			gallery import.	
+k107	src/components/home/LandingBelowFold.jsx	+		43	.Cartographer	?			custom content.	
+k108	src/components/pricing/FounderTile.jsx	-	160	160	<div>	HC9, HC10	STATE-A.md	HC9,	A chair is a place in the credits, for as long as SettlementForge runs.	
+k109	src/components/pricing/FounderTile.jsx	+	160	160	<div>	HC10	rows-A.tsv	RULED-4	A chair is a place in the credits.	
+k110	src/components/pricing/FounderTile.jsx	-	161	161	<div>	HC9, HC10	STATE-A.md	HC9,	Thirty chairs, given by invitation and never sold.	
+k111	src/components/pricing/FounderTile.jsx	+	161	161	<div>	HC9, HC10	(inherited)	HC9,	{FOUNDER_SEAT_CAP} chairs, given by invitation.	
+k112	src/copy/en.js	-	67		.antiAi	B3	rows-A.tsv	RULED-1	Simulated, not AI-generated.	
+k113	src/copy/en.js	-	67		.antiAi	B3	STATE-A.md	B3	The town is derived from constraints, coherent because it has to be.	
+k114	src/copy/en.js	+		79	.headline	C1	rows-A.tsv	RULED-1	The town is simulated, so each piece explains the others.	
+k115	src/copy/en.js	-	80		.headline	C1	rows-A.tsv	RULED-1	Most generators roll on a table.	
+k116	src/copy/en.js	-	81		.headlineAccent	C1	STATE-A.md	C1	This one simulates.	
+k117	src/copy/en.js	-	82		.deck	C1	STATE-A.md	C1	First settlement or hundredth: the pieces explain each other.	
+k118	src/copy/en.js	-	161		.introTitle	A4, A5, A6	STATE-A.md	A4,	Create a settlement	
+k119	src/copy/en.js	-	538	534	.body	DS5	STATE-A.md	DS5	The Narrative Layer reads a town that already exists; it never invents one.	
+k120	src/copy/en.js	+	538	534	.body	DS5	STATE-A.md	DS5	The Narrative Layer reads a town that already exists.	
+k121	src/copy/en.js	-	581	577	.antiAi	B2	rows-A.tsv	RULED-1	Settlements are simulated from constraints, not generated by AI.	
+k122	src/copy/en.js	+	581	577	.antiAi	B2	rows-A.tsv	RULED-1	Settlements are simulated from constraints.	
+k123	src/copy/en.js	-	647	642	.tagline	HC10, HC13, HC14	STATE-A.md	HC10,	Thirty chairs in the credits, for as long as SettlementForge runs.	
+k124	src/copy/en.js	+	647	642	.tagline	HC10, HC13, HC14	(inherited)	HC10,	Thirty chairs in the credits.	
+k125	src/copy/en.js	-	651	646	str	HC14	rows-A.tsv	RULED-4	Everything in Cartographer, forever	
+k126	src/copy/en.js	+	651	646	str	HC14	rows-A.tsv	RULED-4	Everything in Cartographer, with no renewal	
+k127	src/copy/en.js	-	666	661	.subhead	PR2	rows-A.tsv	RULED-4	Purchased credits never expire.	
+k128	src/copy/en.js	+	666	661	.subhead	PR2	rows-A.tsv	RULED-4	Credits bought in a pack do not expire.	
+k129	src/copy/en.js	-	709	704	.tagline	HC10, HC13, HC14	STATE-A.md	HC10,	The whole living simulation, for as long as SettlementForge runs.	
+k130	src/copy/en.js	+	709	704	.tagline	HC10, HC13, HC14	STATE-A.md	HC10,	The whole living simulation.	
+k131	src/copy/en.js	-	711	706	str	HC14	rows-A.tsv	RULED-4	Everything in Cartographer, forever	
+k132	src/copy/en.js	+	711	706	str	HC14	rows-A.tsv	RULED-4	Everything in Cartographer, with no renewal	
+k133	src/copy/en.js	-	922	917	.title	?			Settlement Tier	
+k134	src/copy/en.js	+	922	917	.title	?			Settlement size	
+k135	src/copy/en.js	-	923	918	.body	S1, S2, S3, S4, S6, S7	STATE-A.md	S1,	Thorp through Metropolis.	
+k136	src/copy/en.js	-	923	918	.body	S1, S2, S3, S4, S6, S7	(inherited)	S1,	Each tier sets the institution count, NPC count, district count, and what kinds of stressors are likely.	
+k137	src/copy/en.js	+	923	918	.body	S1, S2, S3, S4, S6, S7	STATE-A.md	S1,	Thorpe through Metropolis.	
+k138	src/copy/en.js	+	923	918	.body	S1, S2, S3, S4, S6, S7	(inherited)	S1,	Each size sets the institution count, NPC count, district count, and what kinds of stressors are likely.	
+k139	src/copy/en.js	-	1059	1054	.pageSubtitle	G1	STATE-A.md	G1	Browse for inspiration; click a tile to read the full dossier.	
+k140	src/copy/en.js	+	1059	1054	.pageSubtitle	G1	rows-A.tsv	RULED-1	Click a tile to read its dossier.	
+k141	src/copy/en.js	-	1060		.antiAi	B4	rows-A.tsv	RULED-1	Every dossier in the gallery was simulated, not AI-generated.	
+k142	src/copy/en.js	-	1060		.antiAi	B4	(inherited)	RULED-1	The settlements are derived from the same constraint engine, coherent because the simulator made them so.	
+k143	src/copy/en.js	-	1064	1058	.emptyBody	GL1	rows-A.tsv	RULED-4	Every shared dossier becomes a permanent page anyone can find.	
+k144	src/copy/en.js	+	1064	1058	.emptyBody	GL1	rows-A.tsv	RULED-4	A shared dossier gets its own page that anyone can find.	
+k145	src/copy/en.js	-	1555	1549	.body	HC13	STATE-A.md	HC13	Hall keeps thirty chairs, given by invitation and never sold.	
+k146	src/copy/en.js	+	1555	1549	.body	HC13	(inherited)	HC13	Hall keeps thirty chairs, given by invitation.	
+k147	src/copy/en.js	-	1567	1561	.lineIntermediate	G7	rows-A.tsv	RULED-4	Any size, free forever.	
+k148	src/copy/en.js	+	1567	1561	.lineIntermediate	G7	(inherited)	RULED-4	Any size, free.	
+k149	src/copy/en.js	-	1577	1571	.lineIntermediate	HC10, HC13, HC14	STATE-A.md	HC10,	Hall, given by invitation and never sold.	
+k150	src/copy/en.js	+	1577	1571	.lineIntermediate	HC12	STATE-A.md	HC12	Hall, given by invitation.	
+k151	src/copy/en.js	-	1578	1572	.lineWorldbuilder	HC9, HC10	STATE-A.md	HC9,	A place in the credits, for as long as SettlementForge runs.	
+k152	src/copy/en.js	+	1578	1572	.lineWorldbuilder	HC10	rows-A.tsv	RULED-4	A place in the credits.	
+k153	src/copy/en.js	-	1725	1719	.footer	A18	rows-A.tsv	RULED-10	Yours generates in eight seconds.	
+k154	src/copy/en.js	+	1725	1719	.footer	A18	rows-A.tsv	RULED-10	Yours is forged in about eight seconds.	
+k155	src/copy/landing.js	-	35		.h1a	L1	rows-A.tsv	RULED-1	Your players have a thousand choices.	
+k156	src/copy/landing.js	+		35	.h1a	L1	rows-A.tsv	RULED-1	Living settlements for game masters.	
+k157	src/copy/landing.js	-	36		.h1b	L1	STATE-A.md	L1	Now you have every answer.	
+k158	src/copy/landing.js	-	43	42	.sub	L2	STATE-A.md	L2	One click makes a town: its economy, its people, the quarrel it is having this week.	
+k159	src/copy/landing.js	+	43	42	.sub	L2	STATE-A.md	L2	Forge a town and it comes with its economy, its people and the quarrel it is having this week.	
+k160	src/copy/landing.js	-	43	42	.sub	L2	STATE-A.md	L2	A world that holds together.	
+k161	src/copy/landing.js	-	52		.waypoint	?			01 · Forge	
+k162	src/copy/landing.js	-	53	53	.h2	L4	STATE-A.md	L4	A living town in one click.	
+k163	src/copy/landing.js	-	53	53	.h2	L4	STATE-A.md	L4	Twenty dials when you want them.	
+k164	src/copy/landing.js	+	53	53	.h2	L4	rows-A.tsv	RULED-1	Pick a size and forge.	
+k165	src/copy/landing.js	+	53	53	.h2	L4	rows-A.tsv	RULED-1	Eighteen dials when you want them.	
+k166	src/copy/landing.js	-	63	63	.body	L5	STATE-A.md	L5	Pick a size and forge.	
+k167	src/copy/landing.js	-	63	63	.body	L5	rows-A.tsv	RULED-1	Everything after that is derived, not drawn from a table: where the road goes, which smith the hills make worth seating, which power is owed a favour, what was cut down a generation ago and never grew back.	
+k168	src/copy/landing.js	+	63	63	.body	L5 whole	STATE-A.md	L5	Everything after the size is worked out from the place: where the road goes, which smith the hills make worth seating, which power is owed a favour, what was cut down a generation ago and never grew back.	
+k169	src/copy/landing.js	-	72		.readOn	?			Read on: the voice	
+k170	src/copy/landing.js	-	111	110	.library	N1	STATE-A.md	N1	Sign in free to keep your towns in your Library.	
+k171	src/copy/landing.js	+	111	110	.library	N1	STATE-A.md	N1	Sign in free to keep your settlements in your Library.	
+k172	src/copy/landing.js	-	126	125	.deterministic	L6	rows-A.tsv	RULED-1	Same seed, same town.	
+k173	src/copy/landing.js	-	126	125	.deterministic	L6	(inherited)	RULED-1	Every time.	
+k174	src/copy/landing.js	+	126	125	.deterministic	L6	rows-A.tsv	RULED-1	The same seed makes the same town every time.	
+k175	src/copy/landing.js	-	134	133	.waypoint	?			02 · The voice	
+k176	src/copy/landing.js	+	134	133	.waypoint	?			The voice	
+k177	src/copy/landing.js	-	146	145	.body	LN1	rows-A.tsv	RULED-4	The Narrative Layer never invents facts.	
+k178	src/copy/landing.js	-	172	171	.waypoint	?			03 · The Realm	
+k179	src/copy/landing.js	+	172	171	.waypoint	?			The Realm	
+k180	src/copy/landing.js	-	243	242	.waypoint	?			04 · The commons	
+k181	src/copy/landing.js	+	243	242	.waypoint	?			The commons	
+k182	src/copy/landing.js	-	255		.readOn	?			Read on: set out	
+k183	src/copy/landing.js	-	272	270	.waypoint	?			05 · Set out	
+k184	src/copy/landing.js	+	272	270	.waypoint	?			Set out	
+k185	src/copy/landing.js	-	277		.sub	L9	STATE-A.md	L9	Cnocby took one click and twelve weeks.	
+k186	src/copy/landing.js	-	277		.sub	L9	STATE-A.md	L9	Yours can start before the kettle boils.	
+k187	src/copy/landing.js	-	290	287	.badge	L11	rows-A.tsv	RULED-1	Free · account	
+k188	src/copy/landing.js	+	290	287	.badge	L11	STATE-A.md	L11	Free account	
+k189	src/copy/landing.js	-	291	288	.body	T-10a	rows-A.tsv	T-35	Unlimited saves and unlimited exports.	
+k190	src/copy/landing.js	-	291	288	.body	T-10a	STATE-A.md	T-10a	The living simulation: the Realm, wars that end themselves, custom content, and gallery import.	
+k191	src/copy/landing.js	+	291	288	.body	T-10a	rows-A.tsv	T-35	Unlimited saves, unlimited exports, and gallery import.	
+k192	src/copy/landing.js	+	291	288	.body	T-10a	rows-A.tsv	T-35	The living simulation: the Realm, wars that end themselves, and custom content.	
+k193	src/copy/landing.js	-	292		.badge	P3	rows-A.tsv	RULED-1	AI · early access	
+k194	src/copy/landing.js	-	292	289	.body	SV1	rows-A.tsv	RULED-4	It never writes canon.	
+k195	src/copy/landing.js	-	308	305	.body	HC12	STATE-A.md	HC12	Hall, given and never sold.	
+k196	src/copy/landing.js	-	308	305	.body	HC8	rows-A.tsv	RULED-4	Everything Cartographer runs, for as long as SettlementForge runs.	
+k197	src/copy/landing.js	+	308	305	.body	HC12	STATE-A.md	HC12	Hall, given by invitation.	
+k198	src/copy/landing.js	+	308	305	.body	HC12	rows-A.tsv	RULED-4	The paid Cartographer tier’s features, with no renewal.	
+k199	src/copy/pricingPage.js	-	24	24	.noHiddenFees	P1	STATE-A.md	P1	The price on this page is the price at checkout.	
+k200	src/copy/pricingPage.js	-	24	24	.noHiddenFees	P1	rows-A.tsv	RULED-1	No setup fees, no seat math, no surprise renewals.	
+k201	src/copy/pricingPage.js	+	24	24	.noHiddenFees	P1	STATE-A.md	P1	The price on this page is the price at checkout, before tax.	
+k202	src/copy/pricingPage.js	+	24	24	.noHiddenFees	P1	rows-A.tsv	RULED-1	Prices are in US dollars.	
+k203	src/copy/pricingPage.js	-	36		.badge	P3	rows-A.tsv	RULED-1	AI · early access	
+k204	src/copy/pricingPage.js	-	61	61	.lead	HC8	rows-A.tsv	RULED-4	Everything Cartographer runs, for as long as SettlementForge runs.	
+k205	src/copy/pricingPage.js	-	61	61	.lead	HC8, HC9	STATE-A.md	HC8,	{seats} chairs, all by invitation.	
+k206	src/copy/pricingPage.js	+	61	61	.lead	HC12	rows-A.tsv	RULED-4	The paid Cartographer tier’s features, with no renewal.	
+k207	src/copy/pricingPage.js	+	61	61	.lead	HC8	rows-A.tsv	RULED-4	{seats} chairs, given by invitation.	
+k208	src/copy/pricingPage.js	-	63		.capNote	HC9	rows-A.tsv	RULED-4	A chair is given, never sold.	
+k209	src/copy/pricingPage.js	+		63	.capNote	HC9	rows-A.tsv	RULED-4	The chairs are not for sale.	
+k210	src/copy/pricingPage.js	-	77	77	.lead	PR1 lead	STATE-A.md	PR1	{price} buys one settlement’s complete export bundle.	
+k211	src/copy/pricingPage.js	+	77	77	.lead	PR1 lead	STATE-A.md	PR1	{price} buys one settlement’s dossier as a PDF.	
+k212	src/copy/pricingPage.js	-	78		.body	PR1 body	STATE-A.md	PR1	The artifact is yours: it downloads, it prints, and it survives cancellation.	
+k213	src/copy/pricingPage.js	-	78		.body	PR1 body	(inherited)	PR1	No account required.	
+k214	src/copy/pricingPage.js	+		78	.body	PR1 body	STATE-A.md	PR1	No account is needed.	
+k215	src/copy/pricingPage.js	+		78	.body	PR1 body	STATE-A.md	PR1	If you buy it with an account, you can download it again for as long as the settlement stays in your Library, on any plan.	
+k216	src/copy/pricingPage.js	-	79		.where	P5	rows-A.tsv	RULED-1	The buy lives on the settlement itself.	
+k217	src/copy/pricingPage.js	-	79		.where	P5	STATE-A.md	P5	Forge a town, and the bundle is one click on its dossier.	
+k218	src/copy/pricingPage.js	+		79	.where	P5	rows-A.tsv	RULED-1	You buy it from the settlement’s dossier.	
+k219	src/copy/pricingPage.js	-	84		.note	PR2	rows-A.tsv	RULED-4	Purchased credits never expire.	
+k220	src/copy/pricingPage.js	+		84	.note	PR2	rows-A.tsv	RULED-4	Credits bought in a pack do not expire.	
+k221	src/copy/pricingPage.js	+		84	.note	PR2, PU1	STATE-A.md	PR2,	Monthly Cartographer credits last until the end of the billing period they came with.	
+k222	src/copy/pricingPage.js	-	113	113	.failurePolicy	PR3	rows-A.tsv	RULED-4	You are never charged for a failed task.	
+k223	src/copy/pricingPage.js	-	113	113	.failurePolicy	PR3	STATE-A.md	PR3	A run that produces nothing refunds its credits automatically.	
+k224	src/copy/pricingPage.js	+	113	113	.failurePolicy	PR3	rows-A.tsv	RULED-4	A task that fails refunds its credits automatically.	
+k225	src/copy/pricingPage.js	-	126	126	.engineNote	P6	rows-A.tsv	RULED-1	The engine itself is never tier-gated.	
+k226	src/copy/pricingPage.js	-	165		.heading	P7	rows-A.tsv	RULED-1	The questions that matter	
+k227	src/copy/pricingPage.js	-	171	171	.a	PR5	STATE-A.md	PR5	Exports you bought are yours.	
+k228	src/copy/pricingPage.js	-	171	171	.a	PR5	rows-A.tsv	RULED-4	Downloaded artifacts survive anything we do.	
+k229	src/copy/pricingPage.js	-	171	171	.a	PR5	STATE-A.md	PR5	Your Library keeps the free tier’s {freeSaves} saves active; settlements beyond that stay retrievable for {retentionMonths} months after downgrade (export them or re-subscribe), then they are removed.	
+k230	src/copy/pricingPage.js	-	171	171	.a	PR5	STATE-A.md	PR5	Canceling stops the living simulation service, never your ownership of what you exported.	
+k231	src/copy/pricingPage.js	+	171	171	.a	PR5	STATE-A.md	PR5	When a subscription ends, the free tier’s {freeSaves} saves stay active.	
+k232	src/copy/pricingPage.js	+	171	171	.a	PR5	STATE-A.md	PR5	The rest can be exported or deleted for {retentionMonths} months and are then removed.	
+k233	src/copy/pricingPage.js	+	171	171	.a	PR5	rows-A.tsv	RULED-4	A settlement whose PDF you bought is kept.	
+k234	src/copy/pricingPage.js	-	175		.a	PR2, PU1	STATE-A.md	PR2,	Purchased pack credits never expire.	
+k235	src/copy/pricingPage.js	-	175		.a	PR2, PU1	STATE-A.md	PR2,	Monthly Cartographer credits arrive with each cycle.	
+k236	src/copy/pricingPage.js	+		175	.a	PR2	rows-A.tsv	RULED-4	Credits bought in a pack do not expire.	
+k237	src/copy/pricingPage.js	+		175	.a	PR2, PU1	STATE-A.md	PR2,	Monthly Cartographer credits last until the end of the billing period they came with.	
+k238	src/copy/pricingPage.js	-	179	179	.a	HC11	(inherited)	HC11	No.	
+k239	src/copy/pricingPage.js	-	179	179	.a	HC11	STATE-A.md	HC11	The {seats} chairs of the Founders’	
+k240	src/copy/pricingPage.js	-	179	179	.a	HC11	STATE-A.md	HC11	Hall are given by invitation and have never been for sale.	
+k241	src/copy/pricingPage.js	-	179	179	.a	HC11	STATE-A.md	HC11	A chair is a place in the credits for as long as SettlementForge runs; you can ask for one by letter in the Hall.	
+k242	src/copy/pricingPage.js	+	179	179	.a	HC11	STATE-A.md	HC11	A place in the credits and the paid Cartographer tier’s features, with no renewal.	
+k243	src/copy/pricingPage.js	+	179	179	.a	HC11	(inherited)	HC11	The Founders’	
+k244	src/copy/pricingPage.js	+	179	179	.a	HC11	rows-A.tsv	RULED-4	Hall holds {seats} chairs.	
+k245	src/copy/pricingPage.js	+	179	179	.a	HC11	rows-A.tsv	RULED-4	They are given by invitation and are not for sale.	
+k246	src/copy/pricingPage.js	+	179	179	.a	HC11	STATE-A.md	HC11	You can ask for one by letter in the Hall.	
+k247	src/copy/pricingPage.js	-	183	183	.a	PR3	STATE-A.md	PR3	A run that produces nothing refunds its credits automatically.	
+k248	src/copy/pricingPage.js	+	183	183	.a	PR3	rows-A.tsv	RULED-4	A task that fails refunds its credits automatically.	
+k249	src/data/galleryReactionVocab.js	-	22		.label	G2	rows-A.tsv	RULED-1	A world worth walking	
+k250	src/data/galleryReactionVocab.js	+		22	.label	?			Worth exploring	
+k251	src/data/galleryReactionVocab.js	-	23		.label	?			Finely wrought	
+k252	src/data/galleryReactionVocab.js	+		23	.label	?			Well made	
+k253	src/data/galleryReactionVocab.js	-	24		.label	?			Steeped in history	
+k254	src/data/galleryReactionVocab.js	+		24	.label	?			Good history	
+k255	src/data/galleryReactionVocab.js	-	26		.label	?			The map speaks	
+k256	src/data/galleryReactionVocab.js	+		26	.label	?			Good map	
+k257	src/data/galleryReactionVocab.js	-	27		.label	?			True to life	
+k258	src/lib/routes.js	-	45	45	.title	A4, A5, A6	STATE-A.md	A4,	Create a settlement	
+k259	src/lib/routes.js	+	45	45	.title	A4, A5, A6	STATE-A.md	A4,	Forge a settlement	
+k260	src/lib/seo.js	-	33	33	str	N8	STATE-A.md	N8	SettlementForge generates living tabletop-RPG settlements with economies, factions, NPCs and history, then simulates them as a world that keeps running.	
+k261	src/lib/seo.js	+	33	33	str	N8	rows-A.tsv	RULED-10	Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.	
+k262	src/lib/seo.js	-	75	75	.generate	A24	STATE-A.md	A24	Generate a living tabletop-RPG settlement in seconds: economy, factions, NPCs, institutions, and history, ready for the table.	
+k263	src/lib/seo.js	+	75	75	.generate	A24	rows-A.tsv	RULED-10	Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.	
+k264	src/lib/seo.js	-	83	83	str	A25	rows-A.tsv	RULED-10	Generate and save settlements for free, or unlock AI narration.	
+k265	src/lib/seo.js	+	83	83	str	A25	(inherited)	RULED-10	Forge and save settlements free, or unlock AI narration.	
+k266	src/lib/seo.js	-	84	84	str	A25	rows-A.tsv	RULED-10	Generate and save settlements for free, or unlock the Realm, AI narration, and cross-settlement simulation.	
+k267	src/lib/seo.js	+	84	84	str	A25	(inherited)	RULED-10	Forge and save settlements free, or unlock the Realm, AI narration, and cross-settlement simulation.	
+k268	src/lib/seoCompendium.js	-	139	139	.desc	B19	rows-A.tsv	RULED-1	The AI never appears as an author.	

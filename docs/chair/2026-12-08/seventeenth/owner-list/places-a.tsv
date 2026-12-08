@@ -1,0 +1,71 @@
+match	side	page	place	id	group	mark	wave	note	order	with	old	new
+PAGE		The landing						The page at the site’s address, signed out. On a phone only its top prints (the headline, the line under it, the two buttons and the line under those); every row below the first two prints at desk width only.				
+SUBST			{seats}					30				
+HAND		The landing	the headline at the top of the page, at desk width and on a phone	L1			wave 1	The old headline printed on two lines.	1		Your players have a thousand choices. Now you have every answer.	key:landing.js:landing.hero.h1a
+HAND		The landing	the line under the headline, at desk width and on a phone	L2			wave 1		2		key:landing.js:landing.hero.sub	key:landing.js:landing.hero.sub
+HAND		The landing	the small label above the first stop’s heading	L3 (the first stop)			wave 1		3		key:landing.js:landing.forge.waypoint	key:landing.js:landing.forge.waypoint
+HAND		The landing	the first stop’s heading	L4			wave 1		4		key:landing.js:landing.forge.h2	key:landing.js:landing.forge.h2
+HAND		The landing	the first stop’s paragraph	L5			wave 1		5		key:landing.js:landing.forge.body	key:landing.js:landing.forge.body
+HAND		The landing	the small link at the foot of the first stop	L7 (the first stop)			wave 1		6		key:landing.js:landing.forge.readOn	key:landing.js:landing.forge.readOn
+HAND		The landing	the sample town’s card, the line under its button	N1			wave 1		7		key:landing.js:landing.brief.library	key:landing.js:landing.brief.library
+HAND		The landing	the sample town’s card, the line about its seed	L6			wave 1		8		key:landing.js:landing.brief.deterministic	key:landing.js:landing.brief.deterministic
+HAND		The landing	the small label above the second stop’s heading	L3 (the second stop)			wave 1		9		key:landing.js:landing.voice.waypoint	key:landing.js:landing.voice.waypoint
+HAND		The landing	the second stop’s paragraph, beside the two columns	LN1			wave 1		10		key:landing.js:landing.voice.body	key:landing.js:landing.voice.body
+HAND		The landing	the notice that opens when a visitor presses “Narrate” in the second stop with no town of their own	DS5			wave 1		11		key:en.js:en.refusals.narrateNeedsTown.body	key:en.js:en.refusals.narrateNeedsTown.body
+HAND		The landing	the small label above the third stop’s heading	L3 (the third stop)			wave 1		12		key:landing.js:landing.realm.waypoint	key:landing.js:landing.realm.waypoint
+HAND		The landing	the small label above the fourth stop’s heading	L3 (the fourth stop)			wave 1		13		key:landing.js:landing.commons.waypoint	key:landing.js:landing.commons.waypoint
+HAND		The landing	the small link at the foot of the fourth stop	L7 (the fourth stop)			wave 1		14		key:landing.js:landing.commons.readOn	key:landing.js:landing.commons.readOn
+HAND		The landing	the small label above the closing section’s heading	L3 (the closing section)			wave 1		15		key:landing.js:landing.closer.waypoint	key:landing.js:landing.closer.waypoint
+HAND		The landing	the line under the closing section’s heading	L9			wave 1		16		key:landing.js:landing.closer.sub	key:landing.js:landing.closer.sub
+HAND		The landing	the closing section, the free tier’s small badge	L11			wave 1		17		key:landing.js:landing.closer.tiers.0.badge	key:landing.js:landing.closer.tiers.0.badge
+HAND		The landing	the closing section, the Cartographer card’s text	T-10a			wave 1	At both commits the two words “Under development” follow the sentence that names custom content (its page is closed): after “gallery import.” before, after “custom content.” now.	18		key:landing.js:landing.closer.tiers.1.body	key:landing.js:landing.closer.tiers.1.body
+HAND		The landing	the closing section, the Surveyor card’s small badge	EA1			wave 1		19		key:landing.js:landing.closer.tiers.2.badge	key:landing.js:landing.closer.tiers.2.badge
+HAND		The landing	the closing section, the Surveyor card’s text	SV1			wave 1		20		key:landing.js:landing.closer.tiers.2.body	key:landing.js:landing.closer.tiers.2.body
+k155		SKIP						L1				
+k156		SKIP						L1				
+k157		SKIP						L1				
+k158		SKIP						L2				
+k159		SKIP						L2				
+k160		SKIP						L2				
+k161		SKIP						L3				
+k175		SKIP						L3				
+k176		SKIP						L3				
+k178		SKIP						L3				
+k179		SKIP						L3				
+k180		SKIP						L3				
+k181		SKIP						L3				
+k183		SKIP						L3				
+k184		SKIP						L3				
+k162		SKIP						L4				
+k163		SKIP						L4				
+k164		SKIP						L4				
+k165		SKIP						L4				
+k166		SKIP						L5				
+k167		SKIP						L5				
+k168		SKIP						L5				
+k169		SKIP						L7				
+k182		SKIP						L7				
+k170		SKIP						N1				
+k171		SKIP						N1				
+k172		SKIP						L6				
+k173		SKIP						L6				
+k174		SKIP						L6				
+k177		SKIP						LN1				
+k119		SKIP						DS5				
+k120		SKIP						DS5				
+k185		SKIP						L9				
+k186		SKIP						L9				
+k187		SKIP						L11				
+k188		SKIP						L11				
+k189		SKIP						T-10a				
+k190		SKIP						T-10a				
+k191		SKIP						T-10a				
+k192		SKIP						T-10a				
+k106		SKIP						T-10a				
+k107		SKIP						T-10a				
+k193		SKIP						EA1				
+k194		SKIP						SV1				
+k195		SKIP						HC12 (prints nowhere: the Founder card is left out of the landing’s strip)				
+k196		SKIP						HC12 (prints nowhere: the Founder card is left out of the landing’s strip)				
+k197		SKIP						HC12 (prints nowhere: the Founder card is left out of the landing’s strip)				
+k198		SKIP						HC12 (prints nowhere: the Founder card is left out of the landing’s strip)				
