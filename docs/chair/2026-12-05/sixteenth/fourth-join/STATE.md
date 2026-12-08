@@ -500,3 +500,29 @@ chat, "Second I sign the two changes." The two routes that left: **`/covenant` a
 read by name after: 8 of 9, the floor arm green; the one red is the registry-rows arm, unchanged from unit (i), NOT SIGNED (/create,
 /settlements, /gallery floored +1; /realm, /map roots 2 -> 3, floored +1). Also moved by WORDS-B in that registry and NOT part of the signing,
 said here only: /about/what-this-is floored 7 -> 6, /about/guide 13 -> 9, /covenant and /bounty rows roots 1 -> 0 (all green, the lane's re-measures).
+
+### UNIT (iii): THE GROUND LANE (written 19:57Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 19:48:59Z to 19:51:50Z) |
+|---|---|---|---|---|
+| GROUND | site-ground @ **a9b4c56beb** (by the prompt, not the moving tip) | **914e0a84d3** | none (merge-tree dry run and the merge); `presumedThings.widened.register.json` auto-merged, parses; `scripts/mutation-coverage-manifest.json` parses | 12 files by name, 149 passed, 2 failed, 2 skipped (153); 10 of 12 files green |
+
+THE LEGAL PAGES: the ground descends from WORDS-B's tip 7e8993ff8f (the merge base), so its two pages carry B's ruled words and add its own
+(Privacy BM4, BM8, BM8b; Terms "We do not track email opens." -> "We do not track opens of these emails."). No sentence was changed by both lanes
+apart: every legal change since the base is the ground's alone. The legal pin (`tests/copy/legalTextPin.test.jsx`, `tests/copy/pins/legal-terms.txt`,
+`legal-privacy.txt`, new with the ground) is the ground's union, green.
+THE APOSTROPHE (the chair's rule): Terms "within your plan's limits" -> "plan’s" in `src/components/legal/TermsPage.jsx` (sha256 8e104757…0c55 ->
+453a719b…3403) and in the pin `tests/copy/pins/legal-terms.txt` (61f693f0…ddd6 -> ec438fb1…70a8): ONE character. The wave-0 pin
+`tests/design/legalLinkInk.test.jsx` (sha256 of the printed text) moves with it, Terms c2851136…ba53 -> 18e0c1b4…ba00, its comment says why.
+**ASKED OF THE CHAIR (19:4xZ), NOT DONE:** the Privacy page prints 0 curly and 8 straight (settlement's x2, message's, page's, browser's x2,
+Stripe's, the free tier's). WORDS-B's Privacy printed "browser’s local storage" curly; the ground's rewrite of that sentence (BM row) printed it
+straight. Curling all 8 would move the Privacy pin and legalLinkInk's Privacy hash by 8 characters; held for the ruling.
+THE VERSION STAMP: not touched (signed 2 -> 3; set once at the final tree on the owner's day).
+
+Green by name: the five legal tests (`legalTextPin`, `legalLinkInk`, `termsRefundsSection`, `privacyPolicyParity`, `founderPurchasePathAbsent`),
+the grammar's own (`tests/design/siteGrammarSheet.test.js`, the one file under `tests` naming the sheet), the lane's `washOutlines`, `washWrapper`,
+`viewGrounds`, and the merged files' readers `presumedThings.walker`. RED, both the GROUND LANE's (red alike on a9b4c56beb itself, read in a
+detached scratch worktree, node_modules linked, 19:53Z; the merge adds none):
+- `tests/copy/hallWordsPin.test.jsx` 1 of 1: the pin `tests/copy/pins/hall-words.txt` (new with the ground, taken at the wave-0 tip) line 5 holds
+  "No chair has been taken yet. The Hall opens with its covenant, and the first name will be written into it by invitation."; the Hall prints
+  "No chair has been taken yet." (the second sentence cut by the words pass before the ground's base; no tree here prints it).
+- `tests/lint/mutationCoverageManifest.test.js` TOTALITY 1 of 10: `tests/design/siteGrammarSheet.test.js` (new with the ground) has no manifest entry.
