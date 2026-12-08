@@ -57,6 +57,13 @@ for (const row of TABLE.rows) {
     if (row.action) { await ACTIONS[row.action](page); await settle(page, held); }
     await loadEverything(page);
     await settle(page, held);
+    // The dev server's own panels (src/App.jsx: DevFlagPanel, DevEmailBanner, under
+    // import.meta.env.DEV) are not in the production build the table was counted on.
+    await page.evaluate(() => {
+      for (const el of document.querySelectorAll('[title="Open feature flag panel (DEV only)"], [aria-label="Dismiss email-unconfigured banner"]')) {
+        (el.getAttribute('title') ? el : el.closest('[role="alert"]') || el).style.display = 'none';
+      }
+    });
     const printed = await page.evaluate(readPrintedText);
     const words = countWords(row.part === 'shell' ? printed.shell : printed.page);
     expect(words, `${row.id} prints ${words} words against its row's ${words > row.words ? 'CEILING' : 'count'} of ${row.words}; a count that rises is the owner's to sign, and the row is not raised by a builder`).toBeLessThanOrEqual(row.words);

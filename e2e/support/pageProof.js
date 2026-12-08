@@ -269,6 +269,10 @@ export async function prepare(page, p, st, name, localHosts = ['127.0.0.1', 'loc
 const byRole = (page, role, name) => page.getByRole(role, { name }).first();
 
 /** The named steps a page's row may take after it settles (`action`). */
+/** Pricing's lazy chunk: its production name, or the module the dev server serves (the word
+ *  count, e2e/page-words.spec.js, runs on the dev servers). */
+const PRICING_CHUNK = /\/(assets\/PricingPage-[^/]+\.js|src\/components\/PricingPage\.jsx)(\?[^/]*)?$/;
+
 export const ACTIONS = {
   async modeBasic(page) { await byRole(page, 'button', /Basic/).click({ timeout: 8000 }); },
   async modeAdvanced(page) { await byRole(page, 'button', /Advanced/).click({ timeout: 8000 }); },
@@ -297,7 +301,7 @@ export const ACTIONS = {
   },
   /** The route's loading fallback, held: Pricing's code is asked for and never answered. */
   async routeLoading(page) {
-    await page.route(/\/assets\/PricingPage-[^/]+\.js$/, () => { /* never answered */ });
+    await page.route(PRICING_CHUNK, () => { /* never answered */ });
     await page.evaluate(() => { history.pushState({}, '', '/pricing'); dispatchEvent(new PopStateEvent('popstate')); });
     await page.locator('[data-sf-route-loading]').first().waitFor({ timeout: 15000 });
   },
@@ -309,7 +313,7 @@ export const ACTIONS = {
   async palette(page) { await page.keyboard.press('Control+k'); await page.getByRole('dialog').first().waitFor({ timeout: 8000 }); },
   async feedback(page) { await byRole(page, 'button', /Feedback/).click({ timeout: 8000 }); },
   async routeError(page) {
-    await page.route(/\/assets\/PricingPage-[^/]+\.js$/, (r) => r.abort());
+    await page.route(PRICING_CHUNK, (r) => r.abort());
     await page.evaluate(() => { history.pushState({}, '', '/pricing'); dispatchEvent(new PopStateEvent('popstate')); });
     await page.getByRole('alert').first().waitFor({ timeout: 15000 });
   },
