@@ -262,6 +262,16 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SERVER-VEIL 13 (T-50) | session_019yED1QbCWJitQ72DYEQkf9, `lane/server-veil-2026-12-06` from ec4da07c9: the anchored cure, server and client twin (by message); then the base's four reds placed |
 | FIGURES 11 (T-50) | session_019yED1NipbEs9PWZSWPkqyf, `lane/figures-2026-12-05` from e9f84bc7d: a find measured by rendering, the cure pre-ruled with its stops (by prompt only); then ruling 4 |
 | closed in T-50 | JOINER 13 `CLOSED` a639d50cb5 (the join's tip 89a900ebd9f); SITE-PAGE GUIDE 4 `BUILT` bcde714036 and SITE-PAGE FOUNDERS 3 `BUILT` 3c305593b (both joined); JOIN-REDS 1 `BUILT` 530c7d3f0 (joined); JOIN-REDS 2 `READ` 10506609b; JOIN-REDS 3 a50345d20; JOIN-REDS 4 `BUILT` 057d844dc (tip d98e37730, NOT YET JOINED); DOORS CHECK 5 535042c8e2; SITE-PAGE SIGNIN 3 4fa3f41cb; SITE-PAGE GALLERY 3 24be3e179; SITE-PAGE LANDING 3 6cea367ed; SITE-PAGE PRICING 4 cb7c31609; SITE-PAGE CREATE FIRST 9a90e17e5 and CREATE FIRST 2 bed672b49; SITE-PAGE CREATE C 4d1d4d2f2; SITE-PAGE COMPENDIUM 4 2de7961ab; SHARED CONTROLS 2 3b177fbb7; ENGINE-CURE 8 a038129a85 and ENGINE-CURE 9 adcec558e; SERVER-VEIL 11 469687522 and SERVER-VEIL 12 ec4da07c9; FIGURES 10 e9f84bc7d |
+| JOINER 14 (T-51) | session_019yED1SVke9CWhyTc83Uv3A, `lane/fourth-join-2026-12-06` from 1c63d4508c: (1) the build reds' lane at 206048295 (merge 8a11d9a605); (2) the doors' cures: `STOP (2)` at the DM Screen's words, tip 36da4bddd5; it merges DOORS 23's sha when the chair sends it, then what the chair names |
+| DOORS 23 (T-51) | session_019yED1NoTtTXaDQpHouSvjw, `lane/doors-cures-2026-12-08` from 753e6cd6d: the join merged INTO the lane, the DM Screen by the chair's ruling (the join's words stand), the lane's arm re-cast, three plants; `DOORS 23 BUILT <sha>` goes to the joiner |
+| SITE-GROUND 7 (T-51) | session_019yED1N8FU9yrw8afgaM2C2, `lane/site-ground-2026-12-08` from 38a60c45a: the join merged; the reveal case red with the cure reverted, green at the tip; proofs (a), (b), (c), the tool committed, item 10 rewritten; the scroll proof; the close |
+| SITE-PAGE COMPENDIUM 6 (T-51) | session_019yED1PVcsW2azVk8L9zPi3, `lane/site-page-compendium-2026-12-08` from 7550a3613: H7 re-cast, both arms; the proofs of the four rebuilt pages by the re-ruled scroll measure; the join merged; `STOP <next section>` with the lane fit to join |
+| SITE-PAGE PRICING 6 (T-51) | session_019yED1QSbL3qpCEUUmYTzHf, `lane/site-page-pricing-2026-12-08` from c854830fc: two picture pairs (75394d218, sent); the proofs; the measures; every reader of the ladder's cell proven; the close |
+| SITE-PAGE SIGNIN 5 (T-51) | session_019yED1RNY3AY5EVjbNLpTTn, `lane/site-page-signin-2026-12-08` from 38b5e9d156: Reset, New password, Verify, Confirmed, one a commit with a picture pair; the modal; the close |
+| SITE-PAGE CREATE E (T-51) | session_019yED1QbDVwSafgeRZgyUky, `lane/site-page-create-2026-12-08` from cbaa65afa: unit 8: the join merged, the proofs by the re-ruled scroll measure, the gates, the pictures out, `SITE-PAGE CREATE BUILT <sha>` |
+| SITE-PAGE LANDING 5 (T-51) | session_019yED1SFwwRradqotDBGqdL, `lane/site-page-landing-2026-12-08` from 0182f5625: unit 4: the join merged, the gates, the kill list, the proofs, the film's cure tabled for a reader, the pictures out, `SITE-PAGE LANDING BUILT <sha>` |
+| SITE-DEFECTS E (T-51) | session_019yED1RQuAseSuw1pcZjPAo, `lane/site-defects-e-2026-12-08` from the join at 36da4bddd5: P41, the chat's send control on a phone: measure first, four stops named, then the smallest cure |
+| closed in T-51 | SITE-PAGE COMPENDIUM 5 `STOP` 7550a3613; SITE-PAGE SIGNIN 4 `STOP` 38b5e9d156; SITE-PAGE PRICING 5 `STOP` c854830fc; SITE-PAGE CREATE D `STOP (8)` cbaa65afa; SITE-PAGE LANDING 4 `STOP` 0182f5625; SITE-GROUND 6 `STOP` 38a60c45a; DOORS CHECK 4 reported 6895b46a01 (`DC3 STANDS`); JOIN-REDS 4 `BUILT` (tip 206048295, JOINED at 8a11d9a605) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -460,6 +470,32 @@ the owner's deploy order.
    2add21cc with x46 and the budget sixty measured again, `pipelinePinnedChoosers` 32 to 33, `dossierProseManifest`,
    `dossierPhoneFloorAllViews`); the sovereignty count (4182 on the join now); the phone census's 20 rows, with
    /create 625 to 622 and ruled 5 to 4.
+
+20. NAMED FOR HIM (T-51), each built or being built as said and his to strike, with its wave. PICTURES WITH HIM:
+   Create's Basic form; Register; Pricing's packs and task menu. CREATE'S BASIC FORM (waves 2 and 3): Foundations is a
+   heading on the one sheet, no longer a tinted card; the fields stand in two columns at a desk and one on a phone
+   (today a phone crushes three and cuts two options off); plain bold labels over taller square boxes; help lines at
+   reading size; the chosen archetype dark and heavier with no tick; "No. Historical mode" without its ring. Advanced
+   at a desk keeps its ticks until its own seat. NOT BUILT, the sample's proposals that nobody ruled: "1 ·
+   Foundations", "Settlement name" with a lighter "(optional)", "Trade route", "Regional threat", "Magic in the
+   world?", "Random (from route)", a shorter themes line: today's words stand. The help mark "?" reads 4.35 to 1 on
+   the paper; a darker gold would read 6.87: with the shared controls, under his veto. REGISTER: the same plate as
+   Sign in; no word and nothing a control does changes; not built, his to order: a line about the Terms and Privacy
+   under it. PRICING (wave 5): the packs gain the heads Pack / Each and "A one-time purchase."; the task menu gains
+   the heads Task / Credits / Estimate and each cost is two cells; the export bundle's "included" becomes a tick that
+   a screen reader says as "Included". THE COMPENDIUM (wave 6): under a search the counts follow the search, measured
+   true; an entry's path line names the entry with its section as a link; one colour for the tiers; on a phone the
+   scroll button stands over the line column (not changed: the buttons are his). THE LANDING: nothing a visitor sees;
+   a desk visitor downloads about half the film (74,137 to 39,167 KB over the walk). THE DM SCREEN: its empty line is
+   the one line "Open a settlement from the Library to show it here." in every state; the two variants written for the
+   closed Realm are spent. THE CUSTOM CONTENT DOOR'S DEBT (told to him in chat on 2026-12-08): with that door OPEN a
+   free account cannot restore any export of today's kind; harmless while the door is closed; to be cured before it
+   opens. Named, not changed: a downgraded account's export that holds custom content cannot be restored; while the
+   door is closed the import's preview still counts a file's custom content and offers Import on a file that will be
+   refused whole. P41: on a phone at /create another button covers the chat's send control; a seat measures first.
+   FIGURES THAT FELL, for his signing at the final tree with the others: the raw colour ceiling 1178 to 1166; the
+   phone floor of /compendium 199 to 193; the 32 citations (8 re-pointed, 24 marked as read at an older tree; no
+   figure moved).
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

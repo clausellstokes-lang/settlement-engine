@@ -2482,3 +2482,174 @@ otherwise.
     Advanced; the Gallery's pages 2 and 3 and its public frames; the Compendium's ten other sections; Account with the
     receipt, the Library, the DM screen and the shell; the shared controls' units 5 to 11; the census of line length;
     READER CLOSE 19.
+- **T-51 THE JOIN TAKES THE BUILD REDS' CURES AND STOPS AT THE DM SCREEN'S WORDS, WHICH ARE RULED; THE GROUND'S CURE
+  IS BUILT AND ITS LAST PROOFS ARE SEATED; THE DOORS' FIRST READER GAVE ITS WORD AND ONE DEBT IS BANKED; SIX SEATS
+  STOPPED AT THEIR LINE AND NINE WERE SEATED; FIVE STATEMENTS OF THE RECORD ARE CORRECTED (written 23:30 UTC).**
+  - CORRECTIONS TO T-50 (rule 18), each the chair's error. (i) THE JOIN'S TIP at JOINER 13's close was 1c63d4508c, not
+    89a900ebd9f: one more commit of STATE alone reached origin after the chair's fetch. (ii) THE FOOTER'S REVEAL CASE
+    IS NOT "green at ef60705866", AND IT IS RE-POINTED. As the join held it before JOIN-REDS 4's merge the case dies
+    at its own locator whatever the wash does: its helper looks for the footer's Terms as a button, and Terms has been
+    a link since 886b4900f, an ancestor of that sha. JOIN-REDS 4's 057d844dc re-points five locator lines of that
+    spec, which turn six cases green, AND THIS CASE'S HELPER IS AMONG THE FIVE (T-50 said the case was not
+    re-pointed); WITH the re-point the wash is the first bad commit. SITE-GROUND 6 found the difference by running it;
+    the chair read both in git. Both seats were right in their trees. (iii) PRICING'S EXPORT BUNDLE CELL PRINTS A TICK
+    THAT A SCREEN READER SAYS AS "Included", NOT THE WORD: the accepted sample draws a tick, so the seat turned the
+    ladder's cell from the string to `true` (4ccdb3b89). Accepted on a condition its successor proves: every reader of
+    that cell reads it as before; an enforcing reader that reads it differently is a stop and one revert. (iv) THE
+    COMPENDIUM'S COUNTS UNDER A SEARCH: item 19 left a branch open. The measure closes it (7550a3613): under three
+    searches every displayed count equals the rows displayed under its heading, so the counts follow the search and
+    nothing is printed only at rest. (v) MY CLAUSE ON THE DOORS, "an empty ledger imports as before", IS WRONG FOR A
+    FREE ACCOUNT: see THE DOORS below. (vi) One more time label written without a fresh reading of the clock (a
+    message labelled 23:12, within a minute of the truth).
+  - A RULE: NO SUCCESSOR UNTIL THE SEAT IS IDLE. A message that reaches a seat as it closes starts a new turn past its
+    line: SITE-PAGE PRICING 5 took up a ruling after its stop and built two more commits (4ccdb3b89, 4d2e35eae) before
+    stopping again at c854830fc; SITE-PAGE COMPENDIUM 5 and SITE-PAGE CREATE FIRST 2 acted on late messages the same
+    way. FROM NOW: the chair reads the seat by `get_session` and seats a successor on its lane only when it shows
+    IDLE; a ruling for a seat that has stopped goes into its successor's prompt, never to the seat. One writer a
+    branch depends on it.
+  - THE JOIN. JOINER 14 (seated 23:11). UNIT (1): the build reds' lane merged at 206048295, merge 8a11d9a605, the tip
+    4681de04e7; the chair read the merge by ancestry at 36da4bddd5. `landingFixtureForgeRoad` 2 of 2 green;
+    `e2e/pinned-footer` in Chromium 20 passed and 1 failed of 21: the six re-pointed cases green, the reveal case red
+    at its line 657 (the reveal expected over the footer, the footer's Terms received): the wash's defect, the
+    ground's to cure. The anchor walker 9 of 9, the manifest 10 of 10, the phone census the same 20 rows. UNIT (2),
+    the doors' cures at 753e6cd6d: MERGE ABORTED, `JOINER 14 STOP (2)`, the tip 36da4bddd5 (unit (1) and STATE). Of
+    the seven files both sides changed, four merged by themselves; three conflict:
+    `src/store/settlementContentRuntime.js` (the same code; the join's has one more comment),
+    `src/components/screen/DmScreen.jsx` (words) and the DM Screen's rows of
+    `tests/lint/presumedThings.widened.register.json`. RULED (the chair): THE JOIN'S WORDS STAND: the one empty line
+    of 165dfa3aa, "Open a settlement from the Library to show it here.", with no eyebrow and no subtitle on the page's
+    head. THE DOORS' TWO VARIANTS ARE SPENT (T-35's empty line with the Realm closed; T-40's subtitle with the Realm
+    closed): the one line names neither the auspices nor the letter in any state, and there is no subtitle to name
+    them. The lane's withholding of "Session prep" and its three panels while the Realm is closed stands as built.
+    T-35 AND T-40 ARE AMENDED SO. The joiner writes no cure, and the lane's arm pins the old strings, so an author
+    re-cuts the lane: DOORS 23 (seated 23:24) merges the join INTO the lane, resolves the three files by this ruling,
+    and re-casts those rows of `tests/components/doorsCuresCensusRows.test.jsx` to: "WITH NOTHING OPEN, THE DM SCREEN
+    NAMES NEITHER THE AUSPICES NOR THE LETTER WHILE THE REALM IS CLOSED; AND ITS EMPTY LINE NEEDS NO VARIANT: IT IS
+    THE SAME LINE WITH THE REALM CLOSED AND WITH IT OPENED." Three plants. The joiner merges nothing until the chair
+    sends that sha.
+  - THE DOORS: THE FIRST READER'S WORD. DOORS CHECK 4 reported at 6895b46a01: `DC3 STANDS` on guarantees 2, 3 and 6.
+    Guarantee 2 over 120 contexts: with the custom content door closed the two workshop pages show the door's panel,
+    no price, and send nothing to that door's function; opened, the tip equals the base. Guarantee 3 over 40 import
+    cells: closed, a file with no archive or an empty one imports its settlement; a file whose archive holds content
+    is refused whole with the ruled sentence; a pack imports the settlement with the ruled sentence among the notices.
+    Guarantee 6: four of the five readers read by execution; THE DOSSIER'S VOICES WERE NOT, for no town of the sample
+    carries what that reading needs. With DOORS CHECK 5's word (T-50) the lane is CLEARED TO JOIN. THE CHAIR'S
+    DECISIONS: (i) THE BASE'S OWN DEFECT IS BANKED AS THE CUSTOM CONTENT DOOR'S DEBT: with that door OPEN, a free
+    account's import of any export that carries an archive, an empty one too, is refused whole, and every export of
+    today's kind carries one. It cannot happen while the door is closed, and the door is closed in this release. TO BE
+    CURED BEFORE THAT DOOR OPENS, as "an empty ledger is not custom content"; not built now. The owner is told in
+    chat. (ii) THE CLAUSE CORRECTED: while the door is closed, an empty ledger "imports its settlements and campaigns
+    and writes no custom content" (the chair had written "imports as before", which for a free account was a refusal).
+    (iii) NAMED FOR THE OWNER, NOT CHANGED: a downgraded account's export that holds content cannot be restored, its
+    settlements and campaigns included; while the door is closed the import's preview still counts a file's custom
+    content and offers Import on a file that will be refused whole. (iv) STILL TO READ, by a reader seat (DOORS CHECK
+    6) on the join once the lane is merged: the dossier's voices, by the code first and then by a town that carries
+    what the reading needs; the DM Screen's resolution above; and the pack road with the door opened, which the first
+    reader's fixture did not exercise (its pack was not one the parser accepts). (v) A PLAIN DEFECT it saw off its
+    line, P41, below.
+  - THE GROUND: THE CURE IS BUILT. SITE-GROUND 6 `STOP` at its line (38a60c45a; 242,577 by the platform's count). Unit
+    1 e4fe25002: the census of fixed layers (66 declarations: 40 mounted in the page's `main` and 27 in the shell, a
+    module reached both ways counted in both; 1 carried to the body; 3 not reached) and the paint order table on the
+    Terms, washed beside unwashed: 146 of 462 cells differ at a desk, 136 of 429 and 151 of 463 on a phone. Unit 2
+    ffe61c76e, THE CURE, in `src/styles/siteWash.css` alone: the washed `main` forms no stacking context, the paper
+    has no z-index, and each child of `main` is positioned without a z-index. THE TABLE AFTER: 0 of 462, 0 of 429, 0
+    of 463. THE PIXEL PROOF: 150 page-widths compared, 0 differ. Off the paper 0 on the Terms and the Guide at both
+    widths; the print equal (3 pages, the same bytes); seven files, 392 tests; the blocking stylesheet the same file.
+    Its arm, a new case of `e2e/pinned-footer.spec.js` ("on a washed page every fixed layer is painted against the
+    shell and the other layers as on a page without the wash"), is red on the uncured tree and green on the cure; two
+    plants red. Unit 3 cf9431f39: the scroll tool names each dropped frame by pass and place and runs a reference turn
+    about (new options, all off by default); the counting is the same code, shown by one run whose live line and
+    replayed line are equal byte for byte. Unit 4 759c87e64: items 10 and 11 of "HOW A PAGE TAKES THE GROUND". THE
+    CHAIR ADDED THREE PROOFS (23:12): (a) AN AUTHORED POSITION WINS: the rule is written at zero specificity, with an
+    arm (a child of `main` whose own class says sticky computes sticky on a washed page); if the sheet's law does not
+    admit the form, a stop row, not a change of the law; (b) NO Z-INDEX WAKES UP: each direct child of `main` on every
+    washed page, its computed position and z-index before beside after; (c) NO BOX MOVES BECAUSE ITS CONTAINING BLOCK
+    DID: every element whose offset parent was `main`, at rest and with each opening control pressed, its box before
+    beside after. RULED WITH THE SUCCESSOR'S SEATING: (b) AND (c) ARE TAKEN ONCE FOR EVERY WASHED PAGE, NOT ONCE A
+    LANE: the tool is committed with a usage line, item 10 is rewritten (a page lane gives `main` and its wrapper no
+    stacking context and authors no z-index on a direct child of `main`; it runs no proof of the cure itself), and the
+    tool is run on the join after a lane is joined. SITE-GROUND 7 (seated 23:26): the join merged; the reveal case RED
+    with the cure's hunk reverted in a scratch worktree and GREEN at the tip; (a), then the pixel proof and the table
+    again; (b) and (c); the scroll proof; the close. Its prompt quotes T-50's guarantee with "at rest" added to its
+    second sentence: the pixel proof is taken at rest; T-50's wording is the guarantee.
+  - THE ENGINE CURE: THE GUARANTEE GAINS A CLAUSE (the chair, 23:10, by interrupt): "NOTHING WRITTEN TO THAT SAVE BY
+    ANOTHER DEVICE WHILE THIS PAGE WAS EVICTED IS OVERWRITTEN WITHOUT A WORD." ENGINE-CURE 10's first measure showed
+    that with the Library across a sign-in of the same account the open save is given back and then emptied, and an
+    edit made after is staged and written nowhere, unsaid; where the Library is mounted after, the save reopens from
+    the stored row and every edit is stored. Its proposed cure reopens the save WITHOUT reading the stored row again.
+    ORDERED BEFORE ANY BUILD: one more row measured (the stored row changed meanwhile: a rename, and a change to a
+    part this page did not touch), then: (1) if that design overwrites or drops the other device's change, the skip is
+    NOT built and the save reopens through the product's own open, the staged edits owned again over the stored row;
+    (2) if the product's commit already refuses or reviews a write over a changed row, that is shown and the design
+    stands; (3) if the product's own reopen loses the change too, (1) is built and the row is the base's own, named
+    for the owner.
+  - THE PAGES. THE COMPENDIUM: SITE-PAGE COMPENDIUM 5 `STOP` 7550a3613 (238,196). The chair ruled at 23:00: the
+    sample's link on "Weekly market" is not built (a new device, named for the owner); the page's own filter stays to
+    the character (the owner's ruling of 2026-11-10); one measure, which closed correction (iv). SITE-PAGE COMPENDIUM
+    6 (seated 23:16): the pin `compendiumInstitutionsPage` H7, red on the lane since 7e4db70d5, RE-CAST IN ONE COMMIT,
+    BOTH ARMS (ruled on its question): the row's size as built (the word on the row, "Size Village" as a screen reader
+    hears it); and "a card's description is never smaller than its fact lines", which read an inline style the rebuild
+    removed, now read from the page's own sheet at every width the sheet declares, no number typed into the test, with
+    ONE browser reading of the computed sizes written in STATE beside the arm's (a proof, not a gate); three plants.
+    Then the proofs on the four rebuilt pages, the join merged with the doors' condition kept at the custom content
+    count, and `STOP <next section>` with the lane fit to join. CREATE'S FORMS: SITE-PAGE CREATE D `STOP (8)`
+    cbaa65afa (255,075): Basic on the sheet ed0726a80, the tick and the ring off 80f606535, the pictures 7f330a7ed
+    (sent), and THE BROWSER PROOF OF THE OWNER'S ORDER OF 2026-11-10 PASSED: 68 readings of the darkest pixel behind
+    each line, every header, subtitle, label and help line passes, the least 6.57 to 1, at both widths. Its pins: 6
+    failed, 965 passed, 16 skipped of 70 files, the six the join's. SITE-PAGE CREATE E (seated 23:24): the join
+    merged, the proofs, the pictures out, the close. THE LANDING: SITE-PAGE LANDING 4 `STOP unit 4` 0182f5625
+    (188,733). THE FILM'S DOUBLE FETCH IS REAL AND CURED: measured first (4492c61cd), each leg after the first was
+    fetched by the hidden prefetching element and again by a new playing one; cured (af0fc293a): the prefetched
+    element plays its own leg, on the Welcome's backdrop alone (the generation's loading film keeps the old code). The
+    walk: 33 to 36 requests and about 74 MB before, 18 requests and 39,167 KB after; each leg starts at the same
+    screen; the guard `welcomeFilmOnce` red on the base, green on the tip, red under its plant; first paint equal (the
+    page 7,272 B, the blocking sheet 19,742 B, the entry 490,180 B); the lazy film chunk 2,520 to 3,146 B. The commons
+    are not rebuilt: the join lacks the shared cards. SITE-PAGE LANDING 5 (seated 23:24): the join merged, the proofs,
+    a table of the film's cure for a reader, the close. SIGN IN: SITE-PAGE SIGNIN 4 `STOP <(2), Reset>` 38b5e9d156
+    (188,110): THE RE-RULED SCROLL PROOF PASSED on Sign in at both widths (724fc5bf4; at a desk 18.98 ms a frame
+    against 18.09, 0 of 24 dropped after the fourth frame, 0.00 a pass at the start against the Terms' 0.67); Register
+    rebuilt (f0256a7f9; its guard red at the base, green on the rebuild; 32 of 32 control-states whole on the first
+    screen; the field table equal). SITE-PAGE SIGNIN 5 (seated 23:15): Reset, New password, Verify and Confirmed, one
+    a commit with a picture pair; the modal; the close. A state the tools cannot reach without a real account (Reset's
+    second phase) is rendered in a test and said not to be measured in a browser. PRICING: SITE-PAGE PRICING 6 (seated
+    23:14) from c854830fc: two picture pairs first (75394d218, sent), the proofs, the measures, the close, and the
+    proof of correction (iii). CREATE'S FIRST SCREEN: SITE-PAGE CREATE FIRST 3 on the proofs. THE GALLERY: SITE-PAGE
+    GALLERY 4 at ab079c942, on the proofs.
+  - THE REDS. JOIN-REDS 4's table stands and is on the join: the landing fixture's script was stale and is cured
+    (63c57df15; the fixture not remade); the footer's locators re-pointed (057d844dc); the reveal case a defect of the
+    wash; `vendorPdfLazy`, `generationWorkerLazy` and `dossierProseManifest` are FIGURES, for the owner at the final
+    tree; named only: 8 of `tests/build` (the edge bundle) and 4 of `e2e/regional-causality` on one browser. JOIN-REDS
+    5: the scan's cure e32635e4a; `editDeclarations`' corpus setup given its 30 seconds in one line (b9d7b9dba; 6 of
+    6; a plant); and the citations (1a2f20089, the join merged at c94c7a3bd5): `sourceCitationIntegrity` arm 2 from 32
+    to 0 by running, the walker 18 of 18, a plant red. Every cited range holds its old words at bc60ea96bc, the tree
+    the part was read at: 8 citations are re-pointed where the words still stand, 24 are marked as read at that tree;
+    only citation tokens changed, the gate's text and its exclusions untouched. ACCEPTED (the chair): the row for a
+    cut eyebrow stays unlined though its phrase stands elsewhere as a heading, for that is another element.
+    `mergeLadderHeldKeys` is still being placed. JOINER 13's close: after JOIN-REDS 1's merge `observedShapeReaders`
+    47 of 47 and `silentFamilyRenders` green.
+  - THE FIGURES. FIGURES 11's first unit, measured by rendering in the player's view: 2,508 pages compared with every
+    key of the class withheld from what the voices read, each alone and all together, and a constructed case: 0 pages
+    moved, 0 said lines moved. The voices say nothing to any audience but the owner, at two places that each fail
+    closed, so NO CURE IS BUILT. The line a predecessor could not verify is settled: the one field that moved is an
+    empty value beside none, which no page prints. A second measure (the page's record and the voices' both, and a
+    constructed case where the owner's own line does move, to show the measure is not blind) is running; then the arm;
+    then its next unit.
+  - A PLAIN DEFECT, P41 (wave 0): ON A PHONE, A TAP ON THE CHAT'S SEND CONTROL REACHES THE SEND CONTROL. A reader saw
+    at 390 by 844 on /create that another button of the page covers the send control, on the base as well. NOT PLACED
+    by the chair. SITE-DEFECTS E (seated 23:25, `lane/site-defects-e-2026-12-08` from the join) MEASURES FIRST (which
+    chat, which routes, the element at the control's centre and corners at three phone sizes and a desk, what the
+    covering element is) and stops, building nothing, if the cover is one of the two floating scroll buttons (the
+    owner's), if the control is not covered on its tree, if the chat is behind a closed door, or if the cure would
+    change what a control does, a word, or the bottom navigation's order. Otherwise the smallest cure, a red-first
+    case, one plant, a picture pair for the owner.
+  - SENT TO THE OWNER SINCE T-50: Create's Basic form, ten pictures (7f330a7ed); Register, two (38b5e9d156); Pricing's
+    packs and task menu, four (75394d218); the chair's private hand-over through its part 18p. THE CHECK-IN of 23:08
+    was worked by hand; the next is set for 23:50.
+  - STILL OWED. A reader on the join for the doors (DOORS CHECK 6), once DOORS 23's lane is merged. Readers for: sign
+    in; Pricing's re-casts and the ladder's cell; the landing's re-casts and the film's cure; Create's first screen;
+    Create's forms; the Gallery; the Compendium's re-cast pin; the re-pointings of JOIN-REDS 4 and 5; the ground's
+    cure. A FIGURES seat for unit 7d; ENGINE CHECK 6; SERVER-VEIL 14 and its reader (SERVER-VEIL 13 has not reported).
+    Create's Advanced builder; the Gallery's other pages and frames; the Compendium's other sections; Account with the
+    receipt, the Library, the DM Screen, the shell. SHARED CONTROLS 4, with the help mark's ink (4.35 to 1 on the
+    paper today). The landing's commons once the shared cards are on the join. The census of line length. READER CLOSE
+    19. NO CREATE LANE THAT LISTS A GENERATION-FLOW PAGE ON THE WASH JOINS BEFORE THE GROUND'S CURE IS ON THE JOIN.
