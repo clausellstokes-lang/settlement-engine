@@ -339,3 +339,99 @@ the chair). LEFT, step (v), in this order:
    named and left.
 4. Remove the pictures (`git rm` the folder's fifteen JPEGs and README) in the commit before the close; close
    `SITE-PAGE GUIDE BUILT <sha>` at the head of the last commit's subject; report to the chair.
+
+# SITE-PAGE GUIDE 3 (successor seat, 2026-12-08 from ~21:10 UTC)
+
+Started at `git rev-parse HEAD` = a810b925ccd24cc465b17e1c9d3d1d9eb0f9866e (the lane's tip as the chair named it; the
+container's checkout stood at 8df8ed297 and was fast-forwarded to the pushed tip, nothing local lost).
+
+SITE-PAGE GUIDE 3 STOP (a): THE SCROLL PROOF FAILS BY THE LETTER OF THE CHAIR'S RULE at 1440 (the measure below). No
+product file changed by this seat. (b) is measured and stated below; (c) the join's merge, (d) the pictures' removal
+and (e) the close are NOT done and wait on the chair's ruling.
+
+## STEP (v)(a), THE PROOFS (CONFIRMED, this seat's container, 2026-12-08 21:15 to 21:33 UTC)
+
+Builds: the join's proof tool (`rebuild-guard/tools/proofPages.mjs` at the join abf124ea2, run from a `git archive` of
+the join in scratch) `build` on a `git archive` of the base 954738e697 and on this tree at a810b925c; both `--mode e2e`
+builds served by `vite preview`, base on 4181, tip on 4182. `guideMeasure.mjs` on the tip: 2,408 words (as GUIDE 2).
+
+THE PROOF TOOL, base beside tip (`take --only guide,create,compendium-entry,public-frame,pricing,terms`, `compare`):
+12 page-widths, 2 differ, both the Guide's.
+
+| page @ width | pixels changed | text | page words base -> tip |
+|---|---|---|---|
+| create, compendium-entry, public-frame, pricing, terms @ 1440 and @ 390 (10) | 0 | equal | equal |
+| guide @ 1440 | 89.3% (height 4,811 -> 11,495) | -51 +27 lines | 2,198 -> 2,416 |
+| guide @ 390 | 99.5% (height 10,255 -> 15,063) | -51 +27 lines | 2,198 -> 2,416 |
+
+The Guide's text differs by exactly the ruled differences and nothing else (read line by line, both widths): "In this
+guide" added; 20 digit lines gone (the step digits 6 + 3 + 5 + 6, now the ordered lists' markers); the six carets "▸"
+gone; the six questions from capitals (a class) to sentence case, no word changed; the six answers printed. +218
+words by this tool's counter, as by `guideMeasure` (2,190 -> 2,408).
+
+OFF THE PAPER (`site-ground/tools/offPaper.mjs`, tip): 0 at 1440 (503 boxes) and 0 at 390 (604 boxes). THE PLANT
+`.sg h2{position:relative;left:420px}` at 1440: 8,531 pixels off in 2 boxes (it bites). At 390 the same kind of plant
+(`left:180px`) counts 0: the paper spans the phone's width, so a block pushed sideways leaves the screen (601 of 604
+boxes measured), not the paper. The base has no `.sg` (the tool refuses it): no base figure.
+
+THE PRINT (`printMeasure.mjs`): share of main neither white nor the page tone, PDF pages: base 32.0%, 4 / tip 0.06%, 8
+at 1440; base 20.1%, 7 / tip 0.56%, 11 at 390. The print shows no painting.
+
+THE SCROLL (`scrollCost.mjs`, dropped frames of frames scrolled; nine runs each at 1440, in three interleaved sets of
+three, base then tip; three at 390):
+
+| | base 954738e697 | tip a810b925c |
+|---|---|---|
+| 1440, frames scrolled | 396 | 1,065 |
+| 1440, dropped (9 runs) | 11 12 8 / 11 10 10 / 6 10 7: worst 12 | 10 25 19 / 26 18 27 / 22 19 31: worst 31 |
+| 1440, worst as a share of frames | 3.0% | 2.9% |
+| 1440, raster ms a frame (run 1) | 19.0 | 20.5 |
+| 390, frames scrolled | 945 | 1,425 |
+| 390, dropped (3 runs) | 1 4 2: worst 4 | 3 5 5: worst 5 |
+
+In the same run, on the tip build: `/terms` 1440: 3 4 1 of 369; 390: 0 0 1 of 510. `/pricing` 1440: 4 3 3 of 273;
+390: 1 3 2 of 510.
+
+WHY THIS IS A STOP. The prompt's rule: the base's page (5.35 screens at 1440) is longer than two screens, so the base
+is the baseline, and a tip over twice the base's worst is a STOP. Twice the base's worst in this run is 24; the tip's
+worst is 31, and 6 of its 9 runs are 19 or more (4 of 9 over 24). At 390 the tip passes (5 against 8). By the line
+GUIDE 2's resume plan wrote (twice PART 0's worst, 46 at 1440, 20 at 390) the tip passes at both widths: part 0's
+worst (23) was taken on a plain build in another container; this run's base never passed 12 in nine runs.
+WHAT THE MEASURE SAYS (inference, labelled): the cost a frame is the base's (3.0% against 2.9% dropped, raster ms a
+frame 19.0 against 20.5); the count rises because the tip scrolls 2.7 times the frames: the page is 2.4 times
+longer at 1440, mostly from the reading measure (552 px, 16 px serif) the grammar sets, and 0.67 screens from the six
+answers set open. No wash or painting sits behind the Guide (`wash: null` in every run).
+THE QUESTION FOR THE CHAIR, one line: does the scroll proof count dropped frames (tip 31 against 24: STOP) or dropped
+frames as a share of frames scrolled (tip 2.9% against base 3.0%: pass) for a page the grammar lengthens?
+
+## THE LENGTH (step (b), measured; CONFIRMED)
+
+The Guide's whole length in screens (a screen: 900 px tall at 1440, 844 at 390):
+
+| | base | tip |
+|---|---|---|
+| 1440, `guideMeasure` | 5.35 | 12.43 |
+| 1440, the proof tool's page height | 4,811 px (5.35) | 11,495 px (12.77, the footer laid in place) |
+| 390, `guideMeasure` | 11.93 | 17.58 (GUIDE 2's figure) |
+| 390, the proof tool's page height | 10,255 px (12.15) | 15,063 px (17.85) |
+
+Of the growth, the six answers set open are 0.67 screens at 1440 and 1.00 at 390 (GUIDE 2's measure); the rest is
+the reading measure.
+
+## NOT RUN
+
+`headerProbe.cjs` (step 8's amendment) is neither on the join nor in this tree; not run. `pageClashCensus.walker` and
+the gates by name are for after the join's merge, step (c).
+
+## RESUME PLAN (SITE-PAGE GUIDE 3)
+
+On the chair's ruling: if the share of frames rules, (a) passes as measured above; go on at (c): merge the join
+(`git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`, say its sha, keep both sides of
+`WASH_NAMES` / `VIEW_GROUNDS`, the wash generator and `--check`), the lane's tests by name on the merge (`guideGrammar`,
+`aboutSplit`, `doorsGuideLivingWorld`, `doorSites.walker`, then `tools/gates.txt`), the join's known reds named once;
+(d) `git rm -r` the folder's `pictures/` (kept at 5166b9e90) in a commit of its own; (e) STATE's three owner sections
+and the close. If the count rules, the Guide's length is the cause: the chair rules what changes.
+Set-up to repeat the proofs: `node <join>/docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build
+--tree <tree> --work <dir>` (two builds, ~2 min each), `take --work <dir> --out <run> --only guide,create,
+compendium-entry,public-frame,pricing,terms --chromium /opt/pw-browsers/chromium`, `compare <runA> <runB> --md <md>`;
+serve `<dir>/e2e` by `npx vite preview --outDir <dir>/e2e --port 4181|4182 --strictPort`.
