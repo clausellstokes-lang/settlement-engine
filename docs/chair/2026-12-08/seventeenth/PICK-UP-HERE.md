@@ -40,6 +40,13 @@ THE LIVE BUILD, the migrations applied (204), the release line (`lane/join-2026-
 `lane/doors-works-2026-12-06` (f67d36ac37) and `lane/doors-draw-2026-12-06` (87863c1aab) take no seat: they join as they
 stand.
 
+WHAT HAS CLOSED OR MOVED SINCE THE SEATING (T-13 and after; the table above is the seating, this list is the present):
+- THE JOIN is at ac8a92c5e6: D-draw and D-works merged and accepted (T-13). D-guide ordered at 9fe9ff8557 (16:07 UTC).
+  Then D-cures and D-doors when their seats close, then the one set of runs.
+- DOORS 15 CLOSED `DOORS 15 BUILT` at 9fe9ff8557, accepted (T-13): nothing left on that lane.
+- STILL TO WRITE of the second wave: the reader of 217 whole. The feed's reader's brief is written
+  (`prompts/START-READER-CLOSE-19.txt`), seated after FEED-CURE 8 closes, on a scratch merge of the join with the feed.
+
 EACH SEAT'S BRIEF is `prompts/START-<SEAT>.txt` beside this file, with `COMMON-SEVENTEENTH.md` (T-9). AFTER THE DOORS' FIFTH
 MERGE one seat takes every doors picture and measures every mark on the joined tree (T-6 as amended).
 
@@ -69,8 +76,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | ENGINE CHECK 2 (reader) | `prompts/START-ENGINE-CHECK-2.txt` | the doors are joined AND ENGINE-CURE 3 has closed | a scratch merge of the join with the cure's tip |
 
 A reader is seated as the first wave's reader was (the reader's effort, its own new branch cut from the tree it reads,
-its files only under its own folder of `docs/chair/2026-12-08/seventeenth/`). Still to write: the feed's reader and the
-reader of 217 whole.
+its files only under its own folder). READER CLOSE 19 (the feed's reader, `prompts/START-READER-CLOSE-19.txt`) is
+seated after FEED-CURE 8 closes. Still to write: the reader of 217 whole.
 
 ### THE LINE FROM HERE
 The doors joined and read once; the doors' reader and the engine's second reader on that tree; the feed's reader, then

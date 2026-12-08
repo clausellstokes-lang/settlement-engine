@@ -198,3 +198,27 @@ otherwise.
     and (D) (W-161), and the one list of shipped helper modules that W-138 owes before the declaration.
   - NOT YET WRITTEN: the feed's reader (after FEED-CURE 8's close, whose outcome shapes it) and the reader of 217
     whole (after units H, I and J).
+
+- **T-13 THE JOIN'S FIRST TWO DOORS MERGES ACCEPTED; DOORS 15 CLOSED `DOORS 15 BUILT` AT 9fe9ff8557, ACCEPTED; THE ORDER
+  OF THE MERGES CHANGED (written 16:07 UTC).**
+  - JOINER 9 (its STATE's section on the join's lane, tip ac8a92c5e6): D-draw merged clean (009560097b; the lane's 24
+    test files and the manifest test, 267 of 267); the stale header sentence struck (285f817499, T-4 (e)); D-works
+    merged with ONE conflict, `tests/components/launchLock.upsells.test.jsx`, resolved as briefed: one double of the
+    registry through `tests/helpers/openDoors.js`, the draw lane's four arms opening exactly the two doors their own
+    double opened, no `expect` line of either side touched, 12 of 12 on each tip and merged, two mutants red and
+    restored (b8c272c0bd; the lane's 13 test files and the manifest test, 195 of 195). The four pins of
+    `tests/build/engineServiceStoreParity.test.js` are red alike at c0a157a5ce and after each merge: the stale
+    bundles', NAMED for the rebuild at the final tree (W-138); the merges add none. ACCEPTED.
+  - DOORS 15: the anchor cure its predecessor left "unfinished" was complete. It changed no source and no test. Its
+    eight test files 21 of 21 (22 became 21 where two rows of one `test.each` became one test that runs both); five
+    mutants, one per cured file, red and restored (P-33 to P-37). The two walkers' three reds on that lane's tree name
+    no file of the lane: the mounts walker's three un-anchored negatives and the each-family count (107 against 106)
+    are the doors lane's file, where commit 26ed3c53 already anchors them (read by the chair on that lane's tip), so
+    both should clear at the fifth merge and the joiner says by name whether they did; the estate's file count (4104
+    against 3996) is the owner's signing. ACCEPTED. One thing it could not find: how its predecessor counted "61
+    passed"; not chased.
+  - THE ORDER: the joiner merges D-guide at 9fe9ff8557 now, before D-cures. The guide lane was cut from the mark's
+    commit on the cures lane (748421724a), an ancestor of that lane's tip, so the order between the two is not
+    material; the chair's dry run found no conflict for it. Said to the joiner by message at 16:07 UTC (the message is headed 16:08: the chair's slip, a time not read
+    from the clock).
+
