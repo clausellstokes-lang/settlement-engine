@@ -31,6 +31,7 @@ Known gaps kept from B: a one-word string in a component (not a copy file) is no
 ## Pages
 
 DONE: the landing (20 rows: 17 changed, 3 cut). Every row is a HAND row quoting the copy key whole at both commits (keys-a.tsv); the extractor's sentences k106, k107, k119, k120, k155 to k198 are SKIP, each naming the row that carries it. The phone prints only the hero (`HomeLanding.jsx`: the rest mounts under `!isMobile`), said in the page's note and the first two rows.
+STOPPED at my own context line (about 110,000 by my estimate) before Create. Pushed: 601264785 (the landing).
 LEFT, in this order: Create (HomeHero's rows k30 to k32 are Create's first screen) and the buying dialog, and what follows a made town; the Gallery and its public frames; the Compendium (front, a section, an entry, the search descriptions); Pricing; then the site-wide default description (N8) and the closed-door section.
 
 ## For the chair (product against the builder's table)
@@ -38,3 +39,24 @@ LEFT, in this order: Create (HomeHero's rows k30 to k32 are Create's first scree
 - A18 ("Yours generates in eight seconds." to "Yours is forged in about eight seconds."): the table places it on the landing's sample footer; `HomeSampleDossier.jsx` is imported by no file at either commit, so the line prints nowhere. Out of the document.
 - HC12 with HC8 (the Founder card of the landing's closing strip): the strip leaves out every tier marked `invitationOnly` (`LandingBelowFold.jsx` TierStrip), and the Founder tier is so marked at both commits, so the changed body prints nowhere on the landing. Out of the document.
 - T-10a's mark (`CLOSED_TIER_SENTENCE`, "gallery import." to "custom content."): no row of its own in the table's owner's list; the mark "Under development" moves with the reordered sentence. Carried in T-10a's note.
+
+## For the successor: Create, measured before the stop (UNVERIFIED as rows; each read once in the raw diff)
+
+The extractor's sentences for Create and buying: k3 to k32, k35 to k43, k48, k49, k69 to k105, k114 to k118, k133 to k138, k258, k259 (and k93 to k97 the first screen). Two traps: `LayeredConfigurationPanel` k78 to k81 join a label to its line ("1 · Foundationssize, route, culture: the essentials"): give old/new by hand as two rows or with " / "; HomeHero (k30 to k32, A3) is Create's first screen (WizardEmptyState mounts it), not the landing.
+
+Changed lines the extractor did NOT collect (a JSX ternary or a one-word string; set each as a HAND row from the file's line):
+- A8, the form's button: "Generate Draft" / while working "Generating draft…" to "Forge a draft" / "Forging…" (the wait).
+- A13, the draft toolbar's button: "Regenerate draft" / "Regenerating draft…" to "Forge again" / "Forging…" (its hover title and read-aloud name are k98 to k101).
+- A7, the two mode names (`ModeSelector.jsx`): "Basic Generate", "Advanced Generate" to "Basic", "Advanced".
+- X1, the Random button when pressed (`ConfigurationPanel.jsx`, two places): "Random ON" to "Random".
+- The line under it when Random is on: "A random compatible subset is selected each Generate." to "... each time you forge." (no row id found in the builder's table yet: check X1/X2/X5 and A27 before marking "no row").
+- A27 at :87 (`ConfigurationPanel.jsx`): "A generation may have none; ..." to "A settlement may have none; ..." (a ternary).
+- A1, the hero's button (`HomeHero.jsx:489`): `Generate a ${size}` to `Forge a ${size}` (the size in lower case, e.g. "Forge a town").
+- A5, the first screen's eyebrow "Forge a settlement" CUT (`WizardEmptyState`, and `generate.introEyebrow` in en.js); A4 the title "Create a settlement" to "Forge a settlement"; the line under it "Choose a generation mode to get started." to "Pick a mode." (k94, k97: the extractor has no id for k94); A6 the tab's title (`routes.js:45`, k258/k259: read `titleForView` for any suffix).
+- C1 (en.js hero.v2, k114 to k117): the first screen's hero heading "Most generators roll on a table. / This one simulates." with its italic deck "First settlement or hundredth: the pieces explain each other." to one line "The town is simulated, so each piece explains the others." (the deck's paragraph is cut from `HomeHero.jsx`).
+- Not yet checked: `generate.introTitle` in en.js (k118) is read by which component; the size note (en.js `guidance.compendium.tier`, k133 to k138) prints in the "?" beside Size; `ControlsStrip` (k17/k18, S7) mounts only in the institutions grid (the builder's note).
+After a purchase: `SingleDossierSuccessPage` k48/k49 (A15/A14); the buying dialog `PurchaseModal` k35 to k39 (PU1, PR2: two sentences to three, one NEW).
+
+## Close
+
+OWNER-LIST A STOP Create
