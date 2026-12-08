@@ -426,3 +426,427 @@ Five gold actions at 1440, three of them on one screen. On a gold face and no co
 Headings in order (1440): h1 "Living settlements for game masters."; h2 "Pick a size and forge. Eighteen dials when you want them."; h2 "The same town, in a voice for the table."; h2 "Make it canon. Then let the world happen to it."; h2 "Towns others have forged."; h2 "Founding Worlds"; h3 Cnocby, Mossgate, Black Crag; h2 "The world holds together. Yours can too." At 390 the h1 alone.
 
 SIGNED IN (the same tools, `--signed`): 126 requests, 2,589.8 KB at 1440 and 112, 2,212.9 KB at 390 after 5 s idle (3 more JS requests, +16 KB); type, gold actions, screens the same; words 1,079 and 47; the one change in main: the hero's second button reads "Library" for "Sign in". The hero's button stays "Forge your first settlement" (the "Forge a {size}" button is `HomeHero.jsx`, /create's hero, not the landing's).
+
+## (i) PART 0, CONTINUED: (b) THE MAP AND (f) THE WORDS
+
+Made by a reading agent of this seat from the base's printed text (`pageMeasure.mjs --text`) and the sample's `WORDS.md`, `new-edits.js`, `new.html`; (f) by the committed script `tools/wordsTable.mjs <dir of the text files>` (it stops if any base line of main is unaccounted for). The sample's "Today" is the product at bbe955c40d (194de33b7c^), where the town's cards are byte-identical to the base.
+
+(f) COUNTS, 164 rows: SAME 130, RULED 19, THE PRODUCT'S 4, SAMPLE-NEW 1, GONE 10. SAMPLE-NEW: "Credit pricing" beside the free line (both widths; the product's own key, moved). THE PRODUCT'S: the Realm's second paragraph (the base prints P40's 83 words; the sample's further cut to 61 is the chair's order on the sample, no words row); "See Cartographer", "Available at launch", "Turns on when you do. The free tier keeps working." (withheld by the doors while the Realm is closed). GONE: "Every dossier answers the same question…", "No account needed", "Save to Library", "free account · saves to your Library", "Credit pricing" under The voice (moved), three doors' "Under development" marks (after the sample), the closing heading "The world holds together. Yours can too." (the sample's cut; L9 has cut the sub-line the sample put in its place), and "Library" signed in (P29). No ruling cuts any GONE row: each STAYS.
+
+THE 20 ROWS OF 5 (e): the 19 RULED strings carry 14 row ids; 12 of them are in the words lane's 20 (WORDS-BUILD A's landing 15, d68591937d and 4b1b8b6191, plus A3's 5, e6ac990e7c: 17 changed, 3 cut, L7, L9, B3). Of the 20, 8 do not print on `/` in the measured states: B3 and B21 (no page prints them), HC12 (the Founder card, by invitation), DS5 (after "Narrate" is pressed), A1, A3, A18 (the forge's empty state, `HomeHero` and `HomeSampleDossier`, not `/`), N1 (no component reads `brief.library`). RULED here and not in the 20: L4 (881deffdb8) and EA1 (RULED-9, 585c7c7680). PLAUSIBLE (an agent's count from the files; the table is the script's).
+
+(b) A QUESTION rows: three, all at 1440 (the doors' marks, question 7 of the proposal). Frames and faces in (b) are read in the source; sizes and inks are the base measure's.
+
+### Table (f): the landing's words, sample 6 against the base (ea155aa2ad)
+
+Made by `docs/chair/2026-12-08/seventeenth/site-pages/landing/tools/wordsTable.mjs` (its header gives the command and how each
+string was resolved). Compared in full; strings over 60 characters shortened here. "(1440, 390)" marks a string
+both widths print (the phone is the first screen only); every other row is 1440. Signed out unless named.
+
+| # | Where | Sample prints | Base prints | Mark | Row id |
+|---|---|---|---|---|---|
+| 1 | Hero (1440, 390) | Your players have a thousand choices. Now you have every ans… | Living settlements for game masters. | RULED | L1 |
+| 2 | Hero (1440, 390) | One click makes a town: its economy, its people, the quarrel… | Forge a town and it comes with its economy, its people and t… | RULED | L2 |
+| 3 | Hero (1440, 390) | Forge your first settlement | Forge your first settlement | SAME |  |
+| 4 | Hero (1440, 390) | Sign in | Sign in | SAME |  |
+| 5 | Hero (1440, 390) | Free. No account needed to forge your first town. | Free. No account needed to forge your first town. | SAME |  |
+| 6 | Hero, beside the free line (moved from The voice) (1440, 390) | Credit pricing | (nothing) | SAMPLE-NEW |  |
+| 7 | Hero | Follow the road | Follow the road | SAME |  |
+| 8 | 01 Forge, label | 01 · Forge | Forge | RULED | L3 |
+| 9 | 01 Forge, heading | A living town in one click. Twenty dials when you want them. | Pick a size and forge. Eighteen dials when you want them. | RULED | L4 |
+| 10 | 01 Forge, paragraph | Pick a size and forge. Everything after that is derived, not… | Everything after the size is worked out from the place: wher… | RULED | L5 |
+| 11 | 01 Forge, the limit | Without an account, forge a Town. Sign in free for every siz… | Without an account, forge a Town. Sign in free for every siz… | SAME |  |
+| 12 | 01 Forge, read-on link | Read on: the voice | (nothing) | RULED | L7 |
+| 13 | 01 Forge, the sample dossier | road village · mountain | road village · mountain | SAME |  |
+| 14 | 01 Forge, the sample dossier | Cnocby | Cnocby | SAME |  |
+| 15 | 01 Forge, the sample dossier | Draft | Draft | SAME |  |
+| 16 | 01 Forge, the sample dossier | Population 82 | Population 82 | SAME |  |
+| 17 | 01 Forge, the sample dossier | Summary | Summary | SAME |  |
+| 18 | 01 Forge, the sample dossier | Systems | Systems | SAME |  |
+| 19 | 01 Forge, the sample dossier | World | World | SAME |  |
+| 20 | 01 Forge, the sample dossier | Notes | Notes | SAME |  |
+| 21 | 01 Forge, the sample dossier | Cnocby has no one thing to look at as you come in, only a gr… | Cnocby has no one thing to look at as you come in, only a gr… | SAME |  |
+| 22 | 01 Forge, the sample dossier | A dispute over water access has run for two seasons, and tho… | A dispute over water access has run for two seasons, and tho… | SAME |  |
+| 23 | 01 Forge, the sample dossier | NPC | NPC | SAME |  |
+| 24 | 01 Forge, the sample dossier | derived · npcs | derived · npcs | SAME |  |
+| 25 | 01 Forge, the sample dossier | Fearghus O'Brien, elder | Fearghus O'Brien, elder | SAME |  |
+| 26 | 01 Forge, the sample dossier | · goal: get the mill through the season without borrowing. | · goal: get the mill through the season without borrowing. | SAME |  |
+| 27 | 01 Forge, the sample dossier | NPC | NPC | SAME |  |
+| 28 | 01 Forge, the sample dossier | derived · npcs | derived · npcs | SAME |  |
+| 29 | 01 Forge, the sample dossier | Étaín Sullivan, the priestess | Étaín Sullivan, the priestess | SAME |  |
+| 30 | 01 Forge, the sample dossier | · goal: have the old rights of the house of worship read out… | · goal: have the old rights of the house of worship read out… | SAME |  |
+| 31 | 01 Forge, the sample dossier | +3 more in the dossier | +3 more in the dossier | SAME |  |
+| 32 | 01 Forge, the sample dossier | Forge this exact town | Forge this exact town | SAME |  |
+| 33 | 01 Forge, the sample dossier | Same seed, same town. Every time. | The same seed makes the same town every time. | RULED | L6 |
+| 34 | 02 The voice, label | 02 · The voice | The voice | RULED | L3 |
+| 35 | 02 The voice, heading | The same town, in a voice for the table. | The same town, in a voice for the table. | SAME |  |
+| 36 | 02 The voice, paragraph | Left is what the engine derived about Cnocby: the road it ro… | Left is what the engine derived about Cnocby: the road it ro… (parts at character 163: sample "The Narrative Layer never invents facts.…", base "Everything it needs is already in the br…") | RULED | LN1 |
+| 37 | 02 The voice, the AI note | The Narrative Layer is powered by AI. Every AI feature here … | The Narrative Layer is powered by AI. Every AI feature here … | SAME |  |
+| 38 | 02 The voice, the Raw card | Raw | Raw | SAME |  |
+| 39 | 02 The voice, the Raw card | what the engine derived | what the engine derived | SAME |  |
+| 40 | 02 The voice, the Raw card | route | route | SAME |  |
+| 41 | 02 The voice, the Raw card | : | : | SAME |  |
+| 42 | 02 The voice, the Raw card | road · Picked from coherence-safe pool: road, road, road, is… | road · Picked from coherence-safe pool: road, road, road, is… | SAME |  |
+| 43 | 02 The voice, the Raw card | resource | resource | SAME |  |
+| 44 | 02 The voice, the Raw card | : | : | SAME |  |
+| 45 | 02 The voice, the Raw card | mountain_timber · present but depleted (The accessible mount… | mountain_timber · present but depleted (The accessible mount… | SAME |  |
+| 46 | 02 The voice, the Raw card | institution | institution | SAME |  |
+| 47 | 02 The voice, the Raw card | : | : | SAME |  |
+| 48 | 02 The voice, the Raw card | blacksmith · selected (Base chance 4% lifted by ×2.50 from n… | blacksmith · selected (Base chance 4% lifted by ×2.50 from n… | SAME |  |
+| 49 | 02 The voice, the Narrated card | Narrated | Narrated | SAME |  |
+| 50 | 02 The voice, the Narrated card | 5 credits | 5 credits | SAME |  |
+| 51 | 02 The voice, the Narrated card | The road made Cnocby by a coin’s width, three chances of it … | The road made Cnocby by a coin’s width, three chances of it … | SAME |  |
+| 52 | 02 The voice, the Narrated card | Narrate | Narrate | SAME |  |
+| 53 | 03 The Realm, label | 03 · The Realm | The Realm | RULED | L3 |
+| 54 | 03 The Realm, label pill | Cartographer | Cartographer | SAME |  |
+| 55 | 03 The Realm, heading | Make it canon. Then let the world happen to it. | Make it canon. Then let the world happen to it. | SAME |  |
+| 56 | 03 The Realm, first paragraph | Canonize the draft and Cnocby becomes part of your campaign:… | Canonize the draft and Cnocby becomes part of your campaign:… | SAME |  |
+| 57 | 03 The Realm, second paragraph | Then advance time. In its first week Cnocby turned to the fa… | Then advance time. In its first week Cnocby turned to the fa… (parts at character 71: sample "Vael; by week three the village had gone…", base "Vael, its patron creed after a long cont…") | THE PRODUCT'S | (P40 194de33b7c; T-23 standing) |
+| 58 | 03 The Realm, the button | See Cartographer | (nothing) | THE PRODUCT'S | (doors b74e08b0cc) |
+| 59 | 03 The Realm, the button's pill | Available at launch | (nothing) | THE PRODUCT'S | (doors b74e08b0cc) |
+| 60 | 03 The Realm, the caption | Turns on when you do. The free tier keeps working. | (nothing) | THE PRODUCT'S | (doors b74e08b0cc; L8 not built) |
+| 61 | 03 The Realm, the timeline card | Advance time · week 12 | Advance time · week 12 | SAME |  |
+| 62 | 03 The Realm, the timeline card | the spring of year 1 | the spring of year 1 | SAME |  |
+| 63 | 03 The Realm, the timeline card | Week 1 | Week 1 | SAME |  |
+| 64 | 03 The Realm, the timeline card | Cnocby turns to the faith of Vael | Cnocby turns to the faith of Vael | SAME |  |
+| 65 | 03 The Realm, the timeline card | After a long contest of devotion, Vael has become the patron… | After a long contest of devotion, Vael has become the patron… | SAME |  |
+| 66 | 03 The Realm, the timeline card | Week 3 | Week 3 | SAME |  |
+| 67 | 03 The Realm, the timeline card | Cnocby goes onto a war footing | Cnocby goes onto a war footing | SAME |  |
+| 68 | 03 The Realm, the timeline card | Cnocby is mustering its levies and doubling its watch. | Cnocby is mustering its levies and doubling its watch. | SAME |  |
+| 69 | 03 The Realm, the timeline card | Week 4 | Week 4 | SAME |  |
+| 70 | 03 The Realm, the timeline card | The split between the faiths is over | The split between the faiths is over | SAME |  |
+| 71 | 03 The Realm, the timeline card | Religious conversion fracture is over, but it leaves sectari… | Religious conversion fracture is over, but it leaves sectari… | SAME |  |
+| 72 | 03 The Realm, the timeline card | Week 6 | Week 6 | SAME |  |
+| 73 | 03 The Realm, the timeline card | Elder Council contests a rival's power | Elder Council contests a rival's power | SAME |  |
+| 74 | 03 The Realm, the timeline card | In Cnocby, Elder Council and Religious Authorities are fight… | In Cnocby, Elder Council and Religious Authorities are fight… | SAME |  |
+| 75 | 03 The Realm, the timeline card | Week 11 | Week 11 | SAME |  |
+| 76 | 03 The Realm, the timeline card | Étaín Sullivan shields their people | Étaín Sullivan shields their people | SAME |  |
+| 77 | 03 The Realm, the timeline card | Étaín Sullivan is shielding their people in a bid to protect… | Étaín Sullivan is shielding their people in a bid to protect… | SAME |  |
+| 78 | 03 The Realm, the timeline card | Week 12 | Week 12 | SAME |  |
+| 79 | 03 The Realm, the timeline card | Crime takes hold of Cnocby | Crime takes hold of Cnocby | SAME |  |
+| 80 | 03 The Realm, the timeline card | Thieves and racketeers are working Cnocby's streets in the o… | Thieves and racketeers are working Cnocby's streets in the o… | SAME |  |
+| 81 | 03 The Realm, the timeline card | Every change carries its cause. | Every change carries its cause. | SAME |  |
+| 82 | 03 The Realm, the timeline card | 12 weeks in | 12 weeks in | SAME |  |
+| 83 | 03 The Realm, the map | Realm clock | Realm clock | SAME |  |
+| 84 | 03 The Realm, the map | Week 12, Year 1 | Week 12, Year 1 | SAME |  |
+| 85 | 03 The Realm, the map | Advance time | Advance time | SAME |  |
+| 86 | 03 The Realm, the map | Border incident | Border incident | SAME |  |
+| 87 | 03 The Realm, the Chronicle | The Chronicle | The Chronicle | SAME |  |
+| 88 | 03 The Realm, the Chronicle | writes itself | writes itself | SAME |  |
+| 89 | 03 The Realm, the Chronicle | Beside it, the region: what the neighbours did while Cnocby … | Beside it, the region: what the neighbours did while Cnocby … | SAME |  |
+| 90 | 03 The Realm, the Chronicle | faith | faith | SAME |  |
+| 91 | 03 The Realm, the Chronicle | Week 1 | Week 1 | SAME |  |
+| 92 | 03 The Realm, the Chronicle | After a long contest of devotion, Korl has become the patron… | After a long contest of devotion, Korl has become the patron… | SAME |  |
+| 93 | 03 The Realm, the Chronicle | stressor | stressor | SAME |  |
+| 94 | 03 The Realm, the Chronicle | Week 3 | Week 3 | SAME |  |
+| 95 | 03 The Realm, the Chronicle | Cnocby is mustering its levies and doubling its watch. | Cnocby is mustering its levies and doubling its watch. | SAME |  |
+| 96 | 03 The Realm, the Chronicle | crime | crime | SAME |  |
+| 97 | 03 The Realm, the Chronicle | Week 12 | Week 12 | SAME |  |
+| 98 | 03 The Realm, the Chronicle | Thieves and racketeers are working Cnocby's streets in the o… | Thieves and racketeers are working Cnocby's streets in the o… | SAME |  |
+| 99 | 03 The Realm, the Chronicle | Cnocby | Cnocby | SAME |  |
+| 100 | 03 The Realm, the Chronicle | ⇆ | ⇆ | SAME |  |
+| 101 | 03 The Realm, the Chronicle | Keshigordu | Keshigordu | SAME |  |
+| 102 | 03 The Realm, the Chronicle | · | · | SAME |  |
+| 103 | 03 The Realm, the Chronicle | trade partner | trade partner | SAME |  |
+| 104 | 03 The Realm, the Chronicle | Penshaw | Penshaw | SAME |  |
+| 105 | 03 The Realm, the Chronicle | ⤬ | ⤬ | SAME |  |
+| 106 | 03 The Realm, the Chronicle | Cnocby | Cnocby | SAME |  |
+| 107 | 03 The Realm, the Chronicle | · | · | SAME |  |
+| 108 | 03 The Realm, the Chronicle | border incident | border incident | SAME |  |
+| 109 | 04 The commons, label | 04 · The commons | The commons | RULED | L3 |
+| 110 | 04 The commons | Towns others have forged. | Towns others have forged. | SAME |  |
+| 111 | 04 The commons | You have just read one town. Walk the Gallery and take one t… | You have just read one town. Walk the Gallery and take one t… | SAME |  |
+| 112 | 04 Founding Worlds | Founding Worlds | Founding Worlds | SAME |  |
+| 113 | 04 Founding Worlds, lead | Start somewhere already alive. Fork one of these curated set… | Fork one of these curated settlements into your own draft, a… | RULED | L10 |
+| 114 | 04 Founding Worlds, card Cnocby | Cnocby | Cnocby | SAME |  |
+| 115 | 04 Founding Worlds, card Cnocby | village | village | SAME |  |
+| 116 | 04 Founding Worlds, card Cnocby | · | · | SAME |  |
+| 117 | 04 Founding Worlds, card Cnocby | mountain | mountain | SAME |  |
+| 118 | 04 Founding Worlds, card Cnocby | A mountain village on a through road, where the good timber … | A mountain village on a through road, where the good timber … | SAME |  |
+| 119 | 04 Founding Worlds, card Cnocby | Mountain road | Mountain road | SAME |  |
+| 120 | 04 Founding Worlds, card Cnocby | Exhausted timber | Exhausted timber | SAME |  |
+| 121 | 04 Founding Worlds, card Cnocby | Farms and grazing | Farms and grazing | SAME |  |
+| 122 | 04 Founding Worlds, card Cnocby | Visit Cnocby | Visit Cnocby | SAME |  |
+| 123 | 04 Founding Worlds, card Mossgate | Mossgate | Mossgate | SAME |  |
+| 124 | 04 Founding Worlds, card Mossgate | town | town | SAME |  |
+| 125 | 04 Founding Worlds, card Mossgate | · | · | SAME |  |
+| 126 | 04 Founding Worlds, card Mossgate | coastal | coastal | SAME |  |
+| 127 | 04 Founding Worlds, card Mossgate | A harbour town with docks and a harbour master, where the me… | A harbour town with docks and a harbour master, where the me… | SAME |  |
+| 128 | 04 Founding Worlds, card Mossgate | Coastal trade | Coastal trade | SAME |  |
+| 129 | 04 Founding Worlds, card Mossgate | Merchant guilds | Merchant guilds | SAME |  |
+| 130 | 04 Founding Worlds, card Mossgate | Religious authority | Religious authority | SAME |  |
+| 131 | 04 Founding Worlds, card Mossgate | Visit Mossgate | Visit Mossgate | SAME |  |
+| 132 | 04 Founding Worlds, card Black Crag | Black Crag | Black Crag | SAME |  |
+| 133 | 04 Founding Worlds, card Black Crag | city | city | SAME |  |
+| 134 | 04 Founding Worlds, card Black Crag | · | · | SAME |  |
+| 135 | 04 Founding Worlds, card Black Crag | mountain | mountain | SAME |  |
+| 136 | 04 Founding Worlds, card Black Crag | A mountain city built on iron, where the merchant guilds hol… | A mountain city built on iron, where the merchant guilds hol… | SAME |  |
+| 137 | 04 Founding Worlds, card Black Crag | Industrial | Industrial | SAME |  |
+| 138 | 04 Founding Worlds, card Black Crag | Guild power | Guild power | SAME |  |
+| 139 | 04 Founding Worlds, card Black Crag | Dwindling resource | Dwindling resource | SAME |  |
+| 140 | 04 Founding Worlds, card Black Crag | Visit Black Crag | Visit Black Crag | SAME |  |
+| 141 | 04 The commons, read-on link | Read on: set out | (nothing) | RULED | L7 |
+| 142 | 05 Set out, label | 05 · Set out | Set out | RULED | L3 |
+| 143 | 05 Set out, heading (the sample sets its sub-line as the heading) | Cnocby took one click and twelve weeks. Yours can start befo… | (nothing) | RULED | L9 |
+| 144 | 05 Set out | Forge your first settlement | Forge your first settlement | SAME |  |
+| 145 | 05 Set out, tier Wanderer | Wanderer | Wanderer | SAME |  |
+| 146 | 05 Set out, tier Wanderer badge | Free · account | Free account | RULED | L11 |
+| 147 | 05 Set out, tier Wanderer | A free account unlocks every size with full settlement custo… | A free account unlocks every size with full settlement custo… | SAME |  |
+| 148 | 05 Set out, tier Cartographer | Cartographer | Cartographer | SAME |  |
+| 149 | 05 Set out, tier Cartographer | Premium | Premium | SAME |  |
+| 150 | 05 Set out, tier Cartographer body | The living simulation: the Realm, wars that end themselves, … | Unlimited saves, unlimited exports, and gallery import. The … | RULED | T-10a |
+| 151 | 05 Set out, tier Surveyor | Surveyor | Surveyor | SAME |  |
+| 152 | 05 Set out, tier Surveyor badge | AI · early access | AI | RULED | EA1 |
+| 153 | 05 Set out, tier Surveyor body | The AI workshop, with Cartographer: an analyst for your worl… | The AI workshop, with Cartographer: an analyst for your worl… (parts at character 144: sample "It never writes canon. Bring your own ke…", base "Bring your own key.…") | RULED | RULED-4 (Surveyor card) |
+| 154 | 05 Set out | Full pricing | Full pricing | SAME |  |
+| 155 | 01 Forge | — | Every dossier answers the same question: given these constra… | GONE |  |
+| 156 | 01 Forge | — | No account needed | GONE |  |
+| 157 | 01 Forge, the sample dossier | — | Save to Library | GONE |  |
+| 158 | 01 Forge, the sample dossier | — | free account · saves to your Library | GONE |  |
+| 159 | 02 The voice, under the Narrated card | — | Credit pricing | GONE |  |
+| 160 | 03 The Realm, beside the label pill | — | Under development | GONE |  |
+| 161 | 03 The Realm, the paragraph mark | — | Under development | GONE |  |
+| 162 | 05 Set out, heading | — | The world holds together. Yours can too. | GONE |  |
+| 163 | 05 Set out, after the Cartographer body | — | Under development | GONE |  |
+| 164 | Hero, the second button (signed in) (1440, 390) | — | Library | GONE |  |
+
+## The GONE rows: what the base prints and the sample does not
+
+| # | Where | Base prints | Cause; ruling |
+|---|---|---|---|
+| 155 | 01 Forge | Every dossier answers the same question: given these constra… | the sample's own cut (new-edits.js "axiom"); no words ruling; the base still prints it |
+| 156 | 01 Forge | No account needed | the sample's own cut ("micro"); no words ruling; the base still prints it |
+| 157 | 01 Forge, the sample dossier | Save to Library | the sample's own cut ("save row", with the line under it); no words ruling (N1 is another key, brief.library, which no component prints); the base still prints it |
+| 158 | 01 Forge, the sample dossier | free account · saves to your Library | cut with "Save to Library"; no words ruling; the base still prints it |
+| 159 | 02 The voice, under the Narrated card | Credit pricing | the sample MOVES it beside the free line (row "Credit pricing" above); no words ruling; the base still prints it here |
+| 160 | 03 The Realm, beside the label pill | Under development | added after the sample by the doors (b74e08b0cc, the mark); no words ruling |
+| 161 | 03 The Realm, the paragraph mark | Under development | added after the sample by the doors (b74e08b0cc); no words ruling |
+| 162 | 05 Set out, heading | The world holds together. Yours can too. | the sample's own cut (its sub-line becomes the heading); no words ruling cuts it; L9 cut the sub-line, so the base keeps this heading alone |
+| 163 | 05 Set out, after the Cartographer body | Under development | added after the sample by the doors (b74e08b0cc; T-10a moved its place to "custom content."); no words ruling |
+| 164 | Hero, the second button (signed in) (1440, 390) | Library | the product's (site defects B, P29, 1c70e65056): signed in, the slot leads to the Library; the sample was taken signed out (at its Today the button was hidden signed in); no words ruling |
+
+## The sample's own cuts (new-edits.js) against the base
+
+| The sample cuts | Base still prints it? | Ruling |
+|---|---|---|
+| "Every dossier answers the same question…" | yes | none |
+| "No account needed" (under the paragraph) | yes | none |
+| "Save to Library" and "free account · saves to your Library" | yes, both | none (N1 is the unprinted brief.library key) |
+| "Credit pricing" under The voice (moved beside the free line) | yes, under The voice; not beside the free line | none |
+| Closing heading "The world holds together. Yours can too." (replaced by its sub-line) | yes, the heading; the sub-line: no (L9 cut it) | the heading: none; the sub-line: L9 cut |
+| (the sample KEEPS) "Read on: the voice", "Read on: set out" | no | L7 cut both |
+| The Realm's second paragraph, two clauses (order 1, 83 to 61 words) | yes, the 83-word P40 sentence whole | none (P40 is the product's, 194de33b7c; the order-1 cut is the chair's order on the sample, not a words row) |
+
+## Counts
+
+| Mark | Rows |
+|---|---|
+| SAME | 130 |
+| RULED | 19 |
+| THE PRODUCT'S | 4 |
+| SAMPLE-NEW | 1 |
+| GONE | 10 |
+| all | 164 |
+
+## RULED against the words lane's 20 landing rows (17 changed, 3 cut)
+
+RULED rows here: 19 (strings), 14 distinct row ids: L1, L2, L3, L4, L5, L7, L6, LN1, L10, L9, L11, T-10a, EA1, RULED-4 (Surveyor card).
+Of the lane's 20: 12 appear here (L1, L2, L3, L5, L6, L7, L9, L10, L11, LN1, RULED-4 (Surveyor card), T-10a); as strings, changed 14, cut 3 (L3 is five labels, L7 two links).
+
+| Row | The lane's 20? | Here? | Why not here, or why extra |
+|---|---|---|---|
+| L1 | yes, changed | yes |  |
+| L2 | yes, changed | yes |  |
+| L3 | yes, changed | yes |  |
+| L5 | yes, changed | yes |  |
+| L6 | yes, changed | yes |  |
+| L7 | yes, cut | yes |  |
+| L9 | yes, cut | yes |  |
+| L10 | yes, changed | yes |  |
+| L11 | yes, changed | yes |  |
+| B3 | yes, cut | no | a key no page prints (en.js hero.antiAi) |
+| B21 | yes, changed | no | the realm picture's provenance record, not a page |
+| LN1 | yes, changed | yes |  |
+| RULED-4 (Surveyor card) | yes, changed | yes |  |
+| HC12 | yes, changed | no | the Founder card, which prints nowhere while the tier is by invitation |
+| DS5 | yes, changed | no | the Narrate notice, printed only after "Narrate" is pressed (not in the measured page) |
+| A1 | yes, changed | no | the signed-in hero's button, HomeHero.jsx (the forge's empty state), not `/` |
+| A3 | yes, changed | no | the signed-in hero's lead, HomeHero.jsx:340, not `/` |
+| A18 | yes, changed | no | the sample footer, HomeSampleDossier (the forge's empty state), not `/` |
+| N1 | yes, changed | no | landing.brief.library, which no component reads |
+| T-10a | yes, changed | yes |  |
+| L4 | no | yes | RULED-1 L4 as ruled by T-29, 881deffdb8 (with L5 whole) |
+| EA1 | no | yes | RULED-9 EA1, 585c7c7680 (supersedes L11's "AI, early access") |
+
+### Table (b): the map of the base landing (ea155aa2ad), and what sample 6 does with each thing
+
+What a visitor sees in `main`, top to bottom (the header and footer apart). Sizes and inks from the base measure
+(`measure/page-1440-out.txt`, `text-1440-out.txt`); frames and faces read in the source (`LandingBelowFold.jsx`,
+`LandingArtifacts.jsx`, `FoundingWorlds.jsx`). The sample's treatment read in `new-edits.js` and `extra.css`.
+A row can carry more than one treatment, joined by "+". "Pale" is the product's muted ink, rgb(156,128,104), 3.4 to 3.6 to 1
+on its cream (the 36 runs the measure lists under 4.5). Every frame named "rounded" has a corner radius, and most have a shadow.
+
+## 1440
+
+| # | Stop | What the visitor sees | Today (size, face) | What the sample does |
+|---|---|---|---|---|
+| 1 | Hero | the painted scene behind the first screen | painting with the moving film | KEPT AS COMPOSED |
+| 2 | Hero | the big heading, "Living settlements for game masters." | 58 px serif, cream, one line | KEPT AS COMPOSED (words: L1, table f) |
+| 3 | Hero | the italic line under it | 18 px serif italic | KEPT AS COMPOSED (words: L2) |
+| 4 | Hero | the gold button, "Forge your first settlement" | 13 px, gold primary face | KEPT AS COMPOSED + TYPE TO 14 |
+| 5 | Hero | the outlined button beside it, "Sign in" (signed in: "Library") | 13 px, translucent cream ghost | TYPE TO 14 (the "Library" form, signed in, the sample never showed; its type rule reaches it) |
+| 6 | Hero | the free line, "Free. No account needed to forge your first town." | 12 px, cream at 0.7 | TYPE TO 14 (and the pricing link set after it: row 25) |
+| 7 | Hero | "Follow the road", the scroll cue | 11 px caps | TYPE TO 14 |
+| 8 | All five stops | the road mark over each stop's label: a fading line and a small gold dot | 1 px gradient line; 11 px rounded dot with shadow | PLATE IN A HAIRLINE FRAME (the dot goes square, no shadow; the line becomes a plain secondary rule) |
+| 9 | All five stops | the stop's label in a small rounded tag ("Forge", "The voice", "The Realm", "The commons", "Set out") | 11 px mono caps, rounded pill | PLATE IN A HAIRLINE FRAME + TYPE TO 14 (Nunito caps, body ink, on paper; words: L3) |
+| 10 | All stops but the last | the cream wash each stop sits on, the film reading through around it | translucent cream section | KEPT AS COMPOSED |
+| 11 | 01 Forge | the left panel holding the heading and its text | translucent cream card, rounded, shadow | PLATE IN A HAIRLINE FRAME (opaque paper) |
+| 12 | 01 Forge | the heading, "Pick a size and forge. Eighteen dials when you want them." | 34 px serif, two sentences | SENTENCE A LINE (words: L4) |
+| 13 | 01 Forge | the paragraph, "Everything after the size is worked out ..." | 17 px serif | KEPT AS COMPOSED (words: L5) |
+| 14 | 01 Forge | the grey italic line, "Every dossier answers the same question ..." | 16 px italic, secondary ink | CUT BY THE SAMPLE (no ruling governs it; the base still prints it) |
+| 15 | 01 Forge | "No account needed" | 12 px bold, secondary ink | CUT BY THE SAMPLE (no ruling) |
+| 16 | 01 Forge | the limit, "Without an account, forge a Town. ..." | 12 px bold, secondary ink | TYPE TO 14 |
+| 17 | 01 Forge, the sample dossier | the card with the town's name (the sample dossier) | cream card, rounded, deep shadow | PLATE IN A HAIRLINE FRAME |
+| 18 | 01 Forge, the sample dossier | the gold eyebrow, "road village · mountain" | 11 px gold caps | TYPE TO 14 |
+| 19 | 01 Forge, the sample dossier | the town's name, "Cnocby" | 26 px serif | KEPT AS COMPOSED |
+| 20 | 01 Forge, the sample dossier | the two badges, "Draft" and the gold "Population 82" | 11 px, rounded chips (the population chip gold-tinted) | PLATE IN A HAIRLINE FRAME + TYPE TO 14 (the gold chip loses its tint, keeps its words in a hairline frame) |
+| 21 | 01 Forge, the sample dossier | the four tabs, "Summary" underlined in gold, "Systems", "World", "Notes" pale | 11 px caps; the underline an inset shadow | TYPE TO 14 + INK TO SECONDARY (the three pale tabs; the gold underline drawn as a 2 px ink rule) |
+| 22 | 01 Forge, the sample dossier | the two prose paragraphs (the arrival, the water dispute fading out) | 15 px serif, the second italic | KEPT AS COMPOSED |
+| 23 | 01 Forge, the sample dossier | the two people cards (Fearghus O'Brien, Étaín Sullivan): the "NPC" tag, the pale "derived · npcs", the name and goal | rounded inner cards; 11 px tags; 14 px name and goal | PLATE IN A HAIRLINE FRAME + TYPE TO 14 (the tags) + INK TO SECONDARY ("derived · npcs") |
+| 24 | 01 Forge, the sample dossier | "+3 more in the dossier" | 12 px, pale | TYPE TO 14 + INK TO SECONDARY |
+| 25 | 01 Forge, the sample dossier | the fake button "Save to Library" and its pale note "free account · saves to your Library" | 11 px; a rounded span drawn as a button that does nothing | CUT BY THE SAMPLE (no ruling) |
+| 26 | 01 Forge, the sample dossier | the button "Forge this exact town" | 11 px, secondary face | TYPE TO 14 |
+| 27 | 01 Forge, the sample dossier | the pale line beside it, "The same seed makes the same town every time." | 11 px, pale | TYPE TO 14 + INK TO SECONDARY (words: L6) |
+| 28 | 02 The voice | the heading, "The same town, in a voice for the table." | 34 px serif, one sentence | KEPT AS COMPOSED |
+| 29 | 02 The voice | the paragraph, "Left is what the engine derived ..." | 17 px serif | KEPT AS COMPOSED (words: LN1) |
+| 30 | 02 The voice | the AI note, "The Narrative Layer is powered by AI. ..." | 12 px bold, secondary ink | TYPE TO 14 |
+| 31 | 02 The voice | the Raw card | cream card, rounded, shadow | PLATE IN A HAIRLINE FRAME |
+| 32 | 02 The voice | its "Raw" badge and the pale "what the engine derived" | 11 px badge; 11 px mono, pale | TYPE TO 14 + INK TO SECONDARY (the pale tag) |
+| 33 | 02 The voice | its three receipt lines (route, resource, institution) | 12.5 px mono | TYPE TO 14 |
+| 34 | 02 The voice | the Narrated card, the page's one violet border | cream card, violet border, rounded, shadow | PLATE IN A HAIRLINE FRAME (the frame takes the hairline colour) |
+| 35 | 02 The voice | its "Narrated" badge and "5 credits" | 11 px | TYPE TO 14 |
+| 36 | 02 The voice | its italic narration | 16 px serif italic | KEPT AS COMPOSED |
+| 37 | 02 The voice | the violet "Narrate" button | 12 px, AI face | TYPE TO 14 |
+| 38 | 02 The voice | the caps link "Credit pricing" under the cards | 12 px ghost caps link | MOVED (beside the hero's free line, as a link in the line's own ink) |
+| 39 | 03 The Realm | the gold tag "Cartographer" beside the stop's label | 11 px caps, gold-tinted rounded pill | PLATE IN A HAIRLINE FRAME + TYPE TO 14 (what is paid in purple, in words) |
+| 40 | 03 The Realm | the two words "Under development" beside that tag | 12 px mono, the doors' mark | A QUESTION (added after the sample; the sample never showed it) |
+| 41 | 03 The Realm | the left panel holding the heading and two paragraphs | translucent cream card, rounded, shadow | PLATE IN A HAIRLINE FRAME |
+| 42 | 03 The Realm | the heading, "Make it canon. Then let the world happen to it." | 34 px serif, two sentences | SENTENCE A LINE |
+| 43 | 03 The Realm | the block mark "Under development" over the paragraphs | 17 px, the doors' mark | A QUESTION (added after the sample; never shown) |
+| 44 | 03 The Realm | the two paragraphs ("Canonize the draft ...", "Then advance time. ...") | 17 px serif | KEPT AS COMPOSED (the second's words: table f, THE PRODUCT'S) |
+| 45 | 03 The Realm | the timeline card ("Advance time · week 12") | cream card, rounded, deep shadow | PLATE IN A HAIRLINE FRAME |
+| 46 | 03 The Realm | its gold title and the pale season, "the spring of year 1" | 11 px gold caps; 11 px mono, pale | TYPE TO 14 + INK TO SECONDARY (the season) |
+| 47 | 03 The Realm | its six week chips ("Week 1" ... "Week 12") | 11 px, rounded neutral chips | PLATE IN A HAIRLINE FRAME + TYPE TO 14 |
+| 48 | 03 The Realm | its six bold headlines ("Cnocby turns to the faith of Vael" ...) | 12.5 px bold, secondary ink | TYPE TO 14 |
+| 49 | 03 The Realm | its six one-line stories under them | 14.5 px serif | KEPT AS COMPOSED |
+| 50 | 03 The Realm | its pale foot, "Every change carries its cause." and "12 weeks in" | 12 px and 11 px, pale | TYPE TO 14 + INK TO SECONDARY |
+| 51 | 03 The Realm | the wide card of the map and the Chronicle | cream card, rounded, deep shadow | PLATE IN A HAIRLINE FRAME |
+| 52 | 03 The Realm, the map | the map picture of the region | photograph of the product's realm | KEPT AS COMPOSED |
+| 53 | 03 The Realm, the map | the clock plate on the map: pale "Realm clock", "Week 12, Year 1" | translucent plate, rounded, shadow; 11 px pale; 22 px serif | PLATE IN A HAIRLINE FRAME + TYPE TO 14 + INK TO SECONDARY ("Realm clock") |
+| 54 | 03 The Realm, the map | the gold "Advance time" on the clock plate (looks like a button, does nothing) | 11 px, gold face, rounded | PLAIN FACE + TYPE TO 14 |
+| 55 | 03 The Realm, the map | the pins on the map and the amber "Border incident" tag | rounded dots and tag with shadows; 11 px | PLATE IN A HAIRLINE FRAME (square, no shadow) + TYPE TO 14 |
+| 56 | 03 The Realm, the Chronicle | "The Chronicle", the pale "writes itself" and the pale region line "Beside it, the region: ..." | 18 px serif; 11 px and 12 px pale | TYPE TO 14 + INK TO SECONDARY (the two pale lines; the title KEPT AS COMPOSED) |
+| 57 | 03 The Realm, the Chronicle | its three entry cards: the coloured kind chip (faith, stressor, crime), the pale week, the story | rounded inner cards; 11 px chips and pale weeks; 14.5 px stories | PLATE IN A HAIRLINE FRAME + TYPE TO 14 + INK TO SECONDARY (the three pale weeks) |
+| 58 | 03 The Realm, the Chronicle | the two relationship chips ("Cnocby ⇆ Keshigordu · trade partner", "Penshaw ⤬ Cnocby · border incident") | 11 px, rounded chips | PLATE IN A HAIRLINE FRAME + TYPE TO 14 |
+| 59 | 04 The commons | the heading, "Towns others have forged.", and its paragraph | 34 px serif; 17 px | KEPT AS COMPOSED |
+| 60 | 04 The commons, Founding Worlds | the header plate: "Founding Worlds" and its lead | square plate with a hairline already; 15 px heading; 12 px lead | KEPT AS COMPOSED + TYPE TO 14 (the lead; words: L10) |
+| 61 | 04 The commons, Founding Worlds | the three town cards (Cnocby, Mossgate, Black Crag) with their pictures | square cards with a hairline already | KEPT AS COMPOSED |
+| 62 | 04 The commons, Founding Worlds | the three card names and the three italic teasers | 13 px serif; 11 px italic | TYPE TO 14 |
+| 63 | 04 The commons, Founding Worlds | the 18 small grey lines in the three cards (size · terrain, and the three tags of each) | 10 px, pale | TYPE TO 14 + INK TO SECONDARY |
+| 64 | 04 The commons, Founding Worlds | the three gold buttons "Visit Cnocby", "Visit Mossgate", "Visit Black Crag" | 11 px, gold primary face | PLAIN FACE + TYPE TO 14 |
+| 65 | 05 Set out | the dark closing painting | painted scene | KEPT AS COMPOSED |
+| 66 | 05 Set out | the big closing heading, "The world holds together. Yours can too." | 44 px serif, cream | CUT BY THE SAMPLE (its sub-line set as the heading; no ruling governs the heading, and L9 cut that sub-line, so the base prints the heading alone) |
+| 67 | 05 Set out | the second gold button, "Forge your first settlement" | 13 px, gold primary face | KEPT AS COMPOSED + TYPE TO 14 |
+| 68 | 05 Set out | the three tier cards (Wanderer, Cartographer gold-edged, Surveyor violet), their names, badges and bodies | translucent rounded cards on the painting; 20 px names; 11 px caps badges; 13 px bodies | PLATE IN A HAIRLINE FRAME (paper plates, ink type) + TYPE TO 14 (badges, bodies) + INK TO SECONDARY (badges) (words: L11, EA1, T-10a, RULED-4) |
+| 69 | 05 Set out | the two words "Under development" after the Cartographer body | 13 px, the doors' mark | A QUESTION (added after the sample; never shown) |
+| 70 | 05 Set out | the caps link "Full pricing" | 12 px ghost caps link, light gold | TYPE TO 14 |
+
+## 390 (the hero only: `main` at 390 prints the first screen and nothing else)
+
+| # | What the visitor sees | Today (size, face) | What the sample does |
+|---|---|---|---|
+| 1 | the painted scene behind the first screen | painting | KEPT AS COMPOSED |
+| 2 | the big heading, "Living settlements for game masters." | 34 px serif, cream | KEPT AS COMPOSED (words: L1) |
+| 3 | the italic line under it | 18 px serif italic | KEPT AS COMPOSED (words: L2) |
+| 4 | the gold button, "Forge your first settlement" | 13 px, gold primary face | KEPT AS COMPOSED (the phone's ruling: buttons stay 13 px; its floor is 12) |
+| 5 | the outlined button, "Sign in" (signed in: "Library") | 13 px, translucent cream ghost | KEPT AS COMPOSED (the "Library" form never shown; nothing in the phone pass touches it) |
+| 6 | the free line, "Free. No account needed to forge your first town." | 12 px, cream at 0.7 | KEPT AS COMPOSED (12 px stays on the phone) |
+| 7 | (nothing today) the pricing link | — | MOVED ("Credit pricing" added after the free line, 12 px, underlined, the line's own ink) |
+
+The header's "Sign In" (10 px at 390) is the shell's, outside `main`; the sample keeps it as drawn (its rule 2).
+
+## The A QUESTION rows
+
+1440 rows 40, 43 and 69: the doors' two words "Under development" (beside the Realm's tag at 12 px, as a block over the
+Realm's paragraphs at 17 px, and after the Cartographer body at 13 px on the closing painting). The doors came after the
+sample (b74e08b0cc); nothing in the sample serves them. Its type rule would raise the 12 and 13 px ones to 14, and its
+tier plates would put the last on paper, but the sample never showed the mark, its gold, or its place.
+
+## (iv) THE PROPOSAL (nothing below is built; the chair rules)
+
+The landing keeps its composition, its film, its first screen and its full painting; no wash, no sheet, no grammar class (5 (a)). Every rule below is an inline style in the landing's own lazy modules (`HomeLanding` is lazy at `AppViews.jsx:48`, `LandingBelowFold` lazy at `HomeLanding.jsx:50`), so NOTHING reaches `src/index.css`, whose render-blocking stylesheet has 58 B of headroom. No word changes: "Credit pricing" is the existing key `voice.pricingLink` (`src/copy/landing.js:163`), moved. Each step: the guard written first and seen red on the base, the change, a plant that reds it, restored byte for byte.
+
+### In build order
+
+| # | The change | Files | The guard that holds it | The figure it moves, and by how much | What a visitor sees differently | The owner can strike it alone |
+|---|---|---|---|---|---|---|
+| 1 | THE FILM: stop fetching every leg twice. Today the playing `<video>` and the hidden prefetch `<video>` of leg n+1 each fetch every leg. The cure, measured before it is chosen, between two shapes: (a) the landing passes `prefetchNext={false}` and the next leg's element is mounted with `preload="metadata"` until the visitor is in the last third of leg n; (b) the prefetch element becomes the playing one at the hand-over instead of a fresh mount. The arming stays the first scroll (see "not built", 1) | `src/components/home/WelcomeJourneyBackdrop.jsx`; `src/components/loadingJourney/JourneyFilm.jsx` by a new prop whose default keeps /create's `PipelineReveal` exactly as it is | a new arm in `tests/components/welcomeFilmNearing.test.jsx` (the landing mounts the film with the prop; the default path unchanged for `PipelineReveal`); `netMeasure.mjs --walk` as the measured proof (whole-walk film bytes no more than the six files, 41,128 KB); `loadingJourneyLazy` 5 of 5 and `firstPaintNonJs` 8 of 8 by name with `VERIFY_DIST=1` | the whole walk at 1440: 65,850 KB of film to about 41,128 KB, down about 24.7 MB (37%) (INFERRED until built). First paint: 0 bytes moved. Before a scroll: 0 today, 0 after | nothing visible; a visitor on a metered line who walks the page downloads about a third less. Risk to name: a stall at a leg's hand-over, measured by `scrollCost.mjs` (dropped frames base beside tip; STOP past twice today's worst) | yes |
+| 2 | THE POINTER TO PRICES beside the free line, both widths: an underlined text link "Credit pricing" in the free line's own ink and size, to `/pricing` through the hero's existing `onNavigate('pricing')`; the ghost button under "The voice" removed | `src/components/HomeLanding.jsx:168-170`; `src/components/home/LandingBelowFold.jsx:607-614` (and its two stale comments at :91-95, :499-501) | `tests/ui/homeLanding.test.jsx`, new arm at both widths: the hero holds one link named by `voice.pricingLink` to pricing, after the free line; the below-fold holds none. RE-CAST, not new: `tests/components/launchLock.libraryHeaderLanding.test.jsx:292` looks for "Credit pricing" as a button inside `LandingBelowFold` (an exact pin: FOR THE OWNER'S SIGNING) | words in main 1,080 to 1,080 at 1440 (moved), 48 to 50 at 390. The `HomeLanding` chunk grows by about 200 B (INFERRED), on the lazy path to the first contentful paint; no budget holds it; the three first-paint figures do not move | "Beside 'Free. No account needed to forge your first town.' there is now an underlined 'Credit pricing'. The pricing button under The voice is gone." On a phone this is the one addition to the first screen (the chair's accepted second pass; ODQ 934.27 is the owner's and vetoable) | yes |
+| 3 | THE PLATES: the journey's panels and cards square, a hairline frame, no shadow, an opaque paper ground; the chips and waypoint pills square; the gold-tinted chips a hairline frame in body ink; the waypoint road segment a plain rule; the tier strip on the closing painting paper plates with ink type (as `extra.css` did). The sections' own cream wash stays, so the film reads through around the plates | `LandingBelowFold.jsx` (`PANEL_BG` :80, `panelStyle` :85, waypoint dot and pills :112-135, gallery tile :340-349, tier strip :460-468); `src/components/home/LandingArtifacts.jsx` (`cardStyle` :114, chips :131, :245, :267, :473, :488-504, :529, :540, voice cards :341, :352, clock box :460-463). `FoundingWorlds.jsx` needs nothing (already square, hairline, opaque) | `tests/design/deepCraftKillList.test.js` (tolerance 0) binds: its ceilings LOWERED in the same commit (base: borderRadius 82, boxShadow 59, rgbaLiterals 157, tintedCallouts 160; the landing holds 19, 11, 30 and 8 of those lines); a new arm in `tests/ui/homeLanding.test.jsx`: no element of the below-fold outside a button carries a radius or a shadow. Every edit IN PLACE (one line for one line) so `tests/lint/.prose-numerics-baseline.json:135`'s exact pin of `LandingArtifacts.jsx` line 241 holds | rounded boxes in main 47 to 0 (+10 controls kept: buttons keep their 4 px); shadows 17 to 0 in main (MEASURES: 17 to 1, the shell's floating button); the kill list's ceilings down by up to 19, 11 and 30 (exact figures measured at the build; each ceiling's base, tip and difference said for the joiner); signs (V2) 51 to about 18 (MEASURES) | "The cards along the road are square with a thin brown line round them, no soft shadow, and solid paper behind their text. The three price cards at the bottom sit on paper instead of the dark painting." | yes |
+| 4 | ONE GOLD ACTION ON A SCREEN: the three "Visit" buttons take the product's secondary face; the "Advance time" chip (a pinned `<span>`, kept a span) takes the plain face | `src/components/generate/FoundingWorlds.jsx:168` by a new prop (`visitVariant`, default `primary`, so /create is unchanged to the pixel); `LandingArtifacts.jsx:470-474` | a new arm in `tests/ui/homeLanding.test.jsx`: the landing renders exactly two primary buttons (the hero's and the closer's); an arm in FoundingWorlds' own test that /create still renders three primary "Visit" buttons | gold actions at 1440: 5 to 2, at most one a screen (screen 10: 3 to 0); "Advance time" 2.33:1 to the plain face's ink on fill (about 13:1, INFERRED) | "The three 'Visit' buttons in Towns others have forged are cream with a gold edge, not solid gold; only the two 'Forge your first settlement' buttons are gold." | yes |
+| 5 | THE PALE TEXT: MUTED `#9C8068` on the cards' paper taken to `var(--oc-ink-secondary)` #6B5340, the house's secondary ink, at the sites measured; NOT the `SECOND` uses (ink-800, darker: swapping them would lighten them) | `LandingArtifacts.jsx` 116, 228, 260, 269, 275, 411, 428, 464, 524, 532; `LandingBelowFold.jsx:358`; `FoundingWorlds.jsx` 156, 160 by the same landing-only prop | `tests/design/contrast.test.js` already pins the secondary ink at 5.97:1 on parchment-100 (run by name, unchanged); a new source arm: no `MUTED` on the landing's paper sites; `pageMeasure.mjs` as the measured proof (runs under 4.5 in main at 1440: 0 but the launch skin if ever shown) | runs under 4.5 at 1440: 37 to 0 (36 by this step, "Advance time" by step 4); text colours fall by one | "The small grey notes in the cards are a darker brown, easier to read." | yes |
+| 6 | NOTHING UNDER 14 PX AT DESK WIDTH (the phone keeps its 12 floor, already met in main: 0 under 12): every text of the landing's own under 14 raised to 14 at 640 px and wider (the hero's free line 12, its scroll cue 11, the two hero buttons 13; the below-fold and artifacts' FS.xs, FS.sm, FS.md, 12.5; FoundingWorlds by the prop). `StateBadge` (hard-coded 11 px, no style prop, shared with `SettlementDetail`) is not changed: the landing ceases to use it there and sets its three words in its own label at 14 | `HomeLanding.jsx` (:147, :156, :168, :187, desk only); `LandingBelowFold.jsx`; `LandingArtifacts.jsx`; `FoundingWorlds.jsx` by the prop | a new arm in `tests/ui/homeLanding.test.jsx` at desk width: no inline `fontSize` under 14 in the landing's tree (but a refusal notice's, question 2); `pageMeasure.mjs` (smallest in main at 1440: 14). THE CENSUSES: `phoneChromeFloor.census` `ROUTE_BASELINE['/home']` (bare 19 may only fall: lowered by its door if it falls; floored 8 and ruled 4 exact); `publicChromeFloor.census` ROSTER `FoundingWorlds.jsx: chrome 2, prose 1` (exact: a prop with sizes may move it: FOR THE OWNER'S SIGNING, old beside new) | sizes in main at 1440: 17 to about 12 (10, 11, 12, 12.5, 13 go); runs under 14: 119 to 0; length 11.88 screens to about 12.0 (MEASURES: 12.1 to 12.2; a tenth or less) | "All the small print along the road (labels, tags, the grey notes, the buttons) is a size larger; nothing is tiny any more." | yes |
+| 7 | A HEADING'S SENTENCES EACH ON ITS OWN LINE: the Forge, Realm and closing headings split at render into two blocks at the sentence's full stop, each balanced (`textWrap: 'balance'`, the precedent `HomeLanding.jsx:134`); the Voice, Commons and Founding Worlds headings left (as the sample's order 2) | `LandingBelowFold.jsx` (`h2Style` :83, the closer h2 :699-702) | a new arm: each of the three headings renders two blocks whose joined text equals the copy key's text, to the character. RE-CAST IF IT REDS: `tests/copy/landingClaimsParity.test.js:90` reads the forge heading as one contiguous string in the rendered HTML (an exact pin: FOR THE OWNER'S SIGNING if it must be re-read as text) | headings that end on one word alone at 1440 (the forge heading today: "Pick a size and forge. Eighteen dials when you want them."): today's count to 0 (measured at the build); words 0 | "The big headings along the road break after their first sentence, so no word is left alone on the last line." | yes |
+
+Steps 3 to 7 are desk-only but for step 2's link; on a phone the first screen changes by the one link and nothing else (5 (c); ODQ 934.27 read: the phone landing is the hero alone, below the fold not mounted, "Vetoable").
+
+### First-paint figures (the owner's signing): what this proposal does to them
+
+`dist/index.html` 8,309 B, the render-blocking stylesheet 19,742 B, the preloaded fonts 88,160 B: NONE MOVES (no rule in `index.css`, no new preload, no new eager import). The bytes before the first contentful paint rise by the `HomeLanding` chunk's growth for step 2 and the desk-only sizes of step 6, about 0.2 to 0.5 KB decoded (INFERRED; measured at the build, base beside tip, by `netMeasure.mjs`); no budget holds the lazy chunk. The film: 0 before a scroll, today and after.
+
+### What I would NOT build, and why
+
+1. RE-ARMING THE FILM BY AN INTERSECTION OBSERVER per section. On this base the film is already fetched on the first scroll and never before (the roadmap's "Take out 1", 4,378 KB at load, is done); leg 1 is the hero's own descent, so "when it is reached" is the first scroll. An observer would red two arms of `welcomeFilmNearing.test.jsx` (jsdom has no IntersectionObserver) for no byte at first paint. The waste left is the double fetch (step 1).
+2. THE SAMPLE'S WORD CUTS ("Every dossier answers…", "No account needed", "Save to Library" and its line, the closing heading replaced by its line, the Realm paragraph's cut): words, not layout; the words rulings govern (table (f)).
+3. THE SECTIONS' CREAM WASH made opaque: the sample left it so the film reads through.
+4. ANY CHANGE TO A SHARED PRIMITIVE (`Button`, `Badge`, `StateBadge`, `ClerkNote`, `JourneyFilm`'s default, `FoundingWorlds`' default): /create and the dossier stay to the pixel.
+5. THE CULTURE CORPUS (`data-lazy-*.js`, 529 KB transfer, 2,042 KB decoded) that starts before the landing's first contentful paint: real weight, but not on this wave's list; named for the chair.
+6. A RULE IN `src/index.css`: 58 B of headroom, and the landing's rules are not first paint's.
+
+### Questions that are the chair's
+
+1. THE FILM: is step 1 (the double fetch) the wave's film change, with the first-scroll arming read as "fetched when it is reached"? Or an observer per leg, with `welcomeFilmNearing`'s two arms re-cast?
+2. A REFUSAL NOTICE on the landing ("Forge this exact town", "Narrate", "Visit" refused) draws `ClerkNote` at 11 and 12 px, a primitive shared by 11 surfaces: exempt from the 14 floor, or the floor reaches it (and 11 surfaces move)?
+3. THE EXACT PINS that steps 2, 6 and 7 may move (`launchLock.libraryHeaderLanding:292`; `publicChromeFloor` ROSTER for FoundingWorlds; `landingClaimsParity:90`): re-cast by the builder and listed for the owner's signing, or does a pin hold the step back?
+4. THE PHONE LINK'S TAP TARGET: at the free line's 12 px the link is about 16 px tall; nothing tests a 44 px target on the hero. Pad its hit area (no change to how it looks), or leave it?
+5. THE TIER STRIP on the closing painting: the source reading flagged "paper on a dark painting" as a re-theme; the sample built it and the chair accepted 1440 as built. Confirm it is in (step 3).
+7. THE DOORS' MARKS: three "Under development" marks print on the desk landing at 12 and 13 px (beside the Realm's tag, as a block over the Realm's paragraphs, after the Cartographer tier text; table (b) rows 40, 43, 69, A QUESTION). They came after the sample. A door's line is "as the doors' lanes built them": step 6 leaves them at their size unless the chair rules the floor reaches them (nothing removes a mark either way; `doorSites.walker` and the selling table's tests by name, before and after, in any case, since `LandingBelowFold.jsx` is named in `tests/helpers/doorSites/selling.js`).
+8. "CREDIT PRICING" BESIDE THE FREE LINE is SAMPLE-NEW in table (f) (the words are the product's own key, moved; no words row names the move). This seat reads it as ruled by the roadmap's 4.A Add 2 and the chair's acceptance of the second pass; it is built in step 2 only on the chair's word that this is so.
+9. THE GONE ROWS OF (f) THAT NO RULING NAMES stay on the page, as the sampled start file orders: "Every dossier answers the same question…", "No account needed", "Save to Library" with "free account · saves to your Library", the closing heading "The world holds together. Yours can too." (the sample put its sub-line, which L9 has since cut, in its place). The sample's cuts of them are for a words ruling, not this wave.
+10. A RED ON THIS BASE NOT ON THE SEATING PROMPT'S LIST: `tests/components/welcomeJourney.test.jsx`, 1 of 4, reads the cut keys `forge.readOn` and `commons.readOn` (words-build STATE-A had it at 41a4751040). Whose?
+
+## FOR THE OWNER (what he would see changed, if the proposal is built whole)
+
+At desk width: the cards along the road square with a thin brown line and solid paper behind their words, no soft shadows; the small print a size larger everywhere, nothing tiny; the grey notes a darker brown; the three "Visit" buttons cream with a gold edge, so only the two "Forge your first settlement" buttons are gold; the road's big headings breaking after their first sentence; "Credit pricing" as an underlined link beside "Free. No account needed to forge your first town.", and no longer under The voice; the film the same, but a full walk downloads about a third less. On a phone: today's first screen with the one link added, and nothing else.
+
+## FOR THE OWNER'S SIGNING (nothing signed by this seat; nothing built)
+
+| Figure | Base | If built | Held by |
+|---|---|---|---|
+| first paint: `dist/index.html` / render-blocking stylesheet / preloaded fonts | 8,309 / 19,742 / 88,160 B | unchanged (no rule in `index.css`, no preload, no eager import) | `firstPaintNonJs` |
+| the `HomeLanding` lazy chunk, on the path to the first contentful paint | (measured at the build) | about +0.2 to 0.5 KB decoded (INFERRED) | no budget |
+| `launchLock.libraryHeaderLanding.test.jsx:292` ("Credit pricing" a button in the below-fold) | pinned there | re-cast to the hero's link | exact pin (step 2) |
+| `publicChromeFloor.census` ROSTER `FoundingWorlds.jsx` chrome 2, prose 1 | exact | may move with step 6's prop | exact pin |
+| `landingClaimsParity.test.js:90` (the forge heading one string in the HTML) | pinned | may need reading as text after step 7 | exact pin |
+
+Ceilings that would FALL (lowered by the builder in the commit that lowers them; the joiner sets the sum): `deepCraftKillList` borderRadius 82, boxShadow 59, rgbaLiterals 157 (the landing holds 19, 11, 30 lines); `phoneChromeFloor` `/home` bare 19.
+
+## FOR THE OWNER'S VETO (words)
+
+No word is changed by the proposal. One string moves: "Credit pricing" (the key `voice.pricingLink`), from a button under "The voice" (desk only) to a link after the free line on the first screen (desk and phone); question 8.
+
+## RESUME PLAN (a successor starts here)
+
+This unit is CLOSED at the proposal. Nothing of the product is changed on this branch. The next unit is the chair's ruling on the questions of (iv), then PART 1 of `START-SITE-PAGE.txt` as amended by the ruling: the steps of (iv) in their order, one commit each (the guard first, red on the base, the change, a plant, restored), the measures re-taken on the tip with `tools/netMeasure.mjs` and `tools/pageMeasure.mjs` (serve a tip build on 4182), the proof tool base beside tip on `/` and the fixed set, the join merged before the close. Rebuild the base's text files with `pageMeasure.mjs --text` before rerunning `wordsTable.mjs`.
+
+SITE-PAGE LANDING PROPOSAL (this commit)
