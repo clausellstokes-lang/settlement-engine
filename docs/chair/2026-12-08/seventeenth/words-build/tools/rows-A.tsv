@@ -68,3 +68,8 @@ RULED-10	A18	src/copy/en.js	Yours generates in eight seconds.	build	Yours is for
 RULED-10	N1	src/copy/landing.js	keep your towns in your Library	build	keep your settlements in your Library
 T-35	T-10a	src/copy/landing.js	Unlimited saves and unlimited exports.	build	Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content.
 T-35	T-10a mark	src/components/home/LandingBelowFold.jsx	Cartographer: 'gallery import.'	build	Cartographer: 'custom content.'
+RULED-10	N2	src/components/ShareToGallery.jsx	A town can be listed in the gallery	build	A settlement can be listed in the gallery and have an unlisted link at the same time.
+RULED-10	N2 Guide	src/components/HowToUse.jsx	A town can be listed in the gallery	build	A settlement can be listed in the gallery and have an unlisted link at the same time.
+RULED-10	N3	src/components/ShareToGallery.jsx	It copies the town as it is today	build	It copies the settlement as it is today, not the frozen copy.
+RULED-10	N4	src/components/gallery/UnlistedShareBar.jsx	shows the town as it changes. Listing the town	build	shows the settlement as it changes. Listing it in the gallery
+RULED-10	S5	src/components/gallery/GallerySidebar.jsx	<SidebarSection title="Tier"	build	<SidebarSection title="Size"
