@@ -1342,16 +1342,22 @@
   ],
   "src/components/surveyor/ConstructionPanel.jsx": [
    [
-    "house: library",
-    "family",
-    "Created as a draft save in your library.",
-    "6f68372971ffaad1"
-   ],
-   [
     "house: fishing",
     "family",
     "e.g. a hard-scarcity fishing town, high external threat, resilient…",
     "6e2076732b77f007"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Saved to your Library as a draft.",
+    "cc9d4df179c1b3ac"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge and compare",
+    "43af114b270a1472"
    ]
   ],
   "src/components/surveyor/CorpusFactoryPanel.jsx": [

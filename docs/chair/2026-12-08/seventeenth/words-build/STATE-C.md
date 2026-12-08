@@ -642,3 +642,47 @@ LEFT, in order, for a successor:
 NOT THIS LANE'S (the seating prompt's point 5): `tests/lint/.prose-numerics-baseline.json` (the joiner re-keys it once
 on the final tree; red, named); the server text X12 (the joiner's at the final tree).
 THE GAUGE'S SPOKEN TEXT: ruled (T-40) and built (C3-5).
+
+## WORDS-BUILD C4 (the third successor; seated 2026-12-08)
+
+First STATE line: `git rev-parse HEAD` = a91e69a1f9f72900c11a21b838e2518bfecdeb7e (the container's clone sat at
+43e851d7c6, an ancestor of the lane's tip; fast-forwarded to origin's tip, tree clean, nothing else moved).
+
+### C4-1. UNIT (5): RULED-10, this lane's five rows, CONFIRMED
+
+THE STYLE LAW FIRST (`phraseHits` of `scripts/lib/style-law-scan.mjs` on each ruled string): N5, N6, A19 (both forms),
+A20, A21: 0 hits each. No STOP row. Every ruled "old" stands in the product (grep of `src`): no MOVED row.
+N8 is not this lane's: the chair's handoff moved it to WORDS-BUILD A ("one file has one builder", `src/lib/seo.js`).
+
+THE OWNER'S LIST, RULED-10 (old beside new; his veto by row id):
+
+| Row | Where | Old | New |
+|---|---|---|---|
+| N5 | the Account page, the credits card's footer at no credits (`AccountSubscriptionSection.jsx`) | Turn this town's data into table-ready prose. | Turn a settlement's data into table-ready prose. |
+| N6 | the Library, under "New campaign" (`SettlementsPanel.jsx`) | Group towns into one world. | Group settlements into one world. |
+| A19 | the Surveyor's Build stage, the button (`ConstructionPanel.jsx`) | Generate & compare; while it works, Generating… | Forge and compare; while it works, Forging… |
+| A20 | the Surveyor's Build stage, the commit button, settlement scope | Create the settlement | Save the settlement |
+| A21 | the note after A20 saves | Created as a draft save in your library. | Saved to your Library as a draft. (as amended: "as a draft" stays) |
+
+PINS, MOVED WITH THEIR LINES AND NOTHING ELSE: `tests/copy/wordsBuildC.pins.test.js` (six ROWS, A19 in two);
+`tests/components/accountRuled8Reads.test.jsx` (N5, two asserts); `tests/components/libraryNoAdvanceCopy.test.jsx` (N6);
+`tests/components/surveyorConstructionPanel.test.jsx` (A19's button name in three tests, A20's, A21's note read whole).
+RED FIRST (the moved pins against the old source): 12 red of 180, exactly the moved pins (6 rows, 2 N5, 1 N6, 3 of the
+Surveyor's file). GREEN AFTER (the lane's gates, below).
+THE REGISTER (T-31): the door's `--check` after the change: fresh 3, stale 1. `--shrink` removed the one stale row
+(ConstructionPanel `house: library` 6f68372971ffaad1, A21's old line). Banked BY HAND by the lane's tool:
+
+| Case | File | Thing | Old hash | New hash | The sentence (row) |
+|---|---|---|---|---|---|
+| (ii) | src/components/surveyor/ConstructionPanel.jsx | house: library | 6f68372971ffaad1 (shrunk) | cc9d4df179c1b3ac | A21 ("Saved to your Library as a draft.") |
+| (iii) | src/components/surveyor/ConstructionPanel.jsx | smith | new | 43af114b270a1472 | A19 ("Forge and compare"; "Forging…" is under the three-word floor) |
+
+`HAND_BANKED` lists both. After: `--check` fresh 1 (the base's PlaceInRegionCard line, leaves with the join), stale 0,
+banked 4,631.
+THE GATES, tip against the base worktree at a91e69a1f9, same files (`tests/copy` whole, copyKeyResolution, samenessCensus,
+errorCopyBaseline, prerenderRoutes, metaShell, sitemap, the presumed-things walker, the style law's walker): tip 1 red of
+496, base 1 red of 490 (the six new pin rows), the same one: the walker's arm 1, PlaceInRegionCard.
+A BASE'S RED NAMED, NOT CHASED: `tests/components/surveyorConstructionPanel.test.jsx` "lists comparator deviations ..."
+and "a revise pass is DELTA-ONLY ..." red at the base with the old words (2 of 5, `construct-deviations` never renders);
+the same two at the tip. Under a loaded parallel run its third ("commits a settlement ...") times out the same way; alone
+it is green.

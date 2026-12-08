@@ -133,7 +133,7 @@ export default function AccountSubscriptionSection({
               borderTop: '1px solid rgba(124,58,237,0.25)',
               fontSize: proseFontSize(FS.xs, mobile), color: swatch['#3A2F18'], lineHeight: 1.5,
             }}>
-              <b style={{ color: swatch['#7C3AED'] }}>Try Narrate.</b> Turn this town's data
+              <b style={{ color: swatch['#7C3AED'] }}>Try Narrate.</b> Turn a settlement's data
               into table-ready prose.
               {freeNarrationUnused && <>{' '}<span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span></>}
             </div>

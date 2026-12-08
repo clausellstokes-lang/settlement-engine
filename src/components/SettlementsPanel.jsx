@@ -816,7 +816,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           ) : (
             <div style={{ display:'flex', flexDirection:'column', gap:2 }}>
               <Button variant="secondary" size="sm" onClick={() => setShowNewCampaign(true)} icon={<FolderPlus size={14}/>} style={{ alignSelf:'flex-start' }}>New campaign</Button>
-              <span style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, fontFamily:sans }}>Group towns into one world.</span>
+              <span style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, fontFamily:sans }}>Group settlements into one world.</span>
             </div>
           )}
         </div>

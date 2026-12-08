@@ -189,6 +189,13 @@ export const ROWS = [
   ['RULED-8', 'SO1', 'src/components/AccountPage.jsx', '          Sign Out\n', '          Sign out\n'],
   ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', "preferences: 'Product Preferences',", "preferences: 'Email preferences',"],
   ['RULED-8', 'AK1', 'src/components/AccountPage.jsx', "ai: 'AI provider & keys',", "ai: 'AI provider and keys',\n};"],
+  // RULED-10: one verb and one name (this lane's rows, section 8).
+  ['RULED-10', 'N5', 'src/components/account/AccountSubscriptionSection.jsx', "Turn this town's data", "Try Narrate.</b> Turn a settlement's data\n              into table-ready prose."],
+  ['RULED-10', 'N6', 'src/components/SettlementsPanel.jsx', 'Group towns into one world.', '>Group settlements into one world.</span>'],
+  ['RULED-10', 'A19', 'src/components/surveyor/ConstructionPanel.jsx', "'Generate & compare'", "{generating ? 'Forging…' : 'Forge and compare'}"],
+  ['RULED-10', 'A19', 'src/components/surveyor/ConstructionPanel.jsx', "'Generating…'", "{generating ? 'Forging…' : 'Forge and compare'}"],
+  ['RULED-10', 'A20', 'src/components/surveyor/ConstructionPanel.jsx', "'Create the settlement'", "{scope === 'realm' ? 'Place the realm' : 'Save the settlement'}"],
+  ['RULED-10', 'A21', 'src/components/surveyor/ConstructionPanel.jsx', "'Created as a draft save in your library.'", "detail: saveId ? 'Saved to your Library as a draft.' : 'Could not save the settlement.'"],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
@@ -212,7 +219,7 @@ describe('WORDS-BUILD C: every ruled row it built stands in the source', () => {
  * file and the hash of each row. The register's rows under that reason, in the files this list names, equal the list.
  * `after-base: words-2026-12`: a ruled rewording naming the same thing as its shrunk row (file, thing, old hash, new
  * hash in STATE-C.md). `after-base: site-library-2026-12`: a line that names the site's own Library page.
- * `after-base: site-verb-2026-12`: a line of the site's chrome that uses the site's verb "forge" (none banked here).
+ * `after-base: site-verb-2026-12`: a line of the site's chrome that uses the site's verb "forge" (RULED-10 A19).
  * @type {Record<string, Array<[file: string, thing: string, hash: string]>>}
  */
 export const HAND_BANKED = {
@@ -223,13 +230,17 @@ export const HAND_BANKED = {
     ['src/components/screen/DmScreen.jsx', 'house: library', '6b4073c49958532e'],
     ['src/components/settlements/CampaignFolder.jsx', 'house: library', 'fe1ffd9e6115b12f'],
     ['src/components/settlements/DestroySettlementControl.jsx', 'house: library', '78021194a1fc27e8'],
+    // RULED-10 A21: the old row 6f68372971ffaad1 ("... draft save in your library.") left by --shrink.
+    ['src/components/surveyor/ConstructionPanel.jsx', 'house: library', 'cc9d4df179c1b3ac'],
   ],
   'after-base: words-2026-12': [
     // P13 (by message): re-keyed by identity from 1011d9def0e473a6; P12's row 3317f0f84e18e01b left with no successor
     // (its new title, "Market research", is under the walker's three-word floor and is not read).
     ['src/components/PrivacySettings.jsx', 'market', '8275a63547c9e66d'],
   ],
-  'after-base: site-verb-2026-12': [],
+  'after-base: site-verb-2026-12': [
+    ['src/components/surveyor/ConstructionPanel.jsx', 'smith', '43af114b270a1472'],
+  ],
 };
 
 describe('WORDS-BUILD C: the walker rows it banked by hand are exactly its list', () => {

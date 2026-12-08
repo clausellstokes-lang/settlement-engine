@@ -56,7 +56,7 @@ describe('SB4: the credits card footer', () => {
     const { container } = renderCard();
     await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
-    expect(container.textContent).toContain("Turn this town's data");
+    expect(container.textContent).toContain("Turn a settlement's data");
     expect(screen.queryByText(CLAUSE)).toBeNull();
   });
 
@@ -65,7 +65,7 @@ describe('SB4: the credits card footer', () => {
     const { container } = renderCard();
     await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
-    expect(container.textContent).toContain("Turn this town's data");
+    expect(container.textContent).toContain("Turn a settlement's data");
     expect(screen.queryByText(CLAUSE)).toBeNull();
   });
 });
