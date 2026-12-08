@@ -487,3 +487,54 @@ linked; `proofPages.mjs build --tree <tree> --work <dir>` for base and tip (abou
 an SPA fallback.
 
 SITE-PAGE SIGNIN STOP <(2), the scroll share at 1440>
+
+## SITE-PAGE SIGNIN 4
+
+`git rev-parse HEAD` at seating: **`4fa3f41cba736dac3f27fa7b061335e15db556c7`** (the expected tip `4fa3f41cb`; this checkout
+stood at `3cc1b2db4` and was brought forward to it). Seat: SITE-PAGE SIGNIN 4, the seventeenth chair's builder, this lane's
+one writer, from 2026-12-08 22:42 UTC. Base of every "before": `15a9dfd50b` (`../base`, `node_modules` linked).
+
+### THE CHAIR'S RULINGS FOR THIS SEAT (2026-12-08 22:42 UTC, recorded whole in substance)
+
+(A) THE SCROLL PROOF, RE-RULED (replaces every earlier wording, for this lane and every lane after it): one question, does the
+rebuilt page paint a scrolled frame slower than a page already accepted? ONE sitting, the page and the two references (/terms
+and /pricing as they stand in the tree) run turn about, at least three runs each; three readings, each with its counts:
+(i) raster ms a frame: the page's worst run no more than a quarter above the worse reference's; (ii) the rest of a pass
+(frames after the fourth of each pass): the page's dropped share on its worst run no more than the worse reference's on its
+worst run; where one dropped frame alone is above that share, it passes with at most one dropped on its worst run and none
+on its middle run; (iii) the start of a pass (the first four frames of each pass): the page drops no more a pass on its
+middle run than the worse reference on its middle run. A failing reading is a finding: one fresh sitting of ten runs a row,
+the figures to the chair; it holds the CLOSE, not the building. No seat changes the tool's counting.
+(B) The shell's "↓" on Sign in with the refusal showing at a desk is ACCEPTED as it is; the padding cut is not ordered; it
+goes to the owner in one line; nothing is built for it.
+
+### (1) THE SCROLL PROOF BY RULING (A), AT 1440 AND 390: ALL THREE READINGS PASS AT BOTH WIDTHS
+
+THE TOOL THAT NAMES EACH DROPPED FRAME: `site-ground/tools/scrollFrames.mjs` (new, beside `scrollCost.mjs`; SIGNIN 3's copy
+was never committed, so written again). It counts nothing new: the same slowing (4 times), the same scroll (30 px a frame,
+three passes), the same mark (an interval over 25 ms), the same trace; it only also gives each pass's frame count and the
+place of each drop (`p<pass from 0>f<frame from 1>:<ms>`), and the head (frames 1 to 4 of each pass) and rest apart. The
+readings: `tools/scrollReadings.mjs <sitting.jsonl>`. The sitting's lines: `scroll/sitting-4-1.jsonl`.
+
+THE SITTING (one, 2026-12-08 22:47 to 22:50 UTC; configured builds of the base `15a9dfd50b` and the tip `4fa3f41cb`, served
+locally; rows turn about in the order base /signin, tip /signin, tip /terms, tip /pricing; 3 runs each; nothing else running).
+| width | row | runs: rest dropped/frames; head dropped/frames; raster ms a frame | frames a run |
+|---|---|---|---|
+| 1440 | base /signin | 0/6, 0/12, 10.63; 0/6, 0/12, 10.64; 0/6, 0/12, 10.85 | 18 |
+| 1440 | tip /signin | 0/24, 0/12, 15.07; 0/24, 0/12, 18.98; 0/24, 0/12, 17.70 | 36 |
+| 1440 | /terms | 1/357, 2/12, 17.14; 0/357, 2/12, 18.09; 0/357, 3/12, 18.00 | 369 |
+| 1440 | /pricing | 3/261, 2/12, 14.96; 2/261, 1/12, 15.35; 2/261, 3/12, 16.77 | 273 |
+| 390 | base /signin | 0/30, 0/12, 3.52; 0/30, 0/12, 4.57; 0/30, 0/12, 4.13 | 42 |
+| 390 | tip /signin | 0/42, 0/12, 0.30; 0/42, 0/12, 0.27; 0/42, 0/12, 0.28 | 54 |
+| 390 | /terms | 0/498, 2/12, 1.56; 0/498, 2/12, 1.68; 0/498, 2/12, 1.72 | 510 |
+| 390 | /pricing | 2/495, 1/12, 5.25; 1/495, 1/12, 5.31; 0/495, 0/12, 5.36 | 507 |
+
+THE THREE READINGS ON THE TIP'S /signin:
+| width | (i) raster a frame, worst run | (ii) rest of a pass, worst run | (iii) start of a pass, middle run |
+|---|---|---|---|
+| 1440 | 18.98 ms against the worse reference's 18.09 (limit 22.61): PASS | 0 of 24 (one frame would be 0.042, above /pricing's 3/261 = 0.0115, so the few-frames arm: worst 0, middle 0): PASS | 0.00 a pass against /terms' 0.67 (2 of 12): PASS |
+| 390 | 0.30 ms against 5.36 (limit 6.70): PASS | 0 of 42 (few-frames arm against /pricing's 2/495 = 0.0040: worst 0, middle 0): PASS | 0.00 a pass against 0.67: PASS |
+The base's /signin passes all three too (1440: 10.85 ms, 0 of 6, 0.00; 390: 4.57 ms, 0 of 30, 0.00). Where the references drop
+(by name): at the start of a pass (/terms p0f4 in every run at 1440, p1f2 in every run at 390) and a few in the rest
+(/pricing p0f10, p0f46, p1f17, p1f18, p1f41, p2f80 at 1440). The tip's Sign in dropped no frame in any run at either width.
+ALL THREE READINGS PASS AT 1440 AND AT 390: the scroll proof holds nothing back.
