@@ -207,8 +207,9 @@ async function refusals() {
     ['version 409', { body: { seed: 'r8', config: {}, engineVersion: '0000000000000000' } }],
     ['superseded 401 (premium)', { who: 'premium', body: { seed: 'r9', config: {} }, before: async () => control(`/__standin/supersede?user=${sup}&sid=another-device`) }],
     ['inactive 403', { who: 'inactive', body: { seed: 'r10', config: {} } }],
-    ['generator 422 (regen on an empty settlement)', { body: { op: 'regenSection', section: 'npcs', settlement: {}, config: {}, seed: 'r11' } }],
-    ['limiter error 429 (fail closed)', { body: { seed: 'r12', config: {} }, before: async () => control('/__standin/limiter-fault?times=1') }],
+    ['generator 422 (an object settType)', { body: { seed: 'r11', config: { settType: {} } } }],
+    ['limiter error 429 (fail closed; the dial errs, the gate answers)', { body: { seed: 'r12', config: {} }, before: async () => control('/__standin/limiter-fault?times=1') }],
+    ['limiter error 429 (fail closed; the dial and the gate both err)', { body: { seed: 'r13', config: {} }, before: async () => control('/__standin/limiter-fault?times=2') }],
   ];
   let a = 40;
   for (const [label, k] of kinds) {

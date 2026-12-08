@@ -85,6 +85,29 @@ Counts: 13 limit scenarios over HTTP (about 1,000 calls), 4 browser flows at the
 derive-path surfaces (the Surveyor's preview and the re-derivation are not reached on an open page: ENGINE CHECK 2's
 F14, F15); a 429 says one sentence whichever window refused (the reply carries no window; READ, `engineRemote.js` 228).
 
+## STATE 2 (written 2026-12-08 19:26 UTC): clause (ii)
+
+### CLAUSE (ii): AMEND, the particulars by message (CONFIRMED)
+"A caller with no account is limited by one bucket per address, read only from the platform's own header, and a header
+the caller sends does not move it." WHAT STANDS IN FOR THE PLATFORM: over HTTP, the stand-in sets `cf-connecting-ip`
+from the socket and drops the caller's own; in the direct runs, nothing: each request carries exactly the headers given,
+so the handler's own reading is what is measured. As worded, the clause holds in every run below. The AMEND is one
+particular, sent to the chair by message (rule 13): the guarantee needs one more line, as a guarantee, before it holds
+for a caller with no account as the owner's order means it (W-133: "serves a visitor within its limits").
+| Run | Figures |
+|---|---|
+| HTTP `two-addrs` | a visitor from two addresses: 6 + 429 at each (two buckets) |
+| HTTP `caller-headers` | one source, 7 calls, each sending its own `cf-connecting-ip`, `x-forwarded-for`, `x-real-ip`, `true-client-ip`, `forwarded`, `x-client-ip`, `x-envoy-external-address`, `fly-client-ip`, a junk Bearer and a junk `apikey`, all varied per call: 6 served, the 7th 429; ONE identity in the minute, day and refusal-gate keys (`ip:<16 hex>`) |
+| direct, no edge header, `x-forwarded-for` varied (7 calls) | 6 + 429; one bucket, the literal shared `ip:0.0.0.0` |
+| direct, no edge header, `x-real-ip` varied | the same |
+| direct, a malformed edge header varied over 7 shapes | the same shared bucket |
+| direct, one edge address, eight other headers varied (a junk Bearer and the user agent among them) | 6 + 429; one keyed bucket |
+| direct, one IPv6 edge address | 6 + 429; one keyed bucket |
+| every limiter key and every cost-log row of the read | no address in any (2,649 cost-log rows; keys `ip:<16 hex>` or `ip:0.0.0.0`) |
+Commands: `node tools/limits.mjs <seed> two-addrs caller-headers`; `node tools/direct.mjs ../merged address`.
+One run stays in scratch, by rule 13; its figures went by message.
+
 ## Log
 - 19:03 UTC seat started; 19:10 the scratch merge (two ruled conflicts, tree 735d87ec35); 19:12 stand-in up;
-  19:13-19:14 the HTTP runs; 19:15-19:20 the browser runs; 19:22 STATE 1 (clause (i)).
+  19:13-19:14 the HTTP runs; 19:15-19:20 the browser runs; 19:22 STATE 1 (clause (i)), pushed (1fbf4d7bca, 19:26; the hook's three lane gates green).
+- 19:15-19:25 the direct runs and the refusal costs (clauses (ii) to (v)); 19:26 STATE 2 (clause (ii)).
