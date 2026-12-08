@@ -21,7 +21,15 @@ Guards (header): "THE READER-WITH-NO-WRITER RATCHET": no reader asks a record fo
 | inventory `src/store/settlementContentRuntime.js` / `useCustomContent on config` | 1 | 2 |
 | register `reads` (A1/A7) | 2197 | 2198 |
 
-RE-RECORDED: nothing (the governed `--write` refuses a raise by its own rule). For the owner at the final tree. Seen, not built: reading the switch once into a local before L39 and using it at both sites returns the figure to 1 with no change of behaviour; that is a code edit in `src/store`, not mine to make under a FIGURE.
+RE-RECORDED: nothing (the governed `--write` refuses a raise by its own rule). Seen, not built: reading the switch once into a local before L39 and using it at both sites returns the figure to 1 with no change of behaviour; that is a code edit in `src/store`, not mine to make under a FIGURE.
+
+(d) THE CHAIR'S RULING (22:00Z): build the cure seen. BUILT at `eff06c6fc`: in `src/store/settlementContentRuntime.js` the switch is read once into `const enabled` before the draw-closed arm, and both answers use it (3 lines in, 2 out). The frozen ceiling and the register are untouched; the live figures return to them.
+- Red arm, the walker alone: 2 failed | 45 passed (47) at be48e037e3; 47 passed (47) after the cure.
+- Plant: the second read put back at the draw-closed arm reds it, 2 failed | 45 passed, the same two assertions (`violations: 1`; `reads: 2198`); the file restored byte for byte (`cmp`).
+- No behaviour changes, by the doors' tests that read this switch, alone by name, before and after alike: `tests/store/customContentDrawRuntime.test.js` 4/4, `tests/store/customContentDrawRemote.test.js` 4/4, `tests/store/customContentTunablesRuntime.test.js` 5/5, `tests/lib/engineRemoteTransport.test.js` 20/20, `tests/components/customContentDrawConfigSwitch.test.jsx` 2/2 (35 of 35 both times).
+- Every other test that reads the file, after: `customRegistryLazy` 11/11, `generationWorkerLazy` 11/11, `customContentReaders.walker` 5/5, `engineRemoteStorePreflight` 7/7, `institutionDescChurchTwins` 4/4, `chainNeedCultureWord` 2/2, `troubleLawWeights` 18/18, `headlinesStanding.walker` 24/24. Red alike at HEAD 5bd822d0c without the cure (scratch worktree), the same titles, so not this cure's: `tests/build/engineBundleReplay.test.js` 3 of 7 and `tests/build/engineServiceStoreParity.test.js` 4 of 4 (the committed edge bundle against the join's engine; no bundle rebuilt).
+- `eslint` on the file: exit 0.
+WITH THIS CURE NO FIGURE GOES TO THE OWNER FOR THIS RED.
 
 ## (2) `tests/components/dossierPhoneFloorAllViews.test.jsx`
 
@@ -58,14 +66,27 @@ Guards (header): "A PLAYERS' PAGE WHOSE INCOME OR POWERS ARE SILENT STILL RENDER
 4. Why only non-criminal income rows: a criminal income row leaves the players' page before the shares are taken (`galleryVeil.js` L361), so a plant on such a row silences nothing.
 5. What it would take: re-cast the two plants to a figure the amended rule cannot read (not a finite number at least 0); the guarantee, the tabs and the four checks stay as they are. No edit made; for the chair's ruling.
 
-## THE TABLE
+(d) THE CHAIR'S RULING (22:00Z): re-cast the two plants. BUILT at `530c7d3f0` (`tests/components/silentFamilyRenders.test.jsx`, for a reader seat):
+
+| | plant before | plant after |
+|---|---|---|
+| income | every income row: `r.percentage += 0.5` | every income row the players' page prints (`r.isCriminal !== true`): `r.percentage = Number.NaN` |
+| powers | every power: `f.power += 0.5` | every power: `f.power = Number.NaN` |
+
+The guarantee, the premise check (`expect(silent, name).toEqual([])`), the 18 tabs and the four checks (NaN, undefined, a bare %, 0 percent, and the aria labels) are word for word as they were; a three-line comment above the plants says what they write and which rows.
+- Red at be48e037e3 (1 failed); after, alone: 1 passed (1).
+- The criminal row, measured (a scratch copy, deleted): the fixture town has 1 criminal income row of 12; a NaN plant on that row alone leaves 11 rows printed (`expected [ ...(11) ] to deeply equal []`). It leaves the players' page before the shares are taken (`src/domain/display/galleryVeil.js` L361), so a plant there silences nothing.
+- Plant, the test live: `printedFigures.js :: rowsWithShares` made to return an unreadable family's rows instead of `[]` reds it (1 failed, `income silent: expected [ ...(11) ] to deeply equal []`); restored byte for byte (`cmp`).
+- No test reads the file by name. `tests/lint/negativeAssertionAnchor.walker.test.js` after: 1 failed | 8 passed (9), the same six files JOINER 12 named (`washOutlines`, `accountMenuRows`, `accountSeatTransferPanelSilent`, `copy`, `phantomQuota`, `rootCardProduction`); this file not among them.
+
+## THE TABLE (after the chair's rulings of 22:00Z)
 
 | test | what it guards (its header) | red since | laid |
 |---|---|---|---|
-| `tests/lint/observedShapeReaders.walker.test.js` (2 of 47) | THE READER-WITH-NO-WRITER RATCHET: no read of a key no writer produces; the frozen inventory only shrinks | `7a0b0c124a` DOORS STOP Part 2, lane/doors-draw-2026-12-06, joined at `009560097`: CONFIRMED (parent `68f5c4e8a9` green 47 of 47) | FIGURE: `useCustomContent on config` in `src/store/settlementContentRuntime.js` 1 beside 2; register reads 2197 beside 2198 (the key has a writer, `ConfigurationPanel.jsx:305`) |
-| `tests/components/dossierPhoneFloorAllViews.test.jsx` (2 of 2) | THE PHONE PROSE FLOOR, ACROSS THE WHOLE DOSSIER: every read line clears 14px prose / 12px chrome at 375px, each view pinned at both widths | `6761973cb9` figures: the words beside a players' page's shares, lane/figures-2026-12-05, joined at `41fc12c4b`: CONFIRMED by bisect and by run (parent `aacdaf11cc` green 2 of 2) | FIGURE: `Systems/Power` phone prose 32 beside 33, desktop measured 33 beside 34; the new line at the floor (sub12 0, sub14 0) |
-| `tests/components/silentFamilyRenders.test.jsx` (1 of 1) | A PLAYERS' PAGE WHOSE INCOME OR POWERS ARE SILENT STILL RENDERS, with no NaN, undefined, bare % or "0 percent" | `4f7e366395` figures: a roster with a fractional figure still prints (the AMEND), lane/figures-2026-12-05, joined at `041edb4d0`: CONFIRMED (parent `acb416271` green 1 of 1) | THE TEST'S OWN FAULT: its +0.5 plant no longer silences a family under the ruled AMEND; the guarantee holds under a NaN plant (scratch, 1 of 1 green); re-casting the plants waits on the chair's ruling |
+| `tests/lint/observedShapeReaders.walker.test.js` (2 of 47) | THE READER-WITH-NO-WRITER RATCHET: no read of a key no writer produces; the frozen inventory only shrinks | `7a0b0c124a` DOORS STOP Part 2, lane/doors-draw-2026-12-06, joined at `009560097`: CONFIRMED (parent `68f5c4e8a9` green 47 of 47) | Read as a FIGURE (1 beside 2; 2197 beside 2198); by the chair's ruling CURED at `eff06c6fc` (the switch read once): 47 of 47. NO FIGURE GOES TO THE OWNER |
+| `tests/components/dossierPhoneFloorAllViews.test.jsx` (2 of 2) | THE PHONE PROSE FLOOR, ACROSS THE WHOLE DOSSIER: every read line clears 14px prose / 12px chrome at 375px, each view pinned at both widths | `6761973cb9` figures: the words beside a players' page's shares, lane/figures-2026-12-05, joined at `41fc12c4b`: CONFIRMED by bisect and by run (parent `aacdaf11cc` green 2 of 2) | FIGURE, for the owner at the final tree: `Systems/Power` phone prose 32 beside 33, desktop measured 33 beside 34; the new line at the floor (sub12 0, sub14 0). Nothing built |
+| `tests/components/silentFamilyRenders.test.jsx` (1 of 1) | A PLAYERS' PAGE WHOSE INCOME OR POWERS ARE SILENT STILL RENDERS, with no NaN, undefined, bare % or "0 percent" | `4f7e366395` figures: a roster with a fractional figure still prints (the AMEND), lane/figures-2026-12-05, joined at `041edb4d0`: CONFIRMED (parent `acb416271` green 1 of 1) | THE TEST'S OWN FAULT; by the chair's ruling the plants RE-CAST at `530c7d3f0` (NaN, on the rows the page prints): 1 of 1; guarantee word for word |
 
-No cure was written; no test, count, register or product file was changed. Three FIGURE rows go to the owner at the final tree; one test's plant goes to the chair.
+One FIGURE goes to the owner at the final tree (the phone floor's two rows). Two commits built: `eff06c6fc` (the cure, `src/store`), `530c7d3f0` (the plants, the test).
 
-JOIN-REDS 1 READ be48e037e3
+JOIN-REDS 1 BUILT 530c7d3f0
