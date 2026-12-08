@@ -915,3 +915,40 @@ Next: step 3 (plates in hairline frames; `tests/design/deepCraftKillList.test.js
 `grep -n "borderRadius\|boxShadow\|PANEL_BG =" src/components/home/LandingBelowFold.jsx src/components/home/LandingArtifacts.jsx` gives every site. At b721dfb55: `LandingBelowFold.jsx` :80 `PANEL_BG` translucent, :85 `panelStyle` (R.lg, ELEV[1]), :113/:115 waypoint dot (radius.button, ELEV[1]), :123 and :131 waypoint pills (radius.button), :341 gallery tile (`cardStyle` plus ELEV[1]), :350 tile tier tag (R.sm, rgba ground), :468 the tier strip's cards (R.lg, translucent on the dark closer: ruling 5, paper plates as the sample drew them; `tests/components/sellingDoors.test.jsx` reads the closer's mark colour rgb(217, 181, 102) and line text: run it by name before and after, with `tests/components/doorSites.walker.test.js` and its count of sites). `LandingArtifacts.jsx` :114 `cardStyle` (exported; R.lg, ELEV[2]), :131 Chip (R.sm), :229 the tab underline (an inset rule, not a shadow of a plate: keep), :245 and :529 inner rows (R.md), :267 Save chip (R.lg), :341 and :352 voice cards (R.lg, ELEV[1]), :462 the realm clock box (R.lg, ELEV[2]), :473 "Advance time" (step 4 owns its face), :488/:489 map pins (dots on the map), :495/:496 and :504 map labels (R.sm, ELEV[1]), :540 relationship chips (radius.button). Read the sample's `extra.css` section 2 (`git show origin/lane/chair-2026-11-08:docs/chair/2026-12-05/sixteenth/site-look-research/samples/landing/extra.css`) for which of the dots and pins it squared. Edit IN PLACE, one line for one line, so `tests/lint/.prose-numerics-baseline.json`'s pin of `LandingArtifacts.jsx` line 241 holds. Then run `sh scripts/gate-tail.sh npx vitest run tests/design/deepCraftKillList.test.js`: it reports each measured count; lower the ceilings (base borderRadius 82, boxShadow 59, rgbaLiterals 157, tintedCallouts 160, at its :302-308) to the measured counts in the same commit, base, tip and difference said here for the joiner. Guard: a new arm in `tests/ui/homeLanding.test.jsx` (no element of the below-fold outside a button carries a radius or a shadow), red on b721dfb55 first.
 
 SITE-PAGE LANDING 2 STOP step 3 (step 2 built and pushed; steps 3 to 7, the pictures, rulings 4 and 1, the commons and the proofs remain, in the prompt's order)
+
+---
+
+## SITE-PAGE LANDING 3
+
+`git rev-parse HEAD` at seating: 6fbd84e61410103f7d9a9da008f5655a46226c50 (the local checkout was at 6c450fa070 and was fast-forwarded to the lane tip). The seat builds steps 3 to 6, then the pictures (alone), then step 7, ruling 4 (the phone link's tap target), ruling 1 (the film's double fetch), and last the commons through the shared cards if the join holds them. Every run through `sh scripts/gate-tail.sh` or to a file, tests by name.
+
+### The reds that stand on the lane's base and are not this seat's
+
+Run at 6fbd84e61 in a separate worktree (`/home/user/base-tree`): `tests/lint/proseNumerics.test.js` red (rows of `OutputContainer.jsx` and `LivingWorldTab.jsx` moved 160 to 166 and 188 to 190; no landing row), and `tests/build/landingFixtureForgeRoad.test.js` arms (a) and (b) red (the fixture town's forge has 39 keys against the store's 40). Both red identically on the tip; the landing pin of `LandingArtifacts.jsx` line 241 (`{town.pressure}`) holds on the tip.
+
+### Step 3, THE PLATES (built)
+
+What: the journey's panels (the forge and realm text plates) on opaque paper (`CARD` #FFFBF5) in the hairline frame, no radius, no shadow; every artifact card (`cardStyle`, the voice cards, the realm clock box, the inner rows, the save chip, the "Advance time" span) square and without a lift; the chips (`Chip`) and the relationship chips square; the waypoint's road segment a plain rule (hairline on cream, parchment on the dark closer), its dot square, its pills square on paper in the hairline frame with body ink (the gold "Cartographer" pill included); the commons tiles without their lift, the tile's tier tag square; the realm map's labels and tags square, on paper, no lift (the map's own pins stay round dots, their lift gone); the tier strip on the closing painting paper plates in the hairline frame with ink type (name in ink, the badge's segments in the secondary ink, violet and gold kept in their ink tokens `SLATE_DEEP` and `GOLD_TXT`, body in body ink, the founder line in `GOLD_TXT`). The shared `StateBadge` and `Badge` (rounded, no style prop) are no longer used by the landing: `LandingArtifacts.jsx` draws the same words with the same role, name and title as square labels (`StateLabel`, `squareLabel`, at the end of the file so line 241 stays line 241). No shared primitive changed. No word changed.
+
+Guard: new describe in `tests/ui/homeLanding.test.jsx`, two arms (desk: no element of the five stops outside a button carries a radius or a shadow, the map's pins excepted as dots; the tier strip's plates are `rgb(255, 251, 245)` in `1px solid rgb(200, 184, 154)`). On 6fbd84e61: 2 red, 24 green. Tip: green. Plant (`cardStyle` given `borderRadius: 8`): 1 red; restored, sha256 equal (57e8e374bdd6af8e).
+
+Gates by name on the tip (15 files): `landingFixtureForgeRoad`, `landingNarrateRefusal`, `launchLock.libraryHeaderLanding`, `sellingDoors`, `landingClaimsParity`, `deepCraftKillList`, `launchPillHostWrap.walker`, `proseNumerics`, `refusalNoticeCoverage.walker`, `homeLanding`, `landingRealmMapOverlay`, `landingRealmTwins`, `doorSites.walker`, `publicChromeFloor.census`, `landingFooterMigration`: 160 of 163 green, the 3 red being the base's reds above. `doorSites.walker` green before and after (its count of sites unmoved: no door site added or removed).
+
+THE KILL LIST, lowered in the same commit (base, tip, difference, for the joiner):
+
+| Ceiling | Base | Tip | Difference |
+|---|---|---|---|
+| borderRadius | 82 | 64 | -18 |
+| boxShadow | 59 | 48 | -11 |
+| rgbaLiterals | 157 | 138 | -19 |
+| tintedCallouts | 160 | 158 | -2 |
+
+THE PIN RE-POINTED (for the reader seat; the guarantee word for word unchanged):
+
+| Pin | Guarantee (the test's name, unchanged) | Old | New |
+|---|---|---|---|
+| `tests/components/sellingDoors.test.jsx`, rows 40/41, arm "doors closed: marks at the waypoint, under the heading and on the closer line; See Cartographer withheld" | the closer line wears one mark, after the sentence that sells the closed things | `expect(line.style.color).toBe('rgb(217, 181, 102)')` (the mark's dark-ground gold, `GOLD_B`, on the translucent dark plate) | `toBe('rgb(92, 70, 27)')` (`GOLD_TXT_PAINTED`, the mark's own light-ground gold: the plate is paper now). The mark is the same two words, at the same place; `withTierMark` passes `ground="light"` |
+
+FOR THE OWNER (step 3): "The cards along the road are square with a thin brown line round them, no soft shadow, and solid paper behind their text. The small tags (Draft, Raw, Narrated, the population, the road's stop names) are square too. The three price cards at the bottom sit on paper with dark type instead of on the dark painting; the 'Under development' words on the Cartographer card are in the darker gold that reads on paper."
+
+First paint, old beside new: step 3 touches only `LandingBelowFold.jsx` and `LandingArtifacts.jsx`, both lazy (below the fold, desk only); measured on the build in the next push's table.

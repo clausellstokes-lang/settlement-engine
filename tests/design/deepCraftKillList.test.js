@@ -291,18 +291,24 @@ const CEILINGS = Object.freeze({
   // keep the same token radii they already had. The shrink-only rule reads a shrink as a
   // win to LOCK, so it is lowered here rather than left slack. boxShadow, rgbaLiterals
   // and tintedCallouts measured unchanged by the same act.
-  borderRadius: 82,     // the rounded-card tell — plates are rule-framed, not rounded
+  borderRadius: 64,     // the rounded-card tell — plates are rule-framed, not rounded
+                        // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
+                        // journey cards, chips, pills, labels and tier strip squared; win locked)
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 59,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 48,        // print has no z-axis — depth is ink, never elevation
+                        // (59->48, SITE-PAGE LANDING 3 step 3: the landing's plates lost their lifts)
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
-  rgbaLiterals: 157,    // off-palette translucent washes — ink tones come from the ramp
+  rgbaLiterals: 138,    // off-palette translucent washes — ink tones come from the ramp
+                        // (157->138, SITE-PAGE LANDING 3 step 3: the landing's panels, pills and
+                        // tier strip on opaque paper with ink type; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 160,  // the tinted callout box — replaced by rubric-headed clerk's notes
+  tintedCallouts: 158,  // the tinted callout box — replaced by rubric-headed clerk's notes
+                        // (160->158, SITE-PAGE LANDING 3 step 3: the landing's gold pill went to a hairline)
 });
 
 const PATTERNS = Object.freeze({

@@ -22,11 +22,11 @@ import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
-import { fontFamily, radius } from '../../design/tokens.js';
+import { fontFamily } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, MUTED, GOLD, GOLD_TXT, GOLD_BG,
-  PARCH, PARCH_100, BORDER,
-  FS, SP, R, ELEV, sans, serif_,
+  INK, SECOND, BODY, MUTED, GOLD, GOLD_TXT, SLATE_DEEP,
+  PARCH, PARCH_100, BORDER, CARD,
+  FS, SP, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
@@ -73,16 +73,18 @@ import {
 import { settlementCardImage, tierStockImage } from '../../domain/display/tierStockImage.js';
 
 const MONO = fontFamily.mono;
+// The house's secondary ink (#6B5340, src/styles/organicVars.css), for ink type on paper plates.
+const SECONDARY_INK = 'var(--oc-ink-secondary)';
 const CONTENT_MAX = 1080; // spec §4 content column
 
-// Cream parchment on a photographic hero (>0.88 alpha) — the panel that holds
-// text on the painted (01/04) sections so prose never sits on the painting (§5).
-const PANEL_BG = 'rgba(255,251,245,0.9)';
+// Opaque paper on a photographic hero: the plate that holds text on the painted
+// (01/04) sections so prose never sits on the painting (§5). Site-page landing step 3.
+const PANEL_BG = CARD;
 
 // ── Shared style fragments ───────────────────────────────────────────────────
 const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : FS['34'], fontWeight: 600, lineHeight: 1.15, color: INK });
 const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xl, lineHeight: 1.65, color: BODY };
-const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, borderRadius: R.lg, boxShadow: ELEV[1], padding: '28px 30px' };
+const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, padding: '28px 30px' };
 const capsLink = {
   fontFamily: sans, fontSize: FS.sm, fontWeight: 800, letterSpacing: '0.04em',
   textTransform: 'uppercase', color: GOLD_TXT,
@@ -105,30 +107,26 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }} aria-hidden="true">
       <div style={{
         width: 1, height: 56,
-        background: dark
-          ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))'
-          : 'linear-gradient(rgba(74,59,34,0), rgba(74,59,34,0.5))',
+        background: dark ? PARCH_100 : BORDER,
       }} />
       <div style={{
-        width: 11, height: 11, borderRadius: radius.button, background: GOLD,
-        border: dark ? '2px solid rgba(251,245,230,0.9)' : '2px solid rgba(255,251,245,1)',
-        boxShadow: ELEV[1], margin: `${SP.sm}px 0`,
+        width: 11, height: 11, background: GOLD,
+        border: `2px solid ${CARD}`,
+        margin: `${SP.sm}px 0`,
       }} />
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span style={{
           fontFamily: MONO, fontSize: FS.xs, letterSpacing: '0.12em', textTransform: 'uppercase',
-          color: dark ? 'rgba(244,234,208,0.85)' : SECOND,
-          background: dark ? 'transparent' : 'rgba(255,251,245,0.9)',
-          border: dark ? '1px solid rgba(244,234,208,0.35)' : `1px solid ${BORDER}`,
-          borderRadius: radius.button, padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
+          color: BODY, background: CARD, border: `1px solid ${BORDER}`,
+          padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
         }}>
           {pill}
         </span>
         {goldPill && (
           <span style={{
             fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em',
-            textTransform: 'uppercase', color: GOLD_TXT, background: GOLD_BG,
-            border: `1px solid ${GOLD}`, borderRadius: radius.button, padding: '4px 12px',
+            textTransform: 'uppercase', color: BODY, background: CARD,
+            border: `1px solid ${BORDER}`, padding: '4px 12px',
             whiteSpace: 'nowrap', lineHeight: 1.4,
           }}>
             {goldPill}
@@ -338,7 +336,7 @@ function GalleryCards({ onNavigate }) {
       gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
     }}>
       {real.map((tile) => (
-        <div key={tile.slug} style={{ ...cardStyle, boxShadow: ELEV[1], overflow: 'hidden' }}>
+        <div key={tile.slug} style={{ ...cardStyle, overflow: 'hidden' }}>
           <div style={{
             position: 'relative', height: 150,
             backgroundImage: `url('${settlementCardImage(tile.imageUrl, tile.tier) || tierStockImage('village')}')`,
@@ -347,7 +345,7 @@ function GalleryCards({ onNavigate }) {
             <span style={{
               position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
               letterSpacing: '0.05em', textTransform: 'uppercase', color: PARCH_100,
-              background: 'rgba(27,20,8,0.6)', borderRadius: R.sm, padding: '2px 8px',
+              background: 'rgba(27,20,8,0.6)', padding: '2px 8px',
             }}>{tile.tier}</span>
             <span style={{
               position: 'absolute', left: 0, right: 0, bottom: 0, padding: '26px 14px 10px',
@@ -400,7 +398,7 @@ function FounderSeatLine() {
   return (
     <div style={{
       marginTop: SP.sm, fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
-      letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(224,192,128,1)',
+      letterSpacing: '0.06em', textTransform: 'uppercase', color: GOLD_TXT,
     }}>
       {typeof remaining === 'number'
         ? `${cap - remaining} of ${cap} chairs held`
@@ -432,7 +430,7 @@ function withTierMark(name, body) {
   return (
     <>
       {body.slice(0, cut)}
-      <UnderDevelopmentMark doors={REALM_STOP_DOORS} ground="dark" />
+      <UnderDevelopmentMark doors={REALM_STOP_DOORS} ground="light" />
       {body.slice(cut)}
     </>
   );
@@ -459,16 +457,12 @@ function TierStrip() {
     }}>
       {tiers.map((tier) => (
         <div key={tier.name} style={{
-          background: tier.aiWall ? 'rgba(123,79,207,0.10)' : 'rgba(251,245,230,0.08)',
-          // Surveyor is walled in the violet AI channel (ruling #3); Cartographer
-          // keeps the gold accent; the rest read as quiet parchment.
-          border: tier.aiWall ? '1px solid rgba(123,79,207,0.5)'
-            : tier.accent ? '1px solid rgba(224,192,128,0.55)'
-            : '1px solid rgba(244,234,208,0.25)',
-          borderRadius: R.lg, padding: '18px 20px',
+          // Paper plates in a hairline frame with ink type on the closing painting (site-page
+          // landing step 3, ruling 5): Surveyor's violet and Cartographer's gold stay in the badge's ink.
+          background: CARD, border: `1px solid ${BORDER}`, padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: PARCH }}>{tier.name}</span>
+            <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: INK }}>{tier.name}</span>
             {/* Per-segment badge colour: the AI-channel band renders violet; a
                 'Premium' segment always renders gold; everything else follows
                 the tier's accent. Founder reads "By invitation" and is therefore
@@ -478,15 +472,15 @@ function TierStrip() {
             }}>
               {String(tier.badge).split(' · ').map((seg, i) => (
                 <span key={seg}>
-                  {i > 0 && <span style={{ color: 'rgba(244,234,208,0.7)' }}>{' · '}</span>}
-                  <span style={{ color: tier.aiWall ? 'rgba(180,150,235,1)'
-                    : (tier.accent || /^premium$/i.test(seg)) ? 'rgba(224,192,128,1)'
-                    : 'rgba(244,234,208,0.7)' }}>{seg}</span>
+                  {i > 0 && <span style={{ color: SECONDARY_INK }}>{' · '}</span>}
+                  <span style={{ color: tier.aiWall ? SLATE_DEEP
+                    : (tier.accent || /^premium$/i.test(seg)) ? GOLD_TXT
+                    : SECONDARY_INK }}>{seg}</span>
                 </span>
               ))}
             </span>
           </div>
-          <div style={{ fontFamily: sans, fontSize: FS.md, fontWeight: 600, lineHeight: 1.55, color: 'rgba(251,245,230,0.85)' }}>
+          <div style={{ fontFamily: sans, fontSize: FS.md, fontWeight: 600, lineHeight: 1.55, color: BODY }}>
             {withTierMark(tier.name, fillTierBody(tier.body))}
           </div>
           {tier.seatLive && <FounderSeatLine />}

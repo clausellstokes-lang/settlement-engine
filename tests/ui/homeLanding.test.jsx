@@ -591,3 +591,32 @@ describe('HomeLanding: the pointer to prices sits beside the free line (site-pag
     });
   }
 });
+
+describe('HomeLanding: the journey is square plates in hairline frames (site-page landing step 3, 2026-12-08)', () => {
+  const STOPS = '#forge, #voice, #realm, #commons, #closer';
+  const inButton = (el) => Boolean(el.closest('button'));
+  // The realm map's own pins are dots on the map plate: round by what they mark.
+  const isMapDot = (el) => el.parentElement?.hasAttribute('data-realm-pin') && el.style.width === '10px';
+  const rounded = (el) => el.style.borderRadius && !/^0(px)?$/.test(el.style.borderRadius);
+  const shadowed = (el) => el.style.boxShadow && el.style.boxShadow !== 'none';
+  test('desk: no element of the road outside a button carries a radius or a shadow', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const els = [...container.querySelectorAll(STOPS)].flatMap((s) => [s, ...s.querySelectorAll('*')]);
+    expect(els.length).toBeGreaterThan(100);
+    const offenders = els.filter((el) => !inButton(el) && ((rounded(el) && !isMapDot(el)) || shadowed(el)))
+      .map((el) => `${el.tagName} ${el.style.borderRadius || ''} ${el.style.boxShadow || ''} "${el.textContent.slice(0, 30)}"`);
+    expect(offenders).toEqual([]);
+  });
+  test('desk: the tier strip on the closing painting sits on paper plates in a hairline frame', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const names = (tl('closer.tiers') || []).map((t) => t.name);
+    const plates = [...container.querySelectorAll('#closer div')].filter((d) => names.some((n) => d.firstElementChild?.firstElementChild?.textContent === n));
+    expect(plates.length).toBeGreaterThan(0);
+    for (const plate of plates) {
+      expect(plate.style.background, plate.textContent.slice(0, 20)).toBe('rgb(255, 251, 245)');
+      expect(plate.style.border).toBe('1px solid rgb(200, 184, 154)');
+    }
+  });
+});
