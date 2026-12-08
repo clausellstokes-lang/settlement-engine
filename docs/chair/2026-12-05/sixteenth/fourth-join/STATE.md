@@ -876,3 +876,25 @@ LivingWorldTab rows among it); `sovereigntyLightingContract` count 4182 (named);
 (for a seat); `engineServiceStoreParity` 4 and `engineBundleReplay` 3 (the bundle rebuild). Cured on the join this seat: the anchor walker, the manifest's
 totality, `hallWordsPin`, `observedShapeReaders`, `silentFamilyRenders`. NOT TO MERGE YET (the chair, 22:31Z): no Create lane and no lane that lists a
 generation-flow page on the wash before the ground's next cure. Further units are a JOINER 14's, in this STATE's form.
+
+## JOINER 14 (the seventeenth chair's joiner seat; START-JOINER-9's rules, with the chair's prompt of 2026-12-08 ~23:10Z, which wins where they differ)
+
+Seated 2026-12-08 23:11 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (the container's stale local branch);
+fast-forwarded the same minute, tree clean, to the remote tip and the prompt's base **1c63d4508ca227acec7b22b364034687c0aba832**. Set up: `npm ci` (exit 0).
+Playwright 1.60.0 asks for browser revision 1223; two links in `/opt/pw-browsers` (`chromium-1223`, `chromium_headless_shell-1223` -> the 1243 builds),
+outside the tree, as the build reds' lane linked them. Units: (1) the build reds' lane at 206048295; then more by message. Runs by name only.
+
+### UNIT (1): THE BUILD REDS' LANE (the chair's prompt; written 23:14Z by date -u)
+| merge | lane @ sha | merge commit | conflicts | read at the merge |
+|---|---|---|---|---|
+| JOIN-REDS 4 (BUILT 057d844dc) | join-reds-build @ **206048295** (= its remote tip) | **8a11d9a605** | none; 3 files: `e2e/pinned-footer.spec.js`, `scripts/generate-landing-fixture.mjs`, its STATE | the named gates (one `sh scripts/gate-tail.sh` run, 23:12Z, 7 files 389 passed 2 skipped, exit 0); the census alone; the spec alone (23:13Z to 23:14Z) |
+- **`landingFixtureForgeRoad` 2 of 2, GREEN**: arm (a) (the tree's own dials) and arm (b) (LIT, every GENERATION_LAWS row) pass; the script follows the store's forge.
+- **`e2e/pinned-footer.spec.js`, Chromium (`--project=chromium --trace off`, the config's dev servers): 20 passed, 1 failed of 21.** The six re-pointed cases
+  GREEN (215 the landing band at three viewports, 441, the others the lane names). THE SEVENTH, line 647, "the generation reveal covers the in-flow phone footer;
+  the desktop band shows over it like the header", STILL RED at **657:77**: "the reveal, not the footer, is painted at the Terms link", expected
+  `{ inView: true, reveal: true, terms: false }`, received `{ inView: true, reveal: false, terms: true }`. The defect of the wash (the chair's ruling); its cure is the ground's lane's.
+- The named gates beside JOINER 13's, all equal: anchor walker 9/9 (copy ceiling: the inventory-honesty arm green, 3 of 3; `copy.test.js` 26/26), `mutationCoverageManifest`
+  10/10 (TOTALITY green), `siteGrammarSheet` 16 (2 skipped), `viewGrounds` 43, `viewPages` 283.
+- `phoneChromeFloor.census` 8 of 9 (the registry rows red): its 20 lines are JOINER 13's 20, row for row (JOINER 12's 14, About's 3, the Guide's 3). NONE NEWLY MOVED.
+- Not re-run, stay red as they were (figures for the owner, nothing re-recorded): `vendorPdfLazy`, `generationWorkerLazy`, `dossierProseManifest`.
+CONFIRMED.
