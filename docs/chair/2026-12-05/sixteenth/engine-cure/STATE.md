@@ -1350,3 +1350,32 @@ touched by this lane); `npm run typecheck:ratchet`; `npm run typecheck:domain:st
 
 `ENGINE-CURE 10 STOP unit 2` (the commit that carries this line; its sha in the report). A reader seat reads the lane
 before it joins.
+
+## THE CHAIR'S RULING ON 434be8e4a (2026-12-08 23:33 UTC), recorded at this seat's close
+- UNIT 1 ACCEPTED as built: branch (1), the skip removed, the Library reopening the given-back save through its own
+  open, plant E-52.
+- THE GUARANTEE'S CLAUSE, CORRECTED (it replaces the clause of 23:10): "WHERE THE CURE REOPENS A SAVE AFTER AN
+  EVICTION, IT REOPENS FROM THE STORED ROW, SO WHAT ANOTHER DEVICE WROTE MEANWHILE IS KEPT AND THIS PAGE'S STAGED EDITS
+  ARE SAID. THE CURE ADDS NO ROAD ON WHICH ANOTHER DEVICE'S WRITE IS OVERWRITTEN UNSAID." UNTIL UNIT 1b IS RULED, THE
+  SECOND SENTENCE IS NOT HELD on the road with no Library mounted: there the give-back (ENGINE-CURE 9) keeps the
+  page's older town, and the next commit overwrites another device's write unsaid (measured above, both runs).
+- UNIT 1b (the give-back with NO Library mounted), NOT STARTED, for a successor, AFTER units 2 and 3 only if context
+  carries it. MEASURE FIRST, in STATE: can the given-back save be reopened through the product's own open WITHOUT the
+  Library, by an action that already exists (the one the Library calls to open a save: `hydrateFromSave` with the
+  listed row, `SettlementDetail.jsx`'s mount effect), with no new fetch and no new path written? And what would that
+  open do to anything this page holds that is neither stored nor staged? (1) IF IT CAN and drops nothing unsaid: the
+  give-back reopens through it on that road too; red first by the changed-row measure on that road (the other
+  device's change kept, the AFTER edit stored, the staged edits said; `tools/b3LibraryE2E.measure.mjs` `CASE=5`
+  with `CHANGE=same` and `CHANGE=untouched` is that measure); one plant, numbered on from E-60. (2) IF IT CANNOT
+  without a new fetch or path, or it would drop something unsaid: BUILD NOTHING; send the chair the row with what each
+  of two choices costs a person: (i) the road as ENGINE-CURE 9 built it; (ii) the give-back withheld on that road,
+  with the sentence the page already says. The chair rules then.
+- FOR THE OWNER, THE BASE'S OWN (not this lane's; not built; a revision check on a commit is a new capability, the
+  owner's to order):
+  1. With no eviction at all, when another device of the same account writes a save while this page has it open,
+     this page's next commit writes its whole town over that row, and nothing is said.
+  2. The commit carries no revision check: the staged edits' review check catches only edits staged before the row
+     changed; an edit staged after, and the whole-town write it triggers, pass.
+  3. Measured row (the same mechanism, reached through the eviction with no Library mounted): the other device's
+     rename of a person this page renamed, and of one it never touched, are both gone from the stored row after the
+     commit; the page said only that its two older staged edits need attention.
