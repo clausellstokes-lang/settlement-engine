@@ -9,6 +9,7 @@ import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../gener
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { Tag, Row, Card, BandLadder } from './primitives.jsx';
 import Button from '../primitives/Button.jsx';
+import { SectionIndex, RollGroup, RollRow, RollFacts, classAnchor } from './CompendiumRoll.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 // The reader's word for a size (P38, 2026-12-06): the generated artifact keeps the token-cased
 // 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
@@ -264,25 +265,18 @@ export function NeighbourTab({ search='' }) {
 // priority slider band").
 const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) || {}).label || null;
 const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
-function FactLine({ label, children }) {
-  return (
-    <div data-inst-fact={label} style={{ fontSize:FS.sm, color:SEC, lineHeight:1.4, marginTop:4 }}>
-      <span style={{ fontWeight:700, color:BODY }}>{label}:</span> {children}
-    </div>
-  );
-}
-function InstitutionFactLines({ inst }) {
+// The facts as the field list of the entry's fold (CompendiumRoll.jsx `RollFacts`), in today's order.
+function InstitutionFacts({ inst }) {
   const f = institutionFacts(inst);
-  const size = tierLabel(f.size);
-  return <>
-    {size && <FactLine label="Size">{size}</FactLine>}
-    {f.priority && <FactLine label="Priority slider">{cap(f.priority)}</FactLine>}
-    {/* The powers named, largest share first — no figures (the owner, X-45: "just simply
-        saying which ones they back in that row is plenty enough"). */}
-    {f.backing && <FactLine label="Backing">{f.backing.map((b) => cap(b.archetype)).join(', ')}</FactLine>}
-    {f.services && <FactLine label="Services">{f.services.join(', ')}</FactLine>}
-    {f.flowsInto && <FactLine label="Flows into">{f.flowsInto.join(', ')}</FactLine>}
-  </>;
+  return <RollFacts rows={[
+    ['Size', tierLabel(f.size)],
+    ['Priority slider', f.priority && cap(f.priority)],
+    // The powers named, largest share first — no figures (the owner, X-45: "just simply
+    // saying which ones they back in that row is plenty enough").
+    ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
+    ['Services', f.services && f.services.join(', ')],
+    ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
+  ]} />;
 }
 
 export function InstitutionsTab({ _config, search }) {
@@ -290,7 +284,6 @@ export function InstitutionsTab({ _config, search }) {
   // failure explicitly so a load FAILURE is distinguishable from a zero-result
   // SEARCH below — otherwise both render the same "no matches" copy and the
   // reader is told to clear a search that isn't the problem (P10).
-  const mobile = useIsMobile();
   const { catalog, loadFailed } = useMemo(() => {
     try { return { catalog: getFullCatalogWithTierMeta(), loadFailed: false }; }
     catch {
@@ -304,9 +297,6 @@ export function InstitutionsTab({ _config, search }) {
       Object.entries(catData||{}).map(([name, props]) => ({ name, category:cat, ...props }))
     ).filter(i => { if(!i.name||seen.has(i.name)) return false; seen.add(i.name); return true; });
   }, [catalog]);
-  // Economy uses the gold-as-text token (#7A5A1A): catColors is the Tag color,
-  // which renders as label TEXT, so #a0762a (AA fail as text) can't be used here.
-  const catColors = { Economy:ECON_TXT, Military:'#8b1a1a', Magic:'#3a1a7a', Religion:'#1a4a2a', Criminal:'#4a1a4a', 'Government/Admin':'#1a3a7a' };
   const filtered = useMemo(() => {
     // H7 (the owner, 2026-11-10: "the institution page should show ALL institutions"):
     // no first-48 cut and no cap on a search.
@@ -319,51 +309,55 @@ export function InstitutionsTab({ _config, search }) {
   }, [all, search]);
   // A catalog-load failure (no data AND nothing was searched) is a real error,
   // not an empty result — surface it as such with a reload affordance (P10).
+  // The classes in the catalog's order, each with its rows (the sample's index and headings).
+  const classes = useMemo(() => {
+    const by = new Map();
+    for (const inst of filtered) {
+      const word = inst.category || '';
+      if (!by.has(word)) by.set(word, []);
+      by.get(word).push(inst);
+    }
+    return [...by.entries()].map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
+  }, [filtered]);
   if (loadFailed && all.length === 0) {
     return (
-      <div role="alert" style={{ padding:'20px 16px', textAlign:'center' }}>
-        <div style={{ fontSize:FS.sm, color:BODY, marginBottom:10, lineHeight:1.5 }}>
-          The institution catalog could not load.
-        </div>
+      <div role="alert" className="sg-notice">
+        <p>The institution catalog could not load.</p>
         <Button onClick={() => { if (typeof window !== 'undefined') window.location.reload(); }} variant="secondary" size="sm">Reload</Button>
       </div>
     );
   }
   return <>
-    {/* Italic descriptor lead-in, the one-liner above the entry list. */}
-    <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, fontStyle:'italic', margin:'0 0 8px' }}>
-      Every institution the simulator can generate, and what selects it.
+    {/* The load-bearing fact (the counts) reads loud in bold; the page's one line on how an
+        entry is chosen under it. */}
+    <div className="sg-prose cx-lead">
+      <p>
+        {search
+          ? <><strong>{filtered.length}</strong> results</>
+          : <><strong>{all.length}</strong> institutions</>}
+      </p>
+      <p>Each entry rolls a base chance shifted by the matching priority slider band; a Core entry always generates.</p>
     </div>
-    {/* The load-bearing fact (the counts) reads loud in BODY/bold; the label
-        words around it are quieted, not the value. */}
-    <p style={{ fontSize:FS.sm, color:BODY, lineHeight:1.5, margin:'0 0 10px' }}>
-      {search
-        ? <><strong>{filtered.length}</strong> results</>
-        : <><strong>{all.length}</strong> institutions</>}
-    </p>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'-4px 0 10px' }}>
-      Each entry rolls a base chance shifted by the matching priority slider band; a Core entry always generates.
-    </p>
     {filtered.length === 0 ? (
-      <div style={{ padding:'20px 16px', textAlign:'center', fontSize:FS.sm, color:BODY }}>
+      <p className="sg-notice">
         No institutions match your search. Clear the search box above to see the full catalog.
-      </div>
-    ) : (
-    <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))', gap:6 }}>
-      {filtered.map(inst => (
-        // id: the global search's landing anchor for this institution (H6).
-        // contentVisibility: with all 282 cards on one page (H7), the browser skips layout and
-        // paint for the cards off screen (measured on the phone profile; see the record).
-        <div key={inst.name} id={institutionAnchor(inst.name)} data-filter-entry="" style={{ border:`1px solid ${BOR}`, padding:'8px 10px', scrollMarginTop:ANCHOR_OFFSET, contentVisibility:'auto', containIntrinsicSize:'auto 260px' }}>
-          <div style={{ display:'flex', alignItems:'flex-start', gap:5, marginBottom:3 }}>
-            <span style={{ fontFamily:serif_, fontSize: FS['12.5'], fontWeight:700, color:INK, flex:1, lineHeight:1.3 }}>{institutionDisplayName(inst)}</span>
-            {inst.required && <Tag label="Core" color='#1a3a7a' title="Always present at this tier. Generated every time, never rolled by chance."/>}
-          </div>
-          {inst.category && <Tag label={inst.category} color={catColors[inst.category]||GOLD}/>}
-          {inst.desc && <div style={{ fontSize:proseFontSize(FS.sm, mobile), color:SEC, lineHeight:1.4, marginTop:4 }}>{inst.desc}</div>}
-          <InstitutionFactLines inst={inst} />
-        </div>))}
-    </div>
-    )}
+      </p>
+    ) : (<>
+      <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, text: k.word }))} />
+      {classes.map((k) => (
+        <RollGroup key={k.id} id={k.id} heading={k.word}>
+          {/* id: the global search's landing anchor for this institution (H6). */}
+          {k.rows.map((inst) => (
+            <RollRow key={inst.name} id={institutionAnchor(inst.name)}
+              name={institutionDisplayName(inst)}
+              core={inst.required ? 'Core' : null}
+              coreTitle="Always present at this tier. Generated every time, never rolled by chance."
+              open={!!search}>
+              {inst.desc && <p>{inst.desc}</p>}
+              <InstitutionFacts inst={inst} />
+            </RollRow>))}
+        </RollGroup>
+      ))}
+    </>)}
   </>;
 }

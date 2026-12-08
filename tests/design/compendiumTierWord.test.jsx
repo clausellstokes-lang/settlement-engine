@@ -43,8 +43,11 @@ describe('P38: the Compendium says "Thorpe"', () => {
     expect(az.container.textContent).not.toMatch(BARE);
     cleanup();
     const inst = render(<InstitutionsTab config={{}} search="" />);
-    expect(inst.container.textContent).toMatch(/Size:\s*Thorpe/);
-    // anchored: the cards are shown to print Size: Thorpe on the line above
+    // The size is a field list's pair since SITE-PAGE COMPENDIUM 3 (the label "Size" beside its value;
+    // the colon was the old card line's): a row's "Size" reads "Thorpe".
+    const sizes = [...inst.container.querySelectorAll('[data-inst-fact="Size"]')].map((d) => d.textContent);
+    expect(sizes).toContain('SizeThorpe');
+    // anchored: the rows are shown to print Size beside Thorpe on the line above
     expect(inst.container.textContent).not.toMatch(BARE);
   });
 });

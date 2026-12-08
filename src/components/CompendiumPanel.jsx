@@ -13,6 +13,7 @@ import { purchasesOpen } from '../lib/launchGate.js';
 import { useStore } from '../store/index.js';
 import CompendiumGlobalSearch from './compendium/CompendiumGlobalSearch.jsx';
 import { TiersTab, EconomyTab, PowerTab_, ArcaneTab, StressTab, NeighbourTab, InstitutionsTab } from './compendium/CatalogTabs.jsx';
+import { REBUILT_SECTIONS, revealFold } from './compendium/CompendiumRoll.jsx';
 import { OperationsHub, SystemsHub } from './compendium/RegistryHubs.jsx';
 import { CalamityHub } from './compendium/CatalogHubs.jsx';
 import { CompendiumHubGrid, AtoZIndex } from './compendium/CompendiumDashboard.jsx';
@@ -193,6 +194,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     const id = setTimeout(() => {
       if (typeof document === 'undefined') return;
       const el = document.getElementById(hash);
+      revealFold(el);
       if (el && typeof el.scrollIntoView === 'function') {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -273,6 +275,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     const timer = setTimeout(() => {
       if (typeof document === 'undefined') return;
       const el = document.getElementById(entryFromRoute.anchor);
+      revealFold(el);
       if (el && typeof el.scrollIntoView === 'function') {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -294,6 +297,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     setTimeout(() => {
       if (typeof document === 'undefined') return;
       const el = document.getElementById(anchor);
+      revealFold(el);
       if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior:'smooth', block:'start' });
     }, 140);
   };
@@ -440,9 +444,12 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     // Compendium's field, the painted tiles. A section page (the sections' common frame): Back, the
     // path line, the title, the section's own field, then the section's body as it stands.
     const toLanding = (e) => { e.preventDefault(); backToLanding(); };
+    // A section rebuilt in the sample's form names its sheet and its deck (CompendiumRoll.jsx).
+    const rebuilt = section ? REBUILT_SECTIONS[section.slug] : null;
+    const sheetClass = !section ? 'sg-sheet cx-hub' : rebuilt?.reading ? 'sg-sheet sg-sheet--reading' : 'sg-sheet';
     return (
       <div className="sg">
-        <div className={section ? 'sg-sheet' : 'sg-sheet cx-hub'}>
+        <div className={sheetClass}>
           {section && (
             <div className="cx-back">
               <Button variant="secondary" size="sm" icon={<ChevronLeft size={13}/>} onClick={backToLanding}>
@@ -461,6 +468,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
             )}
             <h1>{section ? section.label : 'Compendium'}</h1>
             {!section && <p className="sg-deck">How the simulator builds and runs a settlement.</p>}
+            {rebuilt?.deck && <p className="sg-deck">{rebuilt.deck}</p>}
           </header>
           {section ? (
             <>

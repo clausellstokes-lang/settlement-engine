@@ -74,3 +74,29 @@
 /* ---- the front page's tail ---- */
 .sg .cx-hub .sg-head { max-width: none; margin-bottom: var(--space-5); }
 @media (min-width: 901px) { .sg .cx-hub .cx-hub-groups { row-gap: var(--space-5); } .sg .cx-hub .cx-tiles { row-gap: var(--space-4); } }
+
+/* ---- C. THE FOLDED ROLL (the sample's rule C): a section's entries as rows of a ruled roll, each row
+   folding the entry's own text; the index by class above. Built by `compendium/CompendiumRoll.jsx`.
+   The row's fact column and the roll's head wait a ruling on their words and are not carried. ---- */
+.sg .cx-lead { margin: 0 0 var(--space-6); }
+.sg .cx-lead p { margin: 0 0 var(--space-2); }
+.sg .cx-ix { display: inline-flex; align-items: center; min-height: 32px; }
+.sg .cx-roll { list-style: none; margin: 0 0 var(--space-7); padding: 0; max-width: 44rem; }
+.sg .cx-roll > li { border-bottom: 1px solid var(--oc-ink-hairline); scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
+.sg .cx-roll > li:first-child { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .cx-fold summary { display: list-item; cursor: pointer; padding: var(--space-2) 0; min-height: 44px; color: var(--oc-ink-strong); }
+.sg .cx-fold summary::marker { color: var(--oc-ink-secondary); }
+.sg .cx-name { font-family: 'Lora', Georgia, serif; font-size: 16px; font-weight: 700; color: var(--oc-ink-deepest); }
+.sg .cx-core { margin-left: 0.6em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400; color: var(--oc-ink-secondary); }
+.sg .cx-body { padding: 0 0 var(--space-4) 1.2em; }
+.sg .cx-body p { margin: 0 0 var(--space-2); font-size: 16px; }
+.sg .cx-facts { margin: 0; }
+.sg .cx-facts > div { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: var(--space-4); padding: 2px 0; }
+.sg .cx-facts dt { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--oc-rubric); padding-top: 0.15em; }
+.sg .cx-facts dd { margin: 0; font-size: 16px; color: var(--oc-ink-body); }
+@media (max-width: 600px) {
+  .sg .cx-facts > div { grid-template-columns: 1fr; }
+  .sg .cx-facts dt { font-size: 12px; } /* PHONE_CHROME_FLOOR */
+  .sg .cx-body { padding-left: 0; }
+}

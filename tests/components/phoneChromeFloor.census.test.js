@@ -479,7 +479,10 @@ const ROUTE_BASELINE = Object.freeze({
   // smaller than its fact lines"): the institution card's description now asks proseFontSize for FS.sm
   // (12 px, not below the chrome floor, so the census no longer counts it as floored); it still renders 14 px
   // on a phone and 12 px on desktop, never smaller than the 12 px fact lines. A fall, said here.
-  '/compendium':            { roots: 1, files: 50, floored: 203, ruled: 3, bare: 0 },
+  // floored 203 -> 199 (2026-12-08, SITE-PAGE COMPENDIUM 2 and 3, measured by this census: 201 at bf24464a4,
+  // 199 at the lane's tip): the front page's tile names and search left their phone sizes for the grammar's
+  // stylesheet, and the Institutions cards' description and lead left theirs for the roll's rule C. A fall.
+  '/compendium':            { roots: 1, files: 50, floored: 199, ruled: 3, bare: 0 },
   // RULED-2/RULED-4 on About (the words pass): floored 7 -> 6, one floored site left the page with its cut words; re-measured by this census.
   '/about/what-this-is':    { roots: 1, files: 16, floored: 6, ruled: 1, bare: 0 },
   // RULED-1 to RULED-3 and RULED-10 on the Guide (the words pass): floored 13 -> 9, floored sites left the page with its cut words; re-measured by this census.
