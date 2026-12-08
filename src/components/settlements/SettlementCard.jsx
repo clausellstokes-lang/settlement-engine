@@ -673,8 +673,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             <DeleteConfirmation
               entityName={s.name}
               details={(s.settlement?.neighbourNetwork||[]).length > 0
-                ? `This settlement has ${s.settlement.neighbourNetwork.length} neighbour link(s). Deleting it will remove those relationships from linked settlements. This settlement will be gone for good. Export a copy first if you want to keep one.`
-                : 'This settlement will be gone for good. Export a copy first if you want to keep one.'}
+                ? `Deleting it removes its ${s.settlement.neighbourNetwork.length} neighbour link${s.settlement.neighbourNetwork.length === 1 ? '' : 's'}. This cannot be undone. Export a copy first if you want one.`
+                : 'This cannot be undone. Export a copy first if you want one.'}
               onConfirm={() => deleteConfirmed(s.id)}
               onCancel={() => setDeleteId(null)}
             />

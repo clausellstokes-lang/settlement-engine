@@ -315,3 +315,20 @@ NOT EQUAL, NAMED: the per-file, per-thing count falls 2 to 1, because the ruled 
 under the walker's three-word floor, and the walker reads no hit on it (the door's `--check` lists no fresh hit for it).
 No thing is newly named; one row leaves with no successor, as culture-true-127's (b) did. The chair's to rule if the
 count must be equal.
+
+### C2-4. The Library's delete confirms ruled by message (C17, B6), CONFIRMED
+
+| Row | Where | Old | New |
+|---|---|---|---|
+| C17 | one settlement's delete confirm, with neighbour links | This settlement has {n} neighbour link(s). Deleting it will remove those relationships from linked settlements. This settlement will be gone for good. Export a copy first if you want to keep one. | Deleting it removes its {n} neighbour links. This cannot be undone. Export a copy first if you want one. (at n = 1 "its 1 neighbour link", the builder's singular) |
+| C17 | the same, without links | This settlement will be gone for good. Export a copy first if you want to keep one. | This cannot be undone. Export a copy first if you want one. |
+| B6 | the bulk delete confirm | These settlements will be gone for good, along with any neighbour links to them. Export a copy first if you want to keep one. | This deletes {n} settlements and their neighbour links. This cannot be undone. Export a copy first if you want one. (at one: "This deletes 1 settlement and its neighbour links. ...") |
+
+THE CONDITION (which export a free account can make today), CONFIRMED by read: the Account page's "Export my data"
+(`src/components/account/AccountDataPrivacySection.jsx:555-571`, "Download JSON": the saved settlements, campaigns and
+the rest, through `lib/accountData.downloadAccountExport`) is behind no launch gate and no tier gate. The Library's own
+exports (the PDF and the bulk export) are wrapped in `LaunchGatedExport` and open only where
+`exportsOpenFor` is true (`src/components/primitives/exportLaunchGate.js:29-31`: staff, the gallery's own export, or
+`VITE_PURCHASES_OPEN`), so a free account cannot make them in this release. An export is open: the sentence STAYS.
+Red first: the pins table on the old source 3 red of 98; diff sha256 equal (04d37bc0). Green: the 23 readers of
+SettlementCard and BulkActionBar by name, 309 of 309. No door table names either file.
