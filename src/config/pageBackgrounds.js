@@ -167,6 +167,29 @@ export const SCRIM_PROFILES = Object.freeze({
   refunds:     'calm',
 });
 
+/**
+ * THE WASH: the ground of a rebuilt page (the owner's rulings U-9, U-11; the sixteenth chair's W-63, W-70,
+ * W-107 (1); the seventeenth chair's T-25). The page keeps its own painting under ONE even veil of the paper's
+ * own tone (its strength is one named value in src/styles/siteWash.css), and that tone rises to flat paper
+ * under the content along an uneven outline seeded by the page's name. Which views stand on it is said HERE,
+ * never found by a selector that looks inside the page.
+ *
+ * WASH_NAMES is the ONE list of outline names: scripts/generate-wash-outlines.mjs writes
+ * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
+ * A page lane adds its own name here with its page, then runs the generator.
+ */
+export const WASH_NAMES = Object.freeze(['terms', 'privacy']);
+
+/** The two widths of a sheet (the grammar's reading 666 px box and working 1040 px box). */
+export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
+
+/**
+ * view id -> { wash: a name in WASH_NAMES, width: 'reading' | 'working' }. A view not listed keeps TODAY'S
+ * ground, byte for byte (tests/config/viewGrounds.test.js holds that for every view). App.jsx gives the
+ * painted wrapper of a listed view the class `page-wash` and the attributes `data-wash` and `data-sheet`.
+ */
+export const VIEW_GROUNDS = Object.freeze({});
+
 const DEFAULT_BG = 'create';
 
 /** Safest (most cream) profile if a clean view is ever left unmapped. */
@@ -220,13 +243,27 @@ export function paintsPageBackground(bg) {
  *             `.page-painted`. False for `home` (dark hero) and the legal pages'
  *             plain reading surface may still opt in via SCRIM_PROFILES.
  *   - scrimProfile: the art-direction class suffix (`busy|dark|calm`), or null.
+ *   - ground: 'wash' for a view listed in VIEW_GROUNDS, else 'today'.
+ *   - washName / width: the listed view's outline name and sheet width ('reading' | 'working'); null for today's.
  *
  * @param {{ view?: string, wizardMode?: string|null, settlement?: any }} args
  * @returns {{ url: string, href: string, type: string, isFlow: boolean,
  *             clean: boolean, paintedBelowHeader: boolean,
- *             scrimProfile: string|null }}
+ *             scrimProfile: string|null, ground: 'today'|'wash',
+ *             washName: string|null, width: 'reading'|'working'|null }}
  */
 export function resolveViewBackground({ view, wizardMode = null, settlement = null } = {}) {
+  const today = resolveTodayBackground({ view, wizardMode, settlement });
+  // THE WASH (VIEW_GROUNDS above): only a listed view, and never the generation flow, whose painting is the
+  // chosen scene. Every other view resolves exactly as before, with today's ground.
+  const g = !today.isFlow && Object.hasOwn(VIEW_GROUNDS, view) ? VIEW_GROUNDS[view] : null;
+  return g
+    ? { ...today, ground: 'wash', washName: g.wash, width: g.width }
+    : { ...today, ground: 'today', washName: null, width: null };
+}
+
+/** Today's ground for a view: the painting and its scrim, as every view had it before the wash. */
+function resolveTodayBackground({ view, wizardMode = null, settlement = null }) {
   // Generation flow: once a mode is picked, its settlement scene backs the
   // wizard config and the dossier output (both live in the 'generate' view).
   if (view === 'generate' && (wizardMode || settlement)) {

@@ -103,7 +103,89 @@ CONFIRMED by reading their walks: NONE of the three reads a stylesheet. `tests/l
 - Commands: `npx vitest run tests/design/siteGrammarSheet.test.js`;
   `node docs/chair/2026-12-08/seventeenth/site-ground/tools/plant.mjs <file> <test> <find> <replace>`.
 
+## PART 2: THE WASH (BUILT; NOTHING A VISITOR SEES CHANGES: no view is listed yet)
+
+FILES. New: `scripts/generate-wash-outlines.mjs`; `src/styles/wash/wash-terms.css`, `wash-privacy.css` (generated);
+`src/styles/siteWash.css`; `tests/config/viewGrounds.test.js`, `tests/build/washOutlines.test.js`,
+`tests/components/washWrapper.test.jsx`; tools `lib/open.mjs`, `offPaper.mjs`, `scrollCost.mjs`, `printMeasure.mjs`,
+`samePixels.mjs`, `compareOutlines.mjs`. Changed: `src/config/pageBackgrounds.js`, `src/App.jsx` (two places),
+`tests/design/siteGrammarSheet.test.js` (two arms for the wash). NOT changed: `src/index.css` (the wash wins over
+today's ground by specificity, `.page-wash.page-painted.parchment-bg` 0,3,0 against `.page-painted.scrim-*` 0,2,0, so no
+rule of today's ground needed to yield), every painting file, `PageHeader.jsx`, the floating buttons.
+
+- THE CONFIG. `WASH_NAMES = ['terms', 'privacy']` (the ONE list the generator reads), `WASH_WIDTHS = ['reading',
+  'working']`, `VIEW_GROUNDS = {}` (view -> `{ wash, width }`; empty in this part). `resolveViewBackground` returns
+  today's seven fields unchanged plus `ground` ('today' | 'wash'), `washName`, `width`; the generation flow never takes
+  the wash. GUARD FIRST, CONFIRMED RED (the exports absent), then green: `viewGrounds.test.js` holds every view the router
+  declares, plus one that is no view, to its base resolution (read off the base into the test) with today's ground,
+  and every listed view to a known name, a decided width and today's painting. Plants (each red, restored sha-equal):
+  an unlisted view given a width; a listed view with an unknown name.
+- THE OUTLINES, GENERATED. The generator is the sample's `gen-wash.cjs` at its final settings (A), seeded as the sample
+  (FNV-1a of "<name>:wash", xorshift32); it writes `.page-wash[data-wash="<name>"] { --wash-dl/dr/dt/db; --wash-mask }`
+  and the phone's pair, and `--wash-phone-pos` where the sample had a phone position. `--check` exits 1 on a missing
+  file, a file not the generator's own, or an unlisted file. COMPARED WITH THE SAMPLE (CONFIRMED,
+  `tools/compareOutlines.mjs <chair record>/site-look-research/samples/grammar/ground/css terms privacy`): for both names
+  the four desk bands, the two phone bands and both masks' data URIs are EQUAL character for character (terms 187/204/
+  121/191, phone 96/153; privacy 209/190/113/186, phone 90/149; mask sha256 terms 59be4e40.., b6e07364..; privacy
+  7fc8edbb.., 8794c5f0..). `washOutlines.test.js` runs `--check`, holds the four mask hashes and the seeds, and holds each
+  outline to the law. NOT RED FIRST: this test was written after the generator; its bite is shown by a plant
+  (`--wash-dl: 186px` typed into wash-terms.css: red, restored).
+- `src/styles/siteWash.css`: the sample's `wash.css` + `wash-grammar.css` as product rules, every selector under
+  `.page-wash`. THE VEIL'S STRENGTH is ONE named value `.page-wash { --wash-veil: 0.62; }`; its tone is
+  `color-mix(in srgb, var(--sem-page-bg) calc(var(--wash-veil) * 100%), transparent)` (computed by Chromium as
+  `color(srgb 0.984 0.961 0.902 / 0.62)`, the sample's rgba(251,245,230,.62)). The clearing's width from `data-sheet`
+  (666 / 1040, held equal to the grammar's two boxes). The paper is `main::before` on its own layer (`will-change`).
+  Phone: the painting whole across the head, `100% auto`, `background-attachment: scroll`; the sheet's top padding 12 px.
+  PRINT: no veil, no painting, no paper layer. Guarded by `siteGrammarSheet.test.js` (the law; one veil value; the two
+  widths). Plants: veil 0.5; a `box-shadow` added: each red, restored.
+- `src/App.jsx`, TWO PLACES, NET ONE COUNTED LINE (the file is at 599 of its 600 ceiling, `max-lines`; it is now AT 600,
+  so A PAGE LANE CANNOT ADD A LINE TO App.jsx): the wrapper's class list takes `page-wash` and its tag
+  `data-wash={pageBg.washName} data-sheet={pageBg.width}` (null for today's views: React writes no attribute); `main`'s
+  style spreads the four paddings to `undefined` under the wash. GUARD FIRST, CONFIRMED RED (2 failed, the 6 today arms
+  green), then green: `washWrapper.test.jsx` (pinnedFooter's harness) holds Terms, the Compendium and sign-in on today's
+  ground at desk and phone (classes exactly today's, no attribute, main's four paddings set) and Terms put on the wash
+  (classes + `page-wash`, both attributes, main without padding). Three plants red, restored.
+- PARTS 1 AND 2 CHANGE NOTHING A VISITOR SEES (CONFIRMED, my interim check `tools/samePixels.mjs`, base build on 4181
+  beside this tip's build on 4182; the guard lane's proof tool replaces it when its sha comes): /create, /pricing,
+  /terms, /privacy, /refunds, a Compendium entry, /gallery, /about/what-this-is at 1440 and 390: 16 of 16 first screens
+  0 pixels changed; whole pages 0 changed but two: /pricing at 390 (200 px; base against BASE gives 138, so noise of
+  that page) and /refunds at 390 (283,217 px on the first run: its smooth scroll to the section; re-run 0). Printed
+  text equal on all 16. The public frame is not in this check (it needs a server).
+- THE COST (CONFIRMED, `tools/scrollCost.mjs`, 3 runs each; Terms with the wash forced on this tip's build by
+  `--force-wash terms:reading`, today's legal frame unchanged on it):
+
+  | | 1440 today | 1440 wash | 390 today | 390 wash |
+  |---|---|---|---|---|
+  | frames dropped (over 25 ms) | 2, 5, 1 of 150 | 6, 4, 4 of 141 | 2, 1, 0 of 324 | 0, 1, 1 of 291 |
+  | paints / ms | 333 / 307-369 | 314 / 241-269 | 1299 / 865-952 | 21 / 18-28 |
+  | raster ms | 2424-2435 | 2512-2726 | 1633-1687 | 251-304 |
+
+  Worst today at 1440 is 5; twice that is 10; the wash's worst is 6. NO STOP. (The sample: 1 to 27 of 327 against today's
+  0 to 14.) On a phone the wash is cheaper: the painting scrolls with the page and is no longer repainted each frame.
+- PRINT (CONFIRMED, `tools/printMeasure.mjs`: print media, text made transparent, the whole page photographed, which
+  draws backgrounds as a printer does with "background graphics" on; share of main's pixels that are neither white nor
+  the page tone): Terms TODAY 38.9% at 1440, 21.3% at 390 (the painting under its veil prints); UNDER THE WASH 1.1% and
+  4.8%, and those pixels are the old note's tinted box (Part 3 takes it out) and, at 390, the fixed phone bar drawn into
+  the full-page shot. PDF (default, no backgrounds): 2 pages at 1440 and 3 at 390, both trees.
+- THE OFF-PAPER TOOL `tools/offPaper.mjs` is committed; its bite is shown in Part 3 on the built page (it needs `.sg`).
+- SIZES (production build, CONFIRMED): index.html 8,345 B and the render-blocking CSS 19,742 B, EQUAL to the base;
+  fonts equal; the entry chunk `index-*.js` 490,007 -> 490,467 B (+460 B: the config and App); all assets
+  26,736,584 -> 26,737,044 B. No stylesheet of mine ships yet (no page imports one). FOR THE OWNER'S LIST.
+
+- GATES AT PART 2 (CONFIRMED, `VIEW_GROUNDS` empty, `VERIFY_DIST=1` on this tip's build; `tools/gates.txt`, 80 files,
+  plus my four test files): 78 files green, 6 red by 13 tests, EVERY ONE RED ON THE BASE BY THE SAME NAME: the base's 9
+  (part 0 (b)) and `tests/build/vendorPdfLazy.test.js` (4: the engine chunk 939,443 against 909,928, and the entry's
+  static closure over its three budgets; the base reads raw 1,221,322 / gzip 390,821 / br 327,625, this tip 1,221,782 /
+  390,971 / 327,729). The five other files added to the list after part 0 (`contractTestAntiVacuity`, `controlBytes`,
+  `goldenFreeze`, `engineGatedRuleKeys`, `sizeBaseline`) are green on base and tip.
+
+## FOR THE OWNER'S SIGNING (a figure that rises; nothing signed by this seat)
+
+| Figure | Test | Base | Tip (part 2) |
+|---|---|---|---|
+| first-paint JS closure, raw / gzip / brotli | `tests/build/vendorPdfLazy.test.js` (already over its budgets on the base: 1,175,492 / 373,999 / 313,994) | 1,221,322 / 390,821 / 327,625 | 1,221,782 / 390,971 / 327,729 (+460 / +150 / +104) |
+| entry chunk `index-*.js` | (no gate of its own) | 490,007 | 490,467 |
+
 ## NEXT STEP
 
-Part 2: the wash (generator with `--check` and its test; `siteWash.css`; the config; `App.jsx` two places; the
-off-paper tool; print; the cost; a production build).
+Push part 2; one line to the chair; wait for REBUILD-GUARD 1's sha (part 3 starts only then).

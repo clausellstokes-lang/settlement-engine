@@ -179,6 +179,23 @@ describe('src/styles/siteWash.css: the wash, keyed on the painted wrapper\'s cla
     expect(readRules(css).length).toBeGreaterThan(5);
     expect(breaches(css, '.page-wash')).toEqual([]);
   });
+
+  it.runIf(existsSync(WASH))('the clearing\'s two widths are the grammar\'s two sheet boxes', () => {
+    const rules = readRules(readFileSync(WASH, 'utf8'));
+    const frame = (sel) => rules.find((r) => r.selectors.includes(sel))?.decls.find((d) => d.prop === '--frame-max')?.value;
+    const g = readFileSync(GRAMMAR, 'utf8');
+    expect(frame('.page-wash[data-sheet="reading"]')).toBe(rootVar(g, '--sg-sheet-read'));
+    expect(frame('.page-wash[data-sheet="working"]')).toBe(rootVar(g, '--sg-sheet-work'));
+  });
+
+  it.runIf(existsSync(WASH))('the veil\'s strength is one named value, 0.62, declared once and read through the page tone\'s token', () => {
+    const css = readFileSync(WASH, 'utf8');
+    const decls = readRules(css).flatMap((r) => r.decls).filter((d) => d.prop === '--wash-veil');
+    expect(decls).toEqual([{ prop: '--wash-veil', value: '0.62' }]);
+    const veils = readRules(css).flatMap((r) => r.decls).filter((d) => d.prop === 'background-image');
+    expect(veils.length).toBeGreaterThan(0);
+    for (const d of veils) expect(d.value).toMatch(/color-mix\(in srgb, var\(--sem-page-bg\) calc\(var\(--wash-veil\) \* 100%\), transparent\)/);
+  });
 });
 
 describe('the render-blocking sheet of a build carries neither the grammar nor the wash', () => {

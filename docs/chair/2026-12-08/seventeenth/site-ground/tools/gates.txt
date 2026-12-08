@@ -9,6 +9,7 @@ tests/build/prerenderRoutes.test.js
 tests/build/sitemap.test.js
 tests/build/surveyorPanelsLazy.test.js
 tests/build/thirdPartyNoticesPage.test.js
+tests/build/vendorPdfLazy.test.js
 tests/components/appShellResilience.test.jsx
 tests/components/arrowGeometry.test.js
 tests/components/arrowHeader.test.jsx
@@ -48,7 +49,11 @@ tests/domain/editPools.test.js
 tests/domain/phantoms.test.js
 tests/lint/bottomAnchoredChrome.walker.test.js
 tests/lint/boundBookReport.test.js
+tests/lint/contractTestAntiVacuity.walker.test.js
+tests/lint/controlBytes.test.js
+tests/lint/engineGatedRuleKeys.walker.test.js
 tests/lint/forkedColorBaseline.test.js
+tests/lint/goldenFreeze.walker.test.js
 tests/lint/guidanceOrigin.walker.test.js
 tests/lint/launchPillHostWrap.walker.test.js
 tests/lint/lucideTotality.test.js
@@ -59,6 +64,7 @@ tests/lint/premiumGateSingleSource.test.js
 tests/lint/proseCorpusBytes.test.js
 tests/lint/rawButtonBaseline.test.js
 tests/lint/rawColorLiteral.test.js
+tests/lint/sizeBaseline.test.js
 tests/property/dossierProseManifest.test.js
 tests/smoke/componentModulesLoad.test.jsx
 tests/store/campaignRuntimeCallerCoverage.test.js

@@ -1,0 +1,177 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/components/washWrapper.test.jsx: App.jsx's TWO PLACES for the wash (SITE-GROUND 1, part 2; T-25).
+ *
+ *   1. The painted wrapper carries the class `page-wash` and the attributes `data-wash` (the outline's name) and
+ *      `data-sheet` (reading | working) from the config, when its view stands on the wash; and NOTHING more when
+ *      it does not: the wrapper of every other view is today's, class for class and attribute for attribute.
+ *   2. `main` gives up its own padding where the wash is on (src/styles/siteWash.css owns it there), and keeps
+ *      today's inline padding everywhere else.
+ * The config's resolution is held in tests/config/viewGrounds.test.js; here it is wrapped so that one view (Terms)
+ * can be put on the wash whatever the config lists, and so both arms run before any page is listed.
+ * The harness (mocks, store) is pinnedFooter.test.jsx's.
+ */
+import React from 'react';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, render } from '@testing-library/react';
+
+const H = vi.hoisted(() => ({
+  route: { view: 'terms', params: {}, legacy: false, notFound: false },
+  isMobile: false,
+  narrow: null,
+  storeState: null,
+  washTerms: false,
+}));
+
+vi.mock('../../src/config/pageBackgrounds.js', async (importOriginal) => {
+  const real = await importOriginal();
+  return {
+    ...real,
+    resolveViewBackground: (args) => {
+      const bg = real.resolveViewBackground(args);
+      return H.washTerms && args?.view === 'terms' ? { ...bg, ground: 'wash', washName: 'terms', width: 'reading' } : bg;
+    },
+  };
+});
+
+vi.mock('../../src/lib/analytics.js', () => ({
+  track: vi.fn(),
+  Funnel: {},
+  EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+}));
+
+vi.mock('../../src/hooks/useRoute.js', () => ({
+  useRoute: () => H.route,
+  navigate: vi.fn(),
+  replacePath: vi.fn(),
+}));
+
+vi.mock('../../src/lib/supabase.js', () => ({
+  hasStoredAuthToken: () => false,
+  isConfigured: false,
+  supabase: { auth: { getUser: () => Promise.resolve({ data: { user: null } }) } },
+}));
+
+vi.mock('../../src/hooks/useIsMobile', () => ({
+  default: (bp) => (bp === 1024 ? (H.narrow ?? H.isMobile) : H.isMobile),
+}));
+
+vi.mock('../../src/lib/stripe.js', () => ({
+  checkCheckoutResult: () => null,
+  fetchCreditBalance: () => Promise.resolve(0),
+}));
+
+// The leaf mock that keeps App's own dynamic import of the real stripe.js from
+// landing after jsdom teardown (see landingFooterMigration.test.jsx for the race).
+vi.mock('../../src/lib/creditLedger.js', () => ({
+  fetchCreditBalanceFromLedger: () => Promise.resolve(0),
+}));
+
+vi.mock('../../src/components/pricing/PricingMomentCard.jsx', () => ({
+  default: () => null,
+}));
+
+// Plain routes are stubbed: the footer belongs to the shell, not the view. The
+// LANDING is deliberately real, because the hero's inline letterbox height and the
+// band's lost footer row are part of the contract.
+vi.mock('../../src/components/CompendiumPanel.jsx', () => ({
+  default: () => <div data-testid="compendium-view">compendium</div>,
+}));
+vi.mock('../../src/components/legal/TermsPage.jsx', () => ({
+  default: () => <div data-testid="terms-view">terms</div>,
+}));
+
+function makeState(overrides = {}) {
+  return {
+    authModalOpen: false,
+    setAuthModalOpen: vi.fn(),
+    auth: { tier: 'anon', displayName: null, role: null, user: null, loading: false },
+    isElevated: () => false,
+    wizardMode: null,
+    settlement: null,
+    initAuth: vi.fn(),
+    authSignOut: vi.fn(),
+    onboardingNudge: null,
+    clearOnboardingNudge: vi.fn(),
+    purchaseModalOpen: false,
+    setPurchaseModalOpen: vi.fn(),
+    setCreditBalance: vi.fn(),
+    creditBalance: 0,
+    loadCampaigns: vi.fn(),
+    loadCustomContentFromCloud: vi.fn(() => Promise.resolve()),
+    migrateLocalCustomContentToCloud: vi.fn(() => Promise.resolve()),
+    clearCloudCustomContent: vi.fn(),
+    setActivePricingMoment: vi.fn(),
+    canSave: () => false,
+    activeSaveId: null,
+    savedSettlements: [],
+    campaignSyncError: null,
+    clearCampaignSyncError: vi.fn(),
+    ...overrides,
+  };
+}
+
+
+vi.mock('../../src/store/index.js', () => {
+  const useStore = (selector) => selector(H.storeState);
+  useStore.getState = () => H.storeState;
+  return { useStore };
+});
+
+import App from '../../src/App.jsx';
+
+beforeEach(() => {
+  H.route = { view: 'terms', params: {}, legacy: false, notFound: false };
+  H.isMobile = false;
+  H.narrow = null;
+  H.washTerms = false;
+  H.storeState = makeState();
+  window.history.replaceState(null, '', '/terms');
+});
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+
+const wrapperOf = (container) => container.querySelector('.parchment-bg');
+const mainOf = (container) => container.querySelector('main#main-content');
+const PADS = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'];
+
+describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
+  for (const [view, path, classes] of [
+    ['terms', '/terms', ['parchment-bg', 'page-painted', 'scrim-calm']],
+    ['compendium', '/compendium', ['parchment-bg', 'page-painted', 'scrim-dark']],
+    ['signin', '/signin', ['parchment-bg', 'page-bg']],
+  ]) {
+    for (const isMobile of [false, true]) {
+      test(`${view} (${isMobile ? 'phone' : 'desk'}): no wash class, no wash attribute, main keeps its padding`, () => {
+        H.route = { view, params: {}, legacy: false, notFound: false };
+        H.isMobile = isMobile;
+        window.history.replaceState(null, '', path);
+        const { container } = render(<App />);
+        const w = wrapperOf(container);
+        expect([...w.classList]).toEqual(classes);
+        expect(w.hasAttribute('data-wash')).toBe(false);
+        expect(w.hasAttribute('data-sheet')).toBe(false);
+        for (const p of PADS) expect(mainOf(container).style[p], p).not.toBe('');
+      });
+    }
+  }
+});
+
+describe('a view on the wash', () => {
+  for (const isMobile of [false, true]) {
+    test(`terms (${isMobile ? 'phone' : 'desk'}): the wash class and both attributes from the config; main yields its padding`, () => {
+      H.washTerms = true;
+      H.isMobile = isMobile;
+      const { container } = render(<App />);
+      const w = wrapperOf(container);
+      expect([...w.classList]).toEqual(['parchment-bg', 'page-painted', 'scrim-calm', 'page-wash']);
+      expect(w.getAttribute('data-wash')).toBe('terms');
+      expect(w.getAttribute('data-sheet')).toBe('reading');
+      // The painting itself is today's (the wash veils it; it never changes which).
+      expect(w.style.getPropertyValue('--page-bg')).toMatch(/create|none/);
+      for (const p of PADS) expect(mainOf(container).style[p], p).toBe('');
+      // Everything else main carries is today's.
+      expect(mainOf(container).classList.contains('app-route-main')).toBe(true);
+      expect(mainOf(container).getAttribute('tabindex')).toBe('-1');
+    });
+  }
+});
