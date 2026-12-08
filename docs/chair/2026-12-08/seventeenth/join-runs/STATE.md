@@ -1,6 +1,6 @@
 # JOIN-RUNS 1 — STATE
 
-**LATEST: started 18:55Z; part 2 next.**
+**LATEST: part 2 running (generators read: 11 red in 8 files, the base's shape; tests/domain shards next).**
 
 `git rev-parse HEAD` at the start: **42626583b7535db1098c9b16f2c7da27aa54f4ef** (`lane/doors-debts-2026-12-08`, the join's tip with
 the doors' debts on it; DOORS 18 BUILT b4238f51c5). This branch, `lane/join-runs-2026-12-08`, is cut there; it carries only this file.
@@ -18,3 +18,30 @@ scratch folder (outside the tree), read before run. The runs tool sends every ru
 STOPPED by this seat at 19:30Z, nothing read: tests/generators had done 83 of its 474 files in 30 minutes (4 cores, load ~5), so the
 part would pass the harness's two-hour kill mid-run. Restarted at 19:30:31Z, the same command unchanged, detached from the harness
 (`setsid nohup`), so no limit stops it; watched by a monitor on its progress log.
+
+## PART 2 ON 42626583b7 (the product tree; this branch adds only this file)
+
+Command: `TMPDIR=<scratch>/tmp RUNS_DIR=<scratch>/runs setsid nohup sh one-set-of-runs.sh 2` (each run: `sh scripts/gate-tail.sh -n 60
+npx vitest run <dir> [--shard=k/4] --reporter=default --reporter=json`). Reds read from each run's vitest json and gate-tail tail.
+
+### tests/generators (19:30:31Z to 20:27:47Z; exit 1)
+**8 files red of 474; 11 tests red of 3,489 (3,478 passed).** Not one red test file changed since c0a157a5ce
+(`git log --oneline c0a157a5ce..HEAD -- <file>` empty for all eight), and neither did the golden they read
+(`tests/fixtures/generator-golden-master.json`, empty log). Since the base, `src/generators` is untouched; `src/domain` moved only in
+`display/guidanceRegistry.js` (S-0b) and `compendium/searchIndex.js` (S-0c).
+| file | test (title, shortened) | first line of the failure | at c0a157a5ce |
+|---|---|---|---|
+| `generationForkCensus` | EM-P2 … A1 — the instrument reaches the generator graph: mints split 4 direct / 106 via fork, no golden moves | the control row regenerated under both mocks: expected 'c9c7b843…' to be '71ea4d5f…' | not run (408 s); PLAUSIBLE the base's |
+| `institutionBudgetPromise` | X-46 car 3 — every one of sixty seeds is byte-identical with the density factor forced to 1.0 | expected [ Array(60) ] to deeply equal [] | **CONFIRMED THE BASE'S** (run alone at c0a157a5ce, 20:31Z: the same test, the same line) |
+| `nameHeldThroughAssembly` | EM-R4 A1 — inert with no pins: the golden corpus and an empty bag leave every byte where it was | a golden row moved with no pin bag anywhere: expected [ …(41) ] to deeply equal [] | not run (106 s); PLAUSIBLE the base's |
+| `pipelinePinnedChoosers` (2) | EM-B2a3 A1 — the null change: an unpinned run and pins {} leave the golden corpus byte-identical | the pin consults moved generated output: expected [ …(41) ] to deeply equal [] | not run (188 s); PLAUSIBLE |
+| | EM-B2a3 A6 — the pin bag is never written through, and the uncloned control keeps that honest | expected 33 to be 32 | PLAUSIBLE |
+| `pipelinePinnedMode` (3) | EM-P0 A1 — the null change: no pins and pins {} leave the golden corpus byte-identical | golden rows moved — version 1 of this packet moved 41 of 41 here: expected [ …(41) ] to deeply equal [] | not run (111 s); PLAUSIBLE |
+| | EM-B2a2 A2 — the lift moves nothing: the golden corpus, the draw count and the one-stream shape | the lift moved a byte of generated output: expected [ …(41) ] to deeply equal [] | PLAUSIBLE |
+| | EM-R1b A5 — a supplied transient chooser is still handed back, and the unpinned path is inert | the golden moved: an unpinned run took a branch this member added: expected [ …(41) ] to deeply equal [] | PLAUSIBLE |
+| `powerEconomyFreshness` | EM-R3 A4 — the golden is unmoved by construction, and a held bag does move it | the pin-aware guards moved generated output with no pin bag: expected [ …(41) ] to deeply equal [] | not run (157 s); PLAUSIBLE |
+| `rosterFinalUnderHeldRoster` | EM-R2 A1 — inert with no pins: the golden corpus and the coherence tail are byte-unmoved | a golden row moved with no pin bag anywhere: expected [ …(41) ] to deeply equal [] | **CONFIRMED THE BASE'S** (run alone at c0a157a5ce, 20:31Z: the same test, the same line) |
+| `x46NpcBand` | X-46 car 4 (iii) — dark, the world is byte-identical; sixty seeds generate byte-identically to the dark digests | v1 worlds this car moved: expected [ 'x46-dark-thorp-000', …(59) ] to deeply equal [] | not run (212 s); PLAUSIBLE |
+One shape: the generator's output no longer matches the stored golden digests (41 of 41 rows; 60 of 60 seeds), with no file of the
+test, the golden or `src/generators` changed by the doors. Two of the eight are confirmed red at the base; the other six are the same
+shape and are PLAUSIBLE the base's (not run there: each is a long run). The generator lane's, not the doors'.
