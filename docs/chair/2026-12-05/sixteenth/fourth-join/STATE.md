@@ -913,3 +913,24 @@ by themselves (`CompendiumPanel.jsx`, `AccountSubscriptionSection.jsx`, `account
 THE CHAIR'S RULING on STOP (2) (message of 23:24Z): THE JOIN'S WORDS STAND at the DM Screen (165dfa3aa's one empty line, no eyebrow, no subtitle); the doors' variants are spent; the register keeps the join's one row.
 A builder, DOORS 23, merges the join INTO the doors' cures lane, resolves the three files by this ruling and re-casts `doorsCuresCensusRows`; the chair sends its sha, which then merges here without conflict.
 Until then NOTHING is merged into the join except what the chair names. Unit (1) stands (8a11d9a605, held in 36da4bddd5).
+
+### UNIT (3): THE DOMAIN REDS' LANE (the chair's message of 23:39Z; written 23:50Z by date -u)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (json reporter, by name; before at 5d8f21c642 23:39Z, after 23:44Z) |
+|---|---|---|---|---|
+| JOIN-REDS 5 (BUILT 1a2f20089d) | join-reds-domain @ **083a58869c** (= its remote tip; holds the join at 89a900ebd9 by c94c7a3bd5) | **d776452e49** | none; 6 files: `governmentNameClassifiers127`, `editDeclarations`, `customContentTierGates`, `words-build/parts/ABOUT.md`, its STATE and SCAN-127-31-TABLE | 5 files before beside after, then the named gates and the census |
+
+| file | before (5d8f21c642) | after (d776452e49) |
+|---|---|---|
+| `sourceCitationIntegrity.walker` | 17 of 18, ARM 2 red, 32 rows | **17 of 18, ARM 2 STILL RED, 1 row** (below) |
+| `tests/domain/editDeclarations` | 6 of 6 | 6 of 6 |
+| `governmentNameClassifiers127` | 5 of 6 (127-31 F3 red) | **6 of 6** |
+| `customContentTierGates` | 7 of 8 (PIN 3 red) | **8 of 8** |
+| `mergeLadderHeldKeys` | 5 of 8 (A2, A5, A6) | 5 of 8 (A2, A5, A6): FIGURES laid at 19a5855f35, the owner's; nothing re-recorded |
+- **ARM 2's ONE ROW, A LANE'S FILE (to the chair, not cured here):** `docs/chair/2026-12-08/seventeenth/join-reds-domain/STATE.md:136 cites AboutManifesto.jsx:9225-9229 but
+  src/components/howto/AboutManifesto.jsx has 301 lines`: the lane's STATE quotes its own plant's citation, and the walker reads it as a live one. First bad
+  commit **1a2f20089** (the lane's unit 4, which also cured ABOUT.md's 32). The lane `lane/join-reds-domain-2026-12-08`.
+- Went green on the join: ARM 2's 32 ABOUT.md rows, `governmentNameClassifiers127` F3, `customContentTierGates` PIN 3 (the last two red before the merge, not on
+  JOINER 13's list; read by name here). NEW red: none, but ARM 2's surviving row is new in content (above).
+- The named gates equal: anchor walker 9/9 (copy ceiling 3 of 3, `copy.test.js` 26), manifest 10/10 TOTALITY green, `siteGrammarSheet` 16 (2 skipped),
+  `viewGrounds` 43, `viewPages` 283. `phoneChromeFloor.census` 8 of 9: its 20 rows identical to unit (1)'s (diffed); NONE NEWLY MOVED.
+CONFIRMED.
