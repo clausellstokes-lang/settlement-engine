@@ -22,6 +22,7 @@ if [ "$which" = about ]; then
   plant src/components/howto/AboutManifesto.jsx 's/<h3>\{title\}<\/h3>\n      <p>/<h3>{title}<\/h3>\n      <p style={{ fontSize: 13 }}>/' $T '(b)'
   plant src/components/howto/AboutManifesto.jsx 's/\{!first && <hr className="sg-rule" \/>\}//' $T '(c)'
   plant src/components/howto/AboutManifesto.jsx 's/className="sg-prose" style=\{\{ scrollMarginTop: ANCHOR_OFFSET \}\}/className="sg-prose"/' $T '(d)'
+  plant src/components/howto/AboutManifesto.jsx 's/className="sg-plate sg-plate--sheet sg-block"/className="sg-plate sg-block"/' $T '(c)'
   plant src/config/pageBackgrounds.js "s/  'about-what-this-is': Object.freeze\(\{ wash: 'about', width: 'reading' \}\),\n//" $T '(e)'
 fi
 if [ "$which" = roadmap ]; then

@@ -94,6 +94,7 @@ describe('About in the site grammar (SITE-PAGE ABOUT)', () => {
     for (const f of plates) {
       expect(f.querySelector('.sg-plate-ring svg[role="img"]'), 'the drawing in the plate\'s ring').toBeTruthy();
       expect(f.querySelector('figcaption')?.textContent.trim().length, 'its caption').toBeGreaterThan(20);
+      expect(f.classList.contains('sg-plate--sheet'), 'at desk width the plate spans the sheet (styles/aboutPage.css)').toBe(true);
     }
   });
 

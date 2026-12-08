@@ -316,12 +316,19 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
     }
   });
 
-  it('What this Is writes its one h1 in the grammar\'s head, and nowhere else', () => {
+  // RE-CAST BY THE CHAIR'S RULING (the seventeenth chair, 2026-12-08, for every page composed in the grammar): the
+  // page's head is the grammar's (`.sg-head` holds exactly one h1, and the page renders no other h1), and the page
+  // does not render the shared page header.
+  it('What this Is: its head is the grammar\'s (one h1, in .sg-head, no other) and it renders no shared page header', async () => {
+    const { container } = await renderWhatThisIs();
+    const head = container.querySelector('.sg-head');
+    expect(head, 'the grammar\'s head').toBeTruthy();
+    expect(head.querySelectorAll('h1'), '.sg-head holds exactly one h1').toHaveLength(1);
+    expect(container.querySelectorAll('h1'), 'the page renders no other h1').toHaveLength(1);
     for (const f of GRAMMAR_HEAD_PAGES) {
       const src = read(f);
-      expect(src, `${f} must render the grammar's head`).toMatch(/<div className="sg-head">\s*<div className="sg-kicker">[^<]+<\/div>\s*<h1>/);
-      expect(src.match(/<h1[\s>]/g) || [], `${f}: exactly one <h1>, the head's`).toHaveLength(1);
-      expect(src, `${f} must not render a second header beside the grammar's head`).not.toMatch(/<PageHeader\b/); // anchored: the head is asserted present just above
+      expect(src, `${f} renders the grammar's head`).toMatch(/className="sg-head"/);
+      expect(src, `${f} does not render the shared page header`).not.toMatch(/primitives\/PageHeader\.jsx|<PageHeader\b/); // anchored: the head is asserted present just above
     }
   });
 

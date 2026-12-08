@@ -29,6 +29,7 @@
 import '../../styles/siteGrammar.css';
 import '../../styles/siteWash.css';
 import '../../styles/wash/wash-about.css';
+import '../../styles/aboutPage.css';
 import AboutManifesto from '../howto/AboutManifesto.jsx';
 import CompareSection from './CompareSection.jsx';
 import useAboutHashScroll from './useAboutHashScroll.js';

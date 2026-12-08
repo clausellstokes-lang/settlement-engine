@@ -69,10 +69,11 @@ function Band({ id, title, children, first = false }) {
   );
 }
 
-/** A drawing of the subject's own, set as the grammar's plate: nothing inside it is redrawn. */
+/** A drawing of the subject's own, set as the grammar's plate: nothing inside it is redrawn. At desk width it
+ *  spans the reading sheet, not its line (styles/aboutPage.css, the chair's ruling of 2026-12-08). */
 function Plate({ caption, children }) {
   return (
-    <figure className="sg-plate sg-block">
+    <figure className="sg-plate sg-plate--sheet sg-block">
       <div className="sg-plate-ring">{children}</div>
       <figcaption>{caption}</figcaption>
     </figure>
