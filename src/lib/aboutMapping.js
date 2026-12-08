@@ -66,8 +66,6 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
   // The section sits after the premise and before the covenant.
   { id: 'table', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'for-everyone-at-the-table', heading: 'A canvas to build on and a world to explore' },
-  { id: 'covenant', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'the-covenant', heading: 'The Portability Covenant' },
   { id: 'mechanism', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'how-it-works', heading: 'One tick, in dependency order' },
   { id: 'ai', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,

@@ -30,11 +30,11 @@
  */
 
 import {
-  GOLD, GOLD_TXT, INK, SECOND as SEC, MUTED as MUT, BORDER as BOR, CARD,
+  GOLD_TXT, INK, SECOND as SEC, MUTED as MUT, BORDER as BOR,
   serif_, sans, FS, SLATE, SLATE_DEEP, PROSE_MAX, ANCHOR_OFFSET,
 } from '../theme.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
-import { RETENTION_MONTHS } from '../../config/entitlementLadder.js';
+import { supportMailto } from '../../copy/support.js';
 import { WholeLoopSchematic, TickDiagram } from './aboutSchematics.jsx';
 import ForgeExactDemo from './ForgeExactDemo.jsx';
 import FoundersRoll from './FoundersRoll.jsx';
@@ -79,22 +79,6 @@ function Caption({ children }) {
   return (
     <p style={{ fontSize: FS.sm, color: MUT, fontStyle: 'italic', textAlign: 'center',
       margin: '8px auto 0', maxWidth: 560, lineHeight: 1.55, fontFamily: sans }}>{children}</p>
-  );
-}
-
-// A covenant promise: what CANNOT happen, the mechanism that forbids it, and the
-// receipt a skeptic can open. The receipt is the load-bearing element.
-function Covenant({ claim, mechanism, receipt }) {
-  const mobile = useIsMobile();
-  return (
-    <div style={{ border: `1px solid ${BOR}`, borderLeft: `3px solid ${GOLD}`,
-      padding: '14px 16px', background: CARD, marginBottom: 12, breakInside: 'avoid' }}>
-      <div style={{ fontFamily: serif_, fontSize: FS.md, fontWeight: 700, color: INK, marginBottom: 6 }}>{claim}</div>
-      <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: '0 0 8px', fontFamily: sans }}>{mechanism}</p>
-      <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: GOLD_TXT, fontWeight: 700, textTransform: 'uppercase',
-        letterSpacing: '0.06em', marginBottom: 3 }}>The receipt</div>
-      <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.55, margin: 0, fontFamily: sans }}>{receipt}</p>
-    </div>
   );
 }
 
@@ -205,58 +189,23 @@ export default function AboutManifesto() {
         </p>
       </Band>
 
-      {/* ── BAND 3 · THE COVENANT ──────────────────────────────────────────── */}
-      <Band id={anchorFor('covenant')} eyebrow="Structural promises" title="The Portability Covenant">
-        <p style={{ ...PROSE, margin: '0 0 18px' }}>
-          These are not intentions. They are things the architecture cannot do, each with the
-          mechanism that forbids it and a receipt you can open. Where a promise is structural, no
-          policy can quietly reverse it.
-        </p>
-        <Covenant
-          claim="The same seed can never yield a different world."
-          mechanism="Every change flows through one deterministic tick. There is no wall-clock input and no hidden re-roll, so a world cannot drift behind your back between sessions."
-          receipt={<>The landing page forges the exact same town ({CD.meta.demoWorld.name}) every time, and a drift-gated replay test fails the build if that town ever changes. You can run it yourself at the bottom of this page.</>}
-        />
-        <Covenant
-          claim="The AI can never write to your world&rsquo;s canon."
-          mechanism="Canon changes are made only by the deterministic engine, through a registry of named operations. The AI reads that state and proposes prose; it has no operation that commits to canon. This is structural, not a policy we promise to keep."
-          receipt={<>Every one of the {CD.operations.count} registered operations is published with its class and scope in the <A href="/compendium?tab=operations">operation registry</A>.</>}
-        />
-        <Covenant
-          claim="No change can happen without leaving a receipt."
-          mechanism="Each operation carries a receipt reference and, where it is reversible, an undo token. The chronicle that writes itself is derived from those receipts, so it can only ever say what the simulation actually did."
-          receipt={<>The <A href="/compendium?tab=operations">operation registry</A> lists all {CD.operations.count} operations ({CD.operations.byKlass.canon} of them canon-class), each with the receipt it leaves and whether it can be undone.</>}
-        />
-        <Covenant
-          claim="Your world can never be locked inside this tool."
-          mechanism="Worlds export as print-ready PDFs, virtual-tabletop maps, and structured data. Exports you download are yours permanently. If you cancel, your saved settlements are not deleted out from under you."
-          receipt={<>Downgrade retention is pinned to the database itself: saved settlements stay retrievable for {RETENTION_MONTHS} months after a downgrade (source: migration 023), and downloaded exports survive anything that happens to the service. The whole promise is published as the <A href="/covenant">Portability Covenant</A>, and every line of it is bound to the capability that keeps it.</>}
-        />
-        <Covenant
-          claim="The engine can never resolve a named character&rsquo;s fate."
-          mechanism="The simulation moves world-level state: economies, institutions, the powers and who holds them. It deliberately stops at the threshold of a named person’s story, which is yours to tell. State, never fate."
-          receipt="Even when a settlement dies, the engine records that its last residents disperse with their fates unresolved. It kills no named character, ever, a rule enforced in the lifecycle kernel, not a stylistic choice."
-        />
-        <Covenant
-          claim="The maps can never show a world the engine doesn&rsquo;t hold."
-          mechanism="Every map renders from the same simulated state as the dossier. The engraved plates are drawn from the town&rsquo;s real geometry: no invented distances, no decorative places that don&rsquo;t exist in the data."
-          receipt={<>The landing&rsquo;s frozen map plates are drift-gated replays of the fixture town&rsquo;s own geometry; the plate test fails the build if a plate stops matching the town it claims to show. Browse the live data in the <A href="/compendium">Compendium</A>.</>}
-        />
-        <p style={{ ...PROSE, fontSize: FS.sm, margin: '4px 0 0', color: MUT }}>
-          Built and run by one person. The economics that keep that promise keepable are laid out
-          plainly on the <A href="/founders">Founders</A> page and in <A href="/pricing">pricing</A>.
-        </p>
-      </Band>
-
       {/* ── BAND 4 · THE MECHANISM (tick diagram BEFORE the text) ──────────── */}
       <Band id={anchorFor('mechanism')} title="One tick, in dependency order">
         <div style={{ margin: '4px auto 6px', maxWidth: 780 }}>
           <TickDiagram />
           <Caption>
-            Your seed, your constraints, and the prior state feed one deterministic tick. Every
-            change it makes lands in the ledger with its receipt. Nothing else touches the world.
+            Your seed, your constraints and the prior state feed one deterministic tick.
           </Caption>
         </div>
+        <p style={{ ...PROSE, margin: '14px 0 14px' }}>
+          The <A href="/compendium?tab=operations">operation registry</A> lists all{' '}
+          {CD.operations.count} operations the engine can perform, each with its class and whether it
+          can be undone.
+        </p>
+        <p style={{ ...PROSE, margin: '0 0 18px' }}>
+          The simulation moves world-level state: economies, institutions, the powers and who holds
+          them. It kills no named character: that story is yours to tell.
+        </p>
         <Mechanism title="The inputs">
           Your slider
           values, trade route, terrain, stress conditions, forced or excluded institutions, and
@@ -346,13 +295,10 @@ export default function AboutManifesto() {
         <p style={{ ...PROSE, margin: '0 0 16px' }}>
           This is a tool built by one person for people who take their worlds seriously, and it is
           built to be inspected. Open the <A href="/compendium">Compendium</A> and read the catalogs
-          the engine renders from its own registries. Read the{' '}
-          <A href="/compendium?tab=operations">operation registry</A> and see exactly what the engine
-          can and cannot do. If you find a fact this world states that does not trace back to a
-          cause, that is the one bug we want most: the <A href="/bounty">contradiction bounty</A> is
-          a standing invitation to send it. When you are ready, <A href="/pricing">pricing</A> is
-          plain-spoken and the ownership terms are on the page: you never need a subscription to
-          keep what you made, and you are never charged for a task that produced nothing.
+          the engine renders from its own registries. If a fact in a town has no cause you can
+          follow, tell us what you were looking at: use Feedback &amp; support in the footer, or write
+          to <A href={supportMailto('A fact with no cause')}>our support inbox</A>. The terms of a
+          purchase are on the <A href="/pricing">pricing page</A>.
         </p>
         <ForgeExactDemo />
         {/* The promised credits roll — dormant until a founder opts in (170). */}

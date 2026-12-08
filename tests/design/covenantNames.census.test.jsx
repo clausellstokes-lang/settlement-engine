@@ -34,13 +34,15 @@ describe('P36: one name for one covenant', () => {
     expect(container.querySelector('section').getAttribute('aria-label')).toBe('The Founders’ Covenant');
   });
 
-  it('About’s band names the Portability Covenant in full, at its old address', async () => {
+  // RULED-4 (1.2, 2026-12-06): About's covenant band goes, so About heads nothing "covenant".
+  it('About heads no covenant: its band is retired, with its unit and address', async () => {
     const { default: AboutPage } = await import('../../src/components/about/AboutWhatThisIs.jsx');
     const { container } = render(<AboutPage />);
     const all = headings(container);
-    expect(all).toContain('The Portability Covenant');
-    expect(all.filter((h) => /^the covenant$/i.test(h))).toEqual([]);
-    const unit = ABOUT_UNITS.find((u) => u.id === 'covenant');
-    expect(unit).toMatchObject({ anchor: 'the-covenant', heading: 'The Portability Covenant' });
+    expect(all).toContain('One tick, in dependency order');
+    expect(all.filter((h) => /covenant/i.test(h))).toEqual([]);
+    expect(ABOUT_UNITS.map((u) => u.id)).toContain('mechanism');
+    expect(ABOUT_UNITS.find((u) => u.id === 'covenant')).toBeUndefined();  // anchored: the band its facts joined is asserted present just above
+    expect(container.querySelector('#the-covenant')).toBeNull();  // anchored: the page's headings are asserted present above
   });
 });

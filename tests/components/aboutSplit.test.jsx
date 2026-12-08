@@ -66,9 +66,14 @@ const LEGACY_UNITS = [...LEGACY_MANIFESTO_BANDS, ...LEGACY_HANDBOOK_TABS];
 // and before the covenant on What this Is. Not a pre-split unit, so it carries no
 // legacy ?tab= and the legacy census above is unchanged.
 const ADDED_UNITS = ['table'];
-const ALL_UNITS = [...LEGACY_UNITS, ...ADDED_UNITS];
+// ── Sections RETIRED after the split, each by name with its cause ────────────
+// 'covenant' — RULED-4 (1.2, the words pass, 2026-12-06): About's covenant band goes and
+// its facts join the tick's band ('mechanism'). Its address, #the-covenant, is retired
+// with it: an old link lands on the page's head.
+const RETIRED_UNITS = ['covenant'];
+const ALL_UNITS = [...LEGACY_UNITS.filter((u) => !RETIRED_UNITS.includes(u)), ...ADDED_UNITS];
 // What this Is in reading order: the manifesto bands with the added section in its place.
-const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'table', 'covenant', 'mechanism', 'ai', 'close', 'compare'];
+const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'table', 'mechanism', 'ai', 'close', 'compare'];
 
 /**
  * THE INDEPENDENT ANCHOR CONTRACT — the published `#anchor` of every unit, and
@@ -87,7 +92,6 @@ const PUBLISHED_ANCHORS = Object.freeze({
   hero: ['about-what-this-is', 'what-this-is'],
   premise: ['about-what-this-is', 'the-premise'],
   table: ['about-what-this-is', 'for-everyone-at-the-table'],
-  covenant: ['about-what-this-is', 'the-covenant'],
   mechanism: ['about-what-this-is', 'how-it-works'],
   ai: ['about-what-this-is', 'where-the-ai-fits'],
   close: ['about-what-this-is', 'examine-it'],
@@ -527,7 +531,6 @@ describe('About split — the anchor landing, on the OTHER page', () => {
     'the-premise': 'howto/AboutManifesto.jsx',
     // ABOUT-CURRENT A1 (2026-11-10), the owner's "for everyone at the table" section.
     'for-everyone-at-the-table': 'howto/AboutManifesto.jsx',
-    'the-covenant': 'howto/AboutManifesto.jsx',
     'how-it-works': 'howto/AboutManifesto.jsx',
     'where-the-ai-fits': 'howto/AboutManifesto.jsx',
     'examine-it': 'howto/AboutManifesto.jsx',
@@ -576,12 +579,14 @@ describe('About split — the anchor landing, on the OTHER page', () => {
 // where a keeper looks a surface up, so these are the doors that were cut. Each arm
 // carries its own non-vacuity control: the page must have rendered real prose.
 describe('About split — the trust pages the About family opens', () => {
-  it('the What this Is page links the covenant and the contradiction bounty', async () => {
+  it('the What this Is page links neither retired trust page (RULED-4, 1.2)', async () => {
+    // /covenant and /bounty are retired by RULED-4; About's band and close no longer point at them.
     const { container } = await renderWhatThisIs();
     expect(container.textContent.length, 'the page rendered almost nothing').toBeGreaterThan(400);
     const hrefs = [...container.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
-    expect(hrefs, 'the portability covenant has no door from the About page').toContain('/covenant');
-    expect(hrefs, 'the contradiction bounty has no door from the About page').toContain('/bounty');
+    expect(hrefs, 'the page lost its link to the operation registry').toContain('/compendium?tab=operations');
+    expect(hrefs).not.toContain('/covenant');  // anchored: the registry link is asserted present in the same list just above
+    expect(hrefs).not.toContain('/bounty');  // anchored: the registry link is asserted present in the same list just above
   });
 
   it('the Practical Guide links the DM Screen and names canon in the living-world section', async () => {
