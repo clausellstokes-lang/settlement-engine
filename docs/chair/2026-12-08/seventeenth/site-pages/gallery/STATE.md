@@ -13,9 +13,20 @@ Sample: sample 5, `docs/chair/2026-12-05/sixteenth/site-look-research/samples/ga
 
 ## WHERE IT STANDS
 
-PART 0 measured and pushed (below and in `part0/`). NO PRODUCT FILE CHANGED. One question is with the chair (Q1). The
-seat closes `SITE-PAGE GALLERY STOP <the Gallery, part 1 red-first>` at its context line: a successor starts at
-RESUME PLAN below.
+SITE-PAGE GALLERY STOP <the Gallery, part 1, step 2 (the guard first)>. PART 0 is whole and pushed (below and in
+`part0/`). NO PRODUCT FILE CHANGED. The seat stopped at its context line (the sampled brief's 90,000 before a page's
+proofs). Q1 is RULED; Q2 to Q4 and the GONE rows below wait on the chair. A successor starts at RESUME PLAN step 1.
+
+WORDS (f), by script (`part0/WORDS-F.md`; SAME 21, RULED 7, THE PRODUCT'S 2, SAMPLE-NEW 7, GONE 13). THE PRODUCT'S
+(no ruling; the product's holds): the group head "Culture" (the fragment "Cultural tradition"); the switch's spoken
+name "Gallery view" (the fragment "Gallery"). SAMPLE-NEW (not built until ruled): the card's maker line "by <name>";
+"No public dossiers yet." (a key no component prints); the Founding Worlds section (head, three cards, their pictures'
+descriptions, teasers, "Visit <name>"). GONE (STAY in the nearest device until ruled, except where a ruling cuts):
+the kicker "From the community" (Q2); the card's gold "N votes" badge (the first of the two printings, Q3); the card's
+date; the card's population ("141 pop."); "0 public settlements" on the empty page; the empty lead "Be the first to
+publish one..." (RULED-4 GL1 governs its words); the dismiss "x"; the empty page's second "Forge your own"; the
+filtered-nothing line and "Clear filters" (no fragment draws that state: composed by the same devices on page 2); the
+lines shown only for some listings (description, reactions, "Living world N").
 
 ## THE REDS ON THE BASE THAT ARE NOT THIS LANE'S (said once, not chased)
 
