@@ -33,6 +33,85 @@ FOR THE OWNER'S VETO (wave 6; old beside new):
 |---|---|---|
 | Institutions, the class index, with a search typed | "Economy 80" over the 7 rows the search keeps | "Economy 7": under a search the counts follow the search, adding to the "results" line |
 
+### (2) THE ENTRY PAGE `/compendium/tier-village`: BUILT, PICTURED (guards `49f3f1b66`, layout `0fdd271d0`, pictures `06d8a3298`)
+
+THE PAGE (`TiersTab`, `CatalogTabs.jsx`; `REBUILT_SECTIONS.tiers = { reading: true }`, so `/compendium/tiers` takes the
+same body on the reading sheet, no deck): the line on tiers as `div#tiers.sg-prose.cx-note`; four `dl.sg-fields.cx-side`
+(the tiers, each `div#tier-<id>` with `dt` the size word and `span.cx-pop` "<band> pop." under it, `dd` its line; the six
+trade routes; the three threats, each `div.cx-long` so its label stays above on a phone; the seven terrains, the raw id
+set in capitals by the grammar's label voice, as before by case alone); the three headings `h2.cx-sec` keeping
+`trade-routes`, `threat`, `terrain`. ONE COLOUR: the tier, route and threat inks are gone (raw colour 1178 -> 1166,
+banked in `rawColorLiteral`). THE PATH LINE on an entry page (`CompendiumPanel.jsx`): "Compendium / <section> /
+<the entry's term>", the section step a link to `/compendium/<slug>` (`openSection`), the last `aria-current`. Every
+entry address takes it (an institution's too: "Compendium / Institutions / <name>"). Back kept. CSS (`compendiumPage.css`
+E, tokens only, from `extra.css`): `cx-pop`, `cx-note`, `h2.cx-sec`, `.sg-fields.cx-side > div[id]` scroll margin, and at
+600 px and under the label column 112 px beside its value (`cx-long` above).
+WORDS: the body's text equal to the base's to the character (the arm: 2,142 characters, sha256 `e39a4a66...`). Kept,
+GONE in the sample with no ruling naming it: "The engine has three arms (heartland, frontier, plagued)." NOT BUILT,
+SAMPLE-NEW, sent to the chair: "Weekly market" as a link to `/compendium/institutions#inst-weekly-market`.
+NUMBERS: each band from `CD.tiers` through `formatCount` (as before); no number typed.
+RED FIRST (CONFIRMED by execution): `tests/ui/compendiumGrammar.test.jsx` describe "the entry page
+/compendium/tier-village in the sample's form", five arms: 4 red at `96e78b748` (frame and path; field lists with
+headings and anchors; no inline paint or colour; the stylesheet with the 390 rule), the words arm green there by
+construction; 18 of 18 green at `0fdd271d0`. PLANTS (CONFIRMED, each reds its own arm, each restored to an equal
+sha256): the entry step dropped; the tiers' `cx-side` dropped; an inline `color` on a threat label; the 390 column
+`1fr`; "Trade route access" (reds the field-list and words arms).
+PINS BY NAME (12 files: the 7 that name `TiersTab`, `tier-village` or `compendium-entry`, `rawColorLiteral`,
+`houseDescReader.walker` (its `meta.desc` count 1 kept), `finalLinesPrintGate.walker`, `institutionLabelSeam.census`,
+`copyCorruption`): 97 passed, 5 skipped, 0 failed. ESLint on the four changed files: clean. `negativeAssertionAnchor.walker`
+and `phoneChromeFloor.census`: red at `2de7961ab` and at the tip on the same rows, none this lane's, once `/compendium`
+is banked: CEILING FELL, `phoneChromeFloor` `/compendium` floored 199 -> 193 (the Tiers page's lines left their phone
+sizes), banked with STATE.
+PICTURES: `pictures/README.md`, "SITE-PAGE COMPENDIUM 5, unit 2". Page height today / rebuilt / the sample on the
+build: desk 1,531 / 2,887 / 2,878 px; phone 2,385 / 3,512 / 3,467 px (the reading type and the painted head, as the
+sample; the chair's second-pass note on the phone's first screen stands).
+
+FOR THE OWNER (what a visitor sees changed): on Tiers & Routes, and on every tier's own address, the tiers, routes,
+threats and terrains are plain ruled lists on the paper: each name in small red capitals with a tier's population
+under it and its line beside it, no colour per tier; the section headings are plain titles with no coloured bar. The
+path at the top ends on the thing the address names ("... / Tiers & Routes / Village"), and "Tiers & Routes" in it
+goes back to the section. On a phone each short name sits beside its line.
+
+FOR THE OWNER'S VETO (wave 6; old beside new):
+| Where it prints | Before | After |
+|---|---|---|
+| Any entry's address, the path line | "Compendium / Tiers & Routes" (the last step plain) | "Compendium / Tiers & Routes / Village" (the section a link; the entry's own word last) |
+| Tiers & Routes, the tier names | six colours, one a tier | one colour (the label's red) |
+
+FOR THE OWNER'S SIGNING: nothing rose (raw colour 1178 -> 1166 and the phone floor's /compendium 199 -> 193 fell).
+
+THE OWNER'S, NAMED NOT CHANGED: on a phone the floating scroll button stands over the line column while it scrolls
+(`entry-390-tip-landed.jpg`, over "Port").
+
+### RESUME PLAN 5 (a successor starts here; supersedes RESUME PLAN 4's points 2 to 4)
+
+1. Set up as RESUME PLAN 4 point 1 (`npm ci`; `../chair`; a base worktree). Pictures and builds: `proofPages.mjs build
+   --tree <t> --work <dir>`; Playwright with `executablePath: '/opt/pw-browsers/chromium'` (the bundled shell is absent);
+   the seat's picture script (not kept) served `<dir>/e2e` as `proofPages.mjs`'s `serve` does, `reducedMotion`, fonts
+   awaited and 1.8 s, JPEG 70; the sample mounted by replacing `.sg > .sg-sheet` with the fragment and adding `extra.css`.
+2. (3) THE PROOFS, none run yet, as RESUME PLAN 3 point 3, on the front page, Institutions, Tiers & Routes and
+   `/compendium/tier-village`, base `bf24464a4` rebuilt on the merge's first parent. THE SCROLL PROOF READ AS A SHARE:
+   dropped frames over frames scrolled, the worst of at least three runs, raster time a frame beside it; a page passes
+   when the tip's worst share is at most twice the base's AND its raster time at most a quarter above. THE CHAIR ADDS
+   (2026-12-08): "Where a run scrolled so few frames that ONE dropped frame is by itself a larger share than the bar,
+   the share cannot be read. Such a page passes when its worst run dropped no more than one frame, the middle run of
+   its three dropped none, and its raster time a frame is no more than a quarter above the base's." A base page under
+   two screens is held against /terms and /pricing in the same run; counts beside every share. THE PRINT: the default
+   print is the measure; if the print with background graphics differs from the base, say the figures and add no print
+   rule. A failed proof is a STOP with the figures.
+3. THE NEXT SECTION in the front page's order (`src/lib/compendiumSections.js`; Institutions and Tiers & Routes done):
+   write its resume plan (its tab in `CatalogTabs.jsx` or its own file; its rows beside `CompendiumRoll.jsx`'s
+   `SectionIndex`, `RollGroup`, `RollRow`, `RollFacts`; a field list where a row is a label and a line, as `TiersTab`
+   now; its guards: frame, body devices, anchors once each, words equal to the base's by a hash of the body's text, no
+   inline paint, the stylesheet's rules).
+4. Close: merge the join (it stood at `25593112d2`; read what it holds by ancestry of a named sha; say the sha merged),
+   the recipe's step 9 on the merge (keep every lane's entries in the shared lists, run the generator and its check),
+   gates again by name; STATE; `SITE-PAGE COMPENDIUM <n> STOP <next section>`. The lane does not close with that seat.
+
+SITE-PAGE COMPENDIUM 5 STOP <3, not begun> (the seat's own context estimate reached its line after (0) and (2);
+(0) `96e78b748`; (2) guards `49f3f1b66`, layout `0fdd271d0`, pictures `06d8a3298`; STATE and the phone floor's fall
+banked in the commit after).
+
 ## SITE-PAGE COMPENDIUM 4
 
 Started at `git rev-parse HEAD` = `7e4db70d560e94944705625194fbed2f1a40bd48` (the checkout stood at `92bb14d2a`, an
