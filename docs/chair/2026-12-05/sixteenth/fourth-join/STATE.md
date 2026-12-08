@@ -471,3 +471,23 @@ LEFT, for the seat that carries the join on: the merges the chair names, one at 
 name; at the FINAL tree, the one set of runs once more (parts 2 and 3 and first paint are JOIN-RUNS 1's), the proseNumerics re-key (run the
 comparer first; re-key only on "multiset equal: true"), docCounts ONCE, the four parity pins at the rebuild (W-138). The three lint reds above
 go back to their lanes by the chair (two cures; the third is the joiner's re-key).
+
+## JOINER 11 (the seventeenth chair's joiner seat; start file JOINER 9's, read as JOINER 11, with the chair's prompt of 19:3xZ, which wins where they differ)
+
+Seated 2026-12-08 19:35 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (a stale local branch: the
+container's checkout lagged the remote); fast-forwarded the same minute, tree clean, to the prompt's base and the remote tip
+**340c64f1e027662e471860ccb51ef6728242d133**. Set up: `npm ci`, unshallowed. Units, in order: (i) WORDS-B; (ii) the phone census's
+live-route floor 28 -> 26, signed; (iii) the ground lane at a9b4c56beb with the legal pin's union. Runs by T-38: by name only, no directory whole.
+
+### UNIT (i): WORDS-B (written 19:41Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 19:37:35Z to 19:40:14Z) |
+|---|---|---|---|---|
+| WORDS-B | words-build-b @ 7e8993ff8f (= the lane's remote tip at 19:36Z) | **a131416ffc** | none; one file both sides touched, `tests/lint/presumedThings.widened.register.json`, auto-merged and parses | 33 files by name, 373 passed, 3 failed, 6 skipped (382); 31 of 33 files green |
+
+The 33 files: the lane's 19 changed test files that still exist (`tests/components/bountyPageWords.test.jsx` the lane deleted) and the
+lane's STATE-B gate list by name: the door walkers (`doorSites`, `doorMounts`), `founderPurchasePathAbsent`, `privacyPolicyParity`,
+`aboutCurrent`, `routeTitleContract`, `samenessCensus.walker`, `errorCopyBaseline`, `presumedThings.walker` (GREEN), `copyKeyResolution.walker`,
+`prerenderRoutes`, `sitemap`, `metaShell`, `voiceMechanics`. The two red files, both the BASE's by STATE-B's own base reads, the merge adding none:
+- `tests/copy/voiceMechanics.test.js` 2 of 33: `src/components/gallery/CampaignStatePanel.jsx` bang 0 -> 2 (WORDS-BUILD C's row, T-23).
+- `tests/components/phoneChromeFloor.census.test.js` 1 of 9 (registry rows): /create floored 624 -> 625, /settlements 869 -> 870, /realm and
+  /map roots 2 -> 3 and floored 496 -> 497, /gallery 669 -> 670 (STATE-B: "the base's, run at e5ce0621e7"). NOT SIGNED; they stay red by name.
