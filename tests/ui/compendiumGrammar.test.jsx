@@ -97,3 +97,51 @@ describe('the sections\' common frame in the grammar', () => {
     expect(container.querySelector('.sg')).toBeNull();
   });
 });
+
+// ================================================ THE INSTITUTIONS SECTION (SITE-PAGE COMPENDIUM 3) ====
+// The sample's `section-new.html`: the reading sheet; the deck in the head (the product's own line);
+// an index by class; one h2 per class with its anchor; the 282 institutions as anchored rows of a
+// ruled roll, each folding its entry's own text (the description, then its facts as a field list).
+describe('the Institutions section in the sample\'s form', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="institutions" />).container;
+
+  it('stands on the reading sheet with the product\'s deck in the head', () => {
+    const c = page();
+    const sheet = c.querySelector('.sg > .sg-sheet.sg-sheet--reading');
+    expect(sheet, 'the reading sheet').toBeTruthy();
+    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent)
+      .toBe('Every institution the simulator can generate, and what selects it.');
+  });
+
+  it('has an index by class whose every link lands on its class heading', () => {
+    const c = page();
+    const nav = c.querySelector('nav.sg-index[aria-label="Institutions by class"]');
+    expect(nav).toBeTruthy();
+    const links = [...nav.querySelectorAll('a')];
+    expect(links.map((a) => a.textContent)).toEqual(['Economy', 'Crafts', 'Religious', 'Government', 'Infrastructure', 'Defense', 'Criminal', 'Magic', 'Adventuring', 'Entertainment', 'Exotic']);
+    for (const a of links) {
+      const id = a.getAttribute('href').replace(/^#/, '');
+      expect(c.querySelector(`h2[id="${id}"]`)?.textContent, id).toBe(a.textContent);
+    }
+  });
+
+  it('sets every institution as an anchored row of a ruled roll, folding its own text', () => {
+    const c = page();
+    const rows = c.querySelectorAll('ul.cx-roll > li[id^="inst-"]');
+    expect(rows).toHaveLength(282);
+    for (const li of rows) {
+      expect(li.hasAttribute('data-filter-entry'), li.id).toBe(true);
+      expect(li.querySelector(':scope > details.cx-fold > summary .cx-name')?.textContent.length, li.id).toBeGreaterThan(0);
+      for (const dt of li.querySelectorAll('.cx-body dl.cx-facts dt')) {
+        expect(['Size', 'Priority slider', 'Backing', 'Services', 'Flows into'], li.id).toContain(dt.textContent);
+      }
+    }
+    expect(c.querySelectorAll('ul.cx-roll .cx-core')).toHaveLength(c.querySelectorAll('ul.cx-roll [title^="Always present"]').length);
+  });
+
+  it('no element of the page\'s own, its body included, carries an inline size, stripe, corner, shadow or fill', () => {
+    const c = page();
+    expect(ownInlineBreaches(c.querySelector('.sg'))).toEqual([]);
+  });
+});
