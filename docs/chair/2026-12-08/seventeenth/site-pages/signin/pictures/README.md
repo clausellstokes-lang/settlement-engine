@@ -24,3 +24,23 @@ phone, with the "Sign in to continue" line and without: at a desk "Email me a si
 account" stand on the first screen as they do today. To do it the rebuilt column is set closer: 8 px between its parts
 (16 before), a field's label 4 px above its field, and the product's name begins where today's does.
 Nothing else changes: every word, every field, its kind and label, their order, and what each button sends and where.
+
+## Register (SITE-PAGE SIGNIN 4)
+
+| File | What it shows |
+|---|---|
+| `register-rest-1440.jpg`, `register-rest-390.jpg` | Register as it opens, at a desk and on a phone, today beside rebuilt |
+
+## Reset password (SITE-PAGE SIGNIN 5)
+
+| File | What it shows |
+|---|---|
+| `reset-password-rest-1440.jpg`, `reset-password-rest-390.jpg` | /reset-password as it opens (the email step), at a desk and on a phone, today beside rebuilt |
+
+What a visitor sees changed on Reset: the same paper as Sign in. The dark band and the box are gone; the product's name,
+then "Reset your password", then its line "We will email you a reset link to set a new password." in the italic serif
+(it was small grey type in the band), then the step's own sentence in the body's type at 16 px (it was smaller), the
+email field, the gold "Continue", the plain square "Back to sign in" (it was a small borderless button) and the closing
+line "Remembered it? Back to sign in". Every word, the field, the order and what each button does are as today; all of
+it stays on the first screen. The second step (the security question) and the closing notice need the recovery service
+to answer and could not be pictured here; they take the same drawing (held by a test that renders them).
