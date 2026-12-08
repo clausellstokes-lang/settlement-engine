@@ -575,3 +575,19 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
     expect(container.querySelector('#forge'), 'the below fold stopped mounting above the phone').not.toBeNull();
   });
 });
+
+describe('HomeLanding: the pointer to prices sits beside the free line (site-page landing step 2, 2026-12-08)', () => {
+  for (const isMobile of [false, true]) {
+    test(`${isMobile ? 'phone' : 'desk'}: one "Credit pricing" control, in the free line, routing to pricing; none below the fold`, async () => {
+      const onNavigate = vi.fn();
+      const { container } = renderLanding({ isMobile, onNavigate });
+      const free = screen.getByText(landing.hero.reassure);
+      const link = within(free).getByRole('button', { name: landing.voice.pricingLink });
+      expect(container.querySelector('.sf-landing-hero').contains(link)).toBe(true);
+      link.click();
+      expect(onNavigate).toHaveBeenCalledWith('pricing');
+      if (!isMobile) await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+      expect(screen.getAllByText(landing.voice.pricingLink)).toHaveLength(1);
+    });
+  }
+});

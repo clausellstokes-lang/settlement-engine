@@ -49,6 +49,14 @@ const LIBRARY_LABEL = NAV.find(n => n.id === 'settlements')?.label;
 // the only first-paint work on the landing surface (spec §8).
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
 
+// The pointer to prices beside the free line: a text link in the free line's own voice.
+const PRICE_LINK = {
+  display: 'inline', minHeight: 0, padding: 0, border: 0, verticalAlign: 'baseline',
+  fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit', color: 'inherit',
+  textDecoration: 'underline', textDecorationThickness: 1, textUnderlineOffset: '0.15em',
+  '--sf-btn-bg': 'transparent', '--sf-btn-hover-bg': 'transparent',
+};
+
 // C2 THE FILM RULING: the hero sits over STILL-0, the desk (the growth film's
 // origin frame), not the old village scene — the journey begins at the desk and
 // the film scrubs desk → thorp on the first travel leg below. This eager still is
@@ -166,7 +174,21 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             </Button>
           </div>
           <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
-            {tl('hero.reassure')}
+            {tl('hero.reassure')}{' '}
+            {/* THE PAGE'S POINTER TO PRICES, BESIDE THE FREE LINE (sample 6, roadmap 4.A Add 2;
+                ruled by the seventeenth chair, 2026-12-08, question 7): both widths, in the free
+                line's own ink, size and weight, underlined. It goes where the closer's "Full
+                pricing" goes (`onNavigate('pricing')`). The Button primitive (no raw button),
+                stripped to a text link; the reassure sentence stays its own text node so it
+                reads whole. */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => onNavigate('pricing')}
+              style={PRICE_LINK}
+            >
+              {tl('voice.pricingLink')}
+            </Button>
           </div>
         </div>
         {/* Scroll cue → #forge. The bounce is on .sf-landing-cue (killed under

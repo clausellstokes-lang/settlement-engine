@@ -148,6 +148,7 @@ import { navigate } from '../../src/hooks/useRoute.js';
 import SaveQuotaMeter from '../../src/components/settlements/SaveQuotaMeter.jsx';
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
 import LandingBelowFold from '../../src/components/home/LandingBelowFold.jsx';
+import HomeLanding from '../../src/components/HomeLanding.jsx';
 
 beforeEach(() => {
   H.route = { view: 'compendium', params: {}, legacy: false, notFound: false };
@@ -289,6 +290,11 @@ describe('closed (the default build): every purchase control here is locked and 
     fireEvent.click(cta);
     expect(onNavigate).not.toHaveBeenCalledWith('pricing');
     // The pricing links are information, not purchases, and stay live.
+    // RE-POINTED 2026-12-08 (site-page landing, step 2; the chair's ruling 3): "Credit pricing"
+    // moved from under The voice to beside the hero's free line, so the arm reads it there.
+    // Was: the button inside LandingBelowFold. The guarantee above is unchanged, word for word.
+    cleanup();
+    render(<HomeLanding isMobile={false} signedIn={false} onNavigate={onNavigate} onSignIn={vi.fn()} />);
     const pricingLink = screen.getByText(landing.voice.pricingLink, { selector: 'button' });
     expectLive(pricingLink, landing.voice.pricingLink);
   });

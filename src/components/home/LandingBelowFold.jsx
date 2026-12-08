@@ -92,7 +92,8 @@ const capsLink = {
 // carried the reader between stops were cut as signposts (RULED-1 L7, 2026-12-08): the
 // section label below each stop already says where the reader is. Forging, pricing and the
 // gallery stay reachable: the hero and closer CTAs, the brief card's "Forge this exact town",
-// `voice.pricingLink`, `closer.fullPricing`, and each commons row's own 'Open' button.
+// the hero's `voice.pricingLink` (beside the free line since 2026-12-08), `closer.fullPricing`,
+// and each commons row's own 'Open' button.
 
 // The track minimum is capped at the column's own width: on a 390px phone the stop's
 // content box is 366px, and a bare 380px minimum pushed the page 2px sideways.
@@ -604,14 +605,6 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 beside its sibling ForgeExactButton, which already carries this chunk's
                 store and notice imports, so this section gains no module of its own. */}
             <VoiceNarrateButton onNavigate={onNavigate} />
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onNavigate('pricing')}
-              style={{ ...capsLink }}
-            >
-              {tl('voice.pricingLink')}
-            </Button>
           </div>
         </div>
       </section>
