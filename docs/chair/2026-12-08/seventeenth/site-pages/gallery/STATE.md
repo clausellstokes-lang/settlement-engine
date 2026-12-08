@@ -1,3 +1,4 @@
+SITE-PAGE GALLERY 3 IN HAND: (c) pushed, (e) next. `git rev-parse HEAD` at the seat's start: 8517b0723d1c25e8efb27044f05385f52f596cde (2026-12-08)
 BASE ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 (the join `lane/fourth-join-2026-12-06`; `git rev-parse HEAD` at the seat's start, 2026-12-08)
 
 # SITE-PAGE GALLERY: STATE
@@ -373,3 +374,36 @@ VITE_E2E_LOCAL_DATA=false npm run build -- --mode e2e`; Chromium at `/opt/pw-bro
 REDS NOT THIS LANE'S (said once): `presumedThings.walker` (2), `safetyReaderBytes` (1), `mutationCoverageManifest`
 (siteGrammarSheet's row), and those the first seat listed; on the join, `moduleScopeCwdRatchet` and the
 negative-assertion walker on `washOutlines.test.js` (the ground's lane cures both).
+
+## SITE-PAGE GALLERY 3
+
+Seat: SITE-PAGE GALLERY 3, this lane's one writer, from 8517b0723d (2026-12-08 21:53 UTC). Units in order: (c) the join
+and the scoped entry, (e) every proof on the scoped tree, (f) the close. No word and no layout of SITE-PAGE GALLERY 2's
+is changed.
+
+### (c) THE JOIN AND THE SCOPED ENTRY: BUILT
+
+- THE JOIN HOLDS THE GROUND FOR ONE PAGE WITHIN A VIEW, by ancestry: `git merge-base --is-ancestor f4f458a8c7
+  741fe2e3c0` HELD (and 8b1a832543 HELD).
+- MERGED: `lane/fourth-join-2026-12-06` at 741fe2e3c0a8ba622a1b4dca9682f96effb62551, the merge
+  f3580860670b89f2b69e4cb533da5d6bb1c437b5. One conflict, `src/config/pageBackgrounds.js`, no word judged: both sides of
+  `WASH_NAMES` kept (`['terms', 'privacy', 'about', 'roadmap', 'gallery']`) and of `VIEW_GROUNDS` (About's and the
+  Roadmap's entries beside the gallery's). `node scripts/generate-wash-outlines.mjs` rewrote the five outlines with no
+  change; `--check` OK, 5 outlines.
+- THE SCOPED ENTRY (8399afb3e): the TEMPORARY line of f80dcc145 replaced by
+  `gallery: Object.freeze({ pages: Object.freeze({ list: Object.freeze({ wash: 'gallery', width: 'working' }) }) }),`.
+- THE ARM OF THIS SEAT (arm 4 of `tests/design/galleryListGuards.test.jsx`, no new file): in the real `VIEW_GROUNDS`
+  the list washed (`gallery`, `working`, the base's painting fields) and every other `gallery` key of
+  `tests/config/viewPages.today.json` (hubs `/gallery/terrain/coastal`, `/gallery/at-war`; the frame
+  `/gallery/some-slug`; five store states each: 25 keys) equal to the base field for field. RED FIRST, by plant: the
+  whole-view entry put back, 25 failed, 2 passed; restored, sha256 equal.
+- GATES by name at the tip (`sh scripts/gate-tail.sh npx vitest run ...`): the recipe's step 7 (`viewGrounds`,
+  `pageBackgrounds`, `washOutlines`, `washWrapper`, `siteGrammarSheet`) with `viewPages`, `viewPageGround` and
+  `galleryListGuards`: 8 files, 424 passed, 2 skipped (`siteGrammarSheet`'s two build arms, no `dist` in the tree),
+  exit 0. `viewPages` 284, `viewPageGround` 12, `galleryListGuards` 37.
+- EVERY OTHER TEST THAT READS `pageBackgrounds.js`, by name (`pageBackgroundsAssets`, `aboutGrammar`, `roadmapGrammar`,
+  `boundBookReport`, `negativeAssertionAnchor.walker`, `dossierProseManifest`, `landingRealmTwins`, with
+  `mutationCoverageManifest`): 5 red at the tip, THE SAME 5 at the join 741fe2e3c0, none in a gallery file
+  (`mutationCoverageManifest`: `wordsBuildC.pins.test.js` has no row; the negative-assertion walker: `aboutSplit`,
+  `accountMenuRows`, `accountSeatTransferPanelSilent`, `copy.test`, `phantomQuota`; `dossierProseManifest` 3). Said
+  once, not chased.
