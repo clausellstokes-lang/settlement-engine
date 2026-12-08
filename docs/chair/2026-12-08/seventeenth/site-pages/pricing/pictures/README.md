@@ -28,3 +28,13 @@ boxes are gone.
 Not yet as it will land: in these pictures each plan's one line (for example "Generate any size from hamlet to metropolis,
 free. See if a campaign takes root.") stands in the table's third row; the chair has ruled that it stands under the plan's
 name in the table's head, and the landed page will set it there. These pictures are removed before the lane closes.
+
+## Added 2026-12-08 by SITE-PAGE PRICING 4: the top of the page as it has LANDED
+
+| File | What the screen shows |
+|---|---|
+| `1440-08-top-landed.jpg`, `390-08-top-landed.jpg` | The top of the page, signed out: on the left today, on the right the page as it is now in the product on this branch |
+
+The earlier pictures showed each plan's one line in the table's third row; on the landed page it stands under the plan's
+name in the table's head, above its price (here: "Generate any size from hamlet to metropolis, free. See if a campaign takes
+root." under Wanderer). On a phone the Cartographer's line ends with "Under development" on a line of its own.
