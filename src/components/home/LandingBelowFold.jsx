@@ -85,6 +85,22 @@ const PANEL_BG = CARD;
 const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : FS['34'], fontWeight: 600, lineHeight: 1.15, color: INK });
 const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xl, lineHeight: 1.65, color: BODY };
 const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, padding: '28px 30px' };
+// ORDER 7 (the chair, on the sample's second pass): each sentence of a two-sentence heading
+// starts its own line, and a sentence that wraps is balanced, so no word stands alone on a
+// last line. Typesetting only: the first part keeps its trailing space, so the heading's text
+// is the copy key's to the character (site-page landing step 7, 2026-12-08). `blocks`: each
+// sentence its own balanced block (a sentence that wraps); without it, one line break (the
+// closer, whose sentences each fit a line, keeps its text nodes for the tests that find it).
+const BALANCED = { textWrap: 'balance' };
+const SENTENCE = { display: 'block', textWrap: 'balance' };
+function sentenceLines(text, blocks = false) {
+  const s = String(text);
+  const m = /[.!?](\s+)\S/.exec(s);
+  if (!m) return s;
+  const cut = m.index + 1 + m[1].length;
+  if (blocks) return <><span style={SENTENCE}>{s.slice(0, cut)}</span><span style={SENTENCE}>{s.slice(cut)}</span></>;
+  return <>{s.slice(0, cut)}<br />{s.slice(cut)}</>;
+}
 const capsLink = {
   fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.04em',
   textTransform: 'uppercase', color: GOLD_TXT,
@@ -525,7 +541,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         <Waypoint pill={tl('forge.waypoint')} />
         <div style={twoColGrid(28)}>
           <div style={panelStyle}>
-            <h2 id="sf-forge-title" style={h2Style(isMobile)}>{tl('forge.h2')}</h2>
+            <h2 id="sf-forge-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('forge.h2'), true)}</h2>
             <p style={proseStyle}>{tl('forge.body')}</p>
             <p style={{ ...proseStyle, fontStyle: 'italic', fontSize: FS['16'], color: SECOND, marginBottom: SP.xl }}>
               {tl('forge.axiom')}
@@ -615,7 +631,7 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
         <div style={twoColGrid(28)}>
           <div style={panelStyle}>
-            <h2 id="sf-realm-title" style={h2Style(isMobile)}>{tl('realm.h2')}</h2>
+            <h2 id="sf-realm-title" style={{ ...h2Style(isMobile), ...BALANCED }}>{sentenceLines(tl('realm.h2'), true)}</h2>
             {(doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT)) && (
               <p style={proseStyle}><UnderDevelopmentMark doors={REALM_STOP_DOORS} block /></p>
             )}
@@ -685,8 +701,8 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         <div style={{ maxWidth: 880, margin: `${SP.xxl * 2}px auto 0`, textAlign: 'center' }}>
           <h2 id="sf-closer-title" style={{
             margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : FS['44'],
-            fontWeight: 600, lineHeight: 1.15, color: PARCH,
-          }}>{tl('closer.h2')}</h2>
+            fontWeight: 600, lineHeight: 1.15, color: PARCH, ...BALANCED,
+          }}>{sentenceLines(tl('closer.h2'))}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
           </div>

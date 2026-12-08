@@ -99,8 +99,10 @@ describe('HomeLanding — scrollable landing', () => {
       landing.forge.h2, landing.voice.h2,
       landing.realm.h2, landing.commons.h2, landing.closer.h2,
     ];
+    // Step 7 (site-page landing, 2026-12-08) sets the Forge and Realm headings' sentences in their own
+    // blocks, so each heading is found by its role and its name, which is the key's text.
     for (const h2 of headings) {
-      expect(await screen.findByText(h2)).toBeTruthy();
+      expect(await screen.findByRole('heading', { name: h2 })).toBeTruthy();
     }
     // The removed section leaves no copy behind to render by accident — and BOTH
     // absences are anchored on a live sibling that travels the same registry path,
@@ -674,5 +676,23 @@ describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the ph
     expect(sizes.length).toBeGreaterThan(3);
     expect(Math.min(...sizes)).toBeGreaterThanOrEqual(12);
     expect(screen.getByText(landing.hero.reassure).style.fontSize).toBe('12px');
+  });
+});
+
+describe('HomeLanding: a heading\'s sentences each start their own line (site-page landing step 7, 2026-12-08)', () => {
+  test('desk: the Forge, Realm and closing headings break once, after the first sentence, and read as their keys', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    for (const [id, key] of [['sf-forge-title', landing.forge.h2], ['sf-realm-title', landing.realm.h2], ['sf-closer-title', landing.closer.h2]]) {
+      const h2 = container.querySelector(`#${id}`);
+      expect(h2.textContent, id).toBe(key);
+      const parts = id === 'sf-closer-title' ? h2.querySelectorAll('br') : h2.querySelectorAll(':scope > span');
+      expect(parts, id).toHaveLength(id === 'sf-closer-title' ? 1 : 2);
+      const first = h2.firstChild.textContent;
+      expect(first, id).toMatch(/[.!?] $/);
+      expect(key.startsWith(first), id).toBe(true);
+    }
+    expect(container.querySelector('#sf-voice-title br')).toBeNull();
+    expect(container.querySelector('#sf-commons-title br')).toBeNull();
   });
 });

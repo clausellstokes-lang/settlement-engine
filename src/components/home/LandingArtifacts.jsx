@@ -467,7 +467,7 @@ export function RealmMapCard() {
           <div style={{ fontFamily: serif_, fontSize: FS['22'], fontWeight: 600, color: INK, marginBottom: SP.sm }}>
             {tl('realm.clockValue', { week: fixture.weeks })}
           </div>
-          {/* Decorative — non-interactive span in the plain face of a button (§3.8; step 4: one gold action a screen). */}
+          {/* Decorative: a non-interactive span in the plain face of a button (§3.8; step 4: one gold action a screen). */}
           <span style={{
             display: 'inline-flex', alignItems: 'center', fontFamily: sans, fontSize: FS['14'], fontWeight: 800,
             color: 'var(--oc-btn-ink)', background: 'var(--oc-btn-fill)', border: '1px solid var(--oc-btn-border)', padding: '5px 12px',

@@ -984,3 +984,22 @@ CENSUS: `phoneChromeFloor.census` `/home` floored 8 to 7 (the cue), re-recorded 
 Gates by name (38 files: step 4's thirty, every test that names `HomeLanding`, `phoneChromeFloor.census`): green but the base's reds (`landingFixtureForgeRoad` (a)(b), `proseNumerics`, `phoneChromeFloor.census` on its other rows).
 
 FOR THE OWNER (step 6): "All the small print along the road (labels, tags, the grey notes, the buttons) is a size larger at a desk; nothing is tiny any more. On a phone the first screen is as it was."
+
+### PICTURES (pushed alone): abb236f2aedb9fc3b6b5f24caf118faf965b46ea
+
+`pictures/`, 14 pairs and a README: 1440 the first screen and each stop, 390 the first screen, today (6fbd84e61) beside rebuilt (97eef4096); the accepted sample 6 mounted on the lane before step 2 (df0a2864f, the DOM its edits were written for) beside the build. The sha was sent to the chair at once.
+
+First paint after steps 3 to 6, old (6fbd84e61) beside new (97eef4096): `dist/index.html` 7,272 B and 7,272 B (the same bytes but the hashes); the render-blocking stylesheet `index-CgM5Al90.css` 19,742 B, the same file; the entry chunk 490,216 B to 490,180 B (fell 36); no eager import added. The lazy `HomeLanding` chunk 10,842 B to 10,803 B (fell).
+
+### Step 7, A HEADING'S SENTENCES EACH ON ITS OWN LINE (built)
+
+What: the Forge and Realm headings set each sentence as its own block with `text-wrap: balance`; the closing heading breaks once after its first sentence (its sentences each fit a line; its text nodes stay, so the many tests that find it by its text are unmoved). The text of each heading is the copy key's, to the character (the first part keeps its trailing space). Measured in Chromium at 1440 on the build: Forge "Pick a size and forge. / Eighteen dials when / you want them." (today: ".../ Eighteen dials when you / want them."), Realm "Make it canon. / Then let the world / happen to it." (today: "Make it canon. Then let the / world happen to it."), closer "The world holds together. / Yours can too." (today one line). Voice and Commons unchanged. Also: the "Advance time" comment's long dash (step 4's rewrite) replaced by a colon.
+
+Guard: new describe in `tests/ui/homeLanding.test.jsx` (each of the three headings reads as its key, breaks once after its first sentence; Voice and Commons do not break). At 97eef4096: red. Tip: green. Plant (`sentenceLines` returning the text whole): 1 red; restored, sha256 equal (de836b040c9b5740, the file before the blocks variant).
+
+PINS RE-POINTED (for the reader seat; each guarantee word for word unchanged):
+
+| Pin | Guarantee (unchanged) | Old | New |
+|---|---|---|---|
+| `tests/copy/landingClaimsParity.test.js`, arm "the anon size ceiling is actually RENDERED in §01 Forge", its first ANCHOR | "ANCHOR: §01 Forge did not render — the arm below would be vacuous" | `expect(html).toContain(landing.forge.h2)` | `expect(html.replace(/<[^>]+>/g, '')).toContain(landing.forge.h2)` (the heading read as text; its two blocks are tags) |
+| `tests/ui/homeLanding.test.jsx`, "all five section headings render from the copy registry" | the five headings render from the registry | `screen.findByText(h2)` | `screen.findByRole('heading', { name: h2 })` (a heading whose sentences are blocks has no single text node) |

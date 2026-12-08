@@ -87,7 +87,9 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
     // string is green forever. These two §01 siblings ANCHOR the render: if the
     // section stops rendering, or the component throws, or the copy keys move,
     // the anchor reds before the disclosure assertion is ever reached.
-    expect(html, 'ANCHOR: §01 Forge did not render — the arm below would be vacuous').toContain(landing.forge.h2);
+    // The heading sets each sentence in its own block (site-page landing step 7, 2026-12-08): read
+    // as text, without its tags, it is the key to the character.
+    expect(html.replace(/<[^>]+>/g, ''), 'ANCHOR: §01 Forge did not render — the arm below would be vacuous').toContain(landing.forge.h2);
     expect(html, 'ANCHOR: §01 Forge body did not render').toContain(landing.forge.body);
     // The disclosure itself, in the bytes an anonymous visitor receives.
     expect(html, 'the anon size ceiling is not rendered on the landing (§363.1 / §320.3)').toContain(landing.forge.ceiling);
