@@ -2214,6 +2214,13 @@ check_caught "site-page-about every section of About stands under the grammar ru
 #      restored byte-identically (sha256) => 4 passed.
 perl -0pi -e 's/            <hr className="sg-rule" \/>\n            <section/            <section/' src/components/howto/RoadmapPage.jsx
 check_caught "site-page-about each state of the Roadmap stands under the grammar rule" src/components/howto/RoadmapPage.jsx "npx vitest run tests/design/roadmapGrammar.test.jsx --no-file-parallelism" "each state is a section under the rule"
+# 169. WORDS-BUILD C'S RULED ROWS STAND IN THE SOURCE (WORDS-BUILD C3, the seventeenth chair, 2026-12-08).
+#      RULED-7 S6: the reactivation refusal drops its "Try again." and reads its old line again;
+#      tests/copy/wordsBuildC.pins.test.js must red on that row.
+#      Measured in this checkout (WORDS-BUILD C3, 2026-12-08): clean => 169 passed; planted => 1 red, 168 passed,
+#      title_matches=1; restored byte-identically => 169 passed.
+perl -0pi -e "s/    reactivateFail:      'That settlement could not be reactivated\. Try again\.',/    reactivateFail:      'That settlement could not be reactivated.',/" src/copy/en.js
+check_caught "words-build-c/RULED-7 S6 the reactivation refusal says Try again" src/copy/en.js "npx vitest run tests/copy/wordsBuildC.pins.test.js --no-file-parallelism" "RULED-7 S6: src/copy/en.js"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

@@ -34,12 +34,9 @@
  *
  * ZERO EAGER. Lazy route (AppViews registers it via lazy()).
  */
-import { GOLD, GOLD_TXT, INK, SECOND as SEC, BORDER as BOR, PAGE_MAX, ANCHOR_OFFSET, serif_, FS, swatch } from './theme.js';
-import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../config/tierFacts.js';
+import { GOLD, ANCHOR_OFFSET, serif_, FS, swatch } from './theme.js';
+import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE, FOUNDER_SEATS } from '../config/tierFacts.js';
 import { useFlag } from '../lib/flags.js';
-import Page from './primitives/Page.jsx';
-import PageHeader from './primitives/PageHeader.jsx';
-import AccountFAQ from './account/AccountFAQ.jsx';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
 import { anchorFor, unitsForView, ABOUT_GUIDE_VIEW } from '../lib/aboutMapping.js';
 import { NAV } from '../lib/routes.js';
@@ -48,10 +45,15 @@ import useAboutHashScroll from './about/useAboutHashScroll.js';
 // V-26b: the house-voice draft of the handbook narrative, rendered only when the
 // (default-off) `handbookVoice` flag is on. Rides this already-lazy chunk (zero eager).
 import { VoicedConceptIntro, VOICED_HEADER } from './howto/HandbookVoiced.jsx';
-import useIsMobile from '../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 import { doorClosed, DOOR } from '../lib/underDevelopment.js';
 import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
+// SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4): the page is composed in the site grammar on the wash
+// (src/config/pageBackgrounds.js lists `about-guide` under the outline `guide`). The stylesheets arrive with this
+// lazy chunk only, never with the landing's first paint.
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-guide.css';
+import '../styles/guidePage.css';
 
 // ABOUT-CURRENT A2 (2026-11-10): the saved-settlement seat's label, read from the route
 // table so the Guide names it the way the header does (it was "Settlements" until the
@@ -63,8 +65,6 @@ const LIBRARY = NAV.find((n) => n.id === 'settlements')?.label;
 // many ~COL-wide columns as fit, and collapses to a single column on narrow
 // screens — no media queries needed. Direct children opt out of mid-column
 // splitting with breakInside.
-const COLS = (col = 340) => ({ columnWidth: `${col}px`, columnGap: '22px' });
-const NO_BREAK = { breakInside: 'avoid', WebkitColumnBreakInside: 'avoid' };
 
 // THE ANCHOR LANDING OFFSET is theme.js's ANCHOR_OFFSET (imported above). The
 // painted arrow header is `position:'sticky', top:0` with the feather hanging below
@@ -81,12 +81,16 @@ const NO_BREAK = { breakInside: 'avoid', WebkitColumnBreakInside: 'avoid' };
  * same content, addressable, always open (design §3).
  */
 function GuideSection({ unit, heading, children }) {
+  // The grammar's section: a rule, then the section in the prose with its h2. The id stays on the section with
+  // today's scroll margin, so every address that landed on it lands as before, its heading clear of the header.
   return (
-    <section id={anchorFor(unit)} style={{ margin: '0 0 40px', scrollMarginTop: ANCHOR_OFFSET }}>
-      <h2 style={{ fontFamily: serif_, fontSize: FS['22'], fontWeight: 600, color: INK,
-        margin: '0 0 14px', lineHeight: 1.2 }}>{heading}</h2>
-      {children}
-    </section>
+    <>
+      <hr className="sg-rule" />
+      <section id={anchorFor(unit)} className="sg-prose" style={{ scrollMarginTop: ANCHOR_OFFSET }}>
+        <h2>{heading}</h2>
+        {children}
+      </section>
+    </>
   );
 }
 
@@ -133,61 +137,57 @@ export const SECTION_BLURBS = Object.freeze({
  * cannot list a section this page does not render, nor miss one it does.
  */
 function SectionNav() {
-  const mobile = useIsMobile();
+  // SITE-PAGE GUIDE: the five boxes became the grammar's index, a ruled list (device 12): each row a link to
+  // its part, the part's name (underlined) then its one line (children[0] and [1], as aboutSplit reads them).
   return (
-    <nav aria-label="Sections of this guide" style={{ margin: '0 0 34px' }}>
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))', gap:10 }}>
+    <nav aria-label="Sections of this guide" className="guide-block">
+      {/* RULED-2 row N6 (the roadmap's 4.I2, add 1): the index's three words, the one wording this page adds. */}
+      <p className="guide-index-head">In this guide</p>
+      <ul className="sg-roll guide-roll">
         {unitsForView(ABOUT_GUIDE_VIEW).map((u) => (
-          <a key={u.id} href={`#${u.anchor}`}
-            style={{ display:'block', textDecoration:'none', border:`1px solid ${BOR}`,
-              borderLeft:`3px solid ${GOLD}`, padding:'12px 14px' }}>
-            <div style={{ fontFamily:serif_, fontSize:FS.md, fontWeight:700, color:INK, marginBottom:4 }}>
-              {u.heading}
-            </div>
-            <div style={{ fontSize:proseFontSize(FS.xs, mobile), color:SEC, lineHeight:1.5 }}>{SECTION_BLURBS[u.id]}</div>
-          </a>
+          <li key={u.id}>
+            <a href={`#${u.anchor}`}>
+              <span>{u.heading}</span>
+              <span>{SECTION_BLURBS[u.id]}</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </nav>
   );
 }
 
 /** A sub-heading inside a section — the h3 rung of the page's heading tree. */
-function SubHead({ children, size = FS.md }) {
+function SubHead({ children }) {
+  return <h3>{children}</h3>;
+}
+
+/**
+ * A numbered step: an item of the prose's ordered list (`ol.guide-steps`), its number the list's own (the gold
+ * circles are gone). The `n` each call site passes is the reading order only; the list numbers itself. A step's
+ * text is a paragraph inside its item (a closed-door mark's parent stays a P); `aside` is a second paragraph,
+ * italic as before.
+ */
+function Step({ children, aside = null }) {
   return (
-    <h3 style={{ fontFamily: serif_, fontSize: size, fontWeight: 600, color: INK, margin: '0 0 8px' }}>
-      {children}
-    </h3>
+    <li>
+      <p>{children}</p>
+      {aside && <p className="guide-aside">{aside}</p>}
+    </li>
   );
 }
 
-function Step({ n, children }) {
-  const mobile = useIsMobile();
-  return (
-    <div style={{ display:'flex', gap:10, marginBottom:8, alignItems:'flex-start' }}>
-      <div style={{ width:22, height:22, borderRadius:'50%', background:GOLD, color:swatch.white,
-        fontSize:chromeFontSize(FS.xs, mobile), fontWeight:800, display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, marginTop:1 }}>
-        {n}
-      </div>
-      <p style={{ fontSize: FS['12.5'], color:INK, lineHeight:1.6, margin:0 }}>{children}</p>
-    </div>
-  );
-}
-
+/** A tip: a paragraph of the prose (its box, fill and stripe are gone; its words stay). */
 function Tip({ children }) {
-  return (
-    <div style={{ padding:'8px 12px', background:`${GOLD}10`, border:`1px solid ${GOLD}40`,
-      borderLeft:`3px solid ${GOLD}`, marginTop:12 }}>
-      <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.55, margin:0 }}>{children}</p>
-    </div>
-  );
+  return <p>{children}</p>;
 }
 
-function Row({ label, children, lw=120 }) {
+/** A label and its line: one row of a ruled list (guidePage.css `.guide-rows`), today's two spans. */
+function Row({ label, children }) {
   return (
-    <div style={{ display:'flex', gap:8, padding:'5px 0', borderBottom:`1px solid ${BOR}` }}>
-      <span style={{ fontSize:FS.sm, fontWeight:700, color:INK, minWidth:lw, flexShrink:0 }}>{label}</span>
-      <span style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{children}</span>
+    <div>
+      <span>{label}</span>
+      <span>{children}</span>
     </div>
   );
 }
@@ -245,92 +245,93 @@ function QuickStart() {
 
   const quickSteps = (
     <>
-      <SubHead size={FS.lg}>Your first settlement</SubHead>
+      <SubHead>Your first settlement</SubHead>
+      <ol className="guide-steps">
       <Step n={1}>Signed in, pick a <strong>mode</strong> on the Create tab: <strong>Basic</strong> for minimal config (size, route, threat, terrain) or <strong>Advanced</strong> for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.</Step>
       <Step n={2}>Pick a <strong>tier</strong>. Hamlet or Village for a small roadside settlement, Town for a proper community. Without an account you forge a {ANON_MAX_SIZE_LABEL} only; sign in free for every size.</Step>
-      <Step n={3}>Pick a <strong>trade route</strong>. Road is the safe default. Port and Crossroads produce richer economies. Pick a <strong>nearby terrain</strong>. Forests, mountains, and coastlines affect what resources appear and which supply chains are viable.</Step>
-      <div style={{ display:'flex', gap:10, marginBottom:8, alignItems:'flex-start', paddingLeft:32 }}>
-        <div style={{ width:6, height:6, borderRadius:'50%', background:swatch['#B8860B'], flexShrink:0, marginTop:7 }}/>
-        <p style={{ fontSize: FS['12.5'], color:swatch['#5A3A00'], lineHeight:1.6, margin:0, fontStyle:'italic' }}>To get a specific service such as <em>Remove Curse</em> or <em>Healing</em>, find the institution that provides it in the Compendium's <strong>Institutions</strong> tab, then force that institution in Advanced mode's <strong>Institutions</strong> step.</p>
-      </div>
+      <Step n={3} aside={<>To get a specific service such as <em>Remove Curse</em> or <em>Healing</em>, find the institution that provides it in the Compendium's <strong>Institutions</strong> tab, then force that institution in Advanced mode's <strong>Institutions</strong> step.</>}>Pick a <strong>trade route</strong>. Road is the safe default. Port and Crossroads produce richer economies. Pick a <strong>nearby terrain</strong>. Forests, mountains, and coastlines affect what resources appear and which supply chains are viable.</Step>
       <Step n={4}>Hit <strong>Generate</strong>. Read the <strong>Overview</strong> tab first.</Step>
       <Step n={5}>Browse the <strong>NPCs</strong> and <strong>Power</strong> tabs to build your session picture. Daily Life is for mid-session quick reference.</Step>
       <Step n={6}><strong>Save</strong> to the {LIBRARY} tab to keep it for future sessions. You can also <strong>Export</strong> a print-ready PDF briefing (unlimited with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement's PDF), or copy the Narrative AI Prompt for any AI assistant.</Step>
+      </ol>
       <Tip>You don't need to read every section before the session starts. The Overview and Daily Life are designed for the table. The other tabs are for prep and immersion.</Tip>
     </>
   );
 
-  // Two-column on a wide desktop page (steps left, the "why" concept right);
-  // wraps to a single column on narrow screens via flex-wrap + flex-basis.
+  // One reading column (SITE-PAGE GUIDE): the steps, then the "why" concept, in the order they always read.
   return (
-    <div style={{ display:'flex', flexWrap:'wrap', gap:28, alignItems:'flex-start' }}>
-      <div style={{ flex:'2 1 440px', minWidth:0 }}>
-        {quickSteps}
-      </div>
-      <div style={{ flex:'1 1 320px', minWidth:0 }}>
-        <SubHead size={FS.lg}>Why it works this way</SubHead>
-        {voiced ? <VoicedConceptIntro /> : conceptIntro}
-      </div>
-    </div>
+    <>
+      {quickSteps}
+      <SubHead>Why it works this way</SubHead>
+      {voiced ? <VoicedConceptIntro /> : conceptIntro}
+    </>
   );
 }
 
 function PowerUser() {
   return (
-    <div style={COLS(360)}>
-      <div style={{ ...NO_BREAK, marginBottom:18 }}>
+    <>
+      <div className="guide-group">
         <SubHead>Sliders, stresses and institutions</SubHead>
-        <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, marginBottom:10 }}>
+        <p>
           The five sliders compete for institutional probability. Raising Economy doesn't suppress Military,
           it makes economic institutions more likely. High Religion with low Magic triggers heresy suppression.
           High Criminal with low Military enables shadow governance. Think of sliders as describing what the
           settlement <em>cares about</em>.
         </p>
+        <ol className="guide-steps">
         <Step n={1}>In Advanced mode's <strong>Institutions</strong> step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excludes all trade infrastructure.</Step>
         <Step n={2}>Apply <strong>Stress Conditions</strong> (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify institution probabilities, NPC goals, power tensions, and safety profiles.</Step>
         <Step n={3}>Multiple stresses <strong>compound</strong>. Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each active stress.</Step>
+        </ol>
         <Tip>Forces and exclusions persist through regeneration.</Tip>
       </div>
 
-      <div style={{ ...NO_BREAK, marginBottom:18 }}>
+      <div className="guide-group">
         <SubHead>Linking settlements as neighbours</SubHead>
-        <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, marginBottom:10 }}>
+        <p>
           Forge settlements that know about each other. The relationship type modifies the economic engine,
           power weights, and institution probabilities. All linking is done from the <strong>{LIBRARY}</strong> tab.
         </p>
+        <ol className="guide-steps">
         <Step n={1}>Open a saved settlement in the <strong>{LIBRARY} tab</strong>. In the detail view, click <strong>Link a Neighbouring Settlement</strong> and choose another saved settlement.</Step>
         <Step n={2}>Pick a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
         <Step n={3}>To bias a <em>new</em> settlement against an existing neighbour: in the {LIBRARY} tab, click <strong>Set as Neighbour</strong> on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.</Step>
         <Step n={4}>Open either settlement's <strong>Relationships</strong> tab to see the inter-settlement picture: relationship, NPC contacts, and active engagements.</Step>
         <Step n={5}>With Cartographer, use <strong>Edit Names</strong> in the {LIBRARY} tab to rename any NPC or power. Changes cascade to all linked partner records automatically.</Step>
+        </ol>
         <Tip>A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides.</Tip>
       </div>
 
-      <div style={{ ...NO_BREAK, marginBottom:18 }}>
+      <div className="guide-group">
         <SubHead>Managing Saved Settlements &amp; Campaigns</SubHead>
-        <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, marginBottom:10 }}>
+        <p>
           The {LIBRARY} tab is your campaign library. Your saves live here; campaigns, linking, and map placement come with Cartographer.
           <UnderDevelopmentMark doors={DOOR.REALM} />
         </p>
+        <ol className="guide-steps">
         <Step n={1}><strong>Save</strong> after generating to store a settlement in your library.</Step>
         <Step n={2}><strong>Campaigns</strong> (Cartographer). Group settlements into named campaign folders directly inside the {LIBRARY} tab. Use the arrow button on any saved settlement to move it between campaigns. Export a campaign to PDF for a complete campaign dossier.</Step>
         <Step n={3}><strong>Export PDF</strong> from the detail view header for a print-ready settlement brief, or export a full campaign PDF from the campaign folder.</Step>
         <Step n={4}><strong>Narrative AI Prompt</strong> and <strong>Map AI Prompt</strong> exports are also available in the detail view. Use these to feed your settlement into an AI assistant for session fiction or map generation.</Step>
         <Step n={5}><strong>Edit Names</strong> (Cartographer) lets you rename any NPC or power. Changes propagate to all linked neighbour records automatically.</Step>
         <Step n={6}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.<UnderDevelopmentMark doors={DOOR.REALM} /></Step>
+        </ol>
       </div>
-    </div>
+    </>
   );
 }
 
 function RefSection({ heading, rows, mark = null }) {
-  // breakInside:avoid keeps a heading glued to its rows when the parent flows
-  // these sections into multiple columns on a wide desktop page.
+  // A group: its h3, its closed-door mark where it has one (directly after the heading), and its rows as a
+  // ruled list of a label and its line.
   return (
-    <div style={{ ...NO_BREAK, marginBottom:16 }}>
+    <div className="guide-group">
       <SubHead>{heading}</SubHead>
       {mark}
-      {rows.map(([label, desc]) => <Row key={label} label={label}>{desc}</Row>)}
+      <div className="guide-rows">
+        {rows.map(([label, desc]) => <Row key={label} label={label}>{desc}</Row>)}
+      </div>
     </div>
   );
 }
@@ -355,14 +356,12 @@ const COMPENDIUM_TABS = [
 ];
 
 function CompendiumLink({ tab, label, desc }) {
+  // One row of the grammar's ruled list (device 12): the link, then its line, in one run of text as before.
   return (
-    <a
-      href={`/compendium?tab=${tab}`}
-      style={{ display:'block', padding:'6px 0', borderBottom:`1px solid ${BOR}`, textDecoration:'none' }}
-    >
-      <span style={{ fontSize:FS.sm, fontWeight:700, color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>{label}</span>
-      <span style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5, marginLeft:8 }}>{desc}</span>
-    </a>
+    <li>
+      <a href={`/compendium?tab=${tab}`}>{label}</a>
+      <span className="guide-after">{desc}</span>
+    </li>
   );
 }
 
@@ -459,7 +458,7 @@ function Reference() {
       // had no inbound link anywhere outside lib/routes.js. It stays noindex, which
       // is a crawler posture, not a verdict on who it is for: it reads whatever
       // settlement is open, so there is nothing stable for an index to point at.
-      ['DM Screen', <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen" style={{ color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>Open the DM Screen</a>.</>],
+      ['DM Screen', <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
     ]},
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'In the Library', rows: [
@@ -479,38 +478,62 @@ function Reference() {
     ]},
   ];
   return (
-    <div style={COLS(360)}>
+    <>
       {/* Reference lookups delegate to the Compendium — the live catalog spine. */}
-      <div style={{ ...NO_BREAK, marginBottom:16 }}>
+      <div className="guide-group">
         <SubHead>Look it up in the Compendium</SubHead>
-        <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.55, margin:'0 0 8px' }}>
-          Every catalog the engine uses is in the <a href="/compendium" style={{ color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>Compendium</a>.
+        <p>
+          Every catalog the engine uses is in the <a href="/compendium">Compendium</a>.
           Go straight to a section:
         </p>
-        {COMPENDIUM_TABS.map(([tab, label, desc]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} />)}
-        <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.55, margin:'8px 0 0' }}>
+        <ul className="sg-roll guide-links">
+          {COMPENDIUM_TABS.map(([tab, label, desc]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} />)}
+        </ul>
+        <p>
           With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
           {/* The custom content page is closed (lib/underDevelopment.js): its words stay as plain text. */}
           {doorClosed(DOOR.CUSTOM_CONTENT)
             ? 'My Custom Content'
-            : <a href="/compendium?mode=custom" style={{ color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>My Custom Content</a>}.
+            : <a href="/compendium?mode=custom">My Custom Content</a>}.
           <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />{' '}
           Custom items appear in the Settlement Editor catalog and sync to your account.
         </p>
       </div>
       {sections.map(s => <RefSection key={s.heading} heading={s.heading} rows={s.rows} mark={s.mark} />)}
-    </div>
+    </>
   );
 }
 
+// THE QUESTIONS, SET OPEN (the seventeenth chair's ruling 2, 2026-12-08; the roadmap's 4.I2 add 3). The Account
+// page's FAQ (components/account/AccountFAQ.jsx, not changed) folds each question; on the Guide they are set open in
+// the grammar by this form of the Guide's own, over THE SAME COPY KEYS in the same order (`accountFaq.<key>.q` / `.a`)
+// and the same answer slot, so the two cannot print different sentences. tests/components/guideGrammar.test.jsx holds
+// the keys and the sentences equal to what AccountFAQ reads.
+export const GUIDE_FAQ_KEYS = Object.freeze([
+  'creditGrant', 'cancelAnytime', 'refundWindow', 'founderLifetime', 'galleryPrivacy', 'aiOrSim',
+]);
+export const GUIDE_FAQ_VARS = Object.freeze({ seats: FOUNDER_SEATS });
+
 function Faq() {
+  // Each question an h3 (the section's next level), its answer prose under it; the closing line as before.
   return (
-    <div>
-      <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 14px' }}>
+    <>
+      <p>
         Your plan, credit balance and billing portal are on your Account page.
       </p>
-      <AccountFAQ />
-    </div>
+      {GUIDE_FAQ_KEYS.map((key) => {
+        const question = t(`accountFaq.${key}.q`);
+        const answer = t(`accountFaq.${key}.a`, GUIDE_FAQ_VARS);
+        if (!question || !answer) return null;
+        return (
+          <div key={key} className="guide-group">
+            <SubHead>{question}</SubHead>
+            <p>{answer}</p>
+          </div>
+        );
+      })}
+      <p className="guide-aside">Customer Support is on your Account page.</p>
+    </>
   );
 }
 
@@ -530,15 +553,19 @@ export default function HowToUse() {
     subtitle: (
       <>
         {voiced ? VOICED_HEADER.subtitleLead : 'The Keeper’s Handbook: keeping a world, day to day. Every rule and catalog is in the '}
-        <a href="/compendium" style={{ color:GOLD_TXT, textDecoration:'underline', textUnderlineOffset:3, fontWeight:600 }}>Compendium</a>
+        <a href="/compendium">Compendium</a>
         {voiced ? VOICED_HEADER.subtitleTail : '.'}
       </>
     ),
   };
 
   return (
-    <Page max={PAGE_MAX}>
-      <PageHeader {...header} />
+    <div className="sg">
+      <div className="sg-sheet sg-sheet--reading">
+      <div className="sg-head">
+        <h1>{header.title}</h1>
+        <p className="sg-deck">{header.subtitle}</p>
+      </div>
       <SectionNav />
       {/* The five sections, in the retired tab strip's order — reading order is
           content, so de-collapsing preserves it exactly (design §3). */}
@@ -552,15 +579,16 @@ export default function HowToUse() {
             settlements, and the guide described all of it without once naming the
             act that puts a settlement there. One sentence, at the top of the
             section the act unlocks. */}
-        <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>
+        <p>
           A settlement you forge is a draft until you mark it canon from your{' '}
-          <a href="/settlements" style={{ color:GOLD, textDecoration:'underline', textUnderlineOffset:3 }}>Library</a>;
+          <a href="/settlements">Library</a>;
           canon is what joins the Realm, takes events, and keeps a chronicle.
         </p>
         <LivingWorldTab />
       </GuideSection>
       <GuideSection unit="ref" heading="Reference"><Reference /></GuideSection>
       <GuideSection unit="faq" heading="Frequently asked questions"><Faq /></GuideSection>
-    </Page>
+      </div>
+    </div>
   );
 }
