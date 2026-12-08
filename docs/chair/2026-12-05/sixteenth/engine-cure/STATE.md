@@ -847,3 +847,33 @@ this seat's tip is ENGINE-CURE 5's at 3ebc938877; its part 2 (at d412ecb23f, the
 B3 measured and stopped: the mailed-link clause is untrue when the link opens in another tab. Nothing built. NEXT: the
 chair rules the sentence (and the shared draft test); a successor builds B3 by that ruling with its two arms and
 plants.
+
+## ENGINE-CURE 7: seat started
+
+- `git rev-parse HEAD` at the start: cbe08fd1fab4ff504e90801bcfb5e2e64daf20b8 (the container's clone stood at
+  37afa816; fast-forwarded to the remote lane tip, nothing local lost). Written 2026-12-08 21:43 UTC.
+- Seat: ENGINE-CURE 7, a builder of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3), the lane's one writer.
+  Unit A (the release candidate merged into the lane), then unit B (B3 as the chair re-ruled it).
+
+## ENGINE-CURE 7: UNIT A, THE RELEASE CANDIDATE MERGED. CONFIRMED.
+
+- Merged `lane/fourth-join-2026-12-06` at be48e037e3faa304a1d468331358c342d1ddeec4 (346 commits the lane lacked) in
+  454a365ce1. After the merge the tree differs from the join's only in the lane's own 34 files.
+- TWO CONFLICTS, NEITHER A JUDGEMENT ON A WORD. `src/copy/en.js`: the lane's `rerollTooLarge` and `rerollFailed`
+  stand as built, beside the join's new comment over `staffOnly`; B2's block auto-merged; every string the lane did
+  not rule is the join's (among them `pageNotFound`'s body and the eviction banner, "Your work on this page is
+  kept."). `src/store/settlementRegenAction.js`: the lane's re-roll imports beside the join's door import.
+- THE ARMS, BY NAME, on 454a365ce1: `tests/lib/engineRemoteRegenSectionSaid.test.js`,
+  `tests/lib/engineRemoteRegenSection.test.js` (ENGINE-CURE 3 part 1 and 4, ENGINE-CURE 4 unit A),
+  `tests/lib/engineSessionSuperseded.test.js`, `tests/ui/homeHeroEngineRefusal.test.jsx` (B1),
+  `tests/lib/engineAccountInactive.test.js` (B2), `tests/build/engineGenerateCallerBucket.test.js` (C),
+  `tests/lib/engineRefusal.test.js`, `tests/lint/refusalNoticeCoverage.walker.test.js`, the three
+  `tests/components/refusal*` files, `tests/store/sessionEvictionLifecycle.pin.test.js`: 12 files, 102 of 102.
+  Unit D has no arm (STATE, ENGINE-CURE 4 unit D). THE DENO ARMS (C's five among them), deno 2.9.6 from the npm
+  package in scratch outside the repository, CI's permissions: 40 passed, 0 failed.
+- THE COPY: `tests/lint/errorCopyBaseline.test.js` and the copy tests that read the strings file
+  (`localeParity`, `voiceMechanics`, `copy`, `wordsBuildC.pins`, `proseLeak`, `composedProseSeams`,
+  `spellBreakCensus`, the `guidanceRegistry`, `dialogExit` and `styleLaw` walkers, `tests/ui/dialogExit.test.jsx`,
+  `tests/store/sessionEvictionWorkKept.test.js`): 14 files, 343 of 343.
+- THE PLANTS, each run once (`tools/plants-ec3.mjs`, `plants-ec4.mjs`, `plants-ec5.mjs`, `plants-ec5-b2.mjs`): E-20
+  to E-36, every one reds the arms its STATE names and is restored byte for byte; the tree clean at 454a365ce1.
