@@ -568,3 +568,15 @@ THIS LANE'S LINES, BY T-31's CASE:
 | (ii) | src/components/settlements/DestroySettlementControl.jsx | house: library | new | 78021194a1fc27e8 | N8 ("... stays in your Library") |
 | (iii) | (none) | smith | | | no line of this lane uses the verb: the lane's `src` diff from e5ce0621e7 carries "forge" only in "SettlementForge" and "forget" |
 | (iv) | (none) | | | | no fresh hit of this lane's lines |
+
+### C3-3. PQ-F3 (T-33), CONFIRMED
+
+`tests/store/phantomQuota.test.js` arm F3 moves with its line (RULED-7 H3 cut "· at cap") and nothing else of the file:
+the label at the cap is the ruled label (`toBe('0 of 3 saves left on Wanderer.')`); it prints no "at cap"; and it
+differs from the label one save under the cap (the meter rendered at `used: FREE_CAP - 1`). A comment names the ruling.
+RED FIRST: the arm's diff reversed (sha256 611cbf3e equal after re-apply): 1 red of 7 (F3, by /at cap/). GREEN: 7 of 7.
+PLANT: `SaveQuotaMeter.jsx:94` made to print "0 of {max}" whatever the count: F3 reds on the new arm ("expected '0 of 3
+saves left on Wanderer.' not to be '0 of 3 saves left on Wanderer.'"); restored, sha256 equal.
+SEEN, NOT TOUCHED (no product line in this unit): the gauge's spoken text, `aria-valuetext` at `SaveQuotaMeter.jsx:111`,
+still ends ". at cap" at the cap, and the comment at `:100-101` still names the cut "· at cap" label. Neither prints;
+H3 ruled the printed label. The chair's to rule if the spoken text follows it.
