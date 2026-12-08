@@ -579,3 +579,9 @@ The 73: lane A's 32 changed test files that exist, the 44 test files that name t
 - `tests/copy/voiceMechanics.test.js` 2: the base's (CampaignStatePanel bang 0 -> 2).
 - `tests/docs/architectureFreshness.test.js` 2: docCounts, 215 against 217 (the base's; RULED the joiner's at the final tree).
 - `tests/components/welcomeJourney.test.jsx` not run: lane A's seat is re-casting it by the chair's ruling.
+
+## JOINER 11 CLOSE, SECOND (written 20:24Z): the context line
+THE JOIN'S TIP: 524c9f1f13 (merge 293f7d447b, WORDS-A at c2d0ad6af9). This seat's own estimate of its context nears the 120,000 line, so it closes
+after (iv). LEFT, for the next seat, in this order: the presumedThings re-key of PrivacyPage's row f4e89b5733a0eac7 (this seat's red, if the chair
+rules it the joiner's); (v) SITE-DEFECTS D at 42bf27da64; (vi) DOORS 20 at 6c9855bc5d (the remote tip at 20:05Z; the chair's prompt names 6c9855bc5);
+lane A's two cures when the chair sends them. Then everything the first close above lists.
