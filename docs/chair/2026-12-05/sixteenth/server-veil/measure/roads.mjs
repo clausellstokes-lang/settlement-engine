@@ -3,6 +3,8 @@
 //   node --import <measure>/env-register.mjs <measure>/roads.mjs <mode> <records-dir> <rows> <upTo|all> <out-file> [hosted|nodefaults]
 //   (hash: SKIP_PER=1 in the environment skips the per-record roads; <rows> may be a slice a:b)
 //   (hash: BLANK_PSEUDONYM=1 also blanks `author_name`, the pseudonym the chain draws on every boot; that one field, nothing else)
+//   (hash: a call the chain refuses, e.g. a reader a role may not execute on the chain without the hosted defaults, is recorded
+//    as its answer, { refused: <code>, message }, and the run goes on; SERVER-VEIL 9. A call that is answered hashes as before.)
 // mode probe:  every road once, a progress line written BEFORE each call (an outer `timeout` names the call that does not end).
 // mode median: every road 3 warm reads, then the median of 21 (ms), one JSON line per road and role.
 // mode hash:   every record on every road as both roles, sha256 of each answer with the clock keys zeroed; one JSON line each.
@@ -90,6 +92,11 @@ const zero = (v) => (Array.isArray(v) ? v.map(zero) : v && typeof v === 'object'
   ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ZERO.has(k) ? 0 : zero(x)])) : v);
 const sha = (v) => createHash('sha256').update(JSON.stringify(zero(v))).digest('hex').slice(0, 16);
 const call = async (role, uid, sql, args) => as(role, uid, () => q(sql, args));
+const isRef = (v) => Boolean(v) && !Array.isArray(v) && typeof v === 'object' && 'refused' in v;
+const tryCall = async (role, uid, sql, args) => {
+  try { return await call(role, uid, sql, args); } catch (e) { return { refused: e?.code || 'error', message: String(e?.message) }; }
+};
+const first = (r, pick = (x) => x) => (isRef(r) ? r : pick(r[0]));
 if (mode === 'probe' || mode === 'median') {
   // the tile rows as the definer reads them (the replaying role), one road of its own
   const roads = [['tile_rows(definer)', 'select * from public._gallery_public_tile_rows()', [], { definer: true }], ...roadsOf()];
@@ -115,32 +122,33 @@ if (mode === 'probe' || mode === 'median') {
   // SKIP_PER=1: only the readers of a set (maps, listing, the owner's lists, the creator's works)
   for (const [role, uid] of ROLES) {
     for (const x of process.env.SKIP_PER === '1' ? [] : rows) {
-      const g = (await call(role, uid, 'select * from public.get_gallery_dossier($1)', [x.slug]))[0];
-      const l = (await call(role, uid, 'select public.get_unlisted_dossier($1) d', [`${x.slug}-link`]))[0]?.d;
-      const im = (await call(role, uid, 'select * from public.import_gallery_dossier($1)', [x.slug]))[0] ?? null;
-      const page = g ? atRestOfRoad('gallery', g) : null;
-      const lpage = l ? atRestOfRoad('link', l) : null;
+      const g = first(await tryCall(role, uid, 'select * from public.get_gallery_dossier($1)', [x.slug]));
+      const l = first(await tryCall(role, uid, 'select public.get_unlisted_dossier($1) d', [`${x.slug}-link`]), (r) => r?.d);
+      const im = first(await tryCall(role, uid, 'select * from public.import_gallery_dossier($1)', [x.slug]), (r) => r ?? null);
+      const page = g && !isRef(g) ? atRestOfRoad('gallery', g) : null;
+      const lpage = l && !isRef(l) ? atRestOfRoad('link', l) : null;
       log({ role, seed: x.seed, gallery: sha(g), link: sha(l), import: sha(im), page: sha(page), linkPage: sha(lpage) });
     }
     for (const m of maps) {
-      const mm = (await call(role, uid, 'select public.get_gallery_map($1) m', [m.slug]))[0]?.m;
-      const im = (await call(role, uid, 'select public.import_gallery_map($1) m', [m.slug]))[0]?.m ?? null;
-      const pages = (mm?.members || []).map((x) => sha(atRestOfRoad('member', x)));
-      log({ role, map: m.slug, map_sha: sha({ ...mm, members: (mm?.members || []).map((x) => ({ ...x })) }), import: sha(im), pages });
+      const mm = first(await tryCall(role, uid, 'select public.get_gallery_map($1) m', [m.slug]), (r) => r?.m);
+      const im = first(await tryCall(role, uid, 'select public.import_gallery_map($1) m', [m.slug]), (r) => r?.m ?? null);
+      const pages = isRef(mm) ? [] : (mm?.members || []).map((x) => sha(atRestOfRoad('member', x)));
+      log({ role, map: m.slug, map_sha: isRef(mm) ? sha(mm) : sha({ ...mm, members: (mm?.members || []).map((x) => ({ ...x })) }), import: sha(im), pages });
     }
     for (const sort of ['newest', 'relevant']) {
       for (let p = 0; ; p++) {
-        const page = await call(role, uid, 'select * from public.list_gallery_dossiers($1, 60, $2)', [p, sort]);
+        const page = await tryCall(role, uid, 'select * from public.list_gallery_dossiers($1, 60, $2)', [p, sort]);
+        if (isRef(page)) { log({ role, listing: sort, page: p, rows: -1, sha: sha(page) }); break; }
         log({ role, listing: sort, page: p, rows: page.length, sha: sha(page.map(({ view_count: _v, ...r }) => r)) });
         if (page.length < 60) break;
       }
     }
     for (const o of OWNERS) {
-      const mine = await call(role, role === 'anon' ? null : o, 'select * from public.list_my_gallery_dossiers()', []);
-      log({ role, mine: o.slice(-2), rows: mine.length, sha: sha(mine) });
+      const mine = await tryCall(role, role === 'anon' ? null : o, 'select * from public.list_my_gallery_dossiers()', []);
+      log({ role, mine: o.slice(-2), rows: isRef(mine) ? -1 : mine.length, sha: sha(mine) });
       for (const x of rows.filter((r) => r.owner === o).filter((_, k) => k % 20 === 0)) {
-        const more = await call(role, uid, 'select * from public.list_gallery_more_by_creator($1, 12)', [x.slug]);
-        log({ role, more: x.seed, rows: more.length, sha: sha(more) });
+        const more = await tryCall(role, uid, 'select * from public.list_gallery_more_by_creator($1, 12)', [x.slug]);
+        log({ role, more: x.seed, rows: isRef(more) ? -1 : more.length, sha: sha(more) });
       }
     }
   }
