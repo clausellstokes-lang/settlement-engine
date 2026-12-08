@@ -218,7 +218,7 @@ describe('DeityAssignmentPanel — while the custom content page is closed', () 
     const { container } = render(<DeityAssignmentPanel />);
     expect(container.textContent).toMatch(/Aurelion/);
     expect(screen.queryByTestId('patron-deity-select')).toBeNull();
-    expect(container.textContent).not.toMatch(/Upgrade to premium/i);
+    expect(container.textContent).not.toMatch(/Upgrade to premium/i); // anchored: this same textContent matches /Aurelion/ two lines up, so the panel rendered
     fireEvent.click(screen.getByTestId('lapsed-clear-patron'));
     expect(setPrimaryDeity).toHaveBeenCalledWith(null);
   });
