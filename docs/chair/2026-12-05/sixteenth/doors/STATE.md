@@ -1,3 +1,57 @@
+# DOORS 14 — state (opened 2026-12-08 15:55 UTC)
+
+- Seat: DOORS 14, a builder of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Branch `lane/doors-2026-12-06`. STATE: HEAD at seating `0d894f38670af5ec1799d3eddaca2b936d47c0fd` (`git rev-parse HEAD`, CONFIRMED). Plants number from D-35. Set up as COMMON-FOURTEENTH point 4 (`npm ci` exit 0; unshallowed; `review-fixes-2026-07-08` fetched).
+- THE BROWSER: the repository's Playwright (1.60.0) asks for Chromium revision 1223; the container holds 1243 under `/opt/pw-browsers`. Every e2e run here points `PLAYWRIGHT_BROWSERS_PATH` at a scratch folder of links naming the installed build by the asked revision (`tools/e2e-five.sh` does it). Nothing installed, no configuration changed. The `mobile-safari` project (WebKit) cannot launch in this container: its rows read red by "Executable doesn't exist" on any tree, door or no door (only `regional-causality` has rows that do not skip there).
+- TOOLS (committed beside this file, COMMON-SEVENTEENTH point 3): `tools/plant.mjs` (one plant, the arm run, the file restored and its sha256 checked); `tools/e2e-five.sh <outdir>` (the five specs and the helper's spec, each alone by the start file's command, the capture spec once more with its flag, its two public files copied aside and back); `tools/accountLoad.mjs` (Part 2's figures from `dist/`, the size gate's arithmetic).
+
+## PART 1, THE FIVE SPECS BEHIND THE REALM'S DOOR — BUILT
+MEASURED FIRST (each spec alone, `npx playwright test e2e/<spec> --trace off`, at 0d894f3867, the door closed). RED FIRST is this run:
+
+| spec | Chromium on the closed door | what was red |
+|---|---|---|
+| `landing-realm-capture` | 2 skipped as it stands (it runs only with `CAPTURE_LANDING_REALM=1`); with its flag: 1 red | the capture: no "Set the rest aside", the page closed at the test's limit |
+| `realm-herald-gate` | 4 red of 4 | every arm: the toolbar's campaign select / Layers never appears |
+| `regional-causality` | 3 red, 1 green | the three that reach `/realm` or `/map`; "discovers and confirms suggested regional channels" stays in the Library and is green |
+| `visual-polish` | 2 red, 5 green | both "(a) the Realm sidebar's locked gate" arms |
+| `pinned-footer` | 1 red, 20 green | "/realm: the map shell ends above the band" (318). Its every-route `/realm` row is GREEN on the door page |
+
+THE HELPER, `e2e/support/openDoors.js` (one file): `openDoors(page, names)` routes the test's own browser's request for `/src/lib/underDevelopment.js` on the dev server, fetches the dev server's own answer and serves it with the named entries struck from `CLOSED_DOORS` (the registry's own way to reopen a page). Nothing under `src/` changes for it; no build switch, environment variable, address, query or stored flag. It throws rather than open nothing: a name that is not a door, no name, or a registry that does not list the door once. Its own spec, `e2e/open-doors.spec.js` (6 arms): a page that names no door meets all four closed (the Realm shows the door; the page's own registry answers closed for all four); the Realm opened and no other; two named doors opened and the other two closed; the browser runs the dev server's own registry with exactly the named line struck, and the registry's bytes on disk are unchanged (sha256 before = after); it throws on an unknown name, no name, a missing entry, a missing list; its code reads no environment, storage, address, query, cookie or init script.
+
+THE RE-CASTS (the diff adds lines only: one import, one `openDoors(page, [DOOR.REALM])` per arm that reaches the Realm, comments; no assertion dropped or loosened): `realm-herald-gate` (a `beforeEach` in its describe: all four arms reach `/realm`); `regional-causality` (the three arms that reach `/realm` or `/map`; the Library arm names no door); `visual-polish` (the two (a) arms); `pinned-footer` (row 318 only; its every-route `/realm` row names no door and measures `/realm` as a visitor meets it, the door closed: OFFERED to the chair whether that row should instead measure the Realm page); `landing-realm-capture` (before its `goto('/realm')`).
+
+GREEN (each alone, Chromium; CONFIRMED): `open-doors` 6 of 6; `landing-realm-capture` 1 of 1 with its flag (it wrote its two public files as it always does; both copied back, sha256 equal to the committed ones); `realm-herald-gate` 4 of 4; `regional-causality` 4 of 4 (its 4 `mobile-safari` rows red for want of WebKit, as above); `visual-polish` 7 of 7; `pinned-footer` 21 of 21.
+
+| plant | fault | red |
+|---|---|---|
+| D-35 | the helper opens nothing (serves the dev server's answer unchanged) | every re-cast arm: 10 of 10 (pinned-footer 1, herald-gate 4, regional-causality 3, visual-polish 2) and the capture with its flag 1 of 1 (exits 1 and 1). The tool printed "NOT caught" because its wrapper exited 0 when both runs were red, which inverts the tool's reading: named, the arms' own exits are the receipt |
+| D-36 | the helper opens every door, not only the named | the helper's spec 4 of 6: the Realm and no other; two named and two closed; the served registry; it opens nothing silently. The two that must stay green did |
+Each restored byte for byte (sha256 `02819b6a3a0f…` before = after, CONFIRMED by the tool).
+
+GATES OF PART 1 (the files that read `e2e/` or the door, by name; CONFIRMED): 13 files, 178 of 178: `tests/lint/deadCodeDisposition.walker`, `settlementMapSurfaceAllowlist.walker`, `chainPrintSites.walker`, `domainStrictBaseline`, `sourceCitationIntegrity.walker`, `tests/build/ciGateHardening`, `engineGenerateBodyCap`, `tests/docs/enforcedByExists`, `tests/components/pinnedFooter`, `landingFooterMigration`, `underDevelopmentDoors`, `doorMounts.walker`, `tests/ui/homeLanding`.
+
+## PART 3, THE DESIGN SUITE'S RED (T-4 (c)) — BUILT
+MEASURED: the kill list (`tests/design/deepCraftKillList.test.js`, read whole) counts LINES matching `borderRadius` (a zero value excepted) in `.js`/`.jsx` files under `src/components`; it reads no stylesheet. So the theme's token on a script line (`borderRadius: R.sm`, 4) is still counted. The theme's same token as a CSS custom property, `--radius-sm` (4 px, `design/tokens.js` `radius.sm`, set on the root at boot by `emitCssTokens()` in `src/main.jsx`), is not. RED FIRST, at 0d894f3867 in a detached worktree outside the tree: `borderRadius` 83 against 82 (CONFIRMED).
+THE CURE: the inline `borderRadius: 4` is struck from the door's panel, and the door imports its own stylesheet, `src/styles/underDevelopment.css` (new; the precedent is `SurveyorTextIntentShell.jsx` importing `styles/surveyorChat.css`): `[data-under-development] { border-radius: var(--radius-sm); }`. THE SAME CORNER: 4 px either way, now from the theme's token. NAMED for the chair: the corner still exists; it now stands where the kill list does not read. The door's exact-import arm reads `from '…'` only, so a side-effect import is not on its list; it is unchanged and green.
+GREEN: `tests/design` whole, 18 files, 243 of 243; with the door's two test files and the four lint files that read stylesheets (`launchPillHostWrap.walker`, `observedShapeSentinel`, `shippedAssetLicence`, `bottomAnchoredChrome.walker`): 24 files, 345 of 345 (CONFIRMED).
+
+| plant | fault | red |
+|---|---|---|
+| D-39 | the literal back (`borderRadius: 4,` on the panel) | the kill list 1 (83 against 82); restored, sha256 `a9a5ab690470…` equal |
+
+## PART 2, THE ACCOUNT PAGE'S LOAD (T-4 (a)) — BUILT, NOT COMMITTED: ASKED OF THE CHAIR (16:01 UTC)
+MEASURED: the three listing and revoking calls live in `src/lib/galleryUnlisted.js`, which imports only `./supabase.js`; `unshareMap` lives in `src/lib/gallery.js` and uses its `track`/`EVENTS`. TAKEN: THE FALLBACK. `unshareMap` stays where it is and is imported when the person first confirms a removal. Why, in one line: the take-down's component test doubles `unshareMap` only on `gallery.js` (its double of `galleryUnlisted.js` carries no `unshareMap`), so a call read from any leaf would leave that test red. Under the fallback the test's double still answers the lazy import.
+RED FIRST (the source arm, `tests/build/accountGalleryLazy.test.js`, at 0d894f3867): a static path AccountPage → AccountDataPrivacySection → AccountShareTakeDown → gallery.js (CONFIRMED). On the cure: green.
+THE CONFLICT, SENT TO THE CHAIR: one arm of `tests/components/accountShareTakeDown.test.jsx` ("the section mounts it beside the bulk delete, and it imports nothing of the closed features") pins the exact static import list (`from '…'`) with `'../../lib/gallery.js'` in it. Any cure that takes the gallery off the static path turns it red, the preferred one included. The other 10 arms are green, and so is the lib test (4). PROPOSED: the list loses `'../../lib/gallery.js'`, and the same arm asserts that the source takes it only by `import('../../lib/gallery.js')`, once, with no `from` of it.
+
+| plant | fault | red |
+|---|---|---|
+| D-37 | the static import back in the take-down | the source arm 1; restored, sha256 `02a0e706caab…` equal |
+
+## LEFT, IN ORDER (to resume)
+1. ONE `npm run build`; `node docs/chair/2026-12-05/sixteenth/doors/tools/accountLoad.mjs`; `VERIFY_DIST=1 npx vitest run tests/build/accountGalleryLazy.test.js tests/build/accountImportLazy.test.js` (through `sh scripts/gate-tail.sh`); plant D-38 on the built Account chunk.
+2. Part 2 by the chair's ruling on the one arm; its gates (`gates p2`: the take-down's three files, the Account page's readers, the anchor walker, the manifest test); its commit.
+3. `sh docs/chair/2026-12-05/sixteenth/doors/tools/e2e-five.sh <outdir>` on the final tree; close `DOORS 14 BUILT <sha>`; one report.
+
 # DOORS 11 — state (opened 2026-12-06 22:41 UTC)
 
 - Seat: DOORS 11, a builder of the sixteenth chair, taking over from DOORS 6. Branch `lane/doors-2026-12-06`. HEAD at seating d7ab90d9456ecf96efc04c562077362b9f15653b (the local branch fast-forwarded from d7cff3c6d4 to the remote's d7ab90d945; CONFIRMED). Opened 2026-12-06 22:41 UTC. Plants numbered on from D-30 (D-31 onward).

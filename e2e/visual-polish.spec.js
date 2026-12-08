@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { DOOR, openDoors } from './support/openDoors.js';
 
 /**
  * e2e/visual-polish.spec.js: THE SMALL VISUAL DEFECTS, measured in a real layout engine.
@@ -40,6 +41,9 @@ test.beforeEach(async ({ page }) => {
 for (const viewport of [{ width: 1024, height: 768 }, { width: 1440, height: 900 }]) {
   test(`(a) the Realm sidebar's locked gate holds its label and pill at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
+    // The Realm stands behind its door (src/lib/underDevelopment.js): this arm opens that one
+    // door for its own page (e2e/support/openDoors.js); every other door stays closed.
+    await openDoors(page, [DOOR.REALM]);
     await page.goto('/realm');
     await settleRoute(page);
     // ⚠ THE SUBJECT MOVED, AND THE DEFECT MOVED WITH IT. Owner defect (a) was the Instant

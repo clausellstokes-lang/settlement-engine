@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { DOOR, openDoors } from './support/openDoors.js';
 
 /**
  * The map toolbar's overlay-layers control.
@@ -303,6 +304,9 @@ test.describe('regional causality campaign UI', () => {
   test('applies and resolves a queued regional impact from the campaign folder', async ({ page }) => {
     // The Realm's advance (one pulse on a cold dev server) is the slow step of this journey.
     test.setTimeout(120_000);
+    // The journey ends on the Realm, behind its door (src/lib/underDevelopment.js): this page
+    // opens that one door (e2e/support/openDoors.js); every other door stays closed.
+    await openDoors(page, [DOOR.REALM]);
     await page.goto('/settlements');
     await settleLibrary(page);
 
@@ -384,6 +388,7 @@ test.describe('regional causality campaign UI', () => {
   });
 
   test('world map campaign workspace can switch to Wizard News', async ({ page }) => {
+    await openDoors(page, [DOOR.REALM]);
     await page.goto('/map');
     // The map is the other signed-in route this file loads cold; its own first wait is the
     // campaign `select`, and it is the same shape as the library's. Only the chunk condition
@@ -445,6 +450,7 @@ test.describe('regional causality campaign UI', () => {
   });
 
   test('map Layers panel exposes regional overlay toggles and filters', async ({ page }) => {
+    await openDoors(page, [DOOR.REALM]);
     await page.goto('/map');
     await settleRoute(page);
 

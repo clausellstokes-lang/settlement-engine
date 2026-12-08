@@ -51,6 +51,7 @@
 
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { DOOR, openDoors } from './support/openDoors.js';
 
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium suite: it sets its own viewports');
 
@@ -315,6 +316,10 @@ test.describe('every route: one row, the band alone at scroll 0, the whole foote
   }
 
   test('/realm: the map shell ends above the band at the owner\'s viewport', async ({ page }) => {
+    // The map shell stands behind the Realm's door (src/lib/underDevelopment.js): this arm
+    // opens that one door for its own page (e2e/support/openDoors.js). The every-route row
+    // above names no door and measures /realm as a visitor meets it, the door closed.
+    await openDoors(page, [DOOR.REALM]);
     await freshPage(page);
     await page.setViewportSize({ width: 2000, height: 1093 });
     await page.goto('/realm', { waitUntil: 'domcontentloaded' });
