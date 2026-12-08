@@ -73,7 +73,45 @@ outline `gallery` and working width through the scoped entry (`pages: { hub: ...
 
 ## PART 0 (pushed before any change to the product)
 
-(a) the page today, measured: `part0/MEASURE.md` (with the tools in `tools/`).
+(a) the page today, measured: `part0/MEASURE.md` (with the tools in `tools/`; command in `tools/README.md`).
+(f) the words, by script: `part0/WORDS-F.md` (`tools/wordsTable.mjs`).
+
+HEADLINE (CONFIRMED, executed at the base; L listed with the proof tool's six stub listings on the configured build,
+`e2e/support/pageProof.js :: stubGalleryBackend`, served from a copy outside the tree with `tools/withMockBackend.mjs`
+so the site-ground tools run unchanged; E empty on the plain build; F filtered-nothing, a search naming none of the six,
+`tools/lib/backend.mjs`):
+
+| State | Words 1440 / 390 | Screens | Signs (elements: corners, tints, 2 shadows; no stripe, no gradient) | Filter values shown at once on opening | Dropped frames, worst of 3 |
+|---|---|---|---|---|---|
+| L | 201 / 144 | 1.8 / 3.7 | 97 / 63 | 40 / 0 (34 chips + 6 tick boxes; on a phone behind "Filters") | 10 / 2 |
+| E | 124 / 67 | 1.8 / 1.4 | 46 / 12 | 40 / 0 | 4 / 0 |
+| F | 111 / 54 | 1.8 / 1.3 | 45 / 11 | 40 / 0 | not run |
+
+Tab stops from main's top to the first card (L): 47 at 1440, 8 at 390. THE NEW CEILING (prompt 5d): today 40 at 1440,
+0 at 390; the tip's aim 0 at both with nothing applied.
+
+WHAT PART 0 FOUND THAT BINDS PART 1 (from `part0/SOURCE.md`, CONFIRMED by reading; walkers executed):
+- FILTERING IS THE SERVER'S (`list_gallery_dossiers`, migration 147): OR within a group, AND across groups; "Featured
+  only", "My settlements only" and "My unlisted only" swap the RPC and ignore the rest. NOTHING IS WRITTEN TO THE
+  ADDRESS BAR (no filter, search, sort or tab); a reload restores the defaults; only `?slug=` is read. The behaviour
+  arm (resume step 4) therefore records the RPC call and its arguments for each choice, base beside tip.
+- One name for one thing (5b): Size, Terrain and Culture values are Create's words (SAME). Differences to say: the
+  Terrain ORDER differs from Create's (Plains, Rolling Hills, Forest... against Plains, Forest, Rolling Hills...);
+  Create's "Mixed" culture has no filter value; Magic and Prosperity have no Create control; THE CARD prints terrain
+  as "Riverside" / "Plains", unlike the filter and Create (a word: for the chair, not built by layout). Votes in words
+  (`voteCountLabel`: "1 vote", "N votes"), printed twice on a card (the badge and the vote button: Q3).
+- `gallery.emptyTitle` ("No public dossiers yet.") is never printed today.
+- PINS THAT A LAYOUT CHANGE WILL MEET (each to be run by name before and after): `tests/lint/uiA11yContract.walker`
+  (passes at the base, 14 tests, reads nothing gallery-specific); `phoneChromeFloor` (`/gallery` floored 669, already
+  red on the base at 670: not this lane's); the loading pin (exactly 29, two sites in these files); the lucide frozen
+  list (names `GalleryPage.jsx`); the raw-button baseline (exact, names `GalleryCard.jsx`); the mutation sweep's three
+  exact-text anchors (GalleryList's Topbar-before-Sidebar, galleryUtils' `'Rolling Hills'` and its `pop.` line); the
+  filter-names census (reads the chips as buttons under h3 group titles: it moves when chips become tick boxes, so it
+  is re-read, never loosened); the focus-order test (pins the source order); the error-surface test (one
+  `role=status` on screen with the error). `safetyReaderBytes` hashes the frame's tabs and the exports, no list file.
+  Door sites: the walker passes, 47 rows in 4 tables, none naming a gallery file (`GalleryPage.jsx` and
+  `useGalleryPageState.js` are exempt as door mounts).
+- The list's own `<main>` sits inside App's `main#main-content` (two mains): the recomposition drops the inner one.
 (c) anchors, (d) pins, (e) who else renders, (g) controls and behaviour, (h) states: `part0/SOURCE.md`.
 
 ### (b) THE MAP: what a visitor sees today, top to bottom, beside the device it becomes
