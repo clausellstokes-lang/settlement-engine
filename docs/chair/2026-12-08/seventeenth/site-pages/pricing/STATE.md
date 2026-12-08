@@ -760,3 +760,36 @@ READINGS (ten runs):
 THE FINDING THAT HOLDS: (iii) at both widths. Its place: at 1440 the rebuilt page drops THE FIRST FRAME OF EVERY PASS AFTER
 THE FIRST (the jump from the foot back to the top), in all ten runs, at 56.7 to 89.8 ms in the first sitting; the base never
 drops place 0. The close is held (the ruling); this seat changes nothing for it (no cure is ruled; the page is built).
+
+## (2) (d) THE OTHER PROOFS (2026-12-08, after 23:35Z by `date -u`), on the tip build of `c854830fc` (the lane's later commits touch only this folder)
+
+- `tools/markclip.mjs` on the first tip build: `{"marks_past_their_cell":0}` (base 5 at SITE-PAGE PRICING 5). The 0 is now MEASURED.
+- OFF THE PAPER (`site-ground/tools/offPaper.mjs`, /pricing on the tip): 1440: 194 boxes measured, 10 screens, 1,233,984 px,
+  0 off paper; 390: 230 boxes, 12 screens, 1,090,049 px, 0 off paper. THE PLANTS: 1440 `section:has(.pr-packs){transform:
+  translateX(-200px)}` (the packs' section moved over the painting): 20 boxes, 44,844 px off paper. At 390 the paper fills the
+  width (no place beside it: a move of -30 px, a tinted wash and a painted `main` each read 0, as the paper is the page's own
+  ground there), so the plant lays a dark ground under the packs' section (`section:has(.pr-packs)::before{content:'';
+  position:absolute;inset:0;background:#3a2a6a}`): 41 boxes, 247,992 px off paper. The measure bites at both widths.
+- PRINT (`site-ground/tools/printMeasure.mjs`), base `e014024de` beside the tip. THE DEFAULT PRINT (the PDF, background graphics
+  off): 1440 base 3 pages, 625,422 bytes; tip 4 pages, 607,975 bytes. 390 base 5 pages, 656,171 bytes; tip 5 pages, 640,768
+  bytes. WITH BACKGROUND GRAPHICS ON (the screenshot, inside main): 1440 base ground share 0.2915 (1,420,633 of 4,872,960 px),
+  tip 0.0099 (69,090 of 6,966,720); 390 base 0.2823 (611,272 of 2,165,280), tip 0.0545 (117,097 of 2,148,120). It differs from
+  the base (less ground printed); figures written, NO print rule added. NAMED: at 1440 the default print is one page longer
+  (3 -> 4; main 3384 -> 4838 px tall: the table and the words); no bar was ruled for the page count.
+- `tests/design/contrast.test.js` 78 passed; `tests/lint/pageClashCensus.walker.test.js` 4 passed;
+  `tests/components/doorSites.walker.test.js` 4 passed (each by `gate-tail.sh`, exit 0). THE SITES COUNTED (the walker's own
+  tables, `tests/helpers/doorSites/*.js`, `DOOR_SITES`): 4 tables, 47 rows over 36 files at the tip and at `e014024de` alike.
+
+## (3) (e) THE MEASURES, BESIDE THE SAMPLE'S `MEASURES.md` (chair's record branch, `samples/pricing/MEASURES.md`, the second pass on the wash)
+
+By the seat's scratchpad `meas.mjs` on the tip build (viewport 1440 x 900, 390 x 844; fonts ready):
+
+| | Sample 1440 | Tip 1440 | Sample 390 | Tip 390 |
+|---|---|---|---|---|
+| Height in screens (wash) | 5.5 (~4950 px) | 5.88 (5288 px): +6.8% | 6.7 (~5655 px) | 7.23 (6102 px): +7.9% |
+| Side scroll | none | none (scrollWidth 1440) | none (390) | none (scrollWidth 390) |
+| Characters a line of `.sg-prose p` (ESTIMATED: a paragraph's characters over its lines less a half) | median 71, 67 to 77 | median 69 (18 paragraphs) | median 43, 36 to 48 | median 47 (20 paragraphs) |
+| Words in main | 595 | 703 | 593 | 703 |
+
+THE BAR (a tenth over the sample's length is a STOP): +6.8% and +7.9%: UNDER IT. The words: 703 against the sample's 595: the
+page prints today's words to the character (the guarantee), the sample did not; NAMED, no bar.
