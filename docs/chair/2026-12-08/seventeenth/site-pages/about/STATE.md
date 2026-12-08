@@ -204,7 +204,44 @@ FOR THE OWNER'S SIGNING: nothing.
 NOT BUILT (T-41): the dated list of what shipped. LEFT OUT for want of a ruled word: a heading for each of the three
 states (question 2 to the chair).
 
-## SITE-PAGE ABOUT STOP (Roadmap, step 8: scroll cost)
+## THE CHAIR'S RULINGS (2026-12-08, by message) AND WHAT WAS BUILT ON THEM
+
+1. THE PLATES. At desk width a drawing spans the reading SHEET, not its line: a rule of the page's own,
+   `src/styles/aboutPage.css` (`.sg .sg-plate.sg-plate--sheet`, at 601 px and over: the sheet's 56 px side padding taken
+   back; the class is raised above `.sg .sg-plate` and `.sg .sg-block` because the grammar ships in a chunk shared with
+   the legal pages, whose sheet can load after the page's own). Held by a new arm in `siteGrammarSheet.test.js` (the
+   rule under `.sg`, no breach; plant: a 4 px corner, red, sha256 equal) and by About's arm (c) (each plate carries the
+   class; plant: the class dropped, red). MEASURED at 1440 (tip build of `9846e6c36`): the loop 656 px wide, station
+   labels 12.8 px, notes 10.0 px (was 10.5 and 8.3 in the column; 14.9 and 11.7 before the rebuild); the tick 654 px,
+   its labels 11.8 px (its station words are drawn at 13, so the sheet's width brings them to 11.8, under 12; built at
+   the sheet's width all the same, as ruled). Text off the paper with the plates so: 0 at 1440, 0 at 390. At 390
+   nothing changed: 340 px, labels 6.6 px.
+   FOR THE OWNER, A DEBT NAMED AND NOT BUILT: on a phone the two diagrams' labels are about 6 px, today and after. A
+   drawing made for the phone is new work on the subject's own material, not layout.
+2. THE ROADMAP'S THREE STATES: as built (three groups parted by a rule, no heading, the chip says the state).
+3. THE HEADER ARM, RE-CAST in the ruled form (`tests/components/aboutSplit.test.jsx`, pin 3): the arm "What this Is
+   writes its one h1 in the grammar's head" (my earlier source scan) is now "What this Is: its head is the grammar's
+   (one h1, in .sg-head, no other) and it renders no shared page header" (rendered: `.sg-head` holds exactly one h1,
+   the page renders no other; source: no PageHeader import or element). WHAT THE ARMS HELD BEFORE THIS LANE: "every
+   page family consumes primitives/PageHeader" held About to PageHeader (About is out of that list; the other four
+   families stay); the liveness anchor for AboutWhatThisIs was `<PageHeader\b` (now `className="sg-head"`); "the About
+   pages roll NO lookalike header markup" scanned AboutWhatThisIs for no `<h1` (About is out of that scan; the
+   re-cast arm holds its one h1). Plant: a PageHeader import added, the re-cast arm red alone, sha256 equal.
+4. THE ROADMAP'S SCROLL COST: ACCEPTED. The rule as amended: where the base's page is shorter than two screens, the
+   tip is held against the site's own noise in the same run (`/terms` on the wash, `/pricing` off it), and passes if
+   its worst run drops no more frames than the worse of the two. The three rows (1440, 3 or 5 runs, dropped frames):
+   /roadmap tip 4,2,2 and 1,6,4,2,2 over 123 frames (worst 6); /terms 1,2,2 over 369 (worst 2); /pricing 6,3,7 over
+   279 (worst 7). 6 <= 7: it passes.
+
+## THE CLOSE
+
+JOIN MERGED: `lane/fourth-join-2026-12-06` at `692d26669e` (no conflict; `WASH_NAMES` and `VIEW_GROUNDS` carry
+terms, refunds, privacy, about-what-this-is, roadmap; the generator's `--check` OK on the merge).
+GATES ON THE MERGE (`tools/gates.txt`, 34 files, plus `tests/lint/moduleScopeCwdRatchet.test.js`): 30 green; the
+base's four red files with the same seven arms and details; and the join's `moduleScopeCwdRatchet` (tests/build: 31
+against 29; the chair named 30; this lane changes no file under tests/build or tests/lint). None is this lane's.
+PICTURES: removed in the commit before the close (they are in `161593efc` and `4bacfec21`).
+## (HISTORY) SITE-PAGE ABOUT STOP (Roadmap, step 8: scroll cost), LIFTED BY RULING 4 ABOVE
 
 RESUME PLAN (a successor starts here, from this STATE alone):
 1. Read the chair's ruling on the Roadmap's scroll cost, and on questions 1 (the plate's width) and 2 (state headings).
@@ -219,3 +256,10 @@ RESUME PLAN (a successor starts here, from this STATE alone):
    beside other lanes'. Rerun `npx vitest run $(cat docs/chair/2026-12-08/seventeenth/site-pages/about/tools/gates.txt)`
    through `sh scripts/gate-tail.sh`, and both plant scripts.
 4. Remove `pictures/` in its own commit; close `SITE-PAGE ABOUT BUILT <sha>`; one report to the chair.
+FINAL PROOF (the proof tool, base `954738e697` against the tip build of `9846e6c36`, the plates at the sheet's width):
+create, compendium-entry, public-frame, pricing, terms, the Guide: EQUAL to the pixel and in text at 1440 and 390.
+About: pixels moved (80.8% at 1440, height 3,982 -> 5,949; at 390 exactly as at `8bda96a8b`, 98.0%, 6,099 -> 7,808);
+words 1,609 -> 1,609; text: three empty lines fewer. Roadmap: pixels moved (95.3% and 97.1%); text EQUAL; words
+294 -> 294. CONFIRMED (executed).
+
+## SITE-PAGE ABOUT BUILT (the sha is the closing commit's, named in its subject's report to the chair)
