@@ -90,6 +90,32 @@ container, never of the live site.
   SAME PLANTED BUILD: 10 of 10 passed, exit 0. Its needles do not see a step module; this scan does. The copy was
   restored (sha256 of the file equal to the scratch merge's, ef3ad70d445944b5; status empty).
 
-## Next
+## Part 3: the list owed before the release is declared (CONFIRMED, 19:30 to 19:45 UTC)
 
-Part 3 (the list of shared helper modules that ship, by rendered module), in `SHARED-HELPERS.md` beside this file.
+`SHARED-HELPERS.md` beside this file: **21 modules** of `src/generators/` whose code the flagged build renders,
+each with its size, whether the town generator reaches it too, and what client code reaches it and why. The same 21
+names at the same sizes on the base tree. The source maps (the first reader's method) give the same 21, name for
+name. 27 is reproduced by no definition tried (25 unique listed, 25 and 29 by chunk pair, 28 with the kernel); the
+chair's method is not in the record; the list says what the difference most likely is, marked INFERRED.
+
+## THE WORD: GUARANTEE 3 STANDS (`ENGINE CHECK 5 STANDS`)
+
+The flagged build of the scratch merge carries no generator module: the test with its built arms is green (part 1);
+no generator module and no part of one ships, and no file the doors' lanes or the cure changed brought one in (part
+2, with the plant seen by the scan and missed by the test's needles); 21 helper modules of the generator's folder ship,
+each for a named client use (part 3). For the chair's eye, not a finding: three of the 21 compute in the browser by
+design rather than read: row 1 (the template narrative), row 4 (conflicts between saved towns, a function named
+`generate…Deterministic`, not on the town generator's graph) and row 10 (the generation run's world law, built to
+explain a forced house). Whether the release counts any of them as "the generator" is the chair's to rule; by this
+seat's rule (code the client carries only to generate) none is.
+
+## What a successor runs to repeat it (scratch outside the checkout; tools beside this file)
+
+1. `git worktree add --detach ../merged 1aeee92d6a…` then `git merge --no-ff 37afa81694…`, the two ruled resolutions,
+   commit (tree 735d87ec35); `git worktree add --detach ../base c0a157a5ce`; `npm ci` in each.
+2. Part 1: in `../merged`, the build and the test exactly as above.
+3. Part 2: the four observed builds (`SCAN_OUT=<d>/graphs [VITE_ENGINE_REMOTE=true] npx vite build --config
+   tools/scan.config.mjs --configLoader native --outDir <d>/dist --emptyOutDir`, from each tree's root), then
+   `tools/compare-dist.mjs` and `tools/scan.mjs` with the 311 changed paths.
+4. Part 3: `VITE_ENGINE_REMOTE=true npx vite build --sourcemap --outDir <d> --emptyOutDir` and
+   `tools/sourcemap-count.mjs <d>`; the list from the scan's `shared-generators.tsv`.
