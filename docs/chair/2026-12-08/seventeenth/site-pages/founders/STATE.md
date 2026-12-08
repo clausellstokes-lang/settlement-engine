@@ -270,3 +270,23 @@ chairs, never padded to thirty"; `tests/lint/uiA11yContract.walker.test.js` 14/1
 `covenantNames.census` 2/2; `founderPurchasePathAbsent` 7/7; `bottomAnchoredChrome.walker` 13/13; `rawButtonBaseline` 2/2;
 `siteGrammarSheet` 10 + 2 skipped; `firstHundredGrammar` 10/10; `presumedThings.walker` 43/43. Red at base, not this lane's:
 `phoneChromeFloor.census` (1 arm, rows other than `/founders`), `observedShapeReaders.walker` (2).
+
+### (b) THE HALL, COMPOSED (CONFIRMED by the tests named)
+
+Layout `991ca76eeb` (every word the page printed still printed, the fold set in the grammar); cut `a38a16e6d` (the fold's
+words, its own commit). Files: `FoundersHallPage.jsx`, `HallCovenant.jsx`, `ChairPlate.jsx` (now a row of the ruled roll),
+`RequestChairLetter.jsx`; new `src/styles/foundersHall.css` (the Hall's rules of its own under `.sg.sg-hall`: the flat paper,
+the seal's place, the clauses' figures, the row's parts, the letter's fields), its arm in `siteGrammarSheet.test.js` (laws
+broken: none; every selector under `.sg.sg-hall`; the paper `background: var(--sem-page-bg)` and nothing else). UNCHANGED:
+`ChairDrawer.jsx` (the dialog: its dark panel and gold left edge stay, outside the sheet), `hallRegister.js` (its
+`HALL_CEREMONY_CSS`, the plates' rise, is no longer mounted: the rise went with the plates), no `pageBackgrounds.js` entry
+(no wash, no view ground). The sign-in link is set as the grammar's gold button (`a.sg-btn.sg-btn--main`), the page's one
+way onward signed out; signed in, the shared Button as it was.
+Tests at `a38a16e6d`: `foundersHallGrammar` 17/17 green; `foundersHallPage` 24/24 (both display-law arms unmoved and green;
+the ROLE RINGS arms unmoved; "the table rung" MOVED in the cut commit to hold the cut, said to the chair); `foundersHall`
+(lib) 39/39 with "ZERO UNFILLED CHAIRS ... never padded to thirty"; `hallWordsPin` 1/1 UNMOVED; `uiA11yContract.walker` 14/14
+after (14/14 before); `covenantNames.census` 2/2; `founderPurchasePathAbsent` 7/7; `bottomAnchoredChrome.walker` 13/13;
+`rawButtonBaseline` 2/2; `presumedThings.walker` 43/43; `siteGrammarSheet` 12 + 2 skipped; `firstHundredGrammar` 10/10;
+eslint on the changed files clean.
+CEILING MOVED: `phoneChromeFloor.census` `/founders` floored 8 (base) -> 5 (tip), -3; files 13 -> 13. The census stays red
+on its other rows, the same list as at the base plus none of this lane's.
