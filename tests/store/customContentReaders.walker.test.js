@@ -18,8 +18,7 @@
  *
  * Guarantees: the walker fails on a reader it does not know, on a row that is no
  * longer a reader, and on a DRAW reader (or a draw site of the doors' table) that
- * does not ask. Its basename avoids the mutation manifest's name pattern: the row a
- * walker of that name would owe is in a file this lane does not hold.
+ * does not ask.
  */
 import fs from 'node:fs';
 import path from 'node:path';
