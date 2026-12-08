@@ -1,7 +1,14 @@
-# SITE-PAGE CREATE FIRST: STATE (base `be48e037e3faa304a1d468331358c342d1ddeec4`)
+# SITE-PAGE CREATE FIRST: STATE (seat 2 started at `git rev-parse HEAD` = 8954094bcf296899358dcafa58042a8903d5a4ac; base `be48e037e3faa304a1d468331358c342d1ddeec4`)
 
-CLOSED `SITE-PAGE CREATE-FIRST STOP (D)` at the seat's context line (2026-12-08). Built and pushed: (A), (B), (C). Not
-started: (D), (E), (F), the pictures, the proofs. A successor starts from the RESUME PLAN below and this file alone.
+SEAT 2 (SITE-PAGE CREATE FIRST 2, 2026-12-08 from 22:07 UTC): the join merged first (25593112d2, bd50d18cc HELD by
+ancestry; the merge fe923b10cc); unit (D) built. Seat 1 closed `STOP (D)` after (A), (B), (C).
+
+THE GROUND, HELD (asked of the chair 2026-12-08 about 22:15 UTC, no answer yet): the chair's item 4 lists the page
+`first` in `VIEW_GROUNDS.generate.pages`; any line there puts the first screen ON THE WASH (the veil and the paper's
+outline), against the sixteenth chair's ruling 4 on Create ("it stays a full painting"), this file's "A FULL PAINTING"
+and the recipe's item 7(b). NO LINE IS ADDED; the first screen stands on today's ground. If the chair names an outline
+and a width, the line to add is one of its own in the forms lane's entry:
+`first: Object.freeze({ wash: '<name>', width: '<width>' }),`
 
 A BUILDER seat of the seventeenth chair: Create's first screen (what a visitor or a member sees at /create before a
 mode is chosen), as the accepted sample draws it. A FULL PAINTING: no wash. Branch
@@ -17,7 +24,7 @@ are `lane/site-page-create-2026-12-08`'s. The measure of this screen is that lan
 | (A) | Tables (c) to (f) of the first screen | c932dd2c7 |
 | (B) | Guards: the census, the act, the old component's markup (`tests/components/createFirstScreen.guards.test.jsx`, fixtures `tests/components/__fixtures__/foundingWorlds.{idle,refused}.html` recorded at the base) | 28d51db2e |
 | (C) | The hook `src/hooks/useSampleFork.js`; FoundingWorlds.jsx on it, its markup unchanged | 5a115e8ff (sent to the chair) |
-| (D) | The cards, mounted on this screen | NOT STARTED (STOP here; resume plan step 1) |
+| (D) | The cards in the grammar on the hook (`generate/FoundingWorldsCards.jsx`), mounted on this screen | this push (seat 2) |
 | (E) | The two cuts (each its own commit); one gold action | NOT STARTED (step 2) |
 | (F) | At 390, the gauge on one row | NOT STARTED (step 3) |
 
@@ -107,6 +114,47 @@ SOURCE for the fork's code, which now lives in the hook:
 - `tests/lint/refusalNoticeCoverage.walker.test.js`: a component that calls `useSampleFork(` counts as a surface that
   can be handed a refusal (else the floor of 7 falls to 6 and the cards leave the walk), and in arm 6a the hook's code
   is judged with such a component's. PLANT (the hook renders `lastRefusal` unattributed): arms 6 and 6a red; restored.
+
+## THE CARDS (unit D), BY EXECUTION
+
+`src/components/generate/FoundingWorldsCards.jsx` (new): takes `{ onNavigate }`, calls `useSampleFork({ onNavigate })`,
+reads nothing else of the store, brings its own `.sg` root and both stylesheets (`siteGrammar.css`, and its own
+`src/styles/foundingWorldsCards.css`, every selector under `.sg`). Drawn in the grammar: a working sheet with the house
+hairline on the CARD surface (inline, ruling 5: never bare on the painting); `sg-head` with the h2 "Founding Worlds" and
+the lead as `sg-deck`; the RefusalNotice under the lead; `sg-cards` (three across, one at 900 px and under), each an
+`sg-card` with the picture as a SQUARE plate in the house ring (no fixed height: no page reserves this strip; the
+landing's SAMPLE_PLATE_H is the old component's), the h3 name, "tier · terrain" capitalised by class, the teaser, the
+tags as a list, and "Visit <name>" ("Visiting…" while busy) in the PLAIN face (Button `variant="secondary"`) at the
+card's foot. Every word is the old component's, to the character. `generate/FoundingWorlds.jsx` is unchanged byte for
+byte (the landing keeps it; the guards' markup files equal).
+GenerateWizard.jsx, the two lines changed (the first-screen branch only): line 36 `import FoundingWorlds from
+'./generate/FoundingWorlds.jsx';` became `import FoundingWorldsCards from './generate/FoundingWorldsCards.jsx';`, and
+line 375 `<FoundingWorlds onNavigate={onNavigate} />` became `<FoundingWorldsCards onNavigate={onNavigate} />`.
+The strip is in GenerateWizard's lazy chunk: the render-blocking sheet stays free of the grammar.
+
+GUARDS ADDED (`tests/components/createFirstScreen.guards.test.jsx`, 12 to 23 arms): the new cards in `CARD_MOUNTS`
+(the act's 8 arms run on both mounts); arm 4, a visitor and a member, the strip on the first screen is the grammar's
+cards (not the old plate) and every word of it (heading, lead, each name, teaser, tag and "Visit") has an ancestor on
+the CARD surface; and with a refusal shown, the notice on the paper too. PLANT (the sheet's inline CARD removed): the 3
+surface arms red, 20 green; restored (cmp equal). `tests/design/siteGrammarSheet.test.js`: one arm, the cards' own sheet
+under `.sg` with no breach (the recipe's step 6).
+GREEN BY NAME on the tip: the guards (23), siteGrammarSheet, createHeadersOnPlates (its first-screen arm renders the
+old component, unedited), refusalSaysItOnce, refusalNoticeCoverage.walker, createModeAsksBeforeDiscard,
+wizardBackOrigin, generateWizard.smoke, wizard.smoke, deepCraftKillList, lucideTotality, rawButtonBaseline,
+publicChromeFloor, negativeAssertionAnchor.walker, sovereigntyLightingContract.walker `-t "EACH-FAMILY PARK DEBT"`;
+eslint clean on the four files. refusalNoticeCoverage.walker: the new cards call `useSampleFork(`, so they count as a
+surface handed a refusal (its surfaces 7 to 8, by its rule at line 150; the floor `>= 7` at line 311 unedited; green).
+PHONE CHROME FLOOR, A FIGURE FOR THE OWNER'S SIGNING (not re-recorded): `/create` floored 625 at the base (row 624,
+red at the base already) to 622 on the tip, and `ruled` 5 to 4: the old cards' inline sizes left Create, the new cards
+carry theirs by class (14 px and up, the grammar's floor). Every other row of that census is the base's red, unchanged.
+
+HOW ANOTHER PAGE MOUNTS THE CARDS (the empty Gallery, the landing's commons):
+1. `import FoundingWorldsCards from '<path>/generate/FoundingWorldsCards.jsx';` (it imports its own two stylesheets).
+2. Render `<FoundingWorldsCards onNavigate={onNavigate} />`; it needs nothing else, and the act is the hook's.
+3. It is its own `.sg` root with its own room (`.sg.sg-fw`): do not wrap it in another `.sg`; on a wash it may drop the
+   inline CARD only by a ruling (ruling 5 holds it on a painting).
+4. Add the mount to `CARD_MOUNTS` in `tests/components/createFirstScreen.guards.test.jsx` (the act held on it).
+5. The landing reserves the old strip's height (SAMPLE_PLATE_H, 120 px pictures): measure the square plates and move the reserve with it.
 
 ## FOR THE OWNER'S VETO (old beside new, in a visitor's words; wave 1)
 

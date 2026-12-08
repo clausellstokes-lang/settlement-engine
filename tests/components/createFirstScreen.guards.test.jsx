@@ -38,6 +38,8 @@ vi.mock('../../src/store/index.js', () => {
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import FoundingWorlds from '../../src/components/generate/FoundingWorlds.jsx';
+import FoundingWorldsCards from '../../src/components/generate/FoundingWorldsCards.jsx';
+import { CARD } from '../../src/components/theme.js';
 import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
 import { forkIdentity } from '../../src/lib/anonForkSalt.js';
 import { migrateSettlementConfig } from '../../src/lib/settlementConfigMigration.js';
@@ -47,6 +49,7 @@ import { REFUSAL_REASONS, REFUSAL_SURFACES, refusalOf } from '../../src/lib/refu
 /** The mounts that draw the sample towns' cards and run their act. */
 const CARD_MOUNTS = [
   ['generate/FoundingWorlds.jsx (the landing\'s commons fallback)', FoundingWorlds],
+  ['generate/FoundingWorldsCards.jsx (Create\'s first screen)', FoundingWorldsCards],
 ];
 
 function state({ tier, user }) {
@@ -184,5 +187,64 @@ describe('the old component\'s markup (the landing\'s commons fallback) does not
     const { container } = render(<FoundingWorlds onNavigate={() => {}} />);
     expect(container.querySelector('[role="alert"]'), 'the refusal is drawn in this state').toBeTruthy();
     await expect(container.innerHTML).toMatchFileSnapshot('./__fixtures__/foundingWorlds.refused.html');
+  });
+});
+
+/**
+ * 4. THE CARDS ON PAPER THAT IS OPAQUE (the seventeenth chair's ruling 5; SITE-PAGE CREATE FIRST, unit D). The
+ *    first screen is a full painting, so every word the new cards print (the heading, the lead, each card's
+ *    name, kind, teaser, tags and action) has an ancestor inside the strip that carries the house CARD surface
+ *    inline, and the strip is the one GenerateWizard mounts on the first screen. The same walk as
+ *    createHeadersOnPlates.test.jsx's (that file renders the old component and stays as it is).
+ */
+describe('the new cards stand on an opaque house surface, never bare on the painting', () => {
+  function bareTexts(root) {
+    const probe = document.createElement('div');
+    probe.style.backgroundColor = CARD;
+    const surface = probe.style.backgroundColor;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const visited = [];
+    const bare = [];
+    while (walker.nextNode()) {
+      const text = walker.currentNode.textContent.replace(/\s+/g, ' ').trim();
+      if (!text) continue;
+      visited.push(text);
+      let el = walker.currentNode.parentElement;
+      let onPaper = false;
+      while (el && el !== root.parentElement) {
+        if (el.style.backgroundColor === surface) { onPaper = true; break; }
+        el = el.parentElement;
+      }
+      if (!onPaper) bare.push(text);
+    }
+    return { visited, bare };
+  }
+
+  for (const who of [VISITOR, MEMBER]) {
+    test(`${who.tier}: the strip on the first screen is the new cards, and every word of it is on the paper`, () => {
+      S.state = state(who);
+      const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
+      const strip = container.querySelector('section[aria-label="Founding worlds"]');
+      expect(strip, 'the first screen draws the sample towns').toBeTruthy();
+      expect(strip.classList.contains('sg'), 'the strip is the grammar\'s cards, not the old component').toBe(true);
+      expect(container.querySelector('[data-testid="founding-worlds-plate"]'), 'the old component is on the first screen').toBeNull();
+      const { visited, bare } = bareTexts(strip);
+      for (const must of ['Founding Worlds', ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Visit ${s.name}`])]) {
+        expect(visited, `the walk never reached "${must}"`).toContain(must);
+      }
+      expect(visited.some((t) => t.startsWith('Fork one of these curated settlements'))).toBe(true);
+      // anchored: the lines above prove the walk reached every word this rule is about.
+      expect(bare, 'text stands bare on the painting').toEqual([]);
+    });
+  }
+
+  test('with a refusal raised: the notice is drawn inside the strip, on the paper', () => {
+    S.state = state(VISITOR);
+    S.state.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
+    const { container } = render(<FoundingWorldsCards onNavigate={() => {}} />);
+    const alert = container.querySelector('[role="alert"]');
+    expect(alert, 'the refusal is drawn in this state').toBeTruthy();
+    const { bare } = bareTexts(container.firstElementChild);
+    expect(bare, 'text stands bare on the painting').toEqual([]);
   });
 });
