@@ -1,6 +1,6 @@
 # WORDS-BUILD C: STATE
 
-CLOSING WORD: WORDS-BUILD C2 STOP RULED-10 (C2: D15 replaced; the rows ruled by message; L11; RULED-8 whole built. Left: the reader's cure, RULED-10, the join merged, the close: see "C2: WHERE THIS SEAT STOPS" at the end). The predecessor's word was WORDS-BUILD C STOP RULED-8.
+CLOSING WORD: WORDS-BUILD C2 STOP PQ-F3 (C2: D15 replaced; the rows ruled by message; L11; RULED-8 whole built. Left: the reader's cure, RULED-10, the join merged, the close: see "C2: WHERE THIS SEAT STOPS" at the end). The predecessor's word was WORDS-BUILD C STOP RULED-8.
 
 ## WORDS-BUILD C2 (the successor; seated 2026-12-08 17:3x UTC)
 
@@ -491,3 +491,29 @@ PrivacySettings "market" row count 2 to 1 (C2-3). The base's presumed-things hit
 this lane. Every presumed-things run after each C2 commit: red by that one hit alone.
 The tools: `tools/presumedHandBankC.mjs` (above), `tools/rowListC.mjs`, `tools/rowDispositionC.mjs`; the pins file
 `tests/copy/wordsBuildC.pins.test.js` (every row, `HAND_BANKED`, the EP7 arm).
+
+## C2: THE ROWS BY ID, FOR THE SUCCESSOR (the chair's form of 18:17 UTC; its three messages of 17:41, 18:00 and 18:17 reached this seat only at 18:41, after every commit above was pushed)
+
+BUILT (sha): D15 5065f82ce1 · register T-31 (two reasons, 3 stale out, 5 Library lines) 7e0044e5d7 · X7, P5, P6, P7, P11,
+P12, P13, EP7, EP9, ID7, TK9 15d5eb13b7 · C17, B6 95df645066 · L11 4280da7b44 · PS5, FB2, FB3, FB4, SE5, SE10, SE11,
+SE13, SE14, RQ2 04c9ff0500 · SB2, SB4, SB6, SB9, PH2, AR2, AR6, RF1, RF2, RD1, RD2, RD4, RD6 6858a0d541 · MS2, MS3, MS5,
+MS6, MS8, SU2, TK2, TK3, TK4, TK5, TK7, DA1, DA3, DA4, DA5, DA10, DA11, PP1-PP6 (withheld), AK1, AK2, AK4, AK6, AK8, AK9,
+AK11, AK13, AK14, AK15, AU2, AU3, SO1, and DA3's Library line banked 4f4d84e48a. RT2 standing (495ba55932, read against
+the chair's condition: meets it). No C2 line carries the struck phrase "the record" (grep of the C2 diff: 0).
+
+NOT STARTED, in the order to take them:
+1. PQ-F3 (the chair's ruling of 18:02): `tests/store/phantomQuota.test.js` line 229 only. Re-cast: (a) at the cap the
+   label reads "0 of 3 saves left on Wanderer."; (b) it differs from the label one save under the cap; (c) it holds no
+   "at cap"; one-line reason in the test's comment; plant: the label made the same at and under the cap reds (b). A
+   commit of its own named for the pin. Nothing else of the file.
+2. T-31's THIRD REASON (the chair's 17:41): append `after-base: site-verb-2026-12` as the LAST key of `reasons` in
+   `tests/lint/presumedThings.widened.register.json`, byte for byte from the chair's message (the register written as
+   `JSON.stringify(register, null, 1)` plus one newline, as `tools/presumedHandBankC.mjs` writes it); add it to
+   `HAND_BANKED` in `tests/copy/wordsBuildC.pins.test.js` with an empty list. Its case: the site's verb "forge" read
+   as `smith` in chrome, banked by hand there; any other fresh hit is a STOP row.
+3. THE READER'S CURE (start file point 5): `tests/helpers/jsxLiteralWalk.js` (see "C2: WHERE THIS SEAT STOPS" above).
+4. RULED-10: N5, N6, A19, A20, A21 as amended (`RULED-10.md` sections 1 to 4 and 8; `NAMES-AND-VERBS.md` on
+   lane/site-words-11-2026-12-08); run `node scripts/lib/style-law-scan.mjs`'s law on each line first.
+5. COMMON-REBUILD point 11: the join merged, the gates, the proof tool, the close.
+STOPPED: none. ASKED AND OPEN: the "market" rows 2 to 1 (C2-3); L11's dynamic read (C2-5). FOR THE OWNER'S SIGNING:
+proseNumerics (C2-7). Close: WORDS-BUILD C2 STOP PQ-F3.
