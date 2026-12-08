@@ -25,8 +25,8 @@ are `lane/site-page-create-2026-12-08`'s. The measure of this screen is that lan
 | (B) | Guards: the census, the act, the old component's markup (`tests/components/createFirstScreen.guards.test.jsx`, fixtures `tests/components/__fixtures__/foundingWorlds.{idle,refused}.html` recorded at the base) | 28d51db2e |
 | (C) | The hook `src/hooks/useSampleFork.js`; FoundingWorlds.jsx on it, its markup unchanged | 5a115e8ff (sent to the chair) |
 | (D) | The cards in the grammar on the hook (`generate/FoundingWorldsCards.jsx`), mounted on this screen | this push (seat 2) |
-| (E) | The two cuts (each its own commit); one gold action | NOT STARTED (step 2) |
-| (F) | At 390, the gauge on one row | NOT STARTED (step 3) |
+| (E) | (E1) the arrow 7e6d7b35f; (E2) the trailing "Sign in" e9a2935a8; (E3) one gold action, the note in the grammar 9ac4540da | seat 2 |
+| (F) | At 390, the gauge's names alternate under a gold-700 leader (one row held since P17) | dbcc8089f (seat 2) |
 
 ## PART 0, THE FIRST SCREEN'S TABLES (c) TO (f)
 
@@ -156,9 +156,51 @@ HOW ANOTHER PAGE MOUNTS THE CARDS (the empty Gallery, the landing's commons):
 4. Add the mount to `CARD_MOUNTS` in `tests/components/createFirstScreen.guards.test.jsx` (the act held on it).
 5. The landing reserves the old strip's height (SAMPLE_PLATE_H, 120 px pictures): measure the square plates and move the reserve with it.
 
+## THE CUTS, ONE GOLD ACTION, THE GAUGE (units E and F), BY EXECUTION
+
+(E1) `src/copy/en.js` `hero.v2.ctaTemplate` 'Forge a {tier} →' to 'Forge a {tier}' (only HomeHero reads it; the
+landing does not draw HomeHero). The guards' visitor census 'Forge a town →' to 'Forge a town' in the same commit.
+(E2) `src/components/HomeHero.jsx`, the anon footnote: the `{onSignIn && (...Sign in ...)}` block and its full stop
+removed, the unused `GOLD_TXT` import with it; "Sign in to push further." stays (it is `hero.note`), the header's
+"Sign in" stays. The visitor's census 6 to 5 in the same commit: "Town 300–2,500", "Forge a town", "Visit Cnocby",
+"Visit Mossgate", "Visit Black Crag". A member's census: 12, unchanged.
+(E3) ONE GOLD ACTION: "Forge a town". The interrupted save's note is `src/components/generate/InterruptedSaveNote.jsx`
+(its own `.sg` root and `src/styles/interruptedSaveNote.css`), mounted by GenerateWizard's first-screen branch in place
+of the ClerkNote block (GenerateWizard: the block of 18 lines from `{restorableDraft && (` to its `)}` became one
+`<InterruptedSaveNote draft={restorableDraft} onRestore={handleRestoreDraft} onDiscard={handleDismissDraft} />`, and
+one import line). Every word kept ("A save was interrupted", "Your unsaved <tier> \"<name>\" is still here.",
+"Restore", "Discard"). Drawn: the CARD surface inline with the house hairline (ruling 5); the left stripe becomes a
+rubric head over a hairline (oxblood, Nunito 14 px capitals); "Restore" plain (Button `secondary`), 44 px, ink-deepest,
+weight 800; "Discard" ghost, 44 px, weight 600. Arm 5 of the guards (a visitor and a member): the note drawn with its
+words on the paper, "Restore" 44 px and 800, "Discard" not 800, and the gold buttons of the screen exactly ["Forge a
+town"]. PLANT (Restore back to primary): 2 red; restored (cmp equal). The note's place on the first screen at 1440 and
+at 390 is MEASURED in the pictures' run (a browser arm; jsdom cannot hold a place).
+AT THE DAY'S CAP: "Create free account →" stands where "Forge a town" stood and is then the screen's one gold action;
+the cap's button keeps its arrow (the chair's answer (iii); the arrow's cut is ruled for "Forge a town" alone).
+(F) HomeHero's `GaugeStation` takes `lower` (every second station); at phone width only: a station's minimum width 0
+with its overflow shown, the lower names' mark 38 px above them with a hairline leader (an `aria-hidden` span, the
+rule's GOLD_DEEP = gold-700 #8C6F32), names and figures `nowrap`. The figures were already 12 px (the phone floor, by
+`chromeFontSize`): nothing to sign. Desk width unchanged (the control arm). New file
+`tests/ui/createFirstGaugeAlternates.test.jsx`: on the base 2 of 3 red (the control green); green on the tip.
+GREEN BY NAME (E and F): the guards (25), siteGrammarSheet, homeHeroAnonGauge, homeHeroGaugeOneRow,
+homeHeroEngineRefusal, homeHeroInstantOrigin, homeHeroStageBackdrop, homeHeroStaleDeploy, signInUnlocks,
+tierFacts.contract, rawButtonBaseline, lucideTotality, deepCraftKillList, publicChromeFloor; eslint clean.
+THE NEW TEST FILE'S WALKERS: negativeAssertionAnchor.walker 9 of 9 green before and after; sovereigntyLightingContract
+`-t "EACH-FAMILY PARK DEBT"` 1 green before and after. (That walker's arm "THE CENSUS IS AN ASSERTION" is red on the
+base and on the tip alike: not mine.) phoneChromeFloor: /create 625 at the base to 622 (unit D, listed for signing),
+F and E move it no further.
+
 ## FOR THE OWNER'S VETO (old beside new, in a visitor's words; wave 1)
 
-None yet (unit E adds the two cuts).
+| Where | Today | Rebuilt |
+|---|---|---|
+| A visitor's button | "Forge a town →" | "Forge a town" |
+| A visitor's footnote | "Free anonymous generations are capped at town size. Sign in to push further. Sign in ." | "Free anonymous generations are capped at town size. Sign in to push further." (the header's "Sign in" stays) |
+| The sample towns' "Visit <name>" (three) | gold | plain |
+| The interrupted save's "Restore" | gold | plain, told by ink and weight |
+| The sample towns' cards | stacked plates, 120 px pictures | three cards in the grammar on one paper, square pictures |
+| The size gauge at 390 (a member) | six names on one line, figures wrapping | names alternate on two lines under a gold leader, nothing wraps |
+| At the day's cap | "Create free account →" | the same, the screen's one gold action; the cap's button keeps its arrow |
 
 ## FOR THE OWNER'S SIGNING
 
