@@ -34,6 +34,7 @@ import { SaveToLibraryButton } from './generate/SaveToLibraryButton.jsx';
 import BuyThisDossier from './BuyThisDossier.jsx';
 import { WizardEmptyState } from './generate/WizardEmptyState.jsx';
 import FoundingWorldsCards from './generate/FoundingWorldsCards.jsx';
+import InterruptedSaveNote from './generate/InterruptedSaveNote.jsx';
 import { WizardLoadedBanners } from './generate/WizardLoadedBanners.jsx';
 import { WizardOutputToolbar } from './generate/WizardOutputToolbar.jsx';
 import ExportDraftButton from './generate/ExportDraftButton.jsx';
@@ -343,25 +344,9 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   if (!wizardMode && !settlement) {
     return (
       <>
-        {restorableDraft && (
-          <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%', padding: `${SP.md}px 0 0` }}>
-            {/* The interrupted-save recovery, as a rubric-headed clerk's note
-                (Deep Craft cluster 1 — no tinted wash; the rubric speaks). */}
-            <ClerkNote
-              rubric="A save was interrupted"
-              actions={
-                <>
-                  <Button variant="primary" size="sm" onClick={handleRestoreDraft}>Restore</Button>
-                  <Button variant="ghost" size="sm" onClick={handleDismissDraft}>Discard</Button>
-                </>
-              }
-            >
-              Your unsaved {restorableDraft.tier && restorableDraft.tier !== 'unknown' ? `${restorableDraft.tier} ` : ''}
-              {restorableDraft.name && restorableDraft.name !== 'Untitled Settlement'
-                ? `"${restorableDraft.name}"` : 'settlement'} is still here.
-            </ClerkNote>
-          </div>
-        )}
+        {/* The interrupted-save recovery, in the site grammar on the house paper; "Restore" in the plain
+            face (one gold action on the first screen). generate/InterruptedSaveNote.jsx. */}
+        <InterruptedSaveNote draft={restorableDraft} onRestore={handleRestoreDraft} onDiscard={handleDismissDraft} />
         <WizardEmptyState
           showHomeHero={showHomeHero}
           showModePicker={showModePicker}

@@ -1,0 +1,16 @@
+/* src/styles/interruptedSaveNote.css: THE INTERRUPTED SAVE'S NOTE, ITS OWN RULES (the recipe's step 6; SITE-PAGE
+   CREATE FIRST, unit E). On Create's first screen, which is a full painting, the note stands on an opaque house surface
+   (the seventeenth chair's ruling 5); today's left stripe becomes a rubric head over a hairline (the grammar's rule for
+   a stripe); "Restore" is told from "Discard" by ink and weight, never by gold (one gold action: "Forge a town").
+   Every selector under .sg. Held by tests/design/siteGrammarSheet.test.js and tests/components/createFirstScreen.guards.test.jsx. */
+.sg.sg-save-room { padding: var(--space-6) var(--space-6) 0; }
+.sg .sg-save-note { max-width: var(--sg-sheet-work); margin: 0 auto; padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--oc-ink-hairline); }
+.sg .sg-save-rubric { margin: 0 0 var(--space-3); padding: 0 0 var(--space-2); border-bottom: 1px solid var(--oc-ink-hairline);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--oc-rubric); }
+.sg .sg-save-body { margin: 0 0 var(--space-4); }
+@media (max-width: 600px) {
+  .sg.sg-save-room { padding: var(--space-5) var(--space-4) 0; }
+  .sg.sg-save-room .sg-save-note { padding: var(--space-4) var(--space-4); }
+}

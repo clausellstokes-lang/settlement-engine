@@ -234,6 +234,14 @@ describe('src/styles/foundingWorldsCards.css: the sample towns\' cards\' own rul
   });
 });
 
+describe('src/styles/interruptedSaveNote.css: the note of an interrupted save\'s own rules (SITE-PAGE CREATE FIRST), under .sg and the same law', () => {
+  const css = readFileSync(join(ROOT, 'src', 'styles', 'interruptedSaveNote.css'), 'utf8');
+  it('carries its rules, and every one is under .sg with no breach', () => {
+    expect(css).toMatch(/\.sg \.sg-save-rubric\s*\{/);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+});
+
 describe('the render-blocking sheet of a build carries neither the grammar nor the wash', () => {
   const dist = join(ROOT, 'dist');
   const html = join(dist, 'index.html');

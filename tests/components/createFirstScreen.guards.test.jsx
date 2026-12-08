@@ -39,7 +39,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import FoundingWorlds from '../../src/components/generate/FoundingWorlds.jsx';
 import FoundingWorldsCards from '../../src/components/generate/FoundingWorldsCards.jsx';
-import { CARD } from '../../src/components/theme.js';
+import { CARD, GOLD } from '../../src/components/theme.js';
 import { SAMPLE_SETTLEMENTS, forkConfigFor, forkSeedFor } from '../../src/data/sampleSettlements.js';
 import { forkIdentity } from '../../src/lib/anonForkSalt.js';
 import { migrateSettlementConfig } from '../../src/lib/settlementConfigMigration.js';
@@ -246,4 +246,39 @@ describe('the new cards stand on an opaque house surface, never bare on the pain
     const { bare } = bareTexts(container.firstElementChild);
     expect(bare, 'text stands bare on the painting').toEqual([]);
   });
+});
+
+/**
+ * 5. ONE GOLD ACTION, AND THE NOTE OF AN INTERRUPTED SAVE (the sixteenth chair's ruling 1 on Create; the seventeenth
+ *    chair's answer (ii); SITE-PAGE CREATE FIRST, unit E). On the first screen the one gold action is "Forge a town";
+ *    with a save interrupted, the note shows its words on the house paper, "Restore" in the plain face at 44 px and
+ *    told by ink and weight, and "Discard" beside it. The note's place on the first screen at 1440 and at 390 is
+ *    measured in a browser (STATE, the pictures); jsdom holds what it can hold: the faces, the words and the surface.
+ */
+describe('one gold action on the first screen, with and without the note of an interrupted save', () => {
+  const KEY = 'sf_pending_save_draft';
+  const gold = (root) => [...root.querySelectorAll('button.sf-btn')]
+    .filter((b) => b.style.getPropertyValue('--sf-btn-bg').trim() === String(GOLD))
+    .map((b) => b.textContent.replace(/\s+/g, ' ').trim());
+  afterEach(() => { try { localStorage.removeItem(KEY); } catch { /* jsdom */ } });
+
+  for (const who of [VISITOR, MEMBER]) {
+    test(`${who.tier}: "Forge a town" is the one gold action, and the note's "Restore" is plain`, () => {
+      localStorage.setItem(KEY, JSON.stringify({ settlement: { name: 'Mossgate' }, name: 'Mossgate', tier: 'town', savedAt: Date.now() }));
+      S.state = state(who);
+      const { container, getByRole } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
+      const note = container.querySelector('[role="note"]');
+      expect(note, 'the note of an interrupted save is drawn').toBeTruthy();
+      expect(note.textContent.replace(/\s+/g, ' ')).toContain('A save was interrupted');
+      expect(note.textContent.replace(/\s+/g, ' ')).toContain('Your unsaved town "Mossgate" is still here.');
+      const probe = document.createElement('div');
+      probe.style.backgroundColor = CARD;
+      expect(note.style.backgroundColor, 'the note stands on the house paper').toBe(probe.style.backgroundColor);
+      const restore = getByRole('button', { name: 'Restore' });
+      expect(restore.style.minHeight).toBe('44px');
+      expect(restore.style.fontWeight).toBe('800');
+      expect(getByRole('button', { name: 'Discard' }).style.fontWeight).not.toBe('800');
+      expect(gold(container)).toEqual(['Forge a town']);
+    });
+  }
 });
