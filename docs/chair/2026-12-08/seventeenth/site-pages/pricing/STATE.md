@@ -793,3 +793,17 @@ By the seat's scratchpad `meas.mjs` on the tip build (viewport 1440 x 900, 390 x
 
 THE BAR (a tenth over the sample's length is a STOP): +6.8% and +7.9%: UNDER IT. The words: 703 against the sample's 595: the
 page prints today's words to the character (the guarantee), the sample did not; NAMED, no bar.
+
+## (2) (d) THE PROOF TOOL, `e014024de` (A) BESIDE `c854830fc` (B) (take both, compare; 2026-12-08, ended about 23:58Z)
+
+Whole report: `proof-compare-e014024de-c854830fc.md` in this folder (the tool's own output). 150 page-widths compared; 9 differ.
+THE FIXED SET: `create`, `compendium-entry`, `public-frame`, `terms` at 1440 and 390: 0 pixels changed, text equal, EVERY ONE;
+`pricing` moved (1440: height 3546 -> 5288, 80.9% of pixels, text -97 +59 lines; 390: 5857 -> 6102, 82.8%, -96 +69 lines;
+page words 754 -> 641 at both). THE GUARANTEE'S SECOND SENTENCE HOLDS ON THE FIXED SET.
+OUTSIDE THE FIXED SET, NAMED, NOT CHASED: `stale-deploy`, `route-loading`, `route-error` at both widths (62.8% to 83.7% of
+pixels, text EQUAL, words equal: the pictures of the shell's own waiting and error screens) and `create-member-back@1440`
+(4,440 px, one line "↓" added: the scroll button). This lane changed no file those screens read (its diff from `e014024de` is
+the Pricing page, its sheet, its copy, the ladder's display strings and pins); the tip's take ran while a push's hook ran its
+gates, the base's alone: INFERRED a timing difference, UNVERIFIED (not re-taken). Pricing's printed words: the report's
+`pricing@1440` and `pricing@390` sections, kept whole for the reader seat; NOT checked line by line against the veto
+tables (waves 1 to 5) by this seat.
