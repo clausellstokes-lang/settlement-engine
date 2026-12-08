@@ -178,6 +178,8 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
     "where not coalesce(jsonb_typeof(st) = 'object' and public._gallery_power_name(jsonb_build_object('faction', st -> 'factionId')) = any(hidden_names), false)))",
     '-- 217 (SERVER-VEIL): each name in ANY LETTER CASE, by the one text mask (_gallery_mask_text)',
     'masked := public._gallery_mask_text(leaf_text, hidden_names);',
+    "-- (10): last, a captured hidden power's minted ids (parsed whole) read as an unseen interest's",
+    'out := public._gallery_unseen_capture_ids(out, hidden_names);',
   ]);
   expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the changes' old lines").toBe(17);
   expect(kept.length).toBe(at217.length - added.length);

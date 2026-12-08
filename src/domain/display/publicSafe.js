@@ -479,13 +479,13 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   for (const name of hidden) publicNames.delete(name); // a name a hidden row also carries is not a public power's
   const global = maskForms(hidden);
   const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
-  return chronicle.map((entry, i) => {
+  return unseenCaptureIds(chronicle.map((entry, i) => {
     const ev = isPlainRow(raws[i]) && isPlainRow(raws[i].event) ? /** @type {Record<string, unknown>} */ (raws[i].event) : null;
     const ref = ev && typeof ev.type === 'string' && POWER_EVENT_TYPES.includes(ev.type) ? powerRefName(ev.targetId) : ''; // B0: the target read as a name is
     const target = ref && !publicNames.has(ref) ? ref : null;
     const forms = target === null ? global : maskForms([...hidden, target]);
     return forms.length ? maskHiddenNames(entry, forms) : entry;
-  });
+  }), hidden); // 217 (10): last, a captured hidden power's minted ids (unseenCaptureIds.js)
 }
 
 /**
@@ -540,7 +540,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
     if (Array.isArray(pub[key])) pub[key] = pub[key].map(dropStakes);
     else if (isRow(pub[key])) pub[key] = dropStakes(pub[key]);
   }
-  return /** @type {Record<string, unknown>} */ (maskHiddenNames(pub, hiddenNames, true));
+  return /** @type {Record<string, unknown>} */ (unseenCaptureIds(maskHiddenNames(pub, hiddenNames, true), hiddenNames)); // 217 (10): last, a captured hidden power's minted ids
 }
 
 /**
@@ -1076,3 +1076,4 @@ export function recordWithRoleTitlesFollowed(record) {
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end, so no cited line moves
 import { factionDisplayNameOf } from '../factionRefs.js'; // SERVER-VEIL 2: a power's name, the estate's one reader (at the end, so no cited line moves)
 import { keptRefsOnly } from './keptEntityRefs.js'; // SERVER-VEIL 10 (H): the references a served string may carry (at the end, so no cited line moves)
+import { unseenCaptureIds } from './unseenCaptureIds.js'; // 217 (10): a captured hidden power's minted ids (at the end, so no cited line moves)
