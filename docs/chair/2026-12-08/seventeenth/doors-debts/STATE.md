@@ -4,7 +4,8 @@ STATE: base d455697c1a431b32e858c163dbf573a754710f18 (the fourth join's tip when
 after the start file's 21297794ce, which is its ancestor). Part 1 BUILT (fb672be739), Part 2 BUILT (783ef8626b),
 Part 3 BUILT (88c69e0d7a); first close DOORS 18 BUILT 88c69e0d7a (accepted). Part 4 (the chair's third unit,
 16:57 UTC) BUILT after merging the join's tip 58358e2b8b (merge c7b202ed53); second close f5fb5ef27c (accepted).
-Part 5 (the chair's fourth unit, the square door) BUILT on 1aeee92d6a in 5f76ca8e8f; third close DOORS 18 BUILT 5f76ca8e8f.
+Part 5 (the chair's fourth unit, the square door) BUILT on 1aeee92d6a in 5f76ca8e8f; third close DOORS 18 BUILT 5f76ca8e8f (accepted).
+Part 6 (the chair's fifth unit, T-31) BUILT in b4238f51c5; fourth close DOORS 18 BUILT b4238f51c5.
 
 Seat: DOORS 18 of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file:
 `docs/chair/2026-12-08/seventeenth/prompts/START-DOORS-18.txt` on `lane/chair-2026-11-08`.
@@ -212,6 +213,24 @@ DOORS 14's "+152 B raw to first paint" is therefore NOT reproduced by this measu
 Census (the owner's figure; already red): live after = files 4159 / parked 561 / credited 3598 / titles 33743 /
 suiteTitles 9525 (the new arm is one test title and one suite title in a credited file); not measured on this
 base before the change (UNVERIFIED delta).
+
+## Part 6 — the join's presumed-things red, banked by hand (the chair's fifth unit, T-31; BUILT, CONFIRMED)
+
+On my tip (f33dfe5604) `node scripts/presumed-things-door.mjs --check` exited 1 with ONE fresh hit and nothing
+stale: `src/components/generate/PlaceInRegionCard.jsx  house: library  22832a6b59d97ed1  "No campaigns yet. Create
+one in the Library, then return here."` (the draw lane's line, 7a0b0c124; it names the site's own Library page).
+
+Banked BY HAND in `tests/lint/presumedThings.widened.register.json`, `arm1` (a new file key, in the keys' sorted
+order): `["house: library", "after-base: site-library-2026-12", "No campaigns yet. Create one in the Library, then
+return here.", "22832a6b59d97ed1"]`. The three reasons of T-31 (`after-base: words-2026-12`, `after-base:
+site-library-2026-12`, `after-base: site-verb-2026-12`) appended as the last three keys of `reasons`, texts byte for
+byte from the chair's message. Written as the door writes it (`JSON.stringify(register, null, 1)` + newline; the
+file was first shown to round-trip byte for byte); `git diff`: the three reasons, the comma on the line above,
+the one row with its file key, nothing else. The walker's matcher untouched; the line not reworded.
+
+After: `--check` exit 0 (fresh 0 · stale 0 · banked 4629); `tests/lint/presumedThings.walker.test.js` 43 passed.
+Plant M-48 (`plants.py M-48`; the row's hash ...d1 -> ...d2): red in ARM 1's "every source literal … has its row"
+(:455, the fresh hit) and "no stale row" (:459); restored, sha256 equal (c4fac956…).
 
 ## Left red, and whose
 

@@ -48,6 +48,10 @@ PLANTS = {
             'tests/components/underDevelopmentDoors.test.jsx',
             "import Page from './primitives/Page.jsx';\n",
             "import Page from './primitives/Page.jsx';\nimport '../styles/a11y.css'; // PLANT M-47c: a stylesheet of its own again\n"),
+  'M-48': ('tests/lint/presumedThings.widened.register.json',
+           'tests/lint/presumedThings.walker.test.js',
+           '    "22832a6b59d97ed1"\n',
+           '    "22832a6b59d97ed2"\n'),
 }
 
 def sha(p):
