@@ -225,4 +225,19 @@ describe('pricing: the page\'s own stylesheet (src/styles/pricingPage.css)', () 
   it.runIf(existsSync(PRICING_CSS))('every rule is under .sg and breaks none of the grammar\'s laws', () => {
     expect(breaches(readFileSync(PRICING_CSS, 'utf8'), '.sg')).toEqual([]);
   });
+  // SITE-PAGE PRICING 5 (the chair's 22:52 ruling): at 390 every door mark in the plan table stands whole inside its
+  // column. The mark is nowrap, so in a narrow column it must take the next line whole: the phone block makes it an
+  // inline box wherever the plan table prints one (a tagline, a kept line, a row's label). jsdom lays nothing out, so
+  // this reads the sheet; the page itself is measured by site-pages/pricing/tools/markclip.mjs (0 marks past a cell).
+  it.runIf(existsSync(PRICING_CSS))('at 390 every door mark in the plan table stands whole inside its column', () => {
+    const css = readFileSync(PRICING_CSS, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const phone = css.slice(css.indexOf('@media (max-width: 600px)'));
+    expect(phone.length, 'the phone block is present').toBeGreaterThan(30);
+    const whole = [...phone.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+      .filter(([, , body]) => /display\s*:\s*inline-block/.test(body))
+      .flatMap(([, sel]) => sel.split(',').map((x) => x.trim().replace(/\s+/g, ' ')));
+    for (const host of ['.pr-standing', '.pr-also', 'tbody th']) {
+      expect(whole, `a mark in the plan table's ${host} is not set whole`).toContain(`.sg .pr-plans ${host} [data-under-development-mark]`);
+    }
+  });
 });
