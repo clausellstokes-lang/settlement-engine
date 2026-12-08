@@ -208,9 +208,9 @@ the DM Screen's subtitle (T-40), UNIT 4's measure.
 |---|---|---|
 | 1 (both share doors closed: a link's page asks for no share) | BUILT, CONFIRMED | 5fd303f89c |
 | subtitle (T-40) | BUILT, CONFIRMED | 11dd8e6a38 |
-| 5 (chair's message 19:49 UTC: `moduleScopeCwdRatchet`) | BUILT, CONFIRMED | this unit's commit |
+| 5 (chair's message 19:49 UTC: `moduleScopeCwdRatchet`) | BUILT, CONFIRMED | 4fa7821672 |
+| 4 (measure only) | MEASURED, sent to the chair | this commit |
 | 6 (chair's message: `observedShapeReaders`) | NEXT | |
-| 4 (measure only) | NEXT | |
 
 ## UNIT 1: BUILT
 
@@ -306,3 +306,37 @@ asked of the registry by the page's one question (`realmOpen`, UNIT 5's), no fla
   re-recorded.
 - AFTER (CONFIRMED): the walker 6 of 6; the test itself by name: 1 passed, 1 skipped (its BUILD arm runs only under
   VERIFY_DIST=1 after a build, as on the base).
+
+## UNIT 4: MEASURED (measure only; the chair rules)
+
+HOW (EXECUTED): the tip 4fa7821672's tree built with the e2e configured server's dummy backend
+(`VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e npm run build`, exit 0, 313
+documents), served by `vite preview`, read by the reader's own harness (`tools/lib.cjs` on `lane/doors-check-1-2026-12-08`:
+a recording double of every backend request, signed in by tier) and `u4-measure.cjs` in this folder: a fresh context per
+page, signed in as free and as premium, at 1440, each page settled. The call chains are read in the code (file:line).
+
+| read (request) | made where | tier | pages it went out on (all 7 measured: /, /create, /settlements, /account, /compendium, /gallery, /screen) | weight on the double's fixture |
+|---|---|---|---|---|
+| `saved_maps` `select=id,name,map_seed,map_data,burg_settlement_map,supply_chain_config,access_state,...` every row of the account, no limit, `order=updated_at.desc` | `App.jsx:352` `loadCampaigns()` -> `campaignEntryDelegates.js:48` -> `campaignLoadSession.js:50` `service.list()` -> `campaigns.js:493` `supabaseList`; fills `state.campaigns` | free and above | every page, once, both tiers | `[]`: 0 rows, 2 bytes (the double answers every table empty). A real account's weight is every saved map's whole `map_data`; no fixture of this seat's |
+| `custom_content_definitions` (unarchived, every page of rows) | `App.jsx:542` `useCustomContentCloudSync` (`premium` or elevated, `useCustomContentCloudSync.js:23`) -> `loadCustomContentFromCloud` -> `customContentServiceRuntime.js:149`; fills `state.customContent` | premium | every page, premium only | `[]`: 0 rows, 2 bytes |
+| `custom_content_revisions` (head revisions with `data`) | the same chain, `customContentServiceRuntime.js:179` | premium | NOT SEEN on the double: it follows a definition, and the double has none (read in code only) | none made |
+| `content_environment_revisions` (`limit=500`) and `content_environment_activations` | `loadCustomContentEnvironments` -> `customContentEnvironmentSession.js:259-268` -> `customContentServiceRuntime.js:238, :251` | premium | every page, premium only | `[]` each: 0 rows, 2 bytes |
+
+READERS AMONG THE OPEN PAGES (read in code, file:line; not executed):
+- Library: `SettlementsPanel.jsx:84` reads `campaigns` (premium or elevated, :85-88; used :278, :362, :835, :863, and passed
+  to `BulkActionBar`, `SettlementCard`); `StructuredCampaignReconciliation.jsx:69` reads `campaigns`; `SettlementCard.jsx:120`
+  reads `customContent.traditions`.
+- The save meter (`SaveQuotaMeter.jsx`): reads neither (props `tier, used, max`; `used` is the saves').
+- The Account's export: `AccountPage.jsx:99` (`campaigns`, a count); `AccountDataPrivacySection.jsx:242-243` and
+  `accountData.js:356-357` read `campaigns` and `customContent`; the section loads them itself first when not loaded
+  (:161, :168), so the export does not need the sign-in reads.
+- The Account's import (`accountImportBody.js`): reads neither from the store (it writes `campaigns` by
+  `createImportedCampaign`).
+- The Compendium's open sections: `CompendiumPanel.jsx:200` `getCustomContentCount()` (the hub's badge, :349); every
+  other reader is inside the custom content section (closed).
+- The Gallery's import: `galleryImportSettlement.js` reads neither; `galleryImportMap.js:423` (a map's import: the share
+  maps door's) finds the campaign it just made.
+
+FOR THE CHAIR: the four reads are the sign-in load's, not any page's; each goes out on every page measured, the door
+pages included. The open readers that need them are the Library (campaigns, a premium list; custom traditions on a
+card) and the Compendium's badge; the export loads its own.
