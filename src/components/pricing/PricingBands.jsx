@@ -102,7 +102,8 @@ function PlanButton({ tier, cta, gold, loading, ctaDisabled }) {
  * ⛔ WHAT READS AS MONEY IN A LADDER CELL — the SAME detector
  * tests/components/lockedPriceSlots.census.test.js applies to the price slots, written once here so
  * the render and the census cannot come to disagree about which cells are priced. A currency mark,
- * not a bare digit: a ladder cell legitimately says "3 saves", and that is not an offer.
+ * not a bare digit: a ladder cell legitimately says "3" (the free plan's 3 saves, under "Library saves"),
+ * and that is not an offer.
  */
 const CELL_QUOTES_MONEY = /[$£€]/;
 

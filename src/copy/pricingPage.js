@@ -164,7 +164,7 @@ export const pricingPage = {
     // ⛔ SURVEYOR SITS IN THE TIER ROW AND HAD NO COLUMN HERE, so a reader who
     // compared the plans met two columns and was left to guess what happened to the
     // third band above. It gets a NOTE rather than a column because it is not a
-    // plan: THE ENTITLEMENT LADDER's own `surveyor-stages` row reads 'per task' under
+    // plan: THE ENTITLEMENT LADDER's own `surveyor-stages` row reads 'Per task' under
     // the Cartographer column and no under the free one (config/entitlementLadder.js; the
     // owner, 2026-11-09: the Surveyor is "Premium only"). A third column would repeat the
     // Cartographer column.
