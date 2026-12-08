@@ -87,6 +87,29 @@
  * Staff (profiles.role 'developer' | 'admin' — `src/lib/staffEntitlements.js ::
  * STAFF_ROLES`, the roles `src/store/authSlice.js :: isElevated` reads, mirrored below)
  * are unlimited. A role read error reads as NOT staff.
+ *
+ * WHAT ELSE THE FUNCTION KEEPS OR PRINTS (ENGINE-CURE 4, unit D). Beyond the cost log and the
+ * limiter's rows, a call may keep or print exactly these, and nothing more:
+ *   - A signed-in caller whose account has no current-session row: the single-session gate
+ *     (`_shared/sessionGate.ts :: isSessionSuperseded`) adopts the token's session, upserting one
+ *     `current_account_session` row { user_id, session_id (from the token), device_label (a
+ *     browser and a system read from the user agent, `deviceLabelFromRequest`), signed_in_at,
+ *     updated_at }. That row is how one session at a time is held.
+ *   - A generator throw (the 422, on generate, derive or regenSection): one `logError` line
+ *     { level, fn, user (the account id, or null), error (the message, redacted), ts, stage,
+ *     engineVersion }.
+ *   - An error of the account_is_active check: one `logError` line { level, fn, user (the
+ *     account id), error 'account_is_active errored', ts, stage 'account' }; the reply is the 403.
+ *   - The bot guard's 403 (`_shared/requestMeta.ts :: rejectObviousBot`): one warn line
+ *     { level, fn, ts, event 'bot_rejected', ip (the request's address, the edge header else the
+ *     first `x-forwarded-for` entry else `x-real-ip`, masked by `_shared/log.ts :: maskIp`: an
+ *     IPv4 address to its /24, an IPv6 address to its first three written groups), ua_class
+ *     (which bot pattern matched), ua_len }.
+ *   - No service-role environment: one `logError` line, user null, stage 'config'; the reply 503.
+ *   - The single-session gate's read failing, or its adopt throwing: one warn line with the error's
+ *     message (no account id); the call is allowed.
+ * A failed cost-log insert is the `logError` line named above (stage 'log', the account id or
+ * null).
  */
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';

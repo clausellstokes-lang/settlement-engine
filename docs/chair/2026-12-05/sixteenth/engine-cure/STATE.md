@@ -576,3 +576,47 @@ failed (the seven-addresses, two-networks and IPv4-inside arms; the two guards g
 E-29 (`tools/plants-ec4.mjs`): the cure undone (the whole address again); reds the four arms marked; restored,
 sha256 equal.
 NO EDGE BUNDLE REBUILT (W-138): the committed engine bundle differs from `index.ts` until the joiner rebuilds it.
+
+## ENGINE-CURE 4 — UNIT D: THE FUNCTION'S HEADER NAMES EVERYTHING THE FUNCTION KEEPS (ENGINE CHECK 4, clause (v))
+
+RULED: the function goes on doing these; the header names them, each line true to the code. The particulars of the
+reader's finding went by message (rule 13).
+
+### The measure (CONFIRMED: the real handler through the repository's loader, a recording double of the
+service-role client, every write and every console line captured; the tool stays in scratch, ENGINE CHECK 4's)
+| What | Run | Kept or printed |
+|---|---|---|
+| (a) a signed-in caller with no current-session row | CONFIRMED | one `current_account_session` upsert { user_id, session_id, device_label ("Chrome / Linux"), signed_in_at, updated_at } |
+| (b) a generator throw on generate (422) | CONFIRMED | one error line { level, fn, user (the account id), error (redacted message), ts, stage 'generate', engineVersion }; derive and regenSection the same by the code (stages 'derive', 'regenSection'; READ) |
+| (c) the bot guard's 403 | CONFIRMED (IPv4 and IPv6) | one warn line { level, fn, ts, event 'bot_rejected', ip masked (IPv4 /24; IPv6 three groups), ua_class, ua_len } |
+| (d) an error of the account-is-active check (the reader READ it, did not run it) | CONFIRMED here | one error line { level, fn, user (the account id), error 'account_is_active errored', ts, stage 'account' }; the reply 403 and one cost-log row |
+| FOUND BY SEARCH, beyond the four: no service-role environment | CONFIRMED | one error line, user null, stage 'config'; the reply 503; nothing written |
+| FOUND BY SEARCH: the single-session gate's read failing | CONFIRMED | one warn line with the database's error message, no account id; the call allowed (200) |
+| the same gate's adopt throwing | READ | one warn line with the error's message |
+| a failed cost-log insert (the header already names it) | CONFIRMED | one error line, stage 'log' |
+The bot guard's address is its own read (the edge header, else the first `x-forwarded-for` entry, else `x-real-ip`):
+the header says so. `logError`'s own fallback line (when its JSON cannot be made) is not named (READ; it prints the
+function and the account id).
+
+### The header (BUILT): `index.ts`, a paragraph after the staff paragraph, as written
+"WHAT ELSE THE FUNCTION KEEPS OR PRINTS (ENGINE-CURE 4, unit D). Beyond the cost log and the limiter's rows, a call
+may keep or print exactly these, and nothing more:" then six bullets (the session row adopted; a generator throw's
+line; the account check's error line; the bot guard's line with the masking; no service-role environment; the
+session gate's read or adopt failing) and "A failed cost-log insert is the `logError` line named above".
+
+### The test: NONE ADDED. No arm reads the header against the code. The arms that read the cost-log fields (Deno
+"COST LOG: one engine_generate row per metered call…" and "COST LOG: rate_limited, refused…";
+`tests/build/engineGenerateRefusalLog.test.js`) read the rows a run writes, not the header's text; the only Node
+file that reads `index.ts` as text (`tests/build/engineGenerateBodyCap.test.js`) reads its constants.
+
+### The Privacy page (REPORT ONLY; nothing changed; the legal text is the owner's)
+`src/components/legal/PrivacyPage.jsx`, "What we collect", names account data, operator communications, consent
+history, essential product telemetry ("cookieless usage signals that keep the app working and let us find and fix
+problems", on by default, off under Do Not Track or an opt-out) and research structure. NO SENTENCE covers the
+service's own logs: neither an account id in an error's log line nor a masked address in a refusal's line, nor
+the session row's device label. The telemetry sentence is the nearest and does not cover them: those lines do not
+turn off under Do Not Track or an opt-out.
+
+### Gates (CONFIRMED, by name): `tests/build/engineGenerateBodyCap.test.js` and `tests/edgeFunctions/verifyJwtPins.test.js`
+(the two that read `index.ts` as text) with `engineGenerateCallerBucket` and `engineGenerateRefusalLog`: 4 files, 24
+passed. A comment-only change: the Deno file is unaffected (40 of 40 at unit C).
