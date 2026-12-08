@@ -403,3 +403,28 @@ differ by 17 characters (132 and 115), the only spread it gives. The lines below
 Commands (from the repository root, the two builds served on 4181 / 4182): the table's rows by `tools/legalMeasures.mjs`
 and `tools/offPaper.mjs` as above; the header strip and the footer band by `node <tools>/bands.cjs`; the pictures by
 `node <tools>/pictures.cjs <out dir>`.
+
+### (ii) THE PROOF, base beside tip
+
+CONFIRMED (executed, 2026-12-08): the guard lane's tool, `T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs`;
+`node $T build --tree ../sg-base --work <pb>` (base = ef60705866 worktree), `node $T build --tree . --work <pt>` (tip =
+981909f003, product = a9b4c56beb); `node $T take --work <dir> --out <run> --chromium /opt/pw-browsers/chromium --only
+terms,privacy,refunds,create,pricing,compendium-entry,public-frame`; `node $T compare <run-base> <run-tip> --md proof.md`.
+Builds and takes exit 0 (14 of 14 taken); compare exit 1 (something differs, as it must).
+
+**14 page-widths compared; 6 differ: terms, refunds (Terms at its section) and privacy, each at 1440 and 390. NO PAGE
+OUTSIDE THE TWO DIFFERS. The text is equal on all 14.**
+
+| Page @ width | Pixels changed (height base to tip) | Share | Text | Page words base to tip | Shell words |
+|---|---|---|---|---|---|
+| create @1440 / @390 | 0 / 0 | 0 % | equal | 185 to 185 | 13 / 18 |
+| pricing @1440 / @390 | 0 / 0 | 0 % | equal | 757 to 757 | 13 / 18 |
+| compendium-entry @1440 / @390 | 0 / 0 | 0 % | equal | 1013 to 1013 | 13 / 18 |
+| public-frame @1440 / @390 | 0 / 0 | 0 % | equal | 309 to 309 | 13 / 18 |
+| terms @1440 | 5,810,082 (2373 to 4548) | 88.7 % | equal | 1062 to 1062 | 13 |
+| terms @390 | 2,273,594 (4007 to 5905) | 98.7 % | equal | 1062 to 1062 | 18 |
+| refunds @1440 / @390 | as terms | as terms | equal | 1062 to 1062 | 13 / 18 |
+| privacy @1440 | 5,986,650 (2400 to 4662) | 89.2 % | equal | 1206 to 1206 | 13 |
+| privacy @390 | 2,383,587 (4320 to 6187) | 98.8 % | equal | 1206 to 1206 | 18 |
+
+No signed-in page is in this set, so nothing was masked.
