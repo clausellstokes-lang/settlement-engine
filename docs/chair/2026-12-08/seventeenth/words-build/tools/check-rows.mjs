@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const rows = readFileSync(join(here, 'rows-A.tsv'), 'utf8').split('\n').filter((l) => l && !l.startsWith('#'));
 for (const line of rows) {
-  const [ruling, row, file, old, mark] = line.split('\t');
+  const [ruling, row, file, rawOld, mark] = line.split('\t');
+  const old = rawOld.replace(/\\n/g, '\n');
   let n = '-';
   if (!old.startsWith('(new)') && existsSync(file)) {
     const text = readFileSync(file, 'utf8');
