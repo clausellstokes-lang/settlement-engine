@@ -428,3 +428,24 @@ OUTSIDE THE TWO DIFFERS. The text is equal on all 14.**
 | privacy @390 | 2,383,587 (4320 to 6187) | 98.8 % | equal | 1206 to 1206 | 18 |
 
 No signed-in page is in this set, so nothing was masked.
+
+### (iii) THE PRINT MEASURE
+
+CONFIRMED (executed): `node <tools>/printMeasure.mjs --base http://localhost:418x --route /terms|/privacy --width 1440|390`,
+and `node <tools>/printWhere.cjs` for where the tip is not plain. A screenshot under print media draws backgrounds (the
+worst case, a printer with "background graphics" on); the PDF is printed with backgrounds off (the browsers' default).
+
+| Page @ width | Base: ground share in main; PDF pages | Tip: ground share in main (pixels); PDF pages |
+|---|---|---|
+| Terms @1440 | 0.385; 2 | 0.0005 (3,208); 3 |
+| Terms @390 | 0.216; 3 | 0.013 (27,622); 5 |
+| Privacy @1440 | 0.380; 2 | 0.0005 (3,208); 3 |
+| Privacy @390 | 0.199; 3 | 0.013 (27,622); 5 |
+
+**NEITHER THE PAINTING, NOR THE VEIL, NOR THE WASH PRINTS on the tip.** What is not plain on its printed page:
+the section rules (hairlines 553 px wide at 1440, 350 px at 390: type, as asked), and one screen's worth of a fixed
+control: at 1440 the two floating scroll buttons (x 1370 to 1433, rows 720 to 790), at 390 the phone's bottom bar (full
+width, rows 760 to 850). Those are the same count on both pages. The scroll buttons are protected (COMMON-REBUILD 3) and
+the bar is the shell's; neither is this lane's, and both are seen only with background graphics on. On the base the
+painting prints (38 % of main at 1440). A printed Terms page is 3 sheets (base 2) from a wide window, 5 (base 3) from a
+phone: the larger type. Not a finding against the three; said for the owner.
