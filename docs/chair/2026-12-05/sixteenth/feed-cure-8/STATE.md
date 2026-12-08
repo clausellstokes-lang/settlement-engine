@@ -78,9 +78,13 @@ readers the wider surface (point 3) sees, both through the players' feed: `src/d
 realm snapshot's chronicle, through the feed; the arm already asserted that). The new forms and the reader add no row.
 Arm (g)'s projection list is unchanged (no listed count moved); its sibling list is new (three files, 2, 3 and 3).
 
+Part 4 closed at 7529b32f8e: the whole players' files test in the checkout, 10 of 10 (CONFIRMED); the eleven sweep entries
+that run it (#144, #173a, #176, #177, #180, #183-#188) run once more on the new arms by `tools/sweepOne.mjs`: 11 CAUGHT,
+tree clean (CONFIRMED). Plants #194-#210 are executed proofs, kept runnable in `tools/wPlants.json`; they are NOT yet
+sweep entries (owed, as W2's were: the next seat or the chair's word).
+
 ## NOT DONE YET
 - Part 1: waits on the chair's word (see above).
-- Part 4: the whole players' files test in the checkout, and the ten sweep entries that run it, once more on the new arms.
 - Part 5 the pre-check.
 
 ## WHAT CHANGED, FILE BY FILE
