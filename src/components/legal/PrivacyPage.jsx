@@ -6,6 +6,7 @@
  */
 import LegalPage, { LegalSection, LegalP, LegalList, LegalLink } from './LegalPage.jsx';
 import { supportMailto } from '../../copy/support.js';
+import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 
 export default function PrivacyPage() {
   return (
@@ -23,7 +24,7 @@ export default function PrivacyPage() {
           'Operator communications: service notices and announcements sent to your Account, plus whether you opened or dismissed them in the product. Direct notices are addressed to your account; broadcasts are one shared operator record.',
           'Consent history: when you change a privacy setting, we keep the setting changed, its prior and new values, and the time of the change as a compliance record.',
           'Essential product telemetry: cookieless usage signals that keep the app working and let us find and fix problems. This is on by default and turns off if your browser sends Do Not Track, or if you opt out.',
-          'Research structure: anonymous, structural snapshots of generated settlements that help improve the generator. This tier is on by default (opt-out) and reversible at any time.',
+          'Research structure: anonymous, structural snapshots of generated settlements that help improve the generator. This tier is off by default (opt-in) and reversible at any time.',
         ]} />
       </LegalSection>
 
@@ -53,8 +54,7 @@ export default function PrivacyPage() {
           Privacy and data: essential product telemetry, the anonymous research
           contribution, an opt-in anonymous market-research tier, and a reserved
           AI-prose research tier that is off and collects nothing today. The
-          research contribution is on by default and the opt-out is silent, with
-          no pop-up, so you are never nagged. The market-research tier is off by
+          research contribution is off by default. The market-research tier is off by
           default and covers aggregate, anonymous structure only. You can change
           any of these there whenever you like, and your choice is remembered.
           Each signed-in change also creates a durable consent-history record so
@@ -117,10 +117,10 @@ export default function PrivacyPage() {
           remain as operator records without a receipt tied to you.
         </LegalP>
         <LegalP>
-          If a paid plan lapses, settlements and maps created under it enter a
-          three-month retention window. Export or delete them during that window,
-          or resubscribe to keep them; when the window ends they are permanently
-          cleared.
+          If a paid plan lapses, the free tier's {FREE_SAVE_LIMIT} saves stay active and
+          the rest enter a three-month retention window. Export or delete them during
+          that window, or resubscribe to keep them; when the window ends they are
+          permanently cleared. A settlement whose PDF you bought is kept.
         </LegalP>
       </LegalSection>
 

@@ -73,7 +73,7 @@ describe('the Guide, the doors closed', () => {
     expect(shareEntry(container).querySelector('[data-under-development-mark]')).toBeNull();
     expectAbsentWithAnchor(container.textContent, 'World Clock before sharing', CANON, 'the sharing entry');
     // rows 44, 46: directly under each heading, as its own line
-    for (const [tag, text] of [['h3', 'World Map'], ['h2', 'The Living World']]) {
+    for (const [tag, text] of [['h3', 'The Realm\'s map'], ['h2', 'The living world']]) { // RULED-2 N3: sentence case
       const m = heading(container, tag, text).nextElementSibling;
       expect(m?.getAttribute('data-under-development-mark'), text).toBe('');
       expect(m.style.display).toBe('block');

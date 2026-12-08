@@ -219,7 +219,7 @@ export const en = Object.freeze({
     // "Neighbourhood System", which is a different phrase for the same feature on
     // the two surfaces a new account meets first.
     subtitle: 'Saves and every settlement size.',
-    signinSubtitle: 'Sign in to keep your work: saves and every settlement size.',
+    signinSubtitle: 'Sign in to save your work and forge every settlement size.',
     signupSubtitle: 'Create a free {tier} account to save your work and reach every settlement size.',
     resetPageSubtitle: 'We will email you a reset link to set a new password.',
     discord: {
@@ -230,7 +230,7 @@ export const en = Object.freeze({
     oauth: {
       // Divider shown above the Google/Discord buttons, which sit BELOW the
       // email/password form as alternatives to the primary password path.
-      divider:  'or continue with',
+      divider:  'or',
       // Safe, non-leaky fallback when an OAuth sign-in fails for an unknown
       // reason. The account-linking conflict message is generated in
       // lib/auth.js (describeOAuthError) so it can stay close to the error.
@@ -386,6 +386,8 @@ export const en = Object.freeze({
       invalid:    'That email or password did not work.',
       rateLimit:  'Too many attempts. Try again in a minute.',
       network:    'No network. Check your connection.',
+      // A sign-in refused because the address is not yet confirmed (RULED-3 S34, T-29).
+      emailNotConfirmed: 'Your email address is not confirmed yet. Check your inbox for the confirmation link.',
       // Bare fallbacks for the auth handlers. Each states what went wrong and
       // what to do, with no blame. Formal register, no contractions (auth copy).
       // The catch sites keep `e.message || t(...)` so an upstream lib message
@@ -543,7 +545,7 @@ export const en = Object.freeze({
     // why this reason offers no second control of its own.
     authRequired: {
       rubric: 'Sign in to continue',
-      body:   '{page} belongs to an account. Sign in below and you land there.',
+      body:   'Sign in below, and the {page} page opens.',
     },
     // ⛔ A DEAD LINK LOOKED LIKE IT WORKED (REVIEW-P F11). The address is quoted back
     // because it is the only fact the reader can act on: it tells them whether they
@@ -726,31 +728,23 @@ export const en = Object.freeze({
   // the reader (new DM → "a great town in seconds"; worldbuilder → "a living
   // region you can run").
   valueLadder: {
-    heading:  'Three rungs, one engine',
-    subhead:  'It generates a town in seconds, then it runs the region for years.',
-    lens: {
-      new:          'A great town in seconds, then a region that grows with you.',
-      intermediate: 'A town a week, then a campaign that runs itself.',
-      worldbuilder: 'A living region you can run for years.',
-    },
+    heading:  'Accounts and tiers',
+    // {size} and {price} print from the config (LivingWorldTab.jsx :: LADDER_VARS).
     rungs: {
       tries: {
-        eyebrow: 'Try it',
         tier:    'No account',
-        body:    'Generate a coherent town, no signup. See the moat before you commit.',
+        body:    'Forge a settlement with no account, up to a {size}.',
         cta:     'Forge a settlement',
       },
       saves: {
-        eyebrow: 'Save it',
         tier:    'Free account',
         // Full-size generation belongs to the FREE rung — size is not premium.
-        body:    'A free account generates any size, from thorpe to metropolis, and saves your work. Keep any dossier’s PDF for $2.99.',
+        body:    'Forge any size, from thorpe to metropolis, and save your work. Keep any dossier’s PDF for {dossierPrice}.',
         cta:     'Create a free account',
       },
       simulates: {
-        eyebrow: 'Run it',
         tier:    'Cartographer',
-        body:    'Advance time and the region runs for years: wars ignite and end, faiths rise, trade routes flip, and a chronicle writes itself. Off by default, opt-in, reversible.',
+        body:    'Advance time across a realm of your canon settlements, and save as many settlements as you like. {price} a month.',
         cta:     'See what the Realm unlocks',
       },
     },
@@ -1759,31 +1753,30 @@ export const en = Object.freeze({
   aboutLiving: {
     headerEyebrow: 'How the simulator works',
     headerTitle:   'About SettlementForge',
-    thesis:      'It generates a town in seconds, then it runs the region for years.',
-    thesisSub:   'The static dossier is the start. Advance time and the whole region becomes a living, self-consistent simulation: wars that end themselves, faiths that rise, a chronicle that writes itself.',
+    thesis:      'Forge a settlement, then run its region for years.',
+    thesisSub:   'The dossier is the start. Advance time and the whole region moves with it.',
     premiumChip: 'Cartographer',
-    qualifier:   'Off by default · opt-in · reversible',
-    intro:       'These are the systems the simulation runs once you advance time. Each one is premium, opt-in, and off until you turn it on. A peacetime, non-campaign save renders exactly as it does today.',
+    intro:       'These systems run only when time advances, and only with Cartographer. An advance can be undone.',
     systems: {
       advanceTime: {
-        title:     'Advance Time',
-        claim:     'Push the world forward a month at a time and the whole region responds at once.',
-        coherence: 'Every change is derived from the same causal substrate the dossier already shows. Nothing moves at random, and each shift carries its own record of what changed and why.',
+        title:     'Advance time',
+        claim:     'The realm moves a week, a month, a season or a year at a step, and the whole region responds at once.',
+        coherence: 'Each change follows from the readings the dossier’s Foundations tab shows, and each advance records what changed and why. Set a realm to Living or Autonomous, and when you reopen it the weeks you were away have passed, up to half a year.',
       },
       war: {
         title:     'The self-ending war',
-        claim:     'Sieges form, coalitions gather, settlements fall, yet wars burn themselves out.',
-        coherence: 'War drains the economy, which feeds war-exhaustion, which drives the realm back to peace. The homeostasis is the engine, not a script.',
+        claim:     'Sieges form, coalitions gather and settlements fall.',
+        coherence: 'War drains the economy, which feeds war-exhaustion, which drives the realm back to peace. The war layer is off until you turn it on.',
       },
       pantheon: {
         title:     'The living pantheon',
-        claim:     'Deities contest converts, win seats, and rise from cult to major across the region.',
+        claim:     'In each settlement, deities contest converts and the patron seat. Faith spreads between settlements only when you turn on Faith spread.',
         coherence: 'Faith couples back into the world: alignment shifts corruption, temperament shifts aggression, rank shifts magic legality. These are the same constants the dossier reads.',
       },
       chronicle: {
         title:     'The chronicle',
-        claim:     'Every advance writes itself into a scrubbable history of what happened and to whom.',
-        coherence: 'The chronicle is derived from the pulse record, not authored separately. It can only say what the simulation actually did.',
+        claim:     'Every advance is written into a history of what happened and to whom, which you can scroll back through on the Realm.',
+        coherence: 'It is made from the advances themselves, so it can only say what the simulation did.',
       },
     },
   },
@@ -1812,7 +1805,7 @@ export const en = Object.freeze({
   accountFaq: {
     creditGrant: {
       q: 'How does the free first Narrative work?',
-      a: "Every account gets one free Narrative. It refines a saved settlement into prose, and it costs you nothing the first time. After that, AI actions spend credits. Each action shows its current price before you run it, and faster models cost less. Buy more from the Subscription panel.",
+      a: "Every account gets one free Narrative, which refines a saved settlement into prose. After that, AI actions spend credits. Each action shows its current price before you run it, and faster models cost less. Buy more from the Subscription panel.",
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',
@@ -1820,19 +1813,19 @@ export const en = Object.freeze({
     },
     refundWindow: {
       q: 'Do you offer refunds?',
-      a: 'If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support below with your Stripe receipt. Other refunds and cancellations follow the Terms and any rights required by applicable law.',
+      a: 'If you were charged twice, charged in error, or did not receive what you bought, contact Customer Support on your Account page with your Stripe receipt. Other refunds and cancellations follow the Terms and any rights required by applicable law.',
     },
     founderLifetime: {
       q: 'What is a Founder chair?',
-      a: 'A place in the credits, and everything the paid Cartographer tier runs, for as long as SettlementForge runs. The Founders’ Hall holds {seats} chairs. They are given by invitation and have never been for sale; you can ask for one by letter in the Hall.',
+      a: 'A place in the credits and the paid Cartographer tier’s features, with no renewal. The Founders’ Hall holds {seats} chairs. They are given by invitation and are not for sale. You can ask for one by letter in the Hall.',
     },
     galleryPrivacy: {
       q: 'Is my settlement private when I save it?',
-      a: 'Yes by default. Only you can see saved settlements. Sharing to the public Gallery is an explicit opt-in per settlement. Use Share to Gallery in a saved settlement’s header, or Export to gallery in a live dossier’s action band.',
+      a: 'Yes. A saved settlement is private until you share it. To share one, use Share to Gallery in its header, or Export to gallery in a live dossier’s action band.',
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",
-      a: 'The structural layer (population, powers, supply chains, hooks) is a deterministic simulator, not an LLM. Optional Narrative Refinement spends credits to turn the simulation into prose. You can keep the raw output and skip the LLM entirely.',
+      a: 'The structural layer (population, powers, supply chains, hooks) is a deterministic simulator. Optional Narrative Refinement spends credits to turn the simulation into prose. You can keep the raw output and skip the LLM entirely.',
     },
   },
 

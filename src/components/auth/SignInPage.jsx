@@ -84,10 +84,10 @@ export default function SignInPage() {
       // copy on both surfaces instead of removing it from one.
       title={t('auth.modalTitle')}
       footer={
-        // Two subordinate cross-links: the primary path stays the in-card CTA.
-        // The direct "Forgot your password?" link (P8) makes reset a visible
-        // first click on the page, instead of burying it behind the More-options
-        // → password-method disclosure dance.
+        // One subordinate cross-link: the primary path stays the in-card CTA.
+        // The footer's "Forgot your password?" is gone (the words ruling RULED-3,
+        // row S13): the panel above already prints "Forgot password?" as its own
+        // control on this page, so the page offered reset twice.
         <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: `${SP.xs}px ${SP.md}px`, justifyContent: 'center' }}>
           <span>
             New here?{' '}
@@ -98,12 +98,6 @@ export default function SignInPage() {
               Create an account
             </FooterLink>
           </span>
-          <FooterLink
-            href={viewToPath('reset-password')}
-            onClick={(e) => { e.preventDefault(); navigate('reset-password'); }}
-          >
-            Forgot your password?
-          </FooterLink>
         </span>
       }
     >
