@@ -239,3 +239,32 @@ THE LINE UNDER REGISTER linking Terms and Privacy that the plan proposes is the 
      8, Register 5, Reset 4, New password 2, Verify 2, Confirmed 2, the modal 9). THE TEST: on every push of this lane,
      `node tools/fieldTable.mjs --dist <tip>/configured --out tip.json && node tools/fieldTable.mjs --compare
      part0/fieldTable-base-1440-presses.json tip.json` must print EQUAL. Results by push are under (e) below.
+
+### (b) SIGN IN, COMPOSED (layout only; no word changes, so no wording commit)
+
+SAID FIRST, WHO ELSE A CHANGE WOULD MOVE: `AuthPanel` renders on Sign in, Register, Reset password and in the modal;
+`authUI.jsx` (its controls and `AuthPageShell`) on all six pages and the modal. THE SHARED PART IS KEPT APART, so only
+Sign in moves: `authUI.jsx` and `AuthPageShell` are NOT changed; `AuthPanel` gains a `sheet` switch, OFF by default (the
+modal and every other page draw exactly as before), and Sign in alone passes it.
+- `src/components/auth/SignInSheet.jsx` (new): the frame in AuthPageShell's place: `.sg`, the reading sheet narrowed to
+  the column, the name line (a link home, body ink, never respelled), the `h1`, the content, the closing line as prose.
+- `src/components/auth/sheetControls.jsx` (new): the twins of authUI's controls in the grammar (same element, kind,
+  label, accessible name, role, handler); the actions are the house Button primitive used as it is, given no corner
+  through its own `style` prop; the refusal line as a notice (RefusalNotice's words, role and nesting).
+- `src/styles/signinSheet.css` (new): the page's own rules, under `.sg`; one arm in `tests/design/siteGrammarSheet.test.js`.
+- `AuthPanel.jsx`: the `sheet` switch (the two drawings of the one form; no handler, word or order touched).
+- `SignInPage.jsx`: SignInSheet, SheetRefusal and `AuthPanel sheet` in place of AuthPageShell, RefusalNotice, AuthPanel.
+DOM order on /signin, unchanged: name link, title, refusal line, deck, error, fields, Remember me, Sign in, Forgot
+password?, OR, Discord, Google, Email me a sign-in link, (local-mode line), New here? Create an account.
+
+### (c) THE GROUND
+
+`WASH_NAMES` gains `signin`; `node scripts/generate-wash-outlines.mjs` wrote `src/styles/wash/wash-signin.css` (seed
+34764, sides 208/208, head 131, foot 196), `--check` prints OK for terms, privacy, signin. `VIEW_GROUNDS` gains
+`signin: { wash: 'signin', width: 'reading' }`. The painting under it is today's (`create`). SignInSheet imports the grammar,
+the wash, the outline and the page's sheet, so they arrive with the page's own chunk. `tests/components/washWrapper.test.jsx`
+used `signin` as an example of a view on today's ground: moved, as the recipe's step 7 says, to the generation flow
+(`generate`, `/create`), which never takes the wash (12 passed).
+NOTE ON THE COMMITS: SignInSheet.jsx's two import lines of the wash (`siteWash.css`, `wash/wash-signin.css`) went into
+(b)'s commit `55cef1c43`, and the outline they name into (c)'s, the next one; (b) alone does not build. Both were pushed
+together, so no pushed tip lacks the file.
