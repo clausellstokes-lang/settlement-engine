@@ -2,6 +2,26 @@
 
 CLOSING WORD: WORDS-BUILD C STOP RULED-8 (RULED-1 F, -9, -7, -4 s5 with T-1 and DS4, -6 built; RULED-8 whole left; see LEFT below).
 
+## AFTER THE STOP: THE CHAIR'S THREE MESSAGES (16:51, 16:57, 17:12 UTC, read at 17:18 UTC)
+
+- RT2: built, by message (495ba55932). Arm `tests/ui/rootCardProduction.test.jsx`, red first, green after, a plant reds it, restored sha256 equal.
+- ASK 2 RULED: B5 and every row of `AccountFAQ.jsx` are WORDS-BUILD B's. Listed as B's.
+- ASK 1 RULED BY MEASURE, BRANCH (b) TAKEN: the one importer of `src/components/tableLedger/` is `src/components/screen/DmScreen.jsx`
+  (itself imported only by `src/AppViews.jsx`). Run before and after, by name: `tests/ui/safetyReaderBytes.test.jsx`,
+  `tests/components/tableLedgerPanel.test.jsx`, `tests/ui/dmScreenWizardNewsPrivacy.test.jsx`, `tests/ui/oracleRemoved.test.jsx`,
+  `tests/build/tableClerkLazy.test.js`, `tests/copy/dmScreenEmptyLibraryLink.test.jsx`, `tests/security/screenLetterFeedAtRest.test.jsx`.
+  safetyReaderBytes is RED AT THE BASE (CONFIRMED at the base worktree): 3,235 reader surfaces differ from its pins; the
+  list is identical, line for line, at the base, at my tip before, and after the ledger commit. Everything else green.
+  BUILT in a commit of its own (b7c48cf1a7): L1 ("The Session Ledger", the kicker "At the table" cut, at TL:178 only;
+  the no-town card at TL:148 is untabled and keeps its kicker), L2 ("Record what happened at your table. Your own words
+  are kept with each entry."), L9 ("{n} to apply"), L10 ("Apply them"; pin `tableLedgerPanel.test.jsx:187`, `:216`
+  moved), DS4's ledger half ("Kept verbatim on the receipt. Flavor only: the engine does not read it.").
+- THE CHAIR'S CORRECTION ON TITLES: RULED-9 T5 (About's tab title) is WORDS-BUILD B's. My build of it is RETURNED to
+  the base's line (its own commit after b7c48cf1a7); the T5 row in the owner's list above is B's to build. T12 is B's too
+  (it stands already). N1 ("Library") is mine and stays.
+- LEFT: RULED-10's five rows (N5, N6, A19, A20, A21 as amended; read `RULED-10.md` sections 1 to 4 and 8 and
+  `NAMES-AND-VERBS.md` on lane/site-words-11-2026-12-08), after RULED-8, each in a wording commit of its own.
+
 BASE: e5ce0621e7a1f9fb1fdc9df0f41f68d2bd96fc40 (`git rev-parse HEAD` at seating; the fourth join with wave 0 and the doors).
 BRANCH: `lane/words-build-c-2026-12-08`. Chair: session_019yED1SKqbHW8cJMgVvEVp3. No pull request.
 
