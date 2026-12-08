@@ -22,6 +22,8 @@ vi.mock('../../src/lib/analytics.js', () => ({
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import { resolveViewBackground } from '../../src/config/pageBackgrounds.js';
+import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
+import ADVANCED_DESK_BASE from './createFormFrame.advancedDesk.base.json';
 
 const INITIAL = useStore.getState();
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); M.mobile = false; });
@@ -87,6 +89,59 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
           el = el.parentElement;
         }
       }
+    });
+  }
+
+  // UNIT (5), SITE-PAGE CREATE D (2026-12-08): Basic's own fields on the sheet. Foundations is a section of the sheet
+  // under the grammar's h2 with its line; each field is the grammar's field (its printed label over its control) in
+  // the page's two-column grid (the name wide); nothing between a field and the sheet paints a fill or draws a box; a
+  // select carries no drawing of its own (the grammar's `.sg-field select` draws it).
+  for (const mobile of [false, true]) {
+    test(`basic, ${mobile ? 'phone' : 'desk'}: Foundations is a section of the sheet, each field on the paper`, () => {
+      M.mobile = mobile;
+      seat('basic');
+      const { container } = render(<GenerateWizard isMobile={mobile} />);
+      const sheet = container.querySelector('.sg-sheet');
+      const h2 = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Foundations');
+      expect(h2, 'Foundations is the grammar\'s h2').toBeTruthy();
+      const section = h2.parentElement;
+      expect(section.matches('.sg-sheet section.cr-section')).toBe(true);
+      expect(h2.nextElementSibling.matches('p.sg-help-line')).toBe(true);
+      expect(h2.nextElementSibling.textContent).toBe('size, route, culture: the essentials');
+      const grid = section.querySelector('.cr-grid');
+      expect(grid, 'the fields stand in the page\'s grid').not.toBeNull();
+      const controls = [...section.querySelectorAll('select, input[type="text"]')];
+      expect(controls.length, 'the eight selects and the name').toBe(9);
+      for (const el of controls) {
+        const who = el.getAttribute('aria-label');
+        const field = el.closest('.sg-field');
+        expect(field, `"${who}" stands in the grammar's field`).not.toBeNull();
+        expect(field.parentElement, `"${who}" is a cell of the grid`).toBe(grid);
+        expect(field.firstElementChild.classList.contains('sg-field-label'), `"${who}" under the field's label`).toBe(true);
+        expect(el.getAttribute('style'), `"${who}" carries no drawing of its own`).toBeNull();
+        let up = field;
+        while (up && up !== sheet) {
+          expect(up.style.background || up.style.backgroundColor, `no fill between "${who}" and the sheet`).toBe('');
+          expect(up.style.border, `no box between "${who}" and the sheet`).toMatch(/^(0px)?$/);
+          expect(up.classList.contains('sf-readable-strip'), `no plate between "${who}" and the sheet`).toBe(false);
+          up = up.parentElement;
+        }
+        expect(up, `"${who}" is on the sheet`).toBe(sheet);
+      }
+      expect(section.querySelector('input[type="text"]').closest('.sg-field').classList.contains('cr-wide'), 'the name is wide').toBe(true);
+    });
+  }
+
+  // Advanced's own controls stay today's at a desk: the Character card, Foundations' band and card, the constraints'
+  // band and the Place in Region card, the panel's markup equal byte for byte to the base's (taken at 4d1d4d2f2, before
+  // unit (5), through the same render; React's generated ids read as one).
+  for (const tier of ['free', 'premium']) {
+    test(`advanced, desk, ${tier}: the panel is equal to the base`, () => {
+      M.mobile = false;
+      useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier, role: 'user', user: { id: 'u1' } } }, true);
+      const { container } = render(<LayeredConfigurationPanel mode="advanced" />);
+      const ids = (html) => html.replace(/_r_[0-9a-z]+_/g, '_r_id_'); // React's useId counter runs across renders
+      expect(ids(container.innerHTML)).toBe(ids(ADVANCED_DESK_BASE[tier]));
     });
   }
 

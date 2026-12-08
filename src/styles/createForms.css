@@ -25,3 +25,22 @@
 .sg .cr-section > .sg-help-line + :not(.sg-help-line) { margin-top: var(--space-5); }
 .sg .cr-group { margin: 0 0 var(--space-2); color: var(--oc-ink-strong); }
 .sg .cr-groupbox .cr-chips { margin-bottom: var(--space-4); }
+
+/* BASIC'S FIELDS (SITE-PAGE CREATE D, 2026-12-08), from the sample's extra.css B and C.
+   B. THE FIELD GRID: two columns at a desk, one on a phone; a wide field (the name, a note, an unfolded choice) spans both. */
+.sg .cr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); max-width: 58.875rem; }
+.sg .cr-grid .sg-field { max-width: none; }
+.sg .cr-wide { grid-column: 1 / -1; }
+@media (max-width: 600px) { .sg .cr-grid { grid-template-columns: 1fr; } }
+/* The field's label row holds the "?" mark (drawn as Create draws it); the row keeps the mark's height. */
+.sg .sg-field .sg-field-label { min-height: 32px; margin-bottom: var(--space-1); }
+@media (max-width: 600px) { .sg .sg-field .sg-field-label { min-height: 44px; } }
+/* C. THE TEXT AND NUMBER INPUTS, and the signed-out visitor's one fixed size, drawn as the grammar draws the select. */
+.sg .sg-field input[type="text"], .sg .sg-field input[type="number"], .sg .sg-field .cr-fixed {
+  display: block; box-sizing: border-box; width: 100%; min-height: 44px; padding: var(--space-2) var(--space-3);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong);
+  background: var(--sem-page-bg); border: 1px solid var(--oc-btn-border); border-radius: 0;
+}
+.sg .sg-field input[type="text"], .sg .sg-field input[type="number"] { -webkit-appearance: none; appearance: none; }
+.sg .sg-field input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
+.sg .sg-field select + input { margin-top: var(--space-2); }

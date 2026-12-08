@@ -162,21 +162,34 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
           the card-header surface in the card's own border (BORDER2), with NO bottom edge:
           the card's top border is the one divider, so header and body are one outline.
           @enforced-by tests/components/createHeadersOnPlates.test.jsx */}
-      <div data-section-id="config" style={{ marginBottom: SP.sm }}>
-        <div data-testid="foundations-band" style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, padding: `${SP.sm}px ${SP.lg}px`, background: CARD_HDR, border: `1px solid ${BORDER2}`, borderBottom: 0, flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>Foundations</span>
-          {/* Subtitles at the passing ink (BODY) and FS.sm, never MUTED (3.3:1 on these
-              plates, the theme's own "fails 4.5:1"). 2026-11-10. */}
-          <span style={{ fontSize: FS.sm, color: BODY }}>size, route, culture: the essentials</span>
+      {/* ON THE SHEET (SITE-PAGE CREATE D, 2026-12-08): on the basic path (Basic, and Advanced on a phone, which
+          is handed it as Character is) Foundations is a section of Create's working sheet: the grammar's h2 and its
+          line, the fields in the section's grid (ConfigurationPanel's `sheet`). The band and the card below stay
+          Advanced's at a desk, unchanged (a later seat's). The wash's paper is the plate the owner's 2026-11-10 order
+          asks for. @enforced-by tests/components/createFormFrame.test.jsx, tests/components/createHeadersOnPlates.test.jsx */}
+      {!advancedOnDesktop ? (
+        <section data-section-id="config" className="cr-section" aria-labelledby="cr-foundations">
+          <h2 id="cr-foundations" data-testid="foundations-band">Foundations</h2>
+          <p className="sg-help-line">size, route, culture: the essentials</p>
+          <ConfigurationPanel showFineTune={false} sheet />
+        </section>
+      ) : (
+        <div data-section-id="config" style={{ marginBottom: SP.sm }}>
+          <div data-testid="foundations-band" style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, padding: `${SP.sm}px ${SP.lg}px`, background: CARD_HDR, border: `1px solid ${BORDER2}`, borderBottom: 0, flexWrap: 'wrap' }}>
+            <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>Foundations</span>
+            {/* Subtitles at the passing ink (BODY) and FS.sm, never MUTED (3.3:1 on these
+                plates, the theme's own "fails 4.5:1"). 2026-11-10. */}
+            <span style={{ fontSize: FS.sm, color: BODY }}>size, route, culture: the essentials</span>
+          </div>
+          <div>
+            {/* Fine-tune (sliders, nearby-resource cycling, stress) is Advanced-only
+                and, on mobile, a dense sub-44px / nested-scroll surface — so it
+                defers to desktop. The phone keeps the Foundations select grids,
+                which already collapse to one column. */}
+            <ConfigurationPanel showFineTune={advancedOnDesktop} />
+          </div>
         </div>
-        <div>
-          {/* Fine-tune (sliders, nearby-resource cycling, stress) is Advanced-only
-              and, on mobile, a dense sub-44px / nested-scroll surface — so it
-              defers to desktop. The phone keeps the Foundations select grids,
-              which already collapse to one column. */}
-          <ConfigurationPanel showFineTune={advancedOnDesktop} />
-        </div>
-      </div>
+      )}
 
       {/* Deep constraints (Advanced only) — collapsibles absorbing
           Institutions / Services / Trade. Basic mode randomises these. */}

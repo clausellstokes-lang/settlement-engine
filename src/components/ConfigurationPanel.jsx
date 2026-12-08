@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 import {STRESS_TYPE_MAP} from '../data/stressTypes';
 import { POPULATION_RANGES, TIER_ORDER } from '../data/constants.js';
 import {
@@ -61,7 +61,15 @@ const popRange = (tier) => {
 // Applying a preset writes the SAME config values the old SliderPanel
 // dropdown wrote, so generation stays byte-identical.
 
+// ON THE SHEET (SITE-PAGE CREATE D, 2026-12-08): Basic's fields (and Advanced's on a phone, which the layered panel
+// hands the basic path) stand on Create's working sheet as the grammar's fields: the printed label in
+// `.sg-field-label` over a control the grammar draws (`.sg-field select`; the text and number inputs by
+// src/styles/createForms.css). The words, the "?" marks and their spoken names, every handler and value stay. Today's
+// path (Advanced at a desk) is drawn exactly as before.
+const SheetPath=createContext(false);
 function Lbl({children,topic}){
+  const sheet=useContext(SheetPath);
+  if(sheet)return<div className="sg-field-label"><span>{children}</span>{topic&&<HelpPopover topic={topic} name={children}/>}</div>;
   const base={fontSize:FS.xs,fontWeight:700,color:SECOND,letterSpacing:'0.05em',textTransform:'uppercase',marginBottom:4};
   // P126 / CP-1: optional inline Compendium help. HelpPopover self-gates
   // on flag('compendiumInlineHelp') and renders null when off, so the
@@ -69,7 +77,7 @@ function Lbl({children,topic}){
   if(topic)return<div style={{...base,display:'flex',alignItems:'center',gap:5}}><span>{children}</span><HelpPopover topic={topic} name={children}/></div>;
   return<div style={base}>{children}</div>;
 }
-function Sel({value,onChange,children,ariaLabel}){return<select aria-label={ariaLabel} value={value} onChange={onChange} style={{width:'100%',padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK,cursor:'pointer'}}>{children}</select>;}
+function Sel({value,onChange,children,ariaLabel}){if(useContext(SheetPath))return<select aria-label={ariaLabel} value={value} onChange={onChange}>{children}</select>;return<select aria-label={ariaLabel} value={value} onChange={onChange} style={{width:'100%',padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK,cursor:'pointer'}}>{children}</select>;}
 
 export function StressPanel({config,updateConfig}){
   const isRandom=config.selectedStressesRandom!==false;
@@ -262,7 +270,12 @@ export function NearbyResourcesPanel({config,updateConfig}){
  *   showFineTune — render the "Fine-tune" disclosure (nearby resources +
  *     settlement stress). Default on, so existing mounts are unchanged.
  */
-export default function ConfigurationPanel({ showFineTune = true } = {}){
+const CELLS_TODAY={display:'grid',gridTemplateColumns:'repeat(3, 1fr)',gap:'10px 16px',marginBottom:12};
+function Cells({sheet,children}){return sheet?<>{children}</>:<div style={CELLS_TODAY}>{children}</div>;}
+function Wide({sheet,children}){return sheet?<div className="cr-wide">{children}</div>:<>{children}</>;}
+
+export default function ConfigurationPanel({ showFineTune = true, sheet = false } = {}){
+  const F=sheet?'sg-field':undefined;
   const config = useStore(s => s.config);
   const updateConfig = useStore(s => s.updateConfig);
   // §14b — "Use custom content" toggle: only meaningful for users who can author
@@ -287,12 +300,13 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
   // line beneath it says why the answer moved.
   const realmIsMundane = useRealmMagicDefault();
 
-  return<div style={{background:CARD,border:`1px solid ${BORDER2}`}}>
-    <div style={{padding:'0 16px 14px'}}>
-      <div style={{marginBottom:12}}>
+  const fields=<>
+      <div className={sheet?'sg-field cr-wide':undefined} style={sheet?undefined:{marginBottom:12}}>
         <Lbl>Settlement Name (optional)</Lbl>
-        <input type="text" aria-label="Settlement Name (optional)" maxLength={25} placeholder="Leave blank for a random name" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
-        {config.customName&&<div style={{fontSize:FS.xs,color:MUTED,marginTop:3,textAlign:'right'}}>{25-(config.customName||'').length} characters remaining</div>}
+        <input type="text" aria-label="Settlement Name (optional)" maxLength={25} placeholder="Leave blank for a random name" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
+        {config.customName&&(sheet
+          ?<p className="sg-help-line">{25-(config.customName||'').length} characters remaining</p>
+          :<div style={{fontSize:FS.xs,color:MUTED,marginTop:3,textAlign:'right'}}>{25-(config.customName||'').length} characters remaining</div>)}
       </div>
       {/* §14b — Use custom content toggle (homebrew data layer). Default ON.
           Withheld while the custom content page is closed (src/lib/underDevelopment.js);
@@ -300,16 +314,16 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
           (store/settlementContentRuntime.js). */}
       {!doorClosed(DOOR.CUSTOM_CONTENT) && canUseCustom && customCount > 0 && (() => {
         const on = config.useCustomContent !== false;
-        return (
+        return (<Wide sheet={sheet}>
           <label htmlFor="useCustomContent" style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',padding:'8px 10px',marginBottom:12,border:`1px solid ${on?swatch.magic:BORDER2}`,background:on?'rgba(124,58,237,0.06)':CARD}}>
             <input id="useCustomContent" aria-label="Use my custom content" type="checkbox" checked={on} onChange={e=>updateConfig({useCustomContent:e.target.checked})} style={{accentColor:swatch.magic,width:15,height:15,flexShrink:0}}/>
             <span style={{fontSize:FS.sm,fontWeight:700,color:on?swatch.magic:SECOND,fontFamily:sans}}>Use my custom content</span>
             <span style={{fontSize:FS.xxs,color:MUTED,marginLeft:'auto',textAlign:'right',lineHeight:1.3}}>{customCount} item{customCount===1?'':'s'} · institutions, services, resources, trade, powers, stressors &amp; chains</span>
           </label>
-        );
+        </Wide>);
       })()}
-      <div style={{display:'grid',gridTemplateColumns:'repeat(3, 1fr)',gap:'10px 16px',marginBottom:12}}>
-        <div><Lbl topic="tier">Size</Lbl>
+      <Cells sheet={sheet}>
+        <div className={F}><Lbl topic="tier">Size</Lbl>
           {/* ⛔ EVERY SIZE IS SHOWN; THE ONES THIS ACCOUNT CANNOT FORGE ARE LOCKED.
               Nothing is hidden (the owner's law), so a reader learns what an account is
               for by reading the list rather than by not seeing it. The lock is asked of
@@ -321,7 +335,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
               lands out of range. A SIGNED-OUT visitor sees one fixed Town instead
               (the owner, 2026-10-30), and none of the size-dependent notes below. */}
           {anonTown ? (
-            <div data-anon-size={ANON_FORGE_SIZE} aria-label="Size" style={{padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK}}>
+            <div data-anon-size={ANON_FORGE_SIZE} aria-label="Size" className={sheet?'cr-fixed':undefined} style={sheet?undefined:{padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK}}>
               {`${SIZE_LABEL[ANON_FORGE_SIZE]} (${popRange(ANON_FORGE_SIZE)})`}
             </div>
           ) : (
@@ -339,7 +353,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
           </Sel>
           )}
         </div>
-        <div><Lbl topic="trade-route">Trade Route</Lbl>
+        <div className={F}><Lbl topic="trade-route">Trade Route</Lbl>
           <Sel
             ariaLabel="Trade Route"
             value={config.tradeRouteAccess}
@@ -357,15 +371,15 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
             (Deep Craft cluster 1; the blue tinted wash retired). */}
         {!anonTown && ['town','city','metropolis'].includes(config.settType) &&
           config.tradeRouteAccess === 'isolated' && (
-          <ClerkNote rubric="Isolation support premise" style={{ fontSize: FS.xs }}>
+          <Wide sheet={sheet}><ClerkNote rubric="Isolation support premise" style={{ fontSize: FS.xs }}>
             The generator will test local food, hinterland production, reserves, seasonal access, and patronage first.
             {noMagic
               ? ' Without magic, any remaining support gap is preserved and labeled as an intentional tension.'
               : ' Functional high magic is available only as a last-resort substitution for a remaining gap.'}
-          </ClerkNote>
+          </ClerkNote></Wide>
         )}
 
-        <div><Lbl topic="terrain">Terrain</Lbl>
+        <div className={F}><Lbl topic="terrain">Terrain</Lbl>
           <Sel ariaLabel="Terrain" value={config.terrainOverride||'auto'} onChange={e=>updateConfig({terrainOverride:e.target.value})}>
             <option value="auto">Auto (from route)</option>
             <option value="plains">Plains / Farmland</option>
@@ -377,10 +391,10 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
             <option value="desert">Desert / Arid</option>
           </Sel>
         </div>
-      </div>
-      {!anonTown&&config.settType==='custom'&&<div style={{marginBottom:12}}><Lbl>Custom Population</Lbl><input type="number" aria-label="Custom Population" min={10} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)})} style={{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box'}}/></div>}
-      <div style={{display:'grid',gridTemplateColumns:'repeat(3, 1fr)',gap:'10px 16px',marginBottom:12}}>
-        <div><Lbl topic="culture">Cultural tradition</Lbl>
+      </Cells>
+      {!anonTown&&config.settType==='custom'&&<div className={sheet?'sg-field cr-wide':undefined} style={sheet?undefined:{marginBottom:12}}><Lbl>Custom Population</Lbl><input type="number" aria-label="Custom Population" min={10} value={config.population||1500} onChange={e=>updateConfig({population:Number(e.target.value)})} style={sheet?undefined:{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box'}}/></div>}
+      <Cells sheet={sheet}>
+        <div className={F}><Lbl topic="culture">Cultural tradition</Lbl>
           <Sel ariaLabel="Cultural tradition" value={config.culture||'random_culture'} onChange={e=>updateConfig({culture:e.target.value})}>
             <option value="random_culture">Random</option>
             <option value="mixed">Mixed</option>
@@ -388,11 +402,11 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
               <option key={option.key} value={option.key}>{option.label}</option>
             ))}
           </Sel>
-          <p style={{fontSize:FS.xxs,color:MUTED,margin:'4px 0 0',lineHeight:1.35}}>
+          <p className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xxs,color:MUTED,margin:'4px 0 0',lineHeight:1.35}}>
             Sets names and a local design grammar for built form, civic life, foodways, exchange, worship, and defense, with modest institution likelihoods.
           </p>
         </div>
-        <div style={{gridColumn:config.contentProfile==='custom'?'span 2':'auto'}}>
+        <div className={sheet?`sg-field${config.contentProfile==='custom'?' cr-wide':''}`:undefined} style={sheet?undefined:{gridColumn:config.contentProfile==='custom'?'span 2':'auto'}}>
           <Lbl>Generated themes</Lbl>
           <Sel
             ariaLabel="Generated themes"
@@ -412,7 +426,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
             <option value="grim">Grim</option>
             <option value="custom">Custom boundaries</option>
           </Sel>
-          <p style={{fontSize:FS.xxs,color:MUTED,margin:'4px 0 0',lineHeight:1.35}}>
+          <p className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xxs,color:MUTED,margin:'4px 0 0',lineHeight:1.35}}>
             Grounded is the default. Grim explicitly permits generated slavery, trafficking, and torture themes.
           </p>
           {config.contentProfile==='custom'&&(
@@ -452,7 +466,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
             </fieldset>
           )}
         </div>
-        <div>
+        <div className={F}>
           <Lbl topic="settlement-age">Age</Lbl>
           <Sel ariaLabel="Age" value={config.settlementAgeMode||'auto'} onChange={e=>updateConfig({settlementAgeMode:e.target.value})}>
             <option value="auto">Random</option>
@@ -467,11 +481,11 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
               max={5000}
               value={config.settlementAgeYears||0}
               onChange={e=>updateConfig({settlementAgeYears:Number(e.target.value)})}
-              style={{width:'100%',marginTop:6,padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,fontFamily:sans,boxSizing:'border-box'}}
+              style={sheet?undefined:{width:'100%',marginTop:6,padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,fontFamily:sans,boxSizing:'border-box'}}
             />
           )}
         </div>
-        <div>
+        <div className={F}>
           <Lbl topic="monster-threat">Regional Threat</Lbl>
           <Sel ariaLabel="Regional Threat" value={config.monsterThreat||'random_threat'} onChange={e=>updateConfig({monsterThreat:e.target.value})}>
             <option value="random_threat">Random</option>
@@ -479,9 +493,9 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
             <option value="frontier">Active Frontier</option>
             <option value="plagued">Embattled Region</option>
           </Sel>
-          <p style={{fontSize:FS.xs,color:BODY,margin:'6px 0 0',lineHeight:1.4}}>Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.</p>
+          <p className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xs,color:BODY,margin:'6px 0 0',lineHeight:1.4}}>Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.</p>
         </div>
-        <div>
+        <div className={F}>
           <Lbl topic="magic-level">Magic in the World?</Lbl>
           <Sel ariaLabel="Magic in the World" value={config.magicExists===false?'no':'yes'}
             onChange={e=>{
@@ -495,21 +509,21 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
             <option value="no">○ No. Historical mode</option>
           </Sel>
           {realmIsMundane && (
-            <div data-testid="realm-mundane-note" style={{fontSize:FS.xs,color:MUTED,marginTop:4,lineHeight:1.4}}>
+            <div data-testid="realm-mundane-note" className={sheet?'sg-help-line':undefined} style={sheet?undefined:{fontSize:FS.xs,color:MUTED,marginTop:4,lineHeight:1.4}}>
               This realm was built without magic, so that is the starting answer
               here. Change it if this one place is the exception.
             </div>
           )}
           {!anonTown && noMagic && config.tradeRouteAccess === 'isolated'
             && ['town','city','metropolis'].includes(config.settType) && (
-            <div style={{fontSize:FS.xs,color:swatch['#C05010'],marginTop:4,lineHeight:1.4}}>
+            <div className={sheet?'sg-help-line':undefined} style={sheet?{color:swatch['#C05010']}:{fontSize:FS.xs,color:swatch['#C05010'],marginTop:4,lineHeight:1.4}}>
               This explicit isolated premise will be preserved. If local food,
               reserves, seasonal access, and patronage are insufficient, the
               dossier will label the support gap as by design.
             </div>
           )}
         </div>
-      </div>
+      </Cells>
       {/* ── Fine-tune ───────────────────────────────────────────────────────
             Nearby resources + settlement stress behind ONE "Fine-tune"
             disclosure. Priority sliders live in the Character card (mounted by
@@ -518,14 +532,19 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
             collapsibles side by side); each shows its own compact "Random"
             default until tuned. Callers can hide the whole block with
             showFineTune=false. */}
-      {showFineTune && (
+      {showFineTune && (<Wide sheet={sheet}>
         <div style={{marginTop:10}}>
           <Disclosure title="Fine-tune: resources and stress" hint="Optional">
             <NearbyResourcesPanel config={config} updateConfig={updateConfig}/>
             <div style={{marginTop:6}}><StressPanel config={config} updateConfig={updateConfig}/></div>
           </Disclosure>
         </div>
-      )}
-    </div>
-  </div>;
+      </Wide>)}
+  </>;
+  // Today's path keeps its card and its padding; the sheet's path is the section's one grid of fields.
+  return<SheetPath.Provider value={sheet}>{sheet
+    ?<div className="cr-grid">{fields}</div>
+    :<div style={{background:CARD,border:`1px solid ${BORDER2}`}}>
+      <div style={{padding:'0 16px 14px'}}>{fields}</div>
+    </div>}</SheetPath.Provider>;
 }

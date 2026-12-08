@@ -307,3 +307,46 @@ two lines and its archetypes as square chips by group. Foundations and the field
 4. Before close: merge the join again, step 9, gates again.
 
 SITE-PAGE CREATE C STOP (5): units 1 to 4 built and pushed; this seat's context would not carry unit 5 whole.
+
+## SITE-PAGE CREATE D (builder of Basic's fields; 2026-12-08 from 22:25 UTC)
+
+STATE's first line: `git rev-parse HEAD` at seating = `4d1d4d2f22a2d6c33195804904ddd84b9db742d5` (the container's
+checkout stood at 0ff5b9aa5, behind its own lane; fast-forwarded to the lane's tip, nothing local lost).
+
+THE CHAIR'S RULINGS ON C's TWO NOTES (2026-12-08, recorded): (i) Advanced on a phone takes Character's sheet path
+because the product hands it the basic path: ACCEPTED as it stands. (ii) Ruling (2) of the sample's rulings (the "✓ "
+and "○ " off) is this seat's, in a commit of its own after unit 5, the census re-recorded old beside new for those
+marks only; the chosen chip still told from the others by more than colour (its weight and `aria-pressed`: an arm).
+
+### UNIT (5), BASIC ON THE SHEET: BUILT (this commit)
+
+`LayeredConfigurationPanel.jsx`: on the basic path (`!advancedOnDesktop`: Basic, and Advanced on a phone, as
+Character) Foundations is `<section className="cr-section" data-section-id="config">` with the grammar's
+`<h2 data-testid="foundations-band">Foundations</h2>` and `<p className="sg-help-line">size, route, culture: the
+essentials</p>`, then `<ConfigurationPanel showFineTune={false} sheet />`. Advanced at a desk: today's band and card,
+the same JSX moved one indent into the other arm of the condition. `ConfigurationPanel.jsx`: a `sheet` prop (default
+false) read by `Lbl` and `Sel` through a context (`SheetPath`): on the sheet `Lbl` is `div.sg-field-label` with the
+label in a span and the "?" mark beside it (the census's structure kept: the field's first child, its span), `Sel`
+carries no style (the grammar's `.sg-field select` draws it); each field is `div.sg-field`; the two 3-column grids
+become one `div.cr-grid` (`Cells` flattens them on the sheet, draws today's grid otherwise); the name, the door's
+custom-content toggle (drawn as the doors' lane built it, only wrapped), the isolation ClerkNote, the custom population
+and the custom themes' field are `cr-wide`; the help lines (culture, themes, threat, the realm's mundane note, the
+characters remaining) are `sg-help-line`; the isolated-premise warning keeps its own ink (#C05010 through swatch) as a
+`sg-help-line`; the signed-out visitor's one fixed size is `div.cr-fixed`, drawn as the select. No word, handler,
+value or order changed. `src/styles/createForms.css`: the sample's B (the grid: two columns, one under 600 px, the
+name wide) and C (the text and number inputs and `.cr-fixed` drawn as the grammar's select), the label row's height
+for the "?" mark (32 px, 44 on a phone). House tokens only.
+
+RED FIRST, CONFIRMED (tests/components/createFormFrame.test.jsx, four new arms): at 4d1d4d2f2 the two arms "basic,
+desk/phone: Foundations is a section of the sheet, each field on the paper" red (`Foundations is the grammar's h2:
+expected undefined to be truthy`); the two arms "advanced, desk, free/premium: the panel is equal to the base" green
+(they hold equality with `createFormFrame.advancedDesk.base.json`, taken at 4d1d4d2f2 through the same render, React's
+generated `_r_N_` ids read as one). On the tip all 11 green. PLANTS, CONFIRMED: a fill on the Terrain field on the
+sheet path, and the sheet path forced on Advanced at a desk (`{true ? (`): 4 red (the two Basic arms, the two Advanced
+arms); restored, sha256 ConfigurationPanel c1d2eaf6ae9ca831 = , Layered a3a8f5420d73e75f = .
+`createBasicCensus.test.jsx` (37 / 43 controls, the forge's request, the names, the seven marks) and
+`createHeadersOnPlates.test.jsx` GREEN with no re-record. `siteGrammarSheet.test.js` green (createForms.css's arm).
+Lint clean on the three changed files.
+
+THE PINS (70 files, the list as C's point 0): 6 failed | 942 passed | 37 skipped (985); C's tip: 6 | 938 | 37 (981).
+The same six reds in the same three files (the join's); the four more passed are the four new arms.
