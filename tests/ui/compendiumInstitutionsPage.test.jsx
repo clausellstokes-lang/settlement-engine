@@ -15,6 +15,7 @@
  * Institution-to-institution flows are not printed (the chains do not order their processing
  * institutions; the census STOP's default).
  */
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
@@ -88,14 +89,83 @@ describe('H7 — the page', () => {
     // The Mill's card names what its chains turn out.
     const mill = container.querySelector(`#${institutionAnchor('Mill')}`);
     expect(mill.querySelector('[data-inst-fact="Flows into"]').textContent).toContain('Baked goods');
-    expect(mill.querySelector('[data-inst-fact="Size"]').textContent).toBe('Size: Village');
+    // The size prints on the row, under the roll's one head "Size" (SITE-PAGE COMPENDIUM 4): the eye
+    // reads the size word, and the row's spoken label carries "Size" and the size ("Size Village").
+    const size = mill.querySelector('[data-inst-fact="Size"]');
+    const seen = [...size.childNodes]
+      .filter((n) => !(n.nodeType === 1 && n.classList.contains('sr-only')))
+      .map((n) => n.textContent).join('');
+    expect(seen).toBe('Village');
+    expect(size.textContent).toBe('Size Village');
     // COMPENDIUM-INSTITUTIONS-2 a2 (the chair: "a card's description is never smaller than its
-    // fact lines"): the description's size is at least every fact line's (desktop here; the phone
-    // floor lifts the description to 14 px there). The lines are told apart by their label ink.
-    const px = (el) => parseFloat(el.style.fontSize);
-    const factEl = mill.querySelector('[data-inst-fact]');
-    const descEl = factEl.previousElementSibling;
+    // fact lines"): the description's size is at least every fact line's, at every width. The
+    // rebuilt fold carries no inline size; the sizes are the page's own stylesheet's (SITE-PAGE
+    // COMPENDIUM 6, the chair's ruling): the fold's description `.cx-body p` against the fold's
+    // fact line (`.cx-facts dd`) and the row's fact (`.cx-fact`), each read from the sheet.
+    const descEl = mill.querySelector('.cx-body p');
+    const foldFact = mill.querySelector('.cx-body [data-inst-fact]');
     expect(descEl.textContent.length).toBeGreaterThan(20);
-    expect(px(descEl)).toBeGreaterThanOrEqual(px(factEl));
+    expect(descEl.matches(SHEET_DESC)).toBe(true);
+    expect(foldFact.querySelector('dd').matches(SHEET_FOLD_FACT)).toBe(true);
+    expect(size.matches(SHEET_ROW_FACT)).toBe(true);
+    for (const at of sheetSizes()) {
+      expect(at[SHEET_DESC], at.where).toBeGreaterThanOrEqual(at[SHEET_FOLD_FACT]);
+      expect(at[SHEET_DESC], at.where).toBeGreaterThanOrEqual(at[SHEET_ROW_FACT]);
+    }
   });
 });
+
+// The page's own stylesheet, read as rules: at rest, and under each media query that restates the
+// size of one of the three selectors (a selector the query does not restate keeps its size at rest).
+// A size written as a token is resolved from the sheet under src/styles that declares the token.
+const SHEET_DESC = '.sg .cx-body p';
+const SHEET_FOLD_FACT = '.sg .cx-facts dd';
+const SHEET_ROW_FACT = '.sg .cx-fact';
+function cssBlocks(text) {
+  const out = []; let i = 0;
+  while (i < text.length) {
+    const open = text.indexOf('{', i); if (open < 0) break;
+    const head = text.slice(i, open).trim();
+    let depth = 1; let j = open + 1;
+    while (j < text.length && depth) { if (text[j] === '{') depth++; else if (text[j] === '}') depth--; j++; }
+    out.push({ head, body: text.slice(open + 1, j - 1) });
+    i = j;
+  }
+  return out;
+}
+function sheetSizes() {
+  const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '');
+  const sheet = strip(readFileSync('src/styles/compendiumPage.css', 'utf8'));
+  const tokenSheets = readdirSync('src/styles').filter((f) => f.endsWith('.css'))
+    .map((f) => strip(readFileSync(`src/styles/${f}`, 'utf8')));
+  const resolve = (value) => {
+    const tok = /^var\((--[\w-]+)\)$/.exec(value);
+    if (tok) {
+      const found = tokenSheets.map((t) => new RegExp(`${tok[1]}\\s*:\\s*([^;]+);`).exec(t)).find(Boolean);
+      if (!found) throw new Error(`STOP: the token ${tok[1]} is declared in no sheet under src/styles`);
+      return resolve(found[1].trim());
+    }
+    const n = /^(\d+(?:\.\d+)?)px$/.exec(value);
+    if (!n) throw new Error(`STOP: a size the arm cannot read as pixels: "${value}"`);
+    return Number(n[1]);
+  };
+  const want = [SHEET_DESC, SHEET_FOLD_FACT, SHEET_ROW_FACT];
+  const sizesIn = (blocks) => {
+    const got = {};
+    for (const { head, body } of blocks) {
+      const fs = /(?:^|;)\s*font-size\s*:\s*([^;]+)/.exec(body);
+      if (!fs) continue;
+      for (const sel of head.split(',').map((s) => s.trim())) if (want.includes(sel)) got[sel] = resolve(fs[1].trim());
+    }
+    return got;
+  };
+  const top = cssBlocks(sheet);
+  const rest = sizesIn(top.filter((b) => !b.head.startsWith('@')));
+  for (const sel of want) if (rest[sel] === undefined) throw new Error(`STOP: ${sel} declares no size at rest in compendiumPage.css`);
+  const out = [{ where: 'at rest', ...rest }];
+  for (const m of top.filter((b) => b.head.startsWith('@media'))) {
+    const restated = sizesIn(cssBlocks(m.body));
+    if (Object.keys(restated).length) out.push({ where: m.head, ...rest, ...restated });
+  }
+  return out;
+}
