@@ -526,3 +526,28 @@ detached scratch worktree, node_modules linked, 19:53Z; the merge adds none):
   "No chair has been taken yet. The Hall opens with its covenant, and the first name will be written into it by invitation."; the Hall prints
   "No chair has been taken yet." (the second sentence cut by the words pass before the ground's base; no tree here prints it).
 - `tests/lint/mutationCoverageManifest.test.js` TOTALITY 1 of 10: `tests/design/siteGrammarSheet.test.js` (new with the ground) has no manifest entry.
+
+### UNIT (iii-a): PRIVACY'S EIGHT APOSTROPHES (the chair's ruling (a), 19:42Z; written 20:05Z)
+ONE commit of its own: Privacy's eight straight apostrophes curled; each changed character an apostrophe and nothing else.
+`src/components/legal/PrivacyPage.jsx` 8124837917…d866 -> 021345d937…73b4 (6 lines, printed text only; no straight one left in its printed
+words); the pin `tests/copy/pins/legal-privacy.txt` 96c6f44d42…9e88 -> f0ef8c93e4…afec (6 lines, 8 characters; 7,338 -> 7,354 bytes, a curly
+mark being 3 bytes in UTF-8). **PROOF THAT NO LETTER MOVED:** with both kinds of apostrophe folded to the straight one, the pin before and the
+pin after are byte-for-byte equal (`cmp` silent), both digests **96c6f44d427fea595823fd82d903deef46f9bdbfe1d77d6a0ab907e762819e88**. The same
+fold on Terms' pin (a9b4c56beb against unit (iii)): equal, 793e5ba273d0…. `tests/design/legalLinkInk.test.jsx` Privacy sha256
+2206269a…8bee -> bafdeb5d…cc45 (comment says why). Read by name after: the five legal tests and `siteGrammarSheet`, 6 of 6 files, 35 passed, 2 skipped.
+
+**FOR THE OWNER'S LIST (typography, not wording; he is told and may strike it): the nine places, page by page.**
+| page | section | the word |
+|---|---|---|
+| Terms | Your content | "within your **plan’s** limits" (unit (iii)) |
+| Privacy | What we never collect | "captures a **settlement’s** structure" |
+| Privacy | What we never collect | "when you open that **message’s** detail" |
+| Privacy | Your consent and control (the crash-reports paragraph) | "the **page’s** address" |
+| Privacy | Your consent and control (the crash-reports paragraph) | "your **browser’s** name" |
+| Privacy | Your consent and control (the crash-reports paragraph) | "the **settlement’s** seed" |
+| Privacy | Payments | "the ids that link your account to **Stripe’s** records" |
+| Privacy | Cookies and local storage | "We use your **browser’s** local storage" (curly on WORDS-B; the ground's rewrite had made it straight) |
+| Privacy | Deleting your data | "the free **tier’s** 3 saves" |
+
+STRAIGHT DOUBLE QUOTATION MARKS PRINTED, COUNTED, NOT CHANGED (in each page's pin, the printed text): **Terms 0, Privacy 0**. (Terms prints 10
+curly double marks; Privacy none of either kind.)
