@@ -651,3 +651,55 @@ and after B2):
    `tools/refusalsBeforeIdentity.measure.mjs` gives the base's table (command in its header).
 2. B2, by the ruling above, its three strings in a block of their own in `src/copy/en.js`.
 3. Part 2 of START-ENGINE-CURE-3 at the tip (the Deno file is at 40 of 40 at 640430d22f; part 2 re-runs it).
+
+## ENGINE-CURE 5 — seat started
+
+- Seat: ENGINE-CURE 5, a builder of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3), the lane's one writer.
+  Unit B as the chair ruled it (B1 and B2, each its own commit), then part 2 of `START-ENGINE-CURE-3.txt`.
+- `git rev-parse HEAD` at the start: 01888b56d50a1a3c455f5414b8008206696b5b0f (the container's clone stood at
+  37afa816; fast-forwarded to the remote lane tip, nothing local lost). Plants number on from E-29: E-30 onward,
+  in `tools/plants-ec5.mjs` (command in its header).
+
+## ENGINE-CURE 5 — UNIT B1: A SESSION THAT IS NO LONGER THE ACCOUNT'S (its own commit)
+
+THE GUARANTEE: a refusal of the engine service that says the session was superseded does what the product
+already does when a session is superseded (the store's `evictSession`; its banner prints its own sentence), and
+nothing on the forge or either re-roll advises trying again. Taken ONLY on the body's marker; a 401 without it is
+said as before.
+
+### Where, and what (BUILT)
+- `src/lib/engineRefusal.js :: engineSessionSuperseded` (new, at the file's end): the transport's typed
+  `engine_refused` whose `serverError` is the session gate's marker. Nothing else.
+- The forge: `src/store/settlementGenerateAction.js`, the failure branch: on the marker, `get().evictSession()`,
+  no refusal recorded, the throw propagates as before. `src/components/HomeHero.jsx`'s catch prints nothing of
+  its own on the marker (as it already does for a failure the lane names).
+- Both re-rolls: `src/store/settlementRegenAction.js :: remoteRegenPartsSaid` (now given `get`): on the marker,
+  `get().evictSession()`, no refusal recorded, nothing written, the refusal envelope returned as for every other
+  failure of the lane.
+- NO NEW WORD. The derive road (the Surveyor's construction panel, behind its door) is not touched by this unit.
+
+### Proofs (CONFIRMED) — `tests/lib/engineSessionSuperseded.test.js` (new) and `tests/ui/homeHeroEngineRefusal.test.jsx` (two arms added)
+RED FIRST at 01888b56d5: 4 of 11 red (the forge, the npcs re-roll, the history re-roll, the hero); the controls
+green. After the cure: 11 of 11. PLANTS (each restored, sha256 equal): E-30 (the forge's branch off) reds the forge
+arm; E-31 (the re-roll's branch off) reds both re-roll arms; E-32 (the hero's check off) reds the hero arm; E-33
+(taken on the status alone) reds all four controls.
+
+### Gates (CONFIRMED, by name)
+- The 56 test files that read a changed file (`engineRefusal`, `settlementGenerateAction`, `settlementRegenAction`,
+  `HomeHero`; list by search): 55 green; 1 red, `tests/components/phoneChromeFloor.census.test.js` (5 routes'
+  `floored` count one over its row), RED THE SAME AT THE BASE 01888b56d5 by the same five figures: not this unit's.
+- `tests/lint/refusalNoticeCoverage.walker.test.js`, the three `tests/components/refusal*` files,
+  `tests/store/sessionEvictionLifecycle.pin.test.js`: 53 of 53 green.
+- The walkers, base beside tip: `negativeAssertionAnchor` red at both by the same one file
+  (`engineRemoteRegenSectionSaid.test.js`, lines 179, 208, 209; a predecessor's), the new file adds none;
+  `sovereigntyLightingContract` file count 4,102 at base, 4,103 at tip (recorded 3,996): NAMED, NOT RE-RECORDED,
+  the signing is the owner's. `mutationCoverageManifest` green at both.
+
+### The added measure: an unsaved draft across the eviction (CONFIRMED, `tools/evictionDraft.measure.mjs`)
+The real store and its persist middleware; the store's own auth listener driven through SIGNED_OUT and SIGNED_IN.
+| Draft | After the eviction | Signed in again in the same tab | Signed in by a road that loads the page again |
+|---|---|---|---|
+| a form filled and not forged | kept | kept | kept (the persisted config carries it) |
+| a settlement made and not saved | kept on screen | kept | LOST: the persisted blob carries no account's unsaved world |
+So the banner's "Your work is saved." is untrue for a made, unsaved settlement when the person signs in again by a
+mailed link or a provider's redirect, or closes the tab. NO WORD AND NO BEHAVIOUR CHANGED: listed for the owner.

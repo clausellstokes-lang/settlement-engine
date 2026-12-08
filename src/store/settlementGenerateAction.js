@@ -44,7 +44,7 @@ import { deriveSystemState } from '../domain/state/deriveSystemState.js';
 import { reconcileSettlementChange } from '../domain/settlementReconciliation.js';
 import { anonAtCap, incrementAnonFull, incrementAnonReroll } from '../lib/anonGenCounter.js';
 import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
-import { engineRefusalOf } from '../lib/engineRefusal.js';
+import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { GENERATION_INTENT_SAMPLE_FORK, intentOf } from '../lib/generationIntent.js';
 import { isChunkLoadError } from '../lib/staleDeploy.js';
 import { DEFAULT_CONFIG } from './configSlice.js';
@@ -603,6 +603,12 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // "try once more" is false advice for a limit. `engineRefusalOf` maps the named codes.
     // A request the service cannot make yet (a neighbour, homebrew, a campaign) names what was
     // asked for (FU-3): `engineRefusalOf` builds the record's `{what}` from the refusal's inputs.
+    // A SESSION ANOTHER DEVICE HAS CLAIMED is the store's eviction to say (ENGINE-CURE 5, B1):
+    // its banner says why, and the lane records nothing of its own (its words advise a retry).
+    if (engineSessionSuperseded(genErr)) {
+      get().evictSession?.();
+      throw genErr;
+    }
     const engineSaid = engineRefusalOf(genErr);
     set(s => {
       s.lastRefusal = engineSaid

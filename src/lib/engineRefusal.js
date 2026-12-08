@@ -120,3 +120,19 @@ export function engineRefusalReason(code) {
     ? ENGINE_CODE_REASONS[code]
     : null;
 }
+
+/**
+ * A SESSION THAT IS NO LONGER THE ACCOUNT'S (ENGINE-CURE 5, unit B1). The service refuses a
+ * session another device has since claimed with its own marker in the body
+ * (`supabase/functions/_shared/sessionGate.ts`), which the transport carries as `serverError`.
+ * The product already has one answer for that: the store's `evictSession`, whose banner says why.
+ * Every lane that reaches the service hands the page to it on this marker, and ONLY on it (a 401
+ * without the marker is said as before), and records no refusal of its own: the lanes' own
+ * sentences advise trying again, which a superseded session cannot do.
+ * @param {unknown} error the rejection
+ * @returns {boolean}
+ */
+export function engineSessionSuperseded(error) {
+  const err = /** @type {{ code?: unknown, serverError?: unknown }|null|undefined} */ (error);
+  return err?.code === 'engine_refused' && err?.serverError === 'session_superseded';
+}

@@ -28,7 +28,7 @@
 
 import { makeActionResult } from './actionResult.js';
 import { refusalOf } from '../lib/refusalReasons.js';
-import { sectionRerollRefusalOf, SECTION_REROLL_REFUSAL_REASONS } from '../lib/engineRefusal.js';
+import { sectionRerollRefusalOf, SECTION_REROLL_REFUSAL_REASONS, engineSessionSuperseded } from '../lib/engineRefusal.js';
 
 /** The reasons this lane may record (engineRefusal.js), as a set. */
 const ENGINE_REASONS = new Set(SECTION_REROLL_REFUSAL_REASONS);
@@ -115,6 +115,7 @@ async function remoteRegenParts(section, settlement, cfg, locks, remoteOptions) 
  * nothing and returns it. Before this the named four were said and every failure went on as a
  * rejection past the two re-roll buttons (they do not catch) to the page's global handler.
  * @param {(fn: (s: any) => void) => void} set
+ * @param {() => any} get the store's get (its `evictSession`)
  * @param {'npcs'|'history'} section
  * @param {RegenSettlement} settlement
  * @param {Record<string, unknown>} cfg
@@ -122,7 +123,7 @@ async function remoteRegenParts(section, settlement, cfg, locks, remoteOptions) 
  * @param {import('../lib/engineRemote.js').RemoteOptions} [remoteOptions]
  * @returns {Promise<{ parts: Record<string, unknown> } | { refused: ReturnType<typeof makeActionResult> }>}
  */
-async function remoteRegenPartsSaid(set, section, settlement, cfg, locks, remoteOptions) {
+async function remoteRegenPartsSaid(set, get, section, settlement, cfg, locks, remoteOptions) {
   try {
     const parts = await remoteRegenParts(section, settlement, cfg, locks, remoteOptions);
     // A SUCCESS CLEARS THE FAILURE THIS LANE RECORDED (remote-path FU-2, the review's F2): the
@@ -135,6 +136,16 @@ async function remoteRegenPartsSaid(set, section, settlement, cfg, locks, remote
     });
     return { parts };
   } catch (error) {
+    // A SESSION ANOTHER DEVICE HAS CLAIMED is the store's eviction to say (ENGINE-CURE 5, B1):
+    // its banner says why; this lane records nothing, writes nothing, and ends the failure here.
+    if (engineSessionSuperseded(error)) {
+      get().evictSession?.();
+      return {
+        refused: makeActionResult('regenSection', {
+          ok: false, before: { reason: 'session_superseded', section, code: 'engine_refused' },
+        }),
+      };
+    }
     const said = sectionRerollRefusalOf(error);
     set((s) => { s.lastRefusal = refusalOf(said.reason, said.vars); });
     const err = /** @type {{ code?: unknown }|null|undefined} */ (error);
@@ -222,7 +233,7 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     // next reroll. foldRegeneratedRoster owns all the writes (roster, `locks`, the
     // save row's `aiData.pinnedNpcs`, and the owning campaign's
     // `worldState.npcStates` + npcLedger originRefs) so they can never disagree.
-    const served = eng ? null : await remoteRegenPartsSaid(set, 'npcs', settlement, cfg, locks, remoteOptions);
+    const served = eng ? null : await remoteRegenPartsSaid(set, get, 'npcs', settlement, cfg, locks, remoteOptions);
     // A failure through the service was said where it was caught; nothing is written.
     if (served && 'refused' in served) return served.refused;
     /** @type {Record<string, unknown>} */
@@ -261,7 +272,7 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     // Root, never `history._regenSeed`: the DM-share gallery strip is a top-level
     // KEY list (migration 121 + publicSafe.js), so only the root spelling is
     // covered, and the history blob stays shape-identical to a generated one.
-    const served = eng ? null : await remoteRegenPartsSaid(set, 'history', settlement, cfg, locks, remoteOptions);
+    const served = eng ? null : await remoteRegenPartsSaid(set, get, 'history', settlement, cfg, locks, remoteOptions);
     // A failure through the service was said where it was caught; nothing is written.
     if (served && 'refused' in served) return served.refused;
     /** @type {Record<string, unknown>} */
