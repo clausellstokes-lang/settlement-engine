@@ -6,11 +6,20 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 Started at `git rev-parse HEAD` = `bf24464a48efe4ae51b28af9139920105f0115d1`. The lane's one writer from 2026-12-08 21:16 UTC.
 
-### (a) THE GROUND: NOT YET (looked 2026-12-08 21:16 UTC)
+### (a) THE GROUND: SCOPED (merge `73426ac75` of the join `be48e037e`; scoped form `47685411e`)
 
-`git show <lane/fourth-join-2026-12-06 abf124ea2>:src/config/pageBackgrounds.js | grep -c "export function viewPage"`
-printed 0: the join does not hold the scoped listing. Step (a) skipped; look again before (c) and before the close.
-The tree stays TEMPORARY (`d55ca4409`): the wrapper test's two Compendium rows red by design.
+The first look (21:16 UTC, join `abf124ea2`) printed 0; the look before (c) (21:33 UTC, join `be48e037e3faa304a1d468331358c342d1ddeec4`)
+printed 1. Merged `be48e037e` with `git merge --no-edit`: NO CONFLICT (the custom count line merged clean; it reads
+`customCount={customContentCount}` at `CompendiumPanel.jsx:372`, the doors' lane's condition being in
+`customContentCount`'s own definition, kept). The TEMPORARY line replaced by `compendium: { pages: { hub, section,
+entry } }`, each `{ wash: 'compendium', width: 'working' }`; `custom` unnamed, today's ground. Generator `--check` OK (3
+outlines). Recipe step 7 by name: `viewGrounds`, `pageBackgrounds`, `washOutlines`, `washWrapper`, `siteGrammarSheet`,
+`viewPages`, `viewPageGround`: 7 of 7 files, 362 of 362. `washWrapper`'s today row for `compendium` (recipe step 7)
+now renders `/compendium/custom` (params `{ section: 'custom' }`): the one Compendium page the scoped form keeps on
+today's ground, so the row holds that promise (vetoable). On the merge, the pins and lints of (b) by name: 33 files,
+344 passed, 2 failed: `negativeAssertionAnchor.walker` (`washOutlines.test.js` lines 79, 80) and `phoneChromeFloor`'s
+other rows, both the join's; `/compendium`'s row and the raw colour budget green.
+THE FRONT PAGE'S PROOFS (RESUME PLAN 2 point 2): see (d).
 
 ### (b) THE INSTITUTIONS SECTION'S BODY: BUILT, PICTURED (commits `d0dd14250` arm, `f7e01c419` layout, `5361f4f1c` pictures)
 
