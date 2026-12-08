@@ -115,9 +115,9 @@ describe('value ladder — three lens-labeled rungs', () => {
 });
 
 describe('About — The Living World tab copy', () => {
-  it('exposes the landing thesis (generate a town, then run the region)', () => {
+  it('exposes the landing thesis (forge a settlement, then run the region; RULED-10 LW1)', () => {
     expect(t('aboutLiving.thesis').toLowerCase()).toContain('region');
-    expect(t('aboutLiving.thesis').toLowerCase()).toContain('town');
+    expect(t('aboutLiving.thesis').toLowerCase()).toContain('settlement');
   });
 
   it('has a claim + coherence line + qualifier for each premium system', () => {

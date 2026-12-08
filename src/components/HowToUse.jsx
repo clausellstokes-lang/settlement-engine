@@ -246,12 +246,12 @@ function QuickStart() {
   const quickSteps = (
     <>
       <SubHead size={FS.lg}>Your first settlement</SubHead>
-      <Step n={1}>Signed in, pick a <strong>mode</strong> on the Create tab: <strong>Basic Generate</strong> for minimal config (tier, route, threat, terrain) or <strong>Advanced Generate</strong> for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.</Step>
+      <Step n={1}>Signed in, pick a <strong>mode</strong> on the Create tab: <strong>Basic</strong> for minimal config (size, route, threat, terrain) or <strong>Advanced</strong> for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.</Step>
       <Step n={2}>Pick a <strong>tier</strong>. Hamlet or Village for a small roadside settlement, Town for a proper community. Without an account you forge a {ANON_MAX_SIZE_LABEL} only; sign in free for every size.</Step>
       <Step n={3}>Pick a <strong>trade route</strong>. Road is the safe default. Port and Crossroads produce richer economies. Pick a <strong>nearby terrain</strong>. Forests, mountains, and coastlines affect what resources appear and which supply chains are viable.</Step>
       <div style={{ display:'flex', gap:10, marginBottom:8, alignItems:'flex-start', paddingLeft:32 }}>
         <div style={{ width:6, height:6, borderRadius:'50%', background:swatch['#B8860B'], flexShrink:0, marginTop:7 }}/>
-        <p style={{ fontSize: FS['12.5'], color:swatch['#5A3A00'], lineHeight:1.6, margin:0, fontStyle:'italic' }}>To get a specific service such as <em>Remove Curse</em> or <em>Healing</em>, find the institution that provides it in the Compendium's <strong>Institutions</strong> tab, then force that institution in Advanced Generate's <strong>Institutions</strong> step.</p>
+        <p style={{ fontSize: FS['12.5'], color:swatch['#5A3A00'], lineHeight:1.6, margin:0, fontStyle:'italic' }}>To get a specific service such as <em>Remove Curse</em> or <em>Healing</em>, find the institution that provides it in the Compendium's <strong>Institutions</strong> tab, then force that institution in Advanced mode's <strong>Institutions</strong> step.</p>
       </div>
       <Step n={4}>Hit <strong>Generate</strong>. Read the <strong>Overview</strong> tab first.</Step>
       <Step n={5}>Browse the <strong>NPCs</strong> and <strong>Power</strong> tabs to build your session picture. Daily Life is for mid-session quick reference.</Step>
@@ -300,7 +300,7 @@ function PowerUser() {
         </p>
         <Step n={1}>Open a saved settlement in the <strong>{LIBRARY} tab</strong>. In the detail view, click <strong>Link a Neighbouring Settlement</strong> and choose another saved settlement.</Step>
         <Step n={2}>Pick a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
-        <Step n={3}>To bias a <em>new</em> settlement against an existing neighbour: in the {LIBRARY} tab, click <strong>Set as Neighbour</strong> on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before generation.</Step>
+        <Step n={3}>To bias a <em>new</em> settlement against an existing neighbour: in the {LIBRARY} tab, click <strong>Set as Neighbour</strong> on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.</Step>
         <Step n={4}>Open either settlement's <strong>Relationships</strong> tab to see the inter-settlement picture: relationship, NPC contacts, and active engagements.</Step>
         <Step n={5}>With Cartographer, use <strong>Edit Names</strong> in the {LIBRARY} tab to rename any NPC or power. Changes cascade to all linked partner records automatically.</Step>
         <Tip>Relationship types matter mechanically. A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides.</Tip>

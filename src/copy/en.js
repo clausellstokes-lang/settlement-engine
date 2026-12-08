@@ -1753,7 +1753,7 @@ export const en = Object.freeze({
   aboutLiving: {
     headerEyebrow: 'How the simulator works',
     headerTitle:   'About SettlementForge',
-    thesis:      'Forge a town, then run its region for years.',
+    thesis:      'Forge a settlement, then run its region for years.',
     thesisSub:   'The dossier is the start. Advance time and the whole region moves with it.',
     premiumChip: 'Cartographer',
     intro:       'These systems run only when time advances, and only with Cartographer. An advance can be undone.',
