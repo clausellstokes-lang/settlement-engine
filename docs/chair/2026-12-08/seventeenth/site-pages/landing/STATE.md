@@ -1062,3 +1062,27 @@ How: `tools/netMeasure.mjs` (this folder; it always walks the page by real scree
 | the walk | 33 / 72,746 KB for 41,128 KB of files | 36 / 74,137 KB |
 
 THE CAUSE (CONFIRMED by the requests' ranges, screen by screen): when leg N becomes current, `JourneyFilmView` mounts a NEW `<video key="leg-N">` for it, while the hidden `<video key="prefetch-N">` that had already fetched leg N (as the next leg) is unmounted; the media cache is the element's, so each of legs 2 to 6 is fetched twice, once by each element (each pair: an open `bytes=0-` cancelled, the tail's `moov` read, then the body). Leg 1 is never prefetched, so it is fetched once. Before any scroll: nothing (both builds). The second fetch is there on a production build: the cure is built.
+
+### RULING 1, THE CURE (built, a commit of its own)
+
+What: `JourneyFilmView` (`src/components/loadingJourney/JourneyFilm.jsx`) takes a new prop `keepNextLeg` (default false). When true, the current leg and the next are rendered as ONE keyed list in leg order (`key="leg-N"` for both), so the element that prefetched leg N+1 is the same element that plays it when the visitor scrolls into it; its bytes are kept. Readiness is held per mounted leg (a leg that leaves the window loses its entry in the same render), so the kept element arrives ready and fades in by `legT` as before. `WelcomeJourneyBackdrop.jsx` passes `keepNextLeg`. Left false, the clock driver's film (generation and realm loading, `PipelineReveal`) renders the old two elements exactly: the shared view is kept apart for this page, not changed under the other. No new observer; the arming on the first scroll is unchanged; the next leg's element mounts at the moment it does today.
+
+Measured on the build of the cure (`netMeasure.mjs`, the same walk, port 4183), old (the tip 6cea367ed) beside new:
+
+| Figure | Old | New |
+|---|---|---|
+| film requests over the walk | 36 | 18 (3 a leg: the open request, the tail's index, the body) |
+| film KB fetched over the walk | 74,137 | 39,167 (files: 41,128) |
+| each leg, KB fetched (files 6,387 / 6,100 / 7,458 / 7,266 / 7,016 / 6,902) | 4,787 / 9,923 / 17,364 / 14,538 / 13,928 / 13,597 | 6,739 / 5,704 / 7,333 / 6,915 / 6,768 / 5,709 |
+| the screen at which each leg's first request starts (legs 1 to 6) | 2, 2, 3, 5, 6, 8 | 2, 2, 3, 5, 6, 8 (no leg later) |
+| film before any scroll | none | none |
+
+(Leg 1 at 6,739 KB is its file and the open request's cancelled head; no leg is fetched twice.)
+
+FIRST PAINT, old beside new (the build of the tip beside the build of the cure): `dist/index.html` 7,272 B = 7,272 B; the render-blocking stylesheet `index-CgM5Al90.css` 19,742 B, the same file; the entry chunk 490,180 B = 490,180 B; no eager import (`JourneyFilm` stays reachable only through `LandingBelowFold`'s and `PipelineReveal`'s dynamic imports). The lazy `JourneyFilm` chunk 2,520 B to 3,146 B (it is fetched below the fold at desk width, after first paint, and by the generation's loading film); `LandingBelowFold` 28,331 to 28,346 B.
+
+Guard: new file `tests/components/welcomeFilmOnce.test.jsx`, two arms: (a) on the Welcome backdrop (six leg spacers, the scroll driven into leg 1 then leg 2) the element that prefetched leg 2 is the element that plays it, full size, and the mounted legs are [1, 2] then [2, 3]; (b) a hold: `JourneyFilmView` without the prop mounts a fresh element for leg 2 (the generation's film as it was). On 6fbd84e61: (a) red ("leg 2 was mounted afresh"), (b) green. Tip: green. Plant (`keepNextLeg={false}` on the backdrop): (a) red; restored, sha256 equal (bb79460ab78df965).
+
+Gates by name, `VERIFY_DIST=1` on the cure's build: `welcomeFilmNearing`, `loadingJourneyLazy`, `firstPaintNonJs`, `welcomeFilmOnce`, `loadingJourneyFilm`, `welcomeJourney`, `pipelineRevealSteps`, `sellingDoors`, `flags`: 9 files, 67 of 67 green. eslint on the three files: clean.
+
+FOR THE OWNER (ruling 1): "Nothing you can see changes. Scrolling the landing at a desk now downloads the background film once: about 39 MB for the whole walk instead of about 74 MB, and each part of it starts at the same point of the page as before. On a phone nothing is downloaded, as before."

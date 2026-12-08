@@ -49,6 +49,10 @@ export function JourneyFilmView({
   legsToPlay = 6,
   scrimOpacity = 0.5,
   filmEnabled = true,
+  // ONE FETCH A LEG (the landing's ruling 1, 2026-12-08): when true, the element that
+  // prefetched leg N+1 is the element that plays it, so no leg is fetched twice. The
+  // Welcome backdrop passes it; left false, the clock driver's film is as it was.
+  keepNextLeg = false,
 }) {
   const { currentLeg = 0, legT = 0, floorStill = 0 } = frame || {};
 
@@ -82,7 +86,19 @@ export function JourneyFilmView({
   // resets it immediately on a leg change without a synchronous state-writing
   // effect; the fresh video must report readiness for its own number.
   const [readyLeg, setReadyLeg] = useState(null);
-  const videoReady = readyLeg === currentLegN;
+  // keepNextLeg: readiness per mounted leg, so the kept element arrives ready. The
+  // window of mounted legs is held beside it; when the window moves, a leg that left
+  // it loses its entry in the same render (a remounted leg must report afresh).
+  const legWindow = showVideo && keepNextLeg ? [currentLegN, nextLegN].filter(Boolean).sort((x, y) => x - y) : [];
+  const windowKey = legWindow.join(',');
+  const [readyLegs, setReadyLegs] = useState({ key: '', legs: {} });
+  if (readyLegs.key !== windowKey) {
+    const kept = {};
+    for (const n of legWindow) if (readyLegs.legs[n]) kept[n] = true;
+    setReadyLegs({ key: windowKey, legs: kept });
+  }
+  const markLeg = (n, ok) => setReadyLegs((r) => ({ key: r.key, legs: { ...r.legs, [n]: ok } }));
+  const videoReady = keepNextLeg ? readyLegs.legs[currentLegN] === true : readyLeg === currentLegN;
   useEffect(() => {
     const v = videoRef.current;
     if (!v || !videoReady) return;
@@ -93,7 +109,7 @@ export function JourneyFilmView({
     if (Math.abs((v.currentTime || 0) - t) > 0.008) {
       try { v.currentTime = t; } catch { /* seek on an unbuffered range — the still is the floor */ }
     }
-  }, [legT, videoReady]);
+  }, [legT, videoReady, currentLegN]);
 
   const floorUrl = stopStillUrl(floorStill);
   const videoOpacity = showVideo && videoReady
@@ -118,7 +134,7 @@ export function JourneyFilmView({
 
       {/* z1 — THE FILM: current leg, scrubbed. Fades in only when bytes are ready,
               and fades at the leg's mouth/end so the still is the stop frame. */}
-      {showVideo && (
+      {showVideo && !keepNextLeg && (
         <video
           key={`leg-${currentLegN}`}
           ref={videoRef}
@@ -136,7 +152,7 @@ export function JourneyFilmView({
 
       {/* Law #3 — prefetch leg N+1 while leg N plays (a hidden warm-the-cache
           element; 1px so it never paints). */}
-      {showVideo && nextLegN && (
+      {showVideo && !keepNextLeg && nextLegN && (
         <video
           key={`prefetch-${nextLegN}`}
           src={legVideoUrl(nextLegN)}
@@ -147,6 +163,30 @@ export function JourneyFilmView({
           style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
         />
       )}
+
+      {/* keepNextLeg: the current leg and the next as ONE keyed list in leg order, so
+          the element that prefetched a leg stays mounted (and keeps its bytes) when
+          that leg becomes current; the next leg's element starts when it does today. */}
+      {legWindow.map((n) => {
+        const current = n === currentLegN;
+        return (
+          <video
+            key={`leg-${n}`}
+            ref={current ? videoRef : undefined}
+            src={legVideoUrl(n)}
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onLoadedMetadata={() => markLeg(n, true)}
+            onCanPlay={() => markLeg(n, true)}
+            onError={() => markLeg(n, false)}
+            style={current
+              ? { ...fill, opacity: videoOpacity, transition: 'opacity 0.12s linear' }
+              : { position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
+          />
+        );
+      })}
 
       {/* z2 — THE SCRIM: solid ink dimmed with opacity (no rgba wash). */}
       {scrimOpacity > 0 && (
