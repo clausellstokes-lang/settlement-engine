@@ -153,7 +153,7 @@ export default function AboutManifesto() {
           That is <strong style={{ color: INK }}>constraint-driven worldbuilding</strong>. You
           don&rsquo;t describe what you want; you constrain what is possible, and the settlement that
           comes out is the only one that satisfies every constraint at once. It is meaningfully
-          different from rolling on a table, prompting a language model, or picking from a list,
+          different from rolling on a table or picking from a list,
           and it is why the coherence holds up when players push on it.
         </p>
         <blockquote style={{ margin: '18px 0', padding: '4px 0 4px 20px', borderLeft: `3px solid ${GOLD}`,
@@ -243,7 +243,7 @@ export default function AboutManifesto() {
         <Covenant
           claim="The AI can never write to your world&rsquo;s canon."
           mechanism="Canon changes are made only by the deterministic engine, through a registry of named operations. The AI reads that state and proposes prose; it has no operation that commits to canon. This is structural, not a policy we promise to keep."
-          receipt={<>Every one of the {CD.operations.count} registered operations is published with its class and scope in the <A href="/compendium?tab=operations">operation registry</A>. Not one is AI-authored.</>}
+          receipt={<>Every one of the {CD.operations.count} registered operations is published with its class and scope in the <A href="/compendium?tab=operations">operation registry</A>.</>}
         />
         <Covenant
           claim="No change can happen without leaving a receipt."
@@ -370,9 +370,7 @@ export default function AboutManifesto() {
         </div>
         <p style={{ ...PROSE, fontSize: FS.sm, margin: '0 0 14px' }}>
           Because the brief the AI works from is coherent, the fiction it produces stays consistent
-          across many queries. Everything it needs is in the brief, not in its training. And the
-          negative space is stated plainly: no AI-generated art is passed off as the product&rsquo;s own,
-          and the maps and settlements are simulated, not painted by a model. You can verify the
+          across many queries. Everything it needs is in the brief, not in its training. You can verify the
           boundary rather than take it on faith: every operation the engine can perform, with its
           class and its receipt, is public in the{' '}
           <A href="/compendium?tab=operations">operation registry</A>.

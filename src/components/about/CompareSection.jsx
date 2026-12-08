@@ -68,19 +68,10 @@ export default function CompareSection() {
         How SettlementForge compares
       </h2>
       <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 14px' }}>
-        Three honest comparisons against the tools DMs commonly weigh. Each is
+        Two honest comparisons against the tools DMs commonly weigh. Each is
         upfront about what the other tool does well. And where SettlementForge fits alongside
         it rather than against it.
       </p>
-      <Insight heading="vs ChatGPT and AI prose generators. Simulated, not prompted">
-        ChatGPT and the prose generators built on it write fluent text on demand, and they are
-        good at it. They also improvise each answer: ask twice and the guard captain&rsquo;s name, the
-        dominant power, or the town&rsquo;s economy can quietly drift, and nothing is kept between
-        asks. SettlementForge <strong>simulates</strong> the settlement from interlocking
-        constraints, so every institution, NPC secret, and power tension is mutually consistent,
-        reproducible from its seed, and saved. Best of both: generate the coherent brief here, then
-        hand its Narrative AI Prompt to an AI assistant for table-ready prose that stays on-model.
-      </Insight>
       <Insight heading="vs Worldographer and map-first tools. Maps + settlements">
         Worldographer is a first-class map and hex editor, and it will populate a city with NPCs
         and shops as it draws. What it does not do is move time forward or tell you why the place
@@ -97,8 +88,8 @@ export default function CompareSection() {
       </Insight>
       <Tip>
         The throughline: SettlementForge owns the <em>generation</em> of mechanically-coherent
-        settlements. Prose tools, map editors, and campaign wikis each sit naturally downstream of
-        that. Use them together, not instead.
+        settlements. Map editors and campaign wikis each sit naturally downstream of that. Use them
+        together, not instead.
       </Tip>
     </section>
   );
