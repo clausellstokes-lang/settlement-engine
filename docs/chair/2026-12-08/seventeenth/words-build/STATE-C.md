@@ -376,3 +376,39 @@ the section prints the new line on null or a throw. New arm `tests/components/re
 RE-CAST to assert the block is absent (anchored on the section's own button); `tests/ui/accountW4d.test.jsx:92-97`.
 Red first: 16 red of 129 on the old source; diff sha256 equal (28e52a53). Green: 18 files by name (the readers of the
 changed files, `tests/copy/copy.test.js`, `copyKeyResolution.walker`), 232 of 232.
+
+### C2-7. RULED-8, group 2: Subscription, past purchases, auto-reload, referral and redeem (16 rows), CONFIRMED
+
+| Row | Where | Old | New |
+|---|---|---|---|
+| SB2 | the subscription cards | Current Tier; Narrative Credits; Saved Settlements; Full Access | Current tier; Narrative credits; Saved settlements; Full access |
+| SB4 | the credits card at 0 (the chair's amendment) | Try Narrate. Turn this town's data into table-ready prose. First credit free. | Try Narrate. Turn this town's data into table-ready prose. Your first narration is free. (the last sentence only while the free narration is unclaimed; else cut) |
+| SB6 | the saves card | Saves full. / One save left. Cartographer = unlimited saves. | Saves full. / One save left. Cartographer has unlimited saves. |
+| SB9 | the packs' heading | Purchase Credits (Volume Discounts) | Buy credits |
+| PH2 | past purchases, a failed load | Couldn't load your purchases just now. | Your purchases did not load. Reload the page to try again. |
+| AR2 | auto-reload | When your balance falls below the threshold we top it back up to your target and charge your saved card. Off by default. To save or change a card, buy a credit pack with the "save my card" box checked, or use the billing portal above. | When your balance falls below the threshold, it is topped up to your target and your saved card is charged. Off by default. To save or change a card, buy a credit pack with "Save my card" checked. |
+| AR6 | auto-reload, a failed load | (the form with the defaults, as if stored) | Your auto-reload settings did not load. Reload the page to try again. (NEW; no form) |
+| RF1 | referral | Refer a Friend | Refer a friend |
+| RF2 | referral (the chair's form) | Share your account ID. When someone subscribes for the first time and names it, you both get a month on us. | Share your account ID. When someone subscribes for the first time and names it, you each get a reward: a free month of Cartographer, or 10 credits for a founder. |
+| RD1 | redeem | Redeem a Code | Redeem a code |
+| RD2 | redeem | Enter a code and we will check it before you pick a purchase. | Enter a code to check it before you choose a purchase. |
+| RD4 | redeem, accepted | Code accepted. It will be applied at checkout. | Code accepted. Choose a purchase to use it. |
+| RD6 | redeem, refused | That code is not live. | That code is not valid. |
+
+SB1 MOVED (the heading reads "Subscription", wave 0). Each changed key prints in one file (searched: the four cards'
+keys and `purchaseCreditsLabel` in AccountSubscriptionSection, the referral and redeem keys in ReferralRedeemBlocks).
+RF2 changes `referralBody` (the row's line); `referralBodyFounder` ("... you get 10 credits.") is not a row and stays.
+SB4's FACT, read: the server keeps `profiles.free_narrative_claimed_at` (migration 118, NULL while the free narrative is
+unclaimed); the owner reads the own row (the profile select is not column-restricted; 212 restricts UPDATE). BUILT: the
+section reads that column for the signed-in account and prints the clause only on an answer of NULL; no read (not
+configured, no user) or a failed read leaves it out. AR6's CONDITION, read: the catch filled the form with the
+defaults (CONFIRMED); it now sets a failed state and prints the line in place of the form. Arms:
+`tests/components/accountRuled8Reads.test.jsx` (SB4: unclaimed, claimed, failed; AR6: failed, answered).
+Pins moved: `tests/copy/copy.test.js:187-191`, `tests/ui/accountSubscriptionSectionCta.test.jsx:192`.
+Red first: 22 red of 166 on the old source; diff sha256 equal (9a74d089). Green: 18 files by name, 317 of 317.
+
+FOR THE OWNER'S SIGNING: `tests/lint/proseNumerics.test.js` (the baseline `tests/lint/.prose-numerics-baseline.json`)
+is RED AT THE BASE b58a9d915 (CONFIRMED there: 13 rows of other files at new line numbers). AR6's four lines move its two
+rows of `src/components/account/AccountAutoReloadPanel.jsx` (floatInterpolation and twoDecimalScore, the snippet
+`{(status.thisMonthSpentCents / 100).toFixed(2)}`, unchanged) from line 160 to 166: 15 rows at new lines at the tip.
+Not re-pinned here.

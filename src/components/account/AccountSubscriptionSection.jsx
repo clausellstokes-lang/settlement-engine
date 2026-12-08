@@ -7,9 +7,9 @@
  * presentational: all state, handlers, and store access stay in AccountPage
  * and arrive via props.
  */
-import { lazy as _lazy, Suspense as _Suspense } from 'react';
+import { lazy as _lazy, Suspense as _Suspense, useEffect, useState } from 'react';
 import { getTierDisplayName, getActivePacks } from '../../config/pricing.js';
-import { isConfigured } from '../../lib/supabase.js';
+import { isConfigured, supabase } from '../../lib/supabase.js';
 import { t } from '../../copy/index.js';
 import { GOLD, GOLD_BG, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, launchSkin } from '../theme.js';
 import Section from './AccountSection.jsx';
@@ -58,6 +58,24 @@ export default function AccountSubscriptionSection({
   // credit-pack tiles render disabled and wear the "Available at launch" pill.
   // 'Manage subscription' is not gated: billing stays reachable.
   const purchasesAreOpen = purchasesOpen();
+  // RULED-8 SB4: "Your first narration is free." prints only while the account's free narration is unused, read
+  // from the profile's own claim column; no read, or a failed one, leaves the clause out.
+  const userId = auth?.user?.id || null;
+  const [freeNarrationUnused, setFreeNarrationUnused] = useState(false);
+  useEffect(() => {
+    if (!isConfigured || !userId) return undefined;
+    let alive = true;
+    (async () => {
+      try {
+        const { data, error } = await supabase
+          .from('profiles').select('free_narrative_claimed_at').eq('id', userId).maybeSingle();
+        if (alive) setFreeNarrationUnused(!error && Boolean(data) && data.free_narrative_claimed_at === null);
+      } catch {
+        if (alive) setFreeNarrationUnused(false);
+      }
+    })();
+    return () => { alive = false; };
+  }, [userId]);
   return (
     <Section title={t('account.subscriptionHeading')} tone="feature">
       <div style={{ display: 'flex', gap: SP.lg, flexWrap: 'wrap' }}>
@@ -116,8 +134,8 @@ export default function AccountSubscriptionSection({
               fontSize: proseFontSize(FS.xs, mobile), color: swatch['#3A2F18'], lineHeight: 1.5,
             }}>
               <b style={{ color: swatch['#7C3AED'] }}>Try Narrate.</b> Turn this town's data
-              into table-ready prose.{' '}
-              <span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>First credit free.</span>
+              into table-ready prose.
+              {freeNarrationUnused && <>{' '}<span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span></>}
             </div>
           )}
         </div>
@@ -154,7 +172,7 @@ export default function AccountSubscriptionSection({
               </b>{' '}
               {/* "cloud sync" struck (TIER-PARITY-FIX V6's rule, routed to SW-9): free saves are server
                   rows too (migrations 014/024/033), so sync is no Cartographer difference. */}
-              Cartographer = unlimited saves.
+              Cartographer has unlimited saves.
             </div>
           )}
         </div>

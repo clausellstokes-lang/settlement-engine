@@ -184,11 +184,12 @@ describe('Tier 7.14 migration coverage', () => {
     // Section g (2026-12-06): the heading said 'Subscription & Credits' under the
     // section list's 'Subscription'; one name now (accountSubscriptionNameContract).
     expect(t('account.subscriptionHeading')).toBe('Subscription');
-    expect(t('account.cardCurrentTier')).toBe('Current Tier');
-    expect(t('account.cardCredits')).toBe('Narrative Credits');
-    expect(t('account.cardSaves')).toBe('Saved Settlements');
-    expect(t('account.fullAccess')).toBe('Full Access');
-    expect(t('account.purchaseCreditsLabel')).toContain('Purchase Credits');
+    // RULED-8 SB2 and SB9: sentence case; "Buy credits".
+    expect(t('account.cardCurrentTier')).toBe('Current tier');
+    expect(t('account.cardCredits')).toBe('Narrative credits');
+    expect(t('account.cardSaves')).toBe('Saved settlements');
+    expect(t('account.fullAccess')).toBe('Full access');
+    expect(t('account.purchaseCreditsLabel')).toBe('Buy credits');
   });
 
   it('exposes all gallery surface strings', () => {

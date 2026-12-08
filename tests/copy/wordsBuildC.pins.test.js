@@ -136,6 +136,23 @@ export const ROWS = [
   ['RULED-8', 'SE13', 'src/components/account/AccountSecuritySection.jsx', 'Lost a device? Sign out everywhere to revoke every session.', 'If you lose a device, press Sign out everywhere.'],
   ['RULED-8', 'SE14', 'src/components/account/AccountSecuritySection.jsx', 'Sign out all', '              Sign out everywhere\n'],
   ['RULED-8', 'RQ2', 'src/copy/en.js', "statusLoadFailed: 'You have not set", "statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.'"],
+  // RULED-8 (group 2): Subscription, past purchases, auto-reload, referral and redeem.
+  ['RULED-8', 'SB2', 'src/copy/en.js', "'Current Tier'", "cardCurrentTier:       'Current tier',"],
+  ['RULED-8', 'SB2', 'src/copy/en.js', "'Narrative Credits'", "cardCredits:           'Narrative credits',"],
+  ['RULED-8', 'SB2', 'src/copy/en.js', "'Saved Settlements'", "cardSaves:             'Saved settlements',"],
+  ['RULED-8', 'SB2', 'src/copy/en.js', "'Full Access'", "fullAccess:            'Full access',"],
+  ['RULED-8', 'SB4', 'src/components/account/AccountSubscriptionSection.jsx', 'First credit free.', "{freeNarrationUnused && <>{' '}<span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span></>}"],
+  ['RULED-8', 'SB6', 'src/components/account/AccountSubscriptionSection.jsx', 'Cartographer = unlimited saves.', 'Cartographer has unlimited saves.'],
+  ['RULED-8', 'SB9', 'src/copy/en.js', "'Purchase Credits (Volume Discounts)'", "purchaseCreditsLabel:  'Buy credits',"],
+  ['RULED-8', 'PH2', 'src/components/account/AccountPurchaseHistoryPanel.jsx', "Couldn't load your purchases just now.", "'Your purchases did not load. Reload the page to try again.'"],
+  ['RULED-8', 'AR2', 'src/components/account/AccountAutoReloadPanel.jsx', 'or use the billing portal above', 'When your balance falls below the threshold, it is topped up to your target and your saved\n            card is charged. Off by default. To save or change a card, buy a credit pack with\n            &ldquo;Save my card&rdquo; checked.'],
+  ['RULED-8', 'AR6', 'src/components/account/AccountAutoReloadPanel.jsx', 'if (alive) setForm({ ...AUTO_RELOAD_DEFAULTS', 'Your auto-reload settings did not load. Reload the page to try again.'],
+  ['RULED-8', 'RF1', 'src/copy/en.js', "'Refer a Friend'", "referralLabel:         'Refer a friend',"],
+  ['RULED-8', 'RF2', 'src/copy/en.js', 'you both get a month on us.', "'Share your account ID. When someone subscribes for the first time and names it, you each get a reward: a free month of Cartographer, or 10 credits for a founder.'"],
+  ['RULED-8', 'RD1', 'src/copy/en.js', "'Redeem a Code'", "redeemLabel:           'Redeem a code',"],
+  ['RULED-8', 'RD2', 'src/copy/en.js', 'Enter a code and we will check it', "'Enter a code to check it before you choose a purchase.'"],
+  ['RULED-8', 'RD4', 'src/copy/en.js', 'It will be applied at checkout.', "'Code accepted. Choose a purchase to use it.'"],
+  ['RULED-8', 'RD6', 'src/copy/en.js', "'That code is not live.'", "'That code is not valid.'"],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
