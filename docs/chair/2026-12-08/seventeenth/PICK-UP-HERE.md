@@ -75,6 +75,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (T-13 and after; the table above is t
   pages. `prompts/START-SITE-GROUND-1.txt`, on `lane/site-ground-2026-12-08` from the join. Its part 3 waits for the
   guard lane's sha, which the chair sends. The five page lanes are cut when it, the words and waves 2 and 3 have
   joined.
+- DOORS 18 CLOSED `DOORS 18 BUILT` at 88c69e0d7a (STATE eec9dfaa48), accepted (T-26); ordered of the joiner as D-debts.
+  AFTER THAT MERGE: the two doors readers are seated on its sha, and the joiner makes its one set of runs.
+- SITE-GROUND 1 SEATED at 16:55 UTC (T-26). OWED TO IT AND TO WORDS-BUILD B: the guard lane's sha, when
+  REBUILD-GUARD 1 has pushed its tool and its pin on the legal text.
+- WAVES 2 AND 3 ARE RULED BY A COUNT FIRST (T-26): `prompts/START-REBUILD-GUARD-2.txt`, seated from the guard lane's
+  tip once the proof tool is pushed. The chair rules on its tables before the waves' builder is briefed.
 - STILL TO WRITE of the second wave: the reader of 217 whole. The feed's reader's brief is written
   (`prompts/START-READER-CLOSE-19.txt`), seated after FEED-CURE 8 closes, on a scratch merge of the join with the feed.
 
@@ -103,6 +109,7 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | WORDS-BUILD A | session_019yED1Pw3arHXhcnt5vpVwe |
 | WORDS-BUILD B | session_019yED1NhdARneUGPzyMtnY5 |
 | WORDS-BUILD C | session_019yED1Nn8XWLqcRGLqJNBAG |
+| SITE-GROUND 1 | session_019yED1PtzoRct5jop7BVwR7 |
 
 ### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
 

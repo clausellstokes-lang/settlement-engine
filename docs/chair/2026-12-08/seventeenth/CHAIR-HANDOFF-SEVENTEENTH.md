@@ -519,3 +519,30 @@ otherwise.
     never the two floating buttons (T-21). Its STATE ends with the steps a page lane follows to take the ground.
   - WAVES 2 AND 3 stay as T-20 has them: one lane, cut when the three words builders have joined.
 
+- **T-26 THE DEBTS SEAT CLOSED; THE GROUND LANE SEATED; HOW WAVES 2 AND 3 WILL BE RULED (written 16:55 UTC).**
+  - DOORS 18 CLOSED `DOORS 18 BUILT` at 88c69e0d7a (its STATE commit eec9dfaa48; base d455697c1a), ACCEPTED. The chair
+    read the whole diff of its six test files: seven anchors by the helper, each from the same catalog or render;
+    four markers whose reasons are true of their sites (in the remote's test, under a new line that proves the birth
+    config built); the runtime's two tables as two plain tests that loop over the 36 rows, every assertion and every
+    stray throw labelled with its row, 72 rows and 195 assertions before and after; the guide's test reads the mark's
+    two golds from the theme's own names. Nothing under `src`. Plants M-40 to M-45. IT JOINS AS D-DEBTS: ordered of the
+    joiner at 16:53 UTC, with the two arms' expected figures (the anchor arm green; the park arm at or under 106).
+    A SMALL THING IT FOUND, NAMED FOR THE CENSUS'S LAST READ: the sovereignty walker's census counts a test title
+    written as a template string with one value in it as TWO titles. Nothing is cured: the figure is the owner's.
+  - SITE-GROUND 1 SEATED at 16:55 UTC (session_019yED1PtzoRct5jop7BVwR7) on `lane/site-ground-2026-12-08` from the join
+    at e5ce0621e7 (T-25).
+  - THE ROW RT2 (RULED-9, section 4) was sent by message to its builder, WORDS-BUILD C, with its builder's condition.
+  - HOW WAVES 2 AND 3 WILL BE RULED: BY A COUNT FIRST. The roadmap decides the floor (14 px for working text at desk
+    width; the phone's floors do not move) and the rule of the hues (item 7). It does not say which texts are
+    "working text" and which are marks a reader only glances at, nor what each use of a hue outside its one meaning
+    becomes. A builder left to settle that would be designing. SO: one seat counts first, REBUILD-GUARD 2
+    (`prompts/START-REBUILD-GUARD-2.txt`, on `lane/rebuild-census-2026-12-08`, cut from the guard lane once its
+    proof tool is pushed): every run of text with its size and its class, every colour a reader sees with the
+    meaning it carries, each traced to the line of source that sets it; and it builds the test that will hold wave
+    2. THE CHAIR THEN RULES, on those tables, which classes rise and what each stray use of a hue becomes; only then
+    is the builder of waves 2 and 3 briefed, from the join with the words in it. WHAT THE CHAIR READ IN THE TREE
+    (`src/design/tokens.js`): the table of sizes is keyed by size, so wave 2 changes WHICH size a text uses and no
+    value in the table. A test that asserts a size the wave changes on this ruling is re-cast with it, by the rule of
+    a re-cast; a picture baseline, a ceiling that would rise and every stored figure stay the owner's to sign and
+    are listed (COMMON-REBUILD point 7).
+
