@@ -1,0 +1,20 @@
+[
+ { "id": "G1", "arm": "guideGrammar arm 1 (the root is the grammar's reading sheet)", "file": "src/components/HowToUse.jsx",
+   "old": "<div className=\"sg-sheet sg-sheet--reading\">", "new": "<div className=\"sg-sheet\">", "test": "tests/components/guideGrammar.test.jsx" },
+ { "id": "G2", "arm": "guideGrammar arm 2 (no size of its own)", "file": "src/components/HowToUse.jsx",
+   "old": "return <h3>{children}</h3>;", "new": "return <h3 style={{ fontSize: 13 }}>{children}</h3>;", "test": "tests/components/guideGrammar.test.jsx" },
+ { "id": "G3", "arm": "guideGrammar arm 3 (each anchor's scroll margin)", "file": "src/components/HowToUse.jsx",
+   "old": "style={{ scrollMarginTop: ANCHOR_OFFSET }}", "new": "style={{ scrollMarginTop: 0 }}", "test": "tests/components/guideGrammar.test.jsx" },
+ { "id": "G4", "arm": "guideGrammar arm 4 (the questions set open)", "file": "src/components/HowToUse.jsx",
+   "old": "<p>{answer}</p>", "new": "<details><p>{answer}</p></details>", "test": "tests/components/guideGrammar.test.jsx" },
+ { "id": "G5", "arm": "aboutSplit GRAMMAR_PAGES (no shared page header)", "file": "src/components/HowToUse.jsx",
+   "old": "export default function HowToUse() {", "new": "import PageHeader from './primitives/PageHeader.jsx';\nexport default function HowToUse() {", "test": "tests/components/aboutSplit.test.jsx" },
+ { "id": "G6", "arm": "aboutSplit LIVE_ANCHOR re-cast (the Guide's head is the grammar's)", "file": "src/components/HowToUse.jsx",
+   "old": "<div className=\"sg-head\">", "new": "<div className=\"sg-head-x\">", "test": "tests/components/aboutSplit.test.jsx" },
+ { "id": "G7", "arm": "doorsGuideLivingWorld row 47 re-cast (the paper face)", "file": "src/components/howto/LivingWorldTab.jsx",
+   "old": "<UnderDevelopmentMark doors={DOOR.REALM} block />", "new": "<UnderDevelopmentMark doors={DOOR.REALM} ground=\"dark\" block />", "test": "tests/components/doorsGuideLivingWorld.test.jsx" },
+ { "id": "G8", "arm": "deepCraftKillList borderRadius 77 (the lowered ceiling)", "file": "src/components/HowToUse.jsx",
+   "old": "return <h3>{children}</h3>;", "new": "return <h3 style={{ borderRadius: 2 }}>{children}</h3>;", "test": "tests/design/deepCraftKillList.test.js" },
+ { "id": "G9", "arm": "siteGrammarSheet guidePage.css (the sheet's laws)", "file": "src/styles/guidePage.css",
+   "old": ".sg .guide-index-head {", "new": ".sg .guide-x { box-shadow: 0 1px 0 #000; }\n.sg .guide-index-head {", "test": "tests/design/siteGrammarSheet.test.js" }
+]
