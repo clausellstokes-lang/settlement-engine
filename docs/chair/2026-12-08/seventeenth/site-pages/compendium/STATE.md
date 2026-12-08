@@ -2,6 +2,37 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 # SITE-PAGE COMPENDIUM: STATE
 
+## SITE-PAGE COMPENDIUM 5
+
+Started at `git rev-parse HEAD` = `2de7961abf59c3d1a8a7add215a6b866edffa129` (the checkout stood at `92bb14d2a`, an
+ancestor; fast-forwarded, nothing local). The lane's one writer from 2026-12-08 22:25 UTC.
+
+### (0) THE COUNTS UNDER A SEARCH (the chair's ruling): BUILT
+
+A count beside a class link is the number of rows the page prints under that heading now: `count: k.rows.length`
+(`InstitutionsTab`, `CatalogTabs.jsx`), the rows the search keeps in that class; the whole-section `classCounts` is gone.
+At rest the figures are as built (each class's whole count, summing to 282).
+RED FIRST (CONFIRMED by execution): `tests/ui/compendiumGrammar.test.jsx` "under a search, each class link's count is
+the rows the search keeps under that heading, summing to the count line" (searches "Guild", 31 results over 8 classes,
+and "Crafts", where the index itself prints): red at `2de7961ab` ("class-economy: expected 80 to be 7"), green at the
+tip; the at-rest arm green both sides. PLANT (CONFIRMED): the count left whole under a search (`all` filtered by class)
+reds the arm with the same figure; restored, sha256 `64b9e5d3847563ac` equal.
+FOUND, FOR THE CHAIR (not changed; behaviour, not layout): under a search the page's in-place filter
+(`CompendiumPanel.jsx` 216-246) hides every child of the body whose text lacks the typed word. So under "Guild" the
+count line ("31 results") and the whole class index are hidden, and so is the Defense section (its one row, Free Company
+Hall, is kept by the search on a word it does not print). Inside a section that prints, every row the search keeps
+prints, so the counts are true wherever a visitor can see them; the index prints under a search only when the typed
+word is in it (a class's name, "Crafts").
+PINS BY NAME (67 files that name `CatalogTabs`, `InstitutionsTab` or the Institutions route): 595 passed, 8 failed;
+4 are unit (2)'s entry arms, written red; the other four are red at `2de7961ab` too, by name: `phoneChromeFloor`'s
+other rows (the join's), `silentFamilyRenders` (income silent), `writerReach.walker` (`stressTypes` on `_config`), and
+`compendiumInstitutionsPage` H7 ("Size Village" against its "Size: Village"; red since `7e4db70d5`, seat 3's fold).
+
+FOR THE OWNER'S VETO (wave 6; old beside new):
+| Where it prints | Before | After |
+|---|---|---|
+| Institutions, the class index, with a search typed | "Economy 80" over the 7 rows the search keeps | "Economy 7": under a search the counts follow the search, adding to the "results" line |
+
 ## SITE-PAGE COMPENDIUM 4
 
 Started at `git rev-parse HEAD` = `7e4db70d560e94944705625194fbed2f1a40bd48` (the checkout stood at `92bb14d2a`, an

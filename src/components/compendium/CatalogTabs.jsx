@@ -319,13 +319,9 @@ export function InstitutionsTab({ _config, search }) {
     }
     return [...by.entries()].map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
   }, [filtered]);
-  // The index's count beside each class: the rows of the whole section under that class, computed from the
-  // list the page prints with no search. The sample is silent on a search, so the counts do not move with one.
-  const classCounts = useMemo(() => {
-    const n = new Map();
-    for (const inst of all) n.set(inst.category || '', (n.get(inst.category || '') || 0) + 1);
-    return n;
-  }, [all]);
+  // The index's count beside each class is the number of rows the page prints under that heading now
+  // (the chair's ruling, 2026-12-08): at rest the class's whole count; under a search the rows the
+  // search keeps in that class, so the counts add up to the count line's figure.
   if (loadFailed && all.length === 0) {
     return (
       <div role="alert" className="sg-notice">
@@ -350,7 +346,7 @@ export function InstitutionsTab({ _config, search }) {
         No institutions match your search. Clear the search box above to see the full catalog.
       </p>
     ) : (<>
-      <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, text: k.word, count: classCounts.get(k.word) }))} />
+      <SectionIndex label="Institutions by class" items={classes.map((k) => ({ id: k.id, text: k.word, count: k.rows.length }))} />
       {classes.map((k) => (
         <RollGroup key={k.id} id={k.id} heading={k.word} head="Size">
           {/* id: the global search's landing anchor for this institution (H6). */}

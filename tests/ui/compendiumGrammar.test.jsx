@@ -16,7 +16,7 @@
  * pill) is drawn by its own file and is skipped.
  */
 import { describe, it, expect, afterEach } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, fireEvent } from '@testing-library/react';
 
 const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
 
@@ -145,20 +145,47 @@ describe('the Institutions section in the sample\'s form', () => {
     expect(ownInlineBreaches(c.querySelector('.sg'))).toEqual([]);
   });
   // SITE-PAGE COMPENDIUM 4 (the chair's ruling, 2026-12-08: BUILT): the two things the accepted sample prints.
-  it('prints beside each class link the count of the rows under that class, the counts summing to the count line', () => {
-    const c = page();
+  // UNIT (0), THE COUNTS UNDER A SEARCH (the chair's ruling, 2026-12-08): a count beside a class link is the
+  // number of rows the page prints under that heading NOW. At rest, the class's whole count; under a search,
+  // the rows the search keeps in that class, the counts adding to the count line's figure.
+  // The rows printed under a heading: those the page's in-place filter has not hidden INSIDE that heading's
+  // section. (The filter can hide a whole section, its heading with it, and the index and count line when
+  // their text lacks the typed word; inside a section that prints, a row it keeps prints.)
+  const shownWithin = (el, stop) => { for (let e = el; e && e !== stop; e = e.parentElement) if (e.style?.display === 'none') return false; return true; };
+  const countsHold = (c, lineFor) => {
     const marks = [...c.querySelectorAll('nav.sg-index .cx-ix')];
-    expect(marks).toHaveLength(11);
+    expect(marks.length).toBeGreaterThan(0);
     let sum = 0;
     for (const ix of marks) {
       const id = ix.querySelector('a').getAttribute('href').replace(/^#/, '');
       const n = Number(ix.querySelector('.cx-count')?.textContent);
-      const rows = c.querySelector(`h2[id="${id}"]`).parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]');
+      const sec = c.querySelector(`h2[id="${id}"]`).parentElement;
+      const rows = [...sec.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter((li) => shownWithin(li, sec));
       expect(n, id).toBe(rows.length);
       sum += n;
     }
-    const line = c.querySelector('.cx-lead p').textContent;
-    expect(line).toBe(`${sum} institutions`);
+    expect(c.querySelector('.cx-lead p').textContent).toBe(lineFor(sum));
+    return { marks: marks.length, sum };
+  };
+  it('prints beside each class link the count of the rows under that class, the counts summing to the count line (at rest)', () => {
+    const c = page();
+    const { marks, sum } = countsHold(c, (n) => `${n} institutions`);
+    expect(marks).toBe(11);
+    expect(sum).toBe(282);
+  });
+  it('under a search, each class link\'s count is the rows the search keeps under that heading, summing to the count line', () => {
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    // "Guild": a narrowing across several classes; "Crafts": a class's own word, so the index prints with it.
+    for (const q of ['Guild', 'Crafts']) {
+      fireEvent.change(field, { target: { value: q } });
+      const { marks, sum } = countsHold(c, (n) => `${n} results`);
+      expect(sum, q).toBeGreaterThan(0);
+      expect(sum, q).toBeLessThan(282);
+      expect(marks, q).toBeGreaterThan(1);
+    }
+    const crafts = [...c.querySelectorAll('nav.sg-index .cx-ix')].find((ix) => ix.querySelector('a').textContent === 'Crafts');
+    expect(shownWithin(crafts, null), 'the index prints under "Crafts"').toBe(true);
   });
 
   it('prints each institution\'s size once, on its row under the roll\'s head "Size", heard as "Size"', () => {
@@ -186,3 +213,4 @@ describe('the Institutions section in the sample\'s form', () => {
     expect([...c.querySelectorAll('.cx-body dt')].map((d) => d.textContent)).toContain('Priority slider');
   });
 });
+
