@@ -67,6 +67,34 @@ export function engineRefusalOf(error) {
 export const ENGINE_REFUSAL_REASONS = Object.freeze([...new Set(Object.values(ENGINE_CODE_REASONS))]);
 
 /**
+ * THE SECTION RE-ROLL SAYS EVERY FAILURE (ENGINE-CURE 3; the chair's T-3). The refusal record a
+ * failed re-roll through the engine service is said as, and never null:
+ *   - a failure with a sentence of its own says it (`engineRefusalOf`, the one map above);
+ *   - a refusal for size (`engine_refused` with HTTP 413, whatever its body) says
+ *     REROLL_TOO_LARGE, because the general advice to try again is false for it;
+ *   - any other failure (another refusal, a reply that cannot be read, no code at all) says
+ *     REROLL_FAILED.
+ * Kept apart from `engineRefusalOf` on purpose: the size sentence speaks of a re-roll, and the
+ * generation lane and the hero read that map.
+ * @param {unknown} error the rejection
+ * @returns {{ reason: string, vars: Record<string, string|string[]>|null }}
+ */
+export function sectionRerollRefusalOf(error) {
+  const own = engineRefusalOf(error);
+  if (own) return own;
+  const err = /** @type {{ code?: unknown, status?: unknown }|null|undefined} */ (error);
+  if (err?.code === 'engine_refused' && err?.status === 413) {
+    return { reason: REFUSAL_REASONS.REROLL_TOO_LARGE, vars: null };
+  }
+  return { reason: REFUSAL_REASONS.REROLL_FAILED, vars: null };
+}
+
+/** Every reason a section re-roll through the service may be said as. @type {ReadonlyArray<string>} */
+export const SECTION_REROLL_REFUSAL_REASONS = Object.freeze([
+  ...ENGINE_REFUSAL_REASONS, REFUSAL_REASONS.REROLL_TOO_LARGE, REFUSAL_REASONS.REROLL_FAILED,
+]);
+
+/**
  * The reason an engine service failure is said as, or null when its code has no sentence of
  * its own (the generic failure then speaks).
  * @param {unknown} code the rejection's `code`

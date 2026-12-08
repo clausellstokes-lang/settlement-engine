@@ -503,6 +503,21 @@ export const en = Object.freeze({
         campaign: 'inside a campaign',
       },
     },
+    // A section re-roll the engine service refused for its size (ENGINE-CURE 3, the chair's T-3).
+    // The same town posts the same body, so "try once more" is false here: the sentence says what
+    // happened, that the settlement is unchanged, and that a second re-roll meets the same limit.
+    // No figure and no code. The owner's to veto.
+    rerollTooLarge: {
+      rubric: 'Too large to reroll',
+      body:   'This settlement is too large for the forge to reroll, so it is unchanged. A second reroll meets the same limit.',
+    },
+    // Any other failure of a section re-roll through the engine service (ENGINE-CURE 3): another
+    // refusal, a reply that could not be read. Before this the re-roll said nothing at all. The
+    // settlement is unchanged (the lane writes nothing before the reply is in hand).
+    rerollFailed: {
+      rubric: 'Reroll failed',
+      body:   'The forge could not reroll that section, so the settlement is unchanged. Try once more.',
+    },
     // No door and no price: the admin panel is not sold, so this sentence must
     // not read as an upgrade prompt. It says whose page it is and stops.
     staffOnly: {

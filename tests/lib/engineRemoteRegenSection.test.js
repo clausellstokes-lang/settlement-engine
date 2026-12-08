@@ -170,13 +170,17 @@ describe('the lifted action commits the same world through either transport', ()
     expect(store.getState().lastRefusal, 'a stale refusal outlived the reroll that cured it').toBe(null);
   }, 120_000);
 
-  it('a remote failure rejects typed and leaves the world untouched (no local run)', async () => {
+  // ENGINE-CURE 3 (the chair's T-3): a failure through the service no longer goes on as a rejection
+  // (the two re-roll buttons do not catch, so it reached the page's global handler unsaid). It is
+  // said where the lane catches it and SETTLES as a refusal envelope that still carries the typed
+  // code; this arm moved from `.rejects.toMatchObject({ code })` to that, the code held as before.
+  it('a remote failure is refused typed (said, and settled) and leaves the world untouched (no local run)', async () => {
     const world = worldFor('village', 'engine5-regen-fail');
     for (const [status, code] of [[503, 'engine_unavailable'], [429, 'engine_rate_limited'], [413, 'engine_refused']]) {
       const store = storeHolding(world);
       const impl = async () => ({ ok: false, status, json: async () => ({ error: 'x' }) });
       await expect(regenSectionAction(store.setState, store.getState, 'npcs', { remote: true, remoteOptions: remoteOpts(impl) }))
-        .rejects.toMatchObject({ code });
+        .resolves.toMatchObject({ ok: false, before: { code } });
       expect(JSON.stringify(store.getState().settlement)).toBe(JSON.stringify(world));
     }
     // remote-path R3: a limit and an unreachable service are RECORDED as their own reasons, so
@@ -191,7 +195,7 @@ describe('the lifted action commits the same world through either transport', ()
     // The flag forced open with no configured service: typed, never the local engine.
     const unconfigured = storeHolding(world);
     await expect(regenSectionAction(unconfigured.setState, unconfigured.getState, 'history', { remote: true }))
-      .rejects.toMatchObject({ code: 'engine_unavailable' });
+      .resolves.toMatchObject({ ok: false, before: { code: 'engine_unavailable' } });
     expect(JSON.stringify(unconfigured.getState().settlement)).toBe(JSON.stringify(world));
   }, 120_000);
 });

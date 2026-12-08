@@ -28,10 +28,10 @@
 
 import { makeActionResult } from './actionResult.js';
 import { refusalOf } from '../lib/refusalReasons.js';
-import { engineRefusalOf, ENGINE_REFUSAL_REASONS } from '../lib/engineRefusal.js';
+import { sectionRerollRefusalOf, SECTION_REROLL_REFUSAL_REASONS } from '../lib/engineRefusal.js';
 
 /** The reasons this lane may record (engineRefusal.js), as a set. */
-const ENGINE_REASONS = new Set(ENGINE_REFUSAL_REASONS);
+const ENGINE_REASONS = new Set(SECTION_REROLL_REFUSAL_REASONS);
 import {
   cloneJson, persistSaveUpdate, pickleCampaignState, sectionLocked, foldRegeneratedRoster,
 } from './settlementSliceHelpers.js';
@@ -105,16 +105,22 @@ async function remoteRegenParts(section, settlement, cfg, locks, remoteOptions) 
 }
 
 /**
- * The service's remote pass, with its NAMED failures recorded (remote-path R3): a limit, an
- * unreachable service or a retired version is put on the store as its own refusal (unkeyed, so
- * the dossier's notice says it), then the rejection goes on exactly as before.
+ * The service's remote pass, with EVERY failure said (remote-path R3 for the named ones;
+ * ENGINE-CURE 3, the chair's T-3, for the rest). This is the one place every failure of the
+ * re-roll through the service passes, both sections: the transport's typed rejections, a thrown
+ * fetch, a reply that cannot be read, and a failure with no code. Each is put on the store as a
+ * refusal (unkeyed, so the dossier's notice says it; `engineRefusal.js ::
+ * sectionRerollRefusalOf` picks the sentence: its own, the size refusal's, or the general one)
+ * and the failure ENDS HERE: it answers `{ refused }`, a refusal envelope, and the caller writes
+ * nothing and returns it. Before this the named four were said and every failure went on as a
+ * rejection past the two re-roll buttons (they do not catch) to the page's global handler.
  * @param {(fn: (s: any) => void) => void} set
  * @param {'npcs'|'history'} section
  * @param {RegenSettlement} settlement
  * @param {Record<string, unknown>} cfg
  * @param {unknown} locks
  * @param {import('../lib/engineRemote.js').RemoteOptions} [remoteOptions]
- * @returns {Promise<Record<string, unknown>>}
+ * @returns {Promise<{ parts: Record<string, unknown> } | { refused: ReturnType<typeof makeActionResult> }>}
  */
 async function remoteRegenPartsSaid(set, section, settlement, cfg, locks, remoteOptions) {
   try {
@@ -127,11 +133,17 @@ async function remoteRegenPartsSaid(set, section, settlement, cfg, locks, remote
       const said = s.lastRefusal;
       if (said && !said.at && ENGINE_REASONS.has(said.reason)) s.lastRefusal = null;
     });
-    return parts;
+    return { parts };
   } catch (error) {
-    const said = engineRefusalOf(error);
-    if (said) set((s) => { s.lastRefusal = refusalOf(said.reason, said.vars); });
-    throw error;
+    const said = sectionRerollRefusalOf(error);
+    set((s) => { s.lastRefusal = refusalOf(said.reason, said.vars); });
+    const err = /** @type {{ code?: unknown }|null|undefined} */ (error);
+    return {
+      refused: makeActionResult('regenSection', {
+        ok: false,
+        before: { reason: said.reason, section, code: typeof err?.code === 'string' ? err.code : null },
+      }),
+    };
   }
 }
 
@@ -210,10 +222,11 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     // next reroll. foldRegeneratedRoster owns all the writes (roster, `locks`, the
     // save row's `aiData.pinnedNpcs`, and the owning campaign's
     // `worldState.npcStates` + npcLedger originRefs) so they can never disagree.
+    const served = eng ? null : await remoteRegenPartsSaid(set, 'npcs', settlement, cfg, locks, remoteOptions);
+    // A failure through the service was said where it was caught; nothing is written.
+    if (served && 'refused' in served) return served.refused;
     /** @type {Record<string, unknown>} */
-    const result = eng
-      ? eng.regenNPCsPipeline(settlement, cfg, { locks })
-      : await remoteRegenPartsSaid(set, 'npcs', settlement, cfg, locks, remoteOptions);
+    const result = eng ? eng.regenNPCsPipeline(settlement, cfg, { locks }) : /** @type {{ parts: Record<string, unknown> }} */ (served).parts;
     const { _preservation, ...parts } = result;
     await foldRegeneratedRoster(get, set, parts, /** @type {PreservationReport} */ (_preservation));
   } else if (section === 'history') {
@@ -248,10 +261,11 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     // Root, never `history._regenSeed`: the DM-share gallery strip is a top-level
     // KEY list (migration 121 + publicSafe.js), so only the root spelling is
     // covered, and the history blob stays shape-identical to a generated one.
+    const served = eng ? null : await remoteRegenPartsSaid(set, 'history', settlement, cfg, locks, remoteOptions);
+    // A failure through the service was said where it was caught; nothing is written.
+    if (served && 'refused' in served) return served.refused;
     /** @type {Record<string, unknown>} */
-    const result = eng
-      ? eng.regenHistoryPipeline(settlement, cfg)
-      : await remoteRegenPartsSaid(set, 'history', settlement, cfg, locks, remoteOptions);
+    const result = eng ? eng.regenHistoryPipeline(settlement, cfg) : /** @type {{ parts: Record<string, unknown> }} */ (served).parts;
     const { history, _regenSeed } = result;
     set((s) => {
       const draft = /** @type {RegenSettlement} */ (s.settlement);

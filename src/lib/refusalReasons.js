@@ -94,6 +94,21 @@ export const REFUSAL_REASONS = Object.freeze({
    */
   ENGINE_UNSUPPORTED: 'engineUnsupported',
   /**
+   * A section re-roll the engine service refused for its size (the transport's typed
+   * `engine_refused` with HTTP 413: the town and its config, posted whole, pass the function's
+   * body cap). Its own sentence because "try once more" is false for it: the same town posts the
+   * same body, so a second re-roll meets the same limit (ENGINE-CURE 3; the chair's T-3).
+   * Raised by `lib/engineRefusal.js :: sectionRerollRefusalOf`, for the re-roll's lane only.
+   */
+  REROLL_TOO_LARGE: 'rerollTooLarge',
+  /**
+   * A section re-roll through the engine service failed in a way with no sentence of its own:
+   * another refusal, a reply that could not be read, a failure with no code. Before this the
+   * re-roll's lane said nothing for these and the rejection went on past the two re-roll
+   * buttons to the page's global handler (ENGINE-CURE 3; the chair's T-3).
+   */
+  REROLL_FAILED: 'rerollFailed',
+  /**
    * A STAFF-ONLY destination reached by an account that is not staff (ODQ
    * §934.28). Not a paid gate and not an upgrade path — no tier buys it, so its
    * sentence offers no door; it simply says the page is not this account's.

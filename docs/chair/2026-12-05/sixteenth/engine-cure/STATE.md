@@ -210,3 +210,106 @@ E-19 1), and the file restored byte for byte (sha256 2824f83d…2665 before = af
      PLAUSIBLE until run; name it, do not re-record).
   6. The Deno suite `supabase/functions/engine-generate/index.test.ts` (CI's `deno-tests`): its new arms
      (COST LOG x2, BODY x3) and the amended `rate: an anonymous IP gets 6 a minute` arm are unexecuted here.
+
+## ENGINE-CURE 3 — seat started
+
+- Seat: ENGINE-CURE 3, a builder of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3).
+- Start file: `docs/chair/2026-12-08/seventeenth/prompts/START-ENGINE-CURE-3.txt` on `lane/chair-2026-11-08` at
+  a55d814327277db294748953dc61e95c355c5aa0, plus the chair's PART 3 (the cost of one call) by its seating message.
+- Branch: `lane/engine-cure-2026-12-06`; `git rev-parse HEAD` at the start: 88d7ad9af469c079d24c0a29ff67a3d429290670.
+- Hour: 2026-12-08T15:55Z (date -u). Plants numbered on from E-19 (E-20, E-21, ...).
+- Tools: committed under `tools/` beside this file; each names its command in its header.
+
+## ENGINE-CURE 3 — PART 1: THE RE-ROLL SAYS EVERY FAILURE (the chair's T-3)
+
+CONFIRMED = executed in this seat; READ = read in the code, not run.
+
+### The measure, before any change (CONFIRMED, `tools/rerollFailures.measure.mjs`)
+The path the two buttons take: `store.getState().regenSection(section)` (what `OutputContainer.jsx :: onRegenerate`
+hands `NPCsTab` and `HistoryTab`), the real settlement slice, the switch read from the build env, the network a
+fetch the tool controls, the town hydrated as a save (`activeSaveId`) with the in-memory save's writer and the
+durable `persistSaveUpdate` spied. Both sections gave the same row in every case.
+
+| Failure (both sections) | Typed as | Said (`lastRefusal`) | The store's promise | Town / in-memory save / durable save |
+|---|---|---|---|---|
+| 413 `payload_too_large` | `engine_refused` 413 | nothing | rejects | unwritten |
+| 400, 401 | `engine_refused` | nothing | rejects | unwritten |
+| 503; 500 with no JSON | `engine_unavailable` | engineUnavailable | rejects | unwritten |
+| 200 not JSON; 200 without `parts` | `engine_reply_invalid` | nothing | rejects | unwritten |
+| a thrown fetch | `engine_unavailable` | engineUnavailable | rejects | unwritten |
+| 429; 409 retired | `engine_rate_limited`; `engine_version_retired` | their own | rejects | unwritten |
+| LOCAL (switch off), the pass throws | uncoded | nothing | rejects | unwritten |
+| LOCAL success (control) | | | resolves | all three written |
+
+- READ: the buttons' `onClick` calls the store's promise without a catch, so every rejection above goes on to
+  `src/lib/errorReporter.js :: installGlobalErrorHandlers` as an unhandled rejection.
+- A FAILED LOCAL RE-ROLL SAYS NO SENTENCE TODAY, so the general failure's sentence is new (allowed: none existed).
+  The local lane is not changed by this unit (the ruling is the re-roll through the service); it stays as it was.
+- FINDING, NAMED, NOT BUILT (outside the ruling's list; the chair's): a 200 whose `parts` is an object that lacks
+  the section (`{ parts: {}, engineVersion }`) passes the transport's check. `history`: the town's history is
+  written as `undefined` and the save is written. `npcs`: the town is unchanged but both saves are written. The
+  service's own code never answers that shape; only a contract break would.
+
+### Where the cure belongs, and what it is (BUILT)
+`src/store/settlementRegenAction.js :: remoteRegenPartsSaid`, the one place every failure of the re-roll through
+the service passes, for both sections (the transport's typed rejections, a thrown fetch, a reply that cannot be
+read, the transport's lazy import, a failure with no code). It now says EVERY failure and ends it there:
+`src/lib/engineRefusal.js :: sectionRerollRefusalOf` picks the sentence (a code with its own: as before, by the one
+map `engineRefusalOf`; `engine_refused` with HTTP 413, whatever its body: REROLL_TOO_LARGE; anything else:
+REROLL_FAILED); the record is put on the store unkeyed (the notice above the dossier, `GenerateWizard.jsx`, says
+it); and the lane answers a refusal envelope (`makeActionResult('regenSection', { ok: false, before: { reason,
+section, code } })`, the same envelope the section-lock refusal already returns) and writes nothing. The store's
+promise settles; nothing goes on to the global handler. A success clears the two new reasons as it clears the four
+(`SECTION_REROLL_REFUSAL_REASONS`). The generation lane and the hero read `engineRefusalOf` unchanged.
+- CONSEQUENCE, NAMED: a failed re-roll through the service no longer reaches the page's error reporter (it is said
+  to the reader instead; the service's own cost log keeps its refusals).
+- NOT DONE, by the ruling: no cap moved, nothing compressed, no body reshaped, the function not changed.
+
+### The words (the owner's to veto; old beside new)
+| Reason | Today | New rubric | New body |
+|---|---|---|---|
+| `rerollTooLarge` (a refusal for size) | nothing was said | Too large to reroll | This settlement is too large for the forge to reroll, so it is unchanged. A second reroll meets the same limit. |
+| `rerollFailed` (any other failure) | nothing was said (a failed local re-roll also says nothing) | Reroll failed | The forge could not reroll that section, so the settlement is unchanged. Try once more. |
+Read against WORDS-RULES: no figure, no status code, no "error"; no pledge word ("will not" avoided: "meets the
+same limit" is a present-tense fact); no negative parallel, no long dash, no date, no "soon". "Reroll" is the
+buttons' own word; "the forge" is the engine lines' own (`refusals.engineRateLimited`, `engineUnavailable`).
+
+### Proofs (CONFIRMED) — `tests/lib/engineRemoteRegenSectionSaid.test.js`, through the store's own `regenSection`
+| Arm | Tip 88d7ad9af4 | Cure | Plants that red it |
+|---|---|---|---|
+| (a) 429, 409, 503, 500 no JSON, thrown fetch say their own sentence, and the promise settles with a refusal envelope; both sections | red (the promise rejects) | green | E-21, E-22 |
+| (b) 413 with JSON and 413 with no JSON say the size sentence, never the general one nor `errors.forgeStart`; settles; both | red | green | E-20, E-21, E-22 |
+| (c) 400, 401, 403, 200 not JSON, 200 no parts, 200 no engineVersion say the general sentence, never the size one; settles; an uncoded failure too; both | red | green | E-21, E-22, E-25 |
+| (d) every case of (a)-(c): the town, the in-memory save, the durable save unwritten, no delta; the served control writes all three | green (not at fault today) | green | E-23 |
+| the two new reasons are cleared by the next served re-roll (FU-2's rule) | red | green | E-20, E-21, E-22, E-24 |
+Plants (`tools/plants-ec3.mjs`, each restored, sha256 equal, 6 of 6): E-20 the 413 branch dropped (the size refusal
+says the general sentence); E-21 said then thrown on; E-22 settled unsaid; E-23 a failure writes the town and the
+save; E-24 a success clears only the old four; E-25 a failure with no code thrown on unsaid.
+
+AN EXISTING ARM MOVED, NOT LOOSENED: `tests/lib/engineRemoteRegenSection.test.js`, "a remote failure rejects typed
+and leaves the world untouched (no local run)" asserted the very rejection the ruling ends. It is now "a remote
+failure is refused typed (said, and settled) and leaves the world untouched (no local run)": `.rejects.toMatchObject(
+{ code })` became `.resolves.toMatchObject({ ok: false, before: { code } })`, the same three codes held, the world
+check unchanged. The old arm run against the cure reds ("promise resolved … instead of rejecting"): CONFIRMED.
+
+### The readers of the changed files (CONFIRMED, each run by name; tip beside base where red)
+Changed: `src/store/settlementRegenAction.js`, `src/lib/engineRefusal.js`, `src/lib/refusalReasons.js`,
+`src/copy/en.js`, `tests/lib/engineRemoteRegenSection.test.js`; new `tests/lib/engineRemoteRegenSectionSaid.test.js`.
+Run: every test file that names one of the four source files (48 by search), with `tests/copy` whole,
+`tests/lint/copyKeyResolution.walker.test.js` and `tests/lint/samenessCensus.walker.test.js`: 61 files, 637 passed,
+4 failed in 3 files, the SAME 4 red on the base worktree at 88d7ad9af4 (not this lane's):
+`tests/copy/voiceMechanics.test.js` (the JSX ratchet's two arms; no .jsx is changed here),
+`tests/copy/landingProseGrounding.test.js` (the realm body's advance timeline), `tests/docs/docCounts.test.js`
+(ARCHITECTURE.md's migration count). Green among them: `tests/lint/refusalNoticeCoverage.walker.test.js` and the
+three `tests/components/refusal*` files (the new reasons are entered in the register, the copy and a raiser;
+their own loops cover every registered reason), `tests/lint/errorCopyBaseline.test.js`,
+`tests/lint/styleLaw.walker.test.js`, `tests/copy/localeParity.test.js`, `tests/lib/engineRefusal.test.js`,
+`tests/components/dossierRegenerateRefusal.test.jsx`. `npm run typecheck:ratchet`: 167 of 167 ceiling. eslint on
+the changed files: clean.
+- NAMED FOR THE JOINER (not run here, `tests/lint` whole is the joiner's): this lane adds one test file
+  (`tests/lib/engineRemoteRegenSectionSaid.test.js`); the lighting walker's test-file count moves by one more.
+  The moved arm's title changed (above).
+
+### Log
+- 2026-12-08 15:55 UTC: seat started at 88d7ad9af4.
+- 2026-12-08 16:08 UTC: part 1 measured, built, proven; committed by explicit paths. NEXT: part 2 (the gates).
