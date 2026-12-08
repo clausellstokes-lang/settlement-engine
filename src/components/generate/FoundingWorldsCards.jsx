@@ -17,8 +17,10 @@
  * painting. "Visit <name>" takes the PLAIN face (the sixteenth chair's ruling 1 on Create: one gold action
  * on the first screen, and it is "Forge a town").
  *
- * The picture is a square plate in the house ring. It is not a fixed height: no page reserves this strip's
- * footprint today (the landing's reserve, SAMPLE_PLATE_H, is for the old component).
+ * THE PICTURE IS THE OLD STRIP (the chair, 2026-12-08 22:40 UTC): the card's full width at the old component's
+ * height, cropped by cover, square corners, in the house's hairline ring, no shadow; so the landing's reserve
+ * (home/LandingBelowFold.jsx, SAMPLE_PLATE_H) holds when the landing mounts these cards.
+ * @enforced-by tests/components/foundingWorldsCardsPlate.test.jsx (equal to FoundingWorlds.jsx's constant, read from its source)
  */
 import '../../styles/siteGrammar.css';
 import '../../styles/foundingWorldsCards.css';
@@ -28,6 +30,9 @@ import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import useSampleFork from '../../hooks/useSampleFork.js';
 import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
+
+/** The old component's SAMPLE_PLATE_IMAGE_H (generate/FoundingWorlds.jsx), held equal to it by the test above. */
+const SAMPLE_PLATE_IMAGE_H = 120;
 
 export default function FoundingWorldsCards({ onNavigate }) {
   const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
@@ -51,7 +56,8 @@ export default function FoundingWorldsCards({ onNavigate }) {
                   <figure className="sg-plate">
                     <div className="sg-plate-ring">
                       {/* The painting stands for the TIER, and says so: it is not a picture of this settlement. */}
-                      <img src={tierStockImage(sample.tier)} alt={`A ${sample.tier} of the kind ${sample.name} is`} loading="lazy" />
+                      <img src={tierStockImage(sample.tier)} alt={`A ${sample.tier} of the kind ${sample.name} is`} loading="lazy"
+                        style={{ width: '100%', height: SAMPLE_PLATE_IMAGE_H, objectFit: 'cover' }} />
                     </div>
                   </figure>
                 )}

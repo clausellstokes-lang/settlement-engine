@@ -2,14 +2,13 @@
    FIRST, unit D). The cards (src/components/generate/FoundingWorldsCards.jsx) are a strip mounted on a page that is
    a full painting (Create's first screen today), so the strip carries its own room in place of a page's, its sheet
    stands on an opaque house surface with the house hairline (the seventeenth chair's ruling 5: never bare on the
-   painting), each picture is a square plate, the card's action sits at its foot, and the tags are a plain list.
+   painting), each picture keeps the old strip's height (inline, from the component), the card's action sits at its foot, and the tags are a plain list.
    Every selector under .sg, under the grammar's law. Held by tests/design/siteGrammarSheet.test.js (the law) and
    tests/components/createFirstScreen.guards.test.jsx (the cards on a surface, the act). */
 .sg.sg-fw { padding: var(--space-6) var(--space-6) var(--space-9); }
 .sg .sg-fw-sheet { border: 1px solid var(--oc-ink-hairline); }
 .sg .sg-fw-card { display: flex; flex-direction: column; height: 100%; }
 .sg .sg-fw-card .sg-plate { margin: 0 0 var(--space-4); }
-.sg .sg-fw-card .sg-plate img { aspect-ratio: 1 / 1; object-fit: cover; }
 .sg .sg-fw-meta { text-transform: capitalize; }
 .sg .sg-fw-tags { margin: 0 0 var(--space-4); padding: 0 0 0 var(--space-5);
   font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: var(--oc-ink-secondary); }

@@ -229,7 +229,7 @@ describe('src/styles/foundingWorldsCards.css: the sample towns\' cards\' own rul
   const css = readFileSync(join(ROOT, 'src', 'styles', 'foundingWorldsCards.css'), 'utf8');
   it('carries its rules, and every one is under .sg with no breach', () => {
     expect(css).toMatch(/\.sg\.sg-fw\s*\{/);
-    expect(css).toMatch(/\.sg \.sg-fw-card \.sg-plate img\s*\{/);
+    expect(css).toMatch(/\.sg \.sg-fw-card \.sg-plate\s*\{/);
     expect(breaches(css, '.sg')).toEqual([]);
   });
 });
