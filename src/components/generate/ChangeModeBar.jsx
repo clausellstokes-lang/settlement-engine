@@ -5,33 +5,29 @@
  * React Compiler can memoize without seeing it reborn on every render of
  * the parent wizard. Extracted byte-for-byte from GenerateWizard.jsx, then
  * the one-way "Change mode" back button was reframed as a breadcrumb root
- * plus a Segmented mode switch, so flipping Basic⇄Advanced is one tap
- * instead of a round-trip through the mode picker.
+ * plus a mode switch, so flipping Basic⇄Advanced is one tap instead of a
+ * round-trip through the mode picker.
+ *
+ * ON THE SHEET (SITE-PAGE CREATE C, 2026-12-08): the bar is the working sheet's first line, drawn by the page's own
+ * stylesheet (src/styles/createForms.css, under `.sg`): the crumb as the grammar's plain link, the dot, and the two
+ * modes as square chips in the same `role="group"` "Generation mode" with `aria-pressed`, in place of the shared
+ * Segmented pill (which is left as it is for its other callers); the crumb is the ghost Button it was. Nothing a control does changed: the crumb still calls
+ * onChangeMode(null) under the name "Create, change mode"; a mode still calls onChangeMode(id) only when it changes.
  */
 
-import { INK, MUTED, SECOND, BORDER, CARD_HDR, SP, FS } from '../theme.js';
 import Button from '../primitives/Button.jsx';
-import Segmented from '../primitives/Segmented.jsx';
+import { INK } from '../theme.js';
+import { crChipStyle } from './crChip.js';
 
-// The Basic⇄Advanced switch options for the breadcrumb switch below.
 export const MODE_OPTIONS = [
   { id: 'basic', label: 'Basic' },
   { id: 'advanced', label: 'Advanced' },
 ];
 
-// "Change mode" bar — shown above the mode-specific UI once a card is
-// picked. Module-scope so React Compiler can memoize without seeing it
-// reborn on every render of the parent wizard.
 export function ChangeModeBar({ mode, onChangeMode }) {
   const value = mode === 'advanced' ? 'advanced' : 'basic';
   return (
-    <div style={{
-      display: 'flex', alignItems: 'center', gap: SP.sm,
-      padding: `${SP.sm}px ${SP.md}px`,
-      background: CARD_HDR,
-      border: `1px solid ${BORDER}`,
-      fontSize: FS.sm, color: SECOND,
-    }}>
+    <div className="cr-modes">
       {/* Breadcrumb root: the back affordance is reframed as a clickable
           "Create" crumb. Its handler is unchanged (onChangeMode(null)); the
           aria-label keeps the back semantics for screen readers. */}
@@ -44,14 +40,19 @@ export function ChangeModeBar({ mode, onChangeMode }) {
       >
         Create
       </Button>
-      <span style={{ color: MUTED }}>·</span>
-      <Segmented
-        options={MODE_OPTIONS}
-        value={value}
-        onChange={(id) => { if (id !== value) onChangeMode(id); }}
-        size="sm"
-        ariaLabel="Generation mode"
-      />
+      <span>·</span>
+      <div role="group" aria-label="Generation mode" className="cr-modes-group">
+        {MODE_OPTIONS.map((o) => (
+          <Button
+            key={o.id}
+            aria-pressed={value === o.id}
+            onClick={() => { if (o.id !== value) onChangeMode(o.id); }}
+            style={crChipStyle(value === o.id)}
+          >
+            {o.label}
+          </Button>
+        ))}
+      </div>
     </div>
   );
 }

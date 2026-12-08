@@ -38,8 +38,12 @@ import { ARCHETYPES, ARCHETYPE_GROUPS, archetypePatch } from './characterPresets
 import { INK, BODY, SECOND, BORDER, sans, serif_, FS, SP, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import PrioritySliders from './PrioritySliders.jsx';
+import { crChipStyle } from './crChip.js';
 
 const PARCHMENT = swatch['#F7F0E4'];
+
+/** The one read of an archetype's description: the chip's title, on both paths. */
+function archetypeTitle(a) { return a.desc; }
 
 const RANDOM_KEY = '__random__';
 const CUSTOM_KEY = '__custom__';
@@ -154,6 +158,44 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
     ? 'Pick an archetype to shape the five priorities, choose Random to roll them for each settlement, or set Custom and tune the sliders yourself.'
     : 'Pick an archetype to shape the settlement. The simulator rolls the finer priorities for you.';
 
+  // ON THE SHEET (SITE-PAGE CREATE C, 2026-12-08): the basic path (Basic, and Advanced on a phone, which is handed
+  // `advanced={false}`) is a section of Create's working sheet: the grammar's h2 over its two lines, each group under
+  // the grammar's label, the archetypes as the page's square chips (src/components/generate/crChip.js; the chosen one
+  // inked AND heavier, `aria-pressed` as before). The card's box, its fill and its edge go; every word, handler and
+  // title stays. The advanced path below is untouched (a later seat's).
+  if (!advanced) {
+    return (
+      <section className="cr-section" aria-labelledby="cr-character">
+        <h2 id="cr-character">Character</h2>
+        <p className="sg-help-line">Pick a settlement archetype to shape it in one tap</p>
+        <p className="sg-help-line cr-explainer">{explainer}</p>
+        {ARCHETYPE_GROUPS.filter(g => magicExists || g.label !== 'Arcane').map(({ label, keys }) => (
+          <div key={label} className="cr-groupbox">
+            <p className="sg-label cr-group">{label}</p>
+            <div className="cr-chips">
+              {keys.map(key => {
+                const a = ARCHETYPES.find(x => x.key === key);
+                if (!a) return null;
+                const on = active === key;
+                return (
+                  <Button
+                    key={key}
+                    aria-pressed={on}
+                    onClick={() => apply(key)}
+                    title={archetypeTitle(a)}
+                    style={crChipStyle(on)}
+                  >
+                    {on ? `✓ ${a.name}` : a.name}
+                  </Button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </section>
+    );
+  }
+
   return (
     <div style={{ background: PARCHMENT, border: `1px solid ${BORDER}`, padding: `${SP.md}px ${SP.lg}px`, marginBottom: SP.md }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 4 }}>
@@ -202,7 +244,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
                     size="sm"
                     aria-pressed={on}
                     onClick={() => apply(key)}
-                    title={a.desc}
+                    title={archetypeTitle(a)}
                     style={{ ...CHIP_STYLE, fontWeight: on ? 700 : 500 }}
                   >
                     {on ? `✓ ${a.name}` : a.name}

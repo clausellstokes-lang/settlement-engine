@@ -32,6 +32,7 @@ const GRAMMAR = join(ROOT, 'src/styles/siteGrammar.css');
 const WASH = join(ROOT, 'src/styles/siteWash.css');
 const LEGAL = join(ROOT, 'src/styles/legalPages.css');
 const LEGAL_FRAME = join(ROOT, 'src/components/legal/LegalPage.jsx');
+const CREATE = join(ROOT, 'src/styles/createForms.css');
 
 // ── a small CSS reader: rules with their selectors, declarations and enclosing @media ─────────────
 export function readRules(css) {
@@ -189,6 +190,15 @@ describe('src/styles/legalPages.css: Terms and Privacy carry type only (the chai
     const frame = readFileSync(LEGAL_FRAME, 'utf8');
     expect(frame.includes('sg-rule'), 'the legal frame still draws the grammar\'s rule').toBe(false);
     expect(frame).toMatch(/className="sg-prose sg-legal"/);
+  });
+});
+
+describe('src/styles/createForms.css: Create\'s two forms on the working sheet (SITE-PAGE CREATE C, 2026-12-08)', () => {
+  it('exists and breaks none of the sheet\'s laws', () => {
+    expect(existsSync(CREATE), 'src/styles/createForms.css is missing').toBe(true);
+    const css = readFileSync(CREATE, 'utf8');
+    expect(readRules(css).length).toBeGreaterThan(0);
+    expect(breaches(css, '.sg')).toEqual([]);
   });
 });
 

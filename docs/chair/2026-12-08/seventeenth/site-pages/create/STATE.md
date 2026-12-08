@@ -221,3 +221,89 @@ ChangeModeBar, LayeredConfigurationPanel or HelpPopover, plus doorSites, the cla
 viewPages, viewPageGround, washOutlines, createHeadersOnPlates; the list is `pins.txt`'s rebuild in the resume plan):
 6 failed | 908 passed | 37 skipped (951), the reds the join's: engineServiceStoreParity x4, phoneChromeFloor census x1,
 siteCoherenceRatchet x1.
+
+### UNITS (3) THE FRAME WITH THE LISTING, AND (4) CHARACTER: BUILT (one commit, this push)
+
+ONE COMMIT FOR BOTH, SAID PLAINLY: Character's arm sits in the frame's new test file, so a tip with the frame alone
+would carry a red test of its own; the two ride together. Nothing a control does changed (the census, the forge's
+request and the ask before an unsaved draft green, below).
+
+THE LISTING (ruling (iii), item 7 (a) to (d)): `src/config/pageBackgrounds.js` `WASH_NAMES` gains `create`;
+`VIEW_GROUNDS.generate = { pages: { basic: { wash: 'create', width: 'working' }, advanced: { same } } }` (`first`
+and `settlement` keep today's ground; the painting under a form stays the mode's scene: CONFIRMED by `node -e`,
+basic answers wash/create/working over thorpe.jpg, advanced over village.jpg, no mode and a made settlement `today`).
+`node scripts/generate-wash-outlines.mjs` wrote `src/styles/wash/wash-create.css`; `--check` OK (5 outlines).
+THE FRAME: `GenerateWizard.jsx` pre-generate branch only (hunks at today's lines 24 (four stylesheet imports:
+siteGrammar, siteWash, wash-create, createForms; GenerateWizard is lazy, `AppViews.jsx:49`, so never the landing's
+first paint), 30 (PageHeader's import dropped, its one use gone), 390 (the PAGE_MAX flex column becomes
+`<div className="sg" data-create-form=...><div className="sg-sheet">`), 405 to 425 (the intro plate and PageHeader
+`as="h2"` become `<header className="sg-head"><h1>` + `<p className="sg-deck">`, both subtitles kept; the app chrome
+draws no h1 on this view), 438 (the leaf's inline flex becomes `cr-body`), 482 to 499 ("Forge a draft" in `<p
+className="sg-actions">`, `fullWidth` dropped; the line under it `<p className="cr-after">` in place of the
+`sf-readable-strip` plate); the first-screen branch (lines 340-386) untouched. `SECOND` dropped from the theme import
+(unused after). `ChangeModeBar.jsx`: `cr-modes` line; the crumb is the same ghost Button (name, handler, style
+unchanged); the two modes are the shared Button with the chip's face (`src/components/generate/crChip.js`, NEW:
+`crChipStyle(pressed)`, house tokens as CSS variables; the Button draws by inline style, so the face rides its `style`
+prop and the Button is unchanged; a raw `<button>` is refused by the lint's `no-raw-button`) inside the same
+`role="group"` "Generation mode", `aria-pressed` as before; Segmented is no longer used here (left as it is for its
+other callers). `src/styles/createForms.css` (NEW, every selector under `.sg`): cr-modes, cr-chips, cr-after, cr-body,
+cr-section, cr-group, cr-groupbox. Its arm in `tests/design/siteGrammarSheet.test.js` (`breaches(css, '.sg')` = []).
+CHARACTER: `CharacterPresetCard.jsx`, the basic path (`advanced === false`: Basic, AND Advanced on a phone, which the
+panel hands `advanced={advancedOnDesktop}`) returns `<section className="cr-section">` with the grammar's `h2`
+"Character", its two lines as `sg-help-line` (both kept, word for word), each group under `sg-label cr-group`, the chips
+the Button with `crChipStyle(on)` (inked AND weight 800 when chosen; the "✓ " still printed: ruling (2) is NOT done).
+The advanced path untouched. The archetype's description is read once, by `archetypeTitle(a)` (the
+houseDescReader walker's inventory 1 holds; the first cut read it twice and the walker said so: cured).
+
+RED FIRST, CONFIRMED: `tests/components/createFormFrame.test.jsx` (NEW): at the base 934b5fc4d 4 of 5 red ("the page's
+root is the grammar's: expected false to be true"); the two Character arms red on the frame's tree with today's card
+("Character is the grammar's h2: expected undefined to be truthy"), CharacterPresetCard restored sha256
+9b4359111e4dfaf1 before = after; all 7 green on the tip. PLANT, CONFIRMED: the `basic` page misspelt in VIEW_GROUNDS:
+3 red (the frame's two Basic arms and createHeadersOnPlates' Basic arm); restored, sha256 8cf99c245ec5dc74 = .
+`createHeadersOnPlates.test.jsx` GREEN on the tip (the sheet on the listed wash), no re-record.
+A COUNT THE FIRST CUT RAISED AND I CURED: `deepCraftKillList` boxShadow 59 > 60 (`boxShadow: 'none'` in crChip.js);
+dropped (the Button's variants draw no shadow): back to 59. No ceiling moved.
+
+THE PINS (70 files) ON THE TIP: 6 failed | 938 passed | 37 skipped (981); the base 934b5fc4d on its 68: 6 failed |
+908 passed | 37 skipped (951). The same six reds in the same three files, the join's (engineServiceStoreParity x4,
+phoneChromeFloor census x1, siteCoherenceRatchet x1); the 30 more passed are the two new files' arms. Lint clean on the
+changed files; wash outlines `--check` OK.
+
+### WHAT A VISITOR NOW SEES (Basic and Advanced, before a town is made)
+
+The form stands on one sheet of paper over the mode's own painting (the wash at 62 percent), in place of a column of
+boxes on the bare painting: a line at the top with "Create", a dot and the two modes as square chips (the chosen one
+dark); "Forge a settlement" as the page's heading with its line under it; Character as a section with its heading, its
+two lines and its archetypes as square chips by group. Foundations and the fields below are still today's card (unit 5).
+"Forge a draft" is its natural width, no longer the full column; the line under it is plain italic on the paper.
+
+### FOR THE OWNER'S SIGNING / FOR THE CHAIR
+- Nothing to sign from units 1 to 4.
+- Advanced on a phone takes Character's sheet path too (the product hands it the basic path); its other controls are
+  the later seat's.
+- Ruling (2) ("✓ " and "○ " off) is NOT done: it changes printed text and the census; it waits for unit 5's seat, in a
+  commit of its own as B's plan says.
+
+### RESUME PLAN (for a successor, from this section alone; supersedes B's points 1, 2 and 4)
+0. `npm ci`; the pins list = `grep -rlE "GenerateWizard|ConfigurationPanel|CharacterPresetCard|ChangeModeBar|LayeredConfigurationPanel|HelpPopover" tests`
+   plus `tests/components/doorSites.walker.test.js tests/lint/pageClashCensus.walker.test.js tests/design/siteGrammarSheet.test.js tests/design/contrast.test.js tests/config/viewPages.test.js tests/components/viewPageGround.test.jsx tests/build/washOutlines.test.js tests/components/createHeadersOnPlates.test.jsx tests/components/createFormFrame.test.jsx tests/components/helpPopoverName.test.jsx`
+   (70 files), through `sh scripts/gate-tail.sh npx vitest run <files>`. Figures below.
+1. UNIT (5), BASIC ON THE SHEET, NOT STARTED: `LayeredConfigurationPanel.jsx` (the fieldset stays, handlers stay): the
+   Foundations band (`data-testid="foundations-band"`, CARD_HDR) becomes a `cr-section` with the grammar's h2
+   "Foundations" and `sg-help-line` "size, route, culture: the essentials" (check what prints; no number added); the
+   basic path only (`!advancedOnDesktop`), the advanced bands are the later seat's. `ConfigurationPanel.jsx`: its outer
+   CARD box goes on the sheet path; the 3-column grid becomes `cr-grid` (carry rule B of the sample's extra.css:
+   2 columns, 1 under 600 px, `cr-wide` for the name) of `sg-field`s, `Lbl` as `sg-field-label` (keep the "?" mark and
+   its spoken name), `Sel`'s inline style dropped on the sheet path so the grammar's `.sg-field select` draws it (and
+   rule C for the text input). Keep it apart for Advanced if Advanced must stay today's: ConfigurationPanel is shared
+   (pass a prop from Layered, e.g. `sheet`). Then ruling (2) alone, census re-recorded old beside new.
+   An arm in createFormFrame.test.jsx (red first): no fill or box between each Basic field and the sheet.
+2. UNIT (6) PICTURES: `docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs` route `create-basic`,
+   base 934b5fc4d (or this lane's tip before unit 3) beside the tip, 1440 and 390, the sample
+   (`samples/create/basic.html` + `extra.css` on the chair's branch) as a third panel; JPEG q70, under 200 KB, at most
+   sixteen; pushed ALONE; the sha to the chair at once.
+3. UNITS (7), (8): the darkest-pixel table (floor 4.5, a STOP under it) and the other proofs, as the prompt says; the
+   scroll proof read as a share of frames dropped, worst of three runs.
+4. Before close: merge the join again, step 9, gates again.
+
+SITE-PAGE CREATE C STOP (5): units 1 to 4 built and pushed; this seat's context would not carry unit 5 whole.

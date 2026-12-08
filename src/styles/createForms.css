@@ -1,0 +1,27 @@
+/* createForms.css: Create's two forms (Basic and Advanced) on the grammar's working sheet. SITE-PAGE CREATE C,
+   2026-12-08. The page's own stylesheet under `.sg` (the recipe's step 6): the devices the grammar lacks, carried
+   from the accepted sample's extra.css (samples/create/extra.css, the chair's rulings of 2026-12-06), from the house's
+   tokens alone. Nothing rounded, no shadow, no colour written as a literal, no text under 14 px (12 on a phone).
+   @enforced-by tests/design/siteGrammarSheet.test.js (the arm "src/styles/createForms.css") */
+
+/* THE FRAME BOTH FORMS SHARE: the mode line is the sheet's first line, above the head: the crumb "Create", the dot,
+   then the two modes as chips in the one group "Generation mode". */
+.sg .cr-modes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: 0 0 var(--space-7);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
+.sg .cr-modes-group { display: flex; gap: 0; }
+
+/* THE CHOICE CHIP's face is the style the shared Button is handed (src/components/generate/crChip.js: the Button draws
+   by inline style); its rows are laid here. */
+.sg .cr-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+
+/* The two-voice line under the one gold action. */
+.sg .cr-after { margin: var(--space-3) 0 0; font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 16px; color: var(--oc-ink-body); }
+.sg .cr-body { display: flex; flex-direction: column; gap: var(--space-7); margin: 0 0 var(--space-7); }
+
+/* A SECTION OF THE FORM: the grammar's h2 over its help lines; Character's groups, each under the grammar's label. */
+.sg .cr-section { margin: 0 0 var(--space-8); }
+.sg .cr-section > h2 { margin-bottom: var(--space-2); }
+.sg .cr-section > .sg-help-line { margin: 0; }
+.sg .cr-section > .sg-help-line + :not(.sg-help-line) { margin-top: var(--space-5); }
+.sg .cr-group { margin: 0 0 var(--space-2); color: var(--oc-ink-strong); }
+.sg .cr-groupbox .cr-chips { margin-bottom: var(--space-4); }
