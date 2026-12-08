@@ -179,9 +179,63 @@ line | rule | 3 OF 30 CHAIRS HELD / Seat I · Ada · Seated MMXXVI / Seat IV · 
 This chair is held | rule | The Founders’ Covenant / 1. The Hall has 30 chairs… / 2. A founder has… / 3. A founder is
 shown… | rule | Request a chair / A letter may not… / Sign in to write a letter | The First Hundred line | painting.
 
+## THE CHAIR'S RULING ON THE HALL (received 2026-12-08 ~20:53 UTC; recorded whole, NOT BUILT)
+
+The First Hundred is ACCEPTED as built and proven (`2d19f7faa4`; the owner has its pictures).
+
+(B) THE OWNER'S DISPLAY LAW STANDS: held chairs only, never a hall of vacancies. The roadmap's board of thirty seats is NOT
+built, and neither ZERO-UNFILLED test moves (`tests/components/foundersHallPage.test.jsx`, `tests/lib/foundersHall.test.js`).
+BUILD THE RECOMMENDED FORM: under the counter line as it prints, a ruled list of the HELD chairs, one row a chair, in the
+words the plate prints today (the seat's numeral, the name, the seated line), each row opening the drawer exactly as its
+plate does (the same control to the keyboard and to a screen reader: run `tests/lint/uiA11yContract.walker.test.js` by name
+before and after); on the server's answer only; with no answer, no count and no list, as today. It replaces the plate grid
+and the fold "The roll, as a table". THAT FOLD'S WORDS ARE A CUT: list them for the owner, old beside new, wave 4, with the
+reason (the roll is now set as a ruled list): "The roll, as a table"; "Every held chair, in the order the Hall shows
+them."; the heads "Chair", "Founder", "Seated"; the cell word "Held"; the empty-value dash. New: none.
+
+(A) THE CLAUSES: accepted as proposed: the covenant's three sentences, the same words, an ordered list numbered by its own
+markers (figures: the Hall's pin holds); the rule of the page's own (`.sg .sg-prose ol`, as the grammar's `ul`, decimal) in
+a stylesheet of the page's own under `src/styles/`, with its arm in `tests/design/siteGrammarSheet.test.js`
+(`breaches(css, '.sg')` equals `[]`), named here when built.
+THE GROUND: THE FIRST FORM. The slab goes; the Hall keeps its FULL painting and takes NO wash (no `WASH_NAMES` entry, no
+`VIEW_GROUNDS` entry for `founders`); the words stand on one reading sheet of flat paper over it (square, no shadow, the
+grammar's measures: 666 px box, 552 px line). The Hall's grandeur is the full painting round the sheet. THE DARK
+ALTERNATIVE IS NOT BUILT; for the owner's choosing by looking: ONE picture at 1440 of the same page with the sheet and its
+text set in the Hall's dark ground by a mounted override NEVER committed to the product, beside the built one.
+
+PICTURES, ONE COMMIT, ITS SHA TO THE CHAIR AT ONCE: the Hall at 1440 and at 390, base beside tip: as it opens today (no
+chair held); and with a few chairs held by a fixture of the tests' own (the roll, and a row's drawer open); plus the one
+dark alternative. At most fourteen files. (The proof tool's local build has no backend, so the Hall prints no count there:
+the held-chairs pictures need the fixture mounted, e.g. the proof tool's configured build answering
+`list_founder_chairs_public`, or a route stub of that call in the picture tool; say which.)
+
+FOR THE OWNER, in STATE, two lines in a visitor's words: this page changes character more than any other rebuilt so far
+(a dark slab becomes a paper sheet over the painting).
+
+## RESUME PLAN FOR A SUCCESSOR (the Hall)
+
+1. Read this STATE whole; the brief's start file and seating prompt (the chair's record branch); the files of the Hall:
+   `FoundersHallPage.jsx`, `HallCovenant.jsx`, `ChairPlate.jsx`, `ChairDrawer.jsx`, `RequestChairLetter.jsx`,
+   `hallRegister.js` (under `src/components/founders/`), and every test that reads them (search; at least
+   `foundersHallPage.test.jsx`, `foundersHall.test.js`, `hallWordsPin.test.jsx`, `founderPurchasePathAbsent.test.jsx`,
+   `phoneChromeFloor.census` row `/founders` (files 13, floored 8, ruled 1, bare 0), `uiA11yContract.walker`,
+   `presumedThings.walker`, `observedShapeReaders.walker`, the door tables if one names a Hall file).
+2. Red first: a new `tests/design/foundersHallGrammar.test.jsx` (pattern: `firstHundredGrammar.test.jsx`): the root `.sg`
+   with one reading sheet; the head; the covenant an `ol` of three; held chairs as `ul.sg-roll` rows under the counter,
+   each row a button opening the drawer; no count and no list without an answer; no style of the page's own outside the
+   shared Button and the drawer. Plants as `tools/plants-first-hundred.sh`; a manifest entry (rationale, like the First
+   Hundred's). The Hall's pin (`hallWordsPin`) must stay green UNMOVED except for the ruled cut of the fold's words if
+   the pin's state prints them (it does not: the pin's state holds no chair, so the fold is absent; it stays unmoved).
+3. Build; pictures (`tools/pictures.mjs` extends with a fixture; at most 14 files; sha to the chair at once); proofs as
+   the First Hundred's (`offPaper.mjs` cannot read a page with no wash: say so and use `pageMeasures.mjs` contrast); the
+   proof tool base beside tip on the Hall, the First Hundred and the fixed set.
+4. Remove the Hall's pictures in the commit before the close; merge `lane/fourth-join-2026-12-06` (COMMON-REBUILD 11),
+   step 9, gates again, close `SITE-PAGE FOUNDERS BUILT <sha>`, one report to the chair.
+
 ## NEXT STEP
 
-WAIT for the chair's ruling on the Hall's form ((A) ground and (B) the tally), then build the Hall: red first, the recipe
-from step 4 (no wash name for the Hall unless ruled), pictures, proofs; then merge the join, step 9, gates again, close
-`SITE-PAGE FOUNDERS BUILT <sha>`. The First Hundred's pictures are removed in the commit before the close. Servers used:
-base e2e build on 4181, tip on 4182 (`proofPages.mjs build`, then `npx vite preview --outDir <work>/e2e --port N`).
+STOPPED by this seat at its context line (the chair's instruction for that case): the Hall is ruled and NOT built. The join
+is NOT yet merged into this lane (no Hall change exists to clash; a successor merges before its close). The First
+Hundred's pictures are removed in the commit before this close (the owner has them).
+
+SITE-PAGE FOUNDERS STOP <the Hall, ruled, not built>
