@@ -36,8 +36,22 @@ Also measured: the grown log on the phone (`.sf-door-panel--chat.sf-door-panel--
 
 STOPS: none holds. Not a scroll button; covered at every phone width measured; no door; the cure below changes no control's behaviour, no word, no order.
 
-## THE CURE (planned, not yet built at this push)
+## THE CURE (built, 2026-12-08T23:43Z)
 
-One declaration in `src/styles/surveyorChat.css`: the phone sheet's `bottom: 0` becomes `bottom: var(--sf-bottom-nav-h, 0px)`, the bar's own measured height (45 px at the three phone widths here, plus the safe-area inset on a device). The sheet moves up by exactly its overlap with the bar (45 px); the send glyph moves with it. Red first: one case in `e2e/phone-horizontal-overflow.spec.js`.
+- 56b307738: the measure and this STATE (pushed before any cure).
+- 21b4af651: the pictures ALONE, `p41-390x844-today.png` beside `p41-390x844-cured.png` (390x844, /create, composer open with text typed, device scale 2).
+- afe49603d: THE CURE, by explicit paths: `src/styles/surveyorChat.css` (the phone sheet's `bottom: 0` becomes `bottom: var(--sf-bottom-nav-h, 0px)`, with a five-line comment) and `e2e/phone-horizontal-overflow.spec.js` (one new describe, one case).
 
-Status: MEASURED, pushing before the cure.
+WHAT MOVED, FOR THE OWNER'S VETO: on a phone only (below 640 px), the Surveyor chat's sheet (the composer, and the grown log) moves up by the bottom bar's height, 45 px at 390x844, 360x640 and 430x932 (plus the safe-area inset on a device that has one), from under the bar to standing on its top edge (390x844: sheet box 0,762,320,82 to 0,717,320,82; send glyph 267,791 to 267,746). No control changes what it does, no word changes, the bar is untouched, nothing moves at 640 px and up (1440x900 re-read: the composer at 12,421,320,58 as before). One thing to know: with the phone's software keyboard up, the sheet's keyboard lift (`--sf-door-kbd-inset`) now adds to the bar's height, so on a device the sheet would sit about 45 px higher above the keyboard than before (not measurable in headless Chromium, which draws no keyboard).
+
+RE-MEASURE AT THE TIP (a `vite build` of afe49603d's tree, the same script): 28 routes x 3 phone widths x 3 states (rest, focused, typed) x 5 points: 420 of 420 points read the send control. The grown log sheet at 390x844, 360x640, 430x932: 5 of 5 each. 1440x900: unchanged, composer uncovered.
+
+RED FIRST, `phone layout: the Surveyor chat's send control takes its own tap at 390px > P41: the element at the send control's centre and inset corners is the send control`, run by name (`-g "P41"`, project chromium, through `sh scripts/gate-tail.sh`): at the base RED (centre, bottomLeft, bottomRight read `button "Gallery"`); at the tip GREEN (1 passed). Plant P41-1 (the sheet left 12 px under the bar, `calc(var(--sf-bottom-nav-h, 0px) - 12px)`): RED, bottomLeft and bottomRight read `button "Gallery"` while the centre read send; taken out, the file byte-identical to the cure.
+Note on running it here: the repository's `@playwright/test` wants a browser build this container lacks, so the case ran under a scratch config outside the tree that imports `playwright.config.js` unchanged and only adds `launchOptions.executablePath: /opt/pw-browsers/chromium`.
+
+GATES (T-2), each through `sh scripts/gate-tail.sh`: `tests/components/surveyorProposalCard.test.jsx`, `tests/components/surveyorDoor.test.jsx`, `tests/lint/bottomAnchoredChrome.walker.test.js`: 3 files, 71 tests, green. `eslint e2e/phone-horizontal-overflow.spec.js`: clean. No test file added, so the anchor and sovereignty walkers are not owed.
+
+COUNTS THAT MOVED: none. The phone sweep in `e2e/phone-horizontal-overflow.spec.js` runs anonymous and never draws the chat; its cases and figures are unchanged (one case added beside them). `bottomAnchoredChrome.walker` walks no CSS: LIFTED, EXEMPT, OPAQUE unchanged. Nothing re-recorded, no ceiling raised.
+FOR THE OWNER, NOT CHANGED (outside the manifest): `tests/lint/bottomAnchoredChrome.walker.test.js`'s doc comment still says the phone sheet sits at "bottom: 0, where the inset is 0px anyway"; it is now lifted over the bar. Also seen, not mine: at rest the phone composer is 320 px wide, not full width (`.sf-door-composer`'s width outranks the sheet's by order), and the tucked door tab shows as an empty slate box mid-left while the composer is open (both visible in either picture).
+
+SITE-DEFECTS E BUILT afe49603d
