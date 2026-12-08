@@ -611,3 +611,14 @@ painting's last two rows are partly transparent, so what lies behind them shows:
 wash's paper on the tip (which `.page-painted::before`-style flattening does not reach: it is main's own ::before).
 At 390 the paper starts 26 px down, below the header's 23.4, hence equal there. Nothing changed in the product.
 RECIPE AMENDED (step 8 of HOW A PAGE TAKES THE GROUND): the header strip is compared with what lies under it hidden.
+
+### UNIT 3: the manifest's entry for siteGrammarSheet.test.js
+
+`scripts/mutation-coverage-manifest.json`: one row after legalLinkInk's, `kind: mutation`, label `site-ground/S4 the
+site grammar's sheet breaks none of its laws`; `scripts/mutation-sweep.sh`: plant 169 (a `border-radius: 4px` rule
+appended to `src/styles/siteGrammar.css`, which joins MUTATED_FILES) with its `check_caught` naming the arm "breaks
+none of the sheet's laws". CONFIRMED: the plant run by hand: 2 red, 12 passed, exactly one FAIL line ending in the
+title; restored, sha256 2ceddd106a049c57 before = after, 14/14. RED FIRST: `tests/lint/mutationCoverageManifest.test.js`
+on 0b9df42f3: TOTALITY red, naming only `tests/design/siteGrammarSheet.test.js`; after: 10/10. The 26 files that read
+the manifest or the sweep: base 8 red, tip 7 red, the same seven (prose/edge-bundle freshness, past-EOF citations,
+the shipped corpus reading: none names a file of this lane).
