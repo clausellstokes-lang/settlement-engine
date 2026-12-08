@@ -136,7 +136,7 @@ export function reownDraftEditsToSave(get, set, { draftKey, saveId, revision }) 
   const draftFingerprint = pendingEditSourceFingerprint(draftContext);
   const saveKey = `save:${String(saveId)}`;
   const saveFingerprint = pendingEditSourceFingerprint({
-    ...draftContext, ownerKey: saveKey, saveId: String(saveId), revision,
+    ...draftContext, ownerKey: saveKey, revision,
   });
   const next = queue.map((intent) => {
     if (!moving.has(intent)) return intent;
