@@ -1,5 +1,5 @@
 diff --git a/src/components/PricingPage.jsx b/src/components/PricingPage.jsx
-index 86355a991..3ae08eefb 100644
+index 86355a991..4b72059ea 100644
 --- a/src/components/PricingPage.jsx
 +++ b/src/components/PricingPage.jsx
 @@ -34,50 +34,30 @@ import { tp } from '../copy/pricingPage.js';
@@ -62,6 +62,15 @@ index 86355a991..3ae08eefb 100644
    const isElevated = useStore(s => s.isElevated());
    const authTier   = useStore(s => s.auth.tier);
    const isFounder  = useStore(s => s.auth.isFounder);
+@@ -240,7 +220,7 @@ export default function PricingPage({ onNavigate }) {
+       // can no longer elect Founder as the page's loud conversion action, and
+       // FounderCharterBand's supabase-configured disable no longer applies to a
+       // link. The letterbox is not rendered inline here on purpose — that would
+-      // drag components/founders/* and lib/foundersHall.js into the pricing
++      // drag components/founders/ and lib/foundersHall.js into the pricing
+       // chunk, and the Hall is deliberately lazy (J-TC22-4).
+       return {
+         label: isFounder ? 'Founder active' : t('pricing.tiers.founder.cta'),
 @@ -257,293 +237,129 @@ export default function PricingPage({ onNavigate }) {
      };
    }
@@ -472,7 +481,7 @@ index 86355a991..3ae08eefb 100644
    );
  }
 diff --git a/src/components/pricing/PricingBands.jsx b/src/components/pricing/PricingBands.jsx
-index 1178b0c40..76975b2cf 100644
+index 1178b0c40..b94e51b36 100644
 --- a/src/components/pricing/PricingBands.jsx
 +++ b/src/components/pricing/PricingBands.jsx
 @@ -1,45 +1,38 @@
@@ -531,11 +540,11 @@ index 1178b0c40..76975b2cf 100644
  // closed thing wears the two words beside its name while its door is closed.
  import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
  import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
-+import { PlanLines } from './PricingTierCards.jsx';
++import { PlanLines, PlanTagline } from './PricingTierCards.jsx';
  
  /** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. */
  export const CLOSED_LADDER_ROWS = Object.freeze({
-@@ -67,148 +60,191 @@ const faqAnswerShown = (answer) => Object.entries(CLOSED_FAQ_SENTENCES).reduce(
+@@ -67,148 +60,192 @@ const faqAnswerShown = (answer) => Object.entries(CLOSED_FAQ_SENTENCES).reduce(
    answer,
  );
  
@@ -688,12 +697,13 @@ index 1178b0c40..76975b2cf 100644
 +        <tbody>
 +          <tr className="pr-price-row pr-stack">
 +            <td className="pr-label" aria-hidden="true" />
-+            {plans.map(({ tier }) => {
++            {plans.map(({ tier, audienceLine }) => {
 +              const { label, sub } = tierPriceSlot(tier.key);
 +              const name = getTierDisplayName(tier.legacyKey) || t(`pricing.tiers.${tier.key}.name`);
 +              return (
 +                <td key={tier.key}>
 +                  <span id={`tier-${tier.key}-name`} className="pr-name">{name}</span>{' '}
++                  <PlanTagline tierKey={tier.key} audienceLine={audienceLine} simulationVariant={simulationVariant} />
 +                  <span className="pr-price">{label}</span>
 +                  {sub && <> <span className="pr-per">{sub}</span></>}
 +                </td>
@@ -710,7 +720,7 @@ index 1178b0c40..76975b2cf 100644
 +            <td className="pr-label" aria-hidden="true" />
 +            {plans.map((p) => (
 +              <td key={p.tier.key}>
-+                <PlanLines tierKey={p.tier.key} audienceLine={p.audienceLine} simulationVariant={simulationVariant} />
++                <PlanLines tierKey={p.tier.key} simulationVariant={simulationVariant} />
 +              </td>
 +            ))}
 +          </tr>
@@ -848,7 +858,7 @@ index 1178b0c40..76975b2cf 100644
    const anchor = getCreditAnchor();
    const narrativeCosts = Object.fromEntries(
      Object.keys(getActiveAiCosts()).map((feature) => [
-@@ -232,174 +268,62 @@ export function TaskMenu({ livePricing = null }) {
+@@ -232,174 +269,62 @@ export function TaskMenu({ livePricing = null }) {
      return { persona: w.persona, detail, credits, approx: approxDollarsForCredits(credits) };
    });
    return (
@@ -1067,7 +1077,7 @@ index 1178b0c40..76975b2cf 100644
    );
  }
 diff --git a/src/components/pricing/PricingTierCards.jsx b/src/components/pricing/PricingTierCards.jsx
-index 2ea7bc7aa..1265e550b 100644
+index 2ea7bc7aa..3aa278576 100644
 --- a/src/components/pricing/PricingTierCards.jsx
 +++ b/src/components/pricing/PricingTierCards.jsx
 @@ -1,22 +1,18 @@
@@ -1103,7 +1113,7 @@ index 2ea7bc7aa..1265e550b 100644
  import Button from '../primitives/Button.jsx';
  import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
  // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a selling line that
-@@ -24,317 +20,74 @@ import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/Availa
+@@ -24,317 +20,78 @@ import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/Availa
  import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
  import { closedDoorsOf } from './closedLines.js';
  
@@ -1145,17 +1155,33 @@ index 2ea7bc7aa..1265e550b 100644
 -      <span>{children}<LineMark line={children} /></span>
 -    </li>
 -  );
--}
--
++/**
++ * The card lines (by their index in the copy's feature list) whose fact another row or line of the
++ * page now states, so they went with the cards. Every other line stays in its plan's column.
++ * STATE (site-pages/pricing) table 3(a) names, for each, the row or line that states it.
++ */
++export const STATED_ELSEWHERE = Object.freeze({
++  base: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 3, 5, 6] }),
++  variant: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 5, 7, 8] }),
++});
++
++/** A plan's card lines that nothing else on the page states (variant-aware, as the cards read them). */
++export function unstatedLines(tierKey, simulationVariant) {
++  const variantFeatures = simulationVariant ? tx(`pricing.variant.tiers.${tierKey}.features`) : null;
++  const useVariant = Array.isArray(variantFeatures) && variantFeatures.length > 0;
++  const features = useVariant ? variantFeatures : (tx(`pricing.tiers.${tierKey}.features`) || []);
++  const stated = STATED_ELSEWHERE[useVariant ? 'variant' : 'base'][tierKey] || [];
++  return features.filter((_, i) => !stated.includes(i));
+ }
+ 
  /**
 - * `ctaDisabled` (LD-6 item 2, the hydration gate): a caller-supplied hard block
 - * on the CTA that is NOT an in-flight checkout. It exists because `loading`
 - * swaps the label to "Redirecting…", which would be a lie while the auth store
 - * is merely hydrating — the button must stay disabled UNDER ITS OWN LABEL.
 - * Defaults false, so every existing caller is byte-identical in behaviour.
-+ * The card lines (by their index in the copy's feature list) whose fact another row or line of the
-+ * page now states, so they went with the cards. Every other line stays in its plan's column.
-+ * STATE (site-pages/pricing) table 3(a) names, for each, the row or line that states it.
++ * One plan's tagline, under its name in the plan table's head (the chair's ruling on 3(a)): for a visitor of a
++ * known kind the audience line stands in its place, exactly as the card read it.
   */
 -export function TierCard({ tier, ctaLabel, ctaKind, isPrimaryCta, onCta, loading, ctaDisabled = false, emphasised, founderSeatsRemaining, audienceLine, simulationVariant }) {
 -  const mobile = useIsMobile();
@@ -1192,25 +1218,16 @@ index 2ea7bc7aa..1265e550b 100644
 -
 -  const headingId = `tier-${tier.key}-name`;
 -  const recommendedId = `tier-${tier.key}-recommended`;
-+export const STATED_ELSEWHERE = Object.freeze({
-+  base: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 3, 5, 6] }),
-+  variant: Object.freeze({ wanderer: [0, 1, 3, 4], cartographer: [0, 5, 7, 8] }),
-+});
-+
-+/** A plan's card lines that nothing else on the page states (variant-aware, as the cards read them). */
-+export function unstatedLines(tierKey, simulationVariant) {
-+  const variantFeatures = simulationVariant ? tx(`pricing.variant.tiers.${tierKey}.features`) : null;
-+  const useVariant = Array.isArray(variantFeatures) && variantFeatures.length > 0;
-+  const features = useVariant ? variantFeatures : (tx(`pricing.tiers.${tierKey}.features`) || []);
-+  const stated = STATED_ELSEWHERE[useVariant ? 'variant' : 'base'][tierKey] || [];
-+  return features.filter((_, i) => !stated.includes(i));
-+}
- 
-+/** One plan's kept words in its column: its tagline (or audience line), then its unstated lines. */
-+export function PlanLines({ tierKey, audienceLine, simulationVariant }) {
++export function PlanTagline({ tierKey, audienceLine, simulationVariant }) {
 +  const variantTagline = simulationVariant ? t(`pricing.variant.tiers.${tierKey}.tagline`) : null;
 +  const tagline = audienceLine || variantTagline || t(`pricing.tiers.${tierKey}.tagline`);
++  return <span className="pr-standing">{tagline}<LineMark line={tagline} /></span>;
++}
+ 
++/** One plan's card lines that nothing else on the page states, in its column (the chair's ruling on 3(a)). */
++export function PlanLines({ tierKey, simulationVariant }) {
 +  const lines = unstatedLines(tierKey, simulationVariant);
++  if (lines.length === 0) return null;
    return (
 -    <article
 -      aria-labelledby={headingId}
@@ -1298,13 +1315,7 @@ index 2ea7bc7aa..1265e550b 100644
 -          {leadFeature}
 -          <LineMark line={leadFeature} />
 -        </p>
-+    <>
-+      <p className="pr-standing">{tagline}<LineMark line={tagline} /></p>
-+      {lines.length > 0 && (
-+        <ul className="pr-also">
-+          {lines.map((line) => <li key={line}>{line}<LineMark line={line} /></li>)}
-+        </ul>
-       )}
+-      )}
 -
 -      {tier.key === 'founder' && (
 -        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -1376,7 +1387,9 @@ index 2ea7bc7aa..1265e550b 100644
 -        );
 -      })()}
 -    </article>
-+    </>
++    <ul className="pr-also">
++      {lines.map((line) => <li key={line}>{line}<LineMark line={line} /></li>)}
++    </ul>
    );
  }
  
@@ -1497,7 +1510,7 @@ index 6b1676654..080f89b4f 100644
  const DEFAULT_BG = 'create';
 diff --git a/src/styles/pricingPage.css b/src/styles/pricingPage.css
 new file mode 100644
-index 000000000..e68c17556
+index 000000000..3b640a161
 --- /dev/null
 +++ b/src/styles/pricingPage.css
 @@ -0,0 +1,80 @@
@@ -1577,7 +1590,7 @@ index 000000000..e68c17556
 +/* F. The product's own states and lines (not drawn by the fragment). */
 +.sg .pr-name { display: block; margin: 0 0 var(--space-1, 4px); font-family: 'Lora', Georgia, serif; font-size: 16px; font-weight: 600; color: var(--oc-ink-strong); }
 +.sg .pr-lines td { vertical-align: top; padding-bottom: var(--space-5, 20px); }
-+.sg .pr-lines .pr-standing { display: block; margin: 0 0 var(--space-2, 8px); }
++.sg .pr-price-row .pr-standing { display: block; margin: 0 0 var(--space-2, 8px); }
 +.sg .pr-also { margin: 0; padding-left: 1.1em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }
 +.sg .pr-also li { margin: 0 0 var(--space-1, 4px); }
 +.sg .pr-riders { max-width: 28.75rem; }
@@ -1598,6 +1611,159 @@ index 000000000..b3013c731
 +  .page-wash[data-wash="pricing"] { --wash-dt: 90px; --wash-db: 138px;
 +    --wash-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22l%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22186%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22r%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22-201%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22t%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%2290%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22b%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%22-138%22%3E%3Cstop%20offset%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3Cmask%20id%3D%22x%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22186%22%20height%3D%22100%25%22%20fill%3D%22url(%23l)%22%2F%3E%3Csvg%20x%3D%22100%25%22%20overflow%3D%22visible%22%3E%3Crect%20x%3D%22-201%22%20width%3D%22201%22%20height%3D%22100%25%22%20fill%3D%22url(%23r)%22%2F%3E%3C%2Fsvg%3E%3C%2Fmask%3E%3Cmask%20id%3D%22y%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22100%25%22%20height%3D%2290%22%20fill%3D%22url(%23t)%22%2F%3E%3Csvg%20y%3D%22100%25%22%20overflow%3D%22visible%22%3E%3Crect%20y%3D%22-138%22%20width%3D%22100%25%22%20height%3D%22138%22%20fill%3D%22url(%23b)%22%2F%3E%3C%2Fsvg%3E%3C%2Fmask%3E%3Cfilter%20id%3D%22f%22%20filterUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.00274%200.00285%22%20numOctaves%3D%222%22%20seed%3D%2295294%22%20result%3D%22n%22%2F%3E%3CfeComposite%20in%3D%22SourceGraphic%22%20in2%3D%22SourceGraphic%22%20operator%3D%22arithmetic%22%20k1%3D%22-4%22%20k2%3D%224%22%20k3%3D%220%22%20k4%3D%220%22%20result%3D%22e%22%2F%3E%3CfeComposite%20in%3D%22e%22%20in2%3D%22n%22%20operator%3D%22arithmetic%22%20k1%3D%221%22%20k2%3D%22-0.5%22%20k3%3D%220%22%20k4%3D%220.5%22%20result%3D%22q%22%2F%3E%3CfeComposite%20in%3D%22SourceGraphic%22%20in2%3D%22q%22%20operator%3D%22arithmetic%22%20k1%3D%220%22%20k2%3D%221.7000%22%20k3%3D%224.2500%22%20k4%3D%22-2.4750%22%20result%3D%22m%22%2F%3E%3CfeFlood%20flood-color%3D%22%23fff%22%2F%3E%3CfeComposite%20in2%3D%22m%22%20operator%3D%22in%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20filter%3D%22url(%23f)%22%3E%3Cg%20mask%3D%22url(%23y)%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23fff%22%20mask%3D%22url(%23x)%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"); --wash-phone-pos: 18% 0%; }
 +}
+diff --git a/tests/components/buttonLaunchSkin.test.jsx b/tests/components/buttonLaunchSkin.test.jsx
+index a7ce17f29..567d20840 100644
+--- a/tests/components/buttonLaunchSkin.test.jsx
++++ b/tests/components/buttonLaunchSkin.test.jsx
+@@ -18,7 +18,7 @@ import { describe, it, expect, afterEach, beforeAll } from 'vitest';
+ import { render, cleanup, screen } from '@testing-library/react';
+ import Button from '../../src/components/primitives/Button.jsx';
+ import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../../src/components/primitives/AvailableAtLaunchPill.jsx';
+-import { PackTile } from '../../src/components/pricing/PricingTierCards.jsx';
++import { PackRow } from '../../src/components/pricing/PricingTierCards.jsx';
+ import { CARD, INK, launchSkin } from '../../src/components/theme.js';
+ 
+ beforeAll(() => {
+@@ -70,14 +70,19 @@ describe('the Button primitive and the launch skin', () => {
+ 
+   it('a locked credit-pack tile gives its parchment inks to the skin (the price shimmers, the rest is gold)', () => {
+     const pack = { key: 'starter', credits: 25, price: '$4.99', perCredit: '$0.20', discount: null, tier: 'starter' };
+-    render(<PackTile pack={pack} onBuy={() => {}} loading={false} emphasised={false} />);
++    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the tile is now a row of the packs' ruled table (PackRow); its
++    // locked control is the row's buy button, whose words ARE the price. The price shimmers as the button's own
++    // text (the skin clips its gold gradient to the button's direct text node); the rest of the control (the pill)
++    // keeps the skin's gold. The per-credit figure has left the control: it is the row's "each" cell.
++    render(<table><tbody><PackRow pack={pack} onBuy={() => {}} loading={false} /></tbody></table>);
+     const tile = screen.getByRole('button', { name: new RegExp(AVAILABLE_AT_LAUNCH) });
+     expect(skinned(tile)).toBe(true);
+-    const price = tile.querySelector('[data-testid="pack-price"]');
+-    const per = tile.querySelector('[data-testid="pack-per-credit"]');
+-    expect(cssBackground(price.style.backgroundImage)).toBe(SHIMMER());
+-    expect(price.style.color).toBe('transparent');
+-    expect(per.style.color.toLowerCase()).toBe(cssColor(launchSkin.ink).toLowerCase());
++    const priceText = [...tile.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('');
++    expect(priceText).toBe(pack.price);
++    expect(cssBackground(tile.style.backgroundImage)).toBe(LAYERS());
++    expect(tile.style.color).toBe('transparent');
++    const inked = [...tile.querySelectorAll('*')].filter((el) => !el.closest('[data-launch-pill]') && el.style.color && el.style.color !== 'transparent');
++    expect(inked.map((el) => el.style.color.toLowerCase()).filter((c) => c !== cssColor(launchSkin.ink).toLowerCase())).toEqual([]);
+   });
+ 
+   it('variant="launch" wears the skin without the pill (the AI pass button), and a disabled one dims nothing', () => {
+diff --git a/tests/components/launchLock.pricing.test.jsx b/tests/components/launchLock.pricing.test.jsx
+index d6676faca..2f4ca5c87 100644
+--- a/tests/components/launchLock.pricing.test.jsx
++++ b/tests/components/launchLock.pricing.test.jsx
+@@ -164,7 +164,10 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
+     const section = container.querySelector('section[aria-labelledby="comparison-heading"]');
+     expect(section, 'the comparison section did not render').toBeTruthy();
+     /** Every value cell in the ladder, with its rendered words. */
+-    const cells = [...section.querySelectorAll('td')];
++    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the ladder now shares one table with the plans' head rows (names
++    // and prices, the buttons, the kept lines) and the service note; those are not ladder cells (the price slot's
++    // lock is the price-slot census's), so the scan reads the ladder's own rows only.
++    const cells = [...section.querySelectorAll('tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td')];
+     expect(cells.length, 'the ladder rendered no cells: the scan broke').toBeGreaterThanOrEqual(12);
+ 
+     const priced = cells.filter((td) => /[$£€]/.test(td.textContent || ''));
+diff --git a/tests/components/sellingDoors.test.jsx b/tests/components/sellingDoors.test.jsx
+index a6c6112ae..7a6654b6e 100644
+--- a/tests/components/sellingDoors.test.jsx
++++ b/tests/components/sellingDoors.test.jsx
+@@ -34,7 +34,7 @@ import { getPublicTiers } from '../../src/config/pricing.js';
+ import { tx, t } from '../../src/copy/index.js';
+ import { tl } from '../../src/copy/landing.js';
+ import { tp } from '../../src/copy/pricingPage.js';
+-import { TierCard } from '../../src/components/pricing/PricingTierCards.jsx';
++import { PlanLines, PlanTagline } from '../../src/components/pricing/PricingTierCards.jsx';
+ import { ComparisonTable, TaskMenu, PricingFaq, CLOSED_LADDER_ROWS, CLOSED_TASKS, CLOSED_FAQ_SENTENCES } from '../../src/components/pricing/PricingBands.jsx';
+ import { FREE_SAVE_LIMIT } from '../../src/config/tierFacts.js';
+ import { RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
+@@ -72,32 +72,33 @@ describe('closedLines: the map follows the copy', () => {
+ });
+ 
+ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
++  // RE-POINTED (SITE-PAGE PRICING 3, layout L): the cards are gone; a card's pitch line now stands under the plan's
++  // name in the plan table's head (PlanTagline) and the bullets nothing else states stand in its column (PlanLines).
++  // The bullets the ladder now states ("Advance time and run the region for years", "Custom content", and in the
++  // variant "Advance time and the region runs for years") are printed by the ladder's rows, marked there: rows 37/38.
++  const Plan = (props) => <><PlanTagline tierKey="cartographer" {...props} /><PlanLines tierKey="cartographer" {...props} /></>;
+   test('door closed: every closed bullet and pitch line wears the mark; the open ones do not', () => {
+-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} />);
++    render(<Plan />);
+     expect(markedLines()).toEqual([
+-      'Advance time and run the region for years',
+       'The self-ending war layer + the living pantheon',
+-      'Custom content',
+     ]);
+     expect(screen.getByText('Import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
+     cleanup();
+-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} simulationVariant />);
++    render(<Plan simulationVariant />);
+     expect(markedLines()).toEqual([
+       'Generate a town in seconds, then run the region for years.',
+-      'Advance time and the region runs for years',
+       'The self-ending war layer: sieges, coalitions, conquest',
+       'The living pantheon: deities contest converts and rise',
+       'A chronicle that writes itself',
+-      'Custom content',
+     ]);
+     cleanup();
+-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} audienceLine={t('pricingPitch.cartographer.lineNew')} />);
++    render(<Plan audienceLine={t('pricingPitch.cartographer.lineNew')} />);
+     expect(markedLines()[0]).toBe(t('pricingPitch.cartographer.lineNew'));
+   });
+ 
+   test('doors opened by the double: no mark, every line as it reads', () => {
+     ALL_OPEN();
+-    render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} simulationVariant />);
++    render(<Plan simulationVariant />);
+     expect(marks()).toEqual([]);
+     expect(screen.getByText('A chronicle that writes itself')).toBeTruthy();
+   });
+@@ -106,8 +107,13 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
+ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx)', () => {
+   const labelled = (ids) => ids.map((id) => tp(`band4.rows.${id}`));
+   test('door closed: the three rows and the two tasks wear the mark', () => {
++    // RE-POINTED (SITE-PAGE PRICING 3, layout L): the plan table now also hosts the service line under the
++    // Simulation group (row 36's line, moved there; its mark is held by row 36's test), so the rows are read
++    // without that note. "custom-content" and "living-realm" also state two former card bullets (rows 33/35).
+     render(<ComparisonTable />);
+-    expect(markedLines()).toEqual(labelled(['custom-content', 'living-realm', 'map-chains']));
++    const rowsOnly = document.createElement('div');
++    document.querySelectorAll('table tr:not(.pr-note)').forEach((tr) => rowsOnly.appendChild(tr.cloneNode(true)));
++    expect(markedLines(rowsOnly)).toEqual(labelled(['custom-content', 'living-realm', 'map-chains']));
+     expect(Object.keys(CLOSED_LADDER_ROWS).sort()).toEqual(['custom-content', 'living-realm', 'map-chains']);
+     cleanup();
+     render(<TaskMenu />);
+diff --git a/tests/components/sellingDoorsPricingPage.test.jsx b/tests/components/sellingDoorsPricingPage.test.jsx
+index 5f66a7f16..3157bcdca 100644
+--- a/tests/components/sellingDoorsPricingPage.test.jsx
++++ b/tests/components/sellingDoorsPricingPage.test.jsx
+@@ -43,7 +43,9 @@ import { tp } from '../../src/copy/pricingPage.js';
+ 
+ const WORDS = 'Under development';
+ /** The element whose own text begins with the given line. */
+-const lineOf = (text) => [...document.querySelectorAll('p')].find((p) => (p.textContent || '').startsWith(text));
++// RE-POINTED (SITE-PAGE PRICING 3, layout L): the service line now stands in the plan table, as the note row under
++// the Simulation group (`tr.pr-note td`), not in a paragraph; the subtitle is still a paragraph (the deck).
++const lineOf = (text) => [...document.querySelectorAll('p, tr.pr-note td')].find((p) => (p.textContent || '').startsWith(text));
+ 
+ beforeEach(() => { H.open = null; });
+ afterEach(() => { cleanup(); });
+diff --git a/tests/design/deepCraftKillList.test.js b/tests/design/deepCraftKillList.test.js
+index 3c5e71d80..3eba06663 100644
+--- a/tests/design/deepCraftKillList.test.js
++++ b/tests/design/deepCraftKillList.test.js
+@@ -302,7 +302,7 @@ const CEILINGS = Object.freeze({
+   rgbaLiterals: 157,    // off-palette translucent washes — ink tones come from the ramp
+                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
+                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
+-  tintedCallouts: 160,  // the tinted callout box — replaced by rubric-headed clerk's notes
++  tintedCallouts: 157,  // (SITE-PAGE PRICING 3, layout L: 160 -> 157, the cards and the one-time band) the tinted callout box — replaced by rubric-headed clerk's notes
+ });
+ 
+ const PATTERNS = Object.freeze({
 diff --git a/tests/design/pricingGround.test.jsx b/tests/design/pricingGround.test.jsx
 new file mode 100644
 index 000000000..b017d2105

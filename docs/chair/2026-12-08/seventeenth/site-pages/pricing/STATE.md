@@ -1,4 +1,4 @@
-SITE-PAGE PRICING 2 STOP <Pricing, L (the layout) composed but NOT committed to the product: 20 pins to re-cast; the work is `wip-L.patch`> (first seat: STOP <part 0>) — base `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (the join's tip, `lane/fourth-join-2026-12-06`)
+SITE-PAGE PRICING 3 STOP <(b), pins: 9 of 19 cured in wip-L.patch, 10 left; pictures pushed 51f02abe8> | SITE-PAGE PRICING 2 STOP <Pricing, L (the layout) composed but NOT committed to the product: 20 pins to re-cast; the work is `wip-L.patch`> (first seat: STOP <part 0>) — base `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (the join's tip, `lane/fourth-join-2026-12-06`)
 
 # SITE-PAGE PRICING: STATE
 
@@ -313,3 +313,54 @@ Figures seen on the way (for (f), not yet the measures): page height at 1440, ba
 (~4950); at 390, base 5857, patch 6032, sample 6.7 screens (~5650). In the pictures the taglines stand in the plan table's
 third row (the patch's place); the chair's ruling moves them under each plan's name in the head: done in (c).
 The patch is NOT applied to the committed tree (reverted after the build; `git apply` reproduces it).
+
+## (b) THE PINS (2026-12-08T21:25Z): 9 OF 19 CURED, IN `wip-L.patch` (RE-SAVED BY THIS SEAT; NOT LANDED)
+
+With the predecessor's patch applied, the pin list (the 34 files of part 0 (d), the 19, `pricingGround` and `siteGrammarSheet`)
+ran 19 red, not 21: `copyRawKeyRender` and `featureErrorBoundary` no longer fail (CONFIRMED, verbose run). After this seat's
+cures: 10 red, 354 green of 364 (CONFIRMED). The patch now also holds THE TAGLINE MOVE (the chair's ruling): `PlanLines` split
+into `PlanTagline` (the tagline, or the audience line for a known visitor, under the plan's name in the table's price row,
+the head) and `PlanLines` (the kept lines only, in the `pr-lines` row); CSS `.pr-price-row .pr-standing`. The patch's
+long dashes (78; the predecessor's 71) are the repository's own lines carried in the diff, none written by this seat.
+
+| Pin | Guaranteed | Guarantees now (same sentence) | What moved |
+|---|---|---|---|
+| `sellingDoors` row 33/35, closed | every closed bullet and pitch line wears the mark; the open ones do not | the same | host `TierCard` -> `PlanTagline` + `PlanLines` (cartographer). The bullets the ladder now states ("Advance time and run the region for years", "Custom content"; variant "Advance time and the region runs for years") are printed and marked by ladder rows (row 37/38's list). Marked lines: default 3 -> 1 (war layer), variant 6 -> 4 (tagline, war, pantheon, chronicle); audience line still first |
+| `sellingDoors` row 33/35, open | no mark, every line as it reads | the same | the same host |
+| `sellingDoors` rows 37/38, closed | the three rows and the two tasks wear the mark | the same | the plan table now also hosts row 36's service line (`tr.pr-note`); the rows are read without it. Rows marked: 3 -> 3 |
+| `sellingDoorsPricingPage` row 36 (both) | each line ends with the two words / no mark when open | the same | `lineOf` reads `p, tr.pr-note td` (the service line's host: a paragraph -> the note row) |
+| `launchLock.pricing` ladder cells | the ladder marks its priced cells and only its priced cells | the same | the scan reads the ladder's own rows (`tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td`); priced cells 1 -> 1 (the bundle) |
+| `buttonLaunchSkin` locked pack | a locked credit-pack tile gives its parchment inks to the skin (the price shimmers, the rest is gold) | the same | host `PackTile` -> `PackRow`'s buy button, whose own text IS the price (the skin clips its shimmer to it); the rest of the control (the pill) keeps the skin's gold. FOR THE READER: the per-credit figure has LEFT the control (the row's "each" cell, the page's text ink, as the sample draws it) |
+| `invitationOnlyTiers.census` | PricingPage filters its row by the shared predicate | the same, TEST UNCHANGED | cured in the product: a comment's `components/founders/*` opened a block comment for the census's stripper and hid the call; the comment now reads `components/founders/` |
+| `deepCraftKillList` tintedCallouts | a ceiling that may only fall | the same | CEILING LOWERED 160 -> 157 (base 160, tip 157, -3) in the layout's commit |
+
+Door sites (`doorSites.walker`): GREEN with the patch; its count before and after NOT YET SAID (left).
+
+LEFT, 10 reds, each with its cure:
+- `publicChromeFloor.census` (3 arms): the three Pricing files ARE the whole prose-floor roster (PricingPage 9, PricingBands 12,
+  PricingTierCards 3 floored); with the layout they carry 0 (every size is now in `pricingPage.css` under `.sg`), so the roster
+  rows fall and the anti-vacuity floor (">= 20" judged, roster ">= 3") cannot hold. A FLOOR THAT MOVES: for the owner's signing,
+  old beside new, or re-point the prose arm to the page's stylesheet (no font-size in it below the phone prose floor). The
+  chrome roster rows for the same files also fall (its diff shows PricingPage's row). Not decided: the chair's or the owner's.
+- `launchPillHostWrap.walker` (2): WRAPS and OTHER_HOSTS by name: PackTile/TierCard gone, PlanButton (PricingBands) and
+  PackRow (PricingTierCards) new; both wrap (`flexWrap: 'wrap'` while locked).
+- `premiumGateSingleSource`: delete the EXEMPTIONS row of the file that no longer spells a raw premium comparison (a fall).
+- `pricingPageBands` (3): "same-engine missing" (re-cast: the walker skips `LADDER_ROWS_NOT_PRINTED`, the ruled cut); "says
+  where Surveyor went" (the note is cut by ruling: re-cast or retire with its ruling named); "tier-row cards: CTA last" (no cards:
+  re-point to the action row: each plan's button stands in the row after its name and price).
+- `pricingPageVariant` flag OFF "unlimited saves": now the ladder's "Library saves" cell ("unlimited"): re-point to that cell.
+
+## RESUME PLAN (SITE-PAGE PRICING 4 starts here)
+
+1. `git apply docs/chair/2026-12-08/seventeenth/site-pages/pricing/wip-L.patch`; run the pin list by name (part 0 (d), the
+   19, `tests/design/pricingGround.test.jsx`, `tests/design/siteGrammarSheet.test.js`): expect 10 red, the LEFT list above.
+2. Cure the 10 (the publicChromeFloor one may need a ruling first); say `doorSites.walker`'s count before and after; add the
+   manifest rows (`scripts/mutation-coverage-manifest.json`) and the plants for the red-first arms.
+3. (c) Land L and the re-casts in ONE push, separate commits; then the view on the wash (`pricing` is listed by the patch:
+   `WASH_NAMES` + `VIEW_GROUNDS.pricing`); say the phone position kept.
+4. (d) W1 (the row "Narrative credits every month" from `TIERS.cartographer.monthlyCredits`, the card line going with it), W2.
+5. (e) the proofs; (f) the measures (the patch's page: 1440 5142 px against the sample's ~4950, +4%; 390 6032 against ~5650,
+   +7%: within the tenth, to be measured properly), the merge of the join, the pictures removed, close.
+   Before any push, revert the patch from the tree (`git apply -R`): the push hook gates the working tree.
+
+SITE-PAGE PRICING 3 STOP <(b), pins: 9 of 19 cured in the patch, 10 left>
