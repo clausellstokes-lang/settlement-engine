@@ -180,6 +180,20 @@ drop list and the no-match line as ruled lines under the field, a notice for non
    in the same push as the hub (their bodies each in their own push after). The door page's line itself unchanged.
    Accepted?
 
+## THE CHAIR'S RULING ON THE GROUND (its message, 2026-12-08 20:38 UTC; answers QUESTION 3)
+
+The ground's table is keyed by view and `compendium` renders the custom door pages too, which must stay to the pixel.
+RULED: the ground's lane builds a scoped listing (a view's entry names its pages; any other page keeps today's ground).
+Neither `resolveViewBackground` nor `src/App.jsx` is this lane's. UNTIL the chair sends the join's sha: (i) build the
+composition; (ii) list `compendium` WHOLE in ONE COMMIT OF ITS OWN whose message says TEMPORARY, take the pictures on
+it and send their sha; (iii) NO long proofs on that tree. WHEN the sha comes: merge the join, replace the temporary
+line by the scoped form (`compendium: { pages: { hub, section, entry } }` or what the ground lane's STATE names under
+"HOW A VIEW LISTS ITS PAGES"), then the proofs.
+Answered to the chair (its point 5): custom content is reached ONLY by the section address `/compendium/custom`
+(routes.js:185, `params.section === 'custom'`); its sub-state is the query `?cat=<key>` on it; the old
+`/compendium?mode=custom` and `?cat=<key>` redirect there (`legacyCompendiumTarget`; EventComposerDeityField.jsx:116).
+No entry address, no store-only page. Hub = no params; section = `params.section`; entry = `params.entry`.
+
 ## THE REDS ON THE BASE THAT ARE NOT THIS LANE'S (not chased)
 
 `presumedThings.walker` (one row of Privacy; the joiner re-keys it); `phoneChromeFloor` (rows waiting on the owner's
