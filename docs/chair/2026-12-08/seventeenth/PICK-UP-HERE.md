@@ -184,8 +184,11 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
   has the plants and part 2; REBUILD-GUARD 2 counts sizes and hues); VEIL-FIND 1, DOORS CHECK 1, DOORS CHECK 2
   (each closes with its words and NOT READ rows: a successor is seated from each close); JOINER 9 (its runs end,
   the reds by name, then JOINER 10).
-- OWED WHEN WORDS-BUILD B CLOSES: its tip, by message, to SITE-GROUND 2 (session above), who waits for it before
-  it touches a legal file.
+- WORDS-BUILD B CLOSED `BUILT 7e8993ff8f` (T-35); its tip went to SITE-GROUND 2. Its one stop row (the Guide's
+  P1s2) is ruled and waits for the words lanes' amend round. NOT YET READ BY A READER: the words lanes' reader is
+  seated when A2 and C2 close.
+- DOORS CHECK 1 CLOSED `DC1 AMEND` (T-35): five units for DOORS 19; three things are the owner's (the map's
+  address, tabled; a Terms sentence; the refusal to delete a town with a paused advance).
 
 ### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
 
@@ -203,6 +206,7 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-GROUND 2 | `prompts/START-SITE-GROUND-1.txt`, with its seating prompt; the legal rows by message (the chair's private file, parts 18c and 18d) | SEATED 18:06 UTC (T-34) | `lane/site-ground-2026-12-08` at 27c7849f4e |
 | REBUILD-GUARD 3 | `prompts/START-REBUILD-GUARD-1.txt`, with its seating prompt | SEATED 18:09 UTC (T-34) | `lane/rebuild-guard-2026-12-08` at 1d81836a5d |
 | JOINER 10 | `prompts/START-JOINER-9.txt`, with its seating prompt and JOINER 9's STATE | when JOINER 9 closes (T-34) | `lane/fourth-join-2026-12-06` at its tip; first merge D-debts (3) at 42626583b7 |
+| DOORS 19 (the cures of the doors' first reader) | `prompts/START-DOORS-19.txt`; the steps of the finds by message (the chair's private file, part 18e) | when this file is pushed (T-35) | `lane/doors-cures-2026-12-08`, cut from the join's tip |
 
 A reader is seated as the first wave's reader was (the reader's effort, its own new branch cut from the tree it reads,
 its files only under its own folder). READER CLOSE 19 (the feed's reader, `prompts/START-READER-CLOSE-19.txt`) is

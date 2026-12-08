@@ -971,3 +971,55 @@ otherwise.
     nothing else; it builds the Privacy page's by-message rows and T-33's two as words, the pin moving in the same
     commit; only then the layout, with no word changed. The pin's diff is the owner's old-beside-new for those
     pages. NO SUCCESSOR OF WORDS-BUILD B TAKES LEGAL ROWS: the pick-up file's row for one is changed to say so.
+
+- **T-35 WORDS-BUILD B CLOSED BUILT; DOORS CHECK 1 CLOSED `DC1 AMEND` AND IS RULED (written 18:16 UTC).**
+  - WORDS-BUILD B CLOSED `BUILT 7e8993ff8f` (the join 1aeee92d6a merged). AS ITS BUILDER REPORTS, NOT YET READ BY A
+    READER: About from 2,779 to 1,578 printed words (the covenant band and the comparison with a chat assistant are
+    gone); the Guide from 2,324 to 2,013, titled "Guide"; the Hall's clauses in the present tense; the Roadmap
+    page's three rows; the sign-in family's lines; `/covenant` lands on Privacy and `/bounty` on About, both out of
+    the index and the sitemap, their two pages deleted; the eight ruled legal sentences; T-31's rows (the register:
+    17 stale rows out by the door, 19 in by hand: 14 of case (i), 1 of (ii), 4 of (iii); three rows left with no
+    successor). About 150 changed lines stand in its STATE and its `parts/` for the owner's list. Its tip went to
+    SITE-GROUND 2 by message (T-34).
+    - ITS ONE STOP ROW, RULED: the Guide's P1s2. The ruled words take a list of stresses out of its parentheses, and
+      the walker, which does not read a parenthesised list, then reads fresh hits (T-31's case (iv)). RULED: the row
+      is built with its list where the old line had it: "Apply stresses (Famine, Plague, Siege, Political Fracture
+      and others). Each changes institution probabilities, NPC goals, power tensions, and safety profiles." No row
+      is banked and no reason is added. NAMED: the walker reads neither the old line's list nor this one, which is
+      the debt T-31 already names (the walker tells the site's chrome from a town's text, after the release). The
+      row is built in the words lanes' amend round, on a tree that holds that lane.
+    - FOR THE OWNER'S SIGNING, named by the builder and re-recorded by nobody: the phone census's floor of live
+      routes, 28 to 26, for the two retired pages (its last move, 29 to 28, he signed as 129-S1); the policy's
+      version, 2 to 3, and its date (until he signs, the two legal pages print the old version and date over the
+      changed text).
+  - DOORS CHECK 1 CLOSED `DC1 AMEND` (its STATE at 247fabaf62 on `lane/doors-check-1-2026-12-08`; read on the join
+    at exactly 1aeee92d6a; 272 door visits at four widths; 82 probes, none opened a door; no closed chunk fetched).
+    Its fourth guarantee STANDS (reopening is clean). ACCEPTED AS READ. RULED AS FIVE UNITS OF A NEW BUILDER,
+    DOORS 19 (`prompts/START-DOORS-19.txt`; `lane/doors-cures-2026-12-08` from the join's tip); the steps of the
+    finds go by message only:
+    1. While a share door is closed, the page that shows the door asks the server for nothing of the share.
+    2. While custom content is closed, no stage of the workshop starts or prices its compile. W-145's "left" for
+       the Corpus stage is WITHDRAWN: that day's reading was of the stage's header, not of its button.
+    3. While custom content is closed, an import of an account's export makes no custom content and says so in one
+       plain sentence with no pitch (the sentence is in the start file, for the owner's veto).
+    4. MEASURE FIRST: the signed-in load's reads of saved maps and of custom content on every page. The chair rules
+       from the table whether they stop while their doors are closed or the guarantee is narrowed to a page's own
+       requests.
+    5. The census rows as classed: D10, D11 and D12 withheld while the Realm is closed; the DM Screen's empty line
+       does not name the auspices while it is closed; SB3 becomes two sentences, the mark at the end of the one
+       that names only closed things; H4 stands; the rows classed L are left.
+    - NOT BUILT, THE OWNER'S: (a) THE MAP'S ADDRESS. The reader found that the build ships the stand-alone map
+      under `/map/`, and `vercel.json` sends `/map/` and what is under it, on the two production hosts, to the
+      map's own host. BY HIS WORD OF 2026-12-02 THE MAP IS ANOTHER PROGRAM'S AND IS TABLED: nothing is built, and
+      it is put to him as one question. (b) The Terms' sentence that the service "optionally, runs them forward":
+      legal text. (c) B7: a town that holds a paused advance from before cannot be deleted while the Realm is
+      closed, since resuming or undoing it is only on the Realm. Whether that refusal relaxes is his.
+    - THE LANDING'S CLOSING LINE OF THE TOP TIER'S CARD (T-10) IS AMENDED, because gallery import is OPEN (a
+      settlement imports from the Gallery) and the mark must end a clause that names only closed things. Old:
+      "Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom
+      content, and gallery import." New: "Unlimited saves, unlimited exports, and gallery import. The living
+      simulation: the Realm, wars that end themselves, and custom content." The marked sentence ends at "custom
+      content." Sent to WORDS-BUILD A2 as one more row.
+    - COMPARED WITH THE ROWS THE SIXTEENTH CHAIR HELD BACK (the private file): the reader's second find is the first
+      of those rows, left open by W-145; the other two hold as built by the reader's execution. Its first, third
+      and fourth finds are new.
