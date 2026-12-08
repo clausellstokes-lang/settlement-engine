@@ -21,8 +21,11 @@ import PrivacyPage from '../../src/components/legal/PrivacyPage.jsx';
 import { BODY } from '../../src/components/theme.js';
 
 const PAGES = [
-  ['Terms', TermsPage, '5167421c5485af9f1efd8ba58178a793d270da1fdf8b6fff5ff527ccf776ce48'],
-  ['Privacy', PrivacyPage, '22b8bb9037f9cdcf72837373d344a1ca0bfdca0388be999193eaf0ffbc38d834'],
+  // Re-pinned with RULED-5's sentences (Terms T2, T4, L1, L5; Privacy P6, P12, L7h), in the
+  // same commit as the words (COMMON-WORDS-BUILD point 7). Before: Terms 5167421c…ce48,
+  // Privacy 22b8bb90…d834.
+  ['Terms', TermsPage, '9fcb169a76683ffee8a95e362eaa7313d5d710a19d5a60acf6094107449843bc'],
+  ['Privacy', PrivacyPage, 'f8b31871e849315a1f067ae9ff125b6cd0b72f7ca9f134938e63ddf4a4b53463'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.
