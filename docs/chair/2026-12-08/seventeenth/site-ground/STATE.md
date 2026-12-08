@@ -352,3 +352,54 @@ with it if it teaches a step. Commands from the repository's root. A page behind
    guard lane's proof tool on the page and the fixed set, base beside tip.
 9. ON A MERGE: `WASH_NAMES` and `VIEW_GROUNDS` are shared lines; keep every lane's entries, then run the generator and its
    `--check` again (a name merged in without its file fails the check).
+
+## SITE-GROUND 3
+
+Base `git rev-parse HEAD` = 91ebd67cfbd8145fbd93d3cf1432aae9eb4da305 (2026-12-08 19:23 UTC). NO PRODUCT FILE differs from
+a9b4c56beb (`git diff --name-only a9b4c56beb 91ebd67cfb`: this STATE only). CONFIRMED, the five legal tests by name on the
+base: legalTextPin, legalLinkInk, termsRefundsSection, privacyPolicyParity, founderPurchasePathAbsent: 5 files, 25/25 green.
+The chair's order of 2026-12-08 put the pictures (iv) before the measures: pictures commit 5455f30c52 (pushed).
+
+### (i) THE MEASURES, base beside tip beside the sample
+
+CONFIRMED (executed): base = ef60705866, tip = a9b4c56beb (= HEAD's product), each `npm run build`, `dist` copied aside,
+served by `npx vite preview --outDir <dist> --port 4181|4182 --strictPort`; `tools/legalMeasures.mjs` and
+`tools/offPaper.mjs` (base: `--root main`, as the base has no `.sg`), 1440 x 900 and 390 x 844 (phone), no request off
+localhost. The sample is `terms/MEASURES.md` (Terms only; its text is older than both builds' text: 1055 words in main).
+
+| Measure | Terms 1440 base / tip / sample | Terms 390 base / tip / sample | Privacy 1440 base / tip | Privacy 390 base / tip |
+|---|---|---|---|---|
+| Body face, size, leading | Nunito 13 1.7 / Lora 16 1.5 / Lora 16 1.5 | Nunito 13 1.7 / Lora 16 1.5 / Lora 16 1.5 | Nunito 13 1.7 / Lora 16 1.5 | Nunito 13 1.7 / Lora 16 1.5 |
+| h2 (Lora-Bold), h1 size | 17, 28 / 22, 32 / 22, 32 | 17, 28 / 22, 28 / 22, 32 | 17, 28 / 22, 32 | 17, 28 / 22, 28 |
+| Median characters to a line (full lines) | 131 (32) / 70 (69) / 70 (69) | 54 (93) / 43 (120) / 40 (127) | 131 (43) / 69 (88) | 53 (117) / 42 (147) |
+| Worst contrast, min / 1st pct | 4.59, 5.32 / 9.95, 9.95 / 9.95, 9.95 | 4.62, 5.30 / 9.86, 9.95 / 5.60, 9.27 | 4.65, 5.31 / 9.95, 9.95 | 4.62, 5.40 / 9.86, 9.95 |
+| Text off the paper, px (boxes off / measured) | 960,318 (97/97) / 0 (0/136) / 0 asked | 965,182 (159/159) / 0 (0/189) / 0 asked | 1,110,919 (86/86) / 0 (0/133) | 1,015,975 (163/163) / 0 (0/194) |
+| Header strip, px differing from base (of) | / 3,329 of 57,600, max 81 / 0 | / 835 of 8,970, max 78 / 0 | / 3,289 of 57,600, max 81 | / 835 of 8,970, max 78 |
+| Footer band, px differing from base | / see line (c) / 0 | / 0 of 109,590 (phone bar) / 0 | / see line (c) | / 0 of 109,590 |
+| Length in screens | 2.6 / 5.1 / 4.1 | 4.7 / 7.0 / 6.4 | 2.7 / 5.2 | 5.1 / 7.3 |
+| Words in main; text sha256 (16) | 1062 / 1062 / 1055; 72c3fb1757c43347 both | same | 1206 / 1206; 7fcdff4287e2df03 both | same |
+
+Off the paper BITES: `--plant ".sg .sg-prose { margin-left: -400px }"` on the tip's Terms at 1440 counts 803,984 px,
+119 of 136 boxes. The base reproduces the sample's old figures (131 vs its 132 at 1440, 54 vs 54, 2.6 screens vs 2.6),
+so the tool measures as the sample did. The sample states no numeric tolerance of its own; its two counts of one page
+differ by 17 characters (132 and 115), the only spread it gives. The lines below are for the chair's ruling, not mended:
+
+(a) THE PAGE IS LONGER THAN THE SAMPLE: Terms 5.1 screens against 4.1 at 1440 (+24 %), 7.0 against 6.4 at 390 (+9 %).
+    Cause PLAUSIBLE (measured on the tip, not tried by a change): each section stands under the grammar's rule, 48 px
+    above and 24 px below, 730 px of the page at 1440 across ten rules; paragraphs part by 16 px. The sample drew no
+    rule and parted sections by 28 px and paragraphs by 12 px. The start file asked for sections under a rule.
+(b) TERMS AT 390 SETS 43 CHARACTERS TO A LINE AGAINST THE SAMPLE'S 40 (Privacy 42). Within the sample's own spread of
+    method; said because it misses the figure. Cause UNVERIFIED (inferred: the phone column's side room differs).
+(c) THE HEADER STRIP IS NOT EQUAL TO THE PIXEL (asked: equal; the sample: 0). 3,329 px at 1440 (5.8 % of rows 0-40),
+    835 px at 390, largest channel difference 81, in rows 0-39 of the first screen; Privacy 3,289 and 835. Cause
+    UNVERIFIED (inferred: where the header's painting is not opaque the ground behind it shows, and that ground is now
+    the wash where it was the page's painting). THE FOOTER at 1440: 149,717 of 172,800 px differ when the bands are
+    laid side by side, but the band sits at a different fraction of a pixel on each build (top 779.44 base, 778.88
+    tip); base Terms' footer and tip Privacy's footer, at the same fraction (.44 / .38, 121 px tall), give the SAME
+    sha256 of their pixels. So the footer is equal: PLAUSIBLE, not proven to the pixel. At 390 the phone bar is 0.
+(d) TIP AGAINST BASE: the tip is worse only in length (2.6 to 5.1 screens on Terms at 1440), the cost of 16 px type in a
+    reading column, as the sample's own 2.6 to 4.1.
+
+Commands (from the repository root, the two builds served on 4181 / 4182): the table's rows by `tools/legalMeasures.mjs`
+and `tools/offPaper.mjs` as above; the header strip and the footer band by `node <tools>/bands.cjs`; the pictures by
+`node <tools>/pictures.cjs <out dir>`.
