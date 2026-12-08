@@ -33,6 +33,9 @@ import { PHONE_CHROME_FLOOR, PHONE_PROSE_FLOOR } from '../../src/design/proseSca
 
 /** The two helpers a sub-floor size may pass through. */
 export const HELPERS = new Set(['chromeFontSize', 'proseFontSize']);
+/** Wave 2's desk wrappers (src/design/proseScale.js): judged by their first argument, in its place (T-41 (4)). */
+export const DESK_WRAPPERS = new Set(['deskWorkingSize', 'deskMarkSize']);
+const throughDesk = (v) => (v?.type === 'CallExpression' && v.callee?.type === 'Identifier' && DESK_WRAPPERS.has(v.callee.name) ? v.arguments[0] : v);
 
 /** The declared ruling that takes a site out of a census, on its line or the one above. */
 export const RULING = /\/\/\s*phone-floor:/;
@@ -206,7 +209,7 @@ export function censusOfSource(src, rel) {
   eachNode(ast, (node) => {
     if (node.type !== 'Property' || node.computed) return;
     if ((node.key?.name ?? node.key?.value) !== 'fontSize') return;
-    const value = node.value;
+    const value = throughDesk(node.value);
     const line = value.loc.start.line;
     const where = `${rel}:${line}`;
     const snippet = (lines[line - 1] || '').trim().slice(0, 100);
@@ -296,7 +299,7 @@ export function proseFloorCensusOfSource(src, rel) {
   eachNode(ast, (node) => {
     if (node.type !== 'Property' || node.computed) return;
     if ((node.key?.name ?? node.key?.value) !== 'fontSize') return;
-    const value = node.value;
+    const value = throughDesk(node.value);
     const line = value.loc.start.line;
     const where = `${rel}:${line}`;
     const snippet = (lines[line - 1] || '').trim().slice(0, 100);
