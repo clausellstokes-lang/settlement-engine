@@ -1,6 +1,6 @@
-JOIN-REDS 3 STATE. Tree: `lane/fourth-join-2026-12-06` at 23ff6b4b62 (git rev-parse HEAD: 23ff6b4b62d6f20f5c29c866cb75f0478816f116, which holds 741fe2e3c0). Branch `lane/join-reds-domain-2026-12-08`.
+JOIN-REDS 5 STATE (seated 2026-12-08 22:45Z). Tree at seating: `git rev-parse HEAD` a50345d2033f17aca12d73fe57e410b52223d216. Branch `lane/join-reds-domain-2026-12-08`. (JOIN-REDS 3's tree line, carried: `lane/fourth-join-2026-12-06` at 23ff6b4b62, which holds 741fe2e3c0.)
 
-**LATEST (22:34Z): JOIN-REDS 3 STOP 2.5 mergeLadderHeldKeys, and the chair's 2.1 cure (section 6) not built. The new one re-pointed (e0e9748cc); the table in 4.**
+**LATEST (22:49Z): JOIN-REDS 5 unit 1 (2.1) CURED as the scan's own fault (section 7.1); units 2 to 4 next.** (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.)
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -87,7 +87,7 @@ ALONE at the tip, three times (22:29Z to 22:30Z, load 1.2): 6 of 6 green each ti
 | file | test | what it guards (its header) | red since | laid as |
 |---|---|---|---|---|
 | customContentTierGates | PIN 3 "the factions-bucket reader set is exactly the Event Composer" | nothing but the Event Composer reads the factions bucket; no generation module | a74e3ffee (DOORS-DRAW), CONFIRMED | the pin's own reading of a moved line, RE-POINTED by ruling at e0e9748cc (old beside new in 1); the gate holds by rendered arms |
-| governmentNameClassifiers127 | 127-31 F3 "no more short literals of a renamed word than listed" | no new renamed-word literal where a power's name is read (closed list, shrink-only) | aa5557707 (CL-3a), CONFIRMED | FIGURE: LISTED[institutionDescShown.js] 0 -> 1 (an import path) |
+| governmentNameClassifiers127 | 127-31 F3 "no more short literals of a renamed word than listed" | no new renamed-word literal where a power's name is read (closed list, shrink-only) | aa5557707 (CL-3a), CONFIRMED | THE SCAN'S FAULT (ruled, section 6): cured in the commit of 7.1; LISTED unchanged (institutionDescShown.js stays 0) |
 | townCartographyCalibration | W2 "every sampled row reproduces its manifest record exactly" | a frozen measurement cannot silently decay | c6c244964 (CLOSE-7 B1(i), R24), CONFIRMED | FIGURE: three desert rows, institutions 83 -> 80, 98 -> 95, 15 -> 14 (table in 2.2) |
 | worldFactRederive | EM-B2b A7 "a no-layer re-derivation is still the committed golden" | the goldens cannot see a world-fact edit | e8304992a (NAMES-1), CONFIRMED | FIGURE: stride 7 of 7 -> 0 of 7 against the golden master; no-layer = fresh 7 of 7 |
 | editWorldFactResources | EM-B2b2 A2 "the no-edit path is unmoved" | a dormant re-derivation moves no byte | e8304992a (NAMES-1), CONFIRMED | FIGURE: three rows' derived digests (table in 2.4) |
@@ -106,3 +106,13 @@ No DEFECT found; no product file changed. The one test edit is PIN 3's re-point 
 ## 6. THE CHAIR'S RULING ON 2.1 (received 22:34Z; sent 22:17Z, its text dated 22:27 UTC), NOT BUILT (this seat's context line)
 
 `governmentNameClassifiers127` 127-31 F3 is RULED THE SCAN'S OWN FAULT, not a figure: a module specifier of an import or export statement is a path, never a literal a line tests a name against. FOR A SUCCESSOR, the cure as ruled: the scan does not count the specifier of an import or export statement (and of a dynamic `import(...)` if the scan sees those); nothing else of the scan changes; the arm's guarantee sentence and LISTED stay word for word and figure for figure (LISTED[institutionDescShown.js] stays 0; nothing re-recorded). Red first: it is red now. PLANTS, each restored by sha: (1) a short literal of a renamed word on an ordinary line of `institutionDescShown.js` reds the arm; (2) the same literal moved into a comparison in a file that IS listed, one over its listed count, reds the arm. ONE TABLE: the scan's count for every file, before the cure beside after; every row but `institutionDescShown.js` EQUAL; a row that falls is named, not lowered in LISTED; a row that rises is a STOP. If the cure cannot be made without touching what the scan counts on ordinary lines, STOP with the reason (it then goes to the owner as the figure, 0 beside 1). The scan's replay used in 2.1 (the test's own `codeOf`, NAME and literal regexes over one file) is the instrument for the table. Until built, the table in section 4 reads 2.1 as RULED THE SCAN'S FAULT, cure pending.
+
+## 7. JOIN-REDS 5
+
+### 7.1 Unit 1: 2.1 `governmentNameClassifiers127` 127-31 F3, CURED AS THE SCAN'S OWN FAULT (22:47Z to 22:49Z)
+
+- RED FIRST, at a50345d20 alone: 1 failed of 6, `src/domain/display/institutionDescShown.js: 1 (listed 0)`.
+- THE CURE, in the test's scan only: a helper `specifiersOff` empties the module specifier of an import or export statement (a line or a `;` then `import`/`export` ... `from '<path>'`, a bare `import '<path>'`, and a dynamic `import('<path>')`), and the literal count reads `specifiersOff(c)`. The file set the scan reads (NAME tested on the same code), the literal regex, the word test, the three-word limit, the guarantee sentence and LISTED are each unchanged, word for word and figure for figure. Nothing re-recorded.
+- GREEN after: 6 of 6.
+- PLANTS, each restored from a copy: (1) `export const PLANT_TEST_ONLY = (s) => s === 'Temple Council';` appended to `institutionDescShown.js` (listed 0) REDS, `1 (listed 0)`; (2) the same line appended to listed `src/generators/power/conflicts.js` REDS, `2 (listed 1)`; (3) three specifiers alone appended to `institutionDescShown.js` (`import './templeCouncil.js'`, `export { x } from './church/temple.js'`, `import('./aldermen.js')`) stays GREEN, 6 of 6.
+- THE TABLE, every file the scan reads (227), before beside after: [`SCAN-127-31-TABLE.md`](SCAN-127-31-TABLE.md). A row that RISES: none. A row that FALLS: one, `src/domain/display/institutionDescShown.js` 1 to 0 (its import specifier `'./churchWordCultures.js'`); LISTED for it was and stays 0. Every other row is equal, and after the cure every row equals its LISTED figure. A sanity read of the instrument: the specifier pattern empties more than 14,500 specifiers over src; the residue of `from '...'`/`import '...'` text left after it is prose and data keys only (no statement), read by eye over its 42 lines.
