@@ -268,3 +268,65 @@ used `signin` as an example of a view on today's ground: moved, as the recipe's 
 NOTE ON THE COMMITS: SignInSheet.jsx's two import lines of the wash (`siteWash.css`, `wash/wash-signin.css`) went into
 (b)'s commit `55cef1c43`, and the outline they name into (c)'s, the next one; (b) alone does not build. Both were pushed
 together, so no pushed tip lacks the file.
+
+### (d) PICTURES
+
+`pictures/` (8 pictures and a README, one commit, `952dd2352`): Sign in at 1440 and 390, today beside rebuilt: at rest, with an error,
+with the refusal line, a field in focus. Taken by `tools/pictures.mjs` (new) from the base build and the tip build.
+The first take showed two of the page's own rules beaten by the grammar's sheet loading later in the build (the name
+line in capitals, the error in body ink): cured by naming the device's class in each overriding rule (commit before
+the pictures), then retaken.
+
+### (e) THE PROOFS SO FAR (the rest is left, below)
+
+- The field table, EQUAL to the base's at every product commit of this lane: (b) `EQUAL (1354 lines)`, and on the build
+  of the pictures' tip `EQUAL (1354 lines)`; the predecessor's table `EQUAL (862 lines)` with `--common`.
+- Every test reading a changed file, by name (`tests/` list: signInNextReason, routeTitleContract, authCrossLinkContract,
+  authMobileReflow, campaignRuntimeRouteGate, authModalKeyGuard, authPanelOAuth, authPanel.confirmPassword,
+  authPanelSignInErrorWords, authLabelPlaceholderContract, rawButtonBaseline, errorCopyBaseline, uiA11yContract.walker,
+  copy/signInUnlocks, a11y.audit, authFieldFocusContract, authUiShell, deepCraftKillList, siteGrammarSheet): BASE 19
+  files, 108 passed; TIP (b) 19 files, 106 passed and 2 skipped (the two build arms of siteGrammarSheet skip without a
+  `dist`), plus the new arm. The brief's three by name are among them, green before and after.
+- The recipe's step 7 (viewGrounds, pageBackgrounds, washOutlines, washWrapper, siteGrammarSheet, pageBackgroundsAssets,
+  landingRealmTwins, boundBookReport, dossierProseManifest): BASE 3 failed (all in dossierProseManifest: not this lane's,
+  red before any change); TIP the same 3, and washWrapper green after its example moved.
+- The anchor and sovereignty walkers, by name: the same 2 reds at base and tip (the sovereignty census's file count,
+  named as not mine): 4165 at the base, 4166 at the tip (+1, `tests/design/signinSheet.test.jsx`).
+- The raw-button census is unmoved: the sheet's actions are the house Button primitive.
+- Reds that are not this lane's (said once): on the join `moduleScopeCwdRatchet` (30 against 29), the negative-assertion
+  walker on `washOutlines.test.js`, `phoneChromeFloor`, the sovereignty census's count, the doc counts.
+
+## FOR THE OWNER (Sign in, what he would see changed)
+
+As in `pictures/README.md`. Rows for his veto, old beside new:
+1. THE NAME LINE (the chair's Q1): old, "SettlementForge" in gold serif, 20 px, centred above the card; new, in the
+   body's ink, 14 px, at the column's start, as the kicker, no capitals.
+2. THE FOCUS RING (ruled): old, 3 px house ring touching the field's edge; new, the same ring 2 px off the edge.
+3. THE REVEAL BUTTON in the password field keeps the house IconButton's 4 px corner (seen when pressed): its drawing
+   takes no caller style, and changing the primitive is not this lane's.
+4. NOT ADDED, HIS TO ORDER: a `name` and an `autocomplete` on the fields (what a browser and a password manager do).
+5. NOT BUILT, HIS LEGAL MATTER: a line under Register linking Terms and Privacy.
+
+## FOR THE OWNER'S SIGNING
+
+Nothing: no figure rises.
+
+## RESUME PLAN (SITE-PAGE SIGNIN 2 STOP <e, Sign in>)
+
+Built: (a) the guards; (b) Sign in; (c) the ground; (d) Sign in's pictures. LEFT, in order:
+1. (e) on Sign in: `offPaper.mjs` at 1440 and 390 on the tip build (0, with its `--plant`); `scrollCost.mjs` and
+   `printMeasure.mjs` base beside tip (the base page is shorter than two screens: hold the tip against `/terms` and
+   `/pricing` measured in the same run); the proof tool `take` base and tip on the family and the fixed set (every page
+   not Sign in equal to the pixel, Sign in's printed text equal); `tests/design/contrast.test.js` and
+   `tests/lint/pageClashCensus.walker.test.js` by name; the field table's plant (one label altered in a copy of the
+   tip's built page: the compare must DIFFER; restored).
+2. (f) Register, Reset password, New password, Verify, Confirmed, one a push, each with its pictures' sha to the chair;
+   each takes `SignInSheet` and `AuthPanel sheet` (Register, Reset) or the sheet's notice (New password, Verify,
+   Confirmed), one `VIEW_GROUNDS` row `wash: 'signin'`, its own guard arm in `signinSheet.test.jsx`, `ForgotPasswordFlow`
+   and the three pages' own inline drawing kept apart. `pictures.mjs --shots <page>-rest-1440,...` (states rest/error).
+3. The modal last: proposed form (five lines): the dialog's frame, its close button and its tabs stay the dialog's; the
+   form inside takes `AuthPanel sheet` under a `.sg` wrapper of the dialog's body only; no wash (it is not a page);
+   the dialog's dark band stays (it is the dialog's chrome, not a page's plate); build only if the chair agrees that
+   the band is chrome.
+4. Before the close: merge the join, the recipe's step 9, gates again; the pictures removed in the commit before close.
+Builds: `proofPages.mjs build --tree . --work <dir>` (configured and e2e); base build from `../base` at `15a9dfd50b`.
