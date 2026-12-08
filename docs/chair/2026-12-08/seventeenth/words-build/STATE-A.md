@@ -1,6 +1,6 @@
 # WORDS-BUILD A: STATE
 
-**WORDS-BUILD A STOP RULED-10** (at my line, about 300k tokens; COMMON-SEVENTEENTH point 6). Built and pushed: RULED-1, 4
+**WORDS-BUILD A STOP walker** (the chair's 17:41 unit; earlier: STOP RULED-10) (at my line, about 300k tokens; COMMON-SEVENTEENTH point 6). Built and pushed: RULED-1, 4
 and 9 whole, with the chair's rulings T-28 (PR1), T-29 (L4, PR5) and the owner's USD (P1); the join 1aeee92d6a merged
 at 31cc01212e. LEFT: the tenth words ruling (RULED-10) on my pages, NOT STARTED. See "FOR THE SUCCESSOR" at the end.
 
@@ -185,3 +185,31 @@ Wording commits of their own; one line to the chair with the sha when in.
 TO RESUME: check out `lane/words-build-a-2026-12-08`; `npm ci`; the gates are `tools/gates-A.txt` (one vitest run of its
 entries); the proof is `node docs/chair/2026-12-08/seventeenth/words-build/tools/proof-A.mjs` (add RULED-10's rows to
 `tools/rows-A.tsv` with their new fragments); merge the join's tip again before the close (COMMON-REBUILD point 11).
+
+## LEFT FOR THE SUCCESSOR, IN THIS ORDER (the chair's messages of 17:41, 17:41 and 17:43 UTC)
+
+1. DONE BEFORE THE STOP (no work left): PR1 (a524fd632b), P1 whole (a524fd632b), L4 and L5 (881deffdb8), PR5 as T-29 rules
+   and as the chair's 17:41 correction restates it (4f8c1a18cc).
+2. THE GATE NOT YET RUN: `tests/lint/presumedThings.walker.test.js` BY NAME on this tip (red on the bare join by the join's
+   own line in `PlaceInRegionCard.jsx`, not this lane's). Sort every hit of this lane's lines into T-31's four cases:
+   (i) a ruled rewording naming the SAME thing: the stale row leaves by `node scripts/presumed-things-door.mjs --shrink`;
+   the new row `[thing, reason, the first 120 characters, literalHash(text)]` is written by hand into
+   `tests/lint/presumedThings.widened.register.json` under `after-base: words-2026-12`, in a commit of its own; a row
+   whose thing left with a cut sentence leaves with no successor (say which). (ii) the site's Library page read as
+   `house: library`: under `after-base: site-library-2026-12`, only where the sentence means the page. (iii) the site's
+   verb "forge" read as `smith` in a line whose old line had no such row: under `after-base: site-verb-2026-12`, chrome
+   only. (iv) any other fresh hit: NOT banked; a STOP row (sentence, thing) and the line returns to its old words until
+   the chair rules. Append the three reasons as the LAST three keys of `reasons`, in this order, with exactly the chair's
+   texts (his message of 17:41 UTC; every lane adds the same bytes); write the file only as
+   `JSON.stringify(register, null, 1)` plus one final newline. In STATE: one table for every row (file, thing, case,
+   old hash or "new", new hash, the sentence's first words), rows out and in per file and per thing.
+3. `tests/lint/styleLaw.walker.test.js` BY NAME on this tip (it passed in `tools/gates-A.txt`'s run on the merged tree at
+   31cc01212e, before PR1, L4, L5 and PR5; run again). A ruled line that carries a struck phrase is a STOP row, never an
+   allow entry or a raised baseline.
+4. RULED-10, NOT STARTED: the brief is the section "FOR THE SUCCESSOR: RULED-10" above. Since then, rows added by the
+   chair: N8 is this lane's (T-29). N2 HAS TWO HALVES: when the share panel's line changes (`ShareToGallery.jsx`), the
+   ONE matching sentence of `SHARE_ENTRY_SENTENCES` in `src/components/HowToUse.jsx` (about line 440) changes to the same
+   words in the SAME commit and no other line of that file is touched (it is B's); `tests/components/aboutCurrent.test.jsx`
+   is not re-cast and is green before and after, by name.
+5. Close: merge the join's tip again, rerun `tools/gates-A.txt` and the two walkers, then `WORDS-BUILD A BUILT <sha>` with
+   the walker's and the style law's results beside the table.
