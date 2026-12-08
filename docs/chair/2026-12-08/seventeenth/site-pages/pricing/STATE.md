@@ -660,3 +660,77 @@ FOR THE OWNER'S VETO, WAVE 5, ADDED: The export bundle row, Cartographer: "inclu
 does not print.
 
 SITE-PAGE PRICING 5 STOP <(d), the proofs: the marks' cure and its arm landed, the measures not begun>
+
+# SITE-PAGE PRICING 6
+
+HEAD at start: `c854830fcfea186594e276dc58da6f849ef8e522` (`git rev-parse HEAD` after a fast-forward of the container's stale
+checkout `3edb2ea76` to the lane's tip; the tree was clean). The lane's one writer. Seated with the chair's rulings (A), the
+scroll proof re-ruled (22:42 UTC), and (B), the export row's cell; they bind this lane and are summarized where used.
+The container had no `node_modules`: `npm ci` (lockfile unchanged). Builds by `proofPages.mjs build`, one at a time:
+the tip (`c854830fc`), `cb7c31609` (before the words), `e014024de` (the proofs' base), each in a scratch worktree of the
+seat's scratchpad (detached, `node_modules` linked), all three exit 0.
+
+## (1) THE PICTURES: `75394d218`, alone (pushed 2026-12-08, before 23:24Z by `date -u`)
+
+`pictures/1440-10-packs-and-export-row.jpg`, `390-10-...`: the packs' table with its heads and the lines under it ("A one-time
+purchase.", the kept expiry note), and under it the plan table's export bundle row; `1440-11-task-menu.jpg`, `390-11-...`:
+the task menu with its heads and two cells. Left `cb7c31609`, right `c854830fc`, by `tools/shot.mjs` (now taking a selector
+and a text, and a second element to run on to: `62c461e7f`, `7edb19c7b`). The `05` and `06` pairs (the unlanded layout)
+removed to hold the page at sixteen; kept in `c854830fc`. The chair has the sha.
+
+## RULING (B): EVERY READER OF THE EXPORT ROW'S CELL (`export-bundle`.cartographer; `4ccdb3b89`: `'included'` -> `true`)
+
+Searched in `src/`, `supabase/`, `tests/` for `export-bundle`, `ENTITLEMENT_LADDER`, `entitlementLadder`, `'included'`,
+`.cartographer`, and the ladder's accessors (`flatMap((g) => g.rows)`, `group.rows`). `supabase/`: NO reader (no hit for any).
+
+| Reader | What it does with the value | 'included' | `true` | Kind |
+|---|---|---|---|---|
+| `src/components/pricing/PricingBands.jsx` `ComparisonTable` `cell`/`valueCell` | prints it: `true` -> `<Tick/>` (the mark, `aria-hidden`, and `band4.included` "Included" in `sg-vh`); a string -> the string | the word "included" | the tick, spoken "Included" | PRINTS (the change the owner vetoes, wave 5) |
+| same, `lockedCell` | the lock pill when purchases are closed and the cell's TEXT quotes money (`/[$£€]/`) | no currency: no pill | text `null`: no pill | reads the same |
+| `tests/config/entitlementLadder.enforcement.test.js` `claims = row.free !== row.cartographer` | ENFORCES: a claiming row must resolve to a driven gate (`TIER_GATE.export`: free refused, premium granted); the claiming list is pinned `[..., 'export-bundle', ...]` | `'$2.99 per settlement' !== 'included'`: claims | `'$2.99 per settlement' !== true`: claims | ENFORCES, READS `true` AS IT READ 'included': NOT A STOP |
+| same, rule B (`parity` rows: both cells `toBe(true)`) | only non-claiming rows | not reached | not reached | reads the same |
+| `tests/components/lockedPriceSlots.census.test.js` (line 204) | lists string cells that quote money; pinned to `export-bundle.free` alone | a string, no currency: not listed | not a string: not listed | compares by pattern; reads the same |
+| `tests/ui/pricingPageBands.test.jsx` ladder walker (line 184) | COMPARES WITH A STRING: every string cell must appear in the table's text | asserted "included" printed | `typeof` not string: SKIPPED | NAMED: the cell is no longer asserted by this walker; no other assertion pins that a `true` cell draws the tick (no file in `tests/` names `sg-tick` or `band4.included`). A coverage fall, not a failure |
+| same, line 267 | `some(r => r.cartographer === 30)` (the narrative row is the page's, not the ladder's) | false | false | reads the same |
+| same, line 147 | `surveyor-stages` only | not reached | not reached | |
+| `src/copy/pricingPage.js` | the row's LABEL by its key (`'export-bundle': 'The settlement export bundle'`); not the cell | | | not a reader of the cell |
+| `src/domain/interior/interiorExport.js`, `tests/interior/interiorExport.test.js` | name the "export-bundle" lane in a comment and a title; read `exportAccess.allowed`, never the ladder | | | not a reader |
+| `src/store/authSlice.js` | `TIER_GATE[tier].export === true` (the gate itself; the ladder named in a comment) | | | not a reader |
+| `tests/lint/settlementMapSurfaceAllowlist.walker.test.js`, `tests/lint/sovereigntyLightingContract.walker.test.js` | the file's path in an allowlist; comments | | | not a reader |
+
+VERDICT: no reader enforces by the cell otherwise for `true` than for 'included'. `4ccdb3b89` STANDS (not reverted).
+
+| # | File | Guarantee sentence | Old pointer | New pointer | Figure moved | Plant |
+|---|---|---|---|---|---|---|
+| 26 | `src/config/entitlementLadder.js` `export-bundle`.cartographer (`4ccdb3b89`; no test file changed) | the claim predicate `free !== cartographer` and its driven gate `TIER_GATE.export` (UNCHANGED) | `'included'` | `true` | `pricingPageBands` ladder walker: one string cell fewer asserted ("included"); the tick is asserted by no test | none planted (no test changed); the enforcement pin green and untouched |
+
+FOR THE OWNER'S VETO, WAVE 5 (row, as the chair asked): The export bundle row, Cartographer: old "included" (a word) beside
+new the tick, spoken "Included". `4ccdb3b89`, one revert.
+
+## (2) (d) THE SCROLL, BY RULING (A): THE FIRST SITTING (2026-12-08 23:24:03Z to 23:26:26Z by `date -u`)
+
+Tool: `tools/scrollCostByPass.mjs` (a copy of `site-ground/tools/scrollCost.mjs`, its counting unchanged; it names each
+dropped frame [pass, place, ms]). Reference = `/pricing` at `e014024de` (the page before the layout), served from its
+proof build on :4182; the page = `/pricing` at `c854830fc` on :4181. One sitting, turn about (base run, tip run), three
+runs each, 1440 then 390. Place 0 is the first frame interval of a pass; "start" = places 0 to 3, "rest" = places 4 on.
+
+| Width | Row | Run | Frames | Dropped | Raster ms a frame | Start dropped / frames | Rest dropped / frames |
+|---|---|---|---|---|---|---|---|
+| 1440 | base | 1 / 2 / 3 | 270 each | 4 / 9 / 15 | 15.721 / 17.312 / 16.318 | 2 / 4 / 6 of 12 | 2 / 5 / 9 of 258 |
+| 1440 | tip | 1 / 2 / 3 | 444 each | 16 / 17 / 13 | 19.596 / 19.622 / 18.851 | 5 / 4 / 6 of 12 | 11 / 13 / 7 of 432 |
+| 390 | base | 1 / 2 / 3 | 507 each | 2 / 3 / 2 | 4.905 / 4.895 / 4.887 | 1 / 1 / 1 of 12 | 1 / 2 / 1 of 495 |
+| 390 | tip | 1 / 2 / 3 | 531 each | 8 / 6 / 3 | 2.374 / 2.321 / 2.150 | 3 / 3 / 3 of 12 | 5 / 3 / 0 of 519 |
+
+Each dropped frame by pass and place is in the seat's scratchpad `scroll.log` and is the tool's own line; the shape: at 1440
+the tip drops the first frame of passes 1 and 2 (the jump from the foot back to the top) at 56.7 to 89.8 ms in every run,
+the base never at place 0; at 390 both drop at places 1 to 3, the tip three a run, the base one.
+
+READINGS:
+- (i) RASTER TIME A FRAME: 1440 tip worst 19.622 against base worst 17.312: +13.3% (against the base's best 15.721:
+  +24.8%); PASSES. 390 tip worst 2.374 against base 4.905: below; PASSES.
+- (ii) THE REST OF A PASS: 1440 tip worst 13/432 = 3.01% against twice base worst 9/258 = 6.98%: PASSES. 390 tip worst
+  5/519 = 0.96% against twice base worst 2/495 = 0.81%: FAILS (the worst run dropped more than one frame).
+- (iii) THE START OF A PASS: 1440 tip middle run 5 (1.67 a pass) against base middle 4 (1.33 a pass): FAILS. 390 tip
+  middle 3 (1.00 a pass) against base middle 1 (0.33 a pass): FAILS.
+THREE READINGS FAIL: A FINDING. By the ruling: one fresh sitting of ten runs of every row (below), the figures to the chair;
+it holds the close.
