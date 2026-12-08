@@ -163,6 +163,9 @@ MUTATED_FILES=(
   src/generators/servicesGenerator.js
   src/generators/npcGenerator.js
   src/generators/economy/economicState.js
+  src/domain/display/veilWithheld.js
+  src/domain/display/galleryVeil.js
+  src/domain/display/playersRecordAtRest.js
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1986,6 +1989,59 @@ check_caught_planted "feed-cure-3/a third maker on the bare projection is named"
   src/domain/townMap/_mutsweepBareMaker.js \
   "import { toPublicSafe } from '../display/publicSafe.js'; export const plantMaker = (settlement) => toPublicSafe(settlement);" \
   "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+
+# 183-188. THE WALKER COUNTS EVERY REFERENCE TO THE PROJECTION, IN EVERY FORM (FEED-CURE 4, part W2; the sixteenth
+#      chair's W-124 point 2; tests/security/playerFilesAtRest.test.js arm (g)). One planted maker per form the arm did not
+#      see before its rebuild: the function handed on as a value (#183), a renamed destructuring of a dynamic import
+#      (#184), a static namespace import read by a computed key (#185), a dynamic import held whole and read by a computed
+#      key (#186), a named re-export (#187), a re-export of the whole module (#188). Each must red, naming the planted file.
+#      Measured (FEED-CURE 4, 2026-12-06, a plant worktree): each green on the arm before its rebuild, red after, the
+#      planted file named; removed, the arm green. Entered here by FEED-CURE 8 (2026-12-08), each run once through this
+#      script's own mechanism.
+check_caught_planted "feed-cure-4/the projection handed on as a value is counted" \
+  src/domain/townMap/_mutsweepProjectionValue.js \
+  "import { toPublicSafe } from '../display/publicSafe.js'; export const plantValue = (records) => records.map(toPublicSafe);" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+check_caught_planted "feed-cure-4/a renamed destructuring of a dynamic import is counted" \
+  src/domain/townMap/_mutsweepProjectionRenamed.js \
+  "export async function plantRenamed(settlement) { const { toPublicSafe: project } = await import('../display/publicSafe.js'); return project(settlement); }" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+check_caught_planted "feed-cure-4/a static namespace import read by a computed key is counted" \
+  src/domain/townMap/_mutsweepProjectionNamespace.js \
+  "import * as safe from '../display/publicSafe.js'; const KEY = ['toPublic', 'Safe'].join(''); export const plantNamespace = (settlement) => safe[KEY](settlement);" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+check_caught_planted "feed-cure-4/a dynamic import held whole and read by a computed key is counted" \
+  src/domain/townMap/_mutsweepProjectionLoaded.js \
+  "export async function plantLoaded(settlement) { const safe = await import('../display/publicSafe.js'); return safe[['toPublic', 'Safe'].join('')](settlement); }" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+check_caught_planted "feed-cure-4/a named re-export of the projection is counted" \
+  src/domain/townMap/_mutsweepProjectionReexport.js \
+  "export { toPublicSafe } from '../display/publicSafe.js';" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+check_caught_planted "feed-cure-4/a re-export of the whole module is counted" \
+  src/domain/townMap/_mutsweepProjectionStar.js \
+  "export * from '../display/publicSafe.js';" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
+
+# 189-193. IN THE PLAYERS' RECORD, NO PRESENCE FLAG READS TRUE UNLESS A HOUSE THE RECORD SHOWS SETS IT (FEED-CURE 6, the
+#      sixteenth chair's ruling H, cure H2; tests/security/presenceFlagsShownHouses.test.js). #189 the cure's call is
+#      removed; #190 the cure sets a flag where it should only clear one; #191 the cure acts on a record that hides no house
+#      (over no house at all); #192 the veil hands the cure the shown houses without their names; #193 the record at rest
+#      writes the players' economy back onto the owner's record. FEED-CURE 6 proved the five faults red (2026-12-06; its
+#      bodies were not kept). These bodies are FEED-CURE 8's (2026-12-08), measured in a plant worktree, each restored by
+#      sha256: #189 => 4 red of 7 ((ii) births, (ii) fixture, (iv), (vi)); #190 => 1 red ((ii) fixture); #191 => 1 red
+#      ((i)); #192 => 1 red ((ii) fixture); #193 => 5 red ((ii) births, (ii) fixture, (iv), (v), (vi)). Each entered here
+#      and run once through this script's own mechanism.
+perl -0pi -e 's/  clearFlagsNoShownHouseSets\(es, shown\);\n//' src/domain/display/veilWithheld.js
+check_caught "feed-cure-6/the cure's call is removed and a flag only a hidden house set reads true" src/domain/display/veilWithheld.js "npx vitest run tests/security/presenceFlagsShownHouses.test.js --no-file-parallelism" "(ii) a record that hides a house holds no flag true that the shown houses do not set; the case is not vacuous"
+perl -0pi -e "s/if \(v === true && typeof answer\[k\] === 'boolean'\) inst\[k\] = answer\[k\];/if (typeof answer[k] === 'boolean') inst[k] = answer[k];/" src/domain/display/veilWithheld.js
+check_caught "feed-cure-6/the cure sets a flag it should only clear" src/domain/display/veilWithheld.js "npx vitest run tests/security/presenceFlagsShownHouses.test.js --no-file-parallelism" "(ii) a flag a shown house also sets stays true; a flag no shown house sets clears; nothing else moves"
+perl -0pi -e 's/  if \(!isRec\(es\) \|\| !hidden\.length\) return;\n/  if (!isRec(es)) return;\n  if (!hidden.length) { clearFlagsNoShownHouseSets(es, []); return; }\n/' src/domain/display/veilWithheld.js
+check_caught "feed-cure-6/the cure acts on a record that hides no house" src/domain/display/veilWithheld.js "npx vitest run tests/security/presenceFlagsShownHouses.test.js --no-file-parallelism" "(i) a record that hides no house keeps both homes byte for byte, on every birth"
+perl -0pi -e 's/withholdHiddenHousesInEconomy\(s, hiddenHouses, recs\(s\.institutions\), \{ worksProcessor: houseWorksProcessor \}\);/withholdHiddenHousesInEconomy(s, hiddenHouses, recs(s.institutions).map((h) => ({ ...h, name: "" })), { worksProcessor: houseWorksProcessor });/' src/domain/display/galleryVeil.js
+check_caught "feed-cure-6/the veil hands the cure the shown houses without their names" src/domain/display/galleryVeil.js "npx vitest run tests/security/presenceFlagsShownHouses.test.js --no-file-parallelism" "(ii) a flag a shown house also sets stays true; a flag no shown house sets clears; nothing else moves"
+perl -0pi -e 's/  return projectShareVeil\(toPublicSafe\(settlement \|\| \{\}\), writeShareVeil\(\{\}, \[\]\)\);/  const page = projectShareVeil(toPublicSafe(settlement || {}), writeShareVeil({}, []));\n  if (settlement?.economicState) settlement.economicState = page.economicState;\n  return page;/' src/domain/display/playersRecordAtRest.js
+check_caught "feed-cure-6/the record at rest writes the players' economy back onto the owner's record" src/domain/display/playersRecordAtRest.js "npx vitest run tests/security/presenceFlagsShownHouses.test.js --no-file-parallelism" "(v) the owner's record is not touched: handed in deep-frozen, the players' record is the same"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
