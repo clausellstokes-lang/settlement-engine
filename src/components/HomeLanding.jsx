@@ -41,7 +41,10 @@ import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
+import { NAV } from '../lib/routes.js';
 
+// The Library's name as the header's station prints it (site defects B, P29).
+const LIBRARY_LABEL = NAV.find(n => n.id === 'settlements')?.label;
 // Everything below the hero fold, code-split into ONE lazy chunk so the hero is
 // the only first-paint work on the landing surface (spec §8).
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
@@ -131,7 +134,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
             fontWeight: 600, lineHeight: 1.12, color: PARCH, textWrap: 'balance',
             textShadow: '0 2px 12px rgba(0,0,0,0.55)',
           }}>
-            {tl('hero.h1a')}<br />{tl('hero.h1b')}
+            {tl('hero.h1a')}
           </h1>
           <p style={{
             margin: `0 0 ${SP.xl + SP.sm}px`, maxWidth: 640, fontFamily: serif_, fontStyle: 'italic',
@@ -145,20 +148,22 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
               {tl('hero.cta')}
             </Button>
             {/* Sign in — the app's dark-hero ghost treatment (translucent cream
-                border), not the parchment ghost variant. Hidden once signed in. */}
-            {!signedIn && (
-              <Button
-                variant="secondary"
-                size="lg"
-                onClick={onSignIn}
-                style={{
-                  background: 'rgba(251,245,230,0.1)', color: PARCH_100,
-                  borderColor: isMobile ? 'rgba(232,217,176,0.7)' : 'rgba(232,217,176,0.45)',
-                }}
-              >
-                {tl('hero.signin')}
-              </Button>
-            )}
+                border), not the parchment ghost variant. Hidden once signed in.
+                ⛔ ONCE SIGNED IN, THE SAME SLOT LEADS TO THE LIBRARY (site defects B, P29,
+                measured 2026-12-06: a free account at / and /home met this hero with no
+                way to what it had kept). One control, the same treatment, named as the
+                header's station names it. */}
+            <Button
+              variant="secondary"
+              size="lg"
+              onClick={signedIn ? () => onNavigate('settlements') : onSignIn}
+              style={{
+                background: 'rgba(251,245,230,0.1)', color: PARCH_100,
+                borderColor: isMobile ? 'rgba(232,217,176,0.7)' : 'rgba(232,217,176,0.45)',
+              }}
+            >
+              {signedIn ? LIBRARY_LABEL : tl('hero.signin')}
+            </Button>
           </div>
           <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
             {tl('hero.reassure')}

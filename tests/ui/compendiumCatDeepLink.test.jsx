@@ -26,6 +26,12 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
+// The custom content page is behind its door (src/lib/underDevelopment.js, the owner's
+// order of 2026-12-06); this file opens that one door for itself by the shared helper.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  return (await import('../helpers/openDoors.js')).openDoors(actual, [actual.DOOR.CUSTOM_CONTENT]);
+});
 
 afterEach(cleanup);
 beforeEach(() => { window.history.replaceState(null, '', '/compendium'); });

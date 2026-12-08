@@ -1,0 +1,31 @@
+/**
+ * tests/helpers/doorSites/works.js — DOORS 5's sites (the places where a closed feature
+ * could still be worked or is offered as a next step; src/lib/underDevelopment.js, the
+ * owner's order of 2026-12-06). One row per place changed. The join unions every seat's
+ * table; one walker reads them all.
+ *
+ * Row: { file: a path under src/, doors: registry names, cure: 'withheld'|'marked'|'door'|'draw', what }.
+ */
+export const DOOR_SITES = Object.freeze([
+  {
+    file: 'src/components/surveyor/SurveyorWorkshop.jsx',
+    doors: ['custom-content', 'realm'],
+    cure: 'door',
+    what: "the workshop's Content and Run stages, and Build routed to its realm scope",
+  },
+  {
+    file: 'src/components/surveyor/ConstructionPanel.jsx',
+    doors: ['realm'],
+    cure: 'withheld',
+    what: "the Build stage's Realm scope",
+  },
+  { file: 'src/components/settlement/NextActionRail.jsx', doors: ['realm'], cure: 'withheld', what: 'the two Realm steps of the rail' },
+  { file: 'src/components/settlementDetail/useNextActionRailHandlers.js', doors: ['realm'], cure: 'withheld', what: "the rail's way into the Realm" },
+  { file: 'src/components/CommandPalette.jsx', doors: ['realm'], cure: 'withheld', what: 'the eight map lens commands' },
+  { file: 'src/components/generate/nextSteps.js', doors: ['realm'], cure: 'withheld', what: 'the post-generate map step' },
+  { file: 'src/components/settlement/FaithSection.jsx', doors: ['realm'], cure: 'withheld', what: 'the living pantheon upsell and its control' },
+  { file: 'src/components/settlementDetail/CharterRoadCard.jsx', doors: ['realm'], cure: 'withheld', what: 'the charter-road card' },
+  { file: 'src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx', doors: ['realm'], cure: 'withheld', what: 'the "Charter a road" tab of the link-a-neighbour card' },
+  { file: 'src/components/account/AccountPreferencesSection.jsx', doors: ['realm'], cure: 'withheld', what: 'the campaign map auto-save control' },
+  { file: 'src/store/settlementRegenAction.js', doors: ['realm'], cure: 'withheld', what: 'the regen burst pricing moment' },
+]);

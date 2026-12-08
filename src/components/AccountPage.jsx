@@ -22,6 +22,7 @@ import { navigate } from '../hooks/useRoute.js';
 import { auth as authService } from '../lib/auth.js';
 import { checkCivility } from '../lib/civility.js';
 import { t } from '../copy/index.js';
+import { setViewStateTitle } from '../lib/seo.js';
 import { saves as savesService } from '../lib/saves.js';
 import { startCheckout, startCustomerPortal } from '../lib/stripe.js';
 import { getPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
@@ -46,7 +47,6 @@ import { ReferralCard, RedeemBlock } from './account/ReferralRedeemBlocks.jsx';
 import AccountSupportSection from './account/AccountSupportSection.jsx';
 import AccountDataPrivacySection from './account/AccountDataPrivacySection.jsx';
 import AccountEmailPreferencesSection from './account/AccountEmailPreferencesSection.jsx';
-import AccountPreferencesSection from './account/AccountPreferencesSection.jsx';
 import AccountAiKeysSection from './account/AccountAiKeysSection.jsx';
 import AccountMessagesSection from './account/AccountMessagesSection.jsx';
 import { useOperatorMessages } from './account/OperatorMessagesProvider.jsx';
@@ -66,6 +66,22 @@ function rowsTheScrubMoved(beforeRows, afterRows) {
     before.has(String(row?.id)) && before.get(String(row?.id)) !== row
   ));
 }
+
+// ⛔ THE TAB NAMES THE SECTION (P30, the sixteenth chair's site-defects lane A,
+// 2026-12-06). Every section left the tab reading "Account", so two open sections
+// could not be told apart. Each section's own heading, as its panel prints it, leads
+// the title through lib/seo.js setViewStateTitle;
+// tests/ui/accountSectionTitleContract.test.jsx holds each one to its printed heading.
+const SECTION_HEADINGS = {
+  profile: 'Profile',
+  security: 'Login and security',
+  subscription: t('account.subscriptionHeading'),
+  messages: 'Messages',
+  support: 'Customer Support',
+  data: 'Data and privacy',
+  preferences: 'Email preferences',
+  ai: 'AI provider and keys',
+};
 
 export default function AccountPage({ onNavigateAdmin, routeSection, routeMessageId }) {
   const auth = useStore(s => s.auth);
@@ -117,6 +133,12 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     if (firstPanelPaint.current) { firstPanelPaint.current = false; return; }
     panelRef.current?.focus?.();
   }, [section]);
+
+  const signedIn = Boolean(auth.user);
+  useEffect(() => {
+    setViewStateTitle('account', signedIn ? `${SECTION_HEADINGS[section]} · Account` : null);
+  }, [section, signedIn]);
+  useEffect(() => () => setViewStateTitle('account', null), []);
 
   // Display name editing
   const [editingName, setEditingName] = useState(false);
@@ -235,7 +257,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       setProfileSaved(true);
       setTimeout(() => setProfileSaved(false), 1800);
     } catch (e) {
-      setProfileError(e.message || 'Profile update failed');
+      setProfileError(e.message || 'Your profile was not saved. Try again.');
     } finally {
       setProfileSaving(false);
     }
@@ -247,7 +269,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     try {
       await startCustomerPortal();
     } catch (e) {
-      setPurchaseError(e.message || 'Billing portal failed');
+      setPurchaseError(e.message || 'The billing page did not open. Try again, or write to Customer Support.');
       setPortalBusy(false);
     }
   };
@@ -484,10 +506,11 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
         />
       )}
 
-      {/* Product defaults + OUR durable per-category email opt-out. */}
+      {/* OUR durable per-category email opt-out. RULED-8 PP1 to PP6: the product defaults block
+          (AccountPreferencesSection) is withheld in this release; its mount is removed and nothing
+          stored changes. */}
       {section === 'preferences' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: space['space-7'] }}>
-          <AccountPreferencesSection />
           <AccountEmailPreferencesSection />
         </div>
       )}
@@ -501,7 +524,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   return (
     <Page max={layout.page}>
       {/* ── Page header — the page's one dominant focal point ────── */}
-      <PageHeader eyebrow="Your account" title="Account" subtitle={auth.user.email} />
+      <PageHeader title="Account" subtitle={auth.user.email} />
 
       {/* Left-sidebar settings layout: a 220px rail of section rows + the active
           panel. On mobile the rail reflows to a top tab strip (AccountNav
@@ -537,7 +560,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           "Sign out everywhere" (global) lives in the Security panel. */}
       <div style={{ marginTop: space['space-7'] }}>
         <Button variant="danger" size="lg" fullWidth onClick={authSignOut}>
-          Sign Out
+          Sign out
         </Button>
       </div>
     </Page>

@@ -6,7 +6,7 @@
  * The research default has no pop-up and no first-run notice anywhere, in either
  * direction. The one and only disclosure surface is the Privacy & data section, in
  * the owner's copy. This pins:
- *   - the owner's research-block heading ("You're helping improve the generator")
+ *   - the owner's research-block heading ("Generator research")
  *     and body render;
  *   - the research toggle defaults OFF (opt-IN) absent DNT / an explicit choice —
  *     consent model v3, the person-adjacent split (§359.6). ⚠ RE-POINTED: v2 had
@@ -72,10 +72,14 @@ afterEach(cleanup);
 describe('PrivacySettings — the silent research disclosure', () => {
   test('renders the owner research-block heading and body', () => {
     render(<PrivacySettings />);
-    expect(screen.getByText(/You're helping improve the generator/i)).toBeTruthy();
-    expect(screen.getByText(/studies the anonymous structure of settlements/i)).toBeTruthy();
-    expect(screen.getByText(/Never your names, prose, or secrets/i)).toBeTruthy();
-    expect(screen.getByText(/turn it off here at any time/i)).toBeTruthy();
+    expect(screen.getByText(/Generator research/i)).toBeTruthy();
+    // P11 (ruled by message): the row's line as ruled.
+    expect(screen.getByText(/studies the structure of settlements \(sizes, counts, conditions\) and their seeds, under a pseudonymous id/i)).toBeTruthy();
+    expect(screen.getByText(/It does not copy the names or text you write\./i)).toBeTruthy();
+    // P9 (2026-12-06): the row said "It's on by default; you can turn it off here at
+    // any time." beside a switch that v3 draws off; this line pinned those words. It
+    // now reads the default as stored (tests/ui/privacyDefaultWordsContract.test.jsx).
+    expect(screen.getByText(/you can turn it on here at any time/i)).toBeTruthy();
   });
 
   // RE-POINTED for consent model v3 (§359.6): research is person-adjacent, so it
@@ -83,7 +87,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
   // it renders whatever getConsent() returns, and what changed is the default.
   test('research toggle defaults OFF (opt-in) absent DNT and any stored choice', () => {
     render(<PrivacySettings />);
-    const research = screen.getByRole('switch', { name: /You're helping improve the generator/i });
+    const research = screen.getByRole('switch', { name: /Generator research/i });
     expect(research.getAttribute('aria-checked')).toBe('false');
   });
 
@@ -100,7 +104,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
 
   test('a toggle writes locally AND mirrors the whole record to the account', async () => {
     render(<PrivacySettings />);
-    fireEvent.click(screen.getByRole('switch', { name: /You're helping improve the generator/i }));
+    fireEvent.click(screen.getByRole('switch', { name: /Generator research/i }));
 
     // Local first: the choice is in force whatever the network does.
     // RE-POINTED (v3): the toggle now starts OFF, so the first click is a GRANT.
@@ -117,20 +121,20 @@ describe('PrivacySettings — the silent research disclosure', () => {
   test('a failed mirror tells the user and never reverts the toggle', async () => {
     pushTelemetryConsent.mockResolvedValue({ ok: false, reason: 'rls denied' });
     render(<PrivacySettings />);
-    fireEvent.click(screen.getByRole('switch', { name: /You're helping improve the generator/i }));
+    fireEvent.click(screen.getByRole('switch', { name: /Generator research/i }));
 
     const notice = await screen.findByRole('status');
     expect(notice.textContent).toMatch(/could not reach your account/i);
     // The toggle stays where the user put it, and so does the stored record.
     // RE-POINTED (v3): the first click is now a GRANT, so "where the user put it" is ON.
-    expect(screen.getByRole('switch', { name: /You're helping improve the generator/i })
+    expect(screen.getByRole('switch', { name: /Generator research/i })
       .getAttribute('aria-checked')).toBe('true');
     expect(getConsent().research).toBe(true);
   });
 
   test('no failure notice is rendered while the mirror is succeeding', async () => {
     render(<PrivacySettings />);
-    fireEvent.click(screen.getByRole('switch', { name: /Anonymous market research/i }));
+    fireEvent.click(screen.getByRole('switch', { name: /^Market research$/i }));
     await waitFor(() => expect(pushTelemetryConsent).toHaveBeenCalledTimes(1));
     expect(screen.queryByRole('status')).toBeNull();
   });
@@ -141,7 +145,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
       .mockImplementationOnce(() => new Promise(resolve => { releaseFirst = resolve; }))
       .mockResolvedValueOnce({ ok: true });
     render(<PrivacySettings />);
-    const research = screen.getByRole('switch', { name: /You're helping improve the generator/i });
+    const research = screen.getByRole('switch', { name: /Generator research/i });
 
     // RE-POINTED (v3): the toggle starts OFF, so the click order inverts. The
     // property under test is unchanged and in fact reads more directly now — the
@@ -160,7 +164,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     let release;
     pushTelemetryConsent.mockImplementationOnce(() => new Promise(resolve => { release = resolve; }));
     const view = render(<PrivacySettings />);
-    fireEvent.click(screen.getByRole('switch', { name: /You're helping improve the generator/i }));
+    fireEvent.click(screen.getByRole('switch', { name: /Generator research/i }));
     await waitFor(() => expect(pushTelemetryConsent).toHaveBeenCalledTimes(1));
 
     storeState.auth = {
@@ -179,6 +183,6 @@ describe('PrivacySettings — the silent research disclosure', () => {
     expect(screen.queryByRole('heading', { name: /Privacy/i })).toBeNull();
     expect(screen.getByText(/Privacy & analytics/i)).toBeTruthy();
     // The toggle rows still render regardless of chrome.
-    expect(screen.getByRole('switch', { name: /You're helping improve the generator/i })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: /Generator research/i })).toBeTruthy();
   });
 });

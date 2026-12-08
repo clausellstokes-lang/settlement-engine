@@ -17,6 +17,8 @@ import { OperationsHub, SystemsHub } from './compendium/RegistryHubs.jsx';
 import { CalamityHub } from './compendium/CatalogHubs.jsx';
 import { CompendiumHubGrid, AtoZIndex } from './compendium/CompendiumDashboard.jsx';
 import { CustomContentManager, ReadOnlyCustomContentList, CUSTOM_CATEGORIES } from './compendium/CustomContent.jsx';
+import UnderDevelopment from './UnderDevelopment.jsx';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 // The flat per-entry index (already in the compendium chunk via the global
 // search) + the lazy per-entry head helpers — V-19 long-tail routing.
 import { COMPENDIUM_INDEX } from '../domain/compendium/searchIndex.js';
@@ -351,7 +353,8 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   } else if (activeTab !== 'custom') {
     body = (
       <>
-        {searchBar('Search catalog', 'Search...')}
+        {/* Each box says what it searches, in the dossier's form (P35, 2026-12-06). */}
+        {searchBar('Search this section', 'Search this section')}
         <div style={{ padding:'14px', background:CARD, ...(standalone || isMobile ? {} : { maxHeight:'60vh', overflowY:'auto' }) }}>
           <div ref={filterRoot} data-compendium-filter-root="" style={contentColumn}>
             {renderTab()}
@@ -359,13 +362,18 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
         </div>
       </>
     );
+  } else if (doorClosed(DOOR.CUSTOM_CONTENT)) {
+    // THE DOOR (lib/underDevelopment.js, the owner's order of 2026-12-06): at every width the
+    // custom content page shows the two words in place of its search, its manager, the phone's
+    // gate and its read-only list. No premium gate or pitch stands in their place.
+    body = <UnderDevelopment door={DOOR.CUSTOM_CONTENT} />;
   } else if (isMobile) {
     // MY CUSTOM CONTENT on a phone (ruling H4: its gates unchanged inside its page).
     // The manager is desktop-grade authoring; the phone can SEARCH and READ existing
     // items, and authoring sits behind a calm "best on desktop" panel.
     body = (
       <>
-        {searchBar('Search custom content', 'Search custom content...')}
+        {searchBar('Search custom content', 'Search custom content')}
         <div style={{ padding:'14px', background:CARD }}>
           <DesktopOnlyGate
             title="Author custom content on desktop"
@@ -381,7 +389,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
   } else {
     body = (
       <>
-        {searchBar('Search custom content', 'Search custom content...')}
+        {searchBar('Search custom content', 'Search custom content')}
         <div style={{ padding:'14px', background:CARD, ...(standalone ? {} : { maxHeight:'60vh', overflowY:'auto' }) }}>
           <CustomContentManager search={search.toLowerCase()} initialCat={initialCat}/>
         </div>
@@ -420,7 +428,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
         <PageHeader
           eyebrow="Rules and data reference"
           title="Compendium"
-          subtitle="How the simulator builds and runs a settlement: the rules behind every dossier."
+          subtitle="How the simulator builds and runs a settlement."
         />
       )}
       {panel}

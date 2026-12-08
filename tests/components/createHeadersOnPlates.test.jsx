@@ -142,11 +142,11 @@ describe('the configuration before generation: no bare text on the painting', ()
     const { visited, bare } = bareTexts(root);
     // anchored: the walk reached the headers this rule is about.
     for (const must of [
-      'Create a settlement',
+      'Forge a settlement',
       'Character', 'Pick a settlement archetype to shape it in one tap',
-      '1 · Foundations', 'size, route, culture: the essentials',
-      '2 · Institutions, services & trade', 'force or forbid specifics', 'nothing forced or forbidden yet',
-      'Place in Region', 'Ready to generate',
+      'Foundations', 'size, route, culture: the essentials',
+      'Institutions, services and trade', 'force or forbid specifics', 'nothing forced or forbidden yet',
+      'Place in Region', 'Your settings',
     ]) {
       expect(visited, `the render never drew "${must}"`).toContain(must);
     }
@@ -161,7 +161,7 @@ describe('the configuration before generation: no bare text on the painting', ()
     const { container } = render(<FoundingWorlds onNavigate={() => {}} />);
     const { visited, bare } = bareTexts(container.firstElementChild);
     expect(visited).toContain('Founding Worlds');
-    expect(visited.some((t) => t.startsWith('Start somewhere already alive'))).toBe(true);
+    expect(visited.some((t) => t.startsWith('Fork one of these curated settlements'))).toBe(true);
     // anchored: the two lines above are proven visited on this render.
     expect(bare, 'text stands bare on the painted page').toEqual([]);
   });

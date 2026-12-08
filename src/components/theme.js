@@ -110,7 +110,7 @@ export const EDITOR_GROUND = 'color-mix(in srgb, var(--oc-ink-deepest) 76%, tran
 // (tree-shakeable) token definitions — NOT the first-paint `legacy` object — so
 // the Realm/map chrome that consumes them keeps them in the lazy map chunk and
 // off the first-paint closure budget. See design/tokens.js.
-export { GOLD_TXT, GOLD_SOFT, BORDER_STRONG } from '../design/tokens.js';
+export { GOLD_TXT, GOLD_TXT_PAINTED, GOLD_SOFT, BORDER_STRONG } from '../design/tokens.js';
 
 // swatch — exact-value migration swatchbook (see design/tokens.js). Routes the
 // long tail of raw inline hex colors through the token system with zero visual

@@ -97,7 +97,8 @@ describe('GalleryPage', () => {
     expect(await screen.findByText('Bramblefen')).toBeTruthy();
     expect(screen.getByText('Filters')).toBeTruthy();
     expect(screen.getByText('A wetland market town.')).toBeTruthy();
-    expect(screen.getAllByText('4').length).toBeGreaterThan(0);
+    // The vote box says what it counts (P24, 2026-12-06): this pinned its bare "4".
+    expect(screen.getAllByText('4 votes').length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByText('Bramblefen'));
     await waitFor(() => {

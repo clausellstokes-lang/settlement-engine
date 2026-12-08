@@ -448,8 +448,8 @@ export default function AccountMenu({
           <MenuRow
             icon={<CreditCard size={15} />}
             label="Manage subscription & credits"
-            ariaLabel={`Manage subscription & credits, ${creditBalance} credits remaining`}
-            trailing={<span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} credits</span>}
+            ariaLabel={`Manage subscription & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} remaining`}
+            trailing={<span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
             onClick={choose(onManageSubscription)}
           />
           {showUpgrade && (

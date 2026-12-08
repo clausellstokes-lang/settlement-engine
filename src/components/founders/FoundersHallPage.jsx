@@ -101,7 +101,9 @@ function HallTable({ roll }) {
 export default function FoundersHallPage({ onNavigate }) {
   const mobile = useIsMobile();
   const auth = useStore((s) => s.auth);
-  const [chairs, setChairs] = useState([]);
+  // null until the server answers (RULED-4 HC4): with no answer the Hall cannot know
+  // how many chairs are held, so it prints no count and no empty line.
+  const [chairs, setChairs] = useState(null);
   const [openChair, setOpenChair] = useState(null);
 
   useEffect(() => {
@@ -118,7 +120,8 @@ export default function FoundersHallPage({ onNavigate }) {
     return () => { cancelled = true; };
   }, []);
 
-  const roll = useMemo(() => buildHallRoll(chairs), [chairs]);
+  const answered = Array.isArray(chairs);
+  const roll = useMemo(() => buildHallRoll(chairs ?? []), [chairs]);
   const count = useMemo(() => hallCount(roll), [roll]);
   const letterboxOpen = showsRequestControl(count);
 
@@ -158,7 +161,7 @@ export default function FoundersHallPage({ onNavigate }) {
           </p>
         </header>
 
-        <div style={{ marginBottom: SP.lg }}><HallCounter count={count} /></div>
+        {answered && <div style={{ marginBottom: SP.lg }}><HallCounter count={count} /></div>}
 
         {/* THE ROLL — held chairs only. Zero unfilled slots reach the DOM. */}
         {roll.length > 0 ? (
@@ -172,12 +175,11 @@ export default function FoundersHallPage({ onNavigate }) {
               <ChairPlate key={chair.chair} chair={chair} index={i} onOpen={setOpenChair} />
             ))}
           </ul>
-        ) : (
+        ) : answered ? (
           <p style={covenantProseStyle}>
-            No chair has been taken yet. The Hall opens with its covenant, and the
-            first name will be written into it by invitation.
+            No chair has been taken yet.
           </p>
-        )}
+        ) : null}
 
         <HallTable roll={roll} />
 

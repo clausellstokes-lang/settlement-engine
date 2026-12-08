@@ -266,7 +266,6 @@ const FROZEN_UNANCHORED_NEGATIVES = Object.freeze({
   //   guard retired, and conflating the two would let a removal read as hardening. The
   //   un-anchored sites left with their files and nothing was anchored in their place.
   'tests/components/chronicleEditGate.test.js': 2,
-  'tests/components/covenantClaimsParity.test.js': 1,
   'tests/components/culturalTraditionPresentation.test.js': 1,
   'tests/components/customContentPresentationTranslation.test.jsx': 6,
   'tests/components/customContentSavedCard.test.jsx': 3,
@@ -296,7 +295,6 @@ const FROZEN_UNANCHORED_NEGATIVES = Object.freeze({
   'tests/components/gallery/mapShareEditorPreserveOnOmit.test.jsx': 4,
   'tests/components/generatorPresentationTranslation.test.jsx': 3,
   'tests/components/handbookClaimsParity.test.js': 2,
-  'tests/components/handbookVoice.test.jsx': 2,
   'tests/components/heraldCommandBrief.test.jsx': 1,
   'tests/components/heraldCommandDecisions.test.jsx': 3,
   'tests/components/heraldCommandSelectors.test.js': 1,

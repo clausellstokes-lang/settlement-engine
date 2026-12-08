@@ -98,14 +98,12 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
 
       {/* EXPECTATION HONESTY — stated before the control, never after it. */}
       <p style={covenantProseStyle}>
-        Chairs are few and invitations are rare. A letter may not be answered with a
-        chair. Every letter is read.
+        A letter may not be answered with a chair.
       </p>
 
       {sent ? (
         <p style={{ ...covenantProseStyle, color: HALL.ink }}>
-          Your letter is in. There is nothing to track and nothing more to do. If a
-          chair is ever offered, it will come to you.
+          Your letter is in. There is nothing to track.
         </p>
       ) : !userId ? (
         <a

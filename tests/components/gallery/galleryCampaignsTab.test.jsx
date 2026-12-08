@@ -79,6 +79,10 @@ vi.mock('../../../src/store', () => {
   return { useStore };
 });
 vi.mock('../../../src/hooks/useRoute.js', () => mocks.nav);
+// THE DOORS (src/lib/underDevelopment.js) stand in front of the Maps and Campaigns tabs; this file
+// tests the features behind them, so it opens the doors by the one shared module double.
+vi.mock('../../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../../helpers/openDoors.js')).openDoors(await importOriginal()));
 
 const CAMPAIGN_TILE = {
   slug: 'the-reach',

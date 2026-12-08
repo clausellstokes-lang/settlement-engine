@@ -293,7 +293,7 @@ describe('(c) phones keep the in-flow footer; the landing hero letterboxes on de
     // hang for the full timeout and then fail on a page that is behaving correctly. The
     // hero is the whole landing here, and it is eager, so it is what settles.
     const hero = await screen.findByRole('heading', { level: 1 });
-    expect(hero.textContent, 'presence control: the hero really rendered').toContain('thousand choices');
+    expect(hero.textContent, 'presence control: the hero really rendered').toContain('Living settlements for game masters');
 
     const footer = container.querySelector('footer');
     expect(footer).not.toBeNull();
@@ -562,7 +562,8 @@ describe('(g) the links row is the band: a stable hook, and the home button is t
     expect(container.querySelectorAll(`[${FOOTER_LINKS_ATTR}]`).length).toBe(1);
     const next = container.querySelector(`[${FOOTER_LINKS_ATTR}] + *`);
     expect(next.getAttribute('aria-label'), 'the band ends at the home button').toBe('SettlementForge home');
-    expect(next.nextElementSibling.textContent).toContain('Simulated, not AI-generated.');
+    // RULED-1 row F: "© 2026 SettlementForge. Simulated from constraints." (two spans, the row's gap between them)
+    expect([...next.nextElementSibling.children].map((el) => el.textContent)).toEqual(['© 2026 SettlementForge.', 'Simulated from constraints.']);
     // The hook changes nothing about how the row looks.
     expect(nav.getAttribute('style')).toBe('display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;');
   });

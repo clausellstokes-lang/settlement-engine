@@ -42,9 +42,17 @@ describe('About manifesto — the trust page', () => {
     const text = container.textContent;
     // The hero headline now renders through the shared PageHeader (design §2/§3).
     expect(text).toContain('A settlement that remembers what your players did to it.');
-    expect(text).toContain('The covenant');
+    // RULED-4 (1.2): About's covenant band goes; its facts join the tick's band, and the
+    // page names no covenant. (P36's one-name pin held the band's heading until then.)
+    expect(text).toContain('operations the engine can perform, each with its class and whether it can be undone.');
+    expect(text).not.toMatch(/covenant/i);  // anchored: the registry's fact, moved from the band, is asserted present just above
+    // RULED-6 (C6 narrowed): the map's fact, said of the town map alone.
+    expect(text).toContain('The town map is drawn from the same settlement as the dossier.');
+    expect(text).not.toContain('Every map renders');  // anchored: the narrowed line is asserted present just above
     expect(text.toLowerCase()).toContain('one tick, in dependency order');
-    expect(text).toContain('Caged by mechanism, not by promise');
+    // RULED-2 AI-e/AI-h (2026-12-06): the eyebrow's words became the band's heading.
+    expect(text).toContain('Where the AI fits');
+    expect(text).not.toContain('Caged by mechanism');  // anchored: the band's new heading is asserted present just above
     expect(text).toContain('Examine it thoroughly');
   });
 
@@ -73,6 +81,15 @@ describe('About manifesto — the trust page', () => {
     expect(text).toContain(CD.meta.demoWorld.name);
     // Point 129: the seed is shown to no one, the product's own fixture seed included.
     expect(text).not.toContain(CD.meta.demoWorld.seed);  // anchored: the demo world's name is asserted present just above
+  });
+
+  it('the close asks what the reader was looking at, and asks for no seed (RULED-4, X-1b)', async () => {
+    // The Bounty page's decided sentence (point 129, SEED-3) moves here with the page's retirement.
+    const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
+    const { container } = render(<AboutPage />);
+    const close = container.querySelector('#examine-it').textContent.replace(/\s+/g, ' ');
+    expect(close).toContain('tell us what you were looking at');
+    expect(close).not.toMatch(/\bseed\b/i);  // anchored: the decided words are asserted present in the same text just above
   });
 
   it('carries the positioning ladder that crossed the split (every /compare* link lands here)', async () => {

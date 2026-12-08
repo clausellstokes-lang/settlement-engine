@@ -40,7 +40,7 @@ export default function AboutWhatThisIs() {
   const header = {
     eyebrow: 'What this is',
     title: 'A settlement that remembers what your players did to it.',
-    subtitle: 'A deterministic world simulator, and the architecture that makes its promises structural.',
+    subtitle: 'A deterministic world simulator, and how it works.',
   };
 
   return (

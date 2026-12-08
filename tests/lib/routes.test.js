@@ -194,9 +194,11 @@ describe('routes — UX Phase 4 Realm IA back-compat', () => {
 
 describe('routes — titles + guards', () => {
   it('home is the bare site name; others are suffixed', () => {
-    expect(titleForView('generate')).toBe('SettlementForge');
+    // P30 (2026-12-06): Create was the bare site name and sign in was "Sign In" (Title
+    // Case); Create is titled by its heading, sign in by its function in sentence case.
+    expect(titleForView('generate')).toBe('Forge a settlement · SettlementForge');
     expect(titleForView('pricing')).toBe('Pricing · SettlementForge');
-    expect(titleForView('signin')).toBe('Sign In · SettlementForge');
+    expect(titleForView('signin')).toBe('Sign in · SettlementForge');
   });
 
   it('declares guards only on the gated routes', () => {

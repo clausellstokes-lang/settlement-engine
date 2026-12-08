@@ -29,6 +29,7 @@
 import { makeActionResult } from './actionResult.js';
 import { refusalOf } from '../lib/refusalReasons.js';
 import { sectionRerollRefusalOf, SECTION_REROLL_REFUSAL_REASONS, engineSessionSuperseded } from '../lib/engineRefusal.js';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
 /** The reasons this lane may record (engineRefusal.js), as a set. */
 const ENGINE_REASONS = new Set(SECTION_REROLL_REFUSAL_REASONS);
@@ -195,9 +196,11 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
   // P103 / X-2 — Track session regen-burst. When the user crosses 5
   // regens in a single session, fire regen_burst (worldbuilder hint
   // for locks/drift/chronicle). Counter lives in-memory only since
-  // it's a session-scoped behavior signal.
+  // it's a session-scoped behavior signal. The moment sells the Realm's worldbuilder
+  // controls, so it does not fire while the realm door is closed (lib/underDevelopment.js,
+  // the owner's order of 2026-12-06); the counter counts as before.
   set((s) => { s.sessionRegenCount = (s.sessionRegenCount || 0) + 1; });
-  if ((state.sessionRegenCount || 0) + 1 === 5) {
+  if ((state.sessionRegenCount || 0) + 1 === 5 && !doorClosed(DOOR.REALM)) {
     import('../lib/pricingMoments.js').then(({ triggerPricingMoment }) => {
       triggerPricingMoment('regen_burst', (/** @type {unknown} */ content) => {
         get().setActivePricingMoment(content);

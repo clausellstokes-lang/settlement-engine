@@ -26,6 +26,7 @@ import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 export default function PlaceInRegionCard() {
   const config = useStore(s => s.config);
@@ -60,6 +61,9 @@ export default function PlaceInRegionCard() {
   );
 
   // ── Premium gate: read teaser, never an interactive control ────────────────
+  // The teaser and its Upgrade sell the Realm and custom content, so they are
+  // withheld while either page is closed (src/lib/underDevelopment.js).
+  if (!canManage && (doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT))) return null;
   if (!canManage) {
     return (
       <div data-testid="place-in-region-card" style={wrap}>
@@ -78,7 +82,11 @@ export default function PlaceInRegionCard() {
   }
 
   const targetId = config.targetCampaignId || '';
-  const deityRef = config.primaryDeityRef || '';
+  // While the custom content page is closed the deity picker is withheld and a stored
+  // patron is not given to a new town (store/settlementGenerateAction.js), so the card
+  // does not name it; the stored value is left as it is.
+  const deityOffered = !doorClosed(DOOR.CUSTOM_CONTENT);
+  const deityRef = deityOffered ? config.primaryDeityRef || '' : '';
 
   return (
     <div data-testid="place-in-region-card" style={wrap}>
@@ -100,11 +108,11 @@ export default function PlaceInRegionCard() {
             {campaigns.map(c => <option key={c.id} value={c.id}>{realmNameOf(c)}</option>)}
           </select>
           {campaigns.length === 0 && (
-            <span style={{ fontSize: FS.xs, color: BODY }}>No campaigns yet. Create one in the Realm, then return here.</span>
+            <span style={{ fontSize: FS.xs, color: BODY }}>No campaigns yet. Create one in the Library, then return here.</span>
           )}
         </label>
 
-        <label htmlFor="place-deity" style={{ display: 'grid', gap: 4 }}>
+        {deityOffered && <label htmlFor="place-deity" style={{ display: 'grid', gap: 4 }}>
           <span style={{ fontSize: FS.xs, fontWeight: 700, color: SECOND, letterSpacing: '0.05em', textTransform: 'uppercase' }}>Patron deity at birth</span>
           <select
             id="place-deity"
@@ -118,7 +126,7 @@ export default function PlaceInRegionCard() {
           {deities.length === 0 && (
             <span style={{ fontSize: FS.xs, color: BODY }}>Author a deity in the Compendium to assign one at birth.</span>
           )}
-        </label>
+        </label>}
       </div>
 
       {/* Footer summary of the chosen-state outcome — the card's highest-signal

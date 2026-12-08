@@ -96,10 +96,10 @@ describe('AccountPage — decomposition smoke', () => {
     expect(screen.getByText(/no messages from SettlementForge/i)).toBeTruthy();
   });
 
-  test('mounts product defaults beside the durable email-category controls', async () => {
+  test('mounts the durable email-category controls; the product defaults block is withheld (RULED-8 PP1 to PP6)', async () => {
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
     render(<AccountPage routeSection="preferences" onNavigateAdmin={() => {}} />);
-    expect(screen.getByText('Product Preferences')).toBeTruthy();
+    expect(screen.queryByText(/^Product preferences$/i)).toBeNull();
     expect(screen.getByText('Email preferences')).toBeTruthy();
     expect(screen.queryByLabelText(/^Email notifications$/i)).toBeNull();
   });
@@ -121,7 +121,7 @@ describe('AccountPage — decomposition smoke', () => {
       </OperatorMessagesProvider>,
     );
     expect((await screen.findByLabelText(/subject/i)).value).toBe('Re: Route-linked concern');
-    expect(screen.getByRole('status').textContent).toMatch(/linked to that notice/i);
+    expect(screen.getByRole('status').textContent).toMatch(/This ticket is linked to it/i);
   });
 });
 

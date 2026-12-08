@@ -280,13 +280,13 @@ describe('the lane records a reason for every gate it closes', () => {
   // The chair's two examples, VERBATIM (2026-11-10), and the third phrase on its own.
   test('engine_remote_unsupported inside a campaign: the chair\'s first example, verbatim', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'campaign',
-      'This build’s forge cannot yet make a settlement inside a campaign, so no settlement was made.'));
+      'This build’s forge cannot make a settlement inside a campaign, so no settlement was made.'));
   test('engine_remote_unsupported with a neighbour and homebrew: the chair\'s second example, verbatim, in order', () =>
     unsupportedSaysWhatWasAskedFor(['customContent', 'neighbour'], 'standalone',
-      'This build’s forge cannot yet make a settlement with a neighbour active and with your custom content, so no settlement was made.'));
+      'This build’s forge cannot make a settlement with a neighbour active and with your custom content, so no settlement was made.'));
   test('engine_remote_unsupported with an account\'s own environment names the custom content switch', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'standalone',
-      'This build’s forge cannot yet make a settlement with your custom content, so no settlement was made.'));
+      'This build’s forge cannot make a settlement with your custom content, so no settlement was made.'));
 
   // remote-path R3, kept after FU-4 struck the clause from the sentence:
   // a failed forge or regenerate leaves the draft that was on the page exactly in place.

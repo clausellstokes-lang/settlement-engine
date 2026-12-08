@@ -55,9 +55,11 @@ const RECURRENCE = /per month|\/mo\b|monthly|per year|annually/i;
 const SLOTS = Object.freeze({
   wanderer: Object.freeze({
     label: 'Free',
-    sub: 'forever',
+    // "forever" was cut from the Free tier's price line (RULED-4 G7, 2026-12-08, rule C): the slot
+    // prints "Free" and no sub-line.
+    sub: null,
     money: false,
-    ruling: 'NOT A PRICE. "Free / forever" quotes no figure and names no recurrence; it is '
+    ruling: 'NOT A PRICE. "Free" quotes no figure and names no recurrence; it is '
       + 'as true under the lock as after it, so the lock has nothing to say about it.',
   }),
   cartographer: Object.freeze({

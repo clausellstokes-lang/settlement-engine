@@ -1,6 +1,6 @@
 # THE FOURTH JOIN — state (JOINER 5, a seat of the sixteenth chair; branch `lane/fourth-join-2026-12-06`)
 
-**THE LATEST STEP: FOURTH JOIN STEP 9 041edb4d0a** (figures amend; a builder (SERVER-VEIL) merges this tip; tests/security 2 by ruling; tests/lint 17 in 7, TOTALITY green; tests/lib 0; tests/domain the same 8 in 5). Before it: FOURTH JOIN STEP 10 9bbc3b648.
+**THE LATEST: JOINER 10 CLOSED at the join's tip e4118fcd94 (D-debts 3 joined; the three new lint reds laid by lane; see "JOINER 10" at the end).** Before it: JOINER 9 CLOSED at the join's tip 1aeee92d6a (the doors, wave 0 and D-debts 1 and 2 in; part 1 of the one set of runs read; see "JOINER 9" at the end, its CLOSE section first).** Earlier: FOURTH JOIN STEP 9 041edb4d0a (figures amend; a builder (SERVER-VEIL) merges this tip; tests/security 2 by ruling; tests/lint 17 in 7, TOTALITY green; tests/lib 0; tests/domain the same 8 in 5). Before it: FOURTH JOIN STEP 10 9bbc3b648.
 
 Base: the third join's tip `675c51380d` (code tip `c78a67ade1`). The chair's ruling: JOIN AS BUILT, DECLARE WHEN READ. One lane
 at a time, each `git merge --no-ff <sha>` its own commit, pushed. CONFIRMED = executed in this seat; PLAUSIBLE otherwise. Every
@@ -232,3 +232,504 @@ highest stays #153; plants 168.
 | the grants register | KEPT_OPEN 3 -> 2, USER 82 -> 83 (NOBODY 74 -> 78: the four new helpers); the checker's ACL gains `authenticated` | `hostedDefaultGrants` (its KEPT_OPEN count pin, moved by the lane), `savedMapsGuardGrant.pglite` |
 | the search-path baseline | one row out (`public._gallery_public_tile_rows`), the shrink direction | `migrationSearchPathPin` (green) |
 | the estate's file count (sovereignty census, pinned 3,996, already red) | 4,088 at step 9 -> 4,092 at step 11 | `sovereigntyLightingContract` "THE CENSUS IS AN ASSERTION, NOT A SENTENCE"; the owner's |
+
+### FOURTH JOIN STEP 12 582b51b56 (written 22:46Z; the timeout commit fb2f7f06c)
+| step | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| 12 | share @ fdf90360b0 (SHARE 3 BUILT; code 61abc959d3; cut from the server lane at 1f0a10cdb2, so it brings its own 16 commits only) | 582b51b56 | ONE file, `scripts/mutation-sweep.sh`, one place (both sides appended plants after #148): both kept, the join's #149 to #153 unchanged, then the lane's four renumbered after #153 in the lane's order, comment headers only. The sweep's added lines equal the lane's own diff (from 1f0a10cdb2) headers apart; `bash -n` clean; 182 `check_caught` lines (+4); each of the four perl anchors applies on the joined tree (run on copies). The mutation manifest (both sides touched) merged clean, patch-equal to the lane's diff, parses. The other 21 files arrive byte-equal to the lane's tip. The push hook passed (20:46:37Z to 20:49:16Z) | below |
+
+THE PLANT MAP, the lane's number -> the join's:
+| lane's plant | where | join's |
+|---|---|---|
+| #159 the snapshot a map share makes prints a member's name where a name belongs | sweep | **#154** |
+| #160 the living-world panel prints no save id | sweep | **#155** |
+| #161 every snapshot the editor can make is stored | sweep | **#156** |
+| #162 the party link prints a settlement by a name its page holds | sweep | **#157** |
+| #163 the gallery detail's digest printed raw; #164 the predicate without the id's shape; #165 ids read without one letter case; #166 the digest printed with an id left; #167 a name with no id beside it printed as given | BY HAND (in no sweep file; executed and restored by the lane, its STATE) | no join number (rows kept here; the sweep's next free number stays #158) |
+| unnumbered, by hand: the players' feed bypassed in the snapshot maker; arm (f)'s two planted readers; the War tab without its member names; the save's column back in the patch | BY HAND | no join number |
+Plants in the sweep before: 168; after: 172; #140 to #157 each used once.
+
+| run (each whole, at 582b51b56) | result | read by name against step 11 (d7cff3c6d) / step 9 |
+|---|---|---|
+| tests/security (20:49:16Z to 21:04:32Z) | 1 red of 2,651 (1 skipped, as before) | arm (f) of `playerFilesAtRest` ("every feed a players' audience reads passes through the players' feed: the census, with its count pin"), BY RULING (the feed lane cures it at step 13). Nothing else; the snapshot arm passed (10,978 ms at the old 20,000 ms limit) |
+| tests/lint (21:04:32Z to 21:19:00Z) | 17 red in 7 files of 3,483 | THE SAME 17 by name as at step 11 (diffed title for title). None added |
+| tests/lib (21:19:00Z to 21:19:54Z) | 0 red of 1,925 | the same |
+| tests/domain, shards 1/4 to 4/4 (21:19:54Z to 21:58:21Z) | 8 red in 5 files of 21,182 (3 + 0 + 5 + 0) | THE SAME 8 in 5, the third join's: editWorldFactResources 2, mergeLadderHeldKeys 3, townCartographyCalibration 1, worldFactRederive 1, governmentNameClassifiers127 F3 (the file alone, after the runs: `institutionDescShown.js: 1 (listed 0)`, the same offender) |
+No red is new after step 12, so none needed laying on the step 11 tree.
+
+**THE TIMEOUT (the brief's one test edit), fb2f7f06c:** `mapShareSnapshotWithholds` "PLANTED: ..." set no limit and ran under the
+config's 20,000 ms. tests/security whole on the joined tree, three runs with the default lifted (no time censored): 11,886 ms
+(21:58:22Z to 22:13:36Z), 11,017 ms (to 22:28:59Z), 9,950 ms (to 22:44:12Z); each run otherwise read arm (f) alone. New limit
+**60,000 ms** (five times the largest measure; three times the old limit the arm crossed on two lanes). The file alone after:
+4 of 4; `testRatchet` and `pgliteHookTimeoutRatchet` 108 of 108.
+
+**Stored figures:** the lane names none re-recorded and none risen (its STATE). On the join: the estate's file count
+(sovereignty census, already red) 4,092 at step 11 -> 4,096 at step 12 (the lane's new files); door: that census, the owner's.
+
+## Next (JOINER 8)
+Steps 11 and 12 done. WAITING for the chair's message: step 13 (`lane/feed-cure-2026-12-06`, which cures arm (f)), step 14
+(`lane/figures-2026-12-05`), the server lane's unit 3 as its own step; then part E once (generators, build and byte ceilings,
+components, pdf).
+
+## JOINER 9 (the seventeenth chair's joiner seat; start file `docs/chair/2026-12-08/seventeenth/prompts/START-JOINER-9.txt` on the record at a55d814327)
+
+Seated 2026-12-08 15:55 UTC. HEAD at seating: c0a157a5ce9f7d31f8b5f7c38c6a67b1f9fdab63 (= the brief's). Set up: `npm ci`, unshallowed,
+the ledger ref fetched. Both lane tips equal the remote (`git ls-remote`, 15:56Z). Scratch base worktree `/home/user/wt-base`
+(detached, node_modules linked; not committed).
+
+### THE DOORS STEP, merges 1 and 2 (written 16:00Z)
+| merge | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| D-draw | doors-draw @ 87863c1aab | 009560097b | none. 51 files: 50 arrive byte-equal to the lane's tip; `scripts/mutation-coverage-manifest.json` patch-equal to the lane's diff, parses | the lane's 24 test files (every test file it adds or changes) + mutationCoverageManifest (15:56:48Z to 15:57:08Z): 25 files, 267 of 267, exit 0 |
+| T-4e | — | 285f817499 | `tests/store/customContentReaders.walker.test.js`, a comment only: the header's sentence "Its basename avoids the mutation manifest's name pattern: the row a walker of that name would owe is in a file this lane does not hold." struck. sha256 ffec9749e8dd6d59…cc4fe30 -> ca7149dcca48fe02…56bad3cd (after the hook's eslint pass, unchanged) | the file + mutationCoverageManifest: 15 of 15 |
+| D-works | doors-works @ f67d36ac37 | b8c272c0bd | ONE, `tests/components/launchLock.upsells.test.jsx` (each lane its own double of the doors' registry). ONE double kept, the works lane's (`DOORS_OPEN.names` through `tests/helpers/openDoors.js`, identical on both lanes); the draw lane's four arms (PlaceInRegionCard teaser, DeityAssignmentPanel free and lapsed renew, EventComposerDeityField) set `DOORS_OPEN.names = ['realm', 'custom-content']` (exactly the set its own double opened); its reset kept as `beforeEach(() => { DOORS_OPEN.names = null; })`; the works arm's `onTestFinished` as written. No `expect` line of either side touched. Count: 12 of 12 at the draw tip, 12 of 12 at the works tip (12 of 12 at c0a157a5ce), 12 of 12 merged. Mutants (restored, sha256 equal): the draw's PlaceInRegionCard arm unopened 1 red (that arm); the works' FaithSection arm unopened 1 red (that arm). The other 49 files equal the works tip but the manifest, patch-equal to the lane's diff (its doors' mounts row came in at D-draw, once, from DOORS 1), parses | the lane's 13 test files + mutationCoverageManifest (ended before 15:59:49Z): 14 files, 195 of 195, exit 0 |
+
+**THE FOUR PINS** (`tests/build/engineServiceStoreParity.test.js`), by name: "generate: the bundle's birth for the wire body equals the
+local core on the store's request, stamp included"; "generate: an account that may customize, with custom content turned off —
+neither side stamps"; "derive: the remote re-derivation of a store-born world equals the local one"; "regenSection: the bundle's
+passes over the wire body equal the local passes over the store-born world". RED ALIKE, 4 of 4, at c0a157a5ce (scratch), after
+D-draw, and after D-works. The stale bundles' (the base's): NAMED for the rebuild at the final tree (W-138). The merges add none.
+
+**The chair's word (T-13, 16:08Z):** merges 1 and 2 ACCEPTED; the four pins accepted as the stale bundles', NAMED for the rebuild.
+THE ORDER CHANGED: D-guide third (cut from the mark's commit 748421724a on the cures lane), then D-cures and D-doors.
+
+### THE DOORS STEP, merge 3 (written 16:09Z; first stamped 16:13Z in error)
+| merge | lane @ sha | merge commit | conflicts | gate at the merge |
+|---|---|---|---|---|
+| D-guide | doors-guide @ 9fe9ff85571c (DOORS 15 BUILT; merge base 1cdf61283b; 12 commits, the mark's 748421724a among them) | 149b642c5c | none. All 22 files the lane changes from 1cdf61283b arrive byte-equal to its tip; it touches neither the manifest nor the sweep | the lane's 10 test files (its sites walker `doorsGuideSites` among them) + mutationCoverageManifest + `doorMounts.walker` (16:07:09Z to 16:07:19Z): 12 files, 57 of 57 |
+
+**The two walkers DOORS 15 measured** (`tests/lint/negativeAssertionAnchor.walker.test.js`, `tests/lint/sovereigntyLightingContract.walker.test.js`),
+read on the joined tree 149b642c5c (16:07:30Z to 16:07:38Z): 3 red of 43. The offenders listed by two temporary probe copies of the
+walkers (a print added, deleted at once, `git status` clean after). Each lane's tip read alone (the two files, in `/home/user/wt-base`):
+| arm | on the join | by file, with its lane (CONFIRMED red at that lane's own tip) |
+|---|---|---|
+| anchor walker, "no NEW un-anchored negative" (green at c0a157a5ce) | 5 files | `tests/components/doorMounts.walker.test.js` lines 111, 112, 124 (DOORS 1's; red at 1cdf61283b, the guide tip, the works tip, the draw tip; the doors lane anchors it, 26ed3c53 there); `tests/components/customContentDrawComposer.test.jsx` 116, 117, 118, 124, 125, `tests/components/deityAssignmentPanel.test.jsx` 100, 160, 181, 193, 221, `tests/store/customContentDrawRemote.test.js` 104, 105, 106 (DOORS-DRAW's: 4 files red at 87863c1aab); `tests/components/doorsWorksRows.test.jsx` 143, 158 (DOORS-WORKS': 2 files red at f67d36ac37) |
+| sovereignty, "EACH-FAMILY PARK DEBT ONLY SHRINKS" (106 at c0a157a5ce, the ceiling) | 108 | +`tests/components/doorMounts.walker.test.js` (DOORS 1's; 107 at 1cdf61283b and at the guide and works tips) and +`tests/store/customContentDrawRuntime.test.js` (DOORS-DRAW's; 108 at 87863c1aab). No other file enters or leaves the list |
+| sovereignty, "THE CENSUS IS AN ASSERTION" (already red) | the estate's file count 4,117 (4,096 at c0a157a5ce) | the doors' new files; the owner's signing; NAMED, not moved |
+
+**The chair's word (T-17, T-19; read 16:24Z):** merge 3 ACCEPTED. The walkers' debts are T-2's, not a merge's: the mounts walker's
+anchors clear at D-doors (26ed3c53 there), its `test.each` park goes to DOORS 14 in its own lane; the draw and works lanes' five test
+files go to DOORS 18 (`lane/doors-debts-2026-12-08`, cut from 21297794ce), to come as one more merge, D-DEBTS. ORDER: D-cures;
+D-doors (with it, the readers' walker's header line 2, its own commit); D-debts; THEN the one set of runs, whose table is also the base
+of the site rebuild's lanes (every red with its owner).
+
+### THE DOORS STEP, merge 4 (written 16:27Z)
+| merge | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| D-cures | doors-cures @ 45d080a126 (DOORS 16 BUILT d455bffc57 + its record commit; merge base 748421724a, the mark's commit, in since D-guide) | a3e45a3512 | ONE, `scripts/mutation-coverage-manifest.json`: both sides appended one row after the doors' mounts walker's (the join's `tests/store/customContentReaders.walker.test.js`, the lane's `tests/components/doorSites.walker.test.js`). Both kept, the join's first; parses; the merge's diff of the file against the join equals the lane's own diff (sorted lines). `src/copy/en.js` (both sides) merged clean, patch-equal to the lane's diff. The other 36 files equal the lane's tip | the lane's 7 test files + mutationCoverageManifest (16:25:09Z to 16:25:22Z): 8 files, 68 of 68. Then the guide's 10 files again (the cures lane changed the mark after the guide's base): **1 red of 36**, below |
+
+**A RED OF TWO LANES (no conflict; neither tip shows it):** `tests/components/doorsGuideLivingWorld.test.jsx` "the two Realm buttons are
+withheld, the mark stands under the head and after the rung": `expected 'rgb(217, 181, 102)' to be 'rgb(201, 162, 76)'` at line 61.
+The guide's test (DOORS 15, green at 9fe9ff8557, cut from the mark's commit) pins the mark's colours as `GOLD` on dark (line 61) and
+`GOLD_TXT` on light (line 66); the cures lane (DOORS 16, d455bffc57) changed `src/components/UnderDevelopmentMark.jsx` to `GOLD_B` on
+dark and `GOLD_TXT_PAINTED` on light ("the mark's two golds by measure"). The other nine guide files green. Not cured here.
+
+**THREE REDS CALLED "THE BASE'S" (the chair's item 5), each file alone, at c0a157a5ce (scratch) and at a3e45a3512:**
+| file | at c0a157a5ce | at the tip | first commit of the fourth join that reds it (by `git log --first-parent 675c51380d..` on the files it reads) |
+|---|---|---|---|
+| `tests/copy/landingProseGrounding.test.js` "the realm body narrates the advance timeline the fixture carries" (no "uathach o'neill shields their people" beat) | red, 1 of 12 | red, the same | NONE: the files it reads (`src/copy/landing.js`, `src/components/home/landingFixture.js`) are untouched by the join until D-cures (which leaves it red). The fixture was last re-derived at 64fcebd4dc (2026-12-05, the third join's door, seed lf-033), an ancestor of 675c51380d: the third join's |
+| `tests/copy/voiceMechanics.test.js` "per-file JSX debt exactly matches the baseline"; "total JSX debt never grows past its committed budget" (`src/components/gallery/CampaignStatePanel.jsx`: bang 0 -> 2; total 2 against 0) | red, 2 of 33 | red, the same | **582b51b569, step 12 (share @ fdf90360b0)**: the only join commit touching that file (+177 -16); the baseline and the test untouched by the join |
+| `tests/docs/docCounts.test.js` "ARCHITECTURE.md states the real migration count" (`ARCHITECTURE.md` line 269 says 215) | red, 215 against 217 | red, the same | **32c9de348e, step 3 (log-mask, migration 216)**: 215 files at 675c51380d (green), 216 at 32c9de348e; 217 from d7cff3c6d4 (step 11, server-veil). `ARCHITECTURE.md` untouched by the join |
+
+**The chair's word (T-20, read 16:30Z):** wave 0 of the site's rebuild joins now, three lanes closed and accepted by the sixteenth chair
+(W-68, W-72, W-74, W-75), merge base fcc2894aa7: S-0a, S-0b, S-0c, consecutive, after D-cures and before D-doors and D-debts. A conflict
+outside the two registers is a STOP; a door test that reds is a STOP. After each: the lane's own test files, `doorSites.walker`,
+`doorMounts.walker`; and here also mutationCoverageManifest and every test file the four doors lanes merged so far add or change (48 files).
+
+### WAVE 0 OF THE SITE'S REBUILD (written 16:41Z; first stamped 16:42Z in error)
+| merge | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| S-0a | site-defects-a @ 3676c824e5 | 6977295b99 | ONE, `scripts/mutation-sweep.sh`, two places, both kept, the join's first: MUTATED_FILES (+9 rows) and the plants (the lane's fifteen "SITE-DEFECTS A, Pn" plants, unnumbered, unchanged). Added lines equal the lane's; `bash -n` clean; 172 -> 187 `check_caught`; each of the 15 perl anchors applies on the joined tree (run on copies). Both-sides files merged clean, each patch-equal to the lane's diff: the manifest, `src/App.jsx`, `src/components/CommandPalette.jsx`, `src/copy/en.js`, `src/lib/seo.js`; the rest equal the lane's tip | its 20 test files + the two walkers + the manifest test (16:31:31Z to 16:31:42Z): 23 files, 147 of 147. The doors' 48: 462 of 463, the one red the D-cures red below |
+| S-0b | site-defects-b @ e51af968ba | d00d344504 | ONE, `scripts/mutation-coverage-manifest.json`: both inserted rows at the head of "invariants" (the join's eight veil and server-veil rows, the lane's two copy rows); both kept, the join's first; parses; the merge's change of the file equals the lane's diff. Both-sides files clean and patch-equal: `src/copy/en.js`, `src/design/tokens.js`, `tests/components/postGenCoach.test.jsx`. No sweep plant | its 22 test files + the two walkers + the manifest test (16:32:45Z to 16:33:05Z): 25 files, 233 of 234, the one red below. The doors' 48: as after S-0a |
+| S-0c | site-defects-c @ ff360fee11 | **318729abca** (pushed 16:39Z; the sha sent to the chair at once) | ONE, `scripts/mutation-sweep.sh`, two places, both kept, the join's first: MUTATED_FILES (+9 rows) and the plants: the lane's eleven, numbered #149 to #159 on its base, RENUMBERED #158 to #168 in its order (comment headers only). Added lines equal the lane's, headers apart; `bash -n` clean; 187 -> 198 `check_caught`; #140 to #168 each used once. Both-sides files clean and patch-equal: the manifest, the sweep, `CompendiumPanel.jsx`, `compendium/CatalogTabs.jsx`, `gallery/GalleryCampaigns.jsx`, `howto/AboutManifesto.jsx`, `src/copy/landing.js` | its 19 test files + the two walkers + the manifest test (16:39:20Z to 16:39:37Z): 22 files, 119 of 119 (`landingProseGrounding` among them: GREEN now, the lane's P40 re-grounds `realm.body2` on the third join's fixture). The doors' 48 (to 16:40:13Z): as after S-0a |
+
+THE PLANT MAP (S-0c), the lane's number -> the join's: #149 P10 Pricing sells the living realm as the code runs it -> **#158**; #150 P1
+legal links -> **#159**; #151 P11 gallery search first in keyboard order -> **#160**; #152 P12 filter chip names -> **#161**; #153 P18
+compendium hub two columns on a phone -> **#162**; #154 P19 a tier entry lands on its own row -> **#163**; #155 gallery population and
+votes -> **#164**; #156 P34 gallery hub back link -> **#165**; #157 P35 compendium search boxes -> **#166**; #158 P36 one covenant name ->
+**#167**; #159 P38 Thorpe -> **#168**. Plants before: 172; after the three: 198.
+
+**THE RED IN S-0b's OWN FILE, LAID (not new):** `tests/components/phoneChromeFloor.census.test.js` "each surface matches its registry row,
+and an owned surface may only shrink". Green at S-0b's tip (its rows re-recorded there). Red at c0a157a5ce with 5 rows (VEIL-CURE 2's +1
+floored line on /create, /settlements, /realm, /map, /gallery, named at step 8b); red after D-draw and at every doors tip and DOORS 1
+(1cdf61283b) with 7 (+ /realm roots 2 -> 3, /map roots 2 -> 3: DOORS 1's realm door, the doors lane's stored figure). After S-0b: the
+same 7 against the lane's re-recorded rows (/create 624 -> 625, /settlements 869 -> 870, /realm roots 2 -> 3 and floored 496 -> 497, /map
+the same, /gallery 669 -> 670). Not re-recorded. Owners: VEIL-CURE 2 (the +1 floored rows) and the doors lane (the roots rows).
+
+**THE D-CURES RED, still the only door red:** `doorsGuideLivingWorld` (above). No door test reds after S-0a, S-0b or S-0c.
+
+**WORDS THE WAVE CHANGED WHERE THE JOIN OR A DOOR ALSO WORKS (for the words builders):** no hunk of any of the three lanes touches or
+abuts (3 lines) a hunk of the join's side in the same file. Lane strings: S-0a `src/copy/en.js` auth.resetPageSubtitle, the reset page's
+prose and failed, confirm-email expired, goSignIn ("Go to Sign In" -> "Go to sign in"), the verify page's failed, account.subscriptionHeading
+("Subscription & Credits" -> "Subscription", rendered by `AccountSubscriptionSection.jsx` and `AccountPage.jsx`). S-0b `en.js` the
+not-found body (" or the link that sent you here may have gone stale" -> " or the link may have gone stale"), dossierFirstCallouts and
+firstDossierCallouts REMOVED. S-0c `src/copy/landing.js` realm.body2 (re-grounded) and `src/copy/pricingPage.js` band2.serviceLine (new
+text). Where a door meets them: `PricingPage.jsx` renders band2.serviceLine followed by the Realm's mark (`UnderDevelopmentMark
+doors={DOOR.REALM}`, D-cures); `LandingBelowFold.jsx` renders realm.body2 under the realm stop's block mark (D-cures). Lane C's visible
+strings in files the doors also changed: `AboutManifesto.jsx` band title "The covenant" -> "The Portability Covenant" (DOORS 7 marks a
+sentence there); `CompendiumPanel.jsx` search boxes "Search catalog"/"Search..." -> "Search this section", "Search custom content..." ->
+"Search custom content" (DOORS 1's doors there); `CatalogTabs.jsx` the tier word through SIZE_LABEL ("Thorpe"; DOORS 10 marks there).
+Stale copy noticed, not touched: `src/components/organic/samples/fixtures.js` still holds the old serviceLine text.
+
+**For the one set of runs:** S-0c changes `src/domain/compendium/searchIndex.js` and `tests/domain/compendiumSearchDrift.test.js`, so
+`tests/domain` runs in four shards.
+
+**The chair's word (T-23, queued 16:36Z, read 16:45Z):** merge 4 ACCEPTED. D-doors straight after S-0c; the words builders are cut
+from the tip that holds S-0a, S-0b, S-0c AND D-doors (the sha sent at once). The mark-colour red goes to DOORS 18 inside D-debts. Owners of
+item 5 (RULED): `landingProseGrounding` the landing's words builder (green since S-0c); `voiceMechanics` the shell's words builder;
+`docCounts` this seat's, ONCE, at the final tree; the four parity pins the final tree's (W-138).
+
+### THE DOORS STEP, merge 5 (written 16:50Z)
+| merge | lane @ sha | merge commit | conflicts | gate at the merge |
+|---|---|---|---|---|
+| D-doors | doors @ 36462b8f00 (DOORS 14 BUILT 1e3593a5bb + its STATE commit; merge base 1cdf61283b) | 228919a16f | none. 43 files: 42 equal the lane's tip; the manifest (both sides) patch-equal to the lane's diff, parses; the sweep untouched (198 `check_caught`) | its 8 test files: 7 + doorSites.walker + mutationCoverageManifest (16:48:47Z to 16:48:54Z): 9 files, 67 passed, 1 skipped (`accountGalleryLazy` "build: the Account page's static closure names none of the six chunks", it reads `dist`: read in the build run); `tests/security/accountShareEnd.pglite.test.js` alone: 8 of 8. Every doors test file (54, the five lanes) (to 16:49:41Z): 480 passed, 1 skipped, 1 red, the mark-colour red (DOORS 18) |
+| header | — | e5ce0621e7 (pushed 16:48Z; the sha sent to the chair at once) | `tests/store/customContentReaders.walker.test.js` line 2, a comment: "customContentReaders.test.js" -> "customContentReaders.walker.test.js". sha256 ca7149dcca48fe02… -> b3025f3c8b93bf00… | the file 5 of 5 |
+
+**The two lint walkers after D-doors, by name** (16:49:41Z to 16:49:48Z; probe copies, deleted at once):
+| arm | after D-doors | by file and lane |
+|---|---|---|
+| anchor walker "no NEW un-anchored negative" | 5 files | `doorMounts.walker` LEFT (D-doors cured it). Still: DOORS-DRAW's 3 (`customContentDrawComposer` 116-118, 124, 125; `deityAssignmentPanel` 100, 160, 181, 193, 221; `customContentDrawRemote` 104-106) and DOORS-WORKS' 1 (`doorsWorksRows` 143, 158): D-debts. NEW TO THE JOIN at S-0b: `tests/components/surveyorDoorPress.test.js` line 34 (SITE-DEFECTS B, its commit dfbe334d1e; red at the lane's own tip e51af968ba, green at its base fcc2894aa7); the walker was already red on the join, so no green test was turned red |
+| sovereignty "EACH-FAMILY PARK DEBT" | 107 (ceiling 106) | `doorMounts.walker` LEFT. Still: `tests/store/customContentDrawRuntime.test.js` (DOORS-DRAW: D-debts) |
+| sovereignty census | 4,159 (4,096 at c0a157a5ce) | the owner's signing; NAMED, not moved |
+
+### D-DEBTS (1) AND (2) (written 18:38Z)
+The chair (16:53Z, 16:57Z): D-debts merges in parts; the one set of runs starts after (2), not before.
+| merge | lane @ sha | merge commit | conflicts | read at the merge |
+|---|---|---|---|---|
+| D-debts (1) | doors-debts @ eec9dfaa48 (DOORS 18 BUILT 88c69e0d7a; base d455697c1a) | 94af04e787 (pushed 16:58Z) | none; all 10 files equal the lane's tip (6 test files, its STATE and tools; nothing under src) | the six files + the anchor and sovereignty walkers (16:54:27Z to 16:54:36Z): the six green, `doorsGuideLivingWorld` GREEN (the mark's golds re-pointed), the park arm GREEN at 106 (the same 106 files as at c0a157a5ce, by probe), the anchor walker ONE file: `surveyorDoorPress.test.js` line 34 (S-0b's), the census 4,159 |
+| D-debts (2) | doors-debts @ f5fb5ef27c (DOORS 18's second close; it holds 58358e2b8b merged) | **1aeee92d6a** (pushed 17:16Z; THE TREE OF THE RUNS) | none; every file equal to the lane's tip | the anchor walker + `surveyorDoorPress` (17:12:55Z to 17:12:58Z): 11 of 11; the anchor walker's list EMPTY |
+(A first start of the runs at 16:58Z on 94af04e787 was stopped at 16:59Z by the chair's word, nothing read; a second at 17:16Z was stopped at once to split it into three parts under the two-hour background limit.)
+
+## JOINER 9 CLOSE (written 18:38Z; the chair's word of 18:08Z: this seat's context passed the 300k line; JOINER 10 takes the join from here)
+
+**THE JOIN'S TIP: 1aeee92d6a** (+ this STATE commit). Merges done by JOINER 9, in order (each `git merge --no-ff`, each pushed, every row above):
+D-draw 009560097b; T-4e strike 285f817499; D-works b8c272c0bd; D-guide 149b642c5c; D-cures a3e45a3512; S-0a 6977295b99; S-0b d00d344504;
+S-0c 318729abca; D-doors 228919a16f; the readers' walker header e5ce0621e7; D-debts (1) 94af04e787; D-debts (2) 1aeee92d6a.
+
+**NOT DONE, FOR JOINER 10 (the chair's order of 18:08Z):** (1) D-DEBTS (3): `lane/doors-debts-2026-12-08` at 42626583b7, accepted whole by the
+chair: beside the banked row of `tests/lint/presumedThings.widened.register.json` (`src/components/generate/PlaceInRegionCard.jsx`, under
+`after-base: site-library-2026-12`) it changes `src/components/UnderDevelopment.jsx`, DELETES `src/styles/underDevelopment.css` and changes
+`tests/components/underDevelopmentDoors.test.jsx` (the squared panel). After it: `tests/lint/presumedThings.walker.test.js` and
+`node scripts/presumed-things-door.mjs --check` by name; push; the sha to the chair in one line. (2) Parts 2 and 3 of the one set of runs,
+NOT STARTED: `tests/generators`; `tests/domain` in four shards (the merges touch `src/domain` and `tests/domain`: S-0b's
+`guidanceRegistry.js`, S-0c's `compendiumSearchDrift.test.js`); `npm run build` then `VERIFY_DIST=1` tests/build (D-doors'
+`accountGalleryLazy` build arm reads dist); the six e2e specs each alone (open-doors, landing-realm-capture, realm-herald-gate,
+regional-causality, visual-polish, pinned-footer). (3) First paint (raw, gzip, Brotli) and the Account page's fetch beyond first paint, at
+c0a157a5ce and at the joined tree: `node docs/chair/2026-12-05/sixteenth/fourth-join/tools/first-paint.mjs dist` after each build (the
+base's in a detached scratch worktree at c0a157a5ce with node_modules linked). Nothing re-recorded. (4) Laying the new reds below at the base.
+Whether part 1 must run again after D-debts (3) (it touches src/components) is the chair's: at least the test files that read
+`UnderDevelopment.jsx` by name.
+
+**THE COMMANDS.** `docs/chair/2026-12-05/sixteenth/fourth-join/tools/one-set-of-runs.sh` (parts 1, 2, 3; `RUNS_DIR=<scratch>`; each run
+through `sh scripts/gate-tail.sh`, its log, its exit and a vitest json; one part at a time, in the background). Part 1 ran as
+`sh one-set-of-runs.sh 1` on 1aeee92d6a, 17:16:51Z to 18:37:34Z. Its logs were in this container's scratch and are LOST to a successor:
+every red is below by name.
+
+**PART 1 ON 1aeee92d6a, every red by name** (base = c0a157a5ce; CONFIRMED = executed by a seat; PLAUSIBLE = from a record, not run here;
+no new run at the base was made, by the chair's word):
+| directory (time) | result | reds, by name: the file it names, and what is known |
+|---|---|---|
+| tests/components (17:16:51Z to 17:35:49Z) | 6 red in 4 files of 3,808 (524 files) | `dossierPhoneFloorAllViews` 2 ("every line in every tab clears its floor … at phone width"; "desktop is untouched — the SAME walk, pinned to DESKTOP_BASELINE"): FIGURES' stored figures (step 4: Systems/Power prose 32 -> 33, desktop 33 -> 34); red at the doors' base by DOORS 8's record (PLAUSIBLE red at c0a157a5ce). `pdfCureIncomeMixServed` 2 ("Cnocleigh, Yekegol, Mahapeth: the stamp reads the page's rows …"; "THE STANDING ARM …"): FIGURES' (step 4); the same record. `phoneChromeFloor.census` 1: CONFIRMED red at c0a157a5ce (5 rows, VEIL-CURE 2's +1 floored); 7 rows now (+ /realm and /map roots 2 -> 3, DOORS 1's; RULED: named, the owner's list). `silentFamilyRenders` 1 ("income silent, and powers silent: every tab renders, with no NaN …"): red at the doors' base by DOORS 8's record (PLAUSIBLE the base's) |
+| tests/ui (to 17:40:58Z) | 1 red of 1,326 | `safetyReaderBytes` "each town's every reader surface hashes as pinned": the third join's (CONFIRMED at 675c51380d at step 5); PLAUSIBLE red at c0a157a5ce |
+| tests/hooks (to 17:41:05Z) | 0 of 65 | - |
+| tests/store (to 17:54:43Z) | 0 of 1,623 | - |
+| tests/copy (to 17:55:41Z) | 2 red of 185 | `voiceMechanics` 2 (`src/components/gallery/CampaignStatePanel.jsx` bang 0 -> 2): CONFIRMED red at c0a157a5ce; step 12 (SHARE) 582b51b569; RULED to the shell's words builder. (`landingProseGrounding` GREEN since S-0c) |
+| tests/design (to 17:55:51Z) | 0 of 268 | (the kill list's corner count, T-4 (c), green) |
+| tests/lint (to 18:14:03Z) | 22 red in 11 files of 3,483 | STEP 12's 17 in 7, the same files and counts: proseWiringCensus 9, proseCorpusBytes 2, proseComposed A0b 1, siteCoherenceRatchet C1 1, sovereigntyLightingContract 1 (the census 4,159 against 3,996: the owner's), tuningRegister 2, writerReach 1 (titles not diffed one by one). NEW, 5 in 4 files: (a) `moduleScopeCwdRatchet` A4: tests/build 30 roots against 29 banked; PLAUSIBLE D-doors' new `tests/build/accountGalleryLazy.test.js:22` (`const ROOT = process.cwd()`, added b5d9a7860b, the only new tests/build file since c0a157a5ce). (b) `observedShapeReaders` 2: SHRINK-ONLY `{ violations: 1 }` and A1/A7 reads 2197 -> 2198 (identities 1552 unmoved): the file NOT named in the tail; UNLAID. (c) `presumedThings` 1 ("every source literal that names a thing declares it, or has its row"): `src/components/generate/PlaceInRegionCard.jsx` (DOORS-DRAW), cured by D-debts (3) per the chair. (d) `proseNumerics` 1: count 181 = 181; rows MOVED LINE only, in files the doors changed (`howto/LivingWorldTab.jsx` 188 -> 195 and 196 -> 203 (D-guide), `settlement/DeityAssignmentPanel.jsx` 304 -> 311 (D-draw), `settlement/FaithSection.jsx` 56 -> 57, 60 -> 61 (D-works), more rows after; also `home/LandingArtifacts.jsx`, `session/SessionMode.jsx` listed): PLAUSIBLE the doors lanes' line drift; the baseline's door is the file's own (regenerate once, review) |
+| tests/security (to 18:36:23Z) | 1 red of 2,659 (1 skipped) | `playerFilesAtRest` arm (f) "every feed a players' audience reads passes through the players' feed: the census, with its count pin": BY RULING (the feed lane cures it at step 13), as at step 12 |
+| tests/lib (to 18:37:34Z) | 0 of 1,929 | - |
+
+**THE FOUR PINS** (`tests/build/engineServiceStoreParity.test.js`): 4 of 4 red alike at c0a157a5ce and after each doors merge; RULED the
+final tree's (W-138). **docCounts** (`ARCHITECTURE.md` 215 migrations against 217; red since step 3, 32c9de348e): RULED the joiner's,
+ONCE, at the final tree.
+
+## JOINER 10 (the seventeenth chair's joiner seat; start file JOINER 9's, read as JOINER 10, with the chair's prompt of 18:48Z, which wins where they differ)
+
+Seated 2026-12-08 18:55 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (= the prompt's base; equal to the remote). Set up:
+`npm ci`, unshallowed, the ledger ref fetched, the chair's record read-only at `../chair`. Units, in order: (1) D-debts (3); (2) lay the new lint
+reds (no cure); (3) close, unless the chair names a further merge. Part 1 is NOT run whole again (RULED); parts 2 and 3 and first paint are
+JOIN-RUNS 1's, not this seat's.
+
+### UNIT (1): D-DEBTS (3) (written 19:02Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (each through `sh scripts/gate-tail.sh`, 18:56:37Z to 19:00:26Z) |
+|---|---|---|---|---|
+| D-debts (3) | doors-debts @ 42626583b7 (DOORS 18 BUILT b4238f51c5 + its STATE commit; 4 commits after f5fb5ef27c) | **e4118fcd94** | none; 7 files: 6 equal the lane's tip (blob ids), `src/styles/underDevelopment.css` DELETED as at the tip | `tests/lint/presumedThings.walker.test.js` 43 of 43, exit 0: **the PlaceInRegionCard red LEFT** (banked under `after-base: site-library-2026-12`); `node scripts/presumed-things-door.mjs --check` exit 0 (fresh 0, stale 0, first-register stale 0, banked 4629; strips fresh 0, stale 0, banked 108). The readers, by search (`components/UnderDevelopment`, `UnderDevelopment.jsx`, `underDevelopment.css`, `styles/underDevelopment` over tests, e2e, scripts): `underDevelopmentDoors`, `doorMounts.walker`; with the lane's own gate set `doorSites.walker`, `deepCraftKillList` and `shippedAssetLicence` (it walks shipped `.css`): 5 files, 52 of 52, exit 0. NOT run here: `VERIFY_DIST=1 tests/build/firstPaintNonJs` (reads dist; the build is JOIN-RUNS 1's) |
+
+### UNIT (2): THE NEW LINT REDS, LAID (written 19:19Z; NO CURE here: a joiner merges and reads)
+Each red read on the tip 1de0197595 (19:04:55Z to 19:06:44Z: 3 files, 4 red of 82) and then by name at the commit before and after, in a
+detached scratch worktree, node_modules linked, one run at a time (19:11:13Z to 19:18:38Z; the runner checks the tree did not move under a run):
+| red (by name) | brought by | before -> after (the test by name) | file and line | the smallest cure, for the lane |
+|---|---|---|---|---|
+| `moduleScopeCwdRatchet` A4 "NO GUARDED DIRECTORY CARRIES MORE MODULE-SCOPE WORKING-DIRECTORY ROOTS THAN BANKED" (tests/build 30 against 29) | DOORS 14 (`lane/doors-2026-12-06`), b5d9a7860b "the Account page loads none of the gallery's reading code"; on the join D-doors 228919a16f | lane 2606a29d52 6 of 6 -> b5d9a7860b 1 red of 6; join 5783ac411b 6 of 6 -> 228919a16f 1 red of 6 | `tests/build/accountGalleryLazy.test.js:22` `const ROOT = process.cwd();` | derive that file's root from `import.meta.url` (`join(dirname(fileURLToPath(import.meta.url)), '../..')`), the ratchet's own named cure; no count moved |
+| `observedShapeReaders` 2: SHRINK-ONLY `{ violations: 1 }` and A1/A7 reads 2197 -> 2198 (identities 1552 unmoved) | DOORS-DRAW (`lane/doors-draw-2026-12-06`), 7a0b0c124a "DOORS STOP Part 2 (context): the draw closed while custom content is closed"; on the join D-draw 009560097b | lane 68f5c4e8a9 47 of 47 -> 7a0b0c124a 2 red of 47; join c0a157a5ce 82 of 82 (the three files) -> 009560097b the same 2 red (+ proseNumerics) | `src/store/settlementContentRuntime.js:39` (the new guard's `state.config?.useCustomContent !== false`; the old read at :65): `useCustomContent on config — 2 read(s); frozen ceiling is 1` (the gate, `node scripts/check-observed-shape-readers.mjs`, read-only, 19:06:53Z) | read `state.config?.useCustomContent` once (hoist :65's `enabled` above the :39 guard and use it in both), back to 1 read; no re-freeze. PLAUSIBLE (not executed here) |
+| `proseNumerics` "path + line + category + snippet debt exactly matches the committed baseline" | three doors lanes, by line drift only: D-draw 009560097b (`settlement/DeityAssignmentPanel.jsx` 304 -> 311; 7a0b0c124a), D-works b8c272c0bd (`settlement/FaithSection.jsx` 8 rows: 56 -> 57 x2, 60 -> 61 x2, 242 -> 243, 246 -> 247 x2, 256 -> 257; fc2cd77b88), D-guide 149b642c5c (`howto/LivingWorldTab.jsx` 188 -> 195 x3, 196 -> 203; 301670e334) | join c0a157a5ce green -> 009560097b red (the vitest runs above); then the comparer at each step: 0, 1, 9, 13 rows moved, and 13 at every later merge to the tip | the 13 rows above (JOINER 9's "also LandingArtifacts, SessionMode" were diff context: neither moved) | NONE FOR A LANE: **A PURE MOVE.** At every join step from c0a157a5ce to the tip: live 181 = baseline 181, the multisets of (path, category, snippet) EQUAL (`tools/prose-numerics-move.mjs`, the test's own walk and scanner; the rows carry no other field). RULED: re-keyed ONCE by the joiner on the FINAL tree by the test's own scanner, if the multisets are still equal then. NOT re-keyed now |
+**`presumedThings` LEFT with unit (1)** (the walker 43 of 43 at e4118fcd94).
+
+## JOINER 10 CLOSE (written 19:19Z)
+THE JOIN'S TIP: e4118fcd94 (D-debts 3) + the STATE and tool commits. No message of the chair's named a further merge before this close.
+LEFT, for the seat that carries the join on: the merges the chair names, one at a time, each followed by the tests that read the merged files by
+name; at the FINAL tree, the one set of runs once more (parts 2 and 3 and first paint are JOIN-RUNS 1's), the proseNumerics re-key (run the
+comparer first; re-key only on "multiset equal: true"), docCounts ONCE, the four parity pins at the rebuild (W-138). The three lint reds above
+go back to their lanes by the chair (two cures; the third is the joiner's re-key).
+
+## JOINER 11 (the seventeenth chair's joiner seat; start file JOINER 9's, read as JOINER 11, with the chair's prompt of 19:3xZ, which wins where they differ)
+
+Seated 2026-12-08 19:35 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (a stale local branch: the
+container's checkout lagged the remote); fast-forwarded the same minute, tree clean, to the prompt's base and the remote tip
+**340c64f1e027662e471860ccb51ef6728242d133**. Set up: `npm ci`, unshallowed. Units, in order: (i) WORDS-B; (ii) the phone census's
+live-route floor 28 -> 26, signed; (iii) the ground lane at a9b4c56beb with the legal pin's union. Runs by T-38: by name only, no directory whole.
+
+### UNIT (i): WORDS-B (written 19:41Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 19:37:35Z to 19:40:14Z) |
+|---|---|---|---|---|
+| WORDS-B | words-build-b @ 7e8993ff8f (= the lane's remote tip at 19:36Z) | **a131416ffc** | none; one file both sides touched, `tests/lint/presumedThings.widened.register.json`, auto-merged and parses | 33 files by name, 373 passed, 3 failed, 6 skipped (382); 31 of 33 files green |
+
+The 33 files: the lane's 19 changed test files that still exist (`tests/components/bountyPageWords.test.jsx` the lane deleted) and the
+lane's STATE-B gate list by name: the door walkers (`doorSites`, `doorMounts`), `founderPurchasePathAbsent`, `privacyPolicyParity`,
+`aboutCurrent`, `routeTitleContract`, `samenessCensus.walker`, `errorCopyBaseline`, `presumedThings.walker` (GREEN), `copyKeyResolution.walker`,
+`prerenderRoutes`, `sitemap`, `metaShell`, `voiceMechanics`. The two red files, both the BASE's by STATE-B's own base reads, the merge adding none:
+- `tests/copy/voiceMechanics.test.js` 2 of 33: `src/components/gallery/CampaignStatePanel.jsx` bang 0 -> 2 (WORDS-BUILD C's row, T-23).
+- `tests/components/phoneChromeFloor.census.test.js` 1 of 9 (registry rows): /create floored 624 -> 625, /settlements 869 -> 870, /realm and
+  /map roots 2 -> 3 and floored 496 -> 497, /gallery 669 -> 670 (STATE-B: "the base's, run at e5ce0621e7"). NOT SIGNED; they stay red by name.
+
+### UNIT (ii): THE PHONE CENSUS'S LIVE-ROUTE FLOOR, SIGNED (written 19:50Z)
+`tests/components/phoneChromeFloor.census.test.js`, the anti-vacuity arm's `ROUTES.filter((r) => r.roots.length > 0).length` floor. The census
+has no door for it (a literal in an `expect`). The figure: **28 before WORDS-B, 26 after**; WORDS-B already lowered the literal (at 7e8993ff8f,
+commented "for the owner's signing"), so this unit changes ONE comment: it now cites the signing, 2026-12-08 about 19:32 UTC in the chair's
+chat, "Second I sign the two changes." The two routes that left: **`/covenant` and `/bounty`** (RULED-4 1.2; now redirects, roots 0). The file
+read by name after: 8 of 9, the floor arm green; the one red is the registry-rows arm, unchanged from unit (i), NOT SIGNED (/create,
+/settlements, /gallery floored +1; /realm, /map roots 2 -> 3, floored +1). Also moved by WORDS-B in that registry and NOT part of the signing,
+said here only: /about/what-this-is floored 7 -> 6, /about/guide 13 -> 9, /covenant and /bounty rows roots 1 -> 0 (all green, the lane's re-measures).
+
+### UNIT (iii): THE GROUND LANE (written 19:57Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 19:48:59Z to 19:51:50Z) |
+|---|---|---|---|---|
+| GROUND | site-ground @ **a9b4c56beb** (by the prompt, not the moving tip) | **914e0a84d3** | none (merge-tree dry run and the merge); `presumedThings.widened.register.json` auto-merged, parses; `scripts/mutation-coverage-manifest.json` parses | 12 files by name, 149 passed, 2 failed, 2 skipped (153); 10 of 12 files green |
+
+THE LEGAL PAGES: the ground descends from WORDS-B's tip 7e8993ff8f (the merge base), so its two pages carry B's ruled words and add its own
+(Privacy BM4, BM8, BM8b; Terms "We do not track email opens." -> "We do not track opens of these emails."). No sentence was changed by both lanes
+apart: every legal change since the base is the ground's alone. The legal pin (`tests/copy/legalTextPin.test.jsx`, `tests/copy/pins/legal-terms.txt`,
+`legal-privacy.txt`, new with the ground) is the ground's union, green.
+THE APOSTROPHE (the chair's rule): Terms "within your plan's limits" -> "plan’s" in `src/components/legal/TermsPage.jsx` (sha256 8e104757…0c55 ->
+453a719b…3403) and in the pin `tests/copy/pins/legal-terms.txt` (61f693f0…ddd6 -> ec438fb1…70a8): ONE character. The wave-0 pin
+`tests/design/legalLinkInk.test.jsx` (sha256 of the printed text) moves with it, Terms c2851136…ba53 -> 18e0c1b4…ba00, its comment says why.
+**ASKED OF THE CHAIR (19:4xZ), NOT DONE:** the Privacy page prints 0 curly and 8 straight (settlement's x2, message's, page's, browser's x2,
+Stripe's, the free tier's). WORDS-B's Privacy printed "browser’s local storage" curly; the ground's rewrite of that sentence (BM row) printed it
+straight. Curling all 8 would move the Privacy pin and legalLinkInk's Privacy hash by 8 characters; held for the ruling.
+THE VERSION STAMP: not touched (signed 2 -> 3; set once at the final tree on the owner's day).
+
+Green by name: the five legal tests (`legalTextPin`, `legalLinkInk`, `termsRefundsSection`, `privacyPolicyParity`, `founderPurchasePathAbsent`),
+the grammar's own (`tests/design/siteGrammarSheet.test.js`, the one file under `tests` naming the sheet), the lane's `washOutlines`, `washWrapper`,
+`viewGrounds`, and the merged files' readers `presumedThings.walker`. RED, both the GROUND LANE's (red alike on a9b4c56beb itself, read in a
+detached scratch worktree, node_modules linked, 19:53Z; the merge adds none):
+- `tests/copy/hallWordsPin.test.jsx` 1 of 1: the pin `tests/copy/pins/hall-words.txt` (new with the ground, taken at the wave-0 tip) line 5 holds
+  "No chair has been taken yet. The Hall opens with its covenant, and the first name will be written into it by invitation."; the Hall prints
+  "No chair has been taken yet." (the second sentence cut by the words pass before the ground's base; no tree here prints it).
+- `tests/lint/mutationCoverageManifest.test.js` TOTALITY 1 of 10: `tests/design/siteGrammarSheet.test.js` (new with the ground) has no manifest entry.
+
+### UNIT (iii-a): PRIVACY'S EIGHT APOSTROPHES (the chair's ruling (a), 19:42Z; written 20:05Z)
+ONE commit of its own: Privacy's eight straight apostrophes curled; each changed character an apostrophe and nothing else.
+`src/components/legal/PrivacyPage.jsx` 8124837917…d866 -> 021345d937…73b4 (6 lines, printed text only; no straight one left in its printed
+words); the pin `tests/copy/pins/legal-privacy.txt` 96c6f44d42…9e88 -> f0ef8c93e4…afec (6 lines, 8 characters; 7,338 -> 7,354 bytes, a curly
+mark being 3 bytes in UTF-8). **PROOF THAT NO LETTER MOVED:** with both kinds of apostrophe folded to the straight one, the pin before and the
+pin after are byte-for-byte equal (`cmp` silent), both digests **96c6f44d427fea595823fd82d903deef46f9bdbfe1d77d6a0ab907e762819e88**. The same
+fold on Terms' pin (a9b4c56beb against unit (iii)): equal, 793e5ba273d0…. `tests/design/legalLinkInk.test.jsx` Privacy sha256
+2206269a…8bee -> bafdeb5d…cc45 (comment says why). Read by name after: the five legal tests and `siteGrammarSheet`, 6 of 6 files, 35 passed, 2 skipped.
+
+**FOR THE OWNER'S LIST (typography, not wording; he is told and may strike it): the nine places, page by page.**
+| page | section | the word |
+|---|---|---|
+| Terms | Your content | "within your **plan’s** limits" (unit (iii)) |
+| Privacy | What we never collect | "captures a **settlement’s** structure" |
+| Privacy | What we never collect | "when you open that **message’s** detail" |
+| Privacy | Your consent and control (the crash-reports paragraph) | "the **page’s** address" |
+| Privacy | Your consent and control (the crash-reports paragraph) | "your **browser’s** name" |
+| Privacy | Your consent and control (the crash-reports paragraph) | "the **settlement’s** seed" |
+| Privacy | Payments | "the ids that link your account to **Stripe’s** records" |
+| Privacy | Cookies and local storage | "We use your **browser’s** local storage" (curly on WORDS-B; the ground's rewrite had made it straight) |
+| Privacy | Deleting your data | "the free **tier’s** 3 saves" |
+
+STRAIGHT DOUBLE QUOTATION MARKS PRINTED, COUNTED, NOT CHANGED (in each page's pin, the printed text): **Terms 0, Privacy 0**. (Terms prints 10
+curly double marks; Privacy none of either kind.)
+
+## JOINER 11 CLOSE (written 20:10Z)
+THE JOIN'S TIP: 7dbe0128fa (WORDS-B, the signed floor, GROUND, Privacy's apostrophes) + this close. The page builders' seat: 954738e697 (sent
+19:58Z); 7dbe0128fa differs from it only by the eight apostrophes and STATE. LEFT, for the seat that carries the join on: the two GROUND reds
+(`hallWordsPin`'s stale line 5; the manifest's TOTALITY row for `siteGrammarSheet`) go to that lane by the chair; the base's reds as unit (i)
+names them (voiceMechanics' CampaignStatePanel, phoneChromeFloor's five unsigned rows); the legal pages' version stamp (signed 2 -> 3) set once at
+the final tree on the owner's day; everything JOINER 10's close left (the one set of runs at the final tree, proseNumerics' re-key, docCounts,
+the four parity pins at the rebuild).
+
+## JOINER 11, REOPENED (the chair's message of 20:01Z: units (iv) to (vi) after (a), if the context carries them)
+
+### UNIT (iv): WORDS-A (written 20:20Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:06:05Z to 20:08:58Z) |
+|---|---|---|---|---|
+| WORDS-A | words-build-a @ **c2d0ad6af9** (= its remote tip at 20:05Z; the two cures the chair named, welcomeJourney's re-cast and the presumption-classes entry, are NOT on it: the rest comes later) | **293f7d447b** | none (merge-tree dry run clean); 7 files both sides touched, auto-merged: `scripts/lib/style-law-scan.mjs`, `src/components/HowToUse.jsx`, `src/copy/en.js`, `src/lib/routes.js`, `src/lib/seo.js`, `tests/copy/copy.test.js`, `presumedThings.widened.register.json` (parses) | 73 files by name, 839 passed, 7 failed, 6 skipped (852); 69 of 73 files green |
+
+The 73: lane A's 32 changed test files that exist, the 44 test files that name the merged non-word files (`style-law-scan`, `HowToUse.jsx`,
+`lib/routes.js`, `lib/seo.js`), and `presumedThings.walker`, `copyKeyResolution.walker`, `routeTitleContract`, `voiceMechanics`. The reds, by owner
+(each placed by running the two lint/census files at 954738e697, 870074f279 and a9b4c56beb in detached scratch worktrees, 20:10Z to 20:16Z):
+- `tests/lint/presumedThings.walker.test.js` 2 (fresh literal + stale row, ONE cause): `src/components/legal/PrivacyPage.jsx` row `f4e89b5733a0eac7`
+  ("Telemetry never includes ..."). **THIS SEAT'S, from (iii-a) 7dbe0128fa**: the row is keyed by the sha-256 of the whole literal, and that
+  paragraph's "settlement's" became "settlement’s"; green at 954738e697, red at 870074f279. Its snippet (the first 120 characters) is unchanged;
+  the smallest cure is one re-key of that row by identity (reason `after-base: owner-129-s14` kept), through the register's door. NOT DONE: for the chair.
+- `tests/components/phoneChromeFloor.census.test.js` 1: the base's five rows (unit (i)) AND, new to this read, **SITE-GROUND's** /privacy and /refunds
+  `files COLLAPSED 5 -> 3`, `floored 2 -> 0` (red alike on a9b4c56beb; unit (iii) did not run this file, so it was not named then).
+- `tests/copy/voiceMechanics.test.js` 2: the base's (CampaignStatePanel bang 0 -> 2).
+- `tests/docs/architectureFreshness.test.js` 2: docCounts, 215 against 217 (the base's; RULED the joiner's at the final tree).
+- `tests/components/welcomeJourney.test.jsx` not run: lane A's seat is re-casting it by the chair's ruling.
+
+## JOINER 11 CLOSE, SECOND (written 20:24Z): the context line
+THE JOIN'S TIP: 524c9f1f13 (merge 293f7d447b, WORDS-A at c2d0ad6af9). This seat's own estimate of its context nears the 120,000 line, so it closes
+after (iv). LEFT, for the next seat, in this order: the presumedThings re-key of PrivacyPage's row f4e89b5733a0eac7 (this seat's red, if the chair
+rules it the joiner's); (v) SITE-DEFECTS D at 42bf27da64; (vi) DOORS 20 at 6c9855bc5d (the remote tip at 20:05Z; the chair's prompt names 6c9855bc5);
+lane A's two cures when the chair sends them. Then everything the first close above lists.
+
+## JOINER 12 (the seventeenth chair's joiner seat; START-JOINER-9's rules, with the chair's prompt of 2026-12-08 ~20:25Z, which wins where they differ)
+
+Seated 2026-12-08 20:27 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (the container's stale local branch);
+fast-forwarded the same minute, tree clean, to the remote tip and the prompt's base **ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25**. Set up: `npm ci`.
+Units, in order: (1) the Privacy row's re-key; (2) lane A's remainder at ddcfaff3d5; (3) SITE-DEFECTS D at 42bf27da64; (4) DOORS 20 at
+6c9855bc5d; (5) lane C at fcc5aa28ad; then one table of the join's reds by name. Runs by name only, no directory whole.
+
+### UNIT (1): THE PRIVACY ROW'S RE-KEY (written 20:36Z) — commit **a6efa78b9a**
+Through the register's own door (`scripts/presumed-things-door.mjs`), by identity. `--check` before (20:29Z): `fresh 1 · stale 1 · first-register
+stale 0 · banked 4633`; the fresh `src/components/legal/PrivacyPage.jsx market 80a4e3c7cb63805f`, the stale `... market f4e89b5733a0eac7`, nothing
+else. Then `--shrink` ("removed 1 stale rows, 0 stale rows of the first register and 0 stale strip sites") and `--bank 'after-base: owner-129-s14'
+--base 7dbe0128fa --thing market` ("banked 1 rows ... (each stood at 7dbe0128fa)"; the base is the commit that changed the literal, as the reason's
+own precedent 216d3ba94 was). The row: reason `after-base: owner-129-s14` word for word; snippet as the door writes it (the first 120 characters,
+unchanged: "Telemetry never includes your private campaign text, NPC secrets, or personal notes. What you save to your account is st"); key
+f4e89b5733a0eac7 -> **80a4e3c7cb63805f**. The door appends, so the row now stands second of the file's two.
+| register | rows before | rows after | occurrences before | occurrences after |
+|---|---|---|---|---|
+| widened (`presumedThings.widened.register.json`) | 4,630 | 4,630 | 4,633 | 4,633 |
+| first (`presumedThings.register.json`, untouched) | 743 | 743 | 745 | 745 |
+sha256 of the widened register a62a5403…30b2 -> c4c38d72…ae52. `--check` after: `fresh 0 · stale 0 · first-register stale 0 · banked 4633 · strips
+fresh 0 stale 0 banked 108`. **`tests/lint/presumedThings.walker.test.js` by name: 43 of 43, green** (20:31:59Z, exit 0). CONFIRMED.
+
+
+### UNIT (2): LANE A'S REMAINDER (written 20:43Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:39:27Z, 148 s) |
+|---|---|---|---|---|
+| WORDS-A rest | words-build-a @ **ddcfaff3d5** (= its remote tip at 20:37Z; four commits beyond 293f7d447b's c2d0ad6af9: T-40 (1) 62fede92a, T-40 (2) 3101527a5, two STATE) | **a359917911** | none (merge-tree dry run clean; the merge) | 5 files by name, **92 passed of 92**, exit 0 |
+The five: `tests/components/welcomeJourney.test.jsx` (re-cast by T-40 (1); first run on the join), `tests/lint/presumptionClasses.walker.test.js`
+(T-40 (2)), `tests/lint/presumedThings.walker.test.js`, `tests/domain/bar6CultureLines.test.js`, `tests/domain/bar6SeamDesks.test.js`. All green. CONFIRMED.
+
+
+### UNIT (3): SITE-DEFECTS D (written 20:52Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:45:41Z) |
+|---|---|---|---|---|
+| SITE-DEFECTS D | site-defects-d @ **42bf27da64** (= its remote tip at 20:37Z) | **d48d17aa1c** | none (merge-tree dry run clean; the merge); the lane touches 3 files: `GenerateWizard.jsx`, its new test, its STATE | 35 files by name, 313 passed, 2 failed, 5 skipped (320); 32 of 35 green, 1 skipped |
+**What the lane carries:** P39 only (Create asks "Leave this draft?" before a mode change discards a signed-in unsaved draft). Its STATE line 6:
+"P40 is not this seat's, the Account page is untouched and unmeasured." The prompt's "the Account page mounts no control that cannot work" is
+NOT on this tip: said to the chair.
+The 35, as the lane's STATE lists them: its new `tests/ui/createModeAsksBeforeDiscard.test.jsx` (GREEN, 4 of 4); its two walkers
+(`negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`); the 29 files that name `GenerateWizard` at the lane's base plus the
+register's two readers (`presumedThings.walker`, `r3cRekeyedLinesTrue`); and `presumptionClasses.walker` (the 30th file naming `GenerateWizard`
+on the join, since unit (2)). The two reds, each run alone at the pre-merge tip 15a9dfd50b (detached scratch worktree, node_modules linked,
+20:49Z): red alike there, so THE MERGE ADDS NONE.
+- `tests/lint/negativeAssertionAnchor.walker.test.js` 1: `tests/build/washOutlines.test.js` lines 78, 79, two un-anchored negative assertions
+  (ceiling 0). **The GROUND lane's** (the file is its, 0e723c739, merged at unit (iii) 914e0a84d3; unit (iii) did not run this walker).
+- `tests/lint/sovereigntyLightingContract.walker.test.js` 1: "the estate's file count moved": expected 3996; **4165 at 15a9dfd50b, 4166 after**
+  (+1: the lane's new test file). The base's stale census (the lane read 4159 -> 4160 at its own base). A stored figure: NAMED, not re-recorded.
+CONFIRMED.
+
+
+### UNIT (4): DOORS 20 (written 20:58Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:52:05Z) |
+|---|---|---|---|---|
+| DOORS 20 | doors-cures-b @ **6c9855bc5d** (= its remote tip at 20:37Z) | **ab3d21fbce** | none (merge-tree dry run clean; the merge) | 14 files by name, 61 passed, 1 failed (62); 13 of 14 green |
+The 14: the lane's 12 changed test files (its new `tests/components/doorsCuresShownTraditions.test.jsx`, the ten re-cast files, the readers'
+walker `tests/store/customContentReaders.walker.test.js`), `tests/components/doorSites.walker.test.js`, and `tests/lint/negativeAssertionAnchor.walker.test.js`
+(its STATE's anchor walker). All green but the anchor walker, whose one red is unit (3)'s, the same single violation: the GROUND lane's
+`tests/build/washOutlines.test.js` lines 78, 79 (the merge adds none).
+- **The doors' sites walker**: green; its tables `tests/helpers/doorSites/*.js` hold **47 sites** (customContent 11, guide 15, selling 10, works 11),
+  unchanged by the merge (no table file in the lane's diff), as the lane's STATE says ("does not move").
+- **The custom content readers' register** (`customContentReaders.walker`, green): **DRAW 6 -> 7, DISPLAY 9 -> 2**, CLOSED 16, MEASURED 9
+  (40 -> 34 rows), counted on the join's file before (ab3d21fbce^1) and after; as the lane's STATE says it. The new DRAW row is
+  `src/lib/customContentDraw.js` ("the library's traditions a town's pages show").
+- The lane's STATE also names six reds at its base and tip, not its own (docCounts, dossierPhoneFloorAllViews, phoneChromeFloor.census,
+  silentFamilyRenders, observedShapeReaders.walker, proseNumerics) and the sovereignty census (4159 -> 4160 at its base): read in the table after (5).
+CONFIRMED.
+
+
+### UNIT (5): LANE C (written 21:03Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:56:29Z) |
+|---|---|---|---|---|
+| WORDS-C | words-build-c @ **fcc5aa28ad** (= its remote tip at 20:37Z) | **4620d99921** | none; auto-merged `tests/copy/copy.test.js`, `tests/lint/presumedThings.widened.register.json` (parses), `tests/ui/frozenExportNoLiveRites.test.jsx` | 63 files by name, 733 passed, 1 failed, 6 skipped (740); 62 of 63 green |
+The 63, as STATE-C's gates list them (C4-1, C4-2): every file of `tests/copy` named one by one (22), `copyKeyResolution.walker`,
+`samenessCensus.walker`, `errorCopyBaseline`, `prerenderRoutes`, `metaShell`, `sitemap`, `presumedThings.walker`, `styleLaw.walker`,
+`tests/components/surveyorConstructionPanel.test.jsx`, and the lane's 37 added or changed test files.
+- **`tests/copy/voiceMechanics.test.js` alone, by name: 34 of 34, GREEN** (CONFIRMED: the join's two CampaignStatePanel reds are cured on the
+  merged tree, as lane C's builder reported).
+- `presumedThings.walker` green (the register auto-merged; the re-key of unit (1) stands). `styleLaw.walker` green. `surveyorConstructionPanel`
+  green in this run (STATE-C names 2 to 3 of its arms red at its base; not red here).
+- The one red: `tests/copy/hallWordsPin.test.jsx` 1 of 1, the Hall's words pin (GROUND's; with a seat, cured on the founders' page lane): not this seat's.
+CONFIRMED.
+
+
+### THE JOIN'S REDS AFTER (5), BY NAME (written 21:13Z)
+ONE run of 120 files by name on the final tree abf124ea21 (21:02:34Z, 247 s): every file units (2) to (5) ran, plus every red JOINER 11 named
+and every red the merged lanes' STATEs name (`phoneChromeFloor.census`, `architectureFreshness`, `hallWordsPin`, `mutationCoverageManifest`,
+`docCounts`, `dossierPhoneFloorAllViews`, `silentFamilyRenders`, `observedShapeReaders.walker`, `proseNumerics`, `economicsTabFlow`):
+**11 failed | 108 passed | 1 skipped files; 14 failed | 1,238 passed | 11 skipped tests.** Each of the 11 red files then run ALONE, on the final
+tree and on the seating base ea155aa2ad (detached scratch worktree, node_modules linked): all 11 red alone on both. Where the two differ,
+placed by the pre-(5) tip 692d26669e and lane C's own tip fcc5aa28ad (same way). No whole directory run.
+| file (red alone) | final tree | at ea155aa2ad | class |
+|---|---|---|---|
+| `tests/components/phoneChromeFloor.census.test.js` 1/9 | 14 rows | 13 rows | **THE OWNER'S SIGNING** (rows below) |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` 1/9 | 6 files | 1 file | **GROUND** (`tests/build/washOutlines.test.js` L78, 79, ceiling 0) and **LANE C** (5 files: `tests/components/accountMenuRows.test.jsx` L167, `tests/components/accountSeatTransferPanelSilent.test.jsx` L32, `tests/copy/copy.test.js` 4 against ceiling 3, `tests/store/phantomQuota.test.js` L231, `tests/ui/rootCardProduction.test.jsx` L65; red alike on fcc5aa28ad, absent on 692d26669e) |
+| `tests/lint/mutationCoverageManifest.test.js` TOTALITY 1/10 | 2 rows missing | 1 | `tests/design/siteGrammarSheet.test.js` GROUND (with its seat) and **`tests/copy/wordsBuildC.pins.test.js` LANE C** (red alike on fcc5aa28ad) |
+| `tests/copy/hallWordsPin.test.jsx` 1/1 | red | red | GROUND, with its seat (the founders' page lane): not this seat's |
+| `tests/lint/sovereigntyLightingContract.walker.test.js` 1/34 | 4175 | 4165 | the BASE's (ea155aa2ad): the stale estate census, recorded 3996. A stored figure NAMED: 4165 at the base, 4166 after (3), 4167 at 692d26669e, 4175 after lane C |
+| `tests/lint/observedShapeReaders.walker.test.js` 2/47 | reads 2197 -> 2198, violations 0 -> 1 | the same | the BASE's (ea155aa2ad; DOORS 20's STATE names it red at its own base) |
+| `tests/components/dossierPhoneFloorAllViews.test.jsx` 2/2 | prose 32 -> 33, measured 33 -> 34 | the same | the BASE's (ea155aa2ad) |
+| `tests/components/silentFamilyRenders.test.jsx` 1/1 | "income silent", 11 rows | the same | the BASE's (ea155aa2ad) |
+| `tests/docs/docCounts.test.js` 1/19 | 215 against 217 | the same | THE FINAL TREE's (the doc counts, the joiner's at the final tree) |
+| `tests/docs/architectureFreshness.test.js` 2/14 | 215 against 217 | the same | THE FINAL TREE's (the doc counts) |
+| `tests/lint/proseNumerics.test.js` 1/29 | 181 rows, line keys moved | red | THE FINAL TREE's (the baseline re-keyed once by the joiner at the final tree) |
+Green on the final tree that JOINER 11 named red: `voiceMechanics` (34/34, unit (5)), `presumedThings.walker` (43/43, unit (1)), `welcomeJourney`.
+
+THE PHONE CENSUS'S ROWS (`ROUTE_BASELINE` of `phoneChromeFloor.census.test.js`), old beside new, for the owner as ONE question at the final
+tree; NOTHING re-recorded:
+| route | row | recorded | measured | moved by |
+|---|---|---|---|---|
+| /create | floored | 624 | 625 | the base (red at ea155aa2ad; STATE-B: "the base's, run at e5ce0621e7") |
+| /settlements | floored | 869 | 870 | the base (the same) |
+| /realm | roots | 2 | 3 | the base (the same) |
+| /realm | floored | 496 | 497 | the base (the same) |
+| /map | roots | 2 | 3 | the base (the same) |
+| /map | floored | 496 | 497 | the base (the same) |
+| /gallery | floored | 669 | 670 | the base (the same) |
+| /terms | files | 5 | 3 (COLLAPSED) | SITE-GROUND (red at ea155aa2ad after its merge; /privacy and /refunds placed on a9b4c56beb by JOINER 11, /terms the same shape) |
+| /terms | floored | 2 | 0 | SITE-GROUND |
+| /privacy | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| /privacy | floored | 2 | 0 | SITE-GROUND |
+| /refunds | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| /refunds | floored | 2 | 0 | SITE-GROUND |
+| **/account** | floored | 107 | **103** | **LANE C** (new with unit (5): absent on 692d26669e, red alike on fcc5aa28ad) |
+
+## JOINER 12 CLOSED (written 21:13Z)
+Five units done, each pushed and its sha sent: (1) a6efa78b9a the re-key; (2) a359917911 lane A's remainder; (3) d48d17aa1c SITE-DEFECTS D;
+(4) ab3d21fbce DOORS 20; (5) 4620d99921 lane C. No conflict in any. No cure written beyond unit (1). TO THE CHAIR, for seats: LANE C's five
+anchor files and its manifest row `wordsBuildC.pins`; GROUND's `washOutlines` anchor (beside its two already with seats). FOR THE OWNER at the
+final tree: the phone census's 14 rows above. LEFT AT THE FINAL TREE (the joiner's): proseNumerics' re-key, the doc counts 215/217, the
+sovereignty census (named), the four parity pins at the rebuild, the legal version stamp. NOTED: SITE-DEFECTS D's tip carries P39 only (its
+STATE: "the Account page is untouched").
+
+### UNIT (6): THE GROUND'S LANE, AFTER THE CLOSE (the chair's messages of 21:01Z to 21:13Z, read 21:17Z; written 21:17Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 21:17:24Z) |
+|---|---|---|---|---|
+| SITE-GROUND (closed) | site-ground @ **f4f458a8c7** (the chair's last word; it holds 2091b27206 and 0b9df42f3) | **8b1a832543** | none; auto-merged `src/App.jsx`, `PrivacyPage.jsx`, `TermsPage.jsx` (each +1 line: the legal stylesheet's import; no printed literal moved, unit (1)'s row stands); `scripts/mutation-coverage-manifest.json` parses | 9 files by name, 375 passed, 2 failed, 2 skipped (379); 7 of 9 green |
+By name BEFORE (abf124ea21; `viewPages` and `viewPageGround` absent there): 7 files, 2 red (the manifest, the anchor walker). AFTER: `tests/config/viewPages.test.js`,
+`tests/components/viewPageGround.test.jsx`, `tests/config/viewGrounds.test.js`, `tests/config/pageBackgrounds.test.js`, `tests/components/washWrapper.test.jsx`,
+`tests/build/washOutlines.test.js`, `tests/design/siteGrammarSheet.test.js` GREEN; `node scripts/generate-wash-outlines.mjs --check` exit 0 before and
+after ("2 outline(s) are the generator's own (terms, privacy)"); the five legal tests 25 of 25. The two reds:
+- `tests/lint/mutationCoverageManifest.test.js` TOTALITY: `siteGrammarSheet` now has its row (GROUND's red CURED); `tests/copy/wordsBuildC.pins.test.js`
+  is still missing (LANE C's).
+- `tests/lint/negativeAssertionAnchor.walker.test.js`: `washOutlines.test.js` still 2 (now lines 79, ...; the ground's next seat), and lane C's five, as above.
+NOT READ: the ratchet's `tests/build` count the chair expects to fall by one (the file not named to this seat). THE ACCOUNT CONTROL: at abf124ea21
+(and after (6)) `src/components/AccountPage.jsx` does not mount `AccountPreferencesSection` (line 510 a comment only; no `src` file imports it). CONFIRMED.
+
+## JOINER 12 CLOSED, SECOND (written 21:17Z): the join's tip after (6) is the merge 8b1a832543 + this STATE. Units beyond (6) are a JOINER 13's.

@@ -29,7 +29,7 @@ export const AXES = [
       ['frozen', 'Frozen', 'Time stands still. You reshape the world by hand.', true],
       ['dm_advanced', 'On your mark', 'The world changes only when you advance it.', true],
       ['living', 'Living', 'Routine life advances with time itself. The world catches up when you return.', true],
-      ['autonomous', 'Autonomous', 'The realm carries its own story forward. It advances and acts on its own while you are away.', true],
+      ['autonomous', 'Autonomous', 'The realm carries its own story forward. It catches up when you return, and acts on its own.', true],
     ],
   },
   {

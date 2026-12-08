@@ -21,7 +21,7 @@ export default function HallCovenant() {
   const mobile = useIsMobile();
   return (
     <section
-      aria-label="The founders' covenant"
+      aria-label="The Founders’ Covenant"
       style={{
         borderTop: `2px solid ${HALL.gold}`,
         borderBottom: `1px solid ${HALL.rule}`,
@@ -33,22 +33,17 @@ export default function HallCovenant() {
         margin: 0, fontFamily: serif_, fontSize: FS.lg, fontWeight: 700,
         letterSpacing: '0.04em', color: HALL.gold,
       }}>
-        The covenant
+        The Founders’ Covenant
       </h2>
       <p style={covenantProseStyle}>
-        There are {HALL_CHAIR_COUNT} chairs in this Hall, and there will never be more.
-        Every one of them is given, never sold. A chair is held by one founder,
-        permanently: the line that reads &ldquo;Seat IX&rdquo; beside a name is a
-        sentence that will not change.
+        The Hall has {HALL_CHAIR_COUNT} chairs. They are given by invitation and are
+        not for sale. Each is held by one founder.
       </p>
       <p style={covenantProseStyle}>
-        A founder holds everything Cartographer runs, for as long as SettlementForge
-        runs. No renewal, no tier to climb back up, nothing to keep paying for.
+        A founder has the paid Cartographer tier&rsquo;s features, with no renewal.
       </p>
       <p style={{ ...quietLineStyle(mobile), color: HALL.faint }}>
-        Chairs are offered by invitation. They cannot be bought, traded, inherited,
-        or transferred, and a founder is shown by the name they chose to be shown by,
-        never by their account.
+        A founder is shown only by the display name they chose.
       </p>
     </section>
   );

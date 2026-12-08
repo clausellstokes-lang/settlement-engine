@@ -1,3 +1,19 @@
+import { customContentMayDraw } from '../lib/customContentDraw.js';
+import { emptyCustomContentGroups } from '../lib/customContentEmpty.js';
+import { VANILLA_CONTENT_ENVIRONMENT } from '../domain/content/contentEnvironmentDefaults.js';
+
+/**
+ * The runtime the store projects for an account with no content environment and no
+ * custom content (`customContentSlice.js :: getActiveCustomContentRuntime`, vanilla).
+ */
+function vanillaRuntime() {
+  return {
+    customContent: emptyCustomContentGroups(),
+    tunables: VANILLA_CONTENT_ENVIRONMENT.tunables || {},
+    environment: VANILLA_CONTENT_ENVIRONMENT,
+  };
+}
+
 /**
  * Resolve the extension inputs for one settlement-generation transaction.
  *
@@ -5,12 +21,36 @@
  * campaign reads only its pinned binding, never the moving account library.
  * The projector is injected so settlementSlice can keep the comparatively
  * heavy content-environment module behind its generation-time lazy boundary.
+ *
+ * While the custom content page is closed (src/lib/customContentDraw.js), every
+ * account with the switch on or unset answers as an account with no custom content and
+ * the switch at its default: the vanilla environment's stamp, no content, no tunables.
+ * An account with the switch off answers as it does today (nothing drawn, no stamp). The switch's stored value,
+ * the account's library and any campaign's pin are read by nothing here and left as
+ * they are.
  */
 export function settlementContentRuntimeOptions(
   state,
   projectCampaignBinding,
   eligibleCustomContent,
 ) {
+  // A switch set off already draws nothing and stamps nothing; that answer stands, so the
+  // edge function's mirror (`storeVanillaContentRuntime`) keeps reading the same rule.
+  if (!customContentMayDraw() && state.config?.useCustomContent !== false) {
+    const vanilla = vanillaRuntime();
+    return {
+      customContent: eligibleCustomContent(vanilla.customContent, {
+        tier: state.config?.settType,
+      }),
+      contentTunables: vanilla.tunables,
+      explicitConfigFields: state.configExplicitFields || {},
+      contentProvenance: {
+        scope: 'standalone',
+        environment: vanilla.environment,
+        bindingHash: null,
+      },
+    };
+  }
   const activeCampaign = state.activeCampaignId == null
     ? null
     : (state.campaigns || []).find(campaign => (

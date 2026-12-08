@@ -32,7 +32,8 @@ const DEFAULT_VIEW = 'generate';
 // ── The canonical table ─────────────────────────────────────────────────────
 // `view`  — internal id used by App's render switch + nav arrays.
 // `path`  — public URL.
-// `title` — document.title fragment (DEFAULT_VIEW renders bare SITE_NAME).
+// `title` — document.title fragment: the page's own heading, in its own case
+//           (P30, 2026-12-06; tests/ui/routeTitleContract.test.jsx).
 // `guard` — 'auth' (signed-in) | 'elevated' (developer/admin) | undefined.
 // `feedback` — false when route chrome must suppress the floating support widget.
 // `nav`   — top-nav metadata `{ label, order }` for the views that appear in the
@@ -41,7 +42,7 @@ const DEFAULT_VIEW = 'generate';
 //           adding/relabelling/reordering a nav tab is a one-place edit here
 //           instead of a parallel array that can silently drift.
 export const ROUTES = Object.freeze([
-  { view: 'generate',              path: '/create',                title: 'Create a Settlement',           nav: { label: 'Create',     order: 20 } },
+  { view: 'generate',              path: '/create',                title: 'Forge a settlement',            nav: { label: 'Create',     order: 20 } },
   // The Welcome front door: a hero over the same generation flow as /create.
   // A bare root visit ('/') canonicalizes here for logged-out visitors (the
   // marketing CTAs); signed-in members are sent to /create — via App's front-door
@@ -63,7 +64,7 @@ export const ROUTES = Object.freeze([
   { view: 'home',                  path: '/home',                  title: 'Welcome' },
   // UX Phase 4 — `settlements` keeps its view id + /settlements path (back-compat),
   // but the nav LABEL becomes "Library" (via the nav.label below).
-  { view: 'settlements',           path: '/settlements',           title: 'Your Library',                  nav: { label: 'Library',    order: 30 } },
+  { view: 'settlements',           path: '/settlements',           title: 'Library',                       nav: { label: 'Library',    order: 30 } },
   // UX Phase 4 — the Realm hub: the simulation's new IA home (World Map + Pulse +
   // Chronicle + Pantheon as one destination). The old World Map lives here as the
   // Map sub-tab. `/map` (and `?view=map`) redirect into `/realm` — see
@@ -79,12 +80,12 @@ export const ROUTES = Object.freeze([
   // below, reading lib/aboutMapping.js — the one mapping writer), so no link
   // already in the world 404s or lands on the wrong half.
   { view: 'about',                 path: '/about',                 title: 'About' },
-  { view: 'about-what-this-is',    path: '/about/what-this-is',    title: 'What this Is',                  nav: { label: 'About',      order: 70 } },
+  { view: 'about-what-this-is',    path: '/about/what-this-is',    title: 'About',                         nav: { label: 'About',      order: 70 } },
   // The Practical Guide. FOOTER-LINKED as of 2026-09-18 (components/footer/
   // LegalRibbonRow.jsx, key footer.guide): before that it had no inbound link
   // anywhere outside this table, so the only ways in were the sitemap and typing
   // the URL. No top-nav block (About holds the family's one cell), no guard.
-  { view: 'about-guide',           path: '/about/guide',           title: 'Practical Guide' },
+  { view: 'about-guide',           path: '/about/guide',           title: 'Guide' },
   // Retired: the pre-split About page. Kept so old links resolve; the redirect
   // effect forwards it (with its ?tab= deep link translated to an anchor).
   { view: 'howto',                 path: '/how-to',                title: 'About' },
@@ -121,15 +122,13 @@ export const ROUTES = Object.freeze([
   { view: 'terms',                 path: '/terms',                 title: 'Terms of Service' },
   { view: 'privacy',               path: '/privacy',               title: 'Privacy Policy' },
   { view: 'refunds',               path: '/refunds',               title: 'Refunds' },
-  // R-7/R-9 — the portability covenant + the contradiction bounty. Public +
-  // indexable trust pages (no top-nav, no guard); content is claims-parity-bound
-  // to real product capabilities (components/legal/*). NEITHER IS FOOTER-LINKED,
-  // and this line said both were until 2026-09-18, when they got the real doors it
-  // was describing: /covenant from the Terms "Your content" section and the About
-  // page's lock-in promise, /bounty from the covenant's no-lock-in section and the
-  // About page's closing invitation.
-  { view: 'covenant',              path: '/covenant',              title: 'Portability Covenant' },
-  { view: 'bounty',                path: '/bounty',                title: 'Contradiction Bounty' },
+  // RETIRED (the words rulings, RULED-4 1.2): the Portability Covenant and the
+  // Contradiction Bounty pages are gone. The paths stay so an old link lands:
+  // redirectForView forwards /covenant to the Privacy page (export and deletion)
+  // and /bounty to About (its close carries the bounty's one sentence). Each title
+  // is its destination's, for the one pre-redirect frame.
+  { view: 'covenant',              path: '/covenant',              title: 'Privacy Policy' },
+  { view: 'bounty',                path: '/bounty',                title: 'About' },
   // V-18 — the DM Screen: an at-the-table DM tool (letter + dossier +
   // ledger + auspice) with a player-safe face. Reads the active settlement/
   // campaign; degrades to a placeholder when nothing is open. Noindex app tool
@@ -150,16 +149,19 @@ export const ROUTES = Object.freeze([
   { view: 'compare-chatgpt',       path: '/compare/chatgpt',       title: 'About' },
   { view: 'compare-worldographer', path: '/compare/worldographer', title: 'About' },
   { view: 'compare-kanka',         path: '/compare/kanka',         title: 'About' },
-  { view: 'signin',                path: '/signin',                title: 'Sign In',             feedback: false },
-  { view: 'register',              path: '/register',              title: 'Create Your Account', feedback: false },
-  { view: 'reset-password',        path: '/reset-password',        title: 'Reset Password',      feedback: false },
+  // Titled by its function: its heading, "Welcome back", is a greeting, not a name (P30).
+  { view: 'signin',                path: '/signin',                title: 'Sign in',             feedback: false },
+  { view: 'register',              path: '/register',              title: 'Create your account', feedback: false },
+  { view: 'reset-password',        path: '/reset-password',        title: 'Reset your password', feedback: false },
   // The recovery-link landing: completes a forgot-password reset. The auth-
   // recovery edge function redirects its emailed link here; the page detects the
   // recovery session and shows the set-new-password form.
-  { view: 'set-new-password',      path: '/set-new-password',      title: 'Set a New Password',  feedback: false },
-  { view: 'verify-email',          path: '/verify-email',          title: 'Verify Your Email',   feedback: false },
-  { view: 'confirm-email',         path: '/confirm-email',         title: 'Email Confirmed',     feedback: false },
-  { view: 'dossier-success',       path: '/checkout/success',      title: 'Purchase Complete',   feedback: false },
+  { view: 'set-new-password',      path: '/set-new-password',      title: 'Set a new password',  feedback: false },
+  { view: 'verify-email',          path: '/verify-email',          title: 'Verify your email',   feedback: false },
+  // Titled as it opens, while the link is checked; the page names "Email confirmed"
+  // through lib/seo.js setViewStateTitle once it is (P30).
+  { view: 'confirm-email',         path: '/confirm-email',         title: 'Verify your email',   feedback: false },
+  { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase', feedback: false },
 ]);
 
 // Param routes — matched after exact paths, IN ORDER. Each declares a matcher
@@ -388,10 +390,13 @@ export function resolveLocation(location) {
   return { view: DEFAULT_VIEW, params: {}, notFound: true };
 }
 
-/** Per-route document title. DEFAULT_VIEW (home/create) gets bare SITE_NAME. */
+/**
+ * Per-route document title. Create is titled by its heading like every other page
+ * (P30, 2026-12-06: it was the bare site name); an unknown view gets SITE_NAME.
+ */
 export function titleForView(view) {
   const r = VIEW_TO_ROUTE[view];
-  if (!r || view === DEFAULT_VIEW) return SITE_NAME;
+  if (!r) return SITE_NAME;
   return `${r.title} · ${SITE_NAME}`;
 }
 
@@ -448,6 +453,9 @@ export function allowsFloatingFeedback(view) {
  *                 redirect and the anchors cannot drift apart).
  *   - compare*  → the retired competitor pages; the positioning ladder now lives
  *                 in the What this Is page's "How We Compare" section.
+ *   - covenant  → the retired Portability Covenant; the Privacy page states export
+ *                 and deletion (RULED-4 1.2).
+ *   - bounty    → the retired Contradiction Bounty; About's close carries its line.
  *
  * @param {string} view              the resolved view id
  * @param {string} [search]          the current location.search (for `howto`)
@@ -459,6 +467,8 @@ export function redirectForView(view, search = '') {
   if (view === 'about') return { view: ABOUT_WHAT_VIEW, hash: '' };
   if (view === 'howto') return destinationForLegacySearch(search);
   if (view.startsWith('compare')) return destinationForLegacyTab('compare');
+  if (view === 'covenant') return { view: 'privacy', hash: '' };
+  if (view === 'bounty') return { view: ABOUT_WHAT_VIEW, hash: '' };
   return null;
 }
 

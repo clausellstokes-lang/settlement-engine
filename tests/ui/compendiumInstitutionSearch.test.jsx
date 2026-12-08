@@ -81,7 +81,7 @@ describe('H6 — institutions in the global search', () => {
     await act(async () => { fireEvent.click(target.querySelector('button')); });
     expect(window.location.pathname).toBe('/compendium/institutions');
     expect(window.location.hash).toBe(`#${institutionAnchor('Wayside inn')}`);
-    expect(container.querySelector('input[aria-label="Search catalog"]').value).toBe('Wayside inn');
+    expect(container.querySelector('input[aria-label="Search this section"]').value).toBe('Wayside inn');
     expect(container.querySelector(`#${institutionAnchor('Wayside inn')}`)).not.toBeNull();
   });
 });

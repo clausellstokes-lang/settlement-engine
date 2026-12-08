@@ -146,17 +146,16 @@ describe('the page budget across the lifecycle — one at a time, in order', () 
     try { localStorage.clear(); } catch { /* no-op */ }
   });
 
-  it('a signed-in newborn is taught the dossier band FIRST, then the coach', () => {
-    // Both are eligible on /create for a signed-in newborn; the band outranks the coach
-    // (60 to 50), so it teaches alone and the coach waits rather than stacking beside it.
+  it('a signed-in newborn is shown the coach FIRST, then the preserved steps', () => {
+    // The first-dossier teaching band that outranked the coach (60 to 50) is removed (site
+    // defects T, 2026-12-06): a first dossier opens with no teaching card, so the coach is
+    // the highest-priority unbidden whisper on /create for a signed-in newborn.
     const ctx = {
       isDismissed: isGuidanceDismissed,
       firstAvailable: () => true,
       isNewborn: true,
       data: { tier: 'free', savedCount: 0, hasSettlement: true },
     };
-    expect(selectPageWhisper(HOME, ctx)?.id).toBe('dossier_first_callouts');
-    markGuidanceDismissed('dossier_first_callouts');
     expect(selectPageWhisper(HOME, ctx)?.id).toBe(SUBJECT);
     markGuidanceDismissed(SUBJECT);
     // The three preserved coach steps are next in priority — the page never goes quiet

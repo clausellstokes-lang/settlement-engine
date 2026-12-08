@@ -29,6 +29,18 @@ import {
   FS, SP, R, ELEV, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
+// the Realm and custom content, so it wears the two words while either door is closed, and its
+// "See Cartographer" control and its caption are withheld while the Realm's door is closed.
+// The closer's Cartographer line wears them at its end, after the sentence that sells both
+// (the open sentence stands first, so the mark never reads as if it named the open one).
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+
+/** The doors the third stop and the closer's Cartographer line sell. */
+const REALM_STOP_DOORS = Object.freeze([DOOR.REALM, DOOR.CUSTOM_CONTENT]);
+/** The closer strip's tier whose first sentence sells a closed thing, and where it ends. */
+const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'custom content.' });
 // Config-sourced tier facts (brief §4 / ruling #6): the closer tier strip
 // interpolates these instead of hand-typing the numbers, so a catalog change
 // (anon size ceiling, free save cap) can never drift from what the strip shows.
@@ -76,44 +88,18 @@ const capsLink = {
   textTransform: 'uppercase', color: GOLD_TXT,
 };
 
-/**
- * ⛔ ONE ASK AT THE TOP, ONE AT THE END (owner, 2026-09-19, taking the copy
- * draft's recommendation). The page used to close every section with its own
- * primary button — five asks in five stops, which is what made it read as five
- * pitches instead of one account. The three MIDDLE asks are gone; what stands in
- * their place carries the reader to the NEXT STOP of the same account.
- *
- * ⚠ NOTHING BECAME UNREACHABLE, and that was the condition for doing it:
- *   • forging  — the hero CTA, the closer CTA, and the brief card's own
- *                "Forge this exact town" all still forge;
- *   • pricing  — `voice.pricingLink` and `closer.fullPricing` both still route;
- *   • gallery  — every real published row in the commons strip carries its own
- *                'Open' button (commons.open).
- * If any of those three doors is ever removed, the ask it replaced has to come
- * back with it.
- *
- * It scrolls rather than navigates because that is what "read on" means, and it
- * is a real control (a button, not a decorative span — §3.8).
- */
-function ReadOn({ to, children }) {
-  return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => document.getElementById(to)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-      style={{ ...capsLink }}
-    >
-      {children}
-    </Button>
-  );
-}
+// ⛔ ONE ASK AT THE TOP, ONE AT THE END (owner, 2026-09-19). The two "Read on" links that
+// carried the reader between stops were cut as signposts (RULED-1 L7, 2026-12-08): the
+// section label below each stop already says where the reader is. Forging, pricing and the
+// gallery stay reachable: the hero and closer CTAs, the brief card's "Forge this exact town",
+// `voice.pricingLink`, `closer.fullPricing`, and each commons row's own 'Open' button.
 
 // The track minimum is capped at the column's own width: on a 390px phone the stop's
 // content box is 366px, and a bare 380px minimum pushed the page 2px sideways.
 const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
 
 // ── The salt-road waypoint spine (spec §4) ───────────────────────────────────
-function Waypoint({ pill, goldPill, dark = false }) {
+function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }} aria-hidden="true">
       <div style={{
@@ -145,6 +131,12 @@ function Waypoint({ pill, goldPill, dark = false }) {
             whiteSpace: 'nowrap', lineHeight: 1.4,
           }}>
             {goldPill}
+          </span>
+        )}
+        {/* The mark at the waypoint's own face, at the chrome floor (12 px). */}
+        {markDoors && (
+          <span style={{ fontFamily: MONO, fontSize: FS.sm, lineHeight: 1.4 }}>
+            <UnderDevelopmentMark doors={markDoors} ground={dark ? 'dark' : 'light'} />
           </span>
         )}
       </div>
@@ -426,6 +418,25 @@ function fillTierBody(body) {
     Object.prototype.hasOwnProperty.call(TIER_FACT_VARS, name) ? String(TIER_FACT_VARS[name]) : m);
 }
 
+/**
+ * A closer-strip body with the mark after the sentence that sells a closed thing.
+ * @param {string} name the tier's name
+ * @param {string} body the filled body
+ */
+function withTierMark(name, body) {
+  const end = CLOSED_TIER_SENTENCE[name];
+  const at = end ? body.indexOf(end) : -1;
+  if (at < 0) return body;
+  const cut = at + end.length;
+  return (
+    <>
+      {body.slice(0, cut)}
+      <UnderDevelopmentMark doors={REALM_STOP_DOORS} ground="dark" />
+      {body.slice(cut)}
+    </>
+  );
+}
+
 function TierStrip() {
   // ⛔ PUBLIC TIERS ONLY (owner, ODQ §934.24 addendum). The filter asks the TIER'S OWN
   // property, never the spelling 'Founder', so the rule is about what a tier IS and a
@@ -475,7 +486,7 @@ function TierStrip() {
             </span>
           </div>
           <div style={{ fontFamily: sans, fontSize: FS.md, fontWeight: 600, lineHeight: 1.55, color: 'rgba(251,245,230,0.85)' }}>
-            {fillTierBody(tier.body)}
+            {withTierMark(tier.name, fillTierBody(tier.body))}
           </div>
           {tier.seatLive && <FounderSeatLine />}
         </div>
@@ -539,9 +550,6 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>
               {tl('forge.ceiling')}
             </p>
-            <div style={{ marginTop: SP.lg }}>
-              <ReadOn to="voice">{tl('forge.readOn')}</ReadOn>
-            </div>
           </div>
           {/* Owner order (2026-07-22): the Instant Draft widget slot now hosts the
               Cnocby sample-draft card (MiniDossierCard), relocated from §02. The
@@ -617,10 +625,13 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         className="sf-landing-scene-cream"
         style={{ ...pad, ...tail }}
       >
-        <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} />
+        <Waypoint pill={tl('realm.waypoint')} goldPill={tl('realm.waypointPill')} markDoors={REALM_STOP_DOORS} />
         <div style={twoColGrid(28)}>
           <div style={panelStyle}>
             <h2 id="sf-realm-title" style={h2Style(isMobile)}>{tl('realm.h2')}</h2>
+            {(doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT)) && (
+              <p style={proseStyle}><UnderDevelopmentMark doors={REALM_STOP_DOORS} block /></p>
+            )}
             <p style={proseStyle}>{tl('realm.body1')}</p>
             <p style={{ ...proseStyle, marginBottom: SP.xl }}>{tl('realm.body2')}</p>
             {/* ⛔ THIS ASK IS DELIBERATELY STILL HERE, AND THE LANE REFUSED TO
@@ -635,13 +646,17 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 it deletes a lock instrument, and rewriting that census to match a
                 copy change is how a lock quietly stops being enforced. The chair
                 and the owner rule on it; a lane does not. See .lane-resume.md. */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
-              <Button variant="primary" disabled={!purchasesAreOpen} onClick={() => onNavigate('pricing')} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
-                {tl('realm.cta')}
-                {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-              </Button>
-              <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
-            </div>
+            {/* The control and its caption ("Turns on when you do…") are WITHHELD together
+                while the Realm's door is closed: the caption speaks of the control. */}
+            {!doorClosed(DOOR.REALM) && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
+                <Button variant="primary" disabled={!purchasesAreOpen} onClick={() => onNavigate('pricing')} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
+                  {tl('realm.cta')}
+                  {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+                </Button>
+                <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
+              </div>
+            )}
           </div>
           <AdvanceTimeCard />
         </div>
@@ -662,9 +677,6 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             <p style={{ ...proseStyle, margin: 0 }}>{tl('commons.body')}</p>
           </div>
           <GalleryCards onNavigate={onNavigate} />
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: SP.xxl }}>
-            <ReadOn to="closer">{tl('commons.readOn')}</ReadOn>
-          </div>
         </div>
       </section>
 
@@ -688,9 +700,6 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
             margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : FS['44'],
             fontWeight: 600, lineHeight: 1.15, color: PARCH,
           }}>{tl('closer.h2')}</h2>
-          <p style={{ margin: `0 0 ${SP.xl}px`, fontFamily: serif_, fontStyle: 'italic', fontSize: FS['18'], lineHeight: 1.6, color: 'rgba(251,245,230,0.85)' }}>
-            {tl('closer.sub')}
-          </p>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
           </div>

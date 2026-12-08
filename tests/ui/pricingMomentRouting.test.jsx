@@ -29,6 +29,7 @@ vi.mock('../../src/store/index.js', () => ({ useStore: (sel) => sel(state) }));
 vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true }));
 
 import PricingMomentCard from '../../src/components/pricing/PricingMomentCard.jsx';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 function mount(reason) {
   state = {
@@ -81,5 +82,39 @@ describe('PricingMomentCard — anon signup/unlock routing (#16)', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+// ── THE OFFER SPEAKS TO THE ACCOUNT'S TRUE STATE (site defects B, P5, 2026-12-06) ──
+// Measured on the parent: a free account that had just saved its first town was shown
+// the gold card's "Sign in to unlock" (the first_save moment), and its click opened a
+// sign-in an account already signed in cannot use. A signed-in account is offered the
+// one thing left to it, the upgrade, in the words and to the door the slate moments use.
+describe('PricingMomentCard — a signed-in account is never asked to sign in (P5)', () => {
+  function mountSignedIn(reason) {
+    state = {
+      auth: { user: { id: 'u1' }, tier: 'free' },
+      activePricingMoment: { headline: 'Save it. Come back tomorrow.', body: 'Body', reason },
+      clearActivePricingMoment: vi.fn(),
+      setPurchaseModalOpen: vi.fn(),
+      setAuthModalOpen: vi.fn(),
+    };
+    return render(<PricingMomentCard />);
+  }
+
+  test('first_save to a signed-in free account: no "Sign in to unlock"; the upgrade instead', () => {
+    mountSignedIn('first_save');
+    const names = screen.getAllByRole('button').map((b) => b.textContent.trim());
+    expectAbsentWithAnchor(names, 'Sign in to unlock', 'Not now',
+      'a signed-in account was asked to sign in');
+    fireEvent.click(screen.getByRole('button', { name: /^See Cartographer$/ }));
+    expect(state.setPurchaseModalOpen).toHaveBeenCalledWith(true);
+    expect(state.setAuthModalOpen).toHaveBeenCalledTimes(0);
+  });
+
+  test('the same moment to a visitor with no account still offers sign-in', () => {
+    mount('first_save');
+    fireEvent.click(screen.getByRole('button', { name: /^Sign in to unlock$/ }));
+    expect(state.setAuthModalOpen).toHaveBeenCalledWith(true);
   });
 });

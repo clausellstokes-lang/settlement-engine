@@ -23,7 +23,7 @@
  * canon-only variants in draft.
  */
 import { useState, lazy, Suspense } from 'react';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
@@ -69,7 +69,7 @@ export default function ExportDraftButton() {
         systemState: s.systemState,
         eventLog: s.eventLog,
         phase: s.phase,
-        customTraditions: s.customContent?.traditions ?? null,
+        customTraditions: shownCustomTraditions(s) ?? null,
         // Unsaved draft: no owning campaign, so no live worldState / faith chapter.
         campaign: null,
         faithUnlocked: false,

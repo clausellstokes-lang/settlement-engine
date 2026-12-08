@@ -135,6 +135,10 @@
       "kind": "rationale",
       "ref": "veil-cure-2-tie-titles-red-first-2026-12-06"
     },
+    "tests/copy/dmScreenEmptyLibraryLink.test.jsx": { "kind": "rationale", "rationale": "Introduced by SITE-DEFECTS B of the sixteenth chair (lane/site-defects-b-2026-12-06; COMMON-SITE-DEFECTS.md section B, P28, on lane/chair-2026-11-08): the empty DM Screen offers one link to the Library. It renders DmScreen with nothing open and reads the empty card: exactly one link, \"your library\", carrying viewToPath('settlements'), underlined in the paragraph's own ink, whose plain click navigates there; with a settlement open the link is not drawn (anchored). Shown red on the parent fcc2894aa (no link), and red again under a plant (the link's address pointed at the Create page), restored byte for byte (sha256 checked). WHY RATIONALE, NOT kind:'mutation': a sweep plant is validated by executing scripts/mutation-sweep.sh, whose revert is a git checkout of the mutated file against the live shared worktree, which the program's shared-tree protocol forbids (the standing reason at wf8a-faith-kind-pools-executed-2026-08-21)." },
+    "tests/copy/hallWordsPin.test.jsx": { "kind": "rationale", "rationale": "Introduced by REBUILD-GUARD 1 of the seventeenth chair (lane/rebuild-guard-2026-12-08, part 3b; the site roadmap's 4.I3, \"a pin on the Hall's words, so that setting them as clauses changes none\"): it renders the Founders' Hall before any chair is taken and holds its words, in order, equal to those of tests/copy/pins/hall-words.txt. Shown red with no pin file, red under a plant on a scratch copy of the base 318729abca (one word in HallCovenant.jsx: 'given' to 'granted'), and GREEN under the control it exists to allow (the covenant's first two paragraphs set as an ordered list of clauses), each restored byte for byte (sha256 checked). WHY RATIONALE, NOT kind:'mutation': a sweep plant is validated by executing scripts/mutation-sweep.sh, whose revert is a git checkout of the mutated file against the live shared worktree, which the program's shared-tree protocol forbids (the standing reason at wf8a-faith-kind-pools-executed-2026-08-21)." },
+    "tests/copy/legalTextPin.test.jsx": { "kind": "rationale", "rationale": "Introduced by REBUILD-GUARD 1 of the seventeenth chair (lane/rebuild-guard-2026-12-08, part 3a; the site roadmap's 9.1, \"The legal text is pinned to the character\"): it renders TermsPage and PrivacyPage and holds their printed text, one block a line with whitespace collapsed as a browser prints it, equal to tests/copy/pins/legal-terms.txt and legal-privacy.txt to the character. Shown red with no pin file (both arms), and red under a plant on a scratch copy of the base 318729abca (one comma added in TermsPage.jsx: 'promptly, if you believe'; the Terms arm red at line 8, the Privacy arm green), restored byte for byte (sha256 checked). Its words equal the browser's printed words of both pages (1,055 and 865, the proof tool's run). WHY RATIONALE, NOT kind:'mutation': a sweep plant is validated by executing scripts/mutation-sweep.sh, whose revert is a git checkout of the mutated file against the live shared worktree, which the program's shared-tree protocol forbids (the standing reason at wf8a-faith-kind-pools-executed-2026-08-21)." },
+    "tests/copy/firstDossierNoTeachingCard.test.jsx": { "kind": "rationale", "rationale": "Introduced by SITE-DEFECTS B of the sixteenth chair (lane/site-defects-b-2026-12-06; the brief docs/chair/2026-12-05/sixteenth/site-defects/COMMON-SITE-DEFECTS.md section B row T on lane/chair-2026-11-08): a first dossier opens with no teaching card. It renders OutputContainer for a signed-in free account with nothing saved on /create and reads the Overview panel (the anchor) for the three cards' words and the band's labelled region, and reads the copy file for the cards' words and block. Shown red on the parent fcc2894aa (both arms: the band rendered over the Overview; the words stood in src/copy/en.js), and red again under a plant (one card's eyebrow re-added to src/copy/en.js), restored byte for byte (sha256 checked). WHY RATIONALE, NOT kind:'mutation': a sweep plant is validated by executing scripts/mutation-sweep.sh, whose revert is a git checkout of the mutated file against the live shared worktree, which the program's shared-tree protocol forbids (the standing reason at wf8a-faith-kind-pools-executed-2026-08-21)." },
     "tests/security/printedFiguresOnPlayersPage.test.js": {
       "kind": "rationale",
       "ref": "figures-mutants-executed-2026-12-05"
@@ -491,6 +495,18 @@
       "kind": "rationale",
       "rationale": "Deity-panel<->manifest parity pin authored 2026-07-26 by the live deity/capability lane and banked mid-flight at THE BANKING FOLD. Its catching power is the parity diff itself (panel fields vs manifest declarations, both directions). A mutation plant is deferred to that lane's close per the E-A amendment (b0fc33e1): the subject surface is under active edit in this shared tree, and a plant against a moving surface proves nothing durable. Upgrade to kind:mutation at the deity lane's close."
     },
+    "tests/components/doorMounts.walker.test.js": {
+      "kind": "rationale",
+      "rationale": "THE DOORS' walker (the owner's order of 2026-12-06; src/lib/underDevelopment.js). Proven red-first by hand at its build, each plant restored by hash and listed in docs/chair/2026-12-05/sixteenth/doors/STATE.md (D-1 to D-10): a door's mount lost, a closed component's render site that does not ask the registry, the party link's hook keeping the campaign's answer, the Realm pitch unguarded, the registry reading a global. The doors are temporary by the owner's word (each is removed by deleting its name), so a standing sweep plant against a surface meant to be taken down is disproportionate; the behaviour arms beside it (tests/components/underDevelopmentDoors.test.jsx, realmDoorPitch.test.jsx) hold the same faults at render."
+    },
+    "tests/store/customContentReaders.walker.test.js": {
+      "kind": "rationale",
+      "rationale": "THE READERS' walker of the custom content door (the owner's order of 2026-12-06; src/lib/underDevelopment.js, src/lib/customContentDraw.js): every file under src/ that reads the stored custom content library is classed DRAW, DISPLAY, CLOSED or MEASURED, and it reds on an unknown reader, a stale row, a DRAW reader that does not ask the door, and a draw site of the doors' table that does not ask the helper. Proven red-first by hand, each plant restored by hash and listed in docs/chair/2026-12-05/sixteenth/doors/STATE-8.md (C-8 a reader in a file it does not know; C-9 a DRAW reader that stops asking; both shown again under this name). The door is temporary by the owner's word (it is removed by deleting its name from the registry), so a standing sweep plant against a surface meant to be taken down is disproportionate; the behaviour arms beside it (tests/components/customContentDraw*.test.jsx, tests/store/customContentDraw*.test.js) hold the same faults at render and in the store."
+    },
+    "tests/components/doorSites.walker.test.js": {
+      "kind": "rationale",
+      "rationale": "THE DOOR SITES walker (the owner's order of 2026-12-06; src/lib/underDevelopment.js): every table under tests/helpers/doorSites names known doors and cures, every row's file asks the registry or mounts the mark or the door, and every file that asks is in a table. Proven red-first by hand at its build, each plant restored by hash and listed in docs/chair/2026-12-05/sixteenth/doors/STATE-3.md (M-6 a row whose file does not ask, M-7 a file that asks in no table, M-8 an unknown door). The doors are temporary by the owner's word, so a standing sweep plant against a surface meant to be taken down is disproportionate; the behaviour arms (tests/components/sellingDoors.test.jsx) hold each site's cure at render."
+    },
     "tests/components/galleryFilterParity.test.jsx": {
       "kind": "rationale",
       "rationale": "A presentational STRUCTURE-parity pin (owner order 14): it asserts the three gallery tabs' filter panels render through the one shared GalleryFilterShell (bordered aside + Filters header) and that the gold-accent EmptyState renders centered. It has no domain/correctness logic to mutate; the convergence it guards is a render-structure assertion checked by querying the shared shell markers, so a planted source mutation is disproportionate for a three-assertion UI parity pin. The shell's byte-shape is separately lint-guarded (kill-list) and its consumers are compile-checked."
@@ -577,6 +593,18 @@
       "kind": "mutation",
       "label": "voice/exclamation in scanned data prose"
     },
+    "tests/design/compendiumTierWord.test.jsx": { "kind": "mutation", "label": "site-defects-c/P38 the Compendium says Thorpe" },
+    "tests/design/covenantNames.census.test.jsx": { "kind": "mutation", "label": "site-defects-c/P36 one name for one covenant" },
+    "tests/design/compendiumSearchWords.test.jsx": { "kind": "mutation", "label": "site-defects-c/P35 each Compendium search box says what it searches" },
+    "tests/design/galleryHubBackLink.test.jsx": { "kind": "mutation", "label": "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" },
+    "tests/design/galleryCountWords.test.jsx": { "kind": "mutation", "label": "site-defects-c/P24 the Gallery gives a population in one form and counts votes in words" },
+    "tests/design/compendiumTierEntryAnchor.test.jsx": { "kind": "mutation", "label": "site-defects-c/P19 a tier entry lands on its own row" },
+    "tests/design/compendiumHubPhone.test.jsx": { "kind": "mutation", "label": "site-defects-c/P18 the Compendium hub lays two columns on a phone" },
+    "tests/design/galleryFilterNames.census.test.jsx": { "kind": "mutation", "label": "site-defects-c/P12 a Gallery filter chip names a value as Create names it" },
+    "tests/design/galleryFocusOrder.test.jsx": { "kind": "mutation", "label": "site-defects-c/P11 the Gallery search box comes first in the keyboard order" },
+    "tests/design/legalLinkInk.test.jsx": { "kind": "mutation", "label": "site-defects-c/P1 links on Terms and Privacy are the body ink, underlined" },
+    "tests/design/siteGrammarSheet.test.js": { "kind": "mutation", "label": "site-ground/S4 the site grammar's sheet breaks none of its laws" },
+    "tests/copy/livingWorldClaim.test.js": { "kind": "mutation", "label": "site-defects-c/P10 Pricing sells the living realm as the code runs it" },
     "tests/data/w2FixDataArrival.test.js": {
       "kind": "rationale",
       "rationale": "THE COLD LIST'S LINES (W2-FIX-DATA, 2026-11-13; the REVIEW-W2B cold list). Its catching power is EXECUTED in the test body: every member asserts BOTH cases of a line through the real draw site or door with the real fact readers, the town that makes it false (the line must not print) and the town where it is true (the line must still print), so a declaration dropped or a twin mis-keyed reds the one, and a declaration that refuses everywhere reds the other; every reworded line is asserted present before its old wording is asserted absent. Each member was RED at the commit before its cure and green at it (the commit bodies name them)."
@@ -1722,6 +1750,10 @@
       "kind": "rationale",
       "ref": "pglite-executed"
     },
+    "tests/security/accountShareEnd.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-executed"
+    },
     "tests/security/accountStatusDirectWrites.pglite.test.js": {
       "kind": "rationale",
       "ref": "pglite-executed"
@@ -2295,6 +2327,21 @@
     "tests/store/sessionEvictionLifecycle.pin.test.js": {
       "kind": "uncovered"
     },
+    "tests/ui/authFieldFocusContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in family's typed fields leave the house focus ring in place" },
+    "tests/ui/authCrossLinkContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in and register cross-links are in the body ink and underlined" },
+    "tests/ui/authLinkBackSpellingContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in family's ways back to sign in are one sentence-case spelling" },
+    "tests/ui/confirmEmailHeadingContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the confirm-email heading follows the page's state" },
+    "tests/ui/checkoutTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the page after checkout titles itself by its state" },
+    "tests/ui/privacyDefaultWordsContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/account data states each default as the switch holds it" },
+    "tests/ui/paletteSignedOutContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the command palette offers no page a signed-out visitor cannot open" },
+    "tests/ui/staffRefusalOnwardContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the staff-only refusal ends in one link onward" },
+    "tests/ui/authLabelPlaceholderContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/no sign-in field repeats its label as its placeholder" },
+    "tests/copy/authMailedLinkNames.test.js": { "kind": "mutation", "label": "site-defects-a/the sign-in family names each mailed link once" },
+    "tests/ui/accountSubscriptionNameContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page names its subscription section one way" },
+    "tests/ui/routeTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/create is titled by its own heading" },
+    "tests/ui/accountSectionTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page is titled by the section it shows" },
+    "tests/components/routeErrorTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the route's error box titles the tab" },
+    "tests/ui/authSelectFocusContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-up question pickers leave the house focus ring in place" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },

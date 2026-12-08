@@ -178,6 +178,7 @@ import {
 } from '../../store/phantomMintAction.js';
 import { PULSE_UNDO_CAP } from '../../store/pulseUndoCap.js';
 import { raisedHere, REFUSAL_SURFACES } from '../../lib/refusalReasons.js';
+import { doorClosed, DOOR } from '../../lib/underDevelopment.js';
 import { ClerkNote } from '../generate/ClerkNote.jsx';
 import Button from '../primitives/Button.jsx';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
@@ -810,6 +811,8 @@ export default function EditModeShell() {
         onGuardOffer={guardOffer}
         rewindLimit={PULSE_UNDO_CAP}
         badgeFor={badgeForEntry}
+        // The rung's two lines send the town to the Realm, which is closed (lib/underDevelopment.js): withheld while it is.
+        realmRung={!doorClosed(DOOR.REALM)}
       />
 
       <Button variant="primary" size="sm" onClick={leaveMode}>{t('edit.shell.done')}</Button>

@@ -47,7 +47,6 @@ import { join, relative } from 'node:path';
 import { parse } from 'espree';
 
 import { SIZE_LABEL, SIZE_LADDER } from '../../src/config/tierFacts.js';
-import { COMPENDIUM_DATA } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 
 const ROOT = process.cwd();
 const SRC = join(ROOT, 'src');
@@ -148,14 +147,6 @@ const TABLES = FILES.flatMap((rel) => tablesIn(readFileSync(join(ROOT, rel), 'ut
  * is cured it is deleted, and when the last one goes the register goes with it.
  */
 const TOKEN_CASED = Object.freeze({
-  'the Compendium tier entries': Object.freeze({
-    site: 'scripts/generate-compendium-data.mjs `tiers: TIER_ORDER.map(id => ({ label: titleCase(id) }))`',
-    reads: '/compendium (the Tiers tab, and `/compendium/tier-thorp`), via COMPENDIUM_DATA.tiers[].label',
-    owner: 'the chair: the label is baked into src/domain/compendium/generated/compendiumData.generated.js, '
-      + 'which tests/docs/compendiumDataFreshness.test.js pins BYTE-IDENTICAL. Curing it means editing the '
-      + 'generator to read SIZE_LABEL and regenerating a pinned artifact, which is a record change and '
-      + 'outside a display-only lane.',
-  }),
   'the gallery facet chips': Object.freeze({
     site: "src/components/gallery/GallerySidebar.jsx + GalleryCard.jsx + GalleryDetail.jsx, `textTransform: 'capitalize'` over galleryUtils.TIER_OPTIONS",
     reads: '/gallery (the TIER filter chips and the card/detail meta rows)',
@@ -236,15 +227,9 @@ describe('THE TIER WORD — one spelling for one rung', () => {
       expect(row.owner.length, `"${name}" names no authority`).toBeGreaterThan(60);
       expect(row.reads.length, `"${name}" does not say what a reader sees`).toBeGreaterThan(10);
     }
-    // ⛔ LIVE, not asserted: the compendium row's claim is re-derived from the shipped
-    // artifact on every run. The day it stops saying "Thorp" the row has been cured and
-    // must be deleted rather than left standing as coverage of nothing.
-    const tier = COMPENDIUM_DATA.tiers.find((t) => t.id === 'thorp');
-    expect(tier, 'the compendium artifact no longer carries the thorp rung').toBeTruthy();
-    expect(
-      tier.label,
-      `the Compendium now spells the rung "${tier.label}" — if that is "${THE_WORD}", DELETE the register `
-      + 'row, because the handover it describes is done',
-    ).toBe('Thorp');
+    // The compendium row was CURED on 2026-12-06 (SITE-DEFECTS C, P38) and deleted: the
+    // Compendium now DRAWS SIZE_LABEL at every site it prints a size (CatalogTabs.jsx, the
+    // search index, the A-Z index; tests/design/compendiumTierWord.test.jsx), while the
+    // generated artifact keeps its token-cased label and the address /compendium/tier-thorp.
   });
 });
