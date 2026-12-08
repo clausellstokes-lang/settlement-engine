@@ -1,5 +1,20 @@
 # OWNER-LIST A: STATE
 
+## OWNER-LIST A2
+
+`git rev-parse HEAD` at seating (2026-12-08): 81f7d5e4c1005fce2f5ebc2d36f21c0580a38c96, as the prompt named. The successor of OWNER-LIST A; the same two commits, tools and command (below, after `npm ci`). The cut line of the command moves to the first page not done.
+
+Changed in the tools (A2): `ownerlist-a.mjs` render keys a HAND row by page, id AND order (it keyed by page and id, so HAND rows sharing one id, as A27's four lines, collapsed into one). The landing renders the same, byte for byte.
+
+Rulings carried (the chair's seating prompt, 4): A18, HC12 with HC8 go in the closing section "Changed, and printed nowhere today" (in `places-a.tail.md`); T-10a's mark stays in its row's note.
+
+PAGES DONE BY A2 (each pushed alone):
+- Create: 46 rows (43 changed, 3 cut). All HAND rows read at their lines (extractor's k3 to k32, k40 to k43, k69 to k105, k112 to k118, k133 to k138, k258, k259 are SKIP). Found: the first screen's header in `WizardEmptyState` (title, eyebrow, "Pick a mode.") prints nowhere at either commit (the empty state mounts only when the hero shows); A4, A5 print on the form's header (`GenerateWizard`, `generate.introTitle`/`introEyebrow`) and A4 as the first screen's read-aloud name. B3 (`hero.antiAi`) was read by no page at the base. Both in the closing section. HomeHero's A1, A3 print only signed in (the builder's table says "Landing, the signed-in hero"; signed-in visitors at "/" are sent to /create).
+
+PAGES LEFT (A2): the buying dialog and the page after a purchase; the Gallery; the Compendium; Pricing; N8; the closed-door section.
+
+## OWNER-LIST A (the predecessor)
+
 Seated 2026-12-08. `git rev-parse HEAD` at seating: ddcfaff3d5dce7e8c1c5bf28dccce7b5f352f3d1, the tip of lane/words-build-a-2026-12-08 (no fast-forward needed). This branch, lane/owner-list-a-2026-12-08, is cut from it. Not `STATE-A.md`: that is the builder's, under `words-build/`.
 
 The two commits: base e5ce0621e7 (the commit lane A was cut from), tip ddcfaff3d5 (lane A, BUILT).

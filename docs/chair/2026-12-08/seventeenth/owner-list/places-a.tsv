@@ -69,3 +69,136 @@ k195		SKIP						HC12 (prints nowhere: the Founder card is left out of the landin
 k196		SKIP						HC12 (prints nowhere: the Founder card is left out of the landing’s strip)				
 k197		SKIP						HC12 (prints nowhere: the Founder card is left out of the landing’s strip)				
 k198		SKIP						HC12 (prints nowhere: the Founder card is left out of the landing’s strip)				
+PAGE		Create						Create, at /create; a signed-in visitor who opens the site’s address is sent here. Its first screen differs: signed out, the headline and the size picker; signed in, “Welcome back”, the size picker and the two mode cards; below either, the curated settlements to fork. Rows marked Advanced print only in Advanced mode at desk width (on a phone Advanced shows Basic’s form).				
+HAND		Create	the first screen’s headline, signed out	C1			wave 1	The old headline printed on two lines, the second in italics.	1		Most generators roll on a table. This one simulates.	key:en.js:en.hero.v2.headline
+HAND		Create	the first screen, signed out, the italic line under the headline	C1 (the line under it)			wave 1		2	x	key:en.js:en.hero.v2.deck	key:en.js:en.hero.v2.deck
+HAND		Create	the first screen, signed in, the line under “Welcome back”	A3			wave 1		3		Pick a size. Roll a settlement: instant generation, every size from thorp to metropolis.	Pick a size and forge a settlement, from thorpe to metropolis.
+HAND		Create	the first screen, signed in, the big button under the size picker	A1			wave 1	The last word is the size picked, in lower case. Signed out, the button reads “Forge a town →” at both commits.	4		Generate a town	Forge a town
+HAND		Create	the first screen, signed in, the heading above the two mode cards	C2			wave 1		5		Want full control?	For full control, pick a mode below.
+HAND		Create	the first screen, signed in, the italic line under that heading	C2 (the line under it)		CUT	wave 1		6	x	Use one of the modes below.	
+HAND		Create	the first mode card’s name (also on the mode cards under a made town)	A7 (Basic)			wave 1		7		Basic Generate	Basic
+HAND		Create	the second mode card’s name (also on the mode cards under a made town)	A7 (Advanced)			wave 1		8		Advanced Generate	Advanced
+HAND		Create	the first screen, signed in: the name a screen reader gives the block of the hero and the mode cards (not shown on the screen)	A4 (read aloud)			wave 1		9		Create a settlement	Forge a settlement
+HAND		Create	the first screen, the line above the curated settlements to fork	L10, G4			wave 1		10		Start somewhere already alive. Fork one of these curated settlements into your own draft: no two the same, all deterministic from their seed.	Fork one of these curated settlements into your own draft, all deterministic from their seed.
+HAND		Create	the tab’s title in the browser	A6			wave 1		11		Create a settlement · SettlementForge	Forge a settlement · SettlementForge
+HAND		Create	Basic or Advanced: the name a screen reader gives the bar that changes mode (not shown on the screen)	A16			wave 1		12		Create, change generation mode	Create, change mode
+HAND		Create	Basic or Advanced: the small label above the form’s heading	A5		CUT	wave 1		13		key:en.js:en.generate.introEyebrow	
+HAND		Create	Basic or Advanced: the form’s heading	A4			wave 1		14	x	key:en.js:en.generate.introTitle	key:en.js:en.generate.introTitle
+HAND		Create	Advanced: the character card’s line	A28			wave 1	In Basic the card’s line is another and did not change.	15		Pick an archetype to shape the five priorities, choose Random to roll them per generation, or set Custom and tune the sliders yourself.	Pick an archetype to shape the five priorities, choose Random to roll them for each settlement, or set Custom and tune the sliders yourself.
+HAND		Create	Advanced: the words that appear on pointing at the character card’s “Random” button	A28			wave 1		16		Roll all five priorities fresh each generation	Roll all five priorities fresh for each settlement
+HAND		Create	Advanced: the line above the five priority sliders	A28			wave 1		17		Random rolls these five priorities fresh each generation. Drag a slider or pick an archetype to set them yourself.	Random rolls these five priorities fresh for each settlement. Drag a slider or pick an archetype to set them yourself.
+HAND		Create	Basic or Advanced: the heading of the first section of the form	C3			wave 1	The line beside it, “size, route, culture: the essentials”, is the same at both commits.	18		1 · Foundations	Foundations
+HAND		Create	Basic or Advanced: the empty name box’s grey text, under “Settlement Name (optional)”	X1, X2, X5			wave 1		19		Leave blank to generate automatically	Leave blank for a random name
+HAND		Create	Basic or Advanced: the label above the size picker	S1, S2, S3, S4, S6			wave 1	Where the size is fixed (a signed-out visitor’s town), a screen reader names the box under it by the same word, also changed.	20		Population	Size
+HAND		Create	the note that opens from the “?” beside that label, its title	S2			wave 1		21		key:en.js:en.guidance.compendium.tier.title	key:en.js:en.guidance.compendium.tier.title
+HAND		Create	the same note, its text	S1, S2, S3, S4, S6			wave 1		22	x	key:en.js:en.guidance.compendium.tier.body	key:en.js:en.guidance.compendium.tier.body
+HAND		Create	Basic or Advanced: the first choice in the Age list	X1, X2, X5			wave 1		23		Auto	Random
+HAND		Create	Advanced, Fine-tune: Nearby Resources, the line under its heading when Random is on	A27			wave 1		24		A random compatible subset is selected each Generate.	A random compatible subset is selected each time you forge.
+HAND		Create	Advanced, Fine-tune: the “Random” button of Nearby Resources and of Settlement Stress, when pressed	X1, X2, X5			wave 1	Unpressed it reads “Random” at both commits.	25		Random ON	Random
+HAND		Create	Advanced, Fine-tune: the words that appear on pointing at a resource in the random pool	A27			wave 1		26		In random pool. Eligible for this generation. Actual selection happens at generation time based on route and terrain.	In random pool. Eligible for this settlement. The pick is made when it is forged, based on route and terrain.
+HAND		Create	Advanced, Fine-tune: Settlement Stress, the line under its heading when Random is on	A27			wave 1		27		Settlement conditions decide whether an eligible stress emerges. A generation may have none; occasionally a second accompanies the primary.	Settlement conditions decide whether an eligible stress emerges. A settlement may have none; occasionally a second accompanies the primary.
+HAND		Create	Advanced, Fine-tune: Settlement Stress, the line under its heading when Random is off	A27			wave 1	N and M are the counts of the stress types picked and offered.	28		N of M stress types selected. Each selected stress is applied to the generated settlement.	N of M stress types selected. Each selected stress is applied to the settlement.
+HAND		Create	Advanced: the heading of the form’s second section	C3			wave 1	The line beside it, “force or forbid specifics”, is the same at both commits.	29		2 · Institutions, services & trade	Institutions, services and trade
+HAND		Create	Advanced, in that section’s institutions, services and trade lists: the filter that shows every size	S7			wave 1		30		All tiers	All sizes
+HAND		Create	Advanced, the services list when the size offers none: its heading	S1, S2, S3, S4, S6			wave 1		31		No services at this tier.	No services at this size.
+HAND		Create	the same, the line under it	S1, S2, S3, S4, S6			wave 1		32	x	Larger settlements sustain more trades. Raise the tier, or widen the filters above, and the services return to the roster.	Larger settlements sustain more trades. Raise the size, or widen the filters above, and the services return to the roster.
+HAND		Create	Advanced, the summary above the form’s button: its small heading	C4			wave 1		33		Ready to generate	Your settings
+HAND		Create	the same summary, the line when no setting steers the town	A12			wave 1		34		Generating from your chosen foundations below.	Forging from your chosen foundations below.
+HAND		Create	the same summary, the first of the small labelled boxes under it	S1, S2, S3, S4, S6			wave 1	The box shows the label beside the size picked.	35		Tier	Size
+HAND		Create	Basic or Advanced: the form’s button	A8			wave 1		36		Generate Draft	Forge a draft
+HAND		Create	the wait: the same button while the town is being made	A8 (the wait)			wave 1		37		Generating draft…	Forging…
+HAND		Create	after a made town: the button above the draft that makes it again	A13			wave 1	A screen reader reads the button by the same words, also changed.	38		Regenerate draft	Forge again
+HAND		Create	the same button while the town is being made again	A13 (the wait)			wave 1		39		Regenerating draft…	Forging…
+HAND		Create	the words that appear on pointing at that button	A13			wave 1		40		Roll a fresh draft from the same configuration. The current draft is discarded.	Forge a new draft from the same configuration. The current draft is discarded.
+HAND		Create	after a made town: the guide’s last step, its name	A14			wave 1		41		Generate another	Forge another
+HAND		Create	the same step, the line under it	A14			wave 1		42	x	Same settings for a fresh roll, or switch modes to start over.	Same settings for a new draft, or switch modes to start over.
+HAND		Create	the dialog that asks before leaving an unsaved town: its title	A9, D2			wave 1		43		Leave this settlement?	Leave this draft?
+HAND		Create	the same dialog, its text	A9, D2			wave 1		44	x	This settlement hasn't been saved yet. It's randomly generated, so the exact result won't come back, though your configuration is kept so you can regenerate.	This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again.
+HAND		Create	after a saved town: the small heading of the note that names it, above “View Settlement”	A10			wave 1		45		Last generated	Last forged
+HAND		Create	under that note, the line under “Or start a new settlement”	A11			wave 1		46		Pick a mode to begin a fresh generation. Your last settlement remains saved above.	Pick a mode to forge another.
+k3		SKIP						Create, a HAND row				
+k4		SKIP						Create, a HAND row				
+k5		SKIP						Create, a HAND row				
+k6		SKIP						Create, a HAND row				
+k7		SKIP						Create, a HAND row				
+k8		SKIP						Create, a HAND row				
+k9		SKIP						Create, a HAND row				
+k10		SKIP						Create, a HAND row				
+k11		SKIP						Create, a HAND row				
+k12		SKIP						Create, a HAND row				
+k13		SKIP						Create, a HAND row				
+k14		SKIP						Create, a HAND row				
+k15		SKIP						Create, a HAND row				
+k16		SKIP						Create, a HAND row				
+k17		SKIP						Create, a HAND row				
+k18		SKIP						Create, a HAND row				
+k19		SKIP						Create, a HAND row				
+k20		SKIP						Create, a HAND row				
+k21		SKIP						Create, a HAND row				
+k22		SKIP						Create, a HAND row				
+k23		SKIP						Create, a HAND row				
+k24		SKIP						Create, a HAND row				
+k25		SKIP						Create, a HAND row				
+k26		SKIP						Create, a HAND row				
+k27		SKIP						Create, a HAND row				
+k28		SKIP						Create, a HAND row				
+k29		SKIP						Create, a HAND row				
+k30		SKIP						Create, a HAND row				
+k31		SKIP						Create, a HAND row				
+k32		SKIP						Create, a HAND row				
+k40		SKIP						Create, a HAND row				
+k41		SKIP						Create, a HAND row				
+k42		SKIP						Create, a HAND row				
+k43		SKIP						Create, a HAND row				
+k69		SKIP						Create, a HAND row				
+k70		SKIP						Create, a HAND row				
+k71		SKIP						Create, a HAND row				
+k72		SKIP						Create, a HAND row				
+k73		SKIP						Create, a HAND row				
+k74		SKIP						Create, a HAND row				
+k75		SKIP						Create, a HAND row				
+k76		SKIP						Create, a HAND row				
+k77		SKIP						Create, a HAND row				
+k78		SKIP						Create, a HAND row				
+k79		SKIP						Create, a HAND row				
+k80		SKIP						Create, a HAND row				
+k81		SKIP						Create, a HAND row				
+k82		SKIP						Create, a HAND row				
+k83		SKIP						Create, a HAND row				
+k84		SKIP						Create, a HAND row				
+k85		SKIP						Create, a HAND row				
+k86		SKIP						Create, a HAND row				
+k87		SKIP						Create, a HAND row				
+k88		SKIP						Create, a HAND row				
+k89		SKIP						Create, a HAND row				
+k90		SKIP						Create, a HAND row				
+k91		SKIP						Create, a HAND row				
+k92		SKIP						Create, a HAND row				
+k93		SKIP						Create, a HAND row				
+k94		SKIP						Create, a HAND row				
+k95		SKIP						Create, a HAND row				
+k96		SKIP						Create, a HAND row				
+k97		SKIP						Create, a HAND row				
+k98		SKIP						Create, a HAND row				
+k99		SKIP						Create, a HAND row				
+k100		SKIP						Create, a HAND row				
+k101		SKIP						Create, a HAND row				
+k102		SKIP						Create, a HAND row				
+k103		SKIP						Create, a HAND row				
+k104		SKIP						Create, a HAND row				
+k105		SKIP						Create, a HAND row				
+k112		SKIP						Create, a HAND row				
+k113		SKIP						Create, a HAND row				
+k114		SKIP						Create, a HAND row				
+k115		SKIP						Create, a HAND row				
+k116		SKIP						Create, a HAND row				
+k117		SKIP						Create, a HAND row				
+k118		SKIP						Create, a HAND row				
+k133		SKIP						Create, a HAND row				
+k134		SKIP						Create, a HAND row				
+k135		SKIP						Create, a HAND row				
+k136		SKIP						Create, a HAND row				
+k137		SKIP						Create, a HAND row				
+k138		SKIP						Create, a HAND row				
+k258		SKIP						Create, a HAND row				
+k259		SKIP						Create, a HAND row				

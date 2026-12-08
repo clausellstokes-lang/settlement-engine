@@ -3,6 +3,7 @@
 Pages: the landing (signed out, at desk width and on a phone); Create, its buying dialog and what follows a purchase; the Gallery and its share panels; the Compendium and its search descriptions; Pricing: lane A’s part.
 Compares: e5ce0621e7 (the commit lane A was cut from) with ddcfaff3d5 (lane A’s tip). Only the lane’s own commits are read; what its two merges brought is left out.
 The landing: 20 rows: 17 changed, 3 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 283 before, 229 after.
+Create: 46 rows: 43 changed, 3 cut, 0 moved. Printed words: the builder did not measure the page; the words of these rows are 363 before, 326 after.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-A-CUTS.md under the same id.
 
@@ -109,6 +110,247 @@ OLD: “The AI workshop, with Cartographer: an analyst for your world, prose bri
 NEW: “The AI workshop, with Cartographer: an analyst for your world, prose briefs, and session interpretation that proposes edits for you to approve. Bring your own key.”
 CHANGED · SV1 · wave 1
 
+## Create
+
+Create, at /create; a signed-in visitor who opens the site’s address is sent here. Its first screen differs: signed out, the headline and the size picker; signed in, “Welcome back”, the size picker and the two mode cards; below either, the curated settlements to fork. Rows marked Advanced print only in Advanced mode at desk width (on a phone Advanced shows Basic’s form).
+
+The first screen’s headline, signed out
+OLD: “Most generators roll on a table. This one simulates.”
+NEW: “The town is simulated, so each piece explains the others.”
+The old headline printed on two lines, the second in italics.
+CHANGED · C1 · wave 1
+
+The first screen, signed out, the italic line under the headline (with the row above)
+OLD: “First settlement or hundredth: the pieces explain each other.”
+CUT · C1 (the line under it) · wave 1
+
+The first screen, signed in, the line under “Welcome back”
+OLD: “Pick a size. Roll a settlement: instant generation, every size from thorp to metropolis.”
+NEW: “Pick a size and forge a settlement, from thorpe to metropolis.”
+CHANGED · A3 · wave 1
+
+The first screen, signed in, the big button under the size picker
+OLD: “Generate a town”
+NEW: “Forge a town”
+The last word is the size picked, in lower case. Signed out, the button reads “Forge a town →” at both commits.
+CHANGED · A1 · wave 1
+
+The first screen, signed in, the heading above the two mode cards
+OLD: “Want full control?”
+NEW: “For full control, pick a mode below.”
+CHANGED · C2 · wave 1
+
+The first screen, signed in, the italic line under that heading (with the row above)
+OLD: “Use one of the modes below.”
+CUT · C2 (the line under it) · wave 1
+
+The first mode card’s name (also on the mode cards under a made town)
+OLD: “Basic Generate”
+NEW: “Basic”
+CHANGED · A7 (Basic) · wave 1
+
+The second mode card’s name (also on the mode cards under a made town)
+OLD: “Advanced Generate”
+NEW: “Advanced”
+CHANGED · A7 (Advanced) · wave 1
+
+The first screen, signed in: the name a screen reader gives the block of the hero and the mode cards (not shown on the screen)
+OLD: “Create a settlement”
+NEW: “Forge a settlement”
+CHANGED · A4 (read aloud) · wave 1
+
+The first screen, the line above the curated settlements to fork
+OLD: “Start somewhere already alive. Fork one of these curated settlements into your own draft: no two the same, all deterministic from their seed.”
+NEW: “Fork one of these curated settlements into your own draft, all deterministic from their seed.”
+CHANGED · L10, G4 · wave 1
+
+The tab’s title in the browser
+OLD: “Create a settlement · SettlementForge”
+NEW: “Forge a settlement · SettlementForge”
+CHANGED · A6 · wave 1
+
+Basic or Advanced: the name a screen reader gives the bar that changes mode (not shown on the screen)
+OLD: “Create, change generation mode”
+NEW: “Create, change mode”
+CHANGED · A16 · wave 1
+
+Basic or Advanced: the small label above the form’s heading
+OLD: “Forge a settlement”
+CUT · A5 · wave 1
+
+Basic or Advanced: the form’s heading (with the row above)
+OLD: “Create a settlement”
+NEW: “Forge a settlement”
+CHANGED · A4 · wave 1
+
+Advanced: the character card’s line
+OLD: “Pick an archetype to shape the five priorities, choose Random to roll them per generation, or set Custom and tune the sliders yourself.”
+NEW: “Pick an archetype to shape the five priorities, choose Random to roll them for each settlement, or set Custom and tune the sliders yourself.”
+In Basic the card’s line is another and did not change.
+CHANGED · A28 · wave 1
+
+Advanced: the words that appear on pointing at the character card’s “Random” button
+OLD: “Roll all five priorities fresh each generation”
+NEW: “Roll all five priorities fresh for each settlement”
+CHANGED · A28 · wave 1
+
+Advanced: the line above the five priority sliders
+OLD: “Random rolls these five priorities fresh each generation. Drag a slider or pick an archetype to set them yourself.”
+NEW: “Random rolls these five priorities fresh for each settlement. Drag a slider or pick an archetype to set them yourself.”
+CHANGED · A28 · wave 1
+
+Basic or Advanced: the heading of the first section of the form
+OLD: “1 · Foundations”
+NEW: “Foundations”
+The line beside it, “size, route, culture: the essentials”, is the same at both commits.
+CHANGED · C3 · wave 1
+
+Basic or Advanced: the empty name box’s grey text, under “Settlement Name (optional)”
+OLD: “Leave blank to generate automatically”
+NEW: “Leave blank for a random name”
+CHANGED · X1, X2, X5 · wave 1
+
+Basic or Advanced: the label above the size picker
+OLD: “Population”
+NEW: “Size”
+Where the size is fixed (a signed-out visitor’s town), a screen reader names the box under it by the same word, also changed.
+CHANGED · S1, S2, S3, S4, S6 · wave 1
+
+The note that opens from the “?” beside that label, its title
+OLD: “Settlement Tier”
+NEW: “Settlement size”
+CHANGED · S2 · wave 1
+
+The same note, its text (with the row above)
+OLD: “Thorp through Metropolis. Each tier sets the institution count, NPC count, district count, and what kinds of stressors are likely. Bigger ≠ better; a thorp can carry one perfect hook better than a metropolis.”
+NEW: “Thorpe through Metropolis. Each size sets the institution count, NPC count, district count, and what kinds of stressors are likely. Bigger ≠ better; a thorp can carry one perfect hook better than a metropolis.”
+CHANGED · S1, S2, S3, S4, S6 · wave 1
+
+Basic or Advanced: the first choice in the Age list
+OLD: “Auto”
+NEW: “Random”
+CHANGED · X1, X2, X5 · wave 1
+
+Advanced, Fine-tune: Nearby Resources, the line under its heading when Random is on
+OLD: “A random compatible subset is selected each Generate.”
+NEW: “A random compatible subset is selected each time you forge.”
+CHANGED · A27 · wave 1
+
+Advanced, Fine-tune: the “Random” button of Nearby Resources and of Settlement Stress, when pressed
+OLD: “Random ON”
+NEW: “Random”
+Unpressed it reads “Random” at both commits.
+CHANGED · X1, X2, X5 · wave 1
+
+Advanced, Fine-tune: the words that appear on pointing at a resource in the random pool
+OLD: “In random pool. Eligible for this generation. Actual selection happens at generation time based on route and terrain.”
+NEW: “In random pool. Eligible for this settlement. The pick is made when it is forged, based on route and terrain.”
+CHANGED · A27 · wave 1
+
+Advanced, Fine-tune: Settlement Stress, the line under its heading when Random is on
+OLD: “Settlement conditions decide whether an eligible stress emerges. A generation may have none; occasionally a second accompanies the primary.”
+NEW: “Settlement conditions decide whether an eligible stress emerges. A settlement may have none; occasionally a second accompanies the primary.”
+CHANGED · A27 · wave 1
+
+Advanced, Fine-tune: Settlement Stress, the line under its heading when Random is off
+OLD: “N of M stress types selected. Each selected stress is applied to the generated settlement.”
+NEW: “N of M stress types selected. Each selected stress is applied to the settlement.”
+N and M are the counts of the stress types picked and offered.
+CHANGED · A27 · wave 1
+
+Advanced: the heading of the form’s second section
+OLD: “2 · Institutions, services & trade”
+NEW: “Institutions, services and trade”
+The line beside it, “force or forbid specifics”, is the same at both commits.
+CHANGED · C3 · wave 1
+
+Advanced, in that section’s institutions, services and trade lists: the filter that shows every size
+OLD: “All tiers”
+NEW: “All sizes”
+CHANGED · S7 · wave 1
+
+Advanced, the services list when the size offers none: its heading
+OLD: “No services at this tier.”
+NEW: “No services at this size.”
+CHANGED · S1, S2, S3, S4, S6 · wave 1
+
+The same, the line under it (with the row above)
+OLD: “Larger settlements sustain more trades. Raise the tier, or widen the filters above, and the services return to the roster.”
+NEW: “Larger settlements sustain more trades. Raise the size, or widen the filters above, and the services return to the roster.”
+CHANGED · S1, S2, S3, S4, S6 · wave 1
+
+Advanced, the summary above the form’s button: its small heading
+OLD: “Ready to generate”
+NEW: “Your settings”
+CHANGED · C4 · wave 1
+
+The same summary, the line when no setting steers the town
+OLD: “Generating from your chosen foundations below.”
+NEW: “Forging from your chosen foundations below.”
+CHANGED · A12 · wave 1
+
+The same summary, the first of the small labelled boxes under it
+OLD: “Tier”
+NEW: “Size”
+The box shows the label beside the size picked.
+CHANGED · S1, S2, S3, S4, S6 · wave 1
+
+Basic or Advanced: the form’s button
+OLD: “Generate Draft”
+NEW: “Forge a draft”
+CHANGED · A8 · wave 1
+
+The wait: the same button while the town is being made
+OLD: “Generating draft…”
+NEW: “Forging…”
+CHANGED · A8 (the wait) · wave 1
+
+After a made town: the button above the draft that makes it again
+OLD: “Regenerate draft”
+NEW: “Forge again”
+A screen reader reads the button by the same words, also changed.
+CHANGED · A13 · wave 1
+
+The same button while the town is being made again
+OLD: “Regenerating draft…”
+NEW: “Forging…”
+CHANGED · A13 (the wait) · wave 1
+
+The words that appear on pointing at that button
+OLD: “Roll a fresh draft from the same configuration. The current draft is discarded.”
+NEW: “Forge a new draft from the same configuration. The current draft is discarded.”
+CHANGED · A13 · wave 1
+
+After a made town: the guide’s last step, its name
+OLD: “Generate another”
+NEW: “Forge another”
+CHANGED · A14 · wave 1
+
+The same step, the line under it (with the row above)
+OLD: “Same settings for a fresh roll, or switch modes to start over.”
+NEW: “Same settings for a new draft, or switch modes to start over.”
+CHANGED · A14 · wave 1
+
+The dialog that asks before leaving an unsaved town: its title
+OLD: “Leave this settlement?”
+NEW: “Leave this draft?”
+CHANGED · A9, D2 · wave 1
+
+The same dialog, its text (with the row above)
+OLD: “This settlement hasn't been saved yet. It's randomly generated, so the exact result won't come back, though your configuration is kept so you can regenerate.”
+NEW: “This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again.”
+CHANGED · A9, D2 · wave 1
+
+After a saved town: the small heading of the note that names it, above “View Settlement”
+OLD: “Last generated”
+NEW: “Last forged”
+CHANGED · A10 · wave 1
+
+Under that note, the line under “Or start a new settlement”
+OLD: “Pick a mode to begin a fresh generation. Your last settlement remains saved above.”
+NEW: “Pick a mode to forge another.”
+CHANGED · A11 · wave 1
+
 ## Ruled and not yet built (the landing)
 
 H1, H2 (a new “Early access” line and a Kickstarter line in the headline’s block): not built, they wait on the owner’s link.
@@ -117,3 +359,12 @@ LPG (the third stop’s second paragraph, the realm’s story): not built by thi
 ## Behind a closed door (the landing)
 
 L8 (the line beside “See Cartographer” in the third stop): not built; it prints only when the Realm is open, and the Realm is closed.
+
+## Changed, and printed nowhere today
+
+Each of these lines changed between the two commits, and no visitor reads it at either.
+
+A18, the sample town's footer on the landing (“A whole settlement from the simulator. Yours generates in eight seconds.” to “A whole settlement from the simulator. Yours is forged in about eight seconds.”): the sample town that carries it is shown by no page.
+HC12 with HC8, the Founder card's text in the landing’s closing section (“30 chairs in the Founders’ Hall, given and never sold. Everything Cartographer runs, for as long as SettlementForge runs.” to “30 chairs in the Founders’ Hall, given by invitation. The paid Cartographer tier’s features, with no renewal.”): the landing’s strip of tiers leaves the Founder card out, at both commits.
+A4, A5 on Create's first screen (a header “Forge a settlement” over “Create a settlement” and “Choose a generation mode to get started.”, now “Forge a settlement” and “Pick a mode.”): the first screen shows the hero in its place in every case, at both commits; the same title prints on the form, in its own row.
+B3 (“Simulated, not AI-generated. The town is derived from constraints, coherent because it has to be.”, cut): no page read it at the base.

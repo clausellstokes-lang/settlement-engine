@@ -308,7 +308,8 @@ function render(diffPath, placesPath, partPath, cutsPath) {
     const g = groups.get(gk); let tx = d.text; for (const [a, b] of SUBST) tx = tx.split(a).join(b); (d.side === '-' ? g.old : g.neu).push(tx); if (d.ruling && d.ruling !== '(inherited)') g.rulings.add(d.ruling);
   });
   // HAND rows: a string the extractor cannot collect (a one-word title, a JSX ternary), read by hand at the product's line.
-  ov.filter((o) => o.match === 'HAND').forEach((o, i) => groups.set(`${o.page}|${o.id}`, { page: o.page, label: o.id, n: 1e6 + i, o, d: { kind: '', section: '' }, old: [], neu: [], rulings: new Set() }));
+  ov.filter((o) => o.match === 'HAND').forEach((o, i) => groups.set(`${o.page}|${o.id}|${o.order}`, // A2: two HAND rows may share an id (one ruling, several lines)
+      { page: o.page, label: o.id, n: 1e6 + i, o, d: { kind: '', section: '' }, old: [], neu: [], rulings: new Set() }));
   const order = PAGES.map(([p]) => p).concat('UNPLACED');
   const gs = [...groups.values()].sort((a, b) => order.indexOf(a.page) - order.indexOf(b.page) || (+a.o.order || a.n) - (+b.o.order || b.n));
   const q = (s) => `“${s}”`;
