@@ -161,9 +161,61 @@ Counts: 17 refusal kinds and one failure, about 630 calls in two runs of the sce
 the second's). One observation on the refusals at the identity step went to the chair by
 message; it does not move this clause's word, because the header names that row.
 
+## STATE 5 (written 2026-12-08 19:37 UTC): clause (v), and the close
+
+### CLAUSE (v): AMEND, the particulars by message (CONFIRMED where run; READ where said)
+"The function keeps of a call only what its header names (read the code, and record what your double is asked to
+write)." The code read: `index.ts` whole, and the shared helpers it calls (`requestMeta.ts :: botGuard, edgeClientIp`,
+`rateLimit.ts :: checkUserIpRate`, `sessionGate.ts`, `logError.ts`). The double's record: every write and rpc the
+function asked of it, over every call of this read (2,813 POSTs over HTTP, whose only function-side writes were
+2,649 cost-log inserts; 55 calls direct), and the writes, rpcs and console lines of one direct run of each of eleven
+kinds of call (the metered ops as a visitor, an account and staff; the refusals and failures). That run's tool stays in
+scratch by rule 13: it shows the steps of this clause's particulars (`tools/direct.mjs` keeps its other three parts).
+WHAT THE HEADER NAMES, AND THE DOUBLE WAS ASKED FOR EXACTLY THAT:
+| Kept | As named | Seen |
+|---|---|---|
+| one `analytics_events` row per metered call from the identity step on | event `engine_generate`; actor_id, session_id, subject_id null; consent_tier `product`; events_rev; props {op, outcome, duration_ms, engine_version, caller, caller_hash, staff}; batch_id; seq | 2,649 rows in the stand-in, every one with those fields and no other; none holding an address; none for `stepMeta`, a shape refusal, a version refusal or a bot |
+| the limiter's rows (`ingest_check_rate`) | per account `u:<id>`; otherwise `ip:` and the keyed hash, or the literal `ip:0.0.0.0`; the refusal gate's own key (`<prefix>r`) | exactly those keys; none holding an address |
+| a failed cost-log insert | "logged to logError and never changes the reply" | one error line, the reply 200 |
+BEYOND WHAT THE HEADER NAMES: three things kept of a call (one database write on one path, and two kinds of line in the
+function's logs), with a third kind of log line read in the code and not run. Their particulars went to the chair by
+message (rule 13). AMEND, as a guarantee: the header names everything the function keeps of a call, or the function
+keeps no more than its header names; which of the two is the owner's.
+
+### THE CLOSE: `ENGINE CHECK 4 AMEND`
+| Clause | Word | In one line |
+|---|---|---|
+| (i) served within the dials, refused beyond, the client's own sentence | STANDS | 6 a minute and 200 a day for a visitor and an account, staff unlimited; at the limit a forge and both re-rolls say the limit's sentence, nothing written |
+| (ii) one bucket per address, the platform's header only | AMEND | holds as worded in every run; one particular by message |
+| (iii) every metered op's caps | STANDS | each cap the header's, to the byte; the body held before and while it is read |
+| (iv) what a refused call costs | STANDS | nothing of the allowance, no credit, no account row; the rows the header names |
+| (v) keeps only what the header names | AMEND | the cost log and the limiter as named; three things beyond, by message |
+What this read proves nothing of (the stand-in's limits): the platform's own setting of `cf-connecting-ip` (which header
+carries a caller's address on the live platform is the owner's check at his deploy: not this seat's), real sign-in, the
+hosted database's limiter and tables, the function's real logs. Not read here by the seating prompt: guarantee 1, the
+measure, guarantee 3. At the close the scratch tree's bundles were restored (`git status --short` empty) and the
+stand-in stopped; nothing of `../merged` is pushed.
+
+### What a successor runs to repeat it
+1. The scratch merge and its install as STATE 1 says; then, in `../merged`, `sh <this folder>/tools/rebuild-edge.sh
+   ../merged <scratch>/edge` and the flagged build (STATE 1).
+2. `node <this folder>/tools/make-seed.mjs <scratch>/seed.json`; the stand-in up (STATE 1).
+3. `node tools/limits.mjs <seed> minute:visitor:127.0.0.2 minute:free:127.0.0.3 minute:premium:127.0.0.3
+   account-two-addrs two-accounts-one-addr two-addrs caller-headers mixed-ops`, then one heavy scenario at a time:
+   `day:visitor:127.0.0.11`, `day:free:127.0.0.12`, `staff`, `caps`, `refusals` (each under a minute here). The
+   `refusals` scenario supersedes the premium session: restore it with `curl
+   'localhost:54321/__standin/supersede?user=22222222-2222-4222-8222-222222222222&sid=sess-premium'` before a browser run.
+4. `node tools/direct.mjs ../merged address bodyread unavailable` (no stand-in needed; clause (v)'s run is in scratch).
+5. From `../merged`: `node <this folder>/tools/g1.mjs <seed> visitor EXHAUST:visitor F1`; the same with `free`;
+   `node <this folder>/tools/g1.mjs <seed> premium F1 SAVE EXHAUST:premium R_NPCS R_HIST`.
+6. Restore: `sh <this folder>/tools/rebuild-edge.sh --restore ../merged`.
+
 ## Log
 - 19:03 UTC seat started; 19:10 the scratch merge (two ruled conflicts, tree 735d87ec35); 19:12 stand-in up;
   19:13-19:14 the HTTP runs; 19:15-19:20 the browser runs; 19:22 STATE 1 (clause (i)), pushed (1fbf4d7bca, 19:26; the hook's three lane gates green).
 - 19:15-19:25 the direct runs and the refusal costs (clauses (ii) to (v)); 19:26 STATE 2 (clause (ii)).
 - 19:29 STATE 2 pushed (7eb1eee6bd; the three lane gates green); 19:29 STATE 3 (clause (iii)).
 - 19:31 STATE 3 pushed (c6d9c7a0e2); 19:34 STATE 4 (clause (iv)).
+- 19:36 STATE 4 pushed (b9c6fa2787); 19:37 the scratch tree's bundles restored, the stand-in stopped; 19:37 STATE 5
+  (clause (v) and the close: ENGINE CHECK 4 AMEND); the clause (v) run taken out of `tools/direct.mjs` into scratch
+  (rule 13; the rest of the tool re-run, the same figures); the report to the chair by message after this push.

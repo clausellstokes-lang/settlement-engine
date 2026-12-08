@@ -5,15 +5,14 @@
  * recording double of the service-role client. Here nothing stands in for the platform: each request carries
  * exactly the headers this script gives it, so the handler's OWN reading of them is what is measured.
  *
- *   node direct.mjs <tree> [address|bodyread|unavailable|keeps]...   > out.jsonl
+ *   node direct.mjs <tree> [address|bodyread|unavailable]...   > out.jsonl
  *
  *   address      7 generate calls per case: no edge header with caller-sent address headers varying; malformed
  *                edge headers varying; one edge address with every other header varying; an IPv6 edge address
  *   bodyread     a streamed body against the 1 MiB whole-body cap: declared past it; undeclared; declared
  *                short; honest. Counts the bytes the handler pulls from the stream.
  *   unavailable  no service-role client and no environment: the reply, and that nothing is written
- *   keeps        one call of each kind, with every write and rpc the double is asked for and every console
- *                line the handler prints, by kind
+ * (Clause (v)'s run of each kind of call stays in scratch, by rule 13; see STATE.)
  */
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -25,7 +24,7 @@ const out = (o) => process.stdout.write(JSON.stringify(o) + '\n');
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 // ── the double ───────────────────────────────────────────────────────────────────────────────────────
-const USERS = { 'tok-free': { id: 'u-free' }, 'tok-nosess': { id: 'u-nosess' }, 'tok-staff': { id: 'u-staff' } };
+const USERS = { 'tok-free': { id: 'u-free' }, 'tok-staff': { id: 'u-staff' } };
 function makeDouble({ sessions = { 'u-free': 'sess-free', 'u-staff': 'sess-staff' }, roles = { 'u-staff': 'admin' }, failInsert = false } = {}) {
   const log = []; const counts = new Map();
   const tables = { current_account_session: Object.entries(sessions).map(([user_id, session_id]) => ({ user_id, session_id })) };
@@ -67,7 +66,6 @@ function makeDouble({ sessions = { 'u-free': 'sess-free', 'u-staff': 'sess-staff
 /** A JWT-shaped token with a session claim (the session gate decodes it); the double knows it by its whole text. */
 const jwt = (sub, sid) => `${Buffer.from('{"alg":"none"}').toString('base64url')}.${Buffer.from(JSON.stringify({ sub, session_id: sid })).toString('base64url')}.x`;
 USERS[jwt('u-free', 'sess-free')] = { id: 'u-free' };
-USERS[jwt('u-nosess', 'sess-new')] = { id: 'u-nosess' };
 USERS[jwt('u-staff', 'sess-staff')] = { id: 'u-staff' };
 
 function req({ body = { seed: 's', config: {} }, headers = {}, method = 'POST' } = {}) {
@@ -138,30 +136,4 @@ async function unavailable() {
   out({ part: 'unavailable', ...r, consoleLines: lines.length, consoleFirst: lines[0] ?? null });
 }
 
-// ── keeps ────────────────────────────────────────────────────────────────────────────────────────────
-async function keeps() {
-  const kinds = [
-    ['visitor generate 200', {}, req({ headers: { 'cf-connecting-ip': '203.0.113.7' } })],
-    ['account generate 200', {}, req({ headers: { 'cf-connecting-ip': '203.0.113.8', authorization: `Bearer ${jwt('u-free', 'sess-free')}` } })],
-    ['staff generate 200', {}, req({ headers: { 'cf-connecting-ip': '203.0.113.9', authorization: `Bearer ${jwt('u-staff', 'sess-staff')}` } })],
-    ['account with no session row, generate 200', {}, req({ headers: { 'cf-connecting-ip': '203.0.113.10', authorization: `Bearer ${jwt('u-nosess', 'sess-new')}` } })],
-    ['superseded session 401', { sessions: { 'u-free': 'sess-other' } }, req({ headers: { 'cf-connecting-ip': '203.0.113.11', authorization: `Bearer ${jwt('u-free', 'sess-free')}` } })],
-    ['account generate 422 (the generator throws on an object settType)', {}, req({ body: { seed: 'k', config: { settType: {} } }, headers: { 'cf-connecting-ip': '203.0.113.12', authorization: `Bearer ${jwt('u-free', 'sess-free')}` } })],
-    ['visitor stepMeta 200', {}, req({ body: { op: 'stepMeta' }, headers: { 'cf-connecting-ip': '203.0.113.16' } })],
-    ['visitor derive 200', {}, req({ body: { op: 'derive', seed: 'k2', config: {} }, headers: { 'cf-connecting-ip': '203.0.113.17' } })],
-    ['visitor generate, the cost-log insert refused', { failInsert: true }, req({ headers: { 'cf-connecting-ip': '203.0.113.13' } })],
-    ['bot 403', {}, req({ headers: { 'cf-connecting-ip': '203.0.113.14', 'user-agent': 'python-requests/2.31' } })],
-    ['shape 400', {}, req({ body: { seed: '', config: {} }, headers: { 'cf-connecting-ip': '203.0.113.15' } })],
-  ];
-  for (const [label, opts, r] of kinds) {
-    const d = makeDouble(opts); const lines = [];
-    const orig = { e: console.error, w: console.warn, l: console.log, i: console.info };
-    for (const k of ['error', 'warn', 'log', 'info']) console[k] = (...a) => lines.push(`${k}: ${a.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' ')}`.slice(0, 400));
-    let res; try { res = await call(r, d); } finally { console.error = orig.e; console.warn = orig.w; console.log = orig.l; console.info = orig.i; }
-    const writes = d.log.filter((x) => x.kind === 'write').map((x) => ({ table: x.table, op: x.op, fields: Object.keys(Array.isArray(x.rows) ? x.rows[0] : x.rows || {}), props: x.rows?.props ? Object.keys(x.rows.props) : undefined }));
-    const rpcs = d.log.filter((x) => x.kind === 'rpc').map((x) => `${x.name}${x.args?.p_key ? '(' + x.args.p_key.replace(/[0-9a-f]{16}/, '<16hex>') + ')' : ''}`);
-    out({ part: 'keeps', kind: label, status: res.status, writes, rpcs, consoleLines: lines });
-  }
-}
-
-for (const p of parts) await ({ address, bodyread, unavailable, keeps })[p]();
+for (const p of parts) await ({ address, bodyread, unavailable })[p]();
