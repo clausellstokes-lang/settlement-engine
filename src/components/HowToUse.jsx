@@ -142,6 +142,8 @@ function SectionNav() {
   // its part, the part's name (underlined) then its one line (children[0] and [1], as aboutSplit reads them).
   return (
     <nav aria-label="Sections of this guide" className="guide-block">
+      {/* RULED-2 row N6 (the roadmap's 4.I2, add 1): the index's three words, the one wording this page adds. */}
+      <p className="guide-index-head">In this guide</p>
       <ul className="sg-roll guide-roll">
         {unitsForView(ABOUT_GUIDE_VIEW).map((u) => (
           <li key={u.id}>
