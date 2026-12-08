@@ -185,7 +185,10 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-GROUND 3 (T-40) | session_019yED1NR4W3QnyeEJYvD4vC, `lane/site-ground-2026-12-08` from 91ebd67cfb |
 | DOORS 21 (T-40) | session_019yED1RBYjWW5oCVvY4fr4a, `lane/doors-cures-2026-12-08` from 34a5e6007a |
 | OWNER-LIST B2 (T-40) | session_019yED1S2CCNHae53b4RNg6r, `lane/owner-list-b-2026-12-08` from 4898a8dac3 |
-| FIGURES 9 (T-40) | to seat when `prompts/START-FIGURES-9.txt` is pushed: units 7a and 7b, `lane/figures-2026-12-05` from f1c9f785c9 |
+| FIGURES 9 (T-41) | session_019yED1QYqt7CZnzUEYhtWzP, units 7a and 7b, `lane/figures-2026-12-05` from f1c9f785c9 |
+| TYPE-FLOOR 2 (T-41) | session_019yED1SXYYCMCsAff5DraJ3, wave 2's sample (part 1), `lane/type-floor-2026-12-08` from d5a7a2ae29 |
+| JOINER 11 (T-41) | session_019yED1NhYSeqEn3CGSxq2JY, `lane/fourth-join-2026-12-06` from 340c64f1e0: lane B, the census floor signed, the ground |
+| SITE-PAGE ABOUT, GUIDE, FOUNDERS (T-41) | to seat on the join's sha after JOINER 11's unit (iii), by `prompts/START-SITE-PAGE.txt`; lanes `lane/site-page-about-2026-12-08`, `lane/site-page-guide-2026-12-08`, `lane/site-page-founders-2026-12-08` |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -285,6 +288,18 @@ the owner's deploy order.
    register's rows go 11 to 12 with its occurrences unchanged, which the chair ruled a move and not a rise; one
    walker's home exclusion walks one named file; a register's door gained a move mode that raises nothing.
 5. Everything the sixteenth chair's pick-up file lists under "Still with him" stands as written there.
+6. NOTHING HAS SHIPPED, BY HIS WORD OF 2026-12-08 (T-41): no account's existing data constrains the form of a
+   cure, and consequences of that kind are not brought to him as items. Deploys, applying a migration, the
+   hosted database and credentials stay his.
+7. SIGNED BY HIM ON 2026-12-08 (T-41), these two and no other: the phone census's floor of live routes, 28 to
+   26; the legal pages' version stamp, 2 to 3, with "Last updated" set to the day he deploys. ASK HIM THE
+   DAY at the final tree, not before.
+8. HE ASKED TO SEE THE PAGES AS THEY LAND (T-41): each page lane commits pictures once and sends their sha; the
+   chair fetches them and sends them to him in chat. His veto lists (About, the Guide, the Roadmap page) were
+   sent to him on 2026-12-08; the Hall, the sign-in family and the legal labels follow.
+9. NAMED FOR HIM, NOT BUILT (T-41): the Roadmap page's dated list of what shipped (no true entry before the
+   launch); a date under the Guide's title (nothing in the build writes one). Eight straight apostrophes on
+   Privacy and one on Terms become curly: typography, his to strike.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

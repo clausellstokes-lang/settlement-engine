@@ -1351,3 +1351,106 @@ otherwise.
   - TYPE-FLOOR 1 IS SEATED (session_019yED1SDJBnSdrBSqLGxbMk, `lane/type-floor-2026-12-08` from 42626583b7).
   - STILL OWED: a seat on the engine cure's lane for the re-roll's sentence (T-38); the feed lane's reader on its
     close, one guarantee or two to a seat (T-36); the figures' reader after FIGURES 9.
+
+- **T-41 THE OWNER'S THREE POINTS; TWO SIGNINGS; THE PAGES START ON THE JOIN (written 19:47 UTC).**
+  - THE OWNER, at about 19:32 UTC, in his words: "First you need to realize... there are no shipped items in the page.
+    So build without worry if anyone's current data bring messed with. Second I sign the two changes. Third, how are
+    the site pages and layout refinement happening and what's their progress?"
+  - THE CHAIR'S READINGS (its own, not his words). (1) NOTHING HAS SHIPPED: no account's existing data constrains the
+    form of a cure. Compatibility with data already stored is no reason to hold or to narrow a cure, and consequences
+    of that kind are no longer brought to him as items. It lifts that caution and nothing else: deploys, applying a
+    migration, the hosted database and credentials stay his alone (rule 17). (2) SIGNED IN THE CURRENT CHAT, for
+    these two changes and no other: the phone census's floor of live routes, 28 to 26 (the two retired pages); the
+    legal pages' version stamp, 2 to 3, with "Last updated" set to the day he deploys (the date is set at the final
+    tree, on the day he names). (3) He asked how the pages' rebuild is done and where it stands. ANSWERED AS IT IS:
+    two pages are recomposed (Terms and Privacy) and no other.
+  - WHAT THE CHAIR CHANGED ON HIS THIRD POINT.
+    (a) THE JOIN TAKES THE WORDS AND THE GROUND NOW. JOINER 11 (session_019yED1NhYSeqEn3CGSxq2JY,
+    `lane/fourth-join-2026-12-06` from 340c64f1e0): (i) lane B at 7e8993ff8f; (ii) the census's floor by his signing;
+    (iii) the ground at a9b4c56beb, with the legal pages' union of words. It sends the join's sha after (iii).
+    (b) NO FURTHER WORDS READERS. The owner's lists, old beside new, are the check of the words. WORDS CHECK B2
+    closed `STOP 4` at 810acd30a5 with one find (an apostrophe on Terms) and eight mis-maps of its own script.
+    (c) PICTURES FIRST on every page lane: one commit of pictures the moment a page is composed, its sha sent to the
+    chair and the pictures sent on to him; they leave the lane before its close. SITE-GROUND 3 was told so for Terms
+    and Privacy.
+    (d) THE PAGE LANES START ON THE JOIN, by `prompts/START-SITE-PAGE.txt`: one family a seat, a page at a time,
+    each lane cut from the join that holds the ground.
+  - THE ORDER OF THE WAVES, AS THE CHAIR NOW RUNS IT (said to him). The roadmap puts sizes and hues before any page
+    is recomposed, so that each page is composed once. That reason still holds, because a page composed in the
+    grammar takes its sizes and its hues FROM the grammar: the reading pages take the reading serif at 16 px, which
+    wave 2 never owned, and the five sampled families are built to samples made after items 5 and 7 were decided.
+    So: wave 4's reading pages start now; the sampled families (Pricing, the Compendium, Create, the Gallery with a
+    public frame, the landing) start when lane A's words have joined; wave 2's second part (the floor applied by
+    script) runs on the families no sample recomposes (the Library, the DM Screen, Account, the sign-in family, the
+    shell) and on shared controls, after he has signed the sizes on the sample; wave 3 follows the rulings on
+    REBUILD-GUARD 5's count. THE RISK, SAID TO HIM: the other reading pages start before he has seen Terms and
+    Privacy as built. If he changes the sample's look, those pages are re-set by the same stylesheet and are not
+    recomposed.
+  - WAVE 4's FAMILIES, AND WHAT IS DECIDED FOR EACH (the particulars stand in each seating prompt).
+    ABOUT, THEN THE ROADMAP PAGE (`lane/site-page-about-2026-12-08`). About: the reading sheet; its stripes to rubric
+    heads; the loop's diagram a plate. The Roadmap page: the reading sheet; its three states under rubric heads; its
+    chips kept. THE ROADMAP'S ITEM 12, THE DATED LIST OF WHAT SHIPPED, IS NOT BUILT BEFORE THE RELEASE: nothing has
+    reached a visitor (his word of this date), so the list has no true entry until the launch is its first. Named
+    for him.
+    THE GUIDE (`lane/site-page-guide-2026-12-08`). The reading sheet; "In this guide" (RULED-2, N6) as the index at
+    its head, in place of the five boxes; its tables ruled inside the reading column, and a table that cannot hold
+    there is a question to the chair; the circles and the stripes go; the painted diagram a plate. NOT BUILT: the
+    date under its title (the roadmap's 4.I2, add 2): nothing in the build writes one, and a date kept by hand goes
+    stale. Named for him. The search is wave 8's.
+    THE FIRST HUNDRED, THEN THE HALL (`lane/site-page-founders-2026-12-08`). The First Hundred goes onto the paper.
+    THE HALL KEEPS ITS FULL PAINTING (item 6) and no sample was made for it: its seat measures, PROPOSES its form in
+    a few lines (the clauses numbered; the tally of thirty set as a roll), and stops for the chair's ruling before
+    it builds. `tests/copy/hallWordsPin.test.jsx` holds its words.
+  - WAVE 4's CENSUS OF LINE LENGTH is one seat's, on the guard's lane, and no page lane's: OWED. A page seat measures
+    its lines and says the figures.
+  - TYPE-FLOOR 1. Part 0 ACCEPTED (096b844993) AND RULED, six points: (1) the mechanism as proposed (two wrappers by
+    class, working 14 and mark 12, around each site's present expression, acting only under a flag set at a family's
+    root and only at desk width), on three conditions: one regular shape a script can apply; the flag read once in a
+    component and never passed down through the dossier's files; a caller inside the family whose style undoes the
+    floor is cured at the caller. (2) A paragraph on a page that is not a reading page is WORKING text, floor 14, in
+    its present face; A COMPENDIUM ENTRY IS A WORKING PAGE (the roadmap, where it lists the pages a visitor works
+    on). (3) Button, Pill and PageHeader take the floor under the flag. (4) The phone census's scanner may read
+    through the wrapper, with a proof row for row and a plant. (5) Pictures. (6) The sample pages' lengths go on the
+    owner's table. IT CLOSED `STOP part 1` at d5a7a2ae29 with part 1 not begun: its context line was reached on
+    reading. TYPE-FLOOR 2 IS SEATED (session_019yED1SXYYCMCsAff5DraJ3, the same lane): part 1 by the resume plan in
+    STATE, its pictures moved before the long proofs, and a shorter reading list.
+  - REBUILD-GUARD 4 `BUILT 91305763c` ACCEPTED: the floor's census over 68 pages at 1440 (7,715 runs under their
+    class's floor when it was recorded; a figure may only fall; run by name). RULED: headings and unclassed text
+    have a floor of 14; the reading pages are the five legal pages, About, the Guide, the Roadmap page, the Hall and
+    the First Hundred; `compendium-entry` leaves the reading list and its rows are recorded again by this ruling.
+  - REBUILD-GUARD 5 `COUNTED a858685eb` (wave 3's measure): across 68 pages at 1440, gold carries its one meaning in
+    300 of 3,089 uses, red in 65 of 177, slate in 16 of 73, purple in 97 of 416, green in 0 of 136. SEVEN QUESTIONS
+    ARE UNRULED: whether a tint is judged by what it composes to on the ground or by its hue; whether the slate on
+    the AI controls and the red on the danger controls are what the roadmap means by "light blue and pink";
+    how a page's main action is picked; amber's family; whether gradient stops and a drawing's fill and stroke are
+    counted; what a control's own chrome in gold becomes (1,460 uses); green, which carries success on no counted
+    page. Wave 3's brief follows those rulings.
+  - JOINER 11's QUESTION, RULED: the premise of "one apostrophe to curl" did not hold (Terms prints one straight
+    mark, Privacy eight). ONE KIND ON BOTH PAGES, THE CURLY ONE: Terms' one inside unit (iii); Privacy's eight as a
+    commit of its own after the join's sha is sent, its pin moving by those eight characters, proven by the two pins
+    being equal with the two kinds folded to one. Typography and no wording: told to the owner, his to strike.
+  - FIGURES 9 IS SEATED (session_019yED1QYqt7CZnzUEYhtWzP, `lane/figures-2026-12-05` at f1c9f785c9). Unit 6's commit
+    was checked an ancestor of that tip first (T-40's rule).
+  - CLOSES AND STOPS READ SINCE T-40, each with what it is owed.
+    JOINER 10 CLOSED at 340c64f1e0. Two lint cures go to the doors' lane by message (a test that reads the working
+    directory at its module's scope; a store file that reads one flag of the config twice). `proseNumerics` is
+    re-keyed once, at the final tree.
+    WORDS-BUILD C3 `STOP (5)` at a91e69a1f: the saves meter's spoken text equals its printed label (BUILT). Left:
+    RULED-10's five rows as amended, the join merged, the walkers, the close. C4 IS OWED.
+    OWNER-LIST B2 `STOP the Founders' Hall` at 910840e84c: the Guide, 80 rows (66 changed, 13 cut, 1 new); the
+    Roadmap page, 4. SENT TO THE OWNER with About. Two finds against lane B's table, where the product holds: one
+    line of the Guide prints "settlement" where the table says "town", and one changed line of it has no row. B3 IS
+    OWED, from the Hall.
+    ENGINE CHECK 3 `STOP F17` at 45f4344661: its first guarantee STANDS on every flow it ran. Not run: one flow's
+    committed edit; a re-roll of a town that carries custom content from before the door closed; every refusal by
+    name. FOR RULING: a town saved by the Surveyor's Build carries no engine version and no record of where custom
+    content came from.
+    ENGINE CHECK 5 `STANDS bbb62f43f0`: 21 shared modules; three compute in the browser by design. For ruling.
+    FEED-CURE 10 `BUILT 7539ecb30e`. FEED-CURE 11 `STOP (2)` at 524816971d: unit 7d's first table stands on both
+    trees; its second, third and fifth are retaken on the figures' tip. THE CURE'S FORM IS WIDER NOW, by the owner's
+    word on stored data: the ruling is owed.
+    SERVER-VEIL 10: unit H's measure is pushed (7bbfd0d16) and its cure is in hand.
+  - STILL OWED: the three page seats when the join's sha comes; WORDS-BUILD C4; OWNER-LIST B3; the two lint cures to
+    DOORS 21; the census of line length; unit 7d's ruling; REBUILD-GUARD 5's seven; the feed lane's reader on its
+    close (T-36); the engine cure's seat (T-38); a successor for ENGINE CHECK 3's unread flows; a joiner for lane A
+    and SITE-DEFECTS D when lane A closes, and then the five sampled families.
