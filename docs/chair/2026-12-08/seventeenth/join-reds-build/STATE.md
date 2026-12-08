@@ -7,7 +7,7 @@
 THE UNIT (the seventeenth chair's prompt): five groups of reds the runs seat (JOIN-RUNS 1, `lane/join-runs-2026-12-08`) found; each read
 by execution, placed on the commit that moved it, and laid as DEFECT, FIGURE or the test's own fault.
 
-**LATEST: GROUPS (1) AND (2) LAID. (1) cured; (2) six cases re-pointed, the seventh sent to the chair. Groups (3) to (5) next.**
+**LATEST: GROUPS (1) TO (3) LAID. (1) cured; (2) six cases re-pointed, the seventh sent to the chair; (3) FIGURES since 60075eaf5, nothing re-recorded. Groups (4) and (5) next.**
 
 ## GROUP (1): `tests/build/landingFixtureForgeRoad`, arms (a) and (b), 2 red
 
@@ -97,6 +97,51 @@ on `/terms`).
   are never washed): re-point the case's page off a washed view, the guarantee word for word; or (ii) a defect of the wash: on the five
   reading pages any fixed layer mounted inside `<main>` (not portaled) paints under the pinned footer and header; the cure is in
   SITE-GROUND's `siteWash.css`, a ruled file of another lane. The case stays red here.
+
+## GROUP (3): `tests/build/vendorPdfLazy` 4 red, `tests/build/generationWorkerLazy` 1 red
+
+**Read at the join (scratch worktree at e0526b8f2a, one `npm run build` (exit 0), then the two files by name with `VERIFY_DIST=1`,
+22:28Z):** red ONLY the five size bars; every other arm green (`generationWorkerLazy` 10 passed, 1 failed; `vendorPdfLazy` 51 passed,
+4 failed). The five: the worker bundle 2,766,090 B over its ceiling 2,579,708; the engine chunk 939,443 not under 909,928; the
+first-paint static closure raw 1,221,934 / gzip 390,915 / Brotli 327,741 over 1,175,492 / 373,999 / 313,994.
+
+**WHAT IS STILL HELD (green at the join, by name):** the slice reaches the generation lane only through `import()`; the lane, client, core
+and protocol are outside the eager first-paint graph; the client never statically imports the core; exactly one worker bundle with
+exactly the declared lazy edges; the worker sentinel absent from the entry closure; vendor-pdf absent from the entry's transitive static
+closure and not preloaded; the engine chunk ABSENT from that closure; the anchored-leaf chunks, the affordance manifest, the guidance
+registry and notes, the glossary absent from it (each with its non-vacuity sentinel present in a lazy chunk); detMath in its own lazy
+chunk; the PDF worker absent and not preloaded; every PDF exporter by dynamic `import()`. **Nothing the headers say must be lazy is
+fetched eagerly.**
+
+**Placed BY RUNNING, CONFIRMED (a bisection of the first-parent line, one build a step, `/tmp` scratch script; the bars were last
+recorded at 6f8059584 "LASTCLOSE-SIGN C3", 2026-11-19, at the measured figures):**
+| first-parent commit | worker | engine chunk | the five bars |
+|---|---|---|---|
+| 13e1cf0342 (point 72, the record) | 2,579,708 | 909,927 | all green (control) |
+| 7e0c77ae2c (point 76's row) | 2,579,708 | 909,927 | all green |
+| **60075eaf5b (point 77, NAMES at 37b90e66b: "a power in a sentence takes its article; a person's second mention is a pronoun, a role or a surname")** | 2,583,761 | 910,841 | **all five red** (closure 1,175,917 / 374,104 / 314,109) |
+| 0c90694890 (point 81's row) | 2,584,113 | 910,966 | five red |
+| d50e8c0e97 (point 90) | 2,633,441 | 924,013 | five red |
+| f2a837b3b9 (point 117) | 2,721,496 | 934,264 | five red |
+| ac95b2cd52 (2026-11-28) | 2,744,088 | 937,247 | five red |
+| 15752960fa (2026-11-30) | 2,752,795 | 938,024 | five red |
+| c0a157a5ce (the doors' base; the runs seat) | 2,766,090 | 939,443 | five red (closure 1,219,003 / 390,007 / 327,246) |
+| e0526b8f2a (the join) | 2,766,090 | 939,443 | five red (closure 1,221,934 / 390,915 / 327,741) |
+All five went red together at the first landing after the record, point 77 (green on its first parent 7e0c77ae2c), and every landing
+since has added to them. The lockfile moved once over the range (`ws` 8.21.0 -> 8.23.1, a server dependency, in no browser chunk).
+
+**LAID: FIGURES, for the owner (first paint is his signing). RE-RECORDED NOTHING.** Old (the bar, recorded 2026-11-19) beside new (the
+join):
+| bar | old | new (e0526b8f2a) | rise |
+|---|---|---|---|
+| `WORKER_BUNDLE_CEILING_BYTES` (generationWorkerLazy) | 2,579,708 | 2,766,090 | +186,382 |
+| the engine chunk, strict (vendorPdfLazy) | < 909,928 (909,927) | 939,443 | +29,516 |
+| first-paint closure raw (`CLOSURE_BUDGET_BYTES`) | 1,175,492 | 1,221,934 | +46,442 |
+| first-paint gzip (`CLOSURE_GZIP_BUDGET_BYTES`) | 373,999 | 390,915 | +16,916 |
+| first-paint Brotli (`CLOSURE_BROTLI_BUDGET_BYTES`) | 313,994 | 327,741 | +13,747 |
+Of the first-paint rise, the base c0a157a5ce carries +43,511 / +16,008 / +13,252 and the line since the base +2,931 / +908 / +495 (the
+runs seat read +2,268 / +822 / +409 of it at the doors' debts tip 42626583b7, all in the entry chunk). No DEFECT built: nothing to cure
+outside a bar the owner signs.
 
 ## SEEN, NOT MINE
 - `tests/lint/proseNumerics` 1 red at the join (above).
