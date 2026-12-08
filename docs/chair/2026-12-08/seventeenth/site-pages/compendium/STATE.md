@@ -2,6 +2,72 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 # SITE-PAGE COMPENDIUM: STATE
 
+## SITE-PAGE COMPENDIUM 4
+
+Started at `git rev-parse HEAD` = `7e4db70d560e94944705625194fbed2f1a40bd48` (the checkout stood at `92bb14d2a`, an
+ancestor; fast-forwarded to the lane's tip, nothing local). The lane's one writer from 2026-12-08 21:53 UTC. The
+chair ruled BOTH SAMPLE-NEW things BUILT (its seating prompt).
+
+### (1) THE TWO THINGS THE ACCEPTED SAMPLE PRINTS: BUILT, PICTURED (arm `84a53a2e2`, layout `b97591b63`, pictures `f15880bbb`)
+
+(i) THE COUNT beside each class link (`span.cx-count` in `.cx-ix`, `SectionIndex`'s item `count`): computed by
+`InstitutionsTab` from the list it prints with no search (`classCounts`, a Map over `all`), never a literal. WITH A
+SEARCH IN FORCE: the sample is silent (a static page), so the counts count the whole section and do not move with the
+search; the index still lists only the classes the search keeps (as before), so a link never points at a missing heading.
+(ii) THE SIZE ON THE ROW: `RollGroup`'s `head` draws `li.cx-rollhead[aria-hidden=true]` > `span.sg-label` "Size" at the
+top of each class's roll (right, as the sample); `RollRow`'s `fact` draws the summary as `span.cx-row` (name and Core
+left, `span.cx-fact[data-inst-fact=Size]` right). The fold's field list no longer prints Size. WHAT A SCREEN READER HEARS
+is no less: the row's fact carries `span.sr-only` "Size " before the value (the house utility, `a11y.css`), so a row
+reads "Size Thorpe"; the head is hidden from the reader so the word is not said twice and the list's item count stays
+the rows'. CSS: `cx-count`, `cx-rollhead`, `cx-row`, `cx-fact` from `extra.css` rule C into `compendiumPage.css` (`.sg`,
+tokens only).
+RED FIRST (CONFIRMED by execution): `tests/ui/compendiumGrammar.test.jsx` two arms ("prints beside each class link the
+count of the rows under that class, the counts summing to the count line"; "prints each institution's size once, on its
+row under the roll's head Size, heard as Size"): 2 failed / 10 passed at `7e4db70d5`; 12 of 12 green at the tip.
+PLANTS (CONFIRMED, each red on its own arm, restored sha256 equal `b1e6bb491fd5b60b` / `b3b3873e43e94b7b`): count + 1 reds
+the count arm; the row's value as the raw token reds `compendiumTierWord`; the hidden label dropped reds the size arm.
+`compendiumTierWord` RE-POINTED (its guarantee word for word: "a row's Size reads Thorpe"): `summary .cx-fact
+[data-inst-fact="Size"]` reads "Size Thorpe" (was the fold's `dt`+`dd`, "SizeThorpe").
+PINS BY NAME (the 27 files that read `CatalogTabs.jsx`, `CompendiumRoll.jsx` or `compendiumPage.css`, plus
+`doorSites.walker`, `siteGrammarSheet`, the census, `rawColorLiteral`, `phoneChromeFloor.census`): base 26 of 27 files,
+159 passed, 1 failed, 2 skipped; tip the same. The one red both sides is `phoneChromeFloor`'s other rows (/create,
+/settlements, /realm, /map, /account, /gallery, /terms, /privacy, /refunds; not this lane's); `/compendium` holds 199.
+LINTS AND RECIPE STEP 7 BY NAME (tip, 12 files, 521 passed, 1 failed): `negativeAssertionAnchor.walker` red on six files
+not this lane's, the same six at `7e4db70d5` (`washOutlines` 79, 80; `accountMenuRows`; `accountSeatTransferPanelSilent`;
+`copy`; `phantomQuota`; `rootCardProduction`); this lane's one new site anchored. `styleLaw`, `sameness` x2, `contrast`,
+`pageClashCensus`, `viewGrounds`, `pageBackgrounds`, `washOutlines`, `washWrapper`, `viewPages`, `viewPageGround` green.
+CEILINGS: none moved (no raw colour, no floored line added).
+PICTURES (`pictures/README.md`, "SITE-PAGE COMPENDIUM 4, unit 1"): the page's height at 1440 is 14,911 px (the sample
+mounted on it, its first fold open, 15,286).
+
+FOR THE OWNER (what a visitor sees changed): on the Institutions page each class link has its count beside it
+("Economy 80"), the counts adding to the 282 above; each class's list has a small head "SIZE" at its right, and every
+institution's size prints on its own row there ("Thorpe", "Hamlet" ...), no longer inside the opened entry.
+
+FOR THE OWNER'S VETO (wave 6; old beside new):
+| Where it prints | Before | After |
+|---|---|---|
+| Institutions, the class index | "Economy", "Crafts" ... (links alone) | "Economy 80", "Crafts 55" ... (a NEW printing: the count beside each link) |
+| Institutions, each entry's size | the label "Size" on each of 282 entries, inside its fold ("SIZE Thorpe") | the head "Size" over each of the 11 class rolls; the size on the row, once ("Thorpe"); heard "Size Thorpe" |
+
+FOR THE OWNER'S SIGNING: nothing (no figure rose).
+
+### RESUME PLAN 4 (a successor starts here; supersedes RESUME PLAN 3's points 2 to 4)
+
+1. Set up: `npm ci`; the chair's record as a worktree in `../chair` (`git worktree add --detach ../chair FETCH_HEAD` after
+   fetching `lane/chair-2026-11-08`); a base worktree `../base` at `7e4db70d5` with `node_modules` symlinked. Pictures:
+   build with `proofPages.mjs build --tree . --work <dir>`, then a Playwright script on `<dir>/e2e` (the sample mounted by
+   replacing `.sg > .sg-sheet` with the sample's fragment and adding `extra.css`).
+2. (2) THE ENTRY PAGE as RESUME PLAN 3 point 2, with the chair's 390 rule (a one- or two-word label beside its value, a
+   label column of about 112 px). Guards first (red at the base, green at the tip, a plant each); pictures (today beside
+   rebuilt, the sample beside the build, 1440 and 390) pushed ALONE, the sha to the chair at once.
+3. (3) THE PROOFS as RESUME PLAN 3 point 3, the scroll proof read AS A SHARE (the chair, 2026-12-08 21:55 UTC): dropped
+   frames over frames scrolled on the worst of at least three runs, raster time a frame beside it; a page passes when
+   the tip's worst share is at most twice the base's AND its raster time at most a quarter above; a base page under two
+   screens is held against /terms and /pricing in the same run; counts beside every share. A failed proof is a STOP.
+4. Close: merge the join, recipe step 9, gates again; STATE; report.
+
+
 ## SITE-PAGE COMPENDIUM 3
 
 Started at `git rev-parse HEAD` = `bf24464a48efe4ae51b28af9139920105f0115d1`. The lane's one writer from 2026-12-08 21:16 UTC.
