@@ -412,6 +412,17 @@ function sizes(runDir, o) {
     const off = agreeRows.filter(([, a, b]) => a !== b);
     L.push(`The trace beside the production run, runs under ${FLOOR} at 1440: ${agreeRows.length - off.length} of ${agreeRows.length} pages equal.${off.length ? ` Differing: ${off.map(([k, a, b]) => `${k} ${a} vs ${b}`).join('; ')}.` : ''}`, '');
   }
+  // (d)
+  L.push('## (d) At 390, beside the two censuses of the phone\'s floors', '', 'The phone\'s floors (`src/design/proseScale.js`, which do not move): 12 px for chrome, 14 px for prose. The two censuses (`tests/components/phoneChromeFloor.census.test.js`, the dossier; `tests/components/publicChromeFloor.census.test.js`, the phone\'s bottom bar and Create) read SOURCE: a `fontSize` literal under the floor that is not passed through `chromeFontSize` or `proseFontSize` and not ruled. This count reads what RENDERS at 390 on every page: runs under 12 px of any class, and reading or working runs under 14 px. The dossier is outside this count, so the first census has no page here; Create\'s pages and the shell are where the second can be read beside it.', '');
+  L.push('| page | runs under 12 (any class) | of them shell | reading under 14 | working under 14 | the sizes under 12 |', '|---|---|---|---|---|---|');
+  const D = { u12: 0, sh: 0, rd: 0, wk: 0 };
+  for (const k of keys.filter((x) => R[x].width === 390)) {
+    const rs = R[k].runs; const u12 = rs.filter((r) => r.size < 12);
+    const row = [u12.length, u12.filter((r) => r.cls === 'shell').length, rs.filter((r) => r.cls === 'reading' && r.size < 14).length, rs.filter((r) => r.cls === 'working' && r.size < 14).length];
+    D.u12 += row[0]; D.sh += row[1]; D.rd += row[2]; D.wk += row[3];
+    if (row.some(Boolean)) L.push(`| ${R[k].id} | ${row.map(fmt).join(' | ')} | ${[...new Set(u12.map((r) => r.size))].sort((x, y) => x - y).join(', ')} |`);
+  }
+  L.push(`| **all pages** | **${D.u12}** | **${D.sh}** | **${D.rd}** | **${D.wk}** | |`, '');
   writeFileSync(o.md, L.join('\n'));
   log(`wrote ${o.md}`);
   return 0;
