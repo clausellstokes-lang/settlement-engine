@@ -85,7 +85,7 @@ export const ROUTES = Object.freeze([
   // LegalRibbonRow.jsx, key footer.guide): before that it had no inbound link
   // anywhere outside this table, so the only ways in were the sitemap and typing
   // the URL. No top-nav block (About holds the family's one cell), no guard.
-  { view: 'about-guide',           path: '/about/guide',           title: 'Practical Guide' },
+  { view: 'about-guide',           path: '/about/guide',           title: 'Guide' },
   // Retired: the pre-split About page. Kept so old links resolve; the redirect
   // effect forwards it (with its ?tab= deep link translated to an anchor).
   { view: 'howto',                 path: '/how-to',                title: 'About' },
