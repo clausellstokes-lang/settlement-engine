@@ -98,8 +98,9 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
 
       {/* Meter (free only) — the COUNT limit, never a size cap. role=progressbar
           + aria-value* give the fill a non-visual channel; the 'at cap' state is
-          also carried by the inline '· at cap' text label beside the count above
-          the bar, plus a hatch/border cue on the fill, so it is never color-alone. */}
+          also carried in text by the count above the bar ("0 of 3 saves left",
+          which the bar's aria-valuetext speaks word for word: T-40), plus a
+          hatch/border cue on the fill, so it is never color-alone. */}
       {!isAnon && !isPremium && (
         <div
           data-testid="quota-bar"
@@ -108,7 +109,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
           aria-valuenow={used}
           aria-valuemin={0}
           aria-valuemax={max}
-          aria-valuetext={`${Math.max(0, max - used)} of ${max} saves left on ${getTierDisplayName(tier)}${used >= max ? '. at cap' : ''}`}
+          aria-valuetext={`${Math.max(0, max - used)} of ${max} saves left on ${getTierDisplayName(tier)}.`}
           style={{ flex: '0 1 140px', minWidth: 100, height: 7, background: swatch['#E8D9B0'], overflow: 'hidden' }}
         >
           <div style={{

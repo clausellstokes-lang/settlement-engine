@@ -607,6 +607,24 @@ oracleRemoved: 227 passed, 6 skipped at the tip. THE HASH CONDITION (T-27): `tes
 red at the base and at the tip by the same list, 3,235 entries, sha256 of the list 46a79b11f5fa5f37 before and after:
 EQUAL.
 
+### C3-5. T-40 (the chair's ruling on what C3-3 saw): the meter's spoken text is the printed label, CONFIRMED
+
+Ruled after unit (4) was pushed; built in its own commit after it. `src/components/settlements/SaveQuotaMeter.jsx`: the
+bar's `aria-valuetext` now speaks what the label prints, at the cap too (". at cap" gone; it ends with the label's
+period). The comment above the meter put right: it named an inline "· at cap" label, which RULED-7 H3 cut in this
+lane's 165dfa3aa (the label's cut came with H3, not with PQ-F3, which changed only the test). PQ-F3's arm gains one
+case: at the cap the bar's `aria-valuetext` equals the label's text. RED FIRST on the product as it stood: 1 red of 7
+("expected '0 of 3 saves left on Wanderer. at cap' to be '0 of 3 saves left on Wanderer.'"). GREEN: every test that
+names the meter, its bar or `aria-valuetext` (generatorPresentationTranslation, launchLock.libraryHeaderLanding,
+saveQuotaMeter, sellingDoors, wordsBuildC.pins, launchPillHostWrap.walker, premiumGateSingleSource, phantomQuota,
+libraryLivingSurface) with the selling door's tests: 11 files, 257 of 257.
+
+FOR THE OWNER'S LIST (one row, HEARD, NOT PRINTED):
+
+| Row | Where | Old | New |
+|---|---|---|---|
+| T-40 (heard, not printed) | the Library's save meter, spoken at the cap | 0 of 3 saves left on Wanderer. at cap | 0 of 3 saves left on Wanderer. |
+
 ## C3: WHERE THIS SEAT STOPS, AND WHAT IS LEFT
 
 STOPPED AT ITS LINE (the seating prompt's point 7: this seat's own estimate of its context neared 120,000 after unit (4);
@@ -623,4 +641,4 @@ LEFT, in order, for a successor:
    byte-equal (lines 27 to 30 equal the doors lane's at 42626583b7). The PlaceInRegionCard hit leaves with the join.
 NOT THIS LANE'S (the seating prompt's point 5): `tests/lint/.prose-numerics-baseline.json` (the joiner re-keys it once
 on the final tree; red, named); the server text X12 (the joiner's at the final tree).
-ASKED OF THE CHAIR, OPEN: the gauge's spoken text at the cap (`SaveQuotaMeter.jsx:111`, ". at cap"; C3-3).
+THE GAUGE'S SPOKEN TEXT: ruled (T-40) and built (C3-5).
