@@ -859,7 +859,10 @@ GROWTH = median at 570 / median at 64; the guarantee reads tip growth / 216 grow
   the sanitizer's per-record mask on hiding records (unit L leaves that body as it is; SERVER-VEIL 6 named the map's).
 - The answer hashes in median mode differ between 216 and the tip by design (217's mask; the pseudonym is not blanked in
   that mode): the byte identity is steps 1 and 2, not this table.
-- b76253a2a5 (before L) at 570: see the line below (its run was the last to end).
+- b76253a2a5 (before L) at 570, the run STILL GOING at this seat's close (scratch, lost with the container): tile rows 9158,
+  dossier plain 9192.3 / 8994.9, dossier hiding 9100.2 / 8975.4 (visitor / signed in): about 2.5 times 216 and 40 to 130 times
+  the tip; the party link's four 99 to 208. Its roads from the party link on shared the cores with this seat's push hook
+  (18:39 to 18:44 UTC): read them as indicative. Its other 14 roads are not recorded.
 
 ## LEFT FOR A SUCCESSOR (this seat closes at its context line; the chair's word, 18:25 UTC)
 1. THE FILES THAT EXECUTE 217, by name, NOT RUN. Find them with the tracer committed beside the tools
