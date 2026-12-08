@@ -1,5 +1,9 @@
 # SITE-PAGE GUIDE: STATE
 
+SITE-PAGE GUIDE STOP (Guide, part 1: the Living world part not yet composed). The seat reached its context line
+(its own estimate, 120k) at 2026-12-08 ~21:05 UTC with this STATE current and the lane pushed; a successor starts at
+the RESUME PLAN below. Three questions to the chair are open (below).
+
 Seat: SITE-PAGE GUIDE, seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Start file
 `docs/chair/2026-12-08/seventeenth/prompts/START-SITE-PAGE.txt` on `lane/chair-2026-11-08` (read at 423b49a977).
 Branch `lane/site-page-guide-2026-12-08`, cut from the join `lane/fourth-join-2026-12-06` at
