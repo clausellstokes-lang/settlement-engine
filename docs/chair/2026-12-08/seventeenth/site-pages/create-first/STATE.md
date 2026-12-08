@@ -1,3 +1,5 @@
+SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be
+
 # SITE-PAGE CREATE FIRST: STATE (seat 3 started at `git rev-parse HEAD` = bed672b49b353655b52518e0a5f733f0b469b863; seat 2 started at 8954094bcf; base `be48e037e3faa304a1d468331358c342d1ddeec4`)
 
 The first screen is listed nowhere on the ground: it keeps today's painting. (The chair, 22:24 UTC; held by arm 6 of
@@ -9,7 +11,7 @@ CLOSED `SITE-PAGE CREATE-FIRST STOP proofs` by seat 2 at its context line (2026-
 (a8e454026), the pictures (19c5cc3e5, sent; the first set 110c09b00 is superseded). NOT DONE: the proofs on the
 corrected tree, the pictures' removal, the close. A successor starts from the RESUME PLAN below.
 SEAT 3 (the chair's three rulings of 22:42 UTC): unit (1), THE PROOFS ON THE CORRECTED TREE, DONE and all passing (the
-section of that name below); unit (2), the join 5d8f21c642 merged (THE JOIN, MERGED AGAIN); unit (3) the close follows, by the RESUME PLAN (seat 3's).
+section of that name below); unit (2), the join 5d8f21c642 merged (THE JOIN, MERGED AGAIN); unit (3), the close: the pictures left in 12974fd50; CLOSED BUILT (first line; FOR THE OWNER, AT THE CLOSE, last).
 SEAT 2's merges of the join: 25593112d2 at fe923b10cc (bd50d18cc HELD by ancestry), then its new tip 069debb206 at
 f86847db28 (the Guide; `WASH_NAMES` and `VIEW_GROUNDS` taken whole, nothing of this lane's in them; the outline
 generator's `--check` green).
@@ -213,7 +215,7 @@ F and E move it no further.
 | The sample towns' "Visit <name>" (three) | gold | plain |
 | The interrupted save's "Restore" | gold | plain, told by ink and weight |
 | The sample towns' cards | plates bare on the painting | three cards in the grammar on one sheet of paper, today's picture strip |
-| The first screen's length | 1188 px at 1440, 2329 at 390 | 1453 at 1440, 2532 at 390 (the grammar's type and room) |
+| The first screen's length | 1188 px at 1440, 2329 at 390 | 1566 at 1440, 2889 at 390 on the corrected tree (the grammar's type and room, the old strip's picture height; 1453 and 2532 on the 1:1 tree) |
 | The size gauge at 390 (a member) | six names on one line, figures wrapping | names alternate on two lines under a gold leader, nothing wraps |
 | At the day's cap | "Create free account →" | the same, the screen's one gold action; the cap's button keeps its arrow |
 
@@ -345,7 +347,7 @@ guarantee is its title; where the title is unchanged, the line that changed is q
    list under THE GUARDS ON THE TIP above, with `tests/ui/createFirstGaugeAlternates.test.jsx`,
    `tests/design/siteGrammarSheet.test.js` and the four edited tests in the reader table); the proof tool again ONLY if
    the merge touched a file of this screen (the files of `git diff 069debb206 HEAD --stat -- src`). Say the sha merged.
-3. THE CLOSE: `git rm -r docs/chair/2026-12-08/seventeenth/site-pages/create-first/pictures` in a commit of its own;
+3. DONE (seat 3, unit (3)): pictures removed 12974fd50; closed BUILT. THE CLOSE: `git rm -r docs/chair/2026-12-08/seventeenth/site-pages/create-first/pictures` in a commit of its own;
    STATE's first line `SITE-PAGE CREATE-FIRST BUILT <sha>`; a last section FOR THE OWNER (every veto row with its wave,
    every figure that moved old beside new); report to the chair (session_019yED1SKqbHW8cJMgVvEVp3), the sha first.
 
@@ -447,3 +449,33 @@ guarantee is its title; where the title is unchanged, the line that changed is q
    bd50d18cc) is held since the join's merge a87d69e4c0 (tip 741fe2e3c0): `git fetch origin lane/fourth-join-2026-12-06
    && git merge-base --is-ancestor bd50d18cc FETCH_HEAD && echo HELD`. With it the view's page `first` can be listed on
    the ground by the recipe's item 7: merge the join before listing it, and say the sha.
+
+## FOR THE OWNER, AT THE CLOSE (every veto row old beside new with its wave; every figure that moved)
+
+THE VETO ROWS:
+
+| Wave | Where | Today | Rebuilt |
+|---|---|---|---|
+| 1, words | A visitor's button | "Forge a town →" | "Forge a town" (the arrow cut) |
+| 1, words | A visitor's footnote | "... Sign in to push further. Sign in ." | "... Sign in to push further." (the trailing "Sign in" cut; the header's "Sign in" stays) |
+| 3, one meaning for each hue | The sample towns' "Visit <name>" (three) | gold | plain |
+| 3, one meaning for each hue | The interrupted save's "Restore" | gold | plain, told by ink and weight |
+| the page's own rebuild | The sample towns' cards | plates bare on the painting | three cards in the grammar on one sheet of paper, the old strip's picture (full width, the old height, cropped by cover) |
+| the page's own rebuild | The size gauge at 390 (a member) | six names on one line, figures wrapping | names alternate on two lines under a gold leader, nothing wraps |
+| (unchanged) | At the day's cap | "Create free account →" | the same, the screen's one gold action; the cap's button keeps its arrow |
+
+THE FIGURES THAT MOVED, OLD BESIDE NEW:
+
+| Figure | Old | New | Held by |
+|---|---|---|---|
+| phoneChromeFloor, /create `floored` | 625 at the base (recorded 624) | 622 | `tests/components/phoneChromeFloor.census.test.js` (not re-recorded; the owner's to sign) |
+| phoneChromeFloor, /create `ruled` | 5 | 4 | the same |
+| The first screen's height, a visitor, 1440 by 900 | 1188 px | 1566 px | the proof tool |
+| The first screen's height, a visitor, 390 by 844 | 2329 px | 2889 px | the proof tool |
+| A member's first screen, 1440 / 390 | 1223 / 2332 px | 1628 / 2932 px | the proof tool |
+| At the cap, 1440 / 390 | 1548 / 2945 px | 1926 / 3504 px | the proof tool |
+| Words on the screen, a visitor / at the cap / a member | 169 / 258 / 168 | 167 / 256 / 168 | the proof tool (the two ruled cuts) |
+| The default print at 390, PDF pages | 2 | 3 | `site-ground/tools/printMeasure.mjs` (no print rule added); at 1440 2 and 2 |
+
+THE LANDING still mounts the old strip (`FoundingWorlds.jsx`, its markup unchanged) and is equal to the pixel at 1440
+and at 390. Every page that is not Create's first screen is equal to the pixel (130 of 150 page-widths).
