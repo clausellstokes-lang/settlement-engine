@@ -163,6 +163,15 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | WORDS-BUILD C2 | session_019yED1SasimrMoQ3ckRdh8D |
 | FEED-CURE 9 | session_019yED1NYtYWbtwE6zpAwefr |
 | ENGINE CHECK 2 | session_019yED1SfZVYkA9H2JofiTkz |
+| WORDS-BUILD A2 | session_019yED1S2a1tWZkVdtA8rJyz |
+- THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
+  sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
+  and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
+- R18 CLOSED `R18 AMEND` (T-33): four units, 7a to 7d, are with FEED-CURE 9 after its present list; 7a and 7d are
+  measure first and come back to the chair for a ruling; 7d's particulars are in the private file, part 18d.
+- WORDS-BUILD A stopped at its line (90c5b6f73c); A2 is seated on it. WORDS-BUILD B is at its line; B2 is seated
+  when B closes and takes the Privacy page's rows by message. DOORS 18's last unit is accepted and joins as
+  D-debts (3) after the joiner's runs end (T-33).
 
 ### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
 
@@ -175,6 +184,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | FEED-CURE 9 | `prompts/START-FEED-CURE-8.txt`, with its seating prompt's order | SEATED 17:42 UTC (T-31) | `lane/feed-cure-2026-12-06` at 776ad717c9 |
 | DOORS 17 (the pictures) | `prompts/START-DOORS-17.txt`, to be amended for the rebuilt pages | AFTER THE REBUILD'S WAVES HAVE JOINED (T-18); the measuring tool is `docs/chair/2026-12-05/sixteenth/doors/tools/markContrast.mjs` | the final tree |
 | ENGINE CHECK 2 (reader) | `prompts/START-ENGINE-CHECK-2.txt` | SEATED 17:49 UTC (T-32) | a scratch merge of the join at 1aeee92d6a with the cure at 37afa81694, two conflicts resolved as T-32 rules |
+| WORDS-BUILD A2 | `prompts/START-WORDS-BUILD-A.txt`, with its seating prompt and its predecessor's STATE | SEATED 18:00 UTC (T-33) | `lane/words-build-a-2026-12-08` at 90c5b6f73c |
+| WORDS-BUILD B2 | `prompts/START-WORDS-BUILD-B.txt`, with its seating prompt; the Privacy page's by-message rows and T-33's three rows by message (the chair's private file, parts 18c and 18d) | when WORDS-BUILD B closes | `lane/words-build-b-2026-12-08` at its tip |
 
 A reader is seated as the first wave's reader was (the reader's effort, its own new branch cut from the tree it reads,
 its files only under its own folder). READER CLOSE 19 (the feed's reader, `prompts/START-READER-CLOSE-19.txt`) is
@@ -199,8 +210,9 @@ the owner's deploy order.
    and before anything was measured. As it stands: the cap stays for this release; the re-roll says its own sentence
    (T-3's guarantee, being built); ENGINE-CURE 3 measures what one call costs; the decision comes to him with those
    figures.
-3. The link to his Kickstarter page, and whether that page is live or pre-launch (W-167). Nothing of the landing's
-   "Early access" label is built until he gives it. (The currency is answered: US dollars, T-30.)
+3. THE KICKSTARTER LINE IS TABLED BY HIS WORD (T-33): do not ask him for the link. The landing's "Early access"
+   label is built when he gives it. (Answered: the currency, US dollars, T-30; open tracking, on, and the mail
+   sender, T-33. Two legal sentences on mail and one of the new section are amended for his veto, T-33.)
 3a. THE CAP'S FIGURES ARE IN (T-19): the chair's advice goes to him in chat with them; the decision is his.
 3b. HIS VETO ON THE WORDS is a veto and not a gate (T-18): the nine rulings are built as ruled; he strikes a row by its
    number. ENGINE-CURE 3's two new sentences (T-19) are on the same list.

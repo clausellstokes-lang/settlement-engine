@@ -856,3 +856,68 @@ otherwise.
     ASKED OF HIM: the Kickstarter link and its state; whether open tracking is on for his sending domain; whether
     his mail sender is the one the new section names.
 
+
+- **T-33 THE OWNER'S THREE ANSWERS; R18 RULED; TWO WORDS LANES AT THEIR LINES (written 18:03 UTC).**
+  - THE OWNER ANSWERED THE THREE ASKS OF 17:48 UTC, typed in this chat at about 17:56 UTC.
+    - (1) THE KICKSTARTER LINE IS TABLED, his word. The landing's "Early access" label and the line under it
+      (W-167) stay unbuilt; the release does not wait on them; wave 9 is cut without them; no chair and no seat
+      asks him for the link again. He gives it when he has it, and the label is then one small unit.
+    - (2) OPEN TRACKING IS ON for his sending domain, his word. Two legal sentences are therefore false for the
+      mails about signing in. Both are amended, each his to veto, told to him old beside new. TERMS: "We do not
+      track email opens." becomes "We do not track opens of these emails." (its paragraph is about notices and
+      announcements, which the product's own functions send as plain text). PRIVACY: "We do not place tracking
+      pixels in email or measure email opens." becomes "We do not place tracking pixels in the notices and
+      announcements we email you, and we do not measure whether you open them. Emails about signing in (confirming
+      your address, a sign-in link, a password reset) may record whether they were opened." The rest of that
+      paragraph stands. THE OTHER CURE IS HIS: with open tracking switched off, the old sentences are true again
+      and both rows are withdrawn on his word.
+    - (3) THE MAIL SENDER IS ANSWERED. The Privacy page names no mail service: in the new section "Services we
+      use", the sentence that was to name one reads "Our email provider sends our email." What he said beyond that
+      is in the chair's private file (part 18d) and in no pushed file. NAMED, from the code and not from the live
+      site: the product's own functions send mail only through a mail service whose key is set on the hosted
+      project (`supabase/functions/_shared/mailAdapter.ts`; with no key the adapter is inert). Whether a key is
+      set there only he can see.
+    - These three rows go to the successor of WORDS-BUILD B with the ten by-message rows.
+  - READER CLOSE 18 CLOSED `R18 AMEND` (its STATE at 2bef4a7df6 on `lane/reader-close-o-2026-12-08`). Guarantee 4
+    STANDS (10,944 pages parent beside tip, 0 moved; the PDF 16 of 16 identical). Guarantees 1, 2, 3 and 5 are
+    amended. ACCEPTED AS READ and ruled as four units of the feed lane, after its present list, sent to FEED-CURE 9
+    by message at 18:06 UTC:
+    - 7a. Unit 6's number rule emptied a list of positions it was not written for, on the two roads that keep the
+      owner's keys, and a face stopped printing there (0 of 30 on DM-edited records; 30 of 30 before the rule). TWO
+      GUARANTEES: the owner's opted-in full share prints the owner's own face (K3-2 (7)); the veiled projection
+      prints the face the page at rest prints (W-124 (iii)). Red first, on DM-renamed records. MEASURE FIRST for
+      every other key the rule changes inside a kept key and for what the veiled projection serves: the chair rules
+      each row from the two tables, and nothing more is built or stripped before that. The lane's pages harness
+      renders the full share as the product does.
+    - 7b. The number arm's corpus gains DM-renamed records, so that the rule switched off inside a kept key reds it
+      (it stayed green).
+    - 7c. The guard's arm reads the syntax tree and not lines; a write it cannot read is red and not silent; its
+      path is found from what the players' path imports and is not a list of names. Twelve plants in the sweep. No
+      dependency is added.
+    - 7d. One guarantee of unit 6 is amended: MEASURE FIRST, its form ruled by the chair after the measure. Its
+      wording and particulars are in the chair's private file (part 18d) and go by message only. If its cure
+      reaches a stored shape, that part is the owner's.
+    - W-163's acceptance of unit 6 on `kind` is amended as to 7a: it compared to the parent alone, where the number
+      rule already stood, so it could not see the faces.
+    - FEED-CURE 9's close covers its present list and 7a to 7c; READER CLOSE 19 is seated on it.
+  - WORDS-BUILD A CLOSED `STOP walker` AT 90c5b6f73c, at its context line. Built since its first close: PR1 and P1
+    whole on US dollars, L4 and L5 at eighteen dials, PR5 as T-29 rules. Not run on its tip: the two walkers. Not
+    started: the tenth ruling's rows. WORDS-BUILD A2 SEATED at 18:00 UTC on that tip, on its predecessor's start
+    file and STATE. It takes the bytes of T-31's three reasons from the doors lane's register (42626583b7), so that
+    every lane's are equal.
+  - WORDS-BUILD B IS AT ITS CONTEXT LINE (its lane at fe72f86f9b, the join merged). It builds T-31's rows and its
+    last ruled rows and closes; it builds none of the Privacy page's by-message rows. Its successor is seated on
+    its close, with those rows and (2) and (3) above by message.
+  - WORDS-BUILD C2: its first line is in (5065f82ce1, the Account page's deletion line). RULED FOR IT:
+    `tests/store/phantomQuota.test.js` F3 moves with its line (RULED-7 H3 cut the tail "· at cap"). The arm still
+    holds what it was written for, the state at the cap carried in text: by the ruled label at the cap, by that
+    label differing from the label one save under the cap, and by no "at cap". One plant.
+  - DOORS 18's LAST UNIT ACCEPTED (b4238f51c5, tip 42626583b7): one row banked under `after-base:
+    site-library-2026-12`, with T-31's three reasons as the last keys; the door's check exits 0; the walker reads
+    43 of 43. It joins as D-DEBTS (3), ordered of JOINER 9 at 18:02 UTC: AFTER its whole-directory runs end and
+    their reds are sent by name. The tree is not moved under a running gate.
+  - FEED-CURE 9, part 1 (b) BUILT (51246173a2): the fact-layers register moved by the door's move mode, 19 rows,
+    totals 8, 12 and 463 before and after, its walker 17 of 17.
+  - SITE-GROUND 1 pushed "HOW A PAGE TAKES THE GROUND" (nine steps) at 27c7849f4e and waits for the guard lane's
+    sha. REBUILD-GUARD 1 began its first push at 17:58 UTC (read in its events); its context is past 430,000 by the
+    platform's count. SERVER-VEIL 9 waits on its last jobs (read in its events at 17:53 UTC).
