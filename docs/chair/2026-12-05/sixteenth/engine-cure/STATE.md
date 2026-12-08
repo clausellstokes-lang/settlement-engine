@@ -1303,3 +1303,50 @@ bite by their plants. Every plant restores its file byte for byte (sha checked).
 module or the detail view): all green but `moduleScopeCwdRatchet` A4 ("tests/build: 30 ... banked at 29"), untouched
 by this lane, the joiner's. `typecheck:ratchet` green (one new error in the hook cured by its JSDoc);
 `typecheck:domain:strict` green; eslint on the changed files clean. No stop met.
+
+## `ENGINE-CURE 10 STOP unit 2` (this seat's context line; a right close by the chair's word)
+Unit 1 built and pushed (434be8e4a). Units 2 and 3 NOT started: nothing measured, nothing built. A successor builds
+from this STATE and the prompt's units 2 and 3 as written.
+
+### For the successor, where to start (read from the code, NOT executed)
+- UNIT 2 (case 4, a commit while evicted): the commit action is `commitPendingEditsAction`
+  (`src/store/settlementSlice.js` `commitPendingEdits`), into `src/store/settlementPendingEdits.js`; the whole-town
+  writer after it is `persistActiveSaveEdit`. "The eviction's memory held for the town on screen" is
+  `evictedSaveMemory.holdsEvictedSave()` plus the town id (the module holds `townId`; a reader returning only whether
+  it matches the town on screen would be the smallest addition, memory only). ENGINE-CURE 9's rows 4 and 4b
+  (`tools/b3Between.measure.mjs`, `CASE=5` and `CASE=6`) are the measure's starting point. Measure the commit's
+  outcome codes and the product's sentence for each (`src/copy/en.js`, the pending-edits notice that printed
+  "2 changes need attention" above) before deciding whether one is true of "kept staged until you sign in again".
+- UNIT 3 (a write queued at the eviction): the durable outbox and its owner scope are `activateOutboxOwner` (called
+  twice in the SIGNED_IN branch of `src/store/authSlice.js`) and `tests/store/outboxOwnerScope.test.js`. Measure with
+  the write recorder of `tests/ui/evictedSaveLibraryAcross.test.jsx`. Rule 13 holds for any find.
+
+### For the reader seat: the lane's units, whole (ENGINE-CURE 9's table, with this seat's row)
+| Unit | Commit | Guarantee | Arms, by file | Plants |
+|---|---|---|---|---|
+| A | 1050feee45 (ENGINE-CURE 3 parts 1 and 4: 4988fdcd6, 37afa8169) | every failure of a section re-roll through the service is said, and nothing is written | `tests/lib/engineRemoteRegenSectionSaid.test.js`, `tests/lib/engineRemoteRegenSection.test.js` | E-20 to E-29 |
+| B1 | 6135766f3a | a refusal marked as a superseded session hands the page to the eviction banner | `tests/lib/engineSessionSuperseded.test.js`, `tests/ui/homeHeroEngineRefusal.test.jsx` | `plants-ec5.mjs` |
+| B2 | d412ecb23f | a refusal marked as an inactive account says so on the forge and each re-roll | `tests/lib/engineAccountInactive.test.js` | E-34 to E-36 |
+| B3-1 | a038129a85 | the eviction banner says one sentence in every state and reads nothing but the eviction flag | `tests/ui/sessionEvictedBannerOneSentence.test.jsx` | E-37 to E-39 |
+| B3-2 cases 1 to 3 | 67ab82713, adcec558e | the same account signing in again in the tab gets the saved town's save back, and every staged edit reaches it or is said | `tests/store/evictedSaveGiveBack.test.js` | E-40 to E-48 (`plants-ec9.mjs`) |
+| B3-2 unit 1 | 434be8e4a | the same, with the Library mounted across the sign-in; a row another device changed while evicted is re-read, never overwritten | `tests/ui/evictedSaveLibraryAcross.test.jsx` | E-49 to E-59 (`plants-ec10.mjs`) |
+| B3-2 case 4, unit 3 | not built (`STOP unit 2`) | | | |
+| C | 640430d22f | a caller with no account is counted once, an IPv6 caller by its network | `tests/build/engineGenerateCallerBucket.test.js`; the `rate:` arms of `supabase/functions/engine-generate/index.test.ts` | `plants-ec4.mjs` |
+| D | a13fed4da9 | the function's header names everything the function keeps or prints | none | none |
+| merge | 454a365ce1 | the release candidate be48e037e3 merged; every arm and plant re-run | as above | E-20 to E-36 |
+TESTS WHOSE TEXT WAS EDITED: ENGINE-CURE 10 edited none (one new file). The lane's earlier edits stand word for word in
+ENGINE-CURE 9's close above (ENGINE-CURE 8's two) and in the sections of ENGINE-CURE 3 to 7.
+
+### For the owner: old beside new
+Unit 1 adds no sentence and changes none. The owner's table in ENGINE-CURE 9's close stands whole. Case 4's line stays
+as already recorded: "An edit made and committed while signed out is written to its save only at the next edit after
+signing in again." TWO FACTS FOR THE OWNER, named by this seat: (a) the page's commit writes its whole town with no
+revision check, so a row another device of the same account changed while this page was open or evicted is overwritten
+unsaid on every road but the Library's own open (measured above); (b) the Library road now re-reads such a row.
+
+### The lane's gates, by name
+The 73 named files above (green but `moduleScopeCwdRatchet` A4, the joiner's: "tests/build: 30 ... banked at 29", not
+touched by this lane); `npm run typecheck:ratchet`; `npm run typecheck:domain:strict`; eslint (the push hook's three).
+
+`ENGINE-CURE 10 STOP unit 2` (the commit that carries this line; its sha in the report). A reader seat reads the lane
+before it joins.
