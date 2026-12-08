@@ -121,7 +121,7 @@ export const ENTITLEMENT_LADDER = Object.freeze([
     // presentational reason.
     area: 'maps-exports',
     rows: Object.freeze([
-      Object.freeze({ id: 'export-bundle',   free: SINGLE_DOSSIER.priceLabel + ' per settlement', cartographer: 'included', axis: 'account', enforcement: 'TIER_GATE.export' }),
+      Object.freeze({ id: 'export-bundle',   free: SINGLE_DOSSIER.priceLabel + ' per settlement', cartographer: true, axis: 'account', enforcement: 'TIER_GATE.export' }),
     ]),
   }),
   Object.freeze({
