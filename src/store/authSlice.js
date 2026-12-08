@@ -42,6 +42,8 @@ import { isStaffRole, staffUnlocksPaidFeatures } from '../lib/staffEntitlements.
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activateOutboxOwner } from './outbox.js';
 import { normalizeSavedSettlementsOwnerId } from './savedSettlementsHydration.js';
+import { rememberEvictedSave, forgetEvictedSave, takeEvictedSaveFor } from './evictedSaveMemory.js';
+import { pendingEditRevisionOf, reownEvictedDraftEdits } from './settlementPendingEditActions.js';
 
 // Source of truth for tier ceilings is src/config/pricing.js — TIERS.{key}.maxSize.
 // This map mirrors those ceilings so the auth-gating layer never drifts:
@@ -183,6 +185,23 @@ function resolveRole(role) {
 let authUnsubscribe = null;
 // M-9d — teardown for the single-session validation loop (focus/visibility + interval).
 let sessionValidationCleanup = null;
+
+/**
+ * B3-2 (ENGINE-CURE 9): the eviction's give-back, run by the listener's SIGNED_IN branch AFTER the
+ * sign-in's own owner boundary has emptied the save id and the Library's list. `back` is what
+ * evictedSaveMemory.takeEvictedSaveFor returned at the top of that branch (same account, same
+ * town, no save id then); the town and the empty save id are checked again here. The edits staged
+ * on the town while signed out move to the save first (they need the draft context the page still
+ * has), then the save's id is put back DIRECTLY: not through setActiveSaveId, whose bind would
+ * read a draft becoming a save and move a draft timeline onto the row.
+ */
+function giveBackEvictedSave(set, get, back) {
+  const now = get();
+  if (now.activeSaveId != null || now.settlement?.id == null) return;
+  if (String(now.settlement.id) !== back.townId) return;
+  reownEvictedDraftEdits(set, get, { draftKey: `draft:${back.townId}`, saveId: back.saveId, revision: back.revision });
+  set(state => { state.activeSaveId = back.saveId; });
+}
 
 function alignSavedSettlementsOwner(get, nextOwnerId, { invalidate = false } = {}) {
   const state = get();
@@ -476,8 +495,30 @@ export const createAuthSlice = (set, get) => ({
     }
     authUnsubscribe = authService.onAuthChange((event, user, session, tier, role, displayName, isFounder, avatarUrl, emailNotifications, modelPreference) => {
       if (event === 'SIGNED_OUT') {
+        // B3-2 (ENGINE-CURE 9): THE EVICTION'S SIGN-OUT remembers, in memory only and BEFORE the
+        // auth is cleared, which save the town on screen is (evictedSaveMemory.js). A repeated
+        // SIGNED_OUT (no account left) keeps what the first remembered; any other sign-out forgets.
+        const atSignOut = get();
+        if (atSignOut.sessionEvicted) {
+          if (atSignOut.auth?.user?.id) {
+            rememberEvictedSave({
+              userId: atSignOut.auth.user.id,
+              saveId: atSignOut.activeSaveId,
+              townId: atSignOut.settlement?.id,
+              revision: pendingEditRevisionOf(atSignOut),
+            });
+          }
+        } else {
+          forgetEvictedSave();
+        }
         get().clearAuth();
       } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+        // B3-2: the memory is SPENT HERE, before anything else in the branch runs, whatever it
+        // answers: it comes back only for the same account, the same town, and no save id held.
+        const atSignIn = get();
+        const evictedSaveBack = event === 'SIGNED_IN'
+          ? takeEvictedSaveFor({ userId: user?.id, townId: atSignIn.settlement?.id, activeSaveId: atSignIn.activeSaveId })
+          : null;
         activateOutboxOwner(user?.id);
         const previousUserId = get().auth?.user?.id;
         alignSavedSettlementsOwner(get, user?.id);
@@ -503,6 +544,7 @@ export const createAuthSlice = (set, get) => ({
           state.sessionEvicted = false;
         });
         activateOutboxOwner(user?.id);
+        if (evictedSaveBack) giveBackEvictedSave(set, get, evictedSaveBack);
 
         // M-9d — claim this account to THE CURRENT session (last-login-wins, §7.1).
         // Fire-and-forget via the LAZY sessionClient (off the first-paint closure). Only
@@ -654,11 +696,15 @@ export const createAuthSlice = (set, get) => ({
 
   /** Sign out. */
   authSignOut: async () => {
+    // B3-2: a sign-out the person asked for drops the eviction's memory, before and after the
+    // service's own SIGNED_OUT (which could otherwise land while the eviction flag is still up).
+    forgetEvictedSave();
     try {
       await authService.signOut();
     } catch (e) {
       console.error('Sign out error:', e);
     }
+    forgetEvictedSave();
     get().clearAuth();
   },
 

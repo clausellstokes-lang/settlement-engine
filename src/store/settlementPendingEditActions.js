@@ -28,6 +28,43 @@ function loadPendingEditModule() {
   return pendingEditPromise;
 }
 
+/**
+ * The review revision a staged edit is stamped with: the save envelope's when the page holds a
+ * save and the Library lists it, else the live town's own stamps. THE ONE SOURCE for
+ * settlementPendingEdits.pendingEditContext and for the eviction's memory (authSlice, B3-2),
+ * which must remember the save's revision as it stood before the sign-out cleared the list.
+ * @param {any} state
+ * @returns {string|null}
+ */
+export function pendingEditRevisionOf(state) {
+  const saveId = state?.activeSaveId != null ? String(state.activeSaveId) : null;
+  const save = saveId
+    ? (state.savedSettlements || []).find((entry) => String(entry?.id) === saveId)
+    : null;
+  const revisionValue = save?.timestamp
+    ?? save?.campaignState?.editedAt
+    ?? state?.editedAt
+    ?? state?.generatedAt
+    ?? null;
+  return revisionValue != null ? String(revisionValue) : null;
+}
+
+/**
+ * B3-2 (ENGINE-CURE 9): at the eviction's give-back, move the edits staged on this town while
+ * the page was signed out (owned by the town's DRAFT key) to the save's key, so they reach the
+ * save at the next commit instead of staying in memory where no commit can select them. The
+ * work is settlementPendingEdits.reownDraftEditsToSave. Synchronous: the queue fills only
+ * through that lazily loaded module (queuePendingEditAction loads it before staging), so a page
+ * holding any staged edit has it loaded; with it not loaded there is nothing to move.
+ * @param {StoreSet} set @param {StoreGet} get
+ * @param {{ draftKey:string, saveId:string, revision:string|null }} args
+ * @returns {number} how many staged edits were moved
+ */
+export function reownEvictedDraftEdits(set, get, args) {
+  if (!pendingEditModule) return 0;
+  return pendingEditModule.reownDraftEditsToSave(get, set, args);
+}
+
 /** The current save/draft namespace; this is not account ownership. */
 function currentOwnerKey(state) {
   if (!state?.settlement) return null;

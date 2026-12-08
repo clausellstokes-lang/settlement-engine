@@ -27,7 +27,8 @@ import { applyEditOp } from './settlementPendingEditWriters.js';
 import { getEffectiveValue, isEditablePath } from '../domain/userEdits.js';
 import { resolveFactionForRename } from '../domain/factionRename.js';
 import { powerNameHeldBy, aiCopyOfState, powerNameHeldSentence } from '../domain/powerNameHeld.js';
-import { _resolveEntity } from './settlementSliceHelpers.js'; import { renameTownInRecord } from '../domain/townRename.js'; // point 124 K2
+import { pendingEditRevisionOf } from './settlementPendingEditActions.js';
+import { _resolveEntity, cloneJson } from './settlementSliceHelpers.js'; import { renameTownInRecord } from '../domain/townRename.js'; // point 124 K2
 
 const RECEIPT_LIMIT = 100;
 const WORLD_NPC_KINDS = new Set(['ransom-npc', 'rescue-npc', 'champion-npc', 'recall-npc']);
@@ -95,23 +96,66 @@ export function pendingEditContext(state) {
   if (!state?.settlement) return null;
   const { ownerKey, saveId, settlementRef } = pendingEditOwnerScope(state);
   if (!ownerKey || !settlementRef) return null;
-  const save = saveId
-    ? (state.savedSettlements || []).find((entry) => String(entry?.id) === saveId)
-    : null;
-  const revisionValue = save?.timestamp
-    ?? save?.campaignState?.editedAt
-    ?? state.editedAt
-    ?? state.generatedAt
-    ?? null;
   return {
     ownerKey,
     saveId,
     settlementRef,
-    revision: revisionValue != null ? String(revisionValue) : null,
+    revision: pendingEditRevisionOf(state),
     phase: String(state.phase || 'draft'),
     settlement: state.settlement,
     systemState: state.systemState ?? null,
   };
+}
+
+/**
+ * B3-2 (ENGINE-CURE 9), THE RE-OWN AT THE EVICTION'S GIVE-BACK. Called by the auth listener's
+ * SIGNED_IN branch, through settlementPendingEditActions.reownEvictedDraftEdits, BEFORE the save's
+ * id is put back: the page still holds no save id, so the live context is the town's draft one.
+ *
+ * Moves ONLY the active intents owned by exactly `draftKey` (the remembered town's draft key:
+ * edits staged on this town while the page was signed out) to the save's key. The edits staged
+ * before the eviction are not touched (they already carry the save's key), and the commit runs
+ * the queue in staging order, so a later edit on the same target ends as it would have with no
+ * eviction. An intent still current against the live town (its fingerprint is the draft
+ * context's now) is re-stamped against the save's context with the save's revision AS IT STOOD
+ * AT THE EVICTION: it is then current exactly when the edits staged before are. One that is not
+ * current keeps its old stamp and so reads stale under the save: the commit says so, as for any
+ * stale edit. Nothing is written to storage.
+ *
+ * @param {() => any} get @param {(fn: (draft: any) => void) => void} set
+ * @param {{ draftKey:string, saveId:string, revision:string|null }} args
+ * @returns {number} how many intents were moved
+ */
+export function reownDraftEditsToSave(get, set, { draftKey, saveId, revision }) {
+  const state = get();
+  const draftContext = pendingEditContext(state);
+  if (!draftContext || saveId == null || draftContext.ownerKey !== draftKey) return 0;
+  const queue = state.pendingEditsQueue || [];
+  const moving = new Set(activeEdits(queue).filter((intent) => intent?.ownerRef?.id === draftKey));
+  if (moving.size === 0) return 0;
+  const draftFingerprint = pendingEditSourceFingerprint(draftContext);
+  const saveKey = `save:${String(saveId)}`;
+  const saveFingerprint = pendingEditSourceFingerprint({
+    ...draftContext, ownerKey: saveKey, saveId: String(saveId), revision,
+  });
+  const next = queue.map((intent) => {
+    if (!moving.has(intent)) return intent;
+    const moved = {
+      ...intent,
+      ownerRef: { scope: 'save', id: saveKey, saveId: String(saveId) },
+      affectedSaveIds: [String(saveId)],
+    };
+    if (intent.sourceFingerprint && intent.sourceFingerprint === draftFingerprint) {
+      moved.baseRevision = revision;
+      moved.sourceFingerprint = saveFingerprint;
+      moved.preconditions = (intent.preconditions || []).map((p) => ({
+        ...p, baseRevision: revision, sourceFingerprint: saveFingerprint,
+      }));
+    }
+    return cloneJson(moved);
+  });
+  set((draft) => { draft.pendingEditsQueue = next; });
+  return moving.size;
 }
 
 function npcFor(settlement, npcId) {

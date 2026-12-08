@@ -1070,3 +1070,165 @@ TESTS WHOSE TEXT THIS SEAT EDITED (each guarantee before and after, word for wor
 | a re-roll, an account not active | Reroll failed / The forge could not reroll that section, so the settlement is unchanged. Try once more. | Account not active / The forge needs an active account, so the settlement is unchanged. |
 | a superseded session, forge or re-roll | that road's own failure sentence (advising a retry) | the eviction banner |
 | the eviction banner: SE1 (the words lane's row) and its NEW row (B3-1, ruled by the chair), every state | SE1: Signed out because your account signed in on another device. Your work on this page is kept. Sign in again to continue. | Signed out because your account signed in on another device. Anything on this page that is not saved yet is kept only while this page stays open. To keep it, sign in again here with your password, or open an emailed sign-in link in another tab. Any other way of signing in reloads this page and loses it. |
+
+## ENGINE-CURE 9: UNIT B3-2 BUILT FOR CASES 1 TO 3 (the saved town gets its save back); `STOP case 4`
+`git rev-parse HEAD` at the start: a038129a851f275fe73b3392f2aff017502bd345 (the local checkout was at 37afa8169, an
+ancestor; fast-forwarded to the lane's tip, nothing local lost). Times UTC, 2026-12-08 22:21 to the close.
+
+THE GUARANTEE, as the chair ruled it: when the same account signs in again in the same tab after the eviction, the
+saved town still on screen is its save's again, and every edit on screen reaches that save at its commit or the
+person is told it did not. Nothing is dropped without a word; no second row is written for the same town.
+
+### Ruling 4(c), MEASURED FIRST (tool `tools/b3Between.measure.mjs`, new; each case its own process, because a
+commit's applied receipt outlives a queue reset inside one process; the give-back simulated by hand, `GIVEBACK=sim`)
+| Case | With the give-back alone (no re-own) | After the cure (`GIVEBACK=cure`) |
+|---|---|---|
+| 1. an edit staged between the eviction and the sign-in | commit `empty`; not on screen; no write; left in memory under `draft:<town id>`, unselectable: LOST WITHOUT A WORD | commit `applied` 1; on screen; one update, the save's own row; nothing left |
+| 2. a rename staged before, and an edit staged between | the before rename commits (one update, own row); the between edit lost as in 1 | both applied; two updates, own row; nothing left |
+| 3. as 2, the save carrying a timestamp and the Library listing it after the sign-in | as 2 | both applied; the save's stored town holds the between edit |
+| 3b. as 3 with NO Library listing before the commit | the before rename `failed` (its review revision is the save's timestamp, which the page no longer holds): said by the existing review path | both `failed` and kept under the save's key: said, as any stale edit; they commit once the Library lists the save |
+| 4. an edit staged AND committed between (on screen, banner up, no write), then a fresh edit committed after | the fresh commit writes the whole town to the save's own row and carries it | same |
+| 4b. as 4, nothing committed after | on screen, not written until a later commit | same: NOT CURED, `STOP case 4` (below) |
+THE CURE CHOSEN: RE-OWNED AT THE GIVE-BACK. Only the active intents owned by exactly `draft:<the remembered town
+id>` move to `save:<id>`; one still current against the live town is re-stamped against the save's context with the
+save's review revision AS REMEMBERED AT THE EVICTION, so it is current exactly when the edits staged before are; one
+not current keeps its old stamp and reads stale under the save, so its commit says so. WHY IT CANNOT CLOBBER THE EDITS
+STAGED BEFORE: they are not touched (they already carry the save's key), and the queue keeps its order, so the commit
+applies in staging order and a later edit on one target ends as it would have with no eviction (arm 6; plant E-47).
+
+### The cure (no stored shape, nothing on the server)
+- `src/store/evictedSaveMemory.js` (new): a module variable `{ userId, saveId, townId, revision }`, memory only.
+  `rememberEvictedSave` (fails closed on anything missing), `forgetEvictedSave`, `takeEvictedSaveFor` (ALWAYS spends
+  the memory; returns it only for the same account AND the same town id AND no save id held), `holdsEvictedSave`.
+- `src/store/authSlice.js`: the SIGNED_OUT branch, while `sessionEvicted` is up and an account is still held,
+  remembers BEFORE `clearAuth` (a repeated SIGNED_OUT keeps the first memory; a SIGNED_OUT without the eviction
+  forgets). The SIGNED_IN branch spends the memory at its top, before anything else runs; after the sign-in's own
+  owner boundary (which empties the save id) `giveBackEvictedSave` re-checks the town and the empty id, re-owns the
+  edits staged while signed out, then sets `activeSaveId` DIRECTLY (not `setActiveSaveId`, whose bind would move a
+  draft timeline onto the row). `authSignOut` forgets before and after the service's sign-out.
+- `src/store/settlementLifecycleHelpers.js`: `resetSettlementIdentity`, the one chokepoint every road that swaps the
+  town passes (set, clear, open a save, a generation), forgets.
+- `src/store/settlementPendingEditActions.js`: `pendingEditRevisionOf` (THE ONE SOURCE of the review revision, now
+  read by `pendingEditContext` too: behaviour identical) and `reownEvictedDraftEdits` (the synchronous bridge to the
+  lazy module; the queue fills only through that module, so a page holding a staged edit has it loaded).
+- `src/store/settlementPendingEdits.js`: `reownDraftEditsToSave` (above); `pendingEditContext` reads the revision from
+  the one source.
+
+### Arms (`tests/store/evictedSaveGiveBack.test.js`, new, 10 arms) and plants (`tools/plants-ec9.mjs`, E-40 to E-48)
+Red first on a038129a8 with the memory module present and nothing wired: arms 1 and 9 red on the defect itself
+(save id null; the between edit not owned by the save), arm 3 red (no memory taken); the rest green on the tip
+(nothing is given back there at all), each shown to bite by its plant. Every plant reds its arm and the files are
+restored byte for byte (sha checked).
+| # | Arm | Plant (what it breaks) |
+|---|---|---|
+| 1 | the same account: the save comes back; the rename staged before commits; every write an update of the save's own row, no insert | E-48 (never given back: the measured defect) |
+| 2 | ANOTHER account: save id null, memory spent; the staged rename and a new edit committed, the other account signs out, the first signs in again: NO WRITE'S ROW OR ARGUMENTS NAME THE FIRST SAVE (every call recorded with its row, arguments and the account the page held) | E-40 (the account not asked) |
+| 3 | a sign-out the person asked for drops the memory | E-44 (`authSignOut` does not forget) |
+| 4-7 | leaving the town drops it, one arm a road: a new town set; the town cleared; another save opened; a new generation | E-43 (the chokepoint does not forget): all four red |
+| 8 | the same account, a DIFFERENT town on screen by no road at all: nothing given back | E-41 (the town not asked, at the take and at the give-back; either wall alone holds it) |
+| 8b | the same account and town, a save id already held at the sign-in: not replaced | E-42 (the held id not asked) |
+| 9 | 4(c): edits made between commit to the save after the rename staged before, the later edit wins its target, the stored town holds them, no insert | E-45 (no re-own), E-46 (re-owned, not re-stamped), E-47 (staging order lost) |
+
+### After the cure: the measure tool again (`tools/b3Resign.measure.mjs`, the eviction row in its own process)
+| | Before (ENGINE-CURE 8) | After |
+|---|---|---|
+| (i) `activeSaveId` after SIGNED_IN | NULL, and null after the Library lists the save | the save's id, and after the listing |
+| (iii) the rename staged before | commit `empty`; not on screen; nothing said | `applied`; on screen; two updates, the save's own row |
+| (ii) an edit made after | staged under `draft:<settlement id>`; no write | staged under `save:<id>`; applied; two updates, own row |
+The control row (no eviction) is unchanged. The after row equals it.
+
+### The predecessor's open point: the Library and the detail view (`tools/b3Library.measure.mjs`, new)
+The Library's list hook `useOwnerScopedSaves` (mounted by `SettlementsPanel` only) clears the save cache at every
+owner change AND ON MOUNT, and that clear empties `activeSaveId` (`savedSettlementsHydration.clearSavedSettlementsCache`).
+| Case | Control (no eviction) | Eviction, after the cure |
+|---|---|---|
+| the Library mounted after the sign-in | id emptied by the mount | id emptied by the mount: THE SAME |
+| the Library mounted ACROSS the sign-in (a save opened in it) | id kept | GIVEN BACK, THEN EMPTIED by the hook's owner-boundary clear |
+The detail view binds the live town only when `activeSaveId` equals its own save id: with the id back it binds as in
+the control. THE ACROSS CASE IS A REMAINING HOLE, NOT CURED: the cure would touch the Library hook's owner boundary
+(a cross-account wall), outside this unit's design; put to the chair. Read from the code, not executed: reopening
+that save from the Library (`hydrateFromSave` keeps save-owned staged edits) brings the staged edits back, the
+re-owned ones included, over the save's stored row.
+
+### Not built, named for the owner
+- Keeping a made, unsaved settlement across a sign-in that reloads the page: a new stored shape, the owner's.
+- A committed write still in the durable outbox at the eviction: not measured.
+- THE SURVEYOR'S DOOR'S DEBT (ENGINE-CURE 6): the derive road takes neither B1 nor B2 while its door is closed.
+- The Library mounted across the sign-in: measured, put to the chair.
+
+### Gates (each through `sh scripts/gate-tail.sh`)
+- 32 named files: the new arms; `sessionEvictionLifecycle.pin`, `sessionEvictionWorkKept`, the B3-1 banner test,
+  `lifecycleRoundTrip`, `pendingEditTransaction`, `pendingEditsQueueReset`, `commitPendingEditsTotality.walker`,
+  `savedSettlementsHydration`, `outboxOwnerScope`; the lazy-chunk pins `pendingEditProseLazy`, `factionRenameDoorLazy`,
+  `previewPersonaAbsent`; THE ENTITLEMENT, GATE AND SAVE-LIMIT PINS `entitlementLadder.enforcement`,
+  `tierFacts.contract`, `premiumGateSingleSource`, `staffUnlockEntitlements`, `isTierAllowedFailClosed`, `quotaGates`,
+  `phantomQuota`, `settlementEditorGate`; `wizardSaveBinding`, `anonRandomForgeIsNeverDiscarded`,
+  `townRenameReachesCampaign`, `undoFlatRowGuard`, `settlementsPanelLibraryLoad`, `libraryLivingSurface`,
+  `campaignReportingIsolation`, `participationWriteBase.contract`, `allowlistRebuilderRegistry.walker`,
+  `deepCloneHotPath`, `moduleScopeCwdRatchet`. All green but one: `moduleScopeCwdRatchet` A4 reds
+  "tests/build: 30 module-scope working-directory roots, banked at 29"; this seat touched nothing under tests/build or
+  tests/lint (`git diff a038129a8 -- tests/build tests/lint` is empty): NOT THIS LANE'S CHANGE, named for the joiner.
+  `deepCloneHotPath` first red on this seat's own bare JSON round-trip, cured (the store's `cloneJson`).
+- No stop met: nothing stored, nothing on the server, no entitlement, gate or save-limit pin red, and the
+  cross-account arm shows no write names the first account's save.
+
+### THE CHAIR'S RULINGS ON 4(c) (2026-12-08 22:31 UTC), as they stand at this close
+- Cases 1 to 3: the re-own at the give-back ACCEPTED as built above. Case 3b's `failed` before the Library lists the
+  save is the existing review path speaking: left as it is.
+- CASE 4, RULED: at the give-back, if a commit made while signed out was applied and not written, ONE commit goes
+  through the EXISTING commit path to the save's own row, with the revision remembered at the eviction, so the screen
+  and the save agree or the existing review path says they do not; never a write that skips that path. An arm with a
+  plant; the cross-account arm must cover this write (another account: no write at all). If it needs anything but the
+  existing commit path (a new write call, a stored shape, a server change): not built, and the owner's line is
+  "An edit made and committed while signed out is written to its save only at the next edit after signing in again."
+
+## `STOP case 4` (this seat's context line; a right close by the chair's word)
+THE MEASURE: case 4 and 4b above. THE DESIGN FOR A SUCCESSOR, as far as this seat read it (read from the code, NOT
+executed): the commit path (`commitPendingEditsAction` to `settlementPendingEdits` commit) writes only for STAGED
+intents; with none staged it answers `empty` and writes nothing, and its review check (the source fingerprint and the
+revision) exists only on an intent. The whole-town writer it calls after applying (`persistActiveSaveEdit`) has no
+review check of its own. So "one commit through the existing path" needs a staged intent to carry it. The candidate a
+successor must MEASURE FIRST: the intents committed while signed out are removed from the queue at their commit (the
+measure shows nothing left), so nothing is there to re-own; keeping a marker of "applied, not written" at that commit
+(memory only, in `evictedSaveMemory.js`, set when a commit applies while the page holds no save id and the memory
+is held) and, at the give-back, re-checking the remembered revision against the save's revision once the Library
+lists it, then calling `persistActiveSaveEdit` only if they agree, and saying the review sentence if not. Whether that
+is "the existing commit path" or a new write call is the chair's to rule before it is built: IF A NEW CALL, the
+owner's line above goes into the owner's table instead. Arms owed: the write reaches the save's own row with no
+insert; a changed save (other revision) writes nothing and is said; another account: no write at all (extend arm 2).
+
+## ENGINE-CURE 9: CLOSE. `ENGINE-CURE 9 STOP case 4` (the commit that carries this line; its sha in the report)
+B3-2's cases 1 to 3 built; case 4 measured, designed, not built. A reader seat reads the lane before it joins.
+
+### For the reader seat: the lane's units, whole
+| Unit | Commit | Guarantee | Arms, by file | Plants |
+|---|---|---|---|---|
+| A | 1050feee45 (ENGINE-CURE 3 parts 1 and 4: 4988fdcd6, 37afa8169) | every failure of a section re-roll through the service is said, and nothing is written | `tests/lib/engineRemoteRegenSectionSaid.test.js`, `tests/lib/engineRemoteRegenSection.test.js` | E-20 to E-29 (`plants-ec3.mjs`, `plants-ec4.mjs`) |
+| B1 | 6135766f3a | a refusal marked as a superseded session hands the page to the eviction banner | `tests/lib/engineSessionSuperseded.test.js`, `tests/ui/homeHeroEngineRefusal.test.jsx` | `plants-ec5.mjs` |
+| B2 | d412ecb23f | a refusal marked as an inactive account says so on the forge and each re-roll | `tests/lib/engineAccountInactive.test.js` | E-34 to E-36 (`plants-ec5-b2.mjs`) |
+| B3-1 | a038129a85 | the eviction banner says one sentence in every state and reads nothing but the eviction flag | `tests/ui/sessionEvictedBannerOneSentence.test.jsx` | E-37 to E-39 (`plants-ec8.mjs`) |
+| B3-2 | this close's commit (case 4 not built: `STOP case 4`) | the same account signing in again in the tab gets the saved town's save back, and every staged edit reaches it or is said | `tests/store/evictedSaveGiveBack.test.js` | E-40 to E-48 (`plants-ec9.mjs`) |
+| C | 640430d22f | a caller with no account is counted once, an IPv6 caller by its network | `tests/build/engineGenerateCallerBucket.test.js`; the `rate:` arms of `supabase/functions/engine-generate/index.test.ts` | `plants-ec4.mjs` |
+| D | a13fed4da9 | the function's header names everything the function keeps or prints | none (ENGINE-CURE 4 unit D) | none |
+| merge | 454a365ce1 | the release candidate be48e037e3 merged; every arm and plant re-run | as above | E-20 to E-36 |
+TESTS WHOSE TEXT WAS EDITED, the lane whole (each before and after, word for word):
+- ENGINE-CURE 8, `tests/copy/wordsBuildC.pins.test.js`, row SE1. Before: the banner holds "another device. Your work
+  on this page is kept." and not "another device. Your work is saved.". After: the banner holds "Anything on this
+  page that is not saved yet is kept only while this page stays open." and not "another device. Your work is saved.".
+- ENGINE-CURE 8, `tests/store/sessionEvictionWorkKept.test.js`. Before: "SE1: the work on the page is kept through
+  eviction and a new sign-in". After: "SE1 (B3-1): the work on the page is kept through eviction and a sign-in in the
+  same tab". Its assertions unchanged.
+- The earlier units' edits are listed word for word in their own sections above (ENGINE-CURE 3 to 7).
+- ENGINE-CURE 9 edited no existing test's text (one new file).
+
+### For the owner: every sentence the lane changes or adds (old beside new; each the owner's to veto)
+| Where | Old (rubric / body) | New (rubric / body) |
+|---|---|---|
+| a re-roll refused for its size | nothing said | Too large to reroll / This settlement is too large for the forge to reroll, so it is unchanged. A second reroll meets the same limit. |
+| any other failed re-roll through the service | nothing said; for a server failure or a dropped connection: Forge unreachable / The forge could not be reached, so no settlement was made. Check your connection, then forge again. | Reroll failed / The forge could not reroll that section, so the settlement is unchanged. Try once more. |
+| the forge, an account not active | Generation failed / The forge stalled before your settlement took shape. Try once more. | Account not active / The forge needs an active account, so no settlement was made. |
+| a re-roll, an account not active | Reroll failed / The forge could not reroll that section, so the settlement is unchanged. Try once more. | Account not active / The forge needs an active account, so the settlement is unchanged. |
+| a superseded session, forge or re-roll | that road's own failure sentence (advising a retry) | the eviction banner |
+| the eviction banner: SE1 (the words lane's row) and its NEW row (B3-1, ruled by the chair), every state | SE1: Signed out because your account signed in on another device. Your work on this page is kept. Sign in again to continue. | Signed out because your account signed in on another device. Anything on this page that is not saved yet is kept only while this page stays open. To keep it, sign in again here with your password, or open an emailed sign-in link in another tab. Any other way of signing in reloads this page and loses it. |
+| (under the banner's row, ruled by the chair 2026-12-08) | A filled, unforged form's settings survive a reload because the browser keeps them; the clause "kept only while this page stays open" overstates the loss for them: accepted as it stands (nothing it says is kept is lost). | (the banner's sentence not touched) |
+B3-2 adds no sentence and changes none.
