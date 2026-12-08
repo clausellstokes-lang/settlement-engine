@@ -936,7 +936,8 @@ server's pattern is that pattern, character for character. The ids a record keep
 - NO OTHER ANSWER MOVES (the predecessor's hash run, `run1.sh`/`compare.py`, the base against the tip, the lane's 240 and the
   reader's 570, per record and at full size, `BLANK_PSEUDONYM=1`): WITH THE HOSTED DEFAULTS, 0 differences of 8,400 answers
   (gallery, party link, import, page and link page at rest 480 + 1,140 each; maps, their imports and pages 24 + 24 each;
-  listing 20 + 40; owner's lists 6 + 6; the creator's other works 24 + 60). Without the defaults: below, when it ends.
+  listing 20 + 40; owner's lists 6 + 6; the creator's other works 24 + 60); WITHOUT THE DEFAULTS, the same: 0 of 8,400. 116 of
+  116 jobs ended exit 0 (58 per chain: 2 trees x (8 + 19 slices and one set job per record set)).
 - THE CHANGED FUNCTIONS, read back from the chain (base 7bbfd0d16 against the tip, md5 of prosrc, both chains), FOR THE
   OWNER'S SIGNING LIST: moved `_gallery_sanitize_public_json(jsonb,text[])` edeb373242f9080327e5ce26fdb004bb ->
   12f879b55e07ff0ed4274d3153b1a6e6; added `_gallery_entity_slug(text)` 55de089fb0a1820894d0448508125fb2,
@@ -949,3 +950,33 @@ server's pattern is that pattern, character for character. The ids a record keep
   `migrationChainPglite.js :: SANITIZER_HELPERS`. ONE RED AT THE BASE TOO, NOT THIS UNIT'S: `pgliteHookTimeoutRatchet` names
   one unguarded boot hook in `servedVeilHelperGrants.pglite.test.js` (red at 7bbfd0d16 alike). `typecheck:ratchet` and
   `typecheck:domain:strict` at their ceilings; eslint clean on the touched files.
+
+## SERVER-VEIL 10 CLOSES (the chair's interrupt; written 2026-12-08 21:34 UTC). BUILT dbe752d2d (H1 above); this section is the close.
+TESTS RUN, BY NAME (each on the tip's tree dbe752d2d's code unless marked; LOCAL chains):
+- GREEN: `tests/security/servedRefsKept.pglite.test.js` (5; RED 5 of 5 at the base's code, its test and harness copied in);
+  the 39 files that execute 217 (STATE's list in SERVER-VEIL 9's close, plus `tests/lib/entityRefTokenizer.test.js`,
+  `tests/edgeFunctions/entityRefWrapper.test.js`, `tests/lib/entityRefProducerConsumer.contract.test.js`,
+  `tests/security/gallerySanitizeAllowlist.contract.test.js`) all green but one, after the two pins named in H1;
+  `typecheck:ratchet`, `typecheck:domain:strict`, eslint on the touched files, and the push hook's three gates.
+- RED AT THE BASE ALIKE (7bbfd0d16's tree, run here the same hour), NOT THIS UNIT'S: `tests/security/pgliteHookTimeoutRatchet.test.js`
+  and `tests/lint/negativeAssertionAnchor.walker.test.js` (both name `servedVeilHelperGrants.pglite.test.js`: an unguarded
+  boot hook; two un-anchored negative assertions at its lines 123 and 132); `tests/lint/ruinFilterRoster.walker.test.js`
+  (120 readers against its 119); `tests/lint/writerReach.walker.test.js` (a reach row of `stressTypes on _config`);
+  `tests/security/playerFilesAtRest.test.js` (the absolute arm); `tests/components/pdfCureIncomeMixServed.test.jsx` (2).
+- THE CLIENT-SIDE SWEEP: the 198 test files that import publicSafe, lib/gallery or the tokenizer (pglite files aside):
+  3,064 of 3,077 passed; 8 failed: the 7 of the six files above, and 2 that timed out under the load of the hash jobs
+  (`tests/generators/faultsNeed.test.js`, `tests/security/printedFiguresOnPlayersPage.test.js`), GREEN alone on the tip and
+  on the base (37 of 37 each).
+LEFT, IN ORDER (none started):
+1. The lane's own red on its unit K's file (not this unit's): guard the boot hook of
+   `tests/security/servedVeilHelperGrants.pglite.test.js` with `PGLITE_BOOT_TIMEOUT_MS` and anchor its two negative
+   assertions; then `sh scripts/gate-tail.sh npx vitest run tests/security/pgliteHookTimeoutRatchet.test.js tests/lint/negativeAssertionAnchor.walker.test.js`.
+   Only with the chair's word: it is a change outside this unit.
+2. Units I and J, after this one, by the chair's message (rule 13); unit H's measure on captured and renamed records is
+   SERVER-VEIL 11's on its own branch.
+3. The medians after H, if the chair asks (`sh measure/medians.sh`, ALONE on a quiet machine): the cure adds a walk only to a
+   record holding a token's fence; the hash run's records hold none.
+HOW TO REPEAT THIS UNIT'S PROOFS: `npx vitest run tests/security/servedRefsKept.pglite.test.js`; the hash run as SERVER-VEIL 9's
+TO RESUME (worktrees `base` = 7bbfd0d16 and `tip` = dbe752d2d under S, `node_modules` linked, records by `gen-records.mjs`,
+`run1.sh` per job line `<tree> <hosted|nodefaults> <lane|reader> <a:b|240|570> <per|set>`, then `python3 measure/compare.py base tip`);
+the hashes: `node measure/catalog.mjs <out> hosted|nodefaults` in each worktree, then diff.
