@@ -1,0 +1,190 @@
+# SITE-PAGE SIGNIN: STATE
+
+Seat: SITE-PAGE SIGNIN (the seventeenth chair, session_019yED1SKqbHW8cJMgVvEVp3). Branch `lane/site-page-signin-2026-12-08`,
+cut from the join `lane/fourth-join-2026-12-06` at **`15a9dfd50bbe433abc132d68d9c23548e0f9990c`** (my base; `git rev-parse HEAD`
+at seating). Family word `signin`. Measured 2026-12-08, 20:00 to 21:00 UTC.
+
+**WHERE IT STANDS: `SITE-PAGE SIGNIN STOP <part 0>`.** Part 0 is measured and pushed; no product file is changed. The seat
+reached its part-0 context line (the seating prompt, point 10: near 90k, push part 0 and close) and a successor builds Sign
+in from this file. The proposal of point 6 (the plate) is below, for the chair's ruling.
+
+Not found in this tree: `site-ground/STATE.md` has no section "PART 3, THE LAYOUT: WHAT IS BUILT" (its recipe says part 3
+is the worked example; the section is not written there). The worked example in code (`LegalPage.jsx`) was read.
+
+## TWO THINGS THE BRIEF HAS THAT THIS TREE DOES NOT (by execution, base `15a9dfd50b`)
+
+1. **REGISTER ASKS NO SECURITY QUESTION.** `/register` prints Email address, Password, Confirm password, Create account,
+   and nothing else (table P below). `SecurityQuestionsFields.jsx` is imported ONLY by
+   `src/components/account/AccountRecoveryQuestionsSection.jsx` (the Account page). The questions are therefore not on
+   any page of this family, and nothing of this lane can touch them.
+2. **NO FIELD HAS A `name` OR AN `autocomplete` TODAY,** on any page or in the modal (every row of table P: `-`). What
+   "holds" is that they stay absent; adding them would change what a password manager does and is not layout.
+
+## PART 0 (a): EACH PAGE TODAY (base, the proof tool's `take`, e2e build; sizes and signs by computed style)
+
+| Page | Words page / shell, 1440 (390) | Height 1440 / 390 | Text sizes in main (characters) | Signs in main: gradient, rounded, shadow, left stripe |
+|---|---|---|---|---|
+| `/signin` | 50 / 13 (50 / 18) | 1025 / 1255 | Nunito 13 (127), 12 (73; 136 at 390), 11 (16), 10 (47, at 1440 only); Crimson 17, 18 | 1, 6, 0, 0 |
+| `/signin?next=/account` | 62 / 13 | 1081 / 1312 | as `/signin`, plus the refusal line | as `/signin` |
+| `/register` | 38 / 13 | 1021 / 1125 | Nunito 13 (95), 12 (68), 10 (45) | 1, 3, 0, 0 |
+| `/reset-password` | 52 / 13 | 1021 / 1125 | Nunito 13 (136), 12 (82), 11 (15) | 1, 2, 0, 0 |
+| `/set-new-password` (no recovery token: its refusal) | 27 / 13 | 1021 / 1125 | Nunito 12 (97), 13 (16) | 1, 3, 0, 0 |
+| `/verify-email` (no token) | 30 / 13 | 1021 / 1125 | Nunito 12 (120), 13 (13) | 1, 1, 0, 1 |
+| `/confirm-email` (no token) | 30 / 13 | 1021 / 1125 | Nunito 12 (93), 13 (13) | 1, 1, 0, 1 |
+
+The gradient is the plate's head band (`AuthPageShell`, INK to INK_DEEP); the left stripe is `Alert`'s 3 px rule; the
+rounded corners are the shared `Button`/`IconButton` primitives. Line length: no body paragraph runs three lines on any
+page (the longest is the one-line deck), so the census has no row. The modal (`auth-modal`) is not yet taken by the tool
+in this run (its id is in `pages.mjs`); a successor takes it with `--only auth-modal` before and after.
+
+## PART 0 (b): THE MAP OF SIGN IN (top to bottom, at both widths), and the device each becomes
+
+| What the visitor sees | Today | Device |
+|---|---|---|
+| The product's name, "SettlementForge", gold serif, a link home | lockup above the plate | 2, head: the kicker's place. A RULE OF THE PAGE'S OWN: set without capitals (the brand is not respelled) |
+| "Welcome back" | the plate's dark band, gold h1 | 2, head: `h1` |
+| "Sign in to save your work and forge every settlement size." | first line inside the plate | 2, head: `.sg-deck` place, but it is printed by `AuthPanel` after the refusal note: kept in DOM order, set as the deck's type (QUESTION 2 below) |
+| The refusal line (only with `?next=` of a guarded page) | `RefusalNotice` above the form | 13, notice |
+| An error ("That email or password did not work.") | `Alert`, 3 px left stripe in red | 13, notice, ABOVE the fields, in `--oc-rubric`: A RULE OF THE PAGE'S OWN (`.sg-notice` in rubric ink) |
+| Email address, Password (+ show/hide), Remember me | labelled inputs, 14 px, BORDER_STRONG edge | 8, form field (`.sg-field`); inputs at 16 px (index.css) |
+| "Sign in" | gold full-width button | 7, the ONE gold action |
+| "Forgot password?" | small ghost button | 7, plain action |
+| "OR" between two hairlines | `OrDivider` | A RULE OF THE PAGE'S OWN: the label voice between two hairlines |
+| Continue with Discord, Continue with Google, Email me a sign-in link | full-width second buttons | 7, plain actions, stacked, today's order |
+| "Running in local mode. No backend configured." | e2e build only | 13-free plain line at 14 px (the help line's type) |
+| "New here? Create an account" | footer under the plate | 3, prose line, link underlined in body ink |
+
+No row is a question except the two named under the proposal.
+
+## PART 0 (c): IDS, ANCHORS AND LINKS IN
+
+No section anchor on any page of the family. The ids are generated (`useId` for the field labels' `aria-labelledby`, the
+checkbox's `checkbox-remember-me-on-this-device`) and the modal's `auth-modal-title`: each stays. Links in, by search under
+`src` (`navigate('<view>')`, `viewToPath('<view>')`, `'/<view>'`): signin 9 files, register 2, reset-password 2,
+set-new-password 1, verify-email 1, confirm-email 1; every one resolves to the route path (`src/lib/routes.js`), unchanged
+by layout. `/signin?next=<path>` is the guard's door: kept.
+
+## PART 0 (d): THE PINS (a file Sign in would change, and every test that reads it)
+
+| File | Tests that read it |
+|---|---|
+| `SignInPage.jsx` | `components/signInNextReason`, `ui/routeTitleContract`, `ui/authCrossLinkContract`, `ui/authMobileReflow`, `store/campaignRuntimeRouteGate` |
+| `AuthPanel.jsx` | the above's `signInNextReason`, `authMobileReflow`; `components/authModalKeyGuard`; `ui/authPanelOAuth`, `ui/authPanel.confirmPassword`, `ui/authPanelSignInErrorWords`, `ui/authLabelPlaceholderContract`; `lint/rawButtonBaseline`, `lint/errorCopyBaseline`; e2e `flow-b-auth-credits-ai` |
+| `authUI.jsx` | `ui/a11y.audit`, `ui/authFieldFocusContract`, `ui/authCrossLinkContract`, `ui/authUiShell`, `design/deepCraftKillList` |
+| `pageBackgrounds.js` | `config/pageBackgrounds`, `config/viewGrounds`, `build/washOutlines`, `build/pageBackgroundsAssets`, `ui/landingRealmTwins`, `lint/boundBookReport`, `lint/negativeAssertionAnchor.walker`, `property/dossierProseManifest` |
+| (named by the brief) | `lint/uiA11yContract.walker`, `copy/signInUnlocks`, `lint/errorCopyBaseline` |
+
+No door table (`tests/helpers/doorSites/*.js`) names any of these files. Figures that may move: `rawButtonBaseline`
+(if AuthPanel's sheet path draws native buttons: it must use `primitives/Button.jsx` or the grammar's `sg-btn` on a
+`<button>` counted by that census: read its figure first), the kill list's rounded count (falls if the page's Button
+corners go).
+
+## PART 0 (e): WHO ELSE RENDERS IT
+
+`AuthPanel` and every primitive of `authUI.jsx` render on all six pages AND in the modal; `AuthPageShell` on all six;
+`ForgotPasswordFlow` on `/reset-password` (inside `AuthPanel`'s reset mode). Therefore: Sign in's grammar must be a path
+of its own (a new shell and a `sheet` switch on `AuthPanel` that is off by default), never a change under the others: the
+five pages and the modal stay equal to the pixel until their own turn.
+
+## PART 0: THE TABLE OF POINT 4 (BY EXECUTION; `part0/fieldTable-base-1440.json`, the arm's reference)
+
+Tool: `tools/fieldTable.mjs` (committed). `node tools/fieldTable.mjs --dist <proofPages build>/configured --out f.json`;
+`node tools/fieldTable.mjs --compare base.json tip.json` (exit 0 equal). It reads, on the configured build at 1440:
+every control of each page's region in DOM order (tag, type, name, autocomplete, accessible name, href); the tab order;
+the computed focus mark of a field reached by Tab; and on `/signin` what each way in SENDS (request method, host, path,
+query keys, body keys; never a value), the note it leaves, and where it lands.
+
+Table P, every control (type / name / autocomplete are `-` on every field):
+
+| View | Controls, in DOM order = TAB ORDER |
+|---|---|
+| `/signin` | link "SettlementForge home" `/create` > email "Email address" > password "Password" > button "Show password" > checkbox "Remember me on this device" > button "Sign in" > button "Forgot password?" > button "Continue with Discord" > button "Continue with Google" > button "Email me a sign-in link" > link "Create an account" `/register` |
+| `/register` | link home > email > password > "Show password" > password "Confirm password" > "Show password" > button "Create account" > link "Sign in" `/signin` |
+| `/reset-password` | link home > email > button "Continue" > button "Back to sign in" > link "Back to sign in" `/signin` |
+| `/set-new-password` (no token) | link home > link "Back to sign in" `/signin` |
+| `/verify-email` (no token) | link home > button "Go to sign in" |
+| `/confirm-email` (no token) | link home > button "Go to sign in" |
+| the modal (over `/create`) | button "Close" > button "Sign In" > button "Create Account" > email > password > "Show password" > checkbox "Remember me..." > "Sign in" > "Forgot password?" > "Continue with Discord" > "Continue with Google" > "Email me a sign-in link" |
+
+What Sign in SENDS (refused by the tool, configured build):
+
+| Way in | Sent | Note left (role, words) | Lands |
+|---|---|---|---|
+| Sign in (button, or Enter in Password) | POST `mock.supabase.co/auth/v1/token?grant_type`, body keys email, gotrue_meta_security, password | alert, assertive: "That email or password did not work." | `/signin` |
+| Email me a sign-in link | POST `/auth/v1/otp?redirect_to`, body keys code_challenge, code_challenge_method, create_user, data, email, gotrue_meta_security | alert: "That email or password did not work." (the refusal fixture's code; the road is `signInErrorLine`) | `/signin` |
+| the same, email empty | nothing | alert: "Enter your email address to continue." | `/signin` |
+| Continue with Discord / Google | GET `/auth/v1/authorize?provider&redirect_to` | (page leaves) | the provider's address |
+| Forgot password? / Create an account | nothing | none | `/reset-password` / `/register` |
+
+The error roads by source (`AuthPanel.signInErrorLine` and the handlers): `auth.error.invalid`, `.emailNotConfirmed`,
+`.rateLimit`, `.network`, `.signInFailed`, `.magicLinkFailed`, `.oauthFailed`, `.emailRequired`; sign-up adds
+`.passwordTooShort`, `.passwordMismatch`, `.emailMayExist`, `.signUpFailed`. Every one renders through `Alert` (role alert,
+assertive) ABOVE the fields. Where Sign in LEADS after success, by source: `readNext()`, the `?next=` path if
+`isSafeNextPath`, else `/create` (the tool's success fixture did not establish a session: UNVERIFIED by execution; the
+successor makes the fixture answer the store's whole sign-in or states it by `tests/components/signInNextReason`).
+
+THE FOCUS MARK TODAY (point 5 d), by execution: a text field reached by Tab shows `outline: 3px solid` black
+(`--sf-focus`, from `styles/a11y.css`, since P2 took the inline `outline: none` away), offset 0, over its 1 px
+BORDER_STRONG edge on white. The roadmap's "no focus mark" is out of date at this tree. In the grammar's field the mark is
+the same ring: `.sg :focus-visible { outline: 3px solid var(--sf-focus); outline-offset: 2px }`: the one change a
+visitor sees is the 2 px offset.
+
+## PART 0: THE PROPOSAL OF POINT 6 (THE PLATE), FOR THE CHAIR'S RULING
+
+1. Sheet: the READING sheet (`sg-sheet sg-sheet--reading`), so the wash clears the 666 px box; listed `signin: reading`.
+2. Its column: a rule of the page's own narrows the sheet to the grammar's form width: box 460 + 2 x 56 = 572 px at 1440,
+   centred; the column is 460 px (`.sg-field`'s own `max-width`, layout.form). At 390: edge to edge, 350 px (20 px gutters).
+3. The head, left-aligned in that column: the name "SettlementForge" in the kicker's place (no capitals), the title
+   "Welcome back" as `h1` (32 / 28), then the line under it as the deck (18 italic), where it is printed today.
+4. The refusal line (when sent from a guarded page) and any error stand as notices ABOVE the first field, the error in
+   rubric ink; never a toast; nothing moves in DOM order.
+5. Fields full column width, label above (14 px Nunito), input 16 px, 44 px tall, the house ring on focus.
+6. The ONE gold action "Sign in" full column width; "Forgot password?" a plain action under it.
+7. Then the divider "OR" (label voice between two hairlines), then the three ways in, stacked full width, in today's order:
+   Continue with Discord, Continue with Google, Email me a sign-in link (plain actions).
+8. "New here? Create an account" last, a prose line in the column, the link in body ink, underlined.
+9. Rules of the page's own (one stylesheet `src/styles/signinSheet.css`, under `.sg`, one arm in `siteGrammarSheet`):
+   the narrowed sheet; the brand line; the rubric error; the divider.
+10. The plate has no band, no card, no corner, no shadow, no gradient: the dark head band goes, its words stay.
+
+QUESTION 1 (the chair's): the name line keeps the gold of today, or takes the kicker's body ink? I propose body ink.
+QUESTION 2 (the chair's): the deck is printed by the shared panel after the refusal note; set as the deck where it stands,
+or moved into the head (a DOM-order change, the words equal)? I propose: where it stands.
+
+## FOR EACH OF THE FIVE AND THE MODAL: SHARED WITH SIGN IN, AND ITS OWN (for the successor)
+
+All five pages share Sign in's new shell (head, the narrowed reading sheet, the brand line, the notice for errors, the
+field, the gold action, the plain actions, the footer line) once it is ruled; each is one `VIEW_GROUNDS` row
+(`<view>: { wash: 'signin', width: 'reading' }`) and passes the shell's `sheet` switch.
+- `/register`: shares all; its own: the Confirm password field; no divider and no other way in; "Create account" is the
+  gold action; footer "Already have an account? Sign in". No security question here (see above).
+- `/reset-password`: shares head, field, gold "Continue"; its own: `ForgotPasswordFlow`'s two phases (email, then the
+  one security question with its answer field, `Alert type="info"` for notices); the two links back ("Back to sign in"
+  button inside, the footer's "Remembered it? Back to sign in"): the roadmap cuts one, a words matter, not this lane's.
+- `/set-new-password`: its own: three phases (no token: a refusal notice and one link; ready: two password fields and a
+  gold action; done: a success notice and a plain action). The deck shows only in the ready phase.
+- `/verify-email`, `/confirm-email`: their own: a single notice (success or error; today the left stripe) and one action.
+  `/confirm-email` sets its own title by `setViewStateTitle`. Both have no field.
+- The modal: NOT a page and not on the wash. It shares the panel only; its own: the dialog's frame (420 px), its band and
+  close button, the tabs "Sign In" / "Create Account". Its form may take the sheet's controls when the chair rules it; its
+  frame stays the dialog's.
+
+## FOR THE OWNER'S SIGNING
+
+Nothing yet (no figure moved).
+
+## RESUME PLAN (a successor starts here)
+
+1. Setup: `npm ci`; base worktree `git worktree add --detach ../base 15a9dfd50b` with `node_modules` linked;
+   `node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build --tree ../base --work <scratch>/pb`;
+   `take --only signin,signin-next,register,reset-password,set-new-password,verify-email,confirm-email,auth-modal`.
+2. Gates before, by name, to files: the brief's three (`uiA11yContract.walker`, `copy/signInUnlocks`,
+   `lint/errorCopyBaseline`) and every test of table (d).
+3. RED FIRST: a new `tests/design/signinSheet.test.jsx` rendering `SignInPage`: root `.sg`, sheet `sg-sheet--reading`,
+   no inline font-size / border-left / border-radius / box-shadow / background in the form; the fieldTable compare as a
+   proof (not a vitest arm: it needs a build). Plant each arm; mutation-manifest row appended.
+4. Build: `src/components/auth/SignInSheet.jsx` (the new shell, not `AuthPageShell`), `AuthPanel`'s `sheet` prop (off by
+   default: the modal and the five pages byte-identical), grammar control variants beside `authUI.jsx`'s (a new file),
+   `src/styles/signinSheet.css`; `WASH_NAMES` add `signin`, generator and `--check`; `VIEW_GROUNDS` add `signin`.
+5. Pictures (point 7 iii), then proofs (offPaper, scrollCost, printMeasure, proofPages compare: the five and the modal
+   equal to the pixel), the fieldTable compare equal, then STOP for the ruling.
