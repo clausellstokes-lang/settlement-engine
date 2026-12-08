@@ -1,3 +1,5 @@
+SITE-PAGE LANDING BUILT 9ad81c362 (SITE-PAGE LANDING 5, 2026-12-08; the join 36da4bddd merged; one red of the merge awaits the chair: section 1 of LANDING 5)
+
 Base: `git rev-parse HEAD` at seating = ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 (the join `lane/fourth-join-2026-12-06`, JOINER 11 CLOSED). Branch `lane/site-page-landing-2026-12-08`.
 
 # SITE-PAGE LANDING: STATE
@@ -1188,3 +1190,63 @@ THE THREE READINGS:
 | (iii) the first four frames, drops a pass, middle run, no more than the reference's middle | tip middle 0.67 against base middle 1.00 | landing middle 0 against /terms' 0.33 and /pricing's 0 | PASS both |
 
 No reading failed: no ten-run sitting was owed. (The landing's raster a frame at 390 is high for a small count: its 33 frames carry the first tiles' paint of a 1.33-screen page.)
+
+### 5. THE PICTURES OUT: 9ad81c362
+
+`git rm -r` of this folder's `pictures/` (15 files: the README and fourteen pictures; the owner has them). `tools/pictures.mjs` stays.
+
+### THE READER'S TABLE (whole): every test whose text a seat of this lane edited
+
+Collected from the lane's own commits (`git log --first-parent --no-merges ea155aa2a..HEAD -- tests e2e`) and the merge's one edit. Every guarantee is word for word unchanged unless the row says RE-CAST.
+
+| Test, arm | Seat, step | Guarantee before | Guarantee after | Old | New |
+|---|---|---|---|---|---|
+| `tests/components/launchLock.libraryHeaderLanding.test.jsx`, closed describe, "LandingBelowFold: See Cartographer is disabled with the pill, and a click does not route" | LANDING 2, step 2 (RE-CAST, host moved) | "The pricing links are information, not purchases, and stay live." | the same words | `render(<LandingBelowFold isMobile={false} .../>)`, `getByText(landing.voice.pricingLink, { selector: 'button' })` | after `cleanup()`, `render(<HomeLanding isMobile={false} signedIn={false} .../>)`, the same query |
+| `tests/components/sellingDoors.test.jsx`, rows 40/41, "doors closed: marks at the waypoint, under the heading and on the closer line; See Cartographer withheld" | LANDING 3, step 3 (re-pointed) | the closer line wears one mark, after the sentence that sells the closed things | the same | `line.style.color` `rgb(217, 181, 102)` (`GOLD_B`, dark ground) | `rgb(92, 70, 27)` (`GOLD_TXT_PAINTED`, the plate is paper) |
+| `tests/design/deepCraftKillList.test.js`, the four ceilings | LANDING 3, step 3; LANDING 5, the merge | shrink-only, count equals ceiling | the same | borderRadius 82, boxShadow 59, rgbaLiterals 157, tintedCallouts 160 | 64, 48, 138, 158 (step 3); borderRadius 59 at the merge |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/home` registry row | LANDING 3, steps 4 and 6 | "each surface matches its registry row, and an owned surface may only shrink" | the same | `floored: 8, ruled: 4` | `ruled: 2` (step 4: the landing stopped drawing `StateBadge` and `Badge`), `floored: 7` (step 6: the scroll cue set at 14) |
+| `tests/copy/landingClaimsParity.test.js`, "the anon size ceiling is actually RENDERED in §01 Forge", first ANCHOR | LANDING 3, step 7 (re-pointed) | "§01 Forge did not render" | the same | `expect(html).toContain(landing.forge.h2)` | `expect(html.replace(/<[^>]+>/g, '')).toContain(landing.forge.h2)` |
+| `tests/ui/homeLanding.test.jsx`, "all five section headings render from the copy registry" | LANDING 3, step 7 (re-pointed) | the five headings render from the registry | the same | `screen.findByText(h2)` | `screen.findByRole('heading', { name: h2 })` |
+| `tests/copy/landingProseGrounding.test.js`, "the realm body narrates the advance timeline the fixture carries" | LANDING 3, the Realm's cut (RE-CAST, FOR THE OWNER'S SIGNING) | every beat the paragraph narrates is one the fixture carries | the same | five pairs, among them `['the split between the faiths', ...]` | four pairs: that pair retired with its words |
+| `tests/ui/homeLanding.test.jsx`, eight new describes (steps 2 to 7, the Realm's 61 words, ruling 4's tap target) | LANDING 2 and 3 (ADDED) | none | each its title | none | red on the base, green at the tip, each planted (their sections above) |
+| `tests/components/foundingWorlds.test.jsx`, "FoundingWorlds: the Visit face" (two arms) | LANDING 3, step 4 (ADDED) | none | /create keeps the gold Visit; the landing wears the plain face | none | as LANDING 3 |
+| `tests/components/welcomeFilmOnce.test.jsx` (new file, two arms) | LANDING 4, ruling 1 (ADDED) | none | (a) the element that prefetched leg 2 plays it; (b) the hold: without the prop a fresh element | none | (a) red on 6fbd84e61, green at the tip, plant red, sha256 equal on restore |
+
+THE FILM'S CURE (af0fc293a), for the reader (LANDING 4's figures; the merge touches neither `JourneyFilm.jsx` nor `WelcomeJourneyBackdrop.jsx`, so nothing was re-measured):
+
+| What | Before | After |
+|---|---|---|
+| What a visitor can tell | nothing (the film looks and starts the same) | nothing; about 39 MB downloaded over the whole walk at a desk instead of about 74 MB; the phone downloads no film, as before |
+| Film requests over the walk (1440, signed out, cold) | 33 on the lane at 6fbd84e61 (72,746 KB); 36 on the tip 6cea367ed (74,137 KB) | 18 (39,167 KB; the files 41,128 KB): three a leg, no leg fetched twice |
+| KB fetched a leg, legs 1 to 6 (tip, then cure) | 4,787 / 9,923 / 17,364 / 14,538 / 13,928 / 13,597 | 6,739 / 5,704 / 7,333 / 6,915 / 6,768 / 5,709 |
+| The screen at which each leg's first request starts | 2, 2, 3, 5, 6, 8 | 2, 2, 3, 5, 6, 8 (no leg later); before any scroll: none, both |
+| The guard (`welcomeFilmOnce`, arm a) | RED on the base 6fbd84e61 ("leg 2 was mounted afresh") | GREEN at the tip; PLANT `keepNextLeg={false}` on the backdrop: red; restored, sha256 equal (bb79460ab78df965) |
+| Where the old code still runs | | `JourneyFilmView` without `keepNextLeg` (default false): the clock-driven film of the generation and realm loading (`PipelineReveal`), two elements as before; arm (b) holds it |
+
+### FOR THE OWNER: THE LAST SECTION (every veto row and every figure that moved, old beside new)
+
+THE VETO ROWS (all wave 9):
+
+| Where a visitor sees it | Old | New | Seat |
+|---|---|---|---|
+| The first screen, desk and phone, after "Free. No account needed to forge your first town." | nothing | "Credit pricing", underlined, goes to Pricing (a NEW row: ruling 7) | LANDING 2 |
+| The voice stop (desk), beside "Narrate" | a "CREDIT PRICING" button | nothing | LANDING 2 |
+| The Realm's second paragraph | 83 words: "Then advance time. In its first week Cnocby turned to the faith of Vael, its patron creed after a long contest of devotion; by week three the village had gone onto a war footing, and soon the split between the faiths ended, leaving its sectarian memory behind; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause." | 61 words: "Then advance time. In its first week Cnocby turned to the faith of Vael; by week three the village had gone onto a war footing; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause." | LANDING 3 |
+
+THE FIGURES THAT MOVED:
+
+| Figure | Old | New |
+|---|---|---|
+| kill list borderRadius / boxShadow / rgbaLiterals / tintedCallouts | 82 / 59 / 157 / 160 | 64 / 48 / 138 / 158 (step 3); borderRadius 59 on the merge with the Guide's lowering |
+| `phoneChromeFloor` `/home` ruled / floored | 4 / 8 | 2 / 7 |
+| the entry chunk (first paint) | 490,216 B | 490,180 B; `index.html` 7,272 B and the blocking stylesheet 19,742 B unmoved |
+| the lazy `HomeLanding` chunk / `LandingBelowFold` chunk (LANDING 3) | 10,842 B / 28,430 B | 10,717 B / 28,331 B |
+| the lazy `JourneyFilm` chunk / `LandingBelowFold` (ruling 1) | 2,520 B / 28,331 B | 3,146 B / 28,346 B |
+| the film over a desk walk | 36 requests, 74,137 KB | 18 requests, 39,167 KB |
+| the landing's words at 1440 / at 390 (the proof tool, join beside merge) | 1,080 / 48 | 1,058 / 50 |
+| the landing's height at 1440 (the proof tool) | 9,074 px | 9,312 px |
+| the scroll proof at 1440, worst run: raster ms a frame; share dropped after the 4th frame | base 1.101; 0.41% | tip 1.026; 0.40% |
+
+FOR THE CHAIR, OPEN: `phoneChromeFloor.census` "the walk is live" reads 1,985 sub-floor sizes on the merge against its floor of 2,000 (the lane's tip 2,000, the join 2,005): the merge's own red, not moved by this seat (section 1 above).
+
+SITE-PAGE LANDING BUILT 9ad81c362
