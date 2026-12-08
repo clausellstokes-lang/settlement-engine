@@ -620,3 +620,34 @@ turn off under Do Not Track or an opt-out.
 ### Gates (CONFIRMED, by name): `tests/build/engineGenerateBodyCap.test.js` and `tests/edgeFunctions/verifyJwtPins.test.js`
 (the two that read `index.ts` as text) with `engineGenerateCallerBucket` and `engineGenerateRefusalLog`: 4 files, 24
 passed. A comment-only change: the Deno file is unaffected (40 of 40 at unit C).
+
+## ENGINE-CURE 4 — CLOSE: `ENGINE-CURE 4 STOP B` (A, C, D built; B1, B2 and part 2 left at the seat's context line)
+
+| Unit | State | Commit |
+|---|---|---|
+| A, a server failure and a thrown fetch say the re-roll's general failure | BUILT, CONFIRMED | 1050feee45 |
+| B, the refusals before the caller is identified | MEASURED; STOPPED (no sentence for an inactive account); RULED by the chair (above); NOT BUILT | |
+| C, a caller with no account is counted once (its own commit, strikable whole) | BUILT, CONFIRMED | 640430d22f |
+| D, the header names everything the function keeps or prints | BUILT, CONFIRMED; no test (none reads the header) | a13fed4da9 |
+| Part 2 (the lane's own gates, START-ENGINE-CURE-3) | NOT RUN at this tip | |
+
+C's READERS (by name; T-2): the 9 test files that load or read `engine-generate/index.ts`: 6 green; 3 red, 8 arms,
+`tests/build/engineServiceStoreParity.test.js` (4), `engineServiceCore.test.js` (1), `engineBundleReplay.test.js` (3):
+each compares the COMMITTED engine bundle with the in-process pipeline (the stale bundle W-138 records; the first
+was red 4 of 4 at 88d7ad9af4 by ENGINE-CURE 3). AT THIS SEAT'S BASE FOR C (1050feee45, a scratch worktree outside
+the tree): the same three files, the same 8 arms red, 4 passed (CONFIRMED). Not this unit's; no bundle rebuilt.
+
+WHAT A SUCCESSOR DOES NEXT (each a commit of its own, a push with STATE after each, the sha to the chair after B1
+and after B2):
+1. B1, by the ruling above. The roads that call the function: generate (`src/lib/generationClient.js ::
+   runRemoteGeneration` → `src/store/settlementGenerateAction.js`, the record at `engineRefusalOf(genErr)`, and
+   `src/components/HomeHero.jsx`'s catch, which prints `errors.forgeStart` unless `engineRefusalOf` names the
+   failure); regenSection (`settlementRegenAction.js :: remoteRegenPartsSaid` → `engineRefusal.js ::
+   sectionRerollRefusalOf`); derive (`src/store/settlementRederiveAction.js` and
+   `src/components/surveyor/ConstructionPanel.jsx`). Every road passes `src/lib/engineRemote.js :: postEngine`,
+   which already carries the body's marker as `serverError` on an `engine_refused` rejection. The eviction:
+   `src/store/authSlice.js :: evictSession` (dedupes; local sign-out; the banner `SessionEvictedBanner.jsx`).
+   The measure the chair added (an unsaved draft across `evictSession` and a new sign-in) comes first.
+   `tools/refusalsBeforeIdentity.measure.mjs` gives the base's table (command in its header).
+2. B2, by the ruling above, its three strings in a block of their own in `src/copy/en.js`.
+3. Part 2 of START-ENGINE-CURE-3 at the tip (the Deno file is at 40 of 40 at 640430d22f; part 2 re-runs it).
