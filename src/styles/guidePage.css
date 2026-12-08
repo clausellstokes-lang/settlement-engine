@@ -1,0 +1,63 @@
+/* src/styles/guidePage.css: the Guide's own rules (/about/guide, components/HowToUse.jsx), each under .sg and
+   under the grammar's law (tests/design/siteGrammarSheet.test.js reads this file: no corner, no shadow, no colour
+   that is not a house token, no !important, no text under the floors). SITE-PAGE GUIDE, the seventeenth chair's
+   rebuild (wave 4). Only what no device of src/styles/siteGrammar.css serves:
+     - the index's rows: a part's name and its one line (device 12's ruled list, the line beside the name);
+     - numbered steps: the prose's ordered list, a step's paragraphs inside its item;
+     - rows of a label and its line (the Reference's groups, the sample pantheon): a ruled list, label above
+       line on a phone. Kept as today's two spans, which the door tables' tests read;
+     - a rubric head over a hairline, where a left stripe stood (a system card, the sample pantheon).
+   Imported by HowToUse.jsx, so it arrives with the Guide's chunk only. */
+.sg .guide-index-head {
+  margin: 0 0 var(--space-2);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--oc-ink-strong);
+}
+.sg .guide-roll { max-width: var(--sg-read); }
+.sg .sg-roll.guide-roll li { display: block; }
+.sg .guide-roll a, .sg .guide-roll a:visited {   /* the row is the link: the name underlined, its line plain */
+  display: grid; grid-template-columns: 11rem 1fr; column-gap: var(--space-4);
+  text-decoration: none;
+}
+.sg .guide-roll a > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+@media (max-width: 600px) {
+  .sg .guide-roll a, .sg .guide-roll a:visited { grid-template-columns: 1fr; row-gap: var(--space-1); }
+}
+.sg .guide-steps { margin: 0 0 var(--space-4); padding-left: var(--space-6); }
+.sg .guide-steps > li { margin: var(--space-2) 0 0; }
+.sg .guide-steps > li:first-child { margin-top: 0; }
+.sg .guide-steps > li > p { margin: 0; }
+.sg .guide-steps > li > p + p { margin-top: var(--space-2); }
+.sg .guide-aside { font-style: italic; }
+.sg .guide-group { margin: 0 0 var(--space-6); }
+.sg .guide-rows { max-width: var(--sg-read); margin: 0 0 var(--space-4); }
+.sg .guide-rows > div {
+  display: grid; grid-template-columns: 10rem 1fr; column-gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--oc-ink-hairline);
+}
+.sg .guide-rows > div:first-child { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .guide-rows > div > span:first-child { font-weight: 700; color: var(--oc-ink-strong); }
+@media (max-width: 600px) {
+  .sg .guide-rows > div { grid-template-columns: 1fr; row-gap: var(--space-1); }
+}
+.sg .guide-rubric {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-3); padding: 0 0 var(--space-1);
+  border-bottom: 1px solid var(--oc-ink-hairline);
+  font-weight: 700; color: var(--oc-rubric);
+}
+.sg .guide-caps {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oc-rubric);
+}
+.sg .guide-block { margin: 0 0 var(--space-7); }
+.sg .sg-roll.guide-links { max-width: var(--sg-read); }
+.sg .sg-roll.guide-links li { display: block; }   /* the link and its line in one run of text, as before */
+.sg .guide-after { margin-left: var(--space-2); }
