@@ -25,6 +25,17 @@
  *   --bank <reason> --base <rev> --thing <id>
  *                              the same, for the fresh hits of ONE registered word only (a re-key by identity
  *                              and a narrowed implication are banked under their two reasons, W2-B-DECLARE F4)
+ *   --move <from> <to> --base <rev> [--twin <thing>]...
+ *                              (T-15 (c), 2026-12-08) carry arm-1 rows with their code from file <from> to file <to>.
+ *                              IT RAISES NOTHING: each stale row at <from> is written at <to> in its OWN register with
+ *                              its thing, reason, label and hash unchanged, and leaves <from>. It writes only when every
+ *                              fresh hit is at <to>, every stale row (of either register) at <from>, the fresh keys at
+ *                              <to> equal the moved rows' keys (thing, hash) and no strip is fresh or stale; and when,
+ *                              for every literal it moves, its occurrences in <from> and <to> now equal their
+ *                              occurrences in the two files at <rev> (a rise by occurrence is refused). A row at <from>
+ *                              that still covers a literal there stays; its twin is banked at <to> (same thing, reason,
+ *                              label and hash, same register) ONLY for a thing named by --twin. Otherwise exit 1,
+ *                              nothing written.
  *
  * Run from the tree root. Writes nothing in --check.
  */
@@ -188,7 +199,78 @@ if (mode === '--check' || mode === undefined) {
   reg.strips.sort((p, q) => stripKey(p[0], p[1]).localeCompare(stripKey(q[0], q[1])));
   write();
   console.log(`banked ${mine.length} strip sites of ${file} under '${reason}'`);
+} else if (mode === '--move') {
+  const at = args.indexOf('--move'); const from = args[at + 1]; const to = args[at + 2];
+  const base = args.indexOf('--base') >= 0 ? args[args.indexOf('--base') + 1] : '';
+  const twins = args.flatMap((a, i) => (a === '--twin' ? [args[i + 1]] : []));
+  if (!from || !to || from.startsWith('--') || to.startsWith('--') || from === to || !base || base.startsWith('--') || twins.some((t) => !t || t.startsWith('--'))) {
+    console.error('--move needs <from> <to> (two different files) and --base <rev>; each --twin needs a thing'); process.exit(2);
+  }
+  /** @type {string[]} */ const why = [];
+  const fileOf = (/** @type {string} */ k) => k.split('\t')[0];
+  const keyOf = (/** @type {string} */ thing, /** @type {string} */ hash) => `${thing}\t${hash}`;
+  if (stripFresh.length || stripStale.length) why.push(`${stripFresh.length} fresh and ${stripStale.length} stale strip site(s): a move carries arm-1 rows only`);
+  for (const h of fresh) if (h.file !== to) why.push(`a fresh hit outside ${to}: ${hitKey(h.file, h.thing, h.text)}`);
+  for (const k of [...stale, ...mainStale]) if (fileOf(k) !== from) why.push(`a stale row outside ${from}: ${k}`);
+  const staleSet = new Set([...stale, ...mainStale]);
+  /** @type {Map<string, { thing: string, text: string }>} */ const freshAtTo = new Map();
+  for (const h of fresh) if (h.file === to) freshAtTo.set(keyOf(h.thing, literalHash(h.text)), { thing: h.thing, text: h.text });
+  // each register's rows at <from>: a stale row moves; a live row whose thing is named by --twin, and whose key rises at
+  // <to>, is copied; every other row stays
+  /** @type {Set<string>} */ const covered = new Set();
+  /** @type {Set<string>} */ const twinned = new Set();
+  const plan = [[main, 'first'], [reg, 'widened']].map(([r, name]) => {
+    /** @type {any[]} */ const stay = []; /** @type {any[]} */ const atTo = []; let moved = 0; let copied = 0;
+    for (const row of r.arm1[from] || []) {
+      const keys = rowKeys(from, row);
+      const dead = keys.filter((k) => staleSet.has(k));
+      const ks = keys.map((k) => keyOf(row[0], k.split('\t')[2]));
+      if (dead.length && dead.length < keys.length) { why.push(`a ${name}-register row at ${from} is part stale (${row[0]}): a move carries whole rows`); stay.push(row); continue; }
+      if (dead.length) {
+        for (const k of ks) { if (!freshAtTo.has(k)) why.push(`a ${name}-register row falls at ${from} that does not rise at ${to}: ${k}`); covered.add(k); }
+        atTo.push(row); moved += 1; continue;
+      }
+      stay.push(row);
+      const rising = ks.filter((k) => freshAtTo.has(k));
+      if (!rising.length) continue;
+      if (!twins.includes(row[0])) { for (const k of rising) why.push(`a line rises at ${to} whose ${name}-register row still stands at ${from} (a twin no --twin names): ${k}`); continue; }
+      for (const k of rising) { covered.add(k); twinned.add(row[0]); }
+      atTo.push([...row]); copied += 1;
+    }
+    return { r, name, stay, atTo, moved, copied };
+  });
+  for (const k of freshAtTo.keys()) if (!covered.has(k) && !why.some((w) => w.endsWith(k))) why.push(`a line rises at ${to} that no row at ${from} banks: ${k}`);
+  for (const t of twins) if (!twinned.has(t)) why.push(`--twin '${t}' names no live row at ${from} whose line rises at ${to}`);
+  // occurrence for occurrence: every literal moved or twinned stands in <from> and <to> now exactly as often as at <rev>
+  const fold = (/** @type {string} */ x) => x.replace(/\\[nrt]/g, ' ').replace(/\\(.)/g, '$1').replace(/\s+/g, ' ');
+  const atRev = (/** @type {string} */ f) => { try { return execFileSync('git', ['show', `${base}:${f}`], { encoding: 'utf8', maxBuffer: 1 << 28 }); } catch { return ''; } };
+  const nowOf = (/** @type {string} */ f) => { try { return readFileSync(join(ROOT, f), 'utf8'); } catch { return ''; } };
+  const then = fold(atRev(from) + '\n' + atRev(to)); const now = fold(nowOf(from) + '\n' + nowOf(to));
+  const times = (/** @type {string} */ hay, /** @type {string} */ needle) => hay.split(needle).length - 1;
+  for (const k of covered) {
+    const lit = fold(freshAtTo.get(k)?.text || '').trim();
+    if (!lit) continue;
+    const a = times(then, lit); const b = times(now, lit);
+    if (a !== b) why.push(`a ${b > a ? 'rise' : 'fall'} by occurrence: ${JSON.stringify(lit.slice(0, 80))} stands ${b} time(s) in the two files, ${a} at ${base}`);
+  }
+  if (!covered.size && !why.length) why.push('nothing to move');
+  if (why.length) {
+    for (const w of why) console.error(`MOVE REFUSED: ${w}`);
+    console.error('REFUSED: a move carries rows, it never banks, drops or reclasses one; nothing written.');
+    process.exit(1);
+  }
+  const rowsOf = (/** @type {any} */ r) => Object.values(r.arm1).reduce((n, rows) => n + /** @type {any[]} */ (rows).length, 0);
+  for (const { r, name, stay, atTo, moved, copied } of plan) {
+    if (!moved && !copied) continue;
+    const before = rowsOf(r);
+    r.arm1[from] = stay; r.arm1[to] = [...(r.arm1[to] || []), ...atTo];
+    r.arm1 = Object.fromEntries(Object.keys(r.arm1).sort().map((f) => [f, r.arm1[f]]));
+    console.log(`${name} register: ${moved} row(s) moved, ${copied} twin(s) banked; rows ${before} -> ${rowsOf(r)}`);
+  }
+  if (plan[0].moved || plan[0].copied) writeMain();
+  if (plan[1].moved || plan[1].copied) write();
+  console.log(`moved from ${from} to ${to}: ${covered.size} key(s), each literal standing as often as at ${base}`);
 } else {
-  console.error('usage: --check | --shrink | --shrink-arm2 | --rekey-whole | --bank <reason> --base <rev> [--thing <id>] | --bank-strip <reason> <file> --base <rev>');
+  console.error('usage: --check | --shrink | --shrink-arm2 | --rekey-whole | --bank <reason> --base <rev> [--thing <id>] | --bank-strip <reason> <file> --base <rev> | --move <from> <to> --base <rev> [--twin <thing>]...');
   process.exit(2);
 }
