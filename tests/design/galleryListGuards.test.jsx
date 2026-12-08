@@ -17,6 +17,9 @@
  * 3. THE BEHAVIOUR: for a fixed set of choices the page asks the server the same question (every RPC name and its
  *    arguments, in order) and leaves the address as it was, equal to the record made at the base by execution
  *    (`galleryListGuards.base.json`; `GALLERY_GUARD_RECORD=1` rewrites it, at the base only).
+ * 4. THE GROUND: in the real VIEW_GROUNDS (no seam), the list alone stands on the wash; every other page of the
+ *    view (a hub, a frame, the players' link) resolves field for field as on the base (`viewPages.today.json`).
+ *    RED while the view was listed whole (the TEMPORARY entry of f80dcc145).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,6 +55,8 @@ vi.mock('../../src/store/index.js', () => ({
 vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: () => <div data-testid="public-dossier" /> }));
 
 import GalleryPage from '../../src/components/GalleryPage.jsx';
+import { resolveLocation } from '../../src/lib/routes.js';
+import { resolveViewBackground, viewPage } from '../../src/config/pageBackgrounds.js';
 
 // The ceiling (arm 1). Lowered, never raised: equal to the figure the page shows.
 const CEILING = { desk: 0, phone: 0 };
@@ -167,6 +172,36 @@ describe('THE BEHAVIOUR: the same choices ask the server the same question and l
       }
       const base = JSON.parse(fs.readFileSync(RECORD, 'utf8'));
       expect(got).toEqual(base[key]);
+    });
+  }
+});
+
+describe("THE GROUND: only the list stands on the wash; every other page of the view keeps today's ground", () => {
+  const FIELDS = ['url', 'href', 'type', 'isFlow', 'clean', 'paintedBelowHeader', 'scrimProfile', 'ground', 'washName', 'width'];
+  const TODAY = JSON.parse(fs.readFileSync(path.join(path.dirname(RECORD), '../config/viewPages.today.json'), 'utf8'));
+  const argsOf = (key) => {
+    const address = key.slice(0, key.lastIndexOf(' '));
+    const [mode, settled] = key.slice(key.lastIndexOf(' ') + 1).split('/');
+    const { view, params } = resolveLocation(address);
+    const search = address.includes('?') ? address.slice(address.indexOf('?')) : '';
+    return { view, params, search, wizardMode: mode === 'null' ? null : mode, settlement: settled === 'true' };
+  };
+  const keys = Object.keys(TODAY).filter((k) => argsOf(k).view === 'gallery');
+  const others = keys.filter((k) => viewPage(argsOf(k)) !== 'list');
+
+  test('the table holds the list, a hub and a frame of the view', () => {
+    const pages = new Set(keys.map((k) => viewPage(argsOf(k))));
+    expect([...pages].sort()).toEqual(['frame', 'hub', 'list']);
+  });
+  test('the list: the wash named gallery on the working sheet, over the base painting', () => {
+    const r = resolveViewBackground(argsOf('/gallery null/false'));
+    expect([r.ground, r.washName, r.width]).toEqual(['wash', 'gallery', 'working']);
+    expect(FIELDS.slice(0, 7).map((f) => r[f])).toEqual(TODAY['/gallery null/false'].slice(0, 7));
+  });
+  for (const key of others) {
+    test(`${viewPage(argsOf(key))} ${key}: today's ground, field for field`, () => {
+      const r = resolveViewBackground(argsOf(key));
+      expect(FIELDS.map((f) => r[f])).toEqual(TODAY[key]);
     });
   }
 });

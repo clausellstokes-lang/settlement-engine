@@ -196,9 +196,8 @@ export const VIEW_GROUNDS = Object.freeze({
   privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
   'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
   roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
-  // TEMPORARY (SITE-PAGE GALLERY 2, the chair's ruling Q1): the view listed WHOLE for the list's pictures until the
-  // join holds the per-page form; then `gallery: { pages: { list: { wash: 'gallery', width: 'working' } } }`.
-  gallery: Object.freeze({ wash: 'gallery', width: 'working' }),
+  // The Gallery's list alone (SITE-PAGE GALLERY 3): a hub and a frame keep today's ground.
+  gallery: Object.freeze({ pages: Object.freeze({ list: Object.freeze({ wash: 'gallery', width: 'working' }) }) }),
 });
 
 const DEFAULT_BG = 'create';
