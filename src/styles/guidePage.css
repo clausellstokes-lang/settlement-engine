@@ -17,13 +17,13 @@
 }
 .sg .guide-roll { max-width: var(--sg-read); }
 .sg .sg-roll.guide-roll li { display: block; }
-.sg .guide-roll a, .sg .guide-roll a:visited {   /* the row is the link: the name underlined, its line plain */
+.sg .sg-roll.guide-roll a, .sg .sg-roll.guide-roll a:visited {   /* the row is the link: the name underlined, its line plain (outranks the grammar's link rule) */
   display: grid; grid-template-columns: 11rem 1fr; column-gap: var(--space-4);
   text-decoration: none;
 }
-.sg .guide-roll a > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.sg .sg-roll.guide-roll a > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 @media (max-width: 600px) {
-  .sg .guide-roll a, .sg .guide-roll a:visited { grid-template-columns: 1fr; row-gap: var(--space-1); }
+  .sg .sg-roll.guide-roll a, .sg .sg-roll.guide-roll a:visited { grid-template-columns: 1fr; row-gap: var(--space-1); }
 }
 .sg .guide-steps { margin: 0 0 var(--space-4); padding-left: var(--space-6); }
 .sg .guide-steps > li { margin: var(--space-2) 0 0; }
