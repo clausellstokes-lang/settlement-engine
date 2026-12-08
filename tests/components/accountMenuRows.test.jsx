@@ -164,7 +164,7 @@ describe('(c) the credits row', () => {
     fireEvent.click(plate);
     const credits = screen.getByRole('menuitem', { name: 'Manage subscription & credits, 1 credit remaining' });
     expect(credits.textContent).toContain('1 credit');
-    expect(credits.textContent).not.toContain('1 credits');
+    expectAbsentWithAnchor(credits.textContent, '1 credits', '1 credit', 'RULED-9 AM6: the row prints its balance, in the singular');
   });
 });
 
