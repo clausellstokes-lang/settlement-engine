@@ -45,7 +45,7 @@ export function VoicedConceptIntro() {
         <strong style={{ color: GOLD }}>Constraint</strong> is the whole method. You do not describe the town you
         want; you set the bounds of the town that can exist. A slider, a stress, a forced institution, the terrain at
         its gates, the temper of its neighbours: each is a wall. The settlement that emerges is the only one
-        that can stand inside all of them at once. That is a different act from rolling dice, prompting for prose, or
+        that can stand inside all of them at once. That is a different act from rolling dice or
         choosing from a list.
       </p>
       <p style={{ fontSize: FS.sm, color: swatch['#C8B098'], lineHeight: 1.7, margin: '0 0 8px' }}>
@@ -55,8 +55,7 @@ export function VoicedConceptIntro() {
         invented apart from the others.
       </p>
       <p style={{ fontSize: FS.sm, color: swatch['#C8B098'], lineHeight: 1.7, margin: '0 0 8px' }}>
-        <strong style={{ color: GOLD }}>The Narrative Refinement Layer</strong> waits under a single button. The town
-        itself is simulated, never written; but when you want table-ready prose, the layer gathers the whole simulated
+        <strong style={{ color: GOLD }}>The Narrative Refinement Layer</strong> waits under a single button. When you want table-ready prose, the layer gathers the whole simulated
         state (the power tensions, the strain on the purse, the character earned by its history, the texture
         of a working day) into one voice that says only what the engine already holds. It dresses the truth; it
         never replaces it.

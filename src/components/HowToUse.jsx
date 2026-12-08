@@ -219,7 +219,7 @@ function QuickStart() {
         what you want. You constrain what's possible. Sliders, stress conditions, forced institutions,
         terrain, neighbour relationships: each is a constraint. The settlement that comes out is the only
         coherent settlement that satisfies all your constraints simultaneously. That's meaningfully different
-        from rolling tables, natural language prompting, or selecting from a list.
+        from rolling tables or selecting from a list.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         <strong style={{ color:GOLD }}>Coherence</strong> follows from constraint. A struggling frontier town
@@ -228,8 +228,7 @@ function QuickStart() {
         constraint set, not generated independently.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        <strong style={{ color:GOLD }}>Narrative Refinement Layer</strong> is built in. The settlement
-        itself is simulated, not AI-generated. But you can optionally refine the simulator's output
+        <strong style={{ color:GOLD }}>Narrative Refinement Layer</strong> is built in. You can optionally refine the simulator's output
         into table-ready prose. Hit the purple button in any saved settlement and the layer
         synthesizes the full settlement state into narrative. Power tensions, economic pressures,
         historical character, and daily texture become a coherent voice grounded in what was
