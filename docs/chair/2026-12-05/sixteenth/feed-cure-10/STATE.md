@@ -22,7 +22,7 @@ CONFIRMED = executed in this seat.
 | the one red | `presumedThings.walker` ARM 1, one fresh hit: `src/components/generate/PlaceInRegionCard.jsx :: house: library`, the join's own file (its last change is the join's, not this lane's), as FEED-CURE 8 and 9 found. On the join alone at the same sha, the same two files run: the same hit red, and arm (f) red (by ruling); so the merge adds no red and cures (f) (CONFIRMED) |
 | the scratch | removed after; the checkout's `git status` clean |
 
-## UNIT 7a: NOT STARTED (A MISMATCH, SENT TO THE CHAIR)
+## UNIT 7a: NOT STARTED (A MISMATCH, SENT TO THE CHAIR; RULED: NOT THIS LANE'S)
 
 The number rule the unit cures lives on another lane only. Measured (`git merge-base --is-ancestor`, `git grep`): the commit
 that brings it (unit 6a of the figures lane) is an ancestor of `origin/lane/figures-2026-12-05` alone; it is NOT in this
@@ -32,3 +32,14 @@ the rule could be kept from descending into the list, and unit 7b's arm (the rul
 form. The veiled road's half may stand on this base too (read, not executed: the veiled projection clones the record and no
 step of it strips the owner-only list), but the unit is one
 unit; building half of it, or merging another lane into this one, is not this seat's to decide.
+
+## UNITS 7a TO 7d ARE NOT THIS LANE'S (the chair's ruling T-40, received 19:20 UTC)
+
+Units 7a to 7d cure a unit of the figures lane, and that unit is on the figures lane's tree alone, never on this one; they go
+to a seat of that lane, on the tree that holds it, where the reader's counts were taken. This lane does not merge the
+figures lane and builds neither half of 7a here (on this tree neither red arm can be red). The chair accepted the pre-check
+above as reported. This lane's own list is done: part 1 (a) by FEED-CURE 8, (b) and (c) by FEED-CURE 9; H4 closed as all
+named limit; S and W built by FEED-CURE 8; arm (v) and plants #194 to #211 in the sweep by FEED-CURE 9; the pre-check on
+the join's tip by this seat. No source under `src` changed in this seat; its one file is this STATE.
+
+## CLOSE: FEED-CURE 10 BUILT (the pre-check; this lane's list done)
