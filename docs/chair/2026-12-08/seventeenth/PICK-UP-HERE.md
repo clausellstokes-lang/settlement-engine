@@ -56,6 +56,17 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (T-13 and after; the table above is t
 - DOORS 18, a small seat for the walkers' debts of two closed lanes (T-17): `prompts/START-DOORS-18.txt`, on
   `lane/doors-debts-2026-12-08` from 21297794ce; joins as D-debts.
 - THE CHAIR'S PRIVATE HAND-OVER has begun (part 18a). It is not in any branch: the owner keeps it.
+- THE JOIN is at 318729abca since 16:39 UTC: D-cures (a3e45a3512, T-23) and the three lanes of wave 0 merged. NEXT:
+  D-doors at 36462b8f00; THEN THE SHA THE THREE WORDS BUILDERS ARE CUT FROM; then D-debts; then the one set of runs.
+- DOORS 14 CLOSED `DOORS 14 BUILT` at 1e3593a5bb (STATE 36462b8f00), accepted (T-23). ENGINE-CURE 3's last part
+  accepted at 37afa81694 (T-23): nothing is left on that lane but its join step.
+- SEATED SINCE THE FIRST NINE (children of the chair's session, as they were): DOORS 18 at 16:35 UTC; REBUILD-GUARD 1
+  and SITE-WORDS 11 at 16:40 UTC, both from the join at 318729abca (T-24). Their sessions are in the table below.
+- VEIL-FIND 1 (T-24): a finder for the server lane's units H, I and J, by measure, since the private file has not
+  come. `prompts/START-VEIL-FIND-1.txt`, on `lane/veil-find-2026-12-08` from the server lane's tip. Its finds reach
+  the chair by message only and go into the chair's private hand-over, never into a pushed file.
+- THE SIXTEENTH CHAIR'S SESSIONS ARE NOT REACHABLE from this account (T-24): its private file comes from the owner or
+  not at all.
 - STILL TO WRITE of the second wave: the reader of 217 whole. The feed's reader's brief is written
   (`prompts/START-READER-CLOSE-19.txt`), seated after FEED-CURE 8 closes, on a scratch merge of the join with the feed.
 
@@ -77,6 +88,9 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SERVER-VEIL 9 | session_019yED1R8yxUWGS3tYjf2fgi |
 | READER CLOSE 18 | session_019yED1SfzYFVzpTVjtHJoos |
 | SITE-WORDS 10 | session_019yED1Poty8L82cajDdue58 |
+| DOORS 18 | session_019yED1QtYYmf23C8ug98y9w |
+| REBUILD-GUARD 1 | session_019yED1PZ7y4k8diuJYatHQm |
+| SITE-WORDS 11 | session_019yED1PihfzyBVMUzAyRGMh |
 
 ### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
 

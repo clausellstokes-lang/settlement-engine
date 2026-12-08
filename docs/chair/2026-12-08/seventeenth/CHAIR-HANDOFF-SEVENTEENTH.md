@@ -422,3 +422,66 @@ otherwise.
     `-b-`, `-c-`, seated when the joiner sends the sha that holds wave 0's three merges.
   - DOORS 18 (T-17) was seated at 16:35 UTC from the join's tip, on `lane/doors-debts-2026-12-08`.
 
+- **T-23 THE CHECK-IN OF 16:31 UTC AND FOUR REPORTS RULED (written 16:37 UTC).**
+  - DOORS 14 CLOSED `DOORS 14 BUILT` at 1e3593a5bb (its STATE commit 36462b8f00), ACCEPTED. The chair read its product
+    change whole: the take-down imports `unshareMap` when a removal is first confirmed, inside the handler's own try,
+    so a failed import says the existing failure sentence (T-14); the door's panel takes its corner from the theme's
+    small radius token in its own stylesheet; the door walker's mount table is one plain test (T-17). Part 1 is one
+    spec-side helper (`e2e/support/openDoors.js`) and nothing under `src`. ITS THREE QUESTIONS, RULED: (1) the
+    pinned-footer spec's `/realm` row measures the door's page, which is what this release ships at that address: it
+    stays; the Realm itself is measured when its door reopens. (2) THE CORNER IS ACCEPTED AS BUILT, and said plainly:
+    T-4 (c) told the seat to keep the look the owner accepted (W-140) and to use the theme's token if the kill list
+    did not count it; the panel therefore keeps a 4 px corner where the kill list, which reads the components' scripts,
+    does not read, and the stored 82 did not move. FOR THE OWNER AT HIS VIEWING: whether the door's panel is squared
+    with the rest of the rebuilt site. (3) Four commits, one a part and T-17's own: accepted.
+    FOR HIS SIZES LIST: first paint +152 bytes raw, +23 gzip, +17 Brotli on 5a376f3c1; beyond first paint 424,429 bytes
+    less raw (the Account page no longer loads the gallery's reading code).
+  - THE JOIN'S FOURTH DOORS MERGE ACCEPTED (a3e45a3512, D-cures; STATE at d455697c1a): one conflict, the manifest, both
+    rows kept. IT SHOWED ONE RED THAT NEITHER LANE'S TIP SHOWS: the guide lane's test
+    (`tests/components/doorsGuideLivingWorld.test.jsx`, lines 61 and 66) pins the mark's golds as they were before the
+    selling lane re-coloured the mark for contrast. Sent to DOORS 18 as its part 3: the test asserts the mark's colour
+    by the mark's own constant, not by a retyped value; a plant; it comes back inside D-debts.
+  - THE ORDER THE JOINER HOLDS NOW: S-0a, S-0b, S-0c (wave 0, in hand), then D-doors at 36462b8f00, THEN THE SHA THE
+    WORDS BUILDERS ARE CUT FROM, then D-debts, then the one set of runs.
+  - THREE REDS THAT STAND ON THE JOIN'S OWN BASE, read by the joiner by name, RULED BY OWNER: `landingProseGrounding`
+    (red since the third join re-derived the landing's fixture at 64fcebd4dc: the realm body names a beat the fixture
+    no longer holds) goes to WORDS-BUILD A as a row of its own, old beside new for the owner; `voiceMechanics` (two
+    exclamation marks in `CampaignStatePanel.jsx` since step 12) goes to WORDS-BUILD C the same way; `docCounts`
+    (ARCHITECTURE.md's count of migrations, 215 against 217) is cured once, at the final tree, by the joiner. A fourth,
+    `tests/build/engineServiceStoreParity.test.js`, is the stale engine bundle (W-138) and is the final tree's too.
+  - ENGINE-CURE 3's PART 4 ACCEPTED at 37afa81694: the check sits in the transport (`src/lib/engineRemote.js ::
+    runRemoteRegenSection`), beside its own check that the reply carries parts, presence and type in one test; seven
+    arms; two plants (E-26, E-27). Nothing is left on that lane but its join step.
+  - THE SWEEP: SERVER-VEIL 9 is in a long run (174 hash jobs; it reported 36 done and none failed at 16:35 UTC, and
+    waits on its own monitor). READER CLOSE 18 and FEED-CURE 8 are working. DOORS 18 was seated at 16:35 UTC
+    (session_019yED1QtYYmf23C8ug98y9w). A NOTE FOR A LATER CHAIR: do not read a seat's "result" events to learn its
+    state; they are very large. Its session's summary and its branch say enough.
+
+- **T-24 TWO REBUILD LANES SEATED; THE DEBTS SEAT'S SURPRISE RULED; THE THREE BLOCKED UNITS GET A FINDER (written 16:44 UTC).**
+  - REBUILD-GUARD 1 SEATED at 16:40 UTC (session_019yED1PZ7y4k8diuJYatHQm) on `lane/rebuild-guard-2026-12-08`, and
+    SITE-WORDS 11 SEATED at 16:40 UTC (session_019yED1PihfzyBVMUzAyRGMh) on `lane/site-words-11-2026-12-08`, both from
+    the join at 318729abca, which holds the three lanes of wave 0. The guard was asked for one early line when its tool
+    is still across two runs and pushed, because other lanes run it base beside tip.
+  - THE JOIN is at 318729abca since 16:39 UTC: S-0a, S-0b and S-0c merged; the joiner's report of the three is to come.
+    D-doors (36462b8f00) is next.
+  - DOORS 18's SURPRISE, RULED (16:40 UTC). The anchor walker holds a frozen row of 4 for the deity panel's test; the
+    file reads 5; only its line 221 is the draw lane's. To cure all five would put the file under its row and red the
+    walker's honesty arm, whose cure is the lowering of the row in the walker's own list, a file that is not this
+    seat's. RULED AS THE SEAT CALLED IT: line 221 only; the file sits at its row; eleven sites are cured, not fifteen;
+    the four older lines are banked debt, named in its STATE; the same rule for any other of its files that carries a
+    frozen row. THE CHAIR'S ERROR, CORRECTED: T-17 and the start file counted fifteen from the walker's printed lines;
+    the walker's arithmetic is against its frozen rows.
+  - THE SIXTEENTH CHAIR'S SESSIONS CANNOT BE READ FROM THIS ACCOUNT (tried between 16:42 and 16:45 UTC: its session is not found
+    here). Its private file can come only from the owner: it is the file that chair sent him in its own chat.
+  - THE SERVER LANE'S UNITS H, I AND J GET A FINDER. W-124 and W-130 state the three guarantees in public and keep the
+    places by message. VEIL-FIND 1 (`prompts/START-VEIL-FIND-1.txt`), a reader at the readers' setting, on
+    `lane/veil-find-2026-12-08` cut from the server lane's tip, finds the places again by measure and tells the chair
+    by message only. IT PUSHES ONLY A STATE THAT NAMES NO PLACE, and its tools stay in its scratch: COMMON-SEVENTEENTH
+    point 3 is set aside for this one seat, because here the tool is the recipe and the repository is public. The
+    chair rules each find; the builder is the server lane's seat, by message; the reader of 217 whole reads after.
+    WHEN THE PRIVATE FILE COMES, its parts for W-124 and W-130 are set beside what the finder found, and any
+    difference is ruled. It is seated when this record has landed.
+  - NOT RE-DERIVED BY ANY SEAT, STILL WAITING FOR THE FILE: the figures reader's first reading and the chair's question
+    to it; the engine cure's part D; the feed's nuance of H4 (FEED-CURE 8's own measure of H4 may settle it: ruled at
+    its close); the rows of the words tables ruled by message; the two census rows held back.
+
