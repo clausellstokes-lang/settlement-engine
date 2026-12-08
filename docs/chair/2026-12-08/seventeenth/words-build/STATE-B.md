@@ -91,19 +91,25 @@ The sign-in family's rows are in `parts/SIGNIN.md`; About's and the Guide's in `
 Apostrophes: the Hall's lines use the Hall's own curly apostrophe (HC2), as its other lines do; the legal lines keep the
 ruled straight one ("plan's", "tier's").
 
-## STOPPED, WAITING ON THE CHAIR (sent at once)
+## T-31 (the chair's ruling on the presumed-things walker), BUILT
 
-THE PRESUMED-THINGS WALKER AND RULED WORDS. Its widened register keys each banked literal by the hash of its whole
-text and moves only by its door (`scripts/presumed-things-door.mjs`), which banks no line that did not stand at the
-widening's base. A ruled rewording of a banked line therefore leaves a stale row and a fresh hit; and the decided verb
-"forge" reads as a smithy (thing "smith"). NOT BUILT on it: About RULED-2 B2-6, M2, M5, M8, RULED-4 C1; the Guide
-RULED-2 P1s1, P1s2, P1s3, P2t, RULED-3 PT3, RF16; RULED-10 P2p, RF6, A22, LW3. BUILT AND RED on it: Privacy RULED-5 P12
-(the walker shows its fresh hit and the stale row 0542a2e18869fdbc; this seat had re-keyed the row by hand and undid
-it, bc2304b1df). The retired Bounty page's row (famine, d858d50a2e21a144) is stale and goes by the door's `--shrink`
-once the chair rules (the shrink removes every stale row at once, the Privacy row with it).
-THE STYLE LAW: RULED-3 SY7's ruled words hold "the record", which the style law strikes in `en.js` (1 to 2): NOT BUILT.
-N2 (RULED-10, the Guide's copy) is pinned word for word to the share panel (A's file) by `aboutCurrent.test.jsx`:
-it moves when A's copy moves.
+`parts/T31.md` holds every row and the register's table. Built 16 (About B2-6, M2, M5, M8, C1; Guide P1s1, P1s3, P2t,
+RF16, P2p, RF6, PT3, LW3, SY7 as amended by T-31; Roadmap A22); B5 STANDING (built with the Guide, a0f470717c); STOP 1:
+Guide P1s2, case (iv) (the ruled words add fresh hits famine and plague; the old line named them inside parentheses,
+which the walker does not read): old words kept, FOR THE CHAIR. Register: the door's `--shrink` took 17 stale rows; the
+three reasons appended; 19 rows by hand (case i 14, case ii 1, case iii 4); three case (i) rows leave with no
+successor (About's mill M2, LivingWorldTab's temple PT3, the Bounty's famine). The walker at the tip: only the join's
+own `PlaceInRegionCard.jsx` row red.
+N2 (Guide): moved to A by the chair, with its pin; its sentence in `HowToUse.jsx` is left as it stands.
+T5 ("About") is this lane's (WORDS-BUILD C returned it to the base line).
+
+## LEFT FOR A SUCCESSOR, BY ID ALONE
+
+The Privacy page's rows ruled by message: BM1, BM2 with BM10, BM3, BM4, BM5, BM6, BM7, BM8, BM9 (RULED-5 section 4).
+This seat's context was over the chair's 200,000 line when they reached it; the successor gets the sentences from the
+chair. REBUILD-GUARD 1 pushed `lane/rebuild-guard-2026-12-08` (1e343d9f76) but it has not joined and its sha did not
+reach this seat by message: its legal pin and proof tool are not merged here; the legal commit's sentences are listed
+above so that it can re-pin.
 
 ## MOVED (the old no longer stands; not built on a guess)
 
@@ -154,10 +160,15 @@ THE RETIRED PAGES, for his veto: `/covenant` lands on the Privacy page, `/bounty
 - `docCounts` (215 against 217): red at base, the joiner's at the final tree (T-23); seen by the sign-in seat.
 - `tests/lint/presumedThings.walker.test.js`: 1 red at base and at tip, the same (`PlaceInRegionCard.jsx` "No campaigns yet. Create one in the Library, then return here." has no row; not this seat's file).
 
-## Next step
+## Next step (superseded: see the close)
 
-Wait for the chair's ruling on the presumed-things walker (and the style law for SY7). Then: build the held rows in
+Was: wait for the chair's ruling on the presumed-things walker (and the style law for SY7). Then: build the held rows in
 their ruled forms (About B2-6, M2, M5, M8, C1; Guide P1s1, P1s2, P1s3, P2t, PT3, RF16, SY7; RULED-10 P2p, RF6, A22,
 LW3), run the door's `--shrink` for the Bounty's and Privacy's stale rows as ruled, run the proof tool if REBUILD-GUARD
 1 has pushed it (it had not at 17:55 UTC: `git ls-remote origin 'lane/rebuild-guard*'` was empty), merge the join's
 tip again, and close `WORDS-BUILD B BUILT <sha>`. Resume: read this file, `ROWS-B.tsv`, `parts/*.md`.
+
+## CLOSE
+
+WORDS-BUILD B BUILT at the commit that carries this line (its subject begins with the closing word). The join's tip
+1aeee92d6a is merged. Left: the BM rows (a successor), P1s2 (the chair), the owner's signings and lists above.
