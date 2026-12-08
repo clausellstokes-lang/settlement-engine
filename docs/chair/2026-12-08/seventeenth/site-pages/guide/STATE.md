@@ -1,4 +1,4 @@
-SITE-PAGE GUIDE 4 AT b751bc6e8eea3dcab6fc5b54498608bb7e3a7e36 (`git rev-parse HEAD` at its start); unit (a) done, the join merged at 36a4c7d82; (b) to (d) follow.
+SITE-PAGE GUIDE 4 AT b751bc6e8eea3dcab6fc5b54498608bb7e3a7e36 (`git rev-parse HEAD` at its start); units (a) and (b) done, the join merged at 36a4c7d82; (c) and (d) follow.
 
 # SITE-PAGE GUIDE: STATE
 
@@ -481,3 +481,40 @@ GUIDE 3's STOP (a) is answered by this ruling and closed.
 Auto-merged without conflict: `HowToUse.jsx`, `deepCraftKillList.test.js` (this lane's borderRadius 82 -> 77 beside
 the join's rgbaLiterals 158 -> 157), `siteGrammarSheet.test.js`. Before the commit: `aboutSplit`, `washOutlines`,
 `washWrapper`, `viewPages`, `deepCraftKillList`, `guideGrammar` by name through gate-tail: 6 files, 350 tests, exit 0.
+
+## (b) ON THE MERGED TREE (CONFIRMED, this seat's container, 2026-12-08 21:59 to 22:10 UTC, tree cdc3b918e)
+
+THE GATES BY NAME: `tools/gates.txt`'s 43 files (the lane's guards and every pin part 0 (d) names; it holds the
+ground's `washOutlines` and the wash wrapper test) + `guideGrammar` + `viewPages`: 45 files, each through
+`sh scripts/gate-tail.sh npx vitest run <file>` to its own file. 38 green, 7 red. Each red was run again by name on a
+`git archive` of the join's tip 741fe2e3c: the same 7 files red, the same 20 failing tests by name, the same counts.
+THEY ARE THE JOIN'S, named here and not cured:
+
+| file | merged tree | join's tip |
+|---|---|---|
+| `tests/lint/mutationCoverageManifest.test.js` | 1 failed, 9 passed | 1 failed, 9 passed |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | 1 failed, 8 passed | 1 failed, 8 passed |
+| `tests/lint/proseNumerics.test.js` | 1 failed, 28 passed | 1 failed, 28 passed |
+| `tests/lint/sourceCitationIntegrity.walker.test.js` | 1 failed, 17 passed | 1 failed, 17 passed |
+| `tests/lint/sovereigntyLightingContract.walker.test.js` | 1 failed, 33 passed | 1 failed, 33 passed |
+| `tests/lint/observedShapeReaders.walker.test.js` | 2 failed, 45 passed | 2 failed, 45 passed |
+| `tests/property/dossierProseManifest.test.js` | 3 failed, 17 passed | 3 failed, 17 passed |
+
+No offender row of these seven names a file of this lane, except `sourceCitationIntegrity`'s stale line citations in
+an eleventh-chair register (`docs/chair/2026-11-27/eleventh/...`) (11 cite `AppViews.jsx:46`, 1 cites `HowToUse.jsx:73-81`): the
+same 12 rows on the join's tip, which carries three more (`HowToUse` cited at AppViews.jsx:46).
+
+THE PROOF TOOL (`rebuild-guard/tools/proofPages.mjs`, `build` on `git archive`s of the join's tip 741fe2e3c and of
+the merged tree cdc3b918e; `take --only guide,create,compendium-entry,public-frame,pricing,terms`; `compare` join
+beside merge): 12 page-widths, 2 differ, both the Guide's.
+
+| page @ width | pixels changed | text | page words join -> merge |
+|---|---|---|---|
+| create, compendium-entry, public-frame, pricing, terms @ 1440 and @ 390 (10) | 0 (equal to the pixel) | equal | equal |
+| guide @ 1440 | 89.3% (height 4,801 -> 11,495) | -51 +27 lines | 2,194 -> 2,412 |
+| guide @ 390 | 99.5% (height 10,255 -> 15,039) | -51 +27 lines | 2,194 -> 2,412 |
+
+The Guide's text differs by the ruled differences alone, the same lines at both widths: "In this guide" added; the
+20 digit lines gone (the step digits, now the ordered lists' markers); the six carets gone; the six questions from
+capitals to sentence case, no word changed; the six answers printed; 19 blank lines out, 14 in. (The join itself
+moved the Guide by -4 words against the base 954738e697, 2,198 -> 2,194, and 24 px at 390; the merge carries it.)
