@@ -16,7 +16,8 @@
  * RUN (serves the folder itself; nothing is written but the JSON):
  *   node fieldTable.mjs --dist <built dist folder> --out <file.json> [--width 1440] [--port 4191]
  *   (a configured build: proofPages.mjs build writes one at <work>/configured)
- * Compare two runs: node fieldTable.mjs --compare a.json b.json   (exit 0 equal, 1 not; prints the first diff)
+ * Compare two runs: node fieldTable.mjs --compare a.json b.json [--common]   (exit 0 equal, 1 not; prints the first diff;
+ *   the focus mark is not compared: it is the one ruled change; --common compares a table without `presses` on what both hold)
  */
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -32,6 +33,12 @@ const opt = (k, d) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i
 if (args[0] === '--compare') {
   const a = JSON.parse(readFileSync(args[1], 'utf8')); const b = JSON.parse(readFileSync(args[2], 'utf8'));
   delete a.meta; delete b.meta;
+  // THE FOCUS MARK IS THE ONE RULED CHANGE (the chair, 2026-12-08: the grammar's field ring, the house ring with a
+  // 2 px offset): it is recorded but not compared. With --common, a run without `presses` (the
+  // predecessor's stored table) is compared on what both hold.
+  const strip = (o) => JSON.parse(JSON.stringify(o, (k, v) => (k === 'focus' ? undefined : v)));
+  if (args.includes('--common')) { if (!a.presses) delete b.presses; if (!b.presses) delete a.presses; }
+  Object.assign(a, strip(a)); Object.assign(b, strip(b));
   const sa = JSON.stringify(a, null, 1).split('\n'); const sb = JSON.stringify(b, null, 1).split('\n');
   for (let i = 0; i < Math.max(sa.length, sb.length); i++) {
     if (sa[i] !== sb[i]) { console.log(`DIFFER at line ${i + 1}:\n- ${sa[i]}\n+ ${sb[i]}`); process.exit(1); }
@@ -238,6 +245,41 @@ for (const q of ['', '?next=%2Faccount']) {
   await context.close();
 }
 result.signinLeads = leads;
+
+// EVERY PRESS, ON EVERY PAGE AND IN THE MODAL (SITE-PAGE SIGNIN 2, letter (a)): each button and link of the region,
+// in page order, pressed once in a fresh visit with every email field holding a fixed address and every password
+// field a fixed word; what leaves the machine (method, host, path, query keys, body keys: never a value), the notes
+// the region then holds, where the page stands, and the kinds of the region's fields after the press.
+const presses = {};
+for (const pg of PAGES) {
+  const list = [];
+  for (let i = 0; i < 40; i++) {
+    caught.length = 0;
+    const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, reducedMotion: 'reduce' });
+    await wire(context, REFUSE);
+    const page = await context.newPage();
+    await page.goto(base + pg.path); await settle(page);
+    let region = 'main#main-content';
+    if (pg.modal) { await page.getByRole('button', { name: /^Sign[\s-]?In$/i }).first().click({ timeout: 8000 }); region = '[role=dialog]'; await settle(page); }
+    for (const f of await page.locator(`${region} input[type=email]`).all()) await f.fill('reader@example.com');
+    for (const f of await page.locator(`${region} input[type=password]`).all()) await f.fill('not-a-real-password');
+    const all = page.locator(`${region} button, ${region} a[href]`);
+    const visible = [];
+    for (const l of await all.all()) if (await l.isVisible()) visible.push(l);
+    if (i >= visible.length) { await context.close(); break; }
+    const target = visible[i];
+    const label = await target.evaluate((el) => el.getAttribute('aria-label') || (el.textContent || '').replace(/\s+/g, ' ').trim());
+    caught.length = 0;
+    await target.click({ timeout: 8000 }).catch((e) => { list.push({ label, fault: String(e.message).split('\n')[0] }); });
+    const notes = await errorNote(page, region);
+    const after = await page.evaluate((sel) => { const r = document.querySelector(sel); return r ? [...r.querySelectorAll('input')].map((x) => x.type) : null; }, region);
+    const u = new URL(page.url());
+    list.push({ label, sent: caught.filter((c) => !/\.(png|jpg|webp|woff2|css|js)$/.test(c.path)).map((c) => ({ ...c })), notes, landed: u.host === new URL(base).host ? u.pathname + u.search : u.host + u.pathname, fieldsAfter: after });
+    await context.close();
+  }
+  presses[pg.id] = list;
+}
+result.presses = presses;
 
 await browser.close(); server.close();
 writeFileSync(OUT, JSON.stringify(result, null, 1) + '\n');

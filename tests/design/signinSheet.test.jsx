@@ -1,0 +1,97 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/design/signinSheet.test.jsx: THE SIGN IN PAGE STANDS ON THE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 2, letter (a);
+ * the seventeenth chair's plate for the sign-in family, ruled 2026-12-08).
+ *
+ * What a visitor is promised on /signin, held by rendering the page:
+ *   1. the page's root is the grammar's (`.sg`), its sheet the reading sheet (`sg-sheet sg-sheet--reading`);
+ *   2. the plate carries NO band, card, corner, shadow, gradient or inline size: no element of the page's own sets a
+ *      font size, a background, a box border, a left stripe, a rounded corner, a shadow or a gradient in its style
+ *      attribute. A control drawn by the house's shared Button and IconButton primitives keeps that primitive's own
+ *      drawing (its size and fill are the primitive's, used as it is), and is held only to no corner, no shadow and no
+ *      gradient. The password field's reveal button (IconButton, whose drawing takes no caller style) is left out and
+ *      named in STATE.
+ *
+ * Each arm runs on a control first (a hand-built plate with the very thing the arm forbids), so a broken reader cannot
+ * pass vacuously. Red at the base (the page stood in AuthPageShell: a dark gradient band in a bordered card), green
+ * at the tip.
+ */
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, cleanup } from '@testing-library/react';
+
+vi.mock('../../src/hooks/useRoute.js', () => ({ navigate: vi.fn(), navigatePath: vi.fn() }));
+
+import SignInPage from '../../src/components/auth/SignInPage.jsx';
+
+afterEach(cleanup);
+
+/** Every breach of the plate under `root`, as "<tag>: <what>" lines. */
+export function plateBreaches(root) {
+  const out = [];
+  const drawnByPrimitive = (el) => !!el.closest('button');
+  for (const el of root.querySelectorAll('*')) {
+    // The password field's reveal button is the house IconButton used as it is (its drawing takes no `style` from a
+    // caller); its 4 px corner is named for the owner in the lane's STATE, not held here.
+    if (el.closest('.sg-signin-reveal')) continue;
+    const s = el.style;
+    const tag = el.tagName.toLowerCase();
+    const radius = s.borderRadius;
+    if (radius && !/^0(px)?( 0(px)?)*$/.test(radius.trim())) out.push(`${tag}: corner ${radius}`);
+    if (s.boxShadow && s.boxShadow !== 'none') out.push(`${tag}: shadow ${s.boxShadow}`);
+    const bg = `${s.background} ${s.backgroundImage}`;
+    if (/gradient/i.test(bg)) out.push(`${tag}: gradient`);
+    if (drawnByPrimitive(el)) continue;
+    if (s.fontSize) out.push(`${tag}: inline size ${s.fontSize}`);
+    if ((s.background && s.background !== 'transparent') || (s.backgroundColor && s.backgroundColor !== 'transparent')) out.push(`${tag}: band or card fill`);
+    if (s.border && !/^(none|0)/.test(s.border)) out.push(`${tag}: card border ${s.border}`);
+    if (!s.border && s.borderLeft && !/^(none|0)/.test(s.borderLeft)) out.push(`${tag}: left stripe ${s.borderLeft}`);
+  }
+  return out;
+}
+
+describe('the sign-in plate reader (controls first)', () => {
+  it('names a band, a card, a corner, a shadow, a gradient and an inline size in a hand-built plate', () => {
+    // Built from markup, so each forbidden drawing is written once, literally, as a page would carry it.
+    const container = document.createElement('div');
+    container.innerHTML = [
+      '<div style="background: linear-gradient(to right, rgb(17, 17, 17), rgb(0, 0, 0))">band</div>',
+      '<div style="border: 1px solid rgb(204, 204, 204); background-color: rgb(255, 255, 255)">card</div>',
+      '<p style="font-size: 13px">sized</p>',
+      '<div style="border-left: 3px solid red">stripe</div>',
+      '<button type="button" style="border-radius: 4px; box-shadow: 0 1px 2px black">pressed</button>',
+    ].join('');
+    const found = plateBreaches(container).join('\n');
+    expect(found).toMatch(/gradient/);
+    expect(found).toMatch(/card border/);
+    expect(found).toMatch(/band or card fill/);
+    expect(found).toMatch(/inline size 13px/);
+    expect(found).toMatch(/left stripe/);
+    expect(found).toMatch(/button: corner 4px/);
+    expect(found).toMatch(/button: shadow/);
+  });
+
+  it('finds nothing in a plain plate (the clean control)', () => {
+    const { container } = render(<div className="sg"><p>plain</p><button type="button" style={{ borderRadius: 0 }}>go</button></div>);
+    expect(plateBreaches(container)).toEqual([]);
+  });
+});
+
+describe('/signin stands on the grammar (red at the base, green at the tip)', () => {
+  it("the page's root is the grammar's `.sg`, its sheet the reading sheet", () => {
+    const { container } = render(<SignInPage />);
+    const root = container.firstElementChild;
+    expect(root, 'the page rendered nothing').toBeTruthy();
+    expect(root.classList.contains('sg'), `root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
+    const sheet = root.querySelector('.sg-sheet');
+    expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
+    expect(sheet.querySelector('h1')?.textContent).toBe('Welcome back');
+  });
+
+  it('the plate carries no band, card, corner, shadow, gradient or inline size', () => {
+    const { container } = render(<SignInPage />);
+    // Anchor: the page drew its form (an email field and the gold action), so an empty plate cannot pass.
+    expect(container.querySelector('input[type="email"]')).toBeTruthy();
+    expect([...container.querySelectorAll('button')].some((b) => b.textContent === 'Sign in')).toBe(true);
+    expect(plateBreaches(container)).toEqual([]);
+  });
+});

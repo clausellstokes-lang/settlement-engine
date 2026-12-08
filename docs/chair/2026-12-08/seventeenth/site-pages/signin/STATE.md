@@ -188,3 +188,54 @@ Nothing yet (no figure moved).
    `src/styles/signinSheet.css`; `WASH_NAMES` add `signin`, generator and `--check`; `VIEW_GROUNDS` add `signin`.
 5. Pictures (point 7 iii), then proofs (offPaper, scrollCost, printMeasure, proofPages compare: the five and the modal
    equal to the pixel), the fieldTable compare equal, then STOP for the ruling.
+
+## SITE-PAGE SIGNIN 2
+
+`git rev-parse HEAD` at seating: **`3cc1b2db40ab7d4bbe8d9fe8bf73886865fb5d41`** (the expected tip `3cc1b2db4`). Seat: SITE-PAGE
+SIGNIN 2, the seventeenth chair's builder, this lane's one writer, from 2026-12-08 ~21:00 UTC. Base of every "before" below:
+`15a9dfd50b` (the product at `3cc1b2db4` is the same: part 0 changed no product file), built at `../base`.
+
+### THE CHAIR'S RULINGS (recorded whole, 2026-12-08)
+
+THE PLATE IS ACCEPTED AS PROPOSED, its ten points: the reading sheet, the view listed at the reading width; a rule of the
+page's own narrows the plate to 572 px, centred (the column 460 at 1440, edge to edge at 390); the name line, then the h1,
+then the deck where it is printed today; the refusal line and errors as notices above the first field, an error in rubric
+ink, never a toast, the DOM order unchanged; fields the full column, label above, 16 px, 44 px tall; the gold action the
+full column with "Forgot password?" plain under it; the "OR" divider; the three other ways in, plain, stacked, in today's
+order; "New here? Create an account" last, as prose; the page's rules in a stylesheet of their own under `.sg` with one
+arm; no band, card, corner, shadow or gradient: the dark head band goes and its words stay.
+Q1: THE NAME LINE TAKES THE BODY INK (gold is an action's). A row for the owner's veto as a change of look, old beside new.
+Q2: THE DECK STAYS WHERE THE SHARED PANEL PRINTS IT. No change to the order of the page's elements on a page that takes a
+password.
+THE FOCUS MARK: the grammar's field ring (the house ring with the grammar's 2 px offset), old beside new in STATE.
+THE PREDECESSOR'S TWO CORRECTIONS ARE ACCEPTED: Register asks no security question; no field carries a `name` or an
+`autocomplete` today. NONE IS ADDED BY THIS LANE: that is a change to what a browser does with a password field, and it is
+named for the owner as his to order.
+THE LINE UNDER REGISTER linking Terms and Privacy that the plan proposes is the owner's legal matter and is NOT built.
+
+### (a) THE GUARDS (red first)
+
+1. `tests/design/signinSheet.test.jsx` (new). Two arms on `/signin` rendered: (i) the page's root is `.sg` and its sheet
+   `sg-sheet sg-sheet--reading`, its h1 "Welcome back"; (ii) the plate carries no band, card, corner, shadow, gradient or
+   inline size (no element of the page's own sets a font size, a fill, a box border, a left stripe, a corner, a shadow or
+   a gradient in its style; a control drawn by the house's Button primitive keeps the primitive's own size and fill and
+   is held to no corner, no shadow, no gradient). Each arm runs on a control first (a hand-built plate with every
+   forbidden drawing; a clean plate). Figures: AT THE BASE 2 failed, 2 passed (both page arms red: no `.sg`; the
+   gradient band, the card, inline sizes 10 to 14 px, 4 px corners); AT THE TIP 4 passed.
+   Plants (each restored byte for byte, by sha): the root's class `sg` renamed: arm (i) red; an inline `fontSize: 13` on
+   the divider's label: arm (ii) red.
+   LEFT OUT OF ARM (ii), NAMED: the password field's reveal button is the house IconButton as drawn; its drawing takes
+   no caller style (a `style` would replace it whole), so it keeps its 4 px corner (seen only when pressed). For the
+   owner below.
+2. THE FIELD TABLE AS A TEST. `tools/fieldTable.mjs` EXTENDED: it now presses every button and link of every page of the
+   family and of the modal, in page order, each in a fresh visit with the email fields holding a fixed address and the
+   password fields a fixed word, and records what leaves the machine (method, host, path, query keys, body keys; never
+   a value), the notes the form then shows, where the page stands, and the kinds of its fields after the press (the
+   reveal button's text to password and back). `--compare` leaves out the focus mark (the one ruled change) and, with
+   `--common`, compares a table without presses on what both hold.
+   - The extended tool on the BASE build reproduces the predecessor's stored table: `--compare
+     part0/fieldTable-base-1440.json <base run> --common` prints `EQUAL (862 lines)`.
+   - The extended base table, with every press, is stored: `part0/fieldTable-base-1440-presses.json` (32 presses: Sign in
+     8, Register 5, Reset 4, New password 2, Verify 2, Confirmed 2, the modal 9). THE TEST: on every push of this lane,
+     `node tools/fieldTable.mjs --dist <tip>/configured --out tip.json && node tools/fieldTable.mjs --compare
+     part0/fieldTable-base-1440-presses.json tip.json` must print EQUAL. Results by push are under (e) below.
