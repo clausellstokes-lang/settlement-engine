@@ -1,7 +1,6 @@
-# DOORS CHECK 5: STATE
+# DOORS CHECK 5: STATE (`git rev-parse HEAD` at seating: 7c9c5cb0250649d17e2aa2324c81f39753a78b32)
 
-`git rev-parse HEAD` at seating: 7c9c5cb0250649d17e2aa2324c81f39753a78b32 (the cures' lane at 753e6cd6d with DOORS CHECK 3's
-STATE and tools). Branch `lane/doors-check-5-2026-12-08`. The lane's base: `git merge-base HEAD origin/lane/fourth-join-2026-12-06`
+The seating tip is the cures' lane at 753e6cd6d with DOORS CHECK 3's STATE and tools. Branch `lane/doors-check-5-2026-12-08`. The lane's base: `git merge-base HEAD origin/lane/fourth-join-2026-12-06`
 = 42626583b7535db1098c9b16f2c7da27aa54f4ef. The join, where read: `lane/fourth-join-2026-12-06` at 25593112d2 (detached
 worktree outside the checkout). No pull request. This file says what is guaranteed and whether it stands; the particulars
 go to the chair by message.
