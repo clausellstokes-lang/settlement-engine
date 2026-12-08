@@ -559,3 +559,23 @@ THE JOIN'S TIP: 7dbe0128fa (WORDS-B, the signed floor, GROUND, Privacy's apostro
 names them (voiceMechanics' CampaignStatePanel, phoneChromeFloor's five unsigned rows); the legal pages' version stamp (signed 2 -> 3) set once at
 the final tree on the owner's day; everything JOINER 10's close left (the one set of runs at the final tree, proseNumerics' re-key, docCounts,
 the four parity pins at the rebuild).
+
+## JOINER 11, REOPENED (the chair's message of 20:01Z: units (iv) to (vi) after (a), if the context carries them)
+
+### UNIT (iv): WORDS-A (written 20:20Z)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 20:06:05Z to 20:08:58Z) |
+|---|---|---|---|---|
+| WORDS-A | words-build-a @ **c2d0ad6af9** (= its remote tip at 20:05Z; the two cures the chair named, welcomeJourney's re-cast and the presumption-classes entry, are NOT on it: the rest comes later) | **293f7d447b** | none (merge-tree dry run clean); 7 files both sides touched, auto-merged: `scripts/lib/style-law-scan.mjs`, `src/components/HowToUse.jsx`, `src/copy/en.js`, `src/lib/routes.js`, `src/lib/seo.js`, `tests/copy/copy.test.js`, `presumedThings.widened.register.json` (parses) | 73 files by name, 839 passed, 7 failed, 6 skipped (852); 69 of 73 files green |
+
+The 73: lane A's 32 changed test files that exist, the 44 test files that name the merged non-word files (`style-law-scan`, `HowToUse.jsx`,
+`lib/routes.js`, `lib/seo.js`), and `presumedThings.walker`, `copyKeyResolution.walker`, `routeTitleContract`, `voiceMechanics`. The reds, by owner
+(each placed by running the two lint/census files at 954738e697, 870074f279 and a9b4c56beb in detached scratch worktrees, 20:10Z to 20:16Z):
+- `tests/lint/presumedThings.walker.test.js` 2 (fresh literal + stale row, ONE cause): `src/components/legal/PrivacyPage.jsx` row `f4e89b5733a0eac7`
+  ("Telemetry never includes ..."). **THIS SEAT'S, from (iii-a) 7dbe0128fa**: the row is keyed by the sha-256 of the whole literal, and that
+  paragraph's "settlement's" became "settlement’s"; green at 954738e697, red at 870074f279. Its snippet (the first 120 characters) is unchanged;
+  the smallest cure is one re-key of that row by identity (reason `after-base: owner-129-s14` kept), through the register's door. NOT DONE: for the chair.
+- `tests/components/phoneChromeFloor.census.test.js` 1: the base's five rows (unit (i)) AND, new to this read, **SITE-GROUND's** /privacy and /refunds
+  `files COLLAPSED 5 -> 3`, `floored 2 -> 0` (red alike on a9b4c56beb; unit (iii) did not run this file, so it was not named then).
+- `tests/copy/voiceMechanics.test.js` 2: the base's (CampaignStatePanel bang 0 -> 2).
+- `tests/docs/architectureFreshness.test.js` 2: docCounts, 215 against 217 (the base's; RULED the joiner's at the final tree).
+- `tests/components/welcomeJourney.test.jsx` not run: lane A's seat is re-casting it by the chair's ruling.
