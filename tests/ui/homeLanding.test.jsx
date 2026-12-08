@@ -707,3 +707,19 @@ describe("HomeLanding: the Realm's second paragraph, by cutting only (the chair'
     expect(screen.getByText(ruled).tagName).toBe('P');
   });
 });
+
+describe("HomeLanding: the phone link's tap target (ruling 4, site-page landing, 2026-12-08)", () => {
+  test('phone: "Credit pricing" carries 14 px of padding above and below, inline, at the free line\'s own size', () => {
+    renderLanding({ isMobile: true });
+    const link = within(screen.getByText(landing.hero.reassure)).getByRole('button', { name: landing.voice.pricingLink });
+    expect(link.style.display).toBe('inline');
+    expect([link.style.paddingTop, link.style.paddingBottom]).toEqual(['14px', '14px']);
+    expect([link.style.marginTop, link.style.marginBottom]).toEqual(['-14px', '-14px']);
+    expect(link.style.fontSize).toBe('inherit');
+  });
+  test('desk: the link is as step 2 built it (no padding)', () => {
+    renderLanding({ isMobile: false });
+    const link = within(screen.getByText(landing.hero.reassure)).getByRole('button', { name: landing.voice.pricingLink });
+    expect(link.style.paddingTop).toBe('0px');
+  });
+});

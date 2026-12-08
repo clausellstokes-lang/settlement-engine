@@ -56,6 +56,11 @@ const PRICE_LINK = {
   textDecoration: 'underline', textDecorationThickness: 1, textUnderlineOffset: '0.15em',
   '--sf-btn-bg': 'transparent', '--sf-btn-hover-bg': 'transparent',
 };
+// RULING 4 (the seventeenth chair, 2026-12-08): on a phone the link's tap target reaches 44 px by
+// padding, never by type: it widens what a finger hits and moves no line (the free line, its size
+// and its place are as they were).
+// A button is laid out as an inline block, so the padding is taken back by an equal negative margin.
+const PRICE_LINK_PHONE = { ...PRICE_LINK, padding: '14px 0', margin: '-14px 0' };
 
 // C2 THE FILM RULING: the hero sits over STILL-0, the desk (the growth film's
 // origin frame), not the old village scene — the journey begins at the desk and
@@ -185,7 +190,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
               variant="ghost"
               size="sm"
               onClick={() => onNavigate('pricing')}
-              style={PRICE_LINK}
+              style={isMobile ? PRICE_LINK_PHONE : PRICE_LINK}
             >
               {tl('voice.pricingLink')}
             </Button>

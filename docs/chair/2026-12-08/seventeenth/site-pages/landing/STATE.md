@@ -1013,3 +1013,27 @@ Guard: new describe in `tests/ui/homeLanding.test.jsx` (the key and the rendered
 PIN RE-CAST (for the reader seat and FOR THE OWNER'S SIGNING): `tests/copy/landingProseGrounding.test.js`, "the realm body narrates the advance timeline the fixture carries": the pair `['the split between the faiths', 'the split between the faiths']` is retired with the words that narrated it (a comment names the order); the other four pairs, and the arm's guarantee that every beat the paragraph narrates is one the fixture carries, are unchanged. Old: five beats narrated. New: four.
 
 FOR THE OWNER'S VETO (words): the Realm's second paragraph, old (83 words) beside new (61 words), above. Gates: the twelve tests that import `copy/landing` by name, green but `docCounts` (the base's red, ARCHITECTURE.md's migration count).
+
+### RULING 4, THE PHONE LINK'S TAP TARGET (built)
+
+What: on a phone, "Credit pricing" beside the free line takes `padding: 14px 0` and `margin: -14px 0` (a button is laid out as an inline block, so the padding is taken back by an equal negative margin). Measured in Chromium at 390 on the build: the link's box 16 px tall today, 44 px now; the free line's box 16 px and its top 563 px, today and now (nothing moved); its type unchanged (12 px, inherited). The desk link is as step 2 built it.
+
+Guard: new describe in `tests/ui/homeLanding.test.jsx` (phone: 14 px padding above and below with the equal negative margin, inline, size inherited; desk: no padding, a hold). At 97eef4096: the phone arm red. Tip: green.
+
+### THE LINK'S HOVER (NOT BUILT, as the prompt allows)
+
+The landing loads no stylesheet of its own after first paint: its two lazy chunks (`HomeLanding`, `LandingBelowFold`) reference only the blocking `index-*.css`; the only other sheets in the build belong to other surfaces (`FloatingAffordances`, the legal pages). A hover rule can live in neither the blocking stylesheet nor index.html. Left: the underline is the link's sign.
+
+### First paint at the tip (old 6fbd84e61 beside new, measured on the build of the tip's tree)
+
+`dist/index.html` 7,272 B = 7,272 B (the same bytes but the hashes); the render-blocking stylesheet `index-CgM5Al90.css` 19,742 B, the same file; the entry chunk 490,216 B to 490,180 B; the lazy `HomeLanding` chunk 10,842 B to 10,717 B; `LandingBelowFold` 28,430 B to 28,331 B. Nothing rose.
+
+### FOR THE OWNER'S SIGNING (this seat; nothing signed by it)
+
+The pins re-pointed above (`sellingDoors` closer mark colour; `landingClaimsParity` anchor read as text; `homeLanding` headings by role; `landingProseGrounding` pair retired), and the census rows re-recorded on a fall (`phoneChromeFloor` `/home` ruled 4 to 2, floored 8 to 7). No figure rose.
+
+### RESUME PLAN (a successor starts here)
+
+Built and pushed: steps 3, 4, 5, 6, the pictures, step 7, the Realm's cut, ruling 4. NOT STARTED (this seat's context would not carry it): RULING 1, THE FILM'S DOUBLE FETCH (its cause measured first with `tools/netMeasure.mjs --walk` on a base build beside the tip; a commit of its own; each leg starting no later than today; no new observer; `welcomeFilmNearing`, `loadingJourneyLazy`, `firstPaintNonJs` by name with `VERIFY_DIST=1`; the scroll proof read as a share of dropped frames on the worst of three runs, base beside tip, the counts beside each share). Then LAST the commons' three "Visit" actions through the shared cards, ONLY IF the join holds them (`lane/site-page-create-first-2026-12-08`); not checked by this seat. Then BEFORE YOU CLOSE: merge the join, the recipe's step 9, the gates again. Setup: `npm ci`; builds with `npx vite build --outDir <dir>` outside the tree; `vite preview --outDir <dir> --port <n>`; the picture script this seat used is not in the tree (Playwright, pairs composed by a page screenshot).
+
+SITE-PAGE LANDING STOP ruling 1, the film (steps 3 to 7, the Realm's cut and ruling 4 built; the film, the commons and the close remain)
