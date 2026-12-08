@@ -1,6 +1,6 @@
 JOIN-REDS 5 STATE (seated 2026-12-08 22:45Z). Tree at seating: `git rev-parse HEAD` a50345d2033f17aca12d73fe57e410b52223d216. Branch `lane/join-reds-domain-2026-12-08`. (JOIN-REDS 3's tree line, carried: `lane/fourth-join-2026-12-06` at 23ff6b4b62, which holds 741fe2e3c0.)
 
-**LATEST (22:49Z): JOIN-REDS 5 unit 1 (2.1) CURED as the scan's own fault (section 7.1); units 2 to 4 next.** (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.)
+**LATEST (22:57Z): JOIN-REDS 5 unit 1 (2.1) CURED at e32635e4a (7.1); unit 3 (editDeclarations) BUDGETED at b9d7b9dba (7.3); unit 2 (mergeLadderHeldKeys) being placed; unit 4 next.** (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.)
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -87,7 +87,7 @@ ALONE at the tip, three times (22:29Z to 22:30Z, load 1.2): 6 of 6 green each ti
 | file | test | what it guards (its header) | red since | laid as |
 |---|---|---|---|---|
 | customContentTierGates | PIN 3 "the factions-bucket reader set is exactly the Event Composer" | nothing but the Event Composer reads the factions bucket; no generation module | a74e3ffee (DOORS-DRAW), CONFIRMED | the pin's own reading of a moved line, RE-POINTED by ruling at e0e9748cc (old beside new in 1); the gate holds by rendered arms |
-| governmentNameClassifiers127 | 127-31 F3 "no more short literals of a renamed word than listed" | no new renamed-word literal where a power's name is read (closed list, shrink-only) | aa5557707 (CL-3a), CONFIRMED | THE SCAN'S FAULT (ruled, section 6): cured in the commit of 7.1; LISTED unchanged (institutionDescShown.js stays 0) |
+| governmentNameClassifiers127 | 127-31 F3 "no more short literals of a renamed word than listed" | no new renamed-word literal where a power's name is read (closed list, shrink-only) | aa5557707 (CL-3a), CONFIRMED | THE SCAN'S FAULT (ruled, section 6): cured at e32635e4a; LISTED unchanged (institutionDescShown.js stays 0) |
 | townCartographyCalibration | W2 "every sampled row reproduces its manifest record exactly" | a frozen measurement cannot silently decay | c6c244964 (CLOSE-7 B1(i), R24), CONFIRMED | FIGURE: three desert rows, institutions 83 -> 80, 98 -> 95, 15 -> 14 (table in 2.2) |
 | worldFactRederive | EM-B2b A7 "a no-layer re-derivation is still the committed golden" | the goldens cannot see a world-fact edit | e8304992a (NAMES-1), CONFIRMED | FIGURE: stride 7 of 7 -> 0 of 7 against the golden master; no-layer = fresh 7 of 7 |
 | editWorldFactResources | EM-B2b2 A2 "the no-edit path is unmoved" | a dormant re-derivation moves no byte | e8304992a (NAMES-1), CONFIRMED | FIGURE: three rows' derived digests (table in 2.4) |
@@ -95,7 +95,7 @@ ALONE at the tip, three times (22:29Z to 22:30Z, load 1.2): 6 of 6 green each ti
 | mergeLadderHeldKeys | EM-R8 A2 "the escalation census by channel" | the ladder never overwrites a held key | NOT PLACED | NOT LAID (STOP) |
 | mergeLadderHeldKeys | EM-R8 A5 "THE PROMISE: the repairs sub-path is never read and never written" | (the same) | NOT PLACED | NOT LAID (STOP) |
 | mergeLadderHeldKeys | EM-R8 A6 "where no rung fires the merged record IS the post-pass pipeline" | (the same) | NOT PLACED | NOT LAID (STOP) |
-| editDeclarations | (file-level) "Hook timed out in 10000ms" | (the EM-A1 declarations) | not red alone | THE TEST'S BUDGET UNDER LOAD (3) |
+| editDeclarations | (file-level) "Hook timed out in 10000ms" | (the EM-A1 declarations) | not red alone | THE TEST'S FAULT (its budget under load, ruled): cured at b9d7b9dba, the `beforeAll` budget 10 s default -> 30 s |
 
 No DEFECT found; no product file changed. The one test edit is PIN 3's re-point (e0e9748cc), ruled in the seating prompt.
 
@@ -116,3 +116,9 @@ No DEFECT found; no product file changed. The one test edit is PIN 3's re-point 
 - GREEN after: 6 of 6.
 - PLANTS, each restored from a copy: (1) `export const PLANT_TEST_ONLY = (s) => s === 'Temple Council';` appended to `institutionDescShown.js` (listed 0) REDS, `1 (listed 0)`; (2) the same line appended to listed `src/generators/power/conflicts.js` REDS, `2 (listed 1)`; (3) three specifiers alone appended to `institutionDescShown.js` (`import './templeCouncil.js'`, `export { x } from './church/temple.js'`, `import('./aldermen.js')`) stays GREEN, 6 of 6.
 - THE TABLE, every file the scan reads (227), before beside after: [`SCAN-127-31-TABLE.md`](SCAN-127-31-TABLE.md). A row that RISES: none. A row that FALLS: one, `src/domain/display/institutionDescShown.js` 1 to 0 (its import specifier `'./churchWordCultures.js'`); LISTED for it was and stays 0. Every other row is equal, and after the cure every row equals its LISTED figure. A sanity read of the instrument: the specifier pattern empties more than 14,500 specifiers over src; the residue of `from '...'`/`import '...'` text left after it is prose and data keys only (no statement), read by eye over its 42 lines.
+
+### 7.3 Unit 3: `editDeclarations`, THE TEST'S OWN BUDGET (ruled), CURED at b9d7b9dba (22:52Z to 22:57Z)
+
+- The one change, a commit of its own: the file's one `beforeAll` (the A1 corpus, line 282) takes an explicit budget of 30,000 ms, on its closing line (`}, 30_000);` and a comment on that line). No assertion and no other line changed.
+- The three times it rests on (JOIN-REDS 3, alone at the tip, 22:29Z to 22:30Z): 8.63 s, 9.05 s, 9.33 s, against vitest's default hookTimeout of 10 s. The new budget: 30 s.
+- PROOF: the file alone after the change, 6 of 6 green (Duration 12.56 s, tests 8.54 s, run beside this seat's placement bisect). PLANT: line 450's `expect(Object.isFrozen(results[0])).toBe(true)` inverted to `toBe(false)` REDS (1 failed of 6, "expected true to be false"); restored from a copy.
