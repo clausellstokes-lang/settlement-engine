@@ -584,3 +584,53 @@ NOT BUILT, FOR THE OWNER, one line each: "forever" after "Free" in the price row
 the price). "AI · early access" over the Surveyor (the sample's; a claim about the Surveyor; the page prints "AI").
 "Price", the sample's visible label of the price row (ruling 9 lists it; no table the chair named prints it).
 "Credit packs", a row the sample draws in the AI group (a row the ladder does not hold; no ruling builds it).
+
+## THE PICTURES (2026-12-08T22:44Z): `ad640fea8`, alone
+
+`pictures/1440-09-plan-table-words.jpg`, `390-09-plan-table-words.jpg`: the plan table whole, `cb7c31609` beside
+`44bb96996` (`tools/shot.mjs` on the proof tool's e2e builds, anon, its `prepare`/`settle`/`bringToRest`, the footer laid
+in its place as the tool lays it, and bars fixed to the screen hidden for the shot). The `08-top-landed` pair is removed
+there to hold the page at sixteen pictures (kept in `53ffa57dd`).
+
+## (d), BEGUN: ONE CURE THE 390 PICTURE SHOWED (2026-12-08T22:50Z): `65a399f03`
+
+A defect of the landing, before the words and after: five door marks in the plan table ran past their cells at 390
+(the Cartographer's kept lines; the labels of three ladder rows), 8 to 70 px. The phone rule that f7f56b8c6 wrote for the
+tagline's mark now names every mark in the plan table's kept lines and row labels. Measured by `tools/markclip.mjs`
+(committed in the lane's tools folder with `serve.mjs` and `shot.mjs`): base 5, tip 5, tip with the rule injected 0
+(INFERRED for the committed sheet until a rebuild: THE SUCCESSOR RUNS `node tools/markclip.mjs <tip work dir>` ON ITS
+FIRST TIP BUILD AND WRITES THE 0). Gates: 5 pins 54 of 54 green.
+
+## FOR THE OWNER'S SIGNING (unchanged by this seat): the estate count 3996 pinned; base 4165; tip 4166 (+1, `pricingGround`).
+## FOR THE OWNER (falls this seat adds): `publicChromeFloor`'s prose arm judges 9 size declarations in the page's sheet (was 10).
+
+## RESUME PLAN (SITE-PAGE PRICING 6 starts here; units (d) to (f) NOT DONE but the one cure above)
+
+Builds: `node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build --tree <tree> --work <dir>`, one at
+a time (about 3 minutes each). BASE for the proofs = `e014024de` (the page before the layout; SITE-PAGE PRICING 2's figures
+were taken there); the pictures' "before the words" = `cb7c31609`. Serve a build: `node tools/serve.mjs <work>/e2e <port>`.
+1. (d) THE PROOFS, on a fresh tip build: `markclip.mjs` 0 (above); `site-ground/tools/offPaper.mjs` 0 at 1440 and 390
+   with its `--plant`; `site-ground/tools/scrollCost.mjs --runs 3`, base beside tip, READ AS A SHARE (the resume plan of
+   SITE-PAGE PRICING 4, the chair's ruling of 21:57Z) WITH THE CHAIR'S SENTENCE OF THIS SEAT'S PROMPT, word for word:
+   "Where a run scrolled so few frames that ONE dropped frame is by itself a larger share than the bar, the share cannot
+   be read. Such a page passes when its worst run dropped no more than one frame, the middle run of its three dropped
+   none, and its raster time a frame is no more than a quarter above the base's." Take the base's raster time in the same
+   sitting. PRINT (`site-ground/tools/printMeasure.mjs`): the default print is the measure (base 3 pages at 1440, 5 at
+   390); if the print with background graphics on differs from the base, write the figures and add NO print rule. The
+   proof tool `take` and `compare` base beside tip on the fixed set (every page but Pricing equal to the pixel at both
+   widths) and Pricing's printed text and words; `tests/design/contrast.test.js`, `tests/lint/pageClashCensus.walker.test.js`;
+   `tests/components/doorSites.walker.test.js` with the sites counted (47 rows over 36 files before; this seat added no
+   site). Push with STATE.
+2. (e) THE MEASURES beside the sample's `MEASURES.md`, on the tip: the page's length (a tenth over the sample's is a STOP:
+   at the patch 1440 5142 px against ~4950, 390 6032 against ~5650; the words added two rows' height and three lines).
+3. (f) THE CLOSE: WHAT THE JOIN HOLDS IS READ BY ANCESTRY OF A NAMED SHA, never by a search of text. The join's tip was
+   `25593112d2` at the chair's writing: fetch it, merge it (COMMON-REBUILD point 11), say the sha merged; the recipe's step
+   9 on the merge (`WASH_NAMES`, `VIEW_GROUNDS`: keep every lane's entries; run the wash generator and its `--check`); the
+   gates again; RE-RUN `mutationCoverageManifest` and `negativeAssertionAnchor` (green on the join since its merges of the
+   ground and lane C) and the estate count, and say what each reads; the pictures removed in a commit of their own before
+   the close; FOR THE OWNER'S VETO (this seat's table above, wave 5, plus anything the close moves); close
+   `SITE-PAGE PRICING BUILT <sha>` with the join's sha merged and the reader's table whole (rows 1 to 24).
+NEVER PUSH THE JOIN. The pin list: part 0 (d)'s files + `pricingGround`, `siteGrammarSheet` and the reader table's files
+(29 files by name; this seat's list is `pins.txt` in its scratchpad, rebuilt from those three sources).
+
+SITE-PAGE PRICING 5 STOP <(d), the proofs: one cure landed, the measures not begun>
