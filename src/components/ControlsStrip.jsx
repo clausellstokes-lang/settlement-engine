@@ -82,7 +82,7 @@ export default function ControlsStrip({
         {extraStats}
         {tier === 'all' && (
           <span style={{ fontSize: FS.micro, fontWeight: 800, color: swatch.info, background: swatch['#E8ECFF'], padding: '1px 6px', letterSpacing: '0.04em' }}>
-            All tiers
+            All sizes
           </span>
         )}
         {showLegend && (

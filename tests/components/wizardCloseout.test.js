@@ -20,7 +20,7 @@ describe('buildCloseoutSummary', () => {
       monsterThreat: 'random_threat',
       magicExists: true,
     }, {});
-    expect(factValue(s, 'Tier')).toBe('Village');
+    expect(factValue(s, 'Size')).toBe('Village');
     expect(factValue(s, 'Tradition')).toBe('Germanic');
     expect(factValue(s, 'Themes')).toBe('Grounded');
     expect(factValue(s, 'Trade route')).toBe('Random');

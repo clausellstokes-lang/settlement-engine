@@ -178,20 +178,24 @@ export const SCRIM_PROFILES = Object.freeze({
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'guide']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'about', 'roadmap', 'guide']);
 
 /** The two widths of a sheet (the grammar's reading 666 px box and working 1040 px box). */
 export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
 
 /**
- * view id -> { wash: a name in WASH_NAMES, width: 'reading' | 'working' }. A view not listed keeps TODAY'S
- * ground, byte for byte (tests/config/viewGrounds.test.js holds that for every view). App.jsx gives the
- * painted wrapper of a listed view the class `page-wash` and the attributes `data-wash` and `data-sheet`.
+ * view id -> { wash: a name in WASH_NAMES, width: 'reading' | 'working' } (the whole view), or, for a view that
+ * renders more than one page, { pages: { <page>: { wash, width }, ... } }: the pages it names take the wash and
+ * every other page of the view keeps today's ground (the page's name is viewPage's, below). A view not listed keeps
+ * TODAY'S ground, byte for byte (tests/config/viewGrounds.test.js and viewPages.test.js hold that). App.jsx gives the
+ * painted wrapper of a page on the wash the class `page-wash` and the attributes `data-wash` and `data-sheet`.
  */
 export const VIEW_GROUNDS = Object.freeze({
   terms: Object.freeze({ wash: 'terms', width: 'reading' }),
   refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
   privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
+  'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
+  roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),
   'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),
 });
 
@@ -251,20 +255,65 @@ export function paintsPageBackground(bg) {
  *   - ground: 'wash' for a view listed in VIEW_GROUNDS, else 'today'.
  *   - washName / width: the listed view's outline name and sheet width ('reading' | 'working'); null for today's.
  *
- * @param {{ view?: string, wizardMode?: string|null, settlement?: any }} args
+ * @param {{ view?: string, wizardMode?: string|null, settlement?: any, params?: object|null, search?: string }} args
+ *        `params` and `search`: the route's params and the address's query, which name the page (viewPage).
+ * @param {object} [grounds] the table of grounds; VIEW_GROUNDS (a test may hand its own).
  * @returns {{ url: string, href: string, type: string, isFlow: boolean,
  *             clean: boolean, paintedBelowHeader: boolean,
  *             scrimProfile: string|null, ground: 'today'|'wash',
  *             washName: string|null, width: 'reading'|'working'|null }}
  */
-export function resolveViewBackground({ view, wizardMode = null, settlement = null } = {}) {
+export function resolveViewBackground(
+  { view, wizardMode = null, settlement = null, params = null, search = '' } = {},
+  grounds = VIEW_GROUNDS,
+) {
   const today = resolveTodayBackground({ view, wizardMode, settlement });
-  // THE WASH (VIEW_GROUNDS above): only a listed view, and never the generation flow, whose painting is the
-  // chosen scene. Every other view resolves exactly as before, with today's ground.
-  const g = !today.isFlow && Object.hasOwn(VIEW_GROUNDS, view) ? VIEW_GROUNDS[view] : null;
+  // THE WASH (VIEW_GROUNDS above): only a listed view, or a named page of a view listed by its pages. THE FLOW GUARD:
+  // a page of the generation flow takes the wash only where a `pages` entry names it; a whole-view entry never washes
+  // the flow. The painting fields stay today's (the flow's chosen scene). Every other page resolves exactly as before.
+  const listed = Object.hasOwn(grounds, view) ? grounds[view] : null;
+  const entry = listed && (listed.pages || !today.isFlow) ? listed : null;
+  const page = entry && entry.pages ? viewPage({ view, params, search, wizardMode, settlement }) : null;
+  const g = !entry ? null
+    : !entry.pages ? entry
+      : page !== null && Object.hasOwn(entry.pages, page) ? entry.pages[page] : null;
   return g
     ? { ...today, ground: 'wash', washName: g.wash, width: g.width }
     : { ...today, ground: 'today', washName: null, width: null };
+}
+
+/**
+ * THE PAGE A VIEW SHOWS, named from the address (the route's params and its query) and, for `generate`, from the two
+ * store values App already reads, so that the first render decides it: no effect, no new subscription, no fetch. Only
+ * the views that render more than one page name one; every other view is null. What tells the pages apart (measured
+ * in the site ground's STATE, SITE-GROUND 4):
+ *   gallery:    `hub` (params.hub: /gallery/terrain/<v>, /gallery/at-war, ...); `frame` (params.slug, or a `?slug=`
+ *               query: the public frame over a shared settlement, and on the same address the players' link and the
+ *               notice for a dead address, which only the fetch tells apart); `list` (every other address).
+ *   compendium: `custom` (the section `custom`: every page behind the custom content door); `section`
+ *               (params.section); `entry` (params.entry); `hub` (the front page; a legacy query that a later effect
+ *               moves elsewhere still shows the front page first).
+ *   generate:   `settlement` (a settlement in the store: the wait and a made settlement); `basic`, `advanced` (the
+ *               mode's form); `first` (no mode: the first screen). A mode the UI cannot reach (`custom`) names no page.
+ * @param {{ view?: string, params?: object|null, search?: string, wizardMode?: string|null, settlement?: any }} args
+ * @returns {string|null}
+ */
+export function viewPage({ view, params = null, search = '', wizardMode = null, settlement = null } = {}) {
+  if (view === 'generate') {
+    if (settlement) return 'settlement';
+    if (!wizardMode) return 'first';
+    return wizardMode === 'basic' || wizardMode === 'advanced' ? wizardMode : null;
+  }
+  const p = params || {};
+  if (view === 'gallery') {
+    if (p.slug || new URLSearchParams(search || '').get('slug')) return 'frame';
+    return p.hub ? 'hub' : 'list';
+  }
+  if (view === 'compendium') {
+    if (p.section) return p.section === 'custom' ? 'custom' : 'section';
+    return p.entry ? 'entry' : 'hub';
+  }
+  return null;
 }
 
 /** Today's ground for a view: the painting and its scrim, as every view had it before the wash. */

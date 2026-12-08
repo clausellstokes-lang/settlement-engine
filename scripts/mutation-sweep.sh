@@ -178,9 +178,12 @@ MUTATED_FILES=(
   src/components/gallery/galleryUtils.js
   src/components/compendium/CompendiumDashboard.jsx
   src/domain/compendium/searchIndex.js
+  src/styles/siteGrammar.css
   src/components/gallery/GalleryHubPage.jsx
   src/components/CompendiumPanel.jsx
   src/components/founders/HallCovenant.jsx
+  src/components/howto/AboutManifesto.jsx
+  src/components/howto/RoadmapPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -2189,6 +2192,26 @@ check_caught "site-defects-c/P36 one name for one covenant" src/components/found
 #      restored byte-identically => 3 passed.
 perl -0pi -e 's/term: TIER_WORD\[t\.id\] \|\| t\.label, category: \x27Tier\x27/term: t.label, category: \x27Tier\x27/' src/domain/compendium/searchIndex.js
 check_caught "site-defects-c/P38 the Compendium says Thorpe" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierWord.test.jsx --no-file-parallelism" "the tier entry reads \"Thorpe\" at its unchanged address"
+
+# 169. THE SITE GRAMMAR'S SHEET BREAKS NONE OF ITS LAWS (SITE-GROUND 4, unit 3, the seventeenth chair, 2026-12-08).
+#      A rounded corner is planted on the grammar's sheet; tests/design/siteGrammarSheet.test.js must red.
+#      Measured in this checkout (2026-12-08): clean => 14 passed; planted => 2 red, 12 passed, title_matches=1;
+#      restored byte-identically => 14 passed.
+perl -0pi -e 's/\z/\n.sg .sg-sheet { border-radius: 4px; }\n/' src/styles/siteGrammar.css
+check_caught "site-ground/S4 the site grammar's sheet breaks none of its laws" src/styles/siteGrammar.css "npx vitest run tests/design/siteGrammarSheet.test.js --no-file-parallelism" "breaks none of the sheet's laws"
+# 169. EVERY SECTION OF ABOUT STANDS UNDER THE GRAMMAR'S RULE (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08).
+#      The rule before each band is dropped; tests/design/aboutGrammar.test.jsx must red (arm (c)).
+#      Measured in this checkout (2026-12-08): clean => 5 passed; planted => 1 red, 4 passed;
+#      restored byte-identically (sha256) => 5 passed.
+perl -0pi -e 's/\{!first && <hr className="sg-rule" \/>\}//' src/components/howto/AboutManifesto.jsx
+check_caught "site-page-about every section of About stands under the grammar rule" src/components/howto/AboutManifesto.jsx "npx vitest run tests/design/aboutGrammar.test.jsx --no-file-parallelism" "the two drawings stand as plates"
+
+# 170. EACH STATE OF THE ROADMAP STANDS UNDER THE GRAMMAR'S RULE (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08).
+#      The rule before each state's section is dropped; tests/design/roadmapGrammar.test.jsx must red (arm (c)).
+#      Measured in this checkout (2026-12-08): clean => 4 passed; planted => 1 red, 3 passed;
+#      restored byte-identically (sha256) => 4 passed.
+perl -0pi -e 's/            <hr className="sg-rule" \/>\n            <section/            <section/' src/components/howto/RoadmapPage.jsx
+check_caught "site-page-about each state of the Roadmap stands under the grammar rule" src/components/howto/RoadmapPage.jsx "npx vitest run tests/design/roadmapGrammar.test.jsx --no-file-parallelism" "each state is a section under the rule"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

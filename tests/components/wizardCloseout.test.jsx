@@ -45,7 +45,7 @@ describe('WizardCloseout — W-2 close-out card', () => {
   it('renders the labelled summary card with a header', () => {
     render(<WizardCloseout />);
     expect(screen.getByRole('group', { name: 'Configuration summary' })).toBeTruthy();
-    expect(screen.getByText('Ready to generate')).toBeTruthy();
+    expect(screen.getByText('Your settings')).toBeTruthy();
   });
 
   it('surfaces humanized config facts as chips', () => {
@@ -54,7 +54,7 @@ describe('WizardCloseout — W-2 close-out card', () => {
     });
     render(<WizardCloseout />);
     // Labels + values both render; values are humanized.
-    expect(screen.getByText('Tier')).toBeTruthy();
+    expect(screen.getByText('Size')).toBeTruthy();
     expect(screen.getByText('City')).toBeTruthy();
     expect(screen.getByText('Germanic')).toBeTruthy();
     expect(screen.getByText('On')).toBeTruthy();

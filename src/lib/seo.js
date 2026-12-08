@@ -27,10 +27,10 @@ import { DOOR, doorClosed } from './underDevelopment.js';
 
 export const ORIGIN = 'https://settlementforge.com';
 export const SITE_NAME = 'SettlementForge';
-// 152 characters. It was 162, and Google truncates a SERP snippet past ~155, so
+// 116 characters (RULED-10 N8; 152 before, 162 before that), and Google truncates a SERP snippet past ~155, so
 // the tail ("for game masters") was cut on the one string that stands in for
 // every route without its own. The sentence is the same claim, shorter.
-export const DEFAULT_DESCRIPTION = 'SettlementForge generates living tabletop-RPG settlements with economies, factions, NPCs and history, then simulates them as a world that keeps running.';
+export const DEFAULT_DESCRIPTION = 'Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.';
 
 // The site-default unfurl card (1200×630 PNG). Raster, because Facebook, X,
 // LinkedIn, Slack, Discord et al. do not rasterize SVG.
@@ -72,7 +72,7 @@ export const VIEW_DESCRIPTIONS = {
   // described the product in the abstract instead of saying what it offers. It
   // gets the landing's own promise: free, no account, tonight.
   home:       'Forge a living tabletop-RPG settlement free, with no account: economies, factions, NPCs and history, simulated from constraints and ready for tonight.',
-  generate:   'Generate a living tabletop-RPG settlement in seconds: economy, factions, NPCs, institutions, and history, ready for the table.',
+  generate:   'Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.',
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.
@@ -80,8 +80,8 @@ export const VIEW_DESCRIPTIONS = {
   // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
   // sells the Realm is withheld while its door is closed.
   pricing:    doorClosed(DOOR.REALM)
-    ? 'SettlementForge pricing. Generate and save settlements for free, or unlock AI narration.'
-    : 'SettlementForge pricing. Generate and save settlements for free, or unlock the Realm, AI narration, and cross-settlement simulation.',
+    ? 'SettlementForge pricing. Forge and save settlements free, or unlock AI narration.'
+    : 'SettlementForge pricing. Forge and save settlements free, or unlock the Realm, AI narration, and cross-settlement simulation.',
   // THE ABOUT SPLIT: the trust page keeps the old /how-to description (it kept
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.

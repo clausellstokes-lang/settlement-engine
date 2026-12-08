@@ -113,7 +113,7 @@ const capWords = () => refusalCopy(REFUSAL_REASONS.DAILY_CAP);
 async function renderDossier() {
   const GenerateWizard = (await import('../../src/components/GenerateWizard.jsx')).default;
   render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
-  return screen.getByRole('button', { name: /regenerate draft/i });
+  return screen.getByRole('button', { name: /forge again/i });
 }
 
 beforeEach(() => {

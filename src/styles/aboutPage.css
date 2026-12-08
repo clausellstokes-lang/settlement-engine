@@ -1,0 +1,12 @@
+/* src/styles/aboutPage.css: A RULE OF ABOUT'S OWN (the recipe's step 6; SITE-PAGE ABOUT, the chair's ruling of
+   2026-12-08 on the loop's plate). At desk width a drawing of the subject's own spans the reading SHEET, not its
+   line: the plate takes back the sheet's side padding (56 px a side), so the loop's station labels draw at 12 px or
+   more. The prose keeps its measure. On a phone (600 px and under) nothing changes. Nothing inside a drawing is
+   redrawn. Held by tests/design/siteGrammarSheet.test.js (under .sg, the same law) and tests/design/aboutGrammar.test.jsx. */
+@media (min-width: 601px) {
+  .sg .sg-plate.sg-plate--sheet {   /* above .sg .sg-plate and .sg .sg-block, whatever order their chunks load in */
+    max-width: none;
+    margin-left: calc(-1 * (var(--space-8) + var(--space-2)));   /* the reading sheet's side padding, 56 px */
+    margin-right: calc(-1 * (var(--space-8) + var(--space-2)));
+  }
+}

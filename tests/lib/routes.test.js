@@ -196,7 +196,7 @@ describe('routes — titles + guards', () => {
   it('home is the bare site name; others are suffixed', () => {
     // P30 (2026-12-06): Create was the bare site name and sign in was "Sign In" (Title
     // Case); Create is titled by its heading, sign in by its function in sentence case.
-    expect(titleForView('generate')).toBe('Create a settlement · SettlementForge');
+    expect(titleForView('generate')).toBe('Forge a settlement · SettlementForge');
     expect(titleForView('pricing')).toBe('Pricing · SettlementForge');
     expect(titleForView('signin')).toBe('Sign in · SettlementForge');
   });

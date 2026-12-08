@@ -39,7 +39,7 @@ export function ChangeModeBar({ mode, onChangeMode }) {
         variant="ghost"
         size="md"
         onClick={() => onChangeMode(null)}
-        aria-label="Create, change generation mode"
+        aria-label="Create, change mode"
         style={{ padding: 0, color: INK, fontWeight: 600 }}
       >
         Create

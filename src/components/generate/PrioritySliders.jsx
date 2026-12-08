@@ -46,7 +46,7 @@ export default function PrioritySliders({ config, updateConfig, muted = false, m
       </div>
       {muted && (
         <p style={{ fontSize: FS.xs, color: BODY, margin: `0 0 ${SP.sm}px`, lineHeight: 1.4 }}>
-          Random rolls these five priorities fresh each generation. Drag a slider or pick an archetype to set them yourself.
+          Random rolls these five priorities fresh for each settlement. Drag a slider or pick an archetype to set them yourself.
         </p>
       )}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, opacity: muted ? 0.5 : 1 }}>
