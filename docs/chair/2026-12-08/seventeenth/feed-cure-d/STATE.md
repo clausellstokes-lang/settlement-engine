@@ -5,7 +5,29 @@ ONLY. No product file and no test changed; nothing built. Rule 13: the particula
 message; this file holds counts and file names. CONFIRMED = executed in this seat (2026-12-08, 19:05 to 19:50 UTC).
 The harness ran in a scratch worktree outside the tree and is not pushed (it is the recipe); it is the chair's by message.
 
-## THE MEASURE (CONFIRMED unless marked)
+## FIRST (the chair's interrupt, 2026-12-08 ~19:55 UTC): THE TREE EACH TABLE WAS TAKEN ON
+Every table below was taken on the FEED lane's tree, `2b815846b4a6b3238e26e6743b33a672c2297e97`, which does NOT hold
+unit 6 (6a to 6e). The finding's tree is the FIGURES lane, `lane/figures-2026-12-05` at
+`f1c9f785c964b97ca2f10faa0af5461b8297a508` (fetched; detached worktree `../figures`, outside this tree).
+Byte-equality between this tree and that tip (`git diff --stat HEAD FETCH_HEAD -- <files>`):
+- Table (1), the mint sites: STANDS. Empty diff on `src/domain/events/mutateEntities.js`, `src/domain/entities/npcs.js`,
+  `src/generators/people/representatives.js`, `src/data/institutionalCatalog.js`,
+  `src/domain/worldPulse/factionDensityKernel.js`, `src/lib/entities.js`, `src/domain/factionProfile.js`,
+  `src/domain/factionRelationshipUpdate.js`, `src/domain/npcProfile.js`, `src/kernel/slugify.js`,
+  `supabase/functions/generate-narrative/entityRefWrapper.ts`. (Its counts of born things with 0 hits rest on the run
+  of table (5) and fall with it.)
+- Table (2), the readers: NOT TAKEN on the figures tree (to be taken there in any case). Differing files include
+  `src/components/new/tabs/InstitutionsTab.jsx`, `PowerTab.jsx`, `ServicesTab.jsx`, `power/PowerStrata.jsx`,
+  `src/domain/display/galleryVeil.js`, `src/domain/display/publicSafe.js`, `src/lib/gallery.js`.
+- Table (3), where the row is made: DOES NOT STAND. Differing: `src/lib/gallery.js`,
+  `supabase/migrations/214_*.sql`, and migrations 215, 216, 217 exist here and not there.
+- Table (5), by execution: DOES NOT STAND. It rests on `tests/security/servedRecordPglite.js` (differs), the
+  migration chain and the client's door (differ).
+- Table (4): not written; it waits on (2).
+FEED-CURE 11 STOP (2): the seat's context line is reached; tables (2), (3), (5) are to be taken on the figures tree by
+the next seat. Nothing built; no migration; no stored shape.
+
+## THE MEASURE ON THE FEED TREE 2b815846b (CONFIRMED there; see above for what stands)
 
 Corpus: 12 births of this seat's own making (six tiers, two criminal dials), each SERVED through the migration chain
 under PGlite as anon (`tests/security/servedRecordPglite.js :: servedRoads`) on four roads (the gallery share at rest,
@@ -70,4 +92,3 @@ with their edges (by path: `institutions[].catalogId` 366, `npcs[].id` 273, `rel
 252/252/167, cast slots 32, defence `catalogId` 35, house-keyed map keys 16); a few are resource and chain keys that
 merely equal a house's name (7). The no-rename control was not run by this seat.
 
-FEED-CURE 11 MEASURED (the sha is in the chair's message)
