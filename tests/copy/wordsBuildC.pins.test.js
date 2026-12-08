@@ -122,8 +122,8 @@ export const ROWS = [
   ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', "'This settlement will be gone for good.", ": 'This cannot be undone. Export a copy first if you want one.'}"],
   ['BY-MESSAGE', 'B6', 'src/components/settlements/BulkActionBar.jsx', 'These settlements will be gone for good', "details={`This deletes ${selectedCount} settlement${selectedCount === 1 ? ' and its' : 's and their'} neighbour links. This cannot be undone. Export a copy first if you want one.`}"],
   // L11 (ruled by message): the clerk's affordance is withheld; the panel renders it only behind the constant.
-  ['BY-MESSAGE', 'L11', 'src/components/tableLedger/TableLedgerPanel.jsx', '        <TableClerkAffordance\n', '{clerkOffered && <TableClerkAffordance'],
-  ['BY-MESSAGE', 'L11', 'src/lib/tableClerk.js', 'export const TABLE_CLERK_OFFERED = true;', 'export const TABLE_CLERK_OFFERED = false;'],
+  ['BY-MESSAGE', 'L11', 'src/components/tableLedger/TableLedgerPanel.jsx', '        <TableClerkAffordance\n', '{TABLE_CLERK_OFFERED && <TableClerkAffordance'],
+  ['BY-MESSAGE', 'L11', 'src/lib/tableClerkOffered.js', 'export const TABLE_CLERK_OFFERED = true;', 'export const TABLE_CLERK_OFFERED = false;'],
   // RULED-8 (group 1): Profile, the founder's bio, Security, the recovery questions.
   ['RULED-8', 'PS5', 'src/copy/en.js', "civilityName:        'That name can’t be used here. Think this is wrong? Feedback & support.'", "'That name can’t be used here. If you think this is wrong, write to Customer Support.'"],
   ['RULED-8', 'FB2', 'src/components/account/FounderChairBio.jsx', 'Leave it empty and the chair speaks for itself.', 'under the same display consent\n          as your name.\n'],

@@ -580,3 +580,29 @@ saves left on Wanderer.' not to be '0 of 3 saves left on Wanderer.'"); restored,
 SEEN, NOT TOUCHED (no product line in this unit): the gauge's spoken text, `aria-valuetext` at `SaveQuotaMeter.jsx:111`,
 still ends ". at cap" at the cap, and the comment at `:100-101` still names the cut "· at cap" label. Neither prints;
 H3 ruled the printed label. The chair's to rule if the spoken text follows it.
+
+### C3-4. L11's FORM, AMENDED BY THE CHAIR, CONFIRMED (no word changes)
+
+`TABLE_CLERK_OFFERED = false` MOVED from `src/lib/tableClerk.js` to a module of its own that imports nothing,
+`src/lib/tableClerkOffered.js`; `src/components/tableLedger/TableLedgerPanel.jsx` reads it by a plain static import (the
+state and the mount effect that dynamically imported the clerk's module are gone; `useEffect` left the React import
+with them). `lib/tableClerk.js` is reached only by the clerk control's own `import()` on "Ask the clerk", as before C2.
+`tests/build/tableClerkLazy.test.js` unchanged and green. `tests/components/tableLedgerClerkWithheld.test.jsx`: its
+import (and its header's one mention) follow the constant to the new module; green before (the base file on the base
+source, 1 of 1) and after (1 of 1).
+THE ARM, RED FIRST: `tests/components/tableLedgerClerkUnloaded.test.jsx` (new) wraps `lib/tableClerk.js` in a recording
+double that counts each load; mounting the panel and letting every promise answer must count none; a second arm reads
+the constant false from the new module and holds that the module imports nothing. On the base source (the `src` diff
+reversed, sha256 c0c25de3 equal after re-apply, the new module moved aside): 2 red ("expected [ 'lib/tableClerk.js' ]
+to deeply equal []"; the module not found). At the tip: 2 of 2.
+PLANT: the constant set true: the withheld test reds ("expected <span> to be null") and the new arm reds on the value;
+mounting still loads no clerk module (the arm that counts loads stays green: the module loads only on the press);
+restored, sha256 equal.
+PINS MOVED with their lines (`tests/copy/wordsBuildC.pins.test.js` L11's two rows: the panel's line now
+`{TABLE_CLERK_OFFERED && <TableClerkAffordance`; the constant's row names `src/lib/tableClerkOffered.js`).
+EVERY READER of the panel or the clerk (`grep -rln "tableClerk\|TableLedgerPanel" tests`), by name: pendingEditProseLazy,
+tableClerkLazy, tableLedgerClerkUnloaded, tableLedgerClerkWithheld, tableLedgerPanel, dmScreenEmptyLibraryLink,
+wordsBuildC.pins, aiFallbackTotality, aiSurfaceSourceScan, screenLetterFeedAtRest, dmScreenWizardNewsPrivacy,
+oracleRemoved: 227 passed, 6 skipped at the tip. THE HASH CONDITION (T-27): `tests/ui/safetyReaderBytes.test.jsx`
+red at the base and at the tip by the same list, 3,235 entries, sha256 of the list 46a79b11f5fa5f37 before and after:
+EQUAL.

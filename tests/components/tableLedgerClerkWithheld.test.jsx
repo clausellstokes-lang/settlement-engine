@@ -2,7 +2,7 @@
 /**
  * tests/components/tableLedgerClerkWithheld.test.jsx — L11 (ruled by message): the Session Ledger's clerk.
  *
- * While lib/tableClerk.js :: TABLE_CLERK_OFFERED is false the panel shows no clerk control and makes no clerk
+ * While lib/tableClerkOffered.js :: TABLE_CLERK_OFFERED is false the panel shows no clerk control and makes no clerk
  * request; the manual bucket picker stays. The supabase client is a recording double: every functions.invoke is
  * kept, and none is made. The plant (the constant set true) shows the control and reds the first arm.
  */
@@ -21,7 +21,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 }));
 
 import TableLedgerPanel from '../../src/components/tableLedger/TableLedgerPanel.jsx';
-import { TABLE_CLERK_OFFERED } from '../../src/lib/tableClerk.js';
+import { TABLE_CLERK_OFFERED } from '../../src/lib/tableClerkOffered.js';
 
 afterEach(() => { cleanup(); });
 

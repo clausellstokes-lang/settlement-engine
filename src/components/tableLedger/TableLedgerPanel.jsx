@@ -15,7 +15,7 @@
  * Lazy-loaded (off first paint); the finite-semantics core (tableLedger) + the
  * clerk transport are imported here, in a lazy chunk — never eager.
  */
-import { useEffect, useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useStore } from '../../store/index.js';
 import { sans, FS, SP, R, INK, SLATE, SLATE_BG, MUTED, CARD, AMBER_DEEP, RED } from '../theme.js';
 import {
@@ -39,6 +39,9 @@ import Badge from '../primitives/Badge.jsx';
 import Disclosure from '../primitives/Disclosure.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+// L11 (ruled by message): the clerk's affordance shows only while this is true. Its module imports nothing, so
+// reading it loads no module of the clerk (lib/tableClerk.js stays behind the control's own dynamic import).
+import { TABLE_CLERK_OFFERED } from '../../lib/tableClerkOffered.js';
 
 // House-voice labels for the closed vocabulary (the chronicler's register).
 const KIND_LABELS = {
@@ -92,16 +95,6 @@ export default function TableLedgerPanel() {
   const [band, setBand] = useState('moderate');
   const [flavor, setFlavor] = useState('');
   const [note, setNote] = useState('');
-  // L11 (ruled by message): the clerk's affordance shows only while lib/tableClerk.js :: TABLE_CLERK_OFFERED is
-  // true, read through the module's one dynamic import (no static edge to it may exist).
-  const [clerkOffered, setClerkOffered] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    import('../../lib/tableClerk.js')
-      .then((m) => { if (alive) setClerkOffered(m.TABLE_CLERK_OFFERED === true); })
-      .catch(() => {});
-    return () => { alive = false; };
-  }, []);
 
   const spec = KIND_SPEC[kind];
 
@@ -246,7 +239,7 @@ export default function TableLedgerPanel() {
 
       <div style={{ display: 'flex', gap: SP.sm, alignItems: 'center' }}>
         <Button variant="primary" size="sm" onClick={record} disabled={!canRecord}>Record it</Button>
-        {clerkOffered && <TableClerkAffordance
+        {TABLE_CLERK_OFFERED && <TableClerkAffordance
           // The clerk grounds on the SAME rosters the manual picker offers: canonical
           // stressors (all aliases), the compromised exposure roster, and the
           // institutions/resources the economy verbs act on — so the two paths can
