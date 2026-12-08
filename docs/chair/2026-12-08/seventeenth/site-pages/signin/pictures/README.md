@@ -2,7 +2,8 @@
 
 Each picture is one screen of the page, today on the LEFT and rebuilt on the RIGHT, taken from the two production builds
 on 2026-12-08 (the sign-in service answered with a refusal; nothing was sent anywhere). The 1440 pictures are shown at
-six tenths of their size.
+half their size. RETAKEN 2026-12-08 after the first-screen cure (SITE-PAGE SIGNIN 3): the rebuilt page is as tall on the
+first screen as today's.
 
 | File | What it shows |
 |---|---|
@@ -18,4 +19,8 @@ password and the "Sign in to continue" line sit above the fields as plain notice
 house's red ink), not with a coloured bar at the left. The fields are a little taller with 16 px text; the focus ring
 stands 2 px off the field. "Sign in" is the one gold button, square-cornered; "Forgot password?" is a plain button under
 it; the other ways in are plain and square. "New here? Create an account" closes the page as a sentence.
+THE FIRST SCREEN: everything a visitor sees today without scrolling is there rebuilt without scrolling, at a desk and on a
+phone, with the "Sign in to continue" line and without: at a desk "Email me a sign-in link" and "New here? Create an
+account" stand on the first screen as they do today. To do it the rebuilt column is set closer: 8 px between its parts
+(16 before), a field's label 4 px above its field, and the product's name begins where today's does.
 Nothing else changes: every word, every field, its kind and label, their order, and what each button sends and where.
