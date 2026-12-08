@@ -1,5 +1,7 @@
 # WORDS-BUILD C: STATE
 
+CLOSING WORD: WORDS-BUILD C STOP RULED-8 (RULED-1 F, -9, -7, -4 s5 with T-1 and DS4, -6 built; RULED-8 whole left; see LEFT below).
+
 BASE: e5ce0621e7a1f9fb1fdc9df0f41f68d2bd96fc40 (`git rev-parse HEAD` at seating; the fourth join with wave 0 and the doors).
 BRANCH: `lane/words-build-c-2026-12-08`. Chair: session_019yED1SKqbHW8cJMgVvEVp3. No pull request.
 
@@ -31,7 +33,15 @@ and this table run against the base's source (the ruling's source diff reversed,
 |---|---|---|---|---|
 | RULED-1 F | 34b5f02ba7 | 1 | 3 red | 60 of 60; plant reds 2 |
 | RULED-9 | a56ea20cd2 | 19 | 28 red of 69 | 70 of 70 and 277 of 280 readers (3 red: base's, below) |
-| RULED-7 | (next commit) | 30 | 40 red of 101 | 51 of 51 moved pins; 377 of 388 readers before the pins moved |
+| RULED-7 | 165dfa3aa6 | 30 | 40 red of 101 | 51 of 51 moved pins; 377 of 388 readers before the pins moved |
+| RULED-4 s5, T-1, DS4 | 9290849346 | 14 | 17 red of 74 | 164 of 165 readers (1 skipped) |
+| RULED-6 | 46f8714db8 | 12 | 21 red of 91 | 153 of 153 readers |
+
+The named gates after each ruling (CONFIRMED, each through `sh scripts/gate-tail.sh`): `tests/copy` whole red only by
+voiceMechanics (2, the base's); `copyKeyResolution.walker`, `samenessCensus.walker`, `errorCopyBaseline` 38 of 38;
+`prerenderRoutes`, `metaShell`, `sitemap` 34 passed, 6 skipped. The selling door's table names
+`settlements/SaveQuotaMeter.jsx`: `sellingDoors`, `sellingDoorsPricingPage`, `doorSites.walker` 29 of 29 at the base and at
+the tip. No other door table names a file this lane changed (searched by file name).
 
 ## THE OWNER'S LIST (old beside new; his veto by row id)
 
@@ -116,12 +126,56 @@ NOT BUILT in RULED-7: V4 (the Surveyor's note). The ruled line is one line in pl
 Listed, not guessed. N3 (not accepted this release), C17, B6, L11 (by message), H5, C13, F4, F14, H4, B7, D10-D12
 (door), L1, L2, L9, L10 (asked).
 
+### RULED-4 (the Account page: head, errors, Data and privacy; the transfer panel; the import dialog)
+
+| Row | Where | Old | New |
+|---|---|---|---|
+| A1 | the Account page's eyebrow | Your account | (cut) |
+| E1 | a failed profile save (only when the service sends no message) | Profile update failed | Your profile was not saved. Try again. |
+| E2 | the billing portal failed (same) | Billing portal failed | The billing page did not open. Try again, or write to Customer Support. |
+| D4 | Data, import | Imported records are added under this account, never overwriting unrelated work. | Imported records are added to this account. Nothing you have is overwritten. |
+| D9 | Data, export failed | Your saved settlements could not be loaded. Please try again. | Your saved settlements did not load, so nothing was exported. Try again. |
+| D11 | Data, delete content | Permanently remove all your saved content. This cannot be undone. | Remove all your saved settlements or all your campaigns. This cannot be undone. |
+| D12 | Data, the delete confirm | Delete all {settlements}? This permanently removes … | Delete all {settlements}? This removes … |
+| D15 | Data, delete my account | This requests permanent deletion of your account and all associated data. There is a short grace window during which you can contact support to cancel. | This asks for your account and its saved work to be deleted. It is carried out after a short grace window, during which you can ask Customer Support to stop it. The Privacy page lists what is kept. ("Privacy page" is a link) |
+| D16 | the delete confirm's button | Permanently delete | Delete my account |
+| D17 | after the request | Your deletion request has been received. Your account is scheduled for removal and we are signing you out now. Contact support if this was a mistake. | Your deletion request has been received. Your account is scheduled for removal, and you are being signed out. Write to Customer Support if this was a mistake. |
+| D18 | under the delete block | Deleting your account erases your data per our privacy policy. | (cut) |
+| AC4 | AI and keys | Your key is stored encrypted, used only server-side, and never shown again after you save it. | Your key is stored encrypted and read only on the server. It is not shown again after you save it. |
+| T-1 (G9) | a founder's Account page, "Founder seat transfer" | Founder seats can change hands through the official transfer process. Transfers are coming under the published terms. | (cut: the panel prints nothing while its switch is off; with the transfer switch off only the buyback may show, under its own switch, which is off) |
+| DS4 | the campaign import dialog | Your words (kept verbatim, shown in the chronicle, never changes the mechanics) | Your words (kept verbatim, shown in the chronicle, does not change the mechanics) |
+
+D19 ("Yes, delete permanently") KEPT, as the chair ruled against the seat. D11's "This cannot be undone." checked
+(RULED-6 s3): the wipe calls `removeSavedSettlement` and `deleteCampaign`, both undoState none in the registry, and the
+service deletes the rows. DS4 proven by read: an imported row's flavor reaches only the history line's text
+(`src/domain/tableEvents.js:205`, `:351`; `src/lib/campaignImport.js:143`). DS4's ledger half (`TableLedgerPanel.jsx:225`)
+HELD with ask 1. T-1 BUILDER'S NOTE: the panel printed "Loading…" under its heading while the read ran; it now prints
+nothing until the switch is known (an arm: `tests/components/accountSeatTransferPanelSilent.test.jsx`).
+
+### RULED-6 (the Account page: privacy panel, image, recovery, Preferences, deletion)
+
+| Row | Where | Old | New |
+|---|---|---|---|
+| P10 | the research switch's title and name | You're helping improve the generator | Generator research |
+| P14 | the reserved switch's title | AI-prose research (coming later) | AI-prose research |
+| P15 | the reserved switch's line | Reserved for future prose-quality research. Off, and gates nothing today. | This switch is off and controls nothing. |
+| P16 | the reserved switch's note | Not used yet. | (cut) |
+| ID3 | Profile, the image | ... The original file, and anything your camera recorded in it, never leaves this browser. | ... stays in this browser. |
+| ID4 | Profile, no image | Without an image you keep your initial, which is a perfectly good way to appear. | Without an image you keep your initial. |
+| SQ2 | Security, recovery questions | Pick two questions and answer them. We will ask one of them at random if you ever need to recover your account. | Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random. |
+| SQ7 | the same, the other form | Set two questions and answers. If you ever forget your password, we will ask one of them at random to confirm the account is yours. | Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours. |
+| EP3 | Preferences, the load failed | Email preferences could not be loaded. No consent setting was assumed. | Email preferences did not load. Nothing was changed; press Retry. |
+| EP6 | Preferences, product updates | Occasional notes when a meaningful new feature ships. Rare, never a newsletter. | Notes when a new feature ships. |
+| EP8 | Preferences, the "Realm activity" switch | Realm activity; Nudges when a saved realm has stirred and there is something new to review. | (the switch cut from the list; nothing stored changes) |
+| X2 | Data, deleting all campaigns | Delete all campaigns? This removes {n} campaigns. | ... This removes {n} campaigns. The settlements in them stay in your Library. |
+
 ## MOVED (the old no longer stands)
 
 | Ruling | Row | Ruled old | What stands now | Changed by |
 |---|---|---|---|---|
 | RULED-9 | T12 | Set a New Password | Set a new password (already the new: counted standing) | 689a80e337 (wave 0, P30) |
 | RULED-9 | T13 | Purchase Complete | Confirming your purchase | 689a80e337 (wave 0, P30) |
+| RULED-8 | SB1 | Subscription & Credits | Subscription (`account.subscriptionHeading`, the joiner's read; not re-checked here) | wave 0 |
 
 ## Reds that stand on the base (run at the base worktree, same file, same names)
 
@@ -139,6 +193,20 @@ bang 2. MEASURED: the two marks are `(?<!` and `(?!` in the template literal tha
 (`stringLiteralContents`, its E10) skips a `RegExp(...)` pattern and the JSX reader does not. NO PRODUCT LINE CHANGED.
 For the chair: the arm's misreading.
 
-## Next
+## LEFT: RULED-8 WHOLE (the Account page's rest), for a successor
 
-RULED-4 section 5 and T-1 (the transfer panel's edit is in the tree, not committed), then RULED-6, RULED-8.
+STOPPED at my line (COMMON-SEVENTEENTH point 6) at the end of RULED-6. RULED-8 is not begun: no file of it is changed
+here. Its rows (`ROWS-C.tsv`, ruling RULED-8; the table `PAGE-account-4.md` on lane/site-words-8-2026-12-06): PS5,
+FB2-FB4, SE5, SE10, SE13, SE14, RQ2 (NEW, a builder's condition), SB2, SB4 (the chair's amendment: the clause prints only
+while the free narration is unused, read from the server's fact, else cut), SB6, SB9, PH2, AR2, AR6 (NEW, a builder's
+condition), RF1, RF2 (the chair's form), RD1, RD2, RD4, RD6, MS2, MS3, MS5, MS6, MS8, SU2, TK2-TK5, TK7, DA1, DA3 (the
+condition: read the import's failure path first), DA4, DA5, DA10, DA11 (`src/store/accountImportBody.js:771`), AK1, AK2,
+AK4, AK6, AK8, AK9, AK11, AK13, AK14 (the condition: read where a Surveyor request spends), AK15, AU2, AU3, SO1; SE11
+(the two-factor block cut); PP1-PP6 (the product-defaults block's mount withheld). SB1 is MOVED (above). Not built:
+ID7, TK9 (by message); SB3, DA8 clauses, DA9, DA12, DA14, DA15 (door reader); PP5 (door). Pins: `PAGE-account-4.md`
+section 3.3. The SAME TOOLS resume it: add RULED-8's rows to `tests/copy/wordsBuildC.pins.test.js`, move the pins, run
+the readers (`grep -rln` of the changed files' names under `tests`), red first by `git diff src > p; git apply -R p`, run,
+`git apply p`. THEN COMMON-REBUILD point 11 (merge the join, `git fetch origin lane/fourth-join-2026-12-06`), the
+gates again, and the close.
+
+ALSO LEFT: the proof tool's run (COMMON-REBUILD point 9) when REBUILD-GUARD 1's tool has joined; the two asks above.
