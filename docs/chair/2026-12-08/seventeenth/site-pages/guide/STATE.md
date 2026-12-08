@@ -117,13 +117,41 @@ Would move with this change (each read whole before it is changed; figures said 
   used by the Guide, not changed. `useAboutHashScroll.js`, `aboutMapping.js`: shared with About, not changed.
 - `src/config/pageBackgrounds.js`: shared lines `WASH_NAMES`, `VIEW_GROUNDS` (one entry each added).
 
+## PART 1: BUILT SO FAR (2026-12-08 ~20:55 UTC)
+
+Commits on the lane after part 0 (f2fd340e04): 4bd3a979d (layout: head, index, Quick start, Power user, Reference,
+FAQ; wash listing; `guidePage.css`; the red-first test; the manifest entry), 8b894185c (WORDS N6: "In this guide",
+its own commit), the index-row link fix (layout), 98702aef0 (first pictures). Files: `src/components/HowToUse.jsx`,
+`src/components/howto/HandbookVoiced.jsx` (the voiced essay's dark card off, words kept), `src/config/pageBackgrounds.js`
+(`WASH_NAMES` + `guide`; `VIEW_GROUNDS['about-guide'] = { wash: 'guide', width: 'reading' }`),
+`src/styles/wash/wash-guide.css` (generated: seed 65244, sides 194/190, head 114, foot 205; `--check` OK, terms and
+privacy unchanged), `src/styles/guidePage.css` (the page's own rules), `tests/components/guideGrammar.test.jsx` (new),
+`tests/design/siteGrammarSheet.test.js` (one arm for guidePage.css), `scripts/mutation-coverage-manifest.json` (one
+rationale entry for the new test).
+
+- RED FIRST (CONFIRMED): `guideGrammar.test.jsx` on a scratch copy of the base (`git archive 954738e697`,
+  node_modules linked): 3 of 3 red. At 8b894185c: arm 1 GREEN, arm 3 GREEN, arm 2 RED on the Living world only
+  (`LivingWorldTab.jsx` not yet composed: its system cards' stripes, pills and 12/12.5/13 px). Plants NOT YET RUN (they
+  need arm 2 green): (1) drop ` sg-sheet--reading` from HowToUse's sheet; (2) `Tip` back to `<p style={{ fontSize: 12 }}>`;
+  (3) the index href `#${u.anchor}x`. Each: sha256 the file, apply, run the test (that arm red), restore from a copy,
+  sha256 equal.
+- GATES at the layout commit (CONFIRMED, 17 files by name): green but `guideGrammar` arm 2 (above) and
+  `aboutSplit.test.jsx` pin 3, three arms (PageHeader: QUESTION 3 sent to the chair). `aboutSplit` §3 "every nav card
+  renders its sentence rung" stays GREEN: the index row is the link, its children the name then the line. The door
+  tables `doorsGuideHowToUse`, `doorsGuideSites`, `doorSites.walker` GREEN before (base run) and after.
+- PICTURES 98702aef0 (top at 1440 and 390, base beside tip) seen by this seat: the head, "In this guide", the ruled
+  index and the start of Quick start on paper over the washed painting.
+
 ## FOR THE OWNER (what he would see changed)
 
-Nothing yet. Part 1 fills this.
+The Guide: the painting is washed pale with paper under the words; the reading type is 16 px (was 12 to 12.5); one
+column; the title and its italic line set plain; "In this guide" over a ruled list of the five parts in place of five
+gold-edged boxes; numbered gold circles become a plain numbered list; tips and the dark "why it works" card become
+plain paragraphs; the Reference's rows a ruled list. Not yet: the Living world part (still today's cards).
 
 ## FOR THE OWNER'S SIGNING
 
-Nothing yet.
+Nothing yet (sizes, first paint and the line-keyed registers are measured at the close).
 
 ## OWNER'S LIST (words)
 
@@ -131,8 +159,32 @@ Nothing yet.
 |---|---|---|---|
 | N6 | Guide, head | (the five boxes, no heading) | "In this guide" over the list of the five parts (RULED-2 row N6; roadmap 4.I2 add 1) |
 
+## OPEN QUESTIONS TO THE CHAIR (sent 2026-12-08 ~20:20 UTC; no answer yet)
+
+1. The Living world thesis mark `ground="dark"` -> the default (paper) face? (`doorsGuideLivingWorld:62-63` pins gold).
+2. `AccountFAQ` on the Guide: leave as is, a variant owned by Account's lane, or a Guide-own fold?
+3. `aboutSplit.test.jsx` pin 3: the successor guard for HowToUse (anchor `className="sg-head"`, one h1 there)?
+
 ## RESUME PLAN (a successor starts here)
 
-1. Part 0 is pushed. Next: the red-first arm (`tests/components/guideGrammar.test.jsx`), red on the base.
-2. The recipe steps 3 to 6 for the head, the index and Quick start and Power user; "In this guide" in its own commit;
-   first pictures commit; then the Living world, Reference, FAQ; then the proofs.
+Set up: `npm ci`; base build served on 4181 (`git archive 954738e697` or build at the base), tip on 4182 (see the top).
+1. `src/components/howto/LivingWorldTab.jsx` (the Guide alone renders it), by part 0's map L2 to L6: the thesis card's
+   fill off (h2 kept, the mark its next sibling, as `doorsGuideLivingWorld:60-61` reads; its `ground` waits on Q1); the
+   diagram `<figure className="sg-plate"><div className="sg-plate-ring"><img ...></div></figure>` (img inline style off);
+   the pantheon: `<div className="guide-rubric"><span className="guide-caps">Sample pantheon</span><span
+   className="guide-caps" title=...>{chip}</span></div>`, h3, p, the deity rows as `.guide-rows` (two spans each), the two
+   red-label lines as p (red kept: meaning); the ladder: h2 kept, each rung a `div.guide-group` with h3, p, the Button as
+   it is (the 3 px top rules off); systems: lead p, each card `div.guide-group` with `div.guide-rubric` (title span +
+   chip `span.guide-caps`), claim p, italic p (`guide-aside`). Remove COLS/NO_BREAK and every inline size/border/fill.
+   Then `guideGrammar` must be 3 of 3 green; run the three plants above.
+2. Gates by name: `tools/gates.txt` (43 files) + `guideGrammar`; compare with part 0 (d)'s base reds (7 files, 10
+   tests). Check `proseNumerics`, `observedShapeReaders`, `sourceCitationIntegrity` for NEW rows from line shifts in the
+   three files (FOR THE OWNER'S SIGNING if any; never re-recorded).
+3. Pictures, full set (at most 12): the top and one middle screen (the Living world: `--scroll #the-living-world`) at
+   1440 and 390, base beside tip; `tools/pictures.mjs`. Removed in the commit before the close.
+4. Proofs: `guideMeasure.mjs` tip (words = base + 3; text equal but "In this guide" and the step digits now drawn by
+   the list); `offPaper.mjs` 0 at both widths with its plant; `scrollCost.mjs` (STOP if dropped frames > 2x base
+   worst: 46 at 1440, 20 at 390) and `printMeasure.mjs`; the proof tool (rebuild-guard `proofPages.mjs`) base beside tip
+   on `guide` and the fixed set; `contrast`, `pageClashCensus.walker`, the door tables, by name.
+5. Merge the join (`git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`; keep every lane's
+   `WASH_NAMES`/`VIEW_GROUNDS` entries; generator and `--check` again), gates again, close `SITE-PAGE GUIDE BUILT <sha>`.
