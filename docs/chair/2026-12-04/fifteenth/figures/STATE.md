@@ -3,6 +3,26 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 9: UNITS 7a AND 7b (THE FACE OF A POWER ON A SHARE; THE NUMBER RULE'S ARM CAN RED), from f1c9f785c9 on 2026-12-08 (opened 19:30 UTC)
+HEAD taken: `git rev-parse HEAD` = f1c9f785c964b97ca2f10faa0af5461b8297a508 (as the start file names). Setup: `npm ci` (exit 0), the
+repository unshallowed, the chair's record in a read-only worktree at `../chair`.
+
+### (i) THE MEASURE (written 2026-12-08 19:58 UTC, before any change to src)
+Records: `tests/helpers/dmEditedRecords.js` (committed with the arms): births of the six sizes, each under one forced stress of
+the faces table (eleven stresses, 66 births), and each as its owner edits it (every power but the ruler renamed with `storeKind`;
+a power added in the draft, given a share, renamed; the ruler renamed). Roads read: the opted-in full share (`atRestDossier`,
+`gallery_share_dm`), the veiled projection (`publicVeiledRecordOf`), the page at rest. The script stays in scratch (rule 13).
+**Table (1): every key, other than the face's own list of positions, under which the number rule empties or changes a value
+inside a key the full share keeps (income rows and power rows, served rows only):**
+| key | count | what reads it | what prints differently |
+|---|---|---|---|
+| none, on births and on records the owner edited (66 + 66) | 0 | | nothing |
+- The face's own list (the key the unit cures) is the only value the rule changes inside a kept key on this corpus. On births
+  and campaign members the reader found no number inside a kept key at all (its guarantee 5); this corpus agrees for births.
+**Table (2): every owner-only key the veiled projection serves today:** its rows (key, count, reader, what prints differently)
+went to the chair by message (rule 13), five rows on this corpus; the face's key is one of them and is the only one this unit
+strips. The chair rules the other rows; nothing is stripped for them here.
+
 ## FIGURES 8: UNIT 6, PARTS 1-4 (`kind` MEASURED; THE GUARD'S ARM; THE GATES; THE PLANTS), from 5d927449cb on 2026-12-06 (opened 2026-12-06 21:17 UTC)
 **FIGURES UNIT 6 BUILT** (written 2026-12-06 23:13 UTC): parts 1-4 done; no code changed by this seat.
 HEAD taken: 5d927449cb6c (the lane's tip, FIGURES 7's STOP 6e-id), fast-forwarded from the local 71d10e28a8.
