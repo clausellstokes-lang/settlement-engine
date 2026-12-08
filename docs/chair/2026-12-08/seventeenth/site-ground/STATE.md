@@ -730,3 +730,21 @@ THE LANE'S SEVEN FILES by name (viewGrounds, pageBackgrounds, washWrapper, washO
 viewPageGround): base f4f458a8c7 358 passed 2 skipped, tip 382 passed 2 skipped (the 24 new arms; both run here, the base in a detached worktree).
 "HOW A VIEW LISTS ITS PAGES" AMENDED: items 2, 3, 3a, 4 and 7 (what Create's lane does).
 
+
+### UNIT 3b'S REMAINDER, BUILT: the walker's red on washOutlines.test.js cured in the test
+
+`tests/lint/negativeAssertionAnchor.walker.test.js` on bd50d18cc: red, naming only `tests/build/washOutlines.test.js`
+"2 un-anchored negative assertion(s) at line(s) 79, 80 (frozen ceiling 0)" (78-79 before unit 3b's import moved them).
+CURE, in the test only, by the walker's own form (`tests/helpers/anchoredNegatives.js`):
+`expectAbsentWithAnchor(code, '!important', '--wash-mask: url()', ...)` (the anchor is the mask's declaration as the
+same read and strip leave it), and the colour check as a selection over each declaration's kind
+(`expectAbsentWithAnchor(kinds, 'colour', 'plain', ...)`, a kind being `colour` when the value names a hex or rgb
+colour). No roster row added, no ceiling raised. AFTER: the walker and the file 16/16 (9 + 7); eslint clean.
+THE BITE, BEFORE AND AFTER (plants on `src/styles/wash/wash-terms.css`, sha256 db96d4a9fdd93c23 before = after):
+I, `!important` in a declaration: before, the law arm red (`not to match /!important/`); after, red
+(`EXCLUSION [wash-terms]`). II, `color: #123456` outside the mask: before red (`not to match /#[0-9a-f]...`); after
+red (`EXCLUSION [wash-terms: no colour outside its mask]`). III, the mask's declaration stripped away (the drift a
+bare negative survives): BEFORE, the law arm GREEN (2 passed, run on f4f458a8c7 in a detached worktree: the vacuity
+the walker names); AFTER, red (`LIVENESS ANCHOR [wash-terms]`). In each plant the two `--check` arms red as well (a
+typed file is not the generator's own). The module-scope ratchet's A4 row (`tests/build` 30 against 29) is
+`tests/build/accountGalleryLazy.test.js` (DOORS 14), not this lane's: said to the chair, not cured here.
