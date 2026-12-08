@@ -1,6 +1,6 @@
 JOIN-REDS 3 STATE. Tree: `lane/fourth-join-2026-12-06` at 23ff6b4b62 (git rev-parse HEAD: 23ff6b4b62d6f20f5c29c866cb75f0478816f116, which holds 741fe2e3c0). Branch `lane/join-reds-domain-2026-12-08`.
 
-**LATEST (22:26Z): the new one laid (e0e9748cc); 2.1 to 2.4 laid (four FIGURES). Next: editDeclarations timing, then 2.5 mergeLadderHeldKeys.**
+**LATEST (22:30Z): JOIN-REDS 3 STOP 2.5 mergeLadderHeldKeys. The new one re-pointed (e0e9748cc); 2.1 to 2.4 FIGURES; editDeclarations the budget under load; the table in 4.**
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -75,3 +75,30 @@ History: this checkout was shallow (cut at 7087d60b7); deepened by `git fetch --
 | 0 | 5559e315... / d4c0f4e9... | 3445e5d33ca07904a97f607e51bae547f8a5ddb7dd2b6d370144ae85f52417d4 / e942b941529bdf39c4308a536a9be48c2e77cda0313e4fe5fbf7aaa4bceb80f9 |
 | 21 | 71ea4d5f... / c45eaea5... | c9c7b8434330a10daad76942c0f3e4ff20be527e34fb153f93a91bb4d069df7d / 7a13f2d2d1fcacd697cc52500d108441fe199789aeab802ddb56438bc0e6cb89 |
 | 42 | 8ff7bc48... / ba5c465c... | 627815b98e8e5d5e119573418b3a57470c13f31883c7d551107ab0dbfb7b3bea / d53eb58a32ff0d305534653d54847c2fa430d319bb434ba23b11a38022785fe8 |
+
+### 2.5 `mergeLadderHeldKeys` (3): NOT STARTED (this seat's context line). See STOP below.
+
+### 3. `editDeclarations` (the hook timeout under the whole suite)
+
+ALONE at the tip, three times (22:29Z to 22:30Z, load 1.2): 6 of 6 green each time; Duration 8.63 s, 9.05 s, 9.33 s; tests 6.23 s, 6.45 s, 6.63 s. Its one `beforeAll` (line 282) generates the A1 corpus (CORPUS_SEED_COUNT 8 over CORPUS_TIERS) by `generateSettlementPipeline`; with the tests' own times summing to about 2.8 s, the hook takes about 3.4 s alone. The budget it broke is vitest's DEFAULT hookTimeout, 10,000 ms (no `hookTimeout` in the vitest config): about 3x headroom alone, exceeded only under the whole shard's load (shard 4/4 ran beside the runs seat's push hook). LAID: THE TEST'S BUDGET UNDER LOAD, NOT A REAL SLOWNESS OF THE TREE. No budget changed. What it would take, for a ruling: a per-hook budget on that `beforeAll` (its corpus is the work), or the shard run without a concurrent push.
+
+## 4. THE TABLE
+
+| file | test | what it guards (its header) | red since | laid as |
+|---|---|---|---|---|
+| customContentTierGates | PIN 3 "the factions-bucket reader set is exactly the Event Composer" | nothing but the Event Composer reads the factions bucket; no generation module | a74e3ffee (DOORS-DRAW), CONFIRMED | the pin's own reading of a moved line, RE-POINTED by ruling at e0e9748cc (old beside new in 1); the gate holds by rendered arms |
+| governmentNameClassifiers127 | 127-31 F3 "no more short literals of a renamed word than listed" | no new renamed-word literal where a power's name is read (closed list, shrink-only) | aa5557707 (CL-3a), CONFIRMED | FIGURE: LISTED[institutionDescShown.js] 0 -> 1 (an import path) |
+| townCartographyCalibration | W2 "every sampled row reproduces its manifest record exactly" | a frozen measurement cannot silently decay | c6c244964 (CLOSE-7 B1(i), R24), CONFIRMED | FIGURE: three desert rows, institutions 83 -> 80, 98 -> 95, 15 -> 14 (table in 2.2) |
+| worldFactRederive | EM-B2b A7 "a no-layer re-derivation is still the committed golden" | the goldens cannot see a world-fact edit | e8304992a (NAMES-1), CONFIRMED | FIGURE: stride 7 of 7 -> 0 of 7 against the golden master; no-layer = fresh 7 of 7 |
+| editWorldFactResources | EM-B2b2 A2 "the no-edit path is unmoved" | a dormant re-derivation moves no byte | e8304992a (NAMES-1), CONFIRMED | FIGURE: three rows' derived digests (table in 2.4) |
+| editWorldFactResources | EM-B2b2 A6 "the mark is not the echo" | a replay of the resolved config is never the DM's word | e8304992a (NAMES-1), CONFIRMED | FIGURE: three rows' replay digests (table in 2.4) |
+| mergeLadderHeldKeys | EM-R8 A2 "the escalation census by channel" | the ladder never overwrites a held key | NOT PLACED | NOT LAID (STOP) |
+| mergeLadderHeldKeys | EM-R8 A5 "THE PROMISE: the repairs sub-path is never read and never written" | (the same) | NOT PLACED | NOT LAID (STOP) |
+| mergeLadderHeldKeys | EM-R8 A6 "where no rung fires the merged record IS the post-pass pipeline" | (the same) | NOT PLACED | NOT LAID (STOP) |
+| editDeclarations | (file-level) "Hook timed out in 10000ms" | (the EM-A1 declarations) | not red alone | THE TEST'S BUDGET UNDER LOAD (3) |
+
+No DEFECT found; no product file changed. The one test edit is PIN 3's re-point (e0e9748cc), ruled in the seating prompt.
+
+## 5. STOP, FOR A SUCCESSOR (from this STATE alone)
+
+`JOIN-REDS 3 STOP 2.5 mergeLadderHeldKeys`. The file alone at the tip runs 270 s (8 tests, 3 red): A2 "the config channel escalates on both world-fact edits, at the figures measured at this landing: expected [Array(2)] to deeply equal [Array(2)]"; A5 and A6 "the quiet trials … expected 470 to be 471". Recipe used above: a scratch worktree with `npm ci` once (the lockfile differs from the tip only in `ws` back to 2026-11-15); `git bisect start --first-parent <tip> <green>` then `git bisect run` a script that runs `npx vitest run <file> -t <name>` (exit 0 green, 1 on "Tests … failed", 125 otherwise), then the same into the merged side of the first red merge; confirm by running the commit and its parent. A green start: the file's last change (`git log -1 -- tests/domain/mergeLadderHeldKeys.test.js`). By reading only, a guess and no more: its figures are measured over generated trials, so the same ruled generator moves (e8304992a, c6c244964) are candidates.
