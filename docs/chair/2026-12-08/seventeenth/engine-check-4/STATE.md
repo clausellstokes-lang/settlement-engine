@@ -1,0 +1,90 @@
+# ENGINE CHECK 4 — state (a reader seat of the seventeenth chair; branch `lane/engine-check-4-2026-12-08`)
+
+Seat: ENGINE CHECK 4 (E4), a reader. Its whole work is guarantee 2 of the start file, "THE SERVICE AT ITS LIMITS (the
+real handler)", clause by clause; guarantee 1, the measure and guarantee 3 are other seats'. It reads by execution and
+changes no source and no test. Start file: `docs/chair/2026-12-08/seventeenth/prompts/START-ENGINE-CHECK-2.txt` on
+`lane/chair-2026-11-08` (record tip read: 445ee4203c), read with "ENGINE CHECK 4" for "ENGINE CHECK 2", with its seating
+prompt (newer; it wins where they differ). CONFIRMED = executed in this seat; READ = read in the code, not run.
+Hours from `date -u`. Times and sizes are of this container, never of the live site. A way past a limit, and what the
+service keeps beyond its header, go to the chair BY MESSAGE ONLY (rule 13): this file says the word, the counts and the
+method.
+
+## STATE 1 (written 2026-12-08 19:22 UTC): the tree, the stand-in, clause (i)
+
+### The tree read (CONFIRMED)
+- This branch was made at cc86fe3d01 (ENGINE CHECK 2's tip; the join 1aeee92d6a and its two STATE commits) and carries
+  only files under this folder.
+- THE SCRATCH MERGE, outside this checkout and never pushed: `git worktree add --detach ../merged
+  1aeee92d6a89164e7519ff5687c34e28f90cf152`, then `git merge --no-ff 37afa816946c2acf5f6a978b56c0424a21269a08` (the
+  engine cure). It CONFLICTED IN THE TWO PLACES THE SEATING PROMPT RULES, AND ONLY THERE; both resolved exactly so:
+  (a) `src/copy/en.js`, above `staffOnly`: the cure's `rerollTooLarge` and `rerollFailed` with their comments first,
+  then the join's comment over `staffOnly` (ending "(the chair's ruling on P27, 2026-12-06)"); the cure's older comment
+  over `staffOnly` dropped. (b) `src/store/settlementRegenAction.js`, the imports: the cure's `sectionRerollRefusalOf,
+  SECTION_REROLL_REFUSAL_REASONS` from `../lib/engineRefusal.js`, then the join's `DOOR, doorClosed` from
+  `../lib/underDevelopment.js`; the join's `engineRefusalOf, ENGINE_REFUSAL_REASONS` import dropped.
+  The resolved blobs are 329fcda366 and 938c28fc4e, and the local merge commit's tree is 735d87ec35: ALL THREE EQUAL
+  ENGINE CHECK 2's (its STATE 1). The commit hook (lint-staged) changed nothing. `npm ci` in `../merged` (its own install).
+- Edge bundles rebuilt in `../merged`'s WORKING TREE ONLY, three runs byte-equal (`sh tools/rebuild-edge.sh ../merged
+  <scratch>/edge`): engine sourceHash 8eb470a185dfdc2e, engineVersion 397547f2d0b01f6e, 498 inputs, none outside the
+  tree; five bundles move from the committed ones (aiCharter, aiGrounding, aiOutputSchema, engine, intentAtlas): the same
+  as ENGINE CHECK 2's. Never committed; restored by `sh tools/rebuild-edge.sh --restore ../merged` at the close.
+- The client as served: in `../merged`, `VITE_ENGINE_REMOTE=true VITE_SUPABASE_URL=http://localhost:54321
+  VITE_SUPABASE_ANON_KEY=standin-anon-key npx vite build --outDir <scratch>/dist-flagged --emptyOutDir` (37 s).
+
+### The product files this read rests on (blob at the scratch merge 26138e3b21)
+| Blob | File |
+|---|---|
+| fa7ea2cd49 | `supabase/functions/engine-generate/index.ts` (the handler and THE HEADER this read holds it to) |
+| 42bed22d03 / 01e4c17ff8 | `supabase/functions/_shared/requestMeta.ts` / `rateLimit.ts` |
+| 1194cd43bd / 58baa70767 / cf3d87f1bd | `supabase/functions/_shared/sessionGate.ts` / `logError.ts` / `cors.ts` |
+| eacee2e42f | `supabase/config.toml` |
+| b249de491f / 3650c06593 / 7930c4154d | `src/lib/engineRemote.js` / `engineRefusal.js` / `refusalReasons.js` |
+| 329fcda366 / 938c28fc4e / d4522a6597 | `src/copy/en.js` / `src/store/settlementRegenAction.js` / `settlementGenerateAction.js` |
+| 4037656de2 | `e2e/support/engineFunction.js` (the repository's loader of the real handler) |
+
+### The stand-in and the tools (all under `tools/` beside this file; nothing of a by-message finding is in them)
+- `standin.mjs` (ENGINE CHECK 2's, copied, then extended): one local server where the project's API would be;
+  `/functions/v1/engine-generate` is the tree's REAL `handleEngineGenerate` through the repository's loader, called with a
+  recording double of the service-role client; auth and the database are a recording in-memory double; the limiter rpc
+  `ingest_check_rate` is a fixed-window counter by the migration's rule (count <= max after the increment). Added here:
+  `inactive` ids in the seed (`account_is_active` answers false), `/__standin/limiter-fault?times=n`, `/__standin/counts`.
+  WHAT STANDS IN FOR THE PLATFORM: the server SETS `cf-connecting-ip` from the socket's remote address on every function
+  call, replacing whatever the caller sent; a distinct caller is a distinct loopback source (127.0.x.y). It proves
+  nothing of the platform's own header handling, of real sign-in or of the hosted database.
+- `make-seed.mjs` (copied, extended): seven accounts (free, premium, staff, cc, free2; nosess with no current-session
+  row; inactive). `node tools/make-seed.mjs <scratch>/seed.json`.
+- `limits.mjs` (new): guarantee 2 over HTTP against the stand-in, by scenario. `direct.mjs` (new): the real handler
+  called in-process through the loader, with a recording double; here nothing stands in for the platform: each request
+  carries exactly the headers the script gives it. `g1.mjs`, `browser.mjs` (ENGINE CHECK 2's, copied; `g1.mjs` adds the
+  step `EXHAUST:<who>`, which spends a caller's day from Node and then keeps the limiter for the flows after it).
+- Up: from `../merged`, `node <this folder>/tools/standin.mjs --root ../merged --dist <scratch>/dist-flagged --seed
+  <scratch>/seed.json --record <scratch>/record.jsonl` (about five seconds; api :54321, client :4173).
+
+### The header, read (READ; `index.ts` lines 1-164, the spine at 55-62, the dials at 109-115)
+Dials: 6 a minute and 200 a day (`ENGINE_GENERATE_RATE_LIMITS`, fixed windows on `ingest_check_rate`), per account when
+signed in, otherwise per edge-set address (`edgeClientIp`: `cf-connecting-ip` alone, IPv4/IPv6 shaped, else the one
+shared `ip:0.0.0.0`); staff unlimited; a limiter error is a 429. Caps: 1 MiB whole body (held before and while it is
+read), 256 KiB for a `generate` (and `stepMeta`) body, 32 KiB for a metered body's rest without its record bags
+(`derive`: pins; `regenSection`: settlement, locks) and its config's four toggle bags. The cost log: one
+`engine_generate` row per metered call from the identity step on; none for `stepMeta` or a shape refusal; at most one
+per limiter key per limiter window for a rate refusal.
+
+### CLAUSE (i): STANDS (CONFIRMED; the flagged client against the real handler through the stand-in)
+"A visitor and an account are served within the limits the function's header names and refused beyond them, and the
+client says the refusal's own sentence."
+| Run (command: `node tools/limits.mjs <seed> <scenario>` unless said) | Figures |
+|---|---|
+| `minute:visitor:127.0.0.2`, `minute:free:127.0.0.3`, `minute:premium:127.0.0.3` | each: 6 served (200), the 7th 429 `rate_limited` carrying the dials {6/60 s, 200/86400 s}; the limiter's clock +60 s: served |
+| `day:visitor:127.0.0.11`, `day:free:127.0.0.12` | each: 200 served across 34 minute windows, the 201st 429 `rate_limited` |
+| `staff` | 30 in one minute: 30 served; 250 more across minutes: 250 served |
+| `account-two-addrs` | `free` from two addresses alternately: 6 served, the 7th 429 (one bucket per account) |
+| `two-accounts-one-addr` | `free` then `free2` from one address: 6 + 429 each (two buckets) |
+| `mixed-ops` | generate, derive and regenSection share one bucket (the 7th metered call 429); `stepMeta` after it 200 (not metered) |
+| The client, at the limit (`node tools/g1.mjs <seed> <who> ...` from `../merged`) | visitor `EXHAUST:visitor F1`: generate 429, the page says "Forge limit reached / The forge has made as many settlements from here as it allows for now. Nothing went wrong; wait a while, then forge again."; free `EXHAUST:free F1`: the same; premium `F1 SAVE EXHAUST:premium R_NPCS R_HIST`: each re-roll regenSection 429, the same sentence, the section unchanged, nothing written |
+Counts: 13 limit scenarios over HTTP (about 1,000 calls), 4 browser flows at the limit. Not run here: the
+derive-path surfaces (the Surveyor's preview and the re-derivation are not reached on an open page: ENGINE CHECK 2's
+F14, F15); a 429 says one sentence whichever window refused (the reply carries no window; READ, `engineRemote.js` 228).
+
+## Log
+- 19:03 UTC seat started; 19:10 the scratch merge (two ruled conflicts, tree 735d87ec35); 19:12 stand-in up;
+  19:13-19:14 the HTTP runs; 19:15-19:20 the browser runs; 19:22 STATE 1 (clause (i)).
