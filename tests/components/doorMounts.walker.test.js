@@ -69,12 +69,22 @@ describe('the doors walker', () => {
     expect(CLOSED_DOORS.every((d) => Object.values(DOOR).includes(d))).toBe(true);
   });
 
-  test.each(Object.entries(MOUNTS))('door %s has its mount: it asks the registry and mounts the door', (door, files) => {
-    for (const rel of files) {
-      const src = read(rel);
-      expect(asks(src, door), `${rel} asks doorClosed(DOOR.${KEY[door]})`).toBe(true);
-      expect(src.includes(`<UnderDevelopment door={DOOR.${KEY[door]}}`), `${rel} mounts the door`).toBe(true);
+  test('every door has its mount: it asks the registry and mounts the door', () => {
+    // One plain test over the rows (the lighting walker's prescription for a table-driven test):
+    // every row is checked and every failing door is named, never only the first.
+    const problems = [];
+    let checked = 0;
+    for (const [door, files] of Object.entries(MOUNTS)) {
+      if (files.length === 0) problems.push(`door ${door}: no mount file listed`);
+      for (const rel of files) {
+        const src = read(rel);
+        checked += 1;
+        if (!asks(src, door)) problems.push(`door ${door}: ${rel} does not ask doorClosed(DOOR.${KEY[door]})`);
+        if (!src.includes(`<UnderDevelopment door={DOOR.${KEY[door]}}`)) problems.push(`door ${door}: ${rel} does not mount the door`);
+      }
     }
+    expect(checked, 'every listed mount file was read').toBe(Object.values(MOUNTS).flat().length);
+    expect(problems, 'each door asks the registry and mounts the door in its page\'s place').toEqual([]);
   });
 
   test('every render site of a closed page sits in a file that asks the registry for its door', () => {
