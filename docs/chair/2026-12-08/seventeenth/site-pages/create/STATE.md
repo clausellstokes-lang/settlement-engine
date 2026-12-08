@@ -170,3 +170,22 @@ answering `ground: 'wash'`.
    header, subtitle, label, help line against the darkest pixel behind it, 1440 and 390, floor 4.5).
 
 SITE-PAGE CREATE B STOP (B): unit (A) built and pushed; this seat's context would not carry unit (B) whole.
+
+## SITE-PAGE CREATE C (builder of the shared frame and Basic; 2026-12-08 from 21:56 UTC)
+
+STATE's first line: `git rev-parse HEAD` at seating = `51fed9f7bf37a6f667c54a7a0811737f10c95bf5` (the container's
+checkout stood at 0ff5b9aa5, behind its own lane; fast-forwarded to the lane's tip 51fed9f7b, nothing local lost).
+
+### UNIT (1), THE MERGE: DONE
+
+The join holds unit 1b BY ANCESTRY (`git merge-base --is-ancestor bd50d18cc FETCH_HEAD && echo HELD` printed HELD;
+741fe2e3c0 is an ancestor too). Merged the join's tip `23ff6b4b62d6f20f5c29c866cb75f0478816f116` = merge
+`614bbdfd5d6c18b18d8eb2b380882fdbaf6fa499`, no conflict. So unit (E) of B's plan needs no override: the listing is
+pushed WITH the frame (the chair's ruling (iii)), by site-ground STATE "HOW A VIEW LISTS ITS PAGES" item 7.
+
+THE CHAIR'S RULINGS ON B's QUESTIONS (2026-12-08, recorded): (i) FIVE selects take their printed label as their name
+(Size, Trade Route, Terrain, Age, Cultural tradition), red first, one commit; (ii) HelpPopover's optional `name` prop,
+one commit, the SPOKEN NAME ONLY, every other caller equal (an arm over the callers, with a plant), each of Basic's seven
+marks reads "Help: " + its field's printed label; the mark's ink is NOT this lane's; (iii) no pushed tip carries the
+sheet without its listing. The scroll proof is read as a SHARE of frames dropped (worst of three runs), a page passes at
+no more than twice its base's worst share and a raster time a frame no more than a quarter above the base's.
