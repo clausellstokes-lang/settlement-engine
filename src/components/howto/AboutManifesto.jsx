@@ -29,10 +29,7 @@
  * preserved, their mangled punctuation fixed.
  */
 
-import {
-  GOLD_TXT, INK, SECOND as SEC, MUTED as MUT, BORDER as BOR,
-  serif_, sans, FS, SLATE, SLATE_DEEP, PROSE_MAX, ANCHOR_OFFSET,
-} from '../theme.js';
+import { ANCHOR_OFFSET } from '../theme.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { supportMailto } from '../../copy/support.js';
 import { WholeLoopSchematic, TickDiagram } from './aboutSchematics.jsx';
@@ -40,13 +37,16 @@ import ForgeExactDemo from './ForgeExactDemo.jsx';
 import FoundersRoll from './FoundersRoll.jsx';
 import HouseColophon from '../organic/HouseColophon.jsx';
 import { anchorFor } from '../../lib/aboutMapping.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 // ── Presentational helpers ───────────────────────────────────────────────────
-const PROSE = { fontSize: FS.md, color: SEC, lineHeight: 1.75, fontFamily: sans };
+// THE SITE GRAMMAR (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08): the page is
+// composed in the grammar's devices under the root `.sg` (about/AboutWhatThisIs.jsx):
+// each band a section of the reading prose under the grammar's rule, with its h2; the
+// two drawings plates with their captions; the h3 points the grammar's h3 over prose.
+// No size, stripe, box, tint, corner or shadow of the page's own: the words stand in
+// place and in order.
 
 // THE ANCHOR LANDING OFFSET (theme.js ANCHOR_OFFSET: the painted arrow's header and
 // hang plus one gutter; the derivation, never a sum, because the arrow scales with
@@ -57,48 +57,43 @@ const PROSE = { fontSize: FS.md, color: SEC, lineHeight: 1.75, fontFamily: sans 
 // the chrome — the reader arrives at a URL that names the section and a viewport that
 // hides its heading. The guide page answered this at the split; this page did not,
 // and all seven of its anchors were landing blind until the repair tail.
-function Band({ id, eyebrow, title, children, first = false }) {
-  const mobile = useIsMobile();
+function Band({ id, title, children, first = false }) {
   return (
-    <section id={id} style={{ maxWidth: PROSE_MAX, margin: '0 auto', scrollMarginTop: ANCHOR_OFFSET,
-      padding: first ? '4px 0 0' : '40px 0 0' }}>
-      {eyebrow && (
-        <div style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.14em',
-          textTransform: 'uppercase', color: GOLD_TXT, marginBottom: 6 }}>{eyebrow}</div>
-      )}
-      {title && (
-        <h2 style={{ fontFamily: serif_, fontSize: FS['22'], fontWeight: 600, color: INK,
-          margin: '0 0 14px', lineHeight: 1.2 }}>{title}</h2>
-      )}
-      {children}
-    </section>
+    <>
+      {!first && <hr className="sg-rule" />}
+      <section id={id} className="sg-prose" style={{ scrollMarginTop: ANCHOR_OFFSET }}>
+        {title && <h2>{title}</h2>}
+        {children}
+      </section>
+    </>
   );
 }
 
-function Caption({ children }) {
+/** A drawing of the subject's own, set as the grammar's plate: nothing inside it is redrawn. */
+function Plate({ caption, children }) {
   return (
-    <p style={{ fontSize: FS.sm, color: MUT, fontStyle: 'italic', textAlign: 'center',
-      margin: '8px auto 0', maxWidth: 560, lineHeight: 1.55, fontFamily: sans }}>{children}</p>
+    <figure className="sg-plate sg-block">
+      <div className="sg-plate-ring">{children}</div>
+      <figcaption>{caption}</figcaption>
+    </figure>
   );
 }
 
 function Mechanism({ title, children }) {
   return (
-    <div style={{ marginBottom: 16 }}>
-      <h3 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: '0 0 6px' }}>{title}</h3>
-      <p style={{ ...PROSE, fontSize: FS.sm, margin: 0 }}>{children}</p>
-    </div>
+    <>
+      <h3>{title}</h3>
+      <p>{children}</p>
+    </>
   );
 }
 
-const A = ({ href, children }) => (
-  <a href={href} style={{ color: GOLD_TXT, textDecoration: 'underline', textUnderlineOffset: 3, fontWeight: 600 }}>{children}</a>
-);
+const A = ({ href, children }) => <a href={href}>{children}</a>;
 
 // ── The page ─────────────────────────────────────────────────────────────────
 export default function AboutManifesto() {
   return (
-    <div style={{ padding: '8px 0 8px' }}>
+    <>
       {/* ── BAND 1 · HERO ──────────────────────────────────────────────────────
           The headline that used to live here is now the PAGE header's title
           (AboutWhatThisIs.jsx) — one h1 per page, per design §3. What remains is
@@ -107,7 +102,7 @@ export default function AboutManifesto() {
         {/* The seal moment — the large house device + the motto caption in type
             (owner placement: the About page opens under the maker's seal). */}
         <div style={{ marginBottom: 18 }}><HouseColophon size={56} /></div>
-        <p style={{ ...PROSE, margin: '0 0 24px' }}>
+        <p>
           You set the conditions (terrain, trade, the pressures a region is under) and the engine
           derives a settlement that fits them: its institutions, its economy, its power
           structure, the secrets its people carry. The same seed yields the
@@ -115,37 +110,33 @@ export default function AboutManifesto() {
           the table tonight.
         </p>
       </Band>
-      <div style={{ maxWidth: 780, margin: '8px auto 0', padding: '0 8px' }}>
+      <Plate caption="The engine derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn.">
         <WholeLoopSchematic />
-        <Caption>
-          The engine derives the dossier; the dossier draws the maps; the AI narrates
-          from that state and never writes to it; play sets the constraints for the next turn.
-        </Caption>
-      </div>
+      </Plate>
 
       {/* ── BAND 2 · THE PHILOSOPHY LADDER ─────────────────────────────────── */}
       <Band id={anchorFor('premise')} title="The premise">
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
+        <p>
           Ask a table what happened after they burned the granary. In most worlds, nothing:
           the fire was a scene, and the scene is over. Here, the mill has no grain to turn, so
           flour is scarce, so bread prices climb next season, so the garrison that ate on credit
           starts to grumble. Nobody scripted that chain. It fell out of the same supply web that
           built the town in the first place.
         </p>
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
-          That is <strong style={{ color: INK }}>constraint-driven worldbuilding</strong>. You
+        <p>
+          That is <strong>constraint-driven worldbuilding</strong>. You
           constrain what is possible, and the settlement that comes out satisfies every constraint
           at once. It is meaningfully
           different from rolling on a table or picking from a list,
           and it is why the coherence holds up when players push on it.
         </p>
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
+        <p>
           When a settlement lacks what a player is looking for, the gap is part of the world. The
           frontier town has no one to lift a curse because no institution here provides one. So the
           party asks who would know someone who does, how far they would have to travel, and what it
           would cost to bring that help here.
         </p>
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
+        <p>
           Sometimes what comes out is not what you pictured. You imagined a cathedral town; the
           constraints gave you a garrison and a black market. Ask why the church never reached this
           far, and what fills the space where it did not.
@@ -160,7 +151,7 @@ export default function AboutManifesto() {
           its sentence-by-sentence census is in docs/chair/2026-11-10/
           ABOUT-CURRENT-2026-11-10.md). */}
       <Band id={anchorFor('table')} title="A canvas to build on and a world to explore">
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
+        <p>
           Homebrew rarely dies for want of ideas. It dies of bookkeeping. A world of thirty places
           needs an economy, a cast of people with reasons and a history for each, all of it
           remembered a year later when the party doubles back. Here that work is done and kept true.
@@ -171,7 +162,7 @@ export default function AboutManifesto() {
           {/* The custom content page is closed (lib/underDevelopment.js): the mark at the sentence's end. */}
           <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
         </p>
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
+        <p>
           It is also somewhere to go. A city here is quarter after quarter of working houses, the
           mill, the forge, the church, the watch, and each has a named person in it who wants
           something. Ask where the smith&rsquo;s iron comes from and there is an answer. Ask who holds
@@ -179,7 +170,7 @@ export default function AboutManifesto() {
           players push, there is already something there, so you can say yes without checking your
           notes for a contradiction.
         </p>
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
+        <p>
           Hand them the town itself. A private link opens the players&rsquo; own page: the town as a
           visitor would know it, its trade, its services, who governs, the faces worth knowing. Your
           secrets are left out, and so is anything you choose to hide. They read it between sessions
@@ -189,27 +180,24 @@ export default function AboutManifesto() {
 
       {/* ── BAND 4 · THE MECHANISM (tick diagram BEFORE the text) ──────────── */}
       <Band id={anchorFor('mechanism')} title="One tick, in dependency order">
-        <div style={{ margin: '4px auto 6px', maxWidth: 780 }}>
+        <Plate caption="Your seed, your constraints and the prior state feed one deterministic tick.">
           <TickDiagram />
-          <Caption>
-            Your seed, your constraints and the prior state feed one deterministic tick.
-          </Caption>
-        </div>
-        <p style={{ ...PROSE, margin: '14px 0 14px' }}>
+        </Plate>
+        <p>
           The same seed and the same history give the same world. The landing&rsquo;s town,{' '}
           {CD.meta.demoWorld.name}, is forged from a fixed seed, and a test fails the build if it
           comes out different. You can forge it yourself at the bottom of this page.
         </p>
-        <p style={{ ...PROSE, margin: '14px 0 14px' }}>
+        <p>
           The <A href="/compendium?tab=operations">operation registry</A> lists all{' '}
           {CD.operations.count} operations the engine can perform, each with its class and whether it
           can be undone.
         </p>
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
+        <p>
           The simulation moves world-level state: economies, institutions, the powers and who holds
           them. It kills no named character: that story is yours to tell.
         </p>
-        <p style={{ ...PROSE, margin: '0 0 18px' }}>
+        <p>
           The town map is drawn from the same settlement as the dossier.
         </p>
         <Mechanism title="The inputs">
@@ -272,23 +260,21 @@ export default function AboutManifesto() {
 
       {/* ── BAND 5 · THE AI SECTION ────────────────────────────────────────── */}
       <Band id={anchorFor('ai')} title="Where the AI fits">
-        <p style={{ ...PROSE, margin: '0 0 14px' }}>
+        <p>
           The optional features here use generative AI, and the architecture below limits what it
           can do.
         </p>
-        <div style={{ border: `1px solid ${BOR}`, borderLeft: `3px solid ${SLATE}`,
-          padding: '14px 16px', background: `${SLATE}0A`, marginBottom: 16 }}>
-          <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.7, margin: 0, fontFamily: sans }}>
+        {/* What stood in a slate-striped, tinted box is one paragraph of the prose, in place. */}
+        <p>
             The AI works in three stages, and each stage has exactly one job. An analyst
-            <strong style={{ color: SLATE_DEEP }}> reads </strong>
+            <strong> reads </strong>
             the simulated state: the facts the engine already derived. A compiler
-            <strong style={{ color: SLATE_DEEP }}> proposes </strong>
+            <strong> proposes </strong>
             table-ready prose or a plan, grounded in those facts. And only the deterministic engine
-            <strong style={{ color: SLATE_DEEP }}> writes </strong>
+            <strong> writes </strong>
             to canon, through the same named operations everything else uses.
-          </p>
-        </div>
-        <p style={{ ...PROSE, fontSize: FS.sm, margin: '0 0 14px' }}>
+        </p>
+        <p>
           Because the brief the AI works from is coherent, the fiction it produces stays consistent
           across many queries. Everything it needs is in the brief.
         </p>
@@ -296,7 +282,7 @@ export default function AboutManifesto() {
 
       {/* ── BAND 6 · THE CLOSE ─────────────────────────────────────────────── */}
       <Band id={anchorFor('close')} title="Examine it thoroughly">
-        <p style={{ ...PROSE, margin: '0 0 16px' }}>
+        <p>
           This is a tool built by one person for people who take their worlds seriously, and it is
           built to be inspected. Open the <A href="/compendium">Compendium</A> and read the catalogs
           the engine renders from its own registries. If a fact in a town has no cause you can
@@ -308,6 +294,6 @@ export default function AboutManifesto() {
         {/* The promised credits roll — dormant until a founder opts in (170). */}
         <FoundersRoll />
       </Band>
-    </div>
+    </>
   );
 }

@@ -181,6 +181,7 @@ MUTATED_FILES=(
   src/components/gallery/GalleryHubPage.jsx
   src/components/CompendiumPanel.jsx
   src/components/founders/HallCovenant.jsx
+  src/components/howto/AboutManifesto.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -2189,6 +2190,13 @@ check_caught "site-defects-c/P36 one name for one covenant" src/components/found
 #      restored byte-identically => 3 passed.
 perl -0pi -e 's/term: TIER_WORD\[t\.id\] \|\| t\.label, category: \x27Tier\x27/term: t.label, category: \x27Tier\x27/' src/domain/compendium/searchIndex.js
 check_caught "site-defects-c/P38 the Compendium says Thorpe" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierWord.test.jsx --no-file-parallelism" "the tier entry reads \"Thorpe\" at its unchanged address"
+
+# 169. EVERY SECTION OF ABOUT STANDS UNDER THE GRAMMAR'S RULE (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08).
+#      The rule before each band is dropped; tests/design/aboutGrammar.test.jsx must red (arm (c)).
+#      Measured in this checkout (2026-12-08): clean => 5 passed; planted => 1 red, 4 passed;
+#      restored byte-identically (sha256) => 5 passed.
+perl -0pi -e 's/\{!first && <hr className="sg-rule" \/>\}//' src/components/howto/AboutManifesto.jsx
+check_caught "site-page-about every section of About stands under the grammar rule" src/components/howto/AboutManifesto.jsx "npx vitest run tests/design/aboutGrammar.test.jsx --no-file-parallelism" "the two drawings stand as plates"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
