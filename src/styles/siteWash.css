@@ -45,15 +45,13 @@
   --wash-fband: 44px;                                /* painting left between the foot of the wash and the footer */
   --main-px: 24px;
   --core-half: calc(min(var(--frame-max), 100% - 2 * var(--main-px)) / 2 + var(--wash-m));
-  position: relative;
-  isolation: isolate;
+  position: relative;                                /* no stacking context here: see THE PAINT ORDER, below */
   overflow-x: clip;
   padding: 0;                                        /* App.jsx gives main no padding of its own under the wash */
 }
 .page-wash main#main-content::before {
   content: '';
   position: absolute;
-  z-index: -1;
   pointer-events: none;
   top: var(--wash-band);
   bottom: var(--wash-fband);
@@ -66,6 +64,15 @@
      frame does not re-run it (the sample, without it: 324 of 327 frames dropped at a fourfold slowdown). */
   will-change: transform;
 }
+
+/* THE PAINT ORDER (SITE-GROUND 6). <main> forms NO stacking context under the wash, so every fixed layer mounted
+   inside it is painted against the header, the footer, the phone's bar, the scroll buttons and every other layer
+   exactly as on a page without the wash (a stacking context on <main> painted them all under the shell, whatever
+   their z-index: site-ground/paint-order/). The paper (main::before, positioned, no z-index) is painted in the
+   order of the page, first of <main>'s; each of <main>'s children is positioned without a z-index, so it is
+   painted after the paper, over it, and forms no stacking context of its own: a layer inside it keeps its z-index
+   against the whole page. A child's own inline position (a fixed layer mounted on <main>) is kept. */
+.page-wash main#main-content > * { position: relative; }
 
 /* 3. THE SHEET ON THE WASH: the head and foot room sits on the grammar's root; the sheet keeps its box. */
 .page-wash .sg {

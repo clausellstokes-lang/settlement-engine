@@ -852,3 +852,44 @@ in-flow footer (main z 10 to 9100: the reveal's 45 among them, the e2e's red), u
 9100), under a shell layer of z s (every main z above s, and main z 1 to 9100 against a shell layer of z auto), and
 under the body's dialog at 310 (main z 420 to 9100). Unwashed, each of those is on top. main z auto and z 0 do not
 differ (they lie at level 0 either way). No cell where the shell or body is on top unwashed turns over.
+
+### UNIT 2: THE CURE (in `src/styles/siteWash.css` alone)
+
+THE CURE: `<main>` under the wash forms no stacking context (no `isolation`), the paper (`main::before`) has no
+z-index and is painted first of `<main>`'s in the page's own order, and every child of `<main>` is positioned without
+a z-index (`.page-wash main#main-content > * { position: relative; }`), so the content is painted over the paper and a
+fixed layer anywhere inside keeps its z-index against the whole page. A child's inline position (a layer mounted on
+`<main>` itself) wins over the rule. The census finds no fixed layer inside `<main>` positioned by a stylesheet, and no
+negative z-index in `src`.
+
+THE PAINT ORDER TABLE AFTER (the cure injected on the base build first; then the tip): DIFFER 0 of 462 (1440),
+0 of 429 (390, a third down), 0 of 463 (390, at the end).
+
+RED FIRST, AND A FINDING. The named e2e case is red word for word on the base, on the tip, and at ef60705866 (run in a
+scratch worktree): it looks for the footer's Terms as `footer nav[aria-label="Footer"] button`, and Terms has been an
+`<a>` since 886b4900f (2026-12-06), so it throws (getBoundingClientRect of undefined, spec line 627) before it reads any
+paint. It stays word for word (the chair told). A scratch copy, untracked and deleted, with only `button` read as `a`:
+RED on the uncured tree, GREEN on the cure.
+MY ARM (`e2e/pinned-footer.spec.js`, "on a washed page every fixed layer is painted against the shell and the other
+layers as on a page without the wash"): the table's differing cells (`paint-order/terms-<width>-base.json`) read on
+/privacy at 1440 (a third down) and 390 (at the end), each must show the unwashed winner. RED on the uncured tree (spec
+line 740), GREEN on the cure.
+PLANTS: `isolation: isolate` put back on the washed `<main>`: the scratch copy of the named case RED and my arm RED.
+`isolation: isolate` on the wrapper (`.page-wash.parchment-bg`): my arm RED, 22 cells at 1440, 6 of them the body
+dialog's (z 310) and the rest the scroll buttons' (the stack mounts outside the wrapper).
+
+PROOFS (base = e4fe25002 built by the proof tool, tip = this tree):
+(ii) Off the paper on the tip: /terms 0 at 1440 (136 boxes, 7 screens) and 0 at 390 (188, 11); /about/guide 0 at 1440
+(503, 21) and 0 at 390 (603, 29). Plant `.sg .sg-prose { margin-left: -400px }` counts 788,972 px (/terms 1440) and
+1,770,078 px (/about/guide 1440); at 390 that plant pushes the block off the screen (not counted), and
+`.sg .sg-prose { position: relative; top: -600px }` counts 3,629 px on /terms 390; on /about/guide 390 neither that
+plant nor `.sg .sg-sheet > *:first-child { position: relative; top: -400px }` was counted (both move the block out of
+the counted area): no plant of mine bites there.
+(iv) Print on /terms 1440, base beside tip: ground share 0.0006 and 0.0006 (3,208 px each), PDF 579,772 and 579,772
+bytes, 3 pages and 3.
+(v) By name: viewGrounds, viewPages, pageBackgrounds, washOutlines, washWrapper, viewPageGround, siteGrammarSheet:
+7 files, 392 tests passed; `node scripts/generate-wash-outlines.mjs --check` OK (6 outlines).
+(vi) First paint: the blocking stylesheet `index-CgM5Al90.css` 19,742 bytes, the same hash base and tip; index.html
+8,395 bytes both, one line differs: the entry script's hashed name (the chunks that import siteWash.css name its new
+hash; the entry is 502,705 bytes both).
+(i) the pixel proof and (iii) the scroll proof: in the next STATE push.

@@ -658,3 +658,85 @@ test('the generation reveal covers the in-flow phone footer; the desktop band sh
   const desktop = await paintedOverRevealAtTerms(page, z);
   expect(desktop, 'the pinned band is painted over the reveal, as the header is').toEqual({ inView: true, reveal: false, terms: true });
 });
+
+/**
+ * THE PAINT ORDER TABLE's differing cells (SITE-GROUND 6): the cells where, on the washed /terms before the cure, a
+ * layer was painted otherwise than on the same page without the wash (`paint-order/terms-<width>-base.json`, written by
+ * the lane's tools/paintOrder.mjs from the census of fixed layers). Each cell is a stand-in (fixed, inset 0) at a
+ * z-index the census found, mounted where the census found it: inside <main>, in the shell beside <main>, or on the
+ * body; against a shell part (probed at the part's centre) or a stand-in of another mount point (probed at the
+ * screen's centre). Read here on a SECOND washed page, each must show what the page without the wash shows.
+ */
+function paintTable(width) {
+  return JSON.parse(readFileSync(new URL(`../docs/chair/2026-12-08/seventeenth/site-ground/paint-order/terms-${width}-base.json`, import.meta.url), 'utf8'));
+}
+
+async function paintedCells(page, cells) {
+  return page.evaluate(({ paintedAtSrc, cells }) => {
+    const paintedAt = new Function(`return (${paintedAtSrc})`)();
+    const main = document.querySelector('main#main-content');
+    const mountIn = {
+      main: (el) => main.appendChild(el),
+      shell: (el) => main.parentNode.insertBefore(el, main.nextSibling),
+      body: (el) => document.body.appendChild(el),
+    };
+    const stand = (spec) => {
+      const [mount, z] = spec.split('@');
+      const el = document.createElement('div');
+      el.setAttribute('data-probe', spec);
+      Object.assign(el.style, { position: 'fixed', inset: '0', zIndex: z, background: '#000' });
+      mountIn[mount](el);
+      return el;
+    };
+    const footer = document.querySelector('footer');
+    const parts = {
+      header: document.querySelector('header[data-sf-arrow-header]'),
+      'footer (pinned)': footer,
+      'footer (in flow)': footer,
+      'phone bar': [...document.querySelectorAll('.parchment-bg > nav')].find((d) => getComputedStyle(d).position === 'fixed'),
+      'scroll-to-top': document.querySelector('[aria-label="Scroll to top"]'),
+      'scroll-to-bottom': document.querySelector('[aria-label="Scroll to bottom"]'),
+    };
+    const out = {};
+    for (const cell of cells) {
+      const [left, right] = cell.split(' vs ');
+      const a = stand(left);
+      if (right in parts) {
+        const el = parts[right];
+        const r = el ? el.getBoundingClientRect() : null;
+        const y = r ? r.top + Math.min(r.height / 2, 20) : -1;
+        if (!r || r.height === 0 || y < 0 || y >= window.innerHeight) out[cell] = 'not in view';
+        else {
+          const hit = paintedAt(r.left + r.width / 2, y);
+          out[cell] = hit === a ? 'stand-in' : (el.contains(hit) ? right : 'other');
+        }
+      } else {
+        const b = stand(right);
+        const hit = paintedAt(window.innerWidth / 2, window.innerHeight / 2);
+        out[cell] = hit === a ? left : (hit === b ? right : 'other');
+        b.remove();
+      }
+      a.remove();
+    }
+    return out;
+  }, { paintedAtSrc: PAINTED_AT, cells });
+}
+
+test('on a washed page every fixed layer is painted against the shell and the other layers as on a page without the wash', async ({ page }) => {
+  await freshPage(page);
+  for (const [width, height, place] of [[1440, 900, 'mid'], [390, 844, 'end']]) {
+    const differing = paintTable(width).positions[place].differing;
+    expect(differing.length, `presence control: the table holds the differing cells at ${width}`).toBeGreaterThan(0);
+    await page.setViewportSize({ width, height });
+    await page.goto('/privacy', { waitUntil: 'domcontentloaded' });
+    await settleChrome(page, { pinned: width >= 1024 });
+    expect(await page.locator('.page-wash').count(), 'presence control: /privacy stands on the wash').toBe(1);
+    await scrollToY(page, place === 'end' ? 'max' : await page.evaluate(() => Math.round(document.documentElement.scrollHeight / 3)));
+    const read = await paintedCells(page, differing.map((d) => d.cell));
+    const shown = differing.filter((d) => read[d.cell] !== 'not in view');
+    const unread = differing.filter((d) => !/ vs (phone bar|scroll-to-top|scroll-to-bottom)$/.test(d.cell) && read[d.cell] === 'not in view');
+    expect(unread.map((d) => d.cell), `presence control: every cell of the header, the footer and the layers is read at ${width}`).toEqual([]);
+    expect(Object.fromEntries(shown.map((d) => [d.cell, read[d.cell]])), `at ${width}: each cell as on the page without the wash`)
+      .toEqual(Object.fromEntries(shown.map((d) => [d.cell, d.unwashed])));
+  }
+});
