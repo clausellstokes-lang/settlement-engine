@@ -70,7 +70,7 @@ export default function AccountMessagesSection({ onReply }) {
                 <span style={{ color: BODY, fontSize: chromeFontSize(FS.xs, mobile) }}>{formatMessageDate(selected.createdAt || selected.deliveredAt)}</span>
               </div>
               <div style={{ color: SECOND, fontSize: chromeFontSize(FS.xs, mobile), marginBottom: SP.xs }}>
-                SettlementForge · {senderRoleLabel(selected.senderRole)}
+                SettlementForge, {senderRoleLabel(selected.senderRole)}
               </div>
               <h3 id={`operator-message-${selected.id}`} style={{ color: INK, fontSize: FS.xl, margin: `0 0 ${SP.md}px` }}>
                 {selected.subject}
@@ -81,7 +81,7 @@ export default function AccountMessagesSection({ onReply }) {
             </div>
             {selected.kind === 'direct' && (
               <Button variant="primary" size="md" onClick={() => onReply?.(selected)} style={{ alignSelf: 'flex-start' }}>
-                Reply via Feedback &amp; support
+                Reply in Customer Support
               </Button>
             )}
           </article>
@@ -128,7 +128,7 @@ export default function AccountMessagesSection({ onReply }) {
             </div>
             {hasMore && (
               <Button variant="secondary" size="sm" disabled={loading || loadingMore} onClick={loadMore} style={{ alignSelf: 'center' }}>
-                {loadingMore ? 'Bringing in earlier messages…' : 'Load more messages'}
+                {loadingMore ? 'Loading…' : 'Load more messages'}
               </Button>
             )}
           </div>

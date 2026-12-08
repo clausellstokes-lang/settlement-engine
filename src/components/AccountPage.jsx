@@ -47,7 +47,6 @@ import { ReferralCard, RedeemBlock } from './account/ReferralRedeemBlocks.jsx';
 import AccountSupportSection from './account/AccountSupportSection.jsx';
 import AccountDataPrivacySection from './account/AccountDataPrivacySection.jsx';
 import AccountEmailPreferencesSection from './account/AccountEmailPreferencesSection.jsx';
-import AccountPreferencesSection from './account/AccountPreferencesSection.jsx';
 import AccountAiKeysSection from './account/AccountAiKeysSection.jsx';
 import AccountMessagesSection from './account/AccountMessagesSection.jsx';
 import { useOperatorMessages } from './account/OperatorMessagesProvider.jsx';
@@ -80,8 +79,8 @@ const SECTION_HEADINGS = {
   messages: 'Messages',
   support: 'Customer Support',
   data: 'Data and privacy',
-  preferences: 'Product Preferences',
-  ai: 'AI provider & keys',
+  preferences: 'Email preferences',
+  ai: 'AI provider and keys',
 };
 
 export default function AccountPage({ onNavigateAdmin, routeSection, routeMessageId }) {
@@ -507,10 +506,11 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
         />
       )}
 
-      {/* Product defaults + OUR durable per-category email opt-out. */}
+      {/* OUR durable per-category email opt-out. RULED-8 PP1 to PP6: the product defaults block
+          (AccountPreferencesSection) is withheld in this release; its mount is removed and nothing
+          stored changes. */}
       {section === 'preferences' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: space['space-7'] }}>
-          <AccountPreferencesSection />
           <AccountEmailPreferencesSection />
         </div>
       )}
@@ -560,7 +560,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
           "Sign out everywhere" (global) lives in the Security panel. */}
       <div style={{ marginTop: space['space-7'] }}>
         <Button variant="danger" size="lg" fullWidth onClick={authSignOut}>
-          Sign Out
+          Sign out
         </Button>
       </div>
     </Page>

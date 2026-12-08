@@ -98,7 +98,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_my_tickets' });
       setTickets(Array.isArray(data?.tickets) ? data.tickets : []);
     } catch (e) {
-      setError(e?.message || 'Failed to load tickets');
+      setError(e?.message || 'Your tickets did not load. Press Refresh.');
     } finally {
       setLoading(false);
     }
@@ -128,7 +128,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_ticket_thread', ticketId: ticket.id });
       setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
-      setError(e?.message || 'Failed to load thread');
+      setError(e?.message || 'This ticket did not load. Go back to tickets and open it again.');
     } finally {
       setLoading(false);
     }
@@ -157,7 +157,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       setView('list');
       await loadTickets();
     } catch (e) {
-      setError(e?.message || 'Failed to create ticket');
+      setError(e?.message || 'Your ticket was not created. Try again.');
     } finally {
       setCreating(false);
     }
@@ -172,7 +172,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_ticket_thread', ticketId: active.id });
       setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
-      setError(e?.message || 'Failed to send reply');
+      setError(e?.message || 'Your reply was not sent. Try again.');
     } finally {
       setReplying(false);
     }
@@ -257,7 +257,7 @@ export default function AccountTickets({ operatorMessage = null }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {linkedOperatorMessageId && (
             <div role="status" style={{ padding: `${SP.sm}px ${SP.md}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, color: BODY, fontSize: FS.sm }}>
-              Replying to a direct message from SettlementForge. This support ticket will stay linked to that notice.
+              You are replying to a direct message from SettlementForge. This ticket is linked to it.
             </div>
           )}
           <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: SP.sm }}>

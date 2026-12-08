@@ -175,6 +175,12 @@
     "after-base: site-library-2026-12",
     " The settlements in them stay in your Library.",
     "91bcd9571c79f9cb"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "The import did not finish. Check your Library before you try again.",
+    "548ce1b13f578ee8"
    ]
   ],
   "src/components/compendium/CatalogTabs.jsx": [

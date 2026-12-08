@@ -1,6 +1,6 @@
 # WORDS-BUILD C: STATE
 
-CLOSING WORD: WORDS-BUILD C STOP RULED-8 (RULED-1 F, -9, -7, -4 s5 with T-1 and DS4, -6 built; RULED-8 whole left; see LEFT below).
+CLOSING WORD: WORDS-BUILD C2 STOP RULED-10 (C2: D15 replaced; the rows ruled by message; L11; RULED-8 whole built. Left: the reader's cure, RULED-10, the join merged, the close: see "C2: WHERE THIS SEAT STOPS" at the end). The predecessor's word was WORDS-BUILD C STOP RULED-8.
 
 ## WORDS-BUILD C2 (the successor; seated 2026-12-08 17:3x UTC)
 
@@ -412,3 +412,82 @@ is RED AT THE BASE b58a9d915 (CONFIRMED there: 13 rows of other files at new lin
 rows of `src/components/account/AccountAutoReloadPanel.jsx` (floatInterpolation and twoDecimalScore, the snippet
 `{(status.thisMonthSpentCents / 100).toFixed(2)}`, unchanged) from line 160 to 166: 15 rows at new lines at the tip.
 Not re-pinned here.
+
+### C2-8. RULED-8, group 3: Messages, Support and tickets, Data, Preferences, AI and keys, the sign-out (33 rows), CONFIRMED
+
+| Row | Where | Old | New |
+|---|---|---|---|
+| MS2 | Messages, a failed load (no service message) | Messages could not be loaded. | Your messages did not load. Press Retry. |
+| MS3 | Messages, earlier messages | Messages returned an invalid pagination cursor.; More messages could not be loaded. | Earlier messages did not load. Press Retry. (both) |
+| MS5 | a message's sender | SettlementForge · Developer team (or Administration, or System notice) | SettlementForge, Developer team (and the same form for the other two) |
+| MS6 | a message's reply button | Reply via Feedback & support | Reply in Customer Support |
+| MS8 | loading earlier messages | Bringing in earlier messages… | Loading… |
+| SU2 | Customer Support | Most questions are answered below. If none of these solve it, open a ticket and we will follow up here and by email. You can also email us directly at {email}. | Most questions are answered below. If yours is not, open a ticket. Replies appear here and are sent to you by email. You can also write to {email}. |
+| TK2 | tickets, a failed load | Failed to load tickets | Your tickets did not load. Press Refresh. |
+| TK3 | a ticket, a failed load | Failed to load thread | This ticket did not load. Go back to tickets and open it again. |
+| TK4 | a ticket not created | Failed to create ticket | Your ticket was not created. Try again. |
+| TK5 | a reply not sent | Failed to send reply | Your reply was not sent. Try again. |
+| TK7 | the ticket form, replying to a message | Replying to a direct message from SettlementForge. This support ticket will stay linked to that notice. | You are replying to a direct message from SettlementForge. This ticket is linked to it. |
+| DA1 | Data, import too large | That file is too large to import safely. | That file is too large to import. |
+| DA3 | Data, the import failed | Import failed. Please try again. | The import did not finish. Check your Library before you try again. |
+| DA4 | Data, the delete failed | Could not delete your content. Please try again. | Not everything was deleted. Try again. |
+| DA5 | Data, the deletion request failed | Could not submit your request. Please contact support. | Your deletion request was not sent, and you are still signed in. Try again, or write to Customer Support. |
+| DA10 | Data, the import preview | Campaign import needs premium; campaigns in this file will be skipped. | Importing campaigns needs Cartographer, so the campaigns in this file are skipped. |
+| DA11 | Data, a skipped campaign's reason | Campaign import needs premium. | Importing campaigns needs Cartographer. |
+| PP1-PP6 | Preferences, "Product Preferences" | the block (title, three settings, its notes) | (withheld: its mount removed from the Preferences section; nothing stored changes; the section's title is now its first heading, "Email preferences") |
+| AK1 | AI and keys, the heading and the section's title | AI provider & keys | AI provider and keys |
+| AK2 | AI and keys, the first sentence | Bring your own provider key so Surveyor runs inference on your account. | Add your own provider key, and Surveyor’s AI requests run on your provider account. |
+| AK4 | the check's button | Run capability probe | Run the capability check |
+| AK6 | the check's line | The check files three sample requests through your key and reads the result against the same rules the app itself enforces, so what it reports is what your model did, not what it says about itself. It costs no credits, though your provider does charge you for the three requests. | The check sends three sample requests through your key and grades the answers by the rules the app enforces. It costs no credits. Your provider charges you for the three requests. |
+| AK8 | the model list | {model} · retention: {class} | {model}, retention: {class} |
+| AK9 | retention | Retention is your provider’s data-retention posture for that model, shown honestly. | Retention is your provider’s data-retention class for that model. |
+| AK11 | the caps | Daily est-$; Weekly est-$ | Daily cost estimate ($); Weekly cost estimate ($) (the rest kept) |
+| AK13 | the pause | AI usage is PAUSED; Pause all AI usage | Surveyor is paused; Pause Surveyor (its accessible name too) |
+| AK14 | the caps' line | Caps are enforced at the edge before anything runs. Over a cap or paused, a request is refused before it costs you (and nothing is charged). Blank fields mean uncapped. | Caps and the pause apply to Surveyor. Over a cap or paused, a Surveyor request is refused before it runs, and nothing is charged. Blank fields mean no cap. |
+| AK15 | AI and keys, a failure (no service message) | Something went wrong. | That did not finish. Try again. |
+| AU2 | usage, a failed load | Could not load usage. | Your usage did not load. The figures below are empty. |
+| AU3 | usage, the cost line | Costs are estimates from a maintained price table. No provider exposes a live balance, so this meter is your trend. Your provider’s console is the source of truth. | Costs are estimates from a price table. Your provider’s console shows what you were charged. |
+| SO1 | the page's sign-out | Sign Out | Sign out |
+
+CONDITIONS. DA3: the store action's failure path can leave rows written (`src/store/accountImportBody.js:663`,
+"... partially imported settlement(s) may remain in this account."), so the accepted line is built, not the "Try again."
+form. AK14: in each of the seven Surveyor functions (parley, construct-settlement, surveyor-autonomy, interpret-session,
+construct-realm, interview, ai-analyst) the governor's refusal (`refused: true`) returns before the first
+`spend_credits`; a refused request does not spend: BUILT. PP: the block's file and its door row (works table, the
+realm door) stay; only the mount in `src/components/AccountPage.jsx` goes. The door tests (doorSites.walker,
+doorMounts.walker, doorsWorksRows, underDevelopmentDoors) 56 of 56 before; green after in the run below.
+Fallback lines (MS2, MS3, TK2-TK5, AK15, AU2) print where the service gives no message, as before.
+Pins moved: `tests/components/accountAiKeysSection.test.jsx:128,148,164,178,189`, `tests/ui/accountMessages.test.jsx:72`,
+`tests/ui/accountPage.smoke.test.jsx:99-102` (re-cast: the block is absent) and `:124`, `tests/ui/accountTickets.test.jsx:139`.
+The section-title map in `AccountPage.jsx` (`preferences`, `ai`) follows its panels' headings
+(`tests/ui/accountSectionTitleContract.test.jsx`).
+Red first: 44 red of 197 on the old source; diff sha256 equal (5973cd3e). Green: 41 files by name (every reader of the
+changed files, `tests/copy/copy.test.js`, `copyKeyResolution.walker`, `errorCopyBaseline`, the four door tests,
+`metaShell`, `prerenderRoutes`), 542 passed, 7 skipped.
+
+THE WALKER: DA3's line names the site's Library page (case (ii)): banked by hand under `after-base: site-library-2026-12`
+(548ce1b13f578ee8) in this commit, and added to `HAND_BANKED`. The door's `--check` after: one fresh hit, the base's
+PlaceInRegionCard line; no stale row.
+
+RULED-8 IS BUILT WHOLE (60 rows over C2-6, C2-7, C2-8; SB1 MOVED). Not built: SB3, DA8's clauses, DA9, DA12, DA14,
+DA15 (the doors' reader), PP5 (the door). Listed for the owner (RULED-8 section 5): SB1's names, SB7, PH4, AR4, TK10.
+
+## C2: WHERE THIS SEAT STOPS, AND WHAT IS LEFT
+
+STOPPED AT ITS LINE (COMMON-SEVENTEENTH point 6) at the end of RULED-8. LEFT, in order, for a successor:
+1. THE READER'S CURE (start file point 5): `tests/helpers/jsxLiteralWalk.js` :: `scanJsxTree` skips a `RegExp(...)`
+   pattern as the `.js` reader does (`stringLiteralContents`, its E10), and no other change; proofs: the two false reds
+   of `tests/copy/voiceMechanics.test.js` gone (`src/components/gallery/CampaignStatePanel.jsx:81`), a plant (one such mark
+   in a real text of a `.jsx` file) still reds, restored sha256 equal, every other count of that test equal.
+2. RULED-10's five rows (N5, N6, A19, A20, A21 as amended; `RULED-10.md` sections 1 to 4 and 8; `NAMES-AND-VERBS.md` on
+   lane/site-words-11-2026-12-08), each in a wording commit of its own.
+3. COMMON-REBUILD point 11: `git fetch origin lane/fourth-join-2026-12-06`, merge its tip, keep both sides of every
+   register (`tests/lint/presumedThings.widened.register.json`: the two words reasons are equal bytes in every lane), run
+   the gates again (`tests/copy` whole, copyKeyResolution, samenessCensus, errorCopyBaseline, prerenderRoutes, metaShell,
+   sitemap, the presumed-things walker by name, the door tests for door files changed), the proof tool's run if its lane
+   has joined, the close.
+ASKED OF THE CHAIR, NOT YET RULED: `tests/store/phantomQuota.test.js` F3 (red at b58a9d915 by RULED-7 H3); the
+PrivacySettings "market" row count 2 to 1 (C2-3). The base's presumed-things hit in `PlaceInRegionCard.jsx` is no file of
+this lane. Every presumed-things run after each C2 commit: red by that one hit alone.
+The tools: `tools/presumedHandBankC.mjs` (above), `tools/rowListC.mjs`, `tools/rowDispositionC.mjs`; the pins file
+`tests/copy/wordsBuildC.pins.test.js` (every row, `HAND_BANKED`, the EP7 arm).

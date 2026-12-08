@@ -1211,7 +1211,7 @@ export const en = Object.freeze({
     mapSaveFail:         'The map could not be saved. Try once more.',
     mapRegenFail:        'The map could not be regenerated. Try once more.',
     mapRender:           'The map could not be displayed.',
-    importTooLarge:      'That file is too large to import safely.',
+    importTooLarge:      'That file is too large to import.',
     importUnreadable:    'That file could not be read. Try downloading a fresh export.',
     importReconcileFail: 'This export could not be reconciled.',
     importUnsupported:   'That file is not a supported SettlementForge export.',

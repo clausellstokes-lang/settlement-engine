@@ -331,14 +331,14 @@ export default function AccountDataPrivacySection({
     try {
       const result = await onImport(importPreview.text);
       if (!result?.ok) {
-        setImportError(result?.error || 'Import failed. Please try again.');
+        setImportError(result?.error || 'The import did not finish. Check your Library before you try again.');
         setImportStage('result');
         return;
       }
       setImportResult(result);
       setImportStage('result');
     } catch (err) {
-      setImportError(err?.message || 'Import failed. Please try again.');
+      setImportError(err?.message || 'The import did not finish. Check your Library before you try again.');
       setImportStage('result');
     } finally {
       setImportBusy(false);
@@ -367,7 +367,7 @@ export default function AccountDataPrivacySection({
       // The handler throws when a server-side delete fails (a partial wipe must
       // not report a clean success on a privacy surface). Surface the message and
       // keep the confirm panel open so the user can retry.
-      setWipeError(e?.message || 'Could not delete your content. Please try again.');
+      setWipeError(e?.message || 'Not everything was deleted. Try again.');
     } finally {
       setWipeBusy(false);
     }
@@ -390,7 +390,7 @@ export default function AccountDataPrivacySection({
       // Honor the banner's promise: end the session so the user is signed out.
       if (typeof onSignOut === 'function') await onSignOut();
     } catch (e) {
-      setDeleteError(e?.message || 'Could not submit your request. Please contact support.');
+      setDeleteError(e?.message || 'Your deletion request was not sent, and you are still signed in. Try again, or write to Customer Support.');
     } finally {
       setDeleteBusy(false);
     }
@@ -468,7 +468,7 @@ export default function AccountDataPrivacySection({
               )}
               {importPreview.campaigns > 0 && auth?.tier !== 'premium' && (
                 <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: swatch.info, lineHeight: 1.5 }}>
-                  Campaign import needs premium; campaigns in this file will be skipped.
+                  Importing campaigns needs Cartographer, so the campaigns in this file are skipped.
                 </div>
               )}
               <div style={{ display: 'flex', gap: SP.sm }}>
