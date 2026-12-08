@@ -508,3 +508,27 @@ HC5		The Founders’ Hall	the quiet line at the foot of a founder’s plate (the
 k572		The Founders’ Hall		HC13								
 k573		The Founders’ Hall		HC13								
 HC13		The Founders’ Hall	the description search engines show under the page’s link						8			
+PAGE		Sign in						The page at /signin. The same form prints in the sign-in window that opens over other pages, so every row below but the first and the last prints there too. Its tab’s title, “Sign in”, is the same at both commits, as are the titles of the register and password-recovery pages, which already read as ruled (S1 to S5).				
+k477		Sign in		AQ2								
+k478		Sign in		AQ2								
+k479		Sign in		AQ2								
+AQ2		Sign in	the notice above the form, under “Sign in to continue”, when a visitor is sent here from a page that needs an account ({page} prints that page’s name)						1			
+k472		Sign in		S7								
+k473		Sign in		S7								
+S7		Sign in	the line under “Welcome back”, at the top of the form						2			
+k167		Sign in		S34								
+S34		Sign in	the error line in the form, when signing in with an email and password fails for a reason none of the next four rows names					Before, the old line printed only when the sign-in service sent no message; when it sent one, the service’s own words printed instead, in English. Now the service’s words never print.	3			We could not sign you in. Please try again.
+HAND		Sign in	the same error line, when the email or the password is wrong	S34 (a wrong password)					4	y	(the sign-in service’s own message, in English: “Invalid login credentials”)	That email or password did not work.
+HAND		Sign in	the same error line, after too many attempts	S34 (too many attempts)					5	y	(the sign-in service’s own message, in English)	Too many attempts. Try again in a minute.
+HAND		Sign in	the same error line, when the connection fails	S34 (no network)					6	y	(the sign-in service’s or the browser’s own message, in English)	No network. Check your connection.
+k475		Sign in		T-29								
+k476		Sign in		T-29								
+T-29		Sign in	the same error line, when the address has not been confirmed yet					Before, the sign-in service’s own message printed here, in English (“Email not confirmed”).	7	y		
+k166		Sign in		S34 (Discord or Google)								
+S34 (Discord or Google)		Sign in	the same error line, when signing in with Discord or Google fails for a reason none of the rows above names					As with the email and password: the old line printed only when no message came; the service’s own words no longer print, and the cases above print their lines. A line the site writes itself (a sign-in option not yet open) still prints first, as before.	8			We could not complete the sign-in. Please try again.
+k168		Sign in		S34 (emailed link)								
+S34 (emailed link)		Sign in	the same error line, when “Email me a sign-in link” fails for a reason none of the rows above names					As with the email and password: the old line printed only when no message came; the service’s own words no longer print, and the cases above print their lines.	9			We could not send the sign-in link. Please try again.
+k474		Sign in		S15								
+S15		Sign in	the word on the divider under the password form, above the other ways to sign in (Discord, Google, “Email me a sign-in link”)						10			or
+k169		Sign in		S13								
+S13		Sign in	the link at the foot of the page, beside “New here? Create an account”					The form’s own “Forgot password?” stands.	11			

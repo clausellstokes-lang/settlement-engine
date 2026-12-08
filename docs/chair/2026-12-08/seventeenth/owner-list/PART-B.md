@@ -1,11 +1,12 @@
-# Lane B's words, old beside new: About, the Guide, the Roadmap and the Founders’ Hall
+# Lane B's words, old beside new: About, the Guide, the Roadmap, the Founders’ Hall and sign in
 
-Pages: About, the Guide, the Roadmap and the Founders’ Hall in this push. The sign-in pages, the two legal pages’ labels, and the retired /covenant and /bounty pages follow in later pushes.
+Pages: About, the Guide, the Roadmap, the Founders’ Hall and the sign-in form in this push. The two legal pages’ labels, and the retired /covenant and /bounty pages follow in later pushes.
 Compares: 1aeee92d6a (the base) with 7e8993ff8f (lane B’s tip).
 About: 56 rows: 31 changed, 20 cut, 5 new, 0 moved. Printed words on About, signed out, as the builder measured them: 2,779 before, 1,578 after.
 The Guide: 80 rows: 13 cut, 66 changed, 1 new, 0 moved. Printed words on the Guide, signed out, as the builder measured them on its own branch from an earlier base (e5ce0621e7), before its last ten Guide rows: 2,324 before, 2,013 after; not measured at these two commits.
 The Roadmap: 4 rows: 2 cut, 2 changed, 0 moved. Printed words: not measured by the builder.
 The Founders’ Hall: 8 rows: 7 changed, 1 cut, 0 moved. Printed words: not measured by the builder.
+Sign in: 11 rows: 9 changed, 1 new, 1 cut, 0 moved. Printed words: not measured at the page; by the builder’s count of the changed lines alone, 5 fewer on /signin.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-B-CUTS.md under the same id.
 
@@ -731,6 +732,68 @@ OLD: “The Founders' Hall: thirty chairs, given by invitation and never sold, t
 NEW: “The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.”
 CHANGED · HC13 · wave 1
 
+## Sign in
+
+The page at /signin. The same form prints in the sign-in window that opens over other pages, so every row below but the first and the last prints there too. Its tab’s title, “Sign in”, is the same at both commits, as are the titles of the register and password-recovery pages, which already read as ruled (S1 to S5).
+
+The notice above the form, under “Sign in to continue”, when a visitor is sent here from a page that needs an account ({page} prints that page’s name)
+OLD: “{page} belongs to an account. Sign in below and you land there.”
+NEW: “Sign in below, and the {page} page opens.”
+CHANGED · AQ2 · wave 1
+
+The line under “Welcome back”, at the top of the form
+OLD: “Sign in to keep your work: saves and every settlement size.”
+NEW: “Sign in to save your work and forge every settlement size.”
+CHANGED · S7 · wave 1
+
+The error line in the form, when signing in with an email and password fails for a reason none of the next four rows names
+OLD: “Sign-in failed”
+NEW: “We could not sign you in. Please try again.”
+Before, the old line printed only when the sign-in service sent no message; when it sent one, the service’s own words printed instead, in English. Now the service’s words never print.
+CHANGED · S34 · wave 1
+
+The same error line, when the email or the password is wrong (with the row above)
+OLD: (the sign-in service’s own message, in English: “Invalid login credentials”)
+NEW: “That email or password did not work.”
+CHANGED · S34 (a wrong password) · wave 1
+
+The same error line, after too many attempts (with the row above)
+OLD: (the sign-in service’s own message, in English)
+NEW: “Too many attempts. Try again in a minute.”
+CHANGED · S34 (too many attempts) · wave 1
+
+The same error line, when the connection fails (with the row above)
+OLD: (the sign-in service’s or the browser’s own message, in English)
+NEW: “No network. Check your connection.”
+CHANGED · S34 (no network) · wave 1
+
+The same error line, when the address has not been confirmed yet (with the row above)
+NEW: “Your email address is not confirmed yet. Check your inbox for the confirmation link.”
+Before, the sign-in service’s own message printed here, in English (“Email not confirmed”).
+NEW · T-29 · wave 1
+
+The same error line, when signing in with Discord or Google fails for a reason none of the rows above names
+OLD: “OAuth sign-in failed”
+NEW: “We could not complete the sign-in. Please try again.”
+As with the email and password: the old line printed only when no message came; the service’s own words no longer print, and the cases above print their lines. A line the site writes itself (a sign-in option not yet open) still prints first, as before.
+CHANGED · S34 (Discord or Google) · wave 1
+
+The same error line, when “Email me a sign-in link” fails for a reason none of the rows above names
+OLD: “Could not send sign-in link”
+NEW: “We could not send the sign-in link. Please try again.”
+As with the email and password: the old line printed only when no message came; the service’s own words no longer print, and the cases above print their lines.
+CHANGED · S34 (emailed link) · wave 1
+
+The word on the divider under the password form, above the other ways to sign in (Discord, Google, “Email me a sign-in link”)
+OLD: “or continue with”
+NEW: “or”
+CHANGED · S15 · wave 1
+
+The link at the foot of the page, beside “New here? Create an account”
+OLD: “Forgot your password?”
+The form’s own “Forgot password?” stands.
+CUT · S13 · wave 1
+
 ## Ruled and not yet built (About)
 
 The search description of About (H2: “Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.”): left as it stands, listed for the owner because it says who made the site.
@@ -752,3 +815,8 @@ RF10 (the Navigation list’s line beside Gallery): another lane’s words.
 ## Ruled and not yet built (the Founders’ Hall)
 
 HC0 (the heading of the Hall’s covenant section, “The covenant” to “The chairs”): not built here; the heading now reads “The Founders’ Covenant” by a plain defect’s fix on another lane, so the ruled old words no longer stand.
+
+## Ruled and not yet built (sign in, register, password recovery)
+
+S23 (“Remembered it? Back to Sign In” on the reset page, cut), S24 (the reset page’s line, “a secure link” to “a link”) and S27 (the new-password error’s “Request a fresh one.”): not built; a plain defect’s fix on another lane already changed each line (they now read “Remembered it? Back to sign in”, “We will email you a reset link to set a new password.” and “… The reset link may have expired. Request a new one.”), so the ruled old words no longer stand.
+S9 (the form’s placeholders, cut), S21 (“Back to sign in”), S28 and S30 (“a new link”, “a new one”) and S29 (“Go to sign in”): already as ruled at the base, by the same lane’s fix; nothing to build.

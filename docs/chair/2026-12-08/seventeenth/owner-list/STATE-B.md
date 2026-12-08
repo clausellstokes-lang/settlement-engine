@@ -67,8 +67,13 @@ DONE: the Founders’ Hall (8 rows: 7 changed, 1 cut), pushed by B3. SUBST {HALL
 src/lib/founderSeats.js:31, both commits). k178 is labelled FQ9 by the extractor; it is HC1's second sentence and is
 grouped there. HC6 and HC7 carry whole old/new paragraphs. HC13 (seo k572/k573) is placed on the Hall. HC0 is in the
 tail as MOVED to another lane.
-LEFT: the sign-in family; Terms and Privacy (legal labels only); /covenant and /bounty.
+DONE: the sign-in family (11 rows: 9 changed, 1 new, 1 cut), pushed by B3. The render now prints an OLD that starts
+with "(" unquoted: what printed there was the sign-in service's own message, not a sentence of the site (S34's cases,
+HAND rows). S34 is split by the error line's cases (AuthPanel.jsx signInErrorLine at the tip); T-29 is NEW with the
+service's "Email not confirmed" in its note. S15's new "or" is set by hand (one word, an extractor gap). Register and
+recovery change no words of lane B; S23/S24/S27 (MOVED) and S9/S21/S28/S29/S30 (standing) are in the tail.
+LEFT: Terms and Privacy (legal labels only); /covenant and /bounty.
 
 ## Close
 
-OWNER-LIST B3 STOP the sign-in family
+OWNER-LIST B3 STOP Terms and Privacy (the legal labels)

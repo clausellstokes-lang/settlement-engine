@@ -305,7 +305,7 @@ function render(diffPath, placesPath, partPath, cutsPath) {
         const w = old.split(/\s+/);
         body += `OLD (${wc(old)} words, whole in the cuts file): ${q(w.slice(0, 10).join(' ') + ' … ' + w.slice(-10).join(' '))}\n`;
         cuts += `\n## ${g.label} (${page})\n\n${q(old)}\n`;
-      } else body += `OLD: ${q(old)}\n`;
+      } else body += `OLD: ${/^\(/.test(old) ? old : q(old)}\n`; // a parenthesis: what printed was not the site's sentence
     }
     if (mark !== 'CUT' && neu) body += `NEW: ${q(neu)}\n`;
     if (g.o.note) body += `${g.o.note}\n`;
