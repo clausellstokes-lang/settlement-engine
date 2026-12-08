@@ -44,7 +44,52 @@ container, never of the live site.
 - What the test does not see: it reads needles (one string of the core, three of the registry) and the worker's file
   name. A step module or a generator helper carries none of them. That is what part 2's scan is for.
 
+## Part 2: this seat's scan of the flagged build's module list (CONFIRMED, 19:14 to 19:40 UTC). Word: STANDS
+
+- THE BUILDS (tools beside this file): the base tree is a second scratch worktree at the doors' base c0a157a5ce with
+  its own `npm ci`. Four builds, one at a time, each the tree's own `vite.config.js` plus a read-only observer
+  (`tools/scan.config.mjs`, run with `--configLoader native`) that writes every bundle's module graph and every chunk's
+  rendered modules: merged with the switch on and off, base with the switch on and off (about 32 to 39 s each).
+  The observer changes nothing: `node tools/compare-dist.mjs <the test's dist> <the observed dist>` gives 1199 files
+  each, 0 differences. Each flagged build is four bundles (the main build and the custom content preview, world pulse
+  and PDF workers); each unflagged build adds the generation worker.
+- THE FILES READ: the doors, `git diff --name-only c0a157a5ce 1aeee92d6a` (291); the cure,
+  `git diff --name-only 582b51b569 37afa81694` (23; 582b51b569 is the merge base of the cure and the join, the step-12
+  merge the cure's lane was cut from through ENGINE CHECK 1's d96fd003fa); union 311, of them 103 under `src/`.
+  102 are modules of a build, and the flagged build keeps all 102.
+- HOW THE SCRIPT TELLS A GENERATOR MODULE FROM A HELPER (`tools/scan.mjs`, by the build's own graph, not by name):
+  the generator's four doors into the client are the seam (`src/lib/localEngine.js`), the re-derivation entry
+  (`src/lib/localPipeline.js`), the pipeline entry (`src/generators/generateSettlementPipeline.js`) and the generation
+  worker. GENERATOR SIDE = every module reachable from them in the UNFLAGGED build (497 at base and at merged).
+  A GENERATOR MODULE = a generator-side module whose code the FLAGGED build does not render (181 at base and at
+  merged): code the client would carry only to generate. A HELPER = a generator-side module whose code the flagged
+  build renders, because client code that is not generation reaches it. GENERATOR PROPER (the doors, the step
+  registry `src/generators/pipeline.js`, the core `src/workers/generationRequest.js`, the service entry) is a finding
+  if listed in a flagged chunk at all. A change cannot turn a generator module into a helper: the generator modules
+  are taken on the BASE tree, and every one whose code the merged flagged build renders is reported with what reaches it.
+- RESULTS (`node tools/scan.mjs --tree ../merged --flagged … --unflagged … --base-tree ../base --base-flagged …
+  --base-unflagged … --changed <the 311> --out <dir>`): (a) generator proper in the flagged build: 0. (b) generator
+  modules at base whose code the merged flagged build renders: 0. (c) generator-side modules new since base that
+  ship: 0. (d) of the 102 kept changed files, 0 import a generator module whose code ships. Three import a
+  generator-side module that renders no code: `ConfigurationPanel.jsx` and `gallery/galleryUtils.js` import
+  `src/domain/cultureProfiles.js` (a 466-byte re-export boundary), `settlement/EventComposer.jsx` imports
+  `src/data/goods/chains.js` and `identity.js`. One of these edges is new since base (`galleryUtils.js`, the
+  Gallery's culture labels); the corpus behind the boundary, `src/data/cultureProfiles.js`, renders 80,481 bytes at
+  base and at merged alike, so the new edge brings no new code. Rollup lists 13 generator-side modules in flagged
+  chunks with 0 rendered bytes, the same 13 at base and at merged (no code ships from them).
+- A FIRST RUN OF THE SCRIPT SAID RED, WRONGLY, and was corrected before any word: it compared "included" at base
+  with "listed" at merged, so the 13 zero-byte modules above read as brought in. Read alike (code rendered at both
+  trees), they are the same at both. Recorded so a successor does not meet it again.
+- THE PLANT (a scratch copy, `git worktree add --detach ../plant <the scratch merge>` with its own `npm ci`; never
+  committed): four lines appended to `src/lib/customContentDraw.js` (a file the doors added, kept by the flagged
+  build) importing `generateSingleNPC` from `src/generators/npcGenerator.js` (a generator module: absent from the
+  flagged build) and holding it on `globalThis`. The scan on that build: VERDICT red; (b) 15 generator modules
+  rendered, `npcGenerator.js` 19,744 bytes reached from `src/lib/customContentDraw.js`, and its closure
+  (`hookVariety`, `npc/factionLeaderSecret`, `npc/dealingGuard`, `npc/powerBand`, `people/poolMap`, `roleCategory`,
+  `src/kernel/rngContext.js`, …); (d) `customContentDraw.js` flagged by an edge new since base. PART 1'S TEST ON THE
+  SAME PLANTED BUILD: 10 of 10 passed, exit 0. Its needles do not see a step module; this scan does. The copy was
+  restored (sha256 of the file equal to the scratch merge's, ef3ad70d445944b5; status empty).
+
 ## Next
 
-Part 2 (the scan of the flagged build's module list against every file the doors' lanes and the cure changed), then
-part 3 (the list of shared helper modules that ship, by rendered module).
+Part 3 (the list of shared helper modules that ship, by rendered module), in `SHARED-HELPERS.md` beside this file.
