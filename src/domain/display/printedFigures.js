@@ -28,7 +28,8 @@
  * A row carries only the keys a players' reader of the record reads (FIGURES unit 6e): one list for each of the two rows, by
  * name, each key with the reader that reads it written beside it (`INCOME_ROW_KEYS_READ`, `POWER_ROW_KEYS_READ`). Every other
  * key leaves, and a key a row gains tomorrow leaves until it is listed with its reader; inside a kept key the numbers' rule
- * above holds. The owner's opted-in full share passes here too and keeps the hidden mark, which its page reads.
+ * above holds, but for the face's positions inside a power's kind, a list that is no figure (FIGURES unit 7a). The owner's
+ * opted-in full share passes here too and keeps the hidden mark and the face the owner gave a power, which its page reads.
  * The owner's record never passes here. Pure: the record handed in is not mutated; each family read is a copy.
  * @enforced-by tests/security/printedFiguresOnPlayersPage.test.js
  * @enforced-by tests/security/playersRowsCarryOnlyPrintedShare.test.js
@@ -90,6 +91,19 @@ function withoutNumbers(v) {
 }
 
 /**
+ * A power's kind with the face's positions as stored (FIGURES unit 7a): `kind.dmFace` is a list of positions in the faces
+ * table (`facts/powerKind.js :: dmFaceOf`), not a figure of income or of power, so the numbers' rule does not reach into it.
+ * It arrives here only where the road keeps it: the owner's opted-in full share prints the face the owner gave the power;
+ * every other road leaves the key before this (the `dm` deny token; the veiled projection, `publicSafe.js`).
+ * @param {unknown} kept the kind with its numbers left out @param {unknown} stored the kind as the row holds it
+ * @returns {unknown}
+ */
+function withFacePositions(kept, stored) {
+  if (!isRec(kept) || !isRec(stored) || !Array.isArray(stored.dmFace)) return kept;
+  return { ...kept, dmFace: [...stored.dmFace] };
+}
+
+/**
  * The shares of the printed rows, by the largest remainder over the rows (the stored figures where they already are whole
  * numbers summing to 100: a consequence of the arithmetic). A row whose figure is not a finite number ≥ 0 (a row with no
  * figure among them), rows that sum to zero, and figures whose sum or share of the whole is not finite make the family
@@ -136,6 +150,7 @@ function rowsWithShares(list, key, keysRead) {
       if (!Object.hasOwn(keysRead, k)) continue; // a key no players' reader reads leaves (6e)
       if (k === key) out[k] = shares[i];
       else if (typeof x !== 'number') out[k] = withoutNumbers(x);
+      if (k === 'kind') out[k] = withFacePositions(out[k], x);
     }
     return out;
   });

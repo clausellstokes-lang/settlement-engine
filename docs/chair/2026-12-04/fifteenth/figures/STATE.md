@@ -36,6 +36,19 @@ lane's scratch variant (lost) rendered the full share in the player view. Now `F
 three roads, the full share as `PublicDossierView` renders it (`publicDossier`, `playerView={false}`). What moved: the full
 share's tabs now take the DM's view, so its pages print what the owner's opted-in page prints (its DM sections).
 
+### (iii) 7a's CURE OF THE ONE FACE, BOTH ROADS (written 2026-12-08 20:20 UTC)
+THE FORM, AS RULED: on the full share the number rule does not descend into the list of a face's positions
+(`printedFigures.js :: withFacePositions`, read in `rowsWithShares` for the key `kind`: the kind keeps the face's positions as
+stored; the line `out[k] = withoutNumbers(x)` unchanged); on the veiled road the owner-only key leaves the served record
+(`publicSafe.js :: withoutOwnerFace`, appended at the file's end; `publicVeiledRecordOf`'s return line reads it, no line above
+it moves), so each power answers to the face the page at rest prints. Nothing stored is written or read differently:
+`dmFaceOf` and `stressPowerRowOf` are unchanged.
+| proof | result | word |
+|---|---|---|
+| the three arms at this tip | green, 3 of 3 | CONFIRMED |
+| plant #169: the full share's face positions left to the number rule (the `withFacePositions` line removed) | (F) red 32, the witness red 14 of 14; (V) green; restored, sha256 equal | CONFIRMED |
+| plant #170: the veiled projection's strip removed (the return line as at the base) | (V) red 346; the two (F) arms green; restored, sha256 equal | CONFIRMED |
+
 ## FIGURES 8: UNIT 6, PARTS 1-4 (`kind` MEASURED; THE GUARD'S ARM; THE GATES; THE PLANTS), from 5d927449cb on 2026-12-06 (opened 2026-12-06 21:17 UTC)
 **FIGURES UNIT 6 BUILT** (written 2026-12-06 23:13 UTC): parts 1-4 done; no code changed by this seat.
 HEAD taken: 5d927449cb6c (the lane's tip, FIGURES 7's STOP 6e-id), fast-forwarded from the local 71d10e28a8.

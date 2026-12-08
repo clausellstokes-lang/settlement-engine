@@ -473,7 +473,7 @@ export function publicVeiledRecordOf(settlement) {
       return shown === undefined ? rest : { ...rest, memberships: shown };
     });
   }
-  return withPrintedFigures(out); // FIGURES: every share a players' page prints is a share of its rows
+  return withPrintedFigures(withoutOwnerFace(out)); // FIGURES: every share a players' page prints is a share of its rows; 7a: the face at rest
 }
 
 /**
@@ -938,3 +938,22 @@ export function carryCanonicalWords(served, source) {
   }
 }
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end, so no cited line moves
+/**
+ * THE FACE AT REST ON THE VEILED PROJECTION (FIGURES unit 7a): a power's `kind.dmFace` (the faces table's positions its old
+ * name answered to, owner-only by K3-2 (7)) leaves every power row, so each power answers to the face the page at rest
+ * prints (W-124 (iii)), for a renamed power as for any other. The record handed in is this function's caller's own clone.
+ * @param {Record<string, unknown>} out @returns {Record<string, unknown>}
+ */
+function withoutOwnerFace(out) {
+  const ps = out.powerStructure;
+  if (!ps || typeof ps !== 'object' || Array.isArray(ps)) return out;
+  const p = /** @type {Record<string, unknown>} */ (ps);
+  if (!Array.isArray(p.factions)) return out;
+  p.factions = p.factions.map((/** @type {unknown} */ f) => {
+    const row = /** @type {Record<string, unknown>} */ (f);
+    if (!row || typeof row !== 'object' || !row.kind || typeof row.kind !== 'object' || !Object.hasOwn(/** @type {object} */ (row.kind), 'dmFace')) return f;
+    const { dmFace: _owner, ...kind } = /** @type {Record<string, unknown>} */ (row.kind);
+    return { ...row, kind };
+  });
+  return out;
+}
