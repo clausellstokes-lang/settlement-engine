@@ -239,3 +239,34 @@ is NOT yet merged into this lane (no Hall change exists to clash; a successor me
 Hundred's pictures are removed in the commit before this close (the owner has them).
 
 SITE-PAGE FOUNDERS STOP <the Hall, ruled, not built>
+
+## SITE-PAGE FOUNDERS 2
+
+`git rev-parse HEAD` at the seat's start: `a3dc68a866782c755644c0cc9abd4f75d8108296` (the expected tip). Seat: SITE-PAGE
+FOUNDERS 2 (successor; this lane's one writer from 2026-12-08T21:18:54Z). It builds the Hall from this STATE alone, by the RESUME PLAN above.
+
+### QUESTIONS SENT TO THE CHAIR (21:10 UTC), WITH THE DEFAULTS BUILT (vetoable)
+
+Q1 THE CLAUSES AS AN `<ol>`. Three `<li>` in the DOM red the display-law test ruled unmoved:
+`foundersHallPage.test.jsx` "ZERO UNFILLED CHAIRS reach the DOM" asserts `queryAllByRole('listitem')` has length 0 on the
+whole page (the covenant renders in that state), and the file's helper `renderHall` waits for listitems equal to the chairs
+held. DEFAULT BUILT: the three sentences as three paragraphs in `.sg-prose.sg-clauses`, numbered 1 to 3 by a counter of the
+page's own stylesheet (the same figures on screen, still not words: the pin holds; no list semantics). Veto: an `<ol>`, and
+the display-law test moves by the owner's signing.
+Q2 THE STAFF RING. The plate's ring is a 3 px band of its hue (the li's background); the three ROLE RINGS arms read the li's
+style. DEFAULT BUILT: the band stays on a ringed row, the row's control on paper inside it; the role word printed as today.
+Veto: the band goes, the role word alone carries the role; two arms move.
+ALSO SAID: the fold's cut reds "the table rung of the ladder carries the same roll" (it counts 6 table rows); it moves in the
+cut commit to hold the cut. The First Hundred has NO rule of its own for paper (it stands on the wash); the Hall's flat paper
+is a rule of its own in `src/styles/foundersHall.css`, held by an arm in `siteGrammarSheet.test.js`.
+
+### (a) THE GUARDS, RED FIRST
+
+`tests/design/foundersHallGrammar.test.jsx` (new; manifest entry, rationale): 17 of 17 RED at a3dc68a866, each by an
+assertion on the page as it renders (no `.sg`, no head, no clauses, no ruled roll), none by an error of the test.
+Before (at a3dc68a866, by name, verbose logs): `foundersHallPage.test.jsx` 24/24 green, among them "ZERO UNFILLED CHAIRS
+reach the DOM"; `tests/lib/foundersHall.test.js` 39/39 green, among them "ZERO UNFILLED CHAIRS: the roll is exactly the held
+chairs, never padded to thirty"; `tests/lint/uiA11yContract.walker.test.js` 14/14 green; `hallWordsPin` 1/1;
+`covenantNames.census` 2/2; `founderPurchasePathAbsent` 7/7; `bottomAnchoredChrome.walker` 13/13; `rawButtonBaseline` 2/2;
+`siteGrammarSheet` 10 + 2 skipped; `firstHundredGrammar` 10/10; `presumedThings.walker` 43/43. Red at base, not this lane's:
+`phoneChromeFloor.census` (1 arm, rows other than `/founders`), `observedShapeReaders.walker` (2).
