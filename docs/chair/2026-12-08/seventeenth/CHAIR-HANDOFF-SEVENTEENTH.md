@@ -704,3 +704,106 @@ otherwise.
   - ITS SUCCESSOR IS BRIEFED: `prompts/START-WORDS-BUILD-C2.txt` (the same branch; the wrong line first; the rows
     ruled by message, from its seating prompt; the table ledger's rows; RULED-8; the reader's cure; the join merged;
     the close). It is seated when this record is pushed.
+
+- **T-31 THE PRESUMED-THINGS WALKER AGAINST THE SITE'S WORDS, RULED; A LAW THAT STRUCK A RULED LINE; FOUR SEATS MOVED (written 17:44 UTC).**
+  - THE QUESTION (WORDS-BUILD B's two stops, 17:27 and 17:35 UTC; the join's own red; it reaches every words lane).
+    `tests/lint/presumedThings.walker.test.js` reads every literal and every JSX text under `src/components` as a line
+    that may be about a town. A banked line is keyed by the hash of its whole text and both registers are
+    shrink-only, so: (1) a ruled rewording of a banked line reds it though the thing it names is unchanged; (2) a new
+    line that names the site's own Library page is read as the house; (3) the site's own verb "forge" is read as the
+    thing `smith` (the matcher reads `forge` and `forges`), and RULED-10 made it the one verb, so it lands in new
+    lines.
+  - WHAT THE CHAIR READ, at the join's tip 1aeee92d6a: the walker's test where it reads reasons and rows; the rule
+    book's header; the door's header and its writer; the widened register's `_doc` and `reasons` whole (the
+    precedents `after-base: owner-129-s14`, `r3-code-c`, `culture-true-127`, and the rows banked by hand under a
+    chair's ruling at the tail close); the matcher's entry for `smith`. COUNTED: 4,625 rows in the widened register;
+    80 name `smith`, 18 of them in `src/components`, 16 of those the site's verb or its act by their first words
+    ("Forge a settlement", "Forge a follow-up", "Forge unsaved sample"), all 18 under `family` (the habitat at the
+    widening). So the instrument has carried the site's verb as a banked false reading since it widened; nothing
+    new is being let in, the same reading meets new lines.
+  - RULED. THE WALKER IS A GATE BY NAME FOR A WORDS BUILDER (at its base and after each commit), and there are FOUR
+    CASES where it reads the site's chrome:
+    (i) A RULED REWORDING OF A BANKED LINE THAT NAMES THE SAME THING: re-keyed by identity, as `owner-129-s14` was.
+    The stale row leaves by the door (`--shrink`); the new row is written by hand into the widened register in the
+    words' commit, under `after-base: words-2026-12`. A row whose thing left with a cut sentence leaves with no
+    successor, named.
+    (ii) THE SITE'S OWN PAGE "the Library" read as `house: library` in a new or reworded line: by hand under
+    `after-base: site-library-2026-12`, only where the sentence means the page.
+    (iii) THE SITE'S OWN VERB "forge" read as `smith` in a line whose old line had no such row: built, and banked by
+    hand under `after-base: site-verb-2026-12`, only where the word is that verb and the line is the site's chrome.
+    A line that a town's record prints is never banked under (ii) or (iii).
+    (iv) ANY OTHER FRESH HIT (a line that names a thing of a town its old line did not): not banked and not built:
+    a STOP row with the sentence and the thing, ruled by the chair one by one.
+  - THE THREE REASONS, appended as the last three keys of the widened register's `reasons` by every lane that banks
+    a row, in this order and with these bytes (equal additions merge clean; the walker asks that a row's reason be
+    named, not that a reason have a row). The file is written only as its door writes it.
+    `after-base: words-2026-12`: "the same paragraph and slot as its shrunk row, re-keyed by identity: a ruled
+    rewording of the site's words (the words rulings RULED-1 to RULED-10; the seventeenth chair's ruling T-31,
+    2026-12-08). The thing it names is the thing its shrunk row named; no row under this reason names a thing its
+    old line did not."
+    `after-base: site-library-2026-12`: "a line written or reworded after the instrument's base that names the
+    site's own Library page (where a person's saved settlements are kept), not a house of a town: it prints in the
+    site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08)."
+    `after-base: site-verb-2026-12`: "a line written or reworded after the instrument's base that uses the site's
+    own verb, to forge a settlement (to make one on this site: the one verb of the words ruling RULED-10), not a
+    smithy of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31,
+    2026-12-08)."
+    (In the register each text is one line; they are wrapped here.)
+  - WHAT WAS NOT DONE, AND WHY. The matcher (`src/domain/facts/registeredWords.js`) is not narrowed: it is the
+    engine's file, the page arm reads the same matcher, and a matcher that skips a verb sees less of a town's text.
+    No guard is added over the new rows: each builder's STATE carries one table (file, thing, case, old hash or
+    "new", new hash, the sentence), and the reader of the words lanes reads each row against its sentence. OWED
+    AFTER THE RELEASE: the walker tells the site's chrome from a town's text, and the rows under the two site
+    reasons leave by `--shrink`. FOR THE OWNER'S LIST, HIS TO VETO: three named reasons in a shrink-only register,
+    by the chair's ruling; the alternative is that the affected rows keep their old words.
+  - THE JOIN'S OWN RED (`src/components/generate/PlaceInRegionCard.jsx:111`, "No campaigns yet. Create one in the
+    Library, then return here.", the draw lane's line; 1 red of 43 on the bare join, FEED-CURE 8's run) is case
+    (ii). DOORS 18 banks it, with the three reasons, in one last unit on the debts lane.
+  - A LAW STRUCK A RULED LINE (WORDS-BUILD B, 17:35 UTC): RULED-3's SY7 ends "It is read from the record of each
+    advance, so it can only say what the simulation did.", and the style law strikes the phrase "the record" in the
+    site's copy (`scripts/lib/style-law-scan.mjs`, id `the-record`; its baseline only shrinks). THE LAW WINS; the
+    ruling missed it. SY7's last sentence is AMENDED to "It is made from the advances themselves, so it can only
+    say what the simulation did." No allow entry, no raised baseline. Every words builder was told: a ruled line
+    that carries a struck phrase is a STOP row. On the owner's list as amended by this ruling.
+  - RULED-10's N2 HAS TWO HALVES AND ONE PIN (WORDS-BUILD B, 17:39 UTC): `tests/components/aboutCurrent.test.jsx`
+    holds every sentence of the Guide's sharing entry word for word to the share panel. The pin is right and is not
+    re-cast. BOTH HALVES ARE A's, IN ONE COMMIT (the panel's line and the one sentence of `SHARE_ENTRY_SENTENCES`
+    in `HowToUse.jsx`); B leaves that sentence as it stands.
+  - WORDS-BUILD A's FIRST CLOSE, `BUILT 8236666698` (STATE 4daabf5c2c; the join merged clean at 31cc01212e), IS READ
+    AND NOT YET ACCEPTED. 48 rows built (landing 15, Pricing and buying 15, Create 5, the Compendium 6, the Gallery
+    5); words of the changed lines 618 to 438 by its count; 15 test files and 2 end-to-end specs moved with their
+    lines; kill list rgbaLiterals 158 to 157. NOT RUN: the presumed-things walker and the style law, by name; it
+    runs both and banks under this ruling. STILL ITS OWN, all ruled before its close and read by it only after
+    (a message reaches a seat at its turn's end): PR1, PR5, L4, RULED-1 P1 whole (US dollars), and RULED-10's rows
+    for its pages with N8. A WRONG LINE OF THE CHAIR'S, CORRECTED WITHIN TWO MINUTES: the message that asked for
+    those rows described PR5 in a parenthesis as a sentence kept behind the door; T-29 cuts it in every state of
+    the doors, and the correction restated T-29 whole.
+  - WORDS-BUILD C WENT ON AFTER ITS STOP (three messages reached it at 17:18 UTC): pushed b58a9d915d. RT2 (the root
+    card) built by message at 495ba55932, with a production arm and a plant; the table ledger's rows (L1 at one
+    line only, L2, L9, L10, DS4's ledger half) at b7c48cf1a7 on a measure (one importer, the DM Screen;
+    `safetyReaderBytes` is red at the base and its list is equal line for line before and after); the title T5
+    returned to the base line for B. LEFT: RULED-8 whole, RULED-10's five rows, the join's merge.
+  - WORDS-BUILD C2 SEATED at 17:34 UTC (session_019yED1SasimrMoQ3ckRdh8D), on that branch. A FAULT OF THE CHAIR'S
+    IN ITS SEATING: the prompt named the base ce97ffaf6e and the branch stood at b58a9d915d; corrected by message
+    at 17:40 UTC (the true base; what is built and is not built again; L11 left; RULED-10's five rows; this
+    ruling's fourth case and third reason). The rows ruled by message are in its seating prompt.
+  - DOORS 18's THIRD CLOSE, `BUILT 5f76ca8e8f` (tip f33dfe5604), ACCEPTED. The panel is square: the guard was red
+    first naming `src/styles/underDevelopment.css` (seven stylesheets walked, six after); the stylesheet and its
+    import are gone; plant M-47 reds all three roads (another stylesheet, an inline style, an import). Sizes:
+    `index.html` 8,345 both; the render-blocking stylesheet 19,742 raw both; the entry script 490,007 to 489,956
+    raw; the door's chunk 30,711 both. Kill list unchanged at 82/59/158/160. Its note: DOORS 14's 152 bytes were
+    the door's own lazy sheet and never part of the first paint. ITS LAST UNIT is the row above; its tip then
+    joins as D-debts (3).
+  - FEED-CURE 8 CLOSED `STOP 1` at 776ad717c9, at its context line. BUILT there: T-15 (a), the defence walker's
+    named list of one walked file (a9036878fe; totals 73/18/15 before and after). Its receipts for arm (f)'s two
+    readers: 2a92d51ed3 and 7b83b69b48, both before the seat. LEFT: T-15 (b) and (c), arm (v), plants #194 to
+    #210, the pre-check. FEED-CURE 9 SEATED at 17:42 UTC (session_019yED1NYtYWbtwE6zpAwefr) on the same branch;
+    `prompts/START-FEED-CURE-8.txt` binds it and its seating prompt gives the order of what is left. READER CLOSE
+    19 is seated on its BUILT close, not before.
+  - THE SERVER LANE: units I, J and H were sent to SERVER-VEIL 9 by message at 17:30 UTC (I and J built; H measured
+    first and stopped for the chair's ruling on its form). One more unit of that lane, named in the chair's private
+    file, is not yet ruled: it is written when the lane's seat reports.
+  - SITE-GROUND 1: parts 1 and 2 pushed at 0e723c7391. ITS ONE READING, ACCEPTED: "never pinned to the screen" binds
+    the phone, where the painting scrolls with the page; at desk width the painting stays fixed under the veil, as
+    the sample the owner passed has it. Part 3 waits for the guard lane's sha; REBUILD-GUARD 1 had pushed no branch
+    at 17:38 UTC.
