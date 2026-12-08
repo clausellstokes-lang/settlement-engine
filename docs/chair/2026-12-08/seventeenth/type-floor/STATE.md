@@ -167,3 +167,21 @@ CLOSED `TYPE-FLOOR 2 SAMPLE 9811dea234`. Part 1, the sample, is BUILT: at desk w
 FOR THE CHAIR'S RULING: (1) the census's classes on the sample (step 6: the 30 category tags classed working, the hub's 11 kickers and chip classed control, the hub's subtitle classed reading); (2) the whole Compendium family moved at 1440 through the shared primitives under the one root flag (11 section pages and Custom content beside the entry and hub), partly floored: a section's own sites (TiersTab, EconomyTab, the institutions' list and others) are part 2's; (3) "Legitimacy Crisis" at 14 is wider than BandLadder's 104 px column (its line starts 6 px right of its siblings').
 FOR THE OWNER'S SIGNING: `SIZES-OLD-NEW.md` (the sizes; the entry 3,148 -> 3,564 px, the hub 1,042 -> 1,043 by the build). No stored picture, golden or pin re-recorded; the census's baseline may be lowered through its own door (34 figures fell), which is the census lane's, not done here.
 NEXT: part 2 (the rest of the site, family by family, by the same shape) after the owner's signing.
+
+## THE CHAIR'S RULINGS ON THE SAMPLE (by message, 2026-12-08 20:53 UTC; in substance)
+PART 1 IS ACCEPTED as the owner's sample (9811dea234; the lane's tip 9b2cf7d552). THE LANE JOINS NOTHING YET: the Compendium's own page lane is putting those components back together in the grammar, and the floor is then applied only to the runs the census still finds under it.
+
+### FOR THE CENSUS'S NEXT SEAT
+The census is taught; the type is not raised. Its next seat does this after the page lanes close:
+1. A CATEGORY TAG is a MARK whatever its box. On the entry, 30 tags ("ECONOMIC") now at 12 px are classed working, because their display inside the card's flex row is `block` and the chip-shape test asks for `inline`.
+2. A KICKER AND A CHIP INSIDE A TILE'S LINK are MARKS. The link is the control, and its name is the control's label. On the hub, the 10 kickers ("The world", "How it works") and the "Available at launch" chip, 11 in all, now at 12 px, are classed control.
+3. A SUBTITLE UNDER A TITLE is READING text. On the hub, the one subtitle ("How the simulator builds and runs a settlement...", 15 px) stands under the reading floor of 16. Its page's own lane raises it, in the grammar; this lane does not.
+
+### THE FAMILY, NOTED
+The one root flag at CompendiumPanel also moves the eleven Compendium section pages and the Custom content page at 1440, in part: through the shared Row, Card, BandLadder, Button, Pill and PageHeader only. That is why the lane joins nothing yet.
+
+### WHAT WOULD BREAK (for the Compendium's page lane)
+BandLadder's rung-name column is 104 px wide (`minWidth:104`). Its longest name, "Legitimacy Crisis", is wider than that at 14 px, so its reading line starts 6 px right of its siblings'. Nothing overflows or wraps under a control.
+
+## TYPE-FLOOR 2: BUILT
+Closed `TYPE-FLOOR 2 BUILT` (this commit). Nothing more is asked of this lane until the owner has signed the sizes (`SIZES-OLD-NEW.md`).
