@@ -68,6 +68,21 @@ export const ROWS = [
   ['RULED-7', 'V5', 'src/components/settlements/SampleDashboard.jsx', 'Dismiss the library note', 'aria-label="Dismiss the note"'],
   ['RULED-7', 'V6', 'src/components/settlements/SampleDashboard.jsx', 'Or roll your own', 'Start from a sample\n'],
   ['RULED-7', 'V7', 'src/components/settlements/SampleDashboard.jsx', 'hand-picked seeds', "Three samples you can fork into {isAnon ? 'a draft' : 'your own saves'}."],
+  // RULED-4 section 5 (the Account page's head, errors and Data), T-1, DS4.
+  ['RULED-4', 'A1', 'src/components/AccountPage.jsx', 'eyebrow="Your account"', '<PageHeader title="Account" subtitle={auth.user.email} />'],
+  ['RULED-4', 'E1', 'src/components/AccountPage.jsx', "'Profile update failed'", "'Your profile was not saved. Try again.'"],
+  ['RULED-4', 'E2', 'src/components/AccountPage.jsx', "'Billing portal failed'", "'The billing page did not open. Try again, or write to Customer Support.'"],
+  ['RULED-4', 'D4', 'src/components/account/AccountDataPrivacySection.jsx', 'never overwriting unrelated work', 'Imported records are added to this account. Nothing you have is overwritten.'],
+  ['RULED-4', 'D9', 'src/components/account/AccountDataPrivacySection.jsx', 'could not be loaded. Please try again.', "'Your saved settlements did not load, so nothing was exported. Try again.'"],
+  ['RULED-4', 'D11', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently remove all your saved content.', 'Remove all your saved settlements or all your campaigns. This cannot be undone.'],
+  ['RULED-4', 'D12', 'src/components/account/AccountDataPrivacySection.jsx', 'This permanently removes', 'Delete all {confirmWipe}? This removes\n'],
+  ['RULED-4', 'D15', 'src/components/account/AccountDataPrivacySection.jsx', 'This requests permanent deletion', 'This asks for your account and its saved work to be deleted. It is carried out after a short grace\n                window, during which you can ask Customer Support to stop it.'],
+  ['RULED-4', 'D16', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently delete', '                  Delete my account\n                </Button>'],
+  ['RULED-4', 'D17', 'src/components/account/AccountDataPrivacySection.jsx', 'we are signing you out now. Contact support', 'Your account is scheduled for removal, and you are being signed out. Write to Customer Support if this was a mistake.'],
+  ['RULED-4', 'D18', 'src/components/account/AccountDataPrivacySection.jsx', 'erases your data per our privacy policy', null],
+  ['RULED-4', 'AC4', 'src/components/account/AccountAiKeysSection.jsx', 'used only server-side, and never shown again', 'encrypted and read only on the server. It is not shown again after you save it.'],
+  ['RULED-4', 'T-1', 'src/components/account/AccountSeatTransferPanel.jsx', 'Transfers\n            are coming under the published terms.', 'if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;'],
+  ['RULED-4', 'DS4', 'src/components/settlements/CampaignImportPanel.jsx', 'never changes the mechanics', 'shown in the chronicle, does not change the mechanics)'],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');

@@ -180,7 +180,7 @@ export default function AccountAiKeysSection() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
         <p style={{ fontSize: FS.sm, color: BODY, margin: 0, lineHeight: 1.5 }}>
           Bring your own provider key so Surveyor runs inference on your account. Your key is stored
-          encrypted, used only server-side, and never shown again after you save it.
+          encrypted and read only on the server. It is not shown again after you save it.
         </p>
 
         {error && (

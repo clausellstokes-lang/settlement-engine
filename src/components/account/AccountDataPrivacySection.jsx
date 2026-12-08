@@ -36,6 +36,8 @@ import { MAX_IMPORT_BYTES } from '../../lib/accountImport.js';
 import { activeSaveCount } from '../../lib/saveAccess.js';
 import { useStore } from '../../store/index.js';
 import PrivacySettings from '../PrivacySettings.jsx';
+import { navigate } from '../../hooks/useRoute.js';
+import { viewToPath } from '../../lib/routes.js';
 import Button from '../primitives/Button.jsx';
 import { captureSavedSettlementsHydration } from '../../store/savedSettlementsHydration.js';
 import {
@@ -247,7 +249,7 @@ export default function AccountDataPrivacySection({
       setExported(true);
       setTimeout(() => setExported(false), 2000);
     } catch (error) {
-      setExportError(error?.message || 'Your saved settlements could not be loaded. Please try again.');
+      setExportError(error?.message || 'Your saved settlements did not load, so nothing was exported. Try again.');
     } finally {
       setExportBusy(false);
     }
@@ -411,7 +413,7 @@ export default function AccountDataPrivacySection({
           </div>
           <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             Bring settlements, campaigns, and private custom content in from an export file.
-            Imported records are added under this account, never overwriting unrelated work.
+            Imported records are added to this account. Nothing you have is overwritten.
           </p>
 
           {importStage === 'idle' && (
@@ -589,13 +591,13 @@ export default function AccountDataPrivacySection({
             Delete content
           </div>
           <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            Permanently remove all your saved content. This cannot be undone.
+            Remove all your saved settlements or all your campaigns. This cannot be undone.
           </p>
           {confirmWipe ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.danger}` }}>
               {wipeError && <div role="alert" style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 700 }}>{wipeError}</div>}
               <div style={{ fontSize: FS.sm, color: swatch.danger, fontWeight: 700 }}>
-                Delete all {confirmWipe}? This permanently removes
+                Delete all {confirmWipe}? This removes
                 {confirmWipe === 'settlements' ? ` ${settlementCount} settlement${settlementCount === 1 ? '' : 's'}` : ` ${campaignCount} campaign${campaignCount === 1 ? '' : 's'}`}.
               </div>
               <div style={{ display: 'flex', gap: SP.sm }}>
@@ -622,13 +624,25 @@ export default function AccountDataPrivacySection({
           </div>
           {deleteQueued ? (
             <div role="status" style={{ marginTop: SP.sm, paddingLeft: SP.md, borderLeft: `3px solid ${swatch.success}`, fontSize: FS.sm, color: swatch.success, lineHeight: 1.5 }}>
-              Your deletion request has been received. Your account is scheduled for removal and we are signing you out now. Contact support if this was a mistake.
+              Your deletion request has been received. Your account is scheduled for removal, and you are being signed out. Write to Customer Support if this was a mistake.
             </div>
           ) : !deleteOpen ? (
             <>
               <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-                This requests permanent deletion of your account and all associated data. There is a short grace
-                window during which you can contact support to cancel.
+                This asks for your account and its saved work to be deleted. It is carried out after a short grace
+                window, during which you can ask Customer Support to stop it. The{' '}
+                <a
+                  href={viewToPath('privacy')}
+                  onClick={(e) => {
+                    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    navigate('privacy');
+                  }}
+                  style={{ color: 'inherit', textDecoration: 'underline' }}
+                >
+                  Privacy page
+                </a>{' '}
+                lists what is kept.
               </p>
               <Button variant="ghost" size="md" onClick={() => { setDeleteOpen(true); setDeleteError(null); }}>
                 Request account deletion
@@ -656,7 +670,7 @@ export default function AccountDataPrivacySection({
                   disabled={deletePhrase.trim().toUpperCase() !== DELETE_PHRASE}
                   onClick={handleRequestDeletion}
                 >
-                  Permanently delete
+                  Delete my account
                 </Button>
                 <Button variant="ghost" size="md" disabled={deleteBusy} onClick={() => { setDeleteOpen(false); setDeletePhrase(''); setDeleteError(null); }}>
                   Cancel
@@ -666,9 +680,6 @@ export default function AccountDataPrivacySection({
           )}
         </div>
 
-        <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY }}>
-          Deleting your account erases your data per our privacy policy.
-        </div>
       </div>
     </Section>
   );

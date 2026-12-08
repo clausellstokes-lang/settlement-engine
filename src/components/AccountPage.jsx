@@ -258,7 +258,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       setProfileSaved(true);
       setTimeout(() => setProfileSaved(false), 1800);
     } catch (e) {
-      setProfileError(e.message || 'Profile update failed');
+      setProfileError(e.message || 'Your profile was not saved. Try again.');
     } finally {
       setProfileSaving(false);
     }
@@ -270,7 +270,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
     try {
       await startCustomerPortal();
     } catch (e) {
-      setPurchaseError(e.message || 'Billing portal failed');
+      setPurchaseError(e.message || 'The billing page did not open. Try again, or write to Customer Support.');
       setPortalBusy(false);
     }
   };
@@ -524,7 +524,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   return (
     <Page max={layout.page}>
       {/* ── Page header — the page's one dominant focal point ────── */}
-      <PageHeader eyebrow="Your account" title="Account" subtitle={auth.user.email} />
+      <PageHeader title="Account" subtitle={auth.user.email} />
 
       {/* Left-sidebar settings layout: a 220px rail of section rows + the active
           panel. On mobile the rail reflows to a top tab strip (AccountNav

@@ -316,20 +316,20 @@ describe('AccountDataPrivacySection — delete account (soft-delete request, gat
     render(<AccountDataPrivacySection auth={AUTH} settlementCount={2} campaignCount={1} />);
     fireEvent.click(screen.getByText('Request account deletion'));
 
-    const submit = screen.getByText('Permanently delete');
+    const submit = screen.getByText('Delete my account', { selector: 'button' });
     // Disabled until the phrase matches.
     expect(submit.disabled).toBe(true);
     expect(requestAccountDeletion).not.toHaveBeenCalled();
 
     fireEvent.change(screen.getByLabelText(/Type DELETE to confirm/i), { target: { value: 'DELETE' } });
-    expect(screen.getByText('Permanently delete').disabled).toBe(false);
+    expect(screen.getByText('Delete my account', { selector: 'button' }).disabled).toBe(false);
   });
 
   it('routes to the soft-delete request once confirmed', async () => {
     render(<AccountDataPrivacySection auth={AUTH} settlementCount={2} campaignCount={1} />);
     fireEvent.click(screen.getByText('Request account deletion'));
     fireEvent.change(screen.getByLabelText(/Type DELETE to confirm/i), { target: { value: 'DELETE' } });
-    fireEvent.click(screen.getByText('Permanently delete'));
+    fireEvent.click(screen.getByText('Delete my account', { selector: 'button' }));
 
     await waitFor(() => expect(requestAccountDeletion).toHaveBeenCalledTimes(1));
     expect(requestAccountDeletion).toHaveBeenCalledWith(AUTH.user);
