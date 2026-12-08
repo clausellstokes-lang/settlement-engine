@@ -506,7 +506,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   }
   /** @param {unknown} v @returns {v is Record<string, unknown>} */
   const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v); const lead = pub.prominentRelationship; if (veiled.size && isRow(lead)) { const withheld = new Set(arrayOf(pub.npcs).filter((c) => isRow(c) && veiled.has(String(c.id)) && typeof c.name === 'string').map((c) => /** @type {Record<string, unknown>} */ (c).name)); if (withheld.has(lead.npc1) || withheld.has(lead.npc2)) { const { full: _full, phrasing: _phrasing, tension: _tension, ...rest } = lead; pub.prominentRelationship = rest; } } // CL-5b: the relationship the page leads with, where it has a withheld end, is served without its prose (214's twin)
-  const ps = pub.powerStructure;
+  let ps = pub.powerStructure;
   // 208 twin (ALLEGIANCE-CAR2, J-20, the chair's ruling of 2026-11-08 ~23:47 UTC): THE HALL'S HOLD IS DM-ONLY. The
   // capture state is derived from the ruling three's HIDDEN allegiances (domain/people/hallCapture.js), so on a public
   // page it would name what the veil hides: the state leaves the power structure, the governing row's seed leaves every
@@ -525,6 +525,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   if (isRow(ps) && Array.isArray(ps.factions)) {
     ps.factions = ps.factions.filter((f) => !(isRow(f) && (f.hidden === true || hidden.has(factionDisplayNameOf(f)))));
   }
+  pub = keptRefsOnly(pub); ps = pub.powerStructure; // SERVER-VEIL 10 (H): a token whose id the record does not keep is its display half, before the mask (217's twin)
   if (!hiddenNames.length) return pub;
   /** @param {unknown[]} list a conflicts array of the public JSON (the caller checked Array.isArray) */
   const dropConflicts = (list) => list.filter((c) => !(isRow(c) && Array.isArray(c.parties) && c.parties.some((p) => hidden.has(powerRefName(p)))));
@@ -1074,3 +1075,4 @@ export function recordWithRoleTitlesFollowed(record) {
 }
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end, so no cited line moves
 import { factionDisplayNameOf } from '../factionRefs.js'; // SERVER-VEIL 2: a power's name, the estate's one reader (at the end, so no cited line moves)
+import { keptRefsOnly } from './keptEntityRefs.js'; // SERVER-VEIL 10 (H): the references a served string may carry (at the end, so no cited line moves)

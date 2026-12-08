@@ -908,3 +908,44 @@ The other homes a narration fills (the per-tab notes, a person's short goal) are
 sides: no reference stands in them on any road. AFTER THE RULE (to be shown at the cure): an unkept reference is served as its
 display half, then masked as text; on the records that hide nothing, the 20 removed entities' references print their display
 half (the page already printed that half, an unresolved id prints as plain text).
+
+## H1, THE CURE (CONFIRMED by execution here unless marked; LOCAL PGlite chains in this container)
+THE RULE, one on both sides: a served string carries no entity or pronoun token whose id is not the id of an entity the
+served record keeps; the root pass rewrites such a token to its display half after the rows it drops have left and before
+the mask (the display half is then masked as text); a token whose id the record keeps is served whole. 217 changed in place:
+four helpers (NEW, no client role executes them) `_gallery_entity_slug(text)`, `_gallery_entity_text(jsonb,text[])`,
+`_gallery_kept_entity_ids(jsonb)`, `_gallery_unwrap_unkept_refs(text,text[])`, and the sanitizer's root calls them where a
+token's fence stands in the record (a record with none reads no ids and walks nothing). The client twin:
+`src/domain/display/keptEntityRefs.js` (NEW), called by `publicSafe.js :: publicVeilPass` at the same place of the pass (one
+line, `ps` re-read; the import at the file's end); the tokenizer's combined pattern is exported (`ANY_REF_PATTERN`), and the
+server's pattern is that pattern, character for character. The ids a record keeps are named in the new file's head and in
+217's change list (6a). The served-road harness takes a narrated row (`roads(owner, log, { narrated })`).
+- RED FIRST, `tests/security/servedRefsKept.pglite.test.js` (5 tests): at the base (1f6f38b34's chain and client, the test and
+  harness copied in) 5 of 5 RED (the narrated hiding records serve tokens whose id the record's index does not resolve, on
+  every road; the removed entity's token served; the server has no pattern, slug, kept ids or rewrite); at the tip 5 of 5
+  GREEN: the gallery, the party link, the signed-in import and the page's record at rest of three hiding towns (one whose
+  power's snake form is its name, one whose hidden row carries its own stable id, one hiding two) serve no unresolved token,
+  no hidden power's id and no hidden name, the kept links (the council, the person, the neighbour) whole; the shown twins
+  serve every token whole (65 of 65 across five roads); the client's twin serves the server's thesis. THE TWIN PINNED: the
+  server's slug equals the index's on every code point of every plane (1,112,063 names; the surrogates aside); the kept ids
+  equal on both sides over a case set (old shapes, empty and non-string values, odd letters); the rewrite equal over a case
+  set (adjacent, malformed, nested fences, line breaks, astral text).
+- THE MEASURE AT THE TIP (H0's records, hosted defaults): the 40 hiding records serve 0 tokens whose id no kept entity has on
+  every road and at rest (46 before), and no hidden power's id in 0 of 40 (40 before); the 40 shown twins serve their 46
+  tokens whole on every road; the 20 records that hide nothing serve the removed entity's display half (20 of 20; 0 tokens).
+- NO OTHER ANSWER MOVES (the predecessor's hash run, `run1.sh`/`compare.py`, the base against the tip, the lane's 240 and the
+  reader's 570, per record and at full size, `BLANK_PSEUDONYM=1`): WITH THE HOSTED DEFAULTS, 0 differences of 8,400 answers
+  (gallery, party link, import, page and link page at rest 480 + 1,140 each; maps, their imports and pages 24 + 24 each;
+  listing 20 + 40; owner's lists 6 + 6; the creator's other works 24 + 60). Without the defaults: below, when it ends.
+- THE CHANGED FUNCTIONS, read back from the chain (base 7bbfd0d16 against the tip, md5 of prosrc, both chains), FOR THE
+  OWNER'S SIGNING LIST: moved `_gallery_sanitize_public_json(jsonb,text[])` edeb373242f9080327e5ce26fdb004bb ->
+  12f879b55e07ff0ed4274d3153b1a6e6; added `_gallery_entity_slug(text)` 55de089fb0a1820894d0448508125fb2,
+  `_gallery_entity_text(jsonb,text[])` fed0beb749950e6c392179f8f590c92e, `_gallery_kept_entity_ids(jsonb)`
+  1dae363105fd1d645a5bbd0cc61a4fea, `_gallery_unwrap_unkept_refs(text,text[])` d5ae09015c32269a6ade8aa3e0262752 (each ACL the
+  owner's, and service_role's under the hosted defaults, as the sanitizer's); nothing else of 428 moved; 432 on each chain.
+- THE FILES THAT EXECUTE 217, by name (STATE's list, with the wrapper's and the tokenizer's tests and the allowlist pin): 39
+  files, 663 tests; three red at first, two of them this unit's pins, updated in this change: `closeHead214` (217's added
+  lines of the sanitizer) and `hostedDefaultGrants` (the register: the four helpers, NOBODY); the helpers also join
+  `migrationChainPglite.js :: SANITIZER_HELPERS`. ONE RED AT THE BASE TOO, NOT THIS UNIT'S: `pgliteHookTimeoutRatchet` names
+  one unguarded boot hook in `servedVeilHelperGrants.pglite.test.js` (red at 7bbfd0d16 alike). `typecheck:ratchet` and
+  `typecheck:domain:strict` at their ceilings; eslint clean on the touched files.

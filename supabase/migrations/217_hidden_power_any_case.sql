@@ -28,6 +28,11 @@
 --     nor a signed-in user may execute the public sanitizer or the per-member reveal (they run only inside the gallery's
 --     SECURITY DEFINER readers, as their owner); a visitor may not execute the save's checker, and a signed-in owner's save
 --     still reaches its guard; every served reader answers as before, with the hosted default privileges and without them.
+--   (H; SERVER-VEIL 10, the chair's ruling T-38) A SERVED STRING CARRIES NO REFERENCE TO A THING THE SERVED RECORD DOES NOT
+--     KEEP: no string of the served record carries an entity or pronoun token (src/lib/entityRefTokenizer.js, its one
+--     pattern ANY_REF_PATTERN) whose id is not the id of an entity the served record keeps. The root pass rewrites such a
+--     token to its display half after the rows it drops have left and before the mask (the display half is then masked as
+--     text); a token whose id the record keeps is served whole, so its link still resolves. One rule on both sides.
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -69,6 +74,14 @@
 --       A record none of whose powers is stamped hidden reads no names and calls no mask; the names are one evaluation per
 --       row (fenced); and the function is a plain SQL function (not SECURITY DEFINER, no SET clause) so its body is inlined
 --       into each reader's query: the dossier's read computes its one row. Every name it reads is schema-qualified.
+--   (6a) (H) public._gallery_entity_slug(text): the index's slug of a name (dossier/entityLinks.js :: slugifyEntity);
+--       public._gallery_entity_text(jsonb, text[]): the first of the keys whose value is a JSON string that is not empty;
+--       public._gallery_kept_entity_ids(jsonb): the ids of the entities a record keeps (its own id, else refId, else the
+--       slug of its name; each person's id, else refId, else the slug of its name, else of its label; each power's
+--       faction.<snake form> of its faction, else name, else label, and its own id; each neighbour's id, else
+--       neighbour.<slug> of its neighbourName, else name, else label; the live neighbour's live_<name>);
+--       public._gallery_unwrap_unkept_refs(text, text[]): each token whose id is not kept, its display half. NEW. (6)'s root
+--       calls them where a fence of a token stands in the record, else reads no ids and walks nothing.
 --   (8) grant execute on public._gallery_world_snapshot_is_safe(jsonb) to authenticated (G). The trigger
 --       trg_saved_maps_world_snapshot_guard (091) runs the invoker function _saved_maps_world_snapshot_guard, which calls
 --       the checker as the writing user on every insert and update of saved_maps; 089 to 130 revoke the checker from
@@ -82,6 +95,8 @@
 --       _party_live_stamp call: it runs as their owner. No view, rule, default or trigger names it.
 --   (1) to (7) and (9) are closed to every client role (they run inside SECURITY DEFINER readers); (6) is revoked from anon
 --       and authenticated by name besides public (K; 020 to 214 revoked it from public only).
+--   (H)'s client twin: src/domain/display/keptEntityRefs.js (keptEntityIdsOf, unwrapUnkeptRefs, keptRefsOnly), called by
+--   publicSafe.js :: publicVeilPass at the same place of the pass.
 --   The client twin: src/domain/display/publicSafe.js :: CASE_FOLD, foldCase, maskText, hiddenPowerNamesOf,
 --   maskChronicleHiddenNames, publicVeilPass (the same table, the same order, the same phrase), each power's name by
 --   src/domain/factionRefs.js :: factionDisplayNameOf, and each reference to a power by the same (powerRefName).
@@ -95,7 +110,9 @@
 --   _gallery_mask_strings and _gallery_public_chronicle_json verbatim, then drop function if exists
 --   public._gallery_mask_text(text, text[]); drop function if exists public._gallery_power_name(jsonb);
 --   drop function if exists public._gallery_js_number_text(numeric);
---   drop function if exists public._gallery_fold_case(text); and re-apply 147's body of _gallery_public_tile_rows verbatim
+--   drop function if exists public._gallery_fold_case(text); drop function if exists public._gallery_unwrap_unkept_refs(text, text[]);
+--   drop function if exists public._gallery_kept_entity_ids(jsonb); drop function if exists public._gallery_entity_text(jsonb, text[]);
+--   drop function if exists public._gallery_entity_slug(text); and re-apply 147's body of _gallery_public_tile_rows verbatim
 --   (with 212's revoke).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 --   (8) and (9): none (a revoke stands; no client calls them), and do NOT revoke (8)'s grant on reversal: on a hosted project the same grant stood before this file by the
@@ -106,6 +123,8 @@
 --   tests/security/servedReadCost.pglite.test.js (L: the mask's and the names helper's calls of each served read, read from
 --   the chain).
 --   tests/security/servedVeilHelperGrants.pglite.test.js (K: the direct calls as a visitor and as a signed-in user).
+--   tests/security/servedRefsKept.pglite.test.js (H: the narrated share's roads; the pattern, the slug, the kept ids and
+--   the rewrite, client against chain).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -412,6 +431,104 @@ revoke execute on function public._gallery_public_chronicle_json(jsonb, jsonb) f
 comment on function public._gallery_public_chronicle_json(jsonb, jsonb) is
   '216: the public chronicle (032''s projection of the event log), each entry masked with the forms of the record''s hidden powers'' names and, for a power event whose raw target names no public power, that target''s forms. A record that is not an object returns the projection unchanged. Called only inside get_gallery_dossier and get_gallery_map (both SECURITY DEFINER). 217: the public powers'' names read by _gallery_power_name.';
 
+-- ── (H) the references a served string may carry: the ids the served record keeps, and the one token rewrite ─────────
+
+create or replace function public._gallery_entity_slug(t text)
+returns text
+language sql
+immutable
+strict
+set search_path = public, pg_temp
+as $$
+  -- dossier/entityLinks.js :: slugifyEntity's text, character for character: JavaScript's lower case reaches Basic Latin
+  -- from two characters only (U+0130 to i and U+0307, U+212A to k), so the rest is Basic Latin's own lower case
+  select coalesce(nullif(left(regexp_replace(regexp_replace(
+           lower(replace(replace(coalesce(nullif(t, ''), 'unknown'), U&'\0130', U&'i\0307'), U&'\212A', 'k') collate "C"),
+           '[^a-z0-9]+', '-', 'g'), '^-+|-+$', '', 'g'), 80), ''), 'unknown');
+$$;
+
+create or replace function public._gallery_entity_text(o jsonb, keys text[])
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  -- the first of the keys whose value is a JSON string that is not empty
+  select (select o ->> k from unnest(keys) with ordinality as u(k, ord)
+           where jsonb_typeof(o -> k) = 'string' and (o ->> k) <> '' order by ord limit 1);
+$$;
+
+create or replace function public._gallery_kept_entity_ids(rec jsonb)
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(array_agg(distinct k) filter (where k is not null), '{}'::text[]) from (
+    select coalesce(public._gallery_entity_text(rec, array['id', 'refId']),
+                    public._gallery_entity_slug(public._gallery_entity_text(rec, array['name']))) as k
+    union all
+    select coalesce(public._gallery_entity_text(n, array['id', 'refId']),
+                    public._gallery_entity_slug(public._gallery_entity_text(n, array['name', 'label'])))
+      from jsonb_array_elements(case when jsonb_typeof(rec -> 'npcs') = 'array' then rec -> 'npcs' else '[]'::jsonb end) as t(n)
+     where jsonb_typeof(n) = 'object'
+    union all
+    select x
+      from jsonb_array_elements(case when jsonb_typeof(rec -> 'powerStructure' -> 'factions') = 'array'
+                                     then rec -> 'powerStructure' -> 'factions' else '[]'::jsonb end) as t(f)
+     cross join lateral (values
+       -- lib/entities.js :: factionIdFromName: the snake form (Basic Latin letters and digits, each other run one underscore)
+       ('faction.' || lower(btrim(regexp_replace(public._gallery_entity_text(f, array['faction', 'name', 'label']), '[^a-zA-Z0-9]+', '_', 'g'), '_') collate "C")),
+       (public._gallery_entity_text(f, array['id']))) as v(x)
+     where jsonb_typeof(f) = 'object'
+    union all
+    select coalesce(public._gallery_entity_text(e, array['id']),
+                    'neighbour.' || public._gallery_entity_slug(public._gallery_entity_text(e, array['neighbourName', 'name', 'label'])))
+      from jsonb_array_elements(case when jsonb_typeof(rec -> 'neighbourNetwork') = 'array' then rec -> 'neighbourNetwork' else '[]'::jsonb end) as t(e)
+     where jsonb_typeof(e) = 'object'
+    union all
+    select 'live_' || public._gallery_entity_text(rec -> 'neighborRelationship', array['name'])
+     where jsonb_typeof(rec -> 'neighborRelationship') = 'object'
+  ) as ids(k);
+$$;
+
+create or replace function public._gallery_unwrap_unkept_refs(t text, kept text[])
+returns text
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  -- lib/entityRefTokenizer.js :: ANY_REF_PATTERN, character for character (tests pin the two)
+  ref_pattern constant text := '⟦(entity|pronoun):([^|]+)\|([^⟧]+)⟧';
+  m text[];
+  tok text;
+  pos integer;
+  acc text := '';
+  rest text := t;
+begin
+  if t is null or strpos(t, '⟦') = 0 then
+    return t;
+  end if;
+  loop
+    m := regexp_match(rest, ref_pattern);
+    exit when m is null;
+    -- the match's own text: its first place in the rest is where the pattern matched (the pattern's three fields end
+    -- at the first separator and the first closing fence, so the same text matches wherever it stands)
+    tok := '⟦' || m[1] || ':' || m[2] || '|' || m[3] || '⟧';
+    pos := strpos(rest, tok);
+    acc := acc || left(rest, pos - 1) || case when m[2] = any(kept) then tok else m[3] end;
+    rest := substr(rest, pos + length(tok));
+  end loop;
+  return acc || rest;
+end;
+$$;
+
+revoke execute on function public._gallery_entity_slug(text) from public, anon, authenticated;
+revoke execute on function public._gallery_entity_text(jsonb, text[]) from public, anon, authenticated;
+revoke execute on function public._gallery_kept_entity_ids(jsonb) from public, anon, authenticated;
+revoke execute on function public._gallery_unwrap_unkept_refs(text, text[]) from public, anon, authenticated;
+
 -- ── (6) the public sanitizer: 214's body, two lines of its root changed ──────────
 
 create or replace function public._gallery_sanitize_public_json(value jsonb, path text[] default '{}')
@@ -434,6 +551,8 @@ declare
   hidden_names text[];
   veiled_ids text[];
   txt text;
+  -- (H; SERVER-VEIL 10): the ids of the entities the served record keeps
+  kept_ids text[];
   -- R5 (2026-11-10): the mask's walk — one string leaf at a time
   leaf_path text[];
   leaf_text text;
@@ -677,6 +796,36 @@ begin
                       and (coalesce((f -> 'hidden') = 'true'::jsonb, false)
                            or public._gallery_power_name(f) = any(hidden_names)), false))); -- 217 (SERVER-VEIL 2): a row's name by the one rule
       end if;
+      -- (H; SERVER-VEIL 10) A SERVED STRING CARRIES NO REFERENCE TO A THING THE SERVED RECORD DOES NOT KEEP: after the rows
+      -- the pass drops have left and before the mask, every token (lib/entityRefTokenizer.js's pattern) whose id is not
+      -- an id the record keeps (_gallery_kept_entity_ids of the record as served) is rewritten to its display half, in
+      -- every string value (_gallery_unwrap_unkept_refs); the display half is then masked as text below. A record with
+      -- no token's fence in it reads no ids and walks nothing.
+      if strpos(out::text, '⟦') > 0 then
+        kept_ids := public._gallery_kept_entity_ids(out);
+        for leaf_path, leaf_text in
+          with recursive walk(p, v) as (
+            select array[]::text[], out
+            union all
+            select w.p || e.k, e.v
+              from walk w
+              cross join lateral (
+                select o.key as k, o.value as v
+                  from jsonb_each(case when jsonb_typeof(w.v) = 'object' then w.v else '{}'::jsonb end) as o
+                union all
+                select (a.ord - 1)::text, a.el
+                  from jsonb_array_elements(case when jsonb_typeof(w.v) = 'array' then w.v else '[]'::jsonb end)
+                       with ordinality as a(el, ord)
+              ) as e
+          )
+          select p, v #>> '{}' from walk where jsonb_typeof(v) = 'string' and strpos(v #>> '{}', '⟦') > 0
+        loop
+          masked := public._gallery_unwrap_unkept_refs(leaf_text, kept_ids);
+          if masked is distinct from leaf_text then
+            out := jsonb_set(out, leaf_path, to_jsonb(masked));
+          end if;
+        end loop;
+      end if;
       if coalesce(array_length(hidden_names, 1), 0) > 0 then
         -- every conflict whose parties name a hidden power, at both homes
         foreach key in array array['conflicts', 'powerStructure.conflicts'] loop
@@ -778,7 +927,7 @@ $$;
 revoke execute on function public._gallery_sanitize_public_json(jsonb, text[]) from public, anon, authenticated;
 
 comment on function public._gallery_sanitize_public_json(jsonb, text[]) is
-  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136). 208: THE HALL''S HOLD IS DM-ONLY — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every factionRelationships[] row carrying a captureState or typed corrupted is dropped whole (client twin publicSafe.js :: publicVeilPass); _gallery_world_snapshot_is_safe untouched (the simulation''s factionStates ladder stays acceptable). 211: publicProse joins the top-level allowlist — the owner''s composed blocks drawn owner-side (player audience, the record''s seed) and carried as text; the seed never travels (STYLE-RULINGS-2 B10(a)). 214: the ROOT call carries the ledger-leak cure (204''s, re-laid over the line): every second home carries its canonical entity''s current words (_gallery_carry_canonical_words, run BEFORE the root pass so each carry compares like with like and the pass runs over its result) and every edit ledger is the bare fact, last (_gallery_bare_user_edits). 217 (SERVER-VEIL): the root pass reads the hidden names by _gallery_hidden_power_names (each hidden row''s name by _gallery_power_name: its faction trimmed, else its name trimmed; a number as its text), drops a row whose name (the same rule) is a hidden one, and masks each name in any letter case by _gallery_mask_text.';
+  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136). 208: THE HALL''S HOLD IS DM-ONLY — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every factionRelationships[] row carrying a captureState or typed corrupted is dropped whole (client twin publicSafe.js :: publicVeilPass); _gallery_world_snapshot_is_safe untouched (the simulation''s factionStates ladder stays acceptable). 211: publicProse joins the top-level allowlist — the owner''s composed blocks drawn owner-side (player audience, the record''s seed) and carried as text; the seed never travels (STYLE-RULINGS-2 B10(a)). 214: the ROOT call carries the ledger-leak cure (204''s, re-laid over the line): every second home carries its canonical entity''s current words (_gallery_carry_canonical_words, run BEFORE the root pass so each carry compares like with like and the pass runs over its result) and every edit ledger is the bare fact, last (_gallery_bare_user_edits). 217 (SERVER-VEIL): the root pass reads the hidden names by _gallery_hidden_power_names (each hidden row''s name by _gallery_power_name: its faction trimmed, else its name trimmed; a number as its text), drops a row whose name (the same rule) is a hidden one, and masks each name in any letter case by _gallery_mask_text. 217 (SERVER-VEIL 10, H): before the mask, every token whose id the served record keeps no entity of is its display half (_gallery_kept_entity_ids, _gallery_unwrap_unkept_refs).';
 
 -- ── (7) the gallery row's columns: 147's body, each column cut from the record masked (B1), one row's work per row read (L) ──
 

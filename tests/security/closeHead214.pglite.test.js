@@ -145,8 +145,8 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
   expect(HEAD, '214 on disk').toBeTruthy();
   // SERVER-VEIL (217): the sanitizer's net-current definer is 217, which re-states 214's body with exactly these lines of
   // its root changed (the hidden names by 216's helper, a row dropped by its name by the one rule (SERVER-VEIL 2), each leaf
-  // by the any-case text mask; SERVER-VEIL 3 (B0): a conflict's party and a stake's power read by the same rule); every
-  // other line is 214's
+  // by the any-case text mask; SERVER-VEIL 3 (B0): a conflict's party and a stake's power read by the same rule; SERVER-VEIL 10 (H): the
+  // kept ids and the token rewrite before the mask, its walk the mask's own lines); every other line is 214's
   const sanitizerOf = (f) => (/^create or replace function public\._gallery_sanitize_public_json\([\s\S]*?^\$\$;/m.exec(readFileSync(join(MIGRATIONS_DIR, f), 'utf8')) || [''])[0].split('\n');
   const RESTATER = files.find((f) => f.startsWith('217_'));
   expect(lastDefiner('_gallery_sanitize_public_json')).toBe(RESTATER);
@@ -155,10 +155,21 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
   const kept = at217.filter((l) => at214.includes(l));
   const added = at217.filter((l) => !at214.includes(l)).map((l) => l.trim());
   expect(added).toEqual([
+    '-- (H; SERVER-VEIL 10): the ids of the entities the served record keeps',
+    'kept_ids text[];',
     "-- 217 (SERVER-VEIL): the names by the one helper the log's mask reads (216's, re-created above: each hidden row's",
     '-- name by _gallery_power_name; an empty name masks nothing), so the record and the log mask the same names',
     'hidden_names := public._gallery_hidden_power_names(value);',
     "or public._gallery_power_name(f) = any(hidden_names)), false))); -- 217 (SERVER-VEIL 2): a row's name by the one rule",
+    '-- (H; SERVER-VEIL 10) A SERVED STRING CARRIES NO REFERENCE TO A THING THE SERVED RECORD DOES NOT KEEP: after the rows',
+    "-- the pass drops have left and before the mask, every token (lib/entityRefTokenizer.js's pattern) whose id is not",
+    '-- an id the record keeps (_gallery_kept_entity_ids of the record as served) is rewritten to its display half, in',
+    '-- every string value (_gallery_unwrap_unkept_refs); the display half is then masked as text below. A record with',
+    "-- no token's fence in it reads no ids and walks nothing.",
+    "if strpos(out::text, '⟦') > 0 then",
+    'kept_ids := public._gallery_kept_entity_ids(out);',
+    "select p, v #>> '{}' from walk where jsonb_typeof(v) = 'string' and strpos(v #>> '{}', '⟦') > 0",
+    'masked := public._gallery_unwrap_unkept_refs(leaf_text, kept_ids);',
     "-- SERVER-VEIL 3 (B0): a party is read as a power's name is (_gallery_power_name)",
     "and exists (select 1 from jsonb_array_elements(c -> 'parties') as p(party)",
     "where public._gallery_power_name(jsonb_build_object('faction', p.party)) = any(hidden_names)), false)));",

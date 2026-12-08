@@ -46,9 +46,11 @@ export async function servedRoads(db) {
    * Write one row (the owner's record, its campaign's event log) and read it back on the three roads, as anon.
    * @param {any} owner  the owner's record (`settlement`)
    * @param {any[]} [eventLog]  the campaign's event log
+   * @param {{ narrated?: any }} [options]  `narrated`: the row is a NARRATED share (SERVER-VEIL 10): this record is its
+   *   `ai_data.aiSettlement` and the narrated-share flag is on, so the readers serve it in the owner's record's place
    * @returns {Promise<{ gallery: any, member: any, link: any }>}
    */
-  async function roads(owner, eventLog = []) {
+  async function roads(owner, eventLog = [], { narrated } = {}) {
     n += 1;
     const id = `00000000-0000-0000-0000-${String(217_000_000_000 + n).padStart(12, '0')}`;
     const slug = `served-${n}`;
@@ -57,6 +59,9 @@ export async function servedRoads(db) {
       values ($1, $2, $3, $4, $5::jsonb, $6::jsonb, true, $7, false, $8, 'unlisted')`,
     [id, SERVED_OWNER, typeof owner?.name === 'string' && owner.name ? owner.name : 'Served', typeof owner?.tier === 'string' ? owner.tier : 'town',
       JSON.stringify(owner), JSON.stringify(state), slug, `${slug}-link`]);
+    if (narrated !== undefined) {
+      await q('update public.settlements set ai_data = $2::jsonb, gallery_share_narrated = true where id = $1', [id, JSON.stringify({ aiSettlement: narrated })]);
+    }
     await q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
       values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, $3)`, [SERVED_OWNER, JSON.stringify({ campaign: { settlementIds: [id] } }), `${slug}-map`]);
     const gallery = await anon(async () => (await q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
