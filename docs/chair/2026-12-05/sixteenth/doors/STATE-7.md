@@ -172,3 +172,49 @@ The anchor cure: the flagged negatives rewritten with `expectAbsentWithAnchor` (
 1. Read the two walkers' reds: `sh scripts/gate-tail.sh -n 200 npx vitest run tests/lint/negativeAssertionAnchor.walker.test.js tests/lint/sovereigntyLightingContract.walker.test.js`. Cure the lane's own offenders. Name the others; do not touch them.
 2. The first-paint figures, old and new (NOT MEASURED): `npm run build` here and on the base, then `VERIFY_DIST=1 sh scripts/gate-tail.sh -n 300 npx vitest run tests/build/vendorPdfLazy.test.js` on each.
 3. The pictures: re-take them with `npx vite preview --port 4317` (the script was scratch; it is lost), each JPEG under 300 KB (a lower quality or a tighter clip at 1440). Commit them under pictures/guide/.
+
+## DOORS 15 (seat of the seventeenth chair) — opened 2026-12-08T15:50Z
+- Branch: lane/doors-guide-2026-12-06. STATE: `git rev-parse HEAD` = e9142f83fb12c792f8213b0b065fe440f21dfe59 at the seat's start (DOORS 10's STOP). Plants number on from P-33.
+- The unit (start file `docs/chair/2026-12-08/seventeenth/prompts/START-DOORS-15.txt` on the chair's record): the two walkers name no file of this lane; every negative still bites.
+
+### Outcome: DOORS 10's anchor cure was already complete. No file changed by this seat but this STATE.
+The walkers' three reds at e9142f83fb name no file of this lane. The cause DOORS 10 did not read: every remaining offender belongs to another owner.
+
+### The walkers, measured (CONFIRMED, executed: `sh scripts/gate-tail.sh -n 200 npx vitest run tests/lint/negativeAssertionAnchor.walker.test.js tests/lint/sovereigntyLightingContract.walker.test.js`, exit 1, 3 failed, 40 passed)
+| arm | offender named | owner |
+|---|---|---|
+| anchor walker, "no NEW un-anchored negative" | `tests/components/doorMounts.walker.test.js`, lines 111, 112, 124 (ceiling 0) | DOORS 1's doors lane (the file came with the base commit 819b47fe65; it meets this lane at the join) |
+| sovereignty, "EACH-FAMILY PARK DEBT ONLY SHRINKS" | 107 against the ceiling 106; the one file above the ceiling is `doorMounts.walker.test.js` | the doors lane |
+| sovereignty, "THE CENSUS IS AN ASSERTION" | the estate's file count 4104 against 3996 | the owner's signing |
+The each-family message prints only its first twelve files. The full list was read through a temporary copy of the walker with the print widened and the ceiling set to 0 (`tests/lint/zzDoors15Probe.walker.test.js`, `-t "EACH-FAMILY PARK DEBT"`, deleted at once, `git status` clean after): 107 files, no `doorsGuide` file among them.
+
+### Before and after DOORS 10's anchor cure (CONFIRMED; "before" = a detached worktree at 3e9b27ed1e, the commit before the cure)
+| file | anchor walker before | after | each-family list before | after |
+|---|---|---|---|---|
+| doorsGuideDecreeRung | 2 lines (71, 72) | not named | — | — |
+| doorsGuideHowToUse | 2 lines (73, 90) | not named | — | — |
+| doorsGuideLivingWorld | 3 lines (49, 50, 73) | not named | — | — |
+| doorsGuideShareCanon | 3 lines (79, 90, 98) | not named | — | — |
+| doorsGuideCatalogFaith | — | — | named (108 files) | not named (107) |
+Nothing dropped or loosened (read from `git show e9142f83fb -- tests/`): each bare `not.toContain` became `expectAbsentWithAnchor`, which asserts the anchor present and the member absent; ShareCanon's separate `toContain(ERROR)` became the anchor of the same call; CatalogFaith's two-row `test.each` became one test looping the same two rows with both assertions, each labelled by its door, `cleanup()` between rows.
+
+### Own tests (CONFIRMED, the eight files: the seven doorsGuide*.test.jsx and doorsGuideSites.test.js)
+- before (3e9b27ed1e): 8 files, 22 passed. After (e9142f83fb): 8 files, 21 passed. 22 → 21 is the `test.each` of two rows made one test; both rows still run. DOORS 10's "61 passed" is not this count; the seat did not find how it was taken.
+
+### Mutants, one per cured file (plant, the file's run, restored byte for byte by sha256; CONFIRMED)
+| plant | file | fault put in | run | the arm's own message | restore |
+|---|---|---|---|---|---|
+| P-33 | src/components/edit/DecreeRegistryPage.jsx | the rung's CTA words printed in the rewind note (`{t('detail.sendToRealmCta')}` at the head of `decree-registry-rewind`) | red, 1 failed of 3 | EXCLUSION [the rung CTA] | OK c8dba2b680ff |
+| P-34 | src/components/HowToUse.jsx | the words "Under development " before "With Cartographer, build your own institutions" | red, 2 failed of 4 | EXCLUSION [the opened Guide] (and the closed arm's exact text) | OK 171e88534b83 |
+| P-35 | src/components/howto/LivingWorldTab.jsx | `{!doorClosed(DOOR.REALM) && (` → `{true && (` (See the Realm drawn while closed) | red, 1 failed of 2 | EXCLUSION [the Guide button] | OK 2e66348d3160 |
+| P-36 | src/components/ShareToGallery.jsx | `<span>World Clock</span>` before the dialog's `{aiOverlayNote}` | red, 2 failed of 4 | EXCLUSION [the draft dialog]; EXCLUSION [the error] | OK b8d46108557a |
+| P-37 | src/components/compendium/CatalogTabs.jsx | the mark's doors `[CUSTOM_CONTENT, REALM]` → `[CUSTOM_CONTENT]` | red, 1 failed of 3 | the loop's row labelled `custom-content` | OK 2291c5617591 |
+The runner was scratch (`plant.mjs`: one exact substitution, `npx vitest run <the test file>`, original bytes written back, sha256 compared); each plant's old and new text is in this table.
+
+### Gates (CONFIRMED)
+- The two walkers by name: red 3 of 43, none naming this lane (above). The lane's eight test files: 21 of 21 green.
+- No whole directory run (T-2). The pre-push hook's three gates on this push.
+
+### Left, exactly
+- Not this lane's: `doorMounts.walker.test.js` (3 un-anchored negatives; its each-shape park, 107 against 106) to the doors lane at the join; the census figure 4104 against 3996 to the owner.
+- Not this seat's (COMMON-SEVENTEENTH 2 and 4): the first-paint figures and the pictures, at the join.
