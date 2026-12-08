@@ -188,4 +188,58 @@ rule of today's ground needed to yield), every painting file, `PageHeader.jsx`, 
 
 ## NEXT STEP
 
-Push part 2; one line to the chair; wait for REBUILD-GUARD 1's sha (part 3 starts only then).
+Wait for REBUILD-GUARD 1's sha from the chair (part 3 starts only then): merge it, see its pin green, then build the
+legal frame on the grammar and list `terms`, `refunds` (Terms at its section) and `privacy` in `VIEW_GROUNDS`.
+The chair ruled my reading (17:41 UTC): "never pinned" binds the phone; the desk's painting stays fixed under the veil.
+
+## HOW A PAGE TAKES THE GROUND
+
+For the page lanes (six: the reading pages, Pricing and Account, the Compendium, the Gallery and the frames, the shell,
+Create's forms). Written from parts 1 and 2; part 3 (the legal pages) is the worked example and this list is amended
+with it if it teaches a step. Commands from the repository's root. A page behind a closed door takes nothing.
+
+1. STAND ON THE JOIN THAT HOLDS THIS LANE. `git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`.
+   Check: `ls src/styles/siteGrammar.css src/styles/siteWash.css scripts/generate-wash-outlines.mjs`.
+2. MEASURE THE PAGE TODAY, before any change (base build: `npm run build`, copy `dist` aside, serve it:
+   `npx vite preview --outDir <base dist> --port 4181 --strictPort`). Tools under
+   `docs/chair/2026-12-08/seventeenth/site-ground/tools/` (they launch the installed Chromium by path):
+   `node <tools>/scrollCost.mjs --base http://localhost:4181 --route <route> --width 1440 --runs 3` (and `--width 390`);
+   `node <tools>/printMeasure.mjs --base http://localhost:4181 --route <route> --width 1440` (and 390).
+3. NAME THE PAGE'S OUTLINE. Add ONE name to `WASH_NAMES` in `src/config/pageBackgrounds.js` (lower-case letters, digits,
+   dashes; the page's own word: the outline is seeded by it, so a name is never reused or renamed later). Then generate,
+   never type: `node scripts/generate-wash-outlines.mjs` writes `src/styles/wash/wash-<name>.css`;
+   `node scripts/generate-wash-outlines.mjs --check` must print OK. Never edit a `wash-*.css` by hand.
+   The sample's phone positions (`PHONE_POS` in the generator: pricing 18% 0%, gallery 64% 0%, terms 50% 0%) are now
+   HONOURED through `--wash-phone-pos`; in the sample's own pictures they were overridden by a stronger selector, so the
+   owner saw the centre top on every page. A lane whose name has a position looks at its page at 390 and says which it
+   keeps; a change there is a change to the generator and its outline, re-generated, and is said in STATE.
+4. COMPOSE THE PAGE IN THE GRAMMAR (`site-look-research/samples/grammar/GRAMMAR.md`, the thirteen devices). The page's
+   root is `<div className="sg">`, its sheet `<div className="sg-sheet">` (working, 1040 px box) or
+   `<div className="sg-sheet sg-sheet--reading">` (reading, 666 px box, 552 px line); the devices are the sample's class
+   names (`sg-head`, `sg-kicker`, `sg-deck`, `sg-prose`, `sg-rule`, `sg-table`, `sg-fields`, `sg-actions`, `sg-btn--main`,
+   `sg-notice`, ...). THE ONE RULE: nothing may depend on the sheet's edge (it has no paper, no hairline, no background).
+   In the product: the gold button has no corner (use `primitives/Button.jsx` for the product's own); the "?" mark is
+   `InfoPill.jsx`; links in `.sg` are the body ink, underlined. Import in the page's own module, so they arrive with its
+   chunk and never with the landing's first paint:
+   `import '<rel>/styles/siteGrammar.css'; import '<rel>/styles/siteWash.css'; import '<rel>/styles/wash/wash-<name>.css';`
+   LAYOUT AND WORDING IN SEPARATE COMMITS; the page's printed text equal before and after.
+5. LIST THE VIEW. In `VIEW_GROUNDS` (same file): `'<view>': { wash: '<name>', width: 'reading' | 'working' }`, for EVERY
+   view id that renders the page (an alias too: `refunds` renders Terms). The width is the page's sheet: `reading` only
+   when every sheet on it is `sg-sheet--reading`. App.jsx then gives the painted wrapper `page-wash`, `data-wash` and
+   `data-sheet`, and takes main's padding away (the `.sg` root carries the room). DO NOT TOUCH `src/App.jsx` (it is at its
+   600-line ceiling and owns nothing per page) nor `src/index.css` nor `siteWash.css`'s veil (one value, 0.62, for every
+   painting). A view that paints nothing at page level (`home`) or the generation flow cannot take the wash.
+6. A RULE OF THE PAGE'S OWN, only if no device serves: in a stylesheet of its own under `src/styles/`, every selector
+   under `.sg`, under the same law, and add one arm to `tests/design/siteGrammarSheet.test.js` that reads it and expects
+   `breaches(css, '.sg')` to equal `[]`.
+7. THE GATES, by name: `npx vitest run tests/config/viewGrounds.test.js tests/config/pageBackgrounds.test.js
+   tests/build/washOutlines.test.js tests/components/washWrapper.test.jsx tests/design/siteGrammarSheet.test.js`, plus the
+   page's own tests and every test that reads a file it changes. `viewGrounds.test.js` keeps holding the listed view's
+   painting fields to the base's and every other view to today's ground; do not edit its TODAY table (it is the base's).
+8. MEASURE ON THE TIP (`npm run build`, serve on 4182): text OFF THE PAPER must be 0 at both widths:
+   `node <tools>/offPaper.mjs --base http://localhost:4182 --route <route> --width 1440` (and 390) prints
+   `offPaper`; show it bites with `--plant "<a rule that moves one block off the paper>"`. Then `scrollCost.mjs` and
+   `printMeasure.mjs` base beside tip (STOP if dropped frames pass twice today's worst; print shows no painting), and the
+   guard lane's proof tool on the page and the fixed set, base beside tip.
+9. ON A MERGE: `WASH_NAMES` and `VIEW_GROUNDS` are shared lines; keep every lane's entries, then run the generator and its
+   `--check` again (a name merged in without its file fails the check).
