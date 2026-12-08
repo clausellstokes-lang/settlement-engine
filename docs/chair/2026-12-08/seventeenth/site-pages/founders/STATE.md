@@ -14,6 +14,79 @@ plus the seating prompt. Pages, in order: THE FIRST HUNDRED (`/first-hundred`), 
 `PIN_WRITE=1` in commit `e6cb6e4a92` (old beside new in its message), then green without it. From that
 commit to the close this pin stays unmoved and green.
 
+## THE FIRST HUNDRED (`/first-hundred`, view `first-hundred`): PART 0, MEASURED AT THE BASE (CONFIRMED)
+
+Base `954738e697`, built by the proof tool (`node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build
+--tree <base> --work <dir>`), served from its e2e build on 4181. Measures by `tools/pageMeasures.mjs` (this folder; the ground
+lane's `legalMeasures.mjs` with blocks chosen by selector, plus line length per paragraph, sizes and signs), the ground lane's
+`scrollCost.mjs` and `printMeasure.mjs`, and the proof tool's `take`. Its painting today: none of its own in
+`PAGE_BACKGROUNDS`, so the default (`create`), under the scrim of a clean view.
+
+### (a) The page today
+
+| | 1440 | 390 |
+|---|---|---|
+| Page words (proof tool / main's innerText) | 129 / 124 | 129 / 124 |
+| Headings | h1 "The First Hundred" (28 px, Lora bold); no h2 | same |
+| Screens | 1.1 | 1.3 |
+| Body text sizes (px: blocks) | 15: 2, 13: 2, 12: 3, 11: 2, h1 28 | 15: 2, 14: 1, 13: 2, 12: 4, h1 28 |
+| Lead line | Lora italic 15 px, body ink | same |
+| Paragraphs of 3 lines or more (chars a line) | none (the two long ones run 2 lines at the page's 1200 px) ; lines overall median 64 | 2: 51.5 and 38.3 (median 51.5, largest 51.5); lines median 46 |
+| Signs: stripes, gradients, corners, shadows, tinted | 0, 0, 0, 0, 1 (the empty roll's box: tinted ground, dashed edge); plus a 2 px gold rule over the dedication and a gold rule over the closing line | same |
+| Worst contrast of text over what lies under it (min / 1st percentile) | 1.36 / 1.65 | 1.12 / 1.41 |
+| Scrolling, 3 runs (frames, dropped) | 18, 1 / 18, 1 / 18, 0 | 33, 0 / 33, 0 / 33, 0 |
+| Print (ground share, pages) | 1.0, 2 | 1.0, 2 |
+
+### (b) The map: what a visitor sees, top to bottom, and the device it becomes
+
+| What the visitor sees today | Device |
+|---|---|
+| Small gold capitals "THE FIRST HUNDRED" over the title (printed today, so kept) | 2, head: the kicker |
+| The title "The First Hundred" | 2, head: h1 |
+| The italic line "The earliest people to make a home here…" | 2, head: the deck |
+| The dedication: a lead line in larger serif, two smaller sans paragraphs, the last with a gold link to the Hall; a gold rule above, a hairline below | 3, prose (16 px reading serif; the link in body ink, underlined); the two rules go |
+| Empty roll (as it ships): a tinted box with a dashed edge, the italic line "This roll is still being written. The first 100 places are open." and the gold button "Forge your first settlement" | 13, the notice (one state, one way onward), the button as the page's one gold action in 7's action row, by the shared Button as it is; the box goes |
+| Named roll (none ships; a constructed state): the count line "N of 100 named" in small capitals over a grid of cards (a name, a note, "Since …") | 12, the ruled list: the count line as its group head (`sg-roll-group`), one row a name (the note under the name; "Since …" as its one figure); the cards go |
+| The closing line "A member is shown by the display name they chose… quietly counted: 100." under a gold rule | 3, prose under 4, the grammar's rule |
+
+No row is a question; no row needs a rule of the page's own. Sections stand under the grammar's rule (the seating prompt's
+point 9): the roll's section and the closing line's.
+
+### (c) Ids and anchors
+
+On the page: NO id. Links out: "the Founders’ Hall" to `/founders` (a click goes through `onNavigate('founders')`); the
+button to Create (`onNavigate('generate')`). Links in from `src`: the Hall's return leg (`FoundersHallPage.jsx`,
+`viewToPath('first-hundred')` = `/first-hundred`); the route table (`src/lib/routes.js:113`); the description
+(`src/lib/seo.js:109`). No link lands on a section of the page. All resolve after.
+
+### (d) The pins: every test that reads a file this page changes
+
+| Test (by name) | Reads | Base | Moves? |
+|---|---|---|---|
+| `tests/design/firstHundredGrammar.test.jsx` (NEW) | the page | 10 red | green at tip |
+| `tests/components/phoneChromeFloor.census.test.js` | the page's import closure | `/first-hundred` files 6, floored 4, ruled 1, bare 0 (red at base on 13 other rows) | LOWERED: files 6 -> 4, floored 4 -> 0 (the page leaves Page, PageHeader and the phone-scale helpers); ruled, bare unmoved |
+| `tests/lint/presumedThings.walker.test.js` | the register row "Forge your first settlement" `b1b784fcdabf6b4f` | green | no (green at tip) |
+| `tests/lint/observedShapeReaders.walker.test.js` | the baseline's rows on the page | 2 red at base (reads 2198 vs 2197: not this page) | no (same two reds) |
+| `tests/lib/foundersHall.test.js` | the folder (the page is its named exclusion) | green | no |
+| `tests/components/foundersHallPage.test.jsx` | the Hall's link to `/first-hundred` | green | no |
+| `tests/config/viewGrounds.test.js`, `pageBackgrounds.test.js`, `tests/build/washOutlines.test.js`, `pageBackgroundsAssets.test.js`, `tests/components/washWrapper.test.jsx`, `tests/design/siteGrammarSheet.test.js`, `tests/lint/boundBookReport.test.js`, `tests/ui/landingRealmTwins.test.js` | `src/config/pageBackgrounds.js` (one name, one view added) | green | no |
+| `tests/property/dossierProseManifest.test.js` | `pageBackgrounds.js` | 3 red at base (the dossier's mixed-pool arm) | no (same three) |
+| `tests/lint/mutationCoverageManifest.test.js` | the manifest | TOTALITY red at base (`siteGrammarSheet.test.js`, the ground lane's) | one entry added for the new test; the same one red |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` (the anchor walker) | every test | 1 red at base (`washOutlines.test.js` lines 78, 79, the ground lane's) | no: the new test has no negative of that kind |
+| `tests/lint/sovereigntyLightingContract.walker.test.js` (the sovereignty walker) | the estate's file count | red at base: 4165 against 3996 | 4166 with the new test file (+1); nothing re-recorded |
+| `tests/copy/hallWordsPin.test.jsx` | the Hall | green from unit 0 | no |
+| `tests/design/contrast.test.js`, `tests/lint/pageClashCensus.walker.test.js` | the tokens; the pages' clashes | green | no |
+
+No door table (`tests/helpers/doorSites/*.js`) names a file this page changes. The words ceiling (`e2e/page-words.table.json`)
+holds the page's words, which do not change.
+
+### (e) Who else renders it
+
+`FirstHundredPage.jsx` (with its `Honoree` row) is rendered by `src/AppViews.jsx` for the view `first-hundred` alone.
+`FoundersRoll.jsx` is NOT on this page: it is mounted in About's manifesto (`AboutManifesto`), About's lane; left.
+`src/config/pageBackgrounds.js` is shared: one name added to `WASH_NAMES`, one view to `VIEW_GROUNDS`;
+`viewGrounds.test.js` holds every other view to its base ground.
+
 ## NEXT STEP
 
-The First Hundred, part 0 (measure first): base build, `take` at 1440 and 390, tables (a) to (e).
+The First Hundred, part 1: the red-first arm (written: 10 of 10 red at base), the recipe's steps 3 to 6, pictures.
