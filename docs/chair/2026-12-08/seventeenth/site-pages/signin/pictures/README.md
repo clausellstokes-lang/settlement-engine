@@ -44,3 +44,16 @@ email field, the gold "Continue", the plain square "Back to sign in" (it was a s
 line "Remembered it? Back to sign in". Every word, the field, the order and what each button does are as today; all of
 it stays on the first screen. The second step (the security question) and the closing notice need the recovery service
 to answer and could not be pictured here; they take the same drawing (held by a test that renders them).
+
+## New password (SITE-PAGE SIGNIN 5)
+
+| File | What it shows |
+|---|---|
+| `set-new-password-form-1440.jpg`, `set-new-password-form-390.jpg` | /set-new-password with its form, as a reset link opens it (taken from the build with no sign-in service, which opens on the form), today beside rebuilt |
+| `set-new-password-rest-1440.jpg`, `set-new-password-rest-390.jpg` | /set-new-password opened with no reset link, from the build with the sign-in service answered by a refusal: the "Confirming" line, today beside rebuilt |
+
+What a visitor sees changed on New password: the same paper as Sign in. The dark band and the box are gone; the name,
+"Set a new password", its line "Choose a new password for your account. You are signed in through your reset link." in
+the italic serif (it was small grey type in the band), the two password fields with their show buttons, the gold "Set new
+password" (square-cornered) and "Back to sign in" read down one column, every word as today, all on the first screen. The
+page with no reset link and the "Your password is set" notice take the same drawing; the second could not be pictured here.
