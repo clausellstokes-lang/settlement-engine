@@ -290,3 +290,20 @@ after (14/14 before); `covenantNames.census` 2/2; `founderPurchasePathAbsent` 7/
 eslint on the changed files clean.
 CEILING MOVED: `phoneChromeFloor.census` `/founders` floored 8 (base) -> 5 (tip), -3; files 13 -> 13. The census stays red
 on its other rows, the same list as at the base plus none of this lane's.
+
+### THE CHAIR'S ANSWER (received 21:27 UTC): both defaults ACCEPTED, and the two notes
+
+Q1 the clauses as three paragraphs numbered by the Hall's own counter, no list semantics, the display-law test and its
+helper unmoved. Q2 the ring's band stays on a ringed row with the role's word, the three arms unmoved. The table rung's test
+moves in the cut's commit and holds the cut. The paper: a rule of the Hall's own, with its arm.
+
+### (c) PICTURES
+
+One more layout commit first, `bbca06466` (seen in the first pictures at 390: the seated line broke in two; now on one line,
+and on a phone the seat stands over the name; the Hall's sheet only). Pictures commit `81236896b`: thirteen JPEGs and a README
+(fourteen files, each under 140 KB) under `pictures/`: today / the roll with three held / Seat IV's drawer, at 1440 and 390,
+base `a3dc68a866` beside tip `bbca06466`, and the one dark alternative at 1440. THE FIXTURE ROUTE: each tree's CONFIGURED
+build (the proof tool's `build`: Supabase at the mock host) with a ROUTE STUB in `tools/hallPictures.mjs` answering
+`list_founder_chairs_public` by the tests' three-chair fixture; "today" lets that call fail, as the live site answers now. The
+dark alternative: an override stylesheet injected by the picture tool on the tip (FIELD_INK ground and inks, gold-500 for the
+rubric voices), never in the product.
