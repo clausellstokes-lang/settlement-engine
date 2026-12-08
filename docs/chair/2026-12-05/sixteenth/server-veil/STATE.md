@@ -793,7 +793,7 @@ never of the live site. CONFIRMED = executed here. Hours from `date -u`.
   jobs exited 1 and were rerun). SHOWN: an answered call hashes as before (the tip, the lane's records 0..29, hosted, the
   committed tool against the changed one: 100 of 100 lines equal).
 
-## STEPS 1 AND 2, THE BYTE IDENTITY OF L AND OF K (written 2026-12-08 18:15 UTC; CONFIRMED)
+## STEPS 1 AND 2, THE BYTE IDENTITY OF L AND OF K (written 2026-12-08 18:12 UTC; CONFIRMED)
 174 jobs (`sh measure/jobs.sh tip p0 p1`: 3 trees x 2 chains x (8 + 19 per-record slices of 30, and one set job at full
 size per record set); 3 at a time, each bounded at an hour, each exit code in `jobs.done`): 174 of 174 ended `exit 0` and
 wrote `done`; the tip's 27 first hosted jobs ran before 9272aade8 (the answered path hashes alike, shown above). The one
@@ -808,7 +808,7 @@ field drawn on every boot (`author_name`) blanked by `BLANK_PSEUDONYM=1`, the cl
 | the owner's lists; the creator's other works | same 6; same 24, differ 0 | same 6; same 60, differ 0 |
 
 The same figures for p0 against the tip and for p1 against the tip, with the hosted defaults and without: L AND K MOVE NO
-ANSWER BY A BYTE, 0 differences of 34,800 answers compared. NOT VACUOUS: every dossier, party link and signed-in import has
+ANSWER BY A BYTE, 0 differences of 33,600 answers compared (8,400 per chain per tree pair). NOT VACUOUS: every dossier, party link and signed-in import has
 its own hash per record (810 distinct of 810 per road and role, on each chain); the visitor's import is one answer
 everywhere (nothing for a visitor with the defaults; the refusal without them), and without the defaults the visitor's
 owner list is refused (87 lines), the same on all three trees.
