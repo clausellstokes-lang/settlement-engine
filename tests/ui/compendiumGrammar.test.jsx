@@ -17,6 +17,11 @@
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
+import { SIZE_LABEL } from '../../src/config/tierFacts.js';
+import { formatCount } from '../../src/domain/formatNumber.js';
 
 const { default: CompendiumPanel } = await import('../../src/components/CompendiumPanel.jsx');
 
@@ -214,3 +219,79 @@ describe('the Institutions section in the sample\'s form', () => {
   });
 });
 
+// ================================================ THE ENTRY PAGE (SITE-PAGE COMPENDIUM 5, unit 2) ====
+// The sample's `entry-new.html` (the chair's rulings: the entry as a field list; the path line; Back kept;
+// one colour for the tiers; at 390 a one- or two-word label beside its value, the label column about 112 px).
+describe('the entry page /compendium/tier-village in the sample\'s form', () => {
+  afterEach(() => cleanup());
+  const entry = () => render(<CompendiumPanel standalone routeEntry="tier-village" />).container;
+
+  it('stands on the reading sheet with Back, the path line to the entry and the section\'s title', () => {
+    const c = entry();
+    const sheet = c.querySelector('.sg > .sg-sheet.sg-sheet--reading');
+    expect(sheet, 'the reading sheet').toBeTruthy();
+    expect([...sheet.querySelectorAll('.cx-back button')].map((b) => b.textContent)).toEqual(['Back']);
+    const path = sheet.querySelector('.sg-head ol.cx-path[aria-label="Path"]');
+    expect([...path.querySelectorAll('li')].map((li) => li.textContent)).toEqual(['Compendium', 'Tiers & Routes', 'Village']);
+    expect([...path.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/compendium', '/compendium/tiers']);
+    expect(path.querySelector('li:last-child').getAttribute('aria-current')).toBe('page');
+    expect(sheet.querySelector('.sg-head h1')?.textContent).toBe('Tiers & Routes');
+    expect(sheet.querySelector('input.cx-search')?.getAttribute('aria-label')).toBe('Search this section');
+  });
+
+  it('sets each tier, route, threat and terrain as a field list, its headings and anchors kept', () => {
+    const c = entry();
+    const root = c.querySelector('[data-compendium-filter-root]');
+    expect(root.querySelector(':scope > div.sg-prose.cx-note#tiers > p')?.textContent)
+      .toBe('Tier determines the maximum institution count, population band, and available institution categories.');
+    const lists = [...root.querySelectorAll(':scope > dl.sg-fields.cx-side')];
+    expect(lists).toHaveLength(4);
+    // the tiers: each its own landing, its word, its band under it in the label's column, its line
+    const tiers = [...lists[0].children];
+    expect(tiers.map((d) => d.id)).toEqual(CD.tiers.map((t) => `tier-${t.id}`));
+    CD.tiers.forEach((t, i) => {
+      const band = t.id === 'metropolis' ? `${formatCount(t.min)}+` : `${formatCount(t.min)}–${formatCount(t.max)}`;
+      const dt = tiers[i].querySelector(':scope > dt');
+      expect(dt.firstChild.textContent, t.id).toBe(SIZE_LABEL[t.id] || t.label);
+      expect(dt.querySelector(':scope > span.cx-pop')?.textContent, t.id).toBe(`${band} pop.`);
+      expect(tiers[i].querySelector(':scope > dd')?.textContent.length, t.id).toBeGreaterThan(0);
+    });
+    expect([...root.querySelectorAll(':scope > h2.cx-sec')].map((h) => [h.id, h.textContent]))
+      .toEqual([['trade-routes', 'Trade Route Access'], ['threat', 'Monster Threat'], ['terrain', 'Terrain']]);
+    expect([...lists[1].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
+      .toEqual(['Road', 'Crossroads', 'Port', 'River', 'Mountain Pass', 'Isolated']);
+    // a label longer than the phone's label column stays above its value
+    expect([...lists[2].children].every((d) => d.classList.contains('cx-long'))).toBe(true);
+    expect([...lists[2].querySelectorAll(':scope > div > dt')].map((d) => d.textContent))
+      .toEqual(['Safe Heartland', 'Active Frontier', 'Embattled Region']);
+    expect([...lists[3].querySelectorAll(':scope > div > dt')].map((d) => d.textContent)).toEqual(CD.terrain.map((t) => t.id));
+    expect([...lists[3].querySelectorAll(':scope > div > dd')].map((d) => d.textContent)).toEqual(CD.terrain.map((t) => t.reading));
+    for (const id of ['tiers', 'trade-routes', 'threat', 'terrain', ...CD.tiers.map((t) => `tier-${t.id}`)]) {
+      expect(c.querySelectorAll(`[id="${id}"]`), id).toHaveLength(1);
+    }
+  });
+
+  it('prints the words the base printed, to the character (2de7961ab: 2,142 characters)', () => {
+    const t = entry().querySelector('[data-compendium-filter-root]').textContent;
+    expect(t.length).toBe(2142);
+    expect(createHash('sha256').update(t).digest('hex')).toBe('e39a4a66787b59afc3cdbb17ddec311cc38f1571f81dce8a0776e242ba834893');
+  });
+
+  it('no element of the page\'s own carries an inline size, stripe, corner, shadow, fill or colour (one colour for the tiers)', () => {
+    const c = entry();
+    expect(ownInlineBreaches(c.querySelector('.sg'))).toEqual([]);
+    expect([...c.querySelectorAll('[data-compendium-filter-root] [style]')].map((el) => el.getAttribute('style'))).toEqual([]);
+  });
+
+  it('the page\'s own stylesheet carries the entry\'s rules: the band, the note, the heading, the anchor, and at 390 the label beside its value', () => {
+    const css = readFileSync('src/styles/compendiumPage.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(css).toMatch(/\.sg \.cx-pop \{[^}]*display: block;[^}]*color: var\(--oc-ink-secondary\)/);
+    expect(css).toMatch(/\.sg \.cx-note \{[^}]*max-width: 34\.5rem;/);
+    expect(css).toMatch(/\.sg h2\.cx-sec \{[^}]*margin-top: var\(--space-8\);/);
+    expect(css).toMatch(/\.sg \.sg-fields\.cx-side > div\[id\] \{[^}]*scroll-margin-top: calc\(var\(--sf-header-h\) \+ var\(--space-4\)\);/);
+    const phone = css.match(/@media \(max-width: 600px\) \{\s*\.sg \.sg-fields\.cx-side > div \{([^}]*)\}\s*\.sg \.sg-fields\.cx-side > div\.cx-long \{([^}]*)\}/);
+    expect(phone, 'the 390 rule').toBeTruthy();
+    expect(phone[1]).toMatch(/grid-template-columns: 112px 1fr;/);
+    expect(phone[2]).toMatch(/grid-template-columns: 1fr;/);
+  });
+});
