@@ -1,6 +1,7 @@
 # OWNER-LIST B: the long cuts, whole
 
 Each passage is quoted whole as the product printed it at the base commit, under its row id in PART-B.md.
+
 ## B2-3 (About)
 
 “You set the conditions of your world (the terrain, the trade pressures, the regional history you’ve established) and the generator derives what a settlement in those conditions would actually look like. What appears is genuinely new to you, even though you built the world it lives in. When a settlement has that internal logic (when the blacksmith is poor because the iron supply chain is broken, not because the DM needed a plot point) players feel it. The town seems to have existed before they arrived, and like it will keep existing after they leave.”
@@ -17,3 +18,10 @@ Each passage is quoted whole as the product printed it at the base commit, under
 
 “ChatGPT and the prose generators built on it write fluent text on demand, and they are good at it. They also improvise each answer: ask twice and the guard captain’s name, the dominant power, or the town’s economy can quietly drift, and nothing is kept between asks. SettlementForge simulates the settlement from interlocking constraints, so every institution, NPC secret, and power tension is mutually consistent, reproducible from its seed, and saved. Best of both: generate the coherent brief here, then hand its Narrative AI Prompt to an AI assistant for table-ready prose that stays on-model.”
 
+## PC2 to PC4 (/covenant (retired))
+
+“Take it with you / Everything you make, you can carry out in plain, open formats: / Export every settlement and campaign you own as a single JSON file, any time, from your account. / Import that file back into this browser, another machine, or a fresh account. A world that leaves can return. / Bind any settlement into a PDF dossier to keep, print, or hand across the table.”
+
+## BY1 (/bounty (retired))
+
+“Every claim carries its enforcer / This world is built on one promise: nothing it states is left unexplained. Every event has a cause, every figure a source, every consequence a receipt you can follow back to the decision that made it. A famine traces to a failed harvest; a coup traces to the coin that bought it. The world is meant to be legible all the way down.”

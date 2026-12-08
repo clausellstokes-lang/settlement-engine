@@ -1,6 +1,6 @@
-# Lane B's words, old beside new: About, the Guide, the Roadmap, the Founders’ Hall, sign in, the legal pages’ labels
+# Lane B's words, old beside new: About, the Guide, the Roadmap, the Founders’ Hall, sign in, the legal pages’ labels, and the retired /covenant and /bounty
 
-Pages: About, the Guide, the Roadmap, the Founders’ Hall, the sign-in form and the labels of Terms and Privacy in this push. The retired /covenant and /bounty pages follow in the next push.
+Pages: About, the Guide, the Roadmap, the Founders’ Hall, the sign-in form, the labels of Terms and Privacy, and the two retired addresses /covenant and /bounty: lane B’s part, whole.
 Compares: 1aeee92d6a (the base) with 7e8993ff8f (lane B’s tip).
 About: 56 rows: 31 changed, 20 cut, 5 new, 0 moved. Printed words on About, signed out, as the builder measured them: 2,779 before, 1,578 after.
 The Guide: 80 rows: 13 cut, 66 changed, 1 new, 0 moved. Printed words on the Guide, signed out, as the builder measured them on its own branch from an earlier base (e5ce0621e7), before its last ten Guide rows: 2,324 before, 2,013 after; not measured at these two commits.
@@ -8,6 +8,7 @@ The Roadmap: 4 rows: 2 cut, 2 changed, 0 moved. Printed words: not measured by t
 The Founders’ Hall: 8 rows: 7 changed, 1 cut, 0 moved. Printed words: not measured by the builder.
 Sign in: 11 rows: 9 changed, 1 new, 1 cut, 0 moved. Printed words: not measured at the page; by the builder’s count of the changed lines alone, 5 fewer on /signin.
 Terms: 1 row: 1 changed, 0 moved. Privacy: 1 row: 1 changed, 0 moved. Labels only; the legal text’s sentences are in their own list.
+/covenant: 8 rows: 8 cut, 0 moved. /bounty: 8 rows: 8 cut, 0 moved. Printed words, as the ruling counted them: about 300 on /covenant and about 270 on /bounty before; none after.
 
 Each row: where it prints, then OLD, then NEW, then the mark, the row’s id and its wave. A cut passage over sixty words shows its first ten and last ten words; the whole passage is in PART-B-CUTS.md under the same id.
 
@@ -813,6 +814,80 @@ The description search engines show under the page’s link
 OLD: “The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-out, and how to request deletion.”
 NEW: “The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-in, and how to request deletion.”
 CHANGED · S2 · legal
+
+## /covenant (retired)
+
+The address /covenant now opens the Privacy page, and the tab reads that page’s title, “Privacy Policy”. The Portability Covenant page is gone whole; every row below is cut. A slash marks where one printed line ends and the next begins.
+
+The top of the page: its small label, its heading and the line under it
+OLD: “Your world is yours / The Portability Covenant / A world you build here is yours to keep, to carry, and to leave with.”
+CUT · PC0 · wave 1
+
+The first section, its heading and its paragraph
+OLD: “It begins on your device / You can generate and save settlements without ever making an account. Your worlds live in your browser; you sign in only when you want them kept in the cloud and carried between devices. Nothing here holds your worlds hostage to a login.”
+CUT · PC1 · wave 1
+
+The second section, its heading, its first line and its list of three
+OLD (66 words, whole in the cuts file): “Take it with you / Everything you make, you can … PDF dossier to keep, print, or hand across the table.”
+CUT · PC2 to PC4 · wave 1
+
+The third section, its heading and its paragraph
+OLD: “Delete means gone / You can delete your settlements and campaigns, or ask to close your account entirely. What you remove is removed. We do not keep a shadow copy to win you back.”
+CUT · PC5 · wave 1
+
+The fourth section, its heading and its paragraph
+OLD: “No lock-in / The simulation is deterministic: a saved world rebuilds the same way, every time. Your data is not a hostage and your history is not a trade secret. If a receipt ever fails to trace, that is a bug we want to hear about. See the Contradiction Bounty.”
+“Contradiction Bounty” was a link to /bounty.
+CUT · PC6 · wave 1
+
+The italic line at the foot of the page
+OLD: “Build a world worth keeping. It will always be yours to keep.”
+CUT · PC7 · wave 1
+
+The tab’s title
+OLD: “Portability Covenant”
+CUT · RULED-4 1.2 (the tab’s title) · wave 1
+
+The description search engines showed under the page’s link
+OLD: “The SettlementForge portability covenant: generate without an account, export everything as JSON, import it back, and delete means gone.”
+CUT · SD1 · wave 1
+
+## /bounty (retired)
+
+The address /bounty now opens About, and the tab reads “About”. The Contradiction Bounty page is gone whole; every row below is cut. About’s closing section carries the one line kept from it, in its own words (X-1b, under About above). A slash marks where one printed line ends and the next begins.
+
+The top of the page: its small label, its heading and the line under it
+OLD: “A standing invitation / The Contradiction Bounty / Find a receipt that doesn’t trace. Tell us.”
+CUT · BY0 · wave 1
+
+The first section, its heading and its paragraph
+OLD (68 words, whole in the cuts file): “Every claim carries its enforcer / This world is built … world is meant to be legible all the way down.”
+CUT · BY1 · wave 1
+
+The second section, its heading, its first line and its list of three
+OLD: “The bounty / So we invite you to try to break that promise. Send us: / A receipt that does not trace: a stated fact with no cause you can follow. / A number that contradicts the history that supposedly produced it. / A claim on any page that the product cannot actually back.”
+CUT · BY2 · wave 1
+
+The second section’s last line, after the list
+OLD: “Tell us what you were looking at, and send it from the feedback button inside that town.”
+CUT · BY3 · wave 1
+
+The third section, its heading and its paragraph
+OLD: “How to report it / Write to our support inbox with the details above. We read every one. Finding the world in a contradiction is not a failure of the tool. It is exactly the thing we most want to know.”
+“our support inbox” was a link that opened a mail headed “Contradiction bounty: a receipt that does not trace”.
+CUT · BY4 · wave 1
+
+The italic line at the foot of the page
+OLD: “A world that can be checked is a world you can trust at the table.”
+CUT · BY5 · wave 1
+
+The tab’s title
+OLD: “Contradiction Bounty”
+CUT · RULED-4 1.2 (the tab’s title) · wave 1
+
+The description search engines showed under the page’s link
+OLD: “The SettlementForge contradiction bounty: every fact traces to a cause. Find a receipt that does not trace, and tell us.”
+CUT · SD1 · wave 1
 
 ## Ruled and not yet built (About)
 

@@ -77,10 +77,14 @@ and "Privacy page"; Privacy 1 changed: S2, the search description), pushed by B3
 k470, k471: T2, T4, L1, L5, P12, L7h) are SKIP here, carried by the legal list; P6 is not in diff-b (a string in an
 array; the extractor's gap) and is the legal list's too. The "Last updated 2026-08-02" notice is unchanged (the
 owner's signing), listed in the tail.
-LEFT: /covenant and /bounty. Their rows are already in places-b.tsv (one group per ruled id, PC0 to PC7, BY0 to BY5,
-SD1, the tab's title; old text given whole with " / " between printed lines, list items by hand, every piece checked
-verbatim against the base files); the next push renders them and closes.
+DONE: /covenant (8 rows, all cut) and /bounty (8 rows, all cut), pushed by B3. One group per ruled id (PC0 to PC7,
+BY0 to BY5, SD1, the tab's title); the old text whole with " / " between printed lines; the list items (an array
+attribute, the extractor's gap) by hand; each of the 33 pieces checked verbatim against the base files by script.
+k567 (the retired route's new title, "Privacy Policy") is SKIP: said in /covenant's note. The page notes say where
+each address now leads (routes.js redirectForView at the tip: /covenant to the Privacy page, /bounty to About).
+PART-B.md is now the whole render (no cut); PART-B-CUTS.md is the render's cuts file (About's four, PC2 to PC4, BY1).
+No row is UNPLACED.
 
 ## Close
 
-OWNER-LIST B3 STOP /covenant and /bounty
+OWNER-LIST B WRITTEN (the sha of the commit that carries this line; see git log of this file)
