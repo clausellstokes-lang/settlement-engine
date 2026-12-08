@@ -1,5 +1,5 @@
 /**
- * tests/helpers/doorSites/selling.js — DOORS 3's and DOORS 12's sites: the pages that sell a closed thing
+ * tests/helpers/doorSites/selling.js — DOORS 3's, DOORS 12's and DOORS 16's sites: the pages that sell a closed thing
  * (the doors are src/lib/underDevelopment.js; the owner's order of 2026-12-06). One row per
  * place changed; tests/components/doorSites.walker.test.js reads every table in this folder.
  *
@@ -9,6 +9,7 @@
 export const DOOR_SITES = Object.freeze([
   { file: 'src/components/pricing/PricingTierCards.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: 'tier bullets and pitch lines that sell a closed thing' },
   { file: 'src/components/pricing/PricingBands.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: 'comparison rows and task menu rows' },
+  { file: 'src/components/pricing/PricingBands.jsx', doors: ['realm'], cure: 'withheld', what: "the FAQ's last sentence on cancelling, which says the living simulation service runs" },
   { file: 'src/components/AnonTierTeaser.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "the visitor's tier bullets" },
   { file: 'src/components/settlements/SaveQuotaMeter.jsx', doors: ['realm', 'custom-content'], cure: 'withheld', what: 'the simulation pitch beside the meter' },
   { file: 'src/components/settlements/SaveQuotaMeter.jsx', doors: ['realm'], cure: 'withheld', what: "the Cartographer's living-world clause after Unlimited saves" },

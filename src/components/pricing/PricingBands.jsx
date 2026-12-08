@@ -39,7 +39,7 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a row that sells a
 // closed thing wears the two words beside its name while its door is closed.
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
-import { DOOR } from '../../lib/underDevelopment.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 /** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. */
 export const CLOSED_LADDER_ROWS = Object.freeze({
@@ -52,6 +52,21 @@ export const CLOSED_TASKS = Object.freeze({
   customContent: [DOOR.CUSTOM_CONTENT],
   constructRealm: [DOOR.REALM],
 });
+/**
+ * The FAQ's sentences that say a closed thing runs, and their doors (the census's class W,
+ * the chair's T-4 (d) as corrected): each is NOT RENDERED while any of its doors is closed,
+ * with the space before it; no word of its answer changes and no mark is set; with the doors
+ * open the answer reads as it did. Keyed by the sentence's own words in copy/pricingPage.js
+ * `band5.items` (tests/components/sellingDoors.test.jsx holds that the key is still there).
+ */
+export const CLOSED_FAQ_SENTENCES = Object.freeze({
+  'Canceling stops the living simulation service, never your ownership of what you exported.': [DOOR.REALM],
+});
+/** An FAQ answer as the page shows it: every sentence above whose door is closed cut out. */
+const faqAnswerShown = (answer) => Object.entries(CLOSED_FAQ_SENTENCES).reduce(
+  (text, [sentence, doors]) => (doors.some((d) => doorClosed(d)) ? text.replace(` ${sentence}`, '') : text),
+  answer,
+);
 
 const SECTION_GAP = space['space-8']; // 48 — between major page regions (PricingPage's rhythm)
 const TIER_ROW_MAX = 3 * 320 + 2 * 16; // 992 — the page's shared column edge
@@ -382,7 +397,7 @@ export function PricingFaq() {
             {item.q}
           </summary>
           <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.6 }}>
-            {fill(item.a)}
+            {fill(faqAnswerShown(item.a))}
           </p>
         </details>
       ))}

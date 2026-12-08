@@ -35,7 +35,10 @@ import { tx, t } from '../../src/copy/index.js';
 import { tl } from '../../src/copy/landing.js';
 import { tp } from '../../src/copy/pricingPage.js';
 import { TierCard } from '../../src/components/pricing/PricingTierCards.jsx';
-import { ComparisonTable, TaskMenu, CLOSED_LADDER_ROWS, CLOSED_TASKS } from '../../src/components/pricing/PricingBands.jsx';
+import { ComparisonTable, TaskMenu, PricingFaq, CLOSED_LADDER_ROWS, CLOSED_TASKS, CLOSED_FAQ_SENTENCES } from '../../src/components/pricing/PricingBands.jsx';
+import { FREE_SAVE_LIMIT } from '../../src/config/tierFacts.js';
+import { RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { CLOSED_LINES } from '../../src/components/pricing/closedLines.js';
 import AnonTierTeaser from '../../src/components/AnonTierTeaser.jsx';
 import SaveQuotaMeter, { PREMIUM_PITCH } from '../../src/components/settlements/SaveQuotaMeter.jsx';
@@ -120,6 +123,55 @@ describe('rows 37/38 — the comparison rows and the task menu (PricingBands.jsx
   });
 });
 
+describe("the FAQ's answer on cancelling (PricingBands.jsx; the chair's T-4 (d) as corrected, class W)", () => {
+  // TODAY'S ANSWER, word for word (copy/pricingPage.js band5.items[0].a), its two figures from config.
+  const FILLED = (s) => s.replace('{freeSaves}', String(FREE_SAVE_LIMIT)).replace('{retentionMonths}', String(RETENTION_MONTHS));
+  const LAST = 'Canceling stops the living simulation service, never your ownership of what you exported.';
+  const TODAY = FILLED('Exports you bought are yours. Downloaded artifacts survive anything we do. Your Library keeps the free tier’s {freeSaves} saves active; settlements beyond that stay retrievable for {retentionMonths} months after downgrade (export them or re-subscribe), then they are removed. ' + LAST);
+  const WITHOUT_LAST = TODAY.slice(0, TODAY.length - LAST.length - 1);
+  const Q = 'What happens to my worlds if I cancel?';
+  const answerOf = (q) => [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent === q)?.querySelector('p');
+  /** Every other answer, as the copy fills it: the cure touches none of them. */
+  const othersRead = () => {
+    const vars = { seats: 30, freeSaves: FREE_SAVE_LIMIT, retentionMonths: RETENTION_MONTHS };
+    for (const item of tp('band5.items').slice(1)) {
+      expect(answerOf(item.q).textContent).toBe(item.a.replace(/\{(\w+)\}/g, (m, k) => String(vars[k] ?? m)));
+    }
+  };
+
+  test('the copy still holds the sentence, after a space, in the answer to that question (the key follows the words)', () => {
+    const item = tp('band5.items').find((i) => i.q === Q);
+    expect(FILLED(item.a)).toBe(TODAY);
+    expect(Object.keys(CLOSED_FAQ_SENTENCES || {})).toEqual([LAST]);
+    expect(CLOSED_FAQ_SENTENCES[LAST]).toEqual([DOOR.REALM]);
+    expect(item.a.endsWith(` ${LAST}`)).toBe(true);
+  });
+
+  test("every door closed: the last sentence is not rendered; the rest of the answer stands, no mark", () => {
+    render(<PricingFaq />);
+    expect(answerOf(Q).textContent).toBe(WITHOUT_LAST);
+    expectAbsentWithAnchor(document.body.textContent, 'living simulation service', 'then they are removed.', 'the FAQ answer, Realm closed');
+    expect(marks()).toEqual([]);
+    othersRead();
+  });
+
+  test("the Realm's door opened, every other door closed: the answer is byte for byte today's", () => {
+    H.open = [DOOR.REALM];
+    render(<PricingFaq />);
+    expect(answerOf(Q).textContent).toBe(TODAY);
+    expect(marks()).toEqual([]);
+    othersRead();
+  });
+
+  test('every door opened by the double: the answer is byte for byte today\'s', () => {
+    ALL_OPEN();
+    render(<PricingFaq />);
+    expect(answerOf(Q).textContent).toBe(TODAY);
+    expect(marks()).toEqual([]);
+    othersRead();
+  });
+});
+
 describe("row 34 — the visitor's teaser (AnonTierTeaser.jsx)", () => {
   test('door closed: each of its bullets that sells a closed thing wears the mark', () => {
     render(<AnonTierTeaser onSignIn={() => {}} />);
@@ -162,7 +214,7 @@ describe("the save meter's Cartographer line (SaveQuotaMeter.jsx)", () => {
       H.open = open;
       render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
       expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saves');
-      expect(document.body.textContent).not.toMatch(/living world/);
+      expectAbsentWithAnchor(document.body.textContent, 'living world', 'Unlimited saves', 'the meter, Realm closed');
       cleanup();
     }
   });
