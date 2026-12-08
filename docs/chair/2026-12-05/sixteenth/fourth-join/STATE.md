@@ -331,7 +331,50 @@ dark and `GOLD_TXT_PAINTED` on light ("the mark's two golds by measure"). The ot
 | `tests/copy/voiceMechanics.test.js` "per-file JSX debt exactly matches the baseline"; "total JSX debt never grows past its committed budget" (`src/components/gallery/CampaignStatePanel.jsx`: bang 0 -> 2; total 2 against 0) | red, 2 of 33 | red, the same | **582b51b569, step 12 (share @ fdf90360b0)**: the only join commit touching that file (+177 -16); the baseline and the test untouched by the join |
 | `tests/docs/docCounts.test.js` "ARCHITECTURE.md states the real migration count" (`ARCHITECTURE.md` line 269 says 215) | red, 215 against 217 | red, the same | **32c9de348e, step 3 (log-mask, migration 216)**: 215 files at 675c51380d (green), 216 at 32c9de348e; 217 from d7cff3c6d4 (step 11, server-veil). `ARCHITECTURE.md` untouched by the join |
 
+**The chair's word (T-20, read 16:30Z):** wave 0 of the site's rebuild joins now, three lanes closed and accepted by the sixteenth chair
+(W-68, W-72, W-74, W-75), merge base fcc2894aa7: S-0a, S-0b, S-0c, consecutive, after D-cures and before D-doors and D-debts. A conflict
+outside the two registers is a STOP; a door test that reds is a STOP. After each: the lane's own test files, `doorSites.walker`,
+`doorMounts.walker`; and here also mutationCoverageManifest and every test file the four doors lanes merged so far add or change (48 files).
+
+### WAVE 0 OF THE SITE'S REBUILD (written 16:42Z)
+| merge | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| S-0a | site-defects-a @ 3676c824e5 | 6977295b99 | ONE, `scripts/mutation-sweep.sh`, two places, both kept, the join's first: MUTATED_FILES (+9 rows) and the plants (the lane's fifteen "SITE-DEFECTS A, Pn" plants, unnumbered, unchanged). Added lines equal the lane's; `bash -n` clean; 172 -> 187 `check_caught`; each of the 15 perl anchors applies on the joined tree (run on copies). Both-sides files merged clean, each patch-equal to the lane's diff: the manifest, `src/App.jsx`, `src/components/CommandPalette.jsx`, `src/copy/en.js`, `src/lib/seo.js`; the rest equal the lane's tip | its 20 test files + the two walkers + the manifest test (16:31:31Z to 16:31:42Z): 23 files, 147 of 147. The doors' 48: 462 of 463, the one red the D-cures red below |
+| S-0b | site-defects-b @ e51af968ba | d00d344504 | ONE, `scripts/mutation-coverage-manifest.json`: both inserted rows at the head of "invariants" (the join's eight veil and server-veil rows, the lane's two copy rows); both kept, the join's first; parses; the merge's change of the file equals the lane's diff. Both-sides files clean and patch-equal: `src/copy/en.js`, `src/design/tokens.js`, `tests/components/postGenCoach.test.jsx`. No sweep plant | its 22 test files + the two walkers + the manifest test (16:32:45Z to 16:33:05Z): 25 files, 233 of 234, the one red below. The doors' 48: as after S-0a |
+| S-0c | site-defects-c @ ff360fee11 | **318729abca** (pushed 16:39Z; the sha sent to the chair at once) | ONE, `scripts/mutation-sweep.sh`, two places, both kept, the join's first: MUTATED_FILES (+9 rows) and the plants: the lane's eleven, numbered #149 to #159 on its base, RENUMBERED #158 to #168 in its order (comment headers only). Added lines equal the lane's, headers apart; `bash -n` clean; 187 -> 198 `check_caught`; #140 to #168 each used once. Both-sides files clean and patch-equal: the manifest, the sweep, `CompendiumPanel.jsx`, `compendium/CatalogTabs.jsx`, `gallery/GalleryCampaigns.jsx`, `howto/AboutManifesto.jsx`, `src/copy/landing.js` | its 19 test files + the two walkers + the manifest test (16:39:20Z to 16:39:37Z): 22 files, 119 of 119 (`landingProseGrounding` among them: GREEN now, the lane's P40 re-grounds `realm.body2` on the third join's fixture). The doors' 48 (to 16:40:13Z): as after S-0a |
+
+THE PLANT MAP (S-0c), the lane's number -> the join's: #149 P10 Pricing sells the living realm as the code runs it -> **#158**; #150 P1
+legal links -> **#159**; #151 P11 gallery search first in keyboard order -> **#160**; #152 P12 filter chip names -> **#161**; #153 P18
+compendium hub two columns on a phone -> **#162**; #154 P19 a tier entry lands on its own row -> **#163**; #155 gallery population and
+votes -> **#164**; #156 P34 gallery hub back link -> **#165**; #157 P35 compendium search boxes -> **#166**; #158 P36 one covenant name ->
+**#167**; #159 P38 Thorpe -> **#168**. Plants before: 172; after the three: 198.
+
+**THE RED IN S-0b's OWN FILE, LAID (not new):** `tests/components/phoneChromeFloor.census.test.js` "each surface matches its registry row,
+and an owned surface may only shrink". Green at S-0b's tip (its rows re-recorded there). Red at c0a157a5ce with 5 rows (VEIL-CURE 2's +1
+floored line on /create, /settlements, /realm, /map, /gallery, named at step 8b); red after D-draw and at every doors tip and DOORS 1
+(1cdf61283b) with 7 (+ /realm roots 2 -> 3, /map roots 2 -> 3: DOORS 1's realm door, the doors lane's stored figure). After S-0b: the
+same 7 against the lane's re-recorded rows (/create 624 -> 625, /settlements 869 -> 870, /realm roots 2 -> 3 and floored 496 -> 497, /map
+the same, /gallery 669 -> 670). Not re-recorded. Owners: VEIL-CURE 2 (the +1 floored rows) and the doors lane (the roots rows).
+
+**THE D-CURES RED, still the only door red:** `doorsGuideLivingWorld` (above). No door test reds after S-0a, S-0b or S-0c.
+
+**WORDS THE WAVE CHANGED WHERE THE JOIN OR A DOOR ALSO WORKS (for the words builders):** no hunk of any of the three lanes touches or
+abuts (3 lines) a hunk of the join's side in the same file. Lane strings: S-0a `src/copy/en.js` auth.resetPageSubtitle, the reset page's
+prose and failed, confirm-email expired, goSignIn ("Go to Sign In" -> "Go to sign in"), the verify page's failed, account.subscriptionHeading
+("Subscription & Credits" -> "Subscription", rendered by `AccountSubscriptionSection.jsx` and `AccountPage.jsx`). S-0b `en.js` the
+not-found body (" or the link that sent you here may have gone stale" -> " or the link may have gone stale"), dossierFirstCallouts and
+firstDossierCallouts REMOVED. S-0c `src/copy/landing.js` realm.body2 (re-grounded) and `src/copy/pricingPage.js` band2.serviceLine (new
+text). Where a door meets them: `PricingPage.jsx` renders band2.serviceLine followed by the Realm's mark (`UnderDevelopmentMark
+doors={DOOR.REALM}`, D-cures); `LandingBelowFold.jsx` renders realm.body2 under the realm stop's block mark (D-cures). Lane C's visible
+strings in files the doors also changed: `AboutManifesto.jsx` band title "The covenant" -> "The Portability Covenant" (DOORS 7 marks a
+sentence there); `CompendiumPanel.jsx` search boxes "Search catalog"/"Search..." -> "Search this section", "Search custom content..." ->
+"Search custom content" (DOORS 1's doors there); `CatalogTabs.jsx` the tier word through SIZE_LABEL ("Thorpe"; DOORS 10 marks there).
+Stale copy noticed, not touched: `src/components/organic/samples/fixtures.js` still holds the old serviceLine text.
+
+**For the one set of runs:** S-0c changes `src/domain/compendium/searchIndex.js` and `tests/domain/compendiumSearchDrift.test.js`, so
+`tests/domain` runs in four shards.
+
 ### Next (JOINER 9)
-WAITING for the chair's message with D-doors' sha, then D-debts'. After D-doors: say by name whether the doors' mounts
+WAITING for the chair's message with D-doors' sha (with it the readers' walker's header line 2), then D-debts'. After D-doors: say by name whether the doors' mounts
 walker's 3 anchor lines and its park row cleared. Then the one set of runs after
 the fifth merge (the start file's list), first paint and the Account page's load at c0a157a5ce and at the joined tree.
