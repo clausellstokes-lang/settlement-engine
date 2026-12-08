@@ -20,3 +20,25 @@ One screen each, JPEG at quality 70. "Base" is the site today; "tip" is this lan
 Nothing else on the site is meant to have changed. The My Custom Content page itself is not rebuilt; while the
 ground's scoped listing is pending, the whole Compendium view (that page included) stands on the new ground for
 these pictures only.
+
+# The Institutions page, as it lands (SITE-PAGE COMPENDIUM 3, step b)
+
+Same framing: one screen each, JPEG at quality 70; "base" is the lane before this step (today's body inside the
+new frame), "tip" is this step. Taken on the TEMPORARY ground (the whole Compendium view on the new ground).
+
+| File | What you see |
+|---|---|
+| `inst-1440-1-base-top.jpg` | Before, desk: the page's line "Every institution..." under the search, then the 282 institutions as boxed cards five to a row, each printing its class ("Economy") and every fact. |
+| `inst-1440-2-tip-top.jpg` | Rebuilt, desk: the line "Every institution..." now stands under the title; the count and the page's one sentence on how an entry is chosen; a row of links, one per class; then the class heading "Economy" over a ruled list, one row per institution with its name (and "Core" where it always generates). |
+| `inst-1440-3-base-middle.jpg` | Before, desk, halfway down: the cards around "Wayside shrine". |
+| `inst-1440-4-tip-middle.jpg` | Rebuilt, desk, halfway down: the heading "Religious" and its rows. |
+| `inst-1440-5-tip-address.jpg` | Rebuilt, desk: the page opened at one institution's address (`/compendium/institutions#inst-woodcutter-s-camp`, the address the whole Compendium's search sends you to): its row lands under the header and opens, showing its description and its facts (Size, Priority slider, Backing...) as a list, label beside value. |
+| `inst-1440-6-sample-on-tip.jpg` | The sample you accepted, mounted on this build. Differences: the sample prints a count beside each class link and a "Size" column with each institution's size on its row; neither is built (the count is new printing, and the "Size" column head would replace today's "Size" label on each entry: both wait the chair's ruling on the words). The size stays inside each row's fold, as today. |
+| `inst-390-1-base-top.jpg` | Before, phone: the cards one to a row. |
+| `inst-390-2-tip-top.jpg` | Rebuilt, phone: the same head, the class links, the rows. |
+| `inst-390-3-tip-middle.jpg` | Rebuilt, phone, halfway down: "Religious" and its rows. |
+
+What changed for a visitor: the institutions are a list of names under eleven class headings instead of a wall of
+cards; an institution's text opens under its name (a tap or click on the row; a search opens every row it keeps);
+the class word no longer prints on each entry (it is the heading above them); the colons after the fact labels are
+gone (label beside value). No word added, none removed but the class word repeated on each card.
