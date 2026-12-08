@@ -59,6 +59,19 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | READER CLOSE 18 | session_019yED1SfzYFVzpTVjtHJoos |
 | SITE-WORDS 10 | session_019yED1Poty8L82cajDdue58 |
 
+### THE SECOND WAVE (T-12): briefs written, NONE SEATED when this was written
+
+| seat | its start file | seated when | its tree |
+|---|---|---|---|
+| DOORS CHECK 1 (reader) | `prompts/START-DOORS-CHECK-1.txt` | the doors' fifth merge is pushed | the join at that sha |
+| DOORS CHECK 2 (reader) | `prompts/START-DOORS-CHECK-2.txt` | the same | the same |
+| DOORS 17 (the pictures) | `prompts/START-DOORS-17.txt` | the same, and DOORS 16's measuring tool is on the join | the same |
+| ENGINE CHECK 2 (reader) | `prompts/START-ENGINE-CHECK-2.txt` | the doors are joined AND ENGINE-CURE 3 has closed | a scratch merge of the join with the cure's tip |
+
+A reader is seated as the first wave's reader was (the reader's effort, its own new branch cut from the tree it reads,
+its files only under its own folder of `docs/chair/2026-12-08/seventeenth/`). Still to write: the feed's reader and the
+reader of 217 whole.
+
 ### THE LINE FROM HERE
 The doors joined and read once; the doors' reader and the engine's second reader on that tree; the feed's reader, then
 step 13; R18 ruled, then step 14; the server lane's units H, I and J, its reader of 217 whole, unit 3 after step 14; the

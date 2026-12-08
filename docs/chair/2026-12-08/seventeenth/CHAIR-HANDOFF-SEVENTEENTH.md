@@ -175,3 +175,26 @@ otherwise.
   configuration or from the platform's published documentation with its address and the date read, "not found" being
   an answer and a guess not. Nothing in the function, its bundle or its cap changes; the tool is committed beside the
   lane's STATE; the figures are of a container, never of the live site; the seat gives no advice on the cap.
+
+- **T-12 THE SECOND WAVE'S BRIEFS, WRITTEN AHEAD (written 16:01 UTC; none is seated yet).** Four start files beside the first
+  wave's, each seated when its tree exists, the sha given in its seating prompt.
+  - THE DOORS ARE READ BY TWO READERS, NOT ONE (the last chair's inbox named one). Every builder of the doors stopped
+    at its own line, and one reader given the whole would stop the same way with the least-read guarantees last.
+    DOORS CHECK 1 (`START-DOORS-CHECK-1.txt`) reads the doors as a person meets them: a closed door shows the two words
+    and nothing of its feature; no open page works a closed feature (the advance's callers RUN; the workshop); the
+    census holds and is whole (its own search of every open page, and the lines the words rulings sent to the doors'
+    reader); reopening is clean. DOORS CHECK 2 (`START-DOORS-CHECK-2.txt`) reads what the doors keep and what they are
+    built on: nothing stored is touched; the draw; the take-down on a local chain; the walkers at full strength; and
+    the measure the last chair owed (what of a closed page's code is in the build, and what an open page fetches of
+    it), on which the chair rules. Neither reads a build made with the engine switch on.
+  - DOORS 17 (`START-DOORS-17.txt`) takes every doors picture once and measures every mark (T-6 as amended), the door
+    inside the workshop's panel with them (T-4 (b)); it cures nothing.
+  - THE ENGINE'S SECOND READER READS THE DOORS AND THE CURE TOGETHER (`START-ENGINE-CHECK-2.txt`). The last chair's
+    line seated it on the tree that holds the doors, before the cure's join step. The cure changes the very things it
+    reads (what a failed re-roll says; the function's limits), so a read of the join alone would be stale when it
+    closed. It therefore reads a merge it makes in scratch and never pushes, the join with the cure's tip (the chair's
+    dry run found no conflict), and names the files its read rests on so that a later merge can be laid against them.
+    It is seated when the doors are joined AND ENGINE-CURE 3 has closed. It also carries the draw's measures (B), (C)
+    and (D) (W-161), and the one list of shipped helper modules that W-138 owes before the declaration.
+  - NOT YET WRITTEN: the feed's reader (after FEED-CURE 8's close, whose outcome shapes it) and the reader of 217
+    whole (after units H, I and J).
