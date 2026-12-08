@@ -53,7 +53,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     expect(container.firstChild).not.toBeNull();
     const headings = [...container.querySelectorAll('h2')].map(h => h.textContent.trim());
     // The guide keeps The Living World, now as a section rather than a tab.
-    expect(headings).toContain('The Living World');
+    expect(headings).toContain('The living world');
     // DOC WAVE 2/2: "Under the Hood" (derivation mechanics) and "DM Philosophy"
     // were folded UP into the About manifesto (the mechanism + philosophy bands),
     // and the orphaned howto/UnderTheHoodTab.jsx was reaped. They stay gone.

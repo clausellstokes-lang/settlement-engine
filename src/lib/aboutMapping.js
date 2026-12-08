@@ -75,11 +75,11 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
 
   // ── The "Keeper's Handbook" collapsible — its six tabs (the ?tab= set) ──────
   { id: 'quick', source: 'handbook', legacyTab: 'quick', view: ABOUT_GUIDE_VIEW,
-    anchor: 'quick-start', heading: 'Quick Start' },
+    anchor: 'quick-start', heading: 'Quick start' },
   { id: 'power', source: 'handbook', legacyTab: 'power', view: ABOUT_GUIDE_VIEW,
-    anchor: 'power-user', heading: 'Power User' },
+    anchor: 'power-user', heading: 'Power user' },
   { id: 'living', source: 'handbook', legacyTab: 'living', view: ABOUT_GUIDE_VIEW,
-    anchor: 'the-living-world', heading: 'The Living World' },
+    anchor: 'the-living-world', heading: 'The living world' },
   { id: 'ref', source: 'handbook', legacyTab: 'ref', view: ABOUT_GUIDE_VIEW,
     anchor: 'reference', heading: 'Reference' },
   // THE ONE CROSS-HALF ASSIGNMENT: "How We Compare" is the POSITIONING LADDER,

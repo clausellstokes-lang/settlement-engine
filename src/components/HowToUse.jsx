@@ -35,7 +35,7 @@
  * ZERO EAGER. Lazy route (AppViews registers it via lazy()).
  */
 import { GOLD, GOLD_TXT, INK, SECOND as SEC, BORDER as BOR, PAGE_MAX, ANCHOR_OFFSET, serif_, FS, swatch } from './theme.js';
-import { ANON_MAX_SIZE_LABEL } from '../config/tierFacts.js';
+import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../config/tierFacts.js';
 import { useFlag } from '../lib/flags.js';
 import Page from './primitives/Page.jsx';
 import PageHeader from './primitives/PageHeader.jsx';
@@ -207,39 +207,37 @@ function QuickStart() {
     <div style={{ padding:'12px 14px', background:'linear-gradient(135deg,#1c1409 0%,#2d1f0e 100%)',
       marginBottom:14 }}>
       <div style={{ fontFamily:serif_, fontSize: FS['16'], fontWeight:600, color:GOLD, marginBottom:6 }}>
-        A settlement generator that thinks. And stays within your constraints.
+        A generator that keeps a world inside your bounds.
       </div>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        Most generators roll on a table. This one simulates. Every output. Institutions, NPC secrets,
-        power tensions, export economy. Emerges from interlocking mechanical relationships that governed
-        real historical settlements. The outputs aren't random. They're derived.
+        The town is simulated, so each piece explains the others. Every institution, NPC secret, power
+        tension and export emerges from the mechanical relationships that governed real historical
+        settlements.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        <strong style={{ color:GOLD }}>Constraint-driven</strong> is the core principle. You don't describe
-        what you want. You constrain what's possible. Sliders, stress conditions, forced institutions,
-        terrain, neighbour relationships: each is a constraint. The settlement that comes out is the only
-        coherent settlement that satisfies all your constraints simultaneously. That's meaningfully different
+        <strong style={{ color:GOLD }}>Constraint-driven</strong> is the core principle. You constrain what's
+        possible: sliders, stress conditions, forced institutions, terrain, neighbour relationships. The
+        settlement that comes out satisfies all your constraints at once. That's meaningfully different
         from rolling tables or selecting from a list.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         <strong style={{ color:GOLD }}>Coherence</strong> follows from constraint. A struggling frontier town
         with high criminal priority will have a corrupt guard, underfunded walls, a black market, and NPCs
-        whose secrets reflect exactly that pressure. Because all those outputs are derived from the same
-        constraint set, not generated independently.
+        whose secrets reflect exactly that pressure, because all those outputs are derived from the same
+        constraint set.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        <strong style={{ color:GOLD }}>Narrative Refinement Layer</strong> is built in. You can optionally refine the simulator's output
+        <strong style={{ color:GOLD }}>The Narrative Refinement Layer</strong> is powered by AI. You can optionally refine the simulator's output
         into table-ready prose. Hit the purple button in any saved settlement and the layer
         synthesizes the full settlement state into narrative. Power tensions, economic pressures,
         historical character, and daily texture become a coherent voice grounded in what was
-        actually simulated. The refinement augments the outputs rather than replacing them, giving
-        you something ready for the table without transcribing anything.
+        actually simulated.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:0 }}>
         <strong style={{ color:GOLD }}>Narrative AI Prompt</strong> is for deeper work. The export
-        button packages the full settlement brief. Economy, power structure, NPC goals and secrets,
-        stress conditions, history. As a structured prompt for any external AI tool. Because the
-        data is coherent, the AI produces consistent fiction across multiple queries. Hand it to
+        button packages the full settlement brief (economy, power structure, NPC goals and secrets,
+        stress conditions, history) as a structured prompt for any external AI tool. Because the
+        brief is coherent, an outside assistant has the same facts each time you ask. Hand it to
         any AI assistant and ask it anything about the settlement.
       </p>
     </div>
@@ -247,17 +245,17 @@ function QuickStart() {
 
   const quickSteps = (
     <>
-      <SubHead size={FS.lg}>First settlement in 60 seconds</SubHead>
-      <Step n={1}>Signed in, pick a <strong>mode</strong> on the Create tab - <strong>Basic Generate</strong> for minimal config (tier, route, threat, terrain) or <strong>Advanced Generate</strong> for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.</Step>
+      <SubHead size={FS.lg}>Your first settlement</SubHead>
+      <Step n={1}>Signed in, pick a <strong>mode</strong> on the Create tab: <strong>Basic Generate</strong> for minimal config (tier, route, threat, terrain) or <strong>Advanced Generate</strong> for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.</Step>
       <Step n={2}>Pick a <strong>tier</strong>. Hamlet or Village for a small roadside settlement, Town for a proper community. Without an account you forge a {ANON_MAX_SIZE_LABEL} only; sign in free for every size.</Step>
       <Step n={3}>Pick a <strong>trade route</strong>. Road is the safe default. Port and Crossroads produce richer economies. Pick a <strong>nearby terrain</strong>. Forests, mountains, and coastlines affect what resources appear and which supply chains are viable.</Step>
       <div style={{ display:'flex', gap:10, marginBottom:8, alignItems:'flex-start', paddingLeft:32 }}>
         <div style={{ width:6, height:6, borderRadius:'50%', background:swatch['#B8860B'], flexShrink:0, marginTop:7 }}/>
-        <p style={{ fontSize: FS['12.5'], color:swatch['#5A3A00'], lineHeight:1.6, margin:0, fontStyle:'italic' }}>Looking for a specific service? If you need <em>Remove Curse</em>, <em>Healing</em>, or any institutional service, search for it in the <strong>Compendium → Institutions</strong> tab, find the institution that provides it, then use Advanced Generate to force that institution in the <strong>Institutions</strong> step.</p>
+        <p style={{ fontSize: FS['12.5'], color:swatch['#5A3A00'], lineHeight:1.6, margin:0, fontStyle:'italic' }}>To get a specific service such as <em>Remove Curse</em> or <em>Healing</em>, find the institution that provides it in the Compendium's <strong>Institutions</strong> tab, then force that institution in Advanced Generate's <strong>Institutions</strong> step.</p>
       </div>
-      <Step n={4}>Hit <strong>Generate</strong>. Read the <strong>Overview</strong> tab first. It gives you the town at a glance, ready for the table.</Step>
-      <Step n={5}>Browse <strong>NPCs</strong> and <strong>Power</strong> tabs to build your session picture. The Power tab shows public legitimacy, relationships between the powers, and (where relevant) legacy annotations connecting the settlement's history to its current power structure. Daily Life is for mid-session quick reference.</Step>
-      <Step n={6}><strong>Save</strong> to the {LIBRARY} tab to keep it for future sessions. You can also <strong>Export</strong> a print-ready PDF briefing (unlimited with Cartographer; on a free account, $2.99 keeps a saved settlement's PDF), or copy the Narrative AI Prompt for any AI assistant.</Step>
+      <Step n={4}>Hit <strong>Generate</strong>. Read the <strong>Overview</strong> tab first.</Step>
+      <Step n={5}>Browse the <strong>NPCs</strong> and <strong>Power</strong> tabs to build your session picture. Daily Life is for mid-session quick reference.</Step>
+      <Step n={6}><strong>Save</strong> to the {LIBRARY} tab to keep it for future sessions. You can also <strong>Export</strong> a print-ready PDF briefing (unlimited with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement's PDF), or copy the Narrative AI Prompt for any AI assistant.</Step>
       <Tip>You don't need to read every section before the session starts. The Overview and Daily Life are designed for the table. The other tabs are for prep and immersion.</Tip>
     </>
   );
@@ -281,26 +279,26 @@ function PowerUser() {
   return (
     <div style={COLS(360)}>
       <div style={{ ...NO_BREAK, marginBottom:18 }}>
-        <SubHead>Sliders, Stress &amp; Institution Control</SubHead>
+        <SubHead>Sliders, stresses and institutions</SubHead>
         <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, marginBottom:10 }}>
           The five sliders compete for institutional probability. Raising Economy doesn't suppress Military,
-          it makes economic institutions more likely. High Religion + low Magic triggers heresy suppression.
-          High Criminal + low Military enables shadow governance. Think of sliders as describing what the
+          it makes economic institutions more likely. High Religion with low Magic triggers heresy suppression.
+          High Criminal with low Military enables shadow governance. Think of sliders as describing what the
           settlement <em>cares about</em>.
         </p>
         <Step n={1}>Open <strong>Institution Configuration</strong> to force or exclude specific institutions. A temple-city forces a Cathedral regardless of tier. A hermit kingdom excludes all trade infrastructure.</Step>
         <Step n={2}>Apply <strong>Stress Conditions</strong> (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify institution probabilities, NPC goals, power tensions, and safety profiles.</Step>
         <Step n={3}>Multiple stresses <strong>compound</strong>. Famine + Political Fracture means food distribution is contested by powers, not just scarce. The Overview's crisis card carries each active stress.</Step>
-        <Tip>Forces and exclusions persist through regeneration. Configure once, generate many variations.</Tip>
+        <Tip>Forces and exclusions persist through regeneration.</Tip>
       </div>
 
       <div style={{ ...NO_BREAK, marginBottom:18 }}>
-        <SubHead>Linking Settlements as Neighbours</SubHead>
+        <SubHead>Linking settlements as neighbours</SubHead>
         <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, marginBottom:10 }}>
           Generate settlements that know about each other. The relationship type modifies the economic engine,
           power weights, and institution probabilities. All linking is done from the <strong>{LIBRARY}</strong> tab.
         </p>
-        <Step n={1}>Open a saved settlement in the <strong>{LIBRARY} tab</strong>. In the detail view, click <strong>Link Neighbour</strong> and choose another saved settlement.</Step>
+        <Step n={1}>Open a saved settlement in the <strong>{LIBRARY} tab</strong>. In the detail view, click <strong>Link a Neighbouring Settlement</strong> and choose another saved settlement.</Step>
         <Step n={2}>Pick a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
         <Step n={3}>To bias a <em>new</em> settlement against an existing neighbour: in the {LIBRARY} tab, click <strong>Set as Neighbour</strong> on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before generation.</Step>
         <Step n={4}>Open either settlement's <strong>Relationships</strong> tab to see the inter-settlement picture: relationship, NPC contacts, and active engagements.</Step>
@@ -533,11 +531,10 @@ export default function HowToUse() {
   // Handed to PageHeader as a spread object so the tooltip census (which counts the
   // literal header prop token in JSX) never sees it. Object keys use a colon.
   const header = {
-    eyebrow: voiced ? VOICED_HEADER.eyebrow : 'The practical guide',
-    title: voiced ? VOICED_HEADER.title : <>The Keeper&rsquo;s Handbook</>,
+    title: voiced ? VOICED_HEADER.title : 'Guide',
     subtitle: (
       <>
-        {voiced ? VOICED_HEADER.subtitleLead : 'How to drive the generator, day to day. Look any rule or catalog up in the '}
+        {voiced ? VOICED_HEADER.subtitleLead : 'The Keeper’s Handbook: keeping a world, day to day. Every rule and catalog is in the '}
         <a href="/compendium" style={{ color:GOLD_TXT, textDecoration:'underline', textUnderlineOffset:3, fontWeight:600 }}>Compendium</a>
         {voiced ? VOICED_HEADER.subtitleTail : '.'}
       </>
@@ -550,9 +547,9 @@ export default function HowToUse() {
       <SectionNav />
       {/* The five sections, in the retired tab strip's order — reading order is
           content, so de-collapsing preserves it exactly (design §3). */}
-      <GuideSection unit="quick" heading="Quick Start"><QuickStart /></GuideSection>
-      <GuideSection unit="power" heading="Power User"><PowerUser /></GuideSection>
-      <GuideSection unit="living" heading="The Living World">
+      <GuideSection unit="quick" heading="Quick start"><QuickStart /></GuideSection>
+      <GuideSection unit="power" heading="Power user"><PowerUser /></GuideSection>
+      <GuideSection unit="living" heading="The living world">
         {/* The living world runs on the closed Realm (lib/underDevelopment.js). */}
         <UnderDevelopmentMark doors={DOOR.REALM} block />
         {/* THE WORD THE GUIDE NEVER SAID (2026-09-18). Everything downstream of
