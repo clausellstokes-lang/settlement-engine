@@ -2,6 +2,88 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 # SITE-PAGE COMPENDIUM: STATE
 
+## SITE-PAGE COMPENDIUM 2
+
+Started at `git rev-parse HEAD` = `92bb14d2a890d988165bb66ae7e2fea15faf5e28` (895f9809ab plus the predecessor's one
+STATE-only commit recording the chair's ruling on the ground). The lane's one writer from 2026-12-08.
+
+STATUS: SITE-PAGE COMPENDIUM 2, page 1 (the front page and the sections' frame) BUILT and PICTURED on the TEMPORARY
+ground (`28b16260a0`); its proofs WAIT for the join's sha (the chair's ruling: no proof of "every other page" on the
+temporary tree). Next: page 2, Institutions' body.
+
+### The chair's answers (2026-12-08, the seating prompt of SITE-PAGE COMPENDIUM 2)
+
+Q1: "RULES AND DATA REFERENCE" KEPT as the grammar's kicker. Q2: the custom tile's name on paper in ink; the launch
+scrim and the shimmer gone; `data-skin="launch"` kept. THE SHARED PILL OFFERS NO PLAIN-WORDS FACE
+(`primitives/AvailableAtLaunchPill.jsx` draws one form, the gold Pill; it takes only a `style`), so the pill is KEPT AS
+DRAWN on this tile and is LISTED FOR THE SHARED CONTROLS' LANE (the sample's face: plain words in `--color-launch-700`,
+Nunito 14). Q3: the sections' common frame comes with the front page (DONE); each section's body in a push of its own;
+the lane does not join until all are in; the custom content page is not rebuilt and keeps today's ground (by the
+ground lane's scoped listing, pending: see THE GROUND below).
+
+### What this push built (commits `fac257dbc` arm, `76575ce2a` build, `d55ca4409` TEMPORARY, `28b16260a` pictures)
+
+- THE FRONT PAGE (`CompendiumPanel.jsx` standalone, no section): `.sg` > `.sg-sheet.cx-hub`; `header.sg-head` with
+  `.sg-kicker` "Rules and data reference", `h1` "Compendium", `.sg-deck` (the product's line); the whole Compendium's
+  field (`CompendiumGlobalSearch.jsx`: `.cx-hubsearch.cx-field` > `input.cx-search`, its clear control in `.cx-clear`,
+  the drop list `.cx-drop` a ruled list on the paper, the category in ONE ink `--oc-ink-secondary` (decided (e): the
+  fragment is silent; the eleven per-category colours `CAT_COLOR` removed), the no-match line `.cx-drop--none` with its
+  Clear); the tiles (`CompendiumHubGrid`): `nav.cx-hub-groups`, one `section` per kicker with `h2.cx-group` ("The
+  world" 8 tiles, "How it works" 2 tiles, half row), the headless half row (A–Z, custom); each tile `a` > `img` (the
+  painting whole, hairline ring) + `.cx-tile-line` (`.cx-tile-name`, `.cx-tile-count`); the custom tile's pill in
+  `.cx-tile-pill`. Behaviour unchanged: typing, arrows, Enter, Escape, click-outside, Clear; the tile links.
+- THE SECTIONS' FRAME (every section and entry page, not custom): `.sg` > `.sg-sheet` (working); `.cx-back` with the
+  product's `Button` (secondary, chevron, "Back"); `ol.cx-path` "Compendium" (a link to `/compendium`, the router's
+  navigate) / the section's label (`aria-current="page"`); `h1` the label; the section's field `input.cx-search`
+  "Search this section" with its Clear. The old panel box and the search band are gone. THE BODY BELOW IS TODAY'S,
+  inside `[data-compendium-filter-root]` (its own inline styles untouched), until its own push.
+- NOT CHANGED: the custom content page (`/compendium/custom`, door closed or open) and the embedded panel
+  (`standalone=false`, which no view renders) keep `Page` + `PageHeader` + the panel box exactly.
+- THE COUNT'S SOURCE (point 4(b)): ONE expression, `customCount={customContentCount}`, at
+  `src/components/CompendiumPanel.jsx:368` (the hub's body block, the line's text unchanged; its wrapper `div` with the
+  CARD fill, the line before and after it, removed: a merge with the door lane's change to that line may show those
+  two neighbours as a conflict, resolved by keeping both). `customContentCount` is defined at :207 as before.
+- Stylesheet `src/styles/compendiumPage.css` (sample rules A, B, D and the hub's tail, no fallback literals; plus the
+  field's clear control and the drop list), arm `COMPENDIUM` at the end of `tests/design/siteGrammarSheet.test.js`.
+- Ground: `WASH_NAMES` + `'compendium'`; `src/styles/wash/wash-compendium.css` generated (seed 58605), `--check` OK;
+  no phone position (centre top). Imports in `CompendiumPanel.jsx` (grammar, wash, outline, page sheet).
+
+### THE GROUND (TEMPORARY)
+
+`VIEW_GROUNDS.compendium = { wash: 'compendium', width: 'working' }` WHOLE, in commit `d55ca4409` of its own, message
+TEMPORARY. On this tree `tests/components/washWrapper.test.jsx`'s two rows "compendium (desk|phone): no wash class"
+are RED BY DESIGN (the custom page will be on today's ground again by the scoped form); not edited. No proof of
+"every other page" run. WHEN THE CHAIR SENDS THE JOIN'S SHA: merge it, replace the temporary line by the scoped form
+(the ground lane's STATE, "HOW A VIEW LISTS ITS PAGES"), the generator and `--check`, then page 1's proofs below.
+
+### Red first (CONFIRMED by execution)
+
+`tests/ui/compendiumGrammar.test.jsx`, 6 tests: at the base 5 red / 1 green (the green is the custom page's guard:
+no `.sg`); at the tip 6 green. Plant for the sweep: OWED with the proofs.
+
+### Pins (d), today's figures and after (CONFIRMED, by name)
+
+At the base the 27 files of the list plus the kill list, viewGrounds, washOutlines, siteGrammarSheet: 29 of 30 files
+green; the one red `tests/lint/observedShapeReaders.walker.test.js` (2 tests; "violations 1"), THE SAME with the base's
+three files restored: not this lane's. `deepCraftKillList`, `samenessCensus.walker`, `samenessHideable.walker`,
+`contrast`, `pageClashCensus.walker`: 150 of 150 green at the base (after: with the proofs).
+MOVED WITH THE LAYOUT (the old layout's own assertions; each promise kept; vetoable):
+`tests/ui/compendiumPanel.smoke.test.jsx`: was "the grid's inline `gridTemplateColumns` is three columns", "a kicker
+on each tile", "the first tile's text 'The worldTiers & Routes6'"; now "three tile lists of 8, 2, 2", "each tile's
+group head: eight 'The world', two 'How it works', two none", "'Tiers & Routes6'". `tests/design/compendiumHubPhone.test.jsx`:
+was "inline `repeat(2, minmax(0, 1fr))` with the phone flag"; now "the lists carry `cx-tiles` and the stylesheet's
+rule under 900 px sets `repeat(2, minmax(0, 1fr))`", twelve tiles. The census (556) and the anchors' arm: green.
+Walkers for the new test file, by name, tip: `negativeAssertionAnchor.walker` 1 red / 8, `sovereigntyKindPools.walker`
+53 / 53, `sovereigntyLightingContract.walker` 1 red / 33: the base's figures; neither red names a file of this lane.
+
+### Words (f): the front page's printed words equal to the character (by the arm and reading); the path line's "/"
+is drawn by the stylesheet (`::before`, the sample's rule A), not printed text. FOR THE OWNER'S VETO: none new.
+
+### FOR THE SHARED CONTROLS' LANE
+`AvailableAtLaunchPill` has no plain-words face (the sample's "Available at launch" in the launch hue on the custom
+tile). Kept as drawn.
+
+
 SITE-PAGE COMPENDIUM STOP <hub, part 1 (red-first arms), not begun>. Part 0 is measured and pushed; no product file is
 changed. The seat reached its context line in part 0 (reading the start files, the sample and the code took most of it).
 A successor starts at RESUME PLAN below, from this file alone.
@@ -12,7 +94,8 @@ Entries: reachable entries by the census (part 0 (a2)). Component: what draws th
 
 | # | Slug | Tile label | Component (file) | Entries | Page order | Done |
 |---|---|---|---|---|---|---|
-| 0 | (hub) `/compendium` | - | `CompendiumPanel.jsx` landing + `CompendiumHubGrid` and `CompendiumGlobalSearch` (`compendium/CompendiumDashboard.jsx`, `compendium/CompendiumGlobalSearch.jsx`) | - | page 1 | no |
+| 0 | (hub) `/compendium` | - | `CompendiumPanel.jsx` landing + `CompendiumHubGrid` and `CompendiumGlobalSearch` (`compendium/CompendiumDashboard.jsx`, `compendium/CompendiumGlobalSearch.jsx`) | - | page 1 | BUILT, pictured; proofs wait for the join |
+| - | the sections' frame (Back, path, h1, field) | - | `CompendiumPanel.jsx` | - | with page 1 | BUILT (every section but custom) |
 | 1 | `tiers` | Tiers & Routes | `TiersTab` (`compendium/CatalogTabs.jsx`) | 15 | page 3 (THE ENTRY: `/compendium/tier-village`) | no |
 | 2 | `economy` | Economy | `EconomyTab` (CatalogTabs) | 10 | after | no |
 | 3 | `powers` | Powers | `PowerTab_` (CatalogTabs) | 32 | after | no |
