@@ -1454,3 +1454,121 @@ otherwise.
     DOORS 21; the census of line length; unit 7d's ruling; REBUILD-GUARD 5's seven; the feed lane's reader on its
     close (T-36); the engine cure's seat (T-38); a successor for ENGINE CHECK 3's unread flows; a joiner for lane A
     and SITE-DEFECTS D when lane A closes, and then the five sampled families.
+- **T-42 THE THREE PAGE SEATS ARE SEATED ON THE JOIN; THE RULINGS SINCE T-41 (written 20:08 UTC).**
+  - THE JOIN HOLDS THE WORDS AND THE GROUND. JOINER 11: (i) lane B, bb9cd097ce; (ii) the census's floor by the
+    owner's signing, d14eb96acc; (iii) the ground at a9b4c56beb, 954738e697 (the merge is 914e0a84d3). TWO REDS
+    STAND ON THE JOIN, each given to a seat: the Hall's words pin predates the words lane's ruled cut (SITE-PAGE
+    FOUNDERS re-pins it as its unit 0, proven by the pin's difference being the ruled rows and no other); the
+    mutation coverage manifest has no entry for `tests/design/siteGrammarSheet.test.js` (SITE-GROUND 3 adds it).
+    ITS NEXT UNITS, the join's sha sent after each: (a) Privacy's eight apostrophes, a commit of its own (T-41);
+    (iv) lane A at its tip; (v) SITE-DEFECTS D at 42bf27da64; (vi) DOORS 20 at 6c9855bc5. THE FIVE SAMPLED
+    FAMILIES ARE SEATED ON THE JOIN AFTER (vi).
+  - THE THREE PAGE SEATS, each by `prompts/START-SITE-PAGE.txt` on the join at 954738e697, each cutting its own
+    lane and never pushing the join.
+    SITE-PAGE ABOUT (session_019yED1Ngq2nUMhEWt94bX2U, `lane/site-page-about-2026-12-08`): About, then the
+    Roadmap page.
+    SITE-PAGE GUIDE (session_019yED1SGp22voVvbTQMxUD7, `lane/site-page-guide-2026-12-08`): the Guide; the
+    index's heading "In this guide" (RULED-2, N6) in a commit of its own, since no page prints it today.
+    SITE-PAGE FOUNDERS (session_019yED1Q7T9XPMMFnQQh8Mw6, `lane/site-page-founders-2026-12-08`): unit 0, the pin;
+    the First Hundred; then the Hall's part 0 and its PROPOSAL, where it stops for the chair's ruling.
+    What T-41 decided for each family stands in its prompt. NONE COPIES THE LEGAL PAGES' ABSENCE OF RULES (next).
+  - THE TWO LEGAL PAGES: AN ERROR OF THE CHAIR'S, CURED. SITE-GROUND 1's start file said "sections under a rule" of
+    these pages as of every page. The accepted sample of Terms draws none, and the roadmap says that on Terms and
+    Privacy the sheet carries type only. As built, Terms is 5.1 screens at 1440 against the sample's 4.1, and 7.0
+    at 390 against 6.4. RULED TO SITE-GROUND 3: on these two pages no rule is drawn between sections; sections
+    part by 28 px above a heading; paragraphs keep the grammar's 16 px; the form is one rule in a stylesheet of
+    the legal pages' own under `.sg`, and the grammar's stylesheet is unchanged; one layout commit; the measures
+    again; four new pictures. TOLD TO THE OWNER: the pictures he has show rules that are going, and he keeps the
+    ruled look by saying so. The grammar's fourth device stands for every other page.
+    ITS OTHER RULINGS: 43 characters to a line at 390 is accepted; the header strip's difference between base and
+    tip is NOT accepted on inference and is verified with the painted wrapper given one flat colour on both
+    builds; the footer's is accepted (equal digests at the same fraction of the page). ITS COMMITS SO FAR: the
+    measures 981909f003; the proof d50f557cd9 (14 page-widths, six differ, all of them the three legal addresses,
+    the text equal on all 14); the print 6cc19fa5ce (no painting, veil or wash prints).
+  - FIGURES 9's MEASURE (14fd942d7d) AND FOUR RULINGS. Table (1): the number rule empties no other kept key, one
+    apart, which unit 7a cures already. Table (2): ONE FIND, new; its particulars came by message and are in the
+    private file (part 18j). RULED: (1) table (1) is accepted. (2) GUARANTEE (V) IS WIDENED TO ITS CLASS: IN THE
+    PLAYER VIEW NOTHING IS DRAWN FROM AN OWNER-ONLY KEY. Every key the sanitizer's own test calls owner-only
+    leaves the veiled record by that one test, with no second list; the find is the first red arm; a constructed
+    witness stands for each key whose reader could print; every page that moves is one that printed an owner's
+    words. (3) A THIRD TABLE, measure only: owner-only keys that the test does not mark, each stripped alone and
+    the pages that move counted; the seed and the config stay. (4) Unit 7b: the arm's corpus gains constructed
+    rows in its own fixture, one in each shape the rule walks, with the exemption's edge held; two plants.
+  - ENGINE CHECK 4 CLOSED `AMEND` at 7855be3679: clauses (i), (iii) and (iv) STAND; (ii) and (v) are AMENDED; the
+    particulars by message. ENGINE-CURE 4 IS SEATED (session_019yED1RUBrtivDj59gj63Ls,
+    `lane/engine-cure-2026-12-06` from 37afa81694), four units, each a commit.
+    A. The re-roll says its own sentence when the server fails or the request itself fails. BUILT (the lane is at
+    1050feee45).
+    B. NO SENTENCE TELLS A PERSON TO TRY AGAIN WHEN THE SERVER HAS REFUSED THE ACCOUNT ITSELF. Its measure: two
+    refusals print "Try once more" today, and nothing is written to the town or to either save. RULED AT ITS
+    STOP, as two commits so that the owner can strike either. B1: where another device holds the account's
+    session, the device is signed out by the existing eviction and the existing banner says why; taken only on
+    the refusal's own marker and never on the status alone; no new word. One measure more: what is left of an
+    unsaved draft after that eviction, since the banner says "Your work is saved."; if the draft is lost, no word
+    changes and the case is listed for him. B2: where the account is not active, three NEW strings, his to veto,
+    old beside new on his list (wave 0): the rubric "Account not active"; the forge, "The forge needs an active
+    account, so no settlement was made."; the re-roll, "The forge needs an active account, so the settlement is
+    unchanged."
+    C. THE FORGE'S LIMIT IS COUNTED BY CALLER AND NOT BY WHAT A CALLER CHANGES AT WILL (its form by message). ONE
+    COMMIT, THE OWNER'S TO STRIKE: it changes who shares a limit.
+    D. The function's header names what the function keeps.
+    NAMED FOR THE OWNER AND NOT BUILT: a bound on the rows the two early refusals write to the cost log.
+  - DOORS 20 CLOSED `BUILT` at 6c9855bc5, ACCEPTED: one selector (`shownCustomTraditions`, in
+    `src/lib/customContentDraw.js`) and one substitution at each of eight sites; the register's rows DRAW 6 to 7
+    and DISPLAY 9 to 2. It changed nine product files where its start file said to stop at three. Accepted after
+    the fact, because one seam at each site is the right form. THE LESSON FOR A START FILE: such a stop is stated
+    as "more than one seam at a site", never as a count of files. Its sovereignty figure is the owner's signing
+    at the final tree. DOORS 21 (`lane/doors-cures-2026-12-08`, at 11dd8e6a38): units 5 and 6 are the two lint
+    cures JOINER 10 named (a test's root taken from the module's own address; a store file's two reads of one
+    flag made one), each held by its walker's name.
+  - REBUILD-GUARD 4's RE-RECORD by T-41's ruling is at fc79534cc6: the working pages hold the Compendium's entry;
+    by class, reading 856, working 5,144, control 1,115, mark 501, heading 63, shell 1, unclassed 35: 7,715 runs
+    under their floor. The door lowers one page by `lower --only <id> --record <id> --ruling "<ruling>"`.
+  - REBUILD-GUARD 5's SEVEN, RULED (wave 3's law; its brief follows these).
+    (1) A tint is judged BY ITS HUE, whatever its strength: lavender is purple, and it leaves wherever it is not
+    what is paid or the launch. The custom-content gate's box is behind a closed door: that door's debt.
+    (2) Slate STAYS on a control of the AI register and LEAVES a control that is not (Sign in, Add: the plain
+    button). The roadmap's "pink" is red as a tinted fill: Sign Out is no danger and becomes a plain action; the
+    error box is wave 8's; the danger variant's new drawing is proposed on the sample.
+    (3) A page's main action is NAMED, not found by its size: the builder brings a table of page and main action
+    for the chair's ruling. Where it is a purchase or the AI pass it wears the launch skin, and counts as in
+    meaning.
+    (4) Amber stays for WARNING ONLY, a family of its own: it is not on the roadmap's list of what leaves.
+    (5) Both added columns are kept. A drawing that is the subject's own (a diagram, a chart, a plate, a map, the
+    house mark, a header's painting) is exempt and listed by name; the rest is under the law, the sliders first.
+    (6) Gold is judged BY TOKEN and not by its angle of hue: the accent tokens are gold; the house's warm neutrals
+    (inks, hairlines, borders, the steps of parchment) carry no meaning. The builder brings the token table's
+    gold steps with their values and uses, and the chair rules which are accent. The secondary button's border
+    takes the grammar's plain-button border.
+    (7) Green is for success only: the tier chip goes to one ink; the Compendium's category inks go with wave 6's
+    sample; decoration leaves.
+  - HOW WAVES 2 AND 3 REACH THE PAGES (ruled; it refines T-41's order and reverses none of it). A page composed
+    in the grammar takes its sizes and its hues from the grammar. So for the five sampled families, and for the
+    families recomposed from the roadmap's entry alone (Account with the receipt, the sign-in family, the Library
+    and the DM Screen, the shell), the floor and the hue law arrive WITH the page's own lane and are not applied
+    to the old composition first. WHAT IS LEFT OF WAVES 2 AND 3 IS ONE SHARED CONTROLS LANE: the button's
+    variants, the pill, the page header, the badge, the account menu. Its proof cannot be "every other page equal
+    to the pixel", since every page draws those controls: it is proven by the two censuses' figures falling and
+    by the owner's look. He signs the sizes on TYPE-FLOOR 2's sample first.
+  - UNIT 7d's FORM IS RULED, five points, opened by the owner's word on stored data (T-41). Its wording stays in
+    the private file (part 18k) and goes by message, as 7d's guarantee does. One of the five is BANKED as the
+    Realm's door's debt, to be cured before that door opens. Built by a FIGURES 10 after FIGURES 9 closes (one
+    writer a branch), measure first: FEED-CURE 11's second, third and fifth tables retaken on the figures' tip.
+  - SERVER-VEIL 11 CLOSED `MEASURED` at fce3689ec: unit H's guarantee has a second home, on records the Realm has
+    advanced (the particulars by message). THE PLAN: SERVER-VEIL 10 gets the table when its turn ends and says
+    whether its cure reaches that home by one more derived form. The home arises only behind the Realm's closed
+    door, so it may be banked with that door.
+  - WORDS-BUILD A3 CLOSED `BUILT`: the landing e6ac990e7c; the Gallery aa686f9a45; the Compendium and the search
+    e956a2e8f4; the join merged 29aff29f3f; T-40's two reds cured at 62fede92ad and 3101527a53; the lane is at
+    ddcfaff3d. JOINER 11's unit (iv) takes it there.
+  - SEATED SINCE T-41, beside the above. WORDS-BUILD C4 (session_019yED1PocMLSdyoUwEhdn26,
+    `lane/words-build-c-2026-12-08` from a91e69a1f9): RULED-10's five rows, the join merged, the close.
+    OWNER-LIST B3 (session_019yED1RTct7YBEwwLb1PdzR, `lane/owner-list-b-2026-12-08` from 910840e84c): the Hall is
+    written (fa461ded18: 8 rows, 7 changed, 1 cut); the sign-in family, the legal labels and the two retired
+    addresses follow.
+  - STILL OWED: each page seat's pictures to the owner as their sha comes, and the ruling on each part 0's
+    questions and on the Hall's proposal; the five sampled families on the join after JOINER 11's unit (vi); the
+    shared controls lane and wave 3's brief; the census of line length; FIGURES 10 (unit 7d) after FIGURES 9;
+    SERVER-VEIL 10's answer on the second home; the feed lane's reader and the figures' reader (T-36); a reader
+    of the three doors' cures once DOORS 21 closes; a successor for ENGINE CHECK 3's unread flows; the rulings on
+    ENGINE CHECK 3's observation and ENGINE CHECK 5's three modules; the engine cure's join after ENGINE-CURE 4.

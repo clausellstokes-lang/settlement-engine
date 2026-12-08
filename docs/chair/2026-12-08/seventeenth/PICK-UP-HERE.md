@@ -188,7 +188,13 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | FIGURES 9 (T-41) | session_019yED1QYqt7CZnzUEYhtWzP, units 7a and 7b, `lane/figures-2026-12-05` from f1c9f785c9 |
 | TYPE-FLOOR 2 (T-41) | session_019yED1SXYYCMCsAff5DraJ3, wave 2's sample (part 1), `lane/type-floor-2026-12-08` from d5a7a2ae29 |
 | JOINER 11 (T-41) | session_019yED1NhYSeqEn3CGSxq2JY, `lane/fourth-join-2026-12-06` from 340c64f1e0: lane B, the census floor signed, the ground |
-| SITE-PAGE ABOUT, GUIDE, FOUNDERS (T-41) | to seat on the join's sha after JOINER 11's unit (iii), by `prompts/START-SITE-PAGE.txt`; lanes `lane/site-page-about-2026-12-08`, `lane/site-page-guide-2026-12-08`, `lane/site-page-founders-2026-12-08` |
+| SITE-PAGE ABOUT (T-42) | session_019yED1Ngq2nUMhEWt94bX2U, `lane/site-page-about-2026-12-08` cut from the join at 954738e697: About, then the Roadmap page |
+| SITE-PAGE GUIDE (T-42) | session_019yED1SGp22voVvbTQMxUD7, `lane/site-page-guide-2026-12-08` cut from the join at 954738e697: the Guide |
+| SITE-PAGE FOUNDERS (T-42) | session_019yED1Q7T9XPMMFnQQh8Mw6, `lane/site-page-founders-2026-12-08` cut from the join at 954738e697: the Hall's pin, the First Hundred, then the Hall's proposal and a stop for the chair's ruling |
+| ENGINE-CURE 4 (T-42) | session_019yED1RUBrtivDj59gj63Ls, `lane/engine-cure-2026-12-06` from 37afa81694: units A, B1, B2, C, D |
+| WORDS-BUILD C4 (T-42) | session_019yED1PocMLSdyoUwEhdn26, `lane/words-build-c-2026-12-08` from a91e69a1f9 |
+| OWNER-LIST B3 (T-42) | session_019yED1RTct7YBEwwLb1PdzR, `lane/owner-list-b-2026-12-08` from 910840e84c |
+| THE FIVE SAMPLED FAMILIES (T-42) | to seat on the join after JOINER 11's unit (vi), by `prompts/START-SITE-PAGE.txt` with each sample's folder: Pricing, the Compendium, Create, the Gallery with a public frame, the landing; lanes `lane/site-page-<family>-2026-12-08` |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -300,6 +306,13 @@ the owner's deploy order.
 9. NAMED FOR HIM, NOT BUILT (T-41): the Roadmap page's dated list of what shipped (no true entry before the
    launch); a date under the Guide's title (nothing in the build writes one). Eight straight apostrophes on
    Privacy and one on Terms become curly: typography, his to strike.
+10. HIS TO STRIKE, EACH A COMMIT OF ITS OWN (T-42): the forge's limit counted by caller (ENGINE-CURE 4's unit C: it
+   changes who shares a limit); a device whose session another device holds is signed out when it forges, with
+   the banner's existing sentence (B1); three new strings for an account that is not active (B2, on his list old
+   beside new); no rule between the sections of Terms and Privacy (he has the pictures WITH the rules and is
+   owed the four without).
+11. NAMED FOR HIM, NOT BUILT (T-42): a bound on the rows that two early refusals of the forge write to the cost
+   log. ONE MATTER UNDER RULE 13 is in the private file (part 18j) and is told to him in chat.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
