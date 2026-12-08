@@ -14,7 +14,8 @@
  * and the network a fetch this file controls:
  *   (a) a failure that had a sentence of its own says it, as before;
  *   (b) a refusal for size says its own sentence (the general advice to try again is false);
- *   (c) any other failure says the re-roll's general failure;
+ *   (c) any other failure says the re-roll's general failure, a server failure and a thrown
+ *       fetch among them (ENGINE-CURE 4, unit A: those said the generation's sentence);
  *   and in each, the store's promise settles (nothing goes on unhandled) with a refusal envelope;
  *   (d) in every case nothing is written to the town, the in-memory save or the durable save.
  */
@@ -48,9 +49,19 @@ const unreadable = (status) => async () => ({
 const SAID_BEFORE = [
   ['429', reply(429, { error: 'rate_limited' }), 'ENGINE_RATE_LIMITED'],
   ['409 retired', reply(409, { error: 'engine_version_retired', engineVersion: 'z' }), 'ENGINE_VERSION_RETIRED'],
-  ['503', reply(503, { error: 'unavailable' }), 'ENGINE_UNAVAILABLE'],
-  ['500, not JSON', unreadable(500), 'ENGINE_UNAVAILABLE'],
-  ['a thrown fetch', async () => { throw new TypeError('Failed to fetch'); }, 'ENGINE_UNAVAILABLE'],
+];
+/**
+ * (c) A SERVER FAILURE AND A THROWN FETCH (ENGINE-CURE 4, unit A; ENGINE CHECK 2 against T-3's
+ * clause (c)): the transport types both as the service not reached, whose sentence is the
+ * GENERATION's ("no settlement was made"). A re-roll has no sentence of its own for them, so
+ * each says the re-roll's general failure, never the generation's.
+ */
+const SERVER_FAILURE = [
+  ['503', reply(503, { error: 'unavailable' })],
+  ['500, not JSON', unreadable(500)],
+];
+const THROWN_FETCH = [
+  ['a thrown fetch', async () => { throw new TypeError('Failed to fetch'); }],
 ];
 /** (b) the refusals for size: the function's own 413, and a 413 the platform answers without JSON. */
 const SIZE = [
@@ -188,8 +199,28 @@ describe('a section re-roll through the engine service never fails in silence', 
     }
   }, 120_000);
 
+  /** (c) for a server failure or a thrown fetch: the general failure, never the generation's sentence. */
+  async function saysTheRerollsGeneralFailure(section, cases) {
+    for (const [label, fetchImpl] of cases) {
+      const { run, said } = await saysAndSettles(label, section, fetchImpl, 'REROLL_FAILED');
+      // anchored: `said` is proven above to carry the general sentence; neither the generation's
+      // sentence nor the size one may ride with it.
+      expect(said, `${section} ${label}`).not.toContain(t('refusals.engineUnavailable.body'));
+      expect(said, `${section} ${label}`).not.toContain(t('refusals.rerollTooLarge.body'));
+      expect(run.value.before?.code, `${section} ${label}: the envelope's code`).toBe('engine_unavailable');
+    }
+  }
+  it('(c) npcs: a server failure says the re-roll\'s general failure, never the generation\'s sentence', () =>
+    saysTheRerollsGeneralFailure('npcs', SERVER_FAILURE), 120_000);
+  it('(c) npcs: a thrown fetch says the re-roll\'s general failure, never the generation\'s sentence', () =>
+    saysTheRerollsGeneralFailure('npcs', THROWN_FETCH), 120_000);
+  it('(c) history: a server failure says the re-roll\'s general failure, never the generation\'s sentence', () =>
+    saysTheRerollsGeneralFailure('history', SERVER_FAILURE), 120_000);
+  it('(c) history: a thrown fetch says the re-roll\'s general failure, never the generation\'s sentence', () =>
+    saysTheRerollsGeneralFailure('history', THROWN_FETCH), 120_000);
+
   it('(d) in every case nothing is written to the town, the in-memory save or the durable save', async () => {
-    const every = [...SAID_BEFORE, ...SIZE, ...OTHER];
+    const every = [...SAID_BEFORE, ...SERVER_FAILURE, ...THROWN_FETCH, ...SIZE, ...OTHER];
     for (const section of SECTIONS) {
       for (const [label, fetchImpl] of every) {
         const run = await rerollThroughStore(section, fetchImpl);

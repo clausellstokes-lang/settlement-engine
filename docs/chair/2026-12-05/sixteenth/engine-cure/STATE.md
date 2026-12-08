@@ -417,3 +417,65 @@ bundle): 4 of 4 red here AND 4 of 4 red on the base worktree at 88d7ad9af4, befo
 stale committed bundle W-138 records (G2), not this lane's; no bundle rebuilt. eslint on the changed files clean.
 
 ENGINE-CURE 3 BUILT (parts 1 to 4; the closing sha is this commit's, named in the message to the chair).
+
+## ENGINE-CURE 4 — seat started
+
+- Seat: ENGINE-CURE 4, a builder of the seventeenth chair (session_019yED1SKqbHW8cJMgVvEVp3). Units A to D by its
+  seating message; the lane's rules, reading list and part 2 (the gates) from `START-ENGINE-CURE-3.txt` on
+  `lane/chair-2026-11-08` (its part 1 is built and is not built again).
+- `git rev-parse HEAD` at the start: 37afa816946c2acf5f6a978b56c0424a21269a08. Hour: 2026-12-08T19:50Z (date -u).
+- Plants number on from E-27: E-28 onward, in `tools/plants-ec4.mjs` (command in its header).
+
+## ENGINE-CURE 4 — UNIT A: A SERVER FAILURE AND A THROWN FETCH SAY THE RE-ROLL'S GENERAL FAILURE
+
+The defect (ENGINE CHECK 2, against T-3's clause (c)): on a section re-roll through the service, a server failure
+and a thrown fetch said the GENERATION's sentence (`engineUnavailable`: "no settlement was made"), not the
+re-roll's general failure. Nothing was written and nothing was silent; the sentence was the wrong one.
+THE GUARANTEE (BUILT): every failure of a re-roll that has no sentence of its own says `rerollFailed`, the
+sentence ENGINE-CURE 3's part 1 uses. NO NEW WORD.
+
+### The measure (CONFIRMED, `tools/rerollFailures.measure.mjs`, the real store, a fetch the tool controls)
+| Failure | Base 37afa81694: said | Tip: said | Both sections; town / in-memory save / durable save |
+|---|---|---|---|
+| 413 (with and without JSON) | rerollTooLarge | rerollTooLarge | settles; unwritten |
+| 400, 401 | rerollFailed | rerollFailed | settles; unwritten |
+| 503; 500 with no JSON | **engineUnavailable** | rerollFailed | settles; unwritten |
+| a thrown fetch | **engineUnavailable** | rerollFailed | settles; unwritten |
+| 200 not JSON; 200 no parts; 200 parts empty | rerollFailed | rerollFailed | settles; unwritten |
+| 429; 409 retired | engineRateLimited; engineVersionRetired | the same | settles; unwritten |
+| LOCAL, the pass throws (switch off) | nothing; rejects | the same (not this lane) | unwritten |
+| LOCAL success (control) | | | all three written |
+
+### Where, and what (BUILT)
+`src/lib/engineRefusal.js :: sectionRerollRefusalOf`, which the lane's one catch
+(`settlementRegenAction.js :: remoteRegenPartsSaid`) calls for every failure, and which nothing else calls. A
+reason of the one map that is the generation's account (`GENERATION_ONLY_REASONS`: `engineUnavailable`) is no
+longer the re-roll's own; the failure falls to `rerollFailed`. The envelope keeps the transport's code
+(`engine_unavailable`). The generation lane, the hero and `engineRefusalOf` are unchanged. The list the lane
+clears on a served re-roll keeps `engineUnavailable` (a stale one is cleared as before).
+
+### Proofs (CONFIRMED) — `tests/lib/engineRemoteRegenSectionSaid.test.js`
+| Arm | Base 37afa81694 | Tip | Plant |
+|---|---|---|---|
+| (c) npcs: a server failure (503; 500 not JSON) says the re-roll's general failure, never the generation's sentence | red (said engineUnavailable) | green | E-28 |
+| (c) npcs: a thrown fetch, the same | red | green | E-28 |
+| (c) history: a server failure, the same | red | green | E-28 |
+| (c) history: a thrown fetch, the same | red | green | E-28 |
+| (d) nothing written: the three cases added to its list | green | green | |
+E-28 (`tools/plants-ec4.mjs`): the generation-only check dropped; reds the four arms above; restored, sha256 equal.
+ARMS MOVED, NOT LOOSENED: arm (a)'s list lost 503, 500-not-JSON and the thrown fetch (they asserted the defect;
+each is now in the arms above with the opposite expectation, anchored against the generation's body);
+`tests/lib/engineRemoteRegenSection.test.js`, "a remote failure is refused typed…": the 503 row expected
+`engineUnavailable`, now `rerollFailed` (red at the base, green at the tip; the 429 row unchanged).
+
+### Gates (CONFIRMED, by name)
+My two test files 17 of 17. The files naming `engineRefusal` (`tests/lib/engineRefusal.test.js`,
+`tests/components/refusalNotice.test.jsx`) with `tests/lint/refusalNoticeCoverage.walker.test.js` and the three
+`tests/components/refusal*` files: 6 files, 59 passed. Every `tests/lib/engineRemote*` file and every test naming
+`settlementRegenAction` or `regenSection(`: 23 files, 228 passed, 14 skipped. eslint on the changed files clean.
+No test file added (the anchor and sovereignty walkers are not moved by this unit).
+
+### The words (no new word): what a person reads differently
+A re-roll that fails because the server faltered or the connection dropped now reads "Reroll failed / The forge
+could not reroll that section, so the settlement is unchanged. Try once more." It read "Forge unreachable / The
+forge could not be reached, so no settlement was made. Check your connection, then forge again."

@@ -67,13 +67,24 @@ export function engineRefusalOf(error) {
 export const ENGINE_REFUSAL_REASONS = Object.freeze([...new Set(Object.values(ENGINE_CODE_REASONS))]);
 
 /**
+ * The reasons of the one map above that are the GENERATION's sentence and not a re-roll's
+ * (ENGINE-CURE 4, unit A; ENGINE CHECK 2 against T-3's clause (c)): the service not reached
+ * (a server failure, a thrown fetch, no service configured) says "no settlement was made",
+ * which is the generation's account. A re-roll has no sentence of its own for it, so it says
+ * the re-roll's general failure.
+ * @type {ReadonlySet<string>}
+ */
+const GENERATION_ONLY_REASONS = new Set([REFUSAL_REASONS.ENGINE_UNAVAILABLE]);
+
+/**
  * THE SECTION RE-ROLL SAYS EVERY FAILURE (ENGINE-CURE 3; the chair's T-3). The refusal record a
  * failed re-roll through the engine service is said as, and never null:
- *   - a failure with a sentence of its own says it (`engineRefusalOf`, the one map above);
+ *   - a failure with a sentence of its own says it (`engineRefusalOf`, the one map above),
+ *     unless that sentence is the generation's (`GENERATION_ONLY_REASONS`);
  *   - a refusal for size (`engine_refused` with HTTP 413, whatever its body) says
  *     REROLL_TOO_LARGE, because the general advice to try again is false for it;
- *   - any other failure (another refusal, a reply that cannot be read, no code at all) says
- *     REROLL_FAILED.
+ *   - any other failure (another refusal, a reply that cannot be read, the service not
+ *     reached, no code at all) says REROLL_FAILED.
  * Kept apart from `engineRefusalOf` on purpose: the size sentence speaks of a re-roll, and the
  * generation lane and the hero read that map.
  * @param {unknown} error the rejection
@@ -81,7 +92,7 @@ export const ENGINE_REFUSAL_REASONS = Object.freeze([...new Set(Object.values(EN
  */
 export function sectionRerollRefusalOf(error) {
   const own = engineRefusalOf(error);
-  if (own) return own;
+  if (own && !GENERATION_ONLY_REASONS.has(own.reason)) return own;
   const err = /** @type {{ code?: unknown, status?: unknown }|null|undefined} */ (error);
   if (err?.code === 'engine_refused' && err?.status === 413) {
     return { reason: REFUSAL_REASONS.REROLL_TOO_LARGE, vars: null };
@@ -89,7 +100,11 @@ export function sectionRerollRefusalOf(error) {
   return { reason: REFUSAL_REASONS.REROLL_FAILED, vars: null };
 }
 
-/** Every reason a section re-roll through the service may be said as. @type {ReadonlyArray<string>} */
+/**
+ * Every reason the re-roll's lane clears on a served re-roll (remote-path FU-2): the reasons a
+ * re-roll through the service may be said as, with the generation's unreachable sentence kept
+ * among them as before, so a stale one is cleared as it was. @type {ReadonlyArray<string>}
+ */
 export const SECTION_REROLL_REFUSAL_REASONS = Object.freeze([
   ...ENGINE_REFUSAL_REASONS, REFUSAL_REASONS.REROLL_TOO_LARGE, REFUSAL_REASONS.REROLL_FAILED,
 ]);

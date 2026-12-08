@@ -183,9 +183,10 @@ describe('the lifted action commits the same world through either transport', ()
         .resolves.toMatchObject({ ok: false, before: { code } });
       expect(JSON.stringify(store.getState().settlement)).toBe(JSON.stringify(world));
     }
-    // remote-path R3: a limit and an unreachable service are RECORDED as their own reasons, so
-    // the dossier's notice says which (the reroll used to say nothing at all).
-    for (const [status, reason] of [[429, 'engineRateLimited'], [503, 'engineUnavailable']]) {
+    // remote-path R3: a limit is RECORDED as its own reason, so the dossier's notice says which
+    // (the reroll used to say nothing at all). A server failure is recorded as the re-roll's
+    // general failure (ENGINE-CURE 4, unit A): the unreachable sentence is the generation's.
+    for (const [status, reason] of [[429, 'engineRateLimited'], [503, 'rerollFailed']]) {
       const store = storeHolding(world);
       const impl = async () => ({ ok: false, status, json: async () => ({ error: 'x' }) });
       await regenSectionAction(store.setState, store.getState, 'history', { remote: true, remoteOptions: remoteOpts(impl) })
