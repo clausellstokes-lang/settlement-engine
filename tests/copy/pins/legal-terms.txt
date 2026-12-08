@@ -7,7 +7,7 @@ SettlementForge is a tool for game masters that generates tabletop-RPG settlemen
 Your account
 You can generate settlements without an account. Saving them requires one, and so do some other features. When you register, you confirm your email address and may set recovery questions. You are responsible for keeping your login and recovery answers secure and for activity under your account. Tell us promptly if you believe your account has been accessed without your permission.
 Communications from SettlementForge
-We may place service communications in the Messages section of your account and send them to your account email when they concern security, policy changes, moderation, billing, or the operation of your account. These are not marketing messages. Product announcements always appear in Account Messages and are emailed only when you have explicitly opted in to Product updates; announcement email includes an unsubscribe path. We do not track email opens.
+We may place service communications in the Messages section of your account and send them to your account email when they concern security, policy changes, moderation, billing, or the operation of your account. These are not marketing messages. Product announcements always appear in Account Messages and are emailed only when you have explicitly opted in to Product updates; announcement email includes an unsubscribe path. We do not track opens of these emails.
 Acceptable use
 Please do not:
 Use the service to break the law or infringe someone else’s rights.

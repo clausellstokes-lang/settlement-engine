@@ -24,7 +24,7 @@ const PAGES = [
   // Re-pinned with RULED-5's sentences (Terms T2, T4, L1, L5; Privacy P6, P12, L7h), in the
   // same commit as the words (COMMON-WORDS-BUILD point 7). Before: Terms 5167421c…ce48,
   // Privacy 22b8bb90…d834.
-  ['Terms', TermsPage, '9fcb169a76683ffee8a95e362eaa7313d5d710a19d5a60acf6094107449843bc'],
+  ['Terms', TermsPage, 'c2851136e4dc1ad6fe0c87ea5eae25d048053126bac02b79d8b7f3888481ba53'],
   ['Privacy', PrivacyPage, 'e1740cab968aad54a84b07797873ed9b49998dcb37597950fd10f0a8722ef22e'],
 ];
 

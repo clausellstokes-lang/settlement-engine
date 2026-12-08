@@ -72,7 +72,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           These are not marketing messages. Product announcements always appear in
           Account Messages and are emailed only when you have explicitly opted in
           to Product updates; announcement email includes an unsubscribe path.
-          We do not track email opens.
+          We do not track opens of these emails.
         </LegalP>
       </LegalSection>
 
