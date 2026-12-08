@@ -364,3 +364,96 @@ LEFT, 10 reds, each with its cure:
    Before any push, revert the patch from the tree (`git apply -R`): the push hook gates the working tree.
 
 SITE-PAGE PRICING 3 STOP <(b), pins: 9 of 19 cured in the patch, 10 left>
+
+
+# SITE-PAGE PRICING 4
+
+HEAD at start: `e014024dea1bcb7de7e813d3033e4313e6d35c32` (SITE-PAGE PRICING 3's STOP). The lane's one writer.
+
+## THE CHAIR'S RULINGS THIS SEAT WAS SEATED WITH (2026-12-08; they bind this lane)
+
+- The rulings of 3(a) stand (taglines under each plan's name; the five kept lines, no new word; no ladder row added;
+  "Narrative credits every month" composed by the page from the pricing configuration, the card line going in the same commit).
+- `publicChromeFloor.census`: THE RE-POINT IS ACCEPTED. The prose arm reads the page's own stylesheet: no size declared
+  there is under the phone's prose floor. Its guarantee sentence stays word for word; its anchor against a vacuous pass is
+  the count of size declarations it judges, pinned as a floor at the stylesheet's actual count; a plant proves it live.
+- A pin that guards a selling door, a lock, a launch state or a premium gate keeps its guarantee word for word and is only
+  re-pointed. A reader seat reads every re-cast before this lane joins: the table below.
+
+## (A) THE TEN REDS LEFT: CURED (2026-12-08T21:49Z), with the patch applied in the working tree
+
+The pin list (part 0 (d)'s 32 files, `pricingGround`, `siteGrammarSheet`): 34 files, 362 passed, 2 skipped, 0 failed
+(CONFIRMED, `gate-tail`, exit 0; the 10 red at the seat's start, CONFIRMED by the same run before the cures).
+One product change in the cure: `src/styles/pricingPage.css` drops `.sg .pr-plans .sg-group th { font-size: 12px; }` (phone
+media query): the grammar's own rule (`siteGrammar.css` section 4, the same 600 px query, the more specific selector
+`.sg .sg-table .sg-group th`) already sets those group heads to 12 px, so the computed size is unchanged (INFERRED from the
+cascade; the 390 picture of (B) is the check). The sheet then declares 10 sizes, none under 14 px.
+
+Door sites (`tests/components/doorSites.walker.test.js`): GREEN before and after. Its count: 47 rows over 36 files in the
+four tables, BEFORE AND AFTER (CONFIRMED, a scratch count over `tests/helpers/doorSites/*.js`); the three Pricing files ask
+the registry at the base and at the tip (base/tip `doorClosed(`/mark sites: PricingPage 3/2, PricingBands 4/5,
+PricingTierCards 2/2). The selling table's three Pricing rows keep their doors and cure; their `what` words are re-said for
+the plan table (PricingTierCards: the pitch lines under each name and the kept lines; PricingBands: the ladder rows, the
+service line, the task menu; PricingPage: the subtitle alone, its service line moved to PricingBands).
+
+Added for the new test file: `scripts/mutation-coverage-manifest.json` row `tests/design/pricingGround.test.jsx` (rationale,
+four plants executed: below). `tests/lint/mutationCoverageManifest.test.js`: its one red is the base's (`siteGrammarSheet`'s
+totality, named in part 0 as not this lane's); NOT cured here, so as not to write a row another lane may write: its pricing
+arm's two plants are recorded below for whoever does.
+The anchor walker (`negativeAssertionAnchor.walker`): this lane's new negative assertions carry `anchored:` markers; its one
+red is the base's (`tests/build/washOutlines.test.js` lines 78, 79, red at the base, CONFIRMED in a scratch worktree of
+`e014024de`). The sovereignty walker (`sovereigntyLightingContract.walker`): red at the base (estate 4165 against the
+pinned 3996); at the tip 4166 (+1: `tests/design/pricingGround.test.jsx`). NOT this lane's to re-pin (a census figure that
+rises: named for the owner, below). `sovereigntyKindPools.walker`: green.
+
+## FOR THE READER SEAT: EVERY RE-CAST PIN (SITE-PAGE PRICING 3's nine and this seat's), one row each
+
+Plants: each by a harness (`plants.py`, the seat's scratchpad) that asserts its anchor occurs once in the product file,
+runs the pin by name, restores the file and checks its sha1 equal before and after (all 25: "restored=same", CONFIRMED).
+
+| # | File | Guarantee sentence (unchanged unless said) | Old pointer | New pointer | Figure moved | Plant that shows it live |
+|---|---|---|---|---|---|---|
+| 1 | `tests/components/sellingDoors.test.jsx` row 33/35 | door closed: every closed bullet and pitch line wears the mark; the open ones do not | `TierCard` (cartographer) | `PlanTagline` + `PlanLines` (cartographer) | marked lines default 3 -> 1, variant 6 -> 4 (the others are now ladder rows, marked there: row 3) | `<LineMark>` removed from `PlanLines`: red |
+| 2 | same, row 33/35 open | doors opened by the double: no mark, every line as it reads | `TierCard` | the same as row 1 | none | the mark's closed-door check removed (`UnderDevelopmentMark.jsx`): 5 open arms red |
+| 3 | same, rows 37/38 | door closed: the three rows and the two tasks wear the mark | every `tr` of the comparison | every `tr` but `tr.pr-note` (the moved service line) | rows marked 3 -> 3 | the ladder row's mark removed (`PricingBands.jsx`): red |
+| 4 | `tests/components/sellingDoorsPricingPage.test.jsx` row 36 (both arms) | the Realm's door closed: each line ends with the two words / open: no mark | `p` | `p, tr.pr-note td` | none | the service line's mark removed: the closed arm red |
+| 5 | `tests/components/launchLock.pricing.test.jsx` | the entitlement ladder marks its priced cells and only its priced cells | every `td` of the section | `tr:not(.pr-price-row):not(.pr-act-row):not(.pr-lines):not(.pr-note) td` | priced cells 1 -> 1 (the bundle) | the ladder cell's pill removed: red (and row 9's OTHER_HOSTS red) |
+| 6 | `tests/components/buttonLaunchSkin.test.jsx` | a locked credit-pack tile gives its parchment inks to the skin (the price shimmers, the rest is gold) | `PackTile`'s `pack-price` / `pack-per-credit` spans | `PackRow`'s buy button: its own text IS the price | NOTE FOR THE READER (SITE-PAGE PRICING 3's): the per-credit figure has LEFT the control (it is the row's "each" cell), so "the rest is gold" now covers the pill alone | the price wrapped in a `<span>`: red |
+| 7 | `tests/components/invitationOnlyTiers.census.test.jsx` | every admitted reader really filters, and the way its row says | TEST UNCHANGED | cured in the product: a comment's `components/founders/*` opened a block comment for the census's stripper | none | the `/*` restored in the comment: red |
+| 8 | `tests/design/deepCraftKillList.test.js` tintedCallouts | a ceiling that may only fall | 160 | 157 | A FALL: base 160, tip 157, -3 | one `SLATE_BG` added in `PricingTierCards.jsx`: red (`count <= 157`) |
+| 9 | `tests/lint/launchPillHostWrap.walker.test.js` (2 arms) | WRAPS is exact: a new wrapping host or a lost wrap both red / OTHER_HOSTS is exact | WRAPS `PricingTierCards` 2 (TierCard Subscribe, PackTile); OTHER_HOSTS `PricingBands` 2 (two ladder cells) | WRAPS `PricingBands` 1 (`PlanButton`), `PricingTierCards` 1 (`PackRow`); OTHER_HOSTS `PricingBands` 1 (one `valueCell` site, rendered per column) | WRAPS sites 2 -> 2; OTHER_HOSTS sites 2 -> 1 (a fall; still two cells on the page) | `flexWrap` removed from `PlanButton`: red; from `PackRow`: red |
+| 10 | `tests/lint/premiumGateSingleSource.test.js` | the census equals the set of src files spelling a raw premium comparison | EXEMPTIONS holds `PricingTierCards.jsx` | the row struck (its `tier.key === 'founder'` left with the cards) | EXEMPTIONS 34 -> 33 (a fall) | `k === 'founder'` added to `PricingTierCards.jsx`: red |
+| 11 | `tests/components/publicChromeFloor.census.test.js` roster baselines | the roster baselines are exact in both directions | PricingPage 0/2/0, PricingBands 2/2/0, PricingTierCards 3/1/0 (chrome/prose/ruled) | 0/0/0 each | A FALL (named for the owner) | a bare 12 px paragraph size written into `PricingBands.jsx`: red |
+| 12 | same, the prose floor | THE PROSE FLOOR: every prose-shaped size on a rostered surface passes through proseFontSize (WORD FOR WORD) | the JSX of the three files; anchor ">= 20 judged" | ALSO `src/styles/pricingPage.css` (`PROSE_FLOOR_STYLESHEETS`): every `font-size` there a px figure >= 14; anchor: >= 10 declarations judged (its actual count) | judged in JSX 24 -> 0; stylesheet 10 | 14 px -> 12 px on `.pr-per`: red; a declaration removed (9 < 10): red; a size in rem: red |
+| 13 | same, prose-floor roster | the prose-floor roster baselines are exact in both directions | 9, 12, 3 floored | 0, 0, 0 | A FALL (named for the owner) | as row 11 |
+| 14 | `tests/ui/pricingPageBands.test.jsx` ladder walker | every ruled entitlement row renders in the table | every ladder row | every row but the product's `LADDER_ROWS_NOT_PRINTED`, pinned `['same-engine']` (the sample's ruling 5); its label absent, the engine sentence present | rows walked 9 -> 8 | `surveyor-stages` added to the skip list: red |
+| 15 | same, Surveyor | the comparison table says where Surveyor went | the table's note (`band4.surveyorNote`) | the ladder's `surveyor-stages` row ("per task") in the table, the note absent (cut by the chair's Q1), the Surveyor section following the table | none | the skip list plant: red; the note printed again: red |
+| 16 | same, CTA | tier-row cards: the CTA is last and the spare height sits directly above it, never mid-card | each card's last child | the action row directly after the prices row; each plan's button alone in its cell | none | a `<span>` beside `PlanButton`: red |
+| 17 | `tests/ui/pricingPageVariant.test.jsx` flag OFF | flag OFF renders the default tier framing under the unified subtitle | "unlimited saves" (a default card bullet; now the ladder's cell under both flags) | the default line "Campaigns: link settlements into one living world" present, the variant's "A chronicle that writes itself" absent | none | `PlanLines` forced to the variant: red |
+| 18 | `tests/design/pricingGround.test.jsx` (new, red first) | the four arms (root, own look, ids, ruled tables) | (new) | (new) | (red 4 of 4 at the base) | a reading sheet: red; an inline corner: red; `task-menu` renamed: red; the plan table without `sg-table`: red |
+| 19 | `tests/design/siteGrammarSheet.test.js` pricing arm (new) | every rule is under .sg and breaks none of the grammar's laws | (new) | (new) | none | a rule outside `.sg`: red; a `box-shadow` under `.sg`: red |
+
+Old beside new for the owner (a fall at the final tree, ruling 4): the prose-floor roster's floored lines 9, 12 and 3 are 0,
+0 and 0; the prose arm now judges the page's stylesheet (10 declarations, none under 14 px).
+
+## (B) THE LANDING (2026-12-08T21:55Z)
+
+`66d543bcf` the layout (product files, the wash, `pricingGround`, `siteGrammarSheet`'s pricing arm, the kill-list ceiling
+160 -> 157, the manifest row); `a5af67628` the nineteen re-casts (the reader table above) and the selling table's words.
+`wip-L.patch` is landed and removed in this STATE commit (`git show e014024de:docs/chair/2026-12-08/seventeenth/site-pages/pricing/wip-L.patch` keeps it).
+Gates before the commits (the tree equal to the two commits): the pin list 34 files green; `mutationCoverageManifest` red on
+the base's row only; `negativeAssertionAnchor` red on the base's `washOutlines` only; `npm run lint` 0 errors (41 warnings),
+`typecheck:ratchet` and `typecheck:domain:strict` exit 0 (CONFIRMED, `gate-tail`). Long dashes on the lines this lane adds: 0
+(the patch's 11 new comment lines re-said with a hyphen; carried lines of the repository untouched).
+
+## FOR THE OWNER'S SIGNING (old beside new; this seat signs nothing)
+
+- `sovereigntyLightingContract.walker`, the estate's file count: pinned 3996; the base 4165 (red there, not this lane's);
+  the tip 4166 (+1, `tests/design/pricingGround.test.jsx`, the page's red-first arm).
+
+## FOR THE OWNER (falls, at the final tree)
+
+- The public floor's census: the prose-floor roster's floored lines 9, 12 and 3 (PricingPage, PricingBands,
+  PricingTierCards) are 0, 0 and 0; its chrome roster's Pricing rows 0/2/0, 2/2/0, 3/1/0 are 0/0/0; the prose arm now
+  also reads `src/styles/pricingPage.css` (10 size declarations, none under the 14 px phone prose floor).
+- The premium census's exemptions 34 -> 33; the launch pill's other hosts in PricingBands 2 -> 1 source site.
