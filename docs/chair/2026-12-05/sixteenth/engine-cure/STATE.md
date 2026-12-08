@@ -310,6 +310,19 @@ the changed files: clean.
   (`tests/lib/engineRemoteRegenSectionSaid.test.js`); the lighting walker's test-file count moves by one more.
   The moved arm's title changed (above).
 
+## ENGINE-CURE 3 — PART 2: THE LANE'S OWN GATES (ENGINE-CURE 2's part E, as T-2 cuts it)
+
+Each through `sh scripts/gate-tail.sh`, each to its own log, at 4988fdcd62 (part 1's commit). CONFIRMED.
+| # | Gate | Result |
+|---|---|---|
+| 1 | `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`, then `tests/lint/ledgerCitationIntegrity.test.js` | green, 10 of 10 |
+| 2 | `tests/edgeFunctions` whole | 36 files green, 5 red (11 tests of 957): `aiCharterBundle.freshness`, `aiGroundingBundle.freshness`, `aiOutputSchemaBundle.freshness`, `intentAtlasBundle.freshness`, `edgeSharedBundleReproducibility`. Every one is on the reader's committed-bundle list (the same five ENGINE-CURE 1 named); not this lane's. No bundle rebuilt (W-138). |
+| 3 | `npm run validate:edge` | green (82 files; 45 test suites env-scope clean) |
+| 4 | `tests/build/engineGenerate*` (5), `tests/lib/engineRemote*` (6, this seat's file among them), `tests/lib/engineRefusal.test.js` | green, 12 files, 74 tests |
+| 5 | THE DENO ARMS: `supabase/functions/engine-generate/index.test.ts` with CI's own permissions (`deno task test:edge` = `deno test --allow-env --allow-net --no-check --frozen`), by a `deno` from the npm package `deno` installed in scratch OUTSIDE the repository (deno 2.9.6; CI's job asks `v2.x`); the committed `vendor/` served every import (`--frozen`, nothing fetched); no file of the repository changed | green, 35 passed, 0 failed. EXECUTED for the first time: ENGINE-CURE 2's five new arms (COST LOG: "a refused call writes at most one row per limiter key per limiter window…", "a limiter that errors answers 429…"; BODY: the three content-length arms) and its amended "rate: an anonymous IP gets 6 a minute, the 7th is 429 rate_limited"; ENGINE-CURE 1's four `rate:` arms and its DERIVE/REGEN rest arm too. |
+NOT run here (the joiner's, by T-2): `tests/security` whole and `tests/lint` whole.
+
 ### Log
 - 2026-12-08 15:55 UTC: seat started at 88d7ad9af4.
-- 2026-12-08 16:08 UTC: part 1 measured, built, proven; committed by explicit paths. NEXT: part 2 (the gates).
+- 2026-12-08 16:08 UTC: part 1 measured, built, proven; committed (4988fdcd62) and pushed (the hook green).
+- 2026-12-08 16:12 UTC: part 2's five gates run (table above). NEXT: part 3 (the cost of one call; a measure).
