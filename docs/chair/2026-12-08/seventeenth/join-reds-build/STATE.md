@@ -97,6 +97,10 @@ on `/terms`).
   are never washed): re-point the case's page off a washed view, the guarantee word for word; or (ii) a defect of the wash: on the five
   reading pages any fixed layer mounted inside `<main>` (not portaled) paints under the pinned footer and header; the cure is in
   SITE-GROUND's `siteWash.css`, a ruled file of another lane. The case stays red here.
+- **RULED BY THE CHAIR (22:47Z): option (ii). LAID AS DEFECT OF THE WASH, sent to the chair, the cure on the ground's lane** (SITE-GROUND
+  6, `lane/site-ground-2026-12-08`, seated with this case as its red; Create's forms are to take the wash with the real reveal). The
+  case is NOT re-pointed: word for word, red on the join until the ground's cure lands. The five re-pointed locators and plant G2 are
+  ACCEPTED (a reader seat reads them). Group (3)'s figures go to the owner whole at the final tree.
 
 ## GROUP (3): `tests/build/vendorPdfLazy` 4 red, `tests/build/generationWorkerLazy` 1 red
 
@@ -184,7 +188,7 @@ here; the row for the owner, old beside new:
 |---|---|---|---|---|
 | `tests/build/landingFixtureForgeRoad` | (a), (b) | "the home page's sample town is the town the button forges, compared whole" | 7a0b0c124 (DOORS-DRAW) CONFIRMED | the SCRIPT's fault (stale; the store's vanilla stamp is ruled): CURED at 63c57df15; fixture not made again |
 | `e2e/pinned-footer` | 195 x3, 426, 492, 559 | "the pinned footer's geometry, in a real layout engine" | fbb6dbad8 (SITE-DEFECTS B, P13) CONFIRMED | the TEST'S POINTING: five locators `button` -> `a[href]`, at 057d844dc; plant G2 |
-| `e2e/pinned-footer` | 643 (now 647): the reveal covers the phone footer | the same | a9b4c56be (SITE-GROUND 2 part 3, the wash) CONFIRMED | read on its own: SENT TO THE CHAIR (the probe's page, or the wash's `isolation: isolate`); still red |
+| `e2e/pinned-footer` | 643 (now 647): the reveal covers the phone footer | the same | a9b4c56be (SITE-GROUND 2 part 3, the wash) CONFIRMED | DEFECT OF THE WASH (the chair's ruling, 22:47Z, option (ii)), sent to the chair; the cure on the ground's lane (SITE-GROUND 6, `lane/site-ground-2026-12-08`); the case word for word, still red on the join |
 | `tests/build/vendorPdfLazy` | engine chunk; closure raw, gzip, Brotli | "first-paint lazy verification": the heavy chunks stay out of the entry's closure | 60075eaf5 (point 77, NAMES) CONFIRMED | FIGURE: 909,927 -> 939,443; 1,175,492 -> 1,221,934; 373,999 -> 390,915; 313,994 -> 327,741; nothing re-recorded |
 | `tests/build/generationWorkerLazy` | the worker under its ceiling | "the contract of the generation transport's lazy boundary" | 60075eaf5 (point 77) CONFIRMED | FIGURE: 2,579,708 -> 2,766,090; nothing re-recorded |
 | `tests/property/dossierProseManifest` | the drift arm | "an instrument that notices when composed prose moves" | 60075eaf5 (point 77) CONFIRMED | FIGURE: 1,050 rows moved; the signed door is the dossier's: SENT TO THE CHAIR |
@@ -193,7 +197,8 @@ here; the row for the owner, old beside new:
 | `e2e/regional-causality` | 4 `[mobile-safari]` | named only | no WebKit here | not a red of the tree |
 
 **JOIN-REDS 4 BUILT 057d844dc** (the cures: 63c57df15 group (1), 057d844dc group (2); groups (3) and (4) figures, nothing re-recorded;
-two cases sent to the chair: the reveal probe on a washed page, and the dossier manifest's record).
+two cases sent to the chair: the reveal case, ruled a DEFECT OF THE WASH and seated on the ground's lane, and the dossier manifest's
+record).
 
 ## SEEN, NOT MINE
 - `tests/lint/proseNumerics` 1 red at the join (above).
