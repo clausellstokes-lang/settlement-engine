@@ -40,7 +40,7 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 /** The doors the third stop and the closer's Cartographer line sell. */
 const REALM_STOP_DOORS = Object.freeze([DOOR.REALM, DOOR.CUSTOM_CONTENT]);
 /** The closer strip's tier whose first sentence sells a closed thing, and where it ends. */
-const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'gallery import.' });
+const CLOSED_TIER_SENTENCE = Object.freeze({ Cartographer: 'custom content.' });
 // Config-sourced tier facts (brief §4 / ruling #6): the closer tier strip
 // interpolates these instead of hand-typing the numbers, so a catalog change
 // (anon size ceiling, free save cap) can never drift from what the strip shows.

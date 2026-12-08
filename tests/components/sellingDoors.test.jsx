@@ -254,7 +254,7 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     const [line] = marks(closer);
     expect(marks(closer)).toHaveLength(1);
     expect(line.style.color).toBe('rgb(217, 181, 102)');
-    expect(line.parentElement.textContent).toBe('Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import.Under development');
+    expect(line.parentElement.textContent).toBe('Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content.Under development');
     expect(line.nextSibling).toBeNull();
     expect(marks().length).toBe(3);
   });

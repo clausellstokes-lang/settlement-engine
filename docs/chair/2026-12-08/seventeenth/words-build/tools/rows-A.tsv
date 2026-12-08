@@ -62,3 +62,9 @@ RULED-9	H1	src/components/HomeLanding.jsx	(new) Early access	LISTED: his, waits 
 RULED-9	H2	src/components/HomeLanding.jsx	(new) Back us on Kickstarter.	LISTED: his fact (the link and its state)	
 RULED-9	EA4	src/copy/en.js	Early access to new simulators	LISTED: prints nowhere; his fact	
 RULED-9	EA5	src/copy/en.js	Early access to new simulators	LISTED: prints nowhere; his fact	
+RULED-10	A1	src/components/HomeHero.jsx	`Generate a ${t(`generate.sizes.	build	`Forge a ${t(`generate.sizes.
+RULED-10	A3	src/components/HomeHero.jsx	Roll a settlement: instant generation	build	Pick a size and forge a settlement, from thorpe to metropolis.
+RULED-10	A18	src/copy/en.js	Yours generates in eight seconds.	build	Yours is forged in about eight seconds.
+RULED-10	N1	src/copy/landing.js	keep your towns in your Library	build	keep your settlements in your Library
+T-35	T-10a	src/copy/landing.js	Unlimited saves and unlimited exports.	build	Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content.
+T-35	T-10a mark	src/components/home/LandingBelowFold.jsx	Cartographer: 'gallery import.'	build	Cartographer: 'custom content.'

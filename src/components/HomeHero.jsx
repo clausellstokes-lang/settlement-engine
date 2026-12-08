@@ -337,7 +337,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
             fontFamily: serif_, fontStyle: 'italic',
             fontSize: FS.md, color: BODY, lineHeight: 1.55,
           }}>
-            Pick a size. Roll a settlement: instant generation, every size from thorp to metropolis.
+            Pick a size and forge a settlement, from thorpe to metropolis.
           </p>
         </>
       )}
@@ -486,7 +486,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
                 ? 'Forging…'
                 : isAnon
                   ? t('hero.v2.ctaTemplate', { tier: t(`generate.sizes.${pickedSize}`).toLowerCase() })
-                  : `Generate a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}`}
+                  : `Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}`}
             </Button>
             {/* Plain-language failure surface (P10). The Deep Craft clerk's-note
                 idiom (no tinted wash, role=alert passed through); the CTA above IS

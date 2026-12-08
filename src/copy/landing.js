@@ -107,7 +107,7 @@ export const landing = {
     // leaves this sentence behind. (The bakehouse clause was CUT on 2026-11-10,
     // FOUNDING-WORLDS / the chair's ruling N2: town.prose no longer carries one.)
     body:    'This is Cnocby: eighty-two people, a mountain village the road reaches. The Summary tab is your session prep. Systems, powers and history sit one tab deeper, for when the party starts digging.',
-    library: 'Sign in free to keep your towns in your Library.',
+    library: 'Sign in free to keep your settlements in your Library.',
     // ⛔ `cta` ('Forge a settlement') and `link` ('Read on: the voice') ARE
     // DELETED. Neither was rendered anywhere — the brief block feeds §01's
     // MiniDossierCard, which has never had a section ask — and the read-on line
@@ -285,7 +285,7 @@ export const landing = {
     // tier — it is the optional AI workshop, priced per task.
     tiers: [
       { name: 'Wanderer',     badge: 'Free account',      body: 'A free account unlocks every size with full settlement customization, a Library with up to {freeSaves} saves, and sharing to the Gallery.' },
-      { name: 'Cartographer', badge: 'Premium',           body: 'Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import.', accent: true },
+      { name: 'Cartographer', badge: 'Premium',           body: 'Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content.', accent: true },
       { name: 'Surveyor',     badge: 'AI',                body: 'The AI workshop, with Cartographer: an analyst for your world, prose briefs, and session interpretation that proposes edits for you to approve. Bring your own key.', aiWall: true },
       // ⛔ AN INVITATION-ONLY TIER LEAVES THE PUBLIC PATH (owner, ODQ §934.24
       // addendum). The Founders' Hall is given and never sold, so advertising it

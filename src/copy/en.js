@@ -1716,7 +1716,7 @@ export const en = Object.freeze({
         body:    '“The wall-fund ledger has gone missing. The Captain blames the merchants. The merchants blame the militia. Someone is hiding it in plain sight.”',
       },
     },
-    footer: 'A whole settlement from the simulator. Yours generates in eight seconds.',
+    footer: 'A whole settlement from the simulator. Yours is forged in about eight seconds.',
   },
 
   // ── Footer ────────────────────────────────────────────────────────────────
