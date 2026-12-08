@@ -78,9 +78,13 @@ chair's ruling.
 - `src/domain/display/publicSafe.js`: `publicVeiledRecordOf`'s return line reads `withoutOwnerFace`, appended at the end.
 - `tests/security/powerFaceOnShare.test.jsx` (new), `tests/helpers/dmEditedRecords.js` (new).
 - `docs/chair/2026-12-04/fifteenth/figures/harness/{harness.jsx,README.md}`: edited records, the full share in its page's view.
-### THE NEXT STEP
-The chair's ruling on 7b; then 7b's arm (its plant #171 red at the tip), its gate (the pin file by name), and the close.
-Plants used: #169, #170, #171. To resume the pages: README above, `FIGCMP_EDITED=1 FIGCMP_PER_TIER=10`.
+### THE NEXT STEP (FIGURES 9 stops at its context line, 2026-12-08 21:00 UTC)
+The chair's four rulings of 2026-12-08 (by message, queued 19:54 UTC; the next seat asks the chair for their text) are NOT
+built: (V) widened to its class on the veiled road by one rule on the key's token (it replaces `withoutOwnerFace`'s one-key
+strip; one commit, its first arm red at f1c9f785c9), with each reader of the keys read for a branch that could print in the
+player view; a third table, measure only; then 7b by the ruled form (a) with its two plants. 7b's scratch (the arm with the
+edited records, plant #171 green at the tip) is not committed. Plants used: #169, #170, #171; the next free is #172. To resume
+the pages: README above, `FIGCMP_EDITED=1 FIGCMP_PER_TIER=10`, a detached worktree at f1c9f785c9 beside this tip.
 
 ## FIGURES 8: UNIT 6, PARTS 1-4 (`kind` MEASURED; THE GUARD'S ARM; THE GATES; THE PLANTS), from 5d927449cb on 2026-12-06 (opened 2026-12-06 21:17 UTC)
 **FIGURES UNIT 6 BUILT** (written 2026-12-06 23:13 UTC): parts 1-4 done; no code changed by this seat.
