@@ -211,3 +211,61 @@ Nothing yet.
 
 Nothing printed differently yet. To come with part 1: RULED-1 G3 and G6 (the card's line; the applied line with
 "Clear all", in place of the filter box's "Clear").
+
+## SITE-PAGE GALLERY 2
+
+`git rev-parse HEAD` at the seat's start: 53a5dca541551918fee1fee070e407652a23d876 (2026-12-08, the expected tip).
+Seat: SITE-PAGE GALLERY 2, successor, this lane's one writer. Unit: PAGE 1 ALONE, the Gallery's list at `/gallery`, in
+every state it has, in the order (a) guards, (b) composition, (c) ground, (d) pictures, (e) proofs, (f) measures and close.
+
+### THE CHAIR'S RULINGS ON PART 0 (recorded whole, 2026-12-08, from the seating prompt)
+
+- Q2, THE KICKER "From the community": CUT. The accepted sample has it gone and the governing plan orders it. A CUT
+  row for the owner's veto, wave 7.
+- Q3, THE VOTE CONTROL: THE VOTE BUTTON STAYS, in the card's foot, as the ONE printing of the count: the fragment's
+  "0 votes" in the foot IS that control. The same component's behaviour to the letter: its pressed state, its spoken
+  name, its handler, its disabled state, its 44 px target. It takes the product's plain button face; the voted state
+  is told by weight or a rule, never by a hue of its own. THE GOLD "N votes" BADGE OVER THE PICTURE IS CUT (the doubled
+  figure). The foot's order: the vote button, the views, the comments, Share ("Copied" as today).
+- THE DATE ON A CARD: CUT (the plan's order; it stays on the town's own page). A CUT row for his veto, wave 7; the two
+  sorts by date ("Newest", "Recently updated") remain.
+- THE POPULATION: STAYS, in the card's facts line after the terrain, as today's function prints it (two sorts order by it).
+- THE CARD'S FACTS LINE, RULED-1 G3: "Town, River Valley, 141 pop.": commas, not strokes. THE TERRAIN'S WORD on a card
+  is the SAME label the filter and Create print for that value (one name for one thing): "River Valley", not
+  "Riverside"; "Plains / Farmland", not "Plains". Drawn from the one source the filter draws it from. Each changed
+  word a row for his veto, wave 7.
+- THE APPLIED LINE, RULED-1 G6: "Filters: <the applied values>" with "Clear all" as its own button, in place of the
+  filter box's "Clear". A row for his veto.
+- EVERY LINE A CARD PRINTS FOR SOME LISTINGS ONLY (the curated mark, the living-world mark, the description, the
+  reactions, the tags as one plain line of the same words): STAYS, with its words unchanged, in the card's body. A mark
+  laid over the picture today moves into the body. The stub listings show one of each.
+- THE MAKER'S LINE ("by <name>"): NOT BUILT BY THIS SEAT (it names a person in public; the frames' seat reads the
+  record first). The card is built without it, as the fragment's second card stands.
+- THE FILTER GROUPS' HEADS, the switch's spoken name: THE PRODUCT'S hold ("Culture"; "Gallery view"). The Terrain
+  filter's order stays as it is.
+- Q4, THE EMPTY GALLERY: the accepted form ("No public dossiers yet.", then the Founding Worlds) IS PAGE 2 AND NOT THIS
+  SEAT'S. For this push the empty state and the filtered-nothing state are set by the notice device with TODAY'S WORDS
+  AND CONTROLS, every one (the lead, the dismiss control with its spoken name, "Forge your own" in the notice on the
+  plain face since the head holds the page's one gold action, "No settlements match your filters." with "Clear
+  filters", the count line). Nothing of them is cut.
+- THE HUBS: the three-line proposal above (HUBS) is ACCEPTED as this lane's page 3, a later seat's. No hub moves under
+  this push: proved in (e).
+- THE OTHER TWO TABS (Maps, Campaigns): if a tab can be reached with its door closed, what it prints then is a state of
+  THIS page, set on the sheet by the notice device with the product's words (the door's line as the doors' lanes built
+  it). A tab's open-door body is behind a closed door and takes nothing. The tab is not in the address, so the wash
+  holds under all three.
+
+THE TWO TABS WITH THEIR DOORS CLOSED (the launch state), from part 0 (`part0/SOURCE.md` (g) row 2 and (h) last row):
+both tabs are reachable (the switch shows all three; a press is local state, nothing in the address). Maps prints the
+page's head and the switch, then the door: the two words "Under development" drawn in gold lettering on one square
+dark panel (`UnderDevelopment door=share-maps`); no search, no filters, no count, no fetch. Campaigns is the same with
+`door=share-campaign`. So both are states of this page: built on the same sheet under the same head and switch, the
+door's panel set as the page's notice, the panel itself unchanged.
+
+THE JOIN'S FORM (step (c)): `git show <lane/fourth-join-2026-12-06 at abf124ea21>:src/config/pageBackgrounds.js | grep -c
+"export function viewPage"` printed 0 (2026-12-08). So: `gallery` listed WHOLE in one commit of its own marked
+TEMPORARY; the pictures are taken on it; no "every other page" proof on that tree until the chair sends the join's sha.
+
+### WHERE IT STANDS (SITE-PAGE GALLERY 2)
+
+(a) the guards: IN HAND.
