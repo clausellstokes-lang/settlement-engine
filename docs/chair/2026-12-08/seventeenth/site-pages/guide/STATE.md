@@ -214,3 +214,112 @@ Set up: `npm ci`; base build served on 4181 (`git archive 954738e697` or build a
    on `guide` and the fixed set; `contrast`, `pageClashCensus.walker`, the door tables, by name.
 5. Merge the join (`git fetch origin lane/fourth-join-2026-12-06 && git merge --no-edit FETCH_HEAD`; keep every lane's
    `WASH_NAMES`/`VIEW_GROUNDS` entries; generator and `--check` again), gates again, close `SITE-PAGE GUIDE BUILT <sha>`.
+
+---
+
+# SITE-PAGE GUIDE 2 (successor seat, 2026-12-08 from ~22:00 UTC)
+
+Started at `git rev-parse HEAD` = 8df8ed29726334c1d8c6ecc40c485967bf540a0c (the lane's tip as the chair named it).
+Seated by the chair's prompt (rulings 1 to 3 above, the order (i) to (v)). Base for every comparison: 954738e697.
+
+## STEP (i) TO (iii): BUILT (CONFIRMED, this seat's container)
+
+- (i) THE LIVING WORLD, `src/components/howto/LivingWorldTab.jsx`, by part 0's map L2 to L6: the thesis card's fill off
+  (h2 kept, the mark its next sibling, `ground="dark"` dropped: ruling 1, the mark's paper face); the diagram the
+  grammar's plate (`figure.sg-plate.guide-block` > `.sg-plate-ring` > img, its inline frame off; nothing redrawn); the
+  sample pantheon a rubric head over a hairline ("SAMPLE PANTHEON" and the chip's word in plain capitals, the gloss
+  `title=` kept), h3, paragraph, the three faiths a ruled list (`.guide-rows`, two spans each), the two red-label lines
+  as paragraphs (the reds and the bands' colours kept: meaning); the ladder one column, each rung `div.guide-group`
+  with h3, paragraph, the product's Button as it is (the coloured top rules off); the systems: the lead paragraph, each
+  card a rubric head (title + the chip's word) and two paragraphs. COLS, NO_BREAK, useIsMobile, chromeFontSize and
+  every inline size, border, corner and fill gone. `src/styles/guidePage.css`: one rule added (the space under the
+  plate: the grammar's `.sg-plate` sets margin 0).
+  RE-CAST, ruling 1: `tests/components/doorsGuideLivingWorld.test.jsx` row 47's arm. HELD: the thesis mark is the
+  thesis h2's next sibling, `display: block`, colour GOLD_B (the dark face). HOLDS: the same place, its words
+  "Under development", `display: block`, colour GOLD_TXT_PAINTED (the default, paper face). Door sites (the walker's
+  rows across `tests/helpers/doorSites/*.js`): 46 before, 46 after; `doorSites.walker` 4/4 green before and after;
+  `doorsGuideSites`, `doorsGuideHowToUse` green before and after. `tests/design/contrast.test.js` green (by name).
+- (ii) THE QUESTIONS SET OPEN, ruling 2. THE PRODUCT HAS SIX, NOT NINE: `accountFaq` in `src/copy/en.js` has six keys
+  and `AccountFAQ.jsx`'s Q_KEYS lists the same six. `HowToUse.jsx`'s `Faq()` now sets them open by a form of the
+  Guide's own (exported `GUIDE_FAQ_KEYS`, `GUIDE_FAQ_VARS` = `{ seats: FOUNDER_SEATS }`, the same keys in the same
+  order and the same slot): each question an h3, its answer a paragraph under it; the closing line "Customer Support
+  is on your Account page." kept, italic, as printed text. The `AccountFAQ` import and the `data-guide-shared` wrapper
+  are gone. `src/components/account/AccountFAQ.jsx` NOT touched. No address under `src` lands on one of the six (they
+  had no ids; searched): nothing to keep. WHAT THE PAGE GAINS: the six answers print 216 words (215 with a letter, the
+  proof's count; "30" in the Founder answer is the other); the FAQ part grows from 0.38 to 1.05 screens at 1440
+  (+0.67, under the one-screen line: no message needed) and from 0.49 to 1.49 at 390 (+1.00).
+- (iii) `tests/components/aboutSplit.test.jsx`, ruling 3, HowToUse's arms only, in the one form: HowToUse left
+  `PAGE_FAMILIES` (HELD: "every page family consumes primitives/PageHeader": imports and renders it) and the
+  lookalike list (HELD: "the About pages roll NO lookalike header markup": no `<h1>` in source); its readLive anchor
+  HELD `<PageHeader`, HOLDS `className="sg-head"` (which keeps "the retired accordion machinery is gone" live for it).
+  NEW in pin 3: `GRAMMAR_PAGES` (one entry a page: its source and its mount; HowToUse's only) and the arm "a page
+  composed in the grammar: its head is the grammar's, and it renders no shared page header" (render: exactly one h1,
+  `.sg-head` holds it, it is the head's own child; source: no PageHeader import, no `<PageHeader`). About's entries
+  untouched.
+
+### Red first and plants (CONFIRMED)
+
+On a scratch copy of the base (`git archive 954738e697`, node_modules linked, this seat's three test files copied in):
+`guideGrammar` 4 of 4 red (arm 4 at its first line: the base has no Guide form of the questions); `aboutSplit`'s new
+grammar-head arm red, and "the retired accordion machinery" red (the re-cast liveness anchor finds no `.sg-head`);
+`doorsGuideLivingWorld` row 47 red (the dark face). At the tip all green: `guideGrammar` 4/4, `aboutSplit` and
+`doorsGuideLivingWorld` 42 tests green with it.
+Plants, `tools/plants.sh` (committed; each sha256 equal after restore, CONFIRMED): the sheet's reading class dropped
+(arm 1 red); `fontSize: 12` on a tip (arm 2); an index href `#...x` (arm 3); a question as h4 (arm 4); a
+`borderRadius` on a system card's chip in LivingWorldTab (arm 2); `ground="dark"` back on the thesis mark (the re-cast
+door arm); a PageHeader import (the grammar-head arm); a second h1 (the grammar-head arm, and pin 4's one-h1 arm).
+
+### Gates (T-2, CONFIRMED; `tools/gates.txt`'s 43 files + `guideGrammar`, each by name through gate-tail)
+
+36 of 44 green at the first run; red: the base's seven (`mutationCoverageManifest` totality, `negativeAssertionAnchor
+.walker` (washOutlines.test.js, not mine), `observedShapeReaders.walker` (2, as base, no row of my files),
+`proseNumerics`, `sourceCitationIntegrity.walker`, `sovereigntyLightingContract.walker`, `dossierProseManifest`) and
+`deepCraftKillList`, which asked for its ceiling lowered (below) and is green after. `mutationCoverageManifest` had a
+second red of this lane's own making: the predecessor's entry for `tests/components/guideGrammar.test.jsx` is outside
+the manifest's enumeration rule (`tests/lint/mutationCoverage.shared.mjs`: enforcer directories or enforcer names;
+`tests/components/guideGrammar` is neither), so "no stale entries" refused it. The entry is REMOVED; the manifest
+back to the base's one red (the ground lane's `siteGrammarSheet` totality). The plants stay recorded here and in
+`tools/plants.sh`.
+
+### Counts
+
+| ceiling | base 954738e697 | tip | difference |
+|---|---|---|---|
+| `deepCraftKillList` borderRadius | 82 | 77 | -5 (HowToUse's gold circle and aside dot, by the predecessor, left unlowered at 8b894185c; LivingWorldTab's three pills, mine) |
+| the kill list's other three (boxShadow, rgba, tinted callouts) | unchanged (green) | | 0 |
+| guide page signs (part 0 (a)): stripes / gradients / corners / shadows / tinted | 13 / 2 / 28 / 0 / 34 | 0 / 0 / 2 / 0 / 0 (the two corners: the product's Buttons, "Forge a settlement", "Create a free account") | |
+
+### FOR THE OWNER'S SIGNING (never re-recorded here)
+
+- `tests/lint/.prose-numerics-baseline.json`: four LivingWorldTab rows keyed by line move with the recomposition:
+  `{d.share}` x2 and `{d.standing}` 188 -> 144; `` `${i > 0 ? ', ' : ''}${c.name} ${c.odds}%` `` 196 -> 153. The test is
+  red on the base already (exact identity); these four rows are added to its diff by this lane.
+- `sourceCitationIntegrity.walker`: the citation `HowToUse.jsx:73-81` (GuideSection, cited in
+  `tests/components/handbookVoice.test.jsx:114`) now finds GuideSection at 83 (the lane's line shift). Whether the base
+  already reds on this row: being checked (part 0 (d) named the citation; result in the next STATE).
+
+### Measured (CONFIRMED, `guideMeasure.mjs`, base 4181 beside tip 4182)
+
+| | 1440 base | 1440 tip | 390 base | 390 tip |
+|---|---|---|---|---|
+| printed words | 2,190 | 2,408 | 2,190 | 2,408 |
+| screens | 5.35 | 12.40 | 11.93 | 17.58 |
+| headings | 25 | 31 | 25 | 31 |
+| characters a line, median / largest | 51.2 / 81.3 | 58.8 / 70.7 | 45.7 / 54 | 39 / 44 |
+
+THE PRINTED TEXT DIFFERS BY, exactly (word diff of main's text, base beside tip): "In this guide" (N6, 3 words,
+ruled); the step digits 1 to 6, 1 to 3, 1 to 5, 1 to 6 (now the ordered lists' own markers, ruled at map (b)); the
+six fold carets "▸" gone; the six questions in their sentence case (the folds set them in capitals by a class: no word
+changed); and the six answers, which stood inside closed folds and now print (the chair's ruling 2, not a wording of
+this seat): the same sentences, to the character, from the same keys (`guideGrammar` arm 4 holds each against what
+`AccountFAQ` prints when opened). 2,190 + 3 + 215 = 2,408.
+
+## RESUME PLAN (SITE-PAGE GUIDE 2)
+
+Done: (i), (ii), (iii) (this commit). Next: (iv) the full pictures (`tools/fullPictures.mjs --base
+http://localhost:4181 --tip http://localhost:4182 --out <pictures>`, fifteen files, the first four removed), one
+commit, its sha to the chair; then (v): the proof tool (rebuild-guard `proofPages.mjs`) base beside tip on `guide` and
+the fixed set; `offPaper.mjs` 0 at both widths with its plant; `scrollCost.mjs` (STOP if dropped frames > 46 at 1440,
+20 at 390) and `printMeasure.mjs`; `pageClashCensus.walker` by name; merge the join `lane/fourth-join-2026-12-06`
+(keep every lane's WASH_NAMES / VIEW_GROUNDS entries; the wash generator and `--check`); gates again; remove the
+pictures; close `SITE-PAGE GUIDE BUILT <sha>`.

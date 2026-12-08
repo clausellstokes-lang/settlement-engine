@@ -35,9 +35,8 @@
  * ZERO EAGER. Lazy route (AppViews registers it via lazy()).
  */
 import { GOLD, ANCHOR_OFFSET, serif_, FS, swatch } from './theme.js';
-import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../config/tierFacts.js';
+import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE, FOUNDER_SEATS } from '../config/tierFacts.js';
 import { useFlag } from '../lib/flags.js';
-import AccountFAQ from './account/AccountFAQ.jsx';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
 import { anchorFor, unitsForView, ABOUT_GUIDE_VIEW } from '../lib/aboutMapping.js';
 import { NAV } from '../lib/routes.js';
@@ -505,16 +504,35 @@ function Reference() {
   );
 }
 
+// THE QUESTIONS, SET OPEN (the seventeenth chair's ruling 2, 2026-12-08; the roadmap's 4.I2 add 3). The Account
+// page's FAQ (components/account/AccountFAQ.jsx, not changed) folds each question; on the Guide they are set open in
+// the grammar by this form of the Guide's own, over THE SAME COPY KEYS in the same order (`accountFaq.<key>.q` / `.a`)
+// and the same answer slot, so the two cannot print different sentences. tests/components/guideGrammar.test.jsx holds
+// the keys and the sentences equal to what AccountFAQ reads.
+export const GUIDE_FAQ_KEYS = Object.freeze([
+  'creditGrant', 'cancelAnytime', 'refundWindow', 'founderLifetime', 'galleryPrivacy', 'aiOrSim',
+]);
+export const GUIDE_FAQ_VARS = Object.freeze({ seats: FOUNDER_SEATS });
+
 function Faq() {
+  // Each question an h3 (the section's next level), its answer prose under it; the closing line as before.
   return (
     <>
       <p>
         Your plan, credit balance and billing portal are on your Account page.
       </p>
-      {/* Shared with the Account page and used as it is (SITE-PAGE GUIDE part 0, F1). */}
-      <div data-guide-shared="account-faq">
-        <AccountFAQ />
-      </div>
+      {GUIDE_FAQ_KEYS.map((key) => {
+        const question = t(`accountFaq.${key}.q`);
+        const answer = t(`accountFaq.${key}.a`, GUIDE_FAQ_VARS);
+        if (!question || !answer) return null;
+        return (
+          <div key={key} className="guide-group">
+            <SubHead>{question}</SubHead>
+            <p>{answer}</p>
+          </div>
+        );
+      })}
+      <p className="guide-aside">Customer Support is on your Account page.</p>
     </>
   );
 }

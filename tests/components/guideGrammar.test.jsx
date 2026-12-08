@@ -8,12 +8,17 @@
  *   1. THE ROOT IS THE GRAMMAR'S: `.sg > .sg-sheet.sg-sheet--reading`, its head `.sg-head` holding the one h1.
  *   2. THE BODY STANDS IN THE GRAMMAR'S DEVICES: no element of the page carries a size, a stripe (a border),
  *      a corner, a shadow or a fill of its own. Left out: the shared primitives the page uses as they are
- *      (the product's Button, the closed-door mark, the Account page's FAQ block, marked `data-guide-shared`).
+ *      (the product's Button, the closed-door mark).
  *   3. EVERY ANCHOR RESOLVES: each of the five parts is a `section` with its id from the mapping manifest,
  *      its h2 the part's name and today's scroll margin; the index at the head links each by `#id`, the
  *      link's first line the part's name.
  * Red on the base (954738e697: the page was a Page/PageHeader frame with inline sizes, stripes and fills, and its
  * menu links carried the part's line inside), green at the tip.
+ *
+ *   4. THE QUESTIONS SET OPEN (the seventeenth chair's ruling 2): in the FAQ part each question is an h3 and its
+ *      answer the paragraph after it, nothing folded; the Guide's keys are the Account FAQ's copy keys in their
+ *      order, and each question and answer is, to the character, what the Account page's FAQ prints for that key.
+ *      Red on the base (the questions were the Account FAQ's folds, no h3), green at the tip.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -26,7 +31,10 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
-import HowToUse from '../../src/components/HowToUse.jsx';
+import HowToUse, * as GuideModule from '../../src/components/HowToUse.jsx';
+import AccountFAQ from '../../src/components/account/AccountFAQ.jsx';
+import { tx } from '../../src/copy/index.js';
+import { fireEvent } from '@testing-library/react';
 import { unitsForView, ABOUT_GUIDE_VIEW } from '../../src/lib/aboutMapping.js';
 import { ANCHOR_OFFSET } from '../../src/components/theme.js';
 
@@ -35,7 +43,7 @@ afterEach(cleanup);
 /** The style properties a body element may not carry of its own (size, stripe, corner, shadow, fill). */
 const OWN = ['fontSize', 'border', 'borderTop', 'borderRight', 'borderBottom', 'borderLeft', 'borderWidth',
   'borderLeftWidth', 'borderTopWidth', 'borderRadius', 'boxShadow', 'background', 'backgroundColor', 'backgroundImage'];
-const SHARED = 'button, [data-under-development-mark], [data-guide-shared]';
+const SHARED = 'button, [data-under-development-mark]';
 
 describe('the Guide in the site grammar', () => {
   test('arm 1: the root is the grammar\'s, a reading sheet, its head holding the one h1', () => {
@@ -75,5 +83,28 @@ describe('the Guide in the site grammar', () => {
       const links = [...container.querySelectorAll(`.sg-sheet nav a[href="#${u.anchor}"]`)];
       expect(links.map((a) => a.firstElementChild?.textContent), `the index link to #${u.anchor}`).toEqual([u.heading]);
     }
+  });
+
+  test('arm 4: the questions are set open, each an h3 over its answer, the Account FAQ\'s keys and sentences', () => {
+    const keys = GuideModule.GUIDE_FAQ_KEYS;
+    expect(keys, 'the Guide reads the Account FAQ\'s copy keys, in their order').toEqual(Object.keys(tx('accountFaq')));
+    // What the Account page prints for each key: its folds' titles, then each answer once opened.
+    const acct = render(<AccountFAQ />);
+    const folds = [...acct.container.querySelectorAll('button[aria-expanded]')];
+    expect(folds.length).toBe(keys.length);
+    const want = folds.map((b) => {
+      const shown = b.cloneNode(true);
+      shown.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());   // the fold's caret, not a word
+      const q = shown.textContent.trim();
+      fireEvent.click(b);
+      const panel = acct.container.querySelector(`#${b.getAttribute('aria-controls')}`);
+      return [q, panel.textContent.trim()];
+    });
+    acct.unmount();
+    const { container } = render(<HowToUse />);
+    const faq = container.querySelector('#faq');
+    expect(faq.querySelectorAll('details, button[aria-expanded]').length, 'nothing folded').toBe(0);
+    const got = [...faq.querySelectorAll('h3')].map((h) => [h.textContent, h.nextElementSibling?.tagName === 'P' ? h.nextElementSibling.textContent : null]);
+    expect(got).toEqual(want);
   });
 });

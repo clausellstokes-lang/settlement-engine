@@ -6,7 +6,8 @@
      - numbered steps: the prose's ordered list, a step's paragraphs inside its item;
      - rows of a label and its line (the Reference's groups, the sample pantheon): a ruled list, label above
        line on a phone. Kept as today's two spans, which the door tables' tests read;
-     - a rubric head over a hairline, where a left stripe stood (a system card, the sample pantheon).
+     - a rubric head over a hairline, where a left stripe stood (a system card, the sample pantheon);
+     - the space under the Living world's plate (the grammar's plate sets none).
    Imported by HowToUse.jsx, so it arrives with the Guide's chunk only. */
 .sg .guide-index-head {
   margin: 0 0 var(--space-2);
@@ -58,6 +59,7 @@
   color: var(--oc-rubric);
 }
 .sg .guide-block { margin: 0 0 var(--space-7); }
+.sg .sg-plate.guide-block { margin: 0 0 var(--space-7); }   /* the Living world's diagram: the plate's own margin is 0 */
 .sg .sg-roll.guide-links { max-width: var(--sg-read); }
 .sg .sg-roll.guide-links li { display: block; }   /* the link and its line in one run of text, as before */
 .sg .guide-after { margin-left: var(--space-2); }
