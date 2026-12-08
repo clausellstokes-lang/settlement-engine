@@ -851,7 +851,7 @@ discarded, and every base figure above was rerun with the worktree's own root. C
   so they do not show among the census's 20 rows. This seat re-recorded nothing.
 CONFIRMED.
 
-### UNIT (7): JOIN-REDS 1'S CURE (the chair's message of 22:31Z; written 22:47Z by date -u)
+### UNIT (7): JOIN-REDS 1'S CURE (the chair's message of 22:31Z; written 22:52Z by date -u)
 | merge | lane @ sha | merge commit | conflicts | read at the merge (one `sh scripts/gate-tail.sh` run, 22:43:33Z) |
 |---|---|---|---|---|
 | JOIN-REDS 1 (BUILT 530c7d3f0) | join-reds @ **6f7cbcb045** (= its remote tip; eff06c6fc the switch read once, 530c7d3f0 the plants re-cast) | **a639d50cb5** | none (merge-tree dry run clean); 3 files: `src/store/settlementContentRuntime.js`, `silentFamilyRenders.test.jsx`, its STATE | 25 files by name, 553 passed, 10 failed, 13 skipped (576); 21 of 25 green |
@@ -867,7 +867,7 @@ CONFIRMED.
   corpus rows, 360 of 360 fence settlements, 3 of 3 births: the committed edge bundle against the join's engine; the same rebuild; NEW TO THIS STATE, named).
 CONFIRMED.
 
-## JOINER 13 CLOSED (written 22:47Z): the context line
+## JOINER 13 CLOSED (written 22:52Z by date -u): the context line
 Seven units, each pushed and its sha sent: (1) cb61524ef0 About and the Roadmap; (2) a87d69e4c0 the ground's 1b; (3) e1532ffb32 the ground's close;
 (4) c3cda67b38 lane C's cure; (5) 51de964849 the Guide; (6) 99ea369536 the Hall; (7) a639d50cb5 JOIN-REDS 1. No cure written; nothing re-recorded.
 THE JOIN'S REDS NOW (by name, each red alike before its unit): `phoneChromeFloor.census` (20 rows for the owner: JOINER 12's 14 + About's 3 + the
