@@ -16,7 +16,7 @@ The lane rebuilt TWO pages, `/founders` (the Founders' Hall) and `/first-hundred
 | 1, nothing a control does changed | PC STANDS | PC STANDS |
 | 4, the lane stayed in its lane | PC STANDS | PC STANDS |
 | 3, the words | PC STANDS | PC STANDS |
-| 5, the proofs are true | see READING 5 | see READING 5 |
+| 5, the proofs are true | PC STANDS (every proof re-taken, equal; the scroll READ, passing) | PC STANDS (every proof re-taken, equal; the scroll RE-TAKEN under T-50, passing) |
 
 ## METHOD
 
@@ -214,8 +214,58 @@ ruling on the lane's finding 1).
   and no split of a pass: (i) cannot be read at either width, (ii) and (iii) not at 1440 (worst run 2, middle run 1).
   They do not pass the rule as written: RE-TAKEN below.
 
+THE FIRST HUNDRED'S SCROLL, RE-TAKEN: one sitting, 01:09 to 01:12 UTC, the four rows turn about, three runs each, at
+1440 then 390 (`node tools/scrollSplit.mjs --bases <base e2e>,<tip e2e>,<tip e2e>,<tip e2e> --routes
+/first-hundred,/first-hundred,/terms,/pricing --labels fh-base,fh-tip,terms-tip,pricing-tip --width <w> --runs 3`;
+scrollCost.mjs's counting unchanged; the builds served by `vite preview` from each tree). Dropped a run; dropped in
+the first four frames of each pass (a run's 12); the rest; raster ms a frame:
+
+| row | frames a run | dropped | start | rest | raster ms a frame |
+|---|---|---|---|---|---|
+| 1440 first-hundred, base | 18 | 1, 1, 2 | 1, 1, 2 | 0/6 each | 12.83, 13.72, 16.51 |
+| 1440 first-hundred, tip | 33 | 1, 1, 0 | 1, 1, 0 | 0/21 each | 20.23, 16.57, 18.11 |
+| 1440 /terms, tip | 324 | 2, 3, 3 | 1, 2, 1 | 1, 1, 2 of 312 | 18.71, 18.18, 18.82 |
+| 1440 /pricing, tip | 270 | 8, 4, 6 | 3, 2, 2 | 5, 2, 4 of 258 | 17.90, 18.58, 20.12 |
+| 390 first-hundred, base | 33 | 0, 0, 0 | 0, 0, 0 | 0/21 each | 4.33, 4.32, 5.34 |
+| 390 first-hundred, tip | 57 | 0, 0, 0 | 0, 0, 0 | 0/45 each | 0.30, 0.30, 0.31 |
+| 390 /terms, tip | 465 | 2, 2, 2 | 2, 2, 2 | 0/453 each | 1.60, 1.73, 1.66 |
+| 390 /pricing, tip | 507 | 3, 3, 1 | 1, 1, 1 | 2, 2, 0 of 495 | 6.25, 5.77, 5.75 |
+
+THE READINGS (the reference /terms and /pricing of the tip, the worse of the two). 1440: (i) the page's worst raster a
+frame 20.23 against /pricing's worst 20.12 (+0.5%; against /terms' 18.82, +7.5%): PASSES; (ii) the rest 0 of 21 on
+every run, and its worst run dropped one frame: PASSES; (iii) the start, middle run 1 a run against /pricing's 2 and
+/terms' 1: PASSES. 390: (i) 0.31 against 6.25: PASSES; (ii) 0 of 45: PASSES; (iii) 0 against 1 and 2: PASSES. THE
+FIRST HUNDRED PASSES T-50 AS WRITTEN at both widths; the lane's verdict holds, now on the rule's readings. No ten-run
+sitting was owed. (The sentence the chair added at 22:17 for a run too short to read a share is replaced by T-50; under
+it the tip's 1440 middle run of 1 would have been a finding. I read T-50 as the rule, as T-50 itself says.)
+
 THE REDS NOT THE LANE'S (its (e): "RED ALIKE ON BOTH, THE JOIN'S"). Two run by name on the base `5bbb074b5`:
 `phoneChromeFloor.census` 1 failed of 9, 20 drift rows, none `/founders` or `/first-hundred` (the lane said 17 rows on
 `25593112d`; the Guide's 3 joined between); `sovereigntyLightingContract.walker` 1 failed of 34, the file count 4180
 against its pin 3996 (the lane: 4179 on the join, 4181 on its merge, its own +2 the two new test files, for the owner at
 the final tree, not re-recorded). THE LIST IS TRUE.
+
+# THE WORD OF THE WHOLE READ: PC AMEND (H-1)
+
+THE HALL'S TWO PAGES. Readings 1, 3, 4 and 5 STAND for both; reading 2 AMENDS for both by ONE finding, H-1: the lane
+re-recorded the phone census's rows for its two pages (`/founders` floored 8 to 5; `/first-hundred` files 6 to 4,
+floored 4 to 0) with no ruling that allows a seat to re-pin an exact pin or lower a floor; had it not, the census would
+carry those three rows red for the owner (23 rows, not 20). THE CURE, AS A GUARANTEE: those two rows hold the base's
+figures until the owner signs the three moves, or his signing of them is recorded. The words pin's re-record (the
+chair's ruling) is exactly the five ruled rows and nothing else; every re-cast or new arm reds under its plant.
+
+ON THE CHAIR'S RULINGS MET. (1) The census rule is sound, but the census's own message ("re-record the row in the same
+car") says the opposite to a builder, and the start file's COUNTS calls a "ceiling" what this census holds exact; a word
+in either would close the gap the lane fell into. (2) T-50 rightly replaces the 22:17 sentence: under that sentence the
+First Hundred's tip at 1440 (one dropped frame in its middle run, at a pass's start) would have been a finding that
+T-50's reading (iii) shows is no worse than /terms. (3) The ruling on the lane's finding 3 (the kicker's empty line)
+is right: every character equal.
+
+COUNTS: 2 trees built once (base, tip); 23 plants (23 red, 23 restored, sha256 equal) and 2 swaps restored (the census's
+two rows; the words pin on the base); 14 test-file runs by name besides the plants (the four guarded files, the words
+pin 3, the census 5 on two trees, the sovereignty walker, contrast); 40 census page-widths (32 + 8 with scroll
+measures); 28 proof page-widths taken and 14 compared; 4 off-paper takes and 2 plants; 24 scroll runs; 1 generator
+check. NOT READ: nothing of the seating prompt. A leak or a plant a walker does not see: none found, none sent.
+
+RESUME: nothing is left. To re-run any reading, the commands are in METHOD and in each table; the worktrees are
+`git worktree add --detach /home/user/wt/hb 5bbb074b5` and `/home/user/wt/ht 99ea369536` with `node_modules` linked.
