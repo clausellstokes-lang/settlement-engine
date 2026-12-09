@@ -1,0 +1,5 @@
+# A2, tools/ac2FoldProbe.test.jsx.txt in the Gallery tip's worktree (copied in, run by name, deleted): the phone fold after a press on Filters
+unplanted: AC2PROBE open at 5 ms: true; open at 205 ms: true; facets displayed: true
+A2-N1: AC2PROBE open at 5 ms: true; open at 205 ms: false; facets displayed: true
+A2-N2: AC2PROBE open at 5 ms: true; open at 205 ms: true; facets displayed: false
+# GallerySidebar.jsx sha256 a884e10e891acdbdeeebc1abbc3970aca93cd481e4260a03138c7ec1f4cb6ac1 before and after each; the worktree clean after (0 status lines)

@@ -1,0 +1,6 @@
+run 1 | tests/ui/gallerySidebarRestore.test.jsx -t "read once the press has settled" | exit 0 |  Tests 1 passed | 1 skipped (2)
+run 1 | tests/components/aboutSplit.test.jsx -t "ONE grammar head" | exit 0 |  Tests 1 passed | 37 skipped (38)
+run 2 | tests/ui/gallerySidebarRestore.test.jsx -t "read once the press has settled" | exit 0 |  Tests 1 passed | 1 skipped (2)
+run 2 | tests/components/aboutSplit.test.jsx -t "ONE grammar head" | exit 0 |  Tests 1 passed | 37 skipped (38)
+run 3 | tests/ui/gallerySidebarRestore.test.jsx -t "read once the press has settled" | exit 0 |  Tests 1 passed | 1 skipped (2)
+run 3 | tests/components/aboutSplit.test.jsx -t "ONE grammar head" | exit 0 |  Tests 1 passed | 37 skipped (38)

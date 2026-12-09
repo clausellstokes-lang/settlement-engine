@@ -1,0 +1,23 @@
+/** @vitest-environment jsdom */
+// ac2FoldProbe (AMENDS CHECK 2, part A2): copied into the Gallery worktree's tests/ui/ as ac2FoldProbe.test.jsx while
+// a plant stands, run by name, then deleted. It reports what a person would have after pressing "Filters" on the
+// phone: the fold's state 5 ms and 205 ms after the press, and whether the facets are displayed (no ancestor up to
+// the fold computed `display: none`). It asserts nothing: it only reports, one line appended to $AC2_PROBE_OUT.
+import { render, fireEvent, cleanup } from '@testing-library/react';
+import { vi, test } from 'vitest';
+import { appendFileSync } from 'node:fs';
+vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => true }));
+test('ac2 probe: the phone fold after the press', async () => {
+  const GallerySidebar = (await import('../../src/components/gallery/GallerySidebar.jsx')).default;
+  const { container } = render(<GallerySidebar form="phone" filters={{}} onToggleArray={() => {}} onToggleBool={() => {}} isSignedIn={false} />);
+  const fold = container.querySelector('details.gx-phonefilters');
+  fireEvent.click(fold.querySelector(':scope > summary'));
+  await new Promise((r) => setTimeout(r, 5));
+  const at5 = fold.open;
+  await new Promise((r) => setTimeout(r, 200));
+  const at205 = fold.open;
+  let shown = true;
+  for (let n = fold.querySelector('.sg-filters'); n && n !== fold; n = n.parentElement) if (getComputedStyle(n).display === 'none') shown = false;
+  appendFileSync(process.env.AC2_PROBE_OUT, `AC2PROBE open at 5 ms: ${at5}; open at 205 ms: ${at205}; facets displayed: ${shown}\n`);
+  cleanup();
+});

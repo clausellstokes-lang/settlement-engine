@@ -18,7 +18,96 @@ the postbuild prerender fails as told, no tree dirtied): the Guide's 4945e44954 
 7e20b85e5 (base) and 0bc277e03 (tip), worktrees only (its arms are jsdom tests). Browser: the container's Chromium
 (`/opt/pw-browsers/chromium`; the repository's Playwright 1.60.0 expects a headless shell this container does not carry).
 
-(parts follow as read)
+## A. THE GALLERY'S TWO ARMS (`lane/site-page-gallery-2026-12-08`, base 7e20b85e5, tip 0bc277e03): AC2 AMEND (both arms)
+
+THE BUILDER'S GUARANTEE (the chair's words): EACH ARM OF THE GALLERY LIST'S GUARDS GOES RED WHEN THE THING ITS TITLE
+SAYS IS TAKEN AWAY; NOTHING A VISITOR SEES CHANGES.
+
+### A4. THE DIFF base..tip NAMES NO PRODUCT FILE: TRUE
+
+`git diff --stat 7e20b85e5 0bc277e03`: 3 files, 197 insertions, 8 deletions:
+`docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md`, `tests/components/aboutSplit.test.jsx`,
+`tests/ui/gallerySidebarRestore.test.jsx`. Commits 9bf5d960e (2.1), 503bec78d (2.2), 0bc277e03 (STATE). No file under
+`src/`: nothing a visitor sees can have changed.
+
+### A1. EACH ARM, BEFORE AND AFTER, WORD FOR WORD
+
+2.1, `tests/ui/gallerySidebarRestore.test.jsx`, THE PHONE ARM.
+- BEFORE (7e20b85e5), its title: "mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing
+  "Filters" shows the facets". Held: the fold's summary reads "Filters" and is seen; its group heads include "Size";
+  the fold shut on load, no head seen; then `fireEvent.click` on the summary and, AT ONCE, the fold open, every head
+  seen, the one "Size" seen.
+- AFTER (0bc277e03), its title: the same, then ", read once the press has settled". Held: every check above, the
+  checks after the press read after `press` (the click, then the queue's 0 ms turns until two pass with no new
+  toggle, at most 50), and one more: the press delivered at least one toggle.
+- LOST: nothing (READ in the diff: the title and the click replaced, one check added, the `press` helper added; no
+  check taken out).
+
+2.2, `tests/components/aboutSplit.test.jsx`, THE HEAD ARM.
+- BEFORE (7e20b85e5), its title: "the Gallery: its head is the grammar's (one h1, in .sg-head, no other) and it renders
+  no shared page header". Held by render: a `.sg-head`; the first holds exactly one h1; `.gx-results` rendered; one h1
+  in the page. By source, `GalleryPage.jsx` alone: `className="sg-head"` present; no text matching
+  `/primitives\/PageHeader\.jsx|<PageHeader\b/`.
+- AFTER (0bc277e03), its title: "the Gallery: ONE grammar head, one h1 in it and no other h1, and no shared page header
+  imported or rendered anywhere in the list". Held by render: the probe counts a render of the shared header (checked
+  live); exactly one `.sg-head`; one h1 in it; `.gx-results`; one h1 in the page; the shared header rendered 0 times,
+  from any file. By source: `GalleryPage.jsx` holds `className="sg-head"`; the walk (the page file, `GalleryList.jsx`,
+  and each file it reaches by `from './<name>.jsx'`) reaches page, list and filters; no file of it matches
+  `/primitives\/PageHeader(?:\.jsx)?'|<PageHeader\b/`.
+- LOST: YES, one. The page file's source negative changed its pattern: the old one read the shared header's path in
+  any form of writing; the new one reads it only in the one form its pattern names. A2-N4 (below) shows it: RED at the
+  base (the old negative, line 327), GREEN at the tip. The rest of the old arm is held, and more ("ONE head" back, a
+  render count of the shared header from any file, the walk).
+
+### A2. THE PLANTS: the first reader's three that stayed green, re-made, RED; my four, GREEN
+
+Clean at the tip, each arm's file by name: 2 of 2, and 38 of 38. Plants (`tools/plantVT.sh`, `tools/plant.py`; the
+texts in a file outside the repository): each put into the tip's worktree and, beside it, the base's; the arm's file
+run by name while it stood; the file restored, sha256 shown equal (`out/A2-plants.txt`). The first reader's plants were
+re-made from its words in STATE (its forms are not in its file); two of mine coincide in form with the builder's own
+P1 and P4 (its STATE prints them), which is the plain way to write those faults.
+
+| plant | arm | tip | base | restored (sha256, equal) |
+|---|---|---|---|---|
+| A2-R1, the first reader's P1: a press on "Filters" that the page answers by shutting the fold (in answer to its toggle) | 2.1 | RED, 1 of 2 | green | `GallerySidebar.jsx` a884e10e891acdbdeeebc1abbc3970aca93cd481e4260a03138c7ec1f4cb6ac1 |
+| A2-N1, mine (the thing half taken away) | 2.1 | GREEN, 2 of 2 | green | as above |
+| A2-N2, mine (taken away another way) | 2.1 | GREEN, 2 of 2 | green | as above |
+| A2-R4, the first reader's P4: a second grammar head (no h1) on the list as rendered | 2.2 | RED, 1 of 38 | green | `GalleryPage.jsx` 9f2c9a1bacd8158e9896eaae270c87e912a6ca85ca12f16a77b6d036561a3bd0 |
+| A2-R5, the first reader's P5: the shared page header rendered on the list, written in `GalleryList.jsx` | 2.2 | RED, 1 of 38 | green | `GalleryList.jsx` f8e69c71209a8c9e09449de8a8c63ff4cfe5f5a0d88a6f14c1dc14bad5623220 |
+| A2-N3, mine (taken away in another state) | 2.2 | GREEN, 38 of 38 | green | as above |
+| A2-N4, mine (taken away in another form) | 2.2 | GREEN, 38 of 38 | RED, 1 of 38 | `GalleryPage.jsx` as above |
+
+A2-N1 and A2-N2 are real faults, not plants that missed: the probe `tools/ac2FoldProbe.test.jsx.txt` (copied into the
+tip's worktree while each stood, run by name, deleted; it asserts nothing) reads, unplanted: the fold open 5 ms and
+205 ms after the press, the facets displayed; under A2-N1: open at 5 ms, SHUT at 205 ms; under A2-N2: open at both,
+the facets NOT displayed (`out/A2-probe.txt`). A2-N3 puts the second head in a branch the arm's one render does not
+reach (READ in the source); A2-N4 imports the shared header in the page file. Their forms went to the chair by
+message (RULE 13). WHAT IS NOT HELD:
+- 2.1: "settled" is read as the queue's immediate turns only, so a fold the page shuts a moment later is green
+  (A2-N1); and `seen` reads `hidden`, `aria-hidden` and the shut fold only, so facets kept from sight another way in
+  the open fold are green (A2-N2).
+- 2.2: "ONE grammar head" is counted in the one state the arm renders (the desk, the Settlements tab, no results), so
+  a second head in another state is green (A2-N3); and the source negative reads the shared header's path in one form
+  of writing only, so an import of it in another form, not rendered in the one state, is green (A2-N4; the old arm
+  red).
+
+### A3. UNPLANTED, EACH ARM BY NAME, THREE RUNS: GREEN THREE TIMES
+
+`npx vitest run <file> -t "<the arm's name>"` through `scripts/gate-tail.sh`, at the tip: 2.1 ("read once the press
+has settled") 1 passed, 1 skipped, three times; 2.2 ("ONE grammar head") 1 passed, 37 skipped, three times; every exit
+0 (`out/A3-runs.txt`).
+
+### PART A'S WORD: AC2 AMEND
+
+The cures do what they say for the faults the first reader named: its three green plants are red now (A2-R1, R4, R5).
+They do not hold the arms' titles against faults beside them, and 2.2 lost one thing its old arm held. AMEND, as
+guarantees:
+- 2.1: PRESSING "Filters" SHOWS THE FACETS TO A PERSON AND THEY STAY SHOWN: READ AFTER EVERY EVENT THE PRESS SET OFF
+  HAS RUN (its timers included, to a bound the arm states), AND "SHOWN" READ AS A PERSON SEES IT, so a fold the page
+  shuts after the press, or facets kept from sight by any means in the page, are red.
+- 2.2: THE GALLERY'S LIST HOLDS EXACTLY ONE GRAMMAR HEAD IN EVERY STATE IT HAS (at the least the desk and the phone),
+  AND NO FILE OF THE LIST IMPORTS THE SHARED PAGE HEADER IN ANY FORM OF WRITING: the negative reads at the least all
+  the old arm read (the walker green).
 
 ## B. THE GUIDE'S REFERENCE ROWS (`lane/site-page-guide-2026-12-08`; 4945e44954 the lane before the first cure, 8452b906b the base, units 3f6e8e15f and a0b968cc8, tip 2f30affdd)
 
