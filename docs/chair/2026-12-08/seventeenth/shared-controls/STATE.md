@@ -1348,5 +1348,42 @@ EQUAL in both views. The tip says: group "Construction scope": button "Settlemen
 "Segmented md" / "Segmented sm" / "Create switch": button "Basic" [pressed], button "Advanced". Tab order unchanged. The
 DM screen's printed text: equal at 1440 and at 390.
 
-NEXT IN THIS SECTION: the proof on the seven pages (running: base twice, tip once, every page of the set at both widths);
-then their pictures.
+THE PROOF (`rebuild-guard/tools/proofPages.mjs`, unmodified; no probe copy this time, the spoken check above stands for
+it), builds of ce3652f8fb and of f245263c10's `src` (scratch worktrees), 13 pages at 1440 and 390 = 26 page-widths: the
+plan's seven (`gallery`, `gallery-empty`, `gallery-maps`, `gallery-campaigns`, `screen`, `create-basic`, `create-advanced`)
+and, as controls, the set's pages for every other file that imports Segmented (`library`, `library-empty`, `library-anon`
+for LibraryToolbar; `realm`, `surveyor` for the Surveyor's two; `admin-refusal` for AdminAnalyticsPanel). NARROWED, AND
+WHY: a take of the whole set ran at about 50 minutes (150 page-widths), three takes 2.5 hours under a usage window that
+may cut the seat; this unit changes only `Segmented.jsx` and the new `switchFace.js`, which nothing else imports (`grep`
+of `src/`: 11 importers of Segmented, `switchFace` only by Segmented), and no stylesheet; seat 6's full-set probe found
+Segmented on no page of the set outside the seven. A page outside them that does not render Segmented cannot move by this
+change; the full set was NOT taken, and a joiner who wants it runs the full take.
+BASE BESIDE BASE (the noise): 0 of 26 differ. BASE BESIDE TIP: 14 differ, EXACTLY THE SEVEN PAGES AT BOTH WIDTHS; the
+other six pages equal to the pixel at both widths. TEXT AND WORDS EQUAL ON ALL 26. Every moved page keeps its height, and
+every changed pixel lies inside the switch's own box:
+
+| page | 1440: pixels, box of change | 390: pixels, box of change |
+|---|---|---|
+| create-basic | 5069, (191,152)-(348,191) | 7058, (83,102)-(240,154) |
+| create-advanced | 5069, same box | 7058, same box |
+| screen | 7568, (1096,143)-(1304,186) | 9404, (28,141)-(236,193) |
+| gallery-empty | 10824, (136,240)-(432,283) | 13452, (28,274)-(324,326) |
+| gallery | 10824, same | 13452, same |
+| gallery-maps | 10787, (136,240)-(431,283) | 13406, (28,274)-(323,326) |
+| gallery-campaigns | 10824, (136,240)-(432,283) | 13452, (28,274)-(324,326) |
+
+(One earlier take of `screen` alone showed 210 px in the header's account plate at 390; the full runs show the plate
+masked and equal: noise, not this unit.)
+
+PICTURES, THE REST: 8d10505171 (`u6b-switch-{gallery,gallery-empty,gallery-maps,gallery-campaigns,create-basic,
+create-advanced}-{1440,390}.jpg` and `u6b-switch-every-state.jpg`), Today ce3652f8fb beside Rebuilt f245263c10, README
+updated. With d322de692a, every page that shows a Segmented, and the Realm's.
+
+UNIT 6b, SUMMED: every page-width that moved: the 14 above (the seven pages at both widths), inside the switch alone.
+CEILINGS: equal at base and tip, none moved. LOWEST CONTRAST: 13.05 to 1 (the unchosen letters on the button's fill).
+GATES: the three in each push's hook (five pushes, all passed). FOR THE OWNER'S SIGNING: nothing (no pin re-recorded, no
+ceiling raised). STOPS: none reached. LEFT FOR THE CREATE LANE (not this seat's): pointing `crChip.js` at
+`primitives/switchFace.js`, and the fold of Create's switch onto Segmented (the line above). The census's 3 red rows
+(Badge, FounderBadge) stand as at ce3652f8fb, unit 5's.
+
+SHARED CONTROLS 7 BUILT (the sha of the commit carrying this line; the close line goes to the chair).
