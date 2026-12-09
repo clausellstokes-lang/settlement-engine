@@ -21,33 +21,54 @@ const noop = () => {};
 // nothing out and keeps a closed fold's contents in the page as if it were open, so presence in the page says nothing
 // of what a visitor sees. This reads the HTML rendering rule itself: a closed `details` shows its own summary and
 // nothing else, and a hidden element shows nothing.
+// AS A PERSON SEES IT (SITE-PAGE GALLERY 7, 2026-12-09, the reader AMENDS CHECK 2, row 2.1): the attribute and the fold
+// are not all a page can hide a thing by. Read also, through the computed style (jsdom cascades inline and sheet
+// styles and inherits `visibility`, measured in this seat): the element's own `visibility` hidden or collapse; on the
+// element or any ancestor, `display: none`, `opacity: 0`, a zero box (width, height, max-width or max-height `0px`)
+// whose overflow is not visible, or a `transform` that scales to nothing; on any ancestor, `content-visibility: hidden`.
 function seen(el) {
+  const own = getComputedStyle(el);
+  if (own.visibility === 'hidden' || own.visibility === 'collapse') return false;
   for (let n = el; n && n !== document.body; n = n.parentElement) {
     if (n.hidden || n.getAttribute('aria-hidden') === 'true') return false;
     const fold = n.parentElement;
     if (fold?.tagName === 'DETAILS' && !fold.open && n !== fold.querySelector(':scope > summary')) return false;
+    const cs = getComputedStyle(n);
+    if (cs.display === 'none' || cs.opacity === '0') return false;
+    const zero = [cs.width, cs.height, cs.maxWidth, cs.maxHeight].includes('0px');
+    if (zero && cs.overflow && cs.overflow !== 'visible') return false;
+    if (/scale[XY]?\(\s*0(?:\.0*)?\s*[,)]/.test(cs.transform || '')) return false;
+    if (n !== el && cs.getPropertyValue('content-visibility') === 'hidden') return false;
   }
   return true;
 }
 
-// THE PRESS SETTLED (SITE-PAGE GALLERY 6, 2026-12-09, the reader AMENDS CHECK 1, row 2.1). A fold's `toggle` is not
-// delivered inside the press: it is queued, and runs after the press returns. A page that answers it (a fold shut again
-// as it opens) does so there, after any read made at the instant of the press. So `press` clicks, then lets the queue
-// run until a turn of it passes with no further toggle, and returns how many toggles the press set off; the arm reads
-// only then, as a person sees the fold once the page has answered.
-async function press(el, fold) {
+// EVERY EVENT THE PRESS SET OFF, TIMERS INCLUDED, TO A STATED BOUND (SITE-PAGE GALLERY 7, 2026-12-09, the reader
+// AMENDS CHECK 2, row 2.1). A fold's `toggle` is queued and runs after the press returns; a page may answer it there, or
+// later still, from a timer it sets in answer (the reader's own probe read at 5 ms and at 205 ms). Settling on two quiet
+// turns of the queue (SITE-PAGE GALLERY 6) ended the read before such a timer came due. So `press` clicks, then reads
+// the fold at EVERY turn of the queue from the press until SETTLE_MS of real time have passed (every timer, frame and
+// event the press set off that comes due inside that bound has run by the last read), and returns how many toggles the
+// press set off and the first read, if any, at which `shown` was false. THE BOUND: a timer set by the press to fire
+// later than SETTLE_MS (800 ms, four times the reader's latest probe) is outside this arm, and said so here.
+const SETTLE_MS = 800;
+async function press(el, fold, shown) {
   let toggles = 0;
   const count = () => { toggles += 1; };
   fold.addEventListener('toggle', count);
   fireEvent.click(el);
-  const turn = () => new Promise((r) => setTimeout(r, 0));
-  for (let last = -1, quiet = 0, i = 0; quiet < 2 && i < 50; i += 1) {
-    await turn();
-    if (toggles === last) quiet += 1;
-    else { last = toggles; quiet = 0; }
+  const t0 = performance.now();
+  let lapse = null;
+  let reads = 0;
+  for (;;) {
+    await new Promise((r) => setTimeout(r, 0));
+    const at = Math.round(performance.now() - t0);
+    reads += 1;
+    if (lapse === null && !shown()) lapse = `not shown at ${at} ms after the press (read ${reads})`;
+    if (at >= SETTLE_MS) break;
   }
   fold.removeEventListener('toggle', count);
-  return toggles;
+  return { toggles, lapse, reads };
 }
 
 describe('GallerySidebar — restored affordances (RESTORATION #14)', () => {
@@ -70,7 +91,10 @@ describe('GallerySidebar — restored affordances (RESTORATION #14)', () => {
   // SETTLED (SITE-PAGE GALLERY 6, 2026-12-09, the reader AMENDS CHECK 1, row 2.1): every read after the press is made
   // once the press has settled (`press`, above: the fold's toggle delivered and the queue quiet), so a fold that opens
   // and does not stay open is red too.
-  test('mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing "Filters" shows the facets, read once the press has settled', async () => {
+  // TO A BOUND, AS A PERSON SEES (SITE-PAGE GALLERY 7, 2026-12-09, the reader AMENDS CHECK 2, row 2.1): the facets are
+  // read at every turn from the press to SETTLE_MS, timers included, and `seen` reads the computed style too; a fold
+  // shut by a timer the press set, or facets hidden by a style, is red.
+  test('mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing "Filters" shows the facets to a person and they stay shown, read at every turn to the stated bound', async () => {
     mobile = true;
     const GallerySidebar = (await import('../../src/components/gallery/GallerySidebar.jsx')).default;
     const { container } = render(<GallerySidebar form="phone" filters={{}} onToggleArray={noop} onToggleBool={noop} isSignedIn={false} />);
@@ -82,9 +106,12 @@ describe('GallerySidebar — restored affordances (RESTORATION #14)', () => {
     expect(heads.map((h) => h.textContent)).toContain('Size');
     expect(fold.open).toBe(false);
     expect(heads.filter(seen)).toEqual([]);
-    const toggles = await press(trigger, fold);
-    expect(fold.open).toBe(true);
+    const shown = () => fold.open && heads.every(seen) && seen(screen.getByText('Size'));
+    const { toggles, lapse, reads } = await press(trigger, fold, shown);
     expect(toggles, 'the press delivered the fold\'s toggle before the arm reads').toBeGreaterThanOrEqual(1);
+    expect(reads, 'the fold was read at more than one turn after the press').toBeGreaterThan(1);
+    expect(lapse, `the facets stay shown at every read to ${SETTLE_MS} ms after the press`).toBeNull();
+    expect(fold.open).toBe(true);
     expect(heads.filter(seen)).toEqual(heads);
     expect(seen(screen.getByText('Size'))).toBe(true);
   });

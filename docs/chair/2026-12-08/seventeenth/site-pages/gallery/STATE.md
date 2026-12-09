@@ -833,3 +833,53 @@ the texts above. No product file changed in this seat: `git diff --stat 7e20b85e
 and this STATE alone.
 
 SITE-PAGE GALLERY 6 BUILT 503bec78d
+
+## SITE-PAGE GALLERY 7
+
+`git rev-parse HEAD` at the seat's start: 0bc277e03dc322d4a3adecdff061688fec636ae2 (2026-12-09 04:41 UTC; the checkout
+stood at 53a5dca54, an ancestor, and was fast-forwarded to the lane's tip). The second reader AMENDS CHECK 2
+(`lane/amends-check-2-2026-12-09` at 35b2b3259, its part A) read SITE-PAGE GALLERY 6's two arms by four plants of its
+own, each green: AMEND, BOTH ARMS. This seat changes the two test files and this STATE, nothing else: no product file.
+
+THE PLANTS, each laid alone by a tool of this seat's (`tools/plant.py` in the seat's scratch, not pushed: it writes the
+plant into the product file, runs the arm's file by name through `scripts/gate-tail.sh`, writes the saved bytes back
+and prints the sha256 of the three product files; with `base` it also puts the arm's test file as at 0bc277e03 in place
+for the run and writes it back). The forms stay in the chair's prompt; here each is named by what it breaks for a person.
+- P1 (the first reader's): the phone's Filters fold shuts itself the moment it opens.
+- P4 (the first reader's): the page writes a second grammar head under the first.
+- P5 (the first reader's): the list imports the shared page header and draws it over the results.
+- N1 (the second reader's): the phone's Filters fold opens, then a timer shuts it a moment later (50 ms).
+- N2 (the second reader's): the facets inside the opened fold are hidden by a style (`display: none`), not an attribute.
+- N3 (the second reader's): on a phone only, the list writes a second grammar head over the filters and results.
+- N4 (the second reader's): the page imports the shared page header in double quotes under another local name and
+  draws it on the facet hub, a branch the arm does not render.
+
+The three product files' sha256, at the start and after every plant (the reader's figures): `GallerySidebar.jsx`
+a884e10e891acdbdeeebc1abbc3970aca93cd481e4260a03138c7ec1f4cb6ac1, `GalleryList.jsx`
+f8e69c71209a8c9e09449de8a8c63ff4cfe5f5a0d88a6f14c1dc14bad5623220, `GalleryPage.jsx`
+9f2c9a1bacd8158e9896eaae270c87e912a6ca85ca12f16a77b6d036561a3bd0.
+
+### (2.1) THE PHONE ARM: SHOWN TO A PERSON, AND STAYS SHOWN, READ AT EVERY TURN TO A STATED BOUND: CURED
+
+- WHY IT STAYED GREEN: (a) the settling ended after two quiet turns of the queue, a few milliseconds, so a timer the
+  page set in answer to the press (N1, 50 ms) came due after the last read; (b) `seen` read the hidden attribute,
+  `aria-hidden` and a shut fold only, so facets hidden by a style (N2) read as seen.
+- THE CURE, (a): `press` now reads the fold at EVERY turn of the queue from the press until SETTLE_MS of real time
+  have passed, and returns the first read at which the facets were not shown. THE BOUND: 800 ms, four times the
+  reader's latest probe (205 ms); a timer the press sets to fire later than 800 ms is outside the arm, and the file
+  says so. At every read the fold must be open and every facet heading, and "Size", seen. The arm also asks the press
+  delivered the fold's toggle and that more than one read was made.
+- THE CURE, (b): `seen` reads the computed style as well (jsdom cascades inline and sheet styles and inherits
+  `visibility`, measured in this seat by a probe test, removed): the element's own `visibility` hidden or collapse; on
+  the element or any ancestor `display: none`, `opacity: 0`, a zero box (width, height, max-width or max-height 0px)
+  with overflow not visible, a `transform` scaling to nothing; on any ancestor `content-visibility: hidden`. jsdom lays
+  nothing out, so a box is read from its declared size, not a measured one: a box made zero by layout alone (say, a
+  grid track of 0) is not read here, and is said so.
+- Every check the arm had is kept.
+- AFTER, the arm's file by name (`tests/ui/gallerySidebarRestore.test.jsx`): unplanted, three runs, each 2 passed,
+  exit 0. N1 at the base GREEN (2 passed), after RED ("the facets stay shown at every read to 800 ms after the press":
+  not shown at 53 ms). N2 at the base GREEN (2 passed), after RED (not shown at 1 ms). P1 at the base RED (1 failed),
+  after RED (not shown at 1 ms). Every product file's sha256 equal after each plant.
+- `negativeAssertionAnchor.walker` 9 passed, exit 0. `sovereigntyLightingContract.walker` 1 failed (the estate's file
+  count, 4183 against 3996, the standing red named in GALLERY 6's close; no test file added) and
+  `observedShapeReaders.walker` 2 failed (standing), as at the base.
