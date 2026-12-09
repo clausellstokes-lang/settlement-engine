@@ -1030,7 +1030,7 @@ phone census's rows above, held by `phoneChromeFloor.census`, re-recorded by nob
 | 1, 2 | the help mark | BUILT (seat 3) |
 | 4 | the refusal notice | BUILT at 5986e1a024 (seat 4); its dossier and Realm pictures 8abbf51f6e (seat 5) |
 | 5 | the badge family | BUILT at afecf2deae for Badge, StateBadge, FounderBadge (seat 5); PILL a STOP, with unit 3 |
-| 6 | segmented and the phone's tabs (proposal 8) | NEXT, NOT STARTED |
+| 6 | segmented and the phone's tabs (proposal 8) | BUILT at 05894fbe1f and 5053d7f3ff (seat 6); see SHARED CONTROLS 6 |
 | 3, 13, 11's tinted fold | HELD for the owner's word | |
 | 12 | waits for the sign-in lane | |
 | 7 to 11 | a later seat's | |
@@ -1048,3 +1048,162 @@ without scrolling as at the base. A golden or stored picture that moves: STOP fo
 
 SHARED CONTROLS 5 STOP <unit 6>: units 4a and 5 (Badge, StateBadge, FounderBadge) built; Pill a STOP with unit 3; unit 6
 left whole for the next seat (the seat's context would not carry its proofs and its browser checks).
+
+## SHARED CONTROLS 6
+
+d2e2fa2e93296fd8a8bb3b42c2c6bd67b289d346 (the lane's tip as the seat took it; local HEAD was 5796fe346, fast-forwarded to it)
+
+Seat: SHARED CONTROLS 6 of the seventeenth chair, 2026-12-09. Unit: 6 (the segmented control and the phone's tabs).
+
+THE CHAIR'S RULINGS ON THIS SEAT (recorded): (a) no seat re-records a row of the phone census; (b) where a shared part
+reaches a dossier page or a page of the Realm, that page goes to the owner old beside new before the lane joins; (c) one
+drawing must stand across the site: the seat reads the Create lane's Basic / Advanced switch and reports, builds item 8
+as proposed, changes no file of the Create lane; the chair rules which drawing stands.
+
+### RULING (c), WHAT WAS FOUND (sent to the chair before the build)
+
+On `lane/site-page-create-2026-12-08` at fe06914c, Create's Basic / Advanced switch is NOT the shared Segmented:
+`generate/ChangeModeBar.jsx` there drops the Segmented import and draws two Buttons in its own `role="group"`
+"Generation mode" with `aria-pressed`, styled by its own `generate/crChip.js`. ITS DRAWING: square, 44 px high, 14 px;
+unchosen the button's plain face (`--oc-btn-fill`, `--oc-btn-border`, `--oc-btn-ink`, 600); chosen a FILLED box, ground
+`--oc-ink-strong`, letters `--sem-page-bg`, 800. THIS LANE'S (item 8, chosen as in 4): no ground, the deepest ink, 800,
+a 2 px deepest-ink rule under; unchosen the secondary ink, 600. Both square and 14 px; they differ in how "chosen" is
+told. On THIS lane's base, ChangeModeBar still draws through Segmented, so Create's switch here takes item 8 (pictured,
+`u6-segmented-create-mode-*`). THE CHAIR RULES which drawing stands.
+
+### UNIT 6, THE SEGMENTED CONTROL AND THE PHONE'S TABS (proposal item 8): BUILT at 05894fbe1f, tabs' padding 5053d7f3ff
+
+WHAT: `primitives/Segmented.jsx` and `primitives/MobileTabStrip.jsx`, each its own one place.
+SEGMENTED: square (its two 999 px corners go), the group a hairline box `1px solid var(--oc-ink-hairline)` (the same
+#C8B89A as BORDER, now the ink token), no ground (the group's CARD_ALT and the chosen option's CARD go), no shadow (the
+chosen option's ELEV[1] goes), 14 px (`FS['14']`) at both sizes (were 13 md, 12 sm). Chosen: `--oc-ink-deepest`, 800, a 2
+px rule under in the same ink; unchosen: `--oc-ink-secondary`, 600, the rule transparent (written as the bottom border's
+three longhands beside `borderTop/Left/Right: none`, so React sees no shorthand collision when the choice moves).
+THE TABS: no ground of their own (the strip's CARD_HDR band and the lit tab's CARD go), the row's one hairline in
+`--oc-ink-hairline`, 14 px (were 12). The lit tab: `--oc-ink-deepest`, 800, its 2 px rule in the deepest ink (was
+GOLD_DEEP words, a GOLD rule); the rest `--oc-ink-secondary`, 600 (was MUTED). The launch skin and the crisis mark keep
+their decided faces whole (only their size moves to 14). The edge cue's fade comes from the page's paper
+(`--sem-page-bg`, was CARD_HDR). Side padding 8 px (SP.sm, was 12): at 14 px with 12 a side, Account's strip at 390 showed
+3 tabs before scrolling where the base showed 4 (the probe: 62+69+94+79 = 304 px fitted at the base, 68+77+106+88 = 339
+did not); at 8 a side, 4 show. Kept: every prop, role, `aria-pressed` / `aria-selected`, roving tab index, arrow / Home /
+End, the 44 px floor at a phone (Segmented's `useIsMobile` idiom and the tabs' `minHeight: 44`), every word.
+NO DISABLED STATE EXISTS in either part (no prop, no opacity in either file; the census's "opacity" mark for the tabs is
+its tool's reading, not found in the source).
+
+GUARD, written first: `tests/components/segmentedTabsDrawing.test.jsx`, both parts rendered at a desk and at a phone
+(Segmented sm and md, three options, one chosen; the tabs with a plain, a launch and a crisis tab, each chosen in turn): no
+ground (computed AND inline: jsdom's computed ground drops a `var()`, the inline keeps it), square, no shadow, nothing
+dimmed, no run under 14 px; the group's box `1px solid var(--oc-ink-hairline)`, the strip's rule the same; chosen and
+unchosen as item 4 states (ink, weight, the 2 px rule read as the shorthand or its longhands). At the base d2e2fa2e93: 4
+failed | 0 passed (each at the ground arm). At the unit: 4 passed. PLANTS (each on a copy, restored): a ground on
+Segmented's chosen option; a ground on the lit tab; a corner on the group; Segmented sm at 12 px; the lit tab in gold ink;
+a shadow on the lit tab; the strip's band back: each 2 failed | 2 passed. The first draft's ground arm read the computed
+ground alone and the first plant passed it; the inline read was added and the guard run again at the base (the same 4 red).
+
+THE WORDS AND THE ACTS, UNCHANGED, BY THE PINS UNEDITED: `foundationPrimitives` 7 / 7, `mobilePrimitives` 12 / 12,
+`mobileTapFloor` 12 / 12, `dossierTabStripTone` 2 / 2, `galleryPage` 6 / 6, `libraryMobile` 5 / 5, `surveyorDoor` 45 / 45,
+`tableLedgerPanel` 12 / 12, `lucideTotality` 12 / 12, `instantWorldMagicQuestion` 12 / 12. NO PIN WAS EDITED.
+`dossierTabStripTone` reads the launch tab's rule through `style.borderBottom`, so the tabs keep the shorthand (a longhand
+draft reddened it with the launch face unchanged; the draft was dropped, not the pin).
+
+| reader's check | base d2e2fa2e93 | unit 5053d7f3ff |
+|---|---|---|
+| Segmented, the group | CARD_ALT ground, BORDER hairline, 999 px corner | no ground, `--oc-ink-hairline` hairline, square |
+| Segmented, chosen | CARD ground and ELEV[1] shadow, `--oc-btn-ink`, 800, 13 px (12 sm), 999 px corner | no ground, no shadow, `--oc-ink-deepest`, 800, 14 px, a 2 px deepest-ink rule under, square |
+| Segmented, unchosen | no ground, `--oc-ink-secondary`, 600, 13 / 12 px | the same ink and weight, 14 px, a transparent 2 px rule |
+| the tabs, the strip | CARD_HDR band, BORDER rule under | no ground, `--oc-ink-hairline` rule under |
+| the tabs, lit | CARD ground, GOLD_DEEP, 800, 12 px, a GOLD rule | no ground, `--oc-ink-deepest`, 800, 14 px, a deepest-ink rule |
+| the tabs, idle | MUTED, 600, 12 px | `--oc-ink-secondary`, 600, 14 px |
+| the tabs, launch / crisis | decided faces, 12 px | the same faces, 14 px |
+| keyboard focus | the product's ring | the same ring (pictured) |
+
+GATES, by name, base d2e2fa2e93 beside the unit: `negativeAssertionAnchor.walker` 9 / 9; `sovereigntyLightingContract.walker`
+1 failed | 33 at both (the base's red); `sovereigntyKindPools.walker` 53 / 53; `contrast.test.js` 78 / 78;
+`pageClashCensus.walker` 4 / 4; `deepCraftKillList` 4 / 4 and `rawColorLiteral` 18 / 18 with the ceilings below;
+`publicChromeFloor.census` 1 failed | 11 at both, its failure text identical; `phoneChromeFloor.census` 3 failed | 6 at both,
+its failure text identical line for line. The push hook's three gates passed on 05894fbe1f, 5053d7f3ff and 38765e865d.
+
+CEILINGS LOWERED IN THE UNIT'S COMMIT (the joiner sets the sum):
+| ceiling | base | tip | difference |
+|---|---|---|---|
+| `deepCraftKillList` borderRadius | 74 | 72 | -2 (Segmented's group and option) |
+| `deepCraftKillList` boxShadow | 59 | 58 | -1 (Segmented's chosen lift) |
+| `deepCraftKillList` rgbaLiterals / tintedCallouts | 155 / 152 | 155 / 152 | 0 |
+| `rawColorLiteral` BUDGET | 1179 | 1179 | 0 (the tabs' 3 hex are the crisis mark's, a decided face, kept) |
+(`tools/ceilings.mjs` at the tip: Segmented 0 in every column; MobileTabStrip 0 but hexLiterals 3, the crisis mark.)
+
+THE PHONE CENSUS'S ROWS THAT MOVE: NONE. The tabs' 12 px was `FS.sm`, never a `chromeFontSize` read; no ruling sits in
+either file; the census's failures are the same text at the base and the unit.
+
+THE PROOF (`rebuild-guard/tools/proofPages.mjs`, two scratch worktrees, builds of d2e2fa2e93 and 5053d7f3ff), 150
+page-widths. A scratch copy of the tool (never committed) added a probe after each page's picture and text: every
+`role=group` of `aria-pressed` buttons and every `role=tablist`, drawn and spoken (`ariaSnapshot`), an 80-press Tab walk,
+the arrow keys in each tab list, and a clip of each control at rest and under keyboard focus. BASE BESIDE BASE (the
+noise): `create@1440` 4440 px and one text line; nothing else. BASE BESIDE TIP: 28 page-widths differ, every one by these
+two parts; TEXT AND WORDS EQUAL ON ALL 150 (create@1440's one line is the noise's own line). MOVED: `gallery@1440` 558763
+px and `gallery-empty@1440` 241930 px, the height 1587 to 1590 (the switch 32 to 35 px at a desk; the page below shifted 3
+px); `gallery@390` 13909, `gallery-empty@390` 13909, `gallery-maps` 25808 / 13839, `gallery-campaigns` 25860 / 13887 (1440 /
+390); `screen` 26975 / 9653; `create-basic` 5031 / 6919, `create-advanced` 5055 / 6942 (Create's mode switch); the Account
+strip at 390 on `account-profile`, `-security`, `-subscription`, `-messages` 14356 each, `-support`, `-data` 14352,
+`-preferences`, `-ai` 14358; THE DOSSIER at 390: `create-made` 12828, `moment-card` 12828, `public-frame` 11462,
+`gallery-report` 11462, `party-link` 11452. At 1440 the dossier draws its own desk strip (`DossierTabStrip`, not this
+unit), equal to the pixel. No page of the set shows the switch on the Realm (`realm`, `surveyor` probed: no segmented
+group visible); the census's realm site is the Surveyor's "Construction scope" (`surveyor/ConstructionPanel.jsx`, shown
+only with a realm open). An earlier unit run (at 05894fbe1f) had `account-messages@390` gain one text line, the strip's
+edge cue "‹" (decorative, aria-hidden) as the wider tabs scrolled; at 5053d7f3ff it is equal.
+
+BY A BROWSER, base beside unit (the probe, every page of the set): SPOKEN (`ariaSnapshot` of every control: role, name,
+pressed / selected) equal on all 150; ARROW KEYS (Right, Right, End, Home, Left in every visible tab list, the focused
+tab and its `aria-selected` after each) equal on all 150; TAB ORDER: the 80-press walk is a window of one cycle whose
+start and wrap move with the page's scroll (base beside base differed on 44 pages, a "Scroll to top" button and the wrap);
+on the 7 pages where base and unit differ, each is the same sequence shifted (contained or overlapping), no control's
+place moved. ON A PHONE: every tab 44 px high or more (Account and the dossier: 44 at both; the narrowest 47 px wide, was
+51), Segmented's options 44 at 390; TABS SHOWN WITHOUT SCROLLING: Account 4 of 7 at both (`account-ai`, whose lit tab is
+scrolled in, 3 at the base, 4 at the unit; `account-preferences` 3 at both), the dossier's 3 of 3 and 2 of 2 at both.
+
+CONTRAST, each state's ink on the ground it stands on (WCAG; the ground the probe read under each control):
+| ground | deepest #1B1408 (chosen) | secondary #6B5340 (unchosen) | base's chosen tab, GOLD_DEEP #8C6F32 |
+|---|---|---|---|
+| Account, Gallery, the DM screen, read #F7F0E4 (1440 and 390) | 16.12 | 6.31 | 4.18 |
+| Create's mode switch, read #FAF4E8 | 16.67 | 6.53 | 4.32 |
+| the dossier's strip at 390, read #FFFBF5 | 17.71 | 6.94 | 4.59 |
+| the paper `--sem-page-bg` #FBF5E6 | 16.78 | 6.57 | 4.35 |
+| the parchment card step #F4EAD0 | 15.24 | 5.97 | 3.95 |
+| THE COMING PAPER #EADDBA (another lane's) | 13.52 | 5.30 | 3.51 |
+THE LOWEST: on a real page, 6.31 (an unchosen option or tab on #F7F0E4); by token, 5.30 (secondary on the coming paper). Of the
+Segmented sites off the set's pages, six files were read by their source for a dark ground (ConstructionPanel,
+SurveyorWorkshop, InterviewPanel, TableLedgerPanel, AdminAnalyticsPanel, InstantWorldEntry): none names a field or dark
+ground (PLAUSIBLE: by reading, not measured); LibraryToolbar and ManageGallery were not read. The launch and crisis faces are unchanged and not re-measured.
+
+PICTURES (pushed alone, 38765e865d): `pictures/units/u6-segmented-{gallery,create-mode,screen}-{1440,390}.jpg`,
+`u6-tabs-account-390.jpg`, `u6-tabs-account-scrolled-390.jpg`, THE DOSSIER `u6-tabs-dossier-{create-made,public-frame}-390.jpg`,
+and `u6-segmented-every-state.jpg`, `u6-tabs-every-state.jpg` (at rest and keyboard focus, Today beside Rebuilt, from the
+proof's run); README lines in `pictures/units/README.md`. NOT PICTURED: the Realm's switch (above), a picture owed.
+
+FOR THE OWNER (wave 8): the round "pill" switches (the Gallery's Settlements / Maps / Campaigns, Create's Basic / Advanced,
+the DM screen's audience, the Library's and the Surveyor's lenses) become a square thin-lined box with no fill and no
+shadow; the chosen word is the darkest and heaviest with a dark line under it; the words grow from 12 or 13 px to 14. On a
+phone, the tab rows (Account's sections, the dossier's tabs) lose their pale band and the gold lit tab: the lit tab is the
+darkest ink with a dark line, the rest a brown; words 12 to 14 px; as many tabs show at once as before. The launch tabs'
+regal face and the crisis tab's black-and-red face are unchanged. What each does, and what a screen reader says, is unchanged.
+
+FOR THE OWNER'S SIGNING: the 14 px; the chosen face told by weight and a rule (and ruling (c)'s choice against Create's
+filled box); the dossier's phone tabs (ruling (b), pictured).
+
+### THE BUILD ORDER, AS SHARED CONTROLS 6 LEAVES IT
+
+| # | unit | state |
+|---|---|---|
+| 1, 2 | the help mark | BUILT (seat 3) |
+| 4 | the refusal notice | BUILT at 5986e1a024 (seat 4); its dossier and Realm pictures 8abbf51f6e (seat 5) |
+| 5 | the badge family | BUILT at afecf2deae for Badge, StateBadge, FounderBadge (seat 5); PILL a STOP, with unit 3 |
+| 6 | segmented and the phone's tabs | BUILT at 05894fbe1f and 5053d7f3ff, pictures 38765e865d (seat 6); the Realm's picture owed; ruling (c) the chair's |
+| 3, 13, 11's tinted fold | HELD for the owner's word | |
+| 12 | waits for the sign-in lane | |
+| 7 to 11 | a later seat's | |
+
+RESUME (from this STATE alone): (1) THE REALM'S PICTURE for unit 6: a scratch harness (not committed, as seat 5's 4a) mounts
+`surveyor/ConstructionPanel.jsx` with a realm open, or Segmented exactly as it mounts it (`SCOPE_OPTIONS`, size sm,
+"Construction scope"), at the base d2e2fa2e93 and at 5053d7f3ff, 1440 and 390, rest and focus; push alone. (2) When the
+chair rules (c): if Create's filled box stands, Segmented's chosen face takes it here (the guard's `expectFace` re-pointed,
+old beside new); if item 8 stands, it is the Create lane's to fold crChip. (3) The next unit by the build order.
