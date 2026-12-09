@@ -855,3 +855,62 @@ Lint clean on the changed files.
 FOR THE OWNER: on Advanced, Character is no longer a cream box: the title, its two lines, the archetype buttons, Random
 and Custom stand on the page itself like Basic's; the chosen button is dark and bold with no tick; the five priority
 sliders are one dark ink instead of five colours, with their words in normal size type.
+
+PICTURES: PUSHED 87e6244bc (alone, with their tool `tools/shootAdvanced.mjs`; sent to the chair at once):
+`pictures-g/`, Advanced at 1440, today (934b5fc4d) beside rebuilt (8b0e556c2), the first screen and the whole page, and a
+README in a visitor's words. The whole-page pictures paint the fixed footer and the painting's edge again at the first
+screen's height: the capture, not the page (said in the README). To be removed in a commit of their own before the close.
+
+THE REQUEST ARMS AT THE CLOSE (`CREATE_ADVANCED_REQUESTS=1`, both tiers, on 8b0e556c2): 4 passed (4), 600 s, exit 0 (2026-12-09 02:17 to 02:27 UTC): THE REQUEST MADE FOR EVERY CHOICE IS EQUAL, free and paid (1034 / 1035 acts; the one act label ruling (2) renamed as in the reader's table).
+
+### THE READER'S TABLE (every test whose text this seat edited; old beside new)
+| file | old | new |
+|---|---|---|
+| tests/components/createFormFrame.test.jsx | two arms "advanced, desk, <tier>: the panel is equal to the base" (the whole panel byte for byte to `createFormFrame.advancedDesk.base.json`) | two arms "advanced, desk, <tier>: the parts not yet rebuilt are equal to the base" (the same base file and render, held part by part, the parts in `REBUILT` left out; at this tip `REBUILT = ['character']`) and two arms "advanced, desk, <tier>: Character is a section of the sheet; no card, band, corner, shadow or text under 14 px" (new); the helper `drawsNothing` (new) |
+| tests/components/createAdvancedCensus.expected.json | row 4 name and text "✓ Random" (folded and opened, both tiers); request act "button ✓ Random pressed" (both tiers) | "Random"; "button Random pressed" (ruling (2)'s row alone; 10 lines) |
+`createFormFrame.advancedDesk.base.json` is unchanged (still the base, read part by part).
+
+### FOR THE OWNER (what a visitor sees changed by this seat)
+- Advanced, Character: no longer a cream box; the title, its lines and every choice stand on the page like Basic's.
+- The chosen character (Random by default) is a dark, bold button; the tick before its name is gone (your ruling (2)).
+- The five priority sliders are one dark ink instead of five colours; their names and readings are in normal size type.
+FOR THE OWNER'S SIGNING: nothing. FOR THE SHARED-CONTROLS LANE: nothing yet (Disclosure's opt-in prop is section (c),
+not built by this seat). WORDS NOBODY RULED: none needed by (a).
+
+### RESUME PLAN (for a successor, from this section alone; supersedes F's point 1 for (a))
+0. `npm ci`. Builds as F's point 0 (base 934b5fc4d; the tip). The proof's before is unchanged:
+   `createAdvancedCensus.expected.json` (with ruling (2)'s row 4 re-recorded as above).
+1. (a) BUILT 8b0e556c2. Next, in order, a section a commit, each arm red first at the then tip (a scratch copy of the
+   tree with the new test file alone put in, as this seat did), then add the part to `REBUILT` in
+   `createFormFrame.test.jsx` and write its section arm on `drawsNothing`:
+   (b) Foundations' band and Fine-tune's insides. LayeredConfigurationPanel.jsx's desk branch (lines 177-192): use the
+   sheet branch for both paths (`<ConfigurationPanel showFineTune={advancedOnDesktop} sheet />`); census row 41's
+   select keeps "○ No. Historical mode" today on the desk: ConfigurationPanel prints "No. Historical mode" on the sheet,
+   so its census row (and request act "select Magic in the World = ○ No. Historical mode") moves under ruling (2):
+   re-record those rows only. Fine-tune's insides (src/components/ConfigurationPanel.jsx, `StressPanel` from line 82,
+   `NearbyResourcesPanel` from line 104): two tinted boxes (swatch #FDF8F0 and PARCHMENT), FS.xs/FS.xxs/FS.micro text,
+   gold stress chips with coloured edges and fills, resource chips in four states drawn by colour (off dim, allow
+   gold, abundant green, depleted orange: the state is ALSO printed as a word for abundant and depleted, and allow vs
+   off is told by colour and opacity alone today), a legend of four tinted swatches. On the sheet: sg-label headings,
+   sg-help-line lines, crChipStyle chips; KEEP a visible difference for each of the four states without adding
+   `aria-pressed` (the census holds states: a new attribute is a census move, a STOP). The Fine-tune Disclosure
+   itself is (c)'s: (b)'s arm must leave the Disclosure's own section and button out of `drawsNothing` and say so.
+   Run the request arms after (b) (about 11 minutes, background, its end read through a file).
+   (c) Disclosure's opt-in prop (`src/components/primitives/Disclosure.jsx`, 108 lines, shared): default byte for byte;
+   with the prop, classes in place of the CARD / CARD_HDR fills and borders (the sample's extra.css D: hairline top
+   rule, the hint right in ink-secondary at 14 px); keep the button, `aria-expanded`, `aria-controls`, the "▸"/"▾"
+   glyph span and the hint span (the census names include them: "▸Fine-tune: resources and stressOptional"). Write
+   the one line for the shared-controls lane naming the prop. The proof tool must show every other page equal.
+   (d) The constraints' band (LayeredConfigurationPanel.jsx lines 196-216, `DeepSection` lines 74-89): cr-section, h2
+   "Institutions, services and trade", help line "force or forbid specifics", Clear all beside; no -1 overlap; the hint
+   (FS.xs) as sg-help-line. Request arms after (d).
+   (e) The three panels (InstitutionalGrid 525, ServicesTogglePanel 238, TradeDynamicsPanel 225 lines): measure first.
+   (f) PlaceInRegionCard.jsx and WizardCloseout.jsx (the "YOUR SETTINGS" card in the pictures): the locked purchase
+   control's act, words and gold stay exactly (the chair's ruling: a selling control; the second gold is a row for the
+   owner). No selling pin loosened; one red is a STOP.
+2. Pictures after (b) and at the close, pushed alone: `node tools/shootAdvanced.mjs <work> <out> <label>`.
+3. Units 3 to 5, the join and the scroll proof: not this lane's seat to take before the ground lane's cure is joined
+   (unit 0 above moved the Advanced 1440 finding to the ground's lane).
+
+SITE-PAGE CREATE STOP (G, b): section (a) built at 8b0e556c2, pictures at 87e6244bc; this seat's context would not carry
+section (b) whole (Fine-tune's insides, the request run and the pictures), so it stops at the section's boundary.
