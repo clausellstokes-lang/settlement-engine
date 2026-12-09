@@ -613,7 +613,10 @@ entry, `first` and `settlement` never), a test's guarantee, so by ruling D it is
 | `tests/components/createFormFrame.test.jsx` | C, 4d1d4d2f2 (NEW) | (no test) | the page's root is the grammar's (`.sg`, the sheet, the head with its h1 and deck); Character is the grammar's h2 on the sheet path (7 arms) |
 | the same, arms added + `createFormFrame.advancedDesk.base.json` | D, ed0726a80 | (none) | "basic, desk/phone: Foundations is a section of the sheet, each field on the paper"; "advanced, desk, free/premium: the panel is equal to the base" (equal to the base json, React's generated ids read as one) |
 | the same, arm added | D, 80f606535 (ruling 2) | (none) | "basic, desk/phone: no tick, no ring; the chosen chip told by its weight and aria-pressed" |
-No other test's text was edited by this lane; seat E edited and re-recorded none.
+| `tests/config/viewGrounds.test.js` 1(a) | E (the chair's ruling 1, 2026-12-09) | "a view that is not listed keeps today's ground > generate:basic / generate:advanced resolves exactly as on the base, with today's ground" (the painting, the flow, the flags and the scrim as TODAY; ground 'today', no wash name, no width) | the two rows LEAVE that table (`LISTED_FORMS`); each gains "generate:basic / generate:advanced: the wash `create`, the working width, and today's painting for that mode" under "a listed view stands on the wash" (ground 'wash', washName 'create', width 'working', the TODAY row's painting fields equal, and `VIEW_GROUNDS.generate.pages[mode]` equal to that entry). TODAY's table itself untouched |
+| the same, 1(b) | E | `generate:custom`, `generate:null` in the not-listed table | the same, untouched (not moved, not reworded) |
+| the same, 1(c) | E | "the generation flow never takes the wash, whatever is listed": `resolveViewBackground({view:'generate', wizardMode:'basic'})` answers ground 'today' (on the product's listing) | on tables of its OWN handed to the resolver: "a whole-view entry for generate never washes a page of the flow: basic / advanced / custom / a settlement in the store" (four arms: ground 'today', no wash name, no width); "a pages entry washes ONLY the pages it names (basic alone named: advanced and a settlement keep today's ground)" |
+Seat E edited no other test and re-recorded none.
 
 ### FOR THE OWNER (the last section: what he would veto, the words nobody ruled, every figure that moved)
 VETO ROWS, old beside new, each with its wave (waves 2 and 3 are the type floor and one meaning for each hue; the
@@ -648,7 +651,7 @@ EVERY FIGURE THAT MOVED, old beside new:
 0. The tree: this section's last push. `npm ci`; the pins as C's point 0 (70 files) read 6 | 949 | 37 (992), the join's
    six. The proof builds are not kept (scratch): `T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs;
    node $T build --tree <a checkout at 934b5fc4d, node_modules linked> --work <pb>` and `--tree . --work <pt>`.
-1. (a) to (e) DONE. (f) THE CLOSE IS HELD by two findings put to the chair (2026-12-09 about 00:00 and 00:14 UTC):
+1. (a) to (e) DONE. (f) WAS HELD by two findings put to the chair (2026-12-09 about 00:00 and 00:14 UTC):
    (i) `tests/config/viewGrounds.test.js` red on 3 arms since 4d1d4d2f2 (whose re-cast: the chair rules; if this
    lane's, re-cast those three arms only, old beside new in STATE, then step 7's five files by name green);
    (ii) the scroll proof: Advanced at 1440 reading (i), Basic at 390 reading (iii), ten runs (figures above). Do what
@@ -656,5 +659,25 @@ EVERY FIGURE THAT MOVED, old beside new:
 2. Then close `SITE-PAGE CREATE BUILT <sha>` and report to the chair. Advanced's own controls are a later seat's (D's
    point 2).
 
-SITE-PAGE CREATE STOP <create-basic and create-advanced, (8f) the close>: (a) to (e) built and pushed; the close held by
-the two findings above, waiting on the chair's ruling.
+
+### THE CHAIR'S THREE RULINGS (2026-12-09 00:27 UTC) AND WHAT WAS DONE
+1. VIEWGROUNDS, THE RE-CAST IS THIS LANE'S: done as the reader's table rows 1(a) to 1(c) say. Before: 3 red | 39 passed
+   (42) on the tip (43/43 green at the base). After: 46 passed (46). PLANTS, CONFIRMED: the flow guard removed from the
+   resolver (`listed && (listed.pages || !today.isFlow)` made `listed`): 4 red, the four whole-view arms; a named page
+   ignored (a pages entry answering its first page whatever is asked): 3 red (the pages arm, and `generate:custom` and
+   `generate:null`, whose resolve then washes); `src/config/pageBackgrounds.js` restored, sha256 c40e2e566a0398c4 before
+   = after. THE RECIPE'S STEP 7 by name with viewPages and viewPageGround: 7 files, 398 passed, none red. Lint clean.
+2. THE SCROLL FINDING, BASIC 390 (iii): ACCEPTED AS NO DIFFERENCE (the same frame, pass 1 frame 4, on both sides, every
+   run within the base's own spread of 0 to 2); the figures stand as recorded in (c).
+3. THE SCROLL FINDING, ADVANCED 1440 (i): A REAL FINDING. It HOLDS THE LANE'S JOINING, not this close: `advanced` stays
+   listed; the bar passes to the seat that rebuilds the Advanced form on this lane: reading (i) must pass after its
+   rebuild (the rows and sets as in (c), `tools/scrollPasses.mjs`). No cure built. THE TRACE (what is rastered each
+   frame, tip beside base): NOT TAKEN; this seat's context would not carry it. Left for that seat.
+
+FOR THE JOINER: the first-screen lane lists `first` in the same row (`VIEW_GROUNDS.generate.pages`) on its own tree and
+re-casts `generate:null` there. At the join the row holds `first`, `basic` and `advanced`; this lane's comment above the
+row ("`first` (the first screen) and `settlement` (the wait and a made settlement) keep today's ground") is corrected
+there to say `settlement` alone keeps today's ground. In `tests/config/viewGrounds.test.js` keep both lanes' changes:
+this lane's `LISTED_FORMS` and its listed and flow arms, that lane's `generate:null` row as it re-casts it.
+
+CLOSE: see the next commit.
