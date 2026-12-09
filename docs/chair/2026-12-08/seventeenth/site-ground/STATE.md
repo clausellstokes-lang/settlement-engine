@@ -1336,3 +1336,77 @@ builds by `npm run build -- --mode e2e --outDir <dir>` (the postbuild prerender 
 build itself is whole); the sign-in scratch merge by `git worktree add --detach <scratch> HEAD`, `git merge --no-commit
 1e024e67af`, the two shared conflicts resolved by taking both lanes' entries, `node_modules` linked in; the worktree
 removed at the close.
+
+## SITE-GROUND 9
+
+`git rev-parse HEAD` at the seat's start: 230f85e5298e9dcf9ba9b1b77673e3636ea67d28 (the container's checkout stood at
+91ebd67cf and was fast-forwarded to the lane's tip, the tree clean). The lane's one writer from 2026-12-09 01:23 UTC.
+
+### UNIT 2a: THE MECHANISM, MEASURED BEFORE ANY PRODUCT CHANGE (no product file is changed by this push)
+
+THE TOOL: `node <tools>/mechanismB.mjs --base <served build> --routes <r,...> [--views 1440x900,800x900,1440x1400]
+[--mech B|A2|C] [--second] [--json <file>]` (its head is its usage). On TODAY's build, each page scrolled to its end:
+every box in the shell is read (every element under `<main>`, the fixed ones apart; every other child of the shell's
+column; the painted wrapper; the footer's top; the document's height; the paper's box foot), the mechanism is applied IN
+THE PAGE ONLY, and every box is read again. BETWEEN: the pixels from the paper's new foot down to the footer, against
+the same region with the paper alone hidden (0: only the veiled painting stands there, nothing of main's own).
+THE BUILD MEASURED: the sign-in scratch merge (this tree at 230f85e52 with `lane/site-page-signin-2026-12-08` at ITS
+CURRENT TIP 2647d068dc, not the 1e024e67af of unit 1; merged `--no-commit` in a worktree under the scratchpad; the same
+two shared conflicts, both taken whole; the generator wrote `wash-signin.css`, `--check` OK, 7 outlines); it holds this
+tree's seven washed pages and the six sign-in pages. Run 2026-12-09 01:28 to 01:37 UTC. Rows: `mechanism/measure-*.txt`.
+
+MECHANISM B (the chair's: at a desk under the wash, main's inline `flex: 1` lifted, main's min-height 0, the footer's
+own `margin-top: auto`): `mechanism/measure-B.txt`, 39 rows.
+(i) NOTHING under main depends on main's height: 0 boxes move on every page at every view (one row, /first-hundred at
+    1440x1400, names an `hr.sg-rule` that is not displayed: a 0 x 0 box read at the scroll's top, which moved because the
+    document shortened; not a dependent).
+(ii) THE FOOTER RISES ON EVERY SHORT PAGE, BY ITS OWN HEIGHT: at 1440x900 Reset 900 to 814, New password, Verify and
+    Confirmed 900 to 779 (121 px, the footer's height); at 800x900 Reset 900 to 814, New password 900 to 761, Verify and
+    Confirmed 900 to 734 (the in-flow footer, up to 166 px); at 1440x1400 First hundred, Sign in, Register and the four
+    others 1400 to 1279. The document shortens by the same. Pages that fill their paper: the footer to the pixel.
+    WHY: today the footer of a short page stands BELOW the first screen. Main's floor (`.app-route-main`'s min-height,
+    the viewport less the header, `src/index.css`) puts the footer's top at the viewport's foot; the shell's column
+    (min-height 100vh) then holds the header, main and the footer, so the column is a screen plus the footer. Lift
+    main's floor and the column's own 100vh holds the footer's FOOT at the viewport's foot: no top margin of the
+    footer's own can take back its own height. The floor is there on purpose (index.css: "it keeps the IN-FLOW footer
+    (below 1024 px) under the first viewport: without it the short Loading card lets that footer enter the viewport, and
+    the resolved page then pushes it away"), and the wash's view is known before its chunk has landed.
+(iii) BETWEEN = 0 on every row: under the paper's new foot only the veiled painting, to the footer.
+(iv), (v) not run: (ii) decides.
+B FAILS (d).
+
+MECHANISM A (the brief's grid) AND A2 (this seat's variant: the grid of eight explicit auto rows, the paper kept
+absolute with its own rules over all of them, `grid-row: 1 / -1`, so an in-flow second child would stay on it):
+`mechanism/measure-second-child.txt`. With a REAL second child planted after `div.sg` (`margin: 20px auto; max-width:
+400px`, one line of text), at 1440 and 800, on /terms and on New password: the footer and the document hold, but THE
+CHILD'S BOX CHANGES: 400 px wide and centred today, 205 px under the grid (a grid item's auto margins shrink it to its
+content), and sibling margins no longer collapse. That is (h): a grid changes how a child's margin resolves; on this
+tree's pages no such child exists, but the post-generation coach is an in-flow child of main below 1024 px on the pages
+its registry names. A (the brief's) also puts any in-flow second child in a second row, OFF the paper. A and A2: STOP
+under (h) for any page that grows a second child; A under (c).
+
+MECHANISM C (this seat's, measured): `<main>` UNTOUCHED (its floor, its flex, block flow; App.jsx not changed at all).
+At a desk (min-width 640 px, so the band 601 to 639 and the phone are today's), in `siteWash.css` only:
+`.page-wash main#main-content::after { content: ""; display: block; anchor-name: --wash-foot; }` (an empty block at
+the end of main's flow, under its last in-flow child, whatever their number; a fixed or absolute child does not move it)
+and `.page-wash main#main-content::before { bottom: calc(anchor(--wash-foot top) + var(--wash-fband)); }` (the paper's
+foot set against it: CSS anchor positioning). The paper stays absolute, positioned, first painted; every other rule of
+it untouched. `mechanism/measure-C.txt`, 39 rows: 0 boxes move under main on every page at every view; the footer and
+the document to the pixel everywhere; BETWEEN 0 everywhere; the paper's foot on pages that fill their paper to the
+pixel; on the short ones it rises to the content's: 1440x900 Reset 856 to 770, New password 856 to 717, Verify and
+Confirmed 856 to 583 (the same feet B gave, the long page's room by construction); 1440x1400 First hundred 1356 to
+1020, Sign in to 1085, Register to 873. With the planted second child: nothing moves, the paper's foot 856 to 775 on New
+password. WHERE ANCHOR POSITIONING IS NOT SUPPORTED the declaration is dropped at parse and the paper is today's: never
+worse than today. (Training knowledge, not checked live: Chrome and Edge 125 and later, Safari 26; Firefox I do not
+know.) THE PAPER'S COST: no new layer; the paper's layer is smaller on a short page, never larger (inferred).
+
+THE QUESTION (every mechanism, C included): A SECOND IN-FLOW CHILD AFTER THE WRAPPER, ON A SHORT PAGE. Today it stands on
+the opaque paper (main fills to its floor). Once the paper ends with the content it stands where such a child stands on
+a LONG page today: its lower part on the dissolve, because the room under the last thing is the wrapper's own bottom
+padding, which a child after the wrapper does not carry (measured: the child's foot 799, the paper's box foot 775).
+Guarantee (c) "exactly as today" and the ruling (A) "the long page's room under the last thing" cannot both hold for
+that child; for a child before the wrapper, and for every fixed child, C holds (c). No washed page has such a child
+today. THIS SEAT RECOMMENDS: C, with (c) read for a child after the wrapper as "as on a long page today", and the lane
+rule (HOW A PAGE TAKES THE GROUND, item 10) amended: a part of the page that must stand on the paper goes INSIDE the
+wrapper. Crux: whether the chair accepts a mechanism that is today's paper on a browser without anchor positioning.
+SENT TO THE CHAIR 2026-12-09 ~01:40 UTC; NOTHING OF UNIT 2b IS BUILT UNTIL THE RULING.

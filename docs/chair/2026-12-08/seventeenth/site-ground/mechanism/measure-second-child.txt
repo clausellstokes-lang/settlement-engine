@@ -1,0 +1,12 @@
+# node mechanismB.mjs --base <sign-in scratch merge, today> --mech A2 --second --views 1440x900,800x900 --routes /terms,/set-new-password
+# (a second child planted after div.sg: margin 20px auto; max-width 400px; one line of text)
+1440x900 /terms moved=1 fixed=0 shell=0 footer 4038.9 -> 4038.9 doc 4160 -> 4160 between=0 FIRST 68:div 520,4000.9,400,18 -> 617.4,4000.9,205.2,18
+1440x900 /set-new-password moved=1 fixed=0 shell=0 footer 900 -> 900 doc 1021 -> 1021 between=0 FIRST 22:div 520,781.4,400,18 -> 617.4,781.4,205.2,18
+800x900 /terms moved=1 fixed=0 shell=0 footer 4038.9 -> 4038.9 doc 4205 -> 4205 between=0 FIRST 68:div 200,4000.9,400,18 -> 297.4,4000.9,205.2,18
+800x900 /set-new-password moved=1 fixed=0 shell=0 footer 900 -> 900 doc 1066 -> 1066 between=0 FIRST 22:div 200,781.4,400,18 -> 297.4,781.4,205.2,18
+# (A2's paperFoot column is not printed: the tool reads the paper's bottom against main, and under A2 it is against the grid area.)
+# node mechanismB.mjs --base <same> --mech C --second --views 1440x900,800x900 --routes /terms,/set-new-password
+1440x900 /terms moved=0 fixed=0 shell=0 footer 4038.9 -> 4038.9 doc 4160 -> 4160 paperFoot 3995 -> 3995 between=0 (44px)
+1440x900 /set-new-password moved=0 fixed=0 shell=0 footer 900 -> 900 doc 1021 -> 1021 paperFoot 856 -> 775 between=0 (125px)
+800x900 /terms moved=0 fixed=0 shell=0 footer 4038.9 -> 4038.9 doc 4205 -> 4205 paperFoot 3995 -> 3995 between=0 (44px)
+800x900 /set-new-password moved=0 fixed=0 shell=0 footer 900 -> 900 doc 1066 -> 1066 paperFoot 856 -> 775 between=0 (125px)
