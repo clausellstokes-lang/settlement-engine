@@ -1215,6 +1215,8 @@ Collected from the lane's own commits (`git log --first-parent --no-merges ea155
 | `tests/ui/homeLanding.test.jsx`, step 3's describe, arm 2 | LANDING 6, the owner's veto (REPLACED) | "desk: the tier strip on the closing painting sits on paper plates in a hairline frame" | "desk: the closer's tier cards and its marker are the base's drawing" | each plate `rgb(255, 251, 245)` in `1px solid rgb(200, 184, 154)` | the base's literals of table (1): the segment's gradient, the dot's edge, round corner and lift, the pill's ink, ground, edge and round corner; each card's tint, edge and 8 px corner, name, badge and body inks; the mark `rgb(217, 181, 102)` |
 | `tests/components/sellingDoors.test.jsx`, rows 40/41, the closer line's mark | LANDING 6 (RETURNS TO THE BASE; the file byte-equal to 6fbd84e61's) | the closer line wears one mark, after the sentence that sells the closed things | the same | `rgb(92, 70, 27)` (light ground), with two lines of comment | `rgb(217, 181, 102)` (`GOLD_B`, dark ground), the comment gone |
 | `tests/design/deepCraftKillList.test.js`, three ceilings | LANDING 6 (RAISED by the veto, under the lane's base 82 / 59 / 157 / 160) | shrink-only, count equals ceiling | the same | borderRadius 59, boxShadow 48, rgbaLiterals 138, tintedCallouts 158 | 62, 49, 150, 158 |
+| `tests/ui/homeLanding.test.jsx`, step 7's describe, its one arm | LANDING 7, the owner's veto (RE-CAST) | "desk: the Forge, Realm and closing headings break once, after the first sentence, and read as their keys" (three headings; the closer by one `<br>`) | "desk: the Forge and Realm headings break once, after the first sentence, and read as their keys" (two headings, each two sentence blocks; the closer moved to the arm below) | green | green |
+| `tests/ui/homeLanding.test.jsx`, "HomeLanding: the closing heading is today's" (new describe, one arm) | LANDING 7, the owner's veto (ADDED) | none | the closer's h2: no `<br>`, no child element, one text node, the copy key's text, no `text-wrap` in its style, 44 px / 600 / 1.15 | RED at e4a6fc22d | green |
 
 THE FILM'S CURE (af0fc293a), for the reader (LANDING 4's figures; the merge touches neither `JourneyFilm.jsx` nor `WelcomeJourneyBackdrop.jsx`, so nothing was re-measured):
 
@@ -1237,6 +1239,7 @@ THE VETO ROWS (all wave 9):
 | The voice stop (desk), beside "Narrate" | a "CREDIT PRICING" button | nothing | LANDING 2 |
 | The Realm's second paragraph | 83 words: "Then advance time. In its first week Cnocby turned to the faith of Vael, its patron creed after a long contest of devotion; by week three the village had gone onto a war footing, and soon the split between the faiths ended, leaving its sectarian memory behind; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause." | 61 words: "Then advance time. In its first week Cnocby turned to the faith of Vael; by week three the village had gone onto a war footing; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause." | LANDING 3 |
 | The closer (desk), the three tier cards and the "Set out" marker | paper plates on the dark painting, square, in a thin brown line, dark type; a square marker on paper | the closer: paper plates on the dark painting, struck by the owner on 2026-12-09, restored at 23bd62d2d (dark translucent rounded cards with their tinted edges and light type, the mark in its dark-ground gold, the round pill and dot); the type keeps its 14 px | LANDING 6 |
+| The closer (desk), its headline "The world holds together. Yours can too." | two lines, one sentence on each (step 7), balanced | ONE line, as today (the base 6fbd84e61), restored at 5abdfd2a6; the closing stop is now today's drawing to the pixel save the type that was under 14 px (proved by taking it away: 0 differing pixels) | LANDING 7 |
 
 THE FIGURES THAT MOVED:
 
@@ -1252,6 +1255,10 @@ THE FIGURES THAT MOVED:
 | the landing's words at 1440 / at 390 (the proof tool, join beside merge) | 1,080 / 48 | 1,058 / 50 |
 | the landing's height at 1440 (the proof tool) | 9,074 px | 9,312 px |
 | the scroll proof at 1440, worst run: raster ms a frame; share dropped after the 4th frame | base 1.101; 0.41% | tip 1.026; 0.40% |
+| the landing's type sizes at 1440 / at 390, signed out (`pageMeasure.mjs`, the lane's first measure) | 17 / 4 (the base 6fbd84e61) | 13 / 4 (5abdfd2a6) |
+| the landing's text colours at 1440 / at 390, signed out (distinct computed `color` of the same runs) | 25 / 5 | 22 / 5 |
+| the landing's height at 1440 (the proof tool, 97f421224 beside 5abdfd2a6) | 9,312 px | 9,262 px (the closer's headline on one line) |
+| the closer's lowest contrast, text against the ground under it (5th percentile), 1440 | 4.77, "Under development" (the base 6fbd84e61) | 4.74, "Under development" (5abdfd2a6); every text of the closer 4.74 or above |
 
 THE KILL LIST'S CEILING BANKED AT THE MERGE: borderRadius 64 (this lane) and 77 (the join) to 59, the merged tree's count (82 less the Guide's 5 and the landing's 18).
 
@@ -1449,3 +1456,69 @@ THE PICTURE: `tools/closerShot.mjs` (new): an element picture of `#closer` from 
 | THE SAME, THE SECTION SET AT DOCUMENT Y 9,000 IN BOTH | 1440 by 719 both | 0 |
 
 0 differing pixels: with the five floored texts at the base's sizes, the closing stop is the base's drawing to the pixel, its boxes and paint with it; nothing but the floor differs. What the first two rows were: the painting (`cover`, centred, `background-attachment: scroll`) and the type raster where the section lies on the page, down to a fraction of a pixel, and the four rebuilt stops above it place it 169.84 px lower on the tip; not the closer's drawing. This is also the cause LANDING 6's unit 4(b) could not isolate (its 649,032 pixels, the section at a different place on each page); ruling (d): not chased, and not needed now. At 390: no closing stop on either build (A).
+
+THE MEASURE AFTER B (unit A's tools, the build of 5abdfd2a6, 1440): the heading ONE line, 50.6 tall, 880 wide, the base's box and wrap; the section 735.7 tall against the base's 718.1 (+17.6: the pill 4.2, the gold action 1.0, each card row 6.2); every remaining box difference is a floored text or what it moves (A's table without the heading row).
+
+### D. THE PICTURES (pushed alone): 566c343bb611811288c893aec551bd98e5e84fea
+
+`pictures/17d-landing-1440-closer-today-restored.jpg` (the base 6fbd84e61 "Today" beside 5abdfd2a6 "Restored", the closing stop at 1440 by 900, 178,058 B; 17b's method: `pictures.mjs`'s shots through `lib/landing.mjs`, a white label band of 56 px above each half, off-host requests aborted 0 and 0; the scratch script not committed). The headline stands on one line on both. NOT TAKEN: `17e-landing-390-closer-today-restored.jpg`: at 390 there is no closing stop on either build (A); a row to the chair.
+
+### E. TWO FIGURES THE OWNER IS OWED (CONFIRMED, by execution)
+
+(1) THE LANDING'S TYPE SIZES AND TEXT COLOURS, signed out, by `tools/pageMeasure.mjs` (the lane's first measure: every visible text run of `main`, its computed size; the colours are the distinct computed `color` of the same runs), the base 6fbd84e61 (4181) beside 5abdfd2a6 (4184):
+
+| | 1440 base | 1440 tip | 390 base | 390 tip |
+|---|---|---|---|---|
+| type sizes | 17 (10 to 58 px; 64 runs at 11) | 13 (12 to 58 px; 122 runs at 14, one at 12) | 4 (12, 13, 18, 34) | 4 (the same) |
+| text colours | 25 | 22 | 5 | 5 |
+| runs | 156 | 158 | 6 | 6 |
+
+(2) THE CLOSER'S TEXT ON TODAY'S DRAWING, 1440 (`pageMeasure.mjs`'s contrast: the text made transparent, the ground photographed, every second pixel of each line box; the ratio's median and its 5th percentile). At 390 there is no closer (A).
+
+| Text | Size | Ink | Median | 5th percentile (base 6fbd84e61) |
+|---|---|---|---|---|
+| "Set out" | 14 | rgba(244,234,208,0.85) | 7.56 | 6.93 (6.90) |
+| the headline | 44 | rgb(251,245,230) | 13.20 | 10.07 (10.06) |
+| "Forge your first settlement" | 14 | rgb(27,20,8) on gold | 7.61 | 7.61 (7.61) |
+| "Wanderer" / "Cartographer" / "Surveyor" | 20 | rgb(251,245,230) | 9.56 / 8.79 / 12.35 | 8.57 / 8.52 / 11.01 |
+| "Free account" | 14 | rgba(244,234,208,0.7) | 5.48 | 4.85 (4.80) |
+| "Premium" | 14 | rgb(224,192,128) | 5.14 | 5.00 (5.06) |
+| "AI" | 14 | rgb(180,150,235) | 5.29 | 5.09 (5.05) |
+| the three bodies | 14 | rgba(251,245,230,0.85) | 7.70 / 6.89 / 9.10 | 6.90 / 6.50 / 8.68 |
+| "Under development" | 14 | rgb(217,181,102) | 4.89 | 4.74 (4.77) |
+| "Full pricing" | 14 | rgb(224,192,128) | 8.93 | 8.05 (7.99) |
+
+THE LOWEST: "Under development", 4.74 to 1 at its 5th percentile. Every text of the closer stands at 4.74 or above. Nothing is built for it: it is the drawing the owner chose.
+
+### F. THE PROOFS AGAIN (the proof tool and the kill list done; the scroll proof is a FINDING and holds the close)
+
+(a) THE PROOF TOOL (`rebuild-guard/tools/proofPages.mjs`, unchanged; run from the scratch worktree `/home/user/start-tree` at 97f421224, its `pages.mjs` carrying the scratch row `landing-member` (`/home`, `who: 'free'`), never committed), 97f421224 beside 5abdfd2a6:
+
+| Page @ width | Pixels changed | Text | Page words | Shell words |
+|---|---|---|---|---|
+| create, compendium-entry, public-frame, pricing, terms @ 1440 and @ 390 (the fixed set, 10) | 0 each (create @ 1440 on the second take: see below) | equal | equal (169, 1,013, 303, 754, 1,062) | equal |
+| landing @ 1440, signed out and signed in | 1,112,566 (height 9,312 to 9,262) | the headline's two printed lines now one (`- The world holds together.` `- Yours can too.` `+ The world holds together. Yours can too.`) | 1,058 = 1,058; 1,057 = 1,057 | 13 = 13; 12 = 12 |
+| landing @ 390, both states | 0 | equal | 50 / 49 equal | 18 / 17 equal |
+
+Where the landing's pixels lie (`tools/pixDiff.py` on the two runs' pictures): 0 above y 8,405 (the closer's top); below the closer, the footer of the tip equals the base's moved up 50 px (0 differing pixels at that offset); so every changed pixel is the closing stop's, and the text's one change is the headline's line, no word. CREATE @ 1440, FIRST TAKE: 4,440 pixels at x 1,367 to 1,437, y 722 to 792 and a "↓" in the tip's text: the owner's floating scroll button, present in the tip's take and absent in the base's. Taken again: base beside base 4,440 (the first base take the odd one), the second base take beside the tip 0 and its text with the "↓": equal. Not a change of the tree (the only source difference between the two trees is `LandingBelowFold.jsx`, in the landing's lazy chunk); a still-ness fault of one take, said for the rebuild guard, not chased.
+
+(b) THE KILL LIST AND THE NAMED GATES: B's run (the product of 5abdfd2a6; the tip after it adds a picture only): the kill list green, its counts unmoved by B (62 / 49 / 150 / 158); 475 of 514, the four reds the starting tip's.
+
+(c) THE SCROLL PROOF AS RULED IN 3(c) (`tools/scrollPasses.mjs --hold-film`, 1440; `npx vite build --outDir` of the lane's base ea155aa2a (4191) and of 5abdfd2a6 (4192)); ONE SITTING OF TEN RUNS FROM THE START, turn about, 02:15 to 02:23 UTC. Frames a run: base 984 (972 after the fourth), tip 1,002 (990).
+
+| Runs 1 to 10 | Raster ms a frame | Dropped after the 4th (of 972 / 990) | First four: drops a pass |
+|---|---|---|---|
+| base | 2.626, 2.271, 2.214, 2.678, 2.486, 2.592, 2.842, 2.132, 2.090, 2.059 | 69, 46, 53, 82, 135, 153, 130, 19, 54, 22 | 2.00, 1.67, 1.33, 1.67, 2.00, 1.67, 2.00, 1.33, 1.33, 1.00 |
+| tip | 2.019, 1.863, 2.193, 2.323, 2.530, 2.223, 2.029, 1.944, 1.957, 1.900 | 86, 40, 120, 194, 216, 176, 129, 63, 102, 68 | 2.00, 1.67, 2.33, 2.33, 2.33, 1.67, 1.67, 1.67, 2.00, 1.67 |
+
+By the chair's rule (a real finding when the page's mean exceeds the reference's by more than twice the standard error of the difference): (i) raster: tip mean 2.098 against base 2.399, difference -0.301: PASS. (ii) the rest of a pass: tip mean 119.4 against base 76.3, difference 43.1, twice the standard error 48.2: within, NEAR THE LINE. (iii) the start of a pass: tip mean 1.934 against base 1.600, difference 0.334, twice the standard error 0.291: OVER THE LINE, A REAL FINDING (and on the older reading, the middle of ten: tip 1.67 and 2.00 against base 1.67 and 1.67).
+
+WHAT IS SEEN, NOT A CAUSE: this sitting stands in another regime from LANDING 6's on the same tools (raster about 2.1 to 2.4 ms a frame against about 1.2; tens to hundreds of frames dropped after the fourth against 0 to 2), so this container is slower or busier than that one, on both builds alike. The tip's drops after the fourth cluster at frames about 189 to 233 of a pass in nearly every pass (scroll about 5,700 to 7,000 px); the base's do not cluster there. The start of a pass (frames 1 to 4) is the page's top, the hero, at 0 to 90 px of scroll, where the closer is not painted. THE CAUSE IS NOT NAMED: naming it by taking the landing's own changes away one at a time asks a build and a twenty-run sitting for each of the lane's changes, and this seat's context will not carry that (its own estimate near its line of 110,000). By the prompt it is not run again until it passes.
+
+THE JOIN: not merged. The lane does not close BUILT, so "BEFORE YOU CLOSE" is not reached.
+
+### RESUME PLAN (a successor starts here)
+
+Built and pushed: A (147503008), B and C (5abdfd2a6, the product: the closer's heading), D (566c343bb, 17d alone), E and F(a)(b) in this file. The reader's table and FOR THE OWNER: THE LAST SECTION carry this seat's rows (in place). OPEN: (1) the scroll proof's reading (iii), a real finding: name its cause by taking the lane's own changes away one at a time (a scratch tree each, ea155aa2a beside it, ten runs turn about, the same rule); begin with what the first four frames draw (the hero and the first screen) and with the cluster at frames 189 to 233; the chair may first want a sitting of ea155aa2a beside itself in the successor's container, to read the container's noise. (2) The chair's word on the 390 rows (no closer on a phone: 17e not taken, E(2) at 390 empty) and on the two floored texts beyond the three named. Then the join (if it has moved past 36da4bddd), the gates again, and the close `SITE-PAGE LANDING BUILT <sha>`. Scratch worktrees (never committed): `/home/user/base-tree` (6fbd84e61), `/home/user/start-tree` (97f421224, its `pages.mjs` carries the scratch row), `/home/user/lane-base` (ea155aa2a), `/home/user/start7` (e4a6fc22d), `/home/user/scratchC` (unit C's tree), `/home/user/tip1` (5abdfd2a6); builds under `/home/user/builds`, the proof's runs under `/home/user/proof`.
+
+SITE-PAGE LANDING STOP <F, the scroll proof's reading (iii)>
