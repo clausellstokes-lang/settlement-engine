@@ -1540,3 +1540,55 @@ negative-assertion anchor walker green at both (9 of 9); the sovereignty lightin
 green at the tip (53 of 53). Nothing re-recorded.
 READER'S TABLE: no existing test's text edited (one test file added).
 FOR THE OWNER: nothing a visitor sees changes in this commit.
+PUSHED 78308608e (the hook's three gates passed, exit 0).
+
+### COUNTS
+None moved (no page changed). No census row, request, golden, snapshot or stored picture moved. The phone census walk:
+not run (no page changed; listed for the owner, never re-recorded). The sovereignty lighting walker's estate +1 (the
+new test file), as said above.
+
+### WHY THIS SEAT STOPS HERE
+Commit 2b (the switch: the section's child component, the three panels taking the text, the stylesheet, the census's
+expectation re-made by its tool, six arms red first with a plant each, `forcedHouseHelp`'s reader's-table row, the frame
+base, two request walks of about 11 minutes) would not fit whole in what is left of this seat's context line, and the
+rule is not to start a commit that will not be pushed whole. 2a stands by itself: no visitor sees a change.
+
+### RESUME PLAN (for a successor, from this section and K's RESUME PLAN above)
+0. `npm ci`. Base trees for red-first: `git worktree add --detach <dir> 78308608e` (2a's tip) with `node_modules`
+   linked; today's tree 934b5fc4d for pictures. NEVER `git stash` (refused here by the CLAUDE.md rule; use worktrees).
+1. COMMIT 2b, THE SWITCH: K's plan 1.b, 1.d, 1.e, 1.f, 1.g, 1.h, 1.i stand, with these facts this seat found:
+   a. THE PARTS ARE BUILT: `StripSearch` (ControlsStrip.jsx), `useInstitutionsMatchCount` (InstitutionalGrid.jsx, at the
+      foot), `useServicesMatchCount` (ServicesTogglePanel.jsx), `useGoodsMatchCount` (TradeDynamicsPanel.jsx), each
+      proven equal to the pin. The section calls all three hooks unconditionally (hooks rules) in its child component
+      inside the `advancedOnDesktop &&` branch, so a phone draws none of it (ruling (a)). Any import added to
+      InstitutionalGrid.jsx goes at the file's foot (line 249 is pinned by address).
+   b. THE PANELS (1.b): `const [search, setSearch] = useState('');` becomes `const search = query;` and the strip's
+      `search`, `setSearch`, `placeholder` props go; the strip then draws no box (StripSearch only with `setSearch`).
+      Tests rendering a panel alone pass no `query`: default it to `''`. No test types into the three boxes except the
+      census walk (grep: the only test texts naming them are `forcedHouseHelp.test.jsx:22` and the census expectation).
+      `tests/components/servicesTabHeader.test.jsx`'s "Search services" is ANOTHER component (`new/tabs/ServicesTab.jsx`):
+      not ours, untouched.
+   c. THE FOLD LINE (1.d): in the sheet form of Disclosure the `actions` span is INSIDE the fold's button, so while a
+      query stands the count words join the fold's spoken name ("Institutions Force or forbid 28 matches" when shut);
+      the hint shows only while shut (today's rule). With no query `actions` is null and the line is today's.
+   d. THE FIELD'S WORDS: placeholder and spoken name "Search institutions, services and goods" (no ellipsis: the
+      prompt's words exactly). `.cr-strip-search` is `position: relative; flex: 1 1 200px; min-width: 160px` (the flex
+      is inert in a block wrapper); `.sg .cr-search { max-width: 58.875rem; margin: 0 0 var(--space-4); }` per 1.e.
+   e. THE CENSUS WALK (1.g, 1.h): `tests/helpers/createCensus.js` `requests` types "Ashford" into each text input (line
+      143 of the file: `record(\`${key} = typed\`, ...)`) and draws the form afresh after; today's expectation holds
+      `"act": "input:text Search institutions… = typed", "request": {}` and the same for services and goods, at lines
+      3484, 5870, 23392 (free) and 27512, 29898, 47420 (paid), with the boxes' rows at 931/1041/2686 and
+      24951/25061/26706. After 2b those three acts and three rows in each tier become ONE act
+      "input:text Search institutions, services and goods = typed" with `request: {}` and one row: rows of point (7).
+      Read whether the walk compares by order before re-making; re-make ONLY with the census's own tool, old beside new.
+   f. WALKERS: the lighting walker's estate is 4187 at 2a's tip (2b adds no test file if its arms go into
+      `tests/components/sectionSearch.test.jsx`, which is the plan: 2b's arms are new `describe` blocks there).
+   g. `proseNumerics` is red at 2a's base and tip on the join's rows (md5 9b207661): not ours; compare the md5 again.
+2. PICTURES SET 1, then COMMIT 3, then the last picture: the chair's order C and D, unchanged; K's plan 2 for commit 3.
+
+### THE CLOSE OF L (2026-12-09 about 05:45 UTC)
+Built: commit 2a (78308608e): the strip's box as its own part, each filter moved verbatim, the three count hooks, its
+arm red first and its plant. Not started: commit 2b (the switch), the pictures, commit 3. Nothing a visitor sees has
+changed; no count, census row, request or picture of record moved.
+
+SITE-PAGE CREATE STOP (L, after commit 2a: before the switch 2b; the parts and their arm pushed)
