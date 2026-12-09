@@ -212,3 +212,28 @@ The row foot does not move with the lift at either tree (835/790 at every lift):
 STOPS: none holds yet. THE CURE TO BUILD: one rule after rule 3, `.sf-door-panel.sf-door-composer.sf-door-panel--sheet { padding-bottom: calc(8px + max(0px, var(--sf-door-kbd-inset, 0px) - var(--sf-bottom-nav-h, 0px))) }`: the sheet's own lift (the greater of bar and keyboard) on the composer's own 8 px. At lift 0 the max is 0, so 8 px, as today to the pixel; the selector needs `--sheet`, so nothing at a desk; it reads the shell's property as written, so no new reader of the keyboard.
 
 STATE: P43 MEASURED, cure next.
+
+## P43, THE CURE (built, 2026-12-09T00:36Z)
+
+- 5279ce74b: the measure above (pushed before any cure).
+- THE CURE COMMIT (this section's commit), by explicit paths: `src/styles/surveyorChat.css` (one rule after `.sf-door-panel.sf-door-composer`: `.sf-door-panel.sf-door-composer.sf-door-panel--sheet { padding-bottom: calc(8px + max(0px, var(--sf-door-kbd-inset, 0px) - var(--sf-bottom-nav-h, 0px))) }`, with a three-line comment; three classes outrank two whatever the order, and `--sheet` is only on a phone), `e2e/phone-horizontal-overflow.spec.js` (one case beside P41 and P41b, in their describe), this STATE.
+
+RE-MEASURE ON A BUILD OF THE CURED TREE (the same script), the first-open composer, gap row foot to keyboard edge:
+
+| tree | 390x844, lifts 0 / 150 / 300 | 360x640, lifts 0 / 150 / 300 |
+|---|---|---|
+| base 36da4bddd | 9 (under the bar) / -141 / -291 | 9 (under the bar) / -141 / -291 |
+| tip d417ad267 | 54 (9 over the bar) / -96 / -246 | 54 / -96 / -246 |
+| cured | 54 (9 over the bar) / 9 / 9 | 54 / 9 / 9 |
+
+At lift 0 the composer is today's to the pixel at both sizes (box 0,717,320,82 and 0,513,320,82; row foot 790 and 586; padding-bottom 8px). At 1440x900 (the desk) the composer reads `sf-door-panel sf-door-composer`, 12,409,320,82, padding 8px, at the tip and cured alike. The shell's reading of the keyboard is untouched: the rule spends the property the shell already writes.
+
+WHAT MOVED, FOR THE OWNER'S VETO: on a phone only, when the chat is first opened (before any message is sent) and the keyboard is up, the box a person types in now rises with the keyboard and stands 9 px above its edge, as it stands 9 px above the bottom bar with no keyboard. Before, it stayed put and lay under the keyboard: 96 px under a 150 px keyboard, 246 px under a 300 px one. With no keyboard, or one shorter than the bar (45 px), nothing moves. The sheet grows upward by the keyboard's height less the bar's (its pale ground runs behind the keyboard, as the grown log's already does). No word, no control, nothing at a desk, the bar and the grown log do not move.
+
+RED FIRST, `phone layout: the Surveyor chat's send control takes its own tap at 390px > P43: with a keyboard lift the first-open composer row stands on the keyboard's edge (the greater of bar and lift, not their sum)`, run by name under the scratch config (`-g "P41|P43"`, project chromium, through `sh scripts/gate-tail.sh`): at the starting tip (the case in, the cure out) RED, "at a 150px keyboard ... (9px) ... Expected 9, Received -96", P41 and P41b green beside it (1 failed, 2 passed); after the cure GREEN (3 passed). Plant P43-1 (the max given 12 px too little: `... - var(--sf-bottom-nav-h, 0px) - 12px`): RED, "Expected 9, Received -3"; taken out, the file equal to the cure by cmp.
+
+GATES (T-2), each through `sh scripts/gate-tail.sh`: `npx vitest run tests/components/surveyorProposalCard.test.jsx tests/components/surveyorDoor.test.jsx tests/lint/bottomAnchoredChrome.walker.test.js`: 3 files, 71 tests, green (as at P41 and P41b). `eslint e2e/phone-horizontal-overflow.spec.js`: clean. No test file added: the anchor and sovereignty walkers are not owed.
+
+COUNTS THAT MOVED: none. Nothing re-recorded, no ceiling raised.
+
+STATE: P43 BUILT (this section's commit); P42 next.

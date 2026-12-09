@@ -91,6 +91,12 @@
   padding: 8px;
   width: 320px;
 }
+/* P43 (2026-12-09): on a phone the first-open composer is the same sheet, and the rule
+   above's `padding` outranked the sheet's lifted padding by order, so the row lay under a
+   keyboard. It takes the sheet's own lift on its own 8px: the greater of bar and keyboard. */
+.sf-door-panel.sf-door-composer.sf-door-panel--sheet {
+  padding-bottom: calc(8px + max(0px, var(--sf-door-kbd-inset, 0px) - var(--sf-bottom-nav-h, 0px)));
+}
 
 /* X-22 THE LOG: the composer grown into a floating card in the coach's idiom (about
    320 px; the component sets the width and the anchor inline, beside the walker-read

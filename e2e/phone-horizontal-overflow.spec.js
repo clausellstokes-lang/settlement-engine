@@ -674,4 +674,54 @@ test.describe('phone layout: the Surveyor chat\'s send control takes its own tap
     }
     await at(0);
   });
+
+  /**
+   * P43 (site defects G, 2026-12-09): WITH THE KEYBOARD UP, THE FIRST-OPEN ROW STANDS ABOVE
+   * THE KEYBOARD'S EDGE, AS THE GROWN LOG'S DOES. The first-open composer is the same sheet
+   * (`sf-door-composer` with `sf-door-panel--sheet` on a phone), but its own `padding: 8px`
+   * came later than the sheet's lifted padding at equal specificity and won: measured at
+   * d417ad267 its row's foot stood at 790 at every lift, so 96 px under a 150 px keyboard
+   * and 246 px under a 300 px one. The lift is set here exactly as the shell sets it.
+   */
+  test('P43: with a keyboard lift the first-open composer row stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p43', email: 'staff-p43@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).click();
+    const first = page.locator('.sf-door-panel.sf-door-composer.sf-door-panel--sheet');
+    await expect(first, 'the first open on a phone is the composer sheet, before any send').toBeVisible();
+
+    const at = (lift) => page.evaluate(({ lift, attr }) => {
+      const sheet = document.querySelector('.sf-door-panel.sf-door-composer.sf-door-panel--sheet');
+      sheet.style.setProperty('--sf-door-kbd-inset', `${lift}px`);
+      const foot = sheet.querySelector('.sf-door-chat-composer').getBoundingClientRect().bottom;
+      const bar = document.querySelector(`[${attr}]`);
+      return { foot, barTop: bar ? bar.getBoundingClientRect().top : null, kbdTop: window.innerHeight - lift };
+    }, { lift, attr: BOTTOM_NAV_ATTR });
+
+    const rest = await at(0);
+    expect(rest.barTop, `the bottom bar carries no ${BOTTOM_NAV_ATTR} hook: there is no bar for the lift to add to, so the case means nothing`).not.toBeNull();
+    expect(rest.foot, 'P41: with no keyboard the first-open row stands on the bar, never under it').toBeLessThanOrEqual(rest.barTop);
+    const standOff = rest.barTop - rest.foot;
+    const short = await at(30);
+    expect(short.foot, 'a lift shorter than the bar leaves the first-open row on the bar').toBe(rest.foot);
+    for (const lift of [150, 300]) {
+      const kbd = await at(lift);
+      expect(kbd.kbdTop - kbd.foot, `at a ${lift}px keyboard the first-open row stands as far above the keyboard as it stands above the bar with none (${standOff}px), never under it`).toBe(standOff);
+    }
+    await at(0);
+  });
 });
