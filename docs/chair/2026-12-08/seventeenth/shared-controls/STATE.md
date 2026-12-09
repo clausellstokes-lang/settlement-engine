@@ -610,3 +610,127 @@ No rule went into `src/index.css`.
 FOR THE OWNER (wave 8): the "?" beside a section of a made settlement (Create, the library's public frames, the Gallery)
 and beside Create's configuration settings is a darker gold, from 4.35 to 1 against the paper to 6.87 to 1: readable at
 the floor. Nothing else on any page moved.
+
+### UNIT 2, THE HELP MARK'S ONE DRAWING: BUILT at 0e92181bec
+
+WHAT: the ONE drawing is `HelpMark`, exported from `primitives/InfoPill.jsx` and imported by `compendium/HelpPopover.jsx`
+(one place, no new file): a `<span data-help-mark>` 24 px square, `box-sizing: border-box`, a 1 px solid hairline and "?"
+at `FS['14']`, weight 800, both in `GOLD_TXT` (gold-800); no ground, no ring image. Under the pointer the hairline goes to
+`INK.deepest` (`design/organic/ink.js`, = `--oc-ink-deepest` #1B1408), by a pointer state in each part (mouseenter /
+mouseleave), not a sheet rule. Focus: the product's ring (`a11y.css` `*:focus-visible`), untouched. InfoPill's
+radial-gradient ring is gone; its button is the square's own 24 px box at both widths (20 at a desk before, 24 at 390
+before), no ground, no border of its own. HelpPopover KEEPS ITS Button (ghost, sm), so its act, its name, its place in the
+order of focus and ITS HIT AREA are the Button's as before (32 px high at a desk, 44 at 390 by the Button's phone floor,
+measured below); the square sits inside it, `padding: 0` (width about 19 px before, 26 now), and the Button's hover ground
+is turned off by its own published hook (`--sf-btn-hover-bg: transparent`). THE 44 PX HIT AREA AT 390 IS HelpPopover's;
+InfoPill had none (24 at 390) and was given none, since a larger hit box beside a section's toggle would change what a tap
+reaches. The popovers, the spoken names ("What this shows"; "Help: <title>"), the props (`text`, `label`; `topic`,
+`label`), the HELP_POPOVER_OPENED event: untouched.
+
+GUARD, written first (`tests/components/helpMarkDrawing.test.jsx`, unit 2's six cases beside unit 1's three): at unit 1's
+tip 5 failed | 4 passed; at 0e92181bec 9 passed. PLANTS: InfoPill's ring gradient put back, 1 failed (InfoPill's square
+case); HelpPopover's bare "?" put back, 3 failed (its square, its hover, the same-box case); both restored. The anchor
+walker caught one bare `not.toMatch` in the guard's first draft; it was removed (the backgroundImage reads already cover
+it), so the walker stays 9 passed.
+
+PINS: `infoPill.test.jsx` 3 passed, `guidanceOrigin.walker` 20, `compendiumWorldInputs.test.jsx` 4 (none reads a style;
+none re-pointed). The 131 test files that read InfoPill, HelpPopover, ConfigurationPanel, the dossier's `new/Primitives.jsx`
+or the five tabs (list by search): 4 files | 7 tests red at unit 1's tip AND at unit 2, the same files (the base's reds,
+the base's known reds, named at the unit: `engineServiceStoreParity` 4, `phoneChromeFloor.census` 1, `siteCoherenceRatchet` 1,
+`sovereigntyLightingContract.walker` 1). SKIPS: 15 at unit 1's tip, 30 at the unit, all in `tests/build/vendorPdfLazy.test.js`
+(28) and `cultureProfilesLazy.test.js` (2), which run only when a `dist/` is on disk: unit 1's worktree held the proof's
+fresh build, the main tree holds none. The tree's state, not the unit.
+
+| reader's check | before (PART 1's measure at the base) | unit 2 (measure.mjs at 0e92181bec) |
+|---|---|---|
+| InfoPill at 1440: the "?" run / box / ground | 10 px 800 / 20 x 20 / a ring image | 14 px 800 / 24 x 24 square, 1 px gold-800 / none |
+| InfoPill at 390 | 12 px 800 / 24 x 24 / a ring image | 14 px 800 / 24 x 24 square / none |
+| HelpPopover at 1440: the "?" run / hit box | 11 px 800 / 32 high | 14 px 800 in the 24 px square / 32 high |
+| HelpPopover at 390 | 12 px 800 / 44 high | 14 px 800 in the 24 px square / 44 high |
+| ink | GOLD_DEEP 4.35 to 1 (gold-800 since unit 1) | gold-800 6.87 to 1 |
+| hover | HelpPopover: an 8% ink ground (`.sf-btn:hover`); InfoPill: none | the hairline to the deepest ink; no ground |
+| focus | the product's ring | the product's ring (unchanged) |
+
+THE CENSUS OF TYPE (PART 2 (c), `underFloor` rows): InfoPill "10:1 11:1" at 1440 becomes "14:1 11:1" (the 11 is the
+bubble's words, the popover, untouched by this unit); at 390 "12:1 14:1" becomes "14:2". HelpPopover "11:1" becomes
+"14:1" at 1440, "12:1" becomes "14:1" at 390. THE PHONE CENSUS (PART 1 (iii)): InfoPill 24 / 24 and HelpPopover 32 / 44,
+unchanged. Nothing re-recorded. (measure.mjs reads the button's OWN font, 13.33 px 400 for InfoPill now that its words
+are in the square; the run columns above are the "?" itself.)
+
+GATES, by name, unit 1's tip beside unit 2: `negativeAssertionAnchor.walker` 9 / 9; `sovereigntyLightingContract.walker`
+1 failed | 33 / the same; `sovereigntyKindPools.walker` 53 / 53; `contrast.test.js` 78 / 78; `pageClashCensus.walker` 4 / 4;
+`deepCraftKillList.test.js` 4 / 4 (no ceiling moves: the ring was a gradient, not a counted line; both files still hold
+borderRadius 0, boxShadow 1 (the popover), rgba 0, tinted 0, hex 0); `phoneChromeFloor.census` the base's one red, rows
+identical by diff; `publicChromeFloor.census` 12 / 12.
+
+THE PROOF TOOL, unit 1's tip beside 0e92181bec, 150 page-widths, 21 differ. MOVED, by the mark alone (text and words
+equal; the changed pixels lie in the marks' column, x 1284 to 1308 on a made settlement at 1440): `create-basic` 1104 /
+1116 px and `create-advanced` 1088 / 1116 at 1440 / 390; `create-made`, `public-frame`, `party-link`, `gallery-report`,
+`moment-card` 678 / 676 each. NOISE as in unit 1: the "↓" button on `create-member-back`, `gallery-hub-war`,
+`gallery-hub-terrain`, `gallery-hub-tier`, `account-menu`, `surveyor` at 1440; and THE SAME 7 PIXELS at x 42 to 44, y 435
+to 465 on `compendium-custom@1440` and `surveyor@1440`, each channel by 1: it appears between unit 1 and unit 2 as it did
+between the base and unit 1, so it follows the build, not either unit.
+
+THE 7 PIXELS, PLACED (the chair's order, 2026-12-08 23:39 UTC). (1) Base beside base (two takes of the one base build):
+those pixels are EQUAL (no pixel of `compendium-custom@1440` differs). (2) Probed in both builds by `elementsFromPoint` at
+(43,435), (42,450), (43,464), (20,450): every point is `button.sf-door-tab` "Ask the Surveyor" (the Button primitive, a
+door's tab at the left edge, on `compendium-custom` and `surveyor`), box [0, 434, 44, 32] in both, and EVERY computed value
+of the stack (the button, `main.app-route-main`, the painted page ground, its parent, body) equal base beside unit 1; the one
+differing string is the painting's URL, whose PORT the proof's server picks per run. No rule of these units reaches it: the
+differing pixels are the antialiased corners of its hairline over the painting, each channel by 1. Equal to the sub-pixel,
+base equal to base: the rasteriser's, on a build whose chunks changed.
+
+DOSSIER PAGES: the unit moves the mark on every dossier page the proof takes (`create-made`, `public-frame`, `party-link`,
+`gallery-report`, `moment-card`), in the mark ALONE (the diff box is the marks' column; no line, word or other pixel moves).
+As the prompt orders, the dossier pages old beside new went to the chair with the pictures, first line saying so; the owner
+sees them before the lane joins.
+
+FIRST PAINT: the blocking sheet `/assets/index-CgM5Al90.css` 19742 bytes, the same name and bytes as the base;
+`index.html` 8395 / 8309 bytes, only the entry chunk's hashed name differs. No rule in `src/index.css`.
+
+FOR THE OWNER (wave 8): every "?" help mark on the site is now one drawing: a small square with a fine gold line and a
+14 px "?" in the readable gold, no tinted ring. On Create's configuration the bare 11 px "?" becomes the square (its tap
+area at a phone unchanged); beside each section of a made settlement (Create, the public frame, the party link, the
+Gallery's report) the ringed 10 px "?" becomes the same square. Under the pointer its line darkens. Figures that moved:
+the "?" from 10 and 11 px to 14 px; its ink 4.35 to 6.87 to 1; no ceiling moved.
+
+### UNIT 4, THE REFUSAL NOTICE THROUGH ClerkNote: NOT STARTED (STOP: the seat's context would not carry it)
+
+RESUME PLAN for the next seat, from this STATE alone:
+1. THE ONE PLACE is `src/components/generate/ClerkNote.jsx` (69 lines): today a 2 px rubric LEFT rule, the rubric at
+   `chromeFontSize(FS.xs)` (11, 12 at 390) weight 700 capitals letter-spaced in `var(--oc-rubric)`, the body `FS.sm` (12)
+   serif in SECOND. Proposal item 3: the rubric 14 px, 700, rubric ink; the body 14 px, body ink; a 1 px rubric rule ABOVE
+   and a hairline (`--oc-ink-hairline`) BELOW; no ground; no left rule. `RefusalNotice.jsx` draws only through it (no style
+   of its own beyond the `style` it passes on), so the guard reads both.
+2. ITS IMPORTERS (census.mjs has no ClerkNote row; its "sites" rule = the files that import it, found by search):
+   `AppViews.jsx`, `ConfigurationPanel.jsx`, `GenerateWizard.jsx`, `HomeHero.jsx`, `PricingPage.jsx`, `StaffOnlyPage.jsx`,
+   `edit/CardEditorDialog.jsx`, `edit/EditModeShell.jsx`, `generate/WizardLoadedBanners.jsx`, `map/GatheredAdjudication.jsx`,
+   `map/HeraldAdjudication.jsx`, `map/WorldPulsePanel.jsx`, `new/tabs/ResourcesTab.jsx`, `primitives/RefusalNotice.jsx`.
+   DOSSIER: `new/tabs/ResourcesTab.jsx` IS a dossier file and `edit/*` is the dossier's edit mode: if a ClerkNote shows on
+   a page the proof takes as a dossier page, send the chair that page old beside new before the lane joins.
+3. OPEN, FOR THE CHAIR BEFORE BUILDING: "16 on a reading page". ClerkNote has no way to know a reading page today; the
+   grammar's reading sheet is `.sg .sg-sheet--reading` (`src/styles/siteGrammar.css`, not this lane's to change) and no
+   variable carries a size. Options: a prop passed by the reading pages' importers (moves importers), or 14 everywhere
+   (the floor; the owner's sizes to sign). The seat did not choose.
+4. The pins: RefusalNotice's 13 (PART 1's census row); read every test that names ClerkNote too (a search). The words of
+   every notice and what makes a notice show do not change; the kill list's figures for both files are 0 today.
+
+### THE BUILD ORDER, MARKED (PART 4's table, by unit)
+
+| # | unit | state |
+|---|---|---|
+| 1 | the help mark's ink | BUILT at 1fb7a2d416 (STATE d87fcd2be, pictures 432af0980) |
+| 2 | the help mark's one drawing | BUILT at 0e92181bec (pictures: the commit after this STATE's) |
+| 4 | the refusal notice through ClerkNote | NEXT, NOT STARTED: the resume plan above; item 3 of it (16 on a reading page) wants the chair's word first |
+| 3 | "Available at launch", plain words | HELD for the owner's word |
+| 5, 6, 7, 8, 9, 10, 11 | badges; segmented and tabs; chosen not gold; icon button and dialog close; page header; error box, empty state, disclosure; the button (its tinted faces' fold HELD) | left, in that order, for later seats |
+| 12 | the sign-in set | waits for the sign-in lane |
+| 13 | the Toast's removal | HELD (the owner) |
+
+FOR THE OWNER, wave 8, every row that moved, old beside new: the "?" help mark's ink gold-700 4.35 to 1 became gold-800
+6.87 to 1 (unit 1); its drawing, a 10 px ringed "?" (the made settlement's sections) and an 11 px bare "?" (Create's
+configuration), became one 24 px square with a 1 px gold-800 line and a 14 px "?" (unit 2); InfoPill's box at a desk 20 to
+24 px; HelpPopover's hit area 32 / 44 px unchanged; the kill list's figures and the first paint's bytes unchanged.
+
+SHARED CONTROLS 3 STOP <unit 4>: units 1 and 2 built; unit 4 left whole for the next seat (the seat's context would not
+carry its 14 importers and 13 pins through the proofs).
