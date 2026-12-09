@@ -334,6 +334,12 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-PAGE LANDING 8 (T-57) | session_019yED1SiqCoGFKaYZz6QDx8, `lane/site-page-landing-2026-12-08` from 26a0a9a2db: whose the scroll proof's one row is (noise, the join's, the landing's own); no product change |
 | SHARED CONTROLS 6 (T-57) | session_019yED1SUahht42P4PRtyGQJ, `lane/shared-controls-2026-12-08` from d2e2fa2e93: unit 6, the segmented control and the phone's tabs; one drawing across the site |
 | closed in T-57 | ENGINE CHECK 6 (321e7dfd9: one row refused, three amended); PAPER COST 1 (`STOP unit 2`, 27823d89); SITE-PAGE CREATE G (`STOP (G, b)`, fe06914c0); SITE-PAGE LANDING 7 (`STOP <F>`, 26a0a9a2d); SHARED CONTROLS 5 (`STOP <unit 6>`, d2e2fa2e93) |
+| SITE-PAGE SIGNIN 9 (T-58) | session_019yED1NEgfwQ6rbqUfNnU7c, `lane/site-page-signin-2026-12-08` from d190511667: Escape closes the pop-up; New password says it is set and goes to the sign-in; "Forgot password?" the box of the other buttons |
+| SIGNIN ONE CONTAINER 1 (T-58, measure) | session_019yED1SQxuQQgcRccU5uqUq, NEW `lane/signin-one-container-2026-12-09` from d190511667: the pop-up as the one container: the census, the phone, the plan; no product file |
+| SITE-PAGE CREATE FIRST 6 (T-58) | session_019yED1NQLrDaiG2pR5SusX5, `lane/site-page-create-first-2026-12-08` from 51b98ff90d: the two mode buttons become the one button "Designer mode" |
+| SITE-GROUND 11 (T-58) | session_019yED1PDq6e3GZyQRkZazGf, `lane/site-ground-2026-12-08` from b23ebcb1c9: the owner's law for the paper: the short page centred, the phone, the shape's centre, the narrow column's name |
+| GROUND GUARDS 1 (T-58) | session_019yED1SVW1jFoJ8cG1nAcnm, NEW `lane/site-ground-guards-2026-12-09` from b23ebcb1c9: the three guards A1, A2, A3 made to bite; no product file; a later ground seat merges it |
+| closed in T-58 | SITE-GROUND 10 (`BUILT`, b23ebcb1c: proofs hold on the built tree, pictures a7189f5ba); FIGURES 14 (`BUILT` bf2749351, tip b7eabc449); DEFECTS CHECK 1 (aa5d33f8b: PD AMEND, P42) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -650,6 +656,21 @@ the owner's deploy order.
    measured scroll cost his to sign. COMING TO HIM: which of two drawings of a two-way switch stands across the site.
    STILL OPEN: "right" for the one-line foot; the phone two ways; his own look in Safari (nothing here can run Safari
    or Firefox); item 23's two sign-in questions.
+
+27. SINCE T-57 (T-58). HIS WORDS TAKEN AND BEING BUILT: Create's one button "Designer mode" and the name on the form;
+   Escape closes the pop-up; New password says it is set and goes to the sign-in; "Forgot password?" the size of the
+   other buttons, centred; the paper's law (torn edge and fade kept, as much painting as possible, named widths,
+   height from the last line, centred in the painting). HIS APPROVAL of every look sent so far that he did not comment
+   on is recorded in T-58 point 2 with what it does not cover. ASKED OF HIM, NOT BUILT: shall the reset mail asked for
+   from the Account page land on the New password page (it also needs that address on his hosted sign-in service's
+   allowed list). HIS TO STRIKE: the pop-up as the one container, with the three mail-link pages kept as pages (he may
+   ask for no exception); the form's "Create" then "Designer mode" and the way back spoken as "Back to Create"; the
+   sign-out after a reset called as it is. COMING TO HIM BY PICTURE: New password three ways; the paper's top two
+   ways; Create's first screen and form with the new words; the pop-up with the full-width button. TOLD TO HIM: every
+   change of password, email or name on the Account page hangs today on the fault that hangs New password, and one
+   line frees them; on Create's form the scroll cost is the veil's blend, not the torn edge. STILL OPEN: "right" for
+   the one-line foot (moot on a centred page); his own look in Safari; the three things for his own phone (DEFECTS
+   CHECK 1).
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

@@ -3538,3 +3538,117 @@ otherwise.
     amend, the figures amend and the engine's cures. Then the closes that wait for the ground (Pricing, the sign-in
     family, Create's first screen, the landing, Create's desk form, the Compendium), a reader for each, and the page
     families not started.
+- **T-58 WHAT THE OWNER IS TOLD ABOUT A SCREEN IS READ FROM THE TREE HE WILL GET, THAT TURN: ITS WORDS, WHAT EACH
+  CONTROL DOES, WHAT A FORM HOLDS. THE OWNER WRITES THE PAPER'S LAW, FOLDS CREATE'S TWO MODE BUTTONS INTO "Designer
+  mode", ANSWERS THE SIGN-IN FAMILY'S TWO QUESTIONS AND ASKS FOR ONE CONTAINER, AND APPROVES EVERY LOOK SENT TO HIM SO
+  FAR THAT HE DID NOT COMMENT ON; ON CREATE'S FORM THE COST IS THE VEIL, NOT THE TORN EDGE (written 03:19 UTC on
+  2026-12-09).**
+  - 1. THE OWNER'S WORDS OF THIS WINDOW, typed, in order (2026-12-09, about 02:48 to 03:16 UTC). ON CREATE: "Okay then
+    new button for create page, we are replacing the two options of basic and advance to one option since we now have
+    a toggle option on the actual page... your thoughts?"; then, on the chair's proposed words: "I would call it
+    designer mode as the button. And cut" the sentence about starting in Basic and switching to Advanced, the heading
+    "Want full control?" and the line "Set the details yourself." kept; then, to the chair's offer to carry the name
+    onto the form: "Do it". ON THE SIGN-IN FAMILY: to "Shall the Escape key close the sign-in pop-up?": "Yes"; to
+    "Shall the New password page be repaired so it shows its success message once the password is set?": "Yes but then
+    it should quickly redirect to login page."; "Has the login page graduated from a pop up to a full page? It seems
+    redundant. Pick one to be the default unless you have a reason. Also tve forget password page should follow suit.
+    As in if we choose pop up only, the forget password should flow from that pop up rather than be a separate page.
+    Same with create account."; and on the pop-up's picture: "it seems like the forgot password button is half size
+    and not centered. Just for consistency we should make it the same size as the other buttons and centered." ON THE
+    PAPER: "when I said fix margins... I want it to keep the organic shape and outline (no straight lines ever), an
+    organic fade from the background picture, but also to display as much of the background picture as possible
+    without disrupting the other two goals. Hence making sure that where possible we standardize width and length
+    where appropriate as well, and as it comes to height, the boundary follows from the last row or line of text or
+    graphic rather than assumed."; and, with the ground's three-pane picture of New password before him: "Also can you
+    make sure that the paper and text where ever appropriate and possible is centered in the middle of the graphic
+    height and length wise? Taking a look at the attached example and it is not." HIS APPROVAL: "By the way so far I
+    approve of all of your new designs if I had not commented on them".
+  - 2. HOW THE APPROVAL IS RECORDED: it covers every LOOK he was sent a picture of up to that message and did not
+    comment on (among them Create's Advanced with Character and Foundations on the paper, the badge family in one ink,
+    the rebuilt sign-in pop-up but its "Forgot password?" button, the sign-in pages' states, the landing closer as
+    today's drawing). It signs no figure, no golden, no hash and no census row; it covers nothing not yet shown to
+    him; a later look still goes to him with its wave, under his veto.
+  - 3. THE CHAIR'S READINGS, EACH TOLD TO HIM, EACH HIS TO STRIKE. CREATE: one plain button "Designer mode" on a
+    member's first screen opens the form in Basic; the form's own switch is the only place a mode is chosen; nothing
+    new is stored (the mode is not kept between visits, before or after); the form reads "Create" (the way back, its
+    act unchanged) then the words "Designer mode" then the two modes, the group named by those words, and the way back
+    spoken as "Back to Create" where it was "Create, change mode". THE SIGN-IN FAMILY: Escape closes the pop-up; New
+    password says it is set and within two seconds the person is at the sign-in, no longer signed in by the reset
+    link, by the site's own sign-out called as it is; THE POP-UP is the one container for signing in, creating an
+    account and asking for a reset (it opens over the page a person is on; the three already flow inside it), the
+    three addresses stay valid and open it, and the three pages reached from a link in a mail stay pages; "Forgot
+    password?" takes the box of the form's other buttons, its words centred. THE PAPER: the torn edge and the fade
+    stay on every side; width from the short list of named widths, each page the narrowest that holds it, its column
+    in the middle of its paper; height from the page's own first and last line with the sheet's room; a page shorter
+    than the window centred between the header and the footer at a desk, a longer page as today, a phone's form kept
+    at the top; text never on the dissolve; body text of reading and working pages left-aligned; the paper's visible
+    shape, not only its box, measured for its centre.
+  - 4. THREE THINGS THE CHAIR TOLD HIM WRONG, EACH CORRECTED ALOUD THE SAME HOUR, AND THE RULE THEY MAKE. The first
+    screen's words were quoted from the release line ("Want full control?" over "Use one of the modes below.") while
+    the tree being rebuilt reads "For full control, pick a mode below." over "Basic" and "Advanced"; "Create" on the
+    form was called a label when it is the way back to the first screen; the create-account form was said to be long
+    for its security questions when it holds three fields (the questions live on the Account page). Each was said from
+    memory or from the wrong tree. T-58's rule is the title's first sentence.
+  - 5. SEATED ON HIS WORD (READ FIRST: each predecessor IDLE, nothing unpushed). SITE-PAGE SIGNIN 9: Escape, New
+    password, then "Forgot password?"'s box. SIGNIN ONE CONTAINER 1, a measure seat on its own branch: every way in,
+    each address today, the two containers side by side, the pop-up on a phone, what the build touches, the plan; and
+    what could overturn the pick. SITE-PAGE CREATE FIRST 6: the one button, his words. SITE-GROUND 11: the short page
+    centred with the paper following its content at head and foot (mechanism measured first; a long page equal to the
+    pixel), the phone's paper ending with its page, the shape's centre measured, the narrow column's name. GROUND
+    GUARDS 1, on its own branch: the three guards the ground's reader asked for, each red by its plant first; the
+    ground does not join until they bite and are read again. BY MESSAGE: SITE-PAGE CREATE H builds the name on the
+    form at a section's boundary.
+  - 6. THE PAPER'S COST, PAPER COST 2's unit A (two sittings, ten runs turn about, Create's Advanced at 1440). The tip
+    stands a real 3.9 to 4.9 ms a frame over its base; the mask off leaves 3.7; THE VEIL off puts it under the base
+    with the mask on. And the veil's gradient written with its interpolation named `in srgb` (the same stops, the same
+    colour, no pixel said to change) shows NO REAL DIFFERENCE from the base, the mask left on. So on that page the
+    cost is how the veil's gradient is blended over the fixed painting, repainted every frame, not the torn edge. NOT
+    YET RULED: the seat's order is changed: that form goes first to the Compendium's hub, Pricing's jump and start,
+    and the two tallest pages on a phone, with a picture difference proving no pixel changes; the edge drawn ahead of
+    time is tuned only for a finding the veil's form does not clear. By the owner's law a cure that leaves the torn
+    edge exactly as it is beats any that redraws it, and one that reads straighter or softer is refused.
+  - 7. THE NEW PASSWORD PAGE'S CAUSE (SITE-PAGE SIGNIN 9, proved by taking it away on the stubbed service): the site's
+    own sign-in wrapper waits, inside the listener the sign-in library calls, for a read that needs the lock the
+    library holds while it announces the change; the call that sets the password never returns. Every other change of
+    password, email or name on the Account page waits on the same line and is freed by the same cure (that one event
+    relayed once the lock is free; every other event as before). RULED INSIDE THE UNIT on three conditions: the
+    smallest change; what is sent to the service equal; no line touched that the signed-out memory of a save reads or
+    writes. The engine lane's next reader reads that wrapper's change beside the engine lane's own, since both stand
+    on the same events.
+  - 8. SIGNIN ONE CONTAINER 1'S FIRST TWO FACTS. Nothing yet overturns the pick. The mail a person asks for from the
+    Account page ("Reset via email instead") carries a link to the forgot-password form, where a person arriving by it
+    cannot set a password (measured on the stub; the chair read the target in the source and found nothing that sends
+    the arrival on). ASKED OF THE OWNER, not built: shall that mail land on the New password page; it also needs that
+    address on his hosted sign-in service's list of allowed redirect addresses, which no seat can see.
+  - 9. RULINGS. SHARED CONTROLS 6, which drawing stands (T-57: one drawing across the site): a SWITCH (one side stays
+    pressed: the segmented control, Create's mode switch) tells its chosen side by THE FILLED BOX as Create draws it;
+    a TAB STRIP tells its chosen tab by weight and the 2 px rule under it; unit 6's tab strip stands and its segmented
+    control is drawn again. FIGURES CHECK 13, unit P, by the reader's own row labels: P1 STANDS against the record
+    that unit named; the reader's second measure, against another record, is the same at the tip and at the base and
+    is not this lane's: it goes to the veil's lane BY POINTER to the reader's rows and holds the release. DEFECTS
+    CHECK 1 CLOSED aa5d33f8b, PD AMEND: P41, P41b, P43 and P44 STAND (two of them under a simulated keyboard only);
+    P42 is amended: at rest on a phone the chat's tab must meet no control on any page a person can reach, the
+    Compendium's section pages and a made settlement included; a defects seat is owed. AMENDS CHECK 1's part C: the
+    doors' census arm reads every word the DM Screen prints with a settlement open; and its list of twenty sentences
+    that speak of things behind closed doors goes to the owner in a table (sentences are his to write); a doors seat
+    is owed.
+  - 10. REPORTS IN, NOT YET READ BY A READER. FIGURES 14 BUILT bf2749351 (tip b7eabc449): an identifier once given is
+    not given again, two arms red first, three plants, nothing stored and no figure moved. ENGINE-CURE 14: units 1 to
+    3 built (ba08efebf, b9b951df7, d28835a6e), the words and the close next. SITE-PAGE GUIDE 6: the hover cure
+    (3f6e8e15f) and the standing press guard (a0b968cc8). SITE-PAGE CREATE H: section (b) at 4d7f22d48 with its
+    pictures (66f25c320, sent to the owner), (c) and (d) in proof; the phone census's liveness floor reads 1,984 on
+    its tip against 2,000 (left red; the owner's to sign at the final tree). SITE-PAGE LANDING 8: a build beside
+    itself is within the rule on all three readings, and the join beside its ancestor is within: the join did not
+    carry the finding; the tip beside the join is running. SITE-GROUND 10 CLOSED b23ebcb1c: every proof holds on the
+    built tree; the phone pictured two ways; the other lanes' pages read (two narrower than their sheet; Pricing's
+    last line on the dissolve: its own lane's to cure).
+  - 11. OPERATIONS. The account's meter has passed its warning line. T-57's plan stands and nothing is slowed for it
+    (the standard's rule 23): every prompt says push at every unit; at the line named there every running seat is told
+    to write STATE whole, push and close STOP, and the last entry names every lane's tip and its next seat's work. The
+    owner was told once, as a fact.
+  - 12. OWED. Readers: FIGURES CHECK 14, a page reader for the Gallery's and the Guide's arms, one for the
+    Compendium's four pages, ENGINE CHECK 7 after the engine's close, the veil's reader BY POINTER. Seats: a defects
+    seat for P42, a doors seat for part C, the veil's next seat by pointer. Then the ground's merges (the guards'
+    branch, the cost's cure) and its ONE join, and the closes that wait for it. For the owner: New password three ways
+    (today, centred with lines left, centred with lines centred); the paper's top under the header beside its own torn
+    edge; the three things for his own phone that DEFECTS CHECK 1 lists.
