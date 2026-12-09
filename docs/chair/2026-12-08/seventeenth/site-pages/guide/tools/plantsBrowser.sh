@@ -21,4 +21,6 @@ plant() {
 for p in "$@"; do case $p in
   # B-1: the line's own ink taken away: the hover case must red (the line darkens with the label).
   hover) plant hover $C '.sg .sg-roll.guide-links .guide-after { color: var(--oc-ink-body); }' '' ;;
+  # P8 (the reader's): the link laid inline: the row's right corner misses the link, every row, both widths.
+  P8) plant P8 $C 'display: block; min-height: inherit; padding: var(--space-2) 0;' 'display: inline; min-height: inherit; padding: var(--space-2) 0;' ;;
 esac; done

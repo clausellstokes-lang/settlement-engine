@@ -8,9 +8,15 @@ import { expect, test } from '@playwright/test';
  *   1. ON HOVER THE LINE KEEPS ITS INK. At 1440, for each row, with the pointer on the label: the line's ink is its
  *      ink at rest, and the label takes the links' hover ink (the grammar's `--oc-ink-deepest`), as on the join
  *      4945e4495. Red on 8452b906b (the line darkened with the label).
+ *   2. A PRESS ANYWHERE ON A ROW GOES TO ITS ADDRESS. At 1440 and at 390 (a phone), for each of the eight rows, a
+ *      real click at the gap between the label and its line, and a real click at the row's right corner 2 px in
+ *      (inside the row's hairlines), each lands on `/compendium?tab=<key>`, the row's own key.
+ *      Red on the join 4945e4495 (the link was the label alone, the line beside it: 0 of 16 there), and red when the
+ *      link is laid inline (the plant P8: `display: inline` on `.sg .sg-roll.guide-links a`), which a test without
+ *      layout cannot see.
  *
  * The eight keys and their order are the Reference's own (tests/components/guideGrammar.test.jsx, arm 5, holds the
- * names); this file holds what only a browser can: what a pointer changes.
+ * names); this file holds what only a browser can: where a press lands and what a pointer changes.
  */
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Chromium: the rows are laid out by the stylesheet alone');
@@ -49,3 +55,52 @@ test.describe('on hover at 1440', () => {
     }
   });
 });
+
+/**
+ * The points a press is tried at, in the page's own coordinates, once the row is scrolled to the middle and has
+ * stopped moving (two readings 150 ms apart equal: a late layout shift once moved a press onto the row above).
+ */
+async function points(page, key) {
+  const link = page.locator(ROW(key));
+  await link.evaluate((a) => a.scrollIntoView({ block: 'center' }));
+  let last = '';
+  for (let i = 0; i < 20; i++) {
+    await page.waitForTimeout(150);
+    const now = await link.evaluate((a) => JSON.stringify(a.closest('li').getBoundingClientRect()));
+    if (now === last) break;
+    last = now;
+  }
+  return link.evaluate((link) => {
+    const row = link.closest('li');
+    const line = row.querySelector('.guide-after');
+    const labelEl = link.querySelector('span') || link;
+    const label = labelEl.getClientRects()[0];
+    const first = line.getClientRects()[0];
+    const o = row.getBoundingClientRect();
+    const cs = getComputedStyle(row);
+    const top = o.top + (parseFloat(cs.borderTopWidth) || 0);
+    return {
+      gap: [(label.right + first.left) / 2, label.top + label.height / 2],
+      corner: [o.right - 2, top + 2],
+    };
+  });
+}
+
+for (const [width, height, phone] of [[1440, 900, false], [390, 844, true]]) {
+  test.describe(`at ${width}`, () => {
+    test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
+
+    for (const key of KEYS) {
+      test(`guarantee 2, the ${key} row: a click at the gap and at the right corner each reach its address`, async ({ page }) => {
+        for (const spot of ['gap', 'corner']) {
+          await open(page);
+          const pt = await points(page, key);
+          const onRow = await page.locator(ROW(key)).evaluate((a, [x, y]) => document.elementFromPoint(x, y)?.closest('li') === a.closest('li'), pt[spot]);
+          expect(onRow, `${key}: the ${spot} point is on this row`).toBe(true);
+          await page.mouse.click(pt[spot][0], pt[spot][1]);
+          await expect.soft(page, `${key}, a click at the ${spot}`).toHaveURL(new RegExp(`/compendium\\?tab=${key}$`), { timeout: 10_000 });
+        }
+      });
+    }
+  });
+}

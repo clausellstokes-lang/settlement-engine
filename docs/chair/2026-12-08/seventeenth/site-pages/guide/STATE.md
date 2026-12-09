@@ -753,3 +753,29 @@ its ink at rest.
 
 FOR THE OWNER'S VETO (the lane's veto table above carries it now, its last row): today's page changes no ink on
 hover; on the rebuilt page the label darkens on hover and its line does not.
+
+### Unit 2, THE STANDING GUARD (B-2) AND THE PLANT P8 (row 3)
+
+THE GUARD: `e2e/guide-reference-rows.spec.js` guarantee 2 (the e2e suite's own file, chromium; beside guarantee 1):
+at 1440 and at 390 (phone emulated: 390 x 844, mobile, touch), for each of the eight rows, a real mouse click at the
+gap between the label and its line (the middle of the space between the label's box and the line's first box, at
+the label's middle height) and one at the row's right corner 2 px in (inside the top hairline), each lands on
+`/compendium?tab=<key>`. Before each click the row is scrolled to the middle and held until it stops moving (two
+readings 150 ms apart equal), and the point is checked to be on that row (`elementFromPoint`'s item), so a click can
+not miss for a layout shift (one late shift once moved a click at 390 onto the row above, on a run of the first draft:
+named here, cured by the hold).
+
+| reading | before | after |
+|---|---|---|
+| guarantee 2, word for word | (none standing: held only by the one-off probe `tools/rowTarget.mjs`) | "A PRESS ANYWHERE ON A ROW GOES TO ITS ADDRESS. At 1440 and at 390 (a phone), for each of the eight rows, a real click at the gap between the label and its line, and a real click at the row's right corner 2 px in (inside the row's hairlines), each lands on `/compendium?tab=<key>`, the row's own key." |
+| on 4945e44954 (the join) | RED: 16 of 16 cases; 32 of 32 clicks miss (16 at the gap, 16 at the corner), the page stays | |
+| on 8452b906b (the start) | 16 of 16 green (the cure f3edb8f0a delivers it) | |
+| on this tip (three runs) | | 17 of 17 green, three times |
+| plant P8 (`tools/plantsBrowser.sh P8`: `display: inline` for `display: block` on `.sg .sg-roll.guide-links a`) | arm 5 GREEN under it (the reader; jsdom lays nothing out) | the guard RED: 16 of 16 cases, every one at the right corner (16 of 16 corner clicks miss, the gap clicks land); file restored, sha256 equal (68f9bfc9501d957fd6a11251a39b5325ce5a968a4bd4fc69954497663b693cd1) |
+| the reader's P6 (the line inside the link, `aria-hidden`) on arm 5 | RED | RED (1 failed, 4 passed); `HowToUse.jsx` restored, sha256 equal 136b62c9... |
+| the reader's P7 (a second element in the item beside the link) on arm 5 | RED | RED (1 failed, 4 passed); restored, sha256 equal |
+| arm 5 clean | 5 passed | 5 passed |
+
+The e2e suite needs a served build and a browser; the push hook does not run it. To run it here: serve a build
+(`vite preview`), then `E2E_BASE_URL=<url> npx playwright test guide-reference-rows --project chromium` with the
+browser the repository's Playwright expects (in this container: a config with `launchOptions.executablePath`).
