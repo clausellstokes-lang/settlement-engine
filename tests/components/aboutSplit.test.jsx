@@ -25,7 +25,7 @@
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import {
@@ -67,6 +67,16 @@ vi.mock('../../src/components/primitives/PageHeader.jsx', async (importOriginal)
   return { default: PageHeader };
 });
 
+// THE PHONE STATE (SITE-PAGE GALLERY 7, 2026-12-09, the reader AMENDS CHECK 2, row 2.2). jsdom has no media query,
+// so `useIsMobile` reads false and only the desk state renders. Every module that imports the hook gets this switch:
+// the real hook, unchanged, while `phone.on` is false (every other arm of this file); true while the Gallery's head
+// arm renders the phone state.
+const phone = vi.hoisted(() => ({ on: false }));
+vi.mock('../../src/hooks/useIsMobile.js', async (importOriginal) => {
+  const mod = await importOriginal();
+  return { ...mod, default: (...args) => (phone.on ? true : mod.default(...args)) };
+});
+
 // THE GALLERY LIST'S OWN FILES: the page file, then every file of src/components/gallery/ the list reaches by its own
 // relative imports, walked from GalleryList.jsx, so a file the list comes to import is held the day it lands.
 const GALLERY_PAGE = 'src/components/GalleryPage.jsx';
@@ -78,7 +88,11 @@ function galleryListFiles() {
     const f = todo.shift();
     if (files.includes(f)) continue;
     files.push(f);
-    for (const [, name] of read(f).matchAll(/from '\.\/([^']+\.jsx?)'/g)) todo.push(`${dir}${name}`);
+    // AMENDED (SITE-PAGE GALLERY 7): an import in either quote (or a backtick), with or without its extension.
+    for (const [, name] of read(f).matchAll(/(?:from|import)\s*\(?\s*['"`]\.\/([^'"`]+)['"`]/g)) {
+      const hit = [name, `${name}.jsx`, `${name}.js`].map((n) => `${dir}${n}`).find((c) => /\.jsx?$/.test(c) && existsSync(resolve(process.cwd(), c)));
+      if (hit) todo.push(hit);
+    }
   }
   return files;
 }
@@ -350,23 +364,52 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
   // as rendered here. BY SOURCE where it must be: one render shows one state (the desk, the Settlements tab, no
   // results), so a header imported for a state not reached here (the phone, an empty or failed list) is read in the
   // source of every file of the list's own (`galleryListFiles`, above).
-  it('the Gallery: ONE grammar head, one h1 in it and no other h1, and no shared page header imported or rendered anywhere in the list', async () => {
+  // AMENDED AGAIN (SITE-PAGE GALLERY 7, 2026-12-09, the reader AMENDS CHECK 2, row 2.2): (i) the count is read in
+  // EVERY state the list has, the desk and the phone (`phone`, above), so a second head written on a phone alone is
+  // red; (ii) the source negative reads the shared header's module path in ANY writing (either quote, a backtick, a
+  // comment, with or without the extension, under any local name: the import is what is forbidden) and `<PageHeader`;
+  // it reads at least all the old arm read (`/primitives\/PageHeader\.jsx|<PageHeader\b/`, any quote), and the arm
+  // proves it on the old arm's forms and the lost one before it reads the files.
+  it('the Gallery: ONE grammar head, one h1 in it and no other h1, in the desk state and the phone state, and no shared page header imported or rendered anywhere in the list, in any writing', async () => {
     const RealOrProbe = (await import('../../src/components/primitives/PageHeader.jsx')).default;
     probe.pageHeaderRenders = 0;
     render(<RealOrProbe title="probe" />);
     expect(probe.pageHeaderRenders, 'the probe counts a render of the shared page header').toBe(1);
     cleanup();
-    probe.pageHeaderRenders = 0;
     const Page = (await import('../../src/components/GalleryPage.jsx')).default;
-    const { container } = render(<Page onNavigate={() => {}} />);
-    const heads = container.querySelectorAll('.sg-head');
-    expect(heads, 'the page writes ONE grammar head').toHaveLength(1);
-    expect(heads[0].querySelectorAll('h1'), '.sg-head holds exactly one h1').toHaveLength(1);
-    expect(container.querySelector('.gx-results'), 'the list itself is rendered').toBeTruthy();
-    expect(container.querySelectorAll('h1'), 'the page renders no other h1').toHaveLength(1);
-    expect(probe.pageHeaderRenders, 'the list renders no shared page header, from any file').toBe(0);
+    const STATES = [
+      { name: 'desk', on: false, mark: 'aside.gx-side' },
+      { name: 'phone', on: true, mark: 'details.gx-phonefilters' },
+    ];
+    for (const state of STATES) {
+      phone.on = state.on;
+      probe.pageHeaderRenders = 0;
+      try {
+        const { container } = render(<Page onNavigate={() => {}} />);
+        expect(container.querySelector(state.mark), `the ${state.name} state is the one rendered`).toBeTruthy();
+        const heads = container.querySelectorAll('.sg-head');
+        expect(heads, `the page writes ONE grammar head (${state.name})`).toHaveLength(1);
+        expect(heads[0].querySelectorAll('h1'), `.sg-head holds exactly one h1 (${state.name})`).toHaveLength(1);
+        expect(container.querySelector('.gx-results'), `the list itself is rendered (${state.name})`).toBeTruthy();
+        expect(container.querySelectorAll('h1'), `the page renders no other h1 (${state.name})`).toHaveLength(1);
+        expect(probe.pageHeaderRenders, `the list renders no shared page header, from any file (${state.name})`).toBe(0);
+      } finally {
+        phone.on = false;
+        cleanup();
+      }
+    }
     const src = read(GALLERY_PAGE);
     expect(src, 'GalleryPage renders the grammar\'s head').toMatch(/className="sg-head"/);
+    const SHARED_HEADER = /primitives\/PageHeader\b|<PageHeader\b/;
+    for (const form of [
+      "import PageHeader from '../primitives/PageHeader.jsx';",
+      'import PageHeader from "../primitives/PageHeader.jsx";',
+      'import Masthead from "./primitives/PageHeader.jsx";',
+      'import Masthead from `./primitives/PageHeader`;',
+      "const M = lazy(() => import('./primitives/PageHeader'));",
+      '// primitives/PageHeader.jsx',
+      '<PageHeader title="x" />',
+    ]) expect(form, 'the negative reads the shared header in this writing').toMatch(SHARED_HEADER);
     const files = galleryListFiles();
     expect(files, 'the walk reaches the page, the list and its filters').toEqual(expect.arrayContaining([
       GALLERY_PAGE, 'src/components/gallery/GalleryList.jsx', 'src/components/gallery/GallerySidebar.jsx',
@@ -374,7 +417,7 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
     for (const f of files) {
       const text = read(f);
       expect(text.length, `${f} is read`).toBeGreaterThan(0);
-      expect(text, `${f} neither imports nor renders the shared page header`).not.toMatch(/primitives\/PageHeader(?:\.jsx)?'|<PageHeader\b/); // anchored: the walk is asserted to reach the list's files just above, and each file is read non-empty
+      expect(text, `${f} neither imports nor renders the shared page header, in any writing`).not.toMatch(SHARED_HEADER); // anchored: the walk is asserted to reach the list's files just above, each file is read non-empty, and SHARED_HEADER is proved on every form it must read
     }
   });
 

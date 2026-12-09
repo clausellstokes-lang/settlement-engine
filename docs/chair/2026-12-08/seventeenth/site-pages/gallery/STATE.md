@@ -883,3 +883,65 @@ f8e69c71209a8c9e09449de8a8c63ff4cfe5f5a0d88a6f14c1dc14bad5623220, `GalleryPage.j
 - `negativeAssertionAnchor.walker` 9 passed, exit 0. `sovereigntyLightingContract.walker` 1 failed (the estate's file
   count, 4183 against 3996, the standing red named in GALLERY 6's close; no test file added) and
   `observedShapeReaders.walker` 2 failed (standing), as at the base.
+- PUSHED ab28546bf (2026-12-09 04:52 UTC, the hook's gates passed).
+
+### (2.2) THE HEAD ARM: ONE GRAMMAR HEAD IN THE DESK STATE AND THE PHONE STATE, AND NO SHARED PAGE HEADER IN ANY WRITING: CURED
+
+- WHY IT STAYED GREEN: (a) the count was read in the one state jsdom renders, the desk (`useIsMobile(901)` reads false
+  with no media query), so a second head written on a phone alone (N3) was never in the tree; (b) the source negative
+  read the header's module path followed by a single quote only, so an import in double quotes under another local
+  name, on a branch the arm does not render (N4), passed. The old arm (cec81e11fd) read
+  `/primitives\/PageHeader\.jsx|<PageHeader\b/` with any quote: one hold was lost in GALLERY 6.
+- THE CURE, (a), BY RENDER, NO BROWSER NEEDED: the file mocks `useIsMobile` with a switch: the real hook, unchanged,
+  while the switch is off (every other arm of the file), true while the head arm renders the phone state. The arm
+  renders the real `GalleryPage` in each state, the desk and the phone, each anchored on its own mark (the desk's
+  filter column, the phone's Filters fold), and asks in each: one `.sg-head`, one h1 in it, the list rendered, no other
+  h1, no render of the shared page header. The e2e road was not needed.
+- THE CURE, (b), BY SOURCE: the negative is `/primitives\/PageHeader\b|<PageHeader\b/`: the module path in any writing
+  (either quote, a backtick, a dynamic import, a comment, with or without the extension; the import is what is
+  forbidden, so the local name does not matter) and `<PageHeader`. It reads every text the old arm's pattern read. The
+  arm proves the pattern on seven forms (the old arm's, both quotes, the lost one, a backtick, a lazy import, a comment,
+  the tag) before it reads the files. The walk of the list's own files now follows an import in either quote, with or
+  without its extension (it read single-quoted imports with the extension only).
+- AFTER, the arm's file by name (`tests/components/aboutSplit.test.jsx`): unplanted, three runs, each 38 passed, exit 0.
+
+### THE PLANTS' TABLE (SITE-PAGE GALLERY 7)
+
+Base: each arm's test file as at 0bc277e03 put in place for the run and written back. After: the tip. Each plant laid
+alone, the arm's file run by name, the product file written back, its sha256 read equal to the figure above.
+
+| plant | what it breaks for a person | arm | at the base 0bc277e03 | after (this seat) | sha256 restored |
+|---|---|---|---|---|---|
+| P1 | the phone's Filters fold shuts itself as it opens | 2.1 | RED (1 failed, 1 passed) | RED (1 failed, 1 passed): not shown at 1 ms | equal |
+| N1 | the phone's Filters fold opens, then shuts 50 ms later | 2.1 | GREEN (2 passed) | RED (1 failed, 1 passed): not shown at 53 ms | equal |
+| N2 | the opened fold's facets hidden by a style | 2.1 | GREEN (2 passed) | RED (1 failed, 1 passed): not shown at 1 ms | equal |
+| P4 | a second grammar head under the first | 2.2 | RED (1 failed, 37 passed) | RED (1 failed, 37 passed): ONE grammar head (desk) | equal |
+| P5 | the shared page header drawn over the results | 2.2 | RED (1 failed, 37 passed) | RED (1 failed, 37 passed): no shared page header (desk) | equal |
+| N3 | a second grammar head on a phone only | 2.2 | GREEN (38 passed) | RED (1 failed, 37 passed): ONE grammar head (phone) | equal |
+| N4 | the shared page header imported in double quotes under another name, drawn on the facet hub | 2.2 | GREEN (38 passed) | RED (1 failed, 37 passed): the source negative, `GalleryPage.jsx` | equal |
+
+Unplanted at the tip, each arm by name, three runs: 2.1 2 passed (x3), 2.2 38 passed (x3), every exit 0.
+
+### THE READER'S TABLE (SITE-PAGE GALLERY 7)
+
+| row | arm | guarantee before (GALLERY 6), its title | guarantee after, its title |
+|---|---|---|---|
+| 2.1 | `tests/ui/gallerySidebarRestore.test.jsx` | "mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing "Filters" shows the facets, read once the press has settled" (read after two quiet turns of the queue, a few ms; seen = no hidden attribute, no aria-hidden, no shut fold) | "mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing "Filters" shows the facets to a person and they stay shown, read at every turn to the stated bound" (read at every turn from the press to 800 ms, timers included; seen also by the computed style: display, visibility, opacity, a declared zero box, a scale to nothing, content-visibility) |
+| 2.2 | `tests/components/aboutSplit.test.jsx` | "the Gallery: ONE grammar head, one h1 in it and no other h1, and no shared page header imported or rendered anywhere in the list" (the desk state only; the source negative single-quoted only) | "the Gallery: ONE grammar head, one h1 in it and no other h1, in the desk state and the phone state, and no shared page header imported or rendered anywhere in the list, in any writing" (both states rendered; the negative in any writing, a superset of the old arm's) |
+
+### THE GATES (2026-12-09, 04:50 to 04:55 UTC), each by name through `scripts/gate-tail.sh`
+
+The two arms (above); `negativeAssertionAnchor.walker` 9 passed, exit 0; the files that name the two changed test
+files, `aboutCurrent` 8 passed, `aboutManifesto` 6 passed, `howToUseLivingWorld` 7 passed, `aboutGrammar` 5 passed,
+each exit 0; the standing reds as GALLERY 6's close names them, no more: `sovereigntyLightingContract.walker` 1
+failed (the estate's file count, 4183 against 3996; no test file added, the figure does not move),
+`observedShapeReaders.walker` 2 failed ("SHRINK-ONLY" and "A1/A7"). No ceiling moved; nothing for the owner's
+signing; nothing re-recorded; no product file changed (`git diff --stat 0bc277e03` names the two test files and
+this STATE alone).
+
+### RESUME (SITE-PAGE GALLERY 7)
+
+Nothing is left of the two rows. A reader re-reads the 2.1 commit (ab28546bf) and the 2.2 commit (the next on the
+lane) and lays the seven plants from the chair's prompt. Limits said, not hidden: 2.1 reads to 800 ms of real time,
+and a box made zero by layout alone is not read (jsdom lays nothing out); 2.2 renders two states, the desk and the
+phone, with no results; an empty or failed list is held by the source negative, not by a render.
