@@ -1,4 +1,58 @@
-SITE-PAGE CREATE-FIRST STOP (5), waits for the ground's cure on the join
+SITE-PAGE CREATE-FIRST STOP (5), waits for the ground's cure on the join; seat 6 at work on the owner's one control (2026-12-09)
+
+## SITE-PAGE CREATE FIRST 6
+
+`git rev-parse HEAD` at the start: 51b98ff90ddd052bf1e8d5c15e5c07a80de67d1d (the lane's tip; the container's checkout stood
+at 8954094bc and was fast-forwarded to it, the worktree clean, nothing local lost). THE UNIT: the owner's word of
+2026-12-09, typed: "Okay then new button for create page, we are replacing the two options of basic and advance to one
+option since we now have a toggle option on the actual page". ONE control on a member's first screen opens the form in
+Basic; the form's own Basic | Advanced switch (`generate/ChangeModeBar.jsx`, not this lane's) is the only place a mode
+is chosen. The lane's join and close still wait for the ground (STOP (5) stands; seat 5's RESUME PLAN below is the
+closing seat's, unchanged). The container had no `node_modules`: `npm ci` (exit 0), nothing in the tree changed.
+
+### UNIT 0, THE MEASURE (2026-12-09 03:10 UTC, at 51b98ff90, before any change)
+
+(a) WHO RENDERS `ModeSelector` AT THE BASE, AND WHERE A PERSON MEETS IT
+
+| Caller | Where, when | Its act |
+|---|---|---|
+| `generate/WizardEmptyState.jsx:51` (from `GenerateWizard.jsx:359`) | Create's first screen: no mode chosen, no town made, a member only (`showModePicker = !wizardMode && !settlement && authTier !== 'anon'`, `GenerateWizard.jsx:345`), `plain` on the paper | `onModeChange = setWizardMode` |
+| `GenerateWizard.jsx:655` | a town is made and the reader went back from it (`settlement && !showOutput`, :619): "Or start a new settlement" / "Pick a mode to forge another." under the last town's clerk's note | `onModeChange = requestExit`, behind the "Leave this draft?" confirm |
+
+So ModeSelector KEEPS A CALLER WITH TWO OPTIONS (the second row). By the prompt: the component is left as it is (file,
+`generate.mode-cards` entry of `src/design/boundBook.js:104`), and the first screen stops using it.
+
+(b) WHAT EACH BUTTON MAKES TODAY. "Basic" calls `setWizardMode('basic')`, "Advanced" `setWizardMode('advanced')`
+(`ModeSelector.jsx:57`, `onModeChange(id)`); `setWizardMode` (`src/store/configSlice.js:208-216`) writes `wizardMode`
+and sets `wizardStep = 0`, nothing else. The form: `GenerateWizard.jsx:392` `ChangeModeBar mode={wizardMode}
+onChangeMode={setWizardMode}` (its switch calls the SAME setter, `ChangeModeBar.jsx:51`), then the intro plate (:412,
+its subtitle by mode, :417), `LayeredConfigurationPanel mode={basic|advanced} showPlaceInRegion={wizardMode ===
+'advanced'}` (:441-442), `WizardCloseout` in Advanced only (:449). The generation action never reads `wizardMode` or
+`wizardStep` (`src/store/settlementGenerateAction.js`: no occurrence; the only reader of the mode on the act is the
+analytics line `GenerateWizard.jsx:216`, `mode: st.wizardMode || 'basic'`). THE MODE IS NOT KEPT BETWEEN VISITS: it is
+not in the persisted projection (`src/store/persistProjection.js`: no `wizardMode`), and on every load
+`src/store/index.js:164-168` (`onRehydrateStorage`) sets `state.wizardStep = 0; state.wizardMode = null;`
+(`operationRegistry.js:540`: "wizard mode; deliberately not persisted").
+
+(c) WHAT NAMES THE TWO BUTTONS OR THEIR LINES ON THE FIRST SCREEN, AND WHAT WILL MOVE
+
+| Holder | What it names | Moves? Why |
+|---|---|---|
+| `tests/components/createFirstScreen.guards.test.jsx:118-127` (this lane's census by name) | a member: 12 controls, `[7,9)` = "Basic", "Advanced" | YES, its member row: 11 controls, `[7]` = "Open the form" (the unit itself); the visitor's row and every other name equal |
+| the same file :299 (the walk over the paper) | a member's words "For full control, pick a mode below.", "Basic", "Advanced" | YES: the new heading, line and button |
+| `tests/ui/generateWizard.smoke.test.jsx:110-111`, `tests/ui/wizard.smoke.test.jsx:115-116` | `findByText('Basic')`, `findByText('Advanced')` on the signed-in first screen | YES: no element's text is "Basic" or "Advanced" there after; the reader's table |
+| `tests/ui/wizardEmptyState.proofPair.test.jsx:85` | the heading "For full control, pick a mode below." | YES: the new heading; the reader's table |
+| `tests/components/publicChromeFloor.census.test.js:91-98` | rows for `WizardEmptyState.jsx` and `ModeSelector.jsx`, chrome 0 prose 0 ruled 0 | to be measured after the build (no size below the floor is added) |
+| `tests/components/phoneChromeFloor.census.test.js:393` `/create` | `floored 624, ruled 5` recorded; RED at the base (`floored 624 -> 622`, `ruled 5 -> 4`, seat 4's cause, the owner's to sign) | to be measured after the build; re-recorded by none |
+| `src/design/boundBook.js:104` `generate.mode-cards` | `ModeSelector.jsx`, plate | NO: the component keeps a caller and is not changed |
+| `src/copy/en.js:1687`, `presumedThings.widened.register.json:515` | a comment; `WizardEmptyState.jsx`'s "Forge a settlement" | NO: neither names the buttons; the register's string stays in the file |
+| this lane's `tools/words.mjs:20-21` | swaps "Basic Generate" / "Advanced Generate" (print nothing at this base) | NO: the tool reads the product's printed lines; the new words print as product lines (listed old beside new below, the owner's veto) |
+| this lane's `tools/pictures.mjs`, the proof tool | no name of the buttons | NO; the member's first screen's height and words move (measured in unit 2) |
+| stored pictures, goldens, snapshots of /create | none found (`find` for png/snap naming create, wizard or generate: none) | NO |
+
+THE GATES AT THE BASE (by name, `sh scripts/gate-tail.sh npx vitest run <file>`): createFirstScreen.guards 28 of 28,
+generateWizard.smoke 1 of 1, wizard.smoke 2 of 2, wizardEmptyState.proofPair 2 of 2, wizardEmptyStateReplay 1 of 1,
+refusalSaysItOnce 11 of 11, publicChromeFloor.census 12 of 12, phoneChromeFloor.census 8 of 9 (the /create row above).
 
 ## SITE-PAGE CREATE FIRST 5
 
