@@ -9,7 +9,8 @@
  *
  * The form body itself lives in components/auth/AuthPanel.jsx and is shared
  * byte-for-byte with the dedicated /signin · /register · /reset-password
- * pages; the presentational primitives live in components/auth/authUI.jsx.
+ * pages; inside the dialog it draws the sheet's controls (components/auth/sheetControls.jsx) on the site
+ * grammar, as those pages do.
  * This file is now just modal chrome.
  */
 import { X } from 'lucide-react';
@@ -18,6 +19,10 @@ import { t } from '../copy/index.js';
 import IconButton from './primitives/IconButton.jsx';
 import AuthPanel from './auth/AuthPanel.jsx';
 import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
+// The panel stands on the site grammar's sheet (SITE-PAGE SIGNIN 7): the grammar's rules and the sign-in family's own,
+// both under `.sg`, arriving with this lazy chunk (never with the landing's first paint).
+import '../styles/siteGrammar.css';
+import '../styles/signinSheet.css';
 
 export default function AuthModal({ onClose, isMobile = false }) {
   // Real focus management (trap Tab, dismiss on Escape, restore focus) —
@@ -78,8 +83,12 @@ export default function AuthModal({ onClose, isMobile = false }) {
           // height-bounded flex-column dialog above. Desktop is unchanged.
           ...(isMobile ? { flex: 1, minHeight: 0, overflowY: 'auto', WebkitOverflowScrolling: 'touch' } : null),
         }}>
-          {/* Shared with the dedicated auth pages. */}
-          <AuthPanel initialMode="signin" onAuthed={onClose} />
+          {/* Shared with the dedicated auth pages, drawn as they draw it: the sheet's controls in a `.sg` wrapper of the
+              dialog's own (signinSheet.css zeroes the page padding the root would carry). This body, the band above
+              and the dialog's box are the dialog's frame and stay as they are. */}
+          <div className="sg sg-signin-modal">
+            <AuthPanel initialMode="signin" onAuthed={onClose} sheet />
+          </div>
         </div>
       </div>
     </div>

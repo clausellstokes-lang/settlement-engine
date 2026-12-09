@@ -27,6 +27,7 @@ import ResetPasswordPage from '../../src/components/auth/ResetPasswordPage.jsx';
 import SetNewPasswordPage from '../../src/components/auth/SetNewPasswordPage.jsx';
 import VerifyEmailPage from '../../src/components/auth/VerifyEmailPage.jsx';
 import ConfirmEmailPage from '../../src/components/auth/ConfirmEmailPage.jsx';
+import AuthModal from '../../src/components/AuthModal.jsx';
 import { useStore } from '../../src/store/index.js';
 
 afterEach(cleanup);
@@ -301,5 +302,61 @@ describe('/confirm-email stands on the grammar, each phase (red before its rebui
     } finally {
       useStore.setState({ auth: saved });
     }
+  });
+});
+
+// THE POP-UP (SITE-PAGE SIGNIN 7, 2026-12-09): the sign-in dialog the shell opens over a page. Its frame is the dialog's
+// and does not move (the chair's ruling: its dark band with the title, its close control, its width, its key guard); the
+// panel inside stands in a `.sg` wrapper of its own (the lane's rule zeroes the root's page padding there) and draws the
+// sheet's controls. The "Sign In" / "Create Account" tabs are the dialog's own (no device of the grammar draws them;
+// SIGNIN 2's proposal keeps them the dialog's) and are read apart: kept exactly as drawn today, not held to the plate.
+// Red at SIGNIN 6's tip `1e024e67a` (the panel drew authUI's controls straight into the dialog's body), green after.
+describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar (red before its rebuild, green after)', () => {
+  /** The panel's wrapper and its plate with the dialog's tabs row taken out (they are the dialog's, read apart). */
+  const panelOf = (dialog) => {
+    const wrapper = dialog.querySelector('.sg');
+    const plate = wrapper ? wrapper.cloneNode(true) : null;
+    plate?.querySelector('button[aria-pressed]')?.parentElement?.remove();
+    return { wrapper, plate };
+  };
+
+  it("the frame stays the dialog's: the band with its title and the close control, the width; the panel in a `.sg` wrapper", () => {
+    const { getByRole } = render(<AuthModal onClose={() => {}} />);
+    const dialog = getByRole('dialog');
+    expect(dialog.style.maxWidth).toBe('420px');
+    const title = dialog.querySelector('#auth-modal-title');
+    expect(title?.textContent).toBe('Welcome back');
+    expect(/gradient/.test(title.parentElement.style.background), 'the band is not the dialog\'s').toBe(true);
+    expect(title.parentElement.querySelector('button[aria-label="Close"]')).toBeTruthy();
+    const { wrapper } = panelOf(dialog);
+    expect(wrapper, 'no `.sg` wrapper in the dialog').toBeTruthy();
+    expect(wrapper.classList.contains('sg-signin-modal'), `wrapper is class="${wrapper.className}"`).toBe(true);
+    expect(wrapper.contains(title), 'the band moved inside the panel').toBe(false);
+    // the tabs are still the dialog's own, drawn as today
+    expect(wrapper.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Sign In');
+  });
+
+  it('the panel carries no band, card, corner, shadow, gradient or inline size: sign in, create account, reset', () => {
+    const { getByRole } = render(<AuthModal onClose={() => {}} />);
+    const dialog = getByRole('dialog');
+    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name);
+    // Anchor: the sign-in form drew its email field and the gold action.
+    expect(dialog.querySelector('input[type="email"]')).toBeTruthy();
+    expect(press('Sign in')).toBeTruthy();
+    expect(panelOf(dialog).plate, 'no `.sg` wrapper in the dialog').toBeTruthy();
+    expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
+
+    fireEvent.click(press('Create Account'));
+    // Anchor: the sign-up form drew two password fields and its gold action.
+    expect(dialog.querySelectorAll('input[type="password"]').length).toBe(2);
+    expect(press('Create account')).toBeTruthy();
+    expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
+
+    fireEvent.click(press('Sign In'));
+    fireEvent.click(press('Forgot password?'));
+    // Anchor: the reset flow's email step drew its field and its action.
+    expect(dialog.querySelector('input[type="email"]')).toBeTruthy();
+    expect(press('Continue')).toBeTruthy();
+    expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
   });
 });

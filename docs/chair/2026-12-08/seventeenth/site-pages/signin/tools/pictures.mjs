@@ -46,6 +46,8 @@ const PAGES = {
   'set-new-password': { path: '/set-new-password', name: 'New password' },
   'verify-email': { path: '/verify-email', name: 'Verify' },
   'confirm-email': { path: '/confirm-email', name: 'Confirmed' },
+  // the sign-in pop-up (SITE-PAGE SIGNIN 7): opened over /create by the header's "Sign In"; its states act inside it
+  modal: { path: '/create', name: 'The sign-in pop-up (over Create)', modal: true },
 };
 const STATES = {
   rest: { caption: 'at rest', go: async () => {} },
@@ -72,7 +74,11 @@ async function shot(browser, port, page, state, width) {
   await p.waitForLoadState('networkidle').catch(() => {});
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(500);
-  await STATES[state].go(p);
+  if (PAGES[page].modal) {
+    await p.getByRole('button', { name: /^Sign[\s-]?In$/i }).first().click({ timeout: 8000 });
+    await p.waitForSelector('[role=dialog]'); await p.waitForTimeout(600);
+  }
+  await STATES[state].go(PAGES[page].modal ? p.locator('[role=dialog]') : p, p);
   await p.waitForTimeout(400);
   const buf = await p.screenshot({ animations: 'disabled', caret: 'hide' });
   await ctx.close();

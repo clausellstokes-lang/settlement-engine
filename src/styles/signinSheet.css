@@ -1,8 +1,8 @@
 /*
  * signinSheet.css: THE SIGN-IN FAMILY'S RULES OF ITS OWN (SITE-PAGE SIGNIN 2; the seventeenth chair's plate, ruled
  * 2026-12-08). Every selector under `.sg`, under the grammar's law (no corner, no shadow, no colour literal, no text
- * under the floors); held by tests/design/siteGrammarSheet.test.js. Imported by SignInSheet.jsx alone, after
- * siteGrammar.css, so it arrives with the family's own chunk. A rule that overrides a device names the device's own
+ * under the floors); held by tests/design/siteGrammarSheet.test.js. Imported by SignInSheet.jsx and by AuthModal.jsx
+ * (the pop-up's panel), each after siteGrammar.css, so it arrives with the family's own chunks. A rule that overrides a device names the device's own
  * class too (one class more), because in a build the grammar's sheet may load after this one.
  *
  * What no device of the grammar serves, and so stands here:
@@ -80,3 +80,8 @@
 
 /* the other ways in, stacked, the full column */
 .sg .sg-signin-ways { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* the pop-up (SITE-PAGE SIGNIN 7): the sign-in dialog's panel stands in a `.sg` wrapper of its own; the dialog's body
+   already sets the panel's margins (it is the dialog's frame), so the root's page padding is zeroed there, at the
+   desk and on a phone */
+.sg.sg-signin-modal { padding: 0; }

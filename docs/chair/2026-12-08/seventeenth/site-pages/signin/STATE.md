@@ -913,3 +913,84 @@ outline, or measure the band's and the dialog's boxes and compare pixels there).
 "BEFORE YOU CLOSE" and ruling (C) for each rebuilt page (SIGNIN 4's (1) for the sitting's commands). Setup as SIGNIN 5's.
 
 SITE-PAGE SIGNIN STOP <(3), the modal>
+
+## SITE-PAGE SIGNIN 7
+
+`git rev-parse HEAD` at seating: **`1e024e67af3701c8b1a87a9f910f9644edb2584e`** (the expected tip `1e024e67a`; this checkout
+stood at `3cc1b2db4` and was brought forward to it by a fast-forward). Seat: SITE-PAGE SIGNIN 7, the seventeenth chair's
+builder, this lane's one writer, from 2026-12-09 00:41 UTC. "Today" for the pop-up is the starting tip's own build (a
+worktree at `1e024e67a`, `../prev`): the pop-up has stood equal to the pixel to the lane's base at every commit of the lane
+(each seat's proof tool), so its drawing there is today's. Units ordered by the chair: (1) the pop-up, (2) the states nobody
+measured in a browser, (3) the close.
+
+### (1) THE POP-UP (the sign-in dialog the shell opens over a page)
+
+BUILT (layout only; no word, no `name`, no `autocomplete`, no order, no press changed):
+- `src/components/AuthModal.jsx`: the dialog's body div (its padding, and on a phone its scroll) holds a wrapper of its own,
+  `<div className="sg sg-signin-modal">`, and in it `<AuthPanel initialMode="signin" onAuthed={onClose} sheet />`: the panel
+  draws the sheet's controls (as Sign in, Register and Reset do). The file imports `siteGrammar.css` and `signinSheet.css`
+  (the modal is a lazy chunk, so neither reaches the landing's first paint: `siteGrammarSheet`'s two build arms green on
+  this tree's `dist/`). The dialog's box (CARD, hairline, 90% to 420 px, its phone height bound), its band (the gradient,
+  h2 "Welcome back", the IconButton "Close"), its body div and its key guard: untouched, character for character.
+- `src/styles/signinSheet.css`: one rule, `.sg.sg-signin-modal { padding: 0; }` (the root's page padding, 40/24/36 px at a
+  desk and 36/0/0 on a phone, would double the dialog body's own); the header's "imported by SignInSheet.jsx alone" says
+  now "and by AuthModal.jsx". No grammar file changed.
+- THE TABS "Sign In" / "Create Account" are drawn exactly as today (AuthPanel's raw segmented control, its inline drawing:
+  a 1 px box, the gold rule under the pressed one). No device of the grammar draws a segmented control, and SIGNIN 2's
+  proposal kept them the dialog's; the guard reads them apart. A QUESTION FOR THE CHAIR, one line: do the tabs stay the
+  dialog's (as built), or take a drawing of the lane's own (none is designed here)?
+
+THE GUARD, RED FIRST (`tests/design/signinSheet.test.jsx`, one describe of two arms added): at the starting tip
+`1e024e67a` (this test in place, the product as it stood) 2 failed, 14 passed, both on "no `.sg` wrapper in the dialog"
+(the frame's own assertions, the band's gradient, its title and its "Close", the width 420, passed before it); on this
+commit 16 passed, exit 0. Arm 1: the frame stays the dialog's (the width, the band with "Welcome back" and "Close", the band
+outside the panel) and the panel stands in `.sg.sg-signin-modal`, the tabs as today. Arm 2: the plate reader (the family's
+own, `plateBreaches`) finds no band, card, corner, shadow, gradient or inline size in the panel, the tabs' row taken out of
+a copy, on three of the panel's states: sign in, "Create Account" (two password fields, "Create account"), and "Forgot
+password?" (the reset flow's email step, "Continue"); each anchored on its fields and its action.
+
+THE PROOFS (the starting tip's configured build beside this commit's, served locally; nothing leaves the machine):
+| proof | result |
+|---|---|
+| the field table (`fieldTable.mjs`, then `--compare` against `part0/fieldTable-base-1440-presses.json`) | `EQUAL (1354 lines)`, exit 0: the modal's controls by kind, name and press, and every page's |
+| the proof tool, `--only` the seven family rows and `auth-modal` | `signin`, `signin-next`, `register`, `reset-password`, `set-new-password`, `verify-email`, `confirm-email` EQUAL TO THE PIXEL at 1440 and 390 (0 px, text equal); `auth-modal` moved (rebuilt): 140,714 px (8.225%) at 1440, 84,205 px (9.271%) at 390; text equal; page words 169 to 169, shell 61 to 61 (1440) and 66 to 66 (390) |
+| the dialog's frame, by crop (`tools/modalFrame.mjs`, new) | EQUAL at both widths, exit 0. THE CROP'S BOX, in the dialog's own picture: the band at x 0, y 1, 420 x 68 (1440) and 352 x 76 (390); the outline as its top row, its left and right columns (the shorter height, 678 and 726) and its bottom row; the dialog's left and width (510, 420 at 1440; 20, 351 at 390) equal. The dialog is centred, so its height (678 to 711 at 1440; 729 to 726 at 390) moves its top: today's is taken where its top is a whole pixel and the rebuilt at the viewport height that puts its top on today's pixel (1440 x 900 and 1440 x 933; 390 x 845 and 390 x 842), and the dimmed page behind it is made one flat colour in both alike (the phone dialog's left edge sits on a half pixel, x 19.5, today as rebuilt, and blends with it). PLANT (the band's title spaced 1 px in the rebuilt): DIFFERS, 1,069 band pixels (1440) and 1,041 (390), exit 1 |
+| the pop-up's first screen (`firstScreen.mjs --pages modal`, new mode; reference `part0/firstScreen-today-modal.json`, measured on today's build; states: at rest, and a refused sign-in with its error line) | `check` HOLDS, 48 of 48 (12 controls in each of 4 width and state cells), exit 0. The visible screen is the dialog's box cut to the viewport (on a phone, to its scrolling body). Rebuilt lowest control, "Email me a sign-in link": 1440 rest 720 to 764 today, within 95 to 806 rebuilt (dialog 711 tall); 390 rest 718 to 762 today of 786. PLANT (the other ways in pushed a screen down): FAILS, 24, exit 1 |
+| opened by keyboard, closed, focus back (`tools/modalKeys.mjs`, new) | the same on both builds at both widths, PASS, exit 0: Tab x 9 (1440) and x 3 (390) from the top reaches the header's "Sign In"; Enter opens the dialog and the focus moves to its "Close"; ESCAPE DOES NOTHING, TODAY AS REBUILT (below); Enter on the focused "Close" closes it and the focus is back on the very "Sign In". PLANT (the focus blurred after the close): FAIL at both widths, exit 1 |
+
+A FINDING, NOT THIS LANE'S (the key guard is the dialog's frame): ESCAPE DOES NOT CLOSE THE SIGN-IN POP-UP IN A BROWSER,
+today (`1e024e67a`, and `AuthModal.jsx` and `useDialogFocusTrap.js` are unchanged since the lane's base `15a9dfd50b`) as
+rebuilt. The card's `onKeyDown={e => e.stopPropagation()}` (the key guard of W-R2-TRUST) stops every key at the React root,
+so the trap's `window` keydown listener never hears an Escape (nor a Tab: the trap's wrap cannot run either) pressed inside
+the dialog. `tests/components/authModalKeyGuard.test.jsx` fires Escape on `window` itself, so it passes. For the shared
+controls' lane or the chair; nothing built for it here.
+
+GATES BY NAME on this commit (each through `gate-tail.sh` to its own file): `signinSheet` 16, `siteGrammarSheet` 13 (its two
+build arms ran on this tree's `dist/`), `authModalKeyGuard` 4, `authMobileReflow` 5, `appShellResilience` 6,
+`pinnedFooter` 25, `realmDoorPitch` 2, `landingFooterMigration` 9, `launchLock.libraryHeaderLanding` 13,
+`underDevelopmentDoors` 26, `navFlowArrows` 15, `arrowHeader` 28, `routeErrorTitleContract` 2, `launchLock.pricing` 10,
+`washWrapper` 12, `pricingMomentRouting` 5, `tierFacts.contract` 24, `lucideTotality` 12, `pricingP9` 20, `noGmailCopy` 3,
+`contrast` 78, `pageClashCensus.walker` 4, `useDialogFocusTrap` 3: all passed (every test that reads `AuthModal.jsx`, and the
+recipe's two). `phoneChromeFloor.census` 1 failed, 8 passed: its 18 drift lines are THE SAME, LINE FOR LINE, at the starting
+tip `1e024e67a` (run there); the shell's row did not move (the shell already reached `sheetControls.jsx` through AuthPanel;
+this change adds two stylesheet imports and no module). Nothing re-recorded (ruling (E)).
+
+THE TABLE FOR THE READER SEAT, this seat's edits:
+| test | before | after |
+|---|---|---|
+| `tests/design/signinSheet.test.jsx` | the six pages stand on the grammar; the plate reader's two controls | the same, word for word, and added: "the sign-in pop-up: its frame the dialog's, its panel on the grammar": the dialog's width 420, its band (gradient, "Welcome back", "Close") outside the panel, the panel in `.sg.sg-signin-modal`, the tabs as today; the plate carries no band, card, corner, shadow, gradient or inline size on sign in, create account and the reset's email step, the tabs' row read apart. (One import added: AuthModal.) |
+
+## FOR THE OWNER (added by SIGNIN 7)
+
+The sign-in pop-up (the box that opens over a page when you press "Sign In" in the header): its dark title strip with
+"Welcome back" and the close cross, its width and its edge are exactly as today. Inside it, the form now reads like the Sign
+in page: the line under the tabs in the italic serif, the fields on the paper colour with square corners, "Forgot
+password?" as a plain square button, the error line in red ink at reading size under a rule, every word as today. The
+"Sign In" / "Create Account" tabs are unchanged. One thing found, not changed: pressing Escape inside the pop-up does not
+close it today (it never did since the lane began); the close cross does.
+
+## RESUME PLAN (SITE-PAGE SIGNIN 7, after the pop-up)
+
+Built by this seat: (1) the pop-up (its code commit, its pictures' commit). LEFT, in order: (2) the states nobody measured
+in a browser, measured once (the seat's prompt, unit 2); (3) the close (the prompt's unit 3; SIGNIN 6's plan item 4).
+SETUP as SIGNIN 5's; the starting tip's build at `../prev` (`proofPages.mjs build --tree ../prev --work <dir>`).
