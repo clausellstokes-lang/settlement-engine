@@ -78,3 +78,18 @@
 .sg .cr-key > .sg-help-line { margin: 0; }
 .sg .cr-key-off { font-weight: 400; color: var(--oc-ink-secondary); text-decoration: underline dashed; text-underline-offset: 4px; }
 .sg .cr-key-on { font-weight: 700; color: var(--oc-ink-strong); text-decoration: underline solid; text-underline-offset: 4px; }
+
+/* THE FOLDED SECTION (SITE-PAGE CREATE H, 2026-12-09), from the sample's extra.css D: the shared Disclosure's opt-in
+   `sheet` (src/components/primitives/Disclosure.jsx) draws by these classes alone. A hairline top rule (and one under
+   the last of a run), the title in the label voice, the glyph at the left, the hint at the right in ink-secondary at
+   14 px; no fill, no box, no corner. It stays a button with aria-expanded and aria-controls (not a native details). */
+.sg .sheet-fold { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .sheet-fold:last-child, .sg .sheet-fold:has(+ :not(.sheet-fold)) { border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .sheet-fold-head { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px;
+  padding: var(--space-3) 0; margin: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--oc-ink-strong); }
+.sg .sheet-fold-mark { width: 14px; flex: none; text-align: center; font-size: 14px; line-height: 1; color: var(--oc-ink-strong); }
+.sg .sheet-fold-title { flex: 1; min-width: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-ink-strong); }
+.sg .sheet-fold-hint, .sg .sheet-fold-actions { margin-left: auto; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px;
+  font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); }
+.sg .sheet-fold-body { padding: 0 0 var(--space-6); }

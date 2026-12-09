@@ -24,6 +24,8 @@ import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import { resolveViewBackground } from '../../src/config/pageBackgrounds.js';
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
 import ADVANCED_DESK_BASE from './createFormFrame.advancedDesk.base.json';
+import Disclosure from '../../src/components/primitives/Disclosure.jsx';
+import DISCLOSURE_BASE from './createFormFrame.disclosureDefault.base.json';
 
 const INITIAL = useStore.getState();
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); M.mobile = false; });
@@ -252,11 +254,17 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const disc = () => section.querySelector('section');
       // The "?" marks are the shared HelpPopover (src/components/compendium/HelpPopover.jsx, four callers), drawn as on
       // Basic's sheet: a shared primitive is used as it is drawn, never changed under another page; listed for the chair.
-      const discOwn = (el) => el === disc() || disc().querySelector(':scope > button').contains(el)
-        || !!el.closest('button[aria-label^="Help: "]');
+      // (c): the Fine-tune Disclosure is drawn on the sheet (its opt-in `sheet`), so its own section and button are
+      // held by `drawsNothing` too; it stays a button with aria-expanded and aria-controls, its glyph and its hint.
+      const discOwn = (el) => !!el.closest('button[aria-label^="Help: "]');
       const open = disc().querySelector(':scope > button');
       expect(open.textContent).toBe('▸Fine-tune: resources and stressOptional');
+      expect(disc().matches('section.sheet-fold'), 'Fine-tune is the sheet\'s fold').toBe(true);
+      expect([open.getAttribute('aria-expanded'), open.getAttribute('style')]).toEqual(['false', null]);
+      expect(open.querySelector('.sheet-fold-hint')?.textContent).toBe('Optional');
       fireEvent.click(open);
+      expect(open.getAttribute('aria-expanded')).toBe('true');
+      expect(document.getElementById(open.getAttribute('aria-controls'))?.classList.contains('sheet-fold-body')).toBe(true);
       drawsNothing(section, 'Foundations, Fine-tune at Random', discOwn);
       // by hand: the resources' and the stresses' own Random off; every state a chip can take is drawn
       const st = useStore.getState();
@@ -287,6 +295,16 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect(stresses.some((b) => /✓/.test(b.textContent)), 'a tick printed on a stress').toBe(false);
     });
   }
+
+  // (c) DISCLOSURE IS SHARED: its opt-in `sheet` leaves every other caller's render as it was, byte for byte (the
+  // default, shut and opened, against the render taken at fe06914c0 before the prop; React's ids read as one).
+  test('Disclosure without `sheet` is today\'s, byte for byte', () => {
+    const { container } = render(<Disclosure title="Fine-tune" hint="Optional" count={3} actions={<b>a</b>}>body</Disclosure>);
+    const ids = (html) => html.replace(/_r_[0-9a-z]+_/g, '_r_id_');
+    expect(ids(container.innerHTML), 'shut').toBe(DISCLOSURE_BASE.closed);
+    fireEvent.click(container.querySelector('button'));
+    expect(ids(container.innerHTML), 'opened').toBe(DISCLOSURE_BASE.open);
+  });
 
   test('the first screen and a made settlement keep today\'s ground', () => {
     expect(resolveViewBackground({ view: 'generate', wizardMode: null }).ground).toBe('today');

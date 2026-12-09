@@ -534,7 +534,7 @@ export default function ConfigurationPanel({ showFineTune = true, sheet = false 
             showFineTune=false. */}
       {showFineTune && (<Wide sheet={sheet}>
         <div style={{marginTop:10}}>
-          <Disclosure title="Fine-tune: resources and stress" hint="Optional">
+          <Disclosure title="Fine-tune: resources and stress" hint="Optional" sheet={sheet}>
             <NearbyResourcesPanel config={config} updateConfig={updateConfig}/>
             <div style={{marginTop:6}}><StressPanel config={config} updateConfig={updateConfig}/></div>
           </Disclosure>

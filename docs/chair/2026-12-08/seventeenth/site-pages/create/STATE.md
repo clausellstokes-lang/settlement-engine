@@ -992,9 +992,44 @@ COUNTS (ceilings that may only fall, lowered here through their own doors; base 
   category. A resource left out has a dashed edge and light letters; one allowed a solid dark edge and bold letters;
   abundant and depleted print their word in bold before the name (green, gold and orange are gone; the words carry it).
   The key under them says the same in words. The chosen stresses are dark and bold, with no tick, in rows.
-- The Fine-tune bar itself (its box and band) is unchanged until section (c).
+- (c) The Fine-tune bar is no longer a white box with a beige band when opened: it is a line across the page with
+  "FINE-TUNE: RESOURCES AND STRESS" in bold capitals, the little arrow at the left and "Optional" at the right in normal
+  size type, and a thin line under it. Every other fold on the site (the dossier's, About's, and the constraints' three
+  below, until (d)) is drawn exactly as before.
 
-### RESUME PLAN (for a successor, from this section alone; supersedes G's point 1 for (b))
-0. As G's point 0. (b) BUILT (this commit). Next (c), (d), (e), (f) as G's plan point 1 says, a section a commit, red
-   first, the census arms after each, the request arms after (d) and at the close, pictures after (b) and at the close.
-1. (c) is begun in the tree only if a later commit says so; until then G's plan for (c) stands.
+PICTURES AFTER (b): PUSHED 66f25c320 (alone; sent to the chair at once): `pictures-h-b/`, Advanced at 1440, today
+(934b5fc4d) beside rebuilt (4d7f22d48), first screen and whole page, a README in a visitor's words. To be removed in a
+commit of their own before the lane's close (with G's `pictures-g/`).
+
+### (c) THE OPT-IN FORM OF DISCLOSURE: BUILT (this commit)
+`src/components/primitives/Disclosure.jsx` (shared) gains the prop `sheet` (default false). With it the same section,
+button, `aria-expanded`, `aria-controls`, the "▸"/"▾" glyph span, title, count, hint and actions are drawn by CLASS alone
+(`sheet-fold`, `sheet-fold-head`, `-mark`, `-title`, `-hint`, `-actions`, `-body`), no inline drawing; it stays a button
+(not a native details: the census holds its kind and state). Without it the render is today's: the change is an early
+return above the untouched default (the diff adds lines only). `ConfigurationPanel.jsx` passes `sheet={sheet}` to the
+Fine-tune Disclosure (only Advanced at a desk draws it, always on the sheet now). `createForms.css`: the sample's
+extra.css D as `.sg .sheet-fold*` (a hairline top rule and one under the last of a run, the title in the label voice at
+14 px, the hint at the right in ink-secondary at 14 px, 44 px tall).
+FOR THE SHARED-CONTROLS LANE (one line): Disclosure.jsx has an opt-in prop `sheet` (default false, the default render
+byte for byte today's) that draws the fold by the classes `sheet-fold*` for a page's own stylesheet under `.sg`; its
+first caller is Create's Fine-tune (ConfigurationPanel.jsx), its rules in src/styles/createForms.css.
+THE ARM: the Foundations arm no longer leaves the Disclosure out (only the "?" marks); it asserts the fold is
+`section.sheet-fold`, its button has no style and aria-expanded false then true, its hint "Optional", its aria-controls
+names the `sheet-fold-body`. New arm "Disclosure without `sheet` is today's, byte for byte": the default, shut and
+opened, equal to `createFormFrame.disclosureDefault.base.json` (taken through the same render on fe06914c0, before the
+prop, by a scratch test never pushed).
+RED FIRST, CONFIRMED (the test file and the fixture alone on 66f25c320): 2 red ("Fine-tune is the sheet's fold:
+expected false to be true"), 16 green (the byte-for-byte arm green there, as a guard is). TIP: 18 of 18 green. PLANTS,
+CONFIRMED: a fill on the sheet fold's section: 2 red (`no fill ... <section sheet-fold>`); the default's `overflow`
+made 'auto': 4 red (the byte arm "shut", and "constraints is today's", which proves the default reaches the other
+callers); restored, sha256 Disclosure 81b8f876562863bb = .
+THE CENSUS: no row moved (the fold's name stays "▸Fine-tune: resources and stressOptional"): 2 passed, 2 skipped.
+GATES by name (24 files: every test that reads Disclosure.jsx or createForms.css, by search, and the lane's): 437
+passed, 4 skipped, red only phoneChromeFloor x2, as at (b) (the walk 1984; the row arm reads the same at the base, at
+(b) and here: "/create floored 624 -> 625" and the rest, none this lane's). Lint clean. COUNTS: none moved.
+PROOF_C_PLACEHOLDER
+
+### RESUME PLAN (for a successor, from this section alone; supersedes G's point 1 for (b) and (c))
+0. As G's point 0. (b) BUILT 4d7f22d48, (c) BUILT (this commit). Next (d), (e), (f) as G's plan point 1 says, a section
+   a commit, red first, the census arms after each, the request arms after (d) and at the close, pictures at the close.
+   The Fine-tune fold is now `Disclosure sheet`: the three constraint sections (d) can take the same prop.
