@@ -1187,3 +1187,77 @@ ID FAMILIES THIS CURE AND THE FIGURES LANE BOTH TOUCH (where the minting moves, 
 `event.<slug>` (own id first), `tension.<slug>`, `conflict.<slug>`, `relationship.<slug>`; the addresses `card:<kind>:<id>`
 and `field:<kind>:<id>:<field>`.
 NEXT: the hash run (base 96cfbecfb against the tip) and the md5 table; then unit 2.
+
+## UNIT 1: THE HASH RUN AND THE TABLE FOR THE OWNER'S SIGNING (written 2026-12-09 02:35 UTC; CONFIRMED)
+THE HASH RUN (base 96cfbecfb against the tip 384ec364e, both chains, the lane's 240 and the reader's 570, per record and at
+full size; `S=<scratch> sh measure/jobs.sh base tip`, then `S=<scratch> python3 measure/compare.py base tip`, the trees
+`base` and `tip` as worktrees in `<scratch>` with node_modules linked and the records by `measure/gen-records.mjs`): every
+job ended (116 of 116); 16,800 answers compared, 0 DIFFERENCES on every road, both chains, both sets (lane 2,522 keys,
+reader 5,878 keys, on each chain). Its records carry no maker's hides, so the run proves the readers' new shape moves no
+answer; the hides themselves are proven by the arms. IT MUST BE RE-RUN after the next unit that changes a function of 217.
+FOR THE OWNER'S SIGNING (md5 of each body, old at 96cfbecfb beside new at 384ec364e, both chains alike; `node
+measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new):
+  get_gallery_dossier(text)                           1e47ba729a89589799afcc94135d00bc  ->  10eb922757a9461794309fb0fe07789b
+  _party_link_served(settlements)                     8cb61e5eaaa55494525f3706bc4057a2  ->  4e591de6c1b66d5b1b4988ca4091250d
+  _gallery_unseen_veil_addresses(jsonb,jsonb)         e3a7db4f20814e526c1a64e494386d8e  ->  REPLACED by the three-argument form
+  NEW, each revoked from public, anon and authenticated (execute held by its owner alone; with the hosted defaults
+  service_role too, as every helper of the lane):
+  _gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)   d558a011eb3f7170282d03dfbba6377c
+  _gallery_veil_cards(jsonb)                          7481d151660c15d4667f48500c69f2a3
+  _gallery_veil_card_id(text,jsonb)                   8c5e7569e108b485c4126704f7ad8bfc
+  _gallery_js_text(jsonb,text)                        83dee694119fd7ee7a4363813568f4ec
+  _gallery_js_or(jsonb,text[])                        bbe506be5743bc78fe895f4aba5441c2
+  Grants of the two readers unchanged. Every other function's body and grant: equal old and new.
+
+## UNIT 2, THE FOUR REDS NAMED AT THE LANE'S BASE (written 2026-12-09 02:35 UTC; CONFIRMED by running, each test alone)
+Each read alike at the tip 384ec364e and at the merge-base with origin/lane/fourth-join-2026-12-06 (b76253a2a): none is a
+defect of this lane. Placed by a first-parent bisect over the base's history (deepened by fetch), red on the commit and
+green on its first parent, both run:
+- `tests/lint/ruinFilterRoster.walker.test.js` (120 readers against its pin of 119): THE BASE'S, merge 60f05058d (fourth
+  join 5 of 6, the player-files lane); green on 1f3b857fd. Left.
+- `tests/lint/writerReach.walker.test.js`: THE BASE'S, first red at merge 41fc12c4b (fourth join 4 of 6, the figures lane:
+  a reach row of `incomeSources on economicState`), green on its first parent; its present row (`stressTypes on _config`)
+  from merge 60f05058d on. Left.
+- `tests/components/pdfCureIncomeMixServed.test.jsx` (2 of 5: the non-vacuity count): THE BASE'S, merge 41fc12c4b; green on
+  its first parent. Left.
+- `tests/security/playerFilesAtRest.test.js`: GREEN alone (9 of 9) at the tip and at the merge-base. This STATE records it
+  only as "red by ruling" and states no ruling; nothing to lay.
+
+## A ROW RULED, NOT BUILT (the chair's ruling, by message)
+A measure by execution (a scratch test, git-excluded, deleted; its body went to the chair by message) found one more served
+place on a public power's row after its owner renamed it. The chair RULED a cure of this lane's form (the served copy only,
+after the veil; the stored record and every stored address untouched; parsed whole, whole-value equality; server and
+twin). IT IS A SUCCESSOR'S TO BUILD. Its particulars and its smallest form are by message only (rule 13).
+
+## HOW THE SERVED HARNESS IS RUN (for a successor)
+`npm ci`; fetch this branch and fast-forward the checkout; `sh scripts/gate-tail.sh npx vitest run
+tests/security/servedVeilAddresses.pglite.test.jsx` (the arms boot the local PGlite chain through 217 and read each road
+as anon; the production door is `src/lib/gallery.js` with its client answering from the chain). A scratch measure in the
+same harness: a test file under tests/security listed in `.git/info/exclude`, deleted before any push.
+
+## FOR THE READER SEAT (this lane since its merge-base with the join, b76253a2a)
+| unit | commit(s) | guarantee | arms (file) | plants |
+| L | a8ed2e4f5 | a served read masks only the rows it serves; a record that hides nothing pays for no mask; no answer moves | `tests/security/servedReadCost.pglite.test.js` | names fence out; tile rows a definer again; the hidden test out (UNIT L1) |
+| K | 0beb4218c | no client role executes the sanitizer or the per-member reveal; a visitor does not execute the save's checker | `tests/security/servedVeilHelperGrants.pglite.test.js`, the grant register in `tests/security/functionGrantClasses.js` | four revokes, each (UNIT K) |
+| H | dbe752d2d | a served string carries no reference to a thing the served record does not keep | `tests/security/servedRefsKept.pglite.test.js` | (SERVER-VEIL 10, H1) |
+| 11.1 | ad2317595 | the lane's own test guards its boot hook and anchors its negatives | `tests/lint/pgliteHookTimeoutRatchet.test.js`, `tests/lint/negativeAssertionAnchor.walker.test.js` | (SERVER-VEIL 11, unit 1) |
+| 2(b) | 6233bd8bd, 29b7266fb | a captured hidden power's minted ids name no hidden power; a maker's hide of its card holds | `tests/security/capturedHiddenPowerIds.pglite.test.jsx` | (a) to (e) and the twin (SERVER-VEIL 13) |
+| 15.1 | 384ec364e | every address of a maker's hide names a card the served page draws, or leaves the served copy; the hide holds on every road; each served card's id is the page's | `tests/security/servedVeilAddresses.pglite.test.jsx` | (f) to (k) and the twin (above) |
+Proofs that no answer moves: SERVER-VEIL 9 (L and K), 10 (H), 13 (2(b)) and this section (15.1): each 0 differences.
+TESTS WHOSE TEXT THIS SEAT EDITED, before and after word for word:
+- `tests/security/capturedHiddenPowerIds.pglite.test.jsx`, in `serveWithoutCure`:
+  BEFORE `create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb) returns jsonb`
+  AFTER  `create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb, served jsonb) returns jsonb`
+- the same file, the twin's last arm:
+  BEFORE `expect(await sql('select public._gallery_unseen_veil_addresses($1::jsonb, $2::jsonb) as r', [JSON.stringify(ov), JSON.stringify(rec)]), h).toEqual(unseenVeilAddresses(ov, rec));`
+  AFTER  `const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);`
+         `expect(await sql('select public._gallery_unseen_veil_addresses($1::jsonb, $2::jsonb, $3::jsonb) as r', [JSON.stringify(ov), JSON.stringify(rec), JSON.stringify(pub)]), h)`
+         `  .toEqual(unseenVeilAddresses(ov, rec, pub));`
+- `tests/security/functionGrantClasses.js`:
+  BEFORE `"_gallery_unseen_veil_addresses(jsonb,jsonb)": 'NOBODY',`
+  AFTER  five rows, each 'NOBODY': `_gallery_js_text(jsonb,text)`, `_gallery_js_or(jsonb,text[])`,
+         `_gallery_veil_card_id(text,jsonb)`, `_gallery_veil_cards(jsonb)`, `_gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)`.
+No test title was changed. No golden re-recorded.
+
+## SERVER-VEIL 15 CLOSES: BUILT 384ec364e; THE RENAMED POWER'S SERVED IDENTIFIER: RULED, NOT BUILT (written 2026-12-09 02:35 UTC)
+LEFT, IN ORDER: the ruled row above (by the chair's message), then the hash run re-run and the md5 table brought up to date.
