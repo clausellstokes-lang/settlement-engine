@@ -721,7 +721,7 @@ RESUME PLAN for the next seat, from this STATE alone:
 |---|---|---|
 | 1 | the help mark's ink | BUILT at 1fb7a2d416 (STATE d87fcd2be, pictures 432af0980) |
 | 2 | the help mark's one drawing | BUILT at 0e92181bec (pictures: the commit after this STATE's) |
-| 4 | the refusal notice through ClerkNote | NEXT, NOT STARTED: the resume plan above; item 3 of it (16 on a reading page) wants the chair's word first |
+| 4 | the refusal notice through ClerkNote | BUILT at 5986e1a024 by SHARED CONTROLS 4 (see that section) |
 | 3 | "Available at launch", plain words | HELD for the owner's word |
 | 5, 6, 7, 8, 9, 10, 11 | badges; segmented and tabs; chosen not gold; icon button and dialog close; page header; error box, empty state, disclosure; the button (its tinted faces' fold HELD) | left, in that order, for later seats |
 | 12 | the sign-in set | waits for the sign-in lane |
@@ -734,3 +734,146 @@ configuration), became one 24 px square with a 1 px gold-800 line and a 14 px "?
 
 SHARED CONTROLS 3 STOP <unit 4>: units 1 and 2 built; unit 4 left whole for the next seat (the seat's context would not
 carry its 14 importers and 13 pins through the proofs).
+
+## SHARED CONTROLS 4
+
+a6ea454283de593b7da174f7770628602e14ae64 (the lane's tip as the seat took it; local HEAD was 5796fe346, fast-forwarded to it)
+
+Seat: SHARED CONTROLS 4 of the seventeenth chair, 2026-12-09. THE JOIN MERGED FIRST: `lane/fourth-join-2026-12-06` at
+4945e44954 into a6ea45428, clean, the merge a429e8d954. That merge is THE BASE of every proof below.
+
+THE CHAIR'S THREE RULINGS (the seat's prompt, recorded):
+(a) "16 ON A READING PAGE" IS STRUCK: the notice is 14 px everywhere; no prop, no second place, nothing in the grammar's
+sheet; the owner signs the size with the others. NO READING PAGE MOUNTS A NOTICE TODAY: ClerkNote's importers are
+`AppViews.jsx` (the route table: the not-found notice and the guarded routes' refusals), `ConfigurationPanel.jsx`,
+`GenerateWizard.jsx`, `HomeHero.jsx`, `PricingPage.jsx`, `StaffOnlyPage.jsx`, `edit/CardEditorDialog.jsx`,
+`edit/EditModeShell.jsx`, `generate/WizardLoadedBanners.jsx`, `map/GatheredAdjudication.jsx`, `map/HeraldAdjudication.jsx`,
+`map/WorldPulsePanel.jsx`, `new/tabs/ResourcesTab.jsx`, `primitives/RefusalNotice.jsx`: working pages, the map, the dossier;
+none of the reading family (about, guide, the legal pages, the Compendium's entries).
+(b) THE 7 PIXELS of `compendium-custom@1440` are ACCEPTED as the rasteriser's (unit 2's placing). In this seat's proof they
+did not appear at all (0 pixels on that page, base beside tip).
+(c) InfoPill KEEPS ITS 24 PX HIT AREA ON A PHONE, as today; named for the owner as his to order; not built.
+
+### UNIT 4, THE REFUSAL NOTICE THROUGH ClerkNote: BUILT at 5986e1a024
+
+WHAT: `src/components/generate/ClerkNote.jsx` alone (the one place; `primitives/RefusalNotice.jsx` passes its words and
+draws nothing of its own, untouched). The 2 px rubric rule at the LEFT goes; a 1 px rubric rule ABOVE (`var(--oc-rubric)`)
+and a 1 px hairline BELOW (`var(--oc-ink-hairline)`); no ground; padding `SP.xs` above and below, none at the sides (the
+left indent served the left rule). The rubric `FS['14']`, weight 700, rubric ink, its capitals and letter-spacing kept;
+the body `FS['14']` (was `FS.sm`, 12) in `var(--oc-ink-body)` (was SECOND, the secondary ink), the serif and line height
+kept. 14 px at a desk and at a phone: the `chromeFontSize` helper and `useIsMobile` leave the file (the rubric was 11 at a
+desk, 12 at 390). ClerkNoteStrong, the props, the role passthrough, the actions row: untouched.
+
+GUARD, written first: `tests/components/refusalNoticeDrawing.test.jsx`, ClerkNote and RefusalNotice rendered at a desk and
+at a phone (the viewport set before the parts load): no run under 14 px; no ground on any element; the rules above and
+below, no left rule; the rubric 14 / 700 / rubric ink; the body 14 / body ink. At the base: 4 failed | 0 passed, each at the
+rubric's run ("px": 11 at a desk, 12 at a phone). At 5986e1a024: 4 passed. PLANTS (each on a copy of the tip's ClerkNote,
+restored): the left rule put back, 4 failed (the rules' arm); the body at FS.sm, 4 failed (the size arm, "The words of a
+note." 12 px); a tinted ground, 4 failed (the ground arm); the body in the secondary ink, 4 failed (the ink arm). The
+guard's first draft read the border longhands, which jsdom leaves empty for a shorthand holding a var(); it reads the
+shorthands now, and was run again at the base (the same 4 red, at the size arm).
+
+THE WORDS AND THE ACTS, UNCHANGED, BY THE PINS UNEDITED: every test file that names RefusalNotice or ClerkNote and reads
+words or acts (the 13 pins of PART 1's census row among them): `dossierRegenerateRefusal`, `foundingWorldsForkRefusal`,
+`landingNarrateRefusal`, `notFoundNotice`, `phantomDoor`, `realmPhoneNotice`, `refusalDoesNotTravel`, `refusalNotice`,
+`refusalSaysItOnce`, `signInNextReason`, `silentRefusalSurfaces`, `staffOnlyRoute` (tests/components), `signInUnlocks`
+(tests/copy), `refusalNoticeCoverage.walker` (tests/lint), `anonPreGenLocked` (tests/ui): 15 files, 146 passed at the base
+and 146 passed at the tip. NO PIN WAS EDITED: none reads a drawing.
+
+| reader's check | base a429e8d954 | unit 4 5986e1a024 |
+|---|---|---|
+| the rule | 2 px rubric, at the left | 1 px rubric above, 1 px hairline below, none at the left |
+| the rubric | 11 px (12 at 390), 700, rubric ink, capitals | 14 px at both, 700, rubric ink, capitals |
+| the body | 12 px, the secondary ink, serif | 14 px, the body ink, serif |
+| ground, corner, shadow | none | none |
+| measure.mjs, RefusalNotice dailyCap: height / runs at 1440 | 44 / 11:1 12:1 | 53 / 14:2 |
+| the same at 390 | 63 / 12:2 | 96 / 14:2 |
+| RefusalNotice tier (with a "Sign in" action): runs at 1440 / 390 | 11:2 12:1 / 12:3 | 14:2 11:1 / 14:2 12:1 |
+
+The one run under 14 left in the "tier" row is the sample's action, a `Button size="sm"` ("Sign in"): the Button's, unit
+11's, not the notice's.
+
+GATES, by name, base beside unit: `negativeAssertionAnchor.walker` 9 / 9 (the test file added: unchanged);
+`sovereigntyLightingContract.walker` 1 failed | 33 / the same (the base's red); `sovereigntyKindPools.walker` 53 / 53;
+`contrast.test.js` 78 / 78; `pageClashCensus.walker` 4 / 4; `deepCraftKillList.test.js` 4 / 4 (NO CEILING MOVES: both
+files held borderRadius 0, boxShadow 0, rgba 0, tinted 0, hex 0 before and after); `phoneChromeFloor.census` 1 failed |
+8 at both, ITS ROWS MOVE (below); `publicChromeFloor.census` 12 passed at the base, 1 failed | 11 at the unit (below).
+
+THE CENSUSES' ROWS THAT FALL, OLD BESIDE NEW, RE-RECORDED BY NOBODY (THE OWNER'S). The rubric's `chromeFontSize(FS.xs,
+mobile)` was a FLOORED site; a literal `FS['14']` is at the floor itself and is not one, so every surface whose closure holds
+ClerkNote counts one floored site fewer. `phoneChromeFloor.census` ROUTE_BASELINE, measured at the base / at the unit
+(the row as recorded first):
+| route | row | base | unit |
+|---|---|---|---|
+| /create | floored 624 | 624 (equal) | 623 |
+| /settlements | floored 869 | 869 (equal) | 868 |
+| /home | floored 8 | 8 (equal) | 7 |
+| /pricing | floored 19 | 19 (equal) | 18 |
+| /admin | floored 89 | 89 (equal) | 88 |
+| /signin | floored 7 | 7 (equal) | 6 |
+| /about/what-this-is | floored 6 | 3 (a base red) | 2 |
+| /realm | floored 496 | 497 (a base red) | 496 (equal to the row) |
+| /map | floored 496 | 497 (a base red) | 496 (equal to the row) |
+Every other row is what it was at the base (its base reds the same lines: /about/guide, /account, /privacy, /refunds,
+/roadmap, /terms, and /realm, /map roots 2 to 3). `publicChromeFloor.census` "the roster baselines": the row
+`src/components/generate/ClerkNote.jsx` chrome 1 at the base, 0 at the unit (a new red, this one alone). THE PROMPT'S
+NOTE THAT "/verify-email AND /confirm-email (3) HANG ON THIS RUBRIC" IS NOT BORNE OUT: their rows (floored 5) are equal at
+the base and at the unit; ClerkNote is not in their closure. The sign-in family's row that falls is `/signin`, 7 to 6.
+
+THE PROOF TOOL, base beside 5986e1a024: 150 page-widths, 6 differ; base beside base (the base taken twice): 0 differ.
+TEXT AND WORDS EQUAL on every page. MOVED, the three pages of the fixed set that show a notice, by the notice alone:
+| page | width | pixels | the band that differs (y, base / tip) | height |
+|---|---|---|---|---|
+| `signin-next` (the sign-in page carrying a guarded route's reason) | 1440 | 240716 | 267..900 / 267..909, x 490..950 | 1081 to 1090 |
+| `signin-next` | 390 | 67333 | 217..862 / 217..870, x 33..357 | 1312 to 1320 |
+| `not-found` | 1440 | 584482 | 135..900 / 135..909, x 240..1200 | 1244 to 1253 |
+| `not-found` | 390 | 447975 | 85..862 / 85..876, x 12..378 | 2423 to 2437 |
+| `admin-refusal` (the staff-only refusal) | 1440 | 11208 | 143..217 at both, x 326..1115 | equal |
+| `admin-refusal` | 390 | 10628 (+210 masked) | the notice; the 210 masked are the account name cut by timing, the tool's own mask | equal |
+Above each band every row is equal; below it every row is equal row for row, shifted by the notice's growth (8 to 14 px).
+The band reaches the viewport's foot (900 / 844 less the header) because the content below the notice moves down while
+the painting behind it stays (PLAUSIBLE: inferred from the band's end at the viewport, not probed). Every other page:
+equal to the pixel, the help-mark pages and the dossier pages among them.
+DOSSIER PAGES: ClerkNote is imported by the dossier's `new/tabs/ResourcesTab.jsx` and the edit mode's `edit/*`, but NO
+dossier page of the fixed set shows a notice: `create-made`, `public-frame`, `party-link`, `gallery-report`, `moment-card`
+are equal to the pixel. So no dossier page has an old beside new to send.
+
+FIRST PAINT: the blocking sheet `/assets/index-CgM5Al90.css` 19742 bytes at the base and at the unit (same name, same
+bytes); `index.html` 8309 bytes (e2e) at both. No rule in `src/index.css`.
+
+PICTURES: `pictures/units/u4-refusal-notice-{signin-next,not-found,admin-refusal}-{1440,390}.jpg`, Today beside Rebuilt,
+cut from the proof's own pictures by `tools/pair.py`; README line in `pictures/units/README.md`.
+
+FOR THE OWNER (wave 8): every refusal notice (the sign-in page's "why you are here", the page-not-found notice, the
+staff-only refusal, and wherever else a gate says no) loses its red line down the left side and gains a thin red line
+above and a fine pale line below; its small red heading grows from 11 px (12 on a phone) to 14, and its words from 12 px
+grey to 14 px in the body's darker ink. The words, and when a notice shows, are exactly as before. The notice grows by 8
+to 14 px in height, and what stands below it moves down by that much.
+
+FOR THE OWNER'S SIGNING: the notice's 14 px (rubric and body, everywhere); the census rows above, old beside new
+(`phoneChromeFloor.census` nine rows, `publicChromeFloor.census` ClerkNote's chrome 1 to 0), held by those two tests, re-recorded
+by nobody; InfoPill's 24 px phone hit area (ruling (c)), his to order.
+
+### THE BUILD ORDER, AS SHARED CONTROLS 4 LEAVES IT
+
+| # | unit | state |
+|---|---|---|
+| 1, 2 | the help mark | BUILT (seat 3) |
+| 4 | the refusal notice | BUILT at 5986e1a024 (seat 4) |
+| 5 | the badge family (proposal 7) | NEXT, NOT STARTED: the seat's context would not carry it |
+| 6 | segmented and the phone's tabs (proposal 8) | after 5, NOT STARTED |
+| 3, 13, 11's tinted fold | HELD for the owner's word | |
+| 12 | waits for the sign-in lane | |
+| 7 to 11 | a later seat's | |
+
+RESUME PLAN FOR UNIT 5 (from this STATE alone): the four files `primitives/{Badge,StateBadge,FounderBadge,Pill}.jsx`
+(PART 3's ceilings table: borderRadius 1 each, tinted 8 in Badge, rgba 2 and hex 6 in StateBadge). Guard first, red at the
+base: no ground, no corner, no run under 14 px in each, rendered (the pattern of `refusalNoticeDrawing.test.jsx`). The
+drawing: words in one ink with a 1 px hairline of the same ink, square, 14 px, weight 700; ink strong by default, gold-800
+for gold and founder, rubric for danger and "pending". Pins: Badge 3, StateBadge 3, FounderBadge 4, Pill 1 (PART 1's census
+rows); re-point only where one reads a drawing. Lower `deepCraftKillList` ceilings in the same commit (STATE says each
+ceiling's figure at base, tip and the difference). Proof as above (two scratch worktrees, `proofPages.mjs` build / take,
+base twice). Then unit 6 the same way (Segmented, MobileTabStrip).
+
+SHARED CONTROLS 4 STOP <unit 5>: unit 4 built; units 5 and 6 left whole for the next seat (the seat's context would not
+carry a second unit's proofs).
