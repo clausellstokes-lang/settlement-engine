@@ -439,3 +439,16 @@ rule's sight.
 
 READ. The finding is reproduced (+3.173, SE 0.345, 10/10). THE VEIL IN SRGB ALONE, MASK ON, CLEARS IT: -0.663 against the base
 (below it, real; paired 0/10 above). The mask off also clears it (+0.346, SE 0.236, no real difference).
+
+#### (c) /TERMS AT 390 (2026-12-09 04:08:55 to 04:16:08 UTC; base 0e723c73^ (before the wash existed), tip this tree)
+
+| set | the runs, rasterMsPerFrame | mean (sd) | diff, SE | verdict | paired: mean diff, SE, runs above |
+|---|---|---|---|---|---|
+| base | 3.650 3.700 4.168 3.738 3.517 3.387 3.508 3.520 3.405 3.682 | 3.627 (0.226) |  | reference |  |
+| tip | 1.336 1.245 1.334 1.312 1.239 1.288 1.308 1.308 1.267 1.363 | 1.300 (0.040) | -2.327, 0.073 | below (real) | -2.327, 0.067, 0/10 |
+| srgb | 1.205 1.273 1.447 1.280 1.238 1.319 1.235 1.237 1.243 1.348 | 1.283 (0.072) | -2.345, 0.075 | below (real) | -2.345, 0.057, 0/10 |
+| mo | 0.162 0.151 0.153 0.146 0.140 0.154 0.155 0.158 0.151 0.162 | 0.153 (0.007) | -3.474, 0.071 | below (real) | -3.474, 0.071, 0/10 |
+
+READ. AT 390 THERE IS NO STEADY-SCROLL FINDING TO CLEAR: the tip with its wash rasters LESS than its unwashed base (1.300 against
+3.627 ms a frame, 0/10 runs above); the veil in srgb is the tip's equal (1.283); the mask off lowers it further (0.153). (The
+phone's mask still has a price, about 1.1 ms a frame here, but it stands under the base's own cost.)
