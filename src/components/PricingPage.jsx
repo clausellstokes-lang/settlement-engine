@@ -352,7 +352,6 @@ export default function PricingPage({ onNavigate }) {
               </tbody>
             </table>
           </div>
-          <p className="pr-terms">{tp('band3.packs.oneTime')}</p>
           {/* Expiry honesty, beside the prices (never a help-article footnote). */}
           <p className="pr-terms">{tp('band3.packs.note')}</p>
           {!isConfigured && (

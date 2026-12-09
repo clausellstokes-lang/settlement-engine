@@ -83,7 +83,6 @@ export const pricingPage = {
       heading: 'Credit packs',
       // The packs table's column heads (the sample's; `buy` for a screen reader only).
       heads: { pack: 'Pack', each: 'Each', buy: 'Buy' },
-      oneTime: 'A one-time purchase.',
       note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
     },
     taskMenu: {
