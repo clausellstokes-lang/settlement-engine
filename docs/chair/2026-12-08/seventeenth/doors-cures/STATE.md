@@ -687,3 +687,41 @@ file, by search (`grep -rl AccountDataPrivacySection tests`): `accountShareTakeD
 
 DOORS 24 BUILT: UNIT 1 at a930017e3, UNIT 2 at 4caefea94 (pushed with the hooks, green); UNIT 2's measure before them at
 d4f264ca8. Closed 01:31 UTC, 2026-12-09. No pull request.
+
+# DOORS 25
+
+STATE: base `git rev-parse HEAD` = c27c4038816b72bb9a5333b3580b44c70fd9f8f6 (the lane's tip: DOORS 24's STATE commit;
+the container's clone stood at 34a5e6007a and was fast-forwarded to it, no local change). Start file
+`START-DOORS-19.txt` on `lane/chair-2026-11-08`, with the seating prompt's additions. No pull request. Two units: the
+DM Screen's arm re-aimed after AMENDS CHECK 1 (UNIT 1); the owner's table of sentences that speak of closed things
+(UNIT 2, nothing built in the product). Time labels `date -u`: began 03:34 UTC, 2026-12-09.
+
+## UNIT 1: MEASURED (pushed before the arm changes)
+
+HOW: a probe of my own (scratch, never committed), the real `DmScreen.jsx` and every panel it mounts rendered for real
+(no panel double), the registry as it stands (all four doors closed; no door opened), the store a selector double over a
+fixture (`settlement` Anyuan, village, 624 souls, no institutions, no folk; `phase` draft, then canon; an empty queue,
+then one table entry). Every text node and every spoken name (`aria-label`, `title`, `alt`, `placeholder`) dumped, on
+both faces, and the ledger's select walked through all eight kinds.
+
+WHICH PANELS STAND, the Realm closed, a settlement open: on the DM face, TWO: the Dossier (`DossierSummary`, written in
+`DmScreen.jsx`) and the Session Ledger (`TableLedgerPanel.jsx`). The letter under "Session prep", the Auspice and the
+temper picker are absent, withheld by the door (`realmOpen`). On the Player face, ONE: the Dossier (the ledger is DM
+only).
+
+THE SCREEN'S OWN WORDS, and where the town's data enters them:
+
+| where | the screen's own words | the town's data in it |
+|---|---|---|
+| the head | "The DM Screen"; the faces' control "DM view", "Player view"; spoken name "Screen audience" | none |
+| the Dossier, title and badge | "Dossier"; on the Player face the badge "Player-safe" | none |
+| the Dossier, name line | none (a fallback "This settlement" only when the town has no name) | the town's name, the whole line |
+| the Dossier, facts line | "souls", "institutions", "named folk" | the tier (whole span), the population, the two counts (numbers set before the screen's words, in the same spans) |
+| the Dossier, Player face | "Secrets, DM notes, and covert marks are hidden on this face. Show it to your table." | none |
+| the Ledger, head and lines | "The Session Ledger"; "Record what happened at your table. Your own words are kept with each entry."; labels "What happened", "In your own words", "Who or what", "How much"; the kind's hint (eight, one per kind); "Kept verbatim on the receipt. Flavor only: the engine does not read it."; "Canonize this settlement to write a chronicle line." (not canon); "Record it" | none in these |
+| the Ledger, controls | the eight kinds' labels; the obligations' six labels; "Choose…" or "Nothing here to name yet"; "Slight", "Marked", "Grave"; spoken names "What happened", "Who or what", "Magnitude", "In your own words"; placeholder "The party bought the miller a season’s grain…" | "Who or what" lists the town's hardships, institutions, exposed folk or resources by their own names (whole options) |
+| the Ledger, entries waiting | "N to apply", the kind's badge, the kind's hint where the entry has no words, "Apply them", "Discard"; after a press, "Those entries could not be applied. They remain here for review." and its partial and record-time variants | an entry's own words (the person's), the count |
+
+No line of the screen's own holds `auspic` or `letter` at the tip. THE ARM AT THE TIP reads none of the Ledger (a
+stand-in), no spoken name, and cuts the name line and the whole facts line, the screen's own "souls", "institutions",
+"named folk" with them (AMENDS CHECK 1, C1).
