@@ -33,6 +33,17 @@ desktop walk pinned to its baseline), red alike at 9d4b7500d (the same failures,
 - What changed: `src/components/new/tabs/PowerTab.jsx` (`faceRecord`, one import beside its neighbour), `src/components/new/tabs/
   power/PowerStrata.jsx` (`faceRecord` threaded to the face reader), `tests/security/powerFaceOnShare.test.jsx` (the arm).
 
+### UNIT 7d: NOT STARTED (the seat's context will not carry it after unit P; rule 6)
+Nothing is measured or built for 7d on this lane. The successor retakes FEED-CURE 11's tables (2), (3) and (5) on this lane's tip
+(its STATE: `git fetch origin lane/feed-cure-d-2026-12-08 && git show FETCH_HEAD:docs/chair/2026-12-08/seventeenth/feed-cure-d/STATE.md`;
+its table (1) stands here), sends them to the chair at once, then builds the ruled form (i) per family and (ii), plants from #178.
+What this seat read toward table (3) went to the chair by message.
+
+### FIGURES 12 STOP 7d (closed 2026-12-09 00:50 UTC)
+Unit P is BUILT and pushed at 8c18789c0. Plants used: #177; the next free is #178. Unit 7d is not started. The reds alike at the
+base on the files reading `publicSafe.js` and `printedFigures.js`, and `dossierPhoneFloorAllViews`, stay named, not chased. The
+sovereignty census's count is the owner's signing: not re-recorded. Scratch worktrees removed.
+
 ## FIGURES 11: UNIT A (THE VOICES IN THE PLAYER VIEW, MEASURED) AND UNIT B (RULING 4, UNIT 7b, FORM (a)), from e9f84bc7d on 2026-12-08 (opened 22:45 UTC)
 HEAD taken: `git rev-parse HEAD` = e9f84bc7d2f30be17027d6b58cb793537d63949d (fast-forwarded from f1c9f785c9 to the expected tip).
 Setup: `npm ci` (exit 0). The particulars of unit A reached this seat by its prompt and went to the chair by message (rule 13).
