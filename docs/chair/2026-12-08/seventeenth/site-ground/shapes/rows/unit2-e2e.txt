@@ -1,0 +1,5 @@
+  ✓  1 [chromium] › e2e/pinned-footer.spec.js:729:1 › on a washed page every fixed layer is painted against the shell and the other layers as on a page without the wash (9.8s)
+  ✓  3 [chromium] › e2e/pinned-footer.spec.js:847:1 › on a washed page the paper ends with its content: a short page keeps a long page's room and the reading relation (2.6s)
+  ✓  4 [chromium] › e2e/pinned-footer.spec.js:863:1 › on a washed page a second child of main stands on the paper as today before the wrapper, and as on a long page after it (2.4s)
+  ✓  2 [chromium] › e2e/pinned-footer.spec.js:764:1 › on a washed page no direct child of main is given a position by a stylesheet the wash would override (15.4s)
+  4 passed (21.1s)

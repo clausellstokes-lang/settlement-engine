@@ -147,4 +147,73 @@ THE CENTRE (paperCentre, paper-only read; plain read in `rows/`), before -> afte
 Every page that stays: within 1.4 px of the line at all four windows (the model predicted each within 0.2). The three
 leaving: /signin +19.7 (+1.8 at 800), /register 0.0, /reset-password -1.2.
 
-(the remaining proofs: below, as they are read)
+BOXES (`builtBoxes.mjs`, base 4191 beside tip 4192, 13 pages at 1440x900, 1440x1400, 1024x768, 800x900 and 390x844:
+65 rows, `rows/unit2-builtBoxes.txt`): EVERY ROW `moved=0` (boxes 19 to 170 a page), `fixed=0`, `shell=0`, `main`,
+the footer and the document equal. The tool exits 1 on 25 rows, all of them the paper's own box and nothing else
+(terms and refunds, privacy, first-hundred and about, at each of the five windows): its left edge and width move by the
+side bands (1440x900: terms 200/1057 -> 191/1058, privacy 178/1065 -> 187/1066, first-hundred 189/1056 -> 192/1056,
+about 192/1051 -> 194/1052); its top and height are equal on every row, and no paper is narrower (its width is the sheet's
+666 plus the two bands, never less). The sign-in pages' paper box is equal (their bands did not move).
+PAINT ORDER (`paintOrder.mjs`, 1440, six pages, base and tip): 35 layers each, every cell equal (`differ: 0`) on
+both, the two lists identical (`rows/unit2-paintOrder.txt`).
+PRINT (`printMeasure.mjs`, five pages at 1440 and 390, base and tip): all ten pairs equal, figure for figure
+(`rows/unit2-print.txt`).
+E2E (by name, `npx playwright test e2e/pinned-footer.spec.js -g "on a washed page" --project=chromium --trace off`, through a
+scratch config that only points the repository's Playwright at the installed Chromium; the repository's own build of
+it is not in this container): 4 passed (every fixed layer painted as without the wash; no direct child of main given
+a position; the paper ends with its content; a second child of main stands on the paper) (`rows/unit2-e2e.txt`).
+THE TEAR'S CHARACTER, MEASURED (the model, every row of a 1,100 px paper): no row's visible edge runs straight down
+the core's edge (0 rows, before and after, every outline); the mean depth of the left tear stays in today's range (66 to
+146 px after, against 78 to 153 today); "hug", the longest run of rows on which the paper turns opaque only at the core's
+own edge (where a straight line could show): today 31 to 45 rows (every outline, at its foot corners), after 17 to 43 for
+the moved reading outlines and 67 for sign-in (its foot corner). The pictures' README names the one place to look: the
+top right of the balanced first-hundred paper.
+THE SCROLL SITTING (`scrollCost.mjs --route /terms --width 1440 --runs 10 --frames --ref <base>/terms`, the balanced
+build and its base turn about in one sitting, ten runs each; `rows/unit2-scroll-terms.txt`). The three readings of
+point 11 pass ((i) 18.95 against 17.94 ms a frame on the worst runs, within a quarter; (ii) 2 dropped against 3; (iii)
+0.33 a pass against 0.33). T-52 (a REAL FINDING when the mean exceeds the reference's by more than twice the standard
+error of the difference), BOTH LISTS:
+```
+rasterMsPerFrame: balanced [15.467, 16.417, 16.089, 17.183, 16.506, 16.744, 16.245, 16.849, 18.954, 16.374] mean 16.683; base [16.038, 15.323, 15.94, 16.824, 17.869, 16.025, 17.502, 17.943, 16.905, 16.748] mean 16.712; diff -0.029, 2*SE 0.807: no finding
+dropped: balanced [1, 1, 1, 1, 1, 1, 1, 1, 2, 1] mean 1.100; base [0, 1, 1, 1, 2, 1, 1, 3, 1, 1] mean 1.200; diff -0.100, 2*SE 0.537: no finding
+paintMs: balanced [273.1, 267.5, 251.7, 289.4, 292.7, 285.5, 270.8, 289.5, 339.1, 280.4] mean 283.970; base [266.4, 281.4, 289.9, 290, 327.1, 264.4, 309.7, 336.1, 276.4, 287.6] mean 292.900; diff -8.930, 2*SE 21.163: no finding
+```
+NO FINDING on any of the three figures (the balanced paper is no slower to scroll; its mask is the same SVG with other
+figures).
+
+UNIT 2 PUSHED 3a5f711a9 (the product, the pins, the arm). UNIT 5 (the pictures) PUSHED ALONE be0932f43.
+
+## GROUND SHAPES 1: CLOSE
+
+`GROUND SHAPES 1 BUILT 3a5f711a9` (pictures be0932f43; this STATE in the commit after it).
+
+EVERY OUTLINE, OLD -> NEW: terms sides 187/204 -> 196/196, seed 72041 kept; privacy 209/190 -> 200/200, seed 57608
+kept; about 195/190 -> 193/193, seed 93267 -> 9332; first-hundred 198/192 -> 195/195, seed 62469 -> 5820; signin
+208/208 kept, seed 34764 -> 3996; roadmap and guide unchanged. Head and foot bands, frequencies, octaves, slope and
+amplitude unchanged on every outline.
+
+EACH PAGE'S CENTRE, 1440x900, before -> after (paper-only read): terms and refunds +5.7 -> +1.3; privacy -5.5 -> -0.9;
+first-hundred +12.8 -> -0.9; about -3.5 -> -0.7; roadmap -1.2 -> -1.2; guide -1.4 -> -1.4; new password +11.9 -> -0.3;
+verify and confirmed +8.9 -> +0.3. Leaving: signin +21.4 -> +19.7, register +16.8 -> 0.0, reset +13.9 -> -1.2. The other
+three windows: the table under UNIT 2 (every staying page within 1.4 px at every window).
+
+FOR THE PAPER-COST SEAT'S SUCCESSOR (`lane/paper-cost-2026-12-09`): the outlines whose figures moved are terms,
+privacy, about, first-hundred (on this branch) and signin (its file lives on the sign-in lane; the generator's
+`BALANCE` entry writes it once that lane's name is merged). The mask's form, its filter and `will-change` are as
+before; the sitting above reads no cost.
+
+FOR THE MERGE (a later seat's): the change is `scripts/generate-wash-outlines.mjs` (`BALANCE` and `params()`), the
+four re-generated `wash-*.css`, `tests/build/washOutlines.test.js` (the sample's pins, balanced),
+`tests/build/washBalance.test.js` and `tests/helpers/washBalance.js` (new). On merging the sign-in lane, run the
+generator and its `--check`: `wash-signin.css` takes seed 3996. If a merged lane changes an outline's sheet width or a
+staying page's paper height by more than two lines, `washBalance.test.js` reds by name: re-draw that outline's seed by
+`docs/chair/2026-12-08/seventeenth/site-ground/shapes/tools/search2.mjs` (its PAGES table is the test's), never relax
+the limit. SITE-GROUND 12's centring down the page moves a short paper's box down whole; the balance is read in the
+box's own rows, so it holds, except that the head is then the noise's own and not the header's (the test reads both
+header heights).
+
+RESUME PLAN: nothing of this seat's guarantee is open. For the owner's eye: the pictures (`pictures/README.md`),
+especially the top right of the balanced first-hundred paper. A veto there means taking the next seed in that
+outline's draw (`search2.mjs first-hundred`, and skip k 29), then re-generating, re-pinning nothing else, and running
+the arm. The tool correction: `paperCentre.mjs` reads layers outside `main` that mount during its full-page picture
+(roadmap +5.7 for -1.2); pass `--css tools/paperOnly.css` (this directory) until the tool takes that rule itself.
