@@ -29,6 +29,8 @@ import VerifyEmailPage from '../../src/components/auth/VerifyEmailPage.jsx';
 import ConfirmEmailPage from '../../src/components/auth/ConfirmEmailPage.jsx';
 import AuthModal from '../../src/components/AuthModal.jsx';
 import { useStore } from '../../src/store/index.js';
+import { REFUSAL_REASONS, refusalOf } from '../../src/lib/refusalReasons.js';
+import { refusalCopy } from '../../src/components/primitives/RefusalNotice.jsx';
 
 afterEach(cleanup);
 
@@ -347,6 +349,50 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
     expect(body.querySelector('.sg-signin-modal'), 'the second child is the body holding the panel').toBeTruthy();
     expect(body.style.overflowY, 'the body does not scroll at a desk').toBe('auto');
     expect(body.style.minHeight).toBe('0px');
+  });
+
+  // SITE-PAGE SIGNIN 11, step 2 (the measure's plan, unit F): the pop-up takes its state, its success and its notice, so
+  // the three addresses can open it in place of their pages (step 3). Red before step 2 (the props were ignored).
+  it('opened in create account or forgot password, it shows that form under that heading', () => {
+    const first = render(<AuthModal onClose={() => {}} initialMode="signup" />);
+    let dialog = first.getByRole('dialog');
+    const press = (name) => [...dialog.querySelectorAll('button')].find((b) => b.textContent === name);
+    expect(dialog.querySelectorAll('input[type="password"]').length, 'create account draws two password fields').toBe(2);
+    expect(press('Create account'), 'create account draws its gold action').toBeTruthy();
+    expect(dialog.querySelector('#auth-modal-title')?.textContent).toBe('Create your account');
+    cleanup();
+    dialog = render(<AuthModal onClose={() => {}} initialMode="reset" />).getByRole('dialog');
+    expect(press('Continue'), 'forgot password draws its first step').toBeTruthy();
+    expect(dialog.querySelector('#auth-modal-title')?.textContent).toBe('Reset your password');
+  });
+
+  it('a notice (a guarded page sent the visitor) prints its line above the form; none prints nothing', () => {
+    const notice = refusalOf(REFUSAL_REASONS.AUTH_REQUIRED, { page: 'Account' });
+    const want = refusalCopy(notice.reason, notice.vars);
+    let dialog = render(<AuthModal onClose={() => {}} notice={notice} />).getByRole('dialog');
+    const line = dialog.querySelector('.sg-signin-refusal');
+    expect(line, 'the notice did not print').toBeTruthy();
+    expect(line.textContent).toBe(`${want.rubric}${want.body}`);
+    expect(line.compareDocumentPosition(dialog.querySelector('input[type="email"]')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    cleanup();
+    dialog = render(<AuthModal onClose={() => {}} />).getByRole('dialog');
+    expect(dialog.querySelectorAll('.sg-signin-refusal').length).toBe(0);
+  });
+
+  it('a sign-in made in it calls its onAuthed (not its onClose) when one is given', async () => {
+    const authSignIn = vi.fn(async () => {});
+    const before = useStore.getState().authSignIn;
+    useStore.setState({ authSignIn });
+    try {
+      const onClose = vi.fn(); const onAuthed = vi.fn();
+      const dialog = render(<AuthModal onClose={onClose} onAuthed={onAuthed} />).getByRole('dialog');
+      fireEvent.change(dialog.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
+      fireEvent.change(dialog.querySelector('input[type="password"]'), { target: { value: 'made-up' } });
+      await act(async () => { fireEvent.click([...dialog.querySelectorAll('button')].find((b) => b.textContent === 'Sign in')); });
+      expect(authSignIn).toHaveBeenCalledTimes(1);
+      expect(onAuthed).toHaveBeenCalledTimes(1);
+      expect(onClose).toHaveBeenCalledTimes(0);
+    } finally { useStore.setState({ authSignIn: before }); }
   });
 
   it('the panel carries no band, card, corner, shadow, gradient or inline size: sign in, create account, reset', () => {

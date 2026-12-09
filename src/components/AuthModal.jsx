@@ -13,19 +13,35 @@
  * grammar, as those pages do.
  * This file is now just modal chrome.
  */
+import { useState } from 'react';
 import { X } from 'lucide-react';
 import { GOLD, INK, INK_DEEP, BORDER, CARD, serif_, SP, FS } from './theme.js';
 import { t } from '../copy/index.js';
 import IconButton from './primitives/IconButton.jsx';
 import AuthPanel from './auth/AuthPanel.jsx';
+import { SheetRefusal } from './auth/sheetControls.jsx';
+import { routeLabelForView } from '../lib/routes.js';
 import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
 // The panel stands on the site grammar's sheet (SITE-PAGE SIGNIN 7): the grammar's rules and the sign-in family's own,
 // both under `.sg`, arriving with this lazy chunk (never with the landing's first paint).
 import '../styles/siteGrammar.css';
 import '../styles/signinSheet.css';
 
+// The band's heading follows the form the panel shows (SITE-PAGE SIGNIN 11, step 2; the chair's ruling): sign in keeps
+// the copy's "Welcome back"; create account and forgot password take their route's own title, the words their pages
+// printed as their heading ("Create your account", "Reset your password"). No new word.
+const HEADING = Object.freeze({
+  signin: () => t('auth.modalTitle'),
+  signup: () => routeLabelForView('register'),
+  reset: () => routeLabelForView('reset-password'),
+});
+
 // `isMobile` is still accepted from the callers; since step 1 the drawing is the same at every width.
-export default function AuthModal({ onClose }) {
+// SITE-PAGE SIGNIN 11, step 2 (the measure's plan): the pop-up takes its state (`initialMode`), its success (`onAuthed`,
+// `onClose` when none) and a notice (`notice`, a refusal: a guarded page sent the visitor), so an address can open it
+// in place of a page. Every opener that passes none of them gets the pop-up as before.
+export default function AuthModal({ onClose, initialMode = 'signin', onAuthed = onClose, notice = null }) {
+  const [mode, setMode] = useState(initialMode);
   // Real focus management (trap Tab, dismiss on Escape, restore focus) —
   // replaces the hand-rolled backdrop role=button/onKeyDown idiom, whose
   // Enter/Space-closes handler bubbled up from the form and silently dismissed
@@ -73,7 +89,7 @@ export default function AuthModal({ onClose }) {
           color: GOLD,
         }}>
           <h2 id="auth-modal-title" style={{ margin: 0, fontSize: FS.xl + 1, fontFamily: serif_, fontWeight: 600 }}>
-            {t('auth.modalTitle')}
+            {(HEADING[mode] || HEADING.signin)()}
           </h2>
           <IconButton Icon={X} label={t('common.close')} onClick={onClose} tone="ghost" size="lg" />
         </div>
@@ -88,7 +104,8 @@ export default function AuthModal({ onClose }) {
               dialog's own (signinSheet.css zeroes the page padding the root would carry). This body, the band above
               and the dialog's box are the dialog's frame and stay as they are. */}
           <div className="sg sg-signin-modal">
-            <AuthPanel initialMode="signin" onAuthed={onClose} sheet />
+            <SheetRefusal refusal={notice} />
+            <AuthPanel initialMode={initialMode} onAuthed={onAuthed} onModeShown={setMode} sheet />
           </div>
         </div>
       </div>

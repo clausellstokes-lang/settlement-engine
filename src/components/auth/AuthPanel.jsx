@@ -94,6 +94,7 @@ export default function AuthPanel({
   initialMode = 'signin',   // 'signin' | 'signup' | 'reset' | 'verify'
   onAuthed,                 // called after a session is established (password paths)
   onModeChange,             // (mode) => void — pages navigate; modal switches in place
+  onModeShown,              // (mode) => void — told after an in-place switch (the pop-up's heading follows it)
   showTabs = true,          // modal shows the Sign In / Create Account toggle
   sheet = false,            // a page on the site grammar's sheet: the grammar's drawing (off: the panel's, unchanged)
 }) {
@@ -136,7 +137,7 @@ export default function AuthPanel({
     setMagicSent(false);
     setConfirmPassword('');
     if (onModeChange) onModeChange(next);
-    else setMode(next);
+    else { setMode(next); onModeShown?.(next); }
   };
 
   // OAuth is a sign-IN affordance only — keep the sign-up tab short (email +

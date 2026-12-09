@@ -1500,3 +1500,36 @@ this seat. No golden, snapshot or stored figure moved.
 FOR THE CHAIR: the forgot-password flow's FIRST step also prints "Back to sign in" (under "Continue"), drawn by the same
 plain button, still at its own width (131.3) at the column's start. The ruling named the link-sent one; this one is the
 same words one step earlier. One `full` would match it, if ruled.
+
+### STEP 2: THE POP-UP TAKES ITS STATE, ITS SUCCESS AND ITS NOTICE; THE HEADING BY STATE (the plan's step 2, ruling (ii))
+
+THE CHANGE (`src/components/AuthModal.jsx`; `src/components/auth/AuthPanel.jsx` one prop; no caller changes): AuthModal
+takes `initialMode` ('signin' by default), `onAuthed` (`onClose` by default) and `notice` (a refusal, none by default,
+drawn by the sheet's `SheetRefusal` above the panel, as /signin draws it). The band's heading follows the form: "Welcome
+back" (`t('auth.modalTitle')`, as today) in sign in; in create account and forgot password, the route table's own title
+for /register and /reset-password (`routeLabelForView`), the very words those pages print as their heading today.
+WHY NOT A COPY KEY (the ruling said "from the copy's own keys"): `src/copy` holds a key for "Welcome back" only; "Create
+your account" and "Reset your password" live today as the pages' literals and as the route table's titles
+(`src/lib/routes.js` 154-155). The route table is read, not changed; no word is added and no copy file touched. The chair
+was told at once; vetoable.
+AuthPanel: a notify-only prop `onModeShown(mode)`, called after an in-place switch (tabs, "Forgot password?", "Back to
+sign in"). `onModeChange` keeps its meaning for the pages (it replaces the switch); a panel given neither behaves as
+before. Following `onModeChange` itself would have stopped the panel switching in place (it replaces `setMode`), so the
+modal would have had to remount it and lose what was typed. The inline "check your inbox" after create account is not a
+switch: the heading stays "Create your account" there.
+
+| arm | base `59e194e39` | built | plant (source, restored, sha256 equal) |
+|---|---|---|---|
+| e2e `SIGNIN 11 step 2` at 1440 and 390: the band reads Welcome back, Create your account (tab), Welcome back (tab), Reset your password (Forgot password?), Welcome back (Back to sign in); the dialog's name is its band | RED, 2 of 2 ("Welcome back" in every state) | green (the spec whole: 10 passed) | heading not told (`onModeShown` not passed): RED, 2 of 2 |
+| unit `signinSheet` "opened in create account or forgot password, it shows that form under that heading" | RED (1 password field) | green | the props not passed to AuthPanel: RED |
+| unit `signinSheet` "a notice ... prints its line above the form" | RED (no line) | green | `SheetRefusal` taken out: RED |
+| unit `signinSheet` "a sign-in made in it calls its onAuthed (not its onClose)" (the store's sign-in stubbed in the test) | RED (onAuthed 0 calls) | green | the props not passed: RED |
+
+AuthModal.jsx built sha256 `ff5d28487f69059d...`, equal after each plant. STOPS CHECKED: `authModalKeyGuard`, `signinSheet`
+(its "Welcome back" title arm stands, the sign-in state's) and `authMobileReflow` did not move (33 passed, the three files).
+GATES BY NAME (32 files: every test that names AuthModal or AuthPanel, 25, with `voiceMechanics`,
+`negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`, `phoneChromeFloor.census`,
+`publicChromeFloor.census`, `dialogExit.walker`): 5 failed 374 passed, the base's five; the phone census's failure block
+equal to unit 0's line for line (59 lines). No golden, snapshot or stored figure moved.
+THE FIELD TABLE: `EQUAL (1354 lines)`, exit 0 (`signin11/fieldTable-compare-step2.txt`). THE BOX CENSUS, unit 0 beside
+step 2: `EQUAL: 148 controls the same, 0 lines moved, 22 rows` (the heading's words are not a control).

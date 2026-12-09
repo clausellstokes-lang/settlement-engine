@@ -133,6 +133,39 @@ for (const [W, H] of WIDTHS) {
   });
 }
 
+// ── STEP 2 (SIGNIN 11; the measure's plan with the chair's ruling (ii)): THE HEADING BY STATE. The pop-up's band reads
+// "Welcome back" in sign in, "Create your account" in create account, "Reset your password" in forgot password, and
+// follows the form as it switches in place (the tabs, "Forgot password?", "Back to sign in"). Red before step 2: the band
+// reads "Welcome back" in every state.
+test.describe('SIGNIN 11 step 2: the pop-up\'s heading follows its state', () => {
+  for (const [W, H] of WIDTHS) {
+    test(`at ${W}: sign in, create account, sign in, forgot password, back to sign in`, async ({ page }) => {
+      await page.setViewportSize({ width: W, height: H }); await wire(page);
+      await page.goto('/create');
+      await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
+      const d = page.getByRole('dialog');
+      await expect(d).toBeVisible();
+      const heading = d.locator('#auth-modal-title');
+      const seen = [];
+      const read = async (want) => { await expect.soft(heading).toHaveText(want, { timeout: 2000 }); seen.push(await heading.textContent()); };
+      await read('Welcome back');
+      await d.getByRole('button', { name: 'Create Account', exact: true }).click();
+      await expect(d.locator('input[type=password]')).toHaveCount(2);
+      await read('Create your account');
+      await d.getByRole('button', { name: 'Sign In', exact: true }).click();
+      await read('Welcome back');
+      await d.getByRole('button', { name: 'Forgot password?', exact: true }).click();
+      await expect(d.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
+      await read('Reset your password');
+      await d.getByRole('button', { name: 'Back to sign in', exact: true }).click();
+      await read('Welcome back');
+      // the dialog is still named by its band
+      await expect(d).toHaveAccessibleName('Welcome back');
+      expect(seen).toEqual(['Welcome back', 'Create your account', 'Welcome back', 'Reset your password', 'Welcome back']);
+    });
+  }
+});
+
 // ── STEP 1: THE BOUND AT EVERY WIDTH ─────────────────────────────────────────────────────────────────────────────
 // A short desk window (1440 x 600): the pop-up is bounded to the window and its body scrolls, so every control can be
 // brought whole into view by the wheel over the dialog, as on a phone. Plant `unbound`: the dialog's bound and its body's
