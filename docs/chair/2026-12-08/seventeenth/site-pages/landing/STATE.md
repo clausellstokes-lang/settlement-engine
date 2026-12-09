@@ -1254,3 +1254,43 @@ THE PHONE CENSUS'S FLOOR (the chair's ruling, 2026-12-08 23:39 UTC: not moved by
 FOR THE JOINER, one line: from the day this lane is joined, `phoneChromeFloor.census` "the walk is live" is red on the join (1,985 against 2,000), and that floor is the owner's figure, not a lane's.
 
 SITE-PAGE LANDING BUILT 9ad81c362
+
+## SITE-PAGE LANDING 6
+
+`git rev-parse HEAD` at the seat's start: 97f4212242f7ae00ce7c8f7012e398e96833fd33 (the lane's tip). SITE-PAGE LANDING 6, seated 2026-12-09 00:20 UTC.
+
+THE OWNER'S VETO (2026-12-09, about 00:02 UTC, under `06-landing-1440-closer-today-rebuilt.jpg`: "For the following I want the former:"): the closer goes back to today's drawing. "The base" for the closer's drawing is 6fbd84e61 (the lane's last tree before step 3). Inside the closer the type keeps its rebuilt SIZES (step 6), the one gold action (step 4) and every word stay; every fill, edge, corner, shadow and ink is the base's. The four stops before the closer stay as rebuilt.
+
+### 1. THE MEASURE (CONFIRMED, by execution; the whole extent of the work)
+
+Two production builds (`npm run build -- --mode e2e`): the base 6fbd84e61 (worktree `/home/user/base-tree`) and the starting tip 97f421224, each served by `vite preview`, Chromium, 1440 by 900, dsf 1, signed out, every request off localhost refused. The page walked by real screens so the lazy parts mount, then `#closer` brought to the top and every element of it from the road marker to the foot of the tier strip read by `getComputedStyle`: background (colour and image), each border side, border-radius, box-shadow, color, opacity, backdrop-filter (both spellings). Tools: `tools/closerPaint.mjs` (the read) and `tools/closerPaintDiff.mjs` (the compare, by DOM path). 33 elements on the base, 34 on the tip (the one more is step 7's `<br>` in the heading, no paint). The section's own painting differs only by the server's port in its URL (4181 against 4182): not a difference. A border of width 0 takes the element's colour (`currentColor`), so those rows are the colour's and are not repeated. The heading, the gold "Forge a settlement" action and "Full pricing" (below the cards' foot) do not differ. Opacity and backdrop-filter differ nowhere.
+
+17 elements differ, every one in `LandingBelowFold.jsx` (the waypoint's `dark` branch and `TierStrip`/`withTierMark`); nothing of `LandingArtifacts.jsx` is drawn in the closer:
+
+| Element (DOM path under `#closer`) | Property | Base 6fbd84e61 | Starting tip 97f421224 |
+|---|---|---|---|
+| the marker's road segment (`0/0`) | background | `linear-gradient(rgba(244, 234, 208, 0), rgba(244, 234, 208, 0.55))`, colour transparent | `rgb(244, 234, 208)` (`PARCH_100`), no image |
+| the marker's dot (`0/1`) | border, each side | `2px solid rgba(251, 245, 230, 0.9)` | `2px solid rgb(255, 251, 245)` |
+| | border-radius | `999px` (`radius.button`) | `0px` |
+| | box-shadow | `rgba(27, 20, 8, 0.08) 0px 1px 3px 0px` (`ELEV[1]`) | `none` |
+| the marker's pill "Set out" (`0/2/0`) | background | `rgba(0, 0, 0, 0)` (transparent) | `rgb(255, 251, 245)` |
+| | border, each side | `1px solid rgba(244, 234, 208, 0.35)` | `1px solid rgb(200, 184, 154)` |
+| | border-radius | `999px` | `0px` |
+| | color | `rgba(244, 234, 208, 0.85)` | `rgb(74, 59, 34)` |
+| the Wanderer card (`2/0`) | background | `rgba(251, 245, 230, 0.08)` | `rgb(255, 251, 245)` |
+| | border, each side | `1px solid rgba(244, 234, 208, 0.25)` | `1px solid rgb(200, 184, 154)` |
+| | border-radius | `8px` (`R.lg`) | `0px` |
+| the Cartographer card (`2/1`) | background | `rgba(251, 245, 230, 0.08)` | `rgb(255, 251, 245)` |
+| | border, each side | `1px solid rgba(224, 192, 128, 0.55)` | `1px solid rgb(200, 184, 154)` |
+| | border-radius | `8px` | `0px` |
+| the Surveyor card (`2/2`) | background | `rgba(123, 79, 207, 0.1)` | `rgb(255, 251, 245)` |
+| | border, each side | `1px solid rgba(123, 79, 207, 0.5)` | `1px solid rgb(200, 184, 154)` |
+| | border-radius | `8px` | `0px` |
+| the three names, "Wanderer", "Cartographer", "Surveyor" | color | `rgb(251, 245, 230)` (`PARCH`) | `rgb(27, 20, 8)` (`INK`) |
+| the badge "Free account" | color | `rgba(244, 234, 208, 0.7)` | `rgb(107, 83, 64)` |
+| the badge "Premium" | color | `rgb(224, 192, 128)` | `rgb(106, 81, 31)` (`GOLD_TXT`) |
+| the badge "AI" | color | `rgb(180, 150, 235)` | `rgb(67, 84, 99)` (`SLATE_DEEP`) |
+| the three bodies | color | `rgba(251, 245, 230, 0.85)` | `rgb(74, 59, 34)` (`BODY`) |
+| the mark "Under development" (Cartographer's body) | color | `rgb(217, 181, 102)` (dark ground) | `rgb(92, 70, 27)` (light ground) |
+
+The badges' separator " · " is drawn by no public tier (each badge is one segment): not measured, restored with its base value with the rest of the strip's code.
