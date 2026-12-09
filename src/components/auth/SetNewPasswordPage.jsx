@@ -7,7 +7,7 @@
  * URL and fires a 'PASSWORD_RECOVERY' auth event, establishing a short-lived
  * recovery session. With that session active we show a "set a new password"
  * form (new + confirm) → authUpdatePassword (updateUser({ password })) → on
- * success the user is fully authed and we route into the app.
+ * success the page says so, signs the reset link's session out and goes to the sign-in.
  *
  * Authorization rests on the PASSWORD_RECOVERY event alone (latched at client
  * creation in supabase.js so a pre-mount firing is not lost). A URL marker such
@@ -37,10 +37,11 @@ import { t } from '../../copy/index.js';
 import { FooterLink } from './authUI.jsx';
 import { SheetInput as Input, SheetButton, SheetAlert as Alert } from './sheetControls.jsx';
 import SignInSheet from './SignInSheet.jsx';
+import { notePasswordSet } from './passwordSetNotice.js';
 
 export default function SetNewPasswordPage() {
   const authUpdatePassword = useStore(s => s.authUpdatePassword);
-  const onAuthed = () => navigate('settlements');
+  const authSignOut = useStore(s => s.authSignOut);
 
   // 'checking' until we know whether a recovery session is present, then
   // 'ready' (show the form) or 'no-session' (show the fallback). In mock /
@@ -105,9 +106,15 @@ export default function SetNewPasswordPage() {
     try {
       await authUpdatePassword(password);
       setDone(true);
-      // The update refreshes the session into a full one; route into the app.
-      // A short beat lets the success note read before the navigation.
-      setTimeout(() => onAuthed(), 1200);
+      // THE OWNER'S WORD (2026-12-09; SITE-PAGE SIGNIN 9): once the password is set, the person goes to the sign-in. A
+      // beat lets the success line read; then the reset link's session is ended by the site's own sign-out (the
+      // store's authSignOut, called as the Account page calls it), and the sign-in is reached as "Back to sign in"
+      // goes, the line that the password is set carried in memory alone (passwordSetNotice.js).
+      setTimeout(async () => {
+        await authSignOut?.();
+        notePasswordSet();
+        navigate('signin');
+      }, 1500);
     } catch (e) {
       setError(t('auth.setNew.failed'));
     } finally {

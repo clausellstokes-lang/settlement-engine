@@ -11,14 +11,15 @@
  * OAuth return, where the session lands via onAuthStateChange after mount —
  * hence the effect on authTier in addition to the onAuthed callback.
  */
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { navigate, navigatePath } from '../../hooks/useRoute.js';
 import { guardForView, isSafeNextPath, resolveLocation, routeLabelForView, viewToPath } from '../../lib/routes.js';
 import AuthPanel, { AUTH_MODE_VIEW } from './AuthPanel.jsx';
 import { FooterLink } from './authUI.jsx';
 import SignInSheet from './SignInSheet.jsx';
-import { SheetRefusal } from './sheetControls.jsx';
+import { SheetRefusal, SheetAlert } from './sheetControls.jsx';
+import { passwordSetNoticePending, clearPasswordSetNotice } from './passwordSetNotice.js';
 import { REFUSAL_REASONS, refusalOf } from '../../lib/refusalReasons.js';
 import { t } from '../../copy/index.js';
 
@@ -57,6 +58,9 @@ function guardedNextRefusal() {
 export default function SignInPage() {
   const authTier = useStore(s => s.auth.tier);
   const authLoading = useStore(s => s.auth.loading);
+  // Arrived from the set-new-password page with the password just set (SITE-PAGE SIGNIN 9): its line, shown once.
+  const [passwordSet] = useState(passwordSetNoticePending);
+  useEffect(() => { clearPasswordSetNotice(); }, []);
 
   // Redirect once signed in. Guarded on !loading so we don't act on the
   // brief initial 'anon' before initAuth resolves the stored session.
@@ -105,6 +109,7 @@ export default function SignInPage() {
           that is waiting and the next control the reader meets is the one that gets
           them there. Read at render, not latched, so a `next` that changes takes the
           sentence with it. */}
+      {passwordSet && <SheetAlert type="success">{t('auth.setNew.signInNotice')}</SheetAlert>}
       <SheetRefusal refusal={guardedNextRefusal()} />
       <AuthPanel
         initialMode="signin"

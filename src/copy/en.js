@@ -288,7 +288,9 @@ export const en = Object.freeze({
       newLabel:     'New password',
       confirmLabel: 'Confirm new password',
       submit:       'Set new password',
-      success:      'Your password is set. Taking you to your settlements…',
+      // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
+      success:      'Your password is set. Taking you to sign in…',
+      signInNotice: 'Your password is set. Sign in with your new password.',
       failed:       'We could not set your password. The reset link may have expired. Request a new one.',
       requestLink:  'Send a reset link',
     },
