@@ -4730,3 +4730,20 @@ otherwise.
     ground's lane (e324574a81) a painting already stands behind the product's pages (Create, the Library, the Account
     page). NOT SEEN BY ANYONE: a dossier in the new look (a4d91908b3) on the paper over its painting; no tree holds
     both. T-69 landed at bbe1543010 (21:30 UTC on 2026-12-09, the remote tip read by name).
+- **T-71 THE OWNER ASKS HOW THE HAND-MADE FEEL COMPARES WITH PEERS AND RIVALS; ANSWERED FROM THE CHAIR'S MEMORY, NO
+  OTHER PRODUCT'S PAGE SEEN; NOTHING SEATED (written 21:38 UTC on 2026-12-09).**
+  - 1. HIS TYPED WORD, after T-70: "what about compared to our peers and rivals?". ANSWERED IN CHAT, the chair's
+    opinion from what it knew before this sitting, no ruling, nothing built; no other product is named in this record.
+    On the chair's same scale (T-70 point 1), with the whole site at about 7 after the full sweep: (a) the SITES of
+    the direct rivals the chair knows (generators of towns, platforms for keeping a world) sit at about 1 to 4: they
+    look like plain tools or like web applications; (b) the nearest tools are the virtual tabletops and the largest
+    publisher's own platform, at about 4 to 5; (c) the illustrated books of the hobby's better publishers, and their
+    sites, sit at about 8 to 9, by full illustration and lettering that a working tool cannot carry; (d) THE ONE PLACE
+    A RIVAL SHOWS MORE HANDWORK THAN THIS SITE is a drawn or painted map as a tool's output, at about 8 against the
+    dossier's reading area at 5: the map is this program's tabled part (PLAT).
+  - 2. THE LIMITS, told to him: none of those pages was seen in this sitting (their hosts are not reachable from this
+    environment), so the figures are the chair's memory, may be out of date, and stand give or take a point; a newer
+    rival that the chair does not know may exist. WHAT WOULD FIRM IT: his own screenshots of the few he counts as
+    nearest, or their hosts allowed in the environment's network settings; then stills at one width, side by side
+    (already listed as his to ask for). The owner's own documents on master (813e14228b) name few other products and
+    hold no list of rivals. T-70 landed at d520f5528d (21:38 UTC on 2026-12-09, the remote tip read by name).

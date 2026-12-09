@@ -395,6 +395,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | closed in T-69 | no seat; nothing built |
 | THE OWNER'S FOLLOW-UPS ON THE HAND-MADE FEEL (T-70) | he meant the whole site after the full sweep; the chair's figure is about 7 of 10 on its stated scale (8 to 9 if the word means bespoke and made with care), held when he asked again; by part in T-70 point 1; an opinion, no ruling |
 | closed in T-70 | no seat; nothing built |
+| THE HAND-MADE FEEL BESIDE PEERS AND RIVALS (T-71) | the chair's opinion from memory, no other product's page seen and none named here: rivals' sites about 1 to 4, the nearest tools 4 to 5, this site about 7 after the full sweep, the hobby's illustrated books 8 to 9; the one place a rival shows more handwork is a drawn map as output, and the map is tabled |
+| closed in T-71 | no seat; nothing built |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -857,6 +859,10 @@ the owner's deploy order.
    ANSWERED IN CHAT, the chair's opinion, no ruling: about 7 of 10 after the full sweep on the chair's stated scale,
    held; 8 to 9 if the word means bespoke and made with care (T-70 point 1). ASKED: nothing new; the eight of item 32
    stand.
+
+40. SINCE T-70 (T-71). HIS TYPED WORD on 2026-12-09: "what about compared to our peers and rivals?". ANSWERED IN CHAT
+   from the chair's memory, no ruling: T-71 point 1. HIS TO ASK FOR, as before: a side-by-side from his own
+   screenshots or with the rivals' hosts allowed. ASKED: nothing new; the eight of item 32 stand.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
