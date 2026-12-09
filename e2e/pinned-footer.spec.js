@@ -745,6 +745,80 @@ test('on a washed page every fixed layer is painted against the shell and the ot
   }
 });
 
+// (A1) THE GROUND'S GUARD, AS THE CHAIR RULED IT (2026-12-09, on PAGE CHECK GROUND's report): "A fixed layer mounted
+// INSIDE the wrapper and deep in the page paints as on an unwashed page, and an e2e case goes red when it does not."
+// The two cases above mount their stand-ins beside the wrapper (direct children of <main>), where a stacking context
+// made ON the wrapper cannot reach them. Here a stand-in (fixed, inset 0, opaque) at the reveal's z-index and at a
+// dialog's (1000) is mounted in turn on <main>, on the wrapper (main's direct child), and on the deepest element of
+// the wrapper (where a page's own layer mounts); at each, what is PAINTED at the footer's Terms (when in view) and at
+// the header's centre. Each mount point must show (1) what the stand-in on <main> shows on the same washed page (a
+// stacking context on the wrapper, whoever's rule makes it, traps a layer inside it and not one beside it) and (2) what
+// the same mount point shows on the same page with `page-wash` taken off its painted wrapper (the page without the
+// wash). Presence control: the dialog's layer on <main> is painted over the header (the probe can see a layer win).
+// Pages: /terms and /privacy, both long (neither is made short; nothing read here depends on where a short page stands):
+// a phone 375 x 812 at the end of the page (the in-flow footer in view) and a desk 1280 x 800 at the top (the band pinned).
+async function paintedByMount(page, zs) {
+  return page.evaluate(({ paintedAtSrc, zs }) => {
+    const paintedAt = new Function(`return (${paintedAtSrc})`)();
+    const main = document.querySelector('main#main-content');
+    const wrap = main.firstElementChild;
+    let deep = wrap; let depth = 0;
+    const walk = (el, d) => { for (const c of el.children) { if (d + 1 > depth) { deep = c; depth = d + 1; } walk(c, d + 1); } };
+    walk(wrap, 0);
+    const terms = [...document.querySelectorAll('footer nav[aria-label="Footer"] a[href]')].find((x) => x.textContent.trim() === 'Terms');
+    const header = document.querySelector('header[data-sf-arrow-header]');
+    const out = { wrap: wrap.tagName.toLowerCase() + (wrap.classList[0] ? '.' + wrap.classList[0] : ''), depth, cells: {} };
+    for (const z of zs) {
+      for (const [where, host] of [['on main', main], ['on the wrapper', wrap], ['deep in the wrapper', deep]]) {
+        const el = document.createElement('div');
+        el.setAttribute('data-probe', `mount-${where}`);
+        Object.assign(el.style, { position: 'fixed', inset: '0', zIndex: String(z), background: '#000' });
+        host.appendChild(el);
+        const name = (x) => (!x ? 'nothing' : x === el ? 'the layer' : terms.contains(x) ? 'Terms' : header.contains(x) ? 'header' : x.closest('footer') ? 'footer' : 'page');
+        const t = terms.getBoundingClientRect();
+        const h = header.getBoundingClientRect();
+        out.cells[`z ${z} ${where} at Terms`] = t.top >= 0 && t.bottom <= window.innerHeight ? name(paintedAt(t.left + t.width / 2, t.top + t.height / 2)) : 'not in view';
+        out.cells[`z ${z} ${where} at the header`] = name(paintedAt(h.left + h.width / 2, h.top + Math.min(h.height / 2, 20)));
+        el.remove();
+      }
+    }
+    return out;
+  }, { paintedAtSrc: PAINTED_AT, zs });
+}
+
+test('on a washed page a fixed layer mounted inside the wrapper or deep in it is painted as one on main, and as on the page without the wash', async ({ page }) => {
+  const zs = [revealLayerZ(), 1000];
+  await freshPage(page);
+  for (const path of ['/terms', '/privacy']) {
+    for (const [width, height, place] of [[375, 812, 'max'], [1280, 800, 0]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await settleChrome(page, { pinned: width >= 1024 });
+      expect(await page.locator('.page-wash main#main-content').count(), `presence control: ${path} stands on the wash`).toBe(1);
+      await scrollToY(page, place);
+      const washed = await paintedByMount(page, zs);
+      expect(washed.depth, `presence control: ${path} ${width}: the wrapper has a deep element`).toBeGreaterThanOrEqual(3);
+      expect(washed.cells['z 1000 on main at the header'], `presence control: ${path} ${width}: the dialog's layer on main is painted over the header`).toBe('the layer');
+      if (width < 1024) expect(washed.cells['z 1000 on main at Terms'], `presence control: ${path} ${width}: the footer's Terms is in view at the end`).not.toBe('not in view');
+      // (1) inside the wrapper as beside it, on the washed page
+      for (const z of zs) {
+        for (const at of ['at Terms', 'at the header']) {
+          for (const where of ['on the wrapper', 'deep in the wrapper']) {
+            expect(washed.cells[`z ${z} ${where} ${at}`], `${path} ${width}: a layer at z ${z} ${where} (${washed.wrap}) is painted ${at} as one on main`)
+              .toBe(washed.cells[`z ${z} on main ${at}`]);
+          }
+        }
+      }
+      // (2) as on the page without the wash
+      await page.evaluate(() => document.querySelector('.page-wash').classList.remove('page-wash'));
+      expect(await page.locator('.page-wash').count(), `presence control: ${path} ${width}: the wash is taken off`).toBe(0);
+      await scrollToY(page, place);
+      const unwashed = await paintedByMount(page, zs);
+      expect(washed.cells, `${path} ${width}: every mount point painted as on the page without the wash`).toEqual(unwashed.cells);
+    }
+  }
+});
+
 // PROOF (a), AS THE CHAIR RE-CAST IT (2026-12-08 23:39 UTC): "AN AUTHORED POSITION ON A DIRECT CHILD OF `main` ON A
 // WASHED PAGE NEVER LOSES TO THE WASH IN SILENCE." The wash positions every direct child of <main> `relative` at
 // (1,1,1) (siteWash.css, THE PAINT ORDER); a page's own rule that gave such a child another position would lose to it
