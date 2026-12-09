@@ -115,7 +115,7 @@ describe('the census of the first screen\'s controls, by name', () => {
     ]);
   });
 
-  test('a member: the six stations, "Forge a town", the one "Open the form" and the three "Visit <name>"', () => {
+  test('a member: the six stations, "Forge a town", the one "Designer mode" and the three "Visit <name>"', () => {
     S.state = state(MEMBER);
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     const names = controlNames(container);
@@ -124,7 +124,7 @@ describe('the census of the first screen\'s controls, by name', () => {
     expect(names.slice(6, 7)).toEqual(['Forge a town']);
     // The owner's word of 2026-12-09 (SITE-PAGE CREATE FIRST 6): the two modes are one control that opens the form
     // in Basic; the form's own switch chooses the mode (tests/components/createFirstOneControl.test.jsx).
-    expect(names.slice(7, 8)).toEqual(['Open the form']);
+    expect(names.slice(7, 8)).toEqual(['Designer mode']);
     expect(names.slice(8)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`));
   });
 });
@@ -298,7 +298,7 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
       const { visited, boxes } = boxesOverWords(root);
       const must = ['A save was interrupted', 'Restore', 'Discard', 'Forge a town', 'Founding Worlds',
         ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Visit ${s.name}`])];
-      if (who === MEMBER) must.push('For full control, build it by hand.', 'Starts in Basic: character and foundations. Switch to Advanced on the form for every dial.', 'Open the form');
+      if (who === MEMBER) must.push('Want full control?', 'Set the details yourself.', 'Designer mode');
       for (const word of must) expect(visited, `the walk never reached "${word}"`).toContain(word);
       expect(visited.some((t) => t.startsWith('Fork one of these curated settlements'))).toBe(true);
       // anchored: the lines above prove the walk reached the strip, the hero and the note.

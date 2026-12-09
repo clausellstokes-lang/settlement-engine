@@ -44,20 +44,21 @@ export function WizardEmptyState({
   // one option since we now have a toggle option on the actual page". The two mode buttons (ModeSelector, which keeps
   // its other caller under a made town) leave this screen: ONE plain button opens the form in Basic, exactly the old
   // "Basic" button's act (`setWizardMode('basic')`); the form's own Basic | Advanced switch (ChangeModeBar) is the
-  // only place a mode is chosen. The control is the product's Button in its plain face (`secondary`, as the note's
+  // only place a mode is chosen. The words are the owner's own (2026-12-09, by the chair): the heading "Want full
+  // control?", the line "Set the details yourself.", the button "Designer mode". The control is the product's Button in its plain face (`secondary`, as the note's
   // "Restore" on this screen; a new raw button is barred by the lint): the screen's one gold action stays the forge.
   // @enforced-by tests/components/createFirstOneControl.test.jsx
   const modeSection = (
     <>
       <h2 style={{ margin: 0, fontFamily: serif_, fontWeight: 600, fontSize: FS.xl, color: INK, lineHeight: 1.2 }}>
-        For full control, build it by hand.
+        Want full control?
       </h2>
       <p style={{ margin: `${SP.xs}px 0 0`, fontSize: FS.sm, color: onPaper ? 'var(--oc-ink-secondary)' : MUTED }}>
-        Starts in Basic: character and foundations. Switch to Advanced on the form for every dial.
+        Set the details yourself.
       </p>
       <div style={{ display: 'flex', justifyContent: 'center', padding: `${SP.sm}px 0` }}>
         <Button variant="secondary" size="lg" onClick={() => setWizardMode('basic')} style={{ minHeight: 44 }}>
-          Open the form
+          Designer mode
         </Button>
       </div>
     </>

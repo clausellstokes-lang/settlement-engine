@@ -109,6 +109,6 @@ describe('GenerateWizard — decomposition smoke', () => {
     // generate/WizardEmptyState.jsx) surfaces here.
     // The first screen's one way to the form (SITE-PAGE CREATE FIRST 6, the owner's word of 2026-12-09: the two
     // mode buttons became one; the form's own switch chooses Basic or Advanced).
-    expect(await screen.findByRole('button', { name: 'Open the form' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Designer mode' })).toBeTruthy();
   });
 });
