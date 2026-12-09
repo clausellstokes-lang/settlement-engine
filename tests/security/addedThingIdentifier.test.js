@@ -19,6 +19,7 @@ import { findFaction, findInstitution, findNpc } from '../../src/domain/events/m
 import { atRestDossier } from '../../src/lib/gallery.js';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { factionIdFromName } from '../../src/lib/entities.js';
+import { entityLinksFaction } from '../../src/domain/factionRefs.js';
 import { renormalizeFactionPower } from '../../src/generators/power/renormalizeFactionPower.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
@@ -151,6 +152,25 @@ describe('7d (i): a thing an owner adds takes an identifier that holds nothing t
       }
     }
     for (const family of FAMILIES) expect(served[family] || 0, `players' rows that print the added ${family}`).toBeGreaterThan(0);
+    expect(bad).toEqual([]);
+  });
+
+  test('a power\'s founder still belongs to its house, which keeps its own identifier: the member list names the founder\'s card', () => {
+    const bad = [];
+    let founders = 0;
+    for (const tier of TIERS) for (const name of TYPED) {
+      const { next, rows, founders: made } = added(BIRTHS[tier], 'ADD_FACTION', name, `evt-${tier}-founder-${TYPED.indexOf(name)}`);
+      const power = rows[0];
+      if (!power) { bad.push(`${tier} #${TYPED.indexOf(name)}: no power`); continue; }
+      for (const founder of made) {
+        founders += 1;
+        if (!(power.memberNpcIds || []).includes(founder.id)) bad.push(`${tier} #${TYPED.indexOf(name)}: the member list does not name the founder`);
+        if (findNpc(next, founder.id) !== founder) bad.push(`${tier} #${TYPED.indexOf(name)}: the founder's identifier does not find the card`);
+        if (!entityLinksFaction(founder, power, powersOf(next))) bad.push(`${tier} #${TYPED.indexOf(name)}: the founder does not belong to the house`);
+        if (findFaction(next, power.id) !== power) bad.push(`${tier} #${TYPED.indexOf(name)}: the house's identifier does not find it`);
+      }
+    }
+    expect(founders).toBeGreaterThan(0);
     expect(bad).toEqual([]);
   });
 

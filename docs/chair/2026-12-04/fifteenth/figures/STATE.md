@@ -44,6 +44,23 @@ fixture drives an add or assign event. A test file is added: the anchor and sove
 `sovereigntyKindPools`, `sovereigntyLightingContract`) hold the same 3 reds at the tip as at the base; the census's estate file
 count reads 4,048 at the base and 4,049 at the tip against its stated 3,996: the owner's signing, named, not re-recorded.
 
+### THE POWER ROW'S ID: EXCEPTED, AND WHY (the chair's ruling on stop (4), 2026-12-09)
+RULED: the power row's own identifier is excepted from form (i) in this unit. `addFaction` mints as it did; the pin is not
+touched. WHY: the players' door does not hand the power row's identifier on (the families it does hand on are the ones (i) is
+for, and they are built); the pin guards a join that once failed in the product, and the readers that recompute a power's
+identifier from its name have not been run against a power born with an ordinal; what is left of the power row's identifier
+rides the stored record, which is the server lane's road (the chair has put it there).
+THE THING NOT DONE, old beside new: the pin `tests/generators/densityLaw.test.js` "THE ID JOINS THE EVENT LAYER'S" holds the
+verb's power and the cadence's power to one identifier (old: both the name's slug, green); with the ordinal it reads the verb's
+`faction.x1` beside the cadence's slug (red).
+NAMED, NOT BUILT: the pin re-aimed to what it protects (a verb-added power and a cadence-born power each resolve by its own
+stored identifier and by its name, the founder of each belongs to its house), with the verb's identifier asserted to hold no part
+of the name; then one line in `addFaction` (`ordinalIdFor` over both rosters). A later seat measures the readers that recompute a
+power's identifier from its name against a power born with an ordinal first.
+- The founder under (i) still belongs to its house, which keeps its own identifier: a fifth arm in the file ("a power's founder
+  still belongs to its house ..."): the member list names the founder's card, each identifier finds its own row, the founder's
+  membership links the house. Green at the tip (a guard: nothing held it before). CONFIRMED.
+
 ### UNIT 7d (ii): NOT STARTED (the seat's context will not carry it; rule 5)
 Nothing of (ii) is built. Toward the successor, by reading on this tip (verify each before leaning on it): the rename writers are
 `src/domain/factionRename.js :: applyFactionRenameToSettlement` (its header ledgers a power's stored identifier as deliberately
@@ -52,11 +69,10 @@ and `src/domain/institutionRename.js :: applyInstitutionRenameToSettlement`. (ii
 the old name a new identifier of the ruled form and moves every reference inside the record with it in the same act. Which
 families (ii) must move, with the measured references, went to the chair by message. `src/domain/display/veilRename.js` keeps
 a share's old address on a rename (fail-closed): that is a value stored at share time; say so to the chair before touching it.
-The power row's own mint waits on the chair's ruling on the pin above; if ruled, it is one line in `addFaction`
-(`ordinalIdFor` over both rosters) and the pin's re-aim.
 
 ### FIGURES 13 STOP 7d (ii) (closed 2026-12-09 01:35 UTC)
-Unit 7d (i) is BUILT for the house, the person and the founder at eca5265c5; the power row's own identifier is held on stop (4).
+Unit 7d (i) is BUILT for the house, the person and the founder at eca5265c5 (the founder's arm added after); the power row's own
+identifier is EXCEPTED by the chair's ruling. (ii) is not started: the seat's context will not carry it.
 Plants used: #178; the next free is #179. The reds alike at the base (`ruinFilterRoster`, the sovereignty census) stay named, not
 chased. Scratch worktree `../base7d` removed; the measure's scratch file was never in the tree.
 
