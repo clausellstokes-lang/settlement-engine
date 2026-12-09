@@ -2,6 +2,136 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 # SITE-PAGE COMPENDIUM: STATE
 
+## SITE-PAGE COMPENDIUM 9
+
+Started at `git rev-parse HEAD` = `efa40e4aa864175b86f2b450d5bbae1e2320c420` (the checkout stood at `92bb14d2a`, an
+ancestor; fast-forwarded, nothing local). The lane's one writer from 2026-12-09 01:56 UTC. BUILDS NOTHING NEW: unit 0
+(the taking away), unit 3 (the join), unit 4 (the pictures out, the close).
+
+### UNIT 0, THE TAKING AWAY (the chair's seating prompt; the rule of T-53)
+
+Builds: base `be48e037e` beside the tip `efa40e4aa` (whose product is `d04c00023`'s, STATE alone after it), each built
+by `rebuild-guard/tools/proofPages.mjs build`, each `e2e/` served as its `serve` does on a fixed port (tip 4301, base
+4302). THE MASK OFF: the tip's own build served on a third port (4303) by the same server, which adds to every HTML
+response, as the last child of `head`, ONE rule and nothing else:
+`.page-wash main#main-content::before{-webkit-mask:none !important;mask:none !important}`. Read in the page at 1440
+on both pages: `getComputedStyle(main#main-content, '::before')` mask `none` on 4303 (on 4301 the `url("data:image/svg+xml...")`
+mask), content `""`, background 251,245,230, main's height equal on both (Institutions 14,749, operations 7,168).
+A CONTROL, the tip as it is (4301), sat in the same sitting as a third target. The three turned about (mask off, base,
+tip; Institutions then operations), `tools/scrollPasses.mjs --width 1440 --runs 10`, 02:02 to 02:27 UTC. This
+container is slower than COMPENDIUM 8's (the base's raster about 19.5 ms a frame against 14.1): only the sides of one
+sitting are compared. BOTH LISTS OF TEN (and the control's):
+| Reading | Tip, mask off, ten runs | Base, ten runs | Means; difference; 2 SE | Verdict |
+|---|---|---|---|---|
+| Institutions @1440 raster ms a frame | 19.227 18.705 19.162 18.72 19.535 18.511 19.248 18.341 18.106 19.858 | 19.77 19.734 20.139 19.712 19.67 19.413 19.31 19.108 19.03 20.404 | 18.941 / 19.629; -0.688; 0.444 | NO DIFFERENCE (lower) |
+| Institutions @1440 dropped (of 1,407 / 1,800) | 86 81 94 65 100 72 128 62 46 136 | 319 350 429 364 358 331 318 280 286 471 | 87.0 / 350.6; -263.6; 42.08 | no difference (fewer) |
+| operations @1440 raster ms a frame | 18.795 20.212 18.84 18.681 17.707 17.689 18.332 18.28 17.56 18.787 | 18.98 19.526 19.453 19.484 20.186 18.603 18.109 18.65 19.375 19.765 | 18.488 / 19.213; -0.725; 0.631 | NO DIFFERENCE (lower) |
+| operations @1440 dropped (of 648 / 489) | 22 48 30 23 10 11 11 13 8 20 | 27 34 36 38 31 20 13 19 34 32 | 19.6 / 28.4; -8.8; 9.383 | no difference (as a share 0.0302 / 0.0581) |
+THE CONTROL (the tip, mask on) against the same base, same sitting: Institutions raster 24.15 24.042 23.798 23.202 23.307 23.139 22.931 23.914 23.775 23.945 (mean 23.620;
++3.991 against 2 SE 0.387: REAL, reproduced); dropped 112 122 131 82 83 81 72 85 102 130 (fewer than the base);
+operations raster 23.339 23.328 24.137 24.502 24.859 23.938 23.273 25.225 24.013 23.165 (23.978; +4.765 against 0.600:
+REAL, reproduced); dropped 35 34 48 36 52 38 23 68 43 33 (41.0 / 28.4; +12.6 against 9.52: REAL as a count, as a share
+0.0633 / 0.0581 no difference). The mask taken away, the raster falls to the base's or under it on both pages: (2),
+the paper not drawn, was not needed and not run. (Judged by `judge.mjs` in the seat's scratch: the chair's rule, a
+mean above the base's by more than twice the standard error of the difference, n 10 a side.)
+
+THE SCROLL FINDING AT 1440 IS THE GROUND'S (the paper's mask), PROVED BY TAKING IT AWAY; IT MOVES TO THE GROUND'S LANE
+AND HOLDS THE RELEASE, NOT THIS LANE'S JOINING.
+(The rows were sent to the chair by message at 02:28 UTC.)
+
+### UNIT 3, THE JOIN: MERGED `e4aaf5b5120cf82c7fdcf858964f4cb07a727dcd`
+
+The join `lane/fourth-join-2026-12-06` at `cdd43784ba505aab9a3b9dbe4c02002aa6e83abd` (its tip at the fetch, 02:28 UTC;
+the sha the chair named). `git merge-tree --write-tree --name-only` BEFORE the merge named THE SAME THREE CONFLICTS
+RESUME PLAN 8 names (`src/components/CompendiumPanel.jsx`, `src/config/pageBackgrounds.js`,
+`tests/design/siteGrammarSheet.test.js`) and auto-merged `tests/components/phoneChromeFloor.census.test.js`; 99 files
+in all. Each settled keeping both sides' entries:
+| File | Settled |
+|---|---|
+| `src/components/CompendiumPanel.jsx` | the lane's front page (the hub grid on the paper, no card) with the join's door condition at the panel's custom count, `customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount}` (the chair's ruling (D)) |
+| `src/config/pageBackgrounds.js` | `WASH_NAMES` = the join's six and `compendium`; `VIEW_GROUNDS` = the join's four reading pages and the Compendium's `pages` (hub, section, entry) |
+| `tests/design/siteGrammarSheet.test.js` | both own-rules arms, `compendiumPage.css` and `guidePage.css` |
+The merge's tree differs from merge-tree's own only in those three files (lint-staged changed nothing).
+THE RECIPE'S STEP 9: `node scripts/generate-wash-outlines.mjs` rewrote no byte (the five outlines are seeded by name);
+`--check` exit 0.
+
+THE GATES ON THE MERGE (dist rebuilt on the merge first; `sh scripts/gate-tail.sh npx vitest run <43 files by name>`):
+the lane's fifteen arms (RESUME PLAN 8's list), every test that reads a conflicted file (28 more: the doors' arms
+`doorsCuresCompendiumCount`, `underDevelopmentDoors`, `doorMounts.walker`, `doorSites.walker` among them),
+`tests/store/customContentReaders.walker.test.js` and `tests/components/phoneChromeFloor.census.test.js`. 41 files
+green, 863 tests; 2 files red, 5 tests. No test file added: the anchor and sovereignty walkers not owed.
+| Red on the merge | On the join's tip `cdd43784ba` | On the lane's tip `efa40e4aa` | Whose |
+|---|---|---|---|
+| `dossierProseManifest.test.js`, three arms (DRIFT ARM, FOUR SEEDS, MIXED-POOL AUDIENCE) | red alike | red alike | not this lane's: named, not chased |
+| `phoneChromeFloor.census` "each surface matches its registry row": 23 rows (`/create` floored 624 -> 625 ... `/refunds` files 5 -> 3) | red, THE SAME 23 ROWS (diffed: equal) | red, 14 of them | the join's (its reading pages and the other lanes): named, not chased; no `/compendium` row moves |
+| `phoneChromeFloor.census` "the walk is live": the sizes judged 1995 against its floor of 2000 | GREEN (2005) | GREEN (2010) | THE MERGE'S SUM, listed for the owner (below); re-recorded nothing |
+THE ANTI-VACUITY FLOOR, measured (chrome + prose + bare + ruled, read by a line added in scratch worktrees only, each
+restored): `be48e037e` 2020 (1434 + 472 + 109 + 5); the lane's tip 2010 (1427 + 469 + 109 + 5); the join's tip 2005
+(1421 + 470 + 109 + 5); THE MERGE 1995 (1414 + 467 + 109 + 5). Both lanes cured sub-floor sizes (the lane ten, the
+join fifteen against `be48e037e`); together they fall under the floor the census sets "never relaxed". The census is a
+pin of exact figures and floors: not re-recorded; it stays red and goes to the owner. Not a STOP of this lane: the
+lane's own arms are green, and the census is the shared list.
+
+### UNIT 4: THE PICTURES OUT `b5e5e962e`
+
+The 60 pictures and their README (`pictures/`: entry 14, front 10, inst 12, section 2, wave6 22; 61 files by explicit
+paths) taken out in a commit of their own. History keeps them (`5361f4f1c`, `f15880bbb`, `06d8a3298`, `e5e46c4e3` and
+the earlier commits this STATE names). Nothing in `src`, `tests`, `scripts` or `e2e` named them.
+
+### FOR THE OWNER (in his terms)
+
+WAVE 6, OLD BESIDE NEW (the rows of the wave-6 pictures; old = the site today, new = this lane):
+| Page | Today | With this lane |
+|---|---|---|
+| The front page `/compendium` | the search and the twelve painted tiles in a white card | the same search and tiles straight on the washed paper, the painting faded at the edges |
+| Tiers & Routes | the tiers, trade routes and threats each in its own ink, on the card | the rows in the grammar on the paper, one colour for the tiers |
+| Institutions | a wall of cards, the class word on each | names under eleven class headings, a count beside each class link, each institution's size on its row, its text opening under its name |
+| An entry (`/compendium/tier-village`, `arch-arcane-academy`) | the section page opened at the entry, in the card | the same page landed on the entry's row, on the paper; the path line ends with the section and the entry ("Powers / Arcane Academy") |
+| The other nine sections (Economy, Powers, Magic & Religion, Stress, Calamity, Neighbours, Operations, Living World, A to Z) | the body in a white card with a border | the body unchanged, on the paper; the shared frame (Back, the path line "Compendium / <section>", the title, a plain search field); plain text in the warm brown ink and the serif; the A to Z links lose the browser blue |
+| The custom content page | today's | today's (not touched) |
+THE DEBT'S OWNER LINE: on the eight Compendium sections not yet rebuilt, small gold and grey labels that were already
+faint read a little fainter until each section's rebuild re-sets them.
+THE PRINT'S LINE: printed (background graphics off) the pages print the same or fewer pages, Institutions 13 -> 10
+(desk) and 29 -> 15 (phone); TWO PAGES PRINT ONE PAGE MORE AT THE PHONE WIDTH, Tiers & Routes and the entry
+tier-village (2 -> 3), the grammar's type being larger. No print rule holds the count.
+THE SCROLL: on the two long working pages at desk width the paper costs about 4 ms more drawing a frame under the
+fourfold slowed processor; taken away, the paper's soft edge (its mask) is the cause; it is the ground's lane's to
+cure, and it holds the release.
+FIGURES THAT MOVED (each a ceiling that fell, or a count; base = `ea155aa2ad`, the lane's tip, the join's tip, the merge):
+| Figure | Base | Lane's tip | Join's tip | Merge |
+|---|---|---|---|---|
+| raw colour literals (`rawColorLiteral` BUDGET, exact) | 1193 | 1166 | 1193 | 1166 (green: the lane's -27; the join moved none) |
+| phone floor `/compendium` floored lines (census row) | 203 | 193 | 203 | 193 (no drift on the merge) |
+| the census's sizes judged (anti-vacuity floor 2000) | 2020 at `be48e037e` | 2010 | 2005 | 1995 (RED, below) |
+| the Compendium's entries (`compendiumEntryCensus`) | 556 | 556 | | 556 (green) |
+| the pages' printed lines (COMPENDIUM 7 (i)) | | a section prints its word as the path line's last item ("ECONOMY"); an entry its section and its own word ("POWERS", "ARCANE ACADEMY"); no line removed | | unchanged by the merge |
+
+### FOR THE OWNER'S SIGNING
+
+1. THE PHONE CENSUS'S ANTI-VACUITY FLOOR: `tests/components/phoneChromeFloor.census.test.js` "the walk is live" holds
+   the sizes judged at 2000 or more; the merge reads 1995 (the lane's ten cured sizes and the join's fifteen together).
+   Old 2000, new (if signed) 1995 or lower; the test that holds it is that arm. Re-recorded nothing.
+2. The census's 23 drifted rows are the join's (red alike on its tip), not this lane's to sign.
+3. THE SCROLL FINDING AT 1440 is the ground's lane's (unit 0); it holds the release, not this joining.
+
+### THE READER'S TABLE (whole; the arms whose guarantee this lane re-cast; the merge re-cast none)
+
+Word for word from COMPENDIUM 6 (before = `7550a3613`, after = `102092abb`):
+| Arm | The guarantee before | The guarantee after | What it read before | What it reads now |
+|---|---|---|---|---|
+| The size on the Mill's card | "expect(mill.querySelector('[data-inst-fact=\"Size\"]').textContent).toBe('Size: Village')" | "the eye reads the size word, and the row's spoken label carries \"Size\" and the size (\"Size Village\")": the row's text outside `.sr-only` is "Village", its whole text "Size Village" | the fold's field line's text | the row's `.cx-fact` span: its seen text and its spoken text |
+| COMPENDIUM-INSTITUTIONS-2 a2 | "the description's size is at least every fact line's (desktop here; the phone floor lifts the description to 14 px there)" | "the description's size is at least every fact line's, at every width", the description `.cx-body p` against the fold's fact line `.cx-facts dd` and the row's fact `.cx-fact` | an inline style on the element (`style.fontSize`); the description over 20 characters | the page's own stylesheet `src/styles/compendiumPage.css`: each selector's `font-size` at rest and under each `@media` that restates one (none does today: 16 / 16 / 16 px at rest), tokens resolved from the sheet under `src/styles` that declares them, no number typed; the description over 20 characters kept |
+
+### RESUME PLAN 9 (a successor starts here; supersedes RESUME PLAN 8)
+
+The lane is CLOSED. Nothing is owed by a builder. What waits: the owner's word on the census's floor (above); the
+ground's lane's cure of the mask's raster, then the long pages re-read at 1440 (`tools/scrollPasses.mjs`, ten runs a
+side, the tip beside its base) before the release; the pull request's merge, which is the owner's.
+
+SITE-PAGE COMPENDIUM FOUR PAGES BUILT b5e5e962e (the lane's tree; this STATE on it); NINE SECTIONS ON THE FRAME (debt counted)
+THE SCROLL FINDING AT 1440 IS THE GROUND'S (the paper's mask), PROVED BY TAKING IT AWAY; IT MOVES TO THE GROUND'S LANE
+AND HOLDS THE RELEASE, NOT THIS LANE'S JOINING.
+
 ## SITE-PAGE COMPENDIUM 8
 
 Started at `git rev-parse HEAD` = `caa3ab7f7d97fb2721b21c642096fbc9d7b6651d` (the checkout stood at `92bb14d2a`, an
