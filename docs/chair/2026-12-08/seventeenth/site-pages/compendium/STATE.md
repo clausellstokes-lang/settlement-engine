@@ -2,6 +2,174 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 # SITE-PAGE COMPENDIUM: STATE
 
+## SITE-PAGE COMPENDIUM 8
+
+Started at `git rev-parse HEAD` = `caa3ab7f7d97fb2721b21c642096fbc9d7b6651d` (the checkout stood at `92bb14d2a`, an
+ancestor; fast-forwarded, nothing local). The lane's one writer from 2026-12-09 00:41 UTC.
+
+### THE CHAIR'S RULING ON COMPENDIUM 7'S STOP (the seating prompt, recorded word for word)
+
+"RULED ON YOUR PREDECESSOR'S STOP (the contrast rows of the re-cast proof; record it in STATE word for word): ACCEPTED
+AS A DEBT OF EACH SECTION'S OWN REBUILD, COUNTED, AND IT DOES NOT HOLD THIS LANE. On the eight sections not yet
+rebuilt, 360 small labels and notes stand under 4.5 to 1 on the paper; every one was already under 4.5 on today's card,
+in the bodies' own colours, and the paper takes each about a tenth lower (2.33 to 2.12; 3.57 to 3.25). The lane neither
+cured nor caused them: the cure of each is its section's rebuild, which re-sets the size and the ink of those very
+lines (the type floor and one meaning for a hue). Putting today's card back under those bodies would keep a box the
+owner has asked to see gone. SO: (a) the proof's sentence gains one clause: \"A TEXT THAT WAS UNDER 4.5 TO 1 ON TODAY'S
+CARD MAY STAND ON THE PAPER UNTIL ITS SECTION IS REBUILT; NO TEXT THAT PASSED ON TODAY'S CARD FAILS ON THE PAPER.\"
+`tools/bodyProof.mjs` holds the second half as its STOP (a text at or above 4.5 at the base and under it at the tip),
+and LISTS the first; plant one of each to show the tool tells them apart. (b) In STATE a table THE DEBT, by section:
+the count of texts under 4.5 at the tip, the lowest ratio, base beside tip. It is the bar of each section's rebuild: a
+section is not called rebuilt while one text of it stands under 4.5 on its ground. (c) One line for the joiner and one
+for the owner in a person's words (on the eight sections not yet rebuilt, small gold and grey labels that were already
+faint read a little fainter until each section's rebuild re-sets them)."
+
+### THE PAPER UNDER THE BODIES: 251,245,230 (the token) IS TRUE; 247,240,228 WAS A GROUND OF THE FRAME'S OWN
+
+CONFIRMED by execution. COMPENDIUM 7's tool composed each text's ground from the `background-color` of the element and
+its ancestors only. Up that chain the first opaque colour is the painted wrapper's own, `#f7f0e4` = 247,240,228
+(`src/index.css:168`, the wrapper `.page-painted.parchment-bg` that the wash paints over). The paper is not an element's
+background but `main#main-content::before` (`src/styles/siteWash.css`, section 2: flat page tone, opaque over the
+sheet's core, dissolving outside it), `background-color: rgb(251, 245, 230)` = `--sem-page-bg` #FBF5E6, which covers the
+wrapper. Neither a reading through the veil nor a body on the dissolving part: the tool missed a pseudo-element.
+THE PIXELS SAY THE SAME: `site-ground/tools/offPaper.mjs` on the tip (the content root hidden, every pixel under every
+text line box, control and picture read screen by screen) reads 0 pixels off the paper (each channel within 2 of
+251,245,230) on all 28 rows: the four rebuilt pages, the nine sections and the fixed entry `arch-merchant-republic`, at
+1440 and 390, every box measured (economy 108 / 151, operations 880 / 914, a-z 710 / 710, institutions 963 / 970...).
+NO TEXT STANDS ON THE DISSOLVING PART: no STOP row for the chair. THE PLANT BITES (economy): the body moved 200 px left
+at 1440, 49,095 px off in 51 boxes; the paper taken away (`main::before` transparent), 579,093 px in 108 of 108 boxes
+at 1440 and 2,964 px in 5 boxes at 390.
+THE TOOL CURED (`d04c00023`): an ancestor's drawn `::before` is composed over that ancestor's own ground. With it the
+ratios on the paper rise a little: 2.33 -> 2.20 (not 2.12), 3.57 -> 3.39 (not 3.25). The counts do not move.
+
+### (a) THE RULE IN THE TOOL, PLANTED BOTH WAYS (CONFIRMED by execution, economy@1440, `d04c00023`)
+
+`--plant-base <css>` / `--plant-tip <css>` add a stylesheet on that side once the page rests. The plant
+`[data-compendium-filter-root] * { color: rgb(170,170,170) !important }`:
+| Plant | Verdict | Fell (>= 4.5 -> < 4.5) | Listed (< 4.5 at both) |
+|---|---|---|---|
+| none | holds | 0 | 27 (2.33 -> 2.20) |
+| on the tip only | STOP "40 text(s) at or above 4.5 at the base fall under it at the tip (the lowest 2.14:1)" | 40 | 27 |
+| on both sides | holds | 0 | 67 (2.25 -> 2.14) |
+THE WHOLE RE-PROOF on the tool's 48 rows (nine sections, fifteen entries, 1440 and 390): no text fell on any row (0).
+STOP rows: only the Tiers family's four entries (`tier-village`, `tier-city`, `threat-active-frontier`,
+`route-crossroads`, both widths), whose body is the rebuilt Tiers page (169 elements differ by the rebuild, as
+COMPENDIUM 7 read them): outside "not yet rebuilt", not a STOP of this rule.
+
+### (b) THE DEBT (the bar of each section's rebuild; texts under 4.5 to 1 on the paper, each under 4.5 on today's card)
+
+| Section | Texts under 4.5 at the tip | Lowest ratio, base (the card) -> tip (the paper) | What they are |
+|---|---|---|---|
+| Economy | 27 | 2.33 -> 2.20 | gold 201,162,76 at 11 px bold ("Subsistence") |
+| Powers | 33 | 3.57 -> 3.39 | grey 156,128,104 at 10 px (30) and 11 px (3) |
+| Magic & Religion | 13 | 2.33 -> 2.20 | gold at 11 px (12), grey at 11 px (1) |
+| Stress | 40 | 2.33 -> 2.20 | gold at 11 px (25), grey at 11 px (15) |
+| Calamity | 5 | 3.57 -> 3.39 | grey at 11 px ("flood"...) |
+| Operations | 4 | 3.57 -> 3.39 | grey at 16 px (2, the "·"), 11 px (1), 10 px (1) |
+| The Living World | 11 | 3.57 -> 3.39 | grey at 10 px (9) and 11 px (2) |
+| A to Z | 227 | 3.57 -> 3.39 | grey at 10 px, each entry's section word ("Operation") |
+| Neighbours | 0 | (lowest of all 5.61 at the base) | none |
+| THE EIGHT | 360 | | the same at 1440 and 390; each entry as its section |
+A section is not called rebuilt while one text of it stands under 4.5 on its ground.
+
+### (c) TWO LINES
+
+FOR THE JOINER: the lane leaves 360 texts under 4.5 to 1 on eight unrebuilt Compendium sections, every one under 4.5
+before the lane (the debt table above); none that passed before fails now (`bodyProof.mjs`, 0 fell on 48 rows).
+FOR THE OWNER: on the eight Compendium sections not yet rebuilt, small gold and grey labels that were already faint
+read a little fainter until each section's rebuild re-sets them.
+
+### (2) UNIT 2, THE PROOFS ON THE TIP (base `be48e037e` beside tip `d04c00023`, whose product is `7550a3613`'s)
+
+Both built by `rebuild-guard/tools/proofPages.mjs build` (`--tree ../base`, `--tree .`), each `e2e/` build served as
+`proofPages.mjs` serves it (a file, `.html`, `index.html`, else the root `index.html`), tip on one port, base on another.
+
+OFF THE PAPER: 0 on all 28 rows, plant red at both widths (the section above). The nine sections are LISTED by their
+debt, not cured.
+
+THE PRINT (`site-ground/tools/printMeasure.mjs`, base beside tip; the default print, background graphics off, is the
+measure; with background graphics on, the share of main's pixels that are ground, not plain):
+| Page | 1440: PDF pages base -> tip | 390: PDF pages | ground share with graphics, 1440 | 390 |
+|---|---|---|---|---|
+| Front page | 2 -> 2 | 2 -> 2 | 0.878 -> 0.186 | 0.754 -> 0.350 |
+| Tiers & Routes | 2 -> 2 | 2 -> 3 | 0.811 -> 0.001 | 0.792 -> 0.026 |
+| Institutions | 13 -> 10 | 29 -> 15 | 0.810 -> 0.0002 | 1.000 -> 0.005 |
+| /compendium/tier-village | 2 -> 2 | 2 -> 3 | 0.744 -> 0.017 | 0.770 -> 0.036 |
+The print with graphics differs from the base on every page (far less ground printed: the veil and the card are gone,
+the front page keeps its tiles' paintings); figures said, no print rule added. Tiers and tier-village print one page
+more at the phone width (the grammar's type is larger); said, not a STOP (no rule holds the page count).
+
+THE SCROLL, THREE RUNS, ONE SITTING A WIDTH (`tools/scrollPasses.mjs --runs 3`, 14 targets turning about; 1440 from
+00:51 to 00:59 UTC, 390 to 01:15 UTC). Dropped / frames each run; raster ms a frame, the mean of three. A page passes
+when the tip's worst share is at most twice the reference's worst AND its raster time a frame at most a quarter above;
+where one dropped frame alone exceeds the bar, when its worst run dropped at most one, its middle run none and its
+raster at most a quarter above. References: a base page under two screens is held against base /terms and /pricing.
+| Page @ width (screens base -> tip) | Tip runs | Reference runs | Raster tip / ref | Verdict |
+|---|---|---|---|---|
+| front page @1440 (1.16 -> 1.38) | 0/39 0/39 0/39 | /terms 1/324 1/324 3/324; /pricing 3/270 2/270 1/270 | 16.22 / 14.78 (x1.10), 13.76 (x1.18) | passes |
+| Tiers @1440 (1.70 -> 3.21) | 2/204 1/204 0/204 | /terms, /pricing as above | 14.31 / 14.78, 13.76 (x1.04) | passes |
+| tier-village @1440 (1.70 -> 3.21) | 0/204 1/204 0/204 | /terms, /pricing | 14.08 / 14.78, 13.76 | passes |
+| Institutions @1440 (18.98 -> 16.57) | 11/1407 72/1407 21/1407 | own base 60/1800 75/1800 89/1800 | 17.95 / 13.33 (x1.35) | FAILS THREE RUNS (raster) |
+| operations @1440 (6.40 -> 8.14) | 8/648 9/648 7/648 | own base 5/489 4/489 8/489 | 17.45 / 13.37 (x1.31) | FAILS THREE RUNS (raster) |
+| living-world @1440 (3.43 -> 4.15) | 0/288 1/288 1/288 | own base 1/222 x3 | 14.23 / 13.73 (x1.04) | passes |
+| front page @390 (1.58 -> 2.07) | 0/93 0/93 1/93 | /terms 2/465 0 0; /pricing 4/507 2 2 | 0.55 / 1.37, 4.37 | passes (one frame; middle run 0) |
+| Tiers @390 (2.83 -> 4.14) | 0/270 1/270 0/270 | own base 0/159 x3 | 0.66 / 3.95 | passes if "middle" is the median run (0); the second run in order dropped 1: ten runs ordered |
+| tier-village @390 (2.83 -> 4.16) | 0/270 x3 | own base 0/159 x3 | 0.31 / 4.35 | passes |
+| Institutions @390 (95.28 -> 18.01) | 12/1440 12/1440 8/1440 | own base 144/6888 199/6888 50/6888 | 1.86 / 4.31 | passes |
+| operations @390 (25.22 -> 24.46) | 2/1983 3/1983 4/1983 | own base 3/2049 1/2049 1/2049 | 1.76 / 3.97 | passes (0.0020 against 2 x 0.0015) |
+| living-world @390 (12.53 -> 11.66) | 2/903 1/903 2/903 | own base 2/978 1/978 0/978 | 1.87 / 4.19 | passes |
+
+THE TEN-RUN SITTINGS (the chair's rule: a REAL FINDING when the page's mean exceeds the reference's by more than twice
+the standard error of the difference, the square root of the sum of each side's variance over ten; the tip and its
+own base turning about; 1440 from 01:16 to 01:32 UTC, 390 to 01:34 UTC). BOTH LISTS OF TEN:
+| Reading | Tip, ten runs | Base, ten runs | Means; difference; 2 SE | Verdict |
+|---|---|---|---|---|
+| Institutions @1440 raster ms a frame | 17.674 17.844 17.915 17.835 18.999 18.736 19.021 20.31 18.303 18.531 | 13.701 13.988 14.134 13.891 14.675 14.223 14.6 13.97 13.813 14.413 | 18.517 / 14.141; +4.376; 0.549 | REAL FINDING |
+| Institutions @1440 dropped (of 1,407 / 1,800) | 19 14 24 18 34 45 44 73 33 35 | 80 70 121 90 134 94 154 84 73 133 | 33.9 / 103.3; -69.4; 21.745 | no difference (fewer) |
+| operations @1440 raster ms a frame | 17.658 17.513 17.846 19.063 18.314 17.95 18.863 17.427 17.547 18.403 | 14.284 12.965 13.722 13.994 13.76 12.605 13.423 13.512 14.396 14.46 | 18.058 / 13.712; +4.346; 0.532 | REAL FINDING |
+| operations @1440 dropped (of 648 / 489) | 7 14 9 11 12 7 16 7 7 10 | 5 2 3 3 5 1 1 4 7 8 | 10.0 / 3.9; +6.1; 2.538 | REAL FINDING (as a share 0.0154 / 0.0080) |
+| Tiers @390 raster ms a frame | 0.776 0.77 0.746 0.845 0.759 0.69 0.78 0.65 0.778 0.681 | 4.55 4.555 3.843 3.885 4.166 3.715 3.862 4.501 3.9 4.291 | 0.748 / 4.127 | no difference (lower) |
+| Tiers @390 dropped (of 270 / 159) | 0 0 0 0 0 1 0 0 0 1 | 0 0 0 0 0 1 0 1 0 1 | 0.2 / 0.3; -0.1; 0.406 | no difference |
+THE FINDING, READ: at 1440 the paper costs about 4.4 ms more raster a frame on the two long working pages (Institutions,
+operations; about three tenths above the base) under the four-times slowed processor; the phone is lighter than the
+base on every page (the card's shadowed box gone). By the ruling it holds the lane's JOINING, not the building: the
+chair's. Not cured, nothing loosened. Not this lane's to judge the cause; a likely place to look (a guess, not
+measured): the paper `main::before` is the page's full height with its dissolving mask, re-rastered as tiles scroll.
+
+THE LANE'S ARMS BY NAME, at the tip `d04c00023`, each through `sh scripts/gate-tail.sh` to its own file, all exit 0:
+`tests/ui/compendiumGrammar.test.jsx` 18; `tests/design/compendiumHubPhone.test.jsx` 1;
+`tests/design/compendiumTierWord.test.jsx` 3; `tests/ui/compendiumPanel.smoke.test.jsx` 8;
+`tests/design/siteGrammarSheet.test.js` 15; `tests/lint/rawColorLiteral.test.js` 18; `tests/components/washWrapper.test.jsx`
+12; `tests/config/viewGrounds.test.js` 42; `tests/config/pageBackgrounds.test.js` 13;
+`tests/build/pageBackgroundsAssets.test.js` 14; `tests/build/washOutlines.test.js` 8; `tests/design/contrast.test.js` 78;
+`tests/lint/pageClashCensus.walker.test.js` 4; `tests/ui/compendiumEntryCensus.test.jsx` 2 (556 entries);
+`tests/ui/compendiumInstitutionsPage.test.jsx` 5. The push of `d04c00023` passed its hook's three gates.
+
+### RESUME PLAN 8 (a successor starts here; supersedes RESUME PLAN 7)
+
+1. Set up as RESUME PLAN 6 point 1 (`npm ci`; `git worktree add --detach ../base be48e037e`, `node_modules` symlinked;
+   both built by `proofPages.mjs build --tree <t> --work <dir>`; each `<dir>/e2e` served as `proofPages.mjs` serves it,
+   a small server of its `serve` function on a fixed port). Unit 2 is DONE above; its tables stand unless the tip's
+   product changes. The scroll's real finding at 1440 waits on the chair's word; it does not hold the building.
+2. UNIT 3, THE JOIN: `git fetch origin lane/fourth-join-2026-12-06`; its tip was `4945e44954647be866e0e7238b57006b961229eb`
+   at 2026-12-09 00:50 UTC (read by ancestry of that sha; a later tip holds it). `git merge-tree --write-tree --name-only
+   HEAD FETCH_HEAD` names THREE CONFLICTS: `src/components/CompendiumPanel.jsx`, `src/config/pageBackgrounds.js`,
+   `tests/design/siteGrammarSheet.test.js` (and auto-merges `tests/components/phoneChromeFloor.census.test.js`). Settle
+   each keeping both sides' entries; in CompendiumPanel the chair's ruling (D): keep the doors' condition at the panel's
+   custom count (the doors' cures merged into the join at `d31c879a84`); the doors' arms by name with
+   `customContentReaders.walker.test.js` (find its path). Then the recipe's step 9 (the shared lists of outlines and grounds: keep
+   every lane's entries, `node scripts/generate-wash-outlines.mjs` then `--check` OK). Then the gates by name: the
+   lane's arms (the list under "THE LANE'S ARMS" above), every test reading a conflicted file, the anchor and
+   sovereignty walkers if a test file is added. Say the join's sha merged.
+3. UNIT 4: the pictures out in their own commit (`pictures/`: 60 pictures, entry 14, front 10, inst 12, section 2,
+   wave6 22 (`e5e46c4e3`, with the chair), and the README; by explicit paths); STATE FOR THE OWNER (wave 6 rows old beside new; the figures
+   that moved: raw colour 1178 -> 1166, the phone floor /compendium 199 -> 193, the printed lines added (COMPENDIUM 7
+   (i)); THE DEBT's owner line); the reader's table whole; close `SITE-PAGE COMPENDIUM FOUR PAGES BUILT <sha>; NINE
+   SECTIONS ON THE FRAME (debt counted)`.
+
+SITE-PAGE COMPENDIUM 8 STOP <3, the join: not begun> (unit 2 done; the seat's own context estimate would not carry
+the join's three conflicts, step 9 and the gates with room for STATE)
+
 ## SITE-PAGE COMPENDIUM 7
 
 Started at `git rev-parse HEAD` = `b1eaa268916c6b742bbe9037af1b8db2a8199991` (the checkout stood at `92bb14d2a`, an
