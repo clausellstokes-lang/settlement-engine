@@ -1,0 +1,186 @@
+[
+ {
+  "id": "H1",
+  "arm": "HallGrammar (a) one reading sheet",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": "<div className=\"sg-sheet sg-sheet--reading\">",
+  "new": "<div className=\"sg-sheet\">",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "H2",
+  "arm": "HallGrammar (b) the head: kicker",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": "<div className=\"sg-kicker\">By invitation",
+  "new": "<div className=\"sg-kick\">By invitation",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "H3",
+  "arm": "HallGrammar (c) no style of its own",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": "<p className=\"sg-deck\">",
+  "new": "<p className=\"sg-deck\" style={{ fontSize: 13 }}>",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "H4",
+  "arm": "HallGrammar (d) sign-in returns to the Hall",
+  "file": "src/components/founders/RequestChairLetter.jsx",
+  "old": "encodeURIComponent('/founders')",
+  "new": "encodeURIComponent('/first-hundred')",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "H4b",
+  "arm": "HallGrammar (d) Read the roll navigates",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": "onNavigate('first-hundred'); } }}",
+  "new": "onNavigate('founders'); } }}",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "H5",
+  "arm": "HallGrammar (e) numbered clauses",
+  "file": "src/components/founders/HallCovenant.jsx",
+  "old": "<div className=\"sg-prose sg-clauses\">",
+  "new": "<div className=\"sg-prose\">",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "H6",
+  "arm": "HallGrammar (f) each row's control the drawer's",
+  "file": "src/components/founders/ChairPlate.jsx",
+  "old": "onClick={() => onOpen && onOpen(chair)}",
+  "new": "onClick={() => {}}",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "H7",
+  "arm": "HallGrammar (g) no answer, no count",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": "{answered && <HallCounter count={count} />}",
+  "new": "{<HallCounter count={count} />}",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "H8",
+  "arm": "HallGrammar (g) anchored negative: no empty line without an answer (l.179)",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": ") : answered ? (",
+  "new": ") : true ? (",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "H9",
+  "arm": "HallGrammar (f) anchored negative: no 'The roll, as a table' (l.168)",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": "            <ul className=\"sg-roll\">\n              {roll.map((chair) => (\n                <ChairPlate key={chair.chair} chair={chair} onOpen={setOpenChair} />\n              ))}\n            </ul>\n          ) : answered ? (",
+  "new": "            <><ul className=\"sg-roll\">\n              {roll.map((chair) => (\n                <ChairPlate key={chair.chair} chair={chair} onOpen={setOpenChair} />\n              ))}\n            </ul><div className=\"sg-prose\"><p>The roll, as a table</p></div></>\n          ) : answered ? (",
+  "test": "tests/design/foundersHallGrammar.test.jsx"
+ },
+ {
+  "id": "HP1",
+  "arm": "HallPage re-cast: the roll is ul.sg-roll",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": "            <ul className=\"sg-roll\">\n",
+  "new": "            <ul className=\"sg-roll sg-x\">\n",
+  "test": "tests/components/foundersHallPage.test.jsx"
+ },
+ {
+  "id": "HP2",
+  "arm": "HallPage re-cast: no table rows",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": "{answered && <HallCounter count={count} />}",
+  "new": "{answered && <HallCounter count={count} />}<table><tbody><tr><td>Seat I</td></tr></tbody></table>",
+  "test": "tests/components/foundersHallPage.test.jsx"
+ },
+ {
+  "id": "HP3",
+  "arm": "HallPage re-cast: five rows, each with its seat",
+  "file": "src/components/founders/FoundersHallPage.jsx",
+  "old": "{roll.map((chair) => (",
+  "new": "{roll.slice(1).map((chair) => (",
+  "test": "tests/components/foundersHallPage.test.jsx"
+ },
+ {
+  "id": "SG1",
+  "arm": "sheet: foundersHall.css breaks no law (a shadow)",
+  "file": "src/styles/foundersHall.css",
+  "old": ".sg.sg-hall .sg-sheet { background: var(--sem-page-bg); }",
+  "new": ".sg.sg-hall .sg-sheet { background: var(--sem-page-bg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }",
+  "test": "tests/design/siteGrammarSheet.test.js"
+ },
+ {
+  "id": "SG2",
+  "arm": "sheet: every rule under .sg.sg-hall",
+  "file": "src/styles/foundersHall.css",
+  "old": ".sg.sg-hall .sg-hall-name { color: var(--oc-ink-strong); }",
+  "new": ".sg-hall-name { color: var(--oc-ink-strong); }",
+  "test": "tests/design/siteGrammarSheet.test.js"
+ },
+ {
+  "id": "SG3",
+  "arm": "sheet: the paper is the page tone, flat",
+  "file": "src/styles/foundersHall.css",
+  "old": ".sg.sg-hall .sg-sheet { background: var(--sem-page-bg); }",
+  "new": ".sg.sg-hall .sg-sheet { background: var(--oc-ink-strong); }",
+  "test": "tests/design/siteGrammarSheet.test.js"
+ },
+ {
+  "id": "F1",
+  "arm": "FirstHundred (a) one reading sheet",
+  "file": "src/components/founders/FirstHundredPage.jsx",
+  "old": "<div className=\"sg-sheet sg-sheet--reading\">",
+  "new": "<div className=\"sg-sheet\">",
+  "test": "tests/design/firstHundredGrammar.test.jsx"
+ },
+ {
+  "id": "F2",
+  "arm": "FirstHundred (b) the head: kicker",
+  "file": "src/components/founders/FirstHundredPage.jsx",
+  "old": "<div className=\"sg-kicker\">The First Hundred</div>",
+  "new": "<div className=\"sg-kick\">The First Hundred</div>",
+  "test": "tests/design/firstHundredGrammar.test.jsx"
+ },
+ {
+  "id": "F3",
+  "arm": "FirstHundred (c) no style of its own",
+  "file": "src/components/founders/FirstHundredPage.jsx",
+  "old": "<p className=\"sg-deck\">",
+  "new": "<p className=\"sg-deck\" style={{ fontSize: 13 }}>",
+  "test": "tests/design/firstHundredGrammar.test.jsx"
+ },
+ {
+  "id": "F4",
+  "arm": "FirstHundred (d) the Hall's link navigates",
+  "file": "src/components/founders/FirstHundredPage.jsx",
+  "old": "onNavigate('founders'); } }}",
+  "new": "onNavigate('first-hundred'); } }}",
+  "test": "tests/design/firstHundredGrammar.test.jsx"
+ },
+ {
+  "id": "F5",
+  "arm": "FirstHundred (e) empty: the gold action to Create",
+  "file": "src/components/founders/FirstHundredPage.jsx",
+  "old": "onNavigate && onNavigate('generate')",
+  "new": "onNavigate && onNavigate('pricing')",
+  "test": "tests/design/firstHundredGrammar.test.jsx"
+ },
+ {
+  "id": "F6",
+  "arm": "FirstHundred (e) empty: the notice",
+  "file": "src/components/founders/FirstHundredPage.jsx",
+  "old": "<div className=\"sg-notice sg-prose\">",
+  "new": "<div className=\"sg-prose\">",
+  "test": "tests/design/firstHundredGrammar.test.jsx"
+ },
+ {
+  "id": "F7",
+  "arm": "FirstHundred (e) named: the ruled list",
+  "file": "src/components/founders/FirstHundredPage.jsx",
+  "old": "<ul className=\"sg-roll\">",
+  "new": "<ul className=\"sg-rol\">",
+  "test": "tests/design/firstHundredGrammar.test.jsx"
+ }
+]
