@@ -1,5 +1,28 @@
 # PAPER TONE 1: STATE (cut at `git rev-parse HEAD` = 230f85e5298e9dcf9ba9b1b77673e3636ea67d28)
 
+## WITHDRAWN BY THE OWNER ON 2026-12-09: THIS LANE IS KEPT AS THE RECORD OF WHAT HE SAW AND IS NOT JOINED
+
+The owner's words, typed after he saw the pictures of unit 3 on the real pages, relayed by the chair at about
+02:10 UTC: "I take it back. I like the lighter color for the paper you had originally as long as the margins are
+corrected". The paper keeps its original colour (#FBF5E6, `--sem-page-bg`). Nothing here is built into the site;
+nothing is reverted or deleted: the branch stands as it is.
+
+WHAT IS ON THE LANE: afe0b3d59 unit 1, the measure; 27d8f9fbe the build (the tone parchment-150 #EADDBA in tokens.js,
+the paper in siteWash.css, the three re-sets under `.page-wash .sg`, HelpPopover's `--help-mark-ink`, the ten guards,
+offPaper.mjs reading the paper as painted); f34a9fa16 Roadmap's "Exploring" chip alone; 2d82ff24f the pictures for the
+owner, pushed alone; 3210b31e5 this STATE's units 2 to 4; and the close with this section.
+
+WHAT WAS PROVEN, AND WHAT WAS NOT: the ten guards red on the base and green on the tip; the tests that read the
+changed files, the two colour lints, the kill list and `prerenderRoutes`, `metaShell`, `sitemap`, `firstPaintNonJs`
+green by name; the three push gates passed on every push (figures in unit 2 below). Of THE PROOFS (a) TO (g) NONE
+FINISHED: they were handed to a sub-agent of this seat, which was stopped on the chair's word; it recorded no figure.
+It left one tool, `proofs/veilBoxes.cjs` (proofs (a) and (c), base beside tip; written by the sub-agent, read by
+this seat at its head, never run to a recorded result), kept as found. Not run: (a) the veil, (b) off the paper,
+(c) no box moves, (d) contrast on the built tip, (e) no text off the paper with its plant, (f) print, (g) the scroll
+sitting. Unit 1's measure (on the base with the paper injected) is the only contrast figure on record.
+
+Close: `PAPER TONE 1 STOP: WITHDRAWN BY THE OWNER`.
+
 A builder seat of the seventeenth chair, on `lane/site-paper-tone-2026-12-09`, its only writer. The owner's word
 (2026-12-09): the paper one step lighter, #EADDBA; the veil untouched; three inks re-set where they stand on the paper.
 No product file is changed by this push.
@@ -164,5 +187,4 @@ before (1.78 to 1 against 2.20); a step darker outline would read 3.51.
 
 ## UNIT 2's PROOFS (a) to (g)
 
-Run by a sub-agent of this seat on the two builds (base 230f85e52 on 4181, tip on 4182); its record is
-`proofs/PROOFS.md`. Figures below.
+Not finished: see the section at the top (withdrawn by the owner before any proof recorded a figure).
