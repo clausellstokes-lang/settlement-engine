@@ -1714,7 +1714,7 @@ removed in the commit before the lane's close (the join's, not this seat's).
 3. The request walks: `CREATE_ADVANCED_REQUESTS=1` on `createAdvancedCensus.test.jsx` (about 11 minutes both tiers) and
    on `sectionSearch.test.jsx` (the text-typed walk, about 1.5 minutes both tiers): both green at 44ea5f708.
 
-### THE CLOSE OF M (2026-12-09 about 06:55 UTC)
+### THE CLOSE OF M (2026-12-09 about 06:46 UTC)
 Built: commit 2b (44ea5f708): the one search, points (1), (2), (3), (5), (6), (7) of the owner's guarantee, each arm red
 at the base and green at the tip with its plant; the census's point (7) rows re-made by its own capture; no request
 moved. Pictures pushed (fa615e72b). Not started: commit 3 (point (4)), Available Services' and Institutions' insides,
