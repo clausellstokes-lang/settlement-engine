@@ -1189,3 +1189,121 @@ time); `states.mjs measure --dist <work>/configured --out <file>` (about 2 minut
 <today> <rebuilt>`.
 
 SITE-PAGE SIGNIN 8 STOP (3), waits for the ground
+
+## SITE-PAGE SIGNIN 9
+
+`git rev-parse HEAD` at seating: **`d19051166703993526e8182352986688af2b4f1e`** (the expected tip; the checkout stood at
+`3cc1b2db4` and was brought forward by a fast-forward). Seat: SITE-PAGE SIGNIN 9, the seventeenth chair's builder, this
+lane's one writer, from 2026-12-09 03:05 UTC. TWO UNITS, BEHAVIOUR BY THE OWNER'S WORD ONLY (2026-12-09, typed): Escape
+closes the sign-in pop-up ("Yes"); New password shows its success and then "should quickly redirect to login page".
+Commits: unit 1 `064f2720b`, unit 2 `dd91a46b5`, pictures `44e2b7e9f` (alone), this STATE after them.
+
+THE ARMS: `e2e/signin-escape-and-new-password.spec.js` (new; Chromium; the configured dev server :5174 of the e2e suite,
+every request to the sign-in service answered in the browser from fixed data: no account, nothing leaves the machine).
+Run: `PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test e2e/signin-escape-and-new-password.spec.js --project
+chromium --trace off` (`PW_CHROMIUM` only where the container's Chromium is not the one Playwright pins; unset elsewhere).
+Plants: `SIGNIN9_PLANT=focus|leak|stuck|session|line|accept`.
+
+| arm | at the base `d19051166` | built | its plant |
+|---|---|---|---|
+| Escape from the email field, focus back on the opener | RED (the pop-up stays) | green | `focus` (focus blurred after the close): RED |
+| Escape from the password field | RED | green | (the same check) |
+| Escape from a tab ("Create Account"), its state | RED | green | (the same check) |
+| Escape from the close button | RED | green | (the same check) |
+| Escape from the forgot-password step | RED | green | (the same check) |
+| Escape from a refused sign-in, its error line shown | RED | green | (the same check) |
+| the guard: Ctrl+K typed in the email field opens nothing behind (one dialog, the pop-up), "ab" stays in the field | green | green | `leak` (keys re-sent to `window`): RED |
+| New password accepted: the success line in its status region; at `/signin` within 2 s of the press, the line at least 0.9 s before; no session in this browser; the sign-in's line in a status region; "Working..." nowhere; the sign-in stays; the PUT body and the sign-out pinned | RED (no success line: "Working...") | green | `stuck` (the PUT never answered): RED; `session` (a session planted): RED; `line` (the line removed): RED |
+| New password refused: today's words in the alert, the page stays, its button enabled, no "Working..." | green | green | `accept` (the PUT answered yes): RED |
+| the sign-in reached any other way prints no such line | green | green | (none needed: a negative of the line above) |
+Whole spec: base 7 failed 3 passed; built 10 passed.
+
+### (1) ESCAPE
+
+THE CAUSE, proved by taking it away: `src/components/AuthModal.jsx`, the card's `onKeyDown={e => e.stopPropagation()}`
+stopped every key at React's root, so `useDialogFocusTrap`'s `window` keydown listener never heard Escape. WHY IT IS THERE:
+W-R2-TRUST, `1c19040f1` (2026-07-16), "AuthModal adopts useDialogFocusTrap + card onKeyDown stopPropagation (the
+PurchaseModal shape). Enter/Space typed in the sign-in form no longer bubbles to the backdrop close handler". That backdrop
+key handler is gone; what the guard protects today is that no key typed in the pop-up reaches the page behind (the
+command palette's Ctrl+K on `window`; menus' Escape on `document`).
+THE CURE (in `AuthModal.jsx` alone; the shared hook untouched): `onKeyDown={e => { if (e.key !== 'Escape')
+e.stopPropagation(); }}`. Escape reaches the trap, which closes the dialog and its cleanup returns the focus to the opener.
+TAB, MEASURED (base beside cure, 40 presses each way from the email field, a throwaway probe): THE SAME PATH, byte for byte.
+NOTE FOR THE CHAIR: Tab is NOT trapped today: after the pop-up's last control the focus walks into the page behind (Tab 9
+"flags", then the skip link, the header, the footer), and Shift+Tab likewise, because the same guard keeps Tab from the
+trap's wrap too. Kept exactly as today (the owner ruled Escape only); not pinned by a test. Whether Tab should wrap is his.
+What else hears Escape now (inferred from the source, not measured): `AccountMenu`'s `document` listener (closes its own
+menu if open) and the open-only menus of the page behind; none opens anything.
+
+### (2) NEW PASSWORD
+
+THE CAUSE, proved by taking it away: `src/lib/auth.js:453` (`supabaseOnAuthChange`, the site's own auth wrapper) awaited
+`fetchProfileAuth` (a database read, which asks the client for its session) inside its listener. `supabase.auth.updateUser`
+holds the client's lock while it announces `USER_UPDATED` and awaits its listeners (`@supabase/auth-js` 2.103.0,
+`GoTrueClient.js` 2613 to 2648; the nested lock waits on the outer, `_acquireLock` 2235 to 2251): a deadlock, so `await
+authUpdatePassword` never returned and the page rested on "Working...". Taken away alone (the probe): base "Working..." at
+1 s and 4 s; with only the wrapper's cure, today's "Your password is set. Taking you to your settlements..." and
+`/settlements` by 4 s. THE CURE: `USER_UPDATED` is relayed by `setTimeout(0)` once the lock is free; every other event as
+before (the store ignores `USER_UPDATED`). `src/store/authSlice.js`: NO LINE CHANGED (for the joiner).
+SIDE EFFECT TO NAME: every other `updateUser` caller (Account's password, email and display-name changes) shared this hang
+and is freed by the same line; not measured here.
+THE BUILD (`SetNewPasswordPage.jsx`, `SignInPage.jsx`, `passwordSetNotice.js` new, `en.js`): the success line shows when
+the service accepts (its region as today: `SheetAlert` success, `role="status"`, polite); 1.5 s later the store's
+`authSignOut()` (the site's own sign-out: the Account page's "Sign Out" calls it; the header has no "Sign out" of its own,
+its signed-in chip leads to Account), then `navigate('signin')` as "Back to sign in" goes. The line on the sign-in is
+carried by a module variable (no storage, no cookie, no history state), read as the sign-in renders and spent once it has
+mounted. A refusal: today's words, the page stays. Measured on the stub: the sign-in at about 1.6 s after the press.
+WHAT THE SITE'S SIGN-OUT ENDS (measured: `POST /auth/v1/logout?scope=global`; supabase-js `signOut()` with no scope):
+EVERY DEVICE'S SESSION OF THE ACCOUNT, not this browser alone. Nothing about it changed. (The Account page's comment calls
+it "single-device"; the code is global. A finding for the owner, not changed.)
+WHAT IS SENT TO SET THE PASSWORD, base beside built (probe): `PUT /auth/v1/user
+{"password":"<the password>","code_challenge":null,"code_challenge_method":null}`, EQUAL. Fields: no `name`, `type` or
+`autocomplete` changed (the page's two password inputs untouched).
+SCREEN READERS: the success line sits in the polite status region it sat in today. The sign-in's line is in a polite
+status region present when the sign-in first draws; whether every reader announces a region that arrives with its words is
+reader-dependent (PLAUSIBLE, not measured with a reader).
+
+GATES BY NAME (73 test files: every test that reads a changed file, the anchor and sovereignty walkers,
+`localeParity`): base `d19051166` 6 failed, 772 passed, 28 skipped; built the same 6, their failure text identical
+(digest equal): `voiceMechanics` (2, the JSX ratchet), `docCounts`, `negativeAssertionAnchor.walker`,
+`sourceCitationIntegrity.walker`, `sovereigntyLightingContract.walker`; none names a file of this seat.
+`phoneChromeFloor.census`: 1 failed 8 passed at base and built, its output equal line for line; nothing re-recorded.
+`eslint` on the seven files: clean. No golden, snapshot, stored picture or census row moved. No ceiling moved.
+
+THE READER'S TABLE: no existing test's text was edited.
+| test | before | after |
+|---|---|---|
+| `e2e/signin-escape-and-new-password.spec.js` (new) | (none) | the arms above, word for word in its titles |
+
+PICTURES (`44e2b7e9f`, `pictures/signin9/`, the configured dev server, `tools/signin9Pictures.mjs`): `newpassword-<w>-today`
+("Working..." 1 s after the press) beside `-built` (the success line), and `signin-<w>-today` (the sign-in as a signed-out
+visitor sees it; today the reset link's session stays alive and the sign-in sends the person on to /create) beside
+`-built` (the line above the form), at 1440 and 390.
+
+## FOR THE OWNER (added by SIGNIN 9)
+
+- In the sign-in pop-up, pressing Escape now closes it, wherever you are in it (a field, a tab, the close button, the
+  forgot-password steps, after an error), and the keyboard focus goes back to the "Sign In" you opened it from. Every
+  other key does what it did. One thing found, not changed: Tab does not stay inside the pop-up today (after its last
+  button it goes on into the page behind); it still does. Yours to rule.
+- On "Set a new password", after you press "Set new password" the page now says your password is set, and about a second
+  and a half later you are signed out and on the sign-in page, with a line saying so. A refused password still shows the
+  same error and stays. The sign-out used is the site's own, and it signs the account out on EVERY device, not only this
+  browser (it did before, from the Account page; nothing changed about it). Whether a reset should do that is yours.
+- The same repair frees the Account page's own password, email and name changes, which could hang the same way.
+
+| where | old | new |
+|---|---|---|
+| New password, success line | Your password is set. Taking you to your settlements… | Your password is set. Taking you to sign in… |
+| Sign in, after a reset (new) | (none) | Your password is set. Sign in with your new password. |
+(The registry writes the ellipsis as one character, as the old line did.)
+
+## RESUME PLAN (after SIGNIN 9)
+
+Nothing of SIGNIN 9's two units is left. SIGNIN 8's RESUME PLAN stands, unchanged, for the closing seat (the join, the
+ground's size and `form`, the new paper's colour, then unit (3)); add this seat's arms to unit (3)'s gates by name (the
+e2e spec above) and the two words to the owner's table. Open for the owner: Tab in the pop-up; a reset ending every device.
+
+SITE-PAGE SIGNIN 9 BUILT 44e2b7e9f (Escape, New password)
+
+THE LANE: SITE-PAGE SIGNIN 8 STOP (3), waits for the ground (its join and close still wait for the ground).
