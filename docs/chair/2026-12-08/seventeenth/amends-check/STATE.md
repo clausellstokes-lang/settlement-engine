@@ -255,14 +255,30 @@ gains `AccountDataPrivacySection.jsx`, doors custom-content, cure withheld. The 
 passed. The walkers the lane names, by name, base and tip: `doorSites.walker`, `presumedThings.walker`,
 `negativeAssertionAnchor.walker`: 56 of 56 on each, exit 0.
 
-### C3. IS THERE ANOTHER SITE THE CENSUS MISSED
+### C3. IS THERE ANOTHER SITE THE CENSUS MISSED: YES (a list for the chair; nothing cured)
 
-(see below, when read)
+HOW I SEARCHED (for the next census): the registry first (`src/lib/underDevelopment.js`: four doors, all closed:
+realm, custom-content, share-maps, share-campaign; no temperament or ledger door, the Letter, the Auspice and the
+temper picker are withheld behind the Realm on the DM Screen). Then case-insensitive greps over `src/` with comment
+lines dropped, for each closed thing's words and variants: custom content (custom institution, resource, stressor,
+preset, deity, god, patron, tradition, faction, definition; homebrew; "your custom", "my custom"; own gods, deities,
+pantheon); the Realm (realm, world map, campaign map, the map, living world, advance time or the realm, world clock,
+pulse, war layer, faith spread, pantheon, auspic, chronicler, letter, temper, ledger); sharing (shared maps, realms,
+campaigns; party link; player view; the Maps and Campaigns tabs); then every copy key naming a closed thing traced to
+its consumer. Each hit read for: words a person reads or hears; held already (a door check on its path, a row of
+`tests/helpers/doorSites/*.js`, a doors test, a mark); reachable with the door closed. Done by a read-only search
+agent on 1020450a07; three of its candidates re-read by me (the sentences confirmed; their reach is the agent's
+reading, not rendered by me).
+
+THE COUNT: 20 candidate sentences or groups: 14 in files no table lists, 6 in listed files with no row, test or mark
+for the sentence. By door: the Realm 14 (its auspices and letter among them), custom content 6, sharing 3 (some name
+two doors). Reachable with the door closed: YES for 15, UNSURE for 5 (older data, or an edge case). About 300 hits
+set aside (about 160 held, about 135 not readable or not reachable). THE PARTICULARS (file, line, sentence, reach)
+went to the chair by message (RULE 13: each is a place where a closed thing is named).
 
 ## WHERE THE READ STANDS
 
-A and B: READ, every reading. C: C1 and C2 READ; C3 (the search) running at this push, its list to follow in the
-next commit and to the chair by message.
+A, B and C: READ, every reading. THE WORDS: A AC AMEND, B AC AMEND, C AC AMEND.
 
 Counts (A): 6 vite builds (3 trees, plain and configured); 1 accessibility probe (30 states); 4 proof takes and 4
 compares; 1 clean run and 6 plant runs (5 plants, 1 also on the old arm); 3 walker runs. A real-browser check of P1
@@ -272,4 +288,4 @@ takes and 1 compare; 1 clean run and 3 plant runs. Counts (C): 1 clean run and 6
 (2 swallowed by the test config's console, re-run writing to a file), 2 walker runs, 1 run of the lane's arm (C2).
 Every plant out, sha256 equal.
 
-RESUME: C3 only: the search below, repeated by its stated patterns on 1020450a07.
+RESUME: nothing left of this seat's three. Worktrees and builds live only in this container's scratchpad.
