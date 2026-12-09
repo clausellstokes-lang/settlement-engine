@@ -914,7 +914,7 @@ THE CHAIR'S RULING on STOP (2) (message of 23:24Z): THE JOIN'S WORDS STAND at th
 A builder, DOORS 23, merges the join INTO the doors' cures lane, resolves the three files by this ruling and re-casts `doorsCuresCensusRows`; the chair sends its sha, which then merges here without conflict.
 Until then NOTHING is merged into the join except what the chair names. Unit (1) stands (8a11d9a605, held in 36da4bddd5).
 
-### UNIT (3): THE DOMAIN REDS' LANE (the chair's message of 23:39Z; written 23:50Z by date -u)
+### UNIT (3): THE DOMAIN REDS' LANE (the chair's message of 23:39Z; written 23:49Z by date -u, first stamped 23:50Z in error)
 | merge | lane @ sha | merge commit | conflicts | read at the merge (json reporter, by name; before at 5d8f21c642 23:39Z, after 23:44Z) |
 |---|---|---|---|---|
 | JOIN-REDS 5 (BUILT 1a2f20089d) | join-reds-domain @ **083a58869c** (= its remote tip; holds the join at 89a900ebd9 by c94c7a3bd5) | **d776452e49** | none; 6 files: `governmentNameClassifiers127`, `editDeclarations`, `customContentTierGates`, `words-build/parts/ABOUT.md`, its STATE and SCAN-127-31-TABLE | 5 files before beside after, then the named gates and the census |
@@ -934,3 +934,32 @@ Until then NOTHING is merged into the join except what the chair names. Unit (1)
 - The named gates equal: anchor walker 9/9 (copy ceiling 3 of 3, `copy.test.js` 26), manifest 10/10 TOTALITY green, `siteGrammarSheet` 16 (2 skipped),
   `viewGrounds` 43, `viewPages` 283. `phoneChromeFloor.census` 8 of 9: its 20 rows identical to unit (1)'s (diffed); NONE NEWLY MOVED.
 CONFIRMED.
+
+### UNIT (4): THE DOORS' CURES, DOORS 23 (the chair's messages of 23:24Z and 23:48Z; written 00:00Z 2026-12-09 by date -u)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (json reporter, by name; before at 30abfa6607 23:53Z, after 23:56Z) |
+|---|---|---|---|---|
+| DOORS 23 BUILT | doors-cures @ **d31c879a84** (= its remote tip; holds the join at 36da4bddd5 by d46359dd0, the three ruled resolutions in it) | **b60c1d00c5** | none; 22 files | 24 files by name after; 8 before; the register door's `--check` both sides |
+
+| test | before (30abfa6607) | after (b60c1d00c5) |
+|---|---|---|
+| `doorsCuresCensusRows` | (absent) | 8 of 8 |
+| `presumedThings.walker` | 43 of 43 | 43 of 43 |
+| `doorSites.walker` | 4 of 4 | 4 of 4 |
+| `customContentReaders.walker` | 5 of 5 | **5 of 5: no direct reader named** |
+| `negativeAssertionAnchor.walker` | 9 of 9 | 9 of 9 |
+| `node scripts/presumed-things-door.mjs --check` | exit 0 | exit 0 (fresh 0, stale 0, banked 4636; strips banked 108) |
+| `doorsGuideSites` 1, `sellingDoors` 23, `sellingDoorsPricingPage` 2 | green | green, the same counts |
+| `accountImportSlice` | 26 of 27 | 26 of 27 (the same case) |
+| **`mutationCoverageManifest`** | 10 of 10 | **9 of 10: TOTALITY RED, NEW** |
+- The lane's arms, after: `doorsCuresCompendiumCount` 3, `doorsCuresCorpusCompile` 4, `doorsCuresShareLink` 7, `doorsCuresAccountImport` 7, `doorsWorksSurveyor` 12,
+  `underDevelopmentDoors` 28, `screenLetterFeedAtRest` 4, `dmScreenWizardNewsPrivacy` 1, `accountGalleryLazy` 1 (1 skipped): all green. Named gates: `siteGrammarSheet`
+  16 (2 skipped), `viewGrounds` 43, `viewPages` 283, `copy.test.js` 26. `phoneChromeFloor.census` 8 of 9, its 20 rows identical (diffed); NONE NEWLY MOVED.
+- **STOP, A NEW RED (to the chair, not cured here):** `mutationCoverageManifest` TOTALITY, "every enumerated invariant file has a manifest entry": it names
+  `tests/components/doorsCuresCensusRows.test.jsx`, enumerated by its NAME (`census` in `NAME_PATTERN`), with no row in `scripts/mutation-coverage-manifest.json`
+  (none at 753e6cd6d nor at d31c879a8). First bad commit **27b9b56dd** (DOORS 19 unit 5, the file's birth), the lane `lane/doors-cures-2026-12-08`.
+- **ADDED TO THE JOIN'S REDS (the chair's word, 23:48Z), for a reds seat, NOT cured:** `tests/store/accountImportSlice.test.js` 1 of 27, "non-premium skips campaigns
+  with a notice" (572:44, expected 'Importing campaigns needs Cartographer...' to match /premium/i): red at 30abfa6607 before this merge, CONFIRMED; the words came by
+  **4f4d84e48** (WORDS-BUILD C2, Words RULED-8). The guarantee stands; the pin reads an old word.
+- `e2e/pinned-footer` NOT run after this merge (the STOP above came first).
+
+## JOINER 14 STOP (4): `mutationCoverageManifest` TOTALITY names the doors' cures' `doorsCuresCensusRows` (first bad 27b9b56dd); the merge b60c1d00c5 is on the join
