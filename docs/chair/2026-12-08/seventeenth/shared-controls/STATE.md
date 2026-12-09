@@ -1337,5 +1337,16 @@ padding. AT CE3652F8FB (the same harness on the base): Segmented's chosen side w
 (no ground, rgb(27, 20, 8) letters, a 2 px rule under, the group a 1 px box with 2 px gaps), unlike Create's in every
 row above.
 
-NEXT IN THIS SECTION: the Realm's and the DM screen's pictures, pushed alone; the proof on the seven pages; the rest of the
-pictures.
+PICTURES, FIRST AND ALONE: d322de692a (`pictures/units/u6b-switch-realm-construction-scope-{1440,390}.jpg`, the harness
+mounting Segmented as `surveyor/ConstructionPanel.jsx` mounts it, rest and keyboard focus; `u6b-switch-dm-screen-{1440,390}.jpg`,
+the proof tool's `screen` page); Today ce3652f8fb beside Rebuilt f245263c10; the README in `pictures/units/README.md` says
+which pane is which tree. Sent to the chair at once. The tip build was made in a scratch worktree whose HEAD reads
+4f3f001871 and whose `src/` is f245263c10's byte for byte (`diff -rq` empty; the two files of f245263c10 copied in).
+
+SPOKEN, BY A BROWSER (the harness, base ce3652f8fb beside tip; `ariaSnapshot` of every group, an 8-press Tab walk):
+EQUAL in both views. The tip says: group "Construction scope": button "Settlement" [pressed], button "Realm"; group
+"Segmented md" / "Segmented sm" / "Create switch": button "Basic" [pressed], button "Advanced". Tab order unchanged. The
+DM screen's printed text: equal at 1440 and at 390.
+
+NEXT IN THIS SECTION: the proof on the seven pages (running: base twice, tip once, every page of the set at both widths);
+then their pictures.
