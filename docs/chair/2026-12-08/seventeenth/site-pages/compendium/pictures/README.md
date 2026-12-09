@@ -82,3 +82,29 @@ place of the sheet. Page height, today / rebuilt / the sample on the build: desk
 | `entry-1440-sample-on-tip-top.jpg`, `entry-390-sample-on-tip-top.jpg` | The sample you accepted, mounted on this build. |
 | `entry-1440-today-beside-rebuilt.jpg`, `entry-390-today-beside-rebuilt.jpg` | Today (left) beside rebuilt (right), as the address opens (desk at half size). |
 | `entry-1440-build-beside-sample.jpg`, `entry-390-build-beside-sample.jpg` | The build (left) beside the sample mounted on it (right), at the top (desk at half size). Two differences: the build's Back is the product's own small button (a shared control, kept as drawn), and the sample makes "Weekly market" a link to the institution, a new device not built (sent to the chair). |
+
+# The nine sections not yet rebuilt, and two entries, as they now stand (SITE-PAGE COMPENDIUM 7, for wave 6)
+
+One file a page a width: the first screen, today on the left, this lane on the right, JPEG at quality 70 (the desk pair
+drawn at 60 per cent). Desk is 1440 wide, phone 390. These sections' bodies are NOT rebuilt: their words, their rows
+and their controls are today's. What moved is the frame every section now shares (Back; the path line "Compendium /
+Economy" in small capitals, the Compendium a link; the title; a plain search field) and the ground: the body now
+stands on the washed paper with the painting faded at the edges, where today it stands in a white card with a border.
+On the paper the body's own lines take the grammar's line height (one and a half), its plain text the grammar's ink
+(a warm dark brown in place of black) and, where a line names no face of its own, the grammar's serif; its links in
+the A to Z index lose today's browser blue for the ink. Each body's coloured words (the gold labels such as
+"Subsistence", the grey notes) keep their colours and now stand on a slightly darker paper.
+
+| File | What you see |
+|---|---|
+| `wave6-section-economy-1440.jpg`, `-390.jpg` | Economy: the prosperity scale with its gold labels. |
+| `wave6-section-powers-1440.jpg`, `-390.jpg` | Powers: the factions and their rows. |
+| `wave6-section-magic-and-religion-1440.jpg`, `-390.jpg` | Magic & Religion. |
+| `wave6-section-stress-1440.jpg`, `-390.jpg` | Stress: the stress states and their bands. |
+| `wave6-section-calamity-1440.jpg`, `-390.jpg` | Calamity: the flavours and the severity bands. |
+| `wave6-section-neighbours-1440.jpg`, `-390.jpg` | Neighbour System. |
+| `wave6-section-operations-1440.jpg`, `-390.jpg` | Operations: the long registry of operations. |
+| `wave6-section-living-world-1440.jpg`, `-390.jpg` | Living World. |
+| `wave6-section-a-z-1440.jpg`, `-390.jpg` | The A to Z index: its links now in the ink. |
+| `wave6-entry-arch-arcane-academy-1440.jpg`, `-390.jpg` | An entry, Arcane Academy: the Powers page landed on its row; the path line ends "Powers / Arcane Academy". |
+| `wave6-entry-calamity-fire-1440.jpg`, `-390.jpg` | An entry, Great Fire: the Calamity page; the path line ends "Calamity / Great Fire". |
