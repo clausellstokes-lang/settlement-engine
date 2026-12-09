@@ -6,16 +6,21 @@
  * The tinted callout box was the SaaS tell: a colored wash + border radius
  * announcing tone by background. The clerk's note is the manuscript's way: the
  * apparatus speaks in ONE reserved rubric voice (small caps, the oxblood
- * --oc-rubric token via CSS var — no raw color literals here), a single drawn
- * rubric rule at the left, body text in the reading serif, NO wash, NO radius,
- * NO shadow. Tone lives in the rubric's words, not in a background color.
+ * --oc-rubric token via CSS var — no raw color literals here), body text in the
+ * reading serif, NO wash, NO radius, NO shadow. Tone lives in the rubric's words,
+ * not in a background color.
+ *
+ * THE ONE DRAWING (shared controls, unit 4; the proposal's item 3): a 1 px rubric
+ * rule ABOVE and a 1 px hairline BELOW, no left rule, no ground; the rubric 14 px,
+ * weight 700, rubric ink; the body 14 px, body ink. 14 px at a desk and at a phone
+ * (the chair's ruling, 2026-12-09: the notice is working text on whatever page it
+ * stands). Every refusal notice draws here (primitives/RefusalNotice.jsx).
+ * @enforced-by tests/components/refusalNoticeDrawing.test.jsx
  *
  * Behavior-neutral by construction: children (including Buttons and links)
  * render unchanged; `role` passes through so alert semantics survive.
  */
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
-import { INK, SECOND, sans, serif_, SP, FS } from '../theme.js';
+import { INK, sans, serif_, SP, FS } from '../theme.js';
 
 /**
  * @param {object} props
@@ -26,13 +31,13 @@ import { INK, SECOND, sans, serif_, SP, FS } from '../theme.js';
  * @param {object} [props.style]     container style overrides (layout only)
  */
 export function ClerkNote({ rubric, children, role, actions, style }) {
-  const mobile = useIsMobile();
   return (
     <div
       role={role}
       style={{
-        borderLeft: '2px solid var(--oc-rubric)',
-        padding: `${SP.xs}px ${SP.md}px ${SP.xs}px ${SP.md}px`,
+        borderTop: '1px solid var(--oc-rubric)',
+        borderBottom: '1px solid var(--oc-ink-hairline)',
+        padding: `${SP.xs}px 0`,
         display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md,
         textAlign: 'left',
         ...style,
@@ -41,15 +46,15 @@ export function ClerkNote({ rubric, children, role, actions, style }) {
       <div style={{ flex: '1 1 260px' }}>
         <div style={{
           // The rubric is the apparatus's voice and the first thing read when something
-          // has gone wrong; it took the chrome floor when the law reached /create.
-          fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700,
+          // has gone wrong: 14 px, the floor itself, at every width.
+          fontFamily: sans, fontSize: FS['14'], fontWeight: 700,
           letterSpacing: '0.1em', textTransform: 'uppercase',
           color: 'var(--oc-rubric)', marginBottom: 2,
         }}>
           {rubric}
         </div>
         <div style={{
-          fontFamily: serif_, fontSize: FS.sm, color: SECOND, lineHeight: 1.55,
+          fontFamily: serif_, fontSize: FS['14'], color: 'var(--oc-ink-body)', lineHeight: 1.55,
         }}>
           {children}
         </div>
