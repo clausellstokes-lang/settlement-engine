@@ -877,3 +877,174 @@ base twice). Then unit 6 the same way (Segmented, MobileTabStrip).
 
 SHARED CONTROLS 4 STOP <unit 5>: unit 4 built; units 5 and 6 left whole for the next seat (the seat's context would not
 carry a second unit's proofs).
+
+## SHARED CONTROLS 5
+
+14ef68698604cddc2f57c5dc86538039cfe43d38 (the lane's tip as the seat took it; local HEAD was 5796fe346, fast-forwarded to it)
+
+Seat: SHARED CONTROLS 5 of the seventeenth chair, 2026-12-09. Units: 4a (a picture owed), 5 (the badge family). Unit 6 NOT
+STARTED (the seat's context would not carry its proofs and its browser checks).
+
+THE CHAIR'S RULINGS ON SEAT 4 (recorded): (a) unit 4 accepted as built; its census rows NOT re-recorded; NO SEAT RE-RECORDS A
+ROW OF THE PHONE CENSUS. (b) /verify-email and /confirm-email do not move with the notice; the sign-in row that falls is
+/signin, 7 to 6 (seat 4's line left as written). (c) WHERE A SHARED PART REACHES A DOSSIER PAGE OR A PAGE OF THE REALM, THAT
+PAGE GOES TO THE OWNER OLD BESIDE NEW BEFORE THE LANE JOINS.
+
+### UNIT 4a, THE REFUSAL NOTICE ON THE DOSSIER AND THE REALM: PICTURES at 8abbf51f6e
+
+TRIED, AND NOT REACHABLE WITHOUT A SERVED BACKEND OR A GATE THE OWNER HOLDS: the dossier's notices are in
+`edit/EditModeShell.jsx` and `edit/CardEditorDialog.jsx` (edit mode: its door, SettlementCard's "edit", is offered to no
+account, `canEditSettlement()` answers false for every one, and the mode preference is not persisted, so no page state of
+the proof set opens it) and `new/tabs/ResourcesTab.jsx` (no notice of its own: a comment only). The Realm's are in
+`map/{WorldPulsePanel,HeraldAdjudication,GatheredAdjudication}.jsx`, shown on a realm's pulse error, counsel or decision,
+which need a served realm. SO, as the chair allowed: a scratch harness (not committed) mounts the product's own
+EditModeShell with the mode preference set, in the state every account would see, "The editor is closed" (its whole
+refused panel, the notice in it), and the ClerkNote exactly as WorldPulsePanel mounts it ("The realm balked"; its sentence
+sample words, the panel's being the server's). Today a429e8d954 beside Rebuilt 14ef686986, 1440 and 390:
+`pictures/units/u4a-refusal-notice-{dossier,map}-{1440,390}.jpg`.
+
+### UNIT 5, THE BADGE FAMILY (proposal item 7): BUILT at afecf2deae, for Badge, StateBadge and FounderBadge; Pill a STOP
+
+WHAT: `primitives/Badge.jsx`, `primitives/StateBadge.jsx`, `primitives/FounderBadge.jsx`, each its own one place. Words in
+one ink with a 1 px hairline of the same ink (`1px solid currentColor`), no ground, no corner (the radius lines go), 14 px
+(`FS['14']`) at every size, at a desk and at a phone (the `chromeFontSize` helper and `useIsMobile` leave Badge and
+FounderBadge), weight 700. THE TOKENS: the strong ink `var(--oc-ink-strong)` by default; `GOLD_TXT` (gold-800, theme.js)
+for Badge's gold tone and the founder; `var(--oc-rubric)` for Badge's danger tone and StateBadge's `event_pending` (the
+"Pending" word). The hairline is `currentColor`, so it follows its ink token wherever the paper lane moves it; no literal.
+Badge's remove glyph "×" (icons off) 14 px; StateBadge's suffix in the same ink (its 0.7 dimming goes). Kept: each file's
+family, padding, gap, letter-spacing, FounderBadge's capitals, every prop, role, title, aria-label and word.
+
+PILL IS A STOP, NOTHING BUILT FOR IT: `primitives/Pill.jsx` takes its ground and ink from its callers (`bg`, `color`), and
+one caller is `AvailableAtLaunchPill.jsx` (`bg={GOLD_SOFT} color={GOLD_TXT}`), so the one place that would redraw Pill
+redraws "Available at launch", the build order's unit 3 (HELD for the owner), inside a launch button too (decided unchanged).
+| Pill's caller | what it passes | what a redraw through Pill would change |
+|---|---|---|
+| `primitives/AvailableAtLaunchPill.jsx` (32 sites, 8 views and the shell) | GOLD_SOFT ground, GOLD_TXT ink | unit 3's face, held; and its face inside a launch button |
+| `account/AccountTickets.jsx` (open / closed) | `#FBF5E6` / `#E0D0B0` swatch ground, GOLD_TXT / BODY ink | the ticket state's ground (its word stays) |
+| `account/AccountMessagesSection.jsx` (2: the message's class) | GOLD_SOFT / CARD_HDR ground, GOLD_TXT / BODY ink | the class's ground (its word stays) |
+RESUME: Pill is drawn with unit 3, when the owner gives unit 3 his word (or a ruling lets AvailableAtLaunchPill keep its own
+face while Pill takes item 7's).
+
+GUARD, written first: `tests/components/badgeFamilyDrawing.test.jsx`, the three parts rendered, every variant (Badge's 8
+tones at sm and md and removable; StateBadge's 6 kinds at sm and md with a suffix; FounderBadge's 3 sizes), at a desk and
+at a phone: no run under 14 px; no ground, no corner, no dimming on any element; the box `1px solid` in its own ink
+(`currentColor`), the ink the variant's token, weight 700. At the base: 6 failed | 0 passed, each at the size arm (Badge
+10 px at a desk, 12 at a phone; StateBadge 9 at both; FounderBadge 9 at a desk, 12 at a phone). At afecf2deae: 6 passed.
+PLANTS (each on a copy of the tip's file, restored): a tinted ground in Badge, a corner in FounderBadge, the suffix dimmed
+in StateBadge, danger in the strong ink, a literal hex hairline in StateBadge: each 2 failed | 4 passed (its part, at both
+widths). The first draft read the hairline as `1px solid currentcolor`; jsdom serialises it `1px solid` (a border with no
+colour of its own is currentColor): the guard takes either spelling and refuses any named colour, and was run again at
+the base (the same 6 red).
+
+THE WORDS AND THE ACTS, UNCHANGED, BY THE PINS UNEDITED (PART 1's rows: Badge 3, StateBadge 3, FounderBadge 4, Pill 1):
+`tests/components/designPrimitives.test.jsx` 10 / 10, `tests/ui/a11y.audit.test.jsx` 14 / 14, `tests/ui/mobile.smoke.test.jsx`
+9 / 9, `tests/lint/lucideTotality.test.js` 12 / 12, base and tip. NO PIN WAS EDITED: none reads a drawing.
+
+| reader's check | base 8abbf51f6e | unit 5 afecf2deae |
+|---|---|---|
+| Badge | 10 px (12 at 390), 800, eight tinted grounds and inks, BORDER hairline, 8 px corner | 14 px, 700, no ground, strong / gold-800 / rubric ink and its hairline, square |
+| StateBadge | 9 px (sm) / 11 (md), 800, six hex grounds (canon a dark green chip), 4 px corner, suffix at 0.7 | 14 px, 700, no ground, strong ink ("Pending" rubric) and its hairline, square, suffix one ink |
+| FounderBadge | 9 / 10 / 12 px (12 floor at 390), 700, a gradient ground, gold hairline, INK words, 3 to 5 px corner | 14 px, 700, no ground, gold-800 words and hairline, square |
+
+GATES, by name, base 8abbf51f6e beside the unit: `negativeAssertionAnchor.walker` 9 / 9; `sovereigntyLightingContract.walker`
+1 failed | 33 / the same (the base's red); `sovereigntyKindPools.walker` 53 / 53; `contrast.test.js` 78 / 78 (its Badge
+pairs read tokens, untouched); `pageClashCensus.walker` 4 / 4; `deepCraftKillList` 4 / 4 and `rawColorLiteral` 18 / 18 with
+their ceilings lowered (below); `publicChromeFloor.census` 1 failed | 11 at both (unit 4's ClerkNote row alone; no badge
+is on its roster); `phoneChromeFloor.census` 1 failed | 8 at the base, 3 failed | 6 at the unit (below).
+
+CEILINGS LOWERED IN THE UNIT'S COMMIT (the joiner sets the sum):
+| ceiling | base | tip | difference |
+|---|---|---|---|
+| `deepCraftKillList` borderRadius | 77 | 74 | -3 (Badge, StateBadge, FounderBadge) |
+| `deepCraftKillList` rgbaLiterals | 157 | 155 | -2 (StateBadge's narrated and raw lines) |
+| `deepCraftKillList` tintedCallouts | 160 | 152 | -8 (Badge's two import lines and six tone lines) |
+| `deepCraftKillList` boxShadow | 59 | 59 | 0 |
+| `rawColorLiteral` BUDGET | 1193 | 1179 | -14 (StateBadge's six kinds' hex) |
+(`tools/ceilings.mjs`: the three files read 0 in every column at the tip; Pill still 1 radius.)
+
+THE PHONE CENSUS'S ROWS THAT MOVE, OLD BESIDE NEW, RE-RECORDED BY NOBODY (THE OWNER'S). Badge.jsx and FounderBadge.jsx
+each held two written rulings ("phone-floor: floored at the read below") over their `chromeFontSize` reads; the reads and
+the rulings go with the floor (14 is the floor itself). Measured at the base and at the unit (rows already red at the base,
+unit 4's, are unchanged and not repeated here):
+| `phoneChromeFloor.census` | recorded | base | unit |
+|---|---|---|---|
+| ROUTE_BASELINE /account ruled | 5 | 5 | 1 |
+| /compendium ruled | 3 | 3 | 1 |
+| /create ruled | 5 | 5 | 3 |
+| /gallery ruled | 4 | 4 | 2 |
+| /home ruled | 4 | 4 | 2 |
+| /map ruled | 3 | 3 | 1 |
+| /pricing ruled | 3 | 3 | 1 |
+| /realm ruled | 3 | 3 | 1 |
+| /screen ruled | 3 | 3 | 1 |
+| /settlements ruled | 4 | 4 | 2 |
+| RULINGS `primitives/Badge.jsx` | 2 | 2 | 0 (the row would go) |
+| RULINGS `primitives/FounderBadge.jsx` | 2 | 2 | 0 (the row would go) |
+| "the walk is live": sub-floor sizes judged, floor 2000 | >= 2000 | 2000 or more (green) | 1999 (red: four reads fewer) |
+
+THE PROOF TOOL (`rebuild-guard/tools/proofPages.mjs`, builds of two scratch worktrees), 150 page-widths. BASE BESIDE BASE
+(the noise): `create@1440` 4440 px and one text line, `create-made@1440` 22 px, `account-support@1440` 781232 px (masked
+12936). BASE BESIDE TIP: `create-made@1440` 22 and `account-support@1440` 781232, the noise's figures exactly; and MOVED, by
+the badges alone: `landing@1440` 2000616 px, the height 9074 to 9077 (the specimen town's "Draft" and "Population 82",
+y 1650 down, the page below shifted 3 px); `pricing@1440` 1206 px (x 449..534, y 1121..1142, the founder charter's
+"Founder"); `pricing@390` 1552 px (x 253..338, y 2154..2175, the same). Every other page-width equal to the pixel. TEXT AND
+WORDS EQUAL on all 150. No dossier page of the set shows a badge (`create-made`, `public-frame`, `party-link`,
+`gallery-report`, `moment-card`, `library` equal); the dossier's StateBadge (narrated / raw, `SettlementDetail.jsx`) shows on a
+saved settlement's page, which the set does not reach. The landing at 390 shows no badge. FIRST PAINT: the blocking sheet
+`index-CgM5Al90.css` 19742 bytes and `index.html` 8309 at both; no rule in `src/index.css`.
+
+CONTRAST, each badge's ink on the ground it stands on (WCAG; the ground read from the tip's own pictures where a badge is
+shown, the commonest colour inside its box; the house's grounds by token beside):
+| ground | strong #2C2210 | gold-800 #6A511F | rubric #8B2E2E |
+|---|---|---|---|
+| pricing's charter row, read #F7F0E4 (the Founder, 1440 and 390) | 13.80 | 6.60 | 7.33 |
+| the landing's specimen card, read #FFFBF5 (Draft, Population) | 15.16 | 7.25 | 8.06 |
+| CARD #FFFBF5 / CARD_ALT #FAF6EF | 15.16 / 14.51 | 7.25 / 6.94 | 8.06 / 7.71 |
+| the paper `--sem-page-bg` #FBF5E6 | 14.37 | 6.87 | 7.64 |
+| the parchment card step #F4EAD0 | 13.05 | 6.24 | 6.93 |
+| THE COMING PAPER #EADDBA (another lane's) | 11.58 | 5.53 | 6.15 |
+THE LOWEST: on a real page, 6.60 (gold-800 "Founder" on pricing); by token, 5.53 (gold-800 on the coming paper). No badge's
+site stands on a dark ground: the landing's badges stand on its light specimen card, the Library's and Gallery's filter
+count in a plain or gold-soft button face (PLAUSIBLE, by reading the sites; not shown on a page of the set).
+
+PICTURES (pushed alone, ef59df8e5e): `pictures/units/u5-badges-{landing-1440,pricing-1440,pricing-390}.jpg` cut from the
+proof's own pictures (`tools/pair.py`), and `u5-badges-every-variant-{1440,390}.jpg` (every variant of the three parts on the
+paper and on a card, a scratch harness of the product's own parts, not committed), Today 8abbf51f6e beside Rebuilt
+afecf2deae; README lines in `pictures/units/README.md`.
+
+FOR THE OWNER (wave 8): every badge (the "Draft" and population tags on the landing's specimen, the "Founder" mark, the
+dossier's "Narrated" / "Raw", the counts on a filter, the Surveyor's labels) loses its coloured fill and rounded corners
+and gains a thin square line in its own ink; its words grow from 9 to 12 px to 14. Most badges now share the one dark
+ink; gold stays gold-brown, "danger" and "Pending" are red; the others (green success, blue info, amber warning, the slate
+"ai" register, canon's dark green chip, narrated's violet) are told by their words alone. The words, and when a badge
+shows, are exactly as before.
+
+FOR THE OWNER'S SIGNING: the badges' 14 px; THE FOLD OF THE BADGES' HUES into the one dark ink (proposal item 7 as written;
+NOTE: the slate "ai" tone folds with them, the register the proposal keeps the owner's for the button, item 5); the
+phone census's rows above, held by `phoneChromeFloor.census`, re-recorded by nobody; Pill (above), with unit 3.
+
+### THE BUILD ORDER, AS SHARED CONTROLS 5 LEAVES IT
+
+| # | unit | state |
+|---|---|---|
+| 1, 2 | the help mark | BUILT (seat 3) |
+| 4 | the refusal notice | BUILT at 5986e1a024 (seat 4); its dossier and Realm pictures 8abbf51f6e (seat 5) |
+| 5 | the badge family | BUILT at afecf2deae for Badge, StateBadge, FounderBadge (seat 5); PILL a STOP, with unit 3 |
+| 6 | segmented and the phone's tabs (proposal 8) | NEXT, NOT STARTED |
+| 3, 13, 11's tinted fold | HELD for the owner's word | |
+| 12 | waits for the sign-in lane | |
+| 7 to 11 | a later seat's | |
+
+RESUME PLAN FOR UNIT 6 (from this STATE alone): `primitives/Segmented.jsx` (PART 3's ceilings: borderRadius 2, boxShadow 1;
+PART 1: 6 views and the shell, 11 sites, 3 pins; 13 / 12 px, a 999 px corner, a shadow on the chosen face) and
+`primitives/MobileTabStrip.jsx` (hex 3; generate, settlements, account, gallery; 2 pins; 12 px, GOLD_DEEP, opacity for its
+disabled tab). Guard first, red at the base (`badgeFamilyDrawing.test.jsx`'s pattern): no corner, no shadow, no run under 14
+px; chosen told by weight 800, the deepest ink and a 2 px deepest-ink rule under, unchosen weight 600 secondary ink
+(proposal 4), the hairline box in an ink token. Pins re-pointed only where one reads a drawing. Ceilings lowered in the
+commit (base, tip, difference). Proof as above (two scratch worktrees at the base and the unit, `proofPages.mjs` build and
+take, base twice; a scratch copy of the tool may add a probe). BY A BROWSER, base beside unit: the keyboard (arrow keys,
+tab order, `aria-pressed` / `aria-selected` spoken) equal; on a phone every tab at least 44 px to the touch, as many shown
+without scrolling as at the base. A golden or stored picture that moves: STOP for that file with its diff's size.
+
+SHARED CONTROLS 5 STOP <unit 6>: units 4a and 5 (Badge, StateBadge, FounderBadge) built; Pill a STOP with unit 3; unit 6
+left whole for the next seat (the seat's context would not carry its proofs and its browser checks).
