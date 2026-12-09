@@ -3424,3 +3424,117 @@ otherwise.
     wait on an amend; the doors wait on the reader's part C); a successor of the ground lane if unit 5 does not fit
     SITE-GROUND 10; the engine lane's wording successor; the owner's two sign-in questions and his word on the foot
     ("right" changes one value in one place).
+- **T-57 THE ENGINE LANE'S READER REFUSES ONE ROW AND AMENDS THREE: THE LANE DOES NOT JOIN AS BUILT, ITS SUCCESSOR
+  SEATED BY GUARANTEE; THE PAPER'S COST: THE EDGE DRAWN AHEAD OF TIME IS THE LEADING CURE AND IS NOT YET RULED (ITS
+  LOOK IS NOT TODAY'S AS PLANTED; MOST OF ADVANCED'S COST IS UNNAMED); TWO SCROLL FINDINGS MOVE TO THE GROUND; FOUR
+  LANES CLOSED AT A STOP AND RE-SEATED; OPERATIONS: THE ACCOUNT'S WINDOW (written 02:45 UTC on 2026-12-09).**
+  - 1. ENGINE CHECK 6 CLOSED at its context line (`lane/engine-check-6-2026-12-09` at 321e7dfd9), its words by row,
+    read by execution at 6d48d6c902 beside the base 454a365ce1. B3-2 unit 1: EC STANDS for one entry, for several, and
+    for a second eviction after the return. EC REFUSE where a write of the page is still waiting to be sent at the
+    eviction: a commit made before the eviction can then be lost from the save with no word. A LOSS THE LANE MADE: the
+    base keeps it (confirmed in the doubles; the real ordering plausible). EC AMEND, three rows: the same account
+    returning on a page where the Library is not mounted (the staged entries are refused as changed underneath and
+    remain for review; nothing is written); a second eviction during the return; an entry staged during the signed-out
+    time with a write waiting. The other-account clause: its second half STANDS on every road read; its first half is
+    true only of edits staged after the eviction (a wording amend, no code). NOT READ: B1, B2, B3-1, units 2a and 2c,
+    E3 beyond its roads, E4, E5, E6.
+  - 2. THE CHAIR'S RULINGS ON IT, by the reader's row labels. THE ENGINE LANE DOES NOT JOIN AS BUILT. The refusal is
+    cured first, red first, by the reader's guarantee: THE TOWN THE GIVE-BACK REOPENS HOLDS EVERY COMMIT THIS PAGE
+    MADE BEFORE THE EVICTION, WHETHER ITS WRITE HAS LANDED OR NOT; NO COMMIT OF THIS PAGE IS OVERWRITTEN IN THE SAVE
+    BY ITS OWN LATER COMMIT. The three amends are ONE FAMILY by the chair's reading (what the commit's existing review
+    compares against after the return), and the guarantee is ruled: AFTER THE SAME ACCOUNT'S RETURN, EVERY EDIT STAGED
+    BEFORE OR DURING THE SIGNED-OUT TIME COMMITS TO THE SAVE'S ROW ONCE AT THE NEXT COMMIT, ON EVERY PAGE, IN EVERY
+    ORDER OF SIGN-INS AND EVICTIONS, WITH OR WITHOUT A WRITE WAITING, WHATEVER THE LIBRARY'S LIST HOLDS; AN ENTRY IS
+    REFUSED AS CHANGED UNDERNEATH ONLY WHEN THE SAVE'S STORED ROW TRULY CHANGED UNDER IT, AND THEN THE PERSON IS TOLD
+    AND THE ENTRY REMAINS. NO NEW CHECK IS BUILT: the existing review is given the right thing to compare against; a
+    new server call, a change on the server or anything newly stored is a STOP. The two files outside the letter of
+    the lane's manifest are ruled inside the unit's reach (the Library's reopen lives there). "The first account, then
+    a second, then the first again" equals the base: NOT THIS LANE'S, not built, onto the not-guaranteed list. Two
+    rows the reader wrote probes for and did not run are executed by the successor.
+  - 3. A CORRECTION, SAID OUT LOUD. The engine lane's table for the owner carries the line "saved to the same save at
+    the next commit, on every road". The reader shows it is UNTRUE where the Library is not mounted, and the builders'
+    arms hid it: they set the saved list by hand after the sign-in, a step the page never takes there. The chair took
+    `ENGINE-CURE 13 BUILT` into T-55 on the builder's own arms. The line is corrected by the successor's close (true
+    as built, or said exactly as far as it is true), and the owner is told now. THE RULE IT TEACHES: AN ARM THAT SETS
+    BY HAND A STATE THE PAGE NEVER REACHES PROVES NOTHING ABOUT THE PAGE; a reader asks of every arm what it sets up
+    that the product does not.
+  - 4. ENGINE-CURE 14 SEATED (session_019yED1QAcf9Cr9cfbeLWQHC, `lane/engine-cure-2026-12-06` from a3d74682b6; its
+    predecessor read IDLE first): the refusal, the three amends measured first (what the base does on each road, what
+    the lane did before its last unit, and whether a person has a visible act that saves or discards a refused entry),
+    the two unexecuted rows, the clause's words. Its first turn is reading only; the reader hands it the text of its
+    probes by message (never pushed). A SECOND READER reads the cures and the rows not read before the lane joins.
+  - 5. THE PAPER'S COST. PAPER COST 1 closed `STOP unit 2` at 27823d89 (this replaces its `DONE` at 42b5e8a0: three of
+    the chair's messages reached it only after it had closed). MEASURED: the cost at a jump and at the start of a pass
+    is the run-time filter as a whole; ONE candidate holds the guarantee on /terms and Pricing: the uneven edge DRAWN
+    AHEAD OF TIME as small alpha images (its "C2'"). Pricing at 1440, the jump in ms, three takes, and the frames
+    dropped at the start of a pass, of 36: today 130.6, 98.1, 116 and 16; the mask off 32.2, 32.6, 31.5 and 6; C2'
+    49.5, 32.6, 32.4 and 3. It costs about 24 KB of images a visitor against 1.1 KB today, and it would retire the pin
+    of the sample masks in `tests/build/washOutlines.test.js` (the owner's signing, not a re-record). NOT RULED YET,
+    for three reasons: (a) by the chair's eye on the seat's pictures the candidate AS PLANTED is not today's edge (its
+    fade reaches further into the painting, its bites are shallower: the paper reads larger and softer), and the
+    guarantee says the outline reads as today's; (b) it is unproven on the Guide at 390; (c) on Create's Advanced form
+    the mask is about a quarter of the wash's steady cost and the rest is unnamed. NO SEAT'S CONTAINER CAN RUN WEBKIT
+    OR FIREFOX (the network policy blocks their downloads): the paper's foot and any new edge are PROVED IN CHROMIUM
+    ONLY. PAPER COST 2 SEATED (session_019yED1PwY6RjvUPTUbKtRsX, from 27823d8998): Advanced's wash taken apart at a
+    steady scroll; the candidate tuned to read as today's, with pictures; the Guide; every candidate on three pages at
+    both readings; the proposal amended. THE BUILD IS THE GROUND'S (a later ground seat), and the ground joins once.
+  - 6. TWO SCROLL FINDINGS MOVE TO THE GROUND by T-53's rule, each proved by taking it away. THE COMPENDIUM (SITE-PAGE
+    COMPENDIUM 9, unit 0, 1440, ten runs a side turn about): raster a frame with the paper's mask off against the
+    base, 18.941 against 19.629 on one page and 18.488 against 19.213 on the other: NO REAL DIFFERENCE; the tip as
+    built, run in the same sitting as a control, +3.991 and +4.765: REAL, reproduced. ADVANCED (SITE-PAGE CREATE G,
+    unit 0, in T-55). BOTH HOLD THE RELEASE UNTIL THE GROUND'S CURE IS JOINED AND THE PAGES RE-READ; neither holds its
+    own lane's joining.
+  - 7. SITE-PAGE CREATE G closed `STOP (G, b)` at fe06914c0, a right close at a section's boundary: section (a),
+    Character, BUILT at 8b0e556c2 (its arms 2 red at the base, 15 of 15 green at the tip; two plants bit and were
+    restored to the byte); the census rows that moved are ruling (2)'s only (the tick off "Random"); the request arms
+    equal on both tiers; no ceiling moved, no word changed. Its pictures (87e6244bc) are WITH THE OWNER: Advanced at
+    1440, today beside rebuilt; by this record Create's forms are "sample 4, beside wave 6". SITE-PAGE CREATE H SEATED
+    (session_019yED1RcygyE3NBYes6rtox, from fe06914c0e) for sections (b) to (f).
+  - 8. SITE-PAGE LANDING 7 closed `STOP <F, the scroll proof's reading (iii)>` (STATE at 26a0a9a2d; the product
+    unchanged since 5abdfd2a6). The closer is today's drawing to the pixel but for the five texts under 14 px (0
+    differing pixels of 1,035,360 with the five at the base's sizes); the landing's type sizes at 1440 fall 17 to 13
+    and its text colours 25 to 22; the lowest contrast on the closer is 4.74 to 1 ("Under development"; the base
+    4.77); a phone mounts no closer on either build. ONE ROW OF THE SCROLL PROOF IS OVER THE LINE: the first four
+    frames of a pass, the tip 1.934 against the base 1.600, the difference 0.334 against twice the standard error
+    0.291 (by paired differences 0.263). Its cause is not named. THE CHAIR'S READING, TO BE TESTED: the two builds
+    differ by 94 source files, most of them the join's (the reference is the lane's old base), and the container ran
+    in another regime from the seat before it. SITE-PAGE LANDING 8 SEATED (session_019yED1SiqCoGFKaYZz6QDx8, from
+    26a0a9a2db) to say whose the row is: the reference beside itself first; then the newest commit of the join the
+    lane holds beside the base, and the tip beside that commit; no sitting is thrown away (they are pooled). The
+    lane's close waits for the ground.
+  - 9. SHARED CONTROLS 5 closed `STOP <unit 6>` at d2e2fa2e93. Unit 5 BUILT at afecf2deae for Badge, StateBadge and
+    FounderBadge (square, a hairline of the ink, 14 px, one dark ink; gold kept for gold and the Founder, the rubric
+    for danger and Pending); its guard 6 red at the base, 6 green, five plants each red; Pill a right stop (held with
+    unit 3). Pages that moved: the landing at 1440 (9,074 to 9,077 px tall), Pricing at 1440 and 390; text and words
+    equal on all 150. Counts: borderRadius 77 to 74, rgba 157 to 155, tinted 160 to 152, rawColorLiteral 1,193 to
+    1,179. The phone census's moved rows are listed old beside new in its STATE for the joiner and re-recorded by
+    nobody; the liveness floor reads 1,999 against 2,000 (the owner's to sign). Lowest contrast on a real page 6.60.
+    ITS FIGURE "ON THE COMING PAPER" IS VOID (the colour is withdrawn, T-56). Its pictures (ef59df8e5e) are WITH THE
+    OWNER, said with what he loses (the fill of "Canon", the purple of "Narrated", the tints of four tones). SHARED
+    CONTROLS 6 SEATED (session_019yED1SUahht42P4PRtyGQJ, from d2e2fa2e93) for unit 6, the segmented control and the
+    phone's tabs, with a NEW RULING: ONE DRAWING MUST STAND ACROSS THE SITE. Create's form frame already draws its
+    Basic and Advanced switch square with a dark filled chosen side; the proposal tells the chosen side by weight and
+    a rule under it. The seat says which control that switch is and names the two drawings; the chair rules which
+    stands.
+  - 10. TAKEN WITHOUT A RULING NEEDED. FIGURES 14's measure (73083df46): four places mint an identifier (a person, a
+    founder, a card, a house), all in one file; the creating act's identity at each is the event's own id; the form is
+    the kind, then a hash of kind, role and that id; nothing is stored; no test pins the old form and no reader reads
+    its ordinal part. SITE-PAGE GALLERY 6: row 2.1 at 9bf5d960e and row 2.2 at 503bec78d (the reader's plants now
+    bite: P4 and P5 went from green to RED); no product file changed.
+  - 11. PICTURES WITH THE OWNER SINCE T-56, each with its tree and what is his to strike: Create's Advanced form,
+    today beside rebuilt (two; 87e6244bc); the badge family, every variant and the Founder on Pricing (two;
+    ef59df8e5e); the paper's edge, today beside the planted candidate (one; 27823d89), said to him as NOT YET today's
+    edge, with the choice it carries (the candidate tuned, or today's edge kept and the measured cost his to sign).
+  - 12. OPERATIONS: THE ACCOUNT'S USAGE WINDOW may cut every seat and this chair in the coming hours, and stays shut
+    for days when it does. By the operating standard's rule 23 no seat is slowed, held or re-tiered for it. WHAT IS
+    DONE FOR IT: every prompt since 02:43 UTC tells its seat to push at every unit with STATE whole; this record is
+    brought current at each check-in; the private hand-over file is given to the owner again. A SUCCESSOR CHAIR, ON
+    ANY ACCOUNT, RESUMES FROM THE PICK-UP FILE'S ROWS: a lane's tip and its STATE are the whole of a seat's work, and
+    a seat's session cannot be reached from another account, so a lane whose seat was cut is re-seated from its STATE.
+  - 13. OWED, in order. SITE-GROUND 10's close (the proofs on the built tree, the phone pictured two ways, the other
+    lanes' pages measured), then a ground seat for the reader's three guard amends and the cost's cure, then THE
+    GROUND JOINS ONCE. SERVER-VEIL 15's close, then its successor BY POINTER. The readers' remaining words (the doors;
+    the phone repairs' last two rows; the figures lane's other unit). A reader for the Gallery's two arms, the Guide's
+    amend, the figures amend and the engine's cures. Then the closes that wait for the ground (Pricing, the sign-in
+    family, Create's first screen, the landing, Create's desk form, the Compendium), a reader for each, and the page
+    families not started.

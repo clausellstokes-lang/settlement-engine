@@ -328,6 +328,12 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | FIGURES 14 (T-56) | session_019yED1SUQH3jb1fLKtWMcUV, `lane/figures-2026-12-05` from 73287b047d: the reader's amend of unit 7d (i) (an identifier once given is never given again), measure first, two arms red first |
 | SITE-PAGE GUIDE 6 (T-56) | session_019yED1Nyyfkf2EvWsHT7yHR, `lane/site-page-guide-2026-12-08` from 8452b906b1: the hover as before the cure; a standing browser guard for the row's press |
 | closed in T-56 | PAPER TONE 1 told to close `STOP: WITHDRAWN BY THE OWNER` (`lane/site-paper-tone-2026-12-09` is kept as a record and is NOT JOINED) |
+| ENGINE-CURE 14 (T-57) | session_019yED1QAcf9Cr9cfbeLWQHC, `lane/engine-cure-2026-12-06` from a3d74682b6: the reader's refusal and three amends on the give-back, measure first; the reader's probes come to it by message |
+| PAPER COST 2 (T-57, measure) | session_019yED1PwY6RjvUPTUbKtRsX, `lane/paper-cost-2026-12-09` from 27823d8998: Advanced's wash taken apart; the pre-drawn edge tuned to read as today's, with pictures; the Guide; the proposal amended |
+| SITE-PAGE CREATE H (T-57) | session_019yED1RcygyE3NBYes6rtox, `lane/site-page-create-2026-12-08` from fe06914c0e: Advanced's sections (b) to (f) onto the sheet, a section a commit |
+| SITE-PAGE LANDING 8 (T-57) | session_019yED1SiqCoGFKaYZz6QDx8, `lane/site-page-landing-2026-12-08` from 26a0a9a2db: whose the scroll proof's one row is (noise, the join's, the landing's own); no product change |
+| SHARED CONTROLS 6 (T-57) | session_019yED1SUahht42P4PRtyGQJ, `lane/shared-controls-2026-12-08` from d2e2fa2e93: unit 6, the segmented control and the phone's tabs; one drawing across the site |
+| closed in T-57 | ENGINE CHECK 6 (321e7dfd9: one row refused, three amended); PAPER COST 1 (`STOP unit 2`, 27823d89); SITE-PAGE CREATE G (`STOP (G, b)`, fe06914c0); SITE-PAGE LANDING 7 (`STOP <F>`, 26a0a9a2d); SHARED CONTROLS 5 (`STOP <unit 6>`, d2e2fa2e93) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -633,6 +639,17 @@ the owner's deploy order.
    pictured two ways; a look in his own Safari at the paper's new foot (proved in Chromium only). HIS TWO SIGN-IN
    QUESTIONS OF ITEM 23 STAND, put to him again on 2026-12-09 with the chair's yes to both. COMING TO HIM: the Guide's
    row on hover (today no ink changes; rebuilt, the label's does), in words.
+
+26. SINCE T-56 (T-57). TOLD TO HIM: the engine lane's line that an edit staged while signed out is "saved to the same
+   save at the next commit, on every road" is untrue where the Library is not open, until the lane's cure; and one
+   road can lose a commit, which the lane itself made (both being cured before the lane joins). HIS TO STRIKE BY
+   PICTURE: Create's Advanced form with its first section on the paper; the badge family in one ink (he loses the fill
+   of "Canon", the purple of "Narrated", four tints); the paper's edge drawn ahead of time (shown to him as planted,
+   not yet today's edge; a tuned picture is coming). HIS CHOICE ON THE PAPER'S EDGE: the edge drawn ahead of time
+   (about 24 KB more a visitor; the pin of the sample masks his to retire), or today's exact edge kept and the
+   measured scroll cost his to sign. COMING TO HIM: which of two drawings of a two-way switch stands across the site.
+   STILL OPEN: "right" for the one-line foot; the phone two ways; his own look in Safari (nothing here can run Safari
+   or Firefox); item 23's two sign-in questions.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
