@@ -1,0 +1,5 @@
+popup-reset-question @1440: #3 Start over with a different email [21, 310, 248.1, 45] -> Start over with a different email [21, 310, 378, 45]
+popup-reset-sent @1440: #1 Back to sign in [21, 166, 131.3, 45] -> Back to sign in [21, 166, 378, 45]
+popup-reset-question @390: #3 Start over with a different email [21, 318, 248.1, 45] -> Start over with a different email [21, 318, 309, 45]
+popup-reset-sent @390: #1 Back to sign in [21, 174, 131.3, 45] -> Back to sign in [21, 174, 309, 45]
+MOVED: 144 controls the same, 4 lines moved, 22 rows

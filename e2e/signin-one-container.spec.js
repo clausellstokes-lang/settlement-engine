@@ -29,6 +29,12 @@ async function wire(page) {
     sent.push({ method: req.method(), path: u.pathname, search: u.search, body: req.postData() });
     if (u.pathname === '/auth/v1/token') return r.fulfill(json({ error: 'invalid_grant', error_description: 'Invalid login credentials' }, 400));
     if (u.pathname.startsWith('/rest/v1/')) return r.fulfill(json([]));
+    if (u.pathname === '/functions/v1/auth-recovery') {
+      const body = JSON.parse(req.postData() || '{}');
+      if (body.action === 'lookup') return r.fulfill(json({ exists: true, slot: 1, questionId: 'first_street' }));
+      if (body.action === 'verify') return r.fulfill(json({ ok: true }));
+      return r.fulfill(json({ error: 'unavailable' }, 503));
+    }
     return r.fulfill(json({}));
   });
   return sent;
@@ -97,6 +103,33 @@ for (const [W, H] of WIDTHS) {
         sameBox(await boxOf(scope.getByRole('button', { name: 'Use a different email', exact: true })), ref, 'Use a different email');
       });
     }
+  });
+}
+
+// ── UNIT 0 (SIGNIN 11; the chair's ruling on SIGNIN 10's question): "Start over" (the security question) and "Back to
+// sign in" (the link sent) in the forgot-password flow take the same full drawing, for the owner's reason, consistency.
+// Each one's box equals the full-width plain button's ("Continue with Google", read in the same pop-up) in left, width
+// and height to a pixel, its words centred, a plain button's face; still a button. Plant `narrow`: red.
+for (const [W, H] of WIDTHS) {
+  test(`SIGNIN 11 unit 0 at ${W}: "Start over" and "Back to sign in" (forgot password) take the full-width plain button's box`, async ({ page }) => {
+    await page.setViewportSize({ width: W, height: H }); await wire(page);
+    await page.goto('/create');
+    await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
+    const d = page.getByRole('dialog');
+    await expect(d).toBeVisible();
+    const ref = await boxOf(d.getByRole('button', { name: /Continue with Google/ }), false);
+    await d.getByRole('button', { name: 'Forgot password?', exact: true }).click();
+    await d.locator('input[type=email]').first().fill(EMAIL);
+    await d.getByRole('button', { name: 'Continue', exact: true }).click();
+    const over = d.getByRole('button', { name: /^Start over/ });
+    await expect(over).toBeVisible();
+    sameBox(await boxOf(over), ref, 'Start over');
+    await d.locator('input[type=text]').first().fill('made-up answer');
+    await d.getByRole('button', { name: 'Verify answer', exact: true }).click();
+    const back = d.getByRole('button', { name: 'Back to sign in', exact: true });
+    await expect(back).toBeVisible();
+    await page.mouse.move(1, 1); // the pointer off the button it was pressed over (its hover face is not its face)
+    sameBox(await boxOf(back), ref, 'Back to sign in (the link sent)');
   });
 }
 

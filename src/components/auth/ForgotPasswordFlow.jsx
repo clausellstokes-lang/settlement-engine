@@ -144,7 +144,7 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
     return (
       <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
         <Alert type="success">{t('auth.recovery.sent')}</Alert>
-        <PlainButton onClick={onBackToSignIn}>
+        <PlainButton onClick={onBackToSignIn} full>
           {t('auth.button.backToSignIn')}
         </PlainButton>
       </div>
@@ -174,7 +174,7 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
         <AuthCTAButton onClick={handleVerify} disabled={loading || rateLimited || !answer.trim()}>
           {loading ? t('auth.button.working') : t('auth.recovery.verifyCta')}
         </AuthCTAButton>
-        <PlainButton onClick={startOver}>
+        <PlainButton onClick={startOver} full>
           {t('auth.recovery.startOver')}
         </PlainButton>
       </div>

@@ -1459,3 +1459,44 @@ FOR THE CHAIR (unit A): "Back to sign in" and "Start over" (the forgot-password 
 each in `ForgotPasswordFlow.jsx` would match them, if ruled.
 
 SITE-PAGE SIGNIN 10 STOP <step 2>: unit A and step 1 BUILT (the plain buttons full width and centred; the pop-up bounded at every width); steps 2 to 5, Tab, and the recovery measure not started, their order above
+
+## SITE-PAGE SIGNIN 11
+
+`git rev-parse HEAD` at seating: **`81488d97af2f0427a6d30da72ef387dd4e5cf3fa`** (the expected tip; the checkout stood at
+`3cc1b2db4` and was brought forward by a fast-forward). Seat: SITE-PAGE SIGNIN 11, the seventeenth chair's builder, this
+lane's one writer, from 2026-12-09 04:31 UTC. Work: unit 0 (the chair's ruling on SIGNIN 10's question), then the
+measure's plan (unit F) steps 2 to 5 with Tab kept inside, the New password redirect (prompt point 5), the pictures, and
+last the recovery-arrival measure. Readings under `signin11/`. Arms in `e2e/signin-one-container.spec.js` (run as SIGNIN
+10 wrote; plants `SIGNIN10_PLANT=<name>` where the plant is the arm's own, else a source plant restored by sha256).
+
+### UNIT 0: "START OVER" AND "BACK TO SIGN IN" TAKE THE FULL DRAWING (the chair's ruling; the owner may strike it)
+
+THE CHANGE (`src/components/auth/ForgotPasswordFlow.jsx` only, two lines; layout): `full` on the sheet's plain button for
+"Back to sign in" in the link-sent step and "Start over with a different email" in the security-question step: the
+full-width secondary button, exactly as unit A drew "Forgot password?". The panel's drawing (`PanelPlainButton`) ignores
+the prop. NOT moved: the email step's own "Back to sign in" (under "Continue"), outside the ruling (FOR THE CHAIR below).
+
+| arm (`SIGNIN 11 unit 0`, 2 tests: the pop-up at 1440 x 900 and 390 x 844; the stub answers the recovery lookup with a question and the answer with "sent") | base `81488d97a` | built | plant `narrow` |
+|---|---|---|---|
+| "Start over" and "Back to sign in" (link sent): left, width and height each within a pixel of "Continue with Google"'s in the same pop-up; words centred; a plain button's face; still a `button` | RED, 2 of 2 (e.g. Back to sign in 131.25 wide beside 309 at 390) | green (the spec whole: 8 passed) | RED, 2 of 2, 8 width-and-centre checks |
+
+The plant is the arm's own (the measured button set back to its own width at the column's start). The base red was read
+with the base file put back in the tree and the built file restored after: sha256 `51ae6cdb...e2873d0` before and after.
+The arm moves the pointer off the button before reading its face (the press of "Verify answer" leaves the pointer over
+"Back to sign in", whose hover face is not its face).
+THE FIELD TABLE: `fieldTable.mjs --compare part0/fieldTable-base-1440-presses.json signin11/fieldTable-unit0.json`:
+`EQUAL (1354 lines)`, exit 0.
+THE BOX CENSUS, step 1 (`signin10/boxes-step1.json`) beside unit 0 (`signin11/boxes-compare-unit0.txt`): MOVED 4 lines,
+144 controls the same, no region's size moved. The 4 are these two controls' WIDTH alone (left, top, height unchanged), in
+the pop-up: "Start over with a different email" 248.1 to 378 (1440) and 309 (390); "Back to sign in" (link sent) 131.3 to
+378 (1440) and 309 (390). /reset-password's rest state (the email step's "Back to sign in") did not move.
+GATES BY NAME (13 files, each through `gate-tail.sh`): `forgotPasswordFlow`, `authLinkBackSpellingContract`,
+`authFieldFocusContract`, `signinSheet`, `authModalKeyGuard`, `authMobileReflow` (6 files, 40 passed);
+`phoneChromeFloor.census`, `publicChromeFloor.census`, `voiceMechanics`, `negativeAssertionAnchor.walker`,
+`rawButtonBaseline`, `sovereigntyLightingContract.walker`, `a11y.audit` (5 failed 108 passed): the five reds are the base's
+own five (`voiceMechanics` 2, the JSX ratchet naming `src/components/gallery/CampaignStatePanel.jsx`;
+`negativeAssertionAnchor.walker`; `sovereigntyLightingContract.walker`; `phoneChromeFloor.census` 1); none names a file of
+this seat. No golden, snapshot or stored figure moved.
+FOR THE CHAIR: the forgot-password flow's FIRST step also prints "Back to sign in" (under "Continue"), drawn by the same
+plain button, still at its own width (131.3) at the column's start. The ruling named the link-sent one; this one is the
+same words one step earlier. One `full` would match it, if ruled.
