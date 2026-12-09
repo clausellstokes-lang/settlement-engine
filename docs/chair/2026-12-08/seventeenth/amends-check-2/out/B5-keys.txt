@@ -1,0 +1,36 @@
+AT 1440: Tab presses from the top to the first row: 20
+  1 tiers focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3498 px differ of 31552
+  2 economy focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3498 px differ of 31008
+  3 power focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3498 px differ of 31008
+  4 arcane focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3498 px differ of 31008
+  5 living focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3498 px differ of 31008
+  6 stress focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3498 px differ of 31008
+  7 neighbour focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3498 px differ of 31008
+  8 institutions focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3498 px differ of 31008
+  spoken (browser tree):
+  link: "Tiers & RoutesSize tiers, trade routes, and what each unlocks."  | label+line equal: true
+  link: "EconomyExports, imports, prosperity, and supply chains."  | label+line equal: true
+  link: "PowersGovernment types, blocs of powers, and legitimacy."  | label+line equal: true
+  link: "Magic & ReligionArcane institutions, deities, and faith systems."  | label+line equal: true
+  link: "Living WorldThe simulation verbs, dials, and how a region moves."  | label+line equal: true
+  link: "StressStressors, severity, and how compound conditions read."  | label+line equal: true
+  link: "Neighbour SystemRelationship types and their mechanical effects."  | label+line equal: true
+  link: "InstitutionsThe full institution catalog and what each provides."  | label+line equal: true
+AT 390: Tab presses from the top to the first row: 19
+  1 tiers focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 2431 px differ of 28044
+  2 economy focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 2430 px differ of 27702
+  3 power focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 2430 px differ of 27702
+  4 arcane focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3136 px differ of 27702
+  5 living focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 3012 px differ of 27702
+  6 stress focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 1414 px differ of 27702
+  7 neighbour focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 2430 px differ of 27702
+  8 institutions focus-visible true outline solid 3px rgb(160, 118, 42) offset 2px; focused beside blurred 2430 px differ of 27702
+  spoken (browser tree):
+  link: "Tiers & RoutesSize tiers, trade routes, and what each unlocks."  | label+line equal: true
+  link: "EconomyExports, imports, prosperity, and supply chains."  | label+line equal: true
+  link: "PowersGovernment types, blocs of powers, and legitimacy."  | label+line equal: true
+  link: "Magic & ReligionArcane institutions, deities, and faith systems."  | label+line equal: true
+  link: "Living WorldThe simulation verbs, dials, and how a region moves."  | label+line equal: true
+  link: "StressStressors, severity, and how compound conditions read."  | label+line equal: true
+  link: "Neighbour SystemRelationship types and their mechanical effects."  | label+line equal: true
+  link: "InstitutionsThe full institution catalog and what each provides."  | label+line equal: true

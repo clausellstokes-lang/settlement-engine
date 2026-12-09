@@ -199,4 +199,61 @@ IT IS: WITH THE POINTER ON THE LABEL THE ROW LOOKS AS ON 4945e44954; WITH THE PO
 TAKES THE LINK'S HOVER INK, WHERE 4945e44954 CHANGED NOTHING; THE LINE KEEPS ITS INK EVERYWHERE. If the chair wants the
 row to look as on 4945e44954 in every place of the pointer, that is a change of the look, for the owner's veto.
 
-B3, B4, B5: below when read.
+### B3. AT REST: TRUE
+
+The proof tool (`rebuild-guard/tools/proofPages.mjs` at the tip: `build` each tree, `take --only guide`, `compare`),
+8452b906b beside the tip: guide@1440 0 pixels changed, text equal, page words 2,412 and 2,412, shell 13 and 13;
+guide@390 0 pixels, text equal, 2,412 and 2,412, shell 18 and 18; compare exit 0 (`out/B3-guide-proof.md`). Both
+worktrees clean after (0 status lines). With B2's rest row (4945e44954 beside the tip, 0 px on both rows): at rest
+nothing a visitor sees changes.
+
+### B4. THE MERGE: TRUE
+
+The tip 2f30affdd is the close on b71b86eef, the merge of a0b968cc8 and the join cdd43784b (READ). The lane's own
+change against the join (`git diff --stat cdd43784b 2f30affdd`): 10 files, 616 insertions, 5 deletions, every one the
+Guide's: `src/components/HowToUse.jsx`, `src/styles/guidePage.css`, `tests/components/guideGrammar.test.jsx`,
+`e2e/guide-reference-rows.spec.js`, and the lane's record `docs/chair/2026-12-08/seventeenth/site-pages/guide/`
+(`STATE.md`, `tools/frameTrace.mjs`, `tools/hoverInk.mjs`, `tools/plants.sh`, `tools/plantsBrowser.sh`,
+`tools/rowTarget.mjs`). The Guide's guards by name on the merged tip, each through `scripts/gate-tail.sh`
+(`out/B4-guards.txt`): `guideGrammar` 5, `doorsGuideHowToUse` 4, `howToInversion` 2, `aboutCurrent` 8,
+`handbookVoice` 6, `handbookClaimsParity` 6, `howToUseLivingWorld` 7, `siteGrammarSheet` 18,
+`negativeAssertionAnchor.walker` 9, and the eight that read `e2e/` (the builder's list): `domainStrictBaseline` 12,
+`chainPrintSites.walker` 6, `deadCodeDisposition.walker` 10, `settlementMapSurfaceAllowlist.walker` 5,
+`engineGenerateBodyCap` 5, `ciGateHardening` 32, `enforcedByExists` 2, `moneyPathCoverageContract` 3: 17 files, 140
+tests, every exit 0; and the e2e guard, 10 runs green (B1). Not run here: the rest of the builder's 52-file list.
+
+### B5. THE KEYBOARD AND THE SPOKEN NAMES ON THE TIP: TRUE
+
+`tools/keys.cjs` on the tip's build, Chromium, 1440 and 390 (phone emulated) (`out/B5-keys.txt`): from the top, 20
+and 19 presses of Tab reach the first row; then eight stops in order, tiers, economy, power, arcane, living, stress,
+neighbour, institutions, each matching `:focus-visible` with an outline solid 3 px rgb(160,118,42), offset 2 px; the
+row's picture focused beside blurred changes 3,498 px at every stop at 1440, 1,414 to 3,136 px at 390 (every stop
+visibly marked). Spoken (the browser's accessibility tree, CDP): each row a link named its label then its line, all
+eight, both widths, e.g. "Tiers & RoutesSize tiers, trade routes, and what each unlocks." (label and line run
+together, as the first reader found before the rebuild).
+
+### PART B'S WORD: AC2 AMEND
+
+B1 AMEND (the guard reads two points of a row), B2 AMEND in words (the hover line true on the label only); B3, B4, B5
+TRUE. The guarantees to amend are said in B1 and B2.
+
+## WHERE THE READ STANDS (2026-12-09, from `date -u`)
+
+| part | row | word |
+|---|---|---|
+| A | A1 | 2.1 nothing lost; 2.2 one hold lost (the page file's negative, A2-N4) |
+| A | A2 | the first reader's three plants RED now; my four GREEN (each a real fault) |
+| A | A3 | green three times, each arm |
+| A | A4 | TRUE, no product file |
+| A | the part | AC2 AMEND |
+| B | B1 | AMEND |
+| B | B2 | AMEND (words); the veto row TRUE |
+| B | B3, B4, B5 | TRUE |
+| B | the part | AC2 AMEND |
+
+COUNTS: builds 4 trees plus 7 plant builds and 4 proof-tool builds; plants 18 (B1 7, A2 7 each in two trees, so 14
+runs), every planted file restored with sha256 equal; guard runs 1 clean, 7 planted, 10 unplanted; probes: 3 six-point
+press runs, 3 hover runs, 3 fold probes, 1 keyboard run; vitest runs by name: 2 clean, 14 planted, 6 for A3, 17 for B4.
+HELD BACK (RULE 13): 6 plant forms (B1-P4, B1-P5, A2-N1 to A2-N4), sent to the chair by message.
+NOT READ: the guard on the dev server CI uses; hover at 390; the builder's full 52-file gate list (17 read); A2-N3's
+second head READ in the source, not rendered.
