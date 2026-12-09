@@ -1607,3 +1607,37 @@ stand 123 px shorter on New password (ending 48 px under "Back to sign in" inste
 and on Verify, and 42 px shorter on Reset. Sign in and Register already fill their paper and would not change. Below the
 paper's new end the phone shows the same faint veiled ground the desk shows, down to the bar; the difference on a phone
 is slight to the eye, as the panes show. Nothing of this is built.
+
+### UNIT 3: THE OTHER LANES' PAGES, READ ONLY (2026-12-09 ~02:50 to 03:02 UTC; rows `proofs-built/other-lanes-u3.txt`)
+
+Each lane's tip merged `--no-commit` into this lane's 13177a60a in a scratch worktree (never committed, never pushed);
+every merge clean after the two shared conflicts taken whole; the generator `--check` OK on each; each built
+(`--mode e2e`) and its reachable washed address read by `paperSize.mjs` at 1440 and 390, /terms the reference (room 80
+and 64, slack 114 and 40). Tips: pricing 8e7e6dc1f, create fe06914c0, create-first 51b98ff90, compendium e91b7e43e,
+gallery 0bc277e03, guide 8452b906b, landing 26a0a9a2d, the join cdd43784b. SHORT: the room under the last thing above
+the reference's; NARROW: the opaque paper's width less the widest thing above the reference's (more than 1 px each).
+| lane | address | 1440: room / slack | 390: room / slack | reads |
+| --- | --- | --- | --- | --- |
+| pricing | /pricing (working) | -7 / 96 | -47 / 40 | not short, not narrow; the last `p` stands 7 px (desk) and 47 px (phone) BELOW the opaque paper's foot, on the dissolve; at 390 no mechanism applies, so it is the page's own |
+| compendium | /compendium, the hub (working) | 64 / 96 | 48 / 40 | neither (the sheet's own room, 64 as the sign-in family's) |
+| gallery | /gallery, the list (working) | -191 / 352 | -145 / 40 | NARROW by 238 px at 1440 (widest the search field, 688 of 1040); the lowest thing the measure finds is `input#_r_t_` at 951 (desk), a `span` at 959 (phone), under the paper's foot: the page's own (390 has no mechanism), to be read by that lane |
+| create | /create (the lane washes `basic` and `advanced`, reached only with a state) | no paper at the address | no paper | not read: no washed page by address |
+| create-first | /create, the first screen (working) | 64 / 320 | 48 / 40 | NARROW by 206 px at 1440 (widest the `h1`, 720 of 1040) |
+| guide | /about/guide (reading) | 80 / 112 | 64 / 40 | neither |
+| landing | / | no wash listed | no wash | not read: the lane lists no washed view |
+| the join (the Hall) | /first-hundred (reading) | 80 / 114 | 64 / 40 | neither |
+THE CREATE FIRST-SCREEN ROW (asked by that lane): at 1440 by 900, /create's document is 1552 px high with this lane's tip
+merged and 1552 px without it (the lane's tip alone, built the same way): THIS LANE'S PAPER ADDS NO HEIGHT THERE (as (d)
+proves on every page: the mechanism moves no box and no footer). The floating arrow showing is that page's own height,
+652 px past the screen, not the paper's foot.
+
+### SITE-GROUND 10: CLOSE
+
+`SITE-GROUND 10 BUILT a7189f5ba` and this STATE's push: UNIT 1 done (every proof holds, no STOP; pushed 13177a60a), UNIT
+2 done (the pictures alone, a7189f5ba), UNIT 3 done (read only, above). UNIT 4 ("HOW A PAGE DECLARES A NARROW COLUMN")
+NOT STARTED: this seat's context would not carry it; a successor writes it from unit 3's two NARROW rows (gallery 238,
+create-first 206) and the `form` width name of SITE-GROUND 9. No product file changed by this seat. HOW THIS SEAT RAN
+THINGS: `npm ci`; scratch worktrees under the scratchpad (`base`, `mb`, `mt` the merges, `u3-<lane>`, `cf-alone`),
+node_modules linked; builds `npm run build -- --mode e2e --outDir <dir>` (the postbuild prerender fails on `./dist`, the
+vite build is whole); served `npx vite preview --outDir <dir> --port <p> --strictPort` (4191 base merge, 4192 tip merge,
+4193 tip merge with `form`, 4194 the phone variant); the headless shell link 1223 -> 1243 as SITE-GROUND 9 made it.

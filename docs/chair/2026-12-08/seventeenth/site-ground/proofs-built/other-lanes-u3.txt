@@ -1,0 +1,16 @@
+fourth-join              /first-hundred  1440 washed=True sheet=reading room=80 (ref 80) slack=114 (ref 114) widest=552 paperW=666  
+fourth-join              /first-hundred   390 washed=True sheet=reading room=64 (ref 64) slack=40 (ref 40) widest=350 paperW=390  
+site-page-compendium     /compendium     1440 washed=True sheet=working room=64 (ref 80) slack=96 (ref 114) widest=944 paperW=1040  
+site-page-compendium     /compendium      390 washed=True sheet=working room=48 (ref 64) slack=40 (ref 40) widest=350 paperW=390  
+site-page-create-first   /create         1440 washed=True sheet=working room=64 (ref 80) slack=320 (ref 114) widest=720 paperW=1040  NARROW +206
+site-page-create-first   /create          390 washed=True sheet=working room=48 (ref 64) slack=40 (ref 40) widest=350 paperW=390  
+site-page-create         /create         1440 washed=False sheet=None room=None (ref 80) slack=None (ref 114) widest=910 paperW=None no paper 
+site-page-create         /create          390 washed=False sheet=None room=None (ref 64) slack=None (ref 40) widest=324 paperW=None no paper 
+site-page-gallery        /gallery        1440 washed=True sheet=working room=-191 (ref 80) slack=352 (ref 114) widest=688 paperW=1040  NARROW +238
+site-page-gallery        /gallery         390 washed=True sheet=working room=-145 (ref 64) slack=40 (ref 40) widest=350 paperW=390  
+site-page-guide          /about/guide    1440 washed=True sheet=reading room=80 (ref 80) slack=112 (ref 114) widest=554 paperW=666  
+site-page-guide          /about/guide     390 washed=True sheet=reading room=64 (ref 64) slack=40 (ref 40) widest=350 paperW=390  
+site-page-landing        /               1440 washed=False sheet=None room=None (ref 80) slack=None (ref 114) widest=1440 paperW=None no paper 
+site-page-landing        /                390 washed=False sheet=None room=None (ref 64) slack=None (ref 40) widest=358 paperW=None no paper 
+site-page-pricing        /pricing        1440 washed=True sheet=working room=-7 (ref 80) slack=96 (ref 114) widest=944 paperW=1040  
+site-page-pricing        /pricing         390 washed=True sheet=working room=-47 (ref 64) slack=40 (ref 40) widest=350 paperW=390  
