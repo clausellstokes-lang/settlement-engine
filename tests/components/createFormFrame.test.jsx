@@ -336,8 +336,42 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       for (const b of heads) fireEvent.click(b);
       const hints = folds.map((f) => f.querySelector(':scope > .sheet-fold-body > p.sg-help-line')?.textContent);
       expect(hints.map((t) => (t || '').split(' ')[0])).toEqual(['Force', 'Guarantee', 'Control']);
-      const panelInside = (el) => !!el.closest('.sheet-fold-body > :not(.sg-help-line)') || !!el.closest('button[aria-label^="Help: "]');
+      // (e) is rebuilt a panel a commit (SITE-PAGE CREATE I): a panel not yet rebuilt is left out here; Trade's is in
+      const pending = folds.filter((f) => !PANELS_REBUILT.includes(f.querySelector(':scope > button .sheet-fold-title')?.textContent));
+      const panelInside = (el) => pending.some((f) => f.contains(el.closest('.sheet-fold-body > :not(.sg-help-line)'))) || !!el.closest('button[aria-label^="Help: "]');
       drawsNothing(section, 'the constraints', panelInside);
+    });
+  }
+
+  // (e) THE THREE PANELS INSIDE THE FOLDS, a panel a commit (SITE-PAGE CREATE I, 2026-12-09). Trade Dynamics first, with
+  // the strip the three panels share (ControlsStrip: its only callers are these panels): no band, no tinted ground, no
+  // coloured stripe, no text under 14 px; every word as printed today; a good's state told by more than colour (forced:
+  // heavy, its word; excluded: struck through, its word), no control gaining a pressed state.
+  const PANELS_REBUILT = ['Trade Dynamics'];
+  for (const tier of ['free', 'premium']) {
+    test(`advanced, desk, ${tier}: Trade Dynamics' panel is the sheet's; no band, ground, stripe or text under 14 px`, () => {
+      M.mobile = false;
+      seatTier(tier);
+      const { container } = render(<GenerateWizard isMobile={false} />);
+      const fold = [...container.querySelectorAll('section.sheet-fold')].find((f) => /Trade Dynamics/.test(f.textContent));
+      fireEvent.click(fold.querySelector(':scope > button'));
+      const body = fold.querySelector(':scope > .sheet-fold-body');
+      const strip = body.querySelector('.cr-strip');
+      expect(strip, 'the strip is the sheet\'s line').not.toBeNull();
+      const pressedBefore = [...body.querySelectorAll('[aria-pressed]')].length;
+      fireEvent.click([...strip.querySelectorAll('button')].find((b) => b.textContent === 'Expand All'));
+      const goods = [...body.querySelectorAll('[role="button"].cr-good')];
+      expect(goods.length, 'every good, exports and imports').toBeGreaterThan(10);
+      fireEvent.click(goods[0]); fireEvent.click(goods[0]); // allow > force > exclude
+      fireEvent.click(goods[1]); // allow > force
+      const now = [...body.querySelectorAll('[role="button"].cr-good')];
+      const label = (g) => g.lastElementChild.textContent;
+      expect([label(now[0]), now[0].classList.contains('cr-good--excluded')], 'excluded: its word, struck').toEqual(['\u2715 Excluded', true]);
+      expect([label(now[1]), now[1].classList.contains('cr-good--forced')], 'forced: its word, heavy').toEqual([' Forced', true]);
+      expect([label(now[2]), now[2].className], 'allowed: its word, plain').toEqual(['\u25cb Allow', 'cr-good']);
+      expect([...body.querySelectorAll('[aria-pressed]')].length, 'no control gains a pressed state').toBe(pressedBefore);
+      expect(strip.textContent).toMatch(/1 forced · 1 excluded/);
+      drawsNothing(body, 'Trade Dynamics');
     });
   }
 

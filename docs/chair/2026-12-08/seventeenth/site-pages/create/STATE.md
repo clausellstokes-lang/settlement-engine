@@ -1109,8 +1109,9 @@ Started on `git rev-parse HEAD` = b4c1f2b854219a6c382dea7ce43544feafe421c3 (the 
 behind origin; fast-forwarded to the expected tip; tree clean; `npm ci` in the fresh container).
 
 ### THE PLAN, UNIT BY UNIT
-1. "Designer mode" on the form (the chair's added unit, H's last section, whole): BUILT (this commit).
-2. Section (e), the three panels inside the folds: NEXT.
+1. "Designer mode" on the form (the chair's added unit, H's last section, whole): BUILT e595f2a03; pictures 303794cb9.
+2. Section (e), the three panels inside the folds, a panel a commit: Trade Dynamics (with the strip the three share)
+   BUILT (the commit after 303794cb9); Available Services and Institutions NOT BUILT (see the RESUME PLAN).
 3. Section (f), Place in Region and the closeout ("Your settings"): after (e).
 
 ### UNIT 1, "DESIGNER MODE" ON THE FORM: BUILT (this commit)
@@ -1159,3 +1160,84 @@ the row arm's lines the same). Lint clean on the changed files. COUNTS: none mov
 PICTURES OF UNIT 1: `pictures-i-designer/` (the form's top, Basic and Advanced, 1440 and 390, today b4c1f2b85 beside
 rebuilt), taken with the new sibling tool `tools/shootFormTop.mjs`; pushed alone in the commit after this one. To be
 removed with the lane's other pictures in a commit of their own before the lane's close.
+
+### (e), PANEL 1: TRADE DYNAMICS AND THE STRIP THE THREE PANELS SHARE: BUILT (this commit)
+MEASURED FIRST: InstitutionalGrid 525 lines (41 inline styles, 25 FS sizes, 42 colour literals), ServicesTogglePanel 238
+(18, 12, 7), TradeDynamicsPanel 225 (21, 13, 13), and ControlsStrip 96 (the strip; its only callers are these three
+panels, so it is Create's own). Every one has a single product caller (LayeredConfigurationPanel's constraint folds).
+This seat's context carries one panel: Trade (the smallest) with the strip.
+`ControlsStrip.jsx`: drawn by classes `cr-strip*` (createForms.css): no CARD_HDR band and edge, no longer sticky over
+the list (it is the panel's first line), the search field square at 14 px (was 11.5), Force All, Reset, Exclude All,
+Expand All, Collapse All and the three filters the page's square chips `crChipStyle` (were Button sm gold, secondary,
+danger; a filter's chosen chip dark and heavier, told by the aria-pressed it carried), the 1 px bar between the button
+groups gone, the counts ("No overrides active", "n forced", "n excluded"), "All sizes" and the legend at 14 px in ink
+(were 9 to 10 px in gold, red, blue). Every word, glyph and name as printed today. THE STRIP NOW DRAWS SO IN ALL THREE
+PANELS (Institutions and Services keep today's insides otherwise, until their panels).
+`TradeDynamicsPanel.jsx`: drawn by classes `cr-goods*` and `cr-good*`: no box round the panel, no tinted grounds, no gold
+stripe on a forced good, the category word (was a 9 px tinted tag in six hues) plain at 14 px, weight 700; the two lists
+(Export Goods, Import Goods) under a hairline head in the label voice, their counts at 14 px; each good a row over a
+hairline. A good's state by more than colour, no new pressed state: forced, its word " Forced" and the row's name heavy
+(800); excluded, its word "✕ Excluded" heavy and the name struck through (as today); allowed, "○ Allow", plain. The
+category map keeps its labels and loses its 12 colours.
+THE RINGS AND MARKS ON THE GOODS ARE KEPT: "○ Allow", "✕ Excluded" and the legend's "○ Allow → ◆ Force → ✕ Exclude" are
+printed state words that are every good's census name and request act: ruling (2) names the ticks on chosen chips and
+the ring of "No. Historical mode", not these; removing them would move every good's row (a STOP). Listed FOR THE CHAIR.
+THE ARM (`createFormFrame.test.jsx`): `PANELS_REBUILT = ['Trade Dynamics']`; the constraints' arm leaves out only the
+panels not yet rebuilt (by their fold's title); new arms "advanced, desk, <tier>: Trade Dynamics' panel is the sheet's;
+no band, ground, stripe or text under 14 px" (the fold opened, the strip `.cr-strip`, Expand All pressed, the first
+good cycled to excluded and the second to forced: their words and classes, the third plain; no control gains
+aria-pressed; the strip's "1 forced · 1 excluded"; `drawsNothing` on the whole fold body).
+RED FIRST, CONFIRMED (the test file alone on 303794cb9): 4 red (the constraints' arm, "no box or band edge (the
+constraints: <div> "Force AllResetExclude All...": expected 'medium'", and the new arm, "the strip is the sheet's line:
+expected null"), 18 green. TIP: 22 of 22 green (with siteGrammarSheet, 41 of 41). PLANT, CONFIRMED: the category word
+set at 12 px inline: 2 red ("no text under 14 px (Trade Dynamics: <span cr-good-cat> "Manufactured")"); restored, sha256
+TradeDynamicsPanel 9725ed0e7770ba9c = .
+THE CENSUS: no row moved (11 passed, 2 skipped).
+GATES by name (22 files: every test reading ControlsStrip, TradeDynamicsPanel or createForms.css, by search, with the
+goods and forced-house tests, rawColorLiteral and phoneChromeFloor): 172 passed; red only phoneChromeFloor x2 (the walk
+1970, 13 fewer than 1983: the strip's and Trade's FS sizes; the row arm's lines the same as at unit 1 and at H's close).
+Lint clean.
+COUNTS (base b4c1f2b85 / tip / difference): rawColorLiteral `BUDGET` 1185 / 1168 / -17 (Trade's category tints and
+grounds, stripe and edges), lowered through its door with its dated note. deepCraftKillList: unmoved.
+FOR THE OWNER (e, Trade): inside "Trade Dynamics" (opened): the beige strip at the top is gone; the search box and
+the buttons (Force All, Reset, Exclude All, Expand All, Collapse All, All, Forced, Excluded) are the page's square
+buttons in normal size type, the chosen filter dark; "Export Goods" and "Import Goods" are lines across the page with
+their name in capitals; each good is a line with its name, its kind ("Manufactured", "Luxury" ...) in plain bold letters
+(the coloured tags are gone), and its state at the right: a forced good is bold, an excluded one struck through. The
+same search box and buttons also look so inside "Institutions" and "Available Services"; the rest of those two is still
+today's.
+THE REQUEST ARMS AFTER (e) TRADE (`CREATE_ADVANCED_REQUESTS=1`, both tiers, on this tree): 4 passed (4), 396 s, exit 0
+(2026-12-09 04:13 to 04:19 UTC): THE REQUEST MADE FOR EVERY CHOICE IS EQUAL, free and paid.
+
+### THE READER'S TABLE, (e) TRADE (every test whose text this seat edited for it; old beside new)
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/createFormFrame.test.jsx (the constraints' arm) | `panelInside` leaves out everything inside the three fold bodies but their help lines | `panelInside` leaves out only the fold bodies of panels not in `PANELS_REBUILT` (by the fold's title): Trade's whole body is now held to no card, band, corner, shadow or text under 14 px |
+| tests/components/createFormFrame.test.jsx (new) | none | `PANELS_REBUILT = ['Trade Dynamics']`; two arms "advanced, desk, <tier>: Trade Dynamics' panel is the sheet's; no band, ground, stripe or text under 14 px" |
+| tests/lint/rawColorLiteral.test.js | `BUDGET = 1185` | `BUDGET = 1168` with its dated note |
+
+### FOR THE CHAIR
+- The marks printed on the goods ("○ Allow", "✕ Excluded") and the strip's legend ("○ Allow → ◆ Force → ✕ Exclude")
+  are kept: they are state words every good carries in its census name and request act (the good is a `role="button"`
+  named by its text), and ruling (2) names the chosen chips' ticks and the Historical ring, not these. To drop the rings
+  would move every good's census row and act label: a ruling for the owner, not a layout step. Institutions and
+  Services print the same marks (to be measured by the next seat).
+- The strip is no longer sticky at the top of its panel while its list scrolls (on the sheet it is the panel's first
+  line; a sticky line with no ground would lie over the goods). Layout; said here in case the chair rules otherwise.
+- " Forced" keeps its leading space (today's text: a glyph lost before it long ago); a word, not this lane's.
+
+### RESUME PLAN (for a successor, from this section alone; supersedes H's point 0 for (e))
+0. `npm ci`. Unit 1 BUILT e595f2a03 (pictures 303794cb9). (e) Trade with the strip BUILT (this commit). The guard is as
+   H's: the frame arms, the census arms by name, the request arms (`CREATE_ADVANCED_REQUESTS=1`, background, end read
+   through a file), phoneChromeFloor red x2 with the walk falling (1970 now; never re-recorded).
+1. (e) continued, a panel a commit, red first: add the fold's title to `PANELS_REBUILT` in `createFormFrame.test.jsx`
+   and write its arm like Trade's (open the fold, exercise a force and an exclude, `drawsNothing` on the fold body).
+   (e2) `ServicesTogglePanel.jsx` (238 lines; the strip already the sheet's): its rows, chips and tints to classes
+   under `.sg` in createForms.css, a state told by more than colour, no new `aria-pressed`, every word kept.
+   (e3) `InstitutionalGrid.jsx` (525 lines, 42 colour literals): the same; measure first, it may need a seat of its own.
+   Lower rawColorLiteral's `BUDGET` (and deepCraftKillList's `rgbaLiterals` if it moves) in the panel's commit.
+2. (f) PlaceInRegionCard.jsx and WizardCloseout.jsx, as H's plan says: the locked purchase control's act, words and gold
+   stay exactly; no selling pin loosened.
+3. Pictures: `pictures-i-designer/` (unit 1) and `pictures-i-close/` (this close), with G's and H's, to be removed in a
+   commit of their own before the lane's close. The whole-page picture is taken by `tools/shootAdvancedWhole.mjs`,
+   which hides the fixed layer for the long capture only.

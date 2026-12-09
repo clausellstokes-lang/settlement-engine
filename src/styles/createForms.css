@@ -104,3 +104,41 @@
 .sg .cr-folds { max-width: 58.875rem; }
 .sg .cr-folds > div:last-child > .sheet-fold { border-bottom: 1px solid var(--oc-ink-hairline); }
 .sg .sheet-fold-body > .sg-help-line:first-child { margin: 0 0 var(--space-3); }
+
+/* (e) THE PANELS INSIDE THE CONSTRAINT FOLDS (SITE-PAGE CREATE I, 2026-12-09), a panel a commit. THE STRIP the three
+   panels share (ControlsStrip.jsx): the sheet's line, no band, not sticky; the search field square at 14 px; the
+   counts, the "All sizes" word and the legend at 14 px in ink. */
+.sg .cr-strip { display: flex; flex-direction: column; gap: var(--space-3); margin: 0 0 var(--space-4); }
+.sg .cr-strip-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.sg .cr-strip-search { position: relative; flex: 1 1 200px; min-width: 160px; }
+.sg .cr-strip-search input { width: 100%; box-sizing: border-box; min-height: 44px; padding: var(--space-2) var(--space-7) var(--space-2) var(--space-3);
+  border: 1px solid var(--oc-btn-border); border-radius: 0; background: transparent; color: var(--oc-ink-strong);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; }
+.sg .cr-strip-clear { position: absolute; right: var(--space-2); top: 50%; transform: translateY(-50%); display: inline-flex; }
+.sg .cr-strip-note { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.sg .cr-strip-strong { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 800; color: var(--oc-ink-strong); }
+.sg .cr-strip-legend { margin-left: auto; }
+.sg .cr-strip-legend strong { color: var(--oc-ink-strong); }
+
+/* TRADE DYNAMICS (TradeDynamicsPanel.jsx): two folds of goods under hairlines, each good a row over a hairline; a
+   good's state told by its word AND its weight (forced: heavy) or its strike (excluded), never by a hue. */
+.sg .cr-goods-head { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; padding: var(--space-2) 0;
+  border: 0; border-top: 1px solid var(--oc-ink-hairline); background: transparent; cursor: pointer; text-align: left;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.sg .cr-goods-title { flex: 1; display: flex; align-items: center; gap: var(--space-3); }
+.sg .cr-goods-label { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oc-ink-strong); }
+.sg .cr-goods-strong { font-weight: 800; color: var(--oc-ink-strong); }
+.sg .cr-goods-list { max-height: 360px; overflow-y: auto; border-top: 1px solid var(--oc-ink-hairline); }
+.sg .cr-goods-none { padding: var(--space-3) 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-style: italic; color: var(--oc-ink-secondary); }
+.sg .cr-good { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--oc-ink-hairline);
+  cursor: pointer; user-select: none; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
+.sg .cr-good-main { flex: 1; min-width: 0; }
+.sg .cr-good-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.sg .cr-good-name { font-weight: 600; color: var(--oc-ink-strong); }
+.sg .cr-good-cat { font-weight: 700; color: var(--oc-ink-secondary); }
+.sg .cr-good-needs { font-style: italic; color: var(--oc-ink-secondary); }
+.sg .cr-good-desc { margin: var(--space-1) 0 0; line-height: 1.45; color: var(--oc-ink-secondary); }
+.sg .cr-good-state { flex-shrink: 0; font-weight: 400; color: var(--oc-ink-secondary); }
+.sg .cr-good--forced .cr-good-name, .sg .cr-good--forced .cr-good-state { font-weight: 800; color: var(--oc-ink-strong); }
+.sg .cr-good--excluded .cr-good-name { text-decoration: line-through; color: var(--oc-ink-secondary); }
+.sg .cr-good--excluded .cr-good-state { font-weight: 700; color: var(--oc-ink-strong); }

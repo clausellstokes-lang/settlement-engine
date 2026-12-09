@@ -1,22 +1,22 @@
 import { useState, useMemo } from 'react';
 import ControlsStrip from './ControlsStrip.jsx';
-import { GOLD, INK, MUTED, SECOND, BORDER, sans, FS, swatch, CARD_ALT } from './theme.js';
 import { useStore } from '../store/index.js';
 import { selectTierForGrid } from '../store/selectors.js';
 import {GOODS_MODIFIERS_BY_TIER} from '../data/tradeGoodsData';
 import {TIER_ORDER} from '../generators/helpers';
 
-const CAT_COLORS = {
-  agricultural:  { bg:'#f0faf2', text:'#1a5a28', label:'Agricultural' },
-  raw_materials: { bg:'#faf4e8', text:'#7a5010', label:'Raw Material'  },
-  manufactured:  { bg:'#f0f4ff', text:'#1a2a8a', label:'Manufactured'  },
-  luxury:        { bg:'#faf0ff', text:'#6a1a8a', label:'Luxury'         },
-  services:      { bg:'#f0f8ff', text:'#1a5a8a', label:'Service'        },
-  food_processed:{ bg:'#fff4e8', text:'#8a4010', label:'Processed'      },
+// ON THE SHEET (SITE-PAGE CREATE I, 2026-12-09, section (e)): the panel's one caller is Create Advanced's "Trade
+// Dynamics" fold, so it is drawn by Create's own stylesheet (src/styles/createForms.css, `cr-good*` and `cr-goods*`
+// under `.sg`): no box round the panel, no tinted grounds, no gold stripe, no category tints, no text under 14 px. A
+// good's state is told by more than colour, with no new pressed state: forced, its word and the row set heavy;
+// excluded, its word and the name struck through (as today); allowed, its word, plain. Every word as before.
+const CAT_LABELS = {
+  agricultural: 'Agricultural', raw_materials: 'Raw Material', manufactured: 'Manufactured',
+  luxury: 'Luxury', services: 'Service', food_processed: 'Processed',
 };
 
-function catColor(cat) {
-  return CAT_COLORS[String(cat||'').toLowerCase()] || { bg:'#f7f0e4', text:SECOND, label:'' };
+function catLabel(cat) {
+  return CAT_LABELS[String(cat||'').toLowerCase()] || '';
 }
 
 function getGoodsForTier(tier) {
@@ -40,56 +40,41 @@ function goodKey(tier, goodName) { return `${tier}_good_${goodName}`; }
 // Card-click cycle: allow → force → exclude → allow
 function GoodCard({ good, state, onCycle }) {
   const { _allow, force, forceExclude } = state;
-  const cc          = catColor(good.category);
+  const cat         = catLabel(good.category);
   const isForced    = force && !forceExclude;
   const isExcluded  = forceExclude;
-  const _isAllowed   = !isForced && !isExcluded;
 
-  const bg         = isForced ? '#efe8d0' : '#faf6ef';
-  const borderLeft = `3px solid ${isForced ? GOLD : 'transparent'}`;
   const labelText  = isForced ? ' Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
-  const labelColor = isForced ? GOLD : MUTED;
+  const cls = isForced ? 'cr-good cr-good--forced' : isExcluded ? 'cr-good cr-good--excluded' : 'cr-good';
 
   return (
-    <div onClick={onCycle} role="button" tabIndex={0} onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onCycle(); } }} style={{
-      display:'flex', alignItems:'flex-start', gap:8,
-      padding:'6px 12px 6px 10px',
-      background:bg, borderLeft, borderBottom:'1px solid #f0e8d8',
-      cursor:'pointer', userSelect:'none', WebkitTapHighlightColor:'transparent',
-       transition:'background 0.1s',
-    }}>
-      <div style={{flex:1, minWidth:0}}>
-        <div style={{display:'flex', alignItems:'baseline', gap:6, flexWrap:'wrap'}}>
-          <span style={{fontWeight:600, fontSize:FS.sm, color:isExcluded?MUTED:INK, textDecoration:isExcluded?'line-through':'none'}}>{good.name}</span>
-          {cc.label && <span style={{fontSize:FS.xxs, fontWeight:700, color:cc.text, background:cc.bg, padding:'0 4px'}}>{cc.label}</span>}
-          {good.requiredInstitution && <span style={{fontSize:FS.xxs, color:MUTED, fontStyle:'italic'}}>needs {good.requiredInstitution}</span>}
+    <div onClick={onCycle} role="button" tabIndex={0} onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onCycle(); } }} className={cls}>
+      <div className="cr-good-main">
+        <div className="cr-good-line">
+          <span className="cr-good-name">{good.name}</span>
+          {cat && <span className="cr-good-cat">{cat}</span>}
+          {good.requiredInstitution && <span className="cr-good-needs">needs {good.requiredInstitution}</span>}
         </div>
-        {good.desc && <p style={{fontSize:FS.xs, color:SECOND, lineHeight:1.3, marginTop:1, marginBottom:0}}>{good.desc}</p>}
+        {good.desc && <p className="cr-good-desc">{good.desc}</p>}
       </div>
-      <span style={{fontSize:FS.micro, fontWeight:700, color:labelColor, flexShrink:0, marginTop:2, letterSpacing:'0.03em'}}>{labelText}</span>
+      <span className="cr-good-state">{labelText}</span>
     </div>
   );
 }
 
 function SectionHeader({ label, forced, allowed, _total, isOpen, onToggle }) {
   return (
-    <button type="button" onClick={onToggle} style={{
-      width:'100%', display:'flex', alignItems:'center', gap:8, padding:'7px 12px',
-      background: isOpen ? '#f0ead8' : '#faf4e8',
-      border:'none', borderTop:'1px solid #e0d0b0',
-      cursor:'pointer', textAlign:'left', fontFamily:sans,
-      WebkitTapHighlightColor:'transparent',
-    }}>
-      <span style={{flex:1, display:'flex', alignItems:'center', gap:6}}>
-        <span style={{fontSize:FS.sm, fontWeight:700, color:INK, fontFamily:"'Crimson Text', Georgia, serif"}}>{label}</span>
-        {forced>0 && <span style={{fontSize:FS.micro, fontWeight:800, color:GOLD, background:`${GOLD}20`, padding:'1px 5px'}}>{forced} forced</span>}
+    <button type="button" onClick={onToggle} className="cr-goods-head">
+      <span className="cr-goods-title">
+        <span className="cr-goods-label">{label}</span>
+        {forced>0 && <span className="cr-goods-strong">{forced} forced</span>}
       </span>
-      {forced===0 && <span style={{fontSize:FS.micro, color:MUTED, background:swatch['#EDE3CC'], padding:'1px 5px'}}>{allowed} allowed</span>}
+      {forced===0 && <span>{allowed} allowed</span>}
       {forced>0 && <>
-        <span style={{fontSize:FS.micro, color:MUTED, background:swatch['#EDE3CC'], padding:'1px 5px'}}>{allowed} allowed</span>
-        <span style={{fontSize:FS.micro, fontWeight:700, color:GOLD, background:`${GOLD}20`, padding:'1px 5px'}}>{forced} forced</span>
+        <span>{allowed} allowed</span>
+        <span className="cr-goods-strong">{forced} forced</span>
       </>}
-      <span style={{fontSize:FS.xxs, color:MUTED, marginLeft:4}}>{isOpen ? '▲' : '▼'}</span>
+      <span>{isOpen ? '▲' : '▼'}</span>
     </button>
   );
 }
@@ -173,7 +158,7 @@ function GoodsPanel() {
   const allowedCount  = goods.filter(g => { const s=getState(g); return !s.force&&!s.forceExclude; }).length;
 
   return (
-    <div style={{border:`1px solid ${BORDER}`, borderRadius:0, borderTop:'none'}}>
+    <div className="cr-goods">
       <ControlsStrip
         search={search}
         setSearch={setSearch}
@@ -192,9 +177,9 @@ function GoodsPanel() {
 
       <SectionHeader label="Export Goods" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={showExport} onToggle={()=>setShowExport(v=>!v)}/>
       {showExport && (
-        <div style={{maxHeight:360, overflowY:'auto', background:CARD_ALT}}>
+        <div className="cr-goods-list">
           {sorted.length===0 && search
-            ? <div style={{padding:12, textAlign:'center', color:MUTED, fontSize:FS.sm, fontStyle:'italic'}}>No goods match "{search}"</div>
+            ? <div className="cr-goods-none">No goods match "{search}"</div>
             : sorted.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)
           }
         </div>
@@ -202,9 +187,9 @@ function GoodsPanel() {
 
       <SectionHeader label="Import Goods" forced={0} allowed={allowedCount+forcedCount} total={goods.length} isOpen={showImport} onToggle={()=>setShowImport(v=>!v)}/>
       {showImport && (
-        <div style={{maxHeight:360, overflowY:'auto', background:CARD_ALT}}>
+        <div className="cr-goods-list">
           {sorted.length===0 && search
-            ? <div style={{padding:12, textAlign:'center', color:MUTED, fontSize:FS.sm, fontStyle:'italic'}}>No goods match "{search}"</div>
+            ? <div className="cr-goods-none">No goods match "{search}"</div>
             : sorted.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)
           }
         </div>
