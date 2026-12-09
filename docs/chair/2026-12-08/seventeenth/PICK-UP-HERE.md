@@ -301,6 +301,19 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | PAGE CHECK GROUND (reader, T-52) | session_019yED1Rx797XhqspMHBSE7y, `lane/page-check-ground-2026-12-09` cut from ebb3d3b30: the layering cure, five readings, and what the paper costs at the start of a pass |
 | PAGE CHECK HALL (reader, T-52) | session_019yED1NiEs7sA5Ckx9Uqc87, `lane/page-check-hall-2026-12-09` cut from the join at 4945e44954: `/founders` and `/first-hundred` |
 | closed in T-52 | SITE-PAGE GALLERY 4 `BUILT` 1ef145d4d; JOIN-REDS 5 `BUILT` 1a2f20089d (JOINED d776452e49); DOORS 23 `BUILT` d31c879a84 (JOINED b60c1d00c5); JOINER 14 `STOP (4)` (tip 4945e44954); ENGINE-CURE 10 `STOP` b5226c849; ENGINE-CURE 11 `STOP` 2eb6d4fe2a; SERVER-VEIL 13 `BUILT` eee69d4894; SERVER-VEIL 14 `STOP` 96cfbecfb7; FIGURES 11 `BUILT` 9d4b7500d; SITE-DEFECTS E `BUILT` afe49603d; SITE-DEFECTS F `CLOSE` d417ad267; SITE-PAGE LANDING 5 `BUILT` 9ad81c362; SITE-PAGE CREATE FIRST 3 `BUILT` 12974fd508; SITE-PAGE CREATE E `BASIC BUILT` d78240b2d4 (tip 31da96c51); SITE-PAGE PRICING 6 `STOP` 37aafe2af; SITE-PAGE SIGNIN 5 `STOP` b0f324253b; SITE-PAGE SIGNIN 6 `STOP` 1e024e67af; SITE-PAGE COMPENDIUM 6 `STOP` b1eaa26891; SITE-PAGE COMPENDIUM 7 `STOP` caa3ab7f7; SHARED CONTROLS 3 `STOP` a6ea454283; SITE-GROUND 7 `BUILT` ebb3d3b30 (by ruling) |
+| ENGINE-CURE 13 (T-53) | session_019yED1Rtky7z8XHnvSWnXQ7, `lane/engine-cure-2026-12-06` from cdd10722a8: the rest of 2a measured; 2b the commit built with no new sentence; the other-account measure |
+| FIGURES 13 (T-53) | session_019yED1RZzMWEg2kGLcxx6t6, `lane/figures-2026-12-05` from 4515e8934: unit 7d, three tables retaken (b3a902673), form (i) building |
+| SITE-DEFECTS H (T-53) | session_019yED1RStUJbWUpGq4soBGW, `lane/site-defects-e-2026-12-08` from 45f34448d: P44 measured (81585710c) and building; then P42 as re-ruled; picture pairs |
+| JOINER 15 (T-53) | session_019yED1NqtzGLstK32Dd9JS8, `lane/fourth-join-2026-12-06` from 4945e44954: the domain reds joined (merge 549aedf79f, tip fd12d5678d); two census rows put back; then merges by message |
+| DOORS 24 (T-53) | session_019yED1SfVY5BRtrbw9CgwGq, `lane/doors-cures-2026-12-08` from d31c879a84: the closed row's arm with a settlement open; the Data section's sentence; the custom content door's debt (d4f264ca8) |
+| SITE-GROUND 9 (T-53) | session_019yED1Nsg9wnb9YaodkxnP3, `lane/site-ground-2026-12-08` from 230f85e52: the paper ends with its page: mechanism by measure, the build on eight guarantees, New password three ways |
+| PAPER COST 1 (measure, T-53) | session_019yED1QorXB3PWn6LY64omr, `lane/paper-cost-2026-12-09` cut at 230f85e52: what the paper's edge costs at a jump, each cure candidate in scratch, a proposal; no product file |
+| PAPER TONE 1 (T-53) | session_019yED1QrBf2BLEMQWfbj6fQ, `lane/site-paper-tone-2026-12-09` cut at 230f85e52: THE OWNER'S PICK: the paper #EADDBA, the veil untouched, three inks re-set; seven pages old beside new |
+| SITE-PAGE LANDING 7 (T-53) | session_019yED1QRRPaQqUpaMV9JEm6, `lane/site-page-landing-2026-12-08` from e4a6fc22d: the closer's heading back to one line; the proof by taking the floor away; two figures for the owner; the close |
+| SITE-PAGE SIGNIN 8 (T-53) | session_019yED1Qwd6Bisc7jgvKeACA, `lane/site-page-signin-2026-12-08` from 2647d068dc: the states nobody measured; the close waits for the ground |
+| SITE-PAGE PRICING 8 (T-53) | session_019yED1SGPybT8aC2syZayao, `lane/site-page-pricing-2026-12-08` from eb4ddd78a: the join merged, the gates, the proofs, the pictures out, the close line as ruled |
+| SITE-PAGE CREATE FIRST 5 (T-53) | session_019yED1SJbBiKYp73XUcSoEL, `lane/site-page-create-first-2026-12-08` from ade106e53: the hang's proof, the walker's reach, the owner's rows; the join only once it holds ebb3d3b30 |
+| closed in T-53 | SITE-GROUND 8 `STOP unit 2` 230f85e52 (measure 4ac099d27); PAPER BOARD 1 `DONE` 9bffa8c55f; SITE-PAGE PRICING 7 `STOP <unit 3>` eb4ddd78a; SITE-PAGE LANDING 6 `STOP <closer heading>` e4a6fc22d; SITE-PAGE CREATE FIRST 4 `STOP` ade106e53; SITE-PAGE SIGNIN 7 `STOP (2)` 2647d068dc (pop-up built d8f0475b1); ENGINE-CURE 12 `STOP` cdd10722a8; FIGURES 12 `STOP` 4515e8934 (unit P built 8c18789c0); SITE-DEFECTS G `STOP` 45f34448d (P43 built 91568ba94); JOIN-REDS 6 `BUILT` 1a9b8e91f (JOINED 549aedf79f); readers reported: JOIN-REDS CHECK `JRC AMEND` 98f1c46f55, DOORS CHECK 6 `DC6 STANDS` dc0c82b229, PAGE CHECK CREATE FIRST `PC AMEND` 50b4fc3ad9, PAGE CHECK HALL `PC AMEND (H-1)` 2d36467291 |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -552,6 +565,22 @@ the owner's deploy order.
    values shown at once 40 to 0; Pricing printed at a desk 3 pages to 4; the served veil's function hashes. ONE
    CAPTION TO CORRECT TO HIM: the confirmation page was labelled "wave 4"; the roadmap gives the sign-in pages no wave
    number.
+
+22. NAMED FOR HIM (T-53). HIS WORD OF 2026-12-09, BEING BUILT: the paper one step lighter than his tan (#EADDBA), the
+   painting's veil untouched, three inks darkened on it as he saw them; the first seven pages come to him old beside
+   new before it spreads. A QUESTION ONLY HE ANSWERS: in a browser, Escape does not close the sign-in pop-up, today as
+   rebuilt; the sign-in family's behaviour changes only on his word (the chair recommends yes). COMING TO HIM AS
+   PICTURES: New password three ways (today, a long page's foot, one line's foot), his to pick; the closer's heading
+   back on one line; the Surveyor's tab and the chat's close on a phone. HIS TO STRIKE, each built or being built: on
+   a phone the chat's typing row now rises with the keyboard (P43); in the player preview the renamed power's row
+   reads as on the page we get; the Account Data section's import sentence, with custom content closed, reads "Bring
+   settlements and campaigns in from an export file."; Create's first screen on the paper is taller than today's by
+   the paper's own foot, so the shell's "Scroll to bottom" button now shows on it at a desk. THINGS HE MAY ORDER, not
+   built: a sentence when the sample town's script cannot be fetched after the click (the base's own silence); the
+   custom content door's debt on older exports' packs, owed the day that door opens. HOLDING THE RELEASE: the paper's
+   cost at a jump on long pages, until its cure is joined and Pricing is re-read. FOR HIS SIGNING AT THE FINAL TREE,
+   added: three more moves of the phone census (/first-hundred files 6 to 4 and floored 4 to 0; /founders floored 8 to
+   5), put back to their base's figures until he signs.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

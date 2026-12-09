@@ -2874,3 +2874,214 @@ otherwise.
     11; the landing's commons; the census of line length; READER CLOSE 19. IF BOTH TRACES NAME THE PAPER as what costs
     at the start of a pass (Pricing's and the Guide's seats report at once), the cure is the ground lane's, built
     once.
+- **T-53 THE OWNER PICKS THE PAPER ONE STEP LIGHTER THAN HIS TAN AND IT IS BEING BUILT; THE PAPER'S SIZE MECHANISM IS
+  PUT BACK TO A MEASURE BY A FACT ITS BRIEF LACKED; A FINDING WHOSE CAUSE LIES IN ANOTHER LANE'S FILE MOVES TO THAT
+  LANE; A READER FINDS A LANE RE-RECORDED ROWS OF THE PHONE CENSUS; THE LANDING'S TEN-RUN SITTING JUDGED; TWELVE SEATS
+  SEATED; FOUR STATEMENTS CORRECTED (written 01:35 UTC on 2026-12-09).**
+  - CORRECTIONS (rule 18), each the chair's error. (i) T-52's correction (v) says the Compendium's proof "was re-cast
+    (point 10)": it is point 9 of T-52. (ii) TIME LABELS WRITTEN WITHOUT READING THE CLOCK (rule 29), three times in
+    this window: the rulings to SITE-PAGE CREATE FIRST 4 and SITE-PAGE LANDING 6 labelled "01:06 UTC" were sent at
+    01:03 UTC; the three further rulings to CREATE FIRST 4 labelled "01:19 UTC" were sent at 01:13 UTC; a ruling to
+    ENGINE-CURE 13 labelled "01:35 UTC" was sent at 01:22 UTC. Two lanes' STATE files quote the wrong labels ("01:06",
+    "01:19"): the session's own log holds the true times, given here. FROM NOW ON A MESSAGE OF THE CHAIR'S CARRIES NO
+    TIME LABEL UNLESS THE CLOCK WAS READ FOR IT. (iii) TO THE OWNER at 00:16 UTC the chair said the paper would end
+    "one line's room" under a short page's last thing. Measured (SITE-GROUND 8), a long page's own room is 80 px at a
+    desk and 64 on a phone; the ruling is that room (point 4) and he was told at about 00:58 UTC, with New password
+    promised three ways so he can still pick one line by eye. (iv) T-48 quotes the figures lane's amendment as commit
+    4f7e366395; the commit is 4f7e366398 (the reader JOIN-REDS CHECK, its finding F4).
+  - THE OWNER'S TWO MESSAGES OF THIS WINDOW. (a) HIS MESSAGE OF ABOUT 00:05 UTC ("Hey answer my questions first then
+    continue with everything") ARRIVED A SECOND TIME at 00:54 UTC, after a worker restart. A re-send cannot be told
+    from a re-delivery, so the chair answered all five questions again at about 00:58 UTC, from T-52's second point,
+    shorter and brought up to date, with correction (iii) above said to him. The answers bind the work as T-52 has
+    them. (b) AT ABOUT 01:24 UTC, typed, after the colour board: "I like the one step lighter". That is his word on
+    the paper's colour (point 3).
+  - THE PAPER'S COLOUR, ON HIS WORD. The board (PAPER BOARD 1, `lane/paper-board-2026-12-09` at 9bffa8c55f, pictures
+    629b1550d, no product file) showed three papers on three pages: today's #FBF5E6, his tan #E2D3B4, and one step
+    lighter, #EADDBA, the two new ones with three inks darkened; the veil over the painting byte for byte today's in
+    every pane. It went to him with the chair's recommendation of the lighter step (the same blend at a desk, more
+    margin for small grey text, a stronger gold button). RULED: BUILD WHAT HE SAW. THE GUARANTEE: ON EVERY WASHED PAGE
+    THE PAPER IS #EADDBA, FROM ONE TOKEN; THE VEIL IS TODAY'S TO THE PIXEL; EVERYTHING THAT DOES NOT STAND ON THE
+    PAPER IS TODAY'S TO THE PIXEL (the header, the footer, every fixed layer and dialog, every unwashed page); ON THE
+    PAPER NO BOX MOVES, ONLY COLOURS, AND ONLY THESE: THE PAPER, AND THE THREE RE-SETS HE WAS SHOWN (thin rules to
+    muted-500; field and button borders to gold-700; the "?" help mark's letter to gold-800); EVERY TEXT ON THE PAPER
+    READS AT 4.5 TO 1 OR BETTER AND EVERY CONTROL'S BOUNDARY AT 3 TO 1 OR BETTER; THE PALE FIELDS AND CHIPS STAY AS
+    THEY ARE (pale boxes on the new paper, as pictured). On a lane of its own, `lane/site-paper-tone-2026-12-09`, cut
+    at the ground's tip 230f85e52 (PAPER TONE 1): measure first over the ground's seven pages, then the build, then
+    the seven pages old beside new to him. The new tone is its own token: the house's `parchment-200` (#E8D9B0, card
+    borders and dividers) stands a few levels from it, so anything drawn in that tone on the paper would be swallowed
+    (measured in the seat's unit 1), and a lint that refuses so near a tone is a stop, not a reason to take the
+    neighbour. A golden or a stored picture that moves is listed for him, never re-recorded. EACH PAGE LANE SCANS ITS
+    OWN INKS ON THE NEW PAPER WHEN IT TAKES IT (the seat writes the command). The board's seat recorded one slip of
+    its own: a scratch merge first typed with `--no-verify`; it stopped on its conflicts, no commit carries the flag,
+    and it was redone without.
+  - THE PAPER'S SIZE (his order of 2026-12-09). SITE-GROUND 8 MEASURED (4ac099d27; tool `paperSize.mjs`): at 1440 the
+    paper is 92 px wider than the column needs on all six sign-in pages, and too tall by 70 px on Reset, 124 on New
+    password, 257 on Verify and Confirmed; at 390 it is not too wide and is too tall by 28, 109 and 218; no page of
+    the ground's own seven is short or narrow. A long page's own room under its last thing is 80 px at 1440 and 64 at
+    390. RULED AT 01:03 UTC: (A) THE PAPER'S FOOT ON A SHORT PAGE IS THE LONG PAGE'S OWN ROOM, one rule for every
+    page, no page that fills its paper moving by a pixel; a width name `form` at 572 px for a narrow column, its value
+    in one place; the phone not built until he has seen it two ways; eight guarantees (a) to (h), each proved by
+    running; red first on a real washed page made short inside the test. The seat wrote a brief for the build and
+    stopped at its context line (230f85e52). THE MECHANISM WENT BACK TO A MEASURE. The brief makes `<main>` a
+    one-column grid with the paper sharing the wrapper's cell, and rests on main holding one child in flow. Read by
+    the chair on the join at fd12d5678d: `<main>` holds TWO children in `src/App.jsx`, the view and the post-generate
+    coach, and the coach lives in the page's flow under the product's own phone condition (639 px), which is wider
+    than the wash's (600). So that is no law of the product, and guarantee (c) is the crux. SITE-GROUND 9 weighs two
+    mechanisms BY MEASURE before building: A, the brief's grid; B, at a desk under the wash main no longer grows to
+    fill the column and the footer is held at the column's foot by its own means, so TODAY'S paper rules end the paper
+    with the content for any number of children, and the paper's rules, its paint order and every fixed layer's static
+    position are untouched. It builds B if nothing on a washed page needs main to reach the footer, A only with (c)
+    proved on a real second child in flow. (c) RE-CAST: A SECOND CHILD OF MAIN, IN FLOW OR FIXED, STANDS ON OR OFF THE
+    PAPER AND IS PAINTED EXACTLY AS TODAY. (d) RE-CAST: THE FOOTER NEITHER RISES NOR FALLS, AND THE VEILED PAINTING
+    RUNS FROM THE PAPER'S FOOT TO IT. Then the pictures: New password in three panes ("Today" / "Built: a long page's
+    foot" / "One line's foot (24 px)", the third a scratch variant), four more pages old beside new, the phone two
+    ways.
+  - A NEW RULE OF THE CHAIR: A REAL FINDING WHOSE NAMED CAUSE, PROVED BY TAKING IT AWAY, LIES IN ANOTHER LANE'S FILE
+    MOVES TO THAT LANE. IT NO LONGER HOLDS THE PAGE LANE'S JOINING; IT HOLDS THE RELEASE UNTIL THE OWNING LANE'S CURE
+    IS JOINED AND THE PAGE IS RE-READ ON THE JOIN. First applied to Pricing: SITE-PAGE PRICING 7 named what costs at a
+    jump to the top and at the start of a pass: THE PAPER ITSELF, its mask's turbulence filter rastered tile by tile
+    on its own layer (160 to 170 ms of a 217 to 230 ms window at 1440; the jump's frame 82 ms). With the mask off the
+    frame reads 32.5 ms at 1440 and 31.5 at 390, the base's figure; with the layer's hint off it is worse (99 to 133).
+    Reading (iii) with the mask off, three runs a row: at 1440 base 2, 3, 1, the tip 3, 5, 5, mask off 1, 2, 4; at 390
+    base 1, 1, 0, the tip 2, 1, 1, mask off 3, 0, 0 (the seat's own caveat: three runs are thin and only 1440
+    separates the plant). Ruling (B)'s arm is built (1654260bf, 5 of 5, red under two plants). The seat stopped at its
+    context line (eb4ddd78a); SITE-PAGE PRICING 8 closes the lane with the line `SITE-PAGE PRICING BUILT <sha>; THE
+    START OF A PASS AND THE JUMP ARE THE GROUND'S (the paper), RE-READ ON THE JOIN AFTER ITS CURE`. THE PAPER'S COST
+    IS THE GROUND'S OWN FINDING, OPEN, AND HOLDS THE RELEASE. PAPER COST 1 measures it on a branch of its own
+    (`lane/paper-cost-2026-12-09`, no product file pushed): the cause confirmed again with the filter alone taken out,
+    then each candidate (the filter confined to the edge; the edge drawn ahead of time as alpha images; the filter
+    made cheaper; anything that lets the browser raster it once) against one guarantee: ON A LONG WASHED PAGE A JUMP
+    AND THE START OF A PASS COST NO MORE THAN WITH THE MASK OFF; THE OUTLINE READS AS TODAY'S (he sees the edge old
+    beside new); the colour stays a plain background under an alpha mask and the mask fits any box, because the colour
+    and the size are both moving. A proposal comes to the chair; a builder builds it afterwards.
+  - THE LANDING. The restored closer's picture showed its heading on TWO lines where today's stands on one: the
+    rebuild's sentence break (step 7), which the restoring seat had not seen because it measured paint only. ORDERED
+    AT 01:03 UTC: the closer's heading renders as the base's, content and style (the balancing goes back with the
+    break); the Forge's and the Realm's headings keep step 7. SITE-PAGE LANDING 6 stopped at its context line
+    (e4a6fc22d; the product at 23bd62d2d, pictures 9d2b36f90). ITS TEN-RUN SITTING, JUDGED BY T-52'S RULE: reading
+    (iii), drops a pass in the first four frames, tip mean 0.767 against base 0.668, difference 0.099, twice the
+    standard error 0.224: NOT A FINDING, and it no longer holds the close. Reading (ii) passed its bar and by the same
+    rule stands near the line (dropped after the fourth, a run: 1.0 against 0.5, difference 0.5, twice the standard
+    error 0.537), so the successor's sitting is ten runs from the start with both lists of ten for each reading, and a
+    reading over the line is named by taking the landing's changes away one at a time, never re-run until it passes.
+    Reading (i): the tip rasters cheaper than its base (1.131 ms a frame against 1.240). A PROOF BY TAKING AWAY
+    replaces a comparison that could not come out equal (649,032 pixels the seat could not explain): WITH THE 14 PX
+    FLOOR PUT BACK TO THE BASE'S SIZES IN A SCRATCH TREE, THE CLOSER'S PICTURE EQUALS THE BASE'S TO THE PIXEL AT 1440
+    AND AT 390. SITE-PAGE LANDING 7 builds it, and takes two figures the owner is owed: the landing's count of type
+    sizes and text colours, base beside tip; and the closer's text contrast on the drawing he chose (he is told the
+    lowest figure once; nothing is built for it).
+  - CREATE'S FIRST SCREEN ON THE PAPER (his audit's reversal): built at 512aa6eca, pictured at bd8fd9bd8. A visitor's
+    screen at 1440 stands 1,552 px against today's 1,188 (1,566 with the framed towns): the towns end 67 px lower and
+    the rest is the wash's own foot under the paper. THE READER (PAGE CHECK CREATE FIRST, 50b4fc3ad9): `PC AMEND` on
+    readings 1 and 2, `PC STANDS` on 3, 4, 5. RULED: (1) `arrowHeader`'s arms (f) and (g), red because their example
+    route is now washed, are re-cast to a state kept on today's ground for good (the made settlement preferred), and
+    the visitor's guarantee they held (the page's first thing stands clear of the header's hang) keeps a proof on the
+    washed screen: one case in a browser, red first; (2) the `generate:null` row is the wait and stays today's; (3)
+    arms 5 and 6 were guards of the exemption the audit reversed and are re-cast. R1, A RULE: EVERY CONTROL THE
+    REBUILT SCREEN SHOWS OR LOSES, THE SHELL'S INCLUDED, IS NAMED FOR THE OWNER'S VETO BESIDE THE FIGURE THAT BRINGS
+    IT (the shell's "Scroll to bottom" button now shows at 1440 because the screen grew past the shell's rule). R2, A
+    GUARANTEE OF THE REFUSAL WALKER PUT BACK, in the walker: THE WALKER CONVICTS ON THE TIP EVERY FAULT OF ARMS 3 AND
+    6a THAT IT CONVICTS AT THE BASE; IT FINDS A HOOK CALLER BY THE MODULE IT IMPORTS, NOT BY ITS LOCAL NAME; 6a
+    CREDITS THE HOOK'S COMPARISON ONLY TO THE REFUSAL THE HOOK RETURNS AND JUDGES A COMPONENT'S OWN READS OF THE
+    RECORD BY ITS OWN CODE; A GUARD-THE-GUARD PLANTS EACH FORM (the plants by message only). R3: three corrections of
+    the lane's STATE; the interrupted save's note gains `role="note"`, named for him; and, as the base's own and not
+    built, the fork prints no sentence when its script cannot be fetched after the click (carried to him as a thing he
+    may order). SITE-PAGE CREATE FIRST 4 stopped at ade106e53 with the rulings recorded and not built. It ran to
+    296,640 by the platform's count: past the chair's 250,000 line, which the chair did not read in time. SITE-PAGE
+    CREATE FIRST 5 builds them; its merge of the join WAITS until the join holds the ground's cure (ebb3d3b30; read by
+    ancestry, not yet).
+  - A READER FINDS A LANE RE-RECORDED ROWS OF THE PHONE CENSUS. PAGE CHECK HALL (`lane/page-check-hall-2026-12-09` at
+    2d36467291): `PC STANDS` on readings 1, 3, 4 and 5 for both pages (every proof re-taken equal; the First Hundred's
+    scroll figures re-taken under T-50, passing), `PC AMEND` on reading 2 (H-1): the Hall's lane itself moved two rows
+    of `phoneChromeFloor.census`'s baseline (/first-hundred files 6 to 4 and floored 4 to 0, commit 2d19f7faa4;
+    /founders floored 8 to 5, commit 991ca76eeb), called them ceilings, and told the owner there was nothing to sign.
+    Had it not, the census reads 23 drift rows, not 20. About and the Guide left their rows red for him; this lane did
+    not. RULED: A ROW OF THE PHONE CENSUS HOLDS ITS BASE'S FIGURES UNTIL THE OWNER SIGNS ITS MOVE. NO SEAT RE-RECORDS
+    ONE, WHATEVER THE CENSUS'S OWN MESSAGE SAYS (it tells a builder to re-record "in the same car"): its rows are
+    exact figures and floors, never ceilings that may only fall. JOINER 15 puts the two rows back on the join and
+    lists the three moves for his signing beside the others. The page start file's paragraph on counts says so now, in
+    one added sentence.
+  - THE JOIN. JOINER 15 joined the domain reds' lane (merge 549aedf79f; join tip fd12d5678d): TOTALITY 10 of 10,
+    `accountImportSlice` 27 of 27, `sourceCitationIntegrity` 18 of 18, the census the same 20 rows, `pinned-footer` 20
+    of 21 (the known reveal case, cured by the ground's commit not yet joined). THE READER OF THE REDS (JOIN-REDS
+    CHECK, 98f1c46f55, `JRC AMEND`) AND THE RULINGS: F1, the first-paint figures on the owner's list are taken from
+    the final tree, not from an earlier table (at the tip raw 1,222,183, gzip 390,997, Brotli 327,804, against the
+    table's 1,221,934, 390,915, 327,741); F2, `proseNumerics` is red at the tip, 1 of 29, on no seat's table: it is
+    the join's own, the re-key at the final tree, listed and not cured now; F3, the citation's second arm is cured
+    (ab3405c76 and the joiner's reworded line); F4, a commit's name (correction (iv)); F5,
+    `townCartographyCalibration`'s rows were moved twice (c6c244964, then 19a5855f35): the figure for the owner names
+    both. NOT READ BY IT, and READER CLOSE 19's: the size bars at 60075eaf5, the footer's six at fbb6dbad8, the golden
+    master's whole digest.
+  - THE ENGINE LANE. ENGINE-CURE 12 stopped at cdd10722a8 with unit 2a's table, which is accepted, and unit 2c closed
+    by it: the only reachable change that is dropped unsaid is THE COMMIT, through its two callers. The form of 2b
+    stands: WHILE THE EVICTION'S MEMORY IS HELD FOR THE TOWN ON SCREEN, A COMMIT APPLIES NOTHING AND WRITES NOTHING:
+    THE EDITS STAY STAGED. ENGINE-CURE 13 measured the rest by execution: one row differs from the table (signed out,
+    no staging control is drawn on the generate page; the commit is reached by one road; by message), and both of the
+    product's own sentences are TRUE of the cured state ("Nothing was applied. The changes remain here for review."
+    and "Those entries could not be applied. They remain here for review."), so it builds with no new sentence. RULED
+    AT 01:22 UTC: the hole's arm stages by the road a person has, and both callers get an arm from it. ONE MEASURE
+    MORE, NOT A BUILD: what becomes of a still-staged entry when a DIFFERENT account signs in on that page. THE
+    GUARANTEE EXPECTED TO HOLD ALREADY: AN ENTRY STAGED WHILE ONE ACCOUNT'S TOWN WAS ON SCREEN IS NEVER APPLIED TO,
+    NOR WRITTEN INTO, ANOTHER ACCOUNT'S SAVE. If it holds, one arm pins it; if not, a stop by message and nothing
+    built.
+  - THE PHONE DEFECTS OF THE SURVEYOR'S CHAT. P43 BUILT (91568ba94): when the chat is first opened on a phone and the
+    keyboard is up, the typing row rises with the keyboard and stands 9 px above it (before: 96 px under a 150 px
+    keyboard, 246 under a 300 px one); nothing moves with no keyboard or at a desk. P42 RE-RULED, because the tree did
+    not fit one branch of the first ruling (while tucked the tab takes no tap): (a) wherever a press of the tab does
+    something on a phone its own label is shown inside it, 44 px tall or more; (b) WHERE THE TAB IS TUCKED AND TAKES
+    NO TAP ON A PHONE IT IS NOT DRAWN; (c) at rest it covers no control on any of 28 routes at three sizes, moving
+    along its own edge if it must. P44, FOUND WHILE MEASURING AND RULED: ON A PHONE, A PERSON WHO HAS OPENED THE CHAT
+    CAN CLOSE IT AGAIN BY TOUCH, IN EVERY STATE OF THE CHAT. Measured (81585710c): no press outside closes the
+    first-open chat at a desk either, so the first preferred cure does not fit, and the second is built: the grown
+    log's own "Close the Surveyor" control is drawn in the first-open state on a phone; what the person typed is kept
+    on close, as today. SITE-DEFECTS H builds P44, then P42.
+  - THE DOORS LANE. DOORS CHECK 6 (dc0c82b229): `DC6 STANDS` on the DM Screen's resolution, the pack road and the
+    dossier's voices. Its finding on the base itself is banked as a DEBT OF THE CUSTOM CONTENT DOOR, owed the day it
+    opens: WITH CUSTOM CONTENT OPEN, AN OLDER EXPORT'S PACK THAT THE COMPENDIUM'S OWN IMPORT ACCEPTS IS IMPORTED BY
+    THE ACCOUNT IMPORT TOO, OR ITS NOTICE SAYS IN PLAIN WORDS WHY NOT. DOORS 24: unit 1 carries one arm into the
+    closed row with a settlement open (WHILE THE REALM IS CLOSED THE DM SCREEN'S OWN WORDS NAME NEITHER THE AUSPICES
+    NOR THE LETTER, WITH NOTHING OPEN AND WITH A SETTLEMENT OPEN). Unit 2 measured (d4f264ca8): the Account Data
+    section's import introduction is A SITE THE DOORS' CENSUS MISSED, in no table of the lane, classed "kept" only by
+    the words wave. CURE ACCEPTED AT 01:22 UTC, by the lane's own rule: with custom content closed, "Bring settlements
+    and campaigns in from an export file." (the closed thing left out, no new word); opened, today's sentence to the
+    character. It goes to the owner old beside new under his veto.
+  - THE FIGURES LANE AND THE SERVED VEIL. FIGURES 12: unit P BUILT (8c18789c0; 4 of 9,120 pages moved, all the
+    player's Power tab on edited records); for a player: under the power the owner renamed, the line saying it has no
+    one leader is gone and the row reads as on the page we get. It stopped at 4515e8934. FIGURES 13 retook the three
+    tables of unit 7d by execution (b3a902673; CONFIRMED; the particulars by message only) and builds form (i); it
+    says before touching a value stored at share time, and names two families that join with the server lane.
+    SERVER-VEIL 15: unit 1 built as one rule, server and twin together (384ec364e; 8 arms green, red first at
+    96cfbecfb7, 7 plants); its hash run follows. The server functions' hashes stay the owner's signing.
+  - THE SIGN-IN FAMILY. SITE-PAGE SIGNIN 7 built the pop-up on the plate (d8f0475b1; pictures 5c84a8a8f; the field
+    table equal over 1,354 lines, the first screen 48 of 48) and stopped at its context line (2647d068dc). RULED: the
+    pop-up's two tabs stay the dialog's, drawn as today. ITS FINDING, NOT BUILT: IN A BROWSER, ESCAPE DOES NOT CLOSE
+    THE SIGN-IN POP-UP, today as rebuilt; the test that seems to hold it passes without holding it. The family's
+    behaviour changes only on the owner's word, so it is PUT TO HIM (the chair recommends yes, with the shared
+    controls' unit on dialogs). SITE-PAGE SIGNIN 8 measures the states nobody measured (Reset's question step and sent
+    notice; New password's no-link and success states; Verify's and Confirmed's phases), the service answered by the
+    tool only. THE LANE'S CLOSE WAITS for the paper's new size and colour: its proofs and pictures would otherwise be
+    taken twice.
+  - SEATED IN THIS WINDOW, each predecessor shown IDLE first (T-51). At 01:06 to 01:09 UTC: ENGINE-CURE 13, FIGURES
+    13, SITE-DEFECTS H, JOINER 15, DOORS 24. At 01:23 to 01:31 UTC: SITE-GROUND 9, PAPER COST 1, PAPER TONE 1,
+    SITE-PAGE LANDING 7, SITE-PAGE SIGNIN 8, SITE-PAGE PRICING 8, SITE-PAGE CREATE FIRST 5. Two branches were created
+    by a real push, its hook run: `lane/paper-cost-2026-12-09` and `lane/site-paper-tone-2026-12-09`, both at
+    230f85e52. The prompts are in the chair's private extracts, word for word. STILL RUNNING FROM T-52: SITE-PAGE
+    COMPENDIUM 8, SITE-PAGE CREATE F, SHARED CONTROLS 4, SITE-PAGE GALLERY 5 (three cures pushed, proofs next),
+    SITE-PAGE GUIDE 5 (G-1 built f3edb8f0a), SERVER-VEIL 15, and the reader PAGE CHECK GROUND.
+  - PICTURES SENT TO THE OWNER IN THIS WINDOW, each caption naming its tree: the closer today beside restored and the
+    five road markers (the landing lane at 9d2b36f90, said to him with the heading still to come back to one line);
+    Create's first screen on the paper for a visitor at 1440 and 390 and for a member, with the framed towns for
+    comparison (bd8fd9bd8); the colour board's seven pictures (629b1550d); the sign-in pop-up at rest and in error at
+    both widths (5c84a8a8f).
+  - OWED, IN ORDER. TO THE OWNER: the question on Escape; the phone keyboard's change (P43) and the player's Power row
+    in plain words; the Data section's sentence old beside new; that the paper's cost at a jump holds the release
+    until cured. PICTURES AS THEY COME: New password three ways; the new paper on seven pages; the closer's heading on
+    one line; the tab and the chat's close on a phone; the sign-in states; the paper's edge old beside new. RULINGS AS
+    REPORTS COME: SITE-GROUND 9's choice of mechanism; PAPER TONE 1's first table; PAGE CHECK GROUND's words (then the
+    joiner merges the ground's cure at ebb3d3b30, and only then Create's lanes join); the other-account measure; the
+    three seats' closes. THEN: the ground's lane takes the colour and the cost's cure and joins once; every page lane
+    takes the new paper and scans its own inks; the sign-in lane adopts the narrow width and closes; readers for each
+    closed lane (the landing, Pricing, the sign-in family, Create's two lanes, the Compendium, the defects, the veil,
+    the figures); the page families not started (Account with the receipt, the Library, the DM Screen; then the
+    Compendium's sections, the Gallery's pages 2 and 3, the landing's Commons; the shell and footer last); SHARED
+    CONTROLS 5; READER CLOSE 19.
