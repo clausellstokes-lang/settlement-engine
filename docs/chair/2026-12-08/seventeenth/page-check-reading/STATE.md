@@ -8,11 +8,18 @@ seat's container unless marked READ (taken from a lane's STATE). Tools: `tools/`
 
 | reading | THE GUIDE (`/about/guide`) | THE HALL (`/founders`, `/first-hundred`) |
 |---|---|---|
-| 2, no guarantee weakened | PC STANDS | see the Hall's section |
-| 1, nothing a control does changed | PC AMEND (finding G-1) | see the Hall's section |
-| 4, the lane stayed in its lane | PC STANDS | see the Hall's section |
-| 3, the words | PC STANDS | see the Hall's section |
-| 5, the proofs are true | PC AMEND (finding G-3, the scroll; the rest equal) | see the Hall's section |
+| 2, no guarantee weakened | PC STANDS | NOT READ (my context line; a later reader's) |
+| 1, nothing a control does changed | PC AMEND (finding G-1) | NOT READ |
+| 4, the lane stayed in its lane | PC STANDS | NOT READ (my context line; a later reader's) |
+| 3, the words | PC STANDS | NOT READ (my context line; a later reader's) |
+| 5, the proofs are true | PC AMEND (finding G-3: the scroll at 390, ten runs; every other proof re-taken and equal) | NOT READ; its scroll figures READ and passing (below) |
+
+THE WORD OF THE WHOLE READ: THE GUIDE PC AMEND (G-1, the Reference's eight links; G-3, the scroll at 390); G-2 a
+finding of record (the phone census row the Guide moved is missing from its STATE). THE HALL: NOT READ, a later
+reader's (its scroll figures, its merge's conflict and its phone census figure are read below). Counts: 2 trees built
+(the Guide's base and tip; the Hall's not built), 4 control censuses, 9 plants (9 red, 9 restored; 2 re-run for the
+red arm's title), 15 test-file runs by name (7 + 1 on the Guide's tip, 2 on its base, contrast, the phone census on 4
+trees), 24 proof page-widths, 3 off-paper takes, 12 + 40 scroll runs, 1 generator check.
 
 ## METHOD (both lanes)
 
@@ -152,7 +159,28 @@ nor (iii), since no pass is split into its first four frames and the rest, and (
 | (iii) start, middle run | | | | tip 3 a run (1.00 a pass) against the base's 1 (0.33 a pass): FAILS |
 
 By the rule a failing reading is a finding and calls for one fresh sitting of ten runs of every row, the figures to the
-chair: taken next (the resume plan below).
+chair. TAKEN: one sitting, 00:01 to 00:15 UTC (2026-12-09), base and tip turn about, ten runs each, both widths
+(`--runs 10`). Dropped a run, then the first four frames of each pass (a run's 12), then the rest:
+
+| | dropped, ten runs | start drops, ten runs (median) | rest, worst run | raster ms a frame, worst run (range) |
+|---|---|---|---|---|
+| 1440 base (396 frames) | 11 6 7 13 7 9 20 8 8 11 | 4 3 3 4 2 5 4 4 3 2 (3.5) | 16 of 384 = 4.17% | 22.62 (20.43 to 22.88) |
+| 1440 tip (1,065) | 12 29 32 29 15 15 22 13 21 15 | 4 4 6 4 4 4 3 5 5 6 (4.0) | 26 of 1,053 = 2.47% | 24.99 (22.25 to 24.99) |
+| 390 base (945) | 2 0 0 2 3 0 0 2 1 1 | 1 0 0 0 1 0 0 1 1 0 (0.0) | 2 of 933 = 0.21% | 6.39 (5.77 to 6.39) |
+| 390 tip (1,425) | 5 3 4 5 3 5 4 4 7 3 | 3 2 3 3 2 2 2 3 3 2 (2.5) | 4 of 1,413 = 0.28% | 2.42 (2.15 to 2.42) |
+
+THE READINGS ON TEN RUNS. (i) 1440: 24.99 against 22.62, +10.5%: PASSES; 390: 2.42 against 6.39: PASSES. (ii) 1440:
+2.47% against twice 4.17%: PASSES (the three-run fail lay inside the base's own spread); 390: 0.28% against twice
+0.21%: PASSES. (iii) 390: FAILS: the tip drops 2 or 3 frames as its passes start in every one of ten runs, the base 0
+or 1 (median 2.5 against 0.0; 0.83 a pass against none). 1440: the rule's "middle run" is not defined for ten runs:
+by the median 4.0 against 3.5, it FAILS by half a frame a run; by the base's upper middle run (4) it holds.
+
+FINDING G-3 (for the chair, with the figures above). THE CURE, AS A GUARANTEE: on a phone the rebuilt Guide drops no
+more frames as a scroll pass starts than its base does (T-50's reading (iii)), or the chair rules on these figures.
+An inference, labelled: the start cost is not the page's length (it is counted in the first four frames of a pass),
+and the lane's own /terms at 390 (READ: 0 0 1 of 510, whole runs) shows no such cost, so the wash alone does not
+explain it. ON THE RULE: it read this page rightly; one gap, that "middle run" needs a meaning for the ten-run
+sitting the rule itself orders (I read the median).
 
 ## THE REDS NOT THE LANE'S (its list: seven files, measured by it on the join 741fe2e3c)
 
@@ -161,10 +189,47 @@ Two run by name on the lane's base 25593112d: `proseNumerics` 1 failed, 28 passe
 25593112d). The list was true when written; one of the two I ran no longer holds on this base, and hides nothing on the
 tip.
 
-# THE HALL: NOT YET READ
+# THE HALL: merge 99ea369536 of the lane at 84055aa23 (base 5bbb074b5, tip 99ea369536). ITS FIVE READINGS: NOT READ
 
-RESUME: build `5bbb074b5` and `99ea369536` as above; readings 2, 1, 4, 3, 5 for `/founders` and `/first-hundred` (the lane recomposed both).
+My context line does not carry the Hall's five readings after the Guide's (the start file's order: the Guide whole,
+then STATE). They are a later reader's. NOTE FOR THAT READER: the lane recomposed TWO pages, `/first-hundred` and
+`/founders` (its STATE's two parts; the merge's diff holds `FirstHundredPage.jsx` and `firstHundredGrammar`), so its
+census, words and proofs cover both. What I did read of the Hall, the seating prompt's particulars:
 
-# RESUME PLAN
+- THE CONFLICT, read in the merge itself (`git show --cc 99ea369536 -- src/config/pageBackgrounds.js`): `WASH_NAMES`
+  the join's `[terms, privacy, about, roadmap, guide]` against the lane's `[terms, privacy, first-hundred, about,
+  roadmap]`, resolved `[terms, privacy, first-hundred, about, roadmap, guide]`: both sides kept, the union and nothing
+  else. `VIEW_GROUNDS` merged clean with both rows (`first-hundred`, `about-guide`). `/founders` is on neither list
+  (it keeps its own painting round the sheet). The merge's combined diff touches only this file and
+  `tests/design/siteGrammarSheet.test.js`.
+- THE SCROLL FIGURES, READ against T-50's rule (the lane's series of 22:00 to 22:04 UTC, three runs a row, one sitting;
+  its STATE does not say the rows ran turn about). The reference was chosen as the rule says: the base's Hall is
+  under two screens (1.1 at 1440, 1.3 at 390), so /terms and /pricing of the seat's tree, the worse of the two. (i)
+  raster ms a frame on the worst run: 1440, 11.41 against /pricing's worst run 15.87 (and /terms' 15.08): PASSES; 390,
+  3.75 against /pricing's 4.97: PASSES (against /terms' 1.60 it would not: the rule names the worse of the two). (ii)
+  the worst run dropped ONE frame at each width (1 of 45; 1 of 72), so at most one after the fourth frame of a pass:
+  PASSES whatever the reference read. (iii) the middle run dropped none at either width, so none at a pass's start:
+  PASSES. THE HALL'S FIGURES PASS THE RULE AS WRITTEN: not re-taken.
+- THE PHONE CENSUS. `phoneChromeFloor.census` by name on the base and on the tip: 1 failed, 8 passed on each (the
+  join's other rows); no failure names `/founders` or `/first-hundred` on either, so each tree's source matches its
+  own registry rows: base `/founders` files 13, floored 8, ruled 1; `/first-hundred` 6, 4, 1; tip `/founders` 13, 5,
+  1; `/first-hundred` 4, 0, 1. MY READING AGREES WITH THE JOINER'S: /founders floored 8 to 5 (and /first-hundred files
+  6 to 4, floored 4 to 0). FOR THE LATER READER'S READING 2: the lane re-pinned these exact rows itself in the census
+  (the start file's COUNTS: "an exact pin that must be re-pinned: you sign nothing"); the Guide's lane did not.
 
-The Guide's ten-run scroll sitting: `node tools/scrollSplit.mjs --bases <base url>,<tip url> --routes /about/guide,/about/guide --labels base,tip --width 1440 --runs 10`, then `--width 390`.
+# RESUME PLAN (a later reader starts here)
+
+THE HALL'S FIVE READINGS, in the order 2, 1, 4, 3, 5, for `/founders` AND `/first-hundred`:
+`git worktree add --detach ../wt/hb 5bbb074b5` and `../wt/ht 99ea369536` (link `node_modules`); build each once:
+`node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build --tree <wt> --work <dir>`; serve
+`npx vite preview --outDir <dir>/e2e --port <p> --strictPort`. Reading 2: `git diff 5bbb074b5 99ea369536 -- tests e2e
+scripts` (it edits `foundersHallPage.test.jsx`, `phoneChromeFloor.census.test.js`, `tests/copy/pins/hall-words.txt`
+(a pin re-recorded by `PIN_WRITE=1` in `e6cb6e4a92`: read under which ruling), `siteGrammarSheet.test.js`,
+`scripts/mutation-coverage-manifest.json`, and adds `firstHundredGrammar` and `foundersHallGrammar`); write
+`tools/plants-hall.json` and run `node tools/plant.mjs --tree <plant worktree at 99ea369536> --list
+tools/plants-hall.json`. Reading 1: `node tools/controls.mjs --base <url> --route <route> --width 1440|390 --out
+<f.json> [--click <css>]` in every state the Hall's STATE lists (no chair; three held: see its (f) and
+`site-pages/founders/tools/heldMeasures.mjs` for how the held state is made), then `node tools/censusLines.mjs`.
+Reading 5: the proof tool `take --only founders,first-hundred,create,compendium-entry,public-frame,pricing,terms`
+(check the ids in `rebuild-guard/tools/pages.mjs`), `compare`; `site-ground/tools/offPaper.mjs`; contrast by name.
+The Hall's scroll is READ above and needs no re-take.
