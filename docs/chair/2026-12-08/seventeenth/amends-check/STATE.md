@@ -13,7 +13,7 @@ merged here and never pushed. Every figure below was executed in this seat's con
 | amendment | word |
 |---|---|
 | A. the Gallery's list page (`lane/site-page-gallery-2026-12-08`, cec81e11fd to 7e20b85e5) | AC AMEND (2.1 and 2.2: see A2); 1.1 STANDS, A3 and A4 TRUE |
-| B. the Guide's reference rows (`lane/site-page-guide-2026-12-08`, 4945e44954 to 8452b906b) | (not yet read) |
+| B. the Guide's reference rows (`lane/site-page-guide-2026-12-08`, 4945e44954 to 8452b906b) | AC AMEND (narrow: the look on hover, and what holds the row's box); every reading at rest TRUE |
 | C. the doors' two units (`lane/doors-cures-2026-12-08`, d31c879a84 to 1020450a07) | (not yet read) |
 
 ## A. THE GALLERY'S LIST PAGE
@@ -145,14 +145,72 @@ box (`tools/pxbox.py`).
 Base 2, tip 1 and tip 2 are one picture to the byte (sha256 4410f1d4db962b8f...); base 1 is the odd take. The same
 3 by 2 box the builder names, here on a BASE take: noise of a take at that spot, not a difference of the trees.
 
+## B. THE GUIDE'S REFERENCE ROWS
+
+Read: the first reader's finding G-1 in its own words (`lane/page-check-reading-2026-12-08` at a52b42a65e, STATE
+lines 93 and 99 to 102); the cure f3edb8f0a (`HowToUse.jsx`: label and line both inside the link; `guidePage.css`:
+the link a block of the row's height); the builder's STATE at 8452b906b (section G-1). THE GUARANTEE (the chair's):
+each of the eight rows is one link from edge to edge, as on the page before the rebuild: a click anywhere on the row
+follows it, it is spoken as its label and its line, its address is unchanged, and the page looks the same.
+
+BUILDS: three trees, plain e2e builds outside the checkout: 25593112d (the page BEFORE THE REBUILD, the first
+reader's base, the merge 51de964849's first parent), 4945e44954 (the cure's base), 8452b906b (the tip).
+
+Method: `tools/rowProbe.mjs` in a browser at 1440 and 390 (the proof tool's phone emulation): for each of the 8 rows,
+6 points (the row's four corners 2 px in, its centre, the gap between label and line) hit-tested by the browser (what
+a click lands on), one real click at the gap (where the page goes), the spoken name from the browser's accessibility
+tree, the address; the keyboard from the top of the page. `tools/focusHover.mjs`: the first row pictured focused and
+blurred (pixels counted), its inks at rest and with the pointer on it. Output `out/B-rows.txt`. 288 points, 48 clicks.
+
+| reading | 25593112d (before the rebuild) | 4945e44954 (the cure's base) | 8452b906b (the tip) |
+|---|---|---|---|
+| the row's 6 points on the link, 8 rows, 1440 and 390 | 96 of 96 (the row IS the link) | 0 of 96 | 96 of 96 |
+| a real click at the gap | 16 of 16 reach `/compendium?tab=<key>` | 0 of 16 (the page stays) | 16 of 16 |
+| spoken name (browser tree) | label then line, e.g. "Tiers & RoutesSize tiers, trade routes, and what each unlocks." | the label alone | equal to before the rebuild, all 8 |
+| address | tiers, economy, power, arcane, living, stress, neighbour, institutions | the same | the same |
+| keyboard | 8 stops in order, focus-visible, outline solid 3 px | the same, the ring round the label | the same, the ring round the row |
+| a visible focus, first row (pixels changed, focused beside blurred) | 2,561 and 2,448 | 856 and 856 | 3,498 and 2,912 |
+| presses from the top to the first row (phone emulated) | 20 and 19 | 20 and 19 | 20 and 19 |
+
+(`out/B-rows.txt` printed 0 for the first stop's picture on two trees: taken before the ring painted; re-taken with a
+settle by `focusHover.mjs`, every tree changes, as above.)
+
+THE PAGE AT REST: the proof tool (`rebuild-guard/tools/proofPages.mjs` at the tip) `take --only guide`, base beside
+tip: guide@1440 0 pixels, text equal, words 2,412 and 2,412; guide@390 0 pixels, text equal, 2,412 and 2,412
+(`out/B-guide-proof.md`).
+
+ARM 5 of `tests/components/guideGrammar.test.jsx` (the builder's plant moved the line back outside the link). Clean at
+the tip: 5 passed. My plants, the tip's worktree, the file by name, each taken out with sha256 equal (`HowToUse.jsx`
+136b62c9911217cb30c45d5cd91db000f5b3276f832e374c154ebae24369c116, `guidePage.css`
+072b1fc9e5646755c12fdb6433bfbf6c88f5f2d49909259682fc2a4281dadc2f):
+- P6, the fault in a form of my own (the line inside the link, not spoken): RED (1 failed, 4 passed).
+- P7, a neighbour (a second thing in the row beside the link): RED (1 failed, 4 passed).
+- P8 (one more, of record): the row's box no longer the link's box: GREEN (5 passed), as the arm's own comment says
+  (jsdom lays nothing out); the same change in a browser on the tip's build: the row's right corners miss the link on
+  every row at both widths.
+
+FINDINGS:
+- B-1, THE LOOK ON HOVER. At rest the page is the base's to the pixel. With the pointer on a row the tip darkens the
+  label AND the line (74,59,34 to 27,20,8); on the base the line keeps its ink (it is outside the link), and before the
+  rebuild neither the label's nor the line's ink changed on hover (201,162,76 and 44,34,16, both unchanged). The
+  builder's STATE says "the whole row now takes the link's hover ink, as the row did before the rebuild": NOT TRUE by
+  this measurement. AC AMEND, as a guarantee: WITH THE POINTER ON A ROW, THE ROW LOOKS AS ON THE BASE (the line keeps
+  its ink), OR THE OWNER'S VETO ROWS CARRY THE HOVER, OLD BESIDE NEW, AND THE STATE'S SENTENCE IS CORRECTED.
+- B-2, WHAT HOLDS "A CLICK ANYWHERE ON THE ROW". The cure delivers it (96 of 96), but no standing arm holds it: arm 5
+  reads names, addresses and the row's markup; the box is held by the lane's one-off probe. A change of the row's box
+  stays green (P8). For the chair: A STANDING GUARD IN A BROWSER HOLDS THE ROW'S BOX AS THE LINK'S, or the chair
+  accepts the probe as its holder.
+
 ## WHERE THE READ STANDS
 
-A: READ, all four readings. B and C: not yet read (this STATE grows after each).
+A and B: READ, every reading. C: not yet read (this STATE grows after it).
 
-Counts so far (A): 6 vite builds (3 trees, plain and configured); 1 accessibility probe (30 states); 4 proof takes and
-4 compares; 1 clean run and 6 plant runs (5 plants, 1 also on the old arm), every plant out with sha256 equal; 3
-walker runs (the join, the cure's base, the tip). A real-browser check of plant P1 (tool held back, RULE 13).
+Counts (A): 6 vite builds (3 trees, plain and configured); 1 accessibility probe (30 states); 4 proof takes and 4
+compares; 1 clean run and 6 plant runs (5 plants, 1 also on the old arm); 3 walker runs. A real-browser check of P1
+(tool held back, RULE 13). Counts (B): 3 vite builds; the row probe (3 trees, 2 widths, 288 points, 48 clicks, 6
+keyboard walks); the focus and hover probe (6); the row probe once more on the tip with P8's change injected; 2 proof
+takes and 1 compare; 1 clean run and 3 plant runs. Every plant out, sha256 equal.
 
-RESUME: `git fetch origin lane/site-page-guide-2026-12-08 lane/doors-cures-2026-12-08`, worktrees outside the
-checkout at 25593112d (the Guide before the rebuild), 4945e44954, 8452b906b; then d31c879a84, a930017e3,
-4caefea94, 1020450a07; `tools/build.sh` for each.
+RESUME: `git fetch origin lane/doors-cures-2026-12-08 lane/doors-check-6-2026-12-08`; worktrees outside the checkout
+at d31c879a84 and 1020450a07; C1 plants against `tests/components/doorsCuresCensusRows.test.jsx`, C2 renders and the
+walkers the lane names, C3 the search.
