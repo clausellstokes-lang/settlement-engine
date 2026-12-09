@@ -24,6 +24,10 @@
  *    GalleryListCard: in the facts line a tier or a terrain with no label prints inside the capitalising class
  *    (`.gx-cap`), as the base cased it; a value with a label prints its label to the character, with no wrapper.
  *    RED before the span; its plant (the wrapper removed) reds it.
+ * 6. THE CLEAR CONTROL'S SPOKEN NAME (the chair's ruling on the reader's finding 1.1, SITE-PAGE GALLERY 5), with a
+ *    filter applied, through the real page: at a desk the control speaks the words it shows, "Clear all", and nothing
+ *    more; on a phone it speaks what the base's phone sheet spoke, "Clear all 1 active filters". RED at cec81e11fd
+ *    (the desk spoke the phone's label).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -228,4 +232,22 @@ describe('THE CASE: a value outside the vocabulary is cased on the card as the b
     expect(line.textContent).toBe('Town, River Valley, 141 pop.');
     expect(line.children.length).toBe(0);
   });
+});
+
+describe("THE CLEAR CONTROL'S SPOKEN NAME, a filter applied: at a desk the words it shows, on a phone the base's", () => {
+  const SPOKEN = { desk: 'Clear all', phone: 'Clear all 1 active filters' };
+  for (const width of ['desk', 'phone']) {
+    test(`${width}: the control that shows "Clear all" speaks "${SPOKEN[width]}"`, async () => {
+      mocks.mobile = width === 'phone';
+      render(<GalleryPage onNavigate={() => {}} />);
+      await settle();
+      const before = calls.length;
+      fireEvent.click(filterControl('Town'));
+      await waitFor(() => expect(calls.length).toBeGreaterThan(before), { timeout: 2000 });
+      await settle();
+      const shown = screen.getAllByRole('button', { hidden: true }).filter((b) => b.textContent.trim() === 'Clear all');
+      expect(shown).toHaveLength(1);
+      expect(screen.getByRole('button', { name: SPOKEN[width], hidden: true })).toBe(shown[0]);
+    });
+  }
 });

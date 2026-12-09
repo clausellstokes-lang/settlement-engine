@@ -81,7 +81,9 @@ export default function GalleryList({
         {!folded && <GallerySidebar form="side" {...filterProps} />}
         <div className="gx-results">
           {/* The applied line (RULED-1 G6): "Filters: <the applied values>", with "Clear all" as its own button in
-              place of the filter box's "Clear" (it clears what that did: the filters, not the search or the sort). */}
+              place of the filter box's "Clear" (it clears what that did: the filters, not the search or the sort).
+              Its spoken name (the chair's ruling, SITE-PAGE GALLERY 5): at a desk the words it shows, nothing more;
+              on a phone the name the base's phone sheet gave its clear control. */}
           {active > 0 && (
             <p className="sg-applied">
               <span>
@@ -90,7 +92,7 @@ export default function GalleryList({
                   <span key={v.key}>{i > 0 ? ', ' : ''}<span className={v.cased ? 'gx-cap' : undefined}>{v.label}</span></span>
                 ))}
               </span>
-              <Button variant="ghost" size="sm" onClick={clearFilters} aria-label={`Clear all ${active} active filters`} style={LINK}>
+              <Button variant="ghost" size="sm" onClick={clearFilters} aria-label={folded ? `Clear all ${active} active filters` : undefined} style={LINK}>
                 Clear all
               </Button>
             </p>

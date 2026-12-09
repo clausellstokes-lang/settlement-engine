@@ -570,7 +570,7 @@ the join merged, c9d474ebd5, in its own checkout.
 | the gold "N votes" badge over a card's picture | cut; the vote button in the card's foot is the count's one printing (Q3) | every card | 7 |
 | a card's date ("Nov 1, 2026") | cut from the card; it stays on the town's own page; the sorts "Newest" and "Recently updated" stay | every card | 7 |
 | a card's facts "Town / 141 pop. / Riverside" (the terrain `riverside`) | "Town, River Valley, 141 pop." (commas; the terrain in the filter's and Create's word: Riverside to River Valley, Plains to Plains / Farmland, Hills to Rolling Hills, Forest to Forest / Woodland, Desert to Desert / Arid; the population after the terrain) (RULED-1 G3). A tier or terrain outside the vocabulary keeps the base's case: "Town / 141 pop. / River" becomes "Town, River, 141 pop." (the chair's CHOICE (1)) | every card | 7 |
-| the filter box's "Clear" (shown when a filter is on) | a line over the count, "Filters: <the applied values>", with "Clear all" (RULED-1 G6) | when a filter is on | 7 |
+| the filter box's "Clear" (shown when a filter is on); its SPOKEN NAME "Clear" at a desk, "Clear all N active filters" in the phone's sheet | a line over the count, "Filters: <the applied values>", with "Clear all" (RULED-1 G6); its SPOKEN NAME at a desk the words it shows, "Clear all", nothing more; on a phone what the base's sheet spoke, "Clear all N active filters" (the chair's ruling on the reader's finding 1.1, SITE-PAGE GALLERY 5) | when a filter is on | 7 |
 | the desk's printed heading "Filters"; the gold figure beside a group's head and beside the phone's "Filters" | gone with the box: "Filters" is the column's spoken name only; the applied line names the values instead | the filters | 7 |
 | the tags as chips; the reactions as chips; the curated, unlisted and living-world marks over the picture | same words, new form: one line joined by commas ("Merchant Council, Low Magic, River Fish"; "Worth exploring 3, Well made 1"; "Curated, Living world 72"), the marks in the card's body | every card that has them | 7 |
 
@@ -630,3 +630,22 @@ RE-KEYED", none loosened.
 | `tests/lint/economyReadModelCoverage.walker.test.js` | d5346c462 | `'src/components/gallery/GallerySidebar.jsx':`<br>`'Gallery filter chips over published rows (filters.prosperity), not a live settlement read-model.',` | (none) |
 | `tests/lint/lucideTotality.test.js` | d5346c462 | `'src/components/GalleryPage.jsx',` | (none) |
 | `tests/ui/gallerySidebarRestore.test.jsx` | d5346c462 | `test('desktop FilterChips mark the selected facet with aria-pressed', async () => {`<br>`render(<GallerySidebar filters={{ tier: [TIER_OPTIONS[0]] }} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);`<br>`// The selected tier chip announces its on-state (was a silent gold fill only).`<br>`expect(screen.getAllByRole('button', { pressed: true }).length).toBeGreaterThanOrEqual(1);`<br>`test('mobile moves the facet wall into a BottomSheet behind a Filters trigger', async () => {`<br>`render(<GallerySidebar filters={{}} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);`<br>`// The facet sections are NOT inline [long dash] they live behind the sheet trigger.`<br>`expect(screen.queryByText('Size')).toBeNull();`<br>`const trigger = screen.getByRole('button', { name: /Filters/i });`<br>`fireEvent.click(trigger);`<br>`// Opening the sheet reveals the shared facet body.` | `// RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): the accepted composition (sample 5) draws the values as tick boxes`<br>`// in folds, where they were chips in a bordered box; the phone keeps the facets behind ONE "Filters" control, now a`<br>`// fold ('details') where it was a bottom sheet. The same two promises, read from the new form: a selected value`<br>`// says it is on (a checked tick box, its fold open on load), and the phone shows no facet until "Filters" opens.`<br>`test('desktop: the selected facet is a checked tick box, its fold open on load', async () => {`<br>`render(<GallerySidebar filters={{ tier: [TIER_OPTIONS[0]] }} onToggleArray={noop} onToggleBool={noop} isSignedIn={false} />);`<br>`const checked = screen.getAllByRole('checkbox', { checked: true, hidden: true });`<br>`expect(checked.length).toBeGreaterThanOrEqual(1);`<br>`expect(checked[0].closest('details').open).toBe(true);`<br>`test('mobile keeps the facet wall behind one Filters fold, closed on opening', async () => {`<br>`const { container } = render(<GallerySidebar form="phone" filters={{}} onToggleArray={noop} onToggleBool={noop} isSignedIn={false} />);`<br>`const fold = container.querySelector('details.gx-phonefilters');`<br>`expect(fold.querySelector(':scope > summary').textContent).toBe('Filters');`<br>`expect(fold.open).toBe(false);`<br>`fireEvent.click(fold.querySelector(':scope > summary'));` |
+
+## SITE-PAGE GALLERY 5
+
+`git rev-parse HEAD` at the seat's start: cec81e11fd6c26c841f2c6caf32707e3d0901832 (2026-12-09). The lane closed BUILT;
+the reader (`lane/page-check-gallery-2026-12-08`) gave PC AMEND on readings 1 and 2. This seat cures its three findings
+(1.1, 2.1, 2.2) as the chair ruled them, and nothing else: one commit each, then the proofs.
+
+### (1.1) THE CLEAR CONTROL'S SPOKEN NAME AT A DESK: CURED
+
+- RULED: at a desk the control speaks the words it shows, "Clear all", and nothing more; on a phone it speaks what it
+  spoke at the base ("Clear all N active filters", the base's phone sheet's label).
+- RED FIRST: arm 6 of `tests/design/galleryListGuards.test.jsx` ("THE CLEAR CONTROL'S SPOKEN NAME"), through the real
+  page with Town applied, finds the one button that shows "Clear all" and asks that it is the button whose accessible
+  name is the ruled one. At cec81e11fd: desk RED ("Unable to find an element with the role "button" and name "Clear
+  all""), phone green; 1 failed, 40 passed. After: 41 passed.
+- THE CURE: `GalleryList.jsx`, the applied line's button carries its `aria-label` on a phone only (`folded`); at a
+  desk it has none, so its name is its text. The veto row for G6 (FOR THE OWNER: EVERY VETO ROW) gains the spoken
+  name, old beside new.
+
