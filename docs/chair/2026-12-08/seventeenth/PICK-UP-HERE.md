@@ -314,6 +314,14 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-PAGE PRICING 8 (T-53) | session_019yED1SGPybT8aC2syZayao, `lane/site-page-pricing-2026-12-08` from eb4ddd78a: the join merged, the gates, the proofs, the pictures out, the close line as ruled |
 | SITE-PAGE CREATE FIRST 5 (T-53) | session_019yED1SJbBiKYp73XUcSoEL, `lane/site-page-create-first-2026-12-08` from ade106e53: the hang's proof, the walker's reach, the owner's rows; the join only once it holds ebb3d3b30 |
 | closed in T-53 | SITE-GROUND 8 `STOP unit 2` 230f85e52 (measure 4ac099d27); PAPER BOARD 1 `DONE` 9bffa8c55f; SITE-PAGE PRICING 7 `STOP <unit 3>` eb4ddd78a; SITE-PAGE LANDING 6 `STOP <closer heading>` e4a6fc22d; SITE-PAGE CREATE FIRST 4 `STOP` ade106e53; SITE-PAGE SIGNIN 7 `STOP (2)` 2647d068dc (pop-up built d8f0475b1); ENGINE-CURE 12 `STOP` cdd10722a8; FIGURES 12 `STOP` 4515e8934 (unit P built 8c18789c0); SITE-DEFECTS G `STOP` 45f34448d (P43 built 91568ba94); JOIN-REDS 6 `BUILT` 1a9b8e91f (JOINED 549aedf79f); readers reported: JOIN-REDS CHECK `JRC AMEND` 98f1c46f55, DOORS CHECK 6 `DC6 STANDS` dc0c82b229, PAGE CHECK CREATE FIRST `PC AMEND` 50b4fc3ad9, PAGE CHECK HALL `PC AMEND (H-1)` 2d36467291 |
+| SHARED CONTROLS 5 (T-54) | session_019yED1P99L4DfdoKyodeGg7, `lane/shared-controls-2026-12-08` from 14ef686986: unit 4a the notice pictured on a dossier state and a map panel (8abbf51f6e); unit 5 the badge family; unit 6 the segmented control and the phone's tabs |
+| AMENDS CHECK 1 (reader, T-54) | session_019yED1SBKsqSisi2QGEhKog, `lane/amends-check-2026-12-09` from the join cdd43784ba: the Gallery's three cures, the Guide's rows, the doors' two units; whether the census of closed-door sentences missed another site |
+| SITE-PAGE CREATE G (T-54) | session_019yED1SoqaSvT7NEjLXLyGN, `lane/site-page-create-2026-12-08` from 2d91f0ab65: the scroll finding taken apart by taking away; then Advanced at a desk onto the sheet, a section a commit |
+| SITE-PAGE COMPENDIUM 9 (T-54) | session_019yED1Q12CSnfaA3WUGrKKc, `lane/site-page-compendium-2026-12-08` from efa40e4aa8: the mask taken off first; the join's three conflicts; the gates; the pictures out; the close |
+| DEFECTS CHECK 1 (reader, T-54) | session_019yED1R9buZaoGCp8HS1sjo, `lane/defects-check-2026-12-09` from 481525cfe1: the chat's five phone cures by a browser at three sizes; the desk equal; what the keyboard's simulation cannot show |
+| FIGURES CHECK 13 (reader, T-54) | session_019yED1Q6vej3vmJFgkGce5m, `lane/figures-check-13-2026-12-09` from 73287b047d: the Power tab in the owner's player view; the identifier of an added thing (whether an ordinal can come again) |
+| ENGINE CHECK 6 (reader, T-54) | session_019yED1NZbhvthWiD4f4HmDa, `lane/engine-check-6-2026-12-09` from 6d48d6c902: the eviction family (rows B1, B2, B3-1, every B3-2 row of the lane's closing table) |
+| closed in T-54 | SHARED CONTROLS 4 `STOP <unit 5>` 14ef686986; SITE-PAGE GALLERY 5 `BUILT` b8533c7de (tip 7e20b85e5); SITE-PAGE GUIDE 5 `BUILT` 9392af7a7 (tip 8452b906b); DOORS 24 `BUILT` 1020450a07 (tip c27c403881); SITE-DEFECTS H `BUILT` 3e8f222dd (tip 481525cfe1); FIGURES 13 `STOP 7d (ii)` 73287b047d; ENGINE-CURE 13 `BUILT` ad7ae5ccc (tip 6d48d6c902); SITE-PAGE CREATE F `STOP (F, unit 2)` 2d91f0ab65; SITE-PAGE COMPENDIUM 8 `STOP <3>` efa40e4aa8; closing after its hash run: SERVER-VEIL 15 (384ec364ec at its last report) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -581,6 +589,25 @@ the owner's deploy order.
    cost at a jump on long pages, until its cure is joined and Pricing is re-read. FOR HIS SIGNING AT THE FINAL TREE,
    added: three more moves of the phone census (/first-hundred files 6 to 4 and floored 4 to 0; /founders floored 8 to
    5), put back to their base's figures until he signs.
+
+23. NAMED FOR HIM (T-54). TWO QUESTIONS ONLY HE ANSWERS, both changes to what the sign-in family does: (1) Escape does
+   not close the sign-in pop-up, today as rebuilt (the chair recommends yes); (2) after a new password is set, the New
+   password page does not show its success notice in a browser, today as rebuilt (the chair recommends a repair,
+   measure first). ONE POSTURE QUESTION PUT TO HIM, nothing built without his word: what a browser keeps on screen for
+   a second account after the first account's session has ended. SENT TO HIM AS PICTURES: the Surveyor's tab and the
+   chat's close on a phone (four phone changes, his to strike); the redrawn refusal notice where it reaches a
+   settlement's page and the map. COMING: New password three ways; the lighter paper on seven pages; the Roadmap's
+   "Exploring" chip darkened to stay readable on it (his to strike); the closer's heading on one line; Create's desk
+   form on the paper. WITHDRAWN BY THE CHAIR: a sentence it had put under the credit packs on Pricing ("A one-time
+   purchase."): his own selling pin forbids that word there; if he wants a line there he writes it. NAMED, NOT BUILT,
+   HIS TO ORDER: the gold button's outline one step darker on the new paper; the generator's first name for a thing he
+   later renamed, kept out of what a share carries. THE PAPER'S NEW SIZE: built for browsers that know anchor
+   positioning (Chrome and Edge 125, Safari 26, Firefox 147, checked 2026-12-09); an older browser keeps today's
+   paper; proved in Chromium, in Safari and Firefox by the standard only unless the seat reports it could run them: a
+   look on his own Safari settles it. THE PHONE REPAIRS ARE PROVED UNDER A SIMULATED KEYBOARD: a look on his own phone
+   settles them (the reader names what to look at). FOR HIS SIGNING AT THE FINAL TREE, added: the phone census's rows
+   moved by the redrawn notice (the floored figure down by one on seven routes; /realm and /map 497 to 496), the
+   public chrome census's notice row (1 to 0), and the Guide's row (12 to 8, 9 to 0, 3 to 1).
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
