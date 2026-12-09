@@ -12,6 +12,7 @@
 //              filter region is its own box (objectBoundingBox), the noise still in the root's user space (same pixels)
 //   c3o1       the same SVG with numOctaves 1
 //   c3s<k>     the same SVG drawn on a box 1/k the size (bands /k, frequency *k) and the box scaled back by k
+import { readFileSync } from 'node:fs';
 import { params, svg } from '/home/user/settlement-engine/scripts/generate-wash-outlines.mjs';
 
 export const enc = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
@@ -39,6 +40,13 @@ export function svgC1(p) {
     + `</svg>`;
 }
 
+/** C3n: the filter kept, its noise read from a pre-drawn tile (noiseTile.mjs) by feImage and repeated by feTile. */
+export function withTile(svgText, name, store = 64, period = 1024) {
+  const png = readFileSync(`/home/user/scratch/noise/${name}-${store}.png`).toString('base64');
+  return svgText.replace(/<feTurbulence [^>]*result="n"\/>/, `<feImage href="data:image/png;base64,${png}" x="0" y="0" width="${period}" height="${period}" preserveAspectRatio="none" result="t"/><feTile in="t" result="n"/>`);
+}
+export const noTurb = (svgText) => svgText.replace(/<feTurbulence [^>]*result="n"\/>/, '<feFlood flood-color="#000" flood-opacity="0.5" result="n"/>');
+
 const scaled = (p, k) => ({ ...p, dl: p.dl / k, dr: p.dr / k, dt: p.dt / k, db: p.db / k, fx: p.fx * k, fy: p.fy * k });
 
 export function maskPlant(name, make) {
@@ -65,6 +73,26 @@ export function plant(variant, name) {
     const p = params(name), pp = phoneOf(p);
     return L('desk', p) + `\n@media (max-width: 600px){${L('phone', pp)}}\n`;
   }
+  if (variant === 'c2p') {
+    // C2': eight pre-drawn alpha images (c2pmake.mjs), confined by the box's own boxes: the paper takes transparent borders
+    // the height of its head and foot bands and padding the width of its side bands (its colour still paints under them),
+    // so the side tiles repeat ('round') only in the padding box, between the head and foot bands; the core is the content box.
+    const M = (set, q) => {
+      const u = (k) => `url("/__c2p/${name}-${set}-${k}.png")`, x = `calc(100% - ${q.dl + q.dr}px)`;
+      const img = `linear-gradient(#000, #000), ${['L', 'R', 'T', 'B', 'TL', 'TR', 'BL', 'BR'].map(u).join(', ')}`;
+      const origin = 'content-box, padding-box, padding-box, border-box, border-box, border-box, border-box, border-box, border-box';
+      const pos = `0 0, 0 0, 100% 0, ${q.dl}px 0, ${q.dl}px 100%, 0 0, 100% 0, 0 100%, 100% 100%`;
+      const size = `100% 100%, ${q.dl}px 1024px, ${q.dr}px 1024px, ${x} ${q.dt}px, ${x} ${q.db}px, ${q.dl}px ${q.dt}px, ${q.dr}px ${q.dt}px, ${q.dl}px ${q.db}px, ${q.dr}px ${q.db}px`;
+      const rep = 'no-repeat, no-repeat round, no-repeat round, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat';
+      const decl = (pre) => `${pre}mask-image:${img};${pre}mask-origin:${origin};${pre}mask-clip:${origin};${pre}mask-position:${pos};${pre}mask-size:${size};${pre}mask-repeat:${rep};`;
+      return `html body .page-wash main#main-content::before{box-sizing:border-box;border-style:solid;border-color:transparent;border-width:${q.dt}px 0 ${q.db}px 0;padding:0 ${q.dr}px 0 ${q.dl}px;${decl('-webkit-')}${decl('')}}`;
+    };
+    const p = params(name), pp = phoneOf(p);
+    return M('desk', p) + `\n@media (max-width: 600px){${M('phone', pp)}}\n`;
+  }
+  if (variant === 'noturb') return maskPlant(name, (p) => noTurb(svg(p)));
+  let t = /^(c1)?c3n(\d*)$/.exec(variant);
+  if (t) return maskPlant(name, (p) => withTile((t[1] ? svgC1 : svg)(p), name, +(t[2] || 64)));
   if (variant === 'c3o1') return maskPlant(name, (p) => svg({ ...p, oct: 1 }));
   let m = /^c3s(\d+)$/.exec(variant);
   if (m) {

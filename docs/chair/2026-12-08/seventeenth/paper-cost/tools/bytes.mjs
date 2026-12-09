@@ -5,7 +5,7 @@
 import { gzipSync } from 'node:zlib';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { outline, params, svg } from '/home/user/settlement-engine/scripts/generate-wash-outlines.mjs';
-import { enc, phoneOf, svgC1 } from './plants.mjs';
+import { enc, phoneOf, svgC1, withTile } from './plants.mjs';
 const name = process.argv[2] || 'terms';
 const today = outline(name).css;
 const p = params(name), pp = phoneOf(p);
@@ -14,7 +14,8 @@ const swap = (make, k = 1) => {
   return today.replace(enc(svg(p)), enc(make(sc(p)))).replace(enc(svg(pp)), enc(make(sc(pp))));
 };
 const g = (s) => gzipSync(Buffer.from(s), { level: 9 }).length;
-const rows = { today, c1: swap(svgC1), c3o1: swap((q) => svg({ ...q, oct: 1 })), c3s4: swap(svg, 4) };
+const rows = { today, c1: swap(svgC1), c3o1: swap((q) => svg({ ...q, oct: 1 })), c3s4: swap(svg, 4),
+  c3n: swap((q) => withTile(svg(q), name)), c1c3n: swap((q) => withTile(svgC1(q), name)) };
 for (const [k, css] of Object.entries(rows)) console.log(JSON.stringify({ name, variant: k, cssRaw: Buffer.byteLength(css), cssGzip: g(css), dRaw: Buffer.byteLength(css) - Buffer.byteLength(today), dGzip: g(css) - g(today) }));
 const dir = '/home/user/scratch/c2tiles/'; // C2's tiles (c2make.mjs), scratch only
 if (existsSync(dir)) {

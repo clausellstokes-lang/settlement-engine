@@ -43,8 +43,132 @@ of the paper's own layer in the jump's window; START: frames dropped at places 0
 | (c) no filter | /pricing | 1440 | 32.2 30.3 65.5 | 55.9 53.2 71.7 | 8 / 36 | 33.4 | 10 / 1332 |
 | (c) no filter | /pricing | 390 | 31.8 32.4 32.2 | 22.4 20.6 28.8 | 0 / 36 | none over 25 | 0 / 1593 |
 
-READING. (c) reads as (b): the filter alone is the cost. With only the filter out, the paper's layer still rasters (its gradient
+READING. (c) reads as (b): the filter is the cost. CORRECTED in unit 2 (row `noturb`): with the filter kept and only its
+feTurbulence replaced by a flat feFlood, the cost stays at today's, so the cost is the RUNTIME SVG FILTER as a whole (its
+chain of composites over the whole layer, tile by tile), not the turbulence primitive alone. With only the filter out, the paper's layer still rasters (its gradient
 masks: 38 to 72 ms at 1440, 13 to 29 at 390) but the jump's frame stands at the mask-off figure (one Pricing take of 65.5 against
 30 to 32; /terms at 1440 31.9 to 38.1 against 21.5 to 34.7). The start of a pass follows: Pricing at 1440 16 of 36 today, 6 with
 the mask off, 8 with the filter out. Today's figures here sit near the Pricing lane's (Pricing 1440 98 to 131 against its 82; /terms
 50 to 66 against its 59 to 83): the same finding on this tree.
+
+## UNIT 2: THE CANDIDATES (2026-12-09 01:49 to 02:30 UTC), measured as unit 1
+
+Variants (all in `tools/plants.mjs`): `c1` the filter confined to the edge (one SVG; the core a plain rect; each band a group whose
+filter region is its own box, `objectBoundingBox`, the noise still in the root's user space); `c2` the four bands as alpha images
+cut from today's own mask at the measured page's size (the cost of image masks; it cannot fit another box); `c2p` (C2') the edge
+drawn ahead of time so that it FITS ANY BOX (`tools/c2pmake.mjs`; below); `c3o1` numOctaves 1; `c3s4` the SVG drawn on a box a
+quarter the size and the box scaled back by `transform: scale(4)` (also the C4 probe: does the browser raster the layer at the
+small size and keep it?); `noturb` diagnostic: the filter kept, feTurbulence replaced by a flat feFlood; `c3n` the filter kept,
+its noise read from a pre-drawn 64 px tile (`tools/noiseTile.mjs`) by feImage and feTile; `c1c3n` both.
+
+| variant | page | width | JUMP ms (3 takes) | PAPER raster ms | START dropped / frames | worst start ms | ALL dropped / frames |
+|---|---|---|---|---|---|---|---|
+| c1 | /terms | 1440 | 53 63 38.1 | 94.2 90.5 79.9 | 2 / 36 | 33.4 | 3 / 972 |
+| c1 | /terms | 390 | 33.4 33.9 46.8 | 74.8 62.5 84.3 | 1 / 36 | 33.4 | 1 / 1395 |
+| c1 | /pricing | 1440 | 66.1 66 65.5 | 95.3 118.3 96.3 | 8 / 36 | 48.8 | 13 / 1332 |
+| c1 | /pricing | 390 | 31.3 47.9 32.5 | 61.5 74.7 68.9 | 6 / 36 | 33.4 | 7 / 1593 |
+| c2 | /terms | 1440 | 29.4 32.3 19 | 8.4 8.8 8.4 | 4 / 36 | 33.4 | 5 / 972 |
+| c2 | /terms | 390 | 29.4 18.8 18.4 | 3.9 3.8 3.6 | 0 / 36 | none over 25 | 0 / 1395 |
+| c2 | /pricing | 1440 | 49 49.1 47.9 | 12.2 11.6 13 | 5 / 36 | 33.4 | 13 / 1332 |
+| c2 | /pricing | 390 | 30.1 30.9 31.7 | 4.4 5.7 3.3 | 2 / 36 | 33.4 | 3 / 1593 |
+| c3s4 | /terms | 1440 | 77.9 77.7 106.5 | 149.8 163.4 203.7 | 4 / 36 | 33.4 | 8 / 972 |
+| c3s4 | /terms | 390 | 53.9 46 45.5 | 83.9 81.3 69.1 | 1 / 36 | 33.4 | 1 / 1395 |
+| c3s4 | /pricing | 1440 | 98.8 98.7 115.4 | 186.2 199 240.9 | 17 / 36 | 97.8 | 32 / 1332 |
+| c3s4 | /pricing | 390 | 49.4 49 32.3 | 70.3 68.4 58 | 7 / 36 | 47.0 | 8 / 1593 |
+| c3o1 | /terms | 1440 | 70 74.4 77.7 | 139.3 137.2 162.9 | 3 / 36 | 33.3 | 6 / 972 |
+| c3o1 | /terms | 390 | 37.4 52.8 54.2 | 70.4 82.2 92.8 | 1 / 36 | 33.3 | 1 / 1395 |
+| c3o1 | /pricing | 1440 | 113.7 114.7 114.5 | 209.6 201.1 190.5 | 17 / 36 | 93.3 | 41 / 1332 |
+| c3o1 | /pricing | 390 | 48.4 49.2 65.4 | 83.8 64.7 98.9 | 6 / 36 | 33.5 | 7 / 1593 |
+| noturb | /terms | 1440 | 81.3 75.8 65 | 141.8 118.5 140.5 | 7 / 36 | 33.4 | 12 / 972 |
+| noturb | /terms | 390 | 25.6 48.1 40.3 | 58.6 78.3 85.1 | 2 / 36 | 33.3 | 2 / 1395 |
+| noturb | /pricing | 1440 | 115.7 97.1 115.6 | 209.9 176.1 228.1 | 18 / 36 | 75.9 | 51 / 1332 |
+| noturb | /pricing | 390 | 49.1 48.6 48.8 | 79.2 74.2 80.2 | 8 / 36 | 33.4 | 10 / 1593 |
+| c3n | /terms | 1440 | 110.2 118 116 | 251.7 251.3 307.6 | 6 / 36 | 50.1 | 13 / 972 |
+| c3n | /terms | 390 | 112.4 138.3 93.8 | 192.6 261.4 192.4 | 9 / 36 | 93.8 | 9 / 1395 |
+| c3n | /pricing | 1440 | 132.7 115.4 130.7 | 300.7 296.9 298.3 | 15 / 36 | 147.8 | 43 / 1332 |
+| c3n | /pricing | 390 | 98.4 131.8 115.1 | 175.9 243.8 208.5 | 12 / 36 | 93.3 | 13 / 1593 |
+| c1c3n | /terms | 1440 | 62.4 91.6 68.6 | 122.3 171.1 136 | 4 / 36 | 50.0 | 7 / 972 |
+| c1c3n | /terms | 390 | 51.7 30.5 40.5 | 87.4 61.6 60.5 | 1 / 36 | 33.2 | 1 / 1395 |
+| c1c3n | /pricing | 1440 | 64.5 65.9 81.7 | 105.5 122.5 128 | 12 / 36 | 52.2 | 18 / 1332 |
+| c1c3n | /pricing | 390 | 64.5 47.4 48.9 | 99.8 82.1 71 | 7 / 36 | 33.4 | 7 / 1593 |
+| c2p | /terms | 1440 | 19.1 26 30 | 18 16.7 23.5 | 4 / 36 | 33.3 | 6 / 972 |
+| c2p | /terms | 390 | 23.7 19 31.6 | 10.3 6.7 5.5 | 0 / 36 | none over 25 | 0 / 1395 |
+| c2p | /pricing | 1440 | 49.5 32.6 32.4 | 14.7 21.6 15.2 | 3 / 36 | 33.4 | 10 / 1332 |
+| c2p | /pricing | 390 | 31.2 31.2 31.1 | 10.3 12.9 9.2 | 3 / 36 | 33.4 | 6 / 1593 |
+
+THE OTHER MEASURES (`/terms`; `tools/maskDiff.mjs` at rest, Chromium; `tools/bytes.mjs`, one page, desk and phone masks both):
+
+| candidate | edge pixels differing from today (1440 / 390) | max of 255 | core | fits any box | colour a plain background | bytes for one page |
+|---|---|---|---|---|---|---|
+| today | 0 | 0 | 0 | yes (`100% 100%`) | yes | stylesheet 7246 raw, 1100 gzip |
+| c1 | 89472 / 2671 | 11 / 6 | 0 | yes | yes | +2221 raw, +113 gzip |
+| c2 (strips at one size) | 13534 (1440) | 6 | 0 | NO (made for one box) | yes | images 146 KB WebP or 292 KB PNG |
+| c2p | 1196446 / 59041 (a new noise: same kind of edge, another shape) | 255 | 0 | yes (below) | yes | images 48.3 KB PNG (both sets; a visitor loads one, about 24 KB); the stylesheet's two SVGs go |
+| c3o1 | 897193 | 136 | 0 | yes | yes | 0 |
+| c3s4 | 570470 | 17 | 0 | yes | yes | +18 raw |
+| c3n | 1074534 | 255 | 0 | yes | yes | +13016 raw, +4999 gzip |
+
+READING. (1) Every candidate that keeps an SVG filter at run time fails the guarantee: `c1` halves the paper's raster but its jump
+stands at 38 to 66 ms at 1440 (Pricing 65.5 to 66.1 against 31.5 to 32.6 with the mask off); `c3o1`, `c3s4`, `noturb`, `c3n` are
+no better than today or worse; `c1c3n` is `c1`'s figure. (2) C4: `c3s4` shows Chromium rasters the `will-change` layer at its
+full drawn scale (the paper's raster rises to 150 to 240 ms), so the browser cannot be led to raster the filter small; and the
+jump's 30 fresh tiles show it releases the paper's top tiles when the page is scrolled to its foot. No CSS keeps them; that is
+the compositor's tile management (a habit of Chromium's, not a rule one can rely on). (3) Image masks cost what the mask-off page
+costs: `c2p` jumps at 19 to 31.6 ms on /terms (mask off 16.7 to 34.7) and at 31.1 to 32.6 on Pricing (mask off 31.5 to 32.6),
+with one Pricing take of 49.5 at 1440; START 3 of 36 at Pricing 1440 against 6 with the mask off; the paper's raster 6 to 24 ms.
+(`c2`'s Pricing 47.9 to 49.1 is its two 5123 px images; `c2p`'s images are small.)
+
+HOW C2' FITS ANY BOX. The paper takes transparent borders the height of its head and foot bands and padding the width of its
+side bands (`box-sizing: border-box`; its colour still paints under them, `background` is unchanged). Nine mask layers: the core
+(`linear-gradient(#000, #000)`, origin and clip `content-box`); the two side tiles (period 1024 px, `no-repeat round`, origin and
+clip `padding-box`: they repeat only between the head and foot bands and a whole number of times, so the noise's phase is 0 at
+both joins); the head and foot bands (`no-repeat`, stretched between the side bands: exact at the sheet's width, 666 or 1040 at a
+desk and 390 on the phone, stretched elsewhere); the four corners (fixed). All eight images come from ONE noise torus per set
+(x period the sheet's width, y period 1024, stitched), so every join meets in value. The alpha is the generator's own formula on
+the band's ramp. Images stored at a quarter of their size and stretched back. On a box shorter than about 1.5 tiles between its
+bands the side tile is squeezed by `round` (a shorter box gets a squatter edge): the cost of fitting any box.
+
+NOT MEASURED. WebKit and Firefox: the container's network policy refuses the browser downloads (`cdn.playwright.dev`,
+`playwright.download.prss.microsoft.com`), so no picture in either; Chromium only. A builder in an environment that allows those
+hosts runs `node tools/maskDiff.mjs <base> /terms 1440 c2p --browser webkit` (and `firefox`, and 390) and looks at `--shots`.
+(Inferred, not measured: `-webkit-mask-*` with `padding-box`/`content-box` and `round` are long supported in Safari, unprefixed
+`mask-*` in Firefox; the plant writes both.)
+
+## UNIT 3: THE PICTURES (pushed alone at 5af5d672)
+
+`pictures/terms-<1440|390>-<c2p|c1>-<screen|corner-x3|side-x3>.png` (`tools/pictures.mjs`): Today beside the candidate on the
+real page at rest, labelled; the first screen, and a corner and a side at three times. C1's edge is today's (11 of 255 at most);
+C2''s is the same kind of edge with another shape.
+
+## UNIT 4: THE PROPOSAL
+
+BUILD C2', the uneven edge drawn ahead of time: the only candidate that holds the guarantee. No filter runs in the browser;
+eight small alpha images per set, placed by the paper's own boxes so it fits any box; the colour stays a plain `background`
+under an alpha mask; print unchanged (print removes the paper).
+
+| /pricing, 1440 | jump ms | START dropped / 36 |
+|---|---|---|
+| today | 130.6 98.1 116 | 16 |
+| mask off | 32.2 32.6 31.5 | 6 |
+| C2' | 49.5 32.6 32.4 | 3 |
+
+WHAT THE OWNER WOULD SEE. The same soft, uneven dissolve from paper into the painting, but with a different shape: the lumps
+and bites fall in other places (a new noise, wrapped so it can repeat seamlessly), every 1024 px down a long page the side's
+pattern repeats, and on a very short page the sides' lumps are squatter. The opaque middle is unchanged to the pixel. The
+owner may strike it by picture (unit 3); if the owner wants today's exact shape, C1 keeps it but does not cure the cost.
+
+FILES A BUILD WOULD TOUCH. `scripts/generate-wash-outlines.mjs` (draw the noise torus in Node: the SVG turbulence's reference
+algorithm with stitching, ported, instead of the browser's; the eight images per set; the stylesheet then names images, not an
+SVG); `src/styles/wash/wash-<name>-<desk|phone>-<piece>.png` (new, generated) and `wash-<name>.css` (regenerated);
+`src/styles/siteWash.css` (the paper's borders, padding and nine-layer mask, inside the sheet's law: every selector `.page-wash`,
+nothing rounded, no shadow, colour only the token, no `!important`); `tests/build/washOutlines.test.js` (it pins the sha256 of
+the sample's SVG masks for terms and privacy: retiring that pin is the owner's, not a re-record); `tests/design/siteGrammarSheet.test.js`.
+THE RED-FIRST CASE (structural, no timing): "no wash outline carries a filter": every generated `wash-*.css` and `siteWash.css`
+holds no `<filter`, no `feTurbulence` and no `filter=` in any mask (red today: each outline's SVG has one); and the paper's
+repeating mask layers are clipped to `padding-box` (a repeat never reaches a corner). Beside the scroll proof, unchanged.
+WHAT I COULD NOT MEASURE: WebKit and Firefox (above); C2' from a real build (measured as a plant on today's built pages; the
+generator's Node noise is not written); the images' bytes at an eighth of their size; the short-box squeeze by picture.
+
+## CLOSE
+
+`PAPER COST 1 DONE` (the sha is the commit that carries this line; given to the chair in the report).
