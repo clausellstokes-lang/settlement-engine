@@ -1,4 +1,4 @@
-SITE-PAGE CREATE-FIRST (seat 5 at work): unit 1 pushed; seat 4's line was: SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
+SITE-PAGE CREATE-FIRST (seat 5 at work): units 1 and 2 pushed; seat 4's line was: SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
 
 ## SITE-PAGE CREATE FIRST 5
 
@@ -36,6 +36,38 @@ exp") at 85.796875 px; the hang ends at 106.796875 px", at 1440); restored, `cmp
 THE NEW FILE'S WALKERS: `negativeAssertionAnchor.walker` 9 of 9 green without the file and with it;
 `sovereigntyLightingContract.walker -t "EACH-FAMILY PARK DEBT"` 1 passed 33 skipped, the same without and with it.
 eslint on both files: 0 errors, 0 warnings.
+
+### UNIT 2, R2: THE REFUSAL WALKER'S REACH PUT BACK (`tests/lint/refusalNoticeCoverage.walker.test.js`, in the walker)
+
+WHAT IS HELD: THE WALKER CONVICTS ON THE TIP EVERY FAULT OF ARMS 3 AND 6a THAT IT CONVICTS AT THE BASE. A HOOK CALLER IS
+FOUND BY THE MODULE IT IMPORTS, NOT BY ITS LOCAL NAME. 6a CREDITS THE HOOK'S COMPARISON ONLY TO THE REFUSAL THE HOOK
+RETURNS, AND JUDGES A COMPONENT'S OWN READS OF THE RECORD BY ITS OWN CODE.
+THE BUILD, in the walker alone (no component touched): `hookNamesIn(rel, src)` reads a file's static imports (through
+`commentsOnly`, which keeps the specifier) and gives the names under which it imports the module
+`src/hooks/useSampleFork.js` (a relative specifier resolved against the file's own folder; a default binding, a named one
+with or without `as`, a namespace's `.default`); `callsSampleFork(rel, src)` is true when the file's code (`codeOnly`)
+calls one of those names. `refusalSurfacesIn` takes a hook caller by `callsSampleFork` in place of the literal clause.
+6a's rule moves into `unattributedIn(files, exempt)`: a component whose own code compares a key is attributed; a
+component whose own code reads `lastRefusal` or binds `.generateSettlement` is judged by its own code alone; only a
+component that reaches the record through the hook alone is judged with the hook's code. ADDED: "6c. GUARD-THE-GUARD: a
+hook caller is found by the module it imports, and the hook clears only the refusal it returns" (planted sources: a
+caller that renders the hook's refusal, three callers under another name (a default, a named, a namespace), a caller
+that reads the record itself, a caller that binds the entry point itself, and three that are not callers: another
+module, an import never called, prose).
+BY EXECUTION: the tip before, 13 of 13 green on the real tree, and 13 of 13 green WITH EACH of the reader seat's two
+plants laid as a real file under `src/components/generate/` (the hole). After: 14 of 14 green on the real tree; THE
+PLANT OF 6a's FORM red on 6a ("6a. no store-fed mount goes unattributed without a named reason", naming the planted
+file); THE PLANT OF 3's FORM red on 3 ("3. RENDERED: the notice is mounted on every surface that can receive a
+refusal", naming the planted file; it renders nothing, and what the hook would hand it the hook compares, so 6a does
+not name it); each taken out byte for byte, the worktree clean. 6c red when either half is undone: the literal clause
+put back, "the denominator no longer finds a hook caller by the module it imports: expected [ ...(4) ] to deeply equal
+[ ...(6) ]"; the credit given regardless of the component's own reads, "the hook's comparison cleared a record the
+component read, or bound, itself: expected [] to deeply equal [ ...(2) ]"; each restored, `cmp` equal.
+THE COUNT ON THE REAL TREE, UNCHANGED: 8 surfaces walked before and after (GenerateWizard, HomeHero, SettlementsPanel,
+edit/EditModeShell, generate/FoundingWorlds, generate/FoundingWorldsCards, home/LandingArtifacts, howto/ForgeExactDemo;
+read by a probe written into a scratch copy and taken out). Tests that read the walker's file: three name it in prose
+(refusalNotice, invitationOnlyTiers.census, refusalDoesNotTravel), and `scripts/mutation-coverage-manifest.json` keeps a
+rationale row with no count: none moves. eslint: 0 errors, 0 warnings.
 
 ## SITE-PAGE CREATE FIRST 4
 
@@ -596,6 +628,9 @@ guarantee is its title; where the title is unchanged, the line that changed is q
 | `tests/components/arrowHeader.test.jsx`, "(f) ... main reserves the hang on every view but the landing, which pulls its hero up under the header" (title unchanged; seat 5) | its example the route `generate` with no settlement (Create's first screen), `const view = render(<App />);` | the made settlement: `H.storeState = makeState({ settlement: MADE });` before the render, and the anchor `expect(...classList.contains('page-wash'), 'the example stands on today\'s ground').toBe(false)` |
 | the same file, "(g) ... 640 to 1023 px: the compact arrow, a six-seat bar in the painting's order, desktop paddings, and the page clears the bar" (title unchanged; seat 5) | its example the route `generate` with no settlement | the made settlement, `H.storeState = makeState({ settlement: MADE });` before the render |
 | `e2e/create-first-screen.spec.js`, NEW (seat 5) | (none) | "at 1440 px / at 800 px a visitor's first word or control stands clear of the header's hang" (on the wash `create`) |
+| `tests/lint/refusalNoticeCoverage.walker.test.js`, `refusalSurfacesIn` (read by arms 3, 3a, 3c, 6a) (seat 5) | a component enters when its code matches the literal `useSampleFork(` | a component enters when it calls, under any local name, what it imports from the module `src/hooks/useSampleFork.js` (`callsSampleFork`) |
+| the same file, "6a. no store-fed mount goes unattributed without a named reason" (title unchanged; seat 5) | a component calling `useSampleFork(` is judged with the hook's code joined to its own | `unattributedIn`: the hook's code is judged with a component only when the component's own code neither reads `lastRefusal` nor binds `.generateSettlement`; otherwise its own code alone |
+| the same file, "6c. GUARD-THE-GUARD: a hook caller is found by the module it imports, and the hook clears only the refusal it returns", ADDED (seat 5) | (none) | planted sources, every form named in unit 2 |
 
 ## RESUME PLAN (seat 3's; from this file alone)
 
