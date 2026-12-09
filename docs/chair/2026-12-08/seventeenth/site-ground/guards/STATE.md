@@ -15,6 +15,8 @@ stylesheet is read by that server as it stands when the run starts).
 THE ORIGINALS' sha256 (each re-read equal after every restore):
 - `src/styles/siteWash.css` c953c1aa60608c2488cd1ad0e3d5b5975bd2002bace44bf6c52d4f4638baae7f
 - `src/styles/siteGrammar.css` 2ceddd106a049c57a16156b2e00ca080545732f112fff31736ac63a9de28f5b1
+- `src/styles/aboutPage.css` dbf86a22625be1aa9db5401478a388e8794bd0f069e50bb5e885f84e4c1383e0
+- `src/components/about/AboutWhatThisIs.jsx` 077a942b111c1e2020bd94b5f7c6e6ecd455eae685cbcc3ad19f9959adfe44f7
 
 ## A1: A FIXED LAYER INSIDE THE WRAPPER (BITES)
 
@@ -52,3 +54,40 @@ paint order at two fixed points of the screen (the Terms link's centre, the head
 stands; it assumes only that each page is long enough that the phone's Terms link is in view at the end (a presence
 control says so if not). If the other seat's centring of a short page changes /terms or /privacy themselves (it should
 not: both are long), run it again.
+
+## A2: AN AUTHORED POSITION IN ANY STATE THE PAGE CAN REACH (BITES)
+
+(a) THE READER'S FINDING, REPRODUCED (03:25 UTC). P4 planted as the reader made it: in `src/styles/aboutPage.css`
+`.sg.pc-later { position: sticky; top: 0; }` (put before its `@media (min-width: 601px) {`), and ONE line in
+`AboutWhatThisIs.jsx` after `useAboutHashScroll();` that puts the class `pc-later` on `main#main-content > .sg` at the
+visitor's first scroll. Proof (a)'s case by name: 1 passed, GREEN. The position IS lost (a script on the dev server,
+/about/what-this-is at 1280 x 800): at rest `sg` relative; after one wheel scroll `sg pc-later` computes `relative` on
+the washed page and `sticky` once `page-wash` is taken off.
+
+(b) THE GUARD: proof (a)'s case ("on a washed page no direct child of main is given a position by a stylesheet the wash
+would override") now reads each rule IN ANY STATE THE PAGE CAN REACH, by `reachingSelectors` (in the spec): for each
+selector of a rule's list, its SUBJECT must name the child by its own class, id or element (a simple selector the child
+satisfies now; a subject that is a pseudo-element is skipped: it positions that, not the child); every further class,
+attribute and state the subject asks for is dropped (`.pc-later`, `:hover`, `[data-x]`, `:not(...)`), and each compound
+before it keeps only its element and id (an ancestor's later class or state: `html.pc-scrolled`); the child must match
+the relaxed selector. A rule matching at rest is still read as before. And it reads every stylesheet UNDER `src/` (parsed
+in the page by `CSSStyleSheet.replaceSync`), not only those loaded, since a chunk not yet loaded is a state the page can
+reach; the wash's own sheet and its outlines (`src/styles/wash/`) apart, as before. New presence controls: the sheets
+under src/ are found (more than 5) and read (more than 50 rules); on each child, a rule waiting on a later class and an
+ancestor's state (`html.a-later-state <own>.a-class-put-on-later:hover`) is seen.
+
+THE PLANTS RED IT:
+| plant | proof (a)'s case before | proof (a)'s case now |
+| --- | --- | --- |
+| P4 (the reader's: the rule and the JSX line) | GREEN | RED at /terms (first page read), "div.sg: .sg.pc-later  (read as: .sg) { position: sticky } (src/styles/aboutPage.css)" |
+| P4 with the state on an ancestor: `html.pc-scrolled main > .sg { position: sticky; top: 0; }` in aboutPage.css | (not run) | RED, "div.sg: html.pc-scrolled main > .sg  (read as: html main > .sg) { position: sticky } (src/styles/aboutPage.css)" |
+Not re-run: the reader's P3 (a rule that matches at rest under a media query); the case still reads every rule that
+matches at rest (`el.matches`), so what reddened it then reddens it now.
+
+(c) THE UNPLANTED TREE: GREEN three runs (`--repeat-each=3`, 03:29 UTC: 3 passed, 22.3 s). The stronger reading named
+NOTHING on the unplanted tree: no rule under src/, read in any state, gives a direct child of main on a washed page a
+position other than relative or static.
+(d) RESTORED: aboutPage.css and AboutWhatThisIs.jsx copied back from the saved originals after each plant; sha256 equal.
+
+A SHORT PAGE: this case uses NO short page and reads no geometry: it reads rules and selectors on each washed page at
+the desk size the suite runs at. Nothing in the other seat's centring of a short page touches it.
