@@ -369,7 +369,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     body = (
       <>
         <CompendiumGlobalSearch onSelect={handleGlobalSelect} />
-          <CompendiumHubGrid sections={SECTIONS} customCount={customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
+          <CompendiumHubGrid sections={SECTIONS} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
       </>
     );
   } else if (activeTab !== 'custom') {

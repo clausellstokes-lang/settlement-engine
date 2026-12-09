@@ -62,7 +62,7 @@ describe('the root card prints its two ruled lines in production (RULED-9 RT1, R
     const text = container.textContent;
     expect(text).toContain('This page could not be shown.');
     expect(text).toContain('Reload the page to try again.');
-    expect(text).not.toMatch(/boom|Secret|\.jsx|at \w|Error/);
+    expect(text).not.toMatch(/boom|Secret|\.jsx|at \w|Error/); // anchored: the two toContain above read this card's live text
     expect(container.querySelector('pre')).toBeNull();
   });
 });

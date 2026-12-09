@@ -40,8 +40,8 @@
  *
  * THE DOORS (lib/underDevelopment.js; the owner's order of 2026-12-06): a stage whose
  * feature's door is closed keeps its tab, and its body is THE DOOR (UnderDevelopment.jsx),
- * mounted here in the body's place, so the stage's own chunk is not fetched. Content takes
- * the custom-content door, Run the realm door, and Build routed to its realm scope the realm
+ * mounted here in the body's place, so the stage's own chunk is not fetched. Content and
+ * Corpus (whose draft compiles custom content) take the custom-content door, Run the realm door, and Build routed to its realm scope the realm
  * door. A prompt routed to a closed stage lands on that stage's door. Asked for no stage, or
  * for an id it does not know, the workshop opens on its FIRST OPEN stage (openingStage below;
  * with every door open that is the first stage), never on a door and never on a closed
@@ -243,6 +243,7 @@ const STAGES = [
  */
 export function stageDoor(stageId, scope) {
   if (stageId === 'content' && doorClosed(DOOR.CUSTOM_CONTENT)) return DOOR.CUSTOM_CONTENT;
+  if (stageId === 'corpus' && doorClosed(DOOR.CUSTOM_CONTENT)) return DOOR.CUSTOM_CONTENT;
   if (stageId === 'autonomy' && doorClosed(DOOR.REALM)) return DOOR.REALM;
   if (stageId === 'construct' && scope === 'realm' && doorClosed(DOOR.REALM)) return DOOR.REALM;
   return null;
