@@ -350,3 +350,23 @@ WHAT MOVED, FOR THE OWNER'S VETO (a phone only; nothing at a desk):
 COUNTS THAT MOVED: none. Nothing re-recorded, no ceiling raised.
 
 STATE: P42 BUILT (this section's commit).
+
+## SITE-DEFECTS H: THE CLOSE
+
+- 81585710c: P44 measure. ccf8f0838: P44 cure. a91f11567: the pictures, alone. 3e8f222dd: P42 cure. This commit: STATE only.
+- Each red-first case, at the starting tip and after: P44 RED ("the first-open chat on a phone draws no control that closes it") then GREEN; P42 RED ("at rest on a phone the tab's label is not shown: an empty box") then GREEN; P41, P41b and P43 green beside both, before and after (5 passed on 3e8f222dd).
+- Every count that moved: none.
+
+TESTS ADDED OR EDITED ON THIS LANE (P41, P41b, P43, P44, P42), WITH THEIR GUARANTEES, WHOLE:
+
+| test | file | by | guarantee |
+|---|---|---|---|
+| P41: the element at the send control's centre and inset corners is the send control | `e2e/phone-horizontal-overflow.spec.js` (added) | SITE-DEFECTS E | at 390x844, the first-open composer's send glyph takes its own tap at its centre and four inset corners, at rest and with text typed: the sheet stands on the bottom bar, never under it |
+| P41b: with a keyboard lift the grown log stands on the keyboard's edge (the greater of bar and lift, not their sum) | `e2e/phone-horizontal-overflow.spec.js` (added) | SITE-DEFECTS F | at 390x844, with no lift the grown log's composer row stands on the bar; a lift shorter than the bar does not move it; at lifts 150 and 300 it stands as far above the keyboard's edge as above the bar with none |
+| the walker's doc comment | `tests/lint/bottomAnchoredChrome.walker.test.js` (comment only) | SITE-DEFECTS F | none changed: the comment says the sheet stands on the bar |
+| P43: with a keyboard lift the first-open composer row stands on the keyboard's edge (the greater of bar and lift, not their sum) | `e2e/phone-horizontal-overflow.spec.js` (added) | SITE-DEFECTS G | at 390x844, before any send, with no lift the first-open row stands on the bar; a lift shorter than the bar does not move it; at lifts 150 and 300 it stands as far above the keyboard's edge as above the bar with none (9 px), never under it |
+| P44: the chat opened by touch closes by touch, and the page beneath takes a tap again | `e2e/phone-horizontal-overflow.spec.js` (added, describe "phone layout: the Surveyor chat closes by touch at 390px") | SITE-DEFECTS H | at 390x844 with touch, the first-open chat draws a close at least 44 px; a tap on it closes the chat; where the sheet stood the element is the page's; the tab tapped again opens the chat with the typed draft kept |
+| on mobile Return inserts a newline and the ONE send glyph in the composer sends | `tests/components/surveyorDoor.test.jsx` (one expectation re-cast by the P44 ruling) | SITE-DEFECTS H | the phone's first-open buttons are `['Send', 'Close the Surveyor']` (was `['Send']`); Return breaks the line and the one send glyph sends, as before |
+| P42: at rest the tab shows its label inside itself, tucked it is not drawn, and it covers no card of the guide | `e2e/phone-horizontal-overflow.spec.js` (added, describe "phone layout: the Surveyor tab shows its own words at 390px") | SITE-DEFECTS H | at 390x844 with touch, at rest the tab's label is shown (opacity 1) wholly inside the tab, the tab at least 44 px tall and its centre its own; with the first-open chat open the tab is not drawn and its centre is not the tab; on /about/guide the four inset corners of "Quick start" and "Power user" are each the card |
+
+SITE-DEFECTS H BUILT 3e8f222dd
