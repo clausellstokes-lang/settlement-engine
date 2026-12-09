@@ -1,0 +1,158 @@
+`git rev-parse HEAD` at the seat's start: cdd43784ba505aab9a3b9dbe4c02002aa6e83abd (the join `lane/fourth-join-2026-12-06`, 2026-12-09 01:40 UTC)
+
+# AMENDS CHECK 1: STATE (a reader seat of the seventeenth chair)
+
+Branch `lane/amends-check-2026-12-09`, cut from the checkout's HEAD above. I change no source and no test of the
+product. Each lane read was fetched read only into a detached worktree OUTSIDE this checkout (my scratchpad), never
+merged here and never pushed. Every figure below was executed in this seat's container unless marked READ. Tools:
+`tools/` beside this file; results: `out/`. Plants whose form an arm does not see are held back from this file
+(RULE 13): it says how many and WHAT is not held; their forms went to the chair by message.
+
+## THE WORDS
+
+| amendment | word |
+|---|---|
+| A. the Gallery's list page (`lane/site-page-gallery-2026-12-08`, cec81e11fd to 7e20b85e5) | AC AMEND (2.1 and 2.2: see A2); 1.1 STANDS, A3 and A4 TRUE |
+| B. the Guide's reference rows (`lane/site-page-guide-2026-12-08`, 4945e44954 to 8452b906b) | (not yet read) |
+| C. the doors' two units (`lane/doors-cures-2026-12-08`, d31c879a84 to 1020450a07) | (not yet read) |
+
+## A. THE GALLERY'S LIST PAGE
+
+Read: the first reader's findings 1.1, 2.1, 2.2 in its own words (`lane/page-check-gallery-2026-12-08` at
+0cb79f792e, STATE lines 54 to 70 and 132 to 136); the cures 89156debb (1.1), de2a08bfd (2.1), b8533c7de (2.2); the
+builder's STATE at 7e20b85e5 (its veto table, its section SITE-PAGE GALLERY 5).
+
+BUILDS (outside the checkout, `npm ci` once, every lockfile equal): three trees, each built twice by
+`npm run build -- --mode e2e --outDir <dir>` (plain; and with the proof tool's configured environment, the Supabase
+URL its stub answers): c9d474ebd5 (the join the lane holds: the page BEFORE THE REBUILD, the first reader's base),
+cec81e11fd (the cure's base), 7e20b85e5 (the tip). Each vite build whole; the postbuild prerender fails as told.
+
+### A1. FINDING 1.1, THE CLEAR CONTROL'S SPOKEN NAME: STANDS
+
+Method: `tools/probeClear.mjs`, the browser's own accessibility tree (CDP `Accessibility.getFullAXTree`), on the
+Gallery with the proof tool's six listings (its configured build, its backend stub, its fixed clock), viewport and
+device as the proof tool sets them (390 as a phone: touch, mobile). Every control in the tree whose spoken name or
+printed text says "clear", with no filter and with one ("Town", ticked as a person does: its fold opened first), the
+phone's filter UI closed and open. Output: `out/A1-clear-control.txt`. 30 states read, 0 probe errors.
+
+| tree | 1440, none | 1440, Town | 390, none (UI shut; opened) | 390, Town, UI open | 390, Town, UI shut |
+|---|---|---|---|---|---|
+| c9d474ebd5 (before the rebuild) | no control | button "Clear", shows "Clear" | none; none | button "Clear all 1 active filters", shows "Clear" | no control (it lived in the sheet) |
+| cec81e11fd (the cure's base) | no control | button "Clear all 1 active filters", shows "Clear all" | none; none | button "Clear all 1 active filters", shows "Clear all" | the same |
+| 7e20b85e5 (the tip) | no control | button "Clear all", shows "Clear all" | none; none | button "Clear all 1 active filters", shows "Clear all" | the same |
+
+Every one of these buttons: role button, states focusable and not invalid, no pressed, no expanded, not disabled,
+painted, not ignored by the tree: equal on all three trees at both widths.
+
+- AT A DESK the tip speaks the words it shows, "Clear all", nothing more (the chair's ruling as the builder records
+  it). This is not equal to either base's name: the page before the rebuild spoke "Clear", the cure's base spoke
+  "Clear all 1 active filters". No tree spoke "Clear all" at a desk before the tip; the change from "Clear" is the
+  ruled one, carried by the veto row.
+- ON A PHONE the tip speaks "Clear all 1 active filters": equal to both bases.
+- WITH NO FILTER no tree has a clear control, at either width.
+- THE VETO ROW (builder's STATE at 7e20b85e5, line 577): old "its SPOKEN NAME "Clear" at a desk, "Clear all N active
+  filters" in the phone's sheet"; new "at a desk the words it shows, "Clear all", nothing more; on a phone what the
+  base's sheet spoke, "Clear all N active filters"". All four names TRUE by the browser's tree.
+- Of record (G6, ruled, not 1.1): before the rebuild the phone's clear control existed only while the sheet was open;
+  on both later trees it sits on the applied line, there with the fold shut.
+
+### A2. THE TWO RE-CAST ARMS: AC AMEND (both)
+
+Clean, before any plant, the tip, by name (`gallerySidebarRestore`, `aboutSplit`): 2 files, 40 passed, exit 0.
+Plants: 5 of my own (none the builder's or the first reader's), each put into the tip's worktree (one into the
+cure's base for the old arm), the arm's file run by name, taken out, sha256 shown equal (`tools/plant.py`,
+`tools/a2.sh`; the plant texts held back). 2 red, 3 green, 1 old-arm red.
+
+2.1, `tests/ui/gallerySidebarRestore.test.jsx`, THE PHONE ARM.
+- BEFORE (cec81e11fd), its title: "mobile keeps the facet wall behind one Filters fold, closed on opening". Held:
+  the fold `details.gx-phonefilters` exists; its own summary reads "Filters"; the fold is shut on load; after a
+  click on that summary `getByText('Size')` finds one element.
+- AFTER (de2a08bfd), its title: "mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing
+  "Filters" shows the facets". Held: the summary reads "Filters" and is seen; the fold's group heads include
+  "Size"; the fold is shut on load and no head is seen; after the click the fold is open, every head is seen, and
+  the one "Size" is seen (`seen`: the HTML rule for a shut fold and `hidden`, read in jsdom).
+- LOST: nothing. Every check of the old arm is in the new one (`getByText('Size')` kept).
+- PLANTS: P1, the fault the arm exists for (a press on "Filters" that shows a person no facets), in a form of my
+  own: GREEN (2 passed). The same fault put into the tip's built page in a browser at 390
+  (a tool held back): right after the press the fold reads open and "Size" painted, which is all the arm reads;
+  600 ms later the fold is shut and nothing is painted. P2, its neighbour (the fold opens, its facets are not
+  shown): RED (1 failed, 1 passed). `GallerySidebar.jsx` sha256 a884e10e891acdbdeeebc1abbc3970aca93cd481e4260a03138c7ec1f4cb6ac1
+  before and after each.
+- WHAT IS NOT HELD: the arm reads the fold at the instant of the press, before the page has answered it; a fold a
+  person cannot keep open stays green.
+- AC AMEND, as a guarantee: PRESSING "Filters" SHOWS THE FACETS TO A PERSON, READ ONCE THE PRESS HAS SETTLED (every
+  event the press set off has run), so a fold that opens and does not stay open is red.
+
+2.2, `tests/components/aboutSplit.test.jsx`, THE GALLERY'S HEAD ARM.
+- BEFORE (cec81e11fd), its title: "the Gallery writes ONE head, the site grammar's (the owner accepted sample 5)".
+  Held: `GalleryPage.jsx`'s source holds exactly one `className="sg-head"` and no `<PageHeader`.
+- AFTER (b8533c7de), its title: "the Gallery: its head is the grammar's (one h1, in .sg-head, no other) and it
+  renders no shared page header". Held, by render: a `.sg-head` exists; the first `.sg-head` holds exactly one h1;
+  `.gx-results` is rendered; the page renders exactly one h1. By source: `GalleryPage.jsx` holds
+  `className="sg-head"` at least once and neither `primitives/PageHeader.jsx` nor `<PageHeader` (marked anchored).
+- LOST: YES, one: "exactly one `sg-head`" (the page writes ONE head) became "at least one".
+- PLANTS: P3, the fault (a second h1 on the list), in a place of my own: RED (1 failed, 37 passed). P4, a second
+  grammar head without an h1: the tip's arm GREEN (38 passed); the OLD arm, the same plant at cec81e11fd, RED
+  (1 failed, 37 passed). P5, a neighbour (a shared page header rendered on the list, written outside the page
+  file): GREEN (38 passed). sha256 equal before and after: `GalleryPage.jsx`
+  9f2c9a1bacd8158e9896eaae270c87e912a6ca85ca12f16a77b6d036561a3bd0 (tip and base), `GalleryList.jsx`
+  f8e69c71209a8c9e09449de8a8c63ff4cfe5f5a0d88a6f14c1dc14bad5623220, `GallerySidebar.jsx` as above.
+- WHAT IS NOT HELD: (i) one grammar head (the old arm's "ONE head"); (ii) "renders no shared page header" is read
+  in the page file's source alone, so a shared header rendered from elsewhere in the page stays green, where the
+  first reader's cure asked "no shared page header imported or rendered".
+- AC AMEND, as a guarantee: THE GALLERY RENDERS EXACTLY ONE GRAMMAR HEAD, ONE h1 IN IT AND NO OTHER h1, AND NO
+  SHARED PAGE HEADER ANYWHERE IN ITS RENDER; the negative stays anchored (the walker green).
+
+### A3. NOTHING OUTSIDE THE THREE: TRUE; THE LIST OF REDS: TRUE
+
+`git diff --stat cec81e11fd 7e20b85e5`: 6 files, and per commit:
+- 89156debb (1.1): `src/components/gallery/GalleryList.jsx` (the clear button's `aria-label` given only when the
+  list is folded, the phone, and its comment; nothing else), `tests/design/galleryListGuards.test.jsx` (arm 6),
+  the lane's STATE.
+- de2a08bfd (2.1): `tests/ui/gallerySidebarRestore.test.jsx`, STATE.
+- b8533c7de (2.2): `tests/components/aboutSplit.test.jsx`, STATE.
+- 7e20b85e5: `docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md`,
+  `docs/chair/2026-12-08/seventeenth/site-pages/gallery/proofs/proof-cec81e11fd-b8533c7de.md`.
+One product line moved; every file is a cure's or the lane's record.
+
+Walkers by name (`tools/vt.sh`, the tree's `scripts/gate-tail.sh`), the failure blocks digested with paths and times
+normalised (`tools/failDigest.py`):
+
+| file | c9d474ebd5 (the join the lane holds) | cec81e11fd | 7e20b85e5 | the lane's word | read |
+|---|---|---|---|---|---|
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | (the first reader: green) | RED, 1 (digest 045fa62ad6ecf355) | green | its own, now green | TRUE |
+| `tests/lint/observedShapeReaders.walker.test.js` | RED, 2 (cf6762fdc5ed7db2, 56738345facead93) | RED, the same 2, equal digests | RED, equal digests | not its own | TRUE |
+| `tests/components/phoneChromeFloor.census.test.js` | RED, 1 (1be4795884e46fb5) | RED, 1 (6b5bce0b654b359a) | RED, equal to cec81e11fd | not its own | TRUE, with one line of record |
+
+Totals: the three files, base 4 failed 61 passed, tip 3 failed 62 passed; the two at the join 3 failed 53 passed;
+each exit 1. THE LINE OF RECORD: the census is red at the join without the lane, so its red is not the lane's; the
+two blocks differ in one row only, `/gallery`: "floored 669 -> 670" at the join, "floored 669 -> 667" on the lane
+(the rebuild's figure, before the cures: equal at cec81e11fd and the tip). The joiner's census meets 667 there.
+
+### A4. THE 4 PIXELS ON gallery@1440: ONE TAKE'S NOISE, TRUE
+
+The proof tool (`rebuild-guard/tools/proofPages.mjs` at the tip) `take --only gallery --widths 1440` four times, alone,
+alternating trees (base 1, tip 1, base 2, tip 2), on the configured builds above; `compare` pairwise; my own pixel
+box (`tools/pxbox.py`).
+
+| pair | pixels | text | words |
+|---|---|---|---|
+| base 1 beside base 2 | 4 (box x 1078 to 1080, y 219 to 220) | equal | 134, 134 |
+| tip 1 beside tip 2 | 0 | equal | 134, 134 |
+| base 1 beside tip 1 | 4 (the same box) | equal | 134, 134 |
+| base 2 beside tip 2 | 0 | equal | 134, 134 |
+
+Base 2, tip 1 and tip 2 are one picture to the byte (sha256 4410f1d4db962b8f...); base 1 is the odd take. The same
+3 by 2 box the builder names, here on a BASE take: noise of a take at that spot, not a difference of the trees.
+
+## WHERE THE READ STANDS
+
+A: READ, all four readings. B and C: not yet read (this STATE grows after each).
+
+Counts so far (A): 6 vite builds (3 trees, plain and configured); 1 accessibility probe (30 states); 4 proof takes and
+4 compares; 1 clean run and 6 plant runs (5 plants, 1 also on the old arm), every plant out with sha256 equal; 3
+walker runs (the join, the cure's base, the tip). A real-browser check of plant P1 (tool held back, RULE 13).
+
+RESUME: `git fetch origin lane/site-page-guide-2026-12-08 lane/doors-cures-2026-12-08`, worktrees outside the
+checkout at 25593112d (the Guide before the rebuild), 4945e44954, 8452b906b; then d31c879a84, a930017e3,
+4caefea94, 1020450a07; `tools/build.sh` for each.

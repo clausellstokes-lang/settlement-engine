@@ -1,0 +1,41 @@
+== A0 @1440
+  [none, filters as loaded] (no control says clear)
+  [one (Town), filter UI as left] 
+    role=button name="Clear" text="Clear" tag=button painted=true ignored=false states={focusable=true,invalid=false}
+    role=StaticText name="Clear" text="Clear" tag=#text painted=true ignored=false states={}
+== A0 @390
+  [none, filters as loaded] (no control says clear)
+  [none, phone filters opened] (no control says clear)
+  [one (Town), filter UI as left] 
+    role=button name="Clear all 1 active filters" text="Clear" tag=button painted=true ignored=false states={focusable=true,invalid=false}
+    role=StaticText name="Clear" text="Clear" tag=#text painted=true ignored=false states={}
+  [one (Town), phone filters closed] (no control says clear)
+== Abase @1440
+  [none, filters as loaded] (no control says clear)
+  [one (Town), filter UI as left] 
+    role=button name="Clear all 1 active filters" text="Clear all" tag=button painted=true ignored=false states={focusable=true,invalid=false}
+    role=StaticText name="Clear all" text="Clear all" tag=#text painted=true ignored=false states={}
+== Abase @390
+  [none, filters as loaded] (no control says clear)
+  [none, phone filters opened] (no control says clear)
+  [one (Town), filter UI as left] 
+    role=button name="Clear all 1 active filters" text="Clear all" tag=button painted=true ignored=false states={focusable=true,invalid=false}
+    role=StaticText name="Clear all" text="Clear all" tag=#text painted=true ignored=false states={}
+  [one (Town), phone filters closed] 
+    role=button name="Clear all 1 active filters" text="Clear all" tag=button painted=true ignored=false states={focusable=true,invalid=false}
+    role=StaticText name="Clear all" text="Clear all" tag=#text painted=true ignored=false states={}
+== Atip @1440
+  [none, filters as loaded] (no control says clear)
+  [one (Town), filter UI as left] 
+    role=button name="Clear all" text="Clear all" tag=button painted=true ignored=false states={focusable=true,invalid=false}
+    role=StaticText name="Clear all" text="Clear all" tag=#text painted=true ignored=false states={}
+== Atip @390
+  [none, filters as loaded] (no control says clear)
+  [none, phone filters opened] (no control says clear)
+  [one (Town), filter UI as left] 
+    role=button name="Clear all 1 active filters" text="Clear all" tag=button painted=true ignored=false states={focusable=true,invalid=false}
+    role=StaticText name="Clear all" text="Clear all" tag=#text painted=true ignored=false states={}
+  [one (Town), phone filters closed] 
+    role=button name="Clear all 1 active filters" text="Clear all" tag=button painted=true ignored=false states={focusable=true,invalid=false}
+    role=StaticText name="Clear all" text="Clear all" tag=#text painted=true ignored=false states={}
+exit 0

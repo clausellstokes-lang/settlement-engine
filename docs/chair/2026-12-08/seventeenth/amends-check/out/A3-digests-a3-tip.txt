@@ -1,0 +1,3 @@
+6b5bce0b654b359a    63 lines   tests/components/phoneChromeFloor.census.test.js > THE PHONE CHROME FLOOR - a census of the source, on every rout
+cf6762fdc5ed7db2    20 lines   tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > SHRINK-ONLY: no f
+56738345facead93    23 lines   tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > A1/A7: schema-7 f
