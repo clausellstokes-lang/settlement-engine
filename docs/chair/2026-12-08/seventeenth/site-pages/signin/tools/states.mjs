@@ -25,6 +25,7 @@
  *   node states.mjs measure --dist <configured dist> --out <file.json> [--only id,...] [--plant]
  *   node states.mjs compare <today.json> <rebuilt.json>     # the table; exit 0 when every check holds, 1 when not
  *   node states.mjs shots   --dist <configured dist> --out <dir> [--only id,...]
+ *   node states.mjs pictures --base <today's dist> --tip <rebuilt dist> --out <dir> [--only id,...] [--sheet <file.jpg>]
  * --plant breaks the rebuilt on purpose, one fault per check (a word, a field's autocomplete, a control taken out of
  * the tab order, the form pushed a screen down, a field wider than the sheet, a line at 12 px): compare must FAIL
  * every check on every reached state. The arm's negative control.
@@ -317,4 +318,45 @@ if (mode === 'measure') {
     }
   }
   await browser.close(); s.close();
-} else { console.error('mode: measure | compare | shots'); process.exit(2); }
+} else if (mode === 'pictures') {
+  // Today beside rebuilt, one viewport each, a one-line caption above; one JPEG a state and width (quality 70). With
+  // --sheet <file>, the states named by --only are set instead as small panes on one sheet (the states that came out
+  // equal).
+  const NAMES = { 'signin-rest': 'Sign in, at rest', 'register-rest': 'Register, at rest', 'reset-email': 'Reset, the email step',
+    'reset-question': 'Reset, the question', 'reset-wrong': 'Reset, the question with the wrong-answer notice', 'reset-sent': 'Reset, the sent notice',
+    'setnew-nolink': 'New password, opened with no reset link', 'setnew-form': 'New password, the form', 'setnew-working': 'New password, after the press ("Working...")',
+    'verify-confirming': 'Verify, "Confirming"', 'verify-confirmed': 'Verify, confirmed ("Continue")', 'verify-expired': 'Verify, the expired notice',
+    'confirm-confirming': 'Confirmed, "Confirming"', 'confirm-confirmed': 'Confirmed, confirmed ("Close this tab")', 'confirm-failed': 'Confirmed, the failed notice' };
+  const only = opt('only') ? opt('only').split(',') : Object.keys(NAMES);
+  const out = resolve(opt('out')); mkdirSync(out, { recursive: true });
+  const sb = await serve(resolve(opt('base'))); const sr = await serve(resolve(opt('tip')));
+  const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const take = async (srv, st, size) => {
+    const { ctx, p, reached } = await reach(browser, srv.address().port, st, size);
+    const buf = await p.screenshot({ animations: 'disabled', caret: 'hide' }); await ctx.close();
+    if (!reached) throw new Error(`${st.id} ${size[0]}: not reached`);
+    return buf.toString('base64');
+  };
+  const img = (b, w) => `<img style="width:${w}px;border:1px solid #999" src="data:image/png;base64,${b}">`;
+  const render = async (html, file) => {
+    const ctx = await browser.newContext({ viewport: { width: 400, height: 300 }, deviceScaleFactor: 1 }); const p = await ctx.newPage();
+    await p.setContent(html); await p.waitForTimeout(200);
+    await p.screenshot({ path: file, type: 'jpeg', quality: 70, fullPage: true }); await ctx.close();
+    console.log(`${file} ${Math.round(readFileSync(file).length / 1024)} KB`);
+  };
+  const sheet = opt('sheet');
+  let panes = '';
+  for (const id of only) {
+    const st = STATES.find((x) => x.id === id);
+    for (const size of SIZES) {
+      const a = await take(sb, st, size); const b = await take(sr, st, size);
+      const w = sheet ? Math.round(size[0] * (size[0] >= 1000 ? 0.25 : 0.5)) : Math.round(size[0] * (size[0] >= 1000 ? 0.5 : 1));
+      const cap = `${NAMES[id]}, ${size[0]} px wide. Left: today. Right: rebuilt.`;
+      const body = `<div style="padding:8px 12px">${cap}</div><div style="display:flex;gap:12px;padding:0 12px 12px">${img(a, w)}${img(b, w)}</div>`;
+      if (sheet) panes += `<div style="display:inline-block;vertical-align:top">${body}</div>`;
+      else await render(`<body style="margin:0;background:#fff;font:15px sans-serif">${body}</body>`, join(out, `${id}-${size[0]}.jpg`));
+    }
+  }
+  if (sheet) await render(`<body style="margin:0;background:#fff;font:13px sans-serif;width:1500px">${panes}</body>`, join(out, sheet));
+  await browser.close(); sb.close(); sr.close();
+} else { console.error('mode: measure | compare | shots | pictures'); process.exit(2); }

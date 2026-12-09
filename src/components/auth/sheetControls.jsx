@@ -8,9 +8,10 @@
  * label, accessible name, role and handler exactly (the family's field table holds it, base beside tip); only the
  * drawing moves, from inline styles to the grammar's classes and `src/styles/signinSheet.css`.
  *
- * The actions are the house's Button primitive used as it is (its size, fill and ink), with the grammar's one
- * difference passed through its own `style` prop: no corner (GRAMMAR.md device 7, "the product's Button, size lg,
- * without a corner").
+ * The actions are the house's Button primitive used as it is (its fill and ink), with the grammar's two differences
+ * passed through its own `style` prop: no corner (GRAMMAR.md device 7, "the product's Button, size lg, without a
+ * corner"), and the label at the grammar's 14 px (its `.sg-btn`, the floor of W-48), where the Button's `lg` draws 13
+ * px at a desk (SITE-PAGE SIGNIN 8: no text of the family under 14 px at a desk; tests/design/signinSheet.test.jsx).
  */
 import { useState, useId } from 'react';
 import DSButton from '../primitives/Button.jsx';
@@ -18,7 +19,7 @@ import IconButton from '../primitives/IconButton.jsx';
 import { t } from '../../copy/index.js';
 import { refusalCopy } from '../primitives/RefusalNotice.jsx';
 
-const NO_CORNER = Object.freeze({ borderRadius: 0 });
+const SHEET_ACTION = Object.freeze({ borderRadius: 0, fontSize: 14 });
 
 /** A labelled field: the label above, the input the full column, 16 px, 44 px tall (device 8). */
 export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyDown, label }) {
@@ -91,7 +92,7 @@ export function SheetButton({ onClick, children, variant = 'primary', disabled }
       fullWidth
       onClick={onClick}
       disabled={disabled}
-      style={NO_CORNER}
+      style={SHEET_ACTION}
     >
       {children}
     </DSButton>
@@ -102,7 +103,7 @@ export function SheetButton({ onClick, children, variant = 'primary', disabled }
 export function SheetPlainButton({ onClick, children, disabled }) {
   return (
     <span className="sg-signin-aside">
-      <DSButton variant="secondary" size="lg" onClick={onClick} disabled={disabled} style={NO_CORNER}>
+      <DSButton variant="secondary" size="lg" onClick={onClick} disabled={disabled} style={SHEET_ACTION}>
         {children}
       </DSButton>
     </span>
@@ -120,7 +121,7 @@ export function SheetOAuthButton({ glyph, label, onClick, disabled }) {
       disabled={disabled}
       title={`Continue with ${label}`}
       icon={glyph}
-      style={NO_CORNER}
+      style={SHEET_ACTION}
     >
       <span>Continue with {label}</span>
     </DSButton>

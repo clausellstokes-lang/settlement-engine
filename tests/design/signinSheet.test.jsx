@@ -360,3 +360,100 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
     expect(plateBreaches(panelOf(dialog).plate)).toEqual([]);
   });
 });
+
+// THE ACTIONS AT THE GRAMMAR'S FLOOR (SITE-PAGE SIGNIN 8, unit (2), 2026-12-09): no label of the family's actions under
+// 14 px at a desk. Measured in a browser on every state of the family (the lane's tools/states.mjs): the only text under
+// 14 px left was an action's label, the house Button at its `lg` size (13 px); the grammar's own action is 14 px. This
+// test's window is a desk's, so the Button's size here is the desk's. Red at 2647d068d (13px on every action), green
+// once the family's three action twins pass the grammar's 14 px.
+/** Every action of `root` (a button, the password field's reveal excepted) whose label is drawn under 14 px. */
+export function smallActions(root) {
+  const out = [];
+  for (const b of root.querySelectorAll('button')) {
+    if (b.closest('.sg-signin-reveal')) continue;
+    for (const el of [b, ...b.querySelectorAll('*')]) {
+      const px = parseFloat(el.style.fontSize);
+      if (px < 14) out.push(`"${b.textContent.trim()}": ${el.style.fontSize}`);
+    }
+  }
+  return out;
+}
+
+describe("the family's actions at the grammar's floor of 14 px (red before SIGNIN 8's cure, green after)", () => {
+  it('names a label under 14 px in a hand-built plate, and passes one at 14 (the controls)', () => {
+    const planted = document.createElement('div');
+    planted.innerHTML = '<button type="button" style="font-size: 13px">small</button><button type="button" style="font-size: 14px">floor</button>';
+    expect(smallActions(planted)).toEqual(['"small": 13px']);
+  });
+
+  const actionsOf = (container) => [...container.querySelectorAll('button')].filter((b) => !b.closest('.sg-signin-reveal'));
+
+  it('Sign in, Register, the pop-up: every action at 14 px or more', () => {
+    for (const [name, el, anchor] of [['/signin', <SignInPage />, 'Sign in'], ['/register', <RegisterPage />, 'Create account']]) {
+      const { container, unmount } = render(el);
+      expect(actionsOf(container).some((b) => b.textContent === anchor), name).toBe(true);
+      expect(smallActions(container), name).toEqual([]);
+      unmount();
+    }
+    const { getByRole } = render(<AuthModal onClose={() => {}} />);
+    const dialog = getByRole('dialog');
+    const panel = dialog.querySelector('.sg-signin-modal');
+    expect(actionsOf(panel).some((b) => b.textContent === 'Sign in'), 'the pop-up').toBe(true);
+    // the tabs row is the dialog's, read apart (ruling (a))
+    const plate = panel.cloneNode(true); plate.querySelector('button[aria-pressed]')?.parentElement?.remove();
+    expect(smallActions(plate), 'the pop-up').toEqual([]);
+  });
+
+  it("Reset's email step, question and sent notice; New password's form and success: every action at 14 px or more", async () => {
+    const saved = useStore.getState();
+    useStore.setState({
+      authRecoveryLookup: vi.fn(async () => ({ exists: true, slot: 1, questionId: 'first_street' })),
+      authRecoveryVerify: vi.fn(async () => ({ ok: true })),
+      authUpdatePassword: vi.fn(async () => {}),
+    });
+    try {
+      const reset = render(<ResetPasswordPage />);
+      const press = (c, name) => [...c.querySelectorAll('button')].find((b) => b.textContent === name);
+      expect(press(reset.container, 'Continue'), 'email step').toBeTruthy();
+      expect(smallActions(reset.container), 'email step').toEqual([]);
+      fireEvent.change(reset.container.querySelector('input[type="email"]'), { target: { value: 'nobody@example.invalid' } });
+      await act(async () => { fireEvent.click(press(reset.container, 'Continue')); });
+      expect(press(reset.container, 'Verify answer'), 'question').toBeTruthy();
+      expect(smallActions(reset.container), 'question').toEqual([]);
+      fireEvent.change(reset.container.querySelector('input[type="text"]'), { target: { value: 'x' } });
+      await act(async () => { fireEvent.click(press(reset.container, 'Verify answer')); });
+      expect(press(reset.container, 'Back to sign in'), 'sent').toBeTruthy();
+      expect(smallActions(reset.container), 'sent').toEqual([]);
+      reset.unmount();
+
+      const setNew = render(<SetNewPasswordPage />);
+      expect(press(setNew.container, 'Set new password'), 'form').toBeTruthy();
+      expect(smallActions(setNew.container), 'form').toEqual([]);
+      setNew.unmount();
+    } finally {
+      useStore.setState({ authRecoveryLookup: saved.authRecoveryLookup, authRecoveryVerify: saved.authRecoveryVerify,
+        authUpdatePassword: saved.authUpdatePassword });
+    }
+  });
+
+  it("Verify's and Confirmed's phases: every action at 14 px or more", () => {
+    const saved = useStore.getState().auth;
+    const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
+    try {
+      for (const [phase, auth, verifyAnchor, confirmAnchor] of [
+        ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Continue', 'Close this tab'],
+        ['not confirmed', { loading: false, tier: 'anon', user: null }, 'Go to sign in', 'Go to sign in'],
+      ]) {
+        at(auth);
+        for (const [name, el, anchor] of [['/verify-email', <VerifyEmailPage />, verifyAnchor], ['/confirm-email', <ConfirmEmailPage />, confirmAnchor]]) {
+          const { container, unmount } = render(el);
+          expect(actionsOf(container).some((b) => b.textContent === anchor), `${name} ${phase}`).toBe(true);
+          expect(smallActions(container), `${name} ${phase}`).toEqual([]);
+          unmount();
+        }
+      }
+    } finally {
+      useStore.setState({ auth: saved });
+    }
+  });
+});

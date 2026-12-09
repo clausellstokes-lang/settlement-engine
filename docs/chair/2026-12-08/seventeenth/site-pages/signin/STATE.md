@@ -1094,3 +1094,55 @@ holds it (read in the library's source, inferred, not traced step by step): the 
 update while it still holds its own lock, and the app's listener (`supabaseOnAuthChange` in `src/lib/auth.js`) waits on a
 profile read that needs that same lock. It is behaviour of the sign-in family, not layout: for the owner. The "Working..."
 state is measured in its place.
+
+### (2) THE CURE: THE ACTIONS' LABELS AT THE GRAMMAR'S 14 PX (layout only)
+
+BUILT: `src/components/auth/sheetControls.jsx`, the family's three action twins (`SheetButton`, `SheetPlainButton`,
+`SheetOAuthButton`) pass `{ borderRadius: 0, fontSize: 14 }` through the house Button's own `style` prop, where they
+passed `{ borderRadius: 0 }` (the constant `NO_CORNER` is now `SHEET_ACTION`; its header says why). The Button primitive
+is used as it is (no shared file changes); its element, kind, label, name, handler and disabled state are untouched. No
+word, field, `name`, `autocomplete`, order, request or timing changed. On a phone the labels go 13 to 14 px as well (the
+Button's phone floor is 12, so it drew 13 there too); nothing gets smaller anywhere. The pop-up's actions are the same
+twins, so they move with the pages.
+
+THE GUARD, RED FIRST (`tests/design/signinSheet.test.jsx`, one describe of four arms added, and its reader
+`smallActions`): with the product as at `2213cce33` (the committed `sheetControls.jsx` put back in the tree, this test in
+place) 3 failed, 17 passed, exit 1: the three product arms (Sign in, Register and the pop-up; Reset's three steps and New
+password's form; Verify's and Confirmed's phases), e.g. `/verify-email confirmed: expected [ '"Continue": 13px' ]`; the
+control arm passed. On the cure: 20 passed, exit 0. PLANT (the cure kept, `SheetOAuthButton` alone put back to the
+corner only): 1 failed, `/signin: expected [ ...(2) ]` (its two "Continue with" actions), exit 1; restored.
+
+THE PROOFS IN A BROWSER (the cured tree built by `proofPages.mjs build`; the base as today):
+| proof | result |
+|---|---|
+| `states.mjs compare` base beside cured (`states/compare-base-cured.txt`, readings `states/measure-cured.json`) | `EQUAL: 32 of 32`, exit 0: every reached state at both widths equal on words, fields, focus, first screen and off the sheet, and no text under 14 px at 1440 on any state (New password's success unreached on both, the finding above) |
+| the same with `--plant` (`states/compare-base-planted.txt`) | `NOT EQUAL: 30 of 32`, exit 1. Per check, of the 30 reached rows: words 30, fields 30, focus 30 fail; text under 14 px fails all 15 desk rows (the phone's are read, not judged); first screen and off the sheet fail 26: the 4 left are the two "Confirming" states at both widths, which have no button and no form control for the plant to push or widen (the plant's reach, not the reader's) |
+| the pop-up's first screen (`firstScreen.mjs check --pages modal`, reference `part0/firstScreen-today-modal.json`) | `HOLDS`, 48 of 48, exit 0 |
+| the field table (`fieldTable.mjs`, `--compare` against `part0/fieldTable-base-1440-presses.json`) | `EQUAL (1354 lines)`, exit 0 |
+| the proof tool (`proofPages.mjs take`, pixels) | NOT re-run at this unit: the family and the pop-up moved already, and now their action labels move by a pixel of size; no other page renders these twins. The close re-runs it on the merged tree (unit (3)) |
+
+GATES BY NAME on the cure (each through `gate-tail.sh` to its own file): the 34 test files that import a page of the
+family, `AuthModal` or the sheet's controls (a search of `tests/` for `components/auth/`, `AuthModal`, `sheetControls`)
+with `siteGrammarSheet`: 35 files, 325 tests passed, exit 0; `siteGrammarSheet`, `contrast`, `pageClashCensus.walker`,
+`useDialogFocusTrap` (after the cured build, so the sheet's build arms read this tree's `dist/`): 4 files, 98 passed, exit
+0. `phoneChromeFloor.census`: 1 failed, 8 passed, its 18 drift lines THE SAME, LINE FOR LINE, before the cure and after
+(read from both full logs); not this lane's (the chair's point 6). No test file added; nothing re-recorded; no ceiling
+raised.
+
+THE TABLE FOR THE READER SEAT, this seat's edits:
+| test | before | after |
+|---|---|---|
+| `tests/design/signinSheet.test.jsx` | the six pages and the pop-up stand on the grammar; the plate reader and its controls | the same, word for word, and added: "the family's actions at the grammar's floor of 14 px": a reader of every action's label size (the reveal button excepted), its control (a 13 px action named, a 14 px one passed), and every action at 14 px or more on Sign in, Register, the pop-up's panel (its tabs read apart), Reset's email step, question and sent notice, New password's form, and Verify's and Confirmed's confirmed and not-confirmed phases |
+
+## FOR THE OWNER (added by SIGNIN 8)
+
+Every button of the sign-in pages and the sign-in pop-up ("Sign in", "Create account", "Continue", "Verify answer",
+"Back to sign in", "Set new password", "Continue with Google", "Close this tab" and the rest) now prints its words at 14 px
+instead of 13, at a desk and on a phone: the size the rest of the rebuilt site uses for its buttons. Nothing else on
+these pages changed in this step. Every state the pages reach after the sign-in service answers (the security question,
+the "check your email" notice, the "Confirming" line, the confirmed notices) was measured for the first time: same words,
+same fields, same keyboard order, every button still on the first screen, nothing spilling off the paper.
+
+One thing found, not changed (it is behaviour, yours to rule): on "Set a new password", after a person presses "Set new
+password" the new password is sent and accepted, but the page stays on "Working..." and never shows "Your password is
+set. Taking you to your settlements..." nor moves on. It does this today as well.
