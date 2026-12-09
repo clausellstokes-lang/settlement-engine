@@ -982,3 +982,25 @@ ruling of 01:04Z points 2 (reading (iii) with the mask off: the start of a pass 
    (`PLANT` env), on a build served by `tools/serve.mjs`.
 
 SITE-PAGE PRICING STOP <unit 3, the close: not started (context); the join fd12d5678 named, two conflicts named>
+
+# SITE-PAGE PRICING 8
+
+HEAD at start: `eb4ddd78a58e9333c883910170ae1a91b86ab691` (`git rev-parse HEAD` after a fast-forward of the container's stale
+checkout `3edb2ea76` to the lane's tip; the tree was clean). The lane's one writer. `npm ci` (exit 0). Seated by the chair
+with rulings (a) the finding moves to the owning lane, (b) the mask-off sitting accepted with its caveat, (c) the close line.
+
+## UNIT 1, THE JOIN MERGED (2026-12-09, about 01:40Z by `date -u`): `6791fbcb8bc6b9fc986347012ac01f5f6710d3a9`
+
+The join `lane/fourth-join-2026-12-06` at its tip when fetched: `cdd43784ba505aab9a3b9dbe4c02002aa6e83abd` (one commit past
+`fd12d5678`: the phone census's /first-hundred and /founders rows put back; 203 commits not in this lane). Merged INTO this
+lane, never pushed to the join. CONFLICTS: exactly the two the resume plan named, no third.
+
+| File | Resolution |
+|---|---|
+| `src/config/pageBackgrounds.js` | `WASH_NAMES`: the join's six (`terms`, `privacy`, `first-hundred`, `about`, `roadmap`, `guide`) then `pricing`. `VIEW_GROUNDS`: the join's `first-hundred`, `about-what-this-is`, `roadmap`, `about-guide` (reading) then `pricing` (working). Nothing else in the file differs from the join's. |
+| `tests/design/siteGrammarSheet.test.js` | the join's arm (`guidePage.css` under the law) then this lane's `pricing` arm (two cases) at the END; nothing else differs from the join's. |
+
+Auto-merged without conflict: `deepCraftKillList.test.js`, `doorSites/selling.js`, the mutation manifest (this lane's
+rationale edit kept). THE RECIPE'S STEP 9 ON THE MERGE: the two lists whole as above; `node scripts/generate-wash-outlines.mjs`
+exit 0, wrote no change to any file (`git status` clean after); its `--check` exit 0: "OK: 7 outline(s) are the generator's
+own (terms, privacy, first-hundred, about, roadmap, guide, pricing)".
