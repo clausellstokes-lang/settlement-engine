@@ -1,0 +1,1 @@
+body *:not(#main-content) { visibility: hidden !important; } #main-content { visibility: visible !important; }
