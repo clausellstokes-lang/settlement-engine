@@ -574,11 +574,13 @@ None of the five guards a selling door, a lock, a launch state or a premium gate
 | The Cartographer's column, its kept lines (both copy flags) | 30 narrative credits every month, then pay-per-use packs | (gone: the row above states it) | RULED (a) |
 | Under Subscribe | (nothing) | Billed monthly. Cancel at any time; access continues to the end of the period paid for. | NEW (the Terms' two halves, above) |
 | The packs' table, its heads | (none) | Pack / Each / "Buy" heard only | NEW ("Each" stands over the kept "$0.20/ea": the sample prints "$0.20"; the cell's "/ea" not changed, as nothing ruled it) |
-| Under the packs' table | (nothing) | A one-time purchase. | NEW |
+| ~~Under the packs' table~~ | ~~(nothing)~~ | ~~A one-time purchase.~~ | ~~NEW~~ STRUCK (SITE-PAGE PRICING 8, `5b3caa7e4`) |
 | The task menu, its heads | (none) | Task / Credits / Estimate | NEW (`ee34dc9f7`) |
 | The task menu, each task's cost | 3 credits · ≈ $0.60 (eleven rows) | 3 / ≈ $0.60, two cells | CHANGED with its heads (`ee34dc9f7`, one revert) |
 | Library saves | 3 saves / unlimited | 3 / Unlimited | RULED (order 12; `bb8a109bd`, one revert) |
 | The Surveyor AI stages, Cartographer | per task | Per task | RULED (the sample's casing; `bb8a109bd`) |
+
+PUT BY THE CHAIR, WITHDRAWN BY THE CHAIR ON THE OWNER'S SELLING PIN; IF HE WANTS A LINE THERE HE WRITES IT.
 
 NOT BUILT, FOR THE OWNER, one line each: "forever" after "Free" in the price row (the sample's; a promise about
 the price). "AI · early access" over the Surveyor (the sample's; a claim about the Surveyor; the page prints "AI").
@@ -1044,3 +1046,68 @@ lane may not: (1) take "A one-time purchase." off the page (a ruled word, the ve
 the whole of /pricing's text for a chair's sale sentence). The sentence is the packs', not the charter's: the pin's
 `'one-time'` was written when the only "one-time" on the page sold the chair. FOR THE CHAIR'S RULING. Units 3 and 4 NOT
 STARTED.
+
+## THE CHAIR'S RULING ON THE STOP (received 2026-12-09 01:55Z), DONE (by 02:05Z by `date -u`)
+
+RULED: cure (1). "A one-time purchase." comes off the page; the pin is not touched; ruling (C) to SITE-PAGE PRICING 5 is
+withdrawn for that sentence. The three other cures are accepted (each an example or an anchor, no assertion changed).
+
+(a) `5b3caa7e4`, a commit of its own: the line `<p className="pr-terms">{tp('band3.packs.oneTime')}</p>` out of
+`PricingPage.jsx` and the key `band3.packs.oneTime` out of `src/copy/pricingPage.js` (both added by `3ebd9d037`, nothing else
+read them: a grep of `src`, `tests`, `e2e`). No layout rule and no arm of the lane named that line, so nothing is re-cast for
+it. Read for the change: the one-time section of `PricingPage.jsx` and the packs' block of the copy file, not each whole.
+(b) The veto table's row is struck above, with the chair's line under the table.
+(c) The 71 files again, by name (`founderPurchasePathAbsent`, `sellingDoors`, `sellingDoorsPricingPage`, `launchLock.pricing`,
+`lockedPriceSlots.census`, `invitationOnlyTiers.census`, `pricingP9`, `tierWord.census`, `landingClaimsParity`,
+`pricingPageBands`, `pricingPageVariant`, `pricingPageHydrationGate`, `copyRawKeyRender`, `pricingGround` among them):
+6 files failed, 65 passed; 9 tests failed, 1192 passed. The nine are the join's (the estate count 4188 beside the join's 4187;
+the four bundle-freshness cases; `dossierProseManifest` 3; `implementationPackets` 1). `founderPurchasePathAbsent` GREEN.
+(d) THE BOX UNDER THE PACKS' TABLE MOVES: measured by `pics.mjs measure` (this seat's scratchpad, on `shot.mjs`'s harness,
+signed out) on the build of `b59b36631` (with the line) beside `5b3caa7e4` (without):
+
+| Width | The note "Credits bought..." top (px) | The one-time section's bottom | The page's height |
+|---|---|---|---|
+| 1440 | 3090 -> 3061 (29 up) | 3207 -> 3179 (28 up) | 5288 -> 5259 (29) |
+| 390 | 3570 -> 3541 (29 up) | 3752 -> 3723 (29 up) | 6102 -> 6074 (28) |
+
+(The packs' table itself does not move: its bottom 3053 at 1440, 3533 at 390, in both.) THE PICTURES, re-taken ON THE MERGE
+and pushed alone: `064ef88c3`: `1440-01-top`, `390-01-top`, `1440-10-packs`, `390-10-packs` (today's page, the join's build,
+beside the merge `5b3caa7e4`; JPEG 70, each under 200 KB; the two `10-packs-and-export-row` files replaced, the folder still
+sixteen pictures; the README says which is which).
+
+## READER TABLE, CONTINUED (rows 27 to 31; this seat's; no plant was needed for 28 to 30: no assertion changed)
+
+| # | File | Guarantee sentence | Old pointer | New pointer | Figure moved | Plant |
+|---|---|---|---|---|---|---|
+| 27 | `tests/design/pricingGround.test.jsx` fifth arm (SITE-PAGE PRICING 7's, `1654260bf`) | the export bundle row speaks "Included" where the ladder grants it, and nowhere else (NEW) | (new) | (new) | none | as SITE-PAGE PRICING 7 wrote: the tick left out (red), a tick in the free column (red) |
+| 28 | `tests/design/pricingGround.test.jsx` line 98 | (unchanged) | an un-anchored `not.toMatch` | the same assertion with `// anchored:` above it | `negativeAssertionAnchor` red 1 -> green | none (a comment) |
+| 29 | `tests/components/washWrapper.test.jsx` TODAY table | a view on today's ground keeps today's wrapper and main (UNCHANGED) | `pricing`, `/pricing` | `account`, `/account` (same classes) | none | none (an example moved, the recipe's step 7) |
+| 30 | `tests/config/viewPages.test.js` "never taken from another view" | (unchanged) | `/pricing` is today's | `/account` is today's | none | none (an example moved) |
+| 31 | `founderPurchasePathAbsent.test.jsx` | (unchanged, NOT TOUCHED) | red at the lane's tip (the page printed "one-time") | green (the sentence off the page) | red 1 -> 0 | the sentence itself was the plant: red with it, green without |
+
+## FOR THE OWNER (this seat's moves, old beside new)
+
+The line "A one-time purchase." under the packs' table is gone: the place prints nothing, as today's page does; the page
+below it stands 28 to 29 px higher at both widths. The estate count reads 4188 on the merge (pinned 3996; the join 4187; the
+lane's tip before the merge 4166). `mutationCoverageManifest` green on the merge. The phone census's rows for /pricing:
+NOT READ by this seat (unit 3 not started).
+
+## RESUME PLAN (SITE-PAGE PRICING 9 starts here; units 3 and 4's tables NOT DONE: this seat's context would not carry unit 3)
+
+DONE: unit 1 (the merge `6791fbcb8`, the join `cdd43784b`); unit 2 (the gates; the stop; the chair's ruling done,
+`5b3caa7e4`); the pictures of the place that moved, on the merge (`064ef88c3`). LEFT:
+1. UNIT 3 on a build of the tip (`proofPages.mjs build --tree . --work <dir>`, about 3 minutes; the join's build likewise from
+   a detached worktree of `cdd43784b` with `node_modules` linked): the proof tool `take`/`compare`, the join beside the tip
+   (the fixed set equal to the pixel save Pricing; Pricing's text and words equal to `eb4ddd78a` save the struck line);
+   `offPaper.mjs` 0 at 1440 and 390 with its plant; print; THE SCROLL PROOF readings (i) and (ii) at 1440 and 390 (three runs;
+   a failing middle run: the ruled ten-run sitting, both lists of ten to the chair); reading (iii) and the jump measured by
+   `tools/scrollCostByPass.mjs` and `tools/jumpLayers.mjs` and written beside the mask-off figure (SITE-PAGE PRICING 7), as
+   the ground's.
+2. UNIT 4: the start file's pictures beyond the four re-taken (if the chair wants the whole set on the merge); the reader's
+   table whole (rows 1 to 31); FOR THE OWNER whole with the phone census's /pricing rows by name.
+3. THE CLOSE LINE (the chair's 3(c)): `SITE-PAGE PRICING BUILT <sha>; THE START OF A PASS AND THE JUMP ARE THE GROUND'S (the
+   paper), RE-READ ON THE JOIN AFTER ITS CURE`.
+4. COMING AFTER, NOT THIS LANE'S: the owner picked a new colour for the paper (one step lighter than his tan, #EADDBA),
+   built on a lane of its own; once it is joined, a later seat scans this page's own inks on it. Build nothing for it here.
+
+SITE-PAGE PRICING STOP <unit 3, the proofs on the merge: not started (context); the stop's ruling done, pictures 064ef88c3>
