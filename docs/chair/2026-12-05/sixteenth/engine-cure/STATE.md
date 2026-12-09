@@ -1816,3 +1816,5 @@ eslint on the arm file and the plants file clean; the push hook's three gates. `
 joiner's. A reader seat reads the lane before it joins.
 
 `ENGINE-CURE 13 BUILT ad7ae5ccc`
+
+CORRECTION, by the chair's word: the chair's points labelled "01:35 UTC" in this seat's section "THE CHAIR'S MESSAGE OF 01:35 UTC" and in the commit message of ad9d08fd3 were sent at 01:22 UTC on 2026-12-09; the label was the chair's, written without reading the clock. The commit message stands as pushed; this line corrects it.
