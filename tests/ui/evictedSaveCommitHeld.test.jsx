@@ -233,7 +233,7 @@ describe('B3-2 unit 2b: a commit while the eviction\'s memory is held', () => {
     });
   }, 180_000);
 
-  it('ANOTHER account signs in instead: none of the entry reaches the first account\'s save, and nothing is written, not one call', async () => {
+  it('WITH ANOTHER ACCOUNT SIGNING IN, THE STAGED EDITS STAY STAGED ON THE DRAFT TOWN AND SHOWN; NOTHING IS APPLIED TO OR WRITTEN INTO THE FIRST ACCOUNT\'S SAVE, AND NO CALL NAMES IT', async () => {
     const view = await openThenEvict();
     await recordOnLedger(view, `${MARK} other`);
     await commitWhileSignedOut(view, 'ledger');
@@ -241,15 +241,21 @@ describe('B3-2 unit 2b: a commit while the eviction\'s memory is held', () => {
     writes.length = 0;
     await act(async () => { signIn(OTHER_USER); });
     await settle(20);
+    const town = useStore.getState().settlement?.id;
+    const stagedOnTheDraft = staged().filter((k) => k === `table-event:draft:${town}`).length;
+    await go('screen');
+    const shown = !!button(view, 'Apply them');
     await useStore.getState().commitPendingEdits();
     await settle();
     expect({
+      stagedOnTheDraft,
+      shown,
       activeSaveId: useStore.getState().activeSaveId ?? null,
       stagedForTheSave: staged().filter((k) => k.endsWith(`save:${SAVE_ID}`)).length,
       writesNamingTheSave: writes.filter((w) => w.namesSave).length,
       writes: writes.length,
       storedUnchanged: storedTown() === ORIGINAL(),
-    }).toEqual({ activeSaveId: null, stagedForTheSave: 0, writesNamingTheSave: 0, writes: 0, storedUnchanged: true });
+    }).toEqual({ stagedOnTheDraft: 1, shown: true, activeSaveId: null, stagedForTheSave: 0, writesNamingTheSave: 0, writes: 0, storedUnchanged: true });
   }, 180_000);
 
   it('a town the memory does not name commits as today: an unsaved town with no memory, and an unsaved town while the memory names another', async () => {

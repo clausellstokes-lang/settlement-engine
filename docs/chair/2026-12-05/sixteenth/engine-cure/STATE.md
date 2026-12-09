@@ -1762,3 +1762,18 @@ THE LANE'S GATES at this push: the same 31 files (30 passed, 1 skipped; 289 test
 arm file clean; `tools/plants-ec13.mjs`; the push hook's three gates.
 
 `ENGINE-CURE 13 BUILT` (unit 2b, the commit that carries this line; measure 3 with the chair by message).
+
+## ENGINE-CURE 13: THE CHAIR'S RULING ON THE OTHER ACCOUNT (message queued 01:38 UTC, 2026-12-09)
+NO DROP IS BUILT: a drop would lose a staged edit without a word, the class this lane closes. THE CLAUSE AS IT NOW
+STANDS, word for word: "WITH ANOTHER ACCOUNT SIGNING IN, THE STAGED EDITS STAY STAGED ON THE DRAFT TOWN AND SHOWN;
+NOTHING IS APPLIED TO OR WRITTEN INTO THE FIRST ACCOUNT'S SAVE, AND NO CALL NAMES IT."
+The earlier wording ("with another account signing in instead they are dropped with the memory") was the chair's, and
+is corrected by measure.
+This seat's remark, as said: the cure exposes nothing the tip did not; before this unit the same edit was APPLIED into
+that same town. The town itself staying on the page for the other account is ENGINE-CURE 9's ruled road, not reopened.
+THE ARM, retitled to the clause and made to pin it (the entry staged on the draft town after the other account's
+sign-in, and shown by the Ledger, before the rest), word for word:
+- before "ANOTHER account signs in instead: none of the entry reaches the first account's save, and nothing is written, not one call"
+- after "WITH ANOTHER ACCOUNT SIGNING IN, THE STAGED EDITS STAY STAGED ON THE DRAFT TOWN AND SHOWN; NOTHING IS APPLIED TO OR WRITTEN INTO THE FIRST ACCOUNT'S SAVE, AND NO CALL NAMES IT"
+NEW PLANT E-67 (a sign-in that gives nothing back drops the staged edits without a word, in `src/store/authSlice.js`)
+reds it.

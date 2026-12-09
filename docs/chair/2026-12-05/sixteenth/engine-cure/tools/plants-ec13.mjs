@@ -37,6 +37,12 @@ const PLANTS = [
     id: 'E-66', what: 'unit 2b: the give-back ignores the account (another account signing in is given the save)', file: MEMORY,
     from: '  if (userId == null || String(userId) !== m.userId) return null;\n', to: '  if (userId == null) return null;\n', tests: [ARMS],
   },
+  {
+    id: 'E-67', what: 'unit 2b: a sign-in that gives nothing back drops the staged edits without a word', file: 'src/store/authSlice.js',
+    from: '        if (evictedSaveBack) giveBackEvictedSave(set, get, evictedSaveBack);\n',
+    to: '        if (!evictedSaveBack) set((s) => { s.pendingEditsQueue = []; });\n        if (evictedSaveBack) giveBackEvictedSave(set, get, evictedSaveBack);\n',
+    tests: [ARMS],
+  },
 ];
 
 const only = new Set(process.argv.slice(2));
