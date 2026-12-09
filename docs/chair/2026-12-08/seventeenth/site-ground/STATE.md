@@ -1675,3 +1675,49 @@ vite build is whole); served `npx vite preview --outDir <dir> --port <p> --stric
 
 THE SUCCESSOR'S ORDER: unit 5 (the three guards, each red by its plant first), then unit 4 (HOW A PAGE DECLARES A NARROW
 COLUMN). Tools of this seat that help: `builtBoxes.mjs`; the scratch-merge recipe of UNIT 1 above.
+
+## SITE-GROUND 11
+
+`git rev-parse HEAD` at the seat's start: b23ebcb1c968b3c75c9d6b74e88ab3b46530c064 (the container's checkout stood at
+91ebd67cf, clean, and was fast-forwarded to the lane's tip). The lane's one writer from 2026-12-09 03:17 UTC. THE
+OWNER'S LAW OF THE PAPER (2026-12-09): the original colour; the organic outline, never a straight line; as much of the
+painting as possible; widths standardised; the height following the last line; the paper and its text centred in the
+picture, height and length.
+
+### UNIT 1: THE MEASURE (2026-12-09 03:20 to 03:27 UTC; rows `centre/unit1-base.txt` and `.json`)
+
+THE BUILD: the base merge as SITE-GROUND 10 made it, on this seat's start: b23ebcb1c with `lane/site-page-signin-2026-12-08`
+at d19051166 merged `--no-commit` in a scratch worktree (the two shared conflicts taken whole, WASH_NAMES the union, the
+generator `--check` OK, 7 outlines), built `--mode e2e`, served on 4191. 13 washed pages (this lane's 7, the sign-in 6).
+NEW TOOL `tools/paperCentre.mjs` (paperSize's measure extended; its head is its usage). ACROSS: the window's centre, the
+content column's centre (the union of every visible thing with its own text, a control or a drawing), the paper's box's
+centre, and THE VISIBLE SHAPE'S centre: the paper rendered alone, black on white, in the page only (the painting, the
+veil, the content, the header, the footer and every fixed layer taken away), its alpha read from the picture; on each
+row of the opaque core's middle half the leftmost and rightmost pixel of alpha >= 0.5, the centre the mean of their
+midpoints. DOWN: the header's foot, the paper's head as seen (the first row of alpha >= 0.5 under the header on the
+shape's centre line), the first line's top, the last thing's foot, the paper's foot as seen, the footer's top, SHORT
+(main's height exceeds its in-flow content by more than 1 px).
+WHERE THE FOOTER STANDS: at 1440 the footer is PINNED (fixed, its top 849 at 900 high, 1349 at 1400); main's floor runs
+under it to the window's foot. At 800 it is in flow under main. So the room between the header and the footer is the
+header's foot (40.8) to the footer's top (849 / 1349) at 1440, and main's own box at 800.
+
+WHAT STANDS OFF ITS LINE BY MORE THAN 2 PX, AND WHOSE:
+| row | off | whose |
+| --- | --- | --- |
+| ACROSS, the box, every view but the phone | terms and refunds +8.5, privacy -9.5, roadmap +8, first-hundred -3, about -2.5 (guide and signin 0) | THE GROUND'S: the outline's two side bands differ (`--wash-dl` / `--wash-dr` 187/204, 209/190, 196/212, 198/192, 195/190); the core is centred, the box is not |
+| ACROSS, the visible shape, 1440 | signin +21.4, register +16.8, reset +13.9, new password +11.9, verify and confirmed +8.9, first-hundred +12.8, terms +5.7 (+9 at 1400), roadmap +5.7, privacy -5.5, about -3.5; guide on its line | THE GROUND'S: the torn edge's own noise (the seeded turbulence thresholded) is wider on one side than the other; the sign-in outline has equal bands (208/208) and its shape still stands 9 to 21 px right. TO BALANCE IT AN OUTLINE WOULD HAVE TO MOVE: a STOP of the prompt's point 8 (listed for the owner, below); nothing built for it |
+| ACROSS, the visible shape, 800 | first-hundred +8.5, signin +8.3, register +4.3, reset +2.7, verify and confirmed +2.2 | the ground's, as above (the narrower window shows less of the side bands) |
+| ACROSS, the column against the window | every page within 1 px of the window's centre at every view (the reading column 552 left in its 666 sheet reads 719 for 720) | none: no page's column stands to one side of its sheet on these 13 pages |
+| ACROSS, the phone | the shape on the window's line on every page (the bands lie off the screen) | none |
+| DOWN, SHORT pages at 1440x900 | Reset, New password, Verify, Confirmed: painting above the head 17 to 19, below the foot 140 to 301; room above the first line 72 to 74, under the last 197 to 224 | THE GROUND'S: the head is the long page's (the head band under the header strip, the first line a sheet's head room under it), the content starts at the top |
+| DOWN, SHORT at 1440x1400 | the same four and First hundred, Sign in, Register: above 17 to 19, below 369 to 801 | the ground's, as above |
+| DOWN, SHORT at 800x900 | Reset, New password, Verify, Confirmed: above 20, below 191 to 351 | the ground's |
+| DOWN, LONG pages | the room above the first line (the head band's seen part plus the sheet's head) 92 to 128, under the last 112 to 224: not equal on a long page either (terms 128 / 134, signin 74 / 112, first-hundred 100 / 214) | the sheet's own rooms (the reading sheets' 80 at the foot, the sign-in family's 64, each plus the band's seen part): not touched by unit 2 (long pages stay equal) |
+| DOWN, the phone (no centring by the order) | the short sign-in pages' room under the last thing 169 to 360 against 51 above | the paper's foot does not follow the page below 640: unit 3 |
+CREATE'S ADVANCED FORM: NOT READ. Its lane's state (`lane/site-page-create-advanced-2026-12-08`) is reached only through
+the generator's mode with a store state; no address reaches it, and this seat did not build that lane (the context
+line). Its figure (about 870 wide) is taken from the prompt for unit 4 and is not this seat's measure.
+FOR THE OWNER'S SIGNING (point 8; nothing built): to stand the visible paper on the window's centre line the outlines
+would have to move: sign-in (shape +21 px at 1440), first-hundred (+13), terms and roadmap (box +8.5 and +8, shape +6),
+privacy (box -9.5, shape -5.5), about (-3.5). That is a new seed or new side bands for each, re-generated and re-pinned
+in `tests/build/washOutlines.test.js`: the owner's word, not this lane's.
