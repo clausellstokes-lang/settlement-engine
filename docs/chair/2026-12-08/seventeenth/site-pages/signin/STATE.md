@@ -1087,12 +1087,10 @@ ROWS NOT EQUAL: one cause, LAYOUT. Every text under 14 px left at a desk is an a
 a corner") is drawn at 14 px, the floor (W-48). The cure, the lane's own: the twins pass the grammar's 14 px through the
 Button's own `style` prop beside the no-corner they already pass (the Button is used as it is; no shared file changes).
 
-ONE ROW NOT LAYOUT, A STOP FOR THE CHAIR (nothing built): NEW PASSWORD'S SUCCESS NOTICE IS NEVER SHOWN IN A BROWSER, today
-as rebuilt. After "Set new password" is pressed the update is sent and answered, and the page then stays on "Working..."
-(read 10 s on, both builds, both widths; the notice "Your password is set..." and the move into the app never come). What
-holds it (read in the library's source, inferred, not traced step by step): the sign-in client tells its listeners of the
-update while it still holds its own lock, and the app's listener (`supabaseOnAuthChange` in `src/lib/auth.js`) waits on a
-profile read that needs that same lock. It is behaviour of the sign-in family, not layout: for the owner. The "Working..."
+ONE ROW NOT LAYOUT, A STOP FOR THE CHAIR (nothing built; the chair puts it to the owner, 2026-12-09): after a new
+password is set, the page does not show its success notice in a browser, today as rebuilt. Measured at both widths on
+both builds: the update goes out and comes back answered (so the password is changed), and the page stays on
+"Working..." at the same address, unchanged at 10 s and at 60 s. The cause is inferred, not proved. The "Working..."
 state is measured in its place.
 
 ### (2) THE CURE: THE ACTIONS' LABELS AT THE GRAMMAR'S 14 PX (layout only)
@@ -1104,6 +1102,11 @@ is used as it is (no shared file changes); its element, kind, label, name, handl
 word, field, `name`, `autocomplete`, order, request or timing changed. On a phone the labels go 13 to 14 px as well (the
 Button's phone floor is 12, so it drew 13 there too); nothing gets smaller anywhere. The pop-up's actions are the same
 twins, so they move with the pages.
+WHAT MOVES WITH THE LARGER TYPE (the chair asked, 2026-12-09; read from `states/measure-tip-2647d068d.json` beside
+`states/measure-cured.json`): NO LABEL WRAPS (every action one line, 45 px tall). Each action grows from 44 to 45 px
+tall, so what stands below it moves down 1 px an action: 58 of 128 control boxes move, by 1 to 5 px (the most on Sign in,
+five actions: "Create an account" 773 to 778 at 1440), and each sheet is as many pixels taller (Sign in 5, Reset's email step and question
+2, the others 1). No box moves sideways; every control whole on today's first screen stays whole.
 
 THE GUARD, RED FIRST (`tests/design/signinSheet.test.jsx`, one describe of four arms added, and its reader
 `smallActions`): with the product as at `2213cce33` (the committed `sheetControls.jsx` put back in the tree, this test in
