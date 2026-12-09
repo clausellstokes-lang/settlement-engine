@@ -569,7 +569,7 @@ describe('importAccountData — campaigns', () => {
     expect(res.ok).toBe(true);
     expect(res.campaignsImported).toBe(0);
     expect(res.campaignsSkipped).toHaveLength(1);
-    expect(res.campaignsSkipped[0].reason).toMatch(/premium/i);
+    expect(res.campaignsSkipped[0].reason).toMatch(/Cartographer/);
   });
 
   test('re-namespaces a valid portable campaign binding and its history', async () => {

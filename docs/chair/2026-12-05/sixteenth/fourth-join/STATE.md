@@ -926,8 +926,9 @@ Until then NOTHING is merged into the join except what the chair names. Unit (1)
 | `governmentNameClassifiers127` | 5 of 6 (127-31 F3 red) | **6 of 6** |
 | `customContentTierGates` | 7 of 8 (PIN 3 red) | **8 of 8** |
 | `mergeLadderHeldKeys` | 5 of 8 (A2, A5, A6) | 5 of 8 (A2, A5, A6): FIGURES laid at 19a5855f35, the owner's; nothing re-recorded |
-- **ARM 2's ONE ROW, A LANE'S FILE (to the chair, not cured here):** `docs/chair/2026-12-08/seventeenth/join-reds-domain/STATE.md:136 cites AboutManifesto.jsx:9225-9229 but
-  src/components/howto/AboutManifesto.jsx has 301 lines`: the lane's STATE quotes its own plant's citation, and the walker reads it as a live one. First bad
+- **ARM 2's ONE ROW, A LANE'S FILE (to the chair, not cured here):** the walker named line 136 of the lane's own STATE as citing AboutManifesto nine
+  thousand lines past the end of that 301-line file: the line told of the lane's plant (its citation of lines 225 to 229 pushed to 9225 to 9229) in the gate's
+  own form, and the walker read it as a live citation. (Reworded in words by JOINER 15, unit 1, as the lane's STATE 8.3 did its own.) First bad
   commit **1a2f20089** (the lane's unit 4, which also cured ABOUT.md's 32). The lane `lane/join-reds-domain-2026-12-08`.
 - Went green on the join: ARM 2's 32 ABOUT.md rows, `governmentNameClassifiers127` F3, `customContentTierGates` PIN 3 (the last two red before the merge, not on
   JOINER 13's list; read by name here). NEW red: none, but ARM 2's surviving row is new in content (above).
@@ -963,3 +964,74 @@ CONFIRMED.
 - `e2e/pinned-footer` NOT run after this merge (the STOP above came first).
 
 ## JOINER 14 STOP (4): `mutationCoverageManifest` TOTALITY names the doors' cures' `doorsCuresCensusRows` (first bad 27b9b56dd); the merge b60c1d00c5 is on the join
+
+## JOINER 15 (the seventeenth chair's joiner seat; START-JOINER-9's rules, with the chair's prompt of 2026-12-09 ~01:05Z, which wins where they differ)
+
+Seated 2026-12-09 01:08 UTC. `git rev-parse HEAD` at seating: 8558d1ead5232dd8f8a8ed99c845aae3570e98e9 (the container's stale local branch);
+fast-forwarded the same minute, tree clean, to the remote tip and the prompt's base **4945e44954647be866e0e7238b57006b961229eb**. Set up: `npm ci` (exit 0);
+`git fetch --unshallow origin`. Playwright 1.60.0 asks for browser revision 1223; the two links in `/opt/pw-browsers` (`chromium-1223`,
+`chromium_headless_shell-1223` -> the 1243 builds) made again, outside the tree, as JOINER 14 made them. Units: (1) the domain reds' lane at 1a9b8e91f; then more by message. Runs by name only.
+
+### UNIT (1): THE DOMAIN REDS' LANE, SECOND TIME (the chair's prompt; written 01:12Z by date -u)
+| merge | lane @ sha | merge commit | conflicts | read at the merge (json reporter, by name; 01:10Z to 01:12Z) |
+|---|---|---|---|---|
+| JOIN-REDS 6 BUILT | join-reds-domain @ **1a9b8e91f** (= its remote tip; merge base 4945e44954) | **549aedf79f** | none; 3 files: `scripts/mutation-coverage-manifest.json` (+4, the `doorsCuresCensusRows` row), `tests/store/accountImportSlice.test.js` (one pin), its STATE | 9 files by name, then the walker again after the reword; the pinned-footer spec alone |
+
+| test | JOINER 14 (b60c1d00c5) | after (549aedf79f, this STATE's line reworded) |
+|---|---|---|
+| `tests/lint/mutationCoverageManifest.test.js` | 9 of 10, TOTALITY red | **10 of 10, TOTALITY GREEN** |
+| `tests/store/accountImportSlice.test.js` | 26 of 27 | **27 of 27** ("non-premium skips campaigns with a notice" pins `/Cartographer/`) |
+| `tests/lint/sourceCitationIntegrity.walker.test.js` | 17 of 18, ARM 2 1 row (the lane's STATE) | 17 of 18 at the merge, ARM 2 1 row (THIS STATE's line 929, as the prompt foretold); **18 of 18, ARM 2 0** after the reword below |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | 9 of 9 | 9 of 9 |
+| copy ceiling (`tests/copy/copy.test.js`) | 26 | 26 of 26 |
+| `tests/design/siteGrammarSheet.test.js` | 16 (2 skipped) | 16 (2 skipped) |
+| `tests/config/viewGrounds.test.js` | 43 | 43 |
+| `tests/config/viewPages.test.js` | 283 | 283 |
+| `tests/components/phoneChromeFloor.census.test.js` | 8 of 9, 20 rows | 8 of 9, the same 20 rows, row for row (/create 625, /settlements 870, /realm 3 and 497, /map 3 and 497, /about/what-this-is 3, /about/guide 8, 0, 1, /account 103, /gallery 670, /roadmap 4 and 1, /terms, /privacy, /refunds 3 and 0): NONE NEWLY MOVED |
+| `e2e/pinned-footer.spec.js` (`--project=chromium --trace off`, alone, 01:11Z) | 20 of 21 | 20 of 21: the one red the known one, line 647 "the generation reveal covers the in-flow phone footer...", at 657:77 (the wash's defect; its cure the ground's lane's, by a later message) |
+- THE REWORD (my record, not a cure): this STATE's line 929 (JOINER 14's unit (3), added at 30abfa660) quoted the lane's plant citation word for word in the
+  gate's form; it now says in words what the plant did and what the walker named, as the lane's STATE 8.3 did its own. The gate's text unedited, no exemption added.
+- Not re-run, stay red as they were (figures for the owner, nothing re-recorded): `vendorPdfLazy`, `generationWorkerLazy`, `dossierProseManifest`. No new red.
+CONFIRMED.
+
+### UNIT (2): THE HALL'S TWO CENSUS ROWS PUT BACK (the chair's message of 01:22Z, reader PAGE CHECK HALL finding H-1; written 01:23Z by date -u)
+THE GUARANTEE (the chair's): a row of the phone census holds its base's figures until the owner signs its move. The Hall's lane re-recorded two rows of
+`ROUTE_BASELINE` in `tests/components/phoneChromeFloor.census.test.js` itself: /first-hundred {files 6, floored 4} to {4, 0} at **2d19f7faa4** and /founders
+floored 8 to 5 at **991ca76eeb**. Both rows put back to the base's figures (/first-hundred files 6, floored 4; /founders floored 8); NOTHING ELSE in the file
+(the diff is those two lines; the rows' figures now equal the file at 2d19f7faa4's parent). The two lanes' comment lines above the rows stay as written; they
+now describe a measured move awaiting the signing, not the row. The census's own message ("re-measure, re-record the row in the same car", line 698, and
+"in the same car" at line 726) LEFT AS IT IS: a test's text; the chair puts the rule in the record. File sha256 before 206e7db9094a1c75..., after 37e7014a56ff9700....
+`phoneChromeFloor.census` after: 8 of 9, **23 drift rows** (was 20), the three added exactly the chair's:
+
+| # | route | row | recorded | measured | moved by |
+|---|---|---|---|---|---|
+| 1 | /create | floored | 624 | 625 | the base |
+| 2 | /settlements | floored | 869 | 870 | the base |
+| 3 | /realm | roots | 2 | 3 | the base |
+| 4 | /realm | floored | 496 | 497 | the base |
+| 5 | /map | roots | 2 | 3 | the base |
+| 6 | /map | floored | 496 | 497 | the base |
+| 7 | /about/what-this-is | floored | 6 | 3 | SITE-PAGE ABOUT |
+| 8 | /about/guide | files | 12 | 8 (COLLAPSED) | SITE-PAGE GUIDE |
+| 9 | /about/guide | floored | 9 | 0 | SITE-PAGE GUIDE |
+| 10 | /about/guide | ruled | 3 | 1 | SITE-PAGE GUIDE |
+| 11 | /account | floored | 107 | 103 | LANE C |
+| 12 | /gallery | floored | 669 | 670 | the base |
+| 13 | **/founders** | floored | 8 | 5 | **SITE-PAGE FOUNDERS 2 (991ca76eeb), NEW to the owner's list** |
+| 14 | **/first-hundred** | files | 6 | 4 (COLLAPSED) | **SITE-PAGE FOUNDERS (2d19f7faa4), NEW to the owner's list** |
+| 15 | **/first-hundred** | floored | 4 | 0 | **SITE-PAGE FOUNDERS (2d19f7faa4), NEW to the owner's list** |
+| 16 | /roadmap | files | 6 | 4 (COLLAPSED) | SITE-PAGE ABOUT |
+| 17 | /roadmap | floored | 3 | 1 | SITE-PAGE ABOUT |
+| 18 | /terms | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| 19 | /terms | floored | 2 | 0 | SITE-GROUND |
+| 20 | /privacy | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| 21 | /privacy | floored | 2 | 0 | SITE-GROUND |
+| 22 | /refunds | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| 23 | /refunds | floored | 2 | 0 | SITE-GROUND |
+All 23 go to the owner as ONE question at the final tree. CONFIRMED (run by name, 01:23Z).
+
+### THE JOIN'S LISTS, ADDED BY THE CHAIR'S MESSAGE OF 01:22Z (reader JOIN-REDS CHECK; not cured, not re-recorded)
+- THE JOIN'S REDS: `proseNumerics` 1 of 29 red at the tip (FaithSection.jsx, a keyed line moved 256 to 257), on no seat's table: the join's own, the re-key at the final tree.
+- FOR THE OWNER AT THE FINAL TREE: (a) the first-paint figures are taken from the final tree, not from JOIN-REDS 1's table (at the tip the reader read raw
+  1,222,183, gzip 390,997, Brotli 327,804 against the table's 1,221,934, 390,915, 327,741); (b) `townCartographyCalibration`'s rows were moved twice
+  (c6c244964, then 19a5855f35): the owner's figure names both landings. (Both the reader's readings, relayed; not run here.)
