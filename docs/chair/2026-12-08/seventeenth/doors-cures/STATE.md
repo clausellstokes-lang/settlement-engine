@@ -646,6 +646,12 @@ FOR THE OWNER'S VETO:
 
 No new word: the new sentence is the old one with the closed thing left out. Opened, the old sentence returns.
 
+THE CHAIR'S WORD (message queued 01:22 UTC): the cure accepted as stated; it goes to the owner old beside new, under his
+veto (a veto, not a gate). THE CENSUS'S MISS, FOR THE NEXT CENSUS: DC1's census missed this site; it would have been
+found by a search of the printed words of the files under `src/components/` that do not ask the registry, for the closed
+feature's own name, case folded (`git grep -l -i "custom content" -- 'src/components/**/*.jsx'`, less the files holding
+`doorClosed(` or the mark: 15 files at the base d31c879a84, this one among them), each hit read as a person meets it.
+
 THE ARM: `tests/components/doorsCuresImportIntro.test.jsx` (new), the section as rendered. Closed: the introduction is
 "Bring settlements and campaigns in from an export file. Imported records are added to this account. Nothing you have
 is overwritten.", and, lower-cased, it does not hold "custom content" (`expectAbsentWithAnchor`, anchor "settlements
