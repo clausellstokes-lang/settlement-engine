@@ -15,3 +15,11 @@ part moved: Today on the left, Rebuilt on the right. Every row is yours to veto 
   edit-mode panel (EditModeShell) in the state every account sees if it is opened, "The editor is closed"; `map` is the
   notice exactly as the Realm's pulse panel mounts it, "The realm balked" (its sentence is sample words; the panel's
   sentence is the server's). Today a429e8d954, Rebuilt 14ef686986; 1440 and 390. Wave 8.
+- u5 (the badge family: Badge, StateBadge, FounderBadge): no ground, no rounded corner; the words at 14 px in one ink with a
+  thin line round them in the same ink: the dark ink for most, the gold-brown for gold and the founder, the red for
+  danger and "pending". The words, and who is shown a badge, are unchanged. On real pages: the landing's specimen town
+  (`landing`, 1440; at 390 the landing shows no badge) and Pricing's founder charter (`pricing`, 1440 and 390). No other
+  page of the proof's 150 shows a badge, the dossier's among them (its narrated / raw badge shows on a saved
+  settlement's page, which the set does not reach), so `every-variant` mounts every variant of the product's own three
+  parts on the paper and on a card by a scratch harness, not product, at 1440 and 390. Today 8abbf51f6e, Rebuilt
+  afecf2deae. Wave 8.
