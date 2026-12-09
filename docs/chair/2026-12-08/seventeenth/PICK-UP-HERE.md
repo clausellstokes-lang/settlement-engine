@@ -391,6 +391,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | closed in T-67 | no seat (none ran); the owner's question on the site's design answered in chat |
 | THE HAND-OVER FOR ANOTHER ACCOUNT (T-68) | the whole state in one entry: T-68 point 5 lists every lane's tip and the owed work in the order to seat (it gathers T-63 points 10 and 11 and the rows of T-65 to T-67; where they differ it is the later word); point 4 restates what this account's memory held; point 7 says what the stop line is on another account; `prompts/START-EIGHTEENTH-CHAIR.txt` is a first message the owner can paste; three private files are with him |
 | closed in T-68 | no seat (none ran since the line was read); 223 child sessions read idle, none reporting unpushed work (the 79 of 2026-12-09 read one by one; the 144 of 2026-12-08 read idle only) |
+| A CORRECTION AFTER THE HAND-OVER (T-69) | T-68 point 6 names a town's emblem at a dossier's head as not built: wrong, it stands in the dossier's header band on master and on the Library's card, and it is struck from the things that are his to ask for; T-69 point 3 holds two facts read for his question on the hand-made feel (the paper's outline is seeded by each page's name; where the stock icon set is imported) |
+| closed in T-69 | no seat; nothing built |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -843,6 +845,11 @@ the owner's deploy order.
    another account (T-68), with three private files and a first message given to him. SENT TO HIM: five pictures of
    the dossier's look as sample pages (T-68 point 10). HIS TO SAY ON ANOTHER ACCOUNT: the grants, again (rule 17);
    whether a stop line binds there. ASKED: nothing new; the eight of item 32 stand.
+
+38. SINCE T-68 (T-69). HIS TYPED WORD on 2026-12-09: "how handcrafted feel like does the site look as a whole?" (typed
+   a second time). ANSWERED IN CHAT, the chair's opinion, no ruling. CORRECTED TO HIM ALOUD: a town's own medallion
+   already stands at a dossier's head (T-69 point 2). NAMED TO HIM AS HIS TO ASK FOR, NOT WORK: the product's stock
+   icons drawn anew or replaced by words. ASKED: nothing new; the eight of item 32 stand.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

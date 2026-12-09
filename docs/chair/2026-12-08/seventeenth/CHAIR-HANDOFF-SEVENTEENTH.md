@@ -4686,3 +4686,27 @@ otherwise.
     file written today for a chair on another account, to be read first; the sixteenth chair's file (through its part
     17w), which he already held. PUSHED WITH THIS ENTRY: `prompts/START-EIGHTEENTH-CHAIR.txt`, a first message he can
     paste into a new session.
+- **T-69 A CORRECTION OF T-68 POINT 6, AND TWO FACTS READ FOR THE OWNER'S QUESTION ON THE HAND-MADE FEEL; NOTHING
+  SEATED (written 21:27 UTC on 2026-12-09).**
+  - 1. THE OWNER'S TYPED MESSAGE, after the hand-over was told to him: "how handcrafted feel like does the site look
+    as a whole?", the words he had typed during the hand-over; the chair's first answer had gone to him between two
+    steps of that work, and it is given again whole. ANSWERED IN CHAT, the chair's opinion, no ruling, nothing built:
+    hand-made at the frame and the edges (the paintings, the header, the seal, the paper's outline, a town's own
+    medallion); typeset in the reading area, by design; assembled from stock parts in the product's working screens
+    until the dossier's look is swept.
+  - 2. A CORRECTION OF T-68 POINT 6 AND OF WHAT THE CHAIR TOLD THE OWNER (rule 18). T-68 point 6 lists, among the
+    things named to him as his to ask for and not built, the design source's emblem "used once at a dossier's head".
+    THAT IS WRONG: IT IS BUILT. Read on master at 813e14228b: the dossier's header band draws the town's own medallion
+    beside its name (made from the town's name, not from its seed number as T-68 also had it), and the Library's card
+    draws the same mark small. The look's lane (a4d91908b3) keeps that header line unchanged. The item is struck from
+    the list of things that are his to ask for. Told to him aloud in the same answer.
+  - 3. TWO FACTS READ FOR THAT ANSWER (for the next chair; neither is a ruling). (a) THE PAPER'S OUTLINE DIFFERS FROM
+    PAGE TO PAGE: on the ground's lane (e324574a81) the generator's own description says each page's outline is made
+    from noise seeded by the page's name. The chair had told the owner it had not checked whether the tear repeats; it
+    has now read the generator's and the stylesheet's descriptions, and has NOT compared two pages' drawn outlines.
+    (b) A STOCK ICON SET is imported by 107 files under `src` on master (549 `.jsx` files stand there): 45 under
+    `components/map` (tabled), 25 at the root of `components`, 16 under `components/settlement`, 9 under
+    `components/primitives`, 7 under `components/settlements`, 4 under `components/new`, 1 in the app's root file.
+    None of the landing's own components imports it on the landing's lane (ce99304408), and the count of files is the
+    same, 107, on the landing's, Create's and Pricing's lanes. Told to the owner as an observation: whether the
+    product's icons are drawn anew or give way to words is his to ask for, and is not work.
