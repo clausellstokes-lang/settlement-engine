@@ -1,4 +1,4 @@
-SITE-PAGE CREATE-FIRST (seat 5 at work): units 1 to 3 pushed; seat 4's line was: SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
+SITE-PAGE CREATE-FIRST (seat 5 at work): units 1 to 4 pushed; seat 4's line was: SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
 
 ## SITE-PAGE CREATE FIRST 5
 
@@ -88,6 +88,14 @@ table to the pixel.
 
 The reader seat's "nine states" were the proof tool's pages that draw this screen; on the four states of this table
 the button newly shows at 1440 on three (a visitor, a member, the note) and already showed at the cap.
+
+### UNIT 4, R3: THE RECORD (nothing built)
+
+Struck from the join's reds: `observedShapeReaders` (green 47 of 47; `writerReach` stays, red at base and tip alike),
+in "REDS AT THE BASE THAT ARE NOT MINE". The scroll reading (ii) at 1440 now states the rule's own bound (the worse of
+/terms and /pricing, 1.28%) and passes by the one-frame clause, in "THE PROOFS ON THE CORRECTED TREE". In "FOR THE
+OWNER, AT THE CLOSE": the row of the note's `role="note"` (today the clerk's note carried no role), and THE BASE'S OWN,
+NOT BUILT: a fork whose script cannot be fetched after the click prints no sentence.
 
 ## SITE-PAGE CREATE FIRST 4
 
@@ -536,8 +544,10 @@ and up). Not re-recorded: the figure is the owner's to sign.
 ## REDS AT THE BASE THAT ARE NOT MINE (same at base and tip, said once)
 
 `tests/components/phoneChromeFloor.census.test.js` (/create floored 624 to 625, /settlements 869 to 870),
-`tests/lint/observedShapeReaders.walker.test.js` (2 arms: reads 2198 against 2197), `tests/lint/writerReach.walker.test.js`
-(stressTypes on _config). Compared failure text base beside tip: identical.
+`tests/lint/writerReach.walker.test.js` (stressTypes on _config). Compared failure text base beside tip: identical.
+STRUCK (seat 5, the chair's R3): `tests/lint/observedShapeReaders.walker.test.js` (once written here "2 arms: reads 2198
+against 2197") is GREEN, 47 of 47, at 5d8f21c642 and at the tip: it is not a red of the join's. `writerReach` stays,
+red at the base and the tip alike.
 Seat 2 adds: `tests/lint/sovereigntyLightingContract.walker.test.js`'s arm "THE CENSUS IS AN ASSERTION" (red at
 fe923b10cc and on the tip alike); the phone census's rows for /about/guide, /roadmap, /terms, /privacy, /refunds,
 /about/what-this-is, /account, /gallery, /realm, /map, /settlements (the join's, unchanged by this lane).
@@ -592,8 +602,11 @@ adds only the record of [pass, place] and the derived figures). THE REFERENCES, 
 | /create 390, base | 5.14 5.19 4.92 (5.19) | 0/141 x3 (0.00%) | 0 0 0 (0) | none |
 
 READ AT 1440 (against the worse of /terms and /pricing): (i) 16.20 against 19.47 (/terms; /pricing 18.23): at most 24.34
-allowed: PASSES. (ii) the worst run drops ONE frame after the fourth (1 of 60): passes by the one-frame clause (and
-1.67% is under twice the worse reference, 2.56%): PASSES. (iii) middle run 1 dropped in the first four of each pass,
+allowed: PASSES. (ii) the worst run drops ONE frame after the fourth (1 of 60, 1.67%); the rule's own bound against /terms and
+/pricing is the worse of them on its worst run, /terms 4 of 312, 1.28% (/pricing on its worst run 3 of 258,
+1.16%), which 1.67% exceeds; it passes by the rule's one-frame clause alone ("a worst run of no more than one dropped
+frame passes whatever the reference read"): PASSES. (Corrected by seat 5, the chair's R3: the words once here, "under
+twice the worse reference, 2.56%", were a bound the rule does not give at 1440; twice applies only against a page's own base.) (iii) middle run 1 dropped in the first four of each pass,
 against 1 (/terms) and 2 (/pricing): PASSES. READ AT 390 (against its own base): (i) 5.12 against 5.19: PASSES. (ii) 0
 against 0: PASSES. (iii) 0 against 0: PASSES. No reading failed; no ten-run sitting was owed.
 
@@ -776,6 +789,7 @@ THE VETO ROWS:
 | 3, one meaning for each hue | The interrupted save's "Restore" | gold | plain, told by ink and weight |
 | the page's own rebuild | The sample towns' cards | plates bare on the painting | three cards in the grammar on one sheet of paper, the old strip's picture (full width, the old height, cropped by cover) |
 | the page's own rebuild | The size gauge at 390 (a member) | six names on one line, figures wrapping | names alternate on two lines under a gold leader, nothing wraps |
+| the page's own rebuild | The note of an interrupted save, to a screen reader | a plain block with no role (the clerk's note was given none) | `role="note"`: a screen reader that names roles may say "note" as it enters it; its words and its two buttons are the same |
 | (unchanged) | At the day's cap | "Create free account →" | the same, the screen's one gold action; the cap's button keeps its arrow |
 
 THE FIGURES THAT MOVED, OLD BESIDE NEW:
@@ -804,6 +818,11 @@ it is the ground's lane, not this page's.
 |---|---|---|
 | The shell's "Scroll to bottom" arrow at 1440, a visitor / a member / the note / at the cap | hidden / hidden / hidden / shows | shows / shows / shows / shows |
 | The same at 390 | hidden on all four | hidden on all four |
+
+THE BASE'S OWN, NOT BUILT (seat 5, the chair's R3, carried to the owner by the chair as a thing he may order): when
+the act's script cannot be fetched after a click on "Visit <name>" (the network drops between the click and the
+load), the fork prints no sentence: the reader is told nothing. It was so before this lane and is so after; no lane has
+built a sentence for it.
 
 THE LANDING still mounts the old strip (`FoundingWorlds.jsx`, its markup unchanged) and is equal to the pixel at 1440
 and at 390. Every page that is not Create's first screen is equal to the pixel (130 of 150 page-widths).
