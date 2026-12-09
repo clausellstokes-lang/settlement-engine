@@ -201,6 +201,18 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
     }, 120);
     return () => clearTimeout(id);
   }, [activeTab]);
+  // SITE-PAGE COMPENDIUM 10, unit 2 (the reader's R1-4): an address that changes only its hash on the same page lands
+  // on the row as a fresh load does, its fold open (before the rebuild every entry's text stood open on the page).
+  // The browser scrolls to the anchor itself; this only opens the fold.
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const onHash = () => {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (hash && typeof document !== 'undefined') revealFold(document.getElementById(hash));
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   // Each page has its own search: a query typed on one section page does not follow
   // the reader to the next. (The global search hands its term to the page it opens.)
   const [searchState, setSearchState] = useState({ tab: null, q: '' });

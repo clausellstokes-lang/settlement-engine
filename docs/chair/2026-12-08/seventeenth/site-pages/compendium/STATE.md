@@ -56,12 +56,37 @@ GATES (by name, `sh scripts/gate-tail.sh npx vitest run <48 files>`): every test
 read `houseDescReadCensus` red, "CatalogTabs.jsx BARE: pinned 3, found 4", from the new reader's own read of the
 description; cured by the one accessor above, not by the pin.) No test file added: the walkers not owed.
 
+### UNIT 2 (R1-4): AN ARRIVAL AT A ROW'S ADDRESS BY A HASH CHANGE ON THE SAME PAGE SHOWS THE ROW'S TEXT
+
+MEASURE FIRST, BY EXECUTION (Chromium, the builds above, `/compendium/institutions` loaded, then `location.hash` set
+on the same page, 700 ms; 1440 and 390): THE BASE showed the row's text without a further press: `#inst-fuller` read
+421 characters ("Fuller CRAFTS Finishes woven cloth ..."), `#inst-mill` 398 (its description among them), no fold.
+TIP 0 landed on the row with its fold SHUT: 19 and 21 characters ("Fuller Size Village", "MillCore Size Village").
+So the tip must show it: built.
+THE CURE (`src/components/CompendiumPanel.jsx`): one effect listens for `hashchange` and opens the fold of the row the
+new hash names (`revealFold`, as a fresh load does); the browser scrolls to the anchor itself, as before. No address,
+search, control or word changed.
+THE ARM (`e2e/compendium-hash-fold.spec.js`, NEW, Chromium, 1440 and 390): a fresh load of `#inst-mill` opens its fold
+and shows its text; a change of the hash on the same page to `#inst-fuller` then `#inst-mill` opens each fold, its text
+visible. RED at tip 0 (the spec copied into a scratch worktree of `e91b7e43ee`: 2 failed, the two hash arms; 2 passed,
+the fresh-load arms); GREEN at this tree (4 of 4). Run by the repository's Playwright config with the pre-installed
+Chromium (a scratch config adds only `launchOptions.executablePath`, one project, the first dev server).
+THE PLANT (the listener not added): RED (2 failed, 2 passed); the file restored from its bytes, sha256
+`882d066e98375ff28af03fedb314bcbb956cd21215f22b1ca76672186de5c421` read equal.
+GATES (by name): the 48 files of unit 1 (every test naming `CatalogTabs` or `CompendiumPanel`, and the recipe's step
+7): 48 green, 767 passed. A TEST FILE ADDED: `negativeAssertionAnchor.walker`, `sovereigntyKindPools.walker`,
+`sovereigntyLightingContract.walker` by name: before (tip 0) 95 passed, 1 failed; after 95 passed, 1 failed, the same
+arm ("THE CENSUS IS AN ASSERTION, NOT A SENTENCE", `sovereigntyLightingContract`), red alike, not this lane's: named,
+not chased. Nothing re-recorded.
+
 ### FOR THE OWNER (COMPENDIUM 10; in his terms)
 
 1. Institutions, under a search: the page again shows exactly the institutions it showed before the rebuild (under
    "trade" 30, not 91), and every count beside a class link is the number of rows shown under it.
 2. Institutions, under the search "core": the line "1 results" shows above the rows; before the rebuild it was hidden
    under that search. (Found, not changed by this seat.)
+3. Institutions: following a link that changes only the part after "#" on the same page now opens that institution's
+   text, as a fresh visit to the address does (before the rebuild every institution's text stood open).
 
 ### FOR THE OWNER'S SIGNING (COMPENDIUM 10)
 
@@ -69,11 +94,29 @@ Nothing new yet; COMPENDIUM 9's list stands.
 
 ### RESUME PLAN 10 (a successor starts here; supersedes RESUME PLAN 9)
 
-Done: unit 1. Owed, in the chair's order: unit 2 (R1-4, a hash change on the same page: measure the base first), unit 3
-(the census's `/compendium` row back to 203, the move listed for signing), unit 4 (a fold's spoken name: name and mark
-as separate words), unit 5 (the two arms read what the browser lays out), unit 6 (an arm for the hub's desk columns),
-unit 7 (STATE's words and tables). Builds: `proofPages.mjs build --tree <tree> --work <dir>` of the base `cdd43784ba`
-and the tip; the rows read by Chromium as unit 1's table says.
+CLOSE: `SITE-PAGE COMPENDIUM 10 STOP <unit 3, not started>`. THE CHAIR STOPPED EVERY SEAT AT THE USAGE LINE (2026-12-09 04:58 UTC). BUILT: unit 1 (`58cf351a7`), unit 2 (the commit
+carrying this line). NOT STARTED, in the chair's order (the seat's prompt holds each ruling; the reader's STATE on
+`lane/page-check-compendium-2026-12-09` at `0278cd3f2` holds the findings):
+- unit 3 (R2-1): `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row back to 203 (the lane
+  re-recorded it 203 -> 199 -> 193 in `f7e01c419`, `0fdd271d0`); the move 203 -> 193 listed in FOR THE OWNER'S
+  SIGNING, old beside new (pattern: `cdd43784b`); the census then reads one drift row more than at the base: a listed
+  red, not cured.
+- unit 4 (R1-3): `RollRow` in `src/components/compendium/CompendiumRoll.jsx` speaks the name and the Core mark run
+  together (50 of 282 folds, "MillCore"); make them separate words with nothing printed moving; list the census's
+  names old beside new.
+- unit 5 (R2-2): the description's size arm (`compendiumInstitutionsPage` a2) and the phone's two tile columns
+  (`compendiumHubPhone`) must read what the browser computes (an e2e arm in Chromium, as unit 2's spec runs) or every
+  rule of every sheet for that element and property; each must go red on the reader's two plants (their form is in the
+  chair's prompt, not here).
+- unit 6 (R2-4): an arm holding the hub's four tile columns at a desk; red by a plant.
+- unit 7 (words only, STATE): R1-5's sentence corrected (a jump on Economy, Powers, Magic and Religion, Stress and
+  Neighbours lands with its target at the header's edge, as at the base); the reader's table made whole (five edits);
+  FOR THE OWNER's rows of R3-1, R1-2, R1-6, R1-7, and the lane's "none new" struck; the scroll table's runs printed from
+  readings in hand.
+HOW: build the base `cdd43784ba` and the tip by `rebuild-guard/tools/proofPages.mjs build --tree <tree> --work <dir>`
+(about 3 minutes each); e2e specs run by `npx playwright test --config <scratch config> <spec> --trace off`, the
+scratch config being the tree's own `playwright.config.js` with `launchOptions.executablePath: /opt/pw-browsers/chromium`
+(the repository pins another Playwright), one chromium project, the first dev server. Gates by name as units 1 and 2.
 
 ## SITE-PAGE COMPENDIUM 9
 
