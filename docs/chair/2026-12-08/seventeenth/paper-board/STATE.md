@@ -60,4 +60,21 @@ pane's paper. What it shows, for the three pages at both widths:
   side his paper all but disappears into the painting: that is the blend he asked for.
 - THE PURPLE: none on the three pages (section 1).
 
-## 3. WHAT IT WOULD COST TO BUILD (next)
+## 3. WHAT IT WOULD COST TO BUILD (by search in the three trees; nothing built)
+
+1. THE PAPER stops sharing the veil's token: a new tone in `src/design/tokens.js` (his #E2D3B4 is no house colour yet), emitted as a CSS variable; `siteWash.css` main::before takes it; the veil keeps `--sem-page-bg`.
+2. THE INKS, scoped under `.page-wash` (never at the root: `--oc-ink-hairline` and `--oc-btn-border` (organicVars.css) also draw Button, IconButton, Card and organic.css on every unwashed page): the hairline to muted-500, the border to gold-700; the "?" mark's gold-700 sits in HelpPopover.jsx (shared with the Compendium), a prop or a washed-page rule.
+3. THE WHITE FIELDS AND CHIPS keep `--sem-page-bg` / parchment-100 (signinSheet.css, createForms.css, siteGrammar.css select): they stay pale boxes unless the owner rules otherwise.
+4. GUARDS THAT MOVE: `tests/design/siteGrammarSheet.test.js` pins the paper's background to `var(--sem-page-bg)` (line 188) and the veil to the same token (230): the paper's arm is re-cast, the veil's stays; the sheet's law "no colour but a token" holds only once the tone is a token (1).
+5. The contrast gate `tests/design/contrast.test.js` gains the new paper's pairs (body, quiet ink, hairline, border, gold button); `tests/lint/rawColorLiteral.test.js` and `forkedColorBaseline.test.js` hold the new literal to tokens.js; the wash's pixel tools (`site-ground/tools/offPaper.mjs` reads the paper as `--sem-page-bg`) must read the new token or every page reads "off the paper".
+6. SURFACES OUTSIDE THE THREE that stand on the paper and use a re-set ink: Privacy (LegalPage's notice rule), First hundred (9 hairline devices, 1 Button), Roadmap (2, 1), the Guide (HowToUse 21 hairline devices; guidePage.css 3), the five other views of the sign-in sheet (register, reset, set-new, verify, confirm), and Create's Advanced form (chips, "?" marks): ten surfaces; About uses none by search.
+7. The pictures' re-sets used `!important` for the "?" mark (an inline style): the product would change it at its source, never so.
+8. Every washed page's golden or picture that shows the paper is re-taken (by the owner's word; none re-recorded here).
+
+## 4. CLOSE (2026-12-09 01:03 UTC)
+
+`pictures/README.md` tells the owner, in his words, what each pane is. Commits on this lane: the pictures (629b1550d),
+the table (86391a968), the cost with this close. The two scratch worktrees (outside the checkout, under the session's
+scratch directory) are never committed past their merge and never pushed. One slip to record: the first scratch
+merge of the sign-in lane was typed with `--no-verify`; it stopped on its conflicts, so no commit was made with it; it
+was aborted and redone without the flag. Close: `PAPER BOARD 1 DONE`, the sha of the commit that carries this section.
