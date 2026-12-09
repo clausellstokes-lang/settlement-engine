@@ -63,6 +63,13 @@ async function shoot(browser, url, st, state, w, css) {
   if (state.draft) await page.addInitScript((d) => { localStorage.setItem('sf_pending_save_draft', d); }, DRAFT);
   await page.goto(url + state.p.path, { waitUntil: 'load', timeout: 45000 });
   await settle(page); await loadEverything(page); await settle(page); await bringToRest(page); await settle(page);
+  // THE SHELL'S "Scroll to bottom" (App.jsx): read at the top of the page after one scroll event, the moment the shell's
+  // rule (more than 400 px of page below the window; never under 640 px) is read, before the footer is laid in place.
+  const shell = await page.evaluate(() => new Promise((resolve) => {
+    window.scrollTo(0, 0); window.dispatchEvent(new Event('scroll'));
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve({ scrollBottom: !!document.querySelector('button[aria-label="Scroll to bottom"]'),
+      below: document.documentElement.scrollHeight - window.innerHeight })));
+  }));
   // As proofPages.mjs: the footer is laid in its own place at the end of the page, so it floats over nothing.
   await page.addStyleTag({ content: 'footer{position:relative!important;bottom:auto!important}' }); await settle(page);
   await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
@@ -76,7 +83,7 @@ async function shoot(browser, url, st, state, w, css) {
   const buf = heightsOnly ? null : await page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide',
     clip: { x: 0, y: 0, width: w, height: Math.min(m.height, (m.foot || m.height) + 32) }, timeout: 60000 });
   await ctx.close();
-  return { ...m, buf };
+  return { ...m, ...shell, buf };
 }
 
 async function compose(browser, panes, w, file) {
@@ -179,7 +186,7 @@ for (const state of STATES) {
     const panes = [];
     for (const wk of works) {
       const r = await shoot(browser, wk.server.url, st, state, w, null);
-      console.log(`${state.id}@${w} ${wk.label.padEnd(14)} page ${r.height} towns' foot ${r.foot} note ${r.note}`);
+      console.log(`${state.id}@${w} ${wk.label.padEnd(14)} page ${r.height} towns' foot ${r.foot} note ${r.note} scroll-to-bottom ${r.scrollBottom} (${r.below} px below the window)`);
       panes.push({ label: wk.label, buf: r.buf });
     }
     if (!heightsOnly) await compose(browser, panes, w, join(out, `${n}-${state.id}-${w}.jpg`));
