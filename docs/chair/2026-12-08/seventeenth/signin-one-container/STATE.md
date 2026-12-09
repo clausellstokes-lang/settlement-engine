@@ -58,6 +58,7 @@ THE PAGES:
 | G5 | the Realm's locked gate, desk and phone (`useRealmInspector.js:268` `handleSignIn`, through `WorldMap.jsx:774` RealmMobileGate and RealmDashboard) | the world map, signed out | /signin | none |
 | G6 | Buy this dossier's create-account rung with no `onSignIn` (`BuyThisDossier.jsx:131`, `window.location.assign`) from `DossierActionBand.jsx:79` and `SettlementDetailActions.jsx:83` | a dossier or a saved settlement's page | /signin, A FULL LOAD | none |
 | G7 | "Sign in to write a letter" (`RequestChairLetter.jsx:36`, a plain `<a href>`) | /founders, signed out | /signin, a full load | `?next=%2Ffounders` |
+| G14 | the Living World tab's "saves" button (`LivingWorldTab.jsx:53`, `:85`, `navigate('register')`; found in unit E's sweep) | /about/guide (HowToUse), the Living World tab | /register | none |
 | G8 | /signin's foot "Create an account" (`SignInPage.jsx:96`) | /signin | /register | dropped |
 | G9 | /signin's "Forgot password?" (`AuthPanel` `requestMode('reset')` to `AUTH_MODE_VIEW`) | /signin | /reset-password | dropped |
 | G10 | /register's foot "Sign in" (`RegisterPage.jsx:50`) and its verify step's "Back to sign in" | /register | /signin | dropped |
@@ -84,5 +85,175 @@ OUTSIDE A CLICK ON THE SITE (read only; the hosted project never touched):
 | `src/lib/routes.js:153-155` | all three | the route rows (titles "Sign in", "Create your account", "Reset your password") |
 | `src/copy` | none | no copy string spells an address of the three |
 
-COUNTS: the pop-up has 10 ways in (P1 to P10); the pages have 7 roads from outside the family (G1 to G7) and 6 inside it
-(G8 to G13); outside a click, 1 mail lands on one of the three (`/reset-password`).
+COUNTS: the pop-up has 10 ways in (P1 to P10); the pages have 8 roads from outside the family (G1 to G7, G14) and 6
+inside it (G8 to G13); outside a click, 1 mail lands on one of the three (`/reset-password`).
+
+## B. EACH ADDRESS, TODAY, BY EXECUTION (the stub; `tools/addresses.mjs`, readings `readings/addresses-d19051166.json`)
+
+The configured production build of `d19051166` (built by `rebuild-guard/tools/proofPages.mjs build`), served locally,
+every request off the page answered in the browser from fixed data (no real account; `nobody@example.invalid`). A
+MEMBER is a made-up session put in the browser's storage before the page loads. 1440 x 900. Exit 0. THE PLANT
+(`--plant`, the member's session withheld): every member row then stays on the address it opened, as a visitor's does
+(exit 0, 12 of 12 member rows unmoved), so the member rows read a signed-in shell. `next` A = `%2Faccount` (a guarded
+page), B = `%2Ffounders` (an open page), C = `https%3A%2F%2Fexample.invalid%2F` (off the site).
+
+| address | visitor sees (title; heading; pop-up?) | visitor, after a password sign-in on the page's form | member ends on |
+|---|---|---|---|
+| /signin | "Sign in"; h1 "Welcome back"; no pop-up | /create | /create (replace) |
+| /signin?next=A | the same, and the refusal line naming Account above the form | **/create, NOT /account** | /account |
+| /signin?next=B | the same, no refusal line | **/create, NOT /founders** | /founders |
+| /signin?next=C | the same | /create | /create (the unsafe `next` refused) |
+| /register (each `next` alike) | "Create your account"; h1 "Create your account" | stays (the stub answers the sign-up with no session: the inline "We sent a confirmation link") | /create, /account, /founders, /create, as /signin |
+| /reset-password (each `next` alike) | "Reset your password"; h1 "Reset your password" | (no sign-in here) | **STAYS on /reset-password, the forgot-password form shown to a member** (the page has no signed-in road) |
+
+A FINDING, MEASURED (and the order it rides is the store's own, so I infer it holds against the real service too): A
+PASSWORD SIGN-IN ON THE /signin PAGE DROPS ITS `?next=`. Traced by the history calls (`/tmp` probe, its lines in the
+next paragraph): the page's effect on the member's tier fires first and replaces the address with `next` (`/founders`);
+then the form's own `onAuthed` (`goNext`) runs after the awaited sign-in, reads `next` from an address that no longer
+carries it, and replaces it with `/create`. So `/account`'s bounce (G1) and the Founders' letter (G7) bring a person who
+signs in with a password to /create, not back. The pop-up opened over `/signin?next=%2Ffounders` (the header's "Sign In")
+DOES land on /founders: its `onAuthed` only closes it, and the page's effect does the rest.
+`HIST replaceState /founders at SignInPage (the effect)`, then `HIST replaceState /create at SignInPage (goNext) <- AuthPanel`.
+
+WHAT THIS MEANS FOR THE GUARANTEE "a `?next=` is honoured as today": today it is honoured for a MEMBER who opens the
+address, and for a sign-in that completes OUTSIDE the page's form (the pop-up over the page); it is NOT honoured for a
+password sign-in through the page's own form, and never across Google, Discord or the sign-in link (they return to `/`).
+The plan below honours it for every sign-in made in the pop-up opened by an address (one road, the effect's), which is
+strictly more than today: the chair's or the owner's to accept as a cure, or to hold the build to today's drop (I
+recommend the cure; holding the drop would mean building a race on purpose).
+
+THE SECOND GUARANTEE THAT CANNOT HOLD AS WRITTEN: "a signed-in person who opens one of the three addresses goes where they
+go today". For /signin and /register they go to `next` or /create: the pop-up build keeps that exactly. For
+/reset-password a member STAYS and is shown the forgot-password form; the pop-up is the shell's for signed-out visitors
+only (`App.jsx:886`), so the same address would show a member the landing page and nothing else. To hold it to the letter
+the build would show a member the pop-up (against the shell's own rule). I recommend a member at /reset-password be sent
+where /signin sends them (`next` or /create), and that the owner's word be asked; it touches top finding 3 (the reset mail
+lands there signed in).
+
+THE POP-UP'S OWN SUCCESS ROAD (read the same way, from /about, the header's "Sign In"): it closes and the reader stays
+on /about/what-this-is.
+
+## C. THE TWO CONTAINERS SIDE BY SIDE (read by execution, `tools/popup.mjs`, 1440 x 900; the pages' region text beside the dialog's)
+
+The form inside is ONE component (`AuthPanel`, and `ForgotPasswordFlow` for reset) with the same drawing in both (the
+sheet's controls, SIGNIN 7). The fields, their names, kinds, order and autocomplete are the same component's (SIGNIN 7's
+field table: EQUAL, the modal's controls by kind, name and press). What differs is the FRAME's words and controls:
+
+| flow, step | the page has, the pop-up lacks | the pop-up has, the page lacks | heading: page / pop-up |
+|---|---|---|---|
+| sign in | the name line "SettlementForge" (a link home); the foot "New here? Create an account"; the refusal line when `next` is a guarded page (G1) | the band's "Close"; the tabs "Sign In" / "Create Account" | h1 "Welcome back" / h2 "Welcome back" |
+| sign in, refused | (as above) | (as above) | the same line "That email or password did not work." in both |
+| sign-in link sent | (as above) | "Close" | "Welcome back" / "Welcome back" |
+| create account | the name line; the foot "Already have an account? Sign in" | "Close"; the tabs | **"Create your account" / "Welcome back"** |
+| create account, "We sent a confirmation link" | the name line; the foot | "Close" (the tabs go, in both) | "Create your account" / "Welcome back" |
+| forgot password, email step | the name line; THE DECK "We will email you a reset link to set a new password."; the foot "Remembered it? Back to sign in" (a SECOND "Back to sign in" on the page) | "Close" (no tabs in any reset step) | **"Reset your password" / "Welcome back"** |
+| forgot password, question step | the name line; the deck; the foot | "Close" | "Reset your password" / "Welcome back" |
+| forgot password, "That matched" | the name line; the deck; the foot | "Close" | "Reset your password" / "Welcome back" |
+
+THE POP-UP'S HEADING READS "Welcome back" IN EVERY STATE (`auth.modalTitle`, `AuthModal.jsx`), including create account
+and every step of forgot password. On the pages only sign in says it.
+
+THE WORDS THAT WOULD MOVE (for the owner's veto), if the pop-up becomes the one container and nothing is added:
+1. "Create your account" and "Reset your password" (the pages' headings) would leave the site; a person creating an
+   account or recovering a password would read "Welcome back". RECOMMENDED: the pop-up's heading follows its state
+   (sign in "Welcome back", create account "Create your account", forgot password "Reset your password"), the two words
+   already in the copy and in the route titles; a word change for the owner's yes, not the build's.
+2. The reset deck "We will email you a reset link to set a new password." would leave. It is also not quite true of the
+   flow under it (a security question comes first, then the mail), so losing it costs nothing; the owner may prefer it
+   gone.
+3. The feet "New here? Create an account", "Already have an account? Sign in", "Remembered it? Back to sign in" would
+   leave: the tabs and the flow's own "Back to sign in" carry the same moves in the pop-up.
+4. The refusal line ("sign in to reach Account", SignInPage's `guardedNextRefusal`) would leave unless the pop-up opened
+   by an address carries it. RECOMMENDED: carry it (it is the reason a bounced reader is looking at a sign-in).
+5. The name line "SettlementForge" (a link home) leaves; the landing page behind the pop-up is home.
+
+## D. THE POP-UP ON A PHONE (and on a short desk), BY EXECUTION (`tools/popup.mjs measure`, `readings/popup-d19051166.json`)
+
+Opened as a person opens it (/about, the header's "Sign In"), every state reached by its own presses on the stub.
+390 x 500 IS A STAND-IN for a phone with its keyboard up (the height a keyboard leaves; no keyboard is emulated). A
+control is FIRST SCREEN when it is whole inside the viewport and every clipping box above it before any scroll;
+REACHABLE when the wheel turned over the dialog (until nothing moves) shows it whole at some step; the TAB WALK starts on
+"Close" (where the shell puts focus) and records every step's control and whether it is whole in view. Exit 0, every
+state reached at every size.
+
+| size | state | dialog top + height / viewport | scrolls inside? | first screen | reachable | focus out of view on Tab |
+|---|---|---|---|---|---|---|
+| 390 x 844 | sign in | 57 + 731 / 844 | no (fits) | 12 / 12 | 12 / 12 | none |
+| 390 x 844 | sign in refused | 42 + 760 / 844 | 682 of 702 | 12 / 12 | 12 / 12 | none |
+| 390 x 844 | create account | 150 + 545 / 844 | no | 9 / 9 | 9 / 9 | none |
+| 390 x 844 | sent, verify, reset email, question, sent | 244 to 388 tall | no | all | all | none |
+| 390 x 500 | sign in | 25 + 450 / 500 (bound at 90dvh) | 372 of 653 | 7 / 12 (off: Sign in, Forgot password?, Discord, Google, the sign-in link) | 12 / 12 | none |
+| 390 x 500 | sign in refused | 25 + 450 / 500 | 372 of 702 | 7 / 12 | 12 / 12 | none |
+| 390 x 500 | create account | 25 + 450 / 500 | 372 of 467 | 6 / 9 (off: Confirm password, its eye, "Create account") | 9 / 9 | none |
+| 390 x 500 | sent, verify, reset email, question, sent | 244 to 388 tall | no | all | all | none |
+| 1440 x 900 | every state | 236 to 765 tall | no | all | all | none |
+| **1440 x 600** | **sign in** | **-58 + 716 / 600** | **no (overflow hidden, no bound)** | **10 / 12** | **10 / 12: "Close" and "Email me a sign-in link" NEVER reachable** | **"Close", "Email me a sign-in link"** |
+| **1440 x 600** | **sign in refused** | **-82 + 765 / 600** | no | 9 / 12 | **9 / 12: also "Continue with Google"** | the same three |
+| 1440 x 600 | create account, reset steps, sent | 236 to 500 tall | no | all | all | none |
+
+In every state at every size, THE TAB KEY LEAVES THE POP-UP after its last control (focus goes to the page behind: the
+trap's wrap never runs, the card's key guard stops the key: SIGNIN 7's finding, measured again here).
+
+THE PHONE'S FINDING, TWO LINES: on a phone the pop-up holds every state whole at 844 and, at the keyboard's stand-in
+height, bounds itself and scrolls with every control reachable and focus never out of view; create account (three fields,
+no security questions) fits whole at 844. THE DESK IS THE PROBLEM: the dialog has no height bound off the phone, so in a
+window under about 716 px tall (765 after a refused sign-in) its "Close" and its lowest ways in are lost.
+
+THE CURE, for the build's first step: the bound and the inner scroll the phone already has (`maxHeight: '90dvh'`, flex
+column, the body `overflowY: auto`) at every width, not only `isMobile`. A layout change of the dialog's frame (SIGNIN 7's
+`modalFrame` proof and `signinSheet`'s arm 1 read the frame: the width 420 and the band stay; at 1440 x 900 nothing
+moves, because every state is shorter than 810).
+
+PICTURES (commit `6d83678ac`, pushed alone; deviceScaleFactor 2): `pictures/popup-create-account-390x844-whole.jpg` beside
+`pictures/page-register-390-full.jpg`; `popup-create-account-390x500-top.jpg` and `-bottom.jpg` (the keyboard stand-in);
+`popup-create-account-1440x900-whole.jpg` beside `page-register-1440-full.jpg`; `popup-signin-1440x600-cut.jpg` (the band
+and "Close" above the window, the sign-in link below it). Create account does not scroll at 844 or 900, so its top and
+bottom are one picture ("whole").
+
+## E. WHAT THE BUILD TOUCHES (read at `d19051166`)
+
+THE SMALLEST SET OF PRODUCT FILES:
+
+| file | lines today | what changes |
+|---|---|---|
+| `src/components/AuthModal.jsx` | 27 (the signature), 58-63 (the box: the bound only `isMobile`), 82-87 (the body's scroll only `isMobile`), 93 (`<AuthPanel initialMode="signin" onAuthed={onClose} sheet />`) | the bound and the scroll at every width; new props `initialMode` (default `'signin'`), `onAuthed` (default `onClose`), `notice` (the refusal line, default none). Defaults keep every caller today's |
+| `src/App.jsx` | 886-893 (the mount: `authModalOpen && authTier === 'anon'`); 414-419 (the guard's bounce, kept as it is) | the mount also opens when `view` is one of the three and the reader is signed out, with `initialMode` from the view, `onClose` replacing the address with `/`, `onAuthed` replacing it with the safe `next` or `/create`, `notice` the guarded `next`'s refusal; one effect beside the guard sends a member at /signin or /register to `next` or /create (the pages' effect, moved) |
+| `src/AppViews.jsx` | 86-88 (the three lazy imports), 162 (the landing's row), 228-230 (the three rows) | the three rows go; the landing's row reads `(view === 'home' \|\| view === 'signin' \|\| view === 'register' \|\| view === 'reset-password') && <HomeLanding .../>` IN THE TABLE'S OWN ROW SHAPE (so the route census still resolves a page for each: below) |
+| `src/config/pageBackgrounds.js` | 107-109 (`signin`, `register`, `reset-password` to the `create` ground), 195-197 (their `signin` wash, reading width) | the three take the landing's ground and wash (the landing is what stands behind the pop-up) |
+| `src/components/auth/SignInPage.jsx`, `RegisterPage.jsx`, `ResetPasswordPage.jsx` | whole (118, 67, 47 lines) | deleted (a later step than the switch). `guardedNextRefusal` (SignInPage 44-53) moves to where App can read it (beside `isSafeNextPath` in `src/lib/routes.js`, or a small `src/lib/signinNotice.js`) |
+| `src/components/auth/AuthPanel.jsx` | 51-55 (`AUTH_MODE_VIEW`), 76-77, 113-118 (`onModeChange`) | nothing has to change; `AUTH_MODE_VIEW` and `onModeChange` lose their last product caller with the pages and may go in the deletion step |
+| `src/lib/routes.js` | 153-155 | NOTHING: the three rows stay (every address stays valid, the tab keeps its title) |
+| `src/lib/seo.js` 125, `public/robots.txt` 17-19 | | NOTHING (still noindex and disallowed: an address that opens a pop-up is not a page to index) |
+
+WHAT ELSE IMPORTS THE THREE PAGE FILES: in `src`, ONLY `src/AppViews.jsx:86-88`. In tests: `tests/design/signinSheet.test.jsx:24-26`,
+`tests/ui/routeTitleContract.test.jsx:30-32`, `tests/ui/authCrossLinkContract.test.jsx:21-22`,
+`tests/ui/authLinkBackSpellingContract.test.jsx:26`, `tests/ui/authMobileReflow.test.jsx:102-103` (dynamic),
+`tests/components/signInNextReason.test.jsx:50` (dynamic). `SignInSheet.jsx` STAYS: New password, Verify email and Email
+confirmed import it.
+
+EVERY TEST, CENSUS ROW, REGISTRY ENTRY AND STORED FIGURE THAT NAMES THEM, AND WHAT WOULD MOVE:
+
+| where | names | what would move |
+|---|---|---|
+| `tests/components/phoneChromeFloor.census.test.js:517-519` | the rows `/signin` {roots 1, files 11, floored 7, ruled 1, bare 0}, `/register` and `/reset-password` {1, 11, 6, 1, 0} | EXACT PINS. With the table row shape above each of the three resolves to `HomeLanding.jsx`, so each row would read the `/home` row's figures (`:394`: roots 1, files 19, floored 8, ruled 4, bare 19): files, floored, ruled and BARE (0 to 19) MOVE. Red, listed for the owner (T-53: re-recorded by no seat). If instead the three rows were dropped from the table, each route would resolve no page |
+| `tests/components/phoneChromeFloor.census.test.js:620-623` | the floor of live routes, `>= 26`, signed by the owner 2026-12-08 | WITH THE TABLE ROW SHAPE: STAYS 26 (the three routes still resolve a page, the landing). If the build dropped the three rows it would fall to 23 and red the signed floor: THE BUILD MUST NOT. The shell row (`(shell)`) gains nothing it does not already reach (AuthModal, AuthPanel, sheetControls are the shell's today) |
+| `tests/components/publicChromeFloor.census.test.js` | no row of the three; its roster reads `src/App.jsx` | nothing (the build adds no font size to App); by name in the gates |
+| `tests/lib/routes.test.js:64-65`, `:146`, `:201`, `:211-218` | `viewToPath`, `resolveLocation('/?view=signin')`, the title, `feedback: false` | nothing (the route rows stay) |
+| `tests/lint/phoneBarOrder.walker.test.js:99` | "the auth routes are still declared" (feedback false) | nothing |
+| `tests/config/viewGrounds.test.js:51-52` | the views listed with grounds | moves with `pageBackgrounds.js` (the three to the landing's): the test's expected table is the build's to change, listed |
+| `tests/store/campaignRuntimeRouteGate.test.js:133` | `'auth/SignInPage.jsx'` expected as a plain `lazy` import in AppViews (the presence control of its exclusion list) | RED on deletion: the entry is dropped from the list (the test's own control keeps four other modules) |
+| `tests/ui/routeTitleContract.test.jsx:30-32`, `:53-54`, `:70-71` | renders the three pages; `document.title` by heading | the tab titles stay ("Sign in", "Create your account", "Reset your password"); the RENDER of the pages goes: rewritten to render App at the address and read the title and the pop-up's heading |
+| `tests/design/signinSheet.test.jsx:24-26`, `:86-98` and its three pages' describes | the sign-in lane's guard: the pages on the grammar | the three pages' arms retire; the pop-up's arms (SIGNIN 7) stay and become the family's guard for the three flows |
+| `tests/ui/authCrossLinkContract.test.jsx:21-45` | the pages' feet "Create an account", "Sign in" as crawlable links | retires with the feet (the tabs carry the move); the owner's veto in unit C, word 3 |
+| `tests/ui/authLinkBackSpellingContract.test.jsx:26`, `:48` | /reset-password prints "Back to sign in" (the spelling) | rewritten to read the pop-up's reset step (the flow's own "Back to sign in" stays) |
+| `tests/ui/authMobileReflow.test.jsx:100-103` | "/signin and /register each print their subtitle once" | rewritten to the pop-up (it prints it once today) |
+| `tests/components/signInNextReason.test.jsx` | the refusal line on /signin?next=<guarded> | rewritten to the pop-up opened at that address (the line must survive: unit C, word 4) |
+| `tests/ui/authUiShell.test.jsx` | the wordmark home link and the 44 px eye, "on the dedicated routes" | the wordmark arm retires with the pages (the name line); the eye's arm stays (the pop-up draws the same eye) |
+| `tests/ui/authPanelOAuth.test.jsx`, `authLabelPlaceholderContract.test.jsx` | AuthPanel modes | nothing |
+| `tests/ui/settlementPalette.a11y.test.jsx:161` | `onNavigate('signin')` (G4) | nothing (the road stays; step 5 below would change it) |
+| `e2e/pinned-footer.spec.js:294` | `/signin` among the footer's pages | moves: /signin now draws the landing (and its footer) under the pop-up; the spec's expectation for `/signin` is the build's to read |
+| `e2e/flow-b-auth-credits-ai.spec.js`, `e2e/support/pageProof.js:307` | the pop-up by the header's "Sign In" | nothing |
+| `scripts/.observed-shape-readers-baseline.json:3694-3722`, `:22733-22761` | the three files as entries | fall away with the files (a baseline of readers: an entry removed with its file, through its own door) |
+| `docs/chair/.../rebuild-guard/tools/pages.mjs:79-82` | proof rows `signin`, `signin-next`, `register`, `reset-password` (inventory 34 to 36) | each would move whole (a landing with a pop-up); `auth-modal` (:78) stays |
+| the sign-in lane's proofs (`site-pages/signin/tools/`): `fieldTable.mjs` (the page rows), `firstScreen.mjs` (pages mode), `states.mjs` (the rest states of /signin, /register, /reset-password and the reset steps, `STATES` rows 1-3, 6-8), `pictures.mjs`; readings under `part0/`, `states/` | the three pages | RETIRE for the three (their readings stay as the record of the pages); the pop-up's modes (`firstScreen --pages modal`, `modalFrame`, `modalKeys`) and the four mail pages' states stay |
+| goldens | none found: no snapshot or golden in `tests/` names the three | nothing |
