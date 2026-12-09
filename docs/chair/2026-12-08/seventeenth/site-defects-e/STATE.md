@@ -133,4 +133,47 @@ TESTS ADDED OR EDITED ON THIS LANE BY SITE-DEFECTS F, WITH THEIR GUARANTEES:
 | P41b: with a keyboard lift the grown log stands on the keyboard's edge (the greater of bar and lift, not their sum) | `e2e/phone-horizontal-overflow.spec.js` (added) | at 390x844, with no lift the log's composer row stands on the bar (P41); a lift shorter than the bar does not move it; at lifts of 150 and 300 px it stands as far above the keyboard's edge as it stands above the bar with none |
 | the walker's doc comment | `tests/lint/bottomAnchoredChrome.walker.test.js` (comment only) | none changed: the comment now says what the tree does |
 
-STATE: P41b BUILT; P42 next.
+STATE: P41b BUILT at 8a4bfb751 (the cure commit named above); P42 next.
+
+## P42, THE TUCKED TAB: THE MEASURE (2026-12-09, by execution)
+
+Instrument: a `vite build` of the tree with P41b's cure (8a4bfb751; P41b touches nothing of the tab) and of e96f83bc6, served by `vite preview`; Playwright, Chromium (isMobile + hasTouch at 390), the mock seam's identities; no real account.
+
+(1) WHAT THE TAB IS MEANT TO DRAW. `src/components/surveyor/SurveyorDoor.jsx` (read whole): the tab is `<Button variant="ai" size="sm" className="sf-door-tab">` whose ONLY child is `<span className="sf-door-label" aria-hidden="true">Ask the Surveyor</span>`; no icon, no image, no glyph. Accessible name: `aria-label` "Ask the Surveyor". A press opens the composer and unfolds a folded log (`setPromptOpen(true); setFolded(false)`). `src/index.css` (.sf-door-tab): fixed at the left edge, vertically centred, `border-radius: 0 10px 10px 0`, and the label is `opacity: 0` until `:hover` or `:focus-visible` (the C13 ruling, 2026-07-18: "one floating slate tab on the LEFT edge ... no text until hover/focus"). TUCKED (`.sf-door-tab--open`, while the first-open composer is open): `left: 12px; z-index: 59; pointer-events: none`, so that it lies under the slip, "visually identical to the previous unmount" (the CSS comment). So at rest the tab was designed to draw nothing but its own pale slate box; and a touch phone has no hover, so its words never show there.
+
+(2) WHAT A BUILD DRAWS, /create, role admin:
+
+| viewport | state | box (l,t,w,h) | ground / ink / border | label opacity | glyph, pseudo content | element at the tab's centre | network failures |
+|---|---|---|---|---|---|---|---|
+| 390x844 | at rest | 0,400,44,44 | rgb(228,233,238) / rgb(67,84,99) / 1px rgb(90,110,130) | 0 | none, none/none | the tab | none |
+| 390x844 | tucked (composer open) | 12,400,44,44 | same | 0 | none | the page's section beneath (the tab is inert, `pointer-events: none`, and NOTHING lies over it: the slip is a bottom sheet on a phone, so the tab stays in sight) | none |
+| 1440x900 | at rest | 0,434,44,32 | same | 0 | none | the tab | none |
+| 1440x900 | tucked | 12,434,44,32 | same | 0 | none | the slip's textarea (the tab lies UNDER the slip: the tuck works) | none |
+
+No glyph, font or image failed to load: the network log holds no failed request and no response of 400 or above, at either width, for any identity. The pale box is the tab's own ground (the `ai` variant's SLATE_BG wash) with nothing drawn on it, by design.
+
+(3) THE MOCK SEAM OR THE PRODUCT: the same reading, to the pixel and the colour, for every identity the seam offers that reaches the door: role admin, role developer, a Founder (tier free), tier premium (role user). Tier free, role user: no door at all (as ruled). The empty box is the product's own, not the seam's. (The lazily read Surveyor entitlement cannot be seeded by the mock seam; it reaches the same component.)
+
+(4) WHAT LIES UNDER THE TAB AT REST, 390x844, every route the door shows on (the 28 paths of `src/lib/routes.js` that are not auth routes; retired paths land where they redirect), the page at the top, the tab hidden for the reading only, `elementFromPoint` at its centre and four corners inset 2 px:
+- 27 routes: no control under the centre or any corner (section, main, div, p, h2, h3, li).
+- /about/guide: the centre reads a list item (no control), but the top-right and bottom-right corners read LINKS: the guide's cards "Quick start" and "Power user".
+Measured as P41 was, /about/guide:
+
+| viewport | tab box | control | its box | under the tab | its centre | tl | tr | bl | br |
+|---|---|---|---|---|---|---|---|---|---|
+| 390x844 | 0,400,44,44 | link "Quick start ..." | 20,345,350,76 | 24x21 | own | own | own | THE TAB | own |
+| 390x844 | 0,400,44,44 | link "Power user ..." | 20,438,350,76 | 24x6 | own | THE TAB | own | own | own |
+| 360x640 | 0,298,44,44 | none | | | | | | | |
+| 430x932 | 0,444,44,44 | link "Power user ..." | 20,440,390,76 | 24x44 | own | own | own | own | own |
+
+A tap on either card's left 24 px strip, where it runs under the tab, opens the composer instead of the guide's page; each card's centre stays its own. The tab is fixed, so as any page scrolls its left 24 px passes under the tab's 44 px band; this reading is of the pages at rest only.
+
+STOPS THAT HOLD (nothing built):
+- THE TAB WAS NEVER GIVEN ANYTHING TO DRAW: what it shows is a matter of look, the owner's. The two smallest choices, as pictures (390x844, /create, committed alone): A, on a phone the tucked tab is not drawn while the composer is open (what the tuck's own comment promises, "visually identical to the previous unmount", which holds at the desk and not on a phone); B, on a phone (no hover) the tab shows its own words, the flag "Ask the Surveyor" it shows on hover at the desk. Neither adds a word; A changes what the tab shows while tucked, B how it shows at rest.
+- THE CURE WOULD CHANGE WHAT THE TAB SHOWS OR ITS PLACE: either choice does.
+- THE TAB COVERS A CONTROL OF A PAGE AT REST: /about/guide at 390x844 (two cards' corners) and 430x932 (a 24 by 44 px strip of one card). A second defect, measured above; the tab is not moved.
+
+PICTURES: 527a84395, committed alone: `p42-390x844-today-rest.png`, `p42-390x844-today-tucked.png`, `p42-390x844-choice-a-tucked-unseen.png`, `p42-390x844-choice-b-words-shown.png` (390x844, device scale 2, /create, role admin; A and B drawn by a style injected into the page for the picture only, nothing in the tree). No test added or edited for P42; no count moved.
+
+SITE-DEFECTS F BUILT 8a4bfb751 (P41b)
+SITE-DEFECTS F STOP P42 (the tab was never given anything to draw; it covers a control of a page at rest, /about/guide; either cure would change what the tab shows)
