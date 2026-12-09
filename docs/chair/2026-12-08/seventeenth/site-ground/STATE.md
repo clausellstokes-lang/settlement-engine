@@ -1035,3 +1035,39 @@ PLANT (the tool bites): the tip build's copy, the cure's rule made `position:rel
 68 of 68 boxes (and says which lost `<main>` as their offsetParent).
 `siteGrammarSheet.test.js` with a build in `dist/`: 18 passed (its two dist cases ran).
 ITEM 10 of "HOW A PAGE TAKES THE GROUND" is rewritten on the ruling (C).
+
+### UNIT 4: THE SCROLL PROOF (item 11, the chair's rule of 22:42 UTC): A FINDING ON /terms AT 390, (iii)
+
+THE SITTING: the tip build (d8f40ec99, `--mode e2e`, the cure in; the dist the unit 3 tool built) served on 4180, the
+reference the page's own base, e4fe25002 (the lane before the cure, built `--mode e2e` in a scratch worktree, removed
+after) on 4190; every base page is at least two screens long (terms 7 at 1440, guide 21). Page and reference turn
+about: `node <tools>/scrollCost.mjs --base http://localhost:4180 --route <r> --width <w> --runs 3 --frames --ref
+http://localhost:4190<r> --save <file>`. The lines whole: `scroll-cure/three_*.txt` (23:40 to 23:48 UTC) and
+`scroll-cure/ten_*.txt` (23:48 to 00:13 UTC). Page beside reference; (iii) gives the start-of-pass frames named.
+
+THREE RUNS (23:40 UTC):
+- /terms 1440: (i) 16.817 beside 17.356 ms a frame PASS; (ii) 6 of 324 (0.0128) beside 8 of 324 (0.0224), bound
+  0.0448 PASS; (iii) middle run 0.33 a pass (p1#4) beside 0.67 PASS.
+- /terms 390: (i) 1.499 beside 1.473 PASS; (ii) worst run 2 dropped of 465, 1 after the start (p1#33), so the
+  one-frame clause passes it; (iii) FAIL: middle run 0.33 a pass (p3#2:33.4) beside 0 (none dropped).
+- /about/guide 1440: (i) 20.43 beside 19.98 PASS; (ii) 24 of 1065 (0.018) beside 42 (0.0361), bound 0.0722 PASS;
+  (iii) 1.67 beside 1.67 PASS.
+- /about/guide 390: (i) 2.237 beside 2.163 PASS; (ii) 8 of 1425 (0.0028) beside 8 (0.0042) PASS; (iii) FAIL: middle
+  run 1.33 a pass (p1#4:33.4 p2#1:27.8 p3#1:26.9 p3#2:33.3) beside 0.67 (p1#4:33.3 p2#2:33.3).
+TWO READINGS FAILED, so by the rule ONE FRESH SITTING OF TEN RUNS OF EVERY ROW (23:48 UTC):
+- /terms 1440: (i) 21.356 beside 19.926 (7% above; bound 25%) PASS; (ii) 21 of 324 (0.0577) beside 26 (0.0705),
+  bound 0.141 PASS; (iii) 0.33 (p1#4:49.9) beside 1 (p1#4 p2#3 p3#2) PASS.
+- /terms 390: (i) 1.734 beside 1.664 PASS; (ii) 3 of 465 (0.0044) beside 5 (0.0066), bound 0.0132 PASS;
+  (iii) FAIL: middle run 0.67 a pass (p2#2:33.3 p3#2:33.4) beside 0.33 (p3#2:33.4).
+- /about/guide 1440: (i) 22.414 beside 22.291 PASS; (ii) 67 of 1065 (0.0589) beside 90 (0.0798), bound 0.1596
+  PASS; (iii) 1.67 (p1#4 p2#1 p2#3 p3#1 p3#2) beside 1.67 (p1#4 p2#1 p2#2 p3#1 p3#3) PASS.
+- /about/guide 390: (i) 2.304 beside 2.278 PASS; (ii) 9 of 1425 (0.0042) beside 7 (0.0028), bound 0.0056 PASS;
+  (iii) 1 (p1#4:49.9 p2#1:38.6 p3#1:37.0) beside 1 (p1#4 p2#3 p3#2) PASS.
+THE FINDING (sent to the chair; it holds the close): /terms at 390, reading (iii), failed in both sittings, by one
+dropped frame at the start of a pass on the middle run (three runs: 1 beside 0; ten runs: 2 beside 1); each dropped
+frame is one missed frame (33.3 ms). Every other reading of both sittings passes, the guide at 390 included in ten
+runs. WHAT I INFER, NOT MEASURE: the cure takes the stacking context off `<main>` and the z-index off the paper, so the
+first frames of a pass may composite the paper differently on the phone; the size (one frame in a pass's first four,
+the base dropping the same frame p3#2) is at the edge of the reading's resolution. Not loosened, not re-run beyond the
+rule's one sitting. Caveat: the reference e4fe25002 is also before the join's merge (the join's diff touches no
+stylesheet and no washed page's file).
