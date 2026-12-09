@@ -165,7 +165,7 @@ export function evictedSaveHeldFor(townId) {
   return memory != null && townId != null && String(townId) === memory.townId;
 }
 
-/** For tests and measures only: whether a memory is held (never its contents). */
+/** Whether a memory is held (never its contents): read by the auth listener's token refresh (unit 3), and by tests. */
 export function holdsEvictedSave() {
   return memory != null;
 }

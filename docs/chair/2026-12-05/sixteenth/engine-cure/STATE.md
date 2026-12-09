@@ -1908,3 +1908,40 @@ second commit empty; "A, then B, then A" and the four E4 rows as on the tip.
 GATES AT THIS PUSH: the 31 files of ENGINE-CURE 13's list and the two arm files of this seat (33 files: 32 passed, 1
 skipped; 294 tests passed, 4 skipped); eslint on the three source files, the two arm files and the plants file
 (clean); `npm run typecheck:ratchet` (167, ceiling 167); E-68 to E-70; the push hook's gates.
+PUSHED: b9b951df7.
+
+## ENGINE-CURE 14: UNIT 3, THE TWO UNEXECUTED ROWS. (iv) BUILT; (ii) MEASURED, A FACT.
+(iv) A TOKEN REFRESH AFTER THE EVICTION. MEASURED BY EXECUTION (the reader's probe, on a3d74682b and on this tree before
+the build): REACHED in the doubles. After the eviction a token refresh for the same account sets the person signed in
+and clears the banner, but the eviction's memory stays held; the Ledger's "Apply them" is then held ("Those entries
+could not be applied. They remain here for review."), nothing written, while the page shows the person signed in. On
+cdd10722a8 (before unit 2b) the same road applied the entry to a town with no save and never wrote it. THE REAL CLIENT,
+read from the source (PLAUSIBLE, not executed in a browser): the app's auth wrapper hands an event that carries a
+session to the store only after a profile read, while a sign-out is handed on at once; the auth library delivers a
+token refresh made in another tab of the same browser to this tab. A refresh from another tab that lands while the
+eviction's sign-out runs can so reach the store after the sign-out. Within one tab the library orders refresh and
+sign-out and waits for the app's handler, so not there.
+THE GUARANTEE (the chair's): A COMMIT IS HELD FOR THE EVICTION ONLY WHILE THE PAGE SHOWS THE PERSON AS SIGNED OUT.
+THE BUILD (`src/store/authSlice.js`; `src/store/evictedSaveMemory.js` only re-words a comment): a token refresh that
+arrives while the eviction's memory is held spends it exactly as a sign-in does: the same account with the same town
+is given the save back (its staged entries then commit to the save's row); another account gets nothing and no call
+names the save. A routine refresh, with no memory held, changes nothing. No second wall in the commit's guard: the
+listener has no other branch that sets the account, and the auth library waits for the app's sign-in handler before
+the sign-in form's own step, so the memory is never held while the page shows the person signed in.
+ARMS, `tests/ui/evictedSaveReviewBasis.test.jsx` (this seat's file; three arms ADDED, no title changed):
+"A COMMIT IS HELD FOR THE EVICTION ONLY WHILE THE PAGE SHOWS THE PERSON AS SIGNED OUT: a token refresh for the same
+account after the eviction shows the person signed in, and the entry recorded while signed out commits to the save's
+own row once at the next commit" (red on b9b951df7: no save given back); "a token refresh for ANOTHER account after
+the eviction: nothing of the first account's save is given back, and no write names it" (green there; held by E-73);
+"a ROUTINE token refresh after the return (no eviction pending) changes nothing: the entries recorded before and while
+signed out still commit to the save's own row once at the next commit, off the Library" (green there; red on the first,
+over-broad form of this build, which spent the give-back's marks at every refresh; held by E-72).
+PLANTS: E-71 (a refresh spends nothing) reds the first; E-72 (every refresh spends, a routine one too) reds the routine
+one; E-73 (the give-back ignores the account) reds the other account's. Each restored to the byte.
+(ii) ENTRIES STAGED BEFORE THE EVICTION, WHILE SIGNED OUT. MEASURED BY EXECUTION on this tree: such an entry stays
+staged under the save, but while the page is signed out the Table Ledger does not list it and the bar does not count
+it; after the same account's return it is listed again and commits once (unit 2's arms). Nothing is lost on that road:
+NO BUILD. The fact is in the owner's table at the close.
+GATES AT THIS PUSH: the 33 files of unit 2's list (32 passed, 1 skipped; 297 tests passed, 4 skipped); the 13 other test
+files that touch the auth listener or the eviction (170 passed); eslint on the two source files, the arm file and the
+plants file (clean); E-71 to E-73; the push hook's gates.

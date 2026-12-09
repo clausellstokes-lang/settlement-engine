@@ -206,3 +206,47 @@ describe('B3-2 unit 2: the review after the same account\'s return compares agai
     await outcome(view, 2);
   }, 180_000);
 });
+
+describe('B3-2 (ENGINE-CURE 14, unit 3): a token refresh after the eviction', () => {
+  const refresh = (user) => listener('TOKEN_REFRESHED', user, SESSION, 'premium', null, null, false, null, true, null);
+
+  it('A COMMIT IS HELD FOR THE EVICTION ONLY WHILE THE PAGE SHOWS THE PERSON AS SIGNED OUT: a token refresh for the same account after the eviction shows the person signed in, and the entry recorded while signed out commits to the save\'s own row once at the next commit', async () => {
+    const view = await openThenEvictAfter(null);
+    await recordOnLedger(view, `${MARK} refresh same`);
+    await act(async () => { refresh(USER); });
+    await settle(20);
+    expect({
+      signedIn: useStore.getState().auth?.user?.id ?? null,
+      banner: (view.container.textContent || '').includes('Signed out'),
+      activeSaveId: useStore.getState().activeSaveId ?? null,
+    }).toEqual({ signedIn: USER.id, banner: false, activeSaveId: SAVE_ID });
+    await commitBy(view, 'ledger');
+    await outcome(view, 1);
+  }, 180_000);
+
+  it('a token refresh for ANOTHER account after the eviction: nothing of the first account\'s save is given back, and no write names it', async () => {
+    const view = await openThenEvictAfter(null);
+    await recordOnLedger(view, `${MARK} refresh other`);
+    writes.length = 0;
+    await act(async () => { refresh({ id: 'u-basis-b', email: 'b@example.invalid' }); });
+    await settle(20);
+    await go('screen');
+    const control = button(view, 'Apply them');
+    if (control) await click(control);
+    expect({
+      activeSaveId: useStore.getState().activeSaveId ?? null,
+      writesNamingTheSave: writes.filter((w) => w.namesSave).length,
+      storedUnchanged: storedTown() === ORIGINAL(),
+    }).toEqual({ activeSaveId: null, writesNamingTheSave: 0, storedUnchanged: true });
+  }, 180_000);
+
+  it('a ROUTINE token refresh after the return (no eviction pending) changes nothing: the entries recorded before and while signed out still commit to the save\'s own row once at the next commit, off the Library', async () => {
+    const view = await openThenEvictAfter(`${MARK} routine before`);
+    await recordOnLedger(view, `${MARK} routine during`);
+    await returnOn(view, 'screen');
+    await act(async () => { refresh(USER); });
+    await settle(20);
+    await commitBy(view, 'ledger');
+    await outcome(view, 2);
+  }, 180_000);
+});

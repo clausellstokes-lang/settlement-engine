@@ -33,6 +33,23 @@ const PLANTS = [
     to: "  if (true || !b || saveId == null || townId == null) return null;\n",
     tests: [BASIS_ARMS, OUTBOX_ARMS],
   },
+  {
+    id: 'E-71', what: 'unit 3: a token refresh after the eviction spends nothing (the commit stays held while the page shows signed in)', file: 'src/store/authSlice.js',
+    from: "        const evictedSaveBack = event === 'SIGNED_IN' || holdsEvictedSave()\n",
+    to: "        const evictedSaveBack = event === 'SIGNED_IN'\n",
+    tests: [BASIS_ARMS],
+  },
+  {
+    id: 'E-72', what: 'unit 3 over-broad: every token refresh spends the give-back\'s marks, a routine one too', file: 'src/store/authSlice.js',
+    from: "        const evictedSaveBack = event === 'SIGNED_IN' || holdsEvictedSave()\n",
+    to: "        const evictedSaveBack = event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || holdsEvictedSave()\n",
+    tests: [BASIS_ARMS],
+  },
+  {
+    id: 'E-73', what: 'unit 3: the give-back ignores the account (a token refresh for another account is given the save)', file: MEMORY,
+    from: '  if (userId == null || String(userId) !== m.userId) return null;\n', to: '  if (userId == null) return null;\n',
+    tests: [BASIS_ARMS],
+  },
 ];
 
 const only = new Set(process.argv.slice(2));

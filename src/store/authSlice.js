@@ -42,7 +42,7 @@ import { isStaffRole, staffUnlocksPaidFeatures } from '../lib/staffEntitlements.
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activateOutboxOwner } from './outbox.js';
 import { normalizeSavedSettlementsOwnerId } from './savedSettlementsHydration.js';
-import { rememberEvictedSave, forgetEvictedSave, takeEvictedSaveFor, markGivenBack } from './evictedSaveMemory.js';
+import { rememberEvictedSave, forgetEvictedSave, takeEvictedSaveFor, markGivenBack, holdsEvictedSave } from './evictedSaveMemory.js';
 import { pendingEditRevisionOf, reownEvictedDraftEdits } from './settlementPendingEditActions.js';
 
 // Source of truth for tier ceilings is src/config/pricing.js — TIERS.{key}.maxSize.
@@ -518,8 +518,12 @@ export const createAuthSlice = (set, get) => ({
       } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
         // B3-2: the memory is SPENT HERE, before anything else in the branch runs, whatever it
         // answers: it comes back only for the same account, the same town, and no save id held.
+        // ENGINE-CURE 14 unit 3: a TOKEN_REFRESHED arriving while the memory is held spends it
+        // exactly as a SIGNED_IN does (this branch signs the person in on either event, and a
+        // commit is held for the eviction only while the page shows the person signed out). A
+        // routine refresh, with no memory held, leaves the give-back's marks as they are.
         const atSignIn = get();
-        const evictedSaveBack = event === 'SIGNED_IN'
+        const evictedSaveBack = event === 'SIGNED_IN' || holdsEvictedSave()
           ? takeEvictedSaveFor({ userId: user?.id, townId: atSignIn.settlement?.id, activeSaveId: atSignIn.activeSaveId })
           : null;
         activateOutboxOwner(user?.id);
