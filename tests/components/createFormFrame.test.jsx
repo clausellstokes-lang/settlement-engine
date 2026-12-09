@@ -385,6 +385,29 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
     expect(ids(container.innerHTML), 'opened').toBe(DISCLOSURE_BASE.open);
   });
 
+  // (c) THE OPT-IN DRIVEN FORM (SITE-PAGE CREATE K, 2026-12-09): the caller gives `open` and hears `onOpenChange`; a
+  // click asks and the caller decides; onFirstOpen fires once, on the first click that opens. (The arm above holds the
+  // form without them, today's, byte for byte.)
+  test('Disclosure driven by its caller shows what it is given and asks on a click', () => {
+    const asks = []; let firsts = 0;
+    const Driven = ({ open }) => (
+      <Disclosure title="T" sheet open={open} onOpenChange={(v) => asks.push(v)} onFirstOpen={() => { firsts += 1; }}>body</Disclosure>
+    );
+    const { container, rerender } = render(<Driven open={false} />);
+    const head = () => container.querySelector('button');
+    fireEvent.click(head());
+    expect(asks, 'a click asks the caller').toEqual([true]);
+    expect(container.textContent.includes('body'), 'the caller has not opened it').toBe(false);
+    rerender(<Driven open />);
+    expect(head().getAttribute('aria-expanded')).toBe('true');
+    expect(container.textContent).toContain('body');
+    fireEvent.click(head());
+    expect(asks).toEqual([true, false]);
+    expect(firsts, 'onFirstOpen once').toBe(1);
+    rerender(<Driven open={false} />);
+    expect(container.textContent.includes('body')).toBe(false);
+  });
+
   test('the first screen and a made settlement keep today\'s ground', () => {
     expect(resolveViewBackground({ view: 'generate', wizardMode: null }).ground).toBe('today');
     expect(resolveViewBackground({ view: 'generate', wizardMode: 'basic', settlement: { name: 'x' } }).ground).toBe('today');

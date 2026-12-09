@@ -1392,3 +1392,21 @@ and the pills (the "Forced (n)" pill with all forced shows exactly the rows the 
 "guild", 4 of 8 for "grain", 1 of 2 for "harvest", the rest equal; the pill's figure counts the whole bag, not the
 text). So the one search keeps all of this by passing the text into each panel in place of its own box, its own code
 unchanged (ruling (d)).
+
+### COMMIT 1, THE SHARED FOLD'S OPT-IN DRIVEN FORM (ruling (c)); no page changes
+`src/components/primitives/Disclosure.jsx`: two new props, `open` and `onOpenChange`. When the caller gives `open`, the
+fold shows it and a click asks the caller through `onOpenChange` (onFirstOpen still fires once, on the first click that
+opens); when the caller gives neither, the fold keeps its own state exactly as before. FOR THE JOINER, MY LINES IN THE
+SHARED FILE: the two props after `sheet = false,`; the block from "DRIVEN BY ITS CALLER" to `const open = driven ...`
+(in place of today's one line `const [open, setOpen] = useState(defaultOpen);`); the `toggle` line made
+`(driven ? onOpenChange?.(fireOnOpen(!open)) : setOpen(...))` and the small `fireOnOpen` function after it. No caller
+passes `open` in this commit.
+ARM (new case, `tests/components/createFormFrame.test.jsx`, "Disclosure driven by its caller shows what it is given
+and asks on a click"): RED at the base 382f671a9 (1 failed: the fold opened itself on the click and never asked), GREEN at
+the tip. PLANT: the driven branch switched off (`driven = false && ...`): the case red (1 failed); restored, sha256 equal
+(OK). THE FRAME ARM "Disclosure without `sheet` is today's, byte for byte" UNEDITED and green (the other callers'
+render, shut and opened, against the render of record).
+GATES by name, green: `tests/components/createFormFrame.test.jsx` (23 of 23), and every test that reads the fold's file:
+`designPrimitives`, `foundationPrimitives`, `uiMiscHardening` (components), `lucideTotality` (lint), with
+`layeredConfigurationPanel` (55 of 55). READER'S TABLE: no existing test's text edited (one case added).
+FOR THE OWNER: nothing a visitor sees changes in this commit.
