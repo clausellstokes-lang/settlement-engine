@@ -1031,3 +1031,66 @@ SETUP (as this seat did it): fast-forward the checkout to the lane's tip; `npm c
 /opt/pw-browsers/chromium`.
 
 SITE-PAGE SIGNIN STOP <(2), the states nobody measured>
+
+## SITE-PAGE SIGNIN 8
+
+`git rev-parse HEAD` at seating: **`2647d068dcef306f8844d55617569f3263896bdb`** (the expected tip; this checkout stood at
+`3cc1b2db4` and was brought forward to it by a fast-forward). Seat: SITE-PAGE SIGNIN 8, the seventeenth chair's builder,
+this lane's one writer, from 2026-12-09 01:29 UTC. ONE UNIT: (2), the states nobody measured. The close is not this seat's
+(it waits for the ground's narrower paper and the new paper colour, both on other lanes).
+
+The chair's rulings on SIGNIN 7's rows (2026-12-09): (a) the pop-up's tabs stay the dialog's, drawn as today; (b) the
+Escape finding is put to the owner, nothing built and no test pinning it; (c) the table of pages shorter or narrower than
+their paper is the ground seat's, not this lane's.
+
+### (2) THE MEASURE, BEFORE ANY CHANGE (base `15a9dfd50b` as today, tip `2647d068d` as rebuilt)
+
+THE TOOL: `tools/states.mjs` (new). Each state is reached on a local production build (the configured one, built by
+`proofPages.mjs build`), every request that leaves the page answered inside the browser from fixed data; no real
+account, no real address, nothing leaves the machine; the only address typed is `nobody@example.invalid`, the only
+password a made-up string. For each state at 1440 x 900 and 390 x 844, inside the page's own region: the words (the
+region's text, whitespace folded), the fields and controls (the field table's reading: tag, type, name, autocomplete,
+required, accessible name, text, href, disabled), the order of the tab key, the controls whole on the first screen,
+anything outside the sheet's left or right edge (or the page wider than the screen), and every text under 14 px. Readings
+committed beside this file: `states/measure-base-15a9dfd50.json`, `states/measure-tip-2647d068d.json`, the comparison
+`states/compare-base-tip-2647d068d.txt` (exit 1).
+
+THE STATES (16, each at two widths, 32 rows): Sign in, Register and Reset's email step at rest; Reset's question, its
+question with the wrong-answer notice, and its sent notice; New password's no-link state, its form, its "Working..." after
+the press, and its success notice; Verify's "Confirming", its confirmed phase ("Continue") and its expired notice;
+Confirmed's "Confirming", its confirmed phase ("Close this tab") and its failed notice.
+
+| state | words | fields | focus | first screen | off the sheet | text under 14 px at 1440 (rebuilt; today) |
+|---|---|---|---|---|---|---|
+| Sign in, at rest | equal | equal | equal | held | none | 5 controls, 7 texts: "Sign in", "Forgot password?", "Continue with Discord", "Continue with Google", "Email me a sign-in link" 13 px (today 14) |
+| Register, at rest | equal | equal | equal | held | none | 1: "Create account" 13 px (today 7) |
+| Reset, email step | equal | equal | equal | held | none | 2: "Continue", "Back to sign in" 13 px (today 6) |
+| Reset, question | equal | equal (5) | equal (4) | held 5 of 5 | none | 2: "Verify answer", "Start over with a different email" 13 px (today 7) |
+| Reset, question, wrong answer | equal | equal (5) | equal (4) | held 5 of 5 | none | the same 2 (today 8) |
+| Reset, sent | equal | equal (3) | equal (3) | held 3 of 3 | none | 1: "Back to sign in" 13 px (today 5) |
+| New password, no link | equal | equal (3) | equal (3) | held 3 of 3 | none | 1: "Send a reset link" 13 px (today 3) |
+| New password, form | equal | equal (7) | equal (7) | held 7 of 7 | none | 1: "Set new password" 13 px (today 3) |
+| New password, "Working..." | equal | equal (7) | equal (6) | held 7 of 7 | none | 1: "Working..." 13 px (today 3) |
+| New password, success | NOT REACHED ON EITHER BUILD (the finding below) | | | | | |
+| Verify, "Confirming" | equal | equal (1) | equal (1) | held 1 of 1 | none | none (min 14; today 13) |
+| Verify, confirmed | equal | equal (2) | equal (2) | held 2 of 2 | none | 1: "Continue" 13 px (today 2) |
+| Verify, expired | equal | equal | equal | held | none | 1: "Go to sign in" 13 px (today 2) |
+| Confirmed, "Confirming" | equal | equal (1) | equal (1) | held 1 of 1 | none | none (min 14; today 13) |
+| Confirmed, confirmed | equal | equal (2) | equal (2) | held 2 of 2 | none | 1: "Close this tab" 13 px (today 3) |
+| Confirmed, failed | equal | equal | equal | held | none | 1: "Go to sign in" 13 px (today 2) |
+
+At 390 every row is equal on all six readings (the 13 px labels are read there, not judged).
+
+ROWS NOT EQUAL: one cause, LAYOUT. Every text under 14 px left at a desk is an action's label: the house Button at its
+`lg` size draws 13 px, and the family's three action twins in `sheetControls.jsx` (`SheetButton`, `SheetPlainButton`,
+`SheetOAuthButton`) use it so; the grammar's own action (`.sg-btn`, its device 7, "the product's Button, size lg, without
+a corner") is drawn at 14 px, the floor (W-48). The cure, the lane's own: the twins pass the grammar's 14 px through the
+Button's own `style` prop beside the no-corner they already pass (the Button is used as it is; no shared file changes).
+
+ONE ROW NOT LAYOUT, A STOP FOR THE CHAIR (nothing built): NEW PASSWORD'S SUCCESS NOTICE IS NEVER SHOWN IN A BROWSER, today
+as rebuilt. After "Set new password" is pressed the update is sent and answered, and the page then stays on "Working..."
+(read 10 s on, both builds, both widths; the notice "Your password is set..." and the move into the app never come). What
+holds it (read in the library's source, inferred, not traced step by step): the sign-in client tells its listeners of the
+update while it still holds its own lock, and the app's listener (`supabaseOnAuthChange` in `src/lib/auth.js`) waits on a
+profile read that needs that same lock. It is behaviour of the sign-in family, not layout: for the owner. The "Working..."
+state is measured in its place.
