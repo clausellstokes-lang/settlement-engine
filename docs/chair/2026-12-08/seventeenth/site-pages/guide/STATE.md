@@ -779,3 +779,53 @@ named here, cured by the hold).
 The e2e suite needs a served build and a browser; the push hook does not run it. To run it here: serve a build
 (`vite preview`), then `E2E_BASE_URL=<url> npx playwright test guide-reference-rows --project chromium` with the
 browser the repository's Playwright expects (in this container: a config with `launchOptions.executablePath`).
+
+### Unit 3, THE GATES, THE PROOF AT REST, THE JOIN, THE CLOSE
+
+THE JOIN MERGED (COMMON-REBUILD point 11): `lane/fourth-join-2026-12-06` at
+cdd43784ba505aab9a3b9dbe4c02002aa6e83abd, merge b71b86eef, no conflict. Its 8 new commits change 5 files (two STATEs,
+`scripts/mutation-coverage-manifest.json`, `tests/components/phoneChromeFloor.census.test.js`,
+`tests/store/accountImportSlice.test.js`), none of this lane's. Step 9: neither side changed a list of outlines or of
+grounds since the last merge, so there was nothing to keep or regenerate; their checks (`washOutlines` 11 of 11,
+`viewGrounds` 43 of 43) green on the merge.
+
+GATES (T-2, CONFIRMED, each by name through `scripts/gate-tail.sh` to its own file; the 43 of `tools/gates.txt`,
+`guideGrammar`, and the 8 tests that read `e2e/` (for the new e2e file): `domainStrictBaseline`, `chainPrintSites
+.walker`, `deadCodeDisposition.walker`, `settlementMapSurfaceAllowlist.walker`, `engineGenerateBodyCap`,
+`ciGateHardening`, `enforcedByExists`, `moneyPathCoverageContract`; 52 files):
+
+| tree | green | red |
+|---|---|---|
+| 8452b906b (the start, its own worktree) | 47 | 5: `mutationCoverageManifest` (1), `proseNumerics` (1), `sourceCitationIntegrity.walker` (1), `sovereigntyLightingContract.walker` (1), `dossierProseManifest` (3), the join's, as SITE-PAGE GUIDE 5 found them |
+| a0b968cc8 (units 1 and 2) | 47 | the same 5, the same tests failing, the same counts (`sourceCitationIntegrity` ARM 2: 4,539 rows both, none of this lane's files) |
+| b71b86eef (the merge) | 49 | 3: `proseNumerics`, `sovereigntyLightingContract.walker`, `dossierProseManifest`, their outputs equal to the start's but for timings; the join cured the other two |
+
+The anchor walker (`negativeAssertionAnchor.walker`): 9 of 9 before and after. The sovereignty walker
+(`sovereigntyLightingContract.walker`): 33 of 34 before and after, the one red the join's ("THE CENSUS IS AN ASSERTION,
+NOT A SENTENCE"), the same; `sovereigntyKindPools.walker` 53 of 53 both. Nothing re-recorded, no ceiling raised.
+
+THE PROOF AT REST (the lane's proof tool, `rebuild-guard/tools/proofPages.mjs` build, take `--only guide`, compare;
+CONFIRMED): 8452b906b beside a0b968cc8: guide@1440 0 pixels changed, text equal, words 2,412 and 2,412 (shell 13 and
+13); guide@390 0 pixels, text equal, 2,412 and 2,412 (shell 18 and 18). The merge changes no file of the page.
+
+THE READER'S TABLE (each guarantee before and after, word for word in units 1 and 2 above; here in one place):
+
+| holder | before (8452b906b) | after (this tip) | its red |
+|---|---|---|---|
+| e2e guarantee 1, the line keeps its ink on hover | none held it; the line darkened | GREEN | RED at 8452b906b; RED under plant `hover`; restored, sha256 equal |
+| e2e guarantee 2, a press at the gap and at the right corner reaches the row's address, 1440 and 390 | none standing (the one-off probe) | GREEN, 17 of 17, three runs | RED at 4945e44954 (32 of 32 clicks miss); RED under P8 (16 of 16, at the corner); restored, sha256 equal |
+| arm 5, `guideGrammar.test.jsx` | 5 of 5 | 5 of 5 (unchanged) | P6 RED, P7 RED (the reader's), restored, sha256 equal; P8 GREEN on it (no layout), now held by guarantee 2 |
+
+FOR THE OWNER (in a person's words): on the Guide's Reference part, pointing at a "Look it up in the Compendium" row
+darkens its name only, as on the rebuilt page before the last fix; the line under it keeps its colour. Today's page
+changes no colour on pointing at all: that difference is listed for your veto (the veto table's last row). A browser
+test now clicks each of the eight rows, on a desktop and on a phone, between the name and its line and at the row's
+far right corner, and fails if a click does not open that row's Compendium tab. The page at rest is unchanged to the
+pixel.
+
+## RESUME PLAN (SITE-PAGE GUIDE 6)
+
+Nothing open on the three findings. The e2e file runs in the suite's chromium project (the hook does not run it); a
+successor re-runs it as unit 2 says. If the chair sends a newer join's sha: merge it, gates again, the proof again.
+
+SITE-PAGE GUIDE 6 BUILT b71b86eef
