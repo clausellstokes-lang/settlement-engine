@@ -106,6 +106,17 @@ export function takeGivenBackFor({ ownerId, activeSaveId, townId } = {}) {
   return g.saveId;
 }
 
+/**
+ * Whether the memory is held for THIS town (ENGINE-CURE 13, unit 2b): read by the commit
+ * (settlementPendingEditActions.commitPendingEditsAction), which applies nothing and writes nothing
+ * while it is, so the edits stay staged for the give-back. A boolean only, never the contents.
+ * @param {unknown} townId the id of the town on screen
+ * @returns {boolean}
+ */
+export function evictedSaveHeldFor(townId) {
+  return memory != null && townId != null && String(townId) === memory.townId;
+}
+
 /** For tests and measures only: whether a memory is held (never its contents). */
 export function holdsEvictedSave() {
   return memory != null;

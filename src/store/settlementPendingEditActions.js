@@ -8,6 +8,7 @@
  */
 
 import { revertEdit } from '../domain/pendingEdits.js';
+import { evictedSaveHeldFor } from './evictedSaveMemory.js';
 
 /** @typedef {() => any} StoreGet */
 /** @typedef {(recipe:(state:any) => void) => void} StoreSet */
@@ -136,6 +137,21 @@ export async function commitPendingEditsAction(set, get, selection) {
   // An empty submit has no command identity and remains a transaction no-op.
   if (!scope?.intentIds?.length) {
     return commitPendingEditScope(get, set, selection);
+  }
+  // B3-2 unit 2b (ENGINE-CURE 13): while the eviction's memory is held for the town on screen, a
+  // commit applies nothing and writes nothing. The edits stay staged exactly as they are, so that
+  // after the same account signs in again (the give-back re-owns them to the save) they go through
+  // this same path with its review check; another account's sign-in spends the memory and gets none
+  // of them. Each caller says its own existing sentence for `failed`.
+  if (evictedSaveHeldFor(get().settlement?.id)) {
+    return {
+      ok: false,
+      status: 'failed',
+      reason: 'signed_out',
+      applied: [],
+      failed: scope.intentIds.map((intentId) => ({ intentId, reason: 'signed_out' })),
+      receipts: [],
+    };
   }
   const { runPendingEditCommitCommand } = await import(
     '../application/commands/pendingEditCommitRuntime.js'

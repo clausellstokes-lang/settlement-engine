@@ -1642,3 +1642,94 @@ control listed; the Ledger's "Record it" and "Apply them" clicked; ROW=ledger-ba
 | 1 | the bar's "Commit" (generate page) | REACHABLE signed out by one road: an entry recorded on the DM Screen's Ledger shows in the generate page's bar ("1 unsaved change ... recorded a table event"); its Commit applies it, nothing is written, the reopen drops it, nothing is said. |
 SO the hole stands as ruled (the commit, through both callers), entered only by a Ledger entry. The ruled form of 2b
 covers it unchanged.
+
+## ENGINE-CURE 13: UNIT 2b, THE COMMIT WHILE THE EVICTION'S MEMORY IS HELD. BUILT.
+THE MEASURE, BY EXECUTION, BEFORE THE BUILD (`b3Hole.measure.mjs` ROW=failed: the commit answered as the ruled form
+answers it, nothing applied and the entry left staged, by a stand-in for the store's action; the eviction banner
+rendered beside each page; sent to the chair):
+(i) the generate page's bar prints "Nothing was applied. The changes remain here for review." under the heading "1
+unsaved change", the banner above. TRUE of the state. (ii) The DM Screen's Table Ledger prints "Those entries could not
+be applied. They remain here for review." beside the banner; the entry stays listed. TRUE. (iii) The whole-town
+writer's direct callers while evicted (`applyUserEditAction`, `revertUserEditAction`, `persistActiveSaveEdit`): no
+write; the stored row unchanged byte for byte (no save id held). Also seen: after the same account signs in and the
+Library reopens, the still-staged entry is re-owned to the save's key.
+(i) and (ii) hold: NO NEW SENTENCE IS WRITTEN.
+THE BUILD (two files under `src/`): `src/store/evictedSaveMemory.js` gains `evictedSaveHeldFor(townId)`, a boolean
+only (memory only, nothing stored). `src/store/settlementPendingEditActions.js` `commitPendingEditsAction`: after its
+owner check and its empty check (an empty commit stays a no-op as today), while the memory is held for the town on
+screen it answers `failed` (reason `signed_out`, nothing applied, every selected intent listed as failed, no receipt)
+and changes nothing: the intents stay staged exactly as they were, so the give-back re-owns them to the save and they go
+through the existing commit path with its review check. No new write call; no change on the server; nothing stored.
+THE GUARANTEE THIS UNIT ADDS: while the eviction's memory is held for the town on screen, a commit applies nothing and
+writes nothing; the edits stay staged and the caller says so in its existing sentence; after the same account signs in
+again they commit to the save's own row, once; another account's sign-in gets none of them into the first account's
+save and writes nothing, not one call; a town the memory does not name commits as today.
+ARMS, `tests/ui/evictedSaveCommitHeld.test.jsx` (new; the real Library, generate page and DM Screen routed over the
+real store; red first on cdd10722, the first four red, the last two green there and held by plants):
+1. "THE HOLE: an edit committed while signed out is, after the same account signs in again and the Library reopens the
+save, in the save or said" (red on the tip: in neither).
+2. "the bar's Commit while signed out applies nothing and writes nothing: the edit stays staged, the town on screen is
+unchanged by it, and the bar says so".
+3. "the Table Ledger's entry recorded and applied while signed out: applied to nothing, written nowhere, kept listed,
+and the Ledger says so" (staged by the Ledger's own controls).
+4. "after the give-back on the Library road the same edit commits to the save's own row, once" (one row, no insert,
+the first account's; a second commit applies and writes nothing).
+5. "ANOTHER account signs in instead: none of the edit reaches the first account's save, and nothing is written, not
+one call". One clause of the chair's wording of this arm is with the chair by message.
+6. "a town the memory does not name commits as today: an unsaved town with no memory, and an unsaved town while the
+memory names another".
+Each arm renames to its own name: the commit's journal is in memory for the page's life and keyed by the command's
+content, so one name in two arms would be answered from the journal in the second (found while writing the arms).
+PLANTS, `tools/plants-ec13.mjs` (each restored to the byte, checked by hash):
+| Plant | Fault | Arms red |
+|---|---|---|
+| E-62 | the guard removed | 1, 2, 3, 4 |
+| E-63 | the guard reads any held memory, whatever town is on screen | 6 |
+| E-64 | the guard applies nothing but drops the staged edits | 1, 2, 3, 4 |
+| E-65 | the guard answers `applied` (the callers say nothing) | 2, 3 |
+| E-66 | the give-back ignores the account | 5 |
+
+## ENGINE-CURE 13: CLOSE
+### For the reader seat: the lane's units, whole
+| Unit | Commit | Guarantee | Arms, by file | Plants |
+|---|---|---|---|---|
+| A | 1050feee45 (ENGINE-CURE 3 parts 1 and 4: 4988fdcd6, 37afa8169) | every failure of a section re-roll through the service is said, and nothing is written | `tests/lib/engineRemoteRegenSectionSaid.test.js`, `tests/lib/engineRemoteRegenSection.test.js` | E-20 to E-29 |
+| B1 | 6135766f3a | a refusal marked as a superseded session hands the page to the eviction banner | `tests/lib/engineSessionSuperseded.test.js`, `tests/ui/homeHeroEngineRefusal.test.jsx` | `plants-ec5.mjs` |
+| B2 | d412ecb23f | a refusal marked as an inactive account says so on the forge and each re-roll | `tests/lib/engineAccountInactive.test.js` | E-34 to E-36 |
+| B3-1 | a038129a85 | the eviction banner says one sentence in every state and reads nothing but the eviction flag | `tests/ui/sessionEvictedBannerOneSentence.test.jsx` | E-37 to E-39 |
+| B3-2 cases 1 to 3 | 67ab82713, adcec558e | the same account signing in again in the tab gets the saved town's save back, and every staged edit reaches it or is said | `tests/store/evictedSaveGiveBack.test.js` | E-40 to E-48 (`plants-ec9.mjs`) |
+| B3-2 unit 1 | 434be8e4a | the same, with the Library mounted across the sign-in; the save is reopened from its stored row | `tests/ui/evictedSaveLibraryAcross.test.jsx` | E-49 to E-59 (`plants-ec10.mjs`) |
+| B3-2 unit 1b | ce0d008ed (measure only) | ruled (i) at 23:54 UTC 2026-12-08: off the Library the road stays as cases 1 to 3 built it | ENGINE-CURE 9's arms | none |
+| B3-2 unit 3 | ce0d008ed | a write queued in the outbox at the eviction never leaves under another account; the same account's return sends it to the save's row once | `tests/store/evictedSaveOutboxOwner.test.js` | E-60 (`plants-ec11.mjs`; E-61 tried, red nothing) |
+| B3-2 unit 2a | cdd10722a (ENGINE-CURE 12), d04624612 (this seat) | measure only: the commit is the one change a signed-out person can reach that the reopen dropped unsaid; it is entered only by a Table Ledger entry | none (`tools/b3Hole.measure.mjs`) | none |
+| B3-2 unit 2b (case 4) | the commit carrying this line | a commit while the eviction's memory is held for the town on screen applies and writes nothing; the edits stay staged and are said; the same account's return commits them to the save's row once | `tests/ui/evictedSaveCommitHeld.test.jsx` | E-62 to E-66 (`plants-ec13.mjs`) |
+| B3-2 unit 2c | none | closed by the table (no reachable non-commit row) | none | none |
+| C | 640430d22f | a caller with no account is counted once, an IPv6 caller by its network | `tests/build/engineGenerateCallerBucket.test.js`; the `rate:` arms of `supabase/functions/engine-generate/index.test.ts` | `plants-ec4.mjs` |
+| D | a13fed4da9 | the function's header names everything the function keeps or prints | none | none |
+| merge | 454a365ce1 | the release candidate be48e037e3 merged; every arm and plant re-run | as above | E-20 to E-36 |
+TESTS WHOSE TEXT WAS EDITED: ENGINE-CURE 13 edited none (one new file, `tests/ui/evictedSaveCommitHeld.test.jsx`). The
+lane's earlier edits stand word for word in their seats' sections.
+
+### For the owner: old beside new
+| What | Old | New |
+|---|---|---|
+| An edit committed while signed out (after another device signed in), then the same account signs in again here | "An edit made and committed while signed out is written to its save only at the next edit after signing in again." On the Library road it was not written at all: the reopen dropped it, and nothing said so. | The edit is not applied while signed out; it stays on the page as an unsaved change; after signing in again here with the same account it is saved to the same save at the next commit, on every road (the Library reopens the save from its stored row and the edit is still listed there). |
+| A sentence a person now meets where they met none: the generate page, the bar's "Commit" pressed while signed out | nothing was said (the edit was applied on screen and later lost) | "Nothing was applied. The changes remain here for review." (the bar's existing sentence), under "1 unsaved change", with the sign-out banner above |
+| The same: the DM Screen, the Table Ledger's "Apply them" pressed while signed out | nothing was said | "Those entries could not be applied. They remain here for review." (the Ledger's existing sentence), beside the sign-out banner |
+THE FACTS FOR THE OWNER (standing, from ENGINE-CURE 9 to 12): (a) the last device to save wins: the page's commit
+writes its whole town with no revision check, so a change another device of the same account made to that save while
+this page was open or signed out is replaced, unsaid, the next time this page saves, on every road but the Library's own
+reopen (which re-reads the stored row); (b) the two pages where the give-back keeps the town on screen are the generate
+page and the DM Screen ("Signed out because you signed in on another device, then signed in again here on the generate
+page or the DM screen: your town and every change you made on this page are kept and saved to the same save. If you
+changed that save on the other device in the meantime, those changes are replaced by this page's town the next time you
+save here, and nothing tells you."). No new sentence is written by this seat.
+
+### The lane's gates, by name
+Run at this push: the 30 test files that touch the commit action, the eviction's memory or the pending-edit facade,
+`tests/architecture/surveyorCommandBoundary.test.js`, `tests/build/pendingEditProseLazy.test.js`, `tests/components/dossierMobileGate.test.jsx`, `tests/components/pendingChangesBarRefusal.test.jsx`, `tests/components/pendingChangesBarScope.test.jsx`, `tests/components/pendingEditSingleRevert.test.jsx`, `tests/components/settlementWorkbenchMount.test.jsx`, `tests/components/tableLedgerClerkUnloaded.test.jsx`, `tests/components/tableLedgerClerkWithheld.test.jsx`, `tests/components/tableLedgerPanel.test.jsx`, `tests/components/versionsTabPitchHonesty.test.js`, `tests/domain/pendingEdits.test.js`, `tests/store/advertisedUndoArming.walker.test.js`, `tests/store/aiCopyRenamesInOrder.test.js`, `tests/store/commitPendingEditsTotality.walker.test.js`, `tests/store/editActionPersist.test.js`, `tests/store/editProseQueueSpine.test.js`, `tests/store/evictedSaveGiveBack.test.js`, `tests/store/evictedSaveOutboxOwner.test.js`, `tests/store/factionRenameConvergence.test.js`, `tests/store/npcOpsCovenant.test.js`, `tests/store/pendingEditTransaction.test.js`, `tests/store/pendingEditsQueueReset.test.js`, `tests/store/personRenameGuardWide.test.js`, `tests/store/powerRenameQueueSentence.test.jsx`, `tests/store/tableEventCommit.test.js`, `tests/store/townRenameCascade.test.js`, `tests/store/versionHistory.test.js`, `tests/ui/evictedSaveCommitHeld.test.jsx`, `tests/ui/evictedSaveLibraryAcross.test.jsx`, and `tests/store/outboxOwnerScope.test.js` (31 files: 30 passed, 1 skipped; 288 tests passed, 4 skipped);
+eslint on the two changed source files, the new arm file and the two tools (clean); `npm run typecheck:ratchet` (167,
+ceiling 167); `tools/plants-ec13.mjs` (E-62 to E-66, each red, each restored); the push hook's three gates.
+`moduleScopeCwdRatchet` A4 is the joiner's, named for the joiner. A reader seat reads the lane before it joins.
+
+`ENGINE-CURE 13 BUILT` (the commit that carries this line; its sha in the report).
