@@ -1,7 +1,7 @@
 // Pictures of Create Advanced at a desk (SITE-PAGE CREATE I, 2026-12-09): shootAdvanced.mjs (G's) with one change for
-// the whole page: every element the browser lays as position fixed (the pinned footer, the header, the scroll buttons)
-// is hidden for the long capture alone, so the footer is not painted in the middle of the page at the first screen's
-// height. The first screen is taken as a visitor sees it, fixed layer and all. node shootAdvancedWhole.mjs <work> <out> <label>
+// the whole page: for the long capture the window is made as tall as the page, so the pinned footer is painted at the
+// page's end, where a visitor scrolling to the bottom sees it, never in the middle at the first screen's height. The
+// first screen is taken as a visitor sees it. node shootAdvancedWhole.mjs <work> <out> <label>
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync, mkdirSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
@@ -37,8 +37,11 @@ for (const w of [1440]) {
   await PP.loadEverything(page); await PP.settle(page); await PP.bringToRest(page); await PP.settle(page);
   await page.evaluate(() => window.scrollTo(0, 0)); await PP.settle(page);
   await page.screenshot({ path: join(out, `${label}-${w}-first-screen.jpg`), type: 'jpeg', quality: 70, animations: 'disabled', caret: 'hide' });
-  await page.evaluate(() => { for (const el of document.querySelectorAll('body *')) if (getComputedStyle(el).position === 'fixed') el.style.setProperty('visibility', 'hidden', 'important'); });
-  await PP.settle(page);
+  const tall = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+  await page.setViewportSize({ width: w, height: tall }); await PP.settle(page);
+  await page.evaluate(() => window.scrollTo(0, 0)); await PP.settle(page);
+  const tall2 = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+  console.log(label, 'page height', tall, 'then', tall2);
   await page.screenshot({ path: join(out, `${label}-${w}-whole-page.jpg`), type: 'jpeg', quality: 70, fullPage: true, animations: 'disabled', caret: 'hide' });
   console.log(label, w, 'taken');
   await ctx.close();

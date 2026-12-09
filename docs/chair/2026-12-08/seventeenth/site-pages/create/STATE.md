@@ -1111,7 +1111,7 @@ behind origin; fast-forwarded to the expected tip; tree clean; `npm ci` in the f
 ### THE PLAN, UNIT BY UNIT
 1. "Designer mode" on the form (the chair's added unit, H's last section, whole): BUILT e595f2a03; pictures 303794cb9.
 2. Section (e), the three panels inside the folds, a panel a commit: Trade Dynamics (with the strip the three share)
-   BUILT (the commit after 303794cb9); Available Services and Institutions NOT BUILT (see the RESUME PLAN).
+   BUILT b64a50b63; Available Services and Institutions NOT BUILT (see the RESUME PLAN).
 3. Section (f), Place in Region and the closeout ("Your settings"): after (e).
 
 ### UNIT 1, "DESIGNER MODE" ON THE FORM: BUILT (this commit)
@@ -1240,4 +1240,16 @@ THE REQUEST ARMS AFTER (e) TRADE (`CREATE_ADVANCED_REQUESTS=1`, both tiers, on t
    stay exactly; no selling pin loosened.
 3. Pictures: `pictures-i-designer/` (unit 1) and `pictures-i-close/` (this close), with G's and H's, to be removed in a
    commit of their own before the lane's close. The whole-page picture is taken by `tools/shootAdvancedWhole.mjs`,
-   which hides the fixed layer for the long capture only.
+   which makes the window as tall as the page for the long capture (hiding elements laid as position fixed did not
+   catch the footer, which is not so laid; the first version of the tool, in b64a50b63, did that and is replaced).
+
+### THE CLOSE OF I (2026-12-09 about 04:33 UTC)
+Built: unit 1 "Designer mode" e595f2a03 (pictures 303794cb9); (e) panel 1, Trade Dynamics with the strip the three panels
+share, b64a50b63; closing pictures 0d15d8dc3 (`pictures-i-close/`: Advanced at 1440, today 934b5fc4d beside rebuilt
+b64a50b63, first screen and whole page, the footer at the page's end). Each arm red first and green after, each with a
+plant, as each section says. The census moved on the crumb's name alone ("Create, change mode" > "Back to Create", 6
+lines, unit 1); nothing at (e). The request arms equal both tiers after unit 1 and after (e) Trade. Counts:
+rawColorLiteral `BUDGET` 1185 > 1168. Listed for the owner, never re-recorded: the phone census walk 1983 > 1970. This
+seat's context would not carry the next panel (Services), so it stops at a panel's boundary.
+
+SITE-PAGE CREATE STOP (I, e: Trade built; Services and Institutions next, then f)
