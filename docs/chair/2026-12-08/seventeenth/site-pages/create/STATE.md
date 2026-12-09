@@ -1359,3 +1359,36 @@ the chair before it is started (the phone has no folds; point (4) has no edge of
 changed; no count moved; no census row, request or picture of record moved.
 
 SITE-PAGE CREATE STOP (J, before the one-search unit: Trade pictured open; the strip measured)
+
+## SITE-PAGE CREATE K (the owner's search: one search for "Institutions, services and trade"; 2026-12-09 from 05:05 UTC)
+Started on `git rev-parse HEAD` = bd77e93d03d2ddd6f86ca02b09c07690b666cf86 (the local branch stood at 0ff5b9aa5, behind
+origin; fast-forwarded to the expected tip; `npm ci` in the fresh container). The unit and its seven points are the
+chair's message to this seat (2026-12-09 about 05:00 UTC), under the owner's word of about 04:46 UTC.
+
+### STEP A, THE MEASURE ON TODAY'S TREE (934b5fc4d), PUSHED BEFORE ANY CHANGE TO THE PRODUCT
+Tool: `tools/sectionSearchMeasure.jsx` with `tools/sectionSearchMeasure.sh <tree> <out.json>` (a proof tool; its name
+matches no test pattern, the script copies it into the tree's `tools/` for one vitest run and takes it out). On today's
+tree, in a detached worktree, at the size "town": each panel rendered alone, the text typed into THAT PANEL'S OWN box,
+Expand All pressed (Institutions: Collapse All then Expand All, since its Expand All acts on the edge only), the rows
+read by name (Institutions: each card's name; Services: each group's name from its "<name> services, expand" spoken
+name, and the service rows under the open groups; Trade: each good's name, once, the export and import lists showing the
+same goods); then Force All (the bag's keys written), the "Forced (n)" pill pressed and the rows read again, Reset, Exclude
+All, Reset. THE PIN: `tests/fixtures/sectionSearchBase.json` (made by the tool, never by hand; sha256 0d360585...).
+| text (why) | Institutions rows | Services groups (service rows) | Trade goods |
+|---|---|---|---|
+| (none) | 282 | 265 (874) | 16 |
+| guild (all three) | 28 | 23 (92) | 2 |
+| grain (two: Institutions, Services) | 8 | 9 (22) | 0 |
+| Temple (one: Services) | 0 | 3 (11) | 0 |
+| zzqx (none) | 0 | 0 (0) | 0 |
+| GUILD (capitals: equal to guild) | 28 | 23 (92) | 2 |
+| harvest (a description only: no row's name holds it) | 2 | 6 (17) | 0 |
+| manufactured (a category word of Trade's) | 0 | 2 (9) | 11 |
+| Blacksmith (an institution's name; Services by its key) | 2 | 2 (10) | 0 |
+THE BULK BUTTONS WITH A TEXT STANDING (measured, every text above): Force All and Exclude All write EVERY key of the
+panel whatever the text (Institutions 232, Services 874, Trade 16 at "town"); Reset empties the bag. The text narrows
+only the rows shown, Services' Expand All (it opens the groups the text and the pill leave, the "service rows" column),
+and the pills (the "Forced (n)" pill with all forced shows exactly the rows the text leaves: Institutions 24 of 28 for
+"guild", 4 of 8 for "grain", 1 of 2 for "harvest", the rest equal; the pill's figure counts the whole bag, not the
+text). So the one search keeps all of this by passing the text into each panel in place of its own box, its own code
+unchanged (ruling (d)).
