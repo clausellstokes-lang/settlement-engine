@@ -1576,3 +1576,28 @@ NEITHER (a) NOR (b) IS OVER THE LINE ON ANY READING. In this container the start
 THE POOL ON READING (iii), the paired differences of 5abdfd2a6 against ea155aa2a: this sitting's twenty (0, -0.33, -0.33, 0.33, -0.33, 0, 0.67, 0, 0, -0.67, 0, 0.33, 0.67, 0, -0.33, 0, 0.67, 0, 0, 0): mean 0.033, twice the standard error 0.160; LANDING 7's ten (0, 0, 1.00, 0.67, 0.33, 0, -0.33, 0.33, 0.67, 0.67): mean 0.334, twice the standard error 0.263; the thirty pooled: mean 0.134, twice the standard error 0.145: WITHIN. (The pool joins two containers of different regimes; it is said with that, and the twenty here stand alone within.)
 
 THE ROW'S WORD ON READING (iii): NOT REPRODUCED. A build beside itself, the join beside the base, the tip beside the join, and the tip beside the base at twenty runs are each within the line in this container; LANDING 7's sitting stands in the record, its difference not seen again here, and the thirty pooled within.
+
+### UNIT 3, THE CLUSTER AT FRAMES 189 TO 233 (a measure only; reading (ii) is within the line by the rule)
+
+THE TOOL: `tools/clusterTrace.mjs` (added by this seat): scrollPasses.mjs's stepping unchanged (CPU four times slower, 30 px a frame, video refused), one run of three passes a build; the sections whose box meets the screen at those frames; a devtools trace with a mark at frame 189 and at frame 234 of each pass, the renderer main thread's time inside the marks by event name and by handler; and the frame of each refused video request. Taken twice a build (between 03:32 and 03:38 UTC); the figures below are the second take, the first agreeing on the sections.
+
+THE SCROLL: frames 189 to 233 are scroll 5,670 to 6,990 px, the screen's foot to 7,890 px.
+
+| | 5abdfd2a6 (tip) | ea155aa2a (base) |
+|---|---|---|
+| The section on the screen | THE REALM CARTOGRAPHER (`section#realm`, `sf-landing-scene-cream`), top 6,062, 1,263 tall; its heading `#sf-realm-title` 117 px tall (the heading's two sentences each on its own line, step 7) | the same section, top 5,972, 1,249 tall; its heading 78 px tall (one line) |
+| The film's leg behind it (the frame its file is asked for, passes 1, 2, 3) | leg 6, city to metropolis, asked ONCE at frame 187 of each pass, no request after it in the pass | leg 6 asked at frames 184, 184, 185 AND AGAIN at frame 255 of each pass (the base's double fetch, ruling 1's cause) |
+| Main-thread ms in the window, three passes | scroll events 125.2, React 65.5, the tool's step 37.0, LandingBelowFold handler `m` 23.8, index `I` 18.4; Paint 138.7, Layerize 131.5, Commit 69.5 | scroll events 107.1, React 58.2 + 28.9, the tool's step 41.7, LandingBelowFold `m` 17.1, index `I` 16.4; Paint 125.2, Layerize 118.7, Commit 62.0 |
+| Window ms a pass; drops in it | 749, 768, 749; 0, 1, 0 | 751, 749, 751; 0, 0, 0 |
+
+WHAT THIS SHOWS, NOT A CAUSE: the window is the Realm section on both builds, 90 px lower on the tip (the hero and sections above it grew by the lane's steps); the tip draws there what the lane changed in the Realm (its heading on two lines, the derived line and the micro line at 14 px, the second paragraph cut). THE WINDOW OPENS TWO FRAMES AFTER THE FILM TURNS TO ITS LAST LEG (frame 187 on the tip): on the tip that leg's element is the cure's (ruling 1: the leg window's own element, `keepNextLeg`, an opacity change of 0.12 s), on the base the old pair. In one traced run the window's main-thread time is near equal (the tip some 10 per cent more in scroll handlers, paint and layerize), and the drops in it are rare in this regime (27 in twenty runs of the tip, 2 of the base, unit 2(c)). Naming it would take the film's cure away (the tip with `JourneyFilm.jsx` and `WelcomeJourneyBackdrop.jsx` at J's text, beside the tip, twenty runs, reading (ii) and the 189 to 233 count) and, apart, the Realm's changes; the chair rules on whether that unit is owed, reading (ii) being within the line by the rule.
+
+### THE ROW'S WORD: NOT REPRODUCED
+
+Reading (iii), the start of a pass on the landing at 1440: NOT REPRODUCED in this container, with the figures above (units 1, 2(a), 2(b), 2(c) each within; the thirty paired differences pooled with LANDING 7's ten: mean 0.134, twice the standard error 0.145, within). LANDING 7's sitting stays in the record beside these. It is no lane's finding; nothing moves to another lane. Reading (ii): within by the rule in every sitting; by the paired differences of 2(c) 1.25 against 1.222, over by a hair; its cluster at frames 189 to 233 is the tip's in both containers (unit 3).
+
+### RESUME PLAN (a successor starts here)
+
+Built and pushed: this seat changed no product file; STATE units 1, 2, 3 and three tools (`sitting.sh`, `readSitting.py`, `clusterTrace.mjs`). OPEN, in order: (1) THE CHAIR'S WORD on the row (NOT REPRODUCED) and on whether unit 3's taking away (the film's cure, then the Realm's changes) is owed for reading (ii). (2) The lane's close when the ground allows: merge the join (`lane/fourth-join-2026-12-06`, its tip at this seat cdd43784b; the lane holds 36da4bddd) by COMMON-REBUILD point 11, the recipe's step 9 on the merge (keep every lane's entries in the shared lists, run the generator and its check again); the gates of START's GATES (T-2) by name through `sh scripts/gate-tail.sh` to files; the proof tool and the scroll proof again on the merge (ten runs turn about, the three readings, a sitting of a build beside itself first if the container's regime is new); then `SITE-PAGE LANDING BUILT <sha>`. Scratch (never committed, gone with this container): worktrees `/home/user/w-base`, `/home/user/w-J`, `/home/user/w-tip`; builds `/home/user/builds`; sittings `/home/user/proof` (u1, u2a, u2b, u2c .jsonl; u3b-*.json).
+
+SITE-PAGE LANDING 8 STOP <waits for the ground> NOT REPRODUCED
