@@ -11,7 +11,7 @@ Base 36da4bddd50fa3510a248b78cf6b2f819630c07f. Cures: P41 afe49603d, P41b 8a4bfb
 | P41 | PD STANDS | read in the browser, no simulation: R1 below |
 | P41b | PD STANDS UNDER A SIMULATED KEYBOARD | the owner's look settles it (R2's three things) |
 | P43 | PD STANDS UNDER A SIMULATED KEYBOARD | the owner's look settles it (R2's three things) |
-| P44 | to come with R4 (R1's figures below hold) | |
+| P44 | PD STANDS | R1 and R4 |
 | P42 | PD AMEND | at rest the tab covers the "Back" of the 11 compendium section pages at all three phones: a tap on "Back" opens the chat (R3) |
 
 ## METHOD
@@ -94,4 +94,32 @@ A MADE SETTLEMENT OPEN (`PD_MADE=1`, `out/census-made.jsonl`: /create, "Forge a 
 
 `PD AMEND`. What stands: on a phone held upright the tab shows "Ask the Surveyor" inside its own 116.5 by 44 box at opacity 1 (R1), it is never the empty box at rest, and it is not drawn while the first-open chat is up (visibility hidden, its centre the page's). What must change, as a guarantee: AT REST, ON A PHONE, THE TAB'S BOX MEETS NO CONTROL'S BOX ON ANY PAGE A PERSON CAN REACH, THE COMPENDIUM'S ELEVEN SECTION PAGES INCLUDED: THEIR "BACK" TAKES ITS OWN TAP AND GOES BACK, AND SO DOES A MADE SETTLEMENT'S "BACK", AT 360x640, 390x844 AND 430x932. As built, a tap on "Back" in any compendium section, or on a made settlement's "Back", opens the chat instead.
 
-STATE: R1, R2 and R3 read; R4 to R8 next.
+## R4. P44, CLOSING BY TOUCH (from R1's run, `out/r1.jsonl` rows `p44`)
+
+At 390x844, 430x932 and 360x640 at the tip: the first-open chat draws one `Close the Surveyor`, 44 by 44, after the send arrow (send at x 217, close at x 267, the same row; in the DOM, send then close). Its spoken name is its accessible label, "Close the Surveyor", role button (read from the element's `aria-label`, the name the browser gives it; not heard through a screen reader). "half a thought" typed, the close tapped: no chat remains; FOCUS GOES TO THE TAB ("Ask the Surveyor"), which is drawn again; a touch tap where the sheet stood is taken by the page (the click's target `img`, `article`, `div` of the page, never the door) and opens nothing; the tab tapped again opens the chat with "half a thought" in the box. At 1440x900 the first-open chat draws no close at base or tip (0), and `tests/components/surveyorDoor.test.jsx` "one composer and nothing else" holds the desk's first open to no button at all. At the base no phone draws a close (0).
+
+WORD FOR P44: `PD STANDS`.
+
+## R5. THE RE-CAST ARM
+
+`tests/components/surveyorDoor.test.jsx`, "on mobile Return inserts a newline and the ONE send glyph in the composer sends". BEFORE: `expect(within(chat()).getAllByRole('button').map(aria-label)).toEqual(['Send'])`: in the phone's first-open chat there is exactly one button and it is Send. AFTER: `.toEqual(['Send', 'Close the Surveyor'])`: exactly two buttons, Send then Close the Surveyor, in that order. STILL HELD: exactly one send control (an exact array admits no second "Send", and the arm's `screen.getByRole('button', { name: 'Send' })` throws on two); that the close comes after the send (DOM order). NO LONGER HELD: "the send is the only button", which the ruling replaced by "send and close are the only buttons". Not held by this arm, and not before either: what the close does (the e2e P44 case holds it, at 390x844 only). Nothing the old arm held about the send is lost.
+
+## R6, R7, R8: WHAT IS READ AND WHAT IS NOT
+
+R6, THE PLANTS: NOT READ (my context's line). Prepared and not run: `tools/pd-plants.sh` with a list of ten plants, the fault and one neighbour for each cure, each found exactly once in the tip's file (the list's forms are held back from this public file by rule 13 and kept in the seat's scratchpad) and `tools/pd-plant-check.cjs`; it plants in a scratch copy of the tip, reads my check and the builders' case, takes the plant out and prints the file's sha256 beside the tip blob's. To resume: `sh tools/pd-plants.sh <scratch> <repo> 481525cfe10e606b37cdf1bab1e645a86c15b345` with base and tip served as in METHOD. No plant was made by this seat; no file of any tree was changed.
+
+R7, THE DESK: PARTLY READ. At 1440x900 (R1's run) base and tip read equal: the tab at rest 0,434,44,32, its label at opacity 0 at 43,442.5; the first-open composer 12,409,320,82 with one textbox and no button; typed, 12,421,320,58. In my run a send by Enter did not grow a log within 10 s at either tree, so the grown log at the desk is NOT READ, nor the tab's hover, keyboard focus, tucked and beside-the-log drawings (`tools/pd-desk.cjs` prepared, not run). The lane's own desk proof script is NOT IN THE REPOSITORY (the STATE names "the proof tool, a Playwright script over two builds"; no such file is in the diff), so its desk hold cannot be re-run from the tree: a finding of method, for the chair. THE DIFF base..tip, every file (17): `e2e/phone-horizontal-overflow.spec.js` (+310, five cases in their own describes), `src/components/surveyor/SurveyorDoor.jsx` (+3 -1), `src/components/surveyor/SurveyorTextIntentShell.jsx` (+5), `src/index.css` (+20), `src/styles/surveyorChat.css` (+16 -3), `tests/components/surveyorDoor.test.jsx` (one arm), `tests/lint/bottomAnchoredChrome.walker.test.js` (doc comment only), and under `docs/chair/2026-12-08/seventeenth/site-defects-e/` the STATE and nine pictures. `src/index.css` is the global sheet: its 20 new lines are all under `.sf-door-tab.sf-door-tab--phone` selectors, and `sf-door-tab` is used by `SurveyorDoor.jsx` alone (search of `src/`). Nothing outside the chat's own files and styles, its tests and the lane's record.
+
+R8, THE COUNTS: NOT READ (the phone census file `e2e/phone-horizontal-overflow.spec.js` whole and the lane's 22 vitest files, on base and tip). To resume: the 22 files are the lane STATE's gate lists (P42's 21 and `tests/components/postGenCoach.test.jsx`); run each tree's list by name through `sh scripts/gate-tail.sh npx vitest run <files>`, and the spec through the scratch config. My own counts are above: R1 70 readings; R3 480 page readings and 60,408 scroll positions; the made settlement 6; the probes 6, 6, 2, 2.
+
+## THE WORDS (2026-12-09)
+
+| cure | word |
+|---|---|
+| P41 | PD STANDS |
+| P41b | PD STANDS, under a simulated keyboard only: the owner's look settles it |
+| P43 | PD STANDS, under a simulated keyboard only: the owner's look settles it |
+| P44 | PD STANDS |
+| P42 | PD AMEND: at rest on a phone the tab meets no control on any page a person can reach, the compendium's section pages and a made settlement included; their "Back" takes its own tap |
+
+THE WHOLE READ: `PD AMEND` (P42). Read: R1 to R5, R7 in part. NOT READ: R6, R7's grown log and the tab's hover, focus and tucked drawings at the desk, R8.
