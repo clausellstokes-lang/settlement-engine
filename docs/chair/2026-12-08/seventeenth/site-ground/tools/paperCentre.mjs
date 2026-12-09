@@ -24,7 +24,8 @@
 // No page is changed but the in-page scratch variant for the alpha; nothing is clicked.
 //
 // node paperCentre.mjs --base <url> --routes /terms,/signin [--views 1440x900,1440x1400,800x900,390x844] [--json <f>]
-import { writeFileSync } from 'node:fs';
+//   [--css <file>]  (a scratch variant of the ground injected in the page only, before the measure)
+import { writeFileSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium, args } from './lib/open.mjs';
 const require = createRequire(import.meta.url);
@@ -85,6 +86,8 @@ export async function measure(browser, base, route, w, h) {
   await p.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 45000 });
   try { await p.waitForSelector('[data-sf-route-loading]', { state: 'detached', timeout: 15000 }); } catch { /* none */ }
   await p.evaluate(async () => { await document.fonts.ready; });
+  // --css <file>: a scratch variant of the ground, in the page only (unit 2a's candidates)
+  if (a.css) { await p.addStyleTag({ content: readFileSync(a.css, 'utf8') }); }
   await p.waitForTimeout(400);
   const g = await p.evaluate(readGeometry);
   await p.evaluate(scratchAlpha);

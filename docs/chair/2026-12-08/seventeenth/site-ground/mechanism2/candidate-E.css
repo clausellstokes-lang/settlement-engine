@@ -1,0 +1,10 @@
+/* SCRATCH ONLY (SITE-GROUND 11 unit 2a, candidate E): main end-aligns its content; the sheet's root takes a floor and
+   centres its own content in it; the floor is the room less the sheet's own asymmetry K (foot room less head room). */
+@media (min-width: 640px) {
+  .page-wash main#main-content { align-content: end;
+    --wash-k: calc(var(--wash-db) + var(--wash-fband) + var(--space-9) - var(--wash-band) - var(--wash-dt) - var(--space-8)); }
+  .page-wash main#main-content > .sg { min-height: calc(100vh - var(--sf-header-h, 0px) - var(--wash-k)); align-content: center; }
+}
+@media (min-width: 1024px) {
+  .page-wash main#main-content > .sg { min-height: calc(100vh - var(--sf-header-h, 0px) + 51px - var(--wash-k)); }
+}

@@ -1721,3 +1721,80 @@ FOR THE OWNER'S SIGNING (point 8; nothing built): to stand the visible paper on 
 would have to move: sign-in (shape +21 px at 1440), first-hundred (+13), terms and roadmap (box +8.5 and +8, shape +6),
 privacy (box -9.5, shape -5.5), about (-3.5). That is a new seed or new side bands for each, re-generated and re-pinned
 in `tests/build/washOutlines.test.js`: the owner's word, not this lane's.
+
+UNIT 1 PUSHED 5c8e525df (the hook's three gates passed).
+
+### UNIT 2a: THE MECHANISM, MEASURED (2026-12-09 03:28 to 03:35 UTC; no product file changed; rows `mechanism2/`)
+
+THE FINDING, BEFORE ANY CANDIDATE: the guarantee asks two things that no layout without script can give at once for
+EVERY page. Call K the sheet's own asymmetry: the room from the last line to the foot of the sheet's root (`.sg`: the
+sheet's foot padding, the wash's foot band and room, the page's own trailing room) less the room from its head to the
+first line (the head band under the header strip, the sheet's head padding). Here K is 120 to 170 px. For the lines to
+stand in the middle of the room R between the header and the footer, the sheet's root must start (R - h + K) / 2 down,
+h its height. At h = R (the page just reaches the footer) that is K / 2, 60 to 85 px; at h = R the guarantee calls the
+page LONG and wants it moved 0. CSS layout (block, flex and grid alignment, min-height, the anchor) is continuous in the
+content's height, so between "just short" and "just long" it cannot jump 60 to 85 px. Pages whose root falls within K of
+the room cannot meet "to 2 px"; pages shorter than that can, if K is known to the sheet.
+
+CANDIDATE E (measured in the page, `mechanism2/candidate-E.css`, the tool's new `--css`): at a desk `main` aligns its
+content to its end (`align-content: end`, block flow kept, no grid, no flex: a second child's margins resolve as today),
+and the sheet's root takes a floor, the room less K, centring its own content in it (`align-content: center`); K from
+the tokens (the foot band, its room and the sheet's foot padding, less the head's). At 1024 and wider the floor adds the
+pinned footer's 51 px (main runs under it).
+| view | LONG pages (every washed page that reaches the footer) | SHORT pages: room above the first line / below the last, base -> E |
+| --- | --- | --- |
+| 1440x900 | terms, privacy, first-hundred, about, roadmap, guide, signin, register: 0 moved, the document's height equal | Reset 91/337 -> 175/253 (78 apart: the in-between band); New password 91/392 -> 217/265 (48); Verify and Confirmed 91/525 -> 284/331 (47) |
+| 1440x1400 | terms, privacy, about, roadmap, guide: 0 moved, equal | First hundred 118/583 -> 342/358 (16); Sign in 91/519 -> 282/329 (47); Register 91/735 -> 390/437 (47); Reset -> 440/487 (47); New password -> 467/515 (48); Verify and Confirmed -> 534/581 (47) |
+| 800x900 | the eight long pages: 0 moved, equal | Reset 91/388 -> 175/304 (in-between); New password 91/443 -> 229/305 (in-between); Verify and Confirmed 91/576 -> 310/357 (47) |
+READ: the long-page line HOLDS (0 moved, the document equal, on every long row). The short-page line FAILS: the lines
+come down to near the middle but stand 47 px high on every sign-in page (16 on First hundred): the sheet's K from the
+tokens is not the page's K, because the page's own trailing room under its last line (an empty line kept for a
+message, a paragraph's own margin) is the page's and differs page by page (unit 1's roomB, 112 to 224 on the sign-in
+family). And Reset at 1440x900, Reset and New password at 800x900 sit in the in-between band (the root within K of the
+room), where E puts the lines low.
+THE PAINTING EQUALITY (above the head, below the foot) was not reached: the paper's head is free (it is absolute and can
+be set from an anchor on the sheet, `.sg-sheet`, its foot likewise, the long page equal by construction), but it is
+balanced about the lines only once the lines are; not built.
+
+UNIT 2: STOP, by the prompt's rule ("unless it fails a line of the guarantee: then STOP with the table"). The table is
+above. Nothing of unit 2 is built; no picture was taken.
+
+### SITE-GROUND 11: CLOSE
+
+`SITE-GROUND 11 STOP unit 2`. UNIT 1 BUILT AND PUSHED (5c8e525df): the measure, the tool `paperCentre.mjs`. UNIT 2:
+STOP (above). UNITS 3 AND 4: NOT STARTED, this seat's context would not carry them after unit 2a. No product file is
+changed by this seat.
+
+FOR THE OWNER, IN A PERSON'S WORDS: nothing a visitor sees has changed. What was learned: (1) a short page can be brought
+down to near the middle of the window by the stylesheet alone without moving any long page, but not to the pixel: the
+pages carry their own empty room under their last line, different on each, and a page that nearly fills the window
+cannot be centred without a jump the stylesheet cannot make. (2) The paper's torn edge is not even side to side: its
+visible shape stands up to 21 px right of the window's middle on the sign-in pages and 3 to 13 px off on the reading
+pages; straightening it means new outlines, which are yours to sign.
+
+RESUME PLAN (the successor's order):
+1. THE RULING THE CHAIR MUST MAKE ON UNIT 2 (the crux): either (a) "to 2 px" is read for the GROUND'S part only, the
+   page's own trailing room named per page for its lane (each sign-in page's lane takes its empty last room into its
+   own column, then E's K holds), and the in-between band (root within K of the room) is ruled "start at the top as a
+   long page" or "as near the middle as the room allows"; or (b) the centring is done by a measured value the page
+   writes (a script, which the guarantee forbids today). Candidate E is the form this seat would build under (a): main
+   `align-content: end`, `.sg` a floor of the room less K and `align-content: center`, inside the existing `min-width:
+   640px` condition; long pages are equal by construction and measured so here. Under (a) the paper's head and foot are
+   then set from an anchor on `.sg-sheet` (top and bottom), with the long page's values equal by construction (on a long
+   page the sheet's top less the root's head padding is the root's top). Before building: the proofs of the prompt's
+   unit 4 (builtBoxes, mainChildren, the paint order, print, ten runs on /terms) and the e2e cases; `align-content` on a
+   block makes it a block formatting context: `main` already is one (a flex item), `.sg` must be read for floats (none
+   seen) and for a child's margin through its edges (none: its padding is never 0 at a desk).
+2. UNIT 3 (the phone): as the prompt's point 5: the media condition `min-width: 640px` of rule 2b lowered so the foot
+   follows the page at every width (SITE-GROUND 10 proved it in a scratch tree, no cut needed); its proofs at 390x844 and
+   360x640 and the scroll sitting at 390 on /terms.
+3. UNIT 4 (the narrow column): as the prompt's point 6. From the figures: the gallery's list 688 and Create's first
+   screen 720 on the 1,040 sheet; Create's Advanced about 870 (the prompt's figure; not read here, no address reaches it).
+   By the `form` rule (the column plus 2 x 56) a 720 column gives 832: a width `narrow` of 832 holds the gallery list and
+   Create's first screen, not the Advanced form (870 + 112 = 982, nearer `working`). Not added here.
+4. ONE ROOM FOR EVERY SHEET (a later seat's): unit 1 reads the long pages' rooms as seen: above the first line 92 to 128
+   (reading) and 72 to 74 (sign-in), under the last 112 to 224; the differences are the sheet families' head and foot
+   paddings and the pages' own trailing room, the same K that unit 2 meets.
+HOW THIS SEAT RAN THINGS: `npm ci`; the scratch worktree `mb` under the scratchpad (this tree with the sign-in tip
+merged, never committed), node_modules linked; `npm run build -- --mode e2e --outDir <dir>` (the postbuild prerender
+fails on `./dist`, the vite build is whole); served by `npx vite preview --outDir ../dist-base --port 4191 --strictPort`.
