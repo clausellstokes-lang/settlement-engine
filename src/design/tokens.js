@@ -44,6 +44,10 @@ const lightColors = Object.freeze({
   // Parchment — page + card surfaces
   'parchment-50':  '#FBF5E6',  // page background, default card surface
   'parchment-100': '#F4EAD0',  // hover surface, subtle fill
+  // parchment-150: THE PAPER of a washed page (the owner's pick, 2026-12-09: "the one step lighter" than his
+  // tan #E2D3B4), the flat sheet under a rebuilt page's content (src/styles/siteWash.css main::before). The veil
+  // over the painting keeps the page tone (pageBg); the paper and the veil do not share a token.
+  'parchment-150': '#EADDBA',
   'parchment-200': '#E8D9B0',  // card border, dividers
 
   // Ink — text + dark gradient surfaces

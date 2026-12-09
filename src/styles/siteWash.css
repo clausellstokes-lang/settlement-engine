@@ -57,7 +57,7 @@
   bottom: var(--wash-fband);
   left: calc(50% - var(--core-half) - var(--wash-dl));
   width: calc(2 * var(--core-half) + var(--wash-dl) + var(--wash-dr));
-  background: var(--sem-page-bg);
+  background: var(--color-parchment-150);          /* THE PAPER'S TONE (PAPER TONE 1): not the veil's */
   -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
           mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
   /* Its own layer, so the filter in the mask is rastered once and the fixed painting's repaint on every scroll
@@ -73,6 +73,19 @@
    painted after the paper, over it, and forms no stacking context of its own: a layer inside it keeps its z-index
    against the whole page. A child's own inline position (a fixed layer mounted on <main>) is kept. */
 .page-wash main#main-content > * { position: relative; }
+
+/* THE INKS ON THE PAPER (PAPER TONE 1, the owner's pick of 2026-12-09): three inks re-set for the darker paper, and
+   only where they stand on it. The scope is the page's content root on a washed page (.page-wash .sg, inside <main>):
+   never the root, where the two organic inks also draw Button, IconButton, Card and organic.css on every unwashed
+   page; never the header, the footer or a layer portalled to <body>, which lie outside it. Each is a custom property,
+   inherited by what the root holds: the thin rules and hairlines to muted-500, the field and button borders one step
+   darker to gold-700, the "?" help mark's letter (HelpPopover.jsx reads --help-mark-ink, today's gold-700 where it
+   is unset) to gold-800. */
+.page-wash .sg {
+  --oc-ink-hairline: var(--color-muted-500);
+  --oc-btn-border: var(--color-gold-700);
+  --help-mark-ink: var(--color-gold-800);
+}
 
 /* 3. THE SHEET ON THE WASH: the head and foot room sits on the grammar's root; the sheet keeps its box. */
 .page-wash .sg {

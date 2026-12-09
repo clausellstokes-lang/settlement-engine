@@ -8,8 +8,8 @@
 // With the page's content root (`.sg`) made invisible, every pixel under its text line boxes, its controls and its
 // pictures is read on each screen while scrolling (steps of 0.6 of a viewport); a box counts on a screen only when it
 // is whole on that screen and clear of the header, the footer, the arrow's hang and anything fixed or sticky outside
-// main (plus 24 px round each). A pixel is OFF THE PAPER when any channel differs from the page tone (--sem-page-bg,
-// #FBF5E6) by more than 2. Text inside a closed <details> is not counted (it is not visible).
+// main (plus 24 px round each). A pixel is OFF THE PAPER when any channel differs from the paper's tone (on a washed page
+// --color-parchment-150, #EADDBA, as main::before paints it; else --sem-page-bg, #FBF5E6) by more than 2. Text inside a closed <details> is not counted (it is not visible).
 // Prints a JSON summary; exit 0 always (the count is the result; a page lane holds it at 0).
 // --plant injects a stylesheet first: the proof that the measure bites (a block moved off the paper is counted).
 import { writeFileSync } from 'node:fs';
@@ -35,7 +35,9 @@ const browser = await chromium.launch();
 const { ctx, p, outside } = await openPage(browser, a);
 if (a['force-wash']) { const [name, sheet] = String(a['force-wash']).split(':'); await forceWash(p, { name, sheet, css: String(a.css || '').split(',').filter(Boolean) }); }
 if (a.plant) { await p.addStyleTag({ content: String(a.plant) }); await p.waitForTimeout(300); }
-const PAPER = await p.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--sem-page-bg').trim(); c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)]; });
+// THE PAPER'S TONE (PAPER TONE 1, 2026-12-09): on a washed page the paper is its own token (--color-parchment-150),
+// read here as main::before paints it; a page without the wash reads the page tone, as before.
+const PAPER = await p.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); const m = document.querySelector('main#main-content'); const washed = !!document.querySelector('.page-wash'); const v = getComputedStyle(document.documentElement).getPropertyValue(washed ? '--color-parchment-150' : '--sem-page-bg').trim(); c.fillStyle = (washed && m && getComputedStyle(m, '::before').backgroundColor) || v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)]; });
 const boxes = await p.evaluate(rootBoxes, a.root);
 if (!boxes) { console.log(JSON.stringify({ route: a.route, width: +a.width, error: `no ${a.root} on the page` })); await browser.close(); process.exit(0); }
 const tag = await p.addStyleTag({ content: `${a.root}, ${a.root} * { visibility: hidden !important; }` });

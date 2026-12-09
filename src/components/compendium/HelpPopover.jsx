@@ -78,7 +78,7 @@ export default function HelpPopover({ topic, label = 'Help' }) {
         onClick={handleToggle}
         aria-label={`${label}: ${title || topic}`}
         aria-expanded={open}
-        style={{ minWidth: 0, padding: '0 6px', fontWeight: 800, color: GOLD_DEEP }}
+        style={{ minWidth: 0, padding: '0 6px', fontWeight: 800, color: `var(--help-mark-ink, ${GOLD_DEEP})` }}
       >
         ?
       </Button>

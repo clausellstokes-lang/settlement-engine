@@ -532,3 +532,34 @@ describe('THE PAINTED ARROW HEADER: the plate slip and the ring tones (the fourt
     expect(ratio(house, INK)).toBeLessThan(AA_TEXT);
   });
 });
+
+// THE PAPER OF A WASHED PAGE (PAPER TONE 1, the owner's pick of 2026-12-09): #EADDBA, the token parchment-150,
+// painted by src/styles/siteWash.css main::before. What stands on it: the body ink, the quiet ink, the field and
+// button border re-set one step darker (gold-700), the "?" mark's letter re-set to gold-800; the hairline re-set
+// to muted-500 is decorative (no floor) and is held to read at least as today's hairline read on today's paper.
+describe('THE PAPER OF A WASHED PAGE (#EADDBA): what stands on it reads (WCAG AA 4.5:1 text, 1.4.11 3:1 boundary)', () => {
+  const PAPER = color['parchment-150'];
+  test('the paper is #EADDBA', () => { expect(PAPER).toBe('#EADDBA'); });
+  test('body ink, strong ink and headings clear AA on it', () => {
+    for (const ink of [BODY, OINK.body, OINK.strong, OINK.deepest]) expect(ratio(ink, PAPER), ink).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+  test('the quiet ink (--oc-ink-secondary) clears AA on it', () => {
+    expect(ratio(OINK.secondary, PAPER)).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+  test('the re-set field and button border (gold-700) clears the 3:1 boundary on it; today\'s border would not', () => {
+    expect(ratio(color['gold-700'], PAPER)).toBeGreaterThanOrEqual(AA_UI);
+    expect(ratio(BORDER_STRONG, PAPER)).toBeLessThan(AA_UI);
+  });
+  test('the re-set "?" letter (gold-800) clears AA on it; today\'s gold-700 would not', () => {
+    expect(ratio(color['gold-800'], PAPER)).toBeGreaterThanOrEqual(AA_TEXT);
+    expect(ratio(color['gold-700'], PAPER)).toBeLessThan(AA_TEXT);
+  });
+  test('the re-set hairline (muted-500) reads on it at least as today\'s hairline read on today\'s paper', () => {
+    expect(ratio(color['muted-500'], PAPER)).toBeGreaterThanOrEqual(ratio(OINK.hairline, semantic.pageBg));
+  });
+  test('the "?" letter is re-settable at its source, and is gold-700 where nothing re-sets it', () => {
+    const src = readFileSync(join(process.cwd(), 'src/components/compendium/HelpPopover.jsx'), 'utf8');
+    expect(src).toMatch(/color: `var\(--help-mark-ink, \$\{GOLD_DEEP\}\)`/);
+    expect(GOLD_DEEP).toBe(color['gold-700']);
+  });
+});

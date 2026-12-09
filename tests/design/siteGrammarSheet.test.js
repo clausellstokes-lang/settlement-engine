@@ -26,6 +26,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { color } from '../../src/design/tokens.js';
 
 const ROOT = resolve(process.cwd());
 const GRAMMAR = join(ROOT, 'src/styles/siteGrammar.css');
@@ -228,6 +229,32 @@ describe('src/styles/siteWash.css: the wash, keyed on the painted wrapper\'s cla
     const veils = readRules(css).flatMap((r) => r.decls).filter((d) => d.prop === 'background-image');
     expect(veils.length).toBeGreaterThan(0);
     for (const d of veils) expect(d.value).toMatch(/color-mix\(in srgb, var\(--sem-page-bg\) calc\(var\(--wash-veil\) \* 100%\), transparent\)/);
+  });
+
+  // THE PAPER'S TONE (PAPER TONE 1, the owner's pick of 2026-12-09, #EADDBA): the paper (main::before) is painted in
+  // its own token; the veil keeps the page tone (the arm above, unchanged). Before: the paper was var(--sem-page-bg).
+  const paperDecls = (css) => readRules(css).filter((r) => r.selectors.includes('.page-wash main#main-content::before')).flatMap((r) => r.decls).filter((d) => /^background(-color)?$/.test(d.prop));
+  it.runIf(existsSync(WASH))('the paper is painted in its own tone, var(--color-parchment-150), #EADDBA in tokens.js', () => {
+    expect(paperDecls(readFileSync(WASH, 'utf8'))).toEqual([{ prop: 'background', value: 'var(--color-parchment-150)' }]);
+    expect(color['parchment-150']).toBe('#EADDBA');
+  });
+
+  it.runIf(existsSync(WASH))('the paper and the veil do NOT share a token', () => {
+    const css = readFileSync(WASH, 'utf8');
+    const tok = (v) => [...v.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]).filter((t) => t !== '--wash-veil' && t !== '--page-bg');
+    const paper = paperDecls(css).flatMap((d) => tok(d.value));
+    const veil = readRules(css).flatMap((r) => r.decls).filter((d) => d.prop === 'background-image').flatMap((d) => tok(d.value));
+    expect(paper.length).toBeGreaterThan(0);
+    expect(veil.length).toBeGreaterThan(0);
+    expect(paper.filter((t) => veil.includes(t))).toEqual([]);
+  });
+
+  it.runIf(existsSync(WASH))('the three inks are re-set on the washed page\'s content root alone, each to a house token', () => {
+    const rules = readRules(readFileSync(WASH, 'utf8'));
+    const at = (prop) => rules.filter((r) => r.decls.some((d) => d.prop === prop)).map((r) => [r.selectors.join(', '), r.decls.find((d) => d.prop === prop).value]);
+    expect(at('--oc-ink-hairline')).toEqual([['.page-wash .sg', 'var(--color-muted-500)']]);
+    expect(at('--oc-btn-border')).toEqual([['.page-wash .sg', 'var(--color-gold-700)']]);
+    expect(at('--help-mark-ink')).toEqual([['.page-wash .sg', 'var(--color-gold-800)']]);
   });
 });
 
