@@ -384,3 +384,46 @@ from the browser's source): today's gradient of two equal `color-mix()` stops in
 the veil's colour a step darker in places; `in srgb` lays the stop's own colour. Sent to the chair at once (a changed look is
 the owner's to see). THE PICTURES: `pictures-veil/<page>-<width>-today-screen.png` beside `-srgb-screen.png`, and
 `-diffmap.png` (the page in grey, each differing pixel red).
+
+### UNIT 2: THE VEIL IN SRGB WITH THE MASK LEFT ON, EACH PLACE AGAINST ITS OWN BASE
+
+HOW. The Create lane's `site-pages/create/tools/scrollPasses.mjs` (84b44cc8), unchanged, run from `ctool`: the proof tool's page
+list and `openPage`, the processor slowed four times, 30 px a frame, three passes a run, ten runs, every set turn about in each
+run, one sitting a place. Sets: `base` (the place's own base build), `tip` (the lane's tip build), `srgb` (the tip with ONE
+`--css` plant: the painted wrapper's `background-image` restated `linear-gradient(in srgb, <the same two stops>), var(--page-bg,
+none) !important`), `mo` (the tip with `.page-wash main#main-content::before{-webkit-mask:none !important;mask:none !important}`).
+Read by `tools/readTen.mjs` (raster ms a frame): REAL when the mean is above the base's by more than twice the SE of the
+difference; the paired differences beside it. No push hook ran during any sitting (the sittings wait on a flag between them).
+Raw: `out3/unit2-<place>.jsonl`.
+
+#### (a) THE COMPENDIUM AT 1440 (2026-12-09 03:41:53 to 03:55:01 UTC; base be48e037e, tip e91b7e43)
+
+The hub (`compendium`) is short (base 1.16 screens, tip 1.38: 18 and 39 frames a run), so the Compendium's own long page where its
+seat's finding stands, `compendium-operations` (7,168 px; its seat's unit 0), was sat beside it in the same sitting. THE
+REFERENCE BESIDE ITSELF (`base2`, the same build, on the hub): -0.468, SE 0.304, no real difference; paired 3/10 above.
+
+**compendium@1440**
+| set | the runs, rasterMsPerFrame | mean (sd) | diff, SE | verdict | paired: mean diff, SE, runs above |
+|---|---|---|---|---|---|
+| base | 16.151 13.881 14.326 13.911 13.767 14.011 13.589 14.078 13.865 14.293 | 14.187 (0.726) |  | reference |  |
+| base2 | 13.504 13.214 13.890 13.341 14.248 14.867 13.518 12.800 14.441 13.368 | 13.719 (0.633) | -0.468, 0.304 | no real difference | -0.468, 0.326, 3/10 |
+| tip | 13.623 14.068 14.205 14.785 15.100 12.744 14.075 13.894 14.007 14.596 | 14.110 (0.654) | -0.077, 0.309 | no real difference | -0.078, 0.348, 6/10 |
+| srgb | 12.372 11.658 10.722 10.124 10.905 10.955 10.556 10.549 10.116 10.971 | 10.893 (0.686) | -3.294, 0.316 | below (real) | -3.294, 0.160, 0/10 |
+| mo | 15.089 13.874 13.643 14.061 13.777 13.310 14.312 14.676 13.197 15.241 | 14.118 (0.704) | -0.069, 0.320 | no real difference | -0.069, 0.218, 5/10 |
+**compendium-operations@1440**
+| set | the runs, rasterMsPerFrame | mean (sd) | diff, SE | verdict | paired: mean diff, SE, runs above |
+|---|---|---|---|---|---|
+| base | 13.777 13.757 13.208 13.670 12.862 12.559 13.218 13.297 13.652 13.769 | 13.377 (0.423) |  | reference |  |
+| tip | 17.381 17.008 17.407 17.576 17.024 16.504 17.275 17.002 17.573 17.954 | 17.270 (0.404) | +3.894, 0.185 | REAL | +3.894, 0.095, 10/10 |
+| srgb | 13.374 13.395 13.596 13.660 13.072 13.597 13.677 13.492 14.151 14.530 | 13.654 (0.413) | +0.277, 0.187 | no real difference | +0.278, 0.144, 7/10 |
+| mo | 12.946 13.302 13.163 13.470 12.982 12.984 13.533 12.892 13.945 14.512 | 13.373 (0.519) | -0.004, 0.212 | no real difference | -0.004, 0.150, 5/10 |
+
+READ. ON THE HUB THERE IS NO FINDING TO CLEAR: the tip stands at its base (-0.077, SE 0.309) with the mask on and the veil as it is;
+the veil in srgb sits below the base (-3.294, real). ON OPERATIONS THE FINDING IS REPRODUCED (+3.894, SE 0.185, 10/10) AND THE
+VEIL'S FORM ALONE CLEARS IT (+0.277, SE 0.187: no real difference; paired +0.278, SE 0.144, 7/10, under this container's order
+effect of about 0.8 ms); the mask off also clears it (-0.004). WHY BOTH (inferred, not read in the browser's source): the cost is
+an AREA times a PRICE. The fixed painting under the veil is rastered into `#document` every scroll frame; with the mask on the
+paper's layer is not opaque, so every tile of the page under it is rastered (the area is the whole screen); with the mask off the
+paper's layer is opaque over its middle and the compositor's occlusion skips the tiles under it (the area shrinks to the margins).
+The veil `in srgb` instead lowers the PRICE of each pixel (no Oklab gradient). Either factor removed takes the product under the
+rule's sight.
