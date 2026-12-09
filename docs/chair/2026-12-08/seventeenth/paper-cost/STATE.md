@@ -452,3 +452,80 @@ READ. The finding is reproduced (+3.173, SE 0.345, 10/10). THE VEIL IN SRGB ALON
 READ. AT 390 THERE IS NO STEADY-SCROLL FINDING TO CLEAR: the tip with its wash rasters LESS than its unwashed base (1.300 against
 3.627 ms a frame, 0/10 runs above); the veil in srgb is the tip's equal (1.283); the mask off lowers it further (0.153). (The
 phone's mask still has a price, about 1.1 ms a frame here, but it stands under the base's own cost.)
+
+#### (d) THE GUIDE AT 390 (2026-12-09 04:29:21 to 04:46:49 UTC; base the old Guide 25593112d, tip a0b968cc; 17.6 screens)
+
+The Create lane's `scrollPasses.mjs` (the same tool as (a) to (c), so the four places read alike), not the Guide lane's `frameTrace.mjs` (one target a call, no turn about in one sitting). A first sitting was cut at 14 of 40 measures by this container's 30-minute limit on a background job (04:19 to 04:29; kept in scratch, not read); the sitting below is whole.
+
+**raster ms a frame**
+| set | the runs, rasterMsPerFrame | mean (sd) | diff, SE | verdict | paired: mean diff, SE, runs above |
+|---|---|---|---|---|---|
+| base | 4.648 4.838 4.805 4.660 4.593 4.832 4.897 4.402 4.683 4.688 | 4.705 (0.146) |  | reference |  |
+| tip | 1.829 1.928 1.918 1.895 1.870 1.923 1.891 1.929 2.021 2.033 | 1.924 (0.063) | -2.781, 0.050 | below (real) | -2.781, 0.050, 0/10 |
+| srgb | 1.858 1.886 1.924 1.836 1.852 1.834 1.896 1.920 1.908 1.955 | 1.887 (0.041) | -2.818, 0.048 | below (real) | -2.818, 0.049, 0/10 |
+| mo | 0.192 0.186 0.181 0.195 0.189 0.178 0.183 0.187 0.187 0.192 | 0.187 (0.005) | -4.518, 0.046 | below (real) | -4.518, 0.047, 0/10 |
+
+**dropped frames, the whole run (of about 1,425 at the tip, 945 at the base)**
+| base | 0.000 1.000 2.000 0.000 0.000 1.000 3.000 1.000 1.000 1.000 | 1.000 (0.943) |  | reference |  |
+| tip | 1.000 2.000 3.000 2.000 3.000 2.000 4.000 3.000 5.000 4.000 | 2.900 (1.197) | +1.900, 0.482 | REAL | +1.900, 0.348, 10/10 |
+| srgb | 3.000 2.000 5.000 4.000 2.000 2.000 3.000 5.000 3.000 5.000 | 3.400 (1.265) | +2.400, 0.499 | REAL | +2.400, 0.452, 9/10 |
+| mo | 0.000 0.000 1.000 1.000 0.000 0.000 0.000 0.000 0.000 0.000 | 0.200 (0.422) | -0.800, 0.327 | below (real) | -0.800, 0.327, 1/10 |
+
+**dropped at START (the first four frames of each of the three passes, 12 a run), and in the REST**
+| set | START: runs | mean (sd) | diff, SE | verdict | REST: mean (sd) | diff, SE | verdict |
+|---|---|---|---|---|---|---|---|
+| base | 0.000 0.000 1.000 0.000 0.000 0.000 2.000 1.000 0.000 0.000 | 0.400 (0.699) |  | reference | 0.600 (0.516) |  | reference |
+| tip | 0.000 1.000 1.000 2.000 1.000 1.000 3.000 2.000 3.000 3.000 | 1.700 (1.059) | +1.300, 0.401 | REAL | 1.200 (0.632) | +0.600, 0.258 | REAL |
+| srgb | 2.000 1.000 2.000 2.000 1.000 0.000 2.000 3.000 1.000 2.000 | 1.600 (0.843) | +1.200, 0.346 | REAL | 1.800 (0.789) | +1.200, 0.298 | REAL |
+| mo | 0.000 0.000 1.000 1.000 0.000 0.000 0.000 0.000 0.000 0.000 | 0.200 (0.422) | -0.200, 0.258 | no real difference | 0.000 (0.000) | -0.600, 0.163 | below (real) |
+
+READ. THE RASTER A FRAME HAS NO FINDING (the tip 1.924 under the base's 4.705; srgb 1.887). THE FINDING ON THE GUIDE AT 390 IS
+DROPPED FRAMES, AND IT IS THE MASK'S, NOT THE VEIL'S: at START the tip drops 1.7 of 12 against the base's 0.4 (REAL), the veil in
+srgb 1.6 (REAL, unchanged), the mask off 0.2 (cleared); over the whole run 2.9 / 3.4 against 1.0 (REAL), the mask off 0.2. The veil's
+form does nothing here: on the phone the fixed painting is not the cost (inferred: the mask's filter, rastered as the long paper's tiles come in, is).
+
+#### (e) THE JUMP AND THE START AT 1440, PRICING AND /TERMS (2026-12-09 04:46:49 to 04:54:04 UTC)
+
+`tools/runRows.sh` as PAPER COST 1 ran it (three takes of `jumpLayers.mjs`, one `scrollCostByPass.mjs --runs 3`, throttle 4), the
+tips (`w-terms`, `w-pri`) with the plants today, srgb, maskoff, maskoff+srgb; then the bases (`w-termsb`, `w-prib`) unplanted,
+labelled `base`. Raw `out3/unit2-jump.jsonl`; the table by `tools/table.mjs`:
+
+| variant | page | width | JUMP ms (3 takes) | PAPER raster ms | START dropped / frames | worst start ms | ALL dropped / frames |
+|---|---|---|---|---|---|---|---|
+| today | /terms | 1440 | 58 65.7 94.2 | 124.9 133.2 174.7 | 3 / 36 | 33.4 | 6 / 972 |
+| today | /pricing | 1440 | 82.7 115.3 99 | 163.1 192.7 198.4 | 14 / 36 | 75.1 | 22 / 1323 |
+| srgb | /terms | 1440 | 95.8 77.2 70.4 | 175.4 142.4 155.1 | 1 / 36 | 33.3 | 1 / 972 |
+| srgb | /pricing | 1440 | 82.7 82.4 115.3 | 173.1 168.9 229.8 | 15 / 36 | 74.9 | 20 / 1323 |
+| maskoff | /terms | 1440 | 17.8 32.1 31.1 | - - - | 3 / 36 | 33.4 | 4 / 972 |
+| maskoff | /pricing | 1440 | 32 33.1 32.4 | - - - | 3 / 36 | 33.4 | 4 / 1323 |
+| maskoff+srgb | /terms | 1440 | 19.8 24.4 25.6 | - - - | 2 / 36 | 33.4 | 2 / 972 |
+| maskoff+srgb | /pricing | 1440 | 31.9 32.4 32.5 | - - - | 8 / 36 | 33.4 | 12 / 1323 |
+| base | /terms | 1440 | 18.3 19.3 28.7 | - - - | 2 / 36 | 33.3 | 2 / 450 |
+| base | /pricing | 1440 | 32.6 49.5 32.3 | - - - | 3 / 36 | 33.4 | 6 / 810 |
+
+READ. THE VEIL'S FORM DOES NOT TOUCH THE JUMP OR THE START: srgb's jump 70 to 115 ms is today's 58 to 115; its paper layer is
+rastered 142 to 230 ms in the jump's window as today's 125 to 198. THE MASK'S SHARE REMAINS, as the chair expected, measured: the
+jump with the mask off is the base's (/terms 18 to 32 against 18 to 29; Pricing 32 to 33 against 32 to 50), so the mask holds
+about 50 ms of /terms's jump and 50 to 80 ms of Pricing's. THE START: on Pricing the mask's (today 14 of 36 dropped, srgb 15, the
+mask off 3, the base 3; with both off 8, one sitting of three runs, not read further); on /terms at 1440 there is no start finding
+(today 3 of 36 against the base's 2).
+
+## UNIT 3: ONE TABLE (sent to the chair at once)
+
+| place, reading | today vs its base | veil in srgb alone | mask off | verdict |
+|---|---|---|---|---|
+| Advanced 1440, steady (PAPER COST 2 unit A) | +3.92 REAL | +0.32, SE 0.27 | +3.71 REAL (alone) | CLEARED by srgb |
+| Compendium operations 1440, steady | +3.89 REAL | +0.28, SE 0.19 | -0.00 | CLEARED by srgb (or mask off) |
+| Compendium hub 1440, steady | -0.08 | -3.29 | -0.07 | no finding |
+| Pricing 1440, steady | +3.17 REAL | -0.66 (below) | +0.35 | CLEARED by srgb (or mask off) |
+| Pricing 1440, jump (ms, 3 takes) | 83 to 115 (base 32 to 50) | 82 to 115 | 32 to 33 | MASK'S SHARE about 50 to 80 ms |
+| Pricing 1440, start (dropped of 36) | 14 (base 3) | 15 | 3 | MASK'S SHARE 11 of 36 |
+| /terms 1440, jump | 58 to 94 (base 18 to 29) | 70 to 96 | 18 to 32 | MASK'S SHARE about 50 ms |
+| /terms 1440, start | 3 (base 2) | 1 | 3 | no finding |
+| /terms 390, steady | 1.30 (base 3.63) | 1.28 | 0.15 | no finding |
+| Guide 390, steady raster | 1.92 (base 4.71) | 1.89 | 0.19 | no finding |
+| Guide 390, start (dropped of 12, ten runs) | 1.7 REAL (base 0.4) | 1.6 REAL | 0.2 | MASK'S SHARE +1.3 |
+| Guide 390, whole run (dropped) | 2.9 REAL (base 1.0) | 3.4 REAL | 0.2 | MASK'S SHARE |
+
+So: THE STEADY SCROLL IS THE VEIL'S AND `in srgb` CLEARS IT EVERYWHERE IT IS FOUND; THE JUMP, THE START AND THE PHONE'S DROPS ARE
+THE MASK'S AND THE VEIL'S FORM DOES NOT TOUCH THEM. Unit 4 (the edge made today's) is owed exactly there.
