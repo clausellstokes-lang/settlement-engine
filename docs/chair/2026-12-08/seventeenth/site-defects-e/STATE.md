@@ -263,3 +263,27 @@ TESTS ADDED OR EDITED ON THIS LANE (P41, P41b, P43), WITH THEIR GUARANTEES, WHOL
 
 SITE-DEFECTS G BUILT 91568ba94 (P43)
 SITE-DEFECTS G STOP P42 (the tree does not fit (b) as written: the tab is never a way to close the chat, and on a phone nothing closes the first-open composer; and this seat's context will not carry the unit)
+
+---
+
+# SITE-DEFECTS H
+
+Tip at seating: `git rev-parse HEAD` = 45f34448d2b019120d7cd81e0a0640de4e43c409 (the local checkout stood at e96f83bc6 and was fast-forwarded to the remote tip; no other move). Branch `lane/site-defects-e-2026-12-08`. Two units, ruled by the chair: P42 re-ruled (the Surveyor's tab on a phone) and P44 (a chat opened on a phone can be closed by touch).
+
+## P44, CLOSING THE CHAT: THE MEASURE (2026-12-09T01:15Z, by execution)
+
+Instrument: `npx vite build --mode e2e` of the tip 45f34448d into the scratchpad, served by `vite preview`; Playwright, Chromium; the desk at 1440x900 (mouse), the phones at 390x844 and 360x640 (isMobile + hasTouch, touch taps); the suite's mock session (role admin; no real account); /create. For each state the chat is reached afresh, one way is tried, and the state read after. "Outside" is a press at (three quarters of the width, 140), on the page's own ground (the desk: `main.app-route-main`; the phones: the page's h1), no control.
+
+| state | 1440x900: Escape / outside / control / tab | 390x844 and 360x640 (the same at both): Escape / outside / control / tab |
+|---|---|---|
+| first opened | CLOSES / stays / none drawn / stays (tucked under the slip) | CLOSES (only from an attached keyboard) / stays / none drawn / stays (tucked, inert) |
+| grown into its log | folds / stays / "Close the Surveyor" CLOSES / stays | folds / stays / "Close the Surveyor" CLOSES / stays |
+| the log folded | stays / stays / none drawn / unfolds | stays / stays / none drawn / unfolds |
+
+THE LISTENER: no pointer listener closes the chat at any width. The door's dismiss (`useDialogDismiss`, `src/components/primitives/useDialogFocusTrap.js`) listens to `keydown` on `window` for Escape only; there is no outside-press listener in the hook, the door or the shell. So at a desk a press outside the first-open chat does NOT close it either: the desk closes it by Escape alone. On a phone that key comes only from an attached keyboard, so the first-open chat has no way out by touch. Grown, the log's head carries "Close the Surveyor" (IconButton, `onClose` = the door's `retire`). Folded, nothing closes the chat directly at any width: the tab or the pill unfolds it, and then "Close the Surveyor" closes it (two taps on a phone, two presses at a desk).
+
+THE DRAFT: typed text in the row when the chat closes is KEPT and is there again on the next open, at the desk and on the phone alike: the first-open chat closed by Escape (typed "half a thought", Escape, reopened: "half a thought"), and the grown log closed by "Close the Surveyor" (typed "second half", closed, reopened: "second half", the log gone). The shell stays mounted while the door is; its `retire` clears the log, never the draft.
+
+READING: preference (1) does not fit (at a desk a press outside the first-open chat does not close it). Preference (2) fits: the grown log's own close control, "Close the Surveyor", drawn in the first-open state on a phone too. Its press runs the same `retire`, which in the first-open state closes the chat and keeps the draft, exactly as Escape does at a desk (`retire` on an empty log is `setPromptOpen(false)` plus resets of state that is already empty). The IconButton on a phone is at least 44 px in both axes (its own mobile floor). No new word, no new control kind; the desk is not touched (the control is drawn only where the shell already draws the phone's send glyph, `mobile`).
+
+STATE: P44 MEASURED, cure next. P42 not started.
