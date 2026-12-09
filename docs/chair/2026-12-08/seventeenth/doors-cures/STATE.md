@@ -676,3 +676,8 @@ file, by search (`grep -rl AccountDataPrivacySection tests`): `accountShareTakeD
   register door `node scripts/presumed-things-door.mjs --check`: exit 0 (fresh 0, stale 0, banked 4636): the new
   sentence is no fresh presumed thing.
 - The anchor walker green with both arms' negatives anchored.
+
+## CLOSE
+
+DOORS 24 BUILT: UNIT 1 at a930017e3, UNIT 2 at 4caefea94 (pushed with the hooks, green); UNIT 2's measure before them at
+d4f264ca8. Closed 01:31 UTC, 2026-12-09. No pull request.
