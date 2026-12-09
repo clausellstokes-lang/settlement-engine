@@ -1457,3 +1457,67 @@ back, but the committed write still lands on its row, under its own account).
 E-60: the next account to sign in adopts the queue a previous account left detached: reds arms 1, 2, 5; restored
 byte for byte (sha). E-61 (the attempt's owner check removed) was tried and reds nothing: the stale op is not in the
 signed-in account's queue, and `attemptOps` then treats it as covered and sends nothing (a second wall). Not kept.
+
+## `ENGINE-CURE 11 STOP unit 2` (this seat's context line; a right close by the chair's word)
+Unit 2 NOT built; its measure only begun (read from the code, NOT executed). For the successor, where it stands:
+- THE COMMIT'S OUTCOMES (`commitPendingEditsAction`, `src/store/settlementPendingEditActions.js`; scope in
+  `settlementPendingEdits.js`): `applied`, `partial`, `failed`, `empty`, `owner-changed`. Two surfaces call it:
+  `src/components/dossier/PendingChangesBar.jsx` `onCommit` and `src/components/tableLedger/TableLedgerPanel.jsx`
+  (its handling of the outcomes NOT read). The bar's sentences are written in the bar, NOT in `src/copy/en.js`: `partial` says "N applied; M still need attention."; `failed` says "Nothing was applied. The
+  changes remain here for review."; every other outcome says nothing.
+- THE CANDIDATE (to be measured, not decided): while the eviction's memory is held for the town on screen
+  (`holdsEvictedSave()` plus the remembered `townId` equal to the town's id: a reader returning only that boolean is
+  the smallest addition to `evictedSaveMemory.js`, memory only), the commit answers `failed` with nothing applied and
+  the intents left exactly as staged (status untouched, so the give-back's re-own treats them as cases 1 to 3); the
+  bar then prints the existing sentence "Nothing was applied. The changes remain here for review.", which reads TRUE
+  of that state (nothing applied; kept here). It does not say "until you sign in again"; the banner above says that.
+  Whether returning `failed` while the intents stay `staged` misleads any other reader of the result is the open
+  question to measure (the bar's count of items needing attention reads intent status, not the result).
+- ALSO NAMED, NOT IN THE RULED FORM: writes outside the commit (`settlementPendingEditWriters.js` 197, 254;
+  `settlementSlice.js` 760, 775 call `persistActiveSaveEdit` directly) apply on screen while evicted and write nothing
+  (no save id held); and on unit 1's Library road the reopen (`hydrateFromSave` of the stored row) drops an edit
+  committed while evicted, unsaid (unit 1b (c) above; read from the code, not executed). The ruled form closes the
+  commit's share of both.
+- Starting measure: ENGINE-CURE 9's `tools/b3Between.measure.mjs` `CASE=5` and `CASE=6` (rows 4 and 4b); for the
+  Library road, `tools/b3LibraryE2E.measure.mjs` with a commit added between the eviction and the sign-in.
+
+### For the reader seat: the lane's units, whole
+| Unit | Commit | Guarantee | Arms, by file | Plants |
+|---|---|---|---|---|
+| A | 1050feee45 (ENGINE-CURE 3 parts 1 and 4: 4988fdcd6, 37afa8169) | every failure of a section re-roll through the service is said, and nothing is written | `tests/lib/engineRemoteRegenSectionSaid.test.js`, `tests/lib/engineRemoteRegenSection.test.js` | E-20 to E-29 |
+| B1 | 6135766f3a | a refusal marked as a superseded session hands the page to the eviction banner | `tests/lib/engineSessionSuperseded.test.js`, `tests/ui/homeHeroEngineRefusal.test.jsx` | `plants-ec5.mjs` |
+| B2 | d412ecb23f | a refusal marked as an inactive account says so on the forge and each re-roll | `tests/lib/engineAccountInactive.test.js` | E-34 to E-36 |
+| B3-1 | a038129a85 | the eviction banner says one sentence in every state and reads nothing but the eviction flag | `tests/ui/sessionEvictedBannerOneSentence.test.jsx` | E-37 to E-39 |
+| B3-2 cases 1 to 3 | 67ab82713, adcec558e | the same account signing in again in the tab gets the saved town's save back, and every staged edit reaches it or is said | `tests/store/evictedSaveGiveBack.test.js` | E-40 to E-48 (`plants-ec9.mjs`) |
+| B3-2 unit 1 | 434be8e4a | the same, with the Library mounted across the sign-in; the save is reopened from its stored row | `tests/ui/evictedSaveLibraryAcross.test.jsx` | E-49 to E-59 (`plants-ec10.mjs`) |
+| B3-2 unit 1b | ce0d008ed (measure only) | not built: off the Library no existing action reads the stored row; two choices with the chair | none | none |
+| B3-2 unit 3 | ce0d008ed | a write queued in the outbox at the eviction never leaves under another account; the same account's return sends it to the save's row once | `tests/store/evictedSaveOutboxOwner.test.js` | E-60 (`plants-ec11.mjs`) |
+| B3-2 case 4 (unit 2) | not built (`STOP unit 2`) | | | |
+| C | 640430d22f | a caller with no account is counted once, an IPv6 caller by its network | `tests/build/engineGenerateCallerBucket.test.js`; the `rate:` arms of `supabase/functions/engine-generate/index.test.ts` | `plants-ec4.mjs` |
+| D | a13fed4da9 | the function's header names everything the function keeps or prints | none | none |
+| merge | 454a365ce1 | the release candidate be48e037e3 merged; every arm and plant re-run | as above | E-20 to E-36 |
+TESTS WHOSE TEXT WAS EDITED: ENGINE-CURE 11 edited none (one new file, `tests/store/evictedSaveOutboxOwner.test.js`).
+The lane's earlier edits stand word for word in their seats' sections.
+
+### For the owner: old beside new
+ENGINE-CURE 11 adds no sentence and changes none; no person meets a sentence on a road where they met none. The owner's
+table in ENGINE-CURE 9's close stands whole. Case 4's line stays as recorded: "An edit made and committed while signed
+out is written to its save only at the next edit after signing in again." It is true on the road with no Library
+mounted; ON THE LIBRARY ROAD (unit 1), read from the code and not executed, such an edit is not written at all: the
+reopen from the stored row drops it, unsaid.
+THE FACTS FOR THE OWNER, corrected by this seat: (a) the page's commit writes its whole town with no revision check, so
+a row another device of the same account changed while this page was open or evicted is overwritten unsaid on every
+road but the Library's own reopen (unchanged; unit 1b's choice (i) keeps it so on the generate page and the DM
+screen); (b) the Library road re-reads such a row; (c) NEW: a write still queued in the durable outbox when the
+eviction comes stays with its account: another account signing in sends none of it, and the same account's return
+sends it to its row once.
+
+### The lane's gates, by name
+This seat changed no file under `src/`. Run at its push: `tests/store/evictedSaveOutboxOwner.test.js`,
+`tests/store/outboxOwnerScope.test.js`, `tests/store/evictedSaveGiveBack.test.js`,
+`tests/ui/evictedSaveLibraryAcross.test.jsx` (30 of 30 green); eslint on the three new files clean; the push hook's
+three gates green (ce0d008ed pushed). ENGINE-CURE 10's 73 named files were not re-run by this seat (no source file
+changed since they were green); `moduleScopeCwdRatchet` A4 is the joiner's. A reader seat reads the lane before it
+joins.
+
+`ENGINE-CURE 11 STOP unit 2` (the commit that carries this line; its sha in the report).
