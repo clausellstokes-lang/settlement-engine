@@ -70,3 +70,15 @@ yet, request a new link." in the rubric's ink at the reading size (it was small 
 to sign in" as a plain square button, read down one column from the left, every word as today, on the first screen. The
 "Confirming your email" line and the "Your email is confirmed" notice with its gold "Continue" take the same drawing; they
 need the sign-in service or a real link, so they could not be pictured here.
+
+## Confirmed (SITE-PAGE SIGNIN 6)
+
+| File | What it shows |
+|---|---|
+| `confirm-email-rest-1440.jpg`, `confirm-email-rest-390.jpg` | /confirm-email opened with no confirmation link, from the build with the sign-in service answered by a refusal: "Verify your email", the notice that the link could not be confirmed and "Go to sign in", today beside rebuilt |
+
+What a visitor sees changed on Confirmed: the same paper as Verify. The dark band and the box are gone; the name, "Verify
+your email", the notice "We could not confirm this link. It may have expired. Return to sign in and request a new one." in
+the rubric's ink at the reading size, and "Go to sign in" as a plain square button, one column from the left, every word as
+today, on the first screen. Once a real link confirms, the page reads "Email confirmed" with its notice, a gold "Close this
+tab" and the note under it (a little larger than today, at the grammar's help size); that state could not be pictured here.
