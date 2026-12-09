@@ -1382,3 +1382,41 @@ THE CHAIR'S ADDED UNIT (01:06 UTC, 2026-12-09), NOT STARTED: this seat's context
 FOR THE SUCCESSOR, in order: (a) measure first every BOX of `#closer` (position and size), base 6fbd84e61 beside the tip, at 1440 and at 390 (extend `tools/closerPaint.mjs`, which already reads every element to the strip's foot by DOM path, with `getBoundingClientRect` relative to the section; the third argument is the width), beside the paint table of unit 1; for each differing box say whether the 14 px floor explains it (the pill 11 to 14 px, the badges 11 to 14 px, the cards' body 13 to 14 px); anything else goes back, a doubt goes to the chair as a row. Known already (1440): the heading 51 to 101 px tall (the break), the marker 108 to 113 (the pill's 14 px), the cards 150 to 156 (the body's 14 px), the strip 311 to 367 px from the section's top. (b) red first: a new arm in `tests/ui/homeLanding.test.jsx` that the closer's heading carries no `<br>` and no sentence block (its text the copy key's, as the base), red at 53acffa2d; step 7's own guard, the describe "HomeLanding: a heading's sentences each start their own line (site-page landing step 7, 2026-12-08)" at line 715, re-cast to except the closer, old beside new in the reader's table; planted, restored to the byte. (c) pictures `pictures/17d-landing-1440-closer-today-restored.jpg` and `pictures/17e-landing-390-closer-today-restored.jpg` (base beside tip, labelled "Today" and "Restored"; 17b's method), pushed ALONE, the sha to the chair at once. Then the proofs again (the proof tool, 97f421224 beside the tip: the fixed set equal; the landing's changes inside `#closer` only, at 1440 AND now at 390 if the heading's wrap moves there; the scroll proof, one sitting) and the close. The scroll proof's reading (iii) finding above stands for the chair's ruling meanwhile.
 
 SITE-PAGE LANDING STOP <closer heading>
+
+## SITE-PAGE LANDING 7
+
+`git rev-parse HEAD` at the seat's start: e4a6fc22d464e003b2ad9b0de9cce00fd6a9da9a (the lane's tip; the container's checkout stood at 6c450fa07 and was fast-forwarded to it, the tree clean). SITE-PAGE LANDING 7, seated 2026-12-09 01:29 UTC. THE GUARANTEE (the chair's): the landing's closing stop is today's drawing; its boxes and paint equal the base's (6fbd84e61) at 1440 and at 390, save only where a text that was under 14 px now stands at 14 px and what that text's own growth moves; the closer's heading renders as the base's, content and style; the Forge's and the Realm's headings keep step 7; no word changes.
+
+THE CHAIR'S RULINGS ON LANDING 6'S OPEN ROWS (2026-12-09):
+
+(a) The heading's `textWrap: 'balance'` (step 7's) goes back WITH the break: the closer's h2 carries the base's style and nothing more.
+
+(b) THE SCROLL PROOF'S READING (iii) IN ITS TEN-RUN SITTING IS NOT A FINDING. By the rule of the chair's record (on ten runs a reading is a real finding when the page's mean exceeds the reference's by more than twice the standard error of the difference, the square root of the sum of each side's variance over ten): first-four drops a pass, tip mean 0.767 against base 0.668, difference 0.099, twice the standard error 0.224. It no longer holds the close.
+
+(c) Reading (ii) of that sitting passed its bar and by the same rule stands near the line (tip mean 1.0 against base 0.5, difference 0.5, twice the standard error 0.537): this seat's sitting after the heading's change is ten runs from the start, turn about, both lists of ten for each of the three readings to the chair; a reading over the line is a real finding, named by taking the landing's own changes away one at a time.
+
+(d) The 649,032 pixels of LANDING 6's unit 4(b) are not chased: unit C replaces that comparison with one that can come out equal.
+
+### A. THE MEASURE: EVERY BOX OF `#closer` (CONFIRMED, by execution)
+
+Builds: `npm run build -- --mode e2e` of the base 6fbd84e61 (worktree `/home/user/base-tree`) and of the starting tip e4a6fc22d (this checkout before unit B), each moved out of `dist/` and served by `vite preview` (4181, 4182). Tools (new, this folder): `tools/closerBoxes.mjs` (closerPaint's walk, then every element of `#closer` whole, its box relative to the section's top left, its font size, its text-wrap, the lines its own text stands on; reduced motion, UTC, dsf 1, signed out, off-host refused) and `tools/closerBoxesDiff.mjs` (by DOM path). Units are CSS px; a box is [x, y, width, height] from the section's top left.
+
+AT 390 THERE IS NO CLOSING STOP, on the base or on the tip: `src/components/HomeLanding.jsx:236` mounts nothing below the fold on a phone (the owner's ruling, ODQ §934.27: "for the landing page, I only want this part to show"). Measured: at 390 by 844, with and without touch, scrolled to the foot, `#closer` absent and the page 1,125 px tall on both builds. So every 390 clause of the guarantee holds with nothing to compare (the proof tool's landing at 390 reads 0 pixels changed, LANDING 6 unit 4(a)), and no 390 picture of the closer can be taken (unit D).
+
+AT 1440: 35 elements on the base, 36 on the starting tip (the one more step 7's `<br>`); 33 differ in box, size, wrap or lines. Each, and what explains it:
+
+| Element | Base 6fbd84e61 | Starting tip e4a6fc22d | Explained by |
+|---|---|---|---|
+| the pill "Set out" | 11 px; 85.6 by 25.4 at x 677.2 | 14 px; 100.8 by 29.6 at x 669.6 | the floor (11 to 14) |
+| the marker (its column) | 108.4 tall | 112.6 tall | the pill's growth (+4.2) |
+| THE HEADING | one line, 50.6 tall, wrap `wrap` | TWO lines, 101.2 tall, wrap `balance`, a `<br>` | NOT the floor: step 7. GOES BACK (unit B) |
+| the gold action "Forge your first settlement" | 13 px; 199.7 by 44 at y 219 | 14 px; 212.4 by 45 at y 273.8 | the floor (13 to 14), and moved down by the heading (+50.6) and the marker (+4.2) |
+| the strip | y 311, 680 by 311.1 | y 366.8, 680 by 323.5 | moved +55.8 (heading 50.6, marker 4.2, action 1.0); taller by the cards' growth |
+| each card | 334 by 149.6 | 334 by 155.8 | the body's growth (+6.2) |
+| the badges "Free account", "Premium", "AI" | 11 px, 15 tall (95.7, 58.5, 13.3 wide) | 14 px, 19 tall (121.7, 74.5, 17 wide) | the floor (11 to 14) |
+| the three bodies | 13 px; 60.4, 80.6, 80.6 tall | 14 px; 65.1, 86.8, 86.8 tall | the floor (13 to 14) |
+| the mark "Under development" (end of the Cartographer's body) | 13 px; 115.9 wide at x 804.1 | 14 px; 124.8 wide at x 858.8 | the floor (13 to 14) and the body's rewrap at 14 px |
+| "Full pricing" | 12 px; 106.2 wide at y 638.1 | 14 px; 120.9 wide at y 706.3 | the floor (12 to 14), moved by everything above |
+| the section | 718.1 tall | 786.3 tall | the sum (heading 50.6, the rest the floor) |
+
+The names "Wanderer", "Cartographer", "Surveyor" keep their size and width and move only with their card. Nothing else differs. A ROW FOR THE CHAIR (a doubt, not built): the prompt names three floored texts (the pill, the badges, the cards' body); the measure finds two more, the gold action (13 to 14 px) and "Full pricing" (12 to 14 px), both step 6's floor (LANDING 3, "nothing under 14 px at a desk") and so inside the guarantee's words "a text that was under 14 px now stands at 14 px". Unit C puts all five back in its scratch tree so that its picture can come out equal.
