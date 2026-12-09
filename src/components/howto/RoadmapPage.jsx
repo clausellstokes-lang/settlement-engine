@@ -26,7 +26,7 @@ import '../../styles/wash/wash-roadmap.css';
 import Button from '../primitives/Button.jsx';
 import { orderedRoadmap, ROADMAP_STATUS_LABELS } from '../../data/roadmapLedger.js';
 import {
-  MUTED, GOLD_DEEP, GOLD_BG, GREEN_DEEP, GREEN_BG, BORDER, sans, FS,
+  GOLD_DEEP, GOLD_BG, GREEN_DEEP, GREEN_BG, sans, FS,
 } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -34,7 +34,9 @@ import { chromeFontSize } from '../../design/proseScale.js';
 const STATUS_STYLE = {
   available: { color: GREEN_DEEP, bg: GREEN_BG },
   building: { color: GOLD_DEEP, bg: GOLD_BG },
-  exploring: { color: MUTED, bg: 'transparent' },
+  // "Exploring" (PAPER TONE 1, the chair's ruling of 2026-12-09): the house's quiet ink, legible on the washed
+  // paper (#EADDBA, 5.30), and an edge in the hairline's own token, so it follows the paper.
+  exploring: { color: 'var(--oc-ink-secondary)', bg: 'transparent' },
 };
 
 function StatusPill({ status }) {
@@ -44,7 +46,7 @@ function StatusPill({ status }) {
     <span style={{
       fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: '0.08em',
       textTransform: 'uppercase', color: s.color, background: s.bg,
-      border: status === 'exploring' ? `1px solid ${BORDER}` : 'none',
+      border: status === 'exploring' ? '1px solid var(--oc-ink-hairline)' : 'none',
       padding: '3px 9px', borderRadius: 2, whiteSpace: 'nowrap',
     }}>
       {ROADMAP_STATUS_LABELS[status] || status}
