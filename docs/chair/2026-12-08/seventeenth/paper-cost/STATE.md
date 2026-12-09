@@ -580,3 +580,18 @@ by the chair's word that is a right close. LEFT OPEN BY NAME:
 - A paired note: unit 2(e)'s START with both the mask and the veil off on Pricing read 8 of 36 in one sitting of three runs; not
   read further.
 Scratch, never pushed: `/home/user/scratch/` (the nine worktrees, `w-*` builds, `unit2-guide-cut.jsonl`).
+
+### THE RESUME PLAN (for a successor starting alone; the chair's stop of 04:57 UTC, no measure started after it)
+
+MEASURES TAKEN: every one above, with its trees and figures (units 1, 2(a) to 2(e), 3). MEASURES NOT TAKEN: unit 4 whole; the
+fallback's pixels and memory; the Guide at 1440; the jump and start on the Guide and the Compendium; WebKit and Firefox.
+THE PROPOSAL: change one WRITTEN (unit 5 above); change two NOT WRITTEN.
+TO RESUME: (1) a fresh container has none of this seat's scratch: `npm ci`, then the worktrees and builds as "HOW THIS SEAT BUILDS"
+says (each `proofPages.mjs build` about 1.5 minutes, one at a time; a background job here is cut at 30 minutes unless given
+`timeout` up to two hours). (2) Unit 4 starts from PAPER COST 2's `tools/c2tmake.mjs` (C2' as tuned) and its WHAT CANNOT BE
+MATCHED: the open question is a side that is never squeezed (`repeat`, not `round`, from the head, with the foot band laid over
+the cut) and a period of at least 4096 px; measure its edge with `tools/edgeStats.mjs` and `tools/maskDiff.mjs` against today on
+a long and a short (`+short`) box at 1440 and 390 before any cost; push its pictures alone. (3) Its cost: `tools/runRows.sh
+<out> c2t+srgb,today,maskoff terms,pricing 1440` (serve tips on :4181/:4182) and the Guide at 390 by the Create lane's
+`scrollPasses.mjs` with `--css` (the plant from `tools/plants.mjs`), ten runs turn about, read by `tools/readTen.mjs` with
+`--field headDropped` as well as raster; never a push hook during a sitting.
