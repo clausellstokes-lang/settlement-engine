@@ -1207,3 +1207,42 @@ RESUME (from this STATE alone): (1) THE REALM'S PICTURE for unit 6: a scratch ha
 "Construction scope"), at the base d2e2fa2e93 and at 5053d7f3ff, 1440 and 390, rest and focus; push alone. (2) When the
 chair rules (c): if Create's filled box stands, Segmented's chosen face takes it here (the guard's `expectFace` re-pointed,
 old beside new); if item 8 stands, it is the Create lane's to fold crChip. (3) The next unit by the build order.
+
+### THE CHAIR'S RULING ON (c), RECEIVED AFTER THE CLOSE (queued 2026-12-09T03:11Z, read 03:59Z): NOT STARTED
+
+ONE DRAWING FOR EACH KIND OF CONTROL, ACROSS THE SITE (T-57). A SWITCH (`aria-pressed`, one of several chosen: Segmented,
+Create's mode switch) TELLS ITS CHOSEN SIDE BY THE FILLED BOX, as `generate/crChip.js` draws it on the Create lane: the
+chosen side's ground `--oc-ink-strong`, its letters `--sem-page-bg` at 800; the others the button's plain face
+(`--oc-btn-fill` ground, `--oc-btn-border` hairline, `--oc-btn-ink`) at 600; square; no gold. A TAB STRIP (MobileTabStrip)
+tells its chosen tab by weight and the 2 px rule: THAT PART OF UNIT 6 STANDS as built. NOT THIS LANE'S: Create's own
+switch (`ChangeModeBar`, `crChip`) is the Create form lane's file.
+
+WHY NOT BUILT: the ruling reached this seat after its STOP, past its context line; by the seat's rule it is left whole.
+
+RESUME PLAN FOR UNIT 6b (Segmented's chosen side, the filled box), from this STATE alone:
+1. THE ONE PLACE FOR THE FACE: `crChip.js` is NOT on this lane (only on `lane/site-page-create-2026-12-08`), so the face
+   cannot be imported from it here. Write the switch face as a shared constant beside the part (e.g.
+   `primitives/switchFace.js`, exporting the chosen and unchosen tokens above), used by `Segmented.jsx`; the Create lane can
+   later point `crChip.js` at it. Values read from crChip at fe06914c: chosen ground and hairline `var(--oc-ink-strong)`,
+   letters `var(--sem-page-bg)`, 800; unchosen ground `var(--oc-btn-fill)`, hairline `var(--oc-btn-border)`, ink
+   `var(--oc-btn-ink)`, 600; 14 px; square. DECIDE AND RECORD: whether each option carries its own 1 px hairline (crChip's
+   chips do) and whether the group keeps its hairline box (crChip's group has none); the 2 px rule goes.
+2. THE GUARD FIRST: `segmentedTabsDrawing.test.jsx`'s Segmented arm re-pointed (old beside new in the reader's table): chosen
+   ground `var(--oc-ink-strong)`, letters `var(--sem-page-bg)`, 800; unchosen the plain face, 600; square, no shadow, 14 px;
+   the `expectBare` "no ground" arm stays for the TABS only. Red at 38765e865d / f38edb9f47 (the weight-and-rule face). PLANTS:
+   chosen told by weight alone (no ground) is RED; a gold ground; a corner; 12 px; a shadow.
+3. CONTRAST by the `contrast` test BY NAME (`tests/design/contrast.test.js`): add or confirm the pair `--sem-page-bg` on
+   `--oc-ink-strong` (#FBF5E6 on #2C2210: 14.37 by unit 5's table) and `--oc-btn-ink` on `--oc-btn-fill` (#2C2210 on
+   #F4EAD0: 13.05).
+4. CEILINGS: none expected to move (no radius, shadow, rgba or hex added); run `tools/ceilings.mjs` and the two gates.
+5. THE PROOF as unit 6 (two scratch worktrees, base f38edb9f47 twice, then the tip; the probe copy is NOT committed, its
+   source was `rebuild-guard/tools/proofPages.mjs` plus a probe block after the text read: control drawing, `ariaSnapshot`,
+   an 80-press Tab walk, arrow keys, rest and focus clips). Every Segmented on a real page of the set: `gallery`,
+   `gallery-empty`, `gallery-maps`, `gallery-campaigns`, `screen`, `create-basic`, `create-advanced` (1440 and 390).
+6. PICTURES pushed alone, Today (f38edb9f47) beside Rebuilt, every Segmented page above, every state; THE REALM (owed from
+   unit 6 too): a scratch harness mounting Segmented as `surveyor/ConstructionPanel.jsx` mounts it ("Construction scope",
+   `SCOPE_OPTIONS`, size sm), today beside rebuilt, 1440 and 390. No Segmented stands on a dossier page of the set.
+FOLDING CREATE'S SWITCH ONTO THE SHARED SEGMENTED (one line for a later seat): ChangeModeBar mounts `<Segmented
+options={MODE_OPTIONS} value onChange={(id) => id !== value && onChangeMode(id)} ariaLabel="Generation mode" />` again, which
+needs Segmented to carry the 44 px height at a desk too (crChip's `minHeight: 44`; Segmented floors 44 only at a phone) and
+its `.cr-modes-group` layout, and `crChip.js` then serves only Create's other chips.
