@@ -38,6 +38,52 @@ A row dropped from the record is not seen (that is (B)'s ground, as the chair ru
 net-current functions, as `tests/security/*.pglite.test.js` do). The served-copies arms read through it: the real read's
 per-person splice and its sanitizer, run in PGlite on the record, then the client's own fetch over what it returns.
 
+### THE CURE AT THE MINT, PART (A) (written 2026-12-09 04:33 UTC)
+`src/domain/events/mutateEntities.js :: actIdFor(s, event, kind, role, list)`: the identifier is made from the act's identity
+and role as before (`<kind>.e<hash>`); where a thing the record holds (a person, a house or a power, read by `heldIdsOf`) already
+holds it, the next free one is made from the same identity and role with a count beside them (`|2`, `|3`, ...), by the same rule
+at every replay. It carries nothing typed and stores nothing. The four mints pass the record. The hash is unchanged (`actHash`), so
+every identifier an act with an unrepeated identity received at b7eabc449a it receives again. The power row's own identifier
+stays excepted; the stored share-time address is not touched.
+
+### THE READER'S TABLE (every test this seat added or edited; `tests/security/addedThingIdentifier.test.js`; base b7eabc449a)
+| test | the guarantee before | the guarantee after | base | tip | word |
+|---|---|---|---|---|---|
+| ARM (3) ON THE RECORD (the store's own act road) (added) | (none: the lane's arms sent fresh identities only) | two creating acts that carry one identity, sent through the store's own act road, make things of which no two hold one identifier, and the first keeps its identifier; for a person, a power's founder, the card an assignment creates and a house, and across the four families (one identity carried by an act of every family, twice, into one record); 2 tiers; beside a control of two identities | red (every one-identity row; controls clean) | green | CONFIRMED |
+| ARM (3) ON THE SERVED COPIES (the real read's own text run in PGlite, then the product's own fetch) (added) | (none) | a setting the owner made for the first of two things sent under one identity (a person's own reveal; a house's description hidden) changes nothing the gallery read or the players' link shows of the second; 4 families, 2 tiers; beside a control | red (on both served copies, the link included) | green | CONFIRMED |
+| FIGURES 14's ON THE SERVED COPIES (edited: its read) | "...changes nothing either served copy (the gallery read and the players' link, through the product's own fetch with the database answered in memory) shows of the thing added after..." | the same words, the served copies now read as the real read serves them: the migrations' own net-current functions (the sanitizer, the full projection, the per-person splice and the served setting) run in PGlite on the record and the setting, then the product's own fetch over their answer. Title: "ON THE SERVED COPIES (the real read's own text run in PGlite, then the product's own fetch): ..." | | green | CONFIRMED |
+| the other eight tests of the file (D1, D3, G1 ON THE RECORD, G4, G6 and D4 A REPLAY) | unchanged, word for word | unchanged | | 8 of 8 green | CONFIRMED |
+No arm pinned an identifier's exact text, so none was re-aimed. The helpers `shown`, `written` and `settingFor` moved from the
+FIGURES 14 block to the file's scope, unchanged, so arm (3) reads with them.
+- Plants (each against the file run whole, then restored; the mint's sha256 c7c232724476474d... equal after each): #182, the
+  mint's check of the identifiers the record holds taken out: arm (3) ON THE RECORD and ON THE SERVED COPIES red, the rest green.
+  #179 again (the count put back): FIGURES 14's ON THE RECORD and ON THE SERVED COPIES red, as its table says. #180 again (the
+  identity made unrepeatable): A REPLAY red. #181 again (the house's identifier put back to its name): the D1 arm and ON THE
+  RECORD red. CONFIRMED. The next free plant is #183.
+
+### WHAT MOVED
+No golden, fixture, census figure or stored reference figure: an identifier moves only where a record already holds the one the
+act's identity gives, which no fixture or golden drives (FIGURES 14's search: none drives an add or an assign event). One test
+file edited, none added (the census's file count unchanged). The push hook's three gates are read at the push below.
+NOT RUN by this seat (context): the 65 test files that read `mutateEntities.js`, by name, as FIGURES 14 ran them. Owed.
+
+### PART (B), THE SENDERS: NOT BUILT (FIGURES 15 STOP B: this seat's context will not carry it)
+The finding, for the next seat, as a guarantee: on every product road that sends a creating act, no two creating acts sent to one
+record carry one identity. The rows of (m1) that repeat, each a file no other lane of tonight has changed since the join (checked
+against the five lanes of the prompt):
+| file | sender's row of (m1) | the guarantee in one sentence |
+|---|---|---|
+| `src/components/settlement/EventComposer.jsx` | the composer, an intention opened for edit | when the in-place update of a queued intention does not land, and when an act is added to the batch while an intention is open for edit, the act sent takes a fresh identity, never the queued intention's |
+| `src/domain/intent/applyDispatch.js` | the assistant's command road | an op's params never supply the event's identity; it is derived from the command's identity, which differs for every proposal |
+Arm (4) owed: each road above sends twice and two identities go out (red at this tip by the reader's probe, green after), and a
+command run twice is one act (a guard), with a plant each.
+
+### WHAT IS NOT GUARANTEED (in plain words)
+At the mint: an act built by hand that repeats, after an undo, a revert or a removal, the identity of an act whose thing the
+record no longer holds gets that thing's identifier again (the mint stores nothing and cannot tell it from a replay, as ruled).
+Until part (B) is built, two product roads can send such an act: the composer's intention opened for edit, and the assistant's op
+whose params carry an identity. Living things never share an identifier (A) on any road.
+
 ## FIGURES 14: UNIT 7d (i) AMENDED (AN IDENTIFIER ONCE GIVEN IS NEVER GIVEN AGAIN), from 73287b047d on 2026-12-09 (opened 02:25 UTC)
 HEAD taken: `git rev-parse HEAD` = 73287b047d0c5b4bae37ac90ad66091aaa37fc40 (fast-forwarded from f1c9f785c9 to the expected tip).
 THE GUARANTEE (the reader's, taken by the chair): an identifier the record once gave to an added thing is never given to another

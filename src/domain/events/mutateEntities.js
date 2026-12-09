@@ -63,25 +63,41 @@ import { ALLEGIANCE_TUNING, allegianceOf, allegiancePowerFor, assignHandlers, vi
 // ── The identifier of a thing an owner adds ─────────────────────────────────
 
 /**
- * THE IDENTIFIER OF A THING AN OWNER ADDS (FIGURES unit 7d (i), amended by FIGURES 14): made from THE CREATING ACT'S OWN
- * IDENTITY, the event's own `id`, with the thing's kind and its role in the act (one act may make two things: a power and
- * its founder; an assignment and the card it creates), as `<kind>.e<hash>`. GUARANTEES: it holds no part of what the owner
- * typed (the name rides the row's own name field; the identifier is never its road); it depends on nothing the record
- * holds, so an identifier the record once gave is never given to another thing across an undo, a revert or a removal, and
- * nothing stored under it comes to apply to another thing without the owner's act; a replay of the same chain of acts gives
- * the same identifiers (the log keeps each event whole). Nothing new is stored. The hash is two independent 32-bit sums.
- * An act that reaches here with no `id` (no product road sends one) takes the record-local count form, which also holds
- * nothing typed.
+ * THE IDENTIFIER OF A THING AN OWNER ADDS (FIGURES unit 7d (i), amended by FIGURES 14 and FIGURES 15): made from THE
+ * CREATING ACT'S OWN IDENTITY, the event's own `id`, with the thing's kind and its role in the act (one act may make two
+ * things: a power and its founder; an assignment and the card it creates), as `<kind>.e<hash>`. GUARANTEES: it holds no
+ * part of what the owner typed (the name rides the row's own name field; the identifier is never its road); no two things
+ * of one record ever hold one identifier, whatever identity the act carries: where a thing the record holds (a person, a
+ * house or a power) already holds the identifier, the next free one is made from the same identity and role with a count
+ * beside them, by the same rule at every replay; so nothing stored under an identifier comes to apply to another thing the
+ * record holds. With every sender making a fresh identity for each act, an identifier the record once gave is never given
+ * to another thing across an undo, a revert or a removal. A replay of the same chain of acts gives the same identifiers
+ * (the log keeps each event whole, and the record at each act is the same). Nothing new is stored. The hash is two
+ * independent 32-bit sums. An act that reaches here with no `id` (no product road sends one) takes the record-local count
+ * form, which also holds nothing typed.
+ * @param {MutSettlement} s the record the act lands on (read only, for the identifiers its things hold)
  * @param {MutateEvent} event the creating act
  * @param {'institution'|'npc'} kind
  * @param {'house'|'person'|'founder'|'card'} role
  * @param {MutEntity[]} list every row of the kind (read only for an act with no `id`)
  * @returns {string}
  */
-function actIdFor(event, kind, role, list) {
+function actIdFor(s, event, kind, role, list) {
   const act = event?.id;
   if (act == null || String(act) === '') return ordinalIdFor(list, kind);
-  const text = `${kind}|${role}|${String(act)}`;
+  const held = heldIdsOf(s);
+  const base = `${kind}|${role}|${String(act)}`;
+  let id = `${kind}.e${actHash(base)}`;
+  for (let n = 2; held.has(id); n += 1) id = `${kind}.e${actHash(`${base}|${n}`)}`;
+  return id;
+}
+
+/**
+ * Two independent 32-bit sums of a text, as fourteen base-36 characters.
+ * @param {string} text
+ * @returns {string}
+ */
+function actHash(text) {
   let fnv = 0x811c9dc5;
   let djb = 0x1505;
   for (let i = 0; i < text.length; i += 1) {
@@ -89,7 +105,21 @@ function actIdFor(event, kind, role, list) {
     fnv = Math.imul(fnv ^ code, 0x01000193) >>> 0;
     djb = (Math.imul(djb, 33) ^ code) >>> 0;
   }
-  return `${kind}.e${fnv.toString(36).padStart(7, '0')}${djb.toString(36).padStart(7, '0')}`;
+  return `${fnv.toString(36).padStart(7, '0')}${djb.toString(36).padStart(7, '0')}`;
+}
+
+/**
+ * Every identifier a thing of the record holds: its people, its houses and its powers.
+ * @param {MutSettlement} s
+ * @returns {Set<string>}
+ */
+function heldIdsOf(s) {
+  const held = new Set();
+  for (const rows of [s?.npcs, s?.institutions, s?.powerStructure?.factions, s?.factions]) {
+    if (!Array.isArray(rows)) continue;
+    for (const row of rows) if (row?.id != null && row.id !== '') held.add(String(row.id));
+  }
+  return held;
 }
 
 /**
@@ -286,7 +316,7 @@ function addInstitution(s, event) {
     return next;
   }
   const newInst = {
-    id: actIdFor(event, 'institution', 'house', list),
+    id: actIdFor(s, event, 'institution', 'house', list),
     name,
     category: event.payload?.category || 'civic',
     status: 'active',
@@ -505,7 +535,7 @@ function foundingMemberFor(s, event, name) {
   // file's fourth any-hole against a MONOTONE-DOWN allowance of three — declaring the
   // field retired it at the root instead of widening the ledger.
   const npc = createNpc({
-    id: actIdFor(event, 'npc', 'founder', s.npcs),
+    id: actIdFor(s, event, 'npc', 'founder', s.npcs),
     name: founderName,
     role: event.payload?.founderRole || 'Head',
     // ⭐ A ONE-FIELD ASSERTION, NOT A RE-WIDENING. Dropping the whole-object `any`
@@ -546,7 +576,7 @@ function foundingMemberFor(s, event, name) {
  */
 function addNpc(s, event) {
   const npc = createNpc(/** @type {MutEntity} */ ({
-    id: actIdFor(event, 'npc', 'person', s.npcs),
+    id: actIdFor(s, event, 'npc', 'person', s.npcs),
     name: labelFromTarget(event.targetId) || event.payload?.name,
     role: event.payload?.role,
     importance: event.payload?.importance || 'notable',
@@ -631,7 +661,7 @@ function killNpcMutation(s, event) {
  * @param {MutateEvent} event
  */
 function assignNpcMutation(s, event) {
-  const npc = findNpc(s, event.targetId) || createNpc({ id: actIdFor(event, 'npc', 'card', s.npcs), name: labelFromTarget(event.targetId) });
+  const npc = findNpc(s, event.targetId) || createNpc({ id: actIdFor(s, event, 'npc', 'card', s.npcs), name: labelFromTarget(event.targetId) });
   const institutionId = event.payload?.institutionId;
   const inst = institutionId ? findInstitution(s, institutionId) : null;
   const result = assignNpcToRole({

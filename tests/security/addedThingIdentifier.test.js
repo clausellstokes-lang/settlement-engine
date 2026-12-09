@@ -48,6 +48,21 @@ import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galle
 import { scrubUndoneEvent } from '../../src/domain/events/undoEvent.js';
 import { supabase } from '../../src/lib/supabase.js';
 import { fetchPublicDossier } from '../../src/lib/gallery.js';
+// FIGURES 15: the store as the product composes it, its saves and campaigns answered in memory (as
+// tests/store/settlementSlice.stressorBridge.test.js answers them).
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+vi.mock('../../src/lib/campaigns.js', () => ({
+  isCampaignActive: (/** @type {any} */ c) => (c?.accessState || 'active') === 'active',
+  campaigns: { loadCached: vi.fn(() => []), cache: vi.fn(), list: vi.fn(() => Promise.resolve([])), upsert: vi.fn((/** @type {any} */ c) => Promise.resolve(c?.id)), delete: vi.fn(() => Promise.resolve()), isConfigured: false },
+}));
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { createCampaignSlice } from '../../src/store/campaignSlice.js';
+import { createCampaignRegionalSlice } from '../../src/store/campaignRegionalSlice.js';
+import { createCampaignWorldPulseSlice } from '../../src/store/campaignWorldPulseSlice.js';
+import { PGlite } from '@electric-sql/pglite';
+import { netCurrentFunctionsSql } from './migrationChainPglite.js';
 
 /** @typedef {any} Rec */
 
@@ -260,6 +275,27 @@ const ROADS = {
 const FIRST = { person: 'Ser Vell Ashcombe', founder: 'The Hollow Lantern', card: 'Ser Vell Ashcombe', house: 'Ashcombe Tallow Hall' };
 const OTHER = { person: 'Orrin Mott', founder: 'The Brine Compact', card: 'Orrin Mott', house: 'Mott Rope Walk' };
 
+/** What a served copy shows of one thing: its row, found by its identifier, whole. */
+const shown = (/** @type {Rec} */ page, /** @type {Kind} */ kind, /** @type {string} */ id) =>
+  JSON.stringify((page?.[KINDS[kind].list] || []).filter((/** @type {Rec} */ r) => r?.id === id));
+/** The owner writes on a thing what a setting can show or hide (as the owner's editor writes it). */
+function written(/** @type {Rec} */ rec, /** @type {Kind} */ kind, /** @type {string} */ id, /** @type {string} */ mark) {
+  const r = structuredClone(rec);
+  for (const row of r[KINDS[kind].list] || []) {
+    if (row?.id !== id) continue;
+    if (kind === 'house') row.description = `${mark} keeps its doors at the river`;
+    else { row.goal = `${mark} seeks the old well`; row.secret = `${mark} owes the tanners`; }
+  }
+  return r;
+}
+/**
+ * The owner's setting for one thing, one that changes what a served copy shows of it: a person's own reveal of what the
+ * owner keeps for the table (a member override); a house's description hidden (a veil field).
+ */
+const settingFor = (/** @type {Kind} */ kind, /** @type {string} */ id) => (kind === 'house'
+  ? writeShareVeil({}, [{ address: `field:institution:${id}:description`, hidden: true }])
+  : writeShareVeil({ [id]: { revealDm: true } }, []));
+
 describe('an identifier the record once gave to an added thing is never given to another thing', () => {
   test('ON THE RECORD: add a thing, then undo the add, revert to before it, or remove its row; a thing added after takes another identifier, under any name, for each of the four families', () => {
     const bad = [];
@@ -286,44 +322,11 @@ describe('an identifier the record once gave to an added thing is never given to
     expect(read).toBeGreaterThanOrEqual(TIERS.length * Object.keys(KINDS).length * Object.keys(ROADS).length);
   });
 
-  /** Serve a record as the players are served it: the gallery read and the players' link, under the owner's setting. */
-  async function served(/** @type {Rec} */ rec, /** @type {Rec} */ overrides) {
-    const gallery_member_overrides = overrides;
-    supabase.rpc.mockImplementation((/** @type {string} */ name) => {
-      if (name === 'get_gallery_dossier') return Promise.resolve({ data: [{ id: 'set-once', public_slug: 'idonce01', name: rec.name, tier: rec.tier, data: rec, gallery_share_dm: false, gallery_member_overrides }], error: null });
-      return Promise.resolve({ data: null, error: null });
-    });
-    const listed = await fetchPublicDossier('idonce01');
-    supabase.rpc.mockImplementation((/** @type {string} */ name) => {
-      if (name === 'get_gallery_dossier') return Promise.resolve({ data: [], error: null });
-      if (name === 'get_unlisted_dossier') return Promise.resolve({ data: { id: 'set-once', name: rec.name, tier: rec.tier, slug: 'u'.repeat(42), unlisted: true, author_name: 'The Owner', dossier: rec, gallery_share_dm: false, gallery_member_overrides }, error: null });
-      return Promise.resolve({ data: null, error: null });
-    });
-    const linked = await fetchPublicDossier('u'.repeat(42));
-    return { gallery: listed?.settlement, link: linked?.settlement };
-  }
-  /** What a served copy shows of one thing: its row, found by its identifier, whole. */
-  const shown = (/** @type {Rec} */ page, /** @type {Kind} */ kind, /** @type {string} */ id) =>
-    JSON.stringify((page?.[KINDS[kind].list] || []).filter((/** @type {Rec} */ r) => r?.id === id));
-  /** The owner writes on a thing what a setting can show or hide (as the owner's editor writes it). */
-  function written(/** @type {Rec} */ rec, /** @type {Kind} */ kind, /** @type {string} */ id, /** @type {string} */ mark) {
-    const r = structuredClone(rec);
-    for (const row of r[KINDS[kind].list] || []) {
-      if (row?.id !== id) continue;
-      if (kind === 'house') row.description = `${mark} keeps its doors at the river`;
-      else { row.goal = `${mark} seeks the old well`; row.secret = `${mark} owes the tanners`; }
-    }
-    return r;
-  }
-  /**
-   * The owner's setting for one thing, one that changes what a served copy shows of it: a person's own reveal of what the
-   * owner keeps for the table (a member override); a house's description hidden (a veil field).
-   */
-  const settingFor = (/** @type {Kind} */ kind, /** @type {string} */ id) => (kind === 'house'
-    ? writeShareVeil({}, [{ address: `field:institution:${id}:description`, hidden: true }])
-    : writeShareVeil({ [id]: { revealDm: true } }, []));
+  /** Serve a record as the players are served it: the gallery read and the players' link, under the owner's setting, as the
+   *  real read serves them (FIGURES 15: its own text run in PGlite, then the product's own fetch). */
+  const served = (/** @type {Rec} */ rec, /** @type {Rec} */ overrides) => servedByTheRealRead(rec, overrides);
 
-  test('ON THE SERVED COPIES: a setting the owner made for the first thing changes nothing any served copy shows of a thing added after it left the record, for each of the four families', async () => {
+  test('ON THE SERVED COPIES (the real read\'s own text run in PGlite, then the product\'s own fetch): a setting the owner made for the first thing changes nothing any served copy shows of a thing added after it left the record, for each of the four families', async () => {
     const bad = [];
     let bites = 0;
     let read = 0;
@@ -398,4 +401,156 @@ describe('an identifier the record once gave to an added thing is never given to
     }
     expect(bad).toEqual([]);
   });
+});
+
+// ── FIGURES 15: one identity sent twice, on the product's own road ─────────────────────────────────────────────────────────
+
+/** The store as the product composes it (the settlement and campaign slices, the companions stubbed). */
+function makeStore() {
+  return create(immer((/** @type {any[]} */ ...a) => ({
+    auth: { user: null, tier: 'free', loading: false },
+    config: { settType: 'town', culture: 'germanic', terrain: 'grassland', tradeRouteAccess: 'road' },
+    institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {},
+    importedNeighbour: null, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {},
+    // @ts-ignore the slices take the store's own set/get/api
+    ...createCampaignSlice(...a), ...createCampaignRegionalSlice(...a), ...createCampaignWorldPulseSlice(...a), ...createSettlementSlice(...a),
+  })));
+}
+/** A store holding one record, as the owner's editor holds it. @param {Rec} rec */
+function storeWith(rec) {
+  const data = new Map();
+  globalThis.localStorage = /** @type {any} */ ({ getItem: (/** @type {string} */ k) => data.get(k) ?? null, setItem: (/** @type {string} */ k, /** @type {string} */ v) => { data.set(k, String(v)); }, removeItem: (/** @type {string} */ k) => { data.delete(k); }, clear: () => data.clear() });
+  const store = makeStore();
+  const save = { id: 'once', name: rec.name, tier: rec.tier, settlement: structuredClone(rec), seed: 'once',
+    campaignState: { phase: 'draft', eventLog: [], systemState: null, locks: {}, generatedAt: '2026-01-01T00:00:00.000Z', editedAt: '2026-01-01T00:00:00.000Z', canonizedAt: null, lastExportAt: null } };
+  store.setState((/** @type {any} */ st) => { st.savedSettlements = [save]; });
+  store.getState().hydrateFromSave(save);
+  return store;
+}
+/**
+ * The owner's act through the store's own road; the rows it appended to the kind's list (by place, not by identifier, so a
+ * row that came under an identifier the record already held is still counted), each as its identifier and its name.
+ * @param {any} store @param {Kind} kind @param {string} typed @param {string} identity
+ */
+function sendOne(store, kind, typed, identity) {
+  const k = KINDS[kind];
+  const s = store.getState().settlement;
+  const house = (s.institutions || []).find((/** @type {Rec} */ i) => i?.id && i.status !== 'removed');
+  const before = (s[k.list] || []).length;
+  store.getState().applyEvent({ id: identity, type: k.type, targetId: typed, description: '', payload: kind === 'card' ? { institutionId: house?.id, role: 'Steward' } : {} });
+  const after = store.getState().settlement[k.list] || [];
+  return after.slice(before).map((/** @type {Rec} */ r) => ({ id: String(r?.id), name: String(r?.name) }));
+}
+/** Does the record still hold this thing under its identifier? @param {Rec} rec @param {Kind} kind @param {{ id: string, name: string }} t */
+const stillHolds = (rec, kind, t) => (rec[KINDS[kind].list] || []).some((/** @type {Rec} */ r) => String(r?.id) === t.id && String(r?.name) === t.name);
+/** Every identifier held by two or more things of the record (people, houses, powers). @param {Rec} rec */
+function heldTwice(rec) {
+  const seen = new Map();
+  for (const rows of [rec?.npcs, rec?.institutions, rec?.powerStructure?.factions]) for (const r of rows || []) {
+    if (r?.id == null) continue;
+    seen.set(String(r.id), (seen.get(String(r.id)) || 0) + 1);
+  }
+  return [...seen].filter(([, n]) => n > 1).map(([id]) => id);
+}
+
+/** @type {any} */
+let PG = null;
+/** The real read's own text, the migrations' net-current functions, run in PGlite. */
+async function realRead() {
+  if (PG) return PG;
+  PG = new PGlite();
+  await PG.exec('create schema if not exists public;');
+  await PG.exec(netCurrentFunctionsSql());
+  await PG.exec(netCurrentFunctionsSql(['_gallery_sanitize_public_json', '_gallery_dm_full_json', '_gallery_npc_key', '_gallery_apply_member_overrides', '_gallery_public_member_overrides']));
+  return PG;
+}
+/**
+ * Serve a record as the real read serves it (the gallery read's and the players' link's own splice of the record with the
+ * owner's setting, run in PGlite), then through the product's own fetch.
+ * @param {Rec} rec @param {Rec} overrides
+ */
+async function servedByTheRealRead(rec, overrides) {
+  const db = await realRead();
+  const q = async (/** @type {string} */ sql) => (await db.query(sql, [JSON.stringify(rec), JSON.stringify(overrides)])).rows[0].out;
+  const galleryData = await q('select public._gallery_apply_member_overrides(public._gallery_sanitize_public_json($1::jsonb), public._gallery_dm_full_json($1::jsonb), $2::jsonb, false, false, false) as out');
+  const galleryOverrides = await q('select public._gallery_public_member_overrides($2::jsonb, false) as out where $1::jsonb is not null');
+  const linkData = await q('select public._gallery_apply_member_overrides(public._gallery_sanitize_public_json($1::jsonb), public._gallery_sanitize_public_json($1::jsonb), $2::jsonb, false, false, false) as out');
+  const linkOverrides = await q(`select ($2::jsonb #- '{$veil,snapshot}') as out where $1::jsonb is not null`);
+  supabase.rpc.mockImplementation((/** @type {string} */ name) => {
+    if (name === 'get_gallery_dossier') return Promise.resolve({ data: [{ id: 'set-once', public_slug: 'idonce01', name: rec.name, tier: rec.tier, data: galleryData, gallery_share_dm: false, gallery_member_overrides: galleryOverrides }], error: null });
+    return Promise.resolve({ data: null, error: null });
+  });
+  const listed = await fetchPublicDossier('idonce01');
+  supabase.rpc.mockImplementation((/** @type {string} */ name) => {
+    if (name === 'get_gallery_dossier') return Promise.resolve({ data: [], error: null });
+    if (name === 'get_unlisted_dossier') return Promise.resolve({ data: { id: 'set-once', name: rec.name, tier: rec.tier, slug: 'u'.repeat(42), unlisted: true, author_name: 'The Owner', dossier: linkData, gallery_share_dm: false, gallery_member_overrides: linkOverrides }, error: null });
+    return Promise.resolve({ data: null, error: null });
+  });
+  const linked = await fetchPublicDossier('u'.repeat(42));
+  return { gallery: listed?.settlement, link: linked?.settlement };
+}
+
+/** Names for the acts that send one identity into one record across the four families (each a thing of its own). */
+const ACROSS = {
+  first: { person: 'Alder Wynn', founder: 'The Copper Ring', card: 'Brisk Tallow', house: 'Wynn Salt Pans' },
+  second: { person: 'Cass Merrow', founder: 'The Reed Compact', card: 'Dunn Halse', house: 'Merrow Kiln Yard' },
+};
+
+describe('FIGURES 15: two creating acts that carry one identity, sent through the store\'s own road', () => {
+  test('ON THE RECORD (the store\'s own act road): two acts of one identity make things that hold no identifier between them, in each of the four families and across them, 2 tiers; beside a control of two identities', () => {
+    const bad = [];
+    let read = 0;
+    for (const tier of TIERS) {
+      const birthTwice = new Set(heldTwice(BIRTHS[tier]));
+      const fresh = (/** @type {Rec} */ rec) => heldTwice(rec).filter((id) => !birthTwice.has(id));
+      for (const kind of /** @type {Kind[]} */ (Object.keys(KINDS))) for (const control of [false, true]) {
+        const store = storeWith(BIRTHS[tier]);
+        const one = `ev_one_${tier}_${kind}`;
+        const a = sendOne(store, kind, FIRST[kind], one);
+        const b = sendOne(store, kind, OTHER[kind], control ? `ev_two_${tier}_${kind}` : one);
+        const label = `${tier} ${kind} ${control ? '(control: two identities)' : '(one identity twice)'}`;
+        if (a.length !== 1) { bad.push(`${label}: the first act made ${a.length} rows`); continue; }
+        read += 1;
+        const rec = store.getState().settlement;
+        if (!stillHolds(rec, kind, a[0])) bad.push(`${label}: the first thing no longer holds its identifier`);
+        if (b.length !== 1) bad.push(`${label}: the second act made ${b.length} rows`);
+        if (fresh(rec).length) bad.push(`${label}: ${fresh(rec).length} identifiers held by two things`);
+      }
+      // across the families: one identity carried by an act of every family, twice, into one record
+      const store = storeWith(BIRTHS[tier]);
+      for (const round of /** @type {const} */ (['first', 'second'])) for (const kind of /** @type {Kind[]} */ (Object.keys(KINDS))) sendOne(store, kind, ACROSS[round][kind], `ev_one_${tier}_across`);
+      read += 1;
+      if (fresh(store.getState().settlement).length) bad.push(`${tier} across the families: ${fresh(store.getState().settlement).length} identifiers held by two things`);
+    }
+    expect(bad).toEqual([]);
+    expect(read).toBe(TIERS.length * (Object.keys(KINDS).length * 2 + 1));
+  });
+
+  test('ON THE SERVED COPIES (the real read\'s own text run in PGlite, then the product\'s own fetch): a setting the owner made for the first of two things sent under one identity changes nothing any served copy shows of the second, four families, 2 tiers; beside a control of two identities', async () => {
+    const bad = [];
+    let bites = 0;
+    let read = 0;
+    const none = writeShareVeil({}, []);
+    for (const tier of TIERS) for (const kind of /** @type {Kind[]} */ (Object.keys(KINDS))) for (const control of [false, true]) {
+      const store = storeWith(BIRTHS[tier]);
+      const one = `ev_one_${tier}_${kind}_served`;
+      const a = sendOne(store, kind, FIRST[kind], one);
+      const b = sendOne(store, kind, OTHER[kind], control ? `ev_two_${tier}_${kind}_served` : one);
+      const label = `${tier} ${kind} ${control ? '(control)' : '(one identity twice)'}`;
+      if (a.length !== 1 || b.length !== 1) { bad.push(`${label}: the acts made ${a.length} and ${b.length} rows`); continue; }
+      const rec = written(written(store.getState().settlement, kind, b[0].id, 'The second'), kind, a[0].id, 'The first');
+      const setting = settingFor(kind, a[0].id);
+      const withIt = await servedByTheRealRead(rec, setting);
+      const without = await servedByTheRealRead(rec, none);
+      if (['gallery', 'link'].some((r) => shown(withIt[r], kind, a[0].id) !== shown(without[r], kind, a[0].id))) bites += 1;
+      else bad.push(`${label}: the setting changes nothing of the first thing`);
+      for (const r of ['gallery', 'link']) {
+        read += 1;
+        if (shown(withIt[r], kind, b[0].id) !== shown(without[r], kind, b[0].id)) bad.push(`${label}, ${r}: the first thing's setting changes what is shown of the second`);
+      }
+    }
+    expect(bad).toEqual([]);
+    expect(bites).toBe(TIERS.length * Object.keys(KINDS).length * 2);
+    expect(read).toBe(TIERS.length * Object.keys(KINDS).length * 2 * 2);
+  }, 600000);
 });
