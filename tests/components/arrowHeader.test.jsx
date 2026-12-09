@@ -148,6 +148,8 @@ import { navigate } from '../../src/hooks/useRoute.js';
 
 const ROOT = process.cwd();
 const WIDTH = 1440;
+/** A settlement in hand: Create shows the made settlement (the dossier), never washed. */
+const MADE = Object.freeze({ name: 'Ashford' });
 
 /** Give the document element a clientWidth (jsdom reports 0). */
 const setClientWidth = (w) => {
@@ -455,7 +457,12 @@ describe('(f) THE ONE WRITER: the painted lengths', () => {
   });
 
   test('main reserves the hang on every view but the landing, which pulls its hero up under the header', () => {
+    // The example view is the made settlement (the dossier's view: Create with a settlement in
+    // hand), a state that keeps today's ground for good; Create's first screen stands on the
+    // wash, which owns the room around the page (styles/siteWash.css), so main has no padding there.
+    H.storeState = makeState({ settlement: MADE });
     const view = render(<App />);
+    expect(view.container.querySelector('.parchment-bg').classList.contains('page-wash'), 'the example stands on today\'s ground').toBe(false);
     const main = view.container.querySelector('main#main-content');
     expect(main.style.paddingTop).toBe(`calc(${ARROW_HANG} + 16px)`);
     cleanup();
@@ -505,6 +512,8 @@ describe('(g) the breakpoint arms', () => {
   test('640 to 1023 px: the compact arrow, a six-seat bar in the painting\'s order, desktop paddings, and the page clears the bar', () => {
     H.narrow = true;
     setClientWidth(800);
+    // The made settlement, as in (f): a page on today's ground, whose main carries the paddings.
+    H.storeState = makeState({ settlement: MADE });
     const { container } = render(<App />);
     expect(header(container).getAttribute('data-sf-arrow-header')).toBe('compact');
     expect(header(container).querySelector('nav')).toBeNull();

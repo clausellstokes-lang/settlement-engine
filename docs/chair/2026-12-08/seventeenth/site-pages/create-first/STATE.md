@@ -1,4 +1,41 @@
-SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
+SITE-PAGE CREATE-FIRST (seat 5 at work): unit 1 pushed; seat 4's line was: SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
+
+## SITE-PAGE CREATE FIRST 5
+
+`git rev-parse HEAD` at the start: ade106e53c2c62b3410d80ed32d066b1ceca7d36 (the lane's tip; the container's checkout stood
+at 8954094bc and was fast-forwarded to it, the worktree clean, nothing local lost). The plan: seat 4's RESUME PLAN below,
+in the chair's order of 2026-12-09 01:31 UTC: unit 1 the arrowHeader re-cast and its browser proof, unit 2 R2 (the
+walker), unit 3 R1 (the scroll button, a row for the owner), unit 4 R3 (the record), unit 5 the join (only when it holds
+the ground's cure ebb3d3b308), unit 6 the proofs and the close.
+
+### UNIT 1, THE SHELL'S HANG ON A PAGE OF TODAY'S GROUND, AND ON THE WASHED FIRST SCREEN IN A BROWSER
+
+THE RE-CAST (`tests/components/arrowHeader.test.jsx`): arms (f) "main reserves the hang on every view but the landing,
+which pulls its hero up under the header" and (g) "640 to 1023 px: the compact arrow, a six-seat bar in the painting's
+order, desktop paddings, and the page clears the bar" take as their example THE MADE SETTLEMENT (the route `generate`
+with a settlement in hand, `wizardMode` null: `viewPage` names it `settlement`, the dossier's view, which no lane lists
+and no wave washes), by one line each, `H.storeState = makeState({ settlement: MADE })`, `MADE` a frozen `{ name:
+'Ashford' }` (App reads the settlement only for truthiness; GenerateWizard is mocked in this file). The first choice of
+the ruling reached cheaply; `settlements` was not needed. (f) gains one anchor: "the example stands on today's ground"
+(the wrapper carries no `page-wash`); planted by taking the settlement out of (f): red, "the example stands on today's
+ground: expected true to be false"; restored, `cmp` equal. BY EXECUTION: the tip before, 2 failed 26 passed (28), (f)
+`expected '' to be 'calc(var(--sf-arrow-hang, 0px) + 16px)'`, (g) `expected [ '', '', '' ] to deeply equal [ '24px',
+'16px', '24px' ]`; after, 28 passed (28).
+
+THE VISITOR'S GUARANTEE ON THE WASHED FIRST SCREEN: no browser case held it (`e2e/arrow-header.spec.js` "below the band
+the feather is painted, a click reaches the page, and main starts clear of it" reads it on /terms at 1440 only, and
+reads main's first child's box, not the first word). ADDED: `e2e/create-first-screen.spec.js`, "Create's first screen on
+the wash (Chromium) > at ${width} px a visitor's first word or control stands clear of the header's hang", at 1440 (the
+full arrow) and at 800 (the compact arrow): on /create as a visitor, at the top of the page, the topmost visible word or
+control inside main starts at or below the header's bottom plus the hang the header writes; presence controls: the
+wrapper is `page-wash` on the outline `create`, the header wrote a hang, a word was found. BY EXECUTION (Chromium
+/opt/pw-browsers/chromium, through a scratch config that adds only the executable and the one dev server, the repository's
+config untouched): the tip 2 passed; THE PLANT, `src/styles/siteWash.css` the `.page-wash .sg` head room
+`calc(var(--wash-band) + var(--wash-dt))` set to `0`: 2 failed ("the first thing ("The town is simulated, so each piece
+exp") at 85.796875 px; the hang ends at 106.796875 px", at 1440); restored, `cmp` equal, `git diff` empty.
+THE NEW FILE'S WALKERS: `negativeAssertionAnchor.walker` 9 of 9 green without the file and with it;
+`sovereigntyLightingContract.walker -t "EACH-FAMILY PARK DEBT"` 1 passed 33 skipped, the same without and with it.
+eslint on both files: 0 errors, 0 warnings.
 
 ## SITE-PAGE CREATE FIRST 4
 
@@ -556,6 +593,9 @@ guarantee is its title; where the title is unchanged, the line that changed is q
 | `tests/components/foundingWorldsCardsPlate.test.jsx`, NEW (the chair's correction, 22:40) | (none) | "the new cards' picture is the old strip: full width, the old height, cropped by cover": "the old component still names its height"; "at ${label}: every picture's height is the old component's constant, its width the card's, cover" |
 | `tests/ui/createFirstGaugeAlternates.test.jsx`, NEW (unit F) | (none) | "the six-station gauge at phone width: the names alternate on two lines": "every second station drops its name below a gold hairline leader; the others stay on the rule"; "neither a name nor a figure wraps, and a station claims no width of its own text"; "CONTROL: at desk width no name drops and no leader is drawn" |
 | `tests/components/__fixtures__/foundingWorlds.{idle,refused}.html`, NEW (recorded at the base, unit B) | (none) | the old component's markup, read by the guard "the old component's markup ... does not move" |
+| `tests/components/arrowHeader.test.jsx`, "(f) ... main reserves the hang on every view but the landing, which pulls its hero up under the header" (title unchanged; seat 5) | its example the route `generate` with no settlement (Create's first screen), `const view = render(<App />);` | the made settlement: `H.storeState = makeState({ settlement: MADE });` before the render, and the anchor `expect(...classList.contains('page-wash'), 'the example stands on today\'s ground').toBe(false)` |
+| the same file, "(g) ... 640 to 1023 px: the compact arrow, a six-seat bar in the painting's order, desktop paddings, and the page clears the bar" (title unchanged; seat 5) | its example the route `generate` with no settlement | the made settlement, `H.storeState = makeState({ settlement: MADE });` before the render |
+| `e2e/create-first-screen.spec.js`, NEW (seat 5) | (none) | "at 1440 px / at 800 px a visitor's first word or control stands clear of the header's hang" (on the wash `create`) |
 
 ## RESUME PLAN (seat 3's; from this file alone)
 
