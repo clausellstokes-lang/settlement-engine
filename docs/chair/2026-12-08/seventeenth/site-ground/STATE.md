@@ -1156,3 +1156,88 @@ f2b4f26ff, unit 4 91eaaf4df, unit 5 be3635f35, proof (a) re-cast this commit. A 
 the /terms 390 finding (accepted, or a cure to find). HOW THIS SEAT RAN THINGS: as
 SITE-GROUND 6's note (npm ci; the Playwright browser links in a scratch folder); the scroll sitting served the two
 dist folders with a 12-line static server in the scratchpad (mainChildren.mjs's own `serve` does the same).
+
+## SITE-GROUND 8
+
+`git rev-parse HEAD` at the seat's start: ebb3d3b3082f7dda55ca47ebfa69820e9a3c62f7 (the container's checkout stood at
+91ebd67cf and was fast-forwarded to the lane's tip, the tree clean). The lane's one writer from 2026-12-09 00:39 UTC.
+
+THE CHAIR'S RULING ON THE PREDECESSOR'S ONE OPEN ROW, word for word: THE /terms 390 (iii) FINDING IS ACCEPTED AS NO
+DIFFERENCE, AND THE CURE IS BUILT. Over the ten runs the tip dropped 17 starts (2,1,1,1,2,0,2,3,2,3) against the base's
+14 (1,2,1,2,1,1,2,1,2,1), the same frame on both sides (the second after the jump); the means differ by 0.3 a run and
+the standard error of that difference is 0.34, so the sitting cannot tell them apart; readings (i) and (ii) pass and
+the Guide passes all three. The predecessor's close is re-named `SITE-GROUND 7 BUILT ebb3d3b30` by this ruling. HOW
+THE CHAIR JUDGES A TEN-RUN SITTING FROM NOW ON (every lane): the three-run sitting's middle run stays the screen that
+orders ten runs; on the ten runs a reading is a real finding when the page's mean exceeds the reference's by more than
+twice the standard error of the difference (the square root of the sum of each side's variance over ten), and no
+difference otherwise; a seat sends both lists of ten.
+
+THE OWNER'S ORDER (2026-12-09, about the New password page): "Isn't the new border (on the right) way taller than it
+needs to be. Can it be measured to be at an appropriate dimension according to the bottom text on display and width?
+Can you do that for all such cases?"
+
+### UNIT 1: THE MEASURE (`tools/paperSize.mjs`; its rows in `paper-size/measure-*.json`)
+
+`node <tools>/paperSize.mjs --dist <built dist> --routes <r,...> [--widths 1440,390] [--ref /terms] [--json <file>]`
+(its head is its usage). On a production build (`npm run build -- --mode e2e --outDir <dir>`; the postbuild
+prerender looks for `./dist` and says so; the pages are served by the tool's own static server with the app's
+fallback), each page at rest, scrolled to its end, in document pixels: LAST the bottom of the last thing (the lowest
+visible element in `<main>` with its own text, or a control, image or drawing); FOOT the foot of the opaque paper
+(main::before's box less `--wash-db`); FOOTER the footer's top; WIDEST the widest such thing; PAPERW the opaque paper's
+width (the box less `--wash-dl` and `--wash-dr`, clipped to the screen); ROOM = FOOT - LAST; SLACK = PAPERW - WIDEST.
+The reference is /terms (a long reading page). SHORT: ROOM above the reference's by more than 1 px; NARROW: SLACK above
+the reference's (THE READING RELATION) by more than 1 px; each with the pixels.
+The tip's seven washed pages from this tree's build; the sign-in family from a SCRATCH MERGE, never pushed
+(`lane/site-page-signin-2026-12-08` at 1e024e67af merged `--no-commit` into ebb3d3b30 in a worktree under the
+scratchpad; two conflicts, both shared lines: WASH_NAMES and VIEW_GROUNDS took both lanes' entries, the grammar
+sheet's test took both describe blocks; the generator then wrote `wash-signin.css`, `--check` OK, 7 outlines).
+Run 2026-12-09 00:43 UTC.
+
+THE LONG PAGE'S ROOM (the chair asked it first): 80 px at 1440 and 64 px at 390 on /terms, /refunds, /privacy, /first-hundred,
+/about/what-this-is and /about/guide (the sheet's bottom padding, 64 and 48, and the last paragraph's own bottom margin,
+16); /roadmap 64 and 48 (its last thing, a span in a list, carries no margin of its own). NOT BETWEEN 16 AND 32 PX:
+sent to the chair before any build (below). THE READING RELATION: 114 px at 1440 (paper 666 beside the 552 line: 57 a
+side), 40 px at 390 (390 beside 350: 20 a side).
+
+| page | width | last | foot | footer | widest | paperW | room | slack | SHORT | NARROW |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| /terms | 1440 | 3666 | 3746 | 3981 | 552 | 666 | 80 | 114 | - | - |
+| /refunds | 1440 | 3666 | 3746 | 3981 | 552 | 666 | 80 | 114 | - | - |
+| /privacy | 1440 | 3830 | 3910 | 4140 | 552 | 666 | 80 | 114 | - | - |
+| /first-hundred | 1440 | 766 | 846 | 1064 | 552 | 666 | 80 | 114 | - | - |
+| /about/what-this-is | 1440 | 5531 | 5611 | 5828 | 666 | 666 | 80 | 0 | - | - |
+| /roadmap | 1440 | 1673 | 1737 | 1969 | 552 | 666 | 64 | 114 | - | - |
+| /about/guide | 1440 | 10740 | 10820 | 11069 | 554 | 666 | 80 | 112 | - | - |
+| /signin | 1440 | 825 | 889 | 1129 | 460 | 666 | 64 | 206 | - | NARROW +92 |
+| /register | 1440 | 613 | 677 | 917 | 460 | 666 | 64 | 206 | - | NARROW +92 |
+| /reset-password | 1440 | 510 | 660 | 900 | 460 | 666 | 150 | 206 | SHORT +70 | NARROW +92 |
+| /set-new-password | 1440 | 456 | 660 | 900 | 460 | 666 | 204 | 206 | SHORT +124 | NARROW +92 |
+| /verify-email | 1440 | 323 | 660 | 900 | 460 | 666 | 337 | 206 | SHORT +257 | NARROW +92 |
+| /confirm-email | 1440 | 323 | 660 | 900 | 460 | 666 | 337 | 206 | SHORT +257 | NARROW +92 |
+| /terms | 390 | 4925 | 4989 | 5178 | 350 | 390 | 64 | 40 | - | - |
+| /refunds | 390 | 4925 | 4989 | 5178 | 350 | 390 | 64 | 40 | - | - |
+| /privacy | 390 | 5256 | 5320 | 5505 | 350 | 390 | 64 | 40 | - | - |
+| /first-hundred | 390 | 849 | 913 | 1088 | 350 | 390 | 64 | 40 | - | - |
+| /about/what-this-is | 390 | 7289 | 7353 | 7527 | 350 | 390 | 64 | 40 | - | - |
+| /roadmap | 390 | 2099 | 2147 | 2333 | 350 | 390 | 48 | 40 | - | - |
+| /about/guide | 390 | 14303 | 14367 | 14567 | 350 | 390 | 64 | 40 | - | - |
+| /signin | 390 | 843 | 891 | 1084 | 350 | 390 | 48 | 40 | - | - |
+| /register | 390 | 634 | 682 | 875 | 350 | 390 | 48 | 40 | - | - |
+| /reset-password | 390 | 559 | 651 | 844 | 350 | 390 | 92 | 40 | SHORT +28 | - |
+| /set-new-password | 390 | 478 | 651 | 844 | 350 | 390 | 173 | 40 | SHORT +109 | - |
+| /verify-email | 390 | 369 | 651 | 844 | 350 | 390 | 282 | 40 | SHORT +218 | - |
+| /confirm-email | 390 | 369 | 651 | 844 | 350 | 390 | 282 | 40 | SHORT +218 | - |
+
+READ: no washed page on this tree is SHORT or NARROW at either width (/about/what-this-is reads SLACK 0: a figure's
+caption spans the whole sheet box; it is wider, not narrower). THE SIGN-IN FAMILY at 1440: every page NARROW by 92 px
+(the lane's sheet is 572 px, 460 + 2 x 56, `signinSheet.css`, but the listing says `reading`, so the paper stands at
+666); Reset SHORT by 70, New password by 124, Verify and Confirmed by 257 (the paper runs to 240 px above the footer
+whatever the page holds); Sign in and Register fill their paper (their room, 64, is the reference's less the last
+paragraph's margin, 16). At 390: Reset SHORT by 28, New password by 109, Verify and Confirmed by 218; none NARROW (the
+phone's paper is edge to edge by design).
+
+THE FIGURE SENT TO THE CHAIR BEFORE ANY BUILD (2026-12-09 ~00:47 UTC): the long page's room is 80 px at 1440 and 64 px at
+390, not the 16 to 32 of "one line's room". This seat recommends building to the guarantee as written (the same room as
+a long page: the sheet's bottom padding and the last thing's own margin), because a short page then matches a long one
+exactly and no page that fills its paper moves; one line's room would move every long page's paper too. Unit 2 waits
+on the chair's word.
