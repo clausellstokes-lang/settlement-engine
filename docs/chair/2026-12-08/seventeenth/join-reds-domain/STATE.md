@@ -1,6 +1,6 @@
 JOIN-REDS 5 STATE (seated 2026-12-08 22:45Z). Tree at seating: `git rev-parse HEAD` a50345d2033f17aca12d73fe57e410b52223d216. Branch `lane/join-reds-domain-2026-12-08`. (JOIN-REDS 3's tree line, carried: `lane/fourth-join-2026-12-06` at 23ff6b4b62, which holds 741fe2e3c0.)
 
-**LATEST (23:31Z): JOIN-REDS 5 BUILT 1a2f20089d. Units 1 (e32635e4a), 2 (7.2, a FIGURE, placed CONFIRMED at 19a5855f35), 3 (b9d7b9dba) and 4 (1a2f20089d) done; the finished table in 7.5, the reader table in 7.6.** (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.)
+**LATEST (JOIN-REDS 6, 2026-12-09): JOIN-REDS 6 BUILT: units 1 (779b2f2ff), 2 (394d174fe), 3 (ab3405c76), 4 and 5 done (sections 8.1 to 8.5); the table in 8.6, the reader table in 8.7; one row sent to the chair (the join's own line 929, 8.3).** (JOIN-REDS 5's close, carried: LATEST (23:31Z): JOIN-REDS 5 BUILT 1a2f20089d. Units 1 (e32635e4a), 2 (7.2, a FIGURE, placed CONFIRMED at 19a5855f35), 3 (b9d7b9dba) and 4 (1a2f20089d) done; the finished table in 7.5, the reader table in 7.6. (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.))
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -133,7 +133,7 @@ No DEFECT found; no product file changed. The one test edit is PIN 3's re-point 
   - 8 RE-POINTED, the cited words standing today: lines 99 (M4, to 225-229), 100 (M5-h, 231), 102 (M6-h, 237), 103 (M6, 238-241), 108 (M9-h, 256), 117 (X-h, 285), 118 (X-1a, 287-288), 123 (the founders, `FoundersRoll.jsx:38-41`).
   - 24 LOST THEIR LINE, the cited words removed or rewritten by the rebuild: each now reads `` `<file>` (lines as read at bc60ea96bc) ``: lines 28, 29, 98, 101, 104, 105, 106, 107, 109, 110, 111, 112, 113, 114, 115, 116, 119, 128, 129, 130, 131, 132, 133, 153. Two NOT BUILT rows are among them (101 M5, 107 M8): another lane rewrote those paragraphs after this record (M5 "isn't only scarcity" now "becomes"; M8's closing clause cut), so their words as cited do not stand. ONE JUDGMENT, for the chair's veto: line 110 (AI-e, the eyebrow "Where the AI fits") loses its line though the same four words stand at 263, because there they are the h2 (row AI-h's new words), not the eyebrow the row cites, which was cut.
 - No finding, figure or sentence of the record changed; the gate's text unedited; no exemption added.
-- PROOF: ARM 2's ABOUT.md rows 32 to 0 by running (walker 18 of 18 green, exit 0). PLANT: line 99's re-pointed `AboutManifesto.jsx:225-229` pushed to `:9225-9229` REDS (1 failed of 18, "ABOUT.md:99 cites AboutManifesto.jsx:9225-9229 but ... has 301 lines"); restored from a copy.
+- PROOF: ARM 2's ABOUT.md rows 32 to 0 by running (walker 18 of 18 green, exit 0). PLANT: line 99's re-pointed citation of AboutManifesto (its lines 225 to 229) pushed nine thousand lines further, to lines 9225 to 9229, past the end of that 301-line file: REDS (1 failed of 18, the walker naming ABOUT.md line 99 as citing past the end of AboutManifesto); restored from a copy. (Reworded by JOIN-REDS 6, 8.3: the plant is said in words, not in the form the gate reads.)
 
 ### 7.2 Unit 2: `mergeLadderHeldKeys` A2, A5, A6, PLACED CONFIRMED AT 19a5855f35, LAID AS A FIGURE (23:05Z to 23:31Z)
 
@@ -177,3 +177,75 @@ No DEFECT found; no product file changed by this lane.
 | `tests/domain/editDeclarations.test.js` (the A1 corpus `beforeAll`) | b9d7b9dba (JOIN-REDS 5) | every assertion of the file | the same, every assertion unchanged; the hook's budget 10 s (default) -> 30 s |
 
 `JOIN-REDS 5 BUILT 1a2f20089d`
+
+## 8. JOIN-REDS 6
+
+JOIN-REDS 6 STATE (seated 2026-12-09 00:28Z). Tree at seating: `git rev-parse HEAD` a50345d2033f17aca12d73fe57e410b52223d216 in the fresh checkout, fast-forwarded to the branch's tip 083a58869cb2505705cf4c7ae1e61fc4753ba131 (the prompt's tip). THE JOIN MERGED FIRST: `lane/fourth-join-2026-12-06` at 4945e44954647be866e0e7238b57006b961229eb, `git merge --no-ff --no-edit`, clean, merge 5e847022436aa938ba8a710c2395c405d1ddd2fe.
+
+### 8.1 Unit 1: `mutationCoverageManifest` TOTALITY, the row for `doorsCuresCensusRows` (00:28Z to 00:30Z)
+
+- RED at the merge 5e8470224: 1 failed of 10, TOTALITY, the one unlisted file `tests/components/doorsCuresCensusRows.test.jsx` (placed by the joiner on 27b9b56dd, the doors' lane; ruled that lane's defect, laid here).
+- THE GRAMMAR, read from the manifest's `_doc` and the test's header: a row is `mutation` (a sweep label, joined both ways to `scripts/mutation-sweep.sh`), `rationale` (a written reason of at least 40 characters) or `uncovered` (counted against a shrink-only baseline). Not `uncovered` (the baseline is exact and the header says never); not `mutation` (a new sweep label is a sweep plant, outside this unit, and the doors are temporary). So `rationale`, in the form of the doors' walkers' rows beside it, naming the plant that was run.
+- THE ROW, one, inserted after `tests/components/doorSites.walker.test.js`; no other row moved (diff: 4 lines added, none removed). Its mutation is the doors' lane's own plant (that lane's STATE, unit 5: "`realmOpen` forced true").
+- PROOF OF THE ROW, BY RUNNING: `src/components/screen/DmScreen.jsx` line 93 `const realmOpen = !doorClosed(DOOR.REALM);` made `const realmOpen = true;`: the test 1 failed of 8 ("a settlement open: the dossier and the ledger stand; the letter, the Auspice and the temper picker are withheld"; the doors' lane counted 2 red at the test's first cast, before its re-cast); taken out, the file equal to its copy by cmp (sha256 aaeb33d03d39d9c1, as that lane's STATE records), `git diff` empty, the test 8 of 8.
+- PROOF: `mutationCoverageManifest` 9 of 10 at the merge, 10 of 10 with the row, by running. The test's text not edited.
+
+### 8.2 Unit 2: `accountImportSlice` "non-premium skips campaigns with a notice", PLACED CONFIRMED AT 4f4d84e48, LAID AS A WORDING PIN (00:31Z to 00:34Z)
+
+- RED at 779b2f2ff: 1 failed of 27, the case at line 560 (its assertion at 572): `expected 'Importing campaigns needs Cartographe…' to match /premium/i`.
+- PLACED BY RUNNING (CONFIRMED), in a scratch worktree `../scratch` (node_modules linked from this checkout; package-lock.json identical at both commits and the tip): at 4f4d84e48 (WORDS-BUILD C2, "Words RULED-8") the case red, 1 failed (26 skipped by name); at its parent 6858a0d54 green, 1 passed.
+- WHAT IT GUARDS (the file's header): "premium-gates campaign import". The case: a free account imports a file with one campaign; the import succeeds, imports no campaign, skips exactly one, and gives the skip a reason.
+- WHAT MOVED: the one sentence `src/store/accountImportBody.js` gives as a skipped campaign's reason, by RULED-8 row DA11 (the words lane's record `docs/chair/2026-12-08/seventeenth/words-build/STATE-C.md`, in that commit): "Campaign import needs premium." became "Importing campaigns needs Cartographer." The gate did not move: `canImportCampaigns` is still `auth?.tier === 'premium'` or staff, and the client tier `premium` is Cartographer or Surveyor (`SurveyorDoor.jsx` header), so the new sentence is true: Cartographer is the least tier that may import. A person is still told why. NOT A DEFECT, NOT AN ENTITLEMENT PIN (who may import and the limit are asserted as before and did not move).
+- LAID AS A WORDING PIN: line 572 `toMatch(/premium/i)` -> `toMatch(/Cartographer/)`, the ruled word; nothing else in the file changed (diff: 1 line). The refusal is still asserted as before: `res.ok` true, `campaignsImported` 0, `campaignsSkipped` of length 1.
+- PROOF: the file 26 of 27 -> 27 of 27 by running. PLANT: the refusal's sentence (`reason: 'Importing campaigns needs Cartographer.',`) removed from `accountImportBody.js`: the case red (1 failed of 27, "`.toMatch()` expects to receive a string, but got undefined"); taken out, the file equal to its copy by cmp (sha256 9e9b50246fe7ec91), `git diff` empty, 27 of 27.
+
+### 8.3 Unit 3: `sourceCitationIntegrity` ARM 2, this lane's own STATE line 136 (00:35Z to 00:38Z)
+
+- RED at 394d174fe: 1 failed of 18, ARM 2, TWO rows (not the one the prompt named): this STATE's line 136 (7.4's PLANT, which quoted the plant's citation, a range of AboutManifesto past the end of its 301 lines; first bad commit 1a2f20089, as the joiner placed it) AND `docs/chair/2026-12-05/sixteenth/fourth-join/STATE.md` line 929, the joiner's own record, which quotes line 136's citation verbatim in reporting it (added at 30abfa660, "JOINER 14 unit (3)"). The second is the join's record, not this lane's: NOT EDITED here, sent to the chair.
+- THE EDIT, one line of this STATE (7.4's PLANT sentence): the plant now said in words (the cited lines, the lines it was pushed to, the file's length, what the walker named), with no citation in the form the gate reads; the sentence notes the rewording. No finding or figure changed. The gate's text unedited; no exemption added.
+- PROOF BY RUNNING: this STATE's ARM 2 rows 1 -> 0 (the walker's list at the tip holds only the joiner's line 929; the arm still 1 failed of 18 by that row alone). In the scratch worktree at 394d174fe with this STATE copied in and line 929 reworded the same way (scratch only, never pushed): 18 of 18, ARM 2 at 0. THE ARM'S OWN PLANT, in that scratch copy: one citation pushed past the end (a range of AboutManifesto at 9301 to 9302 appended to this STATE's line 99): REDS, 1 failed of 18, the walker naming that line and the file's 301 lines; the scratch tree restored by `git checkout` there (scratch only).
+- FOR THE JOIN (not built): line 929 of the fourth join's STATE wants the same rewording; with it, ARM 2 is 0 on the join.
+
+### 8.4 Unit 4: `e2e/pinned-footer.spec.js`, RUN ONCE, NOT LAID (00:40Z to 00:42Z)
+
+- THE COMMAND, as the repository gives it (`test:e2e`: `playwright test`), the one file named: `npx playwright test e2e/pinned-footer.spec.js --project=chromium --trace off`. FIRST RUN, the repository's config as it stands: 21 of 21 failed at launch, `browserType.launch: Executable doesn't exist` (the project pins @playwright/test 1.60.0, which asks for chromium build 1223; this container holds build 1243). SECOND RUN, the container's own rule for a pinned version: a wrapper config in the scratch worktree at ab3405c76 (this branch's tip, the same tree; the file deleted after) that spreads the repository's config and sets only the chromium project's `launchOptions.executablePath` to `/opt/pw-browsers/chromium`. The `mobile-safari` project not run: no WebKit in this container (not installed, as the environment directs).
+- RESULT: 20 passed, 1 failed of 21 (41.7 s). Green: the landing at 1280x800, 2000x1093 and 1024x768; at 800x900; the scroll-button stack; every route (/compendium, /pricing, /terms, /signin, /realm, /create); /realm's map shell; keyboard focus never obscured; the nearest-aligned scroll above the footer and above the bottom bar; Tab to the tucked home button; footer focus mid-page; the mouse press; print; "phones keep the in-flow footer, and the landing Terms link clears the bottom nav".
+- RED, THE KNOWN ONE (the ground lane's, left): "the generation reveal covers the in-flow phone footer; the desktop band shows over it like the header", first failing line 657, "the reveal, not the footer, is painted at the Terms link": expected `{ inView: true, reveal: true, terms: false }`, received `{ inView: true, reveal: false, terms: true }`. No other red.
+
+### 8.5 Unit 5: anything else red in the files this seat ran
+
+- None outside the tables. Files run: `mutationCoverageManifest` (10 of 10), `doorsCuresCensusRows` (8 of 8), `accountImportSlice` (27 of 27), `sourceCitationIntegrity.walker` (17 of 18, the one row the join's, 8.3), `e2e/pinned-footer.spec.js` (8.4). The walker prints a long list of declaration-drift notes from `docs/chair/2026-11-27/eleventh/rename/build/registers/tests-lint-whole-tip.txt` to the console; they are its report, not a failing arm.
+
+### 8.6 THE TABLE, carried forward whole with JOIN-REDS 6's rows
+
+| file | test | what it guards (its header) | red since | laid as |
+|---|---|---|---|---|
+| customContentTierGates | PIN 3 "the factions-bucket reader set is exactly the Event Composer" | nothing but the Event Composer reads the factions bucket; no generation module | a74e3ffee (DOORS-DRAW), CONFIRMED | THE TEST'S FAULT (the pin's reading of a moved line), re-pointed by ruling at e0e9748cc |
+| governmentNameClassifiers127 | 127-31 F3 "no more short literals of a renamed word than listed" | no new renamed-word literal where a power's name is read (closed list, shrink-only) | aa5557707 (CL-3a), CONFIRMED | THE SCAN'S FAULT (ruled): cured at e32635e4a; LISTED unchanged |
+| townCartographyCalibration | W2 "every sampled row reproduces its manifest record exactly" | a frozen measurement cannot silently decay | c6c244964 (CLOSE-7 B1(i), R24), CONFIRMED | FIGURE: three desert rows, institutions 83 -> 80, 98 -> 95, 15 -> 14 (2.2) |
+| worldFactRederive | EM-B2b A7 "a no-layer re-derivation is still the committed golden" | the goldens cannot see a world-fact edit | e8304992a (NAMES-1), CONFIRMED | FIGURE: stride 7 of 7 -> 0 of 7 against the golden master (2.3) |
+| editWorldFactResources | EM-B2b2 A2 "the no-edit path is unmoved" | a dormant re-derivation moves no byte | e8304992a (NAMES-1), CONFIRMED | FIGURE: three rows' derived digests (2.4) |
+| editWorldFactResources | EM-B2b2 A6 "the mark is not the echo" | a replay of the resolved config is never the DM's word | e8304992a (NAMES-1), CONFIRMED | FIGURE: three rows' replay digests (2.4) |
+| mergeLadderHeldKeys | EM-R8 A2 "the escalation census by channel" | the ladder never overwrites a held key | 19a5855f35 (B1(i)c, G52 G60), CONFIRMED | FIGURE: E7 23 -> 24, V-DEFENSE-INST 27 -> 28 (7.2) |
+| mergeLadderHeldKeys | EM-R8 A5 "THE PROMISE: the repairs sub-path is never read and never written" | (the same) | 19a5855f35, CONFIRMED | FIGURE: quiet 471 -> 470 (7.2) |
+| mergeLadderHeldKeys | EM-R8 A6 "where no rung fires the merged record IS the post-pass pipeline" | (the same) | 19a5855f35, CONFIRMED | FIGURE: quiet 471 -> 470, noisy 27 -> 28 (7.2) |
+| editDeclarations | (file-level) "Hook timed out in 10000ms" | (the EM-A1 declarations) | not red alone (load) | THE TEST'S FAULT (its budget, ruled): cured at b9d7b9dba, 30 s |
+| sourceCitationIntegrity | ARM 2 "no NEW past-EOF citation in a live document" | a live document never cites past the end of a file | 26 at be48e037e3, 32 since cb61524ef0 (the joiner's count; not re-placed by this seat) | THE RECORD'S CITATIONS: cured at 1a2f20089d, 32 -> 0, 8 re-pointed, 24 unlined (7.4); the gate unedited |
+| mutationCoverageManifest | TOTALITY "every enumerated invariant file has a manifest entry" | every correctness-asserting test file has a row: a sweep plant, a written reason, or a counted gap | 27b9b56dd (the doors' lane, its test without its row), the joiner's placing, not re-placed | DEFECT of the doors' lane, laid here: the row written at 779b2f2ff (rationale naming the doors' plant `realmOpen` forced true, run: 1 of 8 red, cmp equal), 9 -> 10 of 10 (8.1) |
+| accountImportSlice | "non-premium skips campaigns with a notice" | "premium-gates campaign import" | 4f4d84e48 (WORDS-BUILD C2, RULED-8 DA11), CONFIRMED | WORDING PIN at 394d174fe: `toMatch(/premium/i)` beside `toMatch(/Cartographer/)`; the refusal asserted as before (8.2) |
+| sourceCitationIntegrity | ARM 2 "no NEW past-EOF citation in a live document" (this lane's STATE line 136) | a live document never cites past the end of a file | 1a2f20089 (JOIN-REDS 5's own plant line), the joiner's placing, not re-placed | THE RECORD'S CITATION: reworded in words at ab3405c76, this lane's row 1 -> 0; the join's own line 929 quoting it SENT TO THE CHAIR, not edited (8.3) |
+| e2e/pinned-footer.spec.js | "the generation reveal covers the in-flow phone footer; the desktop band shows over it like the header" | the reveal's layer covers the phone footer | not placed (the ground lane's known red) | NOT LAID: run once, red as known, left to the ground lane (8.4) |
+
+One DEFECT laid (another lane's missing manifest row, 8.1); no product file changed by this lane.
+
+### 8.7 FOR A READER SEAT: every test whose text a seat of this lane edited
+
+| test | commit | its guarantee before | its guarantee after |
+|---|---|---|---|
+| `tests/domain/customContentTierGates.test.js` PIN 3 | e0e9748cc (JOIN-REDS 3) | "the factions-bucket reader set is exactly the Event Composer" | "the factions-bucket reader set is exactly the Event Composer" (word for word; READ_PATTERNS 4 -> 5, `/\blibrary\s*\??\.\s*factions\b/`, and one synthetic example added; ALLOWED_READERS unchanged) |
+| `tests/domain/governmentNameClassifiers127.test.js` 127-31 F3 | e32635e4a (JOIN-REDS 5) | "a file that reads a power's name holds no more short literals of a renamed word than listed" | the same, word for word; LISTED figure for figure; the count no longer reads an import/export specifier (`specifiersOff`) |
+| `tests/domain/editDeclarations.test.js` (the A1 corpus `beforeAll`) | b9d7b9dba (JOIN-REDS 5) | every assertion of the file | the same, every assertion unchanged; the hook's budget 10 s (default) -> 30 s |
+| `tests/store/accountImportSlice.test.js` "non-premium skips campaigns with a notice" | 394d174fe (JOIN-REDS 6) | the header's "premium-gates campaign import"; the case: a free account's file imports, `campaignsImported` 0, `campaignsSkipped` of length 1, its reason matches `/premium/i` | the same, word for word, the refusal asserted as before; its reason matches `/Cartographer/` (RULED-8 DA11's word: "Campaign import needs premium." beside "Importing campaigns needs Cartographer.") |
+
+`JOIN-REDS 6 BUILT` (the sha of this commit; said in the chair's report)
+
