@@ -171,4 +171,17 @@ generator's Node noise is not written); the images' bytes at an eighth of their 
 
 ## CLOSE
 
-`PAPER COST 1 DONE` (the sha is the commit that carries this line; given to the chair in the report).
+`PAPER COST 1 STOP unit 2` (this replaces the `DONE` this seat sent at 42b5e8a0). Three messages of the chair's, queued at
+01:38, 02:15 and 02:25 UTC, reached this seat only after that close; they widen unit 2 past what this seat's context carries.
+LEFT OPEN BY NAME for a successor:
+- THE GUIDE (/about/guide, on this tree): units 1 and 2 at 390 and 1440, with whole-run drops read too (the Guide lane's
+  `tools/frameTrace.mjs`, `lane/site-page-guide-2026-12-08` at 8452b906b). C2' is not yet shown to cure the Guide at 390 (its
+  paper is 774 x 14,482 px), so its proposal stands unproven against the guarantee there. To run it here: add `guide: 666` to
+  `SHEET` in `tools/c2pmake.mjs`, give the tools the wash name apart from the route (they take the name from the route today),
+  and run `tools/runRows.sh` and `tools/maskDiff.mjs` on `/about/guide`.
+- ADVANCED (Create's, `lane/site-page-create-2026-12-08`, by a scratch merge): the wash's parts taken away one at a time at a steady
+  scroll (the mask, the layer hint, the paper's background, the veil, the painting's own layer), ten runs turn about by T-52's
+  rule, to name what carries the three quarters of the steady cost that the mask does not. Then each candidate on Pricing, /terms
+  and Advanced at both readings. This seat measured only the jump and the start of a pass; C2' answers the mask's part, not the rest.
+- WebKit and Firefox (unit 2, above).
+The colour: the owner has taken the new colour back (the chair, 02:25 UTC); C2' keeps the colour a plain background either way.
