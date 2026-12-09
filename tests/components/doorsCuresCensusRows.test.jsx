@@ -11,19 +11,25 @@
  * its doors is closed. With the doors opened by the one helper (tests/helpers/openDoors.js),
  * the three panels return as on the base, and no mark shows.
  *
- * WHILE THE REALM IS CLOSED THE DM SCREEN'S OWN WORDS NAME NEITHER THE AUSPICES NOR THE
- * LETTER, WITH NOTHING OPEN AND WITH A SETTLEMENT OPEN; AND ITS EMPTY LINE NEEDS NO VARIANT:
- * IT IS THE SAME LINE WITH THE REALM CLOSED AND WITH IT OPENED. (The chair's ruling of
- * 2026-12-08 on the fourth join's words: the empty line is one line and the page's head has
- * no subtitle; T-35's and T-40's variants are spent. DOORS 24 carried the negative into the
- * row with a settlement open.) Read off the page as rendered. With a settlement open, the
- * screen's own words are the page less the dossier's body (the town's name and its facts):
- * a made town may lawfully be named with either word, so the row's town is.
+ * WHILE THE REALM IS CLOSED, THE ARM READS EVERY WORD THE DM SCREEN PRINTS WITH A SETTLEMENT
+ * OPEN, ITS STANDING PANELS AND ITS SPOKEN NAMES INCLUDED, AND NAMES NEITHER THE AUSPICES NOR
+ * THE LETTER; IT SETS ASIDE ONLY THE TOWN'S OWN DATA, NEVER THE LINES THAT CARRY IT. WITH
+ * NOTHING OPEN THE PAGE NAMES NEITHER; AND ITS EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE
+ * WITH THE REALM CLOSED AND WITH IT OPENED. (The chair's ruling of 2026-12-08 on the fourth
+ * join's words: the empty line is one line and the page's head has no subtitle; T-35's and
+ * T-40's variants are spent. DOORS 24 carried the negative into the row with a settlement
+ * open; DOORS 25 re-aimed it on the reader's amend.) In the row with a settlement open the
+ * four panels are the real ones (each wrapped only so the row can see which mounted), the door
+ * alone withholds the three it closes, and the ledger that stands is read whole: every text
+ * node and every spoken name, on both faces, through each of the ledger's kinds and notes. The
+ * town's own data is set aside by VALUE: each string of the fixture's town is taken out of
+ * what is read, wherever it falls; the lines that carry it are read. A made town may lawfully
+ * be named with either word, so the row's town is.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-const H = vi.hoisted(() => ({ open: null, state: {} }));
+const H = vi.hoisted(() => ({ open: null, state: {}, real: false }));
 
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
   const actual = await importOriginal();
@@ -36,10 +42,24 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 vi.mock('../../src/hooks/useRoute.js', async (importOriginal) => ({ ...(await importOriginal()), navigate: vi.fn() }));
-vi.mock('../../src/components/tableLedger/TableLedgerPanel.jsx', () => ({ default: () => <div data-testid="ledger" /> }));
-vi.mock('../../src/components/auspice/AuspicePanel.jsx', () => ({ default: () => <div data-testid="auspice" /> }));
-vi.mock('../../src/components/temperament/TemperamentPicker.jsx', () => ({ default: () => <div data-testid="temper" /> }));
-vi.mock('../../src/components/map/ChroniclersLetterPanel.jsx', () => ({ default: () => <div data-testid="letter" /> }));
+// The four panels: stand-ins in the rows that ask only which mounted; in the row that reads the
+// screen's words (H.real), the real panel inside a wrapper that carries the same mark and no word.
+vi.mock('../../src/components/tableLedger/TableLedgerPanel.jsx', async (importOriginal) => {
+  const { default: Real } = await importOriginal();
+  return { default: (p) => <div data-testid="ledger">{H.real ? <Real {...p} /> : null}</div> };
+});
+vi.mock('../../src/components/auspice/AuspicePanel.jsx', async (importOriginal) => {
+  const { default: Real } = await importOriginal();
+  return { default: (p) => <div data-testid="auspice">{H.real ? <Real {...p} /> : null}</div> };
+});
+vi.mock('../../src/components/temperament/TemperamentPicker.jsx', async (importOriginal) => {
+  const { default: Real } = await importOriginal();
+  return { default: (p) => <div data-testid="temper">{H.real ? <Real {...p} /> : null}</div> };
+});
+vi.mock('../../src/components/map/ChroniclersLetterPanel.jsx', async (importOriginal) => {
+  const { default: Real } = await importOriginal();
+  return { default: (p) => <div data-testid="letter">{H.real ? <Real {...p} /> : null}</div> };
+});
 vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true }));
 vi.mock('../../src/components/pricing/FounderTile.jsx', () => ({ default: () => null }));
 vi.mock('../../src/hooks/useFounderTileEligible.js', () => ({ useFounderTileEligible: () => false }));
@@ -50,8 +70,17 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const SETTLEMENT = { name: 'Anyuan', tier: 'village', population: 624, institutions: [], npcs: [] };
-/** A made town whose own data lawfully holds both words: the dossier's body is outside the screen's own words. */
-const TOWN_WITH_THE_WORDS = { name: 'Auspice Letterholt', tier: 'village', population: 624, institutions: [], npcs: [] };
+/**
+ * A made town whose own data lawfully holds both words, in its name and in an institution the
+ * ledger's "Who or what" offers by name. Its strings are set aside by value; none is a bare word.
+ */
+const TOWN_WITH_THE_WORDS = {
+  name: 'Auspice Letterholt', tier: 'village', population: 624, npcs: [],
+  institutions: [{ id: 'inst-letterholt', name: 'The Auspice Letter Office of Letterholt' }],
+};
+/** One entry of the ledger's waiting, with no words of its own (so the screen prints the kind's hint). */
+const WAITING = [{ id: 'entry-1', kind: 'table-event', ownerRef: { id: 'draft:current-draft' }, payload: { record: { kind: 'incident', flavor: '' } } }];
+const SPOKEN = ['aria-label', 'aria-description', 'aria-roledescription', 'aria-valuetext', 'title', 'alt', 'placeholder'];
 const SB3_FIRST = 'Cartographer unlocks: unlimited saves and unlimited PDF/JSON export.';
 const SB3_SECOND = 'It also unlocks neighbours and custom content.';
 const MARK = 'Under development';
@@ -64,40 +93,87 @@ const SUB_PROPS = {
 };
 const ids = () => ['letter', 'auspice', 'ledger', 'temper'].filter((id) => screen.queryByTestId(id));
 const emptyLine = (c) => c.querySelector('a')?.closest('p')?.textContent;
+/** Every string the fixture's town holds, at any depth: the town's own data. */
+function townStrings(value, out = []) {
+  if (typeof value === 'string') out.push(value);
+  else if (value && typeof value === 'object') for (const v of Object.values(value)) townStrings(v, out);
+  return out;
+}
 /**
- * The screen's own words with a settlement open: its head, its faces' control, its panels' titles
- * and their lines; the page as rendered less the dossier's body, the town's name and its facts line.
+ * What the screen shows and speaks as it stands now: every text node and every spoken name,
+ * each with the town's own strings taken out by value (the line that carries one is still read).
  */
-function screenOwnWords(container, town) {
-  const copy = container.cloneNode(true);
-  const name = [...copy.querySelectorAll('div')].find((d) => d.children.length === 0 && d.textContent === town.name);
-  expect(name, "the dossier's name line").toBeTruthy();
-  const facts = name.nextElementSibling;
-  expect(facts?.textContent).toContain('souls');
-  name.remove();
-  facts.remove();
-  return copy.textContent.toLowerCase();
+function readNow(container, town) {
+  const aside = townStrings(town).map((t) => t.toLowerCase()).sort((a, b) => b.length - a.length);
+  const lessTown = (words) => aside.reduce((left, t) => left.split(t).join(' '), words.toLowerCase());
+  const read = [];
+  const walk = (node) => {
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) read.push(lessTown(n.textContent));
+      else if (n.nodeType === 1) {
+        for (const a of SPOKEN) if (n.hasAttribute(a)) read.push(lessTown(n.getAttribute(a)));
+        walk(n);
+      }
+    }
+  };
+  walk(container);
+  return read.join('\n');
+}
+/**
+ * The screen's words through every state a person reaches with a settlement open: the DM face,
+ * the ledger at each of its kinds, its record and apply notes, then the Player face.
+ */
+async function everyWordWithASettlementOpen(container, town) {
+  const reads = [readNow(container, town)];
+  const kinds = container.querySelector('select[aria-label="What happened"]');
+  for (const kind of [...kinds.options].map((o) => o.value)) {
+    fireEvent.change(kinds, { target: { value: kind } });
+    reads.push(readNow(container, town));
+  }
+  fireEvent.change(kinds, { target: { value: 'structure-harm' } });
+  fireEvent.change(container.querySelector('select[aria-label="Who or what"]'), { target: { value: town.institutions[0].id } });
+  await act(async () => { fireEvent.click(screen.getByText('Record it')); });
+  reads.push(readNow(container, town));
+  for (let press = 0; press < 2; press += 1) {
+    await act(async () => { fireEvent.click(screen.getByText('Apply them')); });
+    reads.push(readNow(container, town));
+  }
+  fireEvent.click(screen.getByText('Player view'));
+  reads.push(readNow(container, town));
+  return reads.join('\n');
 }
 const unlocksLine = () => [...document.querySelectorAll('div')].find((d) => d.textContent.startsWith('Cartographer unlocks:') && d.children.length <= 3);
 
-beforeEach(() => { H.open = null; });
+beforeEach(() => { H.open = null; H.real = false; });
 afterEach(() => { cleanup(); });
 
 describe('the Realm closed: the DM Screen withholds D10, D11 and D12 and draws no door', () => {
-  test("a settlement open: the dossier and the ledger stand; the letter, the Auspice and the temper picker are withheld; the screen's own words name neither the auspices nor the letter", () => {
-    H.state = { settlement: TOWN_WITH_THE_WORDS, campaigns: [], activeCampaignId: null };
+  test("a settlement open: the dossier and the ledger stand; the letter, the Auspice and the temper picker are withheld; every word the screen prints and speaks, the ledger's included, names neither the auspices nor the letter", async () => {
+    H.real = true;
+    H.state = {
+      settlement: TOWN_WITH_THE_WORDS, campaigns: [], activeCampaignId: null, phase: 'draft',
+      pendingEditsQueue: WAITING, queueEdit: vi.fn(async () => false), revertPendingEdits: vi.fn(async () => ({})),
+      commitPendingEdits: vi.fn()
+        .mockResolvedValueOnce({ status: 'failed' })
+        .mockResolvedValueOnce({ status: 'partial', applied: ['a'], failed: ['b'] }),
+    };
     const { container } = render(<DmScreen />);
     expect(screen.getByText('Dossier')).toBeTruthy();
     expect(ids()).toEqual(['ledger']);
     expect(screen.queryByText('Session prep')).toBeNull();
     expect(document.querySelector('[data-under-development]')).toBeNull();
     expect(document.querySelector('[data-under-development-mark]')).toBeNull();
-    // The dossier's body lawfully holds both words; the screen's own words, its anchor the head, hold neither.
+    // The page as rendered holds both words, in the town's own data; what is read holds neither.
     const page = container.textContent.toLowerCase();
-    const own = screenOwnWords(container, TOWN_WITH_THE_WORDS);
+    const read = await everyWordWithASettlementOpen(container, TOWN_WITH_THE_WORDS);
+    // What is read is live: the facts line's own words, the ledger's, its notes, the spoken names, the Player face.
+    for (const live of ['souls', 'named folk', 'the session ledger', 'record what happened at your table', 'those entries could not be applied',
+      'entries reached the world', 'that entry could not be queued', 'screen audience', 'magnitude', 'player-safe']) {
+      expect(read).toContain(live);
+    }
     for (const closedThing of CLOSED_THINGS) {
       expect(page).toContain(closedThing);
-      expectAbsentWithAnchor(own, closedThing, 'the dm screen', 'the DM Screen, a settlement open');
+      expectAbsentWithAnchor(read, closedThing, 'the dm screen', 'the DM Screen, a settlement open');
     }
   });
 

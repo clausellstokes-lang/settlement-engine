@@ -725,3 +725,52 @@ THE SCREEN'S OWN WORDS, and where the town's data enters them:
 No line of the screen's own holds `auspic` or `letter` at the tip. THE ARM AT THE TIP reads none of the Ledger (a
 stand-in), no spoken name, and cuts the name line and the whole facts line, the screen's own "souls", "institutions",
 "named folk" with them (AMENDS CHECK 1, C1).
+
+## UNIT 1: BUILT (the arm re-aimed: every word the DM Screen prints and speaks with a settlement open)
+
+`tests/components/doorsCuresCensusRows.test.jsx`, its first row (the Realm closed, a settlement open). Tests edited: that
+file only; no test added; no source file changed. At the tip: GREEN, 8 of 8.
+
+| | before (DOORS 24) | after (DOORS 25) |
+|---|---|---|
+| the guarantee, word for word | "WHILE THE REALM IS CLOSED THE DM SCREEN'S OWN WORDS NAME NEITHER THE AUSPICES NOR THE LETTER, WITH NOTHING OPEN AND WITH A SETTLEMENT OPEN; AND ITS EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE WITH THE REALM CLOSED AND WITH IT OPENED." | "WHILE THE REALM IS CLOSED, THE ARM READS EVERY WORD THE DM SCREEN PRINTS WITH A SETTLEMENT OPEN, ITS STANDING PANELS AND ITS SPOKEN NAMES INCLUDED, AND NAMES NEITHER THE AUSPICES NOR THE LETTER; IT SETS ASIDE ONLY THE TOWN'S OWN DATA, NEVER THE LINES THAT CARRY IT. WITH NOTHING OPEN THE PAGE NAMES NEITHER; AND ITS EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE WITH THE REALM CLOSED AND WITH IT OPENED." |
+| the row's title | "a settlement open: the dossier and the ledger stand; the letter, the Auspice and the temper picker are withheld; the screen's own words name neither the auspices nor the letter" | "... are withheld; every word the screen prints and speaks, the ledger's included, names neither the auspices nor the letter" |
+| the panels in that row | four stand-ins (empty `div`s) | the four REAL panels, each inside a wrapper that carries the row's mark (`data-testid`) and no word; the door alone withholds the letter, the Auspice and the temper picker (still `['ledger']` mounted); the other rows keep empty stand-ins, as before |
+| what is read | the page's `textContent` less the dossier's name line and the whole facts line | every text node AND every spoken name (`aria-label`, `aria-description`, `aria-roledescription`, `aria-valuetext`, `title`, `alt`, `placeholder`), through every state a person reaches: the DM face; the ledger at each of its eight kinds; a record refused ("That entry could not be queued."); two presses of "Apply them" (failed, then partial); then the Player face |
+| the town's data | cut by element (the name line and the facts line) | set aside by VALUE: every string of the fixture's town (its name, tier, and an institution offered by name in "Who or what") taken out of each text node and spoken name wherever it falls; the lines that carry it are read |
+| liveness | the anchor "the dm screen" | the anchor "the dm screen", and the read must hold "souls", "named folk", "the session ledger", "record what happened at your table", "those entries could not be applied", "entries reached the world", "that entry could not be queued", "screen audience", "magnitude", "player-safe" |
+
+The fixture's town now holds both words in its name ("Auspice Letterholt") and in an institution the ledger offers by
+name ("The Auspice Letter Office of Letterholt"); the page as rendered holds `auspic` and `letter`, what is read holds
+neither. The store double gains what the real ledger reads (`phase` draft, one waiting entry with no words, and
+`queueEdit`, `commitPendingEdits`, `revertPendingEdits`). No panel needed a store or service the lane's doubles do not
+give: NO STOP. The re-aimed arm is green at the tip: no sentence the screen prints names either thing. NO FINDING.
+
+THE PLANTS (CONFIRMED), numbered on from DOORS 24's PLANT 11, each put into the working tree, the arm's file run by name,
+taken out, the file equal by sha256 (`DmScreen.jsx` aaeb33d03d39d9c1, `TableLedgerPanel.jsx` d6f33c684e014256, the
+arm's file 446b70b950ba5d42); the forms are the reader's three that were wrongly green, and its control:
+
+| plant | where | at DOORS 24's arm (the reader's run) | at the re-aimed arm |
+|---|---|---|---|
+| PLANT 12 | the ledger's two card titles name the letter (`TableLedgerPanel.jsx`) | GREEN (wrong) | RED, 1 of 8, exactly this row, by EXCLUSION |
+| PLANT 13 | a span naming the letter inside the dossier's facts line (`DmScreen.jsx`) | GREEN (wrong) | RED, 1 of 8, exactly this row, by EXCLUSION |
+| PLANT 14 | the faces' control's spoken name names the letter (`DmScreen.jsx`, `ariaLabel`) | GREEN (wrong) | RED, 1 of 8, exactly this row, by EXCLUSION |
+| PLANT 15 (control) | the fixture's own tier holds both words (the arm's file) | GREEN (right) | GREEN, 8 of 8 (right: the town's data) |
+| PLANT 10, re-run | DOORS 24's subtitle on the head naming the letter | RED | RED, 1 of 8, exactly this row |
+
+A first form of PLANT 12 went red for a wrong reason (the row asked for the ledger's title by exact text); the row now
+proves the ledger live by the read itself, and PLANT 12 was run again on the final file: red by EXCLUSION.
+
+THE RUNS, by name (`sh scripts/gate-tail.sh`), base c27c40388 (scratch worktree) beside the tip (working tree):
+
+| file | base | tip |
+|---|---|---|
+| `tests/components/doorsCuresCensusRows.test.jsx` | 8 of 8 | 8 of 8 |
+| `tests/components/doorSites.walker.test.js` | 4 of 4 | 4 of 4 |
+| `tests/lint/presumedThings.walker.test.js` (the register's own test) | 43 of 43 | 43 of 43 |
+| `tests/components/underDevelopmentDoors.test.jsx` (the registry's own test) | 28 of 28 | 28 of 28 |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | 9 of 9 | 9 of 9 |
+
+The door sites' tables and the files that ask the registry are unchanged (no source file changed): 51 rows, 47 files, as
+DOORS 24 left them. The register door `node scripts/presumed-things-door.mjs --check`: exit 0 (fresh 0, stale 0,
+banked 4636). The anchor walker green with the re-aimed negative anchored.
