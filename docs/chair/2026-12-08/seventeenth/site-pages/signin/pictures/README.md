@@ -82,3 +82,17 @@ your email", the notice "We could not confirm this link. It may have expired. Re
 the rubric's ink at the reading size, and "Go to sign in" as a plain square button, one column from the left, every word as
 today, on the first screen. Once a real link confirms, the page reads "Email confirmed" with its notice, a gold "Close this
 tab" and the note under it (a little larger than today, at the grammar's help size); that state could not be pictured here.
+
+## The sign-in pop-up (SITE-PAGE SIGNIN 7)
+
+| File | What it shows |
+|---|---|
+| `modal-rest-1440.jpg`, `modal-rest-390.jpg` | the pop-up opened over Create by the header's "Sign In", at rest, today beside rebuilt |
+| `modal-error-1440.jpg`, `modal-error-390.jpg` | the same with a wrong password tried: the error line, today beside rebuilt |
+
+What a visitor sees changed in the pop-up: its dark strip with "Welcome back" and the close cross, its width and its edge
+are as today, and so are the "Sign In" / "Create Account" tabs. Inside, the form reads like the Sign in page: the line
+under the tabs in the italic serif, the fields on the paper colour with square corners, the gold "Sign in", "Forgot
+password?" as a plain square button, "OR" between two hairlines and the three other ways in, every word as today. With a
+wrong password the error line is in red ink at reading size under a rule (it was small type behind a red stripe). The
+pop-up is a little taller at a desk (678 to 711 px) and as tall on a phone; every control stays on its first screen.
