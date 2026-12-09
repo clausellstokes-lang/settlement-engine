@@ -75,8 +75,8 @@ describe('a view that is not listed keeps today\'s ground', () => {
 });
 
 describe('a listed view stands on the wash', () => {
-  it('the widths are the two decided', () => {
-    expect([...WASH_WIDTHS].sort()).toEqual(['reading', 'working']);
+  it('the widths are the three decided (form: the chair, 2026-12-09)', () => {
+    expect([...WASH_WIDTHS].sort()).toEqual(['form', 'reading', 'working']);
   });
 
   for (const [view, g] of Object.entries(VIEW_GROUNDS)) {

@@ -27,6 +27,7 @@
 /* The clearing's width: the sheet's box the page's config names (the grammar's --sg-sheet-read / --sg-sheet-work). */
 .page-wash[data-sheet="reading"] { --frame-max: 666px; }
 .page-wash[data-sheet="working"] { --frame-max: 1040px; }
+.page-wash[data-sheet="form"] { --frame-max: 572px; }      /* a form's column: 460 px + 2 x 56 (SITE-GROUND 9) */
 
 /* 1. THE VEIL: today's three-stop cream gradient is REPLACED by one even veil of the page tone. */
 .page-wash.page-painted.parchment-bg,

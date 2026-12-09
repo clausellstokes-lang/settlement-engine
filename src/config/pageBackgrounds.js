@@ -180,8 +180,8 @@ export const SCRIM_PROFILES = Object.freeze({
  */
 export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'first-hundred', 'about', 'roadmap', 'guide']);
 
-/** The two widths of a sheet (the grammar's reading 666 px box and working 1040 px box). */
-export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
+/** The widths of a sheet (the grammar's reading 666 px box and working 1040 px box; form, a form's 572 px column). */
+export const WASH_WIDTHS = Object.freeze(['reading', 'working', 'form']);
 
 /**
  * view id -> { wash: a name in WASH_NAMES, width: 'reading' | 'working' } (the whole view), or, for a view that
