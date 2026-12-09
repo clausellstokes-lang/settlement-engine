@@ -55,3 +55,49 @@ COUNTS THAT MOVED: none. The phone sweep in `e2e/phone-horizontal-overflow.spec.
 FOR THE OWNER, NOT CHANGED (outside the manifest): `tests/lint/bottomAnchoredChrome.walker.test.js`'s doc comment still says the phone sheet sits at "bottom: 0, where the inset is 0px anyway"; it is now lifted over the bar. Also seen, not mine: at rest the phone composer is 320 px wide, not full width (`.sf-door-composer`'s width outranks the sheet's by order), and the tucked door tab shows as an empty slate box mid-left while the composer is open (both visible in either picture).
 
 SITE-DEFECTS E BUILT afe49603d
+
+---
+
+# SITE-DEFECTS F
+
+Tip at seating: `git rev-parse HEAD` = e96f83bc6e64de966599681de7a382f3f8a92105. Branch `lane/site-defects-e-2026-12-08`. Two units, both unplaced: P41b (the keyboard) and P42 (the tucked tab). Measure first.
+
+## P41b, THE KEYBOARD: THE MEASURE (2026-12-09T00:02Z, by execution)
+
+Instrument: `npx vite build` of the base 36da4bddd (P41's parent, from `git archive` into the scratchpad) and of the tip e96f83bc6, each served by `vite preview`; a Playwright script (Chromium, isMobile + hasTouch), the suite's mock session (role admin; no real account), /create, the door opened.
+
+(1) HOW THE LIFT IS WRITTEN. `src/components/surveyor/SurveyorTextIntentShell.jsx` (the effect headed THE MOBILE KEYBOARD INSET): while open on a phone it reads `window.visualViewport` and sets state `keyboardInset = max(0, round(innerHeight - vv.height - vv.offsetTop))` on `resize` and `scroll`; the dialog element carries it as an INLINE custom property `--sf-door-kbd-inset: <n>px` (only when mobile). `src/styles/surveyorChat.css` spends it in the phone sheet's rule as `padding-bottom: calc(16px + var(--sf-door-kbd-inset, 0px))`. So the product writes the lift (no stop: the browser does not move the sheet by itself), and it lifts the sheet's CONTENT by padding; the sheet's box keeps `bottom: var(--sf-bottom-nav-h, 0px)` (P41).
+
+FOUND BY THE MEASURE: the lift reaches only the GROWN log (`sf-door-panel sf-door-panel--chat sf-door-panel--sheet`). The FIRST-OPEN composer (`sf-door-panel sf-door-composer sf-door-panel--sheet`) computes `padding-bottom: 8px` at every lift, at the base and at the tip: `.sf-door-panel.sf-door-composer { padding: 8px }` comes after the sheet rule at equal specificity and wins. The first-open composer was never lifted over a keyboard, before P41 or after.
+
+(2) THE BAR AND A KEYBOARD. The bar (`src/App.jsx`, `<nav aria-label="Primary" data-sf-bottom-nav>`) is `position: fixed; bottom: 0` with no reading of any keyboard or visual viewport; `index.html`'s viewport meta is `width=device-width, initial-scale=1.0`, with no `interactive-widget`. By the browsers' default (iOS Safari; Chrome on Android from v108, `resizes-visual`), the layout viewport keeps its height when the keyboard rises, so the bar stays at the layout viewport's foot, UNDER the keyboard. That is inferred from the code and the browsers' documented default (training knowledge), not seen: a headless browser draws no keyboard. Where a browser does resize the layout viewport, the shell's own formula reads 0, and the bar rides above the keyboard: then standing on the bar is right.
+
+(3) THE SIMULATION: the lift set exactly as the shell sets it (`dialog.style.setProperty('--sf-door-kbd-inset', L + 'px')`), the keyboard's upper edge taken as `innerHeight - L`. "Gap" is the keyboard's upper edge minus the lower edge of the composer row (`.sf-door-chat-composer`: the box and the send glyph); "box" is the same for the sheet's own border box (which may run under the keyboard by design: the lift is padding).
+
+The grown log (after one send):
+
+| tree | viewport | lift 0: gap (to the bar's top at the tip) | lift 150: gap | lift 300: gap | sheet box bottom |
+|---|---|---|---|---|---|
+| base 36da4bddd | 390x844 | 17 above the screen foot (the row's foot at 827, 28 px under the bar's top 799) | 17 | 17 | 844 |
+| tip e96f83bc6 | 390x844 | 62 above the screen foot (17 above the bar's top) | 62 | 62 | 799 |
+| base 36da4bddd | 360x640 | 17 (row's foot 623, under the bar's top 595) | 17 | 17 | 640 |
+| tip e96f83bc6 | 360x640 | 62 (17 above the bar's top) | 62 | 62 | 595 |
+
+The first-open composer (no send yet; padding 8px, no lift):
+
+| tree | viewport | lift 0 | lift 150 | lift 300 |
+|---|---|---|---|---|
+| base | 390x844 | 9 (row foot 835, under the bar) | -141 (under the keyboard) | -291 |
+| tip | 390x844 | 54 (row foot 790, 9 above the bar) | -96 | -246 |
+| base | 360x640 | 9 | -141 | -291 |
+| tip | 360x640 | 54 | -96 | -246 |
+
+READING: THE DEFECT HOLDS FOR THE GROWN LOG. With a keyboard up the log's composer row now stands 62 px above the keyboard's edge where before P41 it stood 17 px above it: 45 px more, the bar's height, at every lift and both widths. The first-open composer is not made worse by P41 (it moved 45 px up, so it is 45 px LESS covered), but it is under any keyboard taller than about 54 px at the tip and about 9 px at the base: a defect older than P41, not this unit's, and its cure would be outside the sheet's rule (the composer's `padding: 8px` rule): SENT TO THE CHAIR, NOT BUILT.
+
+(4) EVERY TEST THAT READS THE LIFT: `tests/components/surveyorDoor.test.jsx`, three cases: "publishes the keyboard inset as a CSS custom property, updates it, and removes BOTH listeners on close" (300px, then 160px), "X-22(c) PHONE: the log is a bottom sheet (no floating anchor, no fixed width), lifted over the keyboard" (300px), "with no visualViewport API the inset is zero" (0px); a fourth, "on mobile Return inserts a newline...", stubs the visual viewport but reads no inset. All read the inline property in jsdom, none reads layout or the CSS, so the CSS cure moves none of them. No e2e case reads the lift. `tests/lint/bottomAnchoredChrome.walker.test.js` names the sheet in its doc comment only ("bottom: 0, where the inset is 0px anyway").
+
+STOPS: none holds for the grown log. The lift is the product's; the tip's distance differs from the base's by 45 px at lifts 150 and 300; the cure fits the sheet's own rule.
+
+THE CURE TO BUILD: the sheet rule's `padding-bottom` becomes `calc(16px + max(0px, var(--sf-door-kbd-inset, 0px) - var(--sf-bottom-nav-h, 0px)))`, so the content's foot stands `16px + max(bar, lift)` above the layout viewport's foot: the greater, not the sum. The box keeps `bottom: var(--sf-bottom-nav-h, 0px)`.
+
+STATE: P41b MEASURED, cure next.
