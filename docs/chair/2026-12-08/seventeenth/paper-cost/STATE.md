@@ -427,3 +427,15 @@ paper's layer is not opaque, so every tile of the page under it is rastered (the
 paper's layer is opaque over its middle and the compositor's occlusion skips the tiles under it (the area shrinks to the margins).
 The veil `in srgb` instead lowers the PRICE of each pixel (no Oklab gradient). Either factor removed takes the product under the
 rule's sight.
+
+#### (b) PRICING AT 1440 (2026-12-09 03:58:33 to 04:05:55 UTC; base e014024de, tip 8e7e6dc1)
+
+| set | the runs, rasterMsPerFrame | mean (sd) | diff, SE | verdict | paired: mean diff, SE, runs above |
+|---|---|---|---|---|---|
+| base | 14.604 14.191 14.002 13.480 13.439 12.855 13.952 13.817 13.680 13.017 | 13.704 (0.530) |  | reference |  |
+| tip | 19.325 16.634 17.202 17.196 16.788 16.725 16.394 15.939 16.112 16.456 | 16.877 (0.953) | +3.173, 0.345 | REAL | +3.173, 0.258, 10/10 |
+| srgb | 14.544 14.013 12.695 12.532 13.109 12.760 12.850 12.377 12.994 12.531 | 13.040 (0.700) | -0.663, 0.277 | below (real) | -0.663, 0.162, 0/10 |
+| mo | 15.249 14.339 13.844 14.256 13.566 13.945 13.646 13.398 14.015 14.236 | 14.049 (0.524) | +0.346, 0.236 | no real difference | +0.346, 0.181, 7/10 |
+
+READ. The finding is reproduced (+3.173, SE 0.345, 10/10). THE VEIL IN SRGB ALONE, MASK ON, CLEARS IT: -0.663 against the base
+(below it, real; paired 0/10 above). The mask off also clears it (+0.346, SE 0.236, no real difference).
