@@ -4331,3 +4331,81 @@ otherwise.
     controls. PICTURES OWED TO THE OWNER, each viewed first: the section search when built (the folds shut at rest; a
     query matching in two folds); the corrected centring; the re-drawn shapes with the paper alone, only if they pass
     by eye too; the pop-up after step 3.
+- **T-64 ONE BUILDER UNDER THE LINE: THE SEARCH'S FIRST BUILDER CLOSED AFTER THE MEASURE AND THE SHARED FOLD'S OPT-IN
+  FORM (NOTHING A VISITOR SEES HAS CHANGED YET) AND ITS SUCCESSOR IS SEATED ON THE SEARCH ITSELF; FOUR RULINGS ON ITS
+  NOTES; FOUR TYPED MESSAGES OF THE OWNER'S ANSWERED, ONE OF THEM CORRECTING THE CHAIR (THE LANDING ALREADY MOVES WITH
+  THE SCROLL); A PRECISION ON T-63 (written 05:32 UTC on 2026-12-09).**
+  - 1. THE WINDOW (about 05:12 to 05:32 UTC on 2026-12-09). The record's push 47 landed (756405f81e, 05:12:06 UTC).
+    FOUR TYPED MESSAGES OF THE OWNER'S ARRIVED, each answered before anything else was done. At 05:14 UTC: "In your
+    opinion how is the whole site coming to look? What do you think users will feel and experience while scrolling and
+    looking through it?" At 05:19 UTC: "Will it look like (not necessarily function) like a 10,000+ dollar website?"
+    At 05:20 UTC: "Don't we have that? Via scrolling?" At 05:27 UTC: "So how would you compare the visuals (expected
+    after all the edits) to our competitors?" Point 6 has what was answered. One builder ran in this window and
+    closed; its successor is seated (points 3 to 5). The one reader still running is the server veil's, on its last
+    run; its close is not yet read.
+  - 2. A PRECISION ON T-63 (rule 18). T-63's title and its point 4 say the account's usage window REACHED the line
+    told to the owner. Exactly: the stops were sent a little BEFORE the line, so that every close would land under it,
+    and every close did. One builder at a time has run under the line since; the line itself has not been crossed and
+    nothing is seated past it without the owner's word.
+  - 3. SITE-PAGE CREATE K CLOSED `STOP (K, after commit 1: before the search whole)` at 63b35293a9, READ: idle,
+    nothing unpushed. BUILT: step A, THE MEASURE ON TODAY'S TREE (382f671a9): the rows each fold's own box shows for a
+    set of texts, pinned by a tool in `tests/fixtures/sectionSearchBase.json` (with nothing typed a town shows 282
+    institutions, 874 services in 265 groups, 16 goods); and what the other strip controls do with a text standing:
+    FORCE ALL AND EXCLUDE ALL WRITE EVERY ROW OF THEIR LIST WHATEVER THE TEXT, Reset empties, the text narrows only
+    the rows. COMMIT 1 (9443eeb7d): the shared fold takes its open state from its caller WHEN THE CALLER GIVES IT and
+    is today's byte for byte when the caller does not; a new case red at its base and green, a plant restored by
+    sha256, the frame arm that says "today's, byte for byte" UNEDITED and green. No caller gives it yet: NOTHING A
+    VISITOR SEES HAS CHANGED. NOT STARTED: the search itself, the field held in view, the pictures. WHY IT STOPPED:
+    its context would not carry the search whole, and its design is in the lane's STATE file by file ("## SITE-PAGE
+    CREATE K", RESUME PLAN).
+  - 4. FOUR RULINGS ON K'S NOTES, given in the successor's prompt. (e) WHAT COUNTS AS VIEWED: a fold the search opens
+    is not a person's choice, so the analytics event for a fold viewed fires on a person's own opening click only, as
+    commit 1 has it. ACCEPTED and told to the owner as his to strike. (f) THE BULK BUTTONS WITH A TEXT STANDING are
+    kept exactly as measured (they write every row); the owner was told and may ask for a change; none is built. (g)
+    ONE TEST'S ANTI-VACUITY LINE reads a box that is leaving (`forcedHouseHelp`): it is edited ONLY as a
+    reader's-table row, old beside new, its guarantee "the picker itself rendered" kept by a mark that stands only
+    when the picker rendered, with a plant that shows it red when the picker is not rendered. (h) THE FORM FRAME'S
+    STORED BASE for Advanced at a desk: only the rows that ARE the one field arriving and the three boxes leaving may
+    be re-made, by the tool that made the base and never by hand, old beside new in STATE; any other difference there
+    is a STOP.
+  - 5. SITE-PAGE CREATE L SEATED at 05:30 UTC (session_019yED1RJ7smALAQrXoMBySK, `lane/site-page-create-2026-12-08`
+    from 63b35293a9; the lane's tip when this was written: 63b35293a9). READ FIRST, THEN SEATED: K idle with nothing
+    unpushed. WHY THIS SEAT AND NOT THE NEXT IN T-63'S ORDER: the search is the owner's newest typed word and K left
+    it with nothing yet to see; one builder at a time runs under the line. ITS ORDER, each commit whole and pushed
+    before the next: COMMIT 2a, NOTHING A VISITOR SEES CHANGES (the strip's search box exported as its own part, each
+    panel's filter exported moved verbatim and still used by the panel itself, a count for each fold; its arm: for
+    every text of the pin each count equals the rows today's own box shows; the census and frame arms unedited and
+    green). COMMIT 2b, THE SWITCH (the seven-point guarantee of T-63 point 2, less the field held in view). THE CHAIR
+    SPLIT K'S ONE COMMIT IN TWO so that a stop at the line costs less. THEN PICTURES AT ONCE (the section at rest
+    today beside rebuilt; a text matching in two folds and in none of the third; the phone's notice unchanged), THEN
+    COMMIT 3 (the field held in view under what is held at the window's top, a browser arm red first), then one
+    picture of it.
+  - 6. WHAT THE OWNER WAS ANSWERED. (i) THE SITE'S LOOK, the chair's opinion, labelled as one: a made object more than
+    a web app; the rebuild trades some warmth for calm; where the look costs the feel is the scroll (the paper's cost,
+    half cured) and three seams (the made settlement's pages, the Realm's pages, the phone); to be judged on the first
+    joined build walked end to end. (ii) THE PRICE QUESTION: at a desk, at first sight, yes; throughout, not yet;
+    three things would give it away (the working pages are careful but plain; the seams; the phone and the scroll).
+    (iii) A STATEMENT OF THE CHAIR'S WITHDRAWN THE SAME HOUR: the chair had said a little motion on the landing would
+    be NEW capability. THE OWNER ASKED WHETHER THE SCROLL DOES NOT ALREADY GIVE IT, AND HE IS RIGHT: read in the code
+    on today's tree and on the landing's lane, the Welcome page has a fixed backdrop film that the visitor's scrolling
+    moves through six stages of growth, freezing on a still at each section
+    (`src/components/home/WelcomeJourneyBackdrop.jsx`, `src/components/loadingJourney/useScrollJourney.js`, drawn from
+    `LandingBelowFold.jsx`); its switch's own text says on is the selected default, and it loads on the visitor's
+    first scroll. SAID TO HIM AS NOT CHECKED: the landing lane's own edits to the film's two files; a picture of the
+    rebuilt landing in mid-scroll; the landing's scroll cost with the film playing (the paper's cost was measured on
+    other pages). (iv) THE RIVALS: compared by rival group (the set his own design documents name), from the chair's
+    training knowledge and a web search of that day, with this said plainly: THE RIVALS' PAGES COULD NOT BE OPENED
+    FROM THE CHAIR'S CONTAINER, so nothing came from looking at them beside ours. The chair's position: ahead of every
+    generator on looks, level with the best-kept campaign tools and more its own than any, behind only where a rival's
+    product is itself a picture. Three things the comparison turns on: the feel under the pointer; the made
+    settlement's page, which this rebuild does not touch; the one picture a game master shares, which in this field is
+    a map or generated art (the map stays tabled and was not reopened). WHAT WOULD SETTLE IT: screenshots from him, or
+    the rivals' hosts allowed in the environment's network settings, which is his to change. No rival is named on any
+    page: his copy compares by category only.
+  - 7. EVERY OTHER LANE: no writer in this window, so each tip stands as T-63 point 10 lists it; the server veil's
+    reader's own branch stood at 354f2db1eb when this was written. WHAT THE NEXT SITTING DOES FIRST: the
+    notifications; the window's reading on the running builder (at the line: interrupt it to push what is whole, STATE
+    whole, close STOP); L's pictures, each VIEWED, then sent to the owner with its tree named and the search's form
+    his to strike; the server veil reader's close and its builder (the reader sends the particulars on the chair's
+    word, T-63 point 11); then, ONLY IF A WHOLE SITTING STILL FITS UNDER THE LINE, the next seat in T-63 point 11's
+    order (SITE-PAGE SIGNIN 12). The eight questions of item 32 are open and none was asked again.
