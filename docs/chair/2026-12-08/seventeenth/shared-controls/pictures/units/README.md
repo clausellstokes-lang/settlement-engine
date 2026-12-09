@@ -51,3 +51,13 @@ its size: the page around it does not move.
 - `u6b-switch-dm-screen-1440.jpg` and `-390.jpg`: the DM Screen with nothing on the table, its "DM view / Player view"
   switch. At 1440, Today above and Rebuilt below (the top of the page); at 390, Today on the left and Rebuilt on the right
   (the first screen).
+- `u6b-switch-gallery-1440.jpg` / `-390.jpg`, `u6b-switch-gallery-empty-*`, `u6b-switch-gallery-maps-*`,
+  `u6b-switch-gallery-campaigns-*`: the Gallery's "Settlements / Maps / Campaigns" switch, with six listings, with none,
+  and on the Maps and the Campaigns tabs (so each side is seen chosen). `u6b-switch-create-basic-*` and
+  `u6b-switch-create-advanced-*`: Create's "Basic / Advanced" switch on this lane (here it is still the shared switch).
+  At 1440, Today above and Rebuilt below (the top of the page); at 390, Today on the left and Rebuilt on the right. The
+  switch's own outline now sits 3 or 4 px inside where Today's thin box was, because the space the box took is kept, so
+  nothing else on the page moves: every other pixel of these pages is the same as Today.
+- `u6b-switch-every-state.jpg`: the shared switch at its two sizes beside Create's own switch (as the Create lane draws it),
+  at rest, with the pointer over the unchosen side, and with the keyboard on the chosen side; Today on the left, Rebuilt
+  on the right. Rebuilt, the shared switch and Create's switch look the same in every state.
