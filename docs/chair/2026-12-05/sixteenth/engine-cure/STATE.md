@@ -1573,3 +1573,56 @@ and on the generate page and the DM screen), and whether any is staged by its ow
 signed-out page can reach is, by the chair's word, a STOP with the row for the chair (not built by unit 2). The tools
 to start from: `tools/b3LibraryE2E.measure.mjs` (the Library road; add a commit and each other change between the
 eviction and the sign-in) and `tools/b3Between.measure.mjs` `CASE=5` and `CASE=6`.
+
+## ENGINE-CURE 12: seat started
+`git rev-parse HEAD` at the start: 2eb6d4fe2a7eab56c27a2da4f8b7007646ad4ed7 (the local checkout was at 37afa8169, an
+ancestor; fast-forwarded, nothing local lost). Times UTC, 2026-12-09 from 00:25.
+
+## ENGINE-CURE 12: UNIT 2a, THE MEASURE, BY EXECUTION
+Tool `tools/b3Hole.measure.mjs` (new): the real Library (SettlementsPanel), the real generate page (GenerateWizard)
+and the real DM Screen (DmScreen) routed by the real `useRoute` over the real store; the same stand-ins as
+`b3LibraryE2E.measure.mjs`. Steps: sign in, open the save in the Library, evict; signed out, go to the page that holds
+the control and use it; come back to the Library; the same account signs in (the Library mounted across the sign-in,
+so the save is reopened from its stored row). Each row its own process:
+`MEASURE=b3Hole.measure.mjs ROW=<row> OUT=<file> npx vitest run --config .../tools/vitest.tools.config.mjs`.
+What the page shows while signed out (executed): on the Library, the detail is CLOSED and the list shows only "New
+settlement", "Sign in" and the gallery's visit buttons; the town is NOT on screen there. On the generate page the town
+IS on screen (the store still holds it); across every tab (ROW=scan) the only control matching edit, rename, reroll,
+narrative, lock, phase, canon or save is "Save this village. Free account →". The authoring gate
+(`viewerCanAuthor`: premium, founder or staff) is closed for a signed-out page, so the re-roll buttons, the person
+editors and the lifecycle controls are not drawn. The DM Screen draws its Table Ledger ("Record it").
+| # | Way the town changes (control) | drawn and acts signed out | the reopen does | told |
+|---|---|---|---|---|
+| 1 | a staged edit COMMITTED (the bar's "Commit", generate page) | YES, executed: the button drawn and clicked; the edit applied to the live town; nothing written (no save id) | DROPS it: after the reopen neither the live town nor the stored row has it | NO: the bar's note is empty on "applied"; after the reopen nothing (THE HOLE) |
+| 1s | how a signed-out person stages one: the town's name, click to edit (`DossierHeaderRow`, `nameEditable = !readOnly && queueEdit`, no tier gate) | READ from the code; my selector did not find the trigger by its text, so the row staged through the store (`queueEdit`) and is marked NOT EXECUTED for the staging control | as row 1 once committed | as row 1 |
+| 2 | a staged edit DISCARDED (the bar's "Discard") | YES, executed | nothing to drop (the edit was the page's own, never the save's) | the bar leaves; nothing else |
+| 3 | a table event recorded and committed (DM Screen, Table Ledger "Record it", then its commit) | the panel DRAWN (executed); recording and its commit NOT executed by this seat | read: as row 1 (the same commit action) | read: as row 1 |
+| 4 | a prose or person edit (`applyUserEditAction`; its controls in the person cards, the Institutions and Crisis tabs, the workbench editor) | NOT DRAWN (the authoring gate; executed scan); the store action, called directly, applies to the live town | dropped (executed through the store) | no |
+| 5 | a section re-roll (NPCs, History: "↺ Reroll") | NOT DRAWN (`onRerollNPCs` needs the authoring gate; executed scan); `regenSection` called directly re-rolls the live town | dropped (executed through the store) | no |
+| 6 | the town renamed by the store's direct writer (`renameSettlement`) | the direct form needs a save; called with none it answers false and changes nothing (executed) | nothing to drop | none |
+| 7 | the narrative, a lock, a phase, canonize, the event log | NOT DRAWN signed out (no such control in the scan; the padlocks were removed from the product, `NPCsTab.jsx` note of 2026-09-17; phase and canonize live in the Library's detail and toolbar, closed while signed out) | n/a | n/a |
+| 8 | the direct writers inside a commit (`settlementPendingEditWriters.js` 197, 254; `settlementRenameHelpers.js` 453, 540) | reached ONLY through a commit (row 1 or 3); they call `persistActiveSaveEdit`, which writes nothing with no save id | as row 1 | as row 1 |
+| 9 | "↻ Forge again", "New Draft" | drawn; they make a new town (a road that leaves the town; ENGINE-CURE 9's arms "a new generation" and "a new town set" drop the memory) | not a change to this town | n/a |
+SO: the only change a signed-out person can make to the saved town on the Library road and lose unsaid is THE COMMIT
+(rows 1 and 3, the commit action's two callers). Rows 4 and 5 are reachable only through the store, not through a
+drawn control; no row of 2c is reachable and not a commit. The commit is unit 2b's own.
+
+### Unit 2b's measure (i) and (ii), read from the code (NOT yet executed; the successor executes them)
+(i) The bar (`PendingChangesBar.jsx` `onCommit`) prints on `failed`: "Nothing was applied. The changes remain here for
+review." (ii) The Table Ledger (`TableLedgerPanel.jsx` `commitTableEvents`) prints on `failed`: "Those entries could not
+be applied. They remain here for review." Both read true of "applied nothing, kept staged". Neither says that signing
+in again saves them (the eviction banner above says that). The bar's heading counts "needs attention" from the INTENT
+status, not the result: if the cure answers `failed` with the intents left `staged`, the heading stays "1 unsaved
+change", which is true. To execute before the build: both sentences as printed in that state, and (iii) the direct
+writers write nothing while evicted (row 8 above, by execution with a commit attempted).
+
+## `ENGINE-CURE 12 STOP unit 2b` (this seat's context line; a right close by the chair's word)
+Unit 2a measured and sent; units 2b and 2c NOT started (2c needs nothing: no reachable non-commit row). The successor
+builds 2b from this section: (a) execute (i), (ii), (iii); (b) the ruled form in `commitPendingEditsAction`: while
+`holdsEvictedSave()` and the memory's `townId` equals the town on screen, answer `failed` with nothing applied and the
+intents untouched (a reader returning only that boolean is the smallest addition to `evictedSaveMemory.js`); (c) the
+five arms of the chair's prompt, the hole's arm red first on 2eb6d4fe (the tool's ROW=commit is its shape: the live
+town has the edit before the sign-in, the stored row and the live town lack it after, nothing said); plants from E-61
+on (E-60 is ENGINE-CURE 11's last; the chair's prompt says "on from E-62": the successor asks or takes E-61).
+The reader's table and the owner's table stand as ENGINE-CURE 11 closed them; this seat edited no test and no file
+under `src/`, and adds no sentence. The lane's gates: no source changed; the push hook's three gates.
