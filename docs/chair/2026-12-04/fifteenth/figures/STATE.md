@@ -21,6 +21,29 @@ record walked whole, then walked again as the players' door cuts it. CONFIRMED.
   the power row's identifier and the identifiers recomputed from a power's name; named to the chair by message.
 - Built in order: (i) the owner-added families' mint; then (ii) the rename. Plants from #178.
 
+### UNIT 7d (i): THE MINT OF AN ADDED HOUSE, AN ADDED PERSON AND A POWER'S FOUNDER (written 2026-12-09 01:33 UTC)
+THE CURE, AS RULED: `src/domain/events/mutateEntities.js :: ordinalIdFor` mints `<kind>.x<n>` (one past the highest ordinal of
+that kind the record holds); `addInstitution` takes it for the house row, and `addNpc`, `foundingMemberFor` and the card
+`assignNpcMutation` creates take it through `createNpc`'s existing `id` input (`createNpc` unchanged: its kernel callers mint
+from names the generator wrote, form (iii)). No stored key added; the name rides the row's own name field as before.
+HELD, NOT BUILT: the power row's own identifier (`addFaction`). The pin `tests/generators/densityLaw.test.js` "THE ID JOINS THE
+EVENT LAYER'S" requires a power added by the verb and the same power minted by the density cadence to carry one identifier;
+the ruled form parts them by design (old: both the name's slug; new: the verb's an ordinal, the cadence's the slug). Stop (4):
+sent to the chair, nothing built for that part.
+| arm (`tests/security/addedThingIdentifier.test.js`) | base b3a902673 | tip | word |
+|---|---|---|---|
+| an added house, an added person, a power's founder and every reference to them hold no part of the typed name (one letter, one word, several words), on the record and on the players' row | red | green | CONFIRMED |
+| two things added with one name take two identifiers, each resolving to its own row | green | green | CONFIRMED |
+| the link the players' row serves resolves to the added thing; a later event finds it by its identifier | green | green | CONFIRMED |
+| the generator's own identifiers are untouched by an add | green | green | CONFIRMED |
+- Plant #178 (the house mint put back to the name's slug): the first arm red; restored, sha256 equal. CONFIRMED.
+THE GATES (each through `sh scripts/gate-tail.sh`): every test file that reads `mutateEntities.js` or drives an add or assign
+event (66 files, one run, the tip): 65 passed, 1,036 tests passed, 1 red, `tests/lint/ruinFilterRoster.walker.test.js` (the
+roster's count), red alike at b3a902673 (a scratch worktree): named, not chased. eslint on both files: clean. No golden or
+fixture drives an add or assign event. A test file is added: the anchor and sovereignty walkers (`negativeAssertionAnchor`,
+`sovereigntyKindPools`, `sovereigntyLightingContract`) hold the same 3 reds at the tip as at the base; the census's estate file
+count reads 4,048 at the base and 4,049 at the tip against its stated 3,996: the owner's signing, named, not re-recorded.
+
 ## FIGURES 12: UNIT P (THE POWER TAB IN THE PLAYER VIEW) AND UNIT 7d (THE IDENTIFIER OF AN ADDED OR RENAMED THING), from 9d4b7500d on 2026-12-08 (opened 23:55 UTC)
 HEAD taken: `git rev-parse HEAD` = 9d4b7500d2bba95d1c2dfdb6bcf71fbdf2cad2b4 (fast-forwarded from f1c9f785c9 to the expected tip).
 Setup: `npm ci` (exit 0). The particulars of both units reached this seat by its prompt and go to the chair by message (rule 13).

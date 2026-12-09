@@ -60,6 +60,27 @@ import { ALLEGIANCE_TUNING, allegianceOf, allegiancePowerFor, assignHandlers, vi
 /** @typedef {any} MutEntity */
 /** @typedef {any} MutateEvent */
 
+// ── The identifier of a thing an owner adds ─────────────────────────────────
+
+/**
+ * THE IDENTIFIER OF A THING AN OWNER ADDS (FIGURES unit 7d (i)): an ordinal within its record, `<kind>.x<n>`, one past
+ * the highest ordinal of that kind the record already holds. It holds no part of what the owner typed, so no identifier
+ * carries a name the page does not print, before or after a rename. The name rides the row's own name field; the
+ * identifier is never its road. Deterministic under a replay of the same chain.
+ * @param {MutEntity[]} list every row of the kind
+ * @param {'institution'|'npc'} kind
+ * @returns {string}
+ */
+function ordinalIdFor(list, kind) {
+  const re = new RegExp(`^${kind}\\.x(\\d+)$`);
+  let max = 0;
+  for (const row of list || []) {
+    const m = re.exec(String(row?.id || ''));
+    if (m) max = Math.max(max, Number(m[1]));
+  }
+  return `${kind}.x${max + 1}`;
+}
+
 // ── Institution mutations ──────────────────────────────────────────────────
 
 /**
@@ -238,7 +259,7 @@ function addInstitution(s, event) {
     return next;
   }
   const newInst = {
-    id: `institution.${slugify(name)}`,
+    id: ordinalIdFor(list, 'institution'),
     name,
     category: event.payload?.category || 'civic',
     status: 'active',
@@ -457,6 +478,7 @@ function foundingMemberFor(s, event, name) {
   // file's fourth any-hole against a MONOTONE-DOWN allowance of three — declaring the
   // field retired it at the root instead of widening the ledger.
   const npc = createNpc({
+    id: ordinalIdFor(s.npcs, 'npc'),
     name: founderName,
     role: event.payload?.founderRole || 'Head',
     // ⭐ A ONE-FIELD ASSERTION, NOT A RE-WIDENING. Dropping the whole-object `any`
@@ -497,6 +519,7 @@ function foundingMemberFor(s, event, name) {
  */
 function addNpc(s, event) {
   const npc = createNpc(/** @type {MutEntity} */ ({
+    id: ordinalIdFor(s.npcs, 'npc'),
     name: labelFromTarget(event.targetId) || event.payload?.name,
     role: event.payload?.role,
     importance: event.payload?.importance || 'notable',
@@ -581,7 +604,7 @@ function killNpcMutation(s, event) {
  * @param {MutateEvent} event
  */
 function assignNpcMutation(s, event) {
-  const npc = findNpc(s, event.targetId) || createNpc({ name: labelFromTarget(event.targetId) });
+  const npc = findNpc(s, event.targetId) || createNpc({ id: ordinalIdFor(s.npcs, 'npc'), name: labelFromTarget(event.targetId) });
   const institutionId = event.payload?.institutionId;
   const inst = institutionId ? findInstitution(s, institutionId) : null;
   const result = assignNpcToRole({
