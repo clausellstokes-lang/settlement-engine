@@ -1,0 +1,98 @@
+## /terms 1440 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 1 | today 1.79 | lighter 1.44 | reset 2.73 | div.sg-notice "This page is a wor"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 18 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Terms of Service"; h2 "The service"; h2 "Your account"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 34 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "Legal"; p.sg-deck "The agreement betw"; div.sg-notice "This page is a wor"
+## /terms 390 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 1 | today 1.79 | lighter 1.44 | reset 2.73 | div.sg-notice "This page is a wor"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 18 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Terms of Service"; h2 "The service"; h2 "Your account"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 34 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "Legal"; p.sg-deck "The agreement betw"; div.sg-notice "This page is a wor"
+## /privacy 1440 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 1 | today 1.79 | lighter 1.44 | reset 2.73 | div.sg-notice "This page is a wor"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 11 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Privacy Policy"; h2 "What we collect"; h2 "What we never coll"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 25 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "Legal"; p.sg-deck "What SettlementFor"; div.sg-notice "This page is a wor"
+## /privacy 390 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 1 | today 1.79 | lighter 1.44 | reset 2.73 | div.sg-notice "This page is a wor"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 11 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Privacy Policy"; h2 "What we collect"; h2 "What we never coll"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 25 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "Legal"; p.sg-deck "What SettlementFor"; div.sg-notice "This page is a wor"
+## /refunds 1440 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 1 | today 1.79 | lighter 1.44 | reset 2.73 | div.sg-notice "This page is a wor"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 18 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Terms of Service"; h2 "The service"; h2 "Your account"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 34 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "Legal"; p.sg-deck "The agreement betw"; div.sg-notice "This page is a wor"
+## /refunds 390 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 1 | today 1.79 | lighter 1.44 | reset 2.73 | div.sg-notice "This page is a wor"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 18 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Terms of Service"; h2 "The service"; h2 "Your account"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 34 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "Legal"; p.sg-deck "The agreement betw"; div.sg-notice "This page is a wor"
+## /roadmap 1440 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+control border | #C9A24C --color-gold-500 = --oc-btn-primary -> #C9A24C | n 1 | today 2.20 | lighter 1.78 | reset 1.78 | button.oc-m-press.sf-btn "Forge a settlement"
+control fill | #C9A24C --color-gold-500 = --oc-btn-primary -> #C9A24C | n 1 | today 2.20 | lighter 1.78 | reset 1.78 | button.oc-m-press.sf-btn "Forge a settlement"
+fill | #F5EBD4 (no token) -> #E6D6AD | n 3 | today 1.09 | lighter 1.07 | reset 1.07 | span "Building"
+fill | #F0FAF2 --sem-success-bg -> #F0FAF2 | n 2 | today 1.02 | lighter 1.26 | reset 1.26 | span "Available now"
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #C8B89A | n 2 | today 1.79 | lighter 1.44 | reset 1.44 | span "Exploring"
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 4 | today 1.79 | lighter 1.44 | reset 2.73 | hr.sg-rule
+text | #9C8068 --color-muted-500 -> #9C8068 | n 2 | today 3.39 | lighter 2.73 | reset 2.73 | span "Exploring"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 8 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Where the world is"; h2 "Same seed, same wo"; h2 "A settlement that "
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 11 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "Roadmap"; p.sg-deck "What is here now, "; p "What ships, ships "
+## /roadmap 390 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+control border | #C9A24C --color-gold-500 = --oc-btn-primary -> #C9A24C | n 1 | today 2.20 | lighter 1.78 | reset 1.78 | button.oc-m-press.sf-btn "Forge a settlement"
+control fill | #C9A24C --color-gold-500 = --oc-btn-primary -> #C9A24C | n 1 | today 2.20 | lighter 1.78 | reset 1.78 | button.oc-m-press.sf-btn "Forge a settlement"
+fill | #F5EBD4 (no token) -> #E6D6AD | n 3 | today 1.09 | lighter 1.07 | reset 1.07 | span "Building"
+fill | #F0FAF2 --sem-success-bg -> #F0FAF2 | n 2 | today 1.02 | lighter 1.26 | reset 1.26 | span "Available now"
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #C8B89A | n 2 | today 1.79 | lighter 1.44 | reset 1.44 | span "Exploring"
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 4 | today 1.79 | lighter 1.44 | reset 2.73 | hr.sg-rule
+text | #9C8068 --color-muted-500 -> #9C8068 | n 2 | today 3.39 | lighter 2.73 | reset 2.73 | span "Exploring"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 8 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Where the world is"; h2 "Same seed, same wo"; h2 "A settlement that "
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 11 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "Roadmap"; p.sg-deck "What is here now, "; p "What ships, ships "
+## /about/what-this-is 1440 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+control border | #A6863C --oc-btn-border -> #8C6F32 | n 1 | today 3.17 | lighter 2.55 | reset 3.51 | button.oc-m-press.sf-btn "Forge this exact t"
+control fill | #F4EAD0 --color-parchment-100 = --oc-btn-fill -> #F4EAD0 | n 1 | today 1.10 | lighter 1.13 | reset 1.13 | button.oc-m-press.sf-btn "Forge this exact t"
+fill | #F4EAD0 --color-parchment-100 = --oc-btn-fill -> #F4EAD0 | n 2 | today 1.10 | lighter 1.13 | reset 1.13 | div.sg-plate-ring
+icon fill | #8B2E2E --oc-rubric -> #8B2E2E | n 1 | today 7.64 | lighter 6.15 | reset 6.15 | circle
+icon stroke | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 3 | today 16.78 | lighter 13.52 | reset 13.52 | path
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 8 | today 1.79 | lighter 1.44 | reset 2.73 | div.sg-plate-ring; hr.sg-rule
+text | #5C461B --color-gold-900 -> #5C461B | n 1 | today 8.23 | lighter 6.63 | reset 6.63 | span "Under development"
+text | #6B5340 --oc-ink-secondary -> #6B5340 | n 1 | today 6.57 | lighter 5.30 | reset 5.30 | div.oc-colophon__motto "State, never fate"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 19 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "A settlement that "; h2 "The premise"; h2 "A canvas to build "
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 42 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "What this is"; p.sg-deck "A deterministic wo"; p "You set the condit"
+## /about/what-this-is 390 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+control border | #A6863C --oc-btn-border -> #8C6F32 | n 1 | today 3.17 | lighter 2.55 | reset 3.51 | button.oc-m-press.sf-btn "Forge this exact t"
+control fill | #F4EAD0 --color-parchment-100 = --oc-btn-fill -> #F4EAD0 | n 1 | today 1.10 | lighter 1.13 | reset 1.13 | button.oc-m-press.sf-btn "Forge this exact t"
+fill | #F4EAD0 --color-parchment-100 = --oc-btn-fill -> #F4EAD0 | n 2 | today 1.10 | lighter 1.13 | reset 1.13 | div.sg-plate-ring
+icon fill | #8B2E2E --oc-rubric -> #8B2E2E | n 1 | today 7.64 | lighter 6.15 | reset 6.15 | circle
+icon stroke | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 3 | today 16.78 | lighter 13.52 | reset 13.52 | path
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 8 | today 1.79 | lighter 1.44 | reset 2.73 | div.sg-plate-ring; hr.sg-rule
+text | #5C461B --color-gold-900 -> #5C461B | n 1 | today 8.23 | lighter 6.63 | reset 6.63 | span "Under development"
+text | #6B5340 --oc-ink-secondary -> #6B5340 | n 1 | today 6.57 | lighter 5.30 | reset 5.30 | div.oc-colophon__motto "State, never fate"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 19 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "A settlement that "; h2 "The premise"; h2 "A canvas to build "
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 42 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "What this is"; p.sg-deck "A deterministic wo"; p "You set the condit"
+## /about/guide 1440 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+fill | #F4EAD0 --color-parchment-100 = --oc-btn-fill -> #F4EAD0 | n 1 | today 1.10 | lighter 1.13 | reset 1.13 | div.sg-plate-ring
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 66 | today 1.79 | lighter 1.44 | reset 2.73 | li; hr.sg-rule; div.sg-plate-ring
+text | #A23434 --color-red-600 -> #A23434 | n 3 | today 6.27 | lighter 5.05 | reset 5.05 | span "contested"; span "Faith contest:"; span "Divine mandate:"
+text | #6A511F --color-gold-800 = --oc-entry -> #6A511F | n 2 | today 6.87 | lighter 5.53 | reset 5.53 | span "tenuous"; span "established"
+text | #8B2E2E --oc-rubric -> #8B2E2E | n 10 | today 7.64 | lighter 6.15 | reset 6.15 | span.guide-caps "Sample pantheon"; span.guide-caps "Cartographer"; span "Advance time"
+text | #5C461B --color-gold-900 -> #5C461B | n 8 | today 8.23 | lighter 6.63 | reset 6.63 | span "Under development"
+text | #2C2210 --color-ink-800 = --oc-ink-strong = --oc-btn-ink -> #2C2210 | n 45 | today 14.37 | lighter 11.58 | reset 11.58 | p.guide-index-head "In this guide"; span "Aurelia, the Dawnm"; span "Vorr, the Iron Maw"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 160 | today 9.95 | lighter 8.02 | reset 8.02 | p.sg-deck "The Keeper’s Handb"; a "Compendium"; span "Quick start"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 31 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Guide"; h2 "Quick start"; h3 "Your first settlem"
+## /about/guide 390 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+fill | #F4EAD0 --color-parchment-100 = --oc-btn-fill -> #F4EAD0 | n 1 | today 1.10 | lighter 1.13 | reset 1.13 | div.sg-plate-ring
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 66 | today 1.79 | lighter 1.44 | reset 2.73 | li; hr.sg-rule; div.sg-plate-ring
+text | #A23434 --color-red-600 -> #A23434 | n 3 | today 6.27 | lighter 5.05 | reset 5.05 | span "contested"; span "Faith contest:"; span "Divine mandate:"
+text | #6A511F --color-gold-800 = --oc-entry -> #6A511F | n 2 | today 6.87 | lighter 5.53 | reset 5.53 | span "tenuous"; span "established"
+text | #8B2E2E --oc-rubric -> #8B2E2E | n 10 | today 7.64 | lighter 6.15 | reset 6.15 | span.guide-caps "Sample pantheon"; span.guide-caps "Cartographer"; span "Advance time"
+text | #5C461B --color-gold-900 -> #5C461B | n 8 | today 8.23 | lighter 6.63 | reset 6.63 | span "Under development"
+text | #2C2210 --color-ink-800 = --oc-ink-strong = --oc-btn-ink -> #2C2210 | n 45 | today 14.37 | lighter 11.58 | reset 11.58 | p.guide-index-head "In this guide"; span "Aurelia, the Dawnm"; span "Vorr, the Iron Maw"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 160 | today 9.95 | lighter 8.02 | reset 8.02 | p.sg-deck "The Keeper’s Handb"; a "Compendium"; span "Quick start"
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 31 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "Guide"; h2 "Quick start"; h3 "Your first settlem"
+## /first-hundred 1440 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+control border | #C9A24C --color-gold-500 = --oc-btn-primary -> #C9A24C | n 1 | today 2.20 | lighter 1.78 | reset 1.78 | button.oc-m-press.sf-btn "Forge your first s"
+control fill | #C9A24C --color-gold-500 = --oc-btn-primary -> #C9A24C | n 1 | today 2.20 | lighter 1.78 | reset 1.78 | button.oc-m-press.sf-btn "Forge your first s"
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 2 | today 1.79 | lighter 1.44 | reset 2.73 | hr.sg-rule; div.sg-notice.sg-prose
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 1 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "The First Hundred"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 8 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "The First Hundred"; p.sg-deck "The earliest peopl"; p "Every world has pe"
+## /first-hundred 390 papers {"today":"#FBF5E6","lighter":"#EADDBA","reset":"#EADDBA"} fixed-in-main []
+control border | #C9A24C --color-gold-500 = --oc-btn-primary -> #C9A24C | n 1 | today 2.20 | lighter 1.78 | reset 1.78 | button.oc-m-press.sf-btn "Forge your first s"
+control fill | #C9A24C --color-gold-500 = --oc-btn-primary -> #C9A24C | n 1 | today 2.20 | lighter 1.78 | reset 1.78 | button.oc-m-press.sf-btn "Forge your first s"
+rule or edge | #C8B89A --sem-card-border = --oc-ink-hairline -> #9C8068 | n 2 | today 1.79 | lighter 1.44 | reset 2.73 | hr.sg-rule; div.sg-notice.sg-prose
+text | #1B1408 --color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink -> #1B1408 | n 1 | today 16.78 | lighter 13.52 | reset 13.52 | h1 "The First Hundred"
+text | #4A3B22 --color-ink-600 = --oc-ink-body -> #4A3B22 | n 8 | today 9.95 | lighter 8.02 | reset 8.02 | div.sg-kicker "The First Hundred"; p.sg-deck "The earliest peopl"; p "Every world has pe"

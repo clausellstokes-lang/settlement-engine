@@ -1,0 +1,2 @@
+/* PAPER BOARD 1: the paper alone one step lighter. The veil is not touched. */
+html body .page-wash main#main-content::before { background: #EADDBA; }

@@ -1,0 +1,12 @@
+/* PAPER BOARD 1 (2026-12-09): THE INKS RE-SET for a darker paper, laid with a pane's paper, never alone. Each ink goes
+   to a house token already in src/design/tokens.js (emitted as --color-<name>); no new colour. Proposed by
+   tools/table.mjs from what the rendered pages show on the paper (the chair's rules); the table reads them back.
+   This is a picture's stylesheet, not a product one: the product would change each at its source. */
+html body .page-wash {
+  --oc-ink-hairline: var(--color-muted-500);  /* thin rules and hairlines: #C8B89A -> #9C8068 */
+  --oc-btn-border: var(--color-gold-700);     /* field and button borders, one step darker: #A6863C -> #8C6F32 */
+}
+/* Create's "?" help marks: gold-700 letters (an inline style of the shared Button, hence the override here) under
+   4.5 to 1 on the darker paper -> gold-800, the darker gold of their own family. */
+html body .page-wash .sg button[aria-label^="Help:"] { color: var(--color-gold-800) !important; }
+/* The purple text the chair named (-> launch-700): none stands on these three pages; no rule is written for it. */
