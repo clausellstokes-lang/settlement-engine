@@ -114,7 +114,7 @@ async function serveWithoutCure(rec, opts) {
   await db.exec('begin');
   try {
     await db.exec(`create or replace function public._gallery_unseen_capture_ids(value jsonb, hidden_names text[]) returns jsonb language sql immutable as $$ select value $$;
-      create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb) returns jsonb language sql immutable as $$ select overrides $$;`);
+      create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb, served jsonb) returns jsonb language sql immutable as $$ select overrides $$;`);
     return await serve(rec, opts);
   } finally { await db.exec('rollback'); }
 }
@@ -253,7 +253,9 @@ describe('the twin: the client module answers as the chain over one case set', (
       const value = { history: rec.history, chronicle: news, other: { ref: news[0].id, part: `${news[0].id} x`, [news[0].id]: 1 } };
       expect(await sql('select public._gallery_unseen_capture_ids($1::jsonb, $2) as r', [JSON.stringify(value), [h, 'Grey Ledger']]), h).toEqual(unseenCaptureIds(value, [h, 'Grey Ledger']));
       const ov = { ...hideCards(rec, ['The Capture', 'The Great Fire']), $veil: { ...hideCards(rec, ['The Capture', 'The Great Fire']).$veil } };
-      expect(await sql('select public._gallery_unseen_veil_addresses($1::jsonb, $2::jsonb) as r', [JSON.stringify(ov), JSON.stringify(rec)]), h).toEqual(unseenVeilAddresses(ov, rec));
+      const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+      expect(await sql('select public._gallery_unseen_veil_addresses($1::jsonb, $2::jsonb, $3::jsonb) as r', [JSON.stringify(ov), JSON.stringify(rec), JSON.stringify(pub)]), h)
+        .toEqual(unseenVeilAddresses(ov, rec, pub));
     }
   });
 });

@@ -109,12 +109,17 @@
 --   src/domain/factionRefs.js :: factionDisplayNameOf, and each reference to a power by the same (powerRefName).
 --   (10) public._gallery_stable_part(text) (worldPulse/stablePart.js :: stablePart's twin); public._gallery_unseen_capture_id(
 --       text, text[]) (one id parsed whole); public._gallery_unseen_capture_ids(jsonb, text[]) (a value's ids, called last in
---       (6)'s root and at the end of (5)); public._gallery_unseen_veil_addresses(jsonb, jsonb) (a maker's hides). NEW, closed
---       to every client role. Client twin: src/domain/display/unseenCaptureIds.js, called by publicSafe.js :: publicVeilPass
---       after its mask and at the end of maskChronicleHiddenNames.
+--       (6)'s root and at the end of (5)); public._gallery_unseen_veil_addresses(jsonb, jsonb, jsonb) (a maker's hides: every address
+--       of a card or of a card's field names a card the served page draws, or leaves the served copy whole; SERVER-VEIL 15),
+--       with the page's ids of the cards the veil addresses: public._gallery_veil_cards(jsonb) (each kind's homes),
+--       public._gallery_veil_card_id(text, jsonb) (each kind's id), public._gallery_js_text(jsonb, text) and
+--       public._gallery_js_or(jsonb, text[]) (a value's text and truth as the page reads them). NEW, closed to every client
+--       role. Client twin: src/domain/display/unseenCaptureIds.js (the minted ids called by publicSafe.js :: publicVeilPass
+--       after its mask and at the end of maskChronicleHiddenNames; the hides' twin, unseenVeilAddresses, by the page's own
+--       galleryVeil.js :: CARD_KINDS).
 --   (11) public.get_gallery_dossier: 216's body but for its overrides column; public._party_link_served: 215's body but
---       for the overrides it serves: each passed through (10)'s _gallery_unseen_veil_addresses with the record served
---       (none where the maker shares the DM's whole record). Their grants stand.
+--       for the overrides it serves: each passed through (10)'s _gallery_unseen_veil_addresses with the record stored and
+--       the record served, each read once (none where the maker shares the DM's whole record). Their grants stand.
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -130,8 +135,10 @@
 --   drop function if exists public._gallery_entity_slug(text); and re-apply 147's body of _gallery_public_tile_rows verbatim
 --   (with 212's revoke).
 --   (10), (11): re-apply 216's body of get_gallery_dossier and 215's body of _party_link_served verbatim, then drop
---   function if exists public._gallery_unseen_veil_addresses(jsonb, jsonb), public._gallery_unseen_capture_ids(jsonb, text[]),
---   public._gallery_unseen_capture_id(text, text[]), public._gallery_stable_part(text) (after the bodies above that call them).
+--   function if exists public._gallery_unseen_veil_addresses(jsonb, jsonb, jsonb), public._gallery_veil_cards(jsonb),
+--   public._gallery_veil_card_id(text, jsonb), public._gallery_js_or(jsonb, text[]), public._gallery_js_text(jsonb, text),
+--   public._gallery_unseen_capture_ids(jsonb, text[]), public._gallery_unseen_capture_id(text, text[]),
+--   public._gallery_stable_part(text) (after the bodies above that call them).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 --   (8) and (9): none (a revoke stands; no client calls them), and do NOT revoke (8)'s grant on reversal: on a hosted project the same grant stood before this file by the
 --   default privileges, and a revoke would refuse every owner's save of a map.
@@ -145,6 +152,9 @@
 --   the rewrite, client against chain).
 --   tests/security/capturedHiddenPowerIds.pglite.test.jsx ((10), (11): the roads, the production door, the maker's row, the
 --   hard names against the chain without (10), and the twin).
+--   tests/security/servedVeilAddresses.pglite.test.jsx ((10)'s hides, SERVER-VEIL 15: no address of a card the page does
+--   not draw, the hides hold on every road the maker took, the page the same with and without an entry left out, the
+--   maker's row, the hard names, each served card's id as the page's, and the twin).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -647,7 +657,108 @@ begin
 end;
 $$;
 
-create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb)
+create or replace function public._gallery_js_text(v jsonb, sep text default ',')
+returns text
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+begin
+  -- JavaScript's String(v) of a JSON value; a list's elements joined by `sep` (Array.prototype.join: null as '')
+  return case jsonb_typeof(v)
+    when 'string' then v #>> '{}'
+    when 'number' then public._gallery_js_number_text((v #>> '{}')::numeric)
+    when 'boolean' then v #>> '{}'
+    when 'null' then 'null'
+    when 'object' then '[object Object]'
+    when 'array' then (select coalesce(string_agg(case when jsonb_typeof(el) = 'null' then '' else public._gallery_js_text(el, ',') end, sep order by ord), '')
+                         from jsonb_array_elements(v) with ordinality as a(el, ord))
+  end;
+end;
+$$;
+
+create or replace function public._gallery_js_or(c jsonb, keys text[])
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  -- the first of the keys whose value JavaScript reads as true (c[a] || c[b] || ...); null where none is
+  select (select c -> k from unnest(keys) with ordinality as u(k, ord)
+           where (c -> k) is not null and (c -> k) not in ('null'::jsonb, 'false'::jsonb, '0'::jsonb, '""'::jsonb)
+           order by ord limit 1);
+$$;
+
+create or replace function public._gallery_veil_card_id(kind text, c jsonb)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  -- the id the page gives a card of the kind (galleryVeil.js :: CARD_KINDS[kind].idOf, and the functions it calls); null
+  -- for an event the page keys by a hash of its whole value (that key names no name)
+  select case kind
+    when 'npc' then coalesce(nullif(case when coalesce(c -> 'id', 'null'::jsonb) <> 'null'::jsonb then public._gallery_js_text(c -> 'id') else '' end, ''),
+                             'npc.' || lower(btrim(regexp_replace(coalesce(public._gallery_js_text(public._gallery_js_or(c, array['name'])), ''),
+                                                                  '[^a-zA-Z0-9]+', '_', 'g'), '_') collate "C"))
+    when 'institution' then coalesce(public._gallery_js_text(public._gallery_js_or(c, array['id', 'refId'])),
+                                     public._gallery_entity_slug(coalesce(public._gallery_js_text(public._gallery_js_or(c, array['name', 'label'])), 'institution')))
+    when 'faction' then coalesce(
+      'faction.' || lower(btrim(regexp_replace(nullif(coalesce(case when jsonb_typeof(c -> 'faction') = 'string' then nullif(c ->> 'faction', '') end,
+                                                               case when jsonb_typeof(c -> 'name') = 'string' then c ->> 'name' end), ''),
+                                               '[^a-zA-Z0-9]+', '_', 'g'), '_') collate "C"),
+      nullif(case when jsonb_typeof(c -> 'id') = 'string' then c ->> 'id' end, ''),
+      'faction.' || public._gallery_entity_slug(case jsonb_typeof(c -> 'name') when 'array' then public._gallery_js_text(c -> 'name', '-') else '' end))
+    when 'event' then coalesce(nullif(case when jsonb_typeof(c -> 'id') = 'string' then c ->> 'id' end, ''),
+                               'event.' || public._gallery_entity_slug(public._gallery_js_text(public._gallery_js_or(c, array['name', 'title', 'label']))))
+    else coalesce(nullif(case when jsonb_typeof(c -> 'id') = 'string' then c ->> 'id' end, ''),
+      kind || '.' || public._gallery_entity_slug((
+        select coalesce(string_agg(x, '-' order by ord), '')
+          from unnest(case kind
+                        when 'tension' then array[public._gallery_js_or(c, array['name', 'title', 'type'])]
+                        when 'conflict' then array[c -> 'parties', c -> 'issue']
+                        when 'relationship' then array[public._gallery_js_or(c, array['from', 'npc1Name']), public._gallery_js_or(c, array['to', 'npc2Name']), c -> 'type']
+                      end) with ordinality as u(p, ord)
+         cross join lateral (values (case jsonb_typeof(p) when 'array' then public._gallery_js_text(p, '-') when 'string' then p #>> '{}' else '' end)) as v(x)
+         where x <> '')))
+  end
+  where kind in ('npc', 'institution', 'faction', 'event', 'tension', 'conflict', 'relationship');
+$$;
+
+create or replace function public._gallery_veil_cards(rec jsonb)
+returns table (kind text, card jsonb)
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  -- every card of every kind the veil addresses, in each of the kind's homes (galleryVeil.js :: CARD_KINDS[kind].lists)
+  with homes(kind, list) as (
+    select 'npc', rec -> 'npcs'
+    union all select 'npc', o -> 'members'
+      from jsonb_array_elements(case when jsonb_typeof(rec #> '{powerStructure,factions}') = 'array' then rec #> '{powerStructure,factions}' else '[]'::jsonb end) as t(o)
+     where jsonb_typeof(o) = 'object'
+    union all select 'npc', o -> 'members'
+      from jsonb_array_elements(case when jsonb_typeof(rec -> 'factions') = 'array' then rec -> 'factions' else '[]'::jsonb end) as t(o)
+     where jsonb_typeof(o) = 'object'
+    union all select 'institution', rec -> 'institutions'
+    union all select 'institution', b.value
+      from jsonb_each(case when jsonb_typeof(rec #> '{defenseProfile,institutions}') = 'object' then rec #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b
+    union all select 'faction', rec #> '{powerStructure,factions}'
+    union all select 'faction', rec -> 'factions'
+    union all select 'event', rec #> '{history,historicalEvents}'
+    union all select 'event', rec #> '{history,eventsTimeline}'
+    union all select 'tension', rec #> '{history,currentTensions}'
+    union all select 'conflict', rec -> 'conflicts'
+    union all select 'conflict', rec #> '{powerStructure,conflicts}'
+    union all select 'relationship', rec -> 'relationships'
+  )
+  select h.kind, c
+    from homes h
+   cross join lateral jsonb_array_elements(case when jsonb_typeof(h.list) = 'array' then h.list else '[]'::jsonb end) as t(c)
+   where jsonb_typeof(rec) = 'object' and jsonb_typeof(c) = 'object';
+$$;
+
+create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb, served jsonb)
 returns jsonb
 language plpgsql
 immutable
@@ -655,58 +766,96 @@ set search_path = public, pg_temp
 as $$
 declare
   hidden_names text[];
-  ids jsonb;
+  kept text[];
+  shown text[];
+  same text[];
+  cards jsonb;
+  moved jsonb;
 begin
-  if jsonb_typeof(overrides #> '{$veil,deltas}') is distinct from 'array' or jsonb_typeof(record) is distinct from 'object'
-     or jsonb_typeof(record -> 'history') is distinct from 'object' then
+  if jsonb_typeof(overrides #> '{$veil,deltas}') is distinct from 'array' or jsonb_typeof(record) is distinct from 'object' then
     return overrides;
   end if;
   hidden_names := public._gallery_hidden_power_names(record);
   if coalesce(array_length(hidden_names, 1), 0) = 0 then
     return overrides;
   end if;
-  -- each event card's id as the page mints it (dossier/entityLinks.js :: eventIdFor: its own id, else event.<slug> of
-  -- the first of name, title and label that JavaScript reads as true) from its name as stored and as served (masked)
-  select coalesce(jsonb_object_agg('card:event:event.' || public._gallery_entity_slug(c.nm),
-                                   'card:event:event.' || public._gallery_entity_slug(public._gallery_mask_text(c.nm, hidden_names))), '{}'::jsonb)
-    into ids
-    from (
-      select (select ev ->> k from unnest(array['name', 'title', 'label']) with ordinality as u(k, ord)
-               where coalesce(jsonb_typeof(ev -> k) not in ('null', 'boolean', 'number', 'string')
-                              or (ev -> k) = 'true'::jsonb
-                              or (jsonb_typeof(ev -> k) = 'number' and (ev -> k) <> '0'::jsonb)
-                              or (jsonb_typeof(ev -> k) = 'string' and (ev ->> k) <> ''), false)
-               order by ord limit 1) as nm,
-             (select jsonb_typeof(ev -> k) from unnest(array['name', 'title', 'label']) with ordinality as u(k, ord)
-               where coalesce(jsonb_typeof(ev -> k) not in ('null', 'boolean', 'number', 'string')
-                              or (ev -> k) = 'true'::jsonb
-                              or (jsonb_typeof(ev -> k) = 'number' and (ev -> k) <> '0'::jsonb)
-                              or (jsonb_typeof(ev -> k) = 'string' and (ev ->> k) <> ''), false)
-               order by ord limit 1) as kind
-        from unnest(array['historicalEvents', 'eventsTimeline']) as l(list)
-        cross join lateral jsonb_array_elements(case when jsonb_typeof(record -> 'history' -> l.list) = 'array'
-                                                     then record -> 'history' -> l.list else '[]'::jsonb end) as t(ev)
-       where jsonb_typeof(ev) = 'object'
-         and not coalesce(jsonb_typeof(ev -> 'id') = 'string' and (ev ->> 'id') <> '', false)
-    ) as c
-   where c.kind = 'string'
-     and public._gallery_entity_slug(c.nm) <> public._gallery_entity_slug(public._gallery_mask_text(c.nm, hidden_names));
-  if ids = '{}'::jsonb then
+  -- the cards the page draws: each card's id as the page mints it from the served record (and from a served frozen copy)
+  select coalesce(array_agg(distinct v.kind || ':' || v.id), '{}') into shown
+    from (select c.kind, public._gallery_veil_card_id(c.kind, c.card) as id
+            from (select * from public._gallery_veil_cards(served)
+                  union all select * from public._gallery_veil_cards(overrides #> '{$veil,snapshot}')) as c) as v
+   where v.id is not null;
+  -- the ids of the entities the record keeps as (6)'s root reads them, before its mask (a row it drops is not read)
+  kept := public._gallery_kept_entity_ids(jsonb_build_object(
+    'id', record -> 'id', 'name', record -> 'name',
+    'npcs', (select jsonb_agg(jsonb_build_object('id', n -> 'id', 'name', n -> 'name') order by ord)
+               from jsonb_array_elements(case when jsonb_typeof(record -> 'npcs') = 'array' then record -> 'npcs' else '[]'::jsonb end) with ordinality as t(n, ord)
+              where jsonb_typeof(n) = 'object' and (n -> 'covert') is distinct from 'true'::jsonb),
+    'powerStructure', case when jsonb_typeof(record -> 'powerStructure') = 'object' and (record #> '{powerStructure,covert}') is distinct from 'true'::jsonb
+      then jsonb_build_object('factions', (
+        select jsonb_agg(f order by ord)
+          from jsonb_array_elements(case when jsonb_typeof(record #> '{powerStructure,factions}') = 'array' then record #> '{powerStructure,factions}' else '[]'::jsonb end) with ordinality as t(f, ord)
+         where jsonb_typeof(f) = 'object' and (f -> 'covert') is distinct from 'true'::jsonb and (f -> 'hidden') is distinct from 'true'::jsonb
+           and not coalesce(public._gallery_power_name(f) = any(hidden_names), false))) end,
+    'neighbourNetwork', (select jsonb_agg(e order by ord)
+               from jsonb_array_elements(case when jsonb_typeof(record -> 'neighbourNetwork') = 'array' then record -> 'neighbourNetwork' else '[]'::jsonb end) with ordinality as t(e, ord)
+              where jsonb_typeof(e) = 'object' and (e -> 'covert') is distinct from 'true'::jsonb),
+    'neighborRelationship', case when jsonb_typeof(record -> 'neighborRelationship') = 'object'
+      and (record #> '{neighborRelationship,covert}') is distinct from 'true'::jsonb then record -> 'neighborRelationship' end));
+  -- each card of the record: its kind, its id as the page mints it from the record as stored (its true id) and from the
+  -- card's words as (6)'s root serves them (each string of the card and of a list it holds, its unkept tokens unwrapped,
+  -- then masked but at the key `id`; then (10)'s minted ids)
+  select coalesce(jsonb_agg(jsonb_build_object('k', c.kind, 't', t.id, 's', public._gallery_veil_card_id(c.kind, w.card))), '[]'::jsonb) into cards
+    from public._gallery_veil_cards(record) as c
+   cross join lateral (values (public._gallery_veil_card_id(c.kind, c.card))) as t(id)
+   cross join lateral (values (public._gallery_unseen_capture_ids((
+     select coalesce(jsonb_object_agg(e.key, case jsonb_typeof(e.value)
+              when 'string' then to_jsonb(case when e.key = 'id' then public._gallery_unwrap_unkept_refs(e.value #>> '{}', kept)
+                                               else public._gallery_mask_text(public._gallery_unwrap_unkept_refs(e.value #>> '{}', kept), hidden_names) end)
+              when 'array' then (select coalesce(jsonb_agg(case when jsonb_typeof(el) = 'string'
+                                                                then to_jsonb(public._gallery_mask_text(public._gallery_unwrap_unkept_refs(el #>> '{}', kept), hidden_names))
+                                                                else el end order by ord), '[]'::jsonb)
+                                   from jsonb_array_elements(e.value) with ordinality as a(el, ord))
+              else e.value end), '{}'::jsonb)
+       from jsonb_each(c.card) as e), hidden_names))) as w(card)
+   where t.id is not null;
+  select coalesce(array_agg(distinct (x ->> 'k') || ':' || (x ->> 't')), '{}') into same
+    from jsonb_array_elements(cards) as x where (x ->> 's') = (x ->> 't');
+  -- THE ONE RULE, for every address of a card or of a card's field: an id the page draws stands; an id that is the true id
+  -- of a card the page draws under another id takes that id (nothing else of the address moves); an id that is the true id
+  -- of a card the served record does not hold leaves the served copy with its whole entry; any other address stands.
+  -- `moved`: each such true id (kind:id) to the id the page draws, or '' where the served record does not hold the card
+  -- (a served id that a card of the record bears unchanged names that card, never a card renamed to it)
+  select coalesce(jsonb_object_agg(x.kt, coalesce(x.s, '')), '{}'::jsonb) into moved
+    from (select c.k || ':' || c.t as kt,
+                 min(c.s collate "C") filter (where c.s <> c.t and (c.k || ':' || c.s) = any(shown) and not ((c.k || ':' || c.s) = any(same))) as s
+            from jsonb_to_recordset(cards) as c(k text, t text, s text)
+           where not ((c.k || ':' || c.t) = any(shown))
+           group by c.k, c.t) as x;
+  if moved = '{}'::jsonb then
     return overrides;
   end if;
-  -- an address that names such a card, by whole-value equality, names the card the page mints from the served name
   return jsonb_set(overrides, '{$veil,deltas}', (
-    select coalesce(jsonb_agg(case when jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'address') = 'string'
-                                         and ids ? (d ->> 'address')
-                                    then jsonb_set(d, '{address}', ids -> (d ->> 'address')) else d end order by ord), '[]'::jsonb)
-      from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as t(d, ord)));
+    select coalesce(jsonb_agg(case when v.s is null then d
+                                   when a.m[3] is null then jsonb_set(d, '{address}', to_jsonb('card:' || a.m[1] || ':' || v.s))
+                                   else jsonb_set(d, '{address}', to_jsonb('field:' || a.m[1] || ':' || v.s || ':' || a.m[3])) end order by ord)
+                      filter (where v.s is distinct from ''), '[]'::jsonb)
+      from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as t(d, ord)
+     cross join lateral (select case when jsonb_typeof(d) = 'object' and jsonb_typeof(d -> 'address') = 'string'
+                                     then coalesce(regexp_match(d ->> 'address', '^card:([^:]+):(.+)$'),
+                                                   regexp_match(d ->> 'address', '^field:([^:]+):(.+):([^:]+)$')) end as m) as a
+     cross join lateral (select moved ->> (a.m[1] || ':' || a.m[2]) as s) as v));
 end;
 $$;
 
 revoke execute on function public._gallery_stable_part(text) from public, anon, authenticated;
 revoke execute on function public._gallery_unseen_capture_id(text, text[]) from public, anon, authenticated;
 revoke execute on function public._gallery_unseen_capture_ids(jsonb, text[]) from public, anon, authenticated;
-revoke execute on function public._gallery_unseen_veil_addresses(jsonb, jsonb) from public, anon, authenticated;
+revoke execute on function public._gallery_js_text(jsonb, text) from public, anon, authenticated;
+revoke execute on function public._gallery_js_or(jsonb, text[]) from public, anon, authenticated;
+revoke execute on function public._gallery_veil_card_id(text, jsonb) from public, anon, authenticated;
+revoke execute on function public._gallery_veil_cards(jsonb) from public, anon, authenticated;
+revoke execute on function public._gallery_unseen_veil_addresses(jsonb, jsonb, jsonb) from public, anon, authenticated;
 
 -- ── (6) the public sanitizer: 214's body, two lines of its root changed ──────────
 
@@ -1332,11 +1481,7 @@ as $$
     r.public_slug,
     r.name,
     r.tier,
-    public._gallery_apply_member_overrides(
-      case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
-      public._gallery_dm_full_json(base.j),
-      s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, false
-    ) as data,
+    srv.data,
     r.published_at,
     r.updated_at,
     r.view_count,
@@ -1347,9 +1492,8 @@ as $$
     r.gallery_tags,
     s.gallery_share_dm,
     s.gallery_importable,
-    -- 217 (10): a maker's hide of an event card named from a hidden power's name names the card the page mints
-    public._gallery_unseen_veil_addresses(public._gallery_public_member_overrides(s.gallery_member_overrides, s.gallery_share_dm),
-                                          case when s.gallery_share_dm then null else base.j end),
+    -- 217 (10): each address of a maker's hide names a card the page draws, or leaves the served copy (the one rule)
+    public._gallery_unseen_veil_addresses(srv.ov, case when s.gallery_share_dm then null else base.j end, srv.data),
     r.population,
     r.terrain,
     r.government_type,
@@ -1374,6 +1518,15 @@ as $$
       else s.data
     end as j
   ) base
+  -- 217 (11): the served record and the served overrides, each read once (the record as 216 serves it)
+  cross join lateral (
+    select public._gallery_apply_member_overrides(
+             case when s.gallery_share_dm then public._gallery_dm_full_json(base.j) else public._gallery_sanitize_public_json(base.j) end,
+             public._gallery_dm_full_json(base.j),
+             s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, false
+           ) as data,
+           public._gallery_public_member_overrides(s.gallery_member_overrides, s.gallery_share_dm) as ov
+  ) srv
   where s.public_slug = dossier_slug
     and s.is_public = true
   limit 1;
@@ -1392,13 +1545,10 @@ as $$
     -- revealDm member) that copy is the DM projection; it never leaves on the link. 215: nor do the
     -- copy's time and the gallery page's mode ($veil.at, $veil.mode): the link always serves the
     -- saved row, and its page reads neither.
-    -- 217 (10): a maker's hide of an event card named from a hidden power's name names the card the page mints
+    -- 217 (10): each address of a maker's hide names a card the page draws, or leaves the served copy (the one rule)
     'gallery_member_overrides', public._gallery_unseen_veil_addresses(
-      s.gallery_member_overrides #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}', base.j),
-    'dossier', public._gallery_apply_member_overrides(
-      pub.j, pub.j,
-      s.gallery_member_overrides, false, s.gallery_importable, false
-    )
+      s.gallery_member_overrides #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}', base.j, page.j),
+    'dossier', page.j
   )
   from (
     select case
@@ -1411,7 +1561,12 @@ as $$
   ) base
   -- R12 (the re-review of 2026-11-10): the sanitizer runs ONCE per read on the whole document;
   -- its result is both the splice's base and its only source.
-  cross join lateral (select public._gallery_sanitize_public_json(base.j) as j) pub;
+  cross join lateral (select public._gallery_sanitize_public_json(base.j) as j) pub
+  -- 217 (11): the dossier served, read once
+  cross join lateral (select public._gallery_apply_member_overrides(
+      pub.j, pub.j,
+      s.gallery_member_overrides, false, s.gallery_importable, false
+    ) as j) page;
 $$;
 
 revoke all on function public._party_link_served(public.settlements) from public, anon, authenticated;

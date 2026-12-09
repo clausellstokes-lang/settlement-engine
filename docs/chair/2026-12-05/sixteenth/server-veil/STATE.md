@@ -1131,3 +1131,59 @@ FOR THE OWNER'S SIGNING: no function changed by this seat; SERVER-VEIL 13's tabl
 TO RESUME: `npm ci`; fetch this branch (fast-forward the local checkout); the table and the ruling from the chair.
 
 ## SERVER-VEIL 14 CLOSES: STOP unit 1 (build) (written 2026-12-09 00:12 UTC)
+
+# SERVER-VEIL 15 (seat of the seventeenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over 96cfbecfb7a1c344a9744c4f05e49b1d0f07f5be, CONFIRMED by `git rev-parse HEAD` after a fast-forward of the local checkout; opened 2026-12-09 00:26 UTC)
+
+The sections above stand as written. Its particulars are by message only (rule 13). CONFIRMED = executed here, on LOCAL
+PGlite chains in this container.
+
+## UNIT 1, THE CURE'S REMAINING PLACES: BUILT (written 2026-12-09 01:15 UTC)
+THE GUARANTEE: what a visitor is served of a town whose maker hid a power carries no form minted from the hidden name, on
+any road, in any leaf or key. The served copy carries no address of a thing it does not serve. A field the maker hid on a
+card is not served, whatever road the maker took to hide it. By one rule, for every address of a card or of a card's field
+of every kind the veil addresses: an id the page draws from the served record stands; an id that is the true id of a card
+the page draws under another id takes that id, and nothing else of the address moves; an id that is the true id of a card
+the served record does not hold leaves the served copy with its whole entry (the page is the same without it); every other
+address stands. Each served card's id as the chain computes it equals the id the page mints. The maker's own row is what
+was written: the cure is on the served copy only. Ids are parsed whole by their grammar and strings compared whole; no key
+moves. A record that hides no power is served as before.
+BUILT AS ONE PART (the three rulings are one rule; server and twin pushed together): 217 (10) `_gallery_unseen_veil_addresses`
+now takes the record stored and the record served, with four new helpers (`_gallery_js_text`, `_gallery_js_or`,
+`_gallery_veil_card_id`, `_gallery_veil_cards`); (11) the two readers read the served record once and pass it. Client twin:
+`src/domain/display/unseenCaptureIds.js :: unseenVeilAddresses(overrides, record, served)`, `veilCardsOf`, `veilCardId`,
+calling the page's own `galleryVeil.js :: CARD_KINDS` (lists and idOf). The server's id of a card is its own copy of the
+page's; the arm (k) goes red at any join where the two part.
+THE ARMS (`tests/security/servedVeilAddresses.pglite.test.jsx`, 8 of 8 green; the case set: towns born at the dial with a
+power hidden, half captured; made towns with every kind of card naming the hidden power; the hard names `1`, `Hand` beside
+a public `Iron Hand Guild`, `Capture`, `Event`, `Campaign`, `News`; two powers captured in one tick; a name carrying the
+product's marks; the maker's writer = the curate panel's own model with every eye hidden, from the DM's view (road A) and
+the players' view (road B); served as anon on the gallery road and the link's road, and through the production door):
+- (f) no leaf or key served carries a form minted from a hidden name, either road. RED FIRST at 96cfbecfb: road A 134 hits,
+  road B 0. PLANT the gallery reader's call dropped: red.
+- (g) the hide holds: no depth field served on any card the maker hid, either road, either door; the same cards unhidden
+  show depth (the control). RED FIRST at 96cfbecfb (the capture card's depth served on road A). PLANT the rewrite dropped
+  (every moved entry left out): red.
+- (h) the page (its record and its rendered output, gallery and link) is the same with and without the entries the cure
+  leaves out. PLANT an entry of a drawn card left out: red.
+- (i) as the maker: the row's data and overrides byte equal to what was written. PLANT (harness) a trigger writing the cure
+  into the row: red.
+- (j) the hard names, both roads: every served string but a rewritten address or an entry left out is what the chain
+  serves without the cure; no key moves; each moved address is the same kind and field, to a card the page draws. PLANT an
+  address moved to an id the page does not draw: red.
+- (k) over the whole case set, both roads, both doors: each card the page draws, its id by the chain equals the page's;
+  every served address names a card the record served holds. RED FIRST at 96cfbecfb. PLANT one kind's id changed in the
+  chain: red.
+- TWIN PINS: a card's id of every kind over odd values, a record's cards, and the hides on both roads, chain against client.
+  RED FIRST at 96cfbecfb (no twin). PLANT the client's words without the unwrap: red.
+  Every plant restored by sha256 (the file equal before and after).
+EDITED (existing tests, word for word in the close's table): `tests/security/capturedHiddenPowerIds.pglite.test.jsx` (the
+helper's third argument), `tests/security/functionGrantClasses.js` (the new helpers, NOBODY).
+GREEN BY NAME: the arms 8 of 8; `capturedHiddenPowerIds`, `hostedDefaultGrants`, `closeHead214`, `servedRefsKept`,
+`migration213AccessClosures`, `hiddenPowerAnyCase`, `servedVeilHelperGrants`, `partyLiveVersion`, `migrationSearchPathPin`:
+223 of 223; `migrationGrantPosturePin`, `negativeAssertionAnchor.walker`, `pgliteHookTimeoutRatchet`,
+`gallerySanitizeAllowlist.contract`: 26 of 26; `typecheck:domain:strict` (1113, the ceiling); eslint on the touched files.
+ID FAMILIES THIS CURE AND THE FIGURES LANE BOTH TOUCH (where the minting moves, (k) and the twin pins go red at the join):
+`npc` (own id, else `npc.<snake>`), `institution` (own id or refId, else the slug of its name), `faction.<snake>`,
+`event.<slug>` (own id first), `tension.<slug>`, `conflict.<slug>`, `relationship.<slug>`; the addresses `card:<kind>:<id>`
+and `field:<kind>:<id>:<field>`.
+NEXT: the hash run (base 96cfbecfb against the tip) and the md5 table; then unit 2.
