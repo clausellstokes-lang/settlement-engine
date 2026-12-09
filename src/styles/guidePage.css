@@ -68,3 +68,4 @@
 }
 .sg .sg-roll.guide-links a > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 .sg .guide-after { margin-left: var(--space-2); }
+.sg .sg-roll.guide-links .guide-after { color: var(--oc-ink-body); }   /* the line keeps its ink when the row is hovered (B-1): the label alone takes the link's hover, as on the join 4945e4495 */

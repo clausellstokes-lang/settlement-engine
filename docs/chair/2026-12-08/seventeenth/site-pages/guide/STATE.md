@@ -547,6 +547,7 @@ screens at 1440). Every other page of the site is, to the pixel, what it was (th
 | `aboutSplit.test.jsx` pin 3 (arms re-cast) | the Guide renders and imports PageHeader; anchor `<PageHeader` | the Guide's head is the grammar's (one h1 in `.sg-head`), no PageHeader; anchor `className="sg-head"`; merged beside the About lane's same form | the chair's ruling 3 |
 | `scripts/mutation-coverage-manifest.json` | an entry for `tests/components/guideGrammar.test.jsx` (outside the manifest's rule) | the entry removed; the manifest's one red the base's own | SITE-PAGE GUIDE 2 |
 | the scroll proof | read as a count of dropped frames | read as a share of the frames scrolled | the chair, 2026-12-08 21:55 UTC |
+| the Reference's eight rows ON HOVER (not at rest; added by SITE-PAGE GUIDE 6, the table never carried it) | today's page (25593112d): no ink changes on hover, the gold label and its brown line stay as they are | the label darkens (74,59,34 to 27,20,8, the grammar's link hover), the line keeps its ink; the pointer anywhere on the row does it (the row is the link) | the chair's ruling on the reader's row B-1 (2026-12-09) |
 
 ## EVERY FIGURE THAT MOVED, OLD BESIDE NEW
 
@@ -611,8 +612,10 @@ underline of its own; the label's span underlined as the grammar's links are: 1 
 | addresses | `/compendium?tab=` tiers, economy, power, arcane, living, stress, neighbour, institutions | the same | the same |
 | `/about/guide` at rest, proof tool, base beside tip | | 0 pixels changed at 1440 and at 390; text equal; words 2,412 and 2,412 | `proofPages.mjs` take --only guide, compare |
 
-No pixel moved, so nothing to say before the push. Hover (not at rest): the whole row now takes the link's hover ink,
-as the row did before the rebuild.
+No pixel moved, so nothing to say before the push. Hover (not at rest), CORRECTED by SITE-PAGE GUIDE 6 (the reader
+AMENDS CHECK 1, row B-1; measured again below): at this tip the whole row took the link's hover ink, the label AND the
+line (the line 74,59,34 to 27,20,8). That is NOT as before the rebuild: before the rebuild (25593112d) no ink changed on
+hover; on the join (4945e4495) the label darkened and the line kept its ink. SITE-PAGE GUIDE 6 put the join's look back.
 
 Gates (T-2, this seat's container, 2026-12-09 00:49 to 00:58 UTC): `tools/gates.txt`'s 43 files and
 `guideGrammar`, each by name through gate-tail: 39 green, 5 red: `mutationCoverageManifest`, `proseNumerics`,
@@ -700,3 +703,53 @@ The join merged: 4945e44954647be866e0e7238b57006b961229eb (the base above). Gate
 changed after f3edb8f0a (only this STATE and the tools), so they stand for the close.
 
 SITE-PAGE GUIDE 5 BUILT 9392af7a7 (G-1 built; G-3 named, laid as a row for the ground lane)
+
+# SITE-PAGE GUIDE 6 (successor seat, 2026-12-09 from 02:25 UTC)
+
+## SITE-PAGE GUIDE 6
+
+Start: `git rev-parse HEAD` = 8452b906b141c0e832b730a8c329c1e75581aaa3 (the container's checkout was at 8df8ed297,
+an ancestor; fast-forwarded to the lane's tip). The lane's only writer. The reader AMENDS CHECK 1 (part B) read the
+cure f3edb8f0a: it works; AMEND on three things, the chair's rulings: B-1 the hover, B-2 a standing browser guard,
+P8 red under that guard.
+
+How this seat ran a browser: three plain e2e builds outside the checkout (`git worktree add --detach` in scratch;
+`npm run build -- --mode e2e --outDir <scratch>`; the postbuild prerender's exit 1 is its own `./dist` path, the
+bundle is whole), each served by `vite preview` on its own port. The repository pins Playwright 1.60, whose browser
+build is not the container's: the guard runs through a scratch config that is the repository's own
+(`playwright.config.js`) with `launchOptions.executablePath` the installed Chromium, no web server (the build under
+test served by the caller, `E2E_BASE_URL`), output in scratch. Nothing of it in the tree.
+
+### Unit 1, THE HOVER (B-1)
+
+MEASURED FIRST (CONFIRMED, `tools/hoverInk.mjs`, each build served; computed ink, label / line; all eight rows alike):
+
+| tree | 1440 at rest | 1440 pointer on the label | 1440 pointer on the line | 390 at rest | 390 a finger held on the label |
+|---|---|---|---|---|---|
+| 25593112d (before the rebuild) | 201,162,76 / 44,34,16 | the same | the same | 201,162,76 / 44,34,16 | the same |
+| 4945e44954 (the join) | 74,59,34 / 74,59,34 | 27,20,8 / 74,59,34 | 74,59,34 / 74,59,34 (the line is outside the link) | 74,59,34 / 74,59,34 | the same |
+| 8452b906b (the start) | 74,59,34 / 74,59,34 | 27,20,8 / 27,20,8 | 27,20,8 / 27,20,8 | 74,59,34 / 74,59,34 | the same |
+| this unit | 74,59,34 / 74,59,34 | 27,20,8 / 74,59,34 | 27,20,8 / 74,59,34 | 74,59,34 / 74,59,34 | the same |
+
+A phone shows no ink change while a finger is down on a row, on any tree (the house has no press style; the press
+navigates). On this unit the pointer on the LINE darkens the label too (the row is the link since f3edb8f0a); on the
+join the pointer on the line changed nothing. The label's hover ink is the join's (27,20,8, `--oc-ink-deepest`).
+
+THE CURE: `src/styles/guidePage.css`, one rule: `.sg .sg-roll.guide-links .guide-after { color: var(--oc-ink-body); }`
+(the line takes its own ink, the ink it inherits at rest, so the link's hover no longer reaches it). No word, no
+address, `HowToUse.jsx` untouched (sha256 136b62c9911217cb30c45d5cd91db000f5b3276f832e374c154ebae24369c116).
+
+THE CASE: `e2e/guide-reference-rows.spec.js`, guarantee 1 (beside the lane's arm 5 in `guideGrammar.test.jsx`, which
+reads names and markup): at 1440, each row, the pointer on the label: the label's ink is 27,20,8 and the line's ink is
+its ink at rest.
+
+| reading | before | after |
+|---|---|---|
+| guarantee 1, word for word | (none: no arm or case read the line's ink under hover) | "ON HOVER THE LINE KEEPS ITS INK. At 1440, for each row, with the pointer on the label: the line's ink is its ink at rest, and the label takes the links' hover ink (the grammar's `--oc-ink-deepest`), as on the join 4945e4495." |
+| the case on 8452b906b (the start) | RED: "tiers: the line keeps its ink on hover", expected rgb(74, 59, 34), received rgb(27, 20, 8) | |
+| the case on 4945e44954 | green (the join's look) | |
+| the case on this unit | | GREEN |
+| plant `hover` (`tools/plantsBrowser.sh`: the rule taken out) | | the case RED (1 failed, 16 passed with unit 2's cases); file restored, sha256 equal (68f9bfc9501d957fd6a11251a39b5325ce5a968a4bd4fc69954497663b693cd1) |
+
+FOR THE OWNER'S VETO (the lane's veto table above carries it now, its last row): today's page changes no ink on
+hover; on the rebuilt page the label darkens on hover and its line does not.

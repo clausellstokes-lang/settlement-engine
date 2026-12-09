@@ -1,0 +1,51 @@
+import { expect, test } from '@playwright/test';
+
+/**
+ * e2e/guide-reference-rows.spec.js: THE GUIDE'S EIGHT REFERENCE ROWS, IN A BROWSER (/about/guide, the Reference
+ * part, components/HowToUse.jsx `CompendiumLink`, styles/guidePage.css `.sg-roll.guide-links`).
+ *
+ * GUARANTEED:
+ *   1. ON HOVER THE LINE KEEPS ITS INK. At 1440, for each row, with the pointer on the label: the line's ink is its
+ *      ink at rest, and the label takes the links' hover ink (the grammar's `--oc-ink-deepest`), as on the join
+ *      4945e4495. Red on 8452b906b (the line darkened with the label).
+ *
+ * The eight keys and their order are the Reference's own (tests/components/guideGrammar.test.jsx, arm 5, holds the
+ * names); this file holds what only a browser can: what a pointer changes.
+ */
+
+test.skip(({ browserName }) => browserName !== 'chromium', 'Chromium: the rows are laid out by the stylesheet alone');
+
+const KEYS = ['tiers', 'economy', 'power', 'arcane', 'living', 'stress', 'neighbour', 'institutions'];
+const ROW = (key) => `#reference a[href="/compendium?tab=${key}"]`;
+const DEEPEST = 'rgb(27, 20, 8)'; // --oc-ink-deepest, #1B1408 (styles/organicVars.css)
+
+async function open(page) {
+  await page.goto('/about/guide');
+  await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
+  await expect(page.locator('#reference a[href^="/compendium?tab="]')).toHaveCount(8, { timeout: 20_000 });
+  await page.evaluate(() => document.fonts.ready);
+}
+
+test.describe('on hover at 1440', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('guarantee 1, each row: with the pointer on the label, the label takes the hover ink and the line keeps its ink', async ({ page }) => {
+    await open(page);
+    for (const key of KEYS) {
+      const where = await page.locator(ROW(key)).evaluate((link) => {
+        link.scrollIntoView({ block: 'center' });
+        const r = (link.querySelector('span') || link).getClientRects()[0];
+        return [r.left + Math.min(r.width / 2, 20), r.top + r.height / 2];
+      });
+      const ink = () => page.locator(ROW(key)).evaluate((link) => {
+        const line = link.closest('li').querySelector('.guide-after');
+        return { label: getComputedStyle(link.querySelector('span') || link).color, line: getComputedStyle(line).color };
+      });
+      await page.mouse.move(1, 1);
+      const rest = await ink();
+      await page.mouse.move(where[0], where[1]);
+      await expect.poll(async () => (await ink()).label, `${key}: the label's hover ink`).toBe(DEEPEST);
+      expect((await ink()).line, `${key}: the line keeps its ink on hover`).toBe(rest.line);
+    }
+  });
+});
