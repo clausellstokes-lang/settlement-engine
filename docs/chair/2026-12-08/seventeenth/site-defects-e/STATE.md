@@ -177,3 +177,38 @@ PICTURES: 527a84395, committed alone: `p42-390x844-today-rest.png`, `p42-390x844
 
 SITE-DEFECTS F BUILT 8a4bfb751 (P41b)
 SITE-DEFECTS F STOP P42 (the tab was never given anything to draw; it covers a control of a page at rest, /about/guide; either cure would change what the tab shows)
+
+---
+
+# SITE-DEFECTS G
+
+Tip at seating: `git rev-parse HEAD` = d417ad267e780e776aaa577a314cc739b85f4236 (the local checkout stood at e96f83bc6 and was fast-forwarded to the remote tip; no other move). Branch `lane/site-defects-e-2026-12-08`. Two units, ruled by the chair: P43 (the first-open row under a keyboard) and P42 (the Surveyor's tab on a phone). Measure first.
+
+## P43, THE FIRST-OPEN ROW UNDER A KEYBOARD: THE MEASURE (2026-12-09T00:30Z, by execution)
+
+Instrument: `npx vite build --mode e2e` of the base 36da4bddd and of the tip d417ad267 (each from `git archive` into the scratchpad), served by `vite preview`; Playwright, Chromium, isMobile + hasTouch, the suite's mock session (role admin; no real account), /create, the door opened, no send (the first-open composer). The lift is set as the shell sets it (`dialog.style.setProperty('--sf-door-kbd-inset', L + 'px')`); the keyboard's upper edge is `innerHeight - L`; "gap" is that edge minus the foot of the composer row (`.sf-door-chat-composer`).
+
+(1) THE FIRST-OPEN COMPOSER'S BOX: the dialog `sf-door-panel sf-door-composer sf-door-panel--sheet` (SurveyorTextIntentShell.jsx builds the class; `--sheet` only on a phone). At the tip, 390x844: 0,717,320,82; 360x640: 0,513,320,82. At the base: 0,762,320,82 and 0,558,320,82. Inside it, 1 px border + 8 px padding + the row + 8 px padding + 1 px border.
+
+(2) EVERY RULE THAT SETS ITS LOWER PADDING OR ITS PLACE, IN THE ORDER THEY APPLY:
+1. `src/index.css` `.sf-door-panel` (one class, eager): `position: fixed; left: 12px; top: 50%; transform: translateY(-50%); width: 340px` (the desk slip's dock).
+2. `src/styles/surveyorChat.css` `.sf-door-panel.sf-door-panel--sheet` (two classes): `left: 0; right: 0; top: auto; bottom: var(--sf-bottom-nav-h, 0px)` (P41; `bottom: 0` at the base); `transform: none; width: 100%`; `padding-bottom: calc(16px + max(0px, var(--sf-door-kbd-inset, 0px) - var(--sf-bottom-nav-h, 0px)))` (P41b; `calc(16px + var(--sf-door-kbd-inset, 0px))` at the base).
+3. `src/styles/surveyorChat.css` `.sf-door-panel.sf-door-composer` (two classes, LATER in the same sheet, so it wins): `padding: 8px; width: 320px`. Its `padding` shorthand overrides rule 2's `padding-bottom`: computed `padding-bottom: 8px` at every lift.
+4. The dialog's inline style (the shell): `border: 1px solid ...` and `--sf-door-kbd-inset: <n>px` (the lift itself, written but unread by the winning padding).
+
+(3) THE GAP, row foot to keyboard edge (px; negative is under the keyboard):
+
+| tree | viewport | lift 0 | lift 150 | lift 300 | row foot at lift 0 | bar top |
+|---|---|---|---|---|---|---|
+| base 36da4bddd | 390x844 | 9 (under the bar) | -141 | -291 | 835 | 799 |
+| base 36da4bddd | 360x640 | 9 (under the bar) | -141 | -291 | 631 | 595 |
+| tip d417ad267 | 390x844 | 54 (9 over the bar) | -96 | -246 | 790 | 799 |
+| tip d417ad267 | 360x640 | 54 (9 over the bar) | -96 | -246 | 586 | 595 |
+
+The row foot does not move with the lift at either tree (835/790 at every lift): the composer never takes the lift. Your predecessor's figures, retaken to the pixel.
+
+(4) EVERY TEST THAT READS THE FIRST-OPEN COMPOSER: `tests/components/surveyorDoor.test.jsx`, the describe "X-22 first open: one composer" (five cases) and the cases that open it before a send (the "first send grows the composer" describe, "absence, the keyboard, and the composer that grows upward"): jsdom, by role and label, no stylesheet, no layout; the keyboard-inset cases read the INLINE property only. `tests/components/surveyorProposalCard.test.jsx` reads that the shell imports `surveyorChat.css` (a specifier, not its rules). `e2e/phone-horizontal-overflow.spec.js` P41 reads the first-open composer's send control at 390x844 with no lift (centre and inset corners); P41b reads the grown log only. `tests/lint/bottomAnchoredChrome.walker.test.js` names the sheet in its doc comment only. None reads the composer's padding.
+
+STOPS: none holds yet. THE CURE TO BUILD: one rule after rule 3, `.sf-door-panel.sf-door-composer.sf-door-panel--sheet { padding-bottom: calc(8px + max(0px, var(--sf-door-kbd-inset, 0px) - var(--sf-bottom-nav-h, 0px))) }`: the sheet's own lift (the greater of bar and keyboard) on the composer's own 8 px. At lift 0 the max is 0, so 8 px, as today to the pixel; the selector needs `--sheet`, so nothing at a desk; it reads the shell's property as written, so no new reader of the keyboard.
+
+STATE: P43 MEASURED, cure next.
