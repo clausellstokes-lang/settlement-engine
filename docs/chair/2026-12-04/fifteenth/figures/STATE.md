@@ -3,6 +3,24 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 13: UNIT 7d (THE IDENTIFIER OF AN ADDED OR RENAMED THING), from 4515e8934 on 2026-12-09 (opened 01:00 UTC)
+HEAD taken: `git rev-parse HEAD` = 4515e89340f917f4f6613b56b5795d8d1a46984c (fast-forwarded from f1c9f785c9 to the expected tip).
+Setup: `npm ci` (exit 0). The particulars of the unit reached this seat by its prompt and go to the chair by message (rule 13).
+
+### THE MEASURE (written 2026-12-09 01:12 UTC)
+THE GUARANTEE: the identifier on a players' row reads back no name the page does not print, before or after any rename, and
+the link it serves still resolves. Tables (2), (3) and (5) were retaken on this tip and sent to the chair by message, with their
+counts and roads; they are not written here. The run was a scratch file outside the tree (not pushed): births of two sizes, a
+thing of each owner-added family added through the product's own event and renamed through the product's own rename writer, the
+record walked whole, then walked again as the players' door cuts it. CONFIRMED.
+- The stops, read against the measure: (1) does not hold for the mint (the mint is the record's own, written by the client; no
+  server function or migration is needed for the record to carry the new form; copies stored at share time are the owner's and
+  are named to the chair); (2) does not hold (the added thing's name already rides its own row's name field; the identifier is
+  not the name's only road); (3) and (4) are read at each build below.
+- The join with the server lane (its serve-time rewrite of a captured hidden power's identifiers): the families both touch are
+  the power row's identifier and the identifiers recomputed from a power's name; named to the chair by message.
+- Built in order: (i) the owner-added families' mint; then (ii) the rename. Plants from #178.
+
 ## FIGURES 12: UNIT P (THE POWER TAB IN THE PLAYER VIEW) AND UNIT 7d (THE IDENTIFIER OF AN ADDED OR RENAMED THING), from 9d4b7500d on 2026-12-08 (opened 23:55 UTC)
 HEAD taken: `git rev-parse HEAD` = 9d4b7500d2bba95d1c2dfdb6bcf71fbdf2cad2b4 (fast-forwarded from f1c9f785c9 to the expected tip).
 Setup: `npm ci` (exit 0). The particulars of both units reached this seat by its prompt and go to the chair by message (rule 13).
