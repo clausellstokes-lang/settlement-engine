@@ -65,6 +65,18 @@
   will-change: transform;
 }
 
+/* 2b. THE PAPER ENDS WITH ITS CONTENT (SITE-GROUND 9; the owner, 2026-12-09: "measured to be at an appropriate
+   dimension according to the bottom text on display"). At a desk <main> keeps its floor (the footer stands where it
+   stands), so the paper's foot is not main's: an empty block at the end of main's flow (main::after, under its last
+   in-flow child) is the anchor, and the paper's foot stands --wash-fband above it, the room a long page has under its
+   last thing. Where the paper already reaches its content (a page that fills it) nothing moves. A browser without
+   anchor positioning drops the declaration; one that cannot resolve the anchor takes the fallback, 0px: both keep
+   today's paper. From 640 px, the product's own phone line (useIsMobile), so the band 601 to 639 keeps today's. */
+@media (min-width: 640px) {
+  .page-wash main#main-content::after { content: ''; display: block; anchor-name: --wash-foot; }
+  .page-wash main#main-content::before { bottom: calc(anchor(--wash-foot top, 0px) + var(--wash-fband)); }
+}
+
 /* THE PAINT ORDER (SITE-GROUND 6). <main> forms NO stacking context under the wash, so every fixed layer mounted
    inside it is painted against the header, the footer, the phone's bar, the scroll buttons and every other layer
    exactly as on a page without the wash (a stacking context on <main> painted them all under the shell, whatever

@@ -805,3 +805,85 @@ test('on a washed page no direct child of main is given a position by a styleshe
     expect(read.found, `${path} (${view}): an authored position on a direct child of main would lose to the wash`).toEqual([]);
   }
 });
+
+// THE PAPER ENDS WITH ITS CONTENT (SITE-GROUND 9; the owner, 2026-12-09: "measured to be at an appropriate dimension
+// according to the bottom text on display and width"; the chair's ruling (A): a short page's paper keeps the room a long
+// page has under its last thing, then the same dissolve). /terms is made short inside the test: its wrapper kept, its
+// sheet's children taken out of the DOM but the head and the last section (so the last thing is the long page's own).
+// ROOM = the opaque paper's foot less the last thing's bottom; SLACK = the opaque paper's width less the widest thing.
+async function paperRoom(page) {
+  return page.evaluate(() => {
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    const sy = window.scrollY;
+    const main = document.querySelector('main#main-content');
+    const mr = main.getBoundingClientRect();
+    let last = -Infinity; let widest = 0;
+    for (const e of main.querySelectorAll('*')) {
+      const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!own && !/^(INPUT|BUTTON|SELECT|TEXTAREA|IMG|SVG|CANVAS|VIDEO|A)$/i.test(e.tagName)) continue;
+      const cs = getComputedStyle(e);
+      if (cs.visibility !== 'visible' || cs.display === 'none' || cs.position === 'fixed') continue;
+      const r = e.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) continue;
+      last = Math.max(last, r.bottom + sy); widest = Math.max(widest, r.width);
+    }
+    const mc = getComputedStyle(main); const pc = getComputedStyle(main, '::before');
+    const v = (k) => parseFloat(mc.getPropertyValue(k)) || 0;
+    const boxFoot = mr.bottom + sy - parseFloat(pc.bottom);
+    const left = Math.max(0, mr.left + parseFloat(pc.left) + v('--wash-dl'));
+    const right = Math.min(document.documentElement.clientWidth, mr.left + parseFloat(pc.left) + parseFloat(pc.width) - v('--wash-dr'));
+    return { room: Math.round(boxFoot - v('--wash-db') - last), slack: Math.round(right - left - widest), last: Math.round(last), mainBottom: Math.round(mr.bottom + sy) };
+  });
+}
+async function makeShort(page) {
+  await page.evaluate(() => {
+    const sheet = document.querySelector('main#main-content > .sg .sg-sheet');
+    const kids = [...sheet.children];
+    kids.filter((k, i) => !k.classList.contains('sg-head') && i !== kids.length - 1).forEach((k) => k.remove());
+  });
+  await raf(page);
+}
+
+test('on a washed page the paper ends with its content: a short page keeps a long page\'s room and the reading relation', async ({ page }) => {
+  await freshPage(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/terms', { waitUntil: 'domcontentloaded' });
+  await settleChrome(page, { pinned: true });
+  expect(await page.locator('.page-wash main#main-content').count(), 'presence control: /terms stands on the wash').toBe(1);
+  const long = await paperRoom(page);
+  expect(long, '/terms whole: the long page\'s room (80) and the reading relation (114)').toMatchObject({ room: 80, slack: 114 });
+  await makeShort(page);
+  const short = await paperRoom(page);
+  expect(short.mainBottom - short.last - (long.mainBottom - long.last), 'presence control: the short page is short (main reaches far past its last thing)').toBeGreaterThan(100);
+  expect(short, '/terms made short: the same room and the same relation').toMatchObject({ room: 80, slack: 114 });
+});
+
+// (c) AS THE CHAIR RE-READ IT (2026-12-09): a child of main BEFORE the wrapper stands on the paper as today; a child
+// AFTER the wrapper stands as such a child stands on a long page today (its foot against the paper's box foot).
+test('on a washed page a second child of main stands on the paper as today before the wrapper, and as on a long page after it', async ({ page }) => {
+  await freshPage(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const plant = () => page.evaluate(() => {
+    const sg = document.querySelector('main#main-content > .sg');
+    for (const [id, where] of [['child-before', 'before'], ['child-after', 'after']]) {
+      const d = document.createElement('div'); d.id = id; d.textContent = 'A second child of main, in flow.';
+      d.style.cssText = 'margin: 20px auto; max-width: 400px;'; sg[where](d);
+    }
+  });
+  const read = () => page.evaluate(() => {
+    const sy = window.scrollY; const main = document.querySelector('main#main-content');
+    const foot = main.getBoundingClientRect().bottom + sy - parseFloat(getComputedStyle(main, '::before').bottom);
+    const top = main.getBoundingClientRect().top + sy + parseFloat(getComputedStyle(main, '::before').top);
+    const b = (id) => document.getElementById(id).getBoundingClientRect();
+    return { beforeOn: b('child-before').top + sy >= top && b('child-before').bottom + sy <= foot, afterFoot: Math.round(b('child-after').bottom + sy - foot) };
+  });
+  await page.goto('/terms', { waitUntil: 'domcontentloaded' });
+  await settleChrome(page, { pinned: true });
+  await plant(); await raf(page);
+  const long = await read();
+  await makeShort(page);
+  const short = await read();
+  expect(long.beforeOn, 'presence control: on the long page the child before the wrapper stands on the paper').toBe(true);
+  expect(short.beforeOn, 'the short page: the child before the wrapper still stands on the paper').toBe(true);
+  expect(short.afterFoot, 'the short page: the child after the wrapper stands against the paper\'s foot as on the long page').toBe(long.afterFoot);
+});
