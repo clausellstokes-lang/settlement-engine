@@ -16,8 +16,14 @@
  * swap it in without reshaping their state.
  *
  * Token-driven and accessible. The tab buttons clear the 44px mobile tap
- * floor. Presentation only; ships unwired (a later sub-wave adopts it on the
- * read surfaces).
+ * floor.
+ *
+ * THE DRAWING (shared controls unit 6, the proposal's item 8, "chosen as in 4"; guarded by
+ * tests/components/segmentedTabsDrawing.test.jsx): square, no ground of its own, no shadow, one
+ * hairline under the row in the hairline ink, 14 px. The selected tab is the deepest ink, weight
+ * 800, with a 2 px rule under in the same ink; the rest the secondary ink, weight 600, the rule kept
+ * transparent. The launch skin and the crisis mark keep their decided faces (only their size moves to
+ * the floor). The edge cue fades from the page's paper. Nothing it does changed.
  *
  * @param {Object} props
  * @param {{id:string,label:React.ReactNode,tone?:string}[]} props.tabs  `tone: 'launch'` paints the
@@ -31,7 +37,7 @@
  */
 import { useEffect, useId, useRef, useState } from 'react';
 import {
-  BORDER, CARD, CARD_HDR, FS, GOLD, GOLD_DEEP, MUTED, SP, sans, launchSkin, swatch,
+  FS, MUTED, SP, sans, launchSkin, swatch,
 } from '../theme.js';
 
 export default function MobileTabStrip({
@@ -129,11 +135,11 @@ export default function MobileTabStrip({
     color: MUTED,
     fontSize: FS.lg,
     fontWeight: 700,
-    background: `linear-gradient(to ${side === 'left' ? 'right' : 'left'}, ${CARD_HDR} 45%, transparent)`,
+    background: `linear-gradient(to ${side === 'left' ? 'right' : 'left'}, var(--sem-page-bg) 45%, transparent)`,
   });
 
   return (
-    <div style={{ position: 'relative', borderBottom: `1px solid ${BORDER}`, background: CARD_HDR }}>
+    <div style={{ position: 'relative', borderBottom: '1px solid var(--oc-ink-hairline)' }}>
       {edges.left && <span aria-hidden="true" style={fade('left')}>{'‹'}</span>}
       {edges.right && <span aria-hidden="true" style={fade('right')}>{'›'}</span>}
       {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabIndex lives on the child tabs (WAI-ARIA tabs pattern); the tablist forwards arrow keys but is not itself a focus stop */}
@@ -176,12 +182,12 @@ export default function MobileTabStrip({
                 minHeight: 44,
                 flexShrink: 0,
                 border: 'none',
-                borderBottom: `2px solid ${active ? (launch ? launchSkin.rule : crisis ? swatch['#C04040'] : GOLD) : 'transparent'}`,
+                borderBottom: `2px solid ${active ? (launch ? launchSkin.rule : crisis ? swatch['#C04040'] : 'var(--oc-ink-deepest)') : 'transparent'}`,
                 marginBottom: -1,
-                background: launch ? launchSkin.ground : crisis ? swatch['#1B1408'] : active ? CARD : 'transparent',
-                color: launch ? launchSkin.ink : crisis ? swatch['#C04040'] : active ? GOLD_DEEP : MUTED,
+                background: launch ? launchSkin.ground : crisis ? swatch['#1B1408'] : 'transparent',
+                color: launch ? launchSkin.ink : crisis ? swatch['#C04040'] : active ? 'var(--oc-ink-deepest)' : 'var(--oc-ink-secondary)',
                 fontFamily: sans,
-                fontSize: FS.sm,
+                fontSize: FS['14'],
                 fontWeight: active || crisis ? 800 : 600,
                 whiteSpace: 'nowrap',
                 cursor: 'pointer',

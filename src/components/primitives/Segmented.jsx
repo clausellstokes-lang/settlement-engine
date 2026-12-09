@@ -1,15 +1,21 @@
-import { FS, SP, BORDER, CARD, CARD_ALT, ELEV, sans } from '../theme.js';
+import { FS, SP, sans } from '../theme.js';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 
 /**
- * primitives/Segmented — a pill toggle for 2-4 mutually exclusive views.
+ * primitives/Segmented: a toggle for 2-4 mutually exclusive views.
  *
  * The canonical control for in-place lens switches (Raw/Narrated, tab
  * filters, view modes) where tabs would be too heavy and a dropdown hides
- * the choices. The active option lifts onto a card with a subtle shadow so
- * the selected state reads in two channels (fill + weight), not color alone
- * (P7). Style by task, not HTML semantics (P8).
+ * the choices. Style by task, not HTML semantics (P8).
+ *
+ * THE DRAWING (shared controls unit 6, the proposal's item 8, "chosen as in 4"; guarded by
+ * tests/components/segmentedTabsDrawing.test.jsx): square, a hairline box in the hairline ink, no
+ * ground of its own, no shadow, 14 px at both sizes. The chosen option is the deepest ink, weight
+ * 800, with a 2 px rule under in the same ink; the rest the secondary ink, weight 600, the rule kept
+ * transparent so nothing moves when the choice does. The choice reads in two channels (weight and
+ * the rule), not colour alone (P7). Nothing it does changed: `aria-pressed`, the group's name, the
+ * 44 px floor at a phone.
  *
  * @param {Object} props
  * @param {{id:string,label:React.ReactNode,icon?:React.ComponentType<{size?:number}>}[]} props.options
@@ -37,8 +43,7 @@ export default function Segmented({ options = [], value, onChange, size = 'md', 
       aria-label={ariaLabel}
       style={{
         display: 'inline-flex', padding: 3, gap: 2,
-        background: CARD_ALT, border: `1px solid ${BORDER}`,
-        borderRadius: 999,
+        border: '1px solid var(--oc-ink-hairline)',
       }}
     >
       {options.map((o) => {
@@ -57,13 +62,14 @@ export default function Segmented({ options = [], value, onChange, size = 'md', 
               // desktop style attribute is byte-identical to before.
               minHeight,
               padding: `${padY}px ${padX}px`,
-              borderRadius: 999, border: 'none', cursor: 'pointer',
-              background: active ? CARD : 'transparent',
-              boxShadow: active ? ELEV[1] : 'none',
-              // The oc ink ramp: instrument ink for the lifted active cell, the
+              borderTop: 'none', borderLeft: 'none', borderRight: 'none', cursor: 'pointer',
+              borderBottomWidth: 2, borderBottomStyle: 'solid',
+              borderBottomColor: active ? 'var(--oc-ink-deepest)' : 'transparent',
+              background: 'transparent',
+              // The oc ink ramp: the deepest ink for the chosen cell, the
               // receding secondary ink for the rest (organic craft §3 ink density).
-              color: active ? 'var(--oc-btn-ink)' : 'var(--oc-ink-secondary)',
-              fontFamily: sans, fontSize: size === 'sm' ? FS.sm : FS.md,
+              color: active ? 'var(--oc-ink-deepest)' : 'var(--oc-ink-secondary)',
+              fontFamily: sans, fontSize: FS['14'],
               fontWeight: active ? 800 : 600,
               whiteSpace: 'nowrap',
             }}

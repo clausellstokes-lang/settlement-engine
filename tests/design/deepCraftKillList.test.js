@@ -298,12 +298,16 @@ const CEILINGS = Object.freeze({
   // rgbaLiterals 157->155, tintedCallouts 160->152. The badge family's one drawing (Badge, StateBadge, FounderBadge:
   // no ground, square, one ink and its hairline): Badge's rounded corner and its eight tinted-ground lines, StateBadge's
   // corner and its two rgba grounds, FounderBadge's corner, struck; nothing rounded or tinted added.
-  borderRadius: 74,     // the rounded-card tell — plates are rule-framed, not rounded
+  // LOWERED BY SHARED CONTROLS 6 (the seventeenth chair's wave 8, unit 6, 2026-12-09): borderRadius 74->72,
+  // boxShadow 59->58. The segmented control's one drawing (square, a hairline box, no ground, no shadow, chosen by
+  // weight and a deepest-ink rule): its group's and its option's 999 px corners and the chosen option's lift struck;
+  // nothing rounded or lifted added.
+  borderRadius: 72,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 59,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 58,        // print has no z-axis — depth is ink, never elevation
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
   rgbaLiterals: 155,    // off-palette translucent washes — ink tones come from the ramp
