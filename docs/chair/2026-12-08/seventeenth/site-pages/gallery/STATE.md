@@ -789,3 +789,47 @@ RED (1 failed, 37 passed); P5 GREEN (38 passed). The reader's colours, every one
   exit 0.
 - THE PROMPT named `galleryListGuards` for this arm; the head arm lives in `aboutSplit.test.jsx`, as the reader's row
   says, and the old arm at cec81e11fd is that file's. `galleryListGuards` is not touched.
+
+### THE GATES (2026-12-09, 02:30 to 02:35 UTC)
+
+28 files by name through `scripts/gate-tail.sh`, one run each at the seat's start 7e20b85e5 (a detached scratch
+worktree, no commit made there, removed after) and at the tip 503bec78d: the Gallery's test files and the guards that
+read its files (the readers of `GalleryPage.jsx`, `GalleryList.jsx` and `GallerySidebar.jsx` by name), the lane's arms
+(`galleryListGuards`, `siteGrammarSheet`, `gallerySidebarRestore`, `aboutSplit`, `galleryFilterParity`,
+`galleryFilterNames.census`, `galleryFocusOrder`, `galleryListErrorSurface`, `galleryPage`, `uiA11yContract.walker`),
+the files that name the two changed test files (`aboutCurrent`, `aboutGrammar`, `aboutManifesto`,
+`howToUseLivingWorld`), the walkers that read the test tree (`negativeAssertionAnchor.walker`,
+`sovereigntyLightingContract.walker`, `observedShapeReaders.walker`), and the standing reds.
+
+- BEFORE (7e20b85e5): 4 files failed, 24 passed; 5 tests failed, 360 passed, 2 skipped (367). AFTER (503bec78d): the
+  same figures. The failure text equal line for line (3392 lines each, diffed, paths and times normalised).
+- THE STANDING REDS READ AS SITE-PAGE GALLERY 5 SAYS, no more and no fewer: `phoneChromeFloor.census` (1),
+  `observedShapeReaders.walker` (2), `safetyReaderBytes` (1), and `sovereigntyLightingContract.walker` (1, "the
+  estate's file count moved": 4183 against 3996, the owner's signing; this seat adds no test file, so its figure
+  does not move). `negativeAssertionAnchor.walker` green at both.
+- The two skipped are `siteGrammarSheet`'s build arms (no `dist` in the tree), as before.
+- No ceiling moved; nothing for the owner's signing; nothing re-recorded.
+
+### THE READER'S TABLE (SITE-PAGE GALLERY 6)
+
+| row | arm | guarantee before, word for word | guarantee after, word for word |
+|---|---|---|---|
+| 2.1 | `tests/ui/gallerySidebarRestore.test.jsx` | "mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing "Filters" shows the facets" | "mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing "Filters" shows the facets, read once the press has settled" |
+| 2.2 | `tests/components/aboutSplit.test.jsx` | "the Gallery: its head is the grammar's (one h1, in .sg-head, no other) and it renders no shared page header" | "the Gallery: ONE grammar head, one h1 in it and no other h1, and no shared page header imported or rendered anywhere in the list" |
+
+| plant | arm | colour at 7e20b85e5 | colour at 503bec78d | sha256 restored |
+|---|---|---|---|---|
+| P1 `onToggle` shuts the phone fold | 2.1 | GREEN (2 passed) | RED (1 failed, 1 passed) | equal |
+| P2 `<div hidden>{groups}</div>` in the fold | 2.1 | RED (1 failed, 1 passed) | RED (1 failed, 1 passed) | equal |
+| P3 an h1 in `aside.gx-side` | 2.2 | RED (1 failed, 37 passed) | RED (1 failed, 37 passed) | equal |
+| P4 a second `sg-head` | 2.2 | GREEN (38 passed); the old arm at cec81e11fd RED (1 failed, 37 passed) | RED (1 failed, 37 passed) | equal |
+| P5 `PageHeader` imported and rendered in `div.gx-results` | 2.2 | GREEN (38 passed) | RED (1 failed, 37 passed) | equal |
+| P5i (this seat's own) P5's import alone | 2.2 | not run at the start | RED (1 failed, 37 passed), the source negative | equal |
+
+### RESUME (SITE-PAGE GALLERY 6)
+
+Nothing is left of the two rows. A short reader re-reads 9bf5d960e (2.1) and 503bec78d (2.2) and lays P1 to P5 from
+the texts above. No product file changed in this seat: `git diff --stat 7e20b85e5 503bec78d` names the two test files
+and this STATE alone.
+
+SITE-PAGE GALLERY 6 BUILT 503bec78d
