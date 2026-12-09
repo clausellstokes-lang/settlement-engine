@@ -250,3 +250,52 @@ describe('B3-2 (ENGINE-CURE 14, unit 3): a token refresh after the eviction', ()
     await outcome(view, 2);
   }, 180_000);
 });
+
+describe('B3-2 (ENGINE-CURE 15, unit 2): a later sign-in event of the same account after the return', () => {
+  const refresh = (user) => listener('TOKEN_REFRESHED', user, SESSION, 'premium', null, null, false, null, true, null);
+  const OTHER = { id: 'u-basis-b', email: 'b@example.invalid' };
+
+  it('AFTER THE SAME ACCOUNT\'S RETURN, A LATER SIGN-IN EVENT OF THAT SAME ACCOUNT CHANGES NOTHING OF WHAT WAS GIVEN BACK: the entries recorded before and while signed out commit to the save\'s own row once at the next commit, off the Library', async () => {
+    const view = await openThenEvictAfter(`${MARK} later before`);
+    await recordOnLedger(view, `${MARK} later during`);
+    await returnOn(view, 'screen');
+    await act(async () => { signIn(); });
+    await settle(20);
+    await commitBy(view, 'ledger');
+    await outcome(view, 2);
+  }, 180_000);
+
+  it('A TOKEN RENEWAL WHILE SIGNED OUT, THEN A LATER SIGN-IN EVENT OF THE SAME ACCOUNT: the entries recorded before and while signed out commit to the save\'s own row once at the next commit', async () => {
+    const view = await openThenEvictAfter(`${MARK} renew before`);
+    await recordOnLedger(view, `${MARK} renew during`);
+    await go('screen');
+    await act(async () => { refresh(USER); });
+    await settle(20);
+    await act(async () => { signIn(); });
+    await settle(20);
+    await commitBy(view, 'ledger');
+    await outcome(view, 2);
+  }, 180_000);
+
+  for (const [how, event] of [['sign-in', (u) => signIn(u)], ['token renewal', (u) => refresh(u)]]) {
+    it(`AFTER THE RETURN, ANOTHER ACCOUNT'S ${how.toUpperCase()}: nothing of the first account's save is given to it, and no write names the save`, async () => {
+      const view = await openThenEvictAfter(`${MARK} other ${how} before`);
+      await recordOnLedger(view, `${MARK} other ${how} during`);
+      await returnOn(view, 'screen');
+      writes.length = 0;
+      await act(async () => { event(OTHER); });
+      await settle(20);
+      await go('screen');
+      const control = button(view, 'Apply them');
+      if (control) await click(control);
+      await useStore.getState().commitPendingEdits();
+      await settle();
+      expect({
+        activeSaveId: useStore.getState().activeSaveId ?? null,
+        writesNamingTheSave: writes.filter((w) => w.namesSave).length,
+        writesAsOther: writes.filter((w) => w.asAccount === OTHER.id && w.namesSave).length,
+        storedUnchanged: storedTown() === ORIGINAL(),
+      }).toEqual({ activeSaveId: null, writesNamingTheSave: 0, writesAsOther: 0, storedUnchanged: true });
+    }, 180_000);
+  }
+});

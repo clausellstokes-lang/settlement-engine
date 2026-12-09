@@ -2006,3 +2006,148 @@ changed no type surface); the push hook's three gates. `moduleScopeCwdRatchet` A
 reads these cures and the rows the first did not reach before the lane joins.
 
 `ENGINE-CURE 14 BUILT` (the commit that carries this line; its sha in the report).
+
+## ENGINE-CURE 15: seat started (2026-12-09 04:20 UTC)
+HEAD at seating: 6d92f453c223761f3182b2dce43e0682fea713f5 (the local branch was fast-forwarded to it from a stale
+37afa8169). Read: the start file's rules, ENGINE-CURE 14 whole, ENGINE CHECK 7's and ENGINE CHECK 8's STATE whole. The
+readers' particulars and probes reached this seat by message and stay unpushed: this seat's measure tool for units 1
+and 2 (`b3OtherDevice.measure.mjs`) is built on them and is NOT pushed (a successor rebuilds it from the readers'
+messages, which the chair holds). Three trees, each read by the same tool unchanged: the base 454a365ce1, the cures' base
+a3d74682b, the tip 6d92f453c. One case per process. No storage key added or removed on any run (5 keys, equal by name).
+
+## ENGINE-CURE 15: UNIT 1 (ENGINE CHECK 7, finding 2). MEASURED; STOP: NOTHING BUILT. THE CHAIR RULED (C), AS BUILT.
+THE GUARANTEE ASKED: after the return, on every page where a commit can be sent, a commit never writes the town on
+screen over a change another device stored while this page was signed out without the person being told first.
+THE MEASURE, by execution (od: another device changed the save while this page was signed out; nc: the control, nothing
+changed; an entry recorded before the sign-out and one while signed out):
+| Road | base 454a365ce1 | cures' base a3d74682b | tip 6d92f453c |
+|---|---|---|---|
+| od, the DM Screen | no give-back; the entries written nowhere; the change kept | refused, said ("Those entries could not be applied. They remain here for review."); "Review again" then "Commit": saved once, the change REPLACED | both applied once; the change REPLACED; nothing said |
+| nc, the DM Screen | written nowhere | REFUSED and said, though nothing changed | both applied once; nothing said |
+| od, the generate page | as the DM Screen | refused, said ("Nothing was applied. The changes remain here for review."); after "Review again": REPLACED | REPLACED; nothing said |
+| nc, the generate page | written nowhere | REFUSED, though nothing changed | applied once |
+| od, the Library | refused, said; after "Review again": the change KEPT | the same, KEPT | the same, KEPT |
+WHY THE STOP: the cures' base's refusal off the Library does not see the other device's change; it refuses with or
+without it. Off the Library no step of the page reads the stored row again after the return (the list is loaded only by
+the Library, the World Map and the gallery; the commit's whole-town write carries no compare), so nothing on those pages
+knows whether the row changed. Holding unit 1 beside ENGINE-CURE 14 unit 2's ruled guarantee ("refused as changed only
+when the stored row truly changed") needs a read of the save's row before a commit off the Library: a new check.
+THE CHAIR'S RULING (2026-12-09, by message): the blind refusal is refused (it says a false thing and protects nothing:
+after "Review again" the change is replaced all the same); ENGINE-CURE 14's F2 cure stands; a read at the return off the
+Library is the owner's (a new check), asked of him with the chair's recommendation that it be built; BUILD NOTHING OF
+IT. Until his word the lane stands AS BUILT. PER PAGE, after "Review again": the Library KEEPS the other device's change;
+the DM Screen and the generate page REPLACE it (rows for the chair).
+OWED, NOT DONE AT THIS CLOSE (the chair's order): (1) the tool on the BASE only, both pages off the Library: (a) after
+the return the person makes the same entry again by hand and commits: is the other device's change replaced, unsaid?
+(b) if cheap, the ordinary case with no sign-out: a stale page's commit after another tab of the same account stored a
+change. Two rows for the table above, executed. (2) The owner's question and the not-guaranteed line, written below.
+
+## ENGINE-CURE 15: UNIT 2 (ENGINE CHECK 7, finding 1). BUILT.
+THE GUARANTEE: AFTER THE SAME ACCOUNT'S RETURN, A LATER SIGN-IN EVENT OR TOKEN RENEWAL OF THAT SAME ACCOUNT CHANGES
+NOTHING OF WHAT WAS GIVEN BACK: THE NEXT COMMIT APPLIES THE STAGED ENTRIES ONCE, EXACTLY AS IT DOES WHEN NO SUCH EVENT
+COMES. AND (R4) NOTHING IS EVER GIVEN TO ANOTHER ACCOUNT, WITH OR WITHOUT A SESSION, WITH OR WITHOUT WAITING WRITES.
+THE MEASURE (return on the DM Screen, the Ledger's "Apply them"):
+| Road | base | cures' base | tip before | tip after |
+|---|---|---|---|---|
+| a later sign-in event of the same account after the return | written nowhere | refused as changed, said, 2 kept | refused as changed, said, 2 kept | 2 applied once, nothing said |
+| a renewal while signed out, then a later sign-in event | written nowhere | refused, said | refused, said | 2 applied once |
+| a later token renewal after the return | written nowhere | refused, said | 2 applied once | 2 applied once |
+| control: no later event | written nowhere | refused, said | 2 applied once | 2 applied once |
+THE CAUSE: a sign-in event that gives nothing back (no eviction memory held) still dropped the give-back's mark and
+review basis, so the review fell back to the town's own stamp. THE BUILD (`src/store/evictedSaveMemory.js` only; memory
+only, nothing stored, no new call): the review basis records the account it was given back to; with no memory held, a
+sign-in event of that same account keeps the mark and the basis; any other account, or none, drops them as before.
+ARMS, `tests/ui/evictedSaveReviewBasis.test.jsx` (four ADDED, no title changed, no assertion of an older arm changed):
+"AFTER THE SAME ACCOUNT'S RETURN, A LATER SIGN-IN EVENT OF THAT SAME ACCOUNT CHANGES NOTHING OF WHAT WAS GIVEN BACK: the
+entries recorded before and while signed out commit to the save's own row once at the next commit, off the Library"
+(red at 6d92f453c); "A TOKEN RENEWAL WHILE SIGNED OUT, THEN A LATER SIGN-IN EVENT OF THE SAME ACCOUNT: the entries
+recorded before and while signed out commit to the save's own row once at the next commit" (red at 6d92f453c); "AFTER
+THE RETURN, ANOTHER ACCOUNT'S SIGN-IN: nothing of the first account's save is given to it, and no write names the save"
+and "AFTER THE RETURN, ANOTHER ACCOUNT'S TOKEN RENEWAL: ..." (green at 6d92f453c and after; R4).
+PLANTS (`tools/plants-ec15.mjs`, each restored to the byte; the planted file's sha256 before and after both
+9c708af87a85aa0653b937f3addb6c4f0de7202760895638a48a76d521f26cf5): E-74 (a sign-in that gives nothing back drops the
+marks whatever the account) reds the two same-account arms. E-75 (the marks stay at a sign-in of ANY account) reds
+nothing: the R4 arms are held first by the sign-in's own owner boundary, which empties the page's save id when another
+account signs in, and by the give-back's own account check (ENGINE-CURE 14's E-73); this unit's account check is a second
+wall. Said as found.
+GATES: the eviction family's eight arm files by name (54 passed); eslint on the source file, the arm file, the plants
+tool (clean); the push hook's three gates.
+
+## ENGINE-CURE 15: UNIT 4, MEASURED (THE BUILD IS THE NEXT SEAT'S, BY THE CHAIR'S ORDER: LAST)
+THE QUESTION: can a same-account token renewal or sign-in event reach the page BETWEEN an eviction and its sign-out?
+MEASURED BY EXECUTION with the installed auth client (auth-js 2.103.0, a stub fetch, a subscriber of the app wrapper's
+shape: an event carrying a session handed on after an awaited profile read, one without at once): YES. When the
+eviction's local sign-out is called while a renewal of the same account is still being handed on (a refresh, or the
+client's own sign-in event at a tab's return), the client holds the sign-out until the renewal's handler returns, so the
+store receives the renewal BEFORE the sign-out, in both forms. ENGINE CHECK 8 measured what follows on tip and base
+(equal): no banner, and the eviction's memory is never recorded, so there is no give-back at the return.
+THE GUARANTEE (the chair's, from the second reader): WHAT AN EVICTED PAGE SHOWS AND SAYS HOLDS WHATEVER ORDER A
+SAME-ACCOUNT RENEWAL OR SIGN-IN EVENT AND THE EVICTION'S SIGN-OUT REACH THE STORE IN; NOTHING IS GIVEN BACK TO ANYONE BY
+THAT RENEWAL; no new stored key; not `src/lib/auth.js`.
+
+## ENGINE-CURE 15: UNIT 3 (ENGINE CHECK 8, row S1). NOT STARTED (this seat's context line). FOR THE NEXT SEAT:
+Checked: no other lane changed the two callers' files since the join (`git diff --stat` of fourth-join against
+shared-controls and site-page-create, for `src/store/settlementRederiveAction.js`, `src/store/editSlice.js`,
+`src/components/surveyor/ConstructionPanel.jsx`: empty). The two callers of the service's derive operation: the DM
+layer's re-derive (`editSlice.js` applyRosterDecreesAtTick, the lane's `regenerateWithLayer(...).then(null, () => null)`,
+which answers nothing minted and writes nothing) and the Surveyor workshop's Build tab (`ConstructionPanel.jsx`, whose
+catch prints "Generation failed. The config could not be built." for every failure). A NOTE FOR THE BUILD: `editSlice.js`'s
+static named-import list is pinned exact by the edit-path walker, so its rejection handler can reach the refusal reading
+only through the lane module it already loads (`settlementRederiveAction.js`). The words: the existing sentences only
+(`refusals.accountInactiveReroll`: "The forge needs an active account, so the settlement is unchanged." fits the re-derive,
+which changes nothing; `refusals.accountInactiveForge`: "The forge needs an active account, so no settlement was made."
+fits the Build tab); a superseded session hands the page to the banner (`evictSession`), as the forge and re-roll do.
+
+## ENGINE-CURE 15: UNIT 5, WORDS (THE NOT-GUARANTEED LIST AS IT NOW READS, AND ONE SENTENCE CORRECTED)
+### Not guaranteed (a person's words)
+1. If someone else signs in on this page between your sign-out and your return, signing back in with your own account
+does not reconnect the town on screen to its save, and an entry you recorded in between is saved nowhere. (The same
+before this lane.)
+2. While you are signed out, entries you recorded before the sign-out are not shown; they come back when you sign in
+again with the same account.
+3. The order in which a sign-in renewed from another tab of the same browser reaches this page was read from the code
+and measured with the sign-in library alone, not tried in a real browser.
+4. A reload while signed out loses the link between the town on screen and its save (the memory is never stored).
+5. Off the Library, a commit made after signing back in is not checked against a change another device stored to that
+town meanwhile: it replaces that change and nothing is said. On the Library it is refused, said, and the change kept.
+(The question is the owner's, below.)
+6. If you dismiss the sign-out notice and are then signed out from another device a second time on the same page, the
+notice is not shown again. (The same before this lane.)
+7. If the sign-in renews itself at the moment this page is signed out from another device, the page can show you signed
+out with no notice, and signing back in does not reconnect the town on screen to its save. (The same before this lane;
+measured reachable; the next seat builds it, unit 4.)
+8. The sign-out notice can show for a moment while the page still holds your account. (The same before this lane.)
+9. The Surveyor's Build preview and the DM layer's re-derive do not yet say that you were signed out from another
+device, or that your account is not active. (The same before this lane; unit 3, the next seat's.)
+10. A commit that is under way at the moment you are signed out may be refused without a word; its entries are kept
+and shown again when you sign in with the same account.
+11. If you sign back in on another page and then open the Library's list without choosing the town, the town on screen
+is no longer tied to its save; the entries stay kept but are not shown until you open that save again. (The same when
+there was no sign-out.)
+12. A sign-in event that carries no account, or a malformed one, while you are signed out spends the link to your save,
+so the return does not reconnect it. (The same before this lane; not reachable from the installed sign-in library.)
+### One sentence of ENGINE-CURE 14's STATE corrected (its unit 1 measure), old beside new
+- old: "The base keeps the town on screen and the save keeps both."
+- new: "The base keeps the town on screen and the waiting write lands; the next commit applies to a town with no save
+and is written nowhere: the save holds the first commit only, and the stored town is not the one on screen."
+(ENGINE CHECK 7's measure on the base; this seat did not re-run that road.)
+
+### For the owner: the question as he would read it
+"When you sign back in on a page other than the Library, shall the page first check whether another device changed this
+town while you were away, and refuse with words instead of saving over it?" Yes: one read of the save at the return off
+the Library, the Library's own refusal and its existing words reused, no new sentence. No: as built (line 5 above).
+
+## ENGINE-CURE 15: CLOSE. `ENGINE-CURE 15 STOP unit 3` (this seat's context line; a right close by the chair's word)
+### For the reader seat: every row this seat touched
+| Row | Guarantee | Arms | Plant, with its red |
+|---|---|---|---|
+| unit 1 | (not built; the owner's) | none | none |
+| unit 2 | a later same-account sign-in event or renewal after the return changes nothing given back; nothing to another account | `tests/ui/evictedSaveReviewBasis.test.jsx`, the four arms of unit 2 above (two red at 6d92f453c) | E-74: the two same-account arms. E-75: none (said above) |
+TESTS WHOSE TEXT THIS SEAT EDITED: none of an older arm; four arms ADDED to `tests/ui/evictedSaveReviewBasis.test.jsx`.
+Source changed: `src/store/evictedSaveMemory.js` only. No golden moved; no file under `supabase/`; no storage key added.
+### Resume plan, in the chair's order
+1. Unit 3 (above). 2. The measure owed on the base, unit 1 (1). 3. Unit 4's build (the guarantee above; red first with
+the order measured: in the store's listener, a renewal of the same account arriving while the eviction flag is up and
+the account still held, then the sign-out). 4. A reader reads: the readers' own plants (both readers' R5/S5 second halves,
+their forms by message), and the meeting with the sign-in lane's change to `src/lib/auth.js` (merge both tips in a
+scratch worktree; run this lane's eviction arms and that lane's wrapper arms by name).

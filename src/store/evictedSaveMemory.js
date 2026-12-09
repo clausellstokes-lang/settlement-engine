@@ -45,9 +45,10 @@ let givenBack = null;
  * signed-out time carry this same revision, so they are current exactly when nothing else changed
  * the town on screen; a stored row truly changed by another device still reads as changed where the
  * Library reopens the save from it (the town's content is part of the review's fingerprint).
- * Memory only; spent at the next eviction's sign-out and at the next sign-in; dropped by every road
- * that drops the memory.
- * @type {{ saveId:string, townId:string, revision:string|null } | null}
+ * Memory only; spent at the next eviction's sign-out and at the next sign-in that is not the same
+ * account's (ENGINE-CURE 15, unit 2: a later sign-in event of the account it was given back to, which
+ * gives nothing back, keeps it); dropped by every road that drops the memory.
+ * @type {{ userId:string, saveId:string, townId:string, revision:string|null } | null}
  */
 let reviewBasis = null;
 
@@ -82,6 +83,7 @@ export function forgetEvictedSave() {
 /**
  * Spend the memory at a SIGNED_IN. Always drops it; returns it only when the same account signs
  * in, the same town is on screen, and the page holds no save's id. Any other case returns null.
+ * With no memory held, the give-back's marks stay for the same account and drop for any other.
  *
  * @param {{ userId?:unknown, townId?:unknown, activeSaveId?:unknown }} now
  * @returns {{ userId:string, saveId:string, townId:string, revision:string|null } | null}
@@ -89,9 +91,20 @@ export function forgetEvictedSave() {
 export function takeEvictedSaveFor({ userId, townId, activeSaveId } = {}) {
   const m = memory;
   memory = null;
+  // ENGINE-CURE 15, unit 2: with no memory held this sign-in gives nothing back. When it is a later
+  // sign-in event of the SAME account the save was given back to (the library's own sign-in at a tab's
+  // return, a sign-in in another tab of this browser), it changes nothing of what was given back: the
+  // give-back's mark and review basis stay. Any other account, or none, drops them as before.
+  if (!m) {
+    const owner = reviewBasis?.userId ?? givenBack?.userId ?? null;
+    if (owner == null || userId == null || String(userId) !== owner) {
+      givenBack = null;
+      reviewBasis = null;
+    }
+    return null;
+  }
   givenBack = null;
   reviewBasis = null;
-  if (!m) return null;
   if (userId == null || String(userId) !== m.userId) return null;
   if (townId == null || String(townId) !== m.townId) return null;
   if (activeSaveId != null) return null;
@@ -105,7 +118,7 @@ export function takeEvictedSaveFor({ userId, townId, activeSaveId } = {}) {
  */
 export function markGivenBack({ userId, saveId, townId, revision = null }) {
   givenBack = { userId: String(userId), saveId: String(saveId), townId: String(townId) };
-  reviewBasis = { saveId: String(saveId), townId: String(townId), revision: revision == null ? null : String(revision) };
+  reviewBasis = { userId: String(userId), saveId: String(saveId), townId: String(townId), revision: revision == null ? null : String(revision) };
 }
 
 /**
