@@ -57,3 +57,16 @@ What a visitor sees changed on New password: the same paper as Sign in. The dark
 the italic serif (it was small grey type in the band), the two password fields with their show buttons, the gold "Set new
 password" (square-cornered) and "Back to sign in" read down one column, every word as today, all on the first screen. The
 page with no reset link and the "Your password is set" notice take the same drawing; the second could not be pictured here.
+
+## Verify (SITE-PAGE SIGNIN 6)
+
+| File | What it shows |
+|---|---|
+| `verify-email-rest-1440.jpg`, `verify-email-rest-390.jpg` | /verify-email opened with no confirmation link, from the build with the sign-in service answered by a refusal: the notice that the link is invalid or has expired and "Go to sign in", today beside rebuilt |
+
+What a visitor sees changed on Verify: the same paper as Sign in. The dark band and the box are gone; the name, "Verify
+your email", the notice "This confirmation link is invalid or has expired. Try signing in. If your account is not active
+yet, request a new link." in the rubric's ink at the reading size (it was small centred type behind a red stripe), and "Go
+to sign in" as a plain square button, read down one column from the left, every word as today, on the first screen. The
+"Confirming your email" line and the "Your email is confirmed" notice with its gold "Continue" take the same drawing; they
+need the sign-in service or a real link, so they could not be pictured here.
