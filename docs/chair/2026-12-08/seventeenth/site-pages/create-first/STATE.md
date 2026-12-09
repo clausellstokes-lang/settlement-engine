@@ -1,4 +1,4 @@
-SITE-PAGE CREATE-FIRST (seat 5 at work): units 1 to 4 pushed; seat 4's line was: SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
+SITE-PAGE CREATE-FIRST STOP (5), waits for the ground's cure on the join
 
 ## SITE-PAGE CREATE FIRST 5
 
@@ -96,6 +96,44 @@ in "REDS AT THE BASE THAT ARE NOT MINE". The scroll reading (ii) at 1440 now sta
 /terms and /pricing, 1.28%) and passes by the one-frame clause, in "THE PROOFS ON THE CORRECTED TREE". In "FOR THE
 OWNER, AT THE CLOSE": the row of the note's `role="note"` (today the clerk's note carried no role), and THE BASE'S OWN,
 NOT BUILT: a fork whose script cannot be fetched after the click prints no sentence.
+
+### UNIT 5, THE JOIN: NOT MERGED (a right close)
+
+2026-12-09 02:05 UTC: `git fetch origin lane/fourth-join-2026-12-06` gives cdd43784ba505aab9a3b9dbe4c02002aa6e83abd;
+`git merge-base --is-ancestor ebb3d3b3082f7dda55ca47ebfa69820e9a3c62f7 FETCH_HEAD` fails (the commit is not in the
+join's history; the fetch does not even bring the object). The ground's cure for how a washed page paints its fixed
+layers (the wait, the coach: both on this screen) is not on the join, so the join is not merged and the proofs are not
+taken. CLOSED `SITE-PAGE CREATE-FIRST STOP (5), waits for the ground's cure on the join`. (Seat 4's first line was:
+"SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be".)
+
+### RESUME PLAN (seat 5's; a successor starts from this file alone)
+
+DONE by seat 5, pushed: unit 1 2e13ce330 (arrowHeader (f), (g) on the made settlement; `e2e/create-first-screen.spec.js`),
+unit 2 6910868d9 (the walker, R2), unit 3 644655055 and d7f654f9b (R1's row), unit 4 028b53de6 (R3's record). LEFT:
+(A) THE JOIN, ONLY WHEN IT HOLDS THE GROUND'S CURE: `git fetch origin lane/fourth-join-2026-12-06 && git merge-base
+--is-ancestor ebb3d3b3082f7dda55ca47ebfa69820e9a3c62f7 FETCH_HEAD`. Not an ancestor: do not merge, close STOP (5) again
+with this file whole. An ancestor: merge the join at its tip, named by its sha (`git merge --no-ff --no-edit <sha>`),
+then seat 4's plan (4) below (a conflict in a file not this lane's: `git merge --abort` and STOP; step 9: `WASH_NAMES`
+and `VIEW_GROUNDS` keep every lane's entries, the generator and `--check`).
+(B) THE PROOFS AND THE CLOSE: seat 4's plan (5) and (6) below, with these added: the scroll proof a three-run sitting,
+and if a middle run fails the ruled ten-run sitting with BOTH LISTS OF TEN to the chair, judged by the record's rule (a
+real finding when the page's mean exceeds the reference's by more than twice the standard error of the difference); a
+real finding is a STOP. The gates by name add `e2e/create-first-screen.spec.js` and
+`tests/lint/refusalNoticeCoverage.walker.test.js` (14 of 14; 8 surfaces walked). THE E2E HERE: the repository's
+pinned Playwright finds no browser in these containers; run a spec through a scratch config outside the tree that
+imports `playwright.config.js` and adds only `launchOptions: { executablePath: '/opt/pw-browsers/chromium' }`, the
+`chromium` project and the first dev server with `cwd` set to the tree (seat 5's, at
+`<scratchpad>/pw.local.config.mjs`, not kept). The pictures' tool reads the shell's "Scroll to bottom" arrow now
+(`--heights` prints it): take it again on the merged tree for the owner's row of R1. In "FOR THE OWNER, AT THE CLOSE"
+at the close: strike the row "three cards in the grammar on one sheet of paper ..." for "the screen on the wash's paper,
+no box of its own: the hero bare, the two modes plain square buttons, the note on the paper, the towns three columns
+with no sheet and no card"; the height rows old beside new from the merged tree; the census rows. Then the pictures
+leave the lane in their own commit, and the first line `SITE-PAGE CREATE-FIRST BUILT <sha>`.
+(C) COMING AFTER THIS LANE, NOT ITS OWN: the owner's new colour for the paper (#EADDBA, one step lighter than his tan)
+and the seat changing where the paper ends on short pages are built on lanes of their own; when they are joined, a
+later seat scans this screen's own inks (its "?" marks, its chips, its fields) on the new paper. Build nothing for either.
+KNOWN ON THE JOIN, NOT THIS LANE'S: one case of `e2e/pinned-footer.spec.js` (the generation reveal over the phone footer,
+cured by ebb3d3b308); the phone census's rows, `engineServiceStoreParity`, `engineBundleReplay`, `proseNumerics` 1 of 29.
 
 ## SITE-PAGE CREATE FIRST 4
 
