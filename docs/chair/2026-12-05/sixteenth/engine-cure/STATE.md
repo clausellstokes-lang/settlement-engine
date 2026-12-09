@@ -1521,3 +1521,55 @@ changed since they were green); `moduleScopeCwdRatchet` A4 is the joiner's. A re
 joins.
 
 `ENGINE-CURE 11 STOP unit 2` (the commit that carries this line; its sha in the report).
+
+## THE CHAIR'S RULINGS OF 2026-12-08 23:54 UTC (on the 1b measure), recorded at this seat's close
+1. UNIT 1b IS RULED (i): on the generate page and the DM screen the road stays as ENGINE-CURE 9 built it; nothing is
+built there. The measure it rests on is this seat's section "UNIT 1b" above ((a), (b), (c) and the two choices as sent).
+THE GUARANTEE'S CLAUSE, AMENDED (it replaces the clause of 23:33), word for word: "WHERE THE LIBRARY IS MOUNTED, THE
+CURE REOPENS THE SAVE FROM THE STORED ROW, SO WHAT ANOTHER DEVICE WROTE MEANWHILE IS KEPT AND THIS PAGE'S STAGED EDITS
+ARE SAID. WHERE IT IS NOT (THE GENERATE PAGE, THE DM SCREEN), THE SAVE IS GIVEN BACK WITH THE TOWN ON SCREEN, AS THE
+BANNER PROMISES, AND THE PAGE'S NEXT COMMIT WRITES THAT TOWN WHOLE: THE LAST DEVICE TO SAVE WINS, AS ON EVERY ROAD OF
+THE PRODUCT."
+No new arm. ENGINE-CURE 9's arms in `tests/store/evictedSaveGiveBack.test.js` hold that road (the store with no
+Library mounted): "the same account: the save comes back, and the rename staged before the eviction commits to its own
+row (no insert)"; "an edit made between the eviction and the sign-in reaches the save at the commit, after the rename
+staged before, and the later edit wins its target"; "ANOTHER account signs in: the page holds no save id, and no write
+names the first account's save"; "a sign-out the person asked for drops the memory"; the four roads that leave the
+town ("a new town set", "the town cleared", "another save opened", "a new generation"); "the same account with a
+DIFFERENT town on screen, by no road at all: nothing is given back"; "the same account and town, but the page already
+holds a save id: it is not replaced".
+OWNER'S TABLE, the row for those two pages, in a person's words: "Signed out because you signed in on another device,
+then signed in again here on the generate page or the DM screen: your town and every change you made on this page are
+kept and saved to the same save. If you changed that save on the other device in the meantime, those changes are
+replaced by this page's town the next time you save here, and nothing tells you." (No new sentence on the page; this
+row describes behaviour, for the owner.)
+2. UNIT 2 IS NO LONGER OPTIONAL and is next after unit 3, amended: (a) the measure adds EVERY WAY THE TOWN ON SCREEN
+CAN CHANGE while the eviction's memory is held, on the Library's detail page and on the two pages of 1b: for each,
+stored, staged or neither; does it survive the Library's reopen; is the person told. A way other than a commit that
+the reopen drops unsaid is a STOP with the row (the chair rules; the unit is not widened). (b) If no existing outcome
+and sentence of the commit is true of "not committed, kept staged until you sign in again", ONE new sentence may be
+written, in the interface's own words, after the notices beside it in `src/copy/en.js` (what happened, that the edits
+are kept on this page, that signing in again here commits them; no figure, no code, no "error"), to the owner old
+beside new under his veto; STATE says which surface prints it and when it leaves. The form otherwise stands (see the
+chair's prompt). ADD ONE ARM for the hole, red first at the tip: on the Library road, an edit the person commits while
+evicted is in the save's row after the same account signs in again and commits, or is said.
+THIS SEAT closes `STOP unit 2` at its context line (the chair's word allows it). THE HOLE IS THE FIRST THING THE
+SUCCESSOR BUILDS.
+
+### Unit 2's measure (a), as far as this seat took it (read from the code, NOT executed)
+The reopen is `hydrateFromSave(row)` (`settlementSlice.js`). It replaces from the stored row: the town (`settlement`),
+the AI block (narrative, daily life, mode), and from `campaignState`: phase, event log, locks, the generated, edited,
+canonized and exported times, system state; `resetSettlementIdentity(state, { preservePendingEdits: true })` clears the
+identity residue (draft timeline, successor, pipeline residue) and KEEPS the staged edits. So, on the Library road:
+| Way the town changes while evicted | stored | staged | survives the reopen | told |
+|---|---|---|---|---|
+| a commit of staged edits (case 4) | no (no save id held) | no (applied) | NO | no: THE HOLE (unit 2's own) |
+| an edit staged and not committed (cases 1 to 3) | no | yes | yes (owner-scoped queue kept) | yes, at its commit |
+| the direct writers that call `persistActiveSaveEdit` (`settlementPendingEditWriters.js` 197, 254; `settlementSlice.js` 760, 775: which edits they serve NOT read) | no (no save id) | no | read: NO | read: no |
+| a lock, a phase, the event log (each in `campaignState`) | no | to be measured (whether a signed-out page may change them at all) | read: NO (replaced from the row) | read: no |
+| a re-roll without the service, the AI narrative | no | to be measured | read: NO | read: no |
+NOT YET TAKEN: which of these a signed-out page can actually reach (each by execution, on the Library's detail page
+and on the generate page and the DM screen), and whether any is staged by its own road. Each row read NO above that a
+signed-out page can reach is, by the chair's word, a STOP with the row for the chair (not built by unit 2). The tools
+to start from: `tools/b3LibraryE2E.measure.mjs` (the Library road; add a commit and each other change between the
+eviction and the sign-in) and `tools/b3Between.measure.mjs` `CASE=5` and `CASE=6`.
