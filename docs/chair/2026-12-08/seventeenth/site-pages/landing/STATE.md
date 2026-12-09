@@ -1541,3 +1541,25 @@ THIS CONTAINER IS IN THE FAST REGIME, LANDING 6's (raster about 1.25 ms a frame,
 | B (4193) | 1.273, 1.245, 1.250, 1.176, 1.212, 1.298, 1.246, 1.246, 1.213, 1.325 | 2, 1, 1, 4, 2, 3, 1, 3, 3, 4 | 1.00, 0.67, 1.00, 1.00, 1.00, 1.00, 0.33, 1.00, 0.33, 1.00 |
 
 (i) raster: A 1.288 against B 1.248, difference 0.040, twice the standard error 0.039 (paired 0.040 against 0.040): AT THE LINE, a build against itself; so on reading (i) a difference of about 0.04 ms is noise here. (ii) after the fourth: 2.6 against 2.4, difference 0.2, twice the standard error 1.244: within. (iii) the start of a pass: 0.833 against 0.833, difference 0, twice the standard error 0.253 (paired 0.199): WITHIN. The rule CAN see a difference of LANDING 7's size (0.334) on reading (iii) in this container, so unit 2 runs at TEN runs a side. Drops at frames 189 to 233: one in run 8 of each side, none else in twenty runs.
+
+### UNIT 2, WHOSE IS IT (ten runs a side, turn about, the page under test first)
+
+(a) J 36da4bddd (4194) BESIDE ea155aa2a (4191), 02:58 to 03:06 UTC. Frames a run 984 on both, page 10,694 px on both.
+
+| Runs 1 to 10 | Raster ms a frame | Dropped after the 4th (of 972) | First four: drops a pass |
+|---|---|---|---|
+| J | 1.167, 1.248, 1.197, 1.242, 1.295, 1.271, 1.276, 1.253, 1.279, 1.256 | 1, 2, 2, 2, 9, 13, 5, 3, 2, 1 | 1.00, 0.67, 1.33, 1.00, 0.67, 1.00, 0.67, 1.00, 0.67, 1.00 |
+| ea155aa2a | 1.205, 1.165, 1.200, 1.368, 1.331, 1.263, 1.268, 1.264, 1.268, 1.215 | 3, 0, 2, 11, 8, 2, 2, 5, 4, 2 | 0.67, 0.67, 1.00, 1.00, 1.33, 1.00, 1.00, 0.67, 0.67, 0.67 |
+
+(i) 1.248 against 1.255, difference -0.006, twice the standard error 0.046: within. (ii) 4.0 against 3.9, difference 0.1, twice the standard error 3.272: within. (iii) 0.900 against 0.867, difference 0.033, twice the standard error 0.205 (paired 0.033 against 0.209): WITHIN. Drops at frames 189 to 233: J none; the base 5 and 2 (runs 4 and 5).
+
+(b) 5abdfd2a6 (4192) BESIDE J (4194), 03:06 to 03:13 UTC. Frames a run: tip 1,002, J 984; page: tip 10,882 px, J 10,694.
+
+| Runs 1 to 10 | Raster ms a frame | Dropped after the 4th (of 990 / 972) | First four: drops a pass |
+|---|---|---|---|
+| 5abdfd2a6 | 1.036, 1.128, 1.109, 1.007, 1.036, 1.061, 1.101, 1.077, 1.103, 1.110 | 1, 2, 0, 2, 1, 1, 2, 3, 5, 2 | 0.67, 1.33, 0.67, 1.00, 0.67, 0.67, 0.67, 1.00, 0.67, 0.67 |
+| J | 1.230, 1.183, 1.171, 1.195, 1.189, 1.244, 1.182, 1.280, 1.231, 1.204 | 1, 3, 1, 1, 3, 3, 2, 1, 1, 1 | 0.67, 0.67, 0.67, 0.67, 0.33, 1.33, 1.00, 0.67, 1.00, 0.67 |
+
+(i) 1.077 against 1.211, difference -0.134: PASS (the tip lower, as in LANDING 7's sitting). (ii) 1.9 against 1.7, difference 0.2, twice the standard error 1.054: within. (iii) 0.800 against 0.767, difference 0.033, twice the standard error 0.228 (paired 0.033 against 0.252): WITHIN. Drops at frames 189 to 233: the tip 2 (run 9), J none.
+
+NEITHER (a) NOR (b) IS OVER THE LINE ON ANY READING. In this container the start of a pass draws 0.77 to 0.90 drops a pass on every build (LANDING 6's regime: 0.33 to 1.00), against 1.60 and 1.93 in LANDING 7's container; the cluster at frames 189 to 233 does not form on the tip here (2 drops in ten runs). LANDING 7's sitting (F(c) above) stays in the record beside these.
