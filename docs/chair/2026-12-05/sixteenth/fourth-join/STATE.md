@@ -993,3 +993,45 @@ fast-forwarded the same minute, tree clean, to the remote tip and the prompt's b
   gate's form; it now says in words what the plant did and what the walker named, as the lane's STATE 8.3 did its own. The gate's text unedited, no exemption added.
 - Not re-run, stay red as they were (figures for the owner, nothing re-recorded): `vendorPdfLazy`, `generationWorkerLazy`, `dossierProseManifest`. No new red.
 CONFIRMED.
+
+### UNIT (2): THE HALL'S TWO CENSUS ROWS PUT BACK (the chair's message of 01:22Z, reader PAGE CHECK HALL finding H-1; written 01:23Z by date -u)
+THE GUARANTEE (the chair's): a row of the phone census holds its base's figures until the owner signs its move. The Hall's lane re-recorded two rows of
+`ROUTE_BASELINE` in `tests/components/phoneChromeFloor.census.test.js` itself: /first-hundred {files 6, floored 4} to {4, 0} at **2d19f7faa4** and /founders
+floored 8 to 5 at **991ca76eeb**. Both rows put back to the base's figures (/first-hundred files 6, floored 4; /founders floored 8); NOTHING ELSE in the file
+(the diff is those two lines; the rows' figures now equal the file at 2d19f7faa4's parent). The two lanes' comment lines above the rows stay as written; they
+now describe a measured move awaiting the signing, not the row. The census's own message ("re-measure, re-record the row in the same car", line 698, and
+"in the same car" at line 726) LEFT AS IT IS: a test's text; the chair puts the rule in the record. File sha256 before 206e7db9094a1c75..., after 37e7014a56ff9700....
+`phoneChromeFloor.census` after: 8 of 9, **23 drift rows** (was 20), the three added exactly the chair's:
+
+| # | route | row | recorded | measured | moved by |
+|---|---|---|---|---|---|
+| 1 | /create | floored | 624 | 625 | the base |
+| 2 | /settlements | floored | 869 | 870 | the base |
+| 3 | /realm | roots | 2 | 3 | the base |
+| 4 | /realm | floored | 496 | 497 | the base |
+| 5 | /map | roots | 2 | 3 | the base |
+| 6 | /map | floored | 496 | 497 | the base |
+| 7 | /about/what-this-is | floored | 6 | 3 | SITE-PAGE ABOUT |
+| 8 | /about/guide | files | 12 | 8 (COLLAPSED) | SITE-PAGE GUIDE |
+| 9 | /about/guide | floored | 9 | 0 | SITE-PAGE GUIDE |
+| 10 | /about/guide | ruled | 3 | 1 | SITE-PAGE GUIDE |
+| 11 | /account | floored | 107 | 103 | LANE C |
+| 12 | /gallery | floored | 669 | 670 | the base |
+| 13 | **/founders** | floored | 8 | 5 | **SITE-PAGE FOUNDERS 2 (991ca76eeb), NEW to the owner's list** |
+| 14 | **/first-hundred** | files | 6 | 4 (COLLAPSED) | **SITE-PAGE FOUNDERS (2d19f7faa4), NEW to the owner's list** |
+| 15 | **/first-hundred** | floored | 4 | 0 | **SITE-PAGE FOUNDERS (2d19f7faa4), NEW to the owner's list** |
+| 16 | /roadmap | files | 6 | 4 (COLLAPSED) | SITE-PAGE ABOUT |
+| 17 | /roadmap | floored | 3 | 1 | SITE-PAGE ABOUT |
+| 18 | /terms | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| 19 | /terms | floored | 2 | 0 | SITE-GROUND |
+| 20 | /privacy | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| 21 | /privacy | floored | 2 | 0 | SITE-GROUND |
+| 22 | /refunds | files | 5 | 3 (COLLAPSED) | SITE-GROUND |
+| 23 | /refunds | floored | 2 | 0 | SITE-GROUND |
+All 23 go to the owner as ONE question at the final tree. CONFIRMED (run by name, 01:23Z).
+
+### THE JOIN'S LISTS, ADDED BY THE CHAIR'S MESSAGE OF 01:22Z (reader JOIN-REDS CHECK; not cured, not re-recorded)
+- THE JOIN'S REDS: `proseNumerics` 1 of 29 red at the tip (FaithSection.jsx, a keyed line moved 256 to 257), on no seat's table: the join's own, the re-key at the final tree.
+- FOR THE OWNER AT THE FINAL TREE: (a) the first-paint figures are taken from the final tree, not from JOIN-REDS 1's table (at the tip the reader read raw
+  1,222,183, gzip 390,997, Brotli 327,804 against the table's 1,221,934, 390,915, 327,741); (b) `townCartographyCalibration`'s rows were moved twice
+  (c6c244964, then 19a5855f35): the owner's figure names both landings. (Both the reader's readings, relayed; not run here.)
