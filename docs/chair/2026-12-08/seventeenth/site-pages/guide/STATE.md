@@ -695,3 +695,8 @@ edge (its mask), not from the Guide itself; it is listed for the lane that owns 
 
 G-1 built and pushed (f3edb8f0a). G-3 named and laid as a row; if the chair rules a Guide-only cure, it must move no
 pixel and be one plain change in `HowToUse.jsx` or `guidePage.css`; none is known (the cost is the ground's mask).
+
+The join merged: 4945e44954647be866e0e7238b57006b961229eb (the base above). Gates: as in G-1's line; no product file
+changed after f3edb8f0a (only this STATE and the tools), so they stand for the close.
+
+SITE-PAGE GUIDE 5 BUILT 9392af7a7 (G-1 built; G-3 named, laid as a row for the ground lane)
