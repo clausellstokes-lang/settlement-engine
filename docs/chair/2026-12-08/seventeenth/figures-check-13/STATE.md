@@ -38,3 +38,34 @@ must read that on the served copies, beside a control, with a plant that reds it
 for another on a narrower road: the particulars, the roads and the counts by road went to the chair by message.
 
 Scratch worktree for the base: `../base7d` (removed at this seat's close).
+
+## UNIT P: THE POWER TAB IN THE PLAYER VIEW (base 9d4b7500d, built at 8c18789c0) (written 2026-12-09 02:36 UTC)
+
+THE GUARANTEE READ: in the owner's player view the Power tab prints nothing drawn from a key the share withholds: what it
+prints for a record is what it prints for that record veiled.
+
+WORD: **FC AMEND**. THE CRUX: "that record veiled". Read as the record with its owner-only keys stripped (the builder's arm),
+the guarantee stands. Read as the record the share veils (the product's own veiled record, the one the cure itself hands
+the face reader and the players' page is made from), it does not stand, on base and tip alike: the unit cured its find and
+moved nothing else, and a class the reading lists (a power hidden) was never inside the arm's comparison.
+
+| reading | method and counts | base 9d4b7500d | tip | word |
+|---|---|---|---|---|
+| P1, against the record with owner-only keys stripped | by rendering the Power tab on the player road, every fold opened, both sides fresh copies; births of all six sizes, with and without an insurgency, each as born, with its powers renamed (and a power added and renamed), hidden, and both: 48 records | 4 of 48 differ (the find's class, on this seat's own records: the probe has teeth) | 0 of 48 | STANDS |
+| P1, against the record the share veils | the same 48 records | 41 of 48 differ | 41 of 48 differ, the same records | DOES NOT STAND (pre-existing; the classes by message) |
+| P2: the other eighteen tabs on the player road, and the owner's own view | rendering, base beside the built commit, three sizes, with and without an insurgency, four variants, records identical across the trees: 540 pages | | 432 pages of the other tabs, 24 of the owner's own Power tab and 60 of the search: 0 moved; the player road's Power tab: 6 moved, every one in the unit's class | STANDS |
+| P3: is there another | a search (every mount the player view hands the raw record) and rendering (all 19 tabs and the search, 24 records, the tip) | | against owner-only keys stripped: no tab differs; against the record the share veils: 14 of the 19 tabs and the search print differently, and on 10 tabs the player road prints something of a power the share hides. The list went to the chair by message; nothing cured | LISTED |
+| P4: plants of this seat's own | the tab handed the raw record again; a neighbour (the strata not threading the veiled record to the roster); read by rendering the Power tab on the builder's own corpus (132 records) | | clean 0 of 132; each plant 2 of 132 red (the find's two births); both files restored, sha256 equal | STANDS |
+
+WHAT MUST CHANGE (said as a guarantee): in the player view, the Power tab prints for a record exactly what it prints for
+that record as the share veils it: nothing of a power the share hides (its name, its place in a count, a share or a word
+computed over it), and no membership the share's projection withholds; and the arm that guards it compares against the
+veiled record itself, not against the owner-only keys alone. If the chair reads the guarantee as the owner-only keys only,
+this word becomes FC STANDS and the class read in P1's second row goes to the lane that owns the share's veil.
+
+Scratch worktrees `../baseP` (the base) and `../builtP` (the built commit) removed at this seat's close.
+
+## CLOSE (written 2026-12-09 02:36 UTC)
+
+Unit 7d (i): FC AMEND. Unit P: FC AMEND. Every reading named here was read; nothing is NOT READ but what each table names as
+by reading only (in the messages). Plants of this seat's own: 9, every one restored with its file's sha256 equal.
