@@ -73,6 +73,13 @@ No arm of the file pinned the ordinal's shape, so none was re-aimed; the two cou
 No golden, fixture, census figure or stored reference figure moves: none drives an add or an assign event (the measure), and
 the census's file count is unchanged. Nothing to re-record and nothing for the joiner beyond the two changed files.
 
+### FIGURES 14 BUILT bf2749351 (closed 2026-12-09 02:50 UTC)
+Unit 7d (i) is amended at bf2749351 (the cure, the three arms and this section), pushed with the hook's three gates green
+(`typecheck:ratchet` 167 against 167, `typecheck:domain:strict` 1,113 against 1,113, `lint` 0 errors and no warning in the two
+changed files). Plants used: #179, #180, #181; the next free is #182. The reds alike at the base (`ruinFilterRoster`, the
+anchor walker, the sovereignty census) stay named, not chased. The scratch worktree `../base14` is removed; the probe file was
+never committed.
+
 ## FIGURES 13: UNIT 7d (THE IDENTIFIER OF AN ADDED OR RENAMED THING), from 4515e8934 on 2026-12-09 (opened 01:00 UTC)
 HEAD taken: `git rev-parse HEAD` = 4515e89340f917f4f6613b56b5795d8d1a46984c (fast-forwarded from f1c9f785c9 to the expected tip).
 Setup: `npm ci` (exit 0). The particulars of the unit reached this seat by its prompt and go to the chair by message (rule 13).
