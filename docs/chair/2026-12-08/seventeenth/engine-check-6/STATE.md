@@ -44,3 +44,8 @@ Written 2026-12-09T02:20Z (date -u), after E2 and E1.
   `node docs/chair/2026-12-05/sixteenth/engine-cure/tools/plants-ec13.mjs`.
 
 No golden is touched by this seat. No test or source file of the lane is edited by this seat.
+
+## CLOSE (2026-12-09T02:26Z, date -u)
+This seat closes at its context line, a right close by the chair's word. The rows above carry its words; the
+rows marked NOT READ are for a second reader. The report, with every finding's particulars, went to the chair by
+message after the first push. Nothing of the lane was edited; no golden was touched; no pull request was opened.
