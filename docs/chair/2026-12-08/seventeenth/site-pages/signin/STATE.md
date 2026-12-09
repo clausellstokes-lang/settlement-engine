@@ -773,4 +773,91 @@ was (a page no one else renders: SignInSheet and the sheet's twins directly; a g
 screen in the configured build and, where it shows more, the e2e build; field table; proof tool; gates; pictures alone);
 then the modal, then the close, as the resume plan after Reset (above) says. The census row is the chair's (above).
 
-SITE-PAGE SIGNIN STOP <(2), Verify>
+## SITE-PAGE SIGNIN 6
+
+`git rev-parse HEAD` at seating: **`b0f324253b2249284129a16d16a7d283b03d59a5`** (the expected tip `b0f324253b`; this checkout
+stood at `3cc1b2db4` and was brought forward to it by a fast-forward). Seat: SITE-PAGE SIGNIN 6, the seventeenth chair's
+builder, this lane's one writer, from 2026-12-08 23:50 UTC. Base of every "before": `15a9dfd50b` (`../base`, `node_modules`
+linked); the starting tip's build (for "every other page does not move"): a worktree at `b0f324253` (`../prev`).
+The chair's rulings (A) to (E) of SIGNIN 5's section stand; (E) is added: THE PHONE CENSUS'S ROW IS RE-RECORDED BY NO SEAT
+(the owner signs a recorded figure once, at the final tree); the table under "FOR THE OWNER'S SIGNING" below holds it.
+
+### (1) VERIFY (`/verify-email`), the fourth of five
+
+BUILT (layout only; no word, no `name`, no `autocomplete`, no order, no press changed): `VerifyEmailPage.jsx` takes
+SignInSheet in AuthPageShell's place (title only: Verify has no subtitle and no closing line today, and draws none); the
+page is no one else's, so it draws from `sheetControls.jsx` directly: Alert to SheetAlert (the same role and live region by
+type), the gold "Continue" to SheetButton, the ghost "Go to sign in" to SheetButton's ghost (as New password pairs it); its
+column `sg-signin-form` (the centring of today goes: the plate's column reads from the left, as on every page of the
+family); the "Confirming your email…" line `sg-signin-prose`, keeping its `role="status"` and `aria-live`. The ground:
+`'verify-email': { wash: 'signin', width: 'reading' }` (its painting, `create`, stays under the wash, as Sign in's).
+No stylesheet changed.
+THE GUARD, RED FIRST (`signinSheet.test.jsx`, one describe of two arms): at `b0f324253` (this test in place, the product as it
+stood) 2 failed, 10 passed (the root is AuthPageShell's; the confirming phase alone named 7 breaches, the band's inline sizes
+among them: `span: inline size 17px`, `h1: inline size 18px`); on this commit 12 passed, exit 0. The second arm reads the
+plate in ALL THREE PHASES by the store's auth state (confirming: loading; confirmed: a signed-in tier; expired: anon), each
+anchored by its own line; the store restored after; no account, no service touched.
+THE FIRST SCREEN: the configured build AND the e2e build both open in the "expired" phase (anon, not loading): reference
+`part0/firstScreen-base-verify-email.json` (the e2e reference read the same, so it is not kept): today 2 controls whole in each
+of 4 cells (8: the home link, "Go to sign in"); rebuilt `check` HOLDS 8 of 8, exit 0. "Go to sign in" 339 to 383 today, 279
+to 323 rebuilt (1440, of a visible screen ending at 849); 307 to 351 today, 325 to 369 rebuilt (390, of 799).
+THE PLANT DID NOT BITE AT FIRST (exit 0): it pushed the page's closing line, and Verify has none. `firstScreen.mjs`'s PLANT
+gained one rule: a sheet whose last child is its form (a page with no closing line) has that form pushed a screen down; a
+page with a closing line is untouched by it. With it, `--plant` FAILS (4; 4 held), exit 1.
+BY RULING (B): THE "CONFIRMING" AND "CONFIRMED" PHASES WERE NOT MEASURED IN A BROWSER (the first needs the sign-in service
+still answering, the second a real confirmation link; no tool reaches either and no real account is used); both are
+rendered in the guard's second arm on the sheet's drawing.
+THE FIELD TABLE on this commit's configured build: `EQUAL (1354 lines)` against `part0/fieldTable-base-1440-presses.json`,
+exit 0.
+THE PROOF TOOL (`b0f324253` beside this commit, both configured builds): `signin`, `signin-next`, `register`,
+`reset-password`, `set-new-password`, `confirm-email`, `auth-modal` EQUAL TO THE PIXEL at 1440 and 390 (0 px, text equal);
+`verify-email` moved (rebuilt): words 30 to 30, shell 13 to 13 (1440) and 18 to 18 (390), text +1 blank line (the
+confirming line and the notice are paragraphs of their own), as the others' were.
+GATES BY NAME on this commit (one vitest run of 27 files by name, through `gate-tail.sh`): `signinSheet` 12 and the list of
+SIGNIN 5's (1) with `setNewPasswordPage`, `confirmEmailHeadingContract` and `tests/lib/routes`: 258 passed, 2 skipped (as
+before), 1 failed: `phoneChromeFloor.census`, red before this seat (SIGNIN 5's lines) and now ONE LINE LONGER:
+`/verify-email floored 5 -> 3`, a FALL (the page no longer reaches `authUI.jsx`'s three floored sizes; it reaches
+`ClerkNote.jsx`'s one through `sheetControls.jsx`); `bare` unchanged (0). Re-recorded by no seat, ruling (E).
+
+THE TABLE FOR THE READER SEAT (point 5), this seat's edits:
+| test | before | after |
+|---|---|---|
+| `tests/design/signinSheet.test.jsx` | the arms of /signin, /register, /reset-password and /set-new-password and the plate reader's two controls, as SIGNIN 5's table says | the same, word for word, and added: "/verify-email stands on the grammar, each phase": its root `.sg` with the reading sheet and h1 "Verify your email"; with the store's auth state set in turn to confirming (loading), confirmed (a signed-in tier) and expired (anon), each phase draws its own line ("Confirming your email…", "Your email is confirmed.", "This confirmation link is invalid or has expired.") and carries no band, card, corner, shadow, gradient or inline size. (Import added: VerifyEmailPage.) |
+| `docs/.../signin/tools/firstScreen.mjs` (a tool, not a test) | `--plant` pushes the closing line (`.sg-signin-foot`, or AuthPageShell's last paragraph) a screen down | the same, and a sheet whose last child is its form (no closing line) has that form pushed a screen down |
+
+## FOR THE OWNER (added by SIGNIN 6)
+
+12. VERIFY YOUR EMAIL now stands on the same paper: the dark band and the box are gone; the product's name, "Verify your
+    email", then the notice of today's link ("This confirmation link is invalid or has expired. ...") in the rubric's ink with
+    no tinted box, and "Go to sign in" as a plain square button, read down one column from the left, every word as today, on
+    the first screen. The "Confirming your email…" line and the "Your email is confirmed" notice with its gold "Continue"
+    take the same drawing; they need the sign-in service or a real link, so no picture of them was taken and their first
+    screen was not measured in a browser (a test renders them).
+
+## FOR THE OWNER'S SIGNING (ruling (E): ONE TABLE, kept current by this lane)
+
+The phone census (`tests/components/phoneChromeFloor.census.test.js`, its `ROUTE_BASELINE` rows). Counted by the census's own
+functions (`censusOfSource` over each route's closure under `src/components/`) at the lane's base `15a9dfd50b` and at this
+lane's tip. THE ONE CAUSE of every rise: the page now reaches `sheetControls.jsx`, which imports `refusalCopy` from
+`primitives/RefusalNotice.jsx`, which imports `generate/ClerkNote.jsx`, whose rubric size is routed through the phone floor:
+`ClerkNote.jsx:45`, `fontSize: chromeFontSize(FS.xs, mobile)`, authored 11 px, the floor gives it 12 px on a phone
+(PHONE_CHROME_FLOOR 12). No page renders a ClerkNote; the census counts the import's subtree. No `bare` count moved.
+| page | floored at base | floored at tip | bare at base | bare at tip | by |
+|---|---|---|---|---|---|
+| /signin | 7 | 7 | 0 | 0 | (it reached ClerkNote at the base already, through RefusalNotice) |
+| /register | 6 | 7 | 0 | 0 | + ClerkNote's rubric (SIGNIN 4) |
+| /reset-password | 6 | 7 | 0 | 0 | + ClerkNote's rubric (SIGNIN 5) |
+| /set-new-password | 5 | 6 | 0 | 0 | + ClerkNote's rubric (SIGNIN 5) |
+| /verify-email | 5 | 3 | 0 | 0 | + ClerkNote's rubric, - `authUI.jsx`'s three (it no longer imports authUI) (SIGNIN 6) |
+| /confirm-email | 5 | 5 | 0 | 0 | not yet rebuilt |
+
+## RESUME PLAN (SITE-PAGE SIGNIN 6, after Verify)
+
+Built by this seat: Verify (its code commit and its pictures' commit, named in the chair's report). LEFT, in order:
+Confirmed (`ConfirmEmailPage.jsx`): as Verify (SignInSheet with the phase's title, sheetControls directly, a ground row, the
+guard red first: its arm is drafted in the seat's scratch as Verify's twin over the phases confirming, confirmed, failed;
+its "closeNote" line (12 px today) takes the grammar's help line `sg-help-line`, 14 px, inside the form); then the modal, then
+the close, as SIGNIN 5's resume plan after Reset says. Setup as there; the tools know `verify-email` and `confirm-email`.
+
+SITE-PAGE SIGNIN STOP <(2), Confirmed>
+

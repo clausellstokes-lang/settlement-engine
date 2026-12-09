@@ -50,7 +50,10 @@ function serve(dir) {
   });
 }
 
-const PLANT = '.sg .sg-signin-foot { margin-top: 100vh !important; } [data-auth-shell] p:last-child { margin-top: 100vh !important; }';
+// A page with no closing line (Verify, Confirmed: SITE-PAGE SIGNIN 6) has its form as the sheet's last child: the plant
+// pushes that form down instead (a page with a closing line is untouched by the second rule).
+const PLANT = '.sg .sg-signin-foot { margin-top: 100vh !important; } [data-auth-shell] p:last-child { margin-top: 100vh !important; }'
+  + ' .sg .sg-signin-sheet > .sg-signin-form:last-child { margin-top: 100vh !important; }';
 
 async function measurePage(browser, port, path, query, [w, h], plant) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, reducedMotion: 'reduce' });

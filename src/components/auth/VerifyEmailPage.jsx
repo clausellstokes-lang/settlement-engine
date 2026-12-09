@@ -17,8 +17,8 @@
 import { useEffect } from 'react';
 import { useStore } from '../../store/index.js';
 import { navigate, navigatePath } from '../../hooks/useRoute.js';
-import { SECOND, FS, SP } from '../theme.js';
-import { AuthPageShell, Button, Alert } from './authUI.jsx';
+import { SheetButton as Button, SheetAlert as Alert } from './sheetControls.jsx';
+import SignInSheet from './SignInSheet.jsx';
 import { t } from '../../copy/index.js';
 
 export default function VerifyEmailPage() {
@@ -36,15 +36,14 @@ export default function VerifyEmailPage() {
   }, [confirmed]);
 
   return (
-    <AuthPageShell title={t('auth.verify.title')}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }}>
+    // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 6, the plate Sign in took, 2026-12-08): SignInSheet in AuthPageShell's
+    // place; the page is no one else's, so each control is its twin in sheetControls.jsx (the notice SheetAlert, the gold
+    // "Continue" SheetButton, the ghost "Go to sign in" SheetButton's ghost). Words, order and presses as before.
+    <SignInSheet title={t('auth.verify.title')}>
+      <div className="sg-signin-form">
         {authLoading ? (
           <>
-            <p
-              role="status"
-              aria-live="polite"
-              style={{ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }}
-            >
+            <p role="status" aria-live="polite" className="sg-signin-prose">
               {t('auth.verify.confirming')}
             </p>
           </>
@@ -68,6 +67,6 @@ export default function VerifyEmailPage() {
           </>
         )}
       </div>
-    </AuthPageShell>
+    </SignInSheet>
   );
 }
