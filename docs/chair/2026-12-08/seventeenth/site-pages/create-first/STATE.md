@@ -152,7 +152,15 @@ carries. Lowering it is the wash's or the grammar's (not a page lane's): listed 
 
 ### RESUME PLAN (seat 4's; a successor starts from this file alone)
 
-OPEN WITH THE CHAIR (asked about 00:50 UTC): `tests/components/arrowHeader.test.jsx` arms (f) and (g) red on the
+THE CHAIR'S RULINGS (01:06 UTC 2026-12-09, received after this seat's stop; NOT YET BUILT): (2) and (3) ACCEPTED
+(the `generate:null` row is the wait; arms 5 and 6 re-cast with arm 4, as built). (1) YES, re-cast the example route of
+arrowHeader (f) and (g), old beside new, ON TWO CONDITIONS: FIRST, prefer a state kept on today's ground for good, the
+made settlement (the dossier's view, never washed), if the test reaches it cheaply; `settlements` only as second
+choice, said in STATE (the Library is to be rebuilt and listed, and the arm would move again). SECOND, the visitor's
+guarantee those arms hold (the page clears the bar and the hang) keeps a proof on the washed first screen: name in
+STATE a browser case that reads, at 1440 and at one width between 640 and 1023, that the first thing of the page stands
+clear of the header's hang; if none holds it, add that one case to this lane's own e2e, red first by a plant.
+THE ASK AS IT WAS (asked about 00:50 UTC): `tests/components/arrowHeader.test.jsx` arms (f) and (g) red on the
 tip (above, unit (2)). On a yes: in that file re-cast the two arms' route from `generate` to a view no lane lists
 (`settlements` is in viewGrounds' TODAY and listed by no lane: check `VIEW_GROUNDS` on the join first), with old
 beside new in the reader's table; run it by name red on the tip before, green after.
