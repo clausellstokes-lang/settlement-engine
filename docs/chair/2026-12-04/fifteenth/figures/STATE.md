@@ -3,6 +3,36 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 12: UNIT P (THE POWER TAB IN THE PLAYER VIEW) AND UNIT 7d (THE IDENTIFIER OF AN ADDED OR RENAMED THING), from 9d4b7500d on 2026-12-08 (opened 23:55 UTC)
+HEAD taken: `git rev-parse HEAD` = 9d4b7500d2bba95d1c2dfdb6bcf71fbdf2cad2b4 (fast-forwarded from f1c9f785c9 to the expected tip).
+Setup: `npm ci` (exit 0). The particulars of both units reached this seat by its prompt and go to the chair by message (rule 13).
+
+### UNIT P: THE POWER TAB IN THE PLAYER VIEW (RULED: BUILD IT; written 2026-12-09 00:40 UTC)
+THE GUARANTEE: in the owner's player view the Power tab prints nothing drawn from a key the share withholds: what it prints for a
+record is what it prints for that record veiled. THE CURE, AS RULED: in the player view the tab's face reader is handed the
+veiled record (`publicSafe.js :: publicVeiledRecordOf`) in place of the record itself: `PowerTab` passes `faceRecord` to
+`PowerStrata`, which threads it through `TheFactions` to `FactionRow`, whose face reader (`leaderlessLineOf`) reads it. Where it
+is not passed (the owner's own view, a share, the search mount) it is the record itself, so those pages are untouched by
+construction. No stored value, no server function, no other tab's read; no cited line moves (each change sits on its line).
+| arm (`tests/security/powerFaceOnShare.test.jsx`, the block "(V) widened: the player view's pages") | base 9d4b7500d | tip | word |
+|---|---|---|---|
+| every tab the player view mounts (19) prints the same page with every owner-only key stripped from the record the page reads; both sides fresh copies (132 records: 66 births and the same as their owner edits them; 2,508 pages a side) | red, 2 (Power, on two edited records; nothing else) | green | CONFIRMED |
+| the file, whole | 7 passed (the arm new) | 8 passed | CONFIRMED |
+- Plant #177 (the tab handed the record itself again: `faceRecord={s}`): red, the same 2; restored, sha256 equal. CONFIRMED.
+- The fixture artifact FIGURES 11 found on Substrate does not red the arm: each side is a fresh copy.
+THE PAGES (the harness, `FIGCMP_EDITED=1 FIGCMP_PLAYER=1 FIGCMP_PER_TIER=10`, 9d4b7500d beside the tip, each a scratch worktree):
+9,120 pages compared (60 births, each as born and as its owner edits it; roads unstamped, stamped, full, player; 19 tabs);
+**4 moved, every one the `player` road's Power tab of an edited record**, and on each the one thing gone is the face's line under a
+power the owner renamed, which the page drew from an owner-only key: the expected class. No page of any other road or tab moved;
+no page threw on either tree. The owner's own view (player view off) is not a harness road: it is untouched by construction (the
+record itself is the default), and 7a's (F) arms, which render the owner's full share with the player view off, stay green.
+THE GATES (each through `sh scripts/gate-tail.sh`, each to its own file): every test file that reads `PowerTab.jsx` or
+`PowerStrata.jsx` (54 files, one run, the tip): 53 passed, 1,032 tests passed, 2 red, both in `dossierPhoneFloorAllViews` (the
+desktop walk pinned to its baseline), red alike at 9d4b7500d (the same failures, 2 of 2): named, not chased. CONFIRMED.
+- No test file is added (the arm joins 7a's file), so the estate's file count is as FIGURES 11 left it: named, not re-recorded.
+- What changed: `src/components/new/tabs/PowerTab.jsx` (`faceRecord`, one import beside its neighbour), `src/components/new/tabs/
+  power/PowerStrata.jsx` (`faceRecord` threaded to the face reader), `tests/security/powerFaceOnShare.test.jsx` (the arm).
+
 ## FIGURES 11: UNIT A (THE VOICES IN THE PLAYER VIEW, MEASURED) AND UNIT B (RULING 4, UNIT 7b, FORM (a)), from e9f84bc7d on 2026-12-08 (opened 22:45 UTC)
 HEAD taken: `git rev-parse HEAD` = e9f84bc7d2f30be17027d6b58cb793537d63949d (fast-forwarded from f1c9f785c9 to the expected tip).
 Setup: `npm ci` (exit 0). The particulars of unit A reached this seat by its prompt and went to the chair by message (rule 13).

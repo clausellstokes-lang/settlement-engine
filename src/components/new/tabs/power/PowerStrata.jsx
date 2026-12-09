@@ -271,7 +271,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
  *
  * @param {{ settlement:any, roster:any[], expandedFaction:number|null, setExpandedFaction:(i:number|null)=>void, focusIndex:number, focusedRowRef:any }} props
  */
-export function TheFactions({ settlement, roster, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, shownOnTab = [], reader = false }) {
+export function TheFactions({ settlement, roster, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, shownOnTab = [], reader = false, faceRecord = settlement }) {
   // THE PHONE PROSE FLOOR — a faction's description and its crisis note, the two
   // reading passages in this stratum. Read BEFORE the early return so the hook
   // order is stable on an empty roster. The names, the archetype, the power
@@ -309,7 +309,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
       <div style={{ border: `1px solid ${SEAM}` }}>
         {roster.map((r, i) => (
           <FactionRow key={i} settlement={settlement} r={r} i={i} last={i === roster.length - 1} powerGold={powerGold}
-            isExp={expandedFaction === i} onToggle={() => setExpandedFaction(expandedFaction === i ? null : i)} rowRef={i === focusIndex ? focusedRowRef : null} onJumpToPower={jumpToPower} shownOnTab={shownOnTab} reader={reader} />
+            isExp={expandedFaction === i} onToggle={() => setExpandedFaction(expandedFaction === i ? null : i)} rowRef={i === focusIndex ? focusedRowRef : null} onJumpToPower={jumpToPower} shownOnTab={shownOnTab} reader={reader} faceRecord={faceRecord} />
         ))}
       </div>
     </Section>
@@ -317,7 +317,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
 }
 
 /** One roster row, extracted verbatim from TheFactions (BUILD-W2-SEARCH U2, no behaviour change) so the dossier search mounts a faction through its own row; TheFactions keeps the expanded index and the focus ref. */
-export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [], reader = false }) {
+export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [], reader = false, faceRecord = settlement }) {
   const mobile = useIsMobile();
   const c = FACTION_COLORS[i % FACTION_COLORS.length];
   const f = r.faction || {};
@@ -327,7 +327,7 @@ export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, ro
   const memberCount = members.length;
   const ranked = members.map((npc) => ({ npc, rank: rankIn(npc, r.name) })).filter((x) => x.rank).slice(0, 3);
   // COHERENCE-POWERS item 3: a power a stress brings that by its nature has no single voice says so in its one declared line
-  const leaderless = memberCount === 0 ? leaderlessLineOf(settlement, r.name) : '';
+  const leaderless = memberCount === 0 ? leaderlessLineOf(faceRecord, r.name) : ''; // FIGURES 12: in the player view the veiled record (PowerTab)
   // The crisis note as the dossier prints it (powerStrata.js :: crisisNoteFor), less any sentence the tab prints in another
   // block (X-50, BOILERPLATE ONCE: the legitimacy panel's fracture line has one home; the search mount passes none).
   const crisisNote = withoutShownSentences(crisisNoteFor(settlement, f), shownOnTab);
@@ -494,7 +494,7 @@ function seatListTitle(powers) {
  *
  * @param {{ settlement:any, powerStructure:any, expandedFaction:number|null, setExpandedFaction:(i:number|null)=>void, focusIndex:number, focusedRowRef:any, showCoupChip?: boolean, shownOnTab?: ReadonlyArray<string> }} props
  */
-export function PowerStrata({ settlement, powerStructure, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, showCoupChip = true, shownOnTab = [], reader = false }) {
+export function PowerStrata({ settlement, powerStructure, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, showCoupChip = true, shownOnTab = [], reader = false, faceRecord = settlement }) {
   const { powers, roster } = derivePowerStrata(settlement);
   const groups = groupRelationships(powerStructure?.factionRelationships);
   const factionSupport = deriveFactionSupport(settlement);
@@ -508,7 +508,7 @@ export function PowerStrata({ settlement, powerStructure, expandedFaction, setEx
         expandedFaction={expandedFaction}
         setExpandedFaction={setExpandedFaction}
         focusIndex={focusIndex}
-        focusedRowRef={focusedRowRef} shownOnTab={shownOnTab} reader={reader}
+        focusedRowRef={focusedRowRef} shownOnTab={shownOnTab} reader={reader} faceRecord={faceRecord}
       />
       <TheWeb groups={groups} conflicts={powerStructure?.conflicts} />
     </>

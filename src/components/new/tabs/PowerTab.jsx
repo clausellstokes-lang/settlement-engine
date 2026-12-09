@@ -9,7 +9,7 @@ import { FACTION_COLORS } from '../tabConstants';
 import { useStore } from '../../../store/index.js';
 import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
-import { PowerStrata } from './power/PowerStrata.jsx'; // X-50: one line, so no cited line moves
+import { PowerStrata } from './power/PowerStrata.jsx'; import { publicVeiledRecordOf } from '../../../domain/display/publicSafe.js'; // X-50: one line, so no cited line moves
 import { rulingChainOf } from '../../../domain/dossier/powerStrata.js';
 import { governingModifierWordsOf } from '../../../domain/display/governingModifierWords.js'; import { isVeiledPower } from '../../../domain/people/cardVeil.js'; import { governingFactionOf } from '../../../domain/rulingPower.js'; // AR-4m
 // THE POWER DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
@@ -401,7 +401,7 @@ export function PowerTab({ powerStructure:r, settlement:s, narrativeNote, public
         setExpandedFaction={setExpandedFaction}
         focusIndex={focusIndex}
         focusedRowRef={focusedRowRef}
-        showCoupChip={!coupRiskSpoken} shownOnTab={[]} reader={publicDossier || playerView}
+        showCoupChip={!coupRiskSpoken} shownOnTab={[]} reader={publicDossier || playerView} faceRecord={playerView ? publicVeiledRecordOf(s) ?? s : s} /* FIGURES 12: the player view's face readers read the veiled record */
       />
 
       {/* ── RULING STRUCTURE (DS-POW-5) ──────────────────────────────────────

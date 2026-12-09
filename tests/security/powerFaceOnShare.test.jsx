@@ -16,6 +16,9 @@
  * (V), THE VOICES (FIGURES 11): in the owner's dossier with the player view on, the voices are handed the record the page reads
  *     (`OutputContainer :: voicesAudience`, a reader's audience); the player view's pages and said lines are the same with every
  *     owner-only key stripped from the record the voices read, and the player view says no line.
+ * (V), THE PAGE (FIGURES 12): in the owner's dossier with the player view on, every tab the player view mounts prints the same page
+ *     with every owner-only key stripped from the record the page reads (the voices handed that record, as the dossier hands
+ *     them); so what a tab prints for a record is what it prints for that record veiled.
  * The records: births of the six sizes under each stress of the faces table, as their owner edits them
  * (`tests/helpers/dmEditedRecords.js`).
  */
@@ -37,6 +40,19 @@ import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
 import RelationshipsTab from '../../src/components/new/tabs/RelationshipsTab.jsx';
 import HistoryTab from '../../src/components/new/tabs/HistoryTab.jsx';
 import TraditionsTab from '../../src/components/new/tabs/TraditionsTab.jsx';
+import OverviewTab from '../../src/components/new/tabs/OverviewTab.jsx';
+import SubstrateTab from '../../src/components/new/tabs/SubstrateTab.jsx';
+import PlotHooksTab from '../../src/components/new/tabs/PlotHooksTab.jsx';
+import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
+import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
+import ResourcesTab from '../../src/components/new/tabs/ResourcesTab.jsx';
+import DefenseTab from '../../src/components/new/tabs/DefenseTab.jsx';
+import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
+import ViabilityTab from '../../src/components/new/tabs/ViabilityTab.jsx';
+import DailyLifeTab from '../../src/components/new/tabs/DailyLifeTab.jsx';
+import RumorsTab from '../../src/components/new/tabs/RumorsTab.jsx';
+import WarTab from '../../src/components/new/tabs/WarTab.jsx';
+import FaithTab from '../../src/components/new/tabs/FaithTab.jsx';
 import { dmEditedRecords } from '../helpers/dmEditedRecords.js';
 
 const powersOf = (rec) => (Array.isArray(rec?.powerStructure?.factions) ? rec.powerStructure.factions : []);
@@ -218,4 +234,60 @@ describe('(V) widened: the player view\'s voices', () => {
     expect(pages).toBe(RECORDS.length * Object.keys(VOICE_TABS).length);
     expect({ said, count: bad.length, first: bad.slice(0, 10) }).toEqual({ said: 0, count: 0, first: [] });
   }, 1800000);
+});
+
+/** Every tab the owner's dossier mounts with the player view on (`OutputContainer :: renderTab`), as it mounts them there. */
+const PLAYER_VIEW_TABS = Object.freeze({
+  overview: (s) => <OverviewTab settlement={s} narrativeNote={null} publicDossier={false} playerView />,
+  substrate: (s) => <SubstrateTab settlement={s} reader />,
+  plot_hooks: (s) => <PlotHooksTab settlement={s} publicDossier={false} playerView />,
+  institutions: (s) => <InstitutionsTab settlement={s} canAuthor={false} publicDossier={false} playerView />,
+  services: (s) => <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} publicDossier={false} playerView />,
+  economics: (s) => <EconomicsTab settlement={s} narrativeNote={null} saveId={null} publicDossier={false} playerView />,
+  resources: (s) => <ResourcesTab settlement={s} narrativeNote={null} publicDossier={false} playerView />,
+  power: (s) => <PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} publicDossier={false} playerView />,
+  defense: (s) => <DefenseTab settlement={s} narrativeNote={null} publicDossier={false} playerView />,
+  magic: (s) => <MagicTab settlement={s} publicDossier={false} playerView />,
+  viability: (s) => <ViabilityTab settlement={s} narrativeNote={null} publicDossier={false} playerView />,
+  npcs: (s) => <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} saveId={null} publicDossier={false} playerView />,
+  relationships: (s) => <RelationshipsTab settlement={s} narrativeNote={null} saveId={null} publicDossier={false} playerView />,
+  daily_life: (s) => <DailyLifeTab settlement={s} aiSettlement={null} publicDossier={false} playerView />,
+  traditions: (s) => <TraditionsTab settlement={s} saveId={null} publicDossier={false} playerView />,
+  history: (s) => <HistoryTab settlement={s} narrativeNote={null} recentEvents={[]} onReroll={null} publicDossier={false} playerView />,
+  rumors: (s) => <RumorsTab settlement={s} saveId={null} publicDossier={false} playerView />,
+  war: (s) => <WarTab settlement={s} saveId={null} publicDossier={false} playerView />,
+  faith: (s) => <FaithTab settlement={s} saveId={null} publicDossier={false} playerView />,
+});
+/** A tab of the owner's dossier with the player view on, reading `rec` (its voices handed `rec`), every fold opened: its text. */
+async function playerViewPageOf(rec, tab) {
+  let view;
+  await act(async () => { view = render(<VoicesAudience value={{ audience: 'reader', settlement: rec, customTraditions: [] }}>{PLAYER_VIEW_TABS[tab](rec)}</VoicesAudience>); });
+  const opened = new Set();
+  for (let round = 0; round < 12; round++) {
+    const closed = [...view.container.querySelectorAll('[aria-expanded="false"]')].filter((el) => !opened.has(el));
+    if (!closed.length) break;
+    for (const el of closed) { opened.add(el); await act(async () => { fireEvent.click(el); }); }
+  }
+  for (const d of view.container.querySelectorAll('details')) d.open = true;
+  const text = (view.container.textContent || '').replace(/\s+/g, ' ');
+  cleanup();
+  return text;
+}
+
+describe('(V) widened: the player view\'s pages', () => {
+  test('every tab the player view mounts prints the same page with every owner-only key stripped from the record the page reads', async () => {
+    const bad = [];
+    let pages = 0;
+    for (const { seed, s, edited } of RECORDS) for (const [rec, r] of [['birth', s], ['edited', edited]]) {
+      for (const tab of Object.keys(PLAYER_VIEW_TABS)) {
+        // both sides fresh copies, so that a page's reading of the record handed in cannot move one side alone
+        const a = await playerViewPageOf(structuredClone(r), tab);
+        const b = await playerViewPageOf(without(structuredClone(r), (k) => OWNER_ONLY_KEY_RE.test(k)), tab);
+        pages += 1;
+        if (a !== b) bad.push(`${seed}:${rec} ${tab}`);
+      }
+    }
+    expect(pages).toBe(RECORDS.length * 2 * Object.keys(PLAYER_VIEW_TABS).length);
+    expect({ count: bad.length, first: bad.slice(0, 20) }).toEqual({ count: 0, first: [] });
+  }, 3600000);
 });
