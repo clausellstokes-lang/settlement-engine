@@ -370,3 +370,45 @@ TESTS ADDED OR EDITED ON THIS LANE (P41, P41b, P43, P44, P42), WITH THEIR GUARAN
 | P42: at rest the tab shows its label inside itself, tucked it is not drawn, and it covers no card of the guide | `e2e/phone-horizontal-overflow.spec.js` (added, describe "phone layout: the Surveyor tab shows its own words at 390px") | SITE-DEFECTS H | at 390x844 with touch, at rest the tab's label is shown (opacity 1) wholly inside the tab, the tab at least 44 px tall and its centre its own; with the first-open chat open the tab is not drawn and its centre is not the tab; on /about/guide the four inset corners of "Quick start" and "Power user" are each the card |
 
 SITE-DEFECTS H BUILT 3e8f222dd
+
+# SITE-DEFECTS I
+
+Tip at seating: `git rev-parse HEAD` = 481525cfe10e606b37cdf1bab1e645a86c15b345 (the local checkout stood at e96f83bc6 and was fast-forwarded to the remote tip; no other move). Branch `lane/site-defects-e-2026-12-08`. One unit, ruled by the chair: P42 amended (DEFECTS CHECK 1's word `PD AMEND`: at rest the tab lay over the compendium sections' "Back" and a made settlement's "Back"). The guarantee: at rest on a phone the Surveyor's tab meets no control on any page a person can reach; a page's own Back takes its own tap.
+
+## UNIT 1, THE MEASURE (2026-12-09T03:45Z, by execution)
+
+Instrument: `npx vite build --mode e2e` of the tip 481525cfe (from `git archive` into the scratchpad), served by `vite preview --mode e2e`; Chromium, `isMobile` + `hasTouch`, device scale 1; the e2e suite's mock session (role admin; no real account). The tool: `tools/sd-free-map.cjs` with `tools/pd-lib.cjs` (DEFECTS CHECK 1's helper from `lane/defects-check-2026-12-09`, copied unchanged), digest `tools/sd-free-map-digest.cjs`. A control is DEFECTS CHECK 1's selector (every visible link, button, input, select, textarea, summary, ARIA button, link, tab, checkbox, switch, menuitem and focusable element in the viewport), the tab's own excepted; "meets" is any overlap of area above 0 between whole boxes. Every page at rest with the page at its top.
+
+THE PAGES, 70 at each of 390x844, 430x932 and 360x640 (210 readings, 0 page errors):
+- the 28 routes and `/` (DEFECTS CHECK 1's `paths.json`, copied as `out/sd-i-paths.json`);
+- the compendium's 11 section pages, each reached by a tap on its link in /compendium;
+- 15 compendium ENTRY pages, one of each family of the 289 `/compendium/<id>` pages in the sitemap (`out/sd-i-paths-subpages.json`, opened by address, as a link is followed), and `/compendium/search`;
+- the gallery's sub-pages: the hubs `/gallery/at-war`, `/gallery/most-alive`, `/gallery/terrain/forest`, `/gallery/tier/town`, and an entry `/gallery/<slug>` (in a local build the gallery has no entries: it reads only the hosted database, so the entry page draws its "not available" state, with its Back; an entry WITH a dossier could not be opened here);
+- a made settlement (/create, the generate press, the dossier up) and each of its four group tabs (Summary, Systems, World, Notes);
+- a saved settlement opened from the Library (saved by "Save to Library", /settlements, its name tapped, "Back to list" drawn) and each of its four group tabs.
+The dossier's group tabs do not change the top of the page: above y 188 every reading under every tab is the same. The inner strips' tabs (Overview, Foundations, Plot Hooks, Crisis) were not pressed (the tool's press by role timed out); they lie below y 238 and change the strip, not the top. The account's tickets and messages ("Back to tickets", "Back to messages") draw only with data a local build does not have; the map's interior ("Back to map") and the gallery's campaign and map viewers were not reached. Said as not read.
+
+WHAT THE TAB MEETS AT REST (116.5 by 44 at (0, 96) at every size): 120 readings meet it, every one a page's own Back, nothing else (`out/sd-i-census-digest.txt`):
+
+| the page's Back | pages | 390x844 | 430x932 | 360x640 |
+|---|---|---|---|---|
+| "Back" of the compendium | 11 sections and every entry page (25 of 25 read per size) | 28,93.2,45.5,44 | 28,99.4,45.5,44 | 28,88.4,45.5,44 |
+| "Back to gallery" | 4 hubs; the entry page | 28,89.2,104.3,44; 32,93.2,112.3,44 | 28,95.4; 32,99.4 | 28,84.4; 32,88.4 |
+| "Back" of a made settlement (the dossier's toolbar) | 5 (the dossier and its 4 group tabs) | 28,85.2,53.5,44 | 28,91.4,53.5,44 | 28,80.4,53.5,44 |
+| "Back to list" of a saved settlement | 5 (the same) | 27,86.2,81.9,44 | 27,92.4,81.9,44 | 27,81.4,81.9,44 |
+
+Beyond DEFECTS CHECK 1's 11 section pages and the made settlement: every compendium ENTRY page (289), the gallery's hubs and its entry page, and a saved settlement put a Back under the tab too. No header, bar or floating control meets it.
+
+THE MAP OF FREE PLACES along the tab's own edge (the left edge; a box 116.5 by 44 at x 0, its top stepped by 0.5 px from 0 to the screen's foot; free where it meets no control on ANY of the 70 pages):
+
+| size | free tops |
+|---|---|
+| 390x844 | NONE |
+| 430x932 | 44 to 47 |
+| 360x640 | NONE |
+
+The nearest miss is top 44, flush under the header (whose controls end at 44): at 390x844 it meets only the made settlement's "Back" (by 2.8 px of its top) and "Back to list" (1.8 px); at 360x640 those by 7.6 and 6.6 px and "Back to gallery" by 3.6 px. Every top from 46 down to the bar meets a control on four or more kinds of page (the compendium's sub-pages, the gallery's, the dossier's, /screen, /compendium, /gallery; `out/sd-i-near-free.txt`). The RIGHT edge, read the same way: NONE at 390x844 and 360x640, 44 to 47 at 430x932.
+
+READING: no one place on the tab's edge is free on every page at the three sizes. UNIT 2 STOPS at its step (2): the map and the two smallest choices as pictures, nothing built.
+
+STATE: UNIT 1 MEASURED (this section's commit). Next: the two choices as pictures.

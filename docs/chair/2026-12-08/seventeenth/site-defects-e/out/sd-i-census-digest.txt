@@ -1,0 +1,147 @@
+ERROR undefined a made settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Crisis" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Crisis" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a made settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Overview" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Crisis" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Foundations" locator.click: Timeout 5000ms exceeded.
+ERROR undefined a saved settlement > tab "Plot Hooks" locator.click: Timeout 5000ms exceeded.
+== 390x844: 70 page readings
+  MEETS /compendium/tiers: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/economy: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/powers: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/institutions: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/magic-and-religion: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/stress: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/calamity: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/neighbours: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/operations: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/living-world: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/a-z: button "Back" 28,93.2,45.5,44
+  MEETS a made settlement: button "Back" 28,85.2,53.5,44
+  MEETS a made settlement > tab "Summary": button "Back" 28,85.2,53.5,44
+  MEETS a made settlement > tab "Systems": button "Back" 28,85.2,53.5,44
+  MEETS a made settlement > tab "World": button "Back" 28,85.2,53.5,44
+  MEETS a made settlement > tab "Notes": button "Back" 28,85.2,53.5,44
+  MEETS a saved settlement opened from the Library: button "Back to list" 27,86.2,81.9,44
+  MEETS a saved settlement > tab "Summary": button "Back to list" 27,86.2,81.9,44
+  MEETS a saved settlement > tab "Systems": button "Back to list" 27,86.2,81.9,44
+  MEETS a saved settlement > tab "World": button "Back to list" 27,86.2,81.9,44
+  MEETS a saved settlement > tab "Notes": button "Back to list" 27,86.2,81.9,44
+  MEETS /compendium/tier-thorp: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/route-road: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/threat-safe-heartland: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/econ-prosperity-tiers: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/arch-merchant-republic: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/arcane-magic-as-economic-buffer: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/living-advance-time: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/system-doctrine: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/stress-famine: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/rel-trade-partner: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/xset-npc-contacts: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/ladder-prosperity: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/op-applyevent: button "Back" 28,93.2,45.5,44
+  MEETS /compendium/calamity-flood: button "Back" 28,93.2,45.5,44
+  MEETS /gallery/at-war: button "Back to gallery" 28,89.2,104.3,44
+  MEETS /gallery/most-alive: button "Back to gallery" 28,89.2,104.3,44
+  MEETS /gallery/terrain/forest: button "Back to gallery" 28,89.2,104.3,44
+  MEETS /gallery/tier/town: button "Back to gallery" 28,89.2,104.3,44
+  MEETS /gallery/no-such-entry: button "Back to gallery" 32,93.2,112.3,44
+  FREE TOPS (box 116.5x44 at x 0, viewport height 844): NONE
+== 430x932: 70 page readings
+  MEETS /compendium/tiers: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/economy: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/powers: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/institutions: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/magic-and-religion: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/stress: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/calamity: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/neighbours: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/operations: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/living-world: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/a-z: button "Back" 28,99.4,45.5,44
+  MEETS a made settlement: button "Back" 28,91.4,53.5,44
+  MEETS a made settlement > tab "Summary": button "Back" 28,91.4,53.5,44
+  MEETS a made settlement > tab "Systems": button "Back" 28,91.4,53.5,44
+  MEETS a made settlement > tab "World": button "Back" 28,91.4,53.5,44
+  MEETS a made settlement > tab "Notes": button "Back" 28,91.4,53.5,44
+  MEETS a saved settlement opened from the Library: button "Back to list" 27,92.4,81.9,44
+  MEETS a saved settlement > tab "Summary": button "Back to list" 27,92.4,81.9,44
+  MEETS a saved settlement > tab "Systems": button "Back to list" 27,92.4,81.9,44
+  MEETS a saved settlement > tab "World": button "Back to list" 27,92.4,81.9,44
+  MEETS a saved settlement > tab "Notes": button "Back to list" 27,92.4,81.9,44
+  MEETS /compendium/tier-thorp: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/route-road: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/threat-safe-heartland: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/econ-prosperity-tiers: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/arch-merchant-republic: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/arcane-magic-as-economic-buffer: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/living-advance-time: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/system-doctrine: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/stress-famine: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/rel-trade-partner: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/xset-npc-contacts: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/ladder-prosperity: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/op-applyevent: button "Back" 28,99.4,45.5,44
+  MEETS /compendium/calamity-flood: button "Back" 28,99.4,45.5,44
+  MEETS /gallery/at-war: button "Back to gallery" 28,95.4,104.3,44
+  MEETS /gallery/most-alive: button "Back to gallery" 28,95.4,104.3,44
+  MEETS /gallery/terrain/forest: button "Back to gallery" 28,95.4,104.3,44
+  MEETS /gallery/tier/town: button "Back to gallery" 28,95.4,104.3,44
+  MEETS /gallery/no-such-entry: button "Back to gallery" 32,99.4,112.3,44
+  FREE TOPS (box 116.5x44 at x 0, viewport height 932): 44 to 47
+== 360x640: 70 page readings
+  MEETS /compendium/tiers: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/economy: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/powers: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/institutions: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/magic-and-religion: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/stress: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/calamity: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/neighbours: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/operations: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/living-world: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/a-z: button "Back" 28,88.4,45.5,44
+  MEETS a made settlement: button "Back" 28,80.4,53.5,44
+  MEETS a made settlement > tab "Summary": button "Back" 28,80.4,53.5,44
+  MEETS a made settlement > tab "Systems": button "Back" 28,80.4,53.5,44
+  MEETS a made settlement > tab "World": button "Back" 28,80.4,53.5,44
+  MEETS a made settlement > tab "Notes": button "Back" 28,80.4,53.5,44
+  MEETS a saved settlement opened from the Library: button "Back to list" 27,81.4,81.9,44
+  MEETS a saved settlement > tab "Summary": button "Back to list" 27,81.4,81.9,44
+  MEETS a saved settlement > tab "Systems": button "Back to list" 27,81.4,81.9,44
+  MEETS a saved settlement > tab "World": button "Back to list" 27,81.4,81.9,44
+  MEETS a saved settlement > tab "Notes": button "Back to list" 27,81.4,81.9,44
+  MEETS /compendium/tier-thorp: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/route-road: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/threat-safe-heartland: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/econ-prosperity-tiers: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/arch-merchant-republic: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/arcane-magic-as-economic-buffer: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/living-advance-time: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/system-doctrine: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/stress-famine: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/rel-trade-partner: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/xset-npc-contacts: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/ladder-prosperity: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/op-applyevent: button "Back" 28,88.4,45.5,44
+  MEETS /compendium/calamity-flood: button "Back" 28,88.4,45.5,44
+  MEETS /gallery/at-war: button "Back to gallery" 28,84.4,104.3,44
+  MEETS /gallery/most-alive: button "Back to gallery" 28,84.4,104.3,44
+  MEETS /gallery/terrain/forest: button "Back to gallery" 28,84.4,104.3,44
+  MEETS /gallery/tier/town: button "Back to gallery" 28,84.4,104.3,44
+  MEETS /gallery/no-such-entry: button "Back to gallery" 32,88.4,112.3,44
+  FREE TOPS (box 116.5x44 at x 0, viewport height 640): NONE
