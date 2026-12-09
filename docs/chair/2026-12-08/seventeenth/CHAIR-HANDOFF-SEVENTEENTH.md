@@ -3365,3 +3365,62 @@ otherwise.
     is whole; SITE-PAGE PRICING 9 and the sign-in family's close after the ground joins; a reader for GALLERY 6's two
     arms; the ten seating prompts of 00:39 to 00:44 UTC are recovered whole into the private messages folder (ten of
     ten).
+- **T-56 THE OWNER TAKES THE NEW COLOUR BACK: THE PAPER KEEPS ITS ORIGINAL COLOUR, THE MARGINS CORRECTED; THE COLOUR
+  LANE IS WITHDRAWN AND NOT JOINED; FIVE READERS' WORDS RULED (THE FIGURES UNIT'S AMEND SEATED BY ITS GUARANTEE; THE
+  GUIDE'S HOVER AND A STANDING GUARD; THE GROUND'S THREE GUARD AMENDS; THE ENGINE CLAUSE'S WORDING; THE PHONE REPAIRS'
+  FIRST THREE ROWS STAND); TWO SEATS SEATED (written 02:26 UTC on 2026-12-09).**
+  - 1. THE OWNER'S WORD, typed on 2026-12-09 after he had been sent New password three ways and the new colour on six
+    real pages: "I take it back. I like the lighter color for the paper you had originally as long as the margins are
+    corrected". THE CHAIR'S READING, said to him: THE PAPER KEEPS ITS ORIGINAL COLOUR; his pick of #EADDBA (T-53) is
+    withdrawn; "the margins corrected" is the paper ending with its page, his own order about New password. HE DID NOT
+    CHOOSE between the built foot and the one-line foot: THE BUILT FOOT STANDS unless he says "right" (the chair
+    recommended the built one: it is the foot the long pages he accepted already have). NO SEAT AND NO CHAIR PITCHES
+    THE TAN AGAIN.
+  - 2. DONE ON HIS WORD. PAPER TONE 1 was interrupted and told to stop its proofs, write STATE and close `STOP:
+    WITHDRAWN BY THE OWNER`. `lane/site-paper-tone-2026-12-09` IS KEPT AS THE RECORD OF WHAT HE SAW AND IS NOT JOINED
+    (nothing reverted, nothing deleted). VOID WITH IT: the Roadmap chip's darkening (f34a9fa16), the three ink
+    re-sets, the gold outline's question, every lane's resume line about the new paper (Pricing's; Create's first
+    screen's (C)), the seat that was to read each page lane's inks on it, and the ground lane's taking the colour in.
+    SITE-GROUND 10 and PAPER COST 1 are told.
+  - 3. FIGURES CHECK 13's whole word on unit 7d (i): `FC AMEND`. D1, D3 and D4 STAND and D5 is TRUE (D1: 0 of 432
+    dependences on the typed name at the tip, 409 at the base); D2 does not stand (T-55's sixth point). RULED, the
+    reader's words taken as the guarantee: AN IDENTIFIER THE RECORD ONCE GAVE TO AN ADDED THING IS NEVER GIVEN TO
+    ANOTHER THING, ACROSS AN UNDO, A REVERT OR A REMOVAL. THE FORM RULED: made from the creating act's own identity,
+    not from a count, with no part of a typed name; NOTHING NEW STORED (a stored counter would be a persisted shape,
+    which is the owner's); the power row stays excepted; 7d (ii) stays withdrawn. FIGURES 14 is seated on the
+    guarantee: two arms red first (the record across an undo, a revert and a removal; the served copies). The reader's
+    note is taken as a rule: A UNIT THAT MINTS IDENTIFIERS HAS AN ARM ON THE UNDO ROAD.
+  - 4. AMENDS CHECK 1, part B (the Guide's eight reference rows): `AC AMEND`, narrow. The cure WORKS in a browser on
+    three trees (96 of 96 hit points; 16 of 16 real clicks; the spoken names as before the rebuild; at rest 0 px and
+    2,412 words equal). B-1, THE HOVER: the tip darkens the label and the line, where the lane before the cure kept
+    the line's ink and today's page changes neither; the builder's sentence "as the row did before the rebuild" was
+    not true. RULED: the line keeps its ink on hover, as on the lane before the cure; the sentence corrected; a row
+    for the owner's veto (today no ink changes on hover; rebuilt, the label's does). B-2: "a press anywhere on the
+    row" was held by a one-off probe only. RULED: A STANDING BROWSER GUARD, which must also go red under the reader's
+    plant that the unit arm cannot see (the test environment has no layout). SITE-PAGE GUIDE 6 is seated.
+  - 5. PAGE CHECK GROUND on the wash's paint-order cure (ebb3d3b30): `PC AMEND` on its GUARDS; the product stands
+    (what a visitor can reach: 22 page-widths, 123 states, 0 differences base beside tip; nothing else moved; the
+    bounds hold). THREE CURES AS GUARANTEES, sent to the ground lane as its unit 5: (A1) a fixed layer mounted inside
+    the wrapper paints as on an unwashed page, and an e2e case reds when it does not; (A2) an authored position on
+    main's direct child never loses in silence in any state the page can reach; (A3) the proof tool names any stacking
+    context on main's direct child, by any trigger. THE GROUND JOINS ONCE: JOINER 15 does not merge ebb3d3b30 alone;
+    the lane joins with the cure, these guards, the size's mechanism and the cost's cure. The reader agrees with
+    T-52's rule and adds, taken: state the rule's resolution; read paired differences when the runs are turn about;
+    apply it to every row. Its figures for the paper drawn against not drawn are sent to PAPER COST 1.
+  - 6. ENGINE CHECK 6's first word (the other-account clause): the clause's second half (nothing applied to or written
+    into the first account's save, no call names it) STANDS on every road it ran, by a wider double than the
+    builder's; its first half is true only of edits staged after the eviction: `EC AMEND`, a wording of the guarantee,
+    no code. HELD until the reader's whole word; then one successor of the engine lane re-words the clause and pins
+    what the reader read. Nothing is built beyond that (the owner's rule on hardening).
+  - 7. DEFECTS CHECK 1's first three rows: P41 `PD STANDS` at three phone sizes (every chat control clear of the bar,
+    where the base's send was refused a real tap); P41b and P43 `PD STANDS UNDER A SIMULATED KEYBOARD`. Its note for
+    the owner's look on a real phone: a pinch zoom shrinks the same viewport the keyboard does, and the sheet follows
+    it as the log already did at the base. The words on P44 and P42 are to come.
+  - 8. SITE-PAGE CREATE G pushed 8b0e556c2: section (a), the Character card, on the sheet; its arm red at the base (2
+    of 15) and green at the tip; one row of the owner's veto table moves (a tick is dropped from the label "Random").
+  - 9. SEATED: FIGURES 14 on `lane/figures-2026-12-05` at 73287b047d; SITE-PAGE GUIDE 6 on
+    `lane/site-page-guide-2026-12-08` at 8452b906b1. READ FIRST, THEN SEAT was kept for both.
+  - 10. OWED: as T-55's last point, less the colour. And: JOINER 15 holds (the Gallery, the Guide and the ground each
+    wait on an amend; the doors wait on the reader's part C); a successor of the ground lane if unit 5 does not fit
+    SITE-GROUND 10; the engine lane's wording successor; the owner's two sign-in questions and his word on the foot
+    ("right" changes one value in one place).

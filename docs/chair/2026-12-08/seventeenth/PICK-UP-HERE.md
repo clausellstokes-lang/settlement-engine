@@ -325,6 +325,9 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-GROUND 10 (T-55) | session_019yED1PZJsRfkXVKB7mU1Lt, `lane/site-ground-2026-12-08` from 8d7962f307: the proofs not run on the built tree ((a), (b), (d), (e), (f), (g) by ten runs, (h), the paper following its content without script); the pictures still owed (four pages at a desk; the phone two ways); the other lanes' pages measured |
 | SITE-PAGE GALLERY 6 (T-55) | session_019yED1NLLFBeUo5QyDf7sj3, `lane/site-page-gallery-2026-12-08` from 7e20b85e5d: the reader's rows 2.1 and 2.2 (two arms made able to go red); no product file |
 | closed in T-55 | SITE-GROUND 9 `STOP unit 2b proofs` 8d7962f30 (built 23d9bf3f3, 1a018761d; pictures a72590998); SITE-PAGE SIGNIN 8 `STOP (3), waits for the ground` d19051166 (cure 910e3fcc9); SITE-PAGE CREATE FIRST 5 `STOP (5)` 51b98ff90; SITE-PAGE PRICING 8 `STOP unit 3` 8e7e6dc1f (the sentence off at 5b3caa7e4); ENGINE-CURE 13 `BUILT` ad7ae5ccc (tip a3d74682b) |
+| FIGURES 14 (T-56) | session_019yED1SUQH3jb1fLKtWMcUV, `lane/figures-2026-12-05` from 73287b047d: the reader's amend of unit 7d (i) (an identifier once given is never given again), measure first, two arms red first |
+| SITE-PAGE GUIDE 6 (T-56) | session_019yED1Nyyfkf2EvWsHT7yHR, `lane/site-page-guide-2026-12-08` from 8452b906b1: the hover as before the cure; a standing browser guard for the row's press |
+| closed in T-56 | PAPER TONE 1 told to close `STOP: WITHDRAWN BY THE OWNER` (`lane/site-paper-tone-2026-12-09` is kept as a record and is NOT JOINED) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -623,6 +626,13 @@ the owner's deploy order.
    missing). THE CHAIR'S CAPTIONS NAMED TWO WAVES WRONGLY (the landing is wave 9, Pricing wave 5); corrected to him at
    once. FOR HIS SIGNING AT THE FINAL TREE, added: the phone census's rows moved by the badge family (the liveness
    floor read 1,999 against 2,000), and the join's standing reds of T-55's tenth point.
+
+25. HIS WORD OF 2026-12-09 (T-56): THE PAPER KEEPS ITS ORIGINAL COLOUR; THE MARGINS CORRECTED. The tan and its step
+   lighter are WITHDRAWN and are not pitched again; the Roadmap chip's darkening and the gold outline's question go
+   with them. STILL HIS TO SAY: "right" for the one-line foot (the built foot stands otherwise); the phone, when it is
+   pictured two ways; a look in his own Safari at the paper's new foot (proved in Chromium only). HIS TWO SIGN-IN
+   QUESTIONS OF ITEM 23 STAND, put to him again on 2026-12-09 with the chair's yes to both. COMING TO HIM: the Guide's
+   row on hover (today no ink changes; rebuilt, the label's does), in words.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
