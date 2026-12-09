@@ -1,0 +1,126 @@
+{
+ "confirm-email 1440 rest": {
+  "screen": 900,
+  "visible": [
+   41,
+   849
+  ],
+  "doc": 1021,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 147,
+    "bottom": 171,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "button \"Go to sign in\"",
+    "top": 339,
+    "bottom": 383,
+    "height": 44,
+    "whole": true
+   }
+  ]
+ },
+ "confirm-email 1440 refusal": {
+  "screen": 900,
+  "visible": [
+   41,
+   849
+  ],
+  "doc": 1021,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 147,
+    "bottom": 171,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "button \"Go to sign in\"",
+    "top": 339,
+    "bottom": 383,
+    "height": 44,
+    "whole": true
+   }
+  ]
+ },
+ "confirm-email 390 rest": {
+  "screen": 844,
+  "visible": [
+   23,
+   799
+  ],
+  "doc": 1125,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 97,
+    "bottom": 121,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "button \"Go to sign in\"",
+    "top": 289,
+    "bottom": 333,
+    "height": 44,
+    "whole": true
+   }
+  ]
+ },
+ "confirm-email 390 refusal": {
+  "screen": 844,
+  "visible": [
+   23,
+   799
+  ],
+  "doc": 1125,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 97,
+    "bottom": 121,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "button \"Go to sign in\"",
+    "top": 289,
+    "bottom": 333,
+    "height": 44,
+    "whole": true
+   }
+  ]
+ }
+}

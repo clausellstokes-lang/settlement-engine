@@ -849,15 +849,56 @@ lane's tip. THE ONE CAUSE of every rise: the page now reaches `sheetControls.jsx
 | /reset-password | 6 | 7 | 0 | 0 | + ClerkNote's rubric (SIGNIN 5) |
 | /set-new-password | 5 | 6 | 0 | 0 | + ClerkNote's rubric (SIGNIN 5) |
 | /verify-email | 5 | 3 | 0 | 0 | + ClerkNote's rubric, - `authUI.jsx`'s three (it no longer imports authUI) (SIGNIN 6) |
-| /confirm-email | 5 | 5 | 0 | 0 | not yet rebuilt |
+| /confirm-email | 5 | 3 | 0 | 0 | + ClerkNote's rubric, - `authUI.jsx`'s three (it no longer imports authUI) (SIGNIN 6) |
 
-## RESUME PLAN (SITE-PAGE SIGNIN 6, after Verify)
+### (2) CONFIRMED (`/confirm-email`), the fifth of five
 
-Built by this seat: Verify (its code commit and its pictures' commit, named in the chair's report). LEFT, in order:
-Confirmed (`ConfirmEmailPage.jsx`): as Verify (SignInSheet with the phase's title, sheetControls directly, a ground row, the
-guard red first: its arm is drafted in the seat's scratch as Verify's twin over the phases confirming, confirmed, failed;
-its "closeNote" line (12 px today) takes the grammar's help line `sg-help-line`, 14 px, inside the form); then the modal, then
-the close, as SIGNIN 5's resume plan after Reset says. Setup as there; the tools know `verify-email` and `confirm-email`.
+BUILT (layout only; no word, no `name`, no `autocomplete`, no order, no press changed): `ConfirmEmailPage.jsx` takes
+SignInSheet in AuthPageShell's place, its title by the phase exactly as before ("Email confirmed" once confirmed, else
+"Verify your email"; `setViewStateTitle` untouched); from `sheetControls.jsx` directly: Alert to SheetAlert, the gold "Close
+this tab" to SheetButton, the ghost "Go to sign in" to SheetButton's ghost; its column `sg-signin-form` (the centring goes);
+the "Confirming…" line `sg-signin-prose` (its `role="status"` and `aria-live` kept); the note under the close button ("If
+this tab does not close, you can close it yourself.", 12 px muted today) the grammar's help line `sg-help-line` (14 px, the
+secondary ink; inside the form its margin is the form's gap: `signinSheet.css` already says so), so no text under the
+floor. The ground: `'confirm-email': { wash: 'signin', width: 'reading' }` (no painting row: the wash veils the default
+ground, as New password's). No stylesheet changed.
+THE GUARD, RED FIRST (`signinSheet.test.jsx`, one describe of two arms): at `897eb7f56` (this test in place, the product as it
+stood) 2 failed, 12 passed (the confirming phase alone named 7 breaches, `span: inline size 17px` the first); on this commit
+14 passed. The first arm holds the root, the reading sheet AND THE PHASE'S h1 in all three phases (confirming and failed
+"Verify your email", confirmed "Email confirmed"); the second reads the plate in all three, each anchored by its own line
+(the confirmed phase by its help line); the store's auth state restored after.
+THE FIRST SCREEN: the configured and the e2e builds both open in the "failed" phase (anon, not loading; the e2e reference
+read the same and is not kept): reference `part0/firstScreen-base-confirm-email.json`, today 2 controls whole in each of 4
+cells (8); rebuilt `check` HOLDS 8 of 8, exit 0; `--plant` (the rule this seat added for a page with no closing line)
+FAILS (4; 4 held), exit 1. "Go to sign in" 339 to 383 today, 279 to 323 rebuilt (1440, of 849); 325 to 369 rebuilt (390,
+of 799).
+BY RULING (B): THE "CONFIRMING" AND "CONFIRMED" PHASES (the latter with "Close this tab" and its note) WERE NOT MEASURED IN A
+BROWSER (the sign-in service still answering, or a real confirmation link; no tool reaches them, no real account used);
+rendered in the guard on the sheet's drawing.
+THE FIELD TABLE: `EQUAL (1354 lines)`, exit 0. THE PROOF TOOL (the Verify tip `906031090`'s build beside this commit's):
+`signin`, `signin-next`, `register`, `reset-password`, `set-new-password`, `verify-email`, `auth-modal` EQUAL TO THE PIXEL at
+1440 and 390; `confirm-email` moved (rebuilt): words 27 to 27, shell 13 to 13 and 18 to 18, text +1 blank line.
+GATES BY NAME (the same 27 files): 262 passed, 1 failed: `phoneChromeFloor.census`, one line longer: `/confirm-email floored
+5 -> 3` (a fall, the same cause as Verify's; `bare` 0). Re-recorded by no seat, ruling (E).
+READER'S TABLE: `tests/design/signinSheet.test.jsx`: before, the arms through /verify-email as above; after, the same word for
+word, and added "/confirm-email stands on the grammar, each phase": in each of confirming (loading), confirmed (a signed-in
+tier) and failed (anon) its root `.sg`, the reading sheet, the h1 "Verify your email", "Email confirmed", "Verify your
+email"; each phase drawing its own line ("Confirming…", "If this tab does not close, you can close it yourself.", "We could
+not confirm this link.") and carrying no band, card, corner, shadow, gradient or inline size. (Import added:
+ConfirmEmailPage.)
+FOR THE OWNER: 13. EMAIL CONFIRMED (opened with no link: "Verify your email" and "We could not confirm this link. ...") stands
+on the same paper as Verify: no band, no box, the notice in the rubric's ink, "Go to sign in" plain and square, one column,
+every word as today, on the first screen. Once a link confirms, the heading reads "Email confirmed", the notice, the gold
+"Close this tab" and its note (now 14 px, it was 12) in the same drawing; not pictured (it needs a real link).
 
-SITE-PAGE SIGNIN STOP <(2), Confirmed>
+## RESUME PLAN (SITE-PAGE SIGNIN 6, after Confirmed)
 
+Built by this seat: Verify (`906031090`, pictures `897eb7f56`), Confirmed (its code and pictures commits, named in the chair's
+report). The five pages are rebuilt. LEFT, in order: (3) THE MODAL as ruled (SIGNIN 5's rulings: the dialog's band, width,
+close control and key guard are the dialog's frame, not this lane's; the panel inside may take the plate only with the field
+table EQUAL and the proof tool showing the frame equal to the pixel; if the form needs the band changed, a picture of the
+proposal here, named for the shared controls' lane). AuthPanel's `sheet` switch already draws the form in the sheet's twins
+(Register and Reset pass it); the modal passes none today. (4) THE CLOSE: SIGNIN 3's resume plan item 4, the start file's
+"BEFORE YOU CLOSE" and ruling (C) for each rebuilt page (SIGNIN 4's (1) for the sitting's commands). Setup as SIGNIN 5's.
+
+SITE-PAGE SIGNIN STOP <(3), the modal>

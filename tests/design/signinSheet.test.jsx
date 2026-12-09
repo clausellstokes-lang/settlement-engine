@@ -26,6 +26,7 @@ import RegisterPage from '../../src/components/auth/RegisterPage.jsx';
 import ResetPasswordPage from '../../src/components/auth/ResetPasswordPage.jsx';
 import SetNewPasswordPage from '../../src/components/auth/SetNewPasswordPage.jsx';
 import VerifyEmailPage from '../../src/components/auth/VerifyEmailPage.jsx';
+import ConfirmEmailPage from '../../src/components/auth/ConfirmEmailPage.jsx';
 import { useStore } from '../../src/store/index.js';
 
 afterEach(cleanup);
@@ -246,6 +247,52 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
       for (const [phase, auth, words] of PHASES) {
         at(auth);
         const { container, unmount } = render(<VerifyEmailPage />);
+        // Anchor: the phase drew its own line.
+        expect(container.textContent, phase).toContain(words);
+        expect(plateBreaches(container), phase).toEqual([]);
+        unmount();
+      }
+    } finally {
+      useStore.setState({ auth: saved });
+    }
+  });
+});
+
+describe('/confirm-email stands on the grammar, each phase (red before its rebuild, green after)', () => {
+  const PHASES = [
+    // [the phase, the auth state that draws it, its h1, the words that anchor it]
+    ['confirming', { loading: true, tier: 'anon', user: null }, 'Verify your email', 'Confirming…'],
+    ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed',
+      'If this tab does not close, you can close it yourself.'],
+    ['failed', { loading: false, tier: 'anon', user: null }, 'Verify your email', 'We could not confirm this link.'],
+  ];
+  const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
+
+  it("the page's root is the grammar's `.sg`, its sheet the reading sheet, the phase's title the h1", () => {
+    const saved = useStore.getState().auth;
+    try {
+      for (const [phase, auth, title] of PHASES) {
+        at(auth);
+        const { container, unmount } = render(<ConfirmEmailPage />);
+        const root = container.firstElementChild;
+        expect(root, `${phase}: the page rendered nothing`).toBeTruthy();
+        expect(root.classList.contains('sg'), `${phase}: root is <${root.tagName.toLowerCase()} class="${root.className}">`).toBe(true);
+        const sheet = root.querySelector('.sg-sheet');
+        expect(sheet && sheet.classList.contains('sg-sheet--reading'), `${phase}: no reading sheet under the root`).toBe(true);
+        expect(sheet.querySelector('h1')?.textContent, phase).toBe(title);
+        unmount();
+      }
+    } finally {
+      useStore.setState({ auth: saved });
+    }
+  });
+
+  it('the plate carries no band, card, corner, shadow, gradient or inline size: confirming, confirmed, failed', () => {
+    const saved = useStore.getState().auth;
+    try {
+      for (const [phase, auth, , words] of PHASES) {
+        at(auth);
+        const { container, unmount } = render(<ConfirmEmailPage />);
         // Anchor: the phase drew its own line.
         expect(container.textContent, phase).toContain(words);
         expect(plateBreaches(container), phase).toEqual([]);
