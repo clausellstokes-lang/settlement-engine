@@ -79,6 +79,32 @@ function SectionHeader({ label, forced, allowed, _total, isOpen, onToggle }) {
   );
 }
 
+// The panel's list and its filter, each moved verbatim out of GoodsPanel (SITE-PAGE CREATE L, commit 2a) so the one
+// search of Create's section counts a shut fold's matches by the panel's own rule; GoodsPanel uses them itself.
+export function goodsOfTier(tier) {
+  if (tier === 'all') {
+    const seen = new Set(), out = [];
+    (TIER_ORDER||[]).forEach(t => {
+      getGoodsForTier(t).forEach(g => { if (!seen.has(g.name)) { seen.add(g.name); out.push({...g,_tier:t}); } });
+    });
+    return out;
+  }
+  return getGoodsForTier(tier);
+}
+
+export function goodsMatching(goods, search) {
+  return search
+    ? goods.filter(g => g.name.toLowerCase().includes(search.toLowerCase()) || (g.desc||'').toLowerCase().includes(search.toLowerCase()) || (g.category||'').toLowerCase().includes(search.toLowerCase()))
+    : goods;
+}
+
+// How many goods the panel shows for a text, its pills at "All" (the fold's count while the section's search stands).
+export function useGoodsMatchCount(query) {
+  const tier = useStore(selectTierForGrid);
+  const goods = useMemo(() => goodsOfTier(tier), [tier]);
+  return goodsMatching(goods, query).length;
+}
+
 function GoodsPanel() {
   const tier = useStore(selectTierForGrid);
   const goodsToggles = useStore(s => s.goodsToggles);
@@ -89,16 +115,7 @@ function GoodsPanel() {
   const [search, setSearch] = useState('');
   const [filterMode, setFilterMode] = useState('all');
 
-  const goods = useMemo(() => {
-    if (tier === 'all') {
-      const seen = new Set(), out = [];
-      (TIER_ORDER||[]).forEach(t => {
-        getGoodsForTier(t).forEach(g => { if (!seen.has(g.name)) { seen.add(g.name); out.push({...g,_tier:t}); } });
-      });
-      return out;
-    }
-    return getGoodsForTier(tier);
-  }, [tier]);
+  const goods = useMemo(() => goodsOfTier(tier), [tier]);
 
   const getKey = name => {
     if (tier === 'all') {
@@ -145,9 +162,7 @@ function GoodsPanel() {
   const bulkForce   = () => bulkSetGoods('force', bulkTierData);
   const bulkExclude = () => bulkSetGoods('exclude', bulkTierData);
 
-  const filtered = search
-    ? goods.filter(g => g.name.toLowerCase().includes(search.toLowerCase()) || (g.desc||'').toLowerCase().includes(search.toLowerCase()) || (g.category||'').toLowerCase().includes(search.toLowerCase()))
-    : goods;
+  const filtered = goodsMatching(goods, search);
 
   const sortedAll = [...filtered].sort((a,b) => a.name.localeCompare(b.name));
   const sorted = filterMode==='all' ? sortedAll

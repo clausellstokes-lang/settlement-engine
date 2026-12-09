@@ -15,6 +15,27 @@ import Button from './primitives/Button.jsx';
 import { crChipStyle } from './generate/crChip.js';
 import IconButton from './primitives/IconButton.jsx';
 
+// The strip's search box as its own part (SITE-PAGE CREATE L, commit 2a): today's markup moved unchanged, so the one
+// search of Create's "Institutions, services and trade" section can stand on the section's line with the same field.
+// The strip draws it only when its caller gives `setSearch`.
+export function StripSearch({ search, setSearch, placeholder = 'Search…' }) {
+  return (
+    <div className="cr-strip-search">
+      <input
+        value={search}
+        onChange={e => setSearch(e.target.value)}
+        placeholder={placeholder}
+        aria-label={placeholder}
+      />
+      {search && (
+        <span className="cr-strip-clear">
+          <IconButton Icon={X} glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => setSearch('')} />
+        </span>
+      )}
+    </div>
+  );
+}
+
 export default function ControlsStrip({
   // Search
   search, setSearch, placeholder = 'Search…',
@@ -41,19 +62,7 @@ export default function ControlsStrip({
     <div className="cr-strip">
       {/* Search + action buttons */}
       <div className="cr-strip-row">
-        <div className="cr-strip-search">
-          <input
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            placeholder={placeholder}
-            aria-label={placeholder}
-          />
-          {search && (
-            <span className="cr-strip-clear">
-              <IconButton Icon={X} glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => setSearch('')} />
-            </span>
-          )}
-        </div>
+        {setSearch && <StripSearch search={search} setSearch={setSearch} placeholder={placeholder} />}
         <Button onClick={onForceAll} variant="secondary" style={crChipStyle(false)}>Force All</Button>
         <Button onClick={onReset} variant="secondary" style={crChipStyle(false)}>Reset</Button>
         <Button onClick={onExcludeAll} variant="secondary" style={crChipStyle(false)}>Exclude All</Button>

@@ -52,6 +52,41 @@ function ServiceCard({ svcName, def, toggled, onCycle, categoryLabel }) {
   );
 }
 
+// The panel's groups and the query half of its filter, each moved verbatim out of the panel (SITE-PAGE CREATE L, commit
+// 2a) so the one search of Create's section counts a shut fold's matches by the panel's own rule; the panel uses them
+// itself (the pill half of its filter stays where it is).
+export function instServiceMapOf(currentCatalog) {
+  const map = {};
+  Object.values(currentCatalog).forEach(cat => {
+    Object.keys(cat).forEach(instName => {
+      const svcKey = resolveServiceCatalogKey(instName);
+      // A house with an EMPTY menu (a Water source, a Sewage system) has nothing to toggle.
+      if (!svcKey || !INSTITUTION_SERVICES[svcKey] || !Object.keys(INSTITUTION_SERVICES[svcKey]).length) return;
+      if (!map[svcKey]) map[svcKey] = { catalogNames:[], services:INSTITUTION_SERVICES[svcKey] };
+      if (!map[svcKey].catalogNames.includes(instName)) map[svcKey].catalogNames.push(instName);
+    });
+  });
+  return map;
+}
+
+export function servicesMatching(instServiceMap, search) {
+  return (
+    search
+    ? Object.fromEntries(Object.entries(instServiceMap).filter(([key, {services}]) =>
+        key.toLowerCase().includes(search.toLowerCase()) ||
+        Object.entries(services).some(([n,d]) => n.toLowerCase().includes(search.toLowerCase()) || (d.desc||'').toLowerCase().includes(search.toLowerCase()))
+      ))
+    : instServiceMap
+  );
+}
+
+// How many groups the panel shows for a text, its pills at "All" (the fold's count while the section's search stands).
+export function useServicesMatchCount(query) {
+  const currentCatalog = useStore(selectCurrentCatalog);
+  const instServiceMap = useMemo(() => instServiceMapOf(currentCatalog), [currentCatalog]);
+  return Object.keys(servicesMatching(instServiceMap, query)).length;
+}
+
 export default function ServicesTogglePanel() {
   const tier = useStore(selectTierForGrid);
   const currentCatalog = useStore(selectCurrentCatalog);
@@ -62,19 +97,7 @@ export default function ServicesTogglePanel() {
   const [search, setSearch] = useState('');
   const [filterMode, setFilterMode] = useState('all');
 
-  const instServiceMap = useMemo(() => {
-    const map = {};
-    Object.values(currentCatalog).forEach(cat => {
-      Object.keys(cat).forEach(instName => {
-        const svcKey = resolveServiceCatalogKey(instName);
-        // A house with an EMPTY menu (a Water source, a Sewage system) has nothing to toggle.
-        if (!svcKey || !INSTITUTION_SERVICES[svcKey] || !Object.keys(INSTITUTION_SERVICES[svcKey]).length) return;
-        if (!map[svcKey]) map[svcKey] = { catalogNames:[], services:INSTITUTION_SERVICES[svcKey] };
-        if (!map[svcKey].catalogNames.includes(instName)) map[svcKey].catalogNames.push(instName);
-      });
-    });
-    return map;
-  }, [currentCatalog]);
+  const instServiceMap = useMemo(() => instServiceMapOf(currentCatalog), [currentCatalog]);
 
   const toggleKey = (instName, svcName) => `${instName}_service_${svcName}`;
 
@@ -136,12 +159,7 @@ export default function ServicesTogglePanel() {
   }, [instServiceMap, servicesToggles]);
 
   const filtered = Object.fromEntries(Object.entries(
-    search
-    ? Object.fromEntries(Object.entries(instServiceMap).filter(([key, {services}]) =>
-        key.toLowerCase().includes(search.toLowerCase()) ||
-        Object.entries(services).some(([n,d]) => n.toLowerCase().includes(search.toLowerCase()) || (d.desc||'').toLowerCase().includes(search.toLowerCase()))
-      ))
-    : instServiceMap
+    servicesMatching(instServiceMap, search)
   ).filter(([svcKey, {catalogNames, services}]) => {
     if (filterMode === 'all') return true;
     const catName = catalogNames[0] || svcKey;

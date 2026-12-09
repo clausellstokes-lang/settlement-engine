@@ -412,28 +412,7 @@ export default function InstitutionalGrid() {
 
   const filteredCatalog = useMemo(() => {
     const magicFiltered = filterCatalogForMagic(catalog || {}, config);
-    if (!search && filterMode === 'all') return magicFiltered;
-    const q = search.toLowerCase();
-    const result = {};
-    Object.entries(magicFiltered).forEach(([cat, insts]) => {
-      const filtered = Object.fromEntries(
-        Object.entries(insts).filter(([name, def]) => {
-          const matchSearch = !search || name.toLowerCase().includes(q) || def.desc?.toLowerCase().includes(q);
-          if (!matchSearch) return false;
-          if (filterMode === 'forced') {
-            const st = getToggleState(toggles, tier, cat, name);
-            return st.require;
-          }
-          if (filterMode === 'excluded') {
-            const st = getToggleState(toggles, tier, cat, name);
-            return st.forceExclude;
-          }
-          return true;
-        })
-      );
-      if (Object.keys(filtered).length > 0) result[cat] = filtered;
-    });
-    return result;
+    return institutionsMatching(magicFiltered, search, filterMode, toggles, tier);
     // Added `config` — filterCatalogForMagic reads magic-related fields
     // from it, so the memo must invalidate when those change. Slightly
     // over-invalidating (any config field changing busts the cache) but
@@ -523,3 +502,42 @@ export default function InstitutionalGrid() {
   );
 }
 import { forcedHouseNotesOf } from './forcedHouseNotes.js'; // FORCED-A (2), at the foot so no line above moves (proseNumerics' exact identity): the configuration's notes on a required house
+
+// The grid's filter, its memo's body moved verbatim (SITE-PAGE CREATE L, commit 2a) so the one search of Create's
+// section counts a shut fold's matches by the grid's own rule; the grid uses it itself. At the file's foot, with the
+// hook below it, so no line above moves (proseNumerics' exact identity).
+export function institutionsMatching(magicFiltered, search, filterMode, toggles, tier) {
+  if (!search && filterMode === 'all') return magicFiltered;
+  const q = search.toLowerCase();
+  const result = {};
+  Object.entries(magicFiltered).forEach(([cat, insts]) => {
+    const filtered = Object.fromEntries(
+      Object.entries(insts).filter(([name, def]) => {
+        const matchSearch = !search || name.toLowerCase().includes(q) || def.desc?.toLowerCase().includes(q);
+        if (!matchSearch) return false;
+        if (filterMode === 'forced') {
+          const st = getToggleState(toggles, tier, cat, name);
+          return st.require;
+        }
+        if (filterMode === 'excluded') {
+          const st = getToggleState(toggles, tier, cat, name);
+          return st.forceExclude;
+        }
+        return true;
+      })
+    );
+    if (Object.keys(filtered).length > 0) result[cat] = filtered;
+  });
+  return result;
+}
+
+// How many institutions the grid shows for a text, its pills at "All" (the fold's count while the section's search
+// stands).
+export function useInstitutionsMatchCount(query) {
+  const tier = useStore(selectTierForGrid);
+  const catalog = useStore(selectCurrentCatalog);
+  const toggles = useStore(s => s.institutionToggles);
+  const config = useStore(s => s.config);
+  return useMemo(() => Object.values(institutionsMatching(filterCatalogForMagic(catalog || {}, config), query, 'all', toggles, tier))
+    .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, toggles, tier]);
+}

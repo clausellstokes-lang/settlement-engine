@@ -1498,3 +1498,45 @@ commit 2 (the search whole), commit 3 (held in view), the pictures. Nothing a vi
 row, request or picture of record moved.
 
 SITE-PAGE CREATE STOP (K, after commit 1: before the search whole; the measure and the fold's driven form pushed)
+
+## SITE-PAGE CREATE L (the owner's search, from K's commit 2 on; 2026-12-09 from 05:30 UTC)
+Started on `git rev-parse HEAD` = 63b35293a9bb63b3bd0cdd3d718deca8b363d3b6 (the local branch stood at 0ff5b9aa5, behind
+origin, its tree clean; fast-forwarded to the expected tip; `npm ci`). The unit is the chair's message to this seat
+(2026-12-09 about 05:30 UTC): the owner's search only, K's commit 2 split in two (2a, 2b), then pictures, then commit 3.
+
+### COMMIT 2a, NOTHING A VISITOR SEES CHANGES (K's plan 1.a and 1.c)
+`src/components/ControlsStrip.jsx`: the search box exported as `StripSearch({ search, setSearch, placeholder })`, today's
+markup moved unchanged; the strip draws it only when its caller gives `setSearch` (all three still do, so the three
+boxes stand as today). `src/components/TradeDynamicsPanel.jsx`: `goodsOfTier(tier)` (the `goods` memo's body) and
+`goodsMatching(goods, search)` (the `filtered` expression), moved verbatim and used by GoodsPanel itself;
+`useGoodsMatchCount(query)`. `src/components/ServicesTogglePanel.jsx`: `instServiceMapOf(catalog)` (the map memo's body)
+and `servicesMatching(map, search)` (the query half of `filtered`; the pill half stays where it was), moved verbatim
+and used by the panel; `useServicesMatchCount(query)` (groups). `src/components/InstitutionalGrid.jsx`:
+`institutionsMatching(magicFiltered, search, filterMode, toggles, tier)` (the `filteredCatalog` memo's body, moved
+verbatim) and `useInstitutionsMatchCount(query)` (entries summed, pills at All), BOTH AT THE FILE'S FOOT: line 249
+(proseNumerics' pinned address) unmoved; the grid's memo calls the function. No import added to any file.
+ARM (new file `tests/components/sectionSearch.test.jsx`, "for every text of the pin, each count equals the rows today's
+own box showed in the opened fold"): the three hooks for each of the pin's nine texts (with none) equal the pin's rows
+(Institutions cards, Services groups, Trade goods): 282/265/16, guild 28/23/2, grain 8/9/0, Temple 0/3/0, zzqx 0/0/0,
+GUILD 28/23/2, harvest 2/6/0, manufactured 0/2/11, Blacksmith 2/2/0. RED at the base 63b35293a (in a detached worktree:
+"useInstitutionsMatchCount is not a function"), GREEN at the tip (1 of 1). The count check of K's plan 1.c holds for
+every text: no count differs from the rows its opened fold showed.
+PLANT: Trade's category clause taken out of `goodsMatching`: the arm red ("manufactured" trade 11 to 1); restored,
+sha256 equal (OK).
+PROOF OF NO CHANGE, UNEDITED AND GREEN at the tip: `createAdvancedCensus` (2 passed, 2 skipped: the request walks, off
+by default), `createBasicCensus` (9), `createFormFrame` (23).
+GATES by name at the tip (every test that reads a changed file, through gate-tail, each to its own file), green:
+`forcedHouseHelp` 1, `forcedHouseNotes` 4, `generateWizardFocus` 4, `layeredConfigurationPanel` 13,
+`servicesExcludeHolds` 8, `silentRefusalSurfaces` 7, `toggleGridBulkControls` 6, `tradeDynamicsGoodsSource` 6,
+`deepCraftKillList` 4, `goodsExcludeHolds` 4, `goodsToggle` 2, `joins/goods` 17, `houseDescReader.walker` 4 (the
+`.desc` readers keep their names: `d`, `g`, `def` moved with their code), `lucideTotality` 12, `rawColorLiteral` 18,
+`deadOperationRatchet` 10, `toggleSlice.servicesNormalize` 14, `createModeAsksBeforeDiscard` 4, `servicesTogglePanelKey`
+1, `wizardBackOrigin` 4, `engineGenerateBodyCap` 5; eslint on the five files clean. RED AND NOT MINE: `proseNumerics`
+1 failed at the base and at the tip, the same rows (the failure's diff md5 9b207661 at both; OutputContainer,
+AccountAutoReloadPanel, LivingWorldTab, FaithSection and others: the join's; no row in a file of mine).
+WALKERS for the new test file (base 63b35293a in a detached worktree, without the file, beside the tip): the
+negative-assertion anchor walker green at both (9 of 9); the sovereignty lighting walker's estate count 4186 at the base,
+4187 at the tip (+1, the new test file; banked 3996, the join's red, re-recorded by no one here); the kind-pools walker
+green at the tip (53 of 53). Nothing re-recorded.
+READER'S TABLE: no existing test's text edited (one test file added).
+FOR THE OWNER: nothing a visitor sees changes in this commit.
