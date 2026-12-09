@@ -599,3 +599,62 @@ the 70 pins). The ground lane's test reads a `pages` entry as no listing and pin
 re-cast of those three arms (the flow guard held as item 3a words it: `basic` and `advanced` washed only by a pages
 entry, `first` and `settlement` never), a test's guarantee, so by ruling D it is put to the chair (sent
 2026-12-09 about 00:00 UTC), not done here.
+
+### THE READER'S TABLE (every test whose text a seat of this lane edited or re-recorded; collected by search of B, C, D and the lane's commits `git log --no-merges --grep "SITE-PAGE CREATE" -- tests e2e`)
+| test | seat, commit | the guarantee BEFORE | the guarantee AFTER |
+|---|---|---|---|
+| `tests/components/createBasicCensus.test.jsx` + `.expected.json` | B, 51fed9f7b (NEW) | (no test) | GenerateWizard on the real store, mode basic, free and paid, desk and phone: every control top to bottom with its kind, spoken name, printed text, `aria-pressed`, a select's choices and starting value, an input's value, placeholder and limit, equal to the base's own (37 rows; 43 with the three customs chosen); the forge called once with the recorded request |
+| the same, re-recorded | C, e0766a9d0 (ruling i) | five selects with no programmatic name: OLD `""` x5 | NEW "Size", "Trade Route", "Terrain", "Cultural tradition", "Age"; NEW ARM "every select is named by the label it prints" (desk and phone, eight selects) |
+| the same, re-recorded | C, 308ff676a (ruling ii) | the seven marks' names: "Help: Settlement size", "Help: Trade Route", "Help: Terrain", "Help: Culture", "Help: settlement-age", "Help: Monster Threat", "Help: Magic Level" | "Help: Size", "Help: Trade Route", "Help: Terrain", "Help: Cultural tradition", "Help: Age", "Help: Regional Threat", "Help: Magic in the World?"; NEW ARM "the seven marks" (each reads "Help: " + its field's printed label) |
+| the same, re-recorded | D, 80f606535 (ruling 2) | "✓ Balanced" (name and text); "○ No. Historical mode" | "Balanced"; "No. Historical mode" (six lines each way, folded and unfolded, nothing else) |
+| `tests/components/createHeadersOnPlates.test.jsx` | B, 51fed9f7b (RE-CAST, ruling 6) | a text node of the form passes when an opaque house surface (CARD, CARD_HDR, PARCH, CARD_ALT, the parchment swatch, a filled `.sf-btn`, `.sf-readable-strip`) stands between it and the page | the same, OR it stands inside the grammar's sheet (`.sg` > `.sg-sheet`) AND `resolveViewBackground({view:'generate', wizardMode})` answers `ground: 'wash'` for that form; a sheet on the bare painting is not paper. Advanced arm unchanged (floor 60); NEW Basic arm, desk and phone (floor 40); the first-screen arm untouched |
+| `tests/components/helpPopoverName.test.jsx` + `helpPopoverName.base.json` | C, 308ff676a (NEW) | (no test) | with `name` the mark's spoken name is "Help: " + name (8 arms); without `name` the mark's markup, closed and open, on the seven topics Lbl draws and one the registry lacks, EQUAL to the base byte for byte (8 arms) |
+| `tests/design/siteGrammarSheet.test.js` | C, 4d1d4d2f2 (ARM ADDED) | (no arm for Create) | `src/styles/createForms.css` exists and breaks none of the sheet's laws (`breaches(css, '.sg')` equals []) |
+| `tests/components/createFormFrame.test.jsx` | C, 4d1d4d2f2 (NEW) | (no test) | the page's root is the grammar's (`.sg`, the sheet, the head with its h1 and deck); Character is the grammar's h2 on the sheet path (7 arms) |
+| the same, arms added + `createFormFrame.advancedDesk.base.json` | D, ed0726a80 | (none) | "basic, desk/phone: Foundations is a section of the sheet, each field on the paper"; "advanced, desk, free/premium: the panel is equal to the base" (equal to the base json, React's generated ids read as one) |
+| the same, arm added | D, 80f606535 (ruling 2) | (none) | "basic, desk/phone: no tick, no ring; the chosen chip told by its weight and aria-pressed" |
+No other test's text was edited by this lane; seat E edited and re-recorded none.
+
+### FOR THE OWNER (the last section: what he would veto, the words nobody ruled, every figure that moved)
+VETO ROWS, old beside new, each with its wave (waves 2 and 3 are the type floor and one meaning for each hue; the
+wave of each row is my reading, not a ruling):
+| row | old (today, the base) | new | wave | built? |
+|---|---|---|---|---|
+| The "?" help mark's ink on Create's paper | gold-700 #8C6F32, 4.35 to 1 | gold-800 #6A511F, 6.87 to 1 (the sample's ruling) | 3 | NOT built: the shared controls' lane's ink, named here only |
+| Basic's nine field labels | set in capitals by their style ("SIZE", "TRADE ROUTE", "MAGIC IN THE WORLD?") | the grammar's label in the words' own case ("Size", "Trade Route", "Magic in the World?"); the characters unchanged | 2 | built (C, D), found by E's proof |
+| The chosen archetype | "✓ Balanced" | "Balanced", told by its ink, weight 800 against 600 and `aria-pressed` | 3 | built (D, ruling 2), the sheet only |
+| The "no magic" answer | "○ No. Historical mode" | "No. Historical mode" | 3 | built (D, ruling 2), the sheet only |
+| Advanced at a desk | "✓ Random", "✓ " on its chosen archetype, "○ No. Historical mode" | unchanged | | Advanced's own controls are a later seat's |
+WORDS THE SAMPLE PROPOSED AND NOBODY RULED (they stand as printed today): "1 · Foundations"; "Settlement name" with
+"(optional)" lighter; "Trade route"; "Regional threat"; "Magic in the world?"; "Random (from route)"; a shorter themes
+line.
+EVERY FIGURE THAT MOVED, old beside new:
+- Page length (proof tool, px): Basic 1440 1668 > 2514, Basic 390 2282 > 3476, Advanced 1440 2354 > 2728, Advanced 390
+  2663 > 3875. Printed words: 251 > 251, 251 > 251, 349 > 349, 333 > 333 (equal).
+- The print (ground share inside main): 0.5374 > 0.0417, 0.5929 > 0.1333, 0.4617 > 0.2297, 0.6008 > 0.1988; PDF pages
+  2 > 2, 2 > 3, 2 > 2, 3 > 4.
+- Spoken names (not printed): five selects "" > their labels; seven marks "Help: Settlement size" > "Help: Size",
+  "Help: Culture" > "Help: Cultural tradition", "Help: settlement-age" > "Help: Age", "Help: Monster Threat" > "Help:
+  Regional Threat", "Help: Magic Level" > "Help: Magic in the World?" (Trade Route and Terrain unchanged).
+- Scrolling (ten runs; ms of raster a frame, worst): Basic 390 4.811 > 1.343, Advanced 1440 16.725 > 22.009, Advanced
+  390 4.652 > 1.238; Basic 1440 23.008 against /terms and /pricing's 20.571. Frames a run: Basic 390 147 > 267,
+  Advanced 1440 150 > 186, Advanced 390 186 > 309.
+- Contrast on the paper (D's table): every header, subtitle, label and help line 6.57 to 1 or more; unchanged by E.
+- The pins (70 files): D 6 | 965 | 16 (987) > E, after the join, 6 | 949 | 37 (992), the same six reds (the join's).
+
+### (e) THE PICTURES OUT: 9538b4c05 (13 files, `git rm -r pictures`, a commit of its own)
+
+### RESUME PLAN (for a successor, from this section alone; supersedes D's point 1)
+0. The tree: this section's last push. `npm ci`; the pins as C's point 0 (70 files) read 6 | 949 | 37 (992), the join's
+   six. The proof builds are not kept (scratch): `T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs;
+   node $T build --tree <a checkout at 934b5fc4d, node_modules linked> --work <pb>` and `--tree . --work <pt>`.
+1. (a) to (e) DONE. (f) THE CLOSE IS HELD by two findings put to the chair (2026-12-09 about 00:00 and 00:14 UTC):
+   (i) `tests/config/viewGrounds.test.js` red on 3 arms since 4d1d4d2f2 (whose re-cast: the chair rules; if this
+   lane's, re-cast those three arms only, old beside new in STATE, then step 7's five files by name green);
+   (ii) the scroll proof: Advanced at 1440 reading (i), Basic at 390 reading (iii), ten runs (figures above). Do what
+   the chair rules; re-run nothing he does not name (`tools/scrollPasses.mjs`, rows and sets as in (c)).
+2. Then close `SITE-PAGE CREATE BUILT <sha>` and report to the chair. Advanced's own controls are a later seat's (D's
+   point 2).
+
+SITE-PAGE CREATE STOP <create-basic and create-advanced, (8f) the close>: (a) to (e) built and pushed; the close held by
+the two findings above, waiting on the chair's ruling.
