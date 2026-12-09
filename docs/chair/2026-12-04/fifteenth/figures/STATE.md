@@ -3,6 +3,39 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 14: UNIT 7d (i) AMENDED (AN IDENTIFIER ONCE GIVEN IS NEVER GIVEN AGAIN), from 73287b047d on 2026-12-09 (opened 02:25 UTC)
+HEAD taken: `git rev-parse HEAD` = 73287b047d0c5b4bae37ac90ad66091aaa37fc40 (fast-forwarded from f1c9f785c9 to the expected tip).
+THE GUARANTEE (the reader's, taken by the chair): an identifier the record once gave to an added thing is never given to another
+thing, across an undo, a revert or a removal; so nothing stored under it, in the record or outside it, comes to apply to another
+thing without the owner's act. D1, D3 and D4 keep standing. The particulars of the reader's find reached this seat by its prompt
+and go in no pushed file (rule 13).
+
+### THE MEASURE (written 2026-12-09 02:29 UTC, by reading on this tip; CONFIRMED where a run is named, else UNVERIFIED)
+| family | where it is minted | the creating act's identity at the mint | a replay supplies the same one (D4) |
+|---|---|---|---|
+| an added person | `src/domain/events/mutateEntities.js :: addNpc` (ADD_NPC) | the event's own `id` (already passed to `createNpc` as `_idSeed`, unread while an `id` is given) | yes: the log keeps each event whole, with its `id` |
+| a power's founder | `:: foundingMemberFor`, called by `addFaction` (ADD_FACTION) | the same event's `id`, role `founder` (the power row itself is excepted) | yes |
+| the card an assignment creates | `:: assignNpcMutation` (ASSIGN_NPC_TO_ROLE, when the target is no card) | the event's `id`, role `card` | yes |
+| an added house | `:: addInstitution` (ADD_INSTITUTION, when no house of that name is there) | the event's `id` | yes |
+- Where an event's `id` comes from, every product road that reaches these four: the composer mints `ev_<clock>_<random>` once per
+  composition and again after each apply (`eventComposer/buildEvent.js :: mintComposeEventId`); a staged batch carries each
+  event's own; a queued event in a bound campaign keeps its own; the canon command road keeps an authored `id` and derives a
+  missing one from the command's own identity hash (`application/commands/adapters/canonEventApply.js`); the table road cannot
+  author these types (`store/settlementPendingEditWriters.js`, its authorable set). None carries the typed name in its form.
+  The one caller found that sends an add with no `id` is `src/domain/counterfactual.js` (a projection, not stored); nothing in
+  `src/` imports it. The store's undo scrubs no record for an entry with no event `id`. So no creating act of the record lacks an identity:
+  no stop on that ground.
+- What reads an identifier's shape: `src/domain/explanation.js :: inferTypeFromId` (the prefixes `npc.` and `institution.`; the
+  cure keeps both); the veil's address grammar (`display/galleryVeil.js :: parseVeilAddress`: an id may hold `:` only in a
+  field address, read by its last segment; the cure's identifier holds none); `display/publicSafe.js :: galleryMemberKey` (the
+  row's own `id` when it has one). No sort or pattern reads the ordinal part: a search for the ordinal's form in `src/` and
+  `tests/` finds the minting function only.
+- Tests and fixtures that pin an ordinal identifier of the unit: none (the same search). No golden or fixture drives an add or
+  an assign event (FIGURES 13's gate, retaken by search here).
+- The form, by the prompt's ruling: `<kind>.e<hash>`, the hash of the act's own `id` with its role (two independent 32-bit
+  sums, the kind and role in the input), so the identifier depends on nothing the record holds and on nothing typed. Nothing new
+  is stored. An add that reaches the mint with no `id` (no product road, above) keeps the count form, which holds no typed name.
+
 ## FIGURES 13: UNIT 7d (THE IDENTIFIER OF AN ADDED OR RENAMED THING), from 4515e8934 on 2026-12-09 (opened 01:00 UTC)
 HEAD taken: `git rev-parse HEAD` = 4515e89340f917f4f6613b56b5795d8d1a46984c (fast-forwarded from f1c9f785c9 to the expected tip).
 Setup: `npm ci` (exit 0). The particulars of the unit reached this seat by its prompt and go to the chair by message (rule 13).
