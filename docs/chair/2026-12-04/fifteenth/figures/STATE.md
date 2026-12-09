@@ -84,6 +84,12 @@ record no longer holds gets that thing's identifier again (the mint stores nothi
 Until part (B) is built, two product roads can send such an act: the composer's intention opened for edit, and the assistant's op
 whose params carry an identity. Living things never share an identifier (A) on any road.
 
+### FIGURES 15 STOP B (closed 2026-12-09 04:40 UTC)
+Part (A) is built at d7765a239a (the mint's cure, arm (3), the served-copies arms through the real read, this section), pushed
+with the hook's three gates green (`typecheck:ratchet` 167 against 167, `typecheck:domain:strict` 1,113 against 1,113, `lint`
+0 errors). Part (B), the senders, is not built: its table above moves it to the next seat; this lane holds the release until
+it is built and read. Plants used: #182; the next free is #183.
+
 ## FIGURES 14: UNIT 7d (i) AMENDED (AN IDENTIFIER ONCE GIVEN IS NEVER GIVEN AGAIN), from 73287b047d on 2026-12-09 (opened 02:25 UTC)
 HEAD taken: `git rev-parse HEAD` = 73287b047d0c5b4bae37ac90ad66091aaa37fc40 (fast-forwarded from f1c9f785c9 to the expected tip).
 THE GUARANTEE (the reader's, taken by the chair): an identifier the record once gave to an added thing is never given to another
