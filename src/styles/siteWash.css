@@ -111,10 +111,44 @@
     .page-wash main#main-content::before {
       top: calc(anchor(--wash-sheet top, calc(var(--wash-band) + var(--wash-dt))) - var(--wash-dt));
       bottom: max(calc(anchor(--wash-foot top, 0px) + var(--wash-fband)),
-                  calc(var(--wash-floor) - anchor(--wash-sheet top, 100vh) - (var(--wash-dt) + var(--wash-db)) / 2));
+                  calc(var(--wash-floor) - anchor(--wash-sheet top, 100vh) - (var(--wash-dt) + var(--wash-db)) / 2
+                       + clamp(calc(4 * (var(--wash-db) + var(--wash-fband) - anchor(--wash-sheet bottom, calc(var(--wash-db) + var(--wash-fband))))),
+                               calc(var(--wash-seen-head, 0px) - var(--wash-seen-foot, 0px)),
+                               calc(4 * (anchor(--wash-sheet bottom, calc(var(--wash-db) + var(--wash-fband))) - var(--wash-db) - var(--wash-fband))))));
     }
   }
 }
+
+/* 2d. THE EDGE AS SEEN (the chair's ruling of 2026-12-09 04:13 UTC as amended): the paper's torn edge is the outline's
+   seeded noise, so the edge a person sees stands off the dissolve's middle line by a figure of the page's own. Each
+   page that can stand short (in a window up to 2160 px high) has its PAIR, measured at rest over the content column's
+   span (the mean of the edge seen at alpha 0.5): --wash-seen-head, px the seen head stands inside the head's middle
+   line, and --wash-seen-foot, px the seen foot stands inside the foot's. 2c's mirror takes the foot up by their
+   difference, so the painting above the seen head equals the painting below the seen foot and the paper above the
+   first line equals the paper under the last. The shift is bounded by four times the room the centring leaves under
+   the sheet (anchor(--wash-sheet bottom) less the root's foot padding), which is 0 on a long page and in the band:
+   there the pair does nothing and today's paper stands to the pixel, and a page growing into the band loses its
+   shift without a jump. (Four times: a notice of two lines leaves Verify at 900 high 19 px of that room, and the
+   whole shift still applies.) Default 0. The torn edge itself is not touched.
+   THE PAIRS ARE PRINTED, NEVER TYPED: tools/paperPairs.mjs (under docs/chair/2026-12-08/seventeenth/site-ground/)
+   measures every washed page at rest on a served build and prints the block below whole; its --check fails when the
+   block is more than 2 px from what it measures. When an outline changes, run it again. Keyed on the view
+   (data-view, which App.jsx gives the painted wrapper of a page on the wash). */
+/* THE PAIRS: BEGIN (printed by docs/chair/2026-12-08/seventeenth/site-ground/tools/paperPairs.mjs --print; never typed:
+   run the tool on a served build and paste its block whole; --check fails when this block is more than 2 px off) */
+@supports (anchor-name: --wash-sheet) {
+  @media (min-width: 640px) {
+    .page-wash[data-view="confirm-email"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -44px; }
+    .page-wash[data-view="first-hundred"] main#main-content { --wash-seen-head: -7px; --wash-seen-foot: -32px; }
+    .page-wash[data-view="register"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -17px; }
+    .page-wash[data-view="reset-password"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -40px; }
+    .page-wash[data-view="roadmap"] main#main-content { --wash-seen-head: -2px; --wash-seen-foot: -25px; }
+    .page-wash[data-view="set-new-password"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -55px; }
+    .page-wash[data-view="signin"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: 10px; }
+    .page-wash[data-view="verify-email"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -44px; }
+  }
+}
+/* THE PAIRS: END */
 
 /* THE PAINT ORDER (SITE-GROUND 6). <main> forms NO stacking context under the wash, so every fixed layer mounted
    inside it is painted against the header, the footer, the phone's bar, the scroll buttons and every other layer

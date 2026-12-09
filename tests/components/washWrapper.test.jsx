@@ -3,7 +3,8 @@
  * tests/components/washWrapper.test.jsx: App.jsx's TWO PLACES for the wash (SITE-GROUND 1, part 2; T-25).
  *
  *   1. The painted wrapper carries the class `page-wash` and the attributes `data-wash` (the outline's name) and
- *      `data-sheet` (reading | working) from the config, when its view stands on the wash; and NOTHING more when
+ *      `data-sheet` (reading | working) from the config, and `data-view` (its view: the key of its seen edge's pair,
+ *      siteWash.css 2d; SITE-GROUND 13), when its view stands on the wash; and NOTHING more when
  *      it does not: the wrapper of every other view is today's, class for class and attribute for attribute.
  *   2. `main` gives up its own padding where the wash is on (src/styles/siteWash.css owns it there), and keeps
  *      today's inline padding everywhere else.
@@ -137,6 +138,7 @@ describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
         expect([...w.classList]).toEqual(classes);
         expect(w.hasAttribute('data-wash')).toBe(false);
         expect(w.hasAttribute('data-sheet')).toBe(false);
+        expect(w.hasAttribute('data-view')).toBe(false);
         for (const p of PADS) expect(mainOf(container).style[p], p).not.toBe('');
       });
     }
@@ -155,6 +157,8 @@ describe('a view on the wash', () => {
         expect([...w.classList]).toEqual(['parchment-bg', 'page-painted', 'scrim-calm', 'page-wash']);
         expect(w.getAttribute('data-wash')).toBe(wash);
         expect(w.getAttribute('data-sheet')).toBe('reading');
+        // Its view: the key of the seen edge's pair (siteWash.css 2d; SITE-GROUND 13).
+        expect(w.getAttribute('data-view')).toBe(view);
         // The painting itself is today's (the wash veils it; it never changes which).
         expect(w.style.getPropertyValue('--page-bg')).toMatch(/create|none/);
         for (const p of PADS) expect(mainOf(container).style[p], p).toBe('');

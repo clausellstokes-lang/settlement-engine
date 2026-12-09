@@ -1,0 +1,43 @@
+ROUND 0: worst 3 px; measured {"confirm-email":{"head":-1,"foot":-44},"first-hundred":{"head":-7,"foot":-32},"register":{"head":-1,"foot":-17},"reset-password":{"head":-1,"foot":-40},"roadmap":{"head":-2,"foot":-25},"set-new-password":{"head":-1,"foot":-55},"signin":{"head":-1,"foot":10},"verify-email":{"head":-1,"foot":-44}}
+ROUND 1: worst 1 px; measured {"confirm-email":{"head":-1,"foot":-45},"first-hundred":{"head":-7,"foot":-32},"register":{"head":-1,"foot":-17},"reset-password":{"head":-1,"foot":-40},"roadmap":{"head":-2,"foot":-25},"set-new-password":{"head":-1,"foot":-55},"signin":{"head":-1,"foot":11},"verify-email":{"head":-1,"foot":-45}}
+1440x900 | /confirm-email | confirm-email | SHORT slack 54.9 | grew 0 | box 445.9 col 460 | pair head -0.7 foot -45.3 (declared -1px -44px) | above 240.7 below 239.2 (miss 1.5) | roomA 67.2 roomB 68.8 (miss -1.6) | lines 0
+1440x1400 | /confirm-email | confirm-email | SHORT slack 304.9 | grew 0 | box 445.9 col 460 | pair head -0.7 foot -45.3 (declared -1px -44px) | above 490.7 below 489.2 (miss 1.5) | roomA 67.2 roomB 68.8 (miss -1.6) | lines 0
+1440x2160 | /confirm-email | confirm-email | SHORT slack 684.9 | grew 0 | box 445.9 col 460 | pair head -0.7 foot -45.3 (declared -1px -44px) | above 870.7 below 869.2 (miss 1.5) | roomA 67.2 roomB 68.8 (miss -1.6) | lines 0
+1440x900 | /first-hundred | first-hundred | long/band slack 0 | grew 0 | box 1020.4 col 552 | pair head -6.1 foot -38.6 (declared -7px -32px) | above 8.6 below -123 (miss 131.6) | roomA 109.6 roomB 205.6 (miss -96) | lines 17.8
+1440x1400 | /first-hundred | first-hundred | SHORT slack 103.4 | grew 0 | box 931.9 col 552 | pair head -7.3 foot -32.1 (declared -7px -32px) | above 239.5 below 239.9 (miss -0.4) | roomA 110.8 roomB 110.6 (miss 0.2) | lines 0
+1440x2160 | /first-hundred | first-hundred | SHORT slack 483.4 | grew 0 | box 931.9 col 552 | pair head -7.3 foot -32.1 (declared -7px -32px) | above 619.5 below 619.9 (miss -0.4) | roomA 110.8 roomB 110.6 (miss 0.2) | lines 0
+1440x900 | /register | register | long/band slack 0 | grew 0 | box 873.7 col 460 | pair head -4.5 foot 27.8 (declared -1px -17px) | above 20.2 below 101.1 (miss -80.9) | roomA 71 roomB 134.2 (miss -63.2) | lines -72.1
+1440x1400 | /register | register | SHORT slack 160.3 | grew 0 | box 762.2 col 460 | pair head -1.1 foot -17 (declared -1px -17px) | above 345.7 below 345.8 (miss -0.1) | roomA 67.6 roomB 67.5 (miss 0.1) | lines 0
+1440x2160 | /register | register | SHORT slack 540.3 | grew 0 | box 762.2 col 460 | pair head -1.1 foot -17 (declared -1px -17px) | above 725.7 below 725.8 (miss -0.1) | roomA 67.6 roomB 67.5 (miss 0.1) | lines 0
+1440x900 | /reset-password | reset-password | long/band slack 0 | grew 0 | box 755.1 col 460 | pair head -0.6 foot -19.8 (declared -1px -40px) | above 107.7 below 88.5 (miss 19.2) | roomA 67.1 roomB 164.5 (miss -97.4) | lines -39.1
+1440x1400 | /reset-password | reset-password | SHORT slack 210.9 | grew 0 | box 637.9 col 460 | pair head -0.7 foot -40 (declared -1px -40px) | above 396.7 below 396.4 (miss 0.3) | roomA 67.2 roomB 67.5 (miss -0.3) | lines 0
+1440x2160 | /reset-password | reset-password | SHORT slack 590.9 | grew 0 | box 637.9 col 460 | pair head -0.7 foot -40 (declared -1px -40px) | above 776.7 below 776.4 (miss 0.3) | roomA 67.2 roomB 67.5 (miss -0.3) | lines 0
+1440x900 | /roadmap | roadmap | long/band slack 0 | grew 0 | box 1924.9 col 552 | pair head -3.9 foot -27.6 (declared -2px -25px) | above 22.8 below -1009.5 (miss 1032.3) | roomA 119.4 roomB 185.6 (miss -66.2) | lines 483
+1440x1400 | /roadmap | roadmap | long/band slack 0 | grew 0 | box 1924.9 col 552 | pair head -3.9 foot -27.6 (declared -2px -25px) | above 22.8 below -509.5 (miss 532.3) | roomA 119.4 roomB 185.6 (miss -66.2) | lines 233
+1440x2160 | /roadmap | roadmap | SHORT slack 44.2 | grew 0 | box 1859.4 col 552 | pair head -2.5 foot -25 (declared -2px -25px) | above 171.2 below 171.6 (miss -0.4) | roomA 118 roomB 117.5 (miss 0.5) | lines 0
+1440x900 | /set-new-password | set-new-password | long/band slack 0 | grew 0 | box 647.1 col 460 | pair head -0.6 foot -37.7 (declared -1px -55px) | above 161.7 below 124.6 (miss 37.1) | roomA 67.1 roomB 129.4 (miss -62.3) | lines -12.6
+1440x1400 | /set-new-password | set-new-password | SHORT slack 237.9 | grew 0 | box 568.9 col 460 | pair head -0.7 foot -55.3 (declared -1px -55px) | above 423.7 below 423.1 (miss 0.6) | roomA 67.2 roomB 68.8 (miss -1.6) | lines -0.5
+1440x2160 | /set-new-password | set-new-password | SHORT slack 617.9 | grew 0 | box 568.9 col 460 | pair head -0.7 foot -55.3 (declared -1px -55px) | above 803.7 below 803.1 (miss 0.6) | roomA 67.2 roomB 68.8 (miss -1.6) | lines -0.5
+1440x900 | /signin | signin | long/band slack 0 | grew 0 | box 1089.7 col 460 | pair head -4.5 foot 23.8 (declared -1px 10px) | above 20.2 below -118.9 (miss 139.1) | roomA 71 roomB 138.2 (miss -67.2) | lines 35.9
+1440x1400 | /signin | signin | SHORT slack 52.3 | grew 0 | box 1005.2 col 460 | pair head -1.1 foot 10.5 (declared -1px 10px) | above 237.7 below 238.3 (miss -0.6) | roomA 67.6 roomB 67 (miss 0.6) | lines 0
+1440x2160 | /signin | signin | SHORT slack 432.3 | grew 0 | box 1005.2 col 460 | pair head -1.1 foot 10.5 (declared -1px 10px) | above 617.7 below 618.3 (miss -0.6) | roomA 67.6 roomB 67 (miss 0.6) | lines 0
+1440x900 | /verify-email | verify-email | SHORT slack 54.9 | grew 0 | box 445.9 col 460 | pair head -0.7 foot -45.3 (declared -1px -44px) | above 240.7 below 239.2 (miss 1.5) | roomA 67.2 roomB 68.8 (miss -1.6) | lines 0
+1440x1400 | /verify-email | verify-email | SHORT slack 304.9 | grew 0 | box 445.9 col 460 | pair head -0.7 foot -45.3 (declared -1px -44px) | above 490.7 below 489.2 (miss 1.5) | roomA 67.2 roomB 68.8 (miss -1.6) | lines 0
+1440x2160 | /verify-email | verify-email | SHORT slack 684.9 | grew 0 | box 445.9 col 460 | pair head -0.7 foot -45.3 (declared -1px -44px) | above 870.7 below 869.2 (miss 1.5) | roomA 67.2 roomB 68.8 (miss -1.6) | lines 0
+PAIRS {"confirm-email":{"head":-1,"foot":-44},"first-hundred":{"head":-7,"foot":-32},"register":{"head":-1,"foot":-17},"reset-password":{"head":-1,"foot":-40},"roadmap":{"head":-2,"foot":-25},"set-new-password":{"head":-1,"foot":-55},"signin":{"head":-1,"foot":10},"verify-email":{"head":-1,"foot":-44}}
+/* THE PAIRS: BEGIN (printed by docs/chair/2026-12-08/seventeenth/site-ground/tools/paperPairs.mjs --print; never typed:
+   run the tool on a served build and paste its block whole; --check fails when this block is more than 2 px off) */
+@supports (anchor-name: --wash-sheet) {
+  @media (min-width: 640px) {
+    .page-wash[data-view="confirm-email"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -44px; }
+    .page-wash[data-view="first-hundred"] main#main-content { --wash-seen-head: -7px; --wash-seen-foot: -32px; }
+    .page-wash[data-view="register"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -17px; }
+    .page-wash[data-view="reset-password"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -40px; }
+    .page-wash[data-view="roadmap"] main#main-content { --wash-seen-head: -2px; --wash-seen-foot: -25px; }
+    .page-wash[data-view="set-new-password"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -55px; }
+    .page-wash[data-view="signin"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: 10px; }
+    .page-wash[data-view="verify-email"] main#main-content { --wash-seen-head: -1px; --wash-seen-foot: -44px; }
+  }
+}
+/* THE PAIRS: END */
+EXIT 0

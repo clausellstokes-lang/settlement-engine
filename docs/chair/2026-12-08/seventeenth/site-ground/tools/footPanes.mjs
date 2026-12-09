@@ -6,6 +6,8 @@
 // node footPanes.mjs --out <png> --route /set-new-password --width 1440 --height 900
 //   --pane "Today=http://localhost:4191" --pane "Built: a long page's foot=http://localhost:4192"
 //   --pane "One line's foot (24 px)=http://localhost:4192@cut=24"      (repeat --pane; order kept)
+//   --pane "Lines centred=http://localhost:4194@css=<file>"            (a scratch stylesheet put in the page only)
+import { readFileSync } from 'node:fs';
 import { chromium } from './lib/open.mjs';
 
 const argv = process.argv.slice(2);
@@ -34,7 +36,8 @@ const browser = await chromium.launch();
 const shots = [];
 for (const spec of o.panes) {
   const at = spec.indexOf('=http'); const [label, rest] = [spec.slice(0, at), spec.slice(at + 1)];
-  const [base, cut] = rest.split('@cut=');
+  const [baseCss, cssFile] = rest.split('@css=');
+  const [base, cut] = baseCss.split('@cut=');
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, locale: 'en-GB', isMobile: phone, hasTouch: phone });
   const p = await ctx.newPage();
   await p.route(/^https?:\/\/(?!(localhost|127\.0\.0\.1)(:\d+)?\/)/, (r) => r.abort());
@@ -42,6 +45,7 @@ for (const spec of o.panes) {
   try { await p.waitForSelector('[data-sf-route-loading]', { state: 'detached', timeout: 15000 }); } catch { /* none */ }
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(800);
+  if (cssFile) { await p.addStyleTag({ content: readFileSync(cssFile, 'utf8') }); await p.waitForTimeout(300); }
   if (cut) await p.evaluate(cutRoom, +cut);
   await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await p.waitForTimeout(400);

@@ -887,3 +887,76 @@ test('on a washed page a second child of main stands on the paper as today befor
   expect(short.beforeOn, 'the short page: the child before the wrapper still stands on the paper').toBe(true);
   expect(short.afterFoot, 'the short page: the child after the wrapper stands against the paper\'s foot as on the long page').toBe(long.afterFoot);
 });
+
+// THE EDGE AS SEEN (SITE-GROUND 13; the owner, 2026-12-09: "the paper and text ... centered in the middle of the graphic
+// height and length wise", the paper's outline torn, "an organic fade from the background picture"; the chair's ruling
+// of 04:13 UTC as amended). THE GUARANTEE, word for word: on every washed page that stands short at a desk, at rest, at
+// 1440 by 900 and at 1440 by 1400, read as seen over the centre column's span (the mean seen edge across the column's
+// width; a pixel is paper as seen at alpha 0.5 or more): the painting above the paper's seen head equals the painting
+// below its seen foot, and the paper above the first line equals the paper under the last line, each to 10 px.
+// Read here on Verify and New password (siteWash.css 2c and 2d; the pairs printed by site-ground/tools/paperPairs.mjs).
+// The paper is rendered alone in the page (black on white: the painting, the veil, the content, the header, the footer
+// and every fixed layer hidden) and its alpha read from the picture. A page that stands in the band or long at a window
+// is not short there (the centring leaves no room under the sheet) and is not read. A tree where the page does not
+// stand on the wash (the sign-in pages before their lane joins) skips the page by name.
+const SEEN_PAGES = [['/verify-email', 'Verify'], ['/set-new-password', 'New password']];
+test('on a short washed page the paper as seen stands even about the lines (Verify, New password)', async ({ page }) => {
+  const { default: sharp } = await import('sharp');
+  await freshPage(page);
+  let read = 0;
+  for (const [path, name] of SEEN_PAGES) {
+    for (const height of [900, 1400]) {
+      await page.setViewportSize({ width: 1440, height });
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await settleChrome(page);
+      if (await page.locator('.page-wash main#main-content').count() === 0) {
+        test.info().annotations.push({ type: 'skip-page', description: `${name} does not stand on the wash in this tree` });
+        continue;
+      }
+      const g = await page.evaluate(() => {
+        window.scrollTo(0, 0);
+        const main = document.querySelector('main#main-content'); const mr = main.getBoundingClientRect();
+        let first = Infinity; let last = -Infinity; let L = Infinity; let R = -Infinity;
+        for (const e of main.querySelectorAll('*')) {
+          if (e.closest('svg') && e.tagName.toLowerCase() !== 'svg') continue;
+          const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+          if (!own && !/^(INPUT|BUTTON|SELECT|TEXTAREA|IMG|SVG|CANVAS|VIDEO|A)$/i.test(e.tagName)) continue;
+          const cs = getComputedStyle(e); const r = e.getBoundingClientRect();
+          if (cs.visibility !== 'visible' || cs.display === 'none' || +cs.opacity === 0 || cs.position === 'fixed' || r.width < 1 || r.height < 1) continue;
+          first = Math.min(first, r.top); last = Math.max(last, r.bottom); L = Math.min(L, r.left); R = Math.max(R, r.right);
+        }
+        const pc = getComputedStyle(main, '::before');
+        const sg = main.querySelector(':scope > .sg'); const sheet = sg.querySelector(':scope > .sg-sheet');
+        const slack = sg.getBoundingClientRect().bottom - parseFloat(getComputedStyle(sg).paddingBottom) - sheet.getBoundingClientRect().bottom;
+        const footers = [...document.querySelectorAll('footer')].filter((f) => !main.contains(f));
+        const s = document.createElement('style');
+        s.textContent = `html, body, #root, .page-wash { background: #fff !important; }
+          .page-wash main#main-content::before { background: #000 !important; }
+          main#main-content > * { visibility: hidden !important; } header, footer, nav { visibility: hidden !important; }`;
+        document.head.appendChild(s);
+        for (const e of document.querySelectorAll('body *')) if (getComputedStyle(e).position === 'fixed') e.style.setProperty('visibility', 'hidden', 'important');
+        return { hdr: mr.top, first, last, L, R, slack, ftr: footers[footers.length - 1].getBoundingClientRect().top,
+          boxTop: mr.top + parseFloat(pc.top), boxBottom: mr.bottom - parseFloat(pc.bottom) };
+      });
+      if (g.slack <= 0.5) continue;
+      await page.waitForTimeout(200);
+      const { data, info } = await sharp(await page.screenshot({ fullPage: true })).greyscale().raw().toBuffer({ resolveWithObject: true });
+      const W = info.width; let sh = 0; let sf = 0; let n = 0;
+      for (let x = Math.round(g.L); x < Math.round(g.R); x++) {
+        let hd = null; let ft = null;
+        for (let y = Math.max(Math.ceil(g.hdr), Math.floor(g.boxTop)); y < Math.min(info.height, Math.ceil(g.boxBottom)); y++) {
+          if (1 - data[y * W + x] / 255 >= 0.5) { if (hd === null) hd = y; ft = y + 1; }
+        }
+        if (hd !== null) { sh += hd; sf += ft; n++; }
+      }
+      expect(n, `presence control: ${name} at 1440x${height}: the paper is seen across the column`).toBeGreaterThan(100);
+      const head = sh / n; const foot = sf / n;
+      const above = head - g.hdr; const below = g.ftr - foot; const roomA = g.first - head; const roomB = foot - g.last;
+      const say = `${name} at 1440x${height}: painting above ${above.toFixed(1)} / below ${below.toFixed(1)}; paper above the first line ${roomA.toFixed(1)} / under the last ${roomB.toFixed(1)}`;
+      expect(Math.abs(above - below), say).toBeLessThanOrEqual(10);
+      expect(Math.abs(roomA - roomB), say).toBeLessThanOrEqual(10);
+      read++;
+    }
+  }
+  if (read === 0) test.skip(true, 'neither Verify nor New password stands short on the wash in this tree');
+});

@@ -1879,3 +1879,107 @@ RESUME PLAN:
 HOW THIS SEAT RAN THINGS: SITE-GROUND 11's recipe (scratch worktree `mb`, conflicts in pageBackgrounds.js and
 siteGrammarSheet.test.js taken both sides, generator --check OK 7 outlines); `npx vite build --mode e2e --outDir`;
 served 4191 base, 4192 tip, 4193 tip + scratch trail, 4194 tip + trail + centred text.
+
+## SITE-GROUND 13
+
+`git rev-parse HEAD` at the seat's start: c791143dc51dc0ecc6bd0d03d54543ec5c8bc437 (the container stood at 91ebd67cf,
+clean, fast-forwarded to the lane's tip). The lane's one writer from 2026-12-09 04:21 UTC.
+
+### UNIT 1: THE AS-SEEN CURE (BUILT)
+
+THE TREES (scratch, never committed): `mb` = this lane with the sign-in lane at cb286882e merged `--no-commit` (the two
+shared conflicts taken both sides, WASH_NAMES the union, generator `--check` OK, 7 outlines) plus the SCRATCH trailing
+room as SITE-GROUND 12 declared it (`--wash-trail` 47 px on the sign-in family, 16 px on First hundred: the sign-in
+lane's to declare, not this lane's). Served `--mode e2e`: 4191 "today" (e40a830 + sign-in, before 2c), 4192 c791143dc +
+sign-in + trail (2c, no cure), 4194 the cure + sign-in + trail, 4195 the plant.
+
+THE TOOL: `tools/paperPairs.mjs` (its head is its usage). The paper rendered alone in the page (paperCentre's scratch),
+its alpha read from the picture. THE EDGE IS CALLED SEEN AT ALPHA 0.5. For every x of the content column (the span of
+every visible thing in main with its own text, a control or a drawing: 460 px on the sign-in family, 552 on the reading
+pages) the first and last seen row INSIDE THE PAPER'S BOX; the seen head and foot are their means over the column. The
+pair: head = seen head less the head's dissolve middle line (box top + dt/2), foot = the foot's middle line (box foot -
+db/2) less seen foot, each px inward. SHORT = the centring leaves room under the sheet (slack > 0.5 px). `--iterate n`
+seeks each pair's fixed point (the tear is the noise sampled at the paper's height, so moving the foot moves the tear;
+secant per page), `--print` prints the block, `--check <css>` exits 1 when the file's block is more than 2 px off what
+it measures, `--grow 1|2` puts a notice of one or two lines under the sheet's head, `--css` a scratch sheet in the page.
+A FIRST READ WAS WRONG and is not used: a mark of the shell at the header's foot (alpha 0.47 at y 40) read as paper and
+put the "seen head" 37 to 133 px high; the scan now starts at the paper's box.
+
+THE MEASURE BEFORE (4192, `seen/measure-before.txt`): ON A SHORT PAGE THE PAPER'S HEIGHT DOES NOT CHANGE WITH THE
+WINDOW (Verify's box 488.9 at 900, 1400 and 2160: 2c centres the sheet and mirrors the head), so ONE PAIR PER PAGE
+HOLDS AT EVERY HEIGHT WHERE THE PAGE IS SHORT. The head stands on its middle line (-0.7 to -7.3 px); the foot does not:
+| page | short at 1440x | pair head / foot (before) | painting above / below at 900 or 1400 | paper above first / under last |
+| --- | --- | --- | --- | --- |
+| Verify, Confirmed | 900, 1400, 2160 | -0.7 / -57 | 240.7 / 184.4 (900); 490.7 / 434.4 (1400) | 67.2 / 123.5 |
+| New password | 1400, 2160 (900: band) | -0.7 / -43.7 | 423.7 / 380.7 | 67.2 / 111.2 |
+| Reset | 1400, 2160 (900: band) | -0.7 / -31.5 | 396.7 / 365.9 | 67.2 / 98 |
+| Register | 1400, 2160 (900: long) | -1.1 / -11.2 | 345.7 / 335.6 | 67.6 / 77.7 |
+| Sign in | 1400, 2160 (900: long) | -1.1 / +13.3 | 237.7 / 252 | 67.6 / 53.2 |
+| First hundred | 1400, 2160 (900: long) | -7.3 / -35.1 | 239.5 / 211.8 | 110.8 / 138.6 |
+| Roadmap | 2160 only | -2.5 / -27.9 | 171.2 / 145.8 (2160) | 118 / 143.4 |
+| Terms, Refunds, Privacy, About, Guide | never (long at 2160) | no pair | equal (long) | |
+A negative foot: the seen foot stands below its middle line.
+
+THE MECHANISM (`src/styles/siteWash.css` 2c and 2d; `src/App.jsx` the wrapper's attributes, one line): the wrapper of a
+page on the wash carries `data-view` (its view), the key of its pair. 2c's mirrored foot is moved up by (seen head -
+seen foot), the pair `--wash-seen-head` / `--wash-seen-foot` set on main by the block, default 0. THE SHIFT IS BOUNDED BY
+FOUR TIMES THE ROOM THE CENTRING LEAVES UNDER THE SHEET (`anchor(--wash-sheet bottom)` less the root's foot padding):
+that room is 0 on a long page and in the band, so there the pair does nothing and the paper is today's to the pixel by
+construction, and a page that grows into the band loses its shift without a jump. (Four, not one: with one, a notice of
+two lines left Verify at 900 only 19 px of room and the miss rose to 38.8; with four it is 15.6.) The tear is not
+touched: same noise, seed, depth, softness; all four edges torn.
+THE PAIRS (THE BLOCK `/* THE PAIRS: BEGIN ... END */`, printed by `paperPairs.mjs --iterate 4 --print`, fixed point in
+two rounds, worst 1 px; `seen/fixed-point.txt`): Confirmed -1/-44, First hundred -7/-32, Register -1/-17, Reset -1/-40,
+Roadmap -2/-25, New password -1/-55, Sign in -1/+10, Verify -1/-44. Six are the sign-in lane's views: on this lane alone
+no wrapper carries them and they do nothing; they act when that lane joins. THEY ARE MEASURED WITH THE SCRATCH TRAIL:
+when the sign-in lane declares its own trailing room, or the shapes branch moves an outline, run the tool again.
+
+THE MEASURE AFTER (4194, all 13 pages at 900, 1400, 2160; `seen/measure-after.txt`; `--check` OK, every pair within 1 px):
+| short rows | painting above / below, miss | paper above / under, miss | lines vs the room's middle |
+| --- | --- | --- | --- |
+| Verify, Confirmed 900 / 1400 / 2160 | 240.7 / 239.2, 1.5 (900) | 67.2 / 68.8, 1.6 | 0 |
+| New password 1400 / 2160 | 423.7 / 423.1, 0.6 | 67.2 / 68.8, 1.6 | -0.5 |
+| Reset 1400 / 2160 | 396.7 / 396.4, 0.3 | 67.2 / 67.5, 0.3 | 0 |
+| Register 1400 / 2160 | 345.7 / 345.8, 0.1 | 67.6 / 67.5, 0.1 | 0 |
+| Sign in 1400 / 2160 | 237.7 / 238.3, 0.6 | 67.6 / 67, 0.6 | 0 |
+| First hundred 1400 / 2160 | 239.5 / 239.9, 0.4 | 110.8 / 110.6, 0.2 | 0 |
+| Roadmap 2160 | 171.2 / 171.6, 0.4 | 118 / 117.5, 0.5 | 0 |
+THE GUARANTEE HOLDS ON EVERY SHORT ROW AT 1440x900 AND 1440x1400, WORST 1.6 PX. THE BAND ROWS ARE NOT SHORT AND NOT
+CURED (the rule leaves them as built): New password at 900 painting 161.7 / 124.6, paper 67.1 / 129.4, lines 12.6 above
+the middle; Reset at 900 107.7 / 88.5, 67.1 / 164.5, lines 39.1 above. The chair rules whether a band page is "short".
+WHEN A SHORT PAGE GROWS (a notice under the head; `seen/grow-one-line.txt`, `grow-two-lines.txt`; the lines stay in the
+middle, 0 to 0.5 px): ONE LINE (40 to 48 px) worst miss 19.1 (Register 1400; Verify and Confirmed 13.9 at both heights,
+New password 9.5, Reset 9.6, Sign in 5, First hundred 5.1). TWO LINES (64 to 72 px) worst 29.7 (Register 1400; Verify
+and Confirmed 15.6, New password 15.4, Reset 11.9, Sign in 11.2, First hundred 7.9). THE TWO-LINE FIGURE ON REGISTER IS
+OVER THE 20 PX: the whole shift applies there (its room is 124 px); the miss is the tear's noise sampled 72 px lower,
+which no pair at rest can follow without touching the tear. FOR THE CHAIR.
+
+THE READER'S TABLE (tests added or edited):
+- `e2e/pinned-footer.spec.js`, NEW: "on a short washed page the paper as seen stands even about the lines (Verify, New
+  password)". The guarantee word for word in its head: "on every washed page that stands short at a desk, at rest, at
+  1440 by 900 and at 1440 by 1400, read as seen over the centre column's span (the mean seen edge across the column's
+  width; a pixel is paper as seen at alpha 0.5 or more): the painting above the paper's seen head equals the painting
+  below its seen foot, and the paper above the first line equals the paper under the last line, each to 10 px." Before:
+  no case read it. RED at c791143dc (4192): "Verify at 1440x900: painting above 240.7 / below 184.4; paper above the
+  first line 67.2 / under the last 123.5", received 56.29. GREEN on the cure (4194), 1 passed. A tree where the page
+  is not on the wash (this lane alone) skips the page by name, and the whole case when neither page is read.
+- THE PLANT: Verify's pair put back to 0/0 in a copy of `mb` (4195): the case RED, received 56.29 (Verify 1440x900);
+  `paperPairs.mjs --check` RED ("file 0/0 measured -1/-57 OFF by more than 2 px", exit 1). Restored: sha256 of the
+  scratch tree's `siteWash.css` af9c9690adc8dbaa50c2b9559a9448fdad81a54d57801c3c21ab7435d733043f before and after.
+- `tests/components/washWrapper.test.jsx`, EDITED: a washed view's wrapper carries `data-view` = its view; a view not on
+  the wash carries none (before: data-wash and data-sheet only). Green with `viewPageGround`, `siteGrammarSheet`,
+  `washOutlines` (51 passed, 2 skipped: the two build-reading cases that skip without a dist, as before).
+- `tools/footPanes.mjs`: a pane may carry `@css=<file>` (a scratch sheet in the page only).
+OUTSIDE THE PROMPT'S MANIFEST, SAID: `src/App.jsx` (the wrapper's `data-view`, two lines changed, none added: the file stands at its
+600-line ceiling; in the place the start file gives this
+lane): the pairs must be per page and six sign-in pages share one outline and one sheet; nothing else names the page.
+
+NOT MEASURED: every proof here runs in one browser engine (Chromium). 2c and 2d stand inside `@supports (anchor-name:
+...)`: a browser without anchor positioning shows today's page. Whether the other engines that have it draw the centred
+page alike is not measured in this environment.
+
+RESUME PLAN (current at the push of unit 1): unit 2 (the pictures, by footPanes on 4191 / 4194 with the scratch
+centred-lines sheet), unit 3 (the proofs with the cure in), unit 4 (the guards merged), unit 5 only if the shapes branch
+carries its close line. Recipe: as above; e2e by `PLAYWRIGHT_BROWSERS_PATH=<dir of links to the 1243 builds> E2E_BASE_URL=
+<served build> sh scripts/gate-tail.sh npx playwright test e2e/pinned-footer.spec.js --project=chromium -g "<name>"
+--trace off --reporter=line`.

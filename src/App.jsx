@@ -622,9 +622,9 @@ export default function App() {
           pageBg.isFlow ? 'is-flow' : '',
           pageBg.paintedBelowHeader ? `page-painted scrim-${pageBg.scrimProfile}` : '',
           // THE WASH (config/pageBackgrounds.js VIEW_GROUNDS; styles/siteWash.css): a listed view's wrapper carries
-          // `page-wash`, its outline's name and its sheet's width; every other view's wrapper is today's (null: no attribute).
+          // `page-wash`, its outline's name, its sheet's width, its view (its seen edge's pair's key); others: no attribute.
           pageBg.ground === 'wash' ? 'page-wash' : '',
-        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width}
+        ].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width} data-view={pageBg.washName && view}
         // From 640 to 1023 px the fixed bottom bar holds the viewport's bottom edge above an
         // in-flow footer, so the page ends BOTTOM_NAV_H lower (0px from 1024 up; phones keep
         // their own main and footer clearances).
