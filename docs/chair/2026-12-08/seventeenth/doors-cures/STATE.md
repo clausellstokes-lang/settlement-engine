@@ -547,3 +547,60 @@ no row and no asking file.
 
 DOORS 23 BUILT: the merge d46359dd0 (the join 36da4bddd5) and the arm's re-cast pushed together; the joiner may now
 merge the lane without a conflict.
+
+# DOORS 24
+
+STATE: base `git rev-parse HEAD` = d31c879a84c60e2d470532c30ab9e3ba5d3b640e (DOORS 23 BUILT, the lane's tip; the
+container's clone stood at 34a5e6007a and was fast-forwarded to it, no local change). Start file `START-DOORS-19.txt`
+on `lane/chair-2026-11-08`, with the seating prompt's additions. No pull request. Two units: the DM Screen's arm carried
+into the row with a settlement open (UNIT 1); one sentence that names a closed thing (UNIT 2). Time labels `date -u`:
+began 01:09 UTC, 2026-12-09.
+
+## UNIT 2: MEASURED (pushed before any cure)
+
+THE SENTENCE: the Account page, "Data and privacy", under "Import my data", the introduction's first sentence: "Bring
+settlements, campaigns, and private custom content in from an export file." (`AccountDataPrivacySection.jsx`), printed
+while custom content is closed and with no mark; the import then refuses custom content (DA12's sentence, UNIT 3).
+
+IS IT A ROW OF THE LANE'S TABLES? NO, in none:
+- THE DOOR SITES (`tests/helpers/doorSites/*.js`): no row for `AccountDataPrivacySection.jsx`; the file does not ask
+  the registry.
+- THE PRESUMED THINGS (`tests/lint/presumedThings.widened.register.json`): the file's rows are `house: library` lines;
+  none is this sentence.
+- THE WORDS CENSUS AND ITS READER: DOORS CHECK 1's census (its STATE, section 3) lists, in its own search (3(b)) and
+  among the lines the words rulings sent (3(c)), DA8, DA9, DA12, DA14 and DA15 of this section and import; not this
+  sentence.
+- ITS ONE CLASSING is the words wave's: `PAGE-account-2.md` (SITE-WORDS 4) row D3, "kept", with no door class,
+  accepted by `RULED-4.md` section 5 ("Accepted as written but for these rows": D4, D11, D15, D16). `RULED-8.md`
+  section 6 sent this section's door lines to the doors' reader (the DA rows of `PAGE-account-4.md`); D3 was not among
+  them. NO RULING OF THE LANE CLASSED IT: A SITE THE CENSUS MISSED.
+
+THE OTHER SENTENCES OF THE LANE THAT NAME A THING BEHIND A CLOSED DOOR, and what the lane's rule did with each:
+
+| sentence | where | what the rule did |
+|---|---|---|
+| the DM Screen's empty line naming the auspices (T-35) | `DmScreen.jsx` | the thing left out while the Realm is closed; spent by the join's one line, which names neither (DOORS 23) |
+| the DM Screen's subtitle naming the letter (T-40) | `DmScreen.jsx` | the thing left out while the Realm is closed; spent: the join's head has no subtitle (DOORS 23) |
+| SB3, what the top tier unlocks | `AccountSubscriptionSection.jsx` | split in two; the mark ends the second, which names only closed things (UNIT 5) |
+| T-10, the top tier's closing line | the landing (another lane's words) | the mark ends a clause that names only closed things (DC1 3(d)) |
+| H4, the save meter's Cartographer clause | `SaveQuotaMeter.jsx` | withheld while the Realm is closed (as built) |
+| DA12, the import's refusal | `accountImportBody.js` | the chair's ruled sentence, "... that feature is under development." (UNIT 3) |
+| a share's link | `useGalleryPageState.js` | the chair's ruled sentence, "... are under development." (DOORS 21 UNIT 1) |
+| DA8's and DA14's clauses, DA9, DA15 | this section's preview and result | LEFT (DC1: a true report of what a file holds or what was imported) |
+
+THE PINS: none reads this sentence. `tests/copy/wordsBuildC.pins.test.js` reads D4 (the next line in the same
+paragraph, kept to the character); `tests/lint/premiumGateSingleSource.test.js` classes the file `quota-or-limit` by
+its gate code, not by this sentence; neither guards an entitlement or a selling line through it. NO STOP.
+
+THE CURE THE LANE'S RULE GIVES, in its smallest form, no new word: while custom content is closed the sentence names
+only what the import takes, "Bring settlements and campaigns in from an export file."; with the door opened, today's
+sentence to the character. The door asked of the registry; one row added to the door sites' table.
+
+## DEBTS OF THE CUSTOM CONTENT DOOR (owed the day it opens)
+
+1. WITH CUSTOM CONTENT OPEN, AN OLDER EXPORT'S PACK THAT THE COMPENDIUM'S OWN IMPORT ACCEPTS IS IMPORTED BY THE ACCOUNT
+   IMPORT TOO, OR ITS NOTICE SAYS IN PLAIN WORDS WHY NOT. Today, opened, it is not: the account import hands the pack on
+   without its manifest, the command's preview refuses it, and the notice prints "pack.manifest is invalid: Pack must
+   contain serializable JSON." It cannot be met while the door is closed (the pack branch then writes nothing and says
+   UNIT 3's sentence). Found by DOORS CHECK 6 on the base's own code, present alike on the base, the join and the lane;
+   evidence on `lane/doors-check-6-2026-12-08` at dc0c82b229. NOT BUILT, by the chair's word.
