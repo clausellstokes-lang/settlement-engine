@@ -93,3 +93,13 @@
 .sg .sheet-fold-hint, .sg .sheet-fold-actions { margin-left: auto; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px;
   font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); }
 .sg .sheet-fold-body { padding: 0 0 var(--space-6); }
+
+/* THE CONSTRAINTS' SECTION (SITE-PAGE CREATE H, 2026-12-09): the help line with Clear all and its count at its right,
+   then the three folds (Disclosure's `sheet` form, above) in one run. */
+.sg .cr-section > .cr-line-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-5); }
+.sg .cr-line-tools > .sg-help-line { margin: 0; }
+.sg .cr-clear { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.sg .cr-clear > .sg-help-line { margin: 0; }
+.sg .cr-folds { max-width: 58.875rem; }
+.sg .cr-folds > div:last-child > .sheet-fold { border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .sheet-fold-body > .sg-help-line:first-child { margin: 0 0 var(--space-3); }

@@ -164,7 +164,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
   // (taken at 4d1d4d2f2 through the same render; React's generated ids read as one). Before this seat the whole
   // panel was held equal to the base (the arm "advanced, desk, <tier>: the panel is equal to the base").
   const PARTS = ['character', 'config', 'constraints', 'place'];
-  const REBUILT = ['character', 'config'];
+  const REBUILT = ['character', 'config', 'constraints'];
   const seatTier = (tier) => useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier, role: 'user', user: { id: 'u1' } } }, true);
   const partsOf = (root) => [...root.querySelector('[data-testid="pre-gen-options"]').children];
   // Nothing in a rebuilt part draws a card, a band, a corner or a shadow, or sets text under 14 px (inline: the house
@@ -293,6 +293,37 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect(chosen.length).toBe(1);
       expect(chosen[0].style.fontWeight).toBe('800');
       expect(stresses.some((b) => /✓/.test(b.textContent)), 'a tick printed on a stress').toBe(false);
+    });
+  }
+
+  // (d) THE CONSTRAINTS' BAND (SITE-PAGE CREATE H, 2026-12-09): the panel's third part is the sheet's section: the
+  // grammar's h2 and its line, Clear all and its count beside the line, the three folds as Disclosure's `sheet` form
+  // (each still a button with aria-expanded, its name and hint today's), each fold's hint line the grammar's. The three
+  // panels inside the folds (Institutions, Services, Trade) are section (e)'s: left out of `drawsNothing` here.
+  for (const tier of ['free', 'premium']) {
+    test(`advanced, desk, ${tier}: the constraints are a section of the sheet; no card, band, corner, shadow or text under 14 px`, () => {
+      M.mobile = false;
+      seatTier(tier);
+      const { container } = render(<GenerateWizard isMobile={false} />);
+      const h2 = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Institutions, services and trade');
+      expect(h2, 'the constraints\' heading is the grammar\'s h2').toBeTruthy();
+      const section = h2.parentElement;
+      expect(section.matches('.sg-sheet section.cr-section')).toBe(true);
+      expect(partsOf(container)[2], 'the panel\'s third part').toBe(section);
+      expect([...section.querySelectorAll('p.sg-help-line')][0]?.textContent).toBe('force or forbid specifics');
+      const clear = [...section.querySelectorAll('button')].find((b) => b.textContent === 'Clear all');
+      expect([clear?.disabled, clear?.parentElement.textContent]).toEqual([true, 'nothing forced or forbidden yetClear all']);
+      const folds = [...section.querySelectorAll('section')];
+      expect(folds.map((f) => f.className)).toEqual(['sheet-fold', 'sheet-fold', 'sheet-fold']);
+      const heads = folds.map((f) => f.querySelector(':scope > button'));
+      expect(heads.map((b) => [b.textContent, b.getAttribute('aria-expanded')])).toEqual([
+        ['▸InstitutionsForce or forbid', 'false'], ['▸Available ServicesGuarantee or forbid', 'false'], ['▸Trade DynamicsExports & imports', 'false'],
+      ]);
+      for (const b of heads) fireEvent.click(b);
+      const hints = folds.map((f) => f.querySelector(':scope > .sheet-fold-body > p.sg-help-line')?.textContent);
+      expect(hints.map((t) => (t || '').split(' ')[0])).toEqual(['Force', 'Guarantee', 'Control']);
+      const panelInside = (el) => !!el.closest('.sheet-fold-body > :not(.sg-help-line)') || !!el.closest('button[aria-label^="Help: "]');
+      drawsNothing(section, 'the constraints', panelInside);
     });
   }
 

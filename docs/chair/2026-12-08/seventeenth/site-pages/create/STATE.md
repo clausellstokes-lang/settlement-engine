@@ -1027,9 +1027,51 @@ THE CENSUS: no row moved (the fold's name stays "▸Fine-tune: resources and str
 GATES by name (24 files: every test that reads Disclosure.jsx or createForms.css, by search, and the lane's): 437
 passed, 4 skipped, red only phoneChromeFloor x2, as at (b) (the walk 1984; the row arm reads the same at the base, at
 (b) and here: "/create floored 624 -> 625" and the rest, none this lane's). Lint clean. COUNTS: none moved.
-PROOF_C_PLACEHOLDER
+THE PROOF TOOL (`proofPages.mjs`, every page of the list at 1440 and 390; (A) this lane at 4d7f22d48, (B) the same
+with (c) put in, a scratch copy; 2026-12-09 about 03:03 to 03:20 UTC): 150 page-widths compared; 148 equal in every
+pixel and character. MOVED: create-advanced@1440 (225128 pixels, 4.692%, height 3328 to 3332, text equal: the fold,
+intended). account-support@1440 read 781232 pixels (53%) with its text equal in that run, taken while the request arms
+ran beside it; TAKEN AGAIN alone (A, B, and A a second time, `--only account-support --widths 1440`): A beside B 0
+pixels, A beside A 0 pixels. So EVERY OTHER PAGE IS EQUAL; the one reading was the capture under load. (The support
+page draws the default Disclosure, compact, in its FAQ: the byte-for-byte arm holds it too.)
 
-### RESUME PLAN (for a successor, from this section alone; supersedes G's point 1 for (b) and (c))
-0. As G's point 0. (b) BUILT 4d7f22d48, (c) BUILT (this commit). Next (d), (e), (f) as G's plan point 1 says, a section
-   a commit, red first, the census arms after each, the request arms after (d) and at the close, pictures at the close.
-   The Fine-tune fold is now `Disclosure sheet`: the three constraint sections (d) can take the same prop.
+### (d) THE CONSTRAINTS' BAND: BUILT (this commit)
+`LayeredConfigurationPanel.jsx`: the CARD_HDR band and its BORDER edge are gone; the constraints are a `section
+.cr-section` (the grammar's h2 "Institutions, services and trade", keeping `data-testid="constraints-band"`), a line
+`div.cr-line-tools` holding the help line "force or forbid specifics" and Clear all with its count at the right, then
+`div.cr-folds` with the three DeepSections. `DeepSection`: no -1 overlap (the `first` prop gone), the Disclosure in its
+`sheet` form, its hint (FS.xs) the grammar's `p.sg-help-line`. The theme import shrinks to `SP`.
+`ResetConstraintsButton.jsx` (one caller, this section): the count in a `span.sg-help-line` (was FS.sm 12 px), Clear
+all the page's square chip `crChipStyle(false)` (was Button sm, 11 px); its words, disabled state and act unchanged.
+`createForms.css`: `cr-line-tools`, `cr-clear`, `cr-folds` (a hairline under the last fold), the fold body's first help
+line. THE ARM: `REBUILT` gains 'constraints'; new arms "advanced, desk, <tier>: the constraints are a section of the
+sheet; no card, band, corner, shadow or text under 14 px" (the h2 the panel's third part, the line, Clear all disabled
+with "nothing forced or forbidden yet" beside it, three `sheet-fold`s with today's names and aria-expanded false, each
+opened with its hint line, `drawsNothing` on the section leaving out the three panels inside the folds, section (e)'s,
+and the "?" marks).
+RED FIRST, CONFIRMED (the test file alone on 2c9d2fd59): 2 red ("the constraints' heading is the grammar's h2:
+expected undefined to be truthy"), 18 green. TIP: 20 of 20 green. PLANTS, CONFIRMED: a 12 px count: 2 red (`no text
+under 14 px (the constraints: <span sg-help-line> "nothing forced...`); an edge on the line: 2 red (`no box or band
+edge ... <div cr-line-tools>`); restored, sha256 ResetConstraintsButton 83db45bcff52fd4c = , LayeredConfigurationPanel
+0e816b3eb16d4d77 = .
+THE CENSUS: no row moved (the three folds' names and Clear all's are today's): 2 passed, 2 skipped.
+THE REQUEST ARMS AFTER (d) (`CREATE_ADVANCED_REQUESTS=1`, both tiers, on this tree): 4 passed (4), 478 s, exit 0
+(2026-12-09 03:05 to 03:13 UTC): THE REQUEST MADE FOR EVERY CHOICE IS EQUAL, free and paid.
+GATES by name (14 files reading LayeredConfigurationPanel, ResetConstraintsButton or createForms.css, by search, with
+toggleGridBulkControls and the lane's list): 163 passed, 2 skipped; red only phoneChromeFloor x2 as before (the walk
+1983, one less: DeepSection's FS.xs hint; the row arm's lines the same as at the base). Lint clean. COUNTS: none moved.
+FOR THE OWNER (d): the constraints' heading "Institutions, services and trade" is no longer a beige band: it is a
+heading on the page like Foundations, with "force or forbid specifics" under it and "Clear all" (a square button, normal
+size) at the right of that line; the three folds (Institutions, Available Services, Trade Dynamics) are lines across
+the page like Fine-tune's; opened, the line that explains each is in normal size type. What is inside them (the three
+grids) is still today's: section (e).
+
+### RESUME PLAN (for a successor, from this section alone; supersedes G's point 1 for (b), (c) and (d))
+0. As G's point 0. (b) BUILT 4d7f22d48, (c) BUILT 2c9d2fd59, (d) BUILT (the commit after). Next (e) then (f), as G's
+   plan point 1 says, a section a commit, red first (the frame arm's `REBUILT` grows; (e) drops the `panelInside` skip
+   from the constraints' arm), the census arms after each, the request arms at the close, pictures at the close.
+   (e) The three panels (InstitutionalGrid 525, ServicesTogglePanel 238, TradeDynamicsPanel 225 lines): measure first;
+   they hold 874 of the census's acts (its rows open each in turn): the census and the request arms are the guard.
+   (f) PlaceInRegionCard.jsx and WizardCloseout.jsx: the locked purchase control's act, words and gold stay exactly.
+1. The phone census walk falls a little with every section (2000 at the base; 1983 after (d)): listed for the owner,
+   never re-recorded.

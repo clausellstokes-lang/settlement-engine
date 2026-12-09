@@ -50,7 +50,7 @@ import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import { REFUSAL_REASONS, refusalOf } from '../../lib/refusalReasons.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { INK, BODY, SECOND, BORDER, CARD_HDR, serif_, FS, SP } from '../theme.js';
+import { SP } from '../theme.js';
 
 // Deep-constraints sections — each keeps its wizard STEP ID so funnel analytics
 // (wizard_step_viewed) still fire when the section is opened.
@@ -71,18 +71,18 @@ const DEEP_SECTIONS = [
  * renders inside the disclosure, above the absorbed wizard Panel.
  * @param {{ id: string, label: string, hint: string, collapsedHint: string, Panel: React.ComponentType, first?: boolean }} props
  */
-function DeepSection({ id, label, hint, collapsedHint, Panel, first = false }) {
+function DeepSection({ id, label, hint, collapsedHint, Panel }) {
   const onFirstOpen = () => {
     try {
       track(EVENTS.WIZARD_STEP_VIEWED, { step_id: id, mode: 'layered', direction: 'expand' });
     } catch { /* analytics must never affect the panel */ }
   };
   return (
-    // One stack under the section's header band: the first joins the band flush, the
-    // rest overlap by the hairline so two borders never double into a 2px seam.
-    <div data-section-id={id} style={{ marginTop: first ? 0 : -1 }}>
-      <Disclosure title={label} hint={collapsedHint} onFirstOpen={onFirstOpen}>
-        <div style={{ marginBottom: SP.sm, fontSize: FS.xs, color: SECOND, lineHeight: 1.5 }}>{hint}</div>
+    // On the sheet (SITE-PAGE CREATE H, 2026-12-09): the Disclosure's `sheet` form, a fold under a hairline; the
+    // descriptive hint is the grammar's help line above the absorbed wizard Panel.
+    <div data-section-id={id}>
+      <Disclosure title={label} hint={collapsedHint} onFirstOpen={onFirstOpen} sheet>
+        <p className="sg-help-line">{hint}</p>
         <Panel />
       </Disclosure>
     </div>
@@ -165,28 +165,22 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
         <ConfigurationPanel showFineTune={advancedOnDesktop} sheet />
       </section>
 
-      {/* Deep constraints (Advanced only) — collapsibles absorbing
-          Institutions / Services / Trade. Basic mode randomises these. */}
+      {/* Deep constraints (Advanced only): collapsibles absorbing Institutions / Services / Trade. Basic mode
+          randomises these. ON THE SHEET (SITE-PAGE CREATE H, 2026-12-09): a section of Create's working sheet, the
+          grammar's h2 and its line, the group-level undo (Clear all, which clears the three grids' bags at once) beside
+          the line, the three folds under it; the band and its card edge are gone.
+          @enforced-by tests/components/createFormFrame.test.jsx */}
       {advancedOnDesktop && (
-        <div style={{ marginTop: SP.md }}>
-          {/* Keyword-first header with real information scent (P1): front-load
-              WHAT this group controls at a visible tier, not a muted micro-cap
-              that reads as fine print. This is the expert accelerator — sell that
-              the depth exists, never bury it. */}
-          {/* ⛔ THE HEADER BAND OF THE THREE DISCLOSURES BELOW (2026-11-10, as Foundations
-              above): the card-header surface in the disclosures' own BORDER, no bottom
-              edge, the first disclosure joined flush beneath it. Clear all keeps its place. */}
-          <div data-testid="constraints-band" style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, padding: `${SP.sm}px ${SP.lg}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, borderBottom: 0, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>
-              Institutions, services and trade
-            </span>
-            <span style={{ fontSize: FS.sm, color: BODY }}>force or forbid specifics</span>
-            {/* The group-level undo for the three grids below: each grid's own
-                Reset clears one bag, this clears all three at once. */}
+        <section className="cr-section" aria-labelledby="cr-constraints">
+          <h2 id="cr-constraints" data-testid="constraints-band">Institutions, services and trade</h2>
+          <div className="cr-line-tools">
+            <p className="sg-help-line">force or forbid specifics</p>
             <ResetConstraintsButton />
           </div>
-          {DEEP_SECTIONS.map((s, i) => <DeepSection key={s.id} {...s} first={i === 0} />)}
-        </div>
+          <div className="cr-folds">
+            {DEEP_SECTIONS.map((s) => <DeepSection key={s.id} {...s} />)}
+          </div>
+        </section>
       )}
 
       {/* Mobile + Advanced: the hard-constraint editors (Institutions, Services,
