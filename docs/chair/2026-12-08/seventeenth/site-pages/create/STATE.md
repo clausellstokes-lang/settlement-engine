@@ -1694,3 +1694,30 @@ without a text.
 The census of Advanced at a desk: as drawn 49 to 50 (free), 50 to 51 (paid); opened 389 to 387, 390 to 388; the request
 walk 1034 to 1032, 1035 to 1033 acts (the rows of point (7), re-made by its own capture). No golden, snapshot or stored
 picture moved; no ceiling moved; the phone census's figure not run and not moved (no phone page changed: ruling (a)).
+
+### PUSHED
+Commit 2b: 44ea5f708 (the hook's three gates passed, exit 0). Pictures, pushed alone: fa615e72b
+(`pictures-m-search/`, its README says which tree each picture is of; the tool `tools/shootSearch.mjs`): at 1440 the
+section at rest with its folds shut, today (934b5fc4d) beside rebuilt (44ea5f708); at 1440 rebuilt alone with
+"Blacksmith" typed (Institutions "2 matches" and Available Services "2 matches" opened, Trade Dynamics shut with "No
+matches"); at 390 today beside rebuilt, the phone's notice word for word the same and no field. The pictures are to be
+removed in the commit before the lane's close (the join's, not this seat's).
+
+### RESUME PLAN (for a successor, from this section and K's RESUME PLAN point 2)
+0. `npm ci`. Base trees in detached worktrees with `node_modules` linked; never `git stash`.
+1. COMMIT 3, the owner's point (4), the field held in view: K's RESUME PLAN point 2 stands (`position: sticky` on
+   `.sg .cr-search`, its `top` the MEASURED bottom of what is held at the window's top, on the paper's colour; a Chromium
+   e2e arm at 1440, red at 44ea5f708). The field is `div.cr-search` between `.cr-line-tools` and `.cr-folds` in
+   `LayeredConfigurationPanel.jsx` (`ConstraintFolds`); a sticky field must stay inside the section so it leaves with
+   it. Then a last picture of the field held in view while a fold's rows scroll under it.
+2. Then Available Services (e2) and Institutions (e3) insides, and section (f): I's and J's RESUME PLANs, unchanged.
+3. The request walks: `CREATE_ADVANCED_REQUESTS=1` on `createAdvancedCensus.test.jsx` (about 11 minutes both tiers) and
+   on `sectionSearch.test.jsx` (the text-typed walk, about 1.5 minutes both tiers): both green at 44ea5f708.
+
+### THE CLOSE OF M (2026-12-09 about 06:55 UTC)
+Built: commit 2b (44ea5f708): the one search, points (1), (2), (3), (5), (6), (7) of the owner's guarantee, each arm red
+at the base and green at the tip with its plant; the census's point (7) rows re-made by its own capture; no request
+moved. Pictures pushed (fa615e72b). Not started: commit 3 (point (4)), Available Services' and Institutions' insides,
+section (f).
+
+SITE-PAGE CREATE M BUILT 44ea5f708 (2b; pictures fa615e72b)
