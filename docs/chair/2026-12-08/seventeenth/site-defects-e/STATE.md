@@ -412,3 +412,30 @@ The nearest miss is top 44, flush under the header (whose controls end at 44): a
 READING: no one place on the tab's edge is free on every page at the three sizes. UNIT 2 STOPS at its step (2): the map and the two smallest choices as pictures, nothing built.
 
 STATE: UNIT 1 MEASURED (this section's commit). Next: the two choices as pictures.
+
+## UNIT 2, THE STOP: NO ONE PLACE IS FREE; THE TWO SMALLEST CHOICES (2026-12-09)
+
+- 3942aa2bc: unit 1's measure, its tools and outputs, STATE.
+- 3cb322007: THE PICTURES, committed alone: `p42-amend-choices-390x844-today-a-b.png` and `p42-amend-choices-360x640-today-a-b.png`. Made by `tools/sd-choices-pictures.cjs` (committed with this STATE; `PD_TIP_URL=<a vite preview --mode e2e of the tip> node sd-choices-pictures.cjs <outdir> 390x844`) on the tip's own build: each choice laid on by a style injected at picture time, nothing built. Rows: a made settlement, /compendium/tiers (reached by a tap in /compendium), /gallery/at-war, /create, /about/guide, each at its top (the top 300 px); columns Today, Choice A, Choice B; under each cell the tool's own reading of what the tab meets.
+
+| page | Today | Choice A | Choice B |
+|---|---|---|---|
+| a made settlement | meets "Back" | meets none | meets none |
+| /compendium/tiers | meets "Back" | meets none | meets none |
+| /gallery/at-war | meets "Back to gallery" | meets none | meets none |
+| /create, /about/guide | meets none | meets none | meets none |
+(the same at 390x844 and 360x640)
+
+CHOICE A (moves pages' own controls): the tab stays on its left edge and moves up 52 px to sit flush under the header (top 96 to 44); the made settlement's "Back", the saved settlement's "Back to list" and the gallery's "Back to gallery" each sit 8 px lower (the most the map asks, at 360x640: 7.6 px). The compendium's Back does not move. By the map, top 44 then meets no control on any page at the three sizes.
+
+CHOICE B (changes the tab's edge): no page changes. The tab leaves the left edge and hangs from the header's foot, top 44, 150 px from the left, its rounded corners at the bottom. By the map a box of the tab's size at top 44 is free on every page at x 132.5 to 173 at 360x640, 109 to 203 at 390x844, 0 to 313.5 at 430x932; 150 is inside all three. It lies over page ground (on a made settlement the top of the dark title strip, above the settlement's name), no control.
+
+Not offered: shrinking the tab. Its width cannot clear the Backs (they begin 27 to 32 px from the left edge, the words need 116.5 px); its height would have to drop under 44 px (to 36 at 360x640) to fit under the header, which breaks P42's standing 44 px floor.
+
+FOR THE OWNER, in a person's words: as built, on a phone the "Ask the Surveyor" tab sits on top of the page's own Back button on every compendium page (the 11 sections and all 289 entries), on the gallery's collection pages, and on a settlement just made or opened from the Library, so tapping Back opens the chat instead of going back. There is no spot along the left edge of the screen where the tab clears every page's buttons on the common phone sizes. Two smallest ways out, both pictured: (A) put the tab right under the top bar and nudge three Back buttons down by 8 px; or (B) leave every page alone and hang the tab from the bottom of the top bar, a little left of the middle. Nothing has been changed; the choice is yours.
+
+NOT BUILT, AND SAID: no cure, no red-first case, no plant P42-2, no standing guard. THE DESK PROOF SCRIPT: the lane's earlier desk proof lived in a scratchpad that is gone; with no cure there is no desk to hold, so it was not rewritten here and is still not in the repository. UNIT 3 (the plant of every lane test run once, its red beside it) was not started: my context would not carry it; the table of the lane's tests under "SITE-DEFECTS H: THE CLOSE" stands as written there, with no test added or edited by SITE-DEFECTS I.
+
+COUNTS THAT MOVED: none. Nothing re-recorded.
+
+SITE-DEFECTS I STOP <unit 2, no one place is free on the tab's edge>
