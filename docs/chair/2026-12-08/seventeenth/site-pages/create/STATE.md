@@ -680,4 +680,4 @@ row ("`first` (the first screen) and `settlement` (the wait and a made settlemen
 there to say `settlement` alone keeps today's ground. In `tests/config/viewGrounds.test.js` keep both lanes' changes:
 this lane's `LISTED_FORMS` and its listed and flow arms, that lane's `generate:null` row as it re-casts it.
 
-CLOSE: see the next commit.
+SITE-PAGE CREATE BASIC BUILT d78240b2d4; ADVANCED HELD (scroll (i))
