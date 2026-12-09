@@ -1309,5 +1309,33 @@ CONTRAST 13.05. The unchosen hairline as a boundary: 3.17 on the page (#A6863C o
 CEILINGS (`tools/ceilings.mjs`, base ce3652f8fb beside this tip): EQUAL, every row; Segmented.jsx 0 0 0 0 0 at both;
 `switchFace.js` holds none of the five patterns. Nothing rises, nothing falls.
 
-NEXT IN THIS SECTION: the one-drawing check by a browser (table below when made); the Realm's and the DM screen's pictures,
-pushed alone; the proof on the seven pages; the rest of the pictures.
+THE ONE-DRAWING CHECK, BY A BROWSER (Chromium, 1440 x 900; a scratch harness, NOT committed, served by vite from a scratch
+worktree: the shared Segmented of this tree at md and at sm, inside `.sg`, beside Create's mode switch as the Create lane's
+tip 303794cb9b draws it, the shared Button handed `crChipStyle` from that tip's `crChip.js` in `.sg .cr-modes-group` with
+that tip's `createForms.css`; options Basic and Advanced, Basic chosen; rest, the pointer over the option, keyboard focus by
+Tab). Computed values read from both; every value below is the SAME on Segmented md, Segmented sm and Create's switch.
+
+FOUND BY THE FIRST RUN, AND CURED: under keyboard focus Segmented's options took a 3 px corner (the site's focus rule,
+`*:focus-visible { border-radius: 3px }` in `src/styles/a11y.css`), where Create's chips stay square (crChip writes
+`borderRadius: 0`, which outranks the rule). So the face writes `borderRadius: 0` too (in `switchFace.js`, Segmented's own
+place; Create's files untouched). It is not counted by any ceiling (the kill list's and `ceilings.mjs`'s pattern skips a
+zero corner; ceilings equal again). The guard now reads the corner as written `0` (was: empty or 0): RED at 4f3f001871
+(2 of 4, the corner empty), green at this tip. At ce3652f8fb the old Segmented also rounded 3 px under focus.
+
+| state | side | ground | letters | weight | size | hairline (four sides) | corner | shadow | outline | group gap / box | Segmented md, sm and Create |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| rest | chosen | rgb(44, 34, 16) | rgb(251, 245, 230) | 800 | 14px | 1px solid rgb(44, 34, 16) | 0px | none | none | 0px / none | EQUAL |
+| rest | other | rgb(244, 234, 208) | rgb(44, 34, 16) | 600 | 14px | 1px solid rgb(166, 134, 60) | 0px | none | none | 0px / none | EQUAL |
+| hover | chosen | color(srgb 0.1675 0.1289 0.0605) (the 8 % ink mix of the state floor) | rgb(251, 245, 230) | 800 | 14px | 1px solid rgb(44, 34, 16) | 0px | none | none | 0px / none | EQUAL |
+| hover | other | color(srgb 0.8891 0.8505 0.7533) | rgb(44, 34, 16) | 600 | 14px | 1px solid rgb(166, 134, 60) | 0px | none | none | 0px / none | EQUAL |
+| focus | chosen | rgb(44, 34, 16) | rgb(251, 245, 230) | 800 | 14px | 1px solid rgb(44, 34, 16) | 0px | none | 3px solid rgb(160, 118, 42), offset 2px | 0px / none | EQUAL |
+| focus | other | rgb(244, 234, 208) | rgb(44, 34, 16) | 600 | 14px | 1px solid rgb(166, 134, 60) | 0px | none | 3px solid rgb(160, 118, 42), offset 2px | 0px / none | EQUAL |
+
+The face (Nunito) is equal too. NOT EQUAL, AND NOT THE FACE (the prompt: the height is not part of it): each option's
+height, Segmented md 35 px, sm 31 px (both as at ce3652f8fb: the base read md 35 too), Create's chip 44 px; and the
+padding. AT CE3652F8FB (the same harness on the base): Segmented's chosen side was told by weight and the 2 px rule
+(no ground, rgb(27, 20, 8) letters, a 2 px rule under, the group a 1 px box with 2 px gaps), unlike Create's in every
+row above.
+
+NEXT IN THIS SECTION: the Realm's and the DM screen's pictures, pushed alone; the proof on the seven pages; the rest of the
+pictures.

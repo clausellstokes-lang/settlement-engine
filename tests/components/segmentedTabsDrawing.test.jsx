@@ -107,7 +107,8 @@ function expectSwitchFace(el, chosen, label) {
     letters: el.style.color,
     weight: String(el.style.fontWeight),
     size: window.getComputedStyle(el).fontSize,
-    radius: /^(|0|0px)$/.test(el.style.borderRadius),
+    // written square, as crChip writes it: the focus rule's 3 px corner must not round it
+    radius: /^(0|0px)$/.test(el.style.borderRadius),
     shadow: /^(|none)$/.test(el.style.boxShadow),
     opacity: /^(|1)$/.test(el.style.opacity),
   }).toEqual({
