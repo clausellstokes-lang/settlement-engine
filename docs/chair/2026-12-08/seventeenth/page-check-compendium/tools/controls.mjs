@@ -144,10 +144,10 @@ async function run(side, dist, browser, index) {
       for (const p of PAGES.slice(0, 5)) {
         await open(page, srv.url, p);
         await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur?.(); });
-        await page.mouse.click(2, 2);
+        // no click: a fresh load starts the Tab walk at the document start (a click could follow a link)
         const stops = [];
         for (let i = 0; i < 70; i += 1) { await page.keyboard.press('Tab'); stops.push(await page.evaluate(readFocus)); }
-        R.tabs[p] = stops;
+        R.tabs[p] = { stops, urlAfter: page.url().replace(srv.url, "") };
       }
     }
     if (PARTS.includes('addresses')) {
@@ -234,6 +234,79 @@ async function run(side, dist, browser, index) {
       const opt = page.locator('[role="option"]', { hasText: /Mill/ }).first();
       if (await opt.count()) { await opt.locator('button').first().click().catch(() => opt.click()); await page.waitForTimeout(1600); F.searchLanding = await page.evaluate(readLanding, 'inst-mill'); }
     }
+    if (PARTS.includes('search2')) {
+      // Institutions under a search: each DISPLAYED count against the rows DISPLAYED under its heading; the rows
+      // displayed, and how many of them print the typed word where the eye can read it (innerText). Tiers: the
+      // entries displayed.
+      const S2 = R.search2 = {};
+      const vis = (el) => { for (let e = el; e; e = e.parentElement) if (getComputedStyle(e).display === 'none') return false; return true; };
+      await open(page, srv.url, '/compendium/institutions');
+      const field = page.getByRole('textbox', { name: 'Search this section' }).first();
+      for (const q of ['trade', 'Rel', 'Magic', 'Guild', 'Economy', 'farm']) {
+        await field.fill(q); await page.waitForTimeout(450);
+        S2[`institutions ${q}`] = await page.evaluate(([qq, visSrc]) => {
+          const shown = eval(visSrc);  
+          const rows = [...document.querySelectorAll('main [data-filter-entry]')].filter(shown);
+          const printsWord = rows.filter((r) => (r.innerText || '').toLowerCase().includes(qq.toLowerCase())).length;
+          const counts = [...document.querySelectorAll('main .cx-ix')].map((ix) => {
+            const c = ix.querySelector('.cx-count'); const id = ix.querySelector('a').getAttribute('href').slice(1);
+            const h = document.getElementById(id); const under = h ? [...h.parentElement.querySelectorAll('[data-filter-entry]')].filter(shown).length : null;
+            return { id, count: c ? Number(c.textContent) : null, displayed: c ? shown(c) : false, rowsDisplayedUnder: under };
+          });
+          const line = document.querySelector('main .cx-lead p');
+          return { rowsDisplayed: rows.length, rowsPrintingTheWord: printsWord, countLine: line ? { text: line.textContent, displayed: shown(line) } : null,
+            displayedCountsWrong: counts.filter((x) => x.displayed && x.count !== x.rowsDisplayedUnder), displayedCounts: counts.filter((x) => x.displayed).length,
+            sumOfCounts: counts.reduce((n, x) => n + (x.count || 0), 0) };
+        }, [q, vis.toString()]);
+      }
+      await open(page, srv.url, '/compendium/tiers');
+      const tf = page.getByRole('textbox', { name: 'Search this section' }).first();
+      for (const q of ['trade', 'Rel', 'river']) {
+        await tf.fill(q); await page.waitForTimeout(450);
+        S2[`tiers ${q}`] = await page.evaluate(() => (document.querySelector('[data-compendium-filter-root]')?.innerText || '').split('\n').filter(Boolean).slice(0, 40));
+      }
+    }
+    if (PARTS.includes('folds2')) {
+      // An address opening a row's fold: on a fresh load, and when only the hash changes on the same page; two
+      // folds open at once; the spoken name and role of the controls (Chromium's own computed name, by CDP).
+      const F = R.folds2 = {};
+      for (const id of ['inst-fuller', 'inst-workhouse']) {
+        const p2 = await ctx.newPage(); await prepare(p2, { who: 'anon' }, null, `pc-${side}-${w}-${id}`);
+        await open(p2, srv.url, `/compendium/institutions#${id}`, 1600);
+        F[`fresh ${id}`] = await p2.evaluate(readLanding, id); await p2.close();
+      }
+      await open(page, srv.url, '/compendium/institutions#inst-subsistence-farming', 1600);
+      await page.evaluate(() => { location.hash = 'inst-fuller'; }); await page.waitForTimeout(1600);
+      F['hash change to inst-fuller'] = await page.evaluate(readLanding, 'inst-fuller');
+      await page.goBack(); await page.waitForTimeout(1600);
+      F['history back to inst-subsistence-farming'] = await page.evaluate(readLanding, 'inst-subsistence-farming');
+      await open(page, srv.url, '/compendium/institutions');
+      for (const id of ['inst-mill', 'inst-fuller']) await page.locator(`[id="${id}"] summary`).first().click({ timeout: 3000 }).catch(() => {});
+      await page.waitForTimeout(200);
+      F.openAfterTwoClicks = await page.evaluate(() => [...document.querySelectorAll('details')].filter((d) => d.open).map((d) => d.closest('[id]')?.id));
+      F.millCardText = await page.evaluate(() => (document.getElementById('inst-mill')?.innerText || '').split('\n').slice(0, 3).join(' | '));
+      const cdp = await ctx.newCDPSession(page);
+      const axOf = async (selector) => {
+        const { root } = await cdp.send('DOM.getDocument', { depth: 0 });
+        const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+        if (!nodeId) return null;
+        const { nodes } = await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false });
+        const n = nodes[0] || {};
+        return { role: n.role?.value, name: n.name?.value, expanded: (n.properties || []).find((q) => q.name === 'expanded')?.value?.value ?? null };
+      };
+      F.ax = {};
+      for (const [k, s] of [['mill summary', '#inst-mill summary'], ['class link Magic', 'nav a[href="#class-magic"]'], ['field', 'main input'], ['back', 'main button']]) F.ax[k] = await axOf(s);
+      await open(page, srv.url, '/compendium');
+      F.ax['tile Tiers'] = await axOf('main a[href="/compendium/tiers"]');
+      F.ax['tile custom'] = await axOf('main a[href="/compendium/custom"]');
+      F.ax['search'] = await axOf('main input');
+      await open(page, srv.url, '/compendium/tier-village');
+      F.ax['path Compendium'] = await axOf('main ol a[href="/compendium"]');
+      F.ax['path current'] = await axOf('main ol li:last-child');
+      F.ax['path list'] = await axOf('main ol');
+      await open(page, srv.url, '/compendium/rel-rival', 1600);
+      F.neighbours = await page.evaluate(() => { const el = document.getElementById('neighbours'); return el ? { tag: el.tagName, text: el.textContent.slice(0, 60), top: Math.round(el.getBoundingClientRect().top), docH: document.documentElement.scrollHeight, vh: innerHeight, scrollY: Math.round(scrollY) } : null; });
+    }
     await ctx.close();
   }
   await srv.close();
@@ -247,7 +320,7 @@ const browser = await chromium.launch({ executablePath: a.chromium || '/opt/pw-b
 const all = { base: await run('base', a.base, browser, COMPENDIUM_INDEX), tip: await run('tip', a.tip, browser, COMPENDIUM_INDEX) };
 await browser.close();
 for (const part of PARTS) {
-  const keyOf = { census: 'census', tabs: 'tabs', addresses: 'addresses', forms: 'forms', search: 'search', folds: 'folds' }[part];
+  const keyOf = part;
   const o = {};
   for (const side of ['base', 'tip']) { o[side] = {}; for (const w of Object.keys(WIDTHS)) o[side][w] = all[side][w][keyOf]; }
   writeFileSync(join(OUT, `${part}.json`), JSON.stringify(o, null, 1));

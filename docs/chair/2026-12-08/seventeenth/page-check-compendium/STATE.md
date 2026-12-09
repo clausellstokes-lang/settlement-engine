@@ -15,8 +15,8 @@ TIP `e91b7e43ee` (the lane's STATE commit on `b5e5e962e`). BASE the join `cdd437
 | Reading | Word |
 |---|---|
 | 2. No guarantee weakened | `PC AMEND` (R2-1 the phone census row re-recorded; R2-2 two stylesheet-reading arms green on an override; R2-3 the reader's table not whole; R2-4 the desk's tile columns unheld) |
-| 1. Nothing a control does changed | (not yet read) |
-| 4. The lane stayed in its lane | (not yet read) |
+| 1. Nothing a control does changed | `PC AMEND` (R1-1 the Institutions search shows rows that print no word; R1-2 the tiles renamed at the desk; R1-3 50 folds say "MillCore"; R1-4 a hash change leaves the fold shut; R1-5 five framed sections land under the header; R1-6 the fields' ring, to name) |
+| 4. The lane stayed in its lane | `PC STANDS` |
 | 3. The words | (not yet read) |
 | 5. The proofs are true | (not yet read) |
 
@@ -94,7 +94,49 @@ FINDINGS OF READING 2 (each said as the guarantee that would cure it):
 - R2-4 (small). THE HUB'S TILES AT THE DESK ARE HELD: no arm holds their column count now (the smoke test held three;
   the rebuilt sheet lays four). Cure: an arm holds the desk's columns as it holds the phone's.
 
-## READING 4, THE LANE STAYED IN ITS LANE: (being read; the doors' tests to run)
+## READING 1, NOTHING A CONTROL DOES CHANGED: `PC AMEND`
+
+BY EXECUTION (CONFIRMED), `tools/controls.mjs` on the two builds (base `cdd43784ba`, tip `e91b7e43ee`, each `e2e/`
+build served as the host serves it, each page set up still by `e2e/support/pageProof.js :: prepare`), Chromium at
+1440 x 900 and 390 x 844, 2026-12-09 03:51 to 04:06 UTC and (the Tab walk again, the counts under a search, the
+folds and the spoken names by Chromium's own computed name) 04:07 to 04:13 UTC. Pages: the front page, Tiers & Routes,
+Institutions, the entries `tier-village` and `arch-arcane-academy`, and three framed sections (Economy, Operations,
+A to Z). The lane's census of 556 entries ran green at the tip (reading 2's run).
+
+| Item | Base beside tip | Verdict |
+|---|---|---|
+| (a) every address form | `/compendium`, `/compendium/economy`, `/compendium/tier-village`, `/compendium/arch-arcane-academy`, `?tab=institutions`, `?tab=power`, `?tab=az`, `/compendium/no-such-entry`, `/compendium/custom`, `/compendium/institutions#inst-mill`: the address it settles on, the title and the h1 EQUAL at both widths | stands |
+| (a) Back, the path line | Back goes to `/compendium` from a section and from an entry, both sides. The path line is new (named in FOR THE OWNER): "Compendium" goes where Back goes; an entry's section link to `/compendium/tiers`, `/compendium/powers` | stands |
+| (a) 40 entries, 4 a section over the ten sections that hold entries (A to Z holds none of its own: its first link lands on `/compendium/operations#op-addforest` both sides; the custom page holds none), each from its own address | found and shown 40 of 40 on both sides at both widths. Clear of the header (its top between the header's foot and mid-screen): 1440 base 22, tip 21; 390 base 19, tip 21. The rebuilt pages land clear (Tiers 56 / 39 px, Institutions 57 / 39, against a header of 41 / 23); the base did not land Institutions reliably on a fresh load (719 px at 1440, -2,204 at 390). AT THE VIEWPORT'S TOP, UNDER THE HEADER (0 px): 1440 base 15, tip 19; 390 base 21, tip 19 | R1-5 |
+| (b) the front page's search | options shown: "trade" 14, "Lighthouse" 0, "zzqx" 0, "Écon" 0 (no accent folding, both sides), "Rel" 19, cleared by its button 0; the tiles' seven printed counts the same: EQUAL at both widths | stands |
+| (b) Institutions' search | EVERY DISPLAYED COUNT EQUALS ITS DISPLAYED ROWS at the tip for all six queries ("trade", "Rel", "Magic", "Guild", "Economy", "farm") at both widths; the counts add to the count line's figure; the count line is hidden under every search (the in-place filter). THE ROWS SHOWN: "trade" base 30 (each prints the word), TIP 91 (30 print it); "Guild" 29 -> 30; "Rel" 32, "Magic" 16, "Economy" 80, "farm" 6 equal; "Lighthouse", "zzqx", "Écon" 0 both | R1-1 |
+| (b) Tiers' search | the same entries shown under "trade" and "river" (case set by the class) | stands |
+| (c) the folds | a click opens; Enter and Space toggle; Chromium names the control's state (`expanded` true / false); two open at once (Mill and Fuller); a fresh load of a row's address opens its fold; the front page's search landing on Mill opens it; each of the 11 class links lands on its heading clear of the header (Magic 57 / 39 px). An address that changes only its hash on the page lands on the row WITH ITS FOLD CLOSED | R1-4 |
+| (d) the Tab order | the header's stops equal. In main: base Back, field, body; tip Back, the path link(s), field, (Institutions) the 11 class links, then the folds; the body's controls in the base's order (Powers: All, Economic, Military ...) | stands (the added stops are named) |
+| (d) the focus ring | every stop in main shows a ring at the tip (outline 3 px, 160,118,42, offset 2 px on a fold); at the base the search fields showed NONE (`outline: none` inline) | R1-6 |
+| (d) spoken names | Back "Back", the fields "Search this section" / combobox "Search the whole Compendium" (expanded false), the custom tile "My Custom Content Available at launch": EQUAL. The ten tiles at 1440: base "THE WORLD Tiers & Routes 6", tip "Tiers & Routes 6" (at 390 equal, the base hid the kicker there). A fold (new): role DisclosureTriangle, "MillCore Size Village": 50 OF 282 FOLDS JOIN THE NAME AND ITS CORE MARK ("Subsistence farmingCore Size Thorpe"; the base's card text read "Subsistence farming Core") | R1-2, R1-3 |
+| (e) the census by spoken name | front page 13 controls both sides (10 renamed at 1440); Tiers 2 -> 3 (+ "Compendium"); Institutions 2 -> 14 links (+ "Compendium", + 11 class links) and + 282 folds; entries 2 -> 4 and 9 -> 11 (+ "Compendium", + the section); Economy 2 -> 3, Operations 7 -> 8, A to Z 229 -> 230 (+ "Compendium"). FIELDS: the same type (none), name (none), autocomplete (`off` on the front page's, none on a section's) and label both sides | stands but for the renames (R1-2): every control added is named in FOR THE OWNER (the path line, the class links, the folds) |
+| what a click calls (the diff) | Back `backToLanding` both sides; the path's "Compendium" `backToLanding`, its section link `openSection`; a row's address (load, search, A to Z) now also `revealFold` | stands |
+
+FINDINGS OF READING 1 (each a difference no ruling names, said as the guarantee that cures it):
+- R1-1. UNDER A SEARCH THE INSTITUTIONS PAGE SHOWS THE ROWS IT SHOWED, or the owner's table names the new rule. The
+  in-place filter (kept to the character by the chair's ruling) narrows a list of five children or more; the rebuilt
+  page sets each class as a section of two (its heading, its roll), so inside a class that prints it no longer hides
+  the rows whose text lacks the word. Under "trade" the tip shows 91 rows where the base showed 30, and 61 of the 91
+  print no "trade" (kept by the section's own search on tags it does not print). The lane's (0) says it to the chair
+  ("inside a section that prints, every row the search keeps prints"); no row of FOR THE OWNER says it.
+- R1-2. THE TEN TILES' SPOKEN NAMES AT THE DESK ("THE WORLD Tiers & Routes 6" -> "Tiers & Routes 6", the kicker now
+  the group's heading) are named for the owner, old beside new.
+- R1-3. EACH FOLD'S SPOKEN NAME SAYS THE NAME AND ITS CORE MARK AS TWO WORDS (50 folds say "MillCore").
+- R1-4. EVERY ARRIVAL AT A ROW'S ADDRESS OPENS ITS FOLD, a change of the hash on the same page included (the effect
+  that opens it runs when the section changes, not when the hash does); the base showed every card's text always.
+- R1-5. AN ADDRESS INTO A SECTION OF THE FAMILY LANDS ITS TARGET CLEAR OF THE HEADER (the start file's layout
+  paragraph): on Economy, Powers, Magic & Religion, Stress and Neighbours every sampled entry lands at 0 px under the
+  header at both widths. At the base the same, but for Neighbours at 1440 (175 px: its page was 1,039 px tall and
+  could not scroll further; in the frame it is 1,347 px and lands under the header).
+- R1-6. NAMED FOR THE OWNER: the search fields now show the focus ring (the base drew none on them).
+
+## READING 4, THE LANE STAYED IN ITS LANE: `PC STANDS`
 
 `git log --first-parent ea155aa2ad..e91b7e43ee`: 37 commits, two merges of the join (`73426ac75` = `4d4e979d2` +
 `be48e037e`; `e4aaf5b51` = `efa40e4aa` + `cdd43784ba`), set aside. The lane's own (non-merge) commits changed exactly the
@@ -114,3 +156,8 @@ WHO ELSE RENDERS THEM (a search under `src`): `CompendiumPanel` is rendered only
 `CatalogTabs`, the dashboard, the search and the roll only inside it; every other file under `src` that names them
 does so in a comment. No engine file, no dossier file, no entitlement or selling file, no door table's feature
 file beyond the mount above, neither floating scroll button, no sign-in field, no stored shape: none of the 25.
+THE DOORS' TABLES, BEFORE AND AFTER (CONFIRMED, 2026-12-09 04:13 UTC, by name through `gate-tail`):
+`doorMounts.walker`, `doorSites.walker`, `doorsCuresCompendiumCount`, `underDevelopmentDoors`,
+`doorsGuideCatalogFaith`: base 5 files, 47 of 47 green; tip 5 files, 47 of 47 green. The custom content page (the
+door's page) answers its address with the same title and h1 at both widths, base beside tip (reading 1).
+No finding.
