@@ -66,3 +66,15 @@ has heads Task, Credits, Estimate, and each task's cost stands in two cells ("3"
 ≈ $0.60" in one. Each picture is one element only; bars fixed to the screen are hidden for the shot. To keep this page at
 sixteen pictures, the `05-packs` and `06-task-menu` pictures (the layout before it landed) are removed here; they stay in
 `c854830fc`.
+
+## Re-taken 2026-12-09 by SITE-PAGE PRICING 8: on the merge of the fourth join, today's page beside the new layout
+
+| File | What the screen shows |
+|---|---|
+| `1440-01-top.jpg`, `390-01-top.jpg` | The top of the page, signed out: on the left the page as it is today (the fourth join, `cdd43784b`), on the right the new layout on the merge of that join into this branch (`5b3caa7e4`). These replace the earlier top pictures (they stay in `75394d218`). |
+| `1440-10-packs.jpg`, `390-10-packs.jpg` | The credit packs, the same two pages side by side, from the heading "Credit packs" down. These replace `10-packs-and-export-row` (it stays in `75394d218`); the export row is unchanged since. |
+
+What to look for: under the packs' table the line "A one-time purchase." is gone (the chair withdrew it: how a thing is
+sold is the owner's to write); the first line under the table is again "Credits bought in a pack do not expire...", as on
+today's page. Everything from there down stands 28 px higher at 1440 and 29 px higher at 390. The other pictures in this
+folder are as earlier seats took them, before the merge.
