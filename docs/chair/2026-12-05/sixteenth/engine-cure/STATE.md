@@ -1733,3 +1733,32 @@ ceiling 167); `tools/plants-ec13.mjs` (E-62 to E-66, each red, each restored); t
 `moduleScopeCwdRatchet` A4 is the joiner's, named for the joiner. A reader seat reads the lane before it joins.
 
 `ENGINE-CURE 13 BUILT` (the commit that carries this line; its sha in the report).
+
+## ENGINE-CURE 13: THE CHAIR'S MESSAGE OF 01:35 UTC (2026-12-09), carried out after 6eacc52fd
+The chair accepted unit 2a-rest's table and unit 2b's measure (no new sentence; the guard after the owner and empty
+checks; a boolean reader; plants from E-62) and ruled three points.
+1. THE ARMS STAGE THROUGH THE LEDGER'S OWN KIND (table-event), the one staging control a signed-out person has (row
+1s). DONE: in `tests/ui/evictedSaveCommitHeld.test.jsx` every signed-out arm now records its entry with the Ledger's
+own controls ("Record it"), and BOTH callers get a hole arm. The arm "a town the memory does not name commits as
+today" keeps the store's `queueEdit`: it is the control for a town with no memory, not a stand-in for a caller; no
+caller of the commit is reachable signed out other than through a Ledger entry.
+THE ARM TITLES, before (6eacc52fd) and after, word for word:
+- before "THE HOLE: an edit committed while signed out is, after the same account signs in again and the Library reopens the save, in the save or said"; after, two arms: "THE HOLE, the Table Ledger's \"Apply them\": an entry committed while signed out is, after the same account signs in again and the Library reopens the save, in the save or said" and "THE HOLE, the generate page's bar \"Commit\": an entry committed while signed out is, after the same account signs in again and the Library reopens the save, in the save or said".
+- before "the bar's Commit while signed out applies nothing and writes nothing: the edit stays staged, the town on screen is unchanged by it, and the bar says so"; after "the bar's Commit while signed out applies nothing and writes nothing: the Ledger's entry stays staged, the town on screen is unchanged by it, and the bar says so".
+- before "the Table Ledger's entry recorded and applied while signed out: applied to nothing, written nowhere, kept listed, and the Ledger says so"; after "the Table Ledger's \"Apply them\" while signed out applies nothing and writes nothing: the entry stays listed, the town on screen is unchanged by it, and the Ledger says so".
+- before "after the give-back on the Library road the same edit commits to the save's own row, once"; after "after the give-back on the Library road the same entry commits to the save's own row, once".
+- before "ANOTHER account signs in instead: none of the edit reaches the first account's save, and nothing is written, not one call"; after "ANOTHER account signs in instead: none of the entry reaches the first account's save, and nothing is written, not one call".
+- unchanged: "a town the memory does not name commits as today: an unsaved town with no memory, and an unsaved town while the memory names another".
+RED FIRST ON cdd10722 (the two source files put back to that tip for one run, then restored and checked byte for
+byte): the two hole arms, the bar's, the Ledger's and the give-back's red; the other account's and the unsaved town's
+green there (held by E-66 and E-63). PLANTS RE-RUN on the new arms: E-62 reds the five cure arms; E-63 the unsaved
+town's; E-64 the five cure arms; E-65 the bar's and the Ledger's; E-66 the other account's; each restored.
+2. ROW 1s's CORRECTION is in this seat's unit 2a-rest section above, as measured.
+3. THE CHAIR'S MEASURE 3 (a different account signs in on that page: what becomes of the staged entry): EXECUTED. Its
+result is with the chair by message only, as ruled; nothing of it is in a pushed file and nothing is built for it.
+THE READER'S TABLE, the row for unit 2b, now reads: arms `tests/ui/evictedSaveCommitHeld.test.jsx` (seven); plants
+E-62 to E-66. The owner's table above stands.
+THE LANE'S GATES at this push: the same 31 files (30 passed, 1 skipped; 289 tests passed, 4 skipped); eslint on the
+arm file clean; `tools/plants-ec13.mjs`; the push hook's three gates.
+
+`ENGINE-CURE 13 BUILT` (unit 2b, the commit that carries this line; measure 3 with the chair by message).

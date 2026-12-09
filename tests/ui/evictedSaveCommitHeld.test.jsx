@@ -41,8 +41,7 @@ const SAVE_ID = 'save-held-a';
 const LOCAL_KEY = 'dnd_settlement_saves';
 const BAR_SAYS = 'Nothing was applied. The changes remain here for review.';
 const LEDGER_SAYS = 'Those entries could not be applied. They remain here for review.';
-// Each arm renames to its own name: the commit's journal is in memory for the page's life and keyed by
-// the command's content, so one name in two arms would be answered from the journal in the second.
+// Each arm records its own words (see recordOnLedger).
 const MARK = 'Committed While Signed Out';
 let world;
 let record;
@@ -114,18 +113,38 @@ async function openThenEvict() {
   return view;
 }
 
-/** Signed out, on the generate page: a rename staged on the town and the bar's own Commit clicked. */
-async function commitOnGeneratePage(view, newName) {
-  await go('generate');
-  const npc = npcs()[1];
-  await act(async () => { await useStore.getState().queueEdit('rename-npc', { npcId: npc.id, newName }); });
-  await settle();
-  const commit = button(view, 'Commit');
-  expect(commit, 'the bar and its Commit are drawn on the signed-out generate page').not.toBeNull();
-  writes.length = 0;
-  await click(commit);
-  return npc;
+/**
+ * Signed out, on the DM Screen: an entry recorded by the Table Ledger's own controls ("Record it"),
+ * the one staging control a signed-out person has (measured, ENGINE-CURE 13 unit 2a-rest). Each arm
+ * records its own words: the commit's journal is in memory for the page's life and keyed by the
+ * command's content, so one entry in two arms would be answered from the journal in the second.
+ */
+async function recordOnLedger(view, words) {
+  await go('screen');
+  const kind = view.container.querySelector('select[aria-label="What happened"]');
+  await act(async () => { fireEvent.change(kind, { target: { value: 'obligation' } }); });
+  await settle(3);
+  const target = view.container.querySelector('select[aria-label="Who or what"]');
+  const first = [...target.options].map((o) => o.value).find(Boolean);
+  await act(async () => { fireEvent.change(target, { target: { value: first } }); });
+  const flavor = view.container.querySelector('textarea[aria-label="In your own words"]');
+  await act(async () => { fireEvent.change(flavor, { target: { value: words } }); });
+  await click(button(view, 'Record it'));
+  expect(staged().filter((k) => k.startsWith('table-event:')).length, 'the Ledger staged the entry').toBe(1);
 }
+
+/** Still signed out: the entry committed by one of the commit's two callers. */
+async function commitWhileSignedOut(view, caller) {
+  if (caller === 'bar') await go('generate');
+  const control = button(view, caller === 'bar' ? 'Commit' : 'Apply them');
+  expect(control, `the ${caller}'s commit control is drawn signed out`).not.toBeNull();
+  writes.length = 0;
+  await click(control);
+}
+
+const ORIGINAL = () => JSON.stringify(record.settlement);
+const storedTown = () => JSON.stringify(storedRow()?.settlement ?? null);
+const liveTown = () => JSON.stringify(useStore.getState().settlement ?? null);
 
 beforeEach(() => {
   localStorage.clear();
@@ -140,63 +159,54 @@ beforeEach(() => {
 afterEach(() => { cleanup(); forgetEvictedSave(); });
 
 describe('B3-2 unit 2b: a commit while the eviction\'s memory is held', () => {
-  it('THE HOLE: an edit committed while signed out is, after the same account signs in again and the Library reopens the save, in the save or said', async () => {
-    const view = await openThenEvict();
-    const NAME = `${MARK} Hole`;
-    const npc = await commitOnGeneratePage(view, NAME);
-    await go('settlements');
-    await act(async () => { signIn(); });
-    await settle(20);
-    const inSave = JSON.stringify(storedRow() || {}).includes(NAME);
-    const stillStagedForTheSave = staged().includes(`rename-npc:save:${SAVE_ID}`);
-    const barSaysIt = /1 unsaved change/.test(view.container.textContent || '');
-    expect({ activeSaveId: useStore.getState().activeSaveId, inSaveOrSaid: inSave || (stillStagedForTheSave && barSaysIt) })
-      .toEqual({ activeSaveId: SAVE_ID, inSaveOrSaid: true });
-    expect(nameOf(npc.id)).not.toBe(NAME);
-  }, 180_000);
+  for (const caller of ['ledger', 'bar']) {
+    const where = caller === 'ledger' ? 'the Table Ledger\'s "Apply them"' : 'the generate page\'s bar "Commit"';
+    it(`THE HOLE, ${where}: an entry committed while signed out is, after the same account signs in again and the Library reopens the save, in the save or said`, async () => {
+      const view = await openThenEvict();
+      await recordOnLedger(view, `${MARK} hole ${caller}`);
+      await commitWhileSignedOut(view, caller);
+      await go('settlements');
+      await act(async () => { signIn(); });
+      await settle(20);
+      const inSave = storedTown() !== ORIGINAL() && storedTown() === liveTown();
+      const said = staged().includes(`table-event:save:${SAVE_ID}`) && /1 unsaved change/.test(view.container.textContent || '');
+      expect({ activeSaveId: useStore.getState().activeSaveId, inSaveOrSaid: inSave || said })
+        .toEqual({ activeSaveId: SAVE_ID, inSaveOrSaid: true });
+    }, 180_000);
+  }
 
-  it('the bar\'s Commit while signed out applies nothing and writes nothing: the edit stays staged, the town on screen is unchanged by it, and the bar says so', async () => {
+  it('the bar\'s Commit while signed out applies nothing and writes nothing: the Ledger\'s entry stays staged, the town on screen is unchanged by it, and the bar says so', async () => {
     const view = await openThenEvict();
-    const townBefore = JSON.stringify(useStore.getState().settlement);
-    const NAME = `${MARK} Bar`;
-    const npc = await commitOnGeneratePage(view, NAME);
+    await recordOnLedger(view, `${MARK} bar`);
+    const townBefore = liveTown();
+    await commitWhileSignedOut(view, 'bar');
     expect({
       said: said(view),
-      staged: staged().filter((k) => k.startsWith('rename-npc:')).length,
-      renamed: nameOf(npc.id) === NAME,
-      townUnchanged: JSON.stringify(useStore.getState().settlement) === townBefore,
+      staged: staged().filter((k) => k.startsWith('table-event:')).length,
+      townUnchanged: liveTown() === townBefore,
       writes: writes.length,
       heading: /1 unsaved change/.test(view.container.textContent || ''),
-    }).toEqual({ said: [BAR_SAYS], staged: 1, renamed: false, townUnchanged: true, writes: 0, heading: true });
+    }).toEqual({ said: [BAR_SAYS], staged: 1, townUnchanged: true, writes: 0, heading: true });
   }, 180_000);
 
-  it('the Table Ledger\'s entry recorded and applied while signed out: applied to nothing, written nowhere, kept listed, and the Ledger says so', async () => {
+  it('the Table Ledger\'s "Apply them" while signed out applies nothing and writes nothing: the entry stays listed, the town on screen is unchanged by it, and the Ledger says so', async () => {
     const view = await openThenEvict();
-    await go('screen');
-    const kind = view.container.querySelector('select[aria-label="What happened"]');
-    await act(async () => { fireEvent.change(kind, { target: { value: 'obligation' } }); });
-    await settle(3);
-    const target = view.container.querySelector('select[aria-label="Who or what"]');
-    const first = [...target.options].map((o) => o.value).find(Boolean);
-    await act(async () => { fireEvent.change(target, { target: { value: first } }); });
-    await click(button(view, 'Record it'));
-    expect(staged().filter((k) => k.startsWith('table-event:')).length).toBe(1);
-    const townBefore = JSON.stringify(useStore.getState().settlement);
-    writes.length = 0;
-    await click(button(view, 'Apply them'));
+    await recordOnLedger(view, `${MARK} ledger`);
+    const townBefore = liveTown();
+    await commitWhileSignedOut(view, 'ledger');
     expect({
       said: said(view).filter((t) => !t.startsWith('Signed out')),
       staged: staged().filter((k) => k.startsWith('table-event:')).length,
-      townUnchanged: JSON.stringify(useStore.getState().settlement) === townBefore,
+      townUnchanged: liveTown() === townBefore,
       writes: writes.length,
       stillListed: !!button(view, 'Apply them'),
     }).toEqual({ said: [LEDGER_SAYS], staged: 1, townUnchanged: true, writes: 0, stillListed: true });
   }, 180_000);
 
-  it('after the give-back on the Library road the same edit commits to the save\'s own row, once', async () => {
+  it('after the give-back on the Library road the same entry commits to the save\'s own row, once', async () => {
     const view = await openThenEvict();
-    const NAME = `${MARK} Back`;
-    const npc = await commitOnGeneratePage(view, NAME);
+    await recordOnLedger(view, `${MARK} back`);
+    await commitWhileSignedOut(view, 'ledger');
     await go('settlements');
     await act(async () => { signIn(); });
     await settle(20);
@@ -209,8 +219,8 @@ describe('B3-2 unit 2b: a commit while the eviction\'s memory is held', () => {
     expect({
       status: first?.status,
       applied: (first?.applied || []).length,
-      renamed: nameOf(npc.id) === NAME,
-      inStoredRow: storedRow()?.settlement?.npcs?.find((n) => n.id === npc.id)?.name === NAME,
+      townChanged: liveTown() !== ORIGINAL(),
+      storedIsLive: storedTown() === liveTown(),
       inserts: firstWrites.filter((w) => w.method === 'save').length,
       rows: [...new Set(firstWrites.map((w) => w.row))],
       asAccount: [...new Set(firstWrites.map((w) => w.asAccount))],
@@ -218,16 +228,15 @@ describe('B3-2 unit 2b: a commit while the eviction\'s memory is held', () => {
       secondCommitWrites: writes.length,
       leftStaged: staged().length,
     }).toEqual({
-      status: 'applied', applied: 1, renamed: true, inStoredRow: true, inserts: 0, rows: [SAVE_ID],
+      status: 'applied', applied: 1, townChanged: true, storedIsLive: true, inserts: 0, rows: [SAVE_ID],
       asAccount: [USER.id], secondCommitApplies: 0, secondCommitWrites: 0, leftStaged: 0,
     });
-    void view;
   }, 180_000);
 
-  it('ANOTHER account signs in instead: none of the edit reaches the first account\'s save, and nothing is written, not one call', async () => {
+  it('ANOTHER account signs in instead: none of the entry reaches the first account\'s save, and nothing is written, not one call', async () => {
     const view = await openThenEvict();
-    const NAME = `${MARK} Other`;
-    await commitOnGeneratePage(view, NAME);
+    await recordOnLedger(view, `${MARK} other`);
+    await commitWhileSignedOut(view, 'ledger');
     await go('settlements');
     writes.length = 0;
     await act(async () => { signIn(OTHER_USER); });
@@ -239,9 +248,8 @@ describe('B3-2 unit 2b: a commit while the eviction\'s memory is held', () => {
       stagedForTheSave: staged().filter((k) => k.endsWith(`save:${SAVE_ID}`)).length,
       writesNamingTheSave: writes.filter((w) => w.namesSave).length,
       writes: writes.length,
-      storedHasIt: JSON.stringify(storedRow() || {}).includes(NAME),
-    }).toEqual({ activeSaveId: null, stagedForTheSave: 0, writesNamingTheSave: 0, writes: 0, storedHasIt: false });
-    void view;
+      storedUnchanged: storedTown() === ORIGINAL(),
+    }).toEqual({ activeSaveId: null, stagedForTheSave: 0, writesNamingTheSave: 0, writes: 0, storedUnchanged: true });
   }, 180_000);
 
   it('a town the memory does not name commits as today: an unsaved town with no memory, and an unsaved town while the memory names another', async () => {
