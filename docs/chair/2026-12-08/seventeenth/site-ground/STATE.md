@@ -1583,3 +1583,27 @@ long page has today" reads per family: 80 on the legal and reading pages, 64 on 
 The mechanism ends the paper at the sheet's own content foot, which is where a long page's paper ends.
 
 UNIT 1: ALL HOLD. No STOP.
+
+### UNIT 2: THE PICTURES STILL OWED (pushed ALONE)
+
+FROM: Today = the base merge (230f85e52 + sign-in d19051166, the listing as that lane has it); Built = the tip merge with
+the sign-in listing's width `form` IN THE SCRATCH TREE ONLY; the phone's second pane = that scratch tree with the
+mechanism's media condition lowered from `min-width: 640px` to `min-width: 0px`, scratch only, restored byte for byte
+after its build (`cmp` equal to the lane's sheet). Tool: `footPanes.mjs` (SITE-GROUND 9's).
+- `pictures-foot/signin-1440-two.png`, `reset-password-1440-two.png`, `verify-email-1440-two.png`,
+  `confirm-email-1440-two.png`: 1440x900, "Today" / "Built".
+- `pictures-foot/set-new-password-390-phone-two.png`, `confirm-email-390-phone-two.png`: 390x844, "Today" / "The paper
+  ending with the page (not built)".
+/confirm-email opened without a real link shows its own "We could not confirm this link" state (no account is used);
+that is the state pictured as Confirmed, here and in SITE-GROUND 9's figures.
+THE PHONE'S SECOND PANE NEEDS NO CUT: with the mechanism let down to the phone the paper ends at the sign-in family's own
+long-page room at 390, 48 px (Sign in and Register, long, have 48 there today; New password 49, its inline link), as the
+desk's ends at that family's 64. (SITE-GROUND 9's note asked for a cut to /terms' 64; the mechanism itself gives the
+family's room, so none was made.)
+
+FOR THE OWNER, IN A PERSON'S WORDS (390 by 844, measured with `paperSize.mjs`): on a phone today the paper of a short
+sign-in page runs down to just above the menu bar whatever the page holds. If the paper ended with the page, it would
+stand 123 px shorter on New password (ending 48 px under "Back to sign in" instead of 172), 233 px shorter on Confirmed
+and on Verify, and 42 px shorter on Reset. Sign in and Register already fill their paper and would not change. Below the
+paper's new end the phone shows the same faint veiled ground the desk shows, down to the bar; the difference on a phone
+is slight to the eye, as the panes show. Nothing of this is built.
