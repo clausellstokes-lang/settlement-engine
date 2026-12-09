@@ -3,6 +3,41 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 15: UNIT 7d (i) AMENDED AGAIN (NO TWO THINGS HOLD ONE IDENTIFIER; NO SENDER REPEATS AN IDENTITY), from b7eabc449a on 2026-12-09 (opened 04:10 UTC)
+HEAD taken: `git rev-parse HEAD` = b7eabc449a9873bd20280c8b1081e28db68ad50e (fast-forwarded from f1c9f785c9 to the expected tip).
+THE GUARANTEE (the reader FIGURES CHECK 14's word FC AMEND, taken and split by the chair): (A) at the mint, whatever identity
+a creating act carries, no two things in one record ever hold one identifier, in each of the four families and across them,
+both tiers, including when one identity arrives twice; so no setting the owner made for one thing comes to apply to another
+thing the record holds, on the record or on any served copy. (B) at the senders, on every road of the product that sends a
+creating act, no two creating acts sent to one record carry one identity; with G1 this holds "an identifier the record once
+gave is never given to another thing" across an undo, a revert and a removal on every product road. (C) every arm says in
+its title what it reads. What stands keeps standing: G1, G4, G6, D4. The particulars of the reader's find reach this seat by
+message only and go in no pushed file (rule 13).
+
+### THE MEASURE (written 2026-12-09 04:15 UTC, by reading on this tip; UNVERIFIED until an arm below names its run)
+(m1) Every sender of a creating act (adding a person, a power with its founder, a house; an assignment that creates a card):
+| sender | where its identity is made, and when | what keeps it | can one identity go out for two acts |
+|---|---|---|---|
+| the composer, a fresh composition | `eventComposer/buildEvent.js :: mintComposeEventId`, once per composition; re-made after an apply that lands or queues, after add-to-batch, on a change of verb, on stopping an edit | the composer's own form state | no, by reading |
+| the composer, an intention opened for edit (a queued act in a world on the clock) | the queued act's own identity is seeded into the form (`applyComposerIntent.js`), so the in-place update keeps it (the queue's entry is replaced, one act) | the form state, while editing | YES, by reading: when the in-place update does not land, edit mode ends but the seeded identity stays in the form, so the next send is a second act under the queued act's identity; and add-to-batch while editing stages a second act under it |
+| the composer's batch | each staged act carries the identity it was staged with | the staged list, cleared when the batch commits | only through the edit road above, by reading |
+| the queue of intentions | each queued act keeps the identity it was sent with; the drain applies it once | the campaign's queue | no, by reading (it repeats only what the composer sent it) |
+| the assistant's command road | an op's params are spread into the event (`domain/intent/applyDispatch.js`) and an `id` among them is kept as authored (`canonEventApply.js`); otherwise the identity is derived from the command's identity (the interpretation, the proposal's index, the save's revision) | the command envelope; the session's journal replays a command already run instead of running it again | YES, by reading: two ops whose params carry one `id` are two acts under one identity. The same command run twice is one act (the journal replays it; a moved revision makes it stale) |
+| other senders of the four types | none found: the deity helpers send other types; the projection that sends an add without an identity is imported by nothing (FIGURES 14) | | |
+(m2) What reads a sent act's identity afterwards: the store's undo (the log entry's event identity, and the `createdByEventId` of
+what the act made); the composer's staleness key over its preview (a new identity makes a preview stale, which is right for a new
+act); the queue finds an intention by its own `queueId`, never by the act's identity; the command journal keys on the command's
+identity, not the event's. A fresh identity at the send breaks none of these and stores nothing new (it lives in the composer's
+form state, or is derived from the command).
+(m3) Where the mint sees the identifiers the record holds: `mutateEntities.js` receives the whole record at each of the four
+mints (`addInstitution`, `addNpc`, `foundingMemberFor`, `assignNpcMutation`): its people (`npcs`, living, dead and dropped from
+office alike), its houses (`institutions`, a removed house keeps its row), and its powers (`powerStructure.factions`, `factions`).
+A row dropped from the record is not seen (that is (B)'s ground, as the chair ruled).
+(m4) In the chair's letter, not here (measure only).
+(m5) Yes: the repository runs the real read's own text without the hosted database (`@electric-sql/pglite`, the migrations'
+net-current functions, as `tests/security/*.pglite.test.js` do). The served-copies arms read through it: the real read's
+per-person splice and its sanitizer, run in PGlite on the record, then the client's own fetch over what it returns.
+
 ## FIGURES 14: UNIT 7d (i) AMENDED (AN IDENTIFIER ONCE GIVEN IS NEVER GIVEN AGAIN), from 73287b047d on 2026-12-09 (opened 02:25 UTC)
 HEAD taken: `git rev-parse HEAD` = 73287b047d0c5b4bae37ac90ad66091aaa37fc40 (fast-forwarded from f1c9f785c9 to the expected tip).
 THE GUARANTEE (the reader's, taken by the chair): an identifier the record once gave to an added thing is never given to another
