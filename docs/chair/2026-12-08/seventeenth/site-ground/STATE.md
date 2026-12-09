@@ -1241,3 +1241,98 @@ THE FIGURE SENT TO THE CHAIR BEFORE ANY BUILD (2026-12-09 ~00:47 UTC): the long 
 a long page: the sheet's bottom padding and the last thing's own margin), because a short page then matches a long one
 exactly and no page that fills its paper moves; one line's room would move every long page's paper too. Unit 2 waits
 on the chair's word.
+
+### THE CHAIR'S RULING ON UNIT 1 (sent 2026-12-09 01:04 UTC; read by this seat at 01:03 UTC by its clock), in substance
+
+1. (A): THE PAPER'S FOOT ON A SHORT PAGE IS THE LONG PAGE'S OWN: the same room under the last thing as a long page has
+   today (80 px at 1440, 64 px at 390), then the same dissolve. One rule for every page; no page that fills its paper
+   moves by a pixel. ("One line" was the chair's loose word to the owner; the owner has been told the figure.)
+2. PROMISED TO THE OWNER IN ITS PLACE: New password THREE WAYS in one picture at 1440: "Today" / "Built: a long page's
+   foot" / "One line's foot (24 px)". The third pane is a SCRATCH variant, never pushed as product. If he picks the
+   third, every page's foot moves together in a later unit.
+3. THE MECHANISM (below) IS ACCEPTED ON THESE GUARANTEES, each proved by running:
+   (a) on every washed page that fills its paper, every box under main and the paper's own box equal to the pixel, base
+       beside tip, at 1440, at one width between 640 and 1023, and at 390;
+   (b) SITE-GROUND 7's proof (an authored position on a direct child of main never loses to the wash in silence) and the
+       (b)/(c) tools (`mainChildren.mjs`) still read as at ebb3d3b30; SITE-GROUND 6's paint order unchanged (fixed layers
+       read equal);
+   (c) a page whose main has more than one direct child keeps every child on or off the paper exactly as today (say how
+       the paper spans them);
+   (d) main still reaches the footer and the footer does not rise: under a short page's paper the veiled painting runs to
+       the footer;
+   (e) no text stands on the dissolve at any width measured;
+   (f) print unchanged;
+   (g) no cost added at scroll: one three-run sitting on /terms, readings (i) and (iii), tip beside ebb3d3b30;
+   (h) if the grid changes how any child's margin, percentage height or min-height resolves on any page, STOP and name
+       the page.
+   THE RED-FIRST CASE runs on this lane's own tree, which holds no short page: make a real washed page short inside the
+   test (its own wrapper kept, its content taken out of the DOM).
+   THE WIDTH NAME `form` AT 572 px, the value in one place: ACCEPTED. The law's and the config's lists of names take it
+   (old beside new in STATE). The sign-in lane adopts it later, not this lane.
+4. THE PHONE: build nothing there. Picture it two ways (today / the foot cut as in (A), in scratch) for New password and
+   Confirmed.
+5. ORDER: unit 2 (the build), then unit 3 (the three-pane New password first, ALONE, its sha to the chair at once).
+
+### THE PAPER'S COST (a finding of the ground's own, open)
+
+Named by SITE-PAGE PRICING 7 (the chair's words, in substance): what costs at a jump and at the start of a pass on a long
+washed page is THE PAPER ITSELF. Its own layer (main::before, composited alone by `will-change: transform`), 1427 x 5123
+px on Pricing at 1440, has its mask's turbulence filter rastered tile by tile: 160 to 170 ms of the window's 217 to 230
+ms; the jump's frame 82 ms. With the mask off the frame stands at 32.5 ms (the base's figure); with will-change off it
+is worse (99 to 133 ms). /terms pays the same paper at 63 percent of the area (jump 59 to 83 ms). The tool and its
+12-row table: `lane/site-page-pricing-2026-12-08` at ab544cadee (`tools/jumpLayers.mjs`; that lane's STATE). OPEN: a
+successor measures and cures it. Unit 2 here must not make it worse (guarantee (g)). (Inferred, not measured: a paper
+cut to the content makes the layer SMALLER on a short page, never larger.)
+
+### UNIT 2: THE BRIEF (not built; this seat's context will not carry the build and its eight proofs)
+
+THE MECHANISM, worked out but not yet run; every line below is a design to prove, not a result:
+- ALL IN `src/styles/siteWash.css`, inside `@media (min-width: 601px)` (the phone keeps today's absolute paper to the
+  footer). Every selector begins `.page-wash` (the law).
+- `<main>` (inline `flex: 1` from App.jsx, so it already reaches the footer: (d)) becomes
+  `display: grid; grid-template-columns: minmax(0, 1fr); align-content: start;` (rows from the top; the leftover height
+  below the rows is empty main, the veiled painting, down to the footer).
+- THE PAPER stays `main::before`, `position: relative` (no z-index; it keeps `will-change` and the mask), placed
+  `grid-area: 1 / 1` with the wrapper (`main > .sg`, also `grid-area: 1 / 1`). Stretched in the cell, its box is set by
+  MARGINS against the cell, which equal today's absolute offsets against main: `margin-top: var(--wash-band)` (desk:
+  minus the header's height), `margin-bottom: var(--wash-fband)`, `margin-left: calc(50% - var(--core-half) -
+  var(--wash-dl))`, `margin-right: calc(50% - var(--core-half) - var(--wash-dr))` (percentages of a grid item's margin
+  resolve against the cell's width, which is main's, so `--core-half`'s `100%` reads the same width as today; width by
+  stretch = 2 x core-half + dl + dr, as today). Clear today's `top`, `bottom`, `left`, `width` there.
+- PAINT ORDER (SITE-GROUND 6): `::before` and the wrapper are both positioned without a z-index, in main's step of
+  positioned descendants, `::before` first in tree order: the paper is still painted first and the content over it.
+  A non-positioned `::before` would NOT do: with the mask and will-change it is a stacking context painted in that
+  same late step, after an unpositioned content box. Keep it positioned.
+- ON A LONG PAGE the row's height is the wrapper's, which is main's own, so every box equals today's ((a)). ON A SHORT
+  PAGE the row's height is the wrapper's content height, so the paper's foot is the wrapper's bottom less `--wash-fband`
+  and the opaque foot is the sheet's bottom: the long page's room by construction ((A)).
+- MORE THAN ONE DIRECT CHILD ((c)): no washed page has one today (SITE-GROUND 7: one child, `div.sg`, on all 7). Placing
+  every child in `1 / 1` would stack them: instead give the wrapper `grid-row: 1` and let other in-flow children take
+  the next rows, which leaves them OFF the paper where today they could lie on it. A successor must decide and prove
+  (c) by a case with a second child (e.g. the paper `grid-row: 1 / span 2` is not general). Out-of-flow children
+  (fixed, absolute) take no grid row; a fixed child with an `auto` inset takes its static position from the grid
+  container's padding box, not after its preceding siblings: (h) must read every fixed layer mounted on main.
+- THE WIDTH NAME `form`: `WASH_WIDTHS` in `src/config/pageBackgrounds.js` gains `'form'` (old `['reading','working']`,
+  new `['reading','working','form']`); `siteWash.css` gains `.page-wash[data-sheet="form"] { --frame-max: 572px; }`
+  (the value's one place; 460 px column + 2 x 56). Read every test that lists the widths (`viewGrounds`,
+  `pageBackgrounds`, `siteGrammarSheet`'s "three widths") and say old beside new. No view of this lane takes it.
+- THE RED FIRST: an e2e case beside the arm in `e2e/pinned-footer.spec.js`: on /terms (wrapper kept, the sheet's
+  children but its head removed from the DOM) the opaque foot (read as `paperSize.mjs`'s `measureInPage` reads it) less
+  the last thing's bottom equals the long page's room (80 at 1440) to the pixel, and the opaque paper's width less the
+  widest thing equals the reading relation (114); on /terms whole, both hold. Red on the short one at ebb3d3b30 (the foot
+  runs to main's bottom), green on the long; a plant for each relation (e.g. `margin-bottom` of the paper made 0; the
+  data-sheet made `working`), restored byte for byte.
+- THE PROOFS ((a) to (h)): `tools/mainChildren.mjs` (base ebb3d3b30) for (b) and boxes; the proof tool's fixed set
+  (`proofPages.mjs`) at 1440, 800 and 390 for (a); `paperSize.mjs` for the room and widths; `offPaper.mjs` for (e) on
+  the short variant too; `printMeasure.mjs` for (f); `scrollCost.mjs --runs 3 --frames --ref <ebb3d3b30>/terms` for (g).
+- UNIT 3's pictures: the sign-in scratch merge (recipe in UNIT 1 above) with the listing's `width` changed to `form`
+  IN THE SCRATCH TREE ONLY; New password's three panes first, pushed alone.
+
+### SITE-GROUND 8: CLOSE
+
+`SITE-GROUND 8 STOP unit 2`. Built and pushed: unit 1 4ac099d27 (the measure). The chair's ruling on unit 1, the paper's
+cost finding and unit 2's brief are recorded above; nothing of unit 2 is built. HOW THIS SEAT RAN THINGS: `npm ci`; the
+builds by `npm run build -- --mode e2e --outDir <dir>` (the postbuild prerender looks for `./dist` and fails, the vite
+build itself is whole); the sign-in scratch merge by `git worktree add --detach <scratch> HEAD`, `git merge --no-commit
+1e024e67af`, the two shared conflicts resolved by taking both lanes' entries, `node_modules` linked in; the worktree
+removed at the close.
