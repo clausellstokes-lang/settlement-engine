@@ -4527,3 +4527,51 @@ otherwise.
     the veil's builder and its second reader. Every other lane's tip stands as T-63 point 10 lists it, but for the
     Create lane and the veil's reader lane (points 2 and 6). The eight questions of item 32 are open, the eighth
     answered in part by point 1; none was asked again.
+- **T-67 THE DOSSIER'S LOOK, NOT CARRIED INTO THIS CHAIR'S PICK-UP, IS PUT BACK ON THE OWED LIST (THE CHAIR'S OWN
+  ERROR, TOLD TO THE OWNER); HE ASKED AGAIN FOR THE CHAIR'S DESCRIPTION OF THE DESIGN AND WAS ANSWERED IN CHAT;
+  NOTHING SEATED, THE LINE STANDS (written 17:47 UTC on 2026-12-09).**
+  - 1. THE WINDOW (06:57 to 17:47 UTC on 2026-12-09). The record's push 50 landed (9955f59503, 06:57:18 UTC). No seat
+    ran and none was created; no scheduled task of the chair's is pending. THE OWNER'S TYPED MESSAGE, about 17:28 UTC:
+    he asked again for the chair's own description of the site's design, "holistically, objectively, exhaustively,
+    comprehensively". ANSWERED IN CHAT at about 17:45 UTC from the design system's source on the release line, the two
+    governing plans in this record, eighteen stills of live and rebuilt pages, and three sample pages of the dossier's
+    look rendered from its lane at 1440 and 390. A description with the chair's judgement marked as such: no ruling,
+    no figure signed, nothing built, no other product named.
+  - 2. THE FIND, THE CHAIR'S OWN ERROR: THE DOSSIER'S LOOK WAS NOT CARRIED INTO THIS CHAIR'S PICK-UP. The sixteenth
+    chair's pick-up (`docs/chair/2026-12-05/sixteenth/PICK-UP-HERE.md`) holds it in three places. ITS LANE ROWS:
+    `lane/dossier-look-f2-2026-12-05` at a4d91908b3, "the look: the section list on Economics, People, Overview and
+    Institutions, one voice, one name on a card, one form for a label, a card says a thing once", "all accepted and
+    shown to the owner", awaiting "his word on what he was shown; the switch on a live tab is not built"; and
+    `lane/dossier-look-2026-12-05` at 38a5a6a413, "the look's foundation, routes nothing", "safe to join". ITS LIST OF
+    WHAT IS THE OWNER'S: "3. The look, shown: the section list (Economics, People, Institutions), the card that says a
+    thing once, labels without a colon". ITS OWED WORK: "THE SWEEP OF THE LOOK onto the product, page family by page
+    family, each shown." This chair's pick-up and handoff named none of the three (searched under seventeen terms
+    between 17:40 and 17:45 UTC; the one hit is the owner's veto "on the look" in the paragraph of what stays his). So
+    the progress account the chair gave the owner at about 05:01 UTC on 2026-12-09 was drawn without it (that answer
+    was not re-read to confirm). TOLD TO THE OWNER IN CHAT, as the chair's error, with the description.
+  - 3. WHAT STANDS, READ BY THE CHAIR TODAY (the chair's reading, not a reader's verdict). The owner's decision of
+    2026-12-05 is in `docs/chair/2026-12-04/fifteenth/dossier-look-research/ROADMAP.md`, his words there "Do it all
+    before this release". Both lanes' tips are as the sixteenth chair left them (a4d91908b3, its last commit on
+    2026-12-06 at 11:59 UTC; 38a5a6a413); the foundation lane is an ancestor of the other; NEITHER is in the release
+    line (813e14228b) NOR in the join (cdd43784ba), by merge-base at 17:33 UTC. The lane's own account is
+    `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md` with three handoff files beside it, on the lane; its
+    sample pages are under `docs/samples/organic-craft/` there. NOT READ BY THE CHAIR: how much of each of the
+    dossier's 22 tabs the lane holds; whether the lane still merges with the join as the join stands; the rulings its
+    STATE records as received and not built.
+  - 4. THE OWNER'S APPROVAL OF 2026-12-09 AND THIS LANE: NOT RULED, NOT ASKED. His words at about 03:16 UTC ("so far I
+    approve of all of your new designs if I had not commented on them") are read by this chair as covering looks he
+    was sent pictures of and did not comment on. The sixteenth chair recorded the look's pieces as shown to him on
+    2026-12-06 with his word awaited; whether he commented on them then is not in this chair's record. So the chair
+    does not take his approval as reaching those pieces: the lane's pictures go to him old beside new, with that
+    sentence, under his veto, before any sweep is built.
+  - 5. PUT BACK ON THE OWED LIST, BEHIND THE LINE (nothing seats without his word or the window's reset on 2026-12-15
+    15:00 UTC). In order: (a) a reader on `lane/dossier-look-f2-2026-12-05`, who reads the lane's STATE and handoff
+    files and the roadmap's fourteen devices and says, tab by tab, what is built, what was shown, what is ruled and
+    not built, and whether the lane merges with the join; (b) the lane's pictures to the owner, old beside new; (c)
+    THE SWEEP OF THE LOOK onto the product, page family by page family, each shown, as the sixteenth chair wrote it;
+    (d) the foundation lane's join, on the joiner's word. WHERE IT FALLS IN T-66'S ORDER: the reader (a) is seated
+    first among the readers, because its finding sizes work this record did not count; the sweep is before the
+    release's READER CLOSE. The site rebuild's rule stands beside it: no wave of the site's pages touches the
+    dossier's own files.
+  - 6. NOTHING ELSE MOVED. Every lane's tip stands as T-66 lists it (the Create lane read again at 8b28637c92). The
+    line read at 06:51 UTC stands. The eight questions of item 32 are open; none was asked again.

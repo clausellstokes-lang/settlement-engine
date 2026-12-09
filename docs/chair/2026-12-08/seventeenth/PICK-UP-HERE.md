@@ -377,6 +377,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | closed in T-65 | SITE-PAGE CREATE L (`STOP after commit 2a`, 74e22a3c28: the search's shared parts and their arm pushed; nothing a visitor sees changed) |
 | OWED AT THE LINE, IN THE ORDER TO SEAT (T-66; it replaces T-65's row) | SITE-PAGE CREATE N (the search's field held in view; then the groups inside a fold opening on a match, the chair's pick and the owner's to strike; then the last pictures); a reader for the search (commits 1, 2a, 2b); SITE-PAGE SIGNIN 12; SITE-GROUND 14; then T-63 point 11's order, with a builder for the server veil's two finds and a second reader for its builders' plants |
 | closed in T-66 | SITE-PAGE CREATE M (`BUILT 44ea5f708`, the owner's search: one field in place of the three boxes; pictures fa615e72b sent to the owner; the lane at 8b28637c92); SERVER-VEIL CHECK 1, the reader (fdc4fba0f7: stands as the lane's table scopes it; two finds outside it need a builder; the builders' plants not read) |
+| OWED AT THE LINE, ADDED BY T-67 (T-66's row stands; this was not carried from the sixteenth chair's pick-up) | THE DOSSIER'S LOOK: a reader on `lane/dossier-look-f2-2026-12-05` (a4d91908b3), seated first among the readers, to say tab by tab what is built, shown, ruled and not built, and whether the lane merges with the join; then the lane's pictures to the owner old beside new, under his veto; then THE SWEEP OF THE LOOK onto the product, page family by page family, each shown (the sixteenth chair's words), before the release's READER CLOSE; the foundation `lane/dossier-look-2026-12-05` (38a5a6a413) was marked safe to join by the sixteenth chair |
+| closed in T-67 | no seat (none ran); the owner's question on the site's design answered in chat |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -807,6 +809,17 @@ the owner's deploy order.
    2026-12-15 15:00 UTC: the field held in view and the groups opening are NOT BUILT. HIS TO VETO: the server veil's
    lane does not join until its two finds are cured and read. ASKED: nothing new; the eight of item 32 stand, the
    eighth answered in part.
+
+36. SINCE T-66 (T-67). HIS TYPED WORDS: at about 17:28 UTC on 2026-12-09 he asked again for the chair's own
+   description of the site's design, whole, objective and exhaustive; answered in chat (a description, the chair's
+   judgement marked; no ruling). TOLD TO HIM AS THE CHAIR'S ERROR: the dossier's own redesign, which he decided on
+   2026-12-05 for before this release, was not carried into this chair's pick-up, so the progress account of about
+   05:01 UTC on 2026-12-09 was drawn without it. It stands on its two lanes as the sixteenth chair left it on
+   2026-12-06: pieces on four tabs shown to him then and his word on them awaited, no live tab switched, the sweep
+   across the product not started, in neither the release line nor the join. HIS TO SAY, NOT ASKED AS A QUESTION:
+   whether his approval of 2026-12-09 reaches the pieces he was shown on 2026-12-06; until he says, the lane's
+   pictures go to him old beside new under his veto before any sweep is built. ASKED: nothing new; the eight of item
+   32 stand.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
