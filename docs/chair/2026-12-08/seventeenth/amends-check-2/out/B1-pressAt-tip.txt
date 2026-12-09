@@ -1,0 +1,4 @@
+# B1, the six-point press probe (tools/pressAt.cjs), the living row, the tip's build unplanted (the control)
+living at 1440: topLeft link -> /compendium/living-world; topRight link -> /compendium/living-world; bottomLeft link -> /compendium/living-world; bottomRight link -> /compendium/living-world; middle link -> /compendium/living-world; gap link -> /compendium/living-world
+living at 390: topLeft link -> /compendium/living-world; topRight link -> /compendium/living-world; bottomLeft link -> /compendium/living-world; bottomRight link -> /compendium/living-world; middle link -> /compendium/living-world; gap link -> /compendium/living-world
+# the same probe on the builds of B1-P4 and B1-P5: in each, points of the row stay on /about/guide while the guard is green (the points by message)

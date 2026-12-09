@@ -1,0 +1,34 @@
+# B2 (tools/hover.cjs, tools/b2.sh), 1440, Chromium: computed inks (label colour and underline / line colour) and pixels of the row's picture
+u-pre tiers line inside the link: False | rest: label (74, 59, 34) / line (74, 59, 34) ; onLabel: label (27, 20, 8) / line (74, 59, 34) ; onGap: label (74, 59, 34) / line (74, 59, 34) ; onLine: label (74, 59, 34) / line (74, 59, 34)
+u-pre living line inside the link: False | rest: label (74, 59, 34) / line (74, 59, 34) ; onLabel: label (27, 20, 8) / line (74, 59, 34) ; onGap: label (74, 59, 34) / line (74, 59, 34) ; onLine: label (74, 59, 34) / line (74, 59, 34)
+u-tip tiers line inside the link: True | rest: label (74, 59, 34) / line (74, 59, 34) ; onLabel: label (27, 20, 8) / line (74, 59, 34) ; onGap: label (27, 20, 8) / line (74, 59, 34) ; onLine: label (27, 20, 8) / line (74, 59, 34)
+u-tip living line inside the link: True | rest: label (74, 59, 34) / line (74, 59, 34) ; onLabel: label (27, 20, 8) / line (74, 59, 34) ; onGap: label (27, 20, 8) / line (74, 59, 34) ; onLine: label (27, 20, 8) / line (74, 59, 34)
+master tiers line inside the link: True | rest: label (201, 162, 76) / line (44, 34, 16) ; onLabel: label (201, 162, 76) / line (44, 34, 16) ; onGap: label (201, 162, 76) / line (44, 34, 16) ; onLine: label (201, 162, 76) / line (44, 34, 16)
+master living line inside the link: True | rest: label (201, 162, 76) / line (44, 34, 16) ; onLabel: label (201, 162, 76) / line (44, 34, 16) ; onGap: label (201, 162, 76) / line (44, 34, 16) ; onLine: label (201, 162, 76) / line (44, 34, 16)
+u-pre-tiers-rest.png vs u-pre-tiers-onLabel.png: 717 px differ of 26800
+u-pre-tiers-rest.png vs u-pre-tiers-onGap.png: 0 px differ of 26800
+u-pre-tiers-rest.png vs u-pre-tiers-onLine.png: 0 px differ of 26800
+u-pre-living-rest.png vs u-pre-living-onLabel.png: 658 px differ of 26264
+u-pre-living-rest.png vs u-pre-living-onGap.png: 0 px differ of 26264
+u-pre-living-rest.png vs u-pre-living-onLine.png: 0 px differ of 26264
+u-tip-tiers-rest.png vs u-tip-tiers-onLabel.png: 717 px differ of 26800
+u-tip-tiers-rest.png vs u-tip-tiers-onGap.png: 717 px differ of 26800
+u-tip-tiers-rest.png vs u-tip-tiers-onLine.png: 717 px differ of 26800
+u-tip-living-rest.png vs u-tip-living-onLabel.png: 658 px differ of 26264
+u-tip-living-rest.png vs u-tip-living-onGap.png: 658 px differ of 26264
+u-tip-living-rest.png vs u-tip-living-onLine.png: 658 px differ of 26264
+master-tiers-rest.png vs master-tiers-onLabel.png: 0 px differ of 16426
+master-tiers-rest.png vs master-tiers-onGap.png: 0 px differ of 16426
+master-tiers-rest.png vs master-tiers-onLine.png: 0 px differ of 16426
+master-living-rest.png vs master-living-onLabel.png: 0 px differ of 16426
+master-living-rest.png vs master-living-onGap.png: 0 px differ of 16426
+master-living-rest.png vs master-living-onLine.png: 0 px differ of 16426
+u-pre-tiers-rest.png vs u-tip-tiers-rest.png: 0 px differ of 26800
+u-pre-tiers-onLabel.png vs u-tip-tiers-onLabel.png: 0 px differ of 26800
+u-pre-tiers-onGap.png vs u-tip-tiers-onGap.png: 717 px differ of 26800
+u-pre-tiers-onLine.png vs u-tip-tiers-onLine.png: 717 px differ of 26800
+u-pre-living-rest.png vs u-tip-living-rest.png: 0 px differ of 26264
+u-pre-living-onLabel.png vs u-tip-living-onLabel.png: 0 px differ of 26264
+u-pre-living-onGap.png vs u-tip-living-onGap.png: 658 px differ of 26264
+u-pre-living-onLine.png vs u-tip-living-onLine.png: 658 px differ of 26264
+(u-pre = 4945e44954, u-tip = 2f30affdd, master = 813e14228b)
