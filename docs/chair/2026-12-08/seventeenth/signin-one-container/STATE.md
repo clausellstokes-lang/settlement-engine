@@ -6,6 +6,9 @@ chair, from 2026-12-09 03:06 UTC. The pick under measure (the chair's, the owner
 container for sign in, create account and forgot password; /signin, /register and /reset-password stay valid and open
 the pop-up over the landing page; set a new password, verify email and email confirmed stay pages.
 
+CLOSE: every unit (A to G) measured and written; the plan whole in F. The pushes: `4520da95d` (A), `6d83678ac` (the pictures,
+alone), `b4b5f7b4a` (B to E), and this commit (F, G, the plant, the resume plan).
+
 ## WHAT COULD OVERTURN THE PICK (plainly, as found)
 
 1. NOTHING FOUND SO FAR OVERTURNS IT. Every flow of the three runs inside the pop-up today (the panel switches state in
@@ -204,6 +207,13 @@ column, the body `overflowY: auto`) at every width, not only `isMobile`. A layou
 `modalFrame` proof and `signinSheet`'s arm 1 read the frame: the width 420 and the band stay; at 1440 x 900 nothing
 moves, because every state is shorter than 810).
 
+THE PLANT (`popup.mjs measure --plant`: the dialog's inner scroll made `hidden` and 600 px of empty space put above the
+form in every state): the readings turn red as they must: at 390 x 500 sign in "first 1 / 12, reachable 1 / 12", create
+account "3 / 9, 3 / 9"; at 1440 x 600 sign in "5 / 12" with seven controls focused out of view; two states not reached
+(their button pushed off the window), exit 1. One limit of the Tab reading, said plainly: a control clipped by a box
+that hides its overflow is scrolled into view by the browser when it takes focus, so the Tab check catches a control cut
+by the WINDOW (the desk's finding) and not one cut by such a box; the wheel's reachability reading catches both.
+
 PICTURES (commit `6d83678ac`, pushed alone; deviceScaleFactor 2): `pictures/popup-create-account-390x844-whole.jpg` beside
 `pictures/page-register-390-full.jpg`; `popup-create-account-390x500-top.jpg` and `-bottom.jpg` (the keyboard stand-in);
 `popup-create-account-1440x900-whole.jpg` beside `page-register-1440-full.jpg`; `popup-signin-1440x600-cut.jpg` (the band
@@ -257,3 +267,117 @@ EVERY TEST, CENSUS ROW, REGISTRY ENTRY AND STORED FIGURE THAT NAMES THEM, AND WH
 | `docs/chair/.../rebuild-guard/tools/pages.mjs:79-82` | proof rows `signin`, `signin-next`, `register`, `reset-password` (inventory 34 to 36) | each would move whole (a landing with a pop-up); `auth-modal` (:78) stays |
 | the sign-in lane's proofs (`site-pages/signin/tools/`): `fieldTable.mjs` (the page rows), `firstScreen.mjs` (pages mode), `states.mjs` (the rest states of /signin, /register, /reset-password and the reset steps, `STATES` rows 1-3, 6-8), `pictures.mjs`; readings under `part0/`, `states/` | the three pages | RETIRE for the three (their readings stay as the record of the pages); the pop-up's modes (`firstScreen --pages modal`, `modalFrame`, `modalKeys`) and the four mail pages' states stay |
 | goldens | none found: no snapshot or golden in `tests/` names the three | nothing |
+
+## F. THE PLAN (steps a builder seat takes one at a time; the site works after each)
+
+Every step: product files by explicit path, one commit, the gates by name through `gate-tail.sh` (every test that reads a
+file it changes, listed in unit E), the arm RED FIRST at the step's base and green at its tip, its PLANT (the cure undone
+on purpose) red. The census rows that move are listed for the owner, never re-recorded. The guarantee carried by every
+step: what each form sends, its fields, their names, kinds, order and autocomplete, equal to today's (SIGNIN 7's
+`fieldTable.mjs --compare`, the pop-up's rows: EQUAL).
+
+STEP 1. THE BOUND AT EVERY WIDTH (`AuthModal.jsx` only; layout).
+- Change: `maxHeight: '90dvh'`, the flex column and the body's `overflowY: 'auto'` apply at every width, not only `isMobile`.
+- Guarantee: at 1440 x 900 and at 390 every state is unchanged to the pixel (each state is shorter than 90% of 900); at
+  1440 x 600 every control is reachable.
+- Arm, red first: `popup.mjs measure` at 1440 x 600: "reachable 12 / 12" in sign in and sign in refused (today 10 / 12 and
+  9 / 12); a unit arm beside `signinSheet`'s pop-up describe: rendered with `isMobile={false}`, the dialog's box carries
+  the bound and its body scrolls (red today).
+- Plant: the bound restored to `isMobile` only: the arm red.
+- STOPs: `modalFrame.mjs` (SIGNIN 7) not EQUAL at 1440 x 900 or 390; any phone census row moves.
+
+STEP 2. THE POP-UP TAKES ITS STATE, ITS SUCCESS AND ITS NOTICE (`AuthModal.jsx` only; no caller changes).
+- Change: props `initialMode` ('signin' default), `onAuthed` (`onClose` default), `notice` (a refusal, default none,
+  drawn by the same `SheetRefusal` above the panel as SignInPage draws it).
+- Guarantee: every opener today passes none of them, so every pop-up is today's.
+- Arm, red first: rendered with `initialMode="signup"` it shows "Confirm password" and "Create account"; with
+  `initialMode="reset"`, "Continue"; with a `notice`, the line (all red today: the props are ignored).
+- Plant: the prop not passed to AuthPanel: red.
+- STOPs: any existing pop-up test (`authModalKeyGuard`, `signinSheet`, `authMobileReflow`) moves.
+
+STEP 3. THE THREE ADDRESSES OPEN THE POP-UP OVER THE LANDING (`App.jsx`, `AppViews.jsx`, `src/config/pageBackgrounds.js`,
+and the notice's helper moved out of SignInPage into `src/lib/`).
+- Change: AppViews' landing row takes the three views in its own row shape; App mounts the pop-up when the view is one
+  of the three and the reader is signed out: `initialMode` from the view (signin, signup, reset), `notice` the guarded
+  `next`'s refusal, `onAuthed` replacing the address with the safe `next` or `/create` (the pages' rule, `isSafeNextPath`),
+  and CLOSING IT (X or the dim ground) REPLACES THE ADDRESS WITH `/`, the landing's own (my recommendation, as the chair
+  leaned: the reader sees the landing they were already looking at, a reload does not reopen it, Back does not reopen it).
+  One effect beside the guard: a member at /signin or /register goes to the safe `next` or /create (moved from the
+  pages); a member at /reset-password goes the same way (THE OWNER'S WORD: today the member stays and sees the forgot
+  form, which the anon-only pop-up cannot show; unit B). The tabs inside switch in place; the address does not follow
+  them. The page files stay on disk, unrendered, for one step.
+- Guarantees: every address works; `?next=` honoured for a member and for every sign-in made in the pop-up (MORE than
+  today: a password sign-in on today's page drops it, unit B; the chair's word to accept the cure); every way in of unit
+  A still reaches the same form.
+- Arms, red first (on the stub, by `addresses.mjs` and `popup.mjs`, extended with a `--rows popup` mode): at /signin,
+  /register, /reset-password a visitor sees the pop-up in sign in, create account, forgot password over the landing (red
+  today: a page, no dialog); /signin?next=%2Ffounders, a password sign-in in the pop-up, ends on /founders (red today on
+  the page: /create); closing the pop-up at /register ends on `/` with the landing; a member at /register?next=%2Faccount
+  ends on /account (GREEN today and after: a hold, not an arm). Unit tests: `routeTitleContract` rewritten to App at the
+  address (the tab titles stay "Sign in", "Create your account", "Reset your password").
+- Plants: the mode not passed (every address opens on sign in); `onAuthed` without `next` (lands /create): each red.
+- STOPs: the phone census's floor of live routes reads anything but 26 (the table row shape keeps it; unit E); a road of
+  unit A that no longer reaches a form. LISTED FOR THE OWNER, not a stop: the three census rows read the landing's figures
+  (files 11 to 19, floored 7 or 6 to 8, ruled 1 to 4, bare 0 to 19), `viewGrounds`'s table, `e2e/pinned-footer.spec.js:294`.
+
+STEP 4. THE THREE PAGE FILES GO (`SignInPage.jsx`, `RegisterPage.jsx`, `ResetPasswordPage.jsx` deleted; AppViews' three
+lazy imports; `AUTH_MODE_VIEW` and `onModeChange` in AuthPanel if no caller is left).
+- Guarantee: nothing a person sees moves (they were unrendered since step 3).
+- Arm: the field table EQUAL; `campaignRuntimeRouteGate`'s list loses `'auth/SignInPage.jsx'` (red until it does); the
+  page-rendering tests of unit E retired or rewritten to the pop-up (each named in the commit, before beside after).
+- Plant: a page file restored and rendered: the sign-in lane's `signinSheet` pop-up arms still green, the retired page
+  arms absent.
+- STOPs: a file outside unit E's list imports one of the three.
+
+STEP 5 (THE OWNER'S WORD; optional). THE ROADS INSIDE THE SITE OPEN THE POP-UP WHERE THE READER IS: G2 (Compendium), G3
+(Library), G4 and G5 (the map), G6 (the dossier's rung), G14 (/about/guide) call `setAuthModalOpen` instead of travelling
+to /signin and losing their page. Each road a file; each its own arm. Without this step they still work (the address
+opens the pop-up over the landing), but the reader loses the page they were on, which the pop-up was chosen to keep.
+
+STEP 6 (THE OWNER'S WORDS; not the build's). The pop-up's heading by state ("Welcome back", "Create your account",
+"Reset your password": unit C, word 1); the reset mail's `redirectTo` to `/set-new-password` (top finding 3); Escape
+closing the pop-up (SIGNIN 7's finding, measured again here) and Tab kept inside it.
+
+WHERE NEW PASSWORD LANDS after its success: the other seat's `navigate('signin')` stands as built: under the pick that
+address opens the pop-up in sign in over the landing; nothing more to build. New password's "ask again"
+(`navigate('reset-password')`) opens it in forgot password; Verify's and Confirmed's "Back to sign in" open it in sign in.
+
+## G. THE EXCEPTION'S COST (moving set a new password, verify email and email confirmed into the pop-up too): a list, no plan
+
+WHAT IT WOULD TAKE:
+- Three more states in the pop-up (New password's form, its no-link state and its success; Verify's confirming,
+  confirmed and expired; Confirmed's confirming, confirmed and failed), each with the timers the pages hold (Verify's
+  1.6 s and New password's 1.2 s hand-offs into the app).
+- THE SHELL'S RULE CHANGES IN KIND: the pop-up is mounted for signed-out readers only (`App.jsx:886`). Every one of the
+  three links opens a session as it lands (a recovery session, a confirmed sign-up), so each would need the pop-up shown
+  to a SIGNED-IN reader, by mode: a new rule in the shell, where today there is one plain one.
+- The recovery event is latched at the client's creation (`src/lib/supabase.js:121`) and read by New password alone;
+  the pop-up would take over that reading.
+- The same census and test movement as unit E, again: three more phone census rows (each would read the landing's
+  figures), `routeTitleContract`'s set-new-password and verify rows, `viewGrounds`, the sign-in lane's `states.mjs` (eleven
+  of its states are these pages'), `signinSheet`'s three page arms.
+- The addresses stay valid (the auth-recovery function's `/set-new-password`, the sign-up mail's `/confirm-email`), so no
+  mail and no hosted setting would change.
+
+WHAT IT WOULD RISK:
+- A stray click on the dim ground (or Escape, once it works) closes New password mid-recovery: the recovery link is used
+  up and the session it opened stays live, so the reader is signed in without a password they know and must ask again.
+- Email confirmed's own words tell the reader to close the tab (`auth.confirm.closeTab`, a second tab opened by the
+  mail): a pop-up over a landing saying "close this tab" reads wrong.
+- Nothing is behind these three: the landing under them would be decoration, and the pop-up's frame (band, "Close")
+  promises a page to return to that the reader did not come from.
+- The pages are the sign-in lane's most measured states (SIGNIN 8, unit (2)); moving them retires that record.
+
+## RESUME PLAN (a successor starts from STATE alone)
+
+SETUP: `npm ci`; `node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build --tree . --work <dir>`
+(about 4 minutes); then `node tools/addresses.mjs --dist <dir>/configured --out <file>` (unit B, about 2 minutes, `--plant`
+for its control) and `node tools/popup.mjs measure|pictures --dist <dir>/configured --out <file|dir>` (units C and D,
+about 3 minutes; `--plant` for its control). Both launch the system browser (`/opt/pw-browsers/chromium`). Every unit is
+done; a builder starts at unit F, step 1.
+
+NOT MEASURED, AND WHY (STOP rule 5): the hosted service's redirect allow-list and its mail templates (whether
+`/reset-password` and `/set-new-password` are allow-listed; the repository holds only the local `config.toml`); a real
+Google, Discord or sign-in-link return (they need a real account; by the code they land on `/`); a real phone keyboard
+(390 x 500 stands in for it); the order of the store's tier change against the form's `onAuthed` against the real service
+(measured on the stub; inferred to hold, since the order is the store's own).
