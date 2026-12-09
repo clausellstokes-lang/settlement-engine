@@ -5,12 +5,21 @@
  * its own one place: `primitives/Segmented.jsx` and `primitives/MobileTabStrip.jsx`. Each is read
  * here rendered, every size, at a desk and at a phone, as the browser reads it.
  *
- * THE DRAWING: square, no ground of its own, no shadow, every run 14 px. Segmented's group is a
- * hairline box in the hairline ink (`--oc-ink-hairline`); the tab strip keeps its one hairline under
- * the row, in the same ink. CHOSEN (Segmented's `aria-pressed`, the strip's `aria-selected`): the
- * deepest ink (`--oc-ink-deepest`), weight 800, a 2 px rule under in the deepest ink. UNCHOSEN: the
- * secondary ink (`--oc-ink-secondary`), weight 600, the same 2 px rule kept transparent (so the row
- * does not move when the choice does). A choice is told by weight and the rule, never by hue alone.
+ * THE TAB STRIP'S DRAWING (unit 6, standing): square, no ground of its own, no shadow, every run
+ * 14 px; one hairline under the row in the hairline ink (`--oc-ink-hairline`). CHOSEN
+ * (`aria-selected`): the deepest ink (`--oc-ink-deepest`), weight 800, a 2 px rule under in the
+ * deepest ink. UNCHOSEN: the secondary ink (`--oc-ink-secondary`), weight 600, the same 2 px rule
+ * kept transparent (so the row does not move when the choice does). Told by weight and the rule.
+ *
+ * SEGMENTED'S DRAWING (unit 6b, the chair's ruling (c): ONE DRAWING FOR EACH KIND OF CONTROL; a
+ * switch tells its chosen side by THE FILLED BOX, drawn as Create's mode switch draws it, its face
+ * read from `generate/crChip.js` on lane/site-page-create-2026-12-08 at 303794cb9b): the group has
+ * no box, no ground, no shadow, no gap between its options. Each option is square, 14 px, its own
+ * 1 px hairline, its ground riding the button state floor (`sf-btn`, `--sf-btn-bg`, so its hover
+ * is the shared Button's). CHOSEN (`aria-pressed`): ground and hairline the strong ink
+ * (`--oc-ink-strong`), letters the page's tone (`--sem-page-bg`), weight 800. UNCHOSEN: the
+ * button's plain face, ground `--oc-btn-fill`, hairline `--oc-btn-border`, letters `--oc-btn-ink`,
+ * weight 600. No gold. Told by the filled box AND the weight, never by hue alone.
  *
  * NOT READ HERE, AND NOT CHANGED: the words, the roles, `aria-pressed` / `aria-selected`, the roving
  * tab index, the arrow keys, the 44 px floor at a phone, the edge cue. Those are the pins'
@@ -27,6 +36,11 @@ afterEach(() => cleanup());
 const DEEPEST = 'var(--oc-ink-deepest)';
 const SECONDARY = 'var(--oc-ink-secondary)';
 const HAIRLINE = 'var(--oc-ink-hairline)';
+/** Create's switch face (crChip.js at 303794cb9b), chosen and unchosen. */
+const SWITCH = {
+  chosen: { ground: 'var(--oc-ink-strong)', hairline: 'var(--oc-ink-strong)', letters: 'var(--sem-page-bg)', weight: '800' },
+  other: { ground: 'var(--oc-btn-fill)', hairline: 'var(--oc-btn-border)', letters: 'var(--oc-btn-ink)', weight: '600' },
+};
 
 /** A matchMedia that answers the phone's query (max-width: 639px) as `phone` says. */
 function setViewport(phone) {
@@ -70,7 +84,7 @@ function expectFloor(root, label) {
   }
 }
 
-/** The chosen and unchosen face, as proposal item 4 states it. */
+/** The tab strip's chosen and unchosen face, as proposal item 4 states it (weight and the 2 px rule). */
 function expectFace(el, chosen, label) {
   const ink = chosen ? DEEPEST : SECONDARY;
   // the rule under, written as the shorthand or as its three longhands
@@ -78,6 +92,38 @@ function expectFace(el, chosen, label) {
     || [el.style.borderBottomWidth, el.style.borderBottomStyle, el.style.borderBottomColor].filter(Boolean).join(' ');
   expect({ label, color: el.style.color, weight: String(el.style.fontWeight), rule })
     .toEqual({ label, color: ink, weight: chosen ? '800' : '600', rule: `2px solid ${chosen ? DEEPEST : 'transparent'}` });
+}
+
+/** The switch's face (unit 6b): the filled box, its own hairline, square, 14 px, no shadow, no gold. */
+function expectSwitchFace(el, chosen, label) {
+  const want = chosen ? SWITCH.chosen : SWITCH.other;
+  expect({
+    label,
+    stateFloor: /(^| )sf-btn( |$)/.test(el.className),
+    ground: el.style.getPropertyValue('--sf-btn-bg').trim(),
+    inlineGround: el.style.background || el.style.backgroundColor || '',
+    image: el.style.backgroundImage || '',
+    border: el.style.border,
+    letters: el.style.color,
+    weight: String(el.style.fontWeight),
+    size: window.getComputedStyle(el).fontSize,
+    radius: /^(|0|0px)$/.test(el.style.borderRadius),
+    shadow: /^(|none)$/.test(el.style.boxShadow),
+    opacity: /^(|1)$/.test(el.style.opacity),
+  }).toEqual({
+    label,
+    stateFloor: true,
+    ground: want.ground,
+    inlineGround: '',
+    image: '',
+    border: `1px solid ${want.hairline}`,
+    letters: want.letters,
+    weight: want.weight,
+    size: '14px',
+    radius: true,
+    shadow: true,
+    opacity: true,
+  });
 }
 
 const OPTIONS = [
@@ -94,7 +140,7 @@ const TABS = [
 ];
 
 describe.each([['a desk', false], ['a phone', true]])('unit 6 at %s', (_where, phone) => {
-  it('Segmented draws the one drawing, at both sizes, chosen and unchosen', async () => {
+  it('Segmented draws the switch (unit 6b): the filled box, at both sizes, chosen and unchosen', async () => {
     const { Segmented } = await parts(phone);
     for (const size of ['sm', 'md']) {
       const { container, unmount } = render(
@@ -104,11 +150,14 @@ describe.each([['a desk', false], ['a phone', true]])('unit 6 at %s', (_where, p
       const label = `segmented/${size}`;
       expectBare(group, label);
       expectFloor(group, label);
-      expect({ label, box: group.style.border }).toEqual({ label, box: `1px solid ${HAIRLINE}` });
-      for (const btn of group.querySelectorAll('button')) {
+      // the group has no box of its own and no gap: each option carries its own hairline
+      expect({ label, box: group.style.border, gap: group.style.gap })
+        .toEqual({ label, box: expect.stringMatching(/^(|none|0|0px)$/), gap: expect.stringMatching(/^(0|0px)$/) });
+      const btns = [...group.querySelectorAll('button')];
+      expect({ label, chosen: btns.filter((b) => b.getAttribute('aria-pressed') === 'true').length }).toEqual({ label, chosen: 1 });
+      for (const btn of btns) {
         const chosen = btn.getAttribute('aria-pressed') === 'true';
-        expectBare(btn, `${label}/${btn.textContent}`);
-        expectFace(btn, chosen, `${label}/${btn.textContent}`);
+        expectSwitchFace(btn, chosen, `${label}/${btn.textContent}`);
       }
       unmount();
     }

@@ -1,6 +1,7 @@
-import { FS, SP, sans } from '../theme.js';
+import { SP, sans } from '../theme.js';
 import { useIconsOn } from './IconsContext.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { switchFace } from './switchFace.js';
 
 /**
  * primitives/Segmented: a toggle for 2-4 mutually exclusive views.
@@ -9,13 +10,16 @@ import useIsMobile from '../../hooks/useIsMobile.js';
  * filters, view modes) where tabs would be too heavy and a dropdown hides
  * the choices. Style by task, not HTML semantics (P8).
  *
- * THE DRAWING (shared controls unit 6, the proposal's item 8, "chosen as in 4"; guarded by
- * tests/components/segmentedTabsDrawing.test.jsx): square, a hairline box in the hairline ink, no
- * ground of its own, no shadow, 14 px at both sizes. The chosen option is the deepest ink, weight
- * 800, with a 2 px rule under in the same ink; the rest the secondary ink, weight 600, the rule kept
- * transparent so nothing moves when the choice does. The choice reads in two channels (weight and
- * the rule), not colour alone (P7). Nothing it does changed: `aria-pressed`, the group's name, the
- * 44 px floor at a phone.
+ * THE DRAWING (shared controls unit 6b, the chair's ruling (c), ONE DRAWING FOR EACH KIND OF CONTROL;
+ * guarded by tests/components/segmentedTabsDrawing.test.jsx): a switch, so it tells its chosen side by
+ * THE FILLED BOX, as Create's mode switch does, through the one face `primitives/switchFace.js`: the
+ * chosen option filled with the strong ink, letters the page's tone, weight 800; the rest the button's
+ * plain face, weight 600; each option its own 1 px hairline; square, no shadow, 14 px at both sizes.
+ * The group has no box, no ground and no gap of its own. The choice reads in two channels (the fill
+ * and the weight), not colour alone (P7). ITS SIZES ARE ITS OWN AND UNCHANGED: the group's padding
+ * (4 px by 3 px) keeps its outer box exactly as wide and tall as the 3 px padding, 1 px box and 2 px
+ * gap did; each option's 1 px hairline top and bottom takes the place of the 2 px rule under. Nothing
+ * it does changed: `aria-pressed`, the group's name, the 44 px floor at a phone.
  *
  * @param {Object} props
  * @param {{id:string,label:React.ReactNode,icon?:React.ComponentType<{size?:number}>}[]} props.options
@@ -42,8 +46,8 @@ export default function Segmented({ options = [], value, onChange, size = 'md', 
       role="group"
       aria-label={ariaLabel}
       style={{
-        display: 'inline-flex', padding: 3, gap: 2,
-        border: '1px solid var(--oc-ink-hairline)',
+        // no box and no gap (the switch's face); the padding keeps the outer size the box gave
+        display: 'inline-flex', padding: '4px 3px', gap: 0,
       }}
     >
       {options.map((o) => {
@@ -55,22 +59,17 @@ export default function Segmented({ options = [], value, onChange, size = 'md', 
             type="button"
             onClick={() => onChange(o.id)}
             aria-pressed={active}
-            className="oc-m-press"
+            className="oc-m-press sf-btn"
             style={{
               display: 'inline-flex', alignItems: 'center', gap: SP.xs,
               // undefined off-mobile: React emits no minHeight at all, so the
               // desktop style attribute is byte-identical to before.
               minHeight,
               padding: `${padY}px ${padX}px`,
-              borderTop: 'none', borderLeft: 'none', borderRight: 'none', cursor: 'pointer',
-              borderBottomWidth: 2, borderBottomStyle: 'solid',
-              borderBottomColor: active ? 'var(--oc-ink-deepest)' : 'transparent',
-              background: 'transparent',
-              // The oc ink ramp: the deepest ink for the chosen cell, the
-              // receding secondary ink for the rest (organic craft §3 ink density).
-              color: active ? 'var(--oc-ink-deepest)' : 'var(--oc-ink-secondary)',
-              fontFamily: sans, fontSize: FS['14'],
-              fontWeight: active ? 800 : 600,
+              cursor: 'pointer',
+              fontFamily: sans,
+              // THE SWITCH'S FACE, from its one place: the filled box (ground, hairline, letters, weight, 14 px)
+              ...switchFace(active),
               whiteSpace: 'nowrap',
             }}
           >

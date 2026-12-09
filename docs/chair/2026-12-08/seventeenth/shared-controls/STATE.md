@@ -1246,3 +1246,68 @@ FOLDING CREATE'S SWITCH ONTO THE SHARED SEGMENTED (one line for a later seat): C
 options={MODE_OPTIONS} value onChange={(id) => id !== value && onChangeMode(id)} ariaLabel="Generation mode" />` again, which
 needs Segmented to carry the 44 px height at a desk too (crChip's `minHeight: 44`; Segmented floors 44 only at a phone) and
 its `.cr-modes-group` layout, and `crChip.js` then serves only Create's other chips.
+
+## SHARED CONTROLS 7
+
+`git rev-parse HEAD` at the start: ce3652f8fb486a3c5268cbc87e51cd165cd26b13 (the local branch stood at 5796fe3466 and was
+fast-forwarded to the lane's tip ce3652f8fb; nothing else in the tree). Seat 7 is this lane's one writer; it builds UNIT 6b
+and nothing after it. Started 2026-12-09T04:13Z.
+
+### UNIT 6b, SEGMENTED'S CHOSEN SIDE, THE FILLED BOX (the chair's ruling (c)): GUARD AND FACE BUILT (this commit)
+
+THE FACE, READ FROM THE CREATE LANE'S TIP: `lane/site-page-create-2026-12-08` at 303794cb9b49e2343594dde35c3407b6e6ac6dc9,
+`src/components/generate/crChip.js` and `ChangeModeBar.jsx` (and `src/styles/createForms.css`, which lays the group). The
+face is THE SAME as the plan's step 1 quoted from fe06914c, nothing old beside new to say: chosen ground and hairline
+`var(--oc-ink-strong)`, letters `var(--sem-page-bg)`, 800; unchosen ground `var(--oc-btn-fill)`, hairline
+`var(--oc-btn-border)`, letters `var(--oc-btn-ink)`, 600; 14 px; square (`borderRadius: 0`). The chips are the shared
+Button, so the ground rides `--sf-btn-bg` and the hover is the state floor's (`.sf-btn:hover`, a11y.css). The group
+(`.sg .cr-modes-group`): `display: flex; gap: 0`, no box. Create's own padding (8px 16px), 44 px height and line height
+1.2 are SIZES, not the face, and are not taken (the prompt: the height is not part of the face).
+
+THE PLAN'S TWO OPEN CHOICES, AS RULED BY THE PROMPT: each option carries its own 1 px hairline; the group has no box of its
+own (and no gap, as `.cr-modes-group`). The 2 px rule goes.
+
+WHAT WAS BUILT. One place for the face: `src/components/primitives/switchFace.js` (new), `switchFace(chosen)` returns the
+border, `--sf-btn-bg`, colour, 14 px and weight; it writes no corner (the browser's corner for a button is 0; the check
+below reads it). `Segmented.jsx` spreads it on each option and adds the class `sf-btn` (the state floor, so its hover is
+the shared Button's), drops its own transparent ground, its 2 px rule and its ink pair, and drops the group's box and gap.
+ITS SIZES ARE KEPT TO THE PIXEL: the group's padding goes from 3 px to 4 px by 3 px, so its outer box is exactly as wide
+and tall as before (old: 3 px padding + 1 px box a side, 2 px gaps; new: 4 px by 3 px padding, each option 1 px hairline
+a side, no gap; old width 6 + options + 2n, new 6 + options + 2n; height the same); each option's 1 px top and bottom
+hairline stands where the 2 px rule under stood, so each option is as tall as before. The letters sit 1 px higher in
+each option (the hairline is 1 px over and 1 px under, where it was 0 over and 2 under). The Create lane may later point
+`crChip.js` at `switchFace.js`; folding Create's switch onto Segmented stays the later seat's line above.
+
+THE READER'S TABLE (every test added or edited):
+
+| test | the guarantee BEFORE (word for word) | the guarantee AFTER (word for word) | at ce3652f8fb | at this tip |
+|---|---|---|---|---|
+| `tests/components/segmentedTabsDrawing.test.jsx`, the Segmented arm (desk and phone) | "Segmented draws the one drawing, at both sizes, chosen and unchosen": the group a hairline box `1px solid var(--oc-ink-hairline)`; each option no ground, chosen `var(--oc-ink-deepest)` 800 with `2px solid var(--oc-ink-deepest)` under, unchosen `var(--oc-ink-secondary)` 600 with `2px solid transparent` | "Segmented draws the switch (unit 6b): the filled box, at both sizes, chosen and unchosen": the group no box, no ground, gap 0, exactly one option pressed; each option carries `sf-btn`, no inline ground, `--sf-btn-bg` chosen `var(--oc-ink-strong)` / unchosen `var(--oc-btn-fill)`, border `1px solid` chosen `var(--oc-ink-strong)` / unchosen `var(--oc-btn-border)`, letters chosen `var(--sem-page-bg)` / unchosen `var(--oc-btn-ink)`, weight 800 / 600, 14 px, square, no shadow, not dimmed | RED, 2 of 4 (both Segmented arms: box `1px solid var(--oc-ink-hairline)`, gap `2px`) | GREEN 4 of 4 |
+| same file, the MobileTabStrip arm | unchanged (weight and the 2 px rule) | unchanged; its header and helper comment now say it is the tab strip's face alone | green | green |
+| `tests/design/contrast.test.js`, new describe "THE SWITCH'S FACE: the filled box and the plain face (WCAG AA 4.5:1)" | (none) | the tokens read from `organicVars.css` and `tokens.js` (`#2C2210`, `#FBF5E6`, `#F4EAD0`, `#2C2210`); `--sem-page-bg` on `--oc-ink-strong` >= 4.5; `--oc-btn-ink` on `--oc-btn-fill` >= 4.5; the hairline `--oc-btn-border` on the page >= 3 | green (pins the tokens only) | GREEN 80 of 80 |
+
+THE PLANTS (each in the tree, the guard run by name, the file restored; sha256 of `switchFace.js` 63d70094af2a2619 and of
+`Segmented.jsx` 29c6d534987a54df, before and after, equal):
+
+| plant | where | the guard |
+|---|---|---|
+| chosen told by weight alone (no filled box: chosen ground the plain fill, letters the button ink) | switchFace.js | RED 2 of 4 |
+| a gold ground on the chosen side (`var(--oc-gold)`) | switchFace.js | RED 2 of 4 |
+| a corner (`borderRadius: 6`) | switchFace.js | RED 2 of 4 |
+| 12 px | switchFace.js | RED 2 of 4 |
+| a shadow | switchFace.js | RED 2 of 4 |
+| the group's hairline box back | Segmented.jsx | RED 2 of 4 |
+
+THE READERS, by name (every test that names Segmented or reads its file, the kill list, contrast, the phone census,
+designPrimitives): 13 files, 213 of 216 green; the 3 red are `phoneChromeFloor.census` "every written ruling is
+registered" (Badge.jsx and FounderBadge.jsx rows, unit 5's), the SAME 3 red at ce3652f8fb in a scratch worktree: not this
+unit's, nothing re-recorded. `rawColorLiteral`, `lucideTotality`: 30 of 30. eslint on the four files: clean.
+
+CONTRAST: the chosen side 14.37 to 1 (#FBF5E6 on #2C2210); the other sides 13.05 to 1 (#2C2210 on #F4EAD0). LOWEST TEXT
+CONTRAST 13.05. The unchosen hairline as a boundary: 3.17 on the page (#A6863C on #FBF5E6), the shared Button's own.
+
+CEILINGS (`tools/ceilings.mjs`, base ce3652f8fb beside this tip): EQUAL, every row; Segmented.jsx 0 0 0 0 0 at both;
+`switchFace.js` holds none of the five patterns. Nothing rises, nothing falls.
+
+NEXT IN THIS SECTION: the one-drawing check by a browser (table below when made); the Realm's and the DM screen's pictures,
+pushed alone; the proof on the seven pages; the rest of the pictures.

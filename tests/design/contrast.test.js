@@ -532,3 +532,26 @@ describe('THE PAINTED ARROW HEADER: the plate slip and the ring tones (the fourt
     expect(ratio(house, INK)).toBeLessThan(AA_TEXT);
   });
 });
+
+// THE SWITCH'S FACE (shared controls unit 6b, src/components/primitives/switchFace.js, the face Create's mode switch
+// draws in generate/crChip.js): the chosen side's letters (--sem-page-bg, the page's tone, emitted from tokens.js
+// semantic.pageBg) on its filled box (--oc-ink-strong), and the other sides' letters (--oc-btn-ink) on the button's
+// plain fill (--oc-btn-fill). Read from the files that define the tokens, so a palette edit re-runs the floor.
+describe('THE SWITCH\'S FACE: the filled box and the plain face (WCAG AA 4.5:1)', () => {
+  const READ = (rel) => readFileSync(join(process.cwd(), rel), 'utf8');
+  const vars = READ('src/styles/organicVars.css');
+  const tok = (name) => (vars.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`)) || [])[1];
+
+  test('the chosen side: the page\'s tone on the strong ink', async () => {
+    const { semantic } = await import('../../src/design/tokens.js');
+    expect({ ground: tok('oc-ink-strong'), letters: semantic.pageBg }).toEqual({ ground: '#2C2210', letters: '#FBF5E6' });
+    expect(ratio(semantic.pageBg, tok('oc-ink-strong'))).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+
+  test('the other sides: the button\'s ink on the button\'s fill, and its hairline as a boundary on the page', async () => {
+    const { semantic } = await import('../../src/design/tokens.js');
+    expect({ fill: tok('oc-btn-fill'), ink: tok('oc-btn-ink') }).toEqual({ fill: '#F4EAD0', ink: '#2C2210' });
+    expect(ratio(tok('oc-btn-ink'), tok('oc-btn-fill'))).toBeGreaterThanOrEqual(AA_TEXT);
+    expect(ratio(tok('oc-btn-border'), semantic.pageBg)).toBeGreaterThanOrEqual(AA_UI);
+  });
+});
