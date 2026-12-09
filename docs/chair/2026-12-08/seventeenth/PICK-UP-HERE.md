@@ -368,6 +368,9 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-PAGE GALLERY 7 (T-62) | session_019yED1SsA17tu9iJDHnm2vT, `lane/site-page-gallery-2026-12-08` from 0bc277e03d: the two arms made to hold the second reader's four plants; tests and STATE only |
 | SITE-PAGE GUIDE 7 (T-62) | session_019yED1QcHFJWH5V5Hts5xzL, `lane/site-page-guide-2026-12-08` from 2f30affdd6: the standing guard reads every part of each row; the hover's words; tests and STATE only |
 | closed in T-62 | SITE-PAGE SIGNIN 10 (`STOP <step 2>`, 81488d97af); SITE-PAGE CREATE I (`STOP`, 9107c6661); AMENDS CHECK 2 (`CLOSE` 35b2b3259b: AMEND on the Gallery and on the Guide); PAGE CHECK COMPENDIUM (0278cd3f27: AMEND) |
+| SITE-PAGE CREATE K (T-63) | session_019yED1QLUUfSAVAkdtFvCFF, `lane/site-page-create-2026-12-08` from bd77e93d03: the owner's search, one for the section in place of the three; the one seat seated under the line |
+| OWED AT THE STOP, IN THE ORDER TO SEAT (T-63) | SITE-PAGE SIGNIN 12; SITE-GROUND 14 (New password and Reset at a common desk height first); SITE-PAGE CREATE L (the panels) at K's close; ENGINE-CURE 16 (the base measure first); FIGURES 16 (part (B), the senders); GROUND SHAPES 2 (the draw); DOORS 26 (the table made whole, the arm's two holes); SITE-PAGE COMPENDIUM 11; a server veil builder; readers. Each lane's tip and work: T-63 point 10 |
+| closed in T-63 | SITE-PAGE CREATE J (`STOP`, bd77e93d03); FIGURES 15 (`STOP B`, c547dc94a8); ENGINE-CURE 15 (`STOP unit 3`, d647ad6b2b); GROUND SHAPES 1 (`STOP the draw`, ddef5776d); AMENDS CHECK 3 (`CLOSE` 9a58ec020d: AMEND); SHARED CONTROLS 7 (`BUILT` 73caa37fc9); AT THE LINE: SITE-PAGE GALLERY 7 (`BUILT` ebcc1c7f6); SITE-PAGE COMPENDIUM 10 (`STOP`, ba595b3e2b); SITE-PAGE SIGNIN 11 (`STOP`, 14ce9f7cb); SITE-GROUND 13 (`STOP unit 3`, e324574a8); PAPER COST 3 (`STOP unit 4`, 1293fb17c7); SITE-PAGE GUIDE 7 (`STOP B1`, 6992d475b0: the guard built, its ten runs owed) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -744,6 +747,24 @@ the owner's deploy order.
    checks, when he signs back in, that another device has not changed the town, and refuses with words instead of
    saving over it (the chair recommends yes); NEW: whether a thing hidden after a share's frozen copy was taken is
    masked in that copy too (the chair recommends yes).
+
+32. SINCE T-62 (T-63). HIS WORD, typed at about 04:46 UTC on 2026-12-09: "In the institutions services and trade part
+   of the designer mode there's needs to be a search engine because that's over 300 items to choose from." TOLD TO
+   HIM: each of the three folds has a search of its own today; the chair's pick under his word is ONE search for the
+   whole section in place of the three, built at a desk (on a phone Designer mode does not draw the three folds at all
+   today, which corrects the chair's "desk and phone"). HIS SECOND WORD, at about 05:01 UTC: "What's our overall
+   progress?", answered. SENT TO HIM: Trade Dynamics open, today beside rebuilt; the shared switch in every state and
+   on the Gallery (wave 8); Verify's corrected centring in three panes, which also shows his open question of lines
+   left or centred side by side. HIS TO STRIKE: the one search's form; its words "Search institutions, services and
+   goods" and each fold's count line while a text stands ("<n> matches", "1 match", "No matches"); the forgot flow's
+   first "Back to sign in" at full width; the two pop-up headings taken from the pages' own titles. CORRECTED TO HIM:
+   the chair had said each fold's buttons would no longer stay pinned while its list scrolls; measured, they do not
+   stay pinned today either, so nothing changes there. TOLD TO HIM: New password at a common desk height is NOT right
+   yet (the paper under its last line is still far taller than above its first) and is owed; the usage window reached
+   the stop line and every seat was stopped with its work pushed, one builder then seated under the line on his
+   search; the War tab's teaser is the Rumors teaser's sibling and was missing from his list, so the question about
+   the Rumors teaser's two marks now covers both. ASKED, NOW EIGHT: the seven of item 31, and whether the stop line
+   stays where it was told to him.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

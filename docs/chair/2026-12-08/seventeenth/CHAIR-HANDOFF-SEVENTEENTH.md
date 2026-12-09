@@ -4133,3 +4133,201 @@ otherwise.
     the re-drawn shapes, SIGNIN 11's after step 3, CREATE J's Trade Dynamics open); AT THE STOP LINE every running
     seat interrupted to write STATE whole and push, the last entry naming every lane's tip, and the private file sent
     to the owner.
+- **T-63 THE STOP AT THE LINE: THE ACCOUNT'S USAGE WINDOW REACHED THE LINE TOLD TO THE OWNER AND EVERY SEAT IS STOPPED
+  WITH ITS STATE PUSHED; THE OWNER'S NEWEST WORD (A SEARCH FOR INSTITUTIONS, SERVICES AND TRADE) IS RULED AND WAITS
+  FOR ITS BUILDER; FOUR SUCCESSORS ARE OWED AND NOT SEATED; EVERY LIVE LANE'S TIP AND ITS NEXT SEAT'S WORK ARE HERE
+  (written 05:09 UTC on 2026-12-09).**
+  - 1. THE WINDOW (about 04:46 to 05:09 UTC on 2026-12-09). The record's push 46 landed (ca264d82b4, 04:46:24 UTC).
+    TWO TYPED MESSAGES OF THE OWNER'S ARRIVED. At about 04:46 UTC: "In the institutions services and trade part of the
+    designer mode there's needs to be a search engine because that's over 300 items to choose from." At about 05:01
+    UTC: "What's our overall progress?", answered at once (what is joined, what is built and waits to join, what is
+    part built, which cures have readers' findings open, and that the final tree's steps have not begun; the chair's
+    estimate of what remains, labelled an inference). SENT TO HIM, viewed first: Trade Dynamics opened on the Create
+    form at a desk, today (934b5fc4d) beside rebuilt (the Create lane at 9107c6661), with the caption that the one
+    search for the section is in neither tree yet; the shared switch in every state and on the Gallery, desk and phone
+    (wave 8); Verify's corrected centring in three panes (point 8). TOLD TO HIM: what exists today and the chair's
+    pick (point 2); that the usage window was about to reach the stop line, that raising the line buys minutes and not
+    the release, and that the four successors owed were therefore not seated (point 4). ASKED OF HIM: whether the stop
+    line stays where it was told to him. NO ANSWER HAD ARRIVED WHEN THIS WAS WRITTEN.
+  - 2. THE OWNER'S WORD ON THE SEARCH, AND WHAT IS TRUE TODAY. Read on master (813e14228b) before answering him: each
+    of the three folds ALREADY has a search box of its own (the three panels draw one shared strip: "Search
+    institutions...", "Search services...", "Search goods..."), each seen only when its fold is open, each filtering
+    only its own list. He was told so plainly. THE CHAIR'S PICK UNDER HIS WORD, HIS TO STRIKE: ONE SEARCH FOR THE
+    WHOLE SECTION IN PLACE OF THE THREE. The guarantee sent to the builder, in short: (1) one field on the section's
+    own line, seen with all three folds shut and reached by keyboard before the first fold, its words "Search
+    institutions, services and goods", the strip's own square field with the same "Clear search"; (2) typing filters
+    all three lists at once, each by the rule its own box uses today, so the rows shown in each list for a query equal
+    today's box's rows; (3) while a query stands each fold's line says how many rows match, a fold with matches is
+    open, a fold with none is shut and says so, a fold opened or shut by hand keeps the person's choice, and clearing
+    restores every fold as it was; (4) the field stays in view while any part of the section is on screen (the edge is
+    ruled in point 3); (5) one search, not four: the three inner boxes go, every other control of each strip stays;
+    (6) what the form sends is EQUAL and nothing is stored; (7) the census rows that move are three fields and three
+    "Clear search" out, one of each in. WHAT WOULD CHANGE THE PICK, as told to him: if he searches different things in
+    different folds at once, the inner boxes are kept.
+  - 3. SITE-PAGE CREATE J STOPPED BEFORE THE SEARCH UNIT (`STOP`, bd77e93d03), RIGHTLY: ITS CONTEXT WOULD NOT CARRY
+    THE UNIT WHOLE. Done: unit 1, the pictures (a6addaa3d). ITS MEASURE CORRECTS THE CHAIR: T-62 point 2 ruled that
+    the strip "stays in view while its list scrolls, as today". THAT WAS WRONG ABOUT TODAY. Measured on today's tree
+    in a browser, the fold's strip holds at no step in any of the three folds: it is bound to its own fold's box,
+    which never scrolls, so it leaves with the page exactly as the rebuilt strip does. The ruling was withdrawn in
+    favour of the owner's word before a line was built on it. FOUR THINGS RULED FOR SITE-PAGE CREATE K, who builds the
+    search FIRST: (a) ON A PHONE THE THREE FOLDS ARE NOT DRAWN AT ALL TODAY (Designer mode on a phone shows the notice
+    "Hard constraints are best set on desktop" in their place), so the search is built where the folds are, at a desk;
+    the phone keeps today's notice and its picture shows it unchanged; a field that filters nothing is not added. The
+    chair had told the owner "desk and phone": corrected to him. (b) THE EDGE: the field holds directly under whatever
+    is already held at the window's top on that page at that width, measured and not assumed (at 1440 the site
+    header's bottom, 41 px), with nothing of the page showing between; it covers no control, and a row reached by
+    keyboard scrolls clear of it. (c) THE FOLDS' OPEN STATE is driven from the section through an opt-in form of the
+    shared fold (asked for by the caller; every other caller's render byte for byte as today, held by the frame arm
+    that already says so), NOT through a second fold of Create's own: one drawing stands across the site (T-57). (d)
+    THE THREE FILTER RULES STAY EACH PANEL'S OWN CODE: the section's query is passed into each panel in place of its
+    own search state, and each fold's count comes back from its panel. After the search: Available Services (the class
+    of its rows that a test reads is kept; its forced word keeps its glyph) and Institutions, a panel a commit; then
+    section (f).
+  - 4. THE STOP AT THE LINE. The account's usage window reached the stop line told to the owner, sooner than the last
+    reading promised: the pace doubled in the half hour after the five builders of T-62 were seated. (The figures and
+    the day the window opens again are in the chair's private file and were told to the owner; none is written here.)
+    FOUR SUCCESSORS WERE OWED AT THAT MOMENT AND WERE NOT SEATED (point 5): with minutes left, a seat reading in would
+    have spent what the seats already inside a unit needed to finish it. That is the ordering rule 23 asks for, not a
+    saving: the window to the line was spent either way. At about 04:57 UTC each working seat was told, by interrupt,
+    to finish what could be pushed whole within five minutes or put it down with every plant out, write STATE whole
+    with a resume plan, push through the hook, and close `STOP`; the measure seat's sitting was not cut (its stop
+    waits for the sitting's result). THE CLOSES: SITE-PAGE GALLERY 7 had closed `BUILT` (ebcc1c7f6) before the stop
+    reached it: both arms whole, the reader's seven plants red after them (four of them green at the base), no product
+    file changed. SITE-PAGE COMPENDIUM 10 `STOP <unit 3, not started>` (ba595b3e2b): units 1 and 2 BUILT (the search's
+    rows, point 9; a same-page arrival opens its row's text again, measured on the base first, a browser arm red at
+    the lane's old tip and green), units 3 to 7 in its resume plan. SITE-PAGE SIGNIN 11 `STOP <Tab, before it>`
+    (14ce9f7cb): point 7. SITE-GROUND 13 `STOP unit 3` (e324574a8): point 8. PAPER COST 3 `STOP unit 4` (1293fb17c7):
+    THE STEADY SCROLL'S COST IS THE VEIL'S AND ONE KEYWORD CLEARS IT wherever it stood (Advanced, the Compendium's
+    operations page, Pricing), changing a pixel by at most 1 of 255 on single dots of the painting and none on the
+    paper or the text; THE JUMP TO A PLACE ON A PAGE, THE START OF A SCROLL AND THE PHONE'S DROPPED FRAMES ARE THE
+    MASK'S AND ARE NOT CURED: unit 4 is owed there. The phone's drops on the Guide are REAL findings by T-52's rule;
+    the jump and the start were read on three takes and are owed a whole sitting; under T-53 they hold the release
+    until cured or accepted by the owner. SITE-PAGE GUIDE 7 `STOP B1` (6992d475b0): THE GUARD IS BUILT (each of the
+    eight reference rows pressed at six points, the four corners inside its hairlines, the middle and the gap, at two
+    widths; green unplanted, ONE run; the reader's two plants that the old guard passed are red under it, and four
+    more of its plants red), and B2's words about the hover are in STATE; NOT RUN: two plants under the new guard, the
+    ten unplanted runs, the hover on a phone; no product file changed. SERVER-VEIL CHECK 1 was closing by itself
+    (point 9). THE READING HELD ONCE THE SEATS STOPPED, WHICH LEFT ROOM UNDER THE LINE FOR ONE SITTING, AND ROOM UNDER
+    THE LINE IS NOT SAVED (rule 23): SITE-PAGE CREATE K WAS SEATED AT 05:05 UTC ON THE OWNER'S SEARCH, ALONE (point 3
+    is its guarantee, with the words of each fold's count line, "<n> matches", "1 match", "No matches", the chair's
+    and the owner's to strike). It is stopped by interrupt if the reading nears the line.
+  - 5. FOUR STOPS AND CLOSES READ IN THIS WINDOW, EACH PREDECESSOR READ IDLE WITH NOTHING UNPUSHED, EACH SUCCESSOR
+    OWED. FIGURES 15 (`STOP B`, c547dc94a8): part (A) of the amend IS BUILT at the mint (d7765a239a): no two things in
+    one record ever hold one identifier; its arm reads the record and the served copies through the real read, red at
+    the base and green at the tip, and a plant turns both red. Part (B), the senders, is NOT BUILT: the composer's
+    intention opened for edit, and the assistant's road where an act's own fields are spread into the event; arm (4)
+    is owed with a plant for each. NOT RUN: the 65 test files that read the changed file. ENGINE-CURE 15 (`STOP unit
+    3`, d647ad6b2b): unit 2 IS BUILT in one file with four arms and two plants (a later sign-in event of the same
+    account no longer drops what the give-back's review stood on); unit 1 stands as ruled in T-62 with its row in NOT
+    GUARANTEED and the owner's question written; NOT DONE: the one measure more on the base that T-62 point 3 asked
+    for, which is the FIRST thing its successor does, since it decides how the refused finding is said; unit 3 not
+    started (its build notes are in STATE); unit 4 measured reachable, its build left. Its measure tool is unpushed by
+    rule 13 and is made again from STATE's account. GROUND SHAPES 1 (`STOP the draw`, ddef5776d): every proof of the
+    balance is clean on 3a5f711a9 (no box moved on 65 rows, paint order equal, print equal, the four washed-page cases
+    pass, no scroll finding on Terms); the three tests of T-62 point 4 are written into STATE with how each is read,
+    and the refused seeds must go RED on them before any seed is drawn; no BUILT line, so nothing merges. AMENDS CHECK
+    3 (`CLOSE`, 9a58ec020d): AMEND. THE TABLE OF SENTENCES THE OWNER HOLDS IS SHORT BY ELEVEN PLACES (About's
+    paragraph; THE WAR TAB'S TEASER, WHICH IS THE RUMORS TEASER'S EXACT SIBLING, UNDER "AVAILABLE AT LAUNCH" AND
+    UNMARKED; the Gallery's "Has patron deity"; a sentence of the Guide; three segments of the Realm's strip; the
+    landing's Realm section and Cartographer card and Pricing's eight lines, which are marked but unlisted); its 31
+    rows are word for word. THE RE-AIMED ARM HAS TWO HOLES: a word split across elements is no longer seen, and three
+    of the reader's plants stay green (the note after a full apply is never reached; a select's option label and other
+    spoken attributes are unread; the split word). THE GUARANTEES FOR THE DOORS BUILDER: the table lists every
+    sentence a person can meet, while its door is closed, that names or promises a closed thing, marked or not; and
+    while the Realm is closed the arm reads what the DM Screen prints and speaks as a person meets it: a split word is
+    one word, every state reached through the screen's controls is walked, every attribute a screen reader speaks or a
+    select displays is read.
+  - 6. SHARED CONTROLS 7 `BUILT` (73caa37fc9): UNIT 6b, A SWITCH TELLS ITS CHOSEN SIDE BY THE FILLED BOX, THROUGH ONE
+    PLACE. Read against Create's own switch in a browser at rest, hover and focus: ground, letters, weight, size,
+    hairline, corner, shadow, outline and gap EQUAL (the first run found the focus rounding the shared switch by 3 px;
+    cured). The guard is re-pointed and red at the base; six plants red, files restored. Contrast is held by name, the
+    chosen side and the others both far above the floor. The proof was narrowed to 13 pages at two widths, because the
+    whole set takes about fifty minutes a take: exactly the seven pages that show a switch moved, inside the switch's
+    box only; the six control pages are equal to the pixel. THE WHOLE-SET TAKE IS NOT RUN: it is the joiner's. Left
+    for the Create lane: point its own chip at the one place and fold its switch onto the shared one. OF ITS SECOND
+    PICTURE SET (8d10505171: every page that shows the switch, each state) THREE WERE VIEWED AND SENT TO THE OWNER
+    (every state beside Create's own switch; the Gallery at a desk and on a phone; wave 8); ten more are on the lane
+    and were named to him. A reader is owed.
+  - 7. SITE-PAGE SIGNIN 11: unit 0 pushed (59e194e39): "Start over" and "Back to sign in" on the link-sent step at
+    full width, the arm red at the base and green, the field table EQUAL. ITS TWO QUESTIONS RULED: the forgot flow's
+    FIRST step's "Back to sign in" also takes the full width (the owner's own reason, consistency; his to strike); the
+    two headings that have no copy key are taken from the route table's own titles, ACCEPTED, no new word, his to
+    strike with the heading by state. STEP 2 IS BUILT (837cacfaa): the pop-up opens in sign in, create account or
+    forgot password as its caller asks, carries a notice line, and its heading follows the form ("Welcome back",
+    "Create your account", "Reset your password"; the last two are new to the pop-up and the owner's to strike); its
+    browser arm red at unit 0 and green, three unit arms red at the base and green, three plants restored, the field
+    table and the box census EQUAL. STOPPED AT THE LINE before the Tab step (`STOP`, 14ce9f7cb). FOUND FOR ITS
+    SUCCESSOR: why Tab leaves the pop-up (the card's own key guard stops Tab before the window's trap hears it; the
+    cure lets Tab pass as Escape does); and that the sign-in page also prints New password's success line from a flag
+    held in memory, so the pop-up must carry it when the page goes at step 3.
+  - 8. SITE-GROUND 13, UNIT 1 MEASURED (48ca4c19e): THE PAPER BALANCED AS SEEN, A PAIR OF FIGURES FOR EACH PAGE AT
+    REST. Before the cure the paper's head stood on its line and its foot missed, by 56 px on Verify and Confirmed
+    down to 10 on Register; after it every short row at two window heights is within 1.6 px, the pairs printed and
+    checked by a tool, the arm red at the centring's tip and green on the cure, a plant red and restored. THREE
+    RULINGS, sent with the stop for STATE: (a) the cure keys on the page's own name set on the washed wrapper, two
+    lines changed in the app's root file, outside the seat's manifest: GRANTED, on condition that it carries only the
+    page's name as the route table has it, that STATE lists the two lines for the joiner, and that every test and
+    census reading the wrapper is run and named. (b) "IS A BAND PAGE SHORT?" IS RULED BY WHAT A PERSON SEES, NOT BY
+    THE FAMILY: wherever the whole paper stands inside the window at rest with painting above and below it, the two
+    are equal as seen; a page that scrolls at that window is long there and today's. NEW PASSWORD AT A COMMON DESK
+    HEIGHT IS THE OWNER'S OWN EXAMPLE and reads unequal by 37 px in the seat's table, so it is OWED unless a measure
+    shows it cannot be held without moving a word or a control from where the centring puts it. THE CHAIR VIEWED THE
+    SEAT'S PICTURES (495f0563b): Verify at that window is right and was sent to the owner; NEW PASSWORD AT THE SAME
+    WINDOW IS NOT: by the chair's eye the paper under its last line is about three times the paper above its first,
+    which is the owner's first complaint about that very page. It was not put before him as a candidate; he was told
+    in a sentence. (c) With two lines added to a page (two error messages) the worst miss is about 30 px, over the
+    chair's 20: ACCEPTED AS A STATED LIMIT, written in NOT GUARANTEED in a person's words and told to the owner with
+    the pictures; one added line within 20 stays the guarantee. The sign-in pairs were measured with a scratch
+    trailing room and are printed again when that lane declares its own. THE SEAT'S STOP (`STOP unit 3`, e324574a8):
+    unit 1 built; unit 2's pictures pushed; unit 3 put down after the boxes' proof ran clean (no box under the page
+    moved on 52 rows; the only change is the paper's foot on ten short rows); units 4 and 5 not started; the three
+    rulings are in its STATE with the two lines listed for the joiner.
+  - 9. THE OTHER SEATS' WORDS BEFORE THE STOP. SITE-PAGE COMPENDIUM 10, unit 1 BUILT (58cf351a7): the Institutions
+    search shows the base's rows again, equal BY ID on ten searches at two widths, every displayed count equal to its
+    rows; the arm red at the lane's old tip and green; one line found and not changed, for the owner (under one search
+    the line "1 results" shows where the base hid it). SITE-PAGE GALLERY 7, arm 2.1 pushed (ab28546bf): the facets
+    read as a person sees them at every turn; three of the reader's plants red after it, green at the base.
+    SERVER-VEIL CHECK 1: V5, V9 and V10 STAND on its own case set and its own plants (state pushed, 354f2db1e); the
+    builders' own plants are NOT READ (its context line); its hash run's count comes in its close; its five finds
+    beyond the table stand as T-62 point 8 has them, particulars by message only.
+  - 10. EVERY LIVE LANE'S TIP AT THE STOP, READ BY NAME FROM THE REMOTE AT THE MINUTE OF WRITING, AND ITS NEXT SEAT'S
+    WORK. `lane/site-page-create-2026-12-08` bd77e93d03: SITE-PAGE CREATE K IS ON IT (the one search for the section,
+    points 2 and 3; its tip moves); after it SITE-PAGE CREATE L: Available Services and Institutions, a panel a
+    commit, then section (f); `lane/site-page-signin-2026-12-08` 14ce9f7cb0: SITE-PAGE SIGNIN 12, from STATE's resume
+    plan: what remains of the pop-up as the one container (the three addresses opening it over the landing, its
+    pictures for the owner, steps 4 and 5, the recovery measure last) and the first step's "Back to sign in" at full
+    width; `lane/site-ground-2026-12-08` e324574a81: SITE-GROUND 14: FIRST New password and Reset at a common desk
+    height (point 8 (b)); the phone, where nothing is centred yet; the guards' branch and, only when its STATE says
+    BUILT, the shapes' branch merged with the pairs measured again; then the paper's cost and ONE ROOM;
+    `lane/site-ground-guards-2026-12-09` e86fa533b3: merged by the ground's seat; `lane/site-ground-shapes-2026-12-09`
+    ddef5776d3: GROUND SHAPES 2: the draw from its STATE, the refused seeds red on the three tests first, pictures
+    with the paper alone; NOT TO BE MERGED until its STATE says BUILT; `lane/paper-cost-2026-12-09` 1293fb17c7: change
+    one (one keyword, written in its STATE) for the ground's seat to take; unit 4 where the mask's share remains;
+    change two not written; `lane/engine-cure-2026-12-06` d647ad6b2b: ENGINE-CURE 16: the base measure FIRST; unit 3,
+    the two unbuilt callers; unit 4, the banner's third state, no new stored key; then a reader;
+    `lane/figures-2026-12-05` c547dc94a8: FIGURES 16: part (B), the senders, arm (4) with a plant each; the 65 files
+    run; then a reader; `lane/doors-cures-2026-12-08` 32e27953b2: DOORS 26: the table made whole with the eleven
+    places, each with its reach and class; the arm's two holes closed by the reader's guarantees;
+    `lane/server-veil-2026-12-06` 5d7fe53dc2: a builder for the two finds of its own class, at its reader's close;
+    `lane/server-veil-check-2026-12-09` 354f2db1eb: its reader's own branch; `lane/site-page-compendium-2026-12-08`
+    ba595b3e2b: SITE-PAGE COMPENDIUM 11: what its stop left of units 2 to 7 of T-62 point 5;
+    `lane/site-page-gallery-2026-12-08` ebcc1c7f68: BUILT: the joiner's, after a short read of the two arms;
+    `lane/site-page-guide-2026-12-08` 6992d475b0: SITE-PAGE GUIDE 8, from STATE's resume plan: the guard's ten
+    unplanted runs, the two plants not run, the hover on a phone; tests and STATE only;
+    `lane/shared-controls-2026-12-08` 73caa37fc9: BUILT; a reader; its second picture set to the owner;
+    `lane/site-defects-e-2026-12-08` 202d9709b9: waits for the owner's A or B on the Surveyor's tab;
+    `lane/site-page-create-first-2026-12-08` f6b938f884: closed; waits for the ground's join;
+    `lane/site-page-landing-2026-12-08` ce99304408: stopped; waits for the ground's join;
+    `lane/site-page-pricing-2026-12-08` 8e7e6dc1f4: waits for the ground's join; `lane/fourth-join-2026-12-06`
+    cdd43784ba: the joiner's; nothing joined in this window. Every other lane stands as the pick-up file's table has
+    it: no seat touched it in this window.
+  - 11. WHAT THE NEXT SITTING DOES FIRST, WHOEVER HOLDS THE CHAIR. Read the owner's answers before anything (the
+    questions are in the pick-up file's item 32); a strike of the search's form changes point 3 before its builder
+    closes (SITE-PAGE CREATE K is on it now). Then seat in this order, each predecessor read idle with nothing
+    unpushed first: SITE-PAGE SIGNIN 12; SITE-GROUND 14 (FIRST New password and Reset at a common desk height, point 8
+    (b)); SITE-PAGE CREATE L (the two panels and section (f)) at K's close; ENGINE-CURE 16 (the base measure first);
+    FIGURES 16; GROUND SHAPES 2; DOORS 26; SITE-PAGE COMPENDIUM 11; a server veil builder at its reader's close, the
+    reader sending the particulars on the chair's word; then readers for the figures, the engine and the shared
+    controls. PICTURES OWED TO THE OWNER, each viewed first: the section search when built (the folds shut at rest; a
+    query matching in two folds); the corrected centring; the re-drawn shapes with the paper alone, only if they pass
+    by eye too; the pop-up after step 3.
