@@ -237,3 +237,29 @@ GATES (T-2), each through `sh scripts/gate-tail.sh`: `npx vitest run tests/compo
 COUNTS THAT MOVED: none. Nothing re-recorded, no ceiling raised.
 
 STATE: P43 BUILT (this section's commit); P42 next.
+
+## P42, THE SURVEYOR'S TAB ON A PHONE: WHAT WAS MEASURED, AND THE STOP (2026-12-09T00:36Z)
+
+Nothing of P42 is built: no file of the product is changed for it, no picture is taken, no case added.
+
+(b) BY EXECUTION, the tip's build (d417ad267), 390x844, isMobile + hasTouch, /create, role admin (mock seam), touch taps:
+- a tap on the tab at rest opens the first-open composer; the tab takes `sf-door-tab--open` (tucked, 12,400,44,44).
+- a tap at the tucked tab's centre reaches the page's section beneath (the tab is `pointer-events: none`): the composer stays open. A tap on the page outside the composer: stays open. The first-open composer holds one control, Send. Only Escape closes it (useDialogDismiss, a key event: on a phone, only from an attached keyboard).
+- after a send (the grown log): the tab is NOT tucked (`composing` is false; it stands at its resting place, its label hidden), a tap on it leaves the log open (its press is `setPromptOpen(true); setFolded(false)`: it opens or unfolds, never closes), and the log's head holds "Close the Surveyor", which closes it.
+So THE TREE DOES NOT FIT (b) AS WRITTEN: the ruling's two branches turn on whether the tab is the way to close the chat, and it never is (its press only opens or unfolds; tucked, it takes no tap). With the grown log another control closes it (branch one would hide the tab while the log is open, which would also take away the tab's unfold of a folded log while the log is mounted: a change to what a press of the tab does, a stop of the unit). With the first-open composer NO control on a phone closes the chat at all (a separate defect, not the tab's; the X-22 ruling gave the first open "nothing else in the frame").
+
+(a) FOR THE NEXT SEAT, read only: the phone sheet's condition is not a media query in the stylesheet; it is the class `sf-door-panel--sheet`, set by `useIsMobile()` (`src/hooks/useIsMobile.js`: `matchMedia('(max-width: 639px)')`, breakpoint 640). The stylesheet's one `hover: none` query (index.css, `.sf-welcome-leg`) is another surface's. The tab's CSS (`src/index.css` `.sf-door-tab`) has `min-height: 96px` while it measures 44 px tall on a phone and 32 at a desk (the Button's `size="sm"` wins somewhere): to be read before any resize.
+
+THE CONTEXT: this seat's own estimate stood near 90,000 of its 110,000 after P43; P42's (a) and (c) (a contrast reading, 28 routes x 3 sizes x 5 points, a possible move along the edge, four picture pairs committed alone, a red-first case and a desk hold) will not fit the rest. By the seat's rule, not started.
+
+TESTS ADDED OR EDITED ON THIS LANE (P41, P41b, P43), WITH THEIR GUARANTEES, WHOLE:
+
+| test | file | by | guarantee |
+|---|---|---|---|
+| P41: the element at the send control's centre and inset corners is the send control | `e2e/phone-horizontal-overflow.spec.js` (added) | SITE-DEFECTS E | at 390x844, the first-open composer's send glyph takes its own tap at its centre and four inset corners, at rest and with text typed: the sheet stands on the bottom bar, never under it |
+| P41b: with a keyboard lift the grown log stands on the keyboard's edge (the greater of bar and lift, not their sum) | `e2e/phone-horizontal-overflow.spec.js` (added) | SITE-DEFECTS F | at 390x844, with no lift the grown log's composer row stands on the bar; a lift shorter than the bar does not move it; at lifts 150 and 300 it stands as far above the keyboard's edge as above the bar with none |
+| the walker's doc comment | `tests/lint/bottomAnchoredChrome.walker.test.js` (comment only) | SITE-DEFECTS F | none changed: the comment says the sheet stands on the bar |
+| P43: with a keyboard lift the first-open composer row stands on the keyboard's edge (the greater of bar and lift, not their sum) | `e2e/phone-horizontal-overflow.spec.js` (added) | SITE-DEFECTS G | at 390x844, before any send, with no lift the first-open row stands on the bar; a lift shorter than the bar does not move it; at lifts 150 and 300 it stands as far above the keyboard's edge as above the bar with none (9 px), never under it |
+
+SITE-DEFECTS G BUILT 91568ba94 (P43)
+SITE-DEFECTS G STOP P42 (the tree does not fit (b) as written: the tab is never a way to close the chat, and on a phone nothing closes the first-open composer; and this seat's context will not carry the unit)
