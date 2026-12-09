@@ -1328,3 +1328,65 @@ THE ORDER, for the next seat:
 SITE-PAGE SIGNIN STOP (9, unit 3): units 1 and 2 BUILT 44e2b7e9f (Escape, New password); unit 3 (Forgot password's box) not started, its order above
 
 THE LANE: SITE-PAGE SIGNIN 8 STOP (3), waits for the ground (its join and close still wait for the ground).
+
+## SITE-PAGE SIGNIN 10
+
+`git rev-parse HEAD` at seating: **`cb286882ec6ec9a684c6c3280332afb100868c85`** (the expected tip; the checkout stood at
+`3cc1b2db4` and was brought forward by a fast-forward). Seat: SITE-PAGE SIGNIN 10, the seventeenth chair's builder, this
+lane's one writer, from 2026-12-09 03:54 UTC. First act: SIGNIN ONE CONTAINER 1 (`lane/signin-one-container-2026-12-09` @
+`e370df4f6`) merged by an ordinary merge commit, `b13e944fc` (files only: its STATE, tools `addresses.mjs` and `popup.mjs`,
+readings, pictures under `docs/chair/2026-12-08/seventeenth/signin-one-container/`). Its plan (unit F) is this seat's
+work, with the chair's rulings (i) to (viii) in the prompt.
+
+THE ARMS: `e2e/signin-one-container.spec.js` (new; Chromium; the configured dev server :5174 of the e2e suite, every
+request to the sign-in service answered in the browser from fixed data: no account, nothing leaves the machine). Run:
+`PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test e2e/signin-one-container.spec.js --project chromium --trace off`.
+Plants: `SIGNIN10_PLANT=<name>`, named under each unit.
+
+THE BOX CENSUS: `tools/boxes.mjs` (new). On a configured build (`proofPages.mjs build`), the stub as `popup.mjs`'s, at
+1440 x 900 and 390 x 844: every control's box (left, top, width, height, to a tenth of a pixel, relative to its region:
+the dialog, or the page's `main`) and the region's size, in 11 states (the pop-up: sign in, refused sign-in, sign-in link
+sent, create account, forgot password's three steps; the pages: /signin, its link sent, /register, /reset-password).
+`boxes.mjs measure --dist <configured> --out f.json`; `boxes.mjs compare a.json b.json` (exit 0 EQUAL); `boxes.mjs
+pictures --dist <configured> --out <dir> --tag today|built --shots <state>@<w>x<h>,...`. Readings in `signin10/`.
+
+### UNIT A: THE PLAIN BUTTONS (the owner's word; the chair's ruling: all three)
+
+THE CHANGE (`src/components/auth/sheetControls.jsx`, `src/components/auth/AuthPanel.jsx`; layout only): the sheet's plain
+button takes a `full` drawing: the full-width secondary button, `DSButton variant="secondary" size="lg" fullWidth` with
+`SHEET_ACTION`, exactly as "Continue with Google" is drawn, so its words centre on the box. AuthPanel passes `full` on its
+three plain buttons: "Forgot password?", "Resend link", "Use a different email". The panel's own drawing
+(`PanelPlainButton`) ignores the prop. The same twin also draws, in `ForgotPasswordFlow.jsx`, "Back to sign in" (the link
+sent) and "Start over" (the security question): NOT named by the chair's ruling and not in unit A's two files, so they keep
+their own width at the column's start (FOR THE CHAIR: one line below).
+
+| arm (`SIGNIN 10 unit A`, 4 tests: the pop-up and /signin, at 1440 and 390) | base `b13e944fc` | built | plant `narrow` (the cure undone on the measured button: its own width at the column's start) |
+|---|---|---|---|
+| "Forgot password?", "Resend link", "Use a different email": left, width and height each within a pixel of "Continue with Google"'s; the words' centre within a pixel of the box's; face (background, border) the plain button's; still a `button` | RED, 4 of 4 tests, 12 of 12 width checks (e.g. Forgot password? 152.8 wide beside 350 at 390) | green, 4 passed | RED, 4 of 4, 12 of 12 width checks |
+
+THE FIELD TABLE: `fieldTable.mjs --compare part0/fieldTable-base-1440-presses.json <built>`: `EQUAL (1354 lines)`, exit 0
+(`signin10/fieldTable-compare-unitA.txt`): every control's kind, name, autocomplete, tab order and press, and what each way
+in sends, as before.
+THE BOX CENSUS, base beside built (`signin10/boxes-compare-unitA.txt`): MOVED 14 lines, 134 controls the same, no region's
+size moved. The 14 are the three buttons' WIDTH alone (left, top, height unchanged), in the pop-up (sign in, refused sign
+in, link sent) and on /signin (rest, link sent), at both widths: Forgot password? 152.8 to 378 (pop-up 1440), 309 (pop-up
+390), 460 (/signin 1440), 350 (/signin 390); Resend link 111.1 and Use a different email 172.3 to the same four widths.
+GATES BY NAME (18 files, each through `gate-tail.sh`): `authModalKeyGuard`, `signInNextReason`, `errorCopyBaseline`,
+`rawButtonBaseline`, `authLabelPlaceholderContract`, `authMobileReflow`, `authPanel.confirmPassword`, `authPanelOAuth`,
+`authPanelSignInErrorWords`, `signinSheet`, `siteGrammarSheet`, `dialogExit.walker`, `dialogExit`, `voiceMechanics`,
+`localeParity`, `publicChromeFloor.census`, `negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`: base
+4 failed 189 passed, built the same 4, their failure text identical (`voiceMechanics` 2, the JSX ratchet;
+`negativeAssertionAnchor.walker`; `sovereigntyLightingContract.walker`: SIGNIN 9's recorded base reds; none names a file
+of this seat; the anchor walker's text is the same with and without the new spec). `phoneChromeFloor.census`: 1 failed 8
+passed at base and built, its output equal line for line; nothing re-recorded. No golden, snapshot or stored figure moved.
+FOR THE CHAIR: "Back to sign in" (forgot password, link sent) and "Start over" (the security question) are drawn by the
+same plain button and still sit at their own width at the column's start. The owner's reason (consistency) would reach
+them too; one line each in `ForgotPasswordFlow.jsx` (`full`), not built (outside the ruling and unit A's files).
+
+## FOR THE OWNER (added by SIGNIN 10)
+
+- In the sign-in pop-up and on the sign-in page, "Forgot password?" is now the same size as the buttons below it ("Continue
+  with Discord", "Continue with Google", "Email me a sign-in link"): the full width of the column, its words centred. It is
+  still a plain button, not gold, and does the same thing.
+- After "Email me a sign-in link", the two buttons that follow, "Resend link" and "Use a different email", take the same
+  full width, centred, for the same reason (the chair's ruling, yours to strike).

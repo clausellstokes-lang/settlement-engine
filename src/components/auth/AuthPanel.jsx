@@ -236,10 +236,10 @@ export default function AuthPanel({
           {t('auth.magic.sent', { email: email.trim() })}
         </Alert>
         <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.xs }, 'sg-signin-ways')}>
-          <PlainButton onClick={handleMagicLink} disabled={loading}>
+          <PlainButton full onClick={handleMagicLink} disabled={loading}>
             {loading ? t('auth.button.working') : t('auth.button.resend')}
           </PlainButton>
-          <PlainButton onClick={() => { setMagicSent(false); setError(null); }}>
+          <PlainButton full onClick={() => { setMagicSent(false); setError(null); }}>
             {t('auth.button.differentEmail')}
           </PlainButton>
         </div>
@@ -340,7 +340,7 @@ export default function AuthPanel({
       {/* Forgot-password, surfaced directly for sign-in (no longer buried in a
           disclosure). Routes to the security-question reset mode. */}
       {mode === 'signin' && (
-        <PlainButton onClick={() => requestMode('reset')}>
+        <PlainButton full onClick={() => requestMode('reset')}>
           {t('auth.password.forgot')}
         </PlainButton>
       )}

@@ -99,8 +99,19 @@ export function SheetButton({ onClick, children, variant = 'primary', disabled }
   );
 }
 
-/** A plain action at its own width (Forgot password?, Resend, Use a different email). */
-export function SheetPlainButton({ onClick, children, disabled }) {
+/**
+ * A plain action. At its own width, at the column's start (Back to sign in, Start over); or, with `full`, the full
+ * column with its words centred, the box of "Continue with Google" (Forgot password?, Resend, Use a different email: the
+ * owner's word, 2026-12-09, "the same size as the other buttons and centered").
+ */
+export function SheetPlainButton({ onClick, children, disabled, full = false }) {
+  if (full) {
+    return (
+      <DSButton variant="secondary" size="lg" fullWidth onClick={onClick} disabled={disabled} style={SHEET_ACTION}>
+        {children}
+      </DSButton>
+    );
+  }
   return (
     <span className="sg-signin-aside">
       <DSButton variant="secondary" size="lg" onClick={onClick} disabled={disabled} style={SHEET_ACTION}>
