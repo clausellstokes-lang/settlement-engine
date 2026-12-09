@@ -249,7 +249,7 @@ srgb` changes no pixel (to be shown by picture in unit D). THE LAYER HINT STAYS:
 frame (174 ms a frame). Beyond the guarantee: the painting and the veil on one fixed layer of their own drops the steady scroll
 to 1.3 ms a frame (a structural change, measured once, kept for unit D).
 
-### UNIT B: THE LOOK OF C2' (2026-12-09 03:20 to 03:45 UTC)
+### UNIT B: THE LOOK OF C2' (2026-12-09 03:13 to 03:20 UTC, by the commits' own times: unit A pushed 03:13:33, the pictures 03:18:58, the close 03:20:06)
 
 HOW. /terms built from this tree (`vite build --mode e2e` in a scratch worktree of HEAD, `/home/user/scratch/build-terms`), served
 by `tools/serve.mjs`. `tools/maskDiff.mjs --shots` (the paper alone at rest, black on white, 1 device pixel; it reproduces PAPER
@@ -344,3 +344,43 @@ there the drawn-ahead edge tuned until a pair of pictures cannot be told from to
 one change with its proofs. The fallback (painting and veil on one fixed composited layer, 1.335 ms a frame): its pixel
 difference and its memory. Tools ready: `tools/readTen.mjs`; the Create lane's `scrollPasses.mjs --css` for the plant;
 `tools/runRows.sh` for the jump and START. This seat's context does not carry it: STOP stands.
+
+## PAPER COST 3
+
+`git rev-parse HEAD` at the seat's start: 196703c5aad45490df9b8b334dbebd8daf0d682e (the checkout stood at 230f85e5 and was
+fast-forwarded to the lane's tip; 2026-12-09 03:2x UTC by `date -u`). The successor of PAPER COST 2 on the same branch, the same
+rule: no product file changed, only this folder pushed. Records: `out3/`. A CORRECTION: unit B's heading carried times later than
+its own push; it is now set from the commits' own times (`git log --format=%cI`: 03:13 to 03:20 UTC).
+
+HOW THIS SEAT BUILDS. The predecessors' scratch was gone with their container. Worktrees (detached, `node_modules` linked; one
+`package-lock.json` across all, never pushed) under `/home/user/scratch/`: `terms` = this tree (230f85e5's product), `termsb` =
+0e723c73^ (the tree before the wash existed: /terms's own base; /terms already wears the wash at every lane's base), `pri` = the
+Pricing lane's tip 8e7e6dc1 and `prib` its base e014024de (its STATE: "it has NO paper"), `cmp` = the Compendium lane's tip
+e91b7e43 and `cmpb` its base be48e037e (its unit 0), `gui` = the Guide lane's tip a0b968cc and `guib` its old Guide 25593112d
+(its frameTrace table), `ctool` = the Create lane's tip 84b44cc8 (the tools' tree). Every build by `rebuild-guard/tools/
+proofPages.mjs build --tree <t> --work /home/user/scratch/w-<t>` from `ctool`, one at a time.
+
+NOT MEASURABLE HERE: WebKit and Firefox (the network policy blocks their downloads).
+
+### UNIT 1: THE VEIL'S FORM, PIXEL BY PIXEL (2026-12-09 03:33 to 03:34 UTC)
+
+HOW. `tools/veilDiff.mjs` (new): the page at rest as a visitor sees it (painting, veil, paper, edge, text; nothing hidden),
+1 device pixel, the external requests aborted, served by `tools/serve.mjs` (`w-terms/e2e` on :4181, `w-pri/e2e` on :4182). Three
+takes: TODAY, TODAY AGAIN (a second load: the page's own noise), SRGB (one sheet: the painted wrapper's `background-image`
+restated as `linear-gradient(in srgb, <the same two stops>), var(--page-bg, none)`; the plant `srgb` in `tools/plants.mjs`).
+Each is the first screen and the whole page; every pixel against TODAY's. Raw: `out3/unit1-veil.jsonl`.
+
+| page, width | today again: first screen / whole | SRGB first screen: differ, max | SRGB whole page: differ, max |
+|---|---|---|---|
+| /terms 1440 | 0 / 0 | 11,143 of 1,296,000, max 1 | 11,742 of 5,906,880, max 1 |
+| /terms 390 | 0 / 0 | 578 of 329,160, max 1 | 1,529 of 2,129,010, max 1 |
+| Pricing 1440 | 0 / 214,296 over 8 (load noise below the first screen) | 5,358, max 1 | not readable (the noise) |
+| Pricing 390 | 0 / 0 | 602, max 1 | 1,334 of 2,368,860, max 1 |
+
+THE FINDING: NOT ZERO. The veil `in srgb` differs from today in up to 0.9% of the first screen's pixels, by ONE level of 255,
+every one of them UPWARD (srgb a hair lighter; blue in about half, red and green in about a quarter each), scattered as single
+dots over the veiled painting; none in the paper's opaque middle, none in the text, none over 8 anywhere. READ (inferred, not
+from the browser's source): today's gradient of two equal `color-mix()` stops interpolates in Oklab, and the round trip rounds
+the veil's colour a step darker in places; `in srgb` lays the stop's own colour. Sent to the chair at once (a changed look is
+the owner's to see). THE PICTURES: `pictures-veil/<page>-<width>-today-screen.png` beside `-srgb-screen.png`, and
+`-diffmap.png` (the page in grey, each differing pixel red).

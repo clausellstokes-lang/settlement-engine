@@ -7,6 +7,7 @@
 // Variants:
 //   today      nothing planted
 //   maskoff    (b) the paper's mask taken off
+//   srgb       (PAPER COST 3) the veil interpolated in srgb; `<v>+srgb` any variant with it
 //   nofilter   (c) the same SVG with its gradients and masks kept and ONLY the filter taken out
 //   c1         the filter confined to the edge: one SVG, the core a plain white rect, the four bands each a group whose
 //              filter region is its own box (objectBoundingBox), the noise still in the root's user space (same pixels)
@@ -55,9 +56,14 @@ export function maskPlant(name, make) {
   return `${sel}{--wash-mask:${enc(make(p))}}\n@media (max-width: 600px){${sel}{--wash-mask:${enc(make(pp))}}}\n`;
 }
 
+const VM = 'color-mix(in srgb, var(--sem-page-bg) calc(var(--wash-veil) * 100%), transparent)';
+export const SRGB_PLANT = `html body .page-wash.page-painted.parchment-bg,html body .page-wash.page-bg.parchment-bg{background-image:linear-gradient(in srgb, ${VM}, ${VM}), var(--page-bg, none)}`;
 export function plant(variant, name) {
   // PAPER COST 2: `<variant>+short` adds a short paper (560 px tall, under 600) to show the squatter lumps of a short box
   if (variant.endsWith('+short')) return plant(variant.slice(0, -6), name) + '\nhtml body .page-wash main#main-content::before{bottom:auto !important;height:560px !important}';
+  // PAPER COST 3: `srgb` the veil's gradient interpolated in srgb (the same two stops); `<v>+srgb` a variant with it.
+  if (variant === 'srgb') return SRGB_PLANT;
+  if (variant.endsWith('+srgb')) return plant(variant.slice(0, -5), name) + '\n' + SRGB_PLANT;
   if (variant === 'today') return '';
   if (variant === 'maskoff') return 'html body .page-wash main#main-content::before{-webkit-mask:none;mask:none}';
   if (variant === 'nofilter') return maskPlant(name, svgNoFilter);
