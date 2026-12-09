@@ -355,6 +355,9 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-PAGE CREATE I (T-59) | session_019yED1QJEY4RYVeU3gPg7Li, `lane/site-page-create-2026-12-08` from b4c1f2b854: 'Designer mode' on the form, then sections (e) and (f) |
 | AMENDS CHECK 2 (T-59, reader) | session_019yED1QD8xgHzQoEyhupqQ1, NEW `lane/amends-check-2-2026-12-09` from the join cdd43784ba: the Gallery's two arms (tip 0bc277e03d) and the Guide's guard and hover (tip 2f30affdd6) |
 | closed in T-59 | SITE-GROUND 11 (`STOP unit 2`, e40a830ae: the measure built, the ruling in T-59 point 3); GROUND GUARDS 1 (`BUILT` e86fa533b); SITE-PAGE SIGNIN 9 (`BUILT` 44e2b7e9f, STOP unit 3 at cb286882e); SIGNIN ONE CONTAINER 1 (`MEASURED` e370df4f6); SITE-PAGE CREATE H (`BUILT` 2417030d4, tip b4c1f2b85); SITE-PAGE CREATE FIRST 6 (idle, pictures d75113b90); SITE-PAGE GUIDE 6 (`BUILT` b71b86eef, tip 2f30affdd); SITE-PAGE LANDING 8 (`STOP`, ce993044); FIGURES CHECK 13 (a773d4ad6); PLAYER VIEW 1 (9c31bc725); PAPER COST 2 (`STOP unit C`, 196703c5) |
+| FIGURES 15 (T-60) | session_019yED1QEqewMRWR9d1x6wPe, `lane/figures-2026-12-05` from b7eabc449a: the second reader's amend in two parts, the mint and the senders (T-60 point 3) |
+| SHARED CONTROLS 7 (T-60) | session_019yED1P298cUt5iqZSKBriF, `lane/shared-controls-2026-12-08` from ce3652f8fb: unit 6b, the filled box for a switch, one drawing with Create's; the Realm's and the DM screen's pictures first |
+| closed in T-60 | ENGINE CHECK 8 (`CLOSE` 113542661: three amends, each equal to base, T-60 point 7); FIGURES CHECK 14 (`CLOSE`, FC AMEND, 643990e1f); SHARED CONTROLS 6 (`STOP` ce3652f8fb, unit 6b left whole); SITE-DEFECTS I (`STOP` 202d9709b, waits for the owner's A or B); DOORS 25 (`BUILT` 32e27953b, its table sent to the owner); SITE-PAGE CREATE FIRST 6 (`BUILT` 06a6c4692) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -700,6 +703,17 @@ the owner's deploy order.
    AS OPTIONAL, NOT BUILT: the ordinary sign-out ending only the device in hand; a refresh with no account spending
    nothing; a trace of the landing's one repeating dropped frame; a measure of the exported Player Book against the
    share. A CAPTION CORRECTED TO HIM: the shared tab strip is waves 2, 3 and 8, not wave 8.
+
+29. SINCE T-59 (T-60). SENT TO HIM BY PICTURE: the short pages centred, three panes each, and the tall window; 'Forgot
+   password?' full width; 'Designer mode' on Create's form. SENT AS A FILE: the doors seat's list of sentences that
+   speak of closed things. TOLD TO HIM: the torn foot reads low in the centring pictures and is being corrected; a
+   page that nearly fills the window stands 13 px above the middle; a long page does not move; Advanced costs one more
+   press each visit and the form remembers no mode. ASKED OF HIM, NOT ANSWERED (with T-59's three still open): lines
+   left or lines centred on the short pages (the chair recommends centred); whether the Rumors teaser keeps the launch
+   pill, the mark, or both. HIS TO STRIKE: 'Resend link' and 'Use a different email' at full width; the three wordings
+   of 'Designer mode' on the form; the six plain sentences of the doors list. HIS TO WRITE: the seven selling, legal,
+   search and export sentences of that list. NAMED AS OPTIONAL, NOT BUILT: the form remembering the last mode; a
+   stored memory of identifiers once given; the import's two notes; the banner's two lesser states.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

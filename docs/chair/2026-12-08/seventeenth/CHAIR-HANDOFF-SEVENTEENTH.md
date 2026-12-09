@@ -3829,3 +3829,124 @@ otherwise.
     and Verify three ways; the paper today beside balanced; the pop-up with the full-width buttons and at each of the
     three addresses; the form's top with 'Designer mode'; the doors' table of sentences. OPEN WITH HIM: the reset
     mail's landing; a reset and the account's other devices; the Surveyor's tab, A or B; the order of what remains.
+- **T-60 THE SHORT PAGE STANDS IN THE MIDDLE AND THE OWNER HAS ITS PICTURES; THE PAPER'S HEAD AND FOOT ARE RULED
+  BALANCED AS SEEN, NOT ON THE DISSOLVE'S MIDDLE LINE; THE FIGURES AMEND IS SPLIT BETWEEN THE MINT AND THE SENDERS,
+  BECAUSE A MINT THAT STORES NOTHING CANNOT TELL A RE-SENT IDENTITY FROM A REPLAY; THE ENGINE'S SECOND READER CLOSES
+  WITH THREE AMENDS, EACH EQUAL TO BASE; A RULING FOR A RUNNING SEAT GOES BY INTERRUPT OR TO ITS SUCCESSOR, NEVER BY A
+  MESSAGE THAT WAITS (written 04:18 UTC on 2026-12-09).**
+  - 1. THE WINDOW (about 04:00 to 04:18 UTC on 2026-12-09). The record's push 43 landed (666d99c2, 04:04:10 UTC). NO
+    TYPED MESSAGE OF THE OWNER'S ARRIVED IN THIS WINDOW. HE WAS SENT: the short pages centred, three panes each
+    (7ff8bfad7), with the two things not right in them said first; the doors seat's list of sentences as a file in his
+    terms; 'Forgot password?' built full width (5b3925256); 'Designer mode' on Create's form (303794cb9) with the two
+    facts of the single button. The usage window still bounds the night and its line stands unchanged; no figure of it
+    goes into a pushed file.
+  - 2. TWO SEATS SEATED, each after its predecessor showed idle with nothing unpushed. FIGURES 15 (builder,
+    `lane/figures-2026-12-05` from b7eabc449a): the second reader's amend, as point 3 rules it. SHARED CONTROLS 7
+    (builder, `lane/shared-controls-2026-12-08` from ce3652f8fb): unit 6b, a switch tells its chosen side by the
+    filled box, one drawing with Create's; the plan's two open choices RULED (each option carries its own hairline and
+    the group has no box, as Create's switch draws them; the height is not part of the face, so no page's layout moves
+    by height); the face is read from the Create lane's tip, not from memory; the Realm's and the DM screen's pictures
+    first and alone.
+  - 3. THE FIGURES AMEND, RULED IN TWO PARTS. The reader's three findings are taken. THE SPLIT AND ITS REASON: a
+    replayed act must give the same identifier (the lane's own guarantee D4), and after an undo the record holds no
+    trace of the undone add; so a mint that stores nothing cannot tell an identity sent again after an undo from a
+    replay. A memory of identifiers once given would be a NEW STORED SHAPE, which is the owner's. THEREFORE (A) AT THE
+    MINT, whatever identity an act carries: no two things in one record ever hold one identifier; where a thing of the
+    record already holds the identifier, the mint gives the next free one by a rule that is the same at every replay,
+    carries nothing of the typed name and stores nothing. That restores what the amend's base did for this class (two
+    acts, two things, two identifiers): a repair. NOT RULED IN: refusing the second act, or making it do nothing;
+    either would change what the product does with an act the owner sent. (B) AT THE SENDERS, on every road of the
+    product that sends a creating act: no two creating acts sent to one record carry one identity; with G1, which
+    stands, that holds 'never given again' across an undo, a revert and a removal on every product road. (C) every arm
+    says in its title what it reads. NOT GUARANTEED, to be said in the lane's STATE in plain words: an act built by
+    hand that repeats, after an undo, the identity of an act already undone; nothing in the product sends one. MEASURE
+    ONLY, the chair's to rule after: whether an import, a copy, two tabs or two devices can bring two things under one
+    identifier into one record. A SENDER'S FILE THAT ANOTHER LANE HAS CHANGED SINCE THE JOIN IS NOT EDITED: that part
+    moves to that lane and holds the release (T-53). The particulars go from the reader to the builder by message, on
+    the chair's word, and into no pushed file.
+  - 4. THE CENTRING, BUILT IN SCRATCH AND PICTURED. SITE-GROUND 12's pictures (7ff8bfad7): Verify's lines stand in the
+    middle to the pixel at 1440 by 900; New password to half a pixel at 1440 by 1400, and 13 px above the middle at
+    1440 by 900, where the page nearly fills the window (ruling (c) of T-59 stands and was told to the owner as the
+    rule's limit without script); a long page does not move. The paper ends where its content ends. IN SCRATCH ONLY,
+    in no lane's files yet: each page's own room under its last line (47 px on the sign-in family, 16 px on First
+    hundred), which each page's lane declares or takes away; and the lines set to the centre, which is the sign-in
+    lane's to build IF THE OWNER KEEPS IT. HIS CHOICE, ASKED: lines left or lines centred on the short pages; the
+    chair recommends centred there and nowhere else.
+  - 5. (d) IS AS SEEN: A RULING. The seat found its own miss: the paper's edges were balanced to 1 px on the
+    dissolve's middle line, but the edge a person sees stands 50 to 67 px lower at the foot than the head's mirror on
+    the short sign-in pages (Verify at 1440 by 900: painting above 237 and below 174; paper above the first line 71
+    and under the last 134). The owner reads the edge where he sees it. RULED: on every short washed page at rest, at
+    1440 by 900 and 1440 by 1400, read over the centre column's span, the painting above the seen head equals the
+    painting below the seen foot, and the paper above the first line equals the paper under the last, each to 10 px
+    (wide because the edge is torn). THE FORM: each OUTLINE's own pair of figures (how far its seen head and seen foot
+    stand from the dissolve's middle line), read by the anchors, kept in their own block apart from the outlines'
+    other figures, and PRINTED BY THE TOOL so the next ground seat measures them again after the shapes branch is
+    merged and types none by hand. The tear's character does not move. Sent to the seat by interrupt; the same
+    pictures follow.
+  - 6. THE PAPER'S COST. PAPER COST 3, unit 2(b) (79fa1b47): Pricing at 1440, steady scroll, ten a side: the tip is a
+    real finding against its base (+3.173, standard error 0.345); with the veil written in the cheaper form and the
+    mask on it is BELOW the base (-0.663, standard error 0.277); with the mask off, no real difference. So the veil's
+    form alone clears the Compendium's and Pricing's findings at a desk. The phone sittings (/terms, the Guide) and
+    the jump follow.
+  - 7. THE ENGINE'S SECOND READER CLOSED (ENGINE CHECK 8, 113542661). STANDS: S3 (both units), S4, the banner's one
+    sentence in fourteen states, B1 and B2 on the forge and the re-roll, the builders' plants (each red exactly as the
+    lane's table says, each restored), the whole diff. THREE AMENDS, EACH EQUAL TO BASE (the lane made none of them
+    worse). (i) The not-guaranteed list gains the reader's lines: TAKEN, owed by the lane's next writer. (ii) Two of
+    the four callers of the engine service neither hand a superseded session's refusal to the banner nor say an
+    inactive account (one prints the old general failure, one answers as if nothing happened): RULED THE LANE'S OWN
+    CLASS (one refusal, one service, the cure built on two callers of four); the lane's next builder builds it, red
+    first. (iii) Three states where the banner does not show as the question asked: the banner for a moment while the
+    page still holds the account, and no banner at a second eviction after a dismissal, go to the not-guaranteed list
+    and to the owner as optional; the third (a token renewal of the same account landing between the eviction and its
+    sign-out, which leaves no banner and no give-back) is MEASURED FIRST by the next builder: whether a browser can
+    produce that order. If it can, the guarantee is that the eviction's memory outlives a renewal of the SAME account
+    that lands before the sign-out, and is never given to another account; if it cannot, one line in the
+    not-guaranteed list. THE READER'S QUESTION, ANSWERED: the four helper modules of the settlement slice are the
+    slice's own modules and count as the store's slices. ONE BUILDER is seated with the whole list of both readers
+    when ENGINE CHECK 7 closes, or at the window's reset, whichever comes first; also owed by it: the first reader's
+    correction of one sentence of the lane's STATE (the base keeps the first commit only), and the line on a commit
+    already running at sign-out.
+  - 8. THE SERVER VEIL'S READER, FIRST WORD (SERVER-VEIL CHECK 1): V3 STANDS by execution at 5d7fe53dc. Its own case
+    set, 35 records and 210 served rows read through both public reads, every card in every home: nothing the maker
+    hid is served; every control shows what it should. One thing it saw on an ordinary town alike, so not this lane's,
+    goes in its own list. ITS RUN PROVES A HARNESS EXISTS THAT RUNS THE REAL READ'S OWN TEXT WITHOUT THE HOSTED
+    DATABASE: FIGURES 15 was told to look for it on the server-veil lane before it concludes how its served-copies arm
+    reads; if the harness lives only on that lane, the arm through it is the joiner's line, not a stop.
+  - 9. CREATE. SITE-PAGE CREATE I, unit 1 BUILT e595f2a03 (pictures 303794cb9): 'Designer mode' printed on the form's
+    top line before Basic and Advanced; three wordings old beside new sent to the owner for his veto (the printed
+    words; the spoken name of the pair, 'Generation mode' before; the spoken name of the 'Create' link, 'Create,
+    change mode' before, 'Back to Create' now). The census moved on that name alone (6 lines). SITE-PAGE CREATE FIRST
+    6 closed BUILT 06a6c4692: its one question RULED: the single button stands as the product's own secondary button,
+    because the lint bars a new raw button and the raw-button baseline must not grow. FOR THE JOINER: the proof tool's
+    driver still presses the first screen's old 'Basic' and 'Advanced' and needs the new path (Designer mode, then the
+    switch). TOLD TO THE OWNER: Advanced costs one more press each visit, and the form does not remember the last
+    mode, before or after; remembering it would be a new stored setting, his to grant.
+  - 10. THE SIGN-IN FAMILY. SITE-PAGE SIGNIN 10, unit A BUILT 82ec961b7 (pictures 5b3925256): 'Forgot password?',
+    'Resend link' and 'Use a different email' each the box of the full-width plain button, words centred; the field
+    table equal before and after; the box census moves on those three widths alone. The one-container branch is merged
+    in (b13e944fc); the plan's step 1 is under way. The last two buttons are the chair's ruling for consistency and
+    were sent to the owner as his to strike.
+  - 11. THE DOORS SEAT'S TABLE WENT TO THE OWNER AS A LIST IN HIS TERMS (DOORS 25, 32e27953b; nothing built): seven
+    sentences that are his to write (selling, legal, search, export), six plain sentences the lane's rule would change
+    under his veto, eleven left as true reports, ten reached only with data from before the doors closed. THE CHAIR
+    RECOMMENDED BUILDING NONE OF THE TEN, since nothing has shipped and the sentences are right the day the Realm
+    opens. ONE QUESTION INSIDE IT IS HIS: the Rumors teaser sits under the pill 'Available at launch' and would also
+    take the mark; both cannot be true unless the Realm opens at launch. Two things that are not words (the import's
+    preview counts what the import then refuses; a malformed block refuses a whole file) are named as optional and not
+    built.
+  - 12. A RULE FROM TONIGHT'S MISSES. SHARED CONTROLS 6 closed `STOP` at ce3652f8fb without the filled box: the ruling
+    sent to it at 03:11 UTC reached it at 03:59, after its close, past its context line. It is the fourth seat tonight
+    that a waiting message reached too late. THE RULE: A RULING THAT CHANGES WHAT A RUNNING SEAT IS BUILDING GOES BY
+    INTERRUPT, OR IT GOES TO THE SUCCESSOR'S PROMPT; a message that waits for the turn's end is for what can wait
+    until the close. AND ITS TWIN: a seat that must hear from a peer seat is told to END ITS TURN to hear it, because
+    a peer's answer reaches it only then (FIGURES 15 was interrupted once for that reason, and the reader asked the
+    chair before it sent particulars to anyone but the chair, which was right).
+  - 13. WHAT IS OWED. From the seats running: SITE-GROUND 12's corrected pictures, its proofs and the phone; GROUND
+    SHAPES 1's measure and its pictures today beside balanced; SIGNIN 10's steps 1 to 5 and the pictures after step 3;
+    CREATE I's sections (e) and (f); FIGURES 15; SHARED CONTROLS 7; PAPER COST 3's phone sittings and proposal; ENGINE
+    CHECK 7; SERVER-VEIL CHECK 1's other rows; PAGE CHECK COMPENDIUM; AMENDS CHECK 2. Seats not yet seated: the
+    engine's one builder (point 7); a reader for FIGURES 15; a reader for the doors arm; SITE-DEFECTS' builder after
+    the owner's A or B; SITE-GROUND 13 (the guards and the shapes merged, every proof again, the pairs of point 5
+    measured again, the narrow column, the paper's cost cure); SIGNIN 11 (the mail pages' room under the last line
+    declared or taken away; the lines centred if the owner keeps them); then the ground's one join and the closes that
+    wait for it.
