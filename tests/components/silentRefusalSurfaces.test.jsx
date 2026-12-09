@@ -46,9 +46,9 @@ vi.mock('../../src/components/AnonTierTeaser.jsx', () => ({ default: () => null 
 // The Create panel's heavy Deep-constraints editors are not the subject here and each
 // wants a store surface of its own; the panel's mount is what is on trial. Stubbed to
 // nothing so the arm measures the panel's surfaces rather than a mount budget.
-vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ default: () => null }));
-vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ default: () => null }));
-vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ default: () => null }));
+vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ useInstitutionsMatchCount: () => 0, default: () => null }));
+vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ useServicesMatchCount: () => 0, default: () => null }));
+vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ useGoodsMatchCount: () => 0, default: () => null }));
 vi.mock('../../src/components/generate/PlaceInRegionCard.jsx', () => ({ default: () => null }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false, getIsMobile: () => false }));
 vi.mock('../../src/lib/anonGenCounter.js', () => ({

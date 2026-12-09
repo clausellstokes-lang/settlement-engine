@@ -87,14 +87,15 @@ export function useServicesMatchCount(query) {
   return Object.keys(servicesMatching(instServiceMap, query)).length;
 }
 
-export default function ServicesTogglePanel() {
+export default function ServicesTogglePanel({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const currentCatalog = useStore(selectCurrentCatalog);
   const servicesToggles = useStore(s => s.servicesToggles);
   const onServiceToggle = useStore(s => s.toggleService);
   const bulkSetServices = useStore(s => s.bulkSetServices);
   const [expanded, setExpanded] = useState({});
-  const [search, setSearch] = useState('');
+  // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
+  const search = query;
   const [filterMode, setFilterMode] = useState('all');
 
   const instServiceMap = useMemo(() => instServiceMapOf(currentCatalog), [currentCatalog]);
@@ -184,9 +185,6 @@ export default function ServicesTogglePanel() {
           outline without forcing a 44px target (dense-scan rationale). */}
       <style>{`.svc-card-row:focus-visible{outline:2px solid ${GOLD};outline-offset:-2px;}`}</style>
       <ControlsStrip
-        search={search}
-        setSearch={setSearch}
-        placeholder="Search services…"
         onForceAll={bulkForce}
         onReset={() => bulkSetServices('reset')}
         onExcludeAll={bulkExclude}

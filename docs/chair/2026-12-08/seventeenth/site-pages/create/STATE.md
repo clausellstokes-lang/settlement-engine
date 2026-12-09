@@ -1592,3 +1592,105 @@ arm red first and its plant. Not started: commit 2b (the switch), the pictures, 
 changed; no count, census row, request or picture of record moved.
 
 SITE-PAGE CREATE STOP (L, after commit 2a: before the switch 2b; the parts and their arm pushed)
+
+## SITE-PAGE CREATE M (the owner's search: commit 2b, the switch; 2026-12-09 from 06:05 UTC)
+Started on `git rev-parse HEAD` = 74e22a3c289c3f32325d844b20dd3dc484f078a9 (the local branch stood at 0ff5b9aa5, behind
+origin, its tree clean; fast-forwarded to the expected tip; `npm ci`). The unit is the chair's prompt to this seat: commit
+2b whole (the owner's points (1), (2), (3), (5), (6), (7)), then pictures if the context carries them. Point (4) (the
+field held in view, commit 3), Available Services' and Institutions' insides and section (f) are NOT this seat's.
+
+### COMMIT 2b, THE SWITCH (K's plan 1.b, 1.d, 1.e; L's facts 1.a to 1.e)
+`src/components/generate/LayeredConfigurationPanel.jsx`: a child component `ConstraintFolds` inside the
+`advancedOnDesktop &&` branch (a phone draws none of it: ruling (a)) holds `query` (useState only: nothing stored),
+`restOpen` (each fold as the person left it with no text) and `queryOpen` (the person's hand choices while a text
+stands). A fold's `open` is `restOpen[id]` with no text and `queryOpen[id] ?? (count > 0)` with one; its `onOpenChange`
+writes the map in force; emptying the text (typing it away or "Clear search") empties `queryOpen`, so the folds return as
+they stood. It calls the three count hooks of 2a unconditionally. The field is the strip's own part, `<div
+className="cr-search"><StripSearch ... placeholder="Search institutions, services and goods" /></div>`, between the help
+line's row and the folds (before the first fold in focus order). `DeepSection` passes `open`, `onOpenChange` (commit 1's
+driven form of the shared fold, used as built: Disclosure.jsx NOT edited) and `actions` = the count words while a text
+stands ("<n> matches", "1 match", "No matches"; null with none, so the line is today's), and `<Panel query={query} />`.
+onFirstOpen still fires on the person's first opening click only (ruling (d)).
+THE PANELS (`InstitutionalGrid.jsx`, `ServicesTogglePanel.jsx`, `TradeDynamicsPanel.jsx`): each takes `{ query = '' }`;
+`const [search, setSearch] = useState('')` became `const search = query;`; the strip's `search`, `setSearch` and
+`placeholder` props went, so the strip draws no box (point (5)). No filter rule rewritten (ruling (c)); bulk reach, Expand
+All, the pills and the "No ... match" lines are today's code reading the same `search`. InstitutionalGrid's line 249
+(proseNumerics' pinned address) unmoved; no import added there.
+`src/styles/createForms.css`: `.sg .cr-search { max-width: 58.875rem; margin: 0 0 var(--space-4); }` (the field square at
+14 px by the existing `.sg .cr-strip-search` rules).
+
+### THE ARMS (new `describe` blocks in `tests/components/sectionSearch.test.jsx`; no test file added)
+Base = 74e22a3c2 in a detached worktree with the arm file copied in; tip = this commit.
+| arm | at the base | at the tip |
+|---|---|---|
+| (1) the field: its name and words, the strip's square field in `.cr-search`, folds shut, before the first fold, no positive tabindex, one "Clear search" with a text | RED (no such field) | GREEN |
+| (1)/(a) on a phone: the notice as today, no field | green (a guard of no change) | GREEN |
+| (2) THE CROSS-TREE ARM: for each of the pin's nine texts typed in the one field, each fold opened, Expand All (Institutions: Collapse All, Expand All), the rows by the measure tool's own `rowsOf`, the services' row count, Force All, the Forced pill's rows, Reset, Exclude All: equal to `tests/fixtures/sectionSearchBase.json` (today's own boxes) | RED | GREEN |
+| (3) the count words ("guild": 28 / 23 / 2 matches, all open; "Temple": No matches / 3 matches / No matches, open only Services); a fold shut by hand stays shut while the text changes; clearing returns each fold (Trade, opened by hand before, open; the others shut); with no text each fold line's text is today's word for word (`▸InstitutionsForce or forbid` and so on, read green at the base) and no count words; "1 match" for a good its filter finds once | RED | GREEN |
+| (d) a fold the search opens is not viewed; a person's opening click is, once | RED | GREEN |
+| (5) no input inside any fold (opened by hand or by a text), one Force All a fold, one "Clear search" | RED (3 inputs) | GREEN |
+| (6) typing changes no browser storage key and no field of the store | RED | GREEN |
+| (6) THE REQUEST ARM WITH A TEXT TYPED (`CREATE_ADVANCED_REQUESTS=1`, both tiers): the census's own walk (`requests`) on the whole form with "guild" in the field before every act (about 270 acts a tier); every request it makes is one the census makes for that act (matched by name with the path, figures, count words and open state taken out: a text names some acts otherwise), and an act only a text shows ("Clear search"; Services' group heads, which stand open with a text so the walk presses them, where with none it opens them to walk their rows) makes none | RED (2 failed: no field) | GREEN (2 passed, free and premium) |
+| (7) the census (`createAdvancedCensus`, folded and opened, both tiers) against the re-made expectation | RED (2 failed) | GREEN (2 passed) |
+PLANTS, each in the product, each red, each file restored with its sha256 shown equal:
+(1) the field's words changed: red; (2) Trade not given the text: red; (3) the hand choice ignored: red; (d) a fold the
+search opened counted as viewed: red; (5) a box given back to Trade's strip: red; (6) the text written to sessionStorage:
+red; (f) the Institutions strip not drawn: `forcedHouseHelp` red; (7) a box given back to Trade's strip: the census red (2
+failed); (6, the walk) the text written into the request's config on typing: the text-typed walk red (2 failed). LayeredConfigurationPanel.jsx 4851b948168066ba before
+and after each; TradeDynamicsPanel.jsx d97e86756234f68a; InstitutionalGrid.jsx 8284f1cb6ec83dba.
+
+### THE CENSUS (point (7); rulings (g), (h)): RE-MADE BY ITS OWN TOOL, OLD BESIDE NEW
+Re-made by the census's own capture, `takeAdvanced` (tests/helpers/createCensus.js), with createAdvancedCensus.test.jsx's
+seat and draw, run once from a recorder outside the tree (copied in for the run, taken out), written whole; never by
+hand. The difference, every row, both tiers (no other row of the 1,421,208-byte file moved; the file's layout kept):
+| capture | old | new |
+|---|---|---|
+| free folded (49 to 50), premium folded (50 to 51) | (none) | + at row 45: `input:text "Search institutions, services and goods"`, placeholder the same, value "" |
+| free opened (389 to 387), premium opened (390 to 388) | rows 81, 102, 377: `input:text "Search institutions…"`, `"Search services…"`, `"Search goods…"` | + at row 80: `input:text "Search institutions, services and goods"` |
+| free requests (1034 to 1032), premium requests (1035 to 1033) | `input:text Search institutions… = typed`, `Search services… = typed`, `Search goods… = typed`, each `request: {}` | one act `input:text Search institutions, services and goods = typed`, `request: {}` |
+No "Clear search" row moves in any capture (none shows with no text). EVERY OTHER REQUEST OF THE WALK IS EQUAL.
+`createFormFrame.advancedDesk.base.json` (ruling (g)): NOT MOVED: `createFormFrame` green unedited (23 of 23).
+
+### THE READER'S TABLE (every test whose text this commit edits)
+| test | old | new | guarantee before and after |
+|---|---|---|---|
+| `forcedHouseHelp.test.jsx` line 22 | `container.textContent.includes('Search institutions') \|\| container.querySelector('input') !== null` | `container.textContent.includes('Force All')` | "the picker itself rendered": the old mark was the strip's box, which leaves; the new mark is the same strip's Force All. Plant: strip not drawn, red; restored by sha256 |
+| `layeredConfigurationPanel.test.jsx` 36 to 38, `generateWizardFocus.test.jsx` 33 to 35, `silentRefusalSurfaces.test.jsx` 49 to 51, `tests/ui/wizardBackOrigin.test.jsx` 52 to 54 | each panel module mocked as `{ default: ... }` | the same, plus the panel's count hook returning 0 (`useInstitutionsMatchCount`, `useServicesMatchCount`, `useGoodsMatchCount`) | unchanged: each mocks the three panels away to test the section's frame; the section now calls the count hooks, which a mock without them cannot give (vitest: "No ... export is defined on the mock") |
+| `createAdvancedCensus.test.jsx` header and describe title | "(49/50 as drawn; 389/390 with every section open)" | "(50/51 as drawn; 387/388 with every section open)", and a header line naming this re-making | unchanged: every control of the form, folded and opened, and the request for every choice |
+| `createAdvancedCensus.expected.json` | see THE CENSUS | | the rows of point (7) only |
+
+### GATES by name at the tip (through gate-tail, each to its own file)
+`sectionSearch` 8 of 8 (2 skipped without the walk flag), `createAdvancedCensus` 2 passed (2 skipped: the walks),
+`createBasicCensus` 9, `createFormFrame` 23, `forcedHouseHelp` 1, `forcedHouseNotes` 4, `layeredConfigurationPanel` 13,
+`generateWizardFocus` 4, `silentRefusalSurfaces` 7, `wizardBackOrigin` 4, `toggleGridBulkControls` 6,
+`servicesTogglePanelKey` 1, `servicesExcludeHolds` 8, `tradeDynamicsGoodsSource` 6, `goodsExcludeHolds` 4, `goodsToggle`
+2, `createModeAsksBeforeDiscard` 4, `joins/goods` 17, `houseDescReader.walker` 4, `deepCraftKillList` 4,
+`rawColorLiteral` 18, `lucideTotality` 12, `engineGenerateBodyCap` 5, `deadOperationRatchet` 10,
+`toggleSlice.servicesNormalize` 14; eslint on the ten changed source and test files clean. RED AND NOT MINE:
+`proseNumerics` 1 failed of 29 at the base and at the tip, its failure block identical (md5 78df3013 at both, computed the
+same way at both: the block from FAIL to "Test Files", timings stripped); unchanged. No test file added, so the walkers'
+figures do not move (the lighting walker's estate stays 4187).
+
+### THE WALKS (the request for every choice; each run in the background, its end read through a file)
+AT THE BASE 74e22a3c2 (in a detached worktree), `CREATE_ADVANCED_REQUESTS=1` on `createAdvancedCensus`, the old
+expectation: 4 passed (the census and the walk, free and premium), exit 0.
+AT THE TIP, the re-made expectation: 4 passed, exit 0. The two walks' only difference is the rows of point (7) above
+(the recorder's walk, read row by row against the old: 1034 to 1032 free, 1035 to 1033 premium, every other act's
+request equal). With "guild" standing in the field: 2 passed (point (6) above). NO REQUEST MOVED, free or paid, with or
+without a text.
+
+### FOR THE OWNER (what a visitor sees change, Create, "Designer mode" at a desk)
+1. Under "Institutions, services and trade", below "force or forbid specifics", one search field, "Search institutions,
+   services and goods", seen with all three folds shut; the three folds' own search boxes are gone.
+2. Typing in it filters the institutions, the services and the goods at once, each list by the rule its own box used.
+3. While a text stands, each fold's line says how many match ("28 matches", "1 match", "No matches"); folds with matches
+   open, a fold with none shuts; a fold opened or shut by hand stays so while the text stands; clearing the text puts
+   every fold back as it was. A person who cannot see the count hears it with the fold's name.
+4. On a phone nothing changes (the notice "Hard constraints are best set on desktop" as today).
+5. Unchanged and told before: Force All and Exclude All still set every row of their list whatever the text, Reset
+   empties it; a fold the search opens is not counted as viewed in the analytics, only a person's own opening click.
+
+### COUNTS
+The census of Advanced at a desk: as drawn 49 to 50 (free), 50 to 51 (paid); opened 389 to 387, 390 to 388; the request
+walk 1034 to 1032, 1035 to 1033 acts (the rows of point (7), re-made by its own capture). No golden, snapshot or stored
+picture moved; no ceiling moved; the phone census's figure not run and not moved (no phone page changed: ruling (a)).

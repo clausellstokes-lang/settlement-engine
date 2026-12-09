@@ -344,6 +344,12 @@
     "disabled": true
    },
    {
+    "kind": "input:text",
+    "name": "Search institutions, services and goods",
+    "value": "",
+    "placeholder": "Search institutions, services and goods"
+   },
+   {
     "kind": "button",
     "name": "▸InstitutionsForce or forbid",
     "text": "▸InstitutionsForce or forbid",
@@ -921,16 +927,16 @@
     "disabled": true
    },
    {
+    "kind": "input:text",
+    "name": "Search institutions, services and goods",
+    "value": "",
+    "placeholder": "Search institutions, services and goods"
+   },
+   {
     "kind": "button",
     "name": "▾Institutions",
     "text": "▾Institutions",
     "expanded": "true"
-   },
-   {
-    "kind": "input:text",
-    "name": "Search institutions…",
-    "value": "",
-    "placeholder": "Search institutions…"
    },
    {
     "kind": "button",
@@ -1035,12 +1041,6 @@
     "name": "▾Available Services",
     "text": "▾Available Services",
     "expanded": "true"
-   },
-   {
-    "kind": "input:text",
-    "name": "Search services…",
-    "value": "",
-    "placeholder": "Search services…"
    },
    {
     "kind": "button",
@@ -2682,12 +2682,6 @@
     "expanded": "true"
    },
    {
-    "kind": "input:text",
-    "name": "Search goods…",
-    "value": "",
-    "placeholder": "Search goods…"
-   },
-   {
     "kind": "button",
     "name": "Force All",
     "text": "Force All"
@@ -3477,11 +3471,11 @@
     "request": {}
    },
    {
-    "act": "button ▾Institutions pressed",
+    "act": "input:text Search institutions, services and goods = typed",
     "request": {}
    },
    {
-    "act": "input:text Search institutions… = typed",
+    "act": "button ▾Institutions pressed",
     "request": {}
    },
    {
@@ -5864,10 +5858,6 @@
    },
    {
     "act": "button ▾Available Services pressed",
-    "request": {}
-   },
-   {
-    "act": "input:text Search services… = typed",
     "request": {}
    },
    {
@@ -23386,10 +23376,6 @@
    },
    {
     "act": "button ▾Trade Dynamics pressed",
-    "request": {}
-   },
-   {
-    "act": "input:text Search goods… = typed",
     "request": {}
    },
    {
@@ -24356,6 +24342,12 @@
     "disabled": true
    },
    {
+    "kind": "input:text",
+    "name": "Search institutions, services and goods",
+    "value": "",
+    "placeholder": "Search institutions, services and goods"
+   },
+   {
     "kind": "button",
     "name": "▸InstitutionsForce or forbid",
     "text": "▸InstitutionsForce or forbid",
@@ -24941,16 +24933,16 @@
     "disabled": true
    },
    {
+    "kind": "input:text",
+    "name": "Search institutions, services and goods",
+    "value": "",
+    "placeholder": "Search institutions, services and goods"
+   },
+   {
     "kind": "button",
     "name": "▾Institutions",
     "text": "▾Institutions",
     "expanded": "true"
-   },
-   {
-    "kind": "input:text",
-    "name": "Search institutions…",
-    "value": "",
-    "placeholder": "Search institutions…"
    },
    {
     "kind": "button",
@@ -25055,12 +25047,6 @@
     "name": "▾Available Services",
     "text": "▾Available Services",
     "expanded": "true"
-   },
-   {
-    "kind": "input:text",
-    "name": "Search services…",
-    "value": "",
-    "placeholder": "Search services…"
    },
    {
     "kind": "button",
@@ -26702,12 +26688,6 @@
     "expanded": "true"
    },
    {
-    "kind": "input:text",
-    "name": "Search goods…",
-    "value": "",
-    "placeholder": "Search goods…"
-   },
-   {
     "kind": "button",
     "name": "Force All",
     "text": "Force All"
@@ -27505,11 +27485,11 @@
     "request": {}
    },
    {
-    "act": "button ▾Institutions pressed",
+    "act": "input:text Search institutions, services and goods = typed",
     "request": {}
    },
    {
-    "act": "input:text Search institutions… = typed",
+    "act": "button ▾Institutions pressed",
     "request": {}
    },
    {
@@ -29892,10 +29872,6 @@
    },
    {
     "act": "button ▾Available Services pressed",
-    "request": {}
-   },
-   {
-    "act": "input:text Search services… = typed",
     "request": {}
    },
    {
@@ -47414,10 +47390,6 @@
    },
    {
     "act": "button ▾Trade Dynamics pressed",
-    "request": {}
-   },
-   {
-    "act": "input:text Search goods… = typed",
     "request": {}
    },
    {

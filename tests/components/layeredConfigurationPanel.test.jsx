@@ -33,9 +33,9 @@ vi.mock('../../src/components/ConfigurationPanel.jsx', async (importOriginal) =>
     ? <Real {...props} />
     : <div data-testid="configuration-panel" data-fine-tune={String(props.showFineTune)}>foundations</div>) };
 });
-vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ default: () => <div data-testid="institutions-panel" /> }));
-vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ default: () => <div data-testid="services-panel" /> }));
-vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ default: () => <div data-testid="trade-panel" /> }));
+vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ useInstitutionsMatchCount: () => 0, default: () => <div data-testid="institutions-panel" /> }));
+vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ useServicesMatchCount: () => 0, default: () => <div data-testid="services-panel" /> }));
+vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ useGoodsMatchCount: () => 0, default: () => <div data-testid="trade-panel" /> }));
 // CharacterPresetCard + PlaceInRegionCard read the store; render real wrappers
 // over a store mock so the cards mount. CharacterPresetCard echoes its `advanced`
 // prop so the mobile-defer (Advanced chips/sliders -> Basic chip-only) is assertable.

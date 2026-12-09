@@ -102,6 +102,9 @@
 .sg .cr-clear { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .sg .cr-clear > .sg-help-line { margin: 0; }
 .sg .cr-folds { max-width: 58.875rem; }
+/* THE ONE SEARCH (SITE-PAGE CREATE M, commit 2b): the strip's own field (square, 14 px, `.cr-strip-search` below) on the
+   section's line, above the three folds and as wide as they are. */
+.sg .cr-search { max-width: 58.875rem; margin: 0 0 var(--space-4); }
 .sg .cr-folds > div:last-child > .sheet-fold { border-bottom: 1px solid var(--oc-ink-hairline); }
 .sg .sheet-fold-body > .sg-help-line:first-child { margin: 0 0 var(--space-3); }
 

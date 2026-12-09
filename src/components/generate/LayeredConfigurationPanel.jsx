@@ -35,13 +35,14 @@
  * @enforced-by tests/ui/anonPreGenLocked.test.jsx
  */
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { useStore } from '../../store/index.js';
 import ConfigurationPanel from '../ConfigurationPanel.jsx';
-import InstitutionalGrid from '../InstitutionalGrid.jsx';
-import ServicesTogglePanel from '../ServicesTogglePanel.jsx';
-import TradeDynamicsPanel from '../TradeDynamicsPanel.jsx';
+import InstitutionalGrid, { useInstitutionsMatchCount } from '../InstitutionalGrid.jsx';
+import ServicesTogglePanel, { useServicesMatchCount } from '../ServicesTogglePanel.jsx';
+import TradeDynamicsPanel, { useGoodsMatchCount } from '../TradeDynamicsPanel.jsx';
+import { StripSearch } from '../ControlsStrip.jsx';
 import CharacterPresetCard from './CharacterPresetCard.jsx';
 import ResetConstraintsButton from './ResetConstraintsButton.jsx';
 import PlaceInRegionCard from './PlaceInRegionCard.jsx';
@@ -71,7 +72,7 @@ const DEEP_SECTIONS = [
  * renders inside the disclosure, above the absorbed wizard Panel.
  * @param {{ id: string, label: string, hint: string, collapsedHint: string, Panel: React.ComponentType, first?: boolean }} props
  */
-function DeepSection({ id, label, hint, collapsedHint, Panel }) {
+function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange, query, count }) {
   const onFirstOpen = () => {
     try {
       track(EVENTS.WIZARD_STEP_VIEWED, { step_id: id, mode: 'layered', direction: 'expand' });
@@ -81,11 +82,62 @@ function DeepSection({ id, label, hint, collapsedHint, Panel }) {
     // On the sheet (SITE-PAGE CREATE H, 2026-12-09): the Disclosure's `sheet` form, a fold under a hairline; the
     // descriptive hint is the grammar's help line above the absorbed wizard Panel.
     <div data-section-id={id}>
-      <Disclosure title={label} hint={collapsedHint} onFirstOpen={onFirstOpen} sheet>
+      <Disclosure
+        title={label} hint={collapsedHint} onFirstOpen={onFirstOpen} sheet
+        open={open} onOpenChange={onOpenChange} actions={query ? matchWords(count) : null}
+      >
         <p className="sg-help-line">{hint}</p>
-        <Panel />
+        <Panel query={query} />
       </Disclosure>
     </div>
+  );
+}
+
+// The words a fold's line says while the section's search holds a text (the owner's ruled words, 2026-12-09).
+function matchWords(n) {
+  return n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`;
+}
+
+/**
+ * THE ONE SEARCH (SITE-PAGE CREATE M, commit 2b; the owner, 2026-12-09: "there's needs to be a search engine because
+ * that's over 300 items to choose from"): one field on the section's line filters the three folds at once, each by its
+ * panel's own rule (the panel's filter, read by the panel and by its count hook). While a text stands each fold's line
+ * says how many of its rows match; a fold with matches is open, one with none shut, and a fold the person opens or
+ * shuts by hand keeps that choice while the text stands. Emptying the text returns each fold to how it stood before.
+ * The text lives only while the form is open: nothing stored, never part of a request.
+ * @enforced-by tests/components/sectionSearch.test.jsx
+ */
+function ConstraintFolds() {
+  const [query, setQuery] = useState('');
+  const [restOpen, setRestOpen] = useState({});
+  const [queryOpen, setQueryOpen] = useState({});
+  const counts = {
+    institutions: useInstitutionsMatchCount(query),
+    services: useServicesMatchCount(query),
+    trade: useGoodsMatchCount(query),
+  };
+  const onQuery = (text) => {
+    setQuery(text);
+    if (!text) setQueryOpen({});
+  };
+  const openOf = (id) => (query ? (queryOpen[id] ?? counts[id] > 0) : !!restOpen[id]);
+  const setOpenOf = (id) => (next) => (query
+    ? setQueryOpen((m) => ({ ...m, [id]: next }))
+    : setRestOpen((m) => ({ ...m, [id]: next })));
+  return (
+    <>
+      <div className="cr-search">
+        <StripSearch search={query} setSearch={onQuery} placeholder="Search institutions, services and goods" />
+      </div>
+      <div className="cr-folds">
+        {DEEP_SECTIONS.map((s) => (
+          <DeepSection
+            key={s.id} {...s}
+            open={openOf(s.id)} onOpenChange={setOpenOf(s.id)} query={query} count={counts[s.id]}
+          />
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -177,9 +229,7 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
             <p className="sg-help-line">force or forbid specifics</p>
             <ResetConstraintsButton />
           </div>
-          <div className="cr-folds">
-            {DEEP_SECTIONS.map((s) => <DeepSection key={s.id} {...s} />)}
-          </div>
+          <ConstraintFolds />
         </section>
       )}
 

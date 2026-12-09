@@ -385,7 +385,7 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
  */
 export const FORCED_HOUSE_HELP = "A house you require is placed as asked, unless the world's rules refuse it. The town's other text may not mention it, a house forced below its usual size keeps its own description, and two houses that normally exclude each other both stay.";
 
-export default function InstitutionalGrid() {
+export default function InstitutionalGrid({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const catalog = useStore(selectCurrentCatalog);
   const toggles = useStore(s => s.institutionToggles);
@@ -404,7 +404,8 @@ export default function InstitutionalGrid() {
   const onBulkForce = () => bulkSetInstitutions(catalogGetter, tier, 'force');
   const onBulkExclude = () => bulkSetInstitutions(catalogGetter, tier, 'exclude');
   const onBulkAllow = () => bulkSetInstitutions(catalogGetter, tier, 'reset');
-  const [search, setSearch] = useState('');
+  // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
+  const search = query;
   const [filterMode, setFilterMode] = useState('all'); // all | forced | excluded
   const [allCollapsed, setAllCollapsed] = useState(false);
 
@@ -437,9 +438,6 @@ export default function InstitutionalGrid() {
     <div style={{ fontFamily: sans }}>
 
       <ControlsStrip
-        search={search}
-        setSearch={setSearch}
-        placeholder="Search institutions…"
         onForceAll={onBulkForce}
         onReset={onBulkAllow}
         onExcludeAll={onBulkExclude}

@@ -8,6 +8,8 @@
  * with its kind, spoken name, printed text, pressed, open and disabled states, a select's choices and starting value,
  * a range's ends; as the form first draws (49 free, 50 paid) and with Fine-tune and the three constraint sections open
  * (389, 390). The expectation was taken through this code on 31da96c5 (Advanced at a desk equal to the base there).
+ * SITE-PAGE CREATE M (commit 2b, the one search): re-made by takeAdvanced at its tip, the rows of the owner's point (7)
+ * alone moved: one field in (50, 51 as drawn), the three panels' boxes out (387, 388 opened; 1032, 1033 acts).
  *
  * THE REQUEST FOR EVERY CHOICE (the config and the four toggle bags the forge reads, store/settlementGenerateAction.js):
  * 1034 acts free, 1035 paid, every row inside a constraint section opened in its turn. About five minutes a tier on
@@ -41,7 +43,7 @@ const drawOf = (seat) => () => { cleanup(); useStore.setState(seat, true); retur
 
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); });
 
-describe('Create, Advanced at a desk: the census of the form (49/50 as drawn; 389/390 with every section open)', () => {
+describe('Create, Advanced at a desk: the census of the form (50/51 as drawn; 387/388 with every section open)', () => {
   for (const tier of ['free', 'premium']) {
     test(`${tier}: every control, its kind, name, states, order and choices, folded and opened`, () => {
       const container = drawOf(seatOf(tier, []))();

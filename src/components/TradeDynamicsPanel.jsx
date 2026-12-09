@@ -105,14 +105,15 @@ export function useGoodsMatchCount(query) {
   return goodsMatching(goods, query).length;
 }
 
-function GoodsPanel() {
+function GoodsPanel({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const goodsToggles = useStore(s => s.goodsToggles);
   const onGoodsToggle = useStore(s => s.toggleGood);
   const bulkSetGoods = useStore(s => s.bulkSetGoods);
   const [showExport, setShowExport] = useState(false);
   const [showImport, setShowImport] = useState(false);
-  const [search, setSearch] = useState('');
+  // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
+  const search = query;
   const [filterMode, setFilterMode] = useState('all');
 
   const goods = useMemo(() => goodsOfTier(tier), [tier]);
@@ -175,9 +176,6 @@ function GoodsPanel() {
   return (
     <div className="cr-goods">
       <ControlsStrip
-        search={search}
-        setSearch={setSearch}
-        placeholder="Search goods…"
         onForceAll={bulkForce}
         onReset={() => bulkSetGoods('reset')}
         onExcludeAll={bulkExclude}
@@ -220,6 +218,6 @@ function GoodsPanel() {
 // its leftover "Step 4" linear-wizard label and dead icon slot) is removed so
 // there is exactly one disclosure layer. GoodsPanel renders directly. (Restores
 // master's flattening — base of record; the double-disclosure was the merge regression.)
-export default function TradeDynamicsPanel() {
-  return <GoodsPanel />;
+export default function TradeDynamicsPanel({ query = '' } = {}) {
+  return <GoodsPanel query={query} />;
 }
