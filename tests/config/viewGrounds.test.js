@@ -95,6 +95,16 @@ describe('a listed view stands on the wash', () => {
     });
   }
 
+  // Create's first screen (the bare `generate` row of TODAY: no mode, no settlement), listed BY ITS PAGE `first`
+  // (the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): it leaves the table above by the loop's own rule.
+  it('generate, the page `first`: the wash `create`, the width `working`, and today\'s painting', () => {
+    const r = resolveViewBackground({ view: 'generate' });
+    expect(r.ground).toBe('wash');
+    expect(r.washName).toBe('create');
+    expect(r.width).toBe('working');
+    expect(todayFields(r)).toEqual(TODAY.generate);
+  });
+
   it('the generation flow never takes the wash, whatever is listed', () => {
     const r = resolveViewBackground({ view: 'generate', wizardMode: 'basic' });
     expect(r.ground).toBe('today');

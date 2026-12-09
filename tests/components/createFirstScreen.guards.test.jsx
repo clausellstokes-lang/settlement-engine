@@ -18,6 +18,7 @@
  *    out of it: its rendered markup, idle and with a refusal shown, is held in a file beside this
  *    test, recorded at the base.
  */
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 
@@ -191,11 +192,124 @@ describe('the old component\'s markup (the landing\'s commons fallback) does not
 });
 
 /**
- * 4. THE CARDS ON PAPER THAT IS OPAQUE (the seventeenth chair's ruling 5; SITE-PAGE CREATE FIRST, unit D). The
- *    first screen is a full painting, so every word the new cards print (the heading, the lead, each card's
- *    name, kind, teaser, tags and action) has an ancestor inside the strip that carries the house CARD surface
- *    inline, and the strip is the one GenerateWizard mounts on the first screen. The same walk as
- *    createHeadersOnPlates.test.jsx's (that file renders the old component and stays as it is).
+ * 4. THE FIRST SCREEN ON THE PAPER (the owner's ruling of 2026-12-09 on the pictures, SITE-PAGE CREATE FIRST 4; it
+ *    re-casts the surface clause of the seventeenth chair's ruling 5 for the first screen's mount alone). The first
+ *    screen resolves to the wash (the outline `create`, the working width); it is ONE root of the grammar, and no
+ *    element between that root and a word of the sample towns, the hero or the note of an interrupted save carries a
+ *    background, a border or a shadow: no box, no sheet, no frame, no fill. A control's own face is excepted (a word
+ *    inside a control is walked from the control's parent), and a border on one side alone is a rule, not a frame.
+ *    What an element carries is read from its inline style and from every rule of the three sheets the screen
+ *    brings (the grammar's, the cards', the note's) that matches it; jsdom applies no sheet, so the rules are read
+ *    from their files. The browser's own reading of the built page is in the lane's STATE (BY EXECUTION).
+ */
+const SHEETS = ['src/styles/siteGrammar.css', 'src/styles/foundingWorldsCards.css', 'src/styles/interruptedSaveNote.css'];
+const SIDES = ['top', 'right', 'bottom', 'left'];
+const NONE = /^(none|transparent|0|0px|initial|unset)?$/;
+function sheetRules() {
+  const rules = [];
+  for (const file of SHEETS) {
+    const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const decls = m[2].split(';').map((d) => d.split(':')).filter((d) => d.length > 1)
+        .map(([k, ...v]) => [k.trim(), v.join(':').trim()]);
+      for (const selector of m[1].split(',').map((x) => x.trim()).filter(Boolean)) rules.push({ file, selector, decls });
+    }
+  }
+  return rules;
+}
+/** What draws a box on `el`: a fill, a shadow, or a border on more than one side. */
+function boxOf(el, rules) {
+  const why = [];
+  const sides = new Set();
+  const st = el.style;
+  if (!NONE.test(st.backgroundColor.trim())) why.push(`inline background-color ${st.backgroundColor}`);
+  if (!NONE.test(st.backgroundImage.trim())) why.push(`inline background-image ${st.backgroundImage}`);
+  if (!NONE.test(st.boxShadow.trim())) why.push(`inline box-shadow ${st.boxShadow}`);
+  for (const side of SIDES) {
+    const style = st.getPropertyValue(`border-${side}-style`).trim();
+    const width = st.getPropertyValue(`border-${side}-width`).trim();
+    if (style && style !== 'none' && style !== 'hidden' && !/^0(px)?$/.test(width)) sides.add(`inline ${side}`);
+  }
+  for (const r of rules) {
+    let hit;
+    try { hit = el.matches(r.selector); } catch { hit = false; } // a pseudo-element or a state jsdom cannot match
+    if (!hit) continue;
+    for (const [k, v] of r.decls) {
+      if (/^background(-color|-image)?$/.test(k) && !NONE.test(v)) why.push(`${r.file} ${r.selector} { ${k}: ${v} }`);
+      if (k === 'box-shadow' && !NONE.test(v)) why.push(`${r.file} ${r.selector} { ${k}: ${v} }`);
+      if (/^border(-width|-style|-color)?$/.test(k) && !NONE.test(v)) SIDES.forEach((x) => sides.add(`${r.selector} ${x}`));
+      const one = k.match(/^border-(top|right|bottom|left)$/);
+      if (one && !NONE.test(v)) sides.add(`${r.selector} ${one[1]}`);
+    }
+  }
+  const drawn = new Set([...sides].map((x) => x.split(' ').pop()));
+  if (drawn.size > 1) why.push(`a frame (${[...sides].join(', ')})`);
+  return why;
+}
+const CONTROL = 'button, a[href], input, select, textarea, [role="button"], [role="link"], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], [role="slider"]';
+/** Every word under `root`, and each box between the root and a word (the root itself included). */
+function boxesOverWords(root) {
+  const rules = sheetRules();
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const visited = [];
+  const boxes = [];
+  while (walker.nextNode()) {
+    const text = walker.currentNode.textContent.replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    visited.push(text);
+    const parent = walker.currentNode.parentElement;
+    const control = parent.closest(CONTROL);
+    let el = control && root.contains(control) ? control.parentElement : parent;
+    while (el) {
+      for (const why of boxOf(el, rules)) boxes.push(`"${text}": <${el.tagName.toLowerCase()} class="${el.className}"> ${why}`);
+      if (el === root) break;
+      el = el.parentElement;
+    }
+  }
+  return { visited, boxes };
+}
+
+describe('the first screen stands on the paper: one root of the grammar, and no box of its own under a word', () => {
+  const KEY = 'sf_pending_save_draft';
+  afterEach(() => { try { localStorage.removeItem(KEY); } catch { /* jsdom */ } });
+
+  test('the first screen resolves to the wash: ground "wash", the outline "create", the width "working"', () => {
+    const r = resolveViewBackground({ view: 'generate', wizardMode: null, settlement: null });
+    expect(r.ground).toBe('wash');
+    expect(r.washName).toBe('create');
+    expect(r.width).toBe('working');
+  });
+
+  for (const who of [VISITOR, MEMBER]) {
+    test(`${who.tier}: one root; no element between it and a word of the strip, the hero or the note carries a background, a border or a shadow`, () => {
+      localStorage.setItem(KEY, JSON.stringify({ settlement: { name: 'Mossgate' }, name: 'Mossgate', tier: 'town', savedAt: Date.now() }));
+      S.state = state(who);
+      const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
+      expect(container.children.length, 'the first screen is one child of main').toBe(1);
+      const root = container.firstElementChild;
+      expect(root.classList.contains('sg'), 'the one child is the grammar\'s root').toBe(true);
+      expect(root.querySelectorAll('.sg').length, 'no second root inside the first').toBe(0);
+      const strip = root.querySelector('section[aria-label="Founding worlds"]');
+      expect(strip, 'the first screen draws the sample towns').toBeTruthy();
+      expect(container.querySelector('[data-testid="founding-worlds-plate"]'), 'the old component is on the first screen').toBeNull();
+      expect(root.querySelector('[role="note"]'), 'the note of an interrupted save is drawn').toBeTruthy();
+      const { visited, boxes } = boxesOverWords(root);
+      const must = ['A save was interrupted', 'Restore', 'Discard', 'Forge a town', 'Founding Worlds',
+        ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Visit ${s.name}`])];
+      if (who === MEMBER) must.push('For full control, pick a mode below.', 'Basic', 'Advanced');
+      for (const word of must) expect(visited, `the walk never reached "${word}"`).toContain(word);
+      expect(visited.some((t) => t.startsWith('Fork one of these curated settlements'))).toBe(true);
+      // anchored: the lines above prove the walk reached the strip, the hero and the note.
+      expect(boxes, 'a box of the page\'s own stands between the paper and a word').toEqual([]);
+    });
+  }
+});
+
+/**
+ * 4a. THE CARDS' OWN MOUNT (the seventeenth chair's ruling 5; SITE-PAGE CREATE FIRST, unit D). Mounted on its own
+ *    (any page but Create's first screen), the strip keeps its root, its sheet on the house CARD surface and its
+ *    cards; with a refusal raised the notice is drawn inside the strip, on that paper. (Its two arms for the first
+ *    screen's mount are re-cast above, by the owner's ruling of 2026-12-09.)
  */
 describe('the new cards stand on an opaque house surface, never bare on the painting', () => {
   function bareTexts(root) {
@@ -218,24 +332,6 @@ describe('the new cards stand on an opaque house surface, never bare on the pain
       if (!onPaper) bare.push(text);
     }
     return { visited, bare };
-  }
-
-  for (const who of [VISITOR, MEMBER]) {
-    test(`${who.tier}: the strip on the first screen is the new cards, and every word of it is on the paper`, () => {
-      S.state = state(who);
-      const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
-      const strip = container.querySelector('section[aria-label="Founding worlds"]');
-      expect(strip, 'the first screen draws the sample towns').toBeTruthy();
-      expect(strip.classList.contains('sg'), 'the strip is the grammar\'s cards, not the old component').toBe(true);
-      expect(container.querySelector('[data-testid="founding-worlds-plate"]'), 'the old component is on the first screen').toBeNull();
-      const { visited, bare } = bareTexts(strip);
-      for (const must of ['Founding Worlds', ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Visit ${s.name}`])]) {
-        expect(visited, `the walk never reached "${must}"`).toContain(must);
-      }
-      expect(visited.some((t) => t.startsWith('Fork one of these curated settlements'))).toBe(true);
-      // anchored: the lines above prove the walk reached every word this rule is about.
-      expect(bare, 'text stands bare on the painting').toEqual([]);
-    });
   }
 
   test('with a refusal raised: the notice is drawn inside the strip, on the paper', () => {
@@ -272,9 +368,8 @@ describe('one gold action on the first screen, with and without the note of an i
       expect(note, 'the note of an interrupted save is drawn').toBeTruthy();
       expect(note.textContent.replace(/\s+/g, ' ')).toContain('A save was interrupted');
       expect(note.textContent.replace(/\s+/g, ' ')).toContain('Your unsaved town "Mossgate" is still here.');
-      const probe = document.createElement('div');
-      probe.style.backgroundColor = CARD;
-      expect(note.style.backgroundColor, 'the note stands on the house paper').toBe(probe.style.backgroundColor);
+      // On the first screen's paper the note has no surface of its own (the owner's ruling of 2026-12-09).
+      expect(note.style.backgroundColor, 'the note has no surface of its own on the paper').toBe('');
       const restore = getByRole('button', { name: 'Restore' });
       expect(restore.style.minHeight).toBe('44px');
       expect(restore.style.fontWeight).toBe('800');
@@ -285,11 +380,12 @@ describe('one gold action on the first screen, with and without the note of an i
 });
 
 /**
- * 6. THE FIRST SCREEN IS LISTED NOWHERE ON THE GROUND (the chair, 2026-12-08 22:24 UTC). When the forms lane lists
- *    `basic` and `advanced` in `VIEW_GROUNDS.generate.pages`, the first screen keeps today's painting by being
- *    absent from that table. Held on such a table, so it holds after the two lanes meet.
+ * 6. THE FIRST SCREEN IS ON THE WASH BY ITS OWN LINE (the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4; it
+ *    replaces the chair's of 2026-12-08 22:24 UTC, "listed nowhere"). A page of the view not named in
+ *    `VIEW_GROUNDS.generate.pages` keeps today's painting (held on a table that lists the two forms alone), so the
+ *    first screen stands on the wash only by its own line, `first`, which the product's table carries.
  */
-describe('the first screen keeps today\'s painting when the forms are listed on the ground', () => {
+describe('the first screen stands on the wash by its own line in the ground\'s table', () => {
   const FORMS = Object.freeze({
     generate: Object.freeze({ pages: Object.freeze({
       basic: Object.freeze({ wash: 'create', width: 'working' }),
@@ -303,8 +399,9 @@ describe('the first screen keeps today\'s painting when the forms are listed on 
     const basic = resolveViewBackground({ view: 'generate', wizardMode: 'basic', settlement: null }, FORMS);
     expect(basic.ground).toBe('wash');
   });
-  test('the product\'s own table lists no `first`', () => {
-    expect(Object.hasOwn(VIEW_GROUNDS.generate?.pages || {}, 'first')).toBe(false);
-    expect(VIEW_GROUNDS.generate?.pages ? true : !VIEW_GROUNDS.generate).toBe(true);
+  test('the product\'s own table lists `first` by its pages, on the outline `create` at the working width, and not `settlement`', () => {
+    expect(VIEW_GROUNDS.generate?.pages, 'the view is listed by its pages, never whole').toBeTruthy();
+    expect(VIEW_GROUNDS.generate.pages.first).toEqual({ wash: 'create', width: 'working' });
+    expect(Object.hasOwn(VIEW_GROUNDS.generate.pages, 'settlement')).toBe(false);
   });
 });

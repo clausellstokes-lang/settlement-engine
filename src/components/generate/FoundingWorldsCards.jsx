@@ -34,48 +34,60 @@ import { tierStockImage } from '../../domain/display/tierStockImage.js';
 /** The old component's SAMPLE_PLATE_IMAGE_H (generate/FoundingWorlds.jsx), held equal to it by the test above. */
 const SAMPLE_PLATE_IMAGE_H = 120;
 
-export default function FoundingWorldsCards({ onNavigate }) {
+export default function FoundingWorldsCards({ onNavigate, onPaper = false }) {
   const { forkSample, busyId, refusal } = useSampleFork({ onNavigate });
 
   if (!SAMPLE_SETTLEMENTS.length) return null;
 
+  const body = (
+    <>
+      <div className="sg-head">
+        <h2>Founding Worlds</h2>
+        <p className="sg-deck">Fork one of these curated settlements into your own draft, all deterministic from their seed.</p>
+      </div>
+      {/* The refusal sits under the lead, above the cards the reader clicked, announced as well as shown. */}
+      <RefusalNotice refusal={refusal} style={{ marginBottom: 'var(--space-6)' }} />
+      <ul className="sg-cards">
+        {SAMPLE_SETTLEMENTS.map((sample) => (
+          <li key={sample.id}>
+            <article className={onPaper ? 'sg-fw-col' : 'sg-card sg-fw-card'}>
+              {tierStockImage(sample.tier) && (
+                <figure className="sg-plate">
+                  <div className="sg-plate-ring">
+                    {/* The painting stands for the TIER, and says so: it is not a picture of this settlement. */}
+                    <img src={tierStockImage(sample.tier)} alt={`A ${sample.tier} of the kind ${sample.name} is`} loading="lazy"
+                      style={{ width: '100%', height: SAMPLE_PLATE_IMAGE_H, objectFit: 'cover' }} />
+                  </div>
+                </figure>
+              )}
+              <h3>{sample.name}</h3>
+              <p className="sg-card-meta sg-fw-meta">{sample.tier} · {sample.terrain}</p>
+              <p>{sample.teaser}</p>
+              <ul className="sg-fw-tags">
+                {sample.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+              <div className="sg-fw-foot">
+                <Button variant="secondary" size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
+                  {busyId === sample.id ? 'Visiting…' : `Visit ${sample.name}`}
+                </Button>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+
+  // ON THE FIRST SCREEN'S PAPER (`onPaper`; the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4, the ruling
+  // the lane's STATE asks for in HOW ANOTHER PAGE MOUNTS THE CARDS, step 3): the strip is no root of its own (it
+  // stands in the page's one `.sg` root and its sheet), it has no sheet of paper of its own, and each town is a column
+  // on the paper with no fill and no frame (`sg-fw-col`, src/styles/foundingWorldsCards.css). Any other mount keeps
+  // its root, its sheet and its cards.
+  if (onPaper) return <section aria-label="Founding worlds" className="sg-fw-paper">{body}</section>;
   return (
     <section aria-label="Founding worlds" className="sg sg-fw">
       <div className="sg-sheet sg-fw-sheet" style={{ background: CARD }}>
-        <div className="sg-head">
-          <h2>Founding Worlds</h2>
-          <p className="sg-deck">Fork one of these curated settlements into your own draft, all deterministic from their seed.</p>
-        </div>
-        {/* The refusal sits under the lead, above the cards the reader clicked, announced as well as shown. */}
-        <RefusalNotice refusal={refusal} style={{ marginBottom: 'var(--space-6)' }} />
-        <ul className="sg-cards">
-          {SAMPLE_SETTLEMENTS.map((sample) => (
-            <li key={sample.id}>
-              <article className="sg-card sg-fw-card">
-                {tierStockImage(sample.tier) && (
-                  <figure className="sg-plate">
-                    <div className="sg-plate-ring">
-                      {/* The painting stands for the TIER, and says so: it is not a picture of this settlement. */}
-                      <img src={tierStockImage(sample.tier)} alt={`A ${sample.tier} of the kind ${sample.name} is`} loading="lazy"
-                        style={{ width: '100%', height: SAMPLE_PLATE_IMAGE_H, objectFit: 'cover' }} />
-                    </div>
-                  </figure>
-                )}
-                <h3>{sample.name}</h3>
-                <p className="sg-card-meta sg-fw-meta">{sample.tier} · {sample.terrain}</p>
-                <p>{sample.teaser}</p>
-                <ul className="sg-fw-tags">
-                  {sample.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
-                <div className="sg-fw-foot">
-                  <Button variant="secondary" size="sm" busy={busyId === sample.id} onClick={forkSample(sample)}>
-                    {busyId === sample.id ? 'Visiting…' : `Visit ${sample.name}`}
-                  </Button>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
+        {body}
       </div>
     </section>
   );

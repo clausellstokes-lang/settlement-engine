@@ -64,6 +64,68 @@ with the title read at another moment ("Town Settlements" to "Gallery"): RE-TAKE
 equal (a moment of the take, not the change). Create's forms (create-basic, create-advanced, create-made) 0 px at both
 widths: the listing washes `first` alone.
 
+
+### UNIT (2), THE BUILD (a) TO (e), WITH THE GUARDS
+
+(a) THE GROUND. `src/config/pageBackgrounds.js`: `WASH_NAMES` gains `create` (the forms lane's line, byte for byte);
+`VIEW_GROUNDS` gains, after `'about-guide'`, `generate: Object.freeze({ pages: Object.freeze({ first: Object.freeze({
+wash: 'create', width: 'working' }) }) }),` (the forms lane's form; `basic` and `advanced` NOT listed here).
+`src/styles/wash/wash-create.css` from the generator (sha256 above); `--check` OK. GenerateWizard imports
+`siteGrammar.css`, `siteWash.css`, `wash/wash-create.css` in the forms lane's three lines and place (after the
+WizardCloseout import), so the join meets one set of lines.
+(c) THE ONE ROOT. GenerateWizard's first-screen branch returns ONE `<div className="sg">` with ONE `<div
+className="sg-sheet">` (working, 1040 px), holding the note, WizardEmptyState and the cards, each mounted `onPaper`.
+`FoundingWorldsCards onPaper`: no `.sg` root, no sheet, no CARD; the section `sg-fw-paper`; each town an
+`<article className="sg-fw-col">` (no fill, no frame). Mounted without `onPaper` (any other page) its markup is the
+same as before, root, sheet, CARD and `sg-card` (the guards' default-mount arms hold it). The landing's old strip
+(`generate/FoundingWorlds.jsx`) is not touched.
+(d) THE BOXES. Visitor: `HomeHero bare` (WizardEmptyState passes `bare={onPaper}`). Member: WizardEmptyState's merged
+section keeps its sections, its gold rule and its column with no fill, no border, no padding. The two modes:
+`ModeSelector plain` gives each button the grammar's `sg-btn sg-btn--plain` face (square, no shadow), name in
+`--oc-ink-strong`, line in `--oc-ink-secondary`, inline `flexDirection: column`, `whiteSpace: normal`; `onClick`,
+`aria-pressed`, `aria-label` unchanged. The note: `InterruptedSaveNote onPaper` renders `<div role="note"
+className="sg-save-paper">` inside the root, no CARD, no frame (`.sg .sg-save-paper { margin: 0 0 var(--space-7) }`);
+its rubric head over its hairline and its two buttons as they were. New rules, each under `.sg`:
+`foundingWorldsCards.css` (`.sg-fw-paper`, `.sg-fw-col`, `.sg-fw-col .sg-plate`, `.sg-fw-col p`),
+`interruptedSaveNote.css` (`.sg-save-paper`); `siteGrammarSheet` green (no breach). The foot of each town keeps its
+one hairline over "Visit" (a rule, not a frame). "Forge a town" stays the one gold action.
+(e) THE PHONE: the grammar's own phone rules (the sheet edge to edge under the painting's band); nothing added.
+NOT CHANGED, LISTED: `home/WelcomeBackCard.jsx` (a returning member's card above the hero) is a box with a shadow and
+its own gold "Open"; it renders only under `flag('welcomeBack')`, which is off by default, so it never draws today.
+
+THE GUARDS (`tests/components/createFirstScreen.guards.test.jsx`), BY EXECUTION: the starting tip 6 red of 28, the tip
+28 of 28. PLANTS: `.sg .sg-fw-col { border: 1px solid ... }` appended to the cards' sheet: 2 red (a visitor, a member;
+"a frame (.sg .sg-fw-col top, right, bottom, left)"); WizardEmptyState `bare={false}`: 1 red (a visitor; "inline
+background-image linear-gradient(...)" on the hero's section). Each restored, `cmp` equal.
+THE READER'S TABLE, THIS SEAT'S ROWS (old beside new, word for word):
+
+| Test (file, title) | Before | After |
+|---|---|---|
+| guards, describe "the new cards stand on an opaque house surface, never bare on the painting", two arms "${tier}: the strip on the first screen is the new cards, and every word of it is on the paper" | every word of the strip on the first screen has an ancestor carrying CARD inline | REMOVED from that describe (it keeps "with a refusal raised: the notice is drawn inside the strip, on the paper", unchanged, the cards' own mount); RE-CAST as the describe "the first screen stands on the paper: one root of the grammar, and no box of its own under a word": "the first screen resolves to the wash: ground "wash", the outline "create", the width "working"" and "${tier}: one root; no element between it and a word of the strip, the hero or the note carries a background, a border or a shadow" (a control's own face excepted; a border on one side alone is a rule; read from the inline style and the matching rules of siteGrammar.css, foundingWorldsCards.css, interruptedSaveNote.css) |
+| guards, "${tier}: "Forge a town" is the one gold action, and the note's "Restore" is plain" (title unchanged) | `expect(note.style.backgroundColor, 'the note stands on the house paper').toBe(probe.style.backgroundColor);` | `expect(note.style.backgroundColor, 'the note has no surface of its own on the paper').toBe('');` |
+| guards, describe "the first screen keeps today's painting when the forms are listed on the ground" | its title; arm "the product's own table lists no `first`" | describe "the first screen stands on the wash by its own line in the ground's table"; arm "the product's own table lists `first` by its pages, on the outline `create` at the working width, and not `settlement`" (its first arm, on a table of the two forms alone, unchanged) |
+| `tests/config/viewGrounds.test.js`, "a view that is not listed keeps today's ground > generate resolves exactly as on the base, with today's ground" | present (the bare `generate` row: the first screen) | absent: the loop skips a listed view (the test's text unchanged); `generate:null` (the wait), `generate:basic`, `generate:advanced`, `generate:custom` stay, green |
+| the same file, "a listed view stands on the wash" | (none) | ADDED "generate, the page `first`: the wash `create`, the width `working`, and today's painting" |
+
+THE TESTS THAT READ A CHANGED FILE (64 files found by search, with `viewPageGround`), by name, start beside tip:
+start 836 passed 6 failed 1 skipped; tip 837 passed 8 failed 1 skipped. Same reds at both: phoneChromeFloor.census
+(its rows identical, diffed), powerKindNameReads (2), dossierProseManifest (3): the join's. MOVED: the guards' and
+viewGrounds' rows above; `viewPages` gains its `generate` arm (green); `washOutlines` gains `wash-create.css` (green);
+AND TWO ARMS NOT NAMED IN MY PROMPT, RED, OPEN (asked of the chair 2026-12-09 about 00:50 UTC):
+`tests/components/arrowHeader.test.jsx` "(f) ... main reserves the hang on every view but the landing, which pulls its
+hero up under the header" (line 460: `expected '' to be 'calc(var(--sf-arrow-hang, 0px) + 16px)'`) and "(g) ... 640
+to 1023 px: the compact arrow, a six-seat bar in the painting's order, desktop paddings, and the page clears the bar"
+(line 516: `expected [ '', '', '' ] to deeply equal [ '24px', '16px', '24px' ]`). Both render App at the route
+`generate` with no mode (the first screen), which the wash takes main's padding from. PROPOSED: their example route
+re-cast to a view no lane lists, old beside new (the recipe's step 7 does the same for washWrapper). NOT EDITED.
+eslint on the changed files: 0 errors, the start's 24 warnings.
+
+THE CONTRAST, BY EXECUTION on the build (`create-first/tools/pictures.mjs --contrast`: every text of main hidden, the
+page taken whole with the footer laid in its place and the screen's fixed layers hidden, each text's boxes sampled,
+its 2nd-percentile pixel): the smallest on the first screen 5.97:1 ("Character + foundations. The rest is rolled.",
+the Basic button's line, rgb(107,83,64) on the plain face; a member, 1440 and 390); a visitor and the note 6.57:1 (a
+town's tier line); at the cap 6.07:1 ("Sign in (free)"). None under 4.5.
+
 SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be
 
 # SITE-PAGE CREATE FIRST: STATE (seat 3 started at `git rev-parse HEAD` = bed672b49b353655b52518e0a5f733f0b469b863; seat 2 started at 8954094bcf; base `be48e037e3faa304a1d468331358c342d1ddeec4`)

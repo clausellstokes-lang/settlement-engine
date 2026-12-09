@@ -17,3 +17,10 @@
   .sg.sg-fw { padding: var(--space-5) var(--space-4) var(--space-8); }
   .sg.sg-fw .sg-fw-sheet { padding: var(--space-6) var(--space-5) var(--space-7); }
 }
+/* ON THE FIRST SCREEN'S PAPER (`onPaper`; the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): the strip
+   stands in the page's one root, with no sheet of its own; each town is a column with no fill and no frame: the
+   picture in its ring, the name, the tier line, the teaser, the tags and "Visit", in that order. */
+.sg .sg-fw-paper { margin: var(--space-8) 0 0; }
+.sg .sg-fw-col { display: flex; flex-direction: column; height: 100%; }
+.sg .sg-fw-col .sg-plate { margin: 0 0 var(--space-4); }
+.sg .sg-fw-col p { margin: 0 0 var(--space-3); }

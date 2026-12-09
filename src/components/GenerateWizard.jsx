@@ -21,6 +21,9 @@ import { track, EVENTS } from '../lib/analytics.js';
 // collapsibles, each keeping its wizard step id so funnel analytics still fire.
 import LayeredConfigurationPanel from './generate/LayeredConfigurationPanel.jsx';
 import WizardCloseout from './generate/WizardCloseout.jsx';
+import '../styles/siteGrammar.css';
+import '../styles/siteWash.css';
+import '../styles/wash/wash-create.css';
 import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, SP, FS, PAGE_MAX, CHROME, HEADER_H } from './theme.js';
 import { t } from '../copy/index.js';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
@@ -343,22 +346,30 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
 
   if (!wizardMode && !settlement) {
     return (
-      <>
-        {/* The interrupted-save recovery, in the site grammar on the house paper; "Restore" in the plain
-            face (one gold action on the first screen). generate/InterruptedSaveNote.jsx. */}
-        <InterruptedSaveNote draft={restorableDraft} onRestore={handleRestoreDraft} onDiscard={handleDismissDraft} />
-        <WizardEmptyState
-          showHomeHero={showHomeHero}
-          showModePicker={showModePicker}
-          setWizardMode={setWizardMode}
-          onSignIn={onSignIn}
-          onNavigate={onNavigate}
-          isMobile={isMobile}
-        />
-        {/* R-2 CURATED FIRST SEEDS — offered on the create landing (forges a real
-            world whose opening years tell a story; claims-parity-proven). */}
-        <FoundingWorldsCards onNavigate={onNavigate} />
-      </>
+      // THE FIRST SCREEN ON THE PAPER (the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): the ground lists
+      // the page `first` on the wash (src/config/pageBackgrounds.js VIEW_GROUNDS.generate), so the screen is ONE root
+      // of the grammar with its working sheet (site-ground STATE, "HOW A PAGE TAKES THE GROUND"), and its three parts
+      // stand inside it with no box of their own (`onPaper`): the note, the hero with the two modes, the sample towns.
+      // @enforced-by tests/components/createFirstScreen.guards.test.jsx
+      <div className="sg">
+        <div className="sg-sheet">
+          {/* The interrupted-save recovery, in the site grammar; "Restore" in the plain face (one gold action on the
+              first screen). generate/InterruptedSaveNote.jsx. */}
+          <InterruptedSaveNote draft={restorableDraft} onRestore={handleRestoreDraft} onDiscard={handleDismissDraft} onPaper />
+          <WizardEmptyState
+            showHomeHero={showHomeHero}
+            showModePicker={showModePicker}
+            setWizardMode={setWizardMode}
+            onSignIn={onSignIn}
+            onNavigate={onNavigate}
+            isMobile={isMobile}
+            onPaper
+          />
+          {/* R-2 CURATED FIRST SEEDS — offered on the create landing (forges a real
+              world whose opening years tell a story; claims-parity-proven). */}
+          <FoundingWorldsCards onNavigate={onNavigate} onPaper />
+        </div>
+      </div>
     );
   }
 

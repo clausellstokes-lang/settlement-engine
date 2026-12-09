@@ -28,6 +28,7 @@ export function WizardEmptyState({
   setWizardMode,
   onSignIn,
   onNavigate,
+  onPaper = false,
 }) {
   // The signed-in Create landing is ONE card now (owner order 2026-07-22): the
   // "Welcome back" instant-generator and the "Want full control?" mode picker were
@@ -45,17 +46,24 @@ export function WizardEmptyState({
         For full control, pick a mode below.
       </h2>
       {/* No mode is selected on this landing, so no card is active — ModeSelector
-          reads `mode` as undefined. */}
-      <ModeSelector mode={undefined} onModeChange={setWizardMode} />
+          reads `mode` as undefined. On the paper the two modes are two plain buttons. */}
+      <ModeSelector mode={undefined} onModeChange={setWizardMode} plain={onPaper} />
     </>
   );
 
+  // ON THE PAPER (`onPaper`, Create's first screen on the wash; the owner's ruling of 2026-12-09, SITE-PAGE CREATE
+  // FIRST 4): no plate of its own. The hero renders `bare` and the merged card keeps its sections and its gold rule
+  // with no fill, no border and no padding; the column keeps its width. Every other caller keeps the plate.
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, maxWidth: LANDING_MAX, margin: '0 auto', padding: `${SP.xl}px 0` }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, maxWidth: LANDING_MAX, margin: '0 auto', padding: onPaper ? 0 : `${SP.xl}px 0` }}>
       {merged ? (
         <section
           aria-label="Forge a settlement"
-          style={{
+          style={onPaper ? {
+            maxWidth: LANDING_MAX, margin: '0 auto',
+            fontFamily: sans,
+            textAlign: 'center',
+          } : {
             // ONE flat parchment plate holding both sections (the gold rule below
             // the instant-generator hero divides it from the mode picker).
             maxWidth: LANDING_MAX, margin: '0 auto',
@@ -73,7 +81,7 @@ export function WizardEmptyState({
           {modeSection}
         </section>
       ) : showHomeHero ? (
-        <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} />
+        <HomeHero onSignIn={onSignIn} onNavigate={onNavigate} bare={onPaper} />
       ) : (
         // The same plate as the configuration's opening block (GenerateWizard): no
         // header text bare on the painted page.

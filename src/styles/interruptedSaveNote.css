@@ -14,3 +14,6 @@
   .sg.sg-save-room { padding: var(--space-5) var(--space-4) 0; }
   .sg.sg-save-room .sg-save-note { padding: var(--space-4) var(--space-4); }
 }
+/* ON THE FIRST SCREEN'S PAPER (`onPaper`; the owner's ruling of 2026-12-09, SITE-PAGE CREATE FIRST 4): the note stands
+   in the page's one root with no surface, no frame and no room of its own; its rubric head over a hairline stays. */
+.sg .sg-save-paper { margin: 0 0 var(--space-7); }
