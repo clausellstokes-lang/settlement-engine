@@ -1146,3 +1146,43 @@ same fields, same keyboard order, every button still on the first screen, nothin
 One thing found, not changed (it is behaviour, yours to rule): on "Set a new password", after a person presses "Set new
 password" the new password is sent and accepted, but the page stays on "Working..." and never shows "Your password is
 set. Taking you to your settlements..." nor moves on. It does this today as well.
+
+PICTURES: `aae499cb7` (committed and pushed alone; the sha sent to the chair): `pictures/states/`, today beside rebuilt,
+13 changed states at 1440 and 390 (26 files) and one sheet of the two equal "Confirming" states; its README names them.
+
+## RESUME PLAN (SITE-PAGE SIGNIN 8 STOP (3), waits for the ground)
+
+Built by this seat: unit (2): the measure `2213cce33`, the cure `910e3fcc9`, the pictures `aae499cb7`. WAITING ON THE
+OWNER, through the chair: New password's success notice never shown (above; nothing built, no test pins it); SIGNIN 7's
+Escape finding (ruling (b)).
+WHY THE CLOSE WAITS (the chair, 2026-12-09): the owner found the paper too tall and too wide on these very pages (New
+password) and picked a new colour for it. On the ground's lane a seat builds a paper that ends with the page's content
+and a narrow width (`form`) that these pages adopt; a third seat builds the new colour. Closing before both would take
+every proof and picture twice.
+LEFT, IN ORDER, for the closing seat:
+1. MERGE THE JOIN: the chair names its tip (SIGNIN 7 read `4945e44954647be866e0e7238b57006b961229eb` or later, by ancestry
+   of that sha); a plain merge on this lane, the recipe's step 9 on the merge (every lane's outline and ground entries
+   kept, the generator and its check run).
+2. MERGE THE GROUND'S SIZE CHANGE (the paper that ends with the content, and the width `form`), and ADOPT `form` in this
+   lane's listing: the sheet's own width rule in `src/styles/signinSheet.css` (`.sg .sg-sheet.sg-signin-sheet {
+   max-width: 35.75rem; ... }`, the 572 px box) gives way to the ground's `form` where the ground's lane says how a page
+   takes it; then the field table, `states.mjs compare` (base `15a9dfd50b` beside the merged tree: every row EQUAL but
+   the widths, read and said), and `firstScreen.mjs check` for the pages and `--pages modal` again.
+3. TAKE THE NEW PAPER'S COLOUR, and scan this family's own inks on it: every colour `signinSheet.css` names (the rubric
+   for the error and the refusal's rubric, the ink of the fields, the gold of the checkbox, the hairline of "OR", the
+   field border `--oc-btn-border`) and the Button's own fills and inks as the twins draw them, each against the new paper
+   by `contrast` (the test by name, and a reading of the built pages); a pair below its floor is a row for the chair, not a
+   colour changed here.
+4. THEN UNIT (3) AS SIGNIN 7'S RESUME PLAN WRITES IT (its item 3): the gates by name (SIGNIN 7's list in its (1), SIGNIN
+   5's, and this seat's: the 34 files that import the family, with `siteGrammarSheet`, `contrast`,
+   `pageClashCensus.walker`, `useDialogFocusTrap`), the proof tool on the merged tree (the family and the pop-up moved,
+   every other page equal to the pixel), the scroll proof as ruled (C), the print, the pictures out in their own commit
+   (`states.mjs pictures` makes the states' pairs; `pictures.mjs` the pages at rest and the pop-up), the owner's table
+   whole, the census rows old beside new with their causes (nothing re-recorded), the reader's table whole,
+   `SITE-PAGE SIGNIN BUILT <sha>`.
+SETUP (as this seat did it): fast-forward the checkout to the lane's tip; `npm ci`; `git worktree add --detach ../base
+15a9dfd50b` with `node_modules` linked; `proofPages.mjs build --tree <tree> --work <dir>` (about 4 minutes each, one at a
+time); `states.mjs measure --dist <work>/configured --out <file>` (about 2 minutes a build), then `states.mjs compare
+<today> <rebuilt>`.
+
+SITE-PAGE SIGNIN 8 STOP (3), waits for the ground
