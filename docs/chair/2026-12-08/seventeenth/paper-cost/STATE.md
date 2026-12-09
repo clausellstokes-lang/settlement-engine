@@ -185,3 +185,66 @@ LEFT OPEN BY NAME for a successor:
   and Advanced at both readings. This seat measured only the jump and the start of a pass; C2' answers the mask's part, not the rest.
 - WebKit and Firefox (unit 2, above).
 The colour: the owner has taken the new colour back (the chair, 02:25 UTC); C2' keeps the colour a plain background either way.
+
+## PAPER COST 2
+
+`git rev-parse HEAD` at the seat's start: 27823d8998f88bb75f8090d561b3bdb6a31ccaab (2026-12-09 02:43 UTC by `date -u`). The
+successor of PAPER COST 1 on the same branch; the same rule: no product file changed, only this folder pushed. New tools:
+`tools/readTen.mjs` (the rule of ten runs read from a sitting), `tools/edgeStats.mjs` (unit B). Records: `out2/`.
+
+HOW UNIT A WAS MEASURED. Scratch worktrees outside the checkout (never pushed): `/home/user/scratch/ctip` the Create lane's tip
+fe06914c0e8c891d7a8fb464aaddd08be05a616b, `/home/user/scratch/cbase` the base 934b5fc4d (same `package-lock.json`, one `npm ci`).
+Builds by the Create lane's `rebuild-guard/tools/proofPages.mjs build` into `pb` (base) and `pt` (tip). The Create lane's tool
+`site-pages/create/tools/scrollPasses.mjs`, unchanged, run from that tree: row `create-advanced@1440`, ten runs, every set turn
+about in each run, one sitting; each part of the wash taken away by ONE `--css` plant on the tip (the rule is in the table).
+Reading (i): raster ms a frame. `tools/readTen.mjs`: the mean above the reference's by more than twice
+sqrt(va/10 + vb/10) is REAL; the paired differences (run k minus the reference's run k) read beside it.
+
+### UNIT A: ADVANCED, THE WASH TAKEN APART AT A STEADY SCROLL (2026-12-09 02:48 to 03:13 UTC)
+
+W = `.page-wash.page-painted.parchment-bg,.page-wash.page-bg.parchment-bg` (the painted wrapper), P = `.page-wash
+main#main-content::before` (the paper), VM = `color-mix(in srgb,var(--sem-page-bg) 62%,transparent)` (the veil's colour as
+the sheet writes it). Every plant ends its declarations with `!important` (a plant, never the product's way).
+
+| set (sitting) | the plant on the tip | mean (sd) | diff to base, SE | verdict | paired diff, SE, runs above |
+|---|---|---|---|---|---|
+| base (1) | none, 934b5fc4d | 11.272 (1.297) | | reference | |
+| base again (1) | none, the same build | 12.051 (1.450) | +0.779, 0.615 | no real difference | +0.779, 0.248, 9/10 |
+| tip (1) | none | 16.178 (1.056) | +4.906, 0.529 | REAL | +4.906, 0.309, 10/10 |
+| mask (1) | `P{-webkit-mask:none;mask:none}` | 14.978 (1.546) | +3.705, 0.638 | REAL | +3.705, 0.283, 10/10 |
+| layer hint (1) | `P{will-change:auto}` | 174.388 (7.486) | +163.116, 2.403 | REAL | 10/10 |
+| paper's background (1) | `P{background:transparent}` | 15.862 (1.551) | +4.589, 0.639 | REAL | 10/10 |
+| the paper whole (1) | `P{content:none}` | 14.934 (1.596) | +3.662, 0.650 | REAL | 10/10 |
+| main's isolation and clip (1) | `.page-wash main#main-content{isolation:auto;overflow-x:visible}` | 15.132 (1.644) | +3.860, 0.662 | REAL | 10/10 |
+| THE VEIL (1) | `W{background-image:var(--page-bg,none)}` | 9.617 (1.185) | -1.656, 0.555 | BELOW base (real) | -1.656, 0.298, 1/10 |
+| the painting (1) | `W{background-image:linear-gradient(VM,VM)}` | 10.790 (1.057) | -0.482, 0.529 | no real difference | 3/10 |
+| painting fixed to scroll (1) | `W{background-attachment:scroll}` (diagnostic; changes the look) | 1.705 (0.262) | -9.568, 0.418 | BELOW base | 0/10 |
+| base (2) | none | 9.670 (0.619) | | reference | |
+| tip (2) | none | 13.589 (0.676) | +3.919, 0.290 | REAL | +3.919, 0.206, 10/10 |
+| VEIL IN SRGB (2) | `W{background-image:linear-gradient(in srgb,VM,VM),var(--page-bg,none)}` | 9.988 (0.588) | +0.318, 0.270 | NO REAL DIFFERENCE | +0.318, 0.152, 7/10 |
+| base's own scrim (2) | `W{background-image:linear-gradient(rgba(247,240,228,0.49),rgba(247,240,228,0.56)),var(--page-bg,none)}` | 9.953 (0.431) | +0.283, 0.239 | no real difference | 8/10 |
+| mask and veil (2) | both plants | 7.063 (0.289) | -2.607, 0.216 | BELOW base | 0/10 |
+| painting and veil on one fixed layer (2) | at 601 px and up: `W{background:none}` and `.page-wash.parchment-bg::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(VM,VM),var(--page-bg,none);background-size:cover;background-position:center top;background-repeat:no-repeat;will-change:transform}` | 1.335 (0.077) | -8.335, 0.197 | BELOW base | 0/10 |
+
+Records: `out2/unitA-sitting1.jsonl`, `out2/unitA-sitting2.jsonl` and their `.read.md`; the layer tree `out2/unitA-layers.jsonl`
+(`traceLayers.mjs`, one pass a side: base 18 layers drawing content, the tip 10: `#document` (RootScroller), the paper `::before`
+(WillChangeTransform, 1453 x 2789) and `main#main-content`; no layer of the painting's own on either; the tip's raster in the
+pass: #document 1025 ms, the paper 590 ms, against the base's #document 585 ms). Pages: base 150 frames a run, tip 210.
+
+THE REFERENCE BESIDE ITSELF. Unpaired, no real difference (+0.779 against 2SE 1.230): the rule cannot see a difference under
+about 1.2 to 1.3 ms a frame in this container (the SE of a difference ran 0.24 to 0.66 ms across the sets). Paired, the second
+slot of the same build ran 0.78 ms slower in 9 of 10 runs: an order effect of the turn of about that size; a paired reading
+under about 0.8 ms is not a finding here.
+
+NAMED, PROVED BY TAKING IT AWAY: THE REST OF THE +5.4 IS THE VEIL'S GRADIENT. The sheet writes the veil as
+`linear-gradient(color-mix(...), color-mix(...))` over the FIXED painting; the tip with the veil's gradient interpolated `in srgb`
+(the same two stops, the same colour) shows NO REAL DIFFERENCE from the base (+0.318, SE 0.270), the mask and the paper left as
+they are. The paper's parts (mask, background, hint, the paper whole, main's isolation) each take only about 1.2 ms (the mask's
+share, which C2' answers at the jump and the start of a pass), and none alone brings the tip to the base. INFERRED, NOT MEASURED
+in the browser's source: a `color-mix()` result is a colour of the newer syntax, and a gradient with such a stop interpolates in
+Oklab by CSS Color 4; the fixed painting under it is repainted into `#document` every scroll frame (no layer of its own), so the
+gradient's dearer shading runs over the whole screen each frame. Removing the painting instead (the veil's gradient alone) is
+also at the base: the cost is the Oklab gradient over the painting, repainted each frame. The two stops being one colour, `in
+srgb` changes no pixel (to be shown by picture in unit D). THE LAYER HINT STAYS: without it the paper's filter re-runs every
+frame (174 ms a frame). Beyond the guarantee: the painting and the veil on one fixed layer of their own drops the steady scroll
+to 1.3 ms a frame (a structural change, measured once, kept for unit D).
