@@ -272,6 +272,35 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-PAGE LANDING 5 (T-51) | session_019yED1SFwwRradqotDBGqdL, `lane/site-page-landing-2026-12-08` from 0182f5625: unit 4: the join merged, the gates, the kill list, the proofs, the film's cure tabled for a reader, the pictures out, `SITE-PAGE LANDING BUILT <sha>` |
 | SITE-DEFECTS E (T-51) | session_019yED1RQuAseSuw1pcZjPAo, `lane/site-defects-e-2026-12-08` from the join at 36da4bddd5: P41, the chat's send control on a phone: measure first, four stops named, then the smallest cure |
 | closed in T-51 | SITE-PAGE COMPENDIUM 5 `STOP` 7550a3613; SITE-PAGE SIGNIN 4 `STOP` 38b5e9d156; SITE-PAGE PRICING 5 `STOP` c854830fc; SITE-PAGE CREATE D `STOP (8)` cbaa65afa; SITE-PAGE LANDING 4 `STOP` 0182f5625; SITE-GROUND 6 `STOP` 38a60c45a; DOORS CHECK 4 reported 6895b46a01 (`DC3 STANDS`); JOIN-REDS 4 `BUILT` (tip 206048295, JOINED at 8a11d9a605) |
+| PAGE CHECK GALLERY (reader, T-52) | session_019yED1SX4X8Eoc86EX4N6oJ, `lane/page-check-gallery-2026-12-08` cut from the Gallery lane at cec81e11fd: REPORTED 0cb79f792e: `PC AMEND` on readings 1 and 2, `PC STANDS` on 3, 4, 5 |
+| PAGE CHECK READING (reader, T-52) | session_019yED1NQciapw7B6iQJaH6R, `lane/page-check-reading-2026-12-08` cut from the join: REPORTED a52b42a65e: the Guide `PC AMEND` on 1 and 5; the Hall NOT READ |
+| JOIN-REDS CHECK (reader, T-52) | session_019yED1PduwWxfGf68HHbN8o, `lane/join-reds-check-2026-12-08` cut from the join: five readings of the reds as three lanes laid them |
+| ENGINE-CURE 11 (T-52) | session_019yED1PXo6Vm5f1RT6xHbx7, `lane/engine-cure-2026-12-06` from b5226c849: unit 1b measured and ruled (i); unit 3 cannot (ce0d008ed); `STOP unit 2` 2eb6d4fe2a |
+| SITE-PAGE SIGNIN 6 (T-52) | session_019yED1Sb67vjauDT2n4fZ9L, `lane/site-page-signin-2026-12-08` from b0f324253b: Verify, Confirmed; `STOP (3)` 1e024e67af |
+| DOORS CHECK 6 (reader, T-52) | session_019yED1N5LqaMi3dvXaKM9QB, `lane/doors-check-6-2026-12-08` cut from d31c879a84: the DM Screen's resolution, the pack road, the dossier's voices |
+| PAGE CHECK CREATE FIRST (reader, T-52) | session_019yED1NM1vhy2cBreaVUgkh, `lane/page-check-create-first-2026-12-08` cut from 04ac31df2b: the five readings, the fork's new hook first |
+| SITE-PAGE COMPENDIUM 7 (T-52) | session_019yED1QD3WCogP81cHHj1Ns, `lane/site-page-compendium-2026-12-08` from b1eaa26891: the re-cast proof, 22 pictures (e5e46c4e3); `STOP <1>` caa3ab7f7 |
+| SITE-DEFECTS F (T-52) | session_019yED1NmGC5AdbakHVJokjf, `lane/site-defects-e-2026-12-08` from e96f83bc6: P41b built 8a4bfb751; P42 stopped for a ruling; pictures 527a84395; `CLOSE` d417ad267 |
+| FIGURES 12 (T-52) | session_019yED1Nj3jRgHjykof3DUF6, `lane/figures-2026-12-05` from 9d4b7500d: unit P (the Power tab in the owner's player view); then unit 7d, measure first |
+| SERVER-VEIL 14 (T-52) | session_019yED1NXGp8m6R9uYRZri5k, `lane/server-veil-2026-12-06` from eee69d4894: the remaining places measured; `STOP unit 1 (build)` 96cfbecfb7 |
+| SITE-PAGE LANDING 6 (T-52) | session_019yED1QDazcS5FMPN37WXao, `lane/site-page-landing-2026-12-08` from 97f421224: THE OWNER'S VETO: the closer back to today's drawing, guards re-cast, pictures, the close |
+| SITE-PAGE CREATE FIRST 4 (T-52) | session_019yED1SkygqFNbuzpYGdsNs, `lane/site-page-create-first-2026-12-08` from 04ac31df2b: the first screen onto the paper, its boxes and the towns' sheet gone, three panes pictured |
+| ENGINE-CURE 12 (T-52) | session_019yED1SXvs2D6tvnfn39uUt, `lane/engine-cure-2026-12-06` from 2eb6d4fe2a: units 2a, 2b, 2c |
+| SERVER-VEIL 15 (T-52) | session_019yED1RL6Sf3m2gbMw14uV4, `lane/server-veil-2026-12-06` from 96cfbecfb7: the three rulings built, then the base's four reds |
+| SITE-DEFECTS G (T-52) | session_019yED1PCPnFRE681xg3sN1w, `lane/site-defects-e-2026-12-08` from d417ad267: P43, then P42; four picture pairs |
+| JOIN-REDS 6 (T-52) | session_019yED1Qn6bfMFacgskz8V8V, `lane/join-reds-domain-2026-12-08` from 083a58869: the join merged (5e8470224); the manifest's row laid 779b2f2ff; `accountImportSlice`; the citation; the footer's run |
+| SITE-GROUND 8 (T-52) | session_019yED1NfPDdtJiyTjA8GM2w, `lane/site-ground-2026-12-08` from ebb3d3b30: THE OWNER'S ORDER: the paper cut to its page; measure, build, pictures, the other lanes' pages, the recipe |
+| PAPER BOARD 1 (T-52) | session_019yED1SE1MHuPfN59fgs8f3, `lane/paper-board-2026-12-09` cut from ebb3d3b30: the colour board, seven pictures and a table, no product file |
+| SITE-PAGE COMPENDIUM 8 (T-52) | session_019yED1S2Ms4zMnfJr7mboXM, `lane/site-page-compendium-2026-12-08` from caa3ab7f7: the debt counted; the remaining proofs; the join merged; the close |
+| SITE-PAGE PRICING 7 (T-52) | session_019yED1QmKi1i2G21552qfY4, `lane/site-page-pricing-2026-12-08` from 37aafe2af: the layer named; a cure only if plain; the tick's arm; the close |
+| SITE-PAGE SIGNIN 7 (T-52) | session_019yED1RuCG8sBzYCi2DwdnZ, `lane/site-page-signin-2026-12-08` from 1e024e67af: the pop-up; the phases nobody measured; the close |
+| SITE-PAGE CREATE F (T-52) | session_019yED1PzYvRyyyDYiLt6Pb9, `lane/site-page-create-2026-12-08` from 31da96c51: Advanced at a desk on the one sheet; the scroll's reading (i) its bar |
+| SHARED CONTROLS 4 (T-52) | session_019yED1RM9SJH6oXgZ8pgcCT, `lane/shared-controls-2026-12-08` from a6ea454283: the join merged; units 4, 5, 6 |
+| SITE-PAGE GALLERY 5 (T-52) | session_019yED1QJha9gey7DXceoG19, `lane/site-page-gallery-2026-12-08` from cec81e11fd: the reader's three amendments |
+| SITE-PAGE GUIDE 5 (T-52) | session_019yED1RCbFFQSY8gTXNuoTN, `lane/site-page-guide-2026-12-08` from d9f1f9137, the join merged in: the eight links; the phone's frames traced |
+| PAGE CHECK GROUND (reader, T-52) | session_019yED1Rx797XhqspMHBSE7y, `lane/page-check-ground-2026-12-09` cut from ebb3d3b30: the layering cure, five readings, and what the paper costs at the start of a pass |
+| PAGE CHECK HALL (reader, T-52) | session_019yED1NiEs7sA5Ckx9Uqc87, `lane/page-check-hall-2026-12-09` cut from the join at 4945e44954: `/founders` and `/first-hundred` |
+| closed in T-52 | SITE-PAGE GALLERY 4 `BUILT` 1ef145d4d; JOIN-REDS 5 `BUILT` 1a2f20089d (JOINED d776452e49); DOORS 23 `BUILT` d31c879a84 (JOINED b60c1d00c5); JOINER 14 `STOP (4)` (tip 4945e44954); ENGINE-CURE 10 `STOP` b5226c849; ENGINE-CURE 11 `STOP` 2eb6d4fe2a; SERVER-VEIL 13 `BUILT` eee69d4894; SERVER-VEIL 14 `STOP` 96cfbecfb7; FIGURES 11 `BUILT` 9d4b7500d; SITE-DEFECTS E `BUILT` afe49603d; SITE-DEFECTS F `CLOSE` d417ad267; SITE-PAGE LANDING 5 `BUILT` 9ad81c362; SITE-PAGE CREATE FIRST 3 `BUILT` 12974fd508; SITE-PAGE CREATE E `BASIC BUILT` d78240b2d4 (tip 31da96c51); SITE-PAGE PRICING 6 `STOP` 37aafe2af; SITE-PAGE SIGNIN 5 `STOP` b0f324253b; SITE-PAGE SIGNIN 6 `STOP` 1e024e67af; SITE-PAGE COMPENDIUM 6 `STOP` b1eaa26891; SITE-PAGE COMPENDIUM 7 `STOP` caa3ab7f7; SHARED CONTROLS 3 `STOP` a6ea454283; SITE-GROUND 7 `BUILT` ebb3d3b30 (by ruling) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -496,6 +525,33 @@ the owner's deploy order.
    FIGURES THAT FELL, for his signing at the final tree with the others: the raw colour ceiling 1178 to 1166; the
    phone floor of /compendium 199 to 193; the 32 citations (8 re-pointed, 24 marked as read at an older tree; no
    figure moved).
+
+21. NAMED FOR HIM (T-52). HIS OWN ORDERS OF 2026-12-09, BEING BUILT: the landing's closer back to today's drawing (the
+   type inside keeps its 14 px floor; the other four road markers stay square unless he says); Create's first screen
+   on the paper with its boxes gone ("keep the painting" undoes it); the paper cut to its page on every short or
+   narrow page, New password first, with a phone pictured both ways for his choice; the paper in his tan on three
+   pages, old beside new, the rest only on his word. EACH BUILT AS SAID AND HIS TO STRIKE: Reset, New password, Verify
+   and Confirmed on the plate (the dark title bar and the boxed message gone; no word and nothing a control does
+   changes; pictures with him); the help mark as one 24 px square in a darker gold, which reaches the settlement pages
+   (pictures with him); on those pages its tap area on a phone stays 24 px, his to order larger; the Compendium's
+   eight sections not yet rebuilt stand on the paper without their white card (pictures with him), their small gold
+   and grey labels a touch fainter until each section's rebuild; the Gallery's clear control says "Clear all"; on a
+   phone the chat's sheet stands on the bottom bar (45 px higher), and with a keyboard up the grown chat's row comes
+   back down those 45 px; the Surveyor's tab on a phone will show its own words (pictures with him). FOUND AND SAID,
+   NOT YET CURED: the chat's first-open row sits under a phone's keyboard (older than this work; a seat has it); the
+   rebuilt Pricing page and the rebuilt Guide drop a frame or two when a page starts to move, most of all on the jump
+   back to the top (seats are naming the cause); Advanced at a desk rasters slower on the paper until its own rebuild.
+   HIS TO ORDER, NOT BUILT: a check that would stop two of his devices overwriting each other's save with no word (the
+   product has none on any road; where no Library is open, the page that signed in again keeps its town and its next
+   save wins); how widely a hidden name is masked (one measured case is in the private file); a line about the Terms
+   and Privacy under Register. FIGURES THAT MOVED, FOR HIS SIGNING AT THE FINAL TREE WITH THE OTHERS, none re-recorded
+   by a seat: the phone census's floor of small sizes 2,000 to 1,985 and falling as pages are rebuilt; `/create`
+   floored 625 to 622 and ruled 5 to 4; `/register` and `/reset-password` 6 to 7, `/set-new-password` 5 to 6,
+   `/verify-email` and `/confirm-email` 5 to 3; the kill list's corner ceiling 64 to 59; three arms of
+   `mergeLadderHeldKeys` (four counts, each moved by one, old beside new in that lane's STATE); the Gallery's filter
+   values shown at once 40 to 0; Pricing printed at a desk 3 pages to 4; the served veil's function hashes. ONE
+   CAPTION TO CORRECT TO HIM: the confirmation page was labelled "wave 4"; the roadmap gives the sign-in pages no wave
+   number.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
