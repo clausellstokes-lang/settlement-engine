@@ -922,6 +922,42 @@ Built nothing. RULING (B)'s arm (the export cell's spoken "Included" where the l
 plant, in the lane's own test file) is NOT built: it waits for unit 3 by the seat's prompt ("IF ANY OF THE THREE FAILS: build
 nothing"). Print at a desk 3 pages to 4: named for the owner, no bar ruled (the chair's prompt).
 
+## THE CHAIR'S RULING OF 01:04Z (2026-12-09), AND WHAT FOLLOWED
+
+The ruling: the finding moves to the ground's lane (A REAL FINDING WHOSE NAMED CAUSE, PROVED BY TAKING IT AWAY, LIES IN
+ANOTHER LANE'S FILE MOVES TO THAT LANE); it no longer holds this lane's joining, it holds the release until the ground's cure
+is joined and this page is re-read on the join. Asked of this seat: (2) reading (iii) with the mask planted off; (3) ruling
+(B)'s one arm; (4) the close.
+
+RULING (B)'S ARM, `1654260bf` (pushed): `tests/design/pricingGround.test.jsx`, a fifth arm: the export bundle row's cell is
+the tick spoken "Included" (`.sg-tick` and text exactly "Included") in each column where the ladder's value is `true`, and
+carries no tick and no "Included" where it is not (READ: "empty" as no tick and no "Included"; the free cell prints the
+ladder's "$2.99 per settlement" today). Green 5 of 5 at the tip. Two plants in `PricingBands.jsx`, sha256 checked before and
+after: the tick's cell left empty (red: "cartographer: no tick"), a tick given to the free column (red: "free: a tick where
+the ladder grants none"); each 1 failed, 4 green. The manifest's rationale for the file names the fifth arm.
+`mutationCoverageManifest`: 1 red, the base's (`siteGrammarSheet` totality, row 507 above), not this seat's.
+
+### (2) READING (iii) WITH THE MASK OFF (2026-12-09 01:08:37Z to 01:12:16Z by `date -u`)
+
+`tools/scrollCostByPass.mjs` (a `PLANT` sheet added, its counting unchanged). Base `/pricing` at `e014024de` (it has NO paper:
+its `main::before` computes `none`) on :4182; the tip `37aafe2af` build on :4181 (the lane's later commits touch no product
+file) unplanted and with `.page-wash main#main-content::before{-webkit-mask:none!important;mask:none!important}`. Turn
+about (base, tip, mask off), three runs each, 1440 then 390. Whole lines: the seat's scratchpad `scroll-maskoff.log`.
+
+| Width | Row | Start dropped (of 12), runs 1 2 3 | Middle | Sum | Place 0 dropped | Raster ms a frame | Rest dropped |
+|---|---|---|---|---|---|---|---|
+| 1440 | base | 2 3 1 | 2 | 6 | 0 | 14.620 17.823 14.905 | 1 7 1 of 258 |
+| 1440 | tip, unplanted | 3 5 5 | 5 | 13 | 6 of 6 jumps, 53.1 to 97.7 ms | 18.575 17.336 17.434 | 13 1 5 of 432 |
+| 1440 | tip, MASK OFF | 1 2 4 | 2 | 7 | 0 | 13.976 14.188 15.523 | 1 2 1 of 432 |
+| 390 | base | 1 1 0 | 1 | 2 | 0 | 4.799 5.187 4.267 | 1 2 0 of 495 |
+| 390 | tip, unplanted | 2 1 1 | 1 | 4 | 0 | 2.297 2.285 2.310 | 1 0 1 of 519 |
+| 390 | tip, MASK OFF | 3 0 0 | 0 | 3 | 1 (44.5 ms) | 0.704 0.627 0.666 | 0 0 1 of 519 |
+
+READING: with the mask off the page stands within the proof's bound of its base at both widths (1440: middle 2 against 2;
+390: 0 against 1). At 1440 the place-0 drop, every jump unplanted, is gone. THE START OF A PASS IS THE PAPER'S TOO. Caveat,
+said plainly: three runs a row; at 390 the unplanted tip also read within the bound in this sitting (1 against 1), so 390
+does not separate the plant here as the ten-run sitting did (22 against 9); 1440 separates it (13 against 7 and 6).
+
 ## RESUME PLAN (SITE-PAGE PRICING 8 starts here)
 
 STATE is whole to here. Unit 1 DONE (the named layer sent to the chair at once, before this push). Unit 2 STOP.

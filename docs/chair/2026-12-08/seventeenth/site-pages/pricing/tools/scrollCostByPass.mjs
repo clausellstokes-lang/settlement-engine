@@ -10,6 +10,7 @@ const a = args(process.argv.slice(2), { base: 'http://localhost:4180', route: '/
 const b = await chromium.launch();
 for (let run = 1; run <= +a.runs; run++) {
   const { ctx, p } = await openPage(b, a);
+  if (process.env.PLANT) await p.addStyleTag({ content: process.env.PLANT }); // SITE-PAGE PRICING 7: a diagnostic sheet, the counting unchanged
   if (a['force-wash']) { const [name, sheet] = String(a['force-wash']).split(':'); await forceWash(p, { name, sheet, css: String(a.css || '').split(',').filter(Boolean) }); }
   const cdp = await ctx.newCDPSession(p);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
