@@ -37,6 +37,21 @@ let memory = null;
 let givenBack = null;
 
 /**
+ * THE GIVEN-BACK SAVE'S REVIEW BASIS (ENGINE-CURE 14, unit 2): set by the give-back to the save's
+ * revision as the memory recorded it at the eviction, and read by the commit's existing review
+ * (settlementPendingEditActions.pendingEditRevisionOf) for that save on that town in place of the
+ * Library's list entry, which the sign-in's owner boundary empties and a later list load answers
+ * from a row this page's own waiting write has not reached. The edits staged before and during the
+ * signed-out time carry this same revision, so they are current exactly when nothing else changed
+ * the town on screen; a stored row truly changed by another device still reads as changed where the
+ * Library reopens the save from it (the town's content is part of the review's fingerprint).
+ * Memory only; spent at the next eviction's sign-out and at the next sign-in; dropped by every road
+ * that drops the memory.
+ * @type {{ saveId:string, townId:string, revision:string|null } | null}
+ */
+let reviewBasis = null;
+
+/**
  * Remember the save the town on screen belongs to. Called by the auth listener's SIGNED_OUT
  * branch while the eviction flag is up, BEFORE the auth is cleared. Anything missing (no account,
  * no save, a town without its own id) remembers nothing: the give-back fails closed.
@@ -46,6 +61,7 @@ let givenBack = null;
 export function rememberEvictedSave({ userId, saveId, townId, revision = null } = {}) {
   memory = null;
   givenBack = null;
+  reviewBasis = null;
   if (userId == null || saveId == null || townId == null) return;
   if (String(userId) === '' || String(saveId) === '' || String(townId) === '') return;
   memory = {
@@ -60,6 +76,7 @@ export function rememberEvictedSave({ userId, saveId, townId, revision = null } 
 export function forgetEvictedSave() {
   memory = null;
   givenBack = null;
+  reviewBasis = null;
 }
 
 /**
@@ -73,6 +90,7 @@ export function takeEvictedSaveFor({ userId, townId, activeSaveId } = {}) {
   const m = memory;
   memory = null;
   givenBack = null;
+  reviewBasis = null;
   if (!m) return null;
   if (userId == null || String(userId) !== m.userId) return null;
   if (townId == null || String(townId) !== m.townId) return null;
@@ -82,11 +100,24 @@ export function takeEvictedSaveFor({ userId, townId, activeSaveId } = {}) {
 
 /**
  * Mark the save just given back (called by the give-back once it has put the id back), for the
- * Library's list hook to read at its next owner boundary.
- * @param {{ userId:string, saveId:string, townId:string }} back
+ * Library's list hook to read at its next owner boundary, and hold its review basis (unit 2).
+ * @param {{ userId:string, saveId:string, townId:string, revision?:string|null }} back
  */
-export function markGivenBack({ userId, saveId, townId }) {
+export function markGivenBack({ userId, saveId, townId, revision = null }) {
   givenBack = { userId: String(userId), saveId: String(saveId), townId: String(townId) };
+  reviewBasis = { saveId: String(saveId), townId: String(townId), revision: revision == null ? null : String(revision) };
+}
+
+/**
+ * The given-back save's review basis (unit 2), only for that save with that town on screen.
+ * @param {{ saveId?:unknown, townId?:unknown }} now
+ * @returns {{ revision:string|null } | null}
+ */
+export function givenBackReviewBasisFor({ saveId, townId } = {}) {
+  const b = reviewBasis;
+  if (!b || saveId == null || townId == null) return null;
+  if (String(saveId) !== b.saveId || String(townId) !== b.townId) return null;
+  return { revision: b.revision };
 }
 
 /**

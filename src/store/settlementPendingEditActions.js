@@ -8,7 +8,7 @@
  */
 
 import { revertEdit } from '../domain/pendingEdits.js';
-import { evictedSaveHeldFor } from './evictedSaveMemory.js';
+import { evictedSaveHeldFor, givenBackReviewBasisFor } from './evictedSaveMemory.js';
 
 /** @typedef {() => any} StoreGet */
 /** @typedef {(recipe:(state:any) => void) => void} StoreSet */
@@ -39,6 +39,12 @@ function loadPendingEditModule() {
  */
 export function pendingEditRevisionOf(state) {
   const saveId = state?.activeSaveId != null ? String(state.activeSaveId) : null;
+  // B3-2 unit 2 (ENGINE-CURE 14): for the save the eviction's give-back has just put back, on the
+  // same town, the basis is the save's revision as it stood at the eviction (evictedSaveMemory),
+  // not the Library's list entry, which the sign-in empties and a later load can answer from a row
+  // this page's own waiting write has not reached.
+  const givenBack = saveId ? givenBackReviewBasisFor({ saveId, townId: state?.settlement?.id }) : null;
+  if (givenBack) return givenBack.revision;
   const save = saveId
     ? (state.savedSettlements || []).find((entry) => String(entry?.id) === saveId)
     : null;

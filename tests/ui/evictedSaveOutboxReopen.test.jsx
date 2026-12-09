@@ -194,4 +194,30 @@ describe('B3-2: a write of the save waiting in the outbox at the eviction, the s
       storedIsLive: true, leftWaiting: 0, inserts: 0, said: [],
     });
   }, 180_000);
+
+  it('AN ENTRY RECORDED WHILE SIGNED OUT, A WRITE WAITING: after the return on the Library it commits to the save\'s own row once at the next commit, beside the commit made before', async () => {
+    const { view } = await commitThenEvictWithWriteWaiting('Obr Waiting Before');
+    await recordOnLedger(view, 'Obr Waiting During');
+    await returnOnTheLibrary(view);
+    await fireRetries();
+    await applyOnLedger(view);
+    const ledgerSaid = said(view);
+    await fireRetries();
+    const commitsInTheSave = appliesIn(storedRow()?.settlement);
+    writes.length = 0;
+    const again = await useStore.getState().commitPendingEdits();
+    await settle(10);
+    await fireRetries();
+    expect({
+      ledgerSaid,
+      commitsInTheSave,
+      storedIsLive: storedTown() === liveTown(),
+      leftStaged: staged().length,
+      secondCommitApplies: (again?.applied || []).length,
+      secondCommitWrites: writes.length,
+    }).toEqual({
+      ledgerSaid: [], commitsInTheSave: 2, storedIsLive: true,
+      leftStaged: 0, secondCommitApplies: 0, secondCommitWrites: 0,
+    });
+  }, 180_000);
 });

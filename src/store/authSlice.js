@@ -203,7 +203,7 @@ function giveBackEvictedSave(set, get, back) {
   set(state => { state.activeSaveId = back.saveId; });
   // Unit 1 (ENGINE-CURE 10): the Library's list hook, mounted across the sign-in, reads this once at
   // its owner boundary and keeps the id instead of emptying it (evictedSaveMemory.takeGivenBackFor).
-  markGivenBack({ userId: back.userId, saveId: back.saveId, townId: back.townId });
+  markGivenBack({ userId: back.userId, saveId: back.saveId, townId: back.townId, revision: back.revision });
 }
 
 function alignSavedSettlementsOwner(get, nextOwnerId, { invalidate = false } = {}) {

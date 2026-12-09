@@ -11,6 +11,8 @@ import { spawnSync } from 'node:child_process';
 
 const MEMORY = 'src/store/evictedSaveMemory.js';
 const OUTBOX_ARMS = 'tests/ui/evictedSaveOutboxReopen.test.jsx';
+const BASIS_ARMS = 'tests/ui/evictedSaveReviewBasis.test.jsx';
+const LIBRARY_ARMS = 'tests/ui/evictedSaveLibraryAcross.test.jsx';
 
 const PLANTS = [
   {
@@ -18,6 +20,18 @@ const PLANTS = [
     from: "  return peekOps().some((op) => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId));\n",
     to: "  return false && peekOps().some((op) => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId));\n",
     tests: [OUTBOX_ARMS],
+  },
+  {
+    id: 'E-69', what: 'unit 1 over-broad: a write is seen waiting for every save (the Library never reopens the save from its stored row)', file: MEMORY,
+    from: "  if (saveId == null) return false;\n  return peekOps()",
+    to: "  if (saveId == null) return false;\n  return true || peekOps()",
+    tests: [LIBRARY_ARMS],
+  },
+  {
+    id: 'E-70', what: 'unit 2: the give-back holds no review basis (the review reads the list entry, or the town\'s own stamp)', file: MEMORY,
+    from: "  if (!b || saveId == null || townId == null) return null;\n",
+    to: "  if (true || !b || saveId == null || townId == null) return null;\n",
+    tests: [BASIS_ARMS, OUTBOX_ARMS],
   },
 ];
 

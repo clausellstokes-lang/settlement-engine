@@ -1857,3 +1857,54 @@ PLANT, `tools/plants-ec14.mjs`: E-68 (a waiting write of the save is not seen) r
 GATES AT THIS PUSH: the arm file; `tests/store/evictedSaveGiveBack.test.js`, `tests/ui/evictedSaveLibraryAcross.test.jsx`,
 `tests/store/evictedSaveOutboxOwner.test.js`, `tests/ui/evictedSaveCommitHeld.test.jsx`, `tests/store/outboxOwnerScope.test.js`
 (5 files, 37 passed); eslint on the two source files, the arm file and the plants file (clean); the push hook's gates.
+PUSHED: ba08efebf.
+
+## ENGINE-CURE 14: UNIT 2, F2, F3 AND F4 (what the commit's review compares against after the return). BUILT.
+THE MEASURE, BY EXECUTION (the reader's roads run again on a3d74682b, on the base 454a365ce1 and on cdd10722a8,
+before unit 2b), each road: (a) the base; (b) this lane before unit 2b; (c) whether a visible act then saves the
+refused entry.
+| Road | (a) base | (b) cdd10722a8 | (c) a visible act |
+|---|---|---|---|
+| F2: the same account returns on the DM Screen or the generate page (the Library not mounted) | no give-back; the entry applies to a town with no save and is written nowhere, unsaid | the save given back; the entry refused as changed ("could not be applied"), nothing written, as on the tip | YES on both pages: the generate page's bar "Review again", then "Commit", writes it to the save once. The Ledger alone: no (after a Library visit it offers no "Apply them") |
+| F3: the sign-in and a second eviction in one turn, before the Library's list reloads | neither entry reaches the row | as the tip: the first entry reaches the row once, the second is refused ("1 entries reached the world; 1 remain for review.") | YES, the same act |
+| F4: a write waiting at the eviction, an entry recorded while signed out, the return on the Library | the waiting write lands; the entry applies to a town with no save, written nowhere | as the tip: the waiting write lands once, the entry refused | YES, the same act |
+No refused entry is beyond every visible act: no STOP. THE CAUSE, one family: the review's revision for a save is read
+from the Library's list entry. F2: the sign-in's owner boundary empties the list, so the revision falls back to the
+town's own stamp, which the entries do not carry. F3: the second eviction's memory records that fallback. F4: the
+memory records the page's own stamp after its commit; the list then answers the stored row from before the waiting
+write.
+THE GUARANTEE (the chair's ruling): AFTER THE SAME ACCOUNT'S RETURN, EVERY EDIT STAGED BEFORE OR DURING THE SIGNED-OUT
+TIME COMMITS TO THE SAVE'S ROW ONCE AT THE NEXT COMMIT, ON EVERY PAGE, IN EVERY ORDER OF SIGN-INS AND EVICTIONS, WITH OR
+WITHOUT A WRITE WAITING IN THE OUTBOX, WHATEVER THE LIBRARY'S LIST HOLDS. AN ENTRY IS REFUSED AS CHANGED UNDERNEATH ONLY
+WHEN THE SAVE'S STORED ROW TRULY CHANGED UNDER IT, AND THEN THE PERSON IS TOLD AND THE ENTRY REMAINS.
+THE BUILD (no new check; nothing stored; no new call; no read added): the give-back holds, in memory only, the save's
+revision as the eviction's memory recorded it (`src/store/evictedSaveMemory.js`: `markGivenBack` takes it,
+`givenBackReviewBasisFor` reads it for that save with that town on screen; spent at the next eviction's sign-out and at
+the next sign-in; dropped by every road that drops the memory). The existing review's revision
+(`src/store/settlementPendingEditActions.js` `pendingEditRevisionOf`) reads it for that save in place of the list
+entry. `src/store/authSlice.js` passes the memory's revision to the mark. The entries staged before and during the
+signed-out time carry that same revision, so they are current exactly when nothing else changed the town on screen.
+WHERE A TRUE CHANGE IS REFUSED: where the Library reopens the save from its stored row, the town's content is part of
+the review's fingerprint, so an entry over a row another device changed is refused, said, and kept (the arm "the stored
+row changed by another device while this page was evicted" in `tests/ui/evictedSaveLibraryAcross.test.jsx`, unedited,
+green). Off the Library, and on the Library while a write waits (unit 1), the stored row is not re-read: a change by
+another device meanwhile is replaced at the next commit (as ruled for cases 1 to 3; fact (a) and (b) of the owner's
+table), and nothing is refused for it.
+ARMS, each red on ba08efebf (the tip with unit 1) and green after, none loading the list by hand:
+`tests/ui/evictedSaveReviewBasis.test.jsx` (new): "THE SAME ACCOUNT RETURNS ON THE DM SCREEN (the Library not
+mounted): the entry recorded while signed out, and the one recorded before, commit to the save's own row once at the
+next commit"; "THE SAME ACCOUNT RETURNS ON THE GENERATE PAGE (the Library not mounted): the entry recorded while signed
+out, and the one recorded before, commit to the save's own row once at the next commit"; "A SECOND EVICTION IN THE
+SAME TURN AS THE RETURN, before the Library's list reloads: the entry recorded after it commits at the next return,
+beside the first, once". `tests/ui/evictedSaveOutboxReopen.test.jsx` (this seat's file; one arm ADDED, no title
+changed): "AN ENTRY RECORDED WHILE SIGNED OUT, A WRITE WAITING: after the return on the Library it commits to the
+save's own row once at the next commit, beside the commit made before".
+PLANTS (`tools/plants-ec14.mjs`, each restored to the byte): E-69 (unit 1 over-broad: a write is seen waiting for every
+save, so the Library never reopens from the stored row) reds the two reopen arms of `evictedSaveLibraryAcross`
+(the re-read, and the other device's change); E-70 (the give-back holds no review basis) reds the four unit 2 arms.
+E-68 re-run: reds both arms of the outbox file.
+THE READER'S ROADS RE-RUN ON THIS TREE (unpushed probes): F1 to F4 all reach the save's row once, nothing said, the
+second commit empty; "A, then B, then A" and the four E4 rows as on the tip.
+GATES AT THIS PUSH: the 31 files of ENGINE-CURE 13's list and the two arm files of this seat (33 files: 32 passed, 1
+skipped; 294 tests passed, 4 skipped); eslint on the three source files, the two arm files and the plants file
+(clean); `npm run typecheck:ratchet` (167, ceiling 167); E-68 to E-70; the push hook's gates.
