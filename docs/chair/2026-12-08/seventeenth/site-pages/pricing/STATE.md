@@ -958,16 +958,27 @@ READING: with the mask off the page stands within the proof's bound of its base 
 said plainly: three runs a row; at 390 the unplanted tip also read within the bound in this sitting (1 against 1), so 390
 does not separate the plant here as the ten-run sitting did (22 against 9); 1440 separates it (13 against 7 and 6).
 
-## RESUME PLAN (SITE-PAGE PRICING 8 starts here)
+## RESUME PLAN (SITE-PAGE PRICING 8 starts here; unit 3, the close, NOT STARTED: this seat's context would not carry it)
 
-STATE is whole to here. Unit 1 DONE (the named layer sent to the chair at once, before this push). Unit 2 STOP.
-1. FIRST read the chair's answer: whether the paper's cure is the ground lane's, and whether the close is
-   `SITE-PAGE PRICING BUILT <sha>; HELD AT THE JOIN (the start of a pass)`.
-2. UNIT 3, THE CLOSE, only on the chair's word: the join merged (its tip 4945e44954647be866e0e7238b57006b961229eb or later,
-   read by ancestry of that sha); the recipe's step 9 on the merge; ruling (B)'s ONE arm, red first by a plant; the gates
-   again by name; the three reds re-run and said; the pictures out in their own commit; the veto table whole (wave 5 with
-   row 26's line); the reader's table whole (rows 1 to 26). NEVER PUSH THE JOIN. No pull request.
-3. To re-trace after the ground lane's cure: build the tip as above, serve it, then
-   `PLANT='<css>' node tools/jumpLayers.mjs http://127.0.0.1:4181 /pricing 1440` (and 390, and /terms beside it).
+STATE is whole to here. DONE by this seat: unit 1 (the layer named: the paper); unit 2 STOP (not this lane's); the chair's
+ruling of 01:04Z points 2 (reading (iii) with the mask off: the start of a pass is the paper's too) and 3 (ruling (B)'s arm,
+`1654260bf`). NOTHING OF THE PRODUCT WAS CHANGED BY THIS SEAT. Left: point 4, THE CLOSE.
+1. THE JOIN: `lane/fourth-join-2026-12-06`, tip `fd12d5678d0e1b9b91db4d7effe7d6af42b4bf39` at 01:13Z (it holds the chair's
+   `4945e4495` by ancestry; 202 commits not in this lane). Fetch it, read its tip again, say the sha merged. A trial
+   (`git merge-tree --write-tree`) shows TWO CONFLICTS: `src/config/pageBackgrounds.js` (the recipe's step 9 shared lists,
+   `WASH_NAMES` / `VIEW_GROUNDS`: keep every lane's entries, then the wash generator and its `--check`) and
+   `tests/design/siteGrammarSheet.test.js` (keep every lane's arm, this lane's `pricing` arm at its END). Auto-merged:
+   `scripts/mutation-coverage-manifest.json` (this seat's rationale edit), `deepCraftKillList`, `doorSites/selling.js`.
+   NEVER PUSH THE JOIN; merge it INTO this lane.
+2. Then, as SITE-PAGE PRICING 6's resume plan point 3 (above): the T-2 gates by name (the pin list: part 0 (d)'s files +
+   `pricingGround` + `siteGrammarSheet` + the reader table's files); RE-RUN `mutationCoverageManifest` (red at this tip ONLY by
+   `siteGrammarSheet`'s totality, the base's), `negativeAssertionAnchor` and the estate count, and say what each reads on the
+   merge; the pictures (`pictures/`) removed in a commit of their own; the veto table whole (wave 5 with row 26's line); the
+   reader's table whole (rows 1 to 26; this seat added no re-cast pin: its arm is NEW, row 27 if the reader seat wants it:
+   `pricingGround` fifth arm, the export cell, plants as above).
+3. THE CLOSE LINE THE CHAIR RULED (01:04Z), since point 2 left nothing of this lane's own:
+   `SITE-PAGE PRICING BUILT <sha>; THE START OF A PASS AND THE JUMP ARE THE GROUND'S (the paper), RE-READ ON THE JOIN AFTER ITS CURE`.
+4. Tools for the re-read after the ground's cure: `tools/jumpLayers.mjs` (the jump, by layer) and `tools/scrollCostByPass.mjs`
+   (`PLANT` env), on a build served by `tools/serve.mjs`.
 
-SITE-PAGE PRICING STOP <unit 2, the cure: the layer is the paper (`.page-wash main#main-content::before`, siteWash.css), not this lane's>
+SITE-PAGE PRICING STOP <unit 3, the close: not started (context); the join fd12d5678 named, two conflicts named>
