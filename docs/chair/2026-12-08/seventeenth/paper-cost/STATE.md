@@ -329,3 +329,18 @@ builds and several sittings), so by the chair's rule they are not started. LEFT 
 - UNIT E: the proposal amended in STATE from the findings above and units C and D.
 - A picture of the veil in srgb beside today (expected identical).
 Scratch, never pushed: `/home/user/scratch/{ctip,cbase,ghead}` worktrees, builds `pb`, `pt`, `build-terms`.
+
+### THE CHAIR'S REORDER (queued 03:17 UTC, reached this seat at 03:20 UTC, after this seat's close was pushed at 6efd7cf9)
+
+The owner's law of the paper (tonight): "keep the organic shape and outline (no straight lines ever), an organic fade from the
+background picture", as much of the painting shown as possible, the original colour. So a cure that leaves today's edge exactly
+as it is beats any that redraws it; a drawn-ahead edge that reads straighter or softer is refused. UNIT B WAITS (its pictures
+at e32e06f8 were pushed before the reorder reached this seat; they stand as a record, not as a proposal). LEFT OPEN BY NAME for
+a successor, in the chair's order: the veil `in srgb` (mask on) against each place's own base, ten runs turn about, both lists:
+(1) the Compendium's hub at 1440; (2) Pricing at 1440, the jump and START's dropped frames; (3) /terms at 390 and the Guide at
+390. The proof that no pixel changes: a picture difference of the veiled painting and the paper's edge at 1440 and 390 on two
+paintings. One table: where the veil's form alone clears the finding with the mask on; where not, the mask's share, and only
+there the drawn-ahead edge tuned until a pair of pictures cannot be told from today's. If the veil clears all, unit E is that
+one change with its proofs. The fallback (painting and veil on one fixed composited layer, 1.335 ms a frame): its pixel
+difference and its memory. Tools ready: `tools/readTen.mjs`; the Create lane's `scrollPasses.mjs --css` for the plant;
+`tools/runRows.sh` for the jump and START. This seat's context does not carry it: STOP stands.
