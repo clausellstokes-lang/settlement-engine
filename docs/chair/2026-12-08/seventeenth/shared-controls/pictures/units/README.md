@@ -34,3 +34,20 @@ part moved: Today on the left, Rebuilt on the right. Every row is yours to veto 
   own desk strip, unchanged). `segmented-every-state` and `tabs-every-state`: each control at rest and under keyboard
   focus, Today beside Rebuilt, from the proof's run (neither part has a disabled state). No page of the set shows the
   switch on the Realm. Wave 8.
+
+## Unit 6b: the switch tells its chosen side by the filled box (shared controls 7)
+
+In every picture below, the pane marked "Today" is the site as it stands at ce3652f8fb (the lane before this unit), and the
+pane marked "Rebuilt" is the same thing at f245263c10 (this unit built). Nothing a switch does or says has changed; only how
+it is drawn. Today the chosen side of a switch is told by heavier letters and a dark line under it, inside a thin box.
+Rebuilt, the chosen side is a filled dark box with light letters, and the other side is the plain button face (a cream box
+with a thin gold-brown edge), drawn exactly as Create's Basic / Advanced switch is drawn on the Create lane. Each switch keeps
+its size: the page around it does not move.
+
+- `u6b-switch-realm-construction-scope-1440.jpg` and `-390.jpg`: the Realm. The Surveyor's "Construction scope" switch
+  (Settlement / Realm), mounted as the Surveyor's build panel mounts it, in a test page made for this picture (the real panel
+  needs an open realm, which no page of the set has). Top row at rest, bottom row with the keyboard on "Settlement". Today on
+  the left, Rebuilt on the right. Only the top of the panel is shown.
+- `u6b-switch-dm-screen-1440.jpg` and `-390.jpg`: the DM Screen with nothing on the table, its "DM view / Player view"
+  switch. At 1440, Today above and Rebuilt below (the top of the page); at 390, Today on the left and Rebuilt on the right
+  (the first screen).
