@@ -1211,6 +1211,10 @@ Collected from the lane's own commits (`git log --first-parent --no-merges ea155
 | `tests/ui/homeLanding.test.jsx`, eight new describes (steps 2 to 7, the Realm's 61 words, ruling 4's tap target) | LANDING 2 and 3 (ADDED) | none | each its title | none | red on the base, green at the tip, each planted (their sections above) |
 | `tests/components/foundingWorlds.test.jsx`, "FoundingWorlds: the Visit face" (two arms) | LANDING 3, step 4 (ADDED) | none | /create keeps the gold Visit; the landing wears the plain face | none | as LANDING 3 |
 | `tests/components/welcomeFilmOnce.test.jsx` (new file, two arms) | LANDING 4, ruling 1 (ADDED) | none | (a) the element that prefetched leg 2 plays it; (b) the hold: without the prop a fresh element | none | (a) red on 6fbd84e61, green at the tip, plant red, sha256 equal on restore |
+| `tests/ui/homeLanding.test.jsx`, step 3's describe, arm 1 | LANDING 6, the owner's veto (RE-CAST) | "desk: no element of the road outside a button carries a radius or a shadow" | "desk: no element of the four stops before the closer, outside a button, carries a radius or a shadow" | `STOPS = '#forge, #voice, #realm, #commons, #closer'` | `STOPS = '#forge, #voice, #realm, #commons'`, and the four found |
+| `tests/ui/homeLanding.test.jsx`, step 3's describe, arm 2 | LANDING 6, the owner's veto (REPLACED) | "desk: the tier strip on the closing painting sits on paper plates in a hairline frame" | "desk: the closer's tier cards and its marker are the base's drawing" | each plate `rgb(255, 251, 245)` in `1px solid rgb(200, 184, 154)` | the base's literals of table (1): the segment's gradient, the dot's edge, round corner and lift, the pill's ink, ground, edge and round corner; each card's tint, edge and 8 px corner, name, badge and body inks; the mark `rgb(217, 181, 102)` |
+| `tests/components/sellingDoors.test.jsx`, rows 40/41, the closer line's mark | LANDING 6 (RETURNS TO THE BASE; the file byte-equal to 6fbd84e61's) | the closer line wears one mark, after the sentence that sells the closed things | the same | `rgb(92, 70, 27)` (light ground), with two lines of comment | `rgb(217, 181, 102)` (`GOLD_B`, dark ground), the comment gone |
+| `tests/design/deepCraftKillList.test.js`, three ceilings | LANDING 6 (RAISED by the veto, under the lane's base 82 / 59 / 157 / 160) | shrink-only, count equals ceiling | the same | borderRadius 59, boxShadow 48, rgbaLiterals 138, tintedCallouts 158 | 62, 49, 150, 158 |
 
 THE FILM'S CURE (af0fc293a), for the reader (LANDING 4's figures; the merge touches neither `JourneyFilm.jsx` nor `WelcomeJourneyBackdrop.jsx`, so nothing was re-measured):
 
@@ -1232,12 +1236,14 @@ THE VETO ROWS (all wave 9):
 | The first screen, desk and phone, after "Free. No account needed to forge your first town." | nothing | "Credit pricing", underlined, goes to Pricing (a NEW row: ruling 7) | LANDING 2 |
 | The voice stop (desk), beside "Narrate" | a "CREDIT PRICING" button | nothing | LANDING 2 |
 | The Realm's second paragraph | 83 words: "Then advance time. In its first week Cnocby turned to the faith of Vael, its patron creed after a long contest of devotion; by week three the village had gone onto a war footing, and soon the split between the faiths ended, leaving its sectarian memory behind; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause." | 61 words: "Then advance time. In its first week Cnocby turned to the faith of Vael; by week three the village had gone onto a war footing; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause." | LANDING 3 |
+| The closer (desk), the three tier cards and the "Set out" marker | paper plates on the dark painting, square, in a thin brown line, dark type; a square marker on paper | the closer: paper plates on the dark painting, struck by the owner on 2026-12-09, restored at 23bd62d2d (dark translucent rounded cards with their tinted edges and light type, the mark in its dark-ground gold, the round pill and dot); the type keeps its 14 px | LANDING 6 |
 
 THE FIGURES THAT MOVED:
 
 | Figure | Old | New |
 |---|---|---|
 | kill list borderRadius / boxShadow / rgbaLiterals / tintedCallouts | 82 / 59 / 157 / 160 | 64 / 48 / 138 / 158 (step 3); borderRadius 59 on the merge with the Guide's lowering |
+| kill list after the owner's veto (LANDING 6) | 59 / 48 / 138 / 158 | 62 / 49 / 150 / 158 (the closer's base drawing back) |
 | `phoneChromeFloor` `/home` ruled / floored | 4 / 8 | 2 / 7 |
 | the entry chunk (first paint) | 490,216 B | 490,180 B; `index.html` 7,272 B and the blocking stylesheet 19,742 B unmoved |
 | the lazy `HomeLanding` chunk / `LandingBelowFold` chunk (LANDING 3) | 10,842 B / 28,430 B | 10,717 B / 28,331 B |
@@ -1325,3 +1331,48 @@ Every plant restored by `cp`; `cmp` equal; sha256 66680aa38964d554 before and af
 | tintedCallouts | 160 | 158 | 158 | 0 |
 
 GATES BY NAME (`sh scripts/gate-tail.sh npx vitest run` the 18 files: step 3's fifteen, `contrast`, `rawButtonBaseline`, `phoneChromeFloor.census`): this tree 258 of 261 green; the starting tip 258 of 261 green; the same 3 reds on both, the lane's standing reds (`phoneChromeFloor.census` "the walk is live" 1,985 against 2,000 and "each surface matches its registry row", `proseNumerics` baseline). The census's moved surfaces are the same 20 lines on both trees (md5 equal), and `/home` is not among them: its row (`floored: 7, ruled: 2`) did not move. `doorSites.walker` green on both. eslint on the four changed files: clean.
+
+### 3. THE PICTURES (pushed alone): 9d2b36f90e87aacf7ac4fd1fe06be6126077b0d6
+
+`pictures/17b-landing-1440-closer-today-restored.jpg` (the base 6fbd84e61 "Today" beside the restored tip "Restored", the closing stop at 1440 by 900, 176,224 B) and `pictures/17c-landing-1440-road-markers.jpg` (the tip's five road markers cropped and set in one row, labelled Forge, Voice, Realm, Commons, Closer: four square on paper, the closer's round on the dark ground). Taken by a scratch script (not committed): the lane's picture method (walked by real screens, each stop brought to the top, off-host requests refused: 0), a white label band above each half.
+
+### 4. THE PROOF
+
+(a) THE PROOF TOOL (`rebuild-guard/tools/proofPages.mjs`, unchanged; run from the scratch worktree at 97f421224 whose `pages.mjs` carries the scratch row `landing-member` (`/home`, `who: 'free'`), never committed), the starting tip 97f421224 beside this tip 9d2b36f90:
+
+| Page @ width | Pixels changed | Text | Page words | Shell words |
+|---|---|---|---|---|
+| create, compendium-entry, public-frame, pricing, terms @ 1440 and @ 390 (the fixed set, 10) | 0 each | equal | equal (169, 1,013, 303, 754, 1,062) | equal |
+| landing @ 1440, signed out | 158,760 (1.184%; height 9,312 both) | equal | 1,058 = 1,058 | 13 = 13 |
+| landing @ 1440, signed in | 158,760 (the same) | equal | 1,057 = 1,057 | 12 = 12 |
+| landing @ 390, both states | 0 | equal | 50 / 49 equal | 18 / 17 equal |
+
+At 1440 the differing pixels' box is x 380 to 1059, y 8,405 to 9,094; the closing stop `#closer` is x 0 to 1440, y 8,405 to 9,191 (measured on the tip's proof build under the tool's own conditions, height 9,312 equal to the picture's). All 158,760 lie inside the marker's box (y 8,405 to 8,517) and the three cards' boxes (380,8772 to 714,8927; 726,8772 to 1060,8927; 380,8939 to 714,9095); 0 outside them. CONFIRMED.
+
+(b) THE CLOSING STOP ALONE, this tip beside the base 6fbd84e61 at 1440 (an element picture of `#closer` from each build, the tool's conditions: reduced motion, UTC, dsf 1; aligned at the section's top left): 311,441 differing pixels inside the three cards and the marker, 815,451 outside them (the section 718 px tall on the base, 786 on the tip). What each is: every paint value is equal (unit 2's measure, CONFIRMED); inside, the type at its rebuilt size (the body 13 to 14 px, the badges and the pill 11 to 14 px) and the cards 6 px taller and the marker 5 px taller because of it; outside, the heading on two lines (step 7: 51 to 101 px tall) moves the gold action, the strip (311 to 367 px from the section's top) and "Full pricing" 55 to 68 px down, and the section 68 px taller, so its painting (`cover`, centred) is scaled and placed differently under everything. A check with the section pinned at 820 px in both and every ink transparent still left 649,032 differing pixels outside every moved box (the largest channel difference 246 in the top row, 8 to 150 below): the cause of those is NOT isolated (PLAUSIBLE: the fixed header and the corner button over a section scrolled to a different place, and the painting's placement); it is a finding, not chased, and it touches no paint value of the closer.
+
+(c) THE SCROLL PROOF AS RE-RULED (the lane's `tools/scrollPasses.mjs`, `--hold-film`; builds by `vite build --outDir` of the lane's base ea155aa2a (4191) and this tip (4192); 1440 only). Sitting 1, 00:56 to 00:58 UTC, base and tip turn about, three runs each:
+
+| Run | Frames | Dropped (places by pass) | Raster ms a frame | After the 4th | First four: drops a pass |
+|---|---|---|---|---|---|
+| base 1 | 984 | 2 ([3,4] [] []) | 1.167 | 1 / 972 | 0.33 |
+| tip 1 | 1,008 | 2 ([3,4] [] []) | 1.053 | 1 / 996 | 0.33 |
+| base 2 | 984 | 3 ([3] [1] [1]) | 1.178 | 0 / 972 | 1.00 |
+| tip 2 | 1,008 | 3 ([3,4] [] [1]) | 1.220 | 1 / 996 | 0.67 |
+| base 3 | 984 | 2 ([3] [52] []) | 1.242 | 1 / 972 | 0.33 |
+| tip 3 | 1,008 | 3 ([3,4] [] [2]) | 1.037 | 1 / 996 | 0.67 |
+
+(i) tip worst 1.220 against base worst 1.242 (bar 1.553): PASS. (ii) tip worst 1 dropped after the fourth (a worst run of one passes): PASS. (iii) the middle run's first-four drops a pass: tip 0.67 against base 0.33: FAIL. So the ruled fresh sitting of ten runs, 00:58 to 01:06 UTC, turn about:
+
+| Runs 1 to 10 | Raster ms a frame | After the 4th (dropped / frames) | First four: drops a pass |
+|---|---|---|---|
+| base | 1.214, 1.176, 1.211, 1.156, 1.151, 1.177, 1.455, 1.241, 1.388, 1.233 | 0, 0, 0, 0, 1, 1, 1, 1, 0, 1 of 972 | 0.33, 0.67, 0.67, 0.67, 0.67, 0.67, 1.00, 0.33, 0.67, 1.00 |
+| tip | 1.061, 1.063, 1.070, 1.106, 1.178, 1.158, 1.111, 1.187, 1.231, 1.145 | 0, 1, 1, 2, 1, 1, 0, 2, 1, 1 of 996 | 0.33, 0.33, 1.00, 0.67, 0.67, 1.00, 1.00, 0.67, 1.00, 1.00 |
+
+Places of the tip's drops: every run's first pass at frame 3, most at 4; frame 324 twice (runs 8, 10), 233 once, 16 once; passes 2 and 3 at frames 1 and 2. Ten-run readings: (i) tip worst 1.231 against base worst 1.455: PASS. (ii) tip worst 2 / 996 (0.20%) against twice the base's worst 1 / 972 (0.21%): PASS, by 0.01 point. (iii) the middle of ten (the 5th and 6th sorted): tip 0.67 and 1.00 against base 0.67 and 0.67: FAIL, by one drop in one run. A FINDING FOR THE CHAIR; it holds the close. What I infer, not measured: the first four frames of a pass are at the page's top (0 to 90 px of scroll), where the closer (y 8,405 at rest) is not painted; LANDING 5's sitting had this lane's tip before the restoration at 0.67 against the base's 1.00 on the same reading. To know whether the restoration bears on it: one sitting of 97f421224 beside this tip.
+
+### RESUME PLAN (a successor starts here)
+
+Built and pushed: units 1 to 4 (23bd62d2d the product; 9d2b36f90 the pictures). The reader's table and FOR THE OWNER: THE LAST SECTION carry this seat's rows (above, in place). The close is held by the scroll proof's reading (iii), as ruled; when the chair rules on it, the close is this line replaced by `SITE-PAGE LANDING BUILT <sha>`. Scratch worktrees (never committed): `/home/user/base-tree` (6fbd84e61), `/home/user/start-tree` (97f421224, its `pages.mjs` carries the scratch row), `/home/user/lane-base` (ea155aa2a).
+
+SITE-PAGE LANDING STOP <the close (unit 5): held by the scroll proof's reading (iii), the figures to the chair>
