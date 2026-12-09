@@ -1071,3 +1071,62 @@ first frames of a pass may composite the paper differently on the phone; the siz
 the base dropping the same frame p3#2) is at the edge of the reading's resolution. Not loosened, not re-run beyond the
 rule's one sitting. Caveat: the reference e4fe25002 is also before the join's merge (the join's diff touches no
 stylesheet and no washed page's file).
+
+### UNIT 5: THE READER'S TABLE
+
+EVERY TEST AND SPEC CASE THIS LANE ADDED OR EDITED (SITE-GROUND 1 to 7, read from the lane's commits), with its last
+run on this seat's tree (6d9a8461b and on; by name):
+| file | added / edited | last run here |
+| --- | --- | --- |
+| tests/config/viewGrounds.test.js | added, edited | green (7 files: 390 passed, 2 skipped (dist), then 18/18 in siteGrammarSheet with a build) |
+| tests/config/viewPages.test.js (+ viewPages.today.json) | added, edited | green (in the 7) |
+| tests/build/washOutlines.test.js | added, edited twice | green (in the 7) |
+| tests/components/washWrapper.test.jsx | added, edited | green (in the 7) |
+| tests/components/viewPageGround.test.jsx | added, edited | green (in the 7) |
+| tests/design/siteGrammarSheet.test.js | added, edited twice | 18 passed with `dist/` built |
+| tests/config/pageBackgrounds.test.js | read (not edited) | green (in the 7) |
+| tests/components/privacyPolicyParity.test.js | edited twice | green |
+| tests/design/legalLinkInk.test.jsx | edited three times | green |
+| tests/copy/pins/legal-terms.txt, legal-privacy.txt (read by legalTextPin.test.jsx) | edited 2 and 3 times | green |
+| tests/lint/presumedThings.widened.register.json (read by presumedThings.walker.test.js) | edited twice | green |
+| (those four together: 4 files, 55 passed) | | |
+| e2e/pinned-footer.spec.js, case 'on a washed page every fixed layer is painted against the shell and the other layers as on a page without the wash' (THE ARM) | added (SITE-GROUND 6, ffe61c76e) | GREEN at the tip, RED uncured (line 744) |
+| e2e/pinned-footer.spec.js, case 'the generation reveal covers the in-flow phone footer; the desktop band shows over it like the header' (THE NAMED CASE) | not edited by this lane (its helper re-pointed by JOIN-REDS 4, 057d844dc, through the join) | GREEN at the tip, RED uncured (line 657) |
+
+THE GUARANTEE, BEFORE (the tree before the cure, e4fe25002, as the defect read): on a washed page `<main>` is a stacking
+context (`isolation: isolate`), so a fixed layer mounted inside it is painted under the footer and the header whatever
+its z-index.
+THE GUARANTEE, AFTER, word for word (T-50): "ON A WASHED PAGE, EVERY FIXED LAYER THE PRODUCT CAN SHOW, wherever it is
+mounted, IS PAINTED OVER AND UNDER THE SHELL'S PARTS AND EVERY OTHER LAYER EXACTLY AS ON A PAGE WITHOUT THE WASH. AND
+EVERY WASHED PAGE IS, AFTER THE CURE, EQUAL TO THE PIXEL TO ITSELF BEFORE IT, at rest." HELD BY: the paint order table
+(0 differing cells at 1440, 390 a third down, 390 at the end), the arm, the named case, the pixel proof (150
+page-widths, 0 differ), proofs (b) and (c) (NAMED 0 on the 7 washed pages). NOT YET HELD: proof (a) (an authored
+position on a direct child of `<main>` is overridden by the cure's (1,1,1) rule; no washed page has one today), STOP
+for the chair's ruling; and the scroll finding on /terms 390 (iii).
+THE PLANTS AND THEIR REDS: `isolation: isolate` back on the washed `<main>`: the named case (scratch copy) RED, the arm
+RED (SITE-GROUND 6). `isolation: isolate` on the wrapper: the arm RED, 22 cells at 1440 (SITE-GROUND 6). The cure's
+hunk reversed on the merged tree: the named case RED (line 657), the arm RED (line 744) (SITE-GROUND 7). The cure's
+rule given `z-index:2; margin-left:40px` in a copy of the tip build: mainChildren.mjs exit 1, (b) names the z-index,
+(c) names 68 of 68 boxes (SITE-GROUND 7). Off-the-paper plants: SITE-GROUND 6's (ii).
+
+### FOR THE OWNER: WHAT A VISITOR SEES CHANGE
+
+A fixed layer, such as the generation's reveal, now covers the phone footer on a washed page (Terms, Refunds, Privacy,
+The First Hundred, About, Roadmap, Guide), as it does on every other page of the site; before the cure the footer's
+links showed through it. Nothing else moves: the pixel proof compared every page of the list at 1440 and 390, 150
+page-widths, and 0 differ. Two things are the chair's to rule before this lane closes: the form of the rule that lets
+a page's own authored position win (proof (a)), and one dropped frame at the start of a scroll pass on /terms on a
+phone (unit 4's finding).
+
+### SITE-GROUND 7: CLOSE
+
+`SITE-GROUND 7 STOP <unit 2: proof (a), the law admits no :where( lead (the chair's ruling, two forms offered, (2)
+@layer recommended); unit 4: the /terms 390 (iii) finding (ten-run sitting recorded)>`. Built and pushed: unit 1
+d8f40ec99 (the join 5d8f21c642 merged as 6d9a8461b), units 2 and 3 f2b4f26ff, unit 4 91eaaf4df, unit 5 this commit.
+A SUCCESSOR, on the chair's ruling of (a): write the rule in the ruled form in siteWash.css; the arm (a direct child of
+`<main>` whose own class says `position: sticky` computes `sticky` on a washed page) in e2e/pinned-footer.spec.js, RED
+on the rule as it stands, GREEN on the new; then the pixel proof (rebuild-guard/tools/proofPages.mjs, every page at
+1440 and 390, 0 differ), the paint order table (0 differing cells), `mainChildren.mjs --revert ffe61c76e,<the new
+commit>` (NAMED 0), and the scroll proof again on /terms and /about/guide at both widths. HOW THIS SEAT RAN THINGS: as
+SITE-GROUND 6's note (npm ci; the Playwright browser links in a scratch folder); the scroll sitting served the two
+dist folders with a 12-line static server in the scratchpad (mainChildren.mjs's own `serve` does the same).
