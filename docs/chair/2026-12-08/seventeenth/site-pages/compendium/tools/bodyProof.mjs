@@ -5,6 +5,7 @@
 //
 //   node bodyProof.mjs --base <work dir> --tip <work dir> --tip-tree <checkout> --out <dir>
 //        [--pages economy,arch-arcane-academy,...] [--widths 1440,390] [--chromium /opt/pw-browsers/chromium]
+//        [--plant-base <css>] [--plant-tip <css>]   (a stylesheet added on that side after the page rests: the plants)
 //
 // <work dir> is a `proofPages.mjs build` folder; its `e2e/` build is served as proofPages.mjs serves it, and each page
 // is stilled as proofPages.mjs stills it (e2e/support/pageProof.js: fixed clock, seeded random, reduced motion, faces
@@ -23,8 +24,10 @@
 //        the nearest ancestor that declares it; its selector and the source sheet under src/ that holds that
 //        selector). A box width that moved is laid to the nearest ancestor of the body whose max-width or width is set
 //        by a rule. For every element with its own text: its colour over the ground it stands on (the first opaque
-//        background up the tree, alpha composed), contrast at the base and at the tip; the lowest of the texts whose
-//        colour or ground moved, and the lowest of all.
+//        background up the tree, alpha composed, an ancestor's drawn ::before over its own), contrast at the base and at
+//        the tip; the lowest of the texts whose colour or ground moved, and the lowest of all. THE RULE (the chair,
+//        2026-12-09): a text at or above 4.5 at the base and under it at the tip is a STOP; a text under 4.5 at both
+//        is LISTED (`contrast.debt`, its section's rebuild cures it), not a STOP.
 //  (iv)  THE CONTROLS: every a[href], button, input, select, textarea, summary and [role=button|tab|link] of the body,
 //        with its name and destination; counts, names, destinations equal; each fold (aria-expanded, or a <details>)
 //        clicked at the tip and at the base and read open (aria-expanded "true" or details[open]) with its content
@@ -96,8 +99,15 @@ function measureBody() {
   const els = [root, ...root.querySelectorAll('*')];
   const rgba = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return [0, 0, 0, 0]; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
   const over = (top, under) => { const a = top[3]; return [0, 1, 2].map((i) => top[i] * a + under[i] * (1 - a)).concat(1); };
-  const ground = (el) => { // the colour the element stands on: backgrounds composed from the top of the tree down
-    const chain = []; for (let e = el; e; e = e.parentElement) chain.push(rgba(getComputedStyle(e).backgroundColor));
+  const ground = (el) => { // the colour the element stands on: backgrounds composed from the top of the tree down;
+    // an ancestor's drawn ::before (the wash's paper is main::before) is composed over that ancestor's own background
+    // (COMPENDIUM 8: without it the reading took the painted wrapper's own 247,240,228, which the paper covers).
+    const chain = [];
+    for (let e = el; e; e = e.parentElement) {
+      const pb = getComputedStyle(e, '::before');
+      if (e !== el && pb.content !== 'none' && pb.display !== 'none') chain.push(rgba(pb.backgroundColor));
+      chain.push(rgba(getComputedStyle(e).backgroundColor));
+    }
     let g = [255, 255, 255, 1];
     for (const c of chain.reverse()) g = c[3] > 0 ? over(c, g) : g;
     return g;
@@ -175,13 +185,15 @@ async function ruleFor(cdp, docId, sel, prop) {
   return w ? { selector: w.sel, value: w.d.value + (w.d.important ? ' !important' : ''), origin: w.origin, from: w.from, sheet: w.origin === 'regular' ? sheetOf(w.sel) : w.origin } : { selector: null, note: 'no rule: initial or inherited from outside the matched chain' };
 }
 
-async function takeOne(browser, base, slug, w) {
+async function takeOne(browser, base, slug, w, side) {
   const ctx = await browser.newContext({ viewport: { width: w, height: w < 600 ? 844 : 900 }, deviceScaleFactor: 1, locale: 'en-GB', timezoneId: 'UTC', reducedMotion: 'reduce', isMobile: w < 600, hasTouch: w < 600 });
   const page = await ctx.newPage();
   const p = { id: `body-${slug}`, path: `/compendium/${slug}`, who: 'anon', server: 'e2e' };
   await prepare(page, p, null, `${p.id}@${w}`);
   await page.goto(base + p.path, { waitUntil: 'load', timeout: 45000 });
   await settle(page); await loadEverything(page); await settle(page); await bringToRest(page); await settle(page);
+  const plant = side === 'base' ? arg('plant-base') : arg('plant-tip'); // the proof that the contrast rule bites
+  if (plant) { await page.addStyleTag({ content: plant }); await settle(page); }
   const text = await page.evaluate(readPrintedText);
   const body = await page.evaluate(measureBody);
   const cdp = await ctx.newCDPSession(page);
@@ -210,7 +222,7 @@ async function main() {
   const report = []; let stops = 0;
   for (const slug of PAGES) for (const w of WIDTHS) {
     const key = `${slug}@${w}`;
-    const A = await takeOne(browser, sB.url, slug, w); const B = await takeOne(browser, sT.url, slug, w);
+    const A = await takeOne(browser, sB.url, slug, w, 'base'); const B = await takeOne(browser, sT.url, slug, w, 'tip');
     const res = { key, stop: [] };
     if (A.body.missing || B.body.missing) { res.stop.push('the body root is missing'); }
     else {
@@ -259,15 +271,24 @@ async function main() {
         }
         res.drawing.kinds.push(row);
       }
-      // contrast of every text: the lowest where its colour or ground moved, and the lowest of all, at the tip
-      let movedLow = null, allLow = null, movedN = 0; const under = [];
+      // contrast of every text: the lowest where its colour or ground moved, and the lowest of all, at the tip.
+      // THE RULE (the chair, 2026-12-09): a text under 4.5 to 1 on today's card may stand on the paper until its
+      // section is rebuilt (LISTED, the debt); no text that passed on today's card fails on the paper (a STOP).
+      let movedLow = null, allLow = null, movedN = 0; const under = []; const fell = [];
+      for (const [i, j] of pairs) {
+        const a = A.body.rows[i], b = B.body.rows[j]; if (!b.own || !b.drawn || !a.own || !a.drawn) continue;
+        if (a.contrast >= 4.5 && b.contrast < 4.5) fell.push({ text: b.own.slice(0, 40), size: b.fontSize, base: a.contrast, tip: b.contrast, color: [a.color, b.color], ground: [a.ground, b.ground] });
+      }
       for (const [i, j] of pairs) {
         const a = A.body.rows[i], b = B.body.rows[j]; if (!b.own || !b.drawn) continue;
         if (!allLow || b.contrast < allLow.contrast) allLow = { contrast: b.contrast, base: a.contrast, text: b.own.slice(0, 50), color: b.color, ground: b.ground };
         if (a.color !== b.color || a.ground !== b.ground) { movedN++; if (b.contrast < 4.5) under.push({ text: b.own.slice(0, 40), size: b.fontSize, weight: b.fontWeight, base: a.contrast, tip: b.contrast, color: [a.color, b.color], ground: [a.ground, b.ground] }); if (!movedLow || b.contrast < movedLow.contrast) movedLow = { contrast: b.contrast, base: a.contrast, text: b.own.slice(0, 50), color: [a.color, b.color], ground: [a.ground, b.ground] }; }
       }
-      res.contrast = { textsMoved: movedN, lowestMoved: movedLow, lowestAll: allLow, movedUnder45: under.length, movedUnder45AlsoUnderAtBase: under.filter((u) => u.base < 4.5).length, movedUnder45List: under };
-      if (movedLow && movedLow.contrast < 4.5) res.stop.push(`a moved text at ${movedLow.contrast}:1`);
+      const debt = under.filter((u) => u.base < 4.5);
+      res.contrast = { textsMoved: movedN, lowestMoved: movedLow, lowestAll: allLow, movedUnder45: under.length, movedUnder45AlsoUnderAtBase: debt.length, movedUnder45List: under,
+        debt: { count: debt.length, lowestTip: debt.length ? Math.min(...debt.map((u) => u.tip)) : null, lowestBase: debt.length ? Math.min(...debt.map((u) => u.base)) : null },
+        fellUnder45: fell.length, fellList: fell };
+      if (fell.length) res.stop.push(`${fell.length} text(s) at or above 4.5 at the base fall under it at the tip (the lowest ${Math.min(...fell.map((f) => f.tip))}:1)`);
       // (iv) controls
       const ca = A.body.rows.filter(CONTROL), cb = B.body.rows.filter(CONTROL);
       const csig = (r) => JSON.stringify([r.tag, r.role, r.name, r.href, r.attrs['aria-controls'] || '', r.attrs.type || '']);
