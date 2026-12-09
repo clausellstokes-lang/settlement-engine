@@ -14,7 +14,7 @@ merged here and never pushed. Every figure below was executed in this seat's con
 |---|---|
 | A. the Gallery's list page (`lane/site-page-gallery-2026-12-08`, cec81e11fd to 7e20b85e5) | AC AMEND (2.1 and 2.2: see A2); 1.1 STANDS, A3 and A4 TRUE |
 | B. the Guide's reference rows (`lane/site-page-guide-2026-12-08`, 4945e44954 to 8452b906b) | AC AMEND (narrow: the look on hover, and what holds the row's box); every reading at rest TRUE |
-| C. the doors' two units (`lane/doors-cures-2026-12-08`, d31c879a84 to 1020450a07) | (not yet read) |
+| C. the doors' two units (`lane/doors-cures-2026-12-08`, d31c879a84 to 1020450a07) | AC AMEND (C1, the cut and the arm's reach); C2 STANDS; C3 a list for the chair |
 
 ## A. THE GALLERY'S LIST PAGE
 
@@ -201,16 +201,75 @@ FINDINGS:
   stays green (P8). For the chair: A STANDING GUARD IN A BROWSER HOLDS THE ROW'S BOX AS THE LINK'S, or the chair
   accepts the probe as its holder.
 
+## C. THE DOORS' TWO UNITS
+
+Read: the lane `lane/doors-cures-2026-12-08` base d31c879a84, unit 1 a930017e3, unit 2 4caefea94, tip 1020450a07 (the
+branch now at c27c40388, one STATE commit past the tip); the files base to tip: the lane's STATE,
+`AccountDataPrivacySection.jsx`, `doorsCuresCensusRows.test.jsx` (unit 1; unchanged by unit 2),
+`doorsCuresImportIntro.test.jsx` (new, unit 2), `tests/helpers/doorSites/customContent.js` (one row, unit 2).
+Worktrees outside the checkout at d31c879a84 and 1020450a07.
+
+### C1. UNIT 1, THE DM SCREEN'S OWN WORDS: AC AMEND
+
+THE GUARANTEE: while the Realm is closed the DM Screen's own words name neither the auspices nor the letter, with
+nothing open and with a settlement open. The arm (`doorsCuresCensusRows`, a settlement open) reads "the screen's own
+words" as the rendered page less two elements: the dossier's name line and the element after it, the facts line.
+
+IS THE CUT RIGHT: NO. The facts line is printed by the DM Screen (`DmScreen.jsx`, `DossierSummary`): the town's tier
+and counts, AND the screen's own words "souls", "institutions", "named folk". The cut takes the whole line, so the
+screen's own words in it fall in the part the arm leaves out. Beyond the cut: the arm renders the four panels as
+stand-ins (`TableLedgerPanel`, `AuspicePanel`, `TemperamentPicker`, `ChroniclersLetterPanel` mocked to empty
+`div`s), so the words of the ledger, the one panel that stands with the Realm closed, are never read; and it reads
+printed text only, not spoken names.
+
+PLANTS (the tip's worktree; `tools/c1.sh`, `tools/plant.py`; each out with sha256 equal: `DmScreen.jsx`
+aaeb33d03d39d9c1d7b3cc0e98be78615d6f53141b8fe84a87ab17deae5e5c91, `TableLedgerPanel.jsx`
+d6f33c684e014256fb578bfeb96b9a76d3d695192a90fc95c970a66cb4828674, the arm's file
+6caa23e8d177446e9c3cfcf1f6637d5124cb4690117d1a9d307d9defd6dacaa4). Clean first: 8 passed.
+- A screen-own line naming the letter in the page's head: RED (2 failed: both rows see it).
+- In the dossier's card, under the facts line: RED (1 failed).
+- In a third place of the screen, the panel that stands with the Realm closed: GREEN (8 passed). Form by message.
+- Inside the facts line, beside "souls": GREEN (8 passed). Form by message.
+- In the town's own data (the dossier's body): GREEN, as it should be.
+- In a spoken name on the screen (of record): GREEN (8 passed). Form by message.
+Of three screen-own places, two red and one green; the cut's own question, green where the screen speaks.
+
+WHAT IS NOT HELD: the screen's own words inside the dossier's facts line; the words of the ledger panel (rendered as a
+stand-in); the screen's spoken names. AC AMEND, as a guarantee: THE ARM READS EVERY WORD THE DM SCREEN ITSELF PRINTS
+WITH A SETTLEMENT OPEN, ITS STANDING PANELS INCLUDED, AND SETS ASIDE ONLY THE TOWN'S OWN DATA (its name, its tier,
+its counts), not the lines that carry them.
+
+### C2. UNIT 2, THE IMPORT'S INTRODUCTION: AC STANDS
+
+By render (my own probe, `tools/acProbeImportIntro.test.jsx.txt`, the lane test's mocks, the raw `textContent`, no
+whitespace folded; `out/C2-intro-raw-*.txt`):
+
+| tree | custom content closed | opened |
+|---|---|---|
+| d31c879a84 (base) | "Bring settlements, campaigns, and private custom content in from an export file. Imported records are added to this account. Nothing you have is overwritten." | the same |
+| 1020450a07 (tip) | "Bring settlements and campaigns in from an export file. Imported records are added to this account. Nothing you have is overwritten." | equal to the base's, to the character (checked by program) |
+
+The door is asked of the registry: `doorClosed(DOOR.CUSTOM_CONTENT)` from `src/lib/underDevelopment.js`, whose
+`CLOSED_DOORS` holds `custom-content`; nothing spelled locally. The registry's row: `tests/helpers/doorSites/customContent.js`
+gains `AccountDataPrivacySection.jsx`, doors custom-content, cure withheld. The lane's arm `doorsCuresImportIntro`: 2
+passed. The walkers the lane names, by name, base and tip: `doorSites.walker`, `presumedThings.walker`,
+`negativeAssertionAnchor.walker`: 56 of 56 on each, exit 0.
+
+### C3. IS THERE ANOTHER SITE THE CENSUS MISSED
+
+(see below, when read)
+
 ## WHERE THE READ STANDS
 
-A and B: READ, every reading. C: not yet read (this STATE grows after it).
+A and B: READ, every reading. C: C1 and C2 READ; C3 (the search) running at this push, its list to follow in the
+next commit and to the chair by message.
 
 Counts (A): 6 vite builds (3 trees, plain and configured); 1 accessibility probe (30 states); 4 proof takes and 4
 compares; 1 clean run and 6 plant runs (5 plants, 1 also on the old arm); 3 walker runs. A real-browser check of P1
 (tool held back, RULE 13). Counts (B): 3 vite builds; the row probe (3 trees, 2 widths, 288 points, 48 clicks, 6
 keyboard walks); the focus and hover probe (6); the row probe once more on the tip with P8's change injected; 2 proof
-takes and 1 compare; 1 clean run and 3 plant runs. Every plant out, sha256 equal.
+takes and 1 compare; 1 clean run and 3 plant runs. Counts (C): 1 clean run and 6 plant runs (C1); 4 render-probe runs
+(2 swallowed by the test config's console, re-run writing to a file), 2 walker runs, 1 run of the lane's arm (C2).
+Every plant out, sha256 equal.
 
-RESUME: `git fetch origin lane/doors-cures-2026-12-08 lane/doors-check-6-2026-12-08`; worktrees outside the checkout
-at d31c879a84 and 1020450a07; C1 plants against `tests/components/doorsCuresCensusRows.test.jsx`, C2 renders and the
-walkers the lane names, C3 the search.
+RESUME: C3 only: the search below, repeated by its stated patterns on 1020450a07.

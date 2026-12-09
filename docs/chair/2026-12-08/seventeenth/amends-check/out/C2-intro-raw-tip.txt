@@ -1,0 +1,2 @@
+closed "Bring settlements and campaigns in from an export file. Imported records are added to this account. Nothing you have is overwritten."
+opened "Bring settlements, campaigns, and private custom content in from an export file. Imported records are added to this account. Nothing you have is overwritten."
