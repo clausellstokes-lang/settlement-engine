@@ -373,6 +373,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | closed in T-63 | SITE-PAGE CREATE J (`STOP`, bd77e93d03); FIGURES 15 (`STOP B`, c547dc94a8); ENGINE-CURE 15 (`STOP unit 3`, d647ad6b2b); GROUND SHAPES 1 (`STOP the draw`, ddef5776d); AMENDS CHECK 3 (`CLOSE` 9a58ec020d: AMEND); SHARED CONTROLS 7 (`BUILT` 73caa37fc9); AT THE LINE: SITE-PAGE GALLERY 7 (`BUILT` ebcc1c7f6); SITE-PAGE COMPENDIUM 10 (`STOP`, ba595b3e2b); SITE-PAGE SIGNIN 11 (`STOP`, 14ce9f7cb); SITE-GROUND 13 (`STOP unit 3`, e324574a8); PAPER COST 3 (`STOP unit 4`, 1293fb17c7); SITE-PAGE GUIDE 7 (`STOP B1`, 6992d475b0: the guard built, its ten runs owed) |
 | SITE-PAGE CREATE L (T-64) | session_019yED1RJ7smALAQrXoMBySK, `lane/site-page-create-2026-12-08` from 63b35293a9: the owner's search from the second commit on (2a nothing seen changes; 2b the switch; pictures; 3 the field held in view); the one builder under the line |
 | closed in T-64 | SITE-PAGE CREATE K (`STOP after commit 1`, 63b35293a9: the measure of today's three boxes and the shared fold's opt-in form pushed; nothing a visitor sees changed) |
+| OWED AT THE LINE, IN THE ORDER TO SEAT (T-65) | SITE-PAGE CREATE M (the search's switch, commit 2b only, with a larger context line), then the field held in view and the pictures; SITE-PAGE SIGNIN 12; SITE-GROUND 14; then T-63 point 11's order |
+| closed in T-65 | SITE-PAGE CREATE L (`STOP after commit 2a`, 74e22a3c28: the search's shared parts and their arm pushed; nothing a visitor sees changed) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -782,6 +784,13 @@ the owner's deploy order.
    fold the search opens is not counted as viewed in the analytics; only a fold a person opens is. HIS TO ASK FOR IF
    WANTED, told to him in this window: Force All and Exclude All acting only on the rows shown while a text stands
    (today they act on every row, and that is kept). ASKED: nothing new; the eight of item 32 stand.
+
+34. SINCE T-64 (T-65). NO TYPED WORD OF HIS IN THIS WINDOW. TOLD TO HIM: the usage window read the chair's mark under
+   his line and nothing more is seated; the search's second builder pushed the half that changes nothing on screen and
+   closed; THE VISIBLE HALF OF HIS SEARCH IS NOT BUILT and waits behind the line until he moves it or the window
+   resets on 2026-12-15 15:00 UTC; the server veil's reader is left to finish its last run, his to veto. HIS TO STRIKE
+   WHEN THE PICTURES COME: while a text stands, a screen reader hears each fold's count as part of the fold's name.
+   ASKED: nothing new; the eight of item 32 stand.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

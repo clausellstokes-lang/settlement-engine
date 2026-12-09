@@ -4409,3 +4409,45 @@ otherwise.
     his to strike; the server veil reader's close and its builder (the reader sends the particulars on the chair's
     word, T-63 point 11); then, ONLY IF A WHOLE SITTING STILL FITS UNDER THE LINE, the next seat in T-63 point 11's
     order (SITE-PAGE SIGNIN 12). The eight questions of item 32 are open and none was asked again.
+- **T-65 THE CHAIR'S MARK UNDER THE LINE IS READ AND NOTHING MORE IS SEATED: THE SEARCH'S SECOND BUILDER PUSHED THE
+  HALF THAT CHANGES NOTHING ON SCREEN AND CLOSED; THE VISIBLE HALF OF THE OWNER'S SEARCH IS NOT BUILT AND WAITS BEHIND
+  THE LINE; FOUR NOTES OF ITS BUILDER'S RULED FOR THE NEXT ONE (written 05:46 UTC on 2026-12-09).**
+  - 1. THE WINDOW (about 05:33 to 05:46 UTC on 2026-12-09). The record's push 48 landed (acb4fa8489, 05:35:48 UTC). No
+    typed message of the owner's arrived. At 05:37 UTC the account's usage window read THE CHAIR'S OWN MARK, one step
+    under the line told to the owner, set so that a seat's close lands under the line. A WHOLE BUILDER SITTING NO
+    LONGER FITS UNDER THE LINE, SO NOTHING MORE IS SEATED until the owner moves the line or the window resets
+    (2026-12-15 15:00 UTC). The builder then running was already closing by itself; no interrupt was sent.
+  - 2. SITE-PAGE CREATE L CLOSED `STOP (L, after commit 2a: before the switch 2b)`, the lane at 74e22a3c28 on the
+    remote (read by name at 05:45 UTC; the seat's own record still read running at that minute, so IT IS READ IDLE
+    WITH NOTHING UNPUSHED BEFORE ANY SUCCESSOR IS SEATED). BUILT, commit 2a (78308608e): the strip's search box is its
+    own part (the three callers still give it, so the three boxes stand as today); each of the three panels' filters
+    is moved verbatim and used by the panel itself; a count for each fold. ITS ARM
+    (`tests/components/sectionSearch.test.jsx`) red at its base and green at its tip: for all nine texts of the pin
+    each count equals the rows today's own box shows in the opened fold. A PLANT (one clause of Trade's filter taken
+    out) sent it red; restored, sha256 equal. The census arms and the frame arm UNEDITED and green. NOTHING A VISITOR
+    SEES HAS CHANGED; no census row, request, golden, snapshot or picture moved. NOT BUILT: commit 2b, THE SWITCH (the
+    one field on the section's line, the three boxes out, the folds driven by the text, the count words, the census
+    rows of point (7), the request walks); commit 3, the field held in view; every picture. WHY IT STOPPED: its
+    context would not carry 2b whole; its RESUME PLAN is in the lane's STATE ("## SITE-PAGE CREATE L").
+  - 3. FOUR NOTES OF L'S, RULED FOR ITS SUCCESSOR. (i) THE CENSUS WALK TYPES A TEXT INTO EVERY TEXT FIELD: today's
+    expectation holds three typed acts in each tier, each with an empty request; with one field they become one. THAT
+    IS A ROW OF POINT (7): re-made by the census's own tool, never by hand, old beside new in STATE. (ii) THE COUNT
+    WORDS SIT INSIDE THE FOLD'S BUTTON, so while a text stands a screen reader hears each fold's count as part of the
+    fold's name. ACCEPTED: a person who cannot see the count hears it; with no text the name is today's, word for
+    word. It goes to the owner with the pictures as his to strike. (iii) A RED THAT IS NOT THE LANE'S: `proseNumerics`
+    is red at the lane's base and at its tip with identical rows, every one in the join's files. The joiner's, listed
+    here, cured by no page lane. (iv) THE SOVEREIGNTY WALKER'S COUNT OF THE ESTATE moved by one (a new test file). It
+    belongs to the joiner's list for the owner's signing at the final tree; nothing is re-recorded. AND A LESSON OF
+    THE CHAIR'S OWN: on this lane a fresh seat has carried one commit a sitting under the context line the chair gave
+    it (K: the measure and the fold's form; L: 2a). 2b is five product files, a stylesheet, the census and its arms,
+    and two long request walks: ITS BUILDER IS GIVEN A LARGER CONTEXT LINE FOR THAT ONE COMMIT, or it will stop before
+    it as its predecessors did.
+  - 4. THE SERVER VEIL'S READER IS LEFT TO FINISH ITS LAST RUN: the chair's call, told to the owner as his to veto. It
+    is the one seat still running, it waits on a run already most of the way to its end, and stopping it would throw
+    that run away for a successor to make again from nothing. If the window reads the line before it closes, it is
+    stopped by interrupt with its STATE whole.
+  - 5. OWED, NOT SEATED, IN THE ORDER TO SEAT when the owner moves the line or the window resets: SITE-PAGE CREATE M
+    (the search's switch, commit 2b ONLY, from L's and K's resume plans, with the rulings of T-64 point 4 and of point
+    3 above); then the field held in view and the pictures; SITE-PAGE SIGNIN 12; SITE-GROUND 14; then T-63 point 11's
+    order. Every other lane's tip stands as T-63 point 10 lists it. The eight questions of item 32 are open and none
+    was asked again.
