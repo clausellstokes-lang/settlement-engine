@@ -4747,3 +4747,69 @@ otherwise.
     nearest, or their hosts allowed in the environment's network settings; then stills at one width, side by side
     (already listed as his to ask for). The owner's own documents on master (813e14228b) name few other products and
     hold no list of rivals. T-70 landed at d520f5528d (21:38 UTC on 2026-12-09, the remote tip read by name).
+- **T-72 THE OWNER ASKS FOR EVERY PICTURE OF THE NEW LOOK IN ITS NEWEST STATE; GIVEN TO HIM AS THREE BOOKS, THREE
+  ARCHIVES AND AN INDEX (239 PICTURES IN 19 GROUPS, AND 26 WHOLE-PAGE RENDERS OF THE DOSSIER'S SAMPLES); NOTHING
+  SEATED, NOTHING BUILT (written 22:15 UTC on 2026-12-09).**
+  - 1. HIS TYPED WORD, after T-71: "can you give me all of the pcitures (post sweep) that you have built out in ther
+    current (finalish) state?". READ AS: every picture of the redesigned pages, each page in its newest pictured
+    state, as files. GIVEN IN CHAT at 22:14 UTC on 2026-12-09: three books to read (the public pages, 50 pages;
+    Create, the sign-in family, the shared controls, the paper and the phone fixes, 49 pages; the dossier's new look,
+    27 pages), the same pictures at full size in three archives, and an index that says of each group what its
+    pictures are, where they stand and what they do not show. The files are his and are on no branch; the pictures
+    themselves stand in the lanes' histories at the commits of point 2. NOT a uniform re-shoot: no tree holds the
+    whole site, so each page is as its own lane pictured it.
+  - 2. THE GROUPS, each with its count, its lane at the tip read, and the commits that hold its pictures: (01) The
+    landing, 8: lane/site-page-landing-2026-12-08 @ ce99304408, pictures at abb236f2a, 2026-12-08 22:20 UTC (4);
+    fbf3e2eca, 2026-12-08 22:48 UTC (2); 566c343bb, 2026-12-09 01:57 UTC (2); (02) Create: the first screen, 7:
+    lane/site-page-create-first-2026-12-08 @ f6b938f884, pictures at d75113b90, 2026-12-09 03:29 UTC (5); bd8fd9bd8,
+    2026-12-09 01:01 UTC (2); (03) Create: the form, Designer mode and the search, 10:
+    lane/site-page-create-2026-12-08 @ 8b28637c92, pictures at 0d15d8dc3, 2026-12-09 04:28 UTC (2); 303794cb9,
+    2026-12-09 04:08 UTC (4); a6addaa3d, 2026-12-09 04:44 UTC (1); 8b28637c9, 2026-12-09 06:48 UTC (3); (04) Sign in,
+    create account, forgot password: the pop-up, then the mail-link pages, 25: lane/site-page-signin-2026-12-08 @
+    14ce9f7cb0, pictures at 5b3925256, 2026-12-09 04:08 UTC (3); 6d83678ac, 2026-12-09 03:19 UTC (4); 44e2b7e9f,
+    2026-12-09 03:25 UTC (4); aae499cb7, 2026-12-09 01:57 UTC (14); (04b) Sign in, create account and forgot password
+    AS PAGES: the earlier set, before the pop-up became the one container, 14: lane/site-page-signin-2026-12-08 @
+    14ce9f7cb0, pictures at 6d83678ac, 2026-12-09 03:19 UTC (2); aae499cb7, 2026-12-09 01:57 UTC (12); (05) Pricing,
+    16: lane/site-page-pricing-2026-12-08 @ 8e7e6dc1f4, pictures at 064ef88c3, 2026-12-09 02:03 UTC (16); (06) The
+    Gallery, 10: lane/site-page-gallery-2026-12-08 @ ebcc1c7f68, pictures at 824d5e3f3, 2026-12-08 21:29 UTC (10);
+    (07) The Compendium: the front, the Institutions page, an entry page, 13: lane/site-page-compendium-2026-12-08 @
+    ba595b3e2b, pictures at e5e46c4e3, 2026-12-09 00:13 UTC (13); (07b) The Compendium's nine other sections and two
+    entries: NOT yet rebuilt, 22: lane/site-page-compendium-2026-12-08 @ ba595b3e2b, pictures at e5e46c4e3, 2026-12-09
+    00:13 UTC (22); (08) About, 4: lane/site-page-about-2026-12-08 @ 460a7560f8, pictures at 161593efc, 2026-12-08
+    20:21 UTC (4); (09) The Guide, 10: lane/site-page-guide-2026-12-08 @ 6992d475b0, pictures at 5166b9e90, 2026-12-08
+    21:00 UTC (10); (10) The Roadmap, 4: lane/site-page-about-2026-12-08 @ 460a7560f8, pictures at 4bacfec21,
+    2026-12-08 20:42 UTC (4); (11) The First Hundred, 4: lane/site-page-founders-2026-12-08 @ 84055aa23a, pictures at
+    5305a6d48, 2026-12-08 20:39 UTC (4); (12) The Founders' Hall, 7: lane/site-page-founders-2026-12-08 @ 84055aa23a,
+    pictures at 81236896b, 2026-12-08 21:32 UTC (7); (13) Terms, Privacy and Refunds, 10: lane/site-ground-2026-12-08;
+    pictures at 5455f30c5, 2026-12-08 19:39 UTC (Privacy, Refunds) and 5d1182b00, 2026-12-08 20:11 UTC (Terms); (14)
+    The shared controls: tabs, switch, badges, notices, help mark, 28: lane/shared-controls-2026-12-08 @ 73caa37fc9,
+    pictures at 38765e865, 2026-12-09 03:50 UTC (6); 8d10505171, 2026-12-09 04:40 UTC (4); ef59df8e5, 2026-12-09 02:25
+    UTC (5); 14ef686986, 2026-12-09 01:21 UTC (6); 8abbf51f6e, 2026-12-09 01:44 UTC (4); a6ea45428, 2026-12-09 00:21
+    UTC (3); (15) The paper under the pages, 14: lane/site-ground-2026-12-08 @ e324574a81, pictures at 495f0563b,
+    2026-12-09 04:54 UTC (4); 7ff8bfad7, 2026-12-09 04:06 UTC (1); a7189f5ba, 2026-12-09 02:46 UTC (2); be0932f43,
+    2026-12-09 04:25 UTC (7); (16) Phone fixes: the chat send button and the Surveyor tab, 7:
+    lane/site-defects-e-2026-12-08 @ 202d9709b9, pictures at 202d9709b, 2026-12-09 03:55 UTC (7); (17) The dossier's
+    new look: sample pages, not live tabs, 26: lane/dossier-look-f2-2026-12-05 @ a4d91908b3; rendered 2026-12-09 from
+    that tip. The dossier's 13 sample pages were rendered by the chair on 2026-12-09 at 1440 and 390 with the site's
+    own typefaces (the top two screens of each in the book, the whole pages in the archive).
+  - 3. WHAT THE GATHERING FOUND, for the next chair. (a) THE SIGN-IN FAMILY: its per-state set (27 pictures,
+    aae499cb7, 01:57 UTC) is OLDER than the pop-up's pictures (03:19 to 04:08 UTC) and shows sign in, create account
+    and forgot password as PAGES; since the owner's pick of the pop-up as the one container those are superseded as a
+    container and were given apart, marked earlier. The three steps built after 04:08 UTC (81488d97a the pop-up
+    bounded at every width; 59e194e39 two more full-width buttons; 837cacfaa the pop-up takes its state and its
+    heading follows it) have NO picture, and forgot password inside the pop-up has none: THE NEXT SIGN-IN SEAT OWES
+    THE POP-UP PICTURED IN EVERY STATE. (b) THE COMPENDIUM: its newest pictures (e5e46c4e3, 22 files) show the NINE
+    SECTIONS NOT YET REBUILT and two entries, today beside the lane; they stand on the frame and their bodies are owed
+    (T-68 point 5); given apart, marked NOT the final look. That lane took its 60 pictures out of its tree at
+    b5e5e962e before its join; all 60 stand at e5e46c4e3. (c) A PICTURE FROM ONE LANE SHOWS TODAY'S LOOK FOR ALL THAT
+    LANE DID NOT REBUILD: the phone-fix pictures show today's two Create options, and the shared controls and the
+    pop-up sit over pages their lane did not rebuild; told to him. (d) NO NEW-LOOK-ONLY STILL EXISTS of the landing,
+    the Gallery, Create's first screen with the one control, the Guide on a phone or the legal pages on a phone: those
+    are side-by-sides, the newest pane on the right. (e) NOT GIVEN, and said so: today's look alone, measurement
+    pictures, the withdrawn tan paper, iterations a later picture replaced, and one picture of a short window cutting
+    the pop-up (a fault since cured at 81488d97a). No picture exists of the Library, the DM Screen, the Account page,
+    the map or the Realm pages: no rebuilt lane. (f) OWED WITH THE JOINED WALK (T-68 point 5, last): ONE UNIFORM SET
+    shot from the joined tree, every page at the same sizes, for him.
+  - 4. THE STOP LINE STANDS; nothing is seated. The account's usage window was read again at 21:58 UTC on 2026-12-09
+    and stands nearer its end than at the stop (the figure is in no pushed file). T-71 landed at 6420e06bb0 (21:41 UTC
+    on 2026-12-09, the remote tip read by name); master is 813e14228b.

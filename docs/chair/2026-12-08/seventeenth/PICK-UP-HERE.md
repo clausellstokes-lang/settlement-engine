@@ -397,6 +397,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | closed in T-70 | no seat; nothing built |
 | THE HAND-MADE FEEL BESIDE PEERS AND RIVALS (T-71) | the chair's opinion from memory, no other product's page seen and none named here: rivals' sites about 1 to 4, the nearest tools 4 to 5, this site about 7 after the full sweep, the hobby's illustrated books 8 to 9; the one place a rival shows more handwork is a drawn map as output, and the map is tabled |
 | closed in T-71 | no seat; nothing built |
+| THE NEW LOOK IN PICTURES, GIVEN TO THE OWNER (T-72) | 239 pictures in 19 groups and 26 whole-page renders of the dossier's samples, as three books, three archives and an index, on no branch; each page in its newest pictured state from its own lane; side-by-sides where no new-look-only still exists; the nine Compendium sections given apart as not final; the sign-in family's last three steps and the search's held field not pictured; a uniform set from the joined tree is owed with the joined walk |
+| closed in T-72 | no seat; nothing built |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -863,6 +865,11 @@ the owner's deploy order.
 40. SINCE T-70 (T-71). HIS TYPED WORD on 2026-12-09: "what about compared to our peers and rivals?". ANSWERED IN CHAT
    from the chair's memory, no ruling: T-71 point 1. HIS TO ASK FOR, as before: a side-by-side from his own
    screenshots or with the rivals' hosts allowed. ASKED: nothing new; the eight of item 32 stand.
+
+41. SINCE T-71 (T-72). HIS TYPED WORD on 2026-12-09: "can you give me all of the pcitures (post sweep) that you have
+   built out in ther current (finalish) state?". GIVEN IN CHAT as three books, three archives and an index: T-72
+   points 1 and 2. OWED TO HIM WITH THE JOINED WALK: one uniform set shot from the joined tree. OWED BY THE NEXT
+   SIGN-IN SEAT: the pop-up pictured in every state. ASKED: nothing new; the eight of item 32 stand.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
