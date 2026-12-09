@@ -23,3 +23,14 @@ part moved: Today on the left, Rebuilt on the right. Every row is yours to veto 
   settlement's page, which the set does not reach), so `every-variant` mounts every variant of the product's own three
   parts on the paper and on a card by a scratch harness, not product, at 1440 and 390. Today 8abbf51f6e, Rebuilt
   afecf2deae. Wave 8.
+- `u6-*` (SHARED CONTROLS 6, 2026-12-09): THE SEGMENTED CONTROL AND THE PHONE'S TABS, one drawing each (unit 6, proposal
+  item 8). Today d2e2fa2e93, Rebuilt 5053d7f3ff, cut from the proof's own full pages (`tools/pair.py`). The switch
+  loses its rounded pill, its card and its shadow: a square hairline box, the words 14 px, the chosen one darkest and
+  heaviest with a dark line under it. The phone's tabs lose their pale band and the lit tab's card, gold words and gold
+  line: the same darkest ink, weight and dark line; the launch and crisis tabs keep their own faces. Pages:
+  `segmented-gallery` (1440, 390), `segmented-create-mode` (Create's Basic / Advanced, 1440, 390), `segmented-screen`
+  (the DM screen, 1440, 390), `tabs-account` and `tabs-account-scrolled` (390), and THE DOSSIER (the owner's to see
+  before the lane joins): `tabs-dossier-create-made`, `tabs-dossier-public-frame` (390; at 1440 the dossier draws its
+  own desk strip, unchanged). `segmented-every-state` and `tabs-every-state`: each control at rest and under keyboard
+  focus, Today beside Rebuilt, from the proof's run (neither part has a disabled state). No page of the set shows the
+  switch on the Realm. Wave 8.
