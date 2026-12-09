@@ -54,6 +54,65 @@ THE GATES AT THE BASE (by name, `sh scripts/gate-tail.sh npx vitest run <file>`)
 generateWizard.smoke 1 of 1, wizard.smoke 2 of 2, wizardEmptyState.proofPair 2 of 2, wizardEmptyStateReplay 1 of 1,
 refusalSaysItOnce 11 of 11, publicChromeFloor.census 12 of 12, phoneChromeFloor.census 8 of 9 (the /create row above).
 
+### UNIT 1, THE BUILD (one control; `src/components/generate/WizardEmptyState.jsx` only)
+
+THE CHANGE. The first screen's mode section no longer mounts `ModeSelector`: a heading, ONE line under it, and ONE
+control, the product's `Button` in its plain face (`variant="secondary" size="lg"`, `minHeight: 44`), whose act is
+`setWizardMode('basic')`, the old "Basic" button's act to the character. Not a raw `<button class="sg-btn
+sg-btn--plain">` as the two were: the lint (`jsx-hygiene/no-raw-button`) bars a new raw button (the two old ones were
+raw under the burn-down baseline), so the control is drawn as this screen's other plain action, the note's "Restore",
+is. The screen's one gold action stays "Forge a town". `ModeSelector.jsx` is UNCHANGED (its other caller,
+`GenerateWizard.jsx:655`, under a made town, keeps the two modes); its `generate.mode-cards` entry stays. The words, as
+the prompt wrote them: heading "For full control, build it by hand.", the line "Starts in Basic: character and
+foundations. Switch to Advanced on the form for every dial.", the button "Open the form".
+
+THE ARMS (`tests/components/createFirstOneControl.test.jsx`, NEW; a real store where it matters: the config slice's own
+`setWizardMode`/`setWizardStep`, a live `createAuthSlice` for the gate, the real `generateSettlementAction` with the
+engine stubbed at `lib/generationClient.js` and the request captured; tiers `free` and `premium`; the choices fixed at
+DEFAULT_CONFIG with `settType: 'village'`, `customName: 'Fixedham'`):
+(i) a member's first screen: between "Forge a town" and the first "Visit <name>" exactly `['Open the form']`; no
+button named "Basic" or "Advanced"; the control is the product's Button in the plain face (its `--sf-btn-bg` that of a
+`secondary` Button), no `aria-pressed`, and the gold actions are exactly `['Forge a town']`; the heading and the line
+printed. A visitor: no "Open the form".
+(ii) the press: the store's data after equals the data before with `wizardMode: 'basic', wizardStep: 0` and nothing
+else; the form drawn (`layered-configuration-panel`), its switch "Generation mode" with exactly "Basic" pressed; the
+request reaches the engine with the fixed choices.
+(iii) from that form the switch's "Advanced": the store's data equals before with `wizardMode: 'advanced', wizardStep:
+0` and nothing else; the form drawn with exactly "Advanced" pressed; the request reaches the engine.
+
+RED AT THE BASE (51b98ff90 product, the new file only): 6 failed, 1 passed (the visitor's arm, true at the base too):
+(i) "expected [ 'Basic', 'Advanced' ] to deeply equal [ 'Open the form' ]"; (ii) "the first screen draws "Open the
+form"" (undefined); (iii) "Unable to fire a "click" event". GREEN AT THE TIP: 7 of 7.
+
+"EXACTLY", BY EXECUTION ACROSS THE TWO TREES. With `CF6_BASE=1` the same file takes the base's path ((ii) the first
+screen's "Basic", (iii) its "Advanced") and holds the same expectations: at the base 5 passed, (i) 2 red as it must
+be. With `CF6_DUMP=<file>` each arm of (ii) and (iii) writes what it observed: the store's whole data after the press,
+the form (the panel, the switch's chosen mode, the intro's words, every control's name in order) and the request
+handed to the engine (less `requestId` and `payload.seed`, which are a counter and a fresh roll on every press, the
+same at the base). THE BASE'S FILE (the old "Basic", the old "Advanced", free and paid, 21116 bytes) AND THE TIP'S FILE
+(the one control, then the switch) ARE BYTE-EQUAL (`cmp`: no difference). So the one control makes the "Basic"
+button's store, form and request exactly, and the switch's "Advanced" the "Advanced" button's, free and paid.
+
+THE PLANTS (each in the product, restored byte for byte, `cmp` and `git diff` clean after): a second plain button
+"Advanced" beside the control: (i) red, free and paid, only (i); the control's act `setWizardMode('advanced')`: (ii)
+red, free and paid, only (ii); ChangeModeBar's switch sending 'basic' for 'advanced' (not this lane's file; a plant
+only): (iii) red, free and paid, only (iii).
+
+THE GATES AT THE TIP (by name, `sh scripts/gate-tail.sh`): createFirstOneControl 7 of 7; createFirstScreen.guards
+28 of 28; generateWizard.smoke 1 of 1; wizard.smoke 2 of 2; wizardEmptyState.proofPair 2 of 2;
+wizardEmptyStateReplay 1 of 1; refusalSaysItOnce 11 of 11; publicChromeFloor.census 12 of 12 (its rows for
+WizardEmptyState and ModeSelector equal: 0, 0, 0); phoneChromeFloor.census 8 of 9, the /create row EXACTLY as at the
+base (`floored 624 -> 622`, `ruled 5 -> 4`; `files`, `bare`, `roots` equal; nothing new moved; re-recorded by none);
+presumedThings.walker 43 of 43, r3cRekeyedLinesTrue 3 of 3, wordsBuildC.pins 169 of 169 (the readers of the register
+that names WizardEmptyState.jsx); boundBookSubstrate 10 of 10; copyCorruption 6 of 6; eslint on the six files clean.
+THE NEW FILE'S WALKERS: `negativeAssertionAnchor.walker` 9 of 9 without the file (seat 5's record) and 9 of 9 with
+it (a first draft held one bare `not.toContain` at its line 205, red at 8 of 9; the line was struck, not anchored);
+`sovereigntyLightingContract.walker -t "EACH-FAMILY PARK DEBT"` 1 passed 33 skipped with it, as seat 5 recorded
+without it. No census row of another control, no golden, no snapshot, no stored picture moved; who sees the control
+is as before (a member; a visitor never; at the cap as before, a visitor's state).
+
+MODESELECTOR KEEPS A CALLER: `GenerateWizard.jsx:655` ("Or start a new settlement", under a made town). Nothing deleted.
+
 ## SITE-PAGE CREATE FIRST 5
 
 `git rev-parse HEAD` at the start: ade106e53c2c62b3410d80ed32d066b1ceca7d36 (the lane's tip; the container's checkout stood
@@ -756,6 +815,12 @@ guarantee is its title; where the title is unchanged, the line that changed is q
 | `tests/lint/refusalNoticeCoverage.walker.test.js`, `refusalSurfacesIn` (read by arms 3, 3a, 3c, 6a) (seat 5) | a component enters when its code matches the literal `useSampleFork(` | a component enters when it calls, under any local name, what it imports from the module `src/hooks/useSampleFork.js` (`callsSampleFork`) |
 | the same file, "6a. no store-fed mount goes unattributed without a named reason" (title unchanged; seat 5) | a component calling `useSampleFork(` is judged with the hook's code joined to its own | `unattributedIn`: the hook's code is judged with a component only when the component's own code neither reads `lastRefusal` nor binds `.generateSettlement`; otherwise its own code alone |
 | the same file, "6c. GUARD-THE-GUARD: a hook caller is found by the module it imports, and the hook clears only the refusal it returns", ADDED (seat 5) | (none) | planted sources, every form named in unit 2 |
+| `tests/components/createFirstScreen.guards.test.jsx`, "a member: the six stations, "Forge a town", the two modes and the three "Visit <name>"" (seat 6) | title as quoted; `expect(names).toHaveLength(12);` and `expect(names.slice(7, 9).map((n) => n.split(/(?<=[a-z])(?=[A-Z])/)[0])).toEqual(['Basic', 'Advanced']);` | "a member: the six stations, "Forge a town", the one "Open the form" and the three "Visit <name>""; `expect(names).toHaveLength(11);` and `expect(names.slice(7, 8)).toEqual(['Open the form']);` (the Visits from index 8) |
+| the same file, "${tier}: the strip on the first screen is the new cards, and every word of it is on the paper" (title unchanged; seat 6) | `if (who === MEMBER) must.push('For full control, pick a mode below.', 'Basic', 'Advanced');` | `if (who === MEMBER) must.push('For full control, build it by hand.', 'Starts in Basic: character and foundations. Switch to Advanced on the form for every dial.', 'Open the form');` |
+| `tests/ui/generateWizard.smoke.test.jsx`, "mounts without throwing and renders the mode selector" (seat 6) | title as quoted; `expect(await screen.findByText('Basic')).toBeTruthy(); expect(await screen.findByText('Advanced')).toBeTruthy();` | "mounts without throwing and renders the way to the form"; `expect(await screen.findByRole('button', { name: 'Open the form' })).toBeTruthy();` |
+| `tests/ui/wizard.smoke.test.jsx`, "mounts without throwing and renders the mode selector" (seat 6) | the same as the row above | the same as the row above |
+| `tests/ui/wizardEmptyState.proofPair.test.jsx`, "the signed-in landing merges both cards into ONE, split by a gold divider (order 15)" (title unchanged; seat 6) | `expect(within(card).getByText('For full control, pick a mode below.')).toBeTruthy();` | `expect(within(card).getByText('For full control, build it by hand.')).toBeTruthy();` |
+| `tests/components/createFirstOneControl.test.jsx`, NEW (seat 6) | (none) | "(i) a member's first screen holds one control in the old picker's place": "${who}: "Open the form" stands alone between "Forge a town" and the sample towns; no "Basic", no "Advanced"" (free, paid); "a visitor: no "Open the form" (who sees the control is as before)". "(ii) the press makes what "Basic" made: the store, the form, the request": "${who}: the store gains only wizardMode 'basic' (step 0), the form opens on Basic, the request is the choices'". "(iii) the form's "Advanced" makes what the first screen's "Advanced" made": "${who}: the store gains only wizardMode 'advanced' (step 0), the form is the Advanced form" |
 
 ## RESUME PLAN (seat 3's; from this file alone)
 
@@ -918,3 +983,15 @@ built a sentence for it.
 
 THE LANDING still mounts the old strip (`FoundingWorlds.jsx`, its markup unchanged) and is equal to the pixel at 1440
 and at 390. Every page that is not Create's first screen is equal to the pixel (130 of 150 page-widths).
+
+THE ONE CONTROL (seat 6; the owner's word of 2026-12-09: "we are replacing the two options of basic and advance to one
+option since we now have a toggle option on the actual page"):
+
+| Wave | Where | Today | Rebuilt |
+|---|---|---|---|
+| the owner's word | A member's first screen, under the forge | two buttons, "Basic" (its line "Character + foundations. The rest is rolled.") and "Advanced" (its line "Every dial: institutions, services, trade.") | ONE button, "Open the form", which opens the form in Basic; both buttons and both lines are GONE from this screen (the two buttons are still shown under a made town, "Or start a new settlement", unchanged) |
+| 1, words | The heading over it | "For full control, pick a mode below." | "For full control, build it by hand." |
+| 1, words | One line under the heading (new) | (none; each button had its own line, above) | "Starts in Basic: character and foundations. Switch to Advanced on the form for every dial." |
+| the owner's word | Reaching Advanced | one press on the first screen ("Advanced") | two presses: "Open the form", then "Advanced" on the form's own Basic / Advanced switch (one more press per visit); what it opens is the same form, to the control |
+| (unchanged) | Remembering the mode | not remembered between visits: every load starts at the first screen with no mode (`src/store/index.js:164-168`) | the same: not remembered, and nothing new is stored |
+| (unchanged) | Who sees it | a member (free or paid); never a visitor | the same |

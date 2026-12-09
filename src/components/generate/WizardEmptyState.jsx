@@ -2,8 +2,9 @@
  * WizardEmptyState.jsx — Create landing (no mode picked, no settlement).
  *
  * The empty state: HomeHero for anonymous visitors, the "Create a settlement"
- * PageHeader for signed-in, and the Basic/Advanced mode picker (gated to signed-in)
- * rendered as ONE quiet parchment card. Presentational — every value and handler
+ * PageHeader for signed-in, and the one way to the form (gated to signed-in; it opens
+ * the form in Basic, the form's own switch chooses the mode) rendered as ONE quiet
+ * parchment card. Presentational: every value and handler
  * arrives via props; state stays in the parent. Restores master's base-of-record
  * composition (LANDING_MAX frame, PageHeader, quiet ModeSelector).
  *
@@ -17,10 +18,10 @@
  * Instant World premium card was earlier unmounted the same way (C1r-d).
  */
 
-import { BORDER, CARD, GOLD, INK, sans, serif_, SP, FS, LANDING_MAX } from '../theme.js';
+import { BORDER, CARD, GOLD, INK, MUTED, sans, serif_, SP, FS, LANDING_MAX } from '../theme.js';
 import HomeHero from '../HomeHero.jsx';
-import { ModeSelector } from './ModeSelector.jsx';
 import PageHeader from '../primitives/PageHeader.jsx';
+import Button from '../primitives/Button.jsx';
 
 export function WizardEmptyState({
   showHomeHero,
@@ -38,16 +39,27 @@ export function WizardEmptyState({
   // mode picker's content sits below the divider — both keep every behavior.
   const merged = showHomeHero && showModePicker;
 
-  // The mode-picker content (heading + one-liner + the Basic/Advanced selector),
-  // rendered inside the merged card below the gold divider.
+  // The way to the form (heading + one line + ONE control), rendered inside the merged card below the gold divider.
+  // THE OWNER'S WORD (2026-12-09, SITE-PAGE CREATE FIRST 6): "we are replacing the two options of basic and advance to
+  // one option since we now have a toggle option on the actual page". The two mode buttons (ModeSelector, which keeps
+  // its other caller under a made town) leave this screen: ONE plain button opens the form in Basic, exactly the old
+  // "Basic" button's act (`setWizardMode('basic')`); the form's own Basic | Advanced switch (ChangeModeBar) is the
+  // only place a mode is chosen. The control is the product's Button in its plain face (`secondary`, as the note's
+  // "Restore" on this screen; a new raw button is barred by the lint): the screen's one gold action stays the forge.
+  // @enforced-by tests/components/createFirstOneControl.test.jsx
   const modeSection = (
     <>
       <h2 style={{ margin: 0, fontFamily: serif_, fontWeight: 600, fontSize: FS.xl, color: INK, lineHeight: 1.2 }}>
-        For full control, pick a mode below.
+        For full control, build it by hand.
       </h2>
-      {/* No mode is selected on this landing, so no card is active — ModeSelector
-          reads `mode` as undefined. On the paper the two modes are two plain buttons. */}
-      <ModeSelector mode={undefined} onModeChange={setWizardMode} plain={onPaper} />
+      <p style={{ margin: `${SP.xs}px 0 0`, fontSize: FS.sm, color: onPaper ? 'var(--oc-ink-secondary)' : MUTED }}>
+        Starts in Basic: character and foundations. Switch to Advanced on the form for every dial.
+      </p>
+      <div style={{ display: 'flex', justifyContent: 'center', padding: `${SP.sm}px 0` }}>
+        <Button variant="secondary" size="lg" onClick={() => setWizardMode('basic')} style={{ minHeight: 44 }}>
+          Open the form
+        </Button>
+      </div>
     </>
   );
 

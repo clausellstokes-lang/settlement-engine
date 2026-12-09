@@ -115,15 +115,17 @@ describe('the census of the first screen\'s controls, by name', () => {
     ]);
   });
 
-  test('a member: the six stations, "Forge a town", the two modes and the three "Visit <name>"', () => {
+  test('a member: the six stations, "Forge a town", the one "Open the form" and the three "Visit <name>"', () => {
     S.state = state(MEMBER);
     const { container } = render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
     const names = controlNames(container);
-    expect(names).toHaveLength(12);
+    expect(names).toHaveLength(11);
     expect(names.slice(0, 6).map((n) => n.replace(/[\d,–+]+$/, ''))).toEqual(['Thorpe', 'Hamlet', 'Village', 'Town', 'City', 'Metropolis']);
     expect(names.slice(6, 7)).toEqual(['Forge a town']);
-    expect(names.slice(7, 9).map((n) => n.split(/(?<=[a-z])(?=[A-Z])/)[0])).toEqual(['Basic', 'Advanced']);
-    expect(names.slice(9)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`));
+    // The owner's word of 2026-12-09 (SITE-PAGE CREATE FIRST 6): the two modes are one control that opens the form
+    // in Basic; the form's own switch chooses the mode (tests/components/createFirstOneControl.test.jsx).
+    expect(names.slice(7, 8)).toEqual(['Open the form']);
+    expect(names.slice(8)).toEqual(SAMPLE_SETTLEMENTS.map((s) => `Visit ${s.name}`));
   });
 });
 
@@ -296,7 +298,7 @@ describe('the first screen stands on the paper: one root of the grammar, and no 
       const { visited, boxes } = boxesOverWords(root);
       const must = ['A save was interrupted', 'Restore', 'Discard', 'Forge a town', 'Founding Worlds',
         ...SAMPLE_SETTLEMENTS.flatMap((s) => [s.name, s.teaser, ...s.tags, `Visit ${s.name}`])];
-      if (who === MEMBER) must.push('For full control, pick a mode below.', 'Basic', 'Advanced');
+      if (who === MEMBER) must.push('For full control, build it by hand.', 'Starts in Basic: character and foundations. Switch to Advanced on the form for every dial.', 'Open the form');
       for (const word of must) expect(visited, `the walk never reached "${word}"`).toContain(word);
       expect(visited.some((t) => t.startsWith('Fork one of these curated settlements'))).toBe(true);
       // anchored: the lines above prove the walk reached the strip, the hero and the note.

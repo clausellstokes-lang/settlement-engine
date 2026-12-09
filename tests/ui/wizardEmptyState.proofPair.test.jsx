@@ -82,7 +82,7 @@ describe('WizardEmptyState — Create-page demotion', () => {
     const card = container.querySelector('section[aria-label="Forge a settlement"]');
     expect(card).toBeTruthy();
     expect(within(card).getByTestId('home-hero')).toBeTruthy();
-    expect(within(card).getByText('For full control, pick a mode below.')).toBeTruthy();
+    expect(within(card).getByText('For full control, build it by hand.')).toBeTruthy();
     // A divider sits between the two sections…
     expect(card.querySelector('hr')).toBeTruthy();
     // …and the old SEPARATE mode-picker card is gone.

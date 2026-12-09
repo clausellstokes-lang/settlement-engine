@@ -94,7 +94,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 describe('GenerateWizard — decomposition smoke', () => {
-  test('mounts without throwing and renders the mode selector', async () => {
+  test('mounts without throwing and renders the way to the form', async () => {
     const GenerateWizard = (await import('../../src/components/GenerateWizard.jsx')).default;
     const { container } = render(
       <GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />
@@ -104,10 +104,11 @@ describe('GenerateWizard — decomposition smoke', () => {
     expect(document.body).toBeTruthy();
     expect(container.firstChild).not.toBeNull();
 
-    // The empty-state (signed-in) branch renders the extracted ModeSelector.
-    // Pinning its stable card labels means a broken extraction (e.g. a wrong
-    // relative import in generate/ModeSelector.jsx) surfaces here.
-    expect(await screen.findByText('Basic')).toBeTruthy();
-    expect(await screen.findByText('Advanced')).toBeTruthy();
+    // The empty-state (signed-in) branch renders WizardEmptyState. Pinning its
+    // one control means a broken extraction (e.g. a wrong relative import in
+    // generate/WizardEmptyState.jsx) surfaces here.
+    // The first screen's one way to the form (SITE-PAGE CREATE FIRST 6, the owner's word of 2026-12-09: the two
+    // mode buttons became one; the form's own switch chooses Basic or Advanced).
+    expect(await screen.findByRole('button', { name: 'Open the form' })).toBeTruthy();
   });
 });
