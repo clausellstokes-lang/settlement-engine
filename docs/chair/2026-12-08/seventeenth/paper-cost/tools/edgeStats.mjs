@@ -8,6 +8,8 @@
 //          BITES the depth of the bites and lumps = p95 - p5 of HALF;
 //   OUTER  where the alpha first reaches 0.02 (how far out the fade reaches): mean and min;
 //   INNER  where the opaque middle begins (the alpha at 0.98 or more from there inward): mean and max;
+//   SOFT   how soft the edge is where it stands: from where the alpha first reaches 0.1 to where it first reaches 0.9,
+//          the mean over the lines (the band's own ramp and the noise's slope together);
 //   LUMP   the mean length along the side between crossings of HALF's mean (half a wave: the size of a lump or a bite).
 // Lines whose band lies outside the picture are skipped (a phone's side bands lie beyond the screen). Measure only.
 import { createRequire } from 'node:module';
@@ -34,21 +36,21 @@ const SIDES = {
 };
 const out = {};
 for (const k of only) {
-  const s = SIDES[k]; const half = [], outer = [], inner = [];
+  const s = SIDES[k]; const half = [], outer = [], inner = [], soft = [];
   for (let t = Math.max(0, Math.round(s.from)); t < Math.round(s.to); t++) {
     const span = s.band + 40; const v = [];
     let ok = true; for (let d = 0; d < span; d++) { const a = s.at(t, d); if (a === null) { ok = false; break; } v.push(a); }
     if (!ok) continue;
     const first = (th) => { const i = v.findIndex((a) => a >= th); return i < 0 ? span : i; };
     let last = -1; for (let d = 0; d < span; d++) if (v[d] < 0.98) last = d;
-    half.push(first(0.5)); outer.push(first(0.02)); inner.push(last + 1);
+    half.push(first(0.5)); soft.push(first(0.9) - first(0.1)); outer.push(first(0.02)); inner.push(last + 1);
   }
   if (!half.length) { out[k] = { lines: 0 }; continue; }
   const m = mean(half); let cross = 0; for (let i = 1; i < half.length; i++) if ((half[i - 1] - m) * (half[i] - m) < 0) cross++;
   out[k] = { lines: half.length, band: s.band,
     HALF: { mean: r1(m), sd: r1(sd(half)), p5: pct(half, 0.05), p95: pct(half, 0.95), min: Math.min(...half), max: Math.max(...half) },
     BITES: pct(half, 0.95) - pct(half, 0.05),
-    OUTER: { mean: r1(mean(outer)), min: Math.min(...outer) }, INNER: { mean: r1(mean(inner)), max: Math.max(...inner) },
+    SOFT: r1(mean(soft)), OUTER: { mean: r1(mean(outer)), min: Math.min(...outer) }, INNER: { mean: r1(mean(inner)), max: Math.max(...inner) },
     LUMP: cross ? r1(half.length / cross) : null };
 }
 console.log(JSON.stringify({ file: file.split('/').pop(), box: { w: B.w, h: B.h, dl: B.dl, dr: B.dr, dt: B.dt, db: B.db }, ...out }));

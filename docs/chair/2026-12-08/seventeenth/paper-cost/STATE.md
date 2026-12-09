@@ -248,3 +248,84 @@ also at the base: the cost is the Oklab gradient over the painting, repainted ea
 srgb` changes no pixel (to be shown by picture in unit D). THE LAYER HINT STAYS: without it the paper's filter re-runs every
 frame (174 ms a frame). Beyond the guarantee: the painting and the veil on one fixed layer of their own drops the steady scroll
 to 1.3 ms a frame (a structural change, measured once, kept for unit D).
+
+### UNIT B: THE LOOK OF C2' (2026-12-09 03:20 to 03:45 UTC)
+
+HOW. /terms built from this tree (`vite build --mode e2e` in a scratch worktree of HEAD, `/home/user/scratch/build-terms`), served
+by `tools/serve.mjs`. `tools/maskDiff.mjs --shots` (the paper alone at rest, black on white, 1 device pixel; it reproduces PAPER
+COST 1's figures exactly: c2p differs from today in 1196446 / 59041 pixels) and the new `tools/edgeStats.mjs` on each picture,
+side by side band (the corners left out), measured from the box's outer edge inward: HALF where the alpha first reaches 0.5;
+BITES its 5th to 95th percentile spread; OUTER where it first reaches 0.02; INNER where the opaque middle begins (0.98 on);
+SOFT from 0.1 to 0.9 on a line; LUMP the mean length along the side between crossings of HALF's mean. The whole table:
+`out2/unitB-edges.md` (raw `out2/unitB-edges.jsonl`). At 390 the side bands lie beyond the screen (only the head and foot read).
+
+THE CAUSE OF THE LOOK. C2' as planted draws the WHOLE side from one 1024 px draw of a NEW, stitched noise, repeated down the page.
+On /terms that draw has few crossings: its left side's lumps run 453 px against today's 330 (LUMP), and at the foot on the phone
+its edge stands 39 px further out (HALF 77 against today's 116, OUTER 42 against 96): the larger, softer paper the chair saw.
+By picture (a 4000 px strip of the left side, both): today's side has small lumps riding on the large ones; C2''s draw has one
+smooth wave a tile. It is the draw, not the formula (the alpha is the generator's own) and not the storage.
+
+THE TUNING (`tools/c2tmake.mjs`, plant `c2t` in `tools/plants.mjs`): C2' DRAWN FROM TODAY'S OWN NOISE. The same eight images
+and the same placing, but the noise is the generator's feTurbulence with the page's seed and frequencies, UNSTITCHED, read in
+the box's own space as today's mask reads it: the head band and the corners from today's rows 0 to dt; each side's tile from
+today's rows dt to dt + 1024, its last 256 rows turned into today's rows y - 1024 by a variance-keeping blend so the tile wraps;
+the foot band and foot corners from the rows that follow the join (dt + j). Parameters: store 4 (or 2), blend 256, period 1024.
+
+| /terms | today | C2' as planted | C2' as tuned |
+|---|---|---|---|
+| 1440, head band HALF mean (sd), SOFT | 32.4 (1.4), 52.4 | 29.8 (4.4), 47.1 | 32.5 (1.3), 52.5 |
+| 1440, head band rows 0 to 121, pixels over 8 of 255 / max | 0 | (not taken) | 7 / 11 at store 2; 100 / 19 at store 4 |
+| 1440, sides L / R HALF mean (sd) | 95.6 (31.5) / 99.5 (35.7) | 73.3 (42.3) / 117.6 (38.6) | 106.6 (38.1) / 85.9 (45.3) |
+| 1440, sides L / R SOFT, LUMP | 71.5, 330 / 72.4, 227 | 66.4, 453 / 58.8, 227 | 63.7, 453 / 64.1, 453 |
+| 1440, foot HALF mean (sd), SOFT | 96.3 (31.6), 92.3 | 93.6 (56.3), 51.5 | 112.2 (30.2), 58.1 |
+| 1440, first screen (rows 0 to 900), pixels over 8 / max | 0 | 287806 / 255 | 129813 / 229 (the sides, below) |
+| 390, first screen (rows 0 to 844), pixels over 8 / max | 0 | 15610 / 239 | 1 / 9 at store 2; 68 / 14 at store 4 |
+| 390, foot HALF mean (sd), OUTER | 116.2 (6.0), 96.1 | 77.0 (33.3), 42.1 | 77.2 (29.8), 47.8 |
+| bytes, both sets (a visitor loads one) | the SVGs in the stylesheet | 48262 (store 4) | 44696 (store 4); 124777 (store 2) |
+
+THE TOLERANCE STATED: where C2' as tuned matches, it matches within 20 of 255 at store 4 (within 11 at store 2): the PHONE'S FIRST
+SCREEN WHOLE (its sides lie beyond the screen) and the DESK'S HEAD BAND AND TOP CORNERS. Elsewhere it matches in KIND, within
+today's own spread between its sides: HALF within 15 px of today's mean of its sides, its sd 30 to 45 (today 31 to 36), SOFT 58
+to 64 (today 72 to 92: about a fifth sharper), the bites' spread 79 to 125 (today 97 to 115). THE PICTURES (store 2): `pictures-
+tuned/`, pushed alone at e32e06f8; the short paper is the same plant with the paper's height set to 560 px, both sides.
+
+WHAT CANNOT BE MATCHED, PLAINLY. (1) THE DESK'S SIDES BELOW THE HEAD: today's sides are today's noise at the box's own height;
+an image fitting any box must repeat, and `round` squeezes the tile to a whole number of repeats (on /terms 1024 to 906 px), so
+the side's lumps start at today's places and drift from them down the first screen. Today's exact sides at the desk would need
+`repeat` from the head (exact first tile) and a seam where the last tile is cut at the foot corners, or an image per page height.
+(2) THE REPEAT down a long side, every 1024 px (squeezed). (3) THE FOOT: today's foot is today's noise at the page's own height,
+known only at run time; the tuned foot is today's noise at the head's rows, the same kind, other places. (4) A SHORT BOX: under
+about 1.5 tiles between its bands the side tile is squeezed hard (the 560 px picture: one tile of 248 px a side), so its lumps are
+squatter than today's. (5) Other phone widths and other desks: the head band is exact at the box width it was drawn for (the sheet
+plus the bands at the desk; 390 plus the bands on the phone) and stretched at others.
+
+### WHAT UNITS A AND B CHANGE FOR THE PROPOSAL (findings for unit E; the proposal itself is not yet amended)
+
+(1) A SECOND PART, FROM UNIT A: THE VEIL'S GRADIENT INTERPOLATED IN SRGB. In `src/styles/siteWash.css`, the painted wrapper's
+`background-image`: `linear-gradient(in srgb, color-mix(...), color-mix(...))`, one word, the same two stops; its guarantee: the
+steady scroll on Advanced at 1440 shows no real difference from the base (unit A, sitting 2), no pixel changes (the two stops are
+one colour; to be shown by picture). A red-first case a builder can write (structural, no timing): every gradient in the sheet
+whose stops are `color-mix()` names its interpolation `in srgb`. The layer hint (`will-change: transform`) stays. C2' still
+answers the jump and the start of a pass; unit A did not measure C2' at a steady scroll. NOT YET MEASURED: whether the veil
+carries the same share on /terms, Pricing and the Guide at a steady scroll (they wear the same veil).
+(2) C2' AS TUNED replaces C2' as planted: `scripts/generate-wash-outlines.mjs` would draw TODAY'S noise in Node (the reference
+feTurbulence, unstitched, at the box's own coordinates: the sheet plus the bands at the desk, 390 plus the bands on the phone),
+the side tile wrapped by the 256-row blend, store 4: 44.7 KB both sets on /terms. The geometry and the stylesheet are C2''s.
+(3) Optional, beyond the guarantee: the painting and the veil on one fixed layer of their own (1.3 ms a frame on Advanced).
+
+NOT MEASURABLE HERE: WebKit and Firefox (the network policy refuses their downloads; PAPER COST 1's unit 2 says how a builder
+elsewhere takes them).
+
+## CLOSE (PAPER COST 2)
+
+`PAPER COST 2 STOP unit C`: units A and B are done and pushed; this seat's context will not carry units C and D (each needs fresh
+builds and several sittings), so by the chair's rule they are not started. LEFT OPEN BY NAME:
+- UNIT C, THE GUIDE: as PAPER COST 1's close says (add `guide: 666` to `SHEET` in `tools/c2tmake.mjs`, which already has it, and
+  in `tools/c2pmake.mjs`; give the tools the wash name apart from the route), at 390 and 1440: the jump, the start of a pass,
+  whole-run drops, for today, mask off, C2' as tuned; and the veil in srgb at a steady scroll.
+- UNIT D: C2' as tuned WITH the veil in srgb, on Pricing, /terms and Advanced: the jump and the start of a pass (three takes,
+  `tools/runRows.sh` with variant `c2t`) and the steady scroll (the rule of ten, `scrollPasses.mjs` with `--css`, read by
+  `tools/readTen.mjs`); the plant for Advanced needs `create` in `SHEET` (1040) and its images built into the Create build.
+- UNIT E: the proposal amended in STATE from the findings above and units C and D.
+- A picture of the veil in srgb beside today (expected identical).
+Scratch, never pushed: `/home/user/scratch/{ctip,cbase,ghead}` worktrees, builds `pb`, `pt`, `build-terms`.

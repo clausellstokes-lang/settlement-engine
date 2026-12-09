@@ -56,6 +56,8 @@ export function maskPlant(name, make) {
 }
 
 export function plant(variant, name) {
+  // PAPER COST 2: `<variant>+short` adds a short paper (560 px tall, under 600) to show the squatter lumps of a short box
+  if (variant.endsWith('+short')) return plant(variant.slice(0, -6), name) + '\nhtml body .page-wash main#main-content::before{bottom:auto !important;height:560px !important}';
   if (variant === 'today') return '';
   if (variant === 'maskoff') return 'html body .page-wash main#main-content::before{-webkit-mask:none;mask:none}';
   if (variant === 'nofilter') return maskPlant(name, svgNoFilter);
@@ -73,12 +75,12 @@ export function plant(variant, name) {
     const p = params(name), pp = phoneOf(p);
     return L('desk', p) + `\n@media (max-width: 600px){${L('phone', pp)}}\n`;
   }
-  if (variant === 'c2p') {
+  if (variant === 'c2p' || variant === 'c2t') { // c2t (PAPER COST 2): C2' as tuned, its images from c2tmake.mjs
     // C2': eight pre-drawn alpha images (c2pmake.mjs), confined by the box's own boxes: the paper takes transparent borders
     // the height of its head and foot bands and padding the width of its side bands (its colour still paints under them),
     // so the side tiles repeat ('round') only in the padding box, between the head and foot bands; the core is the content box.
     const M = (set, q) => {
-      const u = (k) => `url("/__c2p/${name}-${set}-${k}.png")`, x = `calc(100% - ${q.dl + q.dr}px)`;
+      const u = (k) => `url("/__${variant}/${name}-${set}-${k}.png")`, x = `calc(100% - ${q.dl + q.dr}px)`;
       const img = `linear-gradient(#000, #000), ${['L', 'R', 'T', 'B', 'TL', 'TR', 'BL', 'BR'].map(u).join(', ')}`;
       const origin = 'content-box, padding-box, padding-box, border-box, border-box, border-box, border-box, border-box, border-box';
       const pos = `0 0, 0 0, 100% 0, ${q.dl}px 0, ${q.dl}px 100%, 0 0, 100% 0, 0 100%, 100% 100%`;

@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const sharp = require('/home/user/settlement-engine/node_modules/sharp');
 const [base, route, variants, outdir] = process.argv.slice(2);
 const name = route.slice(1); mkdirSync(outdir, { recursive: true });
-const LABEL = { today: 'Today', c1: 'Candidate C1 (filter confined to the edge)', c2p: "Candidate C2' (edge drawn ahead of time)" };
+const LABEL = { today: 'Today', c1: 'Candidate C1 (filter confined to the edge)', c2p: "Candidate C2' (edge drawn ahead of time)", c2t: "C2' as tuned" };
 const b = await chromium.launch();
 const shot = async (v, width) => {
   const { ctx, p } = await openPage(b, { base, route, width });
@@ -28,7 +28,7 @@ const pair = async (file, imgs) => { // imgs: [{buf, text}] side by side, labell
   await sharp({ create: { width: W, height: H, channels: 3, background: '#fff' } }).composite(comp).png({ compressionLevel: 9 }).toFile(file);
 };
 for (const width of [1440, 390]) {
-  const t = await shot('today', width);
+  const t = await shot(process.env.REF || 'today', width); // PAPER COST 2: REF='today+short' for the short paper
   // the cut-outs: desk, the paper's top left corner and its left side; phone, the head band at the left edge and its middle
   const cuts = width === 1440
     ? { corner: { left: Math.round(t.box.x) - 10, top: 70, width: 240, height: 170 }, side: { left: Math.round(t.box.x) - 10, top: 420, width: 240, height: 170 } }
