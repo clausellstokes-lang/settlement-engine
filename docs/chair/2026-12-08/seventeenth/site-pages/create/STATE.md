@@ -1253,3 +1253,109 @@ rawColorLiteral `BUDGET` 1185 > 1168. Listed for the owner, never re-recorded: t
 seat's context would not carry the next panel (Services), so it stops at a panel's boundary.
 
 SITE-PAGE CREATE STOP (I, e: Trade built; Services and Institutions next, then f)
+
+## SITE-PAGE CREATE J (Trade pictured open; the chair's new unit, one search for the section; 2026-12-09 from 04:39 UTC)
+Started on `git rev-parse HEAD` = 9107c6661062f87fed53bf3fabe50e6d840506c5 (the local branch stood at 0ff5b9aa5, behind
+origin; fast-forwarded to the expected tip; tree clean; `npm ci` in the fresh container).
+
+### THE PLAN AS IT STOOD, AND AS THE CHAIR CHANGED IT
+1. Trade Dynamics pictured open, today beside rebuilt: PUSHED a6addaa3d (sent to the chair at once).
+2. The strip held in view while its list scrolls: WITHDRAWN by the chair (2026-12-09 about 04:46 UTC) in favour of the
+   owner's new word (below); its measure was already taken and is recorded here, since the new unit's point (4) asks
+   for it.
+3. NEW, BEFORE THE PANELS (the owner, about 04:46 UTC: "In the institutions services and trade part of the designer
+   mode there's needs to be a search engine because that's over 300 items to choose from"; the chair's pick under it):
+   ONE SEARCH FOR THE WHOLE SECTION IN PLACE OF THE THREE. NOT STARTED: this seat's context would not carry it whole
+   (see the RESUME PLAN, which carries the chair's seven points and what this seat measured for them).
+4. Then (e2) Available Services and (e3) Institutions, a panel a commit, as I's RESUME PLAN point 1. NOT STARTED.
+5. (f) as I's RESUME PLAN point 2. NOT STARTED.
+
+### UNIT 1, TRADE DYNAMICS PICTURED OPEN: PUSHED a6addaa3d
+`pictures-j-trade-open/` (README in a person's words): Advanced at 1440, the fold "Trade Dynamics" opened, Expand All
+pressed, "Advanced weapons and armor" clicked twice (excluded) and "Agricultural surplus" once (forced), the fold's
+head scrolled to just under the site's header, the search strip in view; today 934b5fc4d beside rebuilt 9107c6661.
+Taken with the new tool `tools/shootFoldOpen.mjs <work> <out> <label> <fold title> [<height>]` (a proof tool build;
+one click a step, the page settled between). Both trees showed the same acts and the same states (the tool's log: on
+each tree the excluded row printed "✕ Excluded" and the forced row " Forced"). No product file, no test touched.
+
+### THE MEASURE: WHERE TODAY'S STRIP HOLDS (taken for the withdrawn unit 2; it is the new unit's point (4))
+`tools/measureStrip.mjs <work> <out.json>`, on proof tool builds of both trees, 1440 x 900, Chromium: for each fold,
+opened and Expand All pressed, the strip found (the sticky line, where one is), its clipping ancestors listed, the PAGE
+scrolled from the fold's head to the fold's end in 60 px steps (at most 400), and at each step the strip's top beside
+where it would lie unstuck; then every scroller inside the fold scrolled to its end. Out: `proofs/strip-j/`.
+| tree | fold | strip | nearest clipping ancestor | steps | steps held | inner scrollers |
+|---|---|---|---|---|---|---|
+| today 934b5fc4d | Institutions | `position: sticky; top: 0` | the fold's own `<section>` (Disclosure), `overflow: hidden`, does not scroll | 6 | 0 | none |
+| today 934b5fc4d | Available Services | sticky, top 0 | the same | 400 (24,000 px) | 0 | none |
+| today 934b5fc4d | Trade Dynamics | sticky, top 0 | the same | 11 | 0 | two lists 360/2525 px, neither holds the strip; it stays at 122 px while each scrolls to its end |
+| rebuilt 9107c6661 | the three | static | `main.app-route-main` (`overflow-x: clip`), does not scroll | 10 / 400 / 17 | 0 | Trade's two lists 359/3551, the strip unmoved |
+READING: TODAY'S STRIP HOLDS NOWHERE A PERSON CAN REACH. Its `sticky` binds it to the nearest box that clips, the fold's
+own section, which never scrolls; so it scrolls away with the page at every step, in all three panels, exactly as the
+rebuilt strip does. I's note "the strip is no longer sticky" changes nothing a visitor meets. For the new unit's point
+(4) ("use the same edge") there is NO edge today: the edge is the chair's to give (this seat's proposal, sent: the
+site header's bottom, 41 px at 1440, read by the tool as `header`'s bottom).
+
+### FOR THE CHAIR (the new unit, read before it is started)
+- ON A PHONE THERE ARE NO FOLDS TO SEARCH. `LayeredConfigurationPanel.jsx` (about line 191): with `advanced && mobile`
+  the three folds are not drawn; the phone shows the notice "Hard constraints are best set on desktop" (DesktopOnlyGate,
+  `data-testid="deep-constraints-mobile-gate"`). Point (1)'s "at a desk and on a phone" and the pictures "at 390" would
+  add on the phone a field that filters nothing (a control added, a STOP by the guarantee) unless the chair rules the
+  phone out of the unit. This seat's reading: the field belongs where the folds are, at a desk; on a phone the notice
+  stays as today and the 390 pictures show it unchanged.
+- POINT (4) HAS NO EDGE OF TODAY'S TO COPY (the measure above). A sticky field needs an edge from the chair.
+- THE FOLDS' OPEN STATE IS EACH FOLD'S OWN: `Disclosure` (a shared primitive) keeps `open` in its own `useState`
+  (`defaultOpen`, line 25). Point (3) (a fold with matches opens, a fold opened or shut by hand keeps the person's
+  choice, the folds return when the query clears) needs the open state driven from the section: an opt-in controlled
+  form on Disclosure (`open`/`onOpenChange`, the uncontrolled render byte for byte as today; the frame arm's
+  "Disclosure without `sheet` is today's, byte for byte" holds it) or a fold of Create's own. A design point for the
+  successor; either keeps every other caller's render.
+- THE THREE FILTER RULES ARE EACH PANEL'S OWN CODE (Services: the institution key, a service's name or its description,
+  `ServicesTogglePanel.jsx` lines 138 to 152; Trade: name, description and category; Institutions: names and
+  descriptions, `InstitutionalGrid.jsx`): point (2) is kept most surely by passing the section's query into each panel
+  as a prop in place of its own `search` state, so each list filters by its own unchanged rule; the fold's count (point
+  (3)) then comes from the panel by a callback, or by lifting each rule into a pure function the panel and the section
+  both call (a refactor; the cross-tree arm of point (2) holds it either way).
+
+### COUNTS
+None moved (no product file changed). The phone census walk: not run by this seat (no product file changed; 1970 at
+I's tip, listed for the owner, never re-recorded).
+
+### GATES
+The push hook's three gates on a6addaa3d: passed (the push landed, exit 0). No test run by name: no product or test
+file changed by this seat.
+
+### FOR THE OWNER
+Nothing a visitor sees has changed in this seat. The picture of "Trade Dynamics" opened, today beside rebuilt, is in
+`pictures-j-trade-open/`.
+
+### RESUME PLAN (for a successor, from this section alone; I's RESUME PLAN points 0 to 3 stand behind it)
+0. `npm ci`. The guard as I's point 0. Tools: `tools/shootFoldOpen.mjs` (a fold opened, a forced and an excluded row),
+   `tools/measureStrip.mjs` (where the strip holds), with the proof tool's `build` (`rebuild-guard/tools/proofPages.mjs
+   build --tree <checkout> --work <dir>`, about 3 minutes a tree; today's tree in a detached worktree with
+   `node_modules` linked).
+1. THE CHAIR'S NEW UNIT, ONE SEARCH FOR THE SECTION (its seven points are the chair's message of 2026-12-09 about
+   04:46 UTC to this seat; in short): (1) one field on the section's own line "Institutions, services and trade", seen
+   with the three folds shut, reached by the keyboard before the first fold, words "Search institutions, services and
+   goods" (placeholder and spoken name), drawn as the strip's field, its "Clear search" beside it when it holds text;
+   (2) typing filters all three lists at once, each by its own rule today, the pills narrowing as today (a cross-tree
+   arm on a handful of queries); (3) each fold's line says how many of its rows match, a fold with matches opens, one
+   with none stays shut and says so, a fold set by hand keeps the person's choice, the folds return as they were when
+   the query clears; (4) the field in view while any part of the section is on screen (the edge: the chair's, see FOR
+   THE CHAIR), on the paper's colour, no row's words through it, covering no control, a focused row scrolled clear;
+   (5) the three boxes and their "Clear search" controls go, every other strip control stays; (6) the request equal,
+   free and paid, nothing stored; (7) the census moves on exactly three fields and three "Clear search" leaving and one
+   of each arriving. RED FIRST: the frame arm and a browser arm for (3) and (4), plants restored by sha256. Pictures
+   pushed alone: the section shut with the field at rest, and a query matching in at least two folds, today beside
+   rebuilt (at 390 only as the chair rules on the phone, above). Settle the two rows FOR THE CHAIR first.
+2. Then (e2) Services and (e3) Institutions, as I's point 1 (Services measured by this seat: 238 lines, 7 colour
+   literals, its rows `svc-card-row` read by `tests/ui/servicesTogglePanelKey.test.jsx`: keep that class beside
+   `cr-good`; its forced word is "● Forced" with its glyph, kept; its group heads are the shared Button with
+   `aria-expanded` and `aria-label` "<name> services, expand|collapse", kept as a `button` with both). Then (f).
+
+### THE CLOSE OF J (2026-12-09 about 04:50 UTC)
+Built: unit 1, Trade Dynamics pictured open, a6addaa3d. Measured: today's strip holds nowhere (the table above). The
+chair's new unit (one search for the section) not started: this seat's context would not carry it whole; two rows for
+the chair before it is started (the phone has no folds; point (4) has no edge of today's). Nothing of the product
+changed; no count moved; no census row, request or picture of record moved.
+
+SITE-PAGE CREATE STOP (J, before the one-search unit: Trade pictured open; the strip measured)
