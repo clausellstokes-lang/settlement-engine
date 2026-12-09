@@ -233,7 +233,7 @@ describe('B3-2 unit 2b: a commit while the eviction\'s memory is held', () => {
     });
   }, 180_000);
 
-  it('WITH ANOTHER ACCOUNT SIGNING IN, THE STAGED EDITS STAY STAGED ON THE DRAFT TOWN AND SHOWN; NOTHING IS APPLIED TO OR WRITTEN INTO THE FIRST ACCOUNT\'S SAVE, AND NO CALL NAMES IT', async () => {
+  it('WITH ANOTHER ACCOUNT SIGNING IN, THE EDITS STAGED AFTER THE EVICTION STAY STAGED ON THE DRAFT TOWN AND SHOWN; NOTHING IS APPLIED TO OR WRITTEN INTO THE FIRST ACCOUNT\'S SAVE, AND NO CALL NAMES IT', async () => {
     const view = await openThenEvict();
     await recordOnLedger(view, `${MARK} other`);
     await commitWhileSignedOut(view, 'ledger');

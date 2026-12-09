@@ -1945,3 +1945,64 @@ NO BUILD. The fact is in the owner's table at the close.
 GATES AT THIS PUSH: the 33 files of unit 2's list (32 passed, 1 skipped; 297 tests passed, 4 skipped); the 13 other test
 files that touch the auth listener or the eviction (170 passed); eslint on the two source files, the arm file and the
 plants file (clean); E-71 to E-73; the push hook's gates.
+PUSHED: d28835a6e.
+
+## ENGINE-CURE 14: UNIT 4, THE OTHER ACCOUNT'S CLAUSE (WORDS ONLY, NO CODE)
+The clause pinned by E-67, as it stood, word for word: "WITH ANOTHER ACCOUNT SIGNING IN, THE STAGED EDITS STAY STAGED ON
+THE DRAFT TOWN AND SHOWN; NOTHING IS APPLIED TO OR WRITTEN INTO THE FIRST ACCOUNT'S SAVE, AND NO CALL NAMES IT."
+ENGINE CHECK 6 read its second half as standing on every road it ran, and its first half as true only of edits staged
+AFTER the eviction. THE CLAUSE AS AMENDED, word for word: "WITH ANOTHER ACCOUNT SIGNING IN, THE EDITS STAGED AFTER THE
+EVICTION STAY STAGED ON THE DRAFT TOWN AND SHOWN; AN EDIT STAGED BEFORE THE EVICTION IS KEPT UNSHOWN UNDER THE FIRST
+SAVE AND APPLIED TO NOTHING WHILE ANOTHER ACCOUNT HOLDS THE PAGE (THE SAME ON THE BASE); NOTHING IS APPLIED TO OR
+WRITTEN INTO THE FIRST ACCOUNT'S SAVE, AND NO CALL NAMES IT." Whether an edit staged before the eviction should be
+kept at all is the owner's question, already with him: nothing is built on it.
+E-67 RE-POINTED: the arm it reds now carries the half of the clause it pins (its body unchanged). The arm's title in
+`tests/ui/evictedSaveCommitHeld.test.jsx`, word for word:
+- before "WITH ANOTHER ACCOUNT SIGNING IN, THE STAGED EDITS STAY STAGED ON THE DRAFT TOWN AND SHOWN; NOTHING IS APPLIED TO OR WRITTEN INTO THE FIRST ACCOUNT'S SAVE, AND NO CALL NAMES IT"
+- after "WITH ANOTHER ACCOUNT SIGNING IN, THE EDITS STAGED AFTER THE EVICTION STAY STAGED ON THE DRAFT TOWN AND SHOWN; NOTHING IS APPLIED TO OR WRITTEN INTO THE FIRST ACCOUNT'S SAVE, AND NO CALL NAMES IT"
+`tools/plants-ec13.mjs` E-67 re-run on this tree: it reds the retitled arm; restored to the byte.
+
+## ENGINE-CURE 14: THE CLOSE
+### For the reader seat: every row this seat touched
+| Row | Guarantee | Arms (file: title, abridged) | Plant, with its red |
+|---|---|---|---|
+| F1 (unit 1) | the town the give-back reopens holds every commit this page made before the eviction, landed or not; no commit of this page is overwritten in the save by its own later commit | `tests/ui/evictedSaveOutboxReopen.test.jsx`: "THE COMMIT MADE BEFORE THE EVICTION, ITS WRITE WAITING..." (red on a3d74682b) | E-68 (a waiting write not seen): both arms of that file. E-69 (a write seen waiting for every save): the re-read and the other-device arms of `evictedSaveLibraryAcross` |
+| F2, F3, F4 (unit 2) | after the same account's return every edit staged before or during the signed-out time commits to the save's row once at the next commit, on every page, in every order, with or without a waiting write, whatever the list holds; refused as changed only where the stored row truly changed under it, said and kept | `tests/ui/evictedSaveReviewBasis.test.jsx`: "THE SAME ACCOUNT RETURNS ON THE DM SCREEN...", "...ON THE GENERATE PAGE...", "A SECOND EVICTION IN THE SAME TURN AS THE RETURN..."; `tests/ui/evictedSaveOutboxReopen.test.jsx`: "AN ENTRY RECORDED WHILE SIGNED OUT, A WRITE WAITING..." (each red on ba08efebf; none loads the list by hand). The "truly changed" half: `evictedSaveLibraryAcross` "the stored row changed by another device...", unedited | E-70 (no review basis held): the four arms, and at the close also the same account's two refresh arms of unit 3 (they ride the same basis) |
+| (iv) (unit 3) | a commit is held for the eviction only while the page shows the person signed out | `tests/ui/evictedSaveReviewBasis.test.jsx`: "A COMMIT IS HELD FOR THE EVICTION ONLY WHILE THE PAGE SHOWS THE PERSON AS SIGNED OUT..." (red on b9b951df7), "a token refresh for ANOTHER account...", "a ROUTINE token refresh after the return..." | E-71: the first; E-72: the routine one; E-73: the other account's |
+| (ii) (unit 3) | measured: kept, unshown while signed out, listed and committed once after the same account's return | unit 2's arms | none (no build) |
+| other-account clause (unit 4) | as amended above | `tests/ui/evictedSaveCommitHeld.test.jsx`, retitled | E-67: that arm |
+TESTS WHOSE TEXT THIS SEAT EDITED: `tests/ui/evictedSaveCommitHeld.test.jsx`, one title, before and after word for word
+in unit 4 above, nothing else in it. This seat's own new files (`tests/ui/evictedSaveOutboxReopen.test.jsx`,
+`tests/ui/evictedSaveReviewBasis.test.jsx`) gained arms between its pushes; no title in them was changed. No golden
+re-recorded. Source files changed by this seat: `src/store/evictedSaveMemory.js`, `src/hooks/useOwnerScopedSaves.js`,
+`src/store/settlementPendingEditActions.js`, `src/store/authSlice.js` (all inside the amended manifest).
+
+### For the owner: old beside new
+| What | Old | New |
+|---|---|---|
+| The line "saved to the same save at the next commit, on every road" (signed out because the account signed in on another device; the same account signs in again on this page) | "after signing in again here with the same account it is saved to the same save at the next commit, on every road" | TRUE AS BUILT on these roads, by the arms: the return on the Library, on the DM Screen or on the generate page; a second sign-out during the return; a save of this page still waiting to be sent when the sign-out came; a sign-in that the browser renews on its own from another tab. NOT on the road where another account signs in on this page in between (below). Where the Library reopens the save and another device changed it meanwhile, the entry is not saved over that change: the page says "Those entries could not be applied. They remain here for review." (DM Screen) or "Nothing was applied. The changes remain here for review." (generate page) and keeps it; "Review again" then "Commit" on the generate page saves it. |
+| A save of this page still waiting to be sent when the sign-out came, then the same account signs in again on the Library | the town on screen was replaced by the older saved copy; the next save overwrote the waiting change, without a word | the town on screen is kept; the waiting change and the next save both reach the save |
+| An edit made while signed out, then the same account signs in again on the DM Screen or the generate page | "Those entries could not be applied. They remain here for review." / "Nothing was applied. The changes remain here for review." under "1 change needs attention", nothing saved | saved to the same save at the next commit; nothing said |
+| Entries recorded before the sign-out, while signed out | (not stated) | kept, but not shown in the Table Ledger or counted in the bar until the same account signs in again; then shown and saved at the next commit |
+NO NEW SENTENCE IS WRITTEN by this seat. Facts (a) and (b) of the owner's table stand, now also on the road with a
+save still waiting to be sent: there too, a change another device made to that save meanwhile is replaced, without a
+word, by this page's town.
+
+### Not guaranteed (a person's words)
+1. If someone else signs in on this page between your sign-out and your return, signing back in with your own account
+does not reconnect the town on screen to its save, and an entry you recorded in between is saved nowhere. (The same
+before this lane.)
+2. While you are signed out, entries you recorded before the sign-out are not shown; they come back when you sign in
+again with the same account.
+3. The order in which a sign-in renewed from another tab of the same browser reaches this page was read from the
+code, not tried in a real browser.
+4. A reload while signed out loses the link between the town on screen and its save (the memory is never stored).
+
+### The lane's gates, by name (at the commit carrying this close)
+The 31 files of ENGINE-CURE 13's list, this seat's two arm files, and the 13 other test files that touch the auth
+listener or the eviction (44 files: 43 passed, 1 skipped; 467 tests passed, 4 skipped); `tools/plants-ec14.mjs` (E-68 to E-73, each red, each restored) and `tools/plants-ec13.mjs`
+E-67; eslint on every changed file (clean); `npm run typecheck:ratchet` (167, ceiling 167, at unit 2; unit 3 and 4
+changed no type surface); the push hook's three gates. `moduleScopeCwdRatchet` A4 is the joiner's. A second reader
+reads these cures and the rows the first did not reach before the lane joins.
+
+`ENGINE-CURE 14 BUILT` (the commit that carries this line; its sha in the report).
