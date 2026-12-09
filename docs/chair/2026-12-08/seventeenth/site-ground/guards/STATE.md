@@ -91,3 +91,68 @@ position other than relative or static.
 
 A SHORT PAGE: this case uses NO short page and reads no geometry: it reads rules and selectors on each washed page at
 the desk size the suite runs at. Nothing in the other seat's centring of a short page touches it.
+
+## A3: THE PROOF TOOL NAMES A STACKING CONTEXT ON MAIN'S DIRECT CHILD BY ANY TRIGGER (BITES)
+
+A FAULT MET FIRST, REPAIRED IN THE TOOL (not A3's, but it stopped the tool): run as committed at this tip, with its
+default base, `mainChildren.mjs` exits 2: "the reverse of ffe61c76e's siteWash.css hunk does not apply" (since
+23d9bf3f3, SITE-GROUND 9's paper foot, moved the hunk's outer context). `git apply -R -C1` applies it (checked with
+`--check` on the tip). The tool now applies the reverse with `-C1`; nothing else of the base changes.
+
+(a) THE READER'S FINDING, REPRODUCED (03:37 UTC). Builds: the repaired tool's own full run (base 9cafd07d7 less
+ffe61c76e's hunk, tip 9cafd07d7; both `npm run build -- --mode e2e`), their dist/ kept under the scratchpad. The plant as
+the reader made it: a copy of the TIP build with one rule appended to the wash's built sheet
+(`assets/siteWash-*.css`): `.page-wash main#main-content>*{isolation:isolate}`. The tool AS COMMITTED (b23ebcb1c's,
+run with `--base-dist`/`--tip-dist`, so its broken base step is not reached) on /privacy at 390 and 1440: exit 0,
+NAMED 0. On that build a layer at z 1000 inside the wrapper is painted UNDER the header (the new tool's paint probe,
+below, reads it so).
+
+(b) THE GUARD: proof (b) of `mainChildren.mjs` now names, AT THE TIP, <main> and each direct child of <main> that
+forms a stacking context by ANY trigger it knows (computed style): position fixed or sticky; a z-index on a positioned
+box or a flex or grid item; opacity under 1; transform, translate, rotate, scale, filter, backdrop-filter, perspective,
+clip-path, mask-image, mask-border-source, offset-path, -webkit-box-reflect, view-transition-name other than none;
+mix-blend-mode other than normal; isolation isolate; contain with layout, paint, strict or content; container-type
+other than normal; content-visibility other than visible; will-change naming one of these. A child positioned by its
+OWN inline style (a layer mounted on main) is apart, as the cure keeps it. AND BY PAINT, for a trigger it does not
+know: a stand-in (fixed, inset 0, z 1000) mounted inside each direct child must be painted at the header's centre and
+at the footer's Terms (when in view) as one mounted on <main>; and the one on <main> must win over the header. Each
+page's table now carries a line "tip: a layer at z 1000 on <main> is painted <header>/<Terms>; <main>'s own stacking
+triggers: ...".
+
+THE PLANTS RED IT (each a copy of the tip build, one rule `.page-wash main#main-content>*{<decl>}` appended to the
+built wash sheet; /privacy at 390 and 1440; the new tool):
+| decl | exit | NAMED | by trigger | by paint (layer inside div.sg, header/Terms; one on main) |
+| --- | --- | --- | --- | --- |
+| isolation:isolate (the reader's) | 1 | 4 | "div.sg forms a stacking context at the tip: isolation isolate" | 390: under/not in view vs layer/not in view; 1440: under/under vs layer/layer |
+| transform:translateZ(0) | 1 | 4 | yes | yes, both widths |
+| filter:blur(0px) | 1 | 4 | yes | yes |
+| opacity:.99 | 1 | 4 | yes | yes |
+| contain:paint | 1 | 4 | yes | yes |
+| will-change:transform | 1 | 4 | yes | yes |
+| z-index:0 (the old trigger) | 1 | 4 | yes | yes |
+| mix-blend-mode:multiply | 1 | 4 | yes | yes |
+| clip-path:inset(0) | 1 | 4 | yes | yes |
+| container-type:inline-size | 1 | 2 | yes | NO: at the two probed points its layer still wins (layout containment makes div.sg the layer's containing block, and div.sg spans the page), so the trigger list carries it |
+The tool as committed on the isolation plant: exit 0, NAMED 0.
+
+(c) THE UNPLANTED TREE: GREEN three runs, all seven washed pages at 1440 and 390: run 1 the full run (both builds,
+before 03:37 UTC) exit 0 `NAMED 0`; runs 2 and 3 on the same two builds (`--base-dist`/`--tip-dist`, to 03:40 UTC) exit 0
+`NAMED 0`. Every page: "a layer at z 1000 on <main> is painted layer/layer" at 1440 (header and the pinned band's
+Terms) and "layer/not in view" at 390 (the phone footer below the fold at the top); <main>'s own triggers: none.
+(d) NO PLANTED FILE IN ANY TREE: the plants were made in copies of a build under the scratchpad; no tracked file was
+planted for A3. `git status` after: the tool alone modified (and this file).
+
+A SHORT PAGE: the tool reads each washed page whole at the top (its `openPage`), at 1440 x 900 and 390 x 844. Its (c)
+compares boxes base beside tip: if the other seat's centring of a short page lands on the ground's lane, a washed page
+shorter than the window will move its boxes against the base built from the same tree less the cure, which carries the
+centring too, so (c) should still read equal; run the tool again after the merge to be sure. Its paint probe reads at
+the header's centre and the Terms link, where they stand, not where the sheet stands.
+
+## WHAT THIS SEAT LEAVES
+
+Every guard was red on its plant and green on the unplanted tree before it was committed. NOT RE-RUN by this seat:
+the whole spec (only the lane's cases, by name); the reader's P1 and P3 (the cases that reddened on them are kept,
+read by a superset). TO RUN AGAIN WHEN THIS BRANCH IS MERGED INTO THE GROUND'S LANE (after the other seat's centring of
+a short page): the A1 case, proof (a)'s case, and `mainChildren.mjs` once whole; none of the three uses a short page.
+A SLIP OF THIS SEAT'S, ON THE RECORD: the first two commits (bcfb7f929, 9cafd07d7) carry the chair's session in their
+`Claude-Session:` trailer instead of this seat's (session_019yED1SVW1jFoJ8cG1nAcnm); pushed history is not rewritten.
