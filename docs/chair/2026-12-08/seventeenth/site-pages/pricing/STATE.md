@@ -863,3 +863,75 @@ finding (the chair's case (2)): THE CLOSE IS HELD UNTIL THE CHAIR RULES; (3) (e)
 3. For the reader seat: the re-cast pins and the ladder's cell first (rows 20 to 26; ruling (B)'s census above).
 
 SITE-PAGE PRICING STOP <(f), the close: held by the scroll's reading (iii), the chair's case (2); the layer not yet named>
+
+# SITE-PAGE PRICING 7
+
+HEAD at start: `37aafe2af32e4d8fb16695edcdc29e898c5e71c8` (`git rev-parse HEAD` after a fast-forward of the container's stale
+checkout `3edb2ea76` to the lane's tip; the tree was clean). The lane's one writer. `npm ci` (lockfile unchanged); the tip
+built by `proofPages.mjs build --tree . --work <scratch>/pt` (exit 0) and served by `tools/serve.mjs` on 4181. Nothing of the
+product was changed by this seat.
+
+## UNIT 1, THE LAYER NAMED (2026-12-09, 00:42Z to 00:48Z by `date -u`): IT IS THE PAPER
+
+New tool, measure only: `tools/jumpLayers.mjs <base> <route> <width>` (env `PLANT=<css>`), the jump of `jumpTrace.mjs`
+(throttle 4, scrolled to the foot, traced across `scrollTo(0,0)`, the second requestAnimationFrame is the jump's frame) with
+the window's `RasterTask`s summed by the compositor layer that owns their tiles (`tileData.layerId`), each layer named by the
+LayerTree domain (its element, its size in px, its compositing reasons). Three takes a row, one trace a take.
+
+THE LAYER: `.page-wash main#main-content::before`, `src/styles/siteWash.css:53` (the wash's paper, the ground lane's file),
+composited on its own by `will-change: transform` (reason `WillChangeTransform`). Its mask is an SVG data address holding one
+filter (`feTurbulence`, four `feComposite`, one `feFlood`) and four linear gradients. At 1440 on Pricing the layer is 1427 x
+5123 px (the 1040 working sheet with the mask's side bands); at 390, 777 x 5736. At the jump about 30 of its tiles (12 at 390)
+are rastered fresh at the top of the page: 160 to 170 ms of the window's 217 to 230 ms of raster at 1440.
+
+| Row (Pricing unless named) | Width | Jump frame, three takes (ms) | Raster in the window (ms) | The costliest layer in the window |
+|---|---|---|---|---|
+| unplanted | 1440 | 81.9 82.8 82.8 | 217.4 229.7 225.1 | the paper 1427 x 5123: 160.2 169.5 163.2 ms, 30 tiles |
+| (a1) the paper's mask off | 1440 | 32.6 32.5 32.5 | 64.3 59.9 66.6 | header band `div` 1440 x 107: 24 to 26 ms (no paper layer left) |
+| (a2) its `will-change` off | 1440 | 99.5 98.7 132.8 | 390.7 453.8 517.5 | the document 1440 x 5288: 352.0 398.6 472.9 ms, 106 to 114 tiles (the mask re-rastered in it) |
+| (a3) the paper not drawn | 1440 | 32.9 49.1 48.5 | 63.5 79.3 71.9 | the document: 32 to 38 ms |
+| (b) the painting not drawn (`.page-wash.page-painted.parchment-bg{background-image:none!important}`) | 1440 | 82.1 97.6 81.1 | 220.4 253.6 215.9 | the paper: 180.4 200.0 168.1 ms |
+| (c) header, arrow hang, footer hidden (the three sticky elements; no fixed one at rest) | 1440 | 97.9 81.8 82.5 | 209.4 204.8 205.5 | the paper: 178.3 173.4 169.7 ms |
+| (d) the sections halved | | NOT RUN | | with the mask off the jump stands at the base's figure (32.4 ms, raster 58.3, SITE-PAGE PRICING 6's trace): nothing left to halve |
+| unplanted | 390 | 65.1 81.6 65.7 | 121.4 182.5 141.8 | the paper 777 x 5736: 99.2 151.8 116.8 ms, 12 tiles |
+| (a1) the paper's mask off | 390 | 31.8 32.3 30.4 | 21.7 22.3 21.5 | `main` 390 x 5798: 12 to 13 ms |
+| /terms unplanted | 1440 | 83.0 68.1 59.1 | 206.0 185.6 175.7 | ITS paper 1057 x 4383: 150.0 134.9 126.2 ms, 25 tiles |
+| /terms unplanted | 390 | 69.4 68.0 58.4 | 160.7 138.2 124.8 | its paper 781 x 5539: 147.8 127.6 111.3 ms, 12 tiles |
+| /about/guide unplanted | 1440 | 21.7 17.4 24.4 | 52.4 60.2 42.8 | the document; NO PAPER: its `main::before` computes `auto`, mask `none` (not on the wash in this tree) |
+
+WHAT IT NAMES. (1) The paper's mask, rastered tile by tile on its own layer, is the cost: the mask off brings the jump to the
+base's figure at both widths. (2) Its `will-change` is not the cure: off, the same mask is rastered inside the document layer
+and the frame grows (the comment at `siteWash.css:66` records the sample's 324 of 327 frames dropped without it). (3) The
+painting and the sticky header and footer are not the cost. (4) /terms pays the same paper, smaller (4.63 Mpx against
+Pricing's 7.31 Mpx at 1440, the working sheet against the reading sheet): its ten-run figure (2 of 20) sits under the chair's
+bar while Pricing's (20 of 20) does not. (5) /about/guide is not a like-for-like reference: it has no paper in this tree.
+
+THE SEAT'S READING FOR THE CHAIR (inferred, not measured): the cure is the paper's, built once by the ground lane (a mask
+rastered once at a fixed size and stretched, or the filter's noise as a raster tile, or the side bands' mask split from the
+core's flat fill); every page on the wash at the working width pays it most.
+
+## UNIT 2, THE CURE: STOP (the three conditions; the first and the third fail)
+
+| Condition | Holds? | Why |
+|---|---|---|
+| the cause is in a file of THIS lane | NO | `src/styles/siteWash.css`, the paper's rule: the ground lane's file, named in the start file's NOT YOURS (the wash's veil and paper) |
+| the cure moves no pixel at 1440 and 390 | NOT REACHED | the one lever on Pricing's side is the sheet's width (1040, the working width the start file rules), which sets the paper's width: it moves every pixel of the page |
+| one plain change, not a restructuring | NO, on this lane's side | taking the mask or the `will-change` off is in the ground lane's file and changes the paper as drawn (mask off) or doubles the cost (`will-change` off) |
+
+Built nothing. RULING (B)'s arm (the export cell's spoken "Included" where the ladder grants it, empty where not, red first by a
+plant, in the lane's own test file) is NOT built: it waits for unit 3 by the seat's prompt ("IF ANY OF THE THREE FAILS: build
+nothing"). Print at a desk 3 pages to 4: named for the owner, no bar ruled (the chair's prompt).
+
+## RESUME PLAN (SITE-PAGE PRICING 8 starts here)
+
+STATE is whole to here. Unit 1 DONE (the named layer sent to the chair at once, before this push). Unit 2 STOP.
+1. FIRST read the chair's answer: whether the paper's cure is the ground lane's, and whether the close is
+   `SITE-PAGE PRICING BUILT <sha>; HELD AT THE JOIN (the start of a pass)`.
+2. UNIT 3, THE CLOSE, only on the chair's word: the join merged (its tip 4945e44954647be866e0e7238b57006b961229eb or later,
+   read by ancestry of that sha); the recipe's step 9 on the merge; ruling (B)'s ONE arm, red first by a plant; the gates
+   again by name; the three reds re-run and said; the pictures out in their own commit; the veto table whole (wave 5 with
+   row 26's line); the reader's table whole (rows 1 to 26). NEVER PUSH THE JOIN. No pull request.
+3. To re-trace after the ground lane's cure: build the tip as above, serve it, then
+   `PLANT='<css>' node tools/jumpLayers.mjs http://127.0.0.1:4181 /pricing 1440` (and 390, and /terms beside it).
+
+SITE-PAGE PRICING STOP <unit 2, the cure: the layer is the paper (`.page-wash main#main-content::before`, siteWash.css), not this lane's>
