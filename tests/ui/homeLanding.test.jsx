@@ -594,32 +594,65 @@ describe('HomeLanding: the pointer to prices sits beside the free line (site-pag
   }
 });
 
+// THE OWNER'S VETO (2026-12-09): the owner struck the paper plates on the closer, and nothing more.
+// The closer goes back to its base drawing (6fbd84e61): the three tier cards are the dark translucent
+// rounded cards with their own tinted edges and light type, and its road marker is the round pill
+// with its round dot and fading segment. The four stops before the closer stay square plates.
 describe('HomeLanding: the journey is square plates in hairline frames (site-page landing step 3, 2026-12-08)', () => {
-  const STOPS = '#forge, #voice, #realm, #commons, #closer';
+  const STOPS = '#forge, #voice, #realm, #commons';
   const inButton = (el) => Boolean(el.closest('button'));
   // The realm map's own pins are dots on the map plate: round by what they mark.
   const isMapDot = (el) => el.parentElement?.hasAttribute('data-realm-pin') && el.style.width === '10px';
   const rounded = (el) => el.style.borderRadius && !/^0(px)?$/.test(el.style.borderRadius);
   const shadowed = (el) => el.style.boxShadow && el.style.boxShadow !== 'none';
-  test('desk: no element of the road outside a button carries a radius or a shadow', async () => {
+  test('desk: no element of the four stops before the closer, outside a button, carries a radius or a shadow', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     const els = [...container.querySelectorAll(STOPS)].flatMap((s) => [s, ...s.querySelectorAll('*')]);
+    expect(container.querySelectorAll(STOPS)).toHaveLength(4);
     expect(els.length).toBeGreaterThan(100);
     const offenders = els.filter((el) => !inButton(el) && ((rounded(el) && !isMapDot(el)) || shadowed(el)))
       .map((el) => `${el.tagName} ${el.style.borderRadius || ''} ${el.style.boxShadow || ''} "${el.textContent.slice(0, 30)}"`);
     expect(offenders).toEqual([]);
   });
-  test('desk: the tier strip on the closing painting sits on paper plates in a hairline frame', async () => {
+  // The base's own values (6fbd84e61), as the landing lane measured them at 1440 by 900 (SITE-PAGE LANDING 6, unit 1).
+  test("desk: the closer's tier cards and its marker are the base's drawing", async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const closer = container.querySelector('#closer');
+    const [segment, dot, row] = closer.firstElementChild.children;
+    expect(segment.style.background).toBe('linear-gradient(rgba(244, 234, 208, 0), rgba(244, 234, 208, 0.55))');
+    expect(dot.style.border).toBe('2px solid rgba(251, 245, 230, 0.9)');
+    expect(dot.style.borderRadius).toBe('999px');
+    expect(dot.style.boxShadow).toBe('0 1px 3px rgba(27,20,8,0.08)');
+    const pill = row.firstElementChild;
+    expect(pill.textContent).toBe(tl('closer.waypoint'));
+    expect(pill.style.color).toBe('rgba(244, 234, 208, 0.85)');
+    expect(pill.style.background).toBe('transparent');
+    expect(pill.style.border).toBe('1px solid rgba(244, 234, 208, 0.35)');
+    expect(pill.style.borderRadius).toBe('999px');
+    const CARDS = {
+      Wanderer: { bg: 'rgba(251, 245, 230, 0.08)', edge: '1px solid rgba(244, 234, 208, 0.25)', badge: 'rgba(244, 234, 208, 0.7)' },
+      Cartographer: { bg: 'rgba(251, 245, 230, 0.08)', edge: '1px solid rgba(224, 192, 128, 0.55)', badge: 'rgb(224, 192, 128)' },
+      Surveyor: { bg: 'rgba(123, 79, 207, 0.1)', edge: '1px solid rgba(123, 79, 207, 0.5)', badge: 'rgb(180, 150, 235)' },
+    };
     const names = (tl('closer.tiers') || []).map((t) => t.name);
-    const plates = [...container.querySelectorAll('#closer div')].filter((d) => names.some((n) => d.firstElementChild?.firstElementChild?.textContent === n));
-    expect(plates.length).toBeGreaterThan(0);
-    for (const plate of plates) {
-      expect(plate.style.background, plate.textContent.slice(0, 20)).toBe('rgb(255, 251, 245)');
-      expect(plate.style.border).toBe('1px solid rgb(200, 184, 154)');
+    const cards = [...closer.querySelectorAll('div')].filter((d) => names.includes(d.firstElementChild?.firstElementChild?.textContent));
+    expect(cards.map((c) => c.firstElementChild.firstElementChild.textContent)).toEqual(Object.keys(CARDS));
+    for (const card of cards) {
+      const [head, body] = card.children;
+      const name = head.firstElementChild;
+      const want = CARDS[name.textContent];
+      expect(card.style.background, name.textContent).toBe(want.bg);
+      expect(card.style.border, name.textContent).toBe(want.edge);
+      expect(card.style.borderRadius, name.textContent).toBe('8px');
+      expect(name.style.color, name.textContent).toBe('rgb(251, 245, 230)');
+      expect(head.children[1].firstElementChild.lastElementChild.style.color, name.textContent).toBe(want.badge);
+      expect(body.style.color, name.textContent).toBe('rgba(251, 245, 230, 0.85)');
     }
+    const mark = cards[1].children[1].firstElementChild;
+    expect(mark.textContent).toBe('Under development');
+    expect(mark.style.color).toBe('rgb(217, 181, 102)');
   });
 });
 

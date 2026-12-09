@@ -297,18 +297,22 @@ const CEILINGS = Object.freeze({
   // BANKED AT THE LANDING LANE'S MERGE OF THE JOIN (SITE-PAGE LANDING 5, 2026-12-08): the two
   // lowerings were cut from the same 82 by two lanes (the Guide's 5, the landing's 18); the merged
   // tree measures 59 (82 - 5 - 18), so the ceiling is 59: nothing restyled by the merge.
-  borderRadius: 59,     // the rounded-card tell — plates are rule-framed, not rounded
+  // RAISED BY THE OWNER'S VETO (SITE-PAGE LANDING 6, 2026-12-09): the owner struck the paper plates on the
+  // landing's closer; its base drawing (6fbd84e61) came back, the three tier cards rounded and the marker's
+  // round dot and pill: borderRadius 59->62, boxShadow 48->49 (the dot's lift), rgbaLiterals 138->150 (the
+  // cards' tints, edges and light inks, the marker's). Each still under the lane's base 82 / 59 / 157.
+  borderRadius: 62,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (82->64, SITE-PAGE LANDING 3 step 3, 2026-12-08: the landing's
                         // journey cards, chips, pills, labels and tier strip squared; win locked)
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 48,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 49,        // print has no z-axis — depth is ink, never elevation
                         // (59->48, SITE-PAGE LANDING 3 step 3: the landing's plates lost their lifts)
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
-  rgbaLiterals: 138,    // off-palette translucent washes — ink tones come from the ramp
+  rgbaLiterals: 150,    // off-palette translucent washes — ink tones come from the ramp
                         // (157->138, SITE-PAGE LANDING 3 step 3: the landing's panels, pills and
                         // tier strip on opaque paper with ink type; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line

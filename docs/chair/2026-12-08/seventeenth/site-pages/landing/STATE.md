@@ -1294,3 +1294,34 @@ Two production builds (`npm run build -- --mode e2e`): the base 6fbd84e61 (workt
 | the mark "Under development" (Cartographer's body) | color | `rgb(217, 181, 102)` (dark ground) | `rgb(92, 70, 27)` (light ground) |
 
 The badges' separator " · " is drawn by no public tier (each badge is one segment): not measured, restored with its base value with the rest of the strip's code.
+
+### 2. THE RESTORATION (built; one file of the product: `src/components/home/LandingBelowFold.jsx`)
+
+Every row of table (1) takes the base's value back, by the base's own code where it was the closer's alone:
+
+- THE MARKER. `Waypoint`'s `dark` branch is the closer's alone (no other stop passes `dark`), so the split is in place, no new constant: the road segment `dark ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))' : BORDER`; the dot `dark ? '2px solid rgba(251,245,230,0.9)' : 2px solid CARD`, and only when `dark` `borderRadius: radius.button, boxShadow: ELEV[1]`; the pill only when `dark` `color rgba(244,234,208,0.85), background transparent, border 1px solid rgba(244,234,208,0.35), borderRadius radius.button`. The light branch (the four stops before) is the rebuilt code to the character. The pill keeps its rebuilt size (`FS['14']`, the base's `FS.xs` 11 px).
+- THE TIER CARDS. `TierStrip`'s card, name, badge and body inks are the base's lines (the card's base comment with them); the body keeps its rebuilt `FS['14']` (the base's `FS.md` 13 px), the badge its rebuilt `FS['14']` (the base's `FS.xs`). `withTierMark` gives the mark `ground="dark"` again. `TierStrip` and `withTierMark` serve only the closer: no split needed. `FounderSeatLine` is not drawn (Founder is invitation-only and filtered out): untouched.
+- Imports: `radius` (tokens), `R` and `ELEV` (theme) back; `SLATE_DEEP` out (its only reader was the strip). No new word, no new control, no new file in `src`. `LandingArtifacts.jsx` untouched (`cardStyle`, the plates' frame and every label keep their rebuilt values).
+
+THE MEASURE AGAIN on the build of the restored tree (port 4183), base beside it: 1 element "differs", the section's painting by its server's port alone; the one more element is step 7's `<br>`. Every fill, edge, corner, shadow and ink of the closing stop is the base's (CONFIRMED, `closerPaintDiff.mjs`).
+
+GUARDS (each through `sh scripts/gate-tail.sh`; red first on a scratch worktree at the starting tip 97f421224 with the new test files copied in):
+
+| Guard | Starting tip 97f421224 | This tree | Plant (red), restored |
+|---|---|---|---|
+| (a) `homeLanding`, arm 1 RE-CAST: the four stops before the closer square | green (a narrowing: the four were already square) | green | `panelStyle` given `borderRadius: 8`: red |
+| (a) `homeLanding`, arm 2 REPLACED: the closer's tier cards and marker are the base's drawing (the base's literals from table 1) | RED ("linear-gradient(...)" expected, `rgb(244, 234, 208)` received) | green | the dark dot's `borderRadius` dropped: red |
+| (b) `sellingDoors` rows 40/41, the closer line's mark | RED (`rgb(217, 181, 102)` expected, `rgb(92, 70, 27)` received) | green | `withTierMark` `ground="light"`: red (and arm 2 red) |
+
+Every plant restored by `cp`; `cmp` equal; sha256 66680aa38964d554 before and after. The old arm 1 (five stops, the closer in them) would be red on this tree by design: the closer is rounded again.
+
+(c) THE KILL LIST, set to the tree's counts in the same commit (the lane's base figures 82 / 59 / 157 / 160; none passed):
+
+| Ceiling | Lane's base | Before (97f421224) | After | Difference |
+|---|---|---|---|---|
+| borderRadius | 82 | 59 | 62 | +3 (the dot, the pill, the card) |
+| boxShadow | 59 | 48 | 49 | +1 (the dot's lift) |
+| rgbaLiterals | 157 | 138 | 150 | +12 (segment, dot, pill, the cards' tints, edges and inks) |
+| tintedCallouts | 160 | 158 | 158 | 0 |
+
+GATES BY NAME (`sh scripts/gate-tail.sh npx vitest run` the 18 files: step 3's fifteen, `contrast`, `rawButtonBaseline`, `phoneChromeFloor.census`): this tree 258 of 261 green; the starting tip 258 of 261 green; the same 3 reds on both, the lane's standing reds (`phoneChromeFloor.census` "the walk is live" 1,985 against 2,000 and "each surface matches its registry row", `proseNumerics` baseline). The census's moved surfaces are the same 20 lines on both trees (md5 equal), and `/home` is not among them: its row (`floored: 7, ruled: 2`) did not move. `doorSites.walker` green on both. eslint on the four changed files: clean.

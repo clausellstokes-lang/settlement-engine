@@ -22,11 +22,11 @@ import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
-import { fontFamily } from '../../design/tokens.js';
+import { fontFamily, radius } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, GOLD, GOLD_TXT, SLATE_DEEP,
+  INK, SECOND, BODY, GOLD, GOLD_TXT,
   PARCH, PARCH_100, BORDER, CARD,
-  FS, SP, sans, serif_,
+  FS, SP, R, ELEV, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
@@ -118,22 +118,28 @@ const capsLink = {
 const twoColGrid = (gap = 28) => ({ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap, alignItems: 'center' });
 
 // ── The salt-road waypoint spine (spec §4) ───────────────────────────────────
+// `dark` is the closer's marker alone, and it keeps the base's drawing (6fbd84e61): the round
+// pill on the dark ground, its round dot and its fading road segment. The owner struck the
+// square marker on the closer on 2026-12-09; the four stops before it keep theirs.
 function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }} aria-hidden="true">
       <div style={{
         width: 1, height: 56,
-        background: dark ? PARCH_100 : BORDER,
+        background: dark ? 'linear-gradient(rgba(244,234,208,0), rgba(244,234,208,0.55))' : BORDER,
       }} />
       <div style={{
         width: 11, height: 11, background: GOLD,
-        border: `2px solid ${CARD}`,
+        border: dark ? '2px solid rgba(251,245,230,0.9)' : `2px solid ${CARD}`,
+        ...(dark ? { borderRadius: radius.button, boxShadow: ELEV[1] } : null),
         margin: `${SP.sm}px 0`,
       }} />
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span style={{
           fontFamily: MONO, fontSize: FS['14'], letterSpacing: '0.12em', textTransform: 'uppercase',
-          color: BODY, background: CARD, border: `1px solid ${BORDER}`,
+          ...(dark
+            ? { color: 'rgba(244,234,208,0.85)', background: 'transparent', border: '1px solid rgba(244,234,208,0.35)', borderRadius: radius.button }
+            : { color: BODY, background: CARD, border: `1px solid ${BORDER}` }),
           padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
         }}>
           {pill}
@@ -446,7 +452,7 @@ function withTierMark(name, body) {
   return (
     <>
       {body.slice(0, cut)}
-      <UnderDevelopmentMark doors={REALM_STOP_DOORS} ground="light" />
+      <UnderDevelopmentMark doors={REALM_STOP_DOORS} ground="dark" />
       {body.slice(cut)}
     </>
   );
@@ -473,12 +479,18 @@ function TierStrip() {
     }}>
       {tiers.map((tier) => (
         <div key={tier.name} style={{
-          // Paper plates in a hairline frame with ink type on the closing painting (site-page
-          // landing step 3, ruling 5): Surveyor's violet and Cartographer's gold stay in the badge's ink.
-          background: CARD, border: `1px solid ${BORDER}`, padding: '18px 20px',
+          // The base's drawing (6fbd84e61), restored: the owner struck the paper plates on the
+          // closer on 2026-12-09. The type keeps its rebuilt sizes (nothing under 14 px at a desk).
+          background: tier.aiWall ? 'rgba(123,79,207,0.10)' : 'rgba(251,245,230,0.08)',
+          // Surveyor is walled in the violet AI channel (ruling #3); Cartographer
+          // keeps the gold accent; the rest read as quiet parchment.
+          border: tier.aiWall ? '1px solid rgba(123,79,207,0.5)'
+            : tier.accent ? '1px solid rgba(224,192,128,0.55)'
+            : '1px solid rgba(244,234,208,0.25)',
+          borderRadius: R.lg, padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: INK }}>{tier.name}</span>
+            <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: PARCH }}>{tier.name}</span>
             {/* Per-segment badge colour: the AI-channel band renders violet; a
                 'Premium' segment always renders gold; everything else follows
                 the tier's accent. Founder reads "By invitation" and is therefore
@@ -488,15 +500,15 @@ function TierStrip() {
             }}>
               {String(tier.badge).split(' · ').map((seg, i) => (
                 <span key={seg}>
-                  {i > 0 && <span style={{ color: SECONDARY_INK }}>{' · '}</span>}
-                  <span style={{ color: tier.aiWall ? SLATE_DEEP
-                    : (tier.accent || /^premium$/i.test(seg)) ? GOLD_TXT
-                    : SECONDARY_INK }}>{seg}</span>
+                  {i > 0 && <span style={{ color: 'rgba(244,234,208,0.7)' }}>{' · '}</span>}
+                  <span style={{ color: tier.aiWall ? 'rgba(180,150,235,1)'
+                    : (tier.accent || /^premium$/i.test(seg)) ? 'rgba(224,192,128,1)'
+                    : 'rgba(244,234,208,0.7)' }}>{seg}</span>
                 </span>
               ))}
             </span>
           </div>
-          <div style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 600, lineHeight: 1.55, color: BODY }}>
+          <div style={{ fontFamily: sans, fontSize: FS['14'], fontWeight: 600, lineHeight: 1.55, color: 'rgba(251,245,230,0.85)' }}>
             {withTierMark(tier.name, fillTierBody(tier.body))}
           </div>
           {tier.seatLive && <FounderSeatLine />}

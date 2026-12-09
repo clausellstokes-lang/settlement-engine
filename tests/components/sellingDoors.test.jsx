@@ -253,9 +253,7 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     expect(screen.queryByText(tl('realm.micro'))).toBeNull();
     const [line] = marks(closer);
     expect(marks(closer)).toHaveLength(1);
-    // The closer's tier strip is paper plates since site-page landing step 3 (2026-12-08):
-    // the mark takes its light-ground gold (GOLD_TXT_PAINTED), not the dark ground's GOLD_B.
-    expect(line.style.color).toBe('rgb(92, 70, 27)');
+    expect(line.style.color).toBe('rgb(217, 181, 102)');
     expect(line.parentElement.textContent).toBe('Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content.Under development');
     expect(line.nextSibling).toBeNull();
     expect(marks().length).toBe(3);
