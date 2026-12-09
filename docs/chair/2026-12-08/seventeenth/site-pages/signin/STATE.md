@@ -989,8 +989,45 @@ password?" as a plain square button, the error line in red ink at reading size u
 "Sign In" / "Create Account" tabs are unchanged. One thing found, not changed: pressing Escape inside the pop-up does not
 close it today (it never did since the lane began); the close cross does.
 
-## RESUME PLAN (SITE-PAGE SIGNIN 7, after the pop-up)
+## RESUME PLAN (SITE-PAGE SIGNIN 7 STOP <(2), the states nobody measured>)
 
-Built by this seat: (1) the pop-up (its code commit, its pictures' commit). LEFT, in order: (2) the states nobody measured
-in a browser, measured once (the seat's prompt, unit 2); (3) the close (the prompt's unit 3; SIGNIN 6's plan item 4).
-SETUP as SIGNIN 5's; the starting tip's build at `../prev` (`proofPages.mjs build --tree ../prev --work <dir>`).
+Built by this seat: (1) the pop-up, code `d8f0475b1`, pictures `5c84a8a8f` (the pictures' sha sent to the chair). This
+seat stopped BEFORE unit (2) at its context line (its own estimate near 95,000 of 110,000; unit (2) needs a base build, four
+page components and the recovery and sign-in service's answers read, and a stub tool written). WAITING ON THE CHAIR: the
+one-line question on the tabs (above); the Escape finding is for the chair to route, nothing to build here.
+LEFT, in order, for a successor:
+1. UNIT (2), measured once (ruling (B)'s remainder): Reset's question step and its sent notice; New password's no-link and
+   success states; Verify's and Confirmed's "Confirming", "Confirmed / Continue" and "Close this tab" phases. Each rendered
+   in a browser on the base `15a9dfd50b` (today) and the tip, the service answered by the tool only (no real account): first
+   screen at 1440 and 390, nothing off the sheet, no text under 14 px, the words equal to today's. A table, a STOP row for
+   any that fails. HOW (read, not built): the configured build sends every request off the machine through the tool's
+   route, so a state is reached by answering its requests: Reset's lookup and verify are the store's `authRecoveryLookup`
+   and `authRecoveryVerify` (the guard stubs them on the store with `{ exists: true, slot: 1, questionId: 'first_street' }`
+   and `{ ok: true }`); in a browser, answer the edge function they call with those bodies (read the store's two actions
+   for the URL and the shape first). New password's no-link state is what a configured build shows with no session (the
+   proof tool's `set-new-password` row already is it); its success needs a session and the password update answered: a
+   stored session the client reads (read how the store restores one) and the update request answered 200. Verify and
+   Confirmed: read each page's phases (`VerifyEmailPage.jsx`, `ConfirmEmailPage.jsx`) for what drives "Confirming" (a
+   request held unanswered), "Confirmed" (the verification answered with a session) and "Close this tab". Extend
+   `tools/firstScreen.mjs` with these states (it already takes a page's mode: see `MODAL_STATES`), or write one tool for
+   the table; each with its plant. "Today" for the words is the base build (`../base`, built by `proofPages.mjs build`).
+2. THE PROMPT'S POINT 4, a table in STATE: which pages are shorter or narrower than their paper today, with the pixels (the
+   sheet's box against the form's column and the page's last control; the ground's seat will declare a narrow column and a
+   later seat of this lane adopts it). Nothing built for it. The refusal notice's rubric (11 and 12 px through `ClerkNote`)
+   is the shared controls lane's.
+3. UNIT (3), THE CLOSE: merge the join (its tip `4945e44954647be866e0e7238b57006b961229eb` or later, read by ancestry of that
+   sha), the recipe's step 9 on the merge (keep every lane's outline and ground entries, run the generator and its check),
+   the gates by name (this seat's list in (1) and SIGNIN 5's), the proof tool on the merged tree (the family moved, every
+   other page equal to the pixel), the scroll proof as ruled ((C): these pages are under two screens, so the reference is
+   /terms and /pricing in the tree, three runs each turn about; a failing reading is ten fresh runs a row, judged by the
+   chair's rule: a real finding when the page's mean exceeds the reference's by more than twice the standard error of the
+   difference, both lists of ten sent), the print, the pictures out in their own commit, the owner's table whole (every
+   veto row old beside new with its wave; the census rows that moved, /register 6 to 7, /reset-password 6 to 7,
+   /set-new-password 5 to 6, /verify-email 5 to 3, /confirm-email 5 to 3, each with its cause, nothing re-recorded), the
+   reader's table whole, `SITE-PAGE SIGNIN BUILT <sha>`.
+SETUP (as this seat did it): fast-forward the checkout to the lane's tip; `npm ci`; `git worktree add --detach ../prev
+<tip>` and `../base 15a9dfd50b`, each with `node_modules` linked; `proofPages.mjs build --tree <tree> --work <dir>` (about
+4 minutes each, one at a time); the lane's tools take `--dist <work>/configured`; `take --only <ids> --chromium
+/opt/pw-browsers/chromium`.
+
+SITE-PAGE SIGNIN STOP <(2), the states nobody measured>
