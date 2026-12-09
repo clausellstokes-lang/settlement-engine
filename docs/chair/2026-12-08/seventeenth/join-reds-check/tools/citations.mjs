@@ -13,7 +13,7 @@ const NEW = git('show', `083a58869c:${DOC}`).split('\n');
 const paths = Object.fromEntries(git('ls-tree', '-r', '--name-only', TIP, 'src').split('\n').filter(Boolean)
   .filter((p) => /\/(AboutManifesto|CompareSection|FoundersRoll)\.jsx$/.test(p)).map((p) => [p.split('/').pop(), p]));
 const fileAt = (sha, name) => git('show', `${sha}:${paths[name] ?? git('log', '-1', '--format=', '--name-only', sha, '--', `*${name}`).trim()}`).split('\n');
-const ent = { '&rsquo;': '’', '&lsquo;': '‘', '&apos;': "'", '&quot;': '"', '&amp;': '&', '&mdash;': '—', '&ndash;': '–', '&nbsp;': ' ', '&hellip;': '…' };
+const ent = { '&rsquo;': '’', '&lsquo;': '‘', '&apos;': "'", '&quot;': '"', '&amp;': '&', '&mdash;': '\u2014', '&ndash;': '\u2013', '&nbsp;': ' ', '&hellip;': '…' };
 const tokens = (s) => s.replace(/&[a-z]+;/g, (e) => ent[e] ?? ' ').replace(/<\/?[A-Za-z][^>]*>/g, (t) => ` ${(t.match(/"[^"]*"|'[^']*'/g) || []).join(' ')} `)
   .replace(/[‘’']/g, '').toLowerCase().match(/[a-z0-9]+/g) || [];
 const contains = (hay, needle) => { if (!needle.length) return false; outer: for (let i = 0; i + needle.length <= hay.length; i++) { for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) continue outer; return true; } return false; };
