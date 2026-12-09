@@ -3265,3 +3265,103 @@ otherwise.
     (Account with the receipt, the Library, the DM Screen; then the Compendium's sections, the Gallery's pages 2 and
     3, the landing's Commons; the shell and footer last); SHARED CONTROLS 6; READER CLOSE 19. AT EVERY CHECK-IN,
     FIRST, the count of every running builder (correction (v)).
+- **T-55 FOUR SETS OF PICTURES TO THE OWNER (NEW PASSWORD THREE WAYS, THE LIGHTER PAPER, THE CLOSER PUT BACK,
+  PRICING'S PACKS); THE SIZE'S MECHANISM IS BUILT AND ITS REMAINING PROOFS ARE SEATED; A READER FINDS THAT A CURE OF
+  THE FIGURES LANE BREAKS A GUARANTEE THE BASE KEPT: IT DOES NOT JOIN AS BUILT; ADVANCED'S SCROLL COST IS THE GROUND'S
+  AND THE MASK IS ONLY A QUARTER OF IT; FOUR PAGE LANES STOP AND WAIT FOR THE GROUND; TWO SEATS SEATED; THREE
+  CORRECTIONS OF THE CHAIR (written 02:19 UTC on 2026-12-09).**
+  - 1. CORRECTIONS OF THE CHAIR (rule 18). (i) Two captions sent to the owner named wrong waves (the landing as wave
+    1, Pricing as wave 2); the roadmap's are 9 and 5; corrected to him in the same minute. A WAVE IS READ FROM THE
+    RECORD BEFORE IT IS WRITTEN IN A CAPTION. (ii) The chair began a private narrative of T-54's particulars and the
+    harness's safety check stopped that reply, with the instruction not to write it again in any wording. The private
+    part for that window is therefore an INDEX to the saved messages and restates nothing. FROM HERE: A SUCCESSOR SEAT
+    FOR A SECURITY-CLASS UNIT IS SEATED BY POINTER to the messages and the STATE that already exist, and the chair's
+    rulings on a security-class reader's report are given by the reader's own row labels. (iii) At this read the
+    notifications were read before the builders' counts (the order T-54 set is counts first). The counts were read one
+    seat a call right after: no running builder stood past 250,000; SERVER-VEIL 15, idle and closing, stood at
+    339,793.
+  - 2. PICTURES SENT TO THE OWNER, each with its tree named and what is his to strike. (a) New password at a desk
+    three ways in one picture (today; built, a long page's foot; one line's foot, 24 px), from the ground lane at
+    1a018761d merged in scratch with the sign-in lane: HE PICKS BY EYE, and every short page follows his pick. (b) The
+    lighter paper #EADDBA, today beside the new paper, on six of the eleven pictures taken (Terms, the Roadmap's
+    "Exploring" chip, the First Hundred, the Guide, and Terms and the First Hundred on a phone), from the paper-tone
+    lane at f34a9fa16. (c) The landing's closing section put back, today beside restored, the five texts still at the
+    14 px floor named, from the landing lane at 5abdfd2a6. (d) Pricing's credit packs, today's page beside the rebuilt
+    one with the chair's withdrawn sentence gone, from the pricing lane at 5b3caa7e4. NOT SENT as pictures: the
+    sign-in family's button labels at 14 px where they were 13 (said to him in words; the family's pictures are
+    re-taken once after the ground joins, since the paper's size and colour both change under them).
+  - 3. THE PAPER'S SIZE. SITE-GROUND 9 closed `STOP unit 2b proofs` at 8d7962f30. BUILT: 23d9bf3f3 (the mechanism,
+    with the fallback inside the function, from 640 px, `siteWash.css` only) and 1a018761d (the width name `form`, 572
+    px). RED FIRST: a short /terms read 267 px of room at the lane's earlier tip and 80 at the tip; both plants (the
+    anchor's name taken away; the declaration taken away) read 267, which is today's paper; the long page held 80 and
+    114. NOT RUN, and owed by SITE-GROUND 10: (a), (b), (e), (f), (g), the condition that the paper follows its
+    content without script, and (d) and (h) on the built tree (they were read with the mechanism applied in the page
+    only, 39 rows). ENGINES: only Chromium runs in a seat's container: PROVED IN CHROMIUM; IN SAFARI AND FIREFOX BY
+    THE STANDARD ONLY. FOR THE OWNER at 1440 by 900: New password's paper stops 139 px higher and stands 94 px
+    narrower; Reset 86 px higher; Verify and Confirmed 273 px higher; Sign in and Register only narrow by 94. RULED
+    for (g): one ten-run sitting by T-52, not three runs.
+  - 4. THE PAPER'S COLOUR. PAPER TONE 1 pushed 27d8f9fbe (the paper from one new token, #EADDBA; the re-sets under the
+    wash; the help mark's ink; ten guard arms red on the base and green on the tip) and f34a9fa16 (the Roadmap's
+    "Exploring" chip alone, its own commit, his to strike); pictures 2d82ff24f. Its proofs (a) to (g) are running.
+  - 5. THE PAPER'S COST. SITE-PAGE CREATE G's unit 0, one ten-run sitting on Advanced at 1440, the steady reading in
+    raster ms a frame: the base 14.192 (sd 0.584); the tip 19.565 (sd 0.799), a REAL finding (+5.373 against twice the
+    standard error, 0.626); the tip with the wash taken off that page 13.234, NO REAL DIFFERENCE; the tip with the
+    paper's mask alone off 18.293, STILL REAL (+4.101). RULED by T-53's first rule: THE SCROLL FINDING ON ADVANCED AT
+    1440 IS THE GROUND'S, PROVED BY TAKING THE WASH AWAY; IT MOVES TO THE GROUND'S LANE, HOLDS THE RELEASE, AND NO
+    LONGER HOLDS THE CREATE LANE'S JOINING. A NEW FACT FOR THE COST'S CURE: on that page the mask is about a quarter
+    of what the wash costs at a steady scroll, where PAPER COST 1 named the mask's filter as the whole cost at a jump
+    on Pricing and /terms. PAPER COST 1 is told to take the wash's parts away one at a time on Advanced before it
+    proposes, and to measure every candidate on three pages at both readings.
+  - 6. A READER'S FINDING THAT STOPS A JOIN. FIGURES CHECK 13 measured by execution, base beside tip, that unit 7d (i)
+    of the figures lane, as built, does not keep this guarantee, which the base kept in the measured cases: AN
+    IDENTIFIER ONCE GIVEN TO A THING THE OWNER ADDED IS NOT GIVEN AGAIN TO ANOTHER THING IN THE SAME RECORD. RULED:
+    UNIT 7d (i) DOES NOT JOIN AS BUILT. The form of its amend is ruled when the reader's whole word is in (its other
+    rows are being read); a successor of the figures lane builds it, red first on the reader's rows; the particulars
+    go by message only. THE CHAIR'S OWN PART: the unit's form was the chair's to rule and it accepted it; whether such
+    an identifier can come again was put to the reader as its first row because the chair doubted it, and the doubt
+    was right.
+  - 7. THE SIGN-IN FAMILY. SITE-PAGE SIGNIN 8 closed `STOP (3), waits for the ground` at d19051166. Its measure
+    (2213cce33): sixteen states at two widths, the service answered inside the browser, no real account: the words,
+    the fields with their attributes, the order of focus and the first screen are equal on every reached row. Its one
+    layout difference is cured at 910e3fcc9 in `sheetControls.jsx` only (the action labels at 14 px where the house
+    button printed 13; red first 3 failed of 20, then 20 passed; the plant red); the states then read EQUAL 32 of 32;
+    no label wraps; each action is 1 px taller and a sheet grows by 1 to 5 px. NEW PASSWORD'S SUCCESS NOTICE, measured
+    on both builds at both widths: the new password IS set (the service answers) and the page stays on "Working..."
+    (waited 60 s once): only the notice is missing. Nothing built; a proof by taking away is named and not run; IT IS
+    PUT TO THE OWNER, since what the family does moves only on his word.
+  - 8. CLOSES AND RULINGS. SITE-PAGE CREATE FIRST 5 `STOP (5), waits for the ground's cure on the join` at 51b98ff90:
+    units 3 and 4 built (644655055, d7f654f9b, 028b53de6); the refusal walker 13 to 14 arms, each of the chair's two
+    forms red when laid as a real file; R1'S ROW FOR THE OWNER: at 1440 the floating "Scroll to bottom" arrow newly
+    shows on Create's first screen for a visitor, a member and the note (the screen is taller by the paper's own foot;
+    at 390 never); the note gains role="note"; the base's own and not built: a fork whose script cannot be fetched
+    after the press prints no sentence. SITE-PAGE PRICING 8 `STOP unit 3` at 8e7e6dc1f: the sentence and its copy key
+    out at 5b3caa7e4, the selling pin green and every selling pin that reads /pricing green by name; what stands under
+    the packs' table moves 28 px up at 1440 and 29 at 390; its close proofs WAIT FOR THE GROUND like the sign-in
+    family's (they would be taken twice). ENGINE-CURE 13 closed (`BUILT` ad7ae5ccc; a3d74682b records the chair's
+    wrong time label). SITE-PAGE LANDING 7's two doubts accepted: at 390 no closing section exists on either build
+    (nothing to compare, no picture); five texts, not three, stand at the floor, and with the five at the base's sizes
+    the section reads 0 differing pixels of 1,035,360. SHARED CONTROLS 5 unit 5 at afecf2deae (the badge family in one
+    drawing); PILL NOT BUILT, a right stop: the launch pill is the owner's.
+  - 9. A READER'S WORD ON THE GALLERY. AMENDS CHECK 1, part A: `AC AMEND`. Row 1.1 STANDS (the spoken names read in a
+    browser's accessibility tree on three trees). Rows 2.1 and 2.2 AMEND: a phone arm stays green under a plant
+    because it reads before the press has settled; the head arm lost "exactly one head" and its negative reads one
+    file's source only. SITE-PAGE GALLERY 6 is seated to cure the two arms; no product file changes. THE GALLERY DOES
+    NOT JOIN until a reader has read the two arms again.
+  - 10. THE JOIN'S STANDING REDS, NAMED BY TWO LANES, FOR THE JOINER'S LIST AT THE FINAL TREE: `implementationPackets`
+    1 (the packet manifest still names the founder note's words as they were before the ruled words, so
+    `validate:packets` reads red on the join, and a push with no new commit runs the whole check and meets it);
+    `dossierProseManifest` 3; four bundle-freshness reds; the estate count (4,188 on Pricing's merge, 4,187 on the
+    join, the pin 3,996). None is a lane's to cure.
+  - 11. THE ORDER FROM HERE (the ground is the path everything waits on): the size's proofs and the owner's pick of
+    the foot; the colour's proofs; the cost's cure; PAGE CHECK GROUND's word on ebb3d3b30 and its merge by JOINER 15;
+    then one seat of the ground lane takes the colour and the cost's cure in and THE GROUND JOINS ONCE; then the
+    sign-in family, Pricing, Create's first screen, the landing, Create's desk form and the Compendium merge that join
+    and take their close proofs once.
+  - 12. SEATED: SITE-GROUND 10 on the ground lane at 8d7962f307 (the proofs, the pictures still owed with the phone
+    two ways, the other lanes' pages measured); SITE-PAGE GALLERY 6 on the Gallery lane at 7e20b85e5d. READ FIRST,
+    THEN SEAT was kept for both (their predecessors idle and closed).
+  - 13. OWED: as T-54's last point, and: the owner's pick of the foot to SITE-GROUND 10 by message when it comes;
+    SERVER-VEIL 16 by pointer once SERVER-VEIL 15 has closed; a successor of the figures lane once the reader's word
+    is whole; SITE-PAGE PRICING 9 and the sign-in family's close after the ground joins; a reader for GALLERY 6's two
+    arms; the ten seating prompts of 00:39 to 00:44 UTC are recovered whole into the private messages folder (ten of
+    ten).

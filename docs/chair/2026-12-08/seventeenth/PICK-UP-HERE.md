@@ -322,6 +322,9 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | FIGURES CHECK 13 (reader, T-54) | session_019yED1Q6vej3vmJFgkGce5m, `lane/figures-check-13-2026-12-09` from 73287b047d: the Power tab in the owner's player view; the identifier of an added thing (whether an ordinal can come again) |
 | ENGINE CHECK 6 (reader, T-54) | session_019yED1NZbhvthWiD4f4HmDa, `lane/engine-check-6-2026-12-09` from 6d48d6c902: the eviction family (rows B1, B2, B3-1, every B3-2 row of the lane's closing table) |
 | closed in T-54 | SHARED CONTROLS 4 `STOP <unit 5>` 14ef686986; SITE-PAGE GALLERY 5 `BUILT` b8533c7de (tip 7e20b85e5); SITE-PAGE GUIDE 5 `BUILT` 9392af7a7 (tip 8452b906b); DOORS 24 `BUILT` 1020450a07 (tip c27c403881); SITE-DEFECTS H `BUILT` 3e8f222dd (tip 481525cfe1); FIGURES 13 `STOP 7d (ii)` 73287b047d; ENGINE-CURE 13 `BUILT` ad7ae5ccc (tip 6d48d6c902); SITE-PAGE CREATE F `STOP (F, unit 2)` 2d91f0ab65; SITE-PAGE COMPENDIUM 8 `STOP <3>` efa40e4aa8; closing after its hash run: SERVER-VEIL 15 (384ec364ec at its last report) |
+| SITE-GROUND 10 (T-55) | session_019yED1PZJsRfkXVKB7mU1Lt, `lane/site-ground-2026-12-08` from 8d7962f307: the proofs not run on the built tree ((a), (b), (d), (e), (f), (g) by ten runs, (h), the paper following its content without script); the pictures still owed (four pages at a desk; the phone two ways); the other lanes' pages measured |
+| SITE-PAGE GALLERY 6 (T-55) | session_019yED1NLLFBeUo5QyDf7sj3, `lane/site-page-gallery-2026-12-08` from 7e20b85e5d: the reader's rows 2.1 and 2.2 (two arms made able to go red); no product file |
+| closed in T-55 | SITE-GROUND 9 `STOP unit 2b proofs` 8d7962f30 (built 23d9bf3f3, 1a018761d; pictures a72590998); SITE-PAGE SIGNIN 8 `STOP (3), waits for the ground` d19051166 (cure 910e3fcc9); SITE-PAGE CREATE FIRST 5 `STOP (5)` 51b98ff90; SITE-PAGE PRICING 8 `STOP unit 3` 8e7e6dc1f (the sentence off at 5b3caa7e4); ENGINE-CURE 13 `BUILT` ad7ae5ccc (tip a3d74682b) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -608,6 +611,18 @@ the owner's deploy order.
    settles them (the reader names what to look at). FOR HIS SIGNING AT THE FINAL TREE, added: the phone census's rows
    moved by the redrawn notice (the floored figure down by one on seven routes; /realm and /map 497 to 496), the
    public chrome census's notice row (1 to 0), and the Guide's row (12 to 8, 9 to 0, 3 to 1).
+
+24. NAMED FOR HIM (T-55). HIS PICK IS ASKED: New password three ways (today; the built foot; one line's foot): every
+   short page follows the one he picks. SENT TO HIM AS PICTURES: that picture; the lighter paper on six pictures (five
+   more taken, his for the asking); the landing's closing section put back (five small texts still at the 14 px floor;
+   "to the pixel" is his to say); Pricing's packs with the chair's sentence gone. SAID TO HIM IN WORDS: the sign-in
+   family's buttons print their words at 14 px where they printed 13 (each button 1 px taller); Create's first screen
+   at a desk newly shows the floating "Scroll to bottom" arrow (the screen is taller by the paper's foot); on a phone
+   the landing has no closing section today and none is added. HIS TWO QUESTIONS OF ITEM 23 STAND (Escape on the
+   sign-in pop-up; New password's missing success notice: measured again, the password is set and only the notice is
+   missing). THE CHAIR'S CAPTIONS NAMED TWO WAVES WRONGLY (the landing is wave 9, Pricing wave 5); corrected to him at
+   once. FOR HIS SIGNING AT THE FINAL TREE, added: the phone census's rows moved by the badge family (the liveness
+   floor read 1,999 against 2,000), and the join's standing reds of T-55's tenth point.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
