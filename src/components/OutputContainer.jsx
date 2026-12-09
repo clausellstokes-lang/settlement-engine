@@ -3,7 +3,7 @@ import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { FS, MUTED, SP, sans, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
 import { MapPin, Coins, Building2, Shield, Swords, Users, History, Package, CircleCheckBig, Compass, Cog, StickyNote, Sparkles, Drama, ScrollText, Clock } from 'lucide-react';
-import { useStore } from '../store/index.js';
+import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import LifecycleSpine from './primitives/LifecycleSpine.jsx';
@@ -449,7 +449,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const publicDossier = readOnly && !saveId;
   // THE VOICES' AUDIENCE (S-G1, the chair's ruling E28 point 12): the owner's own page hears the townspeople's quotes;
   // the shared page and the player view hear none. Given ONCE, here, with the record every card's slot reads.
-  const voicesCustomTraditions = useStore(s => s.customContent?.traditions);
+  const voicesCustomTraditions = useStore(shownCustomTraditions);
   const voicesAudience = React.useMemo(() => ({
     audience: !playerView && !publicDossier ? 'owner' : 'reader',
     settlement: rawSettlement,

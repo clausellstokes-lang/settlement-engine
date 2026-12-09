@@ -17,4 +17,5 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/home/LandingBelowFold.jsx', doors: ['realm'], cure: 'withheld', what: "the third stop's See Cartographer control and its caption" },
   { file: 'src/components/PricingPage.jsx', doors: ['realm'], cure: 'marked', what: "the price page's subtitle, which says the Realm runs (its service line moved into the plan table, PricingBands)" },
   { file: 'src/lib/seo.js', doors: ['realm'], cure: 'withheld', what: "the price page's search clause that sells the Realm" },
+  { file: 'src/components/account/AccountSubscriptionSection.jsx', doors: ['realm', 'custom-content'], cure: 'marked', what: "SB3: what the top tier unlocks, the sentence that names neighbours and custom content" },
 ]);

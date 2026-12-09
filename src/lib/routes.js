@@ -64,7 +64,7 @@ export const ROUTES = Object.freeze([
   { view: 'home',                  path: '/home',                  title: 'Welcome' },
   // UX Phase 4 — `settlements` keeps its view id + /settlements path (back-compat),
   // but the nav LABEL becomes "Library" (via the nav.label below).
-  { view: 'settlements',           path: '/settlements',           title: 'Your Library',                  nav: { label: 'Library',    order: 30 } },
+  { view: 'settlements',           path: '/settlements',           title: 'Library',                       nav: { label: 'Library',    order: 30 } },
   // UX Phase 4 — the Realm hub: the simulation's new IA home (World Map + Pulse +
   // Chronicle + Pantheon as one destination). The old World Map lives here as the
   // Map sub-tab. `/map` (and `?view=map`) redirect into `/realm` — see

@@ -136,7 +136,7 @@ describe('A5 — Account Support section (FAQ-first + tickets)', () => {
     const Section = await importSection();
     render(<Section operatorMessage={{ id: 'message-7', kind: 'direct', subject: 'A concern about your gallery item' }} />);
 
-    expect((await screen.findByRole('status')).textContent).toMatch(/linked to that notice/i);
+    expect((await screen.findByRole('status')).textContent).toMatch(/This ticket is linked to it/i);
     expect(screen.getByLabelText(/subject/i).value).toBe('Re: A concern about your gallery item');
     expect(screen.getByLabelText(/^category$/i).value).toBe('account');
     fireEvent.change(screen.getByLabelText(/describe your issue/i), { target: { value: 'Here is the context.' } });

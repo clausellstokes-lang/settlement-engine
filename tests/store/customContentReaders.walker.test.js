@@ -52,15 +52,9 @@ export const READERS = Object.freeze({
   'src/components/settlement/EventComposer.jsx': [DRAW, 'the composer offers'],
   'src/store/settlementContentRuntime.js': [DRAW, 'a generation and a re-roll'],
   'src/store/settlementDeityHelpers.js': [DRAW, 'a deity given to a town'],
+  'src/lib/customContentDraw.js': [DRAW, "the library's traditions a town's pages show"],
   // DISPLAY — what is stored, or what a town carries
-  'src/components/OutputContainer.jsx': [DISPLAY, "a town's traditions voiced"],
   'src/components/account/AccountDataPrivacySection.jsx': [DISPLAY, "the account's data export"],
-  'src/components/dossier/DossierSearchBar.jsx': [DISPLAY, "search over a town's traditions"],
-  'src/components/dossier/DossierSearchResults.jsx': [DISPLAY, "search over a town's traditions"],
-  'src/components/generate/ExportDraftButton.jsx': [DISPLAY, "a draft's traditions in its export"],
-  'src/components/new/tabs/TraditionsTab.jsx': [DISPLAY, "a town's traditions"],
-  'src/components/session/SessionMode.jsx': [DISPLAY, "a town's traditions at the table"],
-  'src/components/settlements/SettlementCard.jsx': [DISPLAY, "a saved town's traditions"],
   'src/lib/accountData.js': [DISPLAY, "the account's data count and export"],
   // CLOSED — the closed page's own files and its domain code
   'src/components/EntityPicker.jsx': [CLOSED, 'mounted by compendium/Dependencies.jsx'],
@@ -137,6 +131,6 @@ describe('the readers of the stored custom content library', () => {
   it('the classes, counted', () => {
     const count = (c) => Object.values(READERS).filter(([k]) => k === c).length;
     expect({ DRAW: count(DRAW), DISPLAY: count(DISPLAY), CLOSED: count(CLOSED), MEASURED: count(MEASURED) })
-      .toEqual({ DRAW: 6, DISPLAY: 9, CLOSED: 16, MEASURED: 9 });
+      .toEqual({ DRAW: 7, DISPLAY: 2, CLOSED: 16, MEASURED: 9 });
   });
 });

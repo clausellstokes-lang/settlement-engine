@@ -1,0 +1,436 @@
+RULED-4	PAGE-account-2.md	A1	cut	BUILD	AccountPage.jsx:504
+RULED-4	PAGE-account-2.md	A2	kept	kept	
+RULED-4	PAGE-account-2.md	A3	kept	kept	src/components/account/AccountNav.jsx:45-52
+RULED-4	PAGE-account-2.md	E1	changed (c)	BUILD	AccountPage.jsx
+RULED-4	PAGE-account-2.md	E2	changed (c)	BUILD	AccountPage.jsx
+RULED-4	PAGE-account-2.md	E3	kept	kept	AccountPage.jsx
+RULED-4	PAGE-account-2.md	E4	kept	kept	AccountPage.jsx
+RULED-4	PAGE-account-2.md	E5	kept	kept	AccountPage.jsx
+RULED-4	PAGE-account-2.md	E6	kept	kept	AccountPage.jsx
+RULED-4	PAGE-account-2.md	E7	kept	kept	AccountPage.jsx
+RULED-4	PAGE-account-2.md	D1	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D2	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D3	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D4	changed (a), census	BUILD	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D5	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D6	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D7	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D8	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D9	changed (c)	BUILD	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D10	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D11	changed (a), census	BUILD	src/lib/saves.js:858-865 AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D12	changed (a)	BUILD	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D13	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D14	kept	kept	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D15	changed (a), census	BUILD	supabase/functions/_shared/accountDeletionCleanup.ts:9-10 supabase/functions/account-deletion-worker/index.ts:45 src/com
+RULED-4	PAGE-account-2.md	D16	changed (a)	BUILD	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D17	changed (a)	BUILD	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D18	cut	BUILD	AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	D19	changed (a)	BUILD	DeleteConfirmation.jsx:36 AccountDataPrivacySection.jsx
+RULED-4	PAGE-account-2.md	AC1		cross-ref D4	
+RULED-4	PAGE-account-2.md	AC2		cross-ref D11	
+RULED-4	PAGE-account-2.md	AC3		cross-ref D15	
+RULED-4	PAGE-account-2.md	AC4		BUILD (RULED-4 s5 form)	AccountAiKeysSection.jsx:183
+RULED-4	PAGE-account-2.md	AC5		cross-ref RULED-6 ID3	AccountIdentitySection.jsx:287
+RULED-4	PAGE-account-2.md	AC6		cross-ref RULED-6 EP9	AccountEmailPreferencesSection.jsx:193
+RULED-4	PAGE-account-2.md	AC7		cross-ref RULED-6 P5	PrivacySettings.jsx:167
+RULED-4	PAGE-account-2.md	AC8		cross-ref RULED-6 SQ2/SQ7	src/copy/en.js:329
+RULED-4	PAGE-account-2.md	ML1		OTHER: B (the mails)	src/lib/emailTemplates.js:64-80 send-email/index.ts
+RULED-4	PAGE-account-2.md	ML2		OTHER: B (the mails)	emailTemplates.js:81-94
+RULED-4	PAGE-account-2.md	ML3		OTHER: B (the mails)	emailTemplates.js:95-112 send-email/index.ts:120
+RULED-4	PAGE-account-2.md	ML4		OTHER: B (the mails)	supabase/functions/send-email/index.ts:195-208
+RULED-6	PAGE-account-3.md	P1	kept	kept	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P2	kept	kept	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P3	kept	kept	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P4	kept	kept	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P5	by message	NOT BUILT: by message	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P6	by message	NOT BUILT: by message	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P7	by message	NOT BUILT: by message	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P8	kept	kept	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P9	kept	kept	analytics.js:106-120 analyticsProvider.js:20-22 ingest-events/index.ts:221-233 src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P10	changed (c)	BUILD	consent.js:94-104 src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P11	by message	NOT BUILT: by message	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P12	by message	NOT BUILT: by message	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P13	by message	NOT BUILT: by message	consent.js:80 src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P14	changed (a)	BUILD	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P15	changed (c)	BUILD	src/lib/operatorMessageExport.js:17 src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P16	cut	BUILD	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	P17	kept	kept	src/components/PrivacySettings.jsx
+RULED-6	PAGE-account-3.md	ID1	kept	kept	src/components/account/AccountIdentitySection.jsx
+RULED-6	PAGE-account-3.md	ID2	kept	kept	src/components/account/AccountIdentitySection.jsx
+RULED-6	PAGE-account-3.md	ID3	changed (a)	BUILD	src/components/account/AccountIdentitySection.jsx
+RULED-6	PAGE-account-3.md	ID4	changed (a)	BUILD	src/components/account/AccountIdentitySection.jsx
+RULED-6	PAGE-account-3.md	ID5	kept	kept	src/components/account/AccountIdentitySection.jsx
+RULED-6	PAGE-account-3.md	ID6	kept	kept	src/components/account/AccountIdentitySection.jsx
+RULED-6	PAGE-account-3.md	ID7	kept, trace owed	kept	src/components/account/AccountIdentitySection.jsx
+RULED-6	PAGE-account-3.md	SQ1	kept	kept	src/copy/en.js
+RULED-6	PAGE-account-3.md	SQ2	changed (a)	BUILD	src/copy/en.js
+RULED-6	PAGE-account-3.md	SQ3	kept	kept	src/copy/en.js
+RULED-6	PAGE-account-3.md	SQ4	kept	kept	src/copy/en.js
+RULED-6	PAGE-account-3.md	SQ5	kept	kept	src/copy/en.js
+RULED-6	PAGE-account-3.md	SQ6	kept	kept	src/copy/en.js
+RULED-6	PAGE-account-3.md	SQ7	changed (a)	BUILD	src/copy/en.js
+RULED-6	PAGE-account-3.md	SQ8	kept	kept	src/copy/en.js
+RULED-6	PAGE-account-3.md	SQ9	kept	kept	src/copy/en.js
+RULED-6	PAGE-account-3.md	SQ10	kept	kept	src/copy/en.js
+RULED-6	PAGE-account-3.md	EP1	kept	kept	src/components/account/AccountEmailPreferencesSection.jsx src/lib/emailPreferences.js
+RULED-6	PAGE-account-3.md	EP2	kept	kept	src/components/account/AccountEmailPreferencesSection.jsx src/lib/emailPreferences.js
+RULED-6	PAGE-account-3.md	EP3	changed (c)	BUILD	src/components/account/AccountEmailPreferencesSection.jsx src/lib/emailPreferences.js
+RULED-6	PAGE-account-3.md	EP4	kept	kept	src/components/account/AccountEmailPreferencesSection.jsx src/lib/emailPreferences.js
+RULED-6	PAGE-account-3.md	EP5	kept	kept	emailPreferences.js:27 src/components/account/AccountEmailPreferencesSection.jsx src/lib/emailPreferences.js
+RULED-6	PAGE-account-3.md	EP6	changed (a)	BUILD	emailPreferences.js:28 supabase/functions/admin-actions/index.ts:513-516 src/components/account/AccountEmailPreferencesS
+RULED-6	PAGE-account-3.md	EP7	by message	NOT BUILT: by message	emailPreferences.js:32-33 src/components/account/AccountEmailPreferencesSection.jsx src/lib/emailPreferences.js
+RULED-6	PAGE-account-3.md	EP8	cut, the owner's	BUILD (switch cut from the list)	emailPreferences.js:37-38 src/components/account/AccountEmailPreferencesSection.jsx src/lib/emailPreferences.js
+RULED-6	PAGE-account-3.md	EP9	by message	NOT BUILT: by message	src/components/account/AccountEmailPreferencesSection.jsx src/lib/emailPreferences.js
+RULED-6	PAGE-account-3.md	X1		hold (builder checks "cannot be undone")	AccountDataPrivacySection.jsx:582 src/lib/saves.js:858-865
+RULED-6	PAGE-account-3.md	X2		BUILD (gains one sentence)	
+RULED-6	PAGE-account-3.md	X3		kept	
+RULED-6	PAGE-account-3.md	X4		kept	
+RULED-6	PAGE-account-3.md	X5		kept	
+RULED-6	PAGE-account-3.md	X6		kept	
+RULED-6	PAGE-account-3.md	X7		kept	
+RULED-6	PAGE-account-3.md	X8		kept	
+RULED-6	PAGE-account-3.md	X9		kept	PrivacySettings.jsx:168
+RULED-6	PAGE-account-3.md	X10		kept	src/components/DeleteConfirmation.jsx:36
+RULED-6	PAGE-account-3.md	X11		kept	
+RULED-6	PAGE-account-3.md	X12		NOT BUILT: by message; server text	supabase/functions/account-actions/index.ts:498-503
+RULED-8	PAGE-account-4.md	PS1	kept	kept	src/components/account/AccountProfileSection.jsx src/components/AccountPage.jsx
+RULED-8	PAGE-account-4.md	PS2	kept	kept	en.js:1018 src/components/account/AccountProfileSection.jsx src/components/AccountPage.jsx
+RULED-8	PAGE-account-4.md	PS3	kept	kept	src/config/pricing.js:151 src/components/account/AccountProfileSection.jsx src/components/AccountPage.jsx
+RULED-8	PAGE-account-4.md	PS4	kept	kept	src/components/account/AccountProfileSection.jsx src/components/AccountPage.jsx
+RULED-8	PAGE-account-4.md	PS5	changed (b)	BUILD	en.js:1245 AccountPage.jsx:173-174 AccountSupportSection.jsx:26 AccountPage.jsx:172-176 src/components/account/AccountPr
+RULED-8	PAGE-account-4.md	PS6	kept	kept	en.js:1238 AccountPage.jsx:202 src/components/account/AccountProfileSection.jsx src/components/AccountPage.jsx
+RULED-8	PAGE-account-4.md	FC1	kept	kept	FounderCreditToggle.jsx:67 src/components/account/AccountProfileSection.jsx src/components/AccountPage.jsx
+RULED-8	PAGE-account-4.md	FC2	kept	kept	FounderCreditToggle.jsx:72 src/components/howto/AboutManifesto.jsx:393 src/components/account/AccountProfileSection.jsx 
+RULED-8	PAGE-account-4.md	FB1	kept	kept	FounderChairBio.jsx:108 src/components/account/AccountProfileSection.jsx src/components/AccountPage.jsx
+RULED-8	PAGE-account-4.md	FB2	changed (a)	BUILD	FounderChairBio.jsx:110-111 src/components/account/AccountProfileSection.jsx src/components/AccountPage.jsx
+RULED-8	PAGE-account-4.md	FB3	changed (c)	BUILD	FounderChairBio.jsx:39-40 src/lib/foundersHall.js:342-343 src/components/account/AccountProfileSection.jsx src/component
+RULED-8	PAGE-account-4.md	FB4	changed (b)	BUILD	FounderChairBio.jsx:41 foundersHall.js:392 src/components/account/AccountProfileSection.jsx src/components/AccountPage.j
+RULED-8	PAGE-account-4.md	FB5	kept	kept	FounderChairBio.jsx:135 src/components/account/AccountProfileSection.jsx src/components/AccountPage.jsx
+RULED-8	PAGE-account-4.md	SE1	kept	kept	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE2	kept	kept	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE3	kept	kept	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE4	kept	kept	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE5	changed (c)	BUILD	src/lib/authSecurity.js:86-87 src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE6	kept	kept	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE7	kept	kept	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE8	kept	kept	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE9	kept	kept	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE10	changed (b)	BUILD	AuthPanel.jsx src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE11	cut, the owner's	BUILD (block cut, RULED-8 s3)	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE12	kept	kept	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE13	changed (c)	BUILD	src/lib/sessionClient.js:13-25 src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SE14	changed (a)	BUILD	src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	RQ1	kept	kept	AccountRecoveryQuestionsSection.jsx:149 src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSectio
+RULED-8	PAGE-account-4.md	RQ2	NEW (c), defect	BUILD	en.js src/components/account/AccountSecuritySection.jsx AccountRecoveryQuestionsSection.jsx
+RULED-8	PAGE-account-4.md	SB1	changed (a)	BUILD	en.js:1019 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	SB2	changed (a)	BUILD	en.js:1021-1024 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	SB3	door, not in the census	NOT BUILT: door reader	AccountSubscriptionSection.jsx:91 src/config/pricing.js:271 src/components/account/AccountSubscriptionSection.jsx src/co
+RULED-8	PAGE-account-4.md	SB4	changed (b)	BUILD	src/components/legal/TermsPage.jsx:166-167 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	SB5	kept	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	SB6	changed (a)	BUILD	pricing.js:271 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	SB7	kept, listed	listed	AvailableAtLaunchPill.jsx:17 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	SB8	kept	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	SB9	changed (c)	BUILD	en.js:1025 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	SB10	kept	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	PH1	kept	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	PH2	changed (c)	BUILD	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	PH3	kept	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	PH4	kept, listed	listed	purchaseHistory.js:26-41 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	PH5	kept	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	AR1	kept	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	AR2	changed (a)	BUILD	AccountSubscriptionSection.jsx:183-189 supabase/functions/_shared/autoReload.ts:1-28 src/lib/autoReloadClient.js:21 src/
+RULED-8	PAGE-account-4.md	AR3	kept	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	AR4	kept, PLAUSIBLE	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	AR5	kept	kept	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	AR6	NEW (c), defect	BUILD	src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	RF1	changed (a)	BUILD	en.js:1029 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	RF2	changed (c)	BUILD	en.js:1030 supabase/functions/stripe-webhook/index.ts:521-532 src/components/account/AccountSubscriptionSection.jsx src/
+RULED-8	PAGE-account-4.md	RF3	kept	kept	en.js:1031 stripe-webhook/index.ts:552 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	RF4	kept	kept	en.js:1032-1034 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	RD1	changed (a)	BUILD	en.js:1037 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	RD2	changed (a)	BUILD	en.js:1038 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	RD3	kept	kept	en.js:1039-1041 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	RD4	changed (c)	BUILD	en.js:1042 AccountPage.jsx:262 supabase/functions/create-checkout/index.ts:16-23 src/components/account/AccountSubscript
+RULED-8	PAGE-account-4.md	RD5	kept	kept	en.js:1043 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	RD6	changed (c)	BUILD	en.js:1044 ReferralRedeemBlocks.jsx:172-176 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	RD7	kept	kept	en.js:1046 src/components/account/AccountSubscriptionSection.jsx src/copy/en.js
+RULED-8	PAGE-account-4.md	MS1	kept	kept	AccountMessagesSection.jsx OperatorMessagesProvider.jsx
+RULED-8	PAGE-account-4.md	MS2	changed (c)	BUILD	AccountMessagesSection.jsx OperatorMessagesProvider.jsx
+RULED-8	PAGE-account-4.md	MS3	changed (c)	BUILD	AccountMessagesSection.jsx OperatorMessagesProvider.jsx
+RULED-8	PAGE-account-4.md	MS4	kept	kept	AccountMessagesSection.jsx OperatorMessagesProvider.jsx
+RULED-8	PAGE-account-4.md	MS5	changed (a)	BUILD	AccountMessagesSection.jsx OperatorMessagesProvider.jsx
+RULED-8	PAGE-account-4.md	MS6	changed (b)	BUILD	AccountSupportSection.jsx:26 AccountPage.jsx:454-458 AccountMessagesSection.jsx OperatorMessagesProvider.jsx
+RULED-8	PAGE-account-4.md	MS7	kept	kept	AccountMessagesSection.jsx OperatorMessagesProvider.jsx
+RULED-8	PAGE-account-4.md	MS8	changed (b)	BUILD	AccountMessagesSection.jsx OperatorMessagesProvider.jsx
+RULED-8	PAGE-account-4.md	SU1	kept	kept	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	SU2	changed (a)	BUILD	supabase/functions/admin-actions/index.ts:1806-1828 AccountTickets.jsx:320-330 AccountSupportSection.jsx AccountTickets.
+RULED-8	PAGE-account-4.md	TK1	kept	kept	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK2	changed (c)	BUILD	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK3	changed (c)	BUILD	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK4	changed (c)	BUILD	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK5	changed (c)	BUILD	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK6	kept	kept	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK7	changed (a)	BUILD	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK8	kept	kept	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK9	by message	NOT BUILT: by message	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK10	kept	kept	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	TK11	kept	kept	AccountSupportSection.jsx AccountTickets.jsx
+RULED-8	PAGE-account-4.md	DA1	changed (a)	BUILD	en.js:1210 AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA2	kept	kept	en.js:1211 AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA3	changed (c)	BUILD	src/store/accountImportBody.js:14-15 AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA4	changed (c)	BUILD	AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA5	changed (c)	BUILD	AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA6	kept	kept	en.js:1218 AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA7	kept	kept	src/store/authSlice.js:802-811 AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA8	kept; door	NOT BUILT: door	AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA9	door, not in the census	NOT BUILT: door	AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA10	changed (c)	BUILD	accountImportBody.js:72-74 AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA11	changed (c)	BUILD	accountImportBody.js:771 AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA12	door, not in the census	NOT BUILT: door	accountImportBody.js:209 AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA13	kept	kept	AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA14	kept; door	NOT BUILT: door	AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA15	door, not in the census	NOT BUILT: door	AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	DA16	kept	kept	AccountDataPrivacySection.jsx
+RULED-8	PAGE-account-4.md	PP1	changed (a)	BUILD (mount withheld, RULED-8 s3)	AccountPreferencesSection.jsx
+RULED-8	PAGE-account-4.md	PP2	defect	withheld with PP1	AccountPreferencesSection.jsx
+RULED-8	PAGE-account-4.md	PP3	defect	withheld with PP1	AccountPreferencesSection.jsx
+RULED-8	PAGE-account-4.md	PP4	defect	withheld with PP1	AccountPreferencesSection.jsx
+RULED-8	PAGE-account-4.md	PP5	door; defect	withheld with PP1; door	AccountPreferencesSection.jsx
+RULED-8	PAGE-account-4.md	PP6	defect	withheld with PP1	AccountPreferencesSection.jsx
+RULED-8	PAGE-account-4.md	AK1	changed (b)	BUILD	AccountPage.jsx:397 AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK2	changed (c)	BUILD	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK3	kept	kept	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK4	changed (a)	BUILD	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK5	kept	kept	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK6	changed (c)	BUILD	surveyor-byok/index.ts:15-23 probeCore.ts:60 AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK7	kept	kept	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK8	changed (a)	BUILD	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK9	changed (a)	BUILD	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK10	kept	kept	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK11	changed (c)	BUILD	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK12	kept	kept	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK13	changed (c)	BUILD	ai-analyst/index.ts:296 construct-settlement/index.ts:243 construct-realm/index.ts:244 custom-content/index.ts:267 inter
+RULED-8	PAGE-account-4.md	AK14	changed (c)	BUILD	construct-settlement/index.ts:238-255 AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK15	changed (c)	BUILD	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AK16	kept	kept	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AU1	kept	kept	AiUsageDashboard.jsx:92 AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AU2	changed (c)	BUILD	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	AU3	changed (c)	BUILD	AccountAiKeysSection.jsx AiUsageDashboard.jsx
+RULED-8	PAGE-account-4.md	SO1	changed (a)	BUILD	src/components/AccountPage.jsx
+RULED-9	PAGE-early-access.md	H1	listed	listed (his)	src/components/HomeLanding.jsx
+RULED-9	PAGE-early-access.md	H2	listed	listed (his)	
+RULED-9	PAGE-early-access.md	EA1	changed (a)	OTHER: A (landing)	src/copy/landing.js:289 src/components/home/LandingBelowFold.jsx:467-474 src/config/entitlementLadder.js:130 LandingBelo
+RULED-9	PAGE-early-access.md	EA2	changed (a)	OTHER: A (Pricing)	src/copy/pricingPage.js:35 src/components/pricing/PricingBands.jsx:68-73 pricingPage.js:36
+RULED-9	PAGE-early-access.md	EA3	changed (c); his to choose	BUILD (the chair's pick)	src/components/surveyor/surveyorPanelKit.jsx:49 src/components/surveyor/SurveyorWorkshop.jsx:257-259 surveyorPanelKit.js
+RULED-9	PAGE-early-access.md	EA4	listed; FOR THE OWNER	listed	src/copy/en.js:652 src/components/pricing/PricingTierCards.jsx:74 src/components/PricingPage.jsx:361 src/components/Anon
+RULED-9	PAGE-early-access.md	EA5	listed; FOR THE OWNER	listed	src/copy/en.js:710 PricingTierCards.jsx:71
+RULED-9	PAGE-early-access.md	EA6	listed	listed	src/components/organic/samples/fixtures.js:73 src/components/organic/samples/registry.jsx src/components/OutputContainer
+RULED-9	PAGE-early-access.md	LA1	kept, listed (W-166)	listed	src/components/primitives/AvailableAtLaunchPill.jsx:17
+RULED-9	PAGE-early-access.md	LA2	see the frame	kept	src/components/primitives/AvailableAtLaunchDialog.jsx:34
+RULED-9	PAGE-frame.md	NV1	kept	kept	
+RULED-9	PAGE-frame.md	NV2	door	NOT BUILT: door	
+RULED-9	PAGE-frame.md	AM1	kept; listed	listed	
+RULED-9	PAGE-frame.md	AM2	kept	kept	
+RULED-9	PAGE-frame.md	AM3	kept	kept	
+RULED-9	PAGE-frame.md	AM4	kept	kept	
+RULED-9	PAGE-frame.md	AM5	ruled	kept	
+RULED-9	PAGE-frame.md	AM6	changed (a)	BUILD	
+RULED-9	PAGE-frame.md	AM7	listed	listed	
+RULED-9	PAGE-frame.md	AM8	kept; listed	listed	
+RULED-9	PAGE-frame.md	AM9	listed	listed	tests/build/previewPersonaAbsent.test.js
+RULED-9	PAGE-frame.md	FT1	kept	kept	
+RULED-9	PAGE-frame.md	FT2	kept	kept	
+RULED-9	PAGE-frame.md	FT3	ruled	kept	
+RULED-9	PAGE-frame.md	FT4	kept; listed	listed	components/AccountPage.jsx:394 components/account/AccountSupportSection.jsx:2-14
+RULED-9	PAGE-frame.md	FW1	kept	kept	
+RULED-9	PAGE-frame.md	FW2	changed (c)	BUILD	
+RULED-9	PAGE-frame.md	FW3	changed (c)	BUILD (with its condition)	
+RULED-9	PAGE-frame.md	FW4	kept	kept	
+RULED-9	PAGE-frame.md	FW5	kept; defect	kept	
+RULED-9	PAGE-frame.md	FW6	kept	kept	
+RULED-9	PAGE-frame.md	FW7	kept	kept	
+RULED-9	PAGE-frame.md	FW8	changed (c)	BUILD	
+RULED-9	PAGE-frame.md	FW9	kept	kept	
+RULED-9	PAGE-frame.md	RB1	kept	kept	
+RULED-9	PAGE-frame.md	RB2	changed (c)	BUILD	
+RULED-9	PAGE-frame.md	RB3	kept	kept	
+RULED-9	PAGE-frame.md	FE1	changed (b)	BUILD	components/surveyor/SurveyorWorkshop.jsx:268-275 copy/en.js:1173-1175
+RULED-9	PAGE-frame.md	FE2	changed (c)	BUILD	
+RULED-9	PAGE-frame.md	FE3	kept	kept	
+RULED-9	PAGE-frame.md	FE4	kept	kept	copy/en.js:1173-1175
+RULED-9	PAGE-frame.md	FE5	door	NOT BUILT: door	copy/en.js:1209 components/WorldMap.jsx:852-855
+RULED-9	PAGE-frame.md	RT1	changed (c)	BUILD	
+RULED-9	PAGE-frame.md	RT2	by message	NOT BUILT: by message	
+RULED-9	PAGE-frame.md	RT3	NEW (c)	BUILD	
+RULED-9	PAGE-frame.md	DE1	changed (c)	NOT BUILT: a dossier line (settlementDetail/)	
+RULED-9	PAGE-frame.md	NF1	kept	kept	copy/en.js:551-552 AppViews.jsx:154
+RULED-9	PAGE-frame.md	NF2	kept	kept	components/NotFoundNotice.jsx
+RULED-9	PAGE-frame.md	AQ1	kept	kept	copy/en.js:544
+RULED-9	PAGE-frame.md	AQ2	changed (c)	OTHER: B (sign-in page)	copy/en.js:545 components/auth/SignInPage.jsx:46-55
+RULED-9	PAGE-frame.md	LD1	listed	listed	primitives/AvailableAtLaunchPill.jsx:17
+RULED-9	PAGE-frame.md	LD2	changed (c)	BUILD	components/generate/ExportDraftButton.jsx:92-99 components/primitives/exportLaunchGate.js:29-31 settlements/CampaignFold
+RULED-9	PAGE-frame.md	LD3	kept	kept	
+RULED-9	PAGE-frame.md	LD4	door	NOT BUILT: door	
+RULED-9	PAGE-frame.md	LO1	kept	kept	AppViews.jsx:118
+RULED-9	PAGE-frame.md	SN1	kept	kept	
+RULED-9	PAGE-frame.md	SN2	kept	kept	
+RULED-9	PAGE-frame.md	SE1	changed (c)	BUILD (with its condition)	
+RULED-9	PAGE-frame.md	SE2	kept	kept	
+RULED-9	PAGE-frame.md	CS1	changed (a)	BUILD	
+RULED-9	PAGE-frame.md	CS2	changed (c)	BUILD	
+RULED-9	PAGE-frame.md	CS3	changed (c)	BUILD	
+RULED-9	PAGE-frame.md	CS4	changed (c)	BUILD	store/campaignEntryReporting.js:13-14
+RULED-9	PAGE-frame.md	CS5	changed (c)	BUILD	store/campaignLoadSession.js:13
+RULED-9	PAGE-frame.md	CS6	changed (c)	BUILD	
+RULED-9	PAGE-frame.md	T1	listed	listed	components/auth/SignInPage.jsx:52-53 lib/routes.js
+RULED-9	PAGE-frame.md	T2	kept	kept	lib/routes.js
+RULED-9	PAGE-frame.md	T3	ruled	kept	lib/routes.js
+RULED-9	PAGE-frame.md	T4	door	NOT BUILT: door	lib/routes.js
+RULED-9	PAGE-frame.md	T5	changed (a)	BUILD	components/about/AboutWhatThisIs.jsx:41 lib/routes.js
+RULED-9	PAGE-frame.md	T6	ruled	kept	lib/routes.js
+RULED-9	PAGE-frame.md	T7	kept	kept	lib/routes.js
+RULED-9	PAGE-frame.md	T8	kept	kept	lib/routes.js
+RULED-9	PAGE-frame.md	T9	kept	kept	lib/routes.js
+RULED-9	PAGE-frame.md	T10	ruled	kept	lib/routes.js
+RULED-9	PAGE-frame.md	T11	ruled	kept	lib/routes.js
+RULED-9	PAGE-frame.md	T12	changed (a)	BUILD	lib/routes.js
+RULED-9	PAGE-frame.md	T13	changed (a)	BUILD	lib/routes.js
+RULED-9	PAGE-frame.md	T14	kept	kept	lib/routes.js
+RULED-9	PAGE-frame.md	E1	kept	kept	new/tabs/ChronicleTab.jsx:67
+RULED-9	PAGE-frame.md	E2	listed	listed	ChroniclePanel.jsx:405-406 SettlementDetail.jsx:752
+RULED-9	PAGE-frame.md	E3	kept	kept	new/tabs/PlotHooksTab.jsx:153
+RULED-9	PAGE-frame.md	E4	kept	kept	new/tabs/RelationshipsTab.jsx:266-267
+RULED-9	PAGE-frame.md	E5	kept	kept	new/tabs/TraditionsTab.jsx:182
+RULED-9	PAGE-frame.md	E6	kept	kept	new/tabs/DailyLifeTab.jsx:189 new/tabs/WhoRunsThisTownPanel.jsx:59 PublicDossierView.jsx:118 OutputContainer.jsx:452 new
+RULED-9	PAGE-frame.md	E7	kept	kept	settlement/NarrativeArchivePanel.jsx:146 tests/components/narrativeArchivePanel.test.jsx:86
+RULED-9	PAGE-frame.md	E8	cut	NOT BUILT: a dossier line (settlement/)	settlement/NarrativeArchivePanel.jsx:73
+RULED-9	PAGE-frame.md	E9	kept	kept	settlement/PhaseBadge.jsx:84
+RULED-9	PAGE-frame.md	E10	cut	NOT BUILT: a dossier line (settlement/)	settlement/Timeline.jsx:65
+RULED-9	PAGE-frame.md	E11	kept	kept	settlement/Timeline.jsx:94
+RULED-9	PAGE-frame.md	E12	changed (a)	NOT BUILT: a dossier line (settlement/)	settlement/eventComposer/ComposerNavigator.jsx:50 domain/events/affordanceManifest.js:729-742
+RULED-9	PAGE-frame.md	E13	kept	kept	dossier/WorkbenchFactionRename.jsx:93 OutputContainer.jsx:1049 lib/flagRegistry.js:39
+RULED-9	PAGE-frame.md	E14	changed (a+c)	NOT BUILT: a dossier line (dossier/)	dossier/WorkbenchProseEditor.jsx:101 domain/pendingEditIntents.js:175
+RULED-9	PAGE-frame.md	E15	kept	kept	dossier/WorkbenchProseEditor.jsx:137
+RULED-9	PAGE-frame.md	E16	kept	kept	gallery/GalleryHubPage.jsx:155
+RULED-9	PAGE-frame.md	E17	kept	kept	account/AccountTickets.jsx:316
+RULED-9	PAGE-frame.md	E18	kept	kept	copy/en.js:1180 surveyor/CorpusFactoryPanel.jsx:94
+RULED-9	PAGE-frame.md	E19	listed	listed	new/tabs/WatchPanel.jsx:194-195
+RULED-7	PAGE-library.md	N1	changed (a)	BUILD	src/lib/routes.js:66
+RULED-7	PAGE-library.md	N2	kept	kept	routes.js:66
+RULED-7	PAGE-library.md	N3	changed	NOT BUILT: not accepted this release (route)	routes.js:66
+RULED-7	PAGE-library.md	N4	cut	BUILD	
+RULED-7	PAGE-library.md	N5	kept	kept	
+RULED-7	PAGE-library.md	N6	cut	BUILD	
+RULED-7	PAGE-library.md	N7	kept	kept	
+RULED-7	PAGE-library.md	N8	changed (a)	BUILD	src/copy/en.js:1201 settlements/DestroySettlementControl.jsx
+RULED-7	PAGE-library.md	H1	changed (a)	BUILD	
+RULED-7	PAGE-library.md	H2	kept	kept	
+RULED-7	PAGE-library.md	H3	changed (a)	BUILD	src/config/pricing.js:248 src/store/authSlice.js:84 authSlice.js:901-905
+RULED-7	PAGE-library.md	H4	the first two words kept; the rest is a 	NOT BUILT: door reader	pricing.js:271
+RULED-7	PAGE-library.md	H5	door	NOT BUILT: door	
+RULED-7	PAGE-library.md	H6	kept	kept	
+RULED-7	PAGE-library.md	H7	kept	kept	
+RULED-7	PAGE-library.md	H8	kept	kept	
+RULED-7	PAGE-library.md	H9	kept	kept	
+RULED-7	PAGE-library.md	T1	kept	kept	
+RULED-7	PAGE-library.md	T2	changed (a)	BUILD	
+RULED-7	PAGE-library.md	T3	kept	kept	
+RULED-7	PAGE-library.md	T4	kept	kept	
+RULED-7	PAGE-library.md	T5	changed (b)	BUILD	
+RULED-7	PAGE-library.md	T6	kept	kept	
+RULED-7	PAGE-library.md	T7	kept	kept	
+RULED-7	PAGE-library.md	T8	kept	kept	
+RULED-7	PAGE-library.md	T9	kept	kept	
+RULED-7	PAGE-library.md	T10	kept	kept	
+RULED-7	PAGE-library.md	T11	changed (a)	BUILD	
+RULED-7	PAGE-library.md	T12	kept	kept	
+RULED-7	PAGE-library.md	S1	kept	kept	
+RULED-7	PAGE-library.md	S2	kept	kept	
+RULED-7	PAGE-library.md	S3	kept	kept	en.js:1197
+RULED-7	PAGE-library.md	S4	changed (c)	BUILD	en.js:1198 pricing.js:248
+RULED-7	PAGE-library.md	S5	changed (c)	BUILD	en.js:1199
+RULED-7	PAGE-library.md	S6	changed (c)	BUILD	en.js:1200
+RULED-7	PAGE-library.md	S7	kept	kept	en.js:1201
+RULED-7	PAGE-library.md	C1	kept	kept	
+RULED-7	PAGE-library.md	C2	kept	kept	
+RULED-7	PAGE-library.md	C3	kept	kept	
+RULED-7	PAGE-library.md	C4	kept	kept	
+RULED-7	PAGE-library.md	C5	kept	kept	
+RULED-7	PAGE-library.md	C6	changed (a)	BUILD	
+RULED-7	PAGE-library.md	C7	changed (c)	BUILD	
+RULED-7	PAGE-library.md	C8	changed (a)	BUILD	
+RULED-7	PAGE-library.md	C9	kept	kept	
+RULED-7	PAGE-library.md	C10	kept	kept	en.js:1955-1956
+RULED-7	PAGE-library.md	C11	kept	kept	
+RULED-7	PAGE-library.md	C12	kept	kept	
+RULED-7	PAGE-library.md	C13	door	NOT BUILT: door	
+RULED-7	PAGE-library.md	C14	kept	kept	src/store/campaignSlice.js:736-744
+RULED-7	PAGE-library.md	C15	kept	kept	
+RULED-7	PAGE-library.md	C16	kept	kept	
+RULED-7	PAGE-library.md	C17	ruled by message	NOT BUILT: by message	
+RULED-7	PAGE-library.md	C18	kept	kept	
+RULED-7	PAGE-library.md	X1	kept	kept	settlements/DestroySettlementControl.jsx
+RULED-7	PAGE-library.md	X2	kept	kept	src/store/operationRegistry.js:104 settlements/DestroySettlementControl.jsx
+RULED-7	PAGE-library.md	X3	kept	kept	settlements/DestroySettlementControl.jsx
+RULED-7	PAGE-library.md	X4	kept	kept	settlements/DestroySettlementControl.jsx
+RULED-7	PAGE-library.md	X5	kept	kept	settlements/DestroySettlementControl.jsx
+RULED-7	PAGE-library.md	B1	kept	kept	
+RULED-7	PAGE-library.md	B2	kept	kept	
+RULED-7	PAGE-library.md	B3	changed (c)	BUILD	
+RULED-7	PAGE-library.md	B4	kept	kept	
+RULED-7	PAGE-library.md	B5	changed (a)	BUILD	src/hooks/useLibraryBulkSelect.js:125
+RULED-7	PAGE-library.md	B6	ruled by message	NOT BUILT: by message	
+RULED-7	PAGE-library.md	B7	door	NOT BUILT: door	
+RULED-7	PAGE-library.md	B8	changed (c)	BUILD	
+RULED-7	PAGE-library.md	F1	kept	kept	
+RULED-7	PAGE-library.md	F2	kept	kept	
+RULED-7	PAGE-library.md	F3	kept	kept	
+RULED-7	PAGE-library.md	F4	door	NOT BUILT: door	
+RULED-7	PAGE-library.md	F5	kept	kept	
+RULED-7	PAGE-library.md	F6	changed (c)	BUILD	
+RULED-7	PAGE-library.md	F7	kept	kept	
+RULED-7	PAGE-library.md	F8	kept	kept	
+RULED-7	PAGE-library.md	F9	kept	kept	
+RULED-7	PAGE-library.md	F10	kept	kept	
+RULED-7	PAGE-library.md	F11	changed (c)	BUILD	src/store/campaignSlice.js:691-712 src/store/campaignSliceShared.js:294-301
+RULED-7	PAGE-library.md	F12	kept	kept	
+RULED-7	PAGE-library.md	F13	not tabled	kept	region/RegionalGraphSummary.jsx
+RULED-7	PAGE-library.md	F14	door	NOT BUILT: door	settlements/RealmStrip.jsx
+RULED-7	PAGE-library.md	D1	cut	BUILD	screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D2	kept	kept	screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D3	cut	BUILD	screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D4	kept	kept	screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D5	changed (a)	BUILD	screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D6	changed (a)	BUILD	routes.js:66 screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D7	changed (a)	BUILD	screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D8	kept	kept	screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D9	kept	kept	screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D10	door	NOT BUILT: door	map/ChroniclersLetterPanel.jsx ChroniclersLetterPanel.jsx:76 screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D11	door	NOT BUILT: door	auspice/AuspicePanel.jsx:89-152 screen/DmScreen.jsx
+RULED-7	PAGE-library.md	D12	door	NOT BUILT: door	temperament/TemperamentPicker.jsx:40-70 screen/DmScreen.jsx
+RULED-7	PAGE-library.md	L1	changed (a)	HELD: tableLedger/ is a dossier-side directory (asked)	
+RULED-7	PAGE-library.md	L2	changed (a)	HELD: tableLedger/ (asked)	
+RULED-7	PAGE-library.md	L3	kept	kept	
+RULED-7	PAGE-library.md	L4	kept	kept	
+RULED-7	PAGE-library.md	L5	kept	kept	
+RULED-7	PAGE-library.md	L6	kept	kept	
+RULED-7	PAGE-library.md	L7	kept	kept	
+RULED-7	PAGE-library.md	L8	kept	kept	
+RULED-7	PAGE-library.md	L9	changed (c)	HELD: tableLedger/ (asked)	
+RULED-7	PAGE-library.md	L10	changed (c)	HELD: tableLedger/ (asked)	
+RULED-7	PAGE-library.md	L11	ruled by message	NOT BUILT: by message	src/lib/tableClerk.js:55-86
+RULED-7	PAGE-library.md	V1	as those rows	kept	
+RULED-7	PAGE-library.md	V2	changed (a)	BUILD	src/config/tierFacts.js:218 pricing.js:248
+RULED-7	PAGE-library.md	V3	kept	kept	
+RULED-7	PAGE-library.md	V4	changed (a), THE OWNER'S TO WEIGH	BUILD (the chair's pick, his to weigh)	settlements/SampleDashboard.jsx:40 src/copy/en.js:935-936 guidance/SurveyorNote.jsx:55-67
+RULED-7	PAGE-library.md	V5	changed (a)	BUILD	
+RULED-7	PAGE-library.md	V6	changed (a)	BUILD	
+RULED-7	PAGE-library.md	V7	changed (a)	BUILD	src/data/sampleSettlements.js:65 src/lib/anonForkSalt.js
+RULED-7	PAGE-library.md	V8	kept	kept	settlements/SampleCard.jsx:37 sampleSettlements.js:69
+RULED-7	PAGE-library.md	V9	not tabled	kept	primitives/RefusalNotice.jsx
+RULED-1	RULED-1.md	F/B1	chair pick	BUILD (footer mark)	src/copy/footer.js:30
+RULED-1	RULED-1.md	B5		ASKED: names Account and About; prints on Account and the Guide	src/copy/en.js:1853
+RULED-4	RULED-4.md	T-1/G9	cut	BUILD (panel prints nothing while its switch is off)	src/components/account/AccountSeatTransferPanel.jsx:281-284
+RULED-4	PLEDGES.md	DS4	P	BUILD if proven, else cut; CampaignImportPanel part / TableLedgerPanel part HELD	CampaignImportPanel.jsx:92 TableLedgerPanel.jsx:225
+JOIN	seating prompt 4	V1	measure	voiceMechanics: two exclamation marks	src/components/CampaignStatePanel.jsx

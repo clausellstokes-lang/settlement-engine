@@ -18,6 +18,11 @@
  * SessionMode's reds the second; each file restored and compared byte for byte after.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+// The custom content page is closed (src/lib/underDevelopment.js). This file pins its pages as they are
+// with it opened, by the shared helper (tests/helpers/openDoors.js); every assertion is held. The closed
+// page is held by tests/components/doorsCuresShownTraditions.test.jsx.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import React from 'react';
 import { storeFor } from './pageCensusWalk.shared.mjs';

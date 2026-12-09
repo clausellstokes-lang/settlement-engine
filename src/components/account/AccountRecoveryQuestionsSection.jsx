@@ -63,12 +63,18 @@ export default function AccountRecoveryQuestionsSection() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [done, setDone] = useState(false);
+  // RULED-8 RQ2: a failed read is told apart from "none set".
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     let alive = true;
     Promise.resolve(authGetSecurityQuestionIds?.())
-      .then((list) => { if (alive) setCurrent(Array.isArray(list) ? list : []); })
-      .catch(() => { if (alive) setCurrent([]); });
+      .then((list) => {
+        if (!alive) return;
+        setLoadFailed(!Array.isArray(list));
+        setCurrent(Array.isArray(list) ? list : []);
+      })
+      .catch(() => { if (alive) { setLoadFailed(true); setCurrent([]); } });
     return () => { alive = false; };
   }, [authGetSecurityQuestionIds]);
 
@@ -151,7 +157,9 @@ export default function AccountRecoveryQuestionsSection() {
           <div style={{ fontSize: FS.sm, color: INK, fontWeight: 600 }}>
             {hasQuestions
               ? t('auth.security.account.statusSet')
-              : t('auth.security.account.statusNotSet')}
+              : loadFailed
+                ? t('auth.security.account.statusLoadFailed')
+                : t('auth.security.account.statusNotSet')}
           </div>
         )}
 
