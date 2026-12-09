@@ -1,6 +1,6 @@
 JOIN-REDS 5 STATE (seated 2026-12-08 22:45Z). Tree at seating: `git rev-parse HEAD` a50345d2033f17aca12d73fe57e410b52223d216. Branch `lane/join-reds-domain-2026-12-08`. (JOIN-REDS 3's tree line, carried: `lane/fourth-join-2026-12-06` at 23ff6b4b62, which holds 741fe2e3c0.)
 
-**LATEST (23:31Z): JOIN-REDS 5 BUILT 1a2f20089d. Units 1 (e32635e4a), 2 (7.2, a FIGURE, placed CONFIRMED at 19a5855f35), 3 (b9d7b9dba) and 4 (1a2f20089d) done; the finished table in 7.5, the reader table in 7.6.** (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.)
+**LATEST (JOIN-REDS 6, 2026-12-09): unit 1 done (section 8.1); units 2 to 5 next.** (JOIN-REDS 5's close, carried: LATEST (23:31Z): JOIN-REDS 5 BUILT 1a2f20089d. Units 1 (e32635e4a), 2 (7.2, a FIGURE, placed CONFIRMED at 19a5855f35), 3 (b9d7b9dba) and 4 (1a2f20089d) done; the finished table in 7.5, the reader table in 7.6. (JOIN-REDS 3's close, carried: STOP 2.5 mergeLadderHeldKeys; the new one re-pointed at e0e9748cc.))
 
 Scratch worktree for placement: `../scratch`, `npm ci` once at a74e3ffee (package-lock.json identical from there to the tip).
 
@@ -177,3 +177,16 @@ No DEFECT found; no product file changed by this lane.
 | `tests/domain/editDeclarations.test.js` (the A1 corpus `beforeAll`) | b9d7b9dba (JOIN-REDS 5) | every assertion of the file | the same, every assertion unchanged; the hook's budget 10 s (default) -> 30 s |
 
 `JOIN-REDS 5 BUILT 1a2f20089d`
+
+## 8. JOIN-REDS 6
+
+JOIN-REDS 6 STATE (seated 2026-12-09 00:28Z). Tree at seating: `git rev-parse HEAD` a50345d2033f17aca12d73fe57e410b52223d216 in the fresh checkout, fast-forwarded to the branch's tip 083a58869cb2505705cf4c7ae1e61fc4753ba131 (the prompt's tip). THE JOIN MERGED FIRST: `lane/fourth-join-2026-12-06` at 4945e44954647be866e0e7238b57006b961229eb, `git merge --no-ff --no-edit`, clean, merge 5e847022436aa938ba8a710c2395c405d1ddd2fe.
+
+### 8.1 Unit 1: `mutationCoverageManifest` TOTALITY, the row for `doorsCuresCensusRows` (00:28Z to 00:30Z)
+
+- RED at the merge 5e8470224: 1 failed of 10, TOTALITY, the one unlisted file `tests/components/doorsCuresCensusRows.test.jsx` (placed by the joiner on 27b9b56dd, the doors' lane; ruled that lane's defect, laid here).
+- THE GRAMMAR, read from the manifest's `_doc` and the test's header: a row is `mutation` (a sweep label, joined both ways to `scripts/mutation-sweep.sh`), `rationale` (a written reason of at least 40 characters) or `uncovered` (counted against a shrink-only baseline). Not `uncovered` (the baseline is exact and the header says never); not `mutation` (a new sweep label is a sweep plant, outside this unit, and the doors are temporary). So `rationale`, in the form of the doors' walkers' rows beside it, naming the plant that was run.
+- THE ROW, one, inserted after `tests/components/doorSites.walker.test.js`; no other row moved (diff: 4 lines added, none removed). Its mutation is the doors' lane's own plant (that lane's STATE, unit 5: "`realmOpen` forced true").
+- PROOF OF THE ROW, BY RUNNING: `src/components/screen/DmScreen.jsx` line 93 `const realmOpen = !doorClosed(DOOR.REALM);` made `const realmOpen = true;`: the test 1 failed of 8 ("a settlement open: the dossier and the ledger stand; the letter, the Auspice and the temper picker are withheld"; the doors' lane counted 2 red at the test's first cast, before its re-cast); taken out, the file equal to its copy by cmp (sha256 aaeb33d03d39d9c1, as that lane's STATE records), `git diff` empty, the test 8 of 8.
+- PROOF: `mutationCoverageManifest` 9 of 10 at the merge, 10 of 10 with the row, by running. The test's text not edited.
+
