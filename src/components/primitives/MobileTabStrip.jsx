@@ -178,7 +178,8 @@ export default function MobileTabStrip({
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                padding: `${SP.sm}px ${SP.md}px`,
+                // 8 px a side (SP.sm, the base's 12): the 14 px words keep as many tabs in the first view as the 12 px did.
+                padding: `${SP.sm}px ${SP.sm}px`,
                 minHeight: 44,
                 flexShrink: 0,
                 border: 'none',
