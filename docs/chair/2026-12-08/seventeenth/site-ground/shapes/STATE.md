@@ -83,4 +83,68 @@ the line too, so a narrow window clips both sides alike.
 THE THREE PAGES LEAVING (the pop-up takes them) read on the balanced sign-in outline: /signin +19.7, /register 0.0,
 /reset-password -1.1. No seed of 30,000 drawn also balances /signin's 1,090 px paper.
 
-UNIT 1 PUSHED (this commit; the sha is in the next push's STATE).
+UNIT 1 PUSHED 2e40e75d8 (the hook's three gates passed).
+
+## UNIT 2: THE BALANCE, BUILT (2026-12-09 04:20 UTC on)
+
+THE CHANGE (product): `scripts/generate-wash-outlines.mjs` gains `BALANCE`, a table of the outlines it balances
+(terms, privacy: the bands alone; about, first-hundred: the bands and a noise seed; signin: a noise seed), applied in
+`params()` after the page's own draw (the draw's order untouched, so the head and foot bands and the frequencies stay
+the page's own); the stylesheet's comment line names the balanced figures beside the page's own. Re-generated:
+`wash-terms.css`, `wash-privacy.css`, `wash-about.css`, `wash-first-hundred.css` (and, where the sign-in lane's name
+is listed, `wash-signin.css`: on this branch `signin` is not in WASH_NAMES, so the table's entry waits for the merge;
+the test reads it through the generator). `wash-roadmap.css` and `wash-guide.css` are byte for byte as before.
+`siteWash.css`, `main`, `.sg`, the head and foot, the veil, the filter, `will-change`, the colour, the widths: not
+touched.
+
+### FOR THE OWNER: THE OUTLINES THAT MOVED
+
+| outline | side bands (left/right) | noise seed | head, foot, frequencies | desk mask sha256 (first 8), before -> after |
+| --- | --- | --- | --- | --- |
+| terms | 187/204 -> 196/196 | 72041 (kept) | 121, 191, 0.00254 0.00309 (kept) | 59be4e40 -> 9a2cd8d0 (phone b6e07364 -> 7aff12e2) |
+| privacy | 209/190 -> 200/200 | 57608 (kept) | 113, 186 (kept) | 7fc8edbb -> aec4cc93 (phone 8794c5f0 -> 05f74a6b) |
+| about | 195/190 -> 193/193 | 93267 -> 9332 | 120, 173 (kept) | changed |
+| first-hundred | 198/192 -> 195/195 | 62469 -> 5820 | 111, 174 (kept) | changed |
+| signin | 208/208 (kept) | 34764 -> 3996 | kept | changed (the sign-in lane's file) |
+| roadmap, guide | unchanged | unchanged | unchanged | unchanged |
+
+THE PINS THAT MOVED (by the owner's word above): `tests/build/washOutlines.test.js`, the sample's terms and privacy:
+bands [187, 204, 121, 191] -> [196, 196, 121, 191] and [209, 190, 113, 186] -> [200, 200, 113, 186], and the four
+sha256 (desk and phone of each) to the generator's new output; the old figures are written beside them in the file.
+The seeds' test (FNV-1a gives 72041 and 57608) holds unchanged. No other pin moved.
+
+### THE NEW ARM, RED FIRST
+
+`tests/build/washBalance.test.js` with `tests/helpers/washBalance.js` (the model, unit 1's, at its test's home):
+reads each outline's figures from the generator's own desk mask, computes the visible shape at each staying page's
+paper height, two lines either way, at both header heights, and fails past 2.5 px (3 less the model's error); an arm
+holds every listed view's outline in its table at its own sheet width; an arm holds the reader to the generator's
+figures. PLANTS (the old figures put back by deleting a line of BALANCE; the generator's sha256 014f2c46... before and
+after, equal): signin's seed -> RED ("signin on /set-new-password at paper height 766 (header 41): 13.7 px off the
+line"); terms' bands -> RED ("terms on /terms and /refunds at paper height 3937: 5.7 px off"). On the tree: 9 of 9.
+
+GATES (by name, `sh scripts/gate-tail.sh`): washOutlines, washBalance, viewGrounds, pageBackgrounds, washWrapper,
+siteGrammarSheet: 6 files, 104 passed, 2 skipped, exit 0; the generator's `--check` OK; eslint on the four files clean.
+
+### PROOFS ON THE BUILT TREE (the scratch merge with the sign-in tip, the balanced generator; served on 4192 beside
+the base on 4191)
+
+THE CENTRE (paperCentre, paper-only read; plain read in `rows/`), before -> after:
+/terms 1440x900 5.7->1.3 | 1440x1400 5.7->1.3 | 1024x768 5.6->1.2 | 800x900 1.7->1  
+/refunds 1440x900 5.7->1.3 | 1440x1400 5.7->1.3 | 1024x768 5.6->1.2 | 800x900 1.7->1  
+/privacy 1440x900 -5.5->-0.9 | 1440x1400 -5.5->-0.9 | 1024x768 -5.5->-0.9 | 800x900 -0.2->0.4  
+/first-hundred 1440x900 12.8->-0.9 | 1440x1400 12.8->-0.9 | 1024x768 12.8->-0.9 | 800x900 8.5->0  
+/about/what-this-is 1440x900 -3.5->-0.7 | 1440x1400 -3.5->-0.7 | 1024x768 -3.5->-0.6 | 800x900 -1->0.9  
+/roadmap 1440x900 -1.2->-1.2 | 1440x1400 -1.2->-1.2 | 1024x768 -1.2->-1.2 | 800x900 -1.9->-1.9  
+/about/guide 1440x900 -1.4->-1.4 | 1440x1400 -1.4->-1.4 | 1024x768 -1.4->-1.4 | 800x900 0.2->0.2  
+/signin 1440x900 21.4->19.7 | 1440x1400 21.4->19.7 | 1024x768 21.4->19.7 | 800x900 8.3->1.8  
+/register 1440x900 16.8->0 | 1440x1400 16.8->0 | 1024x768 16.8->0 | 800x900 4.3->-0.2  
+/reset-password 1440x900 13.9->-1.2 | 1440x1400 13.9->-1.2 | 1024x768 13.9->-1.2 | 800x900 2.7->-0.1  
+/set-new-password 1440x900 11.9->-0.3 | 1440x1400 11.9->-0.3 | 1024x768 11.9->-0.3 | 800x900 1.7->0  
+/verify-email 1440x900 8.9->0.3 | 1440x1400 8.9->0.3 | 1024x768 8.9->0.3 | 800x900 2.2->0.3  
+/confirm-email 1440x900 8.9->0.3 | 1440x1400 8.9->0.3 | 1024x768 8.9->0.3 | 800x900 2.2->0.3  
+
+Every page that stays: within 1.4 px of the line at all four windows (the model predicted each within 0.2). The three
+leaving: /signin +19.7 (+1.8 at 800), /register 0.0, /reset-password -1.2.
+
+(the remaining proofs: below, as they are read)

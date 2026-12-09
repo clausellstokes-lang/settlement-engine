@@ -24,17 +24,20 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 
-// The sample's masks (the sixteenth chair's gen-wash.cjs at its final settings), sha256 of each url("data:...").
+// The sample's masks (the sixteenth chair's gen-wash.cjs at its final settings), sha256 of each url("data:..."),
+// AS BALANCED (GROUND SHAPES 1, by the owner's word of 2026-12-09, the paper in the middle): the two side bands made
+// equal, the noise the sample's own. Before: terms 187/204, desk 59be4e40..., phone b6e07364...; privacy 209/190, desk
+// 7fc8edbb..., phone 8794c5f0... (site-ground/shapes/STATE.md, "FOR THE OWNER: THE OUTLINES THAT MOVED").
 const SAMPLE = {
   terms: {
-    bands: [187, 204, 121, 191], phone: [96, 153],
-    desk: '59be4e40b355d123717b2c911377ec5bc2a7ca1f7360a3d39366f3d743ef7251',
-    phoneMask: 'b6e0736476d2503159cfd75037264f456365c4a2bee8cdde1529aeccbc09f1dd',
+    bands: [196, 196, 121, 191], phone: [96, 153],
+    desk: '9a2cd8d019e29f2dbabb850201554de63a8f55cc9a2f095ae29daaf0dad75ecf',
+    phoneMask: '7aff12e2d9063e65c7f12c0e211f05708ba0858d9b8eccc91ef0907b38a21c7b',
   },
   privacy: {
-    bands: [209, 190, 113, 186], phone: [90, 149],
-    desk: '7fc8edbbc86b86b13bdf1c316d3ee7e85eea291e5c2853dc378d3bed2f7f36ff',
-    phoneMask: '8794c5f028eb902790e6b2510eb18e2c29cf639f1f2789c4ca30dad67487e6b9',
+    bands: [200, 200, 113, 186], phone: [90, 149],
+    desk: 'aec4cc936c0ac1c6f46240d8c37768c53a0680ca1628e53367b2eae36d4c31b9',
+    phoneMask: '05f74a6bbf2967bdf946969cb1ae35b83c0dcdf58f1e35a2f9087315cb916d61',
   },
 };
 
@@ -62,7 +65,7 @@ describe('seeded as the sample seeds it', () => {
     expect(fnv('privacy:wash') % 100000).toBe(57608);
   });
   for (const [name, s] of Object.entries(SAMPLE)) {
-    it(`${name}: the bands and both masks equal the sample's`, () => {
+    it(`${name}: the bands and both masks equal the sample's, balanced`, () => {
       const o = outline(name);
       expect([o.params.dl, o.params.dr, o.params.dt, o.params.db]).toEqual(s.bands);
       expect([o.phone.dt, o.phone.db]).toEqual(s.phone);

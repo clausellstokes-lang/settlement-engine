@@ -1,0 +1,52 @@
+1440x900 | /terms | win 720 col null (w null) box 720 shape 721.3 | hdr 40.8 head 41 first null last null foot 3800 ftr 849 long | above 0.2 below -2951 roomA null roomB null | on its lines
+1440x900 | /refunds | win 720 col null (w null) box 720 shape 721.3 | hdr 40.8 head 41 first null last null foot 3800 ftr 849 long | above 0.2 below -2951 roomA null roomB null | on its lines
+1440x900 | /privacy | win 720 col null (w null) box 720 shape 719.1 | hdr 40.8 head 41 first null last null foot 4024 ftr 849 long | above 0.2 below -3175 roomA null roomB null | on its lines
+1440x900 | /first-hundred | win 720 col null (w null) box 720 shape 719.1 | hdr 40.8 head 60 first null last null foot 973 ftr 849 long | above 19.2 below -124 roomA null roomB null | on its lines
+1440x900 | /about/what-this-is | win 720 col null (w null) box 720 shape 719.3 | hdr 40.8 head 46 first null last null foot 5656 ftr 849 long | above 5.2 below -4807 roomA null roomB null | on its lines
+1440x900 | /roadmap | win 720 col null (w null) box 728 shape 718.8 | hdr 40.8 head 84 first null last null foot 1848 ftr 849 long | above 43.2 below -999 roomA null roomB null | OFF: box +8 of win
+1440x900 | /about/guide | win 720 col null (w null) box 718 shape 718.6 | hdr 40.8 head 70 first null last null foot 10892 ftr 849 long | above 29.2 below -10043 roomA null roomB null | on its lines
+1440x900 | /signin | win 720 col null (w null) box 720 shape 739.7 | hdr 40.8 head 42 first null last null foot 973 ftr 849 long | above 1.2 below -124 roomA null roomB null | OFF: shape +19.7 of win
+1440x900 | /register | win 720 col null (w null) box 720 shape 720 | hdr 40.8 head 45 first null last null foot 756 ftr 849 long | above 4.2 below 93 roomA null roomB null | on its lines
+1440x900 | /reset-password | win 720 col null (w null) box 720 shape 718.8 | hdr 40.8 head 45 first null last null foot 696 ftr 849 SHORT | above 4.2 below 153 roomA null roomB null | OFF: above 4.2 / below 153
+1440x900 | /set-new-password | win 720 col null (w null) box 720 shape 719.7 | hdr 40.8 head 45 first null last null foot 652 ftr 849 SHORT | above 4.2 below 197 roomA null roomB null | OFF: above 4.2 / below 197
+1440x900 | /verify-email | win 720 col null (w null) box 720 shape 720.3 | hdr 40.8 head 45 first null last null foot 516 ftr 849 SHORT | above 4.2 below 333 roomA null roomB null | OFF: above 4.2 / below 333
+1440x900 | /confirm-email | win 720 col null (w null) box 720 shape 720.3 | hdr 40.8 head 45 first null last null foot 516 ftr 849 SHORT | above 4.2 below 333 roomA null roomB null | OFF: above 4.2 / below 333
+1440x1400 | /terms | win 720 col null (w null) box 720 shape 721.3 | hdr 40.8 head 41 first null last null foot 3800 ftr 1349 long | above 0.2 below -2451 roomA null roomB null | on its lines
+1440x1400 | /refunds | win 720 col null (w null) box 720 shape 721.3 | hdr 40.8 head 41 first null last null foot 3800 ftr 1349 long | above 0.2 below -2451 roomA null roomB null | on its lines
+1440x1400 | /privacy | win 720 col null (w null) box 720 shape 719.1 | hdr 40.8 head 41 first null last null foot 4024 ftr 1349 long | above 0.2 below -2675 roomA null roomB null | on its lines
+1440x1400 | /first-hundred | win 720 col null (w null) box 720 shape 719.1 | hdr 40.8 head 60 first null last null foot 973 ftr 1349 SHORT | above 19.2 below 376 roomA null roomB null | OFF: above 19.2 / below 376
+1440x1400 | /about/what-this-is | win 720 col null (w null) box 720 shape 719.3 | hdr 40.8 head 46 first null last null foot 5656 ftr 1349 long | above 5.2 below -4307 roomA null roomB null | on its lines
+1440x1400 | /roadmap | win 720 col null (w null) box 728 shape 718.8 | hdr 40.8 head 84 first null last null foot 1848 ftr 1349 long | above 43.2 below -499 roomA null roomB null | OFF: box +8 of win
+1440x1400 | /about/guide | win 720 col null (w null) box 718 shape 718.6 | hdr 40.8 head 70 first null last null foot 10892 ftr 1349 long | above 29.2 below -9543 roomA null roomB null | on its lines
+1440x1400 | /signin | win 720 col null (w null) box 720 shape 739.7 | hdr 40.8 head 42 first null last null foot 973 ftr 1349 SHORT | above 1.2 below 376 roomA null roomB null | OFF: shape +19.7 of win; above 1.2 / below 376
+1440x1400 | /register | win 720 col null (w null) box 720 shape 720 | hdr 40.8 head 45 first null last null foot 756 ftr 1349 SHORT | above 4.2 below 593 roomA null roomB null | OFF: above 4.2 / below 593
+1440x1400 | /reset-password | win 720 col null (w null) box 720 shape 718.8 | hdr 40.8 head 45 first null last null foot 696 ftr 1349 SHORT | above 4.2 below 653 roomA null roomB null | OFF: above 4.2 / below 653
+1440x1400 | /set-new-password | win 720 col null (w null) box 720 shape 719.7 | hdr 40.8 head 45 first null last null foot 652 ftr 1349 SHORT | above 4.2 below 697 roomA null roomB null | OFF: above 4.2 / below 697
+1440x1400 | /verify-email | win 720 col null (w null) box 720 shape 720.3 | hdr 40.8 head 45 first null last null foot 516 ftr 1349 SHORT | above 4.2 below 833 roomA null roomB null | OFF: above 4.2 / below 833
+1440x1400 | /confirm-email | win 720 col null (w null) box 720 shape 720.3 | hdr 40.8 head 45 first null last null foot 516 ftr 1349 SHORT | above 4.2 below 833 roomA null roomB null | OFF: above 4.2 / below 833
+1024x768 | /terms | win 512 col null (w null) box 512 shape 513.2 | hdr 32.6 head 33 first null last null foot 3800 ftr 717 long | above 0.4 below -3083 roomA null roomB null | on its lines
+1024x768 | /refunds | win 512 col null (w null) box 512 shape 513.2 | hdr 32.6 head 33 first null last null foot 3800 ftr 717 long | above 0.4 below -3083 roomA null roomB null | on its lines
+1024x768 | /privacy | win 512 col null (w null) box 512 shape 511.1 | hdr 32.6 head 33 first null last null foot 4024 ftr 717 long | above 0.4 below -3307 roomA null roomB null | on its lines
+1024x768 | /first-hundred | win 512 col null (w null) box 512 shape 511.1 | hdr 32.6 head 60 first null last null foot 973 ftr 717 long | above 27.4 below -256 roomA null roomB null | on its lines
+1024x768 | /about/what-this-is | win 512 col null (w null) box 512 shape 511.4 | hdr 32.6 head 46 first null last null foot 5654 ftr 717 long | above 13.4 below -4937 roomA null roomB null | on its lines
+1024x768 | /roadmap | win 512 col null (w null) box 520 shape 510.8 | hdr 32.6 head 84 first null last null foot 1848 ftr 717 long | above 51.4 below -1131 roomA null roomB null | OFF: box +8 of win
+1024x768 | /about/guide | win 512 col null (w null) box 510 shape 510.6 | hdr 32.6 head 70 first null last null foot 10892 ftr 717 long | above 37.4 below -10175 roomA null roomB null | on its lines
+1024x768 | /signin | win 512 col null (w null) box 512 shape 531.7 | hdr 32.6 head 42 first null last null foot 973 ftr 717 long | above 9.4 below -256 roomA null roomB null | OFF: shape +19.7 of win
+1024x768 | /register | win 512 col null (w null) box 512 shape 512 | hdr 32.6 head 45 first null last null foot 756 ftr 717 long | above 12.4 below -39 roomA null roomB null | on its lines
+1024x768 | /reset-password | win 512 col null (w null) box 512 shape 510.8 | hdr 32.6 head 45 first null last null foot 696 ftr 717 long | above 12.4 below 21 roomA null roomB null | on its lines
+1024x768 | /set-new-password | win 512 col null (w null) box 512 shape 511.7 | hdr 32.6 head 45 first null last null foot 652 ftr 717 SHORT | above 12.4 below 65 roomA null roomB null | OFF: above 12.4 / below 65
+1024x768 | /verify-email | win 512 col null (w null) box 512 shape 512.3 | hdr 32.6 head 45 first null last null foot 516 ftr 717 SHORT | above 12.4 below 201 roomA null roomB null | OFF: above 12.4 / below 201
+1024x768 | /confirm-email | win 512 col null (w null) box 512 shape 512.3 | hdr 32.6 head 45 first null last null foot 516 ftr 717 SHORT | above 12.4 below 201 roomA null roomB null | OFF: above 12.4 / below 201
+800x900 | /terms | win 400 col null (w null) box 400 shape 401 | hdr 40.8 head 41 first null last null foot 3800 ftr 3980.9 long | above 0.2 below 180.9 roomA null roomB null | on its lines
+800x900 | /refunds | win 400 col null (w null) box 400 shape 401 | hdr 40.8 head 41 first null last null foot 3800 ftr 3980.9 long | above 0.2 below 180.9 roomA null roomB null | on its lines
+800x900 | /privacy | win 400 col null (w null) box 400 shape 400.4 | hdr 40.8 head 41 first null last null foot 4024 ftr 4140.4 long | above 0.2 below 116.4 roomA null roomB null | on its lines
+800x900 | /first-hundred | win 400 col null (w null) box 400 shape 400 | hdr 40.8 head 60 first null last null foot 973 ftr 1064.4 long | above 19.2 below 91.4 roomA null roomB null | on its lines
+800x900 | /about/what-this-is | win 400 col null (w null) box 400 shape 400.9 | hdr 40.8 head 47 first null last null foot 5652 ftr 5824.3 long | above 6.2 below 172.3 roomA null roomB null | on its lines
+800x900 | /roadmap | win 400 col null (w null) box 408 shape 398.1 | hdr 40.8 head 84 first null last null foot 1847 ftr 1968.9 long | above 43.2 below 121.9 roomA null roomB null | OFF: box +8 of win
+800x900 | /about/guide | win 400 col null (w null) box 398 shape 400.2 | hdr 40.8 head 71 first null last null foot 10893 ftr 11068.9 long | above 30.2 below 175.9 roomA null roomB null | on its lines
+800x900 | /signin | win 400 col null (w null) box 400 shape 401.8 | hdr 40.8 head 44 first null last null foot 972 ftr 1133.7 long | above 3.2 below 161.7 roomA null roomB null | on its lines
+800x900 | /register | win 400 col null (w null) box 400 shape 399.8 | hdr 40.8 head 45 first null last null foot 756 ftr 917.7 long | above 4.2 below 161.7 roomA null roomB null | on its lines
+800x900 | /reset-password | win 400 col null (w null) box 400 shape 399.9 | hdr 40.8 head 45 first null last null foot 695 ftr 900 SHORT | above 4.2 below 205 roomA null roomB null | OFF: above 4.2 / below 205
+800x900 | /set-new-password | win 400 col null (w null) box 400 shape 400 | hdr 40.8 head 45 first null last null foot 652 ftr 900 SHORT | above 4.2 below 248 roomA null roomB null | OFF: above 4.2 / below 248
+800x900 | /verify-email | win 400 col null (w null) box 400 shape 400.3 | hdr 40.8 head 45 first null last null foot 516 ftr 900 SHORT | above 4.2 below 384 roomA null roomB null | OFF: above 4.2 / below 384
+800x900 | /confirm-email | win 400 col null (w null) box 400 shape 400.3 | hdr 40.8 head 45 first null last null foot 516 ftr 900 SHORT | above 4.2 below 384 roomA null roomB null | OFF: above 4.2 / below 384
