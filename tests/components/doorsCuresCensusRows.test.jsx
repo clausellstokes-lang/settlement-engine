@@ -11,11 +11,14 @@
  * its doors is closed. With the doors opened by the one helper (tests/helpers/openDoors.js),
  * the three panels return as on the base, and no mark shows.
  *
- * WITH NOTHING OPEN, THE DM SCREEN NAMES NEITHER THE AUSPICES NOR THE LETTER WHILE THE REALM
- * IS CLOSED; AND ITS EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE WITH THE REALM CLOSED
- * AND WITH IT OPENED. (The chair's ruling of 2026-12-08 on the fourth join's words: the
- * empty line is one line and the page's head has no subtitle; T-35's and T-40's variants
- * are spent.) Both are read off the page as rendered.
+ * WHILE THE REALM IS CLOSED THE DM SCREEN'S OWN WORDS NAME NEITHER THE AUSPICES NOR THE
+ * LETTER, WITH NOTHING OPEN AND WITH A SETTLEMENT OPEN; AND ITS EMPTY LINE NEEDS NO VARIANT:
+ * IT IS THE SAME LINE WITH THE REALM CLOSED AND WITH IT OPENED. (The chair's ruling of
+ * 2026-12-08 on the fourth join's words: the empty line is one line and the page's head has
+ * no subtitle; T-35's and T-40's variants are spent. DOORS 24 carried the negative into the
+ * row with a settlement open.) Read off the page as rendered. With a settlement open, the
+ * screen's own words are the page less the dossier's body (the town's name and its facts):
+ * a made town may lawfully be named with either word, so the row's town is.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -47,6 +50,8 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const SETTLEMENT = { name: 'Anyuan', tier: 'village', population: 624, institutions: [], npcs: [] };
+/** A made town whose own data lawfully holds both words: the dossier's body is outside the screen's own words. */
+const TOWN_WITH_THE_WORDS = { name: 'Auspice Letterholt', tier: 'village', population: 624, institutions: [], npcs: [] };
 const SB3_FIRST = 'Cartographer unlocks: unlimited saves and unlimited PDF/JSON export.';
 const SB3_SECOND = 'It also unlocks neighbours and custom content.';
 const MARK = 'Under development';
@@ -59,20 +64,41 @@ const SUB_PROPS = {
 };
 const ids = () => ['letter', 'auspice', 'ledger', 'temper'].filter((id) => screen.queryByTestId(id));
 const emptyLine = (c) => c.querySelector('a')?.closest('p')?.textContent;
+/**
+ * The screen's own words with a settlement open: its head, its faces' control, its panels' titles
+ * and their lines; the page as rendered less the dossier's body, the town's name and its facts line.
+ */
+function screenOwnWords(container, town) {
+  const copy = container.cloneNode(true);
+  const name = [...copy.querySelectorAll('div')].find((d) => d.children.length === 0 && d.textContent === town.name);
+  expect(name, "the dossier's name line").toBeTruthy();
+  const facts = name.nextElementSibling;
+  expect(facts?.textContent).toContain('souls');
+  name.remove();
+  facts.remove();
+  return copy.textContent.toLowerCase();
+}
 const unlocksLine = () => [...document.querySelectorAll('div')].find((d) => d.textContent.startsWith('Cartographer unlocks:') && d.children.length <= 3);
 
 beforeEach(() => { H.open = null; });
 afterEach(() => { cleanup(); });
 
 describe('the Realm closed: the DM Screen withholds D10, D11 and D12 and draws no door', () => {
-  test('a settlement open: the dossier and the ledger stand; the letter, the Auspice and the temper picker are withheld', () => {
-    H.state = { settlement: SETTLEMENT, campaigns: [], activeCampaignId: null };
-    render(<DmScreen />);
+  test("a settlement open: the dossier and the ledger stand; the letter, the Auspice and the temper picker are withheld; the screen's own words name neither the auspices nor the letter", () => {
+    H.state = { settlement: TOWN_WITH_THE_WORDS, campaigns: [], activeCampaignId: null };
+    const { container } = render(<DmScreen />);
     expect(screen.getByText('Dossier')).toBeTruthy();
     expect(ids()).toEqual(['ledger']);
     expect(screen.queryByText('Session prep')).toBeNull();
     expect(document.querySelector('[data-under-development]')).toBeNull();
     expect(document.querySelector('[data-under-development-mark]')).toBeNull();
+    // The dossier's body lawfully holds both words; the screen's own words, its anchor the head, hold neither.
+    const page = container.textContent.toLowerCase();
+    const own = screenOwnWords(container, TOWN_WITH_THE_WORDS);
+    for (const closedThing of CLOSED_THINGS) {
+      expect(page).toContain(closedThing);
+      expectAbsentWithAnchor(own, closedThing, 'the dm screen', 'the DM Screen, a settlement open');
+    }
   });
 
   test('nothing open: the page as rendered names neither the auspices nor the letter', () => {
