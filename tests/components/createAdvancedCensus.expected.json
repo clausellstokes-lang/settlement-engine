@@ -327,7 +327,7 @@
     "name": "Magic in the World",
     "options": [
      "Yes. Magic exists",
-     "○ No. Historical mode"
+     "No. Historical mode"
     ],
     "value": "Yes. Magic exists"
    },
@@ -694,7 +694,7 @@
     "name": "Magic in the World",
     "options": [
      "Yes. Magic exists",
-     "○ No. Historical mode"
+     "No. Historical mode"
     ],
     "value": "Yes. Magic exists"
    },
@@ -3284,7 +3284,7 @@
     "request": {}
    },
    {
-    "act": "select Magic in the World = ○ No. Historical mode",
+    "act": "select Magic in the World = No. Historical mode",
     "request": {
      "priorityMagic": 0,
      "magicExists": false
@@ -24339,7 +24339,7 @@
     "name": "Magic in the World",
     "options": [
      "Yes. Magic exists",
-     "○ No. Historical mode"
+     "No. Historical mode"
     ],
     "value": "Yes. Magic exists"
    },
@@ -24714,7 +24714,7 @@
     "name": "Magic in the World",
     "options": [
      "Yes. Magic exists",
-     "○ No. Historical mode"
+     "No. Historical mode"
     ],
     "value": "Yes. Magic exists"
    },
@@ -27312,7 +27312,7 @@
     "request": {}
    },
    {
-    "act": "select Magic in the World = ○ No. Historical mode",
+    "act": "select Magic in the World = No. Historical mode",
     "request": {
      "priorityMagic": 0,
      "magicExists": false

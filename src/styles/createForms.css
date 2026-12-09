@@ -57,3 +57,24 @@
 .sg .cr-slider .cr-val span { color: var(--oc-ink-body); }
 .sg .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong); }
 .sg .cr-sliders[data-muted] .cr-slider input[type="range"] { opacity: 0.45; }
+
+/* FINE-TUNE'S INSIDES (SITE-PAGE CREATE H, 2026-12-09): the nearby resources and the stresses, each under the
+   grammar's label with its help line, the tools (Random, All, None) at the right, the chips in rows; no tinted box.
+   A resource's state rides its chip's face (crChip.js's chip, ConfigurationPanel.jsx): the legend draws each state's
+   word as its chip is, a dashed line under "Off" in the light weight, a solid line under the others in the heavy. */
+.sg .cr-fine + .cr-fine, .sg div:has(> .cr-fine) + div > .cr-fine { margin-top: var(--space-7); }
+.sg .cr-fine-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3) var(--space-5); margin: 0 0 var(--space-4); }
+.sg .cr-fine-head > div:first-child { flex: 1 1 20rem; min-width: 0; }
+.sg .cr-fine-head .sg-label { margin: 0; }
+.sg .cr-fine-head .sg-help-line { margin: var(--space-1) 0 0; }
+.sg .cr-fine-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sg .cr-aside { margin-left: var(--space-3); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 400;
+  letter-spacing: 0; text-transform: none; color: var(--oc-ink-secondary); }
+.sg .cr-fine-group > .sg-label { margin: var(--space-4) 0 var(--space-2); }
+.sg .cr-fine-group .cr-chips { margin-bottom: 0; }
+.sg .cr-state { margin-right: var(--space-1); font-weight: 800; }
+.sg .cr-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin: var(--space-5) 0 0;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
+.sg .cr-key > .sg-help-line { margin: 0; }
+.sg .cr-key-off { font-weight: 400; color: var(--oc-ink-secondary); text-decoration: underline dashed; text-underline-offset: 4px; }
+.sg .cr-key-on { font-weight: 700; color: var(--oc-ink-strong); text-decoration: underline solid; text-underline-offset: 4px; }

@@ -914,3 +914,87 @@ not built by this seat). WORDS NOBODY RULED: none needed by (a).
 
 SITE-PAGE CREATE STOP (G, b): section (a) built at 8b0e556c2, pictures at 87e6244bc; this seat's context would not carry
 section (b) whole (Fine-tune's insides, the request run and the pictures), so it stops at the section's boundary.
+
+## SITE-PAGE CREATE H (Advanced at a desk onto the sheet, sections (b) onward, a section a commit; 2026-12-09 from 02:43 UTC)
+Started on `git rev-parse HEAD` = fe06914c0e8c891d7a8fb464aaddd08be05a616b (the local branch stood at 0ff5b9aa5, behind
+origin; fast-forwarded to the expected tip; tree clean).
+
+### (b) FOUNDATIONS' BAND AND FINE-TUNE'S INSIDES: BUILT (this commit)
+`LayeredConfigurationPanel.jsx`: the desk branch is gone; Foundations is the sheet's section on every path (`section
+.cr-section`, the grammar's h2, the line "size, route, culture: the essentials", `<ConfigurationPanel showFineTune=
+{advancedOnDesktop} sheet />`): the CARD_HDR band, its serif 17 px title and the bordered card under it are gone.
+`ConfigurationPanel.jsx`, Fine-tune's insides (`StressPanel`, `NearbyResourcesPanel`; their one product caller is
+this disclosure): no tinted box (the #FDF8F0 swatch and PARCHMENT), no FS.xs/xxs/micro type, no legend swatches. Each
+is the grammar's `p.sg-label` over its `p.sg-help-line`, the tools (Random, All, None) at the right as the page's
+square chips (crChip.js), the resource categories under `p.sg-label`, the chips in `cr-chips` rows. THE CHAIR'S RULING
+FOR (b), KEPT: a resource chip's state is told by more than colour, with no new pressed state: off = a dashed edge,
+ink-secondary, weight 400; allow = a solid ink edge, weight 700; abundant and depleted = as allow, with their printed
+word (now 14 px, weight 800, was 9 px); incompatible = off's face dimmed to 0.45 (as today); in the random pool = the
+chip face, disabled, at full ink. The five state tones (green, orange, gold) are one ink. The legend draws each word as
+its chip: "Off" light with a dashed line under it, the others heavy with a solid line. The stress chips: `crChipStyle
+(on)`, the chosen one dark and weight 800 (the aria-pressed they already carried), NO TICK (ruling (2): the "✓" span
+went; a stress chip is never in the census, which is taken at Random), in a wrapping chip row in place of the 200 px
+scrolling list. `createForms.css`: the rules `cr-fine*`, `cr-aside`, `cr-state`, `cr-key*` under `.sg`.
+THE ARM (`createFormFrame.test.jsx`): `REBUILT = ['character', 'config']`; new arms "advanced, desk, <tier>: Foundations
+is a section of the sheet; no card, band, corner, shadow or text under 14 px" (the section, the line, the grid; ruling
+(2) on Magic's select; Fine-tune opened at Random and by hand (both Randoms pressed off, one stress chosen, three
+resources at allow, abundant, depleted), `drawsNothing` on the whole section; the four faces; no chip gains
+aria-pressed; the chosen stress at 800, no tick). LEFT OUT OF `drawsNothing`, SAID IN THE ARM: the Fine-tune
+Disclosure's own section and button (section (c)'s), and the "?" help marks (the shared HelpPopover, four callers,
+drawn as on Basic's sheet: see FOR THE CHAIR). `drawsNothing` gains an optional `skip`.
+RED FIRST, CONFIRMED (the test file alone on fe06914c0): 2 red ("Foundations is the grammar's h2: expected undefined
+to be truthy"), 15 green. TIP: 17 of 17 green. PLANTS, CONFIRMED: a fill on a resource category's div: 2 red (`no fill
+(Foundations, Fine-tune at Random: <div cr-fine-group>`); a 12 px state word: 2 red (`no text under 14 px ...
+<span cr-state> "Abundant"`); restored, sha256 ConfigurationPanel 95d517604005e311 = .
+THE CENSUS (`createAdvancedCensus.expected.json`), re-recorded for ruling (2)'s row alone: Magic in the World's second
+choice OLD "○ No. Historical mode" > NEW "No. Historical mode" (folded and opened, both tiers: 4 lines); its request
+act OLD "select Magic in the World = ○ No. Historical mode" > NEW "select Magic in the World = No. Historical mode" (2
+lines; the request itself unchanged). Nothing else moved: the census arms 2 passed, 2 skipped.
+THE REQUEST ARMS (`CREATE_ADVANCED_REQUESTS=1`, both tiers, on this tree): 4 passed (4), 445 s, exit 0 (2026-12-09
+02:48 to 02:56 UTC): THE REQUEST MADE FOR EVERY CHOICE IS EQUAL, free and paid (the one act label ruling (2) renamed).
+GATES by name (33 files: every test that reads a file changed here, found by search, and G's list): 356 passed, 2
+skipped; red: phoneChromeFloor x2, siteCoherenceRatchet C1 x1 (and the two ceilings below before they were lowered).
+At the base (fe06914c0, a scratch copy) phoneChromeFloor's "each surface matches its registry row" and siteCoherence C1
+are red already (the join's, as E recorded); NEW HERE: phoneChromeFloor "the walk is live" (see FOR THE OWNER'S
+SIGNING). After lowering: deepCraftKillList and rawColorLiteral 22 passed. Lint clean on the changed files.
+COUNTS (ceilings that may only fall, lowered here through their own doors; base fe06914c0 / tip / difference):
+- deepCraftKillList `rgbaLiterals`: 157 / 156 / -1 (the random-pool chip's gold wash).
+- rawColorLiteral `BUDGET`: 1193 / 1185 / -8 (the state tones, grounds, edges and the legend's).
+- rawColorLiteral `TEMPLATE_BUDGET`: 1 / 0 / -1 (the random-pool chip's `#8a6020`, the last one).
+
+### FOR THE OWNER'S SIGNING (nothing signed here)
+- `tests/components/phoneChromeFloor.census.test.js`, the arm "the walk is live", the anti-vacuity floor "the walk
+  judged almost no sub-floor sizes": `toBeGreaterThanOrEqual(2000)`. At the base the walk judges exactly 2000; at this
+  tip 1984 (-16: Fine-tune's FS.xs, xxs and micro sizes, gone for 14 px). The floor sits at the count, so every size the
+  lanes remove reds it; it stays red here (T-53: a pin, never re-recorded), and each later section lowers it further.
+  The owner's choice: lower the floor to the count at the join, or keep it and let the lanes stand red.
+
+### FOR THE CHAIR
+- The "?" help marks are the shared HelpPopover (11 px "?", four callers); Basic's sheet draws them so too. Left as
+  drawn (a shared primitive is not changed under another page); the arm leaves them out and says why.
+- ConfigurationPanel's "Use my custom content" toggle (a tinted bordered label, 10 px line) is drawn only while the
+  custom content page's door is open (closed today) and on Basic's sheet as well: not drawn on any page today; left.
+
+### THE READER'S TABLE (every test whose text this seat edited; old beside new)
+| file | old | new |
+|---|---|---|
+| tests/components/createFormFrame.test.jsx | `REBUILT = ['character']`; `drawsNothing(part, who)`; imports `cleanup, render` | `REBUILT = ['character', 'config']`; `drawsNothing(part, who, skip)` (an optional predicate of elements left out); imports add `act, fireEvent`; two new arms "advanced, desk, <tier>: Foundations is a section of the sheet; no card, band, corner, shadow or text under 14 px" |
+| tests/components/createAdvancedCensus.expected.json | "○ No. Historical mode" (4 lines); "select Magic in the World = ○ No. Historical mode" (2 lines) | "No. Historical mode"; "select Magic in the World = No. Historical mode" (ruling (2)'s row alone) |
+| tests/design/deepCraftKillList.test.js | `rgbaLiterals: 157` | `rgbaLiterals: 156` with its dated note |
+| tests/lint/rawColorLiteral.test.js | `BUDGET = 1193`; `TEMPLATE_BUDGET = 1` and its comment naming ConfigurationPanel.jsx:200 | `BUDGET = 1185` with its dated note; `TEMPLATE_BUDGET = 0`, the comment saying the last one left |
+
+### FOR THE OWNER (what a visitor sees changed by this seat)
+- Advanced, Foundations: the beige header band and the white box under it are gone; "Foundations" is a heading on the
+  page like Character's and Basic's, with the fields in two columns under it.
+- "No. Historical mode" loses its ring (your ruling (2)), as on Basic.
+- Inside "Fine-tune" (opened): no cream boxes. "Nearby Resources" and "Settlement Stress" are headings with a line under
+  each; Random, All and None are the page's square buttons; the resources are square buttons in rows under their
+  category. A resource left out has a dashed edge and light letters; one allowed a solid dark edge and bold letters;
+  abundant and depleted print their word in bold before the name (green, gold and orange are gone; the words carry it).
+  The key under them says the same in words. The chosen stresses are dark and bold, with no tick, in rows.
+- The Fine-tune bar itself (its box and band) is unchanged until section (c).
+
+### RESUME PLAN (for a successor, from this section alone; supersedes G's point 1 for (b))
+0. As G's point 0. (b) BUILT (this commit). Next (c), (d), (e), (f) as G's plan point 1 says, a section a commit, red
+   first, the census arms after each, the request arms after (d) and at the close, pictures after (b) and at the close.
+1. (c) is begun in the tree only if a later commit says so; until then G's plan for (c) stands.

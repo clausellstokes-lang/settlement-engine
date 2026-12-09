@@ -6,7 +6,7 @@ import {
   CULTURE_PROFILE_KEYS,
 } from '../domain/cultureProfiles.js';
 import {getCompatibleResources} from '../generators/terrainHelpers';
-import { GOLD, INK, MUTED, SECOND, BODY, BORDER, BORDER2, CARD, sans, FS, swatch } from './theme.js';
+import { GOLD, INK, MUTED, SECOND, BODY, BORDER2, CARD, sans, FS, swatch } from './theme.js';
 import { useStore } from '../store/index.js';
 import { ANON_SIZES, SIZE_LABEL, SIZE_LADDER } from '../config/tierFacts.js';
 import HelpPopover from './compendium/HelpPopover.jsx';
@@ -15,8 +15,8 @@ import Disclosure from './primitives/Disclosure.jsx';
 import { ClerkNote } from './generate/ClerkNote.jsx';
 import { useRealmMagicDefault } from './generate/useRealmMagicDefault.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
+import { crChipStyle } from './generate/crChip.js';
 
-const PARCHMENT=swatch['#F7F0E4'];
 const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
   human_trafficking:false,
   slavery:false,
@@ -79,29 +79,45 @@ function Lbl({children,topic}){
 }
 function Sel({value,onChange,children,ariaLabel}){if(useContext(SheetPath))return<select aria-label={ariaLabel} value={value} onChange={onChange}>{children}</select>;return<select aria-label={ariaLabel} value={value} onChange={onChange} style={{width:'100%',padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK,cursor:'pointer'}}>{children}</select>;}
 
+// FINE-TUNE'S INSIDES ON THE SHEET (SITE-PAGE CREATE H, 2026-12-09). Their one caller is the Fine-tune disclosure of
+// Advanced at a desk, a section of Create's working sheet: the grammar's label over its help line, the page's square
+// chips (crChip.js), no tinted box, no swatch, no type under 14 px. The words, the handlers, every name and every
+// state a control carries are today's. A resource chip's four states are told apart by more than colour (the chair's
+// ruling for this section): off by a dashed edge and a light weight, allow by a solid edge and a heavy weight,
+// abundant and depleted by their printed word; no chip gains a pressed state. The chosen stress is dark and heavier,
+// told by the aria-pressed it already carries, and prints no tick (the owner's ruling (2)).
+// @enforced-by tests/components/createFormFrame.test.jsx
+const RES_FACE={
+  random:{opacity:1,cursor:'default',userSelect:'none'},
+  incompatible:{borderStyle:'dashed',color:'var(--oc-ink-secondary)',fontWeight:400,opacity:0.45},
+  off:{borderStyle:'dashed',color:'var(--oc-ink-secondary)',fontWeight:400},
+  allow:{borderStyle:'solid',borderColor:'var(--oc-ink-strong)',color:'var(--oc-ink-strong)',fontWeight:700},
+};
+const resChipStyle=(face)=>({...crChipStyle(false),borderWidth:1,borderStyle:'solid',...RES_FACE[face==='abundant'||face==='depleted'?'allow':face]});
+
 export function StressPanel({config,updateConfig}){
   const isRandom=config.selectedStressesRandom!==false;
   const selected=config.selectedStresses||[];
   const allKeys=Object.keys(STRESS_TYPE_MAP);
   const toggleRandom=()=>updateConfig(isRandom?{selectedStressesRandom:false,selectedStresses:allKeys}:{selectedStressesRandom:true,selectedStresses:[]});
   const toggleStress=key=>{if(isRandom)return;updateConfig({selectedStresses:selected.includes(key)?selected.filter(k=>k!==key):[...selected,key]});};
-  return<div style={{background:swatch['#FDF8F0'],border:`1px solid ${BORDER2}`,padding:'12px 14px',marginTop:4}}>
-    <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',marginBottom:10,gap:10}}>
-      <div style={{flex:1}}>
-        <div style={{fontSize:FS.sm,fontWeight:700,color:INK,marginBottom:2}}>Settlement Stress</div>
-        <p style={{fontSize:FS.xs,color:SECOND,margin:0,lineHeight:1.4}}>
+  return<div className="cr-fine">
+    <div className="cr-fine-head">
+      <div>
+        <p className="sg-label">Settlement Stress</p>
+        <p className="sg-help-line">
           {isRandom
             ? 'Settlement conditions decide whether an eligible stress emerges. A settlement may have none; occasionally a second accompanies the primary.'
             : `${selected.length} of ${allKeys.length} stress types selected. Each selected stress is applied to the settlement.`}
         </p>
       </div>
-      <div style={{display:'flex',gap:5,flexShrink:0}}>
-        <Button variant={isRandom?'primary':'secondary'} size="sm" aria-pressed={isRandom} onClick={toggleRandom}>Random</Button>
-        {!isRandom&&<><Button variant="secondary" size="sm" onClick={()=>updateConfig({selectedStresses:allKeys})}>All</Button><Button variant="secondary" size="sm" onClick={()=>updateConfig({selectedStresses:[]})}>None</Button></>}
+      <div className="cr-fine-tools">
+        <Button aria-pressed={isRandom} onClick={toggleRandom} style={crChipStyle(isRandom)}>Random</Button>
+        {!isRandom&&<><Button onClick={()=>updateConfig({selectedStresses:allKeys})} style={crChipStyle(false)}>All</Button><Button onClick={()=>updateConfig({selectedStresses:[]})} style={crChipStyle(false)}>None</Button></>}
       </div>
     </div>
-    {!isRandom&&<div style={{display:'flex',flexDirection:'column',gap:4,maxHeight:200,overflowY:'auto'}}>
-      {allKeys.map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} variant={on?'gold':'secondary'} size="sm" aria-pressed={on} onClick={()=>toggleStress(key)} style={{display:'flex',alignItems:'center',justifyContent:'flex-start',gap:8,padding:'5px 8px',textAlign:'left',minHeight:'auto',whiteSpace:'normal',fontWeight:400,border:`1px solid ${on?d.colour||GOLD:BORDER}`,background:on?`${d.colour||GOLD}15`:'transparent'}}><span style={{fontSize: FS['14'],flexShrink:0}}>{d.icon}</span><span style={{fontSize:FS.xs,fontWeight:on?700:400,color:on?d.colour||GOLD:SECOND}}>{d.label}</span>{on&&<span style={{marginLeft:'auto',fontSize:FS.xxs,color:d.colour||GOLD}}>✓</span>}</Button>;})}
+    {!isRandom&&<div className="cr-chips">
+      {allKeys.map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} style={{...crChipStyle(on),justifyContent:'flex-start',gap:8,textAlign:'left',whiteSpace:'normal'}}><span aria-hidden="true">{d.icon}</span><span>{d.label}</span></Button>;})}
     </div>}
   </div>;
 }
@@ -113,12 +129,9 @@ export function NearbyResourcesPanel({config,updateConfig}){
   const resState   = config.nearbyResourcesState || {};
 
   // Four-state cycle: off (unselected) → allow → abundant → depleted → off
-  // 'off' has no label — just looks bland, like a stress that wasn't selected
+  // 'off' has no label; it is drawn light, on a dashed edge
   const _RESOURCE_STATES = ['off','allow','abundant','depleted'];
   const STATE_LABELS  = {allow:'Allow',abundant:'Abundant',depleted:'Depleted'};
-  const STATE_COLORS  = {allow:'#9c8068',abundant:'#1a5a28',depleted:'#c05000'};
-  const STATE_BG      = {allow:'transparent',abundant:'#f0faf2',depleted:'#fff7f0'};
-  const STATE_BORDER  = {allow:'#c8b89a',abundant:'#88c880',depleted:'#e08040'};
 
   // A resource is 'off' if it's not in the selected list
   // Otherwise use the state map (defaulting to 'allow' if selected but no override)
@@ -173,34 +186,33 @@ export function NearbyResourcesPanel({config,updateConfig}){
     }
   };
   const activeKeys=isRandom?allResources.map(r=>r.key):selected;
-  return<div style={{background:PARCHMENT,border:`1px solid ${BORDER}`,padding:'12px 14px',marginTop:4}}>
-    <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',marginBottom:10,gap:10}}>
-      <div style={{flex:1}}>
-        <div style={{fontSize:FS.sm,fontWeight:700,color:INK,marginBottom:2,display:'flex',alignItems:'center',gap:8}}>Nearby Resources<span style={{fontSize:FS.xxs,fontWeight:400,color:MUTED}}>constrained by {route} access</span></div>
-        <p style={{fontSize:FS.xs,color:SECOND,margin:0,lineHeight:1.4}}>{isRandom?'A random compatible subset is selected each time you forge.':`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected.`}</p>
+  return<div className="cr-fine">
+    <div className="cr-fine-head">
+      <div>
+        <p className="sg-label">Nearby Resources<span className="cr-aside">constrained by {route} access</span></p>
+        <p className="sg-help-line">{isRandom?'A random compatible subset is selected each time you forge.':`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected.`}</p>
       </div>
-      <div style={{display:'flex',gap:5,flexShrink:0}}>
-        <Button variant={isRandom?'primary':'secondary'} size="sm" aria-pressed={isRandom} onClick={toggleRandom}>Random</Button>
+      <div className="cr-fine-tools">
+        <Button aria-pressed={isRandom} onClick={toggleRandom} style={crChipStyle(isRandom)}>Random</Button>
         {!isRandom&&<>
-          <Button variant="secondary" size="sm" onClick={()=>updateConfig({nearbyResources:compatible.map(r=>r.key)})}>All</Button>
-          <Button variant="secondary" size="sm" onClick={()=>updateConfig({nearbyResources:[],nearbyResourcesState:{}})}>None</Button>
+          <Button onClick={()=>updateConfig({nearbyResources:compatible.map(r=>r.key)})} style={crChipStyle(false)}>All</Button>
+          <Button onClick={()=>updateConfig({nearbyResources:[],nearbyResourcesState:{}})} style={crChipStyle(false)}>None</Button>
         </>}
       </div>
     </div>
-    <div style={{display:'flex',flexDirection:'column',gap:10}}>
-      {Object.entries(byCategory).sort(([a],[b])=>a.localeCompare(b)).map(([cat,resources])=><div key={cat}>
-        <div style={{fontSize:FS.xxs,fontWeight:700,color:MUTED,textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:5}}>{cat}</div>
-        <div style={{display:'flex',flexWrap:'wrap',gap:5}}>
+    <div>
+      {Object.entries(byCategory).sort(([a],[b])=>a.localeCompare(b)).map(([cat,resources])=><div key={cat} className="cr-fine-group">
+        <p className="sg-label">{cat}</p>
+        <div className="cr-chips">
           {resources.map(r=>{
             // Incompatible with current route/terrain — still clickable but visually dimmed
             if(!r.offered && !selected.includes(r.key) && !isRandom) {
               const incompatTip = (r.incompatibleReason||'Not compatible with current access') + '. Click to force include anyway';
               return(
-                <Button key={r.key} variant="ghost" size="sm"
+                <Button key={r.key}
                   onClick={()=>cycleResourceState(r.key)}
                   title={incompatTip}
-                  style={{fontSize:FS.xs,padding:'3px 9px',minHeight:'auto',fontWeight:400,border:'1px dashed #c8b8a0',
-                    background:'transparent',color:MUTED,opacity:0.45}}>
+                  style={resChipStyle('incompatible')}>
                   {r.name||r.key.replace(/_/g,' ')}
                 </Button>);
             }
@@ -208,11 +220,9 @@ export function NearbyResourcesPanel({config,updateConfig}){
             if (isRandom) {
               // RANDOM MODE: all in pool — clearly shown as included/active
               return(
-                <Button key={r.key} variant="gold" size="sm" disabled
+                <Button key={r.key} disabled
                   title={`In random pool. Eligible for this settlement. The pick is made when it is forged, based on route and terrain.`}
-                  style={{fontSize:FS.xs,padding:'3px 9px',minHeight:'auto',opacity:1,
-                    border:`1px solid #c8a84a`,background:`rgba(160,118,42,0.08)`,color:`#8a6020`,
-                    cursor:'default',userSelect:'none',fontWeight:600}}>
+                  style={resChipStyle('random')}>
                   {r.name||r.key.replace(/_/g,' ')}
                 </Button>);
             }
@@ -227,37 +237,26 @@ export function NearbyResourcesPanel({config,updateConfig}){
               : st==='abundant'
               ? 'Forced abundant. Full export potential. Click to force Depleted.'
               : 'Forced depleted. Local use only, import dependency at town+. Click to remove.';
-            // Visual: off=bland/dim, allow=subtle gold, abundant=green, depleted=orange
-            const btnStyle = isOff
-              ? {border:'1px solid #d0c0a8',background:'transparent',color:MUTED,
-                 fontWeight:400,opacity:0.55}
-              : st==='allow'
-              ? {border:`1px solid ${GOLD}80`,background:`${GOLD}12`,color:GOLD,fontWeight:600}
-              : {border:`1px solid ${STATE_BORDER[st]}`,background:STATE_BG[st],
-                 color:STATE_COLORS[st],fontWeight:700};
             return(
-              <Button key={r.key} variant="secondary" size="sm" onClick={()=>cycleResourceState(r.key)} title={tip}
-                style={{fontSize:FS.xs,padding:'3px 9px',minHeight:'auto',
-                  WebkitTapHighlightColor:'transparent',userSelect:'none',
-                  transition:'all 0.1s',...btnStyle}}>
-                {!isOff&&st!=='allow'&&<span style={{fontSize:FS.micro,marginRight:3,opacity:0.85}}>{STATE_LABELS[st].split(' ')[0]}</span>}
+              <Button key={r.key} onClick={()=>cycleResourceState(r.key)} title={tip} style={resChipStyle(st)}>
+                {!isOff&&st!=='allow'&&<span className="cr-state">{STATE_LABELS[st].split(' ')[0]}</span>}
                 {r.name||r.key.replace(/_/g,' ')}
               </Button>);
           })}
         </div>
       </div>)}
-      {/* Legend */}
-      <div style={{marginTop:8,paddingTop:8,borderTop:'1px solid #e8dcc8',display:'flex',gap:8,flexWrap:'wrap',alignItems:'center'}}>
+      {/* Legend: each state's word drawn as its chip is (a dashed or a solid line under it, its weight) */}
+      <div className="cr-key">
         {isRandom
-          ? <span style={{fontSize:FS.xxs,color:SECOND,fontStyle:'italic'}}>
+          ? <span className="sg-help-line">
               Compatible resources are selected automatically. Some may begin depleted, with that pressure rising as settlement size grows. Toggle Random OFF to control them individually.
             </span>
           : <>
-              <span style={{fontSize:FS.xxs,color:SECOND}}>Click each resource to cycle:</span>
-              <span style={{fontSize:FS.xxs,color:MUTED,border:'1px solid #d0c0a8',padding:'1px 6px',opacity:0.7}}>Off</span>
-              <span style={{fontSize:FS.xxs,color:GOLD,background:`${GOLD}10`,border:`1px solid ${GOLD}70`,padding:'1px 6px'}}>Allow (availability resolved)</span>
-              <span style={{fontSize:FS.xxs,color:STATE_COLORS.abundant,background:STATE_BG.abundant,border:`1px solid ${STATE_BORDER.abundant}`,padding:'1px 6px'}}>Abundant</span>
-              <span style={{fontSize:FS.xxs,color:STATE_COLORS.depleted,background:STATE_BG.depleted,border:`1px solid ${STATE_BORDER.depleted}`,padding:'1px 6px'}}>Depleted</span>
+              <span>Click each resource to cycle:</span>
+              <span className="cr-key-off">Off</span>
+              <span className="cr-key-on">Allow (availability resolved)</span>
+              <span className="cr-key-on">Abundant</span>
+              <span className="cr-key-on">Depleted</span>
             </>
         }
       </div>

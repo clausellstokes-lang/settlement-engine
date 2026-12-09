@@ -50,7 +50,7 @@ import DesktopOnlyGate from '../primitives/DesktopOnlyGate.jsx';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import { REFUSAL_REASONS, refusalOf } from '../../lib/refusalReasons.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { INK, BODY, SECOND, BORDER, BORDER2, CARD_HDR, serif_, FS, SP } from '../theme.js';
+import { INK, BODY, SECOND, BORDER, CARD_HDR, serif_, FS, SP } from '../theme.js';
 
 // Deep-constraints sections — each keeps its wizard STEP ID so funnel analytics
 // (wizard_step_viewed) still fire when the section is opened.
@@ -153,43 +153,17 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
           defaults) — keeping the phone path to the Basic authoring shape. */}
       <CharacterPresetCard advanced={advancedOnDesktop} />
 
-      {/* Foundations (always-on) + Fine-tune (collapsible). The outer bordered
-          wrapper was removed: ConfigurationPanel already renders its OWN bordered
-          card, so wrapping it produced card-in-card box-soup — do not bring it back.
-          ⛔ THE "Foundations" LABEL IS THAT CARD'S HEADER BAND, NOT A BORDERLESS GROUP
-          HEADER ON THE PAINTING (the owner, 2026-11-10: the configuration's headers "are
-          hard to read"; its subtitle read 1.0–2.3:1 over `.page-bg.is-flow`). The band is
-          the card-header surface in the card's own border (BORDER2), with NO bottom edge:
-          the card's top border is the one divider, so header and body are one outline.
-          @enforced-by tests/components/createHeadersOnPlates.test.jsx */}
-      {/* ON THE SHEET (SITE-PAGE CREATE D, 2026-12-08): on the basic path (Basic, and Advanced on a phone, which
-          is handed it as Character is) Foundations is a section of Create's working sheet: the grammar's h2 and its
-          line, the fields in the section's grid (ConfigurationPanel's `sheet`). The band and the card below stay
-          Advanced's at a desk, unchanged (a later seat's). The wash's paper is the plate the owner's 2026-11-10 order
-          asks for. @enforced-by tests/components/createFormFrame.test.jsx, tests/components/createHeadersOnPlates.test.jsx */}
-      {!advancedOnDesktop ? (
-        <section data-section-id="config" className="cr-section" aria-labelledby="cr-foundations">
-          <h2 id="cr-foundations" data-testid="foundations-band">Foundations</h2>
-          <p className="sg-help-line">size, route, culture: the essentials</p>
-          <ConfigurationPanel showFineTune={false} sheet />
-        </section>
-      ) : (
-        <div data-section-id="config" style={{ marginBottom: SP.sm }}>
-          <div data-testid="foundations-band" style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, padding: `${SP.sm}px ${SP.lg}px`, background: CARD_HDR, border: `1px solid ${BORDER2}`, borderBottom: 0, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>Foundations</span>
-            {/* Subtitles at the passing ink (BODY) and FS.sm, never MUTED (3.3:1 on these
-                plates, the theme's own "fails 4.5:1"). 2026-11-10. */}
-            <span style={{ fontSize: FS.sm, color: BODY }}>size, route, culture: the essentials</span>
-          </div>
-          <div>
-            {/* Fine-tune (sliders, nearby-resource cycling, stress) is Advanced-only
-                and, on mobile, a dense sub-44px / nested-scroll surface — so it
-                defers to desktop. The phone keeps the Foundations select grids,
-                which already collapse to one column. */}
-            <ConfigurationPanel showFineTune={advancedOnDesktop} />
-          </div>
-        </div>
-      )}
+      {/* ON THE SHEET (SITE-PAGE CREATE D, 2026-12-08; Advanced at a desk SITE-PAGE CREATE H, 2026-12-09): Foundations
+          is a section of Create's working sheet on every path: the grammar's h2 and its line, the fields in the
+          section's grid (ConfigurationPanel's `sheet`). Fine-tune (nearby resources, stress) is Advanced at a desk's
+          alone; on a phone it defers to desktop, the phone keeping the Foundations fields in one column. The band and
+          the card it replaced are gone; the wash's paper is the plate the owner's 2026-11-10 order asks for.
+          @enforced-by tests/components/createFormFrame.test.jsx, tests/components/createHeadersOnPlates.test.jsx */}
+      <section data-section-id="config" className="cr-section" aria-labelledby="cr-foundations">
+        <h2 id="cr-foundations" data-testid="foundations-band">Foundations</h2>
+        <p className="sg-help-line">size, route, culture: the essentials</p>
+        <ConfigurationPanel showFineTune={advancedOnDesktop} sheet />
+      </section>
 
       {/* Deep constraints (Advanced only) — collapsibles absorbing
           Institutions / Services / Trade. Basic mode randomises these. */}

@@ -11,7 +11,7 @@
  * box of stacked cards); green on the tip.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 
 const M = vi.hoisted(() => ({ mobile: false }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => M.mobile, getIsMobile: () => M.mobile }));
@@ -162,14 +162,15 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
   // (taken at 4d1d4d2f2 through the same render; React's generated ids read as one). Before this seat the whole
   // panel was held equal to the base (the arm "advanced, desk, <tier>: the panel is equal to the base").
   const PARTS = ['character', 'config', 'constraints', 'place'];
-  const REBUILT = ['character'];
+  const REBUILT = ['character', 'config'];
   const seatTier = (tier) => useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier, role: 'user', user: { id: 'u1' } } }, true);
   const partsOf = (root) => [...root.querySelector('[data-testid="pre-gen-options"]').children];
   // Nothing in a rebuilt part draws a card, a band, a corner or a shadow, or sets text under 14 px (inline: the house
   // draws its boxes by inline style; the sheet's devices are classes of the grammar and of createForms.css). A control's
   // own face (the page's square chip, crChip.js, as on Basic) is the sheet's instrument, not a box: its size is held.
-  function drawsNothing(part, who) {
+  function drawsNothing(part, who, skip = () => false) {
     for (const el of [part, ...part.querySelectorAll('*')]) {
+      if (skip(el)) continue;
       const st = el.style; const name = `${who}: <${el.tagName.toLowerCase()} ${el.className || ''}> "${(el.textContent || '').slice(0, 30)}"`;
       if (st.fontSize) expect(parseFloat(st.fontSize), `no text under 14 px (${name})`).toBeGreaterThanOrEqual(14);
       if (el.closest('button, select, input, [role="button"]')) continue;
@@ -225,6 +226,65 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         expect(r.closest('.cr-slider')?.parentElement.classList.contains('cr-sliders'), 'a row of the sliders').toBe(true);
         expect(r.getAttribute('style'), 'the track carries no drawing of its own').toBeNull();
       }
+    });
+
+    // (b) FOUNDATIONS' BAND AND FINE-TUNE'S INSIDES (SITE-PAGE CREATE H, 2026-12-09). Foundations is the sheet's
+    // section on both paths (the grammar's h2 and its line, the fields in the section's grid), and Fine-tune's insides
+    // (the nearby resources and the stresses) draw no box, band, swatch or small type, opened at Random and by hand.
+    // The Fine-tune Disclosure's OWN section and button are section (c)'s (Disclosure's opt-in prop): left out here.
+    // The four states of a resource chip stay told apart by more than colour (the chair's ruling for (b)): off by a
+    // dashed edge and a light weight, allow by a solid edge and a heavy weight, abundant and depleted by their word;
+    // no chip gains a pressed or selected state the census does not list.
+    test(`advanced, desk, ${tier}: Foundations is a section of the sheet; no card, band, corner, shadow or text under 14 px`, () => {
+      M.mobile = false;
+      seatTier(tier);
+      const { container } = render(<GenerateWizard isMobile={false} />);
+      const h2 = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Foundations');
+      expect(h2, 'Foundations is the grammar\'s h2').toBeTruthy();
+      const section = h2.parentElement;
+      expect(section.matches('.sg-sheet section.cr-section[data-section-id="config"]')).toBe(true);
+      expect(partsOf(container)[1], 'the panel\'s second part').toBe(section);
+      expect([...section.querySelectorAll(':scope > p.sg-help-line')].map((p) => p.textContent))
+        .toEqual(['size, route, culture: the essentials']);
+      expect(section.querySelector(':scope > .cr-grid'), 'the fields in the section\'s grid').not.toBeNull();
+      const magic = section.querySelector('select[aria-label="Magic in the World"]');
+      expect([...magic.options].map((o) => o.textContent), 'ruling (2): no ring').toEqual(['Yes. Magic exists', 'No. Historical mode']);
+      const disc = () => section.querySelector('section');
+      // The "?" marks are the shared HelpPopover (src/components/compendium/HelpPopover.jsx, four callers), drawn as on
+      // Basic's sheet: a shared primitive is used as it is drawn, never changed under another page; listed for the chair.
+      const discOwn = (el) => el === disc() || disc().querySelector(':scope > button').contains(el)
+        || !!el.closest('button[aria-label^="Help: "]');
+      const open = disc().querySelector(':scope > button');
+      expect(open.textContent).toBe('▸Fine-tune: resources and stressOptional');
+      fireEvent.click(open);
+      drawsNothing(section, 'Foundations, Fine-tune at Random', discOwn);
+      // by hand: the resources' and the stresses' own Random off; every state a chip can take is drawn
+      const st = useStore.getState();
+      const offered = [...section.querySelectorAll('button[title^="In random pool"]')].map((b) => b.textContent);
+      expect(offered.length, 'the random pool is drawn').toBeGreaterThan(3);
+      const randoms = [...section.querySelectorAll('button[aria-pressed="true"]')].filter((b) => b.textContent === 'Random');
+      expect(randoms.length, 'the resources\' Random and the stresses\'').toBe(2);
+      for (const b of randoms) fireEvent.click(b);
+      act(() => { st.updateConfig({ selectedStresses: ['famine'] }); });
+      const keys = useStore.getState().config.nearbyResources || [];
+      act(() => {
+        useStore.getState().updateConfig({ nearbyResources: keys.slice(0, 3), nearbyResourcesState: { [keys[1]]: 'abundant', [keys[2]]: 'depleted' } });
+      });
+      drawsNothing(section, 'Foundations, Fine-tune by hand', discOwn);
+      const chips = [...section.querySelectorAll('button[title]')].filter((b) => /^(Not included|Included|Forced)/.test(b.title));
+      const face = (re) => chips.find((b) => re.test(b.title));
+      const off = face(/^Not included/); const allow = face(/^Included/);
+      expect([off.style.borderStyle, off.style.fontWeight], 'off: a dashed edge, light').toEqual(['dashed', '400']);
+      expect([allow.style.borderStyle, allow.style.fontWeight], 'allow: a solid edge, heavy').toEqual(['solid', '700']);
+      expect(face(/^Forced abundant/).textContent.startsWith('Abundant'), 'abundant: its word').toBe(true);
+      expect(face(/^Forced depleted/).textContent.startsWith('Depleted'), 'depleted: its word').toBe(true);
+      for (const b of chips) expect(b.hasAttribute('aria-pressed'), `"${b.textContent}" gains no pressed state`).toBe(false);
+      // the chosen stress: dark and heavier, no tick (ruling (2)), told by the aria-pressed it already carries
+      const stresses = [...section.querySelectorAll('button[aria-pressed]')].filter((b) => !/^(Random)$/.test(b.textContent));
+      const chosen = stresses.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      expect(chosen.length).toBe(1);
+      expect(chosen[0].style.fontWeight).toBe('800');
+      expect(stresses.some((b) => /✓/.test(b.textContent)), 'a tick printed on a stress').toBe(false);
     });
   }
 
