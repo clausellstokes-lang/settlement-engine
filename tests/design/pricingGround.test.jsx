@@ -95,7 +95,8 @@ describe('pricing stands on the site grammar (SITE-PAGE PRICING)', () => {
         expect(td.textContent.trim(), `${key}: spoken name`).toBe('Included');
       } else {
         expect(td.querySelector('.sg-tick'), `${key}: a tick where the ladder grants none`).toBeNull();
-        expect(td.textContent, `${key}: "Included" where the ladder grants none`).not.toMatch(/Included/);
+        // anchored: the row and both its cells are proved printed above, and the ladder grants the row in some column (below)
+        expect(td.textContent,`${key}: "Included" where the ladder grants none`).not.toMatch(/Included/);
       }
     });
     expect(Object.values(row).filter((v) => v === true).length, 'the ladder grants the row in no column').toBeGreaterThan(0);

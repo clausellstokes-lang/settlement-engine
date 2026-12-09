@@ -989,7 +989,7 @@ HEAD at start: `eb4ddd78a58e9333c883910170ae1a91b86ab691` (`git rev-parse HEAD` 
 checkout `3edb2ea76` to the lane's tip; the tree was clean). The lane's one writer. `npm ci` (exit 0). Seated by the chair
 with rulings (a) the finding moves to the owning lane, (b) the mask-off sitting accepted with its caveat, (c) the close line.
 
-## UNIT 1, THE JOIN MERGED (2026-12-09, about 01:40Z by `date -u`): `6791fbcb8bc6b9fc986347012ac01f5f6710d3a9`
+## UNIT 1, THE JOIN MERGED (2026-12-09, before 01:32Z by `date -u`): `6791fbcb8bc6b9fc986347012ac01f5f6710d3a9`
 
 The join `lane/fourth-join-2026-12-06` at its tip when fetched: `cdd43784ba505aab9a3b9dbe4c02002aa6e83abd` (one commit past
 `fd12d5678`: the phone census's /first-hundred and /founders rows put back; 203 commits not in this lane). Merged INTO this
@@ -1004,3 +1004,43 @@ Auto-merged without conflict: `deepCraftKillList.test.js`, `doorSites/selling.js
 rationale edit kept). THE RECIPE'S STEP 9 ON THE MERGE: the two lists whole as above; `node scripts/generate-wash-outlines.mjs`
 exit 0, wrote no change to any file (`git status` clean after); its `--check` exit 0: "OK: 7 outline(s) are the generator's
 own (terms, privacy, first-hundred, about, roadmap, guide, pricing)".
+Pushed with this STATE: `bb20bf1cc` (hook exit 0).
+
+## UNIT 2, THE GATES ON THE MERGE (2026-12-09, 01:33Z to 01:40Z by `date -u`): STOP, ONE RED THE LANE'S OWN
+
+THE LIST, 71 files by name in one run through `sh scripts/gate-tail.sh npx vitest run <files>`: every test under `tests/`
+that reads a file this lane changed against the join (`git diff --name-only cdd43784b 6791fbcb8`: `PricingPage.jsx`,
+`pricing/PricingBands.jsx`, `pricing/PricingTierCards.jsx`, `entitlementLadder.js`, `pageBackgrounds.js`,
+`copy/pricingPage.js`, `pricingPage.css`, `wash/wash-pricing.css`, the mutation manifest; 59 files by a grep of their names),
+every test the lane edited, the recipe's step 7 (`viewGrounds`, `pageBackgrounds`, `washOutlines`, `washWrapper`,
+`siteGrammarSheet`), the kill list (`deepCraftKillList`), the 35 test files STATE names, `contrast`,
+`mutationCoverageManifest`, `negativeAssertionAnchor`, `sovereigntyLightingContract`. The join's tip and the lane's tip
+before the merge each run in a detached worktree of their own (no commit there) for the reds' figures.
+
+| Run | Files | Tests |
+|---|---|---|
+| the merge `6791fbcb8`, as merged | 10 failed, 61 passed (71) | 14 failed, 1185 passed, 2 skipped |
+| the merge with this seat's three cures | 7 failed, 64 passed (71) | 10 failed, 1189 passed, 2 skipped |
+
+| Red on the merge | Whose | The join's own figure (`cdd43784b`) | On the merge, after the cures |
+|---|---|---|---|
+| `washWrapper` "pricing (desk)", "pricing (phone)" (2) | THIS LANE'S: the recipe's step 7 (Pricing is the view the TODAY table used; also red at the lane's tip `eb4ddd78a`) | green | CURED: the TODAY example moved to `account` (no lane lists it); 12 of 12 |
+| `viewPages` "a page of a `pages` entry is never taken from another view" (1) | THE MERGE'S: the join's test (SITE-GROUND 4) took `/pricing` as a view no entry lists | green | CURED the same way: `/account`; 283 of 283 |
+| `negativeAssertionAnchor` (1) | THIS LANE'S: `pricingGround.test.jsx` line 98, the fifth arm's negative without its marker (red at the lane's tip too) | green | CURED: an `// anchored:` line above it, no assertion changed; green |
+| `founderPurchasePathAbsent` "renders none of the abolished sale sentences" (1) | THIS LANE'S, NOT CURABLE IN ITS FILES: the ruled words of `3ebd9d037` (SITE-PAGE PRICING 5 (C)) print "A one-time purchase." under the packs; the pin's list of a founder chair's sale sentences holds `'one-time'` and reads the whole page's text. Red at the lane's tip `eb4ddd78a` too; never run by a seat before | green | RED: THE STOP (below) |
+| `sovereigntyLightingContract` (the estate count, pinned 3996) | the join's | 4187 | 4188 (+1, `pricingGround`; the lane's tip read 4166) |
+| `aiCharterBundle`, `aiOutputSchemaBundle`, `intentAtlasBundle` freshness (4) | the join's | the same 4 red | the same 4 |
+| `dossierProseManifest` (3) | the join's | the same 3 red | the same 3 |
+| `implementationPackets` (1) | the join's | the same 1 red | the same 1 |
+
+`mutationCoverageManifest` reads GREEN on the merge (red at the lane's base by `siteGrammarSheet`'s totality; the join's
+manifest and this lane's rationale edit, auto-merged, carry it). `deepCraftKillList` green. The recipe's step 7 all green.
+Not run here, named as the join's by the chair: `e2e/pinned-footer.spec.js`, the phone census, `engineServiceStoreParity`,
+`engineBundleReplay`, `proseNumerics`.
+
+THE STOP (the prompt's point 6: "a word, a price or a selling pin would move"). The two ways to green both move what this
+lane may not: (1) take "A one-time purchase." off the page (a ruled word, the veto table's row "Under the packs' table |
+(nothing) | A one-time purchase. | NEW"), or (2) narrow `founderPurchasePathAbsent`'s `'one-time'` (a selling pin: it reads
+the whole of /pricing's text for a chair's sale sentence). The sentence is the packs', not the charter's: the pin's
+`'one-time'` was written when the only "one-time" on the page sold the chair. FOR THE CHAIR'S RULING. Units 3 and 4 NOT
+STARTED.

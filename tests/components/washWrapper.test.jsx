@@ -123,7 +123,9 @@ const PADS = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'];
 
 describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
   for (const [view, path, classes] of [
-    ['pricing', '/pricing', ['parchment-bg', 'page-painted', 'scrim-calm']],
+    // The calm painted example is `account` (no lane lists it): Pricing stands on the wash (SITE-PAGE PRICING, the
+    // recipe's step 7: a page lane moves its view out of this table to a view no lane lists).
+    ['account', '/account', ['parchment-bg', 'page-painted', 'scrim-calm']],
     ['compendium', '/compendium', ['parchment-bg', 'page-painted', 'scrim-dark']],
     ['signin', '/signin', ['parchment-bg', 'page-bg']],
   ]) {

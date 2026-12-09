@@ -132,7 +132,8 @@ describe('a view with `pages` washes the pages it names and no other', () => {
   }
   it('a page of a `pages` entry is never taken from another view', () => {
     expect(resolveViewBackground(at('/terms'), GROUNDS).washName).toBe('terms');
-    expect(resolveViewBackground(at('/pricing'), GROUNDS).ground).toBe('today');
+    // `/account`: a view no lane lists (Pricing stands on the wash since SITE-PAGE PRICING, the recipe's step 7).
+    expect(resolveViewBackground(at('/account'), GROUNDS).ground).toBe('today');
   });
 });
 
