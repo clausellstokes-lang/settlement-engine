@@ -619,3 +619,79 @@ Gates (T-2, this seat's container, 2026-12-09 00:49 to 00:58 UTC): `tools/gates.
 `sourceCitationIntegrity.walker`, `sovereigntyLightingContract.walker`, `dossierProseManifest` (3). The same five run
 on the base worktree (4945e4495): the same tests red with the same counts, the failure bodies line for line equal (only
 report-only figures differ: a timing, a file count). The join's reds, not this lane's.
+
+## G-3, THE START OF A PASS ON A PHONE: NAMED, LAID AS A ROW (CONFIRMED by measurement; nothing built)
+
+THE GUARANTEE, BEFORE (the reader's, word for word): on a phone the rebuilt Guide drops no more frames as a scroll
+pass starts than its base does (T-50's reading (iii)), or the chair rules on these figures.
+THE GUARANTEE, AFTER: UNCHANGED AND NOT YET MET. Its cure is not the Guide's: a STOP row for the ground lane (below).
+
+(a) THE READER'S TEN RUNS (its STATE, 00:01 to 00:15 UTC), each list's mean and sample variance; the chair's reading:
+real when the difference of means exceeds 2 x sqrt(var1/10 + var2/10).
+
+| row | old 25593112d | rebuilt | difference | 2 SE | |
+|---|---|---|---|---|---|
+| 390, start drops | 1 0 0 0 1 0 0 1 1 0: 0.4 (0.267) | 3 2 3 3 2 2 2 3 3 2: 2.5 (0.278) | 2.1 | 0.47 | REAL |
+| 1440, start drops (THE DESK'S ROW) | 4 3 3 4 2 5 4 4 3 2: 3.4 (0.933) | 4 4 6 4 4 4 3 5 5 6: 4.5 (0.944) | 1.1 | 0.87 | REAL (the medians 3.5 / 4.0 understate it) |
+| 390, whole-run drops | 1.1 (1.211) | 4.3 (1.567) | 3.2 | 1.05 | real |
+| 1440, whole-run drops | 10.0 (17.111) | 20.3 (55.344) | 10.3 | 5.38 | real |
+
+(b) THE TRACE. Tool `tools/frameTrace.mjs` (committed): scrollSplit.mjs's counting unchanged (4x slowed processor,
+30 px a frame, three passes, over 25 ms dropped); a mark at each pass's first five frames, every complete trace event
+in the window of the first four summed by thread and name; `--off` takes one thing off by an injected rule
+(visibility where the length must hold); `--layers` the compositor's layers at rest at the top (CDP LayerTree), in a
+load of its own. Builds by the proof tool: the old Guide 25593112d, the rebuilt (this lane's tip, f3edb8f0a's tree),
+served by `vite preview`. 390, four runs each, turn about, 2026-12-09 01:06 to 01:23 UTC:
+
+| at 390 | start drops, four runs | mean | raster ms in the start windows (mean) |
+|---|---|---|---|
+| OLD 25593112d | 0 1 0 0 | 0.25 | 71 |
+| REBUILT | 2 4 1 3 | 2.50 | 265 |
+| the paper's mask off | 0 0 1 0 | 0.25 | 28 |
+| the paper not drawn | 1 0 0 1 | 0.50 | 26 |
+| the paper's will-change off | 1 1 0 2 | 1.00 | 212 |
+| the painting under the veil off | 3 0 1 2 | 1.50 | 247 |
+| the header off (header, the phone's Primary nav) | 1 1 2 3 | 1.75 | 243 |
+| the two floating buttons off | 2 1 2 1 | 1.50 | 229 |
+| the sheet's own children hidden, all / first half / second half (two runs each, 01:24 UTC) | 2 1 / 2 1 / 1 0 | | 251 to 363 / 217 to 255 / 200 to 226 |
+
+Layers at rest, 390 (area in px): OLD one that draws much, the document 390 x 10,068 (3.9 M), plus the header's
+three small ones; total 4.0 M. REBUILT: `main#main-content::before` (the paper) 774 x 14,482 (11.2 M, reason
+WillChangeTransform), the document 390 x 14,848 (5.8 M), `main#main-content` 390 x 14,544 (5.7 M, reason Overlap: it
+lies over the paper's layer), the header's three; total 22.8 M. With the mask off: THE SAME LAYERS, 22.8 M, yet
+raster 28 ms. With the paper not drawn: 5.9 M (the document and the header's).
+
+At 1440 (three runs each, turn about, 01:27 to 01:31 UTC; the chair asked the trace at 390, this is the desk's check):
+start drops OLD 0 2 0 (0.67), raster 215 to 260; REBUILT 3 5 4 (4.0), raster 464 to 513; the mask off 2 1 1 (1.33),
+raster 233 to 249.
+
+THE NAMED CAUSE: THE PAPER'S MASK. `.page-wash main#main-content::before` carries `mask: var(--wash-mask)`, the
+generated SVG of `src/styles/wash/wash-guide.css` (two feTurbulence, eight feComposite, two feFlood), sized 100% x 100%
+of the paper's box (at 390: 774 x 14,482 px). As a pass starts (a jump to the top, then the first frames) the paper's
+layer needs new tiles, and each new tile re-runs the mask's filter: the start window's raster is 265 ms against the
+old page's 71, and 28 with the mask off. Not the layers' area (unchanged with the mask off), not the will-change
+(off, the cost stays: 212), not the painting, the header, the buttons, nor the page's own sections. The same mask
+carries the desk's row. AN INFERENCE, labelled, NOT MEASURED: the cost grows with the paper's height (the Guide's paper at 390 is
+14,482 px tall), which would be why the reader saw none on the shorter /terms.
+
+NO CURE IN THE GUIDE'S OWN FILES (the mask is `src/styles/siteWash.css` and the generated `wash-guide.css`, the ground
+lane's). STOP ROW, for the ground lane, built once for every washed page (the Pricing seat traces the same frame):
+"the paper's mask is re-rastered per new tile of a page-tall layer; the start of a scroll pass on a phone costs 2 to
+3 frames on the Guide (old page 0 or 1)."
+
+## KNOWN, NOT A FINDING, NOT MINE (named here, as the chair ordered)
+
+The phone census's row for `/about/guide` moved at the join (files 12 to 8, floored 9 to 0, ruled 3 to 1): the owner's
+to sign at the final tree. The lane's STATE never named it before this line.
+
+## FOR THE OWNER (in a person's words)
+
+On the Guide's Reference part, each of the eight "Look it up in the Compendium" rows is again one link from edge to
+edge: a screen reader reads the name with its line, and a tap anywhere on the row opens that Compendium tab. The page
+looks exactly as it did. The small stutter as you start scrolling the Guide on a phone comes from the paper's torn
+edge (its mask), not from the Guide itself; it is listed for the lane that owns the paper.
+
+## RESUME PLAN (SITE-PAGE GUIDE 5)
+
+G-1 built and pushed (f3edb8f0a). G-3 named and laid as a row; if the chair rules a Guide-only cure, it must move no
+pixel and be one plain change in `HowToUse.jsx` or `guidePage.css`; none is known (the cost is the ground's mask).
