@@ -44,6 +44,22 @@ fixture drives an add or assign event. A test file is added: the anchor and sove
 `sovereigntyKindPools`, `sovereigntyLightingContract`) hold the same 3 reds at the tip as at the base; the census's estate file
 count reads 4,048 at the base and 4,049 at the tip against its stated 3,996: the owner's signing, named, not re-recorded.
 
+### UNIT 7d (ii): NOT STARTED (the seat's context will not carry it; rule 5)
+Nothing of (ii) is built. Toward the successor, by reading on this tip (verify each before leaning on it): the rename writers are
+`src/domain/factionRename.js :: applyFactionRenameToSettlement` (its header ledgers a power's stored identifier as deliberately
+NOT cascaded, and its AI-copy pass reads `entity faction.` tokens), `:: applyNpcRenameToSettlement` / `:: applyPersonRename`,
+and `src/domain/institutionRename.js :: applyInstitutionRenameToSettlement`. (ii) gives a renamed thing whose identifier holds
+the old name a new identifier of the ruled form and moves every reference inside the record with it in the same act. Which
+families (ii) must move, with the measured references, went to the chair by message. `src/domain/display/veilRename.js` keeps
+a share's old address on a rename (fail-closed): that is a value stored at share time; say so to the chair before touching it.
+The power row's own mint waits on the chair's ruling on the pin above; if ruled, it is one line in `addFaction`
+(`ordinalIdFor` over both rosters) and the pin's re-aim.
+
+### FIGURES 13 STOP 7d (ii) (closed 2026-12-09 01:35 UTC)
+Unit 7d (i) is BUILT for the house, the person and the founder at eca5265c5; the power row's own identifier is held on stop (4).
+Plants used: #178; the next free is #179. The reds alike at the base (`ruinFilterRoster`, the sovereignty census) stay named, not
+chased. Scratch worktree `../base7d` removed; the measure's scratch file was never in the tree.
+
 ## FIGURES 12: UNIT P (THE POWER TAB IN THE PLAYER VIEW) AND UNIT 7d (THE IDENTIFIER OF AN ADDED OR RENAMED THING), from 9d4b7500d on 2026-12-08 (opened 23:55 UTC)
 HEAD taken: `git rev-parse HEAD` = 9d4b7500d2bba95d1c2dfdb6bcf71fbdf2cad2b4 (fast-forwarded from f1c9f785c9 to the expected tip).
 Setup: `npm ci` (exit 0). The particulars of both units reached this seat by its prompt and go to the chair by message (rule 13).
