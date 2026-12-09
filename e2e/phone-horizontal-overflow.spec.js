@@ -725,3 +725,60 @@ test.describe('phone layout: the Surveyor chat\'s send control takes its own tap
     await at(0);
   });
 });
+
+/**
+ * P44 (site defects H, 2026-12-09): ON A PHONE, A CHAT OPENED BY TOUCH CAN BE CLOSED BY
+ * TOUCH. Measured at 45f34448d: the first-open chat (the composer sheet, before any send)
+ * drew one control, Send, and closed by Escape alone (useDialogDismiss listens to keydown,
+ * and no outside press closes it at any width), so on a phone only an attached keyboard
+ * could close it. The grown log's own close, "Close the Surveyor", is drawn there too on a
+ * phone; it runs the same close, which keeps the typed draft, as Escape does at a desk.
+ * Touch taps (hasTouch), the suite's mock session (role admin).
+ */
+test.describe('phone layout: the Surveyor chat closes by touch at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('P44: the chat opened by touch closes by touch, and the page beneath takes a tap again', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p44', email: 'staff-p44@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    const tab = page.getByRole('button', { name: 'Ask the Surveyor', exact: true });
+    await tab.tap();
+    const first = page.locator('.sf-door-panel.sf-door-composer.sf-door-panel--sheet');
+    await expect(first, 'the first open on a phone is the composer sheet, before any send').toBeVisible();
+    const box = page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' });
+    await box.fill('half a thought');
+    const sheet = await first.boundingBox();
+
+    const close = page.getByRole('button', { name: 'Close the Surveyor', exact: true });
+    await expect(close, 'the first-open chat on a phone draws no control that closes it').toBeVisible();
+    const size = await close.boundingBox();
+    expect(Math.min(size.width, size.height), 'the close is under the 44 px touch floor').toBeGreaterThanOrEqual(44);
+    await close.tap();
+    await expect(page.getByRole('dialog', { name: 'The Surveyor' }), 'a tap on the close left the chat open').toHaveCount(0);
+
+    // The page beneath takes a tap again: where the sheet stood is the page's own ground,
+    // and the tab (inert while tucked) opens the chat again, the typed draft kept.
+    const beneath = await page.evaluate(({ x, y }) => {
+      const el = document.elementFromPoint(x, y);
+      return !!el && !el.closest('[role="dialog"], .sf-door-chat-card');
+    }, { x: sheet.x + sheet.width / 2, y: sheet.y + sheet.height / 2 });
+    expect(beneath, 'where the sheet stood, the door still takes the tap').toBe(true);
+    await tab.tap();
+    await expect(first, 'the tab, tapped after the close, did not open the chat again').toBeVisible();
+    await expect(box, 'the close lost the typed draft (a desk\'s Escape keeps it)').toHaveValue('half a thought');
+  });
+});

@@ -721,8 +721,9 @@ describe('SurveyorDoor — mobile: the keyboard inset and the bottom sheet', () 
     stubVisualViewport();
     openDoor();
     expect(composer().getAttribute('enterkeyhint')).toBe('enter');
-    // the composer-only first open on a phone: the box and its one send glyph, nothing else
-    expect(within(chat()).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Send']);
+    // the composer-only first open on a phone: the box, its one send glyph, and the log's
+    // own close (P44, the chair's ruling 2026-12-09: a phone has no Escape), nothing else
+    expect(within(chat()).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Send', 'Close the Surveyor']);
     expect(screen.getByRole('button', { name: 'Send' }).disabled).toBe(true);
     fireEvent.change(composer(), { target: { value: 'build me a new town on the river' } });
     pressEnter();
