@@ -1,4 +1,4 @@
-SITE-PAGE CREATE-FIRST STOP (5), waits for the ground's cure on the join; seat 6 at work on the owner's one control (2026-12-09)
+SITE-PAGE CREATE-FIRST ONE CONTROL BUILT 06a6c4692 (seat 6); the lane's join and close still wait for the ground's cure on the join (STOP (5) stands)
 
 ## SITE-PAGE CREATE FIRST 6
 
@@ -117,6 +117,56 @@ without it. No census row of another control, no golden, no snapshot, no stored 
 is as before (a member; a visitor never; at the cap as before, a visitor's state).
 
 MODESELECTOR KEEPS A CALLER: `GenerateWizard.jsx:655` ("Or start a new settlement", under a made town). Nothing deleted.
+
+### UNIT 2, THE PROOFS AND THE PICTURES
+
+THE PICTURES: d75113b90, pushed alone (`create-first/pictures-one-control/`, its README in a visitor's words): a member
+at 1440 and 390, Before (51b98ff90) beside After (06a6c4692), whole and cut to the section under the gold rule; the
+form's top at 1440 after "Designer mode", the switch on Basic (read on the page: the switch's pressed `["Basic"]`).
+Taken by a scratch script (not kept) with the same helpers as `tools/pictures.mjs` (e2e/support/pageProof.js) on the
+proof tool's builds of the two trees. The tip's first build was of 48984170e (the tool builds the commit, not the
+worktree): rebuilt at 06a6c4692 and checked ("Designer mode" in the bundle, "Open the form" absent) before any picture.
+
+THE HEIGHTS, a member, the whole page by the same script: 1440 by 900, 1655 px before, 1628 after (27 px shorter; the
+towns' foot 1220 to 1193); 390 by 844, 2736 before, 2693 after (43 px shorter; the towns' foot 2206 to 2163).
+
+THE PROOF TOOL (`rebuild-guard/tools/proofPages.mjs`, build and take of 51b98ff90 and of 06a6c4692, then compare):
+150 page-widths. 138 EQUAL TO THE PIXEL with their text and word counts equal (among them a visitor's first screen
+`create`, the day's cap `create-anon-cap`, the made town `create-made`, the landing, every other page). 8 MOVED, all
+of them a member's first screen and nothing else: `create-member`, `create-member-back`, `account-menu` (its menu
+drawn over a member's first screen) and `surveyor` (the same), each at 1440 (height 1655 to 1628; the surveyor's 390
+2769 to 2726) and 390 (2736 to 2693); text "5 lines out, 5 in"; the page's words 168 to 157. 4 NOT TAKEN at the tip by
+the tool as it stands: `create-basic` and `create-advanced` at 1440 and 390, because the tool's driver presses the
+first screen's "Basic" / "Advanced" (`e2e/support/pageProof.js:273-274`, a shared file, not this lane's: it is not
+changed). Taken again with that driver pointed, in the worktree alone, at "Designer mode" (and, for Advanced, then
+the form's switch "Advanced"), restored byte for byte after (`git diff` clean): ALL FOUR EQUAL TO THE PIXEL to the
+base's (text equal; words 251, 251, 349, 333 both sides). So the form a member reaches is the same form, Basic and
+Advanced, at both widths. FOR THE CHAIR: when this lane joins, `pageProof.js`'s `modeBasic` / `modeAdvanced` need the
+new path (a line for the tool's owner; the pages themselves are equal).
+
+THE LANE'S TOOLS ON THE FIRST SCREEN: the census by name (`createFirstScreen.guards`, "the census of the first
+screen's controls, by name"): a visitor's row equal (green, untouched); a member's row moved at the picker only (12
+names to 11, `[7,9)` "Basic", "Advanced" to `[7]` "Designer mode"; the six stations, "Forge a town" and the three
+"Visit <name>" equal); at the day's cap a visitor, equal. THE WORDS (`tools/words.mjs <run> create create-anon-cap
+create-member`, base beside tip, `diff`): a visitor and the cap EQUAL; a member's 43 lines to 41 (174 words to 163 by
+that count): out "For full control, pick a mode below.", "Basic", "Character + foundations. The rest is rolled.",
+"Advanced", "Every dial: institutions, services, trade."; in "Want full control?", "Set the details yourself.",
+"Designer mode".
+
+WHETHER ANY TEST OR CENSUS PINS THE OLD HEADING (the chair's question): at the base two tests did, both edited
+(the reader's table): `createFirstScreen.guards` (the walk's must-list, "For full control, pick a mode below.") and
+`wizardEmptyState.proofPair` ("For full control, pick a mode below."). No census, registry or stored figure names
+it. The release line's "Want full control?" / "Use one of the modes below." are pinned by nothing in this tree.
+
+### CLOSE (seat 6)
+
+`SITE-PAGE CREATE-FIRST ONE CONTROL BUILT 06a6c4692` (the product and its tests; pictures d75113b90; this STATE after).
+The lane's join and close still wait for the ground (STOP (5) and seat 5's RESUME PLAN below stand, unchanged, for the
+closing seat). ADD TO THAT PLAN: (1) at the proofs, Create's first screen for a member now has one control: expect
+`create-member`, `create-member-back`, `account-menu`, `surveyor` to move against the join by this unit too, and take
+`create-basic` / `create-advanced` with `pageProof.js`'s driver on "Designer mode" (see above) or after its owner
+changes it; (2) `create-first/pictures-one-control/` leaves the lane with the other pictures before its close; (3)
+the gates by name add `tests/components/createFirstOneControl.test.jsx` (7 of 7).
 
 ## SITE-PAGE CREATE FIRST 5
 
@@ -1001,3 +1051,5 @@ option since we now have a toggle option on the actual page"):
 | the owner's word | Reaching Advanced | one press on the first screen ("Advanced") | two presses: "Designer mode", then "Advanced" on the form's own Basic / Advanced switch (one more press per visit); what it opens is the same form, to the control |
 | (unchanged) | Remembering the mode | not remembered between visits: every load starts at the first screen with no mode (`src/store/index.js:164-168`) | the same: not remembered, and nothing new is stored |
 | (unchanged) | Who sees it | a member (free or paid); never a visitor | the same |
+| (figure) | A member's first screen, height (1440 / 390) | 1655 / 2736 px | 1628 / 2693 px (the proof tool and the pictures' script agree) |
+| (figure) | A member's first screen, words (the proof tool) | 168 | 157 |
