@@ -1818,3 +1818,42 @@ joiner's. A reader seat reads the lane before it joins.
 `ENGINE-CURE 13 BUILT ad7ae5ccc`
 
 CORRECTION, by the chair's word: the chair's points labelled "01:35 UTC" in this seat's section "THE CHAIR'S MESSAGE OF 01:35 UTC" and in the commit message of ad9d08fd3 were sent at 01:22 UTC on 2026-12-09; the label was the chair's, written without reading the clock. The commit message stands as pushed; this line corrects it.
+
+## ENGINE-CURE 14: seat started (2026-12-09 02:35 UTC)
+HEAD at seating: a3d74682b64f7d1d4214fb7aff126224730dd6d8. Read: the start file's rules, this file from "ENGINE-CURE
+13: UNIT 2b" to the end, and ENGINE CHECK 6's STATE. The reader's probes reached this seat by message and stay
+unpushed (an untracked directory, moved out of the tree before every push). THE MANIFEST'S LINE FOR B3-2, AMENDED BY
+THE CHAIR'S RULING: `src/store/evictedSaveMemory.js`, `src/store/authSlice.js`, `src/store/settlementPendingEditActions.js`,
+`src/store/settlementPendingEdits.js`, `src/store/settlementLifecycleHelpers.js`, `src/store/savedSettlementsHydration.js`,
+and, inside the unit's reach because the Library's reopen lives there, `src/components/SettlementsPanel.jsx` and
+`src/hooks/useOwnerScopedSaves.js`; no other file outside it.
+
+## ENGINE-CURE 14: UNIT 1, F1 (a commit made before the eviction, its write waiting in the outbox). BUILT.
+THE MEASURE, BY EXECUTION on a3d74682b (the reader's road run again in the doubles: the real store, Library and DM
+Screen routed over the real router, the configured build's outbox, the retry timers fired by hand): REPRODUCED. At
+the same account's return on the Library the town on screen is the stored row from before the waiting write; the
+retries then land that write; the next commit writes the screen's town over it, and the save ends holding one of the
+page's two commits; nothing is said. The base keeps the town on screen and the save keeps both. REACHED: the doubles'
+ordering (CONFIRMED). The real ordering is PLAUSIBLE, as the reader said: the reopen fires when the Library's list
+loads, the retries run on backoff, so the waiting write is normally still waiting when the list answers.
+THE GUARANTEE (the reader's words, taken by the chair): THE TOWN THE GIVE-BACK REOPENS HOLDS EVERY COMMIT THIS PAGE
+MADE BEFORE THE EVICTION, WHETHER ITS WRITE HAS LANDED OR NOT; NO COMMIT OF THIS PAGE IS OVERWRITTEN IN THE SAVE BY ITS
+OWN LATER COMMIT. The lane's other clauses stand (the other-device arm of `tests/ui/evictedSaveLibraryAcross.test.jsx`
+green; no insert; the other account's arms green).
+THE FORM (the second of the chair's two candidates, the smaller): while a write of the given-back save waits in the
+outbox at the give-back's owner boundary, the Library is not asked to reopen the save from its stored row; the town on
+screen, which holds that commit, is kept (as the base keeps it), and the save's id is kept as before. The waiting
+write and the next commit carry the town to the row. The outbox's order and retry are unchanged. The decision is taken
+at the boundary, before any retry can land. Two files: `src/store/evictedSaveMemory.js` gains
+`writeOfSaveWaiting(saveId)` (a boolean read of the active account's outbox queue; nothing stored);
+`src/hooks/useOwnerScopedSaves.js` passes the kept id to the Library's reopen only when no write of it waits.
+ON THIS ROAD THE STORED ROW IS NOT RE-READ: what another device wrote to the save meanwhile is replaced by the waiting
+write and the next commit (the base does the same; it is fact (a) of the owner's table).
+ARM, `tests/ui/evictedSaveOutboxReopen.test.jsx` (new), red on a3d74682b ("keptAtReturn" false, the save holding one
+commit of two), green after: "THE COMMIT MADE BEFORE THE EVICTION, ITS WRITE WAITING: after the return, the retries and
+the next commit, the save holds that commit AND the next commit's edit, and nothing of the page is overwritten by its
+own later commit". The witness is the stored row's own count of applied entries, beside stored equal to live.
+PLANT, `tools/plants-ec14.mjs`: E-68 (a waiting write of the save is not seen) reds it; restored to the byte.
+GATES AT THIS PUSH: the arm file; `tests/store/evictedSaveGiveBack.test.js`, `tests/ui/evictedSaveLibraryAcross.test.jsx`,
+`tests/store/evictedSaveOutboxOwner.test.js`, `tests/ui/evictedSaveCommitHeld.test.jsx`, `tests/store/outboxOwnerScope.test.js`
+(5 files, 37 passed); eslint on the two source files, the arm file and the plants file (clean); the push hook's gates.

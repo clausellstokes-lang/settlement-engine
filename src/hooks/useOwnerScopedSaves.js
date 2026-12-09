@@ -16,7 +16,7 @@ import {
   isCurrentSavedSettlementsHydration,
   normalizeSavedSettlementsOwnerId,
 } from '../store/savedSettlementsHydration.js';
-import { takeGivenBackFor } from '../store/evictedSaveMemory.js';
+import { takeGivenBackFor, writeOfSaveWaiting } from '../store/evictedSaveMemory.js';
 
 const EMPTY_SAVES = Object.freeze([]);
 
@@ -156,7 +156,10 @@ export function useOwnerScopedSaves(ownerId, { onOwnerBoundary, onLoadError } = 
     else clearSavedSettlements(owner, { keepActiveSaveId: keptSaveId });
     setLibrary({ owner, rows: EMPTY_SAVES });
     setSavesLoading(true);
-    if (keptSaveId == null) onOwnerBoundary?.();
+    // ENGINE-CURE 14, unit 1: while a write of the kept save waits in the outbox, the stored row
+    // lacks a commit this page made, so the Library is not asked to reopen the save from it: the
+    // town on screen (which holds that commit) is kept, and the id is kept as above.
+    if (keptSaveId == null || writeOfSaveWaiting(keptSaveId)) onOwnerBoundary?.();
     else onOwnerBoundary?.({ keptSaveId });
     /* eslint-enable react-hooks/set-state-in-effect */
 

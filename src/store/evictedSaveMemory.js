@@ -22,6 +22,8 @@
  * thought of still cannot bind a different town to the save.
  */
 
+import { OP_KIND_BARRIER, peekOps } from './outbox.js';
+
 /** @type {{ userId:string, saveId:string, townId:string, revision:string|null } | null} */
 let memory = null;
 
@@ -104,6 +106,21 @@ export function takeGivenBackFor({ ownerId, activeSaveId, townId } = {}) {
   if (activeSaveId == null || String(activeSaveId) !== g.saveId) return null;
   if (townId == null || String(townId) !== g.townId) return null;
   return g.saveId;
+}
+
+/**
+ * Whether a write of this save, made by this page, still waits in the outbox (ENGINE-CURE 14, unit
+ * 1): read by the Library's list hook at the give-back's owner boundary. While one waits, the stored
+ * row is older than the town on screen (it lacks a commit this page made), so the Library does not
+ * reopen the save from it: the town on screen is kept, and the waiting write and the next commit
+ * carry it to the row. The outbox's own order and retry are untouched; its queue holds only the
+ * active account's writes. A boolean only.
+ * @param {unknown} saveId
+ * @returns {boolean}
+ */
+export function writeOfSaveWaiting(saveId) {
+  if (saveId == null) return false;
+  return peekOps().some((op) => op.kind !== OP_KIND_BARRIER && String(op.saveId) === String(saveId));
 }
 
 /**
