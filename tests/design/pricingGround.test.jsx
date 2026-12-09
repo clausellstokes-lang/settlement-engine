@@ -31,6 +31,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import PricingPage from '../../src/components/PricingPage.jsx';
+import { ENTITLEMENT_LADDER } from '../../src/config/entitlementLadder.js';
 
 /** The ids of STATE table (c) that stay (the "MOST POPULAR" badge's id goes with the badge, by ruling). */
 export const PRICING_IDS = Object.freeze([
@@ -74,5 +75,29 @@ describe('pricing stands on the site grammar (SITE-PAGE PRICING)', () => {
     expect(container.querySelector('table.sg-table.pr-plans')).not.toBeNull();
     expect(container.querySelector('table.sg-table.pr-packs')).not.toBeNull();
     expect(container.querySelector('table.sg-table.pr-tasks')).not.toBeNull();
+  });
+
+  // Ruling (B) (the chair, 2026-12-08): the export bundle's cell is a tick spoken "Included" in the column where the
+  // ladder grants it (`true`), and carries no tick and no "Included" where it does not.
+  it('the export bundle row speaks "Included" where the ladder grants it, and nowhere else', () => {
+    const row = ENTITLEMENT_LADDER.flatMap((g) => g.rows).find((r) => r.id === 'export-bundle');
+    expect(row, 'no export-bundle row in the ladder').toBeTruthy();
+    const { container } = render(<PricingPage onNavigate={() => {}} />);
+    const tr = [...container.querySelectorAll('table.pr-plans tbody tr')]
+      .find((el) => el.querySelector('th[scope="row"]')?.textContent.includes('The settlement export bundle'));
+    expect(tr, 'no export bundle row printed').toBeTruthy();
+    const cells = [...tr.querySelectorAll('td')];
+    expect(cells.length).toBe(2);
+    ['free', 'cartographer'].forEach((key, i) => {
+      const td = cells[i];
+      if (row[key] === true) {
+        expect(td.querySelector('.sg-tick'), `${key}: no tick`).not.toBeNull();
+        expect(td.textContent.trim(), `${key}: spoken name`).toBe('Included');
+      } else {
+        expect(td.querySelector('.sg-tick'), `${key}: a tick where the ladder grants none`).toBeNull();
+        expect(td.textContent, `${key}: "Included" where the ladder grants none`).not.toMatch(/Included/);
+      }
+    });
+    expect(Object.values(row).filter((v) => v === true).length, 'the ladder grants the row in no column').toBeGreaterThan(0);
   });
 });
