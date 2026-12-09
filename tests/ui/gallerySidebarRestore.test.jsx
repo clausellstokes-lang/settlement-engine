@@ -17,6 +17,19 @@ afterEach(() => { cleanup(); mobile = false; });
 
 const noop = () => {};
 
+// WHAT A PERSON SEES (SITE-PAGE GALLERY 5, 2026-12-09, the chair's ruling on the reader's finding 2.1). jsdom lays
+// nothing out and keeps a closed fold's contents in the page as if it were open, so presence in the page says nothing
+// of what a visitor sees. This reads the HTML rendering rule itself: a closed `details` shows its own summary and
+// nothing else, and a hidden element shows nothing.
+function seen(el) {
+  for (let n = el; n && n !== document.body; n = n.parentElement) {
+    if (n.hidden || n.getAttribute('aria-hidden') === 'true') return false;
+    const fold = n.parentElement;
+    if (fold?.tagName === 'DETAILS' && !fold.open && n !== fold.querySelector(':scope > summary')) return false;
+  }
+  return true;
+}
+
 describe('GallerySidebar — restored affordances (RESTORATION #14)', () => {
   // RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): the accepted composition (sample 5) draws the values as tick boxes
   // in folds, where they were chips in a bordered box; the phone keeps the facets behind ONE "Filters" control, now a
@@ -31,14 +44,24 @@ describe('GallerySidebar — restored affordances (RESTORATION #14)', () => {
     expect(checked[0].closest('details').open).toBe(true);
   });
 
-  test('mobile keeps the facet wall behind one Filters fold, closed on opening', async () => {
+  // RE-CAST (SITE-PAGE GALLERY 5, 2026-12-09, the chair's ruling on the reader's finding 2.1): the guarantee is that ON
+  // A PHONE, PRESSING "Filters" SHOWS THE FACETS TO A PERSON. The facets are in the page inside the closed fold from
+  // the start, so the arm reads what a person sees (`seen`, above), not presence: a fold that cannot open is red.
+  test('mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing "Filters" shows the facets', async () => {
     mobile = true;
     const GallerySidebar = (await import('../../src/components/gallery/GallerySidebar.jsx')).default;
     const { container } = render(<GallerySidebar form="phone" filters={{}} onToggleArray={noop} onToggleBool={noop} isSignedIn={false} />);
     const fold = container.querySelector('details.gx-phonefilters');
-    expect(fold.querySelector(':scope > summary').textContent).toBe('Filters');
+    const trigger = fold.querySelector(':scope > summary');
+    expect(trigger.textContent).toBe('Filters');
+    expect(seen(trigger)).toBe(true);
+    const heads = [...fold.querySelectorAll('details details > summary')];
+    expect(heads.map((h) => h.textContent)).toContain('Size');
     expect(fold.open).toBe(false);
-    fireEvent.click(fold.querySelector(':scope > summary'));
-    expect(screen.getByText('Size')).toBeTruthy();
+    expect(heads.filter(seen)).toEqual([]);
+    fireEvent.click(trigger);
+    expect(fold.open).toBe(true);
+    expect(heads.filter(seen)).toEqual(heads);
+    expect(seen(screen.getByText('Size'))).toBe(true);
   });
 });

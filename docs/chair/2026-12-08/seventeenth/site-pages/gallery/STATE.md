@@ -649,3 +649,17 @@ the reader (`lane/page-check-gallery-2026-12-08`) gave PC AMEND on readings 1 an
   desk it has none, so its name is its text. The veto row for G6 (FOR THE OWNER: EVERY VETO ROW) gains the spoken
   name, old beside new.
 
+
+### (2.1) `gallerySidebarRestore`, THE PHONE ARM, NOW GOES RED: CURED
+
+- THE GUARANTEE IT HOLDS: ON A PHONE, PRESSING "Filters" SHOWS THE FACETS TO A PERSON.
+- WHY IT COULD NOT GO RED: jsdom lays nothing out and keeps a closed fold's contents in the page, so its last line,
+  `getByText('Size')`, passed whether the fold opened or not.
+- THE RE-CAST: a helper `seen` reads the HTML rendering rule (a closed `details` shows its own summary and nothing
+  else; a hidden element shows nothing). The arm asks: "Filters" is seen; every group head inside the fold ("Size"
+  among them) is unseen on opening and the fold is closed; after the press the fold is open and every group head is
+  seen.
+- THE READER'S PLANT, repeated (an `onClick` that prevents the default on the summary of `details.gx-phonefilters` in
+  `GallerySidebar.jsx`): the arm as it stood, GREEN (2 passed); the re-cast arm, RED ("expected false to be true",
+  the fold's `open` after the press); restored, sha256 a884e10e891acdbdeeebc1abbc3970aca93cd481e4260a03138c7ec1f4cb6ac1
+  equal. Clean: 2 passed.
