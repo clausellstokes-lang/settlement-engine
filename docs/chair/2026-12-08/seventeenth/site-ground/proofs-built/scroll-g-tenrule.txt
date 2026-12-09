@@ -1,0 +1,12 @@
+steady (rest of a pass: share of frames dropped after the 4th)
+  tip   [0.0096, 0, 0.0032, 0.0064, 0.0032, 0.0064, 0.0096, 0.0096, 0.0032, 0.0032]
+  base  [0.0032, 0.0032, 0.0032, 0.0064, 0.0128, 0.0096, 0.0096, 0.0096, 0.0096, 0.0064]
+  mean tip 0.0054 base 0.0074 diff -0.0019 SE 0.0015 2SE 0.0030 REAL FINDING: False
+jump (start of a pass: frames dropped a pass among the first 4)
+  tip   [0.67, 0.67, 0.33, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67]
+  base  [0.33, 1, 0.67, 0.67, 1.33, 0.33, 0.33, 0.67, 0.33, 0.67]
+  mean tip 0.6360 base 0.6330 diff +0.0030 SE 0.1104 2SE 0.2208 REAL FINDING: False
+dropped (whole run)
+  tip   [5, 2, 2, 4, 3, 4, 5, 5, 3, 3]
+  base  [2, 4, 3, 4, 8, 4, 4, 5, 4, 4]
+  mean tip 3.6000 base 4.2000 diff -0.6000 SE 0.6146 2SE 1.2293 REAL FINDING: False

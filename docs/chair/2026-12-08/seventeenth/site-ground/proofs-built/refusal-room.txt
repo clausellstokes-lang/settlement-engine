@@ -1,0 +1,26 @@
+== localhost:4192
+1440x900 /terms room=80 last=3666 foot=3746
+1440x900 /set-new-password before: room=65 last=457 (a) foot=522 footer=900 mutations=0 refusal=""
+  fields: 2; the press: "Set new password"
+1440x900 /set-new-password after "unequal": room=65 last=506 (a) foot=571 footer=900 mutations=0 refusal="Those passwords do not match."
+1440x900 /set-new-password after "too short": room=65 last=506 (a) foot=571 footer=900 mutations=0 refusal="Your password must be at least six characters."
+  mutations seen: []
+800x900 /terms room=80 last=3666 foot=3746
+800x900 /set-new-password before: room=65 last=457 (a) foot=522 footer=900 mutations=0 refusal=""
+  fields: 2; the press: "Set new password"
+800x900 /set-new-password after "unequal": room=65 last=506 (a) foot=571 footer=900 mutations=0 refusal="Those passwords do not match."
+800x900 /set-new-password after "too short": room=65 last=506 (a) foot=571 footer=900 mutations=0 refusal="Your password must be at least six characters."
+  mutations seen: []
+== localhost:4191
+1440x900 /terms room=80 last=3666 foot=3746
+1440x900 /set-new-password before: room=203 last=457 (a) foot=660 footer=900 mutations=0 refusal=""
+  fields: 2; the press: "Set new password"
+1440x900 /set-new-password after "unequal": room=154 last=506 (a) foot=660 footer=900 mutations=0 refusal="Those passwords do not match."
+1440x900 /set-new-password after "too short": room=154 last=506 (a) foot=660 footer=900 mutations=0 refusal="Your password must be at least six characters."
+  mutations seen: []
+800x900 /terms room=80 last=3666 foot=3746
+800x900 /set-new-password before: room=203 last=457 (a) foot=660 footer=900 mutations=0 refusal=""
+  fields: 2; the press: "Set new password"
+800x900 /set-new-password after "unequal": room=154 last=506 (a) foot=660 footer=900 mutations=0 refusal="Those passwords do not match."
+800x900 /set-new-password after "too short": room=154 last=506 (a) foot=660 footer=900 mutations=0 refusal="Your password must be at least six characters."
+  mutations seen: []

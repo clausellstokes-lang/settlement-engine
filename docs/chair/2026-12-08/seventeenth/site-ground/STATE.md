@@ -1507,3 +1507,79 @@ from the repository's root (4191 the scratch merge today, 4192 the scratch merge
 listing at form); the scratch worktree at `<scratchpad>/scr` (detached at 230f85e52, the sign-in lane merged
 `--no-commit`, node_modules linked); e2e by `npx playwright test e2e/pinned-footer.spec.js -g "<name>" --project=chromium
 --trace off`.
+
+## SITE-GROUND 10
+
+`git rev-parse HEAD` at the seat's start: 8d7962f307229dc99825211eb48067791086d4e0 (the container's checkout stood at
+91ebd67cf, clean, and was fast-forwarded to the lane's tip). The lane's one writer from 2026-12-09 02:17 UTC. No product
+file is changed by this seat.
+
+### UNIT 1: THE PROOFS ON THE BUILT TREE (run 2026-12-09 02:20 to 02:41 UTC; rows in `proofs-built/`)
+
+THE BUILDS. BASE: 230f85e52 (the lane before the mechanism; its `src/` equals ebb3d3b30's, `git diff ebb3d3b30 230f85e52
+-- src/` empty) with `lane/site-page-signin-2026-12-08` AT ITS CURRENT TIP d19051166 (not the 2647d068dc of SITE-GROUND
+9) merged `--no-commit` in a scratch worktree. TIP: 8d7962f30 with the same merge. The two shared conflicts
+(`pageBackgrounds.js`, `siteGrammarSheet.test.js`) taken whole, both sides (WASH_NAMES the union); the generator `--check`
+OK, 7 outlines. The two trees' `src/` differ in `siteWash.css` and `WASH_WIDTHS` only. Each holds this lane's 7 washed
+pages and the 6 sign-in pages; the sign-in listing as that lane has it (`reading`). Built by `npm run build -- --mode e2e
+--outDir <dir>`, served by `npx vite preview` (base 4191, tip 4192).
+
+(a), (d), (h): EVERY BOX, BASE BESIDE TIP, ON THE BUILT TREE. NEW TOOL `tools/builtBoxes.mjs` (its head is its usage):
+`node builtBoxes.mjs --base <url> --tip <url> --routes <13> --views 1440x900,800x900,1440x1400,390x844`. Rows:
+`proofs-built/boxes-a-d-h.txt`. RESULT: 52 rows (13 pages x 4 viewports), exit 0: ON EVERY ROW 0 boxes moved under
+`<main>` (11 to 415 a page), 0 fixed, 0 in the shell's column, `<main>` equal, the footer's top equal, the document's
+height equal. THE PAPER'S OWN BOX equal to the 0.1 px on every page that fills its paper: all 7 of this lane's at every
+viewport but First hundred at 1440x1400; Sign in and Register at 1440x900 and 800x900; all 13 at 390x844 (the phone: no
+mechanism). On a short page only the paper's foot rises, nothing else of it: 1440x900 and 800x900 Reset 856 -> 772.4
+(84 px), New password 856 -> 718.4 (138), Verify and Confirmed 856 -> 584.4 (272); 1440x1400 First hundred 1356 -> 1020.4
+(336), Sign in -> 1089.7 (266), Register -> 873.7 (482), Reset -> 772.4 (584), New password -> 718.4 (638), Verify and
+Confirmed -> 584.4 (772). (a), (d) and (h) HOLD.
+
+(b): THE AUTHORED POSITION AND THE PAINT ORDER. (i) SITE-GROUND 7's case and SITE-GROUND 9's two, on this tree (the
+lane's 7 pages): `sh scripts/gate-tail.sh npx playwright test e2e/pinned-footer.spec.js -g "no direct child of main is
+given a position|the paper ends with its content|a second child of main stands on the paper" --project=chromium --trace
+off`: 3 passed, exit 0. (ii) `mainChildren.mjs --tip <tip merge> --base-dist <base> --tip-dist <tip> --widths
+1440,800,390` on the 13 pages: 39 page-widths, NAMED 0; each page's one direct child of `<main>`, `div.sg`, computes
+`relative`/`auto` at base and tip, its box equal (`proofs-built/main-children-b.md`). (iii) `paintOrder.mjs --json` on
+/terms and New password at 1440 and 390, base beside tip: every cell of every table EQUAL base to tip, and 0 cells differ
+between the washed page and the same page unwashed (462, 394, 429 and 463 cells: the cure of SITE-GROUND 6 as at
+ebb3d3b30; `proofs-built/paint-order-b.txt`). (b) HOLDS.
+
+(e) NO TEXT ON THE DISSOLVE: `offPaper.mjs` on the tip, all 13 pages at 1440, 800 and 390 (39 page-widths; the short
+pages, New password, Reset, Verify and Confirmed at 1440 and 800, included): 0 pixels off the paper and 0 boxes on every
+one (`proofs-built/off-paper-e.txt`; one box of 210 on /about/what-this-is at 800 is not whole on any clear screen and is
+not measured, as the tool rules). (e) HOLDS.
+
+(f) PRINT: `printMeasure.mjs`, base beside tip, /terms, /first-hundred, /signin, /set-new-password, /verify-email at 1440
+and 390: every figure equal (ground pixels, the PDF's bytes and pages; `proofs-built/print-f.txt`). (f) HOLDS.
+
+(g) THE COST AT SCROLL, THE CHAIR'S TEN-RUN RULE: `scrollCost.mjs --base <tip> --route /terms --width 1440 --runs 10
+--frames --ref <base>/terms`, one sitting 02:38:05 to 02:41:16 UTC, tip and base turn about, nothing else running
+(`proofs-built/scroll-g.txt`, `scroll-g-tenrule.txt`).
+| reading | tip, ten runs | base, ten runs | mean tip | mean base | diff | 2 x SE |
+| --- | --- | --- | --- | --- | --- | --- |
+| steady (share dropped after a pass's 4th frame) | 0.0096, 0, 0.0032, 0.0064, 0.0032, 0.0064, 0.0096, 0.0096, 0.0032, 0.0032 | 0.0032, 0.0032, 0.0032, 0.0064, 0.0128, 0.0096, 0.0096, 0.0096, 0.0096, 0.0064 | 0.0054 | 0.0074 | -0.0019 | 0.0030 |
+| jump (dropped a pass in the first 4 frames) | 0.67, 0.67, 0.33, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67 | 0.33, 1, 0.67, 0.67, 1.33, 0.33, 0.33, 0.67, 0.33, 0.67 | 0.636 | 0.633 | +0.003 | 0.221 |
+NO REAL FINDING on either reading (the tip's mean is not above the base's by more than twice the standard error of the
+difference). The mechanism adds no cost at scroll on /terms at 1440. (g) HOLDS.
+
+CONDITION 3, THE PAPER FOLLOWS ITS CONTENT WITHOUT SCRIPT. NEW TOOL `tools/refusalRoom.mjs` (its head is its usage). New
+password at 1440x900 and 800x900 on the tip merge; the e2e build is unconfigured, so the form's own checks answer inside
+the browser (no service called, no account; every request off localhost refused). A MutationObserver on `<main>`, the
+painted wrapper and `<html>` set before the first keystroke. The built JS holds no `wash-foot` (0 files; the CSS 1).
+| step (1440 and 800 alike) | last thing | paper's opaque foot | room | attribute changes | base: foot, room |
+| --- | --- | --- | --- | --- | --- |
+| before any refusal | 457 | 522 | 65 | 0 | 660, 203 |
+| "Those passwords do not match." (two fields unequal) | 506 | 571 | 65 | 0 | 660, 154 |
+| "Your password must be at least six characters." | 506 | 571 | 65 | 0 | 660, 154 |
+The foot follows the line down by its height, 49 px, and the room under the last thing does not change, by CSS alone.
+CONDITION 3 HOLDS. (`proofs-built/refusal-room.txt`.)
+
+THE ROOM, READ ON EVERY PAGE (`paperSize.mjs` at 1440 and 800, base beside tip): the room under the last thing is the
+SHEET'S OWN, the same on a short page as on a long one of its family: /terms, /refunds, /privacy, /first-hundred,
+/about/what-this-is, /about/guide 80 px; /roadmap 64; Sign in and Register (long, unchanged) 64; at the tip Reset 64,
+Verify 64, Confirmed 64, New password 65 (its last thing is an inline link, 1 px inside its line). So "the same room a
+long page has today" reads per family: 80 on the legal and reading pages, 64 on the sign-in family, each to the pixel.
+The mechanism ends the paper at the sheet's own content foot, which is where a long page's paper ends.
+
+UNIT 1: ALL HOLD. No STOP.
