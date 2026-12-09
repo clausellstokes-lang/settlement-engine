@@ -185,7 +185,8 @@ UNIT 2 PUSHED 3a5f711a9 (the product, the pins, the arm). UNIT 5 (the pictures) 
 
 ## GROUND SHAPES 1: CLOSE
 
-`GROUND SHAPES 1 BUILT 3a5f711a9` (pictures be0932f43; this STATE in the commit after it).
+`GROUND SHAPES 1 NOT TO BE MERGED: seeds being drawn again by the chair's ruling` (the product of 3a5f711a9 and the
+pictures be0932f43 stand on the branch; the ruling and what it refuses: the section after this one).
 
 EVERY OUTLINE, OLD -> NEW: terms sides 187/204 -> 196/196, seed 72041 kept; privacy 209/190 -> 200/200, seed 57608
 kept; about 195/190 -> 193/193, seed 93267 -> 9332; first-hundred 198/192 -> 195/195, seed 62469 -> 5820; signin
