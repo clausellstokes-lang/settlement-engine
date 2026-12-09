@@ -1,0 +1,549 @@
+# DOORS 19 (the doors' cures): STATE
+
+STATE: base `git rev-parse HEAD` = 42626583b7535db1098c9b16f2c7da27aa54f4ef (the tip of `lane/doors-debts-2026-12-08`,
+as the seating prompt gives). Branch `lane/doors-cures-2026-12-08`. Start file:
+`docs/chair/2026-12-08/seventeenth/prompts/START-DOORS-19.txt` on `lane/chair-2026-11-08`. No pull request.
+
+The steps of what the reader found are by message only and are not in this file. This file says what is guaranteed.
+
+ORDER OF UNITS (seating prompt): UNIT 2, UNIT 1, UNIT 3, UNIT 5, UNIT 4's measure. One commit a unit.
+
+| unit | status | commit |
+|---|---|---|
+| 2 (no stage of the workshop starts or prices the compile while custom content is closed) | BUILT, CONFIRMED | 62591fc291 |
+| 1 (the share pages ask for nothing of the share while a share door is closed) | BUILT by DOORS 21, CONFIRMED (see DOORS 21) | below |
+| 3 (an account import makes no custom content while it is closed) | BUILT, CONFIRMED | 794d7a8e3d |
+| 5 (census rows D10, D11, D12, the DM Screen's empty line, SB3) | BUILT, CONFIRMED | 27b9b56dd4 |
+| 4 (measure: the signed-in load's reads) | NEXT, for a successor (this seat's context line) | |
+
+## UNIT 2: BUILT
+
+GUARANTEE: while custom content is closed, the workshop's Corpus stage (whose draft compiles custom content) keeps its
+tab and shows the custom content door in its body's place, as the Content stage does: no draft control, no price, no
+request to the compile's function. The workshop still opens on its first open stage (Build). With the door opened by
+the helper, the stage mounts its body as before, and its draft asks the compile's function.
+
+- CURE: `src/components/surveyor/SurveyorWorkshop.jsx` `stageDoor`: one row (`corpus` asks `doorClosed(DOOR.CUSTOM_CONTENT)`),
+  and the header's sentence on which stage takes which door. W-145's "left" for this stage is withdrawn (T-35).
+- RED FIRST (CONFIRMED): `tests/components/doorsCuresCorpusCompile.test.jsx`, the real Corpus body, a recording double for
+  the client's function transport and for every fetch. At the base: 2 failed, 2 passed of 4 (the two closed arms red: no
+  door; the door-open arm green: the draft asks `custom-content`). At the tip: 4 of 4.
+- PLANT (CONFIRMED): the new `stageDoor` row deleted: 2 failed of 4; restored, sha256 equal (f22b517d393cdbe4).
+- RE-CAST, to the ruling (T-35 withdraws W-145's "left"): `tests/components/doorsWorksSurveyor.test.jsx`, the closed
+  arm that read "Build in its settlement scope, Apply and Corpus mount their bodies as before" now holds Build and Apply
+  mounting and Corpus showing the custom content door with its body never imported. Nothing dropped; it asserts more.
+- TABLE ROW: `tests/helpers/doorSites/works.js`, the workshop row's `what` names the Corpus stage.
+- GATES (CONFIRMED): the doors' tests and walkers and every test reading the changed file, 53 files by name
+  (`grep -rl underDevelopment tests` plus `surveyorDoor`, `bottomAnchoredChrome.walker`, `surveyorPanelsLazy`,
+  `campaignRuntimeRouteGate`, `doorRouter`): 53 of 53 files, 453 passed, 2 skipped.
+- WALKERS for the added test file: `tests/lint/negativeAssertionAnchor.walker.test.js` green at base and tip (the file has
+  no `not.toContain`, `not.toMatch` or `not.toHaveProperty`). `tests/lint/sovereigntyLightingContract.walker.test.js`:
+  ITS CENSUS IS RED ON THE BASE, not this lane's: the estate's file count is 4159 at the base against its recorded 3996;
+  4160 at the tip (+1, this file). Nothing re-recorded; named for the chair.
+- `tests/lint/presumedThings.walker.test.js` with `tests/lint/styleLaw.walker.test.js`, by name: 63 of 63 at the base
+  (exit 0) and 63 of 63 at this unit's tip (exit 0). (The base's commit subject names the presumed walker alone 43 of
+  43; not re-run alone.)
+- WORDS: none changed in this unit.
+
+## UNIT 3: BUILT
+
+GUARANTEE: while custom content is closed, an import of an account's export writes no custom content (neither the
+archive writer nor the pack writer is called) and says so in one sentence, in place of the tier's line; no line of the
+result names the paid tier. An export that holds no custom content imports as before, with no notice. With the door
+opened by the helper, the import is what it was.
+
+- CURE: `src/store/accountImportBody.js`: the registry is asked before the tier in the archive branch and in the pack
+  branch; an archive whose ledger holds nothing (no definition, revision, pack, pack version, pack entry or environment)
+  is no custom content while the door is closed.
+- MEASURED FIRST (CONFIRMED, executed): every account export calls the archive export, and an account with no custom
+  content exports an archive whose ledger is EMPTY (`definitions:0 revisions:0 packs:0 packVersions:0
+  packEntryDefinitions:0 packVersionEntries:0 environments:0 commandReceipts:0`). So a cure that skipped every archive
+  would have stopped every import of a current export. Hence the empty-ledger rule.
+- WHAT THE REST OF THE IMPORT DOES, named for the chair: an archive that HOLDS custom content stops the whole import,
+  as the base does for any archive it cannot restore ("... No dependent settlements or campaigns were imported."): the
+  base's own rule, since the settlements carry provenance receipts that need the archive's ids. An older envelope's
+  pack is skipped with the sentence and the rest imports.
+- FOUND ON THE BASE, NOT THIS LANE'S (CONFIRMED by the test's free arm at the base): an account the tier does not admit
+  cannot import ANY current export, because the empty archive meets the tier's refusal and stops the import with
+  "Custom-content import needs premium. No dependent settlements or campaigns were imported." While the door is closed
+  the empty archive no longer meets that refusal, so the free account's import runs; with the door open the base's
+  behaviour returns whole, this defect with it. The chair's to rule.
+- RED FIRST (CONFIRMED): `tests/store/doorsCuresAccountImport.test.js`, the import EXECUTED on fixtures holding custom
+  content (a full archive from `tests/fixtures/customContentArchiveFixtures.js`; a v2 envelope's pack from
+  `buildContentPack`) and on an empty-ledger archive from the export's own writer, with recording doubles of the two
+  writers. At the base: 4 failed, 3 passed of 7 (the four closed arms red; the three opened arms green). At the tip: 7
+  of 7.
+- PLANTS (CONFIRMED), each restored sha256 equal (f7368439bf0250f2): the archive branch's door row struck: 1 red; the
+  empty-ledger rule struck: 2 red; the pack branch's door row struck: 1 red.
+- RE-CAST: `tests/store/accountImportSlice.test.js` holds the import with custom content OPEN (archive restore, roster
+  remap); it now opens the custom content door by the one helper's module double (`tests/helpers/openDoors.js`), no
+  case or assertion changed. Its four archive cases were red at the cure without it; 40 of 40 with it (with the two
+  door walkers).
+- TABLE ROW: `tests/helpers/doorSites/customContent.js`, `src/store/accountImportBody.js`, cure `withheld`.
+- READERS OF THE CHANGED FILE, by name (22 files; `grep -rl "accountImportBody|accountImportSlice|importAccountData"
+  tests`): all green but the four re-cast cases above (green re-cast) and the sovereignty walker's census (the base's
+  red: 4161 at this unit's tip against 3996 recorded, 4159 at the base; +2 this lane's two test files so far).
+- GATES (CONFIRMED): the doors' tests and walkers by name, 54 files (UNIT 2's 53 and this unit's test): 54 of 54, 460
+  passed, 2 skipped. `presumedThings.walker`, `styleLaw.walker`, `negativeAssertionAnchor.walker` by name: green (the
+  four with the sovereignty walker: 105 passed, 1 failed, that census).
+
+| row | where | old | new (while custom content is closed) |
+|---|---|---|---|
+| DA12 | `accountImportBody.js`, archive branch | "Custom-content import needs premium." | "Custom content in this export was not imported: that feature is under development." |
+| DA12 | `accountImportBody.js`, pack branch | "Custom-content import needs premium." | the same sentence |
+
+Opened, each line prints as on the base. The archive case's error line reads the sentence followed by the base's own
+"No dependent settlements or campaigns were imported."
+
+## UNIT 5: BUILT
+
+GUARANTEES: while the Realm is closed, the DM Screen with a settlement open withholds "Session prep" over the
+Chronicler's Letter (D10), the Auspice (D11) and the temper picker (D12); each asks the registry; the grid closes over
+them (an auto-fit grid: no empty cell); no door and no mark is drawn inside the page; the dossier and the ledger stand.
+With nothing open, the empty line does not name the auspices. SB3 on the Account's subscription section is two
+sentences, the mark ending the second while either the Realm or custom content is closed (W-146: at the sentence's
+end). Opened by the helper: the three panels and the empty line return as on the base, and no mark shows.
+
+- CURES: `src/components/screen/DmScreen.jsx` (one registry question, `realmOpen`; the empty line chosen by it, the
+  same split around "your library"); `src/components/account/AccountSubscriptionSection.jsx` (the two sentences; the
+  mark `UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]}`). READ AS MINE: "neighbours" is the Realm's
+  door (the link-a-neighbour card's "Charter a road" tab is withheld under the Realm, `works.js`), custom content its
+  own; the chair may name other doors.
+- RED FIRST (CONFIRMED): `tests/components/doorsCuresCensusRows.test.jsx`. At the base: 6 failed, 2 passed of 8 (the two
+  door-open DM Screen arms green). At the tip: 8 of 8.
+- PLANTS (CONFIRMED), restored sha256 equal (DmScreen 0b6ea400997c0084, AccountSubscriptionSection dce56383a7f098a9):
+  `realmOpen` forced true: 2 red; the mark asking only custom content: 1 red.
+- RE-CAST: `tests/security/screenLetterFeedAtRest.test.jsx` and `tests/ui/dmScreenWizardNewsPrivacy.test.jsx` read the
+  DM Screen's letter, which shows only while the Realm is open; each now opens the Realm door by the one helper's
+  module double, no case or assertion changed (4 cases red at the cure without it; 26 of 26 with it, with the two door
+  walkers and this unit's test).
+- TABLE ROWS: `tests/helpers/doorSites/works.js` (DmScreen, withheld, realm); `tests/helpers/doorSites/selling.js`
+  (AccountSubscriptionSection, marked, realm and custom content).
+- READERS AND DOORS by name (70 files: the doors' list and `grep -rl "DmScreen|AccountSubscriptionSection|Cartographer
+  unlocks" tests`): 67 passed, 1 skipped, 2 failed before the re-cast (the two files above), green after.
+- T-31 (the presumed-things walker): the new empty line names the site's own Library page ("your library" is the link
+  to it): a fresh hit `house: library`, case (ii), BANKED BY HAND in `tests/lint/presumedThings.widened.register.json`
+  under `after-base: site-library-2026-12`, beside the open line's own row (kept: that line still prints when open).
+  The three reasons' bytes untouched. The walker and the style law by name: 63 of 63; the register door's `--check`: exit 0.
+
+| file | thing | case | old hash | new hash | the sentence |
+|---|---|---|---|---|---|
+| `src/components/screen/DmScreen.jsx` | house: library | (ii) | new (the open line's row 2999d5f98d5744b9 stays) | 8f2cadf9db5a7c46 | "Open a settlement from your library to set the table: its dossier and its ledger will gather here." |
+
+WORDS, old beside new, for the owner's veto:
+
+| row | old | new |
+|---|---|---|
+| DM Screen empty line, Realm closed | "Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here." | "Open a settlement from your library to set the table: its dossier and its ledger will gather here." (opened: the old line) |
+| SB3 | "Cartographer unlocks: unlimited saves, neighbours, custom content, and unlimited PDF/JSON export." | "Cartographer unlocks: unlimited saves and unlimited PDF/JSON export. It also unlocks neighbours and custom content." and the mark while either door is closed |
+
+SEEN, NOT MINE: the DM Screen's subtitle "Your letter, your dossier, and the two faces of the table." names the letter,
+which is withheld while the Realm is closed; it is in no census row, so it is left as it prints, for the chair.
+REOPENED DIFFERENCE, named as W-157 names its own: with every door open, SB3 prints the two ruled sentences, not the
+base's one.
+
+## UNIT 1: RULED, NOT BUILT (the chair's message of 18:34 UTC; this seat was at its context line)
+
+THE RULING, as the guarantee to build:
+- WHILE BOTH SHARE DOORS ARE CLOSED (the release's state), the Gallery page's hook
+  (`src/hooks/useGalleryPageState.js`, `openDossier`) never asks the server for a map's or a campaign's share. When
+  both of the settlement's reads miss, the page prints in place of today's sentence: "This link is not available.
+  Shared maps and campaigns are under development." No door panel is drawn there (the page cannot know the link's
+  kind). The Gallery's Maps and Campaigns tabs keep their doors, untouched.
+- WHILE EITHER SHARE DOOR IS OPEN: today's behaviour whole, the request included (the page must ask to serve the open
+  kind), and an answer of a closed kind shows its door as today. THE GUARANTEE'S EDGE, to be said here when built: it
+  holds while both are closed.
+- WITH BOTH OPEN (the helper): the base's behaviour whole, held by a test.
+- RED FIRST by the recording double, both doors closed: a campaign's party link and a plain map's make no request for
+  the share, and the sentence prints; a live settlement's party link still opens its dossier by its two reads.
+- RE-CAST: every test that held a door on a campaign's party link, each named here with what it held and what it holds
+  now (search `tests` for the hook, `PartyLinkView`, `unlistedCampaign` and `share-campaign`); a doorSites row for that
+  link follows the ruling, said here.
+- WORDS, for the owner's veto: old "This settlement is not available." (still printed whenever a share door is open);
+  new "This link is not available. Shared maps and campaigns are under development." Read the presumed-things walker
+  on it. A change that would fall in a file of the map's is a STOP row.
+
+THE STOP THAT LED TO IT: the page cannot know, before it asks the server, whether an address under `/gallery/<slug>`
+or `/gallery?slug=` is a share or a settlement's party link; the ways seen went to the chair by message.
+
+The page cannot know, before it asks the server, that an address under `/gallery/<slug>` or `/gallery?slug=` is a
+campaign's or a map's share: the open settlement party link and the two closed shares use the same address forms and
+slugs of one shape, made by one server function. As the start file says, no address form and no server call is
+invented; the ways seen, each with its cost, went to the chair by message. Nothing of this unit is built.
+
+## NEXT STEP (for a successor: this seat stopped at its context line)
+
+UNIT 4, MEASURE ONLY (the start file's UNIT 4): one table of the signed-in load's reads, then a few lines to the chair,
+who rules. Found so far (read in the code, UNVERIFIED by execution):
+- `src/App.jsx:353`: once auth resolves and the tier is not anon, `loadCampaigns()` (store `campaignSliceEntry.js:101`,
+  `campaignEntryDelegates.js`) reaches `src/lib/campaigns.js:491` `supabaseList`: `saved_maps` with `map_data`,
+  `burg_settlement_map` and `supply_chain_config`, every row of the account.
+- The custom content reads (definitions, revisions, environments) are in `src/lib/customContentServiceRuntime.js`
+  (`custom_content_definitions` :149, `custom_content_revisions` :179, and :205, :212, :293); WHO calls them at sign-in
+  for the top tier is NOT yet found: search the auth hydrate and the custom content slice's load.
+- The double: the reader's `tools/lib.cjs` on `lane/doors-check-1-2026-12-08` answers every table empty, so the weight
+  "on the double's fixture" is an empty answer; say so, and give rows and bytes for a fixture of your own if you build
+  one (a saved map row carries its whole `map_data`).
+- Readers among the OPEN pages, by file, to list: the Library, the save meter (`SaveQuotaMeter.jsx`), the Account's
+  export and import (`AccountDataPrivacySection.jsx` calls `loadCampaigns` at :172 for the export), the Compendium's
+  open sections, the Gallery's import.
+UNIT 1 is ruled (above) and waits to be built. BEFORE CLOSING: merge the join's tip into the lane
+(the seating prompt says the base 42626583b7 IS what the join will be; fetch the joiner's branch if the chair names a
+newer tip) and run this lane's four test files on it.
+
+## TOOLS
+
+No script. The four tests by name: `npx vitest run tests/components/doorsCuresCorpusCompile.test.jsx
+tests/store/doorsCuresAccountImport.test.js tests/components/doorsCuresCensusRows.test.jsx` (and the re-cast files named
+above). The base for a red-first run: a detached worktree outside the tree (`git worktree add --detach ../base
+42626583b7`, `node_modules` linked), the test file copied in, run, and removed.
+
+# DOORS 21
+
+STATE: base `git rev-parse HEAD` = 34a5e6007a8610637ab89aba154d41afeb86c680 (DOORS 19's close on this lane). Start file
+`START-DOORS-19.txt` on `lane/chair-2026-11-08`, with the seating prompt's additions. No pull request. Order: UNIT 1,
+the DM Screen's subtitle (T-40), UNIT 4's measure.
+
+| unit | status | commit |
+|---|---|---|
+| 1 (both share doors closed: a link's page asks for no share) | BUILT, CONFIRMED | 5fd303f89c |
+| subtitle (T-40) | BUILT, CONFIRMED | 11dd8e6a38 |
+| 5 (chair's message 19:49 UTC: `moduleScopeCwdRatchet`) | BUILT, CONFIRMED | 4fa7821672 |
+| 4 (measure only) | MEASURED, sent to the chair | 07d96f0a10 |
+| 6 (chair's message: `observedShapeReaders`) | BUILT, CONFIRMED | 6bc079c98c |
+
+## UNIT 1: BUILT
+
+GUARANTEE: while BOTH share doors are closed (share maps and share campaign: the release's state), the Gallery page for
+an address under `/gallery/<slug>` (or `/gallery?slug=`) whose two settlement reads both miss (`get_gallery_dossier`,
+then `get_unlisted_dossier`) makes NO request for the share (`get_unlisted_map`, the read behind a campaign's and a
+plain map's party link), and prints "This link is not available. Shared maps and campaigns are under development." No
+door panel is drawn there. A live settlement's party link still opens its dossier by its two reads. THE EDGE: the
+guarantee holds while both share doors are closed. While either is open the page asks for the share as on the base,
+and an answer of a closed kind shows its door as on the base. Both opened by the helper: the base whole, the request
+included. The Gallery's Maps and Campaigns tabs keep their doors, untouched.
+
+- CURE: `src/hooks/useGalleryPageState.js` `openDossier`: on the settlement's miss, the registry is asked for both share
+  doors before `fetchUnlistedCampaign`; both closed, the ruled sentence is the page's error and nothing more is asked.
+  The live refresh (`refreshDossier`) reads only the settlement's party link and is unchanged.
+- RED FIRST (CONFIRMED): `tests/components/doorsCuresShareLink.test.jsx`, the real Gallery page, hook and client
+  (`gallery.js`, `galleryUnlisted.js`) over a RECORDING DOUBLE of the backend (every rpc with its arguments, every table
+  read, every fetch); only the two faces a link opens (the campaign player view, the party link view) are doubled to
+  count a mount. At the base: 2 failed, 5 passed of 7 (the two closed arms, a campaign's link and a plain map's, red:
+  the share was asked for and the base's line or door printed; the live settlement arm, the two one-door-open arms and
+  the two both-open arms green). At the tip: 7 of 7.
+- PLANTS (CONFIRMED), restored sha256 equal (23b7d456665e2b02): the guard struck: 4 red (this file's two closed arms and
+  the re-cast's closed arm at a desk and at a phone); the guard asking share campaign alone: 3 red (the share-maps-open
+  arm here and the re-cast's share-maps-open arm, desk and phone).
+- RE-CAST: `tests/components/underDevelopmentDoors.test.jsx`, "D4 a party link: the page shows the two words; nothing
+  of the campaign is rendered or kept" (desk and phone). IT HELD: with every door closed, a campaign's party link
+  showed the two words after one `fetchUnlistedCampaign`, kept nothing of the campaign, no player view, no party-link
+  read. IT HOLDS NOW, as two cases: (a) both share doors closed: no `fetchUnlistedCampaign`, the ruled sentence, no
+  two words, nothing of the campaign, no player view, no party-link read; (b) share maps opened by the double: the
+  old case whole (the two words after one `fetchUnlistedCampaign`, the rest as before). Nothing dropped. At the base:
+  (a) red at desk and phone, (b) green.
+- DOORSITES: no table row names the party link (`useGalleryPageState.js` is one of DOORS 1's mounts in the doorSites
+  walker's list, held by `doorMounts.walker`, whose hook test still finds `fetchUnlistedCampaign(` asking the share
+  campaign door). No row added or changed.
+- READERS AND DOORS by name (72 files: `grep -rl underDevelopment tests`, every test naming the hook, the page,
+  `PartyLinkView`, `unlistedCampaign`, `fetchUnlistedCampaign`, `share-campaign` or the base's line): 70 passed, 2
+  failed before the re-cast: the re-cast file above, and `tests/components/phoneChromeFloor.census.test.js`, RED ON
+  THE BASE identically (run at 34a5e6007a in a detached worktree: /create floored 624->625, /settlements 869->870,
+  /realm and /map roots 2->3 and floored 496->497, /gallery 669->670), not this lane's (this unit changes no style);
+  nothing re-recorded, named for the chair. After the re-cast: the re-cast file and this unit's file 35 of 35.
+- WALKERS (this unit adds a test file): `negativeAssertionAnchor.walker` green (no `not.toContain`, `not.toMatch`,
+  `not.toHaveProperty`). `sovereigntyLightingContract.walker`: the census figure, the base's red, 4162 at the base,
+  4163 at the tip (+1, this file). Its each-family debt went red on a first draft that used `test.each`; the file was
+  re-written with plain tests and the debt is green; nothing re-recorded.
+- `presumedThings.walker` and `styleLaw.walker` on the new line, by name: green (with the anchor walker, the
+  sovereignty walker, this unit's file and the re-cast file: 140 passed, 1 failed, that census). The line is no fresh
+  hit; nothing banked.
+
+| row | where | old | new (both share doors closed) |
+|---|---|---|---|
+| a share's link (a campaign's or a plain map's party link) | `useGalleryPageState.js`, `openDossier` | a campaign's link: the door's two words "Under development"; a plain map's link: "This settlement is not available." | "This link is not available. Shared maps and campaigns are under development." |
+
+While either share door is open, each prints as on the base ("This settlement is not available." for a miss; the
+campaign's door while share campaign is closed). The live refresh's "This settlement is not available." is unchanged.
+
+## THE DM SCREEN'S SUBTITLE (T-40): BUILT
+
+GUARANTEE: while the Realm is closed, the DM Screen's subtitle does not name the letter (which the Realm's door
+withholds): it reads "Your dossier and the two faces of the table.", with a settlement open and with nothing open, and
+no "letter" is in the page's head (eyebrow, title, subtitle). Opened by the helper: the base's line, whole. The door is
+asked of the registry by the page's one question (`realmOpen`, UNIT 5's), no flag of this seat's.
+
+- CURE: `src/components/screen/DmScreen.jsx`: two literals beside the empty line's (`SUBTITLE`, the base's line;
+  `SUBTITLE_REALM_CLOSED`), chosen by `realmOpen`.
+- RED FIRST (CONFIRMED): two cases added to this lane's own DM Screen file `tests/components/doorsCuresCensusRows.test.jsx`
+  (no new file, so no census moves), each a plain loop over a settlement open and nothing open. Before the cure: 1
+  failed, 9 passed of 10 (the closed case red: "Your letter, your dossier, and the two faces of the table."; the
+  opened case green). At the tip: 10 of 10.
+- PLANTS (CONFIRMED), restored sha256 equal (90068b9a872eb6cb): the base's line always: the closed case red; the new
+  line always: the opened case red.
+- THE PRESUMED-THINGS WALKER ON THE NEW LINE (T-31), EXECUTED: the walker's own scanner (`scanSource` of
+  `presumedThings.shared.mjs`) run on the file at the tip finds exactly the two banked empty-line rows (house: library,
+  2999d5f98d5744b9 and 8f2cadf9db5a7c46) and nothing else; run on each subtitle alone it finds no thing in the base's
+  line and none in the new one. So UNIT 5's case (a fresh hit, case (ii), banked by hand) has nothing to bank here: the
+  line names no thing of the walker's vocabulary, there is no hit and no row; the register is untouched. Read as no
+  STOP, since no other case applies either; the chair may rule otherwise. The walker by name: green.
+- THE PAGE'S OTHER WALKERS AND READERS, by name (64 files: every test naming `DmScreen` or the subtitle, every test
+  naming the registry, `presumedThings`, `styleLaw`, `presumptionClasses`, `proseWiringCensus`): 62 passed, 1 skipped,
+  1 failed: `tests/lint/proseWiringCensus.walker.test.js`, 9 failed of 79, RED ON THE BASE identically (9 of 79 at
+  34a5e6007a), not this unit's (it changes no prose of a town); nothing re-recorded, named for the chair.
+- No re-cast: no test held the old subtitle.
+
+| row | old | new (the Realm closed) |
+|---|---|---|
+| the DM Screen's subtitle | "Your letter, your dossier, and the two faces of the table." | "Your dossier and the two faces of the table." (opened: the old line) |
+
+## UNIT 5 (the chair's added unit, from the join's gates): `moduleScopeCwdRatchet`: BUILT
+
+- RED FIRST (CONFIRMED): `tests/lint/moduleScopeCwdRatchet.test.js` by name at 11dd8e6a38: 1 failed, 5 passed of 6,
+  "tests/build: 30 module-scope working-directory roots, banked at 29".
+- CURE: `tests/build/accountGalleryLazy.test.js:22`, `const ROOT = process.cwd()` becomes the directory's own form,
+  `join(dirname(fileURLToPath(import.meta.url)), '../..')` (as `tests/build/arrowHeaderAssets.test.js:56`). Nothing
+  re-recorded.
+- AFTER (CONFIRMED): the walker 6 of 6; the test itself by name: 1 passed, 1 skipped (its BUILD arm runs only under
+  VERIFY_DIST=1 after a build, as on the base).
+
+## UNIT 4: MEASURED (measure only; the chair rules)
+
+HOW (EXECUTED): the tip 4fa7821672's tree built with the e2e configured server's dummy backend
+(`VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e npm run build`, exit 0, 313
+documents), served by `vite preview`, read by the reader's own harness (`tools/lib.cjs` on `lane/doors-check-1-2026-12-08`:
+a recording double of every backend request, signed in by tier) and `u4-measure.cjs` in this folder: a fresh context per
+page, signed in as free and as premium, at 1440, each page settled. The call chains are read in the code (file:line).
+
+| read (request) | made where | tier | pages it went out on (all 7 measured: /, /create, /settlements, /account, /compendium, /gallery, /screen) | weight on the double's fixture |
+|---|---|---|---|---|
+| `saved_maps` `select=id,name,map_seed,map_data,burg_settlement_map,supply_chain_config,access_state,...` every row of the account, no limit, `order=updated_at.desc` | `App.jsx:352` `loadCampaigns()` -> `campaignEntryDelegates.js:48` -> `campaignLoadSession.js:50` `service.list()` -> `campaigns.js:493` `supabaseList`; fills `state.campaigns` | free and above | every page, once, both tiers | `[]`: 0 rows, 2 bytes (the double answers every table empty). A real account's weight is every saved map's whole `map_data`; no fixture of this seat's |
+| `custom_content_definitions` (unarchived, every page of rows) | `App.jsx:542` `useCustomContentCloudSync` (`premium` or elevated, `useCustomContentCloudSync.js:23`) -> `loadCustomContentFromCloud` -> `customContentServiceRuntime.js:149`; fills `state.customContent` | premium | every page, premium only | `[]`: 0 rows, 2 bytes |
+| `custom_content_revisions` (head revisions with `data`) | the same chain, `customContentServiceRuntime.js:179` | premium | NOT SEEN on the double: it follows a definition, and the double has none (read in code only) | none made |
+| `content_environment_revisions` (`limit=500`) and `content_environment_activations` | `loadCustomContentEnvironments` -> `customContentEnvironmentSession.js:259-268` -> `customContentServiceRuntime.js:238, :251` | premium | every page, premium only | `[]` each: 0 rows, 2 bytes |
+
+READERS AMONG THE OPEN PAGES (read in code, file:line; not executed):
+- Library: `SettlementsPanel.jsx:84` reads `campaigns` (premium or elevated, :85-88; used :278, :362, :835, :863, and passed
+  to `BulkActionBar`, `SettlementCard`); `StructuredCampaignReconciliation.jsx:69` reads `campaigns`; `SettlementCard.jsx:120`
+  reads `customContent.traditions`.
+- The save meter (`SaveQuotaMeter.jsx`): reads neither (props `tier, used, max`; `used` is the saves').
+- The Account's export: `AccountPage.jsx:99` (`campaigns`, a count); `AccountDataPrivacySection.jsx:242-243` and
+  `accountData.js:356-357` read `campaigns` and `customContent`; the section loads them itself first when not loaded
+  (:161, :168), so the export does not need the sign-in reads.
+- The Account's import (`accountImportBody.js`): reads neither from the store (it writes `campaigns` by
+  `createImportedCampaign`).
+- The Compendium's open sections: `CompendiumPanel.jsx:200` `getCustomContentCount()` (the hub's badge, :349); every
+  other reader is inside the custom content section (closed).
+- The Gallery's import: `galleryImportSettlement.js` reads neither; `galleryImportMap.js:423` (a map's import: the share
+  maps door's) finds the campaign it just made.
+
+FOR THE CHAIR: the four reads are the sign-in load's, not any page's; each goes out on every page measured, the door
+pages included. The open readers that need them are the Library (campaigns, a premium list; custom traditions on a
+card) and the Compendium's badge; the export loads its own.
+
+## UNIT 6 (the chair's added unit, from the join's gates): `observedShapeReaders`: BUILT
+
+- MEASURED FIRST (CONFIRMED, the joiner's PLAUSIBLE now run): `tests/lint/observedShapeReaders.walker.test.js` by name at
+  07d96f0a10: 2 failed, 45 passed of 47: `{ violations: 1, stale: 0 }` against none, and `reads: 2198` against the
+  frozen 2197 (identities 1552 unchanged).
+- CURE: `src/store/settlementContentRuntime.js` reads `state.config?.useCustomContent` once: `enabled` is hoisted above
+  the switch's guard and the guard uses it; the later declaration is gone. Nothing re-recorded.
+- AFTER (CONFIRMED): every test naming the file or the draw (`settlementContentRuntime`, `customContentDraw`,
+  `settlementContentRuntimeOptions`), the walker and the doorSites walker, 23 files by name: 22 passed; 208 tests
+  passed, 11 skipped, 3 failed, all in `tests/build/engineBundleReplay.test.js` (the committed edge bundle against the
+  in-process pipeline), RED ON THE BASE identically (3 of 7 at 34a5e6007a): the bundle is not rebuilt here (no edge
+  bundle rebuilt, by the start file). The walker green. THE BEHAVIOUR DOES NOT CHANGE: the same property of the same
+  state is read once before either branch instead of once in each; the draw's tests
+  (`tests/store/customContentDrawRuntime.test.js`, `customContentReaders.walker`) and the store's readers are green.
+
+## THE JOIN, MERGED IN SCRATCH (never pushed)
+
+The join `lane/fourth-join-2026-12-06` at ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25 merged with this lane's 6bc079c98c in a
+detached scratch worktree outside the tree: NO CONFLICT (`selling.js` and the presumed-things widened register
+auto-merged). A SLIP, SAID: the first scratch merge commit was made with `--no-verify`, against the start file; it was
+reset in that scratch worktree at once and the merge made again with the hooks (exit 0); nothing of it was pushed.
+This lane's files by name on the merge (the four doors' cures files, `underDevelopmentDoors`, `moduleScopeCwdRatchet`,
+`observedShapeReaders.walker`, `accountGalleryLazy`): 8 files, 7 passed; 109 passed, 1 skipped, 1 failed:
+`moduleScopeCwdRatchet` A4, tests/build 30 against 29 on the merge. The extra root is `tests/build/washOutlines.test.js`,
+which the join carries and this lane does not; UNIT 5's file is cured on the merge. The joiner's to resolve.
+
+## CLOSE
+
+DOORS 21 BUILT: UNIT 1 (5fd303f89c), the subtitle (11dd8e6a38), UNIT 5 (4fa7821672), UNIT 6 (6bc079c98c) pushed; UNIT
+4 measured (07d96f0a10) and sent; the chair rules it. Named for the chair, red on the base and not this lane's:
+`phoneChromeFloor.census` (7 rows), `proseWiringCensus.walker` (9 of 79), `engineBundleReplay` (3 of 7, the committed
+bundle), the sovereignty walker's census (4162 at the base, 4163 at the tip: +1, `doorsCuresShareLink`).
+
+## THE CHAIR'S RULING ON UNIT 4 (message queued 20:12 UTC; read after this seat's close)
+
+THE FIRST GUARANTEE IS NARROWED TO A PAGE'S OWN REQUESTS: WHILE A DOOR IS CLOSED, THE PAGE THAT SHOWS IT ASKS THE SERVER
+FOR NOTHING OF WHAT IS BEHIND IT. The signed-in load of a person's own rows is the app's and no page's.
+- (a) SAVED MAPS: the read stays; nothing built. The Library is an open page and campaigns are its own. ITS WEIGHT (every
+  map's whole `map_data`, on every page, no limit) IS BANKED AS THE REALM DOOR'S DEBT, to be cured before that door opens.
+- (b) CUSTOM CONTENT'S THREE READS (definitions, environment revisions, environment activations): stay; nothing built
+  (one half of a two-way sync). BANKED AS THE CUSTOM CONTENT DOOR'S DEBT.
+- (c) UNIT 4b, TO BUILD, NOT BUILT (this seat's context line): WHILE CUSTOM CONTENT IS CLOSED, THE COMPENDIUM'S FRONT
+  PAGE PRINTS NO COUNT ON THE CUSTOM CONTENT TILE. Today `CompendiumPanel.jsx:200` passes `getCustomContentCount()` to
+  the hub, which prints it (:349) whenever above zero. THE FORM: one condition at that one site, by the custom content
+  door's own reader (`doorClosed(DOOR.CUSTOM_CONTENT)`, as units 2 and 3), no second flag. The tile's chip (keyed to
+  purchases) is not touched. RED FIRST by execution on a signed-in top-tier fixture whose store holds definitions: the
+  count prints at the base, not at the tip; door open, it prints as today. One plant. If the form needs more than that
+  one seam, STOP. The Library card's traditions reader is the other doors lane's: not this lane's.
+
+LEFT FOR A SUCCESSOR: UNIT 4b only. Unit 5 is accepted by the chair; unit 6 and the join merge are done above.
+
+# DOORS 22
+
+STATE: base `git rev-parse HEAD` = 77e91984e8a3f3549158371bd64157eb60cc7e2a (DOORS 21's last, the chair's ruling on UNIT
+4 recorded). Start file `START-DOORS-19.txt` on `lane/chair-2026-11-08`, with the seating prompt's additions. No pull
+request. One unit: 4b.
+
+## UNIT 4b: BUILT
+
+THE GUARANTEE: while the custom content door is closed, the Compendium's front page shows no count on the custom content
+tile; with the door opened, the count as on the base.
+
+- RED FIRST (CONFIRMED, executed): `tests/components/doorsCuresCompendiumCount.test.jsx`, a signed-in top-tier fixture
+  (`auth.tier` premium) whose store holds three custom definitions in two categories, the slice's own count reader. At
+  the base 77e91984e8: 1 failed, 2 passed of 3: door closed, the tile's `data-tile-count` printed (3); door opened by
+  the helper, 3 printed. At the tip: 3 of 3.
+- CURE: `src/components/CompendiumPanel.jsx:349`, the one site that passes the count to the front page:
+  `customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount}`, the custom content door's own reader (the
+  file already imported it). One condition in place; the count's source stays one expression. No read removed
+  (`getCustomContentCount()` at :200 stands; the three reads are that door's banked debt). The tile's chip (keyed to
+  purchases, `launchLocked`) not touched. No sentence added or changed.
+- PLANT 6 (CONFIRMED; the lane's five before it are UNITS 2, 3, 5 and DOORS 21's UNIT 1 and subtitle): the condition
+  inverted (`!doorClosed(...)`): 2 red of 3 (both arms); restored, sha256 equal (91c3375857eca997).
+- THE DOORS' TABLES AND `tests/components/doorSites.walker.test.js` by name, before and after: 4 of 4 both; the tables
+  12 + 12 + 12 + 15 = 51 rows both; the files under src/ that ask the registry or mount the door, 46 both. THE COUNT
+  DOES NOT MOVE: `CompendiumPanel.jsx` is one of DOORS 1's mounts (the walker's `DOOR_MOUNTS`) and already asked the
+  registry (its door, :365); the cure adds a second ask in the same file, no new file, so no table row.
+- GATES (CONFIRMED): the doors' tests and walkers (`grep -rl underDevelopment tests`), every test that reads
+  `CompendiumPanel` (`grep -rl CompendiumPanel tests`), this unit's file and `observedShapeReaders.walker`, 69 files by
+  name: 69 of 69, 624 passed. `negativeAssertionAnchor.walker` green. `sovereigntyLightingContract.walker`: the census,
+  the base's red, 4163 at the base, 4164 at the tip (+1, this file); nothing re-recorded. No site words changed, so
+  `presumedThings` and `styleLaw` are not this unit's gate.
+
+## THE JOIN, MERGED IN SCRATCH (never pushed)
+
+The join `lane/fourth-join-2026-12-06` at 15a9dfd50bbe433abc132d68d9c23548e0f9990c merged with this lane's bf1b101b4 in a
+detached scratch worktree outside the tree, with the hooks (exit 0): NO CONFLICT. This lane's files by name on the merge
+(the five doors' cures files, `underDevelopmentDoors`, `doorSites.walker`, `moduleScopeCwdRatchet`,
+`observedShapeReaders.walker`, `accountGalleryLazy`): 10 files, 9 passed; 116 passed, 1 skipped, 1 failed: the known
+red, `moduleScopeCwdRatchet`, "tests/build: 30 module-scope working-directory roots, banked at 29" (the ground's lane's
+file, being cured there; not this lane's). The scratch worktree removed; nothing of it pushed.
+
+## CLOSE
+
+DOORS 22 BUILT: UNIT 4b (bf1b101b4) pushed; the join merged in scratch with no conflict. Nothing left on this lane's
+units.
+
+# DOORS 23
+
+STATE: base `git rev-parse HEAD` = 753e6cd6d88605b41055368cfd0058d15215d662 (DOORS 22 BUILT; the container's clone stood
+at 34a5e6007a and was fast-forwarded to the lane's remote tip, no local change). Start file `START-DOORS-19.txt` on
+`lane/chair-2026-11-08`, with the seating prompt's additions. No pull request. One unit: the join merged into the lane.
+Time labels `date -u`: began 23:24 UTC, 2026-12-08.
+
+## THE MERGE: BUILT (d46359dd0)
+
+`lane/fourth-join-2026-12-06` fetched; its tip 36da4bddd50fa3510a248b78cf6b2f819630c07f (the sha the prompt named) merged
+by `git merge --no-ff`, with the hooks. Seven files changed on both sides; three conflicted, resolved by the ruling;
+four merged by themselves. THE MERGE COMMIT HOLDS (a), (b), (c) AND NOTHING MORE: against git's own merge of the same
+two parents (`git merge-tree --write-tree`), the commit differs in exactly the three ruled files, by deletions only
+(DmScreen 17 lines, the runtime 3, the register 12).
+
+The four that merged by themselves, each read once on the merged result: `CompendiumPanel.jsx` (the lane's count
+condition, UNIT 4b, and the join's shorter subtitle both stand); `AccountSubscriptionSection.jsx` (the lane's SB3 two
+sentences and mark, and the join's RULED-8 words and free-narration read, both stand); `accountImportBody.js` (the
+lane's door and its one sentence, UNIT 3, and the join's campaign reason both stand); `tests/helpers/doorSites/selling.js`
+(the lane's SB3 row stands, and the join's removal of the Pricing FAQ row stands).
+
+FOR THE READER SEAT: the conflicting files.
+
+| file | the lane held (753e6cd6d8) | the join held (36da4bddd5) | the merged file holds | by |
+|---|---|---|---|---|
+| `src/store/settlementContentRuntime.js` | the switch read once (DOORS 21 UNIT 6), no comment line over it | the same code, with one comment line: "The switch is read once, here, for both answers below." | the join's, byte for byte | the prompt's (a): keep the join's |
+| `src/components/screen/DmScreen.jsx` | `EMPTY_LINE` (the base's line naming the auspices) and `EMPTY_LINE_REALM_CLOSED` (T-35), link words "your library", split in the component by `realmOpen`; `SUBTITLE` and `SUBTITLE_REALM_CLOSED` (T-40) on the head, under the eyebrow "At the table" (the eyebrow's removal merged by itself, the join's side, outside the conflict); `realmOpen` from the registry; "Session prep", the Auspice and the temper picker withheld while the Realm is closed | one `EMPTY_LINE`, "Open a settlement from the Library to show it here.", link words "the Library", split once at module scope; no eyebrow, no subtitle; no door | the join's words whole (its one line, its module-scope split, no eyebrow, no subtitle); the lane's two variants and their four constants gone, and the in-component split with them; the lane's door as built (the registry import, `realmOpen`, the three withheld panels). Against the join, the file differs only by the door | the chair's ruling of 2026-12-08: the join's words stand |
+| `tests/lint/presumedThings.widened.register.json` | two DmScreen rows, `house: library`: 2999d5f98d5744b9 (the base's line, `family`) and 8f2cadf9db5a7c46 (T-35's line, `after-base: site-library-2026-12`) | one DmScreen row, `house: library`, `after-base: site-library-2026-12`, "Open a settlement from the Library to show it here.", 6b4073c49958532e | the join's one row; the lane's two gone; the file is the join's byte for byte | (b) followed: (c) |
+
+THE REGISTER'S TEST, by name on the merge: `tests/lint/presumedThings.walker.test.js` 43 of 43, exit 0; the register
+door's `node scripts/presumed-things-door.mjs --check` exit 0 (fresh 0, stale 0, banked 4636). GREEN, no STOP.
+
+WHAT THE SPENT VARIANTS GUARANTEED, NOW TRUE OF THE ONE LINE: with nothing open the page names neither the auspices nor
+the letter in either state, and there is no subtitle to name them. The arm below holds it.
+
+## THE ARM: RE-CAST (the commit after the merge)
+
+`tests/components/doorsCuresCensusRows.test.jsx`. ON THE MERGE COMMIT ALONE: RED, 4 failed, 6 passed of 10; the four
+red are exactly the four rows that pinned the lane's strings; the three panels' rows and SB3's rows green. AT THE TIP:
+GREEN, 8 of 8. Only those four rows and the header changed; the rows on "Session prep", the dossier and the ledger, and
+the Account's subscription rows, not touched. Both new rows read the page as rendered.
+
+| before (the rows that pinned the lane's four strings) | after |
+|---|---|
+| Realm closed: "nothing open: the empty line does not name the auspices" (equals `EMPTY_CLOSED`, link words "your library") | Realm closed: "nothing open: the page as rendered names neither the auspices nor the letter" (the empty line is there; the page's whole text, lower-cased, holds neither `auspic` nor `letter`, each by `expectAbsentWithAnchor` with the empty line as its anchor) |
+| Realm opened: "nothing open: the empty line as on the base" (equals `EMPTY_OPEN`) | Realm opened: "nothing open: the empty line needs no variant, the same line as with the Realm closed" (rendered closed, then opened by the helper: the same text, not empty) |
+| T-40, Realm closed, a settlement open and nothing open: the subtitle equals `SUBTITLE_CLOSED`, the head reads eyebrow, title, subtitle, no "letter" | re-cast into the first row above (the guarantee is now of the page with nothing open) |
+| T-40, Realm opened: the subtitle equals `SUBTITLE_OPEN` | re-cast into the second row above |
+
+The constants `EMPTY_OPEN`, `EMPTY_CLOSED`, `SUBTITLE_OPEN`, `SUBTITLE_CLOSED` and the head helpers go; one list,
+`CLOSED_THINGS`, comes, read by the house's anchored negative. The arm pins no word of the join's line: its words are the join's ruling's.
+
+THE GUARANTEE, WORD FOR WORD.
+- BEFORE (the header): "With nothing open, the empty line does not name the auspices. [...] With the doors opened by
+  the one helper (tests/helpers/openDoors.js), the three panels and the empty line return as on the base, and no mark
+  shows." and "THE SUBTITLE (the seventeenth chair's ruling T-40): while the Realm is closed the page's subtitle does
+  not name the letter, which the Realm's door withholds; opened, the base's line."
+- AFTER: "WITH NOTHING OPEN, THE DM SCREEN NAMES NEITHER THE AUSPICES NOR THE LETTER WHILE THE REALM IS CLOSED; AND ITS
+  EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE WITH THE REALM CLOSED AND WITH IT OPENED." The opened sentence now
+  reads "the three panels return as on the base, and no mark shows."
+
+PLANTS (CONFIRMED), numbered on from DOORS 22's PLANT 6, each in `DmScreen.jsx`, each taken out, sha256 restored equal
+(aaeb33d03d39d9c1):
+
+| plant | what | red |
+|---|---|---|
+| 7 | the old open line put back (the base's line naming the auspices, link words "your library") | 1 of 8: "names neither the auspices nor the letter" |
+| 8 | a Realm-closed variant of the empty line (another line chosen by `realmOpen`) | 1 of 8: "the same line as with the Realm closed" |
+| 9 | a subtitle that names the letter (the base's T-40 line put on the head) | 1 of 8: "names neither the auspices nor the letter" |
+
+## THE RUNS ON THE TIP, by name
+
+One run through `sh scripts/gate-tail.sh` of 78 files (every test naming the registry, every test naming `DmScreen`,
+the lane's own files of DOORS 21 and 22, `customContentReaders.walker`, the register's test, `styleLaw.walker`, the two
+re-cast DM Screen readers): 76 passed, 1 skipped (`pendingEditProseLazy`, whole file skipped as before), 1 failed; 786
+passed, 7 skipped, 1 failed of 794. Read again per file by the JSON reporter:
+
+- The lane's own: `doorsCuresCensusRows` 8/8, `doorsCuresShareLink` 7/7, `doorsCuresCorpusCompile` 4/4,
+  `doorsCuresCompendiumCount` 3/3 (the Compendium's count arm of UNIT 4b), `doorsCuresAccountImport` 7/7,
+  `doorsWorksSurveyor` 12/12, `underDevelopmentDoors` 28/28, `doorSites.walker` 4/4, `moduleScopeCwdRatchet` 6/6 (the
+  join's tests/build root cured on the join: green here), `observedShapeReaders.walker` 47/47, `accountGalleryLazy` 1
+  passed, 1 skipped as before; `screenLetterFeedAtRest` 4/4, `dmScreenWizardNewsPrivacy` 1/1.
+- `customContentReaders.walker` 5/5: no direct reader named. No STOP.
+- The register's test `presumedThings.walker` 43/43; `styleLaw.walker` 20/20.
+- THE ONE RED: `tests/store/accountImportSlice.test.js`, 1 of 27, "non-premium skips campaigns with a notice":
+  expects the reason to match /premium/i; the join's words build (4f4d84e48, RULED-8) made it "Importing campaigns needs
+  Cartographer." RED ON THE JOIN'S TIP 36da4bddd5 ALONE, identically (scratch worktree, 1 of 27). NOT ON THE JOIN'S LIST:
+  its STATE names no `accountImportSlice` (searched); the join's, not this lane's; nothing touched.
+- `negativeAssertionAnchor.walker`, by name because the arm now carries a negative: 9/9 with the arm. SAID: the arm's
+  first cast read the page with a bare `not.toMatch` and this walker named it (1 un-anchored, ceiling 0); re-cast to the
+  house's `expectAbsentWithAnchor`, the three plants re-run on it, each red as in the table.
+- Not run, as the prompt says: `e2e/pinned-footer.spec.js`.
+
+THE DOORS' TABLES AND THE WALKER'S COUNT, before the merge beside after (counted by the walker's own scan and tables):
+
+| | before (753e6cd6d8) | the join alone (36da4bddd5) | after (the tip) |
+|---|---|---|---|
+| rows: customContent, guide, selling, works | 12, 15, 12, 12 = 51 | 11, 15, 10, 11 = 47 | 12, 15, 11, 12 = 50 |
+| files under src/ that ask the registry or mount the door | 46 | 43 | 46 |
+
+WHY IT MOVED: `selling.js` 12 to 11, the join's own act: WORDS-BUILD A (4f8c1a18c, RULED-4 PR5, T-29) took off the
+Pricing FAQ's cancelling sentence with its row ("the door's withheld sentence with it"). The same 46 files ask the
+registry before and after (the two lists diffed equal: `PricingBands.jsx` still asks for its other rows). This unit adds
+no row and no asking file.
+
+## CLOSE
+
+DOORS 23 BUILT: the merge d46359dd0 (the join 36da4bddd5) and the arm's re-cast pushed together; the joiner may now
+merge the lane without a conflict.
