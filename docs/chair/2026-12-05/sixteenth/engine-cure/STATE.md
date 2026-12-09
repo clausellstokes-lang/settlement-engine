@@ -1777,3 +1777,42 @@ sign-in, and shown by the Ledger, before the rest), word for word:
 - after "WITH ANOTHER ACCOUNT SIGNING IN, THE STAGED EDITS STAY STAGED ON THE DRAFT TOWN AND SHOWN; NOTHING IS APPLIED TO OR WRITTEN INTO THE FIRST ACCOUNT'S SAVE, AND NO CALL NAMES IT"
 NEW PLANT E-67 (a sign-in that gives nothing back drops the staged edits without a word, in `src/store/authSlice.js`)
 reds it.
+
+## ENGINE-CURE 13: THE CLOSE, WHOLE
+### For the reader seat: the lane's units, whole
+| Unit | Commit | Guarantee | Arms, by file | Plants |
+|---|---|---|---|---|
+| A | 1050feee45 (ENGINE-CURE 3 parts 1 and 4: 4988fdcd6, 37afa8169) | every failure of a section re-roll through the service is said, and nothing is written | `tests/lib/engineRemoteRegenSectionSaid.test.js`, `tests/lib/engineRemoteRegenSection.test.js` | E-20 to E-29 |
+| B1 | 6135766f3a | a refusal marked as a superseded session hands the page to the eviction banner | `tests/lib/engineSessionSuperseded.test.js`, `tests/ui/homeHeroEngineRefusal.test.jsx` | `plants-ec5.mjs` |
+| B2 | d412ecb23f | a refusal marked as an inactive account says so on the forge and each re-roll | `tests/lib/engineAccountInactive.test.js` | E-34 to E-36 |
+| B3-1 | a038129a85 | the eviction banner says one sentence in every state and reads nothing but the eviction flag | `tests/ui/sessionEvictedBannerOneSentence.test.jsx` | E-37 to E-39 |
+| B3-2 cases 1 to 3 | 67ab82713, adcec558e | the same account signing in again in the tab gets the saved town's save back, and every staged edit reaches it or is said | `tests/store/evictedSaveGiveBack.test.js` | E-40 to E-48 (`plants-ec9.mjs`) |
+| B3-2 unit 1 | 434be8e4a | the same, with the Library mounted across the sign-in; the save is reopened from its stored row | `tests/ui/evictedSaveLibraryAcross.test.jsx` | E-49 to E-59 (`plants-ec10.mjs`) |
+| B3-2 unit 1b | ce0d008ed (measure only) | ruled (i): off the Library the road stays as cases 1 to 3 built it | ENGINE-CURE 9's arms | none |
+| B3-2 unit 3 | ce0d008ed | a write queued in the outbox at the eviction never leaves under another account; the same account's return sends it to the save's row once | `tests/store/evictedSaveOutboxOwner.test.js` | E-60 (`plants-ec11.mjs`; E-61 tried, red nothing) |
+| B3-2 unit 2a | cdd10722a, d04624612 (measure only) | the commit is the one change a signed-out person can reach that the reopen dropped unsaid; it is entered only by a Table Ledger entry | none (`tools/b3Hole.measure.mjs`) | none |
+| B3-2 unit 2b (case 4) | 6eacc52fd, ad9d08fd3, ad7ae5ccc | while the eviction's memory is held for the town on screen a commit applies and writes nothing, the edits stay staged and are said; the same account's return commits them to the save's row once; with another account signing in, the staged edits stay staged on the draft town and shown, nothing is applied to or written into the first account's save, and no call names it; a town the memory does not name commits as today | `tests/ui/evictedSaveCommitHeld.test.jsx` (seven arms) | E-62 to E-67 (`plants-ec13.mjs`) |
+| B3-2 unit 2c | none | closed by the table (no reachable non-commit row) | none | none |
+| C | 640430d22f | a caller with no account is counted once, an IPv6 caller by its network | `tests/build/engineGenerateCallerBucket.test.js`; the `rate:` arms of `supabase/functions/engine-generate/index.test.ts` | `plants-ec4.mjs` |
+| D | a13fed4da9 | the function's header names everything the function keeps or prints | none | none |
+| merge | 454a365ce1 | the release candidate be48e037e3 merged; every arm and plant re-run | as above | E-20 to E-36 |
+
+### This seat's plants, each with its red (run at ad7ae5ccc; each restored to the byte, checked by hash)
+| Plant | Fault | Arms red |
+|---|---|---|
+| E-62 | the guard removed | both hole arms; the bar's; the Ledger's; the give-back's; the other account's |
+| E-63 | the guard reads any held memory, whatever town is on screen | the unsaved town's |
+| E-64 | the guard applies nothing but drops the staged edits | both hole arms; the bar's; the Ledger's; the give-back's; the other account's |
+| E-65 | the guard answers `applied` (the callers say nothing) | the bar's; the Ledger's |
+| E-66 | the give-back ignores the account | the other account's |
+| E-67 | a sign-in that gives nothing back drops the staged edits without a word | the other account's |
+
+TESTS WHOSE TEXT THIS SEAT EDITED: only its own new file, `tests/ui/evictedSaveCommitHeld.test.jsx`; every title
+before and after is in the two sections above, word for word. No other test edited; no golden re-recorded.
+THE OWNER'S TABLE stands as written in "ENGINE-CURE 13: CLOSE" above (no new sentence; two existing sentences now met
+where none was; the two standing facts). THE LANE'S GATES: as named above, at ad9d08fd3 (31 files, 289 passed, 4
+skipped); at ad7ae5ccc the arm file and every plant re-run (seven arms green, E-62 to E-67 each red and restored),
+eslint on the arm file and the plants file clean; the push hook's three gates. `moduleScopeCwdRatchet` A4 is the
+joiner's. A reader seat reads the lane before it joins.
+
+`ENGINE-CURE 13 BUILT ad7ae5ccc`
