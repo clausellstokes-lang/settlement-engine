@@ -1,0 +1,2395 @@
+{
+ "made": "2026-12-09T00:59:24.495Z",
+ "papers": {
+  "today": "#FBF5E6",
+  "his": "#E2D3B4",
+  "lighter": "#EADDBA",
+  "hisBare": "#E2D3B4"
+ },
+ "pages": {
+  "terms-1440": {
+   "prep": null,
+   "rows": [
+    {
+     "kind": "rule or edge",
+     "alpha": 1,
+     "raw": "rgb(200, 184, 154)",
+     "ownFill": null,
+     "after": {
+      "today": "#C8B89A",
+      "his": "#9C8068",
+      "lighter": "#9C8068",
+      "hisBare": "#C8B89A"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "div.sg-notice \"This page is a working d\""
+     ],
+     "names": "--sem-card-border = --oc-ink-hairline",
+     "afterNames": {
+      "his": "--color-muted-500",
+      "lighter": "--color-muted-500"
+     },
+     "ratio": {
+      "today": 1.7910756438479658,
+      "his": 2.4925707071028005,
+      "lighter": 2.727538436771483,
+      "hisBare": 1.318390107309584
+     },
+     "todayInkOn": {
+      "his": 1.318390107309584,
+      "lighter": 1.4426710873634057
+     },
+     "proposal": {
+      "rule": "rule: nearest token reading at least 1.79 on the new paper",
+      "token": "--color-muted-500",
+      "hex": "#9C8068",
+      "onHis": 2.4925707071028005,
+      "onLighter": 2.727538436771483
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(74, 59, 34)",
+     "ownFill": null,
+     "after": {
+      "today": "#4A3B22",
+      "his": "#4A3B22",
+      "lighter": "#4A3B22",
+      "hisBare": "#4A3B22"
+     },
+     "n": 34,
+     "first": 7,
+     "eg": [
+      "div.sg-kicker \"Legal\"",
+      "p.sg-deck \"The agreement between yo\"",
+      "div.sg-notice \"This page is a working d\""
+     ],
+     "names": "--color-ink-600 = --oc-ink-body",
+     "afterNames": {
+      "his": "--color-ink-600 = --oc-ink-body",
+      "lighter": "--color-ink-600 = --oc-ink-body"
+     },
+     "ratio": {
+      "today": 9.952010001314731,
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419,
+      "hisBare": 7.325559687356856
+     },
+     "todayInkOn": {
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(27, 20, 8)",
+     "ownFill": null,
+     "after": {
+      "today": "#1B1408",
+      "his": "#1B1408",
+      "lighter": "#1B1408",
+      "hisBare": "#1B1408"
+     },
+     "n": 18,
+     "first": 4,
+     "eg": [
+      "h1 \"Terms of Service\"",
+      "h2 \"The service\"",
+      "h2 \"Your account\""
+     ],
+     "names": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+     "afterNames": {
+      "his": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+      "lighter": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink"
+     },
+     "ratio": {
+      "today": 16.784845980931504,
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052,
+      "hisBare": 12.355131381516083
+     },
+     "todayInkOn": {
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    }
+   ],
+   "veil": {
+    "screen": [
+     1440,
+     900
+    ],
+    "veilPixelsDifferingFromToday": 0,
+    "paintingPixels": 480710,
+    "darkSide": "#B0A08F",
+    "middle": "#CABCA2",
+    "lightSide": "#E9D8B7",
+    "paperRead": {
+     "today": "#FBF5E6",
+     "his": "#E2D3B4",
+     "lighter": "#EADDBA",
+     "hisBare": "#E2D3B4"
+    },
+    "step": {
+     "today": {
+      "toDarkSide": 2.3341186730342325,
+      "toLightSide": 1.2895352199849333,
+      "dEdark": 30.19802430692984,
+      "dElight": 14.33549529264045
+     },
+     "his": {
+      "toDarkSide": 1.718117812826513,
+      "toLightSide": 1.053505444510931,
+      "dEdark": 19.4695551188832,
+      "dElight": 2.272786026608659
+     },
+     "lighter": {
+      "toDarkSide": 1.8800800153962465,
+      "toLightSide": 1.0386915730774067,
+      "dEdark": 23.276151234033577,
+      "dElight": 2.297282970626957
+     },
+     "hisBare": {
+      "toDarkSide": 1.718117812826513,
+      "toLightSide": 1.053505444510931,
+      "dEdark": 19.4695551188832,
+      "dElight": 2.272786026608659
+     }
+    }
+   }
+  },
+  "terms-390": {
+   "prep": null,
+   "rows": [
+    {
+     "kind": "rule or edge",
+     "alpha": 1,
+     "raw": "rgb(200, 184, 154)",
+     "ownFill": null,
+     "after": {
+      "today": "#C8B89A",
+      "his": "#9C8068",
+      "lighter": "#9C8068",
+      "hisBare": "#C8B89A"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "div.sg-notice \"This page is a working d\""
+     ],
+     "names": "--sem-card-border = --oc-ink-hairline",
+     "afterNames": {
+      "his": "--color-muted-500",
+      "lighter": "--color-muted-500"
+     },
+     "ratio": {
+      "today": 1.7910756438479658,
+      "his": 2.4925707071028005,
+      "lighter": 2.727538436771483,
+      "hisBare": 1.318390107309584
+     },
+     "todayInkOn": {
+      "his": 1.318390107309584,
+      "lighter": 1.4426710873634057
+     },
+     "proposal": {
+      "rule": "rule: nearest token reading at least 1.79 on the new paper",
+      "token": "--color-muted-500",
+      "hex": "#9C8068",
+      "onHis": 2.4925707071028005,
+      "onLighter": 2.727538436771483
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(74, 59, 34)",
+     "ownFill": null,
+     "after": {
+      "today": "#4A3B22",
+      "his": "#4A3B22",
+      "lighter": "#4A3B22",
+      "hisBare": "#4A3B22"
+     },
+     "n": 34,
+     "first": 6,
+     "eg": [
+      "div.sg-kicker \"Legal\"",
+      "p.sg-deck \"The agreement between yo\"",
+      "div.sg-notice \"This page is a working d\""
+     ],
+     "names": "--color-ink-600 = --oc-ink-body",
+     "afterNames": {
+      "his": "--color-ink-600 = --oc-ink-body",
+      "lighter": "--color-ink-600 = --oc-ink-body"
+     },
+     "ratio": {
+      "today": 9.952010001314731,
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419,
+      "hisBare": 7.325559687356856
+     },
+     "todayInkOn": {
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(27, 20, 8)",
+     "ownFill": null,
+     "after": {
+      "today": "#1B1408",
+      "his": "#1B1408",
+      "lighter": "#1B1408",
+      "hisBare": "#1B1408"
+     },
+     "n": 18,
+     "first": 3,
+     "eg": [
+      "h1 \"Terms of Service\"",
+      "h2 \"The service\"",
+      "h2 \"Your account\""
+     ],
+     "names": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+     "afterNames": {
+      "his": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+      "lighter": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink"
+     },
+     "ratio": {
+      "today": 16.784845980931504,
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052,
+      "hisBare": 12.355131381516083
+     },
+     "todayInkOn": {
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    }
+   ],
+   "veil": {
+    "screen": [
+     390,
+     844
+    ],
+    "veilPixelsDifferingFromToday": 0,
+    "paintingPixels": 31883,
+    "darkSide": "#B1A291",
+    "middle": "#CCB99C",
+    "lightSide": "#E3CFAD",
+    "paperRead": {
+     "today": "#FBF5E6",
+     "his": "#E2D3B4",
+     "lighter": "#EADDBA",
+     "hisBare": "#E2D3B4"
+    },
+    "step": {
+     "today": {
+      "toDarkSide": 2.2856358530370535,
+      "toLightSide": 1.3994791809059561,
+      "dEdark": 29.484664038753536,
+      "dElight": 17.275788959279264
+     },
+     "his": {
+      "toDarkSide": 1.6824301686567633,
+      "toLightSide": 1.0301404710792599,
+      "dEdark": 18.854097067849775,
+      "dElight": 2.8501861483981763
+     },
+     "lighter": {
+      "toDarkSide": 1.8410281959580101,
+      "toLightSide": 1.127248957125244,
+      "dEdark": 22.655584541977532,
+      "dElight": 5.231237514195897
+     },
+     "hisBare": {
+      "toDarkSide": 1.6824301686567633,
+      "toLightSide": 1.0301404710792599,
+      "dEdark": 18.854097067849775,
+      "dElight": 2.8501861483981763
+     }
+    }
+   }
+  },
+  "signin-1440": {
+   "prep": null,
+   "rows": [
+    {
+     "kind": "checkbox (drawn by the browser)",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": null,
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "input \"on\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(166, 134, 60)",
+     "ownFill": "#FBF5E6",
+     "after": {
+      "today": "#A6863C",
+      "his": "#8C6F32",
+      "lighter": "#8C6F32",
+      "hisBare": "#A6863C"
+     },
+     "n": 6,
+     "first": 6,
+     "eg": [
+      "input.sg-signin-input",
+      "input.sg-signin-input.sg-signin-input--secret",
+      "button.oc-m-press.sf-btn \"Forgot password?\""
+     ],
+     "names": "--oc-btn-border",
+     "afterNames": {
+      "his": "--color-gold-700",
+      "lighter": "--color-gold-700"
+     },
+     "ratio": {
+      "today": 3.166547095347811,
+      "his": 3.2042298140872876,
+      "lighter": 3.506283674628682,
+      "hisBare": 2.3308587658907514
+     },
+     "todayInkOn": {
+      "his": 2.3308587658907514,
+      "lighter": 2.5505823592231462
+     },
+     "proposal": {
+      "rule": "field and button border: one step darker",
+      "token": "--color-gold-700",
+      "hex": "#8C6F32",
+      "onHis": 3.2042298140872876,
+      "onLighter": 3.506283674628682
+     }
+    },
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": "#C9A24C",
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Sign in\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "the control's own edge, its fill's colour: reported with the fill",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(244, 234, 208)",
+     "ownFill": null,
+     "after": {
+      "today": "#F4EAD0",
+      "his": "#F4EAD0",
+      "lighter": "#F4EAD0",
+      "hisBare": "#F4EAD0"
+     },
+     "n": 4,
+     "first": 4,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Forgot password?\"",
+      "button.oc-m-press.sf-btn",
+      "button.oc-m-press.sf-btn"
+     ],
+     "names": "--color-parchment-100 = --oc-btn-fill",
+     "afterNames": {
+      "his": "--color-parchment-100 = --oc-btn-fill",
+      "lighter": "--color-parchment-100 = --oc-btn-fill"
+     },
+     "ratio": {
+      "today": 1.101496426729462,
+      "his": 1.2333515953169738,
+      "lighter": 1.1271027445847719,
+      "hisBare": 1.2333515953169738
+     },
+     "todayInkOn": {
+      "his": 1.2333515953169738,
+      "lighter": 1.1271027445847719
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(251, 245, 230)",
+     "ownFill": null,
+     "after": {
+      "today": "#FBF5E6",
+      "his": "#FBF5E6",
+      "lighter": "#FBF5E6",
+      "hisBare": "#FBF5E6"
+     },
+     "n": 2,
+     "first": 2,
+     "eg": [
+      "input.sg-signin-input",
+      "input.sg-signin-input.sg-signin-input--secret"
+     ],
+     "names": "--color-parchment-50",
+     "afterNames": {
+      "his": "--color-parchment-50",
+      "lighter": "--color-parchment-50"
+     },
+     "ratio": {
+      "today": 1,
+      "his": 1.3585323751427283,
+      "lighter": 1.241499645717096,
+      "hisBare": 1.3585323751427283
+     },
+     "todayInkOn": {
+      "his": 1.3585323751427283,
+      "lighter": 1.241499645717096
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": null,
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Sign in\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "rule or edge",
+     "alpha": 1,
+     "raw": "rgb(200, 184, 154)",
+     "ownFill": null,
+     "after": {
+      "today": "#C8B89A",
+      "his": "#9C8068",
+      "lighter": "#9C8068",
+      "hisBare": "#C8B89A"
+     },
+     "n": 2,
+     "first": 2,
+     "eg": [
+      "span.sg-signin-or-line",
+      "span.sg-signin-or-line"
+     ],
+     "names": "--sem-card-border = --oc-ink-hairline",
+     "afterNames": {
+      "his": "--color-muted-500",
+      "lighter": "--color-muted-500"
+     },
+     "ratio": {
+      "today": 1.7910756438479658,
+      "his": 2.4925707071028005,
+      "lighter": 2.727538436771483,
+      "hisBare": 1.318390107309584
+     },
+     "todayInkOn": {
+      "his": 1.318390107309584,
+      "lighter": 1.4426710873634057
+     },
+     "proposal": {
+      "rule": "rule: nearest token reading at least 1.79 on the new paper",
+      "token": "--color-muted-500",
+      "hex": "#9C8068",
+      "onHis": 2.4925707071028005,
+      "onLighter": 2.727538436771483
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(74, 59, 34)",
+     "ownFill": null,
+     "after": {
+      "today": "#4A3B22",
+      "his": "#4A3B22",
+      "lighter": "#4A3B22",
+      "hisBare": "#4A3B22"
+     },
+     "n": 4,
+     "first": 4,
+     "eg": [
+      "span \"SettlementForge\"",
+      "p.sg-deck \"Sign in to save your wor\"",
+      "p.sg-signin-foot \"New here?\""
+     ],
+     "names": "--color-ink-600 = --oc-ink-body",
+     "afterNames": {
+      "his": "--color-ink-600 = --oc-ink-body",
+      "lighter": "--color-ink-600 = --oc-ink-body"
+     },
+     "ratio": {
+      "today": 9.952010001314731,
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419,
+      "hisBare": 7.325559687356856
+     },
+     "todayInkOn": {
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(44, 34, 16)",
+     "ownFill": null,
+     "after": {
+      "today": "#2C2210",
+      "his": "#2C2210",
+      "lighter": "#2C2210",
+      "hisBare": "#2C2210"
+     },
+     "n": 3,
+     "first": 3,
+     "eg": [
+      "span.sg-field-label \"Email address\"",
+      "span.sg-field-label \"Password\"",
+      "label.sg-signin-check \"Remember me on this devi\""
+     ],
+     "names": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+     "afterNames": {
+      "his": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+      "lighter": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink"
+     },
+     "ratio": {
+      "today": 14.370716995510115,
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288,
+      "hisBare": 10.57811890128884
+     },
+     "todayInkOn": {
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(107, 83, 64)",
+     "ownFill": null,
+     "after": {
+      "today": "#6B5340",
+      "his": "#6B5340",
+      "lighter": "#6B5340",
+      "hisBare": "#6B5340"
+     },
+     "n": 3,
+     "first": 3,
+     "eg": [
+      "span \"◎\"",
+      "span.sg-label \"or\"",
+      "div.sg-help-line \"Running in local mode. N\""
+     ],
+     "names": "--oc-ink-secondary",
+     "afterNames": {
+      "his": "--oc-ink-secondary",
+      "lighter": "--oc-ink-secondary"
+     },
+     "ratio": {
+      "today": 6.574313606259279,
+      "his": 4.839276359217113,
+      "lighter": 5.295461524245482,
+      "hisBare": 4.839276359217113
+     },
+     "todayInkOn": {
+      "his": 4.839276359217113,
+      "lighter": 5.295461524245482
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(27, 20, 8)",
+     "ownFill": null,
+     "after": {
+      "today": "#1B1408",
+      "his": "#1B1408",
+      "lighter": "#1B1408",
+      "hisBare": "#1B1408"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "h1 \"Welcome back\""
+     ],
+     "names": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+     "afterNames": {
+      "his": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+      "lighter": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink"
+     },
+     "ratio": {
+      "today": 16.784845980931504,
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052,
+      "hisBare": 12.355131381516083
+     },
+     "todayInkOn": {
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    }
+   ],
+   "veil": {
+    "screen": [
+     1440,
+     900
+    ],
+    "veilPixelsDifferingFromToday": 0,
+    "paintingPixels": 526563,
+    "darkSide": "#ACA292",
+    "middle": "#CEBEA4",
+    "lightSide": "#E9D7B5",
+    "paperRead": {
+     "today": "#FBF5E6",
+     "his": "#E2D3B4",
+     "lighter": "#EADDBA",
+     "hisBare": "#E2D3B4"
+    },
+    "step": {
+     "today": {
+      "toDarkSide": 2.315543229860951,
+      "toLightSide": 1.299842331128627,
+      "dEdark": 29.666096725639303,
+      "dElight": 15.023991766144107
+     },
+     "his": {
+      "toDarkSide": 1.7044446435203124,
+      "toLightSide": 1.0451516638661413,
+      "dEdark": 19.53744152406739,
+      "dElight": 2.5094757805626573
+     },
+     "lighter": {
+      "toDarkSide": 1.8651179143297159,
+      "toLightSide": 1.0469937189372551,
+      "dEdark": 23.26540156326909,
+      "dElight": 2.6372139147176394
+     },
+     "hisBare": {
+      "toDarkSide": 1.7044446435203124,
+      "toLightSide": 1.0451516638661413,
+      "dEdark": 19.53744152406739,
+      "dElight": 2.5094757805626573
+     }
+    }
+   }
+  },
+  "signin-390": {
+   "prep": null,
+   "rows": [
+    {
+     "kind": "checkbox (drawn by the browser)",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": null,
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "input \"on\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(166, 134, 60)",
+     "ownFill": "#FBF5E6",
+     "after": {
+      "today": "#A6863C",
+      "his": "#8C6F32",
+      "lighter": "#8C6F32",
+      "hisBare": "#A6863C"
+     },
+     "n": 6,
+     "first": 6,
+     "eg": [
+      "input.sg-signin-input",
+      "input.sg-signin-input.sg-signin-input--secret",
+      "button.oc-m-press.sf-btn \"Forgot password?\""
+     ],
+     "names": "--oc-btn-border",
+     "afterNames": {
+      "his": "--color-gold-700",
+      "lighter": "--color-gold-700"
+     },
+     "ratio": {
+      "today": 3.166547095347811,
+      "his": 3.2042298140872876,
+      "lighter": 3.506283674628682,
+      "hisBare": 2.3308587658907514
+     },
+     "todayInkOn": {
+      "his": 2.3308587658907514,
+      "lighter": 2.5505823592231462
+     },
+     "proposal": {
+      "rule": "field and button border: one step darker",
+      "token": "--color-gold-700",
+      "hex": "#8C6F32",
+      "onHis": 3.2042298140872876,
+      "onLighter": 3.506283674628682
+     }
+    },
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": "#C9A24C",
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Sign in\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "the control's own edge, its fill's colour: reported with the fill",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(244, 234, 208)",
+     "ownFill": null,
+     "after": {
+      "today": "#F4EAD0",
+      "his": "#F4EAD0",
+      "lighter": "#F4EAD0",
+      "hisBare": "#F4EAD0"
+     },
+     "n": 4,
+     "first": 4,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Forgot password?\"",
+      "button.oc-m-press.sf-btn",
+      "button.oc-m-press.sf-btn"
+     ],
+     "names": "--color-parchment-100 = --oc-btn-fill",
+     "afterNames": {
+      "his": "--color-parchment-100 = --oc-btn-fill",
+      "lighter": "--color-parchment-100 = --oc-btn-fill"
+     },
+     "ratio": {
+      "today": 1.101496426729462,
+      "his": 1.2333515953169738,
+      "lighter": 1.1271027445847719,
+      "hisBare": 1.2333515953169738
+     },
+     "todayInkOn": {
+      "his": 1.2333515953169738,
+      "lighter": 1.1271027445847719
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(251, 245, 230)",
+     "ownFill": null,
+     "after": {
+      "today": "#FBF5E6",
+      "his": "#FBF5E6",
+      "lighter": "#FBF5E6",
+      "hisBare": "#FBF5E6"
+     },
+     "n": 2,
+     "first": 2,
+     "eg": [
+      "input.sg-signin-input",
+      "input.sg-signin-input.sg-signin-input--secret"
+     ],
+     "names": "--color-parchment-50",
+     "afterNames": {
+      "his": "--color-parchment-50",
+      "lighter": "--color-parchment-50"
+     },
+     "ratio": {
+      "today": 1,
+      "his": 1.3585323751427283,
+      "lighter": 1.241499645717096,
+      "hisBare": 1.3585323751427283
+     },
+     "todayInkOn": {
+      "his": 1.3585323751427283,
+      "lighter": 1.241499645717096
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": null,
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Sign in\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "rule or edge",
+     "alpha": 1,
+     "raw": "rgb(200, 184, 154)",
+     "ownFill": null,
+     "after": {
+      "today": "#C8B89A",
+      "his": "#9C8068",
+      "lighter": "#9C8068",
+      "hisBare": "#C8B89A"
+     },
+     "n": 2,
+     "first": 2,
+     "eg": [
+      "span.sg-signin-or-line",
+      "span.sg-signin-or-line"
+     ],
+     "names": "--sem-card-border = --oc-ink-hairline",
+     "afterNames": {
+      "his": "--color-muted-500",
+      "lighter": "--color-muted-500"
+     },
+     "ratio": {
+      "today": 1.7910756438479658,
+      "his": 2.4925707071028005,
+      "lighter": 2.727538436771483,
+      "hisBare": 1.318390107309584
+     },
+     "todayInkOn": {
+      "his": 1.318390107309584,
+      "lighter": 1.4426710873634057
+     },
+     "proposal": {
+      "rule": "rule: nearest token reading at least 1.79 on the new paper",
+      "token": "--color-muted-500",
+      "hex": "#9C8068",
+      "onHis": 2.4925707071028005,
+      "onLighter": 2.727538436771483
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(74, 59, 34)",
+     "ownFill": null,
+     "after": {
+      "today": "#4A3B22",
+      "his": "#4A3B22",
+      "lighter": "#4A3B22",
+      "hisBare": "#4A3B22"
+     },
+     "n": 4,
+     "first": 4,
+     "eg": [
+      "span \"SettlementForge\"",
+      "p.sg-deck \"Sign in to save your wor\"",
+      "p.sg-signin-foot \"New here?\""
+     ],
+     "names": "--color-ink-600 = --oc-ink-body",
+     "afterNames": {
+      "his": "--color-ink-600 = --oc-ink-body",
+      "lighter": "--color-ink-600 = --oc-ink-body"
+     },
+     "ratio": {
+      "today": 9.952010001314731,
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419,
+      "hisBare": 7.325559687356856
+     },
+     "todayInkOn": {
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(44, 34, 16)",
+     "ownFill": null,
+     "after": {
+      "today": "#2C2210",
+      "his": "#2C2210",
+      "lighter": "#2C2210",
+      "hisBare": "#2C2210"
+     },
+     "n": 3,
+     "first": 3,
+     "eg": [
+      "span.sg-field-label \"Email address\"",
+      "span.sg-field-label \"Password\"",
+      "label.sg-signin-check \"Remember me on this devi\""
+     ],
+     "names": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+     "afterNames": {
+      "his": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+      "lighter": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink"
+     },
+     "ratio": {
+      "today": 14.370716995510115,
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288,
+      "hisBare": 10.57811890128884
+     },
+     "todayInkOn": {
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(107, 83, 64)",
+     "ownFill": null,
+     "after": {
+      "today": "#6B5340",
+      "his": "#6B5340",
+      "lighter": "#6B5340",
+      "hisBare": "#6B5340"
+     },
+     "n": 3,
+     "first": 3,
+     "eg": [
+      "span \"◎\"",
+      "span.sg-label \"or\"",
+      "div.sg-help-line \"Running in local mode. N\""
+     ],
+     "names": "--oc-ink-secondary",
+     "afterNames": {
+      "his": "--oc-ink-secondary",
+      "lighter": "--oc-ink-secondary"
+     },
+     "ratio": {
+      "today": 6.574313606259279,
+      "his": 4.839276359217113,
+      "lighter": 5.295461524245482,
+      "hisBare": 4.839276359217113
+     },
+     "todayInkOn": {
+      "his": 4.839276359217113,
+      "lighter": 5.295461524245482
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(27, 20, 8)",
+     "ownFill": null,
+     "after": {
+      "today": "#1B1408",
+      "his": "#1B1408",
+      "lighter": "#1B1408",
+      "hisBare": "#1B1408"
+     },
+     "n": 1,
+     "first": 1,
+     "eg": [
+      "h1 \"Welcome back\""
+     ],
+     "names": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+     "afterNames": {
+      "his": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+      "lighter": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink"
+     },
+     "ratio": {
+      "today": 16.784845980931504,
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052,
+      "hisBare": 12.355131381516083
+     },
+     "todayInkOn": {
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    }
+   ],
+   "veil": {
+    "screen": [
+     390,
+     844
+    ],
+    "veilPixelsDifferingFromToday": 0,
+    "paintingPixels": 31244,
+    "darkSide": "#ADA392",
+    "middle": "#CBB99C",
+    "lightSide": "#E3D0AE",
+    "paperRead": {
+     "today": "#FBF5E6",
+     "his": "#E2D3B4",
+     "lighter": "#EADDBA",
+     "hisBare": "#E2D3B4"
+    },
+    "step": {
+     "today": {
+      "toDarkSide": 2.2898738451497533,
+      "toLightSide": 1.38890806197588,
+      "dEdark": 29.342697919953054,
+      "dElight": 16.931381535123506
+     },
+     "his": {
+      "toDarkSide": 1.6855497057323918,
+      "toLightSide": 1.0223591924557265,
+      "dEdark": 19.01382008925356,
+      "dElight": 2.454615113548329
+     },
+     "lighter": {
+      "toDarkSide": 1.8444418031445442,
+      "toLightSide": 1.118734158940207,
+      "dEdark": 22.731565198010827,
+      "dElight": 4.78637560813705
+     },
+     "hisBare": {
+      "toDarkSide": 1.6855497057323918,
+      "toLightSide": 1.0223591924557265,
+      "dEdark": 19.01382008925356,
+      "dElight": 2.454615113548329
+     }
+    }
+   }
+  },
+  "create-1440": {
+   "prep": "form basic, wash create",
+   "rows": [
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(166, 134, 60)",
+     "ownFill": "#F4EAD0",
+     "after": {
+      "today": "#A6863C",
+      "his": "#8C6F32",
+      "lighter": "#8C6F32",
+      "hisBare": "#A6863C"
+     },
+     "n": 26,
+     "first": 14,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Advanced\"",
+      "button.oc-m-press.sf-btn \"Merchant Republic\"",
+      "button.oc-m-press.sf-btn \"Trade Crossroads\""
+     ],
+     "names": "--oc-btn-border",
+     "afterNames": {
+      "his": "--color-gold-700",
+      "lighter": "--color-gold-700"
+     },
+     "ratio": {
+      "today": 3.166547095347811,
+      "his": 3.2042298140872876,
+      "lighter": 3.506283674628682,
+      "hisBare": 2.3308587658907514
+     },
+     "todayInkOn": {
+      "his": 2.3308587658907514,
+      "lighter": 2.5505823592231462
+     },
+     "proposal": {
+      "rule": "field and button border: one step darker",
+      "token": "--color-gold-700",
+      "hex": "#8C6F32",
+      "onHis": 3.2042298140872876,
+      "onLighter": 3.506283674628682
+     }
+    },
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(44, 34, 16)",
+     "ownFill": "#2C2210",
+     "after": {
+      "today": "#2C2210",
+      "his": "#2C2210",
+      "lighter": "#2C2210",
+      "hisBare": "#2C2210"
+     },
+     "n": 2,
+     "first": 2,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Basic\"",
+      "button.oc-m-press.sf-btn \"Balanced\""
+     ],
+     "names": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+     "afterNames": {
+      "his": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+      "lighter": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink"
+     },
+     "ratio": {
+      "today": 14.370716995510115,
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288,
+      "hisBare": 10.57811890128884
+     },
+     "todayInkOn": {
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288
+     },
+     "proposal": {
+      "rule": "the control's own edge, its fill's colour: reported with the fill",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": "#C9A24C",
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 0,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Forge a draft\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "the control's own edge, its fill's colour: reported with the fill",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(244, 234, 208)",
+     "ownFill": null,
+     "after": {
+      "today": "#F4EAD0",
+      "his": "#F4EAD0",
+      "lighter": "#F4EAD0",
+      "hisBare": "#F4EAD0"
+     },
+     "n": 17,
+     "first": 14,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Advanced\"",
+      "button.oc-m-press.sf-btn \"Merchant Republic\"",
+      "button.oc-m-press.sf-btn \"Trade Crossroads\""
+     ],
+     "names": "--color-parchment-100 = --oc-btn-fill",
+     "afterNames": {
+      "his": "--color-parchment-100 = --oc-btn-fill",
+      "lighter": "--color-parchment-100 = --oc-btn-fill"
+     },
+     "ratio": {
+      "today": 1.101496426729462,
+      "his": 1.2333515953169738,
+      "lighter": 1.1271027445847719,
+      "hisBare": 1.2333515953169738
+     },
+     "todayInkOn": {
+      "his": 1.2333515953169738,
+      "lighter": 1.1271027445847719
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(251, 245, 230)",
+     "ownFill": null,
+     "after": {
+      "today": "#FBF5E6",
+      "his": "#FBF5E6",
+      "lighter": "#FBF5E6",
+      "hisBare": "#FBF5E6"
+     },
+     "n": 9,
+     "first": 0,
+     "eg": [
+      "input \"Leave blank for a random\"",
+      "select",
+      "select"
+     ],
+     "names": "--color-parchment-50",
+     "afterNames": {
+      "his": "--color-parchment-50",
+      "lighter": "--color-parchment-50"
+     },
+     "ratio": {
+      "today": 1,
+      "his": 1.3585323751427283,
+      "lighter": 1.241499645717096,
+      "hisBare": 1.3585323751427283
+     },
+     "todayInkOn": {
+      "his": 1.3585323751427283,
+      "lighter": 1.241499645717096
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(44, 34, 16)",
+     "ownFill": null,
+     "after": {
+      "today": "#2C2210",
+      "his": "#2C2210",
+      "lighter": "#2C2210",
+      "hisBare": "#2C2210"
+     },
+     "n": 2,
+     "first": 2,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Basic\"",
+      "button.oc-m-press.sf-btn \"Balanced\""
+     ],
+     "names": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+     "afterNames": {
+      "his": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+      "lighter": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink"
+     },
+     "ratio": {
+      "today": 14.370716995510115,
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288,
+      "hisBare": 10.57811890128884
+     },
+     "todayInkOn": {
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": null,
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 0,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Forge a draft\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(44, 34, 16)",
+     "ownFill": null,
+     "after": {
+      "today": "#2C2210",
+      "his": "#2C2210",
+      "lighter": "#2C2210",
+      "hisBare": "#2C2210"
+     },
+     "n": 16,
+     "first": 5,
+     "eg": [
+      "p.sg-label.cr-group \"Neutral\"",
+      "p.sg-label.cr-group \"Economic\"",
+      "p.sg-label.cr-group \"Military\""
+     ],
+     "names": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+     "afterNames": {
+      "his": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+      "lighter": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink"
+     },
+     "ratio": {
+      "today": 14.370716995510115,
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288,
+      "hisBare": 10.57811890128884
+     },
+     "todayInkOn": {
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(140, 111, 50)",
+     "ownFill": null,
+     "after": {
+      "today": "#8C6F32",
+      "his": "#6A511F",
+      "lighter": "#6A511F",
+      "hisBare": "#8C6F32"
+     },
+     "n": 7,
+     "first": 0,
+     "eg": [
+      "button.oc-m-press.sf-btn \"?\"",
+      "button.oc-m-press.sf-btn \"?\"",
+      "button.oc-m-press.sf-btn \"?\""
+     ],
+     "names": "--color-gold-700",
+     "afterNames": {
+      "his": "--color-gold-800 = --oc-entry",
+      "lighter": "--color-gold-800 = --oc-entry"
+     },
+     "ratio": {
+      "today": 4.353049939835146,
+      "his": 5.057856945177038,
+      "lighter": 5.534647096008338,
+      "hisBare": 3.2042298140872876
+     },
+     "todayInkOn": {
+      "his": 3.2042298140872876,
+      "lighter": 3.506283674628682
+     },
+     "proposal": {
+      "rule": "text under 4.5: nearest darker token of its family",
+      "token": "--color-gold-800",
+      "hex": "#6A511F",
+      "onHis": 5.057856945177038,
+      "onLighter": 5.534647096008338
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(107, 83, 64)",
+     "ownFill": null,
+     "after": {
+      "today": "#6B5340",
+      "his": "#6B5340",
+      "lighter": "#6B5340",
+      "hisBare": "#6B5340"
+     },
+     "n": 6,
+     "first": 2,
+     "eg": [
+      "p.sg-help-line \"Pick a settlement archet\"",
+      "p.sg-help-line.cr-explainer \"Pick an archetype to sha\"",
+      "p.sg-help-line \"size, route, culture: th\""
+     ],
+     "names": "--oc-ink-secondary",
+     "afterNames": {
+      "his": "--oc-ink-secondary",
+      "lighter": "--oc-ink-secondary"
+     },
+     "ratio": {
+      "today": 6.574313606259279,
+      "his": 4.839276359217113,
+      "lighter": 5.295461524245482,
+      "hisBare": 4.839276359217113
+     },
+     "todayInkOn": {
+      "his": 4.839276359217113,
+      "lighter": 5.295461524245482
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(27, 20, 8)",
+     "ownFill": null,
+     "after": {
+      "today": "#1B1408",
+      "his": "#1B1408",
+      "lighter": "#1B1408",
+      "hisBare": "#1B1408"
+     },
+     "n": 4,
+     "first": 3,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Create\"",
+      "h1 \"Forge a settlement\"",
+      "h2 \"Character\""
+     ],
+     "names": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+     "afterNames": {
+      "his": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+      "lighter": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink"
+     },
+     "ratio": {
+      "today": 16.784845980931504,
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052,
+      "hisBare": 12.355131381516083
+     },
+     "todayInkOn": {
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(74, 59, 34)",
+     "ownFill": null,
+     "after": {
+      "today": "#4A3B22",
+      "his": "#4A3B22",
+      "lighter": "#4A3B22",
+      "hisBare": "#4A3B22"
+     },
+     "n": 3,
+     "first": 2,
+     "eg": [
+      "span \"·\"",
+      "p.sg-deck \"Pick a character and set\"",
+      "p.cr-after \"Roughly 10 to 20 seconds\""
+     ],
+     "names": "--color-ink-600 = --oc-ink-body",
+     "afterNames": {
+      "his": "--color-ink-600 = --oc-ink-body",
+      "lighter": "--color-ink-600 = --oc-ink-body"
+     },
+     "ratio": {
+      "today": 9.952010001314731,
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419,
+      "hisBare": 7.325559687356856
+     },
+     "todayInkOn": {
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    }
+   ],
+   "veil": {
+    "screen": [
+     1440,
+     900
+    ],
+    "veilPixelsDifferingFromToday": 0,
+    "paintingPixels": 161011,
+    "darkSide": "#A89B96",
+    "middle": "#CCB291",
+    "lightSide": "#E5D4BB",
+    "paperRead": {
+     "today": "#FBF5E6",
+     "his": "#E2D3B4",
+     "lighter": "#EADDBA",
+     "hisBare": "#E2D3B4"
+    },
+    "step": {
+     "today": {
+      "toDarkSide": 2.476992131173994,
+      "toLightSide": 1.3344868094160793,
+      "dEdark": 32.19127387357151,
+      "dElight": 12.998875470319632
+     },
+     "his": {
+      "toDarkSide": 1.823285316195545,
+      "toLightSide": 1.01801858628874,
+      "dEdark": 24.145403451320547,
+      "dElight": 3.2485301332695133
+     },
+     "lighter": {
+      "toDarkSide": 1.9951613677209485,
+      "toLightSide": 1.074899065835233,
+      "dEdark": 27.94952649960157,
+      "dElight": 5.866326210767211
+     },
+     "hisBare": {
+      "toDarkSide": 1.823285316195545,
+      "toLightSide": 1.01801858628874,
+      "dEdark": 24.145403451320547,
+      "dElight": 3.2485301332695133
+     }
+    }
+   }
+  },
+  "create-390": {
+   "prep": "form basic, wash create",
+   "rows": [
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(166, 134, 60)",
+     "ownFill": "#F4EAD0",
+     "after": {
+      "today": "#A6863C",
+      "his": "#8C6F32",
+      "lighter": "#8C6F32",
+      "hisBare": "#A6863C"
+     },
+     "n": 26,
+     "first": 6,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Advanced\"",
+      "button.oc-m-press.sf-btn \"Merchant Republic\"",
+      "button.oc-m-press.sf-btn \"Trade Crossroads\""
+     ],
+     "names": "--oc-btn-border",
+     "afterNames": {
+      "his": "--color-gold-700",
+      "lighter": "--color-gold-700"
+     },
+     "ratio": {
+      "today": 3.166547095347811,
+      "his": 3.2042298140872876,
+      "lighter": 3.506283674628682,
+      "hisBare": 2.3308587658907514
+     },
+     "todayInkOn": {
+      "his": 2.3308587658907514,
+      "lighter": 2.5505823592231462
+     },
+     "proposal": {
+      "rule": "field and button border: one step darker",
+      "token": "--color-gold-700",
+      "hex": "#8C6F32",
+      "onHis": 3.2042298140872876,
+      "onLighter": 3.506283674628682
+     }
+    },
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(44, 34, 16)",
+     "ownFill": "#2C2210",
+     "after": {
+      "today": "#2C2210",
+      "his": "#2C2210",
+      "lighter": "#2C2210",
+      "hisBare": "#2C2210"
+     },
+     "n": 2,
+     "first": 2,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Basic\"",
+      "button.oc-m-press.sf-btn \"Balanced\""
+     ],
+     "names": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+     "afterNames": {
+      "his": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+      "lighter": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink"
+     },
+     "ratio": {
+      "today": 14.370716995510115,
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288,
+      "hisBare": 10.57811890128884
+     },
+     "todayInkOn": {
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288
+     },
+     "proposal": {
+      "rule": "the control's own edge, its fill's colour: reported with the fill",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control border",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": "#C9A24C",
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 0,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Forge a draft\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "the control's own edge, its fill's colour: reported with the fill",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(244, 234, 208)",
+     "ownFill": null,
+     "after": {
+      "today": "#F4EAD0",
+      "his": "#F4EAD0",
+      "lighter": "#F4EAD0",
+      "hisBare": "#F4EAD0"
+     },
+     "n": 17,
+     "first": 6,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Advanced\"",
+      "button.oc-m-press.sf-btn \"Merchant Republic\"",
+      "button.oc-m-press.sf-btn \"Trade Crossroads\""
+     ],
+     "names": "--color-parchment-100 = --oc-btn-fill",
+     "afterNames": {
+      "his": "--color-parchment-100 = --oc-btn-fill",
+      "lighter": "--color-parchment-100 = --oc-btn-fill"
+     },
+     "ratio": {
+      "today": 1.101496426729462,
+      "his": 1.2333515953169738,
+      "lighter": 1.1271027445847719,
+      "hisBare": 1.2333515953169738
+     },
+     "todayInkOn": {
+      "his": 1.2333515953169738,
+      "lighter": 1.1271027445847719
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(251, 245, 230)",
+     "ownFill": null,
+     "after": {
+      "today": "#FBF5E6",
+      "his": "#FBF5E6",
+      "lighter": "#FBF5E6",
+      "hisBare": "#FBF5E6"
+     },
+     "n": 9,
+     "first": 0,
+     "eg": [
+      "input \"Leave blank for a random\"",
+      "select",
+      "select"
+     ],
+     "names": "--color-parchment-50",
+     "afterNames": {
+      "his": "--color-parchment-50",
+      "lighter": "--color-parchment-50"
+     },
+     "ratio": {
+      "today": 1,
+      "his": 1.3585323751427283,
+      "lighter": 1.241499645717096,
+      "hisBare": 1.3585323751427283
+     },
+     "todayInkOn": {
+      "his": 1.3585323751427283,
+      "lighter": 1.241499645717096
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(44, 34, 16)",
+     "ownFill": null,
+     "after": {
+      "today": "#2C2210",
+      "his": "#2C2210",
+      "lighter": "#2C2210",
+      "hisBare": "#2C2210"
+     },
+     "n": 2,
+     "first": 2,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Basic\"",
+      "button.oc-m-press.sf-btn \"Balanced\""
+     ],
+     "names": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+     "afterNames": {
+      "his": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+      "lighter": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink"
+     },
+     "ratio": {
+      "today": 14.370716995510115,
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288,
+      "hisBare": 10.57811890128884
+     },
+     "todayInkOn": {
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "control fill",
+     "alpha": 1,
+     "raw": "rgb(201, 162, 76)",
+     "ownFill": null,
+     "after": {
+      "today": "#C9A24C",
+      "his": "#C9A24C",
+      "lighter": "#C9A24C",
+      "hisBare": "#C9A24C"
+     },
+     "n": 1,
+     "first": 0,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Forge a draft\""
+     ],
+     "names": "--color-gold-500 = --oc-btn-primary",
+     "afterNames": {
+      "his": "--color-gold-500 = --oc-btn-primary",
+      "lighter": "--color-gold-500 = --oc-btn-primary"
+     },
+     "ratio": {
+      "today": 2.2048259634637333,
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413,
+      "hisBare": 1.6229469417187004
+     },
+     "todayInkOn": {
+      "his": 1.6229469417187004,
+      "lighter": 1.775937650139413
+     },
+     "proposal": {
+      "rule": "fill: reported, not re-set",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(44, 34, 16)",
+     "ownFill": null,
+     "after": {
+      "today": "#2C2210",
+      "his": "#2C2210",
+      "lighter": "#2C2210",
+      "hisBare": "#2C2210"
+     },
+     "n": 16,
+     "first": 3,
+     "eg": [
+      "p.sg-label.cr-group \"Neutral\"",
+      "p.sg-label.cr-group \"Economic\"",
+      "p.sg-label.cr-group \"Military\""
+     ],
+     "names": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+     "afterNames": {
+      "his": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink",
+      "lighter": "--color-ink-800 = --oc-ink-strong = --oc-btn-ink"
+     },
+     "ratio": {
+      "today": 14.370716995510115,
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288,
+      "hisBare": 10.57811890128884
+     },
+     "todayInkOn": {
+      "his": 10.57811890128884,
+      "lighter": 11.575288841270288
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(140, 111, 50)",
+     "ownFill": null,
+     "after": {
+      "today": "#8C6F32",
+      "his": "#6A511F",
+      "lighter": "#6A511F",
+      "hisBare": "#8C6F32"
+     },
+     "n": 7,
+     "first": 0,
+     "eg": [
+      "button.oc-m-press.sf-btn \"?\"",
+      "button.oc-m-press.sf-btn \"?\"",
+      "button.oc-m-press.sf-btn \"?\""
+     ],
+     "names": "--color-gold-700",
+     "afterNames": {
+      "his": "--color-gold-800 = --oc-entry",
+      "lighter": "--color-gold-800 = --oc-entry"
+     },
+     "ratio": {
+      "today": 4.353049939835146,
+      "his": 5.057856945177038,
+      "lighter": 5.534647096008338,
+      "hisBare": 3.2042298140872876
+     },
+     "todayInkOn": {
+      "his": 3.2042298140872876,
+      "lighter": 3.506283674628682
+     },
+     "proposal": {
+      "rule": "text under 4.5: nearest darker token of its family",
+      "token": "--color-gold-800",
+      "hex": "#6A511F",
+      "onHis": 5.057856945177038,
+      "onLighter": 5.534647096008338
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(107, 83, 64)",
+     "ownFill": null,
+     "after": {
+      "today": "#6B5340",
+      "his": "#6B5340",
+      "lighter": "#6B5340",
+      "hisBare": "#6B5340"
+     },
+     "n": 6,
+     "first": 2,
+     "eg": [
+      "p.sg-help-line \"Pick a settlement archet\"",
+      "p.sg-help-line.cr-explainer \"Pick an archetype to sha\"",
+      "p.sg-help-line \"size, route, culture: th\""
+     ],
+     "names": "--oc-ink-secondary",
+     "afterNames": {
+      "his": "--oc-ink-secondary",
+      "lighter": "--oc-ink-secondary"
+     },
+     "ratio": {
+      "today": 6.574313606259279,
+      "his": 4.839276359217113,
+      "lighter": 5.295461524245482,
+      "hisBare": 4.839276359217113
+     },
+     "todayInkOn": {
+      "his": 4.839276359217113,
+      "lighter": 5.295461524245482
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(27, 20, 8)",
+     "ownFill": null,
+     "after": {
+      "today": "#1B1408",
+      "his": "#1B1408",
+      "lighter": "#1B1408",
+      "hisBare": "#1B1408"
+     },
+     "n": 4,
+     "first": 3,
+     "eg": [
+      "button.oc-m-press.sf-btn \"Create\"",
+      "h1 \"Forge a settlement\"",
+      "h2 \"Character\""
+     ],
+     "names": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+     "afterNames": {
+      "his": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink",
+      "lighter": "--color-ink-900 = --oc-ink-deepest = --oc-btn-primaryink = --oc-field-btn-primaryink"
+     },
+     "ratio": {
+      "today": 16.784845980931504,
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052,
+      "hisBare": 12.355131381516083
+     },
+     "todayInkOn": {
+      "his": 12.355131381516083,
+      "lighter": 13.519815361072052
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    },
+    {
+     "kind": "text",
+     "alpha": 1,
+     "raw": "rgb(74, 59, 34)",
+     "ownFill": null,
+     "after": {
+      "today": "#4A3B22",
+      "his": "#4A3B22",
+      "lighter": "#4A3B22",
+      "hisBare": "#4A3B22"
+     },
+     "n": 3,
+     "first": 2,
+     "eg": [
+      "span \"·\"",
+      "p.sg-deck \"Pick a character and set\"",
+      "p.cr-after \"Roughly 10 to 20 seconds\""
+     ],
+     "names": "--color-ink-600 = --oc-ink-body",
+     "afterNames": {
+      "his": "--color-ink-600 = --oc-ink-body",
+      "lighter": "--color-ink-600 = --oc-ink-body"
+     },
+     "ratio": {
+      "today": 9.952010001314731,
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419,
+      "hisBare": 7.325559687356856
+     },
+     "todayInkOn": {
+      "his": 7.325559687356856,
+      "lighter": 8.016119888271419
+     },
+     "proposal": {
+      "rule": "text: 4.5 or more already",
+      "token": null,
+      "hex": null,
+      "onHis": null,
+      "onLighter": null
+     }
+    }
+   ],
+   "veil": {
+    "screen": [
+     390,
+     844
+    ],
+    "veilPixelsDifferingFromToday": 0,
+    "paintingPixels": 37642,
+    "darkSide": "#B4A695",
+    "middle": "#DDCAAC",
+    "lightSide": "#F8E1C0",
+    "paperRead": {
+     "today": "#FBF5E6",
+     "his": "#E2D3B4",
+     "lighter": "#EADDBA",
+     "hisBare": "#E2D3B4"
+    },
+    "step": {
+     "today": {
+      "toDarkSide": 2.1865618137338405,
+      "toLightSide": 1.1684313237129098,
+      "dEdark": 28.03391712859496,
+      "dElight": 13.075600712924551
+     },
+     "his": {
+      "toDarkSide": 1.609502911922963,
+      "toLightSide": 1.1626976678661238,
+      "dEdark": 17.57140541592169,
+      "dElight": 6.40486345672881
+     },
+     "lighter": {
+      "toDarkSide": 1.7612262889296857,
+      "toLightSide": 1.0625354015433253,
+      "dEdark": 21.372018703922265,
+      "dElight": 4.546715907383038
+     },
+     "hisBare": {
+      "toDarkSide": 1.609502911922963,
+      "toLightSide": 1.1626976678661238,
+      "dEdark": 17.57140541592169,
+      "dElight": 6.40486345672881
+     }
+    }
+   }
+  }
+ }
+}
