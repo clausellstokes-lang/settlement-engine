@@ -9,11 +9,13 @@ import { expect, test } from '@playwright/test';
  *      ink at rest, and the label takes the links' hover ink (the grammar's `--oc-ink-deepest`), as on the join
  *      4945e4495. Red on 8452b906b (the line darkened with the label).
  *   2. A PRESS ANYWHERE ON A ROW GOES TO ITS ADDRESS. At 1440 and at 390 (a phone), for each of the eight rows, a
- *      real click at the gap between the label and its line, and a real click at the row's right corner 2 px in
- *      (inside the row's hairlines), each lands on `/compendium?tab=<key>`, the row's own key.
- *      Red on the join 4945e4495 (the link was the label alone, the line beside it: 0 of 16 there), and red when the
- *      link is laid inline (the plant P8: `display: inline` on `.sg .sg-roll.guide-links a`), which a test without
- *      layout cannot see.
+ *      real click at each of six points of the row a person can press: its four corners 2 px inside the row's box
+ *      and its hairlines (top left, top right, bottom left, bottom right), its middle, and the gap between the label
+ *      and its line; each, on a freshly opened page, lands on `/compendium?tab=<key>`, the row's own key.
+ *      Red on the join 4945e4495 (the link was the label alone, the line beside it), red when the link is laid
+ *      inline (the plant P8: `display: inline` on `.sg .sg-roll.guide-links a`), which a test without layout cannot
+ *      see, and red when a strip of one row (its bottom) is the item's and not the link's, or an unseen layer lies
+ *      over part of one row (SITE-PAGE GUIDE 7: the second reader's two plants, green under the two-point guard).
  *
  * The eight keys and their order are the Reference's own (tests/components/guideGrammar.test.jsx, arm 5, holds the
  * names); this file holds what only a browser can: where a press lands and what a pointer changes.
@@ -21,6 +23,7 @@ import { expect, test } from '@playwright/test';
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Chromium: the rows are laid out by the stylesheet alone');
 
+const SPOTS = ['top left corner', 'top right corner', 'bottom left corner', 'bottom right corner', 'middle', 'gap'];
 const KEYS = ['tiers', 'economy', 'power', 'arcane', 'living', 'stress', 'neighbour', 'institutions'];
 const ROW = (key) => `#reference a[href="/compendium?tab=${key}"]`;
 const DEEPEST = 'rgb(27, 20, 8)'; // --oc-ink-deepest, #1B1408 (styles/organicVars.css)
@@ -79,9 +82,14 @@ async function points(page, key) {
     const o = row.getBoundingClientRect();
     const cs = getComputedStyle(row);
     const top = o.top + (parseFloat(cs.borderTopWidth) || 0);
+    const bottom = o.bottom - (parseFloat(cs.borderBottomWidth) || 0);
     return {
+      'top left corner': [o.left + 2, top + 2],
+      'top right corner': [o.right - 2, top + 2],
+      'bottom left corner': [o.left + 2, bottom - 2],
+      'bottom right corner': [o.right - 2, bottom - 2],
+      middle: [(o.left + o.right) / 2, (top + bottom) / 2],
       gap: [(label.right + first.left) / 2, label.top + label.height / 2],
-      corner: [o.right - 2, top + 2],
     };
   });
 }
@@ -91,8 +99,9 @@ for (const [width, height, phone] of [[1440, 900, false], [390, 844, true]]) {
     test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
 
     for (const key of KEYS) {
-      test(`guarantee 2, the ${key} row: a click at the gap and at the right corner each reach its address`, async ({ page }) => {
-        for (const spot of ['gap', 'corner']) {
+      test(`guarantee 2, the ${key} row: a click at each corner, the middle and the gap each reach its address`, async ({ page }) => {
+        test.setTimeout(90_000);
+        for (const spot of SPOTS) {
           await open(page);
           const pt = await points(page, key);
           const onRow = await page.locator(ROW(key)).evaluate((a, [x, y]) => document.elementFromPoint(x, y)?.closest('li') === a.closest('li'), pt[spot]);

@@ -829,3 +829,82 @@ Nothing open on the three findings. The e2e file runs in the suite's chromium pr
 successor re-runs it as unit 2 says. If the chair sends a newer join's sha: merge it, gates again, the proof again.
 
 SITE-PAGE GUIDE 6 BUILT b71b86eef
+
+## SITE-PAGE GUIDE 7
+
+Start: `git rev-parse HEAD` = 2f30affdd661b1a27a6019093d0c88dd12ba9d6c (the container's checkout was at 8df8ed297, an
+ancestor; fast-forwarded to the lane's tip). The lane's only writer. Test file and STATE only: no product file changed
+(`src/styles/guidePage.css` 68f9bfc9501d957fd6a11251a39b5325ce5a968a4bd4fc69954497663b693cd1 and
+`src/components/HowToUse.jsx` 136b62c9911217cb30c45d5cd91db000f5b3276f832e374c154ebae24369c116, both equal at the
+close, in the checkout and in the scratch worktree where every plant stood). STOPPED at the chair's line (its message,
+2026-12-09, about 05:00 UTC from `date -u`): the account's usage window.
+
+How run (scratch, nothing in the tree): a detached worktree of the tip; each tree built `vite build --mode e2e`; served
+by `vite preview`; the guard run by name (`npx playwright test guide-reference-rows`) through `scripts/gate-tail.sh`
+with a scratch config that is the repository's own with the container's Chromium, chromium project only, no retries, no
+web server, `E2E_BASE_URL` the served build. Each plant applied in the scratch worktree, built, the file restored and its
+sha256 shown equal, then the guard run on that build.
+
+### B1, THE GUARD: BUILT (the unit whole; its long proofs part run, see below)
+
+THE CHANGE, `e2e/guide-reference-rows.spec.js` guarantee 2: each row is now pressed at SIX points, not two: its four
+corners 2 px inside the row's box and its hairlines (top left, top right, bottom left, bottom right), its middle, and the
+gap between label and line; at 1440 and at 390 (a phone), each of the eight rows, each press a real click on a freshly
+opened page, each checked to land on `/compendium?tab=<key>`. The hold before measuring and the hit check that the point
+is on that row are kept. Each case may take 90 s (six page loads).
+
+THE READER'S TABLE:
+
+| test | before (2f30affdd) | after (this tip) |
+|---|---|---|
+| guarantee 2, the 16 cases (8 rows, 2 widths) | two points a row: the gap and the top right corner. Guarantee: a press at those two points reaches the address; a row any OTHER part of which does not take a press stays green | six points a row: four corners inside the hairlines, the middle, the gap. Guarantee: a press on any of them reaches the row's address, so a row a corner, the middle or the gap of which does not take the press is red |
+| guarantee 1, the hover | unchanged | unchanged |
+
+THE PLANTS (each on row 5, Living World, unless said; every file restored, sha256 equal to the figures above):
+
+| plant, in a person's words | old guard at the base | new guard | restored |
+|---|---|---|---|
+| B1-P4: the row's bottom strip belongs to the list item, not the link (looks the same at rest) | GREEN 17 of 17 | RED 2 of 17 (that row, 1440 and 390; the bottom left and bottom right corners miss) | guidePage.css equal |
+| B1-P5: an unseen layer over the row's bottom left part | GREEN 17 of 17 | RED 2 of 17 (that row, both widths; the bottom left corner misses) | guidePage.css equal |
+| B1-P1: that row's link no longer laid as a box | RED (the reader) | RED 2 of 17 (both widths; top right and bottom right corners) | guidePage.css equal |
+| B1-P2: an unseen box over the right end of that row | RED (the reader) | RED 2 of 17 (both widths; top right and bottom right corners) | guidePage.css equal |
+| B1-P3: one row's address changed | RED (the reader) | RED 3 of 17 (both widths and guarantee 1) | HowToUse.jsx equal |
+| B1-P7: a press on that row sent to another row's address | RED (the reader) | RED 2 of 17 (both widths; all six points) | HowToUse.jsx equal |
+| P8: every row's link laid inline | RED (GUIDE 6) | NOT RUN under the new guard (built, killed at the stop) | guidePage.css equal |
+| hover: the rule that keeps the line's ink taken out | RED (GUIDE 6) | NOT RUN under the new guard (built, killed at the stop) | guidePage.css equal |
+| B1-P6: two rows' addresses exchanged | held by arm 5 (`guideGrammar.test.jsx`), not by the browser | unchanged: arm 5 holds it; not re-run here | |
+
+Unplanted, the new guard on the tip's product: GREEN 17 of 17 (1.5 min), ONE run. THE TEN UNPLANTED RUNS: NOT RUN (the
+stop). The gates of the push hook: run by the push.
+
+### B2, THE HOVER, IN WORDS (no rule changed)
+
+What is true of the hover, as the second reader measured it: the row's line keeps its ink everywhere. With the pointer
+ON THE LABEL the row is exactly as on the lane before the cure (4945e44954; 0 px moved). With the pointer on the gap or
+on the line, the label now takes the hover ink (27,20,8) where before it did not (717 and 658 px of the row, Tiers and
+Living World). GUIDE 6's sentence above "as on the rebuilt page before the last fix" is true only with the pointer on the
+label. The owner's veto row stands and is TRUE against master (today's site, 813e14228b: no ink changes on hover
+anywhere on the row; its name 25593112d is the same markup and inks). No rule is changed for it: making the row look as
+on 4945e44954 for every place of the pointer is a change of the look, the owner's.
+
+FOR THE OWNER (in a person's words): on the Guide's Reference part, pointing at a "Look it up in the Compendium" row's
+NAME darkens the name exactly as on the rebuilt page before the last fix; pointing anywhere else on the row (between the
+name and its line, or on the line) now darkens the name too, where before it changed nothing. The line under the name
+never changes colour. Today's site changes no colour on pointing at all (the veto row). The browser test now clicks each
+row at its four corners, its middle and between the name and its line, on a desktop and on a phone.
+
+NOT MEASURED (the stop): whether the guard runs on the server CI uses for the e2e suite (the dev server, with one retry
+under CI) as it runs here; the hover at 390.
+
+## RESUME PLAN (SITE-PAGE GUIDE 8)
+
+1. Set up as above (npm ci; a scratch worktree; builds `--mode e2e`; `vite preview`; a scratch Playwright config with
+   the container's Chromium at `/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`, retries 0, no web server).
+2. Under the new guard: P8 (`display: inline` for `display: block` on `.sg .sg-roll.guide-links a`) and the hover plant
+   (the `.guide-after` ink rule removed), each built, restored, sha256 shown equal; expect RED.
+3. Ten unplanted runs of the guard on the tip's build: ten green expected.
+4. One line each, measured, nothing built: the guard under the dev server CI uses (`npm run dev`-style webServer of the
+   repository's config, one retry under CI); the hover at 390.
+5. Close `SITE-PAGE GUIDE 8 BUILT <sha>`.
+
+SITE-PAGE GUIDE STOP B1 (the guard BUILT, P4 and P5 red under it; P8, hover and the ten runs not run), B2 words written
