@@ -4575,3 +4575,114 @@ otherwise.
     dossier's own files.
   - 6. NOTHING ELSE MOVED. Every lane's tip stands as T-66 lists it (the Create lane read again at 8b28637c92). The
     line read at 06:51 UTC stands. The eight questions of item 32 are open; none was asked again.
+- **T-68 THE HAND-OVER, WHOLE, AT THE OWNER'S WORD: EVERYTHING PUSHED, SAVED AND RECORDED SO THAT A CHAIR ON ANOTHER
+  ACCOUNT CAN TAKE IT UP; EVERY LANE'S TIP AND THE OWED WORK IN ONE ORDERED LIST; NOTHING SEATED (written 21:17 UTC on
+  2026-12-09).**
+  - 1. THE WINDOW (17:50 to 21:17 UTC on 2026-12-09). The record's push 51 landed (e265b1ea51, 17:50:47 UTC). No seat
+    ran and none was created. THE OWNER'S TYPED MESSAGES, in order: "Do you approve of the redesign?"; then "I meant
+    the while website" (the whole website); "What is the identity?"; at about 21:00 UTC, "can you push and save and
+    record progress for everything so it can be taken up on a different account?"; and, while the chair worked on
+    that, "how handcrafted feel like does the site look as a whole?". THE FOUR QUESTIONS WERE ANSWERED IN CHAT as the
+    chair's opinions: no ruling, no figure signed, nothing built, no other product named. In short: the chair approves
+    the design of the whole site and would not approve releasing it in today's state, on three conditions (it is seen
+    whole on the joined tree; the dossier's look is swept; weight and smoothness are measured on the joined tree); the
+    identity is an office of record for places that do not exist; the site looks hand-made at its edges (the
+    paintings, the header, the seal, the paper's edge), typeset in its middle and assembled on today's dossier. On the
+    dossier's look alone the chair said yes, with page length and lookup speed to settle in the sweep (point 10). THE
+    REQUEST TO PUSH, SAVE AND RECORD IS THIS ENTRY: it is his word, typed in this chat, for this record's push.
+  - 2. WHAT WAS CHECKED SO THAT "EVERYTHING" IS TRUE, AND ITS LIMITS. (a) EVERY CHILD SESSION OF THIS CHAIR, 223 of
+    them, reads IDLE (the list read to its end between 21:04 and 21:07 UTC by a read-only helper of the chair's; the
+    chair then checked the helper's own log: 80 sessions read one by one, no call failed, the eightieth an earlier
+    chair's session that the list returned at its end). (b) Each of the 79 created on 2026-12-09 was read one by one:
+    77 report nothing unpushed; two carry no such field, the usage gauge (it has no repository work) and PAPER COST 2
+    (a measure seat that handed its units to its lane's STATE; PAPER COST 3 took the lane after it; the chair re-read
+    it itself at 21:08 UTC). NONE reports unpushed work. (c) The 144 seats of 2026-12-08 were read idle and their
+    unpushed flag was NOT read again today: each was read with nothing unpushed when its successor was seated or its
+    close was taken, by the chair's rule. (d) No scheduled task of the chair's is pending. (e) The session's own
+    checkout is master's tree at 813e14228b, clean, never committed in. (f) The record clone is clean. NOT PUSHED, BY
+    RULE 13: the private hand-over files; they are with the owner (point 11).
+  - 3. WHAT TRAVELS TO ANOTHER ACCOUNT AND WHAT DOES NOT. TRAVELS: every branch on origin, which is all the work: this
+    record; each lane with its STATE file; the fourth join; the release line; the seat briefs under `prompts/`; the
+    earlier chairs' folders. DOES NOT TRAVEL: this account's sessions (a seat of this account cannot be listed, read
+    or messaged from another; the owner can still open them himself); this account's memory notes (point 4 restates
+    them); the chair's scratch (its tools are in the private start file; every picture is made again from a lane); the
+    stop line (point 7). The pick-up file's top, "How to start", gained steps 5 to 8 for this.
+  - 4. WHAT THIS ACCOUNT'S MEMORY HELD, RESTATED (six facts; the owner's own words for each are in the private start
+    file). (i) A generated town or dossier is judged by coherence and plausibility in a setting-agnostic world, not by
+    story: generic hooks are by design, and "generic", "not interesting" or "not tied to the town's story" are not
+    defects; no work to make content story-driven is proposed unless he asks (2026-12-02). (ii) No hardening he did
+    not ask for: what goes beyond the finding being cured is named to him as an optional follow-up and not built
+    (2026-12-02). (iii) Nothing has shipped: no stored user data constrains a cure; this lifts compatibility caution
+    only (2026-12-08). (iv) The mail goes out through the owner's own mailbox, and no page and no pushed file says
+    more of it than that; the Privacy page names no mail service; open tracking is on; the Kickstarter line is tabled;
+    none of it is asked again (2026-12-08). (v) Anything of the map is tabled: it belongs to his program PLAT
+    (2026-12-02). (vi) Master's `docs/HANDOFF_CURRENT.md` is stale; the live record is this branch, the newest
+    `docs/chair/<date>/` folder, its PICK-UP-HERE.md first.
+  - 5. EVERY LANE'S TIP, READ BY NAME FROM THE REMOTE AT THE MINUTE OF WRITING, AND THE OWED WORK IN THE ORDER TO
+    SEAT. It gathers T-63 points 10 and 11 and the rows of T-65 to T-67; where they differ this is the later word.
+    NOTHING SEATS WITHOUT THE OWNER'S WORD (point 7). A predecessor of this account cannot be read from another:
+    there, seat fresh from the tip and the lane's STATE. IN ORDER: (1) `lane/site-page-create-2026-12-08` 8b28637c92:
+    SITE-PAGE CREATE N: the search's field held in view while a long fold scrolls (commit 3, the resume plan in the
+    lane's STATE, section SITE-PAGE CREATE M); then a group inside a fold opening on a match (the chair's pick, the
+    owner's to strike); then the last pictures; then a reader for the search (commits 1, 2a, 2b and 3). (2)
+    `lane/site-page-signin-2026-12-08` 14ce9f7cb0: SITE-PAGE SIGNIN 12, from STATE's resume plan: what remains of the
+    pop-up as the one container, its pictures, the recovery measure last. (3) `lane/site-ground-2026-12-08`
+    e324574a81: SITE-GROUND 14: first New password and Reset at a common desk height; the phone; the guards' branch
+    `lane/site-ground-guards-2026-12-09` e86fa533b3 merged by the ground's seat; the shapes' branch only when its
+    STATE says BUILT. (4) The Create lane again: the two panels (Available Services and Institutions, a panel a
+    commit), then section (f). (5) `lane/engine-cure-2026-12-06` d647ad6b2b: ENGINE-CURE 16, the base measure first;
+    then a reader. (6) `lane/figures-2026-12-05` c547dc94a8: FIGURES 16; then a reader. (7)
+    `lane/site-ground-shapes-2026-12-09` ddef5776d3: GROUND SHAPES 2; not merged until its STATE says BUILT. (8)
+    `lane/doors-cures-2026-12-08` 32e27953b2: DOORS 26. (9) `lane/site-page-compendium-2026-12-08` ba595b3e2b:
+    SITE-PAGE COMPENDIUM 11. (10) `lane/site-page-guide-2026-12-08` 6992d475b0: SITE-PAGE GUIDE 8 (tests and STATE
+    only). (11) `lane/paper-cost-2026-12-09` 1293fb17c7: unit 4; its change one is for the ground's seat to take. (12)
+    `lane/server-veil-2026-12-06` 5d7fe53dc2: a builder for the two finds of its own class, seated by pointer and by
+    guarantee from its reader's close on `lane/server-veil-check-2026-12-09` fdc4fba0f7; then a second reader for the
+    builders' plants; the lane does not join until both are done (the owner's to veto). (13) THE DOSSIER'S LOOK,
+    `lane/dossier-look-f2-2026-12-05` a4d91908b3 over its foundation `lane/dossier-look-2026-12-05` 38a5a6a413: a
+    reader FIRST AMONG THE READERS, then its pictures to the owner, then the sweep (T-67 point 5). (14) A reader for
+    the shared controls (`lane/shared-controls-2026-12-08` 73caa37fc9, BUILT; its second picture set to the owner).
+    WAITING, NOT SEATED: `lane/site-defects-e-2026-12-08` 202d9709b9 for the owner's A or B on the Surveyor's tab;
+    `lane/site-page-create-first-2026-12-08` f6b938f884, `lane/site-page-landing-2026-12-08` ce99304408,
+    `lane/site-page-pricing-2026-12-08` 8e7e6dc1f4 and `lane/site-page-gallery-2026-12-08` ebcc1c7f68 (BUILT, the
+    joiner's) for the ground's join; `lane/site-page-about-2026-12-08` 460a7560f8,
+    `lane/site-page-founders-2026-12-08` 84055aa23a and `lane/site-page-create-advanced-2026-12-08` 07522b034b as the
+    pick-up's table has them. LAST: the ground's ONE join into `lane/fourth-join-2026-12-06` cdd43784ba; READER CLOSE;
+    the joiner's list at the final tree for the owner's signing; the joined walk for his viewing. The release line
+    `lane/join-2026-11-14` is at f4d5d3e1f3 and is an ancestor of the fourth join; master is at 813e14228b.
+  - 6. THE OWNER. OPEN WITH HIM: the eight questions of the pick-up's item 32 (the eighth, the stop line, is point 7
+    on another account); none was asked again. HIS TO STRIKE: items 33 to 36, with T-66's six on the search. HIS WORD
+    AWAITED ON THE DOSSIER'S LOOK: T-67 point 4. NEVER ASKED AGAIN: the Kickstarter line; the mail; the maker's player
+    view. NEVER PITCHED AGAIN: the tan paper. NAMED TO HIM IN CHAT TODAY AS HIS TO ASK FOR, NOT BUILT AND NOT PROPOSED
+    AS WORK: the design source's emblem derived from a town's seed, used once at a dossier's head (the chair's
+    judgement of what would add most to a hand-made feel); short field lists set two or three across at a desk (for
+    the dossier's length); a timed lookup test before the sweep goes far.
+  - 7. THE STOP LINE AND ANOTHER ACCOUNT. The line of T-63 to T-66 was this account's weekly usage window, read at
+    06:51 UTC on 2026-12-09; the window resets on 2026-12-15 at 15:00 UTC. It is a fact about this account. On another
+    account it does not bind as a fact: whether a line binds there, and where, is the owner's to say, asked once by
+    that chair in its own terms. On this account nothing seats before the reset without his word.
+  - 8. THE FIRST HOUR OF A CHAIR ON ANOTHER ACCOUNT (the chair's advice, not a ruling). Read as the pick-up's top
+    says. Ask the owner for the private files and for the grants, in that chat, before any push or seat (rule 17).
+    Verify each tip of point 5 by name on the remote. Seat in point 5's order, one writer a branch. Before relying on
+    a pick-up of your own, set this one's owed work against it line by line (T-67 is what happens otherwise). Open
+    your own folder `docs/chair/<date>/eighteenth/` with its PICK-UP-HERE.md, as each chair has; its first entry
+    follows T-68.
+  - 9. THE CHAIR'S ERRORS OF THIS SITTING, SO THAT THEY ARE NOT INHERITED. The dossier's look was not carried into
+    this pick-up (T-67). T-67 point 3 and item 36 named 813e14228b the release line: it is master's tip. The release
+    line is `lane/join-2026-11-14` (f4d5d3e1f3); the look's two lanes are in neither master, nor the release line, nor
+    the fourth join (merge-base, read again at this writing). In chat the chair listed About as today's look though it
+    has its lane, and gave the look's body sizes from the plan and not from the samples: both corrected to the owner
+    aloud.
+  - 10. MEASURED BY THE CHAIR ON THE DOSSIER LOOK'S F3 SAMPLE PAGES (for the lane's reader: a reading, not a verdict;
+    rendered with the site's own fonts, without which the pages fall back to another face). Page height in px at 1440
+    and at 390: overview city 2601 and 3123, thorp 2077 and 2484; institutions city 11840 and 13073, thorp 1293 and
+    1393; people city (63 figures) 5801 and 7646, thorp 1047 and 1067; economics city 3984 and 5156, thorp 1808 and
+    1931. Text sizes at 1440: 12.5 (labels), 15 (detail), 16, 18 (the lead line), 27, 36; at 390: 12, 14, 16, 16.1,
+    21.2, 25.4. The labels sit under the site rebuild's floor of 14 for working text: named to the owner as his
+    decision, not as a defect. NO like-for-like figure exists for today's live tabs (the live app was not run). SENT
+    TO HIM, five pictures: today's live Overview (the record's picture of 2026-11-07) and the F3 samples of Overview,
+    Economics and People for a city at 1440 and Economics at 390, captioned as sample pages, not live tabs.
+  - 11. THE PRIVATE FILES, WITH THE OWNER (never pushed): this chair's long hand-over, parts 18a to 19n; a short start
+    file written today for a chair on another account, to be read first; the sixteenth chair's file (through its part
+    17w), which he already held. PUSHED WITH THIS ENTRY: `prompts/START-EIGHTEENTH-CHAIR.txt`, a first message he can
+    paste into a new session.

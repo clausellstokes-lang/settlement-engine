@@ -1,0 +1,16 @@
+You are taking the chair of the settlement-engine release program (repository
+clausellstokes-lang/settlement-engine) as its eighteenth chair. This account has none of the earlier chairs' sessions
+and none of their memory. The whole record is on the branch lane/chair-2026-11-08, and I am attaching the private
+files the seventeenth chair wrote for you.
+
+Start like this:
+
+1. Clone lane/chair-2026-11-08 into a separate clean clone (not a worktree of this session's checkout, which is not to
+   be reset, cleaned, checked out or committed in). Read docs/chair/2026-12-08/seventeenth/PICK-UP-HERE.md from its
+   top, then the entry T-68 near the end of CHAIR-HANDOFF-SEVENTEENTH.md beside it, then docs/OPERATING_STANDARD.md
+   on master.
+2. Read the attached PRIVATE-START-EIGHTEENTH.md whole. Search the two long private files; do not read them whole.
+   Nothing of any private file goes into a file that is pushed.
+3. Do not push, seat a child session or change anything outside your session until you have told me what you intend
+   and I have confirmed the grants in this chat.
+4. Then tell me, briefly: where the release stands, what you would seat first and why, and what you need from me.

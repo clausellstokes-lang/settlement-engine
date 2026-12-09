@@ -14,6 +14,16 @@ itself; the next chair rules on each step.
 3. A seat of another account cannot be reached. Each seat's work is on its branch with its STATE file. Seat fresh
    sessions from those tips.
 4. The grants: ask the owner to confirm them in the new chat (rule 17: a recorded approval is history, not a grant).
+5. A THIRD private file, short, was written on 2026-12-09 for a chair on another account
+   (`PRIVATE-START-EIGHTEENTH.md`): ask for it and read it before the two long ones. This chair's long file now runs
+   to its part 19n.
+6. This account's sessions, its memory notes, its scheduled tasks and the chair's scratch do not travel to another
+   account: T-68 point 3 says what does, and point 4 restates the six facts the memory held.
+7. The owed work in the order to seat, with every lane's tip read from the remote: T-68 point 5. It gathers T-63
+   points 10 and 11 and the rows of T-65 to T-67 below; where they differ, T-68 is the later word. The stop line of
+   T-63 to T-66 was this account's weekly usage window (T-68 point 7): on another account the owner says whether a
+   line binds.
+8. `prompts/START-EIGHTEENTH-CHAIR.txt` is a first message the owner can paste into a new session on another account.
 
 ## Where the release stands
 
@@ -379,6 +389,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | closed in T-66 | SITE-PAGE CREATE M (`BUILT 44ea5f708`, the owner's search: one field in place of the three boxes; pictures fa615e72b sent to the owner; the lane at 8b28637c92); SERVER-VEIL CHECK 1, the reader (fdc4fba0f7: stands as the lane's table scopes it; two finds outside it need a builder; the builders' plants not read) |
 | OWED AT THE LINE, ADDED BY T-67 (T-66's row stands; this was not carried from the sixteenth chair's pick-up) | THE DOSSIER'S LOOK: a reader on `lane/dossier-look-f2-2026-12-05` (a4d91908b3), seated first among the readers, to say tab by tab what is built, shown, ruled and not built, and whether the lane merges with the join; then the lane's pictures to the owner old beside new, under his veto; then THE SWEEP OF THE LOOK onto the product, page family by page family, each shown (the sixteenth chair's words), before the release's READER CLOSE; the foundation `lane/dossier-look-2026-12-05` (38a5a6a413) was marked safe to join by the sixteenth chair |
 | closed in T-67 | no seat (none ran); the owner's question on the site's design answered in chat |
+| THE HAND-OVER FOR ANOTHER ACCOUNT (T-68) | the whole state in one entry: T-68 point 5 lists every lane's tip and the owed work in the order to seat (it gathers T-63 points 10 and 11 and the rows of T-65 to T-67; where they differ it is the later word); point 4 restates what this account's memory held; point 7 says what the stop line is on another account; `prompts/START-EIGHTEENTH-CHAIR.txt` is a first message the owner can paste; three private files are with him |
+| closed in T-68 | no seat (none ran since the line was read); 223 child sessions read idle, none reporting unpushed work (the 79 of 2026-12-09 read one by one; the 144 of 2026-12-08 read idle only) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -820,6 +832,17 @@ the owner's deploy order.
    whether his approval of 2026-12-09 reaches the pieces he was shown on 2026-12-06; until he says, the lane's
    pictures go to him old beside new under his veto before any sweep is built. ASKED: nothing new; the eight of item
    32 stand.
+
+37. SINCE T-67 (T-68). HIS TYPED WORDS on 2026-12-09: "Do you approve of the redesign?", then "I meant the while
+   website"; "What is the identity?"; at about 21:00 UTC, "can you push and save and record progress for everything so
+   it can be taken up on a different account?"; then "how handcrafted feel like does the site look as a whole?".
+   ANSWERED IN CHAT, the chair's opinions, no ruling: the chair approves the design and would not approve a release in
+   today's state (three conditions: seen whole on the joined tree; the dossier's look swept; weight and smoothness
+   measured); the identity is an office of record for places that do not exist; the site looks hand-made at its edges,
+   typeset in its middle, assembled on today's dossier. DONE AT HIS WORD: this record made whole for a chair on
+   another account (T-68), with three private files and a first message given to him. SENT TO HIM: five pictures of
+   the dossier's look as sample pages (T-68 point 10). HIS TO SAY ON ANOTHER ACCOUNT: the grants, again (rule 17);
+   whether a stop line binds there. ASKED: nothing new; the eight of item 32 stand.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
