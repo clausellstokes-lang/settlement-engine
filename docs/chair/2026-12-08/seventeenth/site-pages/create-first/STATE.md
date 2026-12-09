@@ -1,4 +1,4 @@
-SITE-PAGE CREATE-FIRST STOP (4), the join (seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`)
+SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
 
 ## SITE-PAGE CREATE FIRST 4
 
@@ -160,6 +160,24 @@ choice, said in STATE (the Library is to be rebuilt and listed, and the arm woul
 guarantee those arms hold (the page clears the bar and the hang) keeps a proof on the washed first screen: name in
 STATE a browser case that reads, at 1440 and at one width between 640 and 1023, that the first thing of the page stands
 clear of the header's hang; if none holds it, add that one case to this lane's own e2e, red first by a plant.
+THE CHAIR'S THREE MORE RULINGS (01:19 UTC 2026-12-09, from the reader seat PAGE CHECK CREATE FIRST on 04ac31df2b;
+received after this seat's stop; NOT YET BUILT). ORDER: the arrowHeader re-cast above, then R2, R1, R3, then (4) to (6).
+R1. EVERY CONTROL THE REBUILT SCREEN SHOWS OR LOSES, THE SHELL'S INCLUDED, IS NAMED FOR THE OWNER'S VETO BESIDE THE
+FIGURE THAT BRINGS IT. The shell's "Scroll to bottom" button now shows at 1440 on nine states (the screen grew past
+the shell's rule, more than 400 px below the window). Re-take that row at this lane's tip: on which states it shows at
+1440 and at 390, today beside on paper, into "FOR THE OWNER, AT THE CLOSE". Build nothing for it.
+R2. A GUARANTEE OF THE REFUSAL WALKER (`tests/lint/refusalNoticeCoverage.walker.test.js`) TO PUT BACK, red first, in
+the walker (not the components): THE WALKER CONVICTS ON THE TIP EVERY FAULT OF ARMS 3 AND 6a THAT IT CONVICTS AT THE
+BASE. IT FINDS A HOOK CALLER BY THE MODULE IT IMPORTS, NOT BY ITS LOCAL NAME. 6a CREDITS THE HOOK'S COMPARISON ONLY TO
+THE REFUSAL THE HOOK RETURNS, AND JUDGES A COMPONENT'S OWN READS OF THE RECORD BY ITS OWN CODE. A GUARD-THE-GUARD
+PLANTS EACH FORM. Both plants red, taken out; the walker's count on the real tree unchanged (8 surfaces walked); old
+beside new in the reader's table. THE PLANTS' PARTICULARS ARE THE CHAIR'S, BY MESSAGE ONLY (not written here): a
+successor asks the chair for them.
+R3. THE RECORD: strike `observedShapeReaders` from the join's reds (green 47/47 at 5d8f21c642 and at the tip;
+`writerReach` red at both alike stays). The scroll reading (ii) at 1440: write the rule's own bound, not "under
+twice the worse reference". In the owner's table: the note of an interrupted save gains `role="note"` (what a screen
+reader now says). And, as THE BASE'S OWN, NOT BUILT: when the act's script cannot be fetched after the click, the fork
+prints no sentence (the chair carries it to the owner).
 THE ASK AS IT WAS (asked about 00:50 UTC): `tests/components/arrowHeader.test.jsx` arms (f) and (g) red on the
 tip (above, unit (2)). On a yes: in that file re-cast the two arms' route from `generate` to a view no lane lists
 (`settlements` is in viewGrounds' TODAY and listed by no lane: check `VIEW_GROUNDS` on the join first), with old
