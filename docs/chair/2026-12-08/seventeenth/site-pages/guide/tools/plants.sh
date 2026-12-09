@@ -29,3 +29,9 @@ plant $H "import { t } from '../copy/index.js';" "import { t } from '../copy/ind
 import PageHeader from './primitives/PageHeader.jsx';" tests/components/aboutSplit.test.jsx       # ruling 3 (no shared header)
 plant $H '        <h1>{header.title}</h1>' '        <h1>{header.title}</h1>
         <h1>x</h1>' tests/components/aboutSplit.test.jsx                                         # ruling 3 (one h1)
+# SITE-PAGE GUIDE 5 (finding G-1): the line moved back outside the link (as on the join 4945e4495): arm 5 must red.
+plant $H '      <a href={`/compendium?tab=${tab}`}>
+        <span>{label}</span>
+        <span className="guide-after">{desc}</span>
+      </a>' '      <a href={`/compendium?tab=${tab}`}>{label}</a>
+      <span className="guide-after">{desc}</span>' $G                                            # arm 5 (G-1)

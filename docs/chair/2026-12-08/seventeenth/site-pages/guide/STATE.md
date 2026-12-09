@@ -582,3 +582,40 @@ The seven files of (b), red alike on the join's tip by the same tests and counts
 
 None: the lane is built and closed. The joiner takes the lane at its tip; the shared lines (`WASH_NAMES`,
 `VIEW_GROUNDS`, `aboutSplit.test.jsx` pin 3) are already merged with the join at 741fe2e3c.
+
+# SITE-PAGE GUIDE 5 (successor seat, 2026-12-09 from 00:43 UTC)
+
+Base: `git rev-parse HEAD` after merging the join = 4945e44954647be866e0e7238b57006b961229eb (the lane at d9f1f9137
+was already on the join: `git merge --no-edit lane/fourth-join-2026-12-06` at 4945e4495 fast-forwarded the lane to it).
+The lane's only writer. The join never pushed.
+
+## G-1, THE REFERENCE'S EIGHT COMPENDIUM LINKS: BUILT (CONFIRMED)
+
+THE GUARANTEE, BEFORE (the join 4945e4495, word for word from the chair): each of the eight links is the label alone;
+the line stands outside it, not spoken with the link and not clickable.
+THE GUARANTEE, AFTER: EACH OF THE EIGHT LINKS IS SPOKEN AND TAKES A CLICK AS BEFORE THE REBUILD: THE LABEL WITH ITS
+LINE, THE WHOLE ROW ITS TARGET, THE SAME ADDRESS. THE ROW LOOKS AT REST AS IT LOOKS ON THE JOIN TODAY.
+
+The change, the Guide's own two files: `src/components/HowToUse.jsx` (CompendiumLink: the label and its line both
+inside the link, two spans, as 25593112d had them) and `src/styles/guidePage.css` (`.sg .sg-roll.guide-links`: the item
+loses its padding, the link takes it and is a block of the row's height (`min-height: inherit`, the phone's 44 px), no
+underline of its own; the label's span underlined as the grammar's links are: 1 px, offset 0.15em). No word.
+
+| reading | the join 4945e4495 | the tip | how |
+|---|---|---|---|
+| arm 5, `tests/components/guideGrammar.test.jsx` (each link's accessible name is label and line; href; the link the row's one child, its words the row's) | RED ("Unable to find ... name \"Tiers & RoutesSize tiers, trade routes, and what each unlocks.\"") | GREEN, 5 of 5 | vitest by name through gate-tail |
+| plant: the line moved back outside the link | | arm 5 red; file restored, sha256 equal | `tools/plants.sh`, its last row |
+| the browser: spoken as label and line (CDP's accessibility tree) | 0 of 8 at 1440 and 390 | 8 of 8 at both | `tools/rowTarget.mjs` |
+| the link's box equal to its row's box inside the row's hairlines | 0 of 8 | 8 of 8 at both | the same |
+| a click at the row's four corners (2 px in), its middle, the middle of its line lands on the link | 0 of 6 points on any row | 6 of 6 on every row, both widths | the same |
+| addresses | `/compendium?tab=` tiers, economy, power, arcane, living, stress, neighbour, institutions | the same | the same |
+| `/about/guide` at rest, proof tool, base beside tip | | 0 pixels changed at 1440 and at 390; text equal; words 2,412 and 2,412 | `proofPages.mjs` take --only guide, compare |
+
+No pixel moved, so nothing to say before the push. Hover (not at rest): the whole row now takes the link's hover ink,
+as the row did before the rebuild.
+
+Gates (T-2, this seat's container, 2026-12-09 00:49 to 00:58 UTC): `tools/gates.txt`'s 43 files and
+`guideGrammar`, each by name through gate-tail: 39 green, 5 red: `mutationCoverageManifest`, `proseNumerics`,
+`sourceCitationIntegrity.walker`, `sovereigntyLightingContract.walker`, `dossierProseManifest` (3). The same five run
+on the base worktree (4945e4495): the same tests red with the same counts, the failure bodies line for line equal (only
+report-only figures differ: a timing, a file count). The join's reds, not this lane's.

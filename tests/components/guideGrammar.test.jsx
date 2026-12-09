@@ -19,9 +19,16 @@
  *      answer the paragraph after it, nothing folded; the Guide's keys are the Account FAQ's copy keys in their
  *      order, and each question and answer is, to the character, what the Account page's FAQ prints for that key.
  *      Red on the base (the questions were the Account FAQ's folds, no h3), green at the tip.
+ *
+ *   5. THE REFERENCE'S EIGHT COMPENDIUM LINKS ARE EACH THE WHOLE ROW (finding G-1, the chair's guarantee): each is
+ *      spoken as its label and its line, takes a click anywhere on the row and keeps its address. Here: the link's
+ *      accessible name is the label then the line (as before the rebuild, 25593112d), its href `/compendium?tab=`
+ *      its key, and it is the row's only content (the item's one child, its words all the item's words). The row's
+ *      BOX as the link's box is a browser's reading: the lane's probe (STATE, SITE-PAGE GUIDE 5) measures it.
+ *      Red on the join 4945e4495 (the link was the label alone, the line beside it), green at the tip.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, render, within } from '@testing-library/react';
 
 const storeState = { auth: { tier: 'anon' } };
 vi.mock('../../src/store/index.js', () => {
@@ -106,5 +113,30 @@ describe('the Guide in the site grammar', () => {
     expect(faq.querySelectorAll('details, button[aria-expanded]').length, 'nothing folded').toBe(0);
     const got = [...faq.querySelectorAll('h3')].map((h) => [h.textContent, h.nextElementSibling?.tagName === 'P' ? h.nextElementSibling.textContent : null]);
     expect(got).toEqual(want);
+  });
+
+  test('arm 5: each of the Reference\'s eight Compendium links is the whole row, spoken as its label and its line', () => {
+    const { container } = render(<HowToUse />);
+    const want = [
+      ['tiers', 'Tiers & Routes', 'Size tiers, trade routes, and what each unlocks.'],
+      ['economy', 'Economy', 'Exports, imports, prosperity, and supply chains.'],
+      ['power', 'Powers', 'Government types, blocs of powers, and legitimacy.'],
+      ['arcane', 'Magic & Religion', 'Arcane institutions, deities, and faith systems.'],
+      ['living', 'Living World', 'The simulation verbs, dials, and how a region moves.'],
+      ['stress', 'Stress', 'Stressors, severity, and how compound conditions read.'],
+      ['neighbour', 'Neighbour System', 'Relationship types and their mechanical effects.'],
+      ['institutions', 'Institutions', 'The full institution catalog and what each provides.'],
+    ];
+    const ref = container.querySelector('#reference');
+    for (const [tab, label, line] of want) {
+      const link = within(ref).getByRole('link', { name: `${label}${line}` });
+      expect(link.getAttribute('href'), label).toBe(`/compendium?tab=${tab}`);
+      const row = link.parentElement;
+      expect(row.tagName, `${label}: the link's row`).toBe('LI');
+      expect(row.children.length, `${label}: the link is the row's one child`).toBe(1);
+      expect(row.textContent, `${label}: the row's words are the link's`).toBe(link.textContent);
+      expect(link.firstElementChild?.textContent, `${label}: the label first`).toBe(label);
+    }
+    expect(ref.querySelectorAll('a[href^="/compendium?tab="]').length, 'eight, no more').toBe(8);
   });
 });

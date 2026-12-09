@@ -356,11 +356,14 @@ const COMPENDIUM_TABS = [
 ];
 
 function CompendiumLink({ tab, label, desc }) {
-  // One row of the grammar's ruled list (device 12): the link, then its line, in one run of text as before.
+  // One row of the grammar's ruled list (device 12): the row IS the link (finding G-1, as before the rebuild):
+  // spoken as the label then its line, a click anywhere on the row follows it; the label underlined, the line plain.
   return (
     <li>
-      <a href={`/compendium?tab=${tab}`}>{label}</a>
-      <span className="guide-after">{desc}</span>
+      <a href={`/compendium?tab=${tab}`}>
+        <span>{label}</span>
+        <span className="guide-after">{desc}</span>
+      </a>
     </li>
   );
 }

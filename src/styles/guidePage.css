@@ -61,5 +61,10 @@
 .sg .guide-block { margin: 0 0 var(--space-7); }
 .sg .sg-plate.guide-block { margin: 0 0 var(--space-7); }   /* the Living world's diagram: the plate's own margin is 0 */
 .sg .sg-roll.guide-links { max-width: var(--sg-read); }
-.sg .sg-roll.guide-links li { display: block; }   /* the link and its line in one run of text, as before */
+.sg .sg-roll.guide-links li { display: block; padding: 0; }   /* the link and its line in one run of text, as before */
+.sg .sg-roll.guide-links a, .sg .sg-roll.guide-links a:visited {   /* the row is the link (G-1): its box the row's, the name underlined, its line plain */
+  display: block; min-height: inherit; padding: var(--space-2) 0;
+  text-decoration: none;
+}
+.sg .sg-roll.guide-links a > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 .sg .guide-after { margin-left: var(--space-2); }
