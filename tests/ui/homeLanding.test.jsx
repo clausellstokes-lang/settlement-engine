@@ -713,20 +713,37 @@ describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the ph
 });
 
 describe('HomeLanding: a heading\'s sentences each start their own line (site-page landing step 7, 2026-12-08)', () => {
-  test('desk: the Forge, Realm and closing headings break once, after the first sentence, and read as their keys', async () => {
+  // RE-CAST (SITE-PAGE LANDING 7, 2026-12-09): the closing heading is no longer here. The owner's
+  // veto put the closing stop back to today's drawing, its heading with it (the arm below).
+  test('desk: the Forge and Realm headings break once, after the first sentence, and read as their keys', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    for (const [id, key] of [['sf-forge-title', landing.forge.h2], ['sf-realm-title', landing.realm.h2], ['sf-closer-title', landing.closer.h2]]) {
+    for (const [id, key] of [['sf-forge-title', landing.forge.h2], ['sf-realm-title', landing.realm.h2]]) {
       const h2 = container.querySelector(`#${id}`);
       expect(h2.textContent, id).toBe(key);
-      const parts = id === 'sf-closer-title' ? h2.querySelectorAll('br') : h2.querySelectorAll(':scope > span');
-      expect(parts, id).toHaveLength(id === 'sf-closer-title' ? 1 : 2);
+      expect(h2.querySelectorAll(':scope > span'), id).toHaveLength(2);
       const first = h2.firstChild.textContent;
       expect(first, id).toMatch(/[.!?] $/);
       expect(key.startsWith(first), id).toBe(true);
     }
     expect(container.querySelector('#sf-voice-title br')).toBeNull();
     expect(container.querySelector('#sf-commons-title br')).toBeNull();
+  });
+});
+
+describe("HomeLanding: the closing heading is today's (the owner's veto of 2026-12-09; SITE-PAGE LANDING 7)", () => {
+  test('desk: one text node, the copy key\'s, no line break, no sentence block, and the base\'s style without the balance', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const h2 = container.querySelector('#sf-closer-title');
+    expect(h2.querySelector('br')).toBeNull();
+    expect(h2.children).toHaveLength(0);
+    expect(h2.childNodes).toHaveLength(1);
+    expect(h2.firstChild.nodeType).toBe(3);
+    expect(h2.textContent).toBe(landing.closer.h2);
+    // The base 6fbd84e61's style, and nothing more: no text-wrap of step 7.
+    expect(h2.getAttribute('style')).not.toMatch(/text-wrap/);
+    expect([h2.style.fontSize, h2.style.fontWeight, h2.style.lineHeight]).toEqual(['44px', '600', '1.15']);
   });
 });
 

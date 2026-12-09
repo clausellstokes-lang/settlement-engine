@@ -1420,3 +1420,32 @@ AT 1440: 35 elements on the base, 36 on the starting tip (the one more step 7's 
 | the section | 718.1 tall | 786.3 tall | the sum (heading 50.6, the rest the floor) |
 
 The names "Wanderer", "Cartographer", "Surveyor" keep their size and width and move only with their card. Nothing else differs. A ROW FOR THE CHAIR (a doubt, not built): the prompt names three floored texts (the pill, the badges, the cards' body); the measure finds two more, the gold action (13 to 14 px) and "Full pricing" (12 to 14 px), both step 6's floor (LANDING 3, "nothing under 14 px at a desk") and so inside the guarantee's words "a text that was under 14 px now stands at 14 px". Unit C puts all five back in its scratch tree so that its picture can come out equal.
+
+### B. THE HEADING (built; red first; one file of the product: `src/components/home/LandingBelowFold.jsx`)
+
+THE CHANGE: the closer's h2 renders `{tl('closer.h2')}` (one text node) with the base's style (`margin`, `fontFamily: serif_`, `fontSize: isMobile ? FS['32'] : FS['44']`, `fontWeight: 600`, `lineHeight: 1.15`, `color: PARCH`), the base 6fbd84e61's lines to the character; `...BALANCED` and `sentenceLines(...)` gone from it (ruling (a)). The comment over `sentenceLines` says the closer is not set that way. The Forge's and the Realm's headings keep `sentenceLines(..., true)` and `BALANCED`, untouched. No word changed.
+
+THE ARM (new, `tests/ui/homeLanding.test.jsx`, describe "HomeLanding: the closing heading is today's (the owner's veto of 2026-12-09; SITE-PAGE LANDING 7)"): the closer's heading holds no `<br>`, no child element (no sentence block), exactly one child node and that a text node, its text the copy key's (`landing.closer.h2`), its style attribute without `text-wrap`, its size, weight and line height the base's (44 px, 600, 1.15).
+
+| Arm | Starting tip e4a6fc22d | This tree | Plant (red), restored |
+|---|---|---|---|
+| the closing heading is today's (new) | RED (`expected <br></br> to be null`) | green | `...BALANCED` put back on the closer's h2 alone: RED (`expected 'margin: 0px 0px 12px; font-family: "C…' not to match /text-wrap/`); restored by `cp`, `cmp` equal, sha256 566690876fb9ea08 before and after |
+| step 7's describe, RE-CAST (old beside new in the reader's table) | green | green | (a narrowing: the closer's case moved to the arm above) |
+
+GATES BY NAME (32 files: every test that names `LandingBelowFold`, `HomeLanding`, `copy/landing` or `sf-closer-title`; `contrast`, `rawButtonBaseline`, `phoneChromeFloor.census`; the recipe's step 7 `viewGrounds`, `pageBackgrounds`, `washOutlines`, `washWrapper`, `siteGrammarSheet`; `doorSites.walker`; `deepCraftKillList`), each tree through `sh scripts/gate-tail.sh npx vitest run`: the starting tip 474 of 513 passed, this tree 475 of 514 (the one more the new arm); the same 4 reds on both and none this seat's: `docCounts` "ARCHITECTURE.md states the real migration count", `phoneChromeFloor.census` "the walk is live" and "each surface matches its registry row" (the final tree's, item 6 of the prompt), `sovereigntyLightingContract.walker` "THE CENSUS IS AN ASSERTION". The kill list green on both (the change adds or removes no radius, shadow, rgba literal or tinted callout). eslint on the changed files: clean.
+
+AFTER (the measure again, unit A's tools, on the build of this tree): see C, which proves it by taking away.
+
+### C. THE PROOF BY TAKING AWAY (CONFIRMED: 0 differing pixels)
+
+A SCRATCH TREE (`/home/user/scratchC`, never committed or pushed): this tree with the closer's floored texts put back to the base's sizes and nothing else: the pill `dark ? FS.xs : FS['14']` (the four stops before keep 14), the badges `FS.xs`, the cards' body `FS.md`, and the two more the measure found (row A): the gold action without its `fontSize: FS['14']` (the Button's own `lg` size, the base's) and "Full pricing" `fontSize: FS.sm` at the closer alone (`capsLink` serves other stops). Built (`npm run build -- --mode e2e`), served (4183).
+
+THE PICTURE: `tools/closerShot.mjs` (new): an element picture of `#closer` from each build under one set of conditions: reduced motion, UTC, dsf 1, 1440 by 900, signed out, off-host refused, the page walked by real screens, every fixed or sticky element outside the section that crosses it hidden (on both: the corner button at 1380,733, 44 by 44; the header does not cross it), and THE SECTION SET AT ONE PLACE: its top margin set so its top stands at document y 9,000 in both builds and the screen scrolled to the foot (8,939 on both). Compared by `tools/pixDiff.py` (any channel).
+
+| Comparison (1440) | Size | Differing pixels |
+|---|---|---|
+| base 6fbd84e61 beside the scratch tree, the section at its own place on each page (base y 8,235.047, scratch 8,404.891) | 1440 by 719 both | 781,227 over the whole section, the largest channel difference 232, most 1 to 4 (sampled: (54,41,18) beside (55,41,19)) |
+| the same, the section moved by its fraction of a pixel onto a whole pixel | 1440 by 719 both | 287,300, the whole section |
+| THE SAME, THE SECTION SET AT DOCUMENT Y 9,000 IN BOTH | 1440 by 719 both | 0 |
+
+0 differing pixels: with the five floored texts at the base's sizes, the closing stop is the base's drawing to the pixel, its boxes and paint with it; nothing but the floor differs. What the first two rows were: the painting (`cover`, centred, `background-attachment: scroll`) and the type raster where the section lies on the page, down to a fraction of a pixel, and the four rebuilt stops above it place it 169.84 px lower on the tip; not the closer's drawing. This is also the cause LANDING 6's unit 4(b) could not isolate (its 649,032 pixels, the section at a different place on each page); ruling (d): not chased, and not needed now. At 390: no closing stop on either build (A).

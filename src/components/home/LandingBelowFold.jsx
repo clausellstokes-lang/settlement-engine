@@ -89,8 +89,9 @@ const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, paddin
 // starts its own line, and a sentence that wraps is balanced, so no word stands alone on a
 // last line. Typesetting only: the first part keeps its trailing space, so the heading's text
 // is the copy key's to the character (site-page landing step 7, 2026-12-08). `blocks`: each
-// sentence its own balanced block (a sentence that wraps); without it, one line break (the
-// closer, whose sentences each fit a line, keeps its text nodes for the tests that find it).
+// sentence its own balanced block (a sentence that wraps); without it, one line break. The
+// closing heading is not set this way: the owner's veto of 2026-12-09 gave the closing stop
+// back today's drawing (6fbd84e61), its heading one text node with the base's style.
 const BALANCED = { textWrap: 'balance' };
 const SENTENCE = { display: 'block', textWrap: 'balance' };
 function sentenceLines(text, blocks = false) {
@@ -713,8 +714,8 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
         <div style={{ maxWidth: 880, margin: `${SP.xxl * 2}px auto 0`, textAlign: 'center' }}>
           <h2 id="sf-closer-title" style={{
             margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['32'] : FS['44'],
-            fontWeight: 600, lineHeight: 1.15, color: PARCH, ...BALANCED,
-          }}>{sentenceLines(tl('closer.h2'))}</h2>
+            fontWeight: 600, lineHeight: 1.15, color: PARCH,
+          }}>{tl('closer.h2')}</h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" style={{ fontSize: FS['14'] }} onClick={() => onNavigate('generate')}>{tl('closer.cta')}</Button>
           </div>
