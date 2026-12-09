@@ -807,3 +807,59 @@ the Pricing page, its sheet, its copy, the ladder's display strings and pins); t
 gates, the base's alone: INFERRED a timing difference, UNVERIFIED (not re-taken). Pricing's printed words: the report's
 `pricing@1440` and `pricing@390` sections, kept whole for the reader seat; NOT checked line by line against the veto
 tables (waves 1 to 5) by this seat.
+
+## (2) THE SCROLL: THE CHAIR'S THIRD SITTING (the chair's message of 2026-12-08 23:39Z), 2026-12-09 00:03:15Z to 00:16:53Z by `date -u`
+
+Asked: the tip's /pricing beside /terms and /about/guide as they stand in the tree (pages already accepted), ten runs, turn
+about, 1440 and 390; for each page its height in screens, reading (iii) on the middle run, and place 0 of each pass after the
+first (the jump from the foot to the top): in how many runs it drops, and its time. A first attempt was cut at 17 of 60 runs by
+a container restart (`scroll3-cut.log`, not read); the sitting was taken again whole. All three pages from the tip build.
+Heights from the frames a pass (30 px a frame plus one viewport; 1440 x 900, 390 x 844), within 30 px.
+
+| Width | Page | Height (screens) | Start dropped, runs 1 to 10 (of 12) | (iii) middle run | Jump frame dropped (of 20 jumps) | Its time, least to most (ms) |
+|---|---|---|---|---|---|---|
+| 1440 | /pricing | 5.90 (148 frames a pass) | 5 5 4 4 5 5 5 5 5 3 | 5 | 20, in 10 runs of 10 | 45.5 46.7 48.4 55.9 56.0 57.8 57.8 58.0 58.0 58.1 58.4 64.1 64.2 70.3 71.8 73.8 74.2 78.7 78.7 80.1 |
+| 1440 | /terms | 5.07 (123) | 1 0 1 2 2 2 2 2 1 1 | 1 / 2 (median 1.5) | 2, in 2 runs | 27.3 31.8 |
+| 1440 | /about/guide | 5.37 (132) | 2 2 0 1 1 1 1 3 1 1 | 1 | 0 | |
+| 390 | /pricing | 7.26 (177) | 2 3 4 3 2 2 3 3 1 4 | 3 | 7, in 7 runs | 25.2 26.3 27.8 31.2 32.0 40.0 73.0 |
+| 390 | /terms | 7.01 (170) | 0 1 1 1 0 0 0 0 0 0 | 0 | 1, in 1 run | 25.4 |
+| 390 | /about/guide | 12.16 (315) | 1 0 1 1 0 0 1 0 0 0 | 0 | 0 | |
+
+THE CHAIR'S CASE (2): THE ACCEPTED LONG PAGES DO NOT PAY AT THE JUMP AS THE TIP DOES (tip middle 5 against the worse of the two,
+2, at 1440; 3 against 0 at 390; /about/guide at 390 is twice the tip's length and drops no jump frame). Something at the top of
+the rebuilt page costs more than a long page's top does. THE CLOSE STAYS HELD; THE CHAIR RULES. Nothing was changed.
+
+THE TRACE OF THE JUMP'S FRAME (`tools/jumpTrace.mjs`: throttle 4, scrolled to the foot, traced across `scrollTo(0,0)`; the
+second requestAnimationFrame after the jump is the jump's frame; one trace a line, so single readings):
+
+| Page, 1440 | Jump frame (ms) | RasterTask (count, ms) | Paint (count, ms) | Largest paints |
+|---|---|---|---|---|
+| tip /pricing | 99.3 / 82.9 / 82.2 (three traces) | 138, 292.8 / 138, 223.4 | 50, 98.5 / 50, 53.4 | the whole-document layer (1440 x 4900) 4.2 to 6.1 ms, `main` 4.2 to 5.4 ms, each frame |
+| /terms | 44.2 | 70, 131.3 | about 1 ms each (document 1.06) | |
+| base /pricing (`e014024de`) | 32.4 | 94, 58.3 | 50, 67.6 | |
+| tip, PLANT `.sf-btn{animation:none}` | 82.2 | 96, 229.4 | 11, 4.8 | |
+| tip, PLANT `table.pr-plans{visibility:hidden}` | 82.8 | 83, 218.1 | 50, 63.9 | |
+| tip, PLANT `.page-wash{background-image:none}` | 82.8 | 108, 211.9 | 50, 65.7 | |
+
+WHAT IT NAMES, AND WHAT IT DOES NOT: (1) Pricing runs four infinite `sf-goldShimmer` animations (Subscribe and the three pack
+buttons; `tools/animations.mjs`); /terms none; the base seven. They repaint the document layer every frame (50 paints in the
+window). BUT PAUSED, the paints fall to 11 and the jump's frame stays at 82 ms: THE SHIMMER IS NOT THE JUMP'S COST. (2) The
+cost is RASTER: about 220 to 290 ms of raster tasks in the window on the tip against 58 on the base and 131 on /terms. (3) Not
+the plan table (hidden: unchanged) and not the wash's gradient (removed: unchanged). THE LAYER THAT RASTERS IS NOT YET NAMED.
+
+## RESUME PLAN (SITE-PAGE PRICING 7 starts here; this seat stopped at its context line)
+
+STATE is whole to here. Units (1) pictures `75394d218` DONE; (2) (d) the proofs DONE but the scroll, whose reading (iii) is a
+finding (the chair's case (2)): THE CLOSE IS HELD UNTIL THE CHAIR RULES; (3) (e) the measures DONE (+6.8%, +7.9%).
+1. FIRST read the chair's ruling on the scroll (it may come to the successor's prompt). If asked to name the layer further: the
+   tip build is `proofPages.mjs build --tree <tree> --work <dir>` (about 3 minutes); serve it by `tools/serve.mjs <work>/e2e
+   4181`; `PLANT='<css>' node tools/jumpTrace.mjs http://127.0.0.1:4181 /pricing 1440`. Candidates not yet planted: the
+   painting layer (`.parchment-bg.page-painted` and its pictures), the sheet's own shadow or filter, the scroll buttons and
+   anything sticky or fixed, the page's other sections hidden in turn (halving). CHANGE NOTHING of the page.
+2. (f) THE CLOSE, only when the chair releases it: as SITE-PAGE PRICING 5's resume plan item 3 and this seat's prompt say (the
+   join merged at the sha its tip then has, read by ancestry of a named sha; the recipe's step 9; the gates again; the three
+   reds re-run and said; the pictures removed in a commit of their own; the veto table whole, wave 5 with row 26's line; the
+   reader's table whole, rows 1 to 26; close `SITE-PAGE PRICING BUILT <sha>`). NEVER PUSH THE JOIN.
+3. For the reader seat: the re-cast pins and the ladder's cell first (rows 20 to 26; ruling (B)'s census above).
+
+SITE-PAGE PRICING STOP <(f), the close: held by the scroll's reading (iii), the chair's case (2); the layer not yet named>
