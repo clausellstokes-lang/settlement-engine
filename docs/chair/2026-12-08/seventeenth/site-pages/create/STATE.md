@@ -681,3 +681,121 @@ there to say `settlement` alone keeps today's ground. In `tests/config/viewGroun
 this lane's `LISTED_FORMS` and its listed and flow arms, that lane's `generate:null` row as it re-casts it.
 
 SITE-PAGE CREATE BASIC BUILT d78240b2d4; ADVANCED HELD (scroll (i))
+
+## SITE-PAGE CREATE F (Advanced at a desk onto the sheet; 2026-12-09 from 00:42 UTC)
+Started on `git rev-parse HEAD` = 31da96c5181169691b9a7d06806b43fa8c19d96e (the lane's tip, fast-forwarded; tree clean).
+THE CHAIR'S CORRECTION, RECORDED (rule 18): ruling 2 to E said the tip dropped 7 starts on Basic at 390 over ten runs;
+E's own list (1,0,0,0,1,1,2,0,1,2) sums to 8, against the base's 5. The ruling stands: the means differ by 0.3 a run
+with a standard error of 0.34.
+
+### UNIT 1 (a), THE CONTROLS OF ADVANCED AT A DESK: MEASURED (the before of the proof; nothing built)
+THE CAPTURE IS BASIC'S OWN, EXTENDED, NOT A SECOND WAY: B's `nameOf`, `census` and `choose` moved unchanged from
+`tests/components/createBasicCensus.test.jsx` into `tests/helpers/createCensus.js`; the Basic test imports them (its 9
+arms green, its expectation untouched). The Advanced reading adds, with `{ advanced: true }` only: controls that are
+buttons by role (`div[role=button]`: the service and goods cards) or focusable by a tabindex, and each control's
+`aria-expanded`, `aria-checked`, tabindex, a range's ends and `aria-valuetext`, and "inside a disabled fieldset".
+NEW: `tests/components/createAdvancedCensus.test.jsx` + `createAdvancedCensus.expected.json` (taken through this code
+on 31da96c5; Advanced at a desk there equals the base, by D's `advancedDesk.base.json` arm).
+
+THE TABLE (premium; free is the same less one row, the "Campaign / region" select, which Place in Region draws for a
+paid account alone). Order = document order = the order of focus (no control carries a tabindex but 0: the census
+holds every tabindex, and the only ones are `0` on the role-buttons).
+| rows | part | kind | spoken names (states) |
+|---|---|---|---|
+| 1-3 | mode line | button x3 | "Create, change mode"; "Basic" (pressed false); "Advanced" (pressed true) |
+| 4-22 | Character | button x19 | "✓ Random" (pressed true); the 17 archetypes by name, Balanced to Safe Province Capital (pressed false); "Custom" |
+| 23-27 | Character, the sliders | input:range x5 | Economy, Military, Magic, Religion, Criminal (5 to 95, value 50, valuetext "<name> priority: ...") |
+| 28-43 | Foundations | input:text, 7 help marks, 8 selects | "Settlement Name (optional)" (limit 25); "Help: Size" ... "Help: Magic in the World?" (expanded false); Size (8 choices), Trade Route (7), Terrain (8), Cultural tradition (13), Generated themes (4), Age (3), Regional Threat (4), Magic in the World (2, "○ No. Historical mode" second) |
+| 44 | Fine-tune | button | "▸Fine-tune: resources and stressOptional" (expanded false); opened: 35 buttons (Random, 33 resources, the stresses' chips) |
+| 45 | the constraints' band | button | "Clear all" (disabled until a constraint is set) |
+| 46-48 | the three constraint sections | button x3 | "▸InstitutionsForce or forbid", "▸Available ServicesGuarantee or forbid", "▸Trade DynamicsExports & imports" (expanded false); opened: Institutions 20 (search, Reset/Exclude All/Force All, Expand/Collapse All, the filters All/Forced (0)/Excluded (0), 12 categories "<name>N allowed▼"); Services 274 (search, tools, filters, 265 institutions' "services, expand" rows and their cards); Trade 11 (search, tools, filters, Export Goods, Import Goods) |
+| 49 | Place in Region | select | "Campaign / region..." (its name is its label's whole text, the note included: today's, kept) |
+| 50 | the foot | button | "Forge a draft" (the one gold action) |
+Totals: as drawn 49 free / 50 paid; every section open 389 / 390 (kinds paid: button 372, input:range 5, input:text 4,
+select 9). Green at 31da96c5: the two census arms (with Basic's 9: 11 passed, 2 skipped, 5.8 s). PLANT, CONFIRMED: the
+label "Institutions" made "Institutionz" in LayeredConfigurationPanel.jsx: both census arms red (2 failed, 2
+skipped); restored by the same edit reversed, sha256 a3a8f5420d73e75f before = after.
+WALKERS for the new test file (by name, 2026-12-09 01:23 UTC): `negativeAssertionAnchor.walker.test.js` green;
+`sovereigntyLightingContract.walker.test.js` red on its estate count only, 4186 against the banked 3996 (the join's,
+as E recorded at 4178; +1 of the 4186 is `createAdvancedCensus.test.jsx`). Lint on the four changed files: clean.
+
+THE FORGE'S REQUEST FOR EVERY CHOICE (`requests` in the helper): on the opened form, for each control in order, one act
+(a button or role-button pressed; every choice of a select; a range at 5 and at 95; a text field typed), and the
+request after it: the config AND the four toggle bags the forge reads (`store/settlementGenerateAction.js` reads
+`institutionToggles`, `categoryToggles`, `goodsToggles`, `servicesToggles` beside `config`), as the keys that differ.
+Each row inside a constraint section is opened in its turn and its revealed controls acted on. The store is put back
+after each act; where an act leaves the form's own state otherwise (a search typed, a filter pressed) the form is
+drawn afresh. The mode line, the help marks and links are left out (their acts reach no request; their rows stand in
+the census). 1034 acts free, 1035 paid (874 inside opened rows); 952 / 953 change the request; "Forge a draft" calls
+the forge once. Keys reached: settType, customName, culture, terrainOverride, tradeRouteAccess, contentProfile,
+contentBoundaries, settlementAgeMode, monsterThreat, magicExists, the five priorities, nearbyResources(Random),
+selectedStresses(Random), targetCampaignId (paid), and the four bags. DETERMINISTIC: two takes of the paid tier,
+separate processes, equal row for row. About 5 minutes a tier, so its two arms run by name when asked:
+`CREATE_ADVANCED_REQUESTS=1 sh scripts/gate-tail.sh npx vitest run tests/components/createAdvancedCensus.test.jsx`
+(skipped otherwise). RUN AT 31da96c5 (2026-12-09 01:22 to 01:33 UTC): 4 passed (4), 623 s, exit 0.
+
+### UNIT 1 (b), WHAT IS RASTERED EACH FRAME, ADVANCED AT 1440, TIP BESIDE BASE: TRACED
+Tool: `tools/traceLayers.mjs` (NEW; scrollPasses.mjs's serve and open copied unchanged; one pass, 30 px a frame, the
+processor slowed four times; CDP LayerTree for the layers and their owners; RasterTask's `tileData.layerId` for whose
+raster). Builds by `proofPages.mjs build`: base 934b5fc4d into `pb`, tip 31da96c5 into `pt`. Records:
+`proofs/trace-advanced-1440.jsonl` (two runs a side, turn about), `proofs/trace-advanced-1440-plant.jsonl`. Taken while
+a test ran beside it (load about 2): absolute ms are inflated on both sides alike; read the shares and the owners.
+| | base run 1 / 2 | tip run 1 / 2 |
+|---|---|---|
+| frames of the pass | 50 / 50 | 62 / 62 |
+| raster ms (tasks) | 974 (2163) / 1006 (2112) | 2266 (2358) / 2226 (2310) |
+| layers drawing content | 18 | 20 |
+| #document (1440 x 2354 base, 2728 tip) | 860 ms, 88% / 926, 92% | 1503 ms, 66% / 1401, 63% |
+| `main#main-content::before`, 1453 x 2563, will-change: transform (the wash's PAPER, src/styles/siteWash.css:53-67) | (absent) | 643 ms, 28% (91 tasks) / 707, 32% |
+| `main#main-content` 1440 x 2566 (a layer of its own on the tip) | (absent) | not among the six layers with the most raster |
+| the leaf `div.oc-m-unfold` (animation) | 1200 x 1724, 1% | 944 x 1786, 1% |
+THE PLANT, to see whether the cards drive it: on the tip, every background and border inside Advanced's sections and
+bands made transparent (`--css`): raster 2236 / 2310 ms, #document 1421 / 1444, the paper 710 / 741: UNCHANGED.
+THE READING (CONFIRMED by the plant): THE TRACE DOES NOT AGREE WITH THE INFERENCE. Today's cards over the paper are not
+what the tip rasters more: removing their fills and edges moves nothing. The added raster is (1) THE PAPER ITSELF, a
+new composited layer the size of the page (will-change: transform, masked), about 30 percent of the pass, and (2) the
+document layer, about 60 to 75 percent more ms on a similar count of tasks over a page 16 percent taller (the wash's
+ground painted under everything). Both are the ground lane's, not the form's. INFERRED, not measured: rebuilding
+Advanced's sections onto the sheet will not by itself bring reading (i) under 1.25 x its base, because its reference
+is a page with no wash; Basic passes (i) because its reference (/terms, /pricing) stands on the same wash. THE CRUX
+FOR THE CHAIR: the bar this seat inherits measures the ground's cost, not the form's.
+
+### FOR THE CHAIR (a ruling asked before unit 2's arms can close the lane's joining)
+Reading (i) on Advanced at 1440 against its own base measures the paper's layer, which no rebuild of the form removes.
+Either the reference for Advanced at 1440 becomes a page on the same wash (as Basic's is: /terms and /pricing), or the
+paper's layer is the ground seats' to make cheaper (will-change on a page-tall masked layer). Unit 2 is not blocked
+by this: the build is layout; the scroll proof is unit 4's.
+
+### RESUME PLAN (for a successor, from this section alone; supersedes D's point 2 and E's point 2)
+0. `npm ci`. The before of the proof is `tests/components/createAdvancedCensus.expected.json` (census folded and
+   opened, free and paid; the request for every choice). Run the census arms by name (seconds), the request arms with
+   `CREATE_ADVANCED_REQUESTS=1` (about 11 minutes both tiers; run it in the background).
+1. UNIT 2, THE BUILD, a section a commit, each arm red first (no card, band, corner, shadow, text under 14 px; the
+   section's census rows equal to unit 1's but where ruling (2) names them). The parts and where they draw today:
+   (a) Character, advanced: `src/components/generate/CharacterPresetCard.jsx` lines 191-287 (PARCHMENT card, FS.xs
+   explainer, uppercase group labels, chips `variant gold` when on, "✓ Random"/"✓ <name>"/"✓ Custom"): take the
+   `!advanced` branch's markup (cr-section, h2, sg-help-line, cr-group, `crChipStyle(on)` from crChip.js) and add
+   Random, Custom and PrioritySliders (the sample's extra.css E: `.cr-sliders`, `.cr-slider`). Ruling (2): the three
+   ticks off, the chosen one dark and heavier. Census rows 4 and 22 (and an archetype's when chosen) change name and
+   text: re-record those rows only, old beside new.
+   (b) Foundations' band (LayeredConfigurationPanel.jsx, the `advancedOnDesktop` branch): use the sheet branch for
+   both (`<ConfigurationPanel showFineTune={advancedOnDesktop} sheet />`); "○ No. Historical mode" loses its ring
+   there (ConfigurationPanel.jsx:510 already prints the sheet's word). Fine-tune is wrapped `cr-wide` already; its
+   insides (ConfigurationPanel.jsx:88-260: the resources' PARCHMENT box line 176, FS.xs lines, gold stress chips
+   line 104, dashed chips lines 202-240) need the sheet's chips and help lines.
+   (c) Disclosure (src/components/primitives/Disclosure.jsx) is shared site-wide: give it an opt-in prop (default
+   byte-identical; the proof tool shows every other page equal) that drops its CARD/CARD_HDR fills and border for the
+   sample's extra.css D (a hairline top rule, the hint at the right in ink-secondary, 14 px). Keep it a button with
+   aria-expanded and aria-controls (the census holds kind and states: NOT a native details).
+   (d) The constraints' band (LayeredConfigurationPanel.jsx "constraints-band"): a cr-section with the grammar's h2
+   "Institutions, services and trade", the help line "force or forbid specifics", Clear all beside; the three
+   DeepSections without the -1 overlap; their hint lines (FS.xs) as sg-help-line.
+   (e) Inside the three panels (InstitutionalGrid.jsx 525 lines, ServicesTogglePanel.jsx 238, TradeDynamicsPanel.jsx
+   225): rows, cards and tools; the largest part. Measure their text under 14 px and their fills first.
+   (f) PlaceInRegionCard.jsx (145) and WizardCloseout.jsx: cards to sections; "Forge a draft" stays the one gold action;
+   Place in Region's locked purchase button (gold variant, free tier) is a second gold: a row for the owner.
+   The kill list's ceilings: lower each with its commit, never raise. `createFormFrame.advancedDesk.base.json` and its
+   two desk arms are replaced by arms holding the built form (old beside new in the reader's table).
+2. Units 3 to 5 as the chair's prompt to F lists them. THE SCROLL PROOF: read the FOR THE CHAIR note above first.
+
+SITE-PAGE CREATE STOP (F, unit 2): unit 1 measured and pushed; this seat's context would not carry the build.

@@ -27,6 +27,8 @@ vi.mock('../../src/lib/analytics.js', () => ({
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import EXPECTED from './createBasicCensus.expected.json';
+// The capture (nameOf, census, choose) is the one shared with the Advanced census (SITE-PAGE CREATE F moved it, unchanged).
+import { nameOf, census, choose } from '../helpers/createCensus.js';
 
 const INITIAL = useStore.getState();
 
@@ -40,54 +42,6 @@ function seat({ tier }) {
     wizardMode: 'basic',
     auth: { ...INITIAL.auth, tier, role: 'user', user: { id: 'u1' } },
   }, true);
-}
-
-/** The spoken name of a control, as assistive technology is handed it here (aria-label, a label, its text). */
-function nameOf(el) {
-  const aria = el.getAttribute('aria-label');
-  if (aria) return aria;
-  const by = el.getAttribute('aria-labelledby');
-  if (by) return by.split(/\s+/).map((id) => document.getElementById(id)?.textContent.trim() || '').join(' ');
-  if (el.id) {
-    const lab = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
-    if (lab) return lab.textContent.replace(/\s+/g, ' ').trim();
-  }
-  const wrap = el.closest('label');
-  if (wrap) return wrap.textContent.replace(/\s+/g, ' ').trim();
-  if (el.tagName === 'BUTTON') return el.textContent.replace(/\s+/g, ' ').trim();
-  return '';
-}
-
-/** Every control of the form, top to bottom. */
-function census(root) {
-  return [...root.querySelectorAll('button, input, select, textarea, a[href]')].map((el) => {
-    const row = { kind: el.tagName === 'INPUT' ? `input:${el.type}` : el.tagName.toLowerCase(), name: nameOf(el) };
-    if (el.tagName === 'BUTTON') {
-      row.text = el.textContent.replace(/\s+/g, ' ').trim();
-      if (el.hasAttribute('aria-pressed')) row.pressed = el.getAttribute('aria-pressed');
-    }
-    if (el.tagName === 'SELECT') {
-      row.options = [...el.options].map((o) => o.textContent.trim());
-      row.value = el.options[el.selectedIndex]?.textContent.trim();
-    }
-    if (el.tagName === 'INPUT') {
-      if (el.type === 'checkbox') row.checked = el.checked;
-      else row.value = el.value;
-      if (el.placeholder) row.placeholder = el.placeholder;
-      if (el.maxLength > 0) row.maxLength = el.maxLength;
-    }
-    if (el.disabled) row.disabled = true;
-    return row;
-  });
-}
-
-/** Choose, in the one select that offers it, the choice that prints `text` (a field's name may move; its choices may not). */
-function choose(root, text) {
-  const bare = (o) => o.textContent.replace(/^[○●✓]\s*/, '').trim();
-  const sels = [...root.querySelectorAll('select')].filter((s) => [...s.options].some((o) => bare(o) === text));
-  expect(sels.length, `exactly one select offers "${text}"`).toBe(1);
-  const opt = [...sels[0].options].find((o) => bare(o) === text);
-  fireEvent.change(sels[0], { target: { value: opt.value } });
 }
 
 /** Unfold the three custom choices: Size Custom, Generated themes Custom boundaries, Age Custom years. */
