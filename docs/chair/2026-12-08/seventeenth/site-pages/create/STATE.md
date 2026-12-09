@@ -1073,5 +1073,15 @@ grids) is still today's: section (e).
    (e) The three panels (InstitutionalGrid 525, ServicesTogglePanel 238, TradeDynamicsPanel 225 lines): measure first;
    they hold 874 of the census's acts (its rows open each in turn): the census and the request arms are the guard.
    (f) PlaceInRegionCard.jsx and WizardCloseout.jsx: the locked purchase control's act, words and gold stay exactly.
+   Pictures: `pictures-h-b/` (after (b), 66f25c320) and `pictures-h-close/` (after (d), 84b44cc85), with G's
+   `pictures-g/`, to be removed in a commit of their own before the lane's close.
 1. The phone census walk falls a little with every section (2000 at the base; 1983 after (d)): listed for the owner,
    never re-recorded.
+
+### THE CLOSE OF H (2026-12-09 about 03:27 UTC)
+Built: (b) 4d7f22d48, (c) 2c9d2fd59, (d) 2417030d4; pictures 66f25c320 (after (b)) and 84b44cc85 (at the close). Each
+arm red first and green after, as each section says; the census moved only on ruling (2)'s Magic row (6 lines, at (b));
+the request arms equal after (b) and after (d). This seat's context would not carry section (e) whole (three panels of
+988 lines holding 874 of the census's acts), so it stops at the section's boundary.
+
+SITE-PAGE CREATE H BUILT 2417030d4 (sections b to d)
