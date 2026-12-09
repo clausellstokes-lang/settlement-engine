@@ -34,7 +34,10 @@
  * ── KNOWN EDGES (accepted, stated) ─────────────────────────────────────────────
  *   - CSS-declared fixed layers are not walked (src/index.css and src/styles/*.css).
  *     Today the only bottom-anchored one is the Surveyor door's MOBILE sheet
- *     (.sf-door-panel--sheet, bottom: 0), where the inset is 0px anyway.
+ *     (.sf-door-panel--sheet, src/styles/surveyorChat.css), which stands on the fixed
+ *     bottom bar (`bottom: var(--sf-bottom-nav-h, 0px)`, P41) and lifts its content
+ *     over a keyboard by padding, the greater of the bar and the keyboard, never their
+ *     sum (P41b); the footer's inset is 0px on a phone anyway.
  *   - A `bottom` supplied only through a spread is invisible; that is what OPAQUE
  *     freezes, and the one entry is the unused Toast primitive.
  *   - A non-literal position that can evaluate to 'fixed' is asserted absent.

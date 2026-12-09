@@ -620,4 +620,58 @@ test.describe('phone layout: the Surveyor chat\'s send control takes its own tap
     const typed = await read();
     expect(typed.hits, 'with text typed, another control takes a tap on the send glyph').toEqual(OWN);
   });
+
+  /**
+   * P41b (site defects F, 2026-12-09): WITH THE KEYBOARD UP THE SHEET STANDS ON THE
+   * KEYBOARD'S EDGE, NOT THE BAR'S HEIGHT ABOVE IT. The shell writes the keyboard's lift
+   * as the inline `--sf-door-kbd-inset` on the sheet (SurveyorTextIntentShell.jsx, from
+   * visualViewport) and the sheet rule spends it as padding; P41 stood the sheet's box on
+   * the bar, and the bar lies under a keyboard, so the two added: measured at e96f83bc6,
+   * the grown log's composer row stood 62 px above a simulated keyboard where it stood 17
+   * at P41's parent. A headless browser draws no keyboard, so the lift is set here exactly
+   * as the shell sets it; the keyboard's upper edge is then `innerHeight - lift`.
+   */
+  test('P41b: with a keyboard lift the grown log stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p41b', email: 'staff-p41b@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).click();
+    const box = page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' });
+    await box.fill('Who rules here?');
+    await page.locator('.sf-door-chat-composer button[aria-label="Send"]').click();
+    await expect(page.locator('.sf-door-panel--chat.sf-door-panel--sheet')).toBeVisible();
+
+    const at = (lift) => page.evaluate(({ lift, attr }) => {
+      const sheet = document.querySelector('.sf-door-panel--chat.sf-door-panel--sheet');
+      sheet.style.setProperty('--sf-door-kbd-inset', `${lift}px`);
+      const foot = sheet.querySelector('.sf-door-chat-composer').getBoundingClientRect().bottom;
+      const bar = document.querySelector(`[${attr}]`);
+      return { foot, barTop: bar ? bar.getBoundingClientRect().top : null, kbdTop: window.innerHeight - lift };
+    }, { lift, attr: BOTTOM_NAV_ATTR });
+
+    const rest = await at(0);
+    expect(rest.barTop, `the bottom bar carries no ${BOTTOM_NAV_ATTR} hook: there is no bar for the lift to add to, so the case means nothing`).not.toBeNull();
+    expect(rest.foot, 'P41: with no keyboard the composer row stands on the bar, never under it').toBeLessThanOrEqual(rest.barTop);
+    const standOff = rest.barTop - rest.foot;
+    const short = await at(30);
+    expect(short.foot, 'a lift shorter than the bar leaves the row on the bar').toBe(rest.foot);
+    for (const lift of [150, 300]) {
+      const kbd = await at(lift);
+      expect(kbd.kbdTop - kbd.foot, `at a ${lift}px keyboard the row stands as far above the keyboard as it stands above the bar with none (${standOff}px); the bar's height must not be added`).toBe(standOff);
+    }
+    await at(0);
+  });
 });

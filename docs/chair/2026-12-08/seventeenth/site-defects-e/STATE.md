@@ -101,3 +101,36 @@ STOPS: none holds for the grown log. The lift is the product's; the tip's distan
 THE CURE TO BUILD: the sheet rule's `padding-bottom` becomes `calc(16px + max(0px, var(--sf-door-kbd-inset, 0px) - var(--sf-bottom-nav-h, 0px)))`, so the content's foot stands `16px + max(bar, lift)` above the layout viewport's foot: the greater, not the sum. The box keeps `bottom: var(--sf-bottom-nav-h, 0px)`.
 
 STATE: P41b MEASURED, cure next.
+
+## P41b, THE CURE (built, 2026-12-09)
+
+- afb0af66d: the measure above (pushed before any cure).
+- THE CURE COMMIT (this section's commit), by explicit paths: `src/styles/surveyorChat.css` (the phone sheet's `padding-bottom` becomes `calc(16px + max(0px, var(--sf-door-kbd-inset, 0px) - var(--sf-bottom-nav-h, 0px)))`, with a four-line comment; nothing else in the rule moves), `e2e/phone-horizontal-overflow.spec.js` (one case beside P41, in P41's describe), `tests/lint/bottomAnchoredChrome.walker.test.js` (its doc comment only: the sheet no longer described as `bottom: 0`; no expectation changes; the walker's 71-test file set reads green as before).
+
+RE-MEASURE ON A BUILD OF THE CURED TREE (the same script, lifts set as the shell sets them), the grown log, gap from the composer row's foot to the keyboard's edge:
+
+| tree | 390x844, lifts 0 / 150 / 300 | 360x640, lifts 0 / 150 / 300 |
+|---|---|---|
+| base 36da4bddd | 17 (under the bar) / 17 / 17 | 17 (under the bar) / 17 / 17 |
+| tip before the cure | 62 (17 over the bar) / 62 / 62 | 62 / 62 / 62 |
+| cured | 62 (17 over the bar) / 17 / 17 | 62 / 17 / 17 |
+
+So with a keyboard the log stands where it stood before P41, and with none it stands on the bar (P41 holds). The first-open composer reads as at the tip at every lift (padding 8px, the lift never reaches it): unchanged by this cure and left to the chair.
+
+WHAT MOVED, FOR THE OWNER'S VETO: on a phone only, with the keyboard up and the chat grown into its log, the log's composer row comes DOWN by the bar's height, 45 px (plus the safe-area inset on a device that has one), from 62 px above the keyboard's edge to 17, as it stood before P41. With a keyboard shorter than the bar (under 45 px) nothing moves. With no keyboard nothing moves. The sheet's box, the first-open composer, the desktop and the bar do not move. No word, no control, no order changes.
+
+RED FIRST, `phone layout: the Surveyor chat's send control takes its own tap at 390px > P41b: with a keyboard lift the grown log stands on the keyboard's edge (the greater of bar and lift, not their sum)`, run by name under the scratch config (`-g "P41"`, project chromium, through `sh scripts/gate-tail.sh`): before the cure RED (a 30 px lift moved the row from 782 to 752: "a lift shorter than the bar leaves the row on the bar"); after the cure GREEN, with P41 green beside it (2 passed). Plant P41b-1 (the padding's max given 12 px too much: `... - var(--sf-bottom-nav-h, 0px) + 12px`): RED, "at a 150px keyboard ... Expected 17, Received 29"; taken out, the file byte-identical to the cure (cmp).
+The scratch config (outside the tree, in the scratchpad) imports `playwright.config.js` unchanged and adds only the container's Chromium path, an absolute testDir and the webServer cwd.
+
+GATES (T-2), each through `sh scripts/gate-tail.sh`: `npx vitest run tests/components/surveyorProposalCard.test.jsx tests/components/surveyorDoor.test.jsx tests/lint/bottomAnchoredChrome.walker.test.js`: 3 files, 71 tests, green (as at P41). `eslint` on the spec and the walker file: clean. No test file added: the anchor and sovereignty walkers are not owed.
+
+COUNTS THAT MOVED: none. Nothing re-recorded, no ceiling raised.
+
+TESTS ADDED OR EDITED ON THIS LANE BY SITE-DEFECTS F, WITH THEIR GUARANTEES:
+
+| test | file | guarantee |
+|---|---|---|
+| P41b: with a keyboard lift the grown log stands on the keyboard's edge (the greater of bar and lift, not their sum) | `e2e/phone-horizontal-overflow.spec.js` (added) | at 390x844, with no lift the log's composer row stands on the bar (P41); a lift shorter than the bar does not move it; at lifts of 150 and 300 px it stands as far above the keyboard's edge as it stands above the bar with none |
+| the walker's doc comment | `tests/lint/bottomAnchoredChrome.walker.test.js` (comment only) | none changed: the comment now says what the tree does |
+
+STATE: P41b BUILT; P42 next.

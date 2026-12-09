@@ -67,7 +67,11 @@
    desktop rule at equal specificity, so it wins when the component adds the class.
    It stands ON the fixed bottom bar, never under it (P41, 2026-12-08: at `bottom: 0`
    the bar, z 100, took a tap on the send glyph). --sf-bottom-nav-h is the bar's own
-   height plus the safe-area inset, written by ArrowHeader.jsx; 0px where no bar shows. */
+   height plus the safe-area inset, written by ArrowHeader.jsx; 0px where no bar shows.
+   The keyboard's lift (--sf-door-kbd-inset, the shell's visualViewport reading) is
+   padding, and only what of it the bar does not already clear: the bar lies under a
+   keyboard, so the content stands 16px over the GREATER of bar and keyboard, never
+   their sum (P41b, 2026-12-09: the sum stood the log 45 px above the keyboard). */
 .sf-door-panel.sf-door-panel--sheet {
   left: 0;
   right: 0;
@@ -77,7 +81,7 @@
   width: 100%;
   max-width: 100%;
   max-height: 82vh;
-  padding-bottom: calc(16px + var(--sf-door-kbd-inset, 0px));
+  padding-bottom: calc(16px + max(0px, var(--sf-door-kbd-inset, 0px) - var(--sf-bottom-nav-h, 0px)));
 }
 
 /* X-22 FIRST OPEN: the one composer at the door, nothing else in the frame. It keeps
