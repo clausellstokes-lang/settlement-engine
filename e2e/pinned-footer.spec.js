@@ -744,3 +744,64 @@ test('on a washed page every fixed layer is painted against the shell and the ot
       .toEqual(Object.fromEntries(shown.map((d) => [d.cell, d.unwashed])));
   }
 });
+
+// PROOF (a), AS THE CHAIR RE-CAST IT (2026-12-08 23:39 UTC): "AN AUTHORED POSITION ON A DIRECT CHILD OF `main` ON A
+// WASHED PAGE NEVER LOSES TO THE WASH IN SILENCE." The wash positions every direct child of <main> `relative` at
+// (1,1,1) (siteWash.css, THE PAINT ORDER); a page's own rule that gave such a child another position would lose to it
+// unseen. So on every washed page reachable by its address (each whole view in VIEW_GROUNDS at its path in ROUTES),
+// for each direct child of <main>: no rule of any stylesheet but the wash's own that matches the child declares a
+// position other than relative or static (rules under @media, @supports and the like read whatever the width). An
+// inline position is allowed: it wins. A part that must stick or float goes INSIDE the page's wrapper, never on it.
+function washedRoutes() {
+  const cfg = readFileSync(new URL('../src/config/pageBackgrounds.js', import.meta.url), 'utf8');
+  const block = cfg.slice(cfg.indexOf('export const VIEW_GROUNDS'));
+  const body = block.slice(0, block.indexOf('\n});'));
+  const routes = readFileSync(new URL('../src/lib/routes.js', import.meta.url), 'utf8');
+  return [...body.matchAll(/^ {2}'?([\w-]+)'?:\s*Object\.freeze\(\{\s*(wash|pages)/gm)]
+    .map((m) => ({ view: m[1], byPage: m[2] === 'pages', path: (new RegExp(`view:\\s*'${m[1]}',\\s*path:\\s*'([^']+)'`).exec(routes) || [])[1] }));
+}
+
+test('on a washed page no direct child of main is given a position by a stylesheet the wash would override', async ({ page }) => {
+  await freshPage(page);
+  const views = washedRoutes();
+  const reachable = views.filter((v) => !v.byPage && v.path);
+  expect(reachable.length, 'presence control: VIEW_GROUNDS lists washed pages with an address').toBeGreaterThan(0);
+  for (const { view, path } of reachable) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await settleChrome(page, { pinned: false });
+    expect(await page.locator('.page-wash main#main-content').count(), `presence control: ${path} stands on the wash`).toBe(1);
+    const read = await page.evaluate(() => {
+      const main = document.querySelector('main#main-content');
+      const isWash = (s) => /siteWash/.test((s.href || '') + ' ' + (s.ownerNode?.getAttribute?.('data-vite-dev-id') || ''));
+      const rules = [];
+      const walk = (list, sheet) => {
+        for (const r of list) {
+          if (r.cssRules && !r.selectorText) walk(r.cssRules, sheet);
+          else if (r.selectorText && r.style) rules.push({ r, sheet });
+        }
+      };
+      let sheets = 0; let washSheets = 0;
+      for (const s of document.styleSheets) {
+        let list; try { list = s.cssRules; } catch { continue; }
+        sheets++; if (isWash(s)) { washSheets++; continue; }
+        walk(list, s);
+      }
+      const found = [];
+      const children = [...main.children];
+      for (const el of children) {
+        const label = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].join('.') : '');
+        for (const { r, sheet } of rules) {
+          const pos = r.style.getPropertyValue('position');
+          if (!pos || pos === 'relative' || pos === 'static') continue;
+          let hit = false; try { hit = el.matches(r.selectorText); } catch { /* a pseudo-element selector matches no element */ }
+          if (hit) found.push(`${label}: ${r.selectorText} { position: ${pos} } (${sheet.href || sheet.ownerNode?.getAttribute?.('data-vite-dev-id') || 'inline <style>'})`);
+        }
+      }
+      return { sheets, washSheets, rules: rules.length, children: children.length, found };
+    });
+    expect(read.washSheets, `presence control: ${path} carries the wash's sheet`).toBeGreaterThan(0);
+    expect(read.rules, `presence control: ${path}'s other stylesheets are read`).toBeGreaterThan(50);
+    expect(read.children, `presence control: ${path}'s main has a child`).toBeGreaterThan(0);
+    expect(read.found, `${path} (${view}): an authored position on a direct child of main would lose to the wash`).toEqual([]);
+  }
+});

@@ -365,7 +365,12 @@ with it if it teaches a step. Commands from the repository's root. A page behind
    `<main>` and the page's wrapper NO stacking context (no `isolation`, no `z-index` on a positioned `<main>` or
    wrapper, no `transform`, `filter`, `opacity` below 1, `will-change`, `contain: paint` or the like on either), and
    author NO z-index on a direct child of `<main>` (each would put a fixed layer inside it under the shell again, or
-   wake a z-index the cure's `position: relative` would make live). A page lane runs NO proof of the cure itself. THE
+   wake a z-index the cure's `position: relative` would make live). A part of the page that must stick or float
+   (`position: sticky`, `absolute`, `fixed`) goes INSIDE the page's wrapper (the direct child of `<main>`, e.g.
+   `div.sg`), NEVER ON IT: the wash sets every direct child of `<main>` `relative` at (1,1,1), and the e2e case "on a
+   washed page no direct child of main is given a position by a stylesheet the wash would override" reds on a
+   stylesheet rule that gives the wrapper another position (an inline position wins and is allowed). A page lane runs
+   NO proof of the cure itself. THE
    PROOF IS RUN ONCE ON THE JOIN, after the lane is joined, by whoever joins it, in one command from the join's tree:
    `node docs/chair/2026-12-08/seventeenth/site-ground/tools/mainChildren.mjs --out <file.md>` (base: the join's HEAD
    less the cure's hunk of siteWash.css, ffe61c76e; tip: the join's tree; both built; every page VIEW_GROUNDS lists, at
@@ -1091,6 +1096,7 @@ run on this seat's tree (6d9a8461b and on; by name):
 | tests/lint/presumedThings.widened.register.json (read by presumedThings.walker.test.js) | edited twice | green |
 | (those four together: 4 files, 55 passed) | | |
 | e2e/pinned-footer.spec.js, case 'on a washed page every fixed layer is painted against the shell and the other layers as on a page without the wash' (THE ARM) | added (SITE-GROUND 6, ffe61c76e) | GREEN at the tip, RED uncured (line 744) |
+| e2e/pinned-footer.spec.js, case 'on a washed page no direct child of main is given a position by a stylesheet the wash would override' (PROOF (a), re-cast) | added (SITE-GROUND 7) | GREEN at the tip; the plant `.sg { position: sticky }` RED, naming page, child and rule |
 | e2e/pinned-footer.spec.js, case 'the generation reveal covers the in-flow phone footer; the desktop band shows over it like the header' (THE NAMED CASE) | not edited by this lane (its helper re-pointed by JOIN-REDS 4, 057d844dc, through the join) | GREEN at the tip, RED uncured (line 657) |
 
 THE GUARANTEE, BEFORE (the tree before the cure, e4fe25002, as the defect read): on a washed page `<main>` is a stacking
@@ -1100,9 +1106,9 @@ THE GUARANTEE, AFTER, word for word (T-50): "ON A WASHED PAGE, EVERY FIXED LAYER
 mounted, IS PAINTED OVER AND UNDER THE SHELL'S PARTS AND EVERY OTHER LAYER EXACTLY AS ON A PAGE WITHOUT THE WASH. AND
 EVERY WASHED PAGE IS, AFTER THE CURE, EQUAL TO THE PIXEL TO ITSELF BEFORE IT, at rest." HELD BY: the paint order table
 (0 differing cells at 1440, 390 a third down, 390 at the end), the arm, the named case, the pixel proof (150
-page-widths, 0 differ), proofs (b) and (c) (NAMED 0 on the 7 washed pages). NOT YET HELD: proof (a) (an authored
-position on a direct child of `<main>` is overridden by the cure's (1,1,1) rule; no washed page has one today), STOP
-for the chair's ruling; and the scroll finding on /terms 390 (iii).
+page-widths, 0 differ), proofs (b) and (c) (NAMED 0 on the 7 washed pages), and proof (a) as the chair re-cast it
+(the case below: no authored position on a direct child of `<main>` loses to the wash in silence). NOT YET HELD: the
+scroll finding on /terms 390 (iii).
 THE PLANTS AND THEIR REDS: `isolation: isolate` back on the washed `<main>`: the named case (scratch copy) RED, the arm
 RED (SITE-GROUND 6). `isolation: isolate` on the wrapper: the arm RED, 22 cells at 1440 (SITE-GROUND 6). The cure's
 hunk reversed on the merged tree: the named case RED (line 657), the arm RED (line 744) (SITE-GROUND 7). The cure's
@@ -1116,17 +1122,37 @@ The First Hundred, About, Roadmap, Guide), as it does on every other page of the
 links showed through it. Nothing else moves: the pixel proof compared every page of the list at 1440 and 390, 150
 page-widths, and 0 differ. Two things are the chair's to rule before this lane closes: the form of the rule that lets
 a page's own authored position win (proof (a)), and one dropped frame at the start of a scroll pass on /terms on a
-phone (unit 4's finding).
+phone (unit 4's finding). [Amended after the chair's ruling of 23:39 UTC: proof (a) is ruled and built; only
+the scroll finding is left for the chair.]
+
+### UNIT 2 AFTER THE CHAIR'S RULING (sent 2026-12-08 23:39 UTC, read by this seat at 00:23 UTC): PROOF (a) RE-CAST, BUILT
+
+THE RULING, in substance: NEITHER FORM. The law stands and the rule stays as it is, at (1,1,1) (form (1) ties to
+source order; form (2) would be the product's first cascade layer, and a browser that does not know the at-rule drops
+the block, so the children of `main` lose their position and the content falls under the paper). PROOF (a) RE-CAST,
+replacing the earlier wording: "AN AUTHORED POSITION ON A DIRECT CHILD OF `main` ON A WASHED PAGE NEVER LOSES TO THE
+WASH IN SILENCE." The rule does not change, so the pixel proof and the paint order table are not re-taken.
+(i) THE CASE, beside the arm in `e2e/pinned-footer.spec.js`: 'on a washed page no direct child of main is given a
+position by a stylesheet the wash would override'. On every washed page reachable by its address (each whole view of
+VIEW_GROUNDS at its ROUTES path, read from the source text: the 7 pages), for each direct child of `<main>`: every
+rule of every stylesheet but the wash's own (rules under @media and other grouping rules read whatever the width)
+that matches the child must not declare a position other than relative or static; inline positions are allowed.
+Presence controls: the page is on the wash, the wash's sheet is there, more than 50 other rules are read, `<main>` has
+a child. GREEN at the tip (with the named case and the arm: 3 passed). PLANT: `.sg { position: sticky; }` appended to
+`src/styles/siteGrammar.css` (the class on each washed page's wrapper): RED, "/terms (terms): an authored position on a
+direct child of main would lose to the wash", received `div.sg: .sg { position: sticky } (.../src/styles/
+siteGrammar.css)`; restored byte for byte (`cmp` equal, the file not in `git status`). WASHED PAGES THE CASE CANNOT
+REACH BY ADDRESS: none today (VIEW_GROUNDS lists no view by page; `generate`'s pages would need the flow's state, and
+none is listed).
+(ii) ITEM 10 now says where such a part goes: inside the page's wrapper, never on it.
+(iii) FROM THE TABLE OF (b): no child's authored position is lost today: 0 of 7 (each washed page's one direct child
+of `<main>`, `div.sg`, computes `static` at the base, at 1440 and at 390: 0 of 14 page-widths).
 
 ### SITE-GROUND 7: CLOSE
 
-`SITE-GROUND 7 STOP <unit 2: proof (a), the law admits no :where( lead (the chair's ruling, two forms offered, (2)
-@layer recommended); unit 4: the /terms 390 (iii) finding (ten-run sitting recorded)>`. Built and pushed: unit 1
-d8f40ec99 (the join 5d8f21c642 merged as 6d9a8461b), units 2 and 3 f2b4f26ff, unit 4 91eaaf4df, unit 5 this commit.
-A SUCCESSOR, on the chair's ruling of (a): write the rule in the ruled form in siteWash.css; the arm (a direct child of
-`<main>` whose own class says `position: sticky` computes `sticky` on a washed page) in e2e/pinned-footer.spec.js, RED
-on the rule as it stands, GREEN on the new; then the pixel proof (rebuild-guard/tools/proofPages.mjs, every page at
-1440 and 390, 0 differ), the paint order table (0 differing cells), `mainChildren.mjs --revert ffe61c76e,<the new
-commit>` (NAMED 0), and the scroll proof again on /terms and /about/guide at both widths. HOW THIS SEAT RAN THINGS: as
+`SITE-GROUND 7 STOP <unit 4: the /terms 390 (iii) finding (ten-run sitting recorded)>`; proof (a) is built on the
+chair's re-cast (above). Built and pushed: unit 1 d8f40ec99 (the join 5d8f21c642 merged as 6d9a8461b), units 2 and 3
+f2b4f26ff, unit 4 91eaaf4df, unit 5 be3635f35, proof (a) re-cast this commit. A SUCCESSOR waits on the chair's word on
+the /terms 390 finding (accepted, or a cure to find). HOW THIS SEAT RAN THINGS: as
 SITE-GROUND 6's note (npm ci; the Playwright browser links in a scratch folder); the scroll sitting served the two
 dist folders with a 12-line static server in the scratchpad (mainChildren.mjs's own `serve` does the same).
