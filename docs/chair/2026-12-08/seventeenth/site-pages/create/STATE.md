@@ -1103,3 +1103,59 @@ FOR THE OWNER: the three wordings old beside new (his veto): visible text (none)
 "Generation mode" > "Designer mode"; the crumb's name "Create, change mode" > "Back to Create". Pictures of the form's
 top at 1440 AND at 390 with the new words, pushed with the next pictures (`tools/shootAdvanced.mjs` takes 1440 only:
 widen its width list, or a sibling tool, for 390 and Basic).
+
+## SITE-PAGE CREATE I (unit 1 "Designer mode" on the form, then sections (e) and (f), a section a commit; 2026-12-09 from 03:55 UTC)
+Started on `git rev-parse HEAD` = b4c1f2b854219a6c382dea7ce43544feafe421c3 (the local branch stood at 0ff5b9aa5,
+behind origin; fast-forwarded to the expected tip; tree clean; `npm ci` in the fresh container).
+
+### THE PLAN, UNIT BY UNIT
+1. "Designer mode" on the form (the chair's added unit, H's last section, whole): BUILT (this commit).
+2. Section (e), the three panels inside the folds: NEXT.
+3. Section (f), Place in Region and the closeout ("Your settings"): after (e).
+
+### UNIT 1, "DESIGNER MODE" ON THE FORM: BUILT (this commit)
+`src/components/generate/ChangeModeBar.jsx` (both forms draw it): between the crumb "Create" and its dot and the two
+modes, a `span` with the visible words "Designer mode" (plain text in the mode line's own voice, Nunito 14 px, ink-body;
+not a control: no role, no tabindex, no handler); the group of the two modes is named by it (`aria-labelledby`, the id
+from React's `useId`) where it carried `aria-label="Generation mode"`; the crumb's `aria-label` "Create, change mode"
+became "Back to Create", its visible word "Create" and its act `onChangeMode(null)` kept. Nothing else: the two modes
+keep their names (Basic, Advanced), `aria-pressed`, order and acts (a mode calls onChangeMode(id) only when it changes).
+`createForms.css`: one comment line (the mode line's description), no rule.
+THE ARM (`createFormFrame.test.jsx`, the frame's four arms: basic and advanced, desk and phone): the crumb found by the
+name "Back to Create" with its text "Create", no element named "Create, change mode"; the group has no `aria-label` and
+its `aria-labelledby` names an element whose text is "Designer mode", which is no control and no control's child, a
+child of the mode line; the line's children read "Create", "·", "Designer mode", "BasicAdvanced" in that order.
+RED FIRST, CONFIRMED (the test file alone on b4c1f2b85): 4 red ("the crumb is named "Back to Create": expected null not
+to be null"), 16 green. TIP: 20 of 20 green. PLANT, CONFIRMED: the words given `tabIndex={0}`: 4 red ("the words are not
+a control: expected <span ... tabindex="0"> to be null"); restored, sha256 ChangeModeBar 7e3c0d765939be69 = .
+THE CENSUS ROWS THAT MOVED (the owner's one exception tonight; nothing else moved: 11 passed, 2 skipped):
+| census | old | new |
+|---|---|---|
+| createBasicCensus.expected.json (2 lines: free, premium) | `"name": "Create, change mode"` | `"name": "Back to Create"` |
+| createAdvancedCensus.expected.json (4 lines: folded and opened, free and premium) | `"name": "Create, change mode"` | `"name": "Back to Create"` |
+The group's name ("Generation mode" > "Designer mode") is not a census row: the census lists controls, and a group is
+none; it is held by the frame arm above. So the census moved on ONE of the two names, the crumb's, and on no third.
+THE REQUEST ARMS (`CREATE_ADVANCED_REQUESTS=1`, both tiers, on this tree): 4 passed (4), 631 s, exit 0 (2026-12-09
+03:57 to 04:08 UTC): THE REQUEST MADE FOR EVERY CHOICE IS EQUAL, free and paid (the capture skips the mode line, so the
+request is held by the arms as before, and the census by its rows above).
+GATES by name (35 files: every test that reads ChangeModeBar.jsx, createForms.css or GenerateWizard.jsx, by search,
+with phoneChromeFloor): 283 passed, 7 skipped; red only phoneChromeFloor x2 as at H's close (the walk 1983, unchanged;
+the row arm's lines the same). Lint clean on the changed files. COUNTS: none moved.
+
+### THE READER'S TABLE (every test whose text this seat edited; old beside new)
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/createFormFrame.test.jsx (the frame's four arms) | a button named "Create, change mode"; a group named by `aria-label` "Generation mode" holding Basic and Advanced with their pressed states | the crumb named "Back to Create" printing "Create", none named "Create, change mode"; the group has no `aria-label`, its `aria-labelledby` names the printed words "Designer mode", which are no control, between the crumb's dot and the group; Basic and Advanced with their pressed states as before |
+| tests/components/createFormFrame.test.jsx (the header) | "then the two modes in the one group "Generation mode"" | "then the words "Designer mode" naming the one group of the two modes" |
+| tests/components/createBasicCensus.expected.json | `"name": "Create, change mode"` (2 lines) | `"name": "Back to Create"` |
+| tests/components/createAdvancedCensus.expected.json | `"name": "Create, change mode"` (4 lines) | `"name": "Back to Create"` |
+
+### FOR THE OWNER (what a visitor sees changed by this seat)
+- Both forms, the line above "Forge a settlement": after "Create" and its dot, the words "Designer mode" stand before
+  Basic and Advanced, the name you gave the first screen's button. Your veto, old beside new: printed words (none) >
+  "Designer mode"; the pair's spoken name "Generation mode" > "Designer mode"; the "Create" link's spoken name "Create,
+  change mode" > "Back to Create" (it still prints "Create" and still goes back).
+
+PICTURES OF UNIT 1: `pictures-i-designer/` (the form's top, Basic and Advanced, 1440 and 390, today b4c1f2b85 beside
+rebuilt), taken with the new sibling tool `tools/shootFormTop.mjs`; pushed alone in the commit after this one. To be
+removed with the lane's other pictures in a commit of their own before the lane's close.

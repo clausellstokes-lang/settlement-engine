@@ -3,7 +3,7 @@
  "folded": [
   {
    "kind": "button",
-   "name": "Create, change mode",
+   "name": "Back to Create",
    "text": "Create"
   },
   {
@@ -276,7 +276,7 @@
  "unfolded": [
   {
    "kind": "button",
-   "name": "Create, change mode",
+   "name": "Back to Create",
    "text": "Create"
   },
   {

@@ -5,7 +5,7 @@
  * What a visitor is promised on Basic and on Advanced, before a settlement is made: the page's root is the grammar's
  * (`.sg` > `.sg-sheet`, the working width), and the ground lists the form on the wash (so the sheet stands on paper,
  * never on the bare painting: the owner's 2026-11-10 complaint); the mode line is the sheet's first line (the crumb,
- * then the two modes in the one group "Generation mode"); the head is the grammar's (one h1, its deck); the one gold
+ * then the words "Designer mode" naming the one group of the two modes); the head is the grammar's (one h1, its deck); the one gold
  * action stands in the grammar's actions and the line under it in the page's two-voice line; the old plate under the
  * head is gone. The first screen and a made settlement keep today's ground. Red at the base (the column was a PAGE_MAX
  * box of stacked cards); green on the tip.
@@ -55,8 +55,22 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         // the mode line is the sheet's first line
         const modes = sheet.firstElementChild;
         expect(modes.classList.contains('cr-modes')).toBe(true);
-        expect(modes.querySelector('button[aria-label="Create, change mode"]')).not.toBeNull();
-        const group = modes.querySelector('[role="group"][aria-label="Generation mode"]');
+        // the owner's name (2026-12-09, "Do it"): the crumb "Create" is named "Back to Create" (its word and act kept);
+        // the visible words "Designer mode", plain text and not a control, stand between it and the two modes and name
+        // their group (aria-labelledby), where the group was "Generation mode" by an aria-label alone
+        const crumb = modes.querySelector('button[aria-label="Back to Create"]');
+        expect(crumb, 'the crumb is named "Back to Create"').not.toBeNull();
+        expect(crumb.textContent).toBe('Create');
+        expect(modes.querySelector('[aria-label="Create, change mode"]')).toBeNull();
+        const group = modes.querySelector('[role="group"]');
+        expect(group.hasAttribute('aria-label'), 'the group is named by the visible words, not a hidden label').toBe(false);
+        const named = document.getElementById(group.getAttribute('aria-labelledby') || '');
+        expect(named, 'the group is labelled by an element on the page').not.toBeNull();
+        expect(named.textContent).toBe('Designer mode');
+        expect(named.closest('button, a, input, select, [role="button"], [tabindex]'), 'the words are not a control').toBeNull();
+        expect(named.parentElement).toBe(modes);
+        expect([...modes.children].map((c) => c.textContent))
+          .toEqual(['Create', '\u00b7', 'Designer mode', 'BasicAdvanced']);
         expect([...group.querySelectorAll('button')].map((b) => [b.textContent, b.getAttribute('aria-pressed')]))
           .toEqual([['Basic', String(mode === 'basic')], ['Advanced', String(mode === 'advanced')]]);
         // the head: one h1, the grammar's, with its deck

@@ -13,8 +13,15 @@
  * modes as square chips in the same `role="group"` "Generation mode" with `aria-pressed`, in place of the shared
  * Segmented pill (which is left as it is for its other callers); the crumb is the ghost Button it was. Nothing a control does changed: the crumb still calls
  * onChangeMode(null) under the name "Create, change mode"; a mode still calls onChangeMode(id) only when it changes.
+ *
+ * DESIGNER MODE (SITE-PAGE CREATE I, 2026-12-09, by the owner's word "Do it" to the chair's offer, so the first
+ * screen's button and the form say the same thing): between the crumb and the two modes the visible words "Designer
+ * mode", plain text and not a control, name the group (aria-labelledby) where it was "Generation mode"; the crumb's
+ * spoken name is "Back to Create" (its word "Create" and its act kept). The two modes, their pressed state, order and
+ * acts are as they were.
  */
 
+import { useId } from 'react';
 import Button from '../primitives/Button.jsx';
 import { INK } from '../theme.js';
 import { crChipStyle } from './crChip.js';
@@ -26,6 +33,7 @@ export const MODE_OPTIONS = [
 
 export function ChangeModeBar({ mode, onChangeMode }) {
   const value = mode === 'advanced' ? 'advanced' : 'basic';
+  const nameId = useId();
   return (
     <div className="cr-modes">
       {/* Breadcrumb root: the back affordance is reframed as a clickable
@@ -35,13 +43,14 @@ export function ChangeModeBar({ mode, onChangeMode }) {
         variant="ghost"
         size="md"
         onClick={() => onChangeMode(null)}
-        aria-label="Create, change mode"
+        aria-label="Back to Create"
         style={{ padding: 0, color: INK, fontWeight: 600 }}
       >
         Create
       </Button>
       <span>·</span>
-      <div role="group" aria-label="Generation mode" className="cr-modes-group">
+      <span id={nameId}>Designer mode</span>
+      <div role="group" aria-labelledby={nameId} className="cr-modes-group">
         {MODE_OPTIONS.map((o) => (
           <Button
             key={o.id}
