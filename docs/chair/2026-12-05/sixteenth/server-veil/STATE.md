@@ -1104,3 +1104,30 @@ FOR THE OWNER'S SIGNING (md5 of each body, old at ec4da07c9 beside new, both cha
 LEFT: unit 3 (the four reds at the base: `ruinFilterRoster`, `writerReach`, `playerFilesAtRest`, `pdfCureIncomeMixServed`),
 a later seat's. TO RESUME: `npm ci`; fetch this branch; `npx vitest run tests/security/capturedHiddenPowerIds.pglite.test.jsx`.
 NOTHING OF THE UNIT IS LEFT. The particulars of what the seat saw beside the cure went to the chair by message.
+
+# SERVER-VEIL 14 (seat of the seventeenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over eee69d4894c465dda9044adf74eaf10caf3922d0, CONFIRMED by `git rev-parse HEAD` after a fast-forward of the local checkout; opened 2026-12-09 00:00 UTC)
+
+The sections above stand as written. Its particulars are by message only (rule 13). CONFIRMED = executed here, on LOCAL
+PGlite chains in this container.
+
+## UNIT 1, THE CURE'S REMAINING PLACES: MEASURED, NOT BUILT (written 2026-12-09 00:12 UTC)
+THE MEASURE (CONFIRMED; a scratch file, git-excluded, moved out of tests/ before this push): every form of address a maker's
+hides can hold, every kind of card the served page mints an id for, and how each kind's id is minted, by the real writers
+(the generator at the dial, campaigns run forward, the capture writer, the store's own rename, the curate panel's own model)
+through the production door as anon, on the gallery road and the link's road. Its table went to the chair by message.
+BUILT: nothing in code. No migration, source or test file of the lane is changed by this seat.
+WHY NOT BUILT: (1) two rows name a thing the served record does not keep, so the ruled rule has no served id to take; the
+chair rules first. (2) the seat's context line would not carry a row's server side, its twin, its arms, the hash run and
+the md5 table together (rule 7: never push the two sides apart).
+LEFT, IN ORDER: unit 1's build, after the chair's ruling on (1), by the prompt's design and the table sent by message
+(server and twin together; arms numbered on from SERVER-VEIL 13's; plants restored by sha; the hash run by the commands in
+SERVER-VEIL 13's section; the md5 table old beside new); then unit 2 (the four reds at the base: `ruinFilterRoster`,
+`writerReach`, `playerFilesAtRest` (red by ruling), `pdfCureIncomeMixServed`; each alone at the tip and at the merge-base
+with origin/lane/fourth-join-2026-12-06); then the close's reader table.
+ID FAMILIES THIS LANE'S CURE AND THE FIGURES LANE BOTH TOUCH (they meet at the join): `faction.<snake>`, `event.<slug>`,
+`tension.<slug>`, `conflict.<slug>`, an institution's slug id, an npc's `npc.<slug>` member key, `relationship.<slug>`;
+and the address forms `card:<kind>:<id>` and `field:<kind>:<id>:<field>`.
+FOR THE OWNER'S SIGNING: no function changed by this seat; SERVER-VEIL 13's table stands.
+TO RESUME: `npm ci`; fetch this branch (fast-forward the local checkout); the table and the ruling from the chair.
+
+## SERVER-VEIL 14 CLOSES: STOP unit 1 (build) (written 2026-12-09 00:12 UTC)
