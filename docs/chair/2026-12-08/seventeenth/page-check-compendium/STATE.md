@@ -15,10 +15,10 @@ TIP `e91b7e43ee` (the lane's STATE commit on `b5e5e962e`). BASE the join `cdd437
 | Reading | Word |
 |---|---|
 | 2. No guarantee weakened | `PC AMEND` (R2-1 the phone census row re-recorded; R2-2 two stylesheet-reading arms green on an override; R2-3 the reader's table not whole; R2-4 the desk's tile columns unheld) |
-| 1. Nothing a control does changed | `PC AMEND` (R1-1 the Institutions search shows rows that print no word; R1-2 the tiles renamed at the desk; R1-3 50 folds say "MillCore"; R1-4 a hash change leaves the fold shut; R1-5 five framed sections land under the header; R1-6 the fields' ring, to name) |
+| 1. Nothing a control does changed | `PC AMEND` (R1-1 the Institutions search shows rows that print no word; R1-2 the tiles renamed at the desk; R1-3 50 folds say "MillCore"; R1-4 a hash change leaves the fold shut; R1-5 five framed sections land under the header; R1-6 the fields' ring, R1-7 the scroll arrow on two pages, to name) |
 | 4. The lane stayed in its lane | `PC STANDS` |
-| 3. The words | (not yet read) |
-| 5. The proofs are true | (not yet read) |
+| 3. The words | `PC AMEND` (R3-1 the front page's kickers, no row) |
+| 5. The proofs are true | `PC STANDS` (the fixed set equal to the pixel; contrast 78 of 78; text off the paper re-taken; the scroll read: the reference as the rule says) |
 
 ## METHOD
 
@@ -81,7 +81,9 @@ FINDINGS OF READING 2 (each said as the guarantee that would cure it):
 - R2-1 (T-53). THE PHONE CENSUS'S `/compendium` ROW HOLDS ITS BASE'S FIGURE UNTIL THE OWNER SIGNS ITS MOVE: at the
   tip it reads floored 193, re-recorded by the lane from the base's 203. Cure: the row stands at 203 and the move
   203 -> 193 is listed under FOR THE OWNER'S SIGNING with the census's other moves, as the chair ruled for the Hall's
-  two rows (T-53, H-1).
+  two rows (T-53, H-1). BY EXECUTION: the census on the base and on the tip reads the SAME 23 drifted rows, no
+  `/compendium` row among them on either side; so the source measures 203 at the base and 193 at the tip, and the
+  row was moved with it. Kept at 203, the tip reads a 24th row for the owner.
 - R2-2. AN ARM RE-CAST TO READ THE STYLESHEET HOLDS WHAT THE BROWSER LAYS OUT, NOT ONLY THE NAMED RULE'S TEXT: the
   description's size (a2) and the phone's two columns (`compendiumHubPhone`) each stay green on one plant of their
   own fault (2 plants; their form to the chair by message). Cure: each arm fails when the element's computed size
@@ -135,6 +137,8 @@ FINDINGS OF READING 1 (each a difference no ruling names, said as the guarantee 
   header at both widths. At the base the same, but for Neighbours at 1440 (175 px: its page was 1,039 px tall and
   could not scroll further; in the frame it is 1,347 px and lands under the header).
 - R1-6. NAMED FOR THE OWNER: the search fields now show the focus ring (the base drew none on them).
+- R1-7. NAMED FOR THE OWNER: the shell's floating scroll button (its arrow) now shows on Calamity and Neighbours at
+  1440, where the base page was too short for it (1,168 -> 1,456 and 1,039 -> 1,347 px tall).
 
 ## READING 4, THE LANE STAYED IN ITS LANE: `PC STANDS`
 
@@ -161,3 +165,67 @@ THE DOORS' TABLES, BEFORE AND AFTER (CONFIRMED, 2026-12-09 04:13 UTC, by name th
 `doorsGuideCatalogFaith`: base 5 files, 47 of 47 green; tip 5 files, 47 of 47 green. The custom content page (the
 door's page) answers its address with the same title and h1 at both widths, base beside tip (reading 1).
 No finding.
+
+## READING 3, THE WORDS: `PC AMEND`
+
+BY EXECUTION (CONFIRMED, 2026-12-09 04:16 to 04:18 UTC): `proofPages.mjs take` on both builds, the hub, the twelve
+section pages, the fixed entry (`arch-merchant-republic`), the custom page and the fixed set, at 1440 and 390, then
+`compare` and my own line diff of each page's printed text (`difflib`, case folded where said). The base's
+Institutions page draws its cards lazily, so its printed text reads in part (1,407 words at 1440, 311 at 390):
+for it, `tools/pageWords.mjs` counts every text node under `main`, each apart, case folded, the tip's folds opened.
+| Page (both widths unless said) | Words, base -> tip | Every printed difference | Row or ruling |
+|---|---|---|---|
+| the twelve framed and rebuilt sections, the fixed entry | +1 to +3 | the path line's last item, the section's word ("ECONOMY", "A–Z INDEX", "NEIGHBOUR SYSTEM" ...), an entry also its own ("POWERS", "MERCHANT REPUBLIC") | the ruling "the path line prints the section's word, and an entry its section and its own word; no line removed" |
+| Tiers & Routes, `tier-village` | 303 -> 305 | the path's "TIERS & ROUTES"; 22 lines differ in case only ("Thorpe" -> "THORPE", set by the class): case-folded, no other line | the ruling; "case set by a class changes no word" |
+| Institutions (every text node) | 11,380 -> 11,132 | the class word on each row gone: 260 words (Economy 78, Crafts 53, Religious 22, Criminal 20, Infrastructure 20, Government 18, Defense 17, Entertainment 14, Magic 9, Exotic 5, Adventuring 4), each class now printed twice (its heading and its index link); "Size" +11 (one head a roll); "Institutions" +1 (the path line); the counts beside the class links (figures); "Size:" loses its colon; the size's label hidden from the eye on each row and kept for a screen reader | COMPENDIUM 3's veto rows (the class tag; the colon; the deck; the text in the fold), COMPENDIUM 4's (the counts; the head "Size"), COMPENDIUM 5's (the counts under a search): every word has a row. Against the site today the size reads, in one row: "Size: Village" on each of 282 cards -> the head "SIZE" over each of 11 rolls (not heard) and "Village" on the row (heard "Size Village") |
+| THE FRONT PAGE @1440 | 58 -> 41 | "THE WORLD" printed 8 times -> once, "HOW IT WORKS" 2 -> once (the kickers leave the tiles and stand as two group heads) | NONE: the lane's COMPENDIUM 2 says "the front page's printed words equal to the character ... FOR THE OWNER'S VETO: none new" |
+| THE FRONT PAGE @390 | 36 -> 41 | "THE WORLD" and "HOW IT WORKS" printed where the base printed no kicker (it hid them on a phone) | NONE |
+| the custom content page | 5 -> 5 | none (0 pixels changed) | not touched, as FOR THE OWNER says |
+
+FINDING OF READING 3:
+- R3-1. THE FRONT PAGE'S KICKERS HAVE THE OWNER'S ROW, old beside new at each width: at the desk "The world" on each
+  of eight tiles and "How it works" on each of two -> one head each (17 words fewer); on the phone two heads printed
+  where none was. The lane recorded it as "the same words" and listed nothing for the veto.
+NOT WORDS, SAID ONCE: the shell's floating scroll arrow now shows on Calamity and Neighbours at 1440 (their pages grew
+past the height at which it shows): reading 1, R1-7.
+
+## READING 5, THE PROOFS ARE TRUE: `PC STANDS`
+
+| Proof | Re-taken on my builds | Against the lane's claim |
+|---|---|---|
+| THE PROOF TOOL ON THE FIXED SET (`proofPages.mjs take` + `compare`, 04:16 to 04:18 UTC) | `create`, `public-frame`, `pricing`, `terms`: 0 pixels changed and the text equal at 1440 and 390; `compendium-entry` (the lane's) moves; the custom page (not the lane's to touch) 0 pixels at both widths | re-taken, EQUAL to the claim |
+| TEXT OFF THE PAPER (`site-ground/tools/offPaper.mjs` on the tip, served by `tools/serveDist.mjs`) | 0 pixels off the paper on all 14 rows read (the front page, Tiers, Institutions, `tier-village`, `arch-merchant-republic`, Economy, A to Z, at 1440 and 390; every box measured: Economy 108 / 151, Institutions 963 / 970, A to Z 710 / 710, as the lane's). THE PLANT BITES: the body moved 200 px left on Economy at 1440, 49,095 px in 51 boxes; the paper taken away at 390, 2,964 px in 5 boxes (a first plant at 390, the body moved, measured 7 boxes and read 0: it moved them off the screen, not off the paper) | re-taken, EQUAL to the claim (the same figures to the pixel) |
+| `tests/design/contrast.test.js` by name (tip) | 78 of 78 green | re-taken, EQUAL (the lane: 78) |
+| THE SCROLL PROOF | read, not re-taken (below) | read only |
+| THE JOIN'S REDS THE LANE LISTS AS NOT ITS OWN (two run on the base `cdd43784ba`) | `phoneChromeFloor.census`: red on the base with 23 drifted rows, THE SAME 23 at the tip (diffed equal; no `/compendium` row among them on either side); `dossierProseManifest` (`tests/property/`): 3 failed of 20 on the base, as the lane says | THE LIST IS TRUE for the two run |
+
+THE SCROLL PROOF, READ, NOT RE-TAKEN (the lane's COMPENDIUM 8 (2) and COMPENDIUM 9 UNIT 0, against T-50's rule as
+re-ruled). THE REFERENCE WAS CHOSEN AS THE RULE SAYS on all twelve rows: the page's own base where the base page is
+two screens or more (Institutions, operations and living-world at both widths; Tiers and tier-village at 390, 2.83
+screens), else /terms and /pricing (the front page at both widths; Tiers and tier-village at 1440, 1.70 screens).
+One sitting a width, the targets turning about, three runs each, then ten-run sittings where the three runs failed:
+as the rule says. WHAT THE LANE'S FIGURES DO NOT SHOW AS WRITTEN: reading (i) is the page's raster on its WORST run
+against the reference; the three-run table gives the mean of three. Readings (ii) and (iii) split each pass at its
+fourth frame (the rest of a pass on the worst run; the start of a pass on the MIDDLE run); the table gives whole-run
+totals. Where the totals bound them they pass: every row but two drops at most one frame on its worst run or stays
+under twice its reference's worst share (operations @390 0.0020 against 0.0029; living-world @390 0.0022 against
+0.0041; Tiers @1440 0.0098 against the worse reference's 0.0111). THE TWO ROWS THAT FAIL AS WRITTEN are the raster of
+Institutions and operations at 1440 (ten runs: +4.4 ms a frame, about three tenths above the base), the cost the
+seating prompt names as NOT A FINDING (the paper's soft edge and veil, the ground lane's to cure; the lane's unit 0
+took the mask away and the raster fell to the base's or under it). Not re-taken: no row fails the rule as written
+beyond those two. Said once: the split of (ii) and (iii) is not in the lane's table; its tool (`scrollPasses.mjs`)
+names each dropped frame by pass and place, so the split can be read from its runs.
+
+## WHERE THE READ STANDS (2026-12-09 04:24 UTC)
+
+ALL FIVE READINGS READ. THE WORD OF THE WHOLE READ: `PC AMEND`. Readings 2, 1 and 3 `PC AMEND`; 4 and 5 `PC STANDS`.
+Two plants that stayed green on their own fault (A03, P02): their form went to the chair by message, not here.
+COUNTS OF WHAT RAN: 35 plant runs (30 red as they should be, 3 green on their own arm of which 1 red on another);
+test runs by name: the lane's 9 files at the tip (84 passed), their 7 old versions at the base (65), the doors' 5
+files at the base and the tip (47 and 47), `contrast` at the tip (78), the census at the base and the tip, the
+manifest at the base; two browser censuses (6 parts, then 3) of 8 pages at two widths, base beside tip; the proof
+tool on 18 pages at two widths a side; text off the paper on 14 rows and 3 plants; one word count of Institutions.
+TO RESUME (a successor starts here): nothing is owed but the chair's ruling on the findings. To re-run any reading:
+build both trees (`proofPages.mjs build --tree ../base` and `--tree ../tip`), then `tools/controls.mjs --base
+<base work>/e2e --tip <tip work>/e2e --out <dir>` (reading 1), `tools/runPlants.mjs` with a list of plants in scratch
+(reading 2), `tools/serveDist.mjs` + `tools/pageWords.mjs` (reading 3's Institutions count).
