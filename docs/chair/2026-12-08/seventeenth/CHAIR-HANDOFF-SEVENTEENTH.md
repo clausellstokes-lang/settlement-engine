@@ -4710,3 +4710,23 @@ otherwise.
     None of the landing's own components imports it on the landing's lane (ce99304408), and the count of files is the
     same, 107, on the landing's, Create's and Pricing's lanes. Told to the owner as an observation: whether the
     product's icons are drawn anew or give way to words is his to ask for, and is not work.
+- **T-70 THE OWNER'S TWO FOLLOW-UPS ON THE HAND-MADE FEEL, AND THE CHAIR'S FIGURE; NOTHING SEATED (written 21:34 UTC
+  on 2026-12-09).**
+  - 1. HIS TYPED WORDS, in order, after T-69: "i meant after we impliment hte full sweep" (the hand-made feel of the
+    whole site once the rebuild is joined and the dossier's look is swept); then "7 out of 10?". ANSWERED IN CHAT, the
+    chair's opinion, no ruling, nothing built: ABOUT 7 OF 10 for the whole after the full sweep, on a scale the chair
+    stated (1 a stock dashboard, 10 a hand-made printed book, which no working web tool reaches); held when he asked
+    again, give or take half a point. BY PART, the chair's judgement: the frame, the paintings and the seal 9; the
+    page's edge 8; a town's own mark 7; the reading area 5 (fine printing, not handwork); the controls of Designer
+    mode and of the Account page 4; the map's and the Realm's pages 3 (outside both plans). On the other reading of
+    his word, bespoke and made with care, the chair said 8 to 9. THE CHAIR'S POSITION: it would not push past that,
+    because the look's plan refuses the usual signs of handwork (texture under live text, feigned age, handwriting
+    faces, ornament as decoration) and the chair agrees with the refusals.
+  - 2. READ FOR THOSE ANSWERS (for the next chair; no ruling). The look's plan
+    (`docs/chair/2026-12-04/fifteenth/dossier-look-research/ROADMAP.md`) holds: no icons that are not logos; the
+    sub-tabs as plain words with a drawn underline; and its list of refusals from the records. On master (813e14228b)
+    the design source's rules are straight by its own law, and its frame carries a wobble seeded for each town and set
+    below a pixel by default (its own words: felt, not seen). In the page-background configuration read on the
+    ground's lane (e324574a81) a painting already stands behind the product's pages (Create, the Library, the Account
+    page). NOT SEEN BY ANYONE: a dossier in the new look (a4d91908b3) on the paper over its painting; no tree holds
+    both. T-69 landed at bbe1543010 (21:30 UTC on 2026-12-09, the remote tip read by name).

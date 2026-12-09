@@ -393,6 +393,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | closed in T-68 | no seat (none ran since the line was read); 223 child sessions read idle, none reporting unpushed work (the 79 of 2026-12-09 read one by one; the 144 of 2026-12-08 read idle only) |
 | A CORRECTION AFTER THE HAND-OVER (T-69) | T-68 point 6 names a town's emblem at a dossier's head as not built: wrong, it stands in the dossier's header band on master and on the Library's card, and it is struck from the things that are his to ask for; T-69 point 3 holds two facts read for his question on the hand-made feel (the paper's outline is seeded by each page's name; where the stock icon set is imported) |
 | closed in T-69 | no seat; nothing built |
+| THE OWNER'S FOLLOW-UPS ON THE HAND-MADE FEEL (T-70) | he meant the whole site after the full sweep; the chair's figure is about 7 of 10 on its stated scale (8 to 9 if the word means bespoke and made with care), held when he asked again; by part in T-70 point 1; an opinion, no ruling |
+| closed in T-70 | no seat; nothing built |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -850,6 +852,11 @@ the owner's deploy order.
    a second time). ANSWERED IN CHAT, the chair's opinion, no ruling. CORRECTED TO HIM ALOUD: a town's own medallion
    already stands at a dossier's head (T-69 point 2). NAMED TO HIM AS HIS TO ASK FOR, NOT WORK: the product's stock
    icons drawn anew or replaced by words. ASKED: nothing new; the eight of item 32 stand.
+
+39. SINCE T-69 (T-70). HIS TYPED WORDS on 2026-12-09: "i meant after we impliment hte full sweep"; "7 out of 10?".
+   ANSWERED IN CHAT, the chair's opinion, no ruling: about 7 of 10 after the full sweep on the chair's stated scale,
+   held; 8 to 9 if the word means bespoke and made with care (T-70 point 1). ASKED: nothing new; the eight of item 32
+   stand.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
