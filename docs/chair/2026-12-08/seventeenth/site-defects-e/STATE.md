@@ -288,7 +288,7 @@ READING: preference (1) does not fit (at a desk a press outside the first-open c
 
 STATE: P44 MEASURED, cure next. P42 not started.
 
-## P44, THE CURE (built, 2026-12-09T01:24Z): preference (2)
+## P44, THE CURE (built, 2026-12-09T01:23Z): preference (2)
 
 - 81585710c: the measure above (pushed before any cure).
 - THE CURE COMMIT (this section's commit), by explicit paths: `src/components/surveyor/SurveyorTextIntentShell.jsx` (in the composer row, after the phone's send glyph: `{mobile && !grown && <IconButton glyph="×" label={t('surveyorDoor.close')} size="sm" onClick={onClose} />}`, with a two-line comment: the grown log's own close, its own glyph, words and size, drawn in the first-open state on a phone only), `e2e/phone-horizontal-overflow.spec.js` (one case, P44, in its own describe with touch on), `tests/components/surveyorDoor.test.jsx` (one expectation re-cast by the ruling, below), this STATE.
@@ -307,4 +307,46 @@ WHAT MOVED, FOR THE OWNER'S VETO: on a phone only, when the chat is first opened
 
 COUNTS THAT MOVED: none. Nothing re-recorded, no ceiling raised.
 
-STATE: P44 BUILT (this section's commit); P42 next.
+STATE: P44 BUILT at ccf8f0838; P42 next.
+
+## P42, THE SURVEYOR'S TAB ON A PHONE: THE CURE AND ITS MEASURE (built, 2026-12-09T01:38Z)
+
+- PICTURES: a91f11567, committed and pushed alone: `p42-p44-390x844-rest-create-today-cured.png`, `p42-p44-390x844-rest-guide-today-cured.png`, `p42-p44-390x844-first-open-create-today-cured.png` (390x844, device scale 2, mock admin; each a labelled pair, "Today (45f34448d)" beside "Cured", from builds of the tip and of the cured tree).
+- THE CURE COMMIT (this section's commit), by explicit paths: `src/components/surveyor/SurveyorDoor.jsx` (imports `useIsMobile`; `const phone = useIsMobile()` beside the door's other hooks, before its early return; the tab's class gains ` sf-door-tab--phone` when `phone`), `src/index.css` (three rules after `.sf-door-tab--open`, with a seven-line comment), `e2e/phone-horizontal-overflow.spec.js` (one case, P42, in its own describe with touch on), this STATE.
+
+THE PHONE CONDITION: the product's own `useIsMobile()` (`matchMedia('(max-width: 639px)')`), the same flag that sets the shell's `sf-door-panel--sheet`, set on the tab as the class `sf-door-tab--phone`. No media query added.
+
+THE RULES (index.css):
+1. `.sf-door-tab.sf-door-tab--phone { top: 96px; translate: none; }`: the tab's resting place on a phone (below).
+2. `.sf-door-tab.sf-door-tab--phone .sf-door-label { position: static; opacity: 1; transform: none; transition: none; }`: the label is the tab's content, shown, inside its box. It outranks the hover flag's rule by order at equal specificity, so a touch's sticky hover does not throw it out of the box.
+3. `.sf-door-tab.sf-door-tab--phone.sf-door-tab--open { visibility: hidden; }`: tucked under the first-open chat (inert, `pointer-events: none`, a tap passes through) the tab is not drawn. Not `opacity`: the Button writes its opacity inline, which outranks a class (the first run of the red case caught it).
+
+(a) THE LABEL, MEASURED ON A BUILD OF THE CURED TREE (Chromium, isMobile + hasTouch, mock admin, /create): the tab 116.5 by 44 px at (0, 96) at 390x844, 430x932 and 360x640 alike; the label ("Ask the Surveyor", unchanged, small caps, 12 px) at 9,110 to 107.5,126, wholly inside the tab; label opacity 1; ink rgb(67,84,99) (SLATE_DEEP) on fill rgb(228,233,238) (SLATE_BG), the `ai` variant's own pair as the tab already had them: CONTRAST 6.40 to 1 (WCAG relative luminance, computed colours). Over 4.5: no stop. The tab's 44 px height is the Button's own mobile floor. The label fits on one line inside a tab 116.5 px wide on a 360 px screen.
+
+(b) TUCKED, NOT DRAWN: by execution (the red case and the close table): with the first-open chat open the tab's computed visibility is hidden and the element at its centre is the page's, not the tab. EVERY PRESS THAT DID SOMETHING STILL DOES IT, the P44 table retaken on the cured build (1440x900, 390x844, 360x640; Escape, outside, control, tab; first opened, grown, folded) against the tip's: every cell the same but one, the phones' first-open "control" (none drawn, then closes: P44). The tab at rest opens the chat; over a folded log it unfolds it; over the grown log it leaves it open; tucked, a tap reaches the page and the chat stays open: as at the tip.
+
+(c) WHAT LIES UNDER THE TAB AT REST, the page at its top, the 28 paths (retired paths land where they redirect), the tab hidden for the reading only. Two readings: the five points (centre and four 2 px-inset corners, as SITE-DEFECTS F) and, stricter, every point of a 2 px grid over the box.
+
+| place | 390x844 | 430x932 | 360x640 |
+|---|---|---|---|
+| today's place (vertical centre), the tab at its NEW size, 2 px grid | covers: /compendium link "Powers"; /about/guide links "Quick start", "Power user"; /gallery search box and sort select | covers: /create and /workshop button "Basic"; /compendium links "Powers", "Magic & Religion"; /about/guide link "Power user"; /gallery sort select | covers: /settlements button "New campaign"; /compendium link "Tiers & Routes"; /gallery button "Settlements" |
+| tops on the left edge that cover no control on ANY route (2 px grid) | 44 to 102 | 44 to 108 | 44 to 96 |
+| the new place, top 96 (one place for every route and size), five points on the cured build | no control on any route (page ground: div, h1, main, section, p, span) | the same | the same |
+
+So no place below the header and above the pages' first controls is free at all three sizes but the band 44 to 96 (at 44 the header's home button begins above; past 96 at 360x640 /screen's "DM view" button, at y 140, comes under the tab's foot). The nearest place of that band to the tab's old place is its foot, top 96. THE TAB MOVED along the left edge, up: 304 px at 390x844 (top 400 to 96), 348 px at 430x932 (444 to 96), 202 px at 360x640 (298 to 96). Margins at top 96: 6 px to the nearest control at 390x844, 12 px at 430x932, 0 px at 360x640 (the /screen button's top meets the tab's foot; no overlap).
+
+RED FIRST, `phone layout: the Surveyor tab shows its own words at 390px > P42: at rest the tab shows its label inside itself, tucked it is not drawn, and it covers no card of the guide`, by name under the scratch config: at the starting tip (the case in, the cure's two files swapped back to the tip's by `git show HEAD:<path>`, then restored and compared by cmp) RED, "at rest on a phone the tab's label is not shown: an empty box", with P41, P41b, P43 and P44 green beside it (1 failed, 4 passed); after the cure GREEN (5 passed). The case: 390x844, touch; /create at rest: the label's opacity 1, its box wholly inside the tab's, the tab at least 44 px tall, the element at the tab's centre the tab; the tab tapped, the first-open sheet open: the tab not drawn, its centre not the tab; /about/guide: the four inset corners of the cards "Quick start" and "Power user" (the two SITE-DEFECTS F named) each the card. Plant P42-1 (the phone tab put back at the screen's middle, `top: 50%; translate: 0 -50%`): RED, "a corner of the guide's 'Quick start' card is under the tab"; taken out, the file equal to the cure by cmp.
+
+DESK HOLD (the proof tool, a Playwright script over the tip's build and the cured tree's, 1440x900): the tab's computed drawing (box, 17 properties, the label's opacity, position, transform and box) at rest, on hover (label opacity 1, shown as the flag), on keyboard focus (the same), tucked, and beside the grown log; the first-open composer and the grown log: EQUAL in every reading.
+
+GATES (T-2), through `sh scripts/gate-tail.sh`: `npx vitest run` over every test that reads `src/index.css` or the door (found by search) and the walkers that read the shell: tests/build/fontsAndMeta, tests/build/surveyorPanelsLazy, tests/components/appShellResilience, buttonHouseFace, createHeadersOnPlates, doorsWorksSurveyor, pinnedFooter, pipelineRevealSteps, surveyorDoor, surveyorDoorPress, surveyorProposalCard, tests/config/pageBackgrounds, tests/domain/doorRouter, tests/lint/bottomAnchoredChrome.walker, uiA11yContract.walker, presumedThings.walker, observedShapeReaders.walker, tests/ui/globalSpinKeyframe, mainStrictMode, rootCardProduction, spinnerKeyframeGlobal: 21 files, 280 passed, 2 skipped, green. `eslint` on the spec and the door: clean. No test file added: the anchor and sovereignty walkers are not owed.
+
+WHAT MOVED, FOR THE OWNER'S VETO (a phone only; nothing at a desk):
+- The Surveyor's tab now says what it is. Where it was a small blank pale square (44 by 44) in the middle of the left edge, it is now a pale tab reading "Ask the Surveyor" in its own small capitals, 116.5 by 44, 72.5 px wider than before.
+- It has moved up the left edge to sit just under the top bar: 304 px higher on a 390 by 844 phone, 348 px on a 430 by 932, 202 px on a 360 by 640. In the middle of the screen, at its new width, it would lie over buttons and links on six pages; just under the top bar it covers none on any page.
+- When the chat is first opened, the tab disappears until the chat closes (before, it stayed as an empty box that did nothing when tapped; after a tap the browser even drew its flag outside the box, as the "Today" picture of the open chat shows).
+- The two floating scroll buttons are not touched.
+
+COUNTS THAT MOVED: none. Nothing re-recorded, no ceiling raised.
+
+STATE: P42 BUILT (this section's commit).

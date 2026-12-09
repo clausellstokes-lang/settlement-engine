@@ -782,3 +782,83 @@ test.describe('phone layout: the Surveyor chat closes by touch at 390px', () => 
     await expect(box, 'the close lost the typed draft (a desk\'s Escape keeps it)').toHaveValue('half a thought');
   });
 });
+
+/**
+ * P42 (site defects H, 2026-12-09): ON A PHONE THE SURVEYOR'S TAB SHOWS WHAT IT IS. Its
+ * only child is its label, "Ask the Surveyor", a flag shown on hover or keyboard focus (the
+ * C13 ruling, for the desk); a phone has no hover, so measured at 45f34448d the tab was an
+ * empty pale box at every route, its words never shown, and at rest it lay over the corners
+ * of two cards of /about/guide at 390x844. On a phone (useIsMobile, below 640 px) the label
+ * now sits inside the tab, the tab rests where it covers no page control at rest, and while
+ * the first-open chat tucks it (inert, a tap passes through) it is not drawn.
+ */
+test.describe('phone layout: the Surveyor tab shows its own words at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('P42: at rest the tab shows its label inside itself, tucked it is not drawn, and it covers no card of the guide', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p42', email: 'staff-p42@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    const readTab = () => page.evaluate(() => {
+      const tab = document.querySelector('button.sf-door-tab');
+      if (!tab) return null;
+      const label = tab.querySelector('.sf-door-label');
+      const t = tab.getBoundingClientRect();
+      const l = label.getBoundingClientRect();
+      const at = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2);
+      return {
+        drawn: getComputedStyle(tab).visibility !== 'hidden' && getComputedStyle(tab).opacity !== '0',
+        labelOpacity: getComputedStyle(label).opacity,
+        labelInside: l.left >= t.left && l.right <= t.right && l.top >= t.top && l.bottom <= t.bottom && l.width > 0,
+        height: t.height,
+        centreIsTab: !!at && (at === tab || tab.contains(at)),
+      };
+    });
+
+    await page.goto('/create');
+    await settle(page, '/create');
+    const rest = await readTab();
+    expect(rest, 'the door drew no tab for an admitted session').not.toBeNull();
+    expect(rest.labelOpacity, 'at rest on a phone the tab\'s label is not shown: an empty box').toBe('1');
+    expect(rest.labelInside, 'the label spills out of the tab\'s own box').toBe(true);
+    expect(rest.height, 'the tab is under the 44 px touch floor').toBeGreaterThanOrEqual(44);
+    expect(rest.centreIsTab, 'at rest a tap at the tab\'s centre does not reach the tab').toBe(true);
+
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).tap();
+    await expect(page.locator('.sf-door-panel.sf-door-composer.sf-door-panel--sheet')).toBeVisible();
+    const tucked = await readTab();
+    expect(tucked.drawn, 'tucked under the first-open chat the tab takes no tap, so it must not be drawn').toBe(false);
+    expect(tucked.centreIsTab, 'tucked, a tap at the tab\'s place reaches a dead box').toBe(false);
+
+    // The guide's cards measured under the tab at rest: each card's four inset corners are its own.
+    await page.goto('/about/guide');
+    await settle(page, '/about/guide');
+    const cards = await page.evaluate(() => {
+      const out = {};
+      for (const a of document.querySelectorAll('a')) {
+        const name = (a.textContent || '').trim();
+        const key = ['Quick start', 'Power user'].find((k) => name.startsWith(k));
+        if (!key || out[key]) continue;
+        const r = a.getBoundingClientRect();
+        const own = (x, y) => { const el = document.elementFromPoint(x, y); return !!el && (el === a || a.contains(el)); };
+        out[key] = [own(r.left + 2, r.top + 2), own(r.right - 2, r.top + 2), own(r.left + 2, r.bottom - 2), own(r.right - 2, r.bottom - 2)];
+      }
+      return out;
+    });
+    expect(Object.keys(cards).sort(), 'the guide no longer draws the two cards the tab lay over').toEqual(['Power user', 'Quick start']);
+    for (const [key, corners] of Object.entries(cards)) {
+      expect(corners, `a corner of the guide's "${key}" card is under the tab`).toEqual([true, true, true, true]);
+    }
+  });
+});
