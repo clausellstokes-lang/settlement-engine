@@ -218,3 +218,83 @@ especially the top right of the balanced first-hundred paper. A veto there means
 outline's draw (`search2.mjs first-hundred`, and skip k 29), then re-generating, re-pinning nothing else, and running
 the arm. The tool correction: `paperCentre.mjs` reads layers outside `main` that mount during its full-page picture
 (roadmap +5.7 for -1.2); pass `--css tools/paperOnly.css` (this directory) until the tool takes that rule itself.
+
+## THE CHAIR'S RULING (received 2026-12-09 after 04:35 UTC) AND THE DRAW AGAIN
+
+THE RULING, as sent: the new seeds are REFUSED under the owner's law ("keep the organic shape and outline (no straight
+lines ever), an organic fade from the background picture"). In `pictures/first-hundred-paper.jpg` (balanced pane), and
+more mildly at the top right of the balanced New password, the opaque middle's top edge runs straight for a long stretch
+to the top right corner, turns there close to a right angle, drops straight again, and a pale lobe stands beside it: a
+cut sheet with a smudge, not a torn one. STAND: terms and privacy (the bands alone, the page's own noise), roadmap and
+guide (unchanged). DRAWN AGAIN: about, first-hundred, signin (every outline that took a new seed). The merge is HELD:
+this branch is not merged until STATE carries `GROUND SHAPES 1 BUILT <sha>` again, which is written only when the
+re-drawn seeds stand with their proofs.
+
+THE TREE AS IT STANDS (3a5f711a9 onward): `BALANCE` in `scripts/generate-wash-outlines.mjs` still names the refused
+seeds (about 9332, first-hundred 5820, signin 3996). The draw REPLACES those three numbers (and nothing else of the
+table; the bands stay equalised for about and first-hundred unless a test forces otherwise, which is then said), then
+re-generates (`node scripts/generate-wash-outlines.mjs`, `--check`), and runs the arm (`washBalance.test.js`).
+
+### THE DRAW: FOUR TESTS A SEED MUST PASS (the chair's; TODAY'S OWN OUTLINE OF THAT FAMILY IS EACH LIMIT)
+
+Each is read on the model (`tests/helpers/washBalance.js`'s mask, or `tools/shape.mjs`'s `maskModel`, the same
+function), over the whole paper of each staying page (its paper height: first-hundred 1020; about 5784; signin 718 and
+584), both side bands AND the head band's corners (the straight run in the picture lies across the head band's
+right corner, rows about 50 to 180), on two contours: THE EDGE AS SEEN (alpha 0.5) and THE OPAQUE MIDDLE'S EDGE (alpha
+0.9). Trace each contour as a closed polyline (marching squares on the alpha grid at 1 px, then the contour's points).
+1. NO STRAIGHTER RUN. The longest stretch of a contour that stays within 2 px of one straight line (grow a segment
+   from each point while every point between stays within 2 px of the chord; take the longest chord length, px).
+   Limit: today's longest on that outline, each contour separately.
+2. NO SQUARER CORNER. The tightest turn: on each contour, resampled to points 4 px apart along its length, the largest
+   change of heading over a fixed arc of 24 px (degrees). Limit: today's largest on that outline. (A right-angle corner
+   reads near 90; a round lobe of today's reads far less.)
+3. NO LOBE. The width of the fade along the edge: at each point of the 0.5 contour, along its normal, the distance from
+   alpha 0.1 to alpha 0.9; read the widest and the narrowest. Limit: both inside today's range on that outline (the
+   widest no wider than today's widest, the narrowest no narrower than today's narrowest). This catches "crisp beside a
+   pale patch".
+4. THE BALANCE, loosened by the chair: the visible centre within 3 px of the window's middle at 1440x900 on each
+   staying page (the existing arm's model read; its LIMIT 2.5 and the two-lines span may be loosened to 3 px at the page
+   height only by the chair's word, which this ruling gives: "within 3 px ... at 1440 by 900 on each staying page").
+THE ORDER: draw as before (`FNV-1a("<name>:wash:<k>") % 100000`, k = 1, 2, ...), test 4 first (cheap: `tools/bal.mjs`),
+then 1 to 3 on the survivors. If no seed in a large draw (say k to 20,000) passes all four: report how many were
+drawn, which test fails most, and the best three BY PICTURE (the paper alone, today beside each); never loosen a test.
+
+### WHAT THE SUCCESSOR DOES FIRST
+
+1. Write `tools/organic.mjs`: the three readings above from a params object (contours by marching squares on
+   `maskModel`'s grid; the box W = 666 + dl + dr at the page's paper height). Read TODAY'S LIMITS for about (seed 93267,
+   bands 195/190), first-hundred (62469, 198/192), signin (34764, 208/208), and the figures of the refused seeds beside
+   them (9332, 5820, 3996): the refused ones must FAIL (the first-hundred one at least on test 1 or 2: the chair's eye).
+   That is the arm's RED-first. Then terms (72041 at 196/196) and privacy (57608 at 200/200) read on the same table for
+   the owner (they stand; if one fails a test, say so to the chair: do not change it).
+2. The draw, per family; the chosen seeds into `BALANCE`; re-generate; `washBalance.test.js` gets the three tests as
+   arms (today's limits as figures in the test, read from today's figures by the same functions); RED on the refused
+   seeds, green on the chosen.
+3. Proofs on the built tree, as unit 2 ran them (the scratch merge with the sign-in tip cb286882e, `--mode e2e`, base on
+   4191, tip on 4192; HOW THIS SEAT RAN THINGS below): paperCentre with `--css tools/paperOnly.css` at four windows,
+   builtBoxes (moved=0; only the paper's box), paintOrder, printMeasure, the four e2e cases, ten runs of the scroll sitting
+   on /terms only if a mask's form changed (it does not: same SVG, other numbers).
+4. THE TABLE FOR THE OWNER'S LAW (every outline, today beside chosen: longest straight run, tightest turn, widest and
+   narrowest fade, the centre) in this STATE, with how each figure is read (the four points above).
+5. PICTURES, PUSHED ALONE, the sha to the chair at once: New password, Verify and First hundred at 1440x900, today
+   beside balanced; THE PAPER ALONE for about, first-hundred and the sign-in family (today beside chosen):
+   `node tools/pictures.mjs --base http://localhost:4191 --tip http://localhost:4192 --routes ... --out pictures [--paper]`
+   (it writes PNG; convert to JPEG q82 as unit 5 did, about 0.7 MB each).
+6. Then and only then: `GROUND SHAPES 1 BUILT <sha>` in place of the NOT TO BE MERGED line.
+
+HOW THIS SEAT RAN THINGS: `npm ci`; `git worktree add --detach <scratch>/mb HEAD`, then `git merge --no-commit --no-ff
+cb286882e` (WASH_NAMES the union with `signin`, VIEW_GROUNDS both sets, `tests/design/siteGrammarSheet.test.js` ours),
+`node_modules` linked; copy this branch's generator into it, run it; `npm run build -- --mode e2e --outDir ../dist-x`
+(the prerender's failure after it is expected); `npx vite preview --outDir ../dist-x --port <p> --strictPort`. E2E: the
+repository's Playwright wants a browser build this container lacks; a scratch config outside the tree that spreads
+`playwright.config.js` and sets `launchOptions.executablePath: '/opt/pw-browsers/chromium'` on every project (and the
+webServer's `cwd` to the checkout) runs the cases by name. NOTE: `tools/search2.mjs` and `tools/after.mjs` read
+`params(name)`, which now returns the balanced figures; for TODAY's figures use `{ ...p, ...p.own }`.
+
+## GROUND SHAPES 1: CLOSE (replaces the close above)
+
+`GROUND SHAPES 1 STOP the draw`. Units 1, 2 and 5 built and pushed (2e40e75d8, 3a5f711a9, be0932f43); the close of
+12a143301 is superseded by the chair's ruling; the NOT TO BE MERGED line pushed alone at 43641d685. What stands: terms and
+privacy (bands alone), roadmap and guide (unchanged), the model, the arm, the pin moves for terms and privacy. What is
+refused and to be drawn again: the seeds of about, first-hundred and signin. This seat's context will not carry the
+draw and its proofs; the RESUME PLAN is "THE DRAW" and "WHAT THE SUCCESSOR DOES FIRST" above, from this STATE alone.
