@@ -10,7 +10,7 @@
  *
  *   MEASURE=b3Hole.measure.mjs ROW=<name> OUT=<file.jsonl> npx vitest run \
  *     --config docs/chair/2026-12-05/sixteenth/engine-cure/tools/vitest.tools.config.mjs
- * ROW: none | commit | ledger | prose | rename-town | reroll | discard
+ * ROW: none | commit | ledger | ledger-bar | failed | prose | rename-town | reroll | discard
  * Not a test (no `.test.` in its name). Stand-ins as `b3LibraryE2E.measure.mjs`: the auth listener
  * captured; `saves.list` answers the first account its rows; the writers recorded and run (local mode).
  */
@@ -41,6 +41,7 @@ const SAVE_ID = 'save-hole-a';
 const LOCAL_KEY = 'dnd_settlement_saves';
 let world; let record; let listener = null;
 const Views = {};
+let Banner = null;
 const writes = [];
 const tick = () => new Promise((r) => setTimeout(r, 30));
 const settle = async (n = 14) => { for (let i = 0; i < n; i++) await act(async () => { await tick(); }); };
@@ -59,6 +60,7 @@ beforeAll(async () => {
     if (typeof real !== 'function') continue;
     saves[m] = (...a) => { writes.push({ method: m, account: useStore.getState().auth?.user?.id ?? null, namesSave: JSON.stringify(a).includes(SAVE_ID) }); return real(...a); };
   }
+  Banner = (await import('../../../../../../src/components/SessionEvictedBanner.jsx')).default;
   Views.settlements = (await loadCampaignRuntimeView(useStore, () => import('../../../../../../src/components/SettlementsPanel.jsx'))).default;
   Views.generate = (await loadCampaignRuntimeView(useStore, () => import('../../../../../../src/components/GenerateWizard.jsx'))).default;
   Views.screen = (await loadCampaignRuntimeView(useStore, () => import('../../../../../../src/components/screen/DmScreen.jsx'))).default;
@@ -70,7 +72,7 @@ function Shell() {
   const V = Views[r.view];
   if (!V) return null;
   const props = r.view === 'settlements' ? { onNavigate: () => {}, routeId: r.params?.id } : { onNavigate: () => {}, isMobile: false, onSignIn: () => {} };
-  return React.createElement(Suspense, { fallback: null }, React.createElement(V, props));
+  return React.createElement(Suspense, { fallback: null }, Banner ? React.createElement(Banner) : null, React.createElement(V, props));
 }
 const npcNames = (s) => (s?.npcs || []).map((n) => n.name);
 const storedRow = () => (JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]')).find((r) => String(r.id) === SAVE_ID) || null;
@@ -88,6 +90,7 @@ function snap(c, extra = {}) {
 }
 
 const MARK = 'Changed While Signed Out';
+let appliedTown = null; let ledgerChangedTown = null;
 async function useControl(c) {
   const s = useStore.getState();
   const npc = s.settlement.npcs[1];
@@ -95,7 +98,9 @@ async function useControl(c) {
     await act(async () => { navigate('generate'); });
     await settle();
     // The control a signed-out person has: the town's name, click to edit, Enter (DossierHeaderRow).
-    const trigger = [...c.querySelectorAll('[role="button"]')].find((x) => x.textContent.trim() === world.name);
+    // ENGINE-CURE 13: the trigger found by its aria-label (its text carries the pencil glyph too).
+    const trigger = c.querySelector('[role="button"][aria-label="Edit settlement name"]')
+      || [...c.querySelectorAll('[role="button"]')].find((x) => x.textContent.trim() === world.name);
     if (trigger) {
       await act(async () => { fireEvent.click(trigger); });
       await settle(3);
@@ -108,19 +113,86 @@ async function useControl(c) {
       await act(async () => { await useStore.getState().queueEdit('rename-npc', { npcId: npc.id, newName: MARK }); });
     }
     await settle();
-    const page = snap(c, { nameControlDrawn: !!trigger });
+    const page = snap(c, { nameControlDrawn: !!trigger,
+      // ENGINE-CURE 13: every click-to-edit control drawn on the signed-out page (role="button", not <button>).
+      editables: [...c.querySelectorAll('[role="button"]')].map((x) => (x.getAttribute('aria-label') || x.textContent || '').trim().slice(0, 40)) });
     const label = ROW === 'commit' ? 'Commit' : 'Discard';
     const btn = [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === label);
     if (btn) await act(async () => { fireEvent.click(btn); });
     await settle();
-    return { page, drawn: !!btn, after: snap(c), liveHasMark: npcNames(useStore.getState().settlement).includes(MARK) };
+    return { page, drawn: !!btn, after: snap(c), liveHasMark: JSON.stringify(useStore.getState().settlement || {}).includes(MARK) };
   }
-  if (ROW === 'ledger') {
+  if (ROW === 'ledger' || ROW === 'ledger-bar' || ROW === 'failed') {
     await act(async () => { navigate('screen'); });
     await settle();
-    const page = snap(c);
+    const page = snap(c, { editables: [...c.querySelectorAll('[role="button"]')].map((x) => (x.getAttribute('aria-label') || x.textContent || '').trim().slice(0, 40)) });
     const ledgerDrawn = /table ledger|record/i.test(c.textContent || '');
-    return { page, ledgerDrawn };
+    // ENGINE-CURE 13: the entry recorded and applied by the panel's own controls ("Record it", then
+    // "Apply them"): a kind that needs neither the canon phase nor a hand-picked target when one is offered.
+    const kindSel = c.querySelector('select[aria-label="What happened"]');
+    if (kindSel) await act(async () => { fireEvent.change(kindSel, { target: { value: 'obligation' } }); });
+    await settle(3);
+    const targetSel = c.querySelector('select[aria-label="Who or what"]');
+    const firstTarget = targetSel ? [...targetSel.options].map((o) => o.value).find(Boolean) : null;
+    if (targetSel && firstTarget) await act(async () => { fireEvent.change(targetSel, { target: { value: firstTarget } }); });
+    const flavor = c.querySelector('textarea[aria-label="In your own words"]');
+    if (flavor) await act(async () => { fireEvent.change(flavor, { target: { value: MARK } }); });
+    const recordBtn = [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Record it');
+    const recordEnabled = !!recordBtn && !recordBtn.disabled;
+    if (recordEnabled) await act(async () => { fireEvent.click(recordBtn); });
+    await settle();
+    const recorded = snap(c);
+    if (ROW === 'failed') {
+      // ENGINE-CURE 13, unit 2b's measure (i) to (iii), BEFORE the build: the commit answered as the ruled
+      // form will answer it (nothing applied, the intents left staged), by a stand-in for the store's
+      // action; what each caller prints in that state, beside the eviction's banner.
+      const realCommit = useStore.getState().commitPendingEdits;
+      const calls = [];
+      const stub = async (sel) => { calls.push(sel); return { ok: false, status: 'failed', applied: [], failed: [], receipts: [] }; };
+      useStore.setState({ commitPendingEdits: stub });
+      await settle(2);
+      const stubInPlace = useStore.getState().commitPendingEdits === stub;
+      const banner = () => /Signed out because your account signed in on another device/.test(c.textContent || '');
+      const ledgerApply = [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Apply them');
+      if (ledgerApply) await act(async () => { fireEvent.click(ledgerApply); });
+      await settle();
+      const ledgerFailed = snap(c, { banner: banner() });
+      await act(async () => { navigate('generate'); });
+      await settle();
+      const barCommit = [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Commit');
+      if (barCommit) await act(async () => { fireEvent.click(barCommit); });
+      await settle();
+      const barFailed = snap(c, { banner: banner() });
+      useStore.setState({ commitPendingEdits: realCommit });
+      // (iii) the direct callers of the whole-town writer, while evicted: every write recorded.
+      const storedBefore = JSON.stringify(storedRow());
+      writes.length = 0;
+      await act(async () => { useStore.getState().applyUserEditAction('npc', 1, 'secret.what', MARK); });
+      await act(async () => { useStore.getState().revertUserEditAction('npc', 1, 'secret.what'); });
+      await act(async () => { useStore.getState().persistActiveSaveEdit(); });
+      await settle();
+      const direct = { writes: writes.splice(0), storedUnchanged: JSON.stringify(storedRow()) === storedBefore };
+      return { page, recordEnabled, recorded, stubInPlace, ledgerApplyDrawn: !!ledgerApply, barCommitDrawn: !!barCommit, ledgerFailed, barFailed, commitCalls: calls.length, direct };
+    }
+    if (ROW === 'ledger-bar') {
+      // ENGINE-CURE 13: the entry staged by the Ledger, seen from the generate page: is the bar drawn, and its Commit?
+      await act(async () => { navigate('generate'); });
+      await settle();
+      const onGenerate = snap(c);
+      const commitBtn = [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Commit');
+      if (commitBtn) await act(async () => { fireEvent.click(commitBtn); });
+      await settle();
+      return { page, recordEnabled, recorded, onGenerate, barCommitDrawn: !!commitBtn, afterBarCommit: snap(c) };
+    }
+    const apply = [...c.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Apply them');
+    const townBefore = JSON.stringify(useStore.getState().settlement);
+    if (apply) await act(async () => { fireEvent.click(apply); });
+    await settle();
+    appliedTown = JSON.stringify(useStore.getState().settlement);
+    ledgerChangedTown = appliedTown !== townBefore;
+    return { page, ledgerDrawn, recordEnabled, firstTarget, recorded, applyDrawn: !!apply, after: snap(c),
+      liveHasMark: JSON.stringify(useStore.getState().settlement || {}).includes(MARK),
+      campaignHasMark: JSON.stringify({ l: useStore.getState().eventLog, c: useStore.getState().campaignState }).includes(MARK) };
   }
   if (ROW === 'prose') {
     await act(async () => { navigate('generate'); });
@@ -191,6 +263,8 @@ describe('unit 2a (ENGINE-CURE 12): every way the town changes while signed out,
       row: ROW, opened: { activeSaveId: opened.activeSaveId, townOnScreen: opened.townOnScreen },
       signedOutLibrary, used, beforeSignIn, afterReopen, writesAtSignIn: writes.splice(0),
       liveHasMark: JSON.stringify(live || {}).includes(MARK), storedHasMark: JSON.stringify(stored || {}).includes(MARK),
+      ledgerChangedTown, liveIsApplied: appliedTown ? JSON.stringify(live) === appliedTown : null,
+      storedIsApplied: appliedTown ? JSON.stringify(stored?.settlement) === appliedTown : null,
     });
     cleanup();
   }, 240_000);

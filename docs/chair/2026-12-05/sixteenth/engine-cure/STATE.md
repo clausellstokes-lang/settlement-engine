@@ -1626,3 +1626,19 @@ town has the edit before the sign-in, the stored row and the live town lack it a
 on (E-60 is ENGINE-CURE 11's last; the chair's prompt says "on from E-62": the successor asks or takes E-61).
 The reader's table and the owner's table stand as ENGINE-CURE 11 closed them; this seat edited no test and no file
 under `src/`, and adds no sentence. The lane's gates: no source changed; the push hook's three gates.
+
+## ENGINE-CURE 13: seat started
+`git rev-parse HEAD` at the start: cdd10722a8b2c16d71c67745433361d785d8b0fb (the local checkout was at 37afa8169, an
+ancestor; fast-forwarded, nothing local lost). Times UTC, 2026-12-09 from 01:07. Plants from E-62 (E-61 is taken:
+`plants-ec11.mjs` records it as tried, red nothing).
+
+## ENGINE-CURE 13: UNIT 2a-REST, THE TWO CELLS NOT EXECUTED. MEASURED BY EXECUTION; ONE ROW DIFFERS (sent to the chair before the build)
+Tool `tools/b3Hole.measure.mjs`, extended by this seat (the name control found by its aria-label; every click-to-edit
+control listed; the Ledger's "Record it" and "Apply them" clicked; ROW=ledger-bar; ROW=failed for unit 2b's measure).
+| # | Cell | Executed |
+|---|---|---|
+| 1s | the staging control signed out (the town's name, click to edit) | NOT DRAWN. On the generate page the dossier header is suppressed (`OutputContainer` `hideHeader` in the embedded generate view), so `DossierHeaderRow`'s name control is not on that page; the signed-out generate page draws NO click-to-edit control at all (no `role="button"` element), and the DM Screen draws none either. The one staging control a signed-out person has is the Table Ledger's "Record it" (DM Screen). |
+| 3 | a Table Ledger entry recorded and committed signed out | AS THE TABLE SAYS. "Record it" is enabled (kind "A burden taken on", the first target offered); the entry is staged under the town's draft key; "Apply them" applies it to the live town (the town changes); nothing is written; no note. After the same account signs in and the Library reopens the save, neither the live town nor the stored row holds it; nothing is said. |
+| 1 | the bar's "Commit" (generate page) | REACHABLE signed out by one road: an entry recorded on the DM Screen's Ledger shows in the generate page's bar ("1 unsaved change ... recorded a table event"); its Commit applies it, nothing is written, the reopen drops it, nothing is said. |
+SO the hole stands as ruled (the commit, through both callers), entered only by a Ledger entry. The ruled form of 2b
+covers it unchanged.
