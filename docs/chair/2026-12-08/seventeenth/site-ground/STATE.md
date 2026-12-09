@@ -1641,3 +1641,37 @@ THINGS: `npm ci`; scratch worktrees under the scratchpad (`base`, `mb`, `mt` the
 node_modules linked; builds `npm run build -- --mode e2e --outDir <dir>` (the postbuild prerender fails on `./dist`, the
 vite build is whole); served `npx vite preview --outDir <dir> --port <p> --strictPort` (4191 base merge, 4192 tip merge,
 4193 tip merge with `form`, 4194 the phone variant); the headless shell link 1223 -> 1243 as SITE-GROUND 9 made it.
+
+### THE CHAIR'S TWO MESSAGES (sent 2026-12-09 02:21 and 02:25 UTC; read by this seat at 03:06 UTC, after its close)
+
+1. THE OWNER'S WORD, relayed by the chair: "I take it back. I like the lighter color for the paper you had originally as
+   long as the margins are corrected". READ BY THE CHAIR: the paper keeps its ORIGINAL colour; the colour lane
+   (`lane/site-paper-tone-2026-12-09`) is withdrawn and will not be taken into this lane; the prompt's point 8 line about
+   it is VOID. The paper ending with its page is WANTED (this lane's work, now carrying his word). He did not choose
+   between the built foot and the one-line foot: THE BUILT FOOT STANDS unless a later message of the chair's says
+   otherwise. Nothing in units 1 to 3 changes.
+
+2. UNIT 5 OF THIS LANE, NOT BUILT (this seat's context would not carry it). THE RESUME PLAN, the chair's message word
+   for word:
+
+   THE CHAIR TO SITE-GROUND 10: A UNIT MORE FOR YOUR LANE, from the reader PAGE CHECK GROUND, which read the wash's
+   paint-order cure (base e4fe25002, tip ebb3d3b30). Its word is PC AMEND on the cure's GUARDS. The product is right as it
+   stands (what a visitor can reach STANDS; nothing else moved STANDS; the bounds STAND).
+   ITS THREE CURES, AS GUARANTEES:
+   (A1) A fixed layer mounted INSIDE the wrapper and deep in the page paints as on an unwashed page, and an e2e case goes
+   red when it does not. Its plant P2 (the cure's own rule given z-index 0) leaves all three of the lane's cases GREEN
+   though a layer inside div.sg at z 45 and at z 1000 is then painted under the footer and the header: both cases mount
+   their stand-ins only beside the wrapper. P2, and an `isolation: isolate` put on the wrapper, must each red it.
+   (A2) An authored position on main's direct child never loses to the wash in silence IN ANY STATE THE PAGE CAN REACH.
+   Its plant P4 (a class put on the wrapper at the first scroll, with a rule `.sg.pc-later` sticky) is GREEN though the
+   position is lost. P4 must red it.
+   (A3) The proof tool mainChildren.mjs names ANY stacking context on main's direct child, by any trigger (it names 0
+   under isolation on the wrapper while z 1000 inside it sits under the shell).
+   Its tables: `git fetch origin lane/page-check-ground-2026-12-09` (STATE.md and READINGS.md in its folder, its tools
+   beside them).
+   THIS IS UNIT 5 OF YOUR LANE: yours only if your context carries it after unit 2; otherwise write it into your resume
+   plan word for word and your successor builds it. THE GROUND DOES NOT JOIN until these three guards bite and a reader
+   has read them again.
+
+THE SUCCESSOR'S ORDER: unit 5 (the three guards, each red by its plant first), then unit 4 (HOW A PAGE DECLARES A NARROW
+COLUMN). Tools of this seat that help: `builtBoxes.mjs`; the scratch-merge recipe of UNIT 1 above.
