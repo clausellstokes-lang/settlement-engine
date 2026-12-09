@@ -12,7 +12,7 @@ Base 36da4bddd50fa3510a248b78cf6b2f819630c07f. Cures: P41 afe49603d, P41b 8a4bfb
 | P41b | PD STANDS UNDER A SIMULATED KEYBOARD | the owner's look settles it (R2's three things) |
 | P43 | PD STANDS UNDER A SIMULATED KEYBOARD | the owner's look settles it (R2's three things) |
 | P44 | to come with R4 (R1's figures below hold) | |
-| P42 | to come with R3 (R1's figures below hold) | |
+| P42 | PD AMEND | at rest the tab covers the "Back" of the 11 compendium section pages at all three phones: a tap on "Back" opens the chat (R3) |
 
 ## METHOD
 
@@ -67,4 +67,31 @@ THE THREE THINGS FOR THE OWNER'S OWN PHONE:
 2. Send one message, then tap the box again with the keyboard up: the grown chat's typing row stands just above the keyboard in the same way, not a thumb's width above it. (P41b)
 3. Put the keyboard away with the chat still open: the chat stands on the bottom bar with every button of the bar showing below it, and the send arrow and the cross each take a tap. (P41 on a real device, its own bar and inset)
 
-STATE: R1 and R2 read; R3 next, then R4 to R8.
+## R3. P42, "AT REST IT COVERS NO CONTROL ON ANY PAGE": MY OWN CENSUS
+
+Instrument: `tools/pd-census.cjs` (digest `tools/pd-census-digest.cjs`). Paths (`out/paths.json`, 40): the 28 routes of `src/lib/routes.js` on which the door is allowed (the retired ones land where they redirect), `/`, and the compendium's 11 section pages (`/compendium/<slug>`, from `staticUrls()`, reached by a tap on their links in /compendium). Each at 390x844, 430x932, 360x640, signed out and with the mock session, base and tip. A control: every visible `a[href]`, button, input, select, textarea, summary, ARIA button, link, tab, checkbox, switch, menuitem and focusable element in the viewport, the tab's own excepted. The test: the tab's WHOLE box against each control's WHOLE box (any overlap of area above 0), and separately every control whose edge comes within 8 px. Then a screen down, at the end, and SWEPT: every 24 px of scroll from the top to the end, each control that passes under the tab named once. 480 page readings, 0 errors; the sweeps read 30,204 scroll positions at the base (9,998, 9,421 and 10,785 at 390, 430 and 360) and as many at the tip. Readings in `out/census.jsonl`, digest `out/census-digest.txt`.
+
+SIGNED OUT: the tab is drawn on 0 of 40 paths at every size, at base and tip (the door draws nothing for a visitor without the Surveyor).
+
+AT REST, WITH THE SESSION (overlaps of area above 0):
+
+| tree | 390x844 | 430x932 | 360x640 |
+|---|---|---|---|
+| base (44 by 44, the left edge's middle, an empty box) | 6: /about/guide "Quick start" 24x21 and "Power user" 24x6; slivers of 1 px on /compendium/powers, /living-world, /a-z (3) | 6: /create and /workshop "Basic" 11x34; /about/guide "Power user" 24x44; slivers on /compendium/powers and /a-z (3) | 4: /create and /workshop "Thorpe" 11x28; /settlements "New campaign" 16x19; /gallery "Settlements" 12x19 |
+| tip (116.5 by 44 at (0, 96)) | 11: the "Back" button of every compendium section page, 45x41 of it | 11: the same, 45x41 | 11: the same, 45x36 |
+
+THE FINDING. On all 11 compendium section pages (/compendium/tiers, economy, powers, institutions, magic-and-religion, stress, calamity, neighbours, operations, living-world, a-z) the page's own "Back" button (box 28,93,45,44 at 390x844) lies under the tab at rest. By a real touch tap (`tools/pd-back.cjs`, `out/back.jsonl`; /compendium/tiers reached by a tap on "Tiers"): at the tip only 22 of 506 grid points of "Back" are its own at 390x844 (44 at 430x932, 68 at 360x640); its centre is the tab's; a tap at its centre OPENS THE SURVEYOR CHAT and the page stays; at the base the same tap goes back to /compendium (503 of 506 its own). The builders' census read 28 paths and did not read these 11 pages; their case reads two cards of /about/guide. So P42's tab at rest covers a control on 11 pages at all three sizes, where the base's tab covered none of them; the tip covers 11 controls at rest at each size, the base 6, 6 and 4.
+
+THE DM SCREEN AT 360x640 (`tools/pd-screen-edge.cjs`): the tab's foot at y 140, the "DM view" button's top at 140.34: a 0.34 px gap (at 390x844, 5.06 px). `elementFromPoint` 1 px above that top is the tab; at the top and 1 px into it, the control's own wrapper; from 2 px in, the control. A touch tap 1 px into "DM view" reaches the page (its wrapper), not the tab; the chat stays closed. So the tab does not take that control's own edge in the browser; a fingertip is some 40 px across, and where a tap aimed at the control's upper edge also covers the tab, the phone's own touch adjustment decides (inferred, not measurable here).
+
+SCROLLED. The tab is fixed at (0, 96); what passes under it is the page's own left column, 96 to 140 px from the screen's top, as a person scrolls. A screen down: 5, 8 and 8 controls under the tab at the tip (390, 430, 360), 4, 3 and 2 at the base; at the end, 4, 10 and 10 at the tip, 3, 5 and 0 at the base. Swept through every scroll position: 333, 316 and 364 distinct controls pass under the tip's tab (273, 263 and 290 under the base's); most on /compendium/a-z (about 220 at each size, its left-hand list of terms), then /about/guide (16 to 17), /pricing (6 to 14), the compendium's sections, /create (the size buttons "Thorpe" and "Hamlet" at the page's top, "Basic", the "Visit" cards), /settlements ("New settlement", "New campaign"). What a person meets: while they scroll, the left part of the row that passes just under the header is behind the tab, and a tap there opens the chat; at rest the tab sits where the compendium pages put their "Back".
+
+THE HEADER AND THE FLOATING BUTTONS (`tools/pd-float.cjs`, `out/float.jsonl`, /about/guide at the top, a screen down and at the end): the header's controls end at y 44, the tab begins at 96: 52 px clear at every size. The only floating scroll button drawn in these readings is "Scroll to top" at the right edge (330,674 at 390x844; 370,762 at 430x932; 300,470 at 360x640), never near the tab; "Scroll to bottom" was not drawn in these readings. In the census, at rest and in every sweep, no control of the header, the bar or the floating buttons ever met the tab: all overlaps are the page's.
+
+A MADE SETTLEMENT OPEN (`PD_MADE=1`, `out/census-made.jsonl`: /create, "Forge a town" pressed, the reveal skipped, the dossier drawn with "Save to Library"): at rest the tip's tab covers the dossier's own "Back" (53x33 of it at 390x844, 53x39 at 430x932, 53x28 at 360x640); the base's tab covered a sliver (31x44) of the dossier's title strip. By a real tap (`tools/pd-made-back.cjs`, `out/made-back.jsonl`, 390x844): the dossier's "Back" at 28,85,53,44, its centre the tab's at the tip, and a tap there OPENS THE CHAT; at the base its centre is its own and the chat stays closed. A screen down and at the end, the tip's tab lies over the dossier's sticky title strip (104x44) and the "Systems Health" toggle (101x18 to 101x21); swept, 9 to 11 controls of the dossier pass under it (6 at the base).
+
+## WORD FOR P42 (R3)
+
+`PD AMEND`. What stands: on a phone held upright the tab shows "Ask the Surveyor" inside its own 116.5 by 44 box at opacity 1 (R1), it is never the empty box at rest, and it is not drawn while the first-open chat is up (visibility hidden, its centre the page's). What must change, as a guarantee: AT REST, ON A PHONE, THE TAB'S BOX MEETS NO CONTROL'S BOX ON ANY PAGE A PERSON CAN REACH, THE COMPENDIUM'S ELEVEN SECTION PAGES INCLUDED: THEIR "BACK" TAKES ITS OWN TAP AND GOES BACK, AND SO DOES A MADE SETTLEMENT'S "BACK", AT 360x640, 390x844 AND 430x932. As built, a tap on "Back" in any compendium section, or on a made settlement's "Back", opens the chat instead.
+
+STATE: R1, R2 and R3 read; R4 to R8 next.

@@ -72,6 +72,30 @@ async function run() {
   for (const tree of TREES) for (const [w, h] of PHONES) for (const sess of SESSIONS) {
     const ctx = await context(b, { w, h, phone: true, signedIn: sess === 'in' });
     const page = await ctx.newPage();
+    if (process.env.PD_MADE === '1') {
+      // A made settlement open: /create, the generate press, the reveal skipped, the dossier up.
+      const key = { tree, size: `${w}x${h}`, sess, path: '/create (a made settlement)' };
+      try {
+        await page.goto(URLS[tree] + '/create');
+        await settle(page);
+        await page.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click({ timeout: 10000 });
+        await page.waitForTimeout(12000);
+        await page.keyboard.press('Escape').catch(() => {});
+        await page.waitForTimeout(3000);
+        const made = await page.evaluate(() => [...document.querySelectorAll('button')].some((e) => e.getBoundingClientRect().width > 0 && /Save to Library/.test(e.textContent || '')));
+        if (!made) throw new Error('no dossier: Save to Library not drawn');
+        await settle(page);
+        const rest = await page.evaluate(censusInPage);
+        await page.evaluate(() => window.scrollTo(0, innerHeight)); await frames(page);
+        const one = await page.evaluate(censusInPage);
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await frames(page);
+        const end = await page.evaluate(censusInPage);
+        await page.evaluate(() => window.scrollTo(0, 0)); await frames(page);
+        rec({ ...key, landed: new URL(page.url()).pathname, rest, one, end, sweep: await sweep(page) });
+      } catch (e) { rec({ ...key, error: String(e.message || e).slice(0, 160) }); }
+      await ctx.close();
+      continue;
+    }
     for (const p of PATHS) {
       const key = { tree, size: `${w}x${h}`, sess, path: p };
       try {

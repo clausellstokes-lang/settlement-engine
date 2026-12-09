@@ -1,0 +1,6 @@
+{"tree":"base","size":"390x844","from":"/compendium/tiers","back":[28,93,45,44],"tab":[0,400,44,44],"centre":"BACK","grid":"503/506","tapAtBackCentre":{"url":"/compendium","chat":null}}
+{"tree":"base","size":"430x932","from":"/compendium/tiers","back":[28,99,45,44],"tab":[0,444,44,44],"centre":"BACK","grid":"503/506","tapAtBackCentre":{"url":"/compendium","chat":null}}
+{"tree":"base","size":"360x640","from":"/compendium/tiers","back":[28,88,45,44],"tab":[0,298,44,44],"centre":"BACK","grid":"503/506","tapAtBackCentre":{"url":"/compendium","chat":null}}
+{"tree":"tip","size":"390x844","from":"/compendium/tiers","back":[28,93,45,44],"tab":[0,96,116.5,44],"centre":"TAB","grid":"22/506","tapAtBackCentre":{"url":"/compendium/tiers","chat":"sf-door-panel sf-door-composer sf-door-panel--sheet"}}
+{"tree":"tip","size":"430x932","from":"/compendium/tiers","back":[28,99,45,44],"tab":[0,96,116.5,44],"centre":"TAB","grid":"44/506","tapAtBackCentre":{"url":"/compendium/tiers","chat":"sf-door-panel sf-door-composer sf-door-panel--sheet"}}
+{"tree":"tip","size":"360x640","from":"/compendium/tiers","back":[28,88,45,44],"tab":[0,96,116.5,44],"centre":"TAB","grid":"68/506","tapAtBackCentre":{"url":"/compendium/tiers","chat":"sf-door-panel sf-door-composer sf-door-panel--sheet"}}

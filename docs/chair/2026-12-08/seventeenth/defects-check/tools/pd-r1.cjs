@@ -55,7 +55,7 @@ async function run() {
     for (const [w, h] of SIZES) {
       const phone = w < 640;
       for (const mode of (phone ? ['A', 'B'] : ['A'])) {
-        const ctx = await context(b, { w, h, phone, signedIn: true, vvStub: mode === 'B' });
+        const ctx = await context(b, { w, h, phone: phone || process.env.PD_FORCE_TOUCH === '1', signedIn: true, vvStub: mode === 'B' });
         const page = await ctx.newPage();
         const errs = [];
         page.on('pageerror', (e) => errs.push(String(e).slice(0, 120)));

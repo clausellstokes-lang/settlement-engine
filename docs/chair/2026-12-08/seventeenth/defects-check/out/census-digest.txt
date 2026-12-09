@@ -1,0 +1,60 @@
+== base 390x844 out: paths 40, tab drawn on 0, errors 0
+  at rest, overlaps 0: 
+  at rest, touching or within 8 px 0: 
+  a screen down, overlaps 0; at the end, overlaps 0
+  swept (0 scroll positions): controls passing under the tab 0, by kind {}
+== base 390x844 in: paths 40, tab drawn on 40, errors 0
+  at rest, overlaps 6: /about/guide: PAGE a "Quick startThe sixty-second " 24x21 | /about/guide: PAGE a "Power userSliders, stress co" 24x6 | /compendium/powers: PAGE button "All" 1x40 | /compendium/living-world: PAGE button "Show keys" 1x12 | /compendium/a-z: PAGE a "Add a map labelOperation" 1x24 | /compendium/a-z: PAGE a "Add a map markerOperation" 1x17
+  at rest, touching or within 8 px 4: /compendium: PAGE a "Powers30" gap0 | /gallery: PAGE input "Search settlements" gap0 | /gallery: PAGE select "Sort settlements" gap0 | /compendium/a-z: PAGE a "Add a map forestOperation" gap1.4
+  a screen down, overlaps 4; at the end, overlaps 3
+  swept (9998 scroll positions): controls passing under the tab 273, by kind {"PAGE":273}
+== base 430x932 out: paths 40, tab drawn on 0, errors 0
+  at rest, overlaps 0: 
+  at rest, touching or within 8 px 0: 
+  a screen down, overlaps 0; at the end, overlaps 0
+  swept (0 scroll positions): controls passing under the tab 0, by kind {}
+== base 430x932 in: paths 40, tab drawn on 40, errors 0
+  at rest, overlaps 6: /create: PAGE button "Basic" 11x34 | /about/guide: PAGE a "Power userSliders, stress co" 24x44 | /workshop>/create: PAGE button "Basic" 11x34 | /compendium/powers: PAGE button "Criminal" 1x40 | /compendium/a-z: PAGE a "Add a map placementOperation" 1x20 | /compendium/a-z: PAGE a "Add a settlement to a campai" 1x22
+  at rest, touching or within 8 px 5: /compendium: PAGE a "Powers30" gap0 | /compendium: PAGE a "Magic & Religion" gap0 | /gallery: PAGE select "Sort settlements" gap0 | /compendium/a-z: PAGE a "Add a map markerOperation" gap6.3 | /compendium/a-z: PAGE a "Advance the worldOperation" gap3.7
+  a screen down, overlaps 3; at the end, overlaps 5
+  swept (9421 scroll positions): controls passing under the tab 263, by kind {"PAGE":263}
+== base 360x640 out: paths 40, tab drawn on 0, errors 0
+  at rest, overlaps 0: 
+  at rest, touching or within 8 px 0: 
+  a screen down, overlaps 0; at the end, overlaps 0
+  swept (0 scroll positions): controls passing under the tab 0, by kind {}
+== base 360x640 in: paths 40, tab drawn on 40, errors 0
+  at rest, overlaps 4: /create: PAGE button "Thorpe5-30" 11x28 | /settlements: PAGE button "New campaign" 16x19 | /workshop>/create: PAGE button "Thorpe5-30" 11x28 | /gallery: PAGE button "Settlements" 12x19
+  at rest, touching or within 8 px 2: /compendium: PAGE a "Tiers & Routes6" gap0 | /about/guide: PAGE a "Quick startThe sixty-second " gap1.2
+  a screen down, overlaps 2; at the end, overlaps 0
+  swept (10785 scroll positions): controls passing under the tab 290, by kind {"PAGE":290}
+== tip 390x844 out: paths 40, tab drawn on 0, errors 0
+  at rest, overlaps 0: 
+  at rest, touching or within 8 px 0: 
+  a screen down, overlaps 0; at the end, overlaps 0
+  swept (0 scroll positions): controls passing under the tab 0, by kind {}
+== tip 390x844 in: paths 40, tab drawn on 40, errors 0
+  at rest, overlaps 11: /compendium/tiers: PAGE button "Back" 45x41 | /compendium/economy: PAGE button "Back" 45x41 | /compendium/powers: PAGE button "Back" 45x41 | /compendium/institutions: PAGE button "Back" 45x41 | /compendium/magic-and-religion: PAGE button "Back" 45x41 | /compendium/stress: PAGE button "Back" 45x41 | /compendium/calamity: PAGE button "Back" 45x41 | /compendium/neighbours: PAGE button "Back" 45x41 | /compendium/operations: PAGE button "Back" 45x41 | /compendium/living-world: PAGE button "Back" 45x41 | /compendium/a-z: PAGE button "Back" 45x41
+  at rest, touching or within 8 px 2: /screen: PAGE button "DM view" gap5.1 | /screen: PAGE button "Player view" gap5.1
+  a screen down, overlaps 5; at the end, overlaps 4
+  swept (9998 scroll positions): controls passing under the tab 333, by kind {"PAGE":333}
+== tip 430x932 out: paths 40, tab drawn on 0, errors 0
+  at rest, overlaps 0: 
+  at rest, touching or within 8 px 0: 
+  a screen down, overlaps 0; at the end, overlaps 0
+  swept (0 scroll positions): controls passing under the tab 0, by kind {}
+== tip 430x932 in: paths 40, tab drawn on 40, errors 0
+  at rest, overlaps 11: /compendium/tiers: PAGE button "Back" 45x41 | /compendium/economy: PAGE button "Back" 45x41 | /compendium/powers: PAGE button "Back" 45x41 | /compendium/institutions: PAGE button "Back" 45x41 | /compendium/magic-and-religion: PAGE button "Back" 45x41 | /compendium/stress: PAGE button "Back" 45x41 | /compendium/calamity: PAGE button "Back" 45x41 | /compendium/neighbours: PAGE button "Back" 45x41 | /compendium/operations: PAGE button "Back" 45x41 | /compendium/living-world: PAGE button "Back" 45x41 | /compendium/a-z: PAGE button "Back" 45x41
+  at rest, touching or within 8 px 0: 
+  a screen down, overlaps 8; at the end, overlaps 10
+  swept (9421 scroll positions): controls passing under the tab 316, by kind {"PAGE":316}
+== tip 360x640 out: paths 40, tab drawn on 0, errors 0
+  at rest, overlaps 0: 
+  at rest, touching or within 8 px 0: 
+  a screen down, overlaps 0; at the end, overlaps 0
+  swept (0 scroll positions): controls passing under the tab 0, by kind {}
+== tip 360x640 in: paths 40, tab drawn on 40, errors 0
+  at rest, overlaps 11: /compendium/tiers: PAGE button "Back" 45x36 | /compendium/economy: PAGE button "Back" 45x36 | /compendium/powers: PAGE button "Back" 45x36 | /compendium/institutions: PAGE button "Back" 45x36 | /compendium/magic-and-religion: PAGE button "Back" 45x36 | /compendium/stress: PAGE button "Back" 45x36 | /compendium/calamity: PAGE button "Back" 45x36 | /compendium/neighbours: PAGE button "Back" 45x36 | /compendium/operations: PAGE button "Back" 45x36 | /compendium/living-world: PAGE button "Back" 45x36 | /compendium/a-z: PAGE button "Back" 45x36
+  at rest, touching or within 8 px 2: /screen: PAGE button "DM view" gap0.3 | /screen: PAGE button "Player view" gap3.2
+  a screen down, overlaps 8; at the end, overlaps 10
+  swept (10785 scroll positions): controls passing under the tab 364, by kind {"PAGE":364}
