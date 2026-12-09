@@ -12,6 +12,9 @@
 //
 //   node scrollPasses.mjs --set base=<work dir> --set tip=<work dir> --row create-basic@1440 --row terms@390 \
 //        [--runs 3] [--measure-only]   (a row `id@width:label,label` is taken on those sets alone)
+//        [--css <label>=<css>]   (SITE-PAGE CREATE G, unit 0: a style added to the opened page of that set alone,
+//        after its action and before the pass, as traceLayers.mjs's --css; a plant taken in the page. The counting
+//        is unchanged.)
 //
 // One sitting: for run 1..N, for each row, for each set in the order given, one measure (turn about). One JSON
 // line a measure. --measure-only prints, for each row and set, the page's height in screens and takes no scroll.
@@ -29,12 +32,13 @@ const require = createRequire(join(ROOT, 'package.json'));
 const { chromium } = require('playwright');
 
 const argv = process.argv.slice(2);
-const sets = []; const rows = []; let runs = 3; let measureOnly = false;
+const sets = []; const rows = []; let runs = 3; let measureOnly = false; const cssOf = {};
 for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--set') { const [k, v] = argv[++i].split('='); sets.push({ label: k, work: resolve(v) }); }
   else if (argv[i] === '--row') { const [rw, only] = argv[++i].split(':'); const [id, w] = rw.split('@'); rows.push({ id, width: +w, only: only ? only.split(',') : null }); }
   else if (argv[i] === '--runs') runs = +argv[++i];
   else if (argv[i] === '--measure-only') measureOnly = true;
+  else if (argv[i] === '--css') { const a = argv[++i]; const k = a.slice(0, a.indexOf('=')); cssOf[k] = a.slice(a.indexOf('=') + 1); }
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ico': 'image/x-icon', '.txt': 'text/plain' };
@@ -71,11 +75,12 @@ async function open(set, page, width) {
   await p.goto(set.servers[page.server].url + page.path, { waitUntil: 'load', timeout: 45000 });
   await settle(p);
   if (page.action) { await ACTIONS[page.action](p); await settle(p); }
+  if (cssOf[set.label]) { await p.addStyleTag({ content: cssOf[set.label] }); await p.waitForTimeout(500); }
   await p.waitForTimeout(1500);
   return { ctx, p };
 }
 
-const sitting = { started: new Date().toISOString(), sets: sets.map((s) => ({ label: s.label, head: s.head })), runs };
+const sitting = { started: new Date().toISOString(), sets: sets.map((s) => ({ label: s.label, head: s.head, css: cssOf[s.label] || null })), runs };
 console.log(JSON.stringify({ sitting }));
 for (let run = 1; run <= (measureOnly ? 1 : runs); run++) {
   for (const r of rows) {

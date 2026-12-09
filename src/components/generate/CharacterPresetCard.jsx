@@ -35,30 +35,15 @@
 
 import { useStore } from '../../store/index.js';
 import { ARCHETYPES, ARCHETYPE_GROUPS, archetypePatch } from './characterPresets.js';
-import { INK, BODY, SECOND, BORDER, sans, serif_, FS, SP, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import PrioritySliders from './PrioritySliders.jsx';
 import { crChipStyle } from './crChip.js';
-
-const PARCHMENT = swatch['#F7F0E4'];
 
 /** The one read of an archetype's description: the chip's title, on both paths. */
 function archetypeTitle(a) { return a.desc; }
 
 const RANDOM_KEY = '__random__';
 const CUSTOM_KEY = '__custom__';
-
-// Shared chip geometry. The chips read compact (FS.xs), but the interactive box
-// is held at the ~44px touch-target floor (WCAG 2.5.8 / 2.5.5) via minHeight +
-// generous vertical padding — NOT shrunk to the glyph. Earlier these set
-// `minHeight: 'auto'`, which defeated Button sm's 32px floor and left a ~21px hit
-// area; this restores a reachable target without enlarging the visual text.
-const CHIP_STYLE = {
-  fontSize: FS.xs,
-  padding: '10px 12px',
-  minHeight: 44,
-  fontFamily: sans,
-};
 
 /**
  * Infer which archetype (if any) the current sliders match — so reopening the
@@ -158,130 +143,58 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
     ? 'Pick an archetype to shape the five priorities, choose Random to roll them for each settlement, or set Custom and tune the sliders yourself.'
     : 'Pick an archetype to shape the settlement. The simulator rolls the finer priorities for you.';
 
-  // ON THE SHEET (SITE-PAGE CREATE C, 2026-12-08): the basic path (Basic, and Advanced on a phone, which is handed
-  // `advanced={false}`) is a section of Create's working sheet: the grammar's h2 over its two lines, each group under
-  // the grammar's label, the archetypes as the page's square chips (src/components/generate/crChip.js; the chosen one
-  // inked AND heavier, `aria-pressed` as before). The card's box, its fill and its edge go; every word, handler and
-  // title stays. No tick before the chosen name (the sample's ruling (2), SITE-PAGE CREATE D): its weight and
-  // `aria-pressed` tell it, beside its ink. The advanced path below is untouched (a later seat's).
-  if (!advanced) {
-    return (
-      <section className="cr-section" aria-labelledby="cr-character">
-        <h2 id="cr-character">Character</h2>
-        <p className="sg-help-line">Pick a settlement archetype to shape it in one tap</p>
-        <p className="sg-help-line cr-explainer">{explainer}</p>
-        {ARCHETYPE_GROUPS.filter(g => magicExists || g.label !== 'Arcane').map(({ label, keys }) => (
-          <div key={label} className="cr-groupbox">
-            <p className="sg-label cr-group">{label}</p>
-            <div className="cr-chips">
-              {keys.map(key => {
-                const a = ARCHETYPES.find(x => x.key === key);
-                if (!a) return null;
-                const on = active === key;
-                return (
-                  <Button
-                    key={key}
-                    aria-pressed={on}
-                    onClick={() => apply(key)}
-                    title={archetypeTitle(a)}
-                    style={crChipStyle(on)}
-                  >
-                    {a.name}
-                  </Button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </section>
-    );
-  }
-
+  // ON THE SHEET (SITE-PAGE CREATE C, 2026-12-08; Advanced at a desk SITE-PAGE CREATE G, 2026-12-09): both paths are a
+  // section of Create's working sheet: the grammar's h2 over its two lines, each group under the grammar's label, the
+  // archetypes as the page's square chips (src/components/generate/crChip.js; the chosen one inked AND heavier,
+  // `aria-pressed` as before). The card's box, its fill and its edge go; every word, handler and title stays. No tick
+  // before the chosen name (the sample's ruling (2), SITE-PAGE CREATE D): its weight and `aria-pressed` tell it, beside
+  // its ink. Advanced at a desk (`advanced`) adds, in today's order, Random before the groups, Custom after them and
+  // the five sliders under them (PrioritySliders on the sheet).
+  // @enforced-by tests/components/createFormFrame.test.jsx, tests/components/createAdvancedCensus.test.jsx
+  const chip = (key, on, onClick, title, name) => (
+    <Button key={key} aria-pressed={on} onClick={onClick} title={title} style={crChipStyle(on)}>
+      {name}
+    </Button>
+  );
   return (
-    <div style={{ background: PARCHMENT, border: `1px solid ${BORDER}`, padding: `${SP.md}px ${SP.lg}px`, marginBottom: SP.md }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 4 }}>
-        {/* One size for the configuration's five section titles (2026-11-10): Exact seed,
-            Character, 1 · Foundations, 2 · Institutions, Place in Region — FS.xl, serif, 700, INK. */}
-        <span style={{ fontFamily: serif_, fontSize: FS.xl, fontWeight: 700, color: INK }}>Character</span>
-        <span style={{ fontSize: FS.sm, color: BODY }}>Pick a settlement archetype to shape it in one tap</span>
-      </div>
-      <p style={{ fontSize: FS.xs, color: SECOND, margin: `0 0 ${SP.sm}px`, lineHeight: 1.4 }}>
-        {explainer}
-      </p>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-        {advanced && (
-          <div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              <Button
-                variant={active === RANDOM_KEY ? 'gold' : 'secondary'}
-                size="sm"
-                aria-pressed={active === RANDOM_KEY}
-                onClick={chooseRandom}
-                title="Roll all five priorities fresh for each settlement"
-                style={{ ...CHIP_STYLE, fontWeight: active === RANDOM_KEY ? 700 : 500 }}
-              >
-                {active === RANDOM_KEY ? '✓ Random' : 'Random'}
-              </Button>
-            </div>
-          </div>
-        )}
-        {ARCHETYPE_GROUPS.filter(g => magicExists || g.label !== 'Arcane').map(({ label, keys }) => (
-          <div key={label}>
-            {/* The group label at the passing ink and FS.sm (2026-11-10): MUTED at 10px read 3.3:1. */}
-            <div style={{ fontSize: FS.sm, fontWeight: 700, color: BODY, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 5 }}>{label}</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {keys.map(key => {
-                const a = ARCHETYPES.find(x => x.key === key);
-                if (!a) return null;
-                const on = active === key;
-                // Selected chip uses the `gold` variant's own (WCAG-passing)
-                // colors plus a check glyph + bold weight, so the active state
-                // reads in text/weight/glyph as well as colour (P7), never colour
-                // alone.
-                return (
-                  <Button
-                    key={key}
-                    variant={on ? 'gold' : 'secondary'}
-                    size="sm"
-                    aria-pressed={on}
-                    onClick={() => apply(key)}
-                    title={archetypeTitle(a)}
-                    style={{ ...CHIP_STYLE, fontWeight: on ? 700 : 500 }}
-                  >
-                    {on ? `✓ ${a.name}` : a.name}
-                  </Button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-        {advanced && (
-          <div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              <Button
-                variant={active === CUSTOM_KEY ? 'gold' : 'secondary'}
-                size="sm"
-                aria-pressed={active === CUSTOM_KEY}
-                onClick={chooseCustom}
-                title="Tune the sliders yourself from the current values"
-                style={{ ...CHIP_STYLE, fontWeight: active === CUSTOM_KEY ? 700 : 500 }}
-              >
-                {active === CUSTOM_KEY ? '✓ Custom' : 'Custom'}
-              </Button>
-            </div>
-          </div>
-        )}
-      </div>
+    <section className="cr-section" aria-labelledby="cr-character">
+      <h2 id="cr-character">Character</h2>
+      <p className="sg-help-line">Pick a settlement archetype to shape it in one tap</p>
+      <p className="sg-help-line cr-explainer">{explainer}</p>
       {advanced && (
-        <div style={{ marginTop: SP.md, paddingTop: SP.md, borderTop: `1px solid ${BORDER}` }}>
-          <PrioritySliders
-            config={config}
-            updateConfig={handleSliderChange}
-            muted={active === RANDOM_KEY}
-            magicExists={magicExists}
-          />
+        <div className="cr-groupbox">
+          <div className="cr-chips">
+            {chip(RANDOM_KEY, active === RANDOM_KEY, chooseRandom, 'Roll all five priorities fresh for each settlement', 'Random')}
+          </div>
         </div>
       )}
-    </div>
+      {ARCHETYPE_GROUPS.filter(g => magicExists || g.label !== 'Arcane').map(({ label, keys }) => (
+        <div key={label} className="cr-groupbox">
+          <p className="sg-label cr-group">{label}</p>
+          <div className="cr-chips">
+            {keys.map(key => {
+              const a = ARCHETYPES.find(x => x.key === key);
+              if (!a) return null;
+              return chip(key, active === key, () => apply(key), archetypeTitle(a), a.name);
+            })}
+          </div>
+        </div>
+      ))}
+      {advanced && (
+        <div className="cr-groupbox">
+          <div className="cr-chips">
+            {chip(CUSTOM_KEY, active === CUSTOM_KEY, chooseCustom, 'Tune the sliders yourself from the current values', 'Custom')}
+          </div>
+        </div>
+      )}
+      {advanced && (
+        <PrioritySliders
+          config={config}
+          updateConfig={handleSliderChange}
+          muted={active === RANDOM_KEY}
+          magicExists={magicExists}
+        />
+      )}
+    </section>
   );
 }

@@ -155,16 +155,76 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
     });
   }
 
-  // Advanced's own controls stay today's at a desk: the Character card, Foundations' band and card, the constraints'
-  // band and the Place in Region card, the panel's markup equal byte for byte to the base's (taken at 4d1d4d2f2, before
-  // unit (5), through the same render; React's generated ids read as one).
+  // ADVANCED AT A DESK, SECTION BY SECTION (SITE-PAGE CREATE G, 2026-12-09; F's resume plan point 1). The panel's four
+  // parts (the fieldset's children: Character, Foundations with Fine-tune, the constraints, Place in Region) are
+  // rebuilt onto the sheet one a commit. A REBUILT part is a section of the sheet with no card, band, corner or
+  // shadow drawn and no text set under 14 px in it; a part NOT YET REBUILT stays equal byte for byte to the base's
+  // (taken at 4d1d4d2f2 through the same render; React's generated ids read as one). Before this seat the whole
+  // panel was held equal to the base (the arm "advanced, desk, <tier>: the panel is equal to the base").
+  const PARTS = ['character', 'config', 'constraints', 'place'];
+  const REBUILT = ['character'];
+  const seatTier = (tier) => useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier, role: 'user', user: { id: 'u1' } } }, true);
+  const partsOf = (root) => [...root.querySelector('[data-testid="pre-gen-options"]').children];
+  // Nothing in a rebuilt part draws a card, a band, a corner or a shadow, or sets text under 14 px (inline: the house
+  // draws its boxes by inline style; the sheet's devices are classes of the grammar and of createForms.css). A control's
+  // own face (the page's square chip, crChip.js, as on Basic) is the sheet's instrument, not a box: its size is held.
+  function drawsNothing(part, who) {
+    for (const el of [part, ...part.querySelectorAll('*')]) {
+      const st = el.style; const name = `${who}: <${el.tagName.toLowerCase()} ${el.className || ''}> "${(el.textContent || '').slice(0, 30)}"`;
+      if (st.fontSize) expect(parseFloat(st.fontSize), `no text under 14 px (${name})`).toBeGreaterThanOrEqual(14);
+      if (el.closest('button, select, input, [role="button"]')) continue;
+      expect(st.background || st.backgroundColor, `no fill (${name})`).toBe('');
+      expect(st.border || st.borderTop || st.borderBottom, `no box or band edge (${name})`).toMatch(/^(0px|0)?$/);
+      expect(st.borderRadius, `no corner (${name})`).toBe('');
+      expect(st.boxShadow, `no shadow (${name})`).toBe('');
+    }
+  }
   for (const tier of ['free', 'premium']) {
-    test(`advanced, desk, ${tier}: the panel is equal to the base`, () => {
+    test(`advanced, desk, ${tier}: the parts not yet rebuilt are equal to the base`, () => {
       M.mobile = false;
-      useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', auth: { ...INITIAL.auth, tier, role: 'user', user: { id: 'u1' } } }, true);
+      seatTier(tier);
       const { container } = render(<LayeredConfigurationPanel mode="advanced" />);
       const ids = (html) => html.replace(/_r_[0-9a-z]+_/g, '_r_id_'); // React's useId counter runs across renders
-      expect(ids(container.innerHTML)).toBe(ids(ADVANCED_DESK_BASE[tier]));
+      const base = document.createElement('div');
+      base.innerHTML = ADVANCED_DESK_BASE[tier];
+      const was = partsOf(base); const now = partsOf(container);
+      expect([was.length, now.length], 'four parts, base and tip').toEqual([4, 4]);
+      PARTS.forEach((name, i) => {
+        if (!REBUILT.includes(name)) expect(ids(now[i].outerHTML), `${name} is today's`).toBe(ids(was[i].outerHTML));
+      });
+    });
+
+    test(`advanced, desk, ${tier}: Character is a section of the sheet; no card, band, corner, shadow or text under 14 px`, () => {
+      M.mobile = false;
+      seatTier(tier);
+      const { container } = render(<GenerateWizard isMobile={false} />);
+      const h2 = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Character');
+      expect(h2, 'Character is the grammar\'s h2').toBeTruthy();
+      const section = h2.parentElement;
+      expect(section.matches('.sg-sheet section.cr-section')).toBe(true);
+      expect(partsOf(container)[0], 'the panel\'s first part').toBe(section);
+      const lines = [...section.querySelectorAll(':scope > p.sg-help-line')].map((p) => p.textContent);
+      expect(lines[0]).toBe('Pick a settlement archetype to shape it in one tap');
+      expect(lines[1]).toMatch(/^Pick an archetype to shape the five priorities, choose Random/);
+      expect(lines.length).toBe(2);
+      drawsNothing(section, 'Character');
+      let up = section.parentElement; const sheet = container.querySelector('.sg-sheet');
+      while (up && up !== sheet) { expect(up.style.background || up.style.backgroundColor, 'no fill under Character').toBe(''); up = up.parentElement; }
+      // ruling (2): the three ticks off, the chosen one dark and heavier (Random, the default), told by aria-pressed
+      const chips = [...section.querySelectorAll('button[aria-pressed]')];
+      expect(chips.length, 'Random, the archetypes, Custom').toBe(19);
+      expect([chips[0].textContent, chips[18].textContent]).toEqual(['Random', 'Custom']);
+      expect(chips.some((b) => /^[✓○]/.test(b.textContent)), 'a tick printed on a chip').toBe(false);
+      const on = chips.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      expect(on.map((b) => [b.textContent, b.style.fontWeight])).toEqual([['Random', '800']]);
+      for (const b of chips.filter((x) => x.getAttribute('aria-pressed') === 'false')) expect(b.style.fontWeight).toBe('600');
+      // the five sliders are the page's slider rows, drawn by class
+      const ranges = [...section.querySelectorAll('input[type="range"]')];
+      expect(ranges.map((r) => r.getAttribute('aria-label'))).toEqual(['Economy', 'Military', 'Magic', 'Religion', 'Criminal']);
+      for (const r of ranges) {
+        expect(r.closest('.cr-slider')?.parentElement.classList.contains('cr-sliders'), 'a row of the sliders').toBe(true);
+        expect(r.getAttribute('style'), 'the track carries no drawing of its own').toBeNull();
+      }
     });
   }
 

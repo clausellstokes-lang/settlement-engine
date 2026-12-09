@@ -44,3 +44,16 @@
 .sg .sg-field input[type="text"], .sg .sg-field input[type="number"] { -webkit-appearance: none; appearance: none; }
 .sg .sg-field input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 .sg .sg-field select + input { margin-top: var(--space-2); }
+
+/* ADVANCED AT A DESK (SITE-PAGE CREATE G, 2026-12-09), from the sample's extra.css E.
+   E. ONE HUE FOR THE FIVE SLIDERS: the ink of the instruments, in place of five accents (decision 7). While Random
+   rolls (`data-muted`) the tracks alone are dimmed; the words stay at full ink. */
+.sg .cr-sliders { max-width: 44rem; margin: var(--space-2) 0 0; }
+.sg .cr-sliders > .sg-label { margin: 0 0 var(--space-2); }
+.sg .cr-sliders > .sg-help-line { margin: 0 0 var(--space-3); }
+.sg .cr-slider { display: grid; grid-template-columns: 7rem 1fr 8rem; align-items: center; gap: var(--space-4); min-height: 32px; }
+.sg .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
+.sg .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
+.sg .cr-slider .cr-val span { color: var(--oc-ink-body); }
+.sg .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong); }
+.sg .cr-sliders[data-muted] .cr-slider input[type="range"] { opacity: 0.45; }

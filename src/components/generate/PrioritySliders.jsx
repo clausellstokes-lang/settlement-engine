@@ -15,6 +15,12 @@
  *
  * Token-driven, icons-off (the config panel is not the map).
  *
+ * ON THE SHEET (SITE-PAGE CREATE G, 2026-12-09; the accepted sample's extra.css E, src/styles/createForms.css): the rows
+ * are the page's slider rows, drawn by class (no inline style): the label under the grammar's label voice, each row a
+ * grid of its name, its track and its reading at 14 px, the five tracks in the one ink of the instruments (decision 7)
+ * in place of five accents; while Random rolls (`muted`) the tracks alone are dimmed, the words at full ink. Every
+ * word, name, range, value text and handler stays.
+ *
  * @param {{
  *   config: any,
  *   updateConfig: (patch: object) => void,
@@ -23,61 +29,51 @@
  * }} props
  */
 
-import { INK, BODY, SECOND, swatch, FS, SP } from '../theme.js';
 import { priorityBandLabel } from '../../domain/priorityBands.js';
 
-// Priority-slider accents routed through the swatch escape hatch (no forked
-// color consts). The accent is DECORATION on the track + value number; the
-// magnitude itself is carried by the number text, so colour is never the sole
-// channel (P7).
+// The magnitude is carried by the number text, so colour is never the sole channel (P7); on the sheet the five
+// tracks share the one ink of the instruments (the sample's decision 7), so no accent is kept here.
 const PRIORITIES = [
-  { key: 'priorityEconomy', label: 'Economy', accent: swatch['#A0762A'] },
-  { key: 'priorityMilitary', label: 'Military', accent: swatch['#8B1A1A'] },
-  { key: 'priorityMagic', label: 'Magic', accent: swatch['#5A2A8A'] },
-  { key: 'priorityReligion', label: 'Religion', accent: swatch['#1A5A28'] },
-  { key: 'priorityCriminal', label: 'Criminal', accent: swatch['#4A1A4A'] },
+  { key: 'priorityEconomy', label: 'Economy' },
+  { key: 'priorityMilitary', label: 'Military' },
+  { key: 'priorityMagic', label: 'Magic' },
+  { key: 'priorityReligion', label: 'Religion' },
+  { key: 'priorityCriminal', label: 'Criminal' },
 ];
 
 export default function PrioritySliders({ config, updateConfig, muted = false, magicExists = true }) {
   return (
-    <div>
-      <div style={{ fontSize: FS.xxs, fontWeight: 700, color: SECOND, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 5 }}>
-        Priorities
-      </div>
+    <div className="cr-sliders" data-muted={muted ? '' : undefined}>
+      <p className="sg-label">Priorities</p>
       {muted && (
-        <p style={{ fontSize: FS.xs, color: BODY, margin: `0 0 ${SP.sm}px`, lineHeight: 1.4 }}>
+        <p className="sg-help-line">
           Random rolls these five priorities fresh for each settlement. Drag a slider or pick an archetype to set them yourself.
         </p>
       )}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, opacity: muted ? 0.5 : 1 }}>
-        {PRIORITIES.map(({ key, label, accent }) => {
-          // Hide the magic slider entirely when magic does not exist in this world.
-          if (key === 'priorityMagic' && magicExists === false) return null;
-          const val = config[key] ?? 50;
-          const shown = Math.max(5, val);
-          const band = priorityBandLabel(val);
-          return (
-            <div key={key} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: FS.sm, fontWeight: 600, color: INK, width: 62, flexShrink: 0 }}>
-                {label}
-              </span>
-              <input
-                type="range"
-                aria-label={label}
-                aria-valuetext={`${label} priority: ${band}, setting ${val}`}
-                min={5}
-                max={95}
-                value={shown}
-                onChange={e => updateConfig({ [key]: Number(e.target.value) })}
-                style={{ flex: 1, accentColor: accent, height: 4 }}
-              />
-              <span style={{ fontSize: FS.xs, fontWeight: 700, color: accent, minWidth: 88, textAlign: 'right', whiteSpace: 'nowrap' }}>
-                {band} <span style={{ color: SECOND, fontWeight: 600 }}>· {val}</span>
-              </span>
-            </div>
-          );
-        })}
-      </div>
+      {PRIORITIES.map(({ key, label }) => {
+        // Hide the magic slider entirely when magic does not exist in this world.
+        if (key === 'priorityMagic' && magicExists === false) return null;
+        const val = config[key] ?? 50;
+        const shown = Math.max(5, val);
+        const band = priorityBandLabel(val);
+        return (
+          <div key={key} className="cr-slider">
+            <span>{label}</span>
+            <input
+              type="range"
+              aria-label={label}
+              aria-valuetext={`${label} priority: ${band}, setting ${val}`}
+              min={5}
+              max={95}
+              value={shown}
+              onChange={e => updateConfig({ [key]: Number(e.target.value) })}
+            />
+            <span className="cr-val">
+              {band} <span>· {val}</span>
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }

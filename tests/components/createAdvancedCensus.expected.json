@@ -20,8 +20,8 @@
    },
    {
     "kind": "button",
-    "name": "✓ Random",
-    "text": "✓ Random",
+    "name": "Random",
+    "text": "Random",
     "pressed": "true"
    },
    {
@@ -387,8 +387,8 @@
    },
    {
     "kind": "button",
-    "name": "✓ Random",
-    "text": "✓ Random",
+    "name": "Random",
+    "text": "Random",
     "pressed": "true"
    },
    {
@@ -2748,7 +2748,7 @@
   ],
   "requests": [
    {
-    "act": "button ✓ Random pressed",
+    "act": "button Random pressed",
     "request": {}
    },
    {
@@ -24032,8 +24032,8 @@
    },
    {
     "kind": "button",
-    "name": "✓ Random",
-    "text": "✓ Random",
+    "name": "Random",
+    "text": "Random",
     "pressed": "true"
    },
    {
@@ -24407,8 +24407,8 @@
    },
    {
     "kind": "button",
-    "name": "✓ Random",
-    "text": "✓ Random",
+    "name": "Random",
+    "text": "Random",
     "pressed": "true"
    },
    {
@@ -26776,7 +26776,7 @@
   ],
   "requests": [
    {
-    "act": "button ✓ Random pressed",
+    "act": "button Random pressed",
     "request": {}
    },
    {

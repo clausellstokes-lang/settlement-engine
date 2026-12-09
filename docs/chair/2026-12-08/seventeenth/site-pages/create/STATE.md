@@ -799,3 +799,59 @@ by this: the build is layout; the scroll proof is unit 4's.
 2. Units 3 to 5 as the chair's prompt to F lists them. THE SCROLL PROOF: read the FOR THE CHAIR note above first.
 
 SITE-PAGE CREATE STOP (F, unit 2): unit 1 measured and pushed; this seat's context would not carry the build.
+
+## SITE-PAGE CREATE G (Advanced at a desk onto the sheet, a section a commit; 2026-12-09 from 01:56 UTC)
+Started on `git rev-parse HEAD` = 2d91f0ab6583853e61efa8bbc4758e906ec0e099 (the local branch stood at 0ff5b9aa, behind
+origin; fast-forwarded to the expected tip; tree clean).
+
+### UNIT 0, THE TAKING AWAY (the chair's ruling of 2026-12-09 on F's question): MEASURED 02:03 to 02:08 UTC
+Advanced at 1440, reading (i) (raster ms a frame), `tools/scrollPasses.mjs` with E's (c) row and sets, in ONE sitting of
+ten runs, turn about base, tip, nowash, mask each run (the three comparisons share the one base list). The tool gains
+one option only, `--css <set>=<css>` (a style put in that set's opened page; the counting unchanged). Builds by
+`proofPages.mjs build`: base 934b5fc4d, tip 2d91f0ab, and `nowash`: a scratch build (never pushed) of the tip with
+ONE LINE REMOVED from `src/config/pageBackgrounds.js`, `    advanced: Object.freeze({ wash: 'create', width: 'working' }),`
+(VIEW_GROUNDS.generate.pages; Advanced then resolves ground 'today'; page height 2661 against the tip's 2728 and the
+base's 2354). `mask` = the tip with `.page-wash main#main-content::before{-webkit-mask:none!important;mask:none!important}`.
+JUDGED: real if the mean is above the base's by more than twice the standard error of the difference.
+| set | the ten runs, ms a frame | mean (sd) | diff to base, SE | verdict |
+|---|---|---|---|---|
+| base 934b5fc4d | 13.850 14.799 14.196 14.216 15.041 14.923 14.047 13.627 13.215 14.006 | 14.192 (0.584) | | |
+| (1) tip | 19.142 21.372 19.655 20.158 19.800 18.982 19.078 19.781 18.510 19.172 | 19.565 (0.799) | +5.373, 0.313 | REAL |
+| (2) tip, the wash off Advanced | 12.365 14.248 13.206 14.278 13.570 13.017 13.063 12.828 12.532 13.232 | 13.234 (0.643) | -0.958, 0.275 | NO REAL DIFFERENCE |
+| (3) tip, the paper's mask off | 18.313 18.882 18.415 19.762 18.439 18.466 18.325 17.776 17.545 17.010 | 18.293 (0.749) | +4.101, 0.300 | REAL |
+Records: `proofs/scroll-unit0-takingaway-10runs.jsonl`, its `.read.txt`, `proofs/readUnit0.py`. Sent to the chair at once.
+THE SCROLL FINDING ON ADVANCED AT 1440 IS THE GROUND'S (the wash), PROVED BY TAKING IT AWAY; IT MOVES TO THE GROUND'S
+LANE AND HOLDS THE RELEASE, NOT THIS LANE'S JOINING.
+
+### UNIT 2, THE BUILD (F's RESUME PLAN point 1), a section a commit
+THE ARMS (`tests/components/createFormFrame.test.jsx`): the two arms "advanced, desk, <tier>: the panel is equal to the
+base" are replaced by "advanced, desk, <tier>: the parts not yet rebuilt are equal to the base" (the panel's four parts,
+the fieldset's children Character, config, constraints, place, each held byte for byte to `createFormFrame.advancedDesk
+.base.json` until its section is built: the list `REBUILT` grows a commit at a time) and, per section, "advanced, desk,
+<tier>: <section> is a section of the sheet; no card, band, corner, shadow or text under 14 px" (`drawsNothing`: no
+inline fill, edge, corner or shadow on any element of the part outside a control's own face, and no inline font size
+under 14 on any element). Red first at the base = a scratch copy of 2d91f0ab with the test file alone put in.
+
+(a) CHARACTER: BUILT (this commit). `CharacterPresetCard.jsx`: the advanced path is now the sheet path the basic path
+already was (one `section.cr-section`, the grammar's h2, the two help lines), with Random before the groups and Custom
+after them as the page's square chips (crChip.js), and the sliders under them; the PARCHMENT card, its FS.xs explainer,
+its uppercase group labels and the gold chips are gone. Basic's markup is unchanged (its arms and census green, no
+re-record). Ruling (2): the ticks off ("✓ Random", "✓ <archetype>", "✓ Custom" print bare), the chosen chip dark and
+heavier (800 against 600) with `aria-pressed`. `PrioritySliders.jsx` (its one caller is Advanced at a desk): the sample's
+extra.css E: `div.cr-sliders` > `p.sg-label` "Priorities", the muted line a `sg-help-line`, each row `div.cr-slider`
+(name, track, reading at 14 px), the five accents replaced by the one ink of the instruments, the tracks alone dimmed
+while Random rolls (`data-muted`); no inline style left. `src/styles/createForms.css`: E added under `.sg`.
+RED FIRST, CONFIRMED: at the base 2 red ("Character is the grammar's h2: expected undefined to be truthy"), 13 green
+(the new "not yet rebuilt" arm green there). Tip: 15 of 15 green. PLANTS, CONFIRMED: a box shadow on the section, 2 red
+(`no shadow`); a 12 px label on a slider row, 2 red (`no text under 14 px ... "Economy"`); restored, sha256
+CharacterPresetCard eb98520eab7f1a83 = , PrioritySliders c1e00220124aafa1 = .
+THE CENSUS (`createAdvancedCensus.expected.json`), re-recorded for ruling (2)'s row alone: row 4 OLD "✓ Random" (name and
+text) > NEW "Random", folded and opened, both tiers (8 lines); its request row's act OLD "button ✓ Random pressed" > NEW
+"button Random pressed" (2 lines; the request itself unchanged). Nothing else moved (the census arms green after).
+GATES by name: createFormFrame, characterPresetCard, generatorPresentationTranslation, generateWizardFocus,
+layeredConfigurationPanel, createBasicCensus, createAdvancedCensus, createHeadersOnPlates, siteGrammarSheet,
+deepCraftKillList: 10 files, 91 passed, 2 skipped (the request arms), none red. The kill list's ceilings: none moved.
+Lint clean on the changed files.
+FOR THE OWNER: on Advanced, Character is no longer a cream box: the title, its two lines, the archetype buttons, Random
+and Custom stand on the page itself like Basic's; the chosen button is dark and bold with no tick; the five priority
+sliders are one dark ink instead of five colours, with their words in normal size type.
