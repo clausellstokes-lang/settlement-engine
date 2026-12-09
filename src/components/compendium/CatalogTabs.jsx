@@ -263,6 +263,22 @@ const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) |
 const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
 // The facts as the field list of the entry's fold (CompendiumRoll.jsx `RollFacts`), in today's order.
 // The size is printed once, on the row under the roll's head "Size" (`RollRow`'s `fact`), not here.
+// An institution's catalogue text (its description), read in one place for the search's two readers.
+const catalogText = (i) => i.desc || '';
+// The text an institution's card printed before the rebuild, in its order and as the browser joined it (no
+// space between parts): its name, "Core" when it always generates, its class, its text, then each fact line
+// "<label>: <value>". The search reads it (InstitutionsTab `shown`) so a search shows the rows it showed.
+function printedCardText(inst) {
+  const f = institutionFacts(inst);
+  const lines = [
+    ['Size', tierLabel(f.size)],
+    ['Priority slider', f.priority && cap(f.priority)],
+    ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
+    ['Services', f.services && f.services.join(', ')],
+    ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
+  ].filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
+  return [institutionDisplayName(inst), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
+}
 function InstitutionFacts({ inst }) {
   const f = institutionFacts(inst);
   return <RollFacts rows={[
@@ -301,20 +317,30 @@ export function InstitutionsTab({ _config, search }) {
     // §934.13 — the DISPLAYED label is searchable too, or a reader who types the words
     // printed on the card in front of them gets no results. The raw key stays searchable
     // so a DM who knows the engine's spelling still finds the entry.
-    return all.filter(i => (i.name||'').toLowerCase().includes(q) || institutionDisplayName(i).toLowerCase().includes(q) || (i.desc||'').toLowerCase().includes(q) || (i.category||'').toLowerCase().includes(q) || (i.tags||[]).some(t=>(t||'').toLowerCase().includes(q)));
+    return all.filter(i => (i.name||'').toLowerCase().includes(q) || institutionDisplayName(i).toLowerCase().includes(q) || catalogText(i).toLowerCase().includes(q) || (i.category||'').toLowerCase().includes(q) || (i.tags||[]).some(t=>(t||'').toLowerCase().includes(q)));
   }, [all, search]);
+  // THE ROWS A SEARCH SHOWS (SITE-PAGE COMPENDIUM 10, unit 1): exactly the rows the page showed before its
+  // rebuild. Then each institution was a card the panel's in-place filter kept only when the card's printed text
+  // held the typed string; now a class is one block (its heading and its roll), which that filter keeps or hides
+  // whole, so the same narrowing is done here: a row the match above keeps is shown only when the card's text
+  // (`printedCardText`) holds the string the filter reads (trimmed, case folded).
+  const shown = useMemo(() => {
+    const q = String(search || '').trim().toLowerCase();
+    if (!q) return filtered;
+    return filtered.filter((i) => printedCardText(i).toLowerCase().includes(q));
+  }, [filtered, search]);
   // A catalog-load failure (no data AND nothing was searched) is a real error,
   // not an empty result — surface it as such with a reload affordance (P10).
   // The classes in the catalog's order, each with its rows (the sample's index and headings).
   const classes = useMemo(() => {
     const by = new Map();
-    for (const inst of filtered) {
+    for (const inst of shown) {
       const word = inst.category || '';
       if (!by.has(word)) by.set(word, []);
       by.get(word).push(inst);
     }
     return [...by.entries()].map(([word, rows]) => ({ word, id: classAnchor(word), rows }));
-  }, [filtered]);
+  }, [shown]);
   // The index's count beside each class is the number of rows the page prints under that heading now
   // (the chair's ruling, 2026-12-08): at rest the class's whole count; under a search the rows the
   // search keeps in that class, so the counts add up to the count line's figure.
@@ -332,7 +358,7 @@ export function InstitutionsTab({ _config, search }) {
     <div className="sg-prose cx-lead">
       <p>
         {search
-          ? <><strong>{filtered.length}</strong> results</>
+          ? <><strong>{shown.length}</strong> results</>
           : <><strong>{all.length}</strong> institutions</>}
       </p>
       <p>Each entry rolls a base chance shifted by the matching priority slider band; a Core entry always generates.</p>

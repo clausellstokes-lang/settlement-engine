@@ -196,6 +196,22 @@ describe('the Institutions section in the sample\'s form', () => {
     }
     expect(countsHold(c, (n) => `${n} results`).shown, 'under "Magic" four counts are displayed').toBe(4);
   });
+  // SITE-PAGE COMPENDIUM 10, unit 1 (the chair's ruling on the reader's R1-1): UNDER A SEARCH THE PAGE SHOWS EXACTLY
+  // THE ROWS THE BASE SHOWED FOR THAT SEARCH, and every displayed count equals its displayed rows. The base's rows
+  // are pinned by id (`compendiumInstitutionsSearch.base.json`), read by execution on the base `cdd43784ba` in Chromium.
+  it('under a search, shows exactly the rows the page showed before its rebuild (pinned by id), its counts equal to them', () => {
+    const pinned = JSON.parse(readFileSync('tests/ui/compendiumInstitutionsSearch.base.json', 'utf8')).rows;
+    expect(Object.keys(pinned)).toEqual(expect.arrayContaining(['trade', 'Rel', 'Magic', 'Guild', 'Economy', 'farm']));
+    expect(pinned.trade).toHaveLength(30);
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    for (const [q, ids] of Object.entries(pinned)) {
+      fireEvent.change(field, { target: { value: q } });
+      const rows = [...c.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(displayed).map((li) => li.id);
+      expect(rows, q).toEqual(ids);
+      if (ids.length) countsHold(c, (n) => `${n} results`);
+    }
+  });
 
   it('prints each institution\'s size once, on its row under the roll\'s head "Size", heard as "Size"', () => {
     const c = page();

@@ -2,6 +2,79 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 # SITE-PAGE COMPENDIUM: STATE
 
+## SITE-PAGE COMPENDIUM 10
+
+Started at `git rev-parse HEAD` = `e91b7e43ee25777d1ffae33b2326d24d68d94812` (the checkout stood at `92bb14d2a`, an
+ancestor; fast-forwarded, nothing local), 2026-12-09 04:40 UTC. The lane's one writer. Builds the chair's rulings on
+the reader PAGE CHECK COMPENDIUM's findings (its branch `lane/page-check-compendium-2026-12-09` at `0278cd3f2`), in
+the chair's order. BASE of every measure: the join `cdd43784ba` (the reader's base), beside the lane's tip `e91b7e43ee`
+("tip 0") and this seat's tree ("tip 1"). Builds: `rebuild-guard/tools/proofPages.mjs build` of each, once, into the
+seat's scratch (base 04:44, tip 0 04:47, tip 1 04:50 UTC; exit 0; tip 1 built from the working tree of unit 1).
+
+### UNIT 1 (R1-1): UNDER A SEARCH THE INSTITUTIONS PAGE SHOWS EXACTLY THE BASE'S ROWS
+
+THE CAUSE: the panel's in-place filter (unchanged, `CompendiumPanel.jsx`) keeps or hides each child of the page whole
+and narrows only a list of five children or more. At the base each institution was a card in one grid (narrowed: a card
+whose printed text lacked the word was hidden). The rebuilt page sets each class as one `section` (its heading and its
+roll: two children), which the filter keeps whole, so inside a kept class no row was hidden.
+THE CURE (`src/components/compendium/CatalogTabs.jsx`, `InstitutionsTab`): the rows a search shows are the rows the
+section's own match keeps AND whose card, as the base printed it, holds the string the filter reads (trimmed, case
+folded): `printedCardText` rebuilds the base card's printed text in its order, joined as the browser joined it (the
+name, "Core", the class, the description, each fact line "<label>: <value>"). The index's counts and the count line
+are counted from those rows. The description is read through one accessor (`catalogText`) for the search's two readers,
+so `houseDescReadCensus`'s pinned count for this file (3) does not move. Nothing printed, no control, no address
+changed.
+MEASURE, BY EXECUTION (Chromium, `e2e` builds served as the host serves them, each page set up by
+`e2e/support/pageProof.js :: prepare`, the section's field filled, 500 ms; 1440 and 390; the seat's scratch tool):
+| Search | Base `cdd43784ba` | Tip 0 `e91b7e43ee` | Tip 1 (this unit) |
+|---|---|---|---|
+| trade | 30 | 91 | 30 |
+| Rel | 32 | 32 | 32 |
+| Magic | 16 | 16 | 16 |
+| Guild | 29 | 30 | 29 |
+| Economy | 80 | 80 | 80 |
+| farm | 6 | 6 | 6 |
+| Village | 14 | 14 | 14 |
+| core | 1 | 1 | 1 |
+| size: | 0 | 0 | 0 |
+| Lighthouse | 0 | 0 | 0 |
+Rows shown, equal at both widths on every side. TIP 1 AGAINST THE BASE, BY ROW ID: the ten sets EQUAL at both widths
+(0 of 20 differ). Every displayed count equals the rows displayed under its heading on all three sides at both widths.
+ONE DIFFERENCE NOT OF ROWS, FOUND AND LEFT (it is tip 0's, unchanged by this unit): under "core" the count line
+("1 results") is displayed at the tip, where the base hid it (the base's count line stood alone; the rebuilt page sets
+it with the "Core entry" line in one block, which the filter keeps whole). Its figure equals the rows shown (1). Listed
+in FOR THE OWNER.
+THE ARM (`tests/ui/compendiumGrammar.test.jsx`, "under a search, shows exactly the rows the page showed before its
+rebuild (pinned by id), its counts equal to them"), with its pin `tests/ui/compendiumInstitutionsSearch.base.json` (the
+base's displayed rows by id for the ten searches, read by execution above): RED at tip 0 (the test and pin copied into
+a scratch worktree of `e91b7e43ee`: "trade" receives 61 rows more); GREEN at tip 1 (19 of 19 in the file).
+THE PLANT (the narrowing taken out, the match's rows returned whole): RED (1 failed, 18 passed); the file restored
+from its bytes, sha256 `d14c9cb37c82410de8564037fd3f2427352a5461eaf2e1b92fa5b6d6bdf2935e` read equal.
+GATES (by name, `sh scripts/gate-tail.sh npx vitest run <48 files>`): every test that names `CatalogTabs` or
+`CompendiumPanel` (42 files) and the recipe's step 7 (`viewGrounds`, `pageBackgrounds`, `washOutlines`,
+`washWrapper`, `siteGrammarSheet`, `viewPages`, `viewPageGround`): 48 files green, 765 passed, 2 skipped. (A first run
+read `houseDescReadCensus` red, "CatalogTabs.jsx BARE: pinned 3, found 4", from the new reader's own read of the
+description; cured by the one accessor above, not by the pin.) No test file added: the walkers not owed.
+
+### FOR THE OWNER (COMPENDIUM 10; in his terms)
+
+1. Institutions, under a search: the page again shows exactly the institutions it showed before the rebuild (under
+   "trade" 30, not 91), and every count beside a class link is the number of rows shown under it.
+2. Institutions, under the search "core": the line "1 results" shows above the rows; before the rebuild it was hidden
+   under that search. (Found, not changed by this seat.)
+
+### FOR THE OWNER'S SIGNING (COMPENDIUM 10)
+
+Nothing new yet; COMPENDIUM 9's list stands.
+
+### RESUME PLAN 10 (a successor starts here; supersedes RESUME PLAN 9)
+
+Done: unit 1. Owed, in the chair's order: unit 2 (R1-4, a hash change on the same page: measure the base first), unit 3
+(the census's `/compendium` row back to 203, the move listed for signing), unit 4 (a fold's spoken name: name and mark
+as separate words), unit 5 (the two arms read what the browser lays out), unit 6 (an arm for the hub's desk columns),
+unit 7 (STATE's words and tables). Builds: `proofPages.mjs build --tree <tree> --work <dir>` of the base `cdd43784ba`
+and the tip; the rows read by Chromium as unit 1's table says.
+
 ## SITE-PAGE COMPENDIUM 9
 
 Started at `git rev-parse HEAD` = `efa40e4aa864175b86f2b450d5bbae1e2320c420` (the checkout stood at `92bb14d2a`, an
