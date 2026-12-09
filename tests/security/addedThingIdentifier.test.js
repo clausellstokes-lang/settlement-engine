@@ -4,12 +4,34 @@
  * THE GUARANTEE: the identifier on a players' row reads back no name the page does not print, before or after any rename,
  * and the link it serves still resolves.
  *
- * (i) A thing an owner adds (an institution, a person, a power's founder) takes an identifier that holds no part of what
- * was typed: an ordinal within its record. (The power row's own identifier waits on the chair's ruling: its form is pinned.) Read here on the record itself and on the players' row the door makes of it;
+ * (i) A thing an owner adds (an institution, a person, a power's founder, the card an assignment creates) takes an
+ * identifier that holds no part of what was typed, made from the creating act's own identity (FIGURES 14). (The power row's
+ * own identifier is excepted by the chair's ruling: its form is pinned.) Read here on the record itself and on the players' row the door makes of it;
  * the link the row serves resolves to the added thing; two things added with one name take two identifiers; the generator's
  * own identifiers are untouched by an add.
+ *
+ * FIGURES 14: an identifier the record once gave to an added thing is never given to another thing, across an undo, a
+ * revert or a removal; so nothing stored under it, in the record or outside it, comes to apply to another thing without
+ * the owner's act. Read on the record and on the served copies (the gallery read and the players' link); and a replay of the
+ * same chain of acts gives the same identifiers.
  */
-import { beforeAll, describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
+
+// The served copies' double (the lane's own, as in tests/lib/printedLawOnPlayersRoads.test.js): the two reads a players'
+// page is served by, through the product's own fetch, with the database answered in memory.
+vi.mock('../../src/lib/supabase.js', () => {
+  const builder = () => {
+    /** @type {any} */
+    const b = {};
+    for (const m of ['select', 'eq', 'in', 'order', 'range', 'limit', 'maybeSingle', 'single', 'update']) b[m] = vi.fn(() => b);
+    b.then = (/** @type {any} */ resolve) => resolve({ data: [], error: null, count: 0 });
+    return b;
+  };
+  return {
+    supabase: { from: vi.fn(() => builder()), rpc: vi.fn(() => Promise.resolve({ data: [], error: null })) },
+    isConfigured: true,
+  };
+});
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -23,6 +45,9 @@ import { entityLinksFaction } from '../../src/domain/factionRefs.js';
 import { renormalizeFactionPower } from '../../src/generators/power/renormalizeFactionPower.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { scrubUndoneEvent } from '../../src/domain/events/undoEvent.js';
+import { supabase } from '../../src/lib/supabase.js';
+import { fetchPublicDossier } from '../../src/lib/gallery.js';
 
 /** @typedef {any} Rec */
 
@@ -183,6 +208,192 @@ describe('7d (i): a thing an owner adds takes an identifier that holds nothing t
       for (const family of FAMILIES) {
         const { next } = added(s, family, family === 'ADD_FACTION' ? 'Kestrelmoor' : 'Kestrelmoor Hall', `evt-${tier}-${family}-born`);
         if (JSON.stringify(idsOf(next)) !== JSON.stringify(idsOf(s))) bad.push(`${tier} ${family}: a born identifier moved`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
+// ── AN IDENTIFIER ONCE GIVEN IS NEVER GIVEN AGAIN (FIGURES 14, the amend of unit 7d (i)) ────────────────────────────────
+
+/**
+ * The four families an owner's act mints, each as the act that makes one thing of it and the way to find what it made.
+ * A power's founder is the thing its add makes beside the power (the power row's own identifier is excepted by ruling).
+ */
+const KINDS = /** @type {const} */ ({
+  person: { type: 'ADD_NPC', list: 'npcs' },
+  founder: { type: 'ADD_FACTION', list: 'npcs' },
+  card: { type: 'ASSIGN_NPC_TO_ROLE', list: 'npcs' },
+  house: { type: 'ADD_INSTITUTION', list: 'institutions' },
+});
+/** @typedef {keyof typeof KINDS} Kind */
+
+/**
+ * The owner's act that makes one thing of a kind, and the thing it made (the one row of that kind's list the record did not
+ * hold before).
+ * @param {Rec} s @param {Kind} kind @param {string} typed @param {string} eventId
+ */
+function makeOne(s, kind, typed, eventId) {
+  const k = KINDS[kind];
+  const house = (s.institutions || []).find((/** @type {Rec} */ i) => i?.id && i.status !== 'removed');
+  const payload = kind === 'card' ? { institutionId: house?.id, role: 'Steward' } : {};
+  const event = { id: eventId, type: k.type, targetId: typed, payload };
+  const next = apply(s, event);
+  const before = new Set((s[k.list] || []).map((/** @type {Rec} */ r) => r?.id));
+  const made = (next[k.list] || []).filter((/** @type {Rec} */ r) => r?.id && !before.has(r.id));
+  return { next, event, made };
+}
+
+/** The three roads by which a thing leaves the record. @type {Record<string, (s0: Rec, s1: Rec, ev: Rec, id: string, kind: Kind) => Rec>} */
+const ROADS = {
+  // the owner's undo of the add, as the store undoes it (the entry popped, the record scrubbed of what the act made)
+  undo: (_s0, s1, ev) => scrubUndoneEvent(structuredClone(s1), { event: ev }),
+  // a revert to a snapshot taken before the add: the record as it was
+  revert: (s0) => structuredClone(s0),
+  // a removal that drops the row
+  removal: (_s0, s1, _ev, id, kind) => {
+    const r = structuredClone(s1);
+    r[KINDS[kind].list] = (r[KINDS[kind].list] || []).filter((/** @type {Rec} */ x) => x?.id !== id);
+    return r;
+  },
+};
+const FIRST = { person: 'Ser Vell Ashcombe', founder: 'The Hollow Lantern', card: 'Ser Vell Ashcombe', house: 'Ashcombe Tallow Hall' };
+const OTHER = { person: 'Orrin Mott', founder: 'The Brine Compact', card: 'Orrin Mott', house: 'Mott Rope Walk' };
+
+describe('an identifier the record once gave to an added thing is never given to another thing', () => {
+  test('ON THE RECORD: add a thing, then undo the add, revert to before it, or remove its row; a thing added after takes another identifier, under any name, for each of the four families', () => {
+    const bad = [];
+    let read = 0;
+    let none = 0;
+    for (const tier of TIERS) for (const kind of /** @type {Kind[]} */ (Object.keys(KINDS))) for (const [road, leave] of Object.entries(ROADS)) {
+      const s0 = BIRTHS[tier];
+      const one = makeOne(s0, kind, FIRST[kind], `act-${tier}-${kind}-${road}-1`);
+      if (one.made.length !== 1) { bad.push(`${tier} ${kind}: the first act made ${one.made.length} rows`); continue; }
+      const id1 = one.made[0].id;
+      const left = leave(s0, one.next, one.event, id1, kind);
+      for (const typed of [FIRST[kind], OTHER[kind]]) {
+        const two = makeOne(left, kind, typed, `act-${tier}-${kind}-${road}-2-${typed === FIRST[kind] ? 'same' : 'other'}`);
+        // an act that makes no row gives no identifier (a re-add of a power the record keeps re-opens it and mints no founder;
+        // an assignment of a card the record keeps assigns that card): nothing is given to another thing
+        if (two.made.length === 0) { none += 1; continue; }
+        if (two.made.length !== 1) { bad.push(`${tier} ${kind} ${road}: the second act made ${two.made.length} rows`); continue; }
+        read += 1;
+        if (two.made[0].id === id1) bad.push(`${tier} ${kind} after ${road} (${typed === FIRST[kind] ? 'the same name' : 'another name'}): the identifier was given again`);
+      }
+    }
+    expect(bad).toEqual([]);
+    expect(read + none).toBe(TIERS.length * Object.keys(KINDS).length * Object.keys(ROADS).length * 2);
+    expect(read).toBeGreaterThanOrEqual(TIERS.length * Object.keys(KINDS).length * Object.keys(ROADS).length);
+  });
+
+  /** Serve a record as the players are served it: the gallery read and the players' link, under the owner's setting. */
+  async function served(/** @type {Rec} */ rec, /** @type {Rec} */ overrides) {
+    const gallery_member_overrides = overrides;
+    supabase.rpc.mockImplementation((/** @type {string} */ name) => {
+      if (name === 'get_gallery_dossier') return Promise.resolve({ data: [{ id: 'set-once', public_slug: 'idonce01', name: rec.name, tier: rec.tier, data: rec, gallery_share_dm: false, gallery_member_overrides }], error: null });
+      return Promise.resolve({ data: null, error: null });
+    });
+    const listed = await fetchPublicDossier('idonce01');
+    supabase.rpc.mockImplementation((/** @type {string} */ name) => {
+      if (name === 'get_gallery_dossier') return Promise.resolve({ data: [], error: null });
+      if (name === 'get_unlisted_dossier') return Promise.resolve({ data: { id: 'set-once', name: rec.name, tier: rec.tier, slug: 'u'.repeat(42), unlisted: true, author_name: 'The Owner', dossier: rec, gallery_share_dm: false, gallery_member_overrides }, error: null });
+      return Promise.resolve({ data: null, error: null });
+    });
+    const linked = await fetchPublicDossier('u'.repeat(42));
+    return { gallery: listed?.settlement, link: linked?.settlement };
+  }
+  /** What a served copy shows of one thing: its row, found by its identifier, whole. */
+  const shown = (/** @type {Rec} */ page, /** @type {Kind} */ kind, /** @type {string} */ id) =>
+    JSON.stringify((page?.[KINDS[kind].list] || []).filter((/** @type {Rec} */ r) => r?.id === id));
+  /** The owner writes on a thing what a setting can show or hide (as the owner's editor writes it). */
+  function written(/** @type {Rec} */ rec, /** @type {Kind} */ kind, /** @type {string} */ id, /** @type {string} */ mark) {
+    const r = structuredClone(rec);
+    for (const row of r[KINDS[kind].list] || []) {
+      if (row?.id !== id) continue;
+      if (kind === 'house') row.description = `${mark} keeps its doors at the river`;
+      else { row.goal = `${mark} seeks the old well`; row.secret = `${mark} owes the tanners`; }
+    }
+    return r;
+  }
+  /**
+   * The owner's setting for one thing, one that changes what a served copy shows of it: a person's own reveal of what the
+   * owner keeps for the table (a member override); a house's description hidden (a veil field).
+   */
+  const settingFor = (/** @type {Kind} */ kind, /** @type {string} */ id) => (kind === 'house'
+    ? writeShareVeil({}, [{ address: `field:institution:${id}:description`, hidden: true }])
+    : writeShareVeil({ [id]: { revealDm: true } }, []));
+
+  test('ON THE SERVED COPIES: a setting the owner made for the first thing changes nothing any served copy shows of a thing added after it left the record, for each of the four families', async () => {
+    const bad = [];
+    let bites = 0;
+    let read = 0;
+    const control = writeShareVeil({}, []);
+    for (const tier of TIERS) for (const kind of /** @type {Kind[]} */ (Object.keys(KINDS))) for (const [road, leave] of Object.entries(ROADS)) {
+      const s0 = BIRTHS[tier];
+      const one = makeOne(s0, kind, FIRST[kind], `act-${tier}-${kind}-${road}-served-1`);
+      if (one.made.length !== 1) { bad.push(`${tier} ${kind}: the first act made ${one.made.length} rows`); continue; }
+      const id1 = one.made[0].id;
+      const s1 = written(one.next, kind, id1, 'The first');
+      const left = leave(s0, s1, one.event, id1, kind);
+      const two = makeOne(left, kind, OTHER[kind], `act-${tier}-${kind}-${road}-served-2`);
+      if (two.made.length === 0 && (left[KINDS[kind].list] || []).some((/** @type {Rec} */ r) => r?.id === id1)) { bad.push(`${tier} ${kind} ${road}: another name made no thing`); continue; }
+      if (two.made.length !== 1) { bad.push(`${tier} ${kind} ${road}: the second act made ${two.made.length} rows`); continue; }
+      const id2 = two.made[0].id;
+      const s2 = written(two.next, kind, id2, 'The second');
+      {
+        const name = kind === 'house' ? 'hide' : 'reveal';
+        const setting = settingFor(kind, id1);
+        // the setting changes what a served copy shows of the first thing (it is a setting that shows or hides something)
+        const firstWith = await served(s1, setting);
+        const firstWithout = await served(s1, control);
+        if (road === 'undo') {
+          const changed = ['gallery', 'link'].some((r) => shown(firstWith[r], kind, id1) !== shown(firstWithout[r], kind, id1));
+          if (changed) bites += 1; else bad.push(`${tier} ${kind} ${name}: the setting changes nothing of the first thing`);
+        }
+        // and changes nothing any served copy shows of the second
+        const secondWith = await served(s2, setting);
+        const secondWithout = await served(s2, control);
+        for (const r of ['gallery', 'link']) {
+          read += 1;
+          if (shown(secondWith[r], kind, id2) !== shown(secondWithout[r], kind, id2)) bad.push(`${tier} ${kind} after ${road}, ${name}, ${r}: the first thing's setting changes what is shown of the second`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+    expect(bites).toBe(TIERS.length * Object.keys(KINDS).length);
+    expect(read).toBe(TIERS.length * Object.keys(KINDS).length * Object.keys(ROADS).length * 2);
+  }, 600000);
+
+  test('A REPLAY: the same chain of acts replayed gives the same identifiers, the birth is not changed, and a later act finds each thing by its identifier', () => {
+    const bad = [];
+    for (const tier of TIERS) {
+      const birth = BIRTHS[tier];
+      const before = JSON.stringify(birth);
+      const chain = (/** @type {Rec} */ s0) => {
+        let s = s0;
+        /** @type {string[]} */
+        const ids = [];
+        for (const kind of /** @type {Kind[]} */ (Object.keys(KINDS))) {
+          // the card takes another name than the person's, so the assignment makes a card and does not find the person
+          const one = makeOne(s, kind, kind === 'card' ? OTHER.card : FIRST[kind], `act-${tier}-${kind}-replay`);
+          s = one.next;
+          ids.push(...one.made.map((/** @type {Rec} */ r) => r.id));
+        }
+        return { s, ids };
+      };
+      const a = chain(birth);
+      const b = chain(birth);
+      if (a.ids.length !== Object.keys(KINDS).length) bad.push(`${tier}: the chain made ${a.ids.length} things`);
+      if (JSON.stringify(a.ids) !== JSON.stringify(b.ids)) bad.push(`${tier}: a replay gave other identifiers`);
+      if (JSON.stringify(birth) !== before) bad.push(`${tier}: the birth was changed`);
+      for (const id of a.ids) {
+        const found = String(id).startsWith('institution.') ? findInstitution(a.s, id) : findNpc(a.s, id);
+        if (!found) { bad.push(`${tier}: an identifier finds nothing`); continue; }
+        const later = String(id).startsWith('institution.')
+          ? apply(a.s, { id: `act-${tier}-later-${id}`, type: 'DAMAGE_INSTITUTION', targetId: id, payload: { severity: 0.5 } })
+          : apply(a.s, { id: `act-${tier}-later-${id}`, type: 'KILL_NPC', targetId: id });
+        const after = String(id).startsWith('institution.') ? findInstitution(later, id) : findNpc(later, id);
+        if (JSON.stringify(after) === JSON.stringify(found)) bad.push(`${tier}: a later act did not find the thing by its identifier`);
       }
     }
     expect(bad).toEqual([]);

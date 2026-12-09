@@ -36,6 +36,43 @@ and go in no pushed file (rule 13).
   sums, the kind and role in the input), so the identifier depends on nothing the record holds and on nothing typed. Nothing new
   is stored. An add that reaches the mint with no `id` (no product road, above) keeps the count form, which holds no typed name.
 
+### THE CURE (written 2026-12-09 02:47 UTC)
+`src/domain/events/mutateEntities.js :: actIdFor(event, kind, role, list)`: the identifier is `<kind>.e<hash>`, the hash of the
+kind, the role (`house`, `person`, `founder`, `card`) and the event's own `id`, as two independent 32-bit sums. `addInstitution`,
+`addNpc`, `foundingMemberFor` and `assignNpcMutation` take it in place of the count. `ordinalIdFor` stays, only for an act with
+no `id` (no product road sends one: the measure). The prefixes `npc.` and `institution.` are kept. Nothing new is stored; no
+stored value is read differently; the power row's own identifier is excepted as ruled and untouched; the stored share-time
+address is not touched (unit 7d (ii) withdrawn).
+
+### THE READER'S TABLE (every test this seat added or edited; `tests/security/addedThingIdentifier.test.js`; base 73287b047d)
+| test | the guarantee before | the guarantee after | base | tip | word |
+|---|---|---|---|---|---|
+| ON THE RECORD (added) | (none: no arm read the undo road) | an identifier the record once gave to an added thing is not given to the thing an owner's later act adds, under the same name or another, after an undo of the add (as the store undoes it), a revert to a snapshot taken before it, or a removal that drops the row; for a person, a power's founder, the card an assignment creates and a house; an act that makes no row gives no identifier; 2 tiers | red | green | CONFIRMED |
+| ON THE SERVED COPIES (added) | (none) | a setting the owner made for the first thing (a person's own reveal; a house's description hidden), which changes what a served copy shows of it, changes nothing either served copy (the gallery read and the players' link, through the product's own fetch with the database answered in memory) shows of the thing added after the first left the record by any of the three roads; four families, 2 tiers | red | green | CONFIRMED |
+| A REPLAY (added) | (none: the reader's D4 was its own probe) | the same chain of acts (one of each family) replayed from the birth gives the same identifiers; the birth is unchanged; a later act finds each thing by its identifier | green (a guard) | green | CONFIRMED |
+| the file's header (edited) | "takes an identifier that holds no part of what was typed: an ordinal within its record" | "takes an identifier that holds no part of what was typed, made from the creating act's own identity" | | | words only |
+| the five arms of FIGURES 13 (D1, D3) | unchanged, word for word | unchanged | arm 1 red, 2 to 5 green at 4515e8934 (FIGURES 13) | 5 of 5 green | CONFIRMED |
+No arm of the file pinned the ordinal's shape, so none was re-aimed; the two count checks of the predecessors' arms are untouched.
+- Plants (each run against the file, then restored; the planted file's sha256 equal after each): #179, the count put back in
+  `actIdFor`: ON THE RECORD and ON THE SERVED COPIES red, the rest green. #180, the identity made unrepeatable: A REPLAY red.
+  #181, FIGURES 13's #178 re-aimed at the new mint (the house's identifier put back to its name): the D1 arm and ON THE RECORD
+  red. CONFIRMED.
+
+### THE GATES (each through `sh scripts/gate-tail.sh`, by name)
+- Every test file that reads `mutateEntities.js` or drives an add or assign event (65 named; 64 ran as test files): 63 passed,
+  1,010 tests passed, 28 skipped, 1 red, `tests/lint/ruinFilterRoster.walker.test.js` (the roster's code scan), red alike at the
+  base (below). `tests/generators/densityLaw.test.js` (the power row's pin) green. CONFIRMED.
+- The walkers, one run per tree (the base in a scratch worktree, removed): `ruinFilterRoster`, `negativeAssertionAnchor`,
+  `sovereigntyKindPools`, `sovereigntyLightingContract`: the same 4 failing tests at base and tip, their bodies equal line for line
+  once timings are stripped; the census's estate file count 4,049 at both (no test file added). CONFIRMED.
+- The push hook's gates, run before the commit: `typecheck:ratchet` 167 against its ceiling 167; `typecheck:domain:strict` 1,113
+  against 1,113; eslint on both changed files clean. CONFIRMED.
+- The first push of this seat (73083df46, STATE only) went before `npm ci` had installed the hooks, so no gate ran in its hook.
+
+### WHAT MOVED
+No golden, fixture, census figure or stored reference figure moves: none drives an add or an assign event (the measure), and
+the census's file count is unchanged. Nothing to re-record and nothing for the joiner beyond the two changed files.
+
 ## FIGURES 13: UNIT 7d (THE IDENTIFIER OF AN ADDED OR RENAMED THING), from 4515e8934 on 2026-12-09 (opened 01:00 UTC)
 HEAD taken: `git rev-parse HEAD` = 4515e89340f917f4f6613b56b5795d8d1a46984c (fast-forwarded from f1c9f785c9 to the expected tip).
 Setup: `npm ci` (exit 0). The particulars of the unit reached this seat by its prompt and go to the chair by message (rule 13).
