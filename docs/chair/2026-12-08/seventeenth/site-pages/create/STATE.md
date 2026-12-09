@@ -1410,3 +1410,91 @@ GATES by name, green: `tests/components/createFormFrame.test.jsx` (23 of 23), an
 `designPrimitives`, `foundationPrimitives`, `uiMiscHardening` (components), `lucideTotality` (lint), with
 `layeredConfigurationPanel` (55 of 55). READER'S TABLE: no existing test's text edited (one case added).
 FOR THE OWNER: nothing a visitor sees changes in this commit.
+PUSHED 9443eeb7d (the hook's three gates passed, exit 0).
+
+### COUNTS
+None moved (no page changed). No census row, request, golden, snapshot or stored picture moved. The phone census walk:
+not run (no page changed; 1970 at I's tip, listed for the owner, never re-recorded).
+
+### WHY THIS SEAT STOPS HERE
+Commit 2 (the search whole, points (1), (2), (3), (5), (6), (7)) is five product files, a stylesheet, the census's
+expectation and its arms; this seat's context would not carry it whole, and the chair's rule is not to start what will
+not be pushed whole. Its design is worked out below, from the files read whole by this seat.
+
+### RESUME PLAN (for a successor, from this section alone)
+0. `npm ci`. Today's tree: `git worktree add --detach <dir> 934b5fc4d` with `node_modules` linked. The pin of today's rows
+   is `tests/fixtures/sectionSearchBase.json` (step A above; remake it only with `tools/sectionSearchMeasure.sh`).
+1. COMMIT 2, THE SEARCH WHOLE (the design; every rule stays each panel's own code, ruling (d)):
+   a. `src/components/ControlsStrip.jsx`: export the search box as `StripSearch({ search, setSearch, placeholder })`
+      (today's markup moved unchanged: `cr-strip-search`, the input with `aria-label={placeholder}`, the "Clear search"
+      IconButton while it holds text); the strip draws it only when `setSearch` is given. No caller gives it after this
+      commit, so the three boxes and their "Clear search" go (point (5)); every other strip control stays.
+   b. THE PANELS TAKE THE TEXT: `TradeDynamicsPanel({ query })` passes it to `GoodsPanel({ query = '' })`;
+      `ServicesTogglePanel({ query = '' } = {})`; `InstitutionalGrid({ query = '' } = {})`. In each, today's
+      `const [search, setSearch] = useState('');` becomes `const search = query;` and the strip's `search`, `setSearch`
+      and `placeholder` props go; nothing else of the panel changes (bulk reach, Expand All, the pills, the "No ... match"
+      lines are today's code reading the same `search`).
+   c. THE COUNTS, WHILE A FOLD IS SHUT (a shut Disclosure does not mount its panel, so a callback cannot report):
+      each panel's file exports its own filter, MOVED VERBATIM and used by the panel itself, and a hook the section calls:
+      Trade `goodsMatching(goods, search)` (today's `filtered` expression) with `goodsOfTier(tier)` (today's `goods`
+      memo body) and `useGoodsMatchCount(query)`; Services `servicesMatching(instServiceMap, search)` (today's query
+      half of `filtered`, the pill half stays where it is) with `instServiceMapOf(catalog)` and `useServicesMatchCount`;
+      Institutions `institutionsMatching(magicFiltered, search, filterMode, toggles, tier)` (today's memo body) and
+      `useInstitutionsMatchCount(query)` (sum of entries with filterMode 'all'), BOTH AT THE FILE'S FOOT: the prose
+      numerics baseline pins `InstitutionalGrid.jsx` line 249 by address, so no line above it may move. Check in the arm
+      that each count equals the rows the opened fold shows for that text (Institutions' pinned rows count cards by
+      `[role=button][title]`; if the count differs, find why before going on).
+   d. THE SECTION (`src/components/generate/LayeredConfigurationPanel.jsx`): a child component for the advanced-at-a-desk
+      section holding `query` (useState, nothing stored: point (6)), `restOpen` (each fold as the person left it with no
+      query) and `queryOpen` (the person's hand choices while a query stands). A fold's `open` = with no query
+      `restOpen[id]`, with a query `queryOpen[id] ?? (count > 0)`; its `onOpenChange` writes the map in force. Typing
+      to empty (or "Clear search") empties `queryOpen`, so the folds return as they stood (point (3)). The field
+      `<div className="cr-search"><StripSearch search={query} setSearch={...} placeholder="Search institutions, services
+      and goods" /></div>` between `.cr-line-tools` and `.cr-folds` (before the first fold in focus order: point (1)).
+      `DeepSection` takes `open`, `onOpenChange`, `query`, `count`: Disclosure's `open`/`onOpenChange` (commit 1's form),
+      `actions={query ? <span>{n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`}</span> : null}` (drawn by
+      the existing `.sheet-fold-actions` rule: 14 px, at the right), `<Panel query={query} />`. The collapsed hint stays
+      as today. onFirstOpen fires on the person's first opening click only (a fold opened by a query does not count
+      as viewed: say so to the chair, it is analytics, not a request).
+   e. `src/styles/createForms.css`: `.sg .cr-search { max-width: 58.875rem; margin: 0 0 var(--space-4); }` (the field
+      is `.cr-strip-search`'s, already square at 14 px under `.sg`).
+   f. ARMS, RED FIRST AT 9443eeb7d: (1) the field on the section, its name, before the first fold in focus order, seen
+      with the folds shut, absent on a phone (useIsMobile mocked true: the notice stays, no field); (2) THE CROSS-TREE
+      ARM: for every text of the pin, type in the one field, open each fold, Expand All (Institutions: Collapse All then
+      Expand All), read rows with the tool's own `rowsOf`, equal to the pin; Force All, the Forced pill, Reset, Exclude
+      All as the pin; (3) the count words for "guild" (28/23/2 if 1.c's check holds), "Temple" (No matches, 3 matches,
+      No matches; the shut folds shut), a fold shut by hand stays shut while the text changes, clearing returns each fold
+      to its state before; with no text the fold lines' text equal to today's; (5) no input inside any fold; (6) no
+      browser storage key and no store field changes on typing; the request arm (below) with a text typed; (7) the
+      census (below). One plant each, restored by sha256.
+   g. THE CENSUS (`tests/components/createAdvancedCensus.expected.json`, read by `createAdvancedCensus.test.jsx`):
+      re-record ONLY its rows of point (7): folded, one text field "Search institutions, services and goods" added
+      before the first fold (49 to 50 free, 50 to 51 paid, to be confirmed by the run); opened, the three fields
+      "Search institutions…", "Search services…", "Search goods…" out and the one in (389 to 387, 390 to 388). No
+      "Clear search" row moves in either capture (none shows with no text). Any other row that moves is a STOP.
+      State old beside new in STATE. Also run `createBasicCensus.test.jsx` (unmoved).
+   h. THE REQUEST ARM: `CREATE_ADVANCED_REQUESTS=1` on `createAdvancedCensus.test.jsx` (about 11 minutes both tiers, in
+      the background, its end read through a file), at the base and at the tip; the expectation's requests unmoved
+      except acts on the search fields themselves (read `tests/helpers/createCensus.js` `requests`, lines 111 to 160, for
+      what it does with a text input before deciding; if a request moves, STOP). Then the same with a text typed in the
+      one field before the walk (a case of its own in the new arm file, or the census file if its shape allows).
+   i. Tests that read the changed files, by name: `toggleGridBulkControls`, `servicesTogglePanelKey`,
+      `servicesExcludeHolds`, `forcedHouseHelp` (its anti-vacuity line reads "Search institutions" or an input: it goes
+      red when the box leaves; EDIT IT ONLY AS A READER'S-TABLE ROW, old beside new, keeping its guarantee "the picker
+      itself rendered" by another mark, e.g. the strip's "Force All"), `forcedHouseNotes`, `tradeDynamicsGoodsSource`,
+      `houseDescReader.walker`, `deepCraftKillList`, `rawColorLiteral`, `.prose-numerics` (`proseNumerics.test.js`),
+      `lucideTotality`, `layeredConfigurationPanel`, `createFormFrame` (its advanced-desk base JSON
+      `createFormFrame.advancedDesk.base.json` may move with the field: a STOP if so unless the chair rules it a row of
+      point (7)), `engineGenerateBodyCap` (build). A new test file: the anchor and sovereignty walkers by name.
+2. COMMIT 3, point (4): the field held in view (`position: sticky` on `.sg .cr-search`, its `top` the measured bottom of
+   what is held at the window's top: J read the header's bottom at 41 px at 1440; measure it, do not assume it), on the
+   paper's colour; the section has no clipping ancestor that scrolls (`main.app-route-main` is `overflow-x: clip`,
+   which makes no scroller, so a sticky field there holds to the window). A Chromium e2e arm at 1440, red at commit 2.
+3. PICTURES, pushed alone, as the chair's order E.
+
+### THE CLOSE OF K (2026-12-09 about 05:20 UTC)
+Built: step A (the measure, 382f671a9) and commit 1 (the shared fold's opt-in driven form, 9443eeb7d). Not started:
+commit 2 (the search whole), commit 3 (held in view), the pictures. Nothing a visitor sees has changed; no count, census
+row, request or picture of record moved.
+
+SITE-PAGE CREATE STOP (K, after commit 1: before the search whole; the measure and the fold's driven form pushed)
