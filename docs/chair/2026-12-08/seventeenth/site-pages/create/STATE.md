@@ -500,3 +500,102 @@ lane's `generate.pages` `basic` and `advanced`. The first screen stays listed no
 files 3 failed | 66 passed | 1 skipped (70). The six reds are exactly point 0's (engineServiceStoreParity x4,
 phoneChromeFloor census x1, siteCoherenceRatchet C1 x1), none of this lane. 992 against D's 987: the join's own tests
 in the listed files; the one skipped file is the one that skips without a built `dist/` (none in this fresh tree).
+
+### (c) THE PROOFS (2026-12-08 from 23:31 UTC; builds by `proofPages.mjs build`: base 934b5fc4d into `pb`, tip 14f2fdca0 into `pt`)
+The lane's own copies of the ground lane's measures are in `tools/` beside this file (each says its one change in its
+first lines): `lib/openRow.mjs` opens a row of the proof tool's list on a proof tool build the way `take` opens it (the
+member's storage, the gallery stub, the row's action: Create's two forms are reached only by a state, not a route);
+`offPaperPage.mjs` and `printPage.mjs` are offPaper.mjs and printMeasure.mjs with that opener, the measure unchanged;
+`scrollPasses.mjs` is scrollCost.mjs's counting unchanged, naming each dropped frame `pass:place:ms` (ruling A).
+
+TEXT OFF THE PAPER, the tip (root `.sg`): create-basic 0 at 1440 (99 boxes, all measured, 4 screens) and 0 at 390 (103,
+7 screens); create-advanced 0 at 1440 (166 boxes, 5 screens) and 0 at 390 (125, 7 screens). THE PLANTS BITE: at 1440
+`.sg .cr-section{position:relative;left:-260px}`: 36,927 pixels off on 22 boxes; at 390 (the paper reaches both edges,
+so a moved block leaves the screen, not the paper) `.page-wash main#main-content::before{background:#c8b89a!important;
+mask:none!important}`: 625,093 off on all 103 boxes.
+
+THE PROOF TOOL (`compare`, base beside tip; create-basic, create-advanced and the fixed set at both widths):
+| page @ width | pixels changed | text | page words base > tip |
+|---|---|---|---|
+| create@1440, create@390 (fixed) | 0, 0 | equal | 169 > 169 |
+| compendium-entry, public-frame, pricing, terms (fixed), each at 1440 and 390 | 0 at all eight | equal | 1013, 303, 754, 1062, unchanged |
+| create-basic@1440 | 95.5% (height 1668 > 2514) | 11 lines out, 28 in | 251 > 251 |
+| create-basic@390 | 95.9% (height 2282 > 3476) | 11 out, 28 in | 251 > 251 |
+| create-advanced@1440 | 68.6% (height 2354 > 2728) | one blank line in | 349 > 349 |
+| create-advanced@390 | 96.9% (height 2663 > 3875) | 11 out, 28 in | 333 > 333 |
+WHAT THE TEXT LINES ARE (CONFIRMED by digest: each page's printed text with blank lines dropped, a leading "✓ " and
+"○ " dropped and folded to one case is EQUAL base to tip at all four rows; Advanced at a desk equal with no fold at
+all): blank lines (layout); ruling (2)'s two marks ("✓ Balanced" > "Balanced", "○ No. Historical mode" > "No.
+Historical mode"); and NINE LABELS NO LONGER SET IN CAPITALS: the base printed "SETTLEMENT NAME (OPTIONAL)", "SIZE",
+"TRADE ROUTE", "TERRAIN", "CULTURAL TRADITION", "GENERATED THEMES", "AGE", "REGIONAL THREAT", "MAGIC IN THE WORLD?"
+by its style (text-transform; part 0 basic.md row 3 and basic-f-words.md row 32 said so: "case only, the label is set
+in capitals by its style"); the sheet prints them in the source's own case ("Settlement Name (optional)", "Size",
+...). The characters in the page are unchanged (the census reads the DOM and stands green with no re-record of a
+label). Named for the owner below. Advanced at a desk below the frame: its printed text equal to the base line for
+line, and `createFormFrame.test.jsx`'s two desk arms hold its panel equal to `createFormFrame.advancedDesk.base.json`
+(green in the pins); its pixels move with the frame and the ground above and behind it (the wash), as ruled.
+
+THE PRINT (printPage.mjs, ground share inside main, a screenshot under print media with text and borders transparent):
+base 0.5374 / 0.5929 / 0.4617 / 0.6008, tip 0.0417 / 0.1333 / 0.2297 / 0.1988 (Basic 1440, Basic 390, Advanced 1440,
+Advanced 390); PDF pages base 2 / 2 / 2 / 3, tip 2 / 3 / 2 / 4. THE PRINT SHOWS NO PAINTING (CONFIRMED by eye on the
+tip's Basic at 1440: plain paper, the remaining ground is the controls' own fills, the chips, the fields and the gold
+action; siteWash.css's print rule drops the wash's painting).
+
+THE PAGE'S LENGTH IN SCREENS (scrollPasses.mjs --measure-only; ruling A's choice of reference):
+base Basic 1.85 at 1440 (under two screens: its reference is /terms 4.56 and /pricing 3.94 at 1440, the tip's), 2.70 at
+390; Advanced 2.62 at 1440, 3.16 at 390 (each its own base). Tip: 2.79, 4.12, 3.03, 4.59.
+
+THE SCROLL PROOF (ruling A; scrollPasses.mjs; each sitting ONE process, for run 1..N, for each row, base then tip,
+turn about; the reference rows /terms and /pricing at 1440 taken on the tip, beside Basic at 1440). The records, every
+run with its frames, counts and each dropped frame named `pass:place:ms`, are in `proofs/` beside this file
+(`scroll-sitting-3runs.jsonl`, `scroll-sitting-10runs.jsonl`, each with its `.read.txt`; `readSitting.py` reads them).
+Readings: (i) the page's worst raster ms a frame no more than 1.25 x the reference's worst; (ii) among frames after the
+fourth of each pass, the page's worst share no more than 2 x the reference's worst share (or the page's worst run drops
+at most one); (iii) among the first four of each pass, the page's middle run drops no more a pass than the reference's
+middle run. Frames a run (3 passes): Basic 1440 tip 165 (12 head, 153 rest); Basic 390 base 147 (12/135), tip 267
+(12/255); Advanced 1440 base 150 (12/138), tip 186 (12/174); Advanced 390 base 186 (12/174), tip 309 (12/297); /terms 324 (12/312), /pricing 270 (12/258).
+
+SITTING 1, three runs (2026-12-08 from 23:52 UTC):
+| row | (i) raster ms a frame, worst: page / reference (bar) | (ii) rest share worst: page (dropped/frames) / ref (bar) | (iii) head drops a pass, middle run: page / ref |
+|---|---|---|---|
+| Basic 1440 (ref /terms, /pricing) | 20.332 / 19.555 (24.444) PASS | 0.0327 (5/153) / 0.0194 (0.0388) PASS | 0.67 / 1 PASS |
+| Basic 390 (ref its base) | 1.240 / 4.420 (5.525) PASS | 0.0078 (2/255) / 0.0074 (0.0148) PASS | 0.33 / 0 FAIL |
+| Advanced 1440 (ref its base) | 22.159 / 16.259 (20.324) FAIL | 0.0747 (13/174) / 0.0725 (0.1450) PASS | 1.33 / 1 FAIL |
+| Advanced 390 (ref its base) | 1.013 / 4.391 (5.489) PASS | 0.0034 (1/297) / 0 (one dropped passes) PASS | 0 / 0 PASS |
+
+SITTING 2, TEN RUNS, fresh (ruling A's finding; 2026-12-08 23:57 to 2026-12-09 00:10 UTC):
+| row | (i) | (ii) | (iii) |
+|---|---|---|---|
+| Basic 1440 | 23.008 / 20.571 (25.714) PASS | 0.0588 (9/153) / 0.0388 (0.0776) PASS | 0.67 / 0.67 PASS |
+| Basic 390 | 1.343 / 4.811 (6.014) PASS | 0.0078 (2/255) / 0.0148 (0.0296) PASS | 0.33 / 0 FAIL |
+| Advanced 1440 | 22.009 / 16.725 (20.906) FAIL | 0.0690 (12/174) / 0.0435 (0.0870) PASS | 1 / 1 PASS |
+| Advanced 390 | 1.238 / 4.652 (5.815) PASS | 0.0034 (1/297) / 0.0115 (0.0230) PASS | 0 / 0 PASS |
+THE TWO FINDINGS (they hold the close, by ruling A; sent to the chair with these figures):
+- ADVANCED AT 1440, RASTER: every one of the ten tip runs is above every base run: tip 18.671, 19.622, 19.907,
+  20.362, 20.730, 20.765, 21.150, 21.213, 21.607, 22.009 ms a frame; base 13.393, 13.686, 14.144, 14.195, 14.214,
+  14.241, 14.756, 14.949, 15.815, 16.725 (medians 20.75 against 14.23, 46 percent above; worst 31.6 percent above, the
+  bar 25). Dropped frames do not follow it ((ii) and (iii) pass). INFERRED, not traced: Advanced at a desk keeps
+  today's cards (the later seat's) over the wash's painting and paper, so each scrolled frame rasters both.
+- BASIC AT 390, THE START OF A PASS: head drops a run, tip 1, 0, 0, 0, 1, 1, 2, 0, 1, 2 (middle 1 = 0.33 a pass);
+  base 0, 1, 0, 0, 0, 1, 0, 2, 1, 0 (middle 0). Six tip runs of ten drop a start frame against four of the base's,
+  nearly all at frame 4 of pass 1 (tip `1:4:33.4`, `1:4:49.9` and once `3:4`, `2:3`, `2:4`; base `1:4:33.3`, `1:4:50.0`,
+  `2:3`, `3:2`). The rest of the pass is better than the base ((ii) 0.0078 against 0.0148), raster a quarter of it.
+
+THE NAMED GATES of (c), CONFIRMED (2026-12-09 about 00:12 UTC): `tests/design/contrast.test.js`,
+`tests/lint/pageClashCensus.walker.test.js`, `tests/store/customContentReaders.walker.test.js` (the customContent door
+table's test) and `tests/components/doorSites.walker.test.js`: 4 files, 91 passed, none red; the doors' tables hold
+47 rows (customContent, guide, selling, works).
+
+### (d) THE GATES AGAIN
+THE PINS: as (b) (the tree's code is the merge's; nothing under `src/` or `tests/` changed since): 6 failed | 949
+passed | 37 skipped (992), the join's six. LINT on the lane's changed files (ConfigurationPanel, GenerateWizard,
+HelpPopover, ChangeModeBar, CharacterPresetCard, LayeredConfigurationPanel, crChip.js, pageBackgrounds.js): exit 0.
+THE RECIPE'S STEP 7 BY NAME (viewGrounds, pageBackgrounds, washOutlines, washWrapper, siteGrammarSheet, with the four
+above): 9 files, 3 failed | 186 passed (189). THE RED IS THIS LANE'S AND HOLDS THE CLOSE: `tests/config/viewGrounds.test.js`,
+"the generation flow never takes the wash, whatever is listed" and "a view that is not listed keeps today's ground >
+generate:basic / generate:advanced" (`expected 'wash' to be 'today'`). At the base 934b5fc4d: 43/43 green (CONFIRMED);
+born at 4d1d4d2f2 (C's listing, as the ground lane's own item 7(b) prescribes); no seat ran step 7 (it is not among
+the 70 pins). The ground lane's test reads a `pages` entry as no listing and pins the flow off the wash; its cure is a
+re-cast of those three arms (the flow guard held as item 3a words it: `basic` and `advanced` washed only by a pages
+entry, `first` and `settlement` never), a test's guarantee, so by ruling D it is put to the chair (sent
+2026-12-09 about 00:00 UTC), not done here.

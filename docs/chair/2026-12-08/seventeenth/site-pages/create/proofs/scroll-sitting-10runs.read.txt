@@ -1,0 +1,107 @@
+== create-basic@1440: page = tip, 10 runs
+  page r1: frames 165 (head 12/rest 153), dropped 7 (head 1, rest 6), raster 3344 ms = 20.267 ms/frame, named 1:4:33.3 1:7:33.4 1:12:33.4 1:16:33.3 1:29:33.4 2:7:33.4 2:33:33.3
+  page r2: frames 165 (head 12/rest 153), dropped 2 (head 0, rest 2), raster 3183.2 ms = 19.292 ms/frame, named 1:17:33.3 2:18:33.4
+  page r3: frames 165 (head 12/rest 153), dropped 4 (head 2, rest 2), raster 3193.4 ms = 19.354 ms/frame, named 1:4:50.1 1:5:33.3 1:17:33.3 3:3:33.4
+  page r4: frames 165 (head 12/rest 153), dropped 4 (head 2, rest 2), raster 3160.2 ms = 19.153 ms/frame, named 1:4:33.3 1:13:33.4 1:17:33.3 2:3:33.2
+  page r5: frames 165 (head 12/rest 153), dropped 3 (head 1, rest 2), raster 3259.4 ms = 19.754 ms/frame, named 1:4:33.3 1:5:33.3 3:17:33.3
+  page r6: frames 165 (head 12/rest 153), dropped 5 (head 2, rest 3), raster 3397.3 ms = 20.589 ms/frame, named 1:4:33.3 1:15:33.3 1:17:50.0 2:2:33.4 2:7:33.3
+  page r7: frames 165 (head 12/rest 153), dropped 10 (head 3, rest 7), raster 3501.2 ms = 21.219 ms/frame, named 1:4:50.1 1:7:33.3 1:13:33.3 1:17:33.2 1:25:33.4 1:44:33.3 2:3:33.4 2:5:33.3 3:2:33.3 3:8:33.3
+  page r8: frames 165 (head 12/rest 153), dropped 4 (head 3, rest 1), raster 3216.4 ms = 19.493 ms/frame, named 1:4:33.3 2:2:33.3 3:2:33.3 3:7:33.3
+  page r9: frames 165 (head 12/rest 153), dropped 3 (head 1, rest 2), raster 3473.9 ms = 21.054 ms/frame, named 1:4:33.3 2:14:33.3 3:5:33.3
+  page r10: frames 165 (head 12/rest 153), dropped 13 (head 4, rest 9), raster 3796.3 ms = 23.008 ms/frame, named 1:4:50.0 1:8:33.3 1:11:33.4 1:16:33.4 1:17:33.3 1:53:33.4 2:2:33.3 2:3:33.4 2:7:33.3 2:49:33.3 3:3:33.4 3:14:33.3 3:49:33.4
+  ref terms@1440/tip r1: frames 324 (head 12/rest 312), dropped 2 (head 2, rest 0), raster 6332.3 ms = 19.544 ms/frame, named 1:4:33.3 3:2:33.3
+  ref terms@1440/tip r2: frames 324 (head 12/rest 312), dropped 4 (head 1, rest 3), raster 6646.5 ms = 20.514 ms/frame, named 1:4:33.3 1:14:33.3 3:75:33.4 3:78:33.3
+  ref terms@1440/tip r3: frames 324 (head 12/rest 312), dropped 1 (head 1, rest 0), raster 6129.6 ms = 18.918 ms/frame, named 1:4:33.3
+  ref terms@1440/tip r4: frames 324 (head 12/rest 312), dropped 1 (head 1, rest 0), raster 5904.1 ms = 18.223 ms/frame, named 1:4:33.4
+  ref terms@1440/tip r5: frames 324 (head 12/rest 312), dropped 2 (head 1, rest 1), raster 5982 ms = 18.463 ms/frame, named 1:4:33.3 3:76:33.4
+  ref terms@1440/tip r6: frames 324 (head 12/rest 312), dropped 1 (head 1, rest 0), raster 6132.4 ms = 18.927 ms/frame, named 1:4:33.3
+  ref terms@1440/tip r7: frames 324 (head 12/rest 312), dropped 3 (head 3, rest 0), raster 6054.8 ms = 18.688 ms/frame, named 1:4:50.1 2:2:33.4 3:2:33.4
+  ref terms@1440/tip r8: frames 324 (head 12/rest 312), dropped 4 (head 2, rest 2), raster 6340.9 ms = 19.571 ms/frame, named 1:4:33.4 1:16:33.3 1:42:33.3 2:2:33.3
+  ref terms@1440/tip r9: frames 324 (head 12/rest 312), dropped 1 (head 1, rest 0), raster 6080.8 ms = 18.768 ms/frame, named 1:4:33.4
+  ref terms@1440/tip r10: frames 324 (head 12/rest 312), dropped 3 (head 1, rest 2), raster 6665 ms = 20.571 ms/frame, named 1:17:33.3 1:96:33.4 3:2:33.3
+  ref pricing@1440/tip r1: frames 270 (head 12/rest 258), dropped 4 (head 2, rest 2), raster 5254.1 ms = 19.46 ms/frame, named 1:3:33.4 1:4:33.3 1:5:33.3 1:36:33.3
+  ref pricing@1440/tip r2: frames 270 (head 12/rest 258), dropped 4 (head 2, rest 2), raster 4845.1 ms = 17.945 ms/frame, named 1:4:33.3 1:55:33.3 2:3:33.4 2:17:33.3
+  ref pricing@1440/tip r3: frames 270 (head 12/rest 258), dropped 4 (head 2, rest 2), raster 4912.3 ms = 18.194 ms/frame, named 1:4:33.4 1:17:33.3 2:17:33.3 3:2:33.4
+  ref pricing@1440/tip r4: frames 270 (head 12/rest 258), dropped 4 (head 2, rest 2), raster 4911.5 ms = 18.191 ms/frame, named 2:2:33.4 2:3:33.3 2:28:33.3 3:51:33.4
+  ref pricing@1440/tip r5: frames 270 (head 12/rest 258), dropped 4 (head 3, rest 1), raster 4992.1 ms = 18.489 ms/frame, named 1:3:33.3 1:4:33.4 1:67:33.4 3:3:33.3
+  ref pricing@1440/tip r6: frames 270 (head 12/rest 258), dropped 3 (head 2, rest 1), raster 4834 ms = 17.904 ms/frame, named 1:4:33.2 1:5:33.4 3:2:33.3
+  ref pricing@1440/tip r7: frames 270 (head 12/rest 258), dropped 4 (head 2, rest 2), raster 5106.8 ms = 18.914 ms/frame, named 1:4:50.0 1:5:33.3 2:2:50.0 3:17:33.3
+  ref pricing@1440/tip r8: frames 270 (head 12/rest 258), dropped 3 (head 2, rest 1), raster 5006 ms = 18.541 ms/frame, named 1:4:33.3 2:2:33.3 3:9:33.3
+  ref pricing@1440/tip r9: frames 270 (head 12/rest 258), dropped 7 (head 3, rest 4), raster 5308.7 ms = 19.662 ms/frame, named 1:4:33.4 1:66:116.7 2:2:33.3 2:17:33.3 2:78:33.3 3:2:49.9 3:78:33.4
+  ref pricing@1440/tip r10: frames 270 (head 12/rest 258), dropped 14 (head 4, rest 10), raster 5499.2 ms = 20.367 ms/frame, named 1:3:33.2 1:12:33.3 1:18:49.9 1:38:33.3 1:78:33.4 2:2:33.3 2:3:33.3 2:7:33.3 2:17:33.3 2:18:33.3 2:26:33.3 3:2:33.3 3:6:33.3 3:17:33.4
+  (i) raster/frame worst: page 23.008 vs ref 20.571 (bar 25.714) PASS
+  (ii) rest share worst: page 0.0588 (9/153) vs ref 0.0388 (bar 0.0776) PASS
+  (iii) head dropped/pass middle: page 0.67 vs ref 0.67 PASS
+== create-basic@390: page = tip, 10 runs
+  page r1: frames 267 (head 12/rest 255), dropped 2 (head 1, rest 1), raster 274.4 ms = 1.028 ms/frame, named 1:5:33.4 3:4:33.3
+  page r2: frames 267 (head 12/rest 255), dropped 0 (head 0, rest 0), raster 262.1 ms = 0.982 ms/frame, named -
+  page r3: frames 267 (head 12/rest 255), dropped 1 (head 0, rest 1), raster 281.5 ms = 1.054 ms/frame, named 3:56:33.3
+  page r4: frames 267 (head 12/rest 255), dropped 2 (head 0, rest 2), raster 272.6 ms = 1.021 ms/frame, named 1:17:33.3 3:18:33.3
+  page r5: frames 267 (head 12/rest 255), dropped 3 (head 1, rest 2), raster 358.5 ms = 1.343 ms/frame, named 1:4:33.4 1:5:33.3 1:17:33.4
+  page r6: frames 267 (head 12/rest 255), dropped 2 (head 1, rest 1), raster 267.4 ms = 1.001 ms/frame, named 1:4:33.5 1:17:33.3
+  page r7: frames 267 (head 12/rest 255), dropped 3 (head 2, rest 1), raster 312.6 ms = 1.171 ms/frame, named 1:4:49.9 1:17:33.4 2:3:33.3
+  page r8: frames 267 (head 12/rest 255), dropped 2 (head 0, rest 2), raster 296.9 ms = 1.112 ms/frame, named 1:17:33.3 1:19:33.2
+  page r9: frames 267 (head 12/rest 255), dropped 3 (head 1, rest 2), raster 318.6 ms = 1.193 ms/frame, named 1:4:33.4 1:6:33.3 3:17:33.4
+  page r10: frames 267 (head 12/rest 255), dropped 4 (head 2, rest 2), raster 338.6 ms = 1.268 ms/frame, named 1:4:49.9 1:17:33.4 2:4:33.4 2:17:33.4
+  ref create-basic@390/base r1: frames 147 (head 12/rest 135), dropped 0 (head 0, rest 0), raster 613.3 ms = 4.172 ms/frame, named -
+  ref create-basic@390/base r2: frames 147 (head 12/rest 135), dropped 2 (head 1, rest 1), raster 668.5 ms = 4.547 ms/frame, named 1:4:33.3 3:18:33.4
+  ref create-basic@390/base r3: frames 147 (head 12/rest 135), dropped 1 (head 0, rest 1), raster 629.5 ms = 4.283 ms/frame, named 1:5:33.3
+  ref create-basic@390/base r4: frames 147 (head 12/rest 135), dropped 0 (head 0, rest 0), raster 590.7 ms = 4.019 ms/frame, named -
+  ref create-basic@390/base r5: frames 147 (head 12/rest 135), dropped 1 (head 0, rest 1), raster 641 ms = 4.361 ms/frame, named 1:18:33.3
+  ref create-basic@390/base r6: frames 147 (head 12/rest 135), dropped 1 (head 1, rest 0), raster 631.2 ms = 4.294 ms/frame, named 1:4:33.4
+  ref create-basic@390/base r7: frames 147 (head 12/rest 135), dropped 0 (head 0, rest 0), raster 626.1 ms = 4.259 ms/frame, named -
+  ref create-basic@390/base r8: frames 147 (head 12/rest 135), dropped 3 (head 2, rest 1), raster 628.4 ms = 4.274 ms/frame, named 1:20:33.3 2:3:33.3 3:2:33.4
+  ref create-basic@390/base r9: frames 147 (head 12/rest 135), dropped 3 (head 1, rest 2), raster 685.1 ms = 4.661 ms/frame, named 1:4:50.0 1:17:33.3 2:18:33.3
+  ref create-basic@390/base r10: frames 147 (head 12/rest 135), dropped 2 (head 0, rest 2), raster 707.3 ms = 4.811 ms/frame, named 1:18:33.3 1:38:33.4
+  (i) raster/frame worst: page 1.343 vs ref 4.811 (bar 6.014) PASS
+  (ii) rest share worst: page 0.0078 (2/255) vs ref 0.0148 (bar 0.0296) PASS
+  (iii) head dropped/pass middle: page 0.33 vs ref 0 FAIL
+== create-advanced@1440: page = tip, 10 runs
+  page r1: frames 186 (head 12/rest 174), dropped 6 (head 2, rest 4), raster 3702.7 ms = 19.907 ms/frame, named 1:4:33.3 1:5:33.3 1:17:33.3 1:23:33.4 1:27:33.3 2:3:33.4
+  page r2: frames 186 (head 12/rest 174), dropped 3 (head 2, rest 1), raster 3649.7 ms = 19.622 ms/frame, named 1:4:33.3 1:51:33.3 3:2:33.2
+  page r3: frames 186 (head 12/rest 174), dropped 10 (head 3, rest 7), raster 3862.2 ms = 20.765 ms/frame, named 1:4:50.0 1:5:33.3 1:17:33.3 1:26:33.3 1:33:33.3 2:2:33.4 3:2:33.3 3:17:33.4 3:50:33.3 3:55:33.3
+  page r4: frames 186 (head 12/rest 174), dropped 4 (head 2, rest 2), raster 3472.7 ms = 18.671 ms/frame, named 1:4:33.3 1:17:33.3 2:34:33.3 3:2:33.3
+  page r5: frames 186 (head 12/rest 174), dropped 7 (head 3, rest 4), raster 3945.7 ms = 21.213 ms/frame, named 1:4:50.0 1:13:33.4 1:25:33.4 2:2:33.3 2:47:33.2 2:51:33.2 3:2:33.3
+  page r6: frames 186 (head 12/rest 174), dropped 8 (head 3, rest 5), raster 3855.7 ms = 20.73 ms/frame, named 1:3:33.3 1:4:33.3 1:15:33.3 1:17:33.3 1:18:33.3 1:50:33.3 2:2:33.3 2:7:33.3
+  page r7: frames 186 (head 12/rest 174), dropped 10 (head 3, rest 7), raster 4018.9 ms = 21.607 ms/frame, named 1:4:66.6 1:5:33.3 1:16:33.3 1:20:33.3 1:25:33.4 1:35:33.3 1:46:33.4 2:2:33.4 3:3:33.3 3:5:33.3
+  page r8: frames 186 (head 12/rest 174), dropped 7 (head 2, rest 5), raster 3787.3 ms = 20.362 ms/frame, named 1:4:33.4 1:12:33.4 2:51:33.4 3:3:33.3 3:17:33.3 3:22:33.4 3:51:33.4
+  page r9: frames 186 (head 12/rest 174), dropped 15 (head 3, rest 12), raster 4093.6 ms = 22.009 ms/frame, named 1:4:33.2 1:5:33.4 1:6:33.3 1:8:33.3 1:17:66.6 1:22:33.4 1:40:33.4 2:2:33.3 2:17:33.3 2:37:33.3 3:3:33.4 3:17:33.3 3:24:33.3 3:52:33.3 3:55:33.3
+  page r10: frames 186 (head 12/rest 174), dropped 9 (head 2, rest 7), raster 3933.9 ms = 21.15 ms/frame, named 1:4:33.2 1:17:50.0 1:18:33.4 2:2:33.3 2:34:33.4 2:57:33.3 3:17:33.3 3:35:33.3 3:51:33.3
+  ref create-advanced@1440/base r1: frames 150 (head 12/rest 138), dropped 3 (head 3, rest 0), raster 2008.9 ms = 13.393 ms/frame, named 1:4:49.9 2:3:33.3 3:3:33.4
+  ref create-advanced@1440/base r2: frames 150 (head 12/rest 138), dropped 6 (head 3, rest 3), raster 2132.2 ms = 14.214 ms/frame, named 1:4:33.3 1:16:33.4 1:17:33.3 2:2:33.3 2:3:33.4 2:17:33.3
+  ref create-advanced@1440/base r3: frames 150 (head 12/rest 138), dropped 4 (head 2, rest 2), raster 2213.4 ms = 14.756 ms/frame, named 1:4:33.4 1:39:33.4 2:40:33.4 3:3:33.3
+  ref create-advanced@1440/base r4: frames 150 (head 12/rest 138), dropped 5 (head 3, rest 2), raster 2121.6 ms = 14.144 ms/frame, named 1:4:33.3 1:39:49.9 1:40:33.4 2:2:33.3 3:2:33.4
+  ref create-advanced@1440/base r5: frames 150 (head 12/rest 138), dropped 4 (head 2, rest 2), raster 2136.1 ms = 14.241 ms/frame, named 1:4:66.7 1:18:33.3 1:39:33.3 2:2:33.3
+  ref create-advanced@1440/base r6: frames 150 (head 12/rest 138), dropped 3 (head 1, rest 2), raster 2052.9 ms = 13.686 ms/frame, named 1:4:33.3 1:5:33.4 1:17:33.4
+  ref create-advanced@1440/base r7: frames 150 (head 12/rest 138), dropped 5 (head 3, rest 2), raster 2242.3 ms = 14.949 ms/frame, named 1:4:66.7 1:39:33.4 2:3:33.3 2:17:33.4 3:2:33.3
+  ref create-advanced@1440/base r8: frames 150 (head 12/rest 138), dropped 1 (head 1, rest 0), raster 2129.3 ms = 14.195 ms/frame, named 1:4:50.0
+  ref create-advanced@1440/base r9: frames 150 (head 12/rest 138), dropped 9 (head 3, rest 6), raster 2372.2 ms = 15.815 ms/frame, named 1:4:50.0 1:17:33.3 1:39:33.3 1:40:33.3 2:18:33.3 3:2:33.3 3:3:33.3 3:32:33.3 3:34:33.4
+  ref create-advanced@1440/base r10: frames 150 (head 12/rest 138), dropped 7 (head 2, rest 5), raster 2508.8 ms = 16.725 ms/frame, named 1:3:33.2 1:4:50.0 1:5:33.4 1:17:50.0 1:39:33.3 2:17:33.4 3:17:33.4
+  (i) raster/frame worst: page 22.009 vs ref 16.725 (bar 20.906) FAIL
+  (ii) rest share worst: page 0.069 (12/174) vs ref 0.0435 (bar 0.0870) PASS
+  (iii) head dropped/pass middle: page 1 vs ref 1 PASS
+== create-advanced@390: page = tip, 10 runs
+  page r1: frames 309 (head 12/rest 297), dropped 1 (head 1, rest 0), raster 316.3 ms = 1.024 ms/frame, named 1:4:33.3
+  page r2: frames 309 (head 12/rest 297), dropped 2 (head 1, rest 1), raster 341.3 ms = 1.104 ms/frame, named 1:4:50.1 1:5:33.2
+  page r3: frames 309 (head 12/rest 297), dropped 0 (head 0, rest 0), raster 306.5 ms = 0.992 ms/frame, named -
+  page r4: frames 309 (head 12/rest 297), dropped 0 (head 0, rest 0), raster 297.9 ms = 0.964 ms/frame, named -
+  page r5: frames 309 (head 12/rest 297), dropped 0 (head 0, rest 0), raster 354.4 ms = 1.147 ms/frame, named -
+  page r6: frames 309 (head 12/rest 297), dropped 0 (head 0, rest 0), raster 290.2 ms = 0.939 ms/frame, named -
+  page r7: frames 309 (head 12/rest 297), dropped 2 (head 1, rest 1), raster 351.5 ms = 1.138 ms/frame, named 1:4:33.4 1:54:49.9
+  page r8: frames 309 (head 12/rest 297), dropped 2 (head 1, rest 1), raster 327.6 ms = 1.06 ms/frame, named 1:4:33.3 1:5:33.3
+  page r9: frames 309 (head 12/rest 297), dropped 0 (head 0, rest 0), raster 382.6 ms = 1.238 ms/frame, named -
+  page r10: frames 309 (head 12/rest 297), dropped 0 (head 0, rest 0), raster 367.1 ms = 1.188 ms/frame, named -
+  ref create-advanced@390/base r1: frames 186 (head 12/rest 174), dropped 1 (head 1, rest 0), raster 744 ms = 4 ms/frame, named 2:3:33.3
+  ref create-advanced@390/base r2: frames 186 (head 12/rest 174), dropped 0 (head 0, rest 0), raster 771.1 ms = 4.146 ms/frame, named -
+  ref create-advanced@390/base r3: frames 186 (head 12/rest 174), dropped 2 (head 0, rest 2), raster 731.8 ms = 3.935 ms/frame, named 1:5:33.4 1:18:33.3
+  ref create-advanced@390/base r4: frames 186 (head 12/rest 174), dropped 0 (head 0, rest 0), raster 712.5 ms = 3.831 ms/frame, named -
+  ref create-advanced@390/base r5: frames 186 (head 12/rest 174), dropped 1 (head 1, rest 0), raster 787.8 ms = 4.235 ms/frame, named 2:3:33.4
+  ref create-advanced@390/base r6: frames 186 (head 12/rest 174), dropped 0 (head 0, rest 0), raster 772.4 ms = 4.153 ms/frame, named -
+  ref create-advanced@390/base r7: frames 186 (head 12/rest 174), dropped 1 (head 0, rest 1), raster 772.8 ms = 4.155 ms/frame, named 1:5:33.3
+  ref create-advanced@390/base r8: frames 186 (head 12/rest 174), dropped 1 (head 1, rest 0), raster 760.2 ms = 4.087 ms/frame, named 1:4:33.3
+  ref create-advanced@390/base r9: frames 186 (head 12/rest 174), dropped 1 (head 0, rest 1), raster 865.3 ms = 4.652 ms/frame, named 1:5:33.3
+  ref create-advanced@390/base r10: frames 186 (head 12/rest 174), dropped 1 (head 0, rest 1), raster 853 ms = 4.586 ms/frame, named 1:17:33.2
+  (i) raster/frame worst: page 1.238 vs ref 4.652 (bar 5.815) PASS
+  (ii) rest share worst: page 0.0034 (1/297) vs ref 0.0115 (bar 0.0230) PASS
+  (iii) head dropped/pass middle: page 0 vs ref 0 PASS
+ALL FAIL
