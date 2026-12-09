@@ -759,3 +759,33 @@ RED (1 failed, 37 passed); P5 GREEN (38 passed). The reader's colours, every one
   read on a fold whose toggle never came.
 - AFTER: clean 2 passed (three runs, each exit 0); P1 RED ("expected false to be true", the fold's `open` after the
   press, line 86); P2 RED (1 failed, 1 passed); sha256 equal.
+
+### (2.2) THE HEAD ARM: ONE GRAMMAR HEAD AGAIN, AND NO SHARED PAGE HEADER IMPORTED OR RENDERED ANYWHERE IN THE LIST: CURED
+
+- THE GUARANTEE BEFORE (b8533c7de), its title: "the Gallery: its head is the grammar's (one h1, in .sg-head, no
+  other) and it renders no shared page header". Held by render: a `.sg-head`; one h1 in the first; `.gx-results`
+  rendered; one h1 in the page. By source, `GalleryPage.jsx` ALONE: `className="sg-head"` present, no
+  `primitives/PageHeader.jsx` and no `<PageHeader`.
+- THE GUARANTEE AFTER, its title: "the Gallery: ONE grammar head, one h1 in it and no other h1, and no shared page
+  header imported or rendered anywhere in the list".
+- (i) THE COUNT COMES BACK, by render: the page renders exactly one `.sg-head` ("the page writes ONE grammar head").
+- (ii) THE NEGATIVE, BY THE RENDERED TREE WHERE IT CAN BE: `primitives/PageHeader` writes no class or attribute of its
+  own, so the tree cannot name it; the file mocks the module with a wrapper that renders the real header unchanged
+  and counts each render (`probe`). The arm first renders the header through that module and asks the count is 1
+  (the probe is live), then renders the real `GalleryPage` and asks the count is 0: a header rendered from ANY file
+  of the page is red. BY SOURCE WHERE IT MUST BE: one render is one state (the desk, the Settlements tab, no
+  results); a header imported for a state not reached (the phone, an empty or failed list) is not in that tree. So
+  the source of every file of the list's own is read: `GalleryPage.jsx`, then every file of `src/components/gallery/`
+  reached by relative imports walked from `GalleryList.jsx` (today GalleryList, galleryUtils, GalleryListCard,
+  GalleryImage, GallerySidebar, GalleryTopbar and what they import there), each asked to hold neither an import of
+  `primitives/PageHeader` (with or without `.jsx`) nor `<PageHeader`. The negative is anchored on its own line (the
+  walk asserted to reach the page, the list and the filters, each file read non-empty); the walker stays green.
+- The probe is file-wide in `aboutSplit.test.jsx` (a hoisted mock) and changes nothing a render shows: every arm of
+  the file green.
+- AFTER: clean 38 passed, exit 0; P3 RED (1 failed, 37 passed; the h1 count, line 366); P4 RED ("the page writes ONE
+  grammar head: expected (2) to have a length of 1 but got 2", line 363); P5 RED ("the list renders no shared page
+  header, from any file: expected 1 to be +0", line 367); a plant of this seat's own, P5i (P5's import alone, nothing
+  rendered), RED at the source negative (line 377); every sha256 equal. `negativeAssertionAnchor.walker` 9 passed,
+  exit 0.
+- THE PROMPT named `galleryListGuards` for this arm; the head arm lives in `aboutSplit.test.jsx`, as the reader's row
+  says, and the old arm at cec81e11fd is that file's. `galleryListGuards` is not touched.
