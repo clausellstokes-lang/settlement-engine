@@ -1383,6 +1383,39 @@ FOR THE CHAIR: "Back to sign in" (forgot password, link sent) and "Start over" (
 same plain button and still sit at their own width at the column's start. The owner's reason (consistency) would reach
 them too; one line each in `ForgotPasswordFlow.jsx` (`full`), not built (outside the ruling and unit A's files).
 
+### STEP 1: THE BOUND AT EVERY WIDTH (the measure's plan, unit F)
+
+THE CHANGE (`src/components/AuthModal.jsx` only; layout): the dialog's `maxHeight: 90dvh` with its flex column, and the
+body's `flex: 1; min-height: 0; overflow-y: auto`, apply at every width, not only when `isMobile`. The prop is still
+passed by App (unused now; App untouched). A card shorter than the bound draws at its natural height, as before.
+
+| arm | base (unit A, `5b3925256`) | built | plant |
+|---|---|---|---|
+| e2e `SIGNIN 10 step 1` at 1440 x 600: every control of the pop-up brought whole into view by the wheel over the dialog, sign in at rest | RED, reachable 10 of 12 | green, 12 of 12 | `unbound` (the bound and the body's scroll taken away): RED, 10 of 12 |
+| the same, a refused sign-in with its error line | RED, 9 of 12 | green, 12 of 12 | `unbound`: RED, 9 of 12 |
+| unit, `signinSheet` "a desk-width pop-up is bounded to the window and its body scrolls, as on a phone" (`isMobile={false}`) | RED (`maxHeight` '') | green | (the e2e plant above) |
+
+THE MEASURE SEAT'S READING (`popup.mjs measure`, `signin10/popup-measure-step1.txt`): at 1440 x 600 sign in "reach 12/12"
+(first screen 9/12) and refused "reach 12/12" (8/12): the plan's figures (today 10/12, 9/12). At 1440 x 900 and 390 x 844
+every state's dialog top and height as before (sign in 92+716 at 1440; 57+731 at 390), "scroller none".
+STOPS CHECKED: `modalFrame.mjs` (SIGNIN 7) unit-A build beside step 1: `EQUAL: the dialog's frame (its left and width,
+the band, the outline) at 1440 and 390`, exit 0. The phone census: its output equal to the base's line for line (1 failed
+8 passed, the base's own red); no row moved.
+THE FIELD TABLE: `EQUAL (1354 lines)`, exit 0. THE BOX CENSUS, unit A beside step 1 (`signin10/boxes-compare-step1.txt`):
+148 controls the same, no control's box and no region's size moved; the 7 lines it prints are the pop-up's 7 states at 1440
+gaining a scrolling element (the body, now `overflow-y: auto`, whose content fits: its scroll height 70 px under the
+dialog's height in each), the tool's record of the new scroller, not a drawing that moved.
+A TEST REWRITTEN (unit E names the file; the plan's step reverses the contract it pinned):
+| test | before | after |
+|---|---|---|
+| `tests/ui/authMobileReflow.test.jsx` | "desktop: the dialog has no maxHeight and no scroll override (byte-identical)": `maxHeight` '', `flexDirection` '', no `overflow-y: auto` div | "desktop: the dialog is bounded and its body scrolls, as on mobile (SITE-PAGE SIGNIN 10 step 1)": `maxHeight` '90dvh', `flexDirection` 'column', the scroller present with `min-height` 0px; the file's header comment says so |
+| `tests/design/signinSheet.test.jsx` | (none) | the unit arm above, added in the pop-up's describe |
+GATES BY NAME (12 files): `authMobileReflow`, `signinSheet`, `authModalKeyGuard`, `appShellResilience`,
+`dialogExit.walker`, `dialogExit`, `voiceMechanics`, `publicChromeFloor.census`, `negativeAssertionAnchor.walker`,
+`sovereigntyLightingContract.walker`, `rawButtonBaseline`, `phoneChromeFloor.census`: 5 failed 155 passed, the five the
+base's own (`voiceMechanics` 2, `negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`,
+`phoneChromeFloor.census` 1), the walkers' and the census's output equal to the base's. The e2e spec whole: 6 passed.
+
 ## FOR THE OWNER (added by SIGNIN 10)
 
 - In the sign-in pop-up and on the sign-in page, "Forgot password?" is now the same size as the buttons below it ("Continue
@@ -1390,3 +1423,39 @@ them too; one line each in `ForgotPasswordFlow.jsx` (`full`), not built (outside
   still a plain button, not gold, and does the same thing.
 - After "Email me a sign-in link", the two buttons that follow, "Resend link" and "Use a different email", take the same
   full width, centred, for the same reason (the chair's ruling, yours to strike).
+- On a short desk window (a laptop with a small browser window), the sign-in pop-up no longer cuts off its lowest
+  buttons: it fits the window and its inside scrolls, as it already did on a phone. On a normal screen nothing moves.
+
+| THE WORDS THAT MOVE (ruling (vi)), old beside new | old | new |
+|---|---|---|
+| (none yet: the heading by state and the words leaving with the pages come with steps 2 and 3, not built) | | |
+
+| THE FIGURES (ruling (vii)) | old | new |
+|---|---|---|
+| (none moved: the phone census's three rows move with step 3, not built; the floor of live routes 26, unchanged) | | |
+
+## RESUME PLAN (after SIGNIN 10)
+
+DONE: unit A (`82ec961b7`, pictures `5b3925256`), step 1 (this push). NEXT, in order, one step a push, each as the
+measure's STATE unit F writes it with the chair's rulings in SIGNIN 10's prompt (kept in the chair's record):
+1. STEP 2: `AuthModal.jsx` takes `initialMode`, `onAuthed`, `notice`; WITH IT (ruling (ii)) THE HEADING BY STATE:
+   "Welcome back" in sign in, "Create your account" in create account, "Reset your password" in forgot password, from the
+   copy's own keys (search `src/copy` for each string; today the band reads `t('auth.modalTitle')`), following the panel
+   as it switches in place (AuthPanel's mode must reach the modal: `onModeChange` exists, AuthPanel.jsx 113 to 118). Arm
+   red first in `e2e/signin-one-container.spec.js` (plant names `SIGNIN10_PLANT`); STOP if `authModalKeyGuard`,
+   `signinSheet` (its "Welcome back" title arm, line ~327, is the sign-in state's and stays) or `authMobileReflow` moves.
+2. TAB KEPT INSIDE (ruling (iii)), its own small step: Tab from the last control to the first, Shift+Tab from the first
+   to the last; the card's key guard (`AuthModal.jsx`, `onKeyDown`) keeps every other key; Escape as SIGNIN 9 built it.
+   `popup.mjs`'s "tab-leaves-at 12" is today's reading (the walk leaves the dialog): the arm wants it never to leave.
+3. STEP 3 (App, AppViews, pageBackgrounds, the notice helper into `src/lib/`); rulings (iv), (v), (vii): the three census
+   rows left RED and listed old beside new (the measure's unit E has the figures); if a red stops the push hook, STOP and
+   name the gate. Then the pictures of the prompt's point 5, ALONE, sha to the chair at once (`popup.mjs pictures`, the
+   three addresses at 1440 x 900 and 390 x 844, and 1440 x 600). Then steps 4 and 5. LAST: the recovery-arrival measure of
+   ruling (v), scratch tree only, one paragraph to the chair; `redirectTo` in `src/lib/auth.js` NOT changed.
+SETUP: `npm ci`; `git worktree add --detach ../base10 <base>` with `node_modules` linked; `proofPages.mjs build --tree <tree>
+--work <dir>` (about 2 minutes); `tools/boxes.mjs`, `tools/fieldTable.mjs`, `tools/modalFrame.mjs` and the measure's
+`popup.mjs` on `<dir>/configured`. Gates through `gate-tail.sh`; the base's own reds are the five named in step 1.
+FOR THE CHAIR (unit A): "Back to sign in" and "Start over" (the forgot-password flow) still at their own width; one `full`
+each in `ForgotPasswordFlow.jsx` would match them, if ruled.
+
+SITE-PAGE SIGNIN 10 STOP <step 2>: unit A and step 1 BUILT (the plain buttons full width and centred; the pop-up bounded at every width); steps 2 to 5, Tab, and the recovery measure not started, their order above

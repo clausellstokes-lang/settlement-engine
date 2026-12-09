@@ -7,8 +7,9 @@
  * Contract under test:
  *  1. AuthModal scroll-bounds on mobile — the dialog gets a maxHeight and the
  *     form body scrolls (overflowY:auto), so the tall sign-up form can't clip
- *     off a short iPhone viewport. On desktop the dialog is byte-identical:
- *     no maxHeight, no scroll override, the natural-height card.
+ *     off a short iPhone viewport. Since SITE-PAGE SIGNIN 10 step 1 (2026-12-09)
+ *     the desktop dialog is bounded the same way: a short desk window hid its
+ *     lowest controls (10 of 12 reachable at 1440 x 600).
  *  2. The raw segmented Sign In / Create Account tab strip — which can't be the
  *     Button primitive and so misses its mobile 44px floor — gets minHeight:44
  *     on mobile and stays at its dense desktop height otherwise.
@@ -147,18 +148,19 @@ describe('AuthModal — mobile scroll-bound', () => {
     expect(body).toBeTruthy();
   });
 
-  test('desktop: the dialog has no maxHeight and no scroll override (byte-identical)', async () => {
+  test('desktop: the dialog is bounded and its body scrolls, as on mobile (SITE-PAGE SIGNIN 10 step 1)', async () => {
     installMatchMedia(false);
     const AuthModal = await loadModal();
     render(<AuthModal onClose={() => {}} isMobile={false} />);
 
     const dialog = screen.getByRole('dialog');
-    expect(dialog.style.maxHeight).toBe('');
-    expect(dialog.style.flexDirection).toBe('');
+    expect(dialog.style.maxHeight).toBe('90dvh');
+    expect(dialog.style.flexDirection).toBe('column');
 
     const scroller = Array.from(dialog.querySelectorAll('div'))
       .find((el) => el.style.overflowY === 'auto');
-    expect(scroller).toBeUndefined();
+    expect(scroller).toBeTruthy();
+    expect(scroller.style.minHeight).toBe('0px');
   });
 });
 

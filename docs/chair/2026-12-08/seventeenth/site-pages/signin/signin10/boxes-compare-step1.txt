@@ -1,0 +1,8 @@
+popup-signin @1440: REGION {"height":716,"width":420,"scrollHeights":[]} -> {"height":716,"width":420,"scrollHeights":[646]}
+popup-signin-error @1440: REGION {"height":765,"width":420,"scrollHeights":[]} -> {"height":765,"width":420,"scrollHeights":[695]}
+popup-magic-sent @1440: REGION {"height":289,"width":420,"scrollHeights":[]} -> {"height":289,"width":420,"scrollHeights":[219]}
+popup-signup @1440: REGION {"height":500,"width":420,"scrollHeights":[]} -> {"height":500,"width":420,"scrollHeights":[430]}
+popup-reset-email @1440: REGION {"height":348,"width":420,"scrollHeights":[]} -> {"height":348,"width":420,"scrollHeights":[278]}
+popup-reset-question @1440: REGION {"height":380,"width":420,"scrollHeights":[]} -> {"height":380,"width":420,"scrollHeights":[310]}
+popup-reset-sent @1440: REGION {"height":236,"width":420,"scrollHeights":[]} -> {"height":236,"width":420,"scrollHeights":[166]}
+MOVED: 148 controls the same, 7 lines moved, 22 rows

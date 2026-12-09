@@ -1,0 +1,15 @@
+1440: viewport A 1440 x 900, B 1440 x 900; dialog top and height A 92,716, B 92,716
+  dialog A {"x":510,"y":92,"w":420,"h":716} B {"x":510,"y":92,"w":420,"h":716}; band A {"x":511,"y":93,"w":418,"h":68} B {"x":511,"y":93,"w":418,"h":68}
+  band (x 0, y 1, 420 x 68 of the dialog's picture): 0 pixels differ
+  outline top (x 0, y 0, 420 x 1 of the dialog's picture): 0 pixels differ
+  outline left (x 0, y 0, 1 x 716 of the dialog's picture): 0 pixels differ
+  outline right (x 419, y 0, 1 x 716 of the dialog's picture): 0 pixels differ
+  outline bottom (the last row of each, 420 x 1): 0 pixels differ
+390: viewport A 390 x 845, B 390 x 845; dialog top and height A 57,731, B 57,731
+  dialog A {"x":20,"y":57,"w":351,"h":731} B {"x":20,"y":57,"w":351,"h":731}; band A {"x":21,"y":58,"w":349,"h":76} B {"x":21,"y":58,"w":349,"h":76}
+  band (x 0, y 1, 352 x 76 of the dialog's picture): 0 pixels differ
+  outline top (x 0, y 0, 352 x 1 of the dialog's picture): 0 pixels differ
+  outline left (x 0, y 0, 1 x 731 of the dialog's picture): 0 pixels differ
+  outline right (x 351, y 0, 1 x 731 of the dialog's picture): 0 pixels differ
+  outline bottom (the last row of each, 352 x 1): 0 pixels differ
+EQUAL: the dialog's frame (its left and width, the band, the outline) at 1440 and 390

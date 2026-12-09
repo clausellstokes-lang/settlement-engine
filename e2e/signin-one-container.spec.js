@@ -99,3 +99,61 @@ for (const [W, H] of WIDTHS) {
     }
   });
 }
+
+// ── STEP 1: THE BOUND AT EVERY WIDTH ─────────────────────────────────────────────────────────────────────────────
+// A short desk window (1440 x 600): the pop-up is bounded to the window and its body scrolls, so every control can be
+// brought whole into view by the wheel over the dialog, as on a phone. Plant `unbound`: the dialog's bound and its body's
+// scroll taken away (today's desk drawing): red.
+async function reachable(page) {
+  const dlg = page.getByRole('dialog');
+  if (PLANT === 'unbound') {
+    await page.evaluate(() => { const d = document.querySelector('[role=dialog]'); d.style.maxHeight = 'none'; d.style.display = 'block';
+      d.querySelectorAll('*').forEach((e) => { if (/(auto|scroll)/.test(getComputedStyle(e).overflowY)) e.style.overflowY = 'visible'; }); });
+  }
+  const box = await dlg.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, Math.max(1, Math.min(box.y + box.height / 2, 599)));
+  const seen = new Set(); let total = 0;
+  for (let step = 0; step < 25; step += 1) {
+    const r = await page.evaluate(() => {
+      const d = document.querySelector('[role=dialog]');
+      const ctl = [...d.querySelectorAll('button, input, a[href]')].filter((e) => e.getBoundingClientRect().height > 0);
+      const whole = (el) => {
+        const b = el.getBoundingClientRect();
+        if (b.top < -0.5 || b.bottom > innerHeight + 0.5) return false;
+        for (let a = el.parentElement; a; a = a.parentElement) {
+          if (getComputedStyle(a).overflowY === 'visible') continue;
+          const c = a.getBoundingClientRect(); if (b.top < c.top - 0.5 || b.bottom > c.bottom + 0.5) return false;
+        }
+        return true;
+      };
+      return { total: ctl.length, whole: ctl.map((e, i) => (whole(e) ? i : -1)).filter((i) => i >= 0) };
+    });
+    total = r.total; r.whole.forEach((i) => seen.add(i));
+    await page.mouse.wheel(0, 120); await page.waitForTimeout(80);
+  }
+  return { seen: seen.size, total };
+}
+
+test.describe('SIGNIN 10 step 1: on a short desk window (1440 x 600) every control of the pop-up can be reached', () => {
+  test.beforeEach(async ({ page }) => { await page.setViewportSize({ width: 1440, height: 600 }); await wire(page); });
+  const open = async (page) => {
+    await page.goto('/create');
+    await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+  };
+  test('sign in, at rest', async ({ page }) => {
+    await open(page);
+    const r = await reachable(page);
+    expect(r.seen, `reachable ${r.seen} of ${r.total}`).toBe(r.total);
+  });
+  test('sign in, refused (its error line shown)', async ({ page }) => {
+    await open(page);
+    const d = page.getByRole('dialog');
+    await d.locator('input[type=email]').first().fill(EMAIL);
+    await d.locator('input[type=password]').first().fill('not-a-password');
+    await d.locator('input[type=password]').first().press('Enter');
+    await expect(d.getByRole('alert').first()).toBeVisible();
+    const r = await reachable(page);
+    expect(r.seen, `reachable ${r.seen} of ${r.total}`).toBe(r.total);
+  });
+});

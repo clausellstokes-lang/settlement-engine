@@ -336,6 +336,19 @@ describe('the sign-in pop-up: its frame the dialog\'s, its panel on the grammar 
     expect(wrapper.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Sign In');
   });
 
+  // SITE-PAGE SIGNIN 10, step 1 (the measure's plan, unit F): the bound at every width. On a short desk window the
+  // unbounded dialog hid its lowest controls (measured: 10 of 12 reachable at 1440 x 600). Red before step 1.
+  it('a desk-width pop-up is bounded to the window and its body scrolls, as on a phone', () => {
+    const { getByRole } = render(<AuthModal onClose={() => {}} isMobile={false} />);
+    const dialog = getByRole('dialog');
+    expect(dialog.style.maxHeight, 'the dialog carries no bound at a desk').toBe('90dvh');
+    expect(dialog.style.flexDirection).toBe('column');
+    const body = dialog.children[1];
+    expect(body.querySelector('.sg-signin-modal'), 'the second child is the body holding the panel').toBeTruthy();
+    expect(body.style.overflowY, 'the body does not scroll at a desk').toBe('auto');
+    expect(body.style.minHeight).toBe('0px');
+  });
+
   it('the panel carries no band, card, corner, shadow, gradient or inline size: sign in, create account, reset', () => {
     const { getByRole } = render(<AuthModal onClose={() => {}} />);
     const dialog = getByRole('dialog');

@@ -24,7 +24,8 @@ import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
 import '../styles/siteGrammar.css';
 import '../styles/signinSheet.css';
 
-export default function AuthModal({ onClose, isMobile = false }) {
+// `isMobile` is still accepted from the callers; since step 1 the drawing is the same at every width.
+export default function AuthModal({ onClose }) {
   // Real focus management (trap Tab, dismiss on Escape, restore focus) —
   // replaces the hand-rolled backdrop role=button/onKeyDown idiom, whose
   // Enter/Space-closes handler bubbled up from the form and silently dismissed
@@ -58,11 +59,10 @@ export default function AuthModal({ onClose, isMobile = false }) {
           background: CARD,
           border: `1px solid ${BORDER}`,
           width: '90%', maxWidth: 420, overflow: 'hidden',
-          // Mobile: the tall sign-up form (email + 2 passwords + CTA +
-          // alternatives) can overrun a short phone viewport. Bound the dialog
-          // to the visible height and let the body scroll within it. Desktop
-          // keeps its natural-height card untouched.
-          ...(isMobile ? { maxHeight: '90dvh', display: 'flex', flexDirection: 'column' } : null),
+          // The tall forms can overrun a short window, a phone's or a desk's (SITE-PAGE SIGNIN 10, step 1: at 1440 x 600
+          // the unbounded card hid its lowest controls). Bound the dialog to the visible height at every width and let
+          // the body scroll within it; a card shorter than the bound draws at its natural height, as before.
+          maxHeight: '90dvh', display: 'flex', flexDirection: 'column',
         }}
       >
         {/* Header */}
@@ -80,10 +80,9 @@ export default function AuthModal({ onClose, isMobile = false }) {
 
         <div style={{
           padding: `${SP.xxl}px ${SP.xl}px`,
-          // Mobile: this body owns the overflow so the header stays pinned while
-          // the form scrolls. flex:1 + minHeight:0 lets it shrink inside the
-          // height-bounded flex-column dialog above. Desktop is unchanged.
-          ...(isMobile ? { flex: 1, minHeight: 0, overflowY: 'auto', WebkitOverflowScrolling: 'touch' } : null),
+          // This body owns the overflow so the header stays pinned while the form scrolls, at every width. flex:1 +
+          // minHeight:0 lets it shrink inside the height-bounded flex-column dialog above.
+          flex: 1, minHeight: 0, overflowY: 'auto', WebkitOverflowScrolling: 'touch',
         }}>
           {/* Shared with the dedicated auth pages, drawn as they draw it: the sheet's controls in a `.sg` wrapper of the
               dialog's own (signinSheet.css zeroes the page padding the root would carry). This body, the band above
