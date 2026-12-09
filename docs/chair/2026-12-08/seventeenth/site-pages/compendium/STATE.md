@@ -2,6 +2,66 @@ BASE `ea155aa2ad4ceaf3ef29589b1842a4b0f01c5b25` (lane/fourth-join-2026-12-06 at 
 
 # SITE-PAGE COMPENDIUM: STATE
 
+## SITE-PAGE COMPENDIUM 7
+
+Started at `git rev-parse HEAD` = `b1eaa268916c6b742bbe9037af1b8db2a8199991` (the checkout stood at `92bb14d2a`, an
+ancestor; fast-forwarded, nothing local). The lane's one writer from 2026-12-08 23:56 UTC.
+
+### (1) THE RE-CAST PROOF (the chair's ruling (A)): STOP AT (iii), the contrast; (i), (ii), (iv) and the rules hold
+
+TOOL: `tools/bodyProof.mjs` (this push), base `be48e037e` beside tip `b1eaa2689` (the product of `7550a3613`), both built
+by `proofPages.mjs build`, served and stilled as it does; the body is `[data-compendium-filter-root]` on both trees.
+The whole reading, every row and every kind with its rule: `proofs/body-proof-7.md`. Taken on the nine sections and
+the 15 sampled entries, at 1440 and 390 (48 rows). CONFIRMED by execution; the tool ran base beside base first
+(calamity@1440): every figure equal, nothing named.
+
+(i) THE WORDS: on every row the body's textContent and innerText EQUAL to the character. The page's printed lines
+added: a section, its word as the path line's last item ("ECONOMY", "MAGIC & RELIGION", "A-Z INDEX"...); an entry, its
+section and its own word ("POWERS", "ARCANE ACADEMY"). No line removed.
+(ii) THE ELEMENTS: every body tree equal (tag, class, role, accessible name, href, every attribute): economy 103,
+powers 326, magic-and-religion 103, stress 158, calamity 58, neighbours 39, operations 1,141, living-world 249, a-z 738,
+each entry as its section; 0 differ on every row.
+(iii) THE DRAWING: font size 0 differ and background 0 differ on every row. What differs, and the rule that makes it,
+all of the ground's and the frame's sheet `src/styles/siteGrammar.css`: the line height (normal -> 1.5 of the size,
+`.sg`); the colour of the elements with none of their own (black -> `--oc-ink-body` 74,59,34, `.sg`); the A to Z
+index's 227 links (the browser's blue -> the ink, `.sg a:not(.sg-btn)`); the face where a line names none of its own
+(Nunito -> Lora, `.sg`); the box width (desk: the body 1,138 -> 944, `.sg .sg-sheet`'s max-width, where today the
+Page's inline width; phone: 304 -> 350, `.sg .sg-sheet`'s padding 20 px, where today the card's inline 14 px).
+THE CONTRAST: every text whose ground moved (the body now on the paper 247,240,228; at the base the card 255,251,245).
+THE LOWEST MOVED TEXT, A PAGE (base -> tip; the same at both widths; each entry as its section): economy 2.33 -> 2.12
+("Subsistence", gold 201,162,76 at 11 px bold); magic-and-religion 2.33 -> 2.12; stress 2.33 -> 2.12; powers 3.57 ->
+3.25 (the grey notes 156,128,104 at 10 px); calamity 3.57 -> 3.25; operations 3.57 -> 3.25; living-world 3.57 -> 3.25;
+a-z 3.57 -> 3.25; neighbours 5.61 -> 5.13 (holds). Moved texts under 4.5 at the tip: economy 27, powers 33,
+magic-and-religion 13, stress 40, calamity 5, operations 4, living-world 11, a-z 227, neighbours 0; EVERY ONE OF THEM
+WAS UNDER 4.5 AT THE BASE TOO (on the white card); the paper takes each about a tenth lower. 123 distinct texts.
+(iv) THE CONTROLS: links / buttons / fields equal in count, name, destination and attributes on every row (powers 0 / 7
+/ 0, operations 0 / 5 / 0, living-world 0 / 1 / 0, a-z 227 / 0 / 0, the rest none); no body of the nine has a fold.
+THE TIERS FAMILY'S FOUR ENTRIES render the rebuilt Tiers page: outside "not yet rebuilt", not read as a STOP.
+
+WHY A STOP: the ruling's "a text under 4.5 to 1 on its new ground is a STOP with the row". Seven of the nine sections
+and their entries (all but neighbours) hold texts under 4.5 on the paper; none is new to the paper (each was under 4.5
+on the card), and the colours are the bodies' own (not this lane's). Cured nothing; loosened nothing.
+
+(B) THE PICTURES: `e5e46c4e3`, pushed alone, the sha sent: 22 files `pictures/wave6-*.jpg`, README's last section.
+
+### RESUME PLAN 7 (a successor starts here; supersedes RESUME PLAN 6)
+
+1. Set up as RESUME PLAN 6 point 1 (`npm ci`; `../base` at `be48e037e` with `node_modules` linked; both built by
+   `proofPages.mjs build`). The re-cast proof: `node tools/bodyProof.mjs --base <base work> --tip <tip work> --tip-tree
+   . --out <dir>` (about 6 minutes; exit 1 names each STOP row).
+2. Take the chair's ruling on the contrast rows above. Then unit (2): off the paper (four rebuilt pages; the nine
+   sections LISTED, not cured); the scroll by the chair's (C) (`tools/scrollPasses.mjs`, one sitting, the reference
+   measured: base pages under two screens against /terms and /pricing; the two longest of the nine by their own base;
+   by today's proof heights operations 5,757 / 21,282 and living-world 3,089 / 10,572 at 1440 / 390, measure again);
+   the print on the four; the lane's arms by name.
+3. Unit (3): the join merged (read by ancestry of a named sha), step 9, the chair's (D) (keep the doors' condition at
+   the panel's custom count; the doors' arms by name, `customContentReaders.walker`), gates by name.
+4. Unit (4): the pictures out in their own commit; STATE for the owner (wave 6 rows old beside new; the figures that
+   moved: raw colour 1178 -> 1166, the phone floor /compendium 199 -> 193, the added lines of (i) above); the reader's
+   table whole; the next section in `src/lib/compendiumSections.js`'s order (after Tiers & Routes: Economy).
+
+SITE-PAGE COMPENDIUM 7 STOP <1, the re-cast proof: (iii) moved texts under 4.5 on the paper, each under 4.5 at the base>
+
 ## SITE-PAGE COMPENDIUM 6
 
 Started at `git rev-parse HEAD` = `7550a36139e62779caa1e747473d4445aeb64c3e` (the checkout stood at `92bb14d2a`, an
