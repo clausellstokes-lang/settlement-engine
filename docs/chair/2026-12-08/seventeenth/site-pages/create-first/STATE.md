@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 4: IN PROGRESS (seat 4; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`)
+SITE-PAGE CREATE-FIRST STOP (4), the join (seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`)
 
 ## SITE-PAGE CREATE FIRST 4
 
@@ -125,6 +125,71 @@ page taken whole with the footer laid in its place and the screen's fixed layers
 its 2nd-percentile pixel): the smallest on the first screen 5.97:1 ("Character + foundations. The rest is rolled.",
 the Basic button's line, rgb(107,83,64) on the plain face; a member, 1440 and 390); a visitor and the note 6.57:1 (a
 town's tier line); at the cap 6.07:1 ("Sign in (free)"). None under 4.5.
+
+
+### UNIT (3), THE PICTURES: bd8fd9bd818a5a5931f501b0888779e95038d25f (sent to the chair at once)
+
+`pictures/` (README in a visitor's words): eight files, each three panes "Today" (the join 4945e44954), "Built before"
+(04ac31df2), "On paper" (the tip's build, the content of 512aa6eca), the whole first screen to the towns' foot; and
+`9-visitor-1440-towns-framed.jpg` (On paper beside "Towns framed", each town in the grammar's framed card by a style
+laid at the take: kept for the owner, not built). Builds: `proofPages.mjs build` into the scratch work dirs; taken by
+`create-first/tools/pictures.mjs`. THE PICTURES LEAVE THE LANE in the commit before its close (the start file).
+On the join's tree the note of an interrupted save is not raised from the draft the tool lays down (5 and 6, Today).
+
+THE HEIGHTS (f), the whole page, Today (the join) / the starting tip / this tip, by `pictures.mjs`:
+
+| State | 1440 | 390 |
+|---|---|---|
+| a visitor | 1188 / 1566 / 1552 | 2329 / 2889 / 2651 |
+| a member | 1223 / 1628 / 1655 | 2332 / 2932 / 2736 |
+| the note | 1244 / 1758 / 1710 | 2442 / 3153 / 2869 |
+| at the cap | 1548 / 1926 / 1903 | 2945 / 3504 / 3275 |
+
+THE AIM (the join's height or less) IS NOT MET. Where the height is: the towns' foot stands at 1051 / 1430 / 1118 px
+(a visitor, 1440): the content is 67 px below the join's; the rest is the wash's room under the paper (the outline's
+foot, 206 px for `create`, plus `--wash-fband` 44 px, plus the sheet's 56 px foot padding), which every washed page
+carries. Lowering it is the wash's or the grammar's (not a page lane's): listed for the chair.
+
+### RESUME PLAN (seat 4's; a successor starts from this file alone)
+
+OPEN WITH THE CHAIR (asked about 00:50 UTC): `tests/components/arrowHeader.test.jsx` arms (f) and (g) red on the
+tip (above, unit (2)). On a yes: in that file re-cast the two arms' route from `generate` to a view no lane lists
+(`settlements` is in viewGrounds' TODAY and listed by no lane: check `VIEW_GROUNDS` on the join first), with old
+beside new in the reader's table; run it by name red on the tip before, green after.
+(4) THE JOIN: `git fetch origin lane/fourth-join-2026-12-06 && git merge --no-ff --no-edit
+4945e44954647be866e0e7238b57006b961229eb`. A conflict in a file of this lane's: resolve and say how; in any other
+file: `git merge --abort` and STOP. Then the recipe's step 9: `WASH_NAMES` / `VIEW_GROUNDS` keep every lane's
+entries; `node scripts/generate-wash-outlines.mjs` and `--check`; then the gates by name below.
+(5) THE PROOFS (base = the merge's first parent's merge-base with the join, i.e. the merged join 4945e44954, built
+beside the tip): `T=docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs; node $T build --tree <base
+worktree> --work <wb>; node $T build --tree . --work <wt>; node $T take --work <w> --out <run> --chromium
+/opt/pw-browsers/chromium` (each); `node $T compare <run-base> <run-tip> --md <file>`. Expect only Create's first
+screen's 20 page-widths to move (create, create-anon-cap, create-member, create-member-back, auth-modal,
+account-menu, palette, feedback, surveyor, not-found, at 1440 and 390); name the wait (create-made), create-basic and
+create-advanced among the equal; re-take a stray alone on both before calling it a move. Words: 167 / 256 / 168
+(not-found 196). Contrast: `node create-first/tools/pictures.mjs --work "tip=<wt>" --chromium
+/opt/pw-browsers/chromium --contrast` (unit (2): 5.97:1). The scroll proof by the recipe's item 11
+(`site-ground/tools/scrollCost.mjs ... --frames --ref`); at 1440 the base page is under two screens, so the
+references are /terms and /pricing on the tip; at 390 the base page itself. The print: `site-ground/tools/printMeasure.mjs`
+base beside tip at 1440 and 390. The gates by name: the guards, viewGrounds, viewPages, viewPageGround, pageBackgrounds,
+washWrapper, washOutlines, siteGrammarSheet, phoneChromeFloor.census (rows diffed against the start's), arrowHeader,
+contrast, pageClashCensus.walker, and the 64 readers (`grep -rlE "FoundingWorldsCards|InterruptedSaveNote|
+WizardEmptyState|ModeSelector|HomeHero|GenerateWizard|foundingWorldsCards\.css|interruptedSaveNote\.css|
+pageBackgrounds" tests`, the `.test.` files): at the start 836 passed 6 failed (phoneChromeFloor 1, powerKindNameReads
+2, dossierProseManifest 3, the join's).
+(6) THE CLOSE: the pictures leave the lane in their own commit; "FOR THE OWNER, AT THE CLOSE" corrected in place (the
+row "three cards in the grammar on one sheet of paper ..." struck and replaced by "the screen on the wash's paper, no
+box of its own: the hero bare, the two modes plain square buttons, the note on the paper, the towns three columns with
+no sheet and no card"; the height rows old beside new from the table above; the census rows); this paragraph; then
+the first line `SITE-PAGE CREATE-FIRST BUILT <sha>`.
+FOR THE JOINER: the two `generate` rows are ONE row at the join, `generate: Object.freeze({ pages: Object.freeze({
+first: ..., basic: ..., advanced: ... }) })` (all `create`, `working`), and `WASH_NAMES` is one line (identical in both
+lanes); `wash-create.css` is the same bytes in both. The forms lane's comment "`first` (the first screen) and
+`settlement` ... keep today's ground" is then wrong and is corrected there (`settlement` alone keeps it). The forms
+lane's tree does not carry this lane's first screen (its GenerateWizard still has the ClerkNote and `FoundingWorlds`
+there: it was cut before this lane joined); a three-way merge keeps this lane's first-screen branch and the forms
+lane's form branch; the three sheet imports are the same lines in both. The guards'
+arm 6 table (the two forms alone) stays true at the join.
 
 SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be
 
