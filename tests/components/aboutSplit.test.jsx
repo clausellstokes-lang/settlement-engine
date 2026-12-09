@@ -311,10 +311,20 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
   // grammar's head, the one writer of its h1: `.sg-head` with exactly one <h1>, no PageHeader beside it.
   const GRAMMAR_HEAD_PAGES = ['src/components/about/AboutWhatThisIs.jsx'];
 
-  it('the Gallery writes ONE head, the site grammar\'s (the owner accepted sample 5)', () => {
+  // RE-CAST BY RENDER (SITE-PAGE GALLERY 5, 2026-12-09, the chair's ruling on the reader's finding 2.2): the Gallery's
+  // list is composed in the grammar, so it is held to the chair's head ruling as What this Is is (below): the list
+  // renders one h1, inside the page's head, and no other; and it renders no shared page header.
+  it('the Gallery: its head is the grammar\'s (one h1, in .sg-head, no other) and it renders no shared page header', async () => {
+    const Page = (await import('../../src/components/GalleryPage.jsx')).default;
+    const { container } = render(<Page onNavigate={() => {}} />);
+    const head = container.querySelector('.sg-head');
+    expect(head, 'the grammar\'s head').toBeTruthy();
+    expect(head.querySelectorAll('h1'), '.sg-head holds exactly one h1').toHaveLength(1);
+    expect(container.querySelector('.gx-results'), 'the list itself is rendered').toBeTruthy();
+    expect(container.querySelectorAll('h1'), 'the page renders no other h1').toHaveLength(1);
     const src = read('src/components/GalleryPage.jsx');
-    expect(src.match(/className="sg-head"/g)?.length).toBe(1);
-    expect(src).not.toMatch(/<PageHeader\b/);
+    expect(src, 'GalleryPage renders the grammar\'s head').toMatch(/className="sg-head"/);
+    expect(src, 'GalleryPage does not render the shared page header').not.toMatch(/primitives\/PageHeader\.jsx|<PageHeader\b/); // anchored: the head is asserted present just above
   });
 
   it('every page family consumes primitives/PageHeader', () => {

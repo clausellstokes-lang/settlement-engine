@@ -509,7 +509,11 @@ label alone.
   `safetyReaderBytes`): before 5 failed, 552 passed; after 5 failed, 554 passed (the two new). THE SAME FIVE, their
   failure text equal line for line (diffed): `phoneChromeFloor.census` (1), `negativeAssertionAnchor.walker` (1),
   `observedShapeReaders.walker` (2), `safetyReaderBytes` (1); none names a gallery file and none moved. Said once,
-  not chased. The veto row on the facts line now names `riverside` alone (FOR THE OWNER'S VETO, above).
+  not chased. CORRECTED (SITE-PAGE GALLERY 5, the reader's finding 2.2): the "before" d39d88149 already held this
+  lane's edit of `aboutSplit` (d5346c462), so the walker's red was THIS LANE'S OWN (green on the base c9d474ebd5,
+  red at the tip naming `aboutSplit` line 317); the reds not the lane's are FOUR, not five:
+  `phoneChromeFloor.census` (1), `observedShapeReaders.walker` (2), `safetyReaderBytes` (1). The walker is cured in
+  SITE-PAGE GALLERY 5 (2.2). The veto row on the facts line now names `riverside` alone (FOR THE OWNER'S VETO, above).
 
 ### (e) EVERY PROOF ON THE TIP: PASSED (2026-12-08, 23:00 to 23:21 UTC)
 
@@ -663,3 +667,21 @@ the reader (`lane/page-check-gallery-2026-12-08`) gave PC AMEND on readings 1 an
   `GallerySidebar.jsx`): the arm as it stood, GREEN (2 passed); the re-cast arm, RED ("expected false to be true",
   the fold's `open` after the press); restored, sha256 a884e10e891acdbdeeebc1abbc3970aca93cd481e4260a03138c7ec1f4cb6ac1
   equal. Clean: 2 passed.
+
+### (2.2) `aboutSplit`'s ARM FOR THE GALLERY'S HEAD, BY RENDER, ITS NEGATIVE ANCHORED: CURED
+
+- THE GUARANTEE IT HOLDS, as the same file holds it for What this Is: THE LIST RENDERS ONE h1, INSIDE THE PAGE'S
+  HEAD, AND NO OTHER (and renders no shared page header).
+- THE RE-CAST: the arm renders the real `GalleryPage` (the list, the Settlements tab), asks that `.sg-head` holds
+  exactly one h1, that the list (`.gx-results`) is rendered, and that the page renders exactly one h1; its source
+  scan asks the head present (`className="sg-head"`), then the shared page header absent, the negative marked
+  `// anchored:` on its own line as the walker requires (the What this Is arm's form).
+- THE READER'S PLANT, repeated (a second `<h1>` as the first child of `div.gx-results` in `GalleryList.jsx`): the arm
+  as it stood, GREEN (38 passed); the re-cast arm, RED ("the page renders no other h1: ... to have a length of 1 but
+  got 2"); restored, sha256 of `GalleryList.jsx` equal (the 1.1 tree). Clean: `aboutSplit` and
+  `negativeAssertionAnchor.walker` 47 passed, exit 0.
+- THE WALKER: green on the base c9d474ebd5 (as the reader found), RED at cec81e11fd (1 failed: `aboutSplit` line 317,
+  frozen ceiling 0), GREEN on this tree. THE LIST OF REDS CORRECTED in SITE-PAGE GALLERY 4 (d'), above: the walker's
+  red was this lane's own; the reds not the lane's are four, `phoneChromeFloor.census` (1),
+  `observedShapeReaders.walker` (2), `safetyReaderBytes` (1).
+
