@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/config/pageBackgrounds.js",
+   "old": "  'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),\n",
+   "new": "  'about-guide': Object.freeze({ wash: 'guide', width: 'reading' }),\n  generate: Object.freeze({ pages: Object.freeze({ first: Object.freeze({ wash: 'create', width: 'working' }) }) }),\n"
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx"
+ ]
+}

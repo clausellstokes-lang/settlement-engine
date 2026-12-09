@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/hooks/useSampleFork.js",
+   "old": "refusal: raisedHere(lastRefusal, REFUSAL_SURFACES.FOUNDING_WORLDS) ? lastRefusal : null,",
+   "new": "refusal: lastRefusal,"
+  }
+ ],
+ "tests": [
+  "tests/lint/refusalNoticeCoverage.walker.test.js"
+ ]
+}

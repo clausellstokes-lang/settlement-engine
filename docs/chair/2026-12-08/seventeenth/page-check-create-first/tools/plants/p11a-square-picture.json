@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/components/generate/FoundingWorldsCards.jsx",
+   "old": "style={{ width: '100%', height: SAMPLE_PLATE_IMAGE_H, objectFit: 'cover' }}",
+   "new": "style={{ width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }}"
+  }
+ ],
+ "tests": [
+  "tests/components/foundingWorldsCardsPlate.test.jsx"
+ ]
+}

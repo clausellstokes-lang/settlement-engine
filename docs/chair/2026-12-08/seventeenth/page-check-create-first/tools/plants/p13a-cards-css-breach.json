@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/styles/foundingWorldsCards.css",
+   "old": ".sg.sg-fw { padding: var(--space-6) var(--space-6) var(--space-9); }",
+   "new": ".sg.sg-fw { padding: var(--space-6) var(--space-6) var(--space-9); }\n.sg-fw-loose { color: red; }"
+  }
+ ],
+ "tests": [
+  "tests/design/siteGrammarSheet.test.js"
+ ]
+}

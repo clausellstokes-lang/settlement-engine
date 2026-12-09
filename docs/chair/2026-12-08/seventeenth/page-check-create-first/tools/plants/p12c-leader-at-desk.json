@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/components/HomeHero.jsx",
+   "old": "margin: mobile && lower ? '-7px auto 38px' : '-7px auto 4px'",
+   "new": "margin: lower ? '-7px auto 38px' : '-7px auto 4px'"
+  }
+ ],
+ "tests": [
+  "tests/ui/createFirstGaugeAlternates.test.jsx"
+ ]
+}

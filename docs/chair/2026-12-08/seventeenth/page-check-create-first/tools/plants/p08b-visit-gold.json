@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/components/generate/FoundingWorldsCards.jsx",
+   "old": "<Button variant=\"secondary\" size=\"sm\" busy={busyId === sample.id}",
+   "new": "<Button variant=\"primary\" size=\"sm\" busy={busyId === sample.id}"
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "edits": [
+  {
+   "file": "src/hooks/useSampleFork.js",
+   "old": "{ intent: GENERATION_INTENT_SAMPLE_FORK, at: REFUSAL_SURFACES.FOUNDING_WORLDS }",
+   "new": "{ at: REFUSAL_SURFACES.FOUNDING_WORLDS }"
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx",
+  "tests/store/sampleForkPriorities.test.js"
+ ]
+}

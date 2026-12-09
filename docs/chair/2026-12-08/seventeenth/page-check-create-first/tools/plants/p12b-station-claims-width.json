@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/components/HomeHero.jsx",
+   "old": "flex: '1 1 0', minWidth: mobile ? 0 : 76,",
+   "new": "flex: '1 1 0', minWidth: mobile ? 'auto' : 76,"
+  }
+ ],
+ "tests": [
+  "tests/ui/createFirstGaugeAlternates.test.jsx"
+ ]
+}

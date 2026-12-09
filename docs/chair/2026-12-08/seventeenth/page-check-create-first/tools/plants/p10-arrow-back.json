@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/copy/en.js",
+   "old": "ctaTemplate:  'Forge a {tier}',",
+   "new": "ctaTemplate:  'Forge a {tier} \u2192',"
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx"
+ ]
+}

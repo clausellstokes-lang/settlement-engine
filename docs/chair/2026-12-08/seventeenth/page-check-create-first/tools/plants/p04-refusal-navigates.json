@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/hooks/useSampleFork.js",
+   "old": "      if (!forged) return;\n",
+   "new": ""
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx"
+ ]
+}

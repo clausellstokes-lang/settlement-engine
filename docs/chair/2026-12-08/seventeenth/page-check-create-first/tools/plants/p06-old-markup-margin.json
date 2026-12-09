@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/components/generate/FoundingWorlds.jsx",
+   "old": "<div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.xs }}>",
+   "new": "<div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.sm }}>"
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx"
+ ]
+}

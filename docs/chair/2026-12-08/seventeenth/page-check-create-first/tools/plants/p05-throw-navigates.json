@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/hooks/useSampleFork.js",
+   "old": "    } catch {\n",
+   "new": "    } catch {\n      onNavigate?.('generate');\n"
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx"
+ ]
+}

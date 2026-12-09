@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/components/generate/FoundingWorldsCards.jsx",
+   "old": "<RefusalNotice refusal={refusal} style={{ marginBottom: 'var(--space-6)' }} />",
+   "new": ""
+  }
+ ],
+ "tests": [
+  "tests/lint/refusalNoticeCoverage.walker.test.js"
+ ]
+}

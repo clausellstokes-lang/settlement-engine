@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/hooks/useSampleFork.js",
+   "old": "const seed = forkSeedFor(sample, forkIdentity(authUserId));",
+   "new": "const seed = (forkSeedFor)(sample, forkIdentity(authUserId));"
+  }
+ ],
+ "tests": [
+  "tests/data/sampleSettlements.test.js"
+ ]
+}

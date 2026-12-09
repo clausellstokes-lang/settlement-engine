@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/components/generate/FoundingWorldsCards.jsx",
+   "old": "<ul className=\"sg-cards\">",
+   "new": "<a href=\"/planted\">planted</a>\n        <ul className=\"sg-cards\">"
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/components/HomeHero.jsx",
+   "old": "lower={i % 2 === 1}",
+   "new": "lower={false}"
+  }
+ ],
+ "tests": [
+  "tests/ui/createFirstGaugeAlternates.test.jsx"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/config/pageBackgrounds.js",
+   "old": "if (!wizardMode) return 'first';",
+   "new": "if (!wizardMode) return 'basic';"
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "edits": [
+  {
+   "file": "src/styles/interruptedSaveNote.css",
+   "old": ".sg.sg-save-room { padding: var(--space-6) var(--space-6) 0; }",
+   "new": ".sg.sg-save-room { padding: var(--space-6) var(--space-6) 0; }\n.sg-save-loose { color: red; }"
+  }
+ ],
+ "tests": [
+  "tests/design/siteGrammarSheet.test.js"
+ ]
+}

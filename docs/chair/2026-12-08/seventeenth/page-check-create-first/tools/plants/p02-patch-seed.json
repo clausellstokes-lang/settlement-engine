@@ -1,0 +1,13 @@
+{
+ "edits": [
+  {
+   "file": "src/hooks/useSampleFork.js",
+   "old": "_forkedFromSample: sample.id });",
+   "new": "_forkedFromSample: sample.id, seed });"
+  }
+ ],
+ "tests": [
+  "tests/components/createFirstScreen.guards.test.jsx",
+  "tests/store/generateStrayConfigSeed.test.js"
+ ]
+}
