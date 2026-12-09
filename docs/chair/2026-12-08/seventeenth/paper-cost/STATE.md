@@ -529,3 +529,54 @@ mask off 3, the base 3; with both off 8, one sitting of three runs, not read fur
 
 So: THE STEADY SCROLL IS THE VEIL'S AND `in srgb` CLEARS IT EVERYWHERE IT IS FOUND; THE JUMP, THE START AND THE PHONE'S DROPS ARE
 THE MASK'S AND THE VEIL'S FORM DOES NOT TOUCH THEM. Unit 4 (the edge made today's) is owed exactly there.
+
+## UNIT 5 (IN PART): THE PROPOSAL, AMENDED: CHANGE ONE, THE VEIL IN SRGB (buildable alone)
+
+WHAT A BUILDER BUILDS. In `src/styles/siteWash.css`, part 1 (THE VEIL), the painted wrapper's `background-image`: one keyword,
+`linear-gradient(in srgb, color-mix(in srgb, var(--sem-page-bg) calc(var(--wash-veil) * 100%), transparent), <the same stop>),
+var(--page-bg, none)`. Nothing else: the paper, its mask, its layer hint (`will-change: transform`, which MUST stay: without it
+174 ms a frame, PAPER COST 2 unit A), the colour, the print rule, the outlines are untouched.
+
+ITS GUARANTEE, measured (units A and 2): the steady scroll at 1440 with the mask left on shows no real difference from its base
+on every page where a finding stood: Advanced +0.32 (SE 0.27), the Compendium's operations +0.28 (SE 0.19), Pricing -0.66 (below).
+Where no steady finding stood (the Compendium's hub, /terms at 390, the Guide at 390) it is the tip's equal. IT DOES NOT ANSWER the
+jump, the start of a pass at the desk, or the phone's dropped frames (unit 3): those are the mask's, change two's.
+
+THE RED-FIRST CASE (no timing): in `tests/design/siteGrammarSheet.test.js`, the block `src/styles/siteWash.css: the wash, keyed
+on the painted wrapper's class` (line 209), one `it`: every `linear-gradient(` in `siteWash.css` whose stops hold `color-mix(`
+opens with `in srgb`. Red on today's sheet (the veil's gradient names no interpolation), green after the one keyword.
+
+THE FILES: `src/styles/siteWash.css`, `tests/design/siteGrammarSheet.test.js`. THE BYTES, old beside new (the built
+`siteWash-*.css` of /terms's build, measured): 1,972 / 1,980 raw, gzip 679 / 679, brotli 569 / 570.
+
+WHAT THE OWNER WOULD SEE, in a person's words: nothing that a screen can show as a change of look. The veil over the painting is
+the same colour; on the first screen of a desk about one dot in a hundred over the painting (none on the paper, none in the text)
+is lighter by the smallest step a screen has (1 of 255), because the browser no longer rounds the veil through a second colour
+space. The pairs and a map of every changed dot: `pictures-veil/` (unit 1). It is his to look at and to strike.
+
+WHAT IS HIS TO SIGN: no pin moves (the outlines are untouched, so `tests/build/washOutlines.test.js`'s sample sha256 stands). NOT
+CHECKED: whether a pixel golden covering a washed page compares at zero tolerance (it would move by 1 of 255 over the painting);
+a builder runs the page pictures by name before and after; re-recording a golden is the owner's word, never the builder's.
+
+WHAT STAYS UNMEASURED: WebKit and Firefox; the Guide at 1440 at a steady scroll; any page not named in unit 3.
+
+CHANGE TWO (the mask's share at the jump, the start and the phone's drops): NOT PROPOSED BY THIS SEAT. Unit 4 (the edge drawn ahead
+made today's on every box) was not started: this seat's context will not carry it. The refused C2' as tuned and PAPER COST 2's
+findings stand as its starting record.
+
+THE FALLBACK (the painting and the veil on one fixed composited layer, PAPER COST 2 unit A, 1.335 ms a frame on Advanced): its
+pixel difference NOT MEASURED; its memory NOT MEASURED (inferred only: one more layer the size of the screen, 1440 x 900 x 4 bytes
+= 5.2 MB at one device pixel, about 20.7 MB at two).
+
+## CLOSE (PAPER COST 3)
+
+`PAPER COST 3 STOP unit 4`: units 1, 2 and 3 are done and pushed, and unit 5's part that is the veil's one change is written above;
+by the chair's word that is a right close. LEFT OPEN BY NAME:
+- UNIT 4, THE EDGE MADE TODAY'S, owed only where the mask's share remains (unit 3): the jump on Pricing and /terms at 1440, the start
+  on Pricing at 1440, the Guide's drops at 390. The form that is today's on every box (a side never scaled or squeezed, a period of
+  4096 px or none, SOFT within a twentieth of today's on each side, head and foot, the four corners, the widths 666, 1040, 572 and
+  the phone's), its pictures pushed alone, then its cost with the veil in srgb on.
+- UNIT 5, CHANGE TWO (from unit 4), and the fallback's pixel difference and memory.
+- A paired note: unit 2(e)'s START with both the mask and the veil off on Pricing read 8 of 36 in one sitting of three runs; not
+  read further.
+Scratch, never pushed: `/home/user/scratch/` (the nine worktrees, `w-*` builds, `unit2-guide-cut.jsonl`).
