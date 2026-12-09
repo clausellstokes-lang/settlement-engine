@@ -1,0 +1,70 @@
+base 390x844 A rest bar [0,799,390,45] tab [[0,400,44,44],"visible",[[43,414,98.5,16],"0",false],"tab"]
+base 390x844 A first dlg [0,762,320,82] ctrls [["Ask t",[9,771,252,64],2,"1764/4032",9072],["Send",[267,791,44,44],2,"88/484",1584]] tab visible/section[Forge a 
+base 390x844 A first-lifts L0:9/-36 L30:-21/-36 L45:-36/-36 L150:-141/-36 L300:-291/-36
+base 390x844 A first-typed dlg [0,782,320,62] ctrls [["Ask t",[9,795,252,40],2,"252/2520",9072],["Send",[267,791,44,44],2,"88/484",1584]] tab visible/section[Forge a 
+base 390x844 A p44 {"closeCount":0}
+NOTE base 390x844 SEND NOT TAPPABLE AT ITS POINT       - <button type="button">…</button> from <div class="parchment-bg page-bg">…</div> subtree intercepts
+base 390x844 A grown dlg [0,595.2,390,248.8] ctrls [["Close",[329,612,44,44],5,"483/484",0],["Ask t",[17,763,306,64],3,"2754/4896",8568],["Send",[329,783,44,44],2,"176/484",1232]] tab visible/tab
+base 390x844 A grown-lifts L0:17/-28 L30:17/2 L45:17/17 L150:17/122 L300:17/272
+base 390x844 B first-lifts L0:9/-36 L30:-21/-36 L45:-36/-36 L150:-141/-36 L300:-291/-36
+NOTE base 390x844 SEND NOT TAPPABLE AT ITS POINT       - <button type="button">…</button> from <div class="parchment-bg page-bg">…</div> subtree intercepts
+base 390x844 B grown-lifts L0:17/-28 L30:17/2 L45:17/17 L150:17/122 L300:17/272
+base 430x932 A rest bar [0,887,430,45] tab [[0,444,44,44],"visible",[[43,458,98.5,16],"0",false],"tab"]
+base 430x932 A first dlg [0,850,320,82] ctrls [["Ask t",[9,859,252,64],2,"1764/4032",9072],["Send",[267,879,44,44],2,"88/484",1584]] tab visible/button[Basic].sf
+base 430x932 A first-lifts L0:9/-36 L30:-21/-36 L45:-36/-36 L150:-141/-36 L300:-291/-36
+base 430x932 A first-typed dlg [0,870,320,62] ctrls [["Ask t",[9,883,252,40],2,"252/2520",9072],["Send",[267,879,44,44],2,"88/484",1584]] tab visible/button[Basic].sf
+base 430x932 A p44 {"closeCount":0}
+NOTE base 430x932 SEND NOT TAPPABLE AT ITS POINT       - <button type="button">…</button> from <div class="parchment-bg page-bg">…</div> subtree intercepts
+base 430x932 A grown dlg [0,703.2,430,228.8] ctrls [["Close",[369,720,44,44],5,"483/484",0],["Ask t",[17,875,346,40],2,"1038/3460",9688],["Send",[369,871,44,44],2,"176/484",1232]] tab visible/tab
+base 430x932 A grown-lifts L0:17/-28 L30:17/2 L45:17/17 L150:17/122 L300:17/272
+base 430x932 B first-lifts L0:9/-36 L30:-21/-36 L45:-36/-36 L150:-141/-36 L300:-291/-36
+NOTE base 430x932 SEND NOT TAPPABLE AT ITS POINT       - <button type="button">…</button> from <div class="parchment-bg page-bg">…</div> subtree intercepts
+base 430x932 B grown-lifts L0:17/-28 L30:17/2 L45:17/17 L150:17/122 L300:17/272
+base 360x640 A rest bar [0,595,360,45] tab [[0,298,44,44],"visible",[[43,312,98.5,16],"0",false],"tab"]
+base 360x640 A first dlg [0,558,320,82] ctrls [["Ask t",[9,567,252,64],2,"1764/4032",9072],["Send",[267,587,44,44],2,"88/484",1584]] tab visible/button.sf-gauge-
+base 360x640 A first-lifts L0:9/-36 L30:-21/-36 L45:-36/-36 L150:-141/-36 L300:-291/-36
+base 360x640 A first-typed dlg [0,578,320,62] ctrls [["Ask t",[9,591,252,40],2,"252/2520",9072],["Send",[267,587,44,44],2,"88/484",1584]] tab visible/button.sf-gauge-
+base 360x640 A p44 {"closeCount":0}
+NOTE base 360x640 SEND NOT TAPPABLE AT ITS POINT       - <button type="button">…</button> from <div class="parchment-bg page-bg">…</div> subtree intercepts
+base 360x640 A grown dlg [0,391.2,360,248.8] ctrls [["Close",[299,408,44,44],5,"483/484",0],["Ask t",[17,559,276,64],3,"2484/4416",7728],["Send",[299,579,44,44],2,"176/484",1232]] tab visible/tab
+base 360x640 A grown-lifts L0:17/-28 L30:17/2 L45:17/17 L150:17/122 L300:17/272
+base 360x640 B first-lifts L0:9/-36 L30:-21/-36 L45:-36/-36 L150:-141/-36 L300:-291/-36
+NOTE base 360x640 SEND NOT TAPPABLE AT ITS POINT       - <button type="button">…</button> from <div class="parchment-bg page-bg">…</div> subtree intercepts
+base 360x640 B grown-lifts L0:17/-28 L30:17/2 L45:17/17 L150:17/122 L300:17/272
+base 1440x900 A rest bar null tab [[0,434,44,32],"visible",[[43,442.5,95.8,15],"0",false],"tab"]
+base 1440x900 A first dlg [12,409,320,82] ctrls [["Ask t",[21,418,302,64],5,"4832/4832",0]] tab visible/textarea[Ask the
+base 1440x900 A first-typed dlg [12,421,320,58] ctrls [["Ask t",[21,430,302,40],5,"3020/3020",0]] tab visible/textarea[Ask the
+base 1440x900 A p44 {"closeCount":0}
+base 1440x900 A grown dlg null ctrls [] tab visible/tab
+tip 390x844 A rest bar [0,799,390,45] tab [[0,96,116.5,44],"visible",[[9,110,98.5,16],"1",true],"tab"]
+tip 390x844 A first dlg [0,717,320,82] ctrls [["Ask t",[9,726,202,64],5,"3232/3232",0],["Send",[217,746,44,44],5,"483/484",0],["Close",[267,746,44,44],5,"483/484",0]] tab hidden/h1 "Welcome back
+tip 390x844 A first-lifts L0:54/9 L30:24/9 L45:9/9 L150:9/114 L300:9/264
+tip 390x844 A first-typed dlg [0,737,320,62] ctrls [["Ask t",[9,750,202,40],5,"2020/2020",0],["Send",[217,746,44,44],5,"483/484",0],["Close",[267,746,44,44],5,"483/484",0]] tab hidden/h1 "Welcome back
+tip 390x844 A p44 {"closeCount":1,"dialogAfter":null,"focusAfter":"button[Ask the Surveyor].oc-m-press.sf-btn \"Ask the Surveyor\"","tabAfter":{"vis":"visible","cls":"sf-door-tab sf-door-tab--phone"},"atSheetCentre":"img.","tapTarget":["img."],"dialogAfterPageTap":false,"draftOnReopen":"half a thought"}
+tip 390x844 A grown dlg [0,550.2,390,248.8] ctrls [["Close",[329,567,44,44],5,"483/484",0],["Ask t",[17,718,306,64],5,"4896/4896",0],["Send",[329,738,44,44],5,"483/484",0]] tab visible/tab
+tip 390x844 A grown-lifts L0:62/17 L30:32/17 L45:17/17 L150:17/122 L300:17/272
+tip 390x844 B first-lifts L0:54/9 L30:24/9 L45:9/9 L150:9/114 L300:9/264
+tip 390x844 B grown-lifts L0:62/17 L30:32/17 L45:17/17 L150:17/122 L300:17/272
+tip 430x932 A rest bar [0,887,430,45] tab [[0,96,116.5,44],"visible",[[9,110,98.5,16],"1",true],"tab"]
+tip 430x932 A first dlg [0,805,320,82] ctrls [["Ask t",[9,814,202,64],5,"3232/3232",0],["Send",[217,834,44,44],5,"483/484",0],["Close",[267,834,44,44],5,"483/484",0]] tab hidden/section[Forge a 
+tip 430x932 A first-lifts L0:54/9 L30:24/9 L45:9/9 L150:9/114 L300:9/264
+tip 430x932 A first-typed dlg [0,825,320,62] ctrls [["Ask t",[9,838,202,40],5,"2020/2020",0],["Send",[217,834,44,44],5,"483/484",0],["Close",[267,834,44,44],5,"483/484",0]] tab hidden/section[Forge a 
+tip 430x932 A p44 {"closeCount":1,"dialogAfter":null,"focusAfter":"button[Ask the Surveyor].oc-m-press.sf-btn \"Ask the Surveyor\"","tabAfter":{"vis":"visible","cls":"sf-door-tab sf-door-tab--phone"},"atSheetCentre":"article.","tapTarget":["article."],"dialogAfterPageTap":false,"draftOnReopen":"half a thought"}
+tip 430x932 A grown dlg [0,658.2,430,228.8] ctrls [["Close",[369,675,44,44],5,"483/484",0],["Ask t",[17,830,346,40],5,"3460/3460",0],["Send",[369,826,44,44],5,"483/484",0]] tab visible/tab
+tip 430x932 A grown-lifts L0:62/17 L30:32/17 L45:17/17 L150:17/122 L300:17/272
+tip 430x932 B first-lifts L0:54/9 L30:24/9 L45:9/9 L150:9/114 L300:9/264
+tip 430x932 B grown-lifts L0:62/17 L30:32/17 L45:17/17 L150:17/122 L300:17/272
+tip 360x640 A rest bar [0,595,360,45] tab [[0,96,116.5,44],"visible",[[9,110,98.5,16],"1",true],"tab"]
+tip 360x640 A first dlg [0,513,320,82] ctrls [["Ask t",[9,522,202,64],5,"3232/3232",0],["Send",[217,542,44,44],5,"483/484",0],["Close",[267,542,44,44],5,"483/484",0]] tab hidden/h1 "Welcome back
+tip 360x640 A first-lifts L0:54/9 L30:24/9 L45:9/9 L150:9/114 L300:9/264
+tip 360x640 A first-typed dlg [0,533,320,62] ctrls [["Ask t",[9,546,202,40],5,"2020/2020",0],["Send",[217,542,44,44],5,"483/484",0],["Close",[267,542,44,44],5,"483/484",0]] tab hidden/h1 "Welcome back
+tip 360x640 A p44 {"closeCount":1,"dialogAfter":null,"focusAfter":"button[Ask the Surveyor].oc-m-press.sf-btn \"Ask the Surveyor\"","tabAfter":{"vis":"visible","cls":"sf-door-tab sf-door-tab--phone"},"atSheetCentre":"div.","tapTarget":["div."],"dialogAfterPageTap":false,"draftOnReopen":"half a thought"}
+tip 360x640 A grown dlg [0,346.2,360,248.8] ctrls [["Close",[299,363,44,44],5,"483/484",0],["Ask t",[17,514,276,64],5,"4416/4416",0],["Send",[299,534,44,44],5,"483/484",0]] tab visible/tab
+tip 360x640 A grown-lifts L0:62/17 L30:32/17 L45:17/17 L150:17/122 L300:17/272
+tip 360x640 B first-lifts L0:54/9 L30:24/9 L45:9/9 L150:9/114 L300:9/264
+tip 360x640 B grown-lifts L0:62/17 L30:32/17 L45:17/17 L150:17/122 L300:17/272
+tip 1440x900 A rest bar null tab [[0,434,44,32],"visible",[[43,442.5,95.8,15],"0",false],"tab"]
+tip 1440x900 A first dlg [12,409,320,82] ctrls [["Ask t",[21,418,302,64],5,"4832/4832",0]] tab visible/textarea[Ask the
+tip 1440x900 A first-typed dlg [12,421,320,58] ctrls [["Ask t",[21,430,302,40],5,"3020/3020",0]] tab visible/textarea[Ask the
+tip 1440x900 A p44 {"closeCount":0}
+tip 1440x900 A grown dlg null ctrls [] tab visible/tab
