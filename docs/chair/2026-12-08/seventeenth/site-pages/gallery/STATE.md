@@ -719,3 +719,43 @@ the reader (`lane/page-check-gallery-2026-12-08`) gave PC AMEND on readings 1 an
 Nothing is left of the three. A short reader re-reads 89156debb (1.1), de2a08bfd (2.1), b8533c7de (2.2). The plants:
 2.1 `onClick={(e) => e.preventDefault()}` on the summary of `details.gx-phonefilters` in `GallerySidebar.jsx`, 2.2 a
 second `<h1>` as the first child of `div.gx-results` in `GalleryList.jsx`; each restored byte for byte.
+
+## SITE-PAGE GALLERY 6
+
+`git rev-parse HEAD` at the seat's start: 7e20b85e5d29a1a58d15459d81c309360fab28b2 (2026-12-09 02:17 UTC). The reader
+AMENDS CHECK 1 (`lane/amends-check-2026-12-09`, its section A2) read SITE-PAGE GALLERY 5's three cures: 1.1 STANDS;
+2.1 and 2.2 AMEND, each an arm that stays green when the thing it guards is taken away. This seat cures the two arms
+and nothing else: one commit an arm, no product file changed. The head arm lives in `tests/components/aboutSplit.test.jsx`
+(the reader's own row names it there), the phone arm in `tests/ui/gallerySidebarRestore.test.jsx`.
+
+THE PLANTS, laid by a tool of this seat's (`tools/plant.py` in the seat's scratch, not pushed: it writes the plant into
+the product file, runs the arm's file by name through `scripts/gate-tail.sh`, writes the file's saved bytes back, and
+prints its sha256 before and after). Every plant restored; every sha256 equal: `GallerySidebar.jsx`
+a884e10e891acdbdeeebc1abbc3970aca93cd481e4260a03138c7ec1f4cb6ac1, `GalleryPage.jsx`
+9f2c9a1bacd8158e9896eaae270c87e912a6ca85ca12f16a77b6d036561a3bd0, `GalleryList.jsx`
+f8e69c71209a8c9e09449de8a8c63ff4cfe5f5a0d88a6f14c1dc14bad5623220 (the reader's figures).
+- P1 (`GallerySidebar.jsx`, on `details.gx-phonefilters`): `onToggle={(e) => { if (e.currentTarget.open) e.currentTarget.open = false; }}`.
+- P2 (`GallerySidebar.jsx`, inside the fold): `<div hidden>{groups}</div>` in place of `{groups}`.
+- P3 (`GallerySidebar.jsx`): `<h1>Filters</h1>` first in `aside.gx-side`.
+- P4 (`GalleryPage.jsx`): `<header className="sg-head"><p className="sg-deck">{tr('gallery.pageSubtitle')}</p></header>` after the first.
+- P5 (`GalleryList.jsx`): `import PageHeader from '../primitives/PageHeader.jsx'` and `<PageHeader as="h2" title="Settlements" />` first in `div.gx-results`.
+
+AT THE SEAT'S START (7e20b85e5), each arm's file by name: P1 GREEN (2 passed); P2 RED (1 failed, 1 passed); P3 RED
+(1 failed, 37 passed); P4 GREEN (38 passed); P4 against the OLD arm (`aboutSplit.test.jsx` as at cec81e11fd, put in
+place for the run and written back, sha256 1a7534df4121a949326d5a4f640a2aacd6599daf65d0c9215f768fde68344fbb equal)
+RED (1 failed, 37 passed); P5 GREEN (38 passed). The reader's colours, every one.
+
+### (2.1) THE PHONE ARM READS ONCE THE PRESS HAS SETTLED: CURED
+
+- THE GUARANTEE BEFORE (de2a08bfd), its title: "mobile keeps the facet wall behind one Filters fold: closed on
+  opening, and pressing "Filters" shows the facets". What it read: the fold at the instant of the press.
+- THE GUARANTEE AFTER, its title: "mobile keeps the facet wall behind one Filters fold: closed on opening, and
+  pressing "Filters" shows the facets, read once the press has settled".
+- WHY IT STAYED GREEN: a fold's `toggle` is queued and delivered after the press returns; the arm's reads ran before
+  it, so a page that shuts the fold in answer to its toggle (P1) was read open.
+- THE CURE: a helper `press` clicks the summary, then lets the queue run until a turn of it passes with no further
+  toggle (two quiet turns, at most fifty), and returns how many toggles the press set off. Every check the arm had is
+  kept and is read after `press`; one is added: the press delivered at least one toggle, so the settling is never
+  read on a fold whose toggle never came.
+- AFTER: clean 2 passed (three runs, each exit 0); P1 RED ("expected false to be true", the fold's `open` after the
+  press, line 86); P2 RED (1 failed, 1 passed); sha256 equal.

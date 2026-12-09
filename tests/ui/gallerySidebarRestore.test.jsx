@@ -30,6 +30,26 @@ function seen(el) {
   return true;
 }
 
+// THE PRESS SETTLED (SITE-PAGE GALLERY 6, 2026-12-09, the reader AMENDS CHECK 1, row 2.1). A fold's `toggle` is not
+// delivered inside the press: it is queued, and runs after the press returns. A page that answers it (a fold shut again
+// as it opens) does so there, after any read made at the instant of the press. So `press` clicks, then lets the queue
+// run until a turn of it passes with no further toggle, and returns how many toggles the press set off; the arm reads
+// only then, as a person sees the fold once the page has answered.
+async function press(el, fold) {
+  let toggles = 0;
+  const count = () => { toggles += 1; };
+  fold.addEventListener('toggle', count);
+  fireEvent.click(el);
+  const turn = () => new Promise((r) => setTimeout(r, 0));
+  for (let last = -1, quiet = 0, i = 0; quiet < 2 && i < 50; i += 1) {
+    await turn();
+    if (toggles === last) quiet += 1;
+    else { last = toggles; quiet = 0; }
+  }
+  fold.removeEventListener('toggle', count);
+  return toggles;
+}
+
 describe('GallerySidebar — restored affordances (RESTORATION #14)', () => {
   // RE-KEYED (SITE-PAGE GALLERY 2, 2026-12-08): the accepted composition (sample 5) draws the values as tick boxes
   // in folds, where they were chips in a bordered box; the phone keeps the facets behind ONE "Filters" control, now a
@@ -47,7 +67,10 @@ describe('GallerySidebar — restored affordances (RESTORATION #14)', () => {
   // RE-CAST (SITE-PAGE GALLERY 5, 2026-12-09, the chair's ruling on the reader's finding 2.1): the guarantee is that ON
   // A PHONE, PRESSING "Filters" SHOWS THE FACETS TO A PERSON. The facets are in the page inside the closed fold from
   // the start, so the arm reads what a person sees (`seen`, above), not presence: a fold that cannot open is red.
-  test('mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing "Filters" shows the facets', async () => {
+  // SETTLED (SITE-PAGE GALLERY 6, 2026-12-09, the reader AMENDS CHECK 1, row 2.1): every read after the press is made
+  // once the press has settled (`press`, above: the fold's toggle delivered and the queue quiet), so a fold that opens
+  // and does not stay open is red too.
+  test('mobile keeps the facet wall behind one Filters fold: closed on opening, and pressing "Filters" shows the facets, read once the press has settled', async () => {
     mobile = true;
     const GallerySidebar = (await import('../../src/components/gallery/GallerySidebar.jsx')).default;
     const { container } = render(<GallerySidebar form="phone" filters={{}} onToggleArray={noop} onToggleBool={noop} isSignedIn={false} />);
@@ -59,8 +82,9 @@ describe('GallerySidebar — restored affordances (RESTORATION #14)', () => {
     expect(heads.map((h) => h.textContent)).toContain('Size');
     expect(fold.open).toBe(false);
     expect(heads.filter(seen)).toEqual([]);
-    fireEvent.click(trigger);
+    const toggles = await press(trigger, fold);
     expect(fold.open).toBe(true);
+    expect(toggles, 'the press delivered the fold\'s toggle before the arm reads').toBeGreaterThanOrEqual(1);
     expect(heads.filter(seen)).toEqual(heads);
     expect(seen(screen.getByText('Size'))).toBe(true);
   });
