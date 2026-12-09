@@ -1304,6 +1304,27 @@ Nothing of SIGNIN 9's two units is left. SIGNIN 8's RESUME PLAN stands, unchange
 ground's size and `form`, the new paper's colour, then unit (3)); add this seat's arms to unit (3)'s gates by name (the
 e2e spec above) and the two words to the owner's table. Open for the owner: Tab in the pop-up; a reset ending every device.
 
-SITE-PAGE SIGNIN 9 BUILT 44e2b7e9f (Escape, New password)
+UNIT 3, ADDED BY THE CHAIR AT 03:16 UTC BY THE OWNER'S WORD, LAYOUT ONLY, NOT STARTED (this seat's context was past its
+line when it arrived). The owner, on the pop-up at 390: "it seems like the forgot password button is half size and not
+centered. Just for consistency we should make it the same size as the other buttons and centered." He has also approved
+every look he was sent that he did not comment on ("so far I approve of all of your new designs if I had not commented on
+them"); this button is the one thing on the pop-up he commented on (for the owner's table, no build).
+THE ORDER, for the next seat:
+1. WHERE: `src/components/auth/AuthPanel.jsx:344`, "Forgot password?" (`t('auth.password.forgot')`), drawn on the sheet by
+   `SheetPlainButton` (`src/components/auth/sheetControls.jsx:102`, "a plain action at its own width": a
+   `span.sg-signin-aside` round a secondary `DSButton` size lg, style `SHEET_ACTION`). THE SAME TWIN DRAWS "Resend" AND
+   "Use a different email": the owner named Forgot password alone, so give it the column's width by a drawing of its own
+   (say a `full` prop on the twin, or the full-width secondary as `SheetOAuthButton` draws it, `fullWidth`) and leave the
+   other two as they are, unless the chair rules all three.
+2. THE GUARANTEE: its box equals "Continue with Discord"'s, width and height to a pixel, its words centred; a plain
+   (secondary) button, not gold; its name, kind, place in the tab order and act unchanged; nothing it sends changes.
+3. ARM RED FIRST with a plant (e2e, in the spec above or its own, on the stub; or `states.mjs`/`fieldTable.mjs`'s box
+   reading): in the pop-up and on /signin, at 1440 and 390, box equal to Discord's and the words' centre on the box's
+   centre. (Discord shows only where `flag('discordOauth')` and OAuth are allowed: check it draws on the stub first; if
+   not, measure against "Continue with Google".)
+4. THEN the field table (`fieldTable.mjs --compare`) and the census: only this control's box moves, old beside new.
+   PICTURES alone, sha to the chair at once: the pop-up at 390 and 1440, today beside built (`pictures.mjs`).
+
+SITE-PAGE SIGNIN STOP (9, unit 3): units 1 and 2 BUILT 44e2b7e9f (Escape, New password); unit 3 (Forgot password's box) not started, its order above
 
 THE LANE: SITE-PAGE SIGNIN 8 STOP (3), waits for the ground (its join and close still wait for the ground).
