@@ -1410,3 +1410,100 @@ today. THIS SEAT RECOMMENDS: C, with (c) read for a child after the wrapper as "
 rule (HOW A PAGE TAKES THE GROUND, item 10) amended: a part of the page that must stand on the paper goes INSIDE the
 wrapper. Crux: whether the chair accepts a mechanism that is today's paper on a browser without anchor positioning.
 SENT TO THE CHAIR 2026-12-09 ~01:40 UTC; NOTHING OF UNIT 2b IS BUILT UNTIL THE RULING.
+
+### THE CHAIR'S RULING ON UNIT 2a (read by this seat 2026-12-09 01:49 UTC), in substance
+
+B fails (d) and A fails (h), accepted as measured. C IS ACCEPTED on conditions: (1) the fallback inside the function,
+`anchor(--wash-foot top, 0px)`, proved by two plants (the anchor's name taken away; the declaration taken away) on a short
+and a long page, the paper as today's; (2) (c) re-read: a child of main AFTER the wrapper stands as such a child stands
+on a LONG page today; before the wrapper, and every fixed child, exactly as today; item 10 amended (below); (3) the paper
+follows its content without script, proved once on New password with its refusal lines shown; (4) which of WebKit and
+Firefox the container runs; (5) why 640 and not 601, one line; (6) the phone as ruled, and one line on what the phone
+would need to take C. Support, checked by the chair on the public tables 2026-12-09: Chrome and Edge 125, Safari 26,
+Firefox 147; older browsers keep today's paper.
+
+### UNIT 2b: BUILT (23d9bf3f3 the paper; 1a018761d the width name), PUSHED 1a018761d
+
+THE CHANGE, `src/styles/siteWash.css` only (App.jsx and index.css untouched): inside `@media (min-width: 640px)`,
+`.page-wash main#main-content::after { content: ''; display: block; anchor-name: --wash-foot; }` and
+`.page-wash main#main-content::before { bottom: calc(anchor(--wash-foot top, 0px) + var(--wash-fband)); }`.
+WHY 640 AND NOT 601: 640 is the product's own phone line (`useIsMobile`, max-width 639px), where the shell already
+changes its padding, its nav and the coach's mounting; from 601 to 639 the page keeps today's paper (the desk's rules
+with main reaching its floor), a third regime that changes nothing a visitor has today. THE BAND 601 TO 639 AFTER THE
+BUILD: today's, by the media condition (not run).
+THE PHONE (<= 600): nothing built. To take C there, the media condition alone would not do: the phone's paper is set by
+its own rules (`--wash-band` 26 px, `--wash-fband` 36 px, the core edge to edge) and main's floor there includes the
+bottom bar's reserve; the rule would move to a condition without a lower bound and the phone's room under the last
+thing would be measured against its own long page (64 px at 390) first.
+
+THE WIDTH NAME `form` (1a018761d): `WASH_WIDTHS` old `['reading', 'working']`, new `['reading', 'working', 'form']`;
+`siteWash.css` gains `.page-wash[data-sheet="form"] { --frame-max: 572px; }` (the value's one place). No view of this
+lane takes it. `tests/config/viewGrounds.test.js` "the widths are the two decided" became "the widths are the three
+decided (form: the chair, 2026-12-09)", expecting `['form', 'reading', 'working']`.
+
+THE READER'S TABLE (every test and e2e case this lane added or edited in this seat):
+| test | before | after |
+| --- | --- | --- |
+| `tests/config/viewGrounds.test.js` | "the widths are the two decided": `['reading', 'working']` | "the widths are the three decided (form: the chair, 2026-12-09)": `['form', 'reading', 'working']` |
+| `e2e/pinned-footer.spec.js` NEW | none | "on a washed page the paper ends with its content: a short page keeps a long page's room and the reading relation" (/terms at 1440x900 whole: room 80, slack 114; made short, the head and the last section kept: room 80, slack 114) |
+| `e2e/pinned-footer.spec.js` NEW | none | "on a washed page a second child of main stands on the paper as today before the wrapper, and as on a long page after it" ((c) as re-read) |
+
+RED FIRST AND THE PLANTS (Chromium, the e2e's own dev server, 2026-12-09 ~01:50 UTC; the project pins a headless shell
+build 1223, the container holds 1243: this seat linked `/opt/pw-browsers/chromium_headless_shell-1223` to the 1243
+directory, a container path, no browser installed):
+- at 230f85e52's siteWash.css: the room case RED, the short page's room 267 (expected 80; the long page 80 and 114 held);
+  the (c) case RED (the child after the wrapper -39 px against the paper's foot on the short page, 24 on the long one).
+- at the tip: both GREEN.
+- plant 1, the anchor's name taken away (the function resolves to its fallback): RED, the short page's room 267, today's
+  to the pixel; the long page 80/114 held. plant 2, the declaration taken away: RED, room 267, the long page held.
+  plant 3, the reading frame 666 made 700: RED on /terms whole, slack 148. Each restored byte for byte (sha256 of
+  siteWash.css 1d638f6a1112fbe1 before and after).
+GATES RUN: `tests/design/siteGrammarSheet.test.js`, `tests/config/viewGrounds.test.js`,
+`tests/config/pageBackgrounds.test.js`, `tests/components/washWrapper.test.jsx`, `tests/build/washOutlines.test.js`,
+`tests/config/viewPages.test.js` by name: exit 0 (through `scripts/gate-tail.sh`), on each commit's tree. The push hook
+passed on each push.
+THE OTHER ENGINES (point 4): `npx playwright --version` 1.60.0; WebKit does not launch (no executable at
+`/opt/pw-browsers/webkit-2287`), Firefox does not launch (none at `/opt/pw-browsers/firefox-1522`); none installed.
+PROVED IN CHROMIUM; IN SAFARI AND FIREFOX BY THE STANDARD ONLY.
+
+THE GUARANTEES, WHERE EACH STANDS AT THIS CLOSE:
+- (d) by construction (main untouched) and read in unit 2a's C rows (39 rows: the footer and the document to the pixel on
+  all 13 pages at 1440x900, 800x900, 1440x1400); NOT re-run on the built tree.
+- (h) the same 39 rows (0 boxes move under main) in the page; NOT re-run on the built tree.
+- (c) as re-read: the e2e arm, green at the tip, red at the base.
+- (A) the room: the e2e case, green.
+- NOT RUN (the context line): (a) proofPages at 1440/800/390 base beside tip; (b) mainChildren.mjs and the fixed layers;
+  (e) offPaper on the short pages; (f) printMeasure; (g) scrollCost on /terms; condition (3), New password with its
+  refusal lines. Each is a command of the brief's (UNIT 2: THE BRIEF, "THE PROOFS"); the successor runs them on the tip.
+
+### UNIT 3: THE PICTURES (first pane set pushed ALONE at a72590998)
+
+`pictures-foot/new-password-1440-three.png`: New password at 1440x900, whole page, three panes: "Today" / "Built: a long
+page's foot" / "One line's foot (24 px)". From the sign-in scratch merge (2647d068dc) with the listing's width `form`
+IN THE SCRATCH TREE ONLY; the third pane cuts the sheet's bottom padding in the page only. Tool:
+`node <tools>/footPanes.mjs --out <png> --route <r> --width 1440 --height 900 --pane "<label>=<url>[@cut=<px>]" ...`.
+FOR THE OWNER, in a person's words (unit 2a's figures, 1440 by 900): New password's paper now stops 139 px higher (it
+used to run 240 px above the footer whatever the page held; it now ends a long page's room under "Back to sign in"),
+and stands 94 px narrower (572 px of opaque paper's box beside 666; the form's own column is 460). Reset stops 86 px
+higher, Verify and Confirmed 273 px higher; Sign in and Register already filled their paper and only narrow by 94.
+NOT MADE (the context line): Sign in, Reset, Verify and Confirmed at 1440 Today beside Built; the phone two ways for New
+password and Confirmed. One command each with the tool above (the phone pane's scratch variant needs the foot cut as in
+(A): `@cut=64` against the scratch tree with the media condition lowered, scratch only).
+
+### HOW A PAGE TAKES THE GROUND, ITEM 10, AMENDED (the chair's ruling of 2026-12-09 01:49 UTC)
+
+To item 10 add: A PART OF THE PAGE THAT MUST STAND ON THE PAPER GOES INSIDE THE WRAPPER: from 640 px the paper ends with
+the content, at the room a long page has under its last thing, and a child of main after the wrapper stands as such a
+child stands on a long page today (its foot on the dissolve). The post-generation coach is such a child where it is in
+flow (below 1024 px): a page that shows it and takes the wash names it in its own proofs.
+
+### SITE-GROUND 9: CLOSE
+
+`SITE-GROUND 9 STOP unit 2b proofs`. Built and pushed: 143dcf02a (unit 2a), 23d9bf3f3 and 1a018761d (unit 2b), a72590998
+(New password's three panes, alone). Not done: the proofs listed NOT RUN above, the rest of unit 3, units 4 and 5. HOW
+THIS SEAT RAN THINGS: `npm ci`; builds by `npm run build -- --mode e2e --outDir <dir>` (the postbuild prerender looks
+for `./dist` and fails; the vite build is whole); served by `npx vite preview --outDir <dir> --port <p> --strictPort`
+from the repository's root (4191 the scratch merge today, 4192 the scratch merge with the tip's siteWash.css and the
+listing at form); the scratch worktree at `<scratchpad>/scr` (detached at 230f85e52, the sign-in lane merged
+`--no-commit`, node_modules linked); e2e by `npx playwright test e2e/pinned-footer.spec.js -g "<name>" --project=chromium
+--trace off`.
