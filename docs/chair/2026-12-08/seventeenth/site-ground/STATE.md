@@ -1978,8 +1978,72 @@ NOT MEASURED: every proof here runs in one browser engine (Chromium). 2c and 2d 
 ...)`: a browser without anchor positioning shows today's page. Whether the other engines that have it draw the centred
 page alike is not measured in this environment.
 
-RESUME PLAN (current at the push of unit 1): unit 2 (the pictures, by footPanes on 4191 / 4194 with the scratch
-centred-lines sheet), unit 3 (the proofs with the cure in), unit 4 (the guards merged), unit 5 only if the shapes branch
-carries its close line. Recipe: as above; e2e by `PLAYWRIGHT_BROWSERS_PATH=<dir of links to the 1243 builds> E2E_BASE_URL=
-<served build> sh scripts/gate-tail.sh npx playwright test e2e/pinned-footer.spec.js --project=chromium -g "<name>"
---trace off --reporter=line`.
+### UNIT 2: THE PICTURES (BUILT, PUSHED ALONE 495f0563b)
+
+`pictures-seen/` with its README in a person's words (which tree each pane is, what is not in it): Verify at 1440x900
+and New password at 1440x900, each "Today" / "Centred, lines left" / "Centred, lines centred"; New password at 1440x1400
+and First hundred at 1440x1400, "Today" / "Centred". Today = 4191; Centred = 4194 (the unit 1 commit with the sign-in
+merge and the scratch trail); lines centred = 4194 with `centred-lines` in the page only (the sign-in head, the line
+under it and the closing line set to the centre). No long page pictured whole. Sent to the chair.
+
+### UNIT 3: THE PROOFS WITH THE CURE IN (PUT DOWN at the chair's stop, 2026-12-09 04:59 UTC)
+
+RUN: builtBoxes, 4192 (c791143dc + sign-in + trail, no cure) beside 4194 (the cure), 13 pages x 4 views
+(`seen/boxes.txt`): EVERY LONG ROW 0 boxes moved and the paper equal (FILLS), on all 13 pages at 390x844, every
+reading page at 1440x900, 800x900 and 1440x1400 but First hundred at 1400, Sign in and Register at 900 and 800, Reset
+and New password at 900 and 800 (the band: equal, as built). Footer, main and document equal on all 52 rows; 0 boxes
+under main moved anywhere. MOVED, BY DESIGN, ONLY THE PAPER'S FOOT OF A SHORT ROW: Verify and Confirmed 43 px up at
+1440x900, 800x900 and 1440x1400; First hundred 25 up, Register 16 up, Reset 39 up, New password 54 up at 1440x1400; Sign
+in at 1440x1400 11 px DOWN (its pair is +10: its seen foot stood high), which the tool names OTHER because it only
+knows a foot that rises (exit 1 for that row alone). Rows that moved: those 10 paper feet, nothing else.
+NOT RUN: mainChildren, the paint order, print, paperCentre on all 13, the ten runs a side on /terms (both lists of the
+sitting: none taken). The e2e case by name was run (unit 1).
+
+### UNIT 4 (the guards merged) and UNIT 5 (the shapes): NOT STARTED.
+
+### THE CHAIR'S RULINGS AT THE STOP (2026-12-09, for the successor; nothing built on them here)
+(a) `data-view` in App.jsx is GRANTED as an addition to the manifest, on three conditions: it carries only the page's
+own name as the route table has it (it is the view id, nothing of an account or a town); STATE lists the two lines for
+the joiner; every test and census that reads the wrapper is run and named. THE TWO LINES, for the joiner (src/App.jsx,
+the painted wrapper):
+  `// \`page-wash\`, its outline's name, its sheet's width, its view (its seen edge's pair's key); others: no attribute.`
+  `].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width} data-view={pageBg.washName && view}`
+Run so far: `tests/components/washWrapper.test.jsx` (edited), `viewPageGround.test.jsx`, `siteGrammarSheet.test.js`,
+`washOutlines.test.js` green. OWED: a search for every other test and census reading the wrapper, run by name.
+(b) A BAND PAGE: wherever the WHOLE paper stands inside the window at rest with painting above and below it, the two are
+equal as seen; a page that scrolls at that window is long there and today's. New password and Reset at 1440x900 are
+OWED if their whole paper is in the window there (New password: painting 161.7 above / 124.6 below; Reset 107.7 /
+88.5; both read inside the window): measure whether it can be held without moving a word or a control from where the
+centring puts it, and say why with figures if not. Note: the shift's bound (the room under the sheet) is 0 in the band,
+so 2d does nothing there today; the cure for the band needs another bound.
+(c) NOT GUARANTEED, in a person's words: when a short page grows by two lines (a notice), the paper's edge you see can
+stand up to about 30 px further from the lines at the foot than at the head (Register on a tall window: 29.7 px),
+because the torn edge is drawn from a noise that moves with the paper's height. One added line stays within 20 px (worst
+19.1) and that is the guarantee.
+
+### SITE-GROUND 13: CLOSE
+
+`SITE-GROUND 13 STOP unit 3`. BUILT: unit 1 (48ca4c19e), unit 2's pictures (495f0563b). PUT DOWN: unit 3 (builtBoxes
+run, the rest not). NOT STARTED: units 4, 5. No plant stands: the one plant was in a scratch copy (`mplant`), restored,
+sha256 af9c9690... equal to the unplanted scratch file; no product file is left changed and uncommitted.
+THE PAIRS AS PRINTED (in siteWash.css 2d): Confirmed -1/-44, First hundred -7/-32, Register -1/-17, Reset -1/-40,
+Roadmap -2/-25, New password -1/-55, Sign in -1/10, Verify -1/-44. `--check`: CHECK OK (every pair within 1 px).
+
+RESUME PLAN (a successor can start from this alone):
+1. Set up: `npm ci`; fetch `lane/site-page-signin-2026-12-08`; scratch worktree = this tip + cb286882e merged
+   `--no-commit` (conflicts in pageBackgrounds.js and siteGrammarSheet.test.js: take both sides, WASH_NAMES the union),
+   node_modules linked, append the scratch trail (47 px `.page-wash .sg:has(> .sg-signin-sheet)`, 16 px
+   `[data-wash="first-hundred"] .sg`); `npx vite build --mode e2e --outDir <dir>`; `npx vite preview --outDir <dir>
+   --port <p> --strictPort`. Base for builtBoxes: c791143dc the same way.
+2. `node tools/paperPairs.mjs --base <tip> --routes <13 routes> --check src/styles/siteWash.css` (expect OK).
+3. Ruling (a): search every test and census reading the wrapper (`data-wash`, `data-sheet`, the wrapper's attributes),
+   run each by name. Ruling (b): the band rows (New password, Reset at 1440x900): measure with paperPairs (they read
+   `long/band slack 0`); design a bound for the band that leaves long pages today's, or say why not with figures.
+   Ruling (c): write NOT GUARANTEED (done above).
+4. Unit 3's rest: mainChildren, paintOrder, printMeasure, paperCentre on 13, ten runs a side on /terms at 1440 by T-52's
+   rule (scrollCost.mjs), both lists. Teach builtBoxes that a short row's foot may move down (Sign in +10).
+5. Unit 4: merge `lane/site-ground-guards-2026-12-09` (expected e86fa533b), A1 to A3 by name, plants. Unit 5 only on the
+   shapes branch's close line; then `paperPairs.mjs --iterate 4 --print` and paste its block whole.
+E2E: `PLAYWRIGHT_BROWSERS_PATH=<dir of links: chromium_headless_shell-1223 -> /opt/pw-browsers/chromium_headless_shell-1243,
+chromium-1223 -> chromium-1243, ffmpeg-1011> E2E_BASE_URL=<served build> sh scripts/gate-tail.sh npx playwright test
+e2e/pinned-footer.spec.js --project=chromium -g "paper as seen stands even" --trace off --reporter=line`.
