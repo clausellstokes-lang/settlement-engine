@@ -3950,3 +3950,81 @@ otherwise.
     measured again, the narrow column, the paper's cost cure); SIGNIN 11 (the mail pages' room under the last line
     declared or taken away; the lines centred if the owner keeps them); then the ground's one join and the closes that
     wait for it.
+- **T-61 THE ENGINE'S FIRST READER CLOSES WITH ONE FINDING WORSE THAN THE BASE, WHICH THE CHAIR REFUSES, AND ONE THAT
+  A TAB SWITCH BRINGS BACK; THE PAPER'S SEEN FOOT MOVES WITH THE PAPER'S HEIGHT, SO THE BALANCE AS SEEN IS RULED PER
+  PAGE AT REST; THE CENTRING STANDS ON A BROWSER FEATURE AND THE OWNER IS TOLD WHO SEES IT; THREE SEATS SEATED
+  (written 04:25 UTC on 2026-12-09).**
+  - 1. THE WINDOW (about 04:18 to 04:25 UTC on 2026-12-09). The record's push 44 landed (717a910c, 04:21:14 UTC). NO
+    TYPED MESSAGE OF THE OWNER'S ARRIVED IN THIS WINDOW. HE WAS TOLD, with its sources and their disagreement said:
+    the centring is built on the browser's anchor positioning, and a browser without it shows today's page exactly;
+    the ground already stood on that feature before tonight; every proof tonight ran in one browser engine, so how the
+    others draw the centred page is not measured, and it is one more thing for his own phone.
+  - 2. THREE SEATS SEATED. SITE-GROUND 13 (builder, `lane/site-ground-2026-12-08` from c791143dc): point 4.
+    ENGINE-CURE 15 (builder, `lane/engine-cure-2026-12-06` from 6d92f453c2): point 5. AMENDS CHECK 3 (reader, NEW
+    `lane/amends-check-3-2026-12-09` from the join): the doors lane's re-aimed arm by its own plants, and the doors
+    table the owner was sent, read against the tree, WHAT THE TABLE LACKS FIRST, because he decides from it. A SLIP OF
+    ORDER, SAID: SITE-GROUND 13 was seated on its predecessor's close report and the lane's fetched tip, and the
+    session read (idle, nothing unpushed) came a minute after. No harm came; the read comes first.
+  - 3. SITE-GROUND 12 CLOSED `STOP unit 1 (d)` at c791143dc. BUILT: the centring in `siteWash.css` (the measured form;
+    the hook for a page's own room under its last line; the paper's head on the sheet and its foot mirrored about the
+    room's middle on the dissolve's middle line), all of it inside a support test for anchor positioning and at 640 px
+    and wider. BOXES: every long row 0 moved and its paper equal; short rows' lines in the middle to half a pixel; the
+    rows in between stand above the middle and never below (New password at 1440 by 900 by 12.6 px, at 800 by 900 by
+    38.1). THE ROOM EACH PAGE KEEPS UNDER ITS LAST LINE, measured for the pages' lanes: the sign-in family 47 px (its
+    sheet's own rule takes the head's room away), New password 48, First hundred 16, the reading pages 0. NOT BUILT:
+    the balance as seen (the interrupt reached the seat with its context nearly spent). NOT RUN: the main-children and
+    paint-order proofs, print, the browser cases, the centre measure on all thirteen pages, the scroll sitting; the
+    phone.
+  - 4. THE BALANCE AS SEEN IS PER PAGE AT REST: A RULING AMENDED BY A FINDING. The seat measured that the seen foot
+    moves with the paper's height on one outline (+67 px at 697 high, -43 at 1197 high), far more than the 10 px
+    ruled; so a pair of figures per outline cannot hold it. RULED: A PAIR FOR EACH PAGE AT REST (its paper's seen head
+    and seen foot from the dissolve's middle line, the mean over the column's span, at the desk column), in their own
+    block of the stylesheet, PRINTED AND CHECKED BY A TOOL so that no seat types one by hand and the pairs are
+    measured again whenever an outline moves; a pair for every washed page whose paper can stand short in a window up
+    to 2160 high; when a short page grows a line or two the miss stays under 20 px, measured and said. SITE-GROUND 13
+    builds it first, then the same pictures again, then the proofs its predecessor did not run, then the guards'
+    branch merged with each guard's own plant, then the shapes' branch ONLY IF that seat has closed.
+  - 5. THE ENGINE'S FIRST READER CLOSED (ENGINE CHECK 7, 907e1430a; 106 probe runs across three trees; the browser's
+    stored keys equal by name). STANDS: R1; R3 (a) and (c); R4 (six roads of another account: nothing is given to it,
+    with or without a session, with or without waiting writes); R6; and R2 apart from its two amendments (both pages,
+    two evictions with two returns, nothing doubled, a refused entry saved once). FINDING 1, AMEND: after the same
+    account's return off the Library, a later sign-in event of that same account makes the next commit refuse the
+    staged entries, said and kept; a browser sends that event with no act of the person's beyond leaving the tab and
+    returning. Equal to the tree before the last cures, and no loss, but the cure is undone by it. FINDING 2, REFUSED
+    BY THE CHAIR under the lane's own rule (no worse than the base): when another device stored a change while this
+    page was signed out, the tip's next commit off the Library saves the town on screen over that change and says
+    nothing; the base kept the change, and the tree before the last cures refused and said. On the Library's reopen
+    the tip is right. NOT READ: the reader's own plants (R5); the meeting with the sign-in lane's change to the auth
+    wrapper (R8); one row reachable by source and not reached by execution. ENGINE-CURE 15'S UNITS, in order: (1)
+    after the return, on every page where a commit can be sent, a commit never writes over another device's stored
+    change without the person being told first, by keeping alive the review basis that exists; IF THAT WOULD NEED A
+    CHECK THAT DOES NOT EXIST TODAY IT STOPS, because a new check on a commit is the owner's; (2) a later sign-in
+    event or renewal of the same account changes nothing of what was given back, and R4 keeps standing; (3) the two
+    unbuilt callers of T-60 point 7, with the existing words; (4) the measure of T-60 point 7's third state; (5) the
+    not-guaranteed list's new lines and one sentence of the lane's STATE corrected, old beside new. Both readers have
+    the chair's word to send it their roads and probes by message; its first turn is reading only and it ends that
+    turn to receive them.
+  - 6. THE PAPER'S SHAPE, MEASURED (GROUND SHAPES 1, 2e40e75d8; its build is in its tree, proofs running). THE CAUSE:
+    the box sits half the difference of its side bands off, and the noise bites deeper on one side over the rows read;
+    a short paper averages one or two blobs of noise, so its centre also wanders with its height. AN OFFLINE MODEL OF
+    THE MASK matches the browser to 0.7 px on 52 rows, so a balance can be computed from the generator's figures
+    alone. THE LEVERS: Terms and Privacy by equal side bands alone; About and First hundred by equal bands and a new
+    seed; the sign-in outline by a new seed; Roadmap and the Guide unchanged. AS BUILT IN ITS TREE: every page that
+    stays is within 1.4 px of the centre line at 1440 by 900. THE TEAR'S CHARACTER KEPT: the head and foot bands, the
+    frequencies, octaves, slope and amplitude stay each page's own; side bands stay between 185 and 215; each side
+    tears by its own noise. No balance holds across every height (the best of 60 seeds is 11 px), so each is held
+    about its page's own height, which is one more reason the pairs of point 4 are per page.
+  - 7. THE FIGURES AMEND, MEASURED (FIGURES 15, a16d816b9, STATE only): by reading, two sender roads can repeat one
+    identity, as the reader found one by execution; and the lane's own tree HOLDS a harness that runs the real read's
+    own functions without the hosted database, so the served-copies arms read through it and the reader's third
+    finding is met in its first form, not by a change of title. The mint's cure was drafted; the reader's particulars
+    reached the builder by message on the chair's word.
+  - 8. THE PAPER'S COST, THE PHONE (PAPER COST 3, af78214b): /terms at 390 has no finding to clear (the tip is below
+    its base). The Guide at 390 and the jump at a desk follow.
+  - 9. WHAT IS OWED. From the seats running: SITE-GROUND 13's pictures; GROUND SHAPES 1's pictures today beside
+    balanced; SIGNIN 10's steps and the pictures after its third; CREATE I's sections; FIGURES 15's arms and cures;
+    SHARED CONTROLS 7; ENGINE-CURE 15; PAPER COST 3's proposal; SERVER-VEIL CHECK 1's other rows; PAGE CHECK
+    COMPENDIUM; AMENDS CHECK 2 and 3. Not yet seated: readers for FIGURES 15 and for ENGINE-CURE 15 (with the two rows
+    the engine's readers did not reach); SITE-DEFECTS' builder after the owner's A or B; SIGNIN 11; the ground's next
+    seat (the phone, the narrow column, the shapes merged, the paper's cost cure, one room); then the ground's one
+    join and the closes that wait for it.

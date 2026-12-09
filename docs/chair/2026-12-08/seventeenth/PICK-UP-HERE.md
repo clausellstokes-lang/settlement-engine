@@ -358,6 +358,10 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | FIGURES 15 (T-60) | session_019yED1QEqewMRWR9d1x6wPe, `lane/figures-2026-12-05` from b7eabc449a: the second reader's amend in two parts, the mint and the senders (T-60 point 3) |
 | SHARED CONTROLS 7 (T-60) | session_019yED1P298cUt5iqZSKBriF, `lane/shared-controls-2026-12-08` from ce3652f8fb: unit 6b, the filled box for a switch, one drawing with Create's; the Realm's and the DM screen's pictures first |
 | closed in T-60 | ENGINE CHECK 8 (`CLOSE` 113542661: three amends, each equal to base, T-60 point 7); FIGURES CHECK 14 (`CLOSE`, FC AMEND, 643990e1f); SHARED CONTROLS 6 (`STOP` ce3652f8fb, unit 6b left whole); SITE-DEFECTS I (`STOP` 202d9709b, waits for the owner's A or B); DOORS 25 (`BUILT` 32e27953b, its table sent to the owner); SITE-PAGE CREATE FIRST 6 (`BUILT` 06a6c4692) |
+| SITE-GROUND 13 (T-61) | session_019yED1N5hgG9sn6PXPubWLN, `lane/site-ground-2026-12-08` from c791143dc: the paper balanced as seen, a pair of figures for each page at rest; the same pictures again; unit 1's proofs; the guards merged |
+| ENGINE-CURE 15 (T-61) | session_019yED1RgdUCGPobMsLfrotm, `lane/engine-cure-2026-12-06` from 6d92f453c2: the two readers' amends on the give-back (T-61 point 5), the refused finding first |
+| AMENDS CHECK 3 (T-61, reader) | session_019yED1Rrub87HCNkCbUhGUe, NEW `lane/amends-check-3-2026-12-09` from the join: the doors lane's re-aimed arm and the table the owner was sent, what it lacks first |
+| closed in T-61 | SITE-GROUND 12 (`STOP unit 1 (d)`, c791143dc: the centring built, the balance as seen not); ENGINE CHECK 7 (`CLOSE` 907e1430a: one finding refused by the chair, one amend, two rows not read) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -714,6 +718,14 @@ the owner's deploy order.
    of 'Designer mode' on the form; the six plain sentences of the doors list. HIS TO WRITE: the seven selling, legal,
    search and export sentences of that list. NAMED AS OPTIONAL, NOT BUILT: the form remembering the last mode; a
    stored memory of identifiers once given; the import's two notes; the banner's two lesser states.
+
+30. SINCE T-60 (T-61). TOLD TO HIM: the centring stands on a browser feature; a browser without it shows today's page;
+   the proofs ran in one engine; one more thing for his own phone is to open Verify or New password and see whether it
+   stands in the middle. OWED TO HIM IN HIS TERMS at the next message: the engine reader found that a page left signed
+   out could save over a change made on another device without a word, which the chair refused and a builder is
+   curing; and that leaving a tab and returning could bring an old refusal back. STILL OPEN WITH HIM (five): where the
+   Account page's reset mail lands; whether a reset signs out every device; the Surveyor's tab, A or B; lines left or
+   centred on the short pages; the Rumors teaser's pill and mark.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
