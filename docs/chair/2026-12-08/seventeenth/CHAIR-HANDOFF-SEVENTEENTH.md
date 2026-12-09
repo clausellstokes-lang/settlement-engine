@@ -4028,3 +4028,108 @@ otherwise.
     the engine's readers did not reach); SITE-DEFECTS' builder after the owner's A or B; SIGNIN 11; the ground's next
     seat (the phone, the narrow column, the shapes merged, the paper's cost cure, one room); then the ground's one
     join and the closes that wait for it.
+- **T-62 FIVE READERS' WORDS ARRIVE IN ONE HALF HOUR AND FOUR ARE AMEND: THE ENGINE'S REFUSED FINDING CANNOT BE CURED
+  WITHOUT A NEW CHECK, WHICH IS THE OWNER'S, AND THE BLIND REFUSAL IS NOT RESTORED; TWO OF THE THREE NEW PAPER
+  OUTLINES ARE REFUSED BY THE CHAIR UNDER THE OWNER'S LAW OF NO STRAIGHT LINES; THE DOORS TABLE THE OWNER HOLDS IS
+  SHORT; FIVE BUILDERS SEATED (written 04:43 UTC on 2026-12-09).**
+  - 1. THE WINDOW (about 04:26 to 04:43 UTC on 2026-12-09). The record's push 45 landed (cd0c5f11, 04:28:48 UTC). NO
+    TYPED MESSAGE OF THE OWNER'S ARRIVED IN THIS WINDOW. SENT TO HIM, each viewed first: Create's whole form at a
+    desk, today beside rebuilt (the Create lane at b64a50b63; Trade Dynamics is rebuilt inside but shut in that
+    picture, and a picture of it open is owed to him); the two-way switch today beside rebuilt on the DM Screen, desk
+    and phone, and on the Realm's Construction scope (the shared controls lane at f245263c10, wave 8). NOT SENT: the
+    shapes seat's pictures (point 4).
+  - 2. FIVE BUILDERS SEATED, EACH PREDECESSOR READ IDLE WITH NOTHING UNPUSHED FIRST. SITE-PAGE SIGNIN 11 (from
+    81488d97af): first the chair's ruling on SIGNIN 10's question, that "Back to sign in" and "Start over" in the
+    forgot-password flow also take the full width, for the owner's own reason, consistency (his to strike); then step
+    2 with the heading by state, Tab kept inside the pop-up, step 3 (the three addresses open the pop-up over the
+    landing) and its pictures, steps 4 and 5, the recovery measure last. ONE THING THE PLAN DID NOT NAME is in its
+    prompt: after step 3, New password's success must still end at the sign-in form, which is then the pop-up, and the
+    "Sign in" links of the staying pages likewise. SITE-PAGE CREATE J (from 9107c6661): Trade Dynamics pictured open;
+    then THE CHAIR'S RULING ON CREATE I'S NOTE: THE STRIP STAYS IN VIEW WHILE ITS LIST SCROLLS, AS TODAY (CREATE I had
+    let that go as layout; a person deep in a long list keeps the search box before them, and that is what the form
+    does, not how it is drawn), measured on today's tree first; then Available Services and Institutions, a panel a
+    commit; section (f) only if its context carries. SITE-PAGE COMPENDIUM 10 (from e91b7e43ee): point 5. SITE-PAGE
+    GALLERY 7 (from 0bc277e03d) and SITE-PAGE GUIDE 7 (from 2f30affdd6): point 6; tests and STATE only.
+  - 3. THE ENGINE: ENGINE-CURE 15'S MEASURE STOPS UNIT 1, RIGHTLY, AND THE REFUSAL OF T-61 IS RE-READ. Its table
+    (three trees; another device stored a change while this page was signed out, beside a control where nothing
+    changed): off the Library no step of a page reads the stored row again after the return, and the commit's write
+    compares nothing, so nothing on those pages can know whether the row changed. The cures' base refused once WHETHER
+    OR NOT anything had changed, and after "Review again" it replaced the other device's change all the same; the tip
+    applies and replaces, nothing said; on the Library the change is refused, said, and KEPT on every tree. So unit
+    1's guarantee cannot be held without a read of the save's row at the return: A NEW CHECK, WHICH IS THE OWNER'S.
+    RULED: the blind refusal is NOT restored (it says a false thing when nothing changed and protects nothing);
+    nothing of the new check is built; the lane stands as built with the row in NOT GUARANTEED in a person's words and
+    the question written for the owner; and ONE MEASURE MORE is owed on the base: the same entry made again by hand
+    after the return, and a stale page's commit with no sign-out at all. If the base replaces the other device's
+    change there too, nothing said, then T-61's "worse than the base" was true only of the one entry the base lost,
+    and the finding is the product's standing behaviour off the Library, not this lane's. THE QUESTION GOES TO THE
+    OWNER WITH THE CHAIR'S RECOMMENDATION THAT THE CHECK BE BUILT. Unit 2's measure confirms the first reader (a later
+    sign-in event of the same account drops what the give-back's review stood on); it is being built. UNIT 4 IS A
+    BUILD BY ITS OWN MEASURE (the installed client holds the sign-out until the renewal's handler returns, so the
+    renewal reaches the store first): ruled BUILD, last, the second reader's guarantee for the banner's third state,
+    no new stored key.
+  - 4. THE SHAPES: THE BALANCE IS RIGHT AND TWO NEW OUTLINES ARE REFUSED BY THE CHAIR. GROUND SHAPES 1 pushed unit 2
+    (3a5f711a9) and its pictures (be0932f43): every staying page's paper on the window's middle to under 1.4 px, no
+    word and no control moved. Terms and Privacy (the bands alone, the page's own noise) STAND. THE OUTLINES THAT TOOK
+    A NEW SEED DO NOT: in the paper alone, First hundred's shows a long straight run to a corner near a right angle
+    with a pale lobe beside it, and the sign-in family's a milder one; the seat flagged it itself. The owner's law is
+    "no straight lines ever" and "an organic fade". RULED: THE DRAW GAINS THREE TESTS, TODAY'S OUTLINE OF EACH FAMILY
+    BEING THE LIMIT: no straighter run, no squarer corner, no fade wider in one place and crisper beside it than
+    today's; the balance loosened to 3 px to buy seeds; and A TABLE PRINTED FOR THE LAW (longest straight run,
+    tightest turn, widest and narrowest fade, the centre; today beside chosen) so that "organic" is measured and
+    nobody judges it by eye again. THE MERGE INTO THE GROUND IS HELD: the shapes' STATE carries no BUILT line until
+    the re-drawn seeds stand with their proofs. The pictures were NOT put before the owner: a look the chair refuses
+    under his own law is said to him in a sentence, not shown.
+  - 5. THE COMPENDIUM'S READER: AMEND (PAGE CHECK COMPENDIUM, 0278cd3f27; readings 1, 2 and 3 AMEND, 4 and 5 STAND; 35
+    plant runs, 30 red as they should be). RULED, in the order COMPENDIUM 10 builds them: (R1-1) RESTORE: under a
+    search every section shows exactly the rows the base shows (Institutions, the word "trade": 30 rows at the base,
+    91 at the tip, 61 of which print no such word), a standing arm pinned from the base by execution; (R1-4) no
+    arrival at a row's address shows a person less than the base showed, the base measured first; (R2-1) the phone
+    census's /compendium row back to its base's 203 and the move listed for the owner's signing, as the join did for
+    the Hall (T-53); (R1-3) a fold's spoken name and its mark are two words; (R2-2) two arms that read one rule's text
+    made to hold what the browser lays out (two plants stayed green on 164 tests); (R2-4) an arm for the hub's columns
+    at a desk, whose old pin was dropped; (R1-5) STANDS AS THE BASE'S: a jump lands at the header's edge on five
+    sections, as before, the lane's sentence corrected, named to the owner as an optional follow-up and not built;
+    (R3-1, R1-2, R1-6, R1-7) the rows for the owner that the lane had written as "none new"; (R2-3) the reader's table
+    made whole.
+  - 6. THE SECOND AMENDS READER CLOSES AMEND ON BOTH LANES (AMENDS CHECK 2, 35b2b3259b). THE GALLERY: the two arms
+    GALLERY 6 re-cast go red on the first reader's plants and stay GREEN on four of the second's. The guarantees given
+    to GALLERY 7: pressing "Filters" shows the facets to a person and they stay shown, read after every event the
+    press set off has run, shown as a person sees it; the list holds exactly one grammar head in every state it has,
+    and no file of it brings in the shared page header in any form of writing, the negative reading at least all the
+    old arm read (one hold had been lost in the re-cast). THE GUIDE: the standing guard reads two points a row and
+    stays green when a strip of a row stops taking the press; the guarantee given to GUIDE 7: it reads a press on
+    every part of each row a person can press, both widths. The hover's words are corrected, no rule changed: the
+    label now takes the hover ink with the pointer on the gap or the line where before it did not; the owner's veto
+    row is true against master. The reader's B3, B4 and B5 are TRUE.
+  - 7. THE DOORS TABLE THE OWNER WAS SENT IS NOT WHOLE (AMENDS CHECK 3's first word, AC3 AMEND, sent at once because
+    he holds the list). 121 states walked in a browser as a visitor and as a free account: all 31 rows match the tree
+    word for word and the counts add up. UNLISTED, AND REACHED WHILE THE THING IS CLOSED: a paragraph of About's "What
+    this is" on what happens once a campaign advances (every visitor, no mark); the Gallery's filter "Has patron
+    deity" (every visitor, no mark; the table counts its twin as closed); a sentence of the Guide that stands after
+    the mark ending its neighbour; three tips of the Library's campaign strip (older data only); the landing's and
+    Pricing's lines on the Realm and the Cartographer tier, each already marked and each a selling line, which the
+    table should list beside the one such row it has; and smaller ones. THE OWNER IS TOLD his list is short by these.
+    A doors builder follows the reader's close, with the census arm's reach widened to the pages the walk found.
+  - 8. THE SERVER VEIL'S READER: SIX WORDS STAND, AND FIVE FINDS BEYOND THE CURE'S TABLE (SERVER-VEIL CHECK 1,
+    03235d83d; V1, V2, V3, V4, V6 and V7 STAND on a local database, 210 served rows by four doors; V5, V9 and V10 to
+    come). V8'S FINDS, NONE CURED, THEIR PARTICULARS BY MESSAGE ONLY (rule 13): two are the lane's own class, the
+    guarantee that nothing served is made from a hidden name being not yet held on two kinds of share, and go to a
+    builder, measure first, the reader sending the particulars; one is the posture of a frozen copy taken before a
+    thing was hidden, which is HOW WIDELY A HIDDEN NAME IS MASKED and so the owner's: asked; one lies outside the lane
+    (a kind of card a maker has no way to hide, on ordinary towns alike) and is named to him; one is the reach of the
+    lane's arms.
+  - 9. SMALLER. SITE-PAGE CREATE I closed STOP at 9107c6661: "Designer mode" on the form, Trade Dynamics with the
+    strip the three panels share; the request arms equal on both tiers after each; the raw-colour budget FELL 1185 to
+    1168 (a ceiling lowered and listed); the goods' marks kept as each good's name and act; its closing pictures
+    (0d15d8dc3) taken with the window as tall as the page, so the footer stands at the page's end. SHARED CONTROLS 7:
+    the switch's face written square (f245263c10), EQUAL to Create's switch on every property at rest, hover and
+    focus; pictures d322de692a; the proof on seven pages next. SITE-PAGE SIGNIN 10 stopped at step 2 (81488d97af) with
+    unit A and step 1 built. SITE-GROUND 13 and FIGURES 15 are building. The account's usage window was read at 04:29
+    UTC; the stop line stands and is about an hour off.
+  - 10. OWED. BY THE CHAIR: the seven questions to the owner in one place (the five of T-61, and two new: the check at
+    the return, the frozen copy); a doors builder at AMENDS CHECK 3's close; a server veil builder at its reader's
+    close; readers for FIGURES 15 and ENGINE-CURE 15; the pictures as they land (SITE-GROUND 13's corrected centring,
+    the re-drawn shapes, SIGNIN 11's after step 3, CREATE J's Trade Dynamics open); AT THE STOP LINE every running
+    seat interrupted to write STATE whole and push, the last entry naming every lane's tip, and the private file sent
+    to the owner.

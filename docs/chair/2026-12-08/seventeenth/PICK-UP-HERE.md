@@ -362,6 +362,12 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | ENGINE-CURE 15 (T-61) | session_019yED1RgdUCGPobMsLfrotm, `lane/engine-cure-2026-12-06` from 6d92f453c2: the two readers' amends on the give-back (T-61 point 5), the refused finding first |
 | AMENDS CHECK 3 (T-61, reader) | session_019yED1Rrub87HCNkCbUhGUe, NEW `lane/amends-check-3-2026-12-09` from the join: the doors lane's re-aimed arm and the table the owner was sent, what it lacks first |
 | closed in T-61 | SITE-GROUND 12 (`STOP unit 1 (d)`, c791143dc: the centring built, the balance as seen not); ENGINE CHECK 7 (`CLOSE` 907e1430a: one finding refused by the chair, one amend, two rows not read) |
+| SITE-PAGE SIGNIN 11 (T-62) | session_019yED1PsKbLNt6SKW4rN2Nn, `lane/site-page-signin-2026-12-08` from 81488d97af: the two forgot-password buttons at full width, then step 2 with the heading by state, Tab kept inside, step 3 and its pictures, steps 4 and 5 |
+| SITE-PAGE CREATE J (T-62) | session_019yED1RyBNPahdPpdPWmfsP, `lane/site-page-create-2026-12-08` from 9107c6661: Trade Dynamics pictured open; the strip kept in view as today; Available Services and Institutions, a panel a commit |
+| SITE-PAGE COMPENDIUM 10 (T-62) | session_019yED1NQ8hbzDDBGZruSN1u, `lane/site-page-compendium-2026-12-08` from e91b7e43ee: the reader's amends (T-62 point 5), the search restored first |
+| SITE-PAGE GALLERY 7 (T-62) | session_019yED1SsA17tu9iJDHnm2vT, `lane/site-page-gallery-2026-12-08` from 0bc277e03d: the two arms made to hold the second reader's four plants; tests and STATE only |
+| SITE-PAGE GUIDE 7 (T-62) | session_019yED1QcHFJWH5V5Hts5xzL, `lane/site-page-guide-2026-12-08` from 2f30affdd6: the standing guard reads every part of each row; the hover's words; tests and STATE only |
+| closed in T-62 | SITE-PAGE SIGNIN 10 (`STOP <step 2>`, 81488d97af); SITE-PAGE CREATE I (`STOP`, 9107c6661); AMENDS CHECK 2 (`CLOSE` 35b2b3259b: AMEND on the Gallery and on the Guide); PAGE CHECK COMPENDIUM (0278cd3f27: AMEND) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -726,6 +732,18 @@ the owner's deploy order.
    curing; and that leaving a tab and returning could bring an old refusal back. STILL OPEN WITH HIM (five): where the
    Account page's reset mail lands; whether a reset signs out every device; the Surveyor's tab, A or B; lines left or
    centred on the short pages; the Rumors teaser's pill and mark.
+
+31. SINCE T-61 (T-62). SENT TO HIM: Create's whole form today beside rebuilt; the two-way switch today beside rebuilt
+   on the DM Screen and the Realm. TOLD TO HIM: two of three re-drawn paper outlines were refused by the chair under
+   his law of no straight lines and are being drawn again; the list of sentences that speak of closed things is short
+   by what a reader found (About's paragraph on an advancing campaign, the Gallery's "Has patron deity" filter, a
+   sentence of the Guide, and lines already marked on the landing and Pricing); the engine reader's two findings in
+   his terms. HIS TO STRIKE: "Back to sign in" and "Start over" at full width. ASKED, NOW SEVEN: where the Account
+   page's reset mail lands; whether a reset signs the account out everywhere; the Surveyor's tab on a phone, A or B;
+   lines left or centred on the short pages; the Rumors teaser's two marks; NEW: whether a page other than the Library
+   checks, when he signs back in, that another device has not changed the town, and refuses with words instead of
+   saving over it (the chair recommends yes); NEW: whether a thing hidden after a share's frozen copy was taken is
+   masked in that copy too (the chair recommends yes).
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
