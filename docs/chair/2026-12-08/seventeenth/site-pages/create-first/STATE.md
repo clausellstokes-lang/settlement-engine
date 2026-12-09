@@ -1,3 +1,69 @@
+SITE-PAGE CREATE FIRST 4: IN PROGRESS (seat 4; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`)
+
+## SITE-PAGE CREATE FIRST 4
+
+`git rev-parse HEAD` at the start: 04ac31df2b2264f2a3bfc1283d60c235b88f5976 (the lane's tip; the container's checkout stood at
+8954094bc and was fast-forwarded to it, nothing local lost: the worktree was clean).
+
+THE OWNER'S WORD (2026-12-09 about 00:01 UTC): "It seems that the create page didn't really change that much. What about
+the background, removing the boxes etc?" THE CHAIR'S RULING, under his veto on the pictures: CREATE'S FIRST SCREEN TAKES
+THE PAPER GROUND, LIKE THE BASIC FORM, AND ITS BOXES GO. This REPLACES the chair's 22:24 ruling "the first screen is listed
+nowhere on the ground" (the paragraphs above that say so are seat 3's record, kept; they no longer hold).
+
+### UNIT (1), MEASURE FIRST (2026-12-09, before any change to the product)
+
+THE OTHER LANE'S LISTING (`lane/site-page-create-2026-12-08` at 9ab494b9d7): `WASH_NAMES` reads
+`Object.freeze(['terms', 'privacy', 'first-hundred', 'about', 'roadmap', 'guide', 'create'])`; its `generate` row is
+`generate: Object.freeze({ pages: Object.freeze({ basic: ..., advanced: ... }) }),` after `'about-guide'`. This lane writes
+the same `WASH_NAMES` line, byte for byte, and its own row in the same form with `first` as its one page.
+THE GENERATOR'S BYTES: `node scripts/generate-wash-outlines.mjs` on this tree with `create` added writes
+`src/styles/wash/wash-create.css` (seed 42542, sides 211/202, head 115, foot 206); sha256
+cbc51e029b654aca82b6c99aaa8aa7edc5c596828a64f41140fefe479ea0143b; the other lane's file (`git show
+origin/lane/site-page-create-2026-12-08:src/styles/wash/wash-create.css | sha256sum`):
+cbc51e029b654aca82b6c99aaa8aa7edc5c596828a64f41140fefe479ea0143b. EQUAL: the file is taken as the generator writes it.
+`--check`: "OK: 7 outline(s) are the generator's own (terms, privacy, first-hundred, about, roadmap, guide, create)".
+
+WHAT `bare` CHANGES (`src/components/HomeHero.jsx` lines 306 to 313, the hero's `<section>` only): `maxWidth` LANDING_MAX
+(720) to none, `margin` 20 px auto 24 px to 0, `padding` 24 px 20 px to 0, `background` the cream gradient
+(#FBF5E6 to #F4EAD0) to transparent, `border` 1 px BORDER to none. Nothing else in the file reads it: the double rule,
+the gauge (its gold top rule), the seal at the foot and every word are the same with it or without it. The hero has
+no shadow. The member's first screen ALREADY renders the hero `bare` inside WizardEmptyState's merged plate (the
+gradient, the border and 24/20 px padding are that plate's); a visitor's hero is the hero's own plate. In the 720 px
+column WizardEmptyState gives the hero, `maxWidth: none` moves nothing: `bare` takes off 44 px of margin, 48 px of
+padding, 2 px of border and the fill.
+
+WHAT THE LISTING ALONE MOVES (the row and the outline on the starting tip, nothing else), BY NAME, beside the start
+(`viewGrounds`, `viewPages`, `pageBackgrounds`, `siteGrammarSheet`, `createFirstScreen.guards`,
+`phoneChromeFloor.census`, `viewPageGround`, `washWrapper`, `washOutlines`): start 427 passed 1 failed 2 skipped (430);
+listing 427 passed 2 failed 2 skipped (431). THE ARMS THAT MOVED:
+(i) `viewGrounds`: "a view that is not listed keeps today's ground > generate resolves exactly as on the base, with
+today's ground" LEAVES the table (its loop skips a listed view: green before, absent after). THE PROMPT NAMED
+`generate:null`: that row is NOT the first screen. Its resolver call is `{ view: 'generate', wizardMode: null,
+settlement: {} }` (the helper `resolve` hands a settlement when the mode is `null`), so `viewPage` names it `settlement`,
+the wait; it stays green and today's under the listing. The first screen is the bare `generate` row (no mode, no
+settlement): that is the row that leaves. `generate:basic`, `generate:advanced`, `generate:custom` and `generate:null`
+stay, green, untouched. The arm under "a listed view stands on the wash" for `first` is to be ADDED (the loop skips
+an entry listed by its pages; `viewPages.test.js` gains "generate: each named page is one viewPage names, on a known
+wash and width, with today's painting", green).
+(ii) `createFirstScreen.guards` arm 6 "the product's own table lists no `first`" goes RED: it is the chair's 22:24
+ruling held as a test, which the owner's ruling replaces; re-cast with arm 4 (below).
+(iii) `washOutlines` gains its arm for `wash-create.css` (green). The one red of the start
+(`phoneChromeFloor.census`, "each surface matches its registry row ...") is red under the listing with every row of
+its message identical (diffed: /create "floored 624 -> 622", "ruled 5 -> 4"; the other 19 rows the join's).
+No other arm of these nine files moved. THE GUARDS' ARM 5 (the note "stands on the house paper", `CARD` inline) does
+not move under the listing alone; it is contradicted by the ruling's form (d) (the note "with no surface of its own")
+and is re-cast with arm 4.
+
+THE PROOF TOOL ON THE LISTING ALONE (`rebuild-guard/tools/proofPages.mjs`, the starting tip 04ac31df2 beside the same
+tree with the row, the outline and nothing else; 150 page-widths): 129 equal to the pixel with their text equal; 21
+differ: the 20 that draw Create's first screen (create, create-anon-cap, create-member, create-member-back, auth-modal,
+account-menu, palette, feedback, surveyor, not-found, each at 1440 and 390), every one with its printed text equal and
+its words equal (167, 256, 168, 196), each 98 px shorter at 1440 and 214 to 247 px shorter at 390 (main's padding leaves
+under the wash; e.g. a visitor 1566 to 1468 and 2889 to 2654); and gallery-hub-tier@1440, 4,440 px and one line ("↓")
+with the title read at another moment ("Town Settlements" to "Gallery"): RE-TAKEN on both trees alone, 0 px, text
+equal (a moment of the take, not the change). Create's forms (create-basic, create-advanced, create-made) 0 px at both
+widths: the listing washes `first` alone.
+
 SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be
 
 # SITE-PAGE CREATE FIRST: STATE (seat 3 started at `git rev-parse HEAD` = bed672b49b353655b52518e0a5f733f0b469b863; seat 2 started at 8954094bcf; base `be48e037e3faa304a1d468331358c342d1ddeec4`)
