@@ -1085,3 +1085,21 @@ the request arms equal after (b) and after (d). This seat's context would not ca
 988 lines holding 874 of the census's acts), so it stops at the section's boundary.
 
 SITE-PAGE CREATE H BUILT 2417030d4 (sections b to d)
+
+### THE CHAIR'S ADDED UNIT (sent 2026-12-09 03:09 UTC; read by H at 03:29, after its close): NOT BUILT, LEFT WHOLE
+By the owner's word ("Do it", to the chair's offer): the first screen's two mode buttons are folded into one named
+"Designer mode" (another lane builds that); this lane carries the name onto the form. Build it at a section's
+boundary, in its own commit, BEFORE section (e). In `src/components/generate/ChangeModeBar.jsx`, both forms:
+(1) between the "Create" crumb and the two modes, the visible words "Designer mode": plain text of the grammar, not a
+control; (2) the group of the two modes is named by those words (aria-labelledby the visible text): "Designer mode"
+where it is "Generation mode" today; (3) the crumb keeps its visible word "Create" and its act (onChangeMode(null));
+its accessible name "Create, change mode" becomes "Back to Create". NOTHING ELSE: the two modes keep their names,
+pressed state, order and acts; the request is equal.
+Arm red first (the words visible, the group's name, the crumb's name), a plant. Every test pinning "Generation mode" or
+"Create, change mode" (`tests/components/createFormFrame.test.jsx` near line 57, and any other: a search) is
+re-aimed and goes in the reader's table with its guarantee before and after. The census rows that move are EXACTLY
+those two names (the owner's one exception tonight), listed old beside new; a third row that moves is a STOP.
+FOR THE OWNER: the three wordings old beside new (his veto): visible text (none) > "Designer mode"; the group's name
+"Generation mode" > "Designer mode"; the crumb's name "Create, change mode" > "Back to Create". Pictures of the form's
+top at 1440 AND at 390 with the new words, pushed with the next pictures (`tools/shootAdvanced.mjs` takes 1440 only:
+widen its width list, or a sibling tool, for 390 and Basic).
