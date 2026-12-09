@@ -1,4 +1,4 @@
-SITE-PAGE CREATE-FIRST (seat 5 at work): units 1 and 2 pushed; seat 4's line was: SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
+SITE-PAGE CREATE-FIRST (seat 5 at work): units 1 to 3 pushed; seat 4's line was: SITE-PAGE CREATE-FIRST STOP (the 01:06 ruling (1), then R2), seat 4 at its context line; units (1) 5ff96fafd, (2) 512aa6eca, (3) pictures bd8fd9bd8 pushed; seat 3 closed `SITE-PAGE CREATE-FIRST BUILT 12974fd508f7c275712ccd6e2b914f9b8de862be`
 
 ## SITE-PAGE CREATE FIRST 5
 
@@ -68,6 +68,26 @@ edit/EditModeShell, generate/FoundingWorlds, generate/FoundingWorldsCards, home/
 read by a probe written into a scratch copy and taken out). Tests that read the walker's file: three name it in prose
 (refusalNotice, invitationOnlyTiers.census, refusalDoesNotTravel), and `scripts/mutation-coverage-manifest.json` keeps a
 rationale row with no count: none moves. eslint: 0 errors, 0 warnings.
+
+### UNIT 3, R1: THE SHELL'S "Scroll to bottom" ON THIS SCREEN, RE-TAKEN AT THIS TIP (nothing built)
+
+THE SHELL'S RULE (`src/App.jsx`, the scroll effect and the button stack): the button shows while more than 400 px of
+page lies below the window (`innerHeight + scrollY < scrollHeight - 400`), read on every scroll and resize, and never
+on a phone (`!isMobile`, under 640 px). THE TAKE: `create-first/tools/pictures.mjs --heights` (it now also reads the
+button at the top of the page after one scroll event, before the footer is laid in place; pushed in 644655055), "Today"
+the join 4945e44954 (the pictures' Today) beside "On paper" this tip's product (the content of 512aa6eca; units 1 and 2
+touched tests alone), both built by `proofPages.mjs build`, 1440 by 900 and 390 by 844. The heights equal seat 4's
+table to the pixel.
+
+| State | 1440, today | 1440, on paper | 390, today | 390, on paper |
+|---|---|---|---|---|
+| a visitor | hidden (1188 px page, 288 below the window) | SHOWS (1552, 652 below) | hidden (the shell's phone rule) | hidden (the same) |
+| a member | hidden (1223, 323) | SHOWS (1655, 755) | hidden | hidden |
+| the note of an interrupted save | hidden (1244, 344) | SHOWS (1710, 810) | hidden | hidden |
+| at the day's cap | SHOWS (1548, 648) | SHOWS (1903, 1003) | hidden | hidden |
+
+The reader seat's "nine states" were the proof tool's pages that draw this screen; on the four states of this table
+the button newly shows at 1440 on three (a visitor, a member, the note) and already showed at the cap.
 
 ## SITE-PAGE CREATE FIRST 4
 
@@ -770,6 +790,20 @@ THE FIGURES THAT MOVED, OLD BESIDE NEW:
 | At the cap, 1440 / 390 | 1548 / 2945 px | 1926 / 3504 px | the proof tool |
 | Words on the screen, a visitor / at the cap / a member | 169 / 258 / 168 | 167 / 256 / 168 | the proof tool (the two ruled cuts) |
 | The default print at 390, PDF pages | 2 | 3 | `site-ground/tools/printMeasure.mjs` (no print rule added); at 1440 2 and 2 |
+
+THE SHELL'S "Scroll to bottom" ARROW (seat 5, the chair's R1; taken at this lane's tip, nothing built): at 1440 it
+now shows at the top of Create's first screen for a visitor, a member and the note of an interrupted save (today
+hidden on all three) and, as today, at the day's cap; at 390 it shows on none, today or on paper (the shell never shows
+it on a phone). Why the screen is taller than today's: the content itself ends only 67 px lower (the foot of the
+sample towns at 1118 px against 1051, a visitor at 1440); the rest is the paper's own foot, the room every washed page
+keeps under its paper before the painting shows again (the outline's foot, the band of painting above the footer and
+the sheet's own bottom margin, about 300 px together). That room is the wash's, the same on every washed page; lowering
+it is the ground's lane, not this page's.
+
+| Where | Today | Rebuilt |
+|---|---|---|
+| The shell's "Scroll to bottom" arrow at 1440, a visitor / a member / the note / at the cap | hidden / hidden / hidden / shows | shows / shows / shows / shows |
+| The same at 390 | hidden on all four | hidden on all four |
 
 THE LANDING still mounts the old strip (`FoundingWorlds.jsx`, its markup unchanged) and is equal to the pixel at 1440
 and at 390. Every page that is not Create's first screen is equal to the pixel (130 of 150 page-widths).
