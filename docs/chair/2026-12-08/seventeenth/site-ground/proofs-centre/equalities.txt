@@ -1,0 +1,22 @@
+trail declared (scratch): sign-in family 47px, first-hundred 16px; served build dist-trail. seen = paperCentre.mjs (alpha >= 0.5, one x: the shape's centre line); nominal = the dissolve's middle line (box top + dt/2, box foot - db/2)
+1440x900  /signin            lines-mid  +36.0 | nominal: above   24.7 below -142.7 roomA   66.5 roomB  162.0 | seen: above   17.2 below  -93.0 roomA   74.0 roomB  112.3 | sgH 1093 mainH 1093
+1440x900  /register          lines-mid  -72.0 | nominal: above   24.7 below   73.3 roomA   66.5 roomB  162.0 | seen: above   17.2 below   89.0 roomA   74.0 roomB  146.3 | sgH 877 mainH 877
+1440x900  /reset-password    lines-mid  -39.1 | nominal: above  108.3 below  108.3 roomA   66.5 roomB  144.7 | seen: above  103.2 below   66.0 roomA   71.6 roomB  187.0 | sgH 776 mainH 859
+1440x900  /set-new-password  lines-mid  -12.6 | nominal: above  162.3 below  162.3 roomA   66.5 roomB   91.7 | seen: above  157.2 below  109.0 roomA   71.6 roomB  145.0 | sgH 722 mainH 859
+1440x900  /verify-email      lines-mid   +0.0 | nominal: above  241.4 below  241.4 roomA   66.5 roomB   66.5 | seen: above  237.2 below  174.0 roomA   70.7 roomB  133.9 | sgH 697 mainH 859
+1440x900  /confirm-email     lines-mid   +0.0 | nominal: above  241.4 below  241.4 roomA   66.5 roomB   66.5 | seen: above  237.2 below  174.0 roomA   70.7 roomB  133.9 | sgH 697 mainH 859
+1440x900  /first-hundred     lines-mid  +17.8 | nominal: above   14.7 below  -84.4 roomA  103.5 roomB  167.0 | seen: above   18.2 below -131.0 roomA  100.0 roomB  213.6 | sgH 1024 mainH 1024
+1440x1400 /signin            lines-mid   -0.0 | nominal: above  238.7 below  238.8 roomA   66.5 roomB   66.5 | seen: above  231.2 below  282.0 roomA   74.0 roomB   23.3 | sgH 1197 mainH 1359
+1440x1400 /register          lines-mid   -0.0 | nominal: above  346.7 below  346.8 roomA   66.5 roomB   66.5 | seen: above  339.2 below  314.0 roomA   74.0 roomB   99.3 | sgH 1197 mainH 1359
+1440x1400 /reset-password    lines-mid   +0.0 | nominal: above  397.4 below  397.4 roomA   66.5 roomB   66.5 | seen: above  392.2 below  346.0 roomA   71.7 roomB  117.9 | sgH 1197 mainH 1359
+1440x1400 /set-new-password  lines-mid   -0.5 | nominal: above  424.4 below  424.4 roomA   66.5 roomB   67.5 | seen: above  419.2 below  367.0 roomA   71.7 roomB  124.9 | sgH 1197 mainH 1359
+1440x1400 /verify-email      lines-mid   +0.0 | nominal: above  491.4 below  491.4 roomA   66.5 roomB   66.5 | seen: above  487.2 below  424.0 roomA   70.7 roomB  133.9 | sgH 1197 mainH 1359
+1440x1400 /confirm-email     lines-mid   +0.0 | nominal: above  491.4 below  491.4 roomA   66.5 roomB   66.5 | seen: above  487.2 below  424.0 roomA   70.7 roomB  133.9 | sgH 1197 mainH 1359
+1440x1400 /first-hundred     lines-mid   +0.0 | nominal: above  246.9 below  246.9 roomA  103.5 roomB  103.5 | seen: above  251.2 below  189.0 roomA   99.2 roomB  161.4 | sgH 1230 mainH 1359
+800x900   /signin            lines-mid -106.4 | nominal: above   24.7 below  142.0 roomA   66.5 roomB  162.0 | seen: above   19.2 below  194.7 roomA   72.0 roomB  109.3 | sgH 1093 mainH 1093
+800x900   /register          lines-mid -106.4 | nominal: above   24.7 below  142.0 roomA   66.5 roomB  162.0 | seen: above   20.2 below  159.7 roomA   71.0 roomB  144.3 | sgH 877 mainH 877
+800x900   /reset-password    lines-mid  -64.6 | nominal: above  108.3 below  142.0 roomA   66.5 roomB  162.0 | seen: above  104.2 below  107.0 roomA   70.6 roomB  197.0 | sgH 776 mainH 859
+800x900   /set-new-password  lines-mid  -38.1 | nominal: above  162.3 below  162.3 roomA   66.5 roomB  142.7 | seen: above  158.2 below  109.0 roomA   70.6 roomB  196.0 | sgH 722 mainH 859
+800x900   /verify-email      lines-mid   +0.0 | nominal: above  266.9 below  266.9 roomA   66.5 roomB   66.5 | seen: above  262.2 below  200.0 roomA   71.2 roomB  133.4 | sgH 646 mainH 859
+800x900   /confirm-email     lines-mid   +0.0 | nominal: above  266.9 below  266.9 roomA   66.5 roomB   66.5 | seen: above  262.2 below  200.0 roomA   71.2 roomB  133.4 | sgH 646 mainH 859
+800x900   /first-hundred     lines-mid  -89.9 | nominal: above   14.7 below  131.0 roomA  103.5 roomB  167.0 | seen: above   17.2 below   83.4 roomA  101.0 roomB  214.6 | sgH 1024 mainH 1024

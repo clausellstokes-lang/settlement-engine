@@ -1,0 +1,53 @@
+1440x900 /terms washed=true/true boxes=68 moved=0 fixed=0 shell=0 main=equal footer=equal 3980.9 doc=equal 4102 paper=FILLS
+1440x900 /refunds washed=true/true boxes=68 moved=0 fixed=0 shell=0 main=equal footer=equal 3980.9 doc=equal 4102 paper=FILLS
+1440x900 /privacy washed=true/true boxes=50 moved=0 fixed=0 shell=0 main=equal footer=equal 4140.4 doc=equal 4261 paper=FILLS
+1440x900 /first-hundred washed=true/true boxes=19 moved=0 fixed=0 shell=0 main=equal footer=equal 1064.4 doc=equal 1185 paper=FILLS
+1440x900 /about/what-this-is washed=true/true boxes=170 moved=0 fixed=0 shell=0 main=equal footer=equal 5828.1 doc=equal 5949 paper=FILLS
+1440x900 /about/guide washed=true/true boxes=415 moved=0 fixed=0 shell=0 main=equal footer=equal 11068.9 doc=equal 11190 paper=FILLS
+1440x900 /roadmap washed=true/true boxes=53 moved=0 fixed=0 shell=0 main=equal footer=equal 1968.9 doc=equal 2090 paper=FILLS
+1440x900 /signin washed=true/true boxes=37 moved=0 fixed=0 shell=0 main=equal footer=equal 1133.7 doc=equal 1255 paper=FILLS
+1440x900 /register washed=true/true boxes=30 moved=0 fixed=0 shell=0 main=equal footer=equal 917.7 doc=equal 1039 paper=FILLS
+1440x900 /reset-password washed=true/true boxes=16 moved=16 0:div.sg 0,40.8,1440,775.6 -> 0,124.4,1440,775.6 ; 1:div.sg-sheet 434,131,572,445.4 -> 434,214.6,572,445.4 ; 2:div.sg-head 490,131,460,102.4 -> 490,214.6,460,102.4 fixed=0 shell=0 main=equal footer=equal 900 doc=equal 1021 paper=OTHER 179,0,1082,772.4 -> 179,83.6,1082,838.7
+1440x900 /set-new-password washed=true/true boxes=22 moved=22 0:div.sg 0,40.8,1440,721.6 -> 0,155.6,1440,744.4 ; 1:div.sg-sheet 434,131,572,391.4 -> 434,257.2,572,391.4 ; 2:div.sg-head 490,131,460,129.4 -> 490,257.2,460,129.4 fixed=0 shell=0 main=equal footer=equal 900 doc=equal 1021 paper=OTHER 179,0,1082,718.4 -> 179,126.2,1082,796.1
+1440x900 /verify-email washed=true/true boxes=11 moved=11 0:div.sg 0,40.8,1440,587.6 -> 0,155.6,1440,744.4 ; 1:div.sg-sheet 434,131,572,257.4 -> 434,324.2,572,257.4 ; 2:div.sg-head 490,131,460,67.4 -> 490,324.2,460,67.4 fixed=0 shell=0 main=equal footer=equal 900 doc=equal 1021 paper=OTHER 179,0,1082,584.4 -> 179,193.2,1082,729.1
+1440x900 /confirm-email washed=true/true boxes=11 moved=11 0:div.sg 0,40.8,1440,587.6 -> 0,155.6,1440,744.4 ; 1:div.sg-sheet 434,131,572,257.4 -> 434,324.2,572,257.4 ; 2:div.sg-head 490,131,460,67.4 -> 490,324.2,460,67.4 fixed=0 shell=0 main=equal footer=equal 900 doc=equal 1021 paper=OTHER 179,0,1082,584.4 -> 179,193.2,1082,729.1
+800x900 /terms washed=true/true boxes=68 moved=0 fixed=0 shell=0 main=equal footer=equal 3980.9 doc=equal 4147 paper=FILLS
+800x900 /refunds washed=true/true boxes=68 moved=0 fixed=0 shell=0 main=equal footer=equal 3980.9 doc=equal 4147 paper=FILLS
+800x900 /privacy washed=true/true boxes=50 moved=0 fixed=0 shell=0 main=equal footer=equal 4140.4 doc=equal 4306 paper=FILLS
+800x900 /first-hundred washed=true/true boxes=19 moved=0 fixed=0 shell=0 main=equal footer=equal 1064.4 doc=equal 1230 paper=FILLS
+800x900 /about/what-this-is washed=true/true boxes=170 moved=0 fixed=0 shell=0 main=equal footer=equal 5824.3 doc=equal 5990 paper=FILLS
+800x900 /about/guide washed=true/true boxes=415 moved=0 fixed=0 shell=0 main=equal footer=equal 11068.9 doc=equal 11235 paper=FILLS
+800x900 /roadmap washed=true/true boxes=53 moved=0 fixed=0 shell=0 main=equal footer=equal 1968.9 doc=equal 2135 paper=FILLS
+800x900 /signin washed=true/true boxes=37 moved=0 fixed=0 shell=0 main=equal footer=equal 1133.7 doc=equal 1300 paper=FILLS
+800x900 /register washed=true/true boxes=30 moved=0 fixed=0 shell=0 main=equal footer=equal 917.7 doc=equal 1084 paper=FILLS
+800x900 /reset-password washed=true/true boxes=16 moved=16 0:div.sg 0,40.8,800,775.6 -> 0,124.4,800,775.6 ; 1:div.sg-sheet 114,131,572,445.4 -> 114,214.6,572,445.4 ; 2:div.sg-head 170,131,460,102.4 -> 170,214.6,460,102.4 fixed=0 shell=0 main=equal footer=equal 900 doc=equal 1066 paper=OTHER -141,0,1082,772.4 -> -141,83.6,1082,856
+800x900 /set-new-password washed=true/true boxes=22 moved=22 0:div.sg 0,40.8,800,721.6 -> 0,178.4,800,721.6 ; 1:div.sg-sheet 114,131,572,391.4 -> 114,268.6,572,391.4 ; 2:div.sg-head 170,131,460,129.4 -> 170,268.6,460,129.4 fixed=0 shell=0 main=equal footer=equal 900 doc=equal 1066 paper=OTHER -141,0,1082,718.4 -> -141,137.6,1082,835.7
+800x900 /verify-email washed=true/true boxes=11 moved=11 0:div.sg 0,40.8,800,587.6 -> 0,206.6,800,693.4 ; 1:div.sg-sheet 114,131,572,257.4 -> 114,349.7,572,257.4 ; 2:div.sg-head 170,131,460,67.4 -> 170,349.7,460,67.4 fixed=0 shell=0 main=equal footer=equal 900 doc=equal 1066 paper=OTHER -141,0,1082,584.4 -> -141,218.7,1082,754.6
+800x900 /confirm-email washed=true/true boxes=11 moved=11 0:div.sg 0,40.8,800,587.6 -> 0,206.6,800,693.4 ; 1:div.sg-sheet 114,131,572,257.4 -> 114,349.7,572,257.4 ; 2:div.sg-head 170,131,460,67.4 -> 170,349.7,460,67.4 fixed=0 shell=0 main=equal footer=equal 900 doc=equal 1066 paper=OTHER -141,0,1082,584.4 -> -141,218.7,1082,754.6
+1440x1400 /terms washed=true/true boxes=68 moved=0 fixed=0 shell=0 main=equal footer=equal 3980.9 doc=equal 4102 paper=FILLS
+1440x1400 /refunds washed=true/true boxes=68 moved=0 fixed=0 shell=0 main=equal footer=equal 3980.9 doc=equal 4102 paper=FILLS
+1440x1400 /privacy washed=true/true boxes=50 moved=0 fixed=0 shell=0 main=equal footer=equal 4140.4 doc=equal 4261 paper=FILLS
+1440x1400 /first-hundred washed=true/true boxes=19 moved=18 0:div.sg 0,40.8,1440,1023.6 -> 0,153.6,1440,1246.4 ; 1:div.sg-sheet 387,111,666,735.4 -> 387,335.2,666,735.4 ; 2:div.sg-head 443,159,552,129.4 -> 443,383.2,552,129.4 fixed=0 shell=0 main=equal footer=equal 1400 doc=equal 1521 paper=OTHER 189,0,1056,1020.4 -> 189,224.2,1056,1197.1
+1440x1400 /about/what-this-is washed=true/true boxes=170 moved=0 fixed=0 shell=0 main=equal footer=equal 5828.1 doc=equal 5949 paper=FILLS
+1440x1400 /about/guide washed=true/true boxes=415 moved=0 fixed=0 shell=0 main=equal footer=equal 11068.9 doc=equal 11190 paper=FILLS
+1440x1400 /roadmap washed=true/true boxes=53 moved=0 fixed=0 shell=0 main=equal footer=equal 1968.9 doc=equal 2090 paper=FILLS
+1440x1400 /signin washed=true/true boxes=37 moved=37 0:div.sg 0,40.8,1440,1092.9 -> 0,155.6,1440,1244.4 ; 1:div.sg-sheet 434,131,572,762.7 -> 434,321.5,572,762.7 ; 2:div.sg-head 490,131,460,67.4 -> 490,321.5,460,67.4 fixed=0 shell=0 main=equal footer=equal 1400 doc=equal 1521 paper=OTHER 179,0,1082,1089.7 -> 179,190.5,1082,1231.7
+1440x1400 /register washed=true/true boxes=30 moved=30 0:div.sg 0,40.8,1440,876.9 -> 0,155.6,1440,1244.4 ; 1:div.sg-sheet 434,131,572,546.7 -> 434,429.5,572,546.7 ; 2:div.sg-head 490,131,460,67.4 -> 490,429.5,460,67.4 fixed=0 shell=0 main=equal footer=equal 1400 doc=equal 1521 paper=OTHER 179,0,1082,873.7 -> 179,298.5,1082,1123.7
+1440x1400 /reset-password washed=true/true boxes=16 moved=16 0:div.sg 0,40.8,1440,775.6 -> 0,155.6,1440,1244.4 ; 1:div.sg-sheet 434,131,572,445.4 -> 434,480.2,572,445.4 ; 2:div.sg-head 490,131,460,102.4 -> 490,480.2,460,102.4 fixed=0 shell=0 main=equal footer=equal 1400 doc=equal 1521 paper=OTHER 179,0,1082,772.4 -> 179,349.2,1082,1073.1
+1440x1400 /set-new-password washed=true/true boxes=22 moved=22 0:div.sg 0,40.8,1440,721.6 -> 0,155.6,1440,1244.4 ; 1:div.sg-sheet 434,131,572,391.4 -> 434,507.2,572,391.4 ; 2:div.sg-head 490,131,460,129.4 -> 490,507.2,460,129.4 fixed=0 shell=0 main=equal footer=equal 1400 doc=equal 1521 paper=OTHER 179,0,1082,718.4 -> 179,376.2,1082,1046.1
+1440x1400 /verify-email washed=true/true boxes=11 moved=11 0:div.sg 0,40.8,1440,587.6 -> 0,155.6,1440,1244.4 ; 1:div.sg-sheet 434,131,572,257.4 -> 434,574.2,572,257.4 ; 2:div.sg-head 490,131,460,67.4 -> 490,574.2,460,67.4 fixed=0 shell=0 main=equal footer=equal 1400 doc=equal 1521 paper=OTHER 179,0,1082,584.4 -> 179,443.2,1082,979.1
+1440x1400 /confirm-email washed=true/true boxes=11 moved=11 0:div.sg 0,40.8,1440,587.6 -> 0,155.6,1440,1244.4 ; 1:div.sg-sheet 434,131,572,257.4 -> 434,574.2,572,257.4 ; 2:div.sg-head 490,131,460,67.4 -> 490,574.2,460,67.4 fixed=0 shell=0 main=equal footer=equal 1400 doc=equal 1521 paper=OTHER 179,0,1082,584.4 -> 179,443.2,1082,979.1
+390x844 /terms washed=true/true boxes=68 moved=0 fixed=0 shell=0 main=equal footer=equal 5178 doc=equal 5459 paper=FILLS
+390x844 /refunds washed=true/true boxes=68 moved=0 fixed=0 shell=0 main=equal footer=equal 5178 doc=equal 5459 paper=FILLS
+390x844 /privacy washed=true/true boxes=50 moved=0 fixed=0 shell=0 main=equal footer=equal 5505 doc=equal 5786 paper=FILLS
+390x844 /first-hundred washed=true/true boxes=19 moved=0 fixed=0 shell=0 main=equal footer=equal 1088 doc=equal 1369 paper=FILLS
+390x844 /about/what-this-is washed=true/true boxes=170 moved=0 fixed=0 shell=0 main=equal footer=equal 7527.2 doc=equal 7808 paper=FILLS
+390x844 /about/guide washed=true/true boxes=415 moved=0 fixed=0 shell=0 main=equal footer=equal 14566.7 doc=equal 14848 paper=FILLS
+390x844 /roadmap washed=true/true boxes=53 moved=0 fixed=0 shell=0 main=equal footer=equal 2333 doc=equal 2614 paper=FILLS
+390x844 /signin washed=true/true boxes=37 moved=0 fixed=0 shell=0 main=equal footer=equal 1089.3 doc=equal 1370 paper=FILLS
+390x844 /register washed=true/true boxes=30 moved=0 fixed=0 shell=0 main=equal footer=equal 876.3 doc=equal 1157 paper=FILLS
+390x844 /reset-password washed=true/true boxes=16 moved=0 fixed=0 shell=0 main=equal footer=equal 844 doc=equal 1125 paper=FILLS
+390x844 /set-new-password washed=true/true boxes=22 moved=0 fixed=0 shell=0 main=equal footer=equal 844 doc=equal 1125 paper=FILLS
+390x844 /verify-email washed=true/true boxes=11 moved=0 fixed=0 shell=0 main=equal footer=equal 844 doc=equal 1125 paper=FILLS
+390x844 /confirm-email washed=true/true boxes=11 moved=0 fixed=0 shell=0 main=equal footer=equal 844 doc=equal 1125 paper=FILLS
+52 rows; 15 with anything moved but a short page's paper foot

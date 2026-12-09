@@ -1798,3 +1798,84 @@ RESUME PLAN (the successor's order):
 HOW THIS SEAT RAN THINGS: `npm ci`; the scratch worktree `mb` under the scratchpad (this tree with the sign-in tip
 merged, never committed), node_modules linked; `npm run build -- --mode e2e --outDir <dir>` (the postbuild prerender
 fails on `./dist`, the vite build is whole); served by `npx vite preview --outDir ../dist-base --port 4191 --strictPort`.
+
+## SITE-GROUND 12
+
+`git rev-parse HEAD` at the seat's start: e40a830aea355d262431dead70934598bd4df5b7 (the container stood at 91ebd67cf,
+clean, fast-forwarded to the lane's tip). The lane's one writer from 2026-12-09 03:51 UTC.
+
+### UNIT 1: THE RULING BUILT (candidate E, the trailing-room hook, the paper on the sheet)
+
+THE MECHANISM (`src/styles/siteWash.css` 2c, inside `@supports (anchor-name: ...)` and `min-width: 640px`):
+`main` `align-content: end`; `.sg` `min-height: floor - K - var(--wash-trail, 0px)` and `align-content: center`, where
+floor = `100vh - --sf-header-h + --sf-footer-inset` (main's floor at a desk is 100vh less the header, read 859.2 at
+1440x900; the pinned footer's band, 51 px at 1024 and wider and 0px below, is the part of main under the footer) and K
+= db + fband + space-9 - band - dt - space-8 (the token asymmetry). THE HOOK: `--wash-trail` on the sheet's root
+`.sg`, default 0. THE PAPER: `.sg > .sg-sheet` is anchor `--wash-sheet`; the head `top: anchor(--wash-sheet top) - dt`
+(today's head on a long page by construction: every washed .sg has exactly one child, the sheet, margin 0, read on
+all 13 pages); the foot `bottom: max(today's foot, floor - anchor(--wash-sheet top) - (dt + db) / 2)`: on a short page
+the head mirrored about the room's middle on the dissolve's middle line; on a long page today's foot wins (the mirror
+is 34 to 60 px the smaller inset there, worked for every outline's dt/db); continuous between.
+A BROWSER WITHOUT ANCHOR POSITIONING (Firefox before its anchor release, Safari before 26, Chrome before 125) reads
+none of 2c and shows today's page exactly. No browser has anchors without `align-content` on a block.
+`.sg` READ AS A FORMATTING CONTEXT: 0 floats under any washed `.sg` (13 pages, 1440 and 800); its head and foot padding
+are never 0 at a desk (80.2 / 235 and like), so no child's margin passed through its edges before: nothing changes.
+
+BOXES ON THE BUILT TREE (`proofs-centre/boxes.txt`, builtBoxes base 4191 = e40a830 + sign-in cb286882e merged, tip
+4192 = the same with 2c, NO trail declared, 13 pages x 4 views): EVERY LONG ROW 0 boxes moved and the paper FILLS
+(equal): all 7 reading pages at 1440x900, 800x900, 1440x1400 but First hundred at 1440x1400; Sign in and Register at
+1440x900 and 800x900; ALL 13 at 390x844 (0 moved, equal). MOVED (short or band, by design): 1440x900 and 800x900 Reset
+(16 boxes), New password (22), Verify and Confirmed (11); 1440x1400 First hundred (18), Sign in (37), Register (30),
+Reset, New password, Verify, Confirmed. Footer and document equal on every row. The tool exits 1 because short rows move.
+Tests by name: `tests/design/siteGrammarSheet.test.js`, `tests/build/washOutlines.test.js`: exit 0.
+
+THE EQUALITIES, trail declared in the scratch merge only (47 px on the sign-in family, 16 on First hundred;
+`proofs-centre/equalities.txt`, tools `paperCentre.mjs` and `paperNominal.cjs`):
+| rows | lines against the room's middle | on the dissolve's middle line | AS SEEN (alpha >= 0.5, one x) |
+| --- | --- | --- | --- |
+| SHORT: Verify, Confirmed at 1440x900, 800x900, 1440x1400; Sign in, Register, Reset, New password, First hundred at 1440x1400 | 0.0 to 0.5 px | both equalities to 1 px (New password's room 66.5 / 67.5, its inline link) | MISSES: painting above / below Verify 1440x900 237 / 174, room above / under 71 / 134; Sign in 1440x1400 231 / 282 and 74 / 23; seen foot 33 to 67 px off its mirror, either way |
+| BAND (root between floor less K and main's floor) | Reset 1440x900 -39.1 (root 776 in main 859), New password 1440x900 -12.6 (722 in 859), Reset 800x900 -64.6, New password 800x900 -38.1: above the middle, never below | paper partly balanced | as seen likewise |
+| LONG | equal | equal | equal |
+WHY THE SEEN EDGE MISSES: the torn edge is the mask's seeded noise sampled at the paper's own height, so the seen foot
+on the centre line stands wherever the noise puts it, 33 to 67 px from the dissolve's middle, and it MOVES WITH THE
+PAPER'S HEIGHT (the one sign-in outline: +67 on Verify at 697 high, -43 on Sign in at 1197 high): by far more than 10 px.
+THE TRAILING ROOM, FOR THE PAGES' LANES: sign-in family 47 px (THE ELEMENT: `.sg .sg-sheet.sg-signin-sheet {
+padding-top: 0 }` in signinSheet.css, the sheet's head room taken away, 48 px less 1 of the first line); New password
+48 (its last thing an inline link); First hundred 16 (its closing paragraph's margin, as SITE-GROUND 11 read it); the
+reading pages 0.
+
+THE PICTURES: PUSHED ALONE 7ff8bfad7 (`pictures-centre/`, README beside them).
+
+THE CHAIR'S RULING AFTER THE PICTURES (04:13 UTC): (d) IS AS SEEN, over the centre column's span (the mean seen edge
+across the column's width), to 10 px at 1440x900 and 1440x1400; the cure is each OUTLINE's pair (its seen head and
+seen foot from the dissolve's middle line over the column's span), read by the anchors with default 0, kept in their
+own block apart from the outlines' other figures (no conflict with `lane/site-ground-shapes-2026-12-09`), printed by
+a tool for every outline. NOT BUILT by this seat: its context line was reached. FINDING FOR THAT CURE: the seen foot
+moves with the paper's height by more than 10 px on one outline (above), so per the ruling the pair must be built for
+the page at rest, not the outline; tell the chair.
+
+NOT RUN (the context line): mainChildren, the paint order, print, the e2e cases, paperCentre on all 13, the ten-run
+scroll sitting; unit 3 (the phone) not started.
+
+### SITE-GROUND 12: CLOSE
+
+`SITE-GROUND 12 STOP unit 1 (d)`. BUILT: 2c (candidate E, the hook `--wash-trail`, the paper's head and foot on the sheet
+balanced on the dissolve's middle line); the pictures (7ff8bfad7). NOT BUILT: the as-seen cure; unit 3.
+
+FOR THE OWNER: on a desk, a short page (Verify, Confirmed, and on a tall window every sign-in page and First hundred)
+now stands in the middle of the window, the paper with it; a page that nearly fills the window (New password, Reset at
+1440x900) stands a little above the middle; a long page does not move. Phones are unchanged. The paper's torn edge is
+balanced along its middle, but the edge you see can sit up to about 60 px lower at the foot: the next seat cures that.
+
+RESUME PLAN:
+1. THE AS-SEEN CURE as the chair ruled (04:13 UTC): a tool that prints, per outline AND per page at rest (the foot moves
+   with height), the seen head and seen foot from the dissolve's middle line as the mean over the column's span; the
+   pairs in their own block read by 2c's anchors, default 0; then the same pictures again, pushed alone.
+2. The proofs of unit 1 with the cure in: builtBoxes (rerun as above), mainChildren, paintOrder, printMeasure, the e2e
+   cases, paperCentre on 13 pages, ten runs on /terms by T-52's rule, both lists.
+3. UNIT 3, the phone: 2b's `min-width: 640px` let down; rows at 390x844 and 360x640; the scroll sitting at 390.
+4. The narrow column and THE PAPER LAW's rows; the merge of the guards' branch (e86fa533b) and the shapes' branch with
+   all proofs again; the paper's cost cure when its measure seat proposes it; ONE ROOM.
+HOW THIS SEAT RAN THINGS: SITE-GROUND 11's recipe (scratch worktree `mb`, conflicts in pageBackgrounds.js and
+siteGrammarSheet.test.js taken both sides, generator --check OK 7 outlines); `npx vite build --mode e2e --outDir`;
+served 4191 base, 4192 tip, 4193 tip + scratch trail, 4194 tip + trail + centred text.
