@@ -898,7 +898,18 @@ report). The five pages are rebuilt. LEFT, in order: (3) THE MODAL as ruled (SIG
 close control and key guard are the dialog's frame, not this lane's; the panel inside may take the plate only with the field
 table EQUAL and the proof tool showing the frame equal to the pixel; if the form needs the band changed, a picture of the
 proposal here, named for the shared controls' lane). AuthPanel's `sheet` switch already draws the form in the sheet's twins
-(Register and Reset pass it); the modal passes none today. (4) THE CLOSE: SIGNIN 3's resume plan item 4, the start file's
+(Register and Reset pass it); the modal passes none today. FOUND BY THIS SEAT, NOT BUILT (read only): `AuthModal.jsx`
+(87 lines) draws the band (the gradient header with h2 "auth.modalTitle" and the IconButton close) and then a body div
+(inline padding `SP.xxl`/`SP.xl`; on a phone it owns the scroll: flex 1, minHeight 0, overflowY auto) holding
+`<AuthPanel initialMode="signin" onAuthed={onClose} />`. The sheet's drawing is styled only under `.sg` (every rule in
+`signinSheet.css` begins `.sg ...`), and `.sg` itself carries the page's padding (`siteGrammar.css` line 49: space-10 above,
+space-6 at the sides, space-9 below) and the body type. So the panel can take the plate only inside a `.sg` wrapper of the
+modal's own, with a rule of the lane's own under `.sg` in `signinSheet.css` that sets that wrapper's padding to none (the
+dialog body's padding is the frame's and stays), and `sheet` passed to AuthPanel; the band and the body div untouched. THE
+PROOF: the proof tool compares the whole frame, so `auth-modal` WILL MOVE; "the dialog's frame equal to the pixel" needs the
+band's rectangle (and the dialog's outer box, its width) compared alone (crop both takes to the band and the dialog's
+outline, or measure the band's and the dialog's boxes and compare pixels there). The field table holds the modal's controls
+(by kind, name, press): it must read EQUAL. If either fails, the proposal as a picture, as ruled. (4) THE CLOSE: SIGNIN 3's resume plan item 4, the start file's
 "BEFORE YOU CLOSE" and ruling (C) for each rebuilt page (SIGNIN 4's (1) for the sitting's commands). Setup as SIGNIN 5's.
 
 SITE-PAGE SIGNIN STOP <(3), the modal>
