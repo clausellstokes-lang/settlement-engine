@@ -1,31 +1,28 @@
 import { X } from 'lucide-react';
-import {
-  AMBER_BG, AMBER_DEEP, BLUE, BLUE_BG, BORDER, CARD_ALT, FS, GOLD_BG, GOLD_TXT,
-  GREEN, GREEN_BG, MUTED, RED, RED_BG, R, SECOND, SP, SLATE_BG, SLATE_DEEP,
-  sans,
-} from '../theme.js';
+import { FS, GOLD_TXT, SP, sans } from '../theme.js';
 import { useIconsOn } from './IconsContext.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
+// THE BADGE FAMILY'S ONE DRAWING (shared controls, unit 5; the proposal's item 7): words in one
+// ink with a 1 px hairline of the same ink (`currentColor`), no ground, square, 14 px, weight 700.
+// The ink is the strong ink by default, the gold text step for gold, the rubric for danger; a
+// tone is told by its word, never by hue alone. The inks are the house's own tokens, so the
+// hairline follows them. Pinned by tests/components/badgeFamilyDrawing.test.jsx.
+const STRONG = 'var(--oc-ink-strong)';
 const TONES = {
-  neutral: { bg: CARD_ALT, fg: SECOND, border: BORDER },
-  muted: { bg: CARD_ALT, fg: MUTED, border: BORDER },
-  gold: { bg: GOLD_BG, fg: GOLD_TXT, border: BORDER },
-  success: { bg: GREEN_BG, fg: GREEN, border: BORDER },
-  warning: { bg: AMBER_BG, fg: AMBER_DEEP, border: BORDER },
-  danger: { bg: RED_BG, fg: RED, border: BORDER },
-  info: { bg: BLUE_BG, fg: BLUE, border: BORDER },
-  ai: { bg: SLATE_BG, fg: SLATE_DEEP, border: BORDER },
+  neutral: { fg: STRONG },
+  muted: { fg: STRONG },
+  gold: { fg: GOLD_TXT },
+  success: { fg: STRONG },
+  warning: { fg: STRONG },
+  danger: { fg: 'var(--oc-rubric)' },
+  info: { fg: STRONG },
+  ai: { fg: STRONG },
 };
 
-// The DESKTOP ladder. The phone floor is applied where the ladder is READ, at the
-// `fontSize:` in the style below — the only place the viewport flag is bound.
+// 14 px at both sizes, at a desk and at a phone; the sizes differ by their padding alone.
 const SIZES = {
-  // phone-floor: floored at the read below.
-  sm: { fontSize: FS.xxs, padding: `${SP.xs / 2}px ${SP.sm}px`, icon: 10 },
-  // phone-floor: floored at the read below.
-  md: { fontSize: FS.xs, padding: `${SP.xs}px ${SP.sm}px`, icon: 12 },
+  sm: { padding: `${SP.xs / 2}px ${SP.sm}px`, icon: 10 },
+  md: { padding: `${SP.xs}px ${SP.sm}px`, icon: 12 },
 };
 
 export default function Badge({
@@ -40,7 +37,6 @@ export default function Badge({
   const t = TONES[tone] || TONES.neutral;
   const s = SIZES[size] || SIZES.sm;
   const iconsOn = useIconsOn();
-  const mobile = useIsMobile();
 
   return (
     <span
@@ -50,13 +46,11 @@ export default function Badge({
         alignItems: 'center',
         gap: 4,
         padding: s.padding,
-        border: `1px solid ${t.border}`,
-        borderRadius: R.lg,
-        background: t.bg,
+        border: '1px solid currentColor',
         color: t.fg,
         fontFamily: sans,
-        fontSize: chromeFontSize(s.fontSize, mobile),
-        fontWeight: 800,
+        fontSize: FS['14'],
+        fontWeight: 700,
         lineHeight: 1.2,
         whiteSpace: 'nowrap',
         ...style,
@@ -83,7 +77,7 @@ export default function Badge({
         >
           {iconsOn
             ? <X size={s.icon} />
-            : <span aria-hidden="true" style={{ fontSize: s.icon + 2, lineHeight: 1, fontWeight: 700 }}>×</span>}
+            : <span aria-hidden="true" style={{ fontSize: FS['14'], lineHeight: 1, fontWeight: 700 }}>×</span>}
         </button>
       )}
     </span>

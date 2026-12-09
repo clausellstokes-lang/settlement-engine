@@ -29,9 +29,11 @@
  * tests/lint/lucideTotality.test.js's NO_ICON_CHANNEL, held at zero lucide
  * imports, and roster C of IconsContext.js names it for the same reason.
  *
- * Nothing is lost when the icon goes: the two channels IconsContext documents as
- * surviving — the kind's COLOR and the TEXT label (P7) — are both still here, and
- * the label is what the pins and assistive tech already read.
+ * Nothing is lost when the icon goes: the TEXT label (P7) carries the kind, and
+ * the label is what the pins and assistive tech already read. Since the badge
+ * family's one drawing (shared controls, unit 5) the kind's colour is no longer a
+ * channel of its own: every kind wears the strong ink but "pending", which wears
+ * the rubric; a kind is told by its word, never by hue alone.
  *
  * ⚠ THE LABEL IS NO LONGER UPPERCASED (the label ladder, 2026-09-18). It is a rung-3
  * STATUS VALUE in a badge, where colour and weight already carry the meaning, and
@@ -40,14 +42,21 @@
  */
 
 import { tx } from '../../copy/index.js';
+import { FS } from '../theme.js';
 
+// THE BADGE FAMILY'S ONE DRAWING (shared controls, unit 5; the proposal's item 7): the label in
+// one ink with a 1 px hairline of the same ink (`currentColor`), no ground, square, 14 px, weight
+// 700, the suffix in the same ink. The strong ink for every kind but "pending", which wears the
+// rubric; the kind is told by its word, never by hue alone. The inks are the house's own tokens,
+// so the hairline follows them. Pinned by tests/components/badgeFamilyDrawing.test.jsx.
+const STRONG = 'var(--oc-ink-strong)';
 const KINDS = {
-  draft:         { bg: '#f3ead8',                 fg: '#6a4a1c', border: '#c8a96a' },
-  canon:         { bg: '#1a3a2a',                 fg: '#e0d6b8', border: '#2d5a44' },
-  preplay:       { bg: '#fff7ec',                 fg: '#7a4f0f', border: '#e0b070' },
-  event_pending: { bg: '#fff5f5',                 fg: '#8b1a1a', border: '#c89a9a' },
-  narrated:      { bg: 'rgba(90,42,138,0.14)',    fg: '#6a2a9a', border: 'rgba(160,100,220,0.35)' },
-  raw:           { bg: 'rgba(156,128,104,0.14)',  fg: '#6b5340', border: 'rgba(156,128,104,0.35)' },
+  draft:         { fg: STRONG },
+  canon:         { fg: STRONG },
+  preplay:       { fg: STRONG },
+  event_pending: { fg: 'var(--oc-rubric)' },
+  narrated:      { fg: STRONG },
+  raw:           { fg: STRONG },
 };
 
 /**
@@ -61,8 +70,8 @@ export default function StateBadge({ kind, size = 'md', tooltip, suffix }) {
   const k = KINDS[kind];
   if (!k) return null;
   const dim = size === 'sm'
-    ? { fs: 9,  py: 2, px: 6 }
-    : { fs: 11, py: 3, px: 8 };
+    ? { py: 2, px: 6 }
+    : { py: 3, px: 8 };
   const label = tx('state.badges')?.[kind] || kind;
   const aria = tooltip || tx('state.tooltips')?.[kind] || `${label} state`;
   return (
@@ -73,10 +82,9 @@ export default function StateBadge({ kind, size = 'md', tooltip, suffix }) {
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 4,
         padding: `${dim.py}px ${dim.px}px`,
-        background: k.bg, color: k.fg,
-        border: `1px solid ${k.border}`,
-        borderRadius: 4,
-        fontSize: dim.fs, fontWeight: 800,
+        color: k.fg,
+        border: '1px solid currentColor',
+        fontSize: FS['14'], fontWeight: 700,
         fontFamily: 'system-ui, -apple-system, sans-serif',
         letterSpacing: '0.04em',
         whiteSpace: 'nowrap',
@@ -84,7 +92,7 @@ export default function StateBadge({ kind, size = 'md', tooltip, suffix }) {
     >
       {label}
       {suffix != null && (
-        <span style={{ opacity: 0.7, marginLeft: 4 }} aria-hidden="true">· {suffix}</span>
+        <span style={{ marginLeft: 4 }} aria-hidden="true">· {suffix}</span>
       )}
     </span>
   );
