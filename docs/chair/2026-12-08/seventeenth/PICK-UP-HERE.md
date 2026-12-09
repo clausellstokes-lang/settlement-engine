@@ -375,6 +375,8 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | closed in T-64 | SITE-PAGE CREATE K (`STOP after commit 1`, 63b35293a9: the measure of today's three boxes and the shared fold's opt-in form pushed; nothing a visitor sees changed) |
 | OWED AT THE LINE, IN THE ORDER TO SEAT (T-65) | SITE-PAGE CREATE M (the search's switch, commit 2b only, with a larger context line), then the field held in view and the pictures; SITE-PAGE SIGNIN 12; SITE-GROUND 14; then T-63 point 11's order |
 | closed in T-65 | SITE-PAGE CREATE L (`STOP after commit 2a`, 74e22a3c28: the search's shared parts and their arm pushed; nothing a visitor sees changed) |
+| OWED AT THE LINE, IN THE ORDER TO SEAT (T-66; it replaces T-65's row) | SITE-PAGE CREATE N (the search's field held in view; then the groups inside a fold opening on a match, the chair's pick and the owner's to strike; then the last pictures); a reader for the search (commits 1, 2a, 2b); SITE-PAGE SIGNIN 12; SITE-GROUND 14; then T-63 point 11's order, with a builder for the server veil's two finds and a second reader for its builders' plants |
+| closed in T-66 | SITE-PAGE CREATE M (`BUILT 44ea5f708`, the owner's search: one field in place of the three boxes; pictures fa615e72b sent to the owner; the lane at 8b28637c92); SERVER-VEIL CHECK 1, the reader (fdc4fba0f7: stands as the lane's table scopes it; two finds outside it need a builder; the builders' plants not read) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -791,6 +793,20 @@ the owner's deploy order.
    resets on 2026-12-15 15:00 UTC; the server veil's reader is left to finish its last run, his to veto. HIS TO STRIKE
    WHEN THE PICTURES COME: while a text stands, a screen reader hears each fold's count as part of the fold's name.
    ASKED: nothing new; the eight of item 32 stand.
+
+35. SINCE T-65 (T-66). HIS TYPED WORDS: at 06:03:33 UTC on 2026-12-09, "Do it", in answer to the chair's offer to run
+   only the search's builders past its mark and to interrupt them when the line told to him is read; it grants exactly
+   that and nothing else. He also asked for the chair's own description of the site's design and whether it fits the
+   site's goals; both answered in chat (opinions, no ruling). BUILT ON ITS LANE AND SENT TO HIM IN FIVE PICTURES: his
+   search of 04:46 UTC, one field for institutions, services and goods in place of the three boxes (the Create lane at
+   44ea5f708, not joined, no independent reader yet). HIS TO STRIKE: the one field's form; its words "Search
+   institutions, services and goods"; the count line (a number and "matches", "1 match", "No matches"); that a screen
+   reader hears each fold's count as part of the fold's name while a text stands; that the count in Available Services
+   is of houses, not of single services; the chair's pick that a group holding a match stands open while a text stands
+   (NOT BUILT). THEN THE LINE WAS READ (06:51 UTC) AND EVERYTHING IS STOPPED until he moves it or the window resets on
+   2026-12-15 15:00 UTC: the field held in view and the groups opening are NOT BUILT. HIS TO VETO: the server veil's
+   lane does not join until its two finds are cured and read. ASKED: nothing new; the eight of item 32 stand, the
+   eighth answered in part.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

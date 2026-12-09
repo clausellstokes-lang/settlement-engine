@@ -4451,3 +4451,79 @@ otherwise.
     3 above); then the field held in view and the pictures; SITE-PAGE SIGNIN 12; SITE-GROUND 14; then T-63 point 11's
     order. Every other lane's tip stands as T-63 point 10 lists it. The eight questions of item 32 are open and none
     was asked again.
+- **T-66 THE OWNER TYPED "Do it" AND HIS SEARCH IS BUILT ON ITS LANE: ONE FIELD FOR INSTITUTIONS, SERVICES AND GOODS
+  IN PLACE OF THE THREE BOXES, ITS PICTURES SENT TO HIM; THEN THE LINE HE WAS TOLD OF WAS READ AND EVERYTHING IS
+  STOPPED; THE FIELD HELD IN VIEW AND THE GROUPS OPENING ON A MATCH ARE NOT BUILT; THE SERVER VEIL'S READER CLOSED
+  (written 06:54 UTC on 2026-12-09).**
+  - 1. THE WINDOW (about 05:49 to 06:54 UTC on 2026-12-09). The record's push 49 landed (f4ddd042fa, 05:49:12 UTC).
+    SITE-PAGE CREATE L was read IDLE WITH NOTHING UNPUSHED at 05:55 UTC. THE OWNER'S TYPED MESSAGES: (i) at 06:03:33
+    UTC, "Do it", in answer to the chair's offer to run only the search's builders past the chair's mark and to
+    interrupt them when the line told to him is read. WHAT IT GRANTS, EXACTLY: the search's builders, and no other
+    seat, run; they are interrupted when the line is read. It seats nothing else; of the eight questions of item 32 it
+    answers only the eighth, and that in part: for every other lane the line stands. (ii) About 06:05 UTC he asked for
+    the chair's own description of the site's design, whole and objective; (iii) about 06:10 UTC, whether the design
+    fits the site's goals. Both were answered in chat from the stills, the design tokens and his own product
+    documents: the chair's opinions, none of them a ruling, no rival named. One follow-up was named there and is NOT
+    built, his to ask for: when the living-world pages are rebuilt, an ink reserved to mean "new since the last
+    advance".
+  - 2. SITE-PAGE CREATE M WAS SEATED at 06:04:58 UTC on the lane at 74e22a3c28 for COMMIT 2b ONLY, with the larger
+    context line of T-65 point 3, and it carried the commit and its pictures. BUILT, commit 2b (44ea5f708, the hook's
+    three gates passed): under "Institutions, services and trade" there is ONE FIELD, "Search institutions, services
+    and goods", above the three folds and before the first fold in the order of focus, seen with the folds shut; the
+    three folds' own boxes are gone; a text filters the three lists at once, each by the rule its own box used (no
+    filter rewritten). While a text stands each fold's line says how many match (a number and "matches", "1 match", or
+    "No matches"); a fold with a match opens and a fold with none shuts; a fold opened or shut by hand stays as the
+    hand left it; clearing the text returns every fold as it stood. A fold the search opens is not counted as viewed,
+    only a person's own opening click is. Nothing is stored and no field of the store changes. ON A PHONE NOTHING
+    CHANGES. The shared fold is used in the opt-in form commit 1 gave it and is not edited. ITS ARMS (new blocks in
+    `tests/components/sectionSearch.test.jsx`; no test file added): each of the guarantee's points (1), (2), (3), (5),
+    (6), (7) and the viewed rule red at the base 74e22a3c2 and green at the tip; nine plants in the product, each red,
+    each file restored with its sha256 equal. THE CENSUS, re-made by its own capture and never by hand, OLD BESIDE NEW
+    in the lane's STATE ("## SITE-PAGE CREATE M"): as drawn 49 to 50 (free) and 50 to 51 (paid), the one field; opened
+    389 to 387 and 390 to 388, the three boxes out and the one field in; the request walk 1034 to 1032 and 1035 to
+    1033 acts, three typed acts become one, each with an empty request; no other row moved. THE REQUEST WALKS: 4 of 4
+    at the base, 4 of 4 at the tip, and green with a text standing in the field before every act, free and paid: NO
+    REQUEST MOVED. The form frame's stored base did not move (its test green unedited). EDITED TESTS, each with its
+    guarantee before and after in STATE: `forcedHouseHelp` (its mark that the picker drew is now the strip's "Force
+    All"; its plant red), four tests whose stand-ins for the three panels gain the count hooks, the census's title. A
+    RED NOT THE LANE'S: `proseNumerics`, identical at the base and at the tip (the join's). PICTURES pushed alone
+    (fa615e72b), five, with a README naming each one's tree. THE CLOSE: `SITE-PAGE CREATE M BUILT 44ea5f708`
+    (4c44bc2c9c), then a last commit correcting two time labels to the clock: the lane at 8b28637c92 on the remote
+    (read by name at 06:54 UTC). NO INDEPENDENT READER HAS READ COMMITS 1, 2a OR 2b.
+  - 3. THE CHAIR LOOKED AT EACH PICTURE AND READ IN THE CODE TWO THINGS THE PICTURES RAISE. (i) WHAT A FOLD'S COUNT
+    COUNTS, by each panel's own rule kept verbatim: institutions; in Available Services THE HOUSES whose name or whose
+    services match (a house is shown whole), not single services; goods. It goes to the owner as his to strike. (ii) A
+    TEXT OPENS THE FOLDS BUT NOT THE GROUPS INSIDE A FOLD: the grid's categories and the services' houses stand shut
+    until pressed or until "Expand All", today and on the lane alike (the same lines at master 813e14228b and at the
+    lane's tip). So with "Blacksmith" typed the Institutions fold shows the heading "Crafts" and its two rows are one
+    press further. THE CHAIR'S PICK, THE OWNER'S TO STRIKE, NOT BUILT: while a text stands a group that holds a match
+    stands open, a group pressed by hand stays as the hand left it, and clearing the text returns each group as it
+    stood (the folds' own rule, one level down). Its builder measures first (what the first keystroke costs with every
+    group open), re-makes the census's typed walk by its own tool, and shows that no request moved.
+  - 4. SENT AND TOLD TO THE OWNER (about 06:50 UTC): the five pictures, each with its tree (today 934b5fc4d; rebuilt
+    the Create lane at 44ea5f708, not joined), by his word of 04:46 UTC and no wave; what is NOT in that tree (the
+    field held in view; the groups opening on a match); that no independent reader has read the search. HIS TO STRIKE:
+    the one field in place of the three boxes; its words; the count line; that a screen reader hears each fold's count
+    as part of the fold's name while a text stands; the count's unit in Available Services; the chair's pick of point
+    3 (ii).
+  - 5. THE LINE TOLD TO THE OWNER WAS READ AT 06:51 UTC. By his word of point 1 the search's builder was sent the
+    line's message at once; it was in the last step of its close, its last push in the hook, and that push landed
+    (point 2). The chair's own next check-in was cancelled. NOTHING IS SEATED. NOT BUILT AND OWED BEHIND THE LINE, the
+    search's rest: the field held in view (point (4) of the guarantee; the plan is in the lane's STATE), the groups
+    opening on a match (point 3 (ii)), the last pictures, and an independent reader for commits 1, 2a and 2b.
+  - 6. THE SERVER VEIL'S READER CLOSED (SERVER-VEIL CHECK 1, `lane/server-veil-check-2026-12-09` at fdc4fba0f7, by
+    execution on a local database, no pull request). Of the lane's table: V1 to V7 STAND; V9 STANDS for the reader's
+    own plants, THE BUILDERS' PLANTS NOT READ (its context line; how to resume is in its STATE); V10 STANDS; V8 is a
+    list of five whose particulars went by message only (rule 13). THE WHOLE READ: the guarantee stands AS THE LANE'S
+    TABLE SCOPES IT; three of V8's finds break the guarantee's words OUTSIDE that table. One of the three is already
+    the owner's open question (7) of item 32; the other two need a builder. THE HASH RUN, base b76253a2a against tip
+    5d7fe53dc: 116 of 116 jobs exit 0; 16,800 answers compared, 0 differences, 0 missing, every road, both chains,
+    both sets. RULED (T-53): THE VEIL LANE DOES NOT JOIN until the two are cured and read and a second reader has read
+    the builders' plants; told to the owner as his to veto. Their builder is seated by pointer and by guarantee; the
+    reader's message carries the particulars.
+  - 7. OWED, NOT SEATED, IN THE ORDER TO SEAT when the owner moves the line or the window resets (2026-12-15 15:00
+    UTC): SITE-PAGE CREATE N (the field held in view; then the groups opening on a match if he has not struck it; then
+    the last pictures); a reader for the search; SITE-PAGE SIGNIN 12; SITE-GROUND 14; then T-63 point 11's order, with
+    the veil's builder and its second reader. Every other lane's tip stands as T-63 point 10 lists it, but for the
+    Create lane and the veil's reader lane (points 2 and 6). The eight questions of item 32 are open, the eighth
+    answered in part by point 1; none was asked again.
