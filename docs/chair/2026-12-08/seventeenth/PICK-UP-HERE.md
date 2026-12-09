@@ -340,6 +340,21 @@ chair on another account cannot reach them: it reads each lane's tip and STATE a
 | SITE-GROUND 11 (T-58) | session_019yED1PDq6e3GZyQRkZazGf, `lane/site-ground-2026-12-08` from b23ebcb1c9: the owner's law for the paper: the short page centred, the phone, the shape's centre, the narrow column's name |
 | GROUND GUARDS 1 (T-58) | session_019yED1SVW1jFoJ8cG1nAcnm, NEW `lane/site-ground-guards-2026-12-09` from b23ebcb1c9: the three guards A1, A2, A3 made to bite; no product file; a later ground seat merges it |
 | closed in T-58 | SITE-GROUND 10 (`BUILT`, b23ebcb1c: proofs hold on the built tree, pictures a7189f5ba); FIGURES 14 (`BUILT` bf2749351, tip b7eabc449); DEFECTS CHECK 1 (aa5d33f8b: PD AMEND, P42) |
+| PAPER COST 3 (T-59, measure) | session_019yED1Njex9sAQe1WKgEGzi, `lane/paper-cost-2026-12-09` from 196703c5aa: the veil's blend named, measured for pixels and for cost on four pages; the edge made today's on every box; the proposal |
+| ENGINE CHECK 7 (T-59, reader) | session_019yED1N9c5Yokp8YyT7xGs4, NEW `lane/engine-check-7-2026-12-09`: the three cures of ENGINE-CURE 14 read on three trees; the sign-in lane's wrapper change beside the engine's |
+| ENGINE CHECK 8 (T-59, reader) | session_019yED1Ncem41fckBswxjqaj, NEW `lane/engine-check-8-2026-12-09`: the rows ENGINE CHECK 6 left NOT READ |
+| FIGURES CHECK 14 (T-59, reader) | session_019yED1SiapeS9dHLrofEFkg, NEW `lane/figures-check-14-2026-12-09`: FIGURES 14's amend; its first question REACHED (T-59 point 7) |
+| SITE-DEFECTS I (T-59) | session_019yED1R61N4MCmKzEFEYf5B, `lane/site-defects-e-2026-12-08` from 481525cfe1: P42's amend, measured: no place free on the tab's edge; two choices pictured (3cb322007); waits for the owner |
+| DOORS 25 (T-59) | session_019yED1NbKPt31G1YrfaJSJb, `lane/doors-cures-2026-12-08` from c27c403881: the arm reads the real panels (4af42013b); then the owner's table of the twenty sentences, nothing built |
+| SERVER-VEIL CHECK 1 (T-59, reader, by pointer) | session_019yED1PmmDodL7bL4jDeszT, NEW `lane/server-veil-check-2026-12-09`: SERVER-VEIL 15's build read row by row |
+| PLAYER VIEW 1 (T-59, measure) | session_019yED1NNVDy5U53rfXHK54C, NEW `lane/player-view-measure-2026-12-09`: STOP 2 at 9c31bc725: no product road mounts the maker's own player view (T-59 point 9) |
+| PAGE CHECK COMPENDIUM (T-59, reader) | session_019yED1R8g6dv6BgDyV8Cdtg, NEW `lane/page-check-compendium-2026-12-09`: the Compendium's rebuild read by address, search, folds, keyboard and spoken names |
+| SITE-GROUND 12 (T-59) | session_019yED1RsovZuq9o8dVkGMuU, `lane/site-ground-2026-12-08` from e40a830aea: the centring as ruled, its pictures for the owner first, then the phone |
+| GROUND SHAPES 1 (T-59) | session_019yED1NuGeNtAkMesWJQQXA, NEW `lane/site-ground-shapes-2026-12-09` from e40a830aea: each paper's visible shape on the window's middle, the tear kept; a later ground seat merges it |
+| SITE-PAGE SIGNIN 10 (T-59) | session_019yED1Ru9HrJjsZW1fCGcA2, `lane/site-page-signin-2026-12-08` from cb286882ec: the three plain buttons, then the pop-up as the one container, a step a push |
+| SITE-PAGE CREATE I (T-59) | session_019yED1QJEY4RYVeU3gPg7Li, `lane/site-page-create-2026-12-08` from b4c1f2b854: 'Designer mode' on the form, then sections (e) and (f) |
+| AMENDS CHECK 2 (T-59, reader) | session_019yED1QD8xgHzQoEyhupqQ1, NEW `lane/amends-check-2-2026-12-09` from the join cdd43784ba: the Gallery's two arms (tip 0bc277e03d) and the Guide's guard and hover (tip 2f30affdd6) |
+| closed in T-59 | SITE-GROUND 11 (`STOP unit 2`, e40a830ae: the measure built, the ruling in T-59 point 3); GROUND GUARDS 1 (`BUILT` e86fa533b); SITE-PAGE SIGNIN 9 (`BUILT` 44e2b7e9f, STOP unit 3 at cb286882e); SIGNIN ONE CONTAINER 1 (`MEASURED` e370df4f6); SITE-PAGE CREATE H (`BUILT` 2417030d4, tip b4c1f2b85); SITE-PAGE CREATE FIRST 6 (idle, pictures d75113b90); SITE-PAGE GUIDE 6 (`BUILT` b71b86eef, tip 2f30affdd); SITE-PAGE LANDING 8 (`STOP`, ce993044); FIGURES CHECK 13 (a773d4ad6); PLAYER VIEW 1 (9c31bc725); PAPER COST 2 (`STOP unit C`, 196703c5) |
 - THE OWNER'S THREE ANSWERS (T-33, about 17:56 UTC): the Kickstarter line is TABLED; open tracking is ON for his
   sending domain, so one sentence of Terms and one of Privacy are amended for his veto; the mail sender is answered
   and the Privacy page names no mail service. What he said beyond that is in the chair's private file, part 18d.
@@ -671,6 +686,20 @@ the owner's deploy order.
    line frees them; on Create's form the scroll cost is the veil's blend, not the torn edge. STILL OPEN: "right" for
    the one-line foot (moot on a centred page); his own look in Safari; the three things for his own phone (DEFECTS
    CHECK 1).
+
+28. SINCE T-58 (T-59). SENT TO HIM BY PICTURE: Create's one button; Create's form rebuilt; New password and the
+   sign-in it lands on; the pop-up as the one container; the Surveyor's tab in two choices; the phone's tab strip on a
+   dossier. TOLD TO HIM: the pick holds with one repair first; the words that move with the one container (the heading
+   by state; the pages' three foot lines and the name line leaving); the three small plain buttons ruled alike (he may
+   strike two); the centring's measure and its one limit (a page that nearly fills the window stands as near the
+   middle as the room allows; no script); the paper being moved onto the middle with its tear kept, old beside new to
+   come; the veil's cheaper form changes a few pixels by one step in 255; the figures lane holds the release again;
+   the usage window's line and the order of what remains. ASKED OF HIM, NOT ANSWERED: where the Account page's reset
+   mail lands (twice); whether a reset signs the account out on every device (as built it does); the Surveyor's tab, A
+   or B (the chair recommends B). HIS TO CHANGE: the order of what remains before the stop line, and the line. NAMED
+   AS OPTIONAL, NOT BUILT: the ordinary sign-out ending only the device in hand; a refresh with no account spending
+   nothing; a trace of the landing's one repeating dropped frame; a measure of the exported Player Book against the
+   share. A CAPTION CORRECTED TO HIM: the shared tab strip is waves 2, 3 and 8, not wave 8.
 
 ## What stays the owner's alone
 Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings

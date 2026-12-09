@@ -3652,3 +3652,180 @@ otherwise.
     branch, the cost's cure) and its ONE join, and the closes that wait for it. For the owner: New password three ways
     (today, centred with lines left, centred with lines centred); the paper's top under the header beside its own torn
     edge; the three things for his own phone that DEFECTS CHECK 1 lists.
+- **T-59 THE CENTRING IS RULED (NO SCRIPT; THE MEASURED FORM; A PAGE DECLARES THE ROOM IT KEEPS UNDER ITS LAST LINE; A
+  PAGE THAT NEARLY FILLS THE WINDOW STANDS AS NEAR THE MIDDLE AS THE ROOM ALLOWS) AND THE PAPER'S VISIBLE SHAPE IS
+  MOVED ONTO THE MIDDLE BY THE OWNER'S WORD; THE POP-UP IS BEING BUILT AS THE ONE CONTAINER; A FIGURES READER FINDS
+  THE LAST AMEND LETS TWO THINGS HOLD ONE IDENTIFIER; NO PRODUCT ROAD MOUNTS THE MAKER'S OWN PLAYER VIEW, SO T-58'S
+  POINT 9 IS WITHDRAWN; THE VEIL'S CHEAPER FORM IS NOT PIXEL-EQUAL (ONE STEP IN 255); A CAPTION'S WAVE WAS WRONG A
+  SECOND TIME; THE USAGE WINDOW NOW BOUNDS THE NIGHT (written 04:01 UTC on 2026-12-09).**
+  - 1. THE WINDOW (03:21 to about 04:00 UTC on 2026-12-09). A container restart killed the record's push 41; push 42
+    landed (8f850263, 03:27:39 UTC). NO TYPED MESSAGE OF THE OWNER'S ARRIVED IN THIS WINDOW: everything below is the
+    chair's ruling on his words already recorded in T-58, or a seat's report. HE WAS SENT, 03:45 to 03:57 UTC:
+    Create's first screen with the one button (d75113b90); Create's form today beside rebuilt and whole (84b44cc85;
+    the whole-page picture shows the pinned footer where the camera caught it, said in its caption); New password one
+    second after the press and the sign-in it lands on (44e2b7e9f; said in the caption: the paper's height, the
+    centring and the full-width button are NOT in that tree); the pop-up as the one container (6d83678ac); the
+    Surveyor's tab on a phone in two choices (3cb322007); the phone's tab strip on a dossier, old beside new
+    (38765e865). And one message: what was built on his words, the pick holding with one repair first, the words that
+    move, the centring's measure and its one limit, the correction of point 10 below, what holds the release, and two
+    questions; then a third question (the tab) and the operations note of point 16.
+  - 2. SEATED SINCE T-58, fourteen seats (their rows are in PICK-UP-HERE). At 03:27 to 03:38 UTC: PAPER COST 3
+    (measure); ENGINE CHECK 7 and ENGINE CHECK 8 (two readers on two new branches: the cures; the rows the first
+    reader did not reach); FIGURES CHECK 14 (reader; its first question whether the amend's new identifier can come
+    twice); SITE-DEFECTS I (P42's amend, measure first); DOORS 25 (the arm made to read the real panels; then a table
+    of the twenty sentences for the owner, nothing built); SERVER-VEIL CHECK 1 (reader, by pointer); PLAYER VIEW 1
+    (measure); PAGE CHECK COMPENDIUM (reader). At 03:51 to 03:57 UTC: SITE-GROUND 12, GROUND SHAPES 1, SITE-PAGE
+    SIGNIN 10, SITE-PAGE CREATE I, AMENDS CHECK 2. READ FIRST was met for each successor (its predecessor idle with
+    nothing unpushed).
+  - 3. THE CENTRING, RULED. SITE-GROUND 11 measured thirteen washed pages at four windows (its tool `paperCentre.mjs`,
+    5c8e525df) and STOPPED at unit 2 (e40a830ae) as its prompt ordered. WHAT IT FOUND: the content column stands on
+    the window's centre line within 1 px on every page; short pages stand HIGH (17 to 20 px of painting above the
+    paper's head against 140 to 801 below its foot; 72 to 74 px of room above the first line against 197 to 224 under
+    the last); and no layout without script can centre EVERY short page to the pixel while leaving every long page
+    unmoved, because a sheet keeps more room at its foot than at its head (120 to 170 px) and a page that just reaches
+    the footer would have to jump by half of that. Its measured form (the page's main aligned to its end, the sheet's
+    root a floor of the room less that difference, its own content centred in it) moved NO long page (0 boxes, the
+    document's height equal, 21 rows) and brought the short pages near the middle, 47 px high on the sign-in family
+    and 16 on First hundred, by the room each page keeps under its own last line. THE RULING, four points: (a) NO
+    SCRIPT stands, and that form is built; (b) 'to 2 px' is the ground's part: a page whose column ends at its last
+    line is centred to 2 px, and a page that keeps room of its own under its last line DECLARES it in one custom
+    property the ground reads (default 0); the ground builds the hook and a table of each page's trailing room, and
+    each page's lane takes the room away or declares it at its close (this is the owner's own law: the height follows
+    the last line, not an assumed one); (c) a page within that difference of the room stands as the form gives it,
+    continuous, as near the middle as the room allows, never jumping; (d) the paper's head and foot are anchored on
+    the sheet so that the painting above the head equals the painting below the foot and the room on the paper above
+    the first line equals the room under the last, each to 2 px, all four edges torn, the long page's paper equal to
+    the pixel. SITE-GROUND 12 builds it and owes the owner its pictures FIRST (New password and Verify three ways; a
+    long page beside itself), then the phone (the paper ends with its page below 640 px). THE OWNER WAS TOLD the
+    measure and the one limit.
+  - 4. THE PAPER'S VISIBLE SHAPE IS MOVED ONTO THE MIDDLE. The same measure read the centre of what is opaque: at 1440
+    the sign-in family's paper stands 9 to 21 px right of the window's middle (one outline, equal side bands, six
+    pages of different heights), First hundred 13, Terms and Roadmap 6, Privacy 5.5 left, About 3.5 left; the Guide on
+    its line. The paper's box is also off where an outline's two side bands differ (2.5 to 9.5 px). SITE-GROUND 11's
+    prompt made a moved outline a STOP for the owner's signing. RULED BUILT: his sentence of T-58 point 1 asks for the
+    paper in the middle 'height and length wise', the outline's pin in `tests/build/washOutlines.test.js` is the pin
+    of a generated look and not one of his signed figures, the look stays under his veto by picture, and he has been
+    told. THE GUARANTEE given to GROUND SHAPES 1 (its own branch, beside the lane's builder): at 1440 by 900 the
+    visible paper of every washed page that stays a page stands on the window's centre line to 3 px; the tear's
+    character kept (the same noise, depth and softness; no straight line; never one side the mirror of the other); the
+    column unmoved; nothing down the page moved. Each outline's old and new figures go to the owner old beside new.
+  - 5. THE SIGN-IN FAMILY. SITE-PAGE SIGNIN 9 `BUILT 44e2b7e9f`: Escape closes the pop-up; New password says it is set
+    and, a second and a half later, ends the reset link's session by the site's own sign-out and reaches the sign-in
+    with a line that says so (the fault was in the sign-in wrapper's own listener, and the same line frees the Account
+    page's password, email and name changes: NOT MEASURED, for the family's reader). It closed `STOP (9, unit 3)` at
+    cb286882e with the button's order whole in STATE. SIGNIN ONE CONTAINER 1 `MEASURED e370df4f6`: THE PICK HOLDS
+    (every flow of the three already runs inside the pop-up; no return from an outside sign-in lands on the three
+    pages; create account is three fields and holds no security questions), with ONE REPAIR FIRST (at a short desk
+    window the pop-up loses its head and its Close: its height bound applies only on a phone today) and ONE FINDING:
+    the reset mail the Account page sends lands on an address that never offers a new password, today and under the
+    pick alike. THE CHAIR'S RULINGS, given to SITE-PAGE SIGNIN 10: its plan's steps 1 to 5 are built in order, a step
+    a push; the heading follows the panel's state (the copy's own three headings); Tab is kept inside the pop-up (a
+    plain defect SIGNIN 9 found); a safe `next` is followed for every sign-in made in the pop-up (today's page drops
+    it by a race); closing the pop-up at one of the three addresses returns to the landing's own address; a member at
+    the forgot-password address goes where a member at the other two goes; the three small plain buttons ('Forgot
+    password?', 'Resend', 'Use a different email') ALL take the box of the other buttons, for the owner's stated
+    reason (he named the first; he has been told and may strike the other two); the words that move go to him in a
+    table; the phone census's floor of live routes stays 26 and its three rows for those addresses are LEFT RED for
+    his signing, nothing re-recorded. HELD FOR HIS ANSWER, nothing built: where the Account page's reset mail lands
+    (asked twice; a measure only is ordered of whether such an arrival can be handed on to the New password page,
+    which would need nothing changed on his hosted service). ASKED OF HIM: whether a reset signs the account out on
+    every device (as built it does, because the site's own sign-out ends every device today; nothing about its scope
+    was changed; the chair recommends keeping it for a reset). FOR THE RECORD: a comment on the Account page calls its
+    sign-out single-device while the code ends every device; unchanged, the owner's posture, named to him.
+  - 6. CREATE. SITE-PAGE CREATE FIRST 6 is idle with its work pushed (the owner's words at 06a6c4692, pictures
+    d75113b90: the heading kept, the line 'Set the details yourself.', the one button 'Designer mode', the sentence
+    about Basic and Advanced cut; the store, the form and the request equal to its base, free and paid); its merge
+    waits for the ground. SITE-PAGE CREATE H `BUILT 2417030d4` (sections b to d; pictures 84b44cc85); the chair's
+    added unit reached it after its close and stands whole in STATE. SITE-PAGE CREATE I builds it first (the visible
+    words 'Designer mode' between the crumb and the two modes; the group named by them; the crumb spoken 'Back to
+    Create'), then sections (e) and (f). A whole-page picture that shows the pinned footer in mid page is not to be
+    taken again: said in its prompt.
+  - 7. THE FIGURES LANE HOLDS THE RELEASE AGAIN. FIGURES CHECK 13 closed (a773d4ad6) with its word standing for the
+    lane on the rows the chair ruled by label. FIGURES CHECK 14 answered its first question by execution: THE AMEND'S
+    NEW WAY OF GIVING AN IDENTIFIER CAN GIVE TWO LIVING THINGS IN ONE RECORD THE SAME ONE, and a setting the maker
+    made for the first then applies to the second on a served copy; the amend's base does not do this (the form it
+    replaced could not collide with a living thing). Its word so far leans AMEND; its other rows are still being read.
+    THE GUARANTEE A BUILDER WILL BE GIVEN: no two things in one record ever hold one identifier, and an identifier the
+    record once gave is never given to another thing, whatever identity the acts that make them carry; no setting made
+    for one thing comes to apply to another; an arm on the product's own road with a control beside it and a plant
+    that reds it. The particulars went by message and are not written here (rule 13). ONE BUILDER, FIGURES 15, is
+    seated at the reader's close with its whole list.
+  - 8. THE ENGINE'S READERS, SO FAR. ENGINE CHECK 7, its first row: the word STANDS for another account's clause on
+    the refresh road (six roads on three trees, every call recorded: nothing given back, nothing written, no call
+    names the first account's save; the cures' base did give the save back on one road and the tip closes it). ONE
+    NOTE, RULED NO CHANGE: a refresh that carries no account spends the kept memory (equal to the base; by the
+    installed client's own source it cannot happen); named to the owner as an optional follow-up, not built. ENGINE
+    CHECK 8: the units it read first STAND (a held edit applies nothing and writes nothing; each of the two sentences
+    true at every showing; the editor's commit arms equal on both trees, 415 tests). ONE NOTE, RULED COVERED: a commit
+    already running when a sign-out lands (equal to the base at the commit; not reachable by reading); the lane's next
+    writer adds one line for it to the not-guaranteed list. Both readers are still reading.
+  - 9. T-58'S POINT 9 IS WITHDRAWN. It said a second measure of FIGURES CHECK 13 would go to the veil's lane and hold
+    the release, and the chair then meant to put a posture question to the owner (shall the maker's player view show
+    exactly what the share shows). PLAYER VIEW 1 measured first (STOP 2, 9c31bc725): NO PRODUCT ROAD MOUNTS THE
+    MAKER'S OWN PLAYER VIEW (the dossier is mounted three ways: the wizard, the maker's saved page with no player
+    view, and the public view that visitors are served); the combination that reader measured is mounted by tests and
+    harnesses alone. The DM Screen's 'Player view' equals the share at rest on every record read (48 of 48). SO: it
+    holds nothing, no question went to the owner, and nothing was built or pushed to the veil's lane. NOT MEASURED,
+    and named: the DM Screen's letter panel; the exported Player Book; curation of an institution on the DM Screen. A
+    measure of the Player Book against the share is OWED and is ordered after the window resets (point 16), told to
+    the owner.
+  - 10. A CORRECTION (rule 18): THE VEIL'S CHEAPER FORM IS NOT PIXEL-EQUAL. T-58 and the chair's prompts said the veil
+    written with its blend named changes no pixel. PAPER COST 3 measured it (2057aad6): it changes pixels by at most
+    ONE STEP IN 255, on fewer than one in a hundred (Terms at 1440: 11,143 of 1,296,000; Terms at 390: 578 of 329,160;
+    Pricing at 1440: 5,358; Pricing at 390: 602), every one a single scattered dot one step lighter over the veiled
+    painting, none on the paper's middle, none in text. RULED: not a change of look (told to the owner in one line,
+    his to strike); a proof that says 'equal to the pixel' across this change takes it on both sides or says a
+    tolerance of one step. Its remaining units (the veil with the mask on, on four pages; the jump and the start of a
+    pass; the edge made today's on every box) are running.
+  - 11. THE GROUND'S THREE GUARDS BITE. GROUND GUARDS 1 `BUILT e86fa533b` on its own branch, no product file: A1 (a
+    layer mounted on the sheet's wrapper must paint as one mounted on main), A2 (the rule reader names a child's
+    position in any reachable state and in every stylesheet), A3 (the tool names main and each child of main that
+    forms a stacking context by any trigger, and checks by paint); each red by its plant and green three runs
+    unplanted; the tool's default base repaired. None uses a short page: all three run again once the centring is
+    merged. A SLIP, said by the seat: two of its commits carry the chair's session in their trailer; history is not
+    rewritten; every prompt since says a commit's trailer is the seat's own.
+  - 12. THE LANDING'S ROW IS NOT REPRODUCED. SITE-PAGE LANDING 8 closed `STOP <waits for the ground>` (ce993044, no
+    product file): the first-frames reading is within in every sitting and pooled over thirty paired runs. One thing
+    repeats: on the rebuilt page about one frame a pass drops at the Realm Cartographer section (27 drops in 20 runs
+    against the base's 2, in two containers), within T-52's rule and over by a hair by paired differences; main-thread
+    time there is near equal. RULED: by T-52 it is not a finding and does not hold the lane; a taking-away measure of
+    it is OWED as an optional trace on its own branch, ordered after the window resets (point 16), told to the owner.
+  - 13. THE SURVEYOR'S TAB ON A PHONE (P42's amend). SITE-DEFECTS I read seventy pages at three phone sizes
+    (3942aa2bc): at rest the tab meets only pages' own Back controls (four kinds of page), and NO place on its own
+    edge is free at all three sizes: the STOP its prompt named. Two choices pictured, nothing built (3cb322007): A,
+    the tab flush under the header on its own edge with three pages' Backs lowered 8 px; B, the tab hung from the
+    header's foot, no page changed. SENT TO THE OWNER with the chair's recommendation B (A changes three pages' own
+    controls, the dossier's among them, which no lane changes without his word). HIS CHOICE; the seat waits for it.
+  - 14. THE DOORS. DOORS 25 built its first unit (4af42013b): the arm now renders the real panels with a settlement
+    open and reads every text and spoken name on both faces, the town's own data set aside by value; its three plants
+    red on exactly that row and its control green. It is on the table of the twenty sentences for the owner; nothing
+    of that table is built.
+  - 15. THE SHARED CONTROLS, AND A CAPTION'S WAVE WRONG A SECOND TIME. SHARED CONTROLS 6 pushed unit 6's pictures
+    (38765e865, today d2e2fa2e93 beside rebuilt 5053d7f3ff). Its pictures of the switch show weight and a rule, drawn
+    BEFORE the chair's ruling of T-58 (a switch tells its chosen side by the filled box) reached the seat: NOT SENT to
+    the owner. The dossier's two pictures of the phone's tab strip WERE sent (T-54: a shared part that lands on a
+    dossier page goes to him first). THEIR CAPTION SAID 'WAVE 8'. The record files the shared controls across waves 2,
+    3 and 8, and records the same slip once before (the list of pictures since T-49). Corrected to the owner in the
+    same turn. T-55 RESTATED SO IT CANNOT BE MET BY MEMORY: before a caption names a wave, the handoff is searched for
+    the lane's own name and the line is read.
+  - 16. THE USAGE WINDOW NOW BOUNDS THE NIGHT (operations; no figure is written here). Read at 03:54 UTC; its reset is
+    2026-12-15 15:00 UTC, with no overage. At the night's pace the chair's stop line falls at about 05:20 UTC, BEFORE
+    the release can be declared (the ground's remaining units, the join of about ten lanes and their readers need more
+    than what is left). THE OWNER WAS TOLD A SECOND TIME, with the line, the order of what remains (the centring and
+    the pop-up he asked for tonight; the ground joined so one tree holds every rebuilt page; the readers on the
+    engine, figures and veil lanes) and the two optional measures that wait for the reset (points 9 and 12); the order
+    and the line are his to change. RULE 23 STANDS: no seat is slowed, held or re-tiered to save allowance; work is
+    ORDERED by what the release needs first, and what is optional is ordered last. AT THE LINE: every running seat is
+    interrupted to write STATE whole, push and close STOP; a last entry names every lane's tip and its next seat's
+    work; the private hand-over file goes to the owner.
+  - 17. OWED, in the chair's order. SEATS: FIGURES 15 at FIGURES CHECK 14's close; SHARED CONTROLS 7 if its
+    predecessor closes without the filled box; SITE-GROUND 13 (the narrow column and THE PAPER LAW's rows; the guards'
+    and the shapes' branches merged with every proof run again; the paper's cost cure when its measure proposes it;
+    one room for every sheet), then the ground's ONE join by the joiner and the closes that wait for it (Pricing, the
+    sign-in family, Create's first screen and form, the landing, the Compendium), a reader for each; SITE-PAGE SIGNIN
+    11 (the plan's remaining steps; the mail pages' trailing room; the lines centred if the owner keeps them) and the
+    family's reader; a second defects reader after P42's amend; a reader for DOORS 25's arm; builders for the engine
+    and the veil only if their readers amend; READER CLOSE 19. PICTURES OWED TO THE OWNER as they land: New password
+    and Verify three ways; the paper today beside balanced; the pop-up with the full-width buttons and at each of the
+    three addresses; the form's top with 'Designer mode'; the doors' table of sentences. OPEN WITH HIM: the reset
+    mail's landing; a reset and the account's other devices; the Surveyor's tab, A or B; the order of what remains.
