@@ -604,3 +604,75 @@ sentence to the character. The door asked of the registry; one row added to the 
    contain serializable JSON." It cannot be met while the door is closed (the pack branch then writes nothing and says
    UNIT 3's sentence). Found by DOORS CHECK 6 on the base's own code, present alike on the base, the join and the lane;
    evidence on `lane/doors-check-6-2026-12-08` at dc0c82b229. NOT BUILT, by the chair's word.
+
+## UNIT 1: BUILT (the arm carried into the row with a settlement open)
+
+`tests/components/doorsCuresCensusRows.test.jsx`, its first row (the Realm closed, a settlement open). The arm's other
+rows and DOORS 23's plants are not touched. At the tip with the row carried: GREEN, 8 of 8.
+
+| | before (DOORS 23) | after (DOORS 24) |
+|---|---|---|
+| the row | "a settlement open: the dossier and the ledger stand; the letter, the Auspice and the temper picker are withheld" (the town Anyuan; no word of the page read) | "... are withheld; the screen's own words name neither the auspices nor the letter" (the town "Auspice Letterholt"; the page as rendered, lower-cased, DOES hold `auspic` and `letter`, from the dossier; the screen's own words hold neither, each by `expectAbsentWithAnchor`, its anchor the head's title "the dm screen") |
+| the guarantee, word for word | "WITH NOTHING OPEN, THE DM SCREEN NAMES NEITHER THE AUSPICES NOR THE LETTER WHILE THE REALM IS CLOSED; AND ITS EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE WITH THE REALM CLOSED AND WITH IT OPENED." | "WHILE THE REALM IS CLOSED THE DM SCREEN'S OWN WORDS NAME NEITHER THE AUSPICES NOR THE LETTER, WITH NOTHING OPEN AND WITH A SETTLEMENT OPEN; AND ITS EMPTY LINE NEEDS NO VARIANT: IT IS THE SAME LINE WITH THE REALM CLOSED AND WITH IT OPENED." |
+
+THE REGION THE NEGATIVE READS: the page as rendered, on the face it opens on (DM view), LESS the dossier's body. What
+is read: the head (the title "The DM Screen" and any eyebrow or subtitle it is given), the faces' control ("DM view",
+"Player view"), the panels' titles and kickers ("Dossier", and "Session prep" were it shown) and the lines the screen
+itself writes. What is outside it: the dossier's body, which is the made town's own data, its name line and its facts
+line (size, souls, institutions, named folk), taken out of a copy of the page before the read (`screenOwnWords`). WHY:
+a made town's name or prose may lawfully hold either word; the row's town is named with both, and the row holds that
+the page holds them and the screen's own words do not, so the region is shown to exclude exactly the dossier's body.
+The ledger, which stands while the Realm is closed, is the arm's module double (as before): its own words are not read
+here.
+
+PLANT 10 (CONFIRMED), numbered on from DOORS 23's PLANT 9, in `DmScreen.jsx`: a subtitle on the head that names the
+letter, given only while a settlement is open and the Realm closed. RED: 1 of 8, exactly this row; the other seven green
+(the nothing-open row green: no settlement, no subtitle). AT DOORS 23's ROW (before the carry) the same plant passes:
+that row read no word of the page. Taken out: `DmScreen.jsx` equal by sha256 (aaeb33d03d39d9c1).
+
+## UNIT 2: BUILT (one sentence that names a closed thing)
+
+THE CURE: `src/components/account/AccountDataPrivacySection.jsx` asks the registry (`doorClosed(DOOR.CUSTOM_CONTENT)`)
+and prints, while custom content is closed, the sentence that names only what the import takes; opened, the base's
+sentence to the character. The second sentence (D4, RULED-4) is unchanged and its pin green. TABLE ROW:
+`tests/helpers/doorSites/customContent.js`, `AccountDataPrivacySection.jsx`, cure `withheld`, "the import introduction
+does not name custom content".
+
+FOR THE OWNER'S VETO:
+
+| page and moment | old | new (while custom content is closed) |
+|---|---|---|
+| the Account page, "Data and privacy", under "Import my data": the introduction a signed-in person reads before choosing an export file | "Bring settlements, campaigns, and private custom content in from an export file." | "Bring settlements and campaigns in from an export file." |
+
+No new word: the new sentence is the old one with the closed thing left out. Opened, the old sentence returns.
+
+THE ARM: `tests/components/doorsCuresImportIntro.test.jsx` (new), the section as rendered. Closed: the introduction is
+"Bring settlements and campaigns in from an export file. Imported records are added to this account. Nothing you have
+is overwritten.", and, lower-cased, it does not hold "custom content" (`expectAbsentWithAnchor`, anchor "settlements
+and campaigns"). Opened by the one helper: the base's sentence and the second, to the character. RED FIRST
+(CONFIRMED): before the cure, 1 failed, 1 passed of 2 (the closed row red, received the base's sentence; the opened row
+green). AT THE TIP: 2 of 2.
+
+PLANT 11 (CONFIRMED): the door struck (`customContentOpen` forced true). RED: 1 of 2, the closed row. Taken out:
+`AccountDataPrivacySection.jsx` equal by sha256 (66cbaf568f25a2fd).
+
+## THE RUNS ON THE TIP, by name (`sh scripts/gate-tail.sh`)
+
+One run of 17 files: the two arms; `tests/components/doorSites.walker.test.js`; `tests/lint/presumedThings.walker.test.js`
+(the register's own test); `tests/lint/negativeAssertionAnchor.walker.test.js`; `tests/lint/styleLaw.walker.test.js`;
+`tests/lint/sovereigntyLightingContract.walker.test.js` (a test file added); and every test that reads the changed
+file, by search (`grep -rl AccountDataPrivacySection tests`): `accountShareTakeDown`, `accountPage.deleteAllScrub`,
+`accountPage.deleteAllSettlements`, `accountPage.deleteAllCampaigns`, `accountW4d`, `accountDataPrivacySection`,
+`premiumGateSingleSource`, `phantomQuota`, `customContentReaders.walker`, `wordsBuildC.pins`. 16 of 17 files green;
+343 passed, 1 failed of 344.
+
+- THE ONE RED: `sovereigntyLightingContract.walker`, "THE CENSUS IS AN ASSERTION ...": the estate's file count, 4188
+  at the tip against 3996 recorded; 4187 at the base d31c879a84 (scratch worktree, same red). The base's red, known on
+  this lane since DOORS 19 (UNIT 3); +1 is this unit's new test file. Nothing re-recorded.
+- THE WALKERS, before (d31c879a84, scratch worktree) beside after (the tip): `doorSites.walker`,
+  `presumedThings.walker` and `negativeAssertionAnchor.walker` together 56 of 56 at both. The door sites' tables: rows
+  customContent 12, guide 15, selling 11, works 12 = 50 before; 13, 15, 11, 12 = 51 after. Files under src/ that ask
+  the registry or mount the door: 46 before, 47 after. WHY THEY MOVED: UNIT 2's one row and its one asking file. The
+  register door `node scripts/presumed-things-door.mjs --check`: exit 0 (fresh 0, stale 0, banked 4636): the new
+  sentence is no fresh presumed thing.
+- The anchor walker green with both arms' negatives anchored.
