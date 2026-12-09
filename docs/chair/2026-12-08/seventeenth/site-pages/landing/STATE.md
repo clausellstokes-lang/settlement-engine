@@ -1524,3 +1524,20 @@ Built and pushed: A (147503008), B and C (5abdfd2a6, the product: the closer's h
 THE CHAIR ON THIS SEAT'S TWO DOUBTS (02:15 UTC, read after the STOP was written; both accepted as measured): (1) AT 390: absent on both builds, nothing to compare (`#closer` absent at 390 by 844 with touch and without; the page 1,125 px on both); 17e not taken, unit E(2) at 390 empty; no picture of a thing that is not there. (2) The gold action (13 to 14 px) and "Full pricing" (12 to 14 px) are inside the guarantee's words; the owner's row names all five floored texts (above). Unit C's proof is the proof by taking away asked for: 0 differing pixels of 1,035,360 with the five at the base's sizes, the section at one document y in both; the 781,227 at the section's own place on each page is placement, not drawing. The owner may ask for the section to the pixel: a later unit, not this lane's.
 
 SITE-PAGE LANDING STOP <F, the scroll proof's reading (iii)>
+
+## SITE-PAGE LANDING 8
+
+Seated at `git rev-parse HEAD` = 26a0a9a2db35a8194888c0269a71b5e3693d3e73 (the local checkout stood at 6c450fa07; fast-forwarded to the pushed tip, the tree clean). THE WHOLE SEATING: the scroll proof's reading (iii) at 1440, measured and named; no product file changed. J, the newest commit of the join the tip holds (`git merge-base HEAD origin/lane/fourth-join-2026-12-06`): 36da4bddd50fa3510a248b78cf6b2f819630c07f; `git merge-base --is-ancestor ea155aa2a J`: yes; J an ancestor of 5abdfd2a6: yes. The landing's own product changes since J (`git diff --stat 36da4bddd 5abdfd2a6 -- src`): 7 files, HomeLanding.jsx, generate/FoundingWorlds.jsx, home/LandingArtifacts.jsx, home/LandingBelowFold.jsx, home/WelcomeJourneyBackdrop.jsx, loadingJourney/JourneyFilm.jsx, copy/landing.js.
+
+THE SETUP (scratch, never pushed): `npm ci` in the checkout (package.json and its lock equal across ea155aa2a..HEAD); worktrees `/home/user/w-base` (ea155aa2a), `/home/user/w-J` (36da4bddd), `/home/user/w-tip` (5abdfd2a6), each with the checkout's node_modules linked; `vite build --outDir /home/user/builds/<base|J|tip>`; `vite preview --strictPort` on 4191 (base), 4193 (base, a second server), 4194 (J), 4192 (tip). THE TOOL: `tools/scrollPasses.mjs --hold-film --width 1440 --route /home`, unchanged; a sitting by `tools/sitting.sh` (A then B, one run each, ten times), read by `tools/readSitting.py` (both added by this seat; the counting is the tool's). Sittings' raw lines under `/home/user/proof`.
+
+### UNIT 1, THE CONTAINER'S NOISE: ea155aa2a BESIDE ITSELF (02:47 to 02:54 UTC, ten runs a side, turn about, A on 4191 first)
+
+THIS CONTAINER IS IN THE FAST REGIME, LANDING 6's (raster about 1.25 ms a frame, 1 to 5 drops after the fourth), NOT LANDING 7's (about 2.1 to 2.4 ms, tens to hundreds). Frames a run 984 on both, page 10,694 px on both.
+
+| Runs 1 to 10 | Raster ms a frame | Dropped after the 4th (of 972) | First four: drops a pass |
+|---|---|---|---|
+| A (4191) | 1.318, 1.306, 1.280, 1.242, 1.386, 1.281, 1.233, 1.249, 1.300, 1.285 | 5, 4, 1, 1, 2, 1, 4, 4, 3, 1 | 0.33, 0.67, 1.00, 1.00, 1.00, 0.67, 0.67, 1.00, 0.67, 1.33 |
+| B (4193) | 1.273, 1.245, 1.250, 1.176, 1.212, 1.298, 1.246, 1.246, 1.213, 1.325 | 2, 1, 1, 4, 2, 3, 1, 3, 3, 4 | 1.00, 0.67, 1.00, 1.00, 1.00, 1.00, 0.33, 1.00, 0.33, 1.00 |
+
+(i) raster: A 1.288 against B 1.248, difference 0.040, twice the standard error 0.039 (paired 0.040 against 0.040): AT THE LINE, a build against itself; so on reading (i) a difference of about 0.04 ms is noise here. (ii) after the fourth: 2.6 against 2.4, difference 0.2, twice the standard error 1.244: within. (iii) the start of a pass: 0.833 against 0.833, difference 0, twice the standard error 0.253 (paired 0.199): WITHIN. The rule CAN see a difference of LANDING 7's size (0.334) on reading (iii) in this container, so unit 2 runs at TEN runs a side. Drops at frames 189 to 233: one in run 8 of each side, none else in twenty runs.
