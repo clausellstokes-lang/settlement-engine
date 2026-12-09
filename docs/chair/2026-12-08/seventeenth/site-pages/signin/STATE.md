@@ -1533,3 +1533,64 @@ GATES BY NAME (32 files: every test that names AuthModal or AuthPanel, 25, with 
 equal to unit 0's line for line (59 lines). No golden, snapshot or stored figure moved.
 THE FIELD TABLE: `EQUAL (1354 lines)`, exit 0 (`signin11/fieldTable-compare-step2.txt`). THE BOX CENSUS, unit 0 beside
 step 2: `EQUAL: 148 controls the same, 0 lines moved, 22 rows` (the heading's words are not a control).
+
+### THE CHAIR'S RULINGS RECEIVED BY SIGNIN 11 (2026-12-09 04:58 UTC), for the successor
+
+(1) The forgot flow's FIRST step's "Back to sign in" (under "Continue") also takes the full width (`full` on the
+`PlainButton` at the end of `ForgotPasswordFlow.jsx`'s email step), for the owner's reason, consistency; his to strike.
+NOT BUILT (the stop came first): one line, its arm (extend `SIGNIN 11 unit 0` to the email step), plant `narrow`, field
+table EQUAL, box census (that control's width alone, in popup-reset-email and page-reset-password, at both widths).
+(2) The two headings with no copy key taken from the route table's own titles: ACCEPTED, no new word; listed for the
+owner as his to strike with the heading by state.
+
+## FOR THE OWNER (added by SIGNIN 11)
+
+- In the forgot-password steps of the sign-in pop-up, "Start over with a different email" (the security question) and
+  "Back to sign in" (after the link is sent) are now the full width of the column, their words centred, like "Forgot
+  password?" (the chair's ruling, yours to strike). Still plain buttons, not gold; they do the same thing.
+- The pop-up's heading now says what the form is: "Welcome back" when signing in, "Create your account" on the Create
+  Account tab, "Reset your password" after "Forgot password?". It changes as you switch, and comes back to "Welcome
+  back" when you return to sign in. Yours to strike.
+- Nothing else a visitor sees moved: the pop-up still opens in sign in from every button that opens it today.
+
+| THE WORDS THAT MOVE (ruling (vi)), old beside new | old | new |
+|---|---|---|
+| the pop-up's heading, create account | Welcome back | Create your account (the /register page's heading and tab title today) |
+| the pop-up's heading, forgot password | Welcome back | Reset your password (the /reset-password page's heading and tab title today) |
+| the pop-up's heading, sign in | Welcome back | Welcome back (unchanged) |
+| (step 3, not built: the pages' three foot lines, the name line, the reset page's deck leaving; the /account refusal line carried into the pop-up as its `notice`) | | |
+
+| THE FIGURES (ruling (vii)) | old | new |
+|---|---|---|
+| (none moved: the phone census's failure block equal to the base's, 59 lines, at unit 0 and step 2; the floor of live routes 26; the three rows move with step 3, not built) | | |
+
+## RESUME PLAN (after SIGNIN 11)
+
+BUILT: unit 0 (`59e194e39`), step 2 with the heading by state (`837cacfaa`). PUT DOWN: nothing (no step partly built).
+NOT STARTED, in order (each as the measure's unit F writes it, with the chair's rulings in SIGNIN 11's prompt, kept in the
+chair's record):
+0. The chair's ruling (1) above: one line, its arm and proofs, one push.
+1. TAB KEPT INSIDE (ruling (iii)). THE CAUSE, FOUND: the card's key guard in `AuthModal.jsx` (`onKeyDown`: every key but
+   Escape stops its propagation) keeps Tab from reaching the focus trap, which listens on `window`
+   (`useDialogFocusTrap.js`); the trap's own wrap (last to first, Shift+Tab first to last) is already written. THE CURE:
+   let Tab pass as Escape does (`if (e.key !== 'Escape' && e.key !== 'Tab') e.stopPropagation();`), no other key changed.
+   Global `keydown` listeners on `window`/`document` (CommandPaletteHost, WorldMap, AccountMenu and others) were searched:
+   only AccountMenu acts on Tab, inside its own open menu. THE ARM, DRAFTED (not in the tree): a describe "SIGNIN 11 Tab"
+   in the spec, the three states (sign in, create account, forgot password) at 1440 x 900: focus the first control
+   (Close), press Tab count+3 times, the focus inside the dialog every time; Shift+Tab from the first reaches the last.
+   Plant: Tab stopped again. Gates: `authModalKeyGuard` (Enter, Space, Escape, backdrop: must not move), `signinSheet`,
+   `authMobileReflow`, the field table (its tab order rows) EQUAL.
+2. STEP 3, then the pictures (prompt point 6, ALONE, sha to the chair at once), then the New password redirect proof
+   (prompt point 5), then steps 4 and 5, last the recovery-arrival measure (ruling (v), scratch tree, one paragraph).
+   FOR STEP 3, FOUND: /signin's page also prints the New password success line (`auth.setNew.signInNotice`, through
+   `passwordSetNotice.js`'s memory flag, read once and cleared on mount, SignInPage.jsx 61-63 and 112). The pop-up at
+   /signin must print it too, or SIGNIN 9's line is lost when the page goes: the pop-up's `notice` is a refusal object
+   today (step 2), so App (or AuthModal, reading the flag when it opens in sign in) carries this line beside it. The
+   refusal helper to move is `guardedNextRefusal` (SignInPage.jsx 44-56; it reads `window.location.search`).
+SETUP: as SIGNIN 10's. Readings of this seat under `signin11/`: the box census at step 2 (`boxes-step2.json`) and the
+field table (`fieldTable-step2.json`) are the next step's base. The base's own five reds stand (`voiceMechanics` 2,
+`negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`, `phoneChromeFloor.census` 1).
+PICTURES OWED TO THE OWNER: those of prompt point 6 (after step 3); none pushed by this seat. Unit 0's two states and the
+heading by state go into them.
+
+SITE-PAGE SIGNIN 11 STOP <Tab, before it>: unit 0 and step 2 BUILT (the two forgot-password buttons full width; the pop-up takes its state, success and notice, its heading by state); Tab, steps 3 to 5, the pictures and the recovery measure not started, by the chair's stop for the usage window
