@@ -51,9 +51,10 @@ pick-up file says.
 | LOOK HOUSES 2 (builder), successor of 1 | `lane/dossier-look-houses-2026-12-11` | aeee942f9f | `prompts/START-LOOK-HOUSES-2.txt` | `LOOK HOUSES 2 BUILT <sha>` or `LOOK HOUSES 2 STOP <where>` |
 | LOOK FACE CHECK 1 (reader) | `lane/dossier-look-face-check-2026-12-11` (new, from the houses' branch at its commit 2) | ee5e103f67 | `prompts/START-LOOK-FACE-CHECK-1.txt`, with the seating message's two newer words (E-24 point 6) | `LOOK FACE CHECK 1 READ <sha>` or `LOOK FACE CHECK 1 STOP <where>` |
 | LOOK LEDGER 1 (builder), successor of LOOK MERGE 2 | `lane/dossier-look-f2-2026-12-05` | ae084c194c | `prompts/START-LOOK-LEDGER-1.txt`, with the seating message's four additions (E-24 point 7) | `LOOK LEDGER 1 BUILT <sha>` or `LOOK LEDGER 1 STOP <where>` |
-| LOOK HOUSES PICTURES 1 (pictures in the app; commits no source), BRIEFED, NOT SEATED | `lane/dossier-look-houses-pictures-2026-12-11` (new, from the houses' branch once Services' twin is built) | to be read by name at seating | `prompts/START-LOOK-HOUSES-PICTURES-1.txt` | `LOOK HOUSES PICTURES 1 TAKEN <sha>` or `LOOK HOUSES PICTURES 1 STOP <where>` |
+| LOOK HOUSES PICTURES 1 (pictures in the app; commits no source) | `lane/dossier-look-houses-pictures-2026-12-11` (new, cut from the houses' branch at its tip) | 4e5a5edd0e | `prompts/START-LOOK-HOUSES-PICTURES-1.txt`, with the seating message's five additions (E-36 point 7): Institutions alone | `LOOK HOUSES PICTURES 1 TAKEN <sha>` or `LOOK HOUSES PICTURES 1 STOP <where>` |
 | LOOK FRAME 1 (builder) | `lane/dossier-look-frame-2026-12-11` (new, cut from the look's lane at its tip) | 74692b4e98 | `prompts/START-LOOK-FRAME-1.txt`, with the seating message's five additions (E-33 point 5) | `LOOK FRAME 1 BUILT <sha>` or `LOOK FRAME 1 STOP <where>` |
 | LOOK LEDGER 2 (builder), successor of LOOK LEDGER 1 | `lane/dossier-look-f2-2026-12-05` | 74692b4e98 | `prompts/START-LOOK-LEDGER-2.txt` | `LOOK LEDGER 2 BUILT <sha>` or `LOOK LEDGER 2 STOP <where>` |
+| CREATE SEARCH CHECK 1 (reader) | `lane/site-page-create-check-2026-12-11` (new, cut from the Create lane at its tip) | f9894f8f90 | `prompts/START-CREATE-SEARCH-CHECK-1.txt` | `CREATE SEARCH CHECK 1 READ <sha>` or `CREATE SEARCH CHECK 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -302,6 +303,18 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   Resources' guard on it), then the stale sample towns, the failed card's colour, Resources' pages. FOUR LANES ACTIVE:
   SITE-PAGE SIGNIN 15, LOOK HOUSES 2, LOOK FRAME 1, LOOK LEDGER 2. The pattern's guard adds two to three sittings to
   the look's forty.
+- TWO CLOSED, TWO SEATED (E-36). LOOK HOUSES 2 CLOSED `STOP <unit 1, before the build>` at 4e5a5edd0e, idle with
+  nothing unpushed: the label on a phone, the fabric's cure, the wrapper and gap, and THE LINK'S FORM (one constant,
+  `src/design/organic/lookLink.js`) are built on Institutions' twin; Services is measured and drafted
+  (`DRAFT-SERVICES.patch` beside the houses' STATE), not built. The houses' branch has NO WRITER. RULED: the links
+  inside the live voice lines keep the gold until the voice's own unit. SITE-PAGE SIGNIN 15 CLOSED `STOP <E-32 point
+  3, before it>` at d237a01441, idle with nothing unpushed: a signed-in person sets no flag (754ce0c52c); E-32 points
+  3 and 5 are left. The sign-in lane has NO WRITER. P9 MEASURED: the Account page's reset mail can be handed on to New
+  password with nothing changed on the hosted service (two lines); not built, the owner's to say. SEATED at 17:54 UTC
+  on 2026-12-11: LOOK HOUSES PICTURES 1, session_01FE9mEviWRxmv8Pe3sq3EQm (Institutions alone, in the app); CREATE
+  SEARCH CHECK 1, session_01FE9mExHKALTv4fKq2BeUFT (reader). FOUR LANES ACTIVE: LOOK FRAME 1, LOOK LEDGER 2, LOOK
+  HOUSES PICTURES 1, CREATE SEARCH CHECK 1. Two rulings for the frame: the glide is not carried; the page's width is
+  not the list's to set.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -377,8 +390,8 @@ pass by eye too.
 11. A PINNED CENSUS TOTAL THAT STANDS RED CANNOT TELL ONE UNSIGNED ROW FROM SEVERAL (E-34 point 5): before the owner
    signs a census's total, the joiner lists the rows the look's lanes appended to it (each lane's STATE names its own)
    and shows the figure found equal to the pinned total and those rows, and no more. Today: the security census of
-   house descriptions, 19 pinned, one row appended by the houses' lane for Institutions and one more to come for
-   Services.
+   house descriptions, 19 pinned and 20 found, one row appended by the houses' lane for Institutions; Services needs
+   none there (E-36 point 3).
 
 ## The owner: what is with him now
 
@@ -387,7 +400,9 @@ pass by eye too.
    line of this account's usage binds.
 2. OPEN WITH HIM, SEVEN (the seventeenth chair's pick-up, item 31; its eighth, the stop line, ended with the other
    account). Nothing is built on any. Only one holds a builder and only that one was named again by this chair: A or B
-   for the Surveyor's tab on a phone.
+   for the Surveyor's tab on a phone. One has changed since: where the Account page's reset mail lands was held to
+   need a new address on his hosted sign-in service; MEASURED (E-36 point 5), it needs nothing there, two lines hand
+   the arrival on to New password; it is still his to say, and he was told the measure.
 3. HIS TO STRIKE: items 32 to 36 of the seventeenth chair's pick-up with T-66's six on the search; E-1 point 5's
    rulings where they show on a page.
 4. HIS TO WRITE: the seven sentences that say how a thing is sold, are legal text, are what a search engine shows or

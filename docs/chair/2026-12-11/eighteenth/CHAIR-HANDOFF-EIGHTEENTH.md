@@ -1758,3 +1758,79 @@ The pick-up file beside this one is kept current; this file is the record of rul
     on it, about one. Every later twin's guard is born on it and is the smaller for it, since the comparison is no
     longer copied into each. Two to three sittings, against nine plants that no test caught and seventeen tabs still
     to be built on the pattern.
+
+- **E-36 TWO SEATS CLOSED AT THEIR LINES AND TWO SEATED; THE VOICE'S LINKS KEEP THE GOLD UNTIL THE VOICE'S OWN UNIT;
+  THE RESET MAIL CAN BE HANDED ON WITH NOTHING CHANGED ON THE HOSTED SERVICE; TWO RULINGS FOR THE FRAME (written 17:56
+  UTC on 2026-12-11).**
+  - 1. LOOK HOUSES 2 CLOSED `LOOK HOUSES 2 STOP <unit 1, before the build: the context line>` at 4e5a5edd0e (its word
+    of 17:46 UTC; the tip read by name at 17:51 UTC, the seat read idle and nothing unpushed). BUILT, each red first
+    with a plant and the signing tool EQUAL after each: unit 0, the label on a phone (d851a96c92; measured, not
+    armed); 0b, a fabric entry takes no contact (78a21efbd4); 0c, the wrapper and the gap (d066a932ab); 0d, THE LINK'S
+    FORM (39115aa69c): ONE constant in ONE new module, `src/design/organic/lookLink.js`, handed to the live link
+    through its own style; an arm mounts the roll with the town's index of names, where the base drew 253 gold links
+    on the city's owner page, and a plant that leaves 81 gold reds it; the mentions inside a description are drawn
+    through a mirror of the live part that draws them, since that part hands its links no style; no minted page moved,
+    since pages are still minted with names unresolved (owed: E-29 point 3). SERVICES: its measure is accepted (E-33
+    point 6) and its build is not started. The seat's draft (twin, view, sheet, guard, the walker's row) is kept whole
+    as `DRAFT-SERVICES.patch` beside the houses' STATE and applies on the tip; its guard ran green, 13 of 13 with the
+    corpus. Not in it: the band (E-29), the link's constant, and the arms for both.
+  - 2. RULED, THE VOICE'S LINKS. The seat named that the links inside the live voice lines keep the gold. THEY KEEP IT
+    UNTIL THE VOICE HAS ITS OWN UNIT. The voice is one live part that every tab shares; it is on no family's list, and
+    a twin does not reach into a live part (P3). So a rebuilt tab shows two kinds of link until then: its own names in
+    ink, the voice's in gold. The pictures seat photographs one of each on one tab, and the owner is told with the
+    pictures.
+  - 3. E-33 POINT 6 IS CORRECTED IN ONE THING, by the seat, and I take it: Services' twin needs its row in the
+    INVENTORY of the walker `tests/lint/houseDescReader.walker.test.js`, a list with no pinned total: an append, and
+    nothing to sign. The security census `tests/security/houseDescReadCensus.test.js` needs NO row for Services (its
+    rows' case stayed green with the draft). That census stands at 20 found against 19 pinned, one row, Institutions'.
+    The pick-up's item 11 is corrected with it.
+  - 4. SITE-PAGE SIGNIN 15 CLOSED `SITE-PAGE SIGNIN 15 STOP <E-32 point 3, before it>` at d237a01441 (its word of
+    17:46 UTC; read by name at 17:51 UTC; idle, nothing unpushed). BUILT since E-32: its point 2 (754ce0c52c). A
+    signed-in person sets no flag and no form (a unit arm, red at the base; the guard removed reds it); the Guide's
+    rung pressed by a signed-in person ends on Create with no pop-up (a browser arm, red at the base, where the press
+    stayed on the Guide; the branch removed reds it); the openers' table has its column for a signed-in person. Its
+    gates: 70 files, the citation walker's second arm the only red, its 78 rows the base's. NOT STARTED: E-32 point 3
+    (both commits) and point 5. Its RESUME PLAN names each file and line, and warns that the prop at
+    `AppViews.jsx:163` feeds three other openers, so the change belongs at the two buttons and not at the prop.
+  - 5. P9 IS MEASURED AND IT CHANGES THE FIRST OF THE OWNER'S OPEN QUESTIONS (the pick-up's list of what is with him).
+    The question: shall the mail that the Account page's "Reset via email instead" sends land on New password? It was
+    held to need a new address on the hosted sign-in service's allowed list, which is his alone to add. MEASURED, on a
+    scratch tree, nothing committed: IT NEEDS NOTHING OF THE HOSTED SERVICE. The mail keeps landing where it lands
+    today and the client hands the arrival on: two lines in `src/AppViews.jsx`, and the reader ends on "Set a new
+    password" with its two fields; the lane's 59 browser arms stay green there. AT THE LANE'S TIP TODAY a person who
+    follows that mail ends on Create, signed in by the link's own session, and is not asked for a new password. NOT
+    BUILT: a question open with the owner is built on by no seat. He is told the measure; on his yes it is two lines
+    and an arm for the sign-in lane's next seat.
+  - 6. LOOK FRAME 1'S MEASURE (its word of 17:47 UTC; the table whole is in its STATE, pushed with unit 1's first
+    commit): no stop for unit 1, which it is building; its base: the signing tool EQUAL, the walkers red in the five
+    files and ten tests the look's STATE names. IN SHORT: a visitor on any of the three faces keeps the header row,
+    "How this was simulated", the search and the strips of tabs, and loses the rename, the Library's verbs, the
+    narrative's verbs, the action band, the pending bar, the notes, Crisis and Versions; nothing of the live frame is
+    pinned; the header's height is one property. The laws R1 to R14 can all be kept by a live component, the desk form
+    by a container's width. A switch of the frame would move about 76 test files, 257 rows of the sameness census and
+    41 rows of the observed shapes, and no cell of the two stored records. RULED, the two things it draws LESS than
+    the sample: (a) THE GLIDE IS NOT CARRIED. The sample's sheet makes every jump glide by a rule on the whole
+    document; a component's sheet sets nothing on the document, which every page of the site shares. The list's jump
+    lands at once, as every jump of the live dossier does today; no law of R1 to R14 names the glide. (b) THE PAGE'S
+    WIDTH IS NOT THE LIST'S TO SET. The sample's sheet lifts the kit's page width where the page stands beside the
+    list; the live list's sheet reaches no part but its own (P3). Whoever mounts the list gives the page its width by
+    a class of the mount's own, armed then, so that the column stands in one place with or without a list (R3). NAMED
+    FOR ITS LATER UNITS, ruled when each is reached and built on by no one now: the kit's verb cannot carry an action;
+    the kit's index tabs cannot carry a selection or tones; no shown page draws a read-only bar; the sample's foot
+    prints where the live page has none. A device of the kit is edited by no family's seat: those are units of the
+    look's own lane.
+  - 7. SEATED at 17:54 UTC on 2026-12-11. LOOK HOUSES PICTURES 1 (session_01FE9mEviWRxmv8Pe3sq3EQm), on the new branch
+    `lane/dossier-look-houses-pictures-2026-12-11`, cut from the houses' tip 4e5a5edd0e: INSTITUTIONS ALONE, in the
+    app, old beside new; its seating message adds five things to its start file (the tab; the four things no picture
+    has shown; the gap to measure against my simulation of E-28 point 5; that the frame round the tab is today's on
+    both sides; its line). WHY BEFORE THE HOUSES' NEXT BUILDER, though Services is not built: the owner has never seen
+    a rebuilt tab in the app, and the link's form, the gap and the phone's label all stand on Institutions now; and
+    the houses' next builder starts better once the pattern's module is on the look's lane. CREATE SEARCH CHECK 1
+    (session_01FE9mExHKALTv4fKq2BeUFT), a reader, on the new branch `lane/site-page-create-check-2026-12-11`, cut from
+    the Create lane's tip f9894f8f90. THE COUNT: LOOK FRAME 1, LOOK LEDGER 2, LOOK HOUSES PICTURES 1, CREATE SEARCH
+    CHECK 1.
+  - 8. THE QUEUE. The look's next free lane: LOOK HOUSES 3 (first the pattern's guard under Institutions' guard, by
+    picking the module's one commit; then Services from the draft, its guard born on the module, with the band, the
+    link's constant and their arms; then the minting with names resolved). The other lane, after the Create lane's
+    reader: SITE-PAGE SIGNIN 16 (E-32 points 3 and 5; short) and SITE-PAGE CREATE Q, in the order the reader's close
+    suggests; then the sign-in lane's reader; then ENGINE-CURE 16.
