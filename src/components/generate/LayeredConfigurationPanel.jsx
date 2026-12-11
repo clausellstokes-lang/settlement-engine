@@ -116,16 +116,24 @@ function ConstraintFolds() {
   const [queryOpen, setQueryOpen] = useState({});
   // Each fold's panel's insides (cure (a)), by fold id; in memory only.
   const [held, setHeld] = useState({});
-  const counts = {
+  // SITE-PAGE CREATE Q, cure (c) (E-42 point 2): a fold is opened by the search wherever the text matches a row of it with
+  // its filter at "All" (`matched`), and its line counts what it then shows, its panel's filter with the text (`counts`).
+  const filterOf = (id) => held[id]?.filterMode ?? 'all';
+  const matched = {
     institutions: useInstitutionsMatchCount(query),
     services: useServicesMatchCount(query),
     trade: useGoodsMatchCount(query),
+  };
+  const counts = {
+    institutions: useInstitutionsMatchCount(query, filterOf('institutions')),
+    services: useServicesMatchCount(query, filterOf('services')),
+    trade: useGoodsMatchCount(query, filterOf('trade')),
   };
   const onQuery = (text) => {
     setQuery(text);
     if (!text) setQueryOpen({});
   };
-  const openOf = (id) => (query ? (queryOpen[id] ?? counts[id] > 0) : !!restOpen[id]);
+  const openOf = (id) => (query ? (queryOpen[id] ?? matched[id] > 0) : !!restOpen[id]);
   const setOpenOf = (id) => (next) => (query
     ? setQueryOpen((m) => ({ ...m, [id]: next }))
     : setRestOpen((m) => ({ ...m, [id]: next })));

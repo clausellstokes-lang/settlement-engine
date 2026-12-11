@@ -99,11 +99,37 @@ export function goodsMatching(goods, search) {
     : goods;
 }
 
-// How many goods the panel shows for a text, its pills at "All" (the fold's count while the section's search stands).
-export function useGoodsMatchCount(query) {
+// A good's key and state as the panel reads them (GoodsPanel's getKey and getState, moved out unchanged for cure (c)).
+export function goodKeyOf(tier, name) {
+  if (tier === 'all') {
+    for (const t of (TIER_ORDER||[])) {
+      if (getGoodsForTier(t).find(g=>g.name===name)) return goodKey(t, name);
+    }
+  }
+  return goodKey(tier, name);
+}
+export function goodStateOf(goodsToggles, tier, good) {
+  const val = goodsToggles[goodKeyOf(tier, good.name)];
+  if (val==null) return { allow: good.on!==false, force: false, forceExclude: false };
+  if (typeof val==='object') return { allow: val.allow??true, force: val.force??false, forceExclude: val.forceExclude??false };
+  return { allow:!!val, force:false, forceExclude:false };
+}
+
+// The goods the panel shows for a text and its filter, sorted (GoodsPanel's `sorted`, moved out unchanged for cure (c)).
+export function goodsShown(goods, search, filterMode, goodsToggles, tier) {
+  const sortedAll = [...goodsMatching(goods, search)].sort((a,b) => a.name.localeCompare(b.name));
+  return filterMode==='all' ? sortedAll
+    : filterMode==='forced' ? sortedAll.filter(g => { const s=goodStateOf(goodsToggles, tier, g); return s.force&&!s.forceExclude; })
+    : sortedAll.filter(g => goodStateOf(goodsToggles, tier, g).forceExclude);
+}
+
+// How many goods the panel shows for a text and its filter (the fold's count while the section's search stands; SITE-PAGE
+// CREATE Q, cure (c): of what the fold then shows, the panel's filter with the text; "All" when none is given).
+export function useGoodsMatchCount(query, filterMode = 'all') {
   const tier = useStore(selectTierForGrid);
+  const goodsToggles = useStore(s => s.goodsToggles);
   const goods = useMemo(() => goodsOfTier(tier), [tier]);
-  return goodsMatching(goods, query).length;
+  return goodsShown(goods, query, filterMode, goodsToggles, tier).length;
 }
 
 function GoodsPanel({ query = '' } = {}) {
@@ -120,21 +146,9 @@ function GoodsPanel({ query = '' } = {}) {
 
   const goods = useMemo(() => goodsOfTier(tier), [tier]);
 
-  const getKey = name => {
-    if (tier === 'all') {
-      for (const t of (TIER_ORDER||[])) {
-        if (getGoodsForTier(t).find(g=>g.name===name)) return goodKey(t, name);
-      }
-    }
-    return goodKey(tier, name);
-  };
+  const getKey = name => goodKeyOf(tier, name);
 
-  const getState = good => {
-    const val = goodsToggles[getKey(good.name)];
-    if (val==null) return { allow: good.on!==false, force: false, forceExclude: false };
-    if (typeof val==='object') return { allow: val.allow??true, force: val.force??false, forceExclude: val.forceExclude??false };
-    return { allow:!!val, force:false, forceExclude:false };
-  };
+  const getState = good => goodStateOf(goodsToggles, tier, good);
 
   // Cycle: allow → force → exclude → allow
   const cycleGood = good => {
@@ -165,12 +179,7 @@ function GoodsPanel({ query = '' } = {}) {
   const bulkForce   = () => bulkSetGoods('force', bulkTierData);
   const bulkExclude = () => bulkSetGoods('exclude', bulkTierData);
 
-  const filtered = goodsMatching(goods, search);
-
-  const sortedAll = [...filtered].sort((a,b) => a.name.localeCompare(b.name));
-  const sorted = filterMode==='all' ? sortedAll
-    : filterMode==='forced' ? sortedAll.filter(g => { const s=getState(g); return s.force&&!s.forceExclude; })
-    : sortedAll.filter(g => getState(g).forceExclude);
+  const sorted = goodsShown(goods, search, filterMode, goodsToggles, tier);
   const excludedCount = goods.filter(g => getState(g).forceExclude).length;
   const forcedCount   = goods.filter(g => { const s=getState(g); return s.force&&!s.forceExclude; }).length;
   const allowedCount  = goods.filter(g => { const s=getState(g); return !s.force&&!s.forceExclude; }).length;

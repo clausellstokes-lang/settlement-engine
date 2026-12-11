@@ -2335,3 +2335,89 @@ and the filter that was pressed, however the list was shut meanwhile (old: a lis
 by hand while searching, came back with everything inside shut and its filter at "All"). 2. Accepted under the ruling:
 the same holds with no search at all: shut a list and open it again, and what was open inside it and its filter are as
 left (old: everything inside shut, the filter at "All").
+
+### CURE (c), THE COUNT AND THE FOLD (E-42 point 2): BUILT (this commit)
+GUARANTEE: THE COUNT ON A FOLD'S LINE IS OF WHAT THE FOLD THEN SHOWS, THE PANEL'S OWN FILTER AND THE TEXT TOGETHER, IN THE
+LINE'S THREE FORMS. A FOLD IS OPENED BY THE SEARCH WHEREVER THE TEXT MATCHES A ROW OF IT WITH ITS FILTER AT "ALL", AND
+SHUT BY THE SEARCH ONLY WHERE IT MATCHES NONE THERE; A FOLD WHOSE PRESSED FILTER HIDES EVERY MATCH STANDS OPEN WITH ITS
+FILTERS IN VIEW, THE PRESSED ONE MARKED.
+THE MEANS: the three count hooks take a filter (default "All", so every caller of one argument is unchanged): Institutions'
+passes it to `institutionsMatching` (the grid's own filter); Services' and Trade's read the panel's own filter through
+`servicesShown` / `goodsShown`, which are the panels' `filtered` and `sorted` moved out unchanged with their state reads
+(`serviceToggleOf`, `goodKeyOf`, `goodStateOf`; the panels now call them). `ConstraintFolds` reads each fold's held filter
+(cure (a)'s map) and keeps two counts: `matched` (filter "All") opens and shuts the fold, `counts` (the fold's filter)
+is its line. The filters' own figures ("Forced (n)", "Excluded (n)") are untouched. No word changed.
+THE ARM, `sectionSearch.test.jsx` "SITE-PAGE CREATE Q, cure (c)", two tests per fold: (1) "guild", one row forced and one
+excluded (required and out-of-tier houses not picked, since they cycle otherwise), then "Forced (1)", "Excluded (1)" and
+"All" pressed in turn: the line equals the rows shown after Expand All ("1 match", "1 match", then the whole); (2)
+"Forced (0)" pressed, the fold shut by hand, "guild" typed: the fold open, "Forced (0)" pressed, the line "No matches";
+"zzqx": the fold shut. RED AT 3a5c40347 (the arm in a scratch worktree of it): 6 failed, each at the line's words
+("28 matches", "23 matches", "2 matches" where 1 and none show). GREEN at this commit: 6 of 6; the file 23 passed, 2
+skipped. With every filter at "All" every figure of the pin is unmoved: the arms "commit 2a" and "point (2)" green and
+unedited.
+PLANTS, each red, each file restored with its sha256 shown equal: C1 Services' line counted at "All" (2 failed;
+LayeredConfigurationPanel.jsx 8f2a255da234792e); C2 the fold opened on the filtered count (3 failed, the fold shut over
+its filter; same file); C3 Trade's count at "All" (2 failed; TradeDynamicsPanel.jsx 0fab1718b6d7a88c); C4 Institutions'
+count at "All" (2 failed; InstitutionalGrid.jsx 6506cebe161305a8).
+WALKS, GATES AND BROWSER CASES: under "(c) WALKS AND GATES" below.
+FOR THE OWNER (c), his to strike: 1. With "Forced" or "Excluded" pressed inside a list, the count beside the list's name
+while you search is of what the list then shows (old: of everything that matched, whatever the filter). 2. If your
+pressed filter hides every match, the list stays open with the filter in view and its line says "No matches" (the case
+the chair named for you in E-42 point 2: rows still match under "All"; a line naming both figures would be new words,
+yours).
+
+### (c) WALKS AND GATES (at this commit's tree)
+`CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2 passed, exit 0 (20:44:18 UTC); on
+`createAdvancedCensus.test.jsx`: 4 passed (4), exit 0 (20:53:52 UTC), the expectation unedited: NO REQUEST MOVED, free or
+paid. The 46 named gates of (a): green but `proseNumerics`, whose diff is IDENTICAL to its diff at f9894f8f9 (the base's
+red, not mine). eslint clean. `e2e/create-search-held.spec.js` 4 of 4 and `e2e/create-search-echo.spec.js` 2 of 2.
+
+### THE READER'S TABLE (every test whose text this seat edited; old beside new)
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/sectionSearch.test.jsx | (no describe) | "SITE-PAGE CREATE Q, cure (a)": three tests, the return of a fold's insides however the fold was shut |
+| tests/components/sectionSearch.test.jsx | (no describe) | "SITE-PAGE CREATE Q, cure (c)": six tests, the line counts what the fold shows; a filter never shuts the fold |
+No existing test's text was edited.
+
+### FOR THE OWNER'S SIGNING: nothing. No census row, request, golden, snapshot, stored picture, stored figure or ceiling
+moved; no word changed or added; nothing stored, no storage key; the pin unmoved.
+
+### FOR THE JOINER: no shared file touched (`Disclosure.jsx` and `Button.jsx` unedited). New lane file
+`src/components/generate/foldState.js`.
+
+### RESUME PLAN (for a successor, from this section alone, with the start file START-SITE-PAGE-CREATE-Q.txt as E-48 amends it)
+0. `npm ci`. Scratch worktrees OUTSIDE the repository with `node_modules` linked; never `git stash`. Browser cases through
+   a scratch config, never committed: import the tree's `playwright.config.js`, keep only the `chromium` project and the
+   first web server (its `cwd` the tree), workers 1, traces off, `launchOptions.executablePath`
+   `/opt/pw-browsers/chromium`. Gates through `sh scripts/gate-tail.sh`, by name, each to its own file; the gate list is
+   "(a) GATES" above (P's list plus the readers of the three panels, the strip, the section and the wizard).
+1. BUILT AND TO KEEP HOLDING: (a) and (c), their arms in `sectionSearch.test.jsx`; every fold's insides live in
+   `ConstraintFolds`' `held` map through `useFoldState` (a panel's new view state goes there too, or a shut fold loses it);
+   the fold opens on `matched` (filter "All") and its line says `counts` (its filter).
+2. NEXT, IN THE START FILE'S ORDER: (k), then (f) with (j), (b), (d), (e), (g) with (l), (m), (h), and (i) at the close.
+   (k) AS MEASURED AND ACCEPTED (E-49 point 4): narrowed = a text OR a filter other than "All". Hand each bulk action only
+   the shown rows, every group counted as open: Institutions `bulkSetInstitutions(() => <the grid's filteredCatalog>,
+   tier, mode)` (required houses skipped by the action as today); Services `bulkSetServices(mode, <every service key of
+   the houses in servicesShown(...)>)`; Trade `bulkSetGoods(mode, <goodsShown(...) grouped by tier as bulkTierData
+   groups them>)`. A narrowed Reset: Services `setServiceToggles(<the bag less the shown keys>)`, Trade
+   `setGoodsToggles(<the bag less the shown keys>)`, Institutions its own 'reset' on the shown catalog. At rest the three
+   calls exactly as today. `ControlsStrip` takes a `narrowed` prop and prints "Force shown", "Reset shown", "Exclude
+   shown" while it holds (the chair's words, the owner's to veto; into the words' census by its own tool, old beside
+   new). THE ARM "commit 2b, point (2)" presses "Force All", "Reset" and "Exclude All" under every pin text and compares
+   the whole-list figures of the pin: under (k) its text must change for the pin's non-empty texts (the reader's table,
+   old beside new; the pin file itself is not re-taken), and the request walk of "point (6)" presses the bulk buttons
+   under "guild": read whether its census match holds before building.
+3. THE ECHO (i) at the close: the reader's method (READ.md on `lane/site-page-create-check-2026-12-11`): K1 to K4 on a
+   production build, the tip beside f9894f8f90. (c) adds two filter passes per key; not measured by this seat.
+4. The panels' insides (Institutions on the sheet, (e3)) and section (f) stay as SITE-PAGE CREATE P's RESUME PLAN points
+   2 and 3 say; untouched here.
+
+### THE CLOSE OF Q
+Built and pushed: unit 1, the pictures, alone (4304dadc0), accepted by the chair (E-49 point 4) with the measure; cure
+(a) (3a5c40347); cure (c) (this commit). Each push's end read through a file and the remote tip read by name equal to
+the local. Not started, by this seat's context line: (k) whole (three panels, the strip's three words through the words'
+census, the pin arm's text, both walks) would not fit after (c), and a cure half pushed is not a right close. (k) onward
+and (i) are the RESUME PLAN's.
+
+SITE-PAGE CREATE Q BUILT <this commit> (unit 1 and cures (a) and (c); (k), (f), (j), (b), (d), (e), (g), (l), (m), (h),
+(i) not started)

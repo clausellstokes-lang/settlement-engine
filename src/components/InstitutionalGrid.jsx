@@ -564,13 +564,13 @@ export function institutionsMatching(magicFiltered, search, filterMode, toggles,
   return result;
 }
 
-// How many institutions the grid shows for a text, its pills at "All" (the fold's count while the section's search
-// stands).
-export function useInstitutionsMatchCount(query) {
+// How many institutions the grid shows for a text and its filter (the fold's count while the section's search stands;
+// SITE-PAGE CREATE Q, cure (c): of what the fold then shows, the grid's filter with the text; "All" when none is given).
+export function useInstitutionsMatchCount(query, filterMode = 'all') {
   const tier = useStore(selectTierForGrid);
   const catalog = useStore(selectCurrentCatalog);
   const toggles = useStore(s => s.institutionToggles);
   const config = useStore(s => s.config);
-  return useMemo(() => Object.values(institutionsMatching(filterCatalogForMagic(catalog || {}, config), query, 'all', toggles, tier))
-    .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, toggles, tier]);
+  return useMemo(() => Object.values(institutionsMatching(filterCatalogForMagic(catalog || {}, config), query, filterMode, toggles, tier))
+    .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier]);
 }

@@ -82,11 +82,33 @@ export function servicesMatching(instServiceMap, search) {
   );
 }
 
-// How many groups the panel shows for a text, its pills at "All" (the fold's count while the section's search stands).
-export function useServicesMatchCount(query) {
+// A service's state as the panel reads it (the panel's getToggle, moved out unchanged for cure (c)).
+export function serviceToggleOf(servicesToggles, catalogName, svcKey, svcName, def) {
+  const val = servicesToggles[`${catalogName}_service_${svcName}`] ?? servicesToggles[`${svcKey}_service_${svcName}`];
+  if (val==null) return { allow: def.on!==false, force: false, forceExclude: false };
+  if (typeof val==='object') return { allow: val.allow??true, force: val.force??false, forceExclude: val.forceExclude??false };
+  return { allow: !!val, force: false, forceExclude: false };
+}
+
+// The houses the panel shows for a text and its filter (the panel's `filtered`, moved out unchanged for cure (c)).
+export function servicesShown(instServiceMap, search, filterMode, servicesToggles) {
+  return Object.fromEntries(Object.entries(servicesMatching(instServiceMap, search)).filter(([svcKey, {catalogNames, services}]) => {
+    if (filterMode === 'all') return true;
+    const catName = catalogNames[0] || svcKey;
+    const svcEntries = Object.entries(services);
+    if (filterMode === 'forced') return svcEntries.some(([n,d]) => serviceToggleOf(servicesToggles, catName, svcKey, n, d).force);
+    if (filterMode === 'excluded') return svcEntries.some(([n,d]) => serviceToggleOf(servicesToggles, catName, svcKey, n, d).forceExclude);
+    return true;
+  }));
+}
+
+// How many groups the panel shows for a text and its filter (the fold's count while the section's search stands; SITE-PAGE
+// CREATE Q, cure (c): of what the fold then shows, the panel's filter with the text; "All" when none is given).
+export function useServicesMatchCount(query, filterMode = 'all') {
   const currentCatalog = useStore(selectCurrentCatalog);
+  const servicesToggles = useStore(s => s.servicesToggles);
   const instServiceMap = useMemo(() => instServiceMapOf(currentCatalog), [currentCatalog]);
-  return Object.keys(servicesMatching(instServiceMap, query)).length;
+  return Object.keys(servicesShown(instServiceMap, query, filterMode, servicesToggles)).length;
 }
 
 export default function ServicesTogglePanel({ query = '' } = {}) {
@@ -117,14 +139,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
 
   const toggleKey = (instName, svcName) => `${instName}_service_${svcName}`;
 
-  const getToggle = (catalogName, svcKey, svcName, def) => {
-    const k1 = toggleKey(catalogName, svcName);
-    const k2 = toggleKey(svcKey, svcName);
-    const val = servicesToggles[k1] ?? servicesToggles[k2];
-    if (val==null) return { allow: def.on!==false, force: false, forceExclude: false };
-    if (typeof val==='object') return { allow: val.allow??true, force: val.force??false, forceExclude: val.forceExclude??false };
-    return { allow: !!val, force: false, forceExclude: false };
-  };
+  const getToggle = (catalogName, svcKey, svcName, def) => serviceToggleOf(servicesToggles, catalogName, svcKey, svcName, def);
 
   // Cycle: allow → force → exclude → allow
   // Toggles are keyed by the catalog key (svcKey), NOT the display institution
@@ -174,16 +189,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [instServiceMap, servicesToggles]);
 
-  const filtered = Object.fromEntries(Object.entries(
-    servicesMatching(instServiceMap, search)
-  ).filter(([svcKey, {catalogNames, services}]) => {
-    if (filterMode === 'all') return true;
-    const catName = catalogNames[0] || svcKey;
-    const svcEntries = Object.entries(services);
-    if (filterMode === 'forced') return svcEntries.some(([n,d]) => getToggle(catName,svcKey,n,d).force);
-    if (filterMode === 'excluded') return svcEntries.some(([n,d]) => getToggle(catName,svcKey,n,d).forceExclude);
-    return true;
-  }));
+  const filtered = servicesShown(instServiceMap, search, filterMode, servicesToggles);
 
   if (Object.keys(instServiceMap).length === 0) {
     return (

@@ -443,3 +443,45 @@ describe('SITE-PAGE CREATE Q, cure (a): the return holds however the fold was sh
     });
   }
 });
+
+// ---- SITE-PAGE CREATE Q, cure (c) (E-42 point 2): THE COUNT ON A FOLD'S LINE IS OF WHAT THE FOLD THEN SHOWS ----
+// The panel's filter and the text together, in the line's three forms. A fold is opened by the search wherever the text
+// matches a row of it with its filter at "All", and shut by the search only where it matches none there: a fold whose
+// pressed filter hides every match stands open, its filters in view with the pressed one marked.
+const shownRows = (c, id) => { pressIn(c, id, 'Expand All'); return rowsOf(id, foldOf(c, id)).length; };
+const firstRows = (c, id) => [...foldOf(c, id).querySelectorAll(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]')]
+  .filter((r) => !/^(Required|Out-of-tier)/.test(r.getAttribute('title') || ''));   // required and out-of-tier houses cycle otherwise
+describe('SITE-PAGE CREATE Q, cure (c): the count is of what the fold shows; a filter never shuts the fold', () => {
+  for (const id of FOLDS) {
+    test(`${LABEL[id]}: "guild", one row forced and one excluded: under each filter the line equals the rows shown`, () => {
+      const c = drawSection();
+      typeText('guild');
+      expect(isOpen(c, id)).toBe(true);
+      pressIn(c, id, 'Expand All');
+      click(firstRows(c, id)[0]);                                  // forced
+      const second = firstRows(c, id)[1];
+      click(second); click(second);                                // excluded
+      const seen = {};
+      for (const f of ['Forced (1)', 'Excluded (1)', 'All']) {
+        pressIn(c, id, f);
+        const n = shownRows(c, id);
+        seen[f] = [actionsOf(c, id), n];
+        expect(actionsOf(c, id)).toBe(n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`);
+      }
+      expect(seen['Forced (1)'][1]).toBe(1);
+      expect(seen['All'][1]).toBeGreaterThan(1);
+    });
+    test(`${LABEL[id]}: a filter that hides every match leaves the fold open, the filter pressed, the line "No matches"`, () => {
+      const c = drawSection();
+      click(headOf(c, id));
+      pressIn(c, id, 'Forced (0)');                                // nothing forced: the filter shows nothing
+      click(headOf(c, id));                                        // shut by hand with no text
+      typeText('guild');                                           // matches under "All": the search opens the fold
+      expect(isOpen(c, id)).toBe(true);
+      expect(pressedFilter(c, id)).toEqual(['Forced (0)']);
+      expect(actionsOf(c, id)).toBe('No matches');
+      typeText('zzqx');                                            // no match under "All": the search shuts it
+      expect(isOpen(c, id)).toBe(false);
+    });
+  }
+});
