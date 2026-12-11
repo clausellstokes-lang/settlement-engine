@@ -2138,11 +2138,137 @@ at commit 4 705d933aa, run there; the grid's line 249 rows unmoved) and `soverei
 THE READER'S TABLE: no test's text edited. One test file added, `e2e/create-search-echo.spec.js` (above).
 FOR THE OWNER (what a visitor sees change, Create, "Designer mode" at a desk; his to strike): 1. Typing in "Search
 institutions, services and goods", each letter shows at once again (as before commit 4: about 45 to 52 ms on a fast
-machine, where commit 4 took about 190); the folds and their match counts come with the letter, and the matching
-groups open a moment later (about a fifth of a second), on their own. Before: the letter waited until every group had
-opened. 2. Typing on before the groups have opened, they open for the text in the field, never for a text already
+machine, where commit 4 took about 190); the folds and their match counts come with the letter, and the groups that
+hold a match open on their own about a quarter of a second after the last key (240, 155 and 188 ms in the three cases
+measured), where at commit 4 they opened with the key and held the letter back. 2. Typing on before the groups have opened, they open for the text in the field, never for a text already
 changed. 3. Nothing else: which groups open, a group opened or shut by hand, Expand All and Collapse All, the return
 when the text is cleared; no word; on a phone nothing changes.
 COUNTS: no census row, request, golden, snapshot, stored picture, stored figure or ceiling moved; no word changed;
 nothing stored, no storage key.
 PUSHED: unit 1 is 3cad534f8, pushed with this STATE (the push's end below, at the next push).
+
+### UNIT 2, THE PICTURE: PUSHED ALONE, ed9ff8a37 (sent to the chair at once)
+`pictures-p-echo/`: "guild" typed at 1440 by 900, the section scrolled to just under the site's header; today
+(48b27d2ed) beside built (3cad534f8, commit 4 with the echo commit), each a production build by `tools/shootSearch.mjs`;
+looked at before the push; its README says in a person's words which tree each pane is of. Today: Institutions' seven
+matching categories listed and shut. Built: the same categories open with their matching houses. Both: Institutions 30
+matches, Available Services 23, Trade Dynamics 3.
+
+### UNIT 3 (e2), AVAILABLE SERVICES' INSIDES ON THE SHEET: BUILT (940cec16a; first committed as e525a0239 and amended before its push, see its gates)
+Before it the chair's record was read (no entry after the seating names this seat). `ServicesTogglePanel.jsx` read whole
+as it stands (the plans' line counts are history: 266 lines before, 264 after). As Trade's (e) built it:
+- EACH SERVICE is a row over a hairline drawn by Trade's classes `cr-good`, `cr-good-main`, `-line`, `-name`, `-cat`,
+  `-needs`, `-desc`, `-state` (createForms.css), with `svc-card-row` kept (the keyboard ring and the tests read it). A
+  service's state by its word and its weight or strike, never a hue or a ground: forced, "● Forced" and the name heavy
+  (800; was a gold ground, a gold stripe and a gold word); excluded, "✕ Excluded" heavy and the name struck through (the
+  strike as today; was muted); allowed, "○ Allow", plain. Its category word (was 10 px, muted) at 14 px, weight 700, in
+  the secondary ink; "needs <house>" at 14 px in italic (was 10 px); its description at 14 px (was 11); its state word at 14 px (was 9).
+- EACH HOUSE'S HEAD is a line under a hairline, the goods' head line, drawn by the shared Button handed that style (the
+  lint bars a new raw button; Trade's raw button is grandfathered by file; the strip's chips ride the Button the same
+  way): no tinted band and no ground when open; open or shut by its mark (▲ / ▼) and `aria-expanded`, its spoken name
+  "<house> services, expand|collapse" as before; the house's name at 14 px weight 700 in the strong ink (was the serif
+  at 12 px), its "n allowed" at 14 px (was a 9 px tag on a ground), "n forced" heavy (was gold on a gold
+  tint), the services' count and the mark at 14 px. One class added, `cr-group-name` (createForms.css).
+- "No services match ..." drawn by Trade's `cr-goods-none`. Every word, glyph and name as printed before; no new
+  `aria-pressed`; the hand, the bulk buttons, commit 4's opening and unit 1's deferral untouched (their arms green and
+  unedited).
+THE ARM (`createFormFrame.test.jsx`): `PANELS_REBUILT` gains 'Available Services' (so the constraints' arm now holds
+its body too), and two new arms "advanced, desk, <tier>: Available Services' panel is the sheet's; no band, ground,
+stripe or text under 14 px" (the fold opened, Expand All, every house head open by aria-expanded and its mark, the
+first service cycled to excluded and the second to forced: their words and classes, the third plain; no control gains
+aria-pressed; the strip's "1 forced · 1 excluded"; `drawsNothing` on the fold body). RED FIRST at 3cad534f8 (the
+test file alone): 4 red (the constraints' arm, "no box or band edge (the constraints: <div> "Academy of magic2
+allowed5▼")"; the new arm, "excluded: its word, struck: expected false"), 21 green. AT e525a0239 and at 940cec16a: 25 of 25.
+PLANTS, each red, the file restored with its sha256 equal (ServicesTogglePanel.jsx, the hash recorded before and
+checked after): E1 the category word at 12 px inline: 2 red ("no text under 14 px (Available Services ..."); E2 the
+excluded class dropped (a state by nothing but its word): 2 red ("excluded: its word, struck"); E3 a house's wrapper
+given an edge: 4 red ("no box or band edge").
+COUNTS: rawColorLiteral 18 of 18 green with its `BUDGET` unmoved (the panel's `swatch['#...']` keys are not counted
+literals); no ceiling moved.
+WALKS AND GATES: under "(e2) WALKS AND GATES" below.
+
+### (e3) INSTITUTIONS, MEASURED FIRST (sent to the chair): NOT BUILT
+| measure | InstitutionalGrid.jsx at 940cec16a |
+|---|---|
+| lines | 571 (of them 120, lines 40 to 159, the unused `OutOfTierSection`) |
+| colour literals (`swatch['#...']`) | 50, 29 distinct (21 in the unused section) |
+| inline styles / FS sizes | 41 / 26 (16 styles in the unused section) |
+| what it would take | each house's card as Services' rows (`cr-good*`; its words "Required", "Cross-tier", "Forced", "Excluded", "✕ Overridden" to `cr-good-state`, told by word and weight or strike in place of four coloured stripes and grounds); the "NN%" and "excl." tags to the row's meta words; each category's head as Services' (the shared Button with the head style; its "n forced", "n excluded", "n req. overridden" heavy, no tint); the help and notes lines and "No institutions match." to the sheet's lines; `cr-goods-none` |
+| the binding constraint | proseNumerics' exact identity: line 249 (`{Math.round((def.p || 0) * 100)}%`) and its snippet must not move, so the card above it is redrawn line for line, or the baseline row is re-made only by its own tool and shown old beside new |
+| tests that read it | generateWizardFocus, forcedHouseHelp, forcedHouseNotes, toggleGridBulkControls, sectionSearch, silentRefusalSurfaces, layeredConfigurationPanel, wizardBackOrigin, createModeAsksBeforeDiscard, deepCraftKillList, houseDescReader.walker, engineGenerateBodyCap, deadOperationRatchet, the prose-numerics baseline; the census (both walks) |
+Not started: by this seat's estimate its context stood near 195,000 of its 240,000 line after (e2), and (e3) whole
+(read the 571 lines, the arm red first, the cure line for line above 249, plants, both walks, the gates) would not fit;
+the start file says close before it.
+
+### THE READER'S TABLE (every test whose text this seat edited; old beside new)
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/createFormFrame.test.jsx (the constraints' arm) | `PANELS_REBUILT = ['Trade Dynamics']`: Available Services' fold body left out of "no card, band, corner, shadow or text under 14 px" | `PANELS_REBUILT = ['Trade Dynamics', 'Available Services']`: its body now held to it too |
+| tests/components/createFormFrame.test.jsx (new) | none | two arms "advanced, desk, <tier>: Available Services' panel is the sheet's; no band, ground, stripe or text under 14 px" |
+| e2e/create-search-echo.spec.js (new, unit 1) | none | (1) the key's paint before the groups open; (2) a stale text opens nothing |
+
+### FOR THE OWNER (e2) (what a visitor sees change, Create, "Designer mode" at a desk, "Available Services" opened; each his to strike)
+1. Each house in the list (for example "Market") is a line across the page under a thin rule, its name in plain bold
+   type where it was a small serif on a beige band; its counts ("3 allowed", "1 forced") in normal-size type where they
+   were tiny tags; an open house shows ▲ and a shut one ▼ as before, with no change of background.
+2. Each service is a line under a thin rule, in normal-size type: its name, its kind (for example "Information") in
+   plain bold where it was a tiny grey word, "needs ..." in italic, its description, and its state at the right. A
+   forced service is bold with "● Forced" (it was on a gold ground with a gold stripe); an excluded one is struck
+   through with "✕ Excluded" in bold; an allowed one says "○ Allow".
+3. No word changed; the buttons at the top (already redrawn with Trade) are as they were; on a phone nothing changes
+   (Designer mode's constraints are not drawn there).
+
+### THE CHAIR'S WORD ON UNIT 1 (received 16:08 UTC; written by it at 16:02 UTC, its record's E-23)
+Unit 1 accepted (3cad534f8, its two product files' whole diff read by the chair). THE LINE IS READ ON THE MEDIAN (E-1's
+line; E-16 point 3's "any echo" corrected by the chair): the one K1 run of ten at 106 ms is recorded, not a stop; the
+worst run stays beside each median. Its owner's line is now in unit 1's FOR THE OWNER (the groups open about a quarter
+of a second after the last key). The picture's README says "about a fifth of a second": the median runs from 155 to
+240 ms, so both words are near; the README, pushed alone, is left as it is.
+
+### (e2) WALKS AND GATES (at e525a0239, the commit before one key was dropped; then the two gates that read it again at 940cec16a)
+`CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2 passed, exit 0 (16:09:50 UTC);
+`CREATE_ADVANCED_REQUESTS=1` on `createAdvancedCensus.test.jsx`: 4 passed (4), exit 0 (16:18:52 UTC), the expectation
+unedited: NO CENSUS ROW AND NO REQUEST MOVED, free or paid. The same named gates as unit 1 plus every test that reads
+`ServicesTogglePanel.jsx`, `createForms.css` or `crChip.js` (by search): green, but one: `deepCraftKillList` RED, boxShadow
+60 against its ceiling 59: the head's style named `boxShadow: 'none'`, which the ghost Button already draws. The key
+was dropped (no visible change) and the unpushed commit amended to 940cec16a: `deepCraftKillList` 4 of 4 and
+`createFormFrame` 25 of 25 at 940cec16a; eslint clean. The plants above were run on the file before that key was
+dropped (the hash then recorded and checked); the file's sha256 at 940cec16a begins 639461edb47c2c7d. Red and not mine,
+as at the base: `proseNumerics` and `sovereigntyLightingContract.walker` (the join's).
+
+### RESUME PLAN (for a successor, from this section alone; the start file START-SITE-PAGE-CREATE-P.txt and E-16 point 3)
+0. `npm ci`. Base trees in detached worktrees OUTSIDE the repository with `node_modules` linked; never `git stash`.
+   Browser cases through a scratch config of your own, never committed: one that imports the tree's
+   `playwright.config.js` and keeps only its `chromium` project and its first web server (with `cwd` the tree), workers
+   1, traces off, `launchOptions.executablePath` `/opt/pw-browsers/chromium`; `playwright install` never run. Builds
+   for pictures and measures: `rebuild-guard/tools/proofPages.mjs build --tree <t> --work <w>` (about 2.5 minutes).
+1. UNIT 1 AND (e2) ARE BUILT (3cad534f8, 940cec16a), unit 2's picture is pushed (ed9ff8a37). What they hold and must keep
+   holding: `e2e/create-search-echo.spec.js` (the echo before the groups, a stale text opens nothing) and the six
+   commit 4 describes of `tests/components/sectionSearch.test.jsx`; the two (e2) arms of `createFormFrame.test.jsx`.
+   The echo's measure is O's method with three cases (K1, K2 with "b" sent 80 ms after "a" by the browser's input
+   protocol without waiting on the page, K3), written under unit 1 above.
+2. (e3) INSTITUTIONS, a commit, red first, its size above (send the table to the chair first if a new chair seat asks):
+   read `InstitutionalGrid.jsx` whole. Draw `InstitutionCard` as Services' rows (`cr-good*` with its state words in
+   `cr-good-state`: "Required", "Cross-tier", "Forced", "Excluded", "✕ Overridden"; each told by its word AND weight or
+   strike, never by the four coloured stripes and grounds; "NN%" and "excl." as the row's meta words), and
+   `CategorySection`'s head as Services' (the shared Button handed `GROUP_HEAD`'s style, which may move to a shared
+   module beside `crChip.js` when two panels use it; its "n forced", "n excluded", "n req. overridden" heavy). Keep the
+   title attributes, the role and keyboard of every card, every word, no new `aria-pressed`. PROSE NUMERICS: line 249
+   and its snippet must not move (redraw the card above it line for line), or re-make the row only by the baseline's
+   own tool and show it old beside new. Add 'Institutions' to `PANELS_REBUILT` and write its arm like Services' (the
+   category heads by their mark, a card cycled to forced and one to excluded, `drawsNothing`). Plants; rawColorLiteral's
+   `BUDGET` measured and lowered through its door if it moves; both request walks; the gates as listed under unit 1 and
+   (e2), with the tests listed in the (e3) table; the commit 4 and unit 1 arms green unedited; the held and echo browser
+   cases at the tip.
+3. Then section (f), as SITE-PAGE CREATE I's RESUME PLAN point 2 says, only if its context carries it whole.
+4. Pictures stay where they are (`pictures-p-echo/` with the lane's others) until the lane's close removes them in a
+   commit of their own.
+
+### THE CLOSE OF P
+Built and pushed: unit 1, the echo commit (3cad534f8), accepted by the chair (E-23); unit 2, the picture, pushed alone
+(ed9ff8a37); unit 3 (e2), Available Services' insides (940cec16a).
+PUSHES, each end read through a file and the remote tip read by name equal to the local: 7e021b889 (unit 1 with its
+STATE, 15:59 UTC), ed9ff8a37 (the picture alone, about 16:02 UTC), and this close with (e2). (e3) measured and sent, not started: it would not fit
+whole in this seat's context line. Unit 4, section (f): not started. Reds at the base in the join's files: unchanged.
+
+SITE-PAGE CREATE P BUILT 940cec16a (units 1, 2 and 3 (e2); (e3) measured, not built; (f) not started)
