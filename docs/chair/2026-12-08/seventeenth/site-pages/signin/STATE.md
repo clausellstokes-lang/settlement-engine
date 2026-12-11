@@ -2529,3 +2529,91 @@ account →" pressed after a generation at 390 x 844 (1584 x 1688), each today (
 panes at "Create your account", the address /create in all four. The README says which tree each pane is of and what is
 not in it; behind the phone's pop-up the town differs because each forge rolls a new one. Tool:
 `tools/accountPictures.mjs` (this seat's; it also sets each pair side by side, `--join`).
+The pictures' commit is `746002a5d3` (pushed alone; sent to the chair). The chair accepted the first commit (E-43 point 2)
+and the second (E-45 point 1: E-32 point 3 is built whole).
+
+### THE OPENERS' TABLE AT THIS SEAT'S TIP (numbers as in SIGNIN 15's table; only the form column and the mismatch moved)
+
+| # | words on the button | form reached at this tip | mismatch |
+|---|---|---|---|
+| 1 | none (the guard at /account) | sign in (travels to `/signin?next=/account`) | no |
+| 2 | "Sign In" (the header) | sign in | no |
+| 3 | "Sign in" (the wizard's refusal) | sign in (held, armed) | no |
+| 4 | "Create free account →" (Create at the cap) | **create account**, in place (first commit) | no (was YES) |
+| 5 | "Sign in (free)" (each tier card at the cap) | sign in (held, armed) | no |
+| 6 | "Sign in" (the empty state's footnote) | sign in (held, armed) | no |
+| 7 | "Save this {tier}. Free account →" (after a generation) | **create account**, in place (first commit) | no (was YES) |
+| 8 | "Sign in" (the landing) | sign in | no |
+| 9 | "Create a free account" (after a one-time purchase; purchases shut) | **create account**, over Create (second commit) | no (was YES) |
+| 10 | "Sign in to unlock" (the pricing card) | sign in | no |
+| 11 | "Sign in" (the Library's strip) | sign in, in place | no |
+| 12 | "Create a free account" (the Guide's ladder) | create account, in place; a member travels to Create | no |
+| 13 to 18 | the letterbox's and the mail pages' ways to sign in, and "Send a reset link" | as SIGNIN 15's table | no |
+| ladder | "Create a free account" (the dossier's buying ladder; purchases shut) | **create account**: in place from the wizard; `/register` from the action band and the Library's detail (second commit) | no (was YES) |
+The column for a signed-in person stands as SIGNIN 15 wrote it under E-32 point 2 (iii): none of the four changed openers
+is seen by a signed-in person, and an opening asked by one sets nothing. Not built and not this lane's: the Realm's four
+roads behind its shut door and the map's two (tabled); the landing's dead `onSignIn` prop (the joiner's).
+
+### A READER'S TABLE: THE LANE WHOLE, FROM ITS BASE `15a9dfd50b` TO THIS TIP (each in one line)
+
+PRODUCT FILES CHANGED (`git diff --stat 15a9dfd50b HEAD -- src`: 28 files):
+| file | what the lane did to it |
+|---|---|
+| `src/App.jsx` | the pop-up mounts at the three sign-in addresses too (in the address's form), and they draw the landing's ground and top room (SIGNIN 12 step 3); untouched since |
+| `src/AppViews.jsx` | the three addresses render the landing; a member at one goes on to `next` or /create; the purchase page's sign-up asks for create account (SIGNIN 16) |
+| `src/components/AuthModal.jsx` | the one container: the address's form first, then a prop, then the form asked for (G14), then sign in; the sheet's frame |
+| `src/components/auth/AuthPanel.jsx` | the forms inside the pop-up, on the sheet's shared controls |
+| `src/components/auth/ForgotPasswordFlow.jsx` | the reset form on the sheet's controls |
+| `src/components/auth/SignInSheet.jsx` (new) | the sheet the pop-up and the mail pages share |
+| `src/components/auth/sheetControls.jsx` (new) | the sheet's buttons and fields (SIGNIN 10's plain buttons among them) |
+| `src/components/auth/passwordSetNotice.js` (new) | the "Your password is set" line carried to the sign-in |
+| `src/components/auth/SetNewPasswordPage.jsx`, `VerifyEmailPage.jsx`, `ConfirmEmailPage.jsx` | the mail pages on the sheet; New password ends the reset session and goes to sign in (SIGNIN 9) |
+| `src/components/auth/SignInPage.jsx`, `RegisterPage.jsx`, `ResetPasswordPage.jsx` | DELETED (P6): the addresses open the pop-up |
+| `src/components/HomeHero.jsx` | the cap's "Create free account →" asks for create account (SIGNIN 16) |
+| `src/components/generate/SaveToLibraryButton.jsx` | the save door asks for create account after the shared opener (SIGNIN 16) |
+| `src/components/BuyThisDossier.jsx` | the ladder's "Create a free account" asks for create account, or travels to /register (SIGNIN 16) |
+| `src/components/SettlementsPanel.jsx` | the Library's "Sign in" opens the pop-up in place (G3) |
+| `src/components/compendium/CustomContentGate.jsx` | the Compendium card's "Sign in" opens the pop-up in place (G2; behind a shut door) |
+| `src/components/howto/LivingWorldTab.jsx` | the Guide's rung opens create account in place; a member travels (G14, E-32 point 2) |
+| `src/store/uiSlice.js` | `authModalForm` beside the open flag; `setAuthModalOpen(open, form)`; nothing set while signed in |
+| `src/lib/routes.js` | `SIGNIN_ADDRESS_MODE`, the three addresses' forms |
+| `src/lib/signinAddress.js` (new) | the address helpers the pop-up reads |
+| `src/lib/auth.js` | `USER_UPDATED` relayed outside the client's lock (SIGNIN 9); `redirectTo` untouched |
+| `src/copy/en.js` | the New password success line and the sign-in notice (SIGNIN 9, the owner's words) |
+| `src/config/pageBackgrounds.js` | the three addresses left the wash list; the mail pages keep the sign-in wash |
+| `src/styles/signinSheet.css` (new), `src/styles/wash/wash-signin.css` | the sheet's grammar and the sign-in wash |
+TESTS ADDED: `e2e/signin-one-container.spec.js` (the lane's browser arms, SIGNIN 10 to 16), `e2e/signin-escape-and-new-password.spec.js`
+(SIGNIN 9), `tests/design/signinSheet.test.jsx`, `tests/components/signinRoadsInPlace.test.jsx` (G2),
+`tests/ui/authModalAskedForm.test.jsx` (G14, E-32 point 2), `tests/components/signinPromisesAccount.test.jsx` (SIGNIN 16).
+TESTS CHANGED (earlier seats; each named in its section above): `signInNextReason`, `washWrapper`, `siteGrammarSheet`,
+`campaignRuntimeRouteGate`, `authCrossLinkContract`, `authLinkBackSpellingContract`, `authMobileReflow`,
+`routeTitleContract`. SIGNIN 16 edited no existing test.
+TOOLS ADDED (`tools/`, none run by any gate): `boxes`, `fieldTable`, `fieldTableRows`, `firstScreen`, `mailRoom`,
+`modalFrame`, `modalKeys`, `pictures`, `roadPictures`, `scrollReadings`, `signin13Pictures`, `signin9Pictures`, `states`,
+`accountPictures` (SIGNIN 16).
+FOR THE READER, NAMED BY THE CHAIR (E-43 point 2): (a) the save door still calls the shared opener first and asks for create
+account on the next line; the reader measures in a browser that no frame of the sign-in form is drawn on the way; (b) row
+3 (the wizard's refusal) stands in a configuration no visible control opens to a person with no account; whether it
+should stand at all is the reader's to name. And E-29 point 6: `signinWays` reads DIFFER at the base by the retired way of
+creating an account.
+
+### WHAT STANDS AT THIS TIP
+
+The base's own reds stand, less unit 2's rows: `phoneChromeFloor.census` (its 26 rows equal to the base's), the readers
+ratchet (equal to the base's), and the citation walker's ARM 2 at the lane base's 26 rows. No golden, snapshot, stored
+figure or baseline re-taken or grown; nothing stored; no line of `src/App.jsx` moved by this seat; no word a visitor reads
+changed. The reset mail's hand-on (P9) is NOT built: the owner has not answered; it is two lines in `src/AppViews.jsx`
+and an arm, as P9's paragraph says.
+
+FOR THE OWNER (SIGNIN 16), in short: every button whose words promise a free account now opens "Create your account"
+(four: two on Create today, two behind the shut purchases); every button that says "Sign in" still opens sign in. No word
+changed. The two pictures show the two on Create, today beside built.
+FOR THE JOINER (SIGNIN 16): the lines under "FOR THE JOINER (E-32 point 3)" above; unit 2 deleted two record files under
+`signin14/` and changed no code. Owed when purchases open: a browser arm for the purchase page's and the ladder's
+"Create a free account" (the pick-up's item 13).
+OPTIONAL FOLLOW-UPS (named, not built): the browser arms owed when purchases open; the reset mail's hand-on on the owner's
+yes; whether row 3 should stand.
+
+SITE-PAGE SIGNIN 16 BUILT: unit 1 (E-32 point 3, both commits: the four buttons that promise an account open create
+account), unit 2 (E-32 point 5: the walker's recorded output left the tree, its red set back at the base's 26 rows) and
+unit 3 (two pictures, today beside built). The close's commit is the one that carries this line.
