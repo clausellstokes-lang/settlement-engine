@@ -1,4 +1,4 @@
-# LOOK HOUSES 1 (the eighteenth chair; `git rev-parse HEAD` at seating: ae084c194ceef94f167611eaf6078805411f0eee, read equal to `lane/dossier-look-f2-2026-12-05` fetched by name, 15:20 UTC 2026-12-11)
+# LOOK HOUSES 1, CLOSED `LOOK HOUSES 1 BUILT` (the eighteenth chair; `git rev-parse HEAD` at seating: ae084c194ceef94f167611eaf6078805411f0eee, read equal to `lane/dossier-look-f2-2026-12-05` fetched by name, 15:20 UTC 2026-12-11)
 
 Branch `lane/dossier-look-houses-2026-12-11`, cut from the look's lane at that sha. The unit: Institutions' proving twin.
 
@@ -57,6 +57,10 @@ keyed by position): re-run it first.
 - A run of houses prints its category on its first house only (the city's 73 houses: 11 words where today 73 print).
 - The card's quote keeps today's form in the twin (the live quote, its byline, its DM line with today's left rule); the
   shown page drew the look's new voice. The voice's own lane brings the new form.
+- On the twin the contact row reads "Connection: Outfitter Mamercus Crispus" in the row's own type, as the live card
+  prints it; the shown page printed "CONNECTION Outfitter Mamercus Crispus" as a capitals label (E-5 point 6: the owner's to answer).
+- The names on a Backs or Services line are parted by space, as the live card parts them; the shown page parted them
+  with commas.
 - The twin's minted sample pages print no quote (the samples' tool renders without the voices module); the twin in the
   app prints the live card's quote.
 
@@ -103,3 +107,41 @@ keyed by position): re-run it first.
   mutationCoverageManifest RED, the base's own red (TOTALITY names `dossierDeviceCeilings.test.jsx` and
   `organicSampleTowns.test.jsx` at the base too, read with this commit's files set aside); this lane's entry adds none.
   `signing-red-set.mjs`: RED 202, LIST 202, EQUAL.
+- COMMIT 4, THE HAIRLINE BETWEEN HOUSES (found by looking at the pictures): each house stands in its own landing element
+  (the link's focus), so the kit's rule that spares a first child its hairline spared every house and the twin drew no
+  line between houses. Given back in the twin's own sheet, between two houses, as the kit draws it (Chromium, computed:
+  0 px before, 1 px after). The four pages re-minted (144,693 B; 68,108 B; 140,255 B; 67,909 B); nothing else moved.
+  Gates by name: organicSamples, organicHousesTowns, organicOneForm, organicVoice, the guard: 5 files, 33 green.
+  `signing-red-set.mjs`: EQUAL.
+
+## THE PICTURES (CONFIRMED, Chromium, deviceScaleFactor 1, scratch, not pushed), LOOKED AT
+The twin's owner page of the city MOUNTED WITH THE VOICES (rendered with the voices loaded, set in its minted page's shell)
+beside the shown page `look-f3-institutions-city.html`, at 1440 and at 390. Heights: twin 11,629 / 12,549 px, shown 11,722 /
+12,425; no sideways scroll on either. WHAT A PERSON SEES DIFFER:
+- The twin has no frame: no town's head, no tabs, no search and no list of runs at the left (those are the frame's and the
+  section list's, not this unit's). Its houses start at the top with the "?" at the right.
+- The house names are plain bold words (the live card's names are not links either); the shown page underlined them.
+- On a sample page the names on the Connection, Backs and Services lines show as plain words: outside the app a link
+  has nothing to point to and prints as text; in the app each is the live link.
+- "Connection:" is the live card's row in reading type; the shown page set it as a capitals label.
+- On a phone a long Services line drops whole under its label (the names wrap as one group); the shown page ran them on
+  after the label.
+- The categories sit in the margin, each said once per run, as on the shown page; the hairlines between houses, after
+  commit 4, as on the shown page.
+
+## THE READER'S TABLE (what a reader of this unit reads, each whole)
+| File | What it is |
+|---|---|
+| `src/components/organic/proving/InstitutionsRoll.jsx` | the twin: the page, a house as an entry, the runs, the editor as words |
+| `src/components/organic/proving/institutionsView.js` | the live tab's inline derivations, mirrored |
+| `src/styles/organicInstitutionsRoll.css` | its own sheet (`.lk-houses-`) |
+| `tests/ui/institutionsRollProves.test.jsx` | the guard: (a) words and runs, (b) house twins, (c) counts, (d) counter and tells, (e) every name a link |
+| `tests/design/organicHousesTowns.test.jsx` and `samples/towns/*.houses.json` | the frozen towns and their tool |
+| the appended blocks | `samples/look/registry.jsx` (two), `tests/design/organicSamples.test.js` (LOOK_IDS), `scripts/mutation-coverage-manifest.json`, `tests/security/houseDescReadCensus.test.js` (the row, and the total's own case) |
+
+## CLOSE
+`LOOK HOUSES 1 BUILT <the commit that carries this line>`: the twin (ee5e103f6), its guard (3b98935c1), its pages
+(a7b314d00, and the hairline in the commit carrying this line). Not routed; no live tab's file edited. NEXT FOR THE FAMILY:
+Services' twin on the same pattern (its live tab has a category per group and folds: measure first). OPTIONAL FOLLOW-UPS,
+NOT BUILT: a red plant for (b) if a later projection ever leaves a hidden house's row in place; the voices loaded in the
+samples' tool so a minted page prints the quote (a shared file: another lane's); `DRAFT-TWIN.patch` is history now.

@@ -18,3 +18,6 @@
 .lk-houses-page .lk-houses-editor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
 /* The contact row, in the row's own words (its label is not a capitals label: E-5 point 6). */
 .lk-houses-page .lk-houses-contact { margin-top: 0.2rem; color: var(--_ink-body); }
+/* Each entry stands in its own landing element (the link's focus), so the kit's rule that spares a first child its
+   hairline would spare every house: the hairline is given back between two houses, as the kit draws it between entries. */
+.lk-houses-page .lk-houses-at + .lk-houses-at > .lk-entry { border-top: 1px solid var(--_hairline); }
