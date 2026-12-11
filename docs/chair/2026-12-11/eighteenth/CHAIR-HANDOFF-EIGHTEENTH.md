@@ -1743,3 +1743,18 @@ The pick-up file beside this one is kept current; this file is the record of rul
     measure, the module, Economics' guard on it, Resources' guard on it); the stale sample towns (point 6, E-33 point
     3, condition 7); the failed card's colour (E-33 point 2); Resources' four pages and its own two pictures. It takes
     the lane LOOK FACE CHECK 1 freed, as the look's third lane; its seating is recorded in the next entry.
+
+- **E-35 LOOK LEDGER 2 IS SEATED; FOUR LANES ARE ACTIVE, THREE OF THEM THE LOOK'S; WHAT THE PATTERN'S GUARD ADDS TO
+  THE LOOK'S PRICE (written 17:47 UTC on 2026-12-11).**
+  - 1. LOOK LEDGER 2 SEATED at 17:44 UTC on 2026-12-11 (session_01FE9mEtTsK4endaRk5jTKLF) on
+    `lane/dossier-look-f2-2026-12-05`, its expected tip 74692b4e98 read by name at 17:43 UTC, its predecessor read
+    idle and nothing unpushed (E-33 point 1). Its seating message adds three things to its start file: that E-34 was
+    being pushed as it was seated (on the remote at 17:46 UTC, 95cedcc581) and that the start file binds meanwhile;
+    where the reader's file is, and that the reader's own probes and plants are on no branch; its line.
+  - 2. THE COUNT: SITE-PAGE SIGNIN 15, LOOK HOUSES 2, LOOK FRAME 1, LOOK LEDGER 2. The look holds three lanes of four
+    (E-31 point 4). The queue stands as E-33 point 8 wrote it, its first line done.
+  - 3. WHAT THE PATTERN'S GUARD ADDS TO THE LOOK'S PRICE. E-28 point 3 put the look whole at about forty sittings.
+    Added now: the module and the ledger's two guards on it, one to two sittings; Institutions' and Services' guards
+    on it, about one. Every later twin's guard is born on it and is the smaller for it, since the comparison is no
+    longer copied into each. Two to three sittings, against nine plants that no test caught and seventeen tabs still
+    to be built on the pattern.

@@ -297,6 +297,11 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   commit of new files that the families' branches pick; a test holds each frozen players' state to today's projection.
   E-30 point 4 (b) is CORRECTED: the two older players' sample pages are typeset from the towns' frozen words, not
   from the ledger's records. LOOK LEDGER 2 is briefed for all of it.
+- LOOK LEDGER 2 SEATED (E-35) at 17:44 UTC on 2026-12-11, session_01FE9mEtTsK4endaRk5jTKLF, on the look's lane at
+  74692b4e98: the pattern's guard first (a measure, the module in one commit of new files, Economics' guard on it,
+  Resources' guard on it), then the stale sample towns, the failed card's colour, Resources' pages. FOUR LANES ACTIVE:
+  SITE-PAGE SIGNIN 15, LOOK HOUSES 2, LOOK FRAME 1, LOOK LEDGER 2. The pattern's guard adds two to three sittings to
+  the look's forty.
 
 ## The owed work, carried line by line from T-68 point 5
 
