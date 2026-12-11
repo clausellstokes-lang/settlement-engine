@@ -133,6 +133,84 @@ GATES (CONFIRMED, by name, through `gate-tail.sh`, 21:58 to 22:06 UTC): `organic
 eighteen walkers: the same 6 files and 11 tests as at seating, `presumedThings` with the one hit of seating (the draft's
 verb; a first draft of a note line added a second, cured before the commit); the signing tool EQUAL, 202 and 202.
 
+## E-57: THE WALKER'S ROW, THE KIT PICKED, THE RIBBON (CONFIRMED, 22:08 to 22:30 UTC; the chair's message of 22:04 UTC, the record at 0c2c688cdb)
+THE WALKER'S ROW (E-57 point 5), a05ca184c, the register alone: one row for `samples/look/LookRail.jsx`, `house: library`,
+`after-base: site-library-2026-12`, "Save to Library", d8e0a9cad5af7690. By the walker's own run: 6 files and 11 tests red
+before, the base's 5 and 10 after; rows under that reason 9, then 10. The note's quote was cut earlier (8435a4225).
+THE KIT (E-57 point 6; the chair's order of 22:04 UTC), picked whole and in order onto 1a62a2de1 (K1, the "?",
+29ebc2da9f), cdf3953d5 (the verb, 4875516845), 4072c5eca (the tabs, eaf77050ee); no conflict; each message's session
+trailer made this session's, trees unchanged. PROOFS: the five files (`Devices.jsx`, `organicDevices.css`,
+`organicInfoPill`, `organicVerb`, `organicIndexTabs`) equal eaf77050ee's by blob; their three proofs with the list's two
+and the samples' two: 72 of 72. MINTED ONCE with the ribbon. WHAT MOVED ON THE PAGES MINTED BEFORE (kit alone, every
+page's markup read with its inlined sheets set aside): 49 pages moved, every one a look page; 14 in their inlined sheet
+only, 35 in their sheet and the "?" only (the kit's "?" is now a button described by its words); nothing else.
+THE RIBBON (R2 as amended at 21:58 UTC). FILES: `samples/look/ribbonMarkup.js` (new: the record file's inner markup) and
+the Ribbon in `LookRail.jsx`, its sheet in `look-rail.css`. TAKEN WHOLE: every path, number and strength. SPELLING ONLY: the
+file's comments left out; its black, white and warm shadow (#000, #fff, #3A1C12) moved from presentation attributes into
+each element's style as the sheet's `--lk-ribbon-black`, `--lk-ribbon-white`, `--lk-ribbon-shadow`, declared once at the
+head of `look-rail.css` with the file's values and read by nothing else; the root's `color` (#8B2E2E) is the sheet's
+`.lk-ribbon { color: var(--_rubric) }` (`--oc-rubric: #8B2E2E`, the token that underlines the selected tab); the gold
+threads keep the file's own `var(--lk-bar-gold,#D9B566)`. ONE ELEMENT ADDED, NAMED FOR THE CHAIR: the lift's "nearer shadow
+deepens" is drawn as a second copy of the file's nearer shadow (its values the file's), at no strength at rest and full
+under a pointer or the focus; the drawing rises 1 px only under `prefers-reduced-motion: no-preference`. THE PROOF (12
+device pixels a pixel, the box cut from the minted shut page at 1440 and 960, at arrival and pinned): EQUAL, PIXEL FOR
+PIXEL, to the record's file drawn inline in the same place on the same two grounds (no difference at all); drawn as an
+image instead, 1,001 of 186,624 device pixels differ by 1 of 255 in one channel (the image path's rounding).
+THE PLACE AND THE GUARANTEE (the minted pages, every 20 px of the whole page's scroll: city 546 steps, thorp 19, players'
+city 128):
+| Figure | 1440 | 1366 | 1024 | 960 |
+|---|---|---|---|---|
+| The box (x from the sheet's edge; 54 by 24, the pressable area) | -18 to 36 | the same | the same | the same |
+| Its top at arrival (the rail's head stood 10 px above) / pinned | 320.5 / 50.8 | 320.5 / 50.8 | 312.4 / 42.6 | 319.5 / 50.8 |
+| From the window's left edge | 150 | 113 | 2.5 | 1.2 |
+| Words or rules under the box, all steps | 0 | 0 | 0 | 0 |
+| The nearest printed thing right of the box | 4.00 | 4.00 | 4.00 | 2.39 |
+| The window's edge cuts it, all steps | 0 | 0 | 0 | 0 |
+THE LIFT: rest, top 320.53 and the second shadow at 0; under a pointer or keyboard focus, 319.53 and 1; with reduced
+motion asked for, 320.53 and 1 (it does not move). THE PRESSES (measured again): the spoken names and the focus as R2 rules.
+GATES (by name): the samples' two, the list's two, the kit's three, the eighteen walkers: the base's 5 files and 10 tests and
+no more; the signing tool EQUAL, 202 and 202; eslint on the sample files: clean.
+PICTURES: `look-frame/pictures/r3/` (the shut page at 1440 and 1024, arrival and pinned; the ribbon at twelve times beside
+the record's file; the thorp open and shut; the players' link shut).
+
+## FOR THE OWNER (old beside new; every word a live part's, but the three spoken names, the chair's)
+| Where | Old (today) | New (the samples as ruled) |
+|---|---|---|
+| The saved dossier, a desk | the panel "Actions" on the right, boxes with hint lines, five shown and "Show 1 more" | one rail on the left: the list, then "Actions" and all six verbs as lines, the main one heaviest with its hint, "5 credits" beside Polish, "Available at launch" in words beside Export, other hints on hover and focus |
+| The rail's control | none | "Hide" open; shut, the ribbon, no word; spoken "Show sections and actions", "Show actions" (no list), "Show sections" (a visitor) |
+| A phone | the panel below the whole dossier | one row: "Jump to" and one control, "Actions", opening every verb |
+| The owner's head | "Back to list", the name again, the "Draft" chip, the "Raw"/"Narrated" chip, "‹ Library" and the five steps under the bar | the bar alone: "‹ Library", the name, the five steps in the bar; on a narrated town one choice, "Narrated" or "Raw" |
+| The Gallery's line | "Town / 8,770 pop. / Forest / Shared Nov 1, 2026" | "Forest / Shared Nov 1, 2026" (the tier and the population are the bar's) |
+| The visitor's bar | the seal both ways was offered | the seal on every face |
+
+## FOR THE OWNER'S SIGNING
+One row of `tests/lint/presumedThings.widened.register.json` (a05ca184c), granted by E-57 point 5: the chair signs.
+Nothing else: no figure, record, budget or pin moved; nothing stored.
+
+## FOR THE JOINER
+This lane's blocks of `samples/look/registry.jsx` and `organicSamples.test.js :: LOOK_IDS` (pages now: rail-under-city,
+rail-ribbon-city, rail-under-thorp, rail-ribbon-thorp, rail-draft-city, rail-narrated-city, and six bar pages); the kit's
+three files equal the look's lane at eaf77050ee; re-mint with the samples' own tool after the join. The register row leaves
+with the draft page or when the rail's part is handed its verbs by its host.
+
+## CLOSE AND RESUME PLAN (written 22:31 UTC)
+BUILT: UNIT R WHOLE (R1 to R5 as ruled, with the ribbon of E-57), its measures and its three picture sets (r, r2, r3); the
+walker's row; the kit picked. NOT STARTED: unit A (the list's players' arm on the module), unit C (the bar's part), the
+search's slip. A successor starts here:
+1. `npm ci`; read this file's LOOK FRAME 3 section whole and the record's entries after E-57; run by name the samples' two,
+   `sectionListLive` (17), `lookPatternGuard` (12), the kit's three (`organicInfoPill`, `organicVerb`, `organicIndexTabs`),
+   the eighteen walkers (the base's 5 files and 10 tests, no more) and the signing tool (202 / 202).
+2. UNIT A as `START-LOOK-FRAME-2.txt` gives it, less the pick (done, af70cd1820).
+3. UNIT C as `START-LOOK-FRAME-3.txt` gives it (the seal off the PENDING list; the Gallery's line its host's), on B2's measure
+   and R4/R5's (this file). The kit's verb can now carry an action (K2 picked), which the rail's live part waits on; the
+   part itself waits on the owner's sight of unit R's pictures (the chair's to say).
+4. The search's slip, after unit C.
+THE SCRATCH (lost with this container): today's app on `npm run dev -- --mode e2e` (5173) and the configured build on 5174
+(`VITE_SUPABASE_URL=https://mock.supabase.co`, `VITE_E2E_LOCAL_DATA=false`); the towns born in the app's store
+(`updateConfig({ settType, magicExists: true })`, `generateSettlement(seed)`, seeds `look-city`, `look-thorp`); the owner as
+`AUTH.paid` with the save at `/settlements/proof-save-1` (a narrated save: `aiData.aiSettlement` a copy of the record); the
+Gallery's tile answered as `pageProof.js :: stubGalleryBackend`; the samples served from the same origin so fonts resolve.
+
 # LOOK FRAME 2 (the eighteenth chair; seated 19:58 UTC 2026-12-11; `git rev-parse HEAD` at seating: 1703c15ccaf90cdaf1fc8993f520295b2a633c65)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-2.txt` on the record (2230278b4d; AMENDED 19:49 UTC by E-48),
 with its seating message's four newer things (E-48; the look's lane at f36124d90f; the KEY IS GRANTED: a person's choice to
