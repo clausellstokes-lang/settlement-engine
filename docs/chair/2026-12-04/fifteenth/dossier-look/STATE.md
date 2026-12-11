@@ -1,4 +1,4 @@
-# LOOK MERGE 1 (the eighteenth chair; from a4d91908b3, 14:00 UTC 2026-12-11; this section written 14:09 UTC)
+# LOOK MERGE 1 (the eighteenth chair; from a4d91908b3, 14:00 UTC 2026-12-11; units 1 to 4 built, unit 5 NOT STARTED; written 14:23 UTC)
 The look's first join. Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-1.txt` on the record.
 CONFIRMED = run here. A plant is cited by its test's title (E-5 point 4); the plants' numbers are left as they are.
 
@@ -28,6 +28,46 @@ scripts/gate-tail.sh sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorke
 The two reds that stood at the lane's base (READ.md Q4): the layer table's test is green on the merged tree, and the
 READERS test no longer names the base's two files; it is red for the join's own file. That red STANDS. None is cured
 here.
+
+## UNIT 3, THE BOX NAMED (CONFIRMED, 14:13 to 14:16 UTC; E-5 point 3)
+ONE MEASURE: the counter's own code (`tests/design/dossierDeviceCeilings.test.jsx`, copied into a scratch worktree outside
+the repository, recording each element it counts) run on a4d91908b3 and on the merged tree, the four pages (players'
+stamped Economics and Power, city and thorp). NO ELEMENT IS NEW. The "new box" on each page is the Section's own head
+row: at a4d91908b3 the counter reads it as a pill ("Income Sources▲", "The Powers (n)▲", under its 30-character line); on
+the merged tree it carries the figures lane's words and reads as a box. Boxes +1, pills -1 on each page. The words are
+`src/data/printedFigureWords.js :: incomeTitle` and `powersTitleTail`, brought by 6761973cb ("figures: a players' page says
+its shares are shares of the rows it lists", lane/figures-2026-12-05, merged by the join's 41fc12c4b). IT IS THE FIGURES
+LANE'S WORDS AS THAT LANE DREW THEM: IT STANDS (E-5 (ii)). The city's Economics page's pills also rise by 2: the figures
+lane's re-based shares (aacdaf11c) put 5 labels inside their bars against 3. No record re-taken. Sent as message 2.
+
+## UNIT 4, THE LIST FOR ONE SIGNING (CONFIRMED, the commit that carries this line)
+`SIGNING-LIST-AFTER-THE-JOIN.md` beside this file: the counter's 10 lines (7 rows) and the words hold's 192 cells, by
+name, old beside new, grouped by cause, each cause named by the join's commit and lane. UNNAMED: none. Counts (a cell
+with two causes counts under each): the figures lane 7 counter lines and 108 cells; CL-2 12 cells; CL-3 24; DESC-EYE 6;
+CL-5 1 line and 27 cells; CL-5b 6 cells; GUARD-LINE 6; the Realm's closed door 2 lines and 18 cells. One cell's cause
+is named by its commit's own words and was not bisected (marked in the list). The words hold's dump on a4d91908b3
+equals its stored record on all 1,386 cells. THE TOOL: `signing-red-set.mjs` beside it prints today's red set in the
+list's order and ends EQUAL / NOT EQUAL (exit 0 / 1). Read against the merged tree's own run (unit 2's log): 202 red
+rows, 202 list rows, EQUAL. From now on, every commit shows that verdict. Neither record's file is edited.
+
+## FOR THE OWNER'S SIGNING
+The list above, as ONE thing (E-5 (iv)): `tests/design/dossierDeviceCeilings.base.json` and
+`tests/ui/dossierWordsHold.base.json`, re-taken through their doors only after he signs it.
+
+## RESUME PLAN (this seat closes after unit 4: unit 5 does not fit its context line)
+UNIT 5 IS NOT STARTED. Nothing of it is built. A successor starts from this lane's tip:
+1. `npm ci`; read the start file's unit 5 and this STATE's unit 2 whole; run `signing-red-set.mjs` (EQUAL expected).
+2. Read whole `src/components/organic/proving/EconomicsLedger.jsx` (and its view `economicsView.js`) and
+   `tests/ui/economicsLedgerProves.test.jsx`. RED FIRST: guard (a)'s seven tests are red on this tip (unit 2's table).
+3. THE CURE: on a players' page the twin prints the income head, the chain's income tail and whatever else guard (a)
+   names from `src/data/printedFigureWords.js` by IMPORT (as `EconomicsTab.jsx` reads it: `offerAudience === 'player'`),
+   never a copy of its strings; the twin computes no share and prints no total; it stays unrouted (the proving law);
+   no live tab's file is edited. The shares it prints come from the served record, which the figures lane already
+   re-based (aacdaf11c), so the twin should print them as read.
+4. THE GUARANTEE (i) to (v) of the start file, a plant for each of (i) to (iv), each red, the shas equal after.
+5. Its own commit: the one sample page the drift guard names (`look-f2-economics-players-city.html`) minted again from
+   the twin; name it here as a changed look of a players' page for the owner's pictures.
+6. Every commit's message or STATE shows the tool's verdict EQUAL. Close `LOOK MERGE 1 BUILT <sha>` to the chair.
 
 # DOSSIER-LOOK 8 · SECTION LIST 3 (from 6594807f04, 10:57 UTC; units 1 and 2 built; written 11:44 UTC, gates below)
 Reports go out as this session's final message (messages to the chair are not tried). CONFIRMED = executed here. Sample
