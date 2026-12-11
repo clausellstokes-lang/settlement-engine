@@ -229,6 +229,18 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   FIRST TWO CONDITIONS, binding on every twin from E-27: (P1) a twin hands each part exactly what its live tab hands
   the same part, field by field; (P2) the guard carries a hand-built case for every kind of entry the live tab treats
   differently and the test towns do not hold. The rest come with the reader's close.
+- THE SWITCH'S PRICE, THE PHONE'S CURE AND THE LINK'S FORM (E-28). LOOK LEDGER 1 measured what a switch of Economics
+  moves (fb1022c25b): one route line switches every face, and around it a shared part to move, 30 test files to
+  re-point (three guarantees unheld until then, a security census among them), census rows, the two stored records for
+  the owner's signing, and the section list to build live; the order of commits is ruled, the first two a unit named
+  THE SWITCH'S GROUND for the ledger's successor. THE LOOK WHOLE IS OF THE ORDER OF FORTY SITTINGS by the chair's
+  estimate, the twins a third of it. LOOK HOUSES 2's unit 0 (d851a96c92) cures the label on a phone on a sample page
+  (the chair's measure: eleven lines dropped before, none after) BUT LOSES THE GAP BETWEEN TWO BACKERS IN THE APP,
+  measured by the chair; RULED, each name in a wrapper of the twin's own, armed. THE LINK'S FORM IS RULED: on a
+  rebuilt tab a name that is a link is drawn as the kit draws a link, never in the old link's gold and bold, by one
+  constant in one new module on the houses' branch, armed, the pages minted with names resolved. A THIRD CONDITION OF
+  THE PATTERN, (P3): a sample page is minted as the app mounts the tab. The houses' seat's order before Services'
+  build: the fabric entry, the wrapper, the link's form.
 
 ## The owed work, carried line by line from T-68 point 5
 

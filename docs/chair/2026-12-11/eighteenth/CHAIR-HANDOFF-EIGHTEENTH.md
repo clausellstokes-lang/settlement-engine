@@ -1315,3 +1315,88 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 5. E-21 point 9 PAID FOR ITSELF IN 26 MINUTES: the reader was cut from the houses' branch so that it would read
     the twin where a page hides most, and its first finding is on that twin. The pattern's own first twin, Economics',
     has no row of its kind so far.
+
+- **E-28 THE SWITCH'S PRICE IS MEASURED; THE PHONE'S CURE HOLDS ON A SAMPLE PAGE AND LOSES A GAP IN THE APP; THE
+  LINK'S FORM ON A REBUILT TAB IS RULED (written 16:52 UTC on 2026-12-11).**
+  - 1. LOOK LEDGER 1's UNIT 1, THE SWITCH'S PRICE (fb1022c25b, a measure: nothing built, nothing routed; its STATE's
+    new first section read by the chair). ONE route line switches Economics on every face: the dossier's one mount,
+    which the Gallery's page, the players' link and a campaign's member page all reach read-only. Around that line:
+    (a) a part that three other live tabs import from Economics' glance must first move to a module of its own; (b) 62
+    test files render the live tab, and with the twin in its place 30 files and 76 tests go red beyond the base's own
+    one file, each a selector or a word of the live page, none reading as a players' page that prints more; THREE
+    GUARANTEES GO UNHELD until their tests are re-pointed: a security census of chosen clauses on a players' page (its
+    non-vacuity arm), two first-paint arms, and the figures' words by audience; (c) eleven census, mirror and manifest
+    files carry rows that leave or move, and fourteen more name the tab by path or in prose; (d) the two stored
+    records move, for the owner's signing: the words hold 207 of 1,386 cells against 192 today, Economics' lines on
+    the device counter fall to nothing boxed, striped, pilled or barred, and the signing tool reads 218 against the
+    list's 202; (e) sizes: first paint the same to the byte before compression; the tab's own chunk 5,308 B of script
+    smaller with a new sheet of 19,087 B; all script and sheets 13,808 B more; (f) of the five conditions of a switch:
+    the first is held by the one line, the second is the frame's, the third and fourth exist only as a sample page's
+    script and are to be built live, the fifth awaits the security reader; (g) the twin's fourteen pending word
+    changes become live changes (they went to the owner old beside new at about 14:31 UTC, E-11 point 8).
+  - 2. RULED ON IT. The seat's order of commits is accepted. BEFORE THE OWNER'S WORD, moving no rendered byte of a
+    live tab: the shared part out to a module of its own; the 30 test files made to read the page through one helper
+    that names the live tab or the twin by one constant, the security census before all; the section list and "Jump
+    to" as a live component, which is the frame's lane; the security reader's conditions met on the twin. ON HIS WORD:
+    the switch, one commit. AFTER HIS SIGNING: the two records re-taken through their own doors. LOOK LEDGER 1 goes on
+    to Resources' twin as briefed; the first two of those commits are a unit for its successor on the look's lane,
+    named THE SWITCH'S GROUND. No record is re-taken and no row moves before his word.
+  - 3. WHAT THE PRICE MEANS FOR THE LOOK'S SUM (the chair's estimate from ONE measured tab, and Economics is likely
+    the most tested of the tabs). A twin is about one sitting (E-25 point 5: 16 to build, 12 to 14 sittings). A
+    switch: for the first, two sittings of ground and one for the switch; for each later one about a sitting; 19 tabs
+    switch. The frame: two or three. A reader and a pictures seat a family. So THE LOOK WHOLE IS OF THE ORDER OF FORTY
+    SITTINGS, of which the twins are a third. The owner is told this figure with the first one.
+  - 4. LOOK HOUSES 2's UNIT 0, THE LABEL ON A PHONE (d851a96c92; the cure in the twin's own sheet, the four pages of
+    Institutions minted again). THE CHAIR'S OWN MEASURE of the minted city page at 390, the site's voices served at
+    the page's root: eleven lines began under their label before the cure (one Backs line and ten Services lines, the
+    worst by 18 px) and NONE after. The seat read nine before and none after, on a page 675 px shorter than the
+    chair's (12,486 against 13,161), so the two measures did not set the same type. RULED, for every seat that
+    measures or pictures a sample page: the page is served with the site's voices and textures at its root
+    (`public/fonts`, `public/textures`), and the measure names the page's height, so that two measures can be told
+    apart. The chair looked at the phone's page before the cure, after it, and beside the page shown to the owner: the
+    first name stands on its label's line.
+  - 5. THE CHAIR'S FINDING ON THAT CURE: IN THE APP IT LOSES THE GAP BETWEEN TWO BACKERS. On a sample page a name
+    prints as plain words, because a link has nothing to point to there; in the app a name that resolves is the live
+    link, a button drawn by its own inline style, and that style sets its own margin and display. The cure moved the
+    gap from the line's container to the names' own margin, which the link's inline style overrides. MEASURED by the
+    chair on a copy of the minted city page with every name drawn as the live link draws it: before the cure no pair
+    of backers on one line touched (0 of 9); after it every pair touches (9 of 9 at 1440, 8 of 8 at 390). Services'
+    lines are untouched, because each of their names sits in a wrapper of the twin's own. No sample page shows it and
+    no guard reads layout. RULED, THE CURE, for LOOK HOUSES 2 and BEFORE Services' build: each name of a run-in line
+    sits in a wrapper of the twin's own, Backs as Services; the gap and the whole-name rule stand on the wrapper; a
+    wrapped line starts at the label's left edge, as the shown page's lines do; RED FIRST, an arm in the guard that
+    every direct child of a run-in line's names is such a wrapper and never the link itself (the editor's mark and
+    verbs counted as what they are); a plant.
+  - 6. THE LINK'S FORM, FOUND IN THE SAME PICTURE AND RULED. In the app every name on Institutions' twin would be
+    drawn by the live link's own style: the old look's gold, bold, with a gold underline. The page shown to the owner
+    draws every name in the colour and weight of the words around it with a hairline underline, and the kit's sheet
+    says the same of a link on a page of the look (its one rule for a link). The look's table of colours has no gold.
+    NO ONE CHOSE IT: the kit's rule reaches a link that is an anchor, the live link is a button with its style inline,
+    and the twin's record says only that in the app each name is the live link. No picture so far shows it, because no
+    sample page draws a link; Economics' twin carries no link, so the pattern's first twin never met the question.
+    RULED (the owner's veto after, old beside new): ON A REBUILT TAB A NAME THAT IS A LINK IS DRAWN AS THE KIT DRAWS A
+    LINK, in the colour and weight of the words it stands in with the kit's hairline underline, never in the old
+    link's gold and bold. HOW: the live link takes a style from its caller and applies it last; a twin hands it ONE
+    constant from ONE new module of the look, a file of its own added on the houses' branch; the kit's files and the
+    live link's own file are not edited. ARMED: the guard reads every link's own style on the owner's page and on a
+    players' page; red first; a plant. THE SAMPLE PAGES: the four pages of Institutions are minted with the town's
+    names resolved as the app resolves them, so that a page draws a link wherever the app draws one and prints plain
+    words wherever the app does; if the minting cannot do that inside this unit, the seat says so with what stands in
+    the way and the pictures seat draws it another way. Services' twin is built with the same constant from its first
+    commit. ON THE LOOK'S LANE: if Resources' twin carries a link, its seat does NOT add the module (two branches
+    adding one file collide at the merge); it names THE LINK'S FORM NOT YET APPLIED in its STATE, and the merge
+    applies it.
+  - 7. THE ORDER FOR LOOK HOUSES 2 FROM HERE, this entry and E-27 point 3 together, all on Institutions' twin, each
+    red first, all BEFORE Services' build: (1) a fabric entry takes no contact (E-27 point 3); (2) the wrapper and the
+    gap (point 5); (3) the link's form, the pages minted again (point 6). Then Services' twin as briefed, built on
+    (P1), (P2), the wrapper and the link's constant from its first commit. The seat reads this when it fetches the
+    record before its build; no message is sent, because a message reaches a seat only when its turn ends. If its
+    build has begun before this entry reached the remote, its successor's brief carries points 5 to 7.
+  - 8. A THIRD CONDITION OF THE PATTERN, with (P1) and (P2) of E-27 point 4, binding on every twin not yet committed
+    and on every later one. (P3) A SAMPLE PAGE DOES NOT DRAW WHAT THE APP DRAWS UNLESS IT IS MINTED AS THE APP MOUNTS
+    THE TAB: a twin's sheet never reaches a live part through a child rule or a tag where that part carries a style of
+    its own, and a twin that carries links is minted with its names resolved, so that its pages and its pictures show
+    the link, the gap and the wrap a person will see.
+  - 9. SITE-PAGE SIGNIN 15 has pushed its first road, the Compendium's (a6cbe3da, with STATE at 697432a61c, read by
+    name at 16:45 UTC); its words on it have not yet reached the chair. Four lanes are active: SIGNIN 15, LOOK FACE
+    CHECK 1, LOOK LEDGER 1, LOOK HOUSES 2. CREATE SEARCH CHECK 1 and then CREATE Q wait for the next free slot.
