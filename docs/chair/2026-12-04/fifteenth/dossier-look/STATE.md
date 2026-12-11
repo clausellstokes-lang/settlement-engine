@@ -31,6 +31,51 @@ rows of row (c) moved, the twin's guard (a) retired with its oracle and (b) to (
 stored records left red and listed old beside new for his signing; (6) AFTER HIS SIGNING, the two records re-taken
 through their doors, and the size figures of row (e) recorded where a budget holds them.
 
+## UNIT 2, STEP 0: RESOURCES' MEASURE (CONFIRMED, 16:45 to 17:00 UTC; nothing built)
+The live tab (`src/components/new/tabs/ResourcesTab.jsx`, 320 lines, and `EconomicsGlance.jsx :: DeskLines` for its one
+desk position) rendered in a scratch worktree on the two fixture towns in three states (the owner's page; a players'
+page stamped at rest; a players' page under a reveal of every house the rest hides, as the houses' guard reveals them)
+and on the 60-birth corpus in the same three. NO AUDIENCE DIFFERS: on both fixture towns and all 60 births the three
+states print the same characters (the tab reads no house, no hidden field; its one desk line is drawn for the player
+view through `economyDeskRead`, and is equal). So row (8) of a players' page printing more cannot arise from the record:
+the twin's guard holds it by comparison anyway.
+
+| Section (live, in order) | First paint | City / thorp (owner = players = reveal) | Corpus (60) | Device of the kit |
+|---|---|---|---|---|
+| Narrative note | when given | none | none | Fold (as Economics' twin) |
+| Terrain head: "Terrain", the word; "What the land offers" and its chips "✓ X" | shown | Forest, 2 strengths / Coastal, 2 | 60 | FieldList (the labelled field); Roll, labelled |
+| Resource Exploitation (fold, open): a card per resource, its grade word ("Unexploited", "Partial", "✓ Fully exploited", a siege's word, "✗ Failed this year"), name, "<value> value", the flow "A → b → c", "Needs: …", "Draws on: …" | open | 1 card (full) / 1 card (unexploited) | 53 pages; unexploited 17, partial 27, full 31, failed 0, needs 17, draws on 52 | SectionFold; Entry (name, the grade as the clerk's word, the value as the kind, `lines` for Needs and Draws on); the flow as the custom chains' "→" line; the grade's colour as `todayStripe` (accent 'a' draws it, the chair's 'b' does not) |
+| The desk's line (`resources.groundAndWorkings`, under the fold) | shown | 1 sentence / 2 | 60 | the ledger's desk paragraph (LedgerLines) |
+| Nearby Resources (fold, open): unlabelled grounds (besieged; proven), "Depleted", "Abundant", "Commodities available" (its goods in display case), a custom ground's "✦" | open | proven 1, Abundant 5, Commodities 13 / proven 1, Abundant 3, Commodities 6 | 60; depleted 35; a failed food's mark 1; custom 0 | Rolls, labelled or not; the "✦" as the trade rolls' mark |
+| Gaps & Opportunities (fold, open): one sentence a gap, its severity by colour only | open | none / 1 | 29 | Entry, the severity as `todayStripe` |
+| Export Potential (fold, SHUT): a card per good, its reason, its value by colour and order only | shut | 1 / none | 19 | SectionFold `open={false}`; Entry with `todayStripe`, the live order kept |
+| Terrain Effects (fold, SHUT): "feature: effect" | shut | none | 0 | a line as the live tab sets it (bold feature, colon kept) |
+
+THE LIVE TAB'S DERIVATIONS a view module would mirror, unchanged (`proving/resourcesView.js`): the grade groups and
+their sort (`byRes`), the terrain's colour table, the value colours (`valColor`, `valBg`), the gap's colour by
+severity, the strengths' sort, the grounds' sets (all, depleted, abundant, custom, proven; the besieged rule; `fmtKey`),
+the exports' sort by value then name (`vOrder`). Every other read is an exported helper the live tab calls.
+
+CENSUS WALKERS THAT NAME THE TAB TODAY: `nameListColumns` (5 rows: the four grade lists and `chain.finalProducts`),
+`scripts/.observed-shape-readers-baseline.json` (3 rows), `economyReadModelCoverage` (through `economyDeskRead`, its one
+caller), `dossierRawKeys` and `houseChosenClausesOnPlayersPage` (render it), `phoneChromeFloor` (its floored sites).
+Every whole-tree walker is run by name with the twin in place at the build, and each row it asks for is reported then.
+
+THE PENDING LIST AS IT WOULD STAND (Resources' own; each on a ruling Economics' twin already carries; no new kind):
+| Old (live) | New (twin) | Ruling |
+|---|---|---|
+| the fold glyphs "▲" / "▼" | drawn by the sheet | F2 (the fold device) |
+| "Resource Exploitation", "Nearby Resources", "Gaps & Opportunities", "Export Potential", "Terrain Effects" | "Resource exploitation", "Nearby resources", "Gaps & opportunities", "Export potential", "Terrain effects" | `DEVICE_CHOICES.headCase` (roadmap 6.4) |
+| "✓ Fully exploited", "✗ Failed this year" | "Fully exploited", "Failed this year" | MIRROR ROWS 2 (a glyph saying the word twice) |
+| "✓ Fur trade" (each strength) | "Fur trade" | MIRROR ROWS 2 (a picture keyed by nothing, as "↔") |
+| "Needs:", "Draws on:" | "Needs", "Draws on" (the entry's label) | unit 5, one form for a label |
+| a commodity in display case ("Game Meat") | its first letter raised ("Game meat") | F2 SHOWN A1 |
+
+The grade's, the gap's and the export's colours are not words: under the chair's accent 'b' they are not drawn, under
+'a' the kit draws today's stripe (`Entry :: todayStripe`); read from `DEVICE_CHOICES`, so nothing forks. STOP TESTS:
+(7) a thing with no device: NONE; (8) a players' page printing more: NONE (no audience differs). SIZE: the live chunk
+`ResourcesTab.js` 16,088 B (the base build of unit 1); the twin adds a view module and a small sheet beside the ledger's.
+
 # LOOK MERGE 2 (the eighteenth chair; `git rev-parse HEAD` at seating: 3c5330b5b8a6b95f94f9dfb873f0bfab8e91d870; unit 5 built, its pictures pushed; CLOSED `LOOK MERGE 2 BUILT`, written 15:12 UTC 2026-12-11)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-2.txt` on the record (unit 5 of START-LOOK-MERGE-1).
 CONFIRMED = run here. The chair's ruling E-14 point 7 (14:55 UTC) binds the re-mint. Plants are cited by what they plant.
