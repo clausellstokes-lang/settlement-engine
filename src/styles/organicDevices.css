@@ -244,6 +244,19 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
   font-family: var(--_serif); font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); background: transparent;
 }
 .lk-tabs { padding: 0.6rem 0 0; }
+/* The tabs handed a selection (unit K2) are buttons with the same drawing: every mark a button draws of its own undone
+   here, before the tabs' own rules; the house's hover fill kept off the drawn grounds. */
+.lk-tabs__tab--act {
+  margin: 0; padding: 0; border: 0; background: none; appearance: none; box-sizing: content-box; line-height: inherit;
+  text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: inherit;
+}
+.lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }
+.lk-tabs__group.is-on.sf-btn:hover:not(:disabled) { background-color: var(--_ground); }
+.lk-tabs__sub.is-crisis.sf-btn:hover:not(:disabled) { background-color: var(--lk-bar-ground); }
+/* The house's target floor (a11y.css: 24 px on anything with a tabIndex) outranks a tab's own size; a tab is already
+   2.75rem high, so the tab's own sizes are held, as an anchor's are. */
+.lk-tabs .lk-tabs__group.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 0; }
+.lk-tabs .lk-tabs__sub.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 24px; }
 .lk-tabs__groups, .lk-tabs__subs { margin: 0; padding: 0; display: flex; }
 .lk-tabs__groups { gap: 0 0.25rem; border-bottom: 1px solid var(--_ink-strong); }
 .lk-tabs__group {

@@ -342,24 +342,78 @@ export function DeviceRule({ variant = 'single' }) {
 
 /**
  * 13 · THE INDEX TABS. The four groups as tabs cut into the top edge; the sub-tabs as plain words with a drawn underline;
- * no icons. `launch` names the sub-tabs that wear the purple launch skin (the owner's X-32/X-36/X-39).
+ * no icons. `launch` names the sub-tabs that wear the purple launch skin (the owner's X-32/X-36/X-39); a tab's `tone`
+ * ('launch' | 'crisis', as the live strips carry it) or its `crisis` flag says the same. HANDED ADDRESSES it draws anchors,
+ * as it always has. HANDED A SELECTION (`onGroup`, `onTab`; unit K2) a row gives what the live strips give: a tablist
+ * named as the live one, each tab a real button (the house's, its box unset) with role tab, aria-selected, the live ids
+ * (`{idPrefix}-group-{id}`, `{idPrefix}-tab-{id}` with aria-controls `{idPrefix}-panel-{id}`) and a roving tabIndex; the
+ * arrow keys (wrapping), Home and End select and move the focus on the next frame; the selected sub-tab is brought into
+ * view in its row when the selection changes. The tones change the drawing only, as they do live.
  */
-export function IndexTabs({ groups, active, tabs, activeTab, launch = [] }) {
+const TAB_KEYS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+function onTabKeys(ids, current, pick, idOf) {
+  return (e) => {
+    const i = ids.indexOf(current);
+    if (i < 0) return;
+    let j;
+    if (TAB_KEYS[e.key]) j = (i + TAB_KEYS[e.key] + ids.length) % ids.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = ids.length - 1;
+    else return;
+    e.preventDefault();
+    pick(ids[j]);
+    if (typeof requestAnimationFrame !== 'undefined') {
+      requestAnimationFrame(() => { document.getElementById(idOf(ids[j]))?.focus(); });
+    }
+  };
+}
+
+export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGroup = null, onTab = null, idPrefix = 'sf' }) {
+  const subsRef = useRef(null);
+  const subClass = (t) => cx('lk-tabs__sub', t.id === activeTab && 'is-on', (t.crisis || t.tone === 'crisis') && 'is-crisis',
+    (launch.includes(t.id) || t.tone === 'launch') && 'is-launch');
+  useLayoutEffect(() => {
+    if (!onTab || !subsRef.current) return;
+    const on = subsRef.current.querySelector('[aria-selected="true"]');
+    if (on && typeof on.scrollIntoView === 'function') on.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  }, [onTab, activeTab]);
+  if (!onGroup && !onTab) {
+    return (
+      <nav className="lk-tabs" aria-label="Dossier sections">
+        <div className="lk-tabs__groups" role="tablist">
+          {groups.map((g) => (
+            <a key={g.id} role="tab" aria-selected={g.id === active} className={cx('lk-tabs__group', g.id === active && 'is-on')} href={`#${g.id}`}>{g.label}</a>
+          ))}
+        </div>
+        <div className="lk-tabs__subs" role="tablist">
+          {tabs.map((t) => (
+            <a key={t.id} role="tab" aria-selected={t.id === activeTab} className={subClass(t)} href={`#${t.id}`}>{t.label}</a>
+          ))}
+        </div>
+      </nav>
+    );
+  }
+  const groupId = (id) => `${idPrefix}-group-${id}`;
+  const tabId = (id) => `${idPrefix}-tab-${id}`;
+  const tab = (key, on, className, id, onClick, label, controls) => (
+    <Button key={key} role="tab" id={id} aria-selected={on} aria-controls={controls} tabIndex={on ? 0 : -1}
+      className={cx(className, 'lk-tabs__tab--act')} style={AS_DRAWN} onClick={onClick}>{label}</Button>
+  );
   return (
-    <nav className="lk-tabs" aria-label="Dossier sections">
-      <div className="lk-tabs__groups" role="tablist">
-        {groups.map((g) => (
-          <a key={g.id} role="tab" aria-selected={g.id === active} className={cx('lk-tabs__group', g.id === active && 'is-on')} href={`#${g.id}`}>{g.label}</a>
-        ))}
+    <div className="lk-tabs">
+      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabIndex lives on the child tabs (WAI-ARIA tabs pattern, as the live strips); the tablist forwards the arrow keys but is not itself a focus stop */}
+      <div className="lk-tabs__groups" role="tablist" aria-label="Dossier sections"
+        onKeyDown={onGroup ? onTabKeys(groups.map((g) => g.id), active, onGroup, groupId) : undefined}>
+        {groups.map((g) => tab(g.id, g.id === active, cx('lk-tabs__group', g.id === active && 'is-on'), groupId(g.id),
+          onGroup ? () => onGroup(g.id) : undefined, g.label))}
       </div>
-      <div className="lk-tabs__subs" role="tablist">
-        {tabs.map((t) => (
-          <a key={t.id} role="tab" aria-selected={t.id === activeTab}
-            className={cx('lk-tabs__sub', t.id === activeTab && 'is-on', t.crisis && 'is-crisis', launch.includes(t.id) && 'is-launch')}
-            href={`#${t.id}`}>{t.label}</a>
-        ))}
+      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabIndex lives on the child tabs (WAI-ARIA tabs pattern, as the live strips); the tablist forwards the arrow keys but is not itself a focus stop */}
+      <div className="lk-tabs__subs" role="tablist" aria-label="Dossier tabs" ref={subsRef}
+        onKeyDown={onTab ? onTabKeys(tabs.map((t) => t.id), activeTab, onTab, tabId) : undefined}>
+        {tabs.map((t) => tab(t.id, t.id === activeTab, subClass(t), tabId(t.id), onTab ? () => onTab(t.id) : undefined,
+          t.label, `${idPrefix}-panel-${t.id}`))}
       </div>
-    </nav>
+    </div>
   );
 }
 
