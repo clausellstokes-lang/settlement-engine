@@ -179,6 +179,39 @@ export function OwnerBar({ record }) {
 }
 
 /**
+ * B2 · THE BAR'S READ-ONLY FORM (E-40 point 3): which town this is and no verb. THE NAME BY THE WORDS: printed unless the
+ * host prints the same words as its title (`hostTitle`); where they differ both are printed, each once. The seal drawn
+ * both ways (`seal`), the owner's to choose. The threat and the stress as clerk's words.
+ */
+export function VisitorBar({ record, hostTitle = null, seal = true }) {
+  const named = hostTitle !== record.name;
+  return (
+    <div className="lk-bar lk-rail-bar lk-rail-bar--read">
+      {seal && <span className="lk-rail-bar__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: emblem(record.name, { mode: 'field', size: 38 }) }} />}
+      <div className="lk-bar__id">
+        {named && <span className="lk-bar__name">{record.name}</span>}
+        <span className="lk-rail-bar__facts">
+          {record.particulars.map((p, k) => <span key={k} className={k === 0 ? 'lk-rail-bar__tier' : undefined}>{p}</span>)}
+          {record.threat && <ClerksWord>{record.threat}</ClerksWord>}
+          {record.stress && <ClerksWord>{record.stress}</ClerksWord>}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** B2 · THE HOST'S HEAD as the host prints it today (its own words, none added): the Gallery's or the players' link's. */
+export function HostHead({ host }) {
+  return (
+    <header className="lk-rail-host">
+      <h1 className="lk-rail-host__title">{host.title}</h1>
+      {host.line && <p className="lk-rail-host__line">{host.line}</p>}
+      {host.words && <p className="lk-rail-host__words">{host.words}</p>}
+    </header>
+  );
+}
+
+/**
  * THE RAIL'S SCRIPT (SAMPLE PAGES ONLY; it stores nothing; the control itself is the native disclosure and needs none):
  * the slip's second form carries the name of the entry the list marks; the "Show N more" of the actions reads "Show
  * fewer" while open, as the live panel's does.
@@ -200,7 +233,8 @@ export const RAIL_SCRIPT = `(function () {
  * them, and the sheet: the rail on the left (a desk) or the docked row (narrower), and the tab's page exactly as rendered
  * (`columnHtml`), so the list reads what it prints.
  */
-export function RailPage({ townId, title, tab, group, columnHtml, names = null, record, actions = OWNER_ACTIONS, placement = 'under', shut = false }) {
+export function RailPage({ townId, title, tab, group, columnHtml, names = null, record, actions = OWNER_ACTIONS, placement = 'under', shut = false,
+  host = null, seal = true }) {
   const town = TOWNS[townId];
   const heads = entriesOf(columnHtml, names);
   const listed = heads.length >= LIST_MIN;
@@ -212,19 +246,20 @@ export function RailPage({ townId, title, tab, group, columnHtml, names = null, 
       <div className={`lk-f3 lk-rail-page${shut === 'name' ? ' lk-rail-page--name' : ''}`}>
         <Surface className="lk-f3-site" aria-hidden="true" />
         <div className="lk-frame">
-          <OwnerBar record={record} />
+          {host && <HostHead host={host} />}
+          {host ? <VisitorBar record={record} hostTitle={host.title} seal={seal} /> : <OwnerBar record={record} />}
           <div className="lk-page lk-page--frame oc-surface" data-look-page="">
             <input className="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly />
             <IndexTabs groups={groups} active={group} tabs={subs} activeTab={tab} />
           </div>
           <Surface className="lk-f3-sheet lk-rail-sheet">
-            <Rail heads={heads} name={name} actions={actions} placement={placement} shut={shut} />
-            <Row heads={heads} actions={actions} />
+            {(listed || actions.length > 0) && <Rail heads={heads} name={name} actions={actions} placement={placement} shut={shut} />}
+            {(listed || actions.length > 0) && <Row heads={heads} actions={actions} />}
             <div className="lk-f3-column" dangerouslySetInnerHTML={{ __html: columnHtml }} />
           </Surface>
         </div>
         {listed && <script dangerouslySetInnerHTML={{ __html: SECTION_LIST_SCRIPT }} />}
-        <script dangerouslySetInnerHTML={{ __html: RAIL_SCRIPT }} />
+        {(listed || actions.length > 0) && <script dangerouslySetInnerHTML={{ __html: RAIL_SCRIPT }} />}
       </div>
     </SampleSheet>
   );
@@ -240,6 +275,16 @@ export function RailNote({ townId, name, tab, columnHtml, placement, shut, face 
   return (
     <SampleNote title={`B1 · ${face === 'draft' ? 'the rail on the wizard’s draft' : 'the owner’s rail'} · ${tab} · ${name} (${townId}) · ${face === 'draft' ? 'the draft' : 'the owner’s saved dossier'} · a sample, unrouted`}>
       <p>{heads >= LIST_MIN ? `One rail on the left at desk width: the section list (${heads} entries), then ${face === 'draft' ? 'the draft’s verbs (“Save to Library” from under the dossier, then the toolbar’s three) under the panel’s title “Actions”' : 'the panel titled “Actions” as it offers itself today for this town'}, ${where}.` : `This tab prints fewer than four heads, so there is no list: the rail holds the actions alone, ${where}.`} {state} Narrower than 60rem the rail is one docked row: “Jump to” at the left, the main action and one control holding the rest at the right. ${face === 'draft' ? 'The bar keeps the toolbar’s “Back”, the name and its line.' : 'The bar says which town this is; of your verbs only the way back and the rename stay with it.'} Nothing is stored.</p>
+    </SampleNote>
+  );
+}
+
+/** The B2 page's words for the owner: the samples' index entry (no note on the page). */
+export function BarNote({ townId, name, tab, face, host, seal, shut }) {
+  const same = host.title === name;
+  return (
+    <SampleNote title={`B2 · the bar's read-only form · ${face === 'gallery' ? 'the Gallery' : 'the players’ link'} · ${tab} · ${name} (${townId}) · a sample, unrouted`}>
+      <p>{`Under the host's own head as it prints it today, the bar says which town this is and offers no verb: no way back, no rename. ${same ? 'The host prints the town’s name as its title, so the bar does not say it again.' : `The host's title (“${host.title}”) is not the town's name, so the bar prints the name; each is printed once.`} The seal is drawn ${seal ? 'as the live bar has it' : 'not at all (the other way; which stays is yours)'}. The threat and the stress are clerk's words. ${shut ? 'The rail is shut, its slip left.' : 'The rail holds the list alone: a visitor has none of your verbs.'} “How this was simulated” stays the band it is today and is not drawn here.`}</p>
     </SampleNote>
   );
 }

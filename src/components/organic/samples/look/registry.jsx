@@ -134,12 +134,22 @@ export const LOOK_SAMPLES = Object.freeze([
   rail('look-frame-rail-shut-name-city', 'B1 · the owner\'s rail, shut, the slip with the section in view: the city', 'city', 'foot', 'name'),
   rail('look-frame-rail-foot-thorp', 'B1 · the owner\'s rail, open, the actions at its foot: the thorp', 'thorp', 'foot', false),
   rail('look-frame-rail-draft-city', 'B1 · the rail on the wizard\'s draft, open, the actions at its foot: the city', 'city', 'foot', false, 'draft'),
+  // B2: the bar's read-only form, under the Gallery's head and the players' link's, the players' Economics page.
+  bar('look-frame-bar-gallery-city', 'B2 · the read-only bar on the Gallery, the title the town\'s name: the city', 'city', 'gallery'),
+  bar('look-frame-bar-gallery-noseal-city', 'B2 · the read-only bar on the Gallery, without the seal: the city', 'city', 'gallery', { seal: false }),
+  bar('look-frame-bar-gallery-titled-city', 'B2 · the read-only bar on the Gallery, a listing titled apart from the town: the city', 'city', 'gallery', { titled: true }),
+  bar('look-frame-bar-gallery-thorp', 'B2 · the read-only bar on the Gallery: the thorp', 'thorp', 'gallery'),
+  bar('look-frame-bar-players-city', 'B2 · the read-only bar on the players\' link: the city', 'city', 'players'),
+  bar('look-frame-bar-players-shut-city', 'B2 · the read-only bar on the players\' link, the rail shut: the city', 'city', 'players', { shut: 'jump' }),
+  bar('look-frame-bar-players-thorp', 'B2 · the read-only bar on the players\' link: the thorp', 'thorp', 'players'),
 ]);
 
 // ── LOOK FRAME 2 (lane/dossier-look-frame-2026-12-11): the frame's sample pages, B1, the owner's rail. One tab's page
 // (Institutions, as the F3 pages render it) under the frame, the owner's saved dossier, its bar's facts read from the
 // town's frozen record as the live header row reads them. Declarations hoist, so the entries above may name them. ──
-import { RailPage, RailNote, DRAFT_ACTIONS } from './LookRail.jsx';
+import { RailPage, RailNote, BarNote, DRAFT_ACTIONS } from './LookRail.jsx';
+import { formatDate } from '../../../gallery/galleryUtils.js';
+import { resolveSettlementTerrain } from '../../../../domain/resolveTerrain.js';
 import { TIER_LABELS } from '../../../new/design';
 import { formatCount } from '../../../../domain/formatNumber.js';
 import { displayLabel } from '../../../../domain/display/humanizeEngineTokens.js';
@@ -164,4 +174,32 @@ function rail(id, title, townId, placement, shut, face = 'owner') {
       record={barOf(townId, face)} placement={placement} shut={shut} {...extra} />,
     note: () => <RailNote townId={townId} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels.institutions} columnHtml={column()}
       placement={placement} shut={shut} face={face} /> });
+}
+
+/**
+ * B2 · THE HOSTS' HEADS as they print them today: the Gallery's title (the listing's title where its maker gave one, else
+ * the town's name), its line of particulars (`GalleryDetail.jsx :: meta`, capitalised as it draws it) and its words where
+ * no description was added; the players' link's title and its line (`PartyLinkView.jsx`). The listing's title, the author
+ * and the date are the app's fixed data (`e2e/support/pageProof.js :: stubGalleryBackend`).
+ */
+// The Gallery's terrain word (`resolveSettlementTerrain`) for each town, read on the towns born whole at this tip on their
+// fixture seeds (LOOK FRAME 2's STATE): the frozen record keeps no terrain field, so the word is carried here.
+function terrainOf(townId) { return { city: 'forest', thorp: 'coastal' }[townId]; }
+function cap(w) { return String(w).replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()); }
+function hostOf(townId, face, titled) {
+  const r = TOWNS[townId].record;
+  if (face === 'players') return { title: r.name, words: 'Shared with the players by A game master. This link is private; the town is not listed in the gallery through it.' };
+  const meta = [TIER_LABELS[r.tier] || r.tier, `${formatCount(r.population)} pop.`, resolveSettlementTerrain(r) || terrainOf(townId), `shared ${formatDate('2026-11-01T10:00:00Z')}`].filter(Boolean)
+    .map((w, i) => (i === 1 ? w : cap(w)));
+  return { title: titled ? 'Dunham' : r.name, line: meta.join(' / '), words: 'No public creator description was added.' };
+}
+function bar(id, title, townId, face, { seal = true, titled = false, shut = false } = {}) {
+  const t = F3_TABS.economics;
+  const column = () => t.column(townId, 'players');
+  const host = hostOf(townId, face, titled);
+  return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
+    stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css', ...(column().includes('data-look-voice') ? [`${DIR}/look-voice.css`] : []), `${DIR}/look-f3.css`, `${DIR}/look-rail.css`]),
+    render: () => <RailPage townId={townId} title={`B2 bar ${townId} ${face}${titled ? ' titled' : ''}${seal ? '' : ' noseal'}${shut ? ' shut' : ''}`} tab="economics" group={t.group}
+      columnHtml={column()} names={t.names} record={barOf(townId, 'owner')} actions={[]} shut={shut} host={host} seal={seal} />,
+    note: () => <BarNote townId={townId} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels.economics} face={face} host={host} seal={seal} shut={shut} /> });
 }
