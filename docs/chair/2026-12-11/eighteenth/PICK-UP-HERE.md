@@ -61,6 +61,8 @@ pick-up file says.
 | ENGINE-CURE 16 (builder), successor of the seventeenth chair's ENGINE-CURE 15 | `lane/engine-cure-2026-12-06` | d647ad6b2b | `prompts/START-ENGINE-CURE-16.txt` | `ENGINE-CURE 16 BUILT <sha>` or `ENGINE-CURE 16 STOP <where>` |
 | SITE-PAGE CREATE Q (builder), successor of P; BRIEFED, NOT YET SEATED | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
 | LOOK FRAME 2 (builder), successor of LOOK FRAME 1; BRIEFED, NOT YET SEATED | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
+| SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; BRIEFED, NOT YET SEATED | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
+| LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -387,6 +389,15 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   replaces a change stored elsewhere unsaid before the lane and after; the owner's question stays his. ON THE RECORD,
   SEATING NO ONE: `prompts/START-LOOK-FRAME-2.txt` (the module under the list's guard; the read-only bar's sample
   pages and pictures for the owner; then the part).
+- TWO MORE START FILES, SEATING NO ONE, AND THE WAITING ORDER (E-44). `prompts/START-SERVER-VEIL-16.txt`: the server
+  veil's next builder, BY POINTER AND BY GUARANTEE (the particulars of its reader's finds are with no one): the
+  measure of where the lane's table ends, the cures in the lane's own form, the proofs that no answer moves and the
+  owner's table; after it ONE reader for its cures and for the earlier builders' plants; the lane does not join until
+  then. `prompts/START-LOOK-LEDGER-PICTURES-1.txt`: Economics and Resources in the app, old beside new, by the houses'
+  pictures seat's method. THE ORDER: the split stays two and two; on the look, the houses always staffed, LOOK FRAME 2
+  at LOOK LEDGER 2's close, then the look's own lane's next builder; on the rest, SITE-PAGE CREATE Q, then SERVER-VEIL
+  16, then SIGNIN CHECK 1; a pictures seat takes the first lane of either side that frees with no builder of that side
+  ready.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -403,8 +414,8 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 | 9 | `lane/site-page-compendium-2026-12-08` ba595b3e2b | SITE-PAGE COMPENDIUM 11: what its stop left of units 2 to 7 of T-62 point 5 (the nine sections not yet rebuilt) | not seated |
 | 10 | `lane/site-page-guide-2026-12-08` 6992d475b0 | SITE-PAGE GUIDE 8, from STATE's resume plan: tests and STATE only | not seated |
 | 11 | `lane/paper-cost-2026-12-09` 1293fb17c7 | unit 4; its change one is for the ground's seat to take | not seated |
-| 12 | `lane/server-veil-2026-12-06` 5d7fe53dc2 | a builder for the two finds of its own class, seated by pointer and by guarantee from its reader's close on `lane/server-veil-check-2026-12-09` fdc4fba0f7; then a second reader for the builders' plants; the lane does not join until both are done (the owner's to veto) | not seated |
-| 13 | `lane/dossier-look-f2-2026-12-05` a4d91908b3 over `lane/dossier-look-2026-12-05` 38a5a6a413 | a reader; then its pictures to the owner old beside new, under his veto; then the sweep of the look onto the product, page family by page family, each shown, before the release's READER CLOSE; the foundation's join on the joiner's word | read (LOOK CHECK 1), joined to the fourth join (LOOK MERGE 1 and 2), its pictures sent; THE SWEEP RUNS IN FAMILIES on branches of their own, see the list above: the ledger (LOOK LEDGER 2, with the pattern's guard, E-41), the houses (LOOK HOUSES 3), the frame (no writer; LOOK FRAME 2 to brief) |
+| 12 | `lane/server-veil-2026-12-06` 5d7fe53dc2 | a builder for the two finds of its own class, seated by pointer and by guarantee from its reader's close on `lane/server-veil-check-2026-12-09` fdc4fba0f7; then a second reader for the builders' plants; the lane does not join until both are done (the owner's to veto) | SERVER-VEIL 16 briefed by pointer and by guarantee (E-44), not seated; then one reader for its cures and the earlier builders' plants |
+| 13 | `lane/dossier-look-f2-2026-12-05` a4d91908b3 over `lane/dossier-look-2026-12-05` 38a5a6a413 | a reader; then its pictures to the owner old beside new, under his veto; then the sweep of the look onto the product, page family by page family, each shown, before the release's READER CLOSE; the foundation's join on the joiner's word | read (LOOK CHECK 1), joined to the fourth join (LOOK MERGE 1 and 2), its pictures sent; THE SWEEP RUNS IN FAMILIES on branches of their own, see the list above: the ledger (LOOK LEDGER 2, with the pattern's guard, E-41), the houses (LOOK HOUSES 3), the frame (no writer; LOOK FRAME 2 briefed, E-43); the ledger's pictures in the app briefed (E-44) |
 | 14 | `lane/shared-controls-2026-12-08` 73caa37fc9 | BUILT; a reader; its second picture set to the owner | not seated |
 | waiting | `lane/site-defects-e-2026-12-08` 202d9709b9 | the owner's A or B on the Surveyor's tab | waits for his word |
 | waiting | `lane/site-page-create-first-2026-12-08` f6b938f884, `lane/site-page-landing-2026-12-08` ce99304408, `lane/site-page-pricing-2026-12-08` 8e7e6dc1f4, `lane/site-page-gallery-2026-12-08` ebcc1c7f68 (BUILT, the joiner's) | the ground's join | wait; what the first three still owe before their join is not read by this chair (E-1 point 8) |

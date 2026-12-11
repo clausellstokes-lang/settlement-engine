@@ -2292,3 +2292,53 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 5. THE COUNT, four, unchanged: LOOK LEDGER 2 and LOOK HOUSES 3 on the look; SITE-PAGE SIGNIN 16 and ENGINE-CURE 16
     on the rest. WAITING FOR A LANE, each with its start file on the record: SITE-PAGE CREATE Q; LOOK FRAME 2; SIGNIN
     CHECK 1 after SIGNIN 16 closes.
+
+- **E-44 TWO MORE START FILES ON THE RECORD, SEATING NO ONE: THE SERVER VEIL'S BUILDER, BY POINTER AND BY GUARANTEE,
+  AND THE LEDGER'S PICTURES IN THE APP; THE ORDER IN WHICH THE WAITING SEATS TAKE A LANE (written 19:14 UTC on
+  2026-12-11).**
+
+  - 1. `prompts/START-SERVER-VEIL-16.txt`, the next builder on `lane/server-veil-2026-12-06` (its tip 5d7fe53dc2, read
+    by name at 19:08 UTC; its reader's branch `lane/server-veil-check-2026-12-09` at fdc4fba0f7). SEATED BY POINTER
+    AND BY GUARANTEE, and why: the reader's word is that the guarantee stands for every row as the lane's table scopes
+    it, with finds against the guarantee's words outside that table; the particulars of those finds, and of a row the
+    earlier chair ruled and no seat built, went by message on an account this chair cannot reach, and no pushed file
+    holds them, which is the lane's own rule working. So the builder is given the guarantee's words, the reader's
+    notes of where the table ends (a writer the table does not hold; an address form or a road it does not hold) and
+    the ruled row by its name in the lane's STATE, and finds what lies outside the table itself. ITS UNITS: the
+    measure, nothing built, its table to the chair by message only; the cures, each of the lane's own form (the served
+    copy only; nothing stored moves; server and client twin together), red first, a plant for each arm; then the
+    proofs that no answer moves and the table for the owner's signing. NOT ITS: the question that is open with the
+    owner (the posture of a share's frozen copy), whatever it finds.
+
+    - (a) AFTER IT, ONE READER FOR TWO THINGS: its cures, and the earlier builders' plants that the first reader did
+      not read. The lane does not join until that reader has closed (carried from the earlier chair's ruling; the
+      owner's to veto).
+
+  - 2. `prompts/START-LOOK-LEDGER-PICTURES-1.txt`: ECONOMICS AND RESOURCES IN THE APP, OLD BESIDE NEW, FOR THE OWNER,
+    by the method and the tools of the houses' pictures seat, on a new branch of its own cut from the look's lane at
+    the commit its seating names (the one that holds Economics' twin with the cure of E-40 point 4 (i)). The owner has
+    judged these two tabs on sample pages only. With the pictures: the controls a keyboard reaches on each side (E-38
+    point 4); where each wrapped row starts; whether a column of figures holds at 390; the "?" and whether its words
+    can be read; the failed card's colour; a town whose trade has stopped.
+
+  - 3. THE ORDER IN WHICH THE WAITING SEATS TAKE A LANE, written so that a successor reads the intent and not only the
+    list. THE SPLIT STAYS TWO AND TWO: by my count about thirty-three sittings of the look are left and about
+    twenty-four of the rest before the joins, so a third lane for the look would slow the rest more than it speeds the
+    look. It is counted again at every close.
+
+    - (a) THE LOOK. The houses' branch is never left without a writer. The other lane: LOOK FRAME 2 at LOOK LEDGER 2's
+      close, because its pictures of a visitor's bar start the owner's clock and every switch waits on the frame; then
+      the next builder on the look's own lane (the kit's "?" if LOOK LEDGER 2 has not built it, the kit's verb and
+      tabs that the frame's later units wait on, the stale sample towns, Resources' pages), whose start file is
+      written from what LOOK LEDGER 2's close leaves.
+
+    - (b) THE REST. SITE-PAGE CREATE Q at the first lane that frees; SERVER-VEIL 16 at the second, because its chain
+      is the rest's longest (a builder, a reader, the owner's signing) and its class is security; SIGNIN CHECK 1
+      after; then the readers of the engine's lane and the rest of the earlier chair's table, in its order.
+
+    - (c) A PICTURES SEAT (LOOK LEDGER PICTURES 1 now; Services' when its twin is built) takes the first lane of
+      either side that frees while no builder of that side is ready to be seated. It is short, it writes only a branch
+      of its own, and what it shows is the owner's to judge, which is the slowest step there is.
+
+  - 4. THE COUNT, four, unchanged: LOOK LEDGER 2, LOOK HOUSES 3, SITE-PAGE SIGNIN 16, ENGINE-CURE 16. No word from any
+    of them since E-43.
