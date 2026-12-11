@@ -1,0 +1,85 @@
+SITE-PAGE SIGNIN 13: the start file (a builder seat of the eighteenth chair; written 14:27 UTC on 2026-12-11)
+
+You are SITE-PAGE SIGNIN 13, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE SIGNIN 12 on `lane/site-page-signin-2026-12-08`
+(expected tip 2967f14767b9f0cd95cb722fdfd260e8df20c622; read it by name before anything and STOP if it differs). You
+are the lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record whole:
+it binds you.
+
+WHERE THE LANE STANDS. The owner's pick of 2026-12-09: the pop-up is the one container for signing in, creating an
+account and asking for a reset. Your predecessor built and pushed P1 (the forgot flow's first "Back to sign in" at
+full width), P2 (Tab kept inside the pop-up) and P3 (the addresses /signin, /register and /reset-password open the
+pop-up over the landing). NOT STARTED: P4 to P9.
+
+WHAT YOU READ. (1) On the chair's record, `docs/chair/2026-12-11/eighteenth/prompts/START-SITE-PAGE-SIGNIN-12.txt`:
+its P4 to P9 are YOUR WORK, word for word, with its guarantee, its NOT YOURS and its STOPS; what this file says later
+than that file wins. (2) On your lane, `docs/chair/2026-12-08/seventeenth/site-pages/signin/STATE.md` from "##
+SITE-PAGE SIGNIN 12" to the file's end: what was built, the base's own reds, the setup, and the "RESUME PLAN (after
+SIGNIN 12)", whose order you follow. (3) The measure's plan, unit E and unit F of
+`docs/chair/2026-12-08/seventeenth/signin-one-container/STATE.md` on your lane, for P6. Each product file whole before
+you change it, and every test that reads it (a search). Not the chairs' handoffs, not the roadmap.
+
+THE CHAIR'S FOUR RULINGS ON YOUR PREDECESSOR'S QUESTIONS.
+
+(i) THE TAB WALK'S ROW IS THE RULED CHANGE, NOT A MOVED ROW. The field table's tool walks Tab until the focus leaves
+   the region; Tab no longer leaves, so its row for the pop-up's order records laps. THE COMPARISON OF RECORD FROM
+   HERE ON IS THE FIRST LAP (the stops up to the first return to the first stop), which reads EQUAL. Teach the tool
+   that in one small commit of its own before P6: the walk ends at the first return to its first stop and the row says
+   that it wrapped; the base file is not re-made; the compare reads the lap. In the reader's table.
+
+(ii) THE PAGE-SHAPED ROWS RETIRE WITH THE PAGES, on one condition: STATE carries a table of every retired row and
+   every retired way in, each beside the arm or the pop-up's row that now holds the same guarantee. The way that
+   pressed the /signin page's foot link "Create an account" is held by the pop-up's own tabs: an arm shows that at
+   /signin the "Create Account" tab shows the create form with its fields, that at /register the "Sign In" tab shows
+   the sign-in form, and that at /reset-password "Back to sign in" shows the sign-in form. Where a retired way has no
+   arm and no row, the arm is added in P5; a retired way with nothing holding it is a STOP. The tool's way that
+   presses the gone foot link leaves the tool in P6's commit, in the reader's table.
+
+(iii) APP.JSX STAYS AT ITS CEILING. The ceiling is a stored figure and no lane moves it. Step 3's five edited lines
+   read as honest (no line packs two statements). From here this lane adds no line to `src/App.jsx`; where a step
+   needs one, the logic goes to a helper outside the file, never to a longer packed line. The chair records for the
+   joiner that the file stands at its ceiling on this lane.
+
+(iv) THE CITATION OF THE /SIGNIN PAGE'S FILE. A record's citation says where a line stood on the day the record was
+   written. The words lane's files that cite the three pages (`words-build/parts/SIGNIN.md`, `words-build/ROWS-B.tsv`)
+   and `docs/UIUX_AUDIT_AND_PLAN.md` are NOT rewritten by you: no row, no verdict, no address of theirs is edited, and
+   NO BASELINE IS GROWN, here or anywhere. MEASURE FIRST, before P6 is committed: in a scratch worktree remove the
+   three page files and run `tests/lint/sourceCitationIntegrity.walker.test.js` through `scripts/gate-tail.sh`; set
+   its red set beside the base's own, line for line.
+  (a) EQUAL OR SMALLER (the walker reads a citation of a removed file as removed, not as past the end): build P6. A
+     baselined row that clears is deleted through the walker's own door, as its own message says, and listed in the
+     reader's table.
+  (b) ANY NEW LINE in its red set: STOP for P6 with the walker's own words, to the chair at once; nothing of P6 is
+     committed; go on with P7 to P9, which do not wait for it.
+  With (a), P6's commit adds ONE dated line at the foot of
+  `docs/chair/2026-12-08/seventeenth/words-build/parts/SIGNIN.md`, under the table and in your seat's name: that the
+  three pages left on that day by the owner's pick of 2026-12-09, that rows S13 and S14 cite the file as it stood at
+  53ffe4efb, and that S14's line "New here? Create an account", kept by the words lane, left with the page and is with
+  the owner old beside new in this lane's STATE. That line is the only touch on another lane's record.
+
+P4, THE PICTURES, COMES FIRST AND IS OWED TO THE OWNER TODAY. As START-SITE-PAGE-SIGNIN-12.txt's P4 and the RESUME
+PLAN's step 1 write it, with this added: "TODAY" IS THE FAMILY WITHOUT THIS LANE, so that the owner sees what a
+visitor sees now beside what is built. Take today's panes from the tree the lane was cut from (the merge base of your
+lane with `lane/fourth-join-2026-12-06`, its sha in the README); where the lane's earlier pictures used another tree
+as today, say so in the README and still take these from the lane's root. Built is your tip. For each of the three
+addresses: today's page whole (its name line, its heading, its deck, its foot line) beside the pop-up over the
+landing, at 1440 x 900 and 390 x 844, because the page's own lines leave and the owner's veto reads them old beside
+new. Each picture LOOKED AT by you before it is pushed; no side of a picture over 8,000 pixels (cut a tall one into
+parts at full size, never scaled); the README in a person's words: which tree each pane is of, what is not in that
+tree, and under each pair one line saying what changed. Pushed ALONE; the sha to the chair at once.
+
+THEN P5, P6 (with rulings (i), (ii) and (iv)), P7, P8, P9, in that order, a step a commit and a push, as
+START-SITE-PAGE-SIGNIN-12.txt writes them. The phone census's three rows stay red and listed old beside new for the
+owner's signing; nothing is re-recorded; the first paint's figures are listed, never re-pinned.
+
+STATE current at every push, in a new section "## SITE-PAGE SIGNIN 13" whose first line says `git rev-parse HEAD` at
+seating: each step with its arm (red at its base, green at its tip), its plant, its gates by name, the reader's table,
+FOR THE OWNER a line a person can read for each thing a visitor sees change, the words that move and the figures that
+move old beside new. CLOSE: `SITE-PAGE SIGNIN 13 BUILT <sha>` (P4 to P9, said plainly) or `SITE-PAGE SIGNIN 13 STOP
+<where>` with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 160,000 by your own estimate; a step is not started that cannot be pushed whole. YOUR MESSAGES,
+each at most 300 words: the pictures' sha at once; ruling (iv)'s measure, (a) or (b), in one line when it is read;
+P8's sha and figure at once; then the close. A STOP at once. Before each new step and before your close, fetch the
+chair's record and read the chair's entries newer than your seating that name your seat (COMMON point 12).

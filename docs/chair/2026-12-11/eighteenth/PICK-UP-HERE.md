@@ -34,8 +34,9 @@ pick-up file says.
 | seat | branch | from | its brief | its closing word |
 |---|---|---|---|---|
 | SITE-PAGE CREATE N (builder) | `lane/site-page-create-2026-12-08` | 8b28637c92 | `prompts/START-SITE-PAGE-CREATE-N.txt` | `SITE-PAGE CREATE N BUILT <sha>` or `SITE-PAGE CREATE STOP (N, <where>)` |
-| SITE-PAGE CREATE O (builder), successor of N; BRIEFED, seated at the first free lane | `lane/site-page-create-2026-12-08` | 4b3ffa8a45 | `prompts/START-SITE-PAGE-CREATE-O.txt` | `SITE-PAGE CREATE O BUILT <sha>` or `SITE-PAGE CREATE STOP (O, <where>)` |
+| SITE-PAGE CREATE O (builder), successor of N | `lane/site-page-create-2026-12-08` | 4b3ffa8a45 | `prompts/START-SITE-PAGE-CREATE-O.txt` | `SITE-PAGE CREATE O BUILT <sha>` or `SITE-PAGE CREATE STOP (O, <where>)` |
 | SITE-PAGE SIGNIN 12 (builder) | `lane/site-page-signin-2026-12-08` | 14ce9f7cb0 | `prompts/START-SITE-PAGE-SIGNIN-12.txt` | `SITE-PAGE SIGNIN 12 BUILT <sha>` or `SITE-PAGE SIGNIN 12 STOP <where>` |
+| SITE-PAGE SIGNIN 13 (builder), successor of 12 | `lane/site-page-signin-2026-12-08` | 2967f14767 | `prompts/START-SITE-PAGE-SIGNIN-13.txt` | `SITE-PAGE SIGNIN 13 BUILT <sha>` or `SITE-PAGE SIGNIN 13 STOP <where>` |
 | SITE-GROUND 14 (builder) | `lane/site-ground-2026-12-08` | e324574a81 | `prompts/START-SITE-GROUND-14.txt` | `SITE-GROUND 14 BUILT <sha>` or `SITE-GROUND 14 STOP <unit>` |
 | SITE-GROUND 15 (builder), successor of 14 | `lane/site-ground-2026-12-08` | 80a376809e | `prompts/START-SITE-GROUND-15.txt` | `SITE-GROUND 15 BUILT <sha>` or `SITE-GROUND 15 STOP <step>` |
 | LOOK CHECK 1 (reader) | `lane/dossier-look-check-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | a4d91908b3 | `prompts/START-LOOK-CHECK-1.txt` | `LOOK CHECK 1 READ <sha>` or `LOOK CHECK 1 STOP <question>` |
@@ -90,6 +91,16 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   centring; RULED: it gives way to the centring in new words with a floor of 24 px of clear paper, measured first;
   then the band's cure (E-10 points 4 and 5). HIS TO STRIKE with the lane's pictures: a short page has less clear
   paper under its last line than a long page.
+- SITE-PAGE SIGNIN 12 CLOSED at its context line (E-11 point 2): the three addresses open the pop-up over the landing
+  (53ffe4efbe; its STATE at 2967f14767); P4 to P9 are with SITE-PAGE SIGNIN 13, seated at 14:28:02 UTC on 2026-12-11,
+  session_01FE9mEvSyYQRMQLyuEB9qJC, the pictures first; its four questions are ruled (E-11 point 3). FOR THE JOINER:
+  `src/App.jsx` stands at its ceiling on that lane (E-11 point 4). WITH THE OWNER, his to strike: the words that leave
+  with the three pages (E-11 point 8).
+- SITE-PAGE CREATE O SEATED at 14:24:23 UTC on 2026-12-11, session_01FE9mEuQatezboQnxaaZ1Me (E-11 point 5): commit 4
+  of the owner's search, a group that holds a match opens.
+- LOOK PICTURES 1 `TAKEN 88aee5eca3`: the owner's four open choices drawn side by side (E-11 points 6 to 8), SENT TO
+  THE OWNER with the chair's pick on each and with Economics' changed word lines old beside new; NOTHING IS BUILT ON
+  THE RATING'S MEASURE UNTIL HE PICKS; the seat has closed and `lane/dossier-look-check-2026-12-11` has no writer.
 
 ## The owed work, carried line by line from T-68 point 5
 

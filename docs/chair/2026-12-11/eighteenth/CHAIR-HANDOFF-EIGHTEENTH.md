@@ -410,3 +410,60 @@ The pick-up file beside this one is kept current; this file is the record of rul
     page's: less clear paper stands under a short page's last line than under a long page's.
   - 6. WHY THIS WAS FOUND NOW: E-3 point 5 (B) ordered the claim read before its presence check was re-cast. Had the
     check been re-cast first, a red claim would have been made to look green.
+- **E-11 THE SIGN-IN SEAT CLOSES AT ITS LINE WITH THE THREE ADDRESSES OPENING THE POP-UP, AND ITS FOUR QUESTIONS ARE
+  RULED; ITS SUCCESSOR AND CREATE'S ARE SEATED; THE LOOK'S FOUR CHOICES ARE DRAWN SIDE BY SIDE AND ARE WITH THE OWNER
+  (written 14:32 UTC on 2026-12-11).**
+  - 1. THE RECORD'S TENTH PUSH landed at 14:20:33 UTC on 2026-12-11 (bf7441f812 to 11458d0e9b, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-10.
+  - 2. SITE-PAGE SIGNIN 12 CLOSED AT ITS CONTEXT LINE, `SITE-PAGE SIGNIN 12 STOP <P4, before it>` (its word read at
+    14:21 UTC; the lane's tip read by name: 2967f14767, its STATE over 53ffe4efbe; the session read idle with nothing
+    unpushed at 14:22 UTC). BUILT AND PUSHED: P1 b34043fa2 (forgot password's first "Back to sign in" at full width);
+    P2 e2a7c0b72 (Tab is kept inside the pop-up: the card's key guard had stopped Tab before the focus trap; red at
+    the base in three states, green built, red under its plant); P3 4487d354e with the type fix 53ffe4efbe (the
+    addresses /signin, /register and /reset-password open the pop-up over the landing, each in its own form; a safe
+    `next` is followed; Close, Escape and the dim ground end at /home; a member is sent on; fourteen arms, red at the
+    base where the behaviour is new, green built, each plant red). NOT STARTED: P4 to P9. LEFT RED FOR THE OWNER'S
+    SIGNING, nothing re-recorded: the phone census's rows for the three addresses, which read the landing's figures
+    now; its floor of live routes holds at 26. The first paint's gate was red at the base already; its three figures
+    fell; nothing re-pinned.
+  - 3. ITS FOUR QUESTIONS RULED (whole in `prompts/START-SITE-PAGE-SIGNIN-13.txt`). (i) THE TAB WALK'S ROW IS THE
+    RULED CHANGE, NOT A MOVED ROW: the field table's tool walks Tab until the focus leaves, and it no longer leaves;
+    the comparison of record is the first lap, which reads EQUAL; the tool is taught the wrap in a commit of its own;
+    the base file is not re-made. (ii) THE PAGE-SHAPED ROWS RETIRE WITH THE PAGES, on one condition: a table in STATE
+    of every retired row and every retired way in, each beside the arm or the row that now holds the same guarantee; a
+    retired way with nothing holding it is a STOP. (iii) `src/App.jsx` STAYS AT ITS CEILING: the lane adds no line to
+    it and packs none; step 3's five edited lines were read by the chair and none packs a second statement. (iv) THE
+    CITATION OF A PAGE FILE THAT GOES: a record's citation says where a line stood on the day the record was written;
+    another lane's rows are not rewritten and no baseline is grown; the walker is run first in a scratch worktree with
+    the three files removed; with its red set equal or smaller the step is built and one dated line is added at the
+    foot of the words record's part; any new line in its red set is a STOP for that step alone.
+  - 4. FOR THE JOINER: `src/App.jsx` stands at its 600-line ceiling on the sign-in lane, before and after step 3. Any
+    lane that adds a line to it breaches the ceiling at the join; the joiner counts the file with the enforcer's own
+    count before the join's gates.
+  - 5. SEATED. SITE-PAGE CREATE O, session_01FE9mEuQatezboQnxaaZ1Me, at 14:24:23 UTC on
+    `lane/site-page-create-2026-12-08` (its tip read by name first: 4b3ffa8a45; SITE-PAGE CREATE N read idle with
+    nothing unpushed). SITE-PAGE SIGNIN 13, session_01FE9mEvSyYQRMQLyuEB9qJC, at 14:28:02 UTC on
+    `lane/site-page-signin-2026-12-08` from 2967f14767; its start file went whole in the seating message, because this
+    entry's push had not been made. ITS FIRST UNIT IS THE PICTURES OWED TO THE OWNER: the pop-up in every state, and
+    each of the three addresses as it stands without this lane beside built, at 1440 and 390. FOUR LANES ARE ACTIVE
+    after these events: SITE-GROUND 15, LOOK MERGE 1, SITE-PAGE CREATE O, SITE-PAGE SIGNIN 13.
+  - 6. LOOK PICTURES 1 CLOSED ITS FURTHER UNIT, `TAKEN 88aee5eca3` (its word read at 14:21 UTC; the tip read by name;
+    the session read idle with nothing unpushed): eight pictures, the owner's four open choices each drawn side by
+    side at 1440 and 390, sample pages only: the accents A, B and C; the rating's measure in its three forms; the
+    head's two orders; the total in its three forms. The folder holds 35 files. THE SEAT'S FINDING: the lane's written
+    default for the rating's measure is the graduated rule, yet no page of the newest family draws any measure; those
+    pages draw the word alone.
+  - 7. RULED ON THAT FINDING: NOTHING IS BUILT ON THE RATING'S MEASURE UNTIL THE OWNER PICKS AMONG THE THREE FORMS.
+    The written default is an earlier chair's pick and is not read as his. Economics has no rating, so its switch does
+    not wait for this; the Overview's twin does. A SECOND FINDING, THE CHAIR'S OWN, FROM THE PICTURE: on the sample,
+    as on the live bars, the measure and the word beside it can disagree (one rating word stands at five of five and
+    at three of five; another stands at four of five). That is a matter of what the bar counts, older than the look,
+    and it is named to the owner as such.
+  - 8. SENT TO THE OWNER at about 14:31 UTC, each picture looked at by the chair first (the widest cut into its three
+    panes at full size): the eight pictures with the chair's pick on each choice and its crux; Economics' changed word
+    lines old beside new (the look lane's STATE holds the lists: the heads in sentence case, typographic marks in
+    place of the coloured ones, the unit and the share sign said once, no total); and the sign-in's change in a
+    visitor's words with THE WORDS THAT LEAVE WITH THE THREE PAGES old beside new (the three foot lines, the pages'
+    name line, the reset page's deck), from the lane's STATE. Each was said with its tree: the look's on its own lane
+    and on sample pages only; the sign-in's on its own lane only; neither on the release line. His veto stands on
+    each; no lane waits for it.
