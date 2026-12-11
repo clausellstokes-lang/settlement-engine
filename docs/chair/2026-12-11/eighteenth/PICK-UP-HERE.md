@@ -271,6 +271,13 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   chair keeps the look on three lanes of four while its chain is the longest. Next from the seventeenth chair's table
   after the Create lane: ENGINE-CURE 16 (the lane's STATE holds its resume plan; its last measure tool was not pushed
   and its readers' messages are not with this chair).
+- THE GUIDE'S ROAD IS BUILT AND THE OPENERS ARE MEASURED (E-32): SIGNIN 15's aad3dc384 is accepted as E-24 point 4
+  ruled it. RULED from its finding and its table of 18 openers: the open flag is never set while a person is signed
+  in, and the Guide's rung pressed by a signed-in person travels as before; the two live buttons on Create whose words
+  promise a new account open the pop-up in CREATE ACCOUNT (one commit, a browser arm each), and the two that cannot be
+  reached while purchases are shut are changed at the call site and armed at the component; the walker's own recorded
+  output, which grew the citation walker's red set from 26 rows to 78, leaves the tree. The seat's order: those three,
+  its two pictures, then its two measures if its line allows.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -330,6 +337,11 @@ pass by eye too.
 7. On the Create lane, `src/components/InstitutionalGrid.jsx` holds a section of 120 lines that nothing mounts (E-26
    point 4). No seat removes it there, because the prose-numerics baseline pins a line under it by its number; its
    removal is the joiner's, with that baseline's own tool.
+8. On the sign-in lane the citation walker's second arm reads 78 red rows where the lane's base had 26: the 52 are the
+   walker's own output recorded in two files under `signin14/` (since 23daff479e). E-32 point 5 rules that they leave
+   the tree on the lane; if they are still there at the join, the joiner removes them and reads the red set back at
+   the base's rows. Also there: a prop for signing in handed to a part of the landing that takes none
+   (`HomeLanding.jsx`, dead; E-32 point 4).
 
 ## The owner: what is with him now
 

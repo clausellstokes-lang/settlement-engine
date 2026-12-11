@@ -1547,3 +1547,43 @@ The pick-up file beside this one is kept current; this file is the record of rul
     readers' messages and was not pushed; those messages are on the earlier account and not with this chair, so the
     next seat builds its measure from the lane's pushed tools and the STATE's own description of the roads, and says
     so.
+
+- **E-32 THE GUIDE'S ROAD IS BUILT AS RULED; THE OPENERS ARE MEASURED AND THREE RULINGS FOLLOW: A SIGNED-IN PERSON
+  SETS NO FLAG; A BUTTON THAT PROMISES AN ACCOUNT OPENS CREATE ACCOUNT; THE WALKER'S OWN OUTPUT LEAVES THE TREE
+  (written 17:20 UTC on 2026-12-11).**
+  - 1. SITE-PAGE SIGNIN 15, P7's THIRD ROAD, THE GUIDE'S (aad3dc384, with STATE at 91f2401869, the tip read by name at
+    17:18 UTC; the change read by the chair). ACCEPTED, as E-24 point 4 ruled it, (a) to (e): the rung opens the
+    pop-up over the Guide in create account; closed by its button, by Escape or by the dimmed ground a person is still
+    on the Guide with the scroll kept and the focus back on the button; the form asked for is forgotten at every
+    close, so the header's Sign In opens sign in afterwards; an address still shows its own form first; the form is
+    held in memory beside the open flag and nothing is stored; no line of `src/App.jsx` moved. Its arms are red at the
+    base and green built, its plants red. Its gates: 834 passed and one failed, the citation walker's second arm,
+    equal line for line to its base (point 5).
+  - 2. ITS FINDING, RULED: A SIGNED-IN PERSON AND AN OPENER. A signed-in person who presses the Guide's rung today is
+    taken to Create; as built nothing is seen, because the pop-up shows only to a person with no account, and the open
+    flag stays set, so a sign-out later in the visit would show the pop-up unasked. The seat reports that the bare
+    flag already behaves so for another opener. RULED: (i) THE OPEN FLAG IS NEVER SET WHILE A PERSON IS SIGNED IN: an
+    opening asked for then sets nothing, for every opener, so no pop-up ever appears that nobody asked for; (ii) THE
+    GUIDE'S RUNG, PRESSED BY A SIGNED-IN PERSON, TRAVELS AS IT DID BEFORE THE LANE, so that no control is dead; each
+    red first, each with a plant; (iii) the table of openers gains one column: whether a signed-in person can see and
+    press the opener, and what then happens.
+  - 3. ITS MEASURE OF EVERY OPENER (18 live at its tip; the whole table goes into its STATE), RULED: A BUTTON WHOSE
+    WORDS PROMISE A NEW ACCOUNT OPENS CREATE ACCOUNT. Three openers say a new account and reach sign in. Two are live,
+    on Create, for a person with no account: "Create free account" at the cap, and "Save this ... Free account" after
+    a generation. They are the product's own road to an account, and they open the wrong form. RULED: both open the
+    pop-up in create account, in place, by the means the Guide's road built; ONE COMMIT, a browser arm for each, red
+    first, a plant for each. The third, after a one-time purchase, and a fourth the seat names on the dossier's ladder
+    cannot be reached while purchases are shut: each is changed at its call site in a second commit and armed at the
+    component only, with no browser arm (no seat opens a shut feature to test it). FOR THE OWNER, old beside new, in
+    one sentence: his to strike.
+  - 4. NAMED AND NOT CHANGED: the Realm's four roads to sign in, behind its shut door, one of which does nothing when
+    pressed (for the seat that opens the Realm); a prop for signing in handed to a part of the landing that takes none
+    (dead; for the joiner).
+  - 5. THE CITATION WALKER'S RED SET HAS GROWN ON THIS LANE BY THE LANE'S OWN RECORD: 78 rows where the lane's base
+    had 26; the 52 are the walker's own output, recorded by the lane's fourteenth seat in two files that the walker
+    then reads as citations. RULED: those two recorded outputs leave the tree or take a form the walker does not read,
+    in a commit of their own; nothing of the walker is changed; the red set is shown back at the base's rows line for
+    line. If the seat's line does not reach it, it is the joiner's (the pick-up's list, item 8).
+  - 6. THE ORDER FOR SIGNIN 15 after the unit it is in: point 2; point 3; point 5; its two pictures if they are not
+    yet pushed; then P8 and P9, which are measures, if its line allows, else they are its successor's. The seat reads
+    this when it fetches the record before its next unit; no message is sent.
