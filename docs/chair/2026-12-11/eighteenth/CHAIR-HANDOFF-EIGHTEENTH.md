@@ -657,3 +657,50 @@ The pick-up file beside this one is kept current; this file is the record of rul
     label the chair wrote without reading the clock: the clock's range stands); binding from this entry. The rest
     stands: that one page at 1440 and at 390, before the re-mint beside after; a line each in the README for the other
     two pages; no further picture. If the f2 pair is already taken, it is kept and the f3 pair added.
+- **E-16 SITE-PAGE CREATE O STOPS: THE FIRST LETTER TYPED NOW WAITS ON THE GROUPS IT OPENS; RULED, EVERY KEY'S ECHO
+  COMES FIRST AND UNDER THE LINE. SITE-PAGE SIGNIN 14 PUSHES ITS ARMS AND FINDS TWO RED ARMS ON NO LIST AND ONE ARM
+  THAT FAILS ONE RUN IN FIVE; RULED, THE FLAKE IS CURED ON THE LANE (written 15:08 UTC on 2026-12-11).**
+  - 1. THE RECORD'S FIFTEENTH PUSH landed at 15:06:36 UTC on 2026-12-11 (6e3024c90e to 3b9004004b, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-15.
+  - 2. SITE-PAGE CREATE O STOPPED AT POINT 4 (its word read at 15:06 UTC): commit 4, a group that holds a match opens,
+    is built and green in its container (705d933aa, which it pushes whole with the stop said in STATE): every arm red
+    first, 13 plants red and restored, both request walks green, the census unedited, no request moved. BUT THE BUILT
+    CASE IS OVER THE LINE. Production build, the main thread's clock, ten runs after a warm-up, medians in ms, base
+    48b27d2ed2 beside tip, measured back to back: from rest, the letter "a": 52.1 and 194.7; the two panels opened by
+    hand, then "a": 19.8 and 271.5; every group opened by hand, then "a": 81.1 and 85.0. The first letter now opens
+    every matching group as the panels mount (268 groups, 874 rows), and the key waits for it.
+  - 3. RULED at 15:08 UTC by message, binding from this entry. "Keep it as built" is refused: a letter that takes
+    about 195 ms to appear is a fault a person feels on every first key. THE GUARANTEE: EVERY KEY'S ECHO COMES FIRST
+    AND UNDER THE LINE. (a) A key typed in the section's search field paints its letter, the folds' counts and the
+    folds' own state in no more than 100 ms, by the same clock and build, whatever the groups are doing: from rest,
+    with panels opened by hand, and for a second key typed while the first key's groups are still to open or are
+    opening. (b) The groups of a query open after that paint with no further act of the person, and only for the text
+    the field holds when they open: an opening for a text that is no longer the field's is dropped and never shown.
+    (c) Nothing else of commit 4 moves. HOW is the seat's, measure-first, the cheapest of the product's own means that
+    passes (a): a frame's deferral, the framework's own deferred rendering, or opening when the field has rested; if
+    only the rest passes, it is no more than 200 ms and is named to the chair, because a visitor sees it. THE MEASURE:
+    from rest, "a"; "a" then "b" 80 ms later, each key's echo; the panels opened by hand, then "a"; recorded and not
+    judged, from the last key to the groups standing open. Any echo over 100 ms is a stop with the table. THE ARM, red
+    first: the key's paint stands before the groups open and a stale text opens nothing; a plant that makes the
+    opening synchronous reds it. ONE COMMIT on top of commit 4; then the picture as briefed. If it does not fit the
+    seat's context line, the seat closes after commit 4's push and a successor builds this ruling.
+  - 4. SITE-PAGE SIGNIN 14: P5 PUSHED, 7d83f4da47, arms only and no product file (its word read at 15:06 UTC; seated
+    at 569cd1fff2 as expected). Nine arms, each with a plant that reds it: the new password's success line in the
+    pop-up, signed out, within two seconds; the sign-in address reached any other way shows no such line; the three
+    "Go to sign in" and "Back to sign in" roads; "Send a reset link"; and ruling (ii)'s three, that each address's
+    pop-up reaches each form by its tabs. No word moved and no figure moved.
+  - 5. ITS FINDING, AND THE EARLIER SEAT'S MISS. Two arms of `e2e/signin-escape-and-new-password.spec.js` were RED at
+    the lane's tip since P3 and stood on no list of the lane's reds: they looked for the success line and the form in
+    the page's main region, which holds the landing since the pop-up became the container. The seat pointed those two
+    reads at the pop-up; the guarantee is the same and its plants red it. ACCEPTED. A LESSON FOR SEAT CRAFT: a seat
+    that moves a thing from one container to another runs, before its close, every browser case that reads the old
+    container, found by a search for the selector, and lists each red by name.
+  - 6. ITS SECOND FINDING, RULED. An arm of SIGNIN 12's P1 at 390 reads a button's face in the middle of its
+    transition and fails one run in five on the unchanged tip; the seat named it and did not touch it, rightly, since
+    nothing asked it to. RULED at 15:08 UTC by message (the message's own head says 15:09, a label written ahead of
+    the clock): THE FLAKE IS CURED ON THIS LANE in a commit of its own, test only, before the next step the seat has
+    not started: the arm reads the face only after its transition has ended, by the page's own state and never by a
+    sleep; shown by 25 repeated runs on the tip with no failure, the arm's own plant still redding it. It is not
+    hardening: an arm that fails one run in five is a defect of the arm, and the joiner's whole-directory run would
+    pay for it. No product file changes for it; if one must, the seat stops.
+  - 7. FOUR LANES ARE ACTIVE: SITE-GROUND 16, SITE-PAGE CREATE O, SITE-PAGE SIGNIN 14, LOOK MERGE 2.

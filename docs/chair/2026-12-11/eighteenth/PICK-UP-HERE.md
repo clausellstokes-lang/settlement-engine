@@ -132,6 +132,11 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   reads the players' tail from the one place the live tab reads it; the changed lines go to the owner old beside new.
   The page pictured for him is the newest family's, `look-f3-economics-players-city` (E-15 point 2, the chair's
   correction of its own ruling).
+- SITE-PAGE CREATE O BUILT COMMIT 4 AND STOPPED ON ITS OWN MEASURE (E-16 points 2 and 3): the first letter typed waits
+  about 195 ms on the groups it opens. RULED: every key's echo comes first and under 100 ms, the groups open after it
+  and only for the field's present text; one commit on top of commit 4, by this seat or a successor; then its picture.
+- SITE-PAGE SIGNIN 14 PUSHED P5, the arms, 7d83f4da47 (E-16 points 4 to 6): two arms red since P3 and on no list were
+  pointed at the pop-up; an arm that fails one run in five is cured on the lane in a commit of its own, test only.
 
 ## The owed work, carried line by line from T-68 point 5
 
