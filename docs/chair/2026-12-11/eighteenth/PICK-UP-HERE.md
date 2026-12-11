@@ -60,7 +60,7 @@ pick-up file says.
 | SIGNIN CHECK 1 (reader); BRIEFED, NOT YET SEATED | `lane/site-page-signin-check-2026-12-11` (new, to be cut from the sign-in lane at the commit SIGNIN 16's close names) | named at seating | `prompts/START-SIGNIN-CHECK-1.txt` | `SIGNIN CHECK 1 READ <sha>` or `SIGNIN CHECK 1 STOP <where>` |
 | ENGINE-CURE 16 (builder), successor of the seventeenth chair's ENGINE-CURE 15 | `lane/engine-cure-2026-12-06` | d647ad6b2b | `prompts/START-ENGINE-CURE-16.txt` | `ENGINE-CURE 16 BUILT <sha>` or `ENGINE-CURE 16 STOP <where>` |
 | SITE-PAGE CREATE Q (builder), successor of P; CLOSED `BUILT 2582b1dee` (E-56 point 1: unit 1 and cures (a) and (c)), `session_01FE9mEvDyCB5SXnB7cJ9CwP` | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures; amended by E-48: four more) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
-| SITE-PAGE CREATE R (builder), successor of Q; SEATED 22:03 UTC (E-58), `session_01FE9mEuJfwAr5yzqnMygF5t` | `lane/site-page-create-2026-12-08` | 2582b1deee | `prompts/START-SITE-PAGE-CREATE-R.txt` | `SITE-PAGE CREATE R BUILT <sha>` or `SITE-PAGE CREATE STOP (R, <where>)` |
+| SITE-PAGE CREATE R (builder), successor of Q; SEATED 22:03 UTC (E-58), `session_01FE9mEuJfwAr5yzqnMygF5t`; cure (k) built (`a9a713b5f`, E-61 point 4), its three words ruled into the row's case and the held field's edges sent back as (l) (E-62 point 3) | `lane/site-page-create-2026-12-08` | 2582b1deee | `prompts/START-SITE-PAGE-CREATE-R.txt` | `SITE-PAGE CREATE R BUILT <sha>` or `SITE-PAGE CREATE STOP (R, <where>)` |
 | LOOK FRAME 2 (builder), successor of LOOK FRAME 1; CLOSED `BUILT 6c8068f50f` (E-54 point 3: the pick and unit B), `session_01FE9mEu48KfzigTzPVydd7M` | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
 | SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; SEATED 20:21 UTC (E-51); CLOSED `BUILT 7b8c02809`, tip 8d174b51b2 (E-60 point 4), `session_01FE9mEv58dkJDAADK7nxig9` | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
 | LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED; A SEAT OF ITS OWN AGAIN (E-59 point 1 (c), which undoes E-58 point 6 (a)); seated after K3 and K4 stand on the look's lane | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
@@ -70,10 +70,11 @@ pick-up file says.
 | LOOK LEDGER 3 (builder), successor of LOOK LEDGER 2; SEATED 20:46 UTC (E-54); CLOSED `BUILT 5766357ed1`, tip b9ea6a8436 (E-58 point 1: step 1, K1, K2), `session_01FE9mEvr9oh5AsiReAt2ko2` | `lane/dossier-look-f2-2026-12-05` | 24470d8295 at its seating; the kit's three commits named in E-57 and E-58 | `prompts/START-LOOK-LEDGER-3.txt` | `LOOK LEDGER 3 BUILT <sha>` or `LOOK LEDGER 3 STOP <where>` |
 | DOORS 26 (builder), successor of the seventeenth chair's DOORS 25; BRIEFED, NOT YET SEATED | `lane/doors-cures-2026-12-08` | 32e27953b2 | `prompts/START-DOORS-26.txt` | `DOORS 26 BUILT <sha>` or `DOORS 26 STOP <where>` |
 | SITE-DEFECTS J (builder), successor of the seventeenth chair's seats on the lane; BRIEFED, NOT YET SEATED | `lane/site-defects-e-2026-12-08` | 202d9709b9 | `prompts/START-SITE-DEFECTS-J.txt` (amended by E-55: unit 3, the keyboard and "How this was simulated") | `SITE-DEFECTS J BUILT <sha>` or `SITE-DEFECTS J STOP <where>` |
-| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56); ITS R2 AMENDED BY E-57 (the ribbon's form, the owner's); one walker row ruled (E-57 point 5); its second half accepted with two amendments (E-59 point 3); the ribbon on the pages accepted and the walker's row signed (E-61 points 2 and 3), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
+| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56); ITS R2 AMENDED BY E-57 (the ribbon's form, the owner's); one walker row ruled (E-57 point 5); its second half accepted with two amendments (E-59 point 3); the ribbon on the pages accepted and the walker's row signed (E-61 points 2 and 3); CLOSED `BUILT 69ccaf0b81c6`, tip 69ccaf0b81 (E-62 point 1: unit R whole; units A and C not started), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
 | LOOK LEDGER 4 (builder), successor of LOOK LEDGER 3; SEATED 22:27 UTC (E-60 point 3), `session_01FE9mEwF6wkCpaTSPsSAUaF`: K3, K4, one minting, then the people's measure | `lane/dossier-look-f2-2026-12-05` | b9ea6a8436 | `prompts/START-LOOK-LEDGER-4.txt` | `LOOK LEDGER 4 BUILT <sha>` or `LOOK LEDGER 4 STOP <where>` |
 | LOOK HOUSES 5 (builder), successor of LOOK HOUSES 4; SEATED 22:36 UTC (E-61 point 1), `session_01FE9mExF7DPo8brRJ6m2jX5`: the kit's picks, Power measured first, Services' pages, then Power's guard and twin | `lane/dossier-look-houses-2026-12-11` | d3c431a37d | `prompts/START-LOOK-HOUSES-5.txt` | `LOOK HOUSES 5 BUILT <sha>` or `LOOK HOUSES 5 STOP <where>` |
-| SERVER-VEIL 17 (builder, by pointer and by guarantee), successor of SERVER-VEIL 16; BRIEFED, NOT YET SEATED (E-61 point 5): STALE, the fact UNMARKED, a power's earlier names, the proofs | `lane/server-veil-2026-12-06` | 8d174b51b2 | `prompts/START-SERVER-VEIL-17.txt` | `SERVER-VEIL 17 BUILT <sha>` or `SERVER-VEIL 17 STOP <where>` |
+| SERVER-VEIL 17 (builder, by pointer and by guarantee), successor of SERVER-VEIL 16; BRIEFED, NOT YET SEATED (E-61 point 5): STALE, the fact UNMARKED, a power's earlier names, the proofs; IT TAKES THE FIRST PLACE THAT FREES (E-62 point 4 (c)) | `lane/server-veil-2026-12-06` | 8d174b51b2 | `prompts/START-SERVER-VEIL-17.txt` | `SERVER-VEIL 17 BUILT <sha>` or `SERVER-VEIL 17 STOP <where>` |
+| LOOK FRAME 4 (builder), successor of LOOK FRAME 3; BRIEFED (E-62 point 2), SEATED ON E-62'S PUSH: the bar's part first, the list's players' arm, one minting with the two amendments and K3 and K4, then the bar's owner's face measured first | `lane/dossier-look-frame-2026-12-11` | 69ccaf0b81 | `prompts/START-LOOK-FRAME-4.txt` | `LOOK FRAME 4 BUILT <sha>` or `LOOK FRAME 4 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -561,6 +562,18 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   built the bulk buttons that act on what a panel shows (`a9a713b5f5`). SERVER-VEIL 17 is briefed
   (`prompts/START-SERVER-VEIL-17.txt`) and takes the next place that frees. A message of the chair carries no time in
   its head from here on.
+- LOOK FRAME 3 CLOSED WITH THE RIBBON BUILT; LOOK FRAME 4 BRIEFED; THE BULK BUTTONS' WORDS RULED; THE SUMS COUNTED
+  AGAIN (E-62). LOOK FRAME 3 closed `BUILT 69ccaf0b81c6` (tip 69ccaf0b81c6cbae657db863cbac5eb108a22c17, idle, nothing
+  unpushed): unit R whole as sample pages with the owner's ribbon; units A and C and the search's slip not started.
+  LOOK FRAME 4's brief, `prompts/START-LOOK-FRAME-4.txt`, puts THE BAR'S PART FIRST (the one condition of every switch
+  that is the frame's and is not built), then the list's players' arm, then one minting with the two amendments and K3
+  and K4, then the bar's owner's face measured first; it is seated on this entry's push. THE SEARCH'S BULK BUTTONS
+  (SITE-PAGE CREATE R, cure (k), `a9a713b5f`; picture at `652851610f`) were looked at: narrowed, they act on what the
+  list shows and read "Force Shown", "Reset Shown", "Exclude Shown", in the row's own case (the chair's amendment of
+  its own small letter); the picture went to the owner at 22:48 UTC. The held field's two hairs of passing text were
+  sent back to the seat as (l). THE SUMS: the look about thirty-five sittings, all else about twenty-two (E-31's
+  sixteen was too low). The frame's and the houses' lanes keep a place each; all else holds one always and takes the
+  second in turn with the look's third lane; SERVER-VEIL 17 TAKES THE FIRST PLACE THAT FREES.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -703,32 +716,33 @@ pass by eye too.
 6. NEVER ASKED AGAIN: the Kickstarter line; the mail; the maker's player view. NEVER PITCHED AGAIN: the tan paper. THE
    MAP stays tabled. His standing words: T-68 point 4.
 7. SENT TO HIM TODAY FOR HIS VETO, each old beside new with its wave and its tree (nothing is built on a strike he has
-   not made, and no switch is made without his word): the ground's foot and centring; Create's search; the look's
-   merged pages; Institutions' forms and, at 18:20 UTC, eleven pictures of Institutions in the real app with what
-   differs (E-39), the size of the type above all; the sign-in roads. SENT at 18:38 UTC: the twelfth picture (a voice
-   line on the rebuilt tab) and the ruling on the name printed once (E-40 point 3). SENT at about 18:50 UTC: the
-   Create reader's verdict in his terms, with what was ruled and the five things named and not built (E-42 point 3).
-   SENT at 19:05 UTC: the engine lane's two rows on its base, beside his open question of a check at the return (E-43
-   point 3), with the chair's recommendation unchanged. SENT at 19:31 UTC: the sign-in lane's two pictures, today
-   beside built, and the consequence named in E-47 point 2. SENT at about 19:35 and 19:47 UTC: the chair's answers to
-   his words of the evening (E-48 points 1, 6 and 7), with what it read in the code of today's "Actions" panel. SENT
-   at 20:22 UTC: Available Services before and as built (SITE-PAGE CREATE Q, 4304dadc00), accepted by the chair, with
-   what is lost named (E-51 point 4). SENT at 20:31 UTC: the rail's four pictures with the chair's ruling on them
-   (E-52 point 2). SENT at 20:51 UTC: the read-only bar's five pictures (LOOK FRAME 2, B2) with the chair's rulings
-   (E-54 point 4). SENT at 20:53 UTC: the chair's sketch of his ribbon, at its own size in a mock of the margin and
-   enlarged (E-55 point 1). TOLD at 21:04 UTC: Create's two cures, old beside new (E-56 point 1). SENT at 21:27 UTC:
-   the lying ribbon, flipped, on the sample page and enlarged; SENT at 21:37 UTC: the same with a roll that stood over
-   the ribbon; SENT at 21:57 UTC: the roll under the ribbon and of a turn and a half, as he then ordered (E-57 point 3
-   (h)). SENT at 22:02 UTC: the rail open as ruled, today's app beside the sample, and the thorp (LOOK FRAME 3's first
-   pictures, accepted by the chair; E-58 point 4). SENT at 22:18 UTC: a narrated town's bar, the phone's row, the
-   Gallery's head and the draft's face, today beside the sample, with the chair's two amendments said in words (E-59
-   point 3). SENT at 22:37 UTC: his ribbon on the sample pages (LOOK FRAME 3's pictures; E-61 point 2), with its size
-   said plainly. TOLD at about 22:33 UTC: the two closes, and the one new stored field the chair granted the server
-   veil (E-60 point 5). OWED TO HIM NEXT: the narrated choice without its box and circles and the phone's opened list
-   as wide as its row, in pictures; the doors' cures old beside new in pictures at DOORS 26's close; the rail's sample
-   again in the ruled form WITH THE RIBBON AS E-57 RULES IT (LOOK FRAME 3's first pictures); the bulk buttons' three
-   wordings old beside new when they are built (SITE-PAGE CREATE R); Economics and Resources in the app (LOOK LEDGER
-   PICTURES 1).
+   not made; since E-49 a switch is the chair's to order when its five conditions hold, and he is told before and
+   after): the ground's foot and centring; Create's search; the look's merged pages; Institutions' forms and, at 18:20
+   UTC, eleven pictures of Institutions in the real app with what differs (E-39), the size of the type above all; the
+   sign-in roads. SENT at 18:38 UTC: the twelfth picture (a voice line on the rebuilt tab) and the ruling on the name
+   printed once (E-40 point 3). SENT at about 18:50 UTC: the Create reader's verdict in his terms, with what was ruled
+   and the five things named and not built (E-42 point 3). SENT at 19:05 UTC: the engine lane's two rows on its base,
+   beside his open question of a check at the return (E-43 point 3), with the chair's recommendation unchanged. SENT
+   at 19:31 UTC: the sign-in lane's two pictures, today beside built, and the consequence named in E-47 point 2. SENT
+   at about 19:35 and 19:47 UTC: the chair's answers to his words of the evening (E-48 points 1, 6 and 7), with what
+   it read in the code of today's "Actions" panel. SENT at 20:22 UTC: Available Services before and as built
+   (SITE-PAGE CREATE Q, 4304dadc00), accepted by the chair, with what is lost named (E-51 point 4). SENT at 20:31 UTC:
+   the rail's four pictures with the chair's ruling on them (E-52 point 2). SENT at 20:51 UTC: the read-only bar's
+   five pictures (LOOK FRAME 2, B2) with the chair's rulings (E-54 point 4). SENT at 20:53 UTC: the chair's sketch of
+   his ribbon, at its own size in a mock of the margin and enlarged (E-55 point 1). TOLD at 21:04 UTC: Create's two
+   cures, old beside new (E-56 point 1). SENT at 21:27 UTC: the lying ribbon, flipped, on the sample page and
+   enlarged; SENT at 21:37 UTC: the same with a roll that stood over the ribbon; SENT at 21:57 UTC: the roll under the
+   ribbon and of a turn and a half, as he then ordered (E-57 point 3 (h)). SENT at 22:02 UTC: the rail open as ruled,
+   today's app beside the sample, and the thorp (LOOK FRAME 3's first pictures, accepted by the chair; E-58 point 4).
+   SENT at 22:18 UTC: a narrated town's bar, the phone's row, the Gallery's head and the draft's face, today beside
+   the sample, with the chair's two amendments said in words (E-59 point 3). SENT at 22:37 UTC: his ribbon on the
+   sample pages (LOOK FRAME 3's pictures; E-61 point 2), with its size said plainly. TOLD at about 22:33 UTC: the two
+   closes, and the one new stored field the chair granted the server veil (E-60 point 5). SENT at 22:48 UTC: Create's
+   bulk buttons at rest and narrowed (SITE-PAGE CREATE R; E-62 point 3), with the chair's ruling on their case. OWED
+   TO HIM NEXT: the narrated choice without its box and circles and the phone's opened list as wide as its row, in
+   pictures (LOOK FRAME 4's unit M); the kit's one underline under a verb, old beside new (LOOK LEDGER 4's K4); the
+   bulk buttons in the row's case with the held field's edges cured, in one picture (SITE-PAGE CREATE R); the doors'
+   cures old beside new in pictures at DOORS 26's close; Economics and Resources in the app (LOOK LEDGER PICTURES 1).
 
 ## What stays the owner's alone
 

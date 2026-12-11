@@ -3460,3 +3460,69 @@ The pick-up file beside this one is kept current; this file is the record of rul
     are false. FROM HERE ON a message of the chair carries no time in its head: the transport stamps it, and the
     record's entry carries the time read at its stamping or from the transcript.
   - 7. The owner's private notes went to him at 22:36 UTC with a new part.
+- **E-62 LOOK FRAME 3 CLOSED WITH THE RIBBON BUILT; LOOK FRAME 4 BRIEFED, THE BAR'S PART FIRST; THE SEARCH'S BULK
+  BUTTONS LOOKED AT: THE WORDS STAND, IN THE ROW'S OWN CASE; THE SUMS COUNTED AGAIN (written 22:53 UTC on
+  2026-12-11).**
+  - 1. LOOK FRAME 3 CLOSED `BUILT 69ccaf0b81c6` (its close message, DATA; the tip
+    `69ccaf0b81c6cbae657db863cbac5eb108a22c17` read by name at 22:49 UTC; the session read idle with nothing
+    unpushed).
+    - (a) BUILT AND PUSHED: unit R whole as sample pages (the rail open and shut, the phone's row, the owner's bar,
+      the bar as a visitor reads it, the Gallery's head, a draft's face); the owner's ribbon in the shut pages; the
+      walker's row (signed, E-61 point 3); the kit's three picks; one minting (`2910049a2`) and its pictures
+      (`e4af18bda`); STATE's close with a resume plan (`69ccaf0b8`).
+    - (b) NOT STARTED: unit A (the list's players' arm on the module), unit C (the bar's part), the search's slip.
+    - (c) ONE THING IT ADDED TO THE DRAWING, ACCEPTED. Under a pointer or the focus the ribbon's nearer shadow deepens
+      (E-57 point 3 (f)); the seat draws that as a second copy of the file's own nearer shadow, shown only then. No
+      new tone and no new form; the record's file is unchanged.
+    - (d) ITS LINE: 335,000 by its own estimate at the close, where the harness read 503,000. A frame seat's own
+      figure runs at about two thirds of the harness's; the successor's line is set with that in view.
+  - 2. LOOK FRAME 4 IS BRIEFED: `prompts/START-LOOK-FRAME-4.txt`. THE ORDER IS THE CHAIR'S AND NOT THE PREDECESSOR'S
+    RESUME PLAN'S, which put the two amendments of E-59 point 3 first.
+    - (a) UNIT C FIRST, THE BAR'S PART. Of the five conditions of a switch the second is the one that is the frame's
+      and is not built (E-59 point 1). A visitor's face first, the guard red first and born on the module, mounted by
+      nothing.
+    - (b) THEN UNIT A, the list's players' arm on the module.
+    - (c) THEN UNIT M, ONE MINTING: the two amendments (the narrated choice without its box and circles; the phone's
+      opened "Actions" as wide as its row), with K3 and K4 picked first if this record names them by then. Every
+      commit of the kit makes the sample pages be minted again, so they are minted once and late.
+    - (d) THEN UNIT C2, THE BAR'S OWNER'S FACE, MEASURED FIRST: one table to the chair, the chair rules, and it is
+      built on that ruling if the seat's line holds it whole.
+    - (e) NOT IN ITS SITTING, each a stop: the rail as a live part (LOOK FRAME 5's, measured first), the index tabs as
+      a part, the search's slip, the foot, the frame composed, any switch.
+    - (f) Its line is 330,000 by its own estimate. It is seated on this entry's push, on the place LOOK FRAME 3 left.
+  - 3. THE SEARCH'S BULK BUTTONS, cure (k) (E-48 point 3): THE PICTURE LOOKED AT BY THE CHAIR.
+    `docs/chair/2026-12-08/seventeenth/site-pages/create/pictures-r-strip/` on the Create lane at `652851610f`:
+    "Available Services" in Designer mode at 1440 wide, at rest and with "guild" typed.
+    - (a) WHAT IT SHOWS. At rest the row reads as it always has: "Force All", "Reset", "Exclude All", "Expand All",
+      "Collapse All". With the text typed the fold's line says "23 matches" and the first three read "Force shown",
+      "Reset shown", "Exclude shown". Nothing else of the strip moved.
+    - (b) RULED: THE THREE WORDS STAND, IN THE ROW'S OWN CASE: "Force Shown", "Reset Shown", "Exclude Shown". E-48
+      point 3 gave them a small letter; in the row they stand beside "Expand All" and "Collapse All", and three
+      buttons in another case read as another kind of button. It is the chair's own wording, amended by the chair on
+      the picture.
+    - (c) RULED: "Expand All" and "Collapse All" keep their words while the list is narrowed. They open and shut what
+      the page shows and change nothing of the town.
+    - (d) SEEN IN THE SAME PICTURE AND SENT BACK TO THE SEAT: THE HELD FIELD'S EDGES. With the field held under the
+      navigation and the keyboard's focus in it, which is how a person searching meets it, the text passing beneath
+      shows as a hair between the field and its focus ring, and as a hair between the navigation and the field's top.
+      The half-cut line under the field's lower edge is not this: it was told to the owner at about 14:02 UTC on
+      2026-12-11 (E-8 point 5) and stands. The seat measures the two hairs and, if the cure is the held field's own
+      ground in the lane's own sheet, cures them as (l) with one picture of the same position old beside new; if it is
+      larger it names it and builds nothing.
+    - (e) TO THE OWNER, with no question: the picture at 22:48 UTC, at rest above and narrowed below; (b) and (d) in
+      words in the chat after it.
+  - 4. THE SUMS COUNTED AGAIN, AND THE WAITING ORDER AMENDED BY THEM.
+    - (a) E-31 point 4 put the look at about forty sittings and all else at about sixteen. COUNTED AGAIN AT THIS
+      CLOSE: the look about thirty-five (the frame's chain four or five; the houses' four or five; the people, the
+      annals with the notebook, and prose about eight; pictures in the app about three; a switch and a reader of its
+      players' face for each of six families, twelve; the look's join). ALL ELSE ABOUT TWENTY-TWO, with every place of
+      T-68's table that is not yet seated counted in, the veil's and the sign-in's and the engine's readers, the
+      reading of the exports, and the one last join with its reader and its pictures. THE SIXTEEN WAS TOO LOW; the
+      chair says so.
+    - (b) WHAT FOLLOWS. The frame's lane and the houses' lane are serial chains and keep a place each without a gap.
+      Of the other two places all else holds one always and takes the second in turn with the look's third lane. When
+      the two chains end, the division is two and two until the join.
+    - (c) THEREFORE: SERVER-VEIL 17 TAKES THE FIRST PLACE THAT FREES, whichever seat leaves it (SITE-PAGE CREATE R's
+      or LOOK LEDGER 4's); this replaces E-59 point 5 (c)'s "outside the look's three". The look's third lane (LOOK
+      LEDGER PICTURES 1, then the people's first twin on the chair's ruling) takes the next after it.
+  - 5. THE COUNT AFTER THIS ENTRY'S SEATING IS FOUR: LOOK LEDGER 4, LOOK HOUSES 5, LOOK FRAME 4, SITE-PAGE CREATE R.
