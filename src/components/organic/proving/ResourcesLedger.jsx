@@ -18,7 +18,7 @@ import { upperFirst } from './economicsView.js';
 import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportsOf, valColor } from './resourcesView.js';
 
 /**
- * proving/ResourcesLedger.jsx — THE PROVING RESOURCES TAB (LOOK LEDGER 1, 2026-12-11): the live Resources tab
+ * proving/ResourcesLedger.jsx: THE PROVING RESOURCES TAB (LOOK LEDGER 1, 2026-12-11): the live Resources tab
  * (src/components/new/tabs/ResourcesTab.jsx) set in the organic kit's devices with the ledger's forms as Economics' twin
  * uses them, built BESIDE it and UNROUTED. The switch is one later line in the lazy-tab table, on the owner's word; until
  * then nothing but the look samples' registry imports this file (the mount walker's PROVING TWIN arm). It takes the live

@@ -1,5 +1,5 @@
 /**
- * proving/resourcesView.js — THE PROVING RESOURCES TAB'S VIEW (LOOK LEDGER 1, 2026-12-11). What the live Resources tab
+ * proving/resourcesView.js: THE PROVING RESOURCES TAB'S VIEW (LOOK LEDGER 1, 2026-12-11). What the live Resources tab
  * prints, read through the same exported helpers the live tab calls, for the ledger beside it (ResourcesLedger.jsx). It
  * computes nothing new: every value is a record field, an exported helper's answer, or one of the live tab's own inline
  * derivations mirrored here UNCHANGED.

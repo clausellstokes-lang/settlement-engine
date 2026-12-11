@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * resourcesLedgerProves.test.jsx — THE PROVING RESOURCES TAB AGAINST ITS LIVE TWIN (LOOK LEDGER 1, 2026-12-11), on
+ * resourcesLedgerProves.test.jsx: THE PROVING RESOURCES TAB AGAINST ITS LIVE TWIN (LOOK LEDGER 1, 2026-12-11), on
  * Economics' pattern (tests/ui/economicsLedgerProves.test.jsx). The ledger (src/components/organic/proving/
  * ResourcesLedger.jsx) is built beside the live Resources tab (src/components/new/tabs/ResourcesTab.jsx), unrouted; these
  * guards hold it to the live tab before the owner's switch. Towns: the two fixture towns (look-city, look-thorp) in three

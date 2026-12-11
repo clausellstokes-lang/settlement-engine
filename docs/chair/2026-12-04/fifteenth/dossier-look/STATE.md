@@ -1,4 +1,4 @@
-# LOOK LEDGER 1 (the eighteenth chair; `git rev-parse HEAD` at seating: ae084c194ceef94f167611eaf6078805411f0eee; seated 16:10 UTC 2026-12-11; this section written from 16:41 UTC)
+# LOOK LEDGER 1 (the eighteenth chair; `git rev-parse HEAD` at seating: ae084c194ceef94f167611eaf6078805411f0eee; seated 16:10 UTC 2026-12-11; this section written from 16:41 UTC; CLOSED `LOOK LEDGER 1 BUILT 90905bb6f`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-1.txt` on the record. CONFIRMED = run here.
 THE TOOL `signing-red-set.mjs` AT SEATING: 202 / 202, EQUAL (16:16 UTC).
 
@@ -143,6 +143,38 @@ FOR THE OWNER (each his to veto; the twin only, nothing live), old beside new:
 - Colour without a word, no longer drawn under the chair's accent: a card's grade colour, a gap's severity, an export's
   value (the exports keep their order by value); the terrain head's tint.
 FOR THE OWNER'S SIGNING: nothing. No figure, record or budget moves.
+
+## CLOSE (17:24 UTC): `LOOK LEDGER 1 BUILT 90905bb6f` (unit 1; unit 2's measure, guard and twin). NOT STARTED, at the context line: unit 2's sample pages and the two pictures.
+WHY THE PAGES WERE NOT STARTED, MEASURED FIRST (17:22 UTC, a scratch worktree): the F2 pages render from the frozen
+ledger towns (`src/components/organic/samples/towns/{city,thorp}.ledger.json`), each TRIMMED by its tool
+(`tests/design/organicLedgerTowns.test.jsx`) against what Economics prints. Resources' twin rendered from them against a
+fresh birth of the same seed: the city's owner and players' states EQUAL (675 characters); the THORP'S DIFFER (owner 686
+against 745; players 27 against 745: its players' record has no resource record at all, so the page would print "No
+resource data available."). A Resources page needs towns trimmed against Resources as well.
+
+RESUME PLAN (a successor starts here alone):
+1. `npm ci`; read this section, unit 2's sections above and `tests/ui/resourcesLedgerProves.test.jsx`; run
+   `signing-red-set.mjs` (EQUAL, 202 / 202, expected) and the guard by name (11 of 11 green expected).
+2. Read the chair's record first: E-30 point 4 rules that the look lane's NEXT unit after this seat is the re-take of
+   the two frozen ledger towns through their own tool, with its proofs. FOLD THIS NEED INTO IT if the chair agrees: the
+   tool's trim keeps a field only when Economics AND Resources (the live tab and the twin each) print the same from the
+   record without it; then the thorp's records carry what Resources reads. (Or the chair rules separate frozen towns
+   for Resources.) Ask the chair which, by message, before editing the tool.
+3. THE PAGES, a commit of their own: in `src/components/organic/samples/look/registry.jsx`, in ONE BLOCK OF YOUR OWN
+   under a comment naming LOOK LEDGER, appended after the F3 entries: four pages `look-ledger-resources-{city,thorp}` and
+   `look-ledger-resources-players-{city,thorp}`, each the twin `ResourcesLedger` (default export) rendered from the frozen
+   town's state as `F2Page` renders Economics (stylesheets: the devices', `look.css`, `organicEconomicsLedger.css`; a
+   note in the samples' index naming the six pending lines). Mint with `UPDATE_ORGANIC_SAMPLES=1 npx vitest run
+   --maxWorkers=2 tests/design/organicSamples.test.js`; prove by sha256 that no page already minted changes a byte and
+   that the drift guard is green on every page; run the lane's 17 files by name.
+4. THE TWO PICTURES (not pushed): Resources' city page at 1440 and at 390 beside the live tab for the same town
+   (`tools/look-capture.mjs`, `tools/look-live-town.cjs`; Chromium at /opt/pw-browsers/chromium through a scratch config),
+   looked at, and what a person can see differ written here in a person's words.
+5. THE NAMED ITEM for the chair (sent): the failed card's colour has no swatch; one line in `src/design/tokens.js` would
+   let accent 'a' draw it. Not this lane's file.
+6. THE SWITCH'S GROUND (E-29 point 2, the chair's name for unit 1's first two commits) is a unit for the look lane's
+   successor: `DeskLines` out of `EconomicsGlance.jsx`; the 30 test files re-pointed through one helper, the security
+   census first. Unit 1's table above is its measure.
 
 # LOOK MERGE 2 (the eighteenth chair; `git rev-parse HEAD` at seating: 3c5330b5b8a6b95f94f9dfb873f0bfab8e91d870; unit 5 built, its pictures pushed; CLOSED `LOOK MERGE 2 BUILT`, written 15:12 UTC 2026-12-11)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-2.txt` on the record (unit 5 of START-LOOK-MERGE-1).
