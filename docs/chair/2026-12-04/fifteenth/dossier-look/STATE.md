@@ -1,3 +1,108 @@
+# LOOK LEDGER 4 (the eighteenth chair; `git rev-parse HEAD` at seating: b9ea6a843667dd5db02aa843f721469f2879f93b; seated 22:26 UTC 2026-12-11; this section written from 22:50 UTC)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-4.txt` on the record ("written 22:21 UTC on
+2026-12-11", checked; the record at 6ab6b206ae); COMMON-EIGHTEENTH read whole; E-34, E-38 point 3, E-39 point 4, E-49
+point 1, E-57 point 6, E-58 and E-59 read. LOOK LEDGER 3's section read whole. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 22:28 to 22:43 UTC)
+`npm ci`; the module's proof `tests/ui/lookPatternGuard.test.jsx` with the kit's four arm files and
+`tests/design/organicSamples.test.js`, 68 of 68 (12, 50, 6); `signing-red-set.mjs` EQUAL, 202 / 202 (22:30 UTC);
+Resources' guard 11 of 11; Economics' guard 20 of 20.
+
+## UNIT K3, THE MEASURE (CONFIRMED, 22:44 to 22:47 UTC; nothing committed before it)
+In the app, by the pictures seat's method (its `housesApp.mjs`; the rebuild guard's two builds of two scratch worktrees
+at b9ea6a843, `live` as it stands and `twin` with Economics' one route line pointed at `EconomicsLedger.jsx`; the town
+`houses-pictures-1`, sha256 2253364d3096372c); the "?" of Economic flows, its button's box against its circle's:
+| Face, width | The live "?" (target, circle; gaps left, top, right, below) | The twin's "?" at the base |
+|---|---|---|
+| owner, 1440 | 24 by 24, the circle painted from the button's centre: 2, 2, 2, 2 | 24 by 24, circle 20 by 20: 0, 0, 4, 4 (2 px left of and 2 px above the middle) |
+| owner, 390 | the same | the same |
+| players, 1440 | the same | the same |
+| players, 390 | the same | the same |
+WHY: `a11y.css` gives every button a floor of 24 by 24 px; the kit's `.lk-pill__press` is a flex box with its default
+start alignment, so the 20 px circle sits at the top left of the floor. On the sample pages no floor is inlined and the
+button is the circle's own size.
+
+## UNIT K3, THE BUILD (CONFIRMED, d2a48041e2f303df9a29edf44bc0996bb7d918e5; pushed green 22:51 UTC)
+Changes `src/styles/organicDevices.css` (one rule: `.lk-pill__press` gains `align-items: center; justify-content:
+center`, with a comment) and adds arm (11) to `tests/ui/organicInfoPill.test.jsx`; nothing else. No device change was
+needed: the measure shows the sheet alone places the circle.
+| Arm | At the base b9ea6a843 | At K3 | Its plant (restored; `organicDevices.css` sha256 1ac93d9fa3b44cea before and after) |
+|---|---|---|---|
+| (11) the circle stands in the middle of its target: the button a flex box, centred across and down, no size or padding of its own; the floor it answers to read in `a11y.css` | RED ("centred across") | green | `justify-content: center` dropped: RED |
+IN THE APP ON THE CURED KIT (a third scratch build, the twin with K3 and K4's sheet; the same town and "?"): target 24 by
+24, circle 20 by 20, gaps 2, 2, 2, 2 on both faces at 1440 and 390: the live "?"'s own place.
+AT REST ON A SAMPLE PAGE NOTHING MOVED: see THE MINTING (no differing pixel lies outside a verb on any page).
+
+## UNIT K4, THE MEASURE (CONFIRMED, 22:35 to 22:47 UTC; in a browser, each verb's own underline and its words', with every rule that sets the line and matches it)
+| Where | Verbs | Underlines drawn | By which rules |
+|---|---|---|---|
+| the 13 look pages with verbs (look-overview, look-f1-overview, look-f3-overview, city and thorp; look-f3-economics city, thorp and players' city; look-f3-institutions and look-f3-people, city and thorp), a verb INSIDE the page (`.lk-page`): "Open the Crisis tab" (the three overview families), "Save to Library" | 1 or 2 a page | TWO: the page's hairline (0.16em, 0.06em thick, on the anchor) and the words' own (0.2em, 1 px) | `.lk-page a` (0,1,1) outranks `.lk-verb { text-decoration: none }` (0,1,0) on the anchor; `.lk-verb__text` on the words |
+| the same pages, the launch verb inside the page ("Export PDF") | 1 a page | ONE, NOT ITS OWN: the page's line under its purple ground (its words carry none by `.lk-verb--launch .lk-verb__text`) | `.lk-page a` |
+| the same pages, the verbs outside the page (the sample frame's bar) | 4 or 7 a page | one, the words' own | `.lk-verb__text` |
+| a verb handed an action (a button), inside a page | not on any page; in the app, below | TWO, by a rule of its own | `.lk-page .lk-verb--act` (K2's, written to match the anchor) |
+| the frame's 12 sample pages (lane/dossier-look-frame-2026-12-11 at 5387945d4; the rail's verbs) | 9 or 13 on six pages, none on the six bar pages | one, the words' own (1 px, or 2 px on the pressed one); the anchor none | the verbs stand outside `.lk-page` |
+| IN THE APP'S FRAME (the scratch twin with five probe verbs: an anchor and a button outside the page, an anchor, a button and a launch verb inside it; owner and players, 1440 and 390) | 5 | outside the page one each; inside, the anchor two, the button two, the launch verb one, not its own | as on the pages; THE APP'S OWN LINK RULE REACHES NO VERB (`.oc-prose a` matches none; no global rule draws a link's line) |
+
+## UNIT K4, THE BUILD (CONFIRMED, ad3a1d1c0210c6858b328d474371a2bbf6851f5f; pushed green at 22:55 UTC)
+Changes `src/styles/organicDevices.css`: `.lk-page .lk-verb { text-decoration: none; }` (0,2,0) outranks the page's link
+rule by its own weight, anchor and button alike, and takes the place of K2's `.lk-page .lk-verb--act` underline rule; no
+`!important`. Adds arm (9) to `tests/ui/organicVerb.test.jsx`; nothing else.
+| Arm | At K3's tip | At K4 | Its plants (restored; `organicDevices.css` sha256 41a300f2ea69af43 before and after) |
+|---|---|---|---|
+| (9) one underline, the words' own: the sheets' cascade for the line (the app's eager `organic.css`, then the kit's; the browser's link underline beneath both), each matching rule weighed by specificity and then order, over 18 verbs: anchor, button, main, pressed, launch anchor, launch button, each on a page, in prose on a page, and off a page; the verb itself draws none, its words their own (a launch verb's words none) | RED (the anchor on a page) | green | the rule's weight taken away (`:where(.lk-page) .lk-verb`): RED; the button's underline put back: RED |
+IN THE APP ON THE CURED KIT: every probe verb draws one line, its words' own (2.5 px offset inside the page, 3.2 px
+outside, 1 px), and the launch verb none, on both faces at 1440 and 390.
+
+## THE MINTING (CONFIRMED, 99cf50e615166372d5ad397c56adeb1eb3b9e91d)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`: the 37 look pages moved, the six other
+pages did not. (1) BYTES: on each of the 37, the sheet at b9ea6a843 put back in the new sheet's place gives the old page
+byte for byte: 37 of 37. (2) PICTURES: each page taken whole in Chromium at 1440 and 390, old against new, the app's fonts
+and textures served: 48 of 74 IDENTICAL TO THE PIXEL (the 24 pages with no verb inside the page, at both widths).
+THE 26 THAT DIFFER are the 13 pages of K4's measure at both widths, and EVERY DIFFERING PIXEL LIES UNDER A VERB (each
+pixel located against the verbs' boxes, 1 px around and 3 px below; none outside), SO NO "?" MOVED ON ANY PAGE:
+| Pages | Width | Pixels | Under |
+|---|---|---|---|
+| look-overview, look-f1-overview, look-f3-overview, city and thorp | 1440 / 390 | 263 to 269 / 66 to 69 | "Open the Crisis tab", "Save to Library", "Export PDF" |
+| look-f3-economics city, thorp, players' city; look-f3-institutions and look-f3-people, city and thorp | 1440 / 390 | 151 to 157 / 65 to 68 | "Save to Library", "Export PDF" |
+After it: `organicSamples` and the kit's arms with the module's proof, 70 of 70.
+
+## FOR THE OWNER (old beside new; no word changed, added or cut)
+THE "?" (K3): in the app the circle of a rebuilt tab's "?" stood two pixels up and to the left of the middle of the
+spot a finger or pointer can press; now it stands in the middle, as the "?" on today's tabs does. Nothing else about it
+changes, and on the sample pages it does not move at all.
+ONE VERB, OLD BESIDE NEW (K4): "Save to Library" at the head of a rebuilt page. OLD: two lines under the words, a hairline
+and a thin rule just below it, so the words look underlined twice and the line reads heavy. NEW: one thin line, the
+verb's own, as the rail of the frame's pages draws it. The purple "Export PDF" loses a faint line under its purple ground
+and stands on its ground alone. THE PICTURE PAIR (pushed alone, 7c8333e2d2b583326604be1183b211ba02e2beef):
+`docs/chair/2026-12-11/eighteenth/look-ledger/pictures/k4/`, before.png and after.png, LOOKED AT: before, the line under
+"Save to Library" is a thick doubled band; after, one thin line.
+
+## FOR THE FAMILIES
+After K1, the verb and the tabs (29ebc2da9f, 4875516845, eaf77050ee), pick the two below in order, then mint your own
+pages ONCE (`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`): every look page inlines the
+kit's sheet whole, and a page whose verb stands inside `.lk-page` moves by the one line under that verb.
+| Unit | Commit | Pick |
+|---|---|---|
+| K3, the "?" centred | d2a48041e2f303df9a29edf44bc0996bb7d918e5 | `git cherry-pick d2a48041e2f303df9a29edf44bc0996bb7d918e5` |
+| K4, one underline | ad3a1d1c0210c6858b328d474371a2bbf6851f5f | `git cherry-pick ad3a1d1c0210c6858b328d474371a2bbf6851f5f` |
+
+## FOR THE OWNER'S SIGNING
+Nothing.
+
+## A FAULT OF THIS SEAT
+K4's message to the chair says "22:58 UTC" for the push; the clock, read after, said 22:55: the label was written without
+reading the clock (COMMON point 5). The push's own time is 22:55 UTC.
+
+## GUARANTEES
+(i) No live tab's file edited; nothing routed (the route line and the probe verbs only in scratch worktrees, never
+committed). (ii) `signing-red-set.mjs` EQUAL, 202 / 202, at seating (22:30 UTC) and at the minting's tip (23:03 UTC).
+(iii) K3 and K4 each change the kit's sheet and add one arm to one arm file, nothing else; no device's markup changed, so
+neither twin's guard can move (their markup is unchanged; both were run whole at seating). (iv) Every new arm has a plant
+that reds it (K3 1, K4 2). (v) No stored record, golden, pin or ceiling moved; no new stored setting.
+
+## NEXT (this seat, in order): UNIT M, THE PEOPLE'S MEASURE, People first, then Relationships, into
+`docs/chair/2026-12-11/eighteenth/look-people/STATE.md`; nothing of either built.
+
 # LOOK LEDGER 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 24470d8295671704212c19632f04c7b5879b5f7d; seated 20:46 UTC 2026-12-11; this section written from 21:25 UTC; CLOSED `LOOK LEDGER 3 BUILT 5766357ed1`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-3.txt` on the record ("written 20:25 UTC on
 2026-12-11", checked); COMMON-EIGHTEENTH read whole; E-34, E-38 point 3, E-39 point 4, E-40 point 4, E-48 points 6 and 7,
