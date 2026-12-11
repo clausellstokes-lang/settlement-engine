@@ -2580,3 +2580,62 @@ The pick-up file beside this one is kept current; this file is the record of rul
     16's). NEXT, when its start file is on the record: LOOK HOUSES 4. AT LOOK LEDGER 2'S CLOSE the freed lane is the
     rest's: SERVER-VEIL 16. After them, each at the next lane of its side: SIGNIN 17, the engine's reader, the look's
     own lane's next builder.
+
+- **E-49 THE OWNER GRANTS THE KEY, DEFERS ALL JUDGEMENT TO THE CHAIR AND GIVES ALL PERMISSIONS; HOW THE CHAIR READS
+  THAT; TWO SEATED; A SEAT IS SEATED BY POINTER FROM NOW; LOOK HOUSES 4 BRIEFED (written 20:00 UTC on 2026-12-11).**
+
+  - 1. THE OWNER'S WORDS, in this chat at about 19:57 UTC on 2026-12-11: "Yes to :", then the chair's question quoted
+    back whole ("Do you grant one new browser storage key, kept on the device only, that remembers whether the rail is
+    shut?"), then: "Also listen from here on out I defer all judgement to you. I give you all permissions now and
+    emergent".
+    - (a) THE KEY IS GRANTED: one new browser storage key, kept on the device only, that remembers whether the rail is
+      shut. E-48 point 7 (a) is closed. The key's name, and the door by which the product reads and writes the
+      browser's storage, are the seat's that builds the control.
+    - (b) THE DEFERRAL, AS THE CHAIR READS IT, told to him in the same turn so that he can correct it in a line. (i)
+      EVERY JUDGEMENT THAT WAITED ON HIS WORD IS THE CHAIR'S: wordings; the look; each tab's switch; the signing of a
+      figure that a ruled change moves; stored settings and shapes; security rulings; a sentence that sells, where it
+      says only what the product is as built. (ii) HE IS STILL SHOWN EACH, old beside new, as information and with no
+      question attached; a strike of his undoes it. (iii) HIS STANDING DECISIONS STAND AS HE MADE THEM (the pick-up
+      file's "The owner", item 6, and T-68 point 4): deferring what is open does not reopen what he closed. (iv) WHAT
+      NEEDS HIS HANDS, NOT HIS PERMISSION, is brought to him once, as one checklist, when the release is ready to
+      merge: his credentials; the hosted database and its migrations; deploys; billing; a lawyer's reading of the
+      legal text. The merge of pull request 75 is the last line of that checklist and is made with him. (v) THE
+      DISCIPLINES OF THE TREE STAND WHATEVER IS GRANTED, by the chair's own judgement: never master; never a forced
+      push; never a bypassed hook; never a test skipped or quarantined to get green; never a golden, a pin or a
+      ceiling re-taken to get green; never the hosted database or its command line; never a pull request for a lane;
+      never a lane deleted.
+    - (c) HOW THE CHAIR USES IT. A SIGNING: the chair signs a moved figure only where the change that moves it is
+      ruled on the record, the seat gives the figure old beside new by the tool that took it, and the chair has read
+      the diff that moves it; each signing is an entry of this record with its figures, and he is told. A SWITCH: the
+      chair orders a tab's switch when W-90's five conditions hold for it and its pictures in the app have been looked
+      at by the chair and sent to him; he is told before and after. A SAMPLE: where a start file says a thing waits on
+      the owner's word on a sample, it waits on the chair's ruling on that sample's pictures, which go to him with the
+      ruling.
+    - (d) WHAT CHANGES FOR A SEAT: nothing in its craft. A seat still lists under FOR THE OWNER and FOR THE OWNER'S
+      SIGNING, old beside new, whatever its start file calls his; the chair rules on those lists and tells him. A STOP
+      that waited on his word comes to the chair.
+    - (e) THE DEFERRAL IS TO THIS CHAIR, IN THIS CHAT. A successor chair reads it as history and asks him for its own
+      grants (rule 17 of the operating standard).
+
+  - 2. SEATED AT 19:59 UTC, each tip read by name at 19:55, each predecessor read idle with nothing unpushed, each on
+    its start file as E-48 amended it. LOOK FRAME 2, `session_01FE9mEu48KfzigTzPVydd7M`, on
+    `lane/dossier-look-frame-2026-12-11` at 1703c15cca; its seating message adds one thing to its start file: the key
+    of point 1 (a) is granted, and nothing in its sitting changes by that. SITE-PAGE CREATE Q,
+    `session_01FE9mEvDyCB5SXnB7cJ9CwP`, on `lane/site-page-create-2026-12-08` at f9894f8f90.
+
+  - 3. A SEAT IS SEATED BY POINTER FROM NOW. Until E-48 a seating message carried the start file whole, the same text
+    as the record's copy. From these two seatings on it carries the branch, the expected tip, COMMON's points, the
+    things newer than the start file, and NAMES the start file on the record, with the record's tip at the seating and
+    the words the file's first paragraph must carry; the seat reads it whole from the record before anything, and
+    stops if those words are not there. The start file is therefore pushed BEFORE its seat is seated, always. The
+    reason is the chair's own line: the long messages were the largest thing it wrote.
+
+  - 4. LOOK HOUSES 4 IS BRIEFED: `prompts/START-LOOK-HOUSES-4.txt`. Unit A, the arm of E-48 point 10 (c); unit 1,
+    Services' twin from the kept draft, its guard born on the module, as LOOK HOUSES 3's start file gave it, with what
+    has been built since; unit 2, the minting with names resolved. ITS CONTEXT LINE IS 420,000, for this seat: LOOK
+    HOUSES 3 closed at 285,000 by its own estimate with four small units built and Services not begun, because the
+    branch's reading is heavy; Services is one unit in two commits and is to be pushed whole. The start file also
+    bounds the reading. It is seated on this entry's push, on the fourth lane.
+
+  - 5. THE COUNT, three, and four when LOOK HOUSES 4 is seated: LOOK LEDGER 2, LOOK FRAME 2, SITE-PAGE CREATE Q. The
+    look holds three of the four until LOOK LEDGER 2 closes (E-48 point 12); that lane is then SERVER-VEIL 16's.

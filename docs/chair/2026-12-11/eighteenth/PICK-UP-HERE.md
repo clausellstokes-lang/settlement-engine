@@ -59,10 +59,11 @@ pick-up file says.
 | SITE-PAGE SIGNIN 16 (builder), successor of 15 | `lane/site-page-signin-2026-12-08` | d237a01441 | `prompts/START-SITE-PAGE-SIGNIN-16.txt` | `SITE-PAGE SIGNIN 16 BUILT <sha>` or `SITE-PAGE SIGNIN 16 STOP <where>` |
 | SIGNIN CHECK 1 (reader); BRIEFED, NOT YET SEATED | `lane/site-page-signin-check-2026-12-11` (new, to be cut from the sign-in lane at the commit SIGNIN 16's close names) | named at seating | `prompts/START-SIGNIN-CHECK-1.txt` | `SIGNIN CHECK 1 READ <sha>` or `SIGNIN CHECK 1 STOP <where>` |
 | ENGINE-CURE 16 (builder), successor of the seventeenth chair's ENGINE-CURE 15 | `lane/engine-cure-2026-12-06` | d647ad6b2b | `prompts/START-ENGINE-CURE-16.txt` | `ENGINE-CURE 16 BUILT <sha>` or `ENGINE-CURE 16 STOP <where>` |
-| SITE-PAGE CREATE Q (builder), successor of P; BRIEFED, NOT YET SEATED | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures; amended by E-48: four more) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
-| LOOK FRAME 2 (builder), successor of LOOK FRAME 1; BRIEFED, NOT YET SEATED | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
+| SITE-PAGE CREATE Q (builder), successor of P; SEATED 19:59 UTC (E-49), `session_01FE9mEvDyCB5SXnB7cJ9CwP` | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures; amended by E-48: four more) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
+| LOOK FRAME 2 (builder), successor of LOOK FRAME 1; SEATED 19:59 UTC (E-49), `session_01FE9mEu48KfzigTzPVydd7M` | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
 | SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; BRIEFED, NOT YET SEATED | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
 | LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
+| LOOK HOUSES 4 (builder), successor of LOOK HOUSES 3; BRIEFED (E-49), seated on that entry's push | `lane/dossier-look-houses-2026-12-11` | cc62572c31 | `prompts/START-LOOK-HOUSES-4.txt` | `LOOK HOUSES 4 BUILT <sha>` or `LOOK HOUSES 4 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -429,6 +430,16 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   accepted, one arm owed, LOOK HOUSES 4 its successor), SITE-PAGE SIGNIN 16 `BUILT c08b185b53`. THE ORDER: the look
   holds three lanes until LOOK LEDGER 2 closes; seated on the entry's push, LOOK FRAME 2 and SITE-PAGE CREATE Q; next
   LOOK HOUSES 4, then SERVER-VEIL 16 at the ledger's close.
+- THE OWNER GRANTED THE KEY AND DEFERRED ALL JUDGEMENT TO THE CHAIR (E-49), at about 19:57 UTC on 2026-12-11: "from
+  here on out I defer all judgement to you. I give you all permissions now and emergent". READ E-49 POINT 1 BEFORE
+  ASKING HIM ANYTHING: every judgement that waited on his word is the chair's (wordings, the look, each switch, the
+  signing of a figure a ruled change moves, stored settings, security rulings); he is still shown each old beside new,
+  with no question; his standing decisions stand; what needs his hands (credentials, the hosted database, deploys,
+  billing, a lawyer's reading) comes to him once as one checklist at the merge; the disciplines of the tree stand
+  whatever is granted. SEATED AT 19:59 UTC: LOOK FRAME 2 (`session_01FE9mEu48KfzigTzPVydd7M`) and SITE-PAGE CREATE Q
+  (`session_01FE9mEvDyCB5SXnB7cJ9CwP`). A SEAT IS SEATED BY POINTER FROM NOW (point 3): the start file is pushed first
+  and named in a short seating message. LOOK HOUSES 4 IS BRIEFED (`prompts/START-LOOK-HOUSES-4.txt`, its line 420,000)
+  and takes the fourth lane.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -526,13 +537,15 @@ pass by eye too.
 
 1. THE GRANTS, confirmed in chat on 2026-12-11 (E-1 point 2): child sessions as seats; pushes of this record and of
    `lane/*` branches; the release line moved only by fast-forward after a landing's gates; the first wave of four. No
-   line of this account's usage binds.
+   line of this account's usage binds. ON 2026-12-11 AT ABOUT 19:57 UTC HE DEFERRED ALL JUDGEMENT TO THIS CHAIR AND
+   GAVE ALL PERMISSIONS, NOW AND AS THEY ARISE (E-49 point 1, with the chair's reading of it, told to him): read that
+   point before asking him anything. It is to this chair in this chat; a successor chair asks for its own.
 2. THE SEVEN THAT WERE OPEN WITH HIM (the seventeenth chair's pick-up, item 31) ARE ALL ANSWERED (E-48 point 8): two
    by his word of about 19:45 UTC on 2026-12-11 (the sign-out everywhere after a reset, kept as built; the veil's
    guarantee on a share's frozen copy taken before the hide), five by the chair's judgement under his words of about
    19:33 UTC ("I defer all judgement to you", "Build what you want"), each told to him with its answer and each still
-   his to strike. OPEN WITH HIM NOW, ONE: a browser storage key that remembers a shut rail (E-48 point 7 (a)); nothing
-   is built on it.
+   his to strike. OPEN WITH HIM NOW: NOTHING. The browser storage key that remembers a shut rail is GRANTED (E-49
+   point 1 (a)).
 3. HIS TO STRIKE: items 32 to 36 of the seventeenth chair's pick-up with T-66's six on the search; E-1 point 5's
    rulings where they show on a page.
 4. HIS TO WRITE: the seven sentences that say how a thing is sold, are legal text, are what a search engine shows or
@@ -558,7 +571,11 @@ pass by eye too.
 
 ## What stays the owner's alone
 
-Merging pull request 75; deploys; applying migrations and any SQL on the hosted database; credentials; the signings
-(sizes, stored reference figures, ceilings, census figures, hashes, any moved golden); his veto on wordings and on the
-look; the realm video's decision; security posture; the legal text; the map; a new stored setting or stored shape; a
-sentence that says how a thing is sold.
+SINCE E-49 (2026-12-11, his words in chat): WHAT NEEDS HIS HANDS. His credentials; the hosted database, its migrations
+and any SQL on it; deploys; billing and usage beyond the plan; a lawyer's reading of the legal text; and so the merge
+of pull request 75, which is made with him as the last line of one checklist. EVERYTHING ELSE THAT THIS SECTION LISTED
+UNTIL E-49 IS THE CHAIR'S TO JUDGE AND HIS TO STRIKE, each shown to him old beside new: the signings (sizes, stored
+reference figures, ceilings, census figures, hashes, a moved golden), wordings and the look, each tab's switch,
+security posture, a new stored setting or shape, a sentence that sells where it says only what the product is as
+built. HIS STANDING DECISIONS STAND (item 6 above): the realm video's decision and the map stay where he left them. A
+successor chair reads this as history: the deferral is to the eighteenth chair in its chat.
