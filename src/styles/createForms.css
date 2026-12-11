@@ -153,3 +153,7 @@
 .sg .cr-good--forced .cr-good-name, .sg .cr-good--forced .cr-good-state { font-weight: 800; color: var(--oc-ink-strong); }
 .sg .cr-good--excluded .cr-good-name { text-decoration: line-through; color: var(--oc-ink-secondary); }
 .sg .cr-good--excluded .cr-good-state { font-weight: 700; color: var(--oc-ink-strong); }
+
+/* AVAILABLE SERVICES (ServicesTogglePanel.jsx, SITE-PAGE CREATE P unit 3): each house's head is the goods' head line, its
+   name in the ink's own weight (not the label voice: a house is named, not titled); its services are the goods' rows. */
+.sg .cr-group-name { font-weight: 700; color: var(--oc-ink-strong); }

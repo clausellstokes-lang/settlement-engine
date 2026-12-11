@@ -347,7 +347,9 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
   // the strip the three panels share (ControlsStrip: its only callers are these panels): no band, no tinted ground, no
   // coloured stripe, no text under 14 px; every word as printed today; a good's state told by more than colour (forced:
   // heavy, its word; excluded: struck through, its word), no control gaining a pressed state.
-  const PANELS_REBUILT = ['Trade Dynamics'];
+  // (e2) Available Services (SITE-PAGE CREATE P, unit 3): its houses' heads and its service rows the sheet's, as Trade's;
+  // a house's open state told by its mark and aria-expanded, a service's state by its word and weight or strike.
+  const PANELS_REBUILT = ['Trade Dynamics', 'Available Services'];
   for (const tier of ['free', 'premium']) {
     test(`advanced, desk, ${tier}: Trade Dynamics' panel is the sheet's; no band, ground, stripe or text under 14 px`, () => {
       M.mobile = false;
@@ -372,6 +374,35 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect([...body.querySelectorAll('[aria-pressed]')].length, 'no control gains a pressed state').toBe(pressedBefore);
       expect(strip.textContent).toMatch(/1 forced · 1 excluded/);
       drawsNothing(body, 'Trade Dynamics');
+    });
+  }
+
+  for (const tier of ['free', 'premium']) {
+    test(`advanced, desk, ${tier}: Available Services' panel is the sheet's; no band, ground, stripe or text under 14 px`, () => {
+      M.mobile = false;
+      seatTier(tier);
+      const { container } = render(<GenerateWizard isMobile={false} />);
+      const fold = [...container.querySelectorAll('section.sheet-fold')].find((f) => /Available Services/.test(f.textContent));
+      fireEvent.click(fold.querySelector(':scope > button'));
+      const body = fold.querySelector(':scope > .sheet-fold-body');
+      const strip = body.querySelector('.cr-strip');
+      const pressedBefore = [...body.querySelectorAll('[aria-pressed]')].length;
+      fireEvent.click([...strip.querySelectorAll('button')].find((b) => b.textContent === 'Expand All'));
+      const heads = [...body.querySelectorAll('button[aria-expanded]')].filter((b) => / services, (collapse|expand)$/.test(b.getAttribute('aria-label') || ''));
+      expect(heads.length, 'every house a head').toBeGreaterThan(5);
+      expect(heads.filter((b) => b.getAttribute('aria-expanded') !== 'true' || !b.textContent.endsWith('\u25b2')).length, 'open: aria-expanded and its mark').toBe(0);
+      const rows = [...body.querySelectorAll('[role="button"].svc-card-row')];
+      expect(rows.length, 'every service of every house').toBeGreaterThan(10);
+      fireEvent.click(rows[0]); fireEvent.click(rows[0]); // allow > force > exclude
+      fireEvent.click(rows[1]); // allow > force
+      const now = [...body.querySelectorAll('[role="button"].svc-card-row')];
+      const label = (g) => g.lastElementChild.textContent;
+      expect([label(now[0]), now[0].classList.contains('cr-good--excluded')], 'excluded: its word, struck').toEqual(['\u2715 Excluded', true]);
+      expect([label(now[1]), now[1].classList.contains('cr-good--forced')], 'forced: its word, heavy').toEqual(['\u25cf Forced', true]);
+      expect([label(now[2]), now[2].className], 'allowed: its word, plain').toEqual(['\u25cb Allow', 'svc-card-row cr-good']);
+      expect([...body.querySelectorAll('[aria-pressed]')].length, 'no control gains a pressed state').toBe(pressedBefore);
+      expect(strip.textContent).toMatch(/1 forced · 1 excluded/);
+      drawsNothing(body, 'Available Services');
     });
   }
 
