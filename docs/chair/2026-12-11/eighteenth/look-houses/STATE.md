@@ -1,0 +1,60 @@
+# LOOK HOUSES 1 (the eighteenth chair; `git rev-parse HEAD` at seating: ae084c194ceef94f167611eaf6078805411f0eee, read equal to `lane/dossier-look-f2-2026-12-05` fetched by name, 15:20 UTC 2026-12-11)
+
+Branch `lane/dossier-look-houses-2026-12-11`, cut from the look's lane at that sha. The unit: Institutions' proving twin.
+
+## STEP 0, THE MEASURE (CONFIRMED, 15:21 to 15:39 UTC, on ae084c19 with the twin drafted uncommitted)
+
+| Row | Finding |
+|---|---|
+| (1) what the live tab prints | No section head, no fold: one "?" pill (its words in a tooltip), an ordinary-times line (none on the fixtures), the houses' stack (each a card: label, provenance mark, category, one status word; description; the card's one quote, owner only; "Connection:" row; "Backs" line; "Services" doors), then "The fabric of the place" and its cards, then the freshness note (campaign towns only). City: owner 73 houses (72 + 1 fabric), 9 Vulnerable, 64 Connection rows, 72 Backs, 72 Services lines, 120 doors, 1 quote (with its DM line); players at rest 69 houses (4 hidden), no quote; players under a reveal of those 4: 73 houses, the 4 revealed print name, category and Backs only. Thorp: 6 houses (3 + 3 fabric) in every state, 5 doors (owner) / 4 (players). First paint = every fold open (the tab has none), less the pill's tip. No look device is missing: Entry (with its margin key and clerk's word), GroupLabel, InfoPill; the shown pages (look-f3-institutions-*) draw all of it, owner's page only. |
+| (2) the live tab's own derivations mirrored | 4 groups in `proving/institutionsView.js`: the roster split (houses, fabric); the chain sets, the editor's powers and the roster index; the crisis marks (stoppedBy, serviceStoppedBy, shortBy, serviceShortBy, markOf, ordinaryLine); the card's reads (seatFaced, connection, isCustom, badge, the marked description, status, a door's stopped words). The record's helpers are the live tab's own exports. |
+| (3) census walkers that read the live tab | institutionLabelSeam (a raw name read: the twin keys by position instead, so no row), houseDescReader, houseDescReadCensus, economyReadModelCoverage, nameListColumns, rawColorLiteral, worldPulseFateTotality, writerReach, styleLaw, phoneChromeFloor. With the twin in place, see the walker table below. |
+| (4) the PENDING list | ONE item: UNIT 2, a run prints its category once (city owner: printed on 11 of 73, gone from 62). The contact row keeps "Connection:" as today (E-5 point 6). |
+| (5) the size | Live lines read: InstitutionsTab.jsx 435. The twin: InstitutionsRoll.jsx about 170, institutionsView.js 80, its sheet 20, its guard about 470, the frozen towns' tool about 150. Commits: the guard red; the twin green with plants; the pages; STATE. |
+| (6) drawn by the shown page, not a live component, not built | The section list (the run list, F3) and the voice device (the shown page's quote is the look's Voice; the twin prints the live CardVoice). |
+| (7) shared files to CHANGE | **ONE: `tests/security/houseDescReadCensus.test.js`, STOP.** The twin's card asks the live tab's own wrapper `institutionDescription` once (`institutionsView.js :: houseCardOf`), the live tab's read mirrored; the census then needs a row (an append, with the live tab's classification) AND its pinned total `toBe(19)` raised to 20 (line 80): a change, and a census figure this seat does not sign (COMMON 8). Built nothing past it. Otherwise appends only: the samples' registry (one block at the array's end and one at the file's end), `tests/design/organicSamples.test.js :: LOOK_IDS` (four ids appended). New files of my own: the twin, its view, its sheet, its guard, `organicHousesTowns.test.jsx` and the two frozen `*.houses.json`. |
+| (8) a players' page printing more than the live | NONE: guard (a) holds that the players' roll prints no character more than the live tab, on the fixtures in three states and on the corpus. |
+
+### THE WALKERS, by name, with the drafted twin in place against the base without it (15:31 to 15:38 UTC)
+| Walker | With the twin | At the base | The twin's row |
+|---|---|---|---|
+| dossierMountRegistry.walker (the PROVING TWIN arm included) | green | green | none: the twin spells no mount id, as its live twin spells none |
+| economyReadModelCoverage, chainPrintSites, houseDescReader, resourceLabelSeam, presumedThings, nameListColumns, rawColorLiteral, worldPulseFateTotality, styleLaw, rawButtonBaseline, organicVars | green | green | none |
+| institutionLabelSeam.census | red at first (a raw `inst.name` read for a React key) | green | none: the twin keys its houses by position, so it reads no raw name; green after |
+| security/houseDescReadCensus | red: one unlisted read | green | THE STOP above |
+| writerReach.walker, phoneChromeFloor.census, factLayers.walker, proseNumerics | red | red, the same failing lines | none: the base's reds, cured by none |
+
+### NAMED FOR THE CHAIR (not stops)
+- THE QUOTE: the twin prints the card's one quote through the live `CardVoice` (the voice as a live component is not this unit's). On the city's owner page its DM line draws the live 3 px left rule: the guard's tells arm counts that rule apart and holds it to the DM lines the live tab prints (1), every other tell at zero.
+- THE PAGES: the samples' tool renders without the voices module, so the twin's minted owner page of the city will print no quote where the shown page prints one; the page's note says so; the guard holds the twin itself with the voices loaded.
+- THE REPEATED CATEGORY (UNIT 2) is carried with no fork on the accent: a repeat passes an empty category, so under form B its margin cell is empty (no character) and its body stays in its column; under A or C nothing prints.
+
+### THE SIGNING RED SET
+`signing-red-set.mjs` at the base: RED 202 rows, LIST 202 rows, EQUAL (15:24 UTC).
+
+## STOP (15:39 UTC): `LOOK HOUSES 1 STOP <step 0, row (7): tests/security/houseDescReadCensus.test.js>`
+Nothing built is committed. THE DRAFT, preserved whole: `DRAFT-TWIN.patch` beside this file (the twin, its view, its sheet, its
+guard, the frozen towns' tool, the registry's two appended blocks). Its guard ran green on the draft at 15:30 UTC (13 of 13,
+69 s, the corpus included), BEFORE two later edits (the contact row moved into the entry's body as plain words; the houses
+keyed by position): re-run it first.
+
+## RESUME PLAN (a successor can start here alone)
+1. `npm ci`; `git apply docs/chair/2026-12-11/eighteenth/look-houses/DRAFT-TWIN.patch`; run `signing-red-set.mjs` (EQUAL).
+2. Read the chair's ruling on the STOP in `CHAIR-HANDOFF-EIGHTEENTH.md` on the record. If the census edit is authorised: append
+   the row `'src/components/organic/proving/institutionsView.js institutionDescription': { count: 1, why: ... }` under a
+   comment naming the lane, and the total 19 -> 20 goes under FOR THE OWNER'S SIGNING old beside new, as ruled.
+3. Commit 1 (red): `tests/ui/institutionsRollProves.test.jsx` alone; run it (red: the twin is absent).
+4. Commit 2 (green): the twin, its view, its sheet (and the census row if ruled); the guard green; the walkers above by name;
+   plants, each red then its file's sha256 equal: a word added on a players' page (a); a gate miss (b); a status word
+   dropped (c); a box drawn round an entry (d); a house's address given to its run (e).
+5. Commit 3 (pages): `LOOK_HOUSES_TOWNS=1 npx vitest run tests/design/organicHousesTowns.test.jsx` (writes
+   `samples/towns/{city,thorp}.houses.json`); append the four ids to `tests/design/organicSamples.test.js :: LOOK_IDS` in a
+   block of the lane's own; `UPDATE_ORGANIC_SAMPLES=1 npx vitest run --maxWorkers=2 tests/design/organicSamples.test.js`;
+   check no shown page changed a byte (only the index and the four new pages); run the look's design tests by name.
+6. Pictures, STATE, close.
+
+## FOR THE OWNER (each the owner's to veto; nothing live changes)
+- A run of houses prints its category on its first house only (the city's 73 houses: 11 words where today 73 print).
+
+## FOR THE OWNER'S SIGNING
+- None yet. Pending the chair's ruling: `tests/security/houseDescReadCensus.test.js` total 19 -> 20 (one new row, the twin's).
