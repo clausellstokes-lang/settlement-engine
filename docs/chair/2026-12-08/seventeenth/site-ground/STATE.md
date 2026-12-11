@@ -2252,3 +2252,49 @@ WHERE THE RULINGS FIND THE LANE: U4 and U5 were already built and pushed before 
 
 NOT GUARANTEED, the sentence ruling 2 asks (written now, words only): on a phone a short page begins under the painting at the page's head; it is not centred in the window.
 FOR THE OWNER (ruling 3 D): nothing you see changes by A or B.
+
+## SITE-GROUND 15
+
+`git rev-parse HEAD` at the seat's start, after a fast-forward to the lane's remote tip: 80a376809e2575f8901614b579ccbfb7a353279e
+(as the start file expects). The lane's one writer from 2026-12-11 13:58 UTC.
+
+THE TREES (scratch, outside the repository, never committed): `mb` = this lane's tip with the sign-in lane at 14ce9f7cb
+(the predecessor's, so its figures can be read again; that lane's tip today is e2a7c0b72, two pop-up commits on) merged
+`--no-commit` (the two conflicts both sides, WASH_NAMES the union, generator `--check` OK, 7 outlines), node_modules
+linked, SITE-GROUND 12's scratch trail appended (47 px sign-in family, 16 px First hundred). Served builds
+(`npx vite build --mode e2e`): 4194 = `mb` at 80a376809 (the base); 4196 = `mb` with ruling 3 A; 4197 = 3 A's plant.
+
+### THE MEASURE THAT COULD REFUTE THE START FILE (run first; `paperPairs.mjs --routes /set-new-password,/reset-password --heights 900,1080` on 4194)
+New password 1440x900: painting above / below 161.7 / 124.6; paper above the first line / under the last 67.1 / 129.4;
+lines 12.6 above the room's middle. Reset 1440x900: 107.7 / 88.5; 67.1 / 164.5; 39.1 above. At 1080 both short and
+even (New password 263.7 / 263.1, 67.2 / 68.8). EQUAL TO THE PREDECESSOR'S FIGURES TO 0.1 PX: no STOP.
+
+### STEP 2: RULING 3 A, THE CENTRING ONLY WHERE THE SHEET IS MAIN'S ONLY CHILD (BUILT, `src/styles/siteWash.css` alone)
+THE CHANGE: 2c's four rules take the condition by selector, so the first paint holds it: main's
+`main#main-content:has(> .sg:only-child)` (its floor and `align-content`; the paper's head and foot, `::before`), the
+root `> .sg:only-child` (its floor) and the sheet `> .sg:only-child > .sg-sheet` (its anchor). Where <main> holds any
+other child, none of 2c applies and the page is drawn as before 2c (2b's paper, its head above every child). 2d's
+pairs are left as printed: they are custom properties read only by 2c's paper rule, so without 2c they do nothing
+(the block is the tool's, never typed). 2c's comment gains four lines naming the condition. No word, no test text.
+THE BROWSERS (start file point 2): the product names no list of its own (no browserslist; vite.config.js sets no
+target), so its list is Vite 7.3.6's default build target: Chrome 107, Edge 107, Firefox 104, Safari 16. `:has()` is
+not understood by Firefox 104 to 120 (from 121 it is); Chrome 107, Edge 107 and Safari 16 understand it. Every rule of
+2c already stands inside `@supports (anchor-name: --wash-sheet)`, and no browser on that list that lacks `:has()` has
+anchor positioning, so such a browser never reached 2c before this change and does not now: it draws today's page
+before the centring, whole (2b, the wash and the paper as before 2c). The confinement adds no browser that draws a
+part of 2c. No picture asked.
+THE ARM (`e2e/pinned-footer.spec.js`, `-g "second child of main"`, 1440x900, chromium, by name):
+| tree | result |
+| --- | --- |
+| 4194, the base (80a376809) | RED: "presence control: on the long page the child before the wrapper stands on the paper" |
+| 4196, built | GREEN, 1 passed |
+| 4197, the plant: the paper's rule (`::before`) without its `:has(> .sg:only-child)` | RED, the same line |
+The plant was in the scratch tree's copy only; sha256 7d84009f37b67bb2b5c92f57667edd54e4a5cf2fa7254e41d810a5fb2904d830
+before and after. The lane's file: ea7a03f0... at the base, db1d7841... built.
+THE 13 PAGES TO THE PIXEL (`builtBoxes.mjs --base 4194 --tip 4196`, the 13 washed routes at 1440x900, 800x900,
+1440x1400 and 390x844): 52 rows, every row moved=0 fixed=0 shell=0, main, footer and document equal, paper FILLS
+(equal); exit 0. No page moved: no STOP.
+UNIT FILES by name (`siteGrammarSheet`, `washWrapper`, `washOutlines`): 3 files green (39 passed, 2 skipped).
+NOTE, NOT BUILT (an optional follow-up): a layer that a page mounts as a second child of <main> while it is shown would
+now take the page out of the centring for as long as it stands; no page does so today (mainChildren: one child on
+every washed page).

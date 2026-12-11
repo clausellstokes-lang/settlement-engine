@@ -95,20 +95,23 @@
    first line equals its room under the last. The foot is the greater inset of that mirror and today's foot, so on a
    long page today's foot wins to the pixel, and between the two it moves without a jump.
    --sf-footer-inset is the pinned footer's band (1024 px and wider; 0px below), <main> running under it.
-   A browser without anchor positioning reads none of this and shows today's page. */
+   ONLY WHERE THE SHEET IS MAIN'S ONLY CHILD (the chair's ruling 3 A, 2026-12-11; SITE-GROUND 9's ruling (c): every
+   child of main stands on the paper, never on the bare painting): where <main> holds anything beside the sheet's root,
+   none of 2c applies and the page is drawn as before 2c (its paper's head where 2b leaves it, above every child).
+   A browser without anchor positioning, or without :has(), reads none of this and shows today's page. */
 @supports (anchor-name: --wash-sheet) {
   @media (min-width: 640px) {
-    .page-wash main#main-content {
+    .page-wash main#main-content:has(> .sg:only-child) {
       align-content: end;
       --wash-floor: calc(100vh - var(--sf-header-h, 0px) + var(--sf-footer-inset, 0px));
       --wash-k: calc(var(--wash-db) + var(--wash-fband) + var(--space-9) - var(--wash-band) - var(--wash-dt) - var(--space-8));
     }
-    .page-wash main#main-content > .sg {
+    .page-wash main#main-content > .sg:only-child {
       min-height: calc(var(--wash-floor) - var(--wash-k) - var(--wash-trail, 0px));
       align-content: center;
     }
-    .page-wash main#main-content > .sg > .sg-sheet { anchor-name: --wash-sheet; }
-    .page-wash main#main-content::before {
+    .page-wash main#main-content > .sg:only-child > .sg-sheet { anchor-name: --wash-sheet; }
+    .page-wash main#main-content:has(> .sg:only-child)::before {
       top: calc(anchor(--wash-sheet top, calc(var(--wash-band) + var(--wash-dt))) - var(--wash-dt));
       bottom: max(calc(anchor(--wash-foot top, 0px) + var(--wash-fband)),
                   calc(var(--wash-floor) - anchor(--wash-sheet top, 100vh) - (var(--wash-dt) + var(--wash-db)) / 2
