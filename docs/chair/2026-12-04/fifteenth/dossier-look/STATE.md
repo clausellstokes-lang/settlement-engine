@@ -1,3 +1,34 @@
+# LOOK MERGE 1 (the eighteenth chair; from a4d91908b3, 14:00 UTC 2026-12-11; this section written 14:09 UTC)
+The look's first join. Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-1.txt` on the record.
+CONFIRMED = run here. A plant is cited by its test's title (E-5 point 4); the plants' numbers are left as they are.
+
+## UNIT 1, THE MEASURE (CONFIRMED, 14:01 UTC)
+`git merge --no-commit` of `lane/fourth-join-2026-12-06` at cdd43784ba (read by name) into a4d91908b3, merge base
+e32398b093: TWO FILES CONFLICT, THREE HUNKS, each a list to which both sides added: `scripts/mutation-sweep.sh`
+MUTATED_FILES (the look 6 paths, the join 24) and its plants after the one titled "names/a crisis stake's verb takes its
+power's number" (the look 12 plants, the join 30 numbered plants in 45 planted checks; no other statement on either
+side); `tests/lint/presumedThings.widened.register.json` `reasons` (the look 1, the join 3). Does not refute.
+
+## UNIT 2, THE MERGE (CONFIRMED, 3e31e78dc8, a merge commit with nothing else in it)
+Each hunk keeps both sides whole, the look's first. Each merged file differs from either side by additions only
+(`git diff` against each side: no removed line). The register parses: 22 reasons. `npm ci` on the merged tree: exit 0.
+THE LANE'S 17 TEST FILES by name (READ.md Q4's list), 14:04:03 to 14:08:37 UTC, `GATE_MUTEX_TIER=shared sh
+scripts/gate-tail.sh sh scripts/gate-mutex.sh --run -- npx vitest run --maxWorkers=2 <the 17>`: 17 files, 12 GREEN,
+5 RED; 202 tests, 191 green, 11 red. EQUAL TO THE READER'S SET (READ.md Q5), title by title and reason by reason:
+
+| Test (file > title) | Why, from its own message |
+|---|---|
+| economicsLedgerProves > (a) THE WORDS on the two fixture towns ... > each fixture town, each state: no difference outside the pending list | the live players' Economics page prints the figures lane's words; the twin does not (unit 5 cures) |
+| economicsLedgerProves > (a) THE WORDS on the corpus: ten thorp / hamlet / village / town / city / metropolis births, both states > no difference outside the pending list (six tests) | the same |
+| dossierWordsHold > ... > each (town, tab, audience) prints the characters it printed at the record | 192 of 1,386 cells moved (unit 4 lists them; the owner's one signing) |
+| dossierDeviceCeilings > ... > no cell rose above its record, and every fall is banked in the record | 4 ROSE: the players' page stamped at rest, city economics boxes 63 -> 64 and pills 206 -> 207, city power boxes 30 -> 31, thorp economics boxes 9 -> 10, thorp power boxes 16 -> 17; 6 FELL: city owner faith, city players power, city players relationships, thorp owner faith, thorp players economics, thorp players power (unit 3 names the box; unit 4 lists them) |
+| organicSamples > ... > each committed fixture is byte-identical to a fresh SSR render (drift guard) | `look-f2-economics-players-city.html` stale (unit 5's re-mint) |
+| factLayers.walker > nothing reads at or above its own layer (shrink-only) > READERS: ... no file reads outside the register | names `src/components/ConfigurationPanel.jsx` only: THE JOIN'S OWN TIP'S RED (READ.md Q5), which stands, not cured here |
+
+The two reds that stood at the lane's base (READ.md Q4): the layer table's test is green on the merged tree, and the
+READERS test no longer names the base's two files; it is red for the join's own file. That red STANDS. None is cured
+here.
+
 # DOSSIER-LOOK 8 · SECTION LIST 3 (from 6594807f04, 10:57 UTC; units 1 and 2 built; written 11:44 UTC, gates below)
 Reports go out as this session's final message (messages to the chair are not tried). CONFIRMED = executed here. Sample
 pages only; no live tab moves. Commits: 26f659c9d0 (unit 1), e0cb731a21 (unit 2), then this STATE.
