@@ -972,3 +972,61 @@ The pick-up file beside this one is kept current; this file is the record of rul
     pace Economics took (E-4), is not confirmed by it; the chair re-prices the look when this twin is pushed whole.
   - 11. FOUR LANES ARE ACTIVE at 15:46 UTC: SITE-GROUND 16, SITE-PAGE SIGNIN 14, SITE-PAGE CREATE P, LOOK HOUSES 1
     (building again).
+- **E-22 SITE-GROUND 16 BUILDS THE FOOT'S FLOOR AND THE CENTRING IN ONE DESIGN AND PUSHES ITS PICTURES; THE CHAIR
+  LOOKS AT EACH, MEASURES THE FOOT ON THEM AND SENDS THEM TO THE OWNER; TWO ARMS OF THE CHAIR'S RULING ARE STILL OWED
+  (written 15:57 UTC on 2026-12-11).**
+  - 1. THE RECORD'S TWENTY-FIRST PUSH landed at 15:50:50 UTC on 2026-12-11 (ff7b1c7c44 to 5e25f1a4ee, gates passed,
+    the remote tip read by name equal to the local): the record is pushed through E-21.
+  - 2. SITE-GROUND 16's TWO PUSHES (its words of 15:44 and 15:49 UTC read at 15:50; the lane's tip read by name then,
+    1630db0cc4): d0bfb06cc1, THE CURE, one product file (`src/styles/siteWash.css`), the lane's browser spec, STATE, a
+    sweep tool and its rows; and 1630db0cc4, SEVEN PICTURES with a README. Read by the chair: STATE's section whole,
+    the spec's whole diff, the README, each picture.
+  - 3. WHAT IS BUILT. At a desk, on every washed page that fits its window, the words stand in the middle of the room
+    between the header and the footer (to half a pixel), and no line and no control stands in the paper's fade; a long
+    page and every phone page are as before to the pixel. The means: main lays the sheet's root out as a grid at its
+    head; a page that fits is moved down by a relative offset read from the free room; the paper's foot is the mirror
+    of its head held between the floor and the footer's band. No script; no box resized; the document no taller. BY
+    ITS SWEEP (1440 wide, 600 to 1100 every 20, 1400, 2160; before beside built): the lines from the room's middle,
+    worst, 75.1 above before and 11.1 above built (Verify at 640, held by the floor), 0 to half a pixel from 663
+    (Verify, Confirmed) and 797 (New password); under the last line by the box, 37.5 inside the fade before and 0
+    built; as rendered 3.4 before and 24.4 built. One step a page at the height where it stops scrolling (64 on
+    Verify, Confirmed, New password and First hundred; 51.4 on Roadmap). No page newly scrolls: main, footer and
+    document equal on all 92 rows of the box proof on two trees. At 800 wide the band held above the middle is longer
+    (36.6 at the worst).
+  - 4. ITS ARMS, each red at its base, green built, red on a plant with the file's hash equal after: a NEW case for
+    the floor on every washed page at four windows (by the box never negative, as rendered never under 12 in the worst
+    column: E-12's words); a NEW case for the centring (New password at 900 and 1080, Verify at 900, within 2; a phone
+    not laid out by it); the two old cases re-cast, old beside new in STATE. All eight washed-page cases green on the
+    build; the three unit files green.
+  - 5. THE RE-CAST AGAINST E-17 POINT 6, judged by the chair. ACCEPTED: the centring within 2 where the chair ruled 1
+    (the measure's worst is a half; the chair's 1 gives way). STILL OWED, asked of the seat in one commit of the spec
+    and STATE alone: (b) where the floor wins, the pair's miss is printed and held by nothing: it is held to the
+    page's figure plus 1 (Verify and Confirmed 89.6, New password 67.4), with a plant; (c) the band held above the
+    middle is read by no case: Verify at 1440 by 640 and New password at 1440 by 780 are read, the lines above the
+    middle by no more than the sweep's worst plus 1 (11.1 and 8.6) and not below it, with a plant. Both are figures
+    the owner has been told.
+  - 6. THE PICTURES, LOOKED AT BY THE CHAIR, EACH WHOLE: Verify at 1440 by 900; New password at 1440 by 900, by 1080
+    and by 800; First hundred at 1440 by 1100, each without the cure beside built; New password and Verify at 390 by
+    844 as they stand. THE CHAIR'S EYE, PROMISED IN E-17 POINT 6, with figures the chair measured on the pictures
+    themselves (clear paper at the middle of the column, above the first line and under the last control): Verify at
+    900, 40 and 118 before, 40 and 145 built; New password at 900, 37 and 107 before, 38 and 130 built; at 1080, 39
+    and 101 before, 40 and 131 built; at 800, 40 and 186 before, 37 and 132 built. THE DEEP FOOT IS NOT NEW: the sheet
+    stood about 70 to 80 deeper under its last control than above its first line before the cure; the cure adds about
+    25 at 900 and 1080 and takes about 54 away at 800. Its cause is the bite in the lower left of the paper's outline,
+    which the last control must clear. First hundred reads balanced as built. The phone: nothing built, as ruled.
+  - 7. SENT TO THE OWNER at about 15:54 UTC, the seven pictures and: what is built; the chair's eye with the table of
+    point 6; THE CHAIR'S RECOMMENDATION, his to overrule: keep it as built; if he reads the foot as lopsided, the cure
+    is not in this design but a shallower bite in the outline on short pages, his shape to change, measured before
+    anything is built. HIS TO STRIKE, each named: the floor wins over even paper (89.6 and 67.4 by the box); the one
+    step a page; the small lift just above the step (at most 11 at 1440 wide, up to 37 at 800 wide); the phone
+    untouched. The wave (the site's rebuild, the paper under every page), the tree (the ground's lane at 1630db0cc4;
+    the pictures made on it joined with the sign-in lane) and what is not in that tree (Create's search, the dossier's
+    look; the ground joins last, once).
+  - 8. THE SEAT'S CLOSING WORD, `SITE-GROUND 16 BUILT 1630db0cc` (sent 15:52 UTC, read at 15:55; its close pushed as
+    e7fa5a2634): closed at its context line; NOT DONE, with a resume plan in its STATE: its last check, every wash
+    case at two older trees (at the tip all eight pass). The chair's message of point 5 was sent at 15:55, after that
+    word and before the chair had read it: the seat took the turn and is read working on it at 15:56. THE LANE IS
+    COUNTED ACTIVE until the session is read idle with nothing unpushed; what it does not build of point 5 goes first
+    in its resume plan and is a successor's.
+  - 9. FOUR LANES ARE ACTIVE at 15:56 UTC: SITE-GROUND 16 (on the chair's last message), SITE-PAGE SIGNIN 14,
+    SITE-PAGE CREATE P, LOOK HOUSES 1. NEXT AT A FREE SLOT, as ruled: LOOK FACE CHECK 1, then LOOK LEDGER 1.

@@ -175,6 +175,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   the final tree; the census's one case is split in two so that its rows keep guarding. THE SECURITY READER IS CUT
   FROM THE HOUSES' BRANCH once the twin's commit is on it, to read both players' faces (E-21 point 9). The seat's
   context line is 320,000.
+- SITE-GROUND 16 BUILT THE FOOT'S FLOOR AND THE CENTRING, d0bfb06cc1, AND PUSHED SEVEN PICTURES, 1630db0cc4 (E-22):
+  the pictures looked at by the chair and SENT TO THE OWNER with the chair's eye (the deep foot under the last control
+  is not new; the cure adds about 25 px to it) and four things that are his to strike. Its closing word `BUILT
+  1630db0cc`, close pushed e7fa5a2634, at its context line. STILL OWED ON THE LANE (E-22 point 5): two arms that hold
+  figures the owner was told (the pair's miss where the floor wins; the band held above the middle), and the seat's
+  last check at two older trees.
 
 ## The owed work, carried line by line from T-68 point 5
 
