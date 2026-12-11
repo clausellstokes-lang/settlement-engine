@@ -31,7 +31,7 @@ import { outputInWords } from '../../../domain/display/outputInWords.js';
 import { complexityLabelShown } from '../../../domain/display/labelBands.js';
 import { econOrdinaryTimesLine, incomeDescShown, serviceCardShown, EXPORT_STOPPED_TAG, incomeShareOfChain, chainOutputsOnCard, exportsEmptyLineShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSiblings.js';
-import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js';
+import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // FIGURES, mirrored: a players' page's words beside its shares, from the live tab's one place (on this line, so no cited line moves)
 import {
   economicsViewOf, flowFiltersOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner, marketPricesOf,
   FLOW_STATUS_WORDS, FOOD_UNIT, upperFirst,
@@ -210,7 +210,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
           needLine && <p key="n">{needLine}</p>,
           chain.entrepot && chain.entrepotNote && !chain.dependency && <p key="e" className="lk-i">{chain.entrepotNote}</p>,
           chain.magicNote && <p key="m"><em>{chain.magicNote}</em></p>,
-          incomeEntry && !f.crisisMarks.incomeStopped(incomeEntry) && <p key="i">Contributes {incomeDisplayName(incomeEntry) === shown.label ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}% of income</p>, // UNIT 6 kind 4: a card's line never names the card itself
+          incomeEntry && !f.crisisMarks.incomeStopped(incomeEntry) && <p key="i">Contributes {incomeDisplayName(incomeEntry) === shown.label ? null : <>to <strong>{incomeDisplayName(incomeEntry)}</strong>, </>}{incomeEntry.percentage}%{incomeTailAfterSign(offerAudience)}</p>, // UNIT 6 kind 4: a card's line never names the card itself; FIGURES: the tail by audience (incomeTailAfterSign)
         ].filter(Boolean);
         return (
           <Entry key={i} className="lk-ledger-flow" lines={lines}
@@ -296,7 +296,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
       {ordinary && <p className="lk-ledger-line lk-i">{ordinary}</p>}
 
       {eco.incomeSources?.length > 0 && (
-        <SectionFold head={LEDGER_HEADS['economics-income']} id="economics-income">
+        <SectionFold head={offerAudience === 'player' ? PRINTED_FIGURE_WORDS.incomeTitle : LEDGER_HEADS['economics-income']} id="economics-income">
           <Account unit="%" totalForm={LEDGER_CHOICES.total}
             rows={eco.incomeSources.map((src) => {
               const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
@@ -385,3 +385,14 @@ export const LEDGER_HEADS = Object.freeze({
   'economics-custom-chains': 'Custom Supply Chains',
   'economics-live-trade': 'Live Trade Flow',
 });
+
+/**
+ * FIGURES, MIRRORED (LOOK MERGE 2): a flow card's income line after its "N%", by audience, as the live tab prints it
+ * (EconomicsTab.jsx :: EconomicFlowsSection): a players' page reads `PRINTED_FIGURE_WORDS.chainIncomeTail` from the live
+ * tab's one place, the owner's page keeps "% of income". The sign stays on the line that prints the figure, so the
+ * prose-numerics rows of that line stand as recorded. Declared last, so no line above it moved.
+ * @param {'player'|'owner'} offerAudience
+ */
+function incomeTailAfterSign(offerAudience) {
+  return offerAudience === 'player' ? PRINTED_FIGURE_WORDS.chainIncomeTail.replace(/^%/, '') : ' of income';
+}

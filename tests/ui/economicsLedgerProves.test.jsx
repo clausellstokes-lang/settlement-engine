@@ -45,6 +45,7 @@ import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
 import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
 import { economicsViewOf, isTransit, shadowOf } from '../../src/components/organic/proving/economicsView.js';
 import { TRANSIT_KEYS, sentenceCase } from '../../src/design/organic/deviceChoices.js';
+import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
@@ -173,8 +174,13 @@ const PENDING = [
   },
 ];
 
-/** The live tab's "Contributes to X - N% of income" lines (the ones MIRROR ROWS 2 re-punctuates), seen or all. */
-const CONTRIBUTES = /^Contributes to .+ - \d+% of income$/;
+/**
+ * The live tab's "Contributes to X - N% of income" lines (the ones MIRROR ROWS 2 re-punctuates), seen or all. On a players'
+ * page the live line ends in the FIGURES words instead ("N% of the income listed", `PRINTED_FIGURE_WORDS.chainIncomeTail`),
+ * read from the same one place (LOOK MERGE 2): either ending, and nothing else, is such a line.
+ */
+const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const CONTRIBUTES = new RegExp(`^Contributes to .+ - \\d+(?:% of income|${escapeRe(PRINTED_FIGURE_WORDS.chainIncomeTail)})$`);
 const isContributes = (el) => CONTRIBUTES.test(el.textContent.replace(/\s+/g, ' ').trim());
 const contributesOf = (container, visibleOnly) => [...container.querySelectorAll('div, p')]
   .filter((el) => isContributes(el) && ![...el.querySelectorAll('div, p')].some(isContributes) && (!visibleOnly || seen(el, container))).length;
@@ -424,7 +430,9 @@ async function arithmeticOf(rec, props, voices) {
   await openEverything(view.container);
   const c = view.container;
   // The shares: Income Sources' figures, in order, are the record's.
-  const shares = [...c.querySelectorAll('.lk-account__fig')].filter((td) => td.closest('details')?.querySelector('summary')?.textContent === 'Income sources').map((td) => td.textContent);
+  // The income head: "Income sources" on the owner's page, the FIGURES words in the head's case on a players' page.
+  const incomeHeads = ['Income sources', sentenceCase(PRINTED_FIGURE_WORDS.incomeTitle)];
+  const shares = [...c.querySelectorAll('.lk-account__fig')].filter((td) => incomeHeads.includes(td.closest('details')?.querySelector('summary')?.textContent)).map((td) => td.textContent);
   const record = (rec.economicState?.incomeSources || []).map((src) => String(src.percentage));
   if (JSON.stringify(shares) !== JSON.stringify(record)) misses.push(`shares ${shares.join(',')} are not the record's ${record.join(',')}`);
   // The flows: the head's count and every filter word against the entries it shows.
