@@ -2877,3 +2877,89 @@ The pick-up file beside this one is kept current; this file is the record of rul
     found and a guard on two states could not (E-51 point 1 has the other two).
   - 5. THE COUNT stands at four. The chair's check-in of 20:27 UTC found nothing unseen; the next is set for 21:05
     UTC.
+- **E-54 THE OWNER STRIKES THE SHUT SLIP: ONE DRAWN RIBBON AND NO WORD; LOOK FRAME 2 CLOSED; LOOK LEDGER 3 SEATED
+  (written 20:52 UTC on 2026-12-11).**
+  - 1. THE OWNER'S WORDS, in two messages between 20:41 and 20:45 UTC, on the rail's pictures of E-52: "No turn the
+    jump to show into an appropriate graphic of a slightly winding bookmark ribbon." and "With no text because now
+    it's exactly the text, it's placement, the box, etc that clashes with the dossier." E-52 POINT 2 (g) IS STRUCK BY
+    HIM, and with it the slip in both its forms (the sample's pages (iii) and (iv)).
+  - 2. RULED IN ITS PLACE, and told to him in the same turn: THE SHUT RAIL IS ONE DRAWN RIBBON.
+    - (a) NOTHING ELSE IS LEFT OF THE RAIL WHEN IT IS SHUT: no slip, no box, no ground, no word, and no tip of words
+      on hover either.
+    - (b) THE DRAWING: a bookmark's ribbon, slightly winding (one gentle S along its length), its foot cut in a
+      swallow-tail, a short fold at its top where it comes through the page. About 14 px wide and 56 long. Flat: the
+      look's accent as the kit holds it (the dark red that underlines the selected tab) and one darker tone of it for
+      the fold; no new colour, no gradient, no shadow, no outline. Vector drawing inline in the frame's own files: no
+      picture file, no glyph of a font, no device of the kit. The exact path stands in the frame successor's start
+      file.
+    - (c) THE PLACE: it HANGS in the page's own left margin (the band between the sheet's edge and where its rules
+      begin, about 40 px wide in the shown pages), its top at the height where the rail's head stood, and it is pinned
+      exactly as the rail is pinned. His first thought was a horizontal mark (his words of about 19:45 UTC, with "Feel
+      free to refine"); lying across, a pinned ribbon would cross the section names of the left column as the page
+      scrolls, and hanging in the margin it crosses nothing. THE GUARANTEE: IT COVERS NO WORD OF THE DOSSIER AT ANY
+      SCROLL, at every width where the rail exists, said as a measure in a browser with its figures.
+    - (d) IT IS A REAL CONTROL: one button, reached by the keyboard at the rail's place in the page's order, with the
+      look's focus ring, which says whether the rail is open. Its pressable area is at least 24 by 44 px and lies
+      inside the margin. ITS NAME IS SPOKEN AND NEVER DRAWN: "Show sections and actions"; on a tab with no list, "Show
+      actions"; on a visitor's face, "Show sections". The three are new words, the chair's (E-49 point 1), named FOR
+      THE OWNER.
+    - (e) A pointer over it, or the keyboard's focus on it, lengthens it slightly; nothing moves for a person who has
+      asked for reduced motion.
+    - (f) "Hide" IN THE OPEN RAIL'S HEAD STAYS A WORD: the ribbon is drawn only while the rail is shut (his words of
+      about 19:45 UTC). After a press on either, the focus stands on the other.
+    - (g) ON A PHONE THERE IS NO RIBBON: the docked row is not shut (E-52 point 2 (i)).
+    - (h) THE STANDING WORD "no icons that are not logos" STANDS everywhere else. The ribbon is the one drawn
+      exception, by the owner's own order, and no seat reads it as leave for another.
+    - (i) THE SAMPLE: pages (iii) and (iv) are both retired. One shut page with the ribbon takes their place on the
+      owner's face and one on the thorp (a tab with no list); the players' shut page is minted again with it. The
+      pictures of E-52 point 2 (k) stand, with the ribbon's page at arrival and pinned, and the ribbon once enlarged
+      so that the drawing itself can be judged.
+  - 3. LOOK FRAME 2 CLOSED `LOOK FRAME 2 BUILT 6c8068f50f` (its message of 20:36 UTC): the pick and unit B whole (B1
+    and B2, each with its measure, its pages and its pictures); unit A's arm, unit C and the search's slip not
+    started. READ BY THE CHAIR at 20:41 UTC: the session idle with nothing unpushed; the branch's tip by name
+    6c8068f50f24a54d8b22898548425dd68b406eb1; the harness counted 366,727 where the seat's own estimate said 270,000.
+    Its close, FOR THE OWNER, FOR THE JOINER, its guarantees and its RESUME PLAN were read whole. THE BRANCH HAS NO
+    WRITER until LOOK FRAME 3 is seated.
+  - 4. B2, THE BAR'S READ-ONLY FORM: the four pictures (8c7f6ee99e) were looked at by the chair pane by pane and went
+    to the owner at 20:51 UTC with these rulings and no question.
+    - (a) THE NAME BY THE WORDS, as drawn: accepted. Where the host's title is the town's name the bar prints no name;
+      where the title is other words (a listing titled apart, or a players' link whose town was renamed after a frozen
+      share) both are printed, each once.
+    - (b) THE SEAL STAYS, ON EVERY FACE: the bar is the dossier's own head and reads the same to a visitor as to its
+      maker, less the maker's verbs. The page without the seal is retired.
+    - (c) THE STRESS AS A CLERK'S WORD and no chip: accepted, as on the owner's bar.
+    - (d) THE GALLERY'S OWN LINE prints the tier and the population a second time directly over the bar. RULED: with
+      the look's bar under it, the tier and the population are the bar's, and the listing's line keeps what the bar
+      does not say (the terrain and the day it was shared). It is built where the bar is mounted in that host and not
+      before; today's line stands until then. MEASURED FIRST by that builder: which row the line's tier is read from,
+      and whether it can differ from the dossier's (the app's fixed data prints "Town" over a city).
+    - (e) "HOW THIS WAS SIMULATED" stays the band it is today. THE SEAT'S WALK FOUND THAT THE KEYBOARD DOES NOT STOP
+      ON IT on either visitor's face: from the title, Tab goes from the host's controls straight to the dossier's
+      search. In the source its trigger is a real button (`src/components/dossier/SimulationDrawer.jsx`), so the cause
+      is not known. It is a finding of the live site and not of the look: a unit for the site-defects seat, measure
+      first (the chair's next entry amends that seat's start file).
+    - (f) THE THORP'S PAGE prints the stress "INSURGENCY" on a place of eight people. By the seat's STATE the word is
+      the record's own (the sample's towns are born whole on fixed seeds), so the page is right to print it. Whether
+      the engine should give a place of eight that stress is a question of plausibility for the engine lane's reader:
+      a measure, not a cure.
+  - 5. THE SEAT'S FIVE QUESTIONS OF 20:22 UTC ARE ANSWERED ON THE RECORD: the phone's row by E-52 point 2 (i); the
+    thorp's head line by (f); the control's form by (h), and for the shut state by point 2 above; the narrative's
+    selection by E-51 point 3; the list's mount by E-52 point 2 (j). Its successor builds them into the pages first.
+  - 6. LOOK LEDGER 3 SEATED at 20:46 UTC (`session_01FE9mEvr9oh5AsiReAt2ko2`) on the look's own lane, by pointer, on
+    the tip 24470d8295671704212c19632f04c7b5879b5f7d read by name at 20:45 UTC, with LOOK LEDGER 2 read idle and
+    nothing unpushed. FOUR THINGS NEWER THAN ITS START FILE went in its seating message: E-49 point 1; E-52 point 2 as
+    it changes one sentence of unit K2 (only the main action shows its hint; every hint is a description, shown on
+    hover and on focus; a cost is said beside its action; "Available at launch" in words; one control on a phone that
+    opens every action), with the ribbon, which asks nothing of the kit; who waits on K1 and K2; its context line.
+  - 7. THE SERVER VEIL: A FIFTH RED AT THE LANE'S BASE (SERVER-VEIL 16's message of 20:45 UTC). One case of four in
+    the lane's own cost arm (`tests/security/servedReadCost.pglite.test.js`, a pin on how often one read may call the
+    mask) is green at 96cfbecfb and red at the base 5d7fe53dc2; it came in with the predecessor's 384ec364e, and
+    neither that builder nor its reader ran the arm. The seat's own cures do not move the count. RULED, and sent to
+    the seat by message at 20:46 UTC: it is the seat's to cure in the lane's form, after the guarantee's cures and
+    only whole; THE PIN IS NOT MOVED and no case is weakened; the cause is confirmed by measure before anything is
+    built, and another cause than the one it suspects is a STOP; what every face is served does not move by a byte; a
+    plant reds the arm. FOR THE LANE'S ONE READER: it runs every arm file of the lane by name, and the seat lists them
+    in its close.
+  - 8. THE COUNT IS FOUR: SITE-PAGE CREATE Q, LOOK HOUSES 4, SERVER-VEIL 16, LOOK LEDGER 3. THE WAITING ORDER of E-51
+    point 7 stands with one change: LOOK FRAME 3 takes the next lane that frees, before SITE-PAGE SIGNIN 17 (a look
+    branch whose builder has closed). Its start file is the chair's next work.
