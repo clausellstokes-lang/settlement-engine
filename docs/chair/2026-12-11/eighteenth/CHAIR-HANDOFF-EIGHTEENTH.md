@@ -704,3 +704,78 @@ The pick-up file beside this one is kept current; this file is the record of rul
     hardening: an arm that fails one run in five is a defect of the arm, and the joiner's whole-directory run would
     pay for it. No product file changes for it; if one must, the seat stops.
   - 7. FOUR LANES ARE ACTIVE: SITE-GROUND 16, SITE-PAGE CREATE O, SITE-PAGE SIGNIN 14, LOOK MERGE 2.
+- **E-17 THREE SEATS REPORT IN SIX MINUTES: CREATE'S COMMIT 4 IS PUSHED; THE LOOK'S TWIN MIRRORS THE LIVE PLAYERS'
+  PAGE AGAIN AND ITS THREE PAGES ARE MINTED; THE GROUND'S FIRST MEASURE HOLDS THE RULINGS AND ITS OLD CASE IS RE-CAST
+  (written 15:14 UTC on 2026-12-11).**
+  - 1. THE RECORD'S SIXTEENTH PUSH landed at 15:12:29 UTC on 2026-12-11 (3b9004004b to 45b6ff09f6, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-16.
+  - 2. SITE-PAGE CREATE O: COMMIT 4 PUSHED, 705d933aa, the lane's tip 2a21389cf with the stop said in STATE (its word
+    read at 15:12 UTC). The arms of `tests/components/sectionSearch.test.jsx`, base 48b27d2ed2 against tip: a text
+    that matches draws every group that holds a match open (28 cards, 23 houses), red then green; a press and both
+    bulk buttons while a text holds, red then green; cleared, every group returns as it was and a new text forgets the
+    hand, red then green; with no text, today's presses and Institutions' order: a hold, green on both; no analytics
+    and nothing stored: holds, green on both. 13 plants red, each file restored with its hash equal. No census row
+    moved, no request moved. ONE TEST'S TEXT EDITED, in its reader's table: the request walk for a typed text met 37
+    acts the census has no row for, all in Institutions (7 heads standing open, 30 cards); the walk now reads an open
+    head as its shut row and presses each card again with no text and its category opened by hand, and the two
+    requests must be equal; a plant reds it on 25 cards. The search's reader reads that edit. The ruling of E-16 point
+    3 is with the seat; the picture follows its commit.
+  - 3. LOOK MERGE 2: THE CURE c081bf02b9 AND THE RE-MINT d129578aef PUSHED (its word read at 15:12 UTC; the lane's tip
+    read by name). Built as E-14 point 7 ruled. Guard (a), on the fixture towns and the corpus: 7 red at the base,
+    green at the tip, 13 of 13 in its file. The plants, each red with the file's hash equal after: the players' head;
+    a summed total; a file of the live tabs importing the twin (the mount walker reds); a word added after the
+    players' tail; KIND 4 with the players' tail read as the owner's. No file of the live tabs is in the diff. The
+    twin reads the figures lane's words from their one place, on a players' page only. THE RE-MINT is exactly the
+    three pages, with KIND 4's pin by audience in that commit; the drift guard is green on every minted page. THE
+    LIST'S TOOL: EQUAL at the base, after the cure and at the tip (202 and 202). Of the lane's 17 files, 14 are green
+    and 3 red: the two stored records of the one signing, and the join's own red named in point 6.
+  - 4. FOR THE OWNER FROM THAT UNIT, SAMPLE PAGES ONLY, old beside new (his veto; they are the figures lane's ruled
+    words reaching the sample): the income section's head on a players' page, "Income sources" becomes "Income
+    sources: shares of the income listed"; a flow card's income line there ends "of the income listed" where it ended
+    "of income"; and two lines of the desk's that the players' pages no longer print, the city's "Sanctamagnum would
+    hardly notice losing one trade, but could not stand losing several at once." and the thorp's "Ask at Kalidvor what
+    the place lives on and everyone gives the same answer." The seat's pictures come next, pushed alone; the chair
+    looks at them and sends them with these lines. The switch's measure will not fit the seat's context: it is the
+    next seat's first unit.
+  - 5. SITE-GROUND 16: THE FIRST MEASURE (its word read at 15:12 UTC; seated at 51ad87fd32; measured on its tip merged
+    in scratch with the sign-in lane at 9748394ba6, no scratch room; washed there: the seven reading pages and New
+    password, Verify, Confirmed). Lines (1) to (3) of E-13 point 4 hold and it is building. THE DESIGN, CSS only, the
+    first frame final: at a desk the page's one root is laid out as a grid and a page that fits is moved down as one
+    block by an offset computed from its own height; the paper's foot is the mirror of its head, held between the
+    floor and the footer's band; long pages are untouched. THE SWEEP at 1440 wide, heights 600 to 1100 by 20, then
+    1400 and 2160: Verify and Confirmed are long to 628, held above the middle from 629 to 662 (the worst miss 11.1)
+    and centred from 663; New password long to 762, held above the middle to 796 (8.6), centred from 797; First
+    hundred centred from 1065; Roadmap from 1969; the five long reading pages are long at every swept height. Today
+    the same pages fit only from 744, 878, 1178 and 2072, with their lines 8 to 24 px high. THE STEP at the one height
+    a page: 64 on the mail pages and First hundred, 51.4 on Roadmap. THE FLOOR: at the base New password's last
+    control stood 29 to 37.5 px inside the fade by the box and Verify's 18 to 27.5; built, 0 to 1 by the box and 24.4
+    or more as rendered, everywhere. NO PAGE NEWLY SCROLLS at any swept height. THE PAIR'S MISS, which the floor
+    forces: 89.6 on Verify and Confirmed, 67.4 on New password, 8.5 on First hundred, 2.1 on Roadmap.
+  - 6. ITS SURPRISE, NOT STRUCK (the chair's message at 15:13 UTC). The lane's old browser case that held the pairs
+    within 10 px on Verify and New password goes red by ruling, since the floor wins there. It is re-cast in the
+    rulings' words, and no blunter: wherever the table says centred, the lines' middle within 1 px of the room's
+    middle; where the floor wins, the paper's foot at the floor to the pixel and the pair's miss printed per page,
+    equal to the table within 1 px; where it does not, the pairs within 10 as before; in the band held above the
+    middle, the miss no more than the table's worst plus 1; every page and height of the old case kept. Old beside new
+    in STATE, a plant for the centring and one for the floor. WHETHER THE LONGER FOOT READS AS LOPSIDED IS JUDGED BY
+    EYE, the owner's and the chair's, from the seat's pictures, whose README says what the eye meets on Verify and New
+    password with the two figures.
+  - 7. FOR THE JOINER, named by seats and cured by none (the pick-up file now keeps this list): on the look's lane
+    `tests/lint/proseNumerics.test.js` is red at base and tip with the same 185 live rows, the join's own drift of
+    addresses in other files, and the readers' fact layers are red for the join's `ConfigurationPanel.jsx`; on the
+    Create lane the same test is red at base and tip for `AccountAutoReloadPanel.jsx` (160 to 166) and the lighting
+    walker is red (4187), both as at the base.
+  - 8. FOUR LANES ARE ACTIVE: SITE-GROUND 16, SITE-PAGE CREATE O, SITE-PAGE SIGNIN 14, LOOK MERGE 2. A SECOND LANE FOR
+    THE LOOK IS BRIEFED AND NOT SEATED: `prompts/START-LOOK-HOUSES-1.txt`, Institutions' twin on a branch of its own
+    cut from the look's lane, for the first slot that frees (point 9 says why).
+  - 9. THE CHAIR'S ALLOCATION FROM NOW, AND WHY. By the look's reader (E-4 point 3; a reading, unverified beyond one
+    tab) the look's sweep is about six units of Economics' size, each of them many sittings, plus seven or eight
+    switches: more work than everything else that is owed, taken together. One writer a branch makes a family's work
+    serial, so on one lane the look alone would set the release's date several times over. THE FAMILIES ARE THEREFORE
+    BUILT SIDE BY SIDE, each on a branch of its own cut from the look's lane and merged back by that lane's seat: the
+    look's own lane (Economics' switch, then Resources), the houses (Institutions first), then the frame with the
+    section list and the voice as live components. Files that more than one family adds to are appended to only; a
+    shared file that must be changed otherwise is a stop. The four-lane rule stands: the look takes two of the four
+    lanes as the next slot frees and a third when a site lane reaches a natural pause; the site's owed lanes share the
+    rest in T-68's order. What would change this: the houses' first measure pricing a twin far below the reader's
+    reading, or the owner's word on the look.

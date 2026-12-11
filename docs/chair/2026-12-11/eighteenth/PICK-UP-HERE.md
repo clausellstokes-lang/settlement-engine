@@ -137,6 +137,16 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   and only for the field's present text; one commit on top of commit 4, by this seat or a successor; then its picture.
 - SITE-PAGE SIGNIN 14 PUSHED P5, the arms, 7d83f4da47 (E-16 points 4 to 6): two arms red since P3 and on no list were
   pointed at the pop-up; an arm that fails one run in five is cured on the lane in a commit of its own, test only.
+- LOOK MERGE 2 PUSHED THE CURE AND THE RE-MINT (E-17 points 3 and 4): Economics' twin mirrors the live players' page
+  again (c081bf02b9); three sample pages minted again (d129578aef); the list's tool EQUAL throughout. Its pictures of
+  the newest family's players' page come next; the switch's measure is the next seat's first unit.
+- SITE-GROUND 16's FIRST MEASURE HOLDS THE RULINGS (E-17 points 5 and 6): the floor held everywhere, the lines in the
+  middle from 663 (Verify, Confirmed) and 797 (New password), a step of 64 at the one height a page, no page newly
+  scrolling; the pair misses by 67 to 90 on the short mail pages because the floor wins, to be judged by eye from its
+  pictures; its old case re-cast, no blunter.
+- A SECOND LANE FOR THE LOOK IS BRIEFED (E-17 points 8 and 9): LOOK HOUSES 1, Institutions' twin, on
+  `lane/dossier-look-houses-2026-12-11`, to be cut from the look's lane at its tip when a slot frees. THE LOOK'S
+  FAMILIES ARE BUILT SIDE BY SIDE from now on, two then three of the four lanes.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -166,6 +176,22 @@ and what is not in that tree: the search's last pictures (CREATE N); the pop-up 
 password at a common desk height (SITE-GROUND 14); the dossier's look old beside new (LOOK CHECK 1 or its successor);
 the shared switch's second set (on its lane at 8d10505171); the re-drawn shapes with the paper alone, only if they
 pass by eye too.
+
+## For the joiner (named by seats, cured by none; kept current)
+
+1. `src/App.jsx` stands at its ceiling of 600 lines on the sign-in lane (E-11 point 4): the joiner counts it with the
+   enforcer's own count before the join's gates.
+2. The plants keep their numbers at every merge and are cited by their test's title; one renumbering, if any, is the
+   joiner's at the last join (E-5 point 4).
+3. Reds that stand on lanes' bases for the join's own reasons: on the look's lane `tests/lint/proseNumerics.test.js`
+   with 185 live rows (addresses drifted in other files) and the readers' fact layers for `ConfigurationPanel.jsx`; on
+   the Create lane the same prose-numerics test for `AccountAutoReloadPanel.jsx` (160 to 166) and the lighting walker
+   (4187) (E-17 point 7).
+4. THE LIST FOR ONE SIGNING on the look's lane (202 rows; E-12 points 7 and 8) and the phone census's three rows on
+   the sign-in lane go to the owner at the final tree, with the other signings.
+5. The sign-in lane removes three page files: the citations of those files in other lanes' rows are measured by that
+   lane's seat under ruling (iv) of `prompts/START-SITE-PAGE-SIGNIN-13.txt`, and what the measure leaves is the
+   joiner's.
 
 ## The owner: what is with him now
 
