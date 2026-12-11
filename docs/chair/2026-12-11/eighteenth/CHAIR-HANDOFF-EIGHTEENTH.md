@@ -62,3 +62,38 @@ The pick-up file beside this one is kept current; this file is the record of rul
     of the Gallery; of the other three it says that they wait for the ground's join, and T-63 point 10 calls the
     landing "stopped" and Create's first screen "closed". Corrected to him in chat in the same sitting. What each of
     the three still owes before its join is NOT READ by this chair.
+- **E-2 THE FOUR SEATS ARE SEATED; THE GROUND'S SEAT STOPS ON ITS FIRST UNIT WITH A MEASURE, AND THE CHAIR RULES THAT
+  THE BAND'S WORDS MOVE TO THE MIDDLE (written 13:09 UTC on 2026-12-11).**
+  - 1. THE RECORD'S FIRST PUSH OF THIS CHAIR landed at 13:01:22 UTC on 2026-12-11 (679b39d42e to 4be282b290, the
+    hook's three gates passed, the remote tip read by name equal to the local). THE FOUR SEATS were created between
+    13:02:07 and 13:02:15 UTC, each a child of the chair's session: SITE-PAGE CREATE N,
+    session_01FE9mEv7Av95Jk2aUc7pmPm; SITE-PAGE SIGNIN 12, session_01FE9mEu5KkzZq9LEAGPHw6k; SITE-GROUND 14,
+    session_01FE9mExMbt3BukTyUJxq8sQ; LOOK CHECK 1, session_01FE9mEwySNw64LnP9JECqQ9. Told to the owner in chat after
+    the seating, with E-1 point 8's correction and the rulings of E-1 point 5 that are his to strike.
+  - 2. SITE-GROUND 14 `STOP U1` (its word read at 13:07 UTC; nothing built; its tip e324574a81 as expected; it goes on
+    with its other units). MEASURED by the lane's own tool on the scratch tree its start file names, at rest. New
+    password at 1440 x 900, where the whole paper stands inside the window with no room to shift: the painting above
+    the paper 161.7 px and below it 124.6; the paper above the first line 67.1 and under the last 129.4; the lines
+    12.6 px above the room's middle. Reset at 1440 x 900: 107.7 and 88.5; 67.1 and 164.5; the lines 39.1 above the
+    middle. At 1440 x 1080 both pages are short and even within 2 px. ITS FINDING, ACCEPTED: moving the paper's head
+    or foot trades painting for paper one for one on that side, so the two differences always add up to twice the
+    lines' distance from the room's middle; both pairs can be equal only with the lines in the middle. With the paper
+    alone the best is a miss of 12.6 px on each pair for New password and 39.1 for Reset.
+  - 3. RULED, sent to the seat between 13:07 and 13:12 UTC: THE BAND'S WORDS MOVE TO THE MIDDLE. It is the owner's law
+    for the paper itself ("the paper and text centred in the painting wherever appropriate and possible") and New
+    password is his own example; to leave the band under NOT GUARANTEED would keep his first complaint about that
+    page. T-63 point 8 (b)'s condition, "without moving a word or a control from where the centring puts it", is read
+    so: the centring puts the lines in the middle wherever the whole paper stands inside the window, and the band is
+    where it failed to. THE GUARANTEE GIVEN TO THE SEAT: (a) both pairs equal within the lane's tolerance at every
+    window height where the whole paper stands inside the window, shown over a sweep of heights and not at two; (b) a
+    page that scrolls at a window is today's to the pixel; (c) no page that does not scroll today begins to scroll and
+    none scrolls further; (d) no jump as a window passes from long to band to short, and the words stand at their
+    final place in the first painted frame, nothing shifting after it (if only a measure after paint could place them,
+    the seat stops: the chair will not trade the miss for a shift on load); (e) the column moves as one block,
+    vertically only, every word and control keeping its order, size and horizontal place, and the paper's foot may
+    rise; (f) it holds whatever room under the last line the sign-in lane later declares, proven with the scratch room
+    and with none; (g) no first-paint figure, size, census row or stored picture moves; (h) one way for the desk and
+    the phone if the phone's measure shows the same fault, the desk pushed first.
+  - 4. THE OWNER'S TO STRIKE WHEN THE PICTURES COME: on New password, and on every page whose whole paper stands
+    inside the window, the words stand lower than today by the measured distance (12.6 px at 1440 x 900) and the
+    paper's foot stands higher, so that more of the painting shows under it.

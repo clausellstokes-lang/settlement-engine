@@ -38,7 +38,15 @@ pick-up file says.
 | SITE-GROUND 14 (builder) | `lane/site-ground-2026-12-08` | e324574a81 | `prompts/START-SITE-GROUND-14.txt` | `SITE-GROUND 14 BUILT <sha>` or `SITE-GROUND 14 STOP <unit>` |
 | LOOK CHECK 1 (reader) | `lane/dossier-look-check-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | a4d91908b3 | `prompts/START-LOOK-CHECK-1.txt` | `LOOK CHECK 1 READ <sha>` or `LOOK CHECK 1 STOP <question>` |
 
-The sessions' ids and what each seat has closed are added here as they come (E-2 and after).
+WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
+- SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
+  session_01FE9mEv7Av95Jk2aUc7pmPm; SITE-PAGE SIGNIN 12, session_01FE9mEu5KkzZq9LEAGPHw6k; SITE-GROUND 14,
+  session_01FE9mExMbt3BukTyUJxq8sQ; LOOK CHECK 1, session_01FE9mEwySNw64LnP9JECqQ9. Verify a session by its title
+  before relying on its id.
+- SITE-GROUND 14 `STOP U1`, RULED (E-2 points 2 to 4): on a page whose whole paper stands inside the window with no
+  room to shift, both pairs cannot be equal while the lines stand off the room's middle; THE BAND'S WORDS MOVE TO THE
+  MIDDLE, under a guarantee of eight points; the seat designs it measure-first and builds it. HIS TO STRIKE when its
+  pictures come.
 
 ## The owed work, carried line by line from T-68 point 5
 
