@@ -1,4 +1,4 @@
-# LOOK LEDGER 2 (the eighteenth chair; `git rev-parse HEAD` at seating: 74692b4e981a3d87a26bf3ef5f3789ca1199b1ef; seated 17:44 UTC 2026-12-11; this section written from 18:30 UTC)
+# LOOK LEDGER 2 (the eighteenth chair; `git rev-parse HEAD` at seating: 74692b4e981a3d87a26bf3ef5f3789ca1199b1ef; seated 17:44 UTC 2026-12-11; this section written from 18:30 UTC; CLOSED `LOOK LEDGER 2 BUILT 2f0355028`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-2.txt` on the record; the rulings E-34 (the
 pattern's ten conditions), E-35 and E-38 point 3 (the kit's "?", a unit after unit 2) read. CONFIRMED = run here.
 THE TOOL `signing-red-set.mjs` AT SEATING: 202 / 202, EQUAL (17:48 UTC). Both guards at the base, by name: Economics'
@@ -27,6 +27,78 @@ the module is absent). It imports no twin and no live tab. A guard that renders 
 | (c) every attribute | `attributesOf`, `carriedBy`, `attributeFaults` | a name in `data-*`, an id that is no constant, a style the live page lacks: each named; constants and carried values pass | the value test switched off: RED |
 | (d) the tracked reads | `trackReads`, `readFaults` | a field read and printed nowhere, a member's field, a field read and found absent; frozen parts followed; an array's length and methods are no fields | `readFaults` answering nothing: RED |
 eslint on both files: clean.
+
+## UNIT 1, COMMIT 2: ECONOMICS' GUARD ON THE MODULE (CONFIRMED, 5f874d440, RED as E-40 point 4 (i) orders), AND THE TWIN'S CURE (CONFIRMED, 6b3a25f9d)
+THE CHAIR'S RULINGS (E-40 point 4): (i) the twin's read is cured by this seat, the guard's commit landing red and the cure
+the commit after, one push; (ii) a guard whose whole table passes five minutes runs, in every run, every state on both
+fixture towns, its hand-built cases (Economics has none) and the FIRST THREE BIRTHS OF EACH SIZE, and its two-state arm on
+all sixty; THE WHOLE TABLE ON ALL SIXTY IS THE LONG RUN, the same arm, started by ONE COMMAND:
+`LOOK_PATTERN_LONG=1 npx vitest run tests/ui/economicsLedgerProves.test.jsx` (in no gate; owed again at the switch).
+WHAT THE GUARD NOW HOLDS, beside the characters' comparison and its PENDING list, both as built (no pending line changed,
+none added), in the same render: (b) every figure in the page's order, first paint and every fold open, with ONE NAMED
+LINE, the Shadow block's level printed once (the PENDING item "a level stated once", its figure only); every list of
+rows in the live tab's order, each row found in the live section of the same head after the row before it: THE ROLLS
+(Exports, Imports, Produced locally, Criminal supply chains), THE ACCOUNTS (Income sources, the food account), THE
+ENTRIES (the flows' cards, the custom chains); (c) every attribute on a players' page, less the twin's constants (its
+class names, section ids, roles, `type`, `open`, `scope`, `colspan`, `aria-pressed`, a colour handed by a `--lk-` name);
+(d) the tracked reads. Each distinct input of a town is rendered once and held for every state that hands it.
+| Run | Base f36124d90 | Commit 2 (5f874d440) | Cure (6b3a25f9d) |
+|---|---|---|---|
+| every-run arm, by name | (no arm) | (not run alone: the long run holds it) | 20 of 20, 6 min 31 s (19:51 to 19:58 UTC) |
+| LONG RUN, all sixty | (no arm) | RED, 19 of 20: exactly `f2-ledger-town-3`, its 20 pages, `read .economicState.customCategoryImports`; 17 min 52 s | GREEN, 20 of 20; 16 min 46 s |
+THE PLANTS (in the scratch worktree, on the twin, each restored; `EconomicsLedger.jsx` c45da9d1cdb9ed06 and
+`economicsView.js` e70699d8e81fbdfa equal before and after), run with `-t "fixture towns"`, so that the guard's old arm
+(a) on the fixture towns runs beside the new one:
+| Plant (the reader's name) | The old arms | The new arm |
+|---|---|---|
+| E2: every house name of the record in an attribute outside the five (`data-probe` on the page) | green | RED, (c): 38 rows, every players' page |
+| E3: the audience read from playerView alone | green | RED, (a) in the Reveal DM content state: 180 rows |
+| E4: a field the live tab does not read, read and printed nowhere (`economicState.lookPlantProbe`) | green | RED, (d) on every page |
+| E5: the food account's Production and Need figures trade places | green | RED, (b) figures: 40 rows |
+| E5b: the exports' order reversed | green | RED, (b) rows "Trade profile / exports": 20 rows |
+E1 (a house name printed) and E5c (the income rows reversed) are red by arms (a) and (c) as built, which this commit
+does not touch; E4b stays the security census's. A first try of E4 read `history`, which the live tab reads too, and
+stayed green, as it must. NO NEW ARM IS LEFT WITHOUT A PLANT.
+THE TWIN'S CURE (one line, `EconomicsLedger.jsx :: LedgerTrade`): the imports' roll is built only where the live tab
+builds it (`v.tradeStopped ? [] : ...`); the roll is drawn only where trade has not stopped, so no page moves.
+AFTER THE CURE: `tests/design/organicSamples.test.js` 6 of 6 (no sample page moved a byte); the tool `signing-red-set.mjs`
+202 / 202, EQUAL (20:00 UTC).
+
+## UNIT 1, COMMIT 3: RESOURCES' GUARD ON THE MODULE (CONFIRMED, d5104b50b, RED), AND THE TWIN'S CURE (CONFIRMED, 2f0355028)
+Its whole table runs under five minutes, so it RUNS WHOLE IN EVERY RUN (E-40 point 4 (ii)): every state on both fixture
+towns, the sixty births and the five hand-built cases (the old third state, "players under a reveal", is the table's
+"the veil reveals a hidden house"). Beside the characters' comparison, its counts and its PENDING list, as built: (b)
+every figure in order (no named line) and two lists of rows in the live order, THE ENTRIES (each card, gap and export)
+and THE ROLL ITEMS (each strength, ground and commodity), a row known by its words; (c) every attribute on a players'
+page, less the twin's constants (class names, its five section ids, roles, `type`, `open`, a colour by a `--lk-` name);
+(d) the tracked reads. The hand-built cases are held non-vacuous on the owner's page and on the players' link at rest.
+AT d5104b50b: RED, 10 of 11: the two famine cases ("a siege and a famine: a failed card" and "a famine without a siege"),
+each in its 20 pages: `read .resourceAnalysis.exploitation.fullyExploited[].exportValue`: the twin's card reads the
+value before it knows the card failed; a failed card prints no value, live or twin. THE CURE, one line,
+`ResourcesLedger.jsx :: LedgerCard` (`stage === 'failed' ? null : ...`), taken BY ANALOGY WITH E-40 point 4 (i) and
+SENT TO THE CHAIR TO VETO (the ruling named Economics' read only). AT 2f0355028: 11 of 11, 3 min 59 s.
+NOT RUN, OWED (my context line): Resources' plants of the reader's kinds (an attribute, the audience, a read, two
+figures, an order reversed) on the new arms; the RESUME PLAN's step 1.
+
+## CLOSE (20:05 UTC): `LOOK LEDGER 2 BUILT 2f0355028` (unit 1 whole but Resources' plants). Units 2, 3, 4 and E-38 point 3's unit NOT STARTED.
+GUARANTEES: (i) no live tab's file edited, nothing routed; (ii) the signing tool EQUAL at seating and after the
+Economics cure (Resources' cure moves no page: its pages are not minted yet); (iii) no choice read but from
+`DEVICE_CHOICES`, no default changed; (iv) every new arm of the module and of Economics' guard has a plant that reds it;
+Resources' are owed; (v) no red cured or added at the base but the two twin reads, each cured in the commit after.
+FOR THE OWNER: no visible line changed; no sample page moved. FOR THE OWNER'S SIGNING: nothing.
+
+RESUME PLAN (a successor starts here alone):
+1. `npm ci`. Run `tests/ui/lookPatternGuard.test.jsx` (12 of 12), the two guards by name (Economics 20 of 20 in about
+   6.5 min; Resources 11 of 11 in about 4) and `signing-red-set.mjs` (EQUAL, 202 / 202). Then RESOURCES' PLANTS, in a
+   scratch worktree on `ResourcesLedger.jsx` (each restored, its sha256 shown equal): a record word in a `data-` attribute
+   (c); the desk's audience from playerView alone (`economyDeskRead`'s props) (a) in Reveal DM content, if any word moves
+   there, else NAMED as a guarantee the twin cannot break that way; a read of an unread field (d); the exports reversed
+   and the strengths reversed (b) rows; write the table into this section.
+2. UNIT 2 (the stale sample towns, E-30 point 4 as E-34 point 6 corrects it, E-33 point 3, condition 7): as the start
+   file orders, measure first, one table to the chair.
+3. E-38 point 3, THE KIT'S "?": after unit 2 and before units 3 and 4.
+4. UNITS 3 and 4 as the start file orders.
+5. The module's sha for the families: 85e24b99e0 (new files only).
 
 # LOOK LEDGER 1 (the eighteenth chair; `git rev-parse HEAD` at seating: ae084c194ceef94f167611eaf6078805411f0eee; seated 16:10 UTC 2026-12-11; this section written from 16:41 UTC; CLOSED `LOOK LEDGER 1 BUILT 90905bb6f`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-1.txt` on the record. CONFIRMED = run here.
