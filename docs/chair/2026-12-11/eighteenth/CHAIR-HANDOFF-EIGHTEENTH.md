@@ -2105,3 +2105,23 @@ The pick-up file beside this one is kept current; this file is the record of rul
     sittings the rest's queue is the longer (sign-in's reader, Create's builder, the engine's, and the earlier chair's
     table of T-68), and its lanes are separate branches that can run abreast. The houses' branch is the look's longest
     chain and is not left without a writer.
+- **E-41 THE PATTERN'S GUARD IS PUSHED: THE MODULE'S COMMIT IS 85e24b99e0, AND EVERY FAMILY PICKS THAT ONE COMMIT
+  (written 18:42 UTC on 2026-12-11).**
+  - 1. LOOK LEDGER 2's word of 18:34 UTC, READ BY THE CHAIR BY NAME at 18:41. On `lane/dossier-look-f2-2026-12-05` the
+    commit 85e24b99e0c6aaabd7c55ce3463fb9020b91ea5d ADDS TWO FILES AND CHANGES NONE: `tests/ui/lookPatternGuard.js`
+    (328 lines: the table of states as code, the order of figures and of rows, every attribute, the tracked reads) and
+    `tests/ui/lookPatternGuard.test.jsx` (166 lines: its own proof, 12 of 12 by the seat's run, each arm shown red on
+    a plant of its own). The lane's tip is f36124d90f, its STATE.
+  - 2. HOW A FAMILY TAKES IT (E-34 point 4): fetch the look's lane by name and pick 85e24b99e0 ALONE onto the family's
+    branch. The pick's stat shows two files added and none changed; the module's own proof runs green there. A guard
+    that renders the table's states declares the module's stand-in for the backend's reader in its own file, one line,
+    as the module's head comment gives it. No line of the module is changed on a family's branch: what it lacks is a
+    STOP to the chair, cured on the look's lane and picked again whole.
+  - 3. WHO PICKS IT NOW. LOOK HOUSES 3, seated at 18:34 on its start file's fallback: unit 0 is the next thing it
+    starts after the unit it is in. The frame's next seat: step 2 of the frame's resume plan. LOOK LEDGER 2 itself
+    moves Resources' guard onto it now, and Economics' guard as E-40 point 4 rules.
+  - 4. THE WAY THE TABLE IS BUILT, accepted with its limit said: each state is built by the product's own code from a
+    saved town, with no network. The guard holds what the client shows a person who is not the owner. What a server
+    withholds is not read by it and is another lane's.
+  - 5. CREATE SEARCH CHECK 1 has closed `READ f294fc8a69` (its word of 18:34 UTC); its verdict and the rulings on it
+    are the next entry's. Three lanes run until then: LOOK LEDGER 2, LOOK HOUSES 3, SITE-PAGE SIGNIN 16.

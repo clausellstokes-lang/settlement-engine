@@ -354,8 +354,13 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   session_01FE9mEx2YfCj1mH3LMC1Yoe, on the houses' branch at 4e5a5edd0e (unit W, then Services; the module under
   Institutions' guard as soon as an entry names it); SITE-PAGE SIGNIN 16, session_01FE9mEv6YiMLUWdaojjfpYx, on the
   sign-in lane at d237a01441. ON THE RECORD, SEATING NO ONE: the start files of the sign-in lane's reader and of
-  ENGINE-CURE 16. Four lanes: LOOK LEDGER 2, LOOK HOUSES 3, CREATE SEARCH CHECK 1, SITE-PAGE SIGNIN 16. THE MODULE'S
-  COMMIT IS NOT YET PUSHED: it goes on the record the minute it is.
+  ENGINE-CURE 16. Four lanes: LOOK LEDGER 2, LOOK HOUSES 3, CREATE SEARCH CHECK 1, SITE-PAGE SIGNIN 16. The module's
+  commit is named in the next line.
+- THE PATTERN'S GUARD IS PUSHED (E-41): THE MODULE'S COMMIT IS 85e24b99e0 on `lane/dossier-look-f2-2026-12-05`, two
+  files added and none changed (`tests/ui/lookPatternGuard.js`, `tests/ui/lookPatternGuard.test.jsx`), read by the
+  chair by name. EVERY FAMILY PICKS THAT ONE COMMIT ALONE and changes no line of it; a later commit of the module is
+  picked the same way when an entry names it. It holds what the client shows a person who is not the owner; a server's
+  side is not read by it.
 
 ## The owed work, carried line by line from T-68 point 5
 
