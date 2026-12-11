@@ -139,3 +139,48 @@ The pick-up file beside this one is kept current; this file is the record of rul
     changes by (A) or (B).
   - 6. THE SEAT'S ORDER NOW: (A); the band's cure at a desk (E-2 point 3); (B)'s re-cast; one picture push (the desk's
     and the two phone panes); then its fourth and fifth units as its context carries.
+- **E-4 THE LOOK'S READER CLOSES: THE DOSSIER'S LOOK STILL MERGES, HOLDS ONE TWIN AND NO LIVE SWITCH, AND ITS SWEEP IS
+  READ AT ABOUT SIX UNITS OF ECONOMICS' SIZE; THE SEAT THAT TAKES ITS PICTURES FOR THE OWNER IS BRIEFED (written 13:28
+  UTC on 2026-12-11).**
+  - 1. THE RECORD'S THIRD PUSH landed at 13:20:33 UTC on 2026-12-11 (8b3d23d0fa to 0db466ec8c, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-3.
+  - 2. LOOK CHECK 1 `READ 40760d090d` (its word read at 13:25 UTC; 23 minutes after its seating). Its account is
+    `docs/chair/2026-12-11/eighteenth/look-check/READ.md` on `lane/dossier-look-check-2026-12-11`; no source or test
+    changed. ITS TABLE. Of the dossier's 22 tabs: 14 hold nothing of the look; 8 have a sample page (37 pages, 33 of
+    them the owner's page only); 1 has a twin component (Economics); none is switched live; no tab draws a table or a
+    drawing. THE SWITCH is unbuilt: it moves the twin's code out of its proving place, census and mirror rows, and two
+    records that are the owner's signings; before it come the merge of the join, the twin mirrored again, a security
+    reading and the owner's veto. THE RULINGS: 25 recorded in the lane's files, none live; two notes on the Timeline
+    of 2026-12-05 never built; two pairs that contradict each other. THE LANE'S HEALTH: 16 of its 17 own test files
+    green at its tip; the one red file's two reds stood at its base. IT MERGES with the fourth join: 2 files, 3 hunks,
+    each kept from both sides; one clash, both sides numbering plants 143 to 154; on the merged tree 12 of the lane's
+    files green and 5 red, each red being the live product having moved under the look's guards since the lane was
+    cut. The same files and hunks against the shared controls' lane and the ground's. NO FINDING of the kind the
+    common rules' point 7 names; players' pages in the look exist for Economics only. THE PICTURES were not taken (its
+    context line).
+  - 3. ITS READING OF THE SWEEP'S SIZE (a reading, marked so, and by its own word unverified beyond one tab). SIX
+    FAMILIES built together: the ledger (Economics, Resources); the houses (Institutions, Services, Power, Defense,
+    Magic, Outlook); the summary and the frame (Overview, Foundations, Plot Hooks, and the frame with its index tabs
+    on every tab at once); the people (People, Relationships); the annals and the notebook (History, Chronicle, DM
+    Notes, AI Notes); prose (Daily Life, Traditions; Rumors, War and Faith untouched). In all about six units of
+    Economics' size, near fifty to sixty builder hours of twin work at the pace Economics took, plus seven or eight
+    switches, the owner's look at each, and a security reading for each players' face. ITS ORDER: Economics' switch
+    first, because it prices every later switch; then the frame; then the houses, Institutions first; the people; the
+    rest. It differs from the seventeenth chair's opinion only in putting one proven switch before the hardest family.
+  - 4. WHAT IT FOUND MISSING (its Q8), for the chair that seats the sweep: the lane has never taken a join, so its
+    first builder's first commit is the merge; the look's own pieces (the section list, the voice) live on the sample
+    pages and their building as live components was never sized; three tabs have no row in the plan (Crisis, DM
+    Compass, Versions); the same cards print in the session view, Table View and the PDF; the list for the owner's
+    signing is long before any switch; the layout's laws are proven by browser tools, not by tests; the dossier's
+    chunk was never sized with a twin routed.
+  - 5. THE OWNER'S DECISIONS BEFORE A FAMILY IS BUILT (the reader's list; none is answered in the lane's files): for
+    all, the small labels' size (12.5 px at a desk and 12 on a phone, under the site's floor of 14 for working text),
+    the accents, the rating's measure, the head's order, sentence case, and his veto on the lane's word tables (some
+    forty lines); by family, a long tab's length, the row of sub-tabs on a phone, one name on the live card, the
+    labels of Food security, the Timeline's kind words.
+  - 6. ASKED OF THE CHAIR AND NOT YET RULED (the chair reads the account's Q3 and Q5 first): whether a box the join
+    added to two players' pages stands against the look's counter, which calls any rise a defect; whether the look's
+    twelve plants are numbered again at its join; whether unit 7's run addresses stay off live tabs.
+  - 7. NEXT ON THE LOOK. LOOK PICTURES 1 (`prompts/START-LOOK-PICTURES-1.txt`), the reader's successor on its branch:
+    every tab that has a sample, old beside new, for the owner. Then a builder on the look's lane whose first commit
+    is the merge of the join, once point 6 is ruled. No sweep is built before the owner has the pictures.

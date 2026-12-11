@@ -53,6 +53,11 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 - TWO OF THE GROUND'S OWN BROWSER CASES, RED AND UNRUN SINCE ITS CENTRING COMMIT, RULED (E-3 points 4 and 5): one
   cured by product (the centring acts only where the sheet is main's only child; the test's text untouched), one's
   presence check re-cast once after the band's cure, in the reader's table. FOR THE GROUND'S READER: that table.
+- LOOK CHECK 1 CLOSED `READ 40760d090d` (E-4): the look merges with the join; 14 tabs hold nothing, 8 a sample, 1 a
+  twin, none live; the sweep read at about six units of Economics' size and seven or eight switches; three questions
+  asked of the chair, not yet ruled (E-4 point 6). ITS SUCCESSOR, LOOK PICTURES 1, on the same branch from 40760d090d:
+  `prompts/START-LOOK-PICTURES-1.txt`, the look old beside new for the owner. THEN a builder on
+  `lane/dossier-look-f2-2026-12-05` whose first commit is the merge of the join.
 
 ## The owed work, carried line by line from T-68 point 5
 
