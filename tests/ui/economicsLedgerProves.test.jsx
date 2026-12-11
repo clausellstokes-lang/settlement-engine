@@ -31,8 +31,10 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { act } from 'react';
-import { beforeAll, describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
+// THE PATTERN'S GUARD (tests/ui/lookPatternGuard.js): its roads read their rows through this stub, never the network.
+vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -46,6 +48,7 @@ import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedge
 import { economicsViewOf, isTransit, shadowOf } from '../../src/components/organic/proving/economicsView.js';
 import { TRANSIT_KEYS, sentenceCase } from '../../src/design/organic/deviceChoices.js';
 import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
+import { pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults, carriedBy, attributeFaults, trackReads, readFaults } from './lookPatternGuard.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
@@ -278,23 +281,34 @@ async function mount(el, rec, voices) {
   return view;
 }
 
-/** Both pins and the L2 count for one town in one state. */
-async function wordsOf(T, state) {
-  const { project, props, voices } = STATES[state];
-  const rec = project(T);
+/** Both pins and the L2 count for one town in one state (the two-state arm). */
+const wordsOf = (T, state) => wordsOfPage({ record: STATES[state].project(T), props: STATES[state].props, voices: STATES[state].voices, players: state !== 'owner' });
+
+/** Both pins and the L2 count for one page; with `arms`, the pattern's arms beside them in the same render. */
+async function wordsOfPage(p, arms = false) {
   const out = {};
   for (const [side, El] of [['live', EconomicsTab], ['ledger', EconomicsLedger]]) {
-    const view = await mount(<El settlement={rec} narrativeNote={null} saveId={null} {...props} />, rec, voices);
+    const tracked = arms ? trackReads(p.record) : { record: p.record, fields: null };
+    const rec = tracked.record;
+    const view = await mount(<El settlement={rec} narrativeNote={null} saveId={null} {...p.props} />, rec, p.voices);
     const visible = chars(view.container, true);
     const factsSeen = side === 'live' ? liveFactsOf(view.container, true) : null;
+    const figVisible = arms ? figuresOf(view.container, true) : null;
     await openEverything(view.container);
     out[side] = { visible, all: chars(view.container, false), inked: side === 'live' ? terrainInked(view.container) : null,
       heads: side === 'live' ? liveHeadsOf(view.container) : null,
       marks: [...view.container.querySelectorAll('.lk-mark')].filter((m) => m.textContent === '*').length,
       facts: side === 'live' ? { visible: factsSeen, all: liveFactsOf(view.container, false) } : null,
       capitalised: side === 'ledger' ? view.container.querySelectorAll('.lk-roll .lk-ledger-cap').length : null };
+    if (arms) {
+      Object.assign(out[side], { fields: tracked.fields, figures: { visible: figVisible, all: figuresOf(view.container, false) } });
+      if (side === 'live') Object.assign(out.live, { carried: carriedBy(view.container), sections: liveSectionsOf(view.container) });
+      else Object.assign(out.ledger, { attrs: p.players ? attributeFaults(out.live.carried, view.container, TWIN_CONSTANT) : [],
+        order: rowListFaults(out.live.sections, view.container) });
+    }
     cleanup();
   }
+  const rec = p.record;
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
@@ -307,8 +321,105 @@ async function wordsOf(T, state) {
   // MIRROR ROWS 2: the rolls print their goods in the catalogue's case (no capitalising class inside a roll)
   if (out.ledger.capitalised > 0) faults.push(`case: ${out.ledger.capitalised} roll item(s) forced to title case`);
   const total = (m) => [...m.values()].reduce((a, b) => a + b, 0);
-  return { faults, inked: out.live.inked, size: { visible: total(out.ledger.visible), all: total(out.ledger.all) } };
+  const result = { faults, inked: out.live.inked, size: { visible: total(out.ledger.visible), all: total(out.ledger.all) } };
+  if (!arms) return result;
+  const order = [...['visible', 'all'].flatMap((pin) => figureOrderFaults(out.live.figures[pin], out.ledger.figures[pin], FIGURE_LINES, { pin, rec })
+    .map((f) => `${pin} ${f}`)), ...out.ledger.order];
+  return { ...result, order, attrs: out.ledger.attrs, reads: readFaults(out.live.fields, out.ledger.fields) };
 }
+
+// ── THE PATTERN'S ARMS (E-34; tests/ui/lookPatternGuard.js), beside (a) in the same render ─────────────────────────────
+/**
+ * (b) ORDER: every figure the page prints, in the page's order, first paint and every fold open, against the live page;
+ *     ONE NAMED LINE, below. And every list of rows the twin prints, in the live tab's order: in each of its sections,
+ *     THE ROLLS (Exports, Imports, Produced locally, the criminal supply chains), THE ACCOUNTS (Income sources, the food
+ *     account) and THE ENTRIES (the flows' cards, the custom chains), each row found by its name in the live tab's section
+ *     of the same head, the names standing in the live section in the twin's order.
+ * (c) EVERY ATTRIBUTE on a players' page, against the live page for the same town in the same state, less the twin's
+ *     own constants below.
+ * (d) THE TRACKED READS: the twin reads no field of the record that the live tab does not read in the same state.
+ * THE TABLE (E-40 point 4 (ii): Economics' whole table passes five minutes): every state on both fixture towns and on
+ * the first three births of each size, in every run; the whole corpus is the LONG RUN, the same arm over all ten births
+ * a size, started by `LOOK_PATTERN_LONG=1 npx vitest run tests/ui/economicsLedgerProves.test.jsx`, in no gate.
+ */
+const TABLE_BIRTHS = process.env.LOOK_PATTERN_LONG === '1' ? CORPUS_PER_SIZE : 3;
+const FIGURE_LINES = [{
+  what: 'the Shadow economy block\'s level, printed once: the figure over "Off-book" leaves (the PENDING list\'s "a level stated once")',
+  ruling: 'the chair\'s choice "a level stated once" (roadmap 6.4); the same line as the PENDING item, its figure only',
+  apply: (figures, { pin, rec }) => {
+    const sh = shadowOf(rec);
+    if (!sh || (pin === 'visible' && !(sh.bmc >= 15))) return figures;
+    const at = figures.lastIndexOf(String(sh.bmc));
+    return at < 0 ? figures : [...figures.slice(0, at), ...figures.slice(at + 1)];
+  },
+}];
+const TWIN_IDS = new Set(['economics-flows', 'economics-live-trade', 'economics-income', 'economics-trade', 'economics-food',
+  'dossier-stores-economy-food-stores', 'economics-shadow', 'economics-custom-chains']);
+const COLOUR = /^(#[0-9a-f]{3,8}|rgba?\([\d., ]+\))$/i;
+/** The twin's own constants: the kit's and the ledger's class names, its section ids, its roles, its colours by a name. */
+const TWIN_CONSTANT = (name, value) => (name === 'class' && value.split(/\s+/).every((c) => /^(lk|oc|sf)-[a-z0-9_-]+$/.test(c)))
+  || (name === 'id' && TWIN_IDS.has(value)) || (name === 'role' && ['img', 'tooltip'].includes(value))
+  || (name === 'type' && value === 'button') || (name === 'open' && value === '') || (name === 'scope' && ['col', 'row'].includes(value))
+  || (name === 'colspan' && /^\d$/.test(value)) || (name === 'aria-pressed' && ['true', 'false'].includes(value))
+  || (name === 'style' && /^--lk-[a-z-]+:\s*(\S+)$/.test(value) && COLOUR.test(/:\s*(\S+)$/.exec(value)[1]));
+const lower = (t) => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase();
+/** The live tab's sections: each head's words in the twin's case, and the words each element of the section sets
+ * itself (its own text, not its children's), in the page's order, every fold open. */
+const ownWords = (el) => lower([...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join(' ')).replace(/^[✓○↔✦*†▲▼]\s*/u, '');
+const liveSectionsOf = (c) => [...c.querySelectorAll('button[aria-expanded] > span:first-child')].map((t) => {
+  const root = t.parentElement?.parentElement?.parentElement;
+  return { head: sentenceCase(t.textContent), words: root ? [...root.querySelectorAll('*')].map(ownWords).filter(Boolean) : [] };
+});
+/** A row's name in the twin: its first words (a roll item's word before its tail, an account's or an entry's name). */
+const nameOf = (el) => { const w = el.ownerDocument.createTreeWalker(el, 4); for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) return lower(n.nodeValue); return ''; };
+/** The live element that sets a row's name: the name itself, or the name with its colon and figure ("Need: 30 lbs/day"),
+ * or a figure before it ("+ 340 imported"), as the live food account prints its rows. */
+const names = (w, n) => w === n || w.startsWith(`${n}:`) || w.endsWith(` ${n}`);
+function rowListFaults(liveSections, twin) {
+  const faults = [];
+  for (const d of twin.querySelectorAll('details')) {
+    const head = d.querySelector('summary h2')?.textContent;
+    const lists = [...d.querySelectorAll('.lk-roll')].map((r) => [lower(r.querySelector('.lk-roll__label')?.textContent), [...r.querySelectorAll('.lk-roll__item')]])
+      .concat([...d.querySelectorAll('.lk-account')].map((a) => [null, [...a.querySelectorAll('.lk-account__name')]]))
+      .concat([[null, [...d.querySelectorAll('.lk-entry__name')]]]);
+    if (!lists.some(([, rows]) => rows.length)) continue;
+    const live = liveSections.find((x) => head && (x.head === head || head.startsWith(x.head) || x.head.startsWith(head.replace(/ \(.*$/, ''))));
+    if (!live) { faults.push(`rows: the twin's section "${head}" has no live section`); continue; }
+    for (const [label, rows] of lists) {
+      // Each row in turn, found in the live section after the row before it (a roll's rows after the live roll's label).
+      let at = label ? live.words.indexOf(label) + 1 : 0;
+      for (const n of rows.map(nameOf).filter(Boolean)) {
+        const next = live.words.findIndex((w, i) => i >= at && names(w, n));
+        if (next < 0) { faults.push(...rowOrderFaults(`rows ${head} / ${label || 'entries'}`, ['(the live order)'], [n])); break; }
+        at = next + 1;
+      }
+    }
+  }
+  return faults;
+}
+
+describe.each(['fixture towns', ...CORPUS_SIZES])('THE PATTERN\'S ARMS over every state of the table: %s', (which) => {
+  const now = {};
+  const towns = which === 'fixture towns' ? FIXTURE_TOWNS.map((t) => [t.settType, t.seed])
+    : Array.from({ length: TABLE_BIRTHS }, (_, i) => [which, `f2-ledger-${which}-${i}`]);
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    for (const [settType, seed] of towns) {
+      const byInput = new Map();
+      for (const p of await pagesOf(born(settType, seed), { vi })) {
+        const key = inputOf(p);
+        if (!byInput.has(key)) byInput.set(key, await wordsOfPage(p, true));
+        now[`${seed} / ${p.state} / ${p.face}`] = byInput.get(key);
+      }
+    }
+  }, 3600000);
+  test('the words, the figures and rows in the live order, every attribute and every read, in every state', () => {
+    expect(Object.keys(now)).toHaveLength(towns.length * 20);
+    expect(Object.entries(now).flatMap(([at, r]) => [...r.faults, ...r.order, ...r.attrs, ...r.reads].map((f) => `${at}: ${f}`))).toEqual([]);
+  });
+});
 
 describe('(a) THE WORDS on the two fixture towns: visible on first paint and every fold open, equal to the live tab\'s less the PENDING list', () => {
   const now = {};
