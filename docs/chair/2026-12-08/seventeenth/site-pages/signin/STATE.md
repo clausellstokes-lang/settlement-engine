@@ -1650,3 +1650,63 @@ GATES BY NAME (26 files: the 19 tests that name AuthModal, `dialogExit`, `dialog
 `negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`, `phoneChromeFloor.census`,
 `publicChromeFloor.census`): 5 failed 362 passed, the base's own five; `authModalKeyGuard` (Enter, Space, Escape, the
 dim ground) green and unmoved. No golden, snapshot or stored figure moved. No word moved.
+
+### P3: THE PLAN'S STEP 3, THE THREE ADDRESSES OPEN THE POP-UP OVER THE LANDING
+
+THE CHANGE. `src/lib/routes.js`: one export, `SIGNIN_ADDRESS_MODE` (signin to sign in, register to create account,
+reset-password to forgot password); the route rows untouched (every address valid, its title kept). `src/AppViews.jsx`:
+the landing's row reads the three views in the table's own row shape (so the census still resolves a page for each); the
+three page rows and their three lazy imports go; one effect sends a MEMBER at any of the three to a safe `next` or
+/create (the pages' effect, moved; /reset-password by the owner's word). `src/App.jsx`, EXISTING LINES ONLY (App stands
+at exactly its 600-line ceiling, measured with the enforcer's own count: 600 before and after): the pop-up mounts when
+the view is one of the three and the reader is signed out, given `address`; its `isMobile` prop (unused since SIGNIN 10
+step 1) is no longer passed; the ground and the main's top room read the landing's for the three.
+`src/components/AuthModal.jsx`: given an `address`, it opens in that address's form, a sign-in made in it goes to the
+safe `next` read once as it opens (or /create), and closing it (Close, Escape, the dim ground) replaces the address with
+/home; at /signin it prints, while in sign in, the guarded `next`'s refusal line and, once, New password's success line
+(the same flag in memory the page read). `src/lib/signinAddress.js` (new, in the pop-up's lazy chunk): `signInNext` and
+`guardedNextRefusal`, the /signin page's own rule and line; the page keeps its copy for this one step, unchanged, because
+another lane's record cites `SignInPage.jsx:105` and the citation walker reds on any new past-the-end citation (the page
+goes in step 4, below). `src/config/pageBackgrounds.js`: the three rows leave `PAGE_BACKGROUNDS` (they were the default)
+and `VIEW_GROUNDS` (the mail pages keep the sign-in wash).
+
+| arm (`SIGNIN 12 step 3`, 14 tests) | base `e2a7c0b72` | built | plants (source, restored, sha256 equal) |
+|---|---|---|---|
+| at /signin, /register, /reset-password, 1440 x 900 and 390 x 844: a dialog over the landing's hero, its heading Welcome back / Create your account / Reset your password, that form's fields, the tab's title kept, the address kept | RED, 6 of 6 (no dialog) | green | mode not passed: RED 4 (register, reset at both widths) |
+| /signin?next=%2Ffounders: a password sign-in made in the pop-up ends and stays on /founders | RED | green | success road without `next`: RED |
+| /signin?next=%2Faccount: the refusal line naming Account first in the sheet | RED | green | |
+| /register: Close ends on /home with the landing; a reload does not reopen it. /reset-password: Escape ends on /home | RED, 2 | green | close without /home: RED 2 |
+| a member at /register?next=%2Faccount ends on /account; at /signin on /create (HOLDS, green before and after) | green | green | member effect removed: RED |
+| a member at /reset-password ends on /create, at /reset-password?next=%2Ffounders on /founders (the owner's word) | RED, 2 | green | member effect removed: RED (4 with the holds) |
+
+Built sha256: AuthModal.jsx `f9e7d2f25c471fed...`, AppViews.jsx `846806760201603b...`, each equal after its plants. The
+spec whole: 29 passed.
+A TEST TEXT EDITED (the reader's table):
+| test | before | after |
+|---|---|---|
+| `e2e/signin-one-container.spec.js`, SIGNIN 10 unit A, the `/signin` case | read the /signin PAGE's `main`: its three plain buttons full width | reads the pop-up at the /signin address (the form stands there now); the same three buttons, the same box checks |
+| `tests/store/campaignRuntimeRouteGate.test.js` | `auth/SignInPage.jsx` named as an ungated plain `lazy` route of AppViews (the presence control of the exclusion list) | `auth/SetNewPasswordPage.jsx`, the auth family's page that stays a route: the same guarantee (an auth page is ungated), on a page AppViews still declares |
+
+THE FIELD TABLE (`signin12/fieldTable-s3.json`, read by a scratch copy of the tool without its one way that clicks the
+/signin page's foot link "Create an account", which left with the page): the POP-UP's rows EQUAL to the base
+(`pages.modal`, its first tab lap, and `presses.modal`); what every way SENDS is equal; `signinLeads` EQUAL. The rows that
+differ are the page-shaped ones, which read `main#main-content`, now the landing: `pages.signin/register/reset-password`
+and their presses (RETIRED, as the plan's unit E foresaw); the ways' notes (the refused line now stands in the dialog, not
+in `main`); "Forgot password?" lands /signin (the form switches in place; the address does not follow, as the plan
+rules); and the mail pages' "Sign in"/"Back to sign in" presses land /signin as before but find no fields in `main` (they
+stand in the pop-up: P5 proves it). FOR THE CHAIR: no field, name, kind, order, autocomplete or request moved; the tool
+is page-shaped and its page rows retire. Not re-recorded.
+THE BOX CENSUS: not run for this step; its page states read `main` at the three addresses, which now hold the landing.
+The pop-up's drawing is unchanged except the two lines at /signin.
+THE PHONE CENSUS (LEFT RED, FOR THE OWNER'S SIGNING, nothing re-recorded): its failure block at the base held 2 lines of
+these rows (`/register floored 6 -> 7`, `/reset-password floored 6 -> 7`, the base's own drift); at step 3 it holds 9:
+`/signin` floored 7 -> 8, ruled 1 -> 4, bare 0 -> 19; `/register` floored 6 -> 8, ruled 1 -> 4, bare 0 -> 19;
+`/reset-password` the same as /register. No other row moved; the floor of live routes holds at 26 (green).
+FIRST PAINT (`npm run build`, `VERIFY_DIST=1 vendorPdfLazy`): RED AT THE BASE ALREADY (4 reds: raw, gzip, Brotli over
+budget; the engine chunk's size). Figures base beside step 3: raw 1,221,869 to 1,221,276; gzip 390,834 to 390,772;
+Brotli 327,575 to 327,502 (each fell). Nothing re-pinned.
+GATES BY NAME (62 files: every test naming AppViews, routeClosure, pageBackgrounds, the three pages, AuthModal or
+resolveViewBackground, with `routes`, `phoneBarOrder.walker`, `sizeBaseline`, `doorSites.walker` and the walkers): 9
+failed 714 passed: the base's own five, plus `sourceCitationIntegrity.walker` (its 26 past-the-end citations equal to the
+base's, line for line) and `dossierProseManifest` 3 (red at the base, read on a base worktree). Lint of the changed files:
+clean. No golden, snapshot or stored figure moved.

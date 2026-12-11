@@ -473,6 +473,14 @@ export function redirectForView(view, search = '') {
 }
 
 /**
+ * THE THREE SIGN-IN ADDRESSES (SITE-PAGE SIGNIN 12, step 3; the owner's pick of 2026-12-09: the pop-up is the one
+ * container for signing in, creating an account and asking for a reset). Each address stays valid, keeps its title, and
+ * opens the pop-up over the landing in the form named here (AuthPanel's modes).
+ * @type {Readonly<Record<string, 'signin'|'signup'|'reset'>>}
+ */
+export const SIGNIN_ADDRESS_MODE = Object.freeze({ signin: 'signin', register: 'signup', 'reset-password': 'reset' });
+
+/**
  * True if `path` is a safe internal destination for a post-auth redirect
  * (the `?next=` param). Blocks protocol-relative (//evil.com) and absolute
  * (http://…) URLs so the redirect can't be used as an open redirect.

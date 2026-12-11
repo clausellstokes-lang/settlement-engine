@@ -29,7 +29,7 @@ import { useStore } from './store/index.js';
 import { initOutbox } from './store/campaignSliceShared.js';
 import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
-import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW } from './lib/routes.js';
+import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
   GOLD, GOLD_BG, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, swatch, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
@@ -523,7 +523,7 @@ export default function App() {
   // visitor on their way to the landing page.
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    const bg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement });
+    const bg = resolveViewBackground({ view: SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement });
     const ID = 'page-bg-preload';
     let link = document.getElementById(ID);
     if (!routeSettled || !paintsPageBackground(bg) || !bg.href) { link?.remove(); return; }
@@ -602,7 +602,7 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view, wizardMode, settlement: hasSettlement });
+  const pageBg = resolveViewBackground({ view: SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement });
 
   return (
     <>
@@ -749,7 +749,7 @@ export default function App() {
             landing pulls its dark hero up under the transparent header instead. */}
         <main id="main-content" ref={mainRef} tabIndex={-1} className="app-route-main" style={{
           flex: 1, outline: 'none',
-          paddingTop: view === 'home' ? `${isMobile ? SP.md : SP.lg}px` : `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
+          paddingTop: (view === 'home' || SIGNIN_ADDRESS_MODE[view]) ? `${isMobile ? SP.md : SP.lg}px` : `calc(${ARROW_HANG} + ${isMobile ? SP.md : SP.lg}px)`,
           paddingRight: `${isMobile ? SP.md : SP.xxl}px`,
           // ⭐ THE PHONE'S LAST ELEMENT IS REACHABLE (the owner, 2026-09-19: "note how the
           // See Cartographer and the button for instant generate settlements are cut off
@@ -883,11 +883,11 @@ export default function App() {
           signup/unlock PricingMomentCard can fire setAuthModalOpen for an already-
           signed-in user. Rather than surface a stale account card that duplicates
           the AccountMenu's actions, an already-authed open is a no-op. */}
-      {authModalOpen && authTier === 'anon' && (
+      {(authModalOpen || SIGNIN_ADDRESS_MODE[view]) && authTier === 'anon' && (
         <Suspense fallback={null}>
           <AuthModal
             onClose={() => setAuthModalOpen(false)}
-            isMobile={isMobile}
+            address={SIGNIN_ADDRESS_MODE[view] ? view : null}
           />
         </Suspense>
       )}

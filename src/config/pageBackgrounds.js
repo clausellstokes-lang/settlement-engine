@@ -104,9 +104,6 @@ export const PAGE_BACKGROUNDS = Object.freeze({
   account:            'account',
   admin:              'account',
   'dossier-success':  'create',
-  signin:             'create',
-  register:           'create',
-  'reset-password':   'create',
   'verify-email':     'create',
 });
 
@@ -192,9 +189,8 @@ export const VIEW_GROUNDS = Object.freeze({
   terms: Object.freeze({ wash: 'terms', width: 'reading' }),
   refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
   privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
-  signin: Object.freeze({ wash: 'signin', width: 'reading' }),
-  register: Object.freeze({ wash: 'signin', width: 'reading' }),
-  'reset-password': Object.freeze({ wash: 'signin', width: 'reading' }),
+  // /signin, /register and /reset-password left this list with SITE-PAGE SIGNIN 12, step 3: they draw the landing under
+  // the sign-in pop-up, and App resolves their ground as the landing's (`home`). The mail pages keep the sign-in wash.
   'set-new-password': Object.freeze({ wash: 'signin', width: 'reading' }),
   'verify-email': Object.freeze({ wash: 'signin', width: 'reading' }),
   'confirm-email': Object.freeze({ wash: 'signin', width: 'reading' }),

@@ -1,0 +1,2475 @@
+{
+ "meta": {
+  "dist": "/tmp/claude-0/s/516039708888/scratchpad/w3/configured",
+  "width": 1440
+ },
+ "pages": {
+  "signin": {
+   "path": "/signin",
+   "controls": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forge your first settlement",
+     "text": "Forge your first settlement",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Sign in",
+     "text": "Sign in",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Follow the road",
+     "text": "Follow the road",
+     "href": "#forge",
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forge this exact town",
+     "text": "Forge this exact town",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Narrate",
+     "text": "Narrate",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Credit pricing",
+     "text": "Credit pricing",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Visit Cnocby",
+     "text": "Visit Cnocby",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Visit Mossgate",
+     "text": "Visit Mossgate",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Visit Black Crag",
+     "text": "Visit Black Crag",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forge your first settlement",
+     "text": "Forge your first settlement",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Full pricing",
+     "text": "Full pricing",
+     "href": null,
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forge your first settlement"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign in"
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": "Follow the road"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forge this exact town"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Narrate"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Credit pricing"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Visit Cnocby"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Visit Mossgate"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Visit Black Crag"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forge your first settlement"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Full pricing"
+    }
+   ]
+  },
+  "register": {
+   "path": "/register",
+   "controls": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forge your first settlement",
+     "text": "Forge your first settlement",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Sign in",
+     "text": "Sign in",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Follow the road",
+     "text": "Follow the road",
+     "href": "#forge",
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forge this exact town",
+     "text": "Forge this exact town",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Narrate",
+     "text": "Narrate",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Credit pricing",
+     "text": "Credit pricing",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Visit Cnocby",
+     "text": "Visit Cnocby",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Visit Mossgate",
+     "text": "Visit Mossgate",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Visit Black Crag",
+     "text": "Visit Black Crag",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forge your first settlement",
+     "text": "Forge your first settlement",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Full pricing",
+     "text": "Full pricing",
+     "href": null,
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forge your first settlement"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign in"
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": "Follow the road"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forge this exact town"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Narrate"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Credit pricing"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Visit Cnocby"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Visit Mossgate"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Visit Black Crag"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forge your first settlement"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Full pricing"
+    }
+   ]
+  },
+  "reset-password": {
+   "path": "/reset-password",
+   "controls": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forge your first settlement",
+     "text": "Forge your first settlement",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Sign in",
+     "text": "Sign in",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Follow the road",
+     "text": "Follow the road",
+     "href": "#forge",
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forge this exact town",
+     "text": "Forge this exact town",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Narrate",
+     "text": "Narrate",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Credit pricing",
+     "text": "Credit pricing",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Visit Cnocby",
+     "text": "Visit Cnocby",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Visit Mossgate",
+     "text": "Visit Mossgate",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Visit Black Crag",
+     "text": "Visit Black Crag",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forge your first settlement",
+     "text": "Forge your first settlement",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Full pricing",
+     "text": "Full pricing",
+     "href": null,
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forge your first settlement"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign in"
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": "Follow the road"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forge this exact town"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Narrate"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Credit pricing"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Visit Cnocby"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Visit Mossgate"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Visit Black Crag"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forge your first settlement"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Full pricing"
+    }
+   ]
+  },
+  "set-new-password": {
+   "path": "/set-new-password",
+   "controls": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "SettlementForge home",
+     "text": "SettlementForge",
+     "href": "/create",
+     "disabled": null
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Back to sign in",
+     "text": "Back to sign in",
+     "href": "/signin",
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": "SettlementForge home"
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": "Back to sign in"
+    }
+   ]
+  },
+  "verify-email": {
+   "path": "/verify-email",
+   "controls": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "SettlementForge home",
+     "text": "SettlementForge",
+     "href": "/create",
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Go to sign in",
+     "text": "Go to sign in",
+     "href": null,
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": "SettlementForge home"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Go to sign in"
+    }
+   ]
+  },
+  "confirm-email": {
+   "path": "/confirm-email",
+   "controls": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "SettlementForge home",
+     "text": "SettlementForge",
+     "href": "/create",
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Go to sign in",
+     "text": "Go to sign in",
+     "href": null,
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": "SettlementForge home"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Go to sign in"
+    }
+   ]
+  },
+  "modal": {
+   "path": "/create",
+   "controls": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Close",
+     "text": "",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Sign In",
+     "text": "Sign In",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Create Account",
+     "text": "Create Account",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Email address",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Password",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Show password",
+     "text": "◎",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "checkbox",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Remember me on this device",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Sign in",
+     "text": "Sign in",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forgot password?",
+     "text": "Forgot password?",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Continue with Discord",
+     "text": "Continue with Discord",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Continue with Google",
+     "text": "Continue with Google",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Email me a sign-in link",
+     "text": "Email me a sign-in link",
+     "href": null,
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Close"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign In"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Create Account"
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "Email address",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": "Password",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Show password"
+    },
+    {
+     "tag": "input",
+     "type": "checkbox",
+     "name": "Remember me on this device",
+     "focus": {
+      "outline": "solid 3px rgb(0, 0, 0)",
+      "outlineOffset": "0px",
+      "border": "0px none rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign in"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forgot password?"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Discord"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Google"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Email me a sign-in link"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Close"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign In"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Create Account"
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "Email address",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": "Password",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Show password"
+    },
+    {
+     "tag": "input",
+     "type": "checkbox",
+     "name": "Remember me on this device",
+     "focus": {
+      "outline": "solid 3px rgb(0, 0, 0)",
+      "outlineOffset": "0px",
+      "border": "0px none rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign in"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forgot password?"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Discord"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Google"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Email me a sign-in link"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Close"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign In"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Create Account"
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "Email address",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": "Password",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Show password"
+    },
+    {
+     "tag": "input",
+     "type": "checkbox",
+     "name": "Remember me on this device",
+     "focus": {
+      "outline": "solid 3px rgb(0, 0, 0)",
+      "outlineOffset": "0px",
+      "border": "0px none rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign in"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forgot password?"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Discord"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Google"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Email me a sign-in link"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Close"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign In"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Create Account"
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "Email address",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": "Password",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    }
+   ]
+  }
+ },
+ "signinWays": {
+  "password": {
+   "sent": [
+    {
+     "method": "POST",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/token",
+     "query": [
+      "grant_type"
+     ],
+     "bodyKeys": [
+      "email",
+      "gotrue_meta_security",
+      "password"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "role": "status",
+     "live": null,
+     "text": "Draft"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Raw"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Narrated"
+    }
+   ],
+   "landed": "/signin"
+  },
+  "password-enter-key": {
+   "sent": [
+    {
+     "method": "POST",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/token",
+     "query": [
+      "grant_type"
+     ],
+     "bodyKeys": [
+      "email",
+      "gotrue_meta_security",
+      "password"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "role": "status",
+     "live": null,
+     "text": "Draft"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Raw"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Narrated"
+    }
+   ],
+   "landed": "/signin"
+  },
+  "email-link": {
+   "sent": [
+    {
+     "method": "POST",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/otp",
+     "query": [
+      "redirect_to"
+     ],
+     "bodyKeys": [
+      "code_challenge",
+      "code_challenge_method",
+      "create_user",
+      "data",
+      "email",
+      "gotrue_meta_security"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "role": "status",
+     "live": null,
+     "text": "Draft"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Raw"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Narrated"
+    }
+   ],
+   "landed": "/signin"
+  },
+  "email-link-no-email": {
+   "sent": [],
+   "notes": [
+    {
+     "role": "status",
+     "live": null,
+     "text": "Draft"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Raw"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Narrated"
+    }
+   ],
+   "landed": "/signin"
+  },
+  "discord": {
+   "sent": [
+    {
+     "method": "GET",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/authorize",
+     "query": [
+      "provider",
+      "redirect_to"
+     ],
+     "bodyKeys": null
+    }
+   ],
+   "notes": null,
+   "landed": "/auth/v1/authorize?provider=discord&redirect_to=http%3A%2F%2Flocalhost%3A4191"
+  },
+  "google": {
+   "sent": [
+    {
+     "method": "GET",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/authorize",
+     "query": [
+      "provider",
+      "redirect_to"
+     ],
+     "bodyKeys": null
+    }
+   ],
+   "notes": null,
+   "landed": "/auth/v1/authorize?provider=google&redirect_to=http%3A%2F%2Flocalhost%3A4191"
+  },
+  "forgot-password": {
+   "sent": [],
+   "notes": [
+    {
+     "role": "status",
+     "live": null,
+     "text": "Draft"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Raw"
+    },
+    {
+     "role": "status",
+     "live": null,
+     "text": "Narrated"
+    }
+   ],
+   "landed": "/signin"
+  }
+ },
+ "signinLeads": {
+  "/signin": "/signin",
+  "/signin?next=%2Faccount": "/signin"
+ },
+ "presses": {
+  "signin": [
+   {
+    "label": "Forge your first settlement",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Forge your first settlement",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Sign in",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Sign in",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Follow the road",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Follow the road",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Forge this exact town",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Forge this exact town",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Narrate",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Narrate",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Credit pricing",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Credit pricing",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Visit Cnocby",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Visit Cnocby",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Visit Mossgate",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Visit Mossgate",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Visit Black Crag",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Visit Black Crag",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Forge your first settlement",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Forge your first settlement",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Full pricing",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Full pricing",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   }
+  ],
+  "register": [
+   {
+    "label": "Forge your first settlement",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Forge your first settlement",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Sign in",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Sign in",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Follow the road",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Follow the road",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Forge this exact town",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Forge this exact town",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Narrate",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Narrate",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Credit pricing",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Credit pricing",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Visit Cnocby",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Visit Cnocby",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Visit Mossgate",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Visit Mossgate",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Visit Black Crag",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Visit Black Crag",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Forge your first settlement",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Forge your first settlement",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Full pricing",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Full pricing",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   }
+  ],
+  "reset-password": [
+   {
+    "label": "Forge your first settlement",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Forge your first settlement",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Sign in",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Sign in",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Follow the road",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Follow the road",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Forge this exact town",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Forge this exact town",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Narrate",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Narrate",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Credit pricing",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Credit pricing",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Visit Cnocby",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Visit Cnocby",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Visit Mossgate",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Visit Mossgate",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Visit Black Crag",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Visit Black Crag",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Forge your first settlement",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Forge your first settlement",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Full pricing",
+    "fault": "locator.click: Timeout 8000ms exceeded."
+   },
+   {
+    "label": "Full pricing",
+    "sent": [],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": []
+   }
+  ],
+  "set-new-password": [
+   {
+    "label": "SettlementForge home",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Back to sign in",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/rest/v1/rpc/list_gallery_dossiers",
+      "query": [],
+      "bodyKeys": [
+       "exclude_curated",
+       "filters",
+       "page_number",
+       "page_size",
+       "search_query",
+       "sort_key"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   }
+  ],
+  "verify-email": [
+   {
+    "label": "SettlementForge home",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Go to sign in",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/rest/v1/rpc/list_gallery_dossiers",
+      "query": [],
+      "bodyKeys": [
+       "exclude_curated",
+       "filters",
+       "page_number",
+       "page_size",
+       "search_query",
+       "sort_key"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   }
+  ],
+  "confirm-email": [
+   {
+    "label": "SettlementForge home",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Go to sign in",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/rest/v1/rpc/list_gallery_dossiers",
+      "query": [],
+      "bodyKeys": [
+       "exclude_curated",
+       "filters",
+       "page_number",
+       "page_size",
+       "search_query",
+       "sort_key"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "status",
+      "live": null,
+      "text": "Draft"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Raw"
+     },
+     {
+      "role": "status",
+      "live": null,
+      "text": "Narrated"
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": []
+   }
+  ],
+  "modal": [
+   {
+    "label": "Close",
+    "sent": [],
+    "notes": null,
+    "landed": "/create",
+    "fieldsAfter": null
+   },
+   {
+    "label": "Sign In",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Create Account",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "password"
+    ]
+   },
+   {
+    "label": "Show password",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "text",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Sign in",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/token",
+      "query": [
+       "grant_type"
+      ],
+      "bodyKeys": [
+       "email",
+       "gotrue_meta_security",
+       "password"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "alert",
+      "live": "assertive",
+      "text": "That email or password did not work."
+     }
+    ],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Forgot password?",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email"
+    ]
+   },
+   {
+    "label": "Continue with Discord",
+    "sent": [
+     {
+      "method": "GET",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/authorize",
+      "query": [
+       "provider",
+       "redirect_to"
+      ],
+      "bodyKeys": null
+     }
+    ],
+    "notes": null,
+    "landed": "mock.supabase.co/auth/v1/authorize",
+    "fieldsAfter": null
+   },
+   {
+    "label": "Continue with Google",
+    "sent": [
+     {
+      "method": "GET",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/authorize",
+      "query": [
+       "provider",
+       "redirect_to"
+      ],
+      "bodyKeys": null
+     }
+    ],
+    "notes": null,
+    "landed": "mock.supabase.co/auth/v1/authorize",
+    "fieldsAfter": null
+   },
+   {
+    "label": "Email me a sign-in link",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/otp",
+      "query": [
+       "redirect_to"
+      ],
+      "bodyKeys": [
+       "code_challenge",
+       "code_challenge_method",
+       "create_user",
+       "data",
+       "email",
+       "gotrue_meta_security"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "alert",
+      "live": "assertive",
+      "text": "That email or password did not work."
+     }
+    ],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   }
+  ]
+ }
+}

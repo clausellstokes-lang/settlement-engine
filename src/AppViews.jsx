@@ -21,7 +21,9 @@
  * lazy here — the shell's Suspense shows the brief Loading fallback before the hero.
  * Its proof card lazy-loads from inside HomeLanding.
  */
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
+import { navigatePath } from './hooks/useRoute.js';
+import { SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { IconsContext } from './components/primitives/IconsContext.js';
 import { MUTED, sans } from './components/theme.js';
 import HouseDevice from './components/brand/HouseDevice.jsx';
@@ -83,9 +85,6 @@ const SingleDossierSuccessPage = lazy(() => import('./components/SingleDossierSu
 // sign-up confirmation landing. Both are standalone status pages (they read
 // auth/recovery state, not AuthPanel), lazy like the rest of this table so they
 // stay off the first-paint graph.
-const SignInPage        = lazy(() => import('./components/auth/SignInPage.jsx'));
-const RegisterPage      = lazy(() => import('./components/auth/RegisterPage.jsx'));
-const ResetPasswordPage = lazy(() => import('./components/auth/ResetPasswordPage.jsx'));
 const SetNewPasswordPage = lazy(() => import('./components/auth/SetNewPasswordPage.jsx'));
 const VerifyEmailPage   = lazy(() => import('./components/auth/VerifyEmailPage.jsx'));
 const ConfirmEmailPage  = lazy(() => import('./components/auth/ConfirmEmailPage.jsx'));
@@ -130,6 +129,12 @@ export function Loading() {
 export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, isElevated, authLoading, params }) {
   const { missedPath, dismiss } = useMissedPath();
   const isSupport = useStore(s => isSupportRole(s.auth?.role));
+  // A MEMBER AT A SIGN-IN ADDRESS GOES ON (SITE-PAGE SIGNIN 12, step 3; the three pages' own effect, moved here with
+  // them; /reset-password by the owner's word): to a safe `next`, or /create (navigatePath refuses an unsafe one).
+  useEffect(() => {
+    if (authLoading || authTier === 'anon' || !SIGNIN_ADDRESS_MODE[view]) return;
+    navigatePath(new URLSearchParams(window.location.search).get('next') || '/create', { replace: true });
+  }, [view, authTier, authLoading]);
   return (
     <>
       {/* ⛔ THE FRONT DOOR SAYS WHEN IT HAD NO SUCH PAGE (REVIEW-P F11, ODQ §934.24(c)).
@@ -159,7 +164,10 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
       {/* Home is the Welcome landing. A bare root visit ('/') canonicalizes here
           for logged-out visitors (the front-door effect in App); members are sent
           to /create instead. The page adapts its CTAs by auth state. */}
-      {view === 'home'        && <HomeLanding isMobile={isMobile} signedIn={authTier !== 'anon'} isPremium={authTier === 'premium' || isElevated} onNavigate={setView} onSignIn={() => setAuthModalOpen(true)} />}
+      {/* THE THREE SIGN-IN ADDRESSES DRAW THE LANDING (SITE-PAGE SIGNIN 12, step 3): App opens the sign-in pop-up over it
+          in the address's form (lib/routes.js SIGNIN_ADDRESS_MODE). Written in the table's own row shape, so every one of
+          the three still resolves a page. */}
+      {(view === 'home' || view === 'signin' || view === 'register' || view === 'reset-password') && <HomeLanding isMobile={isMobile} signedIn={authTier !== 'anon'} isPremium={authTier === 'premium' || isElevated} onNavigate={setView} onSignIn={() => setAuthModalOpen(true)} />}
       {view === 'settlements' && <SettlementsPanel onNavigate={setView} routeId={params.id} />}
       {/* The Realm hub. WorldMap is the Realm body; `map` still renders it for the
           one frame before the redirect effect upgrades the URL to /realm, so
@@ -225,9 +233,6 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
           onGenerateAnother={() => setView('generate')}
         />
       )}
-      {view === 'signin'           && <SignInPage />}
-      {view === 'register'         && <RegisterPage />}
-      {view === 'reset-password'   && <ResetPasswordPage />}
       {view === 'set-new-password' && <SetNewPasswordPage />}
       {view === 'verify-email'     && <VerifyEmailPage />}
       {view === 'confirm-email'    && <ConfirmEmailPage />}

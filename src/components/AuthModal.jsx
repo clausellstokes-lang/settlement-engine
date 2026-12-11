@@ -13,14 +13,17 @@
  * grammar, as those pages do.
  * This file is now just modal chrome.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { GOLD, INK, INK_DEEP, BORDER, CARD, serif_, SP, FS } from './theme.js';
 import { t } from '../copy/index.js';
 import IconButton from './primitives/IconButton.jsx';
 import AuthPanel from './auth/AuthPanel.jsx';
-import { SheetRefusal } from './auth/sheetControls.jsx';
-import { routeLabelForView } from '../lib/routes.js';
+import { SheetRefusal, SheetAlert } from './auth/sheetControls.jsx';
+import { passwordSetNoticePending, clearPasswordSetNotice } from './auth/passwordSetNotice.js';
+import { guardedNextRefusal, signInNext } from '../lib/signinAddress.js';
+import { navigate, navigatePath } from '../hooks/useRoute.js';
+import { routeLabelForView, SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
 import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
 // The panel stands on the site grammar's sheet (SITE-PAGE SIGNIN 7): the grammar's rules and the sign-in family's own,
 // both under `.sg`, arriving with this lazy chunk (never with the landing's first paint).
@@ -40,8 +43,23 @@ const HEADING = Object.freeze({
 // SITE-PAGE SIGNIN 11, step 2 (the measure's plan): the pop-up takes its state (`initialMode`), its success (`onAuthed`,
 // `onClose` when none) and a notice (`notice`, a refusal: a guarded page sent the visitor), so an address can open it
 // in place of a page. Every opener that passes none of them gets the pop-up as before.
-export default function AuthModal({ onClose, initialMode = 'signin', onAuthed = onClose, notice = null }) {
+// SITE-PAGE SIGNIN 12, step 3: `address` names the sign-in address that opened it ('signin', 'register',
+// 'reset-password'; none from a button). Opened by an address it shows that address's form; a sign-in made in it goes to
+// the address's safe `next`, or /create (read once, as it opens); closing it (Close, Escape, the dim ground) replaces the
+// address with the landing's own, /home. At the sign-in address it also carries the two lines the /signin page printed
+// above its form, while it shows sign in: the refusal of a guarded `next` and, once, New password's line that the
+// password is set (passwordSetNotice.js, held in memory alone).
+export default function AuthModal({ onClose: close, initialMode: asked = 'signin', onAuthed: authed, notice = null, address = null }) {
+  const addressMode = (address && SIGNIN_ADDRESS_MODE[address]) || null;
+  const initialMode = addressMode || asked;
+  const [next] = useState(signInNext);
+  const onClose = addressMode ? () => { close?.(); navigate('home', { replace: true, scroll: false }); } : close;
+  const onAuthed = authed || (addressMode ? () => navigatePath(next, { replace: true }) : onClose);
   const [mode, setMode] = useState(initialMode);
+  const atSignIn = address === 'signin';
+  const [passwordSet] = useState(() => atSignIn && passwordSetNoticePending());
+  useEffect(() => { if (atSignIn) clearPasswordSetNotice(); }, [atSignIn]);
+  const refusal = notice || (atSignIn && mode === 'signin' ? guardedNextRefusal() : null);
   // Real focus management (trap Tab, dismiss on Escape, restore focus) —
   // replaces the hand-rolled backdrop role=button/onKeyDown idiom, whose
   // Enter/Space-closes handler bubbled up from the form and silently dismissed
@@ -106,7 +124,8 @@ export default function AuthModal({ onClose, initialMode = 'signin', onAuthed = 
               dialog's own (signinSheet.css zeroes the page padding the root would carry). This body, the band above
               and the dialog's box are the dialog's frame and stay as they are. */}
           <div className="sg sg-signin-modal">
-            <SheetRefusal refusal={notice} />
+            {passwordSet && mode === 'signin' && <SheetAlert type="success">{t('auth.setNew.signInNotice')}</SheetAlert>}
+            <SheetRefusal refusal={refusal} />
             <AuthPanel initialMode={initialMode} onAuthed={onAuthed} onModeShown={setMode} sheet />
           </div>
         </div>

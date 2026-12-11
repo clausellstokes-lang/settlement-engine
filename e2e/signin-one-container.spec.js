@@ -86,8 +86,10 @@ for (const [W, H] of WIDTHS) {
           scope = page.getByRole('dialog');
           await expect(scope).toBeVisible();
         } else {
+          // Since SIGNIN 12 step 3 the address opens the pop-up over the landing: the form stands in the dialog there.
           await page.goto('/signin');
-          scope = page.locator('main');
+          scope = page.getByRole('dialog');
+          await expect(scope).toBeVisible();
         }
         const google = scope.getByRole('button', { name: /Continue with Google/ });
         await expect(google).toBeVisible();
@@ -296,4 +298,116 @@ test.describe('SIGNIN 10 step 1: on a short desk window (1440 x 600) every contr
     const r = await reachable(page);
     expect(r.seen, `reachable ${r.seen} of ${r.total}`).toBe(r.total);
   });
+});
+
+// ── STEP 3 (SIGNIN 12, P3; the measure's plan step 3 with the chair's rulings): THE THREE ADDRESSES OPEN THE POP-UP OVER
+// THE LANDING. At /signin, /register and /reset-password a visitor sees the landing (its hero) and over it the pop-up in
+// sign in, create account and forgot password, under the heading of that state; the tab keeps the address's title. A
+// password sign-in made in the pop-up follows a safe `next`; closing it returns to the landing's own address, /home; the
+// refusal line of a guarded `next` prints in it; a member at any of the three goes to `next` or /create. Red before step
+// 3: a page, no dialog. Plants (source, restored by sha256): the mode not passed (every address opens on sign in); the
+// success road without `next` (lands /create): each red.
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const USER_ID = '00000000-0000-4000-8000-000000000000';
+const TOKEN = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: USER_ID, email: EMAIL, exp: 4102444800, role: 'authenticated' })}.c2ln`;
+const USER = { id: USER_ID, aud: 'authenticated', role: 'authenticated', email: EMAIL, email_confirmed_at: '2026-12-01T12:00:00Z',
+  app_metadata: { provider: 'email' }, user_metadata: {}, created_at: '2026-12-01T12:00:00Z' };
+const SESSION = { access_token: TOKEN, token_type: 'bearer', expires_in: 3600, expires_at: 4102444800, refresh_token: 'made-up', user: USER };
+
+/** The service from fixed data that ANSWERS a sign-in with a made-up session (no account; nothing leaves the machine). */
+async function wireSession(page, member = false) {
+  await page.route('https://mock.supabase.co/**', async (r) => {
+    const req = r.request(); const u = new URL(req.url());
+    if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
+    if (u.pathname === '/auth/v1/token') return r.fulfill(json(SESSION));
+    if (u.pathname === '/auth/v1/user') return member ? r.fulfill(json(USER)) : r.fulfill(json({ message: 'no session' }, 401));
+    if (u.pathname === '/auth/v1/logout') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
+    if (u.pathname.startsWith('/rest/v1/profiles')) return r.fulfill(json(u.searchParams.get('select') ? [] : {}));
+    return r.fulfill(json(req.method() === 'GET' ? [] : {}));
+  });
+  if (member) await page.addInitScript((s) => { try { localStorage.setItem('sb-mock-auth-token', s); } catch { /* none */ } }, JSON.stringify(SESSION));
+}
+
+const ADDRESS = [
+  { path: '/signin', heading: 'Welcome back', title: /^Sign in/, form: async (d) => { await expect(d.locator('input[type=password]')).toHaveCount(1); await expect(d.getByRole('button', { name: 'Forgot password?', exact: true })).toBeVisible(); } },
+  { path: '/register', heading: 'Create your account', title: /^Create your account/, form: async (d) => { await expect(d.locator('input[type=password]')).toHaveCount(2); await expect(d.getByRole('button', { name: 'Create account', exact: true })).toBeVisible(); } },
+  { path: '/reset-password', heading: 'Reset your password', title: /^Reset your password/, form: async (d) => { await expect(d.locator('input[type=password]')).toHaveCount(0); await expect(d.getByRole('button', { name: 'Continue', exact: true })).toBeVisible(); } },
+];
+
+test.describe('SIGNIN 12 step 3: the three addresses open the pop-up over the landing', () => {
+  for (const [W, H] of WIDTHS) {
+    for (const a of ADDRESS) {
+      test(`${a.path} at ${W}: the landing, and over it the pop-up in its form under its heading`, async ({ page }) => {
+        await page.setViewportSize({ width: W, height: H }); await wireSession(page);
+        await page.goto(a.path);
+        const d = page.getByRole('dialog');
+        await expect(d, 'a dialog stands at the address').toBeVisible();
+        await expect(page.locator('main #sf-hero-title'), 'the landing stands under it').toHaveCount(1);
+        const heading = d.locator('#auth-modal-title');
+        await expect(heading).toHaveText(a.heading);
+        await a.form(d);
+        await expect(page).toHaveTitle(a.title);
+        expect(new URL(page.url()).pathname, 'the address stays').toBe(a.path);
+      });
+    }
+  }
+
+  test('/signin?next=%2Ffounders: a password sign-in made in the pop-up ends on /founders', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/signin?next=%2Ffounders');
+    const d = page.getByRole('dialog');
+    await expect(d).toBeVisible();
+    await d.locator('input[type=email]').fill(EMAIL);
+    await d.locator('input[type=password]').fill('not-a-password');
+    await d.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await expect(d).toHaveCount(0, { timeout: 8000 });
+    await expect.poll(() => new URL(page.url()).pathname, { timeout: 8000 }).toBe('/founders');
+    await page.waitForTimeout(800);
+    expect(new URL(page.url()).pathname, 'and stays there').toBe('/founders');
+  });
+
+  test('/signin?next=%2Faccount: the refusal line of the guarded page prints in the pop-up, above the form', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/signin?next=%2Faccount');
+    const d = page.getByRole('dialog');
+    await expect(d).toBeVisible();
+    await expect(d.getByText(/Account/).first()).toBeVisible();
+    const lines = await d.locator('.sg-signin-modal').evaluate((el) => el.firstElementChild && el.firstElementChild.textContent);
+    expect(lines, 'the refusal line, first in the sheet').toMatch(/sign in/i);
+    expect(lines).toMatch(/Account/);
+  });
+
+  test('/register: closing the pop-up returns to the landing at /home; Back does not reopen it', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/create');
+    await page.goto('/register');
+    const d = page.getByRole('dialog');
+    await expect(d).toBeVisible();
+    await d.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(d).toHaveCount(0);
+    expect(new URL(page.url()).pathname).toBe('/home');
+    await expect(page.locator('main #sf-hero-title')).toHaveCount(1);
+    await page.reload();
+    await expect(page.locator('main #sf-hero-title')).toHaveCount(1);
+    await expect(page.getByRole('dialog'), 'a reload does not reopen it').toHaveCount(0);
+  });
+
+  test('/reset-password: Escape closes it to /home as well', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/reset-password');
+    const d = page.getByRole('dialog');
+    await expect(d).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(d).toHaveCount(0);
+    expect(new URL(page.url()).pathname).toBe('/home');
+  });
+
+  for (const [open, end] of [['/register?next=%2Faccount', '/account'], ['/signin', '/create'], ['/reset-password', '/create'], ['/reset-password?next=%2Ffounders', '/founders']]) {
+    test(`a member at ${open} ends on ${end} (no pop-up)`, async ({ page }) => {
+      await wireSession(page, true);
+      await page.goto(open);
+      await expect.poll(() => new URL(page.url()).pathname, { timeout: 10000 }).toBe(end);
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+    });
+  }
 });
