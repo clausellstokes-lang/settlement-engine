@@ -202,6 +202,41 @@ five minutes: three births a size in every run, all sixty the long run, the two-
 THE VEIL: no town of the 26 carried a power marked hidden, so the hidden kind is hand-built (row 6); the criminal power the
 live tab prints on a players' page by its printed name's chip (AR-4) is the live tab's own design. No finding sent.
 
+## FOR THE OWNER (LOOK HOUSES 5; old beside new, nothing live changes)
+- Services' pages, as the pictures show them (unit 2 (d) above, in a person's words). And: on the bill a category's heading
+  carries no mark that it folds (today an arrow at the bar's right); named, not built.
+
+## FOR THE OWNER'S SIGNING (LOOK HOUSES 5)
+Nothing new. The prose-numerics baseline named in unit P's STOP would be his if the chair rules that a twin of Power adds rows.
+
+## FOR THE JOINER (LOOK HOUSES 5)
+- The kit's five commits are picked whole on this branch (K1, the verb, the tabs, K3, K4): at the merge the kit's files
+  equal the look's lane's own.
+- Rows this seat appended: none to a census. `tests/design/organicSamples.test.js`: four look ids (Services' pages) in this
+  lane's block.
+
+## WHAT STANDS FOR A SUCCESSOR (LOOK HOUSES 5)
+- Unit 0 BUILT: the kit's five picks (a4b6c898f with the guard's constant; K3 and K4 in c1c77fe8d's push); unit 2 (c)
+  BUILT (c1c77fe8d); unit 2 (d) BUILT, looked at (4c852cf57).
+- Unit P: STEP 0 BUILT AND SENT (ebb523a0f; the measure above). THE CHAIR'S RULING NOT YET ON THE RECORD (read at
+  bb8bbfa2f, 23:52 UTC). The guard and the twin NOT STARTED: nothing of the twin is written.
+- Scratch of this seat (not pushed): a probe of the live Power tab through the module's table (the measure's numbers); the
+  pictures' page and its serving root. Each easily rewritten from the sections above.
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch this branch by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202).
+2. Read the chair's record from E-63 on, and every entry newer than 23:52 UTC that names the houses, Power, the kit or the
+   prose-numerics baseline: THE RULING OF POWER'S MEASURE (row 7's forms; row 9's STOP) binds the build.
+3. If the chair orders the fold's marker on the bill (unit 2 (d)'s finding), it is a unit before Power: the bill's sheet
+   draws the marker as `organicEconomicsLedger.css` does, a plant that reds it, Services' guard and the pages minted again.
+4. POWER'S GUARD, RED, born on the module (the start file of LOOK HOUSES 5, THEN THE BUILD): every state of the table on both
+   fixture towns, the hand-built cases of the measure's row (6) (a hidden power; a governing modifier; an unrecorded seat; a
+   leaderless power; a share not known; a direction withheld by a high quarrel; a ladder; a vacant seat), the first three
+   births of each size (`LOOK_PATTERN_LONG=1` for all sixty), the two-state arm on all sixty; the arms of Services' guard
+   with Power's lists (the seat's powers, the roster, the web's kinds and ties, the ladder's rungs) and the plants the start
+   file names. Then the twin green with its view, its sheet and its census rows (measure row 4).
+5. Each run of a guard about 15 minutes; push from a clean tree.
+
 # LOOK HOUSES 4 (the eighteenth chair; `git rev-parse HEAD` at seating: cc62572c315c0fc03decedce894377a47e7af65b, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 20:05 UTC, 2026-12-11; the record at f045cb3f41)
 
 The units, in the start file's order: A, the run holds no text of its own (E-48 point 10 (c)); 1, Services' twin from the
