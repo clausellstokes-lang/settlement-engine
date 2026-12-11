@@ -1320,3 +1320,15 @@ RED: `servedReadCost` (below). `typecheck:domain:strict` (1113, the ceiling); es
 `tests/security/servedReadCost.pglite.test.js`, 1 of 4 (a read of a record that hides nothing reads its hidden names at
 most once): red alone at 5d7fe53dc, the same at 92cf5f281; GREEN alone at 96cfbecfb (4 of 4). It comes in with 384ec364e.
 This cure does not move its count. Not cured by this seat (the chair rules whose it is).
+
+## THE FIFTH RED: CURED (7b8c02809; by the chair's ruling E-53 point 7; written 2026-12-11 21:20 UTC)
+THE GUARANTEE (L, as before): A SERVED READ'S WORK IS THE ROWS IT SERVES; A RECORD THAT HIDES NOTHING PAYS FOR NO MASK; ITS
+NAMES ARE READ ONCE PER ROW. THE CAUSE, CONFIRMED BY MEASURE before anything was built (a scratch test, deleted): the gallery
+read computed its served record twice per read (the overrides' helper and the names' helper each called twice); fenced,
+once each, the answer byte equal on a record that hides nothing and on one that hides a power. BUILT: 217 (11)
+`get_gallery_dossier`, its served record fenced (`offset 0`); the pin is not moved and no case is changed.
+ARM: `tests/security/servedReadCost.pglite.test.js`, red alone at 5d7fe53dc (1 of 4), green at 7b8c02809 (4 of 4). PLANT the
+fence out: red; 217 restored, sha256 374f785ba44369949badb51b1092bbd0793f06582e50e1ed7c17e4c40551fa91 before and after.
+GREEN BY NAME at 7b8c02809 (one run): the list of unit 2 with `servedReadCost`, 305 of 305.
+THE HASH RUN (base 5d7fe53dc against 7b8c02809, both chains, both record sets): RUNNING at this push; its figures and the
+md5 table follow in the close.
