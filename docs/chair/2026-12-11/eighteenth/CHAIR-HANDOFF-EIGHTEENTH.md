@@ -2342,3 +2342,38 @@ The pick-up file beside this one is kept current; this file is the record of rul
 
   - 4. THE COUNT, four, unchanged: LOOK LEDGER 2, LOOK HOUSES 3, SITE-PAGE SIGNIN 16, ENGINE-CURE 16. No word from any
     of them since E-43.
+
+- **E-45 THE SIGN-IN LANE'S SECOND COMMIT OF E-32 POINT 3 IS ACCEPTED; E-43 POINT 1 (b) IS NARROWED BY THE CHAIR
+  BEFORE ANY SEAT REPORTED ON IT: THE TWIN DOES WHAT THE LIVE TAB DOES ON A LONG NAME, AND NO MORE IS ASKED (written
+  19:18 UTC on 2026-12-11).**
+
+  - 1. SITE-PAGE SIGNIN 16, THE SECOND COMMIT (its word of 19:15 UTC; the tip 6245e194b1 read by name at 19:18; its
+    source lines read by me). The two openers that promise an account and stand behind the shut purchases now ask for
+    create account, each at its call site: the purchase page's sign-up (one line of `src/AppViews.jsx`) and the
+    dossier ladder's "Create a free account" (`src/components/BuyThisDossier.jsx`; where the ladder is handed the
+    shared opener, that call is kept and create account is asked after it; where it is handed none it travels to the
+    create-account address where it travelled to the sign-in address). ARMED AT THE COMPONENT ONLY, as E-32 point 3
+    ruled: three arms, red at its base and green at its tip, a plant for each; no shut feature was opened. By its
+    gates the reds are the base's own, with the phone census and the citation walker's rows equal to the base's.
+    ACCEPTED. E-32 point 3 is built whole. OWED, AND NOT THIS LANE'S: a browser arm for these two openers when
+    purchases open (the pick-up's list for the joiner, item 13). Its next unit: the walker's recorded output leaves
+    the tree (E-32 point 5).
+
+  - 2. E-43 POINT 1 (b) IS NARROWED IN ONE THING. It ruled that nothing passes the line's edge "whatever a name's
+    length" and asked for a hand-built case of a name that is ONE WORD longer than a row. That asks more of the twin
+    than the live tab gives. Read by me in the live link's file (`src/components/primitives/EntityLink.jsx`) after I
+    wrote it: a linked name is a button; a button longer than its line wraps between its words, and nothing in it
+    breaks a single word, so a single word longer than a row would pass the edge on the live tab too (read from the
+    file, NOT MEASURED). The owner's standing word is no hardening he did not ask for. THE GUARANTEE AS IT NOW STANDS:
+    ON A NAME LONGER THAN ITS ROW THE TWIN DOES WHAT THE LIVE TAB DOES, AND NO WORSE. A name of several words wraps
+    between its words inside itself and nothing of it passes the line's edge, at 390 and at 1440: that is what unit
+    W's cure took away, and it is given back, with its hand-built case and its measure on both sides. THE ONE-WORD
+    CASE is measured on both sides and said with its figures; the twin is held to the live tab's behaviour there and
+    to nothing beyond it. If LOOK HOUSES 3 has already cured the one-word case in its twin's sheet, the cure stands,
+    and its STATE says that it is more than was asked.
+
+    - (a) FOR THE CHAIR: I ruled the wider guarantee from the twin's sheet alone and read the live part's file ten
+      minutes later, while checking a brief. E-38 point 6 already says a ruling on what a live part draws is made on
+      the part's file, read. The same holds for a ruling on what a twin must do where the live part sets the measure.
+
+  - 3. THE COUNT, four, unchanged: LOOK LEDGER 2, LOOK HOUSES 3, SITE-PAGE SIGNIN 16, ENGINE-CURE 16.

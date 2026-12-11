@@ -398,6 +398,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   at LOOK LEDGER 2's close, then the look's own lane's next builder; on the rest, SITE-PAGE CREATE Q, then SERVER-VEIL
   16, then SIGNIN CHECK 1; a pictures seat takes the first lane of either side that frees with no builder of that side
   ready.
+- THE SIGN-IN LANE'S E-32 POINT 3 IS BUILT WHOLE, AND ONE RULING NARROWED (E-45). SITE-PAGE SIGNIN 16's second commit
+  (6245e194b1, read by name at 19:18 UTC on 2026-12-11): the two openers behind the shut purchases ask for create
+  account, armed at the component only; a browser arm is owed when purchases open (the joiner's list, item 13). E-43
+  POINT 1 (b) NARROWED: on a name longer than its row the houses' twin does what the live tab does and no worse (a
+  name of several words wraps inside itself; a single word longer than a row is measured on both sides and held to the
+  live tab's behaviour, no more).
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -479,6 +485,10 @@ pass by eye too.
    at a desk, off the right edge on a phone. Named, not cured: the kit's "?" is cured for every twin (E-38 point 3
    with E-39 point 4), and the live tab is to be replaced. If a tree is ever to be released with a live tab whose "?"
    stands at the right end of its row, the live part is cured first, on the owner's word.
+13. WHEN PURCHASES OPEN (E-45 point 1): two openers that promise an account stand behind the shut purchases, the
+   purchase page's sign-up and the dossier ladder's "Create a free account". They ask for create account and are armed
+   at the component only (`tests/components/signinPromisesAccount.test.jsx` on the sign-in lane). The seat that opens
+   purchases owes each a browser arm; the sign-in lane's STATE says where.
 
 ## The owner: what is with him now
 
