@@ -220,6 +220,15 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   Institutions' insides, then section (f). LOOK HOUSES 2 SEATED at 16:31:20 UTC on 2026-12-11,
   session_01FE9mEtsrScxqvn9vxjzFRp, from aeee942f9f: the label on a phone, then Services' twin. ACTIVE NOW, FOUR:
   SIGNIN 15, LOOK FACE CHECK 1, LOOK LEDGER 1, LOOK HOUSES 2.
+- THE SECURITY READER'S FIRST WORDS (E-27). Its table of states: nine states in which a person who is not the owner
+  meets a tab; the twins' guards run one of them whole and two in part, and six not at all; the reader ran eight
+  itself on the fixture towns and the twins printed nothing the live page lacks, but for ONE FINDING, confirmed by the
+  chair in the code: on Institutions' twin an entry of the town's fabric takes a contact line that the live tab does
+  not print there, in a state no generated town has; nothing a players' page withholds is shown by it. RULED: LOOK
+  HOUSES 2 cures it in a commit of its own before Services' build, red first with a hand-built town. THE PATTERN'S
+  FIRST TWO CONDITIONS, binding on every twin from E-27: (P1) a twin hands each part exactly what its live tab hands
+  the same part, field by field; (P2) the guard carries a hand-built case for every kind of entry the live tab treats
+  differently and the test towns do not hold. The rest come with the reader's close.
 
 ## The owed work, carried line by line from T-68 point 5
 

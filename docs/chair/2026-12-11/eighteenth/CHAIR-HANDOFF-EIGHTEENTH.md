@@ -1277,3 +1277,41 @@ The pick-up file beside this one is kept current; this file is the record of rul
     idle with nothing unpushed), with `prompts/START-LOOK-HOUSES-2.txt` whole in its seating message.
   - 7. THE SEATS' ESTIMATES AGAINST THE HARNESS, two more closes: the houses' seat 285,000 against 404,788; the Create
     seat 210,000 against 314,846. Both at about seven tenths, as E-24 point 10 read.
+- **E-27 THE SECURITY READER'S TABLE OF STATES AND ITS FIRST FINDING; THE CURE RULED; TWO CONDITIONS OF THE PATTERN
+  HANDED DOWN (written 16:39 UTC on 2026-12-11).**
+  - 1. LOOK FACE CHECK 1's TABLE OF STATES (its word of 16:31 UTC, read at 16:38 UTC). It reads at ee5e103f67 and ran
+    both guards again by name, 13 of 13 each. The three faces on which a person who is not the owner meets a tab (a
+    players' link, a campaign's page, the Gallery) mount the same host read-only, so the twin's audience is the
+    players' on each. NINE STATES: at rest and stamped; at rest and unstamped; a hidden house revealed; a class of
+    hidden things revealed; a house's description hidden; a share with no mark; every person revealed to one member;
+    the Gallery's face that shows the owner's content; the narrated copy in the record's place. THE TWINS' GUARDS RUN
+    THE FIRST WHOLE, the second in one arm, and Institutions' guard the third on the fixture towns only: SIX STATES NO
+    GUARD RUNS. The reader ran every state but the last on both fixture towns with every fold open (no test town
+    carries a narrated copy): the twin printed no word and no figure the live page lacks, in the live page's order,
+    but for point 2. One step the host takes on a players' face before the tab reads the record (it follows the roles'
+    titles) is applied by no guard. Its corpus run and its plants come next; the pattern's conditions come whole with
+    its close.
+  - 2. ITS FINDING ON INSTITUTIONS' TWIN, read by the chair in the code and CONFIRMED: an entry of the town's fabric
+    takes the contact line a house takes, where the live tab hands a fabric card no contact and prints none. It shows
+    only in a town where a person's card names a fabric row as its house; no generated town has one (an older save
+    can) and no fixture or corpus town, so no guard can see it. NOTHING A PLAYERS' PAGE WITHHOLDS IS SHOWN BY IT: the
+    person and the tie are on the players' copy and the live People tab prints the tie there. It is a twin that does
+    not mirror its live tab, in one state. THE CAUSE: the twin hands its card the whole entry, and the entry carries a
+    contact for a fabric row as for any house; the live tab hands the fabric card four named things and no more.
+  - 3. RULED, THE CURE, for LOOK HOUSES 2 on the houses' branch, a commit of its own after its unit 0 and BEFORE
+    Services' build: RED FIRST, an arm in Institutions' guard with a hand-built town in which a person's card names a
+    fabric row as its house: on both audiences the twin's words for that entry equal the live tab's; then the cure,
+    the smallest (a fabric entry takes no contact); a plant; the four pages minted again only if a byte of them moves.
+    The seat reads this entry when it fetches the record before its next unit; no message is sent, because a message
+    reaches a seat only when its turn ends.
+  - 4. THE FIRST TWO CONDITIONS OF THE PATTERN, handed down now and binding from this entry on every twin not yet
+    committed (Resources' on the look's lane, Services' on the houses' branch) and on every later one. (P1) A TWIN
+    HANDS EACH PART EXACTLY WHAT ITS LIVE TAB HANDS THE SAME PART, FIELD BY FIELD: never a whole entry or record from
+    which the part could print more than the live part is given. The twin's STATE lists, for each part, what the live
+    tab hands it and what the twin hands it, side by side. (P2) THE GUARD CARRIES A HAND-BUILT CASE FOR EVERY KIND OF
+    ENTRY THE LIVE TAB TREATS DIFFERENTLY and of which the fixture towns and the corpus hold none: for that kind the
+    twin's words equal the live tab's on both audiences. The reader's close brings the rest, among them which of the
+    nine states a twin's guard must run.
+  - 5. E-21 point 9 PAID FOR ITSELF IN 26 MINUTES: the reader was cut from the houses' branch so that it would read
+    the twin where a page hides most, and its first finding is on that twin. The pattern's own first twin, Economics',
+    has no row of its kind so far.
