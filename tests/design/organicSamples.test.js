@@ -35,6 +35,9 @@ const LOOK_IDS = [
   'look-f2-economics-city', 'look-f2-economics-thorp', 'look-f2-economics-players-city', 'look-f2-economics-players-thorp',
   'look-f3-economics-city', 'look-f3-economics-thorp', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp',
   'look-f3-people-city', 'look-f3-people-thorp', 'look-f3-institutions-city', 'look-f3-institutions-thorp',
+  // LOOK FRAME 2 (lane/dossier-look-frame-2026-12-11), B1: the owner's rail
+  'look-frame-rail-under-city', 'look-frame-rail-foot-city', 'look-frame-rail-shut-city', 'look-frame-rail-shut-name-city',
+  'look-frame-rail-foot-thorp', 'look-frame-rail-draft-city',
 ];
 const DIR = resolve(process.cwd(), 'docs', 'samples', 'organic-craft');
 const ORGANIC_CSS = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organic.css'), 'utf-8');

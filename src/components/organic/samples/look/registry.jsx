@@ -126,4 +126,42 @@ export const LOOK_SAMPLES = Object.freeze([
   ...both((t) => f3(`look-f3-overview-${t}`, `F3 · Overview with the section list, the owner's page: ${TOWN[t]}`, 'overview', t, 'owner')),
   ...both((t) => f3(`look-f3-people-${t}`, `F3 · People, the list of its groups, the owner's page: ${TOWN[t]}`, 'npcs', t, 'owner')),
   ...both((t) => f3(`look-f3-institutions-${t}`, `F3 · Institutions, the list of its category runs, the owner's page: ${TOWN[t]}`, 'institutions', t, 'owner')),
+  // LOOK FRAME 2 (lane/dossier-look-frame-2026-12-11), B1: the owner's rail on the owner's saved dossier (E-48 points 6, 7);
+  // the function and its imports close this file.
+  rail('look-frame-rail-under-city', 'B1 · the owner\'s rail, open, the actions under the list: the city', 'city', 'under', false),
+  rail('look-frame-rail-foot-city', 'B1 · the owner\'s rail, open, the actions at its foot: the city', 'city', 'foot', false),
+  rail('look-frame-rail-shut-city', 'B1 · the owner\'s rail, shut, the slip with "Jump to": the city', 'city', 'foot', 'jump'),
+  rail('look-frame-rail-shut-name-city', 'B1 · the owner\'s rail, shut, the slip with the section in view: the city', 'city', 'foot', 'name'),
+  rail('look-frame-rail-foot-thorp', 'B1 · the owner\'s rail, open, the actions at its foot: the thorp', 'thorp', 'foot', false),
+  rail('look-frame-rail-draft-city', 'B1 · the rail on the wizard\'s draft, open, the actions at its foot: the city', 'city', 'foot', false, 'draft'),
 ]);
+
+// ── LOOK FRAME 2 (lane/dossier-look-frame-2026-12-11): the frame's sample pages, B1, the owner's rail. One tab's page
+// (Institutions, as the F3 pages render it) under the frame, the owner's saved dossier, its bar's facts read from the
+// town's frozen record as the live header row reads them. Declarations hoist, so the entries above may name them. ──
+import { RailPage, RailNote, DRAFT_ACTIONS } from './LookRail.jsx';
+import { TIER_LABELS } from '../../../new/design';
+import { formatCount } from '../../../../domain/formatNumber.js';
+import { displayLabel } from '../../../../domain/display/humanizeEngineTokens.js';
+import { threatDisplay, isCalmThreat } from '../../../map/settlementThreat.js';
+
+/** The bar's facts as DossierHeaderRow.jsx prints them (the owner's face), or as the wizard's toolbar does (the draft). */
+function barOf(townId, face) {
+  const r = TOWNS[townId].record;
+  if (face === 'draft') return { name: r.name, particulars: [r.tier, `Pop. ${formatCount(r.population)}`], draft: true };
+  const t = r.config?.monsterThreat;
+  const stress = Array.isArray(r.stress) ? r.stress[0] : r.stress;
+  return { name: r.name, particulars: [TIER_LABELS[r.tier] || r.tier, `${formatCount(r.population)} pop.`, ...(r.config?.tradeRouteAccess ? [displayLabel('tradeRouteAccess', r.config.tradeRouteAccess)] : [])],
+    threat: t && !isCalmThreat(t) ? (threatDisplay(t)?.label || t) : null, stress: stress?.label || null };
+}
+function rail(id, title, townId, placement, shut, face = 'owner') {
+  const t = F3_TABS.institutions;
+  const column = () => t.column(townId, 'owner');
+  const extra = face === 'draft' ? { actions: DRAFT_ACTIONS } : {};
+  return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
+    stylesheet: Object.freeze([...sheets(t.sheets), ...(column().includes('data-look-voice') ? [`${DIR}/look-voice.css`] : []), `${DIR}/look-f3.css`, `${DIR}/look-rail.css`]),
+    render: () => <RailPage townId={townId} title={`B1 rail ${townId} ${placement} ${shut || 'open'} ${face}`} tab="institutions" group={t.group} columnHtml={column()}
+      record={barOf(townId, face)} placement={placement} shut={shut} {...extra} />,
+    note: () => <RailNote townId={townId} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels.institutions} columnHtml={column()}
+      placement={placement} shut={shut} face={face} /> });
+}

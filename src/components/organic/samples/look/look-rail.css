@@ -1,0 +1,94 @@
+/* look-rail.css: B1, THE OWNER'S RAIL (LOOK FRAME 2, a sample, 2026-12-11, E-48 points 6 and 7). New selectors only, every one
+   under .lk-rail-page or .lk-rail; taken after look-f3.css, whose list, row and band it composes. No new colour: the rail's
+   ground is the sheet's, its rules the page's hairline, the places in the list's inks, the verbs in the kit's verb drawing
+   (the main one in the names' ink, its rule solid; the rest in the body ink). No icon, stripe, pill, rounded corner or
+   shadow. Nothing here is stored or routed. */
+
+.lk-rail-page { --lk-rail-pad: 0.75rem; }
+.lk-rail { display: none; }
+
+/* THE BAR ON THE OWNER'S FACE: the seal, the name (the rename), the particulars, the clerk's words; the way back first. */
+.lk-rail-bar__seal { display: inline-flex; flex: none; line-height: 0; }
+.lk-rail-bar__rename { cursor: text; }
+.lk-rail-bar__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-bar-quiet); }
+.lk-rail-bar__facts > span:first-child::after { content: ' ·'; }
+.lk-rail-bar__tier { font-weight: 700; }
+.lk-rail-bar .lk-word { color: var(--lk-bar-gold); }
+
+/* THE VERBS: the kit's verb; the main one in the stronger tone, the rest in the body ink. */
+.lk-rail__act .lk-verb { color: var(--_ink-body); font-weight: 600; white-space: normal; }
+.lk-rail__act--main .lk-verb { color: var(--_ink); font-weight: 800; }
+.lk-rail__act--main .lk-verb__text { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.lk-rail__act .lk-verb--launch { color: var(--lk-launch-ink); }
+
+/* NARROWER THAN 60rem: THE DOCKED ROW. "Jump to" at its left as the F3 pages draw it; the actions at its right. */
+.lk-rail-row { gap: 0.75rem; }
+.lk-rail-row--bare { justify-content: flex-end; }
+.lk-rail-row__acts { display: flex; flex: none; align-items: center; gap: 0.5rem; }
+.lk-rail-row__acts .lk-verb { white-space: nowrap; }
+.lk-rail-row__more { position: relative; }
+.lk-rail-row__more > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem;
+  border: 1px solid var(--_hairline); color: var(--_ink); font-family: var(--_sans); font-size: var(--lk-t3); line-height: 1;
+}
+.lk-rail-row__more > summary::-webkit-details-marker { display: none; }
+.lk-rail-row__menu {
+  position: absolute; right: 0; top: 3rem; z-index: 3; display: flex; flex-direction: column; min-width: 13rem; padding: 0.3rem 0.9rem;
+  background-color: var(--_ground); border: 1px solid var(--_hairline);
+}
+
+/* A DESK: ONE RAIL ON THE LEFT, pinned under the site's header, moving as one. */
+@media (min-width: 60rem) {
+  .lk-rail-page .lk-rail-row { display: none; }
+  .lk-rail {
+    display: flex; flex-direction: column; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-site-header); z-index: 2;
+    max-height: calc(100vh - var(--lk-site-header)); box-sizing: border-box; padding: 0 0.5rem 0 var(--lk-f3-gutter); background-color: var(--_ground);
+  }
+  /* The head line, which never moves: "Jump to" (or, shut in the second form, the section in view) and the control. */
+  .lk-rail__fold { flex: none; }
+  .lk-rail__head { list-style: none; cursor: pointer; display: flex; flex: none; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--_hairline); }
+  .lk-rail__jump { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+  .lk-rail__now { display: none; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lk-rail__head::-webkit-details-marker { display: none; }
+  .lk-rail__fold[open] .lk-rail__show, .lk-rail__fold:not([open]) .lk-rail__hide { display: none; }
+  .lk-rail__toggle {
+    margin: 0 0 0 auto; display: inline-flex; align-items: center; min-height: 2.75rem;
+    font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+    text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
+  }
+  /* The body: the list (the F3 list, no longer pinned by itself: the rail is), one hairline, the actions. */
+  .lk-rail__body { display: flex; flex-direction: column; min-height: 0; }
+  .lk-rail .lk-f3-list { display: block; position: static; max-height: none; overflow: visible; padding: var(--lk-rail-pad) 0; }
+  .lk-rail__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-rail-pad) 0 1rem; }
+  .lk-rail__actions .lk-group { margin: 0 0 0.25rem; border: 0; padding: 0; }
+  .lk-rail__verbs { display: flex; flex-direction: column; align-items: flex-start; }
+  .lk-rail__verbs .lk-verb { min-height: 2.25rem; }
+  .lk-rail__verbs .lk-verb--launch { margin: 0.25rem 0; }
+  .lk-rail__more > summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 2.25rem;
+    font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary);
+  }
+  .lk-rail__more > summary::-webkit-details-marker { display: none; }
+
+  /* (d) UNDER: the actions directly under the list; where the window is short the rail scrolls as one. */
+  .lk-rail--under .lk-rail__body { overflow-y: auto; }
+  /* (d) FOOT: the rail takes the window's height; the actions stand at its foot and never move; the list takes the room
+     between and scrolls inside itself where the window is short. */
+  .lk-rail--foot { height: calc(100vh - var(--lk-site-header)); }
+  .lk-rail--foot .lk-rail__body { flex: 1 1 auto; }
+  .lk-rail--foot .lk-f3-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+  .lk-rail--foot .lk-rail__actions { margin-top: auto; }
+
+  /* SHUT: the head line alone is left, a small slip pinned where the rail starts; the sheet takes the rail's width. */
+  .lk-rail-page:has(.lk-rail__fold:not([open])) .lk-f3-sheet { grid-template-columns: 0 minmax(0, 1fr); }
+  .lk-rail-page:has(.lk-rail__fold:not([open])) .lk-rail { height: auto; width: max-content; max-width: 16rem; padding: 0 0.75rem; border: 1px solid var(--_hairline); border-top: 0; }
+  .lk-rail-page:has(.lk-rail__fold:not([open])) .lk-rail__head { border-bottom: 0; }
+  .lk-rail-page:has(.lk-rail__fold:not([open])) .lk-rail__body { display: none; }
+  .lk-rail-page:has(.lk-rail__fold:not([open])) .lk-f3-column { grid-column: 1 / -1; }
+  .lk-rail-page--name:has(.lk-rail__fold:not([open])) .lk-rail__jump { display: none; }
+  .lk-rail-page--name:has(.lk-rail__fold:not([open])) .lk-rail__now { display: block; }
+}
+
+@media print {
+  .lk-rail, .lk-rail-row { display: none !important; }
+}

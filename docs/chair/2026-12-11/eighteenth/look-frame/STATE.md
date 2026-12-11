@@ -1,3 +1,85 @@
+# LOOK FRAME 2 (the eighteenth chair; seated 19:58 UTC 2026-12-11; `git rev-parse HEAD` at seating: 1703c15ccaf90cdaf1fc8993f520295b2a633c65)
+Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-2.txt` on the record (2230278b4d; AMENDED 19:49 UTC by E-48),
+with its seating message's four newer things (E-48; the look's lane at f36124d90f; the KEY IS GRANTED: a person's choice to
+shut the rail is remembered on the device, by one key, and by nothing else; the context line). CONFIRMED = run here by this seat.
+
+## THE PICK (CONFIRMED, 20:00 UTC; pushed af70cd1820)
+85e24b99e0 picked ALONE from `lane/dossier-look-f2-2026-12-05` (its message carries this session's trailer and the pick's
+line). PROOFS: the stat, two files added (`tests/ui/lookPatternGuard.js`, `tests/ui/lookPatternGuard.test.jsx`), none changed;
+the module's own proof on this branch 12 of 12; `sectionListLive` 17 of 17; the signing tool RED 202, LIST 202, EQUAL; the
+push's three gates green.
+
+## UNIT B, B1, THE OWNER'S RAIL: THE MEASURE (CONFIRMED, 20:02 to 20:12 UTC)
+In the app: the live tree built in scratch by the rebuild guard's build step; the samples' two towns born whole at this tip
+on their fixture seeds (`look-city`: Sanctamagnum, city, 8,770; `look-thorp`: Kalidvor, thorp, 8), the e2e build's saved
+record opened under its mock sign-in as the Cartographer owner (`pageProof.js :: AUTH.paid`), a saved draft never narrated;
+nothing hosted, no account; nothing of the scratch committed.
+| Part | Measured |
+|---|---|
+| (1) THE ACTIONS TODAY (`NextActionRail.jsx`, `ActionRail.jsx`, `useNextActionRailHandlers.js`) | THE LADDER (the first that applies is the main one): Save Draft (draft, unsaved: never on the saved page, which wires no save), Canonize for Campaign (draft, Cartographer), Send it to the Realm (canon, not in the Realm: the Realm's door is shut, never offered), Apply your first event / Apply an event (canon, Cartographer). THEN, in order: Session Mode (flag `sessionMode`, on); Edit Dossier (draft) or Edit (correction) (canon), or Edit (Cartographer) for an owner without the tier (disabled with "Available at launch" before launch); Polish with AI (signed in, never narrated) or Regenerate narrative (narrated); Export Dossier (the launch teaser before launch, or locked with "Available at launch" where it is a purchase); Share to Gallery, or Edit Gallery Listing when published; Open the Realm (door shut: never). Each row carries a hint line under its words (none on Export). FIVE SHOWN, the rest behind "Show N more" ("Show fewer" while open). IN THE APP, both towns, every width: Canonize for Campaign (main, the gold ground) · Session Mode · Edit Dossier · Polish with AI · Export Dossier (launch skin) · "Show 1 more", which holds Share to Gallery. WHERE IT STANDS: 1440, x 1168, 248 wide, 381 high, the dossier's column 1128 wide at x 24; sticky, top 77.4 px (it stands at 77 after a scroll of 1,500). 1024: x 752, the column 712; sticky at 64.3. 390 (the chair's reading now MEASURED): BELOW THE WHOLE DOSSIER, the city's at y 2,594 of a page of 3,423 (the dossier ends at 2,578), the thorp's at 2,123 of 2,952. |
+| (2) THE DRAFT (`WizardOutputToolbar.jsx`, `SaveToLibraryButton.jsx`) | The toolbar, sticky under the header: "Back"; the name; "{tier} · Pop. {N}" in capitals; then "How this was simulated", "Forge again" (a "↻" hidden from readers), "New Draft"; on a phone the three behind "⋯" (aria-label "More draft actions"; its menu "Draft actions"); the bar hides on scroll on a phone. "Save to Library" stands under the dossier, the one primary. THEY FIT THE RAIL with no new word and nothing left without a place: Back, the name and its line to the bar; Save to Library (main) then the toolbar's three to the rail, under the live panel's title "Actions" (a live part's word; the draft prints it nowhere today: FOR THE OWNER). Drawn as page (vi). |
+| (3) EVERY OTHER VERB ON THE OWNER'S SAVED FACE | THE HOST'S HEAD (`SettlementDetail.jsx`, above the dossier): "Back to list", the name a second time, the phase chip ("Draft"), the "Raw"/"Narrated" chip (edit mode adds "Revert to raw", an edited count). THE FRAME: the bar's rename ("Edit settlement name"); "‹ Library" and the lifecycle spine under the bar; the narrative verbs in the bar: "Generate Narrative" and "Regenerate" are suppressed in read mode (the panel owns them), so a never-narrated town shows none, and a narrated one shows "View Narrative" / "View Raw Simulation", WHICH THE PANEL DOES NOT OFFER: left outside the rail (where it goes is the chair's and the owner's); the pending-changes bar (shows only with queued edits, which need edit mode); no action band and no welcome card on this face (readOnly). THE PANEL ALREADY OFFERS: Edit, Session Mode, Export, Share, the narration's paid verbs. |
+| (4) THE "?" UNDER THE PANEL | Overview, every width from 960 to 1600 in steps of 32: the right-hand "?" (its head's row ends at the column's edge) opens its words 220 px wide from x = column's right - 36, so they run 168 px under the panel's left edge; where the panel stands beside them, it paints over them (read by the element at the point). |
+
+## UNIT B, B1: THE PAGES (CONFIRMED, 20:12 to 20:17 UTC)
+FILES: `src/components/organic/samples/look/LookRail.jsx` (new), `look-rail.css` (new), a block of this lane's at the end of
+`samples/look/registry.jsx` (six entries before its close, a comment naming this lane, the function and its imports after it),
+six lines of this lane's in `tests/design/organicSamples.test.js :: LOOK_IDS` (the list of the set's ids, which the suite
+holds whole), and six pages minted by the samples' own tool (`UPDATE_ORGANIC_SAMPLES=1`), with their six rows in the set's
+`index.html`. NO OTHER SAMPLE PAGE MOVED A BYTE (`git status` of `docs/samples`: the six new pages and the index).
+THE PAGES, each Institutions of a fixture town as the F3 pages render it (form B, a run's category once), the owner's saved
+dossier under the frame: `look-frame-rail-under-city` (i) open, the actions under the list; `look-frame-rail-foot-city` (ii)
+open, at the rail's foot; `look-frame-rail-shut-city` (iii) shut, the slip with "Jump to" and "Show";
+`look-frame-rail-shut-name-city` (iv) shut, the slip with the section in view; `look-frame-rail-foot-thorp` (v) page (ii) on the
+thorp; `look-frame-rail-draft-city` (vi) the draft's face.
+WHAT IS DRAWN, rule by rule: (a) one rail on the left at a desk (60rem and wider), pinned under the site's band, one column;
+nothing of the frame on the right. (b) the live panel's six, in its order, five shown and "Show 1 more" (it reads "Show
+fewer" open), no icon, no hint line; a visitor's rail is B2's. (c) the places are the F3 list as drawn (its sheet, its
+mark); one hairline; "Actions" as the kit's group label; the verbs the kit's `Verb`, the main one in the names' ink, heavier,
+its rule solid, the rest in the body ink; Export keeps the kit's launch drawing. (d) both placements. (e) the head line
+"Jump to" and "Hide"; shut, the slip "Jump to" and "Show", or the section in view and "Show"; THE CONTROL IS THE HEAD LINE,
+a native disclosure (a raw button is refused by the house's lint, `jsx-hygiene/no-raw-button`, and the kit's verb cannot
+carry an action), announced open or shut; the sheet takes the rail's width. (f) under 60rem one docked row: the F3 row's
+"Jump to" at the left, the main verb and one "⋯" (named "Actions", the live title) holding the rest at the right. (g) the
+bar: "‹ Library", the seal, the name (the live bar's rename control, "Edit settlement name"), "City · 8,770 pop. River
+route", the stress "Insurgency" as a clerk's word (the threat is calm on both towns and prints nothing, as live). (h)
+nothing stored; the sample's script marks the list (the F3 script, verbatim) and writes the slip's second form.
+THE LIST IS NOT MOUNTED AS BUILT: `organic/SectionList.jsx` PINS ITSELF (`.lk-sl-list` is sticky in its own grid cell,
+`sectionList.css` desk rule) and has no place for anything under it, no head line and no control; it also reads its entries
+after mount, so a sample page (rendered once to markup) would print no entry. So the rail is drawn in the sample's own sheet
+round the F3 list. WHAT THE PART WOULD HAVE TO CHANGE, for the next sitting (no law of the list is edited in this one): in
+`SectionList.jsx`, a slot under the list for the actions and the head line with its one control above it, both inside the
+pinned element; in `sectionList.css`, the pin moved from `.lk-sl-list` to a rail element that holds the head line, the list
+and the slot, the list's own `max-height` and scroll kept only for placement (d)'s foot form, and the shut form (the column
+across both tracks, the slip) under the desk container query; the row (R5) given a slot at its right. R3, R4, R6, R10 stand.
+THE MEASURES IN A BROWSER (Chromium, the minted pages, a scroll of 700 where the rail is pinned):
+| Figure | 1440 open | 1440 shut | 1024 open | 1024 shut |
+|---|---|---|---|---|
+| The rail (x + width) | 168 + 208 | the slip 168 + 122 ("Jump to"), + 148 (the section's name), 45 high | 20 + 208 | the slip 20 + 121 |
+| The sheet's column | 896 | 1,104 | 775 | 983 |
+| The longest line of prose, in characters | 107 | 107 | 107 | 107 |
+THE LONGEST LINE DOES NOT MOVE: the page's prose keeps its own measure, so shutting the rail widens the sheet and not the
+line (the thorp: 102 at 1440, 99 at 1024). A WINDOW 600 HIGH (1440): (d) UNDER: the eleven places in view, then "Actions"
+and four verbs (Canonize for Campaign, Session Mode, Edit Dossier, Polish with AI); Export Dossier and "Show 1 more" fall
+below the window and the rail scrolls as one; (d) FOOT: the list scrolls inside itself, the six verbs and "Show 1 more" all
+in view; shut, the slip alone. THE THORP prints three heads, so no list: its rail holds the head line's control and the
+actions alone ("Jump to" is not printed where there is nothing to jump to; FOR THE CHAIR), and its phone row the actions alone.
+THE "?" AT THE SHEET'S EDGES (the kit's own "?", set at the column's left and right in scratch, opened by focus): at the
+left, open and shut, 1440 and 1024, covered and cut by nothing. AT THE RIGHT, open and shut alike, the kit's words (18rem
+from the "?") run past the window's edge (to 1,522 at 1440, 1,254 at 1024): CUT BY THE WINDOW, COVERED BY NOTHING OF THE RAIL;
+the kit's "?" not opening where it can is E-39 point 4's, the kit's lane's, not the frame's.
+WHAT A KEYBOARD REACHES, in order (1440): open, "‹ Library", "Edit settlement name", "Search this dossier", the four groups,
+the eight tabs, the rail's control ("Hide"), the eleven places, "Canonize for Campaign", "Session Mode", "Edit Dossier",
+"Polish with AI", "Export Dossier", "Show 1 more", then the page; shut, the same to the control ("Show"), then the page. 390:
+"‹ Library", "Edit settlement name", "Search this dossier", the groups, the tabs, then the row ("Jump to", the main verb,
+"Actions"). TODAY'S PAGE (the app, 1440): the host's head ("Back to list"), the rename, "‹ Library", the search, the strips,
+the tab's controls, and only after the whole dossier's column, the panel's six controls.
+ONE FINDING AT 390, FOR THE CHAIR: rule (f) as drawn leaves the row's "Jump to" select 69 px wide beside "Canonize for
+Campaign" and "⋯" (193 px), so the entry in view reads "Adv…"; on the draft 120 px. Two answers, neither built: the main
+verb behind the one control as well (F1's form for its draft), or the row's actions on a line of their own.
+GATES (CONFIRMED, by name, through `gate-tail.sh`): `organicSamples`, `organicFixtureLeak`, `organicSectionList` 23 of 23;
+eslint on the two sample files and the suite: clean.
+
 # LOOK FRAME 1 (the eighteenth chair; seated 17:32 UTC 2026-12-11; `git rev-parse HEAD` at seating: 74692b4e981a3d87a26bf3ef5f3789ca1199b1ef)
 Branch `lane/dossier-look-frame-2026-12-11`, cut from the look's lane at 74692b4e98 (LOOK LEDGER 1's close). Start file:
 `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-1.txt` on the record. CONFIRMED = run here by this seat.
