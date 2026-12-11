@@ -59,9 +59,9 @@ pick-up file says.
 | SITE-PAGE SIGNIN 16 (builder), successor of 15 | `lane/site-page-signin-2026-12-08` | d237a01441 | `prompts/START-SITE-PAGE-SIGNIN-16.txt` | `SITE-PAGE SIGNIN 16 BUILT <sha>` or `SITE-PAGE SIGNIN 16 STOP <where>` |
 | SIGNIN CHECK 1 (reader); BRIEFED, NOT YET SEATED | `lane/site-page-signin-check-2026-12-11` (new, to be cut from the sign-in lane at the commit SIGNIN 16's close names) | named at seating | `prompts/START-SIGNIN-CHECK-1.txt` | `SIGNIN CHECK 1 READ <sha>` or `SIGNIN CHECK 1 STOP <where>` |
 | ENGINE-CURE 16 (builder), successor of the seventeenth chair's ENGINE-CURE 15 | `lane/engine-cure-2026-12-06` | d647ad6b2b | `prompts/START-ENGINE-CURE-16.txt` | `ENGINE-CURE 16 BUILT <sha>` or `ENGINE-CURE 16 STOP <where>` |
-| SITE-PAGE CREATE Q (builder), successor of P; BRIEFED, NOT YET SEATED | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
-| LOOK FRAME 2 (builder), successor of LOOK FRAME 1; BRIEFED, NOT YET SEATED | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
-| SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; BRIEFED, NOT YET SEATED | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
+| SITE-PAGE CREATE Q (builder), successor of P; BRIEFED, NOT YET SEATED | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures; amended by E-48: four more) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
+| LOOK FRAME 2 (builder), successor of LOOK FRAME 1; BRIEFED, NOT YET SEATED | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
+| SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; BRIEFED, NOT YET SEATED | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
 | LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
@@ -413,16 +413,32 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   (746002a5d3 on the sign-in lane, `signin16/pictures/`): the two live buttons that promise an account open the pop-up
   at create account. NAMED FOR HIM, nothing built: the create-account form offers no other way in (by the pop-up's own
   design), so a new visitor now lands one tab away from those; his to strike.
+- THE OWNER'S WORDS OF THE EVENING (E-48, 2026-12-11). HE HANDED THE CHAIR THE JUDGEMENT on the things of Create's
+  search that E-42 had named and not built: all are cures of SITE-PAGE CREATE Q now (every word in any order; the
+  three bulk buttons act on what the panel shows, with the wordings "Force shown", "Reset shown" and "Exclude shown"
+  under his veto, which REVERSES the lane's ruling (d); Escape clears the field; a screen reader is told the counts
+  and whether a list is open). HE DESIGNED THE RAIL: the section list and the dossier's actions together on the left,
+  both pinned, alike and plainly not the same, and the whole rail can be shut and brought back by a small slip; ruled
+  for SAMPLE PAGES first (LOOK FRAME 2's unit B, built before the rest), nothing live before he has seen them. ASKED
+  OF HIM AND OPEN: one browser storage key that remembers a shut rail. THE SEVEN CARRIED QUESTIONS ARE ALL ANSWERED
+  (point 8): two by his word (the sign-out everywhere after a reset is kept as built; the veil's guarantee holds on a
+  share's frozen copy taken before the hide, now SERVER-VEIL 16's), five by the chair's judgement under his words,
+  each needing a start file (SIGNIN 17; the Surveyor's tab, form B; short pages' words in the middle; the teasers' one
+  mark; ENGINE-CURE 17). THREE SEATS CLOSED, each read idle with nothing unpushed: ENGINE-CURE 16 `BUILT b8b69232d1`
+  (units B and C accepted, rows for its reader), LOOK HOUSES 3 STOPPED at its line at cc62572c31 (the long name
+  accepted, one arm owed, LOOK HOUSES 4 its successor), SITE-PAGE SIGNIN 16 `BUILT c08b185b53`. THE ORDER: the look
+  holds three lanes until LOOK LEDGER 2 closes; seated on the entry's push, LOOK FRAME 2 and SITE-PAGE CREATE Q; next
+  LOOK HOUSES 4, then SERVER-VEIL 16 at the ledger's close.
 
 ## The owed work, carried line by line from T-68 point 5
 
 | T-68's place | lane and tip (read 12:41 UTC on 2026-12-11) | owed | under this chair |
 |---|---|---|---|
 | 1 | `lane/site-page-create-2026-12-08` 8b28637c92 | the search's field held in view; a group inside a fold opening on a match; the last pictures; then a reader for the search (commits 1, 2a, 2b and 3) | the search BUILT through CREATE P (the tip f9894f8f90) and READ (CREATE SEARCH CHECK 1, `READ f294fc8a69`, E-42); its cures are SITE-PAGE CREATE Q's, briefed, not seated |
-| 2 | `lane/site-page-signin-2026-12-08` 14ce9f7cb0 | what remains of the pop-up as the one container; its pictures, in every state (T-72 point 3 (a)); the recovery measure last | built by SIGNIN 12 to 15 (d237a01441); SITE-PAGE SIGNIN 16 seated at 18:34 (E-40) for the last two rulings; then its reader, SIGNIN CHECK 1, briefed |
+| 2 | `lane/site-page-signin-2026-12-08` 14ce9f7cb0 | what remains of the pop-up as the one container; its pictures, in every state (T-72 point 3 (a)); the recovery measure last | built by SIGNIN 12 to 15 (d237a01441); SITE-PAGE SIGNIN 16 CLOSED `BUILT c08b185b53` (E-48 point 11); SIGNIN 17 owed (the reset mail's arrival, E-48 point 8 (b)), then its reader, SIGNIN CHECK 1, briefed |
 | 3 | `lane/site-ground-2026-12-08` e324574a81 | New password and Reset at a common desk height; the phone; `lane/site-ground-guards-2026-12-09` e86fa533b3 merged by the ground's seat; the shapes' branch only when its STATE says BUILT | built by SITE-GROUND 14 to 16 (6f8c55ce58); left: one check at two older trees, then the ground's ONE join, last |
 | 4 | the Create lane again | the two panels (Available Services and Institutions, a panel a commit), then section (f) | Available Services' insides built (CREATE P, 940cec16a); Institutions' insides and section (f) are the seat's after CREATE Q |
-| 5 | `lane/engine-cure-2026-12-06` d647ad6b2b | ENGINE-CURE 16: the base measure first; unit 3, the two unbuilt callers; unit 4, the banner's third state, no new stored key; then a reader | ENGINE-CURE 16 seated at 18:43 (E-42); then a reader |
+| 5 | `lane/engine-cure-2026-12-06` d647ad6b2b | ENGINE-CURE 16: the base measure first; unit 3, the two unbuilt callers; unit 4, the banner's third state, no new stored key; then a reader | ENGINE-CURE 16 CLOSED `BUILT b8b69232d1` (E-48 point 9); a reader owed, and ENGINE-CURE 17 for the check at the return (E-48 point 8 (b)) |
 | 6 | `lane/figures-2026-12-05` c547dc94a8 | FIGURES 16: part (B), the senders, arm (4) with a plant each; the 65 files run; then a reader | not seated |
 | 7 | `lane/site-ground-shapes-2026-12-09` ddef5776d3 | GROUND SHAPES 2: the draw from its STATE, the refused seeds red on the three tests first, pictures with the paper alone; not merged until its STATE says BUILT | not seated |
 | 8 | `lane/doors-cures-2026-12-08` 32e27953b2 | DOORS 26: the table made whole with the eleven places, each with its reach and class; the arm's two holes closed by the reader's guarantees | not seated |
@@ -501,17 +517,22 @@ pass by eye too.
    minutes to a whole run of the tests. A guard whose whole table passes five minutes keeps it as a long run in no
    gate (E-40 point 4 (ii)); the joiner owes that long run at each join that moves the generator, the projection, a
    live tab that has a twin, or the kit. Each look lane's STATE names the command.
+15. THE ENGINE LANE'S ORDER ARM AT THE MEETING WITH THE SIGN-IN LANE (E-48 point 9 (c)): the engine lane's cure of an
+   evicted page rests on the order in which the sign-in library hands its events on, and the sign-in lane changes
+   `src/lib/auth.js`. At the join that brings the two together `tests/ui/evictedSaveRenewalOrder.test.jsx` is run by
+   name; a red there is a STOP for a builder, not a line to re-take.
 
 ## The owner: what is with him now
 
 1. THE GRANTS, confirmed in chat on 2026-12-11 (E-1 point 2): child sessions as seats; pushes of this record and of
    `lane/*` branches; the release line moved only by fast-forward after a landing's gates; the first wave of four. No
    line of this account's usage binds.
-2. OPEN WITH HIM, SEVEN (the seventeenth chair's pick-up, item 31; its eighth, the stop line, ended with the other
-   account). Nothing is built on any. Only one holds a builder and only that one was named again by this chair: A or B
-   for the Surveyor's tab on a phone. One has changed since: where the Account page's reset mail lands was held to
-   need a new address on his hosted sign-in service; MEASURED (E-36 point 5), it needs nothing there, two lines hand
-   the arrival on to New password; it is still his to say, and he was told the measure.
+2. THE SEVEN THAT WERE OPEN WITH HIM (the seventeenth chair's pick-up, item 31) ARE ALL ANSWERED (E-48 point 8): two
+   by his word of about 19:45 UTC on 2026-12-11 (the sign-out everywhere after a reset, kept as built; the veil's
+   guarantee on a share's frozen copy taken before the hide), five by the chair's judgement under his words of about
+   19:33 UTC ("I defer all judgement to you", "Build what you want"), each told to him with its answer and each still
+   his to strike. OPEN WITH HIM NOW, ONE: a browser storage key that remembers a shut rail (E-48 point 7 (a)); nothing
+   is built on it.
 3. HIS TO STRIKE: items 32 to 36 of the seventeenth chair's pick-up with T-66's six on the search; E-1 point 5's
    rulings where they show on a page.
 4. HIS TO WRITE: the seven sentences that say how a thing is sold, are legal text, are what a search engine shows or
@@ -529,8 +550,11 @@ pass by eye too.
    Create reader's verdict in his terms, with what was ruled and the five things named and not built (E-42 point 3).
    SENT at 19:05 UTC: the engine lane's two rows on its base, beside his open question of a check at the return (E-43
    point 3), with the chair's recommendation unchanged. SENT at 19:31 UTC: the sign-in lane's two pictures, today
-   beside built, and the consequence named in E-47 point 2. OWED TO HIM NEXT: the read-only bar's sample when it is
-   drawn (LOOK FRAME 2); Economics and Resources in the app (LOOK LEDGER PICTURES 1).
+   beside built, and the consequence named in E-47 point 2. SENT at about 19:35 and 19:47 UTC: the chair's answers to
+   his words of the evening (E-48 points 1, 6 and 7), with what it read in the code of today's "Actions" panel. OWED
+   TO HIM NEXT: the rail's sample pages and pictures, open both ways and shut both ways (LOOK FRAME 2, B1), then the
+   read-only bar's (B2); the bulk buttons' three wordings old beside new when they are built (SITE-PAGE CREATE Q);
+   Economics and Resources in the app (LOOK LEDGER PICTURES 1).
 
 ## What stays the owner's alone
 

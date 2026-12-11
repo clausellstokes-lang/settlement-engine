@@ -1,6 +1,8 @@
 LOOK FRAME 2: the start file (a builder of the eighteenth chair; the pattern's guard under the section list's guard,
 then the bar's read-only form: its sample page and pictures for the owner first, then the part; written 18:55 UTC on
-2026-12-11)
+2026-12-11; AMENDED 19:49 UTC on 2026-12-11 by the chair's entry E-48, on the owner's words of that evening: unit B is
+now the frame's sample pages whole, HIS RAIL first (the section list and the actions together on the left, which a
+person can shut) and then the bar, and unit B is built before the rest)
 
 You are LOOK FRAME 2, a builder of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -17,8 +19,12 @@ the fourth are the frame's. BUILT by your predecessor: THE SECTION LIST as a liv
 third and fourth conditions; its fourteen laws; 17 of 17), and THE MEASURE OF THE WHOLE LIVE FRAME on its four faces,
 which is your map. MEASURED TO A PLAN AND NOT BUILT: THE BAR'S READ-ONLY FORM (the second condition). SINCE THEN: the
 pattern's ten conditions bind every twin and its guard (E-34); the guard they ask for exists as one module (E-41); and
-the chair has ruled the bar's question (E-40 point 3). YOUR UNITS: the module under the list's guard; the read-only
-bar's SAMPLE PAGE and its pictures for the owner; then the part. You switch nothing and you mount nothing.
+the chair has ruled the bar's question (E-40 point 3). AND THE OWNER HAS DESIGNED THE RAIL (his words of 2026-12-11,
+quoted in E-48 point 1; read them): the section list and the dossier's actions stand together on the left, both
+pinned, alike in drawing and plainly not the same thing; and a person can shut the whole rail to read the dossier at
+the page's width. YOUR UNITS: the frame's SAMPLE PAGES and their pictures for the owner (unit B, FIRST: he waits on
+them); the module under the list's guard (unit A); then the bar's part (unit C). You switch nothing and you mount
+nothing.
 
 WHAT YOU READ FIRST. (1) On your branch, `docs/chair/2026-12-11/eighteenth/look-frame/STATE.md` WHOLE (187 lines):
 Step 0's table, unit 1 with its guard law by law, "UNIT 2" (the bar's measure and plan), the resume plan. The list as
@@ -27,19 +33,28 @@ built, each whole: `src/components/organic/SectionList.jsx`, `sectionList.css` b
 `src/components/dossier/DossierHeaderRow.jsx`; where `src/components/OutputContainer.jsx` mounts it and what it hands
 it; `src/components/PublicDossierView.jsx`; and the three hosts' heads: `src/components/gallery/GalleryDetail.jsx`
 (its title and the line under it), `src/components/PartyLinkView.jsx`, `src/components/gallery/CampaignWorldView.jsx`.
-(3) On the look's own lane (`lane/dossier-look-f2-2026-12-05`), read by name and never pushed by you: the module's
-commit 85e24b99e0 whole with its own proof; and, where they are pushed, Economics' and Resources' guards as they run
-on it: they are your model. (4) On the branch `lane/dossier-look-face-check-2026-12-11`:
+(2b) THE LIVE ACTIONS, each whole: `src/components/settlementDetail/SettlementDossierHero.jsx` (the saved dossier's
+two columns: the dossier, and on its right the pinned panel titled "Actions");
+`src/components/settlement/NextActionRail.jsx` (what the panel offers, by the town's state);
+`src/components/primitives/ActionRail.jsx` (how many it shows, and its "Show more");
+`src/components/settlementDetail/useNextActionRailHandlers.js`;
+`src/components/settlementDetail/SettlementDetailActions.jsx` (the verbs where the panel is not shown);
+`src/components/generate/WizardOutputToolbar.jsx` (the draft's verbs). And how the shown page F1 draws its draft's
+actions on a phone (`src/components/organic/samples/look/LookOverview.jsx`). (3) On the look's own lane
+(`lane/dossier-look-f2-2026-12-05`), read by name and never pushed by you: the module's commit 85e24b99e0 whole with
+its own proof; and, where they are pushed, Economics' and Resources' guards as they run on it: they are your model.
+(4) On the branch `lane/dossier-look-face-check-2026-12-11`:
 `docs/chair/2026-12-11/eighteenth/look-face-check/READ.md` WHOLE: its table of states, its plants, its ten conditions.
 (5) On the chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-30 points 1 and 5;
 E-34 whole; E-36 point 6; E-38 point 2's last rule and points 3 and 4; E-39 points 4 and 5; E-40 points 2 to 4; E-41;
-every entry newer than this file that names the look, the frame, the module or your seat; and
+E-48 points 1, 6 and 7; every entry newer than this file that names the look, the frame, the module or your seat; and
 `prompts/START-LOOK-FRAME-1.txt`, whose paragraphs WHAT BINDS YOU FROM THE RECORD, THREE LOOK LANES RUN AT ONE TIME
 and GUARANTEES bind you word for word. (6) The entry W-90 of
 `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (by search): the five conditions of a switch.
 
-UNIT A, THE PATTERN'S GUARD UNDER THE LIST'S GUARD (your predecessor's resume plan, step 2, which cites E-35 point 4
-where E-34 point 4 is meant; E-41 point 2 says how a family takes the module).
+UNIT A, THE PATTERN'S GUARD UNDER THE LIST'S GUARD, built AFTER unit B but for its pick, which is your first step of
+all (your predecessor's resume plan, step 2, which cites E-35 point 4 where E-34 point 4 is meant; E-41 point 2 says
+how a family takes the module).
 THE PICK: fetch the look's lane by name and pick 85e24b99e0 ALONE onto your branch. PROOFS: the pick's stat shows two
 files added and none changed; the module's own proof runs green on your branch. If the module needs a thing your
 branch does not hold, or cannot serve the list as it stands, STOP with what it lacks: you change no line of it.
@@ -52,8 +67,61 @@ built stay green and unedited but for what this arm replaces: say what it replac
 table. NO SOURCE OF THE LIST CHANGES IN THIS UNIT: a fault the wider arm finds is a STOP with the finding, by message
 only where it shows a thing a players' page withholds.
 
-UNIT B, THE BAR'S READ-ONLY FORM: THE SAMPLE PAGE FIRST, FOR THE OWNER. No page he has been shown draws a visitor's
-bar (E-30 point 5), so its form is drawn and shown before a part is built.
+UNIT B, THE FRAME'S SAMPLE PAGES, FOR THE OWNER, FIRST. These are pages and pictures: no live part is built on any of
+it before he has seen it. ALL OF THEM are new files and one block of the frame's own in the samples' registry
+(`src/components/organic/samples/look/registry.jsx`, appended to only), on YOUR branch (the look's own lane keeps its
+one writer); the minted pages land beside the others under `docs/samples/organic-craft/`, minted by the samples' own
+tool; no other sample page moves a byte.
+
+B1, THE OWNER'S RAIL (E-48 points 6 and 7).
+WHAT IS RULED. (a) ONE RAIL ON THE LEFT at a desk: the section list, and under it the dossier's actions, in ONE pinned
+column that moves as one. Nothing of the frame stands on the right. (b) THE ACTIONS ARE THE LIVE PANEL'S: on the
+owner's saved dossier, what the panel titled "Actions" offers for that town in that state, in its order, its main one
+first, as many shown as it shows and the rest behind its own "Show more": the live words, none invented. NO ICON (the
+owner's standing word for the look: no picture that is not a logo). On a visitor's face the rail holds the list alone:
+a visitor has none of the owner's verbs. (c) ALIKE AND NOT THE SAME: the list's entries are PLACES, in the list's own
+drawing as built, with its mark on the entry in view; the actions are VERBS, in the kit's `Verb` drawing, the main one
+in the stronger tone, under the live title "Actions" as a label of the kit, parted from the list by one hairline. (d)
+TWO PLACEMENTS, DRAWN BOTH WAYS FOR HIM: the actions directly under the list (his words); and the actions at the
+rail's foot, the list taking the room between and scrolling inside itself where the window is short (the chair's: a
+list's length changes from tab to tab, and the actions then never move). (e) THE RAIL CAN BE SHUT (his words of about
+19:45 UTC). It is OPEN on every arrival. ONE CONTROL IN ONE PLACE: the rail has a head line that never moves. Open,
+the head line carries "Jump to" (the list's own words on a phone) and, at its right, the word "Hide". Shut, the head
+line alone is left: a small horizontal slip in the list's own drawing, pinned where the rail starts, carrying "Jump
+to" and the word "Show"; and the sheet takes the rail's width. DRAWN A SECOND WAY BESIDE IT: the slip carrying the
+name of the section in view, with the list's mark, in the place of "Jump to". The control is a button that says
+whether the rail is open. "Hide" and "Show" are ruled by the chair and are the owner's to veto: FOR THE OWNER, old
+beside new. ANY OTHER WORD THAT NO LIVE PART AND NO SHOWN PAGE PRINTS IS A STOP, old beside new. (f) UNDER 60rem THE
+RAIL IS ONE DOCKED ROW: the list's "Jump to" at the left as built; the actions at the right, the main one as a verb
+and the rest behind one control, as the shown page F1 draws its draft's actions on a phone. Nothing is shut there: the
+row takes no width. (g) THE BAR ON THE OWNER'S FACE says which town this is and no more: the seal, the name, the
+particulars, the threat and the stress. Of his verbs only the way back and the rename stay with it; every other verb
+is the rail's. (h) NOTHING IS STORED. Whether a person's choice is remembered between visits is the owner's to grant
+and has been asked of him: no page and no plan of yours assumes a stored key.
+MEASURE FIRST, one table to the chair and into STATE, nothing built. (1) THE ACTIONS TODAY on the owner's saved
+dossier: each one the panel can offer, with the state of the town that offers it, its words, which is the main one and
+by what ladder, how many show and what "Show more" holds; where the panel stands at 1440 and how it is pinned; WHERE
+IT STANDS AT 390, IN A BROWSER (the chair read in the code that it falls below the whole dossier: not measured). (2)
+THE DRAFT: the verbs of the wizard's toolbar, word by word, and what else that toolbar carries. (3) EVERY OTHER VERB
+the frame carries on the owner's face (the header's narrative verbs, the action band, the pending bar, the way back,
+the lifecycle spine), each with where it is drawn today: WHICH OF THEM THE PANEL ALREADY OFFERS, and which would be
+left outside the rail. (4) THE "?": at some widths today the right-hand panel stands over the opened words of a "?"
+(the pictures seat's picture 10 shows it): say at which widths.
+THE PAGES OF B1, one tab's page of a fixture town under the frame, the owner's saved dossier: (i) the rail open, the
+actions under the list; (ii) the rail open, the actions at its foot; (iii) the rail shut, the slip in its first form;
+(iv) the rail shut, the slip in its second form; (v) page (ii) on the other fixture town, where the list's length
+differs. THE DRAFT'S FACE is drawn as one page more ONLY if its verbs fit the same rail with no new word and nothing
+of its toolbar left without a place; otherwise it is a row of your table that says what stands in the way. THE LIST IS
+MOUNTED AS BUILT, unchanged, if the rail can be composed around it. If it cannot (the list pins itself), draw the rail
+in the sample's own sheet and say in STATE exactly what of the list's files the part would have to change: that is a
+measure for the next sitting, and NO LAW OF THE LIST IS EDITED IN THIS ONE.
+MEASURED IN A BROWSER, into STATE with the figures: the rail's width and the sheet's at 1440 and at 1024, open and
+shut; the longest line of prose in characters, open and shut; in a window 600 high, what of the rail is in view each
+way of (d); that the opened words of a "?" at the sheet's left edge and at its right edge are covered and cut by
+nothing, open and shut; what a keyboard reaches, in order, open and shut.
+
+B2, THE BAR'S READ-ONLY FORM. No page he has been shown draws a visitor's bar (E-30 point 5), so its form is drawn and
+shown before a part is built.
 WHAT IS RULED (E-40 point 3; read it whole). (a) THE HOST'S TITLE STAYS: it is the site's frame. (b) THE BAR'S
 READ-ONLY FORM DOES NOT SAY THE NAME AGAIN. (c) BY THE WORDS, NOT BY THE FACE: THE BAR PRINTS THE TOWN'S NAME UNLESS
 ITS HOST PRINTS THE SAME WORDS AS ITS TITLE. A host's title is the listing's own name where it has one and the town's
@@ -67,27 +135,35 @@ town's name (who sets each, where and when: read the code that writes each); wha
 word by word, beside what the bar prints (the Gallery's line of particulars under its title against the bar's kind,
 population and route): WHICH WORDS A VISITOR THEN READS TWICE besides the name; and what the live header row is handed
 on each visitor's face, field by field (P1), with the fields a players' page may not carry.
-THE PAGES: new files and a block of the frame's own in the samples' registry
-(`src/components/organic/samples/look/registry.jsx`, appended to only), on YOUR branch (the look's own lane keeps its
-one writer); the minted pages land beside the others under `docs/samples/organic-craft/`. The read-only bar on the
-Gallery's face and on the players' link, each under its host's head as that host prints it today (the host's own
-words, none invented), beside the owner's bar as the shown pages draw it; the case where the listing's name differs
-from the town's; the seal both ways; both fixture towns; 1440 and 390. Minted by the samples' own tool; no other
-sample page moves a byte. A WORD THAT NO LIVE PART AND NO SHOWN PAGE PRINTS IS A STOP, old beside new.
-THE PICTURES, pushed ALONE in a commit of their own, each LOOKED AT by you first, with a README in a person's words:
-for the Gallery's face and for the players' link, at 1440 and at 390, TODAY'S HEAD OF THE PAGE IN THE APP (from the
-host's title down to the first strip of tabs) beside the sample page's head. The pictures seat's tools show how a
+THE PAGES OF B2: in the same block of the samples' registry as B1's. The read-only bar on the Gallery's face and on
+the players' link, each under its host's head as that host prints it today (the host's own words, none invented), with
+the rail of B1 on its left holding the list alone, open, and once shut; beside the owner's face as B1 draws it; the
+case where the listing's name differs from the town's; the seal both ways; both fixture towns; 1440 and 390. Minted by
+the samples' own tool; no other sample page moves a byte. A WORD THAT NO LIVE PART AND NO SHOWN PAGE PRINTS IS A STOP,
+old beside new.
+THE PICTURES, each LOOKED AT by you first, with a README in a person's words; B1'S ARE PUSHED ALONE in a commit of
+their own as soon as B1's pages are minted, and B2's the same after them. FOR B1: the owner's saved dossier IN THE APP
+today at 1440 (the page's head, with the panel on its right) beside page (i), and beside page (ii); pages (iii) and
+(iv) side by side; at 390, today in the app (the head, and where the panel stands) beside the sample's docked row. FOR
+B2: for the Gallery's face and for the players' link, at 1440 and at 390, TODAY'S HEAD OF THE PAGE IN THE APP (from
+the host's title down to the first strip of tabs) beside the sample page's head. The pictures seat's tools show how a
 saved town and a players' link are opened in the app from fixed data, with no hosted service and no real account:
 `docs/chair/2026-12-11/eighteenth/look-houses-pictures/tools/HOW.md` on
 `lane/dossier-look-houses-pictures-2026-12-11`, read by name, used in scratch, nothing of a scratch build committed.
-The README says which tree each pane is of, what is not in it, each thing a person can see differ, and the controls a
-keyboard reaches on today's head beside the sample's (E-38 point 4). No side of a picture over 8,000 pixels. The sha
-goes to the chair at once: the chair looks at them and sends them to the owner.
+Each README says which tree each pane is of, what is not in it, each thing a person can see differ, and the controls a
+keyboard reaches on today's page beside the sample's (E-38 point 4). No side of a picture over 8,000 pixels. Each sha
+goes to the chair at once: the chair looks at the pictures and sends them to the owner.
 
-UNIT C, THE PART, after the pictures are pushed. It does not wait for the owner's answer: nothing mounts it, and his
-veto falls on the sample. A file of its own under `src/components/organic/`, its sheet a file of its own (the bar's
-rules promoted from the sample's sheet, which no live part may import), its guard. HANDED exactly what the live header
-row is handed on a visitor's face, field by field, and one thing more from its mount: THE TITLE ITS HOST PRINTS, or
+THE ORDER OF YOUR SITTING: the pick (unit A's first step: minutes, and unit C needs it); then UNIT B: B1's measure,
+its pages, its pictures; B2's measure, its pages, its pictures; then unit A's arm; then unit C if your context holds
+it whole. A close at your line with unit B whole and a resume plan for the rest is a right close.
+
+UNIT C, THE PART, after unit A. THE PART IS THE BAR, for every face in time: this sitting builds what a visitor's face
+is handed, and its file and its names do not say which face; the owner's face (the way back and the rename) joins it
+when the kit's verb can carry an action. It does not wait for the owner's answer: nothing mounts it, and his veto
+falls on the sample. A file of its own under `src/components/organic/`, its sheet a file of its own (the bar's rules
+promoted from the sample's sheet, which no live part may import), its guard. HANDED exactly what the live header row
+is handed on a visitor's face, field by field, and one thing more from its mount: THE TITLE ITS HOST PRINTS, or
 nothing. It reads no store and no record of its own.
 THE GUARD, RED FIRST, BORN ON THE MODULE: all ten conditions; what each asks here. (1) FIELD BY FIELD: your measure's
 table is the specification. (2) The audience by the live row's own expression, at every read that takes one. (3)
@@ -100,16 +176,17 @@ long enough to wrap at 390; a host that prints no title. (6) THE TRACKED READS. 
 yours. (8) A PLANT FOR EACH GUARANTEE: the name printed twice; the name dropped where the host's words differ; the
 name dropped where the host prints none; an owner's verb on a visitor's face; a field a players' page may not carry,
 printed; the same carried in an attribute; a read the live row does not make. For each arm say which plant reds it; an
-arm no plant reds is NAMED with its reason. (9) Unit B's pages are minted as the app would mount the part. (10) is the
+arm no plant reds is NAMED with its reason. (9) B2's pages are minted as the app would mount the part. (10) is the
 switch's. MOUNTED BY NOTHING: no file of `src` imports the part, held by an arm as the list's is.
 THE COMMITS, each pushed: the guard alone, red; then the part green with its sheet, each plant red and the file's
 sha256 equal after.
 
-NOT IN THIS SITTING, each a STOP if your work reaches it: the bar's verbs on the owner's face and the index tabs (they
-wait on devices of the kit, which the look's own lane extends: the kit's verb cannot carry an action and its tabs
-cannot carry a selection); the foot; the frame composed; any switch. THE SEARCH'S SLIP is left whole in your RESUME
-PLAN unless your context carries it after unit C, and then only beside the live search, red first, as your
-predecessor's plan sizes it.
+NOT IN THIS SITTING, each a STOP if your work reaches it: the rail's actions as a live part, and the control that
+shuts the rail in the list's own component (each waits on the owner's word on the sample, and the actions on the kit's
+verb as well); the bar's verbs on the owner's face and the index tabs (they wait on devices of the kit, which the
+look's own lane extends: the kit's verb cannot carry an action and its tabs cannot carry a selection); the foot; the
+frame composed; any switch. THE SEARCH'S SLIP is left whole in your RESUME PLAN unless your context carries it after
+unit C, and then only beside the live search, red first, as your predecessor's plan sizes it.
 
 FROM E-38 POINT 2, FOR EVERY LOOK SEAT: a line of STATE that says how a page lays out is a measure in a browser, with
 its figures, or it is written NOT MEASURED.
@@ -127,14 +204,16 @@ SECURITY (COMMON point 7): a pushed file says what holds and never how a withhel
 that kind goes to the chair by message only, and STATE says only that a finding was sent.
 
 STATE is the frame's own file, current at every push, in a new FIRST section "LOOK FRAME 2" whose first line says `git
-rev-parse HEAD` at seating: the pick with its proofs; unit A's arm with its plants; unit B's measure, its pages, the
-pictures' README in short; unit C with its guard condition by condition, its plants and its gates by name; FOR THE
-OWNER, a line a person can read for each thing a visitor will see or read differently on each face, old beside new;
-FOR THE OWNER'S SIGNING (anything of COMMON point 8); FOR THE JOINER; and at the close a RESUME PLAN a successor can
-start from alone. CLOSE: `LOOK FRAME 2 BUILT <sha>` (saying which units) or `LOOK FRAME 2 STOP <where>`.
+rev-parse HEAD` at seating: the pick with its proofs; unit A's arm with its plants; unit B's measures (B1's table of
+four parts, B2's), its pages, each pictures' README in short; unit C with its guard condition by condition, its plants
+and its gates by name; FOR THE OWNER, a line a person can read for each thing a visitor will see or read differently
+on each face, old beside new; FOR THE OWNER'S SIGNING (anything of COMMON point 8); FOR THE JOINER; and at the close a
+RESUME PLAN a successor can start from alone. CLOSE: `LOOK FRAME 2 BUILT <sha>` (saying which units) or `LOOK FRAME 2
+STOP <where>`.
 
 YOUR CONTEXT LINE: 300,000 by your own estimate. End each message to the chair with one line, `context, by my
-estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: the pick's sha with its proofs; unit A's sha
-with its plants in a line; unit B's measure; the pages' sha; the pictures' sha at once; each commit of unit C with its
-plants; a STOP at once; the close. Before each new unit and before your close, fetch the chair's record and read the
-chair's entries newer than your seating that name the look, the frame, the module or your seat (COMMON point 12).
+estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: the pick's sha with its proofs; B1's
+measure; B1's pages' sha; B1's pictures' sha at once; the same three for B2; unit A's sha with its plants in a line;
+each commit of unit C with its plants; a STOP at once; the close. Before each new unit and before your close, fetch
+the chair's record and read the chair's entries newer than your seating that name the look, the frame, the module or
+your seat (COMMON point 12).

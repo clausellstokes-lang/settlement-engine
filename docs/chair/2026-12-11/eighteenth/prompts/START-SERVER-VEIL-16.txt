@@ -1,6 +1,7 @@
 SERVER-VEIL 16: the start file (a builder seat of the eighteenth chair, seated BY POINTER AND BY GUARANTEE: where the
 lane's table ends, measured first; then the cures, in the lane's own form; then the proofs that no answer moves and
-the table for the owner's signing; written 19:11 UTC on 2026-12-11)
+the table for the owner's signing; written 19:11 UTC on 2026-12-11; AMENDED 19:50 UTC on 2026-12-11 by the chair's
+entry E-48 point 8: the owner has answered his open question, and what it answers is yours to measure and to cure)
 
 You are SERVER-VEIL 16, a builder seat of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -48,10 +49,11 @@ hosted database, never the `supabase` command), with a case set of your own in t
 FOR EACH THING THAT LIES OUTSIDE THE TABLE: do the guarantee's own words hold on it, yes or no, by execution, beside a
 control (the same record with nothing hidden; the same record served with no hide). THE TABLE OF WHAT YOU FOUND GOES
 TO THE CHAIR BY MESSAGE ONLY, each find under a short label of your own. STATE carries the labels and one word for
-each (holds; does not hold; not executed, and why) and nothing of how. A find that rests on the owner's open question
-(a share's frozen copy taken before a hide) is NAMED under its label and LEFT: nothing is built on it. If you find
-nothing outside the table that breaks the guarantee's words, say so with what you ran: that is a result, and the
-reader after you will look again.
+each (holds; does not hold; not executed, and why) and nothing of how. THE OWNER'S OPEN QUESTION IS ANSWERED (his word
+of 2026-12-11, E-48 point 8): THE GUARANTEE'S WORDS HOLD ON A SHARE'S FROZEN COPY TAKEN BEFORE THE HIDE, AS ON EVERY
+OTHER SERVED COPY. A find that rests on it is a find like the others: measured here, and cured in unit 2 where the
+lane's form can cure it. If you find nothing outside the table that breaks the guarantee's words, say so with what you
+ran: that is a result, and the reader after you will look again.
 
 UNIT 2, THE CURES, EACH OF THE LANE'S FORM AND NO OTHER: on the served copy only, after the veil; the stored record
 and every stored address untouched; ids parsed whole by their grammar and strings compared whole; no key moves; a
@@ -59,9 +61,10 @@ record that hides nothing is served as before; the server and its client twin pu
 RED FIRST, a commit a find: its arm beside the lane's arms (STATE names the files), red at your base on the find and
 green at your commit, and A PLANT FOR EACH ARM, each planted file restored with its sha256 equal. The chain's changes
 are made in the lane's own migration file, as every seat of the lane has made them; `supabase/applied-head.json` is
-not edited; nothing under `supabase/functions` moves; no bundle is built. A CURE THAT CANNOT TAKE THAT FORM, because
-it would change what is stored, a key, what a maker is shown of his own town, or what any client role may execute, IS
-A STOP with what you found, by message.
+not edited; nothing under `supabase/functions` moves; no bundle is built. THE FROZEN COPY is cured in that form and no
+other: on what is served, where it is served; the stored copy is not rewritten. A CURE THAT CANNOT TAKE THAT FORM,
+because it would change what is stored, a key, what a maker is shown of his own town, or what any client role may
+execute, IS A STOP with what you found, by message.
 
 UNIT 3, THE PROOFS THAT NO ANSWER MOVES, AND THE OWNER'S TABLE, after your last commit that changes a function of the
 lane's migration. THE HASH RUN by STATE's own commands (your seating tip against your tip; both chains; the lane's
@@ -79,11 +82,10 @@ is guaranteed and whether it stands, never how a withheld thing could reach a vi
 to the chair BY MESSAGE ONLY. A scratch measure is a test file listed in `.git/info/exclude` and deleted before any
 push, as STATE says.
 
-NOT YOURS, whatever you find: the owner's open question and anything that would be built on it; a new stored key or
-shape; any file of another lane that mints the ids the veil reads (STATE lists the families both lanes touch: name
-what you see for the joiner and change nothing of theirs); the reader's branch; the hosted database, the `supabase`
-command, an edge bundle; the reds that stand at the lane's base (STATE names four tests and places each: you cure none
-and add none).
+NOT YOURS, whatever you find: a new stored key or shape; any file of another lane that mints the ids the veil reads
+(STATE lists the families both lanes touch: name what you see for the joiner and change nothing of theirs); the
+reader's branch; the hosted database, the `supabase` command, an edge bundle; the reds that stand at the lane's base
+(STATE names four tests and places each: you cure none and add none).
 
 GATES at each commit, by name: the lane's arm files and the files STATE lists as green by name beside them; eslint on
 each changed file; the strict type check of the domain at its ceiling (a figure that would rise is the owner's to

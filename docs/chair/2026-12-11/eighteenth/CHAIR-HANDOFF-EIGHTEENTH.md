@@ -2443,3 +2443,140 @@ The pick-up file beside this one is kept current; this file is the record of rul
 
   - 3. THE COUNT, four, unchanged. SITE-PAGE SIGNIN 16 is at its last unit (its tables in STATE, then its close);
     SITE-PAGE CREATE Q takes its lane when it has closed and been read idle with nothing unpushed.
+
+- **E-48 THE OWNER'S WORDS OF THE EVENING: THE SEARCH'S NAMED THINGS ARE BUILT; HIS RAIL, AND THAT IT CAN BE SHUT; THE
+  SEVEN CARRIED QUESTIONS ALL ANSWERED; THREE SEATS CLOSED; THE ORDER (written 19:52 UTC on 2026-12-11).**
+
+  - 1. THE OWNER'S WORDS, in this chat on 2026-12-11.
+    - (a) At about 19:33 UTC. "Anything waiting on me?" Of the dossier's frame: "So we have the bookmarks for the
+      dossier on the left hand side, why don't we put the actions on the left side as well underneath the bookmark?
+      Both book mark and actions are floating? Of course making their designs more consistent but a very good
+      distinction that they are not the same? What are your thoughts or do you have a better one?" And under the
+      things of Create's search that the chair had named for him and built nothing on (E-42 point 3, sent to him at
+      about 18:50 UTC; he quoted them back: several words matching only as one phrase, where the chair would make it
+      every word in any order; "Force All" and "Exclude All" acting on the whole list; Escape; a screen reader told
+      neither the count nor whether a category is open): "I defer all judgement to you" and "Build what you want".
+    - (b) The chair answered at about 19:35 UTC: the search's things are the chair's to rule and go to the Create
+      builder; of the seven carried questions the chair would settle five by its own judgement, each named to him with
+      its answer, and it asked his word on the two that are security posture, the second and the seventh.
+    - (c) At about 19:45 UTC. "To 2 and 7 yes". And of the rail: "For the whole bookmarks and actions section, have an
+      optional collapsible so that if users want the dossier mostly end to end they can. But still retrievable but
+      consistent with design. Maybe as a small subtle horizontal consistent with them bookmark graphic that would only
+      show when collapsed (though the default is that when a user opens into the page everything is already open) that
+      floats at where the bookmark and action would start. Feel free to refine".
+    - (d) WHAT THESE WORDS ARE AND ARE NOT. They hand the chair the judgement on what he named. They grant nothing of
+      "What stays the owner's alone" in the pick-up file. Every wording and every look built on them goes to him old
+      beside new and stays his to strike.
+
+  - 2. THE SEARCH: EVERY WORD, IN ANY ORDER (cure (j) of the Create builder's amended start file). The text is cut
+    into words at its spaces; a row matches when every word is found in what that row is searched by today, in any
+    order; a text of one word matches as today. The pin's texts of several words may match more rows than they did as
+    a phrase and never fewer: each moved figure old beside new, by the pin's own tool.
+
+  - 3. THE SEARCH: THE THREE BULK BUTTONS ACT ON WHAT THE PANEL SHOWS (cure (k)). THIS REVERSES THE LANE'S RULING (d),
+    that they act on the whole list whatever the text shows. Where a panel's list is narrowed, by the text, by a
+    filter other than "All", or by both, "Force All", "Reset" and "Exclude All" act on the rows then shown and on no
+    other. At rest they act on the whole list and send what they send today. THEIR WORDS SAY WHICH, in the chair's
+    wording and under the owner's veto, only while the list is narrowed: "Force All" reads "Force shown", "Reset"
+    reads "Reset shown", "Exclude All" reads "Exclude shown". "Reset" goes with the other two because a person who
+    narrows a list and meets three buttons in a row takes the three to mean the same rows.
+
+  - 4. THE SEARCH: ESCAPE CLEARS THE FIELD (cure (l)). With a text standing, Escape in the field empties it and the
+    focus stays in the field; with none, the key is left alone.
+
+  - 5. THE SEARCH: A SCREEN READER IS TOLD WHAT THE EYE IS SHOWN (cure (m)). Every head that opens a list says whether
+    it is open. The counts are said once the typing rests, in words the page already prints: no new word.
+
+  - 6. THE RAIL (the owner's design of 1 (a); the chair's answer to him was yes, with two changes of its own, each to
+    be drawn beside his). RULED FOR THE SAMPLE PAGES, and for nothing live before he has seen them:
+    - (a) ONE RAIL ON THE LEFT at a desk: the section list and under it the dossier's actions, in one pinned column;
+      nothing of the frame on the right. Today the saved dossier's panel titled "Actions" is pinned on the right, and
+      at some widths it stands over the opened words of a "?" (E-39 point 4).
+    - (b) THE ACTIONS ARE THE LIVE PANEL'S, its words and its order; no icon. A visitor's rail is the list alone.
+    - (c) ALIKE AND NOT THE SAME: places in the list's drawing; verbs in the kit's verb drawing, the main one
+      stronger; the live title "Actions" as a label; one hairline between.
+    - (d) TWO PLACEMENTS, DRAWN BOTH WAYS FOR HIM: the actions directly under the list (his); the actions at the
+      rail's foot, the list scrolling inside itself where the window is short (the chair's: a list's length changes
+      from tab to tab, and the actions then never move).
+    - (e) UNDER 60rem ONE DOCKED ROW: "Jump to" at the left as built, the actions at the right.
+    - (f) THE BAR ON HIS FACE says which town it is and keeps of his verbs only the way back and the rename; every
+      other verb is the rail's. So the bar is one thing on every face, and a visitor's is the same bar without those
+      two.
+    - (g) READ IN THE CODE BY THE CHAIR AND NOT MEASURED IN A BROWSER
+      (`src/components/settlementDetail/SettlementDossierHero.jsx`, `src/components/settlement/NextActionRail.jsx`,
+      `src/components/primitives/ActionRail.jsx`): the live panel offers one main action and up to about seven more,
+      five shown and the rest behind "Show more"; on a phone it falls below the whole dossier. Told to him so.
+
+  - 7. THE RAIL CAN BE SHUT (his words of 1 (c)). RULED FOR THE SAMPLE: open on every arrival; ONE CONTROL IN ONE
+    PLACE: the rail has a head line that never moves; open, it carries "Jump to" and at its right "Hide"; shut, the
+    head line alone is left as a small slip pinned where the rail starts, carrying "Jump to" and "Show", and the sheet
+    takes the rail's width; drawn a second way beside it, the slip carrying the name of the section in view; at a desk
+    only, since the docked row takes no width. "Hide" and "Show" are the chair's wording under his veto.
+    - (a) ASKED OF THE OWNER AT ABOUT 19:47 UTC, NOT YET ANSWERED: one new browser storage key, kept on the device,
+      that remembers a rail left shut. It is his to grant (a new stored setting); the chair recommended it. Until he
+      grants it nothing is stored and no plan assumes it.
+
+  - 8. THE SEVEN CARRIED QUESTIONS (the pick-up file's "The owner", item 2) ARE ALL ANSWERED.
+    - (a) BY THE OWNER'S WORD OF 1 (c), the two that are security posture. THE SECOND: a new password set from a reset
+      link signs the account out everywhere, AS BUILT: kept, and nothing to build. THE SEVENTH: THE VEIL'S GUARANTEE
+      HOLDS ON A SHARE'S FROZEN COPY TAKEN BEFORE THE HIDE, as on every other served copy: SERVER-VEIL 16 measures it
+      and cures it in the lane's form (its start file is amended); a cure that would change what is stored is a STOP
+      that comes back to him.
+    - (b) BY THE CHAIR'S JUDGEMENT UNDER HIS WORDS OF 1 (a), each named to him with its answer at about 19:35 UTC and
+      struck by him in none. THE FIRST: the Account page's reset mail lands on New password (E-36 point 5: two lines,
+      nothing on his hosted service): SIGNIN 17, before the lane's reader. THE THIRD: the Surveyor's tab on a phone
+      takes form B, hung from the header, and no page changes: a builder on `lane/site-defects-e-2026-12-08`. THE
+      FOURTH: on a short page the heading, the line under it and the closing link stand in the middle; on short pages
+      only: the ground's next builder. THE FIFTH: the Rumors and War teasers carry one mark, "Under development"; a
+      promise of a date is a sentence that sells and stays his to write: the doors' next builder. THE SIXTH: at the
+      return off the Library, the check for another device's change, with the Library's own refusal and words:
+      ENGINE-CURE 17.
+    - (c) Each of (b) needs its start file. None is seated by this entry.
+
+  - 9. ENGINE-CURE 16 CLOSED `BUILT b8b69232d1` (units A, B and C; its word of 19:43 UTC; the tip read by name at
+    19:46; the session read idle with nothing unpushed).
+    - (a) UNIT B ACCEPTED (944815263c, bdc2d3bff8): the DM layer's re-derive and the Surveyor workshop's Build tab
+      each say what the service refuses, in words the page already has; arms red at 233ccd23e1 and green after; plants
+      E-76 to E-82. NAMED BY THE SEAT, for the seat that opens the Realm: the re-derive's refusal shows only where a
+      notice is mounted, and the Realm page mounts none.
+    - (b) UNIT C ACCEPTED (b8b69232d1): AN EVICTED PAGE SHOWS ITS NOTICE, AND THE RETURN GIVES THE SAVE BACK, WHATEVER
+      ORDER A RENEWAL OF THE SAME ACCOUNT AND THE PAGE'S OWN SIGN-OUT ARRIVE IN. The cure is twelve lines of
+      `src/store/authSlice.js`, read by the chair; the arm is `tests/ui/evictedSaveRenewalOrder.test.jsx`, red at
+      bdc2d3bff8 and green at the tip; plants E-83 and E-84. No word a visitor reads changed.
+    - (c) ROWS FOR THE LANE'S READER. (i) The seat's line 14, read from the code and not executed: if the page's own
+      sign-out never completes, the notice stays and a renewal does not take it away. EXECUTE IT, and say what a
+      person can then do: does signing in again, or loading the page again, bring the page back. (ii) The cure rests
+      on the order in which the sign-in library hands its events on: at the meeting with the sign-in lane's change to
+      `src/lib/auth.js` the arm is run by name (the joiner's list, item 15). (iii) One red at its tip is the base's:
+      the count of migrations that `ARCHITECTURE.md` states (red at 233ccd23e1 in a clean tree as well).
+    - (d) NEXT ON THE LANE: a reader of units A to C and of the earlier builders' plants; ENGINE-CURE 17 for point 8's
+      sixth.
+
+  - 10. LOOK HOUSES 3 STOPPED AT ITS CONTEXT LINE at cc62572c31 (its word of 19:43 UTC; the tip read by name at 19:46;
+    read idle with nothing unpushed): units W, the pick, 0 and W2 built; units 1 and 2 (Services) not started; its
+    resume plan is in the houses' STATE.
+    - (a) UNIT W2 ACCEPTED (cc62572c31; the sheet and four lines of the twin read by the chair). MEASURED: no town of
+      the fixtures or of the sixty holds a name longer than its row (the longest are 174 px and 256 px against a row
+      of 300 to 332 px at 390). On hand-built names the twin now does what the live tab does for a name of several
+      words (it wraps inside itself, nothing past the edge) and better for one word longer than its row: the live tab
+      lets it run 491 to 622 px past the edge, the twin breaks it inside.
+    - (b) THE ONE DECLARATION MORE THAN ASKED IS KEPT. E-45 point 2 asked for no worse than the live tab; a word
+      broken inside its row is read whole where a word past the edge is not.
+    - (c) AN ARM IS OWED, the successor's first commit. The cure sets the run of names to no type size and gives each
+      child its size back, so a word written straight into the run would be drawn at no size while every arm that
+      reads words stays green. THE RUN HOLDS NO TEXT OF ITS OWN BUT SPACES: an arm, with a plant.
+    - (d) THE SUCCESSOR IS LOOK HOUSES 4: that arm, then Services' twin from the kept draft. Its start file is owed.
+
+  - 11. SITE-PAGE SIGNIN 16 CLOSED `BUILT c08b185b53` (its word of 19:31 UTC; the tip read by name at 19:36 and 19:46;
+    read idle with nothing unpushed). The last commit is STATE alone: the openers' table at the tip and a table for
+    the lane's reader over all 28 product files. ACCEPTED. The lane's reader is not cut from this tip: SIGNIN 17
+    builds point 8's first before it.
+
+  - 12. THE COUNT AND THE ORDER. At 19:46 UTC one seat ran, LOOK LEDGER 2, and three lanes stood free. E-44 point 2's
+    split stays the rule and is broken once, said here: THE LOOK HOLDS THREE LANES UNTIL LOOK LEDGER 2 CLOSES. The
+    houses' branch is the longest chain of the release and is not left without a writer; the frame is what every
+    switch waits on, and the owner is designing it tonight. SEATED ON THIS ENTRY'S PUSH: LOOK FRAME 2 and SITE-PAGE
+    CREATE Q, each on its amended start file (both amended files are on the record with this entry, with SERVER-VEIL
+    16's). NEXT, when its start file is on the record: LOOK HOUSES 4. AT LOOK LEDGER 2'S CLOSE the freed lane is the
+    rest's: SERVER-VEIL 16. After them, each at the next lane of its side: SIGNIN 17, the engine's reader, the look's
+    own lane's next builder.
