@@ -3,7 +3,7 @@ import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { FS, MUTED, SP, sans, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
 import { MapPin, Coins, Building2, Shield, Swords, Users, History, Package, CircleCheckBig, Compass, Cog, StickyNote, Sparkles, Drama, ScrollText, Clock } from 'lucide-react';
-import { useStore } from '../store/index.js';
+import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import LifecycleSpine from './primitives/LifecycleSpine.jsx';
@@ -31,16 +31,13 @@ import { useCrossSettlementFocus } from './dossier/useCrossSettlementFocus.js';
 import { RealmEntityContext } from './map/RealmEntityContext.jsx';
 import { useRealmEntityNav } from './map/useRealmEntityNav.js';
 import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
-import { viewerCanAuthor } from '../lib/viewerAuthority.js';
+import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; // D-10a: the preview's title homes
 // P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
 // first-saved + ledger-unspent state; renders nothing otherwise.
 const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
 // P106 / E-2 — Pending changes drawer (queue + cascade preview).
 // Self-gates inside on flag + pending queue presence.
 const PendingChangesBar = lazy(() => import('./dossier/PendingChangesBar.jsx'));
-// P130 / O-2 — First-dossier teaching callouts. Self-gates on
-// flag + signed-in + savedCount===0; renders nothing otherwise.
-const FirstDossierCallouts = lazy(() => import('./dossier/FirstDossierCallouts.jsx'));
 // P142 / D-6 — Phone-optimized "at the table" view. Mounted only when
 // flag('tableView') && userPrefs.tableViewOpen, so the chunk loads the
 // moment the user opens it and never before.
@@ -361,7 +358,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // unaffected.
   const aiIsFullSettlement = !!(aiSettlement && (aiSettlement.name || aiSettlement.npcs || aiSettlement.institutions));
   const showNarrative = storeShowNarrative && aiIsFullSettlement;
-  const activeSettlement = showNarrative ? aiSettlement : rawSettlement;
+  const activeSettlementShown = showNarrative ? aiSettlement : rawSettlement; const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : activeSettlementShown), [playerView, activeSettlementShown]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
   const chronicle = React.useMemo(
@@ -452,7 +449,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const publicDossier = readOnly && !saveId;
   // THE VOICES' AUDIENCE (S-G1, the chair's ruling E28 point 12): the owner's own page hears the townspeople's quotes;
   // the shared page and the player view hear none. Given ONCE, here, with the record every card's slot reads.
-  const voicesCustomTraditions = useStore(s => s.customContent?.traditions);
+  const voicesCustomTraditions = useStore(shownCustomTraditions);
   const voicesAudience = React.useMemo(() => ({
     audience: !playerView && !publicDossier ? 'owner' : 'reader',
     settlement: rawSettlement,
@@ -710,9 +707,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       // Preview mode (view-time deriveFoundingTraditions) until the T-2 mover writes
       // the settlement.traditions mirror; then this same tab renders the live state.
       case 'traditions': return <TraditionsTab settlement={s} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
-      // The first-dossier teaching callouts and the Table View trigger moved here when the
-      // DM Summary tab, which carried both, was removed (X-5). The callouts self-gate inside.
-      case 'overview':   return <>{!readOnly && <Suspense fallback={null}><FirstDossierCallouts /></Suspense>}<OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => useStore.getState().setUserPref?.('tableViewOpen', true) : undefined} /></>;
+      // The Table View trigger moved here when the DM Summary tab, which carried it, was
+      // removed (X-5). A first dossier opens with no teaching card (site defects T, 2026-12-06).
+      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => useStore.getState().setUserPref?.('tableViewOpen', true) : undefined} />;
       case 'economics':  return <EconomicsTab settlement={s} narrativeNote={null} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       case 'services':   return <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'institutions': return <InstitutionsTab settlement={s} canAuthor={npcAuthoringAllowed} publicDossier={publicDossier} playerView={playerView} />;
@@ -920,9 +917,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         {!flag('settlementWorkbench') && !publicDossier && !playerView && (
           <Suspense fallback={null}><PendingChangesBar /></Suspense>
         )}
-        {/* P130 / O-2 — First-dossier teaching callouts render INSIDE the Overview tab
-            (they moved there with the DM Summary tab's removal, X-5), not as a banner
-            above every tab — see renderTab's 'overview' case. */}
         {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the group strip (P102 / D-1). */}
         <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>
         <DossierGroupTabStrip

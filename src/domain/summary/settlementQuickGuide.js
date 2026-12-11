@@ -1166,7 +1166,7 @@ function composePressure(settlement) {
 function selectImportantPeople(settlement) {
   const npcs = Array.isArray(settlement.npcs) ? settlement.npcs : [];
   return npcs
-    .map((npc, index) => ({ npc, index }))
+    .map((npc, index) => ({ npc: npcGoalShownOf(settlement, npc), index })) // FAITH-CURE D-3b
     .filter(({ npc }) => npc && typeof npc === 'object')
     .sort((left, right) => {
       const powerDelta = numericPower(right.npc) - numericPower(left.npc);
@@ -1297,3 +1297,4 @@ function sentence(value) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { exportsAsPrinted, tradeListsAsPrinted } from '../display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
+import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves

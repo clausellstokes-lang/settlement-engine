@@ -7,10 +7,10 @@
     "    npx vitest run tests/lint/tuningRegister.walker.test.js",
     "The refreeze EXITS NON-ZERO by design; the proof is a separate ordinary run."
   ],
-  "measuredAtSha": "89bb03650686134be3d631c0a170e3cc48f3d598",
-  "measuredBy": "close2 (AR-9)",
-  "date": "2026-12-04",
-  "note": "CLOSE 2, the chair ruling AR-9: src/domain/display/systemStateLinesShown.js reads the power desk seat read (cohesionWeave.js :: seatLensOf), so QUADRANT_TUNING gains one dependent; no tuning value moved",
+  "measuredAtSha": "d1ead1ba10633afd281758d7c078844c0fb692f6",
+  "measuredBy": "close2 (the third join)",
+  "date": "2026-12-05",
+  "note": "the third join: SEAT_CIRCUMSTANCE_TUNING dependents moved (buy-hire BH-4 4153ab12c: townOffers.js; MS-1 rule: tradeListDisplay reaches townOffers -> seatCircumstances); no value moved",
   "schemaVersion": 1,
   "trees": {
     "p1": [
@@ -1959,6 +1959,7 @@
         "cuts.priorityFrom": 70
       },
       "dependents": [
+        "src/domain/display/townOffers.js",
         "src/domain/rulingPowerCoup.js",
         "src/domain/worldPulse/applyWorldPulse.js",
         "src/domain/worldPulse/applyWorldPulseFactionRoster.js",

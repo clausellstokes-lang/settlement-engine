@@ -224,9 +224,17 @@ describe('EM-F1b — the surfaces that state the count', () => {
     expect([bar.getAttribute('aria-valuenow'), bar.getAttribute('aria-valuemax')],
       'THREE OF THREE: the gauge reads the three real saves against the three-slot cap').toEqual(['3', '3']);
     const label = screen.getByTestId('quota-label').textContent || '';
-    expect(label, 'and the remaining-count sentence beside it is the honest one')
-      .toMatch(/0 of 3 saves left on Wanderer/);
-    expect(label, 'with the at-cap state carried in text, not colour alone').toMatch(/at cap/);
+    // The at-cap state is carried in text, not colour alone: by the ruled label (RULED-7 H3 cut the tail "· at cap"),
+    // which differs from the label one save under the cap.
+    expect(label, 'and the remaining-count sentence beside it is the honest one, the ruled label at the cap')
+      .toBe('0 of 3 saves left on Wanderer.');
+    expect(label, 'the ruled label prints no "at cap"').not.toMatch(/at cap/); // anchored: the toBe above pins this label whole
+    // T-40: a word a person hears is a word of the page, and it is the printed one.
+    expect(bar.getAttribute('aria-valuetext'), 'at the cap the spoken text is the printed label').toBe(label);
+    cleanup();
+    render(createElement(SaveQuotaMeter, { tier: 'free', used: FREE_CAP - 1, max: FREE_CAP }));
+    expect(screen.getByTestId('quota-label').textContent, 'the state at the cap reads apart from one save under it')
+      .not.toBe(label);
 
     // THE DISCRIMINATION, AND THE SENTENCE THAT ACTUALLY LIED. Handed the UNFILTERED five
     // the gauge announces 5 against a maximum of 3 — an impossible state a screen reader

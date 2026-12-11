@@ -14,14 +14,15 @@
  *
  * Truth lives on the server: shareMap / unshareMap / updateMapGalleryMetadata own
  * the publish state; this component owns no truth, only the editor draft. The
- * public world snapshot is built here (serializeWorldSnapshotPublic) and passed to
- * shareMap as-is — the serializer is the security boundary, not this UI.
+ * public world snapshot is built by mapShareSnapshot.js (serializeWorldSnapshotPublic,
+ * its chronicle read through the players' feed) and passed to shareMap as-is — the
+ * serializer and the feed are the security boundary, not this UI.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { shareMap, unshareMap, updateMapGalleryMetadata, fetchCampaignGalleryFields } from '../../lib/gallery.js';
-import { serializeWorldSnapshotPublic } from '../../domain/display/worldSnapshotPublic.js';
+import { mapShareWorldSnapshot } from './mapShareSnapshot.js';
 import { buildRealmArcSummary } from '../../domain/display/realmArcSummary.js';
 import { captureMapThumb, captureCampaignThumb } from '../../lib/mapThumb.js';
 import {
@@ -35,6 +36,7 @@ import {
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { t } from '../../copy/index.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -166,9 +168,11 @@ export default function MapShareEditor({
   // fallback, never a write. The campaign-load SELECT omits the 088 gallery
   // columns, so the prop cannot be trusted as the persisted truth on first mount.
   const [importable, setImportable] = useState(undefined);
-  // The five living-world sections an owner may reveal. Default ALL ON; a saved
-  // share seeds from the persisted enabled-keys (an empty list still means "none
-  // on", so only a null/absent seed falls back to every key).
+  // The four living-world sections an owner may reveal (WORLD_SECTIONS: the ones the
+  // server stores). Default ALL ON; a saved share seeds from the persisted enabled-keys
+  // (an empty list still means "none on", so only a null/absent seed falls back to every
+  // key). A persisted key the editor does not offer (a chronicle saved before SHARE 2) is
+  // inert: every write reads the enabled keys through ALL_SECTION_KEYS.
   const [enabledSections, setEnabledSections] = useState(() => new Set(
     Array.isArray(galleryWorldSections) ? galleryWorldSections : ALL_SECTION_KEYS,
   ));
@@ -287,13 +291,12 @@ export default function MapShareEditor({
     const includeWorld = shareCampaign && anySectionOn;
     const sectionOpts = {
       worldClock: enabledSections.has('worldClock'),
-      chronicle: enabledSections.has('chronicle'),
       pantheon: enabledSections.has('pantheon'),
       warNetwork: enabledSections.has('warNetwork'),
       dashboard: enabledSections.has('dashboard'),
     };
     const snapshot = includeWorld
-      ? serializeWorldSnapshotPublic(worldState, regionalGraph, memberList, sectionOpts)
+      ? mapShareWorldSnapshot(worldState, regionalGraph, memberList, sectionOpts)
       : null;
     return {
       kind: shareCampaign ? 'map_with_campaign' : 'map',
@@ -434,6 +437,9 @@ export default function MapShareEditor({
       {shareCampaign && (
         <WorldSectionToggles enabled={enabledSections} onToggle={setEnabledSections} />
       )}
+      <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
+        {t('gallery.hidingIsNotProtection')}
+      </p>
       <Field label="Public description">
         <GalleryDescriptionEditor value={description} onChange={setDescription} />
       </Field>

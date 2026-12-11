@@ -98,12 +98,13 @@ describe('the landing prose quotes the fixture it is about', () => {
     expect(unheld, 'the brief body names an arrival detail the fixture prose no longer carries').toEqual([]);
   });
 
-  it('the closer states the run the fixture actually performed', () => {
-    expect(
-      landing.closer.sub,
-      `the closer says a span the fixture does not carry (fixture.weeks: ${fixture.weeks}).`,
-    ).toContain(spellUnderThousand(fixture.weeks));
-    expect(landing.closer.sub).toContain(fixture.town.name);
+  // The closer's line that stated the run ("Cnocby took one click and twelve weeks ...") was cut
+  // (RULED-1 L9, 2026-12-08): the band's point is its button. The closer now states no span, so
+  // there is nothing of the fixture's for it to say wrongly; this arm holds that it says none.
+  it('the closer states no run of its own (its span line was cut)', () => {
+    expect(landing.closer.sub, 'a closer line came back: ground it against fixture.weeks').toBeUndefined();
+    // anchored: closer.h2 is the band's rendered heading, found by tests/ui/homeLanding.test.jsx
+    expect(landing.closer.h2).not.toMatch(/\bweeks?\b/);
   });
 
   it('the realm body names the town and the span the advance card shows', () => {
@@ -178,9 +179,11 @@ describe('the landing prose quotes the fixture it is about', () => {
       ['turned to the faith of vael', 'cnocby turns to the faith of vael'],
       ['the split between the faiths', 'the split between the faiths'],
       ['war footing', 'war footing'],
-      ['uathach o\'neill set out to shield their people', 'uathach o\'neill shields their people'],
-      ['crime took hold', 'crime takes hold'],
-      ['its trade routes had broken down', 'trade routes break down'],
+      // 2026-12-06 (SITE-DEFECTS C, P40): re-grounded with body2 on the third join's timeline at lf-033 (64fcebd4dc);
+      // Uathach O'Neill and the broken trade routes out, Étaín Sullivan in; five beats narrated, the Elder Council's
+      // week-6 contest unnarrated (the paragraph says only what the card shows, not all of it).
+      ['étaín sullivan set out to shield their people', 'étaín sullivan shields their people'],
+      ['crime had taken hold', 'crime takes hold'],
     ]) {
       expect(
         headlines,
@@ -190,6 +193,14 @@ describe('the landing prose quotes the fixture it is about', () => {
       ).toContain(inFixture);
       expect(body, `realm.body2 stopped narrating the "${inFixture}" beat (it read "${inProse}")`).toContain(inProse);
     }
+  });
+
+  // P40 (2026-12-06): the beat the paragraph puts AT "week twelve" is the card's Week 12 row, not merely a row.
+  it('the beat body2 places at week twelve is the advance card\'s Week 12 row', () => {
+    const last = fixture.realm.advance.find((entry) => entry.week === `Week ${fixture.weeks}`);
+    expect(last, `the advance card has no Week ${fixture.weeks} row`).toBeTruthy();
+    expect(last.headline.toLowerCase(), 'the card\'s last row is no longer crime taking hold').toContain('crime takes hold');
+    expect(landing.realm.body2.toLowerCase()).toContain(`by week ${spellUnderThousand(fixture.weeks)} crime had taken hold`);
   });
 
   it('the 01 body previews the receipts §02 prints, in the engine\'s own terms', () => {
@@ -259,13 +270,17 @@ describe('the keys the rewrite retired stay retired', () => {
     expectAbsentWithAnchor(Object.keys(landing.realm), 'whyTraceTag', 'whyTraceTitle', 'landing.realm copy block');
     expectAbsentWithAnchor(Object.keys(landing.brief), 'cta', 'forgeExact', 'landing.brief copy block');
     expectAbsentWithAnchor(Object.keys(landing.brief), 'link', 'forgeExact', 'landing.brief copy block');
-    expectAbsentWithAnchor(Object.keys(landing.forge), 'cta', 'readOn', 'landing.forge copy block');
-    expectAbsentWithAnchor(Object.keys(landing.commons), 'cta', 'readOn', 'landing.commons copy block');
+    expectAbsentWithAnchor(Object.keys(landing.forge), 'cta', 'waypoint', 'landing.forge copy block');
+    expectAbsentWithAnchor(Object.keys(landing.commons), 'cta', 'waypoint', 'landing.commons copy block');
+    // The two "Read on" hand-offs were cut as signposts (RULED-1 L7, 2026-12-08), keys and links together.
+    expectAbsentWithAnchor(Object.keys(landing.forge), 'readOn', 'waypoint', 'landing.forge copy block');
+    expectAbsentWithAnchor(Object.keys(landing.commons), 'readOn', 'waypoint', 'landing.commons copy block');
+    expectAbsentWithAnchor(Object.keys(landing.closer), 'sub', 'waypoint', 'landing.closer copy block');
     // The keys the rewrite KEPT, named so a reader of this file can see what the
     // anchors above are standing on.
     expect(landing.realm.derivedLine, 'the advance card lost its footer key').toBeTruthy();
-    expect(landing.forge.readOn, 'the forge hand-off is missing').toBeTruthy();
-    expect(landing.commons.readOn, 'the commons hand-off is missing').toBeTruthy();
+    expect(landing.forge.waypoint, 'the forge stop lost its label').toBeTruthy();
+    expect(landing.commons.waypoint, 'the commons stop lost its label').toBeTruthy();
   });
 
   it('the realm keeps its launch-locked ask (a lane may not delete a lock instrument)', () => {

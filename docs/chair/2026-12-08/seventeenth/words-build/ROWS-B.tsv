@@ -1,0 +1,440 @@
+ruling	table	row	file	mark
+RULED-1	NOT-AI.md	6	`src/lib/emailTemplates.js:46`	cut
+RULED-1	NOT-AI.md	7	`src/components/howto/HandbookVoiced.jsx:58-60`	cut ("The town itself is simulated, neve
+RULED-1	NOT-AI.md	8	`src/components/howto/HandbookVoiced.jsx:48-49`	cut of three words
+RULED-1	NOT-AI.md	9	`src/components/HowToUse.jsx:229-231`	cut
+RULED-1	NOT-AI.md	10	`src/components/HowToUse.jsx:219-220`	cut of three words
+RULED-1	NOT-AI.md	11	`src/components/about/CompareSection.jsx:75-83`	cut (72 words)
+RULED-1	NOT-AI.md	12	`src/components/about/CompareSection.jsx:71`	changed, (c) one word
+RULED-1	NOT-AI.md	13	`src/components/about/CompareSection.jsx:99-101`	cut of two words, the list re-joined
+RULED-1	NOT-AI.md	14	`src/lib/routes.js:150`; `src/lib/seo.js:135`; `scripts/generate-sitem	none
+RULED-1	NOT-AI.md	15	`src/components/howto/AboutManifesto.jsx:368-371`	cut of one sentence (30 words). The band
+RULED-1	NOT-AI.md	16	`src/components/howto/AboutManifesto.jsx:153-154`	cut of four words
+RULED-1	NOT-AI.md	17	`src/components/howto/AboutManifesto.jsx:242`	cut. FOR THE CHAIR (i), section 2
+RULED-1	NOT-AI.md	22	`src/components/legal/TermsPage.jsx:50-52`	LEGAL: listed and proposed only (the rul
+RULED-2	PAGE-about.md	H1	`routes.js:82` (the tab title, `titleForView`, `routes.js:395`)	changed (a): the eyebrow prints "What th
+RULED-2	PAGE-about.md	H2	`seo.js:83` (the description, search results and link cards)	kept: FOR THE OWNER, table 2
+RULED-2	PAGE-about.md	H3	`AboutWhatThisIs.jsx:41` (eyebrow)	kept
+RULED-2	PAGE-about.md	H4	`AboutWhatThisIs.jsx:42` (the h1)	kept
+RULED-2	PAGE-about.md	H5	`AboutWhatThisIs.jsx:43` (subtitle)	kept
+RULED-2	PAGE-about.md	B1-0	`logo.js:101` printed by `HouseColophon.jsx:49`, mounted at `AboutMani	kept
+RULED-2	PAGE-about.md	B1-1	`AboutManifesto.jsx:125-130` (the lead)	changed (a)
+RULED-2	PAGE-about.md	B1-2	`aboutSchematics.jsx:18`, `:59` (the loop's stations and their numbers	kept
+RULED-2	PAGE-about.md	B1-3	`aboutSchematics.jsx:44` (the label on the return arc)	kept
+RULED-2	PAGE-about.md	B1-4	`aboutSchematics.jsx:35` (alt text)	kept
+RULED-2	PAGE-about.md	B1-5	`AboutManifesto.jsx:136-137` (caption)	changed (a)
+RULED-2	PAGE-about.md	B2-e	`AboutManifesto.jsx:142` (eyebrow)	cut
+RULED-2	PAGE-about.md	B2-h	`AboutManifesto.jsx:142` (h2)	changed (a): the eyebrow's words
+RULED-2	PAGE-about.md	B2-1	`AboutManifesto.jsx:144-148`	kept
+RULED-2	PAGE-about.md	B2-2a	`AboutManifesto.jsx:151-153`	changed (a)
+RULED-2	PAGE-about.md	B2-2b	`AboutManifesto.jsx:153-155`	RULED (B16)
+RULED-2	PAGE-about.md	B2-q	`AboutManifesto.jsx:159-160` (the pull quote)	cut
+RULED-2	PAGE-about.md	B2-3	`AboutManifesto.jsx:163-169`	cut
+RULED-2	PAGE-about.md	B2-4	`AboutManifesto.jsx:172-177`	changed (a)
+RULED-2	PAGE-about.md	B2-5	`AboutManifesto.jsx:180`	cut
+RULED-2	PAGE-about.md	B2-6	`AboutManifesto.jsx:183-187`	changed (a)
+RULED-2	PAGE-about.md	T-e	`AboutManifesto.jsx:198` (eyebrow)	cut
+RULED-2	PAGE-about.md	T-h	`AboutManifesto.jsx:198` (h2)	changed (a)
+RULED-2	PAGE-about.md	T-1	`AboutManifesto.jsx:200-206`	changed (a)
+RULED-2	PAGE-about.md	T-2	`AboutManifesto.jsx:209-214`	kept
+RULED-2	PAGE-about.md	T-3	`AboutManifesto.jsx:217-220`	kept
+RULED-2	PAGE-about.md	T-4	`AboutManifesto.jsx:223`	cut
+RULED-2	PAGE-about.md	C-e	`AboutManifesto.jsx:228` (eyebrow)	cut
+RULED-2	PAGE-about.md	C-h	`AboutManifesto.jsx:228` (h2)	kept
+RULED-2	PAGE-about.md	C-0	`AboutManifesto.jsx:230-232`	changed (a)
+RULED-2	PAGE-about.md	C1-c	`AboutManifesto.jsx:235`	kept
+RULED-2	PAGE-about.md	C1-m	`AboutManifesto.jsx:236`	changed (a)
+RULED-2	PAGE-about.md	C1-r	`AboutManifesto.jsx:237`	kept
+RULED-2	PAGE-about.md	C2-c	`AboutManifesto.jsx:240`	kept
+RULED-2	PAGE-about.md	C2-m	`AboutManifesto.jsx:241`	changed (a)
+RULED-2	PAGE-about.md	C2-r	`AboutManifesto.jsx:242`	RULED (B17)
+RULED-2	PAGE-about.md	C3-c	`AboutManifesto.jsx:245`	kept: FOR THE OWNER, table 3
+RULED-2	PAGE-about.md	C3-m	`AboutManifesto.jsx:246`	kept: FOR THE OWNER, table 3
+RULED-2	PAGE-about.md	C3-r	`AboutManifesto.jsx:247`	changed (a)
+RULED-2	PAGE-about.md	C4-c	`AboutManifesto.jsx:250`	kept
+RULED-2	PAGE-about.md	C4-m	`AboutManifesto.jsx:251`	kept
+RULED-2	PAGE-about.md	C4-r	`AboutManifesto.jsx:252`	changed (a)
+RULED-2	PAGE-about.md	C5-c	`AboutManifesto.jsx:255`	kept
+RULED-2	PAGE-about.md	C5-m	`AboutManifesto.jsx:256`	changed (a)
+RULED-2	PAGE-about.md	C5-r	`AboutManifesto.jsx:257`	changed (a)
+RULED-2	PAGE-about.md	C6-c	`AboutManifesto.jsx:260`	kept
+RULED-2	PAGE-about.md	C6-m	`AboutManifesto.jsx:261`	kept
+RULED-2	PAGE-about.md	C6-r	`AboutManifesto.jsx:262`	kept
+RULED-2	PAGE-about.md	C-1	`AboutManifesto.jsx:265-266`	kept: FOR THE OWNER, table 2
+RULED-2	PAGE-about.md	M-e	`AboutManifesto.jsx:271` (eyebrow)	cut
+RULED-2	PAGE-about.md	M-h	`AboutManifesto.jsx:271` (h2)	kept
+RULED-2	PAGE-about.md	M-d	`aboutSchematics.jsx:81`, `:82`, `:102-103`, `:109`, `:118` (the tick 	kept
+RULED-2	PAGE-about.md	M-a	`aboutSchematics.jsx:77` (alt text)	kept
+RULED-2	PAGE-about.md	M-c	`AboutManifesto.jsx:275-277` (caption)	kept
+RULED-2	PAGE-about.md	M-0	`AboutManifesto.jsx:280-281`	cut
+RULED-2	PAGE-about.md	M1-h	`AboutManifesto.jsx:283` (h3)	changed (c)
+RULED-2	PAGE-about.md	M1	`AboutManifesto.jsx:284-288`	changed (a)
+RULED-2	PAGE-about.md	M2-h	`AboutManifesto.jsx:290` (h3)	kept
+RULED-2	PAGE-about.md	M2	`AboutManifesto.jsx:291-295`	changed (a)
+RULED-2	PAGE-about.md	M3-h	`AboutManifesto.jsx:297` (h3)	kept
+RULED-2	PAGE-about.md	M3	`AboutManifesto.jsx:298-302`	changed (a)
+RULED-2	PAGE-about.md	M4-h	`AboutManifesto.jsx:304` (h3)	changed (a)
+RULED-2	PAGE-about.md	M4	`AboutManifesto.jsx:305-309`	kept
+RULED-2	PAGE-about.md	M5-h	`AboutManifesto.jsx:311` (h3)	kept
+RULED-2	PAGE-about.md	M5	`AboutManifesto.jsx:312-315`	changed (a)
+RULED-2	PAGE-about.md	M6-h	`AboutManifesto.jsx:317` (h3)	kept
+RULED-2	PAGE-about.md	M6	`AboutManifesto.jsx:318-321`	kept
+RULED-2	PAGE-about.md	M7-h	`AboutManifesto.jsx:323` (h3)	changed (c)
+RULED-2	PAGE-about.md	M7	`AboutManifesto.jsx:324`	changed (a)
+RULED-2	PAGE-about.md	M8-h	`AboutManifesto.jsx:326` (h3)	changed (c)
+RULED-2	PAGE-about.md	M8	`AboutManifesto.jsx:327-335`	changed (a)
+RULED-2	PAGE-about.md	M9-h	`AboutManifesto.jsx:337` (h3)	kept
+RULED-2	PAGE-about.md	M9	`AboutManifesto.jsx:338-342`	changed (a)
+RULED-2	PAGE-about.md	AI-e	`AboutManifesto.jsx:347` (eyebrow)	cut
+RULED-2	PAGE-about.md	AI-h	`AboutManifesto.jsx:347` (h2)	changed (a): the eyebrow's words
+RULED-2	PAGE-about.md	AI-0	`AboutManifesto.jsx:349-352`	changed (c)
+RULED-2	PAGE-about.md	AI-1	`AboutManifesto.jsx:357-364` (the boxed note)	changed (a)
+RULED-2	PAGE-about.md	AI-2a	`AboutManifesto.jsx:369-371`	RULED (B15)
+RULED-2	PAGE-about.md	AI-2b	`AboutManifesto.jsx:368-374` (the rest)	changed (a)
+RULED-2	PAGE-about.md	X-e	`AboutManifesto.jsx:379` (eyebrow)	cut
+RULED-2	PAGE-about.md	X-h	`AboutManifesto.jsx:379` (h2)	kept
+RULED-2	PAGE-about.md	X-1a	`AboutManifesto.jsx:381-382`	kept: FOR THE OWNER, table 2
+RULED-2	PAGE-about.md	X-1b	`AboutManifesto.jsx:382-389`	changed (a)
+RULED-2	PAGE-about.md	X-d1	`ForgeExactDemo.jsx:69`	kept
+RULED-2	PAGE-about.md	X-d2	`ForgeExactDemo.jsx:72-73`	changed (a)
+RULED-2	PAGE-about.md	X-d3	`ForgeExactDemo.jsx:77` (button)	kept
+RULED-2	PAGE-about.md	X-f	`FoundersRoll.jsx:120-125` (prints only when a founder has opted in; n	kept
+RULED-2	PAGE-about.md	K-h	`CompareSection.jsx:68` (h2)	kept
+RULED-2	PAGE-about.md	K-0r	`CompareSection.jsx:71`	RULED (B12)
+RULED-2	PAGE-about.md	K-0	`CompareSection.jsx:71-73` (the whole lead)	cut
+RULED-2	PAGE-about.md	K-1	`CompareSection.jsx:75-83` (rung 1, heading and paragraph)	RULED (B11)
+RULED-2	PAGE-about.md	K-2h	`CompareSection.jsx:84` (heading)	changed (a)
+RULED-2	PAGE-about.md	K-2	`CompareSection.jsx:85-89`	changed (a)
+RULED-2	PAGE-about.md	K-3h	`CompareSection.jsx:91` (heading)	changed (a)
+RULED-2	PAGE-about.md	K-3	`CompareSection.jsx:92-96`	changed (a)
+RULED-2	PAGE-about.md	K-4r	`CompareSection.jsx:99-101`	RULED (B13)
+RULED-2	PAGE-about.md	K-4	`CompareSection.jsx:99-101` (the whole note)	cut
+RULED-3	PAGE-account.md	S1	`src/lib/routes.js:153` (tab title)	changed (a)
+RULED-3	PAGE-account.md	S2	`routes.js:154`	changed (b): the page's heading (`src/co
+RULED-3	PAGE-account.md	S3	`routes.js:155`	changed (b): `ResetPasswordPage.jsx:21`
+RULED-3	PAGE-account.md	S4	`routes.js:160`	changed (b): `en.js:311`
+RULED-3	PAGE-account.md	S5	`routes.js:161`	changed (b): `en.js:367`
+RULED-3	PAGE-account.md	S6	`en.js:214` (the sign-in heading, `SignInPage.jsx:85`, and the modal)	kept
+RULED-3	PAGE-account.md	S7	`en.js:222` (`AuthPanel.jsx:263`)	changed (a)
+RULED-3	PAGE-account.md	S8	`en.js:223` (register, `AuthPanel.jsx:262`)	kept
+RULED-3	PAGE-account.md	S9	`en.js:378-380` used as placeholder AND label (`AuthPanel.jsx:271-274`	cut
+RULED-3	PAGE-account.md	S10	`en.js:382`	kept
+RULED-3	PAGE-account.md	S11	`en.js:254-255` (buttons)	kept
+RULED-3	PAGE-account.md	S12	`en.js:248` (`AuthPanel.jsx:296`)	kept
+RULED-3	PAGE-account.md	S13	`SignInPage.jsx:105` (footer link)	cut
+RULED-3	PAGE-account.md	S14	`SignInPage.jsx:93-98` (footer)	kept
+RULED-3	PAGE-account.md	S15	`en.js:233` (`AuthPanel.jsx:307`, `:334`)	changed (a)
+RULED-3	PAGE-account.md	S16	`authUI.jsx:68` (two buttons)	kept
+RULED-3	PAGE-account.md	S17	`en.js:253`	kept
+RULED-3	PAGE-account.md	S18	`en.js:302` (after the link is sent)	kept
+RULED-3	PAGE-account.md	S19	`en.js:256-257`	kept
+RULED-3	PAGE-account.md	S20	`AuthPanel.jsx:210`, typed in the component	kept
+RULED-3	PAGE-account.md	S21	`AuthPanel.jsx:213` (button)	changed (b): `en.js:258`
+RULED-3	PAGE-account.md	S22	`RegisterPage.jsx:45-50` (footer)	kept
+RULED-3	PAGE-account.md	S23	`ResetPasswordPage.jsx:25-30` (footer)	cut
+RULED-3	PAGE-account.md	S24	`en.js:224` (`ResetPasswordPage.jsx:22`)	changed (a)
+RULED-3	PAGE-account.md	S25	`en.js:272-276` (the recovery path's first lines)	kept: FOR THE OWNER
+RULED-3	PAGE-account.md	S26	`en.js:276-283` (the recovery path's other lines)	kept
+RULED-3	PAGE-account.md	S27	`en.js:289-297` (set a new password)	changed (a)
+RULED-3	PAGE-account.md	S28	`en.js:314` (verify, the link failed)	changed (a)
+RULED-3	PAGE-account.md	S29	`en.js:316` (button)	changed (b): `en.js:375`
+RULED-3	PAGE-account.md	S30	`en.js:374` (confirm, the link failed)	changed (a)
+RULED-3	PAGE-account.md	S31	`en.js:312-313`, `:367-373` (the other verify and confirm lines)	kept
+RULED-3	PAGE-account.md	S32	`en.js:328-361` (the security questions, at register and on Account)	kept
+RULED-3	PAGE-account.md	S33	`en.js:393-399` (the errors the form prints)	kept
+RULED-3	PAGE-account.md	S34	`AuthPanel.jsx:116`, `:132`, `:173` (the error when sign-in fails)	changed (b): `en.js:398`, `:401`, `:402`
+RULED-3	PAGE-account.md	M1	`src/lib/emailTemplates.js:40` (the welcome mail's subject)	kept
+RULED-3	PAGE-account.md	M2	`emailTemplates.js:44`	changed (a)
+RULED-3	PAGE-account.md	M3	`emailTemplates.js:46`	RULED (B6)
+RULED-3	PAGE-account.md	M4	`emailTemplates.js:47-48`	changed (a)
+RULED-3	PAGE-account.md	M5	`emailTemplates.js:50-51`	kept: a promise
+RULED-3	PAGE-account.md	M6	`emailTemplates.js:53-55`	kept
+RULED-3	PAGE-account.md	M7	`emailTemplates.js:57`	kept
+RULED-3	PAGE-account.md	M8	`emailTemplates.js:126-133` (the Founder's mail)	kept: FOR THE OWNER
+RULED-3	PAGE-account.md	M9	`emailTemplates.js:151-154` (the mail at the daily cap without an acco	kept: FOR THE OWNER
+RULED-3	PAGE-account.md	M10	`emailTemplates.js:158`, `:185` (sign-off, two mails)	changed (a)
+RULED-3	PAGE-account.md	M11	`emailTemplates.js:172-174` (the retention mail)	kept: a promise, not checked
+RULED-3	PAGE-account.md	M9		
+RULED-3	PAGE-account.md	M8		
+RULED-3	PAGE-account.md	M8		
+RULED-3	PAGE-account.md	S25		
+RULED-3	PAGE-account.md	M11, M5		
+RULED-3	PAGE-guide-2.md	LW1	`en.js:1780` (`aboutLiving.thesis`, the h2, `LivingWorldTab.jsx:213`)	changed (c)
+RULED-3	PAGE-guide-2.md	LW2	`en.js:1781` (`aboutLiving.thesisSub`, `LivingWorldTab.jsx:216`)	changed (a)
+RULED-3	PAGE-guide-2.md	LW3	`LivingWorldTab.jsx:227` (the progression picture's alt text; read alo	kept
+RULED-3	PAGE-guide-2.md	PT1	`LivingWorldTab.jsx:165` (the label over the sample)	kept
+RULED-3	PAGE-guide-2.md	PT2	`LivingWorldTab.jsx:174` (h3)	kept
+RULED-3	PAGE-guide-2.md	PT3	`LivingWorldTab.jsx:177-178`	changed (a)
+RULED-3	PAGE-guide-2.md	PT4	`LivingWorldTab.jsx:188` (one line for each deity, three lines)	changed (a)
+RULED-3	PAGE-guide-2.md	PT5	`LivingWorldTab.jsx:195-196`	changed (a)
+RULED-3	PAGE-guide-2.md	PT6	`LivingWorldTab.jsx:199` with `:145`	changed (a)
+RULED-3	PAGE-guide-2.md	VL1	`en.js:725` (h2, `LivingWorldTab.jsx:47`)	changed (c)
+RULED-3	PAGE-guide-2.md	VL2	`en.js:726-730` (the line under it: one of three lens lines by reader,	cut
+RULED-3	PAGE-guide-2.md	VL3	`en.js:734`, `:740`, `:747` (the three labels over the columns)	cut
+RULED-3	PAGE-guide-2.md	VL4	`en.js:735` (h3)	kept
+RULED-3	PAGE-guide-2.md	VL5	`en.js:736`	changed (b): the Guide's step 2 says the
+RULED-3	PAGE-guide-2.md	VL6	`en.js:737` (button)	kept
+RULED-3	PAGE-guide-2.md	VL7	`en.js:741` (h3)	kept
+RULED-3	PAGE-guide-2.md	VL8	`en.js:743`	changed (a)
+RULED-3	PAGE-guide-2.md	VL9	`en.js:744` (button)	kept
+RULED-3	PAGE-guide-2.md	VL10	`en.js:748` (h3)	kept
+RULED-3	PAGE-guide-2.md	VL11	`en.js:749`	changed (c)
+RULED-3	PAGE-guide-2.md	VL12	`en.js:750` (button)	kept
+RULED-3	PAGE-guide-2.md	SY0	`en.js:1784` (`aboutLiving.intro`, `LivingWorldTab.jsx:247`)	changed (c)
+RULED-3	PAGE-guide-2.md	SY1	`LivingWorldTab.jsx:110`, `:167` (the tier chip's hover text, five tim	kept
+RULED-3	PAGE-guide-2.md	SY2	`LivingWorldTab.jsx:119` (the label before each card's second line, fo	cut
+RULED-3	PAGE-guide-2.md	SY3	`en.js:1783` (`aboutLiving.qualifier`, under each card, four times)	cut
+RULED-3	PAGE-guide-2.md	SY4	`en.js:1787-1789` (Advance Time: title, claim, second line)	changed (a)
+RULED-3	PAGE-guide-2.md	SY4n	the Advance Time card, a third sentence	NEW (b): Pricing's line as the chair rul
+RULED-3	PAGE-guide-2.md	SY5	`en.js:1792-1794` (the war card)	changed (a)
+RULED-3	PAGE-guide-2.md	SY6	`en.js:1797-1799` (the pantheon card)	changed (a)
+RULED-3	PAGE-guide-2.md	SY7	`en.js:1802-1804` (the chronicle card)	changed (a)
+RULED-3	PAGE-guide-2.md	SY8	`LivingWorldTab.jsx:114` (the chip, on each card and the sample)	kept
+RULED-3	PAGE-guide-2.md	SY9	`LivingWorldTab.jsx:260` (button)	kept
+RULED-3	PAGE-guide-2.md	RF1	`HowToUse.jsx:484` (h3)	kept
+RULED-3	PAGE-guide-2.md	RF2	`HowToUse.jsx:486-489`	changed (a)
+RULED-3	PAGE-guide-2.md	RF3	`HowToUse.jsx:345-354` (the eight links and their lines)	kept
+RULED-3	PAGE-guide-2.md	RF4	`HowToUse.jsx:492-494`	kept: one UNPROVEN name
+RULED-3	PAGE-guide-2.md	RF5	`HowToUse.jsx:451` (h3)	kept
+RULED-3	PAGE-guide-2.md	RF6	`HowToUse.jsx:375` (Create)	changed (b): the modes' printed names (`
+RULED-3	PAGE-guide-2.md	RF7	`HowToUse.jsx:376` (Library)	changed (a)
+RULED-3	PAGE-guide-2.md	RF8	`HowToUse.jsx:379` (Realm)	kept
+RULED-3	PAGE-guide-2.md	RF9	`HowToUse.jsx:380` (Compendium)	changed (b): the Compendium's own line a
+RULED-3	PAGE-guide-2.md	RF10	`HowToUse.jsx:381` (Gallery, `gallery.pageSubtitle`, `en.js:1057`)	RULED (G1)
+RULED-3	PAGE-guide-2.md	RF11	`HowToUse.jsx:382` (About)	changed (a)
+RULED-3	PAGE-guide-2.md	RF12	`HowToUse.jsx:458` (DM Screen, with its link)	kept
+RULED-3	PAGE-guide-2.md	RF13	`HowToUse.jsx:441` (four headings over the dossier's tabs)	changed (a)
+RULED-3	PAGE-guide-2.md	RF14	`HowToUse.jsx:395-416` (the lines of the dossier's tabs, 14 lines)	kept
+RULED-3	PAGE-guide-2.md	RF15	`HowToUse.jsx:409` (Outlook)	changed (a)
+RULED-3	PAGE-guide-2.md	RF16	`HowToUse.jsx:461` (h3)	changed (c)
+RULED-3	PAGE-guide-2.md	RF17	`HowToUse.jsx:462` (Campaigns)	kept
+RULED-3	PAGE-guide-2.md	RF18	`HowToUse.jsx:463` (Link Neighbour)	cut
+RULED-3	PAGE-guide-2.md	RF19	`HowToUse.jsx:464` (Set as Neighbour)	cut
+RULED-3	PAGE-guide-2.md	RF20	`HowToUse.jsx:465` (Edit Names)	cut
+RULED-3	PAGE-guide-2.md	RF21	`HowToUse.jsx:430-437`, `:470` (Share to Gallery)	kept
+RULED-3	PAGE-guide-2.md	RF22	`HowToUse.jsx:471` (Export PDF)	kept
+RULED-3	PAGE-guide-2.md	RF23	`HowToUse.jsx:473` (h3)	changed (c)
+RULED-3	PAGE-guide-2.md	RF24	`HowToUse.jsx:474` (Drag to Place)	changed (b): the map's own hint, "Drag a
+RULED-3	PAGE-guide-2.md	RF25	`HowToUse.jsx:475` (Click for Detail)	changed (a)
+RULED-3	PAGE-guide-2.md	RF26	`HowToUse.jsx:476` (Relationship Overlay)	changed (a)
+RULED-3	PAGE-guide-2.md	RF27	`HowToUse.jsx:477` (Supply Chain Overlay)	changed (a)
+RULED-3	PAGE-guide-2.md	FQ0	`HowToUse.jsx:559` (h2)	kept
+RULED-3	PAGE-guide-2.md	FQ1	`HowToUse.jsx:505-507`	changed (a)
+RULED-3	PAGE-guide-2.md	FQ2	`en.js:1832` (question)	kept
+RULED-3	PAGE-guide-2.md	FQ3	`en.js:1833` (answer)	changed (a): the promise unchanged
+RULED-3	PAGE-guide-2.md	FQ4	`en.js:1836` (question)	kept
+RULED-3	PAGE-guide-2.md	FQ5	`en.js:1837` (answer)	kept: FOR THE OWNER (section 2)
+RULED-3	PAGE-guide-2.md	FQ6	`en.js:1840` (question)	kept
+RULED-3	PAGE-guide-2.md	FQ7	`en.js:1841` (answer)	kept: FOR THE OWNER (section 2)
+RULED-3	PAGE-guide-2.md	FQ8	`en.js:1844` (question)	kept
+RULED-3	PAGE-guide-2.md	FQ9	`en.js:1845` (answer, `{seats}` from `src/config/tierFacts.js:251`)	kept: FOR THE OWNER (section 2)
+RULED-3	PAGE-guide-2.md	FQ10	`en.js:1848` (question)	kept
+RULED-3	PAGE-guide-2.md	FQ11	`en.js:1849` (answer)	kept: FOR THE OWNER (section 2)
+RULED-3	PAGE-guide-2.md	FQ12	`en.js:1852` (question)	kept
+RULED-3	PAGE-guide-2.md	FQ13	`en.js:1853` (answer)	RULED (B5)
+RULED-3	PAGE-guide-2.md	FQ14	`AccountFAQ.jsx:87` (the last line; the Guide mounts the list without 	changed (a)
+RULED-3	PAGE-guide-2.md	FQ11		
+RULED-3	PAGE-guide-2.md	FQ9		
+RULED-3	PAGE-guide-2.md	FQ9		
+RULED-3	PAGE-guide-2.md	FQ7		
+RULED-3	PAGE-guide-2.md	FQ5		
+RULED-2	PAGE-guide.md	G1	`routes.js:87` (the tab title)	changed (b): the footer and the menu pri
+RULED-2	PAGE-guide.md	G2	`seo.js:84` (the description)	changed (c)
+RULED-2	PAGE-guide.md	G3	`HandbookVoiced.jsx:23` (eyebrow, `VOICED_HEADER.eyebrow`)	cut
+RULED-2	PAGE-guide.md	G4	`HandbookVoiced.jsx:24` (the h1, `VOICED_HEADER.title`)	changed (b): as G1
+RULED-2	PAGE-guide.md	G5	`HandbookVoiced.jsx:25-26` (subtitle, with the link "Compendium" from 	changed (a)
+RULED-2	PAGE-guide.md	N0	roadmap 4.I2, Add 1 (in place of the five boxes, `HowToUse.jsx:133-151	NEW (c)
+RULED-2	PAGE-guide.md	N1	`aboutMapping.js:80` (the menu card and the h2, `HowToUse.jsx:543`)	changed (a)
+RULED-2	PAGE-guide.md	N2	`aboutMapping.js:82`; `HowToUse.jsx:544`	changed (a)
+RULED-2	PAGE-guide.md	N3	`aboutMapping.js:84`; `HowToUse.jsx:545`	changed (a)
+RULED-2	PAGE-guide.md	N4	`aboutMapping.js:86`; `HowToUse.jsx:558`	kept
+RULED-2	PAGE-guide.md	N5	`aboutMapping.js` (faq); `HowToUse.jsx:559`	kept
+RULED-2	PAGE-guide.md	N6	`HowToUse.jsx:104-108` (`SECTION_BLURBS`, one line under each card)	cut
+RULED-2	PAGE-guide.md	N7	`HowToUse.jsx:136` (the menu's name for a screen reader)	kept
+RULED-2	PAGE-guide.md	Q1	`HowToUse.jsx:249` (h3)	changed (c)
+RULED-2	PAGE-guide.md	Q2	`HowToUse.jsx:250` (step 1)	changed (a)
+RULED-2	PAGE-guide.md	Q3	`HowToUse.jsx:251` (step 2)	kept
+RULED-2	PAGE-guide.md	Q4	`HowToUse.jsx:252` (step 3)	kept
+RULED-2	PAGE-guide.md	Q5	`HowToUse.jsx:255` (the aside under step 3)	changed (a)
+RULED-2	PAGE-guide.md	Q6	`HowToUse.jsx:257` (step 4)	changed (a)
+RULED-2	PAGE-guide.md	Q7	`HowToUse.jsx:258` (step 5)	changed (a)
+RULED-2	PAGE-guide.md	Q8	`HowToUse.jsx:259` (step 6)	kept
+RULED-2	PAGE-guide.md	Q9	`HowToUse.jsx:260` (tip)	kept
+RULED-2	PAGE-guide.md	Q10	`HowToUse.jsx:272` (h3)	kept
+RULED-2	PAGE-guide.md	V0	`HandbookVoiced.jsx:37` (the coda's head)	changed (a)
+RULED-2	PAGE-guide.md	V1	`HandbookVoiced.jsx:40-42`	changed (b): Create's opening as RULED-1
+RULED-2	PAGE-guide.md	V2a	`HandbookVoiced.jsx:45-48`	changed (a)
+RULED-2	PAGE-guide.md	V2b	`HandbookVoiced.jsx:48-49`	RULED (B8)
+RULED-2	PAGE-guide.md	V3	`HandbookVoiced.jsx:52-55`	changed (a)
+RULED-2	PAGE-guide.md	V4a	`HandbookVoiced.jsx:58-62` (B7 applied)	RULED (B7)
+RULED-2	PAGE-guide.md	V4b	the same paragraph, its first sentence after B7	changed (b): the landing prints "The Nar
+RULED-2	PAGE-guide.md	V4c	`HandbookVoiced.jsx:61-62`	cut
+RULED-2	PAGE-guide.md	V5	`HandbookVoiced.jsx:65-68`	changed (a)
+RULED-2	PAGE-guide.md	P1h	`HowToUse.jsx:283` (h3)	changed (a)
+RULED-2	PAGE-guide.md	P1p	`HowToUse.jsx:285-288`	changed (a)
+RULED-2	PAGE-guide.md	P1s1	`HowToUse.jsx:290` (step 1)	changed (a): Q5's words
+RULED-2	PAGE-guide.md	P1s2	`HowToUse.jsx:291` (step 2)	changed (a)
+RULED-2	PAGE-guide.md	P1s3	`HowToUse.jsx:292` (step 3)	changed (a)
+RULED-2	PAGE-guide.md	P1t	`HowToUse.jsx:293` (tip)	changed (a)
+RULED-2	PAGE-guide.md	P2h	`HowToUse.jsx:297` (h3)	changed (a)
+RULED-2	PAGE-guide.md	P2p	`HowToUse.jsx:299-300`	kept
+RULED-2	PAGE-guide.md	P2s1	`HowToUse.jsx:302` (step 1)	kept: UNPROVEN control
+RULED-2	PAGE-guide.md	P2s2	`HowToUse.jsx:303` (step 2)	kept
+RULED-2	PAGE-guide.md	P2s3	`HowToUse.jsx:304` (step 3)	kept: UNPROVEN control
+RULED-2	PAGE-guide.md	P2s4	`HowToUse.jsx:305` (step 4)	kept
+RULED-2	PAGE-guide.md	P2s5	`HowToUse.jsx:306` (step 5)	kept
+RULED-2	PAGE-guide.md	P2t	`HowToUse.jsx:307` (tip)	changed (a)
+RULED-2	PAGE-guide.md	P3	`HowToUse.jsx:311-320` (the block "Managing Saved Settlements & Campai	cut
+RULED-2	PAGE-guide.md	P3m	the Reference's "Export PDF" row (`HowToUse.jsx:471`), as a second sen	moved (a)
+RULED-2	PAGE-guide.md	L0	`HowToUse.jsx:552-554` (the Living World's first line)	kept
+RULED-2	PAGE-guide.md	B5	`src/copy/en.js:1853` (the questions, `accountFaq.aiOrSim.a`, mounted 	RULED (B5)
+RULED-2	PAGE-guide.md	F1	`HowToUse.jsx:526` (eyebrow)	cut
+RULED-2	PAGE-guide.md	F2	`HowToUse.jsx:527` (h1)	changed (b)
+RULED-2	PAGE-guide.md	F3	`HowToUse.jsx:530` (subtitle)	changed (b): G5
+RULED-2	PAGE-guide.md	F4	`HowToUse.jsx:208` (head)	changed (b): V0
+RULED-2	PAGE-guide.md	F5	`HowToUse.jsx:211-213`	changed (b): RULED-1 C1 and V1
+RULED-2	PAGE-guide.md	F6a	`HowToUse.jsx:216-219`	changed (a)
+RULED-2	PAGE-guide.md	F6b	`HowToUse.jsx:219-220`	RULED (B10)
+RULED-2	PAGE-guide.md	F7	`HowToUse.jsx:223-226`	changed (a)
+RULED-2	PAGE-guide.md	F8a	`HowToUse.jsx:229-231`	RULED (B9)
+RULED-2	PAGE-guide.md	F8b	`HowToUse.jsx:229-236` (the rest of the paragraph)	changed (b): V4b
+RULED-2	PAGE-guide.md	F9	`HowToUse.jsx:238-242`	changed (a)
+RULED-5	PAGE-legal.md	T1	:48-50	HOLDS
+RULED-5	PAGE-legal.md	T2	:50-51	rule B row (`NOT-AI.md` 22)
+RULED-5	PAGE-legal.md	T3	:51-52	HOLDS
+RULED-5	PAGE-legal.md	T4	:58	SAYS MORE THAN THE CODE DOES
+RULED-5	PAGE-legal.md	T5	:59-60	HOLDS
+RULED-5	PAGE-legal.md	T6	:69-72	HOLDS
+RULED-5	PAGE-legal.md	T7	:75	RESTS ON A FACT ONLY THE OWNER HAS (his 
+RULED-5	PAGE-legal.md	T8	:92-95	HOLDS
+RULED-5	PAGE-legal.md	T9	:95-96	HOLDS
+RULED-5	PAGE-legal.md	T10	:97	HOLDS (PLAUSIBLE on the reading)
+RULED-5	PAGE-legal.md	L1	:99-104	CITES A THING BEING RETIRED
+RULED-5	PAGE-legal.md	T11	:110-112	HOLDS
+RULED-5	PAGE-legal.md	L2a	:133	HOLDS. "there will never be more" STAYS 
+RULED-5	PAGE-legal.md	L2b	:134-135	HOLDS today. See L5 for "never" as histo
+RULED-5	PAGE-legal.md	L2c	:135-137	HOLDS
+RULED-5	PAGE-legal.md	L2d	:140-142	HOLDS. Nothing here changes; the retirem
+RULED-5	PAGE-legal.md	L2e	:147-148	HOLDS for the features. STAYS GIVEN (G1)
+RULED-5	PAGE-legal.md	L2f	:149-151	HOLDS
+RULED-5	PAGE-legal.md	R1	:163-166	HOLDS (same substance as PR3 for a narra
+RULED-5	PAGE-legal.md	R2	:166-167	SAYS MORE THAN THE CODE DOES (the free n
+RULED-5	PAGE-legal.md	R3	:170-171	HOLDS. Pricing says "export bundle" for 
+RULED-5	PAGE-legal.md	R4	:171-172	HOLDS (PLAUSIBLE)
+RULED-5	PAGE-legal.md	L4a	:172-174	HOLDS. STAYS GIVEN (G4, G8). Beside PR1:
+RULED-5	PAGE-legal.md	R5	:178-179	HOLDS today. If the annual dial is set, 
+RULED-5	PAGE-legal.md	R6	:179-180	HOLDS
+RULED-5	PAGE-legal.md	R7	:180-182	HOLDS (on the owner's word)
+RULED-5	PAGE-legal.md	R8	:182-183	RESTS ON A FACT ONLY THE OWNER HAS
+RULED-5	PAGE-legal.md	L5	:186-188	RESTS ON A FACT ONLY THE OWNER HAS
+RULED-5	PAGE-legal.md	R9	:195-196	HOLDS
+RULED-5	PAGE-legal.md	R10	:200-201	HOLDS
+RULED-5	PAGE-legal.md	B1	`LegalPage.jsx:75-77`, with `src/lib/policyVersion.js:22`, `:28`, `:31	LISTED. This read does not lift the bann
+RULED-5	PAGE-legal.md	S1	`seo.js:90`	HOLDS
+RULED-5	PAGE-legal.md	S2	`seo.js:91`	CONTRADICTS THE CODE: section 0
+RULED-5	PAGE-legal.md	S3	`seo.js:95`	HOLDS
+RULED-5	PAGE-legal.md	F1	`src/copy/footer.js:39-41`	HOLDS. `/refunds` renders the Terms at "
+RULED-5	PAGE-legal.md	P1	:22	a disclosure to add: by message (BM1)
+RULED-5	PAGE-legal.md	P2	:23	HOLDS
+RULED-5	PAGE-legal.md	P3	:24	HOLDS
+RULED-5	PAGE-legal.md	P4	:25	HOLDS for the setting. What goes with it
+RULED-5	PAGE-legal.md	P6	:26	CONTRADICTS THE CODE. "anonymous": a dis
+RULED-5	PAGE-legal.md	L6a	:32-33	a disclosure to add: by message (BM4)
+RULED-5	PAGE-legal.md	L6b	:33-34	HOLDS (PLAUSIBLE)
+RULED-5	PAGE-legal.md	L6c	:34-35	HOLDS
+RULED-5	PAGE-legal.md	L6d	:35-39	HOLDS for the default. "We do not sell":
+RULED-5	PAGE-legal.md	P7	:42	RESTS ON A FACT ONLY THE OWNER HAS
+RULED-5	PAGE-legal.md	P8	:42-46	HOLDS (PLAUSIBLE)
+RULED-5	PAGE-legal.md	P10	:52-55	HOLDS
+RULED-5	PAGE-legal.md	P11	:54-55	HOLDS
+RULED-5	PAGE-legal.md	P12	:56-57	CONTRADICTS THE CODE
+RULED-5	PAGE-legal.md	P13	:57-58	HOLDS
+RULED-5	PAGE-legal.md	P14	:58-59	HOLDS
+RULED-5	PAGE-legal.md	P15	:60-61	HOLDS (PLAUSIBLE)
+RULED-5	PAGE-legal.md	P16	:64-66	HOLDS for the tiers. a disclosure to add
+RULED-5	PAGE-legal.md	P17	:66-67	HOLDS (PLAUSIBLE)
+RULED-5	PAGE-legal.md	P18	:73-76, :78	HOLDS
+RULED-5	PAGE-legal.md	P19	:81-83	HOLDS
+RULED-5	PAGE-legal.md	P20	:89-90	HOLDS
+RULED-5	PAGE-legal.md	P21	:90-91	a disclosure to add: by message (BM6)
+RULED-5	PAGE-legal.md	P22	:97	HOLDS
+RULED-5	PAGE-legal.md	P23	:97-99	a disclosure to add: by message (BM7)
+RULED-5	PAGE-legal.md	P24	:99-100	HOLDS
+RULED-5	PAGE-legal.md	L7a	:106-107	HOLDS
+RULED-5	PAGE-legal.md	L7b	:107-109	HOLDS (PLAUSIBLE)
+RULED-5	PAGE-legal.md	L7c	:109-110	HOLDS
+RULED-5	PAGE-legal.md	L7d	:110-112	HOLDS for sign-in and billing. The profi
+RULED-5	PAGE-legal.md	L7e	:112-113	HOLDS (a pledge; listed, not reworded)
+RULED-5	PAGE-legal.md	L7f	:113-115	RESTS ON A FACT ONLY THE OWNER HAS
+RULED-5	PAGE-legal.md	L7g	:115-117	HOLDS
+RULED-5	PAGE-legal.md	L7h	:120-123	SAYS MORE THAN THE CODE DOES
+RULED-4	PLEDGES.md	C-e		X
+RULED-4	PLEDGES.md	C-h		X
+RULED-4	PLEDGES.md	C-0		X
+RULED-4	PLEDGES.md	C1-c		X
+RULED-4	PLEDGES.md	C1-m		P
+RULED-4	PLEDGES.md	C1-r		P
+RULED-4	PLEDGES.md	C2-c		D, as a fact
+RULED-4	PLEDGES.md	C2-m		P
+RULED-4	PLEDGES.md	C2-r, C3-r		P
+RULED-4	PLEDGES.md	C3-c		X
+RULED-4	PLEDGES.md	C3-m		X
+RULED-4	PLEDGES.md	C4-c		X
+RULED-4	PLEDGES.md	C4-m		P
+RULED-4	PLEDGES.md	C4-r		T
+RULED-4	PLEDGES.md	C5-c		X
+RULED-4	PLEDGES.md	C5-m		P
+RULED-4	PLEDGES.md	C5-r		X
+RULED-4	PLEDGES.md	C6-c		X
+RULED-4	PLEDGES.md	C6-m		P
+RULED-4	PLEDGES.md	C6-r		X
+RULED-4	PLEDGES.md	C-1		LISTED
+RULED-4	PLEDGES.md	M-d		X
+RULED-4	PLEDGES.md	M-a		P
+RULED-4	PLEDGES.md	M-c		P
+RULED-4	PLEDGES.md	AB-s		X
+RULED-4	PLEDGES.md	PC0		X
+RULED-4	PLEDGES.md	PC1		P
+RULED-4	PLEDGES.md	PC2		P
+RULED-4	PLEDGES.md	PC3		P
+RULED-4	PLEDGES.md	PC4		P
+RULED-4	PLEDGES.md	PC5		P, and X
+RULED-4	PLEDGES.md	PC6		X
+RULED-4	PLEDGES.md	PC7		X
+RULED-4	PLEDGES.md	BY0		X
+RULED-4	PLEDGES.md	BY1		X: the receipts are not all there (secti
+RULED-4	PLEDGES.md	BY2		X
+RULED-4	PLEDGES.md	BY3		P: kept, moved
+RULED-4	PLEDGES.md	BY4		X: "We read every one" is a pledge no co
+RULED-4	PLEDGES.md	BY5		X
+RULED-4	PLEDGES.md	X-1b		
+RULED-4	PLEDGES.md	HC0	`HallCovenant.jsx:36` (h2)	X
+RULED-4	PLEDGES.md	HC1	`HallCovenant.jsx:39-42`	P, G
+RULED-4	PLEDGES.md	HC2	`HallCovenant.jsx:45-47`	P, G
+RULED-4	PLEDGES.md	HC3	`HallCovenant.jsx:49-52`	P
+RULED-4	PLEDGES.md	HC4	`FoundersHallPage.jsx:177-178`	X
+RULED-4	PLEDGES.md	HC5	`ChairDrawer.jsx:121-122`	P
+RULED-4	PLEDGES.md	HC6	`RequestChairLetter.jsx:100-101`	X
+RULED-4	PLEDGES.md	HC7	`RequestChairLetter.jsx:106-108`	X
+RULED-4	PLEDGES.md	RM1	`src/components/howto/RoadmapPage.jsx:74`; `src/lib/seo.js:105`	X
+RULED-4	PLEDGES.md	RM2	`RoadmapPage.jsx:86`	X, P
+RULED-4	PLEDGES.md	SD1	`src/lib/seo.js:103`, `:104`	X
+RULED-4	PLEDGES.md	L1	`TermsPage.jsx:101-103`: the link to the Portability Covenant, "… an	
+RULED-4	PLEDGES.md	L2	`TermsPage.jsx:133-147`: "there will never be more"; "it cannot be pur	
+RULED-4	PLEDGES.md	L3	`TermsPage.jsx:151`: "If we ever need …"	
+RULED-4	PLEDGES.md	L4	`TermsPage.jsx:173-175`: the PDF right "for as long as that settlement	
+RULED-4	PLEDGES.md	L5	`TermsPage.jsx:186-187`: "a Founder chair is given, never sold, and it	
+RULED-4	PLEDGES.md	L6	`PrivacyPage.jsx:30-38`: "What we never collect"	
+RULED-4	PLEDGES.md	L7	`PrivacyPage.jsx:113`, `:122`: deletion ("can never be signed into or 	
+RULED-4	PLEDGES.md	L8	`PrivacyPage.jsx:57`, `:76`; `TermsPage.jsx:72`: "never nagged"; "Anno	
+RULED-4	PLEDGES.md	L9	the refunds section, `TermsPage.jsx:197`: "Charges for something you n	
+RULED-9	PAGE-frame.md	AQ1	`copy/en.js:544` (the sign-in page, reached from a page that needs an 	kept
+RULED-9	PAGE-frame.md	AQ2	`copy/en.js:545`	changed (c)
+RULED-9	PAGE-frame.md	T5	RT:82	changed (a)
+RULED-9	PAGE-frame.md	T6	RT:87	ruled
+RULED-9	PAGE-frame.md	T10	RT:131, :132	ruled
+RULED-9	PAGE-frame.md	T11	RT:153-155, :160-161	ruled
+RULED-9	PAGE-frame.md	T12	RT:159	changed (a)
+RULED-1	NOT-AI.md	5	`src/copy/en.js:1853`	cut of four words
+RULED-6	PAGE-account-3.md	C6 (About)	`src/components/howto/AboutManifesto.jsx:261`	narrowed
+RULED-3	RULED-3.md 1.5	SY4n	`LivingWorldTab.jsx` (NEW)	NEW

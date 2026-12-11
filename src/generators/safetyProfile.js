@@ -283,9 +283,9 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     safetyDesc = `${quietOpening} ${visibleAuthority} Residents face little risk from common thieves and considerably more from the authorities themselves. Unofficial disappearances are not discussed openly.`;
   } else if (stress.crimeIsGovt) {
     safetyLabel = 'Dangerous — Criminal Governance';
-    const crimeRef = inst.hasThievesGuild ? "The thieves' guild" : 'Organized crime';
+    const crimeLead = criminalGovernanceLead(inst.hasThievesGuild); // GUARD-LINE: the lead's home is domain/facts/beneathTheWalls.js
     const garNote  = inst.hasGarrison ? ' The garrison takes orders from criminal leadership.' : '';
-    safetyDesc = `The criminals are the government here. ${crimeRef} keeps its own kind of order: ` +
+    safetyDesc = crimeLead +
       `protection is bought, and those who cannot pay go without.${garNote}`;
   // ── Safety label thresholds ─────────────────────────────────────────────
   // effectiveSafety = max(militaryEffective/criminalEffective, communityBonus, courtFloor)
@@ -308,7 +308,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
             ? 'militia'
             : 'local guard';
     // COHERENCE-AGREE-3 (F5): the gates are the gate home's (defence.gate), not the walls'; a palisade has no gate of record.
-    const wallNote   = !inst.hasWalls ? '' : inst.hasGates && beneathTheWalls(institutions) ? GATES_KEPT_SMUGGLERS_BENEATH : said(' Everyone comes in by the gates, where the guard sees them.'); // BAR3-DEFECON (C20212 C26238): safetyLineTruth.js
+    const wallNote   = !inst.hasWalls ? '' : inst.hasGates ? verySafeGatesClause(institutions, said) : said(GATES_SEEN_BY_THE_GUARD); // BAR3-DEFECON (C20212 C26238): safetyLineTruth.js
     const charNote   = inst.hasCharterHall ? said(" The adventurers' charter hall handles threats the watch cannot.") : ''; // F12: the watch, where it stands
     // Canonical threat vocabulary is heartland/frontier/plagued ('embattled' was never emitted).
     const threatNote = threat !== 'plagued' ? '' : inst.hasGarrison || inst.hasWatch ? ' The constant monster threat keeps the guard exceptionally well-drilled and alert.' : MONSTER_THREAT_NO_DRILL; // BAR3-DEFECON (C55188): no drilled guard where only volunteers stand
@@ -1143,4 +1143,4 @@ function safetyDescSlot(id, pool, institutions, tier, config) { const seed = get
 
 // ─── BAR3-DEFECON (2026-11-15): the safety lines against the page's own state (at the end, so no line above moves) ───
 import { hasInstitution } from '../domain/facts/institutions.js';
-import { beneathTheWalls, GATES_KEPT_SMUGGLERS_BENEATH, MONSTER_THREAT_NO_DRILL, oneRingRules, quarrelUnderViolence, RELIGIOUS_FRAUD_NO_CHURCH, settleCrimeWaveLines, settleTheocraticFlag } from './safetyLineTruth.js';
+import { criminalGovernanceLead, GATES_SEEN_BY_THE_GUARD, verySafeGatesClause, MONSTER_THREAT_NO_DRILL, oneRingRules, quarrelUnderViolence, RELIGIOUS_FRAUD_NO_CHURCH, settleCrimeWaveLines, settleTheocraticFlag } from './safetyLineTruth.js';

@@ -26,6 +26,7 @@ import { newsVoiceCategory } from './newsVoice.js';
 import { newsReaderSummary } from './newsBody.js';
 import { humanizeFlagKey, tickCalendarLabel } from './humanizeEngineTokens.js';
 import { projectWizardNewsForAudience } from '../region/wizardNews.js';
+import { playersFeedAtRest } from './playersFeedAtRest.js';
 
 /** Local FNV-1a (the newsVoice idiom — each module keeps its own copy rather than
  *  import a sibling's table). @param {string} str @returns {number} */
@@ -319,14 +320,22 @@ function recallFor(lead, sectionId, entries, since) {
  * @param {unknown} [args.simulationRules]  the campaign's live flags (for R-16)
  * @param {ReadonlyArray<string>|null} [args.flagsSeen]  recorded flags at last read (null ⇒ R-16 dark)
  * @param {'dm'|'player'|'public'} [args.audience] reader projection; only exact DM may see covert beats
+ * @param {ReadonlyArray<{ id?: unknown, settlement?: unknown }>} [args.members] the campaign's saves, each with the owner's
+ *   record. Any audience but the DM reads the projected feed as a file made for players does: through
+ *   `playersFeedAtRest.js`, over these records. The DM's letter never reads them.
  * @returns {ChroniclersLetter}
  */
-export function composeChroniclersLetter({ wizardNews, lastReadTick = 0, simulationRules = null, flagsSeen = null, audience = 'dm' }) {
+export function composeChroniclersLetter({ wizardNews, lastReadTick = 0, simulationRules = null, flagsSeen = null, audience = 'dm', members = [] }) {
   const visibleNews = projectWizardNewsForAudience(wizardNews, audience);
   const feed = visibleNews && typeof visibleNews === 'object' ? visibleNews : {};
   const through = Number.isFinite(feed.currentTick) ? Number(feed.currentTick) : 0;
   const since = Number.isFinite(lastReadTick) ? Number(lastReadTick) : 0;
-  const entries = Array.isArray(feed.entries) ? feed.entries : [];
+  /** @type {LetterNewsEntry[]} the feed as kept (the truncation reading below is the keeping's, whoever reads) */
+  const held = Array.isArray(feed.entries) ? feed.entries : [];
+  // A players' letter is made from the same record as the players' page at rest: its feed, after the projection.
+  const entries = audience === 'dm'
+    ? held
+    : playersFeedAtRest(held.filter((e) => e != null && typeof e === 'object'), Array.isArray(members) ? members : []);
 
   // The diff: beats strictly newer than the read floor. Deterministic normalize.
   /** @type {LetterLine[]} */
@@ -387,11 +396,11 @@ export function composeChroniclersLetter({ wizardNews, lastReadTick = 0, simulat
   // C2 (bar 97): the feed can only hold FEED_CAP beats; when it is full AND its
   // oldest survivor post-dates the read floor by more than one tick, beats in the
   // span were provably shed — the letter must not then claim completeness.
-  const oldestTick = entries.reduce((m, e) => {
+  const oldestTick = held.reduce((m, e) => {
     const t = e && typeof e === 'object' && Number.isFinite(e.tick) ? Math.floor(Number(e.tick)) : null;
     return t == null ? m : (m == null ? t : Math.min(m, t));
   }, /** @type {number|null} */(null));
-  const truncated = entries.length >= FEED_CAP && oldestTick != null && oldestTick > since + 1;
+  const truncated = held.length >= FEED_CAP && oldestTick != null && oldestTick > since + 1;
 
   // R-16: the flag-set delta vs the recorded baseline. flagsSeen null ⇒ DARK (no
   // baseline ⇒ no deepened section; byte-identical to the pre-R-16 letter).

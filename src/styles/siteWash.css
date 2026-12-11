@@ -1,0 +1,103 @@
+/* siteWash.css: THE WASH, the ground of a rebuilt page (the owner's rulings U-9 and U-11; the sixteenth chair's
+   W-63, W-70, W-107 (1); brought into the product once by SITE-GROUND 1 under the seventeenth chair's T-25, from the
+   sample's site-look-research/samples/grammar/ground/wash.css and wash-grammar.css).
+
+   The page keeps its own painting under ONE even veil of the paper's own tone, at one strength for every painting;
+   that tone rises to flat opaque paper under the content along an uneven outline seeded by the page's name
+   (src/styles/wash/wash-<name>.css, generated). No card, no edge, nothing rounded, no shadow, no motion. On a phone
+   the painting is set whole across the head of the page, sized to the screen's width, scrolling with the page, and
+   dissolves down into paper that runs edge to edge. The paper is its own layer.
+
+   WHERE IT APPLIES: only under the class `page-wash`, which App.jsx gives the painted wrapper of a view the config
+   lists (src/config/pageBackgrounds.js :: VIEW_GROUNDS), with `data-wash` (the outline's name) and `data-sheet`
+   (reading | working). A page without that class reads no rule of this sheet, even after a wash page has loaded it.
+   It wins over today's ground (index.css .page-painted.scrim-*, .page-bg.is-flow) by specificity, never by
+   !important, and index.css is not touched.
+   THE LAW OF THIS SHEET is the grammar's (tests/design/siteGrammarSheet.test.js): every selector begins with
+   .page-wash; nothing rounded, no shadow, no colour but a token, no !important.
+
+   Differences from the sample, none of them visible: the sample's !important overrides are specificity here; the
+   sample found the width from the page by :has(), the product reads it from data-sheet; the veil's colour is the
+   page tone's token mixed toward transparent (the sample wrote the same colour as rgba(251, 245, 230, 0.62)); the
+   page's own padding (main's) is set by App.jsx to nothing under the wash, where the sample zeroed it here. */
+
+/* THE VEIL'S STRENGTH: one named value, in one place, for every painting (W-107 (1): board B, 62). */
+.page-wash { --wash-veil: 0.62; }
+
+/* The clearing's width: the sheet's box the page's config names (the grammar's --sg-sheet-read / --sg-sheet-work). */
+.page-wash[data-sheet="reading"] { --frame-max: 666px; }
+.page-wash[data-sheet="working"] { --frame-max: 1040px; }
+
+/* 1. THE VEIL: today's three-stop cream gradient is REPLACED by one even veil of the page tone. */
+.page-wash.page-painted.parchment-bg,
+.page-wash.page-bg.parchment-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--sem-page-bg) calc(var(--wash-veil) * 100%), transparent),
+                    color-mix(in srgb, var(--sem-page-bg) calc(var(--wash-veil) * 100%), transparent)),
+    var(--page-bg, none);
+}
+
+/* 2. THE PAPER: main::before, flat page tone, opaque over the core (the sheet's box), dissolving through the
+   page's seeded mask across the bands outside it. */
+.page-wash main#main-content {
+  --wash-m: 0px;                                     /* the core is the sheet's box itself */
+  --wash-band: calc(0px - var(--sf-header-h));       /* desk: the head band lies under the header strip */
+  --wash-fband: 44px;                                /* painting left between the foot of the wash and the footer */
+  --main-px: 24px;
+  --core-half: calc(min(var(--frame-max), 100% - 2 * var(--main-px)) / 2 + var(--wash-m));
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  padding: 0;                                        /* App.jsx gives main no padding of its own under the wash */
+}
+.page-wash main#main-content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: var(--wash-band);
+  bottom: var(--wash-fband);
+  left: calc(50% - var(--core-half) - var(--wash-dl));
+  width: calc(2 * var(--core-half) + var(--wash-dl) + var(--wash-dr));
+  background: var(--sem-page-bg);
+  -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+          mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+  /* Its own layer, so the filter in the mask is rastered once and the fixed painting's repaint on every scroll
+     frame does not re-run it (the sample, without it: 324 of 327 frames dropped at a fourfold slowdown). */
+  will-change: transform;
+}
+
+/* 3. THE SHEET ON THE WASH: the head and foot room sits on the grammar's root; the sheet keeps its box. */
+.page-wash .sg {
+  padding: calc(var(--wash-band) + var(--wash-dt)) var(--space-6) calc(var(--wash-db) + var(--wash-fband));
+}
+
+/* 4. THE PHONE: the core runs edge to edge (the side bands lie beyond the screen and are clipped); the painting
+   is set WHOLE across the head of the page, sized to the screen's width, scrolling with the page, and dissolves
+   down into the paper. It never rests on a background pinned to the screen. */
+@media (max-width: 600px) {
+  .page-wash main#main-content {
+    --wash-band: 26px;
+    --wash-fband: 36px;
+    --core-half: 50vw;
+  }
+  .page-wash main#main-content::before { left: calc(0px - var(--wash-dl)); width: calc(100% + var(--wash-dl) + var(--wash-dr)); }
+  .page-wash.page-painted.parchment-bg,
+  .page-wash.page-bg.parchment-bg {
+    background-size: auto, 100% auto;
+    background-position: 0 0, var(--wash-phone-pos, center top);
+    background-attachment: scroll, scroll;
+    background-repeat: no-repeat, no-repeat;
+  }
+  .page-wash .sg { padding-left: 0; padding-right: 0; }
+  /* the first line: the paper's own rise is room enough above the head (the chair, 2026-12-06) */
+  .page-wash .sg .sg-sheet { padding-top: var(--space-3); }
+}
+
+/* 5. PRINT: text on plain paper. No veil, no mask, no painting. */
+@media print {
+  .page-wash.page-painted.parchment-bg,
+  .page-wash.page-bg.parchment-bg { background: none; }
+  .page-wash main#main-content::before { content: none; }
+  .page-wash .sg { padding: 0; }
+}

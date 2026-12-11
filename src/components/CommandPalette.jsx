@@ -11,6 +11,9 @@
  * eager. All navigation goes through the single navigate() chokepoint; a figure
  * jumps to its owning settlement (there is no per-NPC route). Flat plate, theme
  * tokens only (kill-list flat-plate doctrine); the copy keeps the house register.
+ *
+ * THE REALM DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while it is
+ * closed the map's lens commands are not offered; the Realm page entry stays.
  */
 import { useState, useEffect, useMemo } from 'react';
 import { useStore } from '../store/index.js';
@@ -25,6 +28,7 @@ import { GOLD, INK, BODY, MUTED, BORDER, CARD, PARCH, sans, FS, SP } from './the
 import { captureSavedSettlementsHydration } from '../store/savedSettlementsHydration.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
 // Routes surfaced as jump targets: the primary nav plus a few deep pages a DM
 // reaches often. Elevated-only (admin) is withheld; navigation's own guards still
@@ -47,14 +51,20 @@ const LAYER_COMMANDS = [
   ['regionalImpacts', 'regional impacts'],
 ];
 
-function buildItems(savedSettlements) {
+// ⛔ A PAGE THE VISITOR CANNOT OPEN IS NOT OFFERED (P15, 2026-12-06). A signed-out
+// visitor was offered "Account", the one route the table guards for an account, and
+// choosing it sent them to sign in. The palette reads the router's own guard;
+// tests/ui/paletteSignedOutContract.test.jsx.
+function buildItems(savedSettlements, signedIn) {
   const out = [];
   for (const r of ROUTES) {
     if (r.guard === 'elevated') continue;
+    if (r.guard === 'auth' && !signedIn) continue;
     if (!(r.nav || DEST_EXTRA.has(r.view))) continue;
     out.push({ id: `route:${r.view}`, label: r.nav?.label || r.title, hint: 'Page', page: true, run: () => navigate(r.view) });
   }
-  for (const [key, label] of LAYER_COMMANDS) {
+  // The map's lens commands are offered only while the realm door is open.
+  for (const [key, label] of doorClosed(DOOR.REALM) ? [] : LAYER_COMMANDS) {
     out.push({
       id: `layer:${key}`,
       label: `Toggle ${label} on the map`,
@@ -110,7 +120,7 @@ export default function CommandPalette({ onClose }) {
     };
   }, [authUserId, savedSettlementsLoaded, setSavedSettlements]);
 
-  const items = useMemo(() => buildItems(savedSettlements), [savedSettlements]);
+  const items = useMemo(() => buildItems(savedSettlements, authUserId != null), [savedSettlements, authUserId]);
   const q = query.trim().toLowerCase();
 
   const results = useMemo(() => {

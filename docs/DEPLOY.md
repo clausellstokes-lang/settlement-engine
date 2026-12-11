@@ -274,7 +274,7 @@ remembered number.** Migration numbers grow every release, so this guide
 deliberately does NOT pin a "latest" number that would rot and cause an operator
 to under-apply.
 
-**Current migration head: `214_close_ledger_leak_cure_over_line_sanitizer.sql`** (this
+**Current migration head: `217_hidden_power_any_case.sql`** (this
 filename is kept current by a freshness pin — `tests/docs/deployRunbookFreshness.test.js`
 derives the head from `supabase/migrations/` and fails the gate if this line drifts).
 <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
@@ -329,6 +329,29 @@ the root return ending in 204's cure after the line's root pass) and 204's
 `_gallery_carry_tie_role` (reading a directed tie's `from`/`to` before `npc1Id`/`npc2Id`).
 Read projections only; no table, column, rule, row or stored data. It must be pushed in the
 same act as 205..213, never left behind them.
+
+`215_party_link_live_stamp.sql` (LIVE, the owner's request of 2026-12-05: "Update open pages live")
+adds `settlements.party_live` (false for every row), a private table `settlement_party_live`
+(row level security on, no rule, no client grant), `_party_link_served` (what the link serves from
+a row; no client may call it), a SECURITY DEFINER trigger that keeps a stamp there for a live town,
+the read `get_unlisted_dossier_version(text)` (the stamp or null), and re-states
+`get_unlisted_dossier` (create or replace, its grants kept) to build 209's object from the row
+function plus the one key `live`, without the gallery snapshot's time. No stored data is
+rewritten; every town starts off. Push it after 205..214. A client shipped before it is pushed keeps every page as
+today (the switch's write fails visibly and the key `live` is absent, so no page polls).
+
+`216_event_log_public_mask.sql` (LOG-MASK) makes the event log served with the same mask as the
+record: a hidden power's name is replaced by the same phrase in every line. It adds six helper
+functions no client may call and re-states `get_gallery_dossier` and `get_gallery_map` (create or
+replace, their grants kept; a shared map serves a member's log only when the member is canon by
+105's own condition). Read projections only; no table, column, rule, row or stored data. Push it
+after 205..215.
+
+`217_hidden_power_any_case.sql` (SERVER-VEIL) masks a hidden power's name in any letter case, in the
+served record and in the served event log alike, and reads a hidden power's name from a save of the
+old roster shape (keyed `name`), each power's name by one rule on both sides. It adds four helper functions no client may call and re-states the
+public sanitizer and three of 216's helpers (create or replace, their grants kept). Read projections
+only; no table, column, rule, row or stored data. Push it after 205..216.
 
 **Read these preambles before the push, whatever the head number says.** Most
 migrations are additive and need no separate reading; these are the pending ones whose

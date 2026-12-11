@@ -538,7 +538,7 @@ function crisisSecretPatterns(source) {
  */
 function peopleOf(source) {
   const npcs = (Array.isArray(source.npcs) ? source.npcs : [])
-    .map((npc, index) => ({ npc, index }))
+    .map((npc, index) => ({ npc: npcGoalShownOf(source, npc), index })) // FAITH-CURE D-3b
     .filter(({ npc }) => !!npc && typeof npc === 'object' && clean(npc.name) && !npc.ousted)
     .sort((a, b) => (powerOf(b.npc) - powerOf(a.npc)) || (a.index - b.index));
   /** @type {TonightPerson[]} */
@@ -752,3 +752,4 @@ function sentence(text) {
   return /[.!?]$/.test(lead) ? lead : `${lead}.`;
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves

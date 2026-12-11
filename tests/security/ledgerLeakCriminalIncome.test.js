@@ -40,6 +40,13 @@ import {
 
 const json = (v) => JSON.parse(JSON.stringify(v));
 const GUILD = "Thieves' Guild Revenue";
+/** A born row as a players' page carries it: no figure but its printed share (FIGURES, the AMEND of 2026-12-06, unit 2). */
+const asPrinted = (row) => ({ ...row, weight: undefined });
+/** A row without its figure (FIGURES: a players' page prints each row's share of the rows it prints). */
+const figureless = (row) => ({ ...asPrinted(row), percentage: undefined });
+/** The shares the players' page prints on the found towns, as measured on the figures lane (they sum to 100). */
+const SHARES_8279 = [24, 16, 13, 10, 7, 6, 5, 5, 5, 5, 4];
+const SHARES_R2_11 = [23, 13, 9, 8, 7, 6, 6, 5, 5, 5, 5, 5, 3];
 const crimRow = (doc) => (doc?.economicState?.incomeSources || []).find(r => r && r.isCriminal) || null;
 const sources = (doc) => (doc?.economicState?.incomeSources || []).map(r => r.source);
 
@@ -85,15 +92,16 @@ describe('LL-12 on the found town: r2-8279 (metropolis Eldfoss), the reader\'s o
       expect(JSON.stringify(born)).toContain(GUILD);
       // anchored: the line above shows the label in the born town this page is projected from
       expect(JSON.stringify(page)).not.toContain(GUILD);
-      // no figure is recomputed: every row left keeps its born percentage
-      expect(page.economicState.incomeSources).toEqual(born.economicState.incomeSources.filter(r => r.source !== GUILD));
+      // every row left is a born row; its figure is its share of the rows the page prints (FIGURES, the fifteenth chair's ARM P)
+      expect(page.economicState.incomeSources.map(figureless)).toEqual(born.economicState.incomeSources.filter(r => r.source !== GUILD).map(figureless));
+      expect(page.economicState.incomeSources.map(r => r.percentage)).toEqual(SHARES_8279);
     }
   });
 
   it('opened again by the DM (the houses AND the capture reading), the row returns exactly as born (both directions)', () => {
     const page = readerPage(liveRow(born, [...openedHouses(born), BLOCK_OPEN]));
-    expect(page.economicState.incomeSources).toEqual(born.economicState.incomeSources);
-    expect(readerPage(snapshotRow(born, [...openedHouses(born), BLOCK_OPEN])).economicState.incomeSources).toEqual(born.economicState.incomeSources);
+    expect(page.economicState.incomeSources).toEqual(born.economicState.incomeSources.map(asPrinted));
+    expect(readerPage(snapshotRow(born, [...openedHouses(born), BLOCK_OPEN])).economicState.incomeSources).toEqual(born.economicState.incomeSources.map(asPrinted));
     // 6i (b): the houses opened and the capture reading left closed, the row stays withheld (it quotes the hidden share)
     expect(crimRow(born)?.source).toBe(GUILD);
     // anchored: the line above shows the row born in this town
@@ -232,15 +240,17 @@ describe('6i (a) on the found town: r2-11 (metropolis), the DM opens "Undergroun
       // anchored: the line above shows the market the DM opened is on the page
       expect(sources(page)).not.toContain(SYN);
       expect(JSON.stringify(page)).not.toContain('guild-organised fencing'); // anchored: the born row above holds it
-      expect(page.economicState.incomeSources).toEqual(born.economicState.incomeSources.filter(r => !r.isCriminal));
+      // every row left is a born row; its figure is its share of the rows the page prints (FIGURES, the fifteenth chair's ARM P)
+      expect(page.economicState.incomeSources.map(figureless)).toEqual(born.economicState.incomeSources.filter(r => !r.isCriminal).map(figureless));
+      expect(page.economicState.incomeSources.map(r => r.percentage)).toEqual(SHARES_R2_11);
     }
   });
 
   it('the guild opened beside the market: the shown houses give the row\'s label, and it is served exactly as born', () => {
     const page = readerPage(liveRow(born, [...open('underground-city', 'assassins-guild'), BLOCK_OPEN]));
-    expect(page.economicState.incomeSources).toEqual(born.economicState.incomeSources);
+    expect(page.economicState.incomeSources).toEqual(born.economicState.incomeSources.map(asPrinted));
     // every house and the capture reading opened: as born
-    expect(readerPage(liveRow(born, [...openedHouses(born), BLOCK_OPEN])).economicState.incomeSources).toEqual(born.economicState.incomeSources);
+    expect(readerPage(liveRow(born, [...openedHouses(born), BLOCK_OPEN])).economicState.incomeSources).toEqual(born.economicState.incomeSources.map(asPrinted));
   });
 });
 
@@ -280,7 +290,9 @@ describe('6i (b): every criminal income row belongs to the capture reading (bloc
       const born = s.economicState.incomeSources;
       expect(born.filter(r => r.isCriminal), name).toHaveLength(1);
       expect(veiled(s).economicState.incomeSources, name).toEqual(born.filter(r => !r.isCriminal));
-      expect(readerPage(liveRow(s)).economicState.incomeSources, name).toEqual(born.filter(r => !r.isCriminal));
+      // the reader's page: the same rows, each printing its share of the rows the page prints (FIGURES, ARM P): 70 and 18 of 88
+      expect(readerPage(liveRow(s)).economicState.incomeSources.map(figureless), name).toEqual(born.filter(r => !r.isCriminal).map(figureless));
+      expect(readerPage(liveRow(s)).economicState.incomeSources.map(r => r.percentage), name).toEqual([80, 20]);
     }
   });
 

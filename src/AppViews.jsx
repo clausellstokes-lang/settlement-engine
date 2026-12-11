@@ -28,6 +28,7 @@ import HouseDevice from './components/brand/HouseDevice.jsx';
 import { useStore } from './store/index.js';
 import { isSupportRole } from './lib/staffEntitlements.js';
 import useMissedPath from './hooks/useMissedPath.js';
+import { DOOR, doorClosed } from './lib/underDevelopment.js';
 import {
   createRetryableCampaignLazy,
   createRetryableLazy,
@@ -56,6 +57,10 @@ const WorldMap         = campaignLazy(() => import('./components/WorldMap.jsx'))
 // THE REALM LEAVES THE PHONE (owner, ODQ §934.26). Lazy like every other view body, and
 // a leaf: on the width where it renders, WorldMap's whole graph is never reached.
 const RealmPhoneNotice = lazy(() => import('./components/map/RealmPhoneNotice.jsx'));
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a closed page
+// shows the two words and nothing of its feature. Lazy, so the door stays off the
+// first-paint closure; neither WorldMap nor RealmPhoneNotice is reached while it stands.
+const UnderDevelopment = lazy(() => import('./components/UnderDevelopment.jsx'));
 const AccountPage      = campaignLazy(() => import('./components/AccountPage.jsx'));
 const AdminPanel       = campaignLazy(() => import('./components/AdminPanel.jsx'));
 // What a NON-staff visitor meets at a staff-only route. Lazy so the refusal
@@ -90,8 +95,6 @@ const ConfirmEmailPage  = lazy(() => import('./components/auth/ConfirmEmailPage.
 const TermsPage         = lazy(() => import('./components/legal/TermsPage.jsx'));
 const PrivacyPage       = lazy(() => import('./components/legal/PrivacyPage.jsx'));
 // R-7/R-9 trust pages + V-18 the DM Screen — all lazy (off the first-paint graph).
-const CovenantPage      = lazy(() => import('./components/legal/CovenantPage.jsx'));
-const BountyPage        = lazy(() => import('./components/legal/BountyPage.jsx'));
 const DmScreen          = campaignLazy(() => import('./components/screen/DmScreen.jsx'));
 // THE FOUNDERS' HALL (/founders) — thirty chairs, all by invitation, none ever
 // sold. Lazy — off the first-paint graph; its chair read (lib/foundersHall.js) and
@@ -170,7 +173,9 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
           not about the workspace's layout: at phone width the realm is not a place
           this product goes, and the map's whole chunk is never fetched to say so.
           The address is kept — never a redirect — and the notice is never blank. */}
-      {(view === 'realm' || view === 'map') && (isMobile
+      {(view === 'realm' || view === 'map') && (doorClosed(DOOR.REALM)
+        ? <UnderDevelopment door={DOOR.REALM} page />
+        : isMobile
         ? <RealmPhoneNotice />
         : <IconsContext.Provider value={true}><WorldMap onNavigate={setView} /></IconsContext.Provider>
       )}
@@ -208,8 +213,6 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
       {view === 'roadmap'     && <RoadmapPage onNavigate={setView} />}
       {view === 'terms'       && <TermsPage />}
       {view === 'privacy'     && <PrivacyPage />}
-      {view === 'covenant'    && <CovenantPage />}
-      {view === 'bounty'      && <BountyPage />}
       {view === 'screen'      && <DmScreen />}
       {/* /refunds is retired as a standalone page — its content is now the Terms
           "Refunds and cancellation" section. The old URL still resolves: it

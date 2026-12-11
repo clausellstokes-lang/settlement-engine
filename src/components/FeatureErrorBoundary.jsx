@@ -25,6 +25,7 @@
  */
 import { Component } from 'react';
 import { reportError } from '../lib/errorReporter.js';
+import { STALE_DEPLOY_EVENT, isChunkLoadError, isStaleDeployNoticeShown } from '../lib/staleDeploy.js';
 import Button from './primitives/Button.jsx';
 import HouseDevice from './brand/HouseDevice.jsx';
 import { FS, SP, sans, swatch } from './theme.js';
@@ -42,8 +43,23 @@ function keysChanged(a, b) {
 export default class FeatureErrorBoundary extends Component {
   constructor(props) {
     super(props);
-    this.state = { error: null };
+    this.state = { error: null, staleNotice: false };
     this.handleRetry = this.handleRetry.bind(this);
+    this.handleStale = () => this.setState({ staleNotice: true });
+  }
+
+  // ⭐ ONE EVENT, ONE PROMPT (site defects B, P14, 2026-12-06). A tab left open across a
+  // deploy fails its next lazy chunk, and the stale-deploy recovery (lib/staleDeploy.js)
+  // raises its strip, which tells the reader to save first and reload. This box said the
+  // same thing in a second style. When the error caught here is a lazy chunk and the strip
+  // is up, the box yields to it. Every other failure keeps its box. The strip is raised
+  // after the failure (the recovery first asks the server), so the boundary listens.
+  componentDidMount() {
+    if (typeof window !== 'undefined') window.addEventListener(STALE_DEPLOY_EVENT, this.handleStale);
+  }
+
+  componentWillUnmount() {
+    if (typeof window !== 'undefined') window.removeEventListener(STALE_DEPLOY_EVENT, this.handleStale);
   }
 
   static getDerivedStateFromError(error) {
@@ -78,13 +94,14 @@ export default class FeatureErrorBoundary extends Component {
 
   render() {
     if (this.state.error) {
+      if (isChunkLoadError(this.state.error) && (this.state.staleNotice || isStaleDeployNoticeShown())) return null;
       // A caller may supply a bespoke fallback (element, or a render function
       // given the error + a retry callback). Otherwise use the default card.
       const { fallback } = this.props;
       if (typeof fallback === 'function') return fallback(this.state.error, this.handleRetry);
       if (fallback !== undefined && fallback !== null) return fallback;
 
-      const title = this.props.fallbackTitle || 'This page would not open.';
+      const title = this.props.fallbackTitle || 'This part of the page could not be shown.';
       return (
         <div
           role="alert"
@@ -104,7 +121,7 @@ export default class FeatureErrorBoundary extends Component {
           <HouseDevice size={22} alt="" style={{ display: 'block', marginBottom: SP.xs, opacity: 0.7 }} />
           <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{title}</div>
           <div style={{ marginBottom: SP.sm, color: swatch.mutedBrown }}>
-            The rest of the realm stands. Try again, or turn elsewhere.
+            The rest of the page still works.
           </div>
           <Button variant="danger" size="sm" onClick={this.handleRetry} style={{ minHeight: 44 }}>
             Try again

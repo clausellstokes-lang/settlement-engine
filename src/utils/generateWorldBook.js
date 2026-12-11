@@ -14,7 +14,7 @@
  * pins walk the COLLECTOR's structure (collectWorldBook), not painter bytes.
  *
  * TWO FACES (the secrets seam as a display mode): mode:'dm' binds everything;
- * mode:'player' projects each settlement through toPublicSafe and drops covert
+ * mode:'player' projects each settlement through playersRecordAtRest and drops covert
  * history — the party gets the world as its inhabitants know it, never the DM's
  * ledger. The player-safe pin proves no covert mark survives.
  *
@@ -32,7 +32,8 @@ import { resolveSettlementCulture } from '../domain/resolveCulture.js';
 import { truncateAtWord } from '../lib/text.js';
 import { getAllModifiers } from '../lib/relationshipGraph.js';
 import { autoLayout } from './graphLayout.js';
-import { toPublicSafe } from '../domain/display/publicSafe.js';
+import { playersRecordAtRest } from '../domain/display/playersRecordAtRest.js';
+import { playersFeedAtRest } from '../domain/display/playersFeedAtRest.js';
 import { tickCalendarLabel } from '../domain/display/humanizeEngineTokens.js';
 import { collectRealmSummary, durationBand } from './generateCampaignPDF.js';
 import { track, EVENTS } from '../lib/analytics.js';
@@ -189,7 +190,7 @@ function buildReceipts(members) {
 /**
  * Collect the whole World Book model. Pure + deterministic given (campaign, saves).
  * The mode chooses the face: 'dm' binds everything; 'player' projects each
- * settlement through toPublicSafe and drops covert history.
+ * settlement through playersRecordAtRest and drops covert history.
  *
  * `faithUnlocked` is the premium faith seam, threaded straight into the realm
  * collector (collectRealmSummary owns the rule). Default false is the safe one: a
@@ -213,13 +214,15 @@ export function collectWorldBook(campaign, allSaves = [], opts = {}) {
   const members = (Array.isArray(allSaves) ? allSaves : []).filter(s => ids.has(String(s.id)));
 
   const dossiers = members.map(save => {
-    const projected = player ? toPublicSafe(save.settlement || {}) : (save.settlement || {});
+    // A file made for players is made from the same record as the players' page at rest.
+    const projected = player ? playersRecordAtRest(save.settlement || {}) : (save.settlement || {});
     return buildDossierEntry(save, projected, player);
   });
 
   const rawEntries = Array.isArray(campaign.wizardNews?.entries) ? campaign.wizardNews.entries : [];
-  const chronicle = rawEntries
-    .filter(e => !player || !isCovertEntry(e))
+  // A file made for players is made from the same record as the players' page at rest: its feed too.
+  const feed = player ? playersFeedAtRest(rawEntries.filter(e => !isCovertEntry(e)), members) : rawEntries;
+  const chronicle = feed
     .map(e => ({
       tick: Number(e.tick) || 0,
       headline: e.headline || '',
@@ -263,7 +266,7 @@ export function collectWorldBook(campaign, allSaves = [], opts = {}) {
     seesSecrets: !player,
   }));
   const realmCampaign = player
-    ? { ...campaign, wizardNews: { ...(campaign.wizardNews || {}), entries: rawEntries.filter(e => !isCovertEntry(e)) } }
+    ? { ...campaign, wizardNews: { ...(campaign.wizardNews || {}), entries: feed } }
     : campaign;
   const realm = collectRealmSummary(realmCampaign, members, { faithUnlocked });
 

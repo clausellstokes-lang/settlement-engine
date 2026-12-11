@@ -86,7 +86,18 @@ export default function GalleryList({
       {actionError && <StatusMessage tone="danger">{actionError}</StatusMessage>}
       {actionNotice && <StatusMessage tone="success">{actionNotice}</StatusMessage>}
 
-      <div className="gallery-main-layout" style={{ display: 'grid', gap: SP.lg, alignItems: 'start' }}>
+      <div className="gallery-main-layout" style={{ display: 'grid', columnGap: SP.lg, rowGap: 0, alignItems: 'start' }}>
+        <GalleryTopbar
+          search={search}
+          setSearch={setSearch}
+          sort={sort}
+          setSort={setSort}
+          total={total}
+          loading={listLoading}
+          disabled={!!filters.mine}
+          error={!!listError}
+          countRef={countRef}
+        />
         <GallerySidebar
           filters={filters}
           onToggleArray={toggleArrayFilter}
@@ -95,17 +106,6 @@ export default function GalleryList({
           isSignedIn={isSignedIn}
         />
         <main style={{ minWidth: 0 }}>
-          <GalleryTopbar
-            search={search}
-            setSearch={setSearch}
-            sort={sort}
-            setSort={setSort}
-            total={total}
-            loading={listLoading}
-            disabled={!!filters.mine}
-            error={!!listError}
-            countRef={countRef}
-          />
           {/* The house line, not the backend's. `listError` carries the raw
               PostgREST/network message; the hook consoles it for diagnosis and
               the reader gets the register's own sentence (P10/P11 — a reader is

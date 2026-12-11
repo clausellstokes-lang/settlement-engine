@@ -36,6 +36,36 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import FounderBadge from '../primitives/FounderBadge.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a row that sells a
+// closed thing wears the two words beside its name while its door is closed.
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+
+/** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. */
+export const CLOSED_LADDER_ROWS = Object.freeze({
+  'custom-content': [DOOR.CUSTOM_CONTENT],
+  'living-realm': [DOOR.REALM],
+  'map-chains': [DOOR.REALM],
+});
+/** The task menu's tasks (copy keys) that build a closed thing, and its doors. */
+export const CLOSED_TASKS = Object.freeze({
+  customContent: [DOOR.CUSTOM_CONTENT],
+  constructRealm: [DOOR.REALM],
+});
+/**
+ * The FAQ's sentences that say a closed thing runs, and their doors (the census's class W,
+ * the chair's T-4 (d) as corrected): each is NOT RENDERED while any of its doors is closed,
+ * with the space before it; no word of its answer changes and no mark is set; with the doors
+ * open the answer reads as it did. Keyed by the sentence's own words in copy/pricingPage.js
+ * `band5.items` (tests/components/sellingDoors.test.jsx holds that the key is still there).
+ * It holds none today: RULED-4 PR5 cut the one sentence it withheld, in every state of the doors (T-29).
+ */
+export const CLOSED_FAQ_SENTENCES = Object.freeze({});
+/** An FAQ answer as the page shows it: every sentence above whose door is closed cut out. */
+const faqAnswerShown = (answer) => Object.entries(CLOSED_FAQ_SENTENCES).reduce(
+  (text, [sentence, doors]) => (doors.some((d) => doorClosed(d)) ? text.replace(` ${sentence}`, '') : text),
+  answer,
+);
 
 const SECTION_GAP = space['space-8']; // 48 — between major page regions (PricingPage's rhythm)
 const TIER_ROW_MAX = 3 * 320 + 2 * 16; // 992 — the page's shared column edge
@@ -213,7 +243,10 @@ export function TaskMenu({ livePricing = null }) {
         <tbody>
           {rows.map(([key, credits]) => (
             <tr key={key} style={{ borderBottom: `1px solid ${BORDER}` }}>
-              <td style={{ padding: '8px 8px 8px 0', color: INK, fontWeight: 600 }}>{taskNames[key] || key}</td>
+              <td style={{ padding: '8px 8px 8px 0', color: INK, fontWeight: 600 }}>
+                {taskNames[key] || key}
+                {CLOSED_TASKS[key] && <UnderDevelopmentMark doors={CLOSED_TASKS[key]} />}
+              </td>
               <td style={{ padding: '8px 0', textAlign: 'right', color: BODY, whiteSpace: 'nowrap' }}>
                 {tp('band3.taskMenu.perTask', { credits, approx: approxDollarsForCredits(credits) })}
               </td>
@@ -310,7 +343,10 @@ export function ComparisonTable() {
                 const carto = cell(row.cartographer);
                 return (
                   <tr key={row.id} style={{ borderBottom: `1px solid ${BORDER}` }}>
-                    <td style={{ padding: '6px 8px 6px 0', color: INK }}>{rowLabels[row.id] || row.id}</td>
+                    <td style={{ padding: '6px 8px 6px 0', color: INK }}>
+                      {rowLabels[row.id] || row.id}
+                      {CLOSED_LADDER_ROWS[row.id] && <UnderDevelopmentMark doors={CLOSED_LADDER_ROWS[row.id]} />}
+                    </td>
                     {/* `normal` wrapping only where the pill joins the figure: the cells are
                         `nowrap` so a two-word value never breaks mid-phrase, and the pill
                         needs a line of its own inside a narrow column. */}
@@ -360,7 +396,7 @@ export function PricingFaq() {
             {item.q}
           </summary>
           <p style={{ margin: `${SP.sm}px 0 0`, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.6 }}>
-            {fill(item.a)}
+            {fill(faqAnswerShown(item.a))}
           </p>
         </details>
       ))}

@@ -8,6 +8,10 @@
  * owning settlement); and it TRAPS focus / closes on Escape via the shared trap.
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+// THE REALM DOOR (src/lib/underDevelopment.js) is opened for this file by the one helper
+// (tests/helpers/openDoors.js): it pins what the open Realm offers, every assertion held.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 import { render, cleanup, screen, fireEvent, waitFor } from '@testing-library/react';
 
 let mockState;

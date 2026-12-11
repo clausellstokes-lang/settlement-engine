@@ -14,7 +14,7 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
-import { toPublicSafe, veilPublicPayload } from '../domain/display/publicSafe.js';
+import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames } from '../domain/display/publicSafe.js';
 import { projectShareVeil, veilChronicle, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
 import { getDeviceToken } from './deviceToken.js';
@@ -445,6 +445,37 @@ export {
 import { fetchUnlistedDossier } from './galleryUnlisted.js';
 
 /**
+ * LIVE (migration 215): whether the town's party link follows the game master's saves on pages
+ * players already have open ("Update open pages live"). The owner's own row, read on its own so the
+ * library's list read never names a column an older database lacks. A failed read reads as off.
+ * @param {string} settlementId
+ * @returns {Promise<boolean>}
+ */
+export async function fetchPartyLiveUpdates(settlementId) {
+  if (!isConfigured || !settlementId) return false;
+  try {
+    const { data, error } = await supabase.from('settlements').select('party_live').eq('id', settlementId).maybeSingle();
+    return !error && data?.party_live === true;
+  } catch { return false; }
+}
+
+/**
+ * LIVE (migration 215): turn "Update open pages live" on or off for the owner's town. Throws when the
+ * write is refused or reaches no row (an older database without the switch included), so the switch
+ * shows the failure and stays as it was.
+ * @param {string} settlementId
+ * @param {boolean} on
+ * @returns {Promise<boolean>} the stored value
+ */
+export async function setPartyLiveUpdates(settlementId, on) {
+  if (!isConfigured) throw new Error('Supabase not configured');
+  const { data, error } = await supabase.from('settlements').update({ party_live: on === true }).eq('id', settlementId).select('party_live');
+  const row = Array.isArray(data) ? data[0] : data;
+  if (error || !row) throw new Error(error?.message || 'Could not change live updates');
+  return row.party_live === true;
+}
+
+/**
  * Fetch a single public dossier by its slug. Returns the sanitized
  * settlement payload that OutputContainer can render read-only.
  *
@@ -464,38 +495,8 @@ export async function fetchPublicDossier(slug) {
     return null;
   }
   const row = Array.isArray(data) ? data[0] : data;
-  if (!row) {
-    // V-20: a public lookup miss may be an UNLISTED party link — resolve it by
-    // its unlisted slug (the server already sanitized the dossier). No votes /
-    // reactions / view-bump for an unlisted read (those are public-gallery
-    // features an unlisted world is deliberately absent from).
-    const unlisted = await fetchUnlistedDossier(slug);
-    if (!unlisted) return null;
-    return {
-      ...sanitizeDossier({
-        id: unlisted.id,
-        name: unlisted.name,
-        tier: unlisted.tier,
-        public_slug: unlisted.slug,
-        data: unlisted.dossier,
-        author_name: unlisted.author_name,
-        // The veil reaches the players (SW-B7 row (d), migration 209): the read returns
-        // the per-member overrides (the veil's deltas ride their reserved key), so the
-        // veil hides on the link what it hides on the gallery page. THE PARTY LINK
-        // NEVER WIDENS (VEIL-FIX R1, 2026-11-10): this branch is ALWAYS the player view
-        // — no full mode by "Reveal DM content", no per-member revealDm restore — so
-        // the server's gallery_share_dm is not read here at all.
-        gallery_member_overrides: unlisted.gallery_member_overrides,
-      }, { partyLink: true }),
-      unlisted: true,
-      // The players' page names who shared the town (SW-B7 row (b)); the author's
-      // public identity leaves through the one veil seam like every public field.
-      // The owner's redirect (SW-B7 row (f)): the server says whether the viewer owns
-      // the settlement behind the link (migration 209's is_owner; false for anon).
-      isOwner: unlisted.is_owner === true,
-      authorName: veilPublicPayload({ authorName: typeof unlisted.author_name === 'string' ? unlisted.author_name : '' }).authorName || '',
-    };
-  }
+  // V-20: a public lookup miss may be an UNLISTED party link — resolve it by its unlisted slug.
+  if (!row) return fetchPartyLinkDossier(slug);
 
   // Fire-and-forget view bump. We don't want a slow counter write to
   // delay rendering; failure here just leaves the number stale.
@@ -515,6 +516,47 @@ export async function fetchPublicDossier(slug) {
     }),
     voteState,
     reactionState,
+  };
+}
+
+/**
+ * THE PARTY LINK'S READ (V-20; SW-B7 row (b)): the one road the players' page takes, on its first
+ * open (fetchPublicDossier's miss) and on every live refresh (LIVE, migration 215). The server
+ * already sanitized the dossier; sanitizeDossier's party-link road applies the projection and the
+ * veil. No votes / reactions / view-bump (public-gallery features an unlisted world is absent from).
+ * @param {string} slug the unlisted slug
+ * @param {{ throwOnError?: boolean }} [options] `throwOnError`: a failed read throws instead of
+ *   reading as a missing link (a live refresh keeps the page on a failure)
+ */
+export async function fetchPartyLinkDossier(slug, { throwOnError = false } = {}) {
+  const unlisted = await fetchUnlistedDossier(slug, { throwOnError });
+  if (!unlisted) return null;
+  return {
+    ...sanitizeDossier({
+      id: unlisted.id,
+      name: unlisted.name,
+      tier: unlisted.tier,
+      public_slug: unlisted.slug,
+      data: unlisted.dossier,
+      author_name: unlisted.author_name,
+      // The veil reaches the players (SW-B7 row (d), migration 209): the read returns
+      // the per-member overrides (the veil's deltas ride their reserved key), so the
+      // veil hides on the link what it hides on the gallery page. THE PARTY LINK
+      // NEVER WIDENS (VEIL-FIX R1, 2026-11-10): this branch is ALWAYS the player view
+      // — no full mode by "Reveal DM content", no per-member revealDm restore — so
+      // the server's gallery_share_dm is not read here at all.
+      gallery_member_overrides: unlisted.gallery_member_overrides,
+    }, { partyLink: true }),
+    unlisted: true,
+    // The players' page names who shared the town (SW-B7 row (b)); the author's
+    // public identity leaves through the one veil seam like every public field.
+    // The owner's redirect (SW-B7 row (f)): the server says whether the viewer owns
+    // the settlement behind the link (migration 209's is_owner; false for anon).
+    isOwner: unlisted.is_owner === true,
+    authorName: veilPublicPayload({ authorName: typeof unlisted.author_name === 'string' ? unlisted.author_name : '' }).authorName || '',
+    // LIVE (migration 215): the game master turned "Update open pages live" on; the page then
+    // polls the link's stamp. Absent (an older server) reads as off.
+    liveUpdates: unlisted.live === true,
   };
 }
 
@@ -884,13 +926,13 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // settlement-level flag; the client projection mirrors the server splice. The veil: above.
     settlement,
     // Which mode the page is in, and when its frozen copy was taken (null for live).
-    galleryMode:  share.mode || 'live',
+    galleryMode:  partyLink ? 'live' : (share.mode || 'live'), // the link always serves the saved row
     snapshotAt,
     // The event chronicle (separate allowlisted column, migration 032) —
     // deliberately NOT routed through toPublicSafe; see sanitizeChronicle. LL-15 (6n): a
     // line naming a house the page hid whole leaves, and a frozen page prints no line
-    // applied after its copy (galleryVeil.js :: veilChronicle).
-    chronicle:    veilChronicle(settlement, sanitizeChronicle(row.chronicle), snapshotAt),
+    // applied after its copy (galleryVeil.js :: veilChronicle). 216's twin masks a held record's hidden names (not under Reveal DM).
+    chronicle:    veilChronicle(settlement, /** @type {any} */ (dmFull ? sanitizeChronicle(row.chronicle) : maskChronicleHiddenNames(sanitizeChronicle(row.chronicle), source)), snapshotAt),
     // Owner opted to reveal DM-private content — the public viewer must render in
     // DM mode (not player view), or the DM tabs/secrets stay hidden despite the
     // data being present. See PublicDossierView.
@@ -1193,14 +1235,17 @@ function sanitizeRealmArcSummary(value) {
   return value.replace(/[<>]/g, '').trim().slice(0, REALM_ARC_SUMMARY_LIMIT);
 }
 
-// The five realm-share reveal sections. These keys MUST match exactly the option
-// keys serializeWorldSnapshotPublic (src/domain/display/worldSnapshotPublic.js)
-// gates each section on, and the Realm Inspector sections the editor toggles map
-// to. A section the editor enables only reaches the public snapshot if BOTH this
-// input allowlist and the serializer honour the same key — kept in lockstep.
-const WORLD_SECTION_KEYS = Object.freeze([
+// The four realm-share reveal sections the server stores. These keys MUST match
+// option keys serializeWorldSnapshotPublic (src/domain/display/worldSnapshotPublic.js)
+// gates each section on, and the sections the editor offers (WorldSectionToggles.jsx
+// :: WORLD_SECTIONS). A section the editor enables only reaches the public snapshot if
+// BOTH this input allowlist and the serializer honour the same key — kept in lockstep
+// (tests/security/mapShareStoredSections.test.jsx, the twin pin). The serializer's
+// chronicle option is not here: the server refuses a snapshot holding the chronicle's
+// key at publish and at save, so a section list naming it is written without it
+// (SHARE 2, the chair's ruling for this release; a later lane makes the server take it).
+export const WORLD_SECTION_KEYS = Object.freeze([
   'worldClock',
-  'chronicle',
   'pantheon',
   'warNetwork',
   'dashboard',
@@ -1233,7 +1278,9 @@ function galleryMapMetadataPatch(metadata = {}) {
     gallery_description: description || null,
     gallery_image_alt: imageAlt || null,
     gallery_tags: clampTags(metadata.tags),
-    gallery_updated_at: new Date().toISOString(),
+    // No gallery_updated_at: saved_maps has no such column (migration 019 added it to
+    // settlements alone), so naming it failed every save. The row's own updated_at
+    // moves on each save (its set_updated_at_saved_maps trigger).
   };
   // PRESERVE-ON-OMIT: only set gallery_image_url when a non-empty value is
   // provided, so a mis-seed can never null an existing cover.

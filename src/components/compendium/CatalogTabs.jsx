@@ -10,11 +10,16 @@ import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compend
 import { Tag, Row, Card, BandLadder } from './primitives.jsx';
 import Button from '../primitives/Button.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
+// The reader's word for a size (P38, 2026-12-06): the generated artifact keeps the token-cased
+// 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
+import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { DOOR } from '../../lib/underDevelopment.js';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 // Gold-as-TEXT clears AA only at the darker token (#7A5A1A, 6.16:1 on card); the
 // lighter #a0762a passes as a fill/border but FAILS as text (3.98:1). The Tag
@@ -66,8 +71,10 @@ export function TiersTab({ _search='' }) {
       // The top tier is open ("15,000+", X-46 car 1b): its `max` is the roll's body, never a ceiling.
       const pop = t.id === 'metropolis' ? `${formatCount(t.min)}+` : `${formatCount(t.min)}–${formatCount(t.max)}`;
       return (
-      <div key={t.id} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start' }}>
-        <div style={{ minWidth:96, flexShrink:0 }}><div style={{fontSize:FS.md,fontWeight:700,color:meta.color}}>{t.label}</div><div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUT}}>{pop} pop.</div></div>
+      // P19 (2026-12-06): each tier row is its own landing, as each institution card is,
+      // so /compendium/tier-village opens on the Village row (searchIndex.js anchors here).
+      <div key={t.id} id={`tier-${t.id}`} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start', scrollMarginTop:ANCHOR_OFFSET }}>
+        <div style={{ minWidth:96, flexShrink:0 }}><div style={{fontSize:FS.md,fontWeight:700,color:meta.color}}>{SIZE_LABEL[t.id] || t.label}</div><div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUT}}>{pop} pop.</div></div>
         <div style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{meta.desc}</div>
       </div>);
     })}
@@ -178,7 +185,8 @@ export function ArcaneTab() {
     {/* THE DEITY AXES lead the tab (owner doctrine: no premade roster; a custom
         deity is authored on these four axes, projected from DEITY_AXIS_EFFECTS). */}
     <SectionHeading id="faith" accent={INK}>Deities: the four axes</SectionHeading>
-    <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>{faith.authorship}</p>
+    {/* The entry names custom-content authoring and the living pantheon, both closed (lib/underDevelopment.js): the mark at its end. */}
+    <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>{faith.authorship}<UnderDevelopmentMark doors={[DOOR.CUSTOM_CONTENT, DOOR.REALM]} /></p>
     {faith.axes.map((a) => (
       <div key={a.id} style={{ padding:'8px 0', borderBottom:`1px solid ${BOR}` }}>
         <div style={{ fontSize:FS.md, fontWeight:700, color:INK, marginBottom:3 }}>{a.label}{a.derived ? ' (derived)' : ''}</div>
@@ -254,7 +262,7 @@ export function NeighbourTab({ search='' }) {
 // The owner's own nouns label the three: "Backing", "Services", "Flows into"; "Size" is the
 // configuration panel's word, and "Priority slider" is the page's own lead ("the matching
 // priority slider band").
-const tierLabel = (id) => (CD.tiers.find((t) => t.id === id) || {}).label || null;
+const tierLabel = (id) => SIZE_LABEL[id] || (CD.tiers.find((t) => t.id === id) || {}).label || null;
 const cap = (w) => String(w || '').charAt(0).toUpperCase() + String(w || '').slice(1);
 function FactLine({ label, children }) {
   return (

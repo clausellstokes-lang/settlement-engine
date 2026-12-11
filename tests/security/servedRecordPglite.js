@@ -1,0 +1,90 @@
+/**
+ * tests/security/servedRecordPglite.js — THE PLAYERS' RECORD AS THE SERVER SERVES IT (SERVER-VEIL, unit 1).
+ * Not a `*.test.js` file, so vitest never collects it as a suite.
+ *
+ * Every road to a players' page hands the client a record the server has already cut: the gallery share
+ * (`get_gallery_dossier`: the record through `_gallery_sanitize_public_json`, the event log through the public
+ * chronicle projection), a shared campaign map's member page (`get_gallery_map`: the same two passes per member)
+ * and the party link (`get_unlisted_dossier`: the record, no log). A guard that hands the client the OWNER'S
+ * record reads a road no player takes. This harness serves a record the way a player's browser receives it: the
+ * row is written to the migration chain under PGlite (`migrationChainPglite.js :: chainDb`, every file through
+ * the head unless the caller stops earlier), read back AS ANON through the three readers, and the page's record
+ * is then cut by the client's own door (`lib/gallery.js :: atRestDossier`: the public projection, then the
+ * resting share veil, then the chronicle's veil), exactly as `fetchPublicDossier` and the campaign map's member
+ * page cut it.
+ *
+ * Usage, in a test file (the hook names `chainDb`, so the PGlite timeout walk sees the boot):
+ *   beforeAll(async () => { served = await servedRoads((await chainDb()).db); }, PGLITE_BOOT_TIMEOUT_MS);
+ *   const page = await served.atRest(owner, eventLog);     // the gallery share at rest, as anon
+ *   const roads = await served.roads(owner, eventLog);     // { gallery, member, link }: the three served rows
+ */
+import { atRestDossier } from '../../src/lib/gallery.js';
+
+/** The owner every served row belongs to (premium: no save limit). */
+export const SERVED_OWNER = '00000000-0000-0000-0000-0000000217a0';
+/** The time a served row's campaign was made canon (a shared map serves a member's log only when it is canon). */
+const CANONIZED_AT = '2026-11-30T00:00:00.000Z';
+
+/**
+ * Prepare a booted chain to serve rows, and return the readers.
+ * @param {import('@electric-sql/pglite').PGlite} db  a chain booted by `chainDb`
+ */
+export async function servedRoads(db) {
+  const q = async (/** @type {string} */ sql, /** @type {unknown[]} */ args = []) => (await db.query(sql, args)).rows;
+  await q('insert into auth.users(id) values ($1) on conflict do nothing', [SERVED_OWNER]);
+  await q('insert into public.profiles(id) values ($1) on conflict do nothing', [SERVED_OWNER]);
+  await q("update public.profiles set tier = 'premium' where id = $1", [SERVED_OWNER]);
+  /** @param {() => Promise<any>} fn */
+  const anon = async (fn) => {
+    await db.exec("set test.uid = ''");
+    await db.exec('set role anon');
+    try { return await fn(); } finally { await db.exec('reset role'); }
+  };
+  let n = 0;
+
+  /**
+   * Write one row (the owner's record, its campaign's event log) and read it back on the three roads, as anon.
+   * @param {any} owner  the owner's record (`settlement`)
+   * @param {any[]} [eventLog]  the campaign's event log
+   * @returns {Promise<{ gallery: any, member: any, link: any }>}
+   */
+  async function roads(owner, eventLog = []) {
+    n += 1;
+    const id = `00000000-0000-0000-0000-${String(217_000_000_000 + n).padStart(12, '0')}`;
+    const slug = `served-${n}`;
+    const state = { phase: 'canon', canonizedAt: CANONIZED_AT, eventLog };
+    await q(`insert into public.settlements(id, user_id, name, tier, data, campaign_state, is_public, public_slug, gallery_share_dm, unlisted_slug, visibility)
+      values ($1, $2, $3, $4, $5::jsonb, $6::jsonb, true, $7, false, $8, 'unlisted')`,
+    [id, SERVED_OWNER, typeof owner?.name === 'string' && owner.name ? owner.name : 'Served', typeof owner?.tier === 'string' ? owner.tier : 'town',
+      JSON.stringify(owner), JSON.stringify(state), slug, `${slug}-link`]);
+    await q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
+      values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, $3)`, [SERVED_OWNER, JSON.stringify({ campaign: { settlementIds: [id] } }), `${slug}-map`]);
+    const gallery = await anon(async () => (await q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
+    const map = await anon(async () => (await q('select public.get_gallery_map($1) as out', [`${slug}-map`]))[0].out);
+    const link = await anon(async () => (await q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d);
+    if (!gallery) throw new Error(`the gallery read served no row for ${slug}`);
+    return { gallery, member: (map?.members || []).find((/** @type {any} */ m) => m.old_id === id) || null, link };
+  }
+
+  /**
+   * The players' record at rest on the gallery road: the served row, cut by the client's door at rest.
+   * @param {any} owner @param {any[]} [eventLog]
+   */
+  async function atRest(owner, eventLog = []) {
+    const { gallery } = await roads(owner, eventLog);
+    return atRestDossier(gallery);
+  }
+
+  return { db, q, anon, roads, atRest };
+}
+
+/**
+ * The page's record cut from a served row of any road, at rest (the client's door): the gallery row as it comes,
+ * a map member as the member page reads it, the party link's dossier with no log.
+ * @param {'gallery'|'member'|'link'} road @param {any} served
+ */
+export function atRestOfRoad(road, served) {
+  if (road === 'gallery') return atRestDossier(served);
+  if (road === 'member') return atRestDossier({ id: served.old_id, public_slug: served.public_slug, name: served.name, tier: served.tier, data: served.settlement, chronicle: served.chronicle });
+  return atRestDossier({ id: served.id, public_slug: served.slug, name: served.name, tier: served.tier, data: served.dossier, chronicle: [] });
+}

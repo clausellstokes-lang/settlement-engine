@@ -34,6 +34,23 @@ import { minorRoutesReach } from '../facts/tradeReach.js'; // BAR6-MARKS (CN1): 
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { defenceKeepsService } from '../facts/defence.js';
+import { churchWordsHeld } from './churchWordCultures.js';
+
+/**
+ * CL-2 (the chair's ruling of 2026-12-05 on the owner's word; M1-CULTURE-LEAKS.md S2): A NEED'S SERVICE LABEL FOLLOWS THE TOWN'S
+ * CULTURE. The six European cultures keep their words (`churchWordCultures.js`); in a town of the five others a church word in
+ * the stored label prints the house-name seam's own word for that house (`institutionDisplayName.js`: "Cathedral (10,000+
+ * only)" -> "Great temple"). A record that names no culture prints the label as stored. Read at print; nothing stored moves.
+ */
+/** @type {Readonly<Record<string, string>>} the stored label (lower case) -> its word outside the six */
+const SERVICE_WORD_ELSEWHERE = Object.freeze({ 'cathedral repairs': 'temple repairs' });
+/**
+ * A chain need's service label as this town prints it. @param {string} service the stored label
+ * @param {Parameters<typeof churchWordsHeld>[0]} record @returns {string}
+ */
+export function chainServiceShown(service, record) {
+  return churchWordsHeld(record) ? service : SERVICE_WORD_ELSEWHERE[service.toLowerCase()] ?? service;
+}
 
 /** The parts of a need label that are no good a cart or a ship brings in. */
 const NOT_BROUGHT = /\btrade access\b|\bcapital\b|\bharbou?r\b|\bwater power\b|\bknowledge\b|\bley lines?\b/i;
@@ -73,7 +90,8 @@ export function chainNeedLine(chain, record, first = true) {
   // gate stands; the watch's other work stays. TAIL-CLOSE-SRC-2: the home answers it (`facts/defence.js ::
   // defenceKeepsService`, over the one reader of the defence atoms), and its gate is the law: a palisade alone keeps none.
   const services = (Array.isArray(dep.affectedServices) ? dep.affectedServices : []).filter((x) => typeof x === 'string' && x.trim()).slice(0, 3).map(String)
-    .filter((x) => defenceKeepsService(/** @type {Parameters<typeof defenceKeepsService>[0]} */ (record), x));
+    .filter((x) => defenceKeepsService(/** @type {Parameters<typeof defenceKeepsService>[0]} */ (record), x))
+    .map((x) => chainServiceShown(x, /** @type {Parameters<typeof chainServiceShown>[1]} */ (record))); // CL-2
   if (services.length === 0) return '';
   const goods = goodsBroughtIn(String(dep.resource ?? ''), importsAsPrinted(/** @type {Parameters<typeof importsAsPrinted>[0]} */ (record)).arriving);
   if (goods.length === 0) return '';

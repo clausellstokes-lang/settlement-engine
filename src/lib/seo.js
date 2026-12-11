@@ -23,13 +23,14 @@
  * not scan this file.
  */
 import { titleForView, viewToPath } from './routes.js';
+import { DOOR, doorClosed } from './underDevelopment.js';
 
 export const ORIGIN = 'https://settlementforge.com';
 export const SITE_NAME = 'SettlementForge';
-// 152 characters. It was 162, and Google truncates a SERP snippet past ~155, so
+// 116 characters (RULED-10 N8; 152 before, 162 before that), and Google truncates a SERP snippet past ~155, so
 // the tail ("for game masters") was cut on the one string that stands in for
 // every route without its own. The sentence is the same claim, shorter.
-export const DEFAULT_DESCRIPTION = 'SettlementForge generates living tabletop-RPG settlements with economies, factions, NPCs and history, then simulates them as a world that keeps running.';
+export const DEFAULT_DESCRIPTION = 'Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.';
 
 // The site-default unfurl card (1200×630 PNG). Raster, because Facebook, X,
 // LinkedIn, Slack, Discord et al. do not rasterize SVG.
@@ -71,38 +72,40 @@ export const VIEW_DESCRIPTIONS = {
   // described the product in the abstract instead of saying what it offers. It
   // gets the landing's own promise: free, no account, tonight.
   home:       'Forge a living tabletop-RPG settlement free, with no account: economies, factions, NPCs and history, simulated from constraints and ready for tonight.',
-  generate:   'Generate a living tabletop-RPG settlement in seconds: economy, factions, NPCs, institutions, and history, ready for the table.',
+  generate:   'Forge a living tabletop-RPG settlement: economy, factions, NPCs, institutions and history, ready for the table.',
   // SB4: description copy is kept at SERP length (~120-160 chars — Google
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.
   compendium: 'The SettlementForge compendium: settlement tiers, trade, power and faction archetypes, religion, stress, and the institution catalog.',
-  pricing:    'SettlementForge pricing. Generate and save settlements for free, or unlock the Realm, AI narration, and cross-settlement simulation.',
+  // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
+  // sells the Realm is withheld while its door is closed.
+  pricing:    doorClosed(DOOR.REALM)
+    ? 'SettlementForge pricing. Forge and save settlements free, or unlock AI narration.'
+    : 'SettlementForge pricing. Forge and save settlements free, or unlock the Realm, AI narration, and cross-settlement simulation.',
   // THE ABOUT SPLIT: the trust page keeps the old /how-to description (it kept
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.
   'about-what-this-is': 'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
-  'about-guide': 'The Keeper’s Handbook: how to drive SettlementForge day to day, quick start, power use, the living world, and the reference spine.',
+  'about-guide': 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
   howto:      'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
   gallery:    'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
-  founders:   "The Founders' Hall: thirty chairs, given by invitation and never sold, to the people who carried SettlementForge before it could carry itself.",
+  founders:   "The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.",
   terms:      'The SettlementForge terms of service: your account, acceptable use, subscriptions, cancellation, and refunds.',
-  privacy:    'The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-out, and how to request deletion.',
+  privacy:    'The SettlementForge privacy policy: what we collect, how research telemetry is consent-gated and opt-in, and how to request deletion.',
   // /refunds is a back-compat alias that renders the Terms "Refunds and
   // cancellation" section — kept so a shared /refunds link still unfurls with an
   // accurate refund-policy description, even though the URL is noindex (below).
   refunds:    'The SettlementForge refund policy: how credit refunds on failed generations, subscription cancellation, and PDF entitlements work.',
   // SB4 (SEO bar 14): the public content routes below previously fell back to
-  // DEFAULT_DESCRIPTION, so sharing /covenant or /roadmap unfurled with the
-  // whole-product tagline. Copy is receipt-true to each page's actual content
-  // (the covenant/bounty pages are claims-parity-bound). Guarded by the
+  // DEFAULT_DESCRIPTION, so sharing /roadmap unfurled with the
+  // whole-product tagline. Copy is receipt-true to each page's actual content.
+  // Guarded by the
   // every-indexable-route-has-its-own-description pin in prerenderRoutes.test.js.
   // `world` is DELIBERATELY absent: the seed-post family is noindex (below) and
   // its scraper-facing card is built by api/_metaShell.js from the decoded code.
-  covenant:   'The SettlementForge portability covenant: generate without an account, export everything as JSON, import it back, and delete means gone.',
-  bounty:     'The SettlementForge contradiction bounty: every fact traces to a cause. Find a receipt that does not trace, and tell us.',
-  roadmap:    'The public SettlementForge roadmap: what is available, what is being built, and what is being explored. No promised dates.',
+  roadmap:    'The public SettlementForge roadmap: what is available, what is being built, and what is being explored.',
   'first-hundred': 'The First Hundred: an honor roll of the first hundred people to make a home in SettlementForge, distinct from the Founder seats.',
 };
 
@@ -123,7 +126,7 @@ export const NOINDEX_VIEWS = new Set([
   'verify-email', 'confirm-email', 'dossier-success',
   'refunds',
   // V-18 — the DM Screen is an at-the-table app tool (reads active state),
-  // not indexable content. covenant/bounty ARE public content (absent here).
+  // not indexable content.
   'screen',
   // THE COMPARE FAMILY (2026-09-18). The dedicated competitor pages were deleted
   // and every /compare* URL now REDIRECTS to /about/what-this-is#how-we-compare
@@ -133,6 +136,8 @@ export const NOINDEX_VIEWS = new Set([
   // content is a section of another page. Four near-duplicate soft-200s of one
   // anchor is soft-200 duplicate content, the class this set exists for.
   'compare', 'compare-chatgpt', 'compare-worldographer', 'compare-kanka',
+  // RULED-4 1.2: the retired Covenant and Bounty pages redirect (routes.js redirectForView).
+  'covenant', 'bounty',
 ]);
 
 // Exported so the lazy per-dossier enricher (seoDossier.js) reuses one
@@ -266,9 +271,40 @@ export function headForView(view, params) {
   };
 }
 
+// ⛔ THE TITLE FOLLOWS THE PAGE (P6, the sixteenth chair's site-defects lane A,
+// 2026-12-06). A route's title is fixed in the routing table, so /checkout/success
+// read "Purchase Complete" over "We couldn’t verify this dossier". A page whose head
+// depends on its own state names that state here, in its own words; App's per-route
+// pass (which runs AFTER the page's effects, and again on later renders) reads it
+// instead of the table's word, and a change while the page is open applies at once.
+// The page clears it on unmount. tests/ui/checkoutTitleContract.test.jsx.
+const stateTitles = new Map();
+let headView = null;
+
+function applyTitle(title) {
+  document.title = title;
+  upsertMeta('property', 'og:title', title);
+  upsertMeta('name', 'twitter:title', title);
+}
+
+/**
+ * Name the page's current state as its title (`null` returns it to the route's).
+ * @param {string} view the route view the page renders for
+ * @param {string|null} title the page's own heading for its state
+ */
+export function setViewStateTitle(view, title) {
+  if (title) stateTitles.set(view, title);
+  else stateTitles.delete(view);
+  if (typeof document !== 'undefined' && view === headView) {
+    applyTitle(title ? `${title} · ${SITE_NAME}` : titleForView(view));
+  }
+}
+
 export function applyDocumentHead(view, params) {
   if (typeof document === 'undefined') return;
   const h = headForView(view, params);
+  headView = view;
+  if (stateTitles.has(view)) h.title = `${stateTitles.get(view)} · ${SITE_NAME}`;
 
   // A per-entry Compendium route (/compendium/<id>) carries its OWN title / OG /
   // description — baked by the prerender and refined by CompendiumPanel's lazy
@@ -284,12 +320,10 @@ export function applyDocumentHead(view, params) {
   const entryOwned = view === 'compendium' && !!(params && (params.entry || params.section));
 
   if (!entryOwned) {
-    document.title = h.title;
+    applyTitle(h.title);
     upsertMeta('name', 'description', h.description);
     upsertMeta('property', 'og:type', h.ogType);
-    upsertMeta('property', 'og:title', h.title);
     upsertMeta('property', 'og:description', h.description);
-    upsertMeta('name', 'twitter:title', h.title);
     upsertMeta('name', 'twitter:description', h.description);
     // Image: the dynamic per-settlement card for a shared dossier, else the
     // site-default card. setSharedDossierMeta refines the alt text once named.

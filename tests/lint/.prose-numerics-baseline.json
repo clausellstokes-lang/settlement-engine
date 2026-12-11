@@ -13,7 +13,7 @@
   },
   {
     "path": "src/components/OutputContainer.jsx",
-    "line": 995,
+    "line": 989,
     "category": "floatInterpolation",
     "snippet": "{displayProgress || 'Regenerating\\u2026'}"
   },
@@ -319,12 +319,6 @@
   },
   {
     "path": "src/components/new/npcComponents.jsx",
-    "line": 167,
-    "category": "floatInterpolation",
-    "snippet": "{rel.strength}"
-  },
-  {
-    "path": "src/components/new/npcComponents.jsx",
     "line": 173,
     "category": "floatInterpolation",
     "snippet": "{rel.tension}"
@@ -337,43 +331,37 @@
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 246,
-    "category": "percentToken",
-    "snippet": "{incomeEntry.percentage}"
-  },
-  {
-    "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 436,
+    "line": 439,
     "category": "floatInterpolation",
     "snippet": "{src.percentage}"
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 436,
+    "line": 439,
     "category": "percentToken",
     "snippet": "{src.percentage}"
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 438,
+    "line": 441,
     "category": "floatInterpolation",
     "snippet": "{src.percentage}"
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 438,
+    "line": 441,
     "category": "percentToken",
     "snippet": "{src.percentage}"
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 663,
+    "line": 666,
     "category": "percentToken",
     "snippet": "`Shadow Economy: ${bmc}% of trade unrecorded`"
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 669,
+    "line": 672,
     "category": "percentToken",
     "snippet": "{bmc}"
   },
@@ -979,37 +967,37 @@
   },
   {
     "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 329,
+    "line": 337,
     "category": "floatInterpolation",
     "snippet": "{flow}"
   },
   {
     "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 401,
+    "line": 409,
     "category": "floatInterpolation",
     "snippet": "{iss.severity}"
   },
   {
     "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 500,
+    "line": 508,
     "category": "floatInterpolation",
     "snippet": "{fb.deficitPct}"
   },
   {
     "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 500,
+    "line": 508,
     "category": "percentToken",
     "snippet": "{fb.deficitPct}"
   },
   {
     "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 505,
+    "line": 513,
     "category": "floatInterpolation",
     "snippet": "{fb.coveragePct}"
   },
   {
     "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 505,
+    "line": 513,
     "category": "percentToken",
     "snippet": "{fb.coveragePct}"
   },
@@ -1057,19 +1045,19 @@
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 186,
+    "line": 188,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 336,
+    "line": 338,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 389,
+    "line": 391,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },

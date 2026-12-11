@@ -23,6 +23,20 @@
  * Store-mock idiom: tests/components/deityPanelManifestParity.test.jsx.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+// The custom content page is closed (src/lib/underDevelopment.js). This file's arms
+// run with it opened by the shared helper (tests/helpers/openDoors.js); an arm that
+// sets `doors.open = false` reads the closed page.
+const doors = vi.hoisted(() => ({ open: true }));
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const opened = (await import('../helpers/openDoors.js')).openDoors(actual, ['custom-content']);
+  return {
+    ...actual,
+    doorClosed: (name) => (doors.open ? opened.doorClosed(name) : actual.doorClosed(name)),
+  };
+});
+beforeEach(() => { doors.open = true; });
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 
 vi.mock('../../src/store/index.js', () => {

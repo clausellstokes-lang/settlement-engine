@@ -809,6 +809,10 @@ export function applyVeil(publicSettlement, veil) {
   // rungs the owner's save shipped for it as TEXT, so the owner's later toggle needs no re-save.
   dropVeiledPublicProse(s, groupings);
 
+  // VEIL-CURE: a string that names a house hidden whole, in any form the product prints for it, is withheld whole, whatever
+  // wrote it (veilWithheld.js :: withholdStringsNamingHiddenHouses); before LL-2, so an edit entry of a withheld field leaves.
+  withholdStringsNamingHiddenHouses(s, hiddenHouses.flatMap(houseFormsOf), recs(s.institutions).flatMap(houseFormsOf));
+
   // LL-2: an edit entry whose field the veil removed leaves with it (and the card's
   // `_authored` mark where no entry remains). The entries left are not touched here.
   pruneUserEdits(s);
@@ -1319,6 +1323,34 @@ export function curateModelFor(publicSettlement, deltas) {
  */
 export function projectShareVeil(publicSettlement, memberOverrides) {
   const { marked, deltas } = readShareVeil(memberOverrides);
-  if (!marked) return publicSettlement;
-  return applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas));
+  if (!marked) return withVeilMarksOf(publicSettlement, withPrintedFigures(publicSettlement)); // FIGURES: every share a players' page prints is a share of its rows
+  const veiled = applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas)); return withVeilMarksOf(veiled, withPrintedFigures(veiled));
+}
+import { withPrintedFigures } from './printedFigures.js'; // FIGURES: the players' projection's end; at the end, so no cited line moves
+
+/**
+ * THE VEIL'S MARKS GO WITH THE PAGE (FIGURES): what the veil hid is recorded against the record it returned (the groupings,
+ * and the houses a chronicle withholds), so a copy made after it carries the same marks. @template T
+ * @param {unknown} from the record the veil returned @param {T} to the page's record @returns {T}
+ */
+function withVeilMarksOf(from, to) {
+  if (to === from || !isRec(from) || !isRec(to)) return to;
+  const groupings = VEILED_GROUPINGS.get(from);
+  if (groupings) VEILED_GROUPINGS.set(to, groupings);
+  const houses = VEILED_HOUSES.get(from);
+  if (houses) VEILED_HOUSES.set(to, houses);
+  return to;
+}
+import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
+import { institutionHouseLabel } from './institutionDisplayName.js'; // VEIL-CURE, likewise
+
+/**
+ * VEIL-CURE: every form the product prints for a house: its stored name, its label (the display seam), and the label the
+ * event registry prints for its id (`printedAsTarget`, the registry's own rule, mirrored above). The seam's display name
+ * needs no entry of its own: the label is that name less a trailing bracket (so it stands whole inside it), or a plural
+ * that only the stored name itself carries.
+ * @param {Rec} h @returns {string[]}
+ */
+function houseFormsOf(h) {
+  return [str(h.name), institutionHouseLabel(h), printedAsTarget(str(h.id) || str(h.name))].filter(Boolean);
 }

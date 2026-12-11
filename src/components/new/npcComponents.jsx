@@ -18,7 +18,7 @@ import { isEdited, getOriginalValue } from '../../domain/userEdits.js';
 import { entityAnchor, entityIdFor, normalizeNpcTraits } from '../../domain/dossier/entityLinks.js';
 import { useEntityFocus } from '../dossier/useEntityFocus.js';
 import { describeCompromiseConjunction } from '../../domain/display/causeConjunctionContent.js';
-import { npcInteriority } from '../../domain/display/npcInteriorityRead.js';
+import { npcGoalShownOf, npcInteriority } from '../../domain/display/npcInteriorityRead.js';
 import { cardStandingLine } from '../../domain/display/cardStandingRead.js';
 import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
 import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereaboutsDisplay.js';
@@ -27,7 +27,7 @@ import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
 import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
-import { allegianceOf } from '../../domain/people/allegiance.js';
+import { allegianceOf, handlerNameableOf } from '../../domain/people/allegiance.js';
 import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
 import {
   NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf,
@@ -137,7 +137,7 @@ export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e
   const seatKeeper = seatKeeperOf(keeperSettlement);
   const seatKeeperForm = seatKeeper ? keeperFormOf(keeperSettlement) : '';
   const people = (settlement || keeperSettlement)?.npcs; const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored, /** @type {unknown} */ name) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : copiedRoleAsHeld(people, { id, name }, stored)); // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role prints through the one door, by the tie's person (the page's own town where the caller passes it: the players' page holds no store town); one line, so no cited line below moves
-  const [open,setOpen]=useState(false);
+  const [open,setOpen]=useState(false); const hasBody = !!(rel.description || rel.tension); // CL-5: a tie served without its sentences opens to nothing, so it offers nothing to open
   // THE TWO PHONE FLOORS — the card's two paragraphs take the PROSE floor; the
   // role line beneath the names takes the CHROME floor.
   //
@@ -163,13 +163,13 @@ export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e
           <span style={{...serif,fontSize:FS.lg,fontWeight:700,color:swatch.inkMag}}>{rel.to?<EntityLink id={rel.to} type="npc" fallback={rel.npc2Name} style={{...serif,fontSize:FS.lg}}/>:<MentionText text={rel.npc2Name} structural/>}</span>
           {rel.flagDriven&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:swatch.magic,background:swatch['#F0EBFF'],padding:'1px 6px',textTransform:'uppercase'}}>◆ Emergent</span>}
         </div>
-        <button type="button" aria-expanded={open} aria-label={`Toggle relationship between ${rel.npc1Name} and ${rel.npc2Name}`} onClick={()=>setOpen(v=>!v)} style={{width:'100%',display:'flex',alignItems:'flex-start',gap:8,background:'none',border:'none',cursor:'pointer',padding:'0 14px 10px',textAlign:'left',WebkitTapHighlightColor:'transparent'}}>
-          <div data-sf-chrome="" style={{flex:1,fontSize:chromeFontSize(FS.xs,mobile),color:MUTED}}>{roleShown(rel.from, rel.npc1Role, rel.npc1Name)} · {rel.strength} · {roleShown(rel.to, rel.npc2Role, rel.npc2Name)}</div>
-          <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED,flexShrink:0,paddingTop:2}}>{open?'▲':'▼'}</span>
+        <button type="button" aria-expanded={hasBody ? open : undefined} aria-label={hasBody ? `Toggle relationship between ${rel.npc1Name} and ${rel.npc2Name}` : undefined} onClick={()=>{ if (hasBody) setOpen(v=>!v); }} style={{width:'100%',display:'flex',alignItems:'flex-start',gap:8,background:'none',border:'none',cursor:'pointer',padding:'0 14px 10px',textAlign:'left',WebkitTapHighlightColor:'transparent'}}>
+          <div data-sf-chrome="" style={{flex:1,fontSize:chromeFontSize(FS.xs,mobile),color:MUTED}}>{[roleShown(rel.from, rel.npc1Role, rel.npc1Name), rel.strength, roleShown(rel.to, rel.npc2Role, rel.npc2Name)].filter((part) => (typeof part === 'string' ? part.trim() !== '' : part != null)).join(' · ')}</div>
+          {hasBody && <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED,flexShrink:0,paddingTop:2}}>{open?'▲':'▼'}</span>}
         </button>
       </div>
-      {open&&<div style={{padding:'10px 14px',background:swatch['#FAF8F4'],borderTop:`1px solid ${style.border}`}}>
-        <p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:'0 0 10px'}}><MentionText text={rel.description}/></p>
+      {open&&hasBody&&<div style={{padding:'10px 14px',background:swatch['#FAF8F4'],borderTop:`1px solid ${style.border}`}}>
+        {rel.description&&<p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:'0 0 10px'}}><MentionText text={rel.description}/></p>}
         {rel.tension&&<div style={{background:swatch['#FDF8E8'],border:'1px solid #e0c860',borderLeft:'3px solid #b8860b',padding:'7px 10px',fontSize:proseFontSize(FS.sm,mobile),color:swatch['#5A3A10'],lineHeight:1.5}}><MentionText text={rel.tension}/></div>}
       </div>}
     </div>
@@ -293,7 +293,7 @@ export function NPCInlineCard({
   // misread at birth (88.6% of the chair's 300 towns' cards one dot). The Standing row below says the record's fact.
   const mobile = useIsMobile();
   const shownCategory = cardCategoryShownOf(npc, reader), color = catColor(shownCategory); // AR-4: the category as the page may print it (none where the card withholds its role)
-  const traits = normalizeNpcTraits(npc);
+  const traits = normalizeNpcTraits(npcGoalShownOf(placeSettlement || settlement, npc)); // FAITH-CURE D-3b: the Goal trait through the one goal door
   // Bank edits declare a role archetype and goal facet. Preserve the NPC's richer
   // authored office/title while making the declared archetype visible, and only
   // humanize values that are known engine vocabulary so free-authored prose is
@@ -319,15 +319,15 @@ export function NPCInlineCard({
   const showRoleArchetype = roleArchetype
     && String(roleFacet) !== String(npc.role || '');
   const hasSubline = Boolean(nativeRole || showRoleArchetype || cardLineTail || honorific);
-  const goalFacet = npcFacetOf(npc, 'goal');
+  const goalFacet = npcFacetOf(npcGoalShownOf(placeSettlement || settlement, npc), 'goal'); // FAITH-CURE D-3b: the goal facet through the one goal door
   const goalText = NPC_GOALS.includes(goalFacet)
     ? humanizeNpcFacet(goalFacet)
-    : (npc.goal?.short || goalFacet || '');
+    : (npcGoalShownOf(placeSettlement || settlement, npc).goal?.short || goalFacet || ''); // FAITH-CURE D-3b: through the one goal door
   // DESIGN_VISION_WAVE V-24c — INTERIORITY-LITE: the composed "disposition & wants" read-model
   // (a pure display projection over existing state; no new store, no writes). Player-safe here —
   // the DM-truth block (bonds/grudges/credibility) is gated in the leaf and left for a
   // worldState-bearing surface; this card reads the mirror-safe view (secrets seam honoured).
-  const interiority = npcInteriority({ npc });
+  const interiority = npcInteriority({ npc: npcGoalShownOf(placeSettlement || settlement, npc) }); // FAITH-CURE D-3b
   // THE GOAL IS PRINTED ONCE (2026-09-18). The expanded card used to state it three
   // times over: a `Goal:` trait chip, an arrow line of its own, and this Wants line —
   // all three reading the same `npc.goal.short`, so a reader met the same sentence
@@ -394,7 +394,7 @@ export function NPCInlineCard({
     : null;
   const handlerOfHouse = !!handlerCard && !!allegianceGuild && (String(handlerCard.institution?.key || '') === allegianceGuild
     || (Array.isArray(handlerCard.memberships) && handlerCard.memberships.some((m) => m?.power === allegianceGuild)));
-  const allegianceHandler = handlerOfHouse ? handlerCard?.name || null : null;
+  const allegianceHandler = handlerOfHouse && handlerNameableOf(placeSettlement || settlement)(allegianceGuild, handlerCard) ? handlerCard?.name || null : null; // FAITH-CURE AR-28: nor where the handler leads or sits in another independent criminal power of the town (allegiance.js :: handlerNameableOf, the DM view's reader); the line reads whole without its "through"
 
   // Pin UI is optional. When `onTogglePin` isn't provided (read-only views,
   // unsaved settlements) the icon doesn't render at all. `pinnedIds` is a Set

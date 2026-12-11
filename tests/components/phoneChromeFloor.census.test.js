@@ -265,6 +265,9 @@ const CENSUS = (() => {
  * ⭐ BUILD-T3 (dossier consolidation, 2026-10-30): chair-ruled CUTS in the World group remove floored lines with their blocks, never a site that stopped being floored. U2+U3 (NPCs footer, per-group tally; Relationships intros, slider sentence, crossConns, Known Contacts, conflict desc/hooks): /create 750 -> 738, /settlements 991 -> 979, /gallery 794 -> 782. U4 (History count span, Recent Events, banner, legend mark, inline hooks): 738 -> 727, 979 -> 968, 782 -> 771. U5 (Rumors second sentence, Daily Life marketing line, Traditions footer and placeholders): 727 -> 725, 968 -> 966, 771 -> 769. U6 Faith (the patron-seat block and the niche block merged into FaithSection's patron line and one creed list): 725 -> 719, 966 -> 960, 769 -> 763. U6c War ROSE by one: the army's condition line moved into the units-abroad entry as its own floored row (W6): 719 -> 720, 960 -> 961, 763 -> 764. Glance rows (DS-REL-1 network line render removed): 720 -> 719, 961 -> 960, 764 -> 763.
  */
 const ROUTE_BASELINE = Object.freeze({
+  // RE-MEASURED 2026-12-05 (LIVE U3, the party link's "Update open pages live" switch): UnlistedShareBar.jsx gains two
+  // floored lines (the switch's sentence, `proseFontSize`; its refusal, `chromeFontSize`): /create 623 -> 625,
+  // /settlements 868 -> 870, /gallery 668 -> 670; `bare`, `ruled` and `files` hold. New floored lines, said so.
   // RE-MEASURED 2026-11-20 (PAGE-1 OUTPUT, F3b), out of this census's own red run: the Economics header's Output chip
   // (EconomicsGlance.jsx, its `chromeFontSize` label) leaves with its "n/100": /create 621 -> 620, /settlements 864 -> 863,
   // /gallery 666 -> 665; `bare` holds. A surface only shrank.
@@ -384,7 +387,10 @@ const ROUTE_BASELINE = Object.freeze({
   // (F)'s one line); re-measured by this census at the join, against the line at 45e4e1f93. Then R3-8 (chair 2d243dac6): the
   // slot's attribution becomes a byline on its own line, one more `chromeFontSize(FS.xxs, mobile)` site: `floored` +1 on
   // the three, 622 -> 623, 865 -> 866, 667 -> 668; `bare` unmoved; re-measured by this census.
-  '/create':                { roots: 1, files: 162, floored: 623, ruled: 5, bare: 97, owner: 'lane 28 — the create page + the tier picker' },
+  // 2026-12-06, SITE-DEFECTS B (the sixteenth chair's ruling): the first-visit teaching cards' file
+  // (dossier/FirstDossierCallouts.jsx, row T) left the tree with its one `chromeFontSize(FS.micro, mobile)` site:
+  // `floored` -1 on the three, 625 -> 624, 870 -> 869, 670 -> 669; `bare` unmoved; re-measured by this census.
+  '/create':                { roots: 1, files: 162, floored: 624, ruled: 5, bare: 97, owner: 'lane 28 — the create page + the tier picker' },
   '/home':                  { roots: 1, files: 19, floored: 8, ruled: 4, bare: 19, owner: 'lane 28 — the landing' },
   // The Realm lazily mounts the create flow's ClerkNote for its one advisory
   // line, so lane 28's file lands on a route it does not own. One site.
@@ -456,7 +462,7 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-02, JOIN B (rulings JB-3 and the start file: re-measured ONCE on the final joined tree, never summed): 124e's
   // refusal sentence under the library's Edit Names field (124e-19, SettlementDetailEditNames.jsx) +1 and 124d's own +1 —
   // `floored` 866 -> 868 (each point's own tip reads 867 against the line's 866); `bare` holds at 0.
-  '/settlements':           { roots: 1, files: 206, floored: 868, ruled: 4, bare: 0 },
+  '/settlements':           { roots: 1, files: 206, floored: 869, ruled: 4, bare: 0 },
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
@@ -474,8 +480,10 @@ const ROUTE_BASELINE = Object.freeze({
   // (12 px, not below the chrome floor, so the census no longer counts it as floored); it still renders 14 px
   // on a phone and 12 px on desktop, never smaller than the 12 px fact lines. A fall, said here.
   '/compendium':            { roots: 1, files: 50, floored: 203, ruled: 3, bare: 0 },
-  '/about/what-this-is':    { roots: 1, files: 16, floored: 7, ruled: 1, bare: 0 },
-  '/about/guide':           { roots: 1, files: 12, floored: 13, ruled: 3, bare: 0 },
+  // RULED-2/RULED-4 on About (the words pass): floored 7 -> 6, one floored site left the page with its cut words; re-measured by this census.
+  '/about/what-this-is':    { roots: 1, files: 16, floored: 6, ruled: 1, bare: 0 },
+  // RULED-1 to RULED-3 and RULED-10 on the Guide (the words pass): floored 13 -> 9, floored sites left the page with its cut words; re-measured by this census.
+  '/about/guide':           { roots: 1, files: 12, floored: 9, ruled: 3, bare: 0 },
   '/account':               { roots: 1, files: 46, floored: 107, ruled: 5, bare: 0 },
   // floored 86 -> 87 (GREEN-BASE, 2026-11-08, re-measured; red at the base 262e8b255 and on every wave lane): ENGINE-5's
   // engine-cost dashboard line (4b2310b44, AdminAnalyticsPanel.jsx, one floored site, 0 bare).
@@ -494,16 +502,19 @@ const ROUTE_BASELINE = Object.freeze({
   // unmoved; re-measured by this census at the build's tip.
   // 2026-11-20, PAGE-4's merge of CARD (-2) and MAGIC (+1): 666 -> 665, re-measured by this census at the merged tree.
   // 2026-11-20, PAGE-4's merge of OUTPUT (-1, its Output chip): 665 -> 664, re-measured by this census at the merged tree.
-  '/gallery':               { roots: 1, files: 151, floored: 668, ruled: 4, bare: 0 },
+  '/gallery':               { roots: 1, files: 151, floored: 669, ruled: 4, bare: 0 },
+  // SITE-PAGE FOUNDERS 2 (2026-12-08): the Hall set in the site grammar; the page, its covenant, its rows and its
+  // letterbox leave the phone-scale helpers for the grammar's stylesheet and the Hall's own: floored 8 -> 5.
   '/founders':              { roots: 1, files: 13, floored: 8, ruled: 1, bare: 0 },
+  // SITE-PAGE FOUNDERS (2026-12-08): the First Hundred set in the site grammar; its sizes are the grammar's
+  // stylesheet's, so the page leaves Page, PageHeader and the phone-scale helpers: files 6 -> 4, floored 4 -> 0
+  // (a fall: the four floored sites left with the inline styles); `bare` unmoved; re-measured by this census.
   '/first-hundred':         { roots: 1, files: 6, floored: 4, ruled: 1, bare: 0 },
   '/roadmap':               { roots: 1, files: 6, floored: 3, ruled: 1, bare: 0 },
   // '/world' DELETED (point 129, 2026-12-01): the route and its page are retired.
   '/terms':                 { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
   '/privacy':               { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
   '/refunds':               { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
-  '/covenant':              { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
-  '/bounty':                { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
   '/screen':                { roots: 1, files: 14, floored: 33, ruled: 3, bare: 0 },
     // ⭐ floored 4 -> 5 on 2026-09-20 (REVIEW-P F10): the sign-in surface now raises the
     // guarded route's reason through primitives/RefusalNotice.jsx, and ClerkNote's rubric
@@ -527,6 +538,9 @@ const ROUTE_BASELINE = Object.freeze({
   '/compare/chatgpt':       { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
   '/compare/worldographer': { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
   '/compare/kanka':         { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
+  // RULED-4 1.2: the Covenant and the Bounty pages, retired (roots 1, floored 2 each before).
+  '/covenant':              { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
+  '/bounty':                { roots: 0, files: 0, floored: 0, ruled: 0, bare: 0 },
 
   // App.jsx's own chrome. It is on the list because it renders on every route and
   // AppViews names none of it — the exact shape of hole this rewrite closes.
@@ -611,7 +625,7 @@ describe('THE PHONE CHROME FLOOR — a census of the source, on every route the 
     expect(
       ROUTES.filter((r) => r.roots.length > 0).length,
       'no route resolved a page component — has AppViews stopped declaring them as lazy() imports?',
-    ).toBeGreaterThanOrEqual(28); // 29 -> 28: the /world route retired, point 129 (the owner's word of 2026-12-01; SIGNED 129-S1)
+    ).toBeGreaterThanOrEqual(26); // 29 -> 28: the /world route retired, point 129 (the owner's word of 2026-12-01; SIGNED 129-S1). 28 -> 26: /covenant and /bounty retired (RULED-4 1.2); SIGNED by the owner 2026-12-08, about 19:32 UTC, in the chair's chat: "Second I sign the two changes." (this floor and the legal pages' version stamp; nothing else of this census)
     expect(CENSUS_FILES.length, 'the census tree is empty — has src/components moved?')
       .toBeGreaterThanOrEqual(514);
     expect(SUB_FLOOR_KEYS.size, 'no FS token reads below the chrome floor — the token table or the floor moved')

@@ -9,6 +9,10 @@
  *
  * Email choices live in AccountEmailPreferencesSection's durable per-category
  * RPC controls and are deliberately not duplicated here.
+ *
+ * THE REALM DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while it is
+ * closed the campaign map's auto-save control is not rendered; its stored value is kept as
+ * it is.
  */
 import { useStore } from '../../store/index.js';
 import {
@@ -16,6 +20,7 @@ import {
 import Section from './AccountSection.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 const PDF_STYLES = [
   { key: 'classic', label: 'Classic' },
@@ -99,8 +104,8 @@ export default function AccountPreferencesSection() {
         </select>
       </PrefRow>
 
-      {/* Campaign / map preferences */}
-      <PrefRow
+      {/* Campaign / map preferences: offered only while the realm door is open. */}
+      {!doorClosed(DOOR.REALM) && <PrefRow
         label="Auto-save map edits in campaigns"
         desc="Persist world-map changes automatically while running a campaign."
         htmlFor="pref-campaign-autosave"
@@ -112,7 +117,7 @@ export default function AccountPreferencesSection() {
           checked={prefs.campaignMapAutosave !== false}
           onChange={e => setProductPref('campaignMapAutosave', e.target.checked)}
         />
-      </PrefRow>
+      </PrefRow>}
 
       <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, marginTop: SP.md }}>
         Preferences save automatically.

@@ -39,7 +39,9 @@ export function serviceImpactReason(svc, { impaired, degraded, depReasons }) {
 // said how the model linked a row, not a fact of the place, so neither prints. What they stood
 // for stays in plain words: the status pill (Impaired / Reduced / Vulnerable) and each row's own
 // "Needs {resource}". The two props are still accepted from the callers and read by nothing.
-export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDeps, impaired, degraded, vulnerable, depReasons, chainDepth: _chainDepth=null, settlement=null, impactShown=false, impactCovers: _impactCovers=null }) {
+// DESC-EYE (the sixteenth chair, 2026-12-06): `audience` is whose page draws the row ('reader' on the players' page),
+// handed to the house popover, whose line follows the one leaf (houseDescriptionLine.js).
+export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDeps, impaired, degraded, vulnerable, depReasons, chainDepth: _chainDepth=null, settlement=null, impactShown=false, impactCovers: _impactCovers=null, audience=undefined }) {
   // THE PHONE PROSE FLOOR — the description sentence and the impairment reason.
   // The service name, the ✦ custom mark, the status pill, the chain-depth chip
   // and the institution attribution keep their own steps: they are the row's
@@ -101,7 +103,7 @@ export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDep
             honest element for a line whose child may open a dialog. The two paragraphs above
             keep their `<p>`: their children are inline-only.
             @enforced-by tests/components/servicesInstitutionCardNesting.test.jsx */}
-        {provider&&<div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:isCriminal?'#7a4040':'#9c8068',margin:'1px 0 0',fontStyle:'italic'}}><InstitutionLink name={provider} settlement={settlement} /></div>}
+        {provider&&<div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:isCriminal?'#7a4040':'#9c8068',margin:'1px 0 0',fontStyle:'italic'}}><InstitutionLink name={provider} settlement={settlement} audience={audience} /></div>}
         {(()=>{
           const r=serviceImpactReason(svc, { impaired, degraded, depReasons });
           if (!r) return null;

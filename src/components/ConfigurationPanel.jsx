@@ -14,6 +14,7 @@ import Button from './primitives/Button.jsx';
 import Disclosure from './primitives/Disclosure.jsx';
 import { ClerkNote } from './generate/ClerkNote.jsx';
 import { useRealmMagicDefault } from './generate/useRealmMagicDefault.js';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
 const PARCHMENT=swatch['#F7F0E4'];
 const DEFAULT_CONTENT_BOUNDARIES=Object.freeze({
@@ -82,12 +83,12 @@ export function StressPanel({config,updateConfig}){
         <div style={{fontSize:FS.sm,fontWeight:700,color:INK,marginBottom:2}}>Settlement Stress</div>
         <p style={{fontSize:FS.xs,color:SECOND,margin:0,lineHeight:1.4}}>
           {isRandom
-            ? 'Settlement conditions decide whether an eligible stress emerges. A generation may have none; occasionally a second accompanies the primary.'
-            : `${selected.length} of ${allKeys.length} stress types selected. Each selected stress is applied to the generated settlement.`}
+            ? 'Settlement conditions decide whether an eligible stress emerges. A settlement may have none; occasionally a second accompanies the primary.'
+            : `${selected.length} of ${allKeys.length} stress types selected. Each selected stress is applied to the settlement.`}
         </p>
       </div>
       <div style={{display:'flex',gap:5,flexShrink:0}}>
-        <Button variant={isRandom?'primary':'secondary'} size="sm" aria-pressed={isRandom} onClick={toggleRandom}>{isRandom?'Random ON':'Random'}</Button>
+        <Button variant={isRandom?'primary':'secondary'} size="sm" aria-pressed={isRandom} onClick={toggleRandom}>Random</Button>
         {!isRandom&&<><Button variant="secondary" size="sm" onClick={()=>updateConfig({selectedStresses:allKeys})}>All</Button><Button variant="secondary" size="sm" onClick={()=>updateConfig({selectedStresses:[]})}>None</Button></>}
       </div>
     </div>
@@ -168,10 +169,10 @@ export function NearbyResourcesPanel({config,updateConfig}){
     <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',marginBottom:10,gap:10}}>
       <div style={{flex:1}}>
         <div style={{fontSize:FS.sm,fontWeight:700,color:INK,marginBottom:2,display:'flex',alignItems:'center',gap:8}}>Nearby Resources<span style={{fontSize:FS.xxs,fontWeight:400,color:MUTED}}>constrained by {route} access</span></div>
-        <p style={{fontSize:FS.xs,color:SECOND,margin:0,lineHeight:1.4}}>{isRandom?'A random compatible subset is selected each Generate.':`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected.`}</p>
+        <p style={{fontSize:FS.xs,color:SECOND,margin:0,lineHeight:1.4}}>{isRandom?'A random compatible subset is selected each time you forge.':`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected.`}</p>
       </div>
       <div style={{display:'flex',gap:5,flexShrink:0}}>
-        <Button variant={isRandom?'primary':'secondary'} size="sm" aria-pressed={isRandom} onClick={toggleRandom}>{isRandom?'Random ON':'Random'}</Button>
+        <Button variant={isRandom?'primary':'secondary'} size="sm" aria-pressed={isRandom} onClick={toggleRandom}>Random</Button>
         {!isRandom&&<>
           <Button variant="secondary" size="sm" onClick={()=>updateConfig({nearbyResources:compatible.map(r=>r.key)})}>All</Button>
           <Button variant="secondary" size="sm" onClick={()=>updateConfig({nearbyResources:[],nearbyResourcesState:{}})}>None</Button>
@@ -200,7 +201,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
               // RANDOM MODE: all in pool — clearly shown as included/active
               return(
                 <Button key={r.key} variant="gold" size="sm" disabled
-                  title={`In random pool. Eligible for this generation. Actual selection happens at generation time based on route and terrain.`}
+                  title={`In random pool. Eligible for this settlement. The pick is made when it is forged, based on route and terrain.`}
                   style={{fontSize:FS.xs,padding:'3px 9px',minHeight:'auto',opacity:1,
                     border:`1px solid #c8a84a`,background:`rgba(160,118,42,0.08)`,color:`#8a6020`,
                     cursor:'default',userSelect:'none',fontWeight:600}}>
@@ -290,11 +291,14 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
     <div style={{padding:'0 16px 14px'}}>
       <div style={{marginBottom:12}}>
         <Lbl>Settlement Name (optional)</Lbl>
-        <input type="text" aria-label="Settlement Name (optional)" maxLength={25} placeholder="Leave blank to generate automatically" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
+        <input type="text" aria-label="Settlement Name (optional)" maxLength={25} placeholder="Leave blank for a random name" value={config.customName||''} onChange={e=>updateConfig({customName:e.target.value.slice(0,25)})} style={{width:'100%',padding:'6px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.md,fontFamily:sans,boxSizing:'border-box',background:config.customName?'#fffbf5':CARD}}/>
         {config.customName&&<div style={{fontSize:FS.xs,color:MUTED,marginTop:3,textAlign:'right'}}>{25-(config.customName||'').length} characters remaining</div>}
       </div>
-      {/* §14b — Use custom content toggle (homebrew data layer). Default ON. */}
-      {canUseCustom && customCount > 0 && (() => {
+      {/* §14b — Use custom content toggle (homebrew data layer). Default ON.
+          Withheld while the custom content page is closed (src/lib/underDevelopment.js);
+          its stored value is left as it is, and no town draws on custom content then
+          (store/settlementContentRuntime.js). */}
+      {!doorClosed(DOOR.CUSTOM_CONTENT) && canUseCustom && customCount > 0 && (() => {
         const on = config.useCustomContent !== false;
         return (
           <label htmlFor="useCustomContent" style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',padding:'8px 10px',marginBottom:12,border:`1px solid ${on?swatch.magic:BORDER2}`,background:on?'rgba(124,58,237,0.06)':CARD}}>
@@ -305,7 +309,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         );
       })()}
       <div style={{display:'grid',gridTemplateColumns:'repeat(3, 1fr)',gap:'10px 16px',marginBottom:12}}>
-        <div><Lbl topic="tier">Population</Lbl>
+        <div><Lbl topic="tier">Size</Lbl>
           {/* ⛔ EVERY SIZE IS SHOWN; THE ONES THIS ACCOUNT CANNOT FORGE ARE LOCKED.
               Nothing is hidden (the owner's law), so a reader learns what an account is
               for by reading the list rather than by not seeing it. The lock is asked of
@@ -317,7 +321,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
               lands out of range. A SIGNED-OUT visitor sees one fixed Town instead
               (the owner, 2026-10-30), and none of the size-dependent notes below. */}
           {anonTown ? (
-            <div data-anon-size={ANON_FORGE_SIZE} aria-label="Population" style={{padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK}}>
+            <div data-anon-size={ANON_FORGE_SIZE} aria-label="Size" style={{padding:'5px 10px',border:`1px solid ${BORDER2}`,fontSize:FS.sm,background:CARD,fontFamily:sans,color:INK}}>
               {`${SIZE_LABEL[ANON_FORGE_SIZE]} (${popRange(ANON_FORGE_SIZE)})`}
             </div>
           ) : (
@@ -450,7 +454,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
         <div>
           <Lbl topic="settlement-age">Age</Lbl>
           <Sel value={config.settlementAgeMode||'auto'} onChange={e=>updateConfig({settlementAgeMode:e.target.value})}>
-            <option value="auto">Auto</option>
+            <option value="auto">Random</option>
             <option value="new">Newly founded</option>
             <option value="custom">Custom years</option>
           </Sel>

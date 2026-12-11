@@ -62,7 +62,8 @@ describe('the register classes every public function (a function with no row red
   it('every KEPT_OPEN row carries its reason, and only those rows', () => {
     const kept = Object.keys(FUNCTION_CLASSES).filter((k) => FUNCTION_CLASSES[k] === 'KEPT_OPEN').sort();
     expect(kept).toEqual(Object.keys(KEPT_OPEN_REASONS).sort());
-    expect(kept.length).toBe(3);
+    // SERVER-VEIL 4: 3 -> 2, _gallery_world_snapshot_is_safe moved to USER (217 (8) grants it to authenticated by name)
+    expect(kept.length).toBe(2);
   });
 });
 

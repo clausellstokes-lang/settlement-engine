@@ -46,6 +46,7 @@ import { REFUSAL_REASONS } from '../../src/lib/refusalReasons.js';
 import { useCrossSettlementFocus } from '../../src/components/dossier/useCrossSettlementFocus.js';
 import { buildDossierEntityIndex, TYPE_TO_TAB } from '../../src/domain/dossier/entityLinks.js';
 import { t } from '../../src/copy/index.js';
+import { NAV } from '../../src/lib/routes.js';
 
 /** The owner's own sentence, quoted from the order. */
 const THE_SENTENCE = 'The realm map opens on a tablet or larger screen.';
@@ -93,7 +94,7 @@ describe('THE REALM ON A PHONE — a notice, never a blank and never a redirect'
     ).toEqual([]);
   });
 
-  test('with NO settlement loaded the notice is the sentence alone', () => {
+  test('with NO settlement loaded there is no door to a dossier that is not open', () => {
     render(<RealmPhoneNotice />);
     // anchored: the notice's own text is asserted present in the arms above on the same
     // store shape, so an empty render cannot be what makes this pass.
@@ -102,6 +103,27 @@ describe('THE REALM ON A PHONE — a notice, never a blank and never a redirect'
       screen.queryByRole('button', { name: t('dossier.relationshipsDoor') }),
       'a door to a dossier that is not open',
     ).toBeNull();
+  });
+
+  test('with NO settlement loaded the notice still ends in ONE door: the Library, as the header names it (P25)', () => {
+    // ⛔ MEASURED 2026-12-06 (SITE-DEFECTS B, the sixteenth chair; P25): /realm at 390, a
+    // paid and a free account, nothing open: the sentence and no control at all, against
+    // the gate law that every gate ends in an action. The reader's way on is where the
+    // settlements are kept; its name is the one the header's station already prints.
+    const library = NAV.find(n => n.id === 'settlements').label;
+    render(<RealmPhoneNotice />);
+    const notice = screen.getByTestId('realm-phone-notice');
+    const controls = [...notice.querySelectorAll('a, button')];
+    expect(controls.map(c => c.textContent), 'the notice ends in no action (P25)').toEqual([library]);
+    fireEvent.click(controls[0]);
+    expect(mocks.navigate).toHaveBeenCalledWith('settlements');
+  });
+
+  test('with a settlement loaded the door is the relationship web alone, not two doors', () => {
+    setStore({ settlement: { name: 'Spitzplatz' }, activeSaveId: 'save-7', focusEntity: vi.fn() });
+    render(<RealmPhoneNotice />);
+    const controls = [...screen.getByTestId('realm-phone-notice').querySelectorAll('a, button')];
+    expect(controls.map(c => c.textContent)).toEqual([t('dossier.relationshipsDoor')]);
   });
 
   test('with a settlement loaded the notice ends in a door to the relationship web', () => {

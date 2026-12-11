@@ -7,7 +7,7 @@ import { compareCodepoint } from '../../domain/deterministicSort.js';
 import { getInstFlags, getPriorities, getStressFlags, getTradeRouteFeatures, hasTeleportationInfra, priorityToMultiplier } from '../helpers.js';
 import { generateSafetyProfile } from '../safetyProfile.js';
 import { TRADE_DEPENDENCY_NEEDS } from '../../data/goods/chains.js';
-import { computeActiveChains, deriveExportsFromChains, deriveImportsFromChains, deriveLocalProductionFromChains, deriveInstitutionalServices, deriveServiceExports } from '../computeActiveChains.js';
+import { computeActiveChains, deriveExportsFromChains, deriveImportsFromChains, deriveLocalProductionFromChains, deriveInstitutionalServices, deriveServiceExports, strikeExcludedGood } from '../computeActiveChains.js';
 import { generateTradeIncomeStreams } from './tradeGoods.js';
 import { computeBaseProsperity, deriveEconomicComplexity, deriveProsperityLabels, standingBaseProsperity, deriveEconomicSituationDesc } from './prosperity.js';
 import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
@@ -767,6 +767,10 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     if (!primaryExports.includes(exp)) primaryExports.push(exp);
   });
   nativeTradeCandidates.exports.push(...serviceExports);
+  // TOGGLES (b): a good the goods panel excludes leaves the exports the service exports and the finished-goods bonus joined after deriveExportsFromChains struck it (its one predicate; no toggle, no work).
+  for (const [key, val] of Object.entries(goodsToggles || {})) {
+    for (const list of [primaryExports, nativeTradeCandidates.exports]) list.splice(0, list.length, ...strikeExcludedGood(list, key, val));
+  }
   primaryImports.length = 0;
   chainImports.forEach((imp) => primaryImports.push(imp));
   // Re-seat pre-chain military/slave-trade streams without touching RNG.

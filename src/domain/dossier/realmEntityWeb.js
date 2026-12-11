@@ -98,8 +98,8 @@ export function realmNpcPulseId(saveId, npc, index) {
  * @returns {string}
  */
 export function realmFactionPulseId(saveId, faction, index) {
-  const name = faction?.id || faction?.faction || faction?.name || faction?.label || `faction_${index}`;
-  return `${saveId}:${stablePart(name)}`;
+  const name = faction?.id || faction?.faction || faction?.name || faction?.label;
+  return realmFactionPulseIdOfName(saveId, name, index);
 }
 
 /** @param {string} v @returns {string} */
@@ -345,4 +345,17 @@ export function buildRealmEntityWeb(savedSettlements = []) {
     /** The set of settlement save ids this web can resolve. */
     saveIds: () => [...savesById.keys()],
   };
+}
+
+/**
+ * THE FORM of a settlement faction's world-pulse id, and its ONE writer (JOIN-DEBTS, the sixteenth chair's ruling):
+ * the save id, then the faction's name made stable, or `faction_<index>` where no name is given. It reads no object:
+ * `realmFactionPulseId` above keeps every read of the row (id, faction, name, label) and calls this, and a caller
+ * that already holds the name (`display/playersFeedAtRest.js`, a power's own `faction`) calls this directly, so
+ * the realm resolver's helper is never handed a second shape. Placed at the file's end so no line above it moves.
+ * @param {string|number} saveId @param {unknown} name @param {number} index
+ * @returns {string}
+ */
+export function realmFactionPulseIdOfName(saveId, name, index) {
+  return `${saveId}:${stablePart(name || `faction_${index}`)}`;
 }

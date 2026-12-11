@@ -3,15 +3,15 @@
   "corpus": "[{\"tier\":\"thorp\",\"n\":150},{\"tier\":\"hamlet\",\"n\":200},{\"tier\":\"village\",\"n\":350},{\"tier\":\"town\",\"n\":550},{\"tier\":\"city\",\"n\":350},{\"tier\":\"metropolis\",\"n\":150},{\"tier\":\"village\",\"n\":50,\"stress\":\"famine\"},{\"tier\":\"town\",\"n\":50,\"stress\":\"famine\"},{\"tier\":\"town\",\"n\":50,\"stress\":\"wartime\"},{\"tier\":\"city\",\"n\":50,\"stress\":\"wartime\"},{\"tier\":\"town\",\"n\":50,\"stress\":\"under_siege\"},{\"tier\":\"city\",\"n\":50,\"stress\":\"under_siege\"}]",
   "census": {
     "_note": "Figures for the second wave, never a red: re-written by every door.",
-    "pools": 979,
-    "printOneLine": 654,
+    "pools": 980,
+    "printOneLine": 655,
     "measuredUnder30Draws": 151,
     "highestSharesOver150Draws": [
       {
         "pool": "ledger:institutionDescVariants:DESC_VARIANT_SIBLINGS",
-        "top1": 0.9915,
+        "top1": 0.9913,
         "top5": 1,
-        "draws": 3411,
+        "draws": 3410,
         "lines": 2
       },
       {
@@ -30,35 +30,35 @@
       },
       {
         "pool": "ledger:institutionServices:Fish market.Wholesale trade",
-        "top1": 0.9686,
+        "top1": 0.9661,
         "top5": 1,
-        "draws": 414,
+        "draws": 383,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Annual fair.Seasonal trading",
-        "top1": 0.9492,
+        "top1": 0.9494,
         "top5": 1,
-        "draws": 236,
+        "draws": 237,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Carriers' guild.Freight haulage",
-        "top1": 0.9472,
+        "top1": 0.9469,
         "top5": 1,
-        "draws": 208,
+        "draws": 207,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Coaching inn.Lodging",
-        "top1": 0.9084,
+        "top1": 0.907,
         "top5": 1,
-        "draws": 513,
+        "draws": 516,
         "lines": 2
       },
       {
         "pool": "ledger:institutionServices:Coaching inn.Horse change",
-        "top1": 0.9066,
+        "top1": 0.9039,
         "top5": 1,
         "draws": 364,
         "lines": 2
@@ -86,9 +86,9 @@
       },
       {
         "pool": "ledger:npcData:NPC_HOOK_SIBLINGS",
-        "top1": 0.8772,
+        "top1": 0.8763,
         "top5": 1,
-        "draws": 407,
+        "draws": 404,
         "lines": 2
       }
     ],
@@ -6021,6 +6021,12 @@
       "lines": 13
     },
     "ledger:powerSiblings:CRISIS_BODY_SIBLINGS": {
+      "top1": 1,
+      "top5": 1,
+      "lines": 1,
+      "reason": "banked by --bank-new (the chair's ruling of 2026-11-12, COHERENCE-AGREE-4): a drawn pool with no row, at the higher of the two corpora's readings"
+    },
+    "ledger:NPC_STRUCTURE.magic__stable__subordinate": {
       "top1": 1,
       "top5": 1,
       "lines": 1,

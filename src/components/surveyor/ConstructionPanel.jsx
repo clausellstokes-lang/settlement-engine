@@ -8,6 +8,10 @@
  * declared constraints honestly; a bounded, DELTA-ONLY revise loop corrects (each pass sends
  * only the deviations + the current config — never re-grounding). Commit rides the EXISTING
  * create/canonize paths. Every generator + the transport is dynamic-imported (off first paint).
+ *
+ * THE REALM DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while the realm
+ * door is closed the scope switch is not shown and the panel builds a settlement only; the
+ * realm branch below stays as it is, unreachable while the registry answers closed.
  */
 
 import { useState, useCallback } from 'react';
@@ -21,6 +25,7 @@ import { useSurveyorContext } from './useSurveyorContext.js';
 import { MoneyLine, RefusalNote, MusingsBlock, Eyebrow, PromptArea, ProposalSlipLine } from './surveyorPanelKit.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 const SCOPE_OPTIONS = [{ id: 'settlement', label: 'Settlement' }, { id: 'realm', label: 'Realm' }];
 const DIMENSION_LABEL = {
@@ -50,7 +55,9 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
   const instantWorld = useStore((s) => s.instantWorld);
   const setActiveSaveId = useStore((s) => s.setActiveSaveId);
 
-  const [scope, setScope] = useState(initialScope === 'realm' ? 'realm' : 'settlement');
+  // The Realm scope is offered only while the realm door is open.
+  const realmOpen = !doorClosed(DOOR.REALM);
+  const [scope, setScope] = useState(realmOpen && initialScope === 'realm' ? 'realm' : 'settlement');
   const [intent, setIntent] = useState(initialPrompt);
   const [loading, setLoading] = useState(false);
   const [seed, setSeed] = useState('');
@@ -168,7 +175,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
         const dossier = generated?.dossier;
         const saveId = await saves.save({ name: dossier?.name, tier: dossier?.tier, settlement: dossier, config: result.config });
         if (saveId) setActiveSaveId?.(saveId);
-        setCommitted({ kind: 'settlement', detail: saveId ? 'Created as a draft save in your library.' : 'Could not save the settlement.' });
+        setCommitted({ kind: 'settlement', detail: saveId ? 'Saved to your Library as a draft.' : 'Could not save the settlement.' });
       }
     } catch {
       setCommitted({ kind: 'error', detail: 'Commit failed.' });
@@ -191,7 +198,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
-      <Segmented options={SCOPE_OPTIONS} value={scope} onChange={(s) => { setScope(s); setResult(null); setGenerated(null); setCommitted(null); }} size="sm" ariaLabel="Construction scope" />
+      {realmOpen && <Segmented options={SCOPE_OPTIONS} value={scope} onChange={(s) => { setScope(s); setResult(null); setGenerated(null); setCommitted(null); }} size="sm" ariaLabel="Construction scope" />}
       <Eyebrow>{scope === 'realm' ? 'Compose a realm: describe it' : 'Construct a settlement: describe it'}</Eyebrow>
       <PromptArea
         value={intent}
@@ -245,7 +252,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
           )}
 
           <Button variant="secondary" size="sm" busy={generating} disabled={generating} onClick={() => generate(result.config, result.constraints)}>
-            {generating ? 'Generating…' : 'Generate & compare'}
+            {generating ? 'Forging…' : 'Forge and compare'}
           </Button>
         </div>
       )}
@@ -288,7 +295,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
           )}
 
           <Button variant="primary" size="sm" busy={committing} disabled={committing} onClick={commit}>
-            {scope === 'realm' ? 'Place the realm' : 'Create the settlement'}
+            {scope === 'realm' ? 'Place the realm' : 'Save the settlement'}
           </Button>
           {committed && (
             <div data-testid="construct-committed" style={{ fontSize: proseFontSize(FS.xs, mobile), color: committed.kind === 'error' ? RED : MUTED, fontFamily: sans, lineHeight: 1.5 }}>

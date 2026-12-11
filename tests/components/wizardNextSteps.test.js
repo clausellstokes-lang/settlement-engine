@@ -5,7 +5,11 @@
  * PostGenCoach. Tested here in isolation (no DOM).
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+// THE REALM DOOR (src/lib/underDevelopment.js) is opened for this file by the one helper
+// (tests/helpers/openDoors.js): it pins what the open Realm offers, every assertion held.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 import { buildNextSteps } from '../../src/components/generate/nextSteps.js';
 
 const ids = (g) => g.steps.map(s => s.id);
@@ -23,8 +27,8 @@ describe('buildNextSteps', () => {
     expect(buildNextSteps({ settlement: {} }).headline).toBe('Your settlement is ready.');
   });
 
-  it('returns the four forward-building steps in order; "Generate another" is a detached footer', () => {
-    // "Generate another" discards the dossier rather than building on it, so it
+  it('returns the four forward-building steps in order; "Forge another" is a detached footer', () => {
+    // "Forge another" discards the dossier rather than building on it, so it
     // is intentionally NOT the final recency slot of `steps` — it returns as a
     // separate quiet `footer`.
     const g = buildNextSteps({ settlement: { tier: 'Town' } });

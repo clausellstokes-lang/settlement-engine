@@ -120,7 +120,7 @@ export function tonightAtTheTable(settlement) {
   // ── Top NPCs ─────────────────────────────────────────────────────────
   // Rank by the fields generators actually emit: power (desc), then
   // influence band. The old `importance` vocabulary matched nothing.
-  const npcs = Array.isArray(settlement.npcs) ? settlement.npcs : [];
+  const npcs = (Array.isArray(settlement.npcs) ? settlement.npcs : []).map((n) => npcGoalShownOf(settlement, n)); // FAITH-CURE D-3b
   const ranked = [...npcs].sort((a, b) => {
     const pw = (b.power || 0) - (a.power || 0);
     if (pw !== 0) return pw;
@@ -191,3 +191,4 @@ export function tonightAtTheTable(settlement) {
   return out.slice(0, MAX_ENTRIES);
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves
+import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves

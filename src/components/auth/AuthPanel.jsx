@@ -49,6 +49,28 @@ export const AUTH_MODE_VIEW = Object.freeze({
   reset: 'reset-password',
 });
 
+/**
+ * The site's own line for a failed sign-in (the words ruling RULED-3, 1.3, row S34).
+ * The sign-in service's message never prints: a wrong password, too many attempts
+ * and no network each take the line the copy file already holds for them, and any
+ * other failure takes the catch site's own written fallback. No new words.
+ * Held by tests/ui/authPanelSignInErrorWords.test.jsx.
+ *
+ * @param {any} e the rejection from the store's sign-in action
+ * @param {string} fallbackKey the copy key for a failure of no known kind
+ * @returns {string}
+ */
+function signInErrorLine(e, fallbackKey) {
+  const code = String(e?.code || '');
+  const raw = String(e?.message || '').toLowerCase();
+  if (code === 'invalid_credentials' || raw.includes('invalid login credentials')) return t('auth.error.invalid');
+  // An unconfirmed address is told so (T-29): by the service's code; by its message only when no code came.
+  if (code === 'email_not_confirmed' || (!code && raw.includes('email not confirmed'))) return t('auth.error.emailNotConfirmed');
+  if (e?.status === 429 || code.startsWith('over_') || raw.includes('rate limit')) return t('auth.error.rateLimit');
+  if (e?.name === 'AuthRetryableFetchError' || raw.includes('failed to fetch') || raw.includes('networkerror')) return t('auth.error.network');
+  return t(fallbackKey);
+}
+
 export default function AuthPanel({
   initialMode = 'signin',   // 'signin' | 'signup' | 'reset' | 'verify'
   onAuthed,                 // called after a session is established (password paths)
@@ -113,7 +135,7 @@ export default function AuthPanel({
       // `userMessage` is the safe, non-leaky string set by describeOAuthError in
       // lib/auth.js — e.g. a not-yet-enabled provider maps to a calm "sign-in
       // option isn't available" rather than a raw Supabase error.
-      setError(e.userMessage || e.message || 'OAuth sign-in failed');
+      setError(e.userMessage || signInErrorLine(e, 'auth.error.oauthFailed'));
     } finally {
       setLoading(false);
     }
@@ -129,7 +151,7 @@ export default function AuthPanel({
       await authSignIn(email.trim(), password, rememberMe, captchaToken || undefined);
       onAuthed?.();
     } catch (e) {
-      setError(e.message || 'Sign-in failed');
+      setError(signInErrorLine(e, 'auth.error.signInFailed'));
     } finally {
       setLoading(false);
     }
@@ -170,7 +192,7 @@ export default function AuthPanel({
       await authMagicLink(email.trim());
       setMagicSent(true);
     } catch (e) {
-      setError(e.message || 'Could not send sign-in link');
+      setError(signInErrorLine(e, 'auth.error.magicLinkFailed'));
     } finally {
       setLoading(false);
     }
@@ -210,7 +232,7 @@ export default function AuthPanel({
           We sent a confirmation link to <strong>{email}</strong>. Check your inbox and click the link to activate your account.
         </Alert>
         <AuthCTAButton variant="ghost" onClick={() => requestMode('signin')}>
-          Back to Sign In
+          {t('auth.button.backToSignIn')}
         </AuthCTAButton>
       </div>
     );
@@ -267,11 +289,14 @@ export default function AuthPanel({
       {message && <Alert type="success">{message}</Alert>}
 
       {/* Primary path: email then password, always inline. Sign-up adds a
-          confirm-password field directly below. */}
-      <Input type="email" label={t('auth.placeholder.email')} placeholder={t('auth.placeholder.email')} value={email} onChange={setEmail} onKeyDown={onEnter} />
-      <Input type="password" label={t('auth.placeholder.password')} placeholder={t('auth.placeholder.password')} value={password} onChange={setPassword} onKeyDown={onEnter} />
+          confirm-password field directly below. Each field is named ONCE, by its
+          visible label: the placeholder said the label again in the box (section g
+          of the words-by-page digest, 2026-12-06;
+          tests/ui/authLabelPlaceholderContract.test.jsx). */}
+      <Input type="email" label={t('auth.placeholder.email')} value={email} onChange={setEmail} onKeyDown={onEnter} />
+      <Input type="password" label={t('auth.placeholder.password')} value={password} onChange={setPassword} onKeyDown={onEnter} />
       {mode === 'signup' && (
-        <Input type="password" label={t('auth.placeholder.confirmPassword')} placeholder={t('auth.placeholder.confirmPassword')} value={confirmPassword} onChange={setConfirmPassword} onKeyDown={onEnter} />
+        <Input type="password" label={t('auth.placeholder.confirmPassword')} value={confirmPassword} onChange={setConfirmPassword} onKeyDown={onEnter} />
       )}
 
       {mode === 'signin' && (

@@ -1,0 +1,3 @@
++weakness on osr001:npc_stone_quarry
++weakness on osr004:npc_banking_houses
+-weakness on osr004:npc_town_crier

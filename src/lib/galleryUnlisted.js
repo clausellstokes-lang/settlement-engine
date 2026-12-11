@@ -8,8 +8,9 @@
  * An unlisted row is is_public=false + a crypto-random unlisted_slug, so it is
  * absent from every public browse by construction; the OWNER alone sees their own
  * unlisted rows (list_my_unlisted_*), and anyone with the exact link reads it
- * (get_unlisted_*). Revoke = slug rotation. All RLS pinned by
- * tests/security/galleryUnlisted.pglite.test.js.
+ * (get_unlisted_*). Rotation issues a new link; revoke ends it. All RLS pinned by
+ * tests/security/galleryUnlisted.pglite.test.js (and the take-down's two ends by
+ * tests/security/accountShareEnd.pglite.test.js).
  */
 import { supabase, isConfigured } from './supabase.js';
 
@@ -86,11 +87,35 @@ export async function fetchMyUnlistedDossiers() {
  * unlisted branch reads; its `gallery_share_dm` is always false (the party link never
  * widens, VEIL-FIX R1 of 2026-11-10) and the client does not read it.
  */
-export async function fetchUnlistedDossier(slug) {
+export async function fetchUnlistedDossier(slug, { throwOnError = false } = {}) {
   if (!isConfigured || !slug || typeof slug !== 'string') return null;
   const { data, error } = await supabase.rpc('get_unlisted_dossier', { p_slug: slug });
-  if (error) { console.error('[gallery] unlisted dossier fetch failed:', error); return null; }
+  if (error) {
+    // LIVE: a live refresh tells a failed read from a missing link (it keeps the page on a failure).
+    if (throwOnError) throw new Error(error.message || 'Could not read the link');
+    console.error('[gallery] unlisted dossier fetch failed:', error);
+    return null;
+  }
   return data || null;
+}
+
+/**
+ * LIVE (migration 215): the party link's stamp — an opaque value that changes when the link's
+ * served read changes, or null (the switch off, no such link). It is never content: the page
+ * compares it and re-reads through fetchPartyLinkDossier. A failed read throws (the poll backs off);
+ * a server without the read (no function by that name) throws marked `permanent` (the poll stops).
+ * @param {string} slug
+ * @returns {Promise<string|null>}
+ */
+export async function fetchUnlistedDossierVersion(slug) {
+  if (!isConfigured || !slug || typeof slug !== 'string') return null;
+  const { data, error } = await supabase.rpc('get_unlisted_dossier_version', { p_slug: slug });
+  if (error) {
+    const status = /** @type {{ status?: number }} */ (/** @type {unknown} */ (error)).status;
+    const missing = error.code === 'PGRST202' || error.code === '42883' || status === 404;
+    throw Object.assign(new Error(error.message || 'Could not read the link\'s stamp'), { permanent: missing });
+  }
+  return typeof data === 'string' && data ? data : null;
 }
 
 // ── Map / campaign unlisted sharing (map_with_campaign = the campaign case) ───
@@ -111,14 +136,56 @@ export async function rotateMapUnlistedSlug(mapId) {
   return data;
 }
 
-/** The owner's own unlisted maps/campaigns (the maps PRIVATE/UNLISTED filter). */
-export async function fetchMyUnlistedMaps() {
+/**
+ * End a map's (or campaign's) party link outright (revoke_map_unlisted, owner only): the
+ * link stops answering and the map is private again; a gallery listing on the same row is
+ * not touched (unshareMap ends that). Nothing is returned and no new link is issued.
+ */
+export async function revokeMapUnlisted(mapId) {
+  if (!isConfigured) throw new Error('Supabase not configured');
+  const { error } = await supabase.rpc('revoke_map_unlisted', { target_id: mapId });
+  if (error) throw new Error(error.message || 'Could not end the link');
+}
+
+/**
+ * The owner's own unlisted maps/campaigns (the maps PRIVATE/UNLISTED filter). A failed read
+ * returns [] unless `throwOnError` is set, when it throws (a page that must tell "none" from
+ * "could not read" asks for that).
+ */
+export async function fetchMyUnlistedMaps({ throwOnError = false } = {}) {
   if (!isConfigured) return [];
   const { data, error } = await supabase.rpc('list_my_unlisted_maps');
-  if (error) { console.error('[gallery] my-unlisted maps listing failed:', error); return []; }
+  if (error) {
+    if (throwOnError) throw new Error(error.message || 'Could not load your unlisted maps');
+    console.error('[gallery] my-unlisted maps listing failed:', error);
+    return [];
+  }
   return (data || []).map(row => ({
     id: row.id, slug: row.unlisted_slug, name: row.name, shareKind: row.share_kind,
     publishedAt: row.published_at, unlisted: true,
+  }));
+}
+
+/**
+ * The person's own maps and campaigns that are LISTED in the gallery: their rows of
+ * saved_maps with is_public = true, read through the table (row security confines it to
+ * the owner, pinned by tests/security/accountShareEnd.pglite.test.js). Only the id, the
+ * name, the share kind and the published date are read: no slug, no address. A failed
+ * read throws.
+ * @param {string} userId the signed-in person's id
+ * @returns {Promise<Array<{ id: string, name: string|null, shareKind: string|null, publishedAt: string|null }>>}
+ */
+export async function fetchMyListedMaps(userId) {
+  if (!isConfigured || !userId) return [];
+  const { data, error } = await supabase
+    .from('saved_maps')
+    .select('id, name, share_kind, published_at')
+    .eq('user_id', userId)
+    .eq('is_public', true)
+    .order('published_at', { ascending: false, nullsFirst: false });
+  if (error) throw new Error(error.message || 'Could not load your listed maps');
+  return (data || []).map(row => ({
+    id: row.id, name: row.name, shareKind: row.share_kind, publishedAt: row.published_at,
   }));
 }
 

@@ -17,8 +17,18 @@
  * THE LADDER HOLDS EVEN HERE (§2b):
  *   glance    — how many chairs are held, of thirty;
  *   sentence  — any plate, read aloud (each plate's accessible name is the sentence);
- *   table     — the roll as a real table beneath the ceremony, so the Hall is never
- *               the only path to the facts.
+ *   list      — the roll as the grammar's ruled list, one row a held chair, so the
+ *               facts are plain text in reading order (it replaced the folded table,
+ *               which repeated it: the chair's ruling, SITE-PAGE FOUNDERS 2).
+ *
+ * COMPOSED IN THE SITE GRAMMAR (SITE-PAGE FOUNDERS 2; the seventeenth chair's ruling on the Hall,
+ * recorded in docs/chair/2026-12-08/seventeenth/site-pages/founders/STATE.md). The dark slab went: the
+ * Hall keeps its FULL painting (it takes no wash) and its words stand on one reading sheet of flat
+ * paper of its own over it (`.sg.sg-hall`, src/styles/foundersHall.css). The grammar's head under the
+ * house seal; under the counter line, the held chairs as the grammar's ruled list, one row a chair,
+ * each row the control that opens the drawer; the covenant's three sentences as numbered clauses; each
+ * section under the grammar's rule. The drawer is the dialog it was. Held by
+ * tests/design/foundersHallGrammar.test.jsx.
  *
  * FAIL-CLOSED + ZERO EAGER. The chair projection is undeployed (its schema is
  * owner-gated, §8), so today this renders the dignified pre-launch Hall: the
@@ -27,81 +37,36 @@
  *
  * @param {{ onNavigate?: (view: string) => void }} props
  */
+import '../../styles/siteGrammar.css';
+import '../../styles/foundersHall.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import Page from '../primitives/Page.jsx';
 import { useStore } from '../../store/index.js';
 import ChairPlate from './ChairPlate.jsx';
 import ChairDrawer from './ChairDrawer.jsx';
 import HallCovenant from './HallCovenant.jsx';
 import RequestChairLetter from './RequestChairLetter.jsx';
-import { HALL, HALL_CEREMONY_CSS, covenantProseStyle, quietLineStyle, numeralStyle } from './hallRegister.js';
 import {
   HALL_CHAIR_COUNT, buildHallRoll, hallCount, showsRequestControl,
-  chairNumeral, seatedLabel,
 } from '../../lib/foundersHall.js';
 import { viewToPath } from '../../lib/routes.js';
 import HouseDevice from '../brand/HouseDevice.jsx';
-import { PAGE_MAX, SP, FS, sans, serif_, EMPTY_VALUE } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 /** The glance line. Held and open come from ONE count object — they cannot drift. */
 function HallCounter({ count }) {
-  const mobile = useIsMobile();
   return (
-    <p
-      aria-live="polite"
-      style={{
-        margin: 0, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800,
-        letterSpacing: '0.14em', textTransform: 'uppercase', color: HALL.gold,
-      }}
-    >
+    <div aria-live="polite" className="sg-roll-group">
       {count.held === 0
         ? `${count.total} chairs stand ready`
         : `${count.held} of ${count.total} chairs held`}
-    </p>
-  );
-}
-
-/** The table rung of the ladder — folded away, but always reachable. */
-function HallTable({ roll }) {
-  const mobile = useIsMobile();
-  if (roll.length === 0) return null;
-  const cell = { padding: `${SP.xs}px ${SP.md}px ${SP.xs}px 0`, textAlign: 'left', fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: HALL.body };
-  return (
-    <details style={{ marginTop: SP.lg }}>
-      <summary style={{ ...quietLineStyle(mobile), color: HALL.gold, cursor: 'pointer', fontWeight: 700 }}>
-        The roll, as a table
-      </summary>
-      <table style={{ marginTop: SP.sm, borderCollapse: 'collapse', width: '100%' }}>
-        <caption style={{ ...quietLineStyle(mobile), color: HALL.faint, textAlign: 'left', paddingBottom: SP.xs }}>
-          Every held chair, in the order the Hall shows them.
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col" style={{ ...cell, color: HALL.faint }}>Chair</th>
-            <th scope="col" style={{ ...cell, color: HALL.faint }}>Founder</th>
-            <th scope="col" style={{ ...cell, color: HALL.faint }}>Seated</th>
-          </tr>
-        </thead>
-        <tbody>
-          {roll.map((c) => (
-            <tr key={c.chair}>
-              <th scope="row" style={{ ...cell, color: HALL.gold, fontWeight: 700 }}>{chairNumeral(c.chair)}</th>
-              <td style={cell}>{c.displayName || 'Held'}</td>
-              <td style={cell}>{seatedLabel(c.seatedAt) || EMPTY_VALUE}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </details>
+    </div>
   );
 }
 
 export default function FoundersHallPage({ onNavigate }) {
-  const mobile = useIsMobile();
   const auth = useStore((s) => s.auth);
-  const [chairs, setChairs] = useState([]);
+  // null until the server answers (RULED-4 HC4): with no answer the Hall cannot know
+  // how many chairs are held, so it prints no count and no empty line.
+  const [chairs, setChairs] = useState(null);
   const [openChair, setOpenChair] = useState(null);
 
   useEffect(() => {
@@ -118,7 +83,8 @@ export default function FoundersHallPage({ onNavigate }) {
     return () => { cancelled = true; };
   }, []);
 
-  const roll = useMemo(() => buildHallRoll(chairs), [chairs]);
+  const answered = Array.isArray(chairs);
+  const roll = useMemo(() => buildHallRoll(chairs ?? []), [chairs]);
   const count = useMemo(() => hallCount(roll), [roll]);
   const letterboxOpen = showsRequestControl(count);
 
@@ -134,87 +100,73 @@ export default function FoundersHallPage({ onNavigate }) {
   }, []);
 
   return (
-    <div style={{ background: HALL.ground }}>
-      <style>{HALL_CEREMONY_CSS}</style>
-      <Page max={PAGE_MAX}>
-        {/* The Hall's own header: the ceremonial register renders gold-on-dark, so
-            it does not route through PageHeader (whose INK title is built for
-            parchment and would be unreadable here). */}
-        <header style={{ marginBottom: SP.xl }}>
-          {/* The house seal at the head of the roll — the same painted wax the tab
-              icon and the dossier cover carry (ODQ §934.17). Decorative: the title
-              under it already names the Hall, so it takes alt=''. */}
-          <HouseDevice size={44} alt="" style={{ display: 'block', marginBottom: SP.sm }} />
-          <p style={{ ...numeralStyle(mobile), margin: `0 0 ${SP.xs}px` }}>By invitation, I&ndash;XXX</p>
-          <h1 style={{
-            margin: 0, fontFamily: serif_, fontSize: FS['28'], fontWeight: 700,
-            color: HALL.ink, lineHeight: 1.12,
-          }}>
-            The Founders&rsquo; Hall
-          </h1>
-          <p style={{ ...covenantProseStyle, marginTop: SP.sm, fontStyle: 'italic' }}>
-            Thirty chairs, given to the people who carried SettlementForge before it
-            could carry itself.
-          </p>
-        </header>
+    <>
+      <div className="sg sg-hall">
+        <div className="sg-sheet sg-sheet--reading">
+          <div className="sg-head">
+            {/* The house seal at the head of the roll — the same painted wax the tab
+                icon and the dossier cover carry (ODQ §934.17). Decorative: the title
+                under it already names the Hall, so it takes alt=''. */}
+            <HouseDevice size={44} alt="" />
+            <div className="sg-kicker">By invitation, I&ndash;XXX</div>
+            <h1>The Founders&rsquo; Hall</h1>
+            <p className="sg-deck">
+              Thirty chairs, given to the people who carried SettlementForge before it
+              could carry itself.
+            </p>
+          </div>
 
-        <div style={{ marginBottom: SP.lg }}><HallCounter count={count} /></div>
+          {answered && <HallCounter count={count} />}
 
-        {/* THE ROLL — held chairs only. Zero unfilled slots reach the DOM. */}
-        {roll.length > 0 ? (
-          <ul style={{
-            margin: 0, padding: 0,
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-            gap: SP.md,
-          }}>
-            {roll.map((chair, i) => (
-              <ChairPlate key={chair.chair} chair={chair} index={i} onOpen={setOpenChair} />
-            ))}
-          </ul>
-        ) : (
-          <p style={covenantProseStyle}>
-            No chair has been taken yet. The Hall opens with its covenant, and the
-            first name will be written into it by invitation.
-          </p>
-        )}
+          {/* THE ROLL — held chairs only. Zero unfilled slots reach the DOM. */}
+          {roll.length > 0 ? (
+            <ul className="sg-roll">
+              {roll.map((chair) => (
+                <ChairPlate key={chair.chair} chair={chair} onOpen={setOpenChair} />
+              ))}
+            </ul>
+          ) : answered ? (
+            <div className="sg-prose"><p>No chair has been taken yet.</p></div>
+          ) : null}
 
-        <HallTable roll={roll} />
 
-        <div style={{ marginTop: SP.xxl }}><HallCovenant /></div>
+          <hr className="sg-rule" />
+          <HallCovenant />
 
-        {/* THE PRESENCE LAW (§5b): at thirty held the Request control is ABSENT —
-            not disabled — and the completed truth stands in its place. Both arms
-            derive from the SAME count the glance line renders. */}
-        <div style={{ marginTop: SP.xl }}>
+          {/* THE PRESENCE LAW (§5b): at thirty held the Request control is ABSENT —
+              not disabled — and the completed truth stands in its place. Both arms
+              derive from the SAME count the glance line renders. */}
+          <hr className="sg-rule" />
           {letterboxOpen ? (
             <RequestChairLetter auth={auth} onSubmit={submitLetter} onLoadStanding={loadStanding} />
           ) : (
-            <p style={{ ...covenantProseStyle, color: HALL.ink }}>
-              The Hall is full: {HALL_CHAIR_COUNT} chairs, {HALL_CHAIR_COUNT} names.
-            </p>
+            <div className="sg-prose">
+              <p>The Hall is full: {HALL_CHAIR_COUNT} chairs, {HALL_CHAIR_COUNT} names.</p>
+            </div>
           )}
-        </div>
 
-        {/* THE RETURN LEG (2026-09-18). /first-hundred already said "the founder
-            chairs are a separate thing, with their own page" and linked HERE; the
-            Hall said nothing back, so the honor roll had no inbound link anywhere
-            outside lib/routes.js. The two rolls are INDEPENDENT (§8), and the line
-            says so rather than implying a ladder from one to the other. */}
-        <p style={{ ...quietLineStyle(mobile), color: HALL.faint, marginTop: SP.xl }}>
-          The First Hundred is a different roll, and an open one: an unpriced
-          thank-you to the first hundred people to make a home here.{' '}
-          <a
-            href={viewToPath('first-hundred')}
-            onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('first-hundred'); } }}
-            style={{ color: HALL.gold, fontWeight: 700 }}
-          >
-            Read the roll
-          </a>.
-        </p>
-      </Page>
+          {/* THE RETURN LEG (2026-09-18). /first-hundred already said "the founder
+              chairs are a separate thing, with their own page" and linked HERE; the
+              Hall said nothing back, so the honor roll had no inbound link anywhere
+              outside lib/routes.js. The two rolls are INDEPENDENT (§8), and the line
+              says so rather than implying a ladder from one to the other. */}
+          <hr className="sg-rule" />
+          <div className="sg-prose">
+            <p>
+              The First Hundred is a different roll, and an open one: an unpriced
+              thank-you to the first hundred people to make a home here.{' '}
+              <a
+                href={viewToPath('first-hundred')}
+                onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('first-hundred'); } }}
+              >
+                Read the roll
+              </a>.
+            </p>
+          </div>
+        </div>
+      </div>
 
       <ChairDrawer chair={openChair} onClose={() => setOpenChair(null)} />
-    </div>
+    </>
   );
 }

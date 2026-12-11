@@ -22,7 +22,7 @@ import { settlementBlocs, realmPolitics } from '../display/politicsRead.js';
 import { settlementCredibility, realmCredibility } from '../display/credibilityRead.js';
 import { settlementRumors } from '../display/settlementRumors.js';
 import { warCausalBrief } from '../worldPulse/peaceReasons.js';
-import { toPublicSafe } from '../display/publicSafe.js';
+import { playersRecordAtRest } from '../display/playersRecordAtRest.js';
 import { tonightAtTheTable } from '../summary/tonightAtTheTable.js';
 import { collectPlotHooks } from '../dossier/plotHooks.js';
 import { plantIsExposed, projectPlants } from '../worldPulse/brokerageServicesPlant.js';
@@ -171,7 +171,7 @@ export function settlementBrief({ settlement, worldState = null, tick = 0 } = {}
 
 /**
  * The PLAYER-SAFE brief: consumes ONLY the public projection. Every section derives
- * from a player-safe read; the settlement section IS exactly toPublicSafe(settlement),
+ * from a player-safe read; the settlement section IS exactly playersRecordAtRest(settlement),
  * asserted structurally by the pin. Audience 'player' — assembleBrief fails closed on
  * any non-player-safe source.
  * @param {{ settlement?: Record<string, unknown>|null, worldState?: Record<string, unknown>|null, tick?: number }} ctx
@@ -179,7 +179,8 @@ export function settlementBrief({ settlement, worldState = null, tick = 0 } = {}
  */
 export function playerSafeBrief({ settlement, worldState = null, tick = 0 } = {}) {
   const sid = settlementIdOf(settlement);
-  const publicProjection = toPublicSafe(settlement, { full: false });
+  // A file made for players is made from the same record as the players' page at rest.
+  const publicProjection = playersRecordAtRest(settlement);
   const blocs = settlementBlocs({ worldState, settlementId: sid, includeCovert: false, includeGroundTruth: false });
   const blocArr = (blocs && Array.isArray(blocs.blocs)) ? blocs.blocs : [];
   const cred = settlementCredibility({ worldState, settlementId: sid, tick, includeGroundTruth: false });

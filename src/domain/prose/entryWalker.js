@@ -846,6 +846,9 @@ export function claimTokensOf(field) {
   return tokens.sort((a, b) => b.length - a.length);
 }
 
+/** The idioms that negate the word after them by degree ("far from clean", "anything but calm", "nowhere near full"). */
+const DEGREE_NEGATION = /\b(?:far from|anything but|nowhere near)\s+$/;
+
 /**
  * Does this text CLAIM this field? A `{slot}` naming the field's leaf is a typed reference and
  * counts outright; otherwise one of the field's own words must stand as a whole word.
@@ -864,7 +867,12 @@ export function claimsField(text, field, vocabulary = {}) {
   for (const token of tokens) {
     if (body.includes(`{${token}}`)) return `{${token}}`;
     const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (new RegExp(`\\b${escaped}\\b`).test(lower)) return token;
+    // ⛔ A WORD DEGREE-NEGATED BY ITS IDIOM IS NO CLAIM (the chair's ruling D-9a, 2026-12-05): "far from clean"
+    // says the story is NOT clean. Each occurrence is tried; one the idiom stands directly before is skipped, so the
+    // word standing bare elsewhere in the line still claims. "no X" is a claim of absence and stays counted.
+    for (const hit of lower.matchAll(new RegExp(`\\b${escaped}\\b`, 'g'))) {
+      if (!DEGREE_NEGATION.test(lower.slice(0, hit.index))) return token;
+    }
   }
   return '';
 }

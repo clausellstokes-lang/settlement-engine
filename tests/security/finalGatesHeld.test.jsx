@@ -13,7 +13,7 @@
  *   owner's page re-answers).
  */
 import React from 'react';
-import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeAll, beforeEach, afterEach, afterAll } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 
 vi.mock('../../src/store/index.js', () => {
@@ -40,6 +40,7 @@ import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
 import { collectPlotHooksShown } from '../../src/domain/dossier/storedHookShown.js';
 import TableView from '../../src/components/TableView.jsx';
 import SessionMode from '../../src/components/session/SessionMode.jsx';
+import { loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import PlotHooksTab from '../../src/components/new/tabs/PlotHooksTab.jsx';
 import { verySafeLineShown } from '../../src/domain/display/verySafeLineShown.js';
 import { deriveSafetyLine } from '../../src/domain/display/defenseDisplay.js';
@@ -47,6 +48,10 @@ import { crimeWaveStands } from '../../src/domain/facts/lawBand.js';
 
 beforeEach(() => useStore.__reset());
 afterEach(() => cleanup());
+// CLOSE 2 (the third join, the chair's ruling): Session Mode's person cards start CardVoice's voices import and do not await
+// it; under the joined suite's load this file could end first and the import land after the environment was torn down (8
+// unhandled rejections, the file's tests all green). Flush that same import before the file ends; no render reads it.
+afterAll(() => loadVoices());
 
 const born = (plan, seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);

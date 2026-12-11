@@ -1,0 +1,66 @@
+# THE THIRD JOIN'S PLAN OF RECORD (the chair, 2026-12-05): merges in this order, then picks in this order. A seat whose
+# final sha has not been sent stays TBD, and join3.sh refuses to run while any line holds it.
+# tie-veil FINAL (the security reader: D-10c STANDS; 214's md5 sanitizer 359dc047, carry-tie-role 380c4460,
+# apply-member-overrides 3d3152f7).
+tieveil ca043cc39043517b47de80f3c31eca72988680a4
+# LIVE: migration 215; pendingChainHeads; its proofs re-run on the joined 214.
+live 6967dfa2d0
+# buy-hire is merged BEFORE pdf-cure (pdf-cure merges buy-hire's BH-1). BUILT at 62aacc767 (BH-1..BH-5f, the chair verified
+# it on origin); LAST: 1c1efc497 (BH-7; the chair, "BH LAST 1c1efc497").
+buyhire 1c1efc497
+# the magic-shop lane's FINAL e32398b093 (D-13b, ROUTES 4, MS-1's rule, the Novoichi cure, BARDS; it contains BH LAST 1c1efc497a
+# merged at ec74e0dec9, so buy-hire merges first and this merge brings only its own). Joined only on the chair's final word.
+pdf e32398b093
+# FAITH FINAL (verified on origin by the chair): the WHOLE lane, D-1..D-4 FLOOR, its lint debts, fixtures, STATE. D-4 MOVES
+# births in the towns its pass re-deals: the births moved are counted against the pass's own count (fam-d4 in scratch).
+# (A), the joiner's choice (the chair, "LINE-REDS PUSHED"): the faith merge takes FAITH-CURE's lane/line-reds-2026-12-05 at
+# b75a4fbc93, exactly seven commits on the faith final d52c329a79 (two source lines' imports, the soak's deity fixture, five test
+# files, one docs line). One merge, a superset of faith; the same one conflict (writer reach); the original shas kept.
+faith b75a4fbc93
+# linereds-ties (HEADLINES; lane/line-reds-ties-2026-12-05, tip 1b662c5083, cut from 449d54a17e; the chair verified it on
+# origin): AR-24's three tie reds re-keyed, test-only (bar3PeopleTies, tailTies2Batch1). 17/17 green on the line's tip and on
+# faith's tip with both picked; placed right after the faith merge.
+pick d5c9343d23
+pick 1b662c5083
+# linereds (FAITH-CURE's seven) ride the faith merge above (A): no picks here.
+# GUARD-LINE (PAGE-CURE, lane/guard-line-2026-12-05 from 449d54a17e; display only): joins when built and read.
+# GUARD-LINE: READER CLOSE STANDS; the chair's word given. 064657d3a6 is picked and its LOCAL copy REWORDED by join3.sh's named
+# step (GUARDLINE_ORIGINAL_SENTENCE); then the wording commit.
+pick 064657d3a6
+# GUARD-LINE's WORDING commit (FINAL; STATE.md limit 3 and one test title; no code, no assertion): the second of the two picks.
+pick b248d276ac
+# HEADLINES' FLOOR (final): D-9a, D-9b, CL-2, CL-2's test debt. CL-3a 807f514fd7 is OUT. A TAIL (CL-3a re-keyed, CL-3b)
+# is added only if the chair sends it before the join's instruction.
+pick 8b27fac4c4
+pick 636ad85a4d
+pick 246ef68188
+pick 4c2eb50970
+# HEADLINES' TAIL: JOINED on the chair's word (13:58Z; READER CLOSE re-ran its 88-town harness on both real routes on
+# 9e99ec447a: STANDS). In order after the floor's four. 237c63f9fc and 9914b0a4a6 go together (the first alone reds the census).
+# sovereigntyLighting moves by one file with it (the door's at step 18).
+pick f0c35d793b
+pick 0b652d881b
+pick 237c63f9fc
+pick 9914b0a4a6
+pick 9e99ec447a
+# FORCED-A (HEADLINES; lane/forced-2026-12-05 tip b0f503f0d6): FIVE picks after the tail's five. SKIPPED by the owner's veto:
+# da4c177a34, 7cf961492e and the revert 6a46ae3fce. Verified: the five on 9e99ec447a reproduce b0f503f0d6's tree (empty diff).
+# b0f503f0d6 moves a mutation-manifest row (keep both sides) and samenessHideable 468 -> 465 by their own doors. Joined only on
+# the chair's word (READER CLOSE's delta owed).
+pick b33db5ebe5
+pick fd72f29de2
+pick 67f28665bd
+pick 547b9f8a15
+pick b0f503f0d6
+# the AMEND (READER CLOSE: STANDS, CONFIRMED; joins now, not at the fourth join), then DESC-DRAW (test-only, the institutionDescDraw cure)
+pick 9c6cf06c2a
+pick 5cf3a7e8cd
+# TOGGLES (FAITH-CURE, lane/toggles-2026-12-05, FINAL tip 82caecd145): TWO picks after FORCED-A's five: (a) dab8cf5687 (services),
+# (b) 82caecd145 (goods exports; computeActiveChains.js sits at its 800-line sizeBaseline ceiling: any other unit touching it reds). Birth code gated on 0 births moved without a switch: the landing town and the distillate must come out
+# byte-equal across it; if either moves because of TOGGLES, STOP to the chair.
+pick dab8cf5687
+pick 82caecd145
+# TOGGLES B2: (b)'s two debts (a sweep plant + a manifest row for goodsExcludeHolds; economicState.js under 900 by a comment fold)
+pick aa9edfc7a8
+# the two docs commits after the tail (86eea5407d CL-WORDINGS.md, 25c595fed2 M1-CULTURE-LEAKS.md) stay OFF the line (the chair,
+# 14:03Z: working papers with unpicked parents; the PR points the owner at them on lane/headlines-2026-12-04).

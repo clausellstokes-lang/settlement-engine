@@ -25,7 +25,7 @@
 import { describe, expect, test, beforeAll } from 'vitest';
 import {
   FAMILIES, POOL_TABLE_REL, REGISTER_REL, bankedReaderLines, corpusPools, gridBirths, keyReadArm, leafArm, leafTouches,
-  lineKey, outsideHomeCalls, poolArm, readJson, readerArm, readsFamily, verdictOf,
+  helperNamesFamily, helperRows, importsOf, lineKey, outsideHomeCalls, poolArm, readJson, readerArm, readsFamily, verdictOf,
 } from './factLayers.shared.mjs';
 import { linesReading } from './defenceFactReaders.shared.mjs';
 import { LEAVES, LEAVES_OWED, STRATA, stratumOf } from '../../src/domain/facts/factLayers.js';
@@ -55,6 +55,51 @@ const REBASED_49D = Object.freeze({
   'DS-FTH-4::FLAG: mageTheocracy': Object.freeze({ rows: Object.freeze(['names temple (layer 3)']), cause: CAUSE_49D, holder: HOLDER_49D }),
 });
 const REBASED_49D_CEILING = 7;
+/**
+ * THE ROWS THE ARM FIRST SAW AT D-9b (the owner's reopened list, 2026-12-05; the chair's ruling D-9b, on 49d's precedent): the
+ * reader arm began to read a name test inside a helper a reader calls (`factLayers.shared.mjs :: helperRows`). The CODE did not
+ * change, the ARM did: these ten lines stood in the tree before and are a rise BY SIGHT, NOT BY CODE. Banked by hand (the door
+ * has no upward arm), each with its disposition by the register's own law: LAWFUL, another sense of the word, read; or a
+ * VIOLATION, a second derivation owed to its home, reported to the chair and not cured here. The list is pinned at TEN and
+ * SHRINK-ONLY: a row leaves it when its line falls through the door; the door refuses every other rise, as before.
+ */
+const CAUSE_D9B = 'the walker now sees a name test inside a helper a reader calls';
+const REBASED_D9B = Object.freeze([
+  Object.freeze({ file: "src/domain/display/defenseDisplay.js", family: "magic", disposition: "lawful",
+    line: "export const isArcaneSupportRow = (cap) => cap?.label === 'Arcane Support';",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): another sense of the word, read: the printed defence row's own label, read by the row's filter and the PDF Defense head; whether the row stands is decided where it is built, from the magic home (magicWorksAt), not by this test" }),
+  Object.freeze({ file: "src/domain/display/stateProse/powerStateProse.js", family: "crime", disposition: "lawful",
+    line: "return role === 'criminal revenue stream'",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): another sense of the word, read: the operation-role reader's own fallback label (criminalOpRole.js :: criminalOpEcon) mapped to its pool key; it asks nothing of the town's crime" }),
+  Object.freeze({ file: "src/domain/foodways.js", family: "mill", disposition: "lawful",
+    line: "const stoppedBy = (failed) => (failed === 'grain' || failed === 'mill' ? ['grain', 'mill']",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): another sense of the word, read: 'mill' is a food-source atom of the failed-source fact (factVocabulary.js :: failed, FOOD_SOURCE_ATOMS), the food record's source, not the mill house" }),
+  Object.freeze({ file: "src/domain/tradeRouteSemantics.js", family: "docks", disposition: "lawful",
+    line: "if (terrain === 'coastal' || (route === 'port' && terrain !== 'riverside')) return 'maritime';",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): another sense of the word, read: the world law's water rule that the docks home itself reads through (facts/water.js imports and calls waterAccessKind); 'port' is the trade-route value the home answers by" }),
+  Object.freeze({ file: "src/domain/facts/supplyStory.js", family: "docks", disposition: "violation",
+    line: "const onCoast = (record) => str(record?.config?.tradeRouteAccess) === 'port' || str(record?.config?.terrainOverride) === 'coastal';",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the docks home's water reading (facts/water.js)" }),
+  Object.freeze({ file: "src/domain/people/cardVeil.js", family: "crime", disposition: "violation",
+    line: "return str(inst.category).toLowerCase() === 'criminal' || str(inst.priorityCategory).toLowerCase() === 'criminal';",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a house (corruption.js :: isCriminalInstitution)" }),
+  Object.freeze({ file: "src/domain/people/cardVeil.js", family: "crime", disposition: "violation",
+    line: "return p.hidden === true || str(p.category).toLowerCase() === 'criminal';",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a power (crimeSignal.js)" }),
+  Object.freeze({ file: "src/domain/seat/seatTable.js", family: "crime", disposition: "violation",
+    line: "return p.hidden === true || (typeof p.category === 'string' && p.category.toLowerCase() === 'criminal');",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a power (crimeSignal.js); a test pins it equal to cardVeil.js :: isVeiledPower" }),
+  Object.freeze({ file: "src/domain/voices/houseFamily.js", family: "crime", disposition: "violation",
+    line: "if (category === 'Criminal') return 'criminal';",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a house (corruption.js :: isCriminalInstitution)" }),
+  Object.freeze({ file: "src/domain/display/systemStateLinesShown.js", family: "crime", disposition: "violation",
+    line: "if (seatLensOf(s)?.rulingPower === 'criminal') return true;",
+    reason: "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a governing criminal seat (crimeSignal.js :: criminalSeatGoverns)" }),
+
+]);
+const REBASED_D9B_CEILING = 10;
+/** The mark each declared row's reason opens with. */
+const WIDENED = 'seen when the arm began to read a helper a reader calls (D-9b, the chair\'s declared widening, 2026-12-05)';
 
 /** @type {Awaited<ReturnType<typeof gridBirths>>} */ let births;
 /** @type {Awaited<ReturnType<typeof leafArm>>} */ let leaves;
@@ -151,6 +196,29 @@ describe('guard-the-guard: each arm reds its planted fault', () => {
     expect(swapped).not.toEqual(bankedReaderLines(banked)); // anchored: the same file and family, one line each
     expect(bankedReaderLines(banked)['src/x.js'].crime).toHaveLength(1);
   });
+  test('READERS (D-9b): a name test inside a helper a reader calls is a row of the helper\'s file; a helper no reader calls, or one only a home calls, is not', () => {
+    const veil = { rel: 'src/x/veil.js', imports: new Map(), lines: [
+      "export const isCrooked = (p) => p.category === 'criminal';",
+      'export function isRunner(p) {',
+      "  return p.trade === 'smuggling';",
+      '}',
+    ] };
+    const page = (/** @type {string} */ rel, /** @type {string[]} */ lines) => ({ rel, lines,
+      imports: importsOf("import { isCrooked, isRunner as runs } from '../x/veil.js';", rel) });
+    const caller = page('src/y/page.js', ['const shown = powers.filter((p) => !isCrooked(p));', 'const ran = rows.some(runs);']);
+    expect(helperRows([veil, caller])).toEqual({ 'src/x/veil.js': { crime: new Set([
+      "export const isCrooked = (p) => p.category === 'criminal';", "  return p.trade === 'smuggling';"]) } });
+    // the line alone names no word and the helper alone calls nothing: each line is blind on its own
+    expect(caller.lines.some((l) => readsFamily('crime', l))).toBe(false);
+    expect(veil.lines.some((l) => readsFamily('crime', l))).toBe(false);
+    expect(veil.lines.filter((l) => helperNamesFamily('crime', l))).toHaveLength(2);
+    // negatives beside it: no caller; a caller that calls it outside a test call; a caller that is the family's home
+    expect(helperRows([veil])).toEqual({});
+    expect(helperRows([veil, page('src/y/page.js', ['const c = isCrooked(p);'])])).toEqual({});
+    expect(helperRows([veil, page('src/domain/crimeSignal.js', ['const shown = powers.filter((p) => !isCrooked(p));'])])).toEqual({});
+    // the caller must import it from the helper's own file: the same name from another module is not it
+    expect(helperRows([veil, { ...caller, imports: importsOf("import { isCrooked } from '../z/other.js';", caller.rel) }])).toEqual({});
+  });
 });
 
 describe('nothing reads at or above its own layer (shrink-only)', () => {
@@ -209,7 +277,21 @@ describe('nothing reads at or above its own layer (shrink-only)', () => {
     const unlisted = Object.fromEntries(Object.entries(REGISTER.pools).filter(([k]) => !Object.hasOwn(REBASED_49D, k)));
     expect(count(unlisted)).toBeLessThanOrEqual(FIRST.pools);
     const readers = Object.values(REGISTER.readers).reduce((s, f) => s + Object.values(/** @type {Record<string, unknown[]>} */ (f)).reduce((a, b) => a + b.length, 0), 0);
-    expect(readers).toBeLessThanOrEqual(FIRST.readers);
+    expect(readers - REBASED_D9B.length).toBeLessThanOrEqual(FIRST.readers);
+  });
+  test('the rows first seen at D-9b: each declared row is banked EXACTLY with its disposition\'s reason, no other row carries the widening\'s mark, and the list never grows past ten', () => {
+    expect(REBASED_D9B.length).toBeLessThanOrEqual(REBASED_D9B_CEILING);
+    for (const row of REBASED_D9B) {
+      const banked = (REGISTER.readers[row.file]?.[row.family] || []).filter((/** @type {{ line: string }} */ r) => r.line === row.line);
+      expect(banked, `${row.file} ${row.family}`).toEqual([{ line: row.line, reason: row.reason }]);
+      expect(['lawful', 'violation']).toContain(row.disposition);
+      expect(row.reason.startsWith(row.disposition === 'lawful' ? `${WIDENED}: another sense of the word, read: ` : `${WIDENED}: a second derivation`), row.line).toBe(true);
+    }
+    // anchored: the declaration's rows are the register's, so this count of the mark reads the same rows, and no more
+    const marked = Object.values(REGISTER.readers).flatMap((f) => Object.values(/** @type {Record<string, Array<{ reason: string }>>} */ (f)).flat())
+      .filter((r) => r.reason.startsWith(WIDENED));
+    expect(marked).toHaveLength(REBASED_D9B.length);
+    expect(CAUSE_D9B.length).toBeGreaterThan(40);
   });
   test('the pools re-based by name at point 49: each listed pool reads EXACTLY its named rows, and the list never grows past seven', () => {
     const names = Object.keys(REBASED_49D);

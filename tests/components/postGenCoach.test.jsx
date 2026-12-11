@@ -9,7 +9,7 @@
  *   - the no-settlement gate + the dismissed gate,
  *   - each forward "what's next" move (save → export → refine → place) renders
  *     as its OWN step, with state-aware save framing,
- *   - "Generate another" (the detached footer) is never a coach step,
+ *   - "Forge another" (the detached footer) is never a coach step,
  *   - dismissal rides the UNIFIED sf:guidance store (not master's bespoke
  *     sf.postGenCoachDismissedAt), and the legacy sf:dismissed_whats_next
  *     dismissal read-once-migrates (WizardNextSteps' retained behaviour).
@@ -59,6 +59,11 @@ vi.mock('../../src/store/index.js', () => {
   useStore.__set = (next) => Object.assign(data, next);
   return { useStore };
 });
+// THE DOORS (src/lib/underDevelopment.js): the "place" move is withheld while the realm
+// door is closed (tests/components/doorsWorksRows.test.jsx pins that). These pins carry
+// the coach with that door opened by the one helper, every assertion as it was.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 
 import PostGenCoach from '../../src/components/PostGenCoach.jsx';
 import { useStore } from '../../src/store/index.js';
@@ -150,8 +155,8 @@ describe('PostGenCoach — what\'s-next steps', () => {
     expect(screen.getByText('Place it on your world map')).toBeTruthy();
     // The last forward move is the final step — "Done" replaces "Next".
     expect(screen.getByRole('button', { name: 'Done' })).toBeTruthy();
-    // "Generate another" is the detached footer, never a coach step.
-    expect(screen.queryByText('Generate another')).toBeNull();
+    // "Forge another" is the detached footer, never a coach step.
+    expect(screen.queryByText('Forge another')).toBeNull();
   });
 
   it('shows the free-account save framing for anonymous users', () => {
@@ -296,17 +301,13 @@ describe('PostGenCoach — the page of origin (ODQ §934.29)', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it('THE BUDGET — a signed-in newborn sees the callouts band first, the coach after', () => {
+  it('THE BUDGET — a signed-in newborn sees the coach at once: no teaching band outranks it', () => {
+    // The first-dossier teaching band that held the coach back (60 to 50) is removed (site
+    // defects T, 2026-12-06); a first dossier opens with no teaching card, so nothing on
+    // /create outranks the coach for a signed-in newborn.
     useStore.__set({ canSave: () => true, auth: { tier: 'free' }, savedSettlements: [] });
-    const blocked = render(<PostGenCoach />);
-    expect(
-      blocked.container.firstChild,
-      'the coach stacked beside the higher-priority first-dossier teaching band',
-    ).toBeNull();
-    cleanup();
-    localStorage.setItem('sf:guidance:dossier_first_callouts', '1');
-    const freed = render(<PostGenCoach />);
-    expect(freed.container.firstChild, 'the coach never arrived after the band was closed').not.toBeNull();
+    const shown = render(<PostGenCoach />);
+    expect(shown.container.firstChild, 'the coach did not arrive on a signed-in newborn\'s first dossier').not.toBeNull();
   });
 });
 

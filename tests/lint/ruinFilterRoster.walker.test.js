@@ -83,6 +83,7 @@ const COMPLIANT_RE = /institutionRoster|_worldPulseInactive/;
 const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // SURVEY S-A-2 (2026-11-28): a COPY of every house, ruins included, each carrying the description its page prints; aggregates nothing
   'src/domain/display/printRecord.js': 'display — the print copy of the roster (every house as stored, its description re-answered); no count, no provider read',
+  'src/domain/display/playersFeedAtRest.js': 'withholding lookup (RULED EXEMPT BY THE CHAIR, 2026-12-05) — a file made for players is made from the same record as the players\' page at rest: a WITHHOLDING lookup must see every house the owner\'s record holds, ruined or standing, so that a ruined house\'s name is withheld as a standing one\'s is; pinned by tests/security/playerBookFeedAtRest.test.js (the ruined house)',
   'src/domain/display/institutionDescShown.js': 'name-lookup (RULED EXEMPT BY THE CHAIR, 2026-11-28, the category of impairedListShown.js and edit/pools.js) — S-A-5: finds the roster rows of the houses whose DM-edited description it reads (by catalogue id + name), so a copy of a house prints the DM\'s words; it sums nothing and credits no capacity; it counts a ruined house\'s identity too, which keeps the fail-closed rule (an identity two houses share, ruined or live, answers neither)',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
@@ -564,7 +565,14 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // THE CLOSE (2026-12-02, master's ledger-leak cure merged into the line): master's one new reader
     // (src/domain/display/publicSafe.js :: carryCanonicalWords, LL-5, EXEMPT above as a name-lookup; master
     // counted it 99 -> 100) joins the line's 117, measured by this file's own scan on the merged tree.
-    expect(readers.length).toBe(118);
+    // CLOSE 2's JOIN-1 (2026-12-05, the fifteenth chair's four cure branches merged): 118 -> 119, PDF-CURE AR-14b's
+    // src/domain/display/chainHouses.js (a chain does not run through an abandoned house), COMPLIANT (liveInstitutions),
+    // measured by this file's own scan on the joined tree (the 118 at 1c6a7ec6f plus that one, no other).
+    // THE FOURTH JOIN's player-files merge (2026-12-06, 60f05058d1; lane JOIN-DEBTS, by the sixteenth chair's ruling): 119 -> 120,
+    // src/domain/display/playersFeedAtRest.js :: playersFeedAtRest's roster read (housesOf: the owner's houses, ruined or standing,
+    // for the withholding lookup), EXEMPT above (its row came with the lane at 4715add8d; the lane's base was already red on this
+    // pin, so its own gate could not see the move). Read from this arm's own failure message ("expected 120 to be 119").
+    expect(readers.length).toBe(120);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

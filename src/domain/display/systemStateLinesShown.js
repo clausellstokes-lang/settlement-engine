@@ -77,7 +77,7 @@ export function dimensionLinesShown(key, dim, settlement) {
   const risks = (Array.isArray(dim?.risks) ? dim.risks : []).map(String);
   if (key === 'resourcePressure') return { drivers, risks: risks.map(shortChainsShown) }; // AR-27: needs no record
   if (!settlement || typeof settlement !== 'object') return { drivers, risks };
-  if (key === 'externalThreat') return { drivers, risks: risks.map((r) => threatRiskShown(r, settlement)) };
+  if (key === 'externalThreat') return { drivers, risks: risks.map((r) => threatRiskShown(r, /** @type {{ stressors?: unknown, stress?: unknown }} */ (settlement))) };
   if (key === 'volatility') {
     return drivers.includes(CRIME_SUPPRESSED_DRIVER) && crimeReadsContrary(settlement)
       ? { drivers: drivers.filter((d) => d !== CRIME_SUPPRESSED_DRIVER), risks } : { drivers, risks };
@@ -102,11 +102,12 @@ export function dimensionLinesShown(key, dim, settlement) {
  * the line printed the raw key ("under_siege", "plague_onset"). Each name that is exactly a stressor's type prints as the
  * page's stress line prints it (`OverviewTab.jsx`: `v.label || v.type`); any other risk, and any name no stressor of the
  * record holds, prints as it stands.
- * @param {string} risk @param {any} settlement @returns {string}
+ * @param {string} risk @param {{ stressors?: unknown, stress?: unknown }} settlement @returns {string}
  */
 function threatRiskShown(risk, settlement) {
   const m = /^Active threat: (.+)$/.exec(risk);
   if (!m) return risk;
+  /** @type {Array<{ type?: unknown, label?: unknown }>} */
   const stressors = [settlement?.stressors ?? settlement?.stress ?? []].flat().filter((x) => x && typeof x === 'object');
   const byType = new Map(stressors.map((st) => [String(st.type || ''), st]));
   return `Active threat: ${m[1].split(', ').map((name) => { const st = byType.get(name); return st ? String(st.label || st.type) : name; }).join(', ')}`;

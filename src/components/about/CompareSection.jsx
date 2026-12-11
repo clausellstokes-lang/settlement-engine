@@ -28,29 +28,19 @@
  * persisted between asks. Nothing here disparages a tool and nothing here claims
  * anything about anyone's price.
  */
-import { GOLD, INK, SECOND as SEC, BORDER as BOR, CARD, serif_, FS, ANCHOR_OFFSET } from '../theme.js';
+import { ANCHOR_OFFSET } from '../theme.js';
 import { anchorFor } from '../../lib/aboutMapping.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
+// THE SITE GRAMMAR (SITE-PAGE ABOUT, 2026-12-08): the section stands under the grammar's
+// rule with its heading; each comparison that stood in a gold-striped box is its label,
+// as the grammar's capitals head, over its paragraph in the reading prose. The stripe,
+// the box and its tint are gone; the words stand in place and in order.
 function Insight({ heading, children }) {
-  const mobile = useIsMobile();
   return (
-    <div style={{ border:`1px solid ${BOR}`, borderLeft:`3px solid ${GOLD}`,
-      padding:'10px 12px', background:CARD, marginBottom:14, breakInside:'avoid' }}>
-      <div style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:800, color:GOLD, textTransform:'uppercase',
-        letterSpacing:'0.06em', marginBottom:5 }}>{heading}</div>
-      <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:0 }}>{children}</p>
-    </div>
-  );
-}
-
-function Tip({ children }) {
-  return (
-    <div style={{ padding:'8px 12px', background:`${GOLD}10`, border:`1px solid ${GOLD}40`,
-      borderLeft:`3px solid ${GOLD}`, marginTop:12 }}>
-      <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.55, margin:0 }}>{children}</p>
-    </div>
+    <>
+      <h3 className="sg-label">{heading}</h3>
+      <p>{children}</p>
+    </>
   );
 }
 
@@ -62,44 +52,27 @@ export default function CompareSection() {
     // /compare-worldographer and /compare-kanka URL in the world redirects onto it —
     // so a landing that parks the heading under the sticky arrow is exactly the
     // link equity the redirect was built to keep.
-    <section id={anchorFor('compare')} style={{ maxWidth: 760, margin: '40px auto 0', scrollMarginTop: ANCHOR_OFFSET }}>
-      <h2 style={{ fontFamily:serif_, fontSize:FS['22'], fontWeight:600, color:INK,
-        margin:'0 0 14px', lineHeight:1.2 }}>
-        How SettlementForge compares
-      </h2>
-      <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 14px' }}>
-        Three honest comparisons against the tools DMs commonly weigh. Each is
-        upfront about what the other tool does well. And where SettlementForge fits alongside
-        it rather than against it.
-      </p>
-      <Insight heading="vs ChatGPT and AI prose generators. Simulated, not prompted">
-        ChatGPT and the prose generators built on it write fluent text on demand, and they are
-        good at it. They also improvise each answer: ask twice and the guard captain&rsquo;s name, the
-        dominant power, or the town&rsquo;s economy can quietly drift, and nothing is kept between
-        asks. SettlementForge <strong>simulates</strong> the settlement from interlocking
-        constraints, so every institution, NPC secret, and power tension is mutually consistent,
-        reproducible from its seed, and saved. Best of both: generate the coherent brief here, then
-        hand its Narrative AI Prompt to an AI assistant for table-ready prose that stays on-model.
-      </Insight>
-      <Insight heading="vs Worldographer and map-first tools. Maps + settlements">
+    <>
+      <hr className="sg-rule" />
+      <section id={anchorFor('compare')} className="sg-prose" style={{ scrollMarginTop: ANCHOR_OFFSET }}>
+        <h2>
+          How SettlementForge compares
+        </h2>
+      <Insight heading="Worldographer and map-first tools">
         Worldographer is a first-class map and hex editor, and it will populate a city with NPCs
         and shops as it draws. What it does not do is move time forward or tell you why the place
-        is the way it is. The two are complementary: draw the world there, then let SettlementForge
+        is the way it is. Draw the world there, then let SettlementForge
         simulate the economies, power structures, and history inside its towns, with every fact
         carrying the cause it came from.
       </Insight>
-      <Insight heading="vs Kanka and campaign wikis. Generate vs. store">
-        Kanka is excellent at organizing and cross-linking the lore you already have: entities,
-        relations, a campaign bible that holds together. It does not generate settlements, and it
+      <Insight heading="Kanka and campaign wikis">
+        Kanka is excellent at organizing and cross-linking the lore you already have. It does not
+        generate settlements, and it
         does not run time forward. Use SettlementForge to <strong>create</strong> coherent
         settlements and export the brief, then store and interlink them in Kanka as your living
         campaign bible.
       </Insight>
-      <Tip>
-        The throughline: SettlementForge owns the <em>generation</em> of mechanically-coherent
-        settlements. Prose tools, map editors, and campaign wikis each sit naturally downstream of
-        that. Use them together, not instead.
-      </Tip>
-    </section>
+      </section>
+    </>
   );
 }

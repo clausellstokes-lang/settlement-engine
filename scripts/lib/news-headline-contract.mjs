@@ -116,7 +116,10 @@ const LANES = Object.freeze({ mechanicalOutcomes: 8, selectedOutcomes: 24 });
 // RE-RECORDED 2026-11-28 BY RENAME-BUILD AT POINT 124's JOIN (the chair's ruling K-REG-2, in ruling OC1's form, vetoable by the owner) AT
 // THE JOINED TREE 0b7ddf8c0, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. CORPUS 419/2/417/42 ->
 // 424/2/422/42 (the cause recorded once, at the voice contract's copy).
-const CORPUS = Object.freeze({ pulseRoots: 12, introductions: 424, retirements: 2, finalEntries: 422, homes: 42 });
+// RE-RECORDED 2026-12-05 BY CLOSE 2 AT THE THIRD JOIN (the chair's ruling R3 (2), precedent 3d50676bb, in ruling OC1's form, vetoable by the owner) AT
+// THE JOINED TREE, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. CORPUS 424/2/422/42 ->
+// 421/2/419/42 (the cause recorded once, at the voice contract's copy).
+const CORPUS = Object.freeze({ pulseRoots: 12, introductions: 421, retirements: 2, finalEntries: 419, homes: 42 });
 // ── RE-RECORDED 2026-09-01 BY T8 · SHIFT (ODQ §858 + §860) ─────────────────────────────────────
 // 53/106/14/92/400/544 → 51/102/12/90/393/536. `fields` holds at 2, as it must: the address grammar
 // is still headline-and-summary and nothing was added to it.
@@ -223,7 +226,12 @@ const CORPUS = Object.freeze({ pulseRoots: 12, introductions: 424, retirements: 
 // THE JOINED TREE 0b7ddf8c0, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. ADDRESS_TOTALS
 // 42/2/84/0/84/664/838 -> 42/2/84/0/84/674/848: no home or address in or out; two rows move a count, applied|tradition headline and
 // summary 18/18 -> 23/23; every row stays indicative; digest bac0f58d -> 5a1e97cf; RAW_LIVENESS unmoved.
-const ADDRESS_TOTALS = Object.freeze({ homes: 42, fields: 2, identities: 84, prospectiveIdentities: 0, indicativeIdentities: 84, distinctValues: 674, occurrences: 848 });
+// RE-RECORDED 2026-12-05 BY CLOSE 2 AT THE THIRD JOIN (the chair's ruling R3 (2), precedent 3d50676bb, in ruling OC1's form, vetoable by the owner) AT
+// THE JOINED TREE, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. ADDRESS_TOTALS
+// 42/2/84/0/84/674/848 -> 42/2/84/0/84/676/842: no home or address in or out; two rows move a count, applied|npc_contest headline
+// 41/82 -> 42/79 and summary 53/82 -> 54/79 (distinct/occurrences); every row stays indicative; digest 5a1e97cf -> ce0bb732;
+// RAW_LIVENESS, the 26 rewrite rows and their totals unmoved (measured equal).
+const ADDRESS_TOTALS = Object.freeze({ homes: 42, fields: 2, identities: 84, prospectiveIdentities: 0, indicativeIdentities: 84, distinctValues: 676, occurrences: 842 });
 const RAW_LIVENESS = Object.freeze({
   pulseRecords: 12,
   lanes: Object.freeze([

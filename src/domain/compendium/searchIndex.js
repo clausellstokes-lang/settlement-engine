@@ -24,6 +24,10 @@
 
 import { COMPENDIUM_DATA as CD } from './generated/compendiumData.generated.js';
 import { compareCodepoint } from '../deterministicSort.js';
+import { SIZE_LABEL } from '../../config/tierFacts.js';
+
+/** The reader's word for a size, keyed by the tier token (P38). @type {Readonly<Record<string, string>>} */
+const TIER_WORD = SIZE_LABEL;
 
 // Valid destination tabs — must mirror the catalog sections of lib/compendiumSections.js
 // EXACTLY (every section but My Custom Content, which is per-reader and not indexed).
@@ -74,7 +78,9 @@ const TIER_KW = {
   metropolis: 'largest all systems active complex factions powers',
 };
 const TIER_ENTRIES = CD.tiers.map((t) => ({
-  id: `tier-${slug(t.label)}`, term: t.label, category: 'Tier', tab: 'tiers', anchor: 'tiers',
+  // The anchor is the tier's own row (P19, 2026-12-06), never the section's head.
+  // The address keeps the artifact's label (tier-thorp); the reader sees SIZE_LABEL (P38).
+  id: `tier-${slug(t.label)}`, term: TIER_WORD[t.id] || t.label, category: 'Tier', tab: 'tiers', anchor: `tier-${t.id}`,
   // The top tier is open (X-46 car 1b): '15000+', never the roll body's edge as a ceiling.
   keywords: `${TIER_KW[t.id] || ''} ${t.id === 'metropolis' ? `${t.min}+` : `${t.min}-${t.max}`}`,
 }));

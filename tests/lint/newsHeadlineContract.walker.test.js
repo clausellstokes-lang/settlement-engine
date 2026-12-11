@@ -168,7 +168,9 @@ describe('complete Wizard News address and headline rewrite contract', () => {
     // 42/2/84/0/84/660/834 → 42/2/84/0/84/664/838; no home or address in or out, four rows move a count (applied|boom, applied|urban_fabric). Every row stays indicative.
     // 2026-11-28 (RENAME-BUILD at point 124's join, the chair's K-REG-2, at the joined tree 0b7ddf8c0, at news-headline-contract.mjs's ADDRESS_TOTALS):
     // 42/2/84/0/84/664/838 → 42/2/84/0/84/674/848; no home or address in or out, two rows move a count (applied|tradition headline and summary, 18 → 23). Every row stays indicative.
-    expect(baseline.addressTotality.totals).toEqual({ homes: 42, fields: 2, identities: 84, prospectiveIdentities: 0, indicativeIdentities: 84, distinctValues: 674, occurrences: 848 });
+    // 2026-12-05 (CLOSE 2 at the third join, the chair's R3 (2), at news-headline-contract.mjs's ADDRESS_TOTALS): 42/2/84/0/84/674/848 → 42/2/84/0/84/676/842;
+    // no home or address in or out, two rows move a count (applied|npc_contest headline and summary, 82 → 79; the FAITH merge's D-4). Every row stays indicative.
+    expect(baseline.addressTotality.totals).toEqual({ homes: 42, fields: 2, identities: 84, prospectiveIdentities: 0, indicativeIdentities: 84, distinctValues: 676, occurrences: 842 });
   });
 
   it('A3 freezes both raw lanes and all 26 exact rewrite counts', () => {

@@ -19,7 +19,8 @@ import { INSTITUTION_FAMILIES, catalogIdForName, familyNamesByTier } from '../..
 import { TAG } from '../../data/entityTags.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
 import { rulingChainOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE AR-13: the Power tab's "Seat held by" row, read once
-import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; import { FACTION_DESC_SIBLINGS } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
+import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
+import { FACTION_DESC_SIBLINGS } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c (its own line: F31, no packed lines)
 
 const SMALL_TIERS = Object.freeze(['thorp', 'hamlet', 'village']);
 // POWERS-11 (REVIEW-POWERS-3 L2): a rung names no council, no merchant capital and no leading merchant its own roster

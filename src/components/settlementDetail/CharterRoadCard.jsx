@@ -10,6 +10,10 @@
  * integer never reaches the table. The band becomes a sentence a person can act
  * on, and an unreachable pair says so plainly rather than offering a button that
  * would fail.
+ *
+ * THE REALM DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): a road is
+ * traced on the realm map, so while that door is closed the card renders nothing and its
+ * charter cannot run.
  */
 
 import { useMemo, useState } from 'react';
@@ -20,6 +24,7 @@ import { INK, MUTED, SECOND, BORDER, CARD, sans, FS, swatch } from '../theme';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 /** Typed band to prose. The closed vocabulary is the domain's; the words are ours. */
 const REACH_PROSE = Object.freeze({
@@ -94,6 +99,9 @@ export default function CharterRoadCard({ currentSave, allSaves }) {
       setBusy(false);
     }
   }
+
+  // Withheld while the realm door is closed: nothing renders, so the charter cannot run.
+  if (doorClosed(DOOR.REALM)) return null;
 
   if (!campaign) {
     return (

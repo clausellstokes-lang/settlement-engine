@@ -9,7 +9,7 @@
  *
  * The controls this file holds, each rendered in the state that shows it:
  *   1. SaveQuotaMeter's free-tier Upgrade (its anon Sign in sibling stays live);
- *   2. SettlementCard's "Free a slot or Upgrade" recovery button on a frozen row;
+ *   2. SettlementCard's "Free a slot or upgrade" recovery button on a frozen row;
  *   3. SettlementCard's kebab-menu row "Run campaigns. Upgrade" (was "Advance time and run
  *      campaigns. Upgrade" until the owner took advancing out of the Library, 2026-11-10:
  *      "No longer does it advance time." The same row, re-keyed by its new words);
@@ -45,7 +45,17 @@ const H = vi.hoisted(() => ({
   route: { view: 'compendium', params: {}, legacy: false, notFound: false },
   isMobile: false,
   storeState: null,
+  open: null,
 }));
+
+// THE ONE WAY A TEST OPENS A DOOR (tests/helpers/openDoors.js): a module double. The landing's
+// See Cartographer is withheld while the Realm's door is closed (src/lib/underDevelopment.js,
+// the owner's order of 2026-12-06), so its two arms open that door and hold every assertion.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const { openDoors } = await import('../helpers/openDoors.js');
+  return { ...actual, doorClosed: (name) => openDoors(actual, H.open || []).doorClosed(name) };
+});
 
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
@@ -143,6 +153,7 @@ beforeEach(() => {
   H.route = { view: 'compendium', params: {}, legacy: false, notFound: false };
   H.isMobile = false;
   H.storeState = makeState();
+  H.open = null;
   window.history.replaceState(null, '', '/compendium');
 });
 
@@ -207,7 +218,7 @@ function renderCard(props) {
   return render(<table><tbody><SettlementCard {...cardProps} {...props} /></tbody></table>);
 }
 
-const FREE_A_SLOT = 'Free a slot or Upgrade';
+const FREE_A_SLOT = 'Free a slot or upgrade';
 
 /** Open the header's account plate and return its Upgrade row (still a `header button`). */
 async function headerUpgrade() {
@@ -241,7 +252,7 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(onSignIn).toHaveBeenCalledTimes(1);
   });
 
-  test('SettlementCard: "Free a slot or Upgrade" on a frozen row is disabled with the pill', () => {
+  test('SettlementCard: "Free a slot or upgrade" on a frozen row is disabled with the pill', () => {
     const onNavigate = vi.fn();
     renderCard({ s: frozenSave, canReactivate: false, onReactivate: vi.fn(), onNavigate });
     const recovery = screen.getByText(FREE_A_SLOT, { selector: 'button' });
@@ -270,6 +281,7 @@ describe('closed (the default build): every purchase control here is locked and 
   });
 
   test('LandingBelowFold: See Cartographer is disabled with the pill, and a click does not route', () => {
+    H.open = ['realm'];
     const onNavigate = vi.fn();
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
     const cta = screen.getByText(landing.realm.cta, { selector: 'button' });
@@ -298,7 +310,7 @@ describe('open (VITE_PURCHASES_OPEN=true): every control behaves exactly as befo
     expect(onUpgrade).toHaveBeenCalledTimes(1);
   });
 
-  test('SettlementCard: "Free a slot or Upgrade" is enabled, pill-free, and routes to pricing', () => {
+  test('SettlementCard: "Free a slot or upgrade" is enabled, pill-free, and routes to pricing', () => {
     openPurchases();
     const onNavigate = vi.fn();
     renderCard({ s: frozenSave, canReactivate: false, onReactivate: vi.fn(), onNavigate });
@@ -333,6 +345,7 @@ describe('open (VITE_PURCHASES_OPEN=true): every control behaves exactly as befo
   });
 
   test('LandingBelowFold: See Cartographer is enabled, pill-free, and routes to pricing', () => {
+    H.open = ['realm'];
     openPurchases();
     const onNavigate = vi.fn();
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);

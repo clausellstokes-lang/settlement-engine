@@ -4,7 +4,7 @@
  * Wraps AuthPanel in 'reset' mode: collect an email, fire the reset link,
  * show the "check your email" confirmation. No post-auth redirect here — the
  * actual password change happens on the Supabase-hosted recovery link, not on
- * this request form. A "Back to Sign In" affordance lives inside AuthPanel;
+ * this request form. A "Back to sign in" affordance lives inside AuthPanel;
  * the footer offers the same as a crawlable link.
  */
 import { navigate } from '../../hooks/useRoute.js';
@@ -27,7 +27,7 @@ export default function ResetPasswordPage() {
             href={viewToPath('signin')}
             onClick={(e) => { e.preventDefault(); navigate('signin'); }}
           >
-            Back to Sign In
+            {t('auth.button.backToSignIn')}
           </FooterLink>
         </span>
       }

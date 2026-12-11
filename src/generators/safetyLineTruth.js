@@ -240,31 +240,10 @@ export function settleDesertersUnfed(entries) {
   });
 }
 
-/**
- * TAIL-DISPLAY-CIVIC-4 (V7, the chair's ruling of 2026-11-15): "Everyone comes and goes by the gates, so smugglers have to get
- * past the garrison" is false where a house on the roster moves goods beneath the walls (a smuggling network's or a smuggling
- * operation's tunnels and false cellars, an underground network, an underground city: 135 of the line's 250 towns on the
- * census's 720 at 6cf555801): that town takes the twin. Walls with gates, no siege (the caller's branch).
- * @param {string} lawRef the force noun @param {boolean} many whether it takes a plural verb
- * @param {ReadonlyArray<{ name?: unknown } | null | undefined>} institutions the roster
- * @returns {string}
- */
-export function gatesSmugglersLine(lawRef, many, institutions) {
-  return (institutions || []).some((i) => BENEATH_THE_WALLS.test(String(i?.name ?? '')))
-    ? lineText({ text: ` The ${lawRef} ${many ? 'keep' : 'keeps'} the gates, but smugglers have ways in beneath the walls.`, needs: ['gate', 'walls'] })
-    : ` Everyone comes and goes by the gates, so smugglers have to get past the ${lawRef}.`;
-}
-const BENEATH_THE_WALLS = /smuggling (?:network|operation)|underground (?:network|city)/i;
+/** GUARD-LINE (2026-12-05): the gate clause and its reading live in `domain/facts/beneathTheWalls.js`, which the page reads too. */
+export { gatesSmugglersLine } from '../domain/facts/beneathTheWalls.js';
 
-/**
- * TAIL-DISPLAY-CIVIC-4 (V10, the chair's ruling of 2026-11-15): "Petty theft is the primary risk; organized crime has a limited
- * foothold." where no criminal house stands on the roster (16 of its 33 tab towns at 6cf555801, each beside the Defense tab's "No
- * criminal infrastructure has been identified"): no foothold.
- * @param {boolean} criminalHouse whether a criminal house stands @returns {string}
- */
-export function footholdWord(criminalHouse) {
-  return criminalHouse ? 'a limited foothold' : 'found no foothold';
-}
+export { footholdWord } from '../domain/facts/beneathTheWalls.js'; // GUARD-LINE: its home
 
 /**
  * TAIL-DISPLAY-CIVIC-4 (V10): under a siege nothing comes in by road, gate or water, so the two smuggling hooks that have a
@@ -283,13 +262,7 @@ const SMUGGLING_HOOK_SIEGE_TWINS = Object.freeze({
 });
 
 // ─── BAR3-DEFECON (2026-11-15; REVIEW-BAR-3 and REVIEW-WIDE, the DEFECON rows): the safety lines against the page's state ───
-/** Does a house on the roster move goods beneath the walls (the gates line's own reading, V7 above). @param {ReadonlyArray<{ name?: unknown } | null | undefined>} institutions @returns {boolean} */
-export function beneathTheWalls(institutions) {
-  return (institutions || []).some((i) => BENEATH_THE_WALLS.test(String(i?.name ?? '')));
-}
-/** C20212 C26238: the Very Safe line's "Everyone comes in by the gates, where the guard sees them" where smugglers have ways in
- * beneath the walls (8 of its 20 towns on the census's 720 at 8b45191a5): the twin. */
-export const GATES_KEPT_SMUGGLERS_BENEATH = lineText({ text: ' The guard keeps the gates, but smugglers have ways in beneath the walls.', needs: ['gate', 'walls'] });
+export { beneathTheWalls, criminalGovernanceLead, GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, verySafeGatesClause } from '../domain/facts/beneathTheWalls.js'; // GUARD-LINE: their home
 /** C55188: "keeps the guard exceptionally well-drilled" where no garrison or watch stands, only volunteers or no one (8 of its
  * 13 towns): the threat, and no drill claimed. */
 export const MONSTER_THREAT_NO_DRILL = ' The constant monster threat keeps everyone here on their guard.';

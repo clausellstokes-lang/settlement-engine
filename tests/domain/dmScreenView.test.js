@@ -7,7 +7,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { toScreenView, isDmAudience, SCREEN_AUDIENCES } from '../../src/domain/display/dmScreen.js';
-import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
 
 function settlementWithSecrets() {
   return {
@@ -36,7 +36,7 @@ describe('V-18 DM screen audience gate', () => {
 
   it('the player face IS the existing player-safe projection (reuse, not a fork)', () => {
     const s = settlementWithSecrets();
-    expect(toScreenView(s, 'player')).toEqual(toPublicSafe(s, { full: false }));
+    expect(toScreenView(s, 'player')).toEqual(playersRecordAtRest(s));
   });
 
   it('FAILS CLOSED: no secret, covert mark, or unknown DM field reaches the player face', () => {
@@ -49,7 +49,7 @@ describe('V-18 DM screen audience gate', () => {
 
   it('an unknown audience defaults to the safe (player) face', () => {
     const s = settlementWithSecrets();
-    expect(toScreenView(s, 'spectator')).toEqual(toPublicSafe(s, { full: false }));
+    expect(toScreenView(s, 'spectator')).toEqual(playersRecordAtRest(s));
     expect(JSON.stringify(toScreenView(s, undefined))).not.toContain('the vault code is 7-7-7');
   });
 

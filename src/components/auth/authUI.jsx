@@ -71,10 +71,16 @@ export function OAuthButton({ glyph, label, onClick, disabled, soonNote }) {
 }
 
 /**
- * FooterLink — a gold text link for the auth-page footers ("Create one",
+ * FooterLink — a text link for the auth-page footers ("Create an account",
  * "Sign in", "Forgot your password?"). Presentational only: the page passes
  * the real `href` (for crawlers + middle-click/open-in-new-tab) and an
  * `onClick` that preventDefault()s and calls the SPA navigator.
+ *
+ * ⛔ THE BODY'S INK, UNDERLINED (P3, 2026-12-06). It was GOLD with no underline,
+ * set straight on the painted ground under the card, and the study read /signin as
+ * having no link to register at all. A link in running text takes the ink of the
+ * sentence it sits in and is underlined (the house law);
+ * tests/ui/authCrossLinkContract.test.jsx.
  */
 export function FooterLink({ href, onClick, children }) {
   return (
@@ -82,7 +88,7 @@ export function FooterLink({ href, onClick, children }) {
       href={href}
       onClick={onClick}
       style={{
-        color: GOLD, fontWeight: 600, textDecoration: 'none', fontFamily: sans,
+        color: 'inherit', fontWeight: 600, textDecoration: 'underline', fontFamily: sans,
       }}
     >
       {children}
@@ -148,7 +154,10 @@ export function Input({ type = 'text', placeholder, value, onChange, onKeyDown, 
         // 1.4.11 3:1 UI-boundary floor.
         border: `1px solid ${BORDER_STRONG}`,
         fontSize: FS['14'], fontFamily: sans,
-        background: swatch.white, outline: 'none',
+        // ⛔ NO `outline` HERE (P2, 2026-12-06): an inline `outline: none` beat the
+        // house ring in styles/a11y.css, and the Email address and Password fields
+        // took keyboard focus with no mark. tests/ui/authFieldFocusContract.test.jsx.
+        background: swatch.white,
         boxSizing: 'border-box',
       }}
     />
@@ -206,7 +215,10 @@ export function Select({ value, onChange, ariaLabel, children }) {
         // UI-boundary floor) so the picker and the answer field below it match.
         border: `1px solid ${BORDER_STRONG}`,
         fontSize: FS['14'], fontFamily: sans,
-        background: swatch.white, color: INK, outline: 'none',
+        // ⛔ NO `outline` HERE (P2's rule, 2026-12-06): the same inline `outline: none`
+        // beat the house ring on the sign-up's question pickers.
+        // tests/ui/authSelectFocusContract.test.jsx.
+        background: swatch.white, color: INK,
         boxSizing: 'border-box', cursor: 'pointer',
       }}
     >

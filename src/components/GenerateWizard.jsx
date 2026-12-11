@@ -111,7 +111,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   // State disables the visible controls; the ref closes the same-tick window
   // before React can render that disabled state.
   const generatingRef = useRef(false);
-  const [pendingExit, setPendingExit] = useState(null); // 'back' | 'new' — RNG unsaved-exit confirm
+  const [pendingExit, setPendingExit] = useState(null); // 'back' | 'new' | a mode id — RNG unsaved-exit confirm
   // Recoverable unsaved dossier. If a save stalled and the user reloaded to
   // recover, the generated settlement is gone from the store (never persisted)
   // but a draft survives in localStorage. Read once at init; the restore banner
@@ -250,14 +250,16 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
    * from (choices persist in the store; the RNG draft is dropped). `new` goes
    * all the way to the Create landing (mode picker + instant generation). The
    * draft is randomized, so a generated-but-unsaved settlement is gated behind
-   * a confirm first — the exact rolled result won't come back.
+   * a confirm first — the exact rolled result won't come back. A mode id (P39:
+   * the "Or start a new settlement" picker) goes to that mode's step 0, behind
+   * the same confirm, as New does.
    */
   const doExit = useCallback((kind) => {
     setPendingExit(null);
     if (clearSettlement) clearSettlement();
     setShowOutput(false);
-    if (kind === 'new') {
-      setWizardMode(null);   // → Create landing: mode picker + instant generation
+    if (kind !== 'back') {
+      setWizardMode(kind === 'new' ? null : kind);   // 'new' → Create landing; a mode → that mode
       setWizardStep(0);
     }
   }, [clearSettlement, setWizardMode, setWizardStep]);
@@ -415,7 +417,6 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           <PageHeader
             as="h2"
             size="sm"
-            eyebrow={t('generate.introEyebrow')}
             title={t('generate.introTitle')}
             subtitle={wizardMode === 'advanced'
               ? t('generate.introSubtitleAdvanced')
@@ -485,7 +486,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           disabled={generating}
           busy={generating}
         >
-          {generating ? 'Generating draft…' : 'Generate Draft'}
+          {generating ? 'Forging…' : 'Forge a draft'}
         </Button>
         <p className="sf-readable-strip" style={{
           alignSelf: 'center',
@@ -615,15 +616,6 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
               in App.jsx): a fixed, movable corner card on the desktop and an
               in-flow card on phones, so the canonical Save / Export / New
               controls above own this in-flow space uncontested. */}
-          <ConfirmDialog
-            open={!!pendingExit}
-            tone="warning"
-            title="Leave this settlement?"
-            body="This settlement hasn't been saved yet. It's randomly generated, so the exact result won't come back, though your configuration is kept so you can regenerate."
-            confirmLabel={pendingExit === 'new' ? 'Discard and start new' : 'Discard and go back'}
-            onConfirm={() => doExit(pendingExit)}
-            onCancel={() => setPendingExit(null)}
-          />
         </>
       )}
 
@@ -632,7 +624,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
         <>
           {/* The last-generated recall, as a clerk's note (green wash retired). */}
           <ClerkNote
-            rubric="Last generated"
+            rubric="Last forged"
             actions={
               <Button
                 variant="success"
@@ -661,20 +653,29 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
                 Or start a new settlement
               </div>
               <div style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED }}>
-                Pick a mode to begin a fresh generation. Your last settlement remains saved above.
+                Pick a mode to forge another.
               </div>
             </div>
             <ModeSelector
               mode={wizardMode}
-              onModeChange={(newMode) => {
-                if (clearSettlement) clearSettlement();
-                setWizardMode(newMode);
-                setWizardStep(0);
-                setShowOutput(false);
-              }}
+              onModeChange={requestExit}
             />
           </div>
         </>
+      )}
+
+      {/* The unsaved-draft question, shared by New, Back and the mode picker
+          above (P39): one dialog, mounted while a settlement is on the page. */}
+      {settlement && (
+        <ConfirmDialog
+          open={!!pendingExit}
+          tone="warning"
+          title="Leave this draft?"
+          body="This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again."
+          confirmLabel={pendingExit === 'back' ? 'Discard and go back' : 'Discard and start new'}
+          onConfirm={() => doExit(pendingExit)}
+          onCancel={() => setPendingExit(null)}
+        />
       )}
     </div>
   );

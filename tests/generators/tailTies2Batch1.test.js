@@ -58,7 +58,10 @@ describe('TAIL-TIES-2 batch 1', () => {
     const NOT = [
       ['r2r-thorp-24', 'Minucia Aquila named Fabia Varro as successor in front of witnesses.'],
       ['r2r-hamlet-8', "Bashir al-Malik still uses Jabir al-Malik's methods"],
-      ['r2r-village-12', 'Junia Corvinus owes their place to Cassius Corvinus'],
+      // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder
+      // first): the first tie now reads "Cassius Corvinus made Junia Corvinus's career", so the base's line ("Junia Corvinus
+      // owes their place to Cassius Corvinus") is the pair said the RIGHT way round; the backwards claim today is its mirror
+      ['r2r-village-12', 'Cassius Corvinus owes their place to Junia Corvinus'],
     ];
     const failures = collectSeedFailures(NOT, ([seed, base]) => {
       const s = town(seed);
@@ -71,11 +74,16 @@ describe('TAIL-TIES-2 batch 1', () => {
         if (!first) return;
         reversed += 1;
         const kind = /** @type {any} */ (STRESS_ECONOMIC_EFFECTS)[second.archetypeKey];
-        expect(second.proseVariant, `${seed}: the second tie stores its order`).toBeGreaterThanOrEqual(REVERSED_TIE);
+        // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc): the first tie's order is the order it is WRITTEN in (a
+        // variant of REVERSED_TIE or more exchanges its two cards; AR-24 may write the first tie so, elder first), and the
+        // second tie stores the same written order (was: the second tie always stores REVERSED_TIE, the first never does)
+        const writtenOrder = (/** @type {any} */ t) => (t.proseVariant >= REVERSED_TIE ? [t.to, t.from] : [t.from, t.to]);
+        const [w0, w1] = writtenOrder(first);
+        expect(writtenOrder(second), `${seed}: the second tie stores its order`).toEqual([w0, w1]);
         const i = tieIndexOf(second.proseVariant);
-        // written as desc(first.from, first.to): the first tie's order
-        expect(second.description, seed).toBe(kind.desc(byId.get(first.from), byId.get(first.to), i));
-        expect(second.tension, seed).toBe(kind.tension(byId.get(first.from), byId.get(first.to), i));
+        // written as desc(w0, w1): the first tie's written order
+        expect(second.description, seed).toBe(kind.desc(byId.get(w0), byId.get(w1), i));
+        expect(second.tension, seed).toBe(kind.tension(byId.get(w0), byId.get(w1), i));
       });
       expect(reversed, `${seed}: a reversed pair still stands (no tie re-drawn)`).toBeGreaterThan(0);
     });

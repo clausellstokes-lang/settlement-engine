@@ -2,9 +2,11 @@
  * WorldSectionToggles.jsx — the per-section "Share the living world" toggle group
  * for a map_with_campaign share.
  *
- * The five sections match the serializeWorldSnapshotPublic option keys exactly
- * (worldClock / chronicle / pantheon / warNetwork / dashboard) and the saved_maps
- * gallery_world_sections allowlist. Each section the owner leaves on is serialized
+ * The four sections the server stores (worldClock / pantheon / warNetwork /
+ * dashboard) match serializeWorldSnapshotPublic's option keys and lib/gallery's
+ * WORLD_SECTION_KEYS. The serializer's chronicle option is not offered: the server
+ * refuses a snapshot holding the chronicle's key at publish and at save (SHARE 2,
+ * the chair's ruling for this release). Each section the owner leaves on is serialized
  * into the public snapshot; switching one off withholds it. Default all on — the
  * owner narrows, never opts in from nothing.
  *
@@ -17,14 +19,13 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 /**
- * The five revealable world sections: [key, label, helper]. The keys MUST stay in
+ * The four revealable world sections: [key, label, helper]. The keys MUST stay in
  * lockstep with serializeWorldSnapshotPublic's opts and lib/gallery's
  * WORLD_SECTION_KEYS — a section reaches the public snapshot only when all three
  * honour the same key.
  */
 export const WORLD_SECTIONS = Object.freeze([
   ['worldClock', 'World clock', 'The in-world date, season, and how many ticks the realm has lived.'],
-  ['chronicle', 'Chronicle', 'The headline log of what happened each tick across the realm.'],
   ['pantheon', 'Pantheon', 'The deities, their tiers, and how many settlements hold each faith.'],
   ['warNetwork', 'War and network', 'Live sieges, trade wars, realm contest records, and the public channels between settlements.'],
   ['dashboard', 'Dashboard', 'The simulation rules in play and the realm-arc summary of its epics.'],

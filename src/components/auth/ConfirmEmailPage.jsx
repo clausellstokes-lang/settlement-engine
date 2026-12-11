@@ -19,17 +19,27 @@
  * reflects the result, so there is nothing here to spoof or replay. It never
  * navigates into the app (that would race the original window's auto-login).
  */
+import { useEffect } from 'react';
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { SECOND, MUTED, FS, SP } from '../theme.js';
 import { AuthPageShell, Button, Alert } from './authUI.jsx';
 import { t } from '../../copy/index.js';
+import { setViewStateTitle } from '../../lib/seo.js';
 
 export default function ConfirmEmailPage() {
   const authTier = useStore(s => s.auth.tier);
   const authLoading = useStore(s => s.auth.loading);
 
   const confirmed = !authLoading && authTier !== 'anon';
+
+  // ⛔ THE TAB SAYS WHAT THE HEADING SAYS (P30, 2026-12-06): the route opens titled
+  // "Verify your email" and the page names "Email confirmed" once it is;
+  // tests/ui/routeTitleContract.test.jsx.
+  useEffect(() => {
+    setViewStateTitle('confirm-email', confirmed ? t('auth.confirm.title') : null);
+  }, [confirmed]);
+  useEffect(() => () => setViewStateTitle('confirm-email', null), []);
 
   // Best-effort tab close. Browsers only honour window.close() for windows a
   // script actually opened (not user-typed/navigated tabs), so this commonly
@@ -38,8 +48,12 @@ export default function ConfirmEmailPage() {
     try { window.close(); } catch { /* blocked by the browser — expected */ }
   };
 
+  // ⛔ THE HEADING FOLLOWS THE PAGE (P7, 2026-12-06). It read "Email confirmed" over
+  // "We could not confirm this link". Until the confirmation has landed the card
+  // carries the family's heading for this step, the one /verify-email prints;
+  // tests/ui/confirmEmailHeadingContract.test.jsx.
   return (
-    <AuthPageShell title={t('auth.confirm.title')}>
+    <AuthPageShell title={confirmed ? t('auth.confirm.title') : t('auth.verify.title')}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }}>
         {authLoading ? (
           <>

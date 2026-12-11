@@ -17,6 +17,12 @@ import { FREE_SAVE_LIMIT } from '../../src/config/tierFacts.js';
 // These pins describe the funnel as it behaves once purchases open (lib/launchGate.js).
 // The pre-launch closed state is pinned in launchLock.libraryHeaderLanding.test.jsx.
 vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await importOriginal()), purchasesOpen: () => true }));
+// THE ONE WAY A TEST OPENS A DOOR (tests/helpers/openDoors.js): a module double. The pitch is
+// withheld while the Realm's or custom content's door is closed (src/lib/underDevelopment.js,
+// the owner's order of 2026-12-06; the closed arm is tests/components/sellingDoors.test.jsx), so
+// this file opens both and holds every assertion.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal()));
 
 afterEach(cleanup);
 
@@ -52,7 +58,8 @@ describe('SaveQuotaMeter — tier states', () => {
     const label = screen.getByTestId('quota-label').textContent || '';
     expect(label).toMatch(/Sign in free/i);
     expect(label).toContain(`save up to ${FREE_SAVE_LIMIT} settlements`);
-    expect(label).toMatch(/keep them across sessions/i);
+    // RULED-7 V2: the line ends at the cap.
+    expect(label).toBe(`Sign in free to save up to ${FREE_SAVE_LIMIT} settlements.`);
     // anchored: the two assertions above prove the label is the live anon line AND already carries the free cap, so a missing 0 cannot mean a vanished label
     expect(label).not.toMatch(/\b0\b/);
     expect(screen.queryByTestId('quota-bar')).toBeNull();

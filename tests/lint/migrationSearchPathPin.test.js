@@ -104,8 +104,9 @@ const REPINNED_POST_111 = [
  *     function's net-current definition. Do NOT add it here.
  *   - a row that vanished (someone pinned it) → delete the row, banking the win.
  */
+// SERVER-VEIL 3 (B1): `public._gallery_public_tile_rows` left this ledger (and the baseline) at 217, which re-creates it
+// pinned `public, pg_temp`: the shrink-only direction.
 const POST_CONVENTION_BARE = Object.freeze({
-  'public._gallery_public_tile_rows': '147_gallery_tile_chain_aliveness_title_reactions.sql',
   'public.list_gallery_dossiers': '147_gallery_tile_chain_aliveness_title_reactions.sql',
   'public.list_gallery_more_by_creator': '147_gallery_tile_chain_aliveness_title_reactions.sql',
   'public.list_my_gallery_dossiers': '147_gallery_tile_chain_aliveness_title_reactions.sql',

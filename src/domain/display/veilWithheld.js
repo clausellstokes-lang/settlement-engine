@@ -304,3 +304,62 @@ export function withholdRolesAndLevers(s, hidden, people) {
     for (const lever of recordsOf(cast.levers)) if (names(lever.institution)) delete lever.institution;
   }
 }
+
+/**
+ * VEIL-CURE, THE LINE'S RULE OVER THE WHOLE RECORD: a string of the record that names a house the veil hid whole, in any
+ * form the product prints for it (`forms`: its stored name, its label, the label the event registry
+ * prints for its id), whole words and the exact form, is WITHHELD WHOLE, whatever wrote it, as the page's chronicle
+ * already withholds a line (`galleryVeil.js :: veilChronicle`). Never a mask word inside a sentence. A form a shown house
+ * also carries is the page's own, and is not one of them (`shownForms`). The row that held the string stays: a record's
+ * key is withheld by its absence; a list of strings keeps its other entries.
+ * SERVER-VEIL (unit 5): A SHOWN HOUSE KEEPS ITS OWN NAME. At each place in a string the longest house name standing there
+ * decides: a hidden form that stands inside a SHOWN house's own longer form (whole words, the exact form) is that shown
+ * house's name, not the hidden house's, and withholds nothing; a string is withheld when a hidden form stands in it on its own.
+ * Pure over a projection the caller owns (it mutates that copy and nothing else).
+ * @param {Rec} s @param {ReadonlyArray<string>} forms @param {ReadonlyArray<string>} shownForms
+ */
+export function withholdStringsNamingHiddenHouses(s, forms, shownForms) {
+  const shown = new Set(shownForms);
+  const list = [...new Set(forms.filter(f => typeof f === 'string' && f.trim() && !shown.has(f)))];
+  if (!list.length) return;
+  const longer = [...shown].filter(f => typeof f === 'string' && f.trim() && list.some(h => f.length > h.length && f.includes(h)));
+  const names = longer.length ? { test: (/** @type {string} */ t) => namesOnItsOwn(t, list, longer) } : wholeWordsOf(list);
+  /** @param {unknown} v */
+  const walk = (v) => {
+    if (Array.isArray(v)) {
+      for (let i = v.length - 1; i >= 0; i--) {
+        if (typeof v[i] === 'string') { if (names.test(v[i])) v.splice(i, 1); } else walk(v[i]);
+      }
+    } else if (isRec(v)) {
+      for (const [k, child] of Object.entries(v)) {
+        if (typeof child !== 'string') walk(child);
+        else if (names.test(child)) delete v[k];
+      }
+    }
+  };
+  walk(s);
+}
+
+/** Whole words (no letter or digit on either side), the exact form, any of `list`. @param {ReadonlyArray<string>} list */
+function wholeWordsOf(list) {
+  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${list.map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'u');
+}
+
+/** Every place [start, end) a form stands in a text, whole words, the exact form. @param {string} text @param {string} form */
+function placesOf(text, form) {
+  const re = new RegExp(wholeWordsOf([form]).source, 'gu');
+  /** @type {Array<[number, number]>} */
+  const out = [];
+  for (let m = re.exec(text); m; m = re.exec(text)) { out.push([m.index, m.index + form.length]); re.lastIndex = m.index + 1; }
+  return out;
+}
+
+/**
+ * Does a hidden form stand in the text on its own: at a place no SHOWN house's longer form covers? (`shownLonger` holds
+ * only forms longer than a hidden one, so a place one covers is the longer name's.)
+ * @param {string} text @param {ReadonlyArray<string>} hidden @param {ReadonlyArray<string>} shownLonger
+ */
+function namesOnItsOwn(text, hidden, shownLonger) {
+  const shownPlaces = shownLonger.flatMap(f => placesOf(text, f));
+  return hidden.some(h => placesOf(text, h).some(([a, b]) => !shownPlaces.some(([c, d]) => c <= a && d >= b)));
+}

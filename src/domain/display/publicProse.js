@@ -33,6 +33,16 @@
 export const PUBLIC_PROSE_VERSION = 'pp-1';
 
 /**
+ * THE STAMP'S LAW (FIGURES, the fifteenth chair's ruling ARM P of 2026-12-05): a stamp composed under this law reads every
+ * share and standing word off the rows its players' page prints. The rungs that speak of those figures (the income mix, the
+ * governing share, the succession risk and its contender) are read as ABSENT from a stamp of an older law, on every players'
+ * page alike, until the owner's next save stamps the record again. The other rungs read as stamped.
+ */
+export const PUBLIC_PROSE_LAW = 1; // a number: the projections' name mask rewrites strings only, so no name can move it
+/** The rungs bound to the stamp's law, by key, wherever a site carries them. */
+const LAW_BOUND_RUNGS = Object.freeze(['incomeMix', 'stabilityLens', 'successionRisk', 'successionHold']);
+
+/**
  * THE STAMP's ONE READ (SURVEY JOIN, the twelfth chair's ruling of 2026-11-29 on the observed-shape gate, try 2): the owner's
  * stamp is read off a record HERE and nowhere else, so every reader of it (the desks' sites through `publicProseOf`, the
  * DM's-own-words fact through `ownWordsOf`) stands on the one banked read of `publicProse on settlement` (its writer the
@@ -70,11 +80,13 @@ export function publicProseOf(settlement, site) {
   const shipped = blocks[site];
   if (shipped === undefined) return null;
   if (!shipped || typeof shipped !== 'object' || Array.isArray(shipped)) return shipped;
+  const lawful = /** @type {{ law?: unknown }} */ (projection).law === PUBLIC_PROSE_LAW;
   // THE ALIAS (one hop): a rung the save drew identically at an earlier site is stored once,
   // as `{'@': <that site>}`, and resolved here to that site's rung under the same key.
   /** @type {Record<string, unknown>} */
   const out = {};
   for (const [key, rung] of Object.entries(shipped)) {
+    if (!lawful && LAW_BOUND_RUNGS.includes(key)) continue; // FIGURES: an older law's rung about the printed figures reads absent
     const from = aliasOf(rung);
     const target = from === null ? null : blocks[from];
     out[key] = from === null ? rung

@@ -247,8 +247,16 @@ const TOTAL_KEYS = Object.freeze(['identities', 'distinctValues', 'occurrences']
 // POINT 124's K1b (RULING K1b-1): a town born at 0.10.0 or later founds its traditions on its id, not its name, so the AO-0 year re-deals
 // (the corpus's towns carry that stamp). FIVE MORE INTRODUCTIONS, ALL INTO ONE STANDING HOME: applied|tradition 18 -> 23; no home arrives
 // or leaves (42 holds); retirements 2 hold; the voice debt stays EMPTY. Conservation 424 - 2 = 422.
+// RE-RECORDED 2026-12-05 BY CLOSE 2 AT THE THIRD JOIN (the chair's ruling R3 (2), precedent 3d50676bb, in ruling OC1's form, vetoable by the owner) AT
+// THE JOINED TREE, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. 424/2/422/42 ->
+// 421/2/419/42. ONE CORPUS BUILD, this library's own functions (the throw below disabled in an untracked scratch copy only), validated
+// first on the line's tip 5181ec2da8, where it reproduces every frozen figure (424/2/422/42, the address digest 5a1e97cf). THE CAUSE,
+// CONFIRMED by measuring either side of it: the FAITH merge (a49a1b3af5; its D-4, seatTheClaimedKind, re-deals council seats in the
+// corpus's towns): 6ec2229f1d reads 424, a49a1b3af5 reads 421, and no later pick moves it. THREE FEWER INTRODUCTIONS, ALL FROM ONE
+// STANDING HOME: applied|npc_contest 82 -> 79; no home arrives or leaves (42 holds); retirements 2 hold; the voice debt stays EMPTY.
+// Conservation 421 - 2 = 419.
 const CORPUS = Object.freeze({
-  pulseRoots: 12, introductions: 424, retirements: 2, finalEntries: 422, homes: 42,
+  pulseRoots: 12, introductions: 421, retirements: 2, finalEntries: 419, homes: 42,
 });
 
 export const NEWS_VOICE_PROTECTED_SUBSTRATE = Object.freeze([

@@ -271,6 +271,12 @@ const ALLOWED_WORD_SITES = Object.freeze({
     why: 'PROJECTED CORPUS — RECEIPT_POOLS_LEGACY.md\'s cult fallback variant, verbatim',
     owed: 'the same corpus act as rumorPhrasePools.js above',
   },
+  // SIGNED BY THE CHAIR (2026-12-05, unit CL's tail): the row this census's own law prescribes, its precedent
+  // institutionVocabulary.js above; the claim is pinned by tests/domain/display/institutionDescChurchTwins.test.js.
+  'src/domain/display/institutionDescChurchTwins.js': {
+    count: 8,
+    why: 'LOOKUP KEYS, never values: the identity of a stored description line (its catalogue or variant path), never printed; every reader-facing value carries no church word (tests/domain/display/institutionDescChurchTwins.test.js)',
+  },
 });
 
 

@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "corpus": {
     "pulseRoots": 12,
-    "introductions": 424,
+    "introductions": 421,
     "retirements": 2,
-    "finalEntries": 422,
+    "finalEntries": 419,
     "homes": 42
   },
   "addressTotality": {
@@ -125,15 +125,15 @@
         "home": "applied|npc_contest",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 41,
-        "occurrences": 82
+        "distinctValues": 42,
+        "occurrences": 79
       },
       {
         "home": "applied|npc_contest",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 53,
-        "occurrences": 82
+        "distinctValues": 54,
+        "occurrences": 79
       },
       {
         "home": "applied|npc_expose",
@@ -598,15 +598,15 @@
         "occurrences": 1
       }
     ],
-    "rowsSha256": "5a1e97cfe55b338f307052412ac412cd6e688e5f0993de21f291cc6bf101076e",
+    "rowsSha256": "ce0bb732102c408ed79bab2398a721112275856513f8a88a31dfd2b96f53f1df",
     "totals": {
       "homes": 42,
       "fields": 2,
       "identities": 84,
       "prospectiveIdentities": 0,
       "indicativeIdentities": 84,
-      "distinctValues": 674,
-      "occurrences": 848
+      "distinctValues": 676,
+      "occurrences": 842
     }
   },
   "rewriteLiveness": {

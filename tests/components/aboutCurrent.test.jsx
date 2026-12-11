@@ -88,7 +88,7 @@ describe('ABOUT-CURRENT — the sharing entry claims only what the share panel s
     const panel = read('src/components/ShareToGallery.jsx').replace(/\s+/g, ' ');
     for (const sentence of SHARE_ENTRY_SENTENCES) {
       // The canon sentence is interpolated in the panel from the same copy key.
-      const probe = sentence.replace(/^Start the World Clock /, '');
+      const probe = sentence.replace(/^Mark Canon /, '');
       expect(panel.includes(probe), sentence).toBe(true);
     }
   });

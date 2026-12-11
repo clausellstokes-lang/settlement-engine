@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 214;
+export const MIGRATION_TRAIN_REPO_HEAD = 217;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -975,6 +975,111 @@ export const MIGRATION_WAVES = Object.freeze([
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'function', name: '_gallery_sanitize_public_json' }),
       Object.freeze({ kind: 'function', name: '_gallery_carry_tie_role' }),
+    ]),
+  }),
+  // LIVE (the chair's ruling of 2026-12-05 on the owner's request): 215, the party link's live stamp.
+  Object.freeze({
+    id: 'party-link-live-stamp',
+    from: 215,
+    to: 215,
+    purpose: '215 — "Update open pages live" for the party link. Adds settlements.party_live (the game '
+      + 'master\'s switch, a constant false default for every row), a private table public.settlement_party_live '
+      + '(row level security on, no policy, every grant revoked from public, anon and authenticated) holding one '
+      + 'random stamp per live town, public._party_link_served(settlements) (what the link serves from a row, closed '
+      + 'to every client role), public.get_unlisted_dossier re-stated by create or replace to build 209\'s object '
+      + 'from it plus the one key `live` and without `$veil.at`, the read public.get_unlisted_dossier_version(text) '
+      + '(the stamp or null; anon and authenticated execute it), and an AFTER trigger function '
+      + 'public._party_live_stamp (SECURITY DEFINER: a new stamp when what the link serves differs between OLD and '
+      + 'NEW, compared only within public._party_live_within_bounds(jsonb) on public._party_live_base(settlements) of '
+      + 'each, both closed to every client role; switched off or unlinked, the private row is deleted). No stored data '
+      + 'is rewritten. DEPLOYMENT remains '
+      + 'the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Its own @rollback annotation spells the whole reversal: drop the two triggers, the trigger function, the two '
+        + 'bound functions and the version read, re-apply 209\'s body of get_unlisted_dossier verbatim, drop the row function, the private '
+        + 'table and the switch column — which is why 215 classifies as documented-manual-reversal rather than taking the wave '
+        + 'policy. The switch and the stamps are the only state lost; every page then behaves as before 215.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.settlement_party_live' }),
+      Object.freeze({ kind: 'function', name: '_party_link_served' }),
+      Object.freeze({ kind: 'function', name: '_party_live_base' }),
+      Object.freeze({ kind: 'function', name: '_party_live_within_bounds' }),
+      Object.freeze({ kind: 'function', name: '_party_live_stamp' }),
+      Object.freeze({ kind: 'function', name: 'get_unlisted_dossier_version' }),
+      Object.freeze({ kind: 'function', name: 'get_unlisted_dossier' }),
+    ]),
+  }),
+  // LOG-MASK (2026-12-05): 216, the event log served with the same mask as the record.
+  Object.freeze({
+    id: 'event-log-public-mask',
+    from: 216,
+    to: 216,
+    purpose: '216 — the event log is served with the same mask as the record: a hidden power\'s name is replaced '
+      + 'by the same phrase in every line. Six helpers closed to every client role (the power events, the printed '
+      + 'form, the hidden names, the mask forms, the string mask, the masked projection), and two readers re-stated by '
+      + 'create or replace from their latest bodies: public.get_gallery_dossier (204\'s body; its chronicle line) and '
+      + 'public.get_gallery_map (088\'s body; each member\'s chronicle, served only for a member canon by 105\'s own '
+      + 'condition, and one line naming the member\'s campaign state). Read '
+      + 'projections only: no table, no column, no policy, no row and no stored data; create or replace keeps every '
+      + 'grant. DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Its own @rollback annotation spells the whole reversal: re-apply 204\'s body of get_gallery_dossier and 088\'s '
+        + 'body of get_gallery_map verbatim, then drop the six helpers — which is why 216 classifies as '
+        + 'documented-manual-reversal rather than taking the wave policy. Nothing is destroyed on reversal: no function '
+        + 'holds state and no row was written.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: '_gallery_power_event_types' }),
+      Object.freeze({ kind: 'function', name: '_gallery_power_label' }),
+      Object.freeze({ kind: 'function', name: '_gallery_hidden_power_names' }),
+      Object.freeze({ kind: 'function', name: '_gallery_mask_forms' }),
+      Object.freeze({ kind: 'function', name: '_gallery_mask_strings' }),
+      Object.freeze({ kind: 'function', name: '_gallery_public_chronicle_json' }),
+      Object.freeze({ kind: 'function', name: 'get_gallery_dossier' }),
+      Object.freeze({ kind: 'function', name: 'get_gallery_map' }),
+    ]),
+  }),
+  // SERVER-VEIL (2026-12-06): 217, a hidden power's name masked in any letter case; an old save's roster read by its name.
+  Object.freeze({
+    id: 'hidden-power-any-case',
+    from: 217,
+    to: 217,
+    purpose: '217 — no string of the served record or of the served chronicle names a hidden power in any letter case, '
+      + 'and a power\'s name is read by one rule on both sides (its faction trimmed by JavaScript\'s trim, else its name: '
+      + 'the old save shape; a number as JavaScript prints it). Four helpers closed to every client role (the case fold, the '
+      + 'one text mask, a number\'s text, a power row\'s name), three of 216\'s helpers re-stated with one change each (the hidden names, the '
+      + 'string mask, the masked projection), and the public sanitizer re-stated from 214\'s body with three lines of its '
+      + 'root changed (the hidden names by the helper, a row dropped by its name, each leaf by the text mask). Read projections '
+      + 'only: no table, no column, no policy, no row and no stored data; create or replace keeps every grant. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Its own @rollback annotation spells the whole reversal: re-apply 214\'s body of _gallery_sanitize_public_json and '
+        + '216\'s bodies of its three helpers verbatim, then drop the four new helpers — which is why 217 classifies as '
+        + 'documented-manual-reversal rather than taking the wave policy. Nothing is destroyed on reversal: no function '
+        + 'holds state and no row was written.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: '_gallery_fold_case' }),
+      Object.freeze({ kind: 'function', name: '_gallery_mask_text' }),
+      Object.freeze({ kind: 'function', name: '_gallery_js_number_text' }),
+      Object.freeze({ kind: 'function', name: '_gallery_power_name' }),
+      Object.freeze({ kind: 'function', name: '_gallery_hidden_power_names' }),
+      Object.freeze({ kind: 'function', name: '_gallery_mask_strings' }),
+      Object.freeze({ kind: 'function', name: '_gallery_public_chronicle_json' }),
+      Object.freeze({ kind: 'function', name: '_gallery_sanitize_public_json' }),
     ]),
   }),
 ]);

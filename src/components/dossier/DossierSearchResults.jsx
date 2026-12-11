@@ -20,7 +20,7 @@ import { useMemo, useState } from 'react';
 import { FS, INK, BODY, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { literaryTitle } from '../new/labelLadder.js';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { enumerateDossierObjects, rankDossierObjects, isSearchActive, SEARCH_RESULTS_ID, MATCH } from '../../domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
@@ -93,6 +93,7 @@ const RENDERERS = Object.freeze({
         tradeDeps: ctx.sets.tradeDeps, impaired: ctx.sets.impaired, degraded: ctx.sets.degraded,
         vulnerable: ctx.sets.vulnerable, depReasons: ctx.sets.depReasons,
         settlement: ctx.settlement, chainDepth: ctx.chainDepth.get(host),
+        audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
       };
     },
   },
@@ -106,6 +107,7 @@ const RENDERERS = Object.freeze({
         settlement: ctx.settlement, r, i, last: true,
         isExp: ui.open, onToggle: ui.toggle,
         onJumpToPower: (name) => ctx.navigateToEntity(factionIdFromName(name)),
+        audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
       };
     },
   },
@@ -192,7 +194,7 @@ function FoundObject({ object, ctx }) {
  * }} props  `children` is the tab body, kept in place while the query is still too short to search on.
  */
 export default function DossierSearchResults({ settlement, query, tabs, publicDossier = false, playerView = false, npcProps = {}, onOpenTab, children = null }) {
-  const customTraditions = useStore((s) => s.customContent?.traditions);
+  const customTraditions = useStore(shownCustomTraditions);
   const { navigateToEntity } = useDossierEntities();
   const enumeration = useMemo(
     () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions }), // SURVEY S-A-2: the owner's search reads the lines the tabs print

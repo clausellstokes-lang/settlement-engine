@@ -8,8 +8,8 @@
  * ⚰ THE 'style' STAGE (AI style overhaul) WAS RETIRED HERE — ODQ §763.2, Q-STYLE arm 2.
  * The ONE DOOR's matching destination + cue row went in the SAME act (see the intent
  * fore-stage under src/domain/intent/, and its pins), because this shell falls back to
- * STAGES[0] for an unknown stage id: leaving the route behind would have mis-routed every
- * map-style prompt to the Content panel silently, without ever reddening.
+ * its first open stage for an unknown stage id: leaving the route behind would have
+ * mis-routed every map-style prompt to that panel silently, without ever reddening.
  * ⚠ This shell may not NAME the router module — a prevention guard in
  * tests/components/surveyorProposalCard.test.jsx keeps the router reachable from exactly
  * one component, and it matches the bare module token in comments too.
@@ -37,6 +37,15 @@
  * consent, so reviewInterpretation holds every flagged op back, and the log says which.
  * The other stages keep this panel as their destination; the hook reads the same
  * transport, vocabulary and review modules the Apply stage reads, and mints nothing.
+ *
+ * THE DOORS (lib/underDevelopment.js; the owner's order of 2026-12-06): a stage whose
+ * feature's door is closed keeps its tab, and its body is THE DOOR (UnderDevelopment.jsx),
+ * mounted here in the body's place, so the stage's own chunk is not fetched. Content and
+ * Corpus (whose draft compiles custom content) take the custom-content door, Run the realm door, and Build routed to its realm scope the realm
+ * door. A prompt routed to a closed stage lands on that stage's door. Asked for no stage, or
+ * for an id it does not know, the workshop opens on its FIRST OPEN stage (openingStage below;
+ * with every door open that is the first stage), never on a door and never on a closed
+ * stage's controls.
  */
 
 import { Suspense, useCallback, useState } from 'react';
@@ -54,6 +63,7 @@ import {
   createRetryableLazy,
 } from '../../store/campaignRuntimeView.js';
 import FeatureErrorBoundary from '../FeatureErrorBoundary.jsx';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 const stageLoading = (
   <p style={{ margin: 0, fontSize: FS.sm, color: MUTED, fontFamily: sans }}>
@@ -74,6 +84,8 @@ const ConstructionPanel = lazy(() => import('./ConstructionPanel.jsx'));
 const InterpretApplyPanel = campaignLazy(() => import('./InterpretApplyPanel.jsx'));
 const AutonomyPanel = campaignLazy(() => import('./AutonomyPanel.jsx'));
 const CorpusFactoryPanel = lazy(() => import('./CorpusFactoryPanel.jsx'));
+// The door is a leaf, taken lazily as the eager shell takes it, so it shares that chunk.
+const UnderDevelopment = lazy(() => import('../UnderDevelopment.jsx'));
 
 let reviewSequence = 0;
 
@@ -222,8 +234,35 @@ const STAGES = [
   { id: 'corpus', label: 'Corpus', Body: CorpusFactoryPanel }, // V-5 (additive registration)
 ];
 
-export default function SurveyorWorkshop({ open = false, onClose, initialStage = 'content', initialPrompt = '', initialScope }) {
-  const [stage, setStage] = useState(initialStage);
+/**
+ * The door a stage's body stands behind while its feature is closed, or null when the
+ * body mounts. Asks the registry and nothing else.
+ * @param {string} stageId
+ * @param {string|undefined} scope the routed scope seeding this stage
+ * @returns {string|null}
+ */
+export function stageDoor(stageId, scope) {
+  if (stageId === 'content' && doorClosed(DOOR.CUSTOM_CONTENT)) return DOOR.CUSTOM_CONTENT;
+  if (stageId === 'corpus' && doorClosed(DOOR.CUSTOM_CONTENT)) return DOOR.CUSTOM_CONTENT;
+  if (stageId === 'autonomy' && doorClosed(DOOR.REALM)) return DOOR.REALM;
+  if (stageId === 'construct' && scope === 'realm' && doorClosed(DOOR.REALM)) return DOOR.REALM;
+  return null;
+}
+
+/**
+ * The stage the workshop opens on: the stage asked for when the workshop knows it (a
+ * closed one shows its door), else the first stage, in STAGES' order, whose door is open.
+ * Asks the registry and nothing else.
+ * @param {string|undefined} initialStage
+ * @returns {string}
+ */
+export function openingStage(initialStage) {
+  if (STAGES.some((s) => s.id === initialStage)) return initialStage;
+  return (STAGES.find((s) => stageDoor(s.id, undefined) === null) || STAGES[0]).id;
+}
+
+export default function SurveyorWorkshop({ open = false, onClose, initialStage, initialPrompt = '', initialScope }) {
+  const [stage, setStage] = useState(() => openingStage(initialStage));
   const { anchorLabel } = useSurveyorContext();
   const isMobile = useIsMobile();
 
@@ -240,6 +279,7 @@ export default function SurveyorWorkshop({ open = false, onClose, initialStage =
   const Body = active.Body;
   // The routed prompt seeds ONLY the routed stage; switching stages starts clean.
   const seeded = active.id === initialStage;
+  const door = stageDoor(active.id, seeded ? initialScope : undefined);
 
   return (
     <div
@@ -271,7 +311,9 @@ export default function SurveyorWorkshop({ open = false, onClose, initialStage =
         resetKeys={[stage]}
       >
         <Suspense fallback={stageLoading}>
-          <Body initialPrompt={seeded ? initialPrompt : ''} initialScope={seeded ? initialScope : undefined} />
+          {door
+            ? <UnderDevelopment door={door} />
+            : <Body initialPrompt={seeded ? initialPrompt : ''} initialScope={seeded ? initialScope : undefined} />}
         </Suspense>
       </FeatureErrorBoundary>
     </div>

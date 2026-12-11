@@ -26,6 +26,8 @@ const V_CONFIG = Object.freeze({ settType: 'village', population: 1500, tradeRou
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  born.town297 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-297', customContent: {} }); // K12-S2's first case, re-keyed (FAITH-CURE D-4)
+  born.city15 = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-15', customContent: {} }); // K12-S5's exemption's witness (LINE-REDS)
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
   born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
   born.hamlet8 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-8', customContent: {} });
@@ -48,21 +50,28 @@ function open(rec) {
 const keyedTo = (rec, id) => (rec.npcs || []).flatMap((/** @type {any} */ n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id === id).map((w) => String(n.goal[w])));
 
 describe('K12-S2: the shield knows another name by every form the generator prints it in (the reader\'s acts, through the store)', () => {
-  it('C dp-town-2: the warehouse factor\'s bracket dropped, then renamed: the BREWER\'s possessive and the brewer\'s keyed goals never move', async () => {
-    open(born.town2);
-    const brewer = live().npcs.find((/** @type {any} */ n) => n.name === 'Masao Deng (the brewer)');
-    expect(brewer && idx(live(), 'Masao Deng (the warehouse factor)') >= 0, 'the premise: two Masao Dengs').toBeTruthy();
-    expect(strings(live()).some((t) => t.includes('Masao Deng the brewer\'s')), 'the premise: the brewer\'s possessive is printed').toBe(true);
-    const brewersGoals = keyedTo(live(), brewer.id);
-    const factor = live().npcs.find((/** @type {any} */ n) => n.name === 'Masao Deng (the warehouse factor)');
-    const factorsGoals = keyedTo(live(), factor.id);
-    expect(factorsGoals.some((g) => /Masao Deng(?! \()/.test(g)), 'the premise: a goal keyed to the factor names his bare base').toBe(true);
-    await refusedThenAsTheLine(useStore, idx(live(), 'Masao Deng (the warehouse factor)'), 'Masao Deng');
-    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Masao Deng'), NEW);
+  // RE-KEYED BY IDENTITY (FAITH-CURE D-4, the fifteenth chair's floor ruling of 2026-12-05): D-4 re-dealt dp-town-2's council and
+  // ties, and the brewer's possessive no longer prints there (the factor's does). The same case on the lowest dp-town that holds
+  // it: Markazmahal (dp-town-297), two Dalila al-Wahabis, the innkeeper's possessive printed, a goal keyed to the tavern keeper
+  // naming the bare base.
+  it('C dp-town-297: the tavern keeper\'s bracket dropped, then renamed: the INNKEEPER\'s possessive and the innkeeper\'s keyed goals never move', async () => {
+    const BASE = 'Dalila al-Wahabi'; const DROPPED = `${BASE} (the tavern keeper)`; const OTHER = `${BASE} (the innkeeper)`;
+    const bare = new RegExp(`${BASE}(?! \\()`, 'g');
+    open(born.town297);
+    expect(live().name).toBe('Markazmahal');
+    const other = live().npcs.find((/** @type {any} */ n) => n.name === OTHER);
+    expect(other && idx(live(), DROPPED) >= 0, 'the premise: two Dalila al-Wahabis').toBeTruthy();
+    expect(strings(live()).some((t) => t.includes(`${BASE} the innkeeper's`)), 'the premise: the innkeeper\'s possessive is printed').toBe(true);
+    const othersGoals = keyedTo(live(), other.id);
+    const dropped = live().npcs.find((/** @type {any} */ n) => n.name === DROPPED);
+    const droppedsGoals = keyedTo(live(), dropped.id);
+    expect(droppedsGoals.some((g) => new RegExp(`${BASE}(?! \\()`).test(g)), 'the premise: a goal keyed to the tavern keeper names the bare base').toBe(true);
+    await refusedThenAsTheLine(useStore, idx(live(), DROPPED), BASE);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), BASE), NEW);
     const after = live();
-    expect(strings(after).filter((t) => t.includes(`${NEW} the brewer's`)), 'the other man\'s possessive').toEqual([]);
-    expect(keyedTo(after, brewer.id), 'every goal keyed to the brewer').toEqual(brewersGoals);
-    expect(keyedTo(after, factor.id), 'the goal keyed BY ID to the renamed factor moves (it says whom it means)').toEqual(factorsGoals.map((g) => g.replace(/Masao Deng(?! \()/g, NEW)));
+    expect(strings(after).filter((t) => t.includes(`${NEW} the innkeeper's`)), 'the other person\'s possessive').toEqual([]);
+    expect(keyedTo(after, other.id), 'every goal keyed to the innkeeper').toEqual(othersGoals);
+    expect(keyedTo(after, dropped.id), 'the goal keyed BY ID to the renamed tavern keeper moves (it says whom it means)').toEqual(droppedsGoals.map((g) => g.replace(bare, NEW)));
   });
   it('C dp-town-2: the brewer\'s bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves', async () => {
     open(born.town2);
@@ -137,8 +146,32 @@ describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires 
     const bornLeaves = new Set(notKeys(pre, FACTOR));
     expect(notKeys(after, FACTOR).filter((t) => !bornLeaves.has(t)), 'the old bracketed name, outside a leaf left as born').toEqual([]);
     expect(notKeys(after, FACTOR).length, 'fewer than at birth: the keyed homes moved').toBeLessThan(bornLeaves.size);
-    expect(strings(after).filter((t) => t.includes('Masao Deng the warehouse factor\'s')), 'its stripped possessive').toEqual([]);
+    // its stripped possessive, outside a leaf left as born: the same exemption as the full name's, no wider (LINE-REDS, the fifteenth
+    // chair's K12-S5 (a), 2026-12-05). Since pdfcure AR-24 (3079fdeecc, a mentor tie written elder first) a no-id leaf can hold the
+    // name in full AND its stripped possessive in one sentence, and K12-S7 leaves that leaf whole, as born; the witness arm below.
+    expect(strings(after).filter((t) => t.includes('Masao Deng the warehouse factor\'s') && !bornLeaves.has(t)), 'its stripped possessive, outside a leaf left as born').toEqual([]);
     expect(brewerPrint(after, brewer.id), 'the brewer\'s forms and goals').toBe(brewerPrint(pre, brewer.id));
+  });
+  // THE EXEMPTION'S WITNESS (LINE-REDS, the fifteenth chair's K12-S5 (a), 2026-12-05). At the line's tip 449d54a17e dp-town-2's
+  // pressure sentence ("Saburo Lin and Masao Deng (the warehouse factor) are teacher and heir. Saburo Lin has begun teaching Masao
+  // Deng the warehouse factor's methods as the tavern keeper's own.") was such a leaf; FAITH-CURE D-4 re-deals that town's ties,
+  // so on the joined tree the case stands here: C dp-city-15 (Makrokastro), found by a search of the 600 plan C towns dp-<tier>-0
+  // to 99 at the line-reds tip (AR-24 and D-4 both in), the only one of 25 bracket drops onto a namesake's base whose no-id leaf
+  // holds the dropped name's stripped possessive.
+  it('the exemption\'s witness, C dp-city-15: a no-id leaf left AS BORN keeps the dropped name in full and its stripped possessive; every leaf with an id follows', async () => {
+    const DROPPED = 'Panteleimon Nikerites (the college master)'; const BASE = 'Panteleimon Nikerites'; const POSS = 'Panteleimon Nikerites the college master\'s';
+    open(born.city15); const pre = live();
+    expect(pre.name).toBe('Makrokastro');
+    expect(pre.npcs.some((/** @type {any} */ n) => n.name !== DROPPED && String(n.name).startsWith(`${BASE} (`)), 'the premise: a namesake holds the base').toBe(true);
+    const leaf = pre.prominentRelationship.full;
+    expect([leaf.includes(DROPPED), leaf.includes(POSS)], 'the premise: the no-id leaf holds the name in full and its stripped possessive').toEqual([true, true]);
+    expect(strings(pre.relationships).some((t) => t.includes(POSS)), 'the premise: a leaf with an id holds the possessive too').toBe(true);
+    const bornLeaves = new Set(strings(pre).filter((t) => t.includes(POSS)));
+    await refusedThenAsTheLine(useStore, idx(pre, DROPPED), BASE);
+    const after = live();
+    expect(after.prominentRelationship.full, 'the no-id leaf, left exactly as born (K12-S7)').toBe(leaf);
+    expect(strings(after.relationships).filter((t) => t.includes(POSS) || t.includes(DROPPED)), 'every leaf with an id follows').toEqual([]);
+    expect(strings(after).filter((t) => t.includes(POSS) && !bornLeaves.has(t)), 'the stripped possessive, outside a leaf left as born').toEqual([]);
   });
   it('step 2, THE PUT-BACK: the brewer\'s forms and keyed goals moved 0; the factor\'s keyed goals come back byte for byte', async () => {
     open(born.town2); const pre = live(); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER); const factor = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR);

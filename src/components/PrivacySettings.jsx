@@ -4,8 +4,8 @@
  * essential — product telemetry (default on unless DNT/opt-out). Cookieless,
  *             pseudonymous; powers funnels that tune the app.
  * research  — contribute anonymous STRUCTURAL data (no names/prose/secrets) to
- *             improve the generator. Consent model v2: ON by default (opt-OUT),
- *             one click to turn off; DNT is a hard override.
+ *             improve the generator. Consent model v3: OFF by default (opt-IN,
+ *             lib/consent.js), one click to turn on or off; DNT is a hard override.
  * market    — opt-IN (default off): include usage in aggregate anonymous market
  *             research that may be shared/licensed. Disclosed in the privacy
  *             policy (privacyPolicyParity.test.js pins policy ↔ this roster).
@@ -23,10 +23,14 @@
  * under the toggles and NOTHING reverts. A toggle that silently sprang back would be a
  * worse answer than a stale mirror.
  *
- * The research opt-out is SILENT — there is no pop-up or first-run notice. This
+ * The research choice is SILENT — there is no pop-up or first-run notice. This
  * section IS the disclosure surface: the owner's copy explains, in plain language,
  * that anonymous settlement structure is studied (never names/prose/secrets), it's
- * on by default, and it can be turned off here at any time.
+ * off by default, and it can be turned on or off here at any time.
+ *
+ * ⛔ THE WORDS FOLLOW THE STORED DEFAULT (P9, 2026-12-06). v3 turned research off
+ * by default, and this section still said "on by default" twice beside a switch
+ * drawn off; tests/ui/privacyDefaultWordsContract.test.jsx.
  */
 import { useEffect, useRef, useState } from 'react';
 import { getConsent, setConsent, dntEnabled } from '../lib/consent.js';
@@ -163,14 +167,14 @@ export default function PrivacySettings({ bare = false }) {
         </h3>
       )}
       <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5, fontFamily: sans }}>
-        Usage and settlement <em>structure</em> help improve the generator. Your private campaign
-        text, NPC secrets, and notes are never collected. Research is on by default and anonymous;
-        you can change this anytime, and deleting your account erases your data.
+        Usage and settlement <em>structure</em> help improve the generator. Your own campaign text
+        and notes are not collected for this. Research is off by default and pseudonymous; you can
+        change it at any time.
       </p>
 
       {dnt && (
         <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `0 0 ${SP.sm}px`, fontStyle: 'italic' }}>
-          Your browser sends “Do Not Track”, so all telemetry is off regardless of these toggles.
+          Your browser sends “Do Not Track”, so these switches are off and no usage or research data is sent.
         </p>
       )}
 
@@ -181,22 +185,21 @@ export default function PrivacySettings({ bare = false }) {
         onToggle={update}
       />
       <Row
-        id="research" title="You're helping improve the generator"
-        desc="SettlementForge studies the anonymous structure of settlements (tiers, counts, conditions) to make generation better. Never your names, prose, or secrets. It's on by default; you can turn it off here at any time."
+        id="research" title="Generator research"
+        desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonymous id, to make generation better. It does not copy the names or text you write. It is off by default; you can turn it on here at any time."
         on={consent.research} disabled={dnt}
         onToggle={update}
       />
       <Row
-        id="market" title="Anonymous market research"
-        desc="Include your usage in anonymous, aggregate market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Aggregate-only and never tied to you: no names, prose, seeds, or campaign content. Off by default."
+        id="market" title="Market research"
+        desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared. Off by default."
         on={consent.market} disabled={dnt}
         onToggle={update}
       />
       <Row
-        id="ai_prose" title="AI-prose research (coming later)"
-        desc="Reserved for future prose-quality research. Off, and gates nothing today."
+        id="ai_prose" title="AI-prose research"
+        desc="This switch is off and controls nothing."
         on={consent.ai_prose} disabled
-        note="Not used yet."
         onToggle={update}
       />
 

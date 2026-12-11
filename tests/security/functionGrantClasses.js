@@ -22,10 +22,26 @@
  * line, creates seven helpers and revokes each from public, anon and authenticated by name; they run only
  * inside the SECURITY DEFINER gallery reads (get_gallery_dossier, get_gallery_map, get_unlisted_dossier,
  * import_gallery_dossier), measured on the chain.
+ * LIVE (2026-12-05): + 1 ANYONE, + 1 NOBODY, + 1 TRIGGER, by hand: migration 215 creates
+ * get_unlisted_dossier_version(text) (granted to anon and authenticated by name: an open players' page reads it),
+ * _party_link_served(settlements) (revoked from public, anon and authenticated; it runs inside get_unlisted_dossier
+ * and the trigger, both SECURITY DEFINER) and the trigger function _party_live_stamp() (revoked likewise). LIVE BUILT 4:
+ * + 2 NOBODY, _party_live_base(settlements) and _party_live_within_bounds(jsonb) (revoked likewise; the trigger calls them).
+ * LOG-MASK (2026-12-05): + 6 NOBODY, by hand: migration 216 creates _gallery_power_event_types(), _gallery_power_label(text),
+ * _gallery_hidden_power_names(jsonb), _gallery_mask_forms(text[]), _gallery_mask_strings(jsonb,text[]) and
+ * _gallery_public_chronicle_json(jsonb,jsonb), each revoked from public, anon and authenticated; they run only inside the
+ * SECURITY DEFINER gallery reads get_gallery_dossier and get_gallery_map.
+ * SERVER-VEIL (2026-12-06): + 2 NOBODY, by hand: migration 217 creates _gallery_fold_case(text) and
+ * _gallery_mask_text(text,text[]), each revoked from public, anon and authenticated; they run only inside the public
+ * sanitizer and the log's mask. SERVER-VEIL 2 (2026-12-06): + 1 NOBODY, by hand: 217 creates _gallery_power_name(jsonb)
+ * (a power row's name by the estate's one rule), revoked likewise; it runs only inside the sanitizer and the log's mask.
+ * + 1 NOBODY: _gallery_js_number_text(numeric) (a stored number's text as JavaScript prints it), revoked likewise.
+ * SERVER-VEIL 4 (2026-12-06): _gallery_world_snapshot_is_safe(jsonb) KEPT_OPEN -> USER, by hand: 217 (8) grants it to
+ * authenticated by name (the invoker trigger _saved_maps_world_snapshot_guard calls it as the writing user), so its grants
+ * now say USER and its KEPT_OPEN reason leaves with it. KEPT_OPEN 3 -> 2, USER 82 -> 83.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "_gallery_sanitize_public_json(jsonb,text[])": "called by the SECURITY INVOKER _gallery_apply_member_overrides, which a user runs",
-  "_gallery_world_snapshot_is_safe(jsonb)": "called by the SECURITY INVOKER trigger _saved_maps_world_snapshot_guard, which fires as the writing user",
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
 });
 
@@ -83,6 +99,16 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_carry_tie_role(jsonb,jsonb,text)": 'NOBODY',
   "_gallery_chronicle_entry(jsonb)": 'NOBODY',
   "_gallery_chronicle_json(jsonb)": 'NOBODY',
+  "_gallery_hidden_power_names(jsonb)": 'NOBODY',
+  "_gallery_mask_forms(text[])": 'NOBODY',
+  "_gallery_mask_strings(jsonb,text[])": 'NOBODY',
+  "_gallery_power_event_types()": 'NOBODY',
+  "_gallery_power_label(text)": 'NOBODY',
+  "_gallery_public_chronicle_json(jsonb,jsonb)": 'NOBODY',
+  "_gallery_fold_case(text)": 'NOBODY',
+  "_gallery_mask_text(text,text[])": 'NOBODY',
+  "_gallery_power_name(jsonb)": 'NOBODY',
+  "_gallery_js_number_text(numeric)": 'NOBODY',
   "_gallery_dm_full_json(jsonb)": 'ANYONE',
   "_gallery_map_backdrop(jsonb)": 'ANYONE',
   "_gallery_npc_key(jsonb)": 'ANYONE',
@@ -90,7 +116,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_public_member_overrides(jsonb,boolean)": 'NOBODY',
   "_gallery_public_tile_rows()": 'NOBODY',
   "_gallery_sanitize_public_json(jsonb,text[])": 'KEPT_OPEN',
-  "_gallery_world_snapshot_is_safe(jsonb)": 'KEPT_OPEN',
+  "_gallery_world_snapshot_is_safe(jsonb)": 'USER',
   "_gc_dim_sql(text)": 'NOBODY',
   "_guard_server_owned_columns()": 'TRIGGER',
   "_import_campaign_members(jsonb)": 'NOBODY',
@@ -99,6 +125,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_log_founder_transfer_event(uuid,text,text,jsonb)": 'SERVER',
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
+  "_party_link_served(settlements)": 'NOBODY',
+  "_party_live_base(settlements)": 'NOBODY',
+  "_party_live_stamp()": 'TRIGGER',
+  "_party_live_within_bounds(jsonb)": 'NOBODY',
   "_payment_refund_recovery_cron_should_dispatch(jsonb)": 'SERVER',
   "_pricing_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
   "_require_operational_service_role()": 'SERVER',
@@ -240,6 +270,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_my_security_question_ids()": 'USER',
   "get_or_mint_unsubscribe_token(uuid)": 'SERVER',
   "get_unlisted_dossier(text)": 'ANYONE',
+  "get_unlisted_dossier_version(text)": 'ANYONE',
   "get_unlisted_map(text)": 'ANYONE',
   "grant_dossier_entitlement(uuid,uuid,text,text)": 'SERVER',
   "grant_referral(uuid,text,integer)": 'SERVER',

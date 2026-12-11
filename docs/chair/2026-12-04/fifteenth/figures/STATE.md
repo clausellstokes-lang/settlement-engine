@@ -1,0 +1,174 @@
+# FIGURES: state (lane/figures-2026-12-05, from e32398b093)
+
+The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
+executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
+
+## FIGURES 3: the AMEND (READER CLOSE 4's word), from 1e1fcce499 on 2026-12-06 (written 2026-12-06 13:33 UTC)
+**FIGURES AMEND BUILT.** Next: the joiner merges this lane after the fourth join; the stored figures below go to the owner's signing.
+
+The seat FIGURES 3 took the lane over at 1e1fcce499 (FIGURES 2's scratch is lost). Each unit is its own commit; each test was
+shown red on its parent and green on its commit; each plant was planted alone, shown red, and restored byte for byte. All
+CONFIRMED (executed in this seat) unless marked PLAUSIBLE.
+
+| unit | commit | red on the parent | green | plant shown red |
+|---|---|---|---|---|
+| 1 the manifest debt | bdc9cb2705 | TOTALITY named the lane's two files | the two leave TOTALITY's list (it still names the base's own five) | #143 the stamp's served record taken before the re-take: 15 of 600 births red; #144 a default weight for a figureless row: parts (a) to (c) red |
+| 2 a players' row carries no figure but its printed share | acb416271b, 1e0a0bc4d8 | `playersRowsCarryOnlyPrintedShare` red (every road) | 2 of 2 | #145 the cut removed: red |
+| 3 a roster with a fractional figure still prints | 4f7e366398, 36f3b98969 | `fractionalRosterPrints` 2 of 2 red (two members print no power) | 2 of 2 | #146 whole figures only again: 2 red; #144 re-anchored, red again |
+| 4 (by the chair's message) the saved row's pinned shape | 1e9f0ff111 | `tests/lib/saves.smoke.test.js` "save shapes the row to the supabase schema" red | 16 of 16 | the stamp composed without `law`: red |
+
+- Unit 2, the readers: no players' reader uses an income row's born figure or a power row's born figure (grep of every
+  reader: page tabs, Table View, search (it indexes strings only), PDF (its view model copies the power's born figure into a
+  field no section reads), Player Book, export, the stamp's composer). The power row's governing modifier is a WORD (an
+  identifier such as a council's advisory key), not a figure, and three players' readers use it: the Power tab's chip
+  (`PowerTab.jsx`), the Summary tab's chip (`SummaryTab.jsx`) and the PDF's power section (`pdf/sections/PowerStructure.jsx`),
+  all through `governingModifierWords.js`; it is on every governing row (288 of 288 players' records of a 36-birth survey).
+  It is NOT cut (the brief's STOP clause); the guarantee (no per-row figure but the printed share) holds without cutting it.
+- Unit 3, the writer (traced, not changed): the non-whole figure is born in `src/domain/worldPulse/thievesGuild.js ::
+  applyGuildToSettlement`, which lifts a guild row to its floor `powerFloorBase + strength × powerFloorRange` (30 + s × 55,
+  `src/domain/corruption.js`) unrounded; checked on two members (35.900939... = 30 + 0.107289... × 55, and 35.758013... at the
+  first month of the other, later moved by whole points). Who carries it on unrounded: PLAUSIBLE, a whole-point mover.
+- Unit 3's pins of the old law, amended by this unit's guarantee (named): in `printedFiguresOnPlayersPage.test.js`, "a fraction:
+  silent" now reads `[60.5, 39.5]` as `[61, 39]`, and a figure that is not finite reads silent; the helper arm's non-whole
+  case reads `[45, 55]`, with a not-finite and a below-zero case added; the unreadable-family plants "income not whole" and
+  "powers not whole" become "income not finite" and "powers below zero". Unit 2 amended RULE A's arm: the stored income row is
+  read without the figure that now leaves the players' row.
+- Unit 4: the diff was the one key `law: 1` and nothing else (the blocks are matched as any object).
+- Follow-ups found by the whole gates (each its own commit, each the unit's own consequence):
+  - 1e0a0bc4d8 (unit 2): `tests/security/ledgerLeakCriminalIncome.test.js`, 4 arms red at acb416271b (two "exactly as born",
+    two at rest); each diff was the removed born figure and nothing else. They now compare with the born row as a players' page
+    carries it; the two "exactly as born" arms stay red with the cut removed (they pin the new law too).
+  - 36f3b98969 (unit 3): `tests/lint/contractTestAntiVacuity.walker.test.js` Rule 2 read the fractional test's
+    `let MEMBER_RECORDS = []` (filled in beforeAll from births) as a literal behind an "every member" claim; now declared
+    without the empty literal. Walker unchanged; red at 1e9f0ff111, green at 36f3b98969.
+
+### The 600-birth comparison (`figcmp-<tier>-<i>`, the kept harness; 19 players' tabs, stamped and unstamped, every fold open)
+| comparison | pages compared | pages moved | births equal | threw |
+|---|---|---|---|---|
+| before (bdc9cb2705, the src of 1e1fcce499) against unit 2 | 22,800 | 0 | 600 of 600 | 0 |
+| unit 2 against unit 3 | 22,800 | 0 | 600 of 600 | 0 |
+| the owner's DM face, before against the tip (the owner's record, `publicDossier: false`) | 22,800 | 0 | 600 of 600 | 0 |
+| the owner's player-view preview, before against the tip (`playerView: true`) | 22,800 | 0 | 600 of 600 | 0 |
+
+### The gates, each directory whole, by name (through `sh scripts/gate-tail.sh`; "before" = a worktree at bdc9cb2705, the src and tests of 1e1fcce499)
+| directory | the tip | before | new by name | laid to |
+|---|---|---|---|---|
+| tests/security | 4 red at 1e9f0ff111 (2,358 passed, 1 skipped), all in `ledgerLeakCriminalIncome` | 0 (FIGURES 2's run) | 4 | unit 2; cured in 1e0a0bc4d8 (the file 24 of 24) |
+| tests/lint | 37 red at 1e9f0ff111 | 36 | 1: `contractTestAntiVacuity` Rule 2 | unit 3's test; cured in 36f3b98969 |
+| tests/lib | 0 red (1,896 passed) | the third join 675c51380d: 0 red (1,924 passed) | 0 | unit 4 cured the one red |
+| tests/domain | 11 red | 11, the same 11 by name | 0 | (the base's) |
+| tests/generators | 16 red | 16, the same 16 by name | 0 | (the base's) |
+| final re-run at 36f3b98969 | `tests/security` 0 red (2,362 passed, 1 skipped); `tests/lint` 36 red, exactly the before list by name | | 0 | |
+
+- `tests/lint`'s 36 shared reds are the lane's list (34 of the base's + the two tuning-register arms owed to the owner's
+  signing). TOTALITY stays red, now by the base's own five files only (four `tests/generators` files and
+  `tests/pdf/headlinesStanding.walker.test.js`).
+
+### Stored figures this amend moves (NAMED, not re-recorded)
+- The sovereignty lighting census's estate file count (already red on the base): 4,045 at bdc9cb2705 → 4,047 (the two new
+  `tests/security` files). FIGURES 2 named 4,043; the two between were not traced here (UNVERIFIED).
+- The mutation sweep: plants #143 to #146 at this lane's numbering (the joiner renumbers); MUTATED_FILES gains
+  `src/components/new/publicProseCompose.js` and `src/domain/display/printedFigures.js`.
+- A pinned shape (unit 4): `tests/lib/saves.smoke.test.js`, the saved row's `publicProse`: old `{ v, blocks, ownWords }`,
+  new `{ v, law: 1, blocks, ownWords }`.
+- No golden, ceiling, baseline or size re-recorded.
+
+## Commits of FIGURES 2
+- acc3c31471: the civility point measured; its WIP test leaves (item 2).
+- 6bf34f4f3e: the 6i and 6h arms read the shares a players' page prints (the chair's seven `tests/security` reds).
+- 2fa8e0a811: the players' figures read no retired grouping (`tests/lint/noLegacyFactionReaders` red on this lane only).
+- 83b9266b91: the prose-numerics fall banked by its own door (183 -> 182).
+- 0eda77a2b5: the two arms of the rulings (the income mix follows the printed shares; a figureless roster reads as empty).
+- 709a316e7b: the 600-birth render comparison kept in the lane's folder.
+
+## Item 1: the base-versus-cured render comparison (CONFIRMED; the one sentence ruled SENTENCE FOLLOWS THE FIGURE)
+- 600 births (thorp, hamlet, village, town, city, metropolis × 100; seeds `figcmp-<tier>-<i>`), each players' page at rest
+  (`lib/gallery.js :: atRestDossier`), stamped and unstamped, 19 players' tabs, every fold opened: 22,800 pages on the base
+  e32398b093 and 22,800 on ecd1c64994d7. No page threw on either. The births are byte-equal on 600 of 600.
+- Pages with a moved line: Economics 1,200 (every town, both states), Power 1,200 (every town, both states); the other 17
+  tabs: none.
+- Every moved line on Power, and all but 30 on Economics, pairs with a line that differs only in a figure, a standing word,
+  or the three strings of `src/data/printedFigureWords.js`.
+- The 30: one sentence in 15 towns, stamped Economics only. The income-mix rung of the stamp moves band ("a broad spread"
+  to "two or three sources") because the leading share the page prints crosses 20 (16 to 19 on the base, 20 to 28 on the
+  tip). On the tip that sentence agrees with the share the page prints. Sent to the chair as a STOP; ruled not a defect
+  (below).
+- Income Sources shares summing other than 100, read off the rendered Economics pages: 88 of 1,200 on the base, 0 of 1,200
+  on the tip.
+- The later commits move no rendered line: 2fa8e0a811 removes a read of a key the public projection never serves.
+
+## Item 2: the civility point (CONFIRMED)
+- `tests/lib/veilMarksThroughCivility.test.jsx` was green at the base e32398b093 and on ecd1c64994d7. It stated something
+  true: the public projection runs the civility pass before the veil records its marks, so the payload's pass after it
+  makes no second copy.
+- Not kept: the guard lane's `tests/security/veilMarksOnPlayersPage.test.jsx` and `veilMarksPerProducer.test.js`
+  (8498e3b822) pin the same order on every producer. A mutant that leaves the civility pass to the payload's boundary reds
+  that file (6 of 6 towns) and 9 tests of those two (green, 47 of 47, without it). Removed in acc3c31471.
+
+## Item 3: the gates, each directory whole, read by name against the PDFTIP lists (CONFIRMED)
+| directory | red on the tip | of them on the base's list | new |
+|---|---|---|---|
+| tests/security (2fa8e0a811) | 0 (2,354 passed, 1 skipped) | 0 | 0 |
+| tests/domain (6bf34f4f3e) | 11 | 11 | 0 |
+| tests/lint (6bf34f4f3e) | 39 | 35 | 4 |
+| tests/generators (2fa8e0a811) | 16 | 16 | 0 |
+
+- `tests/security`: on acc3c31471, 7 red (none on the base's list), exactly the chair's seven (6i x5, 6h x2). The 6i arms asserted "no percentage
+  recomputed"; the ruled law re-takes each share over the printed rows, so every row is still exactly the born row and the
+  figures are now pinned as literals summing to 100 (a mutant skipping the re-take reds all five). The 6h fixture's one
+  power carried no figure, so the players' page printed no power; it now carries one, and the LL-8 arm still reds with the
+  composed-field withholding switched off.
+- `tests/lint`, the four new: `noLegacyFactionReaders` (cured, 2fa8e0a811); `proseNumerics` "a regenerated exact baseline
+  cannot make an executed +1 leak green"; `tuningRegister` "no file carries more unregistered named constants" and "the
+  six ceilings never rise". The last three are stored figures, NAMED below.
+
+## Stored figures this lane moves (NAMED, not re-recorded)
+- Tuning register P2: `src/domain/display/printedFigures.js` 0 → 1 (`WHOLE = 100`), `src/domain/display/publicProse.js`
+  0 → 1 (`PUBLIC_PROSE_LAW = 1`); `UNREGISTERED_NAMED_CEILING` 541 → 543.
+- Prose numerics: live hits 183 → 182 (`EconomicsTab.jsx:246` percentToken: the "% of income" literal moved into
+  `printedFigureWords.js`): BANKED by its own door in 83b9266b91 on the chair's term 4 (no longer only named).
+- Writer reach (`writerReach.walker`, already red on the base): `incomeSources on economicState` gains `json-export=R` (the
+  world export imports `publicSafe.js`, which now imports `printedFigures.js`; the export calls only `toPublicSafe`, so its
+  output is unchanged).
+- The sovereignty lighting census's estate file count (already red on the base): 4,037 → 4,043 (the lane's six new test
+  files).
+- First paint (entry static closure, `vendorPdfLazy :: CLOSURE_BUDGET_BYTES`, already over on the base): raw 1,216,551 →
+  1,217,042 (+491), gzip 388,927 → 389,138 (+211), Brotli 326,503 → 326,531 (+28). The lazy engine chunk: 939,664 →
+  939,332 raw (−332), gzip −125, Brotli −129 (its ceiling 909,928 already exceeded on the base). engine-core +491 raw.
+
+## Not built, by order
+The old save shape (`powerBands.js :: isOldPowerShape`) passes as stored: an open item with the owner.
+
+## The chair's rulings SENTENCE FOLLOWS THE FIGURE (02:36 UTC) and NAME IT, PIN IT (03:00 UTC on 2026-12-06)
+- Term 1 (the income-mix sentence): not a defect, nothing cured. A players' page states its mix from the shares it prints:
+  15 of 600 towns, stamped Economics only, move band; a named consequence for the owner, not a new wording. Pinned by
+  `tests/security/incomeMixFollowsPrintedShares.test.js` (0eda77a2b5): over the 600 births the stamp's income-mix rung is the
+  rung of the leading share the page prints; with the stamp's served record taken before the re-take it reds on exactly the
+  15 towns of item 1; restored byte for byte.
+- Term 2 (a roster with no figure): NAMED LIMIT, for the owner's open item on the old save shape: "on a save whose roster
+  carries no figures, the stamped page still names its powers as keepers of traditions while its roster prints none".
+  Pinned by `tests/security/figurelessRosterReadsEmpty.test.js` (0eda77a2b5): (a) a minimal hand-built town, stamped and
+  unstamped, byte for byte the empty-roster page; (b) a born town with every figure removed, unstamped, byte for byte the
+  empty-roster page; (c) stamped, the only differing part is `publicProse.blocks.traditions`. A default share for a
+  figureless row reds all three parts. PLAUSIBLE: no hosted save carries such a roster.
+- Term 3 (the tuning ceiling): the two arms "no file carries more unregistered named constants than the inventory banked"
+  and "the six ceilings never rise" stay RED BY NAME, owed to the owner's signing (541 -> 543):
+  - `WHOLE = 100` in `src/domain/display/printedFigures.js`: not a tunable; it is the whole every printed family of shares
+    sums to, a definition of a percentage, not a value anyone tunes.
+  - `PUBLIC_PROSE_LAW = 1` in `src/domain/display/publicProse.js`: not a tunable; it is the stamp's law marker, an identity
+    a save carries so the page knows which law composed it.
+- Term 4 (the prose-numerics fall): banked by the baseline's own door in 83b9266b91: 183 -> 182, percentToken 43 -> 42,
+  the one removed row reviewed, 15 pure line re-addresses (identical on e32398b093), none added; the +1 arm re-pointed
+  (183 exceeds 182); a planted +1 leak in src reds three arms.
+- Term 5: writerReach's export path, the estate file count and the first-paint bytes stay NAMED (above), for the join's
+  list and the owner's signing.
+- The 600-birth render comparison is kept in `docs/chair/2026-12-04/fifteenth/figures/harness/` (709a316e7b), with how to
+  re-run it.
+
+## FIGURES BUILT (the gates on 709a316e7b, whole, by name; CONFIRMED)
+- `tests/security`: 0 red (2,358 passed, 1 skipped).
+- `tests/lint`: 36 red = 34 of the base's 35 by name + the two tuning-register arms (owed to the owner's signing, 541 -> 543).
+  The base's 35th, `proseNumerics` "path + line + category + snippet debt exactly matches the committed baseline", is
+  green: the baseline was banked by its door (83b9266b91).
+- `tests/domain` (11, all the base's) and `tests/generators` (16, all the base's) were run whole before; no file of either
+  directory changed since, and the source changed only by 2fa8e0a811 (a read of a key the players' record never carries).

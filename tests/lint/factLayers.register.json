@@ -233,9 +233,9 @@
    ]
   },
   "src/domain/criminalIncome.js": {
-   "crime": [
+   "market": [
     {
-     "line": "hasGuild: labels.some((inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')),",
+     "line": "hasMarket: labels.some((inst) => inst.toLowerCase().includes('black market') || inst.toLowerCase().includes('underground')),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its code at the close, CL-1)"
     }
    ],
@@ -245,9 +245,9 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its code at the close, CL-1)"
     }
    ],
-   "market": [
+   "crime": [
     {
-     "line": "hasMarket: labels.some((inst) => inst.toLowerCase().includes('black market') || inst.toLowerCase().includes('underground')),",
+     "line": "hasGuild: labels.some((inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its code at the close, CL-1)"
     }
    ]
@@ -349,8 +349,8 @@
    ],
    "magic": [
     {
-     "line": "return magicWorksAt({ settlement: r }) === false ? caps.filter((c) => c.label !== 'Arcane Support') : caps;",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "export const isArcaneSupportRow = (cap) => cap?.label === 'Arcane Support';",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): another sense of the word, read: the printed defence row's own label, read by the row's filter and the PDF Defense head; whether the row stands is decided where it is built, from the magic home (magicWorksAt), not by this test"
     }
    ]
   },
@@ -370,6 +370,22 @@
     }
    ]
   },
+  "src/domain/display/stateProse/powerStateProse.js": {
+   "crime": [
+    {
+     "line": "return role === 'criminal revenue stream'",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): another sense of the word, read: the operation-role reader's own fallback label (criminalOpRole.js :: criminalOpEcon) mapped to its pool key; it asks nothing of the town's crime"
+    }
+   ]
+  },
+  "src/domain/display/systemStateLinesShown.js": {
+   "crime": [
+    {
+     "line": "if (seatLensOf(s)?.rulingPower === 'criminal') return true;",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a governing criminal seat (crimeSignal.js :: criminalSeatGoverns)"
+    }
+   ]
+  },
   "src/domain/display/threatAssessment.js": {
    "faith": [
     {
@@ -381,6 +397,14 @@
     {
      "line": "return /monaster|friary|infirmar/i.test(String(healerName || '')) ? 'The monastic infirmary' : 'A healer';",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/domain/display/townOffers.js": {
+   "crime": [
+    {
+     "line": "const criminalOwn = own.some((r) => r.category === 'criminal');",
+     "reason": "reads the category of the offer rows the page was handed, not the town's crime fact"
     }
    ]
   },
@@ -506,6 +530,22 @@
     }
    ]
   },
+  "src/domain/facts/supplyStory.js": {
+   "docks": [
+    {
+     "line": "const onCoast = (record) => str(record?.config?.tradeRouteAccess) === 'port' || str(record?.config?.terrainOverride) === 'coastal';",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the docks home's water reading (facts/water.js)"
+    }
+   ]
+  },
+  "src/domain/foodways.js": {
+   "mill": [
+    {
+     "line": "const stoppedBy = (failed) => (failed === 'grain' || failed === 'mill' ? ['grain', 'mill']",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): another sense of the word, read: 'mill' is a food-source atom of the failed-source fact (factVocabulary.js :: failed, FOOD_SOURCE_ATOMS), the food record's source, not the mill house"
+    }
+   ]
+  },
   "src/domain/historyBeats.js": {
    "faith": [
     {
@@ -590,6 +630,18 @@
     }
    ]
   },
+  "src/domain/people/cardVeil.js": {
+   "crime": [
+    {
+     "line": "return p.hidden === true || str(p.category).toLowerCase() === 'criminal';",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a power (crimeSignal.js)"
+    },
+    {
+     "line": "return str(inst.category).toLowerCase() === 'criminal' || str(inst.priorityCategory).toLowerCase() === 'criminal';",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a house (corruption.js :: isCriminalInstitution)"
+    }
+   ]
+  },
   "src/domain/realm/realmItemActions.js": {
    "magic": [
     {
@@ -611,6 +663,14 @@
     {
      "line": "if (['merchant', 'trade'].includes(ca) && ['merchant', 'trade'].includes(cb)) return { fires: false, why: 'a shared market' };",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/domain/seat/seatTable.js": {
+   "crime": [
+    {
+     "line": "return p.hidden === true || (typeof p.category === 'string' && p.category.toLowerCase() === 'criminal');",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a power (crimeSignal.js); a test pins it equal to cardVeil.js :: isVeiledPower"
     }
    ]
   },
@@ -682,6 +742,14 @@
     }
    ]
   },
+  "src/domain/tradeRouteSemantics.js": {
+   "docks": [
+    {
+     "line": "if (terrain === 'coastal' || (route === 'port' && terrain !== 'riverside')) return 'maritime';",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): another sense of the word, read: the world law's water rule that the docks home itself reads through (facts/water.js imports and calls waterAccessKind); 'port' is the trade-route value the home answers by"
+    }
+   ]
+  },
   "src/domain/traditions/genesis.js": {
    "market": [
     {
@@ -691,6 +759,14 @@
     {
      "line": "if (act.id === 'fair' && id.econ && MARKET_ECON.includes(id.econ)) w += 2;",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+    }
+   ]
+  },
+  "src/domain/voices/houseFamily.js": {
+   "crime": [
+    {
+     "line": "if (category === 'Criminal') return 'criminal';",
+     "reason": "seen when the arm began to read a helper a reader calls (D-9b, the chair's declared widening, 2026-12-05): a second derivation of this family's fact by a name test outside its home, reported to the chair and not cured here; owed to the crime home's reader of a house (corruption.js :: isCriminalInstitution)"
     }
    ]
   },

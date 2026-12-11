@@ -22,6 +22,10 @@
  * `copy/strings.js` `COPY` map migrated to `copy/en.js` (read via `t()`), so
  * every `COPY.x.y` became `t('x.y')` and the `*HintFn(cost)` calls became
  * `t('ai.*Hint', { cost })` templates. Behavior and store reads are unchanged.
+ *
+ * THE REALM DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while it is
+ * closed neither Realm step ("Send it to the Realm", "Open the Realm") is offered, and the
+ * ladder's next rung becomes the primary by its own order.
  */
 
 import { useState } from 'react';
@@ -36,6 +40,7 @@ import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { t } from '../../copy/index.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 /**
  * @param {Object} props
@@ -152,6 +157,8 @@ function computeItems({
   // tier name as a small text tag on the rung that enters the Realm, resolved
   // from the canonical tier display map (never a hardcoded literal).
   const realmTier = getTierDisplayName('premium');
+  // The Realm steps are offered only while the realm door is open.
+  const realmOpen = !doorClosed(DOOR.REALM);
 
   // ── Primary ladder ──────────────────────────────────────────────────
   // The first applicable rung is promoted; the rest fall through as
@@ -177,7 +184,7 @@ function computeItems({
       hint:  t('detail.canonizeHint'),
       onClick: handlers.onCanonize,
     });
-  } else if (phase === 'canon' && !simulated && handlers.onPlaceOnMap) {
+  } else if (phase === 'canon' && !simulated && realmOpen && handlers.onPlaceOnMap) {
     // The gold lifecycle rung: a canonized settlement that has not yet entered
     // the Realm. Naming the destination gives the next step strong scent (P3/P9).
     items.push({
@@ -276,7 +283,7 @@ function computeItems({
   }
   // Once the settlement is in the Realm, the gold primary above is no longer the
   // realm rung, so offer "Open the Realm" as an anytime secondary to return to it.
-  if (phase === 'canon' && simulated && handlers.onPlaceOnMap) {
+  if (phase === 'canon' && simulated && realmOpen && handlers.onPlaceOnMap) {
     items.push({
       id: 'open_realm', Icon: MapPin,
       label: t('detail.openRealmCta'),

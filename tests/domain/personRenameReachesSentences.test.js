@@ -31,6 +31,26 @@ const HEAVY = 120_000;
 const NEW = 'Odalric Venn';
 const V_CONFIG = Object.freeze({ settType: 'city', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
 /** @type {Record<string, any>} */ const born = {};
+/**
+ * K12-S3's V dp-city-78 AS SAVED BEFORE FAITH-CURE D-4 (the fifteenth chair's ruling "K12 AND STRUCTURE RULED" (1), 2026-12-05;
+ * the saved-town form of tests/components/handlerNotCrossed.test.jsx). D-4 re-dealt Uxmalucan's council, and its tie 5 (Dzuna
+ * Moo, mentor of Chac Chel Koh (the senior guild master); the same ids, archetype and type) now draws another pair of lines. A
+ * town saved before D-4 holds the pair below (the birth at f4a1ca6d2b), so tie 5's description, tension and prose variant are
+ * restored as that record held them. NO BORN CARRIER of the case exists at the tip over the populations searched (a bracketed
+ * card whose surname's possessive prints later in a line that names it): dp-city 0-599, dp-town 0-199 and dp-metropolis 0-199
+ * at V_CONFIG; r2r-city 0-299, r2r-town 0-299 and r2r-metropolis 0-149 at the reader's dials (five hits, each another person
+ * of the same surname). Before D-4 dp-city 0-149 held only dp-city-78.
+ * @param {any} t @returns {any}
+ */
+function savedBeforeD4V78(t) {
+  const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_power_noble_families' && r.from === 'npc_power_noble_families' && r.to === 'npc_merchant_guilds_15_40');
+  Object.assign(tie, {
+    description: 'Dzuna Moo once told a full room that Chac Chel Koh (the senior guild master) was the best pupil they had taught. Dzuna Moo has not said it since.',
+    tension: "Chac Chel Koh (the senior guild master) has begun teaching Dzuna Moo's methods as Koh's own.",
+    proseVariant: 7,
+  });
+  return t;
+}
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
@@ -39,7 +59,7 @@ beforeAll(async () => {
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
   born.C109 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-109', customContent: {} }); // K12-S3 (READER 124d's F2)
   born.C87 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-87', customContent: {} }); // K12-S3
-  born.V78 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} }); // K12-S3 (a bracketed later possessive)
+  born.V78 = savedBeforeD4V78(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} })); // K12-S3 (a bracketed later possessive), as saved before D-4
   born.C_M98 = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} }); // K12-S3 (a first mention in the stripped possessive)
 }, HEAVY);
 
@@ -332,17 +352,26 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
   it('READER 124d\'s four renames on V dp-village-98, through the writer: each new name written once', () => {
     const s = born.V98;
     expect(leafWith(s, 'how much is owed to Minghao Ma.').length, 'the premise: a keyed goal names Minghao Ma').toBe(1);
-    expect(leafWith(s, 'Daiyu Li\'s first post').length, 'the premise: a sentence holds Daiyu Li\'s possessive').toBe(1);
+    // RE-KEYED BY IDENTITY (LINE-REDS, the fifteenth chair's seat, 2026-12-05): THE CAUSE, pdfcure AR-24 (3079fdeecc: a mentor tie is
+    // written elder first), bisected 9ef2cdc3a (green) -> 9d8a1b64ac (red). Daiyu Li's two mentor ties in this town now print the elder
+    // first, so the line that held her possessive ("Gwon Wei vouched for Daiyu Li when nobody else would. Daiyu Li's first post came
+    // from that word.") reads the other way round, and her possessive now prints in the Minghao Ma tie (tie_npc_parish_church, the
+    // same ids): "Minghao Ma spent seven years at Daiyu Li's side. … through Daiyu Li's door." The same town, the same person, the
+    // same form (her plain possessive, twice in one sentence), so the arm reads that line; every assertion is unchanged in kind. The
+    // tie is also the town's prominent relationship, so the sentence is stored twice (the tie's description, prominentRelationship.full).
+    expect(leafWith(s, 'at Daiyu Li\'s side').length, 'the premise: a sentence holds Daiyu Li\'s possessive (the tie and the prominent tie)').toBe(2);
     const old = judge(s, 'Minghao Ma', 'Old Minghao Ma', 'Odalric Venn').got;
     expect(leafWith(old, 'how much is owed to'), 'Old Minghao Ma, once').toEqual(['Make sure no one else learns how much is owed to Old Minghao Ma.']);
     const second = judge(s, 'Minghao Ma', 'Minghao Ma II', 'Odalric Venn').got;
     expect(leafWith(second, 'how much is owed to'), 'Minghao Ma II, once').toEqual(['Make sure no one else learns how much is owed to Minghao Ma II.']);
-    const elder = judge(s, 'Minghao Ma', 'Minghao Ma (the elder)', 'Odalric Venn (the elder)').got;
+    // the bracket's arm reads the person whose possessive prints (re-keyed with the line above: before AR-24 it was Minghao Ma's, at
+    // the same tie read the other way round; at the tip Minghao Ma's possessive prints nowhere in this town)
+    const elder = judge(s, 'Daiyu Li', 'Daiyu Li (the elder)', 'Odalric Venn (the elder)').got;
     expect(leafWith(elder, 'the elder) the elder'), 'no possessive rewritten twice').toEqual([]);
-    expect(leafWith(elder, 'Minghao Ma the elder\'s').length, 'the possessive, written once in the generator\'s stripped form').toBeGreaterThan(0);
+    expect(leafWith(elder, 'Daiyu Li the elder\'s').length, 'the possessive, written once in the generator\'s stripped form').toBeGreaterThan(0);
     const sir = judge(s, 'Daiyu Li', 'Sir Daiyu Li (the elder)', 'Odalric Venn (the elder)').got;
-    expect(leafWith(sir, 'first post'), 'Sir Daiyu Li the elder\'s, once').toEqual([leafWith(s, 'Daiyu Li\'s first post')[0]
-      .replace('vouched for Daiyu Li when', 'vouched for Sir Daiyu Li (the elder) when').replace('Daiyu Li\'s first post', 'Sir Daiyu Li the elder\'s first post')]);
+    expect(leafWith(sir, 'spent seven years at'), 'Sir Daiyu Li the elder\'s, once').toEqual(leafWith(s, 'at Daiyu Li\'s side')
+      .map((t) => t.replace('at Daiyu Li\'s side', 'at Sir Daiyu Li the elder\'s side').replace('through Daiyu Li\'s door', 'through Sir Daiyu Li the elder\'s door')));
   });
   it('THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte', () => {
     /** @type {string[]} */ const faults = [];

@@ -26,11 +26,33 @@
 import { DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js';
 import { factsOf } from '../facts/factsOf.js';
 import { lineOnFinal } from '../facts/lineOnFinal.js';
-import { lineText } from '../facts/drawDeclared.js';
+import { lineText, resolveSibling } from '../facts/drawDeclared.js';
 import { walkUserEdits } from '../userEdits.js';
 import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { tierNounFor } from './stateProse/weaveBlock.js';
 import { traditionFloorOf } from '../traditions/traditionFloor.js';
+import { churchWordsHeld } from './churchWordCultures.js';
+import { DESC_CHURCH_TWIN_SETS, twinIdentityOf, twinPresumingNothing } from './institutionDescChurchTwins.js';
+
+/**
+ * CL-3a / CL-3b (unit CL, the chair's rulings of 2026-12-05 on the owner's word): in a town of the five cultures outside the
+ * six (`churchWordCultures.js`), a stored line `institutionDescChurchTwins.js` answers (by the pools' own identity) prints
+ * its declared set's answer, drawn through the door on the final record on the OWNER's page, after every rule above has
+ * chosen the line. A READER's page prints the set's twin that presumes nothing, read from no fact, so no veil state
+ * moves it (tests/security/institutionDescSharedPage.test.js). The six, and a record with no culture, print it as chosen.
+ * @param {string} line @param {object} settlement @param {'owner' | 'reader'} audience @returns {string}
+ */
+const cultureWordsOf = (line, settlement, audience) => {
+  if (churchWordsHeld(/** @type {never} */ (settlement))) return line;
+  const id = twinIdentityOf(line);
+  if (id === null) return line;
+  if (audience === 'reader') return twinPresumingNothing(id) ?? line;
+  const shown = resolveSibling(id, DESC_CHURCH_TWIN_SETS, {
+    facts: () => factsOf(/** @type {never} */ (settlement)),
+    poolId: 'institutionDescChurchTwins:DESC_CHURCH_TWIN_SETS', surface: 'institutions', drawKind: 'H',
+  });
+  return typeof shown === 'string' && shown !== id ? shown : line;
+};
 
 /**
  * The fact dimensions no veil address reaches (the config's terrain, the stress record's crisis). Since S-E-2 no rule of this
@@ -55,12 +77,12 @@ export function institutionDescShown(inst, settlement, options = {}) {
   if (!own || !audience || !settlement || typeof settlement !== 'object') return own; // S-A-4: no audience, as stored
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
   const set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(own);
-  if (!set) return own;
+  if (!set) return cultureWordsOf(own, settlement, audience);
   // S-E-2 (the chair's ruling of 19:55 UTC): a READER's description is re-answered on the FLOOR (`traditionFloorOf`: the
   // record less every hideable house, each less its function eye), which no veil state moves; the owner's on the record
   const shown = lineOnFinal(own, { siblings: { [own]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
     () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
-  return typeof shown === 'string' ? shown.trim() : own;
+  return cultureWordsOf(typeof shown === 'string' ? shown.trim() : own, settlement, audience);
 }
 
 /** @typedef {{ houses: Set<object>, byIdentity: Map<string, string>, byName: Map<string, string> }} EditedDescs */

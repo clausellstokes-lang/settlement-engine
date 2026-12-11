@@ -21,8 +21,8 @@ export function ModeSelector({ mode, onModeChange, large = false }) {
   // not a mode listed here. Anonymous users see the hero only — these mode
   // cards are gated to signed-in users (Basic/Advanced require a free sign-in).
   const modes = [
-    { id: 'basic',    label: 'Basic Generate',    desc: 'Character + foundations. The rest is rolled.', longDesc: 'Pick a character and set the foundations: size, culture, terrain. The simulator rolls priorities, institutions, services, and trade for you. The fastest way to a usable settlement; refine it afterward.' },
-    { id: 'advanced', label: 'Advanced Generate', desc: 'Every dial: institutions, services, trade.',   longDesc: 'Everything in Basic, plus the Fine-tune sliders and hard constraints on institutions, services, and trade. Full control over the probability space, for when you have a specific settlement in mind.' },
+    { id: 'basic',    label: 'Basic',    desc: 'Character + foundations. The rest is rolled.', longDesc: 'Pick a character and set the foundations: size, culture, terrain. The simulator rolls priorities, institutions, services, and trade for you. The fastest way to a usable settlement; refine it afterward.' },
+    { id: 'advanced', label: 'Advanced', desc: 'Every dial: institutions, services, trade.',   longDesc: 'Everything in Basic, plus the Fine-tune sliders and hard constraints on institutions, services, and trade. Full control over the probability space, for when you have a specific settlement in mind.' },
   ];
 
   return (

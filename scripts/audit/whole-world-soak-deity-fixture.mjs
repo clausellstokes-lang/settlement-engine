@@ -14,8 +14,8 @@
  * deity and the fourth (soak-d) stays deity-free, the dormancy control every WF
  * fixture carries beside its positive arm:
  *
- *   soak-a — SET_PRIMARY_DEITY(The Dawn Warden)                      [patron host]
- *   soak-b — SET_PRIMARY_DEITY(The Ash Tyrant) + IMPOSE_CULT(The Dawn Warden)  [rival host]
+ *   soak-a — SET_PRIMARY_DEITY(The Ash Tyrant)                       [rival host]
+ *   soak-b — SET_PRIMARY_DEITY(The Dawn Warden) + IMPOSE_CULT(The Ash Tyrant)  [patron host]
  *   soak-c — IMPOSE_CULT(The Ash Tyrant)
  *   soak-d — deity-free
  *
@@ -24,6 +24,12 @@
  * for `patronRefOf` to read); soak-b's cult additionally makes it the one settlement
  * bearing BOTH kinds (the mutant's half-predicate control: a bearer count collapsed to
  * either half alone must still read two, never three, on this fixture).
+ *
+ * RE-AUTHORED 2026-12-05 (the fifteenth chair's V2b ruling, superseding the eleventh chair's K1b-4 for this case): point 124
+ * K1b (beaa3c7072) keys the founding draw on the town's id at 0.10.0, and soak-a's founding set no longer holds a grand
+ * observance (4:feast, 3:vigil, 4:contest, 1:contest; it was five, 4:fair x4 and 4:offering). soak-b holds one (The Bright
+ * Fair, 3:fair), so the two patrons swapped: soak-b is now the patron host, soak-a the rival, soak-b's cult the rival's god.
+ * The text below is the case as first authored, on soak-a; read "soak-b" for the host and "one qualifying record" for five.
  *
  * soak-a is the PATRON HOST for WF-2's precondition: its seeded genesis founding set
  * (deriveFoundingTraditions, off the soak's own archetype + seed, AS SEATED — genesis
@@ -90,17 +96,17 @@ const ASH_TYRANT = Object.freeze({
  * copy that would only coincidentally match).
  */
 const SEAT_PLAN = Object.freeze([
-  Object.freeze({ saveId: 'soak-a', type: 'SET_PRIMARY_DEITY', raw: DAWN_WARDEN }),
-  Object.freeze({ saveId: 'soak-b', type: 'SET_PRIMARY_DEITY', raw: ASH_TYRANT }),
-  Object.freeze({ saveId: 'soak-b', type: 'IMPOSE_CULT', raw: DAWN_WARDEN }),
+  Object.freeze({ saveId: 'soak-a', type: 'SET_PRIMARY_DEITY', raw: ASH_TYRANT }),
+  Object.freeze({ saveId: 'soak-b', type: 'SET_PRIMARY_DEITY', raw: DAWN_WARDEN }),
+  Object.freeze({ saveId: 'soak-b', type: 'IMPOSE_CULT', raw: ASH_TYRANT }),
   Object.freeze({ saveId: 'soak-c', type: 'IMPOSE_CULT', raw: ASH_TYRANT }),
 ]);
 
 export const WF0_DEITY_BEARING_CASE = Object.freeze({
   id: WF0_DEITY_BEARING_CASE_ID,
   customContent: Object.freeze({ deities: Object.freeze([DAWN_WARDEN, ASH_TYRANT]) }),
-  patronHostId: 'soak-a',
-  rivalHostId: 'soak-b',
+  patronHostId: 'soak-b',
+  rivalHostId: 'soak-a',
 });
 
 /**

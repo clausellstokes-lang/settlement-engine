@@ -78,6 +78,8 @@ MUTATED_FILES=(
   scripts/mutation-coverage-manifest.json
   src/domain/display/chroniclersLetter.js
   src/domain/simulationSpine.js
+  src/utils/generateWorldBook.js
+  src/domain/display/playersFeedAtRest.js
   src/generators/generateSettlementPipeline.js
   src/design/townGlyphs/medieval.js
   src/lib/flagRegistry.js
@@ -112,6 +114,11 @@ MUTATED_FILES=(
   tests/security/systemConfigPublicRead.pglite.test.js
   supabase/migrations/087_review_money_hardening.sql
   src/lib/worldExport.js
+  src/components/gallery/mapShareSnapshot.js
+  src/components/map/MapShareEditorOverlay.jsx
+  src/components/gallery/CampaignStatePanel.jsx
+  src/components/gallery/CampaignPlayerView.jsx
+  src/components/gallery/WorldSectionToggles.jsx
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -159,6 +166,30 @@ MUTATED_FILES=(
   src/components/organic/samples/look/LookPeople.jsx
   src/components/organic/samples/look/LookInstitutions.jsx
   src/components/organic/proving/EconomicsLedger.jsx
+  src/generators/economy/economicState.js
+  src/components/new/publicProseCompose.js
+  src/domain/display/printedFigures.js
+  src/components/auth/authUI.jsx
+  src/components/auth/ConfirmEmailPage.jsx
+  src/components/SingleDossierSuccessPage.jsx
+  src/components/PrivacySettings.jsx
+  src/components/CommandPalette.jsx
+  src/components/StaffOnlyPage.jsx
+  src/components/auth/AuthPanel.jsx
+  src/lib/routes.js
+  src/components/AccountPage.jsx
+  src/copy/pricingPage.js
+  src/components/legal/LegalPage.jsx
+  src/components/gallery/GalleryList.jsx
+  src/components/gallery/galleryUtils.js
+  src/components/compendium/CompendiumDashboard.jsx
+  src/domain/compendium/searchIndex.js
+  src/styles/siteGrammar.css
+  src/components/gallery/GalleryHubPage.jsx
+  src/components/CompendiumPanel.jsx
+  src/components/founders/HallCovenant.jsx
+  src/components/howto/AboutManifesto.jsx
+  src/components/howto/RoadmapPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1941,6 +1972,352 @@ check_caught "look-f3/the line comes down to the heads at the foot of the page" 
 #      Measured in this checkout (DOSSIER-LOOK 8, 2026-12-06): see the manifest entry meta:look-f3-run-category-once.
 perl -0pi -e 's/const rollRepeats = once \? repeatsOf/const rollRepeats = false ? repeatsOf/' src/components/organic/samples/look/LookInstitutions.jsx
 check_caught "look-f3/a run prints its category once" src/components/organic/samples/look/LookInstitutions.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R14 · a run prints its category once: the first house of a run prints it, the houses after it none; nothing else moves"
+# 143. A GOOD THE GOODS PANEL EXCLUDES IS NOT SOLD ABROAD (TOGGLES (b), the fifteenth chair's ruling of 2026-12-05; B2 the join
+#      debt). The economy no longer strikes the excluded good after the service exports and the finished-goods bonus join the
+#      export lists; tests/generators/goodsExcludeHolds.test.js must red.
+#      Measured in a scratch worktree (TOGGLES B2, 2026-12-05, over 82caecd145): clean => 4 passed; planted => 4 red,
+#      title_matches=1; restored byte-identically => 4 passed.
+perl -0pi -e 's/list\.splice\(0, list\.length, \.\.\.strikeExcludedGood\(list, key, val\)\);/list.splice(0, list.length, ...list);/' src/generators/economy/economicState.js
+check_caught "toggles/a good the goods panel excludes is not sold abroad" src/generators/economy/economicState.js "npx vitest run tests/generators/goodsExcludeHolds.test.js --no-file-parallelism" "every birth"
+
+# 144. A FILE MADE FOR PLAYERS IS MADE FROM THE SAME RECORD AS THE PLAYERS' PAGE AT REST (PLAYER-FILES, the fifteenth
+#      chair's ruling of 2026-12-05). The Player Book's call to the end is dropped; tests/security/playerFilesAtRest.test.js
+#      must red.
+#      Measured in this checkout (PLAYER-FILES, 2026-12-05): clean => 6 passed; planted => 2 red, 4 passed,
+#      title_matches=1; restored byte-identically => 6 passed.
+perl -0pi -e 's/const projected = player \? playersRecordAtRest\(save\.settlement \|\| \{\}\) :/const projected = player ? (save.settlement || {}) :/' src/utils/generateWorldBook.js
+check_caught "player-files/a file made for players is made from the same record as the players' page at rest" src/utils/generateWorldBook.js "npx vitest run tests/security/playerFilesAtRest.test.js --no-file-parallelism" "(a) the Player Book"
+
+# 145. A FILE MADE FOR PLAYERS IS MADE FROM THE SAME RECORD AS THE PLAYERS' PAGE AT REST: ITS REALM FEED (PLAYER-FILES, the
+#      fifteenth chair's ruling (B) of 2026-12-05). The house's display and label forms are no longer read;
+#      tests/security/playerBookFeedAtRest.test.js must red.
+#      Measured in a scratch worktree (PLAYER-FILES, 2026-12-05): clean => 5 passed; planted => 1 red, 4 passed,
+#      title_matches=1; restored byte-identically => 5 passed.
+perl -0pi -e 's/ \|\| namesForm\(line\)//' src/domain/display/playersFeedAtRest.js
+check_caught "player-files/the realm feed of a file made for players reads every name form of a hidden house" src/domain/display/playersFeedAtRest.js "npx vitest run tests/security/playerBookFeedAtRest.test.js --no-file-parallelism" "the houses: every name form, any case, dropped whole in both places"
+
+# 146. THE SCREEN'S PLAYER FACE READS THE REALM FEED AS A FILE MADE FOR PLAYERS DOES (SCREEN-FEED, the sixteenth chair's
+#      seat of 2026-12-05). The Letter's call to the players' feed is dropped, so a players' letter reads the projected feed
+#      as kept; tests/security/screenLetterFeedAtRest.test.jsx must red.
+#      Measured in this checkout (SCREEN-FEED 2, 2026-12-06): clean => 4 passed; planted => 3 red, 1 passed,
+#      title_matches=1; restored byte-identically => 4 passed.
+perl -0pi -e 's/: playersFeedAtRest\(held\.filter\(\(e\) => e != null && typeof e === .object.\), Array\.isArray\(members\) \? members : \[\]\);/: held;/' src/domain/display/chroniclersLetter.js
+check_caught "screen-feed/the screen's player face reads the realm feed as a file made for players does" src/domain/display/chroniclersLetter.js "npx vitest run tests/security/screenLetterFeedAtRest.test.jsx --no-file-parallelism" "a two-member campaign: a hidden house and a hidden power, absent on the player face, present on the DM face"
+
+# 147. THE PLAYER EXPORT'S REALM SNAPSHOT READS THE FEED AS A FILE MADE FOR PLAYERS DOES (SCREEN-FEED, the sixteenth
+#      chair's seat of 2026-12-05). The export's call to the players' feed is dropped, so the 'player' variant's chronicle
+#      prints the snapshot's lines as kept; the realm-snapshot arm of tests/security/playerExportFeedAtRest.test.js must
+#      red. The check names that arm alone (the file's whole-file arm is red on content outside the feed, owed by the
+#      projection's cure, the chair's ruling of 2026-12-06).
+#      Measured in this checkout (SCREEN-FEED 2, 2026-12-06): clean => 1 passed, 3 skipped; planted => 1 red, 3 skipped,
+#      title_matches=1; restored byte-identically. The block moved into domain/display/playersChronicleAtRest.js, the one
+#      function the export and the map share both call (SCREEN-FEED 3, 2026-12-06); the plant now drops the export's call
+#      to it. Measured in this checkout: clean => 1 passed, 3 skipped; planted => 1 red, 3 skipped, title_matches=1;
+#      restored byte-identically.
+perl -0pi -e 's/  if \(!full\) realm\.snapshot = playersChronicleAtRest\(realm\.snapshot, members\);\n//' src/lib/worldExport.js
+check_caught "screen-feed/the player export's realm snapshot reads the feed as a file made for players does" src/lib/worldExport.js "npx vitest run tests/security/playerExportFeedAtRest.test.js --no-file-parallelism -t snapshot.names" "real campaigns from births: the player export's realm snapshot names no hidden house and no hidden power; the owner's names each"
+
+# 148. THE CHRONICLE A MAP SHARE PUBLISHES IS READ THROUGH THE PLAYERS' FEED OVER THE CAMPAIGN'S MEMBER RECORDS, AS THE
+#      PLAYER EXPORT'S IS (SCREEN-FEED 3, the sixteenth chair's ruling of 2026-12-06, row A). The share's call to
+#      domain/display/playersChronicleAtRest.js is dropped, so the snapshot a share publishes prints the serializer's lines
+#      as kept; tests/security/mapShareFeedAtRest.test.jsx must red.
+#      Measured in this checkout (SCREEN-FEED 3, 2026-12-06): clean => 3 passed; planted => 3 red, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/  return playersChronicleAtRest\(serializeWorldSnapshotPublic\(worldState, regionalGraph, list, sections\), list\);/  return serializeWorldSnapshotPublic(worldState, regionalGraph, list, sections);/' src/components/gallery/mapShareSnapshot.js
+check_caught "screen-feed/the chronicle a map share publishes is read through the players' feed" src/components/gallery/mapShareSnapshot.js "npx vitest run tests/security/mapShareFeedAtRest.test.jsx --no-file-parallelism" "a hidden house and a hidden power: absent from the page a share publishes, present in the owner's snapshot"
+
+# 149. THE PLAYERS' FEED TAKES THE REALM'S OWN FACTION ID (JOIN-DEBTS, the sixteenth chair's ruling of 2026-12-06: the id's
+#      FORM split from its READS in domain/dossier/realmEntityWeb.js). The feed hands the form the power's `name` instead of
+#      its own `faction`, so a hidden power's id is no longer the realm's and the feed keeps it;
+#      tests/security/playersFeedFactionIdTwin.test.js arm (2) must red.
+#      Measured by hand in a scratch tree with this perl line (JOIN-DEBTS, 2026-12-06): clean => 2 passed; planted =>
+#      1 red (arm (2), the title below), 1 passed; restored byte-identically. Not yet run through check_caught itself.
+perl -0pi -e 's/, row\.faction, index\)/, row.name, index)/' src/domain/display/playersFeedAtRest.js
+check_caught "join-debts/the players' feed takes the realm's own faction id" src/domain/display/playersFeedAtRest.js "npx vitest run tests/security/playersFeedFactionIdTwin.test.js --no-file-parallelism" "(2) for every hidden power, the feed strips the helper's id from a list and empties a field that is it"
+
+# 150. A STAMPED PLAYERS' PAGE STATES ITS INCOME MIX FROM THE SHARES IT PRINTS (FIGURES, the sixteenth chair's ruling SENTENCE
+#      FOLLOWS THE FIGURE). The stamp's served record is taken before the players' figures are re-taken (the resting veil applied
+#      to the public projection, without the re-take), so the income-mix rung reads the born shares where the page prints the
+#      re-taken ones; tests/security/incomeMixFollowsPrintedShares.test.js must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the tree of 1e1fcce499): clean => 1 passed; planted => 1 red (15 of 600
+#      births named), title_matches=1; restored byte-identically.
+perl -0pi -e 's/import \{ projectShareVeil, writeShareVeil \} from (\x27\.\.\/\.\.\/domain\/display\/galleryVeil\.js\x27);/import { projectShareVeil, writeShareVeil, applyVeil, resolveVeil, defaultVeilFor } from $1;/; s/servedRecord: publicDossier \? null : projectShareVeil\(toPublicSafe\(settlement\), writeShareVeil\(\{\}, \[\]\)\),/servedRecord: publicDossier ? null : applyVeil(toPublicSafe(settlement), resolveVeil(defaultVeilFor(toPublicSafe(settlement)), [])),/' src/components/new/publicProseCompose.js
+check_caught "figures/the stamp's income mix follows the shares the page prints" src/components/new/publicProseCompose.js "npx vitest run tests/security/incomeMixFollowsPrintedShares.test.js --no-file-parallelism" "over 600 births: the stamp's income-mix rung is the rung of the leading share the page prints"
+
+# 151. A ROSTER WHOSE POWERS CARRY NO FIGURE PRINTS WHAT AN EMPTY ROSTER PRINTS (FIGURES F1, the sixteenth chair's ruling NAME IT,
+#      PIN IT). A row with no figure is given a default weight in the shares of the printed rows, so the roster prints rows and
+#      shares; tests/security/figurelessRosterReadsEmpty.test.js must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the tree of 1e1fcce499): clean => 3 passed; planted => 3 red, title_matches=1;
+#      restored byte-identically. Re-anchored with unit 3 (a finite figure is read) and measured again there: the same.
+perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| !Number\.isFinite\(w\) \|\| w < 0\) return null;)/    if (w === undefined) { weights.push(1); continue; }\n$1/' src/domain/display/printedFigures.js
+check_caught "figures/a figureless roster reads as empty" src/domain/display/printedFigures.js "npx vitest run tests/security/figurelessRosterReadsEmpty.test.js --no-file-parallelism" "(b) a born town with every figure removed: the unstamped page is byte for byte the empty roster's"
+
+# 152. A PLAYERS' INCOME ROW AND POWER ROW CARRY NO FIGURE BUT THE SHARE THE PAGE PRINTS (FIGURES, the AMEND of 2026-12-06, unit 2).
+#      The re-take keeps the figures a row was born with besides its printed share; tests/security/playersRowsCarryOnlyPrintedShare.test.js
+#      must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the cure on bdc9cb2705): clean => 2 passed; planted => 1 red, 1 passed,
+#      title_matches=1; restored byte-identically.
+perl -0pi -e 's/\n    for \(const born of bornFigures\) delete out\[born\];//' src/domain/display/printedFigures.js
+check_caught "figures/a players' row carries no figure but its printed share" src/domain/display/printedFigures.js "npx vitest run tests/security/playersRowsCarryOnlyPrintedShare.test.js --no-file-parallelism" "every players' record the re-take returns, on every road: no income or power row carries a figure but its printed share"
+
+# 153. A ROSTER WITH A FRACTIONAL FIGURE STILL PRINTS (FIGURES, the AMEND of 2026-12-06, unit 3). The shares of the printed rows
+#      read only whole figures again, so a roster a campaign has left with a non-whole figure prints no power at all;
+#      tests/security/fractionalRosterPrints.test.js must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the cure on acb416271b): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically.
+perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| )!Number\.isFinite\(w\)( \|\| w < 0\) return null;)/$1!Number.isInteger(w)$2/' src/domain/display/printedFigures.js
+check_caught "figures/a roster with a fractional figure still prints" src/domain/display/printedFigures.js "npx vitest run tests/security/fractionalRosterPrints.test.js --no-file-parallelism" "(b) campaigns advanced twelve months: every member's players' page prints its powers, whole shares summing to 100, and no stamped sentence says the seat has no rival while its page reads one"
+
+# 154. THE SNAPSHOT A MAP SHARE MAKES PRINTS A MEMBER'S NAME WHERE A NAME BELONGS (SHARE, the sixteenth chair's seat,
+#      unit 2). The share overlay's member view drops the save id, so every name lookup of the snapshot and of the
+#      realm-arc digest falls back to the raw id; tests/security/mapShareSnapshotWithholds.test.jsx must red.
+#      Measured in this checkout (SHARE, 2026-12-06): clean => 4 passed; planted => 2 red (the editor's arm and the
+#      control); restored byte-identically => 4 passed.
+perl -0pi -e 's/\.map\(s => \(\{ id: s\.id, name: s\.name, tier: s\.tier, settlement: s\.settlement \}\)\);/.map(s => ({ name: s.name, tier: s.tier, settlement: s.settlement }));/' src/components/map/MapShareEditorOverlay.jsx
+check_caught "share/the snapshot a map share makes prints a member's name where a name belongs" src/components/map/MapShareEditorOverlay.jsx "npx vitest run tests/security/mapShareSnapshotWithholds.test.jsx --no-file-parallelism" "AS THE EDITOR MAKES IT: no section names a hidden power, a hidden house or a withheld title, and no name field prints a save id"
+
+# 155. THE LIVING-WORLD PANEL OF A MAP SHARE PRINTS NO SAVE ID (SHARE 2, the sixteenth chair's seat, unit A). A public
+#      channel's chip is titled with the channel's two raw ids again; tests/security/campaignPanelPrintsNoSaveId.test.jsx
+#      must red. Measured in this checkout (SHARE 2, 2026-12-06): clean => 4 passed; planted => 3 red (no save id, the
+#      chips by the ruling, the planted one-end and no-end chips); restored byte-identically => 4 passed.
+perl -0pi -e 's/title=\{channelTitle\(c, held\)\}/title={`\$\{human(c?.type)\}: \$\{c?.from\} to \$\{c?.to\}`}/' src/components/gallery/CampaignStatePanel.jsx
+check_caught "share/the living-world panel of a map share prints a name where the page holds one, and never a save id" src/components/gallery/CampaignStatePanel.jsx "npx vitest run tests/security/campaignPanelPrintsNoSaveId.test.jsx --no-file-parallelism" "NO SECTION PRINTS A SAVE ID: the party road and the gallery road (its header tabs pressed), on the snapshot as the editor makes it and as a row stored before the cure holds it"
+
+# 156. EVERY SNAPSHOT THE MAP SHARE EDITOR CAN MAKE IS STORED (SHARE 2, the sixteenth chair's seat, unit B). The
+#      chronicle's row is put back into the sections the editor offers; tests/security/mapShareStoredSections.test.jsx
+#      (the twin pin: every offered key is stored by the chain's own check) must red. Measured in this checkout (SHARE 2,
+#      2026-12-06): clean => 5 passed; planted => 4 red (at publish, at save, the persisted list, the twin pin);
+#      restored byte-identically => 5 passed.
+perl -0pi -e 's/(  \[\x27worldClock\x27, \x27World clock\x27, [^\n]*\n)/$1  [\x27chronicle\x27, \x27Chronicle\x27, \x27The headline log of what happened each tick across the realm.\x27],\n/' src/components/gallery/WorldSectionToggles.jsx
+check_caught "share/every snapshot the map share editor can make is stored, at publish and at save" src/components/gallery/WorldSectionToggles.jsx "npx vitest run tests/security/mapShareStoredSections.test.jsx --no-file-parallelism" "THE TWIN PIN: every key the editor offers and every key the client admits is stored by the chain's own check, a snapshot holding that section alone"
+
+# 157. A MAP SHARE'S PLAYERS' PAGES PRINT A SETTLEMENT BY A NAME THEY HOLD, OR NOT AT ALL, FOR ANY STORED ROW (SHARE 3,
+#      the sixteenth chair's seat). The party link's player view prints the stored realm-arc digest raw again, past the
+#      helper; tests/security/mapShareStoredRowNames.test.jsx must red. Measured in this checkout (SHARE 3, 2026-12-06):
+#      see the lane's STATE, SHARE 3's plants; restored byte-identically => 11 passed.
+perl -0pi -e 's/\{digest && <div style=\{\{ fontSize: FS\.sm, color: INK, fontStyle: \x27italic\x27, lineHeight: 1\.5 \}\}>\{digest\}<\/div>\}/{realmArcSummary && <div style={{ fontSize: FS.sm, color: INK, fontStyle: \x27italic\x27, lineHeight: 1.5 }}>{realmArcSummary}<\/div>}/' src/components/gallery/CampaignPlayerView.jsx
+check_caught "share/a map share prints a settlement by a name its page holds, or not at all, for any stored row" src/components/gallery/CampaignPlayerView.jsx "npx vitest run tests/security/mapShareStoredRowNames.test.jsx --no-file-parallelism" "A ROW STORED BEFORE THE CURE: no save id on the party link or on the gallery (the card, the opened detail, its header tabs), the panel and the stored digest each place it is printed"
+
+# SITE-DEFECTS A, P2. THE SIGN-IN FAMILY'S TYPED FIELDS DRAW THE HOUSE'S FOCUS MARK (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The Input primitive's inline `outline: none` is put back, which beats the ring in
+#      styles/a11y.css; tests/ui/authFieldFocusContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/        background: swatch\.white,\n        boxSizing: 'border-box',\n      }}\n    \/>/        background: swatch.white, outline: 'none',\n        boxSizing: 'border-box',\n      }}\n    \/>/" src/components/auth/authUI.jsx
+check_caught "site-defects-a/the sign-in family's typed fields leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authFieldFocusContract.test.jsx --no-file-parallelism" "the email field sets no inline outline of its own"
+
+# SITE-DEFECTS A, P3. ONE LINK EACH WAY BETWEEN SIGN IN AND REGISTER, IN THE BODY'S INK, UNDERLINED (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). FooterLink goes back to GOLD with no underline;
+#      tests/ui/authCrossLinkContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 3 passed; planted => 3 red, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e "s/        color: 'inherit', fontWeight: 600, textDecoration: 'underline', fontFamily: sans,/        color: GOLD, fontWeight: 600, textDecoration: 'none', fontFamily: sans,/" src/components/auth/authUI.jsx
+check_caught "site-defects-a/the sign-in and register cross-links are in the body ink and underlined" src/components/auth/authUI.jsx "npx vitest run tests/ui/authCrossLinkContract.test.jsx --no-file-parallelism" "a footer link takes the body ink and is underlined"
+
+# SITE-DEFECTS A, P23. THE SIGN-IN FAMILY'S WAYS BACK TO SIGN IN ARE ONE SPELLING, IN SENTENCE CASE (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). /verify-email's refusal goes back to "Go to Sign In";
+#      tests/ui/authLinkBackSpellingContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 3 passed; planted => 2 red, 1 passed,
+#      title_matches=1; restored byte-identically => 3 passed.
+perl -0pi -e "s/      goSignIn:   'Go to sign in',/      goSignIn:   'Go to Sign In',/" src/copy/en.js
+check_caught "site-defects-a/the sign-in family's ways back to sign in are one sentence-case spelling" src/copy/en.js "npx vitest run tests/ui/authLinkBackSpellingContract.test.jsx --no-file-parallelism" "verify and confirm offer the same words on the same refusal"
+
+# SITE-DEFECTS A, P7. THE CONFIRM-EMAIL HEADING FOLLOWS THE PAGE'S STATE (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The heading goes back to "Email confirmed" in every state;
+#      tests/ui/confirmEmailHeadingContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 3 passed; planted => 2 red, 1 passed,
+#      title_matches=1; restored byte-identically => 3 passed.
+perl -0pi -e "s/title=\{confirmed \? t\('auth\.confirm\.title'\) : t\('auth\.verify\.title'\)\}/title={t('auth.confirm.title')}/" src/components/auth/ConfirmEmailPage.jsx
+check_caught "site-defects-a/the confirm-email heading follows the page's state" src/components/auth/ConfirmEmailPage.jsx "npx vitest run tests/ui/confirmEmailHeadingContract.test.jsx --no-file-parallelism" "a link that could not be confirmed is not headed \"Email confirmed\""
+
+# SITE-DEFECTS A, P6. THE PAGE AFTER CHECKOUT TITLES ITSELF BY ITS STATE (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The page no longer names its state to lib/seo.js, so the tab keeps the routing table's word;
+#      tests/ui/checkoutTitleContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/    setViewStateTitle\('dossier-success', stateTitle\);/    void stateTitle;/" src/components/SingleDossierSuccessPage.jsx
+check_caught "site-defects-a/the page after checkout titles itself by its state" src/components/SingleDossierSuccessPage.jsx "npx vitest run tests/ui/checkoutTitleContract.test.jsx --no-file-parallelism" "a purchase that could not be verified is not titled complete"
+
+# SITE-DEFECTS A, P9. ACCOUNT › DATA STATES EACH DEFAULT AS THE SWITCH HOLDS IT (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The research row says "It's on by default" again beside the switch v3 draws off;
+#      tests/ui/privacyDefaultWordsContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/It's off by default; you can turn it on or off here at any time\./It's on by default; you can turn it off here at any time./" src/components/PrivacySettings.jsx
+check_caught "site-defects-a/account data states each default as the switch holds it" src/components/PrivacySettings.jsx "npx vitest run tests/ui/privacyDefaultWordsContract.test.jsx --no-file-parallelism" "research is off when untouched, and no line says it is on by default"
+
+# SITE-DEFECTS A, P15. THE COMMAND PALETTE OFFERS NO PAGE A SIGNED-OUT VISITOR CANNOT OPEN (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). The palette stops reading the router's 'auth' guard;
+#      tests/ui/paletteSignedOutContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed,
+#      title_matches=1; restored byte-identically => 2 passed.
+perl -0pi -e "s/    if \(r\.guard === 'auth' && !signedIn\) continue;\n//" src/components/CommandPalette.jsx
+check_caught "site-defects-a/the command palette offers no page a signed-out visitor cannot open" src/components/CommandPalette.jsx "npx vitest run tests/ui/paletteSignedOutContract.test.jsx --no-file-parallelism" "a signed-out visitor is not offered Account"
+
+# SITE-DEFECTS A, P27. THE STAFF-ONLY REFUSAL ENDS IN ONE LINK ONWARD (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The notice's link to Create is dropped, so it says whose page it is and stops;
+#      tests/ui/staffRefusalOnwardContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e 's/\n        actions=\{\(\n.*?\n        \)\}//s' src/components/StaffOnlyPage.jsx
+check_caught "site-defects-a/the staff-only refusal ends in one link onward" src/components/StaffOnlyPage.jsx "npx vitest run tests/ui/staffRefusalOnwardContract.test.jsx --no-file-parallelism" "it ends in one link onward, to Create, in the words the product prints"
+
+# SITE-DEFECTS A, SECTION G. NO SIGN-IN FIELD REPEATS ITS LABEL AS ITS PLACEHOLDER (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The email field's placeholder, "Email address" under the label "Email address", comes back;
+#      tests/ui/authLabelPlaceholderContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/<Input type=\"email\" label=\{t\('auth\.placeholder\.email'\)\} value=/<Input type=\"email\" label={t('auth.placeholder.email')} placeholder={t('auth.placeholder.email')} value=/" src/components/auth/AuthPanel.jsx
+check_caught "site-defects-a/no sign-in field repeats its label as its placeholder" src/components/auth/AuthPanel.jsx "npx vitest run tests/ui/authLabelPlaceholderContract.test.jsx --no-file-parallelism" "the signin form names each field once"
+
+# SITE-DEFECTS A, SECTION G. THE SIGN-IN FAMILY NAMES EACH MAILED LINK ONCE (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The reset page's subtitle calls the reset link a "secure link" again;
+#      tests/copy/authMailedLinkNames.test.js must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed,
+#      title_matches=1; restored byte-identically => 2 passed.
+perl -0pi -e "s/We will email you a reset link to set a new password\./We will email you a secure link to set a new password./" src/copy/en.js
+check_caught "site-defects-a/the sign-in family names each mailed link once" src/copy/en.js "npx vitest run tests/copy/authMailedLinkNames.test.js --no-file-parallelism" "every \"<kind> link\" in the auth copy is one of the three names"
+
+# SITE-DEFECTS A, SECTION G. THE ACCOUNT PAGE NAMES ITS SUBSCRIPTION SECTION ONE WAY (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The section heading goes back to "Subscription & Credits" under the list's "Subscription";
+#      tests/ui/accountSubscriptionNameContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e "s/    subscriptionHeading:   'Subscription',/    subscriptionHeading:   'Subscription & Credits',/" src/copy/en.js
+check_caught "site-defects-a/the account page names its subscription section one way" src/copy/en.js "npx vitest run tests/ui/accountSubscriptionNameContract.test.jsx --no-file-parallelism" "its heading is the word the section list prints"
+
+# SITE-DEFECTS A, P30. CREATE AND THE SIGN-IN FAMILY ARE TITLED BY THEIR OWN HEADINGS (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). Create goes back to the bare site name, and /confirm-email stops naming its
+#      confirmed state to lib/seo.js; tests/ui/routeTitleContract.test.jsx must red on each. The manifest joins one
+#      label per test file, so the sweep keeps the routing-table plant; the confirm-email plant's figures are in STATE-A.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row for both plants' figures.
+perl -0pi -e "s/  if \(!r\) return SITE_NAME;/  if (!r || view === DEFAULT_VIEW) return SITE_NAME;/" src/lib/routes.js
+check_caught "site-defects-a/create is titled by its own heading" src/lib/routes.js "npx vitest run tests/ui/routeTitleContract.test.jsx --no-file-parallelism" "the title is the heading Create prints"
+
+# SITE-DEFECTS A, P30. THE ACCOUNT PAGE IS TITLED BY THE SECTION IT SHOWS (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The page stops naming its section to lib/seo.js, so every section reads "Account" again;
+#      tests/ui/accountSectionTitleContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row.
+perl -0pi -e 's/signedIn \? `/false ? `/' src/components/AccountPage.jsx
+check_caught "site-defects-a/the account page is titled by the section it shows" src/components/AccountPage.jsx "npx vitest run tests/ui/accountSectionTitleContract.test.jsx --no-file-parallelism" "two sections are not titled alike"
+
+# SITE-DEFECTS A, P30. THE ROUTE'S ERROR BOX TITLES THE TAB (the sixteenth chair's site-defects lane A, 2026-12-06).
+#      The box stops naming itself to lib/seo.js, so the tab keeps the route's own title over the error;
+#      tests/components/routeErrorTitleContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row.
+perl -0pi -e "s/\{ setViewStateTitle\(view, ROUTE_ERROR_HEADING\); return/{ void ROUTE_ERROR_HEADING; return/" src/App.jsx
+check_caught "site-defects-a/the route's error box titles the tab" src/App.jsx "npx vitest run tests/components/routeErrorTitleContract.test.jsx --no-file-parallelism" "a page that could not be loaded is not titled as the page"
+
+# SITE-DEFECTS A, NOTE 4. THE SIGN-UP QUESTION PICKERS LEAVE THE HOUSE FOCUS RING IN PLACE (the sixteenth chair's
+#      site-defects lane A, 2026-12-06; P2's rule carried to the auth Select). The inline `outline: none` returns;
+#      tests/ui/authSelectFocusContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's note-4 row.
+perl -0pi -e "s/background: swatch\.white, color: INK,\n/background: swatch.white, color: INK, outline: 'none',\n/" src/components/auth/authUI.jsx
+check_caught "site-defects-a/the sign-up question pickers leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authSelectFocusContract.test.jsx --no-file-parallelism" "each question picker takes focus with no inline outline of its own"
+
+# 158. PRICING SELLS THE LIVING REALM AS THE CODE RUNS IT (SITE-DEFECTS C, P10, the sixteenth chair, 2026-12-06).
+#      The old server claim is planted back into Pricing; tests/copy/livingWorldClaim.test.js must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 1 red, 2 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/when you come back after a week or a season the time has passed/every month of simulation is a month of our servers doing it/' src/copy/pricingPage.js
+check_caught "site-defects-c/P10 Pricing sells the living realm as the code runs it" src/copy/pricingPage.js "npx vitest run tests/copy/livingWorldClaim.test.js --no-file-parallelism" "Pricing says time has passed when you come back, and names no server"
+
+# 159. LINKS ON TERMS AND PRIVACY ARE THE BODY INK, UNDERLINED (SITE-DEFECTS C, P1, the sixteenth chair, 2026-12-06).
+#      The legal link loses its colour and draws in the browser blue again; tests/design/legalLinkInk.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 4 passed; planted => 2 red, 2 passed, title_matches=1;
+#      restored byte-identically => 4 passed.
+perl -0pi -e 's/<a href=\{href\} style=\{\{ color: BODY, /<a href={href} style={{ /' src/components/legal/LegalPage.jsx
+check_caught "site-defects-c/P1 links on Terms and Privacy are the body ink, underlined" src/components/legal/LegalPage.jsx "npx vitest run tests/design/legalLinkInk.test.jsx --no-file-parallelism" "Terms: every link draws in the body ink with an underline"
+
+# 160. THE GALLERY SEARCH BOX COMES FIRST IN THE KEYBOARD ORDER (SITE-DEFECTS C, P11, the sixteenth chair, 2026-12-06).
+#      The filter sidebar is written before the search strip again; tests/design/galleryFocusOrder.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 4 passed; planted => 2 red, 2 passed, title_matches=1;
+#      restored byte-identically => 4 passed.
+perl -0pi -e 's/(        <GalleryTopbar\n.*?\/>\n)(        <GallerySidebar\n.*?\/>\n)/$2$1/s' src/components/gallery/GalleryList.jsx
+check_caught "site-defects-c/P11 the Gallery search box comes first in the keyboard order" src/components/gallery/GalleryList.jsx "npx vitest run tests/design/galleryFocusOrder.test.jsx --no-file-parallelism" "the search box is the first stop of the Settlements tab, before any filter"
+
+# 161. A GALLERY FILTER CHIP NAMES A VALUE AS CREATE NAMES IT (SITE-DEFECTS C, P12, the sixteenth chair, 2026-12-06).
+#      The Rolling Hills chip reads Hills again; tests/design/galleryFilterNames.census.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 2 passed; planted => 1 red, 1 passed, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e 's/  hills: \x27Rolling Hills\x27,/  hills: \x27Hills\x27,/' src/components/gallery/galleryUtils.js
+check_caught "site-defects-c/P12 a Gallery filter chip names a value as Create names it" src/components/gallery/galleryUtils.js "npx vitest run tests/design/galleryFilterNames.census.test.jsx --no-file-parallelism" "every Terrain chip reads Create’s word for the same terrain"
+
+# 162. THE COMPENDIUM HUB LAYS TWO COLUMNS ON A PHONE (SITE-DEFECTS C, P18, the sixteenth chair, 2026-12-06).
+#      The phone branch is dropped, so three 100 px columns return at 390; tests/design/compendiumHubPhone.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e 's/gridTemplateColumns: mobile \? \x27repeat\(2, minmax\(0, 1fr\)\)\x27 : /gridTemplateColumns: /' src/components/compendium/CompendiumDashboard.jsx
+check_caught "site-defects-c/P18 the Compendium hub lays two columns on a phone" src/components/compendium/CompendiumDashboard.jsx "npx vitest run tests/design/compendiumHubPhone.test.jsx --no-file-parallelism" "lays the twelve drawers in two columns at phone width"
+
+# 163. A TIER ENTRY LANDS ON ITS OWN ROW (SITE-DEFECTS C, P19, the sixteenth chair, 2026-12-06).
+#      The tier entries anchor to the section head again; tests/design/compendiumTierEntryAnchor.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e 's/anchor: \x60tier-\$\{t\.id\}\x60,/anchor: \x27tiers\x27,/' src/domain/compendium/searchIndex.js
+check_caught "site-defects-c/P19 a tier entry lands on its own row" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierEntryAnchor.test.jsx --no-file-parallelism" "the Village entry is the Village row, not the table"
+
+# 164. THE GALLERY GIVES A POPULATION IN ONE FORM AND COUNTS VOTES IN WORDS (SITE-DEFECTS C, P24, the sixteenth chair,
+#      2026-12-06). The population label falls back to the short 2.4k form; tests/design/galleryCountWords.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 2 red, 1 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/  return \x60\$\{formatCount\(value\)\} pop\.\x60;/  return \x60\${formatNumber(value)} pop\x60;/' src/components/gallery/galleryUtils.js
+check_caught "site-defects-c/P24 the Gallery gives a population in one form and counts votes in words" src/components/gallery/galleryUtils.js "npx vitest run tests/design/galleryCountWords.test.jsx --no-file-parallelism" "a card gives the population in the dossier’s one form"
+
+# 165. A GALLERY HUB READS BACK TO GALLERY WITH NO ARROW SIGN (SITE-DEFECTS C, P34, the sixteenth chair, 2026-12-06).
+#      The hub link back reads its old arrow and wording again; tests/design/galleryHubBackLink.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e 's/\{t\(\x27gallery\.backToList\x27\)\}(\n\s+<\/Button>\n\s+<h1)/← Full gallery$1/' src/components/gallery/GalleryHubPage.jsx
+check_caught "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" src/components/gallery/GalleryHubPage.jsx "npx vitest run tests/design/galleryHubBackLink.test.jsx --no-file-parallelism" "reads \"Back to gallery\", as the dossier does, with no arrow sign"
+
+# 166. EACH COMPENDIUM SEARCH BOX SAYS WHAT IT SEARCHES (SITE-DEFECTS C, P35, the sixteenth chair, 2026-12-06).
+#      The section page box reads Search... again; tests/design/compendiumSearchWords.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 2 passed; planted => 1 red, 1 passed, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e 's/searchBar\(\x27Search this section\x27, \x27Search this section\x27\)/searchBar(\x27Search catalog\x27, \x27Search...\x27)/' src/components/CompendiumPanel.jsx
+check_caught "site-defects-c/P35 each Compendium search box says what it searches" src/components/CompendiumPanel.jsx "npx vitest run tests/design/compendiumSearchWords.test.jsx --no-file-parallelism" "a section page’s box reads \"Search this section\", its name and its words alike"
+
+# 167. ONE NAME FOR ONE COVENANT (SITE-DEFECTS C, P36, the sixteenth chair, 2026-12-06).
+#      The Hall heads its clauses The covenant again; tests/design/covenantNames.census.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 1 red, 2 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/        The Founders’ Covenant\n      <\/h2>/        The covenant\n      <\/h2>/' src/components/founders/HallCovenant.jsx
+check_caught "site-defects-c/P36 one name for one covenant" src/components/founders/HallCovenant.jsx "npx vitest run tests/design/covenantNames.census.test.jsx --no-file-parallelism" "the Hall’s clauses are \"The Founders’ Covenant\""
+
+# 168. THE COMPENDIUM SAYS THORPE (SITE-DEFECTS C, P38, the sixteenth chair, 2026-12-06).
+#      The tier entry prints the artifact label again; tests/design/compendiumTierWord.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 1 red, 2 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/term: TIER_WORD\[t\.id\] \|\| t\.label, category: \x27Tier\x27/term: t.label, category: \x27Tier\x27/' src/domain/compendium/searchIndex.js
+check_caught "site-defects-c/P38 the Compendium says Thorpe" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierWord.test.jsx --no-file-parallelism" "the tier entry reads \"Thorpe\" at its unchanged address"
+
+# 169. THE SITE GRAMMAR'S SHEET BREAKS NONE OF ITS LAWS (SITE-GROUND 4, unit 3, the seventeenth chair, 2026-12-08).
+#      A rounded corner is planted on the grammar's sheet; tests/design/siteGrammarSheet.test.js must red.
+#      Measured in this checkout (2026-12-08): clean => 14 passed; planted => 2 red, 12 passed, title_matches=1;
+#      restored byte-identically => 14 passed.
+perl -0pi -e 's/\z/\n.sg .sg-sheet { border-radius: 4px; }\n/' src/styles/siteGrammar.css
+check_caught "site-ground/S4 the site grammar's sheet breaks none of its laws" src/styles/siteGrammar.css "npx vitest run tests/design/siteGrammarSheet.test.js --no-file-parallelism" "breaks none of the sheet's laws"
+# 169. EVERY SECTION OF ABOUT STANDS UNDER THE GRAMMAR'S RULE (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08).
+#      The rule before each band is dropped; tests/design/aboutGrammar.test.jsx must red (arm (c)).
+#      Measured in this checkout (2026-12-08): clean => 5 passed; planted => 1 red, 4 passed;
+#      restored byte-identically (sha256) => 5 passed.
+perl -0pi -e 's/\{!first && <hr className="sg-rule" \/>\}//' src/components/howto/AboutManifesto.jsx
+check_caught "site-page-about every section of About stands under the grammar rule" src/components/howto/AboutManifesto.jsx "npx vitest run tests/design/aboutGrammar.test.jsx --no-file-parallelism" "the two drawings stand as plates"
+
+# 170. EACH STATE OF THE ROADMAP STANDS UNDER THE GRAMMAR'S RULE (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08).
+#      The rule before each state's section is dropped; tests/design/roadmapGrammar.test.jsx must red (arm (c)).
+#      Measured in this checkout (2026-12-08): clean => 4 passed; planted => 1 red, 3 passed;
+#      restored byte-identically (sha256) => 4 passed.
+perl -0pi -e 's/            <hr className="sg-rule" \/>\n            <section/            <section/' src/components/howto/RoadmapPage.jsx
+check_caught "site-page-about each state of the Roadmap stands under the grammar rule" src/components/howto/RoadmapPage.jsx "npx vitest run tests/design/roadmapGrammar.test.jsx --no-file-parallelism" "each state is a section under the rule"
+# 169. WORDS-BUILD C'S RULED ROWS STAND IN THE SOURCE (WORDS-BUILD C3, the seventeenth chair, 2026-12-08).
+#      RULED-7 S6: the reactivation refusal drops its "Try again." and reads its old line again;
+#      tests/copy/wordsBuildC.pins.test.js must red on that row.
+#      Measured in this checkout (WORDS-BUILD C3, 2026-12-08): clean => 169 passed; planted => 1 red, 168 passed,
+#      title_matches=1; restored byte-identically => 169 passed.
+perl -0pi -e "s/    reactivateFail:      'That settlement could not be reactivated\. Try again\.',/    reactivateFail:      'That settlement could not be reactivated.',/" src/copy/en.js
+check_caught "words-build-c/RULED-7 S6 the reactivation refusal says Try again" src/copy/en.js "npx vitest run tests/copy/wordsBuildC.pins.test.js --no-file-parallelism" "RULED-7 S6: src/copy/en.js"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
