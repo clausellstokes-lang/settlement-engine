@@ -1,0 +1,66 @@
+SITE-PAGE CREATE P: the start file (a builder of the eighteenth chair; written 15:20 UTC on 2026-12-11)
+
+You are SITE-PAGE CREATE P, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE CREATE O on `lane/site-page-create-2026-12-08`
+(the expected tip is in your seating message; read it by name before anything and STOP if it differs). You are the
+lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record whole: it binds
+you.
+
+WHERE THE LANE STANDS. The owner's own order of 2026-12-09, one search for "Institutions, services and trade" on
+Create: its commits 1, 2a, 2b, 3 and 4 are built and pushed. Commit 4 (a group that holds a match stands open) is
+green, but its own case is over the chair's line: from rest, the first letter typed waits about 195 ms where today it
+waits about 52. RULED in the chair's entry E-16, point 3: EVERY KEY'S ECHO COMES FIRST AND UNDER THE LINE.
+
+WHAT YOU READ. (1) On the chair's record, `CHAIR-HANDOFF-EIGHTEENTH.md`: E-12 points 2 and 3 (the clock and the build
+the line is read on) and E-16 point 3 whole. (2) On your lane,
+`docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md`: the section "## SITE-PAGE CREATE O" whole (what commit
+4 built, the measure's method, the ruling as received, and the RESUME PLAN, whose steps 0 and 1 are your method for
+unit 1 and whose step 2 is unit 2); and for unit 3 the two older plans it points to, "### RESUME PLAN" of "SITE-PAGE
+CREATE I" (point 1) and of "SITE-PAGE CREATE J" (point 2). (3) Each product file whole before you change it, and every
+test that reads it (a search).
+
+YOUR UNITS, in this order, each a commit and a push.
+
+UNIT 1, THE ECHO COMMIT. The guarantee is E-16 point 3, (a) to (c), word for word. MEASURE FIRST, by the method in
+STATE: K1 (from rest, the letter "a"), K2 ("a", then "b" 80 ms later: each key's echo) and K3 (the two panels opened
+by hand, then "a"), ten runs after a warm-up, medians, on today's tree (48b27d2ed2), on commit 4 (705d933aa) and then
+on your tip; recorded and not judged, from the last key to the groups standing open. Then the cheapest of the
+product's own means that passes (a), tried in the plan's order. THE ARM, red first at commit 4, in the browser: the
+key's paint stands before the groups open, and a stale text opens nothing; a plant that makes the opening synchronous
+reds it; the sha equal after. The six describes of commit 4 in `tests/components/sectionSearch.test.jsx` stay green
+and unedited; both request walks run again at your tip; the census expectation is not edited. Any echo over 100 ms at
+your tip is a STOP with the table. If only waiting for the field to rest passes, the wait is no more than 200 ms and
+your message names it and its length: a visitor sees it.
+
+UNIT 2, THE PICTURE, pushed ALONE, its sha to the chair at once (the plan's step 2): at 1440, one text that matches in
+two folds, the matching groups open, today's tree beside built; LOOKED AT by you first; a README in a person's words
+saying which tree each pane is of. No other picture.
+
+UNIT 3, THE TWO PANELS' INSIDES, a panel a commit, red first: (e2) Available Services, then (e3) Institutions, as the
+two older plans say, WITH THIS ADDED: the search's commits have changed both files since those plans were written, so
+each is read whole as it stands and the plans' line counts are history. Every word kept; a state told by more than
+colour; no new `aria-pressed`; the group heads, the bulk buttons and what commit 4 and unit 1 built behave exactly as
+before (their arms green and unedited). FOR (e3), MEASURE FIRST: its size as one table to the chair (lines, colour
+literals, the classes it would take, the tests that read it) before it is built; if it will not fit whole in what
+remains of your context, close before it.
+
+UNIT 4, only if your context carries it whole: section (f), as "SITE-PAGE CREATE I"'s plan, point 2, says.
+
+WHAT STANDS THROUGHOUT. The request each choice sends is equal, free and paid; nothing is stored and no storage key is
+added; on a phone nothing changes; a census row is re-made only by the census's own tool and shown old beside new; no
+golden, snapshot, stored picture or stored figure is re-taken. NOT YOURS: the paper and the page's frame (the ground's
+lane); another lane's row; the reds that stand at your base in the join's files (the prose-numerics test for
+`AccountAutoReloadPanel.jsx` and the lighting walker): say they stand, cure none.
+
+STATE current at every push, in a new section "## SITE-PAGE CREATE P" whose first line says `git rev-parse HEAD` at
+seating: each unit with its measure, its arm (red at its base or under its plant, green at its tip), its plant, its
+gates by name, the reader's table, and FOR THE OWNER a line a person can read for each thing a visitor sees change,
+old beside new. CLOSE: `SITE-PAGE CREATE P BUILT <sha>` (saying which units) or `SITE-PAGE CREATE STOP (P, <where>)`
+with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 240,000 by your own estimate; a unit is not started that cannot be pushed whole. End each message
+to the chair with one line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table:
+unit 1's sha with the measure's table and the means that passed; the picture's sha at once; (e2)'s sha; (e3)'s
+measure, then its sha; the close. A STOP at once. Before each new unit and before your close, fetch the chair's record
+and read the chair's entries newer than your seating that name your seat (COMMON point 12).

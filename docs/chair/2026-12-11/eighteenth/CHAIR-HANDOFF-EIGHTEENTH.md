@@ -779,3 +779,55 @@ The pick-up file beside this one is kept current; this file is the record of rul
     lanes as the next slot frees and a third when a site lane reaches a natural pause; the site's owed lanes share the
     rest in T-68's order. What would change this: the houses' first measure pricing a twin far below the reader's
     reading, or the owner's word on the look.
+- **E-18 TWO SEATS CLOSE BUILT AND TWO ARE SEATED: SITE-PAGE CREATE P FOR THE ECHO, AND LOOK HOUSES 1 ON A BRANCH OF
+  ITS OWN; A TAB'S SWITCH IS HELD FOR THE OWNER'S WORD AND ITS TWIN IS NOT; THE BUILDERS' CONTEXT LINE IS SET BY
+  MEASURE (written 15:23 UTC on 2026-12-11).**
+  - 1. THE RECORD'S SEVENTEENTH PUSH landed at 15:18:27 UTC on 2026-12-11 (45b6ff09f6 to fc85fc70fc, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-17, and LOOK HOUSES 1's start file is
+    on the remote.
+  - 2. SITE-PAGE CREATE O CLOSED, `SITE-PAGE CREATE O BUILT 705d933aa` (commit 4; the echo commit of E-16 and the
+    picture not started; its word read at 15:18 UTC; the lane's tip read by name, 3b0cf4af8e; the session read idle
+    with nothing unpushed at 15:19 UTC). Its STATE carries E-16 point 3 whole and a resume plan a successor can start
+    from alone: the measure's method with the second key; where the cost is (a fold the text opens mounts its panel,
+    and the open groups are drawn on that key); the cheapest means to try first (the filter stays on the text at once,
+    the decision to open follows the framework's own deferred value, and a group is open by the text only while the
+    two are equal, so a stale text opens nothing); the other means in the ruling's order; and why the arm belongs in a
+    browser. It ran the one browser case that reads these panels at its tip, green, found by a search for their
+    selectors.
+  - 3. SITE-PAGE CREATE P SEATED, session_01FE9mEw9zregT4DBhE1JXpC, at 15:20:57 UTC on
+    `lane/site-page-create-2026-12-08` from 3b0cf4af8e (`prompts/START-SITE-PAGE-CREATE-P.txt`; its text went whole in
+    the seating message). Its units in order: the echo commit (E-16 point 3; measured on today's tree, on commit 4 and
+    on its tip); the picture, pushed alone; the two panels' insides, Available Services then Institutions, a panel a
+    commit, Institutions measured first; section (f) only if its context carries it whole.
+  - 4. LOOK MERGE 2 CLOSED, `LOOK MERGE 2 BUILT` (b4dec30a8a, then one commit more for the head comment of KIND 4,
+    ae084c194c: the lane's tip read by name; the session read idle with nothing unpushed at 15:21 UTC). Unit 5 is
+    built whole: the cure, the three pages minted again, the pictures (f0aa79131c). NOT RUN: the switch's measure; its
+    STATE gives the five steps.
+  - 5. ITS PICTURES, LOOKED AT BY THE CHAIR, each whole, AND SENT TO THE OWNER at about 15:22 UTC: the newest family's
+    players' page before beside after at 1440 and at 390 (the pair of the earlier family is on the lane and was not
+    sent). With them, old beside new, the three lines of E-17 point 4; that they are the figures lane's words and not
+    the look's; which tree (sample pages on the look's lane, no live tab in the new look); and A CORRECTION OF THE
+    CHAIR'S OWN: the note sent to him at about 14:31 UTC gave the flow card's line as the look's without saying that a
+    players' page reads it with the longer tail. THE CHAIR'S VIEW, FOR HIS VETO, NOTHING BUILT ON IT: the head is
+    right but heavy and takes two lines on a phone; "Income sources" could stay the head and the words about the
+    shares stand once in the small line over the column of figures, where the sign for a hundredth stands now. If he
+    wants the words impossible to miss, it stays.
+  - 6. RULED, FOR EVERY FAMILY OF THE LOOK: A TAB'S SWITCH IS HELD FOR THE OWNER'S WORD; ITS TWIN IS NOT. The
+    fifteenth chair's ruling stands (the routed import is the switch, on the owner's word; the lane's HANDOFF.md), and
+    so does E-5 point 6 (not before he answers the accents). What is built meanwhile is everything short of the
+    switch: the twin, unrouted, its guards, its pages for both audiences, and the switch's MEASURE (what it would
+    move, nothing moved), so that when he speaks a switch is one seat's commit. E-11 POINT 7 IS MADE EXACT: "nothing
+    is built on the rating's measure" means that no twin forks on a form and no default is changed; a twin that reads
+    the form from the one place (`DEVICE_CHOICES`) is built on none of the three, and his answer flips it in one edit.
+  - 7. LOOK HOUSES 1 SEATED, session_01FE9mEuazxEmWKBYEKRjcE4, at 15:21:52 UTC, the one writer of the NEW branch
+    `lane/dossier-look-houses-2026-12-11`, cut from the look's lane at ae084c194c (`prompts/START-LOOK-HOUSES-1.txt`;
+    its text went whole in the seating message). Its unit: Institutions' twin on Economics' pattern, the measure first
+    as one table. It never pushes the look's own lane.
+  - 8. THE BUILDERS' CONTEXT LINE, BY MEASURE. Three seats that closed at a line of 160,000 by their own estimate
+    stood, by the harness's own count at their close, at about twice their estimate, and still far inside their
+    windows. FROM NOW a builder's line is 240,000 by its own estimate; each of its messages ends with that estimate;
+    the chair reads the harness's figure at each close and sets the next line from the pair.
+  - 9. FOUR LANES ARE ACTIVE: SITE-GROUND 16, SITE-PAGE SIGNIN 14, SITE-PAGE CREATE P, LOOK HOUSES 1. THE LOOK'S OWN
+    LANE HAS NO WRITER (tip ae084c194c). Next on it, when a slot frees: the switch's measure and then Resources' twin,
+    one seat; and, on a branch of its own, a security reader for the players' face of Economics' twin, which the
+    switch waits for as well.

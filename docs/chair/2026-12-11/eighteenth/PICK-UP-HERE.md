@@ -35,6 +35,7 @@ pick-up file says.
 |---|---|---|---|---|
 | SITE-PAGE CREATE N (builder) | `lane/site-page-create-2026-12-08` | 8b28637c92 | `prompts/START-SITE-PAGE-CREATE-N.txt` | `SITE-PAGE CREATE N BUILT <sha>` or `SITE-PAGE CREATE STOP (N, <where>)` |
 | SITE-PAGE CREATE O (builder), successor of N | `lane/site-page-create-2026-12-08` | 4b3ffa8a45 | `prompts/START-SITE-PAGE-CREATE-O.txt` | `SITE-PAGE CREATE O BUILT <sha>` or `SITE-PAGE CREATE STOP (O, <where>)` |
+| SITE-PAGE CREATE P (builder), successor of O | `lane/site-page-create-2026-12-08` | 3b0cf4af8e | `prompts/START-SITE-PAGE-CREATE-P.txt` | `SITE-PAGE CREATE P BUILT <sha>` or `SITE-PAGE CREATE STOP (P, <where>)` |
 | SITE-PAGE SIGNIN 12 (builder) | `lane/site-page-signin-2026-12-08` | 14ce9f7cb0 | `prompts/START-SITE-PAGE-SIGNIN-12.txt` | `SITE-PAGE SIGNIN 12 BUILT <sha>` or `SITE-PAGE SIGNIN 12 STOP <where>` |
 | SITE-PAGE SIGNIN 13 (builder), successor of 12 | `lane/site-page-signin-2026-12-08` | 2967f14767 | `prompts/START-SITE-PAGE-SIGNIN-13.txt` | `SITE-PAGE SIGNIN 13 BUILT <sha>` or `SITE-PAGE SIGNIN 13 STOP <where>` |
 | SITE-PAGE SIGNIN 14 (builder), successor of 13 | `lane/site-page-signin-2026-12-08` | 569cd1fff2 | `prompts/START-SITE-PAGE-SIGNIN-14.txt` | `SITE-PAGE SIGNIN 14 BUILT <sha>` or `SITE-PAGE SIGNIN 14 STOP <where>` |
@@ -45,6 +46,7 @@ pick-up file says.
 | LOOK PICTURES 1 (takes pictures, changes no source) | `lane/dossier-look-check-2026-12-11` | 40760d090d | `prompts/START-LOOK-PICTURES-1.txt` | `LOOK PICTURES 1 TAKEN <sha>` or `LOOK PICTURES 1 STOP <where>` |
 | LOOK MERGE 1 (builder) | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | `prompts/START-LOOK-MERGE-1.txt` | `LOOK MERGE 1 BUILT <sha>` or `LOOK MERGE 1 STOP <unit>` |
 | LOOK MERGE 2 (builder), successor of 1 | `lane/dossier-look-f2-2026-12-05` | 3c5330b5b8 | `prompts/START-LOOK-MERGE-2.txt` | `LOOK MERGE 2 BUILT <sha>` or `LOOK MERGE 2 STOP <where>` |
+| LOOK HOUSES 1 (builder) | `lane/dossier-look-houses-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | ae084c194c | `prompts/START-LOOK-HOUSES-1.txt` | `LOOK HOUSES 1 BUILT <sha>` or `LOOK HOUSES 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -147,6 +149,16 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 - A SECOND LANE FOR THE LOOK IS BRIEFED (E-17 points 8 and 9): LOOK HOUSES 1, Institutions' twin, on
   `lane/dossier-look-houses-2026-12-11`, to be cut from the look's lane at its tip when a slot frees. THE LOOK'S
   FAMILIES ARE BUILT SIDE BY SIDE from now on, two then three of the four lanes.
+- SITE-PAGE CREATE O CLOSED `BUILT 705d933aa` (E-18 point 2), the lane's tip 3b0cf4af8e. SITE-PAGE CREATE P SEATED at
+  15:20:57 UTC on 2026-12-11, session_01FE9mEw9zregT4DBhE1JXpC (E-18 point 3): the echo commit, its picture, the two
+  panels' insides.
+- LOOK MERGE 2 CLOSED `BUILT` (E-18 points 4 and 5), the look's lane at ae084c194c with NO WRITER NOW; its pictures
+  looked at and SENT TO THE OWNER with three changed lines old beside new and the chair's view of the long head. NEXT
+  ON THAT LANE when a slot frees: the switch's measure, then Resources' twin; and a security reader for the players'
+  face of Economics' twin on a branch of its own.
+- A TAB'S SWITCH IS HELD FOR THE OWNER'S WORD; ITS TWIN IS NOT (E-18 point 6). LOOK HOUSES 1 SEATED at 15:21:52 UTC on
+  2026-12-11, session_01FE9mEuazxEmWKBYEKRjcE4, on the new branch `lane/dossier-look-houses-2026-12-11` (E-18 point
+  7). A BUILDER'S CONTEXT LINE IS 240,000 BY ITS OWN ESTIMATE from now on (E-18 point 8).
 
 ## The owed work, carried line by line from T-68 point 5
 
