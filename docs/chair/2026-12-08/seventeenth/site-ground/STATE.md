@@ -2298,3 +2298,27 @@ UNIT FILES by name (`siteGrammarSheet`, `washWrapper`, `washOutlines`): 3 files 
 NOTE, NOT BUILT (an optional follow-up): a layer that a page mounts as a second child of <main> while it is shown would
 now take the page out of the centring for as long as it stands; no page does so today (mainChildren: one child on
 every washed page).
+Step 2 PUSHED: 782a93bf8a95591c2c21ddb6d8f52ff6b2485191 (the hook's three gates passed; the remote tip read by name equal).
+
+### STEP 3: RULING 3 B, THE FIRST READ: THE CLAIM IS RED. STOP 3 (nothing built on it)
+THE READ: the case at `e2e/pinned-footer.spec.js` :1042 ("the paper ends with its content: a short page keeps a long
+page's room and the reading relation"), copied whole into a scratch spec in the scratch tree with ONE line changed: its
+presence check (`> 100`) printed instead of asserted; its claim (`toMatchObject({ room: 80, slack: 114 })` on /terms
+made short) asserted as written. The lane's spec is not touched. /terms at 1440x900, chromium, the spec's own helpers
+(`paperRoom`, `makeShort`):
+| tree | /terms whole: room, slack | /terms made short: room, slack | presence (needs > 100) | the claim |
+| --- | --- | --- | --- | --- |
+| 4196, the tip (782a93bf8, step 2 built) | 80, 114 | 29, 114 | 34 | RED: room 29, not 80 |
+| 4194, the base (80a376809) | 80, 114 | 29, 114 | 34 | RED, the same |
+`room` is the paper's opaque foot (the box foot less the foot's dissolve, db 191 px) less the last line's foot.
+WHAT A SECOND SCRATCH READ ADDS (the same page, the same tree 4196, box measure, top of the page): the paper's opaque
+head above the first line (the box top plus dt 121 px, to the first line) is 48 on the long page and 48 on the short; the
+opaque foot under the last line is 80 on the long page and 29 on the short. So on a short page 2c keeps the head's room
+and takes 51 px off the foot's: the mirror sets the foot by the dissolve's middle lines (dt / 2 and db / 2 inside the
+box), and the two dissolves are not of one depth (121 and 191 on /terms), so what stays opaque under the last line is
+not the long page's 80. Whether the paper AS SEEN is even about the lines on this made-short page (2c's own guarantee,
+read by paperPairs on the real short pages) was not read: /terms has no pair and is not a page that stands short.
+Ruling 3 B: "If the claim itself is red, STOP with the figures: that is a fault of 2c and comes before anything else."
+STOPPED HERE. Step 4 (the band's cure) is NOT started: the chair's word on the claim comes first.
+THE SWEEP TOOL for step 4 is written in scratch (`u1/sweep.mjs`: paperPairs' `measure` per height plus the document's
+height); not run.
