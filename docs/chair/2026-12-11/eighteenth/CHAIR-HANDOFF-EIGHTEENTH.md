@@ -883,3 +883,28 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 7. FOUR LANES ARE ACTIVE, as at E-18 point 9: SITE-GROUND 16 (its lane's tip still 51ad87fd32 at 15:30 UTC:
     building, no push yet), SITE-PAGE SIGNIN 14, SITE-PAGE CREATE P, LOOK HOUSES 1 (its branch not on the remote at
     15:30 UTC: no push yet).
+- **E-20 THE SECURITY READER'S START FILE FOR THE PLAYERS' FACE OF THE LOOK'S PATTERN IS ON THE RECORD; RULED, THAT
+  READER IS SEATED BEFORE THE THIRD LOOK BUILDER (written 15:38 UTC on 2026-12-11).**
+  - 1. THE RECORD'S NINETEENTH PUSH landed at 15:37:41 UTC on 2026-12-11 (8dcba2dee8 to cfd32155e8, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-19, and LOOK LEDGER 1's start file is
+    on the remote.
+  - 2. `prompts/START-LOOK-FACE-CHECK-1.txt`: LOOK FACE CHECK 1, a READER, on a NEW branch of its own,
+    `lane/dossier-look-face-check-2026-12-11`, to be cut from the look's lane at its tip read by name. WHY: one
+    condition of any tab's switch, on the record since the sixteenth chair, is that the players' face of a switched
+    tab is read by a security reader before it is live; Economics' twin is the only twin built and it is the pattern
+    the other families are built on. SEVEN GUARANTEES, each a row of its verdict (holds, does not hold, or not
+    proven): the words and the markup of the twin's page against the live tab's in every state; the states themselves,
+    each face and each kind of reveal, with the props passed and whether a guard runs it; the audience decided as the
+    live tab decides it; the reads; the figures, as equality with the live players' page and no more (what the live
+    page's own figures give away is another lane's, held by pointer, and is kept out of this reading); what the
+    repository holds as minted pages and stored records; and whether the lane's guards would go red if each guarantee
+    broke. It also writes THE PATTERN'S CONDITIONS, at most ten lines, for the builders of the other families, and
+    judges the chair's rulings it meets. It pushes one file of verdicts that says what holds and never how a withheld
+    thing could be seen; the particulars of a finding go to the chair by message only.
+  - 3. RULED: WHEN THE NEXT SLOT FREES THE READER IS SEATED FIRST, AND LOOK LEDGER 1 AT THE SLOT AFTER. The reason:
+    Institutions' twin is being built on the pattern now and Resources' would be next; a fault in the pattern's
+    players' face is copied into every twin built before it is read, and a reader is one sitting. The order of E-18
+    point 9 is changed by this and by nothing else; the rule of four lanes holds.
+  - 4. FOUR LANES ARE ACTIVE at 15:38 UTC, all four sessions read working; no lane's tip has moved since E-19 (the
+    ground 51ad87fd32, sign-in 23daff479e, Create 3b0cf4af8e, the look's own lane ae084c194c with no writer; the
+    houses' branch not yet on the remote).

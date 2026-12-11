@@ -165,6 +165,10 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   arm that fails one run in five is still owed. A THIRD LOOK SEAT IS BRIEFED (E-19 point 6): LOOK LEDGER 1,
   `prompts/START-LOOK-LEDGER-1.txt`, on the look's own lane, the switch's price as a measure and then Resources' twin,
   to be seated when a slot frees from the lane's tip read by name.
+- A SECURITY READER FOR THE PLAYERS' FACE OF THE LOOK'S PATTERN IS BRIEFED (E-20): LOOK FACE CHECK 1,
+  `prompts/START-LOOK-FACE-CHECK-1.txt`, on a new branch `lane/dossier-look-face-check-2026-12-11` to be cut from the
+  look's lane. RULED: it is seated at the next free slot, BEFORE LOOK LEDGER 1, because the pattern is being copied
+  into the other families now.
 
 ## The owed work, carried line by line from T-68 point 5
 
