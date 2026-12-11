@@ -22,6 +22,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { t } from '../copy/index.js';
+import { SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
 import {
   anonAtCap, anonFullRemaining, anonRerollRemaining,
 } from '../lib/anonGenCounter.js';
@@ -138,6 +139,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
   const setWizardMode = useStore(s => s.setWizardMode);
   const authTier = useStore(s => s.auth.tier);
   const displayName = useStore(s => s.auth.displayName);
+  // The cap's "Create free account" asks the pop-up for create account (E-32 point 3), at the button.
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // P115 / X-9 — the WelcomeBackCard "Open" CTA selects a saved
   // settlement; SettlementsPanel reads selectedSettlementId on mount and
   // opens the matching save in detail view.
@@ -462,7 +465,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
                 type="button"
                 variant="primary"
                 size="lg"
-                onClick={() => onSignIn?.()}
+                onClick={() => setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register)}
                 style={{ marginTop: SP.md }}
               >
                 Create free account →

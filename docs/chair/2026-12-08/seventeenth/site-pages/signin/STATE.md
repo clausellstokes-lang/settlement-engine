@@ -2386,3 +2386,65 @@ table on a scratch worktree of the commit (`proofPages.mjs build --tree <worktre
 OWN REDS as SIGNIN 14 listed, with the citation walker's ARM 2 at 78 rows until point 5.
 
 SITE-PAGE SIGNIN 15 STOP <E-32 point 3, before it>: P7 to P9 BUILT (the three roads open the pop-up where the reader is, the Guide's in create account; the openers measured; two pictures; P8 and P9 measured, nothing changed) and E-32 point 2 BUILT (a signed-in person sets no flag; the Guide's rung travels for them); E-32 points 3 and 5 not started, at the seat's context line, with the RESUME PLAN above.
+
+## SITE-PAGE SIGNIN 16
+
+`git rev-parse HEAD` at seating: **`d237a014412cb1e007eb726b31f4946ef3e9a994`** (the expected tip, equal to the remote's, read
+by name after the fast-forward). Seat: SITE-PAGE SIGNIN 16, a builder of the eighteenth chair, this lane's one writer,
+seated at about 18:30 UTC on 2026-12-11. Work: the start file `docs/chair/2026-12-11/eighteenth/prompts/START-SITE-PAGE-SIGNIN-16.txt`
+(on `lane/chair-2026-11-08`): unit 1, E-32 point 3 (two commits); unit 2, E-32 point 5; unit 3, two pictures. The reset
+mail's hand-on (P9) is NOT built: the owner has not answered. Setup run by this seat: `npm ci`; `git fetch --unshallow`;
+the browser arms through a scratch config of its own (the configured server on :5174 alone, the container's browser at
+`/opt/pw-browsers/chromium`, traces off; never committed); the field table on the configured build of the commit's tree
+(`proofPages.mjs build --tree . --work <dir>`, then `fieldTable.mjs --dist <dir>/configured`).
+
+### UNIT 1's MEASURE: HOW EACH BUTTON CAN ASK FOR THE FORM FROM ITS OWN FILE
+
+- Each button has ONE caller chain, ending in the store's opener with no form: "Create free account →"
+  (`src/components/HomeHero.jsx`) is mounted by `WizardEmptyState` only, which `GenerateWizard` mounts only, which
+  `AppViews.jsx:163` mounts with `onSignIn={() => setAuthModalOpen(true)}`; "Save this {tier}. Free account →"
+  (`src/components/generate/SaveToLibraryButton.jsx`) is mounted by `GenerateWizard.jsx:598` only, with the same prop.
+  That prop also feeds rows 3, 5 and 6, and takes no argument, so the form cannot travel through it.
+- Both files already select from the store (`useStore`); the store's opener takes the form as its second argument
+  (G14). So each button reaches the form from its own file: no line of the shared prop, the wizard's file or the empty
+  state's file.
+- HomeHero: the button's own `onClick` calls the store's opener with create account in place of `onSignIn`. Every test
+  of HomeHero hands it a no-op `onSignIn` and none presses this button, so nothing else is owed.
+- SaveToLibraryButton: an existing test (`tests/components/saveToLibraryMintV2.test.jsx`, "arms the save intent before
+  opening auth") pins that `onSignIn` is called once, after the save intent is armed. Its call is KEPT, and the store's
+  opener is asked for create account right after it (the prop's opening sets the flag with no form; the second call
+  sets the form). No existing test's text was edited.
+- Who meets them: a person with no account only. Row 4 shows at the anonymous cap; row 7 shows when `canSave()` is
+  false, which for a signed-in person is never (a free account's tier allows saves; `authSlice.js` `canSave`). For a
+  signed-in person both openings set nothing in any case (E-32 point 2 (i)).
+- How the arms reach them with no account and no hosted service: the cap is the browser's own counter
+  (`sf.anon.gens`), seeded from fixed data before the page loads; the generation runs in the browser (the configured
+  server, the sign-in service answered from fixed data as the lane's other arms do). Row 3 (the wizard's refusal) shows
+  only in the wizard's configuration, which no visible control opens to a person with no account (the mode picker is a
+  member's): its arm sets the mode through the development build's own handle on the store (`window.__store`, set in
+  `src/main.jsx` for development only), then presses "Forge a draft" at the cap.
+
+### E-32 POINT 3, FIRST COMMIT: THE TWO LIVE OPENERS ON CREATE OPEN CREATE ACCOUNT (this commit)
+
+THE CHANGE. `src/components/HomeHero.jsx`: one import (`SIGNIN_ADDRESS_MODE`), the store's opener selected (a comment and
+one line), and the cap button's `onClick` from `() => onSignIn?.()` to `() => setAuthModalOpen?.(true,
+SIGNIN_ADDRESS_MODE.register)`. `src/components/generate/SaveToLibraryButton.jsx`: one import, the opener selected (a
+comment and one line), and one line after `onSignIn()`: `setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register);`. The
+`?.` keeps the many unit tests that mock the store with no opener as they are. No word on any button changed.
+| arm (`e2e/signin-one-container.spec.js`, describe `SIGNIN 16 E-32 point 3`) | base `d237a0144` | built | plant `cap` (the cap button's `onSignIn?.()` restored) | plant `save` (the added line removed) |
+|---|---|---|---|---|
+| "Create free account →" at the cap, at 1440 x 900: the pop-up over Create in create account ("Create your account", two password fields, "Create account"), the address /create, no landing under it; after a close (Escape) the header's "Sign In" opens sign in | RED (received "Welcome back") | green | RED (the same) | green |
+| "Save this ... Free account →" after a generation, at 390 x 844: the same, over Create | RED (received "Welcome back") | green | green | RED (the same) |
+| held: at the cap, each tier card's "Sign in (free)" (rows 5) and the footnote's "Sign in" (row 6) open sign in | green | green | green | green |
+| held: the wizard's refusal at the cap carries "Sign in" (row 3), and it opens sign in | green | green | green | green |
+Both plants restored, sha256 equal before and after.
+GATES BY NAME: the four arms; every test file that names `HomeHero`, `SaveToLibraryButton`, `SIGNIN_ADDRESS_MODE` or
+`setAuthModalOpen` (52 files): 450 passed, 1 failed, `phoneChromeFloor.census` "each surface matches its registry row",
+its 26 rows EQUAL line for line to the same census's on a scratch worktree of the base (the base's own red, named by
+every seat before); the readers ratchet (`check-observed-shape-readers.mjs`) EQUAL on the base and here (the base's own
+red); `npx eslint` of the three files: clean.
+THE COMPARISON OF RECORD on this commit's configured build: (b) `--compare signin14/fieldTable-p6.json
+signin16/fieldTable-u1a.json`: **EQUAL (2249 lines)**, one lap in both; (a) `fieldTableRows.mjs` against
+`part0/fieldTable-base-1440-presses.json` (the base file: it reproduces `signin15/fieldTable-rows-e32.txt` exactly from
+SIGNIN 15's own table), `signin16/fieldTable-rows-u1a.txt`: the same rows as `signin15/fieldTable-rows-e32.txt`, line for
+line (the ruled three DIFFER, and `signinWays` as recorded under SIGNIN 15 G2).

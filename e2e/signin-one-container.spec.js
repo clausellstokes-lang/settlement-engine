@@ -664,3 +664,99 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
     expect(stored, 'the form asked for is in no stored value').not.toMatch(/authModal|signup/);
   });
 });
+
+// ── SIGNIN 16, E-32 POINT 3 (ruled): A BUTTON WHOSE WORDS PROMISE A NEW ACCOUNT OPENS CREATE ACCOUNT. The two live
+// openers on Create, pressed by a person with no account, open the pop-up over Create in CREATE ACCOUNT, the address
+// unchanged: "Create free account →" at the day's cap (the cap is read from the browser's own counter, seeded here from
+// fixed data) and "Save this {tier}. Free account →" after a generation (the generation runs in the browser; no account,
+// no hosted service). With them, green at the base and at the tip: the openers on the same prop that say "Sign in" (the
+// wizard's refusal, each tier card's "Sign in (free)", the footnote's "Sign in") still open sign in, and after a close the
+// header's "Sign In" opens sign in (the form asked for does not stick). Plants (source, restored by sha256): `cap` (the
+// cap button's call restored) reds the first; `save` (the save button's added call removed) reds the second.
+const CREATE_PAGE = '/create';
+async function seedCap(page) {
+  await page.addInitScript(() => {
+    const n = new Date();
+    const date = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    try { localStorage.setItem('sf.anon.gens', JSON.stringify({ date, full: 99, reroll: 99 })); } catch { /* none */ }
+  });
+}
+async function atCap(page) {
+  await wireSession(page); await seedCap(page);
+  await page.goto(CREATE_PAGE);
+  const hero = page.getByLabel('Anonymous settlement generator');
+  await expect(hero.getByRole('button', { name: 'Create free account →', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
+  return hero;
+}
+async function afterGeneration(page) {
+  await wireSession(page);
+  await page.goto(CREATE_PAGE);
+  const hero = page.getByLabel('Anonymous settlement generator');
+  await hero.locator('[data-settlement-size="town"]').click();
+  await hero.getByRole('button', { name: /^Forge|^Begin|town/i }).last().click();
+  const save = page.getByRole('button', { name: /^Save this .+\. Free account →$/ });
+  await expect(save, 'the save door after a generation').toBeVisible({ timeout: 45000 });
+  return save;
+}
+async function inForm(page, a) {
+  const d = page.getByRole('dialog');
+  await expect(d, 'the pop-up opens').toBeVisible();
+  expect(pathOf(page), 'the address stays Create\'s').toBe(CREATE_PAGE);
+  await expect(d.locator('#auth-modal-title')).toHaveText(a.heading);
+  await a.form(d);
+  await expect(page.locator('main #sf-hero-title'), 'the landing is not under it').toHaveCount(0);
+  return d;
+}
+async function headerSignInAfterClose(page) {
+  const d = page.getByRole('dialog');
+  await page.keyboard.press('Escape');
+  await expect(d).toHaveCount(0);
+  await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
+  await inForm(page, SIGN_IN);
+}
+
+test.describe('SIGNIN 16 E-32 point 3: a button whose words promise a new account opens create account', () => {
+  test('"Create free account →" at the cap, at 1440: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const hero = await atCap(page);
+    await hero.getByRole('button', { name: 'Create free account →', exact: true }).click();
+    await inForm(page, CREATE);
+    await headerSignInAfterClose(page);
+  });
+
+  test('"Save this ... Free account →" after a generation, at 390: the pop-up over Create in create account; after a close the header opens sign in', async ({ page }) => {
+    test.setTimeout(120000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const save = await afterGeneration(page);
+    await save.click();
+    await inForm(page, CREATE);
+    await headerSignInAfterClose(page);
+  });
+
+  test('held: at the cap, each tier card\'s "Sign in (free)" and the footnote\'s "Sign in" open sign in', async ({ page }) => {
+    const hero = await atCap(page);
+    const teaser = hero.getByRole('button', { name: 'Sign in (free)', exact: true });
+    const n = await teaser.count();
+    expect(n, 'a "Sign in (free)" per tier card').toBeGreaterThan(0);
+    for (let i = 0; i < n; i += 1) {
+      await teaser.nth(i).click();
+      await inForm(page, SIGN_IN);
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+    }
+    await hero.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await inForm(page, SIGN_IN);
+  });
+
+  test('held: the wizard\'s refusal at the cap carries "Sign in", and it opens sign in', async ({ page }) => {
+    // No visible control puts a person with no account in the wizard's configuration (the mode picker is a member's);
+    // the development build's own handle on the store sets the mode, as a reader of that view would find it.
+    await atCap(page);
+    await page.evaluate(() => window.__store.getState().setWizardMode('basic'));
+    await page.getByRole('button', { name: 'Forge a draft', exact: true }).click();
+    const action = page.locator('main').getByRole('button', { name: 'Sign in', exact: true });
+    await expect(action, 'the refusal\'s action').toBeVisible({ timeout: 15000 });
+    await action.last().click();
+    await inForm(page, SIGN_IN);
+  });
+});
