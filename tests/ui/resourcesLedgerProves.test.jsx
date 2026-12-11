@@ -4,12 +4,12 @@
  * resourcesLedgerProves.test.jsx: THE PROVING RESOURCES TAB AGAINST ITS LIVE TWIN (LOOK LEDGER 1, 2026-12-11), on
  * Economics' pattern (tests/ui/economicsLedgerProves.test.jsx). The ledger (src/components/organic/proving/
  * ResourcesLedger.jsx) is built beside the live Resources tab (src/components/new/tabs/ResourcesTab.jsx), unrouted; these
- * guards hold it to the live tab before the owner's switch. Towns: the two fixture towns (look-city, look-thorp) in three
- * states (the owner's page; the players' page stamped at rest; the players' page under a reveal of every house the rest
- * hides, as tests/ui/institutionsRollProves.test.jsx reveals them), the sixty-birth corpus in the first two, and THE
- * HAND-BUILT CASES of the pattern's condition P2 (the chair's E-27 point 4) on both audiences: every kind of entry the
- * live tab treats differently of which the fixture towns and the corpus hold none (measured: no failed card, no moved
- * card, no siege, no custom ground, no Terrain Effects in any of them).
+ * guards hold it to the live tab before the owner's switch. Towns: the two fixture towns (look-city, look-thorp), the
+ * sixty-birth corpus and THE HAND-BUILT CASES of the pattern's condition P2 (the chair's E-27 point 4): every kind of
+ * entry the live tab treats differently of which the fixture towns and the corpus hold none (measured: no failed card, no
+ * moved card, no siege, no custom ground, no Terrain Effects in any of them). EVERY TOWN RUNS EVERY STATE OF THE TABLE
+ * (tests/ui/lookPatternGuard.js :: FACE_STATES, the pattern's condition 4, E-34): the owner's page and each face a person
+ * who is not the owner meets, through the product's own roads and the host's own step.
  *
  * (a) THE WORDS, as economicsLedgerProves counts them (the multiset of the characters other than white space, in text and
  *     in the reader attributes), (a1) visible on first paint and (a2) with every fold open: each EQUAL to the live tab's
@@ -20,25 +20,29 @@
  *     prints (each card, each gap, each export, each chip, one for one), and the twin prints no digit the live tab lacks.
  * (d) THE COUNTER: the ledger's boxes, stripes, stripe colours, pills, bars and sizes of writing at or below the live
  *     tab's record in tests/design/dossierDeviceCeilings.base.json (not edited here), and THE TELLS at zero.
- * (b), the census and mirror rows, is held by the walkers that carry them (STATE names each row).
+ * The pattern's arms, (b) the order, (c) every attribute and (d) the tracked reads, run beside (a) and (c) in the same
+ * render (their comment, at `wordsOf`). The census and mirror rows are held by the walkers that carry them (STATE).
  */
 import React, { act } from 'react';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { beforeAll, describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
+// THE PATTERN'S GUARD (tests/ui/lookPatternGuard.js): its roads read their rows through this stub, never the network.
+vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
-import { projectShareVeil, writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import ResourcesTab from '../../src/components/new/tabs/ResourcesTab.jsx';
 import ResourcesLedger from '../../src/components/organic/proving/ResourcesLedger.jsx';
 import { sentenceCase } from '../../src/design/organic/deviceChoices.js';
+import { pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults, carriedBy, attributeFaults, trackReads, readFaults } from './lookPatternGuard.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
@@ -48,19 +52,11 @@ const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeho
 
 const saved = (s) => withPublicProse(s, composePublicProse(s));
 const playersAtRest = (s) => projectShareVeil(toPublicSafe(saved(s)), writeShareVeil({}, []));
-/** The players' page with every house the rest hides revealed by its card address (galleryVeil's X-21e). */
-function playersRevealed(s) {
-  const pub = toPublicSafe(saved(s));
-  const kept = new Set((playersAtRest(s).institutions || []).map((i) => i?.name));
-  const deltas = (pub.institutions || []).filter((i) => i && !kept.has(i.name)).map((h) => ({ address: `card:institution:${CARD_KINDS.institution.idOf(h)}`, hidden: false }));
-  return projectShareVeil(pub, writeShareVeil({}, deltas));
-}
 const PLAYERS = { publicDossier: true, playerView: true };
 const STATES = {
   owner: { project: (s) => s, props: { publicDossier: false, playerView: false }, voices: 'owner' },
   'players stamped at rest': { project: playersAtRest, props: PLAYERS, voices: 'reader' },
 };
-const FIXTURE_STATES = { ...STATES, 'players under a reveal': { project: playersRevealed, props: PLAYERS, voices: 'reader' } };
 const born = (settType, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} });
 /** A crisis birth, as tests/components/resourcesNoPlentyUnderSiege.test.jsx births its reader's towns. */
 const bornUnder = (settType, stresses, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, selectedStressesRandom: false,
@@ -218,80 +214,127 @@ const ledgerRowsOf = (c) => ({
   digits: (c.textContent.match(/\d+/g) || []).sort().join(','),
 });
 
-/** Both pins, the counts and the reveal for one record in one state. */
-async function wordsOf(rec, { props, voices }) {
+/**
+ * THE PATTERN'S ARMS (E-34; tests/ui/lookPatternGuard.js), beside the characters' comparison and in the same render.
+ * (b) ORDER: every figure the page prints, in the page's order, first paint and every fold open; and each list of rows
+ *     the twin prints in the live tab's order: its ENTRIES (each card, gap and export, as one) and its ROLL ITEMS (each
+ *     strength, ground and commodity), each row known by its words (lower case, letters and digits only, so the PENDING
+ *     list's glyphs, colons and case move no row). No named line: the twin re-orders nothing.
+ * (c) EVERY ATTRIBUTE on a players' page, against the live page for the same town in the same state, less the twin's
+ *     own constants below.
+ * (d) THE TRACKED READS: the twin reads no field of the record that the live tab does not read in the same state.
+ */
+const TWIN_IDS = new Set(['resources-exploitation', 'resources-nearby', 'resources-gaps', 'resources-exports', 'resources-effects']);
+const COLOUR = /^(#[0-9a-f]{3,8}|rgba?\([\d., ]+\))$/i;
+/** The twin's own constants: the kit's and the ledger's class names, its section ids, its roles and its colours by a name. */
+const TWIN_CONSTANT = (name, value) => (name === 'class' && value.split(/\s+/).every((c) => /^(lk|oc|sf)-[a-z0-9_-]+$/.test(c)))
+  || (name === 'id' && TWIN_IDS.has(value)) || (name === 'role' && ['img', 'tooltip'].includes(value))
+  || (name === 'type' && value === 'button') || (name === 'open' && value === '')
+  || (name === 'style' && /^--lk-[a-z-]+:\s*(\S+)$/.test(value) && COLOUR.test(/:\s*(\S+)$/.exec(value)[1]));
+function rowKey(el) {
+  let text = '';
+  const w = el.ownerDocument.createTreeWalker(el, 4);
+  for (let n = w.nextNode(); n; n = w.nextNode()) text += ` ${n.nodeValue}`;
+  return [...new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])].sort().join(' ');
+}
+const liveRowListsOf = (c) => ({
+  entries: [...c.querySelectorAll('div')].filter((el) => el.style.borderLeftWidth === '3px' && !el.querySelector('button[aria-expanded]')).map(rowKey),
+  items: [...c.querySelectorAll('span[style*="padding: 2px 9px"]')].map(rowKey),
+});
+const ledgerRowListsOf = (c) => ({ entries: [...c.querySelectorAll('.lk-entry')].map(rowKey), items: [...c.querySelectorAll('.lk-roll__item')].map(rowKey) });
+
+/** Both pins, the counts and the pattern's arms for one page of the table (lookPatternGuard :: pagesOf). */
+async function wordsOf(p) {
   const out = {};
   for (const [side, El] of [['live', ResourcesTab], ['ledger', ResourcesLedger]]) {
-    const view = await mount(<El settlement={rec} narrativeNote={null} {...props} />, rec, voices);
+    const { record, fields } = trackReads(p.record);
+    const view = await mount(<El settlement={record} narrativeNote={null} {...p.props} />, record, p.voices);
     const visible = chars(view.container, true);
+    const figVisible = figuresOf(view.container, true);
     const factsSeen = side === 'live' ? liveFactsOf(view.container, true) : null;
     await openEverything(view.container);
     out[side] = { visible, all: chars(view.container, false), heads: side === 'live' ? liveHeadsOf(view.container) : null,
       facts: side === 'live' ? { visible: factsSeen, all: liveFactsOf(view.container, false) } : null,
-      rows: side === 'live' ? liveRowsOf(view.container) : ledgerRowsOf(view.container), text: view.container.textContent };
+      rows: side === 'live' ? liveRowsOf(view.container) : ledgerRowsOf(view.container), text: view.container.textContent,
+      figures: { visible: figVisible, all: figuresOf(view.container, false) }, fields,
+      lists: side === 'live' ? liveRowListsOf(view.container) : ledgerRowListsOf(view.container),
+      carried: side === 'live' ? carriedBy(view.container) : null,
+      attrs: side === 'ledger' && p.players ? attributeFaults(out.live.carried, view.container, TWIN_CONSTANT) : [] };
     cleanup();
   }
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
-    for (const p of PENDING) p.apply(live, { pin, liveHeads: out.live.heads, facts: out.live.facts[pin] });
+    for (const q of PENDING) q.apply(live, { pin, liveHeads: out.live.heads, facts: out.live.facts[pin] });
     for (const d of differ(live, out.ledger[pin])) faults.push(`${pin}: ${d}`);
   }
   const counts = [];
   for (const k of ['entries', 'chips', 'digits']) if (out.live.rows[k] !== out.ledger.rows[k]) counts.push(`${k}: live ${out.live.rows[k]}, ledger ${out.ledger.rows[k]}`);
+  const order = [...['visible', 'all'].flatMap((pin) => figureOrderFaults(out.live.figures[pin], out.ledger.figures[pin]).map((f) => `${pin} ${f}`)),
+    ...rowOrderFaults('entries', out.live.lists.entries, out.ledger.lists.entries), ...rowOrderFaults('roll items', out.live.lists.items, out.ledger.lists.items)];
   const total = (m) => [...m.values()].reduce((a, b) => a + b, 0);
-  return { faults, counts, liveText: out.live.text, size: { visible: total(out.ledger.visible), all: total(out.ledger.all) } };
+  return { faults, counts, order, attrs: out.ledger.attrs, reads: readFaults(out.live.fields, out.ledger.fields), liveText: out.live.text,
+    rows: out.live.lists.entries.length + out.live.lists.items.length, size: { visible: total(out.ledger.visible), all: total(out.ledger.all) } };
 }
+/** Every page of the table for one town, each distinct input rendered once and held for each state that hands it. */
+async function tableOf(T, at, now) {
+  const seenInputs = new Map();
+  for (const p of await pagesOf(T, { vi })) {
+    const key = inputOf(p);
+    if (!seenInputs.has(key)) seenInputs.set(key, await wordsOf(p));
+    now[`${at} / ${p.state} / ${p.face}`] = seenInputs.get(key);
+  }
+}
+const faultsOf = (now) => Object.entries(now).flatMap(([at, r]) => [...r.faults, ...r.counts, ...r.order, ...r.attrs, ...r.reads].map((f) => `${at}: ${f}`));
 
 const ready = async () => { shim(); await loadGenerationLawPayloads(); await loadVoices(); };
 
-describe('(a) THE WORDS and (c) THE COUNTS on the two fixture towns, three states: equal to the live tab\'s less the PENDING list', () => {
+describe('(a) THE WORDS, (c) THE COUNTS and THE PATTERN\'S ARMS on the two fixture towns, every state of the table', () => {
   const now = {};
   beforeAll(async () => {
     await ready();
-    for (const t of FIXTURE_TOWNS) {
-      const T = born(t.settType, t.seed);
-      for (const [state, st] of Object.entries(FIXTURE_STATES)) now[`${t.seed} / ${state}`] = await wordsOf(st.project(T), st);
-    }
-  }, 600000);
+    for (const t of FIXTURE_TOWNS) await tableOf(born(t.settType, t.seed), t.seed, now);
+  }, 900000);
   test('every pending item names what, why and what it waits on', () => {
     for (const p of PENDING) for (const k of ['what', 'why', 'waits']) expect(String(p[k]).length, `${p.what}: ${k}`).toBeGreaterThan(10);
   });
-  test('each fixture town, each state: no difference outside the pending list; one entry and one item per live card and chip', () => {
-    expect(Object.keys(now)).toHaveLength(6);
-    // NON-VACUITY: the thorp's owner page prints a page, and the city's first paint hides a shut fold's worth of it.
-    expect(now['look-thorp / owner'].size.all).toBeGreaterThan(400);
-    expect(now['look-city / owner'].size.visible).toBeLessThan(now['look-city / owner'].size.all);
-    expect(Object.entries(now).flatMap(([at, r]) => [...r.faults, ...r.counts].map((f) => `${at}: ${f}`))).toEqual([]);
+  test('each fixture town, each state: no difference outside the pending list; one entry and one item per live card and chip; the order, the attributes and the reads', () => {
+    expect(Object.keys(now)).toHaveLength(2 * 20);
+    // NON-VACUITY: the thorp's owner page prints a page, the city's first paint hides a shut fold's worth of it, and
+    // the city's pages print rows whose order is held.
+    expect(now['look-thorp / the owner\'s page / the owner\'s own dossier'].size.all).toBeGreaterThan(400);
+    const cityOwner = now['look-city / the owner\'s page / the owner\'s own dossier'];
+    expect(cityOwner.size.visible).toBeLessThan(cityOwner.size.all);
+    expect(cityOwner.rows).toBeGreaterThan(5);
+    expect(faultsOf(now)).toEqual([]);
   });
 });
 
-describe.each(CORPUS_SIZES)('(a) THE WORDS and (c) THE COUNTS on the corpus: ten %s births, both states', (size) => {
+describe.each(CORPUS_SIZES)('(a) THE WORDS, (c) THE COUNTS and THE PATTERN\'S ARMS on the corpus: ten %s births, every state of the table', (size) => {
   const now = {};
   beforeAll(async () => {
     await ready();
-    for (let i = 0; i < CORPUS_PER_SIZE; i++) {
-      const T = born(size, `f2-ledger-${size}-${i}`);
-      for (const [state, st] of Object.entries(STATES)) now[`${size}-${i} / ${state}`] = await wordsOf(st.project(T), st);
-    }
+    for (let i = 0; i < CORPUS_PER_SIZE; i++) await tableOf(born(size, `f2-ledger-${size}-${i}`), `${size}-${i}`, now);
+  }, 1800000);
+  test('no difference outside the pending list; the order, the attributes and the reads', () => {
+    expect(Object.keys(now)).toHaveLength(CORPUS_PER_SIZE * 20);
+    expect(faultsOf(now)).toEqual([]);
+  });
+});
+
+describe('(a) THE WORDS, (c) THE COUNTS and THE PATTERN\'S ARMS on the hand-built cases (P2), every state of the table', () => {
+  const now = {};
+  beforeAll(async () => {
+    await ready();
+    for (const h of HAND_BUILT) { const at = {}; await tableOf(h.town(), h.name, at); for (const [k, r] of Object.entries(at)) now[k] = { h, r }; }
   }, 900000);
-  test('no difference outside the pending list', () => {
-    expect(Object.keys(now)).toHaveLength(CORPUS_PER_SIZE * 2);
-    expect(Object.entries(now).flatMap(([at, r]) => [...r.faults, ...r.counts].map((f) => `${at}: ${f}`))).toEqual([]);
-  });
-});
-
-describe('(a) THE WORDS and (c) THE COUNTS on the hand-built cases (P2), both audiences', () => {
-  const now = {};
-  beforeAll(async () => {
-    await ready();
-    for (const h of HAND_BUILT) { const T = h.town(); for (const [state, st] of Object.entries(STATES)) now[`${h.name} / ${state}`] = { h, r: await wordsOf(st.project(T), st) }; }
-  }, 600000);
   test('each case shows its kind on the live page, and the twin\'s words equal the live tab\'s less the pending list', () => {
-    expect(Object.keys(now)).toHaveLength(HAND_BUILT.length * 2);
-    const vacuous = Object.entries(now).filter(([, { h, r }]) => (h.shows || []).some((re) => !re.test(r.liveText)) || (h.lacks || []).some((re) => re.test(r.liveText))).map(([at]) => at);
+    expect(Object.keys(now)).toHaveLength(HAND_BUILT.length * 20);
+    const owners = Object.entries(now).filter(([at]) => /the owner's page|players at rest, stamped \/ link$/.test(at));
+    const vacuous = owners.filter(([, { h, r }]) => (h.shows || []).some((re) => !re.test(r.liveText)) || (h.lacks || []).some((re) => re.test(r.liveText))).map(([at]) => at);
+    expect(owners).toHaveLength(HAND_BUILT.length * 2);
     expect(vacuous).toEqual([]);
-    expect(Object.entries(now).flatMap(([at, { r }]) => [...r.faults, ...r.counts].map((f) => `${at}: ${f}`))).toEqual([]);
+    expect(faultsOf(Object.fromEntries(Object.entries(now).map(([at, { r }]) => [at, r])))).toEqual([]);
   });
 });
 
