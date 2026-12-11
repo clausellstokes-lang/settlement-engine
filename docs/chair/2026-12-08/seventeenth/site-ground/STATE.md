@@ -2322,3 +2322,48 @@ Ruling 3 B: "If the claim itself is red, STOP with the figures: that is a fault 
 STOPPED HERE. Step 4 (the band's cure) is NOT started: the chair's word on the claim comes first.
 THE SWEEP TOOL for step 4 is written in scratch (`u1/sweep.mjs`: paperPairs' `measure` per height plus the document's
 height); not run.
+Step 3's STOP pushed: 7246767cc1fa8f6662d9f046f0e35bf88f134e68 (gates passed; remote tip read by name equal).
+
+### THE CHAIR'S RULING ON STOP 3 (sent 14:15 UTC, read 14:17 UTC; to be E-10 on the record), in substance
+The claim "a short page keeps a long page's room" gives way to the centring's seen-edge guarantee (the later ruling,
+shown to the owner, wins), in new words: ON A PAGE SHORTER THAN ITS WINDOW THE PAPER ENDS WITH ITS CONTENT: (1) the
+words stand midway between the paper's two seen edges, each taken at the middle of its fade, within the lane's
+tolerance; (2) NO LINE AND NO CONTROL STANDS IN A FADE: clear paper above the first line and under the last line or
+control, never less than 24 px, on each of the 13 pages at every window of the box proof; (3) a long page is unchanged.
+(2) is measured FIRST, before step 4; any figure under 24 px: STOP with the table (the foot is then a fault and comes
+first). The re-cast of the case after the band's cure, its plants, and the owner's line and pane are as the ruling
+says; none is started.
+
+### (2) MEASURED: STOP 3b (nothing built)
+On 4196 (the tip, 782a93bf8 with the sign-in lane at 14ce9f7cb and the scratch trail), the 13 pages at the box
+proof's four windows, at rest, in document px. The first line and the last line or control: every visible element of
+<main> with its own text, or a control (paperPairs' definition). Two readings in each cell, `above / below`:
+FIRST, AS RENDERED (scratch `u1/clearAlpha.mjs`): the paper alone black on white (paperPairs' scratch), a pixel clear
+paper at alpha >= 0.95; over the column's span across, the WORST column: the lowest row where clear paper begins above
+the first line, the highest where it ends under the last; 0 under means some column has no clear paper at all between
+the last thing and the paper's box foot (the last thing reaches into the fade). IN BRACKETS, BY THE BOX (scratch
+`u1/clear.mjs`): the paper's box top + dt to the first line; the last line to the box foot - db (the fades' own
+depths, the seeded edge not read). Under 24 in bold.
+| page | 1440x900 | 800x900 | 1440x1400 | 390x844 |
+| --- | --- | --- | --- | --- |
+| /terms | 61 / 98 (48 / 80) | 61 / 98 (48 / 80) | 61 / 98 (48 / 80) | **21** / 77 (**12** / 64) |
+| /refunds | 61 / 98 (48 / 80) | 61 / 98 (48 / 80) | 61 / 98 (48 / 80) | **21** / 77 (**12** / 64) |
+| /privacy | 58 / 119 (48 / 80) | 58 / 119 (48 / 80) | 58 / 119 (48 / 80) | 34 / 121 (**12** / 64) |
+| /first-hundred | 69 / 119 (48 / 80) | 61 / 119 (48 / 80) | 69 / **17** (48 / **-8.5**) | 30 / 87 (**12** / 64) |
+| /about/what-this-is | 70 / 95 (48 / 80) | 63 / 95 (48 / 80) | 70 / 95 (48 / 80) | 31 / 77 (**12** / 64) |
+| /roadmap | 73 / 92 (48 / 64) | 73 / 92 (48 / 64) | 73 / 92 (48 / 64) | 26 / 56 (**12** / 48) |
+| /about/guide | 64 / 114 (48 / 80) | 64 / 114 (48 / 80) | 64 / 114 (48 / 80) | 25 / 76 (**12** / 64) |
+| /signin | **17** / 86 (**1** / 64) | **17** / 86 (**1** / 64) | **17** / **0** (**1** / **-20.5**) | **20** / 67 (**13** / 48) |
+| /register | **17** / 81 (**1** / 64) | **17** / 81 (**1** / 64) | **17** / **0** (**1** / **-47.5**) | **20** / 59 (**13** / 48) |
+| /reset-password | **17** / 67 (**1** / 46.7) | **17** / 84 (**1** / 64) | **17** / **0** (**1** / **-70.5**) | **20** / 101 (**13** / 90) |
+| /set-new-password | **17** / 32 (**1** / **-6.3**) | **17** / 73 (**1** / 44.7) | **17** / **0** (**1** / **-84.5**) | **20** / 183 (**13** / 172) |
+| /verify-email | **17** / **0** (**1** / **-74.5**) | **17** / **0** (**1** / **-74.5**) | **17** / **0** (**1** / **-74.5**) | **20** / 292 (**13** / 281) |
+| /confirm-email | **17** / **0** (**1** / **-74.5**) | **17** / **0** (**1** / **-74.5**) | **17** / **0** (**1** / **-74.5**) | **20** / 292 (**13** / 281) |
+RESULT: as rendered, 27 of 52 rows under 24 (by the box, 32): smallest above 17 (the whole sign-in family at every desk
+window: its first line, the "SettlementForge" mark, 1 px under the head's fade by the box); smallest below 0 (Verify and
+Confirmed at 1440x900 and 800x900, and the whole sign-in family at 1440x1400: the last control, "Go to sign in" on
+Verify and Confirmed, reaches into the foot's fade; by the box it stands 74.5 px inside it). First hundred at
+1440x1400: 17 below. On the phone the head is 20 to 34 as rendered (12 to 13 by the box), the long pages included.
+The reading pages at the desk (long there): 58 to 73 above, 92 to 119 below.
+STOPPED: by the ruling, the foot (and the sign-in family's head) is a fault that comes first. Step 4 not started.
+NOT READ: the same table on the base (80a376809); step 2 moved no box (52 rows equal), so it is the same to the pixel.
