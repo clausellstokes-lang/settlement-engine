@@ -2606,3 +2606,28 @@ Verify 1440x900, New password 1440x900, 1440x1080 and 1440x800, First hundred 14
 built (4201); New password and Verify at 390x844 as they stand on the built tree (nothing built on a phone). The widest
 side 2952 px. `tools/footPanes.mjs --route <r> --width <w> --height <h> --pane "Without the cure (base)=<4200>" --pane
 "Built=<4201>"`.
+Pictures pushed: 1630db0cc4c4c250bdcd954d3cb342003d578018 (gates passed; remote tip read by name equal). Message (3) sent.
+
+### SITE-GROUND 16: CLOSE (`SITE-GROUND 16 BUILT 1630db0cc`, closed at its context line)
+BUILT AND PUSHED: the unit (d0bfb06cc: the floor and the centring in one design, the two new arms, the re-casts of
+:1042 and :1098) and its pictures (1630db0cc). The chair's record read before the close (through E-20): no entry rules
+on this seat. Messages (1) to (3) sent; nothing struck when read.
+NOT DONE, for a successor (the start file's "as your context carries"):
+- RULING 3 C: every wash case of `e2e/pinned-footer.spec.js` by name at e40a830, at c791143dc and at this tip, each named
+  here with its result. At this tip on `mb` (4201) the 8 washed-page cases passed (above); at the two older trees not
+  run by this seat. The three unit files red identically at the base and the reader check that cannot run in a clone
+  (missing commit f7a10dcdaeda43c57cffb9211d81847ad29911e5) stand as SITE-GROUND 14 and 15 named them; not re-read.
+- RULING 2's NOT GUARANTEED sentence and RULING 3 D's line are written above (words only).
+- LEFT WHOLE: the shapes' branch, the paper's cost, the ground's one join; the optional follow-ups above.
+
+RESUME PLAN (a successor starts from this alone):
+1. Read this section whole, then the chair's record (`CHAIR-HANDOFF-EIGHTEENTH.md`, entries after E-20 naming
+   SITE-GROUND 16 or 17): if the chair STRUCK the re-cast of :1098 or the step, that ruling comes first.
+2. TREES as "THE TREES" above (`mb` with the sign-in lane at 9748394ba or later; `m13` with it at 14ce9f7cb); the scratch
+   Playwright config in words: the repository's config spread, `webServer` undefined, one worker, traces off, the
+   chromium project with `launchOptions.executablePath = '/opt/pw-browsers/chromium'`; never committed.
+3. RULING 3 C: `git worktree add --detach <scratch>/e40 e40a830` and `.../c79 c791143dc`, `npm ci` linked, `npx vite
+   build --mode e2e`, serve, run each wash case of THAT tree's spec by name (`-g "washed page"` lists them), and this
+   tip's; a table per case and tree into this file; push.
+4. The sweep and the box proof are `tools/sweep.mjs` and `tools/builtBoxes.mjs` (the latter's exit is 1 on fitting rows
+   by its old `slack` rule: read the rows). The plants are in words in THE ARMS table.
