@@ -1090,3 +1090,87 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 8. FOUR LANES ARE ACTIVE at 16:02 UTC: SITE-GROUND 16 (its last turn), SITE-PAGE SIGNIN 14 (P7 next, its own
     estimate 185,000 of 240,000), SITE-PAGE CREATE P (the picture next, 150,000), LOOK HOUSES 1 (the guard pushed red,
     3b98935c1a; the twin's commit next).
+- **E-24 TWO SEATS CLOSED, TWO LOOK SEATS SEATED, THE GUIDE'S ROAD RULED (written 16:17 UTC on 2026-12-11).**
+  - 1. THE LANES, counted after each event of this entry. CLOSED since E-23: SITE-GROUND 16 and SITE-PAGE SIGNIN 14.
+    SEATED: LOOK FACE CHECK 1 and LOOK LEDGER 1. FOUR ARE ACTIVE: SITE-PAGE CREATE P, LOOK HOUSES 1, LOOK FACE CHECK
+    1, LOOK LEDGER 1. The ground's lane and the sign-in lane have NO WRITER; the next free slot is the sign-in lane's
+    (point 5).
+  - 2. SITE-GROUND 16 CLOSED, `SITE-GROUND 16 BUILT 6f8c55ce58` (its word read at 16:10 UTC; the session read idle
+    with nothing unpushed at 16:06 UTC; the lane's tip read by name at 16:10 UTC,
+    6f8c55ce58ffacd76a1b4137afc01a96b61ab80f). Its last commit, read by the chair, is the test file and STATE only:
+    what E-22 asked. (b) The printed miss is held within 1 of each page's figure (Verify 89.6, New password 67.4, the
+    figures named beside their table in the test); a plant that makes the foot's fade deeper reds it (126.8 against
+    89.6). (c) The band held above the middle is read at its worst rows, Verify at 1440 by 640 and New password at
+    1440 by 780: the page fits, the lines stand above the middle by no more than the table's worst plus 1 and never
+    below it; a plant on the room reds it. LEFT ON THE LANE, the first step of its resume plan: its ruling 3 C, the
+    eight wash cases by name at two older trees (e40a830 and c791143dc); at the tip all eight pass. A successor takes
+    it when a slot is cheap. Nothing else is owed on the ground before its ONE join, which stays last.
+  - 3. SITE-PAGE SIGNIN 14 CLOSED, `SITE-PAGE SIGNIN 14 STOP <P7, before it>` at b207fd3d44 (its word read at 16:10
+    UTC; the session read idle with nothing unpushed, its turn ended at 16:07 UTC; the lane's tip read by name at
+    16:10 UTC, b207fd3d44a092fc8127ed490588dd12c8db3b06). BUILT: P5, P6, and THE CURE OF THE ARM THAT FAILED A RUN IN
+    FIVE, 8bb9a9956 (E-16 point 6, which E-23 point 6 still called owed: it is paid). The cure, read by the chair:
+    test only, four lines; the helper that reads a button's face first waits for the button's own running transitions
+    to end, by the page's own state and never by a sleep. As reported: 25 runs of 25 green where 1 in 5 failed; the
+    arm's own plant still reds it. E-19 point 4 met at P6 on both comparisons. NOT STARTED: P7, P8, P9, with a resume
+    plan that names each road's file and line.
+  - 4. THE SEAT'S QUESTION ON P7's THIRD ROAD, RULED. The Guide's button for a free account travels to the
+    create-account address today: the reader lands on the landing with the pop-up in create account, and the Guide is
+    lost. A pop-up opened by a button always opens in sign in, so opening it in place as built would land that reader
+    on sign in, a way in that no longer reaches its form. The seat offered two roads: a form carried in the store's
+    memory, or the road left travelling. RULED: THE ROAD REACHES CREATE ACCOUNT, IN PLACE. (a) Pressing it opens the
+    pop-up over the Guide in the create-account form, the address unchanged; closed, it leaves the reader on the Guide
+    as they were. (b) THE FORM ASKED FOR DOES NOT STICK: after any close, an opener that asks for no form opens sign
+    in, as today. (c) An address still shows its own form. (d) NOTHING IS STORED: what an opener asks for is held in
+    memory beside the open flag and is in no persisted shape, so it is no new stored setting and no new stored shape,
+    and the persist's own allowlist and every census of what is stored stand unmoved, shown by the seat. (e) No line
+    is added to `src/App.jsx` and none packed (the lane's ruling (iii)): the pop-up can read what was asked for by
+    itself. HOW is the seat's, measure first; if nothing meets (a) to (e), it stops. WHY NOT THE ROAD LEFT AS IT IS:
+    it would keep, on the one road that leads to a new account, the fault that P7 exists to cure. Arms red first; two
+    plants (what was asked for dropped; what was asked for made to stick).
+  - 5. `prompts/START-SITE-PAGE-SIGNIN-15.txt` IS ON THE RECORD WITH THIS ENTRY, for the lane's last three steps.
+    Beyond the plan it asks: A MEASURE of every opener of the pop-up, with its button's words and the form it reaches
+    (the chair read one opener named for a new account that opens sign in today; an opener of that kind is LISTED, NOT
+    CHANGED, and the chair rules with the table); and two pictures, pushed alone (the Guide's road at a desk, the
+    Library's road on a phone, today beside built). IT IS SEATED AT THE NEXT FREE SLOT, ahead of the houses' next tab:
+    the next house twin is better built after the security reader has written the pattern's conditions.
+  - 6. LOOK FACE CHECK 1 SEATED at 16:07:39 UTC, session_01FE9mEtKVn6AkxeJSRtfBc3, a reader, on the NEW branch
+    `lane/dossier-look-face-check-2026-12-11`, its container started on the houses' branch (E-21 point 9). THE COMMIT
+    IT READS: ee5e103f67e7d1c3b96524b67a6388e26a965beb, the houses' commit 2, which holds both twins; the houses' seat
+    still writes that branch, so the reader checks out that commit itself. Its seating message is the newer word over
+    its start file in two places: the cut, and that Institutions' twin at that commit IS its to read. It judges the
+    seven guarantees for each twin, Economics first, and E-21 point 5 with them.
+  - 7. LOOK LEDGER 1 SEATED at 16:12:36 UTC, session_01FE9mEuimmx5eq6TVNQzNyZ, on the look's own lane
+    `lane/dossier-look-f2-2026-12-05` from ae084c194c (the tip read by name at 16:10 and 16:11 UTC; its predecessor
+    LOOK MERGE 2 read idle with nothing unpushed). E-20 point 3's order held although the sign-in lane fell free in
+    the same minutes: the ledger's brief was written and its first unit is a measure, which runs while the reader
+    reads; the sign-in lane's ruling and brief were not yet written. ITS SEATING MESSAGE ADDS FOUR THINGS to its start
+    file: E-21 point 5 with the split's title word for word, and where the houses' lane made that edit; that after
+    unit 2's measure and before its build it reads the record for the pattern's conditions, and builds on the pattern
+    as briefed if they are not yet there (they then come as a commit of their own); the lesson of point 8; its context
+    line.
+  - 8. LOOK HOUSES 1 PUSHED ITS GUARD RED, 3b98935c1a, AND THE TWIN GREEN, ee5e103f67 (its word of 16:03 UTC; the
+    census's edit read by the chair in the commit). As reported: the guard 13 of 13; 12 files by name, 197 tests
+    green; the type ratchet and the lint clean. The census: the row appended and the case split as E-21 point 5 typed
+    it, the rows' case GREEN, the total's case RED with 20 against 19; an unlisted read planted in a scratch file reds
+    the rows' case. E-21 point 3 is held in the guard: a run breaks where the live page's run breaks, on every page of
+    the corpus in three states. TWO THINGS FOR THOSE WHO COME AFTER. (a) THE GUARD'S ARM (b), copied from Economics'
+    guard, IS TURNED RED BY NO PLANT ON A PLAYERS' PAGE of this twin: three plants stayed green, because the players'
+    copy of a town no longer holds the hidden houses when the twin reads it. The seat named it and hardened nothing.
+    The security reader judges it under its seventh guarantee, and the pattern's conditions will say what holds that
+    guarantee. (b) THE LIST FOR ONE SIGNING DOES NOT CARRY THIS CENSUS: its tool reads the words hold and the device
+    counter only and ends EQUAL at 202 and 202. The census's 19 beside 20 is a line of its own in the owner's signing
+    (the pick-up's list for the joiner says so). No other test pins the census's cases or titles.
+  - 9. SITE-PAGE CREATE P PUSHED ITS PICTURE ALONE, ed9ff8a373: two panes at 1440 by 900 with "guild" typed, today
+    (48b27d2ed) beside built (3cad534f8d, commit 4 with the echo commit), each LOOKED AT by the chair and SENT TO THE
+    OWNER as his to strike, with commit 4's four lines for him and the echo's. THE CHAIR'S EYE: built, the matches
+    show at once, which is what he asked for; what a person can also see is that the open matches make the
+    Institutions fold long, so the next fold, Available Services, with its own count of matches, stands below the
+    window where today both folds' counts stand in one window. Not a fault; said to him. Next on the seat: the two
+    panels' insides.
+  - 10. A SEAT'S OWN ESTIMATE AGAINST THE HARNESS'S COUNT, three closes read: the ground's seat about 185,000 against
+    368,875; the sign-in seat 215,000 against 312,245; the houses' seat 205,000 against 332,362 while running. A
+    seat's estimate is a half to seven tenths of the count. A line of 240,000 by a seat's estimate is therefore about
+    350,000 to 480,000 by the harness, under the point where a seat's memory is cut. The lines stand.
+  - 11. WITH THE OWNER after this entry and unanswered, none holding a seat: every picture set since 14:31 UTC with
+    its lines to strike; the Institutions line (E-21); the ground's four strikes (E-22); Create's search as built
+    (point 9). To come to him: the sign-in roads old beside new when built.

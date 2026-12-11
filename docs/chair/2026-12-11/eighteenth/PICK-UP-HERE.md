@@ -47,6 +47,8 @@ pick-up file says.
 | LOOK MERGE 1 (builder) | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | `prompts/START-LOOK-MERGE-1.txt` | `LOOK MERGE 1 BUILT <sha>` or `LOOK MERGE 1 STOP <unit>` |
 | LOOK MERGE 2 (builder), successor of 1 | `lane/dossier-look-f2-2026-12-05` | 3c5330b5b8 | `prompts/START-LOOK-MERGE-2.txt` | `LOOK MERGE 2 BUILT <sha>` or `LOOK MERGE 2 STOP <where>` |
 | LOOK HOUSES 1 (builder) | `lane/dossier-look-houses-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | ae084c194c | `prompts/START-LOOK-HOUSES-1.txt` | `LOOK HOUSES 1 BUILT <sha>` or `LOOK HOUSES 1 STOP <where>` |
+| LOOK FACE CHECK 1 (reader) | `lane/dossier-look-face-check-2026-12-11` (new, from the houses' branch at its commit 2) | ee5e103f67 | `prompts/START-LOOK-FACE-CHECK-1.txt`, with the seating message's two newer words (E-24 point 6) | `LOOK FACE CHECK 1 READ <sha>` or `LOOK FACE CHECK 1 STOP <where>` |
+| LOOK LEDGER 1 (builder), successor of LOOK MERGE 2 | `lane/dossier-look-f2-2026-12-05` | ae084c194c | `prompts/START-LOOK-LEDGER-1.txt`, with the seating message's four additions (E-24 point 7) | `LOOK LEDGER 1 BUILT <sha>` or `LOOK LEDGER 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -187,6 +189,18 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   files are gone, the field table EQUAL before and after, every retired guarantee held elsewhere by its table; the
   cure of E-16 point 6 is STILL OWED. SITE-GROUND 16 BUILT THE RE-CAST AS RULED, b504a301d9 (E-23 point 7): the two
   arms of E-22 point 5 are built.
+- TWO SEATS CLOSED AND TWO LOOK SEATS SEATED (E-24). SITE-GROUND 16 CLOSED `BUILT 6f8c55ce58`, idle with nothing
+  unpushed; left on the ground's lane, one check at two older trees, then its ONE join, last. SITE-PAGE SIGNIN 14
+  CLOSED `STOP <P7, before it>` at b207fd3d44, idle with nothing unpushed: P5 and P6 built, the arm that failed a run
+  in five cured (8bb9a9956); P7 to P9 not started. RULED (E-24 point 4): the Guide's road to a new account opens the
+  pop-up over the Guide IN CREATE ACCOUNT, the form asked for held in memory only and never sticking, no line added to
+  `src/App.jsx`. `prompts/START-SITE-PAGE-SIGNIN-15.txt` is on the record; SIGNIN 15 TAKES THE NEXT FREE SLOT. LOOK
+  FACE CHECK 1 SEATED at 16:07:39 UTC on 2026-12-11, session_01FE9mEtKVn6AkxeJSRtfBc3, reading both twins' players'
+  faces at the houses' commit ee5e103f67. LOOK LEDGER 1 SEATED at 16:12:36 UTC on 2026-12-11,
+  session_01FE9mEuimmx5eq6TVNQzNyZ, on the look's own lane from ae084c194c: the switch's price, then Resources' twin.
+  LOOK HOUSES 1 pushed the twin green, ee5e103f67; its guard's arm (b) is turned red by no plant on a players' page,
+  named and left for the security reader. SITE-PAGE CREATE P pushed its picture, ed9ff8a373, looked at by the chair
+  and SENT TO THE OWNER. ACTIVE NOW, FOUR: CREATE P, LOOK HOUSES 1, LOOK FACE CHECK 1, LOOK LEDGER 1.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -232,13 +246,17 @@ pass by eye too.
 4. THE LIST FOR ONE SIGNING on the look's lane (202 rows; E-12 points 7 and 8) and the phone census's three rows on
    the sign-in lane go to the owner at the final tree, with the other signings. With them, from the houses' branch:
    the security census of house descriptions, its total 19 beside 20 while Institutions' twin stands unrouted (E-21
-   points 5 and 8).
+   points 5 and 8). The list's tool does not read that census (E-24 point 8): it is a line of its own in the signing,
+   and so is every census a later twin splits the same way.
 5. The sign-in lane removes three page files (`SignInPage.jsx`, `RegisterPage.jsx`, `ResetPasswordPage.jsx` under
    `src/components/auth/`). MEASURED (E-19 point 3): the citation walker's red set is the same with and without them,
    so that walker leaves nothing of them for the joiner. NOT MEASURED: whether another lane edits one of the three,
    which the join would show as an edit of a removed file. ALSO (E-23 point 5): the readers' baseline
    `scripts/.observed-shape-readers-baseline.json` still holds nine inert rows for the three files; they fall away at
    the first re-freeze its door accepts, which a red on the base refuses today.
+6. The sign-in lane's roads (its P7) change one call each in page files that other lanes rebuild (the Compendium's
+   gate, the Library's panel, the Guide's tab) and a few lines in the store's shared slice; the seat lists every such
+   line in its STATE for the joiner (E-24 points 4 and 5).
 
 ## The owner: what is with him now
 

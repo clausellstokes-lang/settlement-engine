@@ -1,0 +1,89 @@
+SITE-PAGE SIGNIN 15: the start file (a builder seat of the eighteenth chair; written 16:16 UTC on 2026-12-11)
+
+You are SITE-PAGE SIGNIN 15, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE SIGNIN 14 on `lane/site-page-signin-2026-12-08`
+(the expected tip is in your seating message; read it by name before anything and STOP if it differs). You are the
+lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record whole: it binds
+you.
+
+WHERE THE LANE STANDS. The owner's pick of 2026-12-09: the pop-up is the one container for signing in, creating an
+account and asking for a reset. BUILT AND PUSHED: P1 to P6 (the three addresses open the pop-up over the landing, its
+pictures are with the owner; the arms; the three page files gone with nothing a visitor meets moved) and the cure of
+the one arm that failed a run in five. NOT STARTED: P7, P8 and P9. They are yours, and with them the lane's units are
+all built.
+
+WHAT YOU READ. (1) On your lane, `docs/chair/2026-12-08/seventeenth/site-pages/signin/STATE.md` from "### RESUME PLAN
+(after SIGNIN 14)" to the file's end, WHOLE: it is your plan, with the files and lines of each road, the setup, the
+comparison of record and the base's own reds; and the section "## SITE-PAGE SIGNIN 14" above it by search, where the
+plan points. (2) On the chair's record, under `docs/chair/2026-12-11/eighteenth/`:
+`prompts/START-SITE-PAGE-SIGNIN-12.txt` for its P7 to P9, its guarantee, its NOT YOURS and its STOPS, which bind you
+word for word; `prompts/START-SITE-PAGE-SIGNIN-13.txt` for the chair's four rulings (i) to (iv);
+`prompts/START-SITE-PAGE-SIGNIN-14.txt` for the one change to P8; and in `CHAIR-HANDOFF-EIGHTEENTH.md` the entries
+E-12 point 5, E-19 point 4 and E-24 points 4 and 5. (3) Each product file whole before you change it, and every test
+that reads it (a search).
+
+P7, THE ROADS THAT OPEN THE POP-UP WHERE THE READER IS: a road a commit, each pushed, each with its own arm in a
+browser. RED FIRST at its base: the road travels to an address and the reader loses the page. GREEN: the pop-up opens
+over the page the reader is on, the address unchanged, in the form the road reaches today. A PLANT: the road restored,
+red. In the plan's order: G2, the Compendium's; G3, the Library's; then G14, the Guide's. In a page file that another
+lane rebuilds, change the one call and nothing else.
+
+G14, THE GUIDE'S ROAD, IS RULED (the chair's entry E-24 point 4). Your predecessor found that this road reaches CREATE
+ACCOUNT today, and that a pop-up opened by a button always opens in sign in. THE RULING: THE ROAD REACHES CREATE
+ACCOUNT, IN PLACE. (a) Pressing it opens the pop-up over the Guide, in the create-account form, the address unchanged;
+closed (by Close, by Escape, by the dim ground) it leaves the reader on the Guide as they were, the focus where the
+pop-up's own trap puts it for any button that opens it. (b) THE FORM ASKED FOR DOES NOT STICK: after any close, an
+opener that asks for no form opens sign in, as today. (c) An address still shows its own form, whatever was asked for
+before. (d) NOTHING IS STORED: what an opener asks for is held in memory beside the open flag and is in no persisted
+shape; the persist's own allowlist and every census of what is stored stand unmoved, and you show it. (e) NO LINE IS
+ADDED TO `src/App.jsx` AND NONE PACKED (ruling (iii)): the pop-up can read what was asked for by itself. HOW is yours,
+measure first, the cheapest that meets (a) to (e); if nothing meets them without a line in `src/App.jsx` or without a
+stored shape, STOP with what you found. THE ARMS, red first: at its base the road travels to the address; at the tip,
+(a), (b) and (c). THE PLANTS, each red: what was asked for dropped (the pop-up opens in sign in); what was asked for
+made to stick (after a close, the header's sign-in button opens create account). EVERY READER OF THE OPEN FLAG in
+`src`, found by a search, goes into STATE with what it does with the value as you leave it. The store's slice is a
+shared file: your change there is the smallest that carries the ruling, and its lines go into STATE for the joiner.
+
+P7's LAST PART IS A MEASURE ONLY, into STATE and as one table to the chair: EVERY OPENER OF THE POP-UP in `src` (each
+call that opens it, and each prop that carries one to a button), with the words on its button, the page it stands on
+and the form it reaches at your tip. An opener whose words promise a new account and which reaches sign in is LISTED,
+NOT CHANGED: the chair rules with the table.
+
+P7's PICTURES: two only, in a commit of their own, pushed alone, each LOOKED AT by you first, with a README in a
+person's words that says which tree each pane is of and what is not in that tree. (1) The Guide's road pressed, at
+1440 by 900: today (the landing, with the pop-up in create account) beside built (the Guide, with the pop-up in create
+account). (2) The Library's road pressed, at 390 by 844: today beside built. No real account: the sign-in service is
+answered in the browser from fixed data, as the lane's arms do. No side of a picture over 8,000 pixels.
+
+P8 IS A MEASURE ONLY and P9 IS A SCRATCH-TREE MEASURE ONLY, each as the resume plan's points 2 and 3 write them: P8's
+   figures into STATE and to the chair in one line; P9's paragraph to the chair. Neither changes a file of the
+   product; `redirectTo` in `src/lib/auth.js` and the hosted sign-in service are not touched.
+
+THE COMPARISON OF RECORD at each step's tip (the chair's entry E-19 point 4), as the resume plan writes it: (a) the
+field table against the base file, where the same three rows DIFFER and no other; (b) against
+`signin14/fieldTable-p6.json`, EQUAL WHOLE. A NOT EQUAL in (b) goes to the chair with its lines before the step is
+pushed. The table takes about ten minutes a run: run it in the background and read its end through a file.
+
+WHAT STANDS FROM THE EARLIER FILES, in short, so that nothing is missed: a step a commit and a push; what each form
+sends, its fields, their names, kinds, order and autocomplete equal to today's; every way in that reaches a form today
+still reaches the same form; no other lane's row rewritten and no baseline grown; the phone census's three rows stay
+red and listed old beside new for the owner's signing, nothing re-recorded; no golden, snapshot or stored figure
+re-taken; no word a visitor reads changed or added (a word that would have to change is a STOP, old beside new); the
+two roads on the map and the road on the dossier's rung are not built, and are listed in STATE with their file and
+reason.
+
+STATE current at every push, in a new section "## SITE-PAGE SIGNIN 15" whose first line says `git rev-parse HEAD` at
+seating: each road with its arm (red at its base, green at its tip), its plant, its gates by name, the comparison of
+record; the readers of the open flag; the openers' table; P8's figures; P9's paragraph; the reader's table; FOR THE
+OWNER, a line a person can read for each thing a visitor meets differently, old beside new (for each road: where the
+visitor stands with the pop-up open, and where they stand after signing in or closing it); FOR THE JOINER, every line
+changed in a file another lane rebuilds and in the store's slice. CLOSE: `SITE-PAGE SIGNIN 15 BUILT <sha>` (P7 to P9,
+said plainly) or `SITE-PAGE SIGNIN 15 STOP <where>` with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 240,000 by your own estimate; a step is not started that cannot be pushed whole. End each message
+to the chair with one line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table:
+G2's and G3's shas with their arms, in one message; G14's sha with its arms and plants; the openers' table; the
+pictures' sha at once; P8's figures in one line; P9's paragraph; the close. A STOP at once. Before each new step and
+before your close, fetch the chair's record and read the chair's entries newer than your seating that name your seat
+(COMMON point 12).
