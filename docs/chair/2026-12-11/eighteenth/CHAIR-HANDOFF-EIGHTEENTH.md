@@ -97,3 +97,45 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 4. THE OWNER'S TO STRIKE WHEN THE PICTURES COME: on New password, and on every page whose whole paper stands
     inside the window, the words stand lower than today by the measured distance (12.6 px at 1440 x 900) and the
     paper's foot stands higher, so that more of the painting shows under it.
+- **E-3 TWO MORE RULINGS ON THE GROUND: THE PHONE STAYS AS IT IS, AND TWO OF THE LANE'S OWN BROWSER CASES, RED AND
+  UNRUN SINCE AN EARLIER COMMIT, ARE CURED WITHOUT WEAKENING EITHER (written 13:16 UTC on 2026-12-11).**
+  - 1. THE RECORD'S SECOND PUSH landed at 13:13:09 UTC on 2026-12-11 (4be282b290 to 8b3d23d0fa, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-2.
+  - 2. SITE-GROUND 14's TABLE FOR THE PHONE (its word read at 13:09 UTC; nothing built). At 390 x 844, the window
+    counted from the header's foot to the bar pinned at the window's foot: EVERY PAGE SCROLLS (the footer stands in
+    the page under its content; the shortest page is 1125 px against 844); THE PAINTING STANDS ACROSS THE PAGE'S HEAD
+    ONLY, so no paper has painting below it; THE PAPER'S FOOT CANNOT BE SEEN (the paper and the ground under it differ
+    by one to two levels of 255). What a person sees is the lines standing above the window's middle: by 14 px on
+    Register, 52 on Reset, 93 on New password, 147 on Verify and Confirmed.
+  - 3. RULED, sent between 13:09 and 13:13 UTC: THE PHONE STAYS AS IT IS; NOTHING IS CENTRED ON A PHONE AND NOTHING IS
+    BUILT FOR IT. The owner's law centres the paper and the text in the painting; on a phone there is no painting
+    below and no edge to centre against, and a block centred in a phone's window would move with the browser's own bar
+    and with the keyboard on the three pages that are forms. The lines begin under the painting at the page's head,
+    and that is ruled not a fault. NOT GUARANTEED gains one sentence in a person's words. THE DESK'S CURE MUST NOT
+    TOUCH A PHONE PAGE: it acts only where painting stands above and below the paper, and every page at 390 is equal
+    to the seat's base to the pixel. Two panes of the phone as it stands (New password, Verify) go to the owner with
+    the desk's pictures. E-2 point 3 (h) falls away. THE OWNER'S TO STRIKE: told to him in chat with what would change
+    it (his word, or the two pictures reading unfinished to him). CORRECTED TO HIM (rule 18, of the seventeenth
+    chair's pick-up item 30, which asked him to look on his own phone whether Verify or New password stands in the
+    middle): by this measure it does not on any phone page.
+  - 4. THE SEAT'S SURPRISE IN ITS THIRD UNIT (its word read at 13:15 UTC; nothing built): two of the wash's own cases
+    in `e2e/pinned-footer.spec.js` have been red since the lane's centring commit (c791143dc); the two seats before it
+    had listed the browser cases as not run. Both were run by name on served builds at 1440 x 900: green before that
+    commit, red at it and red at the lane's tip. ONE ("the paper ends with its content: a short page keeps a long
+    page's room") reds on its own presence check, whose premise the centring removed by design; whether its claim
+    holds was not yet read. THE OTHER ("a second child of main stands on the paper") reds on its claim: since the
+    centring the paper's head stands at the sheet's head, so a child of main placed before the sheet would stand above
+    the paper, against the seventeenth chair's ruling to SITE-GROUND 9. No page has such a child today.
+  - 5. RULED, sent between 13:15 and 13:19 UTC. (A) THE SECOND CASE'S GUARANTEE STANDS: every child of main stands on
+    the paper, never on the bare painting. The centring, the paper's head on the sheet and the band's cure act only
+    where the sheet is main's only child; elsewhere the page is drawn as before the centring. The test's text is not
+    edited: it goes green by the cure, in a commit of its own before the band's, with a plant, and the 13 pages equal
+    to the base to the pixel at both widths. (B) THE FIRST CASE'S CLAIM STANDS AND ITS PRESENCE CHECK IS RE-CAST BY
+    THE SEAT, ONCE, after the band's cure: it is an arm's own premise, not a stored figure, so it is not the owner's
+    to sign; it must still refuse a page that is not short, counting the spare room above and below the sheet
+    together; the claim is read first, and if the claim itself is red the seat stops. The re-cast goes into the lane's
+    reader's table, old beside new, with a plant, for the ground's reader. (C) THE DEBT IS CLOSED: every one of the
+    wash's own browser cases is run by name and named in STATE with its result at three trees. Nothing a visitor sees
+    changes by (A) or (B).
+  - 6. THE SEAT'S ORDER NOW: (A); the band's cure at a desk (E-2 point 3); (B)'s re-cast; one picture push (the desk's
+    and the two phone panes); then its fourth and fifth units as its context carries.

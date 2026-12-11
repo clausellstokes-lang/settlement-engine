@@ -47,6 +47,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   room to shift, both pairs cannot be equal while the lines stand off the room's middle; THE BAND'S WORDS MOVE TO THE
   MIDDLE, under a guarantee of eight points; the seat designs it measure-first and builds it. HIS TO STRIKE when its
   pictures come.
+- THE PHONE STAYS AS IT IS, RULED (E-3 points 2 and 3): on a phone every page scrolls, no paper has painting below it
+  and the paper's foot cannot be seen; nothing is centred and nothing is built; the desk's cure must not touch a phone
+  page. HIS TO STRIKE: two panes of the phone as it stands come with the desk's pictures.
+- TWO OF THE GROUND'S OWN BROWSER CASES, RED AND UNRUN SINCE ITS CENTRING COMMIT, RULED (E-3 points 4 and 5): one
+  cured by product (the centring acts only where the sheet is main's only child; the test's text untouched), one's
+  presence check re-cast once after the band's cure, in the reader's table. FOR THE GROUND'S READER: that table.
 
 ## The owed work, carried line by line from T-68 point 5
 
