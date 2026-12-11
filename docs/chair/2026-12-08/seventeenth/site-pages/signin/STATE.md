@@ -1782,3 +1782,57 @@ THE FIELD TABLE after step 3: its page rows read `main`, now the landing; compar
 first tab lap of 12, `presses.modal`) and what each way sends; run without the way that clicks the gone foot link.
 
 SITE-PAGE SIGNIN 12 STOP <P4, before it>: P1, P2 and P3 BUILT (the forgot flow's first "Back to sign in" full width; Tab kept inside the pop-up; the three addresses open the pop-up over the landing); P4 to P9 not started, at the seat's context line; the chair's ruling on the SignInPage citation asked before step 4
+
+## SITE-PAGE SIGNIN 13
+
+`git rev-parse HEAD` at seating: **`2967f14767b9f0cd95cb722fdfd260e8df20c622`** (the expected tip, equal to the remote's).
+Seat: SITE-PAGE SIGNIN 13, a builder of the eighteenth chair, this lane's one writer, from 2026-12-11 14:28 UTC. Work: the
+start file `docs/chair/2026-12-11/eighteenth/prompts/START-SITE-PAGE-SIGNIN-13.txt` (on `lane/chair-2026-11-08`): P4 first,
+then P5 to P9 as START-SITE-PAGE-SIGNIN-12.txt writes them, with the chair's rulings (i) to (iv). Readings under `signin13/`.
+
+### P4: THE PICTURES (pushed alone, `9748394ba`; the sha sent to the chair at once)
+
+21 pairs in `signin13/pictures/`, each ONE picture: TODAY on the left, BUILT on the right, full size at device scale 2,
+no side over 8,000 pixels (none cut), each looked at by this seat before the push. TODAY is the lane's root `15a9dfd50`
+(the merge base with `lane/fourth-join-2026-12-06`), as ruling P4 of the start file asks; the lane's earlier pictures
+used other trees as today, and the README says so. BUILT is `2967f1476`. The README, in a person's words, names the tree
+of each pane, what each tree lacks, and one line under each pair saying what changed.
+- The three addresses at 1440 x 900 and 390 x 844: today's page WHOLE (name line, heading, deck, foot line) beside the
+  pop-up over the landing. At a desk today's page is one full-page picture; at a phone the fixed bottom bar covers the
+  page's foot in a full-page capture (seen, then re-taken), so today's phone pane is the window at the top and the window
+  scrolled to the end, stacked; the foot lines are visible there.
+- The pop-up from /about in every state at both sizes (sign in, refused, link sent, create account, forgot password's
+  three steps, each heading), and sign in at 1440 x 600.
+Tool: `tools/signin13Pictures.mjs --today <configured dist> --built <configured dist> --out <dir>` (builds by
+`proofPages.mjs build`; the lane's stub; nothing leaves the machine). No product file, test, golden or figure touched.
+Gates: none run by this seat for P4 (pictures and a docs tool only); the push hook's three gates passed.
+
+FOR THE OWNER (P4): no visitor sees anything change from P4; it is the pictures of what P1 to P3 and the earlier steps
+changed, today beside built, so the owner can read the words that leave with the three pages old beside new (listed in
+SIGNIN 12's table above, unchanged by this seat).
+
+### RESUME PLAN (after SIGNIN 13)
+
+BUILT AND PUSHED by this seat: P4 (`9748394ba`). PUT DOWN: nothing (no step partly built). NOT STARTED: P5 to P9, at this
+seat's context line (the pictures cost most of it). Follow START-SITE-PAGE-SIGNIN-13.txt and START-SITE-PAGE-SIGNIN-12.txt
+on the chair's record word for word; this plan only adds what this seat learned.
+1. P5 (arms only; I expect no product change, verify by the arms red first): `SetNewPasswordPage.jsx` sends `navigate('signin')`
+   after a set password (line ~116) and from its "Sign in" link (~137), and `navigate('reset-password')` from "ask again"
+   (~183); `VerifyEmailPage.jsx` (~64) and `ConfirmEmailPage.jsx` (~85) send `navigate('signin')`. Since P3 those
+   addresses open the pop-up, so the arms in `e2e/signin-one-container.spec.js` should be green at the base; the start
+   file asks for the proof, so show each arm RED by a plant (e.g. the address's mode not passed) and green at the tip.
+   The success line comes from the memory flag AuthModal reads when `address` is 'signin' (`passwordSetNotice.js`).
+2. P6 with rulings (i), (ii), (iv): FIRST ruling (i) as its own commit (the field table's Tab walk ends at the first
+   return to its first stop and the row says it wrapped; base file not re-made); THEN ruling (iv)'s measure in a scratch
+   worktree (remove the three page files, run `tests/lint/sourceCitationIntegrity.walker.test.js` through
+   `scripts/gate-tail.sh`, set its red set beside the base's 26 line for line), (a) or (b) in one line to the chair; then
+   the retirement table of ruling (ii) in STATE and the page tests of the measure's unit E (list in SIGNIN 12's RESUME
+   PLAN step 3). App.jsx adds no line (ruling (iii)).
+3. P7, P8 (sha and figure to the chair at once), P9 as the start files write them.
+SETUP: `npm ci`; base worktree OUTSIDE the tree (`git worktree add --detach ../base 15a9dfd50` with `node_modules`
+linked) only if today's pictures are needed again; `proofPages.mjs build --tree . --work <dir>` (about 2 minutes); arms:
+`PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test e2e/signin-one-container.spec.js --project chromium --trace off`
+through a scratch config if the runner needs it (COMMON point 5), never committed. The base's own reds: as SIGNIN 12's
+RESUME PLAN lists them at `53ffe4efb` (no product file moved since).
+
+SITE-PAGE SIGNIN 13 STOP <P5, before it>: P4 BUILT (the pictures, today beside built, pushed alone at `9748394ba`); P5 to P9 not started, at the seat's context line
