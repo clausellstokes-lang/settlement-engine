@@ -962,19 +962,20 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-houses-page .lk-i { font-style: italic; }
 /* A run-in line's names: plain links parted by space. The line runs on after its label, as the shown page runs it
    (E-25 point 4): the names flow inline, the first on its label's line wherever the two fit, and they wrap one by
-   one, each name moving whole to the next line. A NAME THAT OPENS A ROW STANDS AT THE LABEL'S LEFT EDGE (E-38
-   point 2): a name is one unbroken run, and the gap between two names is a space after the earlier one, drawn by the
-   sheet with no size of its own and widened to the gap, so at a row's end it falls away as a space does and no name
-   carries the gap on its left. 0.599rem: with the space's own advance it measures the 9.59 px the margin gave. */
-.lk-houses-page .lk-houses-links { display: inline; }
-.lk-houses-page .lk-houses-links > * { display: inline-block; max-width: 100%; }
+   one. A NAME THAT OPENS A ROW STANDS AT THE LABEL'S LEFT EDGE (E-38 point 2): the gap between two names is the space
+   the markup puts between them, the line's own type set to no size so that the space is the gap alone (0.599rem: with
+   the space's own advance it measures the 9.59 px the gap has measured since E-28 point 5), so at a row's end it falls
+   away as a space does and no name carries the gap on its left. A NAME LONGER THAN ITS ROW (E-43 point 1 (b)): a name
+   is a block no wider than its line, so a name that fits a row moves to the next row whole, and one longer than a row
+   wraps inside itself, between its words, or inside a word only where one word alone is longer than the row. */
+.lk-houses-page .lk-houses-links { display: inline; font-size: 0; word-spacing: 0.599rem; }
+.lk-houses-page .lk-houses-links > * { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-size: var(--lk-t4); word-spacing: normal; }
 .lk-houses-page .lk-houses-links > * + * { margin-left: 0.6rem; }
-.lk-houses-page .lk-houses-links > .lk-houses-name { display: inline; white-space: nowrap; }
 .lk-houses-page .lk-houses-links > .lk-houses-name + .lk-houses-name { margin-left: 0; }
-.lk-houses-page .lk-houses-links > .lk-houses-name:has(+ .lk-houses-name)::after { content: " "; white-space: normal; font-size: 0; word-spacing: 0.599rem; }
 .lk-houses-page .lk-houses-mark { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary); margin-left: 0.35em; }
 /* The editor's verbs: words with a drawn underline, never a box. */
 .lk-houses-page .lk-houses-verb { background: none; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; font: inherit; color: inherit; }
+.lk-houses-page .lk-houses-links > .lk-houses-verb { font-size: var(--lk-t4); }
 .lk-houses-page .lk-houses-hint { flex-basis: 100%; font-size: var(--lk-t5); color: var(--_ink-secondary); }
 .lk-houses-page .lk-houses-editor { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
 /* The contact row, in the row's own words (its label is not a capitals label: E-5 point 6). */

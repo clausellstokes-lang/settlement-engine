@@ -104,6 +104,87 @@ styleShorthandLonghand, lucideTotality) with organicSamples and organicHousesTow
 read equal to the base's run (e7669d91ed) line for line; eslint on the three test files clean; `signing-red-set.mjs` EQUAL
 (202, 202).
 
+## UNIT W2, A NAME LONGER THAN ITS ROW (RULED E-43 point 1 (b))
+THE MEASURE FIRST: the longest names the roll prints on the two fixture towns and all sixty births (2,416 Backs names and
+3,761 Services names read from the mounted roll): Backs "Grand Merchant Oligarchy" (houses-roll-metropolis-9), Services
+"Entertainment and spectacle (curtailed)" (houses-roll-metropolis-7). In the app at 390 they measure 174 px and 256 px
+against a row of 300 px (a players' page) or 332 px (the owner's): NO TOWN HOLDS A NAME LONGER THAN A ROW.
+HAND-BUILT CASES (the pattern's fifth condition), written into the mounted twin's lines in the browser (the same scratch
+app and city as unit W; no town holds them): on a Backs line, a name of several words longer than a row and a name that is
+one word longer than a row; on a Services line, the same two, each with its trailing mark " (curtailed)". BEFORE THE CURE
+(at e7669d91ed's sheet): each of the four passed its line's edge on all four pages, by 143 to 468 px at 1440 and by 374
+to 709 px at 390 (the page hid it, so no sideways scroll was seen).
+THE CURE (the twin's own sheet and markup, no word, no kit file): a name is again a block no wider than its line (inline
+block, max-width 100%), breaking inside a word only where one word alone is longer than the row; the gap between two
+names is now a space the markup puts between them (a space only, which every guard's comparison sets aside as white
+space), the names' own type restored at the line's size (`--lk-t4`, the kit's line) and the space's type set to none,
+widened to the gap (`0.599rem`, measuring the 9.59 px as before), so a row's end lets it fall away and no name carries
+the gap on its left. The editor's verb keeps the line's size.
+AFTER, the same four pages: every hand-built name moves whole to a row of its own, starts at the label's edge and wraps
+inside itself, its widest row the row's width exactly and 0 px past the edge (1440: 3 or 4 rows; 390: 4 to 6 rows);
+the longest real names stand where they stood. UNIT W'S THREE FIGURES BESIDE THEM, unchanged with the hand-built names in
+place and without them: every later row at 0 px (owner 1 and 20, players 1 and 27 without them); every gap between two
+names on a row 9.59 px (78, 59, 77, 51 pairs); none touching; nothing past a line's edge; no sideways scroll; the page
+heights 13,417, 16,125, 12,918 and 15,755 px, each equal to unit W's.
+NOT ARMED (no browser case on this lane can open a twin that nothing routes): owed again on the switch's branch with unit
+W's measure (E-43 point 1 (a)).
+THE PAGES minted again, the four of Institutions and no other page by a byte (the spaces between names): city 151,625 B,
+thorp 69,530 B, players-city 146,866 B, players-thorp 69,308 B.
+FOR THE OWNER (his veto): on the rebuilt tab a power's or a service's name too long for a row wraps inside itself instead
+of running past the line's edge; no town made today holds such a name.
+
+AS E-45 POINT 2 NARROWS IT (read from the record at 19:38 UTC, after the cure was built): on a long name the twin does
+what the live tab does and no worse; the one-word case measured on both sides. THE LIVE TAB, the same hand-built names
+written into its lines in the scratch app built from this branch as it is (live route), the same city: at 1440 its rows are
+1,100 and 1,140 px wide and all four names fit; at 390 (rows of 338 and 306 px) a name of several words wraps between its
+words inside itself and passes no edge (0 to -7 px), and a name that is ONE WORD longer than a row PASSES THE EDGE, by
+590 and 622 px on a Backs line and 491 and 523 px on a Services line (the page hides it; no sideways scroll). THE TWIN
+passes no edge in either case at either width (above). SO THE TWIN'S CURE GOES FURTHER THAN WAS ASKED in one thing: a
+single word longer than a row breaks inside itself where the live tab lets it run past the edge. By E-45 point 2 the cure
+stands and is named here as more than was asked; it is one declaration (`overflow-wrap: anywhere` on a name), and the
+switch's seat or the owner may strike it to match the live tab exactly.
+GATES BY NAME (19:24 to 19:37 UTC): the guard whole, 23 of 23 (372 s); the 21 walker files with organicSamples,
+organicHousesTowns, organicOneForm and organicVoice: 17 failing lines, each the base's own, equal line for line to the
+base's run; eslint on the twin's file clean; `signing-red-set.mjs` EQUAL (202, 202).
+
+## WHAT STANDS FOR A SUCCESSOR (LOOK HOUSES 3 at its close)
+- THE PATTERN'S GUARD: APPLIED to Institutions (unit 0). Services' guard is to be BORN on the module (unit 1, step 3).
+- THE KIT'S "?" NOT YET CURED: no commit named on the record at 19:38 UTC; nothing built for it.
+- Services' twin: NOT BUILT. `DRAFT-SERVICES.patch` applies clean at this tip (`git apply --check`, 19:40 UTC).
+- Unit 2 (the minting with names resolved): not started.
+- Scratch tools of this seat (not pushed): the pictures seat's tools (its branch, `tools/`) with a route line changed in
+  a scratch worktree; unit W's and W2's measures are those tools plus a few lines that read each line's rows, gaps and
+  edges, easily rewritten from the tables above.
+
+## FOR THE JOINER (LOOK HOUSES 3)
+Rows this lane has appended, census by census: `tests/security/houseDescReadCensus.test.js`, one row, Institutions' (LOOK
+HOUSES 1; 20 found against 19 pinned, as E-21 point 5 rules). This seat appended none. The module's two files arrive on
+this branch by the pick e0863078df, the same bytes as the look's lane's 85e24b99e0.
+
+## FOR THE OWNER'S SIGNING (LOOK HOUSES 3)
+Nothing new. The security census's total (19 pinned, 20 found) stands as E-21 point 5 left it.
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch `lane/dossier-look-houses-2026-12-11` by name, stand at its tip; `npm ci`; the signing tool EQUAL (202, 202).
+2. Read the record from E-40 on (E-40 point 4, E-41, E-43 point 1, E-45 point 2, E-46 and anything newer naming the
+   houses), and this STATE's LOOK HOUSES 3 and LOOK HOUSES 2 sections whole.
+3. UNIT 1, Services' twin, as the start file `prompts/START-LOOK-HOUSES-3.txt` (on the record) gives it, with these
+   facts found here: the module is on this branch (e0863078df) and Institutions' guard shows how a guard uses it (the
+   arm "THE PATTERN'S GUARD": `pagesOf`, one mount a side through `trackReads`, the order lists, `attributeFaults` with
+   named constants, `readFaults`; the module's stand-in for the backend declared in the guard's own file). The whole
+   table on all sixty for Institutions ran in about 4 min 48 s on this container: measure Services' and apply E-40
+   point 4 (ii). Apply the draft, add the band (E-29 point 2), the link's constant and the mentions' form (E-28 point
+   6), the clear control's mark in the sheet, and the arms of the start file's step 3; commit the guard red, then the
+   twin green with its plants; the two patches leave the tree in that commit. A run-in line of names, if Services
+   grows one, takes Institutions' form as unit W and W2 left it (the space between names, sized by the sheet).
+4. UNIT 2, the minting with names resolved, as the start file gives it.
+5. When the record names the kit's "?" commit: pick it whole; mint the houses' pages carrying a "?" in a commit of
+   their own.
+
+## CLOSE
+`LOOK HOUSES 3 STOP <unit 1, before the build: the context line>`: units W, 0 (with the module's pick) and W2 BUILT and
+pushed; unit 1 and unit 2 not started; the resume plan above.
+
 # LOOK HOUSES 2 (the eighteenth chair; `git rev-parse HEAD` at seating: aeee942f9f95ddddbccedf45b4836394a33df9b6, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name before the first mint of 16:35 UTC, 2026-12-11)
 
 The units: 0, the label on a phone (E-25 point 4); then, as the chair ruled after seating, 0b (E-27 point 3), 0c (E-28 point 5), 0d (E-28 point 6); 1, Services' twin. `signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL.
