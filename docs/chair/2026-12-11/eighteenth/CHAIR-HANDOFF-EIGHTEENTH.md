@@ -1174,3 +1174,63 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 11. WITH THE OWNER after this entry and unanswered, none holding a seat: every picture set since 14:31 UTC with
     its lines to strike; the Institutions line (E-21); the ground's four strikes (E-22); Create's search as built
     (point 9). To come to him: the sign-in roads old beside new when built.
+- **E-25 INSTITUTIONS' TWIN IS BUILT WHOLE; THE FIRST PRICE OF A TAB; THE LABEL ON A PHONE RULED (written 16:26 UTC on
+  2026-12-11).**
+  - 1. THE LANES, counted after each event of this entry. CLOSED: LOOK HOUSES 1. SEATED: SITE-PAGE SIGNIN 15. FOUR ARE
+    ACTIVE: SITE-PAGE CREATE P, SITE-PAGE SIGNIN 15, LOOK FACE CHECK 1, LOOK LEDGER 1. The houses' branch has NO
+    WRITER (the security reader reads it at ee5e103f67 and writes nothing there). The next free slot is the houses'
+    (point 6).
+  - 2. LOOK HOUSES 1 CLOSED, `LOOK HOUSES 1 BUILT aeee942f9` (its word read at 16:21 UTC; the session read idle with
+    nothing unpushed, its turn ended at 16:19 UTC; the branch's tip read by name at 16:21 UTC,
+    aeee942f9f95ddddbccedf45b4836394a33df9b6). After the two commits of E-24 point 8: a7b314d00, FOUR NEW SAMPLE
+    PAGES, `look-houses-institutions[-players]-{city,thorp}.html`, with the frozen towns they are minted from and
+    their tool; appended only: the samples' registry, the list of the look's pages, one entry of the mutation
+    manifest; no page already minted moved a byte and the index gained four lines. aeee942f9, THE HAIRLINE BETWEEN
+    HOUSES, found by the seat LOOKING at its own pictures: the twin's wrapper for a link's landing made every house a
+    first child, so the kit's rule that spares a first child its hairline spared them all; given back in the twin's
+    own sheet and the four pages minted again. As reported: at the tip 5 files by name, 33 tests green; at the pages'
+    commit 10 files, 89 of 90, the one red the base's own (the mutation manifest's count of files, red with the same
+    two files without this lane's entry); the signing tool EQUAL after every commit.
+  - 3. THE CHAIR'S EYE ON THE BUILT PAGES, rendered by the chair from the minted pages in a scratch browser at 1440
+    and at 390 and set beside the shown page of the same town (nothing of it pushed). The roll reads as the shown page
+    reads: the category in the margin once a run, the name, the description, three short lines, a hairline between
+    houses, the status word in its red beside the name. WHAT A PERSON SEES DIFFER FROM THE SHOWN PAGE, each named by
+    the seat and each the owner's to strike: no frame (not this unit's); the house names plain bold where the shown
+    page underlined them; the contact row as the live card prints it, "Connection:" in reading type, where the shown
+    page set a capitals label (with the owner already, E-5 point 6); the names of a Backs or Services line parted by a
+    gap, as the live card parts them, where the shown page parted them with commas. On a minted page a name is plain
+    text and a gap parts two names weakly; in the product each name is a link. The chair's recommendation to him: the
+    commas of the shown page. Nothing is built on it.
+  - 4. RULED, THE LABEL ON A PHONE. On the twin at a phone's width, a Backs or Services line whose names do not all
+    fit beside the label drops whole under it and leaves the label alone on its line, so that one card holds lines of
+    two forms; the shown page runs the names on after the label and wraps them as words wrap. RULED: AS THE SHOWN
+    PAGE: the first name stands on its label's line wherever the two fit, and the names wrap one by one. It is the
+    form the owner was shown, no word changes, and the cure is in the twin's own markup or sheet. It is the next
+    houses' seat's unit 0, a commit of its own, the four pages minted again. ITS PROOF: an arm if the lane has a means
+    to read a minted page in a browser inside a test; if it has none, measured in a scratch browser on every such line
+    at both widths, the figures in STATE, and NAMED NOT ARMED for the switch's seat, together with the hairline of
+    point 2, which stands unarmed too. A look's guarantee about where a thing stands can be armed in the product's own
+    browser cases only once its tab is routed.
+  - 5. THE FIRST PRICE OF A TAB, WHOLE. LOOK HOUSES 1 was seated at 15:21:52 UTC and closed at 16:19 UTC: 57 minutes
+    for one tab's measure, guard, twin, pages and pictures, with a stop of about seven minutes inside it. The harness
+    read its context at 404,788 at the close against its own estimate of 285,000. THE LOOK'S COUNT, from the reader's
+    table (LOOK CHECK 1, its Q1): 22 tabs; a twin is built for 2 (Economics, Institutions); 1 is in building
+    (Resources); to 3 the roadmap assigns no device (Rumors and News, War, Faith: whether they take the look's type
+    with the frame is measured with the frame's lane); 16 are to build, of which DM Notes, AI Notes and the Chronicle
+    are one page. THE CHAIR'S ESTIMATE, given to the owner as an estimate and no more: 12 to 14 sittings of about an
+    hour; with three look lanes abreast, five to six hours of the clock. NOT IN IT: the frame, the section list and
+    the voice as live components; each family's security reading and its pictures; every switch, whose price LOOK
+    LEDGER 1 is measuring; the owner's answers. WHAT WOULD RAISE IT: Power, People and Relationships are larger than
+    Institutions; a tab that prints a thing no device carries stops.
+  - 6. `prompts/START-LOOK-HOUSES-2.txt` IS ON THE RECORD WITH THIS ENTRY: unit 0, the label of point 4; unit 1,
+    SERVICES' TWIN. Nothing of Services was ever shown to the owner, so no form is invented: it is drawn with the
+    houses' forms as Institutions' twin uses them and, for its folds, with the fold as Economics' twin carries one; a
+    thing no device carries is a stop. The pattern's conditions are read from the record after its measure and before
+    its build. One tab a seat. Its context line is 300,000 by its own estimate, by point 5's measure. IT IS SEATED AT
+    THE NEXT FREE SLOT.
+  - 7. SITE-PAGE SIGNIN 15 SEATED at 16:22:31 UTC, session_01FE9mEtH4g6pB5MW4CAQi6u, on
+    `lane/site-page-signin-2026-12-08` from b207fd3d44 (the tip read by name at 16:21 UTC; its predecessor read idle
+    with nothing unpushed), with `prompts/START-SITE-PAGE-SIGNIN-15.txt` whole in its seating message.
+  - 8. OWED TO THE OWNER FROM THE HOUSES, for a pictures seat when a slot is cheap, one seat for Institutions and
+    Services together: each twin mounted with the voices beside its live tab for the same town, both audiences, desk
+    and phone. Until then he has the chair's three panes of the minted pages (point 3), sent with this entry.

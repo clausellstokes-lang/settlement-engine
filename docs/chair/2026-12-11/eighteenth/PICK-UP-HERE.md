@@ -39,6 +39,7 @@ pick-up file says.
 | SITE-PAGE SIGNIN 12 (builder) | `lane/site-page-signin-2026-12-08` | 14ce9f7cb0 | `prompts/START-SITE-PAGE-SIGNIN-12.txt` | `SITE-PAGE SIGNIN 12 BUILT <sha>` or `SITE-PAGE SIGNIN 12 STOP <where>` |
 | SITE-PAGE SIGNIN 13 (builder), successor of 12 | `lane/site-page-signin-2026-12-08` | 2967f14767 | `prompts/START-SITE-PAGE-SIGNIN-13.txt` | `SITE-PAGE SIGNIN 13 BUILT <sha>` or `SITE-PAGE SIGNIN 13 STOP <where>` |
 | SITE-PAGE SIGNIN 14 (builder), successor of 13 | `lane/site-page-signin-2026-12-08` | 569cd1fff2 | `prompts/START-SITE-PAGE-SIGNIN-14.txt` | `SITE-PAGE SIGNIN 14 BUILT <sha>` or `SITE-PAGE SIGNIN 14 STOP <where>` |
+| SITE-PAGE SIGNIN 15 (builder), successor of 14 | `lane/site-page-signin-2026-12-08` | b207fd3d44 | `prompts/START-SITE-PAGE-SIGNIN-15.txt` | `SITE-PAGE SIGNIN 15 BUILT <sha>` or `SITE-PAGE SIGNIN 15 STOP <where>` |
 | SITE-GROUND 14 (builder) | `lane/site-ground-2026-12-08` | e324574a81 | `prompts/START-SITE-GROUND-14.txt` | `SITE-GROUND 14 BUILT <sha>` or `SITE-GROUND 14 STOP <unit>` |
 | SITE-GROUND 15 (builder), successor of 14 | `lane/site-ground-2026-12-08` | 80a376809e | `prompts/START-SITE-GROUND-15.txt` | `SITE-GROUND 15 BUILT <sha>` or `SITE-GROUND 15 STOP <step>` |
 | SITE-GROUND 16 (builder), successor of 15 | `lane/site-ground-2026-12-08` | 51ad87fd32 | `prompts/START-SITE-GROUND-16.txt` | `SITE-GROUND 16 BUILT <sha>` or `SITE-GROUND 16 STOP <where>` |
@@ -201,6 +202,14 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   LOOK HOUSES 1 pushed the twin green, ee5e103f67; its guard's arm (b) is turned red by no plant on a players' page,
   named and left for the security reader. SITE-PAGE CREATE P pushed its picture, ed9ff8a373, looked at by the chair
   and SENT TO THE OWNER. ACTIVE NOW, FOUR: CREATE P, LOOK HOUSES 1, LOOK FACE CHECK 1, LOOK LEDGER 1.
+- INSTITUTIONS' TWIN IS BUILT WHOLE (E-25): LOOK HOUSES 1 CLOSED `BUILT aeee942f9`, idle with nothing unpushed; its
+  four sample pages are minted for both audiences; the chair rendered them and SENT THREE PANES TO THE OWNER. RULED
+  (E-25 point 4): on a phone the names of a Backs or Services line run on after their label, as on the shown page; it
+  is the next houses' seat's unit 0. THE FIRST PRICE OF A TAB (E-25 point 5): 57 minutes from seating to close; of 22
+  tabs, 2 twins are built, 1 is in building, 3 take no device, 16 are to build; the chair's estimate, 12 to 14
+  sittings. `prompts/START-LOOK-HOUSES-2.txt` is on the record (the label, then Services' twin); LOOK HOUSES 2 TAKES
+  THE NEXT FREE SLOT. SITE-PAGE SIGNIN 15 SEATED at 16:22:31 UTC on 2026-12-11, session_01FE9mEtH4g6pB5MW4CAQi6u, from
+  b207fd3d44. ACTIVE NOW, FOUR: CREATE P, SIGNIN 15, LOOK FACE CHECK 1, LOOK LEDGER 1.
 
 ## The owed work, carried line by line from T-68 point 5
 
