@@ -1277,7 +1277,8 @@ The table, with its figures, went to the chair by message (sent 20:36 UTC).
 | FROZEN | does not hold at the base; CURED (below) |
 | NARRATED | does not hold at the base; CURED (below) |
 | STALE | does not hold at the base (the guarantee's second sentence); NOT BUILT (the resume plan) |
-| FORMER | holds by the guarantee's words; a ruling is asked of the chair |
+| FORMER | holds by the guarantee's words; a ruling is recorded (E-53 point 2 (b)) |
+| UNMARKED | not executed: the seat's context line (asked by the chair, E-53 point 2 (c)) |
 | WORLD | holds |
 THE OWNER'S QUESTION, as answered (E-48 point 8): the guarantee's words hold on a share's frozen copy taken before the
 hide. FROZEN is that row.
@@ -1330,5 +1331,40 @@ once each, the answer byte equal on a record that hides nothing and on one that 
 ARM: `tests/security/servedReadCost.pglite.test.js`, red alone at 5d7fe53dc (1 of 4), green at 7b8c02809 (4 of 4). PLANT the
 fence out: red; 217 restored, sha256 374f785ba44369949badb51b1092bbd0793f06582e50e1ed7c17e4c40551fa91 before and after.
 GREEN BY NAME at 7b8c02809 (one run): the list of unit 2 with `servedReadCost`, 305 of 305.
-THE HASH RUN (base 5d7fe53dc against 7b8c02809, both chains, both record sets): RUNNING at this push; its figures and the
-md5 table follow in the close.
+BY LABEL (E-53 point 7): this arm was run by neither SERVER-VEIL 15 nor its reader.
+
+## UNIT 3: THE HASH RUN AND THE TABLE FOR THE OWNER'S SIGNING (written 2026-12-11 22:21 UTC; CONFIRMED)
+THE HASH RUN (base 5d7fe53dc against 7b8c02809, the seat's last commit that changes a function; both chains, the lane's 240
+and the reader's 570 records, per record and at full size; `S=<scratch> sh measure/jobs.sh base tip`, then `S=<scratch>
+python3 measure/compare.py base tip`, the trees as worktrees in `<scratch>` with node_modules linked and the records by
+`measure/gen-records.mjs`): every job ended with exit 0 (116 of 116); 16,800 answers compared, 0 DIFFERENCES and 0 missing on
+every road, both chains, both sets (lane 2,522 keys, reader 5,878 keys, on each chain). Its records carry no frozen copy
+and no narrated copy; the held copies themselves are proven by the arms.
+FOR THE OWNER'S SIGNING (md5 of each body, old at 5d7fe53dc beside new at 7b8c02809, both chains alike; `node
+measure/catalog.mjs <out> hosted|nodefaults` in each tree; 13 failures on each chain, the same old and new):
+  get_gallery_dossier(text)                 10eb922757a9461794309fb0fe07789b  ->  04f1055d8f9c3d46cb60f103f0ba9f84
+  _party_link_served(settlements)           4e591de6c1b66d5b1b4988ca4091250d  ->  284e56a724c73195a3ab0067580946f2
+  NEW, revoked from public, anon and authenticated (execute held by its owner alone; with the hosted defaults service_role
+  too, as every helper of the lane):
+  _gallery_unseen_powers(jsonb,jsonb)       e59fdc15e000c451230420ce23c41b08
+  Grants of the two readers unchanged. Every other function's body and grant: equal old and new.
+
+## FOR THE READER SEAT (this seat's rows; the table above continues)
+| unit | commit(s) | guarantee | arms (file) | plants |
+| 16.1 | 92cf5f281 | a copy held before the hide (a share's frozen copy, a narrated copy) is served as the town is | `tests/security/servedHeldCopies.pglite.test.jsx` | (l), (m), (n) and the twin (above) |
+| 16.2 | 7b8c02809 | (L) a served read computes its served record once; its answer does not move | `tests/security/servedReadCost.pglite.test.js` | the fence out (above) |
+TESTS WHOSE TEXT THIS SEAT EDITED: `tests/security/functionGrantClasses.js`, one row added (word for word in unit 2 above).
+No test title changed; no golden re-recorded; `supabase/applied-head.json` and `supabase/functions` untouched; no bundle.
+
+## FOR THE JOINER
+No id family is touched by this seat. The new helper reads a power's name by the lane's one rule (`_gallery_power_name`, the
+twin of `src/domain/factionRefs.js :: factionDisplayNameOf`): where that rule moves, the twin's pins go red at the join.
+
+## SERVER-VEIL 16 CLOSES: BUILT 7b8c02809 (FROZEN, NARRATED and the fifth red cured; written 2026-12-11 22:21 UTC)
+RESUME PLAN, by label, for a successor alone (`npm ci`; fetch this branch and fast-forward; the arms by name as "HOW THE
+SERVED HARNESS IS RUN" says; particulars from the chair by message):
+1. STALE: does not hold (the guarantee's second sentence). Cure in the lane's form: an arm beside (f) to (n), red first, its
+   plant; server and twin together; then the hash run and the md5 table again.
+2. UNMARKED: the chair's question (E-53 point 2 (c)), by execution on every road beside a marked control; the fact by
+   message, a label and one word here.
+3. FORMER: the guarantee's new sentence for a successor (E-53 point 2 (b)); what a cure needs went to the chair by message.
