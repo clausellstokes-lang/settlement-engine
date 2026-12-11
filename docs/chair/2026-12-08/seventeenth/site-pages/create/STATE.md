@@ -1797,3 +1797,51 @@ By this seat's own estimate its context stands near 120,000 of its 160,000 line 
 (11)'s measure, the two panels' group state, its arms red first with plants, any census rows re-made by the census's
 own tool, two request walks of about 16 minutes, its picture) will not fit, and a commit is not started that cannot be
 pushed whole. This seat closes after commit 3 and its picture; the RESUME PLAN below starts commit 4.
+
+### RESUME PLAN (for a successor, from this section, M's and the start file START-SITE-PAGE-CREATE-N.txt's points (7) to (12))
+0. `npm ci`. Base trees in detached worktrees outside the repository with `node_modules` linked; never `git stash`.
+   The Chromium arm runs with a scratch config: `import base from '<tree>/playwright.config.js'; export default { ...base,
+   testDir: '<tree>/e2e', webServer: base.webServer.map((w) => ({ ...w, cwd: '<tree>' })), projects: [{ ...base.projects[0],
+   use: { ...base.projects[0].use, launchOptions: { executablePath: '/opt/pw-browsers/chromium' } } }] }`, then
+   `npx playwright test create-search-held --config <it> --trace off`. It is green at commit 3's tip (4 of 4).
+1. COMMIT 4, A GROUP THAT HOLDS A MATCH OPENS (points (7) to (12)). FACTS THIS SEAT READ (not built on):
+   a. POINT (11) FIRST, on commit 3's tip: the key-to-paint time of the first letter typed, ten runs, groups shut, then
+      every matching group open. A way: Chromium's Event Timing (`PerformanceObserver` type `event`, durationThreshold
+      16) gives each event's time from the key to the next paint; take the longest of the key's events. "Every group
+      open" today: Services' Expand All opens every shown house; Institutions' Expand All opens its categories only
+      after a Collapse All (CategorySection opens on the edge true to false of `allCollapsed`, which starts false), so
+      press Collapse All, then Expand All. STOP with the table if open's median is over twice shut's or over 100 ms.
+   b. WITH A TEXT, BOTH PANELS SHOW ONLY THE GROUPS THAT HOLD A MATCH (`servicesMatching`, `institutionsMatching`), so
+      "a group that holds a match" is every group drawn while a text stands; "a group with no match keeps its state"
+      means its state must outlive its absence.
+   c. SERVICES (`ServicesTogglePanel.jsx`): `expanded` is a map by house key in the panel, so it outlives a house's
+      absence. With a text: a house's open = the hand's choice while the text stands, else true; the hand's choices
+      kept in a second map emptied when the text empties (as `ConstraintFolds` does for the folds); Expand All and
+      Collapse All as today (they write the map in force: decide and say which).
+   d. INSTITUTIONS (`InstitutionalGrid.jsx`): each `CategorySection` holds its own `collapsed` and `localOverride` and is
+      UNMOUNTED when the text filters its category out, so today a category opened by hand, hidden by a text and shown
+      again comes back shut. Point (9) needs the open state lifted into the grid (a map by category, the same two-map
+      rule as Services), keeping today's Collapse All / Expand All edges exactly (point (8)). Any import or line added
+      to InstitutionalGrid.jsx must leave line 249 where it is (proseNumerics pins it by address): add below it.
+   e. POINT (10): the groups fire no analytics today (only the folds' onFirstOpen); confirm by grep and say so.
+   f. POINT (12): the census walk (`tests/helpers/createCensus.js` `requests`) types "Ashford" into the field; if the
+      groups it opens add rows to the captures or acts to the walk, those rows are re-made ONLY by the census's own
+      capture (`takeAdvanced`, as M did), old beside new in STATE; any other row moving is a STOP.
+   g. ARMS in `tests/components/sectionSearch.test.jsx` (new describe blocks; no test file added), red first at commit
+      3's tip with a plant each; then the picture at 1440, a text matching in two folds, the matching groups open, base
+      beside built (M's `tools/shootSearch.mjs` takes a text).
+2. Then Available Services' (e2) and Institutions' (e3) insides and section (f): I's and J's RESUME PLANs, unchanged.
+
+### PUSHED
+Commit 3: 89571cab1 (the hook's three gates passed, exit 0). Picture, pushed alone: 5fb5a12dd (`pictures-n-held/`, its
+README says which tree each picture is of; the tool `tools/shootHeld.mjs`): at 1440, Available Services opened with every
+house expanded and the page 3,000 px past the section's title, before (8b28637c9) beside built (89571cab1). Looked at by
+this seat before the push. The pictures are to be removed in the commit before the lane's close (the join's).
+
+### THE CLOSE OF N (2026-12-11 about 13:56 UTC)
+Built: commit 3 (89571cab1), the owner's last point of the search's guarantee: the field held in view, points (1) to
+(6), each arm red at the base or a hold there (said which), green at the tip, with its plant; no census row, request,
+golden or picture of record moved. Picture pushed (5fb5a12dd). NOT started: commit 4 (the chair's pick: a group that
+holds a match opens), for want of context; its RESUME PLAN is above. Reds at the base in the join's files: unchanged.
+
+SITE-PAGE CREATE N BUILT 89571cab1 (commit 3; picture 5fb5a12dd; commit 4 not started)
