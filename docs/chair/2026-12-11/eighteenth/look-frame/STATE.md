@@ -200,11 +200,20 @@ search's slip. A successor starts here:
 1. `npm ci`; read this file's LOOK FRAME 3 section whole and the record's entries after E-57; run by name the samples' two,
    `sectionListLive` (17), `lookPatternGuard` (12), the kit's three (`organicInfoPill`, `organicVerb`, `organicIndexTabs`),
    the eighteen walkers (the base's 5 files and 10 tests, no more) and the signing tool (202 / 202).
-2. UNIT A as `START-LOOK-FRAME-2.txt` gives it, less the pick (done, af70cd1820).
-3. UNIT C as `START-LOOK-FRAME-3.txt` gives it (the seal off the PENDING list; the Gallery's line its host's), on B2's measure
+2. FIRST, THE CHAIR'S TWO AMENDMENTS OF 22:24 UTC (its message; the record's E-59), which reached this seat at 22:32 UTC,
+   after the one minting (2910049a2) was pushed, so they are a second minting, said so to the chair: (a) THE NARRATED CHOICE
+   loses its box and its circles: two words at the bar's right on the name's line, the view shown in the bar's gold and not
+   underlined (as the current step), the other in the bar's ink with the verb's own underline (it acts); no border, no drawn
+   radio circle, no fill; for a screen reader ONE NAMED GROUP that says which view is shown; both words reached by the
+   keyboard; the bar's focus ring; the pressable height as now (`ViewChoice` in `LookRail.jsx`, `.lk-rail-bar__choice` and
+   `__opt` in `look-rail.css`; read E-59 for the group's name before writing any word). (b) THE PHONE'S OPENED "ACTIONS"
+   spans the row under 30rem (its left and right the row's, its top the row's own rule); from 30rem to 60rem it keeps its
+   18rem at the right (`.lk-rail-row__menu`). Mint with the samples' own tool; pictures of both, old beside new, to the chair.
+3. UNIT A as `START-LOOK-FRAME-2.txt` gives it, less the pick (done, af70cd1820).
+4. UNIT C as `START-LOOK-FRAME-3.txt` gives it (the seal off the PENDING list; the Gallery's line its host's), on B2's measure
    and R4/R5's (this file). The kit's verb can now carry an action (K2 picked), which the rail's live part waits on; the
    part itself waits on the owner's sight of unit R's pictures (the chair's to say).
-4. The search's slip, after unit C.
+5. The search's slip, after unit C.
 THE SCRATCH (lost with this container): today's app on `npm run dev -- --mode e2e` (5173) and the configured build on 5174
 (`VITE_SUPABASE_URL=https://mock.supabase.co`, `VITE_E2E_LOCAL_DATA=false`); the towns born in the app's store
 (`updateConfig({ settType, magicExists: true })`, `generateSettlement(seed)`, seeds `look-city`, `look-thorp`); the owner as
