@@ -1,4 +1,7 @@
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Rule from './Rule.jsx';
+import Button from '../primitives/Button.jsx';
+import { slugify } from '../../kernel/slugify.js';
 import { DEVICE_CHOICES, headIn, orderParticulars, accentOf, boxesFor, TOTAL_WORD } from '../../design/organic/deviceChoices.js';
 
 /**
@@ -52,12 +55,101 @@ export function SectionHead({ children, pill = null, as: Tag = 'h2', id, headCas
   );
 }
 
-/** The circled "?" pill, kept by the owner's ruling (X-42): the circle painted, the plain words in its tip. */
+/**
+ * Where the opened words of a "?" lie (unit K1, E-39 point 4): under the "?" (above it where the window has no room
+ * below), as wide as the words ask or the window less its edges, moved left or right so that the whole of them lies
+ * inside the window. A pure function of three boxes in the window's pixels: the "?", the words, the window.
+ * @param {{ left: number, right: number, top: number, bottom: number }} pill
+ * @param {{ width: number, height: number }} tip
+ * @param {{ width: number, height: number }} view
+ */
+export function pillTipPlace(pill, tip, view, gap = 6, edge = 8) {
+  const width = Math.max(0, Math.min(tip.width, view.width - 2 * edge));
+  const left = Math.min(Math.max(pill.left, edge), Math.max(edge, view.width - edge - width));
+  const below = pill.bottom + gap;
+  const above = pill.top - gap - tip.height;
+  const top = below + tip.height <= view.height - edge || above < edge ? below : above;
+  return { left, top: Math.max(edge, Math.min(top, view.height - edge - tip.height)), width };
+}
+
+/**
+ * The house's Button with every inline mark of its box unset (the flows' filter words do the same, EconomicsLedger.jsx ::
+ * AS_WORDS), so that the kit's sheet alone draws the "?" and the button draws nothing of its own.
+ */
+const NO_STORE = () => () => {};
+const RUNNING = () => true;
+const TYPESET = () => false;
+const AS_DRAWN = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
+  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
+  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, cursor: undefined, opacity: undefined,
+  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
+
+/**
+ * The circled "?" pill, kept by the owner's ruling (X-42): the circle painted, the plain words in its tip. IT WORKS AS
+ * THE LIVE "?" WORKS (primitives/InfoPill.jsx; E-38 point 3): a real button (the house's) the keyboard reaches; hover or focus shows
+ * the words; a press toggles them (a phone has no hover); Escape and a press outside close them, however they were
+ * opened; the words are its description, open or closed, under the name the live part spells from the same words. Opened,
+ * the words are set in the page's top layer where the browser has one, so nothing of the page lies over them, and placed
+ * inside the window (pillTipPlace). Nothing is stored. Typeset without a script (the sample pages), the sheet shows the
+ * words on hover as before; the device takes them over once it runs.
+ */
 export function InfoPill({ text }) {
+  const [open, setOpen] = useState(false);
+  const running = useSyncExternalStore(NO_STORE, RUNNING, TYPESET); // true where the device runs, false when typeset
+  const pinned = useRef(false);
+  const ref = useRef(null);
+  const tipRef = useRef(null);
+  const id = `info-pill-${slugify(text, { max: 48 })}`;
+  const show = () => setOpen(true);
+  const close = () => { pinned.current = false; setOpen(false); };
+  const letGo = () => { if (!pinned.current) setOpen(false); };
+  const press = () => { if (pinned.current) close(); else { pinned.current = true; setOpen(true); } };
+
+  useLayoutEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (e) => { if (ref.current && !ref.current.contains(e.target)) close(); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('keydown', onKey);
+    const tip = tipRef.current;
+    const lifted = !!(tip && typeof tip.showPopover === 'function');
+    const place = () => {
+      if (!tip || !ref.current) return;
+      const q = ref.current.getBoundingClientRect();
+      if (!q.width) return; // no layout (a document without a window's boxes): nothing to place
+      tip.style.setProperty('--lk-pill-width', '');
+      const r = tip.getBoundingClientRect();
+      const at = pillTipPlace(q, { width: r.width, height: r.height }, { width: window.innerWidth, height: window.innerHeight });
+      tip.style.setProperty('--lk-pill-width', `${at.width}px`);
+      const h = tip.getBoundingClientRect().height;
+      const fit = pillTipPlace(q, { width: at.width, height: h }, { width: window.innerWidth, height: window.innerHeight });
+      tip.style.setProperty('--lk-pill-x', `${lifted ? fit.left : fit.left - q.left}px`);
+      tip.style.setProperty('--lk-pill-y', `${lifted ? fit.top : fit.top - q.top}px`);
+    };
+    if (lifted) {
+      tip.setAttribute('popover', 'manual');
+      try { tip.showPopover(); } catch { /* already shown */ }
+    }
+    place();
+    window.addEventListener('scroll', place, true);
+    window.addEventListener('resize', place);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', place, true);
+      window.removeEventListener('resize', place);
+      if (lifted) {
+        try { tip.hidePopover(); } catch { /* already hidden */ }
+        tip.removeAttribute('popover');
+      }
+    };
+  }, [open]);
+
   return (
-    <span className="lk-pill">
-      <span className="lk-pill__q" aria-label="What this shows" role="img">?</span>
-      <span className="lk-pill__tip" role="tooltip">{text}</span>
+    <span ref={ref} className={cx('lk-pill', running && 'lk-pill--running', open && 'lk-pill--open')}>
+      <Button className="lk-pill__press" style={AS_DRAWN} aria-label="What this shows" aria-describedby={id} aria-expanded={open}
+        onClick={press} onMouseEnter={show} onMouseLeave={letGo} onFocus={show} onBlur={letGo}><span className="lk-pill__q">?</span></Button>
+      <span className="lk-pill__tip" id={id} role="tooltip" ref={tipRef}>{text}</span>
     </span>
   );
 }
