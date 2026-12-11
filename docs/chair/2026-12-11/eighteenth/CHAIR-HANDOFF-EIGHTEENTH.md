@@ -578,3 +578,68 @@ The pick-up file beside this one is kept current; this file is the record of rul
     the re-cast of the old claim. FOUR LANES ARE ACTIVE: SITE-GROUND 16, SITE-PAGE CREATE O, SITE-PAGE SIGNIN 13, LOOK
     MERGE 2.
   - 6. TOLD TO THE OWNER in the chat with this entry: the step, in a person's words, as his to strike.
+- **E-14 SITE-PAGE SIGNIN 13 CLOSES AFTER ITS PICTURES AND ITS SUCCESSOR IS SEATED WITH A LONGER LINE; LOOK MERGE 2
+  STOPS ON THE RE-MINT: THREE SAMPLE PAGES FOLLOW THE LIVE PLAYERS' PAGE, NOT ONE, AND A TEST'S PIN FOLLOWS THE PAGE'S
+  AUDIENCE (written 14:56 UTC on 2026-12-11).**
+  - 1. THE RECORD'S THIRTEENTH PUSH landed at 14:48:11 UTC on 2026-12-11 (85d4335552 to ca9df87d34, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-13, and SITE-GROUND 16's start file is
+    on the remote.
+  - 2. THE POP-UP'S PICTURES (SITE-PAGE SIGNIN 13's P4), pushed alone at 9748394ba6: 21 pairs, today on the left (the
+    lane's root, 15a9dfd50) and built on the right (2967f14767): the three addresses at 1440 by 900 and at 390 by 844;
+    the pop-up opened from About in seven states at both sizes; signing in at 1440 by 600. EACH LOOKED AT BY THE CHAIR
+    and SENT TO THE OWNER in the chat at about 14:45 UTC on 2026-12-11, with what a visitor sees change, the words
+    that leave old beside new (they stand in the lane's STATE), which tree the right-hand pane is of, and what is not
+    in it yet (P5 to P9). ONE FLAG OF THE CHAIR'S OWN went with them: a refused sign-in is now a quiet red line where
+    today it is a box with a red bar, and an error should not be easy to miss. It is his to strike or to ask louder;
+    nothing waits on it and nothing is built on it.
+  - 3. SITE-PAGE SIGNIN 13 CLOSED, `SITE-PAGE SIGNIN 13 STOP <P5, before it>` at c1a7ca8fbd (its word read at 14:48
+    UTC). The chair's ruling that P8 is a measure only (E-12 point 5) reached it after its close; it wrote the ruling
+    into its resume plan and pushed, 569cd1fff2 (the lane's tip read by name; the session read idle with nothing
+    unpushed at 14:51 UTC). P5 to P9 are not started. A CORRECTION OF THE CHAIR'S OWN: that resume plan dates the
+    ruling "14:35 UTC", a label the chair's message gave from memory; the clock has it between 14:34 and 14:37 UTC, as
+    E-12 says. Nothing of the ruling changes.
+  - 4. A LESSON FOR SEAT CRAFT. The 21 pairs took most of that builder's context, because a seat looks at each picture
+    it takes. FROM NOW a lane's picture set goes to a seat that takes pictures and changes no source, on a branch of
+    its own cut from the lane's tip, as the look's did; a builder's brief asks for the one or two pictures that prove
+    its own step and no more.
+  - 5. SITE-PAGE SIGNIN 14 SEATED, session_01FE9mEwUPdsdwrjFVNjVo1v, at 14:52:49 UTC on
+    `lane/site-page-signin-2026-12-08` from 569cd1fff2 (`prompts/START-SITE-PAGE-SIGNIN-14.txt`; its text went whole
+    in the seating message). Its work is P5 to P9 in the resume plan's order: the arms, each shown red by a plant;
+    then the tool taught the tab walk's wrap, the citation's measure, the table of retired rows, and the three page
+    files with their tests; then the three roads that open the pop-up in place; P8 as a measure only; P9. No picture
+    is asked of it. ITS CONTEXT LINE IS 240,000 BY ITS OWN ESTIMATE, raised from the 160,000 of the earlier seats: of
+    the two before it, one closed after three steps and one after the pictures alone, each close costs the lane a
+    hand-over and the chair a brief, and a seat's window is far larger than that line. Each of its messages ends with
+    its own estimate, so that the next seat's line is set by measure and not by habit. FOUR LANES ARE ACTIVE:
+    SITE-GROUND 16, SITE-PAGE CREATE O, SITE-PAGE SIGNIN 14, LOOK MERGE 2.
+  - 6. LOOK MERGE 2 STOPPED before the re-mint (its word read at 14:53 UTC, sent at about 14:51). Seated at
+    3c5330b5b8; the signing list's tool at its base: 202 red, 202 list, EQUAL. The cure of unit 5 is built and not yet
+    committed: guards (a) to (d) green, 13 of 13, the seven tests of guard (a) red at the base. THE SURPRISE: the
+    drift guard of the look's minted pages stops at its first stale page, so the reader's report named one. Measured
+    whole, THREE pages are stale at the lane's base, all for the join (the players' page no longer prints one line of
+    the desk's), and the cure changes the same three: `look-f2-economics-players-city`,
+    `look-f2-economics-players-thorp`, `look-f3-economics-players-city`. With the three minted again, one test of the
+    look's own goes red: `organicOneForm`, KIND 4, whose pin on the two players' city pages holds the owner's page's
+    words ("Contributes 3" and the tail "of income", where a players' page now prints the tail "of the income listed",
+    as the live players' page does).
+  - 7. RULED at 14:55 UTC on 2026-12-11, by message and binding from this entry. The chair's brief named "the one
+    sample page the drift guard names" from a report of a guard that stops at its first; the measure refutes the brief
+    and the brief gives way. (1) THE RE-MINT TAKES THE THREE PAGES in one commit. The principle that stands in place
+    of "the one page": a sample page is minted again if and only if the twin's render of it changed, and that render
+    changed only for the join or for unit 5's cure; the commit's diff under `docs/samples/organic-craft` is those
+    three files and no other; after it the drift guard is green on every minted page, shown by a run that reads all of
+    them. (2) KIND 4's PIN FOLLOWS THE PAGE'S AUDIENCE. On the two owner's pages nothing of the test changes. On the
+    two players' pages the tail is read from the one place (`src/data/printedFigureWords.js`), by import and never by
+    a copy of its string: that is how the join's own test of those words reads them, and it keeps a veto of the words
+    one edit. The own-card arm stays an exact equality, the named arm keeps its whole-line pattern and its anchor, the
+    check that a line does not name its own card is untouched. The edit goes in the commit that first makes KIND 4
+    red, so that no commit on the lane carries it red. (3) FOR THE OWNER, old beside new in STATE and in the seat's
+    message: the flow line's tail on a players' page, the income head, and the desk's line the players' pages no
+    longer print. They are the join's ruled words (the fifteenth chair's ARM P of 2026-12-05) reaching the sample
+    pages; the veto on them is his. (4) THE PICTURES stay as briefed: one page, the city's, before beside after at two
+    widths; the README says in a line each what the same change is on the other two. (5) NOT BUILT: the guard's
+    stopping at its first stale page is named in STATE as an optional follow-up and left as it is.
+  - 8. THE LIST FOR ONE SIGNING, READ BY THE CHAIR AGAINST THE PUBLIC RULE (E-12 point 7): its rows are counts of
+    words and the prints' hashes old beside new, with the guarantee each cause keeps said in words; nothing in it says
+    how a thing a page withholds could be read. The chair has not run the list's tool itself: its EQUAL is LOOK MERGE
+    1's word at its tip and LOOK MERGE 2's at its base, two runs by two seats.

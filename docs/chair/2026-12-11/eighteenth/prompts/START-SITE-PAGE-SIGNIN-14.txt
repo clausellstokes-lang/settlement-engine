@@ -1,0 +1,55 @@
+SITE-PAGE SIGNIN 14: the start file (a builder seat of the eighteenth chair; written 14:48 UTC on 2026-12-11, its
+context line and one correction added at 14:52 UTC)
+
+You are SITE-PAGE SIGNIN 14, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE SIGNIN 13 on `lane/site-page-signin-2026-12-08`
+(the expected tip is in your seating message; read it by name before anything and STOP if it differs). You are the
+lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record whole: it binds
+you.
+
+WHERE THE LANE STANDS. The owner's pick of 2026-12-09: the pop-up is the one container for signing in, creating an
+account and asking for a reset. BUILT AND PUSHED: P1 to P3 (the three addresses open the pop-up over the landing) and
+P4 (the pictures, 21 pairs, which the chair has looked at and sent to the owner). NOT STARTED: P5 to P9. No picture is
+asked of you.
+
+WHAT YOU READ. (1) On the chair's record: `docs/chair/2026-12-11/eighteenth/prompts/START-SITE-PAGE-SIGNIN-12.txt`,
+whose P5 to P9 are YOUR WORK word for word, with its guarantee, its NOT YOURS and its STOPS; and
+`prompts/START-SITE-PAGE-SIGNIN-13.txt`, whose FOUR RULINGS (i) to (iv) bind you word for word. (2) On your lane,
+`docs/chair/2026-12-08/seventeenth/site-pages/signin/STATE.md` from "## SITE-PAGE SIGNIN 12" to the file's end: what
+was built, the base's own reds, the setup, and the two resume plans; the later one, "RESUME PLAN (after SIGNIN 13)",
+gives YOUR ORDER: P5 (arms, each shown red by a plant); then P6 in this order: ruling (i)'s tool commit, ruling (iv)'s
+measure, ruling (ii)'s table, then the three page files and their tests; then P7, P8, P9. (3) The measure's plan, unit
+E and unit F of `docs/chair/2026-12-08/seventeenth/signin-one-container/STATE.md` on your lane, for P6. Each product
+file whole before you change it, and every test that reads it (a search).
+
+ONE CHANGE SINCE THOSE FILES WERE WRITTEN (the chair's entry E-12, point 5): P8 IS A MEASURE ONLY. You declare no room
+under the last line and take none away. The room between the last line or control and the paper's foot is the paper's
+own on every family and is declared in the ground's files only. At P8: measure the three mail pages as they stand on
+your tip at 1440 by 900 and 390 by 844 (the first line's top and the last line's or control's foot against the sheet's
+own box), write the figures in STATE, send them to the chair in one line, and change nothing. If a room of that kind
+is already declared in a file of your lane, name the file and the line in that message and leave it as it is. A
+CORRECTION OF THE CHAIR'S OWN: your lane's STATE dates that ruling "14:35 UTC", a label the chair's message gave from
+memory; the record's entry E-12 has it as the clock had it, between 14:34 and 14:37 UTC. Nothing of the ruling
+changes.
+
+WHAT STANDS FROM THE EARLIER FILES, in short, so that nothing is missed: a step a commit and a push; what each form
+sends, its fields, their names, kinds, order and autocomplete equal to today's; no line added to `src/App.jsx` and
+none packed (it stands at its ceiling); no other lane's row rewritten and no baseline grown; the phone census's three
+rows stay red and listed old beside new for the owner's signing, nothing re-recorded; no golden, snapshot or stored
+figure re-taken; the hosted sign-in service and `redirectTo` in `src/lib/auth.js` not touched; the two roads on the
+map and the road on the dossier's rung not built, listed with their file and reason.
+
+STATE current at every push, in a new section "## SITE-PAGE SIGNIN 14" whose first line says `git rev-parse HEAD` at
+seating: each step with its arm (red at its base or under its plant, green at its tip), its plant, its gates by name,
+the reader's table, FOR THE OWNER a line a person can read for each thing a visitor sees change, the words and the
+figures that move old beside new. CLOSE: `SITE-PAGE SIGNIN 14 BUILT <sha>` (P5 to P9, said plainly) or `SITE-PAGE
+SIGNIN 14 STOP <where>` with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 240,000 by your own estimate (raised from the 160,000 of the two seats before you: one closed after
+three steps and one after the pictures alone, and five steps are yours); a step is not started that cannot be pushed
+whole. End each message to the chair with one line, `context, by my estimate: <figure>`, so that the chair can set the
+next seat's line by measure. YOUR MESSAGES, each at most 300 words: P5's sha with its arms' table; ruling (iv)'s
+measure, (a) or (b), in one line when it is read; P6's sha; P7's shas in one message when its three roads are pushed;
+P8's figures at once; P9's paragraph; then the close. A STOP at once. Before each new step and before your close,
+fetch the chair's record and read the chair's entries newer than your seating that name your seat (COMMON point 12).

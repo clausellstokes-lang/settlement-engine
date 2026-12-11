@@ -37,6 +37,7 @@ pick-up file says.
 | SITE-PAGE CREATE O (builder), successor of N | `lane/site-page-create-2026-12-08` | 4b3ffa8a45 | `prompts/START-SITE-PAGE-CREATE-O.txt` | `SITE-PAGE CREATE O BUILT <sha>` or `SITE-PAGE CREATE STOP (O, <where>)` |
 | SITE-PAGE SIGNIN 12 (builder) | `lane/site-page-signin-2026-12-08` | 14ce9f7cb0 | `prompts/START-SITE-PAGE-SIGNIN-12.txt` | `SITE-PAGE SIGNIN 12 BUILT <sha>` or `SITE-PAGE SIGNIN 12 STOP <where>` |
 | SITE-PAGE SIGNIN 13 (builder), successor of 12 | `lane/site-page-signin-2026-12-08` | 2967f14767 | `prompts/START-SITE-PAGE-SIGNIN-13.txt` | `SITE-PAGE SIGNIN 13 BUILT <sha>` or `SITE-PAGE SIGNIN 13 STOP <where>` |
+| SITE-PAGE SIGNIN 14 (builder), successor of 13 | `lane/site-page-signin-2026-12-08` | 569cd1fff2 | `prompts/START-SITE-PAGE-SIGNIN-14.txt` | `SITE-PAGE SIGNIN 14 BUILT <sha>` or `SITE-PAGE SIGNIN 14 STOP <where>` |
 | SITE-GROUND 14 (builder) | `lane/site-ground-2026-12-08` | e324574a81 | `prompts/START-SITE-GROUND-14.txt` | `SITE-GROUND 14 BUILT <sha>` or `SITE-GROUND 14 STOP <unit>` |
 | SITE-GROUND 15 (builder), successor of 14 | `lane/site-ground-2026-12-08` | 80a376809e | `prompts/START-SITE-GROUND-15.txt` | `SITE-GROUND 15 BUILT <sha>` or `SITE-GROUND 15 STOP <step>` |
 | SITE-GROUND 16 (builder), successor of 15 | `lane/site-ground-2026-12-08` | 51ad87fd32 | `prompts/START-SITE-GROUND-16.txt` | `SITE-GROUND 16 BUILT <sha>` or `SITE-GROUND 16 STOP <where>` |
@@ -121,6 +122,14 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   the pixel, the centring, and last the no-step guarantee, which gives way at the one height where a page passes from
   long to fitting. FOR THE OWNER, his to strike: that step. SITE-GROUND 16 SEATED at 14:43:53 UTC on 2026-12-11,
   session_01FE9mEwyj1DdDy34ALXmAWm, for the floor and the centring in one design (E-13 point 5).
+- SITE-PAGE SIGNIN 13 CLOSED after the pop-up's pictures (E-14 points 2 and 3): 21 pairs at 9748394ba6, looked at by
+  the chair and SENT TO THE OWNER with one flag of the chair's own (a refused sign-in is quieter than today's); the
+  lane's tip is 569cd1fff2. SITE-PAGE SIGNIN 14 SEATED at 14:52:49 UTC on 2026-12-11,
+  session_01FE9mEwUPdsdwrjFVNjVo1v, for P5 to P9, with a context line of 240,000 (E-14 point 5). FROM NOW A LANE'S
+  PICTURE SET GOES TO A PICTURES SEAT on its own branch (E-14 point 4).
+- LOOK MERGE 2 STOPPED BEFORE THE RE-MINT AND WAS RULED (E-14 points 6 and 7): three sample pages of the players'
+  Economics follow the live players' page, not one, and are minted again in one commit; the look's own test KIND 4
+  reads the players' tail from the one place the live tab reads it; the changed lines go to the owner old beside new.
 
 ## The owed work, carried line by line from T-68 point 5
 
