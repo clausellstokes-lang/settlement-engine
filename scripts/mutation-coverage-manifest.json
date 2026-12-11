@@ -5240,6 +5240,10 @@
     "tests/security/logMask.pglite.test.js": {
       "kind": "rationale",
       "rationale": "Introduced by the LOG-MASK seat of the fifteenth chair (lane/log-mask-2026-12-05; migration 216): the event log is served with the same mask as the record: a hidden power's name is replaced by the same phrase in every line. Its catching power is EXECUTED inside the file itself: it carries one mutant per road and per rule, each re-created on the PGlite chain, shown to red its assertion and restored (the gallery dossier, a shared map's member, the printed form, the raw target, the power-event list, the map's canon gate), and the client door's mutant was run by hand on the lane (the wiring removed, its test red). WHY RATIONALE, NOT kind:'mutation': a sweep plant is validated by executing scripts/mutation-sweep.sh, whose revert is a git checkout of the mutated file against the live shared worktree, which the program's shared-tree protocol forbids (the standing reason at wf8a-faith-kind-pools-executed-2026-08-21)."
+    },
+    "tests/design/organicHousesTowns.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the frozen towns the houses sample pages render the proving Institutions roll from, each trimmed only where the live tab and the roll print exactly what they print from the whole record, and each sample page printing what the roll prints from the same record (organicLedgerTowns.test.jsx's pattern)."
     }
   },
   "meta": {

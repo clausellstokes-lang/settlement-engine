@@ -88,3 +88,18 @@ keyed by position): re-run it first.
   institutionLabelSeam.census, houseDescReader.walker, economyReadModelCoverage.walker, nameListColumns.walker,
   styleLaw.walker, rawButtonBaseline, rawColorLiteral, chainPrintSites.walker, presumedThings.walker, organicVars, the
   guard. typecheck:ratchet OK (167, ceiling 167). eslint clean. `signing-red-set.mjs`: RED 202, LIST 202, EQUAL.
+- COMMIT 3, THE PAGES (both audiences, both fixture towns; nothing routed). NEW: `tests/design/organicHousesTowns.test.jsx`
+  (the frozen towns' tool and guard, organicLedgerTowns' pattern; its own size bound 400 kB, since the city keeps its people:
+  the faces and the quote read them) and `src/components/organic/samples/towns/{city,thorp}.houses.json` (341,626 B and
+  11,161 B; minted with the registry's block set aside for that one run, since the registry imports them). APPENDED, each in
+  a block naming this lane: the registry (four entries at the array's end; the page function and its imports at the file's
+  end), `tests/design/organicSamples.test.js :: LOOK_IDS` (four ids), `scripts/mutation-coverage-manifest.json` (one
+  rationale entry for the new design test: tests/design is an enforcer directory). MINTED (`UPDATE_ORGANIC_SAMPLES=1`):
+  `look-houses-institutions-city.html` 144,351 B, `-thorp` 67,766 B, `-players-city` 139,913 B, `-players-thorp` 67,567 B;
+  `index.html` gains its four lines (+4, -0). EVERY OTHER PAGE BYTE-IDENTICAL (git: no other file under docs/samples moved).
+  The pages carry the shared sheets' own long dashes, as every minted look page does; no word of this lane's has one.
+  GATES BY NAME (16:10 UTC, 10 files, 89 of 90 green): organicHousesTowns, organicSamples, organicOneForm, organicVoice,
+  organicSectionList, organicLedgerTowns, organicFixtureLeak, organicVars, dossierMountRegistry.walker green;
+  mutationCoverageManifest RED, the base's own red (TOTALITY names `dossierDeviceCeilings.test.jsx` and
+  `organicSampleTowns.test.jsx` at the base too, read with this commit's files set aside); this lane's entry adds none.
+  `signing-red-set.mjs`: RED 202, LIST 202, EQUAL.

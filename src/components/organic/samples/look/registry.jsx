@@ -126,4 +126,39 @@ export const LOOK_SAMPLES = Object.freeze([
   ...both((t) => f3(`look-f3-overview-${t}`, `F3 · Overview with the section list, the owner's page: ${TOWN[t]}`, 'overview', t, 'owner')),
   ...both((t) => f3(`look-f3-people-${t}`, `F3 · People, the list of its groups, the owner's page: ${TOWN[t]}`, 'npcs', t, 'owner')),
   ...both((t) => f3(`look-f3-institutions-${t}`, `F3 · Institutions, the list of its category runs, the owner's page: ${TOWN[t]}`, 'institutions', t, 'owner')),
+  // LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the proving Institutions tab, unrouted, on the frozen record of
+  // each town in each page state (samples/towns/*.houses.json); the function and its imports close this file.
+  ...both((t) => houses(`look-houses-institutions-${t}`, `Houses · Institutions, the proving roll, the owner's page: ${TOWN[t]}`, t, 'owner')),
+  ...both((t) => houses(`look-houses-institutions-players-${t}`, `Houses · Institutions, the proving roll, the players' page (stamped): ${TOWN[t]}`, t, 'players')),
 ]);
+
+// ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the houses' sample pages. This registry is the one file outside the
+// proving directory that may import from it (the mount walker's PROVING TWIN arm). Declarations hoist, so the entries above
+// may name them. ──
+import InstitutionsRoll from '../../proving/InstitutionsRoll.jsx';
+import cityHouses from '../towns/city.houses.json';
+import thorpHouses from '../towns/thorp.houses.json';
+
+/** A houses page: the proving Institutions roll as the dossier would draw it, with the sample's one note, for the chair. */
+function HousesPage({ townId, state, part }) {
+  const rec = { city: cityHouses, thorp: thorpHouses }[townId].states[state];
+  const { voices, ...props } = LEDGER_PROPS[state];
+  const note = (
+    <SampleNote title={`Houses · the proving Institutions roll · ${rec.name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · unrouted`}>
+      <p>The roll itself (src/components/organic/proving/InstitutionsRoll.jsx), rendered from the town’s frozen record (samples/towns/{townId}.houses.json), first paint. Its words are the live Institutions tab’s less the named list in its guard (tests/ui/institutionsRollProves.test.jsx): within a run, only the first house prints its category. The sample tool renders without the voices module, so no card’s quote prints here; the roll prints the live card’s quote in the app.</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
+  return (
+    <SampleSheet title={`Houses institutions ${townId} ${state}`}>
+      <VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}>
+        <InstitutionsRoll settlement={rec} {...props} />
+      </VoicesAudience>
+    </SampleSheet>
+  );
+}
+function houses(id, title, townId, state) {
+  return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
+    stylesheet: Object.freeze([...sheets(null), 'src/styles/organicInstitutionsRoll.css']), render: () => <HousesPage townId={townId} state={state} />,
+    note: () => <HousesPage townId={townId} state={state} part="note" /> });
+}
