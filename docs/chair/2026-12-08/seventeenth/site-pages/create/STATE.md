@@ -2065,3 +2065,84 @@ walks green, no census row or request moved; pushed with its STATE (tip 2a21389c
 echo commit of E-16 (its ruling and plan above) and the picture. Reds at the base in the join's files: unchanged.
 
 SITE-PAGE CREATE O BUILT 705d933aa (commit 4; the echo commit of E-16 and the picture not started)
+
+## SITE-PAGE CREATE P (the owner's search: the echo commit of E-16 point 3, then the picture; 2026-12-11 from 15:20:57 UTC)
+Seated on `git rev-parse HEAD` = 3b0cf4af8e4544b3c1a7c6951d3e8297301887b8 (the expected tip, read by name; a fast-forward
+from 8b28637c9 with nothing unpushed; `npm ci`). The start file is `prompts/START-SITE-PAGE-CREATE-P.txt` on the chair's
+record (units: 1 the echo commit, 2 the picture alone, 3 (e2) then (e3) with (e3) measured first, 4 section (f) if it fits).
+The time label above is the seating's, as the chair's record has it (E-18 point 3).
+
+### UNIT 1, THE ECHO COMMIT (E-16 point 3 (a) to (c)): BUILT (this commit)
+THE MEASURE (O's method, unchanged but for the cases: a scratch spec under a scratch config, not committed; the
+production e2e build of each tree by `proofPages.mjs build`, served by `vite preview --mode e2e`; 1440 x 900, Designer
+mode, a stand-in member; per key a capture `keydown` listener queues `requestAnimationFrame(() => setTimeout(record))`,
+the record `performance.now() - event.timeStamp` (the main thread's clock); every frame the count of open groups and
+drawn rows, "open" being the first frame from the last key after which they hold their final value; keys sent by the
+browser's input protocol without waiting on the page, so "b" leaves 80 ms after "a" whatever the page is doing; one
+warm-up and ten runs, medians, each run followed by clearing the field). K1 from rest, "a". K2 "a", then "b" 80 ms
+later. K3 Institutions and Available Services opened by hand, then "a". Today 48b27d2ed, commit 4 705d933aa and this
+commit's tree, measured back to back on a quiet machine:
+| case (ms, medians of 10; the worst run in brackets) | today 48b27d2ed | commit 4 705d933aa | this commit |
+|---|---|---|---|
+| K1 echo of "a" from rest | 44.8 (73.4) | 187.6 (258.6) | 52.4 (106.4) |
+| K2 echo of "a" | 45.1 (59.7) | 185.1 (252.0) | 45.2 (58.2) |
+| K2 echo of "b", typed about 81 ms after "a" (the median gap, 81.4 / 81.5 / 81.6) | 77.6 (104.0) | 104.2 (169.9) | 78.3 (89.2) |
+| K3 echo of "a", the two panels opened by hand | 20.1 (24.0) | 148.9 (220.5) | 26.3 (27.8) |
+| recorded, not judged: last key to the groups standing open, K1 / K2 / K3 | none open | 162 / 91 / 114 | 240 / 155 / 188 |
+| groups standing open at the end, K1 and K3 / K2 (Services houses, Institutions categories, rows) | none | 265, 11, 874 + 281 / 107, 11, 375 + 46 | the same as commit 4 |
+Every echo of this commit's median is under 100 ms; one K1 run of ten read 106.4 (the others 44 to 75), and today's
+own K2 "b" reads 104.0 at its worst: the machine's noise, said and not hidden. The groups now stand open about 80 ms
+later than at commit 4, after the key has painted.
+THE MEANS, the first of the ruling's order, which passed: React's own deferred value. In each panel the groups drawn
+follow the text at once, shut; the decision to open them reads `useDeferredValue(text, '')` (an empty text when the
+panel mounts, so a fold the key opens mounts its panel with every group shut), and a group stands open by the text only
+when the settled text also matches it. React renders the opening at a lower priority after the key's paint, abandons
+it when a newer key comes, and never commits an opening for a text the field no longer holds; a group the field's own
+text draws and the settled text also matched stays open across a key (typing "guil" to "guild" does not shut and
+reopen the list). No frame's deferral and no wait for the field to rest: nothing waits on a timer. The hand's map, the
+no-text state, Expand All and Collapse All, the return when the text clears: unchanged, keyed as commit 4 keys them.
+`ServicesTogglePanel.jsx` (+5 lines: the import, the settled text and its set of houses, the open default) and
+`InstitutionalGrid.jsx` (+9: the import, the settled text and its set of categories, a prop to the category); line 249
+of the grid stays where it is (proseNumerics' exact identity); no word, row or style changed.
+THE ARM, `e2e/create-search-echo.spec.js` (new; Chromium at 1440, reading every animation frame before it paints):
+| arm | commit 4 705d933aa (the spec copied into a scratch worktree) | this commit |
+|---|---|---|
+| (1) from rest, "a": the first frame showing "a" shows both folds open with their match words and NO group open; then, with no further act, every group drawn stands open | RED (278 groups open in the key's own frame) | GREEN |
+| (2) a stale text opens nothing: "a" then "b" 80 ms apart, and "b" after "a"'s groups stand open: in no frame while the field holds a text does a group stand open that this text, settled, does not open (at least 10 groups "a" opens and "ab" does not, so the read has teeth) | GREEN (a hold: commit 4 drew and opened by the field's own text in one render) | GREEN |
+Repeated 8 times at this commit: 16 of 16 passed. PLANTS, each red, each file restored with its sha256 shown equal
+(ServicesTogglePanel.jsx 629fba10cbbea16e, InstitutionalGrid.jsx 8aa3f725bc7ae7c2): P1 Services' opening made
+synchronous (the settled text read as the field's): red at (1); P2 the same in Institutions: red at (1); P3 Services'
+houses drawn by the settled text (a stale text's houses drawn and open): red at (2), "after "a"'s groups opened". Not
+planted: the same stale draw in Institutions, since "a" and "ab" open the same 11 categories and the arm has no teeth
+there; named, not built.
+THE SIX DESCRIBES OF COMMIT 4 in `tests/components/sectionSearch.test.jsx` (run inside `act`, where React flushes the
+deferred render): green and unedited.
+BOTH REQUEST WALKS AT THIS COMMIT'S TREE (each end read through a file): `CREATE_ADVANCED_REQUESTS=1` on
+`sectionSearch.test.jsx` -t "point \(6\)": 2 passed, exit 0 (15:41 to 15:44 UTC); `CREATE_ADVANCED_REQUESTS=1` on
+`createAdvancedCensus.test.jsx`: 4 passed (4), exit 0 (15:44 to 15:52 UTC), the census expectation unedited: NO CENSUS
+ROW AND NO REQUEST MOVED, free or paid.
+GATES by name at this commit's tree (through gate-tail, each to its own file; every test that reads either panel, found
+by a search, with O's list): `sectionSearch` 14 passed, 2 skipped (the walks); `servicesExcludeHolds`,
+`generateWizardFocus`, `forcedHouseHelp`, `forcedHouseNotes`, `toggleGridBulkControls`, `silentRefusalSurfaces`,
+`layeredConfigurationPanel`, `servicesTogglePanelKey`, `wizardBackOrigin`, `createModeAsksBeforeDiscard`,
+`createAdvancedCensus` (walks skipped), `createBasicCensus`, `createFormFrame` 23, `toggleSlice.servicesNormalize`,
+`deadOperationRatchet`, `engineGenerateBodyCap`, `deepCraftKillList`, `houseDescReader.walker`, `siteGrammarSheet`,
+`rawColorLiteral`, `domainStrictBaseline`, `chainPrintSites.walker`, `deadCodeDisposition.walker`,
+`settlementMapSurfaceAllowlist.walker`, `ciGateHardening`, `enforcedByExists`, `negativeAssertionAnchor.walker`,
+`sovereigntyKindPools.walker`, `testRatchet`: green. eslint on the three files clean. THE BROWSER CASE THAT READS THESE
+PANELS (found by a search for their selectors, E-16 point 5's lesson): `e2e/create-search-held.spec.js`, 4 passed at
+this commit (its rest pin unedited).
+RED AND NOT MINE, each as at the base: `proseNumerics` (its diff at this commit is identical, row for row, to its diff
+at commit 4 705d933aa, run there; the grid's line 249 rows unmoved) and `sovereigntyLightingContract.walker` (the estate
+4187 against the banked 3996): the join's.
+THE READER'S TABLE: no test's text edited. One test file added, `e2e/create-search-echo.spec.js` (above).
+FOR THE OWNER (what a visitor sees change, Create, "Designer mode" at a desk; his to strike): 1. Typing in "Search
+institutions, services and goods", each letter shows at once again (as before commit 4: about 45 to 52 ms on a fast
+machine, where commit 4 took about 190); the folds and their match counts come with the letter, and the matching
+groups open a moment later (about a fifth of a second), on their own. Before: the letter waited until every group had
+opened. 2. Typing on before the groups have opened, they open for the text in the field, never for a text already
+changed. 3. Nothing else: which groups open, a group opened or shut by hand, Expand All and Collapse All, the return
+when the text is cleared; no word; on a phone nothing changes.
+COUNTS: no census row, request, golden, snapshot, stored picture, stored figure or ceiling moved; no word changed;
+nothing stored, no storage key.
+PUSHED: unit 1 is 3cad534f8, pushed with this STATE (the push's end below, at the next push).
