@@ -152,6 +152,61 @@ for (const [W, H] of WIDTHS) {
   });
 }
 
+// ── P2 (SIGNIN 12; the chair's ruling (iii) on the measure's plan): TAB IS KEPT INSIDE THE POP-UP in its three states.
+// From the last control Tab reaches the first; Shift+Tab from the first reaches the last; a walk of Tab presses longer
+// than the dialog's controls never leaves it. Red before: the card's key guard stopped Tab from reaching the trap, so
+// the walk left the dialog. Plant (a source plant, restored by sha256): Tab stopped again in the card's key guard.
+test.describe('SIGNIN 12 P2: Tab is kept inside the pop-up', () => {
+  const stops = (page) => page.evaluate(() => {
+    const d = document.querySelector('[role=dialog]');
+    const sel = 'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    return [...d.querySelectorAll(sel)].filter((e) => e.tabIndex !== -1 && e.getClientRects().length > 0).length;
+  });
+  const where = (page) => page.evaluate(() => {
+    const d = document.querySelector('[role=dialog]'); const a = document.activeElement;
+    const sel = 'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    const list = [...d.querySelectorAll(sel)].filter((e) => e.tabIndex !== -1 && e.getClientRects().length > 0);
+    return { inside: !!a && d.contains(a) && a !== d, index: list.indexOf(a), count: list.length };
+  });
+  for (const state of ['sign in', 'create account', 'forgot password']) {
+    test(`${state}, at 1440 x 900`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 }); await wire(page);
+      await page.goto('/create');
+      await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
+      const d = page.getByRole('dialog');
+      await expect(d).toBeVisible();
+      if (state === 'create account') {
+        await d.getByRole('button', { name: 'Create Account', exact: true }).click();
+        await expect(d.locator('input[type=password]')).toHaveCount(2);
+      } else if (state === 'forgot password') {
+        await d.getByRole('button', { name: 'Forgot password?', exact: true }).click();
+        await expect(d.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
+      }
+      const n = await stops(page);
+      expect(n, 'the dialog has controls to walk').toBeGreaterThan(3);
+      // the first control (Close), then Shift+Tab: the last
+      await d.getByRole('button', { name: 'Close', exact: true }).focus();
+      expect((await where(page)).index, 'Close is the first stop').toBe(0);
+      await page.keyboard.press('Shift+Tab');
+      const back = await where(page);
+      expect.soft(back.inside && back.index === n - 1, `Shift+Tab from the first reaches the last (${JSON.stringify(back)})`).toBe(true);
+      // from the last, Tab: the first
+      await page.keyboard.press('Tab');
+      const fwd = await where(page);
+      expect.soft(fwd.inside && fwd.index === 0, `Tab from the last reaches the first (${JSON.stringify(fwd)})`).toBe(true);
+      // a walk longer than the dialog never leaves it
+      const left = [];
+      for (let i = 0; i < n + 3; i += 1) {
+        await page.keyboard.press('Tab');
+        const w = await where(page);
+        if (!w.inside) left.push(i + 1);
+      }
+      expect(left, `Tab presses (of ${n + 3}) after which the focus stood outside the dialog`).toEqual([]);
+      await expect(d).toBeVisible();
+    });
+  }
+});
+
 // ── STEP 2 (SIGNIN 11; the measure's plan with the chair's ruling (ii)): THE HEADING BY STATE. The pop-up's band reads
 // "Welcome back" in sign in, "Create your account" in create account, "Reset your password" in forgot password, and
 // follows the form as it switches in place (the tabs, "Forgot password?", "Back to sign in"). Red before step 2: the band

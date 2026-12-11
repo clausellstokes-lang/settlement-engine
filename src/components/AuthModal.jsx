@@ -58,14 +58,16 @@ export default function AuthModal({ onClose, initialMode = 'signin', onAuthed = 
       }}
     >
       {/* Propagation guard only: stops clicks/keys inside the card from bubbling to the backdrop's close handler — not real interactivity. */}
-      {/* Escape alone passes (SITE-PAGE SIGNIN 9, by the owner's word, 2026-12-09): the trap hears it on `window` and closes
-          the dialog, the focus back on its opener. Every other key stays in the card, as W-R2-TRUST set it. */}
+      {/* Escape passes (SITE-PAGE SIGNIN 9, by the owner's word, 2026-12-09): the trap hears it on `window` and closes
+          the dialog, the focus back on its opener. Tab passes too (SITE-PAGE SIGNIN 12, the chair's ruling): the trap
+          wraps it, last to first and Shift+Tab first to last, so the focus stays inside. Every other key stays in the
+          card, as W-R2-TRUST set it. */}
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
       <div
         ref={dialogRef}
         tabIndex={-1}
         onClick={e => e.stopPropagation()}
-        onKeyDown={e => { if (e.key !== 'Escape') e.stopPropagation(); }}
+        onKeyDown={e => { if (e.key !== 'Escape' && e.key !== 'Tab') e.stopPropagation(); }}
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"

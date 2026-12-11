@@ -1625,3 +1625,28 @@ GATES BY NAME (13 files, through `gate-tail.sh`, unit 0's list): `forgotPassword
 ratchet naming `src/components/gallery/CampaignStatePanel.jsx`; `negativeAssertionAnchor.walker`, naming
 `tests/build/washOutlines.test.js`; `sovereigntyLightingContract.walker`; `phoneChromeFloor.census` 1); none names a file
 of this seat. No golden, snapshot or stored figure moved. No word moved.
+
+### P2: TAB IS KEPT INSIDE THE POP-UP (the chair's ruling (iii); SIGNIN 11's RESUME PLAN point 1)
+
+THE CAUSE (SIGNIN 11's finding, confirmed): the card's key guard in `AuthModal.jsx` stopped every key but Escape from
+leaving the card, so Tab never reached the focus trap (`useDialogFocusTrap.js`, which listens on `window` and already
+wraps last to first, Shift+Tab first to last). THE CHANGE (`src/components/AuthModal.jsx` only, one condition and its
+comment): Tab passes the guard as Escape does; every other key stays in the card. Escape as SIGNIN 9 built it.
+
+| arm (`SIGNIN 12 P2`, 3 tests at 1440 x 900: sign in, create account, forgot password) | base `b34043fa2` | built | plant (source: Tab stopped again in the guard; restored, sha256 equal) |
+|---|---|---|---|
+| Shift+Tab from the first control (Close) reaches the last; Tab from the last reaches the first; a walk of (controls + 3) Tab presses never leaves the dialog | RED, 3 of 3 (Shift+Tab left the dialog: `inside false`; 6 presses of the walk stood outside) | green (the spec whole: 15 passed) | RED, 3 of 3 |
+
+AuthModal.jsx built sha256 `3da88ea07ced68cfc75615351cfe6d1ca720cbfef412ee5ae75967d02241a2f0`, equal after the plant.
+THE FIELD TABLE: `--compare` against `part0/fieldTable-base-1440-presses.json` reads `DIFFER` in ONE row, the pop-up's
+tab order (`pages.modal.tabOrder`), and that row's difference IS the ruling: the tool walks Tab "until the focus leaves
+the region", 40 presses at most; at the base the walk left after 12 stops; now it never leaves, so it records 41 stops,
+and every stop i is stop (i mod 12) of the first lap (checked by script). The first lap, cut at 12, compares `EQUAL (1354
+lines)`, exit 0 (`signin12/fieldTable-compare-p2-firstlap.txt`): every control's kind, name, autocomplete, order and press,
+and what each way in sends, as before. FOR THE CHAIR: I read this as the ruled change seen by a tool that cannot see a
+wrap, not as a field row moving; no row of what the forms hold or send moved. Yours to rule otherwise.
+THE BOX CENSUS, P1 beside P2: `EQUAL: 148 controls the same, 0 lines moved, 22 rows`.
+GATES BY NAME (26 files: the 19 tests that name AuthModal, `dialogExit`, `dialogExit.walker`, `voiceMechanics`,
+`negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`, `phoneChromeFloor.census`,
+`publicChromeFloor.census`): 5 failed 362 passed, the base's own five; `authModalKeyGuard` (Enter, Space, Escape, the
+dim ground) green and unmoved. No golden, snapshot or stored figure moved. No word moved.
