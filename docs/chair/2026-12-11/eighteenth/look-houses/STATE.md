@@ -1,6 +1,6 @@
 # LOOK HOUSES 2 (the eighteenth chair; `git rev-parse HEAD` at seating: aeee942f9f95ddddbccedf45b4836394a33df9b6, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name before the first mint of 16:35 UTC, 2026-12-11)
 
-The units: 0, the label on a phone (E-25 point 4); 1, Services' twin. `signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL.
+The units: 0, the label on a phone (E-25 point 4); then, as the chair ruled after seating, 0b (E-27 point 3), 0c (E-28 point 5), 0d (E-28 point 6); 1, Services' twin. `signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL.
 
 ## UNIT 0, THE LABEL ON A PHONE (RULED E-25 point 4: as the shown page)
 THE CURE, in the twin's own sheet only (`src/styles/organicInstitutionsRoll.css`): a Backs or Services line's names were
@@ -83,12 +83,77 @@ FOR THE OWNER (his veto, old beside new): on Institutions' twin every name that 
 backs, a service it offers, a name in its description) is drawn in the colour and weight of the words around it with a
 hairline underline; today's live tab draws each in gold, bold, with a gold underline.
 
-## UNIT 1, SERVICES' TWIN: STOPPED AT STEP 0, ROW (9), THE CRIMINAL SERVICES' BLACK BAND (sent 16:45 UTC; RULED E-29: kept, drawn in the twin's own sheet with the live band's four colours)
-The live tab prints the criminal category, on the owner's page only, as a black band with red writing (the roadmap's
-section 4 keeps it); no device of the kit carries a band (the kit's black and red is the crisis index tab's alone). Asked
-of the chair: which device carries it. Measured on 126 live pages (the fixtures in three states, 60 births in two): the
-band on 26, every one an owner's page; the city's owner page prints it (6 services), no players' page does. The rest of
-step 0 goes on beside the stop, with the twin drafted and not committed.
+## UNIT 1, SERVICES' TWIN: THE MEASURE DONE AND ACCEPTED (E-33 point 6); THE BUILD NOT STARTED; THE DRAFT KEPT WHOLE
+THE STOP AT ROW (9), the criminal services' black band (sent 16:45 UTC), RULED E-29 point 2: the band is kept, drawn as
+today, in the twin's own sheet with the live band's four colours (#1a0a0a ground, #4a1a1a edge, #c06060 words, #1a0808 a
+row's ground), each declared ONCE as a named value at the head of that sheet under a comment saying it is the owner-ruled
+band, to be lifted into the kit at the merge; the kit's devices carry the words inside it, recoloured by those values only;
+flush, nothing rounded; on no players' page; the counter arm expects exactly that one band on an owner's page of a town with
+criminal services and none anywhere else, with a plant.
+
+### STEP 0, THE MEASURE (16:40 to 17:18 UTC; a scratch measure of the live tab on 126 pages, and a draft twin with its guard)
+| Row | Finding |
+|---|---|
+| (1) prints | The "?" pill; "custom content" (a custom row only); the ordinary-times line; the search (the field, its clear control, the hits with each one's category word, the line for none with the missing categories); "Not available for a <tier>:"; the catalog's desk line; the categories as folds (label, "(N)", "N impaired" or "N reduced", the glyph). A row: its name, the "✦" of an addition, its status word, its description, the provider's live link (it opens the house's card in place), "Needs X." with its impact sentence; the impaired house's desk line under its row; the freshness note (campaign towns). City: owner 121 rows in 11 categories (6 criminal), players at rest 114 in 10, under a reveal 114 in 10; thorp 5 in 4, players 4 in 3. First paint is every fold open. Over 126 pages: the band on 26 (every one an owner's page), the impaired-house line on 4, the ordinary-times line on 36, Not-available on 8, a need on 36 rows, an impact on 4; no custom row, no empty town. |
+| (2) mirrored | `proving/servicesView.js`: servicesOf (the rows by audience); serviceOrder and institutionOf, verbatim; billOf (the chain sets, the flat list, the crisis marks, missing, hasCustom, the counts, the order, the impaired house and its row); impactPlanOf (over the open folds, read from the page's own details); rowOf (ServiceItem's reads). |
+| (3) walkers | With the draft in place, every walker as at the base, the same failing lines read line for line (proseWiringCensus 9, proseNumerics 3, factLayers, phoneChromeFloor, styleShorthandLonghand, writerReach, and the security census's total of E-21, all the base's), but two: `houseDescReader.walker` needs ONE INVENTORY ROW (`servicesView.js` svc.desc x3, the live classification "a service row"; an object of rows with no pinned total: an append, no signing), and `lucideTotality` refused a lucide import (cured in the draft: the clear control's mark is drawn by the sheet, as the live draws a picture there). THE SECURITY CENSUS `houseDescReadCensus` needs NO row: its rows' case stays green with the draft (the twin calls no house-description reader; the provider's card is the live InstitutionLink). |
+| (4) PENDING | ONE: the fold glyphs "▲"/"▼" (F2's fold device, the Economics guard's item). |
+| (5) size | Live lines read: ServicesTab.jsx 418, serviceComponents.jsx 133, DeskLines 20. Draft: ServicesBill.jsx about 190, servicesView.js 170, its sheet 30, its guard about 620. Commits: the guard red; the twin green with its plants; the pages. |
+| (6) devices | Each category a SectionFold (open on first paint, as the live), its count and badge in the head (the badge a ClerksWord); each row an Entry (name, clerk's word, description, provider line, need line); a search hit's category the margin key (accent through the device); the field the kit's ruled slip (`.lk-search`); the band as E-29 rules. |
+| (7) shared files to CHANGE | NONE: the inventory row is added under a comment naming this lane. |
+| (8) players' page prints more | NONE: the draft guard holds it on the fixtures in three states (the search typed too), the 60 births in two, and four hand-built kinds (P2). |
+| (9) | the band, ruled E-29. |
+A WIDTH READ, NAMED: the live field's placeholder is worded by width (useIsMobile); the draft mirrors it, for that one attribute.
+
+### P1 FOR SERVICES' TWIN (what the live tab hands each part, beside what the draft hands it)
+| Part | Live | Draft twin |
+|---|---|---|
+| a row (ServiceItem / Service) | svc (crisis-marked), accent, isCriminal, tradeDeps, impaired, degraded, vulnerable, depReasons, settlement, chainDepth, impactShown, impactCovers, audience | svc (crisis-marked), isCriminal, { impaired, degraded, vulnerable, depReasons }, settlement, impactShown, audience; a search hit adds its category word, which the live tab prints beside the row (accent, tradeDeps, chainDepth, impactCovers are read by nothing in the live row) |
+| the provider's link (InstitutionLink) | name, settlement, audience | the same |
+| a desk line (DeskLines / BillLines) | mount, settlementName, tier, rungs | the same |
+| the freshness note, the narrative note, the pill | settlement and variant; note; text | the same |
+
+### THE DRAFT, KEPT WHOLE: `DRAFT-SERVICES.patch` beside this file (applies on 39115aa69)
+The twin, its view, its sheet, its guard and the inventory row. Its guard ran GREEN against the draft, 13 of 13 (the corpus
+included, 273 s), before three later edits (the clear control's mark moved to the sheet; the row's reads destructured; the
+PENDING list tidied); after them the fixture, hand-built, counter and link arms ran green again (6 of 6). NOT YET IN THE
+DRAFT, each ruled after it was written: the band (E-29 point 2); the link's constant (E-28 point 6: the provider's
+InstitutionLink takes `style={LOOK_LINK_STYLE}`, and the desk lines' mention links need the roll's `RollMentions` form);
+the wrapper (E-28 point 5: the draft's rows carry no run-in line of names, so none is owed; say so).
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch the branch by name and stand at its tip; `npm ci`; `node docs/chair/2026-12-04/fifteenth/dossier-look/signing-red-set.mjs` (EQUAL, 202 and 202).
+2. Read the chair's record from E-29 on (`CHAIR-HANDOFF-EIGHTEENTH.md`), and the conditions of the pattern as they stand
+   (P1, P2, P3 and whatever the security reader's close adds).
+3. `git apply docs/chair/2026-12-11/eighteenth/look-houses/DRAFT-SERVICES.patch`. Add to the draft: the band (E-29 point 2:
+   the four named values at the head of `organicServicesBill.css`, the class `lk-services-cat--criminal` already on the
+   criminal category's wrapper and `lk-services-at--criminal` on its rows); the link's constant on InstitutionLink and a
+   mention mirror for the desk lines; in the guard, the band's counter arm (exactly one band on an owner's page of a town
+   with criminal services, none on any players' page, with a plant) and the link-form arm as Institutions' guard carries it
+   (the bill mounted with the dossier's entity index). Take the clear control's sheet mark into the counter's view (it must
+   stay no box and no pill).
+4. Commit 1, THE GUARD RED: `tests/ui/servicesBillProves.test.jsx` alone (red: the twin is absent).
+5. Commit 2, THE TWIN GREEN: `proving/ServicesBill.jsx`, `proving/servicesView.js`, `src/styles/organicServicesBill.css`, the
+   houseDescReader inventory row. Plants, each red then the file's sha256 equal: a word on a players' page (a); a gate miss
+   (b: say whether any plant reds it, as E-24 point 8 found for Institutions); a status word dropped (c); a box round every
+   entry (d); a service's address given to its category (e); the band on a players' page; a link in gold. Gates by name:
+   the 26 walker files of the measure (equal to the base line for line), the guard, eslint; the signing tool EQUAL.
+6. Commit 3, THE PAGES (E-29 point 3: LAST, once, for both tabs with names resolved; the first thing a successor may leave):
+   Services' pages for both audiences on both fixture towns from the houses' own frozen towns (E-33 point 3: one set of towns
+   a family; the houses' tool `tests/design/organicHousesTowns.test.jsx` adds Services to its list), and the Institutions
+   pages minted again with names resolved as the app resolves them.
+7. Pictures (two, Services' city page at 1440 and 390 beside the live tab, looked at), STATE, close.
+
+## FOR THE OWNER (LOOK HOUSES 2, each his to veto; nothing live changes)
+- On a phone, a Backs or Services line of a house runs its names on after its label, the first name on the label's line,
+  as on the page he was shown; until now a long line dropped whole under its label.
+- On Institutions' twin every name that is a link is drawn in the colour and weight of the words around it with a hairline
+  underline; today's live tab draws each in gold, bold, with a gold underline.
+- (Services, when built) each category's fold draws its marker; the live tab prints "▲"/"▼".
+
+## CLOSE
+`LOOK HOUSES 2 STOP <unit 1, before the build: the context line>`: units 0 (d851a96c9), 0b (78a21efbd), 0c (d066a932a) and
+0d (39115aa69) BUILT and pushed; unit 1's measure done and accepted; the build not started; the draft kept whole.
 
 # LOOK HOUSES 1, CLOSED `LOOK HOUSES 1 BUILT` (the eighteenth chair; `git rev-parse HEAD` at seating: ae084c194ceef94f167611eaf6078805411f0eee, read equal to `lane/dossier-look-f2-2026-12-05` fetched by name, 15:20 UTC 2026-12-11)
 
