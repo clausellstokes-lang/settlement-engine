@@ -126,7 +126,7 @@ Nothing. No figure, record, budget or pin moves.
   and reads the entries' and the row's every attribute it asserts (href, aria-current, the option values). What E-34's
   conditions (3), (4) and (8) would add is in the resume plan, step 2.
 
-## UNIT 2, THE BAR'S READ-ONLY FORM MEASURED TO A BUILD PLAN (CONFIRMED, 18:18 to 18:24 UTC; read in the code; nothing built)
+## UNIT 2, THE BAR'S READ-ONLY FORM MEASURED TO A BUILD PLAN (CONFIRMED, 18:17 to 18:21 UTC; read in the code; nothing built)
 THE SECOND CONDITION (W-90): "a visitor has none of the owner's verbs; the title is printed once between the frame and the
 bar (his rule of 2026-12-06 on a name said twice)".
 
@@ -173,7 +173,7 @@ Sizes and the price at the switch: the bar is in no cell of the two stored recor
 `dossier.smoke`, `renameConsolidation` (4 tests), `publicChronicleTab` (7) and the census rows the sameness census keys
 by the strip's labels.
 
-## CLOSE AND RESUME PLAN (written 18:25 UTC)
+## CLOSE AND RESUME PLAN (written 18:21 UTC, pushed in 51c7beeee8; these two labels corrected at 18:22 UTC from `date -u`)
 UNIT 1 BUILT (83388e3990 red, 5c73fc23ea green); UNIT 2 MEASURED (this section; nothing built). A successor starts here:
 1. `npm ci`; read this file whole; run `sh scripts/gate-tail.sh npx vitest run tests/ui/sectionListLive.test.jsx` (17 of
    17 expected), the signing tool (202 / 202, EQUAL) and the eighteen walkers by name (the five files and ten tests of
