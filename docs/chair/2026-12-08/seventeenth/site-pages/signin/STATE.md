@@ -2317,3 +2317,72 @@ Guide's rung; the three mismatched openers; the hand-on of P9.
 SITE-PAGE SIGNIN 15 BUILT: P7 (the Compendium's, the Library's and the Guide's roads open the pop-up where the reader is,
 the Guide's in create account as ruled; the openers' measure; two pictures), P8 (the mail pages' room measured, nothing
 changed) and P9 (the reset mail's hand-on measured on a scratch tree, nothing changed). The lane's units are all built.
+
+### THE CHAIR'S ENTRY E-32 (written 17:20 UTC), READ AFTER THE CLOSE ABOVE WAS PUSHED; IT BINDS THIS SEAT, IN ITS ORDER
+
+The close line above (`e1626e863`) was written before E-32 reached this seat; it is superseded by the close at the foot of
+this section.
+
+#### E-32 POINT 2: A SIGNED-IN PERSON SETS NO FLAG; THE GUIDE'S RUNG TRAVELS FOR THEM (`754ce0c52`)
+
+THE CHANGE. (i) `src/store/uiSlice.js`: `setAuthModalOpen` returns at once when asked to open while `state.auth.tier`
+is not `'anon'` (no flag, no form); a close always clears (the slice's own one-slice test, with no `auth`, keeps its
+behaviour). (ii) `src/components/howto/LivingWorldTab.jsx`: the ladder selects whether a person is signed in, and the
+rung opens the pop-up only for a person with no account; a signed-in person's press travels to /register as before the
+lane (the rule for a member at an address then sends them on to /create).
+| arm | base `e1626e863` | built | plant (restored, sha256 equal) |
+|---|---|---|---|
+| unit `authModalAskedForm` "E-32 (i)": with a signed-in tier, an opening (with or without a form) leaves the flag false and the form null; signed out again, an opening sets the flag | RED (the flag set) | green | `guard` (the return removed): RED |
+| e2e "E-32 (ii)": a signed-in person (a made-up session from fixed data) presses the rung and ends on /create with no pop-up | RED (stayed on /about/guide) | green | `member` (the rung's signed-in branch removed): RED |
+GATES BY NAME: the describes `SIGNIN 15` whole, 12 passed; the same 70 files as G14: 835 passed, 28 skipped, 1 failed,
+the citation walker's ARM 2 with its 78 rows EQUAL line for line to the base tree's; `npx eslint` of the four files:
+clean. THE COMPARISON OF RECORD at `754ce0c52`: (b) against `signin14/fieldTable-p6.json` EQUAL (2249 lines)
+(`signin15/fieldTable-e32.json`); (a) by the rows tool, `signin15/fieldTable-rows-e32.txt`, the same rows as G2's.
+FOR THE OWNER (point 2): a signed-in person who presses "Create a free account" on the Guide goes to Create, as before the
+lane; nobody signed in ever has the sign-in pop-up set to appear later.
+FOR THE JOINER: `src/store/uiSlice.js`, `setAuthModalOpen`'s body (a block now: the guard line and the two settings) and
+its comment; `LivingWorldTab.jsx`, two lines (a comment and the `signedIn` selector) and `&& !signedIn` in the rung's
+`onClick`.
+
+E-32 POINT 2 (iii), THE OPENERS' TABLE'S NEW COLUMN: CAN A SIGNED-IN PERSON SEE AND PRESS IT, AND WHAT THEN (numbers as
+in the openers' table above; from the trace of each opener's showing condition; at `754ce0c52`).
+| # | a signed-in person sees it? | what a press does for them |
+|---|---|---|
+| 1 | no (the guard sends only an anonymous visitor) | none |
+| 2, 4, 5, 6, 7, 8, 11 | no (shown to a person with no account only) | none |
+| 3 | only if a refusal at the wizard carries a sign-in action (not traced further) | sets nothing (point 2 (i)); nothing seen, as before |
+| 9 | not measured (after a one-time purchase; purchases are closed) | travels to /create; the opening sets nothing |
+| 10 | no (a signed-in visitor gets "See Cartographer") | none |
+| 12 | yes | travels to /register, sent on to /create (point 2 (ii)) |
+| 13 | no (the letterbox's sign-in shows to a person with no account) | none |
+| 14 to 18 | yes, if they open a mail page | travels to /signin or /reset-password, sent on to `next` or /create |
+
+### RESUME PLAN (after SIGNIN 15)
+
+BUILT AND PUSHED by this seat: P7 (G2 `a6cbe3da9`, G3 `5f1977c50`, G14 `aad3dc384`, the openers' measure, the pictures
+`491ccd57e`), P8 (`93bfa9535`, a measure), P9 (a scratch measure, in STATE), and E-32 point 2 (`754ce0c52` with this STATE).
+NOT STARTED, in E-32 point 6's order, at this seat's context line (point 3's two commits with their arms could not be
+pushed whole inside it):
+1. E-32 POINT 3: A BUTTON WHOSE WORDS PROMISE A NEW ACCOUNT OPENS CREATE ACCOUNT. FIRST COMMIT, the two live openers on
+   Create, each by the means G14 built (`setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register)`), each with a browser arm
+   red first and a plant: "Create free account →" (`src/components/HomeHero.jsx:465`, shown at the cap to a person with
+   no account: its `onSignIn` comes from `WizardEmptyState` and `GenerateWizard`, from `AppViews.jsx:163`'s
+   `onSignIn={() => setAuthModalOpen(true)}`; that prop also feeds rows 3, 5, 6, so change the call at the button, not
+   the shared prop) and "Save this {tier}. Free account →" (`src/components/generate/SaveToLibraryButton.jsx:106`,
+   `onSignIn` from `GenerateWizard.jsx:600`). Measure first how each reaches its `onSignIn` and where a new prop or a
+   direct store call is the smaller change. SECOND COMMIT, at their call sites, armed at the component only: the
+   purchase page's "Create a free account" (`AppViews.jsx:232`, `onSignUp={() => { setView('generate');
+   setAuthModalOpen(true); }}`; note `src/App.jsx` is untouched by this lane, `AppViews.jsx` is not App) and the dossier
+   ladder's "Create a free account" (`src/components/BuyThisDossier.jsx:131`, `goSignIn`). FOR THE OWNER, old beside
+   new, one sentence each.
+2. E-32 POINT 5: SIGNIN 14's two recorded walker outputs (`signin14/citation-arm2-base.txt`,
+   `signin14/citation-arm2-without-the-three-pages.txt`) leave the tree or take a form the walker does not read, in a
+   commit of their own; nothing of the walker changed; its red set shown back at the base's 26 rows line for line (the
+   26 are those of `parts/ABOUT.md`; this seat's `cit-*` files were scratch and not committed).
+THE COMPARISON OF RECORD at each step's tip: `tools/fieldTableRows.mjs` (the ruled method, E-29 point 6) against the
+base file, and `--compare` whole against `signin14/fieldTable-p6.json`. SETUP as SIGNIN 14's plan says; this seat ran each
+table on a scratch worktree of the commit (`proofPages.mjs build --tree <worktree> --work <dir>`, then `fieldTable.mjs
+--dist <dir>/configured`), the worktree's `node_modules` a symlink, unlinked before the worktree is removed. THE BASE'S
+OWN REDS as SIGNIN 14 listed, with the citation walker's ARM 2 at 78 rows until point 5.
+
+SITE-PAGE SIGNIN 15 STOP <E-32 point 3, before it>: P7 to P9 BUILT (the three roads open the pop-up where the reader is, the Guide's in create account; the openers measured; two pictures; P8 and P9 measured, nothing changed) and E-32 point 2 BUILT (a signed-in person sets no flag; the Guide's rung travels for them); E-32 points 3 and 5 not started, at the seat's context line, with the RESUME PLAN above.
