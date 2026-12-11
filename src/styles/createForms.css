@@ -110,6 +110,11 @@
    floating buttons and the hang stand higher); it is the section's child, so it leaves with the section. At rest it
    lies where it lay. @enforced-by e2e/create-search-held.spec.js */
 .sg .cr-section > .cr-search { position: sticky; top: var(--sf-header-h); z-index: 1; background: var(--sem-page-bg); }
+/* While the held field has the focus its ground reaches the focus ring's outer edge (the ring is 3 px drawn 2 px out,
+   siteGrammar.css), so nothing passing under shows between the field and its ring, nor in the part-pixel seam under the
+   header: a ground of the page's own colour 5 px round, drawn under the field and its ring, never a shadow (SITE-PAGE
+   CREATE R, the chair's E-62 point 3). The held field is positioned and its own layer, so the ground stays inside it. */
+.sg .cr-section > .cr-search:focus-within::before { content: ''; position: absolute; inset: -5px; z-index: -1; background: var(--sem-page-bg); }
 /* A row brought into view by the keyboard (Tab, Shift+Tab) stops below the held field, never under it: the field is
    44 px (the strip input's own height), with a little air. */
 .sg .cr-section > .cr-search ~ .cr-folds * { scroll-margin-top: calc(var(--sf-header-h) + 44px + var(--space-2)); }

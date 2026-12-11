@@ -2571,3 +2571,28 @@ FOR THE JOINER: new lane file `src/components/generate/searchWords.js`; no share
 RESUME PLAN, CURRENT: built (k), its words' case, (f) and (j). NEXT, by the chair's order of 22:53 UTC (E-62 point 3):
 the held field's edges (measure at 1440 and 390, two lines to the chair; the cure if small, with one picture old beside
 new pushed alone), then (g) with (l), (m), (b), (d), (e), (h), and (i) at the close.
+
+### THE HELD FIELD'S EDGES (the chair's E-62 point 3, its message of 22:53 UTC): MEASURED, AND CURED (this commit)
+MEASURED (sent to the chair at 23:2x UTC) on a production build of the lane, the field held and focused, the passing
+folds painted black, counted by pixel at twice the size: AT 1440, FIELD TO RING, 2 px of passing content showed below
+and at both sides between the field's edge and its focus ring (the rule `.sg :focus-visible { outline: 3px;
+outline-offset: 2px }`, siteGrammar.css, draws the ring outside the held field's ground, which was the input's box
+alone); NAVIGATION TO FIELD TOP, half a css px (one device row at 2x): the held top is `var(--sf-header-h)`, 40.8 px, so
+the device row at the seam was part passing content. AT 390 the field is not drawn (Designer mode's constraints are
+desk-only): nothing to measure.
+GUARANTEE: WHILE THE HELD FIELD HAS THE FOCUS, NOTHING PASSING UNDER IT SHOWS BETWEEN THE FIELD AND ITS FOCUS RING, NOR IN
+THE SEAM UNDER THE NAVIGATION.
+THE MEANS, in Create's own stylesheet alone (`src/styles/createForms.css`): while the field holds the focus, a ground of
+the page's own colour (`--sem-page-bg`, the held field's own) is drawn 5 px round it under the field and its ring, by a
+pseudo-element of the held field (a shadow, tried first, breaks the sheet's laws: `siteGrammarSheet` red, so not used).
+No box moves, no new colour, no test moved.
+THE PROOF IS THE PICTURE PAIR AND THE PIXEL COUNT: the lane's own walk (`e2e/create-search-held.spec.js`) reads boxes,
+not paint, so it cannot see a hair of paint; no arm was added. The same count on the built tree: no passing content in
+the seam row nor between the field and its ring, at the field's middle, both ends and both sides (before: both).
+GATES: every test that reads Create's stylesheet or a shadow (15, `siteGrammarSheet` among them), `createFormFrame`,
+`createHeadersOnPlates`: green. Browser cases held 4 of 4 (its rest pin and keyboard order unmoved), echo 2 of 2.
+FOR THE OWNER, his to strike: with the search field held under the navigation and the cursor in it, no line of the list
+scrolling underneath shows any more between the field's edge and its gold ring, nor just under the navigation (old: a
+hair of passing text showed in both places). The half-cut line under the ring, already told to him, stands.
+RESUME PLAN, CURRENT: built (k), its words' case, (f) and (j), the held field's edges. NEXT: its picture pushed alone,
+then (g) with (l), (m), (b), (d), (e), (h), and (i) at the close.
