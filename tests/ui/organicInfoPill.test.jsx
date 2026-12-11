@@ -184,4 +184,20 @@ describe('the kit\'s "?" (unit K1)', () => {
     expect(pillTipPlace({ left: 16, right: 36, top: 80, bottom: 100 }, tip, { width: 390, height: 844 }).width).toBe(288);
     expect(pillTipPlace({ left: 16, right: 36, top: 80, bottom: 100 }, tip, { width: 300, height: 844 }).width, 'narrower than its words: the words take the window less its edges').toBe(284);
   });
+
+  it('(11) the circle stands in the middle of its target, as the live "?" does (unit K3, E-58 point 2 (a))', () => {
+    // In the app the house's floor (a11y.css: a button at least 24 by 24 px) makes the button larger than its 20 px circle;
+    // the live "?" centres its circle in that floor, so the kit's button centres its circle on both axes. Where there is no
+    // floor (the sample pages) the button is the circle's own size and centring moves nothing.
+    const css = readFileSync(resolve(process.cwd(), 'src/styles/organicDevices.css'), 'utf-8');
+    const at = css.indexOf('.lk-pill__press {');
+    const press = at < 0 ? '' : css.slice(at, css.indexOf('}', at));
+    expect(press, 'the button lays out its circle as a flex box').toContain('display: inline-flex');
+    expect(press, 'centred across').toContain('justify-content: center');
+    expect(press, 'centred down').toContain('align-items: center');
+    expect(press, 'the button stays the circle\'s own size where there is no floor').not.toMatch(/(?:^|[\s;{])(?:min-|max-)?(?:width|height):/);
+    expect(press, 'and draws no padding of its own').toContain('padding: 0');
+    const floor = readFileSync(resolve(process.cwd(), 'src/styles/a11y.css'), 'utf-8');
+    expect(floor, 'the floor this arm answers to').toMatch(/button,[\s\S]*?\{\s*min-height: 24px;\s*min-width: 24px;/);
+  });
 });
