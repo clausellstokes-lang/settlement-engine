@@ -42,6 +42,8 @@ import { tokenCase } from '../../src/components/new/labelLadder.js';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import InstitutionsRoll, { runAddressOf } from '../../src/components/organic/proving/InstitutionsRoll.jsx';
 import { housesAndFabricOf } from '../../src/components/organic/proving/institutionsView.js';
+import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
+import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -565,5 +567,43 @@ describe('E-28 point 5: every name of a Backs or Services line sits in the twin\
   test('no line holds a name outside a wrapper', () => {
     expect(now['look-city / owner'].names).toBeGreaterThan(100);
     expect(Object.entries(now).flatMap(([at, r]) => r.stray.map((x) => `${at}: ${x}`))).toEqual([]);
+  });
+});
+
+// ── E-28 point 6: THE LINK'S FORM ──────────────────────────────────────────────────────────────────────────────────────
+/**
+ * THE LINK'S FORM (the chair's E-28 point 6): on a rebuilt tab a name that is a link is drawn as the kit draws a link, in
+ * the colour and weight of the words it stands in with the kit's hairline underline, never in the old link's gold and
+ * bold. Mounted as the app mounts the tab (the dossier's entity index provided, so a name resolves to the live link), on
+ * the owner's page and on a players' page at rest: every live link the roll draws reads the look's constant as its own
+ * style. NAMED, not the roll's: the links inside the card's quote (the live CardVoice; the voice is another unit's).
+ */
+const TABS = [{ id: 'institutions' }, { id: 'services' }, { id: 'npcs' }, { id: 'power' }, { id: 'overview' }];
+function AsTheApp({ settlement, viewer, children }) {
+  const value = useDossierEntityNav(settlement, () => {}, TABS, viewer);
+  return <DossierEntityContext.Provider value={value}>{children}</DossierEntityContext.Provider>;
+}
+describe('E-28 point 6: every link the roll draws reads the look\'s link form, never the old gold and bold', () => {
+  const now = {};
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    for (const t of FIXTURE_TOWNS) {
+      const T = born(t.settType, t.seed);
+      for (const [state, { project, props, voices }] of Object.entries(STATES)) {
+        const rec = project(T);
+        const view = await mount(<AsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}><InstitutionsRoll settlement={rec} {...props} /></AsTheApp>, rec, voices);
+        const links = [...view.container.querySelectorAll('button[data-entity-type], button[aria-haspopup="dialog"]')].filter((b) => !b.closest('[data-testid="card-voice"]'));
+        const off = links.filter((b) => b.style.color !== 'inherit' || b.style.fontWeight !== 'inherit' || !/--_hairline/.test(b.style.textDecorationColor || ''));
+        now[`${t.seed} / ${state}`] = { links: links.length, off: off.map((b) => `${b.textContent}: ${b.style.color} ${b.style.fontWeight}`) };
+        cleanup();
+      }
+    }
+  }, 600000);
+  test('each link in the colour and weight of its words, with the hairline underline', () => {
+    expect(now['look-city / owner'].links, 'NON-VACUITY: the city resolves its names to the live links').toBeGreaterThan(100);
+    expect(now['look-city / players stamped at rest'].links).toBeGreaterThan(50);
+    expect(Object.entries(now).flatMap(([at, r]) => r.off.slice(0, 3).map((x) => `${at}: ${x} (${r.off.length} in all)`))).toEqual([]);
   });
 });

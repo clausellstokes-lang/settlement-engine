@@ -62,6 +62,27 @@ measure of unit 0, same type, page height 12,395 at 390): no first name below it
 GATES BY NAME (17:23 UTC): the guard 15 of 15, organicSamples, organicHousesTowns, organicOneForm, dossierMountRegistry.walker,
 organicVars, styleLaw.walker: 7 files, 89 green; eslint clean. `signing-red-set.mjs`: EQUAL.
 
+## UNIT 0d, E-28 POINT 6: THE LINK'S FORM (RULED in E-28, read from the record at 17:18 UTC)
+THE CURE: a new module of the look, `src/design/organic/lookLink.js`, exports ONE constant, `LOOK_LINK_STYLE` (the kit's
+`.lk-page a`: the colour and weight of the words around it, the hairline underline at 0.06em, offset 0.16em, solid). The
+roll hands it to every live link it draws (the contact, each Backs name, each Services door), and the description's
+mention links are drawn through `RollMentions`, ProseParagraph.jsx :: MentionText mirrored with the same `linkMentions`,
+because the live component hands its links no style. The kit's files and the live link's file are not edited.
+THE ARM, red first (`tests/ui/institutionsRollProves.test.jsx`, "E-28 point 6"): the roll mounted as the app mounts it
+(the dossier's entity index provided, so names resolve to the live link) on the owner's page and a players' page at rest,
+both fixture towns: every live link reads the constant as its own style. RED at d066a932a: 253 links on the city's owner
+page in the old gold (rgb(160, 118, 42)) and weight 700, 238 on its players' page, 8 on the thorp's owner page. GREEN
+cured. THE PLANT: the Backs names handed no style reds it (81 links in gold); the file restored, sha256 equal.
+NAMED, NOT THE ROLL'S: the links inside the card's quote (the live CardVoice; the voice is another unit's) keep the live
+form. THE PAGES: no byte moved (a sample page prints each name as plain words, the live link's unresolved form); the minting
+with names resolved comes last, once, for both tabs (E-29 point 3).
+GATES BY NAME (17:35 UTC): the guard 16 of 16; the 26 walker files of the measure with organicSamples and
+organicHousesTowns: every failing line the base's own, read equal to the base's run line for line; eslint clean.
+`signing-red-set.mjs`: EQUAL.
+FOR THE OWNER (his veto, old beside new): on Institutions' twin every name that is a link (a house's contact, a power it
+backs, a service it offers, a name in its description) is drawn in the colour and weight of the words around it with a
+hairline underline; today's live tab draws each in gold, bold, with a gold underline.
+
 ## UNIT 1, SERVICES' TWIN: STOPPED AT STEP 0, ROW (9), THE CRIMINAL SERVICES' BLACK BAND (sent 16:45 UTC; RULED E-29: kept, drawn in the twin's own sheet with the live band's four colours)
 The live tab prints the criminal category, on the owner's page only, as a black band with red writing (the roadmap's
 section 4 keeps it); no device of the kit carries a band (the kit's black and red is the crisis index tab's alone). Asked

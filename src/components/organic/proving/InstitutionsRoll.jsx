@@ -10,7 +10,9 @@ import { useStore } from '../../../store/index.js';
 import { GOLD_DEEP } from '../../theme.js';
 import CardVoice from '../../primitives/CardVoice.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
-import { MentionText } from '../../ProseParagraph.jsx';
+import { linkMentions } from '../../../domain/dossier/linkMentions.js';
+import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
+import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import EconomyFreshnessNote from '../../new/EconomyFreshnessNote.jsx';
 import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { institutionCardId } from '../../../domain/voices/cardIds.js';
@@ -50,6 +52,18 @@ export const runAddressOf = (category) => `institutions-run-${slugify(category)}
 const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
   fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined });
 
+/**
+ * ProseParagraph.jsx :: MentionText, mirrored with the look's link form (E-28 point 6): the live component hands its links
+ * no style, so the roll segments the words as it does (the same `linkMentions`) and draws each link in the look's form.
+ */
+function RollMentions({ text, selfId = null }) {
+  const { index, scope } = useDossierEntities();
+  if (typeof text !== 'string' || !text) return text ?? null;
+  const segments = linkMentions(text, index, scope, { selfId, structural: false });
+  if (segments.length === 1 && segments[0].type === 'text') return text;
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+}
+
 /** THE BACKS EDITOR (InstitutionsTab :: BacksEditor, X-45), its words and acts, set as words. */
 function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, onClose }) {
   const [chosen, setChosen] = useState(() => new Set(selected));
@@ -85,13 +99,13 @@ function House({ entry, ctx, kind, runAddress }) {
   // a capitals label (whether it keeps its colon is the owner's open question); so it closes the entry's body.
   const contact = face && face.name ? (
     <p className="lk-houses-contact" data-testid="institution-face"><span data-testid="institution-face-label">Connection:</span>{' '}
-      <EntityLink id={entityIdFor('npc', face, String(face.name))} type="npc" fallback={card.connection.name} verbatim />{card.connection.tail}</p>
+      <EntityLink id={entityIdFor('npc', face, String(face.name))} type="npc" fallback={card.connection.name} verbatim style={LOOK_LINK_STYLE} />{card.connection.tail}</p>
   ) : null;
   const lines = [];
   if (!fabric && (backs.length > 0 || authored || mayEditBacks)) {
     lines.push({ label: 'Backs', value: (
       <span className="lk-houses-links" data-testid="institution-backs">
-        {backs.map((back) => <span key={back.faction} className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} /></span>)}
+        {backs.map((back) => <span key={back.faction} className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span>)}
         {backs.length === 0 && <em>nobody</em>}
         {authored && <span className="lk-houses-mark" title="Named by you">✎ YOU</span>}
         {mayEditBacks && !editingBacks && <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={() => setEditingBacks(true)} aria-label={`Edit who ${label} backs`}>✎ Edit</Button>}
@@ -104,7 +118,7 @@ function House({ entry, ctx, kind, runAddress }) {
         {services.map((svc, j) => {
           const entity = serviceEntityOf(svc);
           const after = serviceMarkWords(svc, marks.serviceStoppedBy, marks.serviceShortBy);
-          return <span key={`${entity.id}-${j}`} className="lk-houses-name"><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabel(svc.name)} />{after && <em>{after}</em>}</span>;
+          return <span key={`${entity.id}-${j}`} className="lk-houses-name"><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabel(svc.name)} style={LOOK_LINK_STYLE} />{after && <em>{after}</em>}</span>;
         })}
       </span>
     ) });
@@ -118,7 +132,7 @@ function House({ entry, ctx, kind, runAddress }) {
         kind={runAddress ? <span id={runAddress}>{kind}</span> : kind}
         todayStripe={card.isCustom ? GOLD_DEEP : card.badge.color}
         word={card.status ? card.status.label : null} lines={lines}>
-        {card.description && <p data-testid="institution-desc"><MentionText text={card.description} selfId={selfId} /></p>}
+        {card.description && <p data-testid="institution-desc"><RollMentions text={card.description} selfId={selfId} /></p>}
         <CardVoice kind="institution" id={institutionCardId(inst)} />
         {contact}
       </Entry>
