@@ -307,21 +307,30 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 - TWO CLOSED, TWO SEATED (E-36). LOOK HOUSES 2 CLOSED `STOP <unit 1, before the build>` at 4e5a5edd0e, idle with
   nothing unpushed: the label on a phone, the fabric's cure, the wrapper and gap, and THE LINK'S FORM (one constant,
   `src/design/organic/lookLink.js`) are built on Institutions' twin; Services is measured and drafted
-  (`DRAFT-SERVICES.patch` beside the houses' STATE), not built. The houses' branch has NO WRITER. RULED: the links
-  inside the live voice lines keep the gold until the voice's own unit. SITE-PAGE SIGNIN 15 CLOSED `STOP <E-32 point
-  3, before it>` at d237a01441, idle with nothing unpushed: a signed-in person sets no flag (754ce0c52c); E-32 points
-  3 and 5 are left. The sign-in lane has NO WRITER. P9 MEASURED: the Account page's reset mail can be handed on to New
-  password with nothing changed on the hosted service (two lines); not built, the owner's to say. SEATED at 17:54 UTC
-  on 2026-12-11: LOOK HOUSES PICTURES 1, session_01FE9mEviWRxmv8Pe3sq3EQm (Institutions alone, in the app); CREATE
-  SEARCH CHECK 1, session_01FE9mExHKALTv4fKq2BeUFT (reader). FOUR LANES ACTIVE: LOOK FRAME 1, LOOK LEDGER 2, LOOK
-  HOUSES PICTURES 1, CREATE SEARCH CHECK 1. Two rulings for the frame: the glide is not carried; the page's width is
-  not the list's to set.
+  (`DRAFT-SERVICES.patch` beside the houses' STATE), not built. The houses' branch has NO WRITER. (A ruling here on
+  links inside the live voice lines is WITHDRAWN by E-38: the live voice draws no link.) SITE-PAGE SIGNIN 15 CLOSED
+  `STOP <E-32 point 3, before it>` at d237a01441, idle with nothing unpushed: a signed-in person sets no flag
+  (754ce0c52c); E-32 points 3 and 5 are left. The sign-in lane has NO WRITER. P9 MEASURED: the Account page's reset
+  mail can be handed on to New password with nothing changed on the hosted service (two lines); not built, the owner's
+  to say. SEATED at 17:54 UTC on 2026-12-11: LOOK HOUSES PICTURES 1, session_01FE9mEviWRxmv8Pe3sq3EQm (Institutions
+  alone, in the app); CREATE SEARCH CHECK 1, session_01FE9mExHKALTv4fKq2BeUFT (reader). FOUR LANES ACTIVE: LOOK FRAME
+  1, LOOK LEDGER 2, LOOK HOUSES PICTURES 1, CREATE SEARCH CHECK 1. Two rulings for the frame: the glide is not
+  carried; the page's width is not the list's to set.
 - LOOK HOUSES 3 IS BRIEFED (E-37): `prompts/START-LOOK-HOUSES-3.txt`, the houses' next builder, for the look's next
   free lane: the pattern's module picked onto the houses' branch and Institutions' guard run on it; Services' twin
   from the kept draft with the band, the link's form and all ten conditions; the minting with names resolved and
   condition 7's test for the houses' frozen towns. NOT YET SEATED. The pictures seat's measure is accepted: two
   scratch builds, one town on all four pages, the players' page through a players' link on a local build with its
   backend read answered from fixed data (a door for pictures, no proof of the server's side).
+- THE FIRST MEASURES OF A REBUILT TAB IN THE APP (E-38), from LOOK HOUSES PICTURES 1 before its pictures. TWO FAULTS
+  RULED: on Institutions' twin a wrapped row of names starts 9.6 px in from the label's edge (LOOK HOUSES 3's first
+  unit, unit W); the kit's "?" cannot be reached by the keyboard and opens on hover alone, on every twin (cured on the
+  look's own lane in ONE commit a family picks: LOOK LEDGER 2 after its unit 2 if its line allows, else its successor
+  first). A MEASURE RULED for every pictures seat: the controls a keyboard reaches, live beside twin. TWO OF THE
+  CHAIR'S LINES CORRECTED: today's live tab draws a linked name in dark ink, semi-bold, with a half-gold underline
+  (gold and bold are only the link's default), so the owner's old beside new for the link's form is corrected; E-36
+  point 2 is WITHDRAWN, since the live voice draws no link. A rule for every look seat: a line of STATE about layout
+  is a measure in a browser or is written NOT MEASURED.
 
 ## The owed work, carried line by line from T-68 point 5
 

@@ -1862,3 +1862,68 @@ The pick-up file beside this one is kept current; this file is the record of rul
     both sides of each pair by a digest. The twin's typefaces are the site's own, loaded and in use. Its first
     measured difference: the first house stands 26 px lower on the twin, by its head.
   - 4. The count is unchanged: LOOK FRAME 1, LOOK LEDGER 2, LOOK HOUSES PICTURES 1, CREATE SEARCH CHECK 1.
+
+- **E-38 THE FIRST MEASURES OF A REBUILT TAB IN THE APP: TWO FAULTS RULED, AND TWO OF THE CHAIR'S OWN LINES CORRECTED
+  (THE LINK'S FORM AS TODAY'S TAB DRAWS IT; E-36 POINT 2 WITHDRAWN) (written 18:15 UTC on 2026-12-11).**
+  - 1. LOOK HOUSES PICTURES 1, BEFORE ITS PICTURES ARE PUSHED (its word of 18:09 UTC): Institutions' twin mounted in
+    the real dossier beside the live tab, one city, both widths. It found what no sample page and no guard had shown.
+    CONFIRMED BY IT: the gap between two backers holds in the app (9.6 px on the twin, 8 px live, none touching of 13
+    pairs at 1440 and at 390), so E-28 point 5's wrapper does its work.
+  - 2. A FAULT, RULED: THE WRAPPED ROW. E-28 point 5 ruled that a wrapped line of names starts at the label's left
+    edge, and the houses' STATE (unit 0c) says that it does. IN THE APP IT DOES NOT: each later row of names starts
+    9.6 px to the right of the label's edge, on 20 of 20 wrapped rows at 390 and on 1 of 1 at 1440; the live tab's 13
+    wrapped rows start at the edge. The seat reads the cause in the twin's sheet and did not try it: the gap between
+    two names is a left margin on every name after the first, and a name that opens a row carries it too. RULED: A
+    NAME THAT OPENS A ROW STANDS AT THE LABEL'S LEFT EDGE, and the gap between two names on one row stays. It is LOOK
+    HOUSES 3's FIRST unit, a commit of its own, proven by a measure in a browser at both widths (its start file is
+    corrected: unit W). AND A RULE FOR EVERY LOOK SEAT FROM HERE ON: A LINE OF STATE THAT SAYS HOW A PAGE LAYS OUT IS
+    A MEASURE IN A BROWSER, WITH ITS FIGURES, OR IT IS WRITTEN NOT MEASURED. Unit 0c's line was the ruling's own words
+    said back, and nobody had measured it.
+  - 3. A FAULT IN A DEVICE OF THE KIT, RULED: THE "?". The live "?" beside a section's head is a real button: the
+    keyboard reaches it, hover or focus shows its words, a press toggles them (a phone has no hover), Escape and a
+    press outside close them, and the words are its description, so a screen reader hears them open or closed (the
+    owner's own ruling keeps the pill: "It explained what the section does"). THE KIT'S "?" IS A PICTURE WITH A TIP
+    SHOWN ON HOVER: nothing in it takes focus, the keyboard never opens it, a phone has no reliable way to, and its
+    words are hidden from a screen reader until shown. Read by me in both files after the seat's word. Every twin
+    draws the kit's. RULED: THE KIT'S "?" WORKS AS THE LIVE "?" WORKS, in each of those things; its drawing stays the
+    kit's; a stable name for its words, never a per-render counter; nothing stored; the live part's file is not
+    edited. HOW is the builder's, measure first. WHERE: the look's own lane, since a device of the kit is edited by no
+    family's seat. IN ONE COMMIT that changes the kit's own files, adds its arm (red first: a press toggles, Escape
+    closes, a press outside closes, focus shows, the words are its description when closed; a plant for each) and
+    touches nothing else, so that a family's branch takes it by picking that commit, as it takes the pattern's module;
+    the sample pages that carry a "?" are minted again in the commit AFTER it, their list in STATE, nothing on them
+    moved but the pill. WHO: LOOK LEDGER 2, after its unit 2 and before its units 3 and 4, if its line allows; else
+    its successor, first. Its sha goes on this record when it is pushed. Each family's builder then picks it and mints
+    its own pages again.
+  - 4. NOT RULED, AND WHY: no arm is added to the pattern's guard for the controls of a tab. One device lost its
+    operation, and its cure with its own arm cures every twin. What I rule instead is a MEASURE: EVERY PICTURES SEAT
+    OF THE LOOK LISTS THE CONTROLS A KEYBOARD REACHES ON THE LIVE TAB AND ON ITS TWIN, by role and name, in order,
+    both audiences, and names each that the twin lacks or that answers differently to a press; the reader of a switch
+    repeats it on the switch's branch. If those lists find more than this one, an arm is ruled then, on what was
+    found.
+  - 5. CORRECTED, THE LINK'S FORM AS TODAY'S TAB DRAWS IT. E-28 point 6 and E-36 point 1 speak of the old link's gold
+    and bold, the houses' STATE tells the owner that today's live tab draws a name "in gold, bold, with a gold
+    underline", and I told him the same in other words at 16:57 UTC. WRONG, found by the pictures seat and read by me
+    in the live tab's file: THE LIVE INSTITUTIONS TAB HANDS THE LINK ITS OWN COLOUR AND WEIGHT. It draws a linked name
+    in the page's dark ink, semi-bold, with a half-gold underline. Gold and bold are the link's own default, which
+    only the twin as first built would have drawn, because it handed the link nothing; that is what the arm's 253 gold
+    links at its base were. THE RULING OF E-28 POINT 6 STANDS ON ITS OWN GROUND (the page shown to the owner and the
+    kit's one rule for a link): on a rebuilt tab a name that is a link is drawn in the colour and weight of the words
+    around it with the kit's hairline underline. WHAT CHANGES IS THE OLD SIDE OF OLD BESIDE NEW: semi-bold dark ink
+    with a half-gold underline today; the surrounding words' colour and weight with a hairline underline rebuilt (as
+    the seat measured them: weight 600 against 400). The owner was told at 18:14 UTC. A LESSON FOR (P1): the live tab
+    hands the link a style and the first twin handed it none; what a part is handed includes its style, and (P1)'s
+    table for a tab lists it.
+  - 6. WITHDRAWN, E-36 POINT 2 (THE VOICE'S LINKS KEEP THE GOLD). The houses' seat named links inside the live voice
+    lines, and I ruled on that line without opening the part. THE LIVE VOICE DRAWS NO LINK: its file prints the quote
+    as plain words, a byline, and the owner's note under a liar's line (read by me at 18:13 UTC). There is nothing to
+    keep, there are not two kinds of link on a rebuilt tab, and no arm exempts a link: where Institutions' link arm
+    carries an exemption for the voice, LOOK HOUSES 3 says whether any page holds such a link and takes the exemption
+    out. The owner was told at 18:14 UTC, where I had told him of two kinds of link at 17:56 UTC. FOR THE CHAIR: a
+    ruling on what a live part draws is made on the part's file, read, and not on a seat's line about it.
+  - 7. THE PICTURES SEAT'S TOWN prints no quoted voice line on either side, so none can be photographed; accepted, and
+    no other town is ruled for it, since point 6 leaves nothing to show there. LOOK HOUSES 3's start file
+    (`prompts/START-LOOK-HOUSES-3.txt`) is corrected in the same push: unit W added before the others; the voice's
+    exemption withdrawn; the owner's line for the link's form corrected; the kit's "?" named with what the seat does
+    when its commit is on the record.
+  - 8. The count is unchanged: LOOK FRAME 1, LOOK LEDGER 2, LOOK HOUSES PICTURES 1, CREATE SEARCH CHECK 1.
