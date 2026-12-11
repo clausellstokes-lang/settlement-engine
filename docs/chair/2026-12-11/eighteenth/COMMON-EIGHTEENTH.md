@@ -28,7 +28,11 @@ file (E-1 and after).
 5. **HOW YOU RUN THINGS.** Gates and tests through `sh scripts/gate-tail.sh`, never through a pipe; tests by NAME,
    never a whole directory and never the runner with no file named: the joiner makes the whole-directory runs once on
    the joined tree. One heavy run at a time; a run over five minutes goes in the background with its exit code
-   appended to its own log, read through that file. Every time label comes from `date -u`, read before you write it.
+   appended to its own log, read through that file. Every time label comes from `date -u`, read before you write it. A
+   BROWSER CASE IN YOUR CONTAINER (added on 2026-12-11, E-9) runs through a scratch config of your own that points the
+   runner at the container's own browser (`/opt/pw-browsers/chromium`), traces off; that config is never committed,
+   the case itself runs unchanged under the repository's own config wherever the pinned browser is installed, and
+   `playwright install` is never run.
 6. **PUSHING.** Commit by explicit paths. A push runs three gates in its hook (about four minutes): never commit while
    a push is in its hook; before a push compare `git ls-remote origin <your branch>` with `git rev-parse HEAD` and do
    not push when they are equal; read the push's end through a file. Push at every finished step with STATE current.

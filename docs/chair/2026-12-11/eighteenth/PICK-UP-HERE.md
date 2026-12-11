@@ -34,6 +34,7 @@ pick-up file says.
 | seat | branch | from | its brief | its closing word |
 |---|---|---|---|---|
 | SITE-PAGE CREATE N (builder) | `lane/site-page-create-2026-12-08` | 8b28637c92 | `prompts/START-SITE-PAGE-CREATE-N.txt` | `SITE-PAGE CREATE N BUILT <sha>` or `SITE-PAGE CREATE STOP (N, <where>)` |
+| SITE-PAGE CREATE O (builder), successor of N; BRIEFED, seated at the first free lane | `lane/site-page-create-2026-12-08` | 4b3ffa8a45 | `prompts/START-SITE-PAGE-CREATE-O.txt` | `SITE-PAGE CREATE O BUILT <sha>` or `SITE-PAGE CREATE STOP (O, <where>)` |
 | SITE-PAGE SIGNIN 12 (builder) | `lane/site-page-signin-2026-12-08` | 14ce9f7cb0 | `prompts/START-SITE-PAGE-SIGNIN-12.txt` | `SITE-PAGE SIGNIN 12 BUILT <sha>` or `SITE-PAGE SIGNIN 12 STOP <where>` |
 | SITE-GROUND 14 (builder) | `lane/site-ground-2026-12-08` | e324574a81 | `prompts/START-SITE-GROUND-14.txt` | `SITE-GROUND 14 BUILT <sha>` or `SITE-GROUND 14 STOP <unit>` |
 | SITE-GROUND 15 (builder), successor of 14 | `lane/site-ground-2026-12-08` | 80a376809e | `prompts/START-SITE-GROUND-15.txt` | `SITE-GROUND 15 BUILT <sha>` or `SITE-GROUND 15 STOP <step>` |
@@ -80,6 +81,9 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   OWNER on 2026-12-11 with Create's pair (5fb5a12dd); his word on them is awaited, and so are his decisions the
   README's table lists. A further unit is with that seat: the accents' three choices side by side. LOOK MERGE 1 SEATED
   at 14:01:06 UTC, session_01FE9mEu37ZsNzfyV5UvFRhn (E-8).
+- SITE-PAGE CREATE N CLOSED `BUILT 89571cab1` (the lane's tip 4b3ffa8a45): the field held in view is built; commit 4,
+  a group that holds a match opens, is briefed for SITE-PAGE CREATE O and waits for a free lane (E-9). HIS TO STRIKE
+  when it is built: Expand All and Collapse All under a text are forgotten with the text (E-9 point 4 (A)).
 
 ## The owed work, carried line by line from T-68 point 5
 

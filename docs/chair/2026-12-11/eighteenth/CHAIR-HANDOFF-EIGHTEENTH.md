@@ -339,3 +339,28 @@ The pick-up file beside this one is kept current; this file is the record of rul
     on its further unit. Closed: LOOK CHECK 1, SITE-GROUND 14. OWED TO THE OWNER NEXT: the accents' picture;
     Economics' changed word lines old beside new from the look lane's STATE; the band's pictures; the pop-up's
     pictures.
+- **E-9 SITE-PAGE CREATE N CLOSES WITH THE FIELD HELD IN VIEW BUILT; ITS SUCCESSOR IS BRIEFED FOR THE GROUP THAT OPENS
+  ON A MATCH AND WAITS FOR A FREE LANE (written 14:12 UTC on 2026-12-11).**
+  - 1. THE RECORD'S EIGHTH PUSH landed at 14:11:31 UTC on 2026-12-11 (de310f5edd to 9942968d4b, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-8.
+  - 2. SITE-PAGE CREATE N `BUILT 89571cab1` (its word read at 14:07 UTC; the lane's tip read by name: 4b3ffa8a45, its
+    STATE's close; the picture at 5fb5a12dd). BUILT: commit 3 as E-6 point 2 has it. MOVED: nothing; the walks 4 of 4
+    and 10 of 10 at the base and at the tip; the join's own reds unchanged. NOT STARTED: commit 4, for want of
+    context. ITS RESUME PLAN holds what it read and did not build on: with a text, both panels draw only the groups
+    that hold a match; the Services panel keeps its open map in the panel, so a house's state outlives its absence;
+    each Institutions category holds its own state and is unmounted when the text hides it, so today a category opened
+    by hand comes back shut after a text; the Institutions panel's Expand All opens nothing until a Collapse All has
+    been pressed; a way to measure the key-to-paint time.
+  - 3. RULED ON ITS QUESTION: a seat's browser case runs through a scratch config that points the runner at the
+    container's own browser, because the repository's pinned runner looks for another build there. That is right for a
+    container and is never committed; the case runs unchanged under the repository's own config wherever the pinned
+    browser is installed; `playwright install` is never run. Now the common rules' point 5, for every seat. THE JOINER
+    does the same in its container.
+  - 4. BRIEFED, SEATED AT THE FIRST FREE LANE (four are active: the sign-in, the ground, the look's merge, the look's
+    pictures on a further unit): SITE-PAGE CREATE O, `prompts/START-SITE-PAGE-CREATE-O.txt`, from 4b3ffa8a45: commit 4
+    under the guarantee's points (7) to (12) of its predecessor's start file and the lane's resume plan. THE CHAIR'S
+    RULINGS IN IT: (A) while a text stands, Expand All and Collapse All are a person's hand like any single press:
+    they act on the groups then shown, hold while the text stands and are forgotten with it; with no text both act
+    exactly as today. FOR THE OWNER TO STRIKE, since a person sees it. (B) The scratch config, as point 3. (C) A group
+    that returns after the text is cleared returns with its state from before the text, even where today it would come
+    back shut for having been unmounted: the guarantee's point (9) held.
