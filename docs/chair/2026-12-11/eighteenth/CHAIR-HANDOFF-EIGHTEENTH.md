@@ -3240,3 +3240,80 @@ The pick-up file beside this one is kept current; this file is the record of rul
       HOUSES 4's close. On any other lane that frees, or on one of those two if its brief is not yet written: LOOK
       LEDGER 4; then the people's first builder (the kit it waited on is whole; its brief is owed); then SITE-PAGE
       SIGNIN 17 and its reader; ENGINE-CURE 17 and its reader; DOORS 26; SITE-DEFECTS J.
+- **E-59 THE LOOK LANE'S NEXT SEAT IS BRIEFED: TWO KIT CURES, THEN THE PEOPLE'S MEASURE; E-58 POINT 6 IS CORRECTED;
+  THE FRAME'S SECOND HALF RULED WITH TWO AMENDMENTS (written 22:21 UTC on 2026-12-11).**
+  - 1. E-58 POINT 6 (a) AND (b) ARE CORRECTED (rule 18). They called LOOK LEDGER 4's work "the road to the first
+    switch" and argued from it that the pictures in the app come before more twins. THE FIRST SWITCH IS NOT NEAR, and
+    pictures in the app do not bring it nearer.
+    - (a) The sixteenth chair's five conditions of a switch (W-90, kept by E-31 point 1): (1) the tab's players' page
+      is drawn and shown beside the owner's; (2) the bar's read-only form; (3) the list's desk form follows the
+      dossier's own width; (4) the "Jump to" row docks under whatever header the page has; (5) a security reader has
+      read the players' face of the tab before it is live. Conditions 2 to 4 are THE FRAME'S LIVE PARTS and none of
+      them is built: the frame's lane holds sample pages. So every switch waits behind the frame's live parts,
+      whatever the look's lane does.
+    - (b) WHAT STANDS OF E-58 POINT 6 (b): what a switch costs and what it breaks is best learnt on the first, while
+      most twins are unbuilt. What follows from it is THE FRAME'S LIVE PARTS FIRST, not pictures first: the frame's
+      lane builds them after its unit R (LOOK FRAME 3 as far as its line allows, then its successor, whose brief the
+      chair owes at that close).
+    - (c) THE PICTURES IN THE APP ARE STILL OWED AND ARE NOT FOLDED INTO A BUILDER. LOOK LEDGER PICTURES 1 stays a
+      seat of its own, as briefed, on a branch of its own, committing no source. It is seated after K3 and K4 stand on
+      the look's lane (E-58 point 2 (a)). Its row in the pick-up file is restored.
+  - 2. LOOK LEDGER 4 IS BRIEFED: `prompts/START-LOOK-LEDGER-4.txt` on this record. The look's own lane's one writer,
+    successor of LOOK LEDGER 3; the expected tip b9ea6a843667dd5db02aa843f721469f2879f93b (read by name at 22:15 UTC).
+    - (a) ITS UNITS, in order: step 1, the lane's proofs; K3, the "?" stands in the middle of its target; K4, a verb
+      draws one underline, its own, on every page and in the app; ONE minting after both; then UNIT M, THE PEOPLE'S
+      MEASURE.
+    - (b) WHY THE KIT COMES FIRST: every family's branch picks each kit commit and mints its pages again. Two commits
+      named now cost each family one pick and one minting; named later they cost each family more.
+    - (c) UNIT M BUILDS NOTHING. The people are two tabs, People and Relationships. The owner has been shown People as
+      sample pages; nothing of Relationships has been shown to him. The seat measures both live tabs in twelve rows
+      each: what is printed and what acts, field by field; the tab's own derivations; the kinds it treats apart; the
+      veil, by pointer only; the pending list; what no device of the kit carries; the census; what a twin needs that
+      the look's lane does not hold; the size. THE CHAIR RULES THE FORM OF EACH TAB before a line of a twin is
+      written, and decides on the measure's tenth row where the people's branch is cut.
+    - (d) A CONTROL THAT CARRIES A GLYPH TODAY (the search's mark, the clear control's, the reroll's arrow) is named
+      with its glyph; the chair rules its form; the seat proposes none and draws none (E-54 point 2 (h)).
+    - (e) NOT ITS OWN: any twin of the people; the pictures in the app; LOOK LEDGER 3's units 2, 3 and 4 (the stale
+      sample towns, the failed card's colour, Resources' pages), which stay in the lane's resume plan as they stand.
+  - 3. LOOK FRAME 3'S SECOND HALF: `8435a4225` (the sample pages) and its pictures `5387945d4`
+    (`docs/chair/2026-12-11/eighteenth/look-frame/pictures/r2/` on its lane); the lane's tip
+    5387945d4172560c2a3a7b7a3638a55ed9663f31 by name at 22:15 UTC. EVERY PICTURE WAS LOOKED AT BY THE CHAIR.
+    - (a) ACCEPTED AS DRAWN. THE DRAFT'S FACE: the bar keeps the toolbar's "Back", the name and its line; the rail
+      holds the list, then "Save to Library" the heaviest, "How this was simulated", "Forge again", "New Draft". THE
+      OWNER'S BAR ON A NARRATED TOWN: one way back, "Library" with its mark; the five steps in the bar, the current
+      one in the bar's gold, none of them acting; "Regenerate narrative" with its cost where "Polish with AI" stood.
+      THE PHONE'S ROW AT REST: "Jump to" with the section in view, and one word, "Actions"; the thorp's row, "Actions"
+      alone. THE GALLERY'S HEAD: its line keeps what the bar does not say; the tier and the population are the bar's
+      alone; the bar keeps its seal and prints no name where the host's title is the town's name (E-54 point 4).
+    - (b) AMENDED, THE NARRATED CHOICE. The sample draws it as a bordered box of two with a radio circle in each.
+      RULED: NO BOX AND NO CIRCLES. Two words at the bar's right, on the name's line: the view shown in the bar's gold
+      and not underlined, as the current step is printed; the other in the bar's ink with the verb's own underline,
+      because it acts. For a screen reader the pair is one named group that says which view is shown; both words are
+      reached by keyboard; the focus ring is the bar's; the pressable height stays. WHY: the dossier is print, words
+      and rules, and a box of form controls on its bar is the clash the owner named when he struck the worded slip
+      (E-54 point 1).
+    - (c) AMENDED, THE PHONE'S OPENED "ACTIONS". The sample hangs a list of 18rem from the word, and at 390 a strip of
+      cut words stands at its left. RULED: where the row is narrower than 30rem the opened list spans the row, its
+      left edge the row's left edge, its right edge the row's right, its top the row's own rule; from 30rem up to
+      60rem it keeps its 18rem at the right.
+    - (d) BOTH AMENDMENTS RIDE THE RIBBON'S MINTING: one minting, not two. Sent to the seat at 22:17 UTC. A FAULT OF
+      THE CHAIR'S (rule 29): that message is headed "22:24 UTC" and the clock read 22:17 when it left; the label was
+      written without reading the clock.
+    - (e) SENT TO THE OWNER at 22:18 UTC: four pictures (the narrated bar, the phone's row, the Gallery's head at
+      1440, the draft's face), both amendments said in words, no question with them.
+    - (f) The sample page without the seal has left the samples, as E-54 point 4 (b) ruled, and a narrated page has
+      joined them (`look-frame-rail-narrated-city.html`).
+  - 4. LOOK HOUSES 4: `bb290799f8e8e2ea2de1faef41eb3b912a30250d` at the lane's tip by name at 22:15 UTC, unit 2 (a),
+    the houses' frozen towns hold Services. Read from the lane; the seat has not yet reported it.
+  - 5. THE COUNT IS FOUR: LOOK FRAME 3, LOOK HOUSES 4, SERVER-VEIL 16 (its long run still in the background; not
+    closed), SITE-PAGE CREATE R. THE WAITING ORDER, which replaces E-58 point 6 (c):
+    - (a) THE LOOK IS THE RELEASE'S LONGEST ROAD (six families, the frame's live parts, then a switch and a reader for
+      each tab), so three of the four places are the look's while its lanes have work that waits on no ruling: the
+      frame's, the houses' and the look's own.
+    - (b) In its own place, at once: LOOK HOUSES 5 at LOOK HOUSES 4's close; the frame's successor at LOOK FRAME 3's
+      close.
+    - (c) On the first other place that frees (the veil's or Create's): LOOK LEDGER 4, whose brief is ready. On the
+      next: the veil's successor, its brief written on SERVER-VEIL 16's close, then that lane's one reader.
+    - (d) Behind them, in the fourth place, one at a time: LOOK LEDGER PICTURES 1 once K3 and K4 stand; SITE-PAGE
+      SIGNIN 17 and its reader; ENGINE-CURE 17 and its reader; DOORS 26; SITE-DEFECTS J. The people's first twin is
+      seated on the chair's ruling of unit M, on the look's lane or on the branch that ruling names.

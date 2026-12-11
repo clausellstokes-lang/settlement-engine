@@ -63,14 +63,15 @@ pick-up file says.
 | SITE-PAGE CREATE R (builder), successor of Q; SEATED 22:03 UTC (E-58), `session_01FE9mEuJfwAr5yzqnMygF5t` | `lane/site-page-create-2026-12-08` | 2582b1deee | `prompts/START-SITE-PAGE-CREATE-R.txt` | `SITE-PAGE CREATE R BUILT <sha>` or `SITE-PAGE CREATE STOP (R, <where>)` |
 | LOOK FRAME 2 (builder), successor of LOOK FRAME 1; CLOSED `BUILT 6c8068f50f` (E-54 point 3: the pick and unit B), `session_01FE9mEu48KfzigTzPVydd7M` | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
 | SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; SEATED 20:21 UTC (E-51), `session_01FE9mEv58dkJDAADK7nxig9` | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
-| LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NEVER SEATED: ITS UNIT IS FOLDED INTO LOOK LEDGER 4 (E-58 point 6), and its start file stays that unit's text | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
+| LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED; A SEAT OF ITS OWN AGAIN (E-59 point 1 (c), which undoes E-58 point 6 (a)); seated after K3 and K4 stand on the look's lane | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
 | LOOK HOUSES 4 (builder), successor of LOOK HOUSES 3; SEATED 20:04 UTC (E-50), `session_01FE9mEu16WVPoASXinQtg3C` | `lane/dossier-look-houses-2026-12-11` | cc62572c31 | `prompts/START-LOOK-HOUSES-4.txt` | `LOOK HOUSES 4 BUILT <sha>` or `LOOK HOUSES 4 STOP <where>` |
 | SITE-PAGE SIGNIN 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/site-page-signin-2026-12-08` | c08b185b53 | `prompts/START-SITE-PAGE-SIGNIN-17.txt` | `SITE-PAGE SIGNIN 17 BUILT <sha>` or `SITE-PAGE SIGNIN 17 STOP <where>` |
 | ENGINE-CURE 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/engine-cure-2026-12-06` | b8b69232d1 | `prompts/START-ENGINE-CURE-17.txt` | `ENGINE-CURE 17 BUILT <sha>` or `ENGINE-CURE 17 STOP <where>` |
 | LOOK LEDGER 3 (builder), successor of LOOK LEDGER 2; SEATED 20:46 UTC (E-54); CLOSED `BUILT 5766357ed1`, tip b9ea6a8436 (E-58 point 1: step 1, K1, K2), `session_01FE9mEvr9oh5AsiReAt2ko2` | `lane/dossier-look-f2-2026-12-05` | 24470d8295 at its seating; the kit's three commits named in E-57 and E-58 | `prompts/START-LOOK-LEDGER-3.txt` | `LOOK LEDGER 3 BUILT <sha>` or `LOOK LEDGER 3 STOP <where>` |
 | DOORS 26 (builder), successor of the seventeenth chair's DOORS 25; BRIEFED, NOT YET SEATED | `lane/doors-cures-2026-12-08` | 32e27953b2 | `prompts/START-DOORS-26.txt` | `DOORS 26 BUILT <sha>` or `DOORS 26 STOP <where>` |
 | SITE-DEFECTS J (builder), successor of the seventeenth chair's seats on the lane; BRIEFED, NOT YET SEATED | `lane/site-defects-e-2026-12-08` | 202d9709b9 | `prompts/START-SITE-DEFECTS-J.txt` (amended by E-55: unit 3, the keyboard and "How this was simulated") | `SITE-DEFECTS J BUILT <sha>` or `SITE-DEFECTS J STOP <where>` |
-| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56); ITS R2 AMENDED BY E-57 (the ribbon's form, the owner's); one walker row ruled (E-57 point 5), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
+| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56); ITS R2 AMENDED BY E-57 (the ribbon's form, the owner's); one walker row ruled (E-57 point 5); its second half accepted with two amendments (E-59 point 3), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
+| LOOK LEDGER 4 (builder), successor of LOOK LEDGER 3; BRIEFED, NOT YET SEATED (E-59 point 2): K3, K4, one minting, then the people's measure | `lane/dossier-look-f2-2026-12-05` | b9ea6a8436 | `prompts/START-LOOK-LEDGER-4.txt` | `LOOK LEDGER 4 BUILT <sha>` or `LOOK LEDGER 4 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -530,6 +531,16 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   are accepted and went to the owner at 22:02 UTC. SITE-PAGE CREATE R seated at 22:03 UTC,
   `session_01FE9mEuJfwAr5yzqnMygF5t`. THE COUNT IS FOUR. THE LOOK'S LANE HAS NO WRITER: its next seat is LOOK LEDGER
   4, the road to the first switch.
+- THE LOOK LANE'S NEXT SEAT IS BRIEFED, E-58'S LINE ON THE FIRST SWITCH IS CORRECTED, THE FRAME'S SECOND HALF RULED
+  (E-59). LOOK LEDGER 4 (`prompts/START-LOOK-LEDGER-4.txt`) builds K3 and K4 with one minting on the look's own lane,
+  then MEASURES the People and Relationships tabs and builds nothing of them; the chair rules each tab's form on that
+  measure. CORRECTED: the first switch is not near. Every switch waits on the frame's live parts (the sixteenth
+  chair's conditions 2 to 4 of a switch), which are unbuilt; the pictures in the app gate nothing, and LOOK LEDGER
+  PICTURES 1 is a seat of its own again, after K3 and K4. LOOK FRAME 3's second pictures (`5387945d4`: the draft, a
+  narrated town's bar, the phone's row, the Gallery's head) are accepted with two amendments (the narrated choice
+  loses its box and circles; the phone's opened "Actions" spans the row) and went to the owner at 22:18 UTC. THE
+  WAITING ORDER: three places for the look (frame, houses, the look's own), one for all else; LOOK LEDGER 4 takes the
+  first place that frees outside the houses' and the frame's.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -688,10 +699,13 @@ pass by eye too.
    the lying ribbon, flipped, on the sample page and enlarged; SENT at 21:37 UTC: the same with a roll that stood over
    the ribbon; SENT at 21:57 UTC: the roll under the ribbon and of a turn and a half, as he then ordered (E-57 point 3
    (h)). SENT at 22:02 UTC: the rail open as ruled, today's app beside the sample, and the thorp (LOOK FRAME 3's first
-   pictures, accepted by the chair; E-58 point 4). OWED TO HIM NEXT: the doors' cures old beside new in pictures at
-   DOORS 26's close; the rail's sample again in the ruled form WITH THE RIBBON AS E-57 RULES IT (LOOK FRAME 3's first
-   pictures); the bulk buttons' three wordings old beside new when they are built (SITE-PAGE CREATE R); Economics and
-   Resources in the app (LOOK LEDGER PICTURES 1).
+   pictures, accepted by the chair; E-58 point 4). SENT at 22:18 UTC: a narrated town's bar, the phone's row, the
+   Gallery's head and the draft's face, today beside the sample, with the chair's two amendments said in words (E-59
+   point 3). OWED TO HIM NEXT: the narrated choice without its box and circles and the phone's opened list as wide as
+   its row, in pictures; the doors' cures old beside new in pictures at DOORS 26's close; the rail's sample again in
+   the ruled form WITH THE RIBBON AS E-57 RULES IT (LOOK FRAME 3's first pictures); the bulk buttons' three wordings
+   old beside new when they are built (SITE-PAGE CREATE R); Economics and Resources in the app (LOOK LEDGER PICTURES
+   1).
 
 ## What stays the owner's alone
 

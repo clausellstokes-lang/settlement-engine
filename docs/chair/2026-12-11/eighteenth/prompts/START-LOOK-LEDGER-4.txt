@@ -1,0 +1,137 @@
+LOOK LEDGER 4: the start file (a builder of the eighteenth chair, on the look's own lane; two small cures of the kit,
+K3 and K4, with one minting; then THE PEOPLE'S MEASURE: the People tab and the Relationships tab measured for their
+twins, nothing of them built; written 22:21 UTC on 2026-12-11)
+
+You are LOOK LEDGER 4, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK LEDGER 3 on `lane/dossier-look-f2-2026-12-05`, the
+look's own lane (the expected tip is in your seating message; read it by name before anything and STOP if it differs).
+You are that lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+WHERE THE LOOK STANDS. The owner ordered the dossier's new look for every tab before the release. A tab is rebuilt
+beside its live tab as a PROVING TWIN that nothing mounts, and is switched only when the chair orders it (E-49 point
+1): you switch nothing. On your lane stand Economics' and Resources' twins, the pattern's guard as one module, and THE
+KIT that every twin and the frame draw with (`src/components/organic/Devices.jsx`, `src/styles/organicDevices.css`).
+YOUR PREDECESSOR MADE THE KIT WHOLE in three commits that every family's branch picks: K1, the "?" works as the live
+"?" works (29ebc2da9f); the verb can carry an action (4875516845); the tabs can carry a selection (eaf77050ee). It
+closed `LOOK LEDGER 3 BUILT 5766357ed1` and named two small things of the kit that it did not build. The chair has
+ruled both (E-58 point 2): they are your units K3 and K4. THE HOUSES' twins and THE FRAME are built on branches of
+their own by other seats. THE PEOPLE, the People tab and the Relationships tab, have no twin and no measure: your
+third unit is their measure, and nothing of them is built by you.
+
+WHAT YOU READ FIRST. (1) On your lane, the first section of `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md`,
+"LOOK LEDGER 3", WHOLE: its tables for K1 and K2, how a minting is run and proven (the pages' list, the pictures
+compared), how a twin was mounted in the app in scratch for K1's measure, the CLOSE and its RESUME PLAN. Read STATE at
+the tip: at three older commits it is short (E-58 point 1 (f)). (2) The kit's two files whole and its three arm files
+(`tests/ui/organicInfoPill.test.jsx`, `tests/ui/organicVerb.test.jsx`, `tests/ui/organicIndexTabs.test.jsx`). (3) On
+the chair's record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-34 whole (the pattern's ten
+conditions); E-38 point 3 and E-39 point 4; E-49 point 1; E-53 point 3; E-54 point 2 (h); E-57 point 6; E-58 whole;
+and every entry newer than this file that names the look, the kit, the people or your seat.
+
+STEP 1, FIRST: `npm ci`; the module's own proof; the two guards by name; the kit's three arm files; the signing tool
+(EQUAL, 202 and 202).
+
+UNIT K3, THE "?" STANDS IN THE MIDDLE OF ITS TARGET (E-58 point 2 (a)). In the app the house's floor of 24 px for a
+button puts the kit's circle of 20 px at its target's top left; the live "?" stands in the middle of its target.
+MEASURE FIRST, a few lines into STATE: on a twin mounted in the app in scratch, where the circle stands in its target,
+in px, at 1440 and at 390, beside the live "?" on the same tab. THE BUILD, ONE COMMIT that changes the kit's sheet
+(and the device only if the measure shows it must), adds its arm to the pill's arm file, and touches nothing else. Red
+first; a plant. AT REST ON A SAMPLE PAGE NOTHING MOVES, or STATE names what moves and why, in px.
+
+UNIT K4, A VERB DRAWS ONE UNDERLINE (E-58 point 2 (b)). MEASURE FIRST, a small table into STATE: on which of the
+look's pages an anchor verb draws two underlines, and by which two rules; whether a verb that is a button draws two;
+what a verb draws on the frame's sample pages (the chair's measure of LOOK FRAME 2's minting: the anchor carries none,
+its words one) and INSIDE THE APP'S FRAME, where the app's own link rule may reach it (a twin's page mounted in
+scratch with one kit verb on it shows it). RULED: ONE UNDERLINE, THE VERB'S OWN, ON EVERY PAGE AND IN THE APP. THE
+BUILD, ONE COMMIT: the kit's sheet and the verb's arm file only; red first; a plant; no `!important` where a rule's
+own weight can do it. FOR THE OWNER, in STATE: one verb old beside new, in a person's words; and one picture pair of
+it, LOOKED AT by you, pushed alone under `docs/chair/2026-12-11/eighteenth/look-ledger/pictures/k4/` with a README of
+three lines, its sha to the chair.
+
+ONE MINTING AFTER BOTH, in a commit of its own: every look page minted again as your predecessor minted them, with the
+proof that nothing moved but the kit's sheet and, where K4's measure says so, a verb's second underline (the pages
+whose pictures differ, listed, with where). EACH OF K3 AND K4 GOES TO THE CHAIR BY ITS SHA THE MINUTE ITS PUSH IS
+GREEN: the chair names it on the record and every family picks it.
+
+UNIT M, THE PEOPLE'S MEASURE: TWO TABLES, NOTHING BUILT. The people are two tabs: People (the live
+`src/components/new/tabs/NPCsTab.jsx`, with its cards and groups, its search, its pins, its reroll and the
+unaffiliated) and Relationships (`src/components/new/tabs/RelationshipsTab.jsx`, with its desk read). THE OWNER HAS
+BEEN SHOWN PEOPLE AS SAMPLE PAGES (`docs/samples/organic-craft/look-f3-people-city.html` and
+`look-f3-people-thorp.html`, and the older `look-people-city.html` and `look-people-thorp.html`; their sample code is
+`src/components/organic/samples/look/LookPeople.jsx`). NOTHING OF RELATIONSHIPS HAS BEEN SHOWN TO HIM. So People's
+twin will be drawn in the form he has seen, and Relationships' form is RULED BY THE CHAIR ON YOUR MEASURE. You build
+neither.
+WHAT YOU READ FOR IT. The two live tabs whole and whatever each imports to print a line (the cards' parts, the
+grouping by a card's powers, the unaffiliated section, the neighbours' parts, the card's veil, the Relationships desk
+read: you find each and name it with its length). The shown pages and their sample code. In the look's STATE, by
+search and no further, the sections that rule on these tabs: "A RUN PRINTS ITS CATEGORY ONCE", "ONE FORM FOR A LABEL",
+"A CARD SAYS A THING ONCE", "THE LIST ON THE TWO LONGEST TABS", and where the live product prints a quote's byline on
+a person's own card. `OWNER-RULINGS-ON-THE-LOOK.md` beside it, WHOLE: nothing it lists as removed comes back (the
+padlocks among them), and what it rules of the Connection row, of the edit pop-ups and of the criminal ruler's card
+binds a twin. On the houses' branch `lane/dossier-look-houses-2026-12-11`, read by name and never pushed by you: the
+first section of `docs/chair/2026-12-11/eighteenth/look-houses/STATE.md` (how a twin's guard is born on the module;
+the link's one form, `src/design/organic/lookLink.js`; the run of names and its arm). On the chair's record:
+`prompts/START-LOOK-HOUSES-4.txt`, its UNIT 1 STEP 3 alone (the ten conditions as they are asked of a twin).
+THE TABLE, one for each tab, to the chair by message (each may take two messages) and whole into a STATE of the
+people's own, `docs/chair/2026-12-11/eighteenth/look-people/STATE.md` on your lane:
+(1) EVERYTHING THE LIVE TAB PRINTS AND EVERY CONTROL IT CARRIES, in every state of the module's table, at first paint,
+   with every fold open and with the search typed: part by part, the device of the kit that would carry it as the
+   twins already use that device, or NONE.
+(2) (P1), FIELD BY FIELD: what each part is handed, which is the specification of a twin.
+(3) THE TAB'S OWN DERIVATIONS that a view module would mirror: the grouping; the order of the groups and of the cards
+   in each; where a pinned person stands; the search's rule (which fields, what counts as a match); every count.
+(4) WHAT ACTS: every control that changes something (the reroll; a pin; an edit of a person; the search and its clear
+   control; a fold): what a press does, what it is handed, who may press it, and what a visitor's page draws in its
+   place. A control that carries a glyph today (the search's mark, the clear control's, the reroll's arrow, any other)
+   is named with its glyph: THE CHAIR RULES ITS FORM and you propose none.
+(5) THE KINDS THE LIVE TAB TREATS APART, each with the fixture town or the hand-built case that would carry it: a
+   person whose maker has hidden something of them; a person with no power; a pinned person; an edited person; a
+   person the maker wrote; a criminal ruler; the unaffiliated; a town with no key figures; whatever else you find. For
+   Relationships: every kind of tie it prints and every state of its desk read.
+(6) THE VEIL, BY POINTER ONLY. These are tabs on which a thing its maker has hidden touches a person's card. A TWIN
+   WILL DECIDE NO AUDIENCE OF ITS OWN (E-53 point 3). Your table says, for each part, by which expression the live tab
+   decides what a players' page draws: the file and the line, and no more. It does not say what a hidden thing is or
+   how it could be seen. A finding of yours that shows how a withheld thing could be seen goes to the chair by message
+   only, and no pushed file says more than that a finding was sent (COMMON point 7).
+(7) THE PENDING LIST as it would stand: every place where the form the owner was shown differs from what the live tab
+   prints today, old beside new, each with the ruling it rests on or with the live tab's own change since the page was
+   shown.
+(8) WHAT NO DEVICE OF THE KIT CARRIES AS IT STANDS (a portrait or a mark, a coloured chip, a web of ties, a meter,
+   anything else): each named with what it is on the live tab today, its words, and what a players' page shows of it.
+   THE CHAIR RULES EACH ONE'S FORM: you invent no form and you draw no picture, mark or glyph (the owner's standing
+   word: no icons that are not logos; E-54 point 2 (h)).
+(9) THE CENSUS: which walkers and censuses read the two live tabs, each by name; the rows a twin would need; which of
+   them is pinned (E-21 point 5 binds a pinned one).
+(10) WHAT A TWIN NEEDS THAT YOUR LANE DOES NOT HOLD: each file on the houses' branch or the frame's branch that a
+   people's twin would import or mirror (the link's constant, a form, a tool for frozen towns), with the commit that
+   adds it. THE CHAIR DECIDES FROM THIS ROW WHERE THE PEOPLE'S BRANCH IS CUT.
+(11) THE SIZE: the live lines read; a twin's parts; the commits you would expect; whether each tab is one seat's work
+   or more; the time the guard's whole table would take, by the houses' own figures.
+(12) A STOP, at once and by name: anything the form the owner was shown would print on a players' page that the live
+   players' page does not print for the same town in the same state (its particulars by message only).
+
+THE ORDER: step 1; K3; K4; the minting; unit M, People first, then Relationships. K3 and K4 come first because every
+family's branch waits on them, and each kit commit named later costs every family a pick and a minting. A unit is not
+started that cannot be pushed whole; if your line nears with People's table whole and Relationships' not begun, close
+there and say so.
+
+WHAT BINDS YOU FROM YOUR PREDECESSOR'S START FILE, `prompts/START-LOOK-LEDGER-3.txt` on the chair's record, word for
+word with your seat's name in its place: its paragraphs GUARANTEES OF EVERY UNIT, THREE LOOK LANES RUN AT ONE TIME
+(THE KIT IS YOURS IN UNITS K3 AND K4 AND IN NO OTHER) and NOT YOURS. ALSO NOT YOURS: any twin of the people (your
+successor's, on the chair's ruling of your measure); the pictures of Economics and Resources in the app (a pictures
+seat's); that file's units 2, 3 and 4 (the stale sample towns, the failed card's colour, Resources' pages), which stay
+in the RESUME PLAN as they stand.
+
+STATE. For step 1, K3, K4 and the minting: the look's own `STATE.md`, in a new FIRST section "LOOK LEDGER 4" whose
+first line says `git rev-parse HEAD` at seating, written by appending to a copy you have READ WHOLE (your predecessor
+cut the file once; do not), with FOR THE FAMILIES the sha of each commit a family picks and the one command that picks
+it. For unit M: the people's own file named above. CLOSE: `LOOK LEDGER 4 BUILT <sha>` (saying which units) or `LOOK
+LEDGER 4 STOP <where>`, with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 330,000 by your own estimate. End each message to the chair with one line, `context, by my
+estimate: <figure>`. KEEP THE LINE FOR THE WORK: a long run's output goes to a file and you read its tail; a file is
+read whole once. YOUR MESSAGES, each at most 300 words and one table: K3's sha at once; K4's sha at once; the
+minting's sha; the picture pair's sha; People's table; Relationships' table; a STOP at once; the close. Before each
+new unit and before your close, fetch the chair's record and read the chair's entries newer than your seating that
+name the look, the kit, the people or your seat (COMMON point 12).
