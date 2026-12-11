@@ -1119,6 +1119,7 @@ test('on a washed page a second child of main stands on the paper as today befor
 // printed and equal to SITE-GROUND 16's table within 1 px; (c) where the floor does not win, the pairs within 10; (d) in
 // the band held above the middle (Verify at 640, New password at 780), the lines no further from the middle than the
 // table's worst plus 1; (e) every page and height of the old case kept.
+// The figures are SITE-GROUND 16's table (docs/chair/2026-12-08/seventeenth/site-ground/floor/sw-built.txt), a page a row.
 const SEEN_PAGES = [['/verify-email', 'Verify', { held: 640, worst: 11.1, miss: 89.6 }], ['/set-new-password', 'New password', { held: 780, worst: 8.6, miss: 67.4 }]];
 test('on a short washed page the paper as seen stands even about the lines (Verify, New password)', async ({ page }) => {
   const { default: sharp } = await import('sharp');
@@ -1301,6 +1302,18 @@ test('on a washed page that fits its window the lines stand in the middle of the
       expect(Math.abs(p.lines), `${name} at 1440x${height}: the lines' middle stands ${p.lines.toFixed(1)} px from the room's middle`).toBeLessThanOrEqual(2);
       read++;
     }
+    // THE BAND HELD ABOVE THE MIDDLE (the chair's E-22 (c)): just above the height where the page stops scrolling the
+    // floor holds the lines above the middle; at the sweep's worst row (floor/sw-built.txt) the page fits, and the lines
+    // stand above the middle by no more than the table's worst plus 1, and not below it.
+    const held = { '/set-new-password': [780, 8.6], '/verify-email': [640, 11.1] }[path];
+    await page.setViewportSize({ width: 1440, height: held[0] });
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await settleChrome(page);
+    if (await page.locator('.page-wash main#main-content').count() === 0) continue;
+    const band = await paperAsSeen(page, sharp);
+    expect(band.fits, `presence control: ${name} at 1440x${held[0]} fits its window`).toBe(true);
+    expect(band.lines, `${name} at 1440x${held[0]}: the lines stand ${band.lines.toFixed(1)} px from the middle, above it by no more than ${held[1]} + 1`).toBeGreaterThanOrEqual(-(held[1] + 1));
+    expect(band.lines, `${name} at 1440x${held[0]}: the lines do not stand below the middle`).toBeLessThanOrEqual(0);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     await settleChrome(page, { pinned: false });

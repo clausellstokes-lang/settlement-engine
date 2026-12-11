@@ -2651,3 +2651,23 @@ Runs (`mb`, by name): base 4200 RED (Verify 640, -75.1); built 4201 GREEN; plant
 900, the foot 2.0 under the last line). Plants in the scratch copy only; its sha256 after each equal to the lane's,
 47c94cdd2c3fd6582116e8d8b0a229f28d5460145b07112cfc36ad4719d16400 (`siteWash.css` not changed by E-17).
 README: "WHAT THE EYE MEETS" added under New password's pictures (Verify 67 / 157 as seen, New password 67 / 135).
+
+### THE CHAIR'S E-22 (sent 15:55 UTC, read 16:00 UTC): THE CURE ACCEPTED; (b) AND (c) BUILT
+(a) the centring within 2 px in the new case: accepted by the chair (the re-cast :1098 holds 1 px, as built at b504a301d).
+(b) THE PRINTED MISS HELD: the re-cast :1098 (as built at b504a301d) holds the miss within 1 of the page's figure (Verify
+89.6, New password 67.4), the figures now named beside their table in the test (`floor/sw-built.txt`). PLANT, the foot's
+fade made deeper (the sign-in outline's desk `--wash-db` 196 -> 236 px in the scratch copy of `wash/wash-signin.css`):
+RED (Verify 1440x900: the miss 126.8 against 89.6).
+(c) THE HELD BAND READ: the new centring case also reads Verify at 1440x640 and New password at 1440x780 (the sweep's
+worst rows): the page fits; the lines above the middle by no more than 11.1 + 1 and 8.6 + 1, and not below it. PLANT,
+`--wash-room: 10px` in the scratch copy of siteWash.css: RED (New password 780: -18.6).
+Both cases GREEN on the built tree (4201, 2 passed). Scratch copies restored: siteWash.css 47c94cdd..., wash-signin.css
+9822ecc6..., equal before and after. The spec and STATE only; no product file.
+
+### CLOSE, SECOND TIME: `SITE-GROUND 16 BUILT` at this commit
+MY CONTEXT, by my own estimate: past the 160,000 line (about 185,000). Ruling 3 C is NOT run by this seat: the cases
+by name at the three trees are the successor's first step. Counted at this tip only (`mb`, 4201): the spec's wash
+cases are the 8 named under THE ARMS (:729, :789, :940, :1048, :1071, :1118 the re-cast, :1240 the floor, :1273 the
+centring), 8 passed at d0bfb06cc; :1118 and :1273 passed again after E-17 and E-22. At e40a830 and c791143dc: not run.
+RESUME PLAN: 1. the record after E-22 naming this lane. 2. RULING 3 C as step 3 of the plan above (the trees, the
+scratch config in words, each case by name and count per tree into this file, push). 3. Left whole as before.
