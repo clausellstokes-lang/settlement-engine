@@ -74,9 +74,13 @@ export const createUiSlice = (set, get) => ({
   clearFocusedEntity: () =>
     set(state => { state.focusedEntity = null; }),
 
-  /** Open or close the sign-in modal (transient; not persisted). `form` asks an opening for a form; a close forgets it. */
+  /** Open or close the sign-in modal (transient; not persisted). `form` asks an opening for a form; a close forgets it.
+   *  While a person is signed in an opening sets nothing (the chair's ruling E-32 (i)): no pop-up later appears unasked. */
   setAuthModalOpen: (open, form = null) =>
-    set(state => { state.authModalOpen = !!open; state.authModalForm = (open && form) || null; }),
+    set(state => {
+      if (open && state.auth && state.auth.tier !== 'anon') return;
+      state.authModalOpen = !!open; state.authModalForm = (open && form) || null;
+    }),
 
   /** Set a transient UI preference by key. */
   setUserPref: (key, value) =>

@@ -644,6 +644,17 @@ test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the 
     await popUpAt(page, FORGOT);
   });
 
+  test('E-32 (ii): a signed-in person pressing the rung travels as before the lane (to /create, no pop-up)', async ({ page }) => {
+    await wireSession(page, true);
+    await page.goto(GUIDE);
+    await expect(page.locator('button', { hasText: /^Sign[\s-]?In$/i }), 'signed in').toHaveCount(0, { timeout: 8000 });
+    const road = page.locator('main').getByRole('button', { name: 'Create a free account', exact: true });
+    await road.scrollIntoViewIfNeeded();
+    await road.click();
+    await expect.poll(() => pathOf(page), { timeout: 8000 }).toBe('/create');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+
   test('(d) nothing is stored: no stored value names the form asked for', async ({ page }) => {
     await wireSession(page);
     await pressGuideRoad(page);

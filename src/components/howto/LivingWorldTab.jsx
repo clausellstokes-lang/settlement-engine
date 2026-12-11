@@ -56,6 +56,8 @@ function ValueLadder() {
   // The free-account rung opens the sign-in pop-up over the Guide in create account, the form its address shows
   // (SITE-PAGE SIGNIN 15, P7 G14); the other rungs travel as before.
   const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
+  // A signed-in person's press travels as it did before (E-32 (ii)): the pop-up is for a person with no account.
+  const signedIn = useStore(s => (s.auth?.tier || 'anon') !== 'anon');
   return (
     <section style={{ ...NO_BREAK, marginBottom: SP.xl }}>
       <h2 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: '0 0 2px' }}>
@@ -87,7 +89,7 @@ function ValueLadder() {
               {/* A rung that leads only into the closed Realm keeps its words and loses its button. */}
               {!(ctaTargetFor[key] === 'realm' && doorClosed(DOOR.REALM)) && (
                 <div style={{ marginTop: 'auto' }}>
-                  <Button variant="ghost" size="sm" onClick={() => (ctaTargetFor[key] === 'register' ? setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register) : navigate(ctaTargetFor[key]))}>
+                  <Button variant="ghost" size="sm" onClick={() => (ctaTargetFor[key] === 'register' && !signedIn ? setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register) : navigate(ctaTargetFor[key]))}>
                     {t(`valueLadder.rungs.${key}.cta`)}
                   </Button>
                 </div>

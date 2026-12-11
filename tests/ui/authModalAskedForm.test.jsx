@@ -52,6 +52,20 @@ describe('SIGNIN 15 P7 G14: the form asked for, held beside the open flag', () =
     expect(heading()).toBe('Welcome back');
   });
 
+  test('E-32 (i): while a person is signed in an opening sets nothing (no flag, no form); a close still clears', () => {
+    const s = () => useStore.getState();
+    const before = s().auth;
+    useStore.setState((st) => ({ auth: { ...st.auth, tier: 'free', user: { id: 'u1' } } }));
+    try {
+      s().setAuthModalOpen(true, 'signup');
+      expect([s().authModalOpen, s().authModalForm], 'nothing set').toEqual([false, null]);
+      s().setAuthModalOpen(true);
+      expect([s().authModalOpen, s().authModalForm], 'nothing set').toEqual([false, null]);
+    } finally { useStore.setState({ auth: before }); }
+    s().setAuthModalOpen(true);
+    expect(s().authModalOpen, 'signed out, an opening sets the flag').toBe(true);
+  });
+
   test('(d) nothing is stored: the persist\'s allowlist carries neither the open flag nor the form', () => {
     useStore.getState().setAuthModalOpen(true, 'signup');
     const persisted = partializeStoreState(useStore.getState());
