@@ -11,8 +11,8 @@
  * two button groups gone. Every word, name, state and act as before.
  *
  * SITE-PAGE CREATE R, cure (k) (the owner's word of 2026-12-11, E-48 point 3): while the caller's list is narrowed (a
- * text, a filter other than "All", or both) the three bulk buttons act on the rows it shows and read "Force shown",
- * "Reset shown" and "Exclude shown"; at rest they act on the whole list and read as before.
+ * text, a filter other than "All", or both) the three bulk buttons act on the rows it shows and read "Force Shown",
+ * "Reset Shown" and "Exclude Shown"; at rest they act on the whole list and read as before.
  * @enforced-by tests/components/sectionSearch.test.jsx
  */
 import {X} from 'lucide-react';
@@ -69,9 +69,9 @@ export default function ControlsStrip({
       {/* Search + action buttons */}
       <div className="cr-strip-row">
         {setSearch && <StripSearch search={search} setSearch={setSearch} placeholder={placeholder} />}
-        <Button onClick={onForceAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Force shown' : 'Force All'}</Button>
-        <Button onClick={onReset} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Reset shown' : 'Reset'}</Button>
-        <Button onClick={onExcludeAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Exclude shown' : 'Exclude All'}</Button>
+        <Button onClick={onForceAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Force Shown' : 'Force All'}</Button>
+        <Button onClick={onReset} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Reset Shown' : 'Reset'}</Button>
+        <Button onClick={onExcludeAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Exclude Shown' : 'Exclude All'}</Button>
         {onExpandAll  && <Button onClick={onExpandAll}  variant="secondary" style={crChipStyle(false)}>Expand All</Button>}
         {onCollapseAll && <Button onClick={onCollapseAll} variant="secondary" style={crChipStyle(false)}>Collapse All</Button>}
       </div>

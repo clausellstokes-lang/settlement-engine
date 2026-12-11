@@ -2451,21 +2451,21 @@ under the house's key and each catalog name it reads>)`; Trade hands `goodsShown
 three calls are today's, unchanged. InstitutionalGrid's line 249 stands where it was (proseNumerics' identity).
 THE ARM, `sectionSearch.test.jsx` "SITE-PAGE CREATE R, cure (k)", four tests a fold (12): at rest, today's three words
 and the pin's whole-list figures; under "guild", under a filter alone ("Forced", then "Excluded"), and under both: the
-three words read "... shown", and each press, made from rows whose state differs from the press's (the list excluded
+three words read "... Shown", and each press, made from rows whose state differs from the press's (the list excluded
 first), changes exactly the rows the fold shows, every group opened (Institutions: less the required houses, which no
 bulk button changes), every other row left as it was. RED AT 2582b1dee (the arm in a scratch worktree of it): 10
 failed, the nine narrowed tests and point (2); the three at-rest tests green there. GREEN at this commit: 12 of 12; the
 file 35 passed, 2 skipped (the walks).
 PLANTS, each red, each file restored with its sha256 shown equal: K1 Institutions' buttons handed the tier's whole
-catalog under a narrowed list (3 failed; InstitutionalGrid.jsx 723e60937ff9d76d); K2 Services' "Force shown" handed every
-key (3 failed; ServicesTogglePanel.jsx 99d502646a372acf); K3 Trade's "Force shown" handed every good (3 failed;
+catalog under a narrowed list (3 failed; InstitutionalGrid.jsx 723e60937ff9d76d); K2 Services' "Force Shown" handed every
+key (3 failed; ServicesTogglePanel.jsx 99d502646a372acf); K3 Trade's "Force Shown" handed every good (3 failed;
 TradeDynamicsPanel.jsx ed9df4609a9fa439).
 THE TWO ARMS THAT PRESS THE BUTTONS UNDER A TEXT, EDITED (the reader's table below, old beside new): "commit 2b, point
 (2)" presses the buttons by the words the strip then carries, puts the filter back at "All" before its Reset, and for a
 text expects the rows shown, read from the pin's own figures (Institutions: its Forced pill's rows after a force;
 Services: the services of the houses shown; Trade: the goods shown), and for no text the pin's whole-list figures; its
 rows and Forced pill's rows are the pin's as before; the pin file is not re-taken. The walk "commit 2b, point (6)" takes
-the nine "... shown" presses under "guild" (three a fold) apart from the census's acts: each forges nothing and requests
+the nine "... Shown" presses under "guild" (three a fold) apart from the census's acts: each forges nothing and requests
 a part of what the census's whole-list press of one fold requests, every key with the census's value, and for a force or
 an exclusion fewer keys than the whole list; every other act is matched to the census as before.
 WALKS (each end read through a file): `CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2
@@ -2487,15 +2487,15 @@ through a scratch config of the tree's own (chromium only, the container's brows
 `e2e/create-search-held.spec.js` 4 of 4 and `e2e/create-search-echo.spec.js` 2 of 2 (22:32 UTC).
 FOR THE OWNER (k), his to strike (the chair's wording under his veto, E-48 point 3): while a list is narrowed by the
 search, by "Forced" or "Excluded", or by both, its three buttons act only on the rows it shows (a row inside a shut group
-counts as shown) and read: "Force All" -> "Force shown"; "Reset" -> "Reset shown"; "Exclude All" -> "Exclude shown".
+counts as shown) and read: "Force All" -> "Force Shown"; "Reset" -> "Reset Shown"; "Exclude All" -> "Exclude Shown".
 With nothing typed and the filter at "All" they read and act as before, on the whole list (old: under a text or a
 filter they acted on the whole list, in the words "Force All", "Reset", "Exclude All").
 
 ### THE READER'S TABLE (every test whose text this seat edited; old beside new)
 | file | old (its guarantee) | new (its guarantee) |
 |---|---|---|
-| tests/components/sectionSearch.test.jsx | "commit 2b, point (2)": under every pin text "Force All", "Reset", "Exclude All" act on the whole list, the bag's sizes equal to the pin's (the old boxes' whole-list figures); its Reset pressed with "Forced" pressed | under a text the buttons are pressed as "... shown" and the bag's sizes equal the rows shown, read from the pin's own figures; with no text the pin's figures as before; the filter put back at "All" before the Reset; rows and Forced pill's rows unmoved |
-| tests/components/sectionSearch.test.jsx | "commit 2b, point (6)": every act under "guild" requests what the census's act of that name requests | the same for every act but the nine "... shown" presses, which forge nothing and request a part of the census's whole-list press of one fold (each key with its value; a force or an exclusion fewer keys) |
+| tests/components/sectionSearch.test.jsx | "commit 2b, point (2)": under every pin text "Force All", "Reset", "Exclude All" act on the whole list, the bag's sizes equal to the pin's (the old boxes' whole-list figures); its Reset pressed with "Forced" pressed | under a text the buttons are pressed as "... Shown" and the bag's sizes equal the rows shown, read from the pin's own figures; with no text the pin's figures as before; the filter put back at "All" before the Reset; rows and Forced pill's rows unmoved |
+| tests/components/sectionSearch.test.jsx | "commit 2b, point (6)": every act under "guild" requests what the census's act of that name requests | the same for every act but the nine "... Shown" presses, which forge nothing and request a part of the census's whole-list press of one fold (each key with its value; a force or an exclusion fewer keys) |
 | tests/components/sectionSearch.test.jsx | (no describe) | "SITE-PAGE CREATE R, cure (k)": twelve tests, the bulk buttons act on what the panel shows |
 
 ### FOR THE OWNER'S SIGNING: nothing. No census row, golden, snapshot, stored picture, stored figure or ceiling moved; no
@@ -2511,3 +2511,13 @@ request at rest moved; nothing stored, no storage key; the pin file not re-taken
 2. NEXT: (k)'s picture (one panel's strip at rest beside the same strip under a text, 1440 by 900, LOOKED AT, a README;
    pushed alone; `tools/shootStrip.mjs` takes it on a production build made by the rebuild guard's
    `proofPages.mjs build`); then (f) with (j), (g) with (l), (m), (b), (d), (e), (h), and (i) at the close.
+
+### (k)'S WORDS IN THE ROW'S OWN CASE (the chair's ruling on the picture, its message of 22:53 UTC, E-62 point 3): this commit
+(k) is accepted; its three words stand in the case of the strip's other buttons, beside "Expand All" and "Collapse All"
+(which keep their words while the list is narrowed): "Force Shown", "Reset Shown", "Exclude Shown". The three strings in
+`ControlsStrip.jsx` and its head comment, the arm's expected words (`sectionSearch.test.jsx`: BULK, point (2), the walk
+of point (6)) and this section's guarantee changed; nothing else. FOR THE OWNER (k), as now built: "Force All" -> "Force
+Shown"; "Reset" -> "Reset Shown"; "Exclude All" -> "Exclude Shown" while the list is narrowed. The census unedited.
+The arm with the new words against the strip of 652851610: 10 failed (red); at this commit the file 35 passed, 2 skipped;
+the strip's file restored with its sha256 shown equal (20475000cca9200c). The walk of point (6) with the new words: 2
+passed, exit 0; `createAdvancedCensus` (as drawn) and `toggleGridBulkControls` 8 passed, the census unedited. eslint clean.

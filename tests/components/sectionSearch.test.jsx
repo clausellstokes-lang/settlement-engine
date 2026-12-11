@@ -113,7 +113,7 @@ describe('commit 2b, point (1): one field on the section\'s line', () => {
 });
 
 // SITE-PAGE CREATE R, cure (k) (the owner's word, E-48 point 3, which reverses the lane's ruling (d)): under a text the
-// bulk buttons read "Force shown", "Reset shown" and "Exclude shown" and act on the rows the text shows, so for a text
+// bulk buttons read "Force Shown", "Reset Shown" and "Exclude Shown" and act on the rows the text shows, so for a text
 // the pin's whole-list figures give way to the rows shown, read from the pin's own figures (Institutions: the rows its
 // Forced pill shows after a force, the houses a bulk button may change; Services: the services of the houses shown;
 // Trade: the goods shown); with no text every figure is the pin's. The filter is put back at "All" before the Reset, so
@@ -243,7 +243,7 @@ function noTextPress(seat, restore, cardAct) {
   return out;
 }
 const said = (row) => JSON.stringify({ request: row.request, forged: row.forged });
-const WHOLE_OF = { 'button Force shown pressed': 'Force All', 'button Reset shown pressed': 'Reset', 'button Exclude shown pressed': 'Exclude All' };
+const WHOLE_OF = { 'button Force Shown pressed': 'Force All', 'button Reset Shown pressed': 'Reset', 'button Exclude Shown pressed': 'Exclude All' };
 describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): the request for every choice, a text typed', () => {
   for (const tier of ['free', 'premium']) {
     test(`${tier}: with "guild" in the field, each act's request equals the census's for that act`, () => {
@@ -266,7 +266,7 @@ describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): th
       const census = new Map();
       for (const r of EXPECTED[tier].requests) census.set(actName(r.act), (census.get(actName(r.act)) || new Set()).add(said(r)));
       const cards = got.filter((row) => !census.has(actName(row.act)) && CARD.test(row.act));
-      // SITE-PAGE CREATE R, cure (k): with the text standing the three bulk buttons read "... shown" and act on the rows it
+      // SITE-PAGE CREATE R, cure (k): with the text standing the three bulk buttons read "... Shown" and act on the rows it
       // shows: each such press forges nothing and requests a part of what the census's whole-list press of one fold
       // requests, each key with the census's value, and for a force or an exclusion fewer keys than the whole list.
       const narrowed = got.filter((row) => WHOLE_OF[actName(row.act)]);
@@ -511,10 +511,10 @@ describe('SITE-PAGE CREATE Q, cure (c): the count is of what the fold shows; a f
 // ---- SITE-PAGE CREATE R, cure (k) (the owner's word, E-48 point 3): THE THREE BULK BUTTONS ACT ON WHAT THE PANEL SHOWS ----
 // Where a panel's list is narrowed, by the text, by a filter other than "All", or by both, "Force All", "Reset" and
 // "Exclude All" act on the rows the panel then shows and on no other row, a row in a shut group counting as shown, and
-// read "Force shown", "Reset shown" and "Exclude shown"; at rest they act on the whole list as before, in their own words.
+// read "Force Shown", "Reset Shown" and "Exclude Shown"; at rest they act on the whole list as before, in their own words.
 // Each press below starts from rows whose state differs from the press's, so every row it may change does change: the
 // rows it changed are then exactly the rows shown (a required house, which no bulk button changes, is not counted).
-const BULK = { whole: ['Force All', 'Reset', 'Exclude All'], shown: ['Force shown', 'Reset shown', 'Exclude shown'] };
+const BULK = { whole: ['Force All', 'Reset', 'Exclude All'], shown: ['Force Shown', 'Reset Shown', 'Exclude Shown'] };
 const stripWords = (c, id) => [...BULK.whole, ...BULK.shown]
   .filter((n) => within(foldOf(c, id)).queryAllByRole('button', { name: n }).length > 0);
 const pill = (c, id, word) => click(within(foldOf(c, id)).getAllByRole('button').find((b) => b.textContent.startsWith(`${word} (`)));
@@ -561,31 +561,31 @@ describe('SITE-PAGE CREATE R, cure (k): the three bulk buttons act on what the p
       expect(stripWords(c, id)).toEqual(BULK.shown);
       const shown = namesShown(c, id);
       expect(shown.length).toBeGreaterThan(0);
-      expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
-      expect(pressChanged(c, id, 'Reset shown')).toEqual(shown);
-      expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Force Shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Reset Shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Exclude Shown')).toEqual(shown);
       clearText();
       expect(stripWords(c, id)).toEqual(BULK.whole);
     });
     test(`${LABEL[id]}: under a filter, each button changes exactly the rows the filter shows`, () => {
       const c = drawSection();
       click(headOf(c, id));
-      const guildForced = () => { typeText('guild'); pressIn(c, id, 'Force shown'); clearText(); };
+      const guildForced = () => { typeText('guild'); pressIn(c, id, 'Force Shown'); clearText(); };
       pressIn(c, id, 'Exclude All');
       guildForced();
       pill(c, id, 'Forced');
       expect(stripWords(c, id)).toEqual(BULK.shown);
       let shown = namesShown(c, id);
       expect(shown.length).toBeGreaterThan(0);
-      expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Exclude Shown')).toEqual(shown);
       pressIn(c, id, 'All');
       guildForced();
       pill(c, id, 'Forced');
-      expect(pressChanged(c, id, 'Reset shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Reset Shown')).toEqual(shown);
       pill(c, id, 'Excluded');
       shown = namesShown(c, id);
       expect(shown.length).toBeGreaterThan(0);
-      expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Force Shown')).toEqual(shown);
       pressIn(c, id, 'All');
       expect(stripWords(c, id)).toEqual(BULK.whole);
     });
@@ -598,13 +598,13 @@ describe('SITE-PAGE CREATE R, cure (k): the three bulk buttons act on what the p
       expect(stripWords(c, id)).toEqual(BULK.shown);
       const shown = namesShown(c, id);
       expect(shown.length).toBeGreaterThan(0);
-      expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Force Shown')).toEqual(shown);
       pill(c, id, 'Forced');
       expect(namesShown(c, id)).toEqual(shown);
-      expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Exclude Shown')).toEqual(shown);
       pill(c, id, 'Excluded');
       expect(namesShown(c, id)).toEqual(shown);
-      expect(pressChanged(c, id, 'Reset shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Reset Shown')).toEqual(shown);
     });
   }
 });
