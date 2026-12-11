@@ -2377,3 +2377,47 @@ The pick-up file beside this one is kept current; this file is the record of rul
       the part's file, read. The same holds for a ruling on what a twin must do where the live part sets the measure.
 
   - 3. THE COUNT, four, unchanged: LOOK LEDGER 2, LOOK HOUSES 3, SITE-PAGE SIGNIN 16, ENGINE-CURE 16.
+
+- **E-46 INSTITUTIONS' GUARD RUNS ON THE PATTERN'S MODULE, AND THE READER'S PLANTS THAT WENT UNSEEN NOW RED IT; THE
+  SIGN-IN LANE'S WALKER READS ITS BASE'S ROWS AGAIN (written 19:26 UTC on 2026-12-11).**
+
+  - 1. LOOK HOUSES 3, THE PICK AND UNIT 0 (its word of 19:22 UTC; the tip 8ad5e3cb21 read by name at 19:25; both
+    commits' stats read by me). THE PICK, e0863078df: the module's commit 85e24b99e0 alone, two files added and none
+    changed, its own proof green on the houses' branch. UNIT 0, 8ad5e3cb21: Institutions' guard runs on the module,
+    and no source of the twin changed. It runs EVERY STATE of the table on both fixture towns, on the hand-built case
+    and on ALL SIXTY births: by the seat's measure about four minutes and forty-eight seconds, under the line of E-40
+    point 4 (ii), so the whole table runs in every run and no long run is owed. Near the line, as the seat names; the
+    time its arms are allowed is from ten to thirty minutes (read by me in the guard), so a slower machine does not
+    red a guard that holds. HELD IN ORDER: the runs, the houses of each run, the names of each "Backs" line and of
+    each "Services" line, and the figures. Every attribute on every page that is not the owner's, the twin's own
+    constants named; the tracked reads. The pending list unchanged, one line. The voice's exemption is out of the link
+    arm, with no link inside a voice on any of its pages (E-38 point 6). ACCEPTED.
+
+    - (a) THE READER'S PLANTS, which are what a guard is judged by: of the five the security reader planted on
+      Institutions, the guard as first built saw two; all five red it now (the words; the attributes; the face that
+      reveals the owner's content; the tracked reads; the order of runs and of houses), and a plant of the seat's own
+      (the names of a line reversed) reds it too.
+
+    - (b) NAMED BY THE SEAT, ACCEPTED WITH ITS REASON: no plant reds the arm for the order of figures, because
+      Institutions prints no figure and a planted digit reds the count of digits first. The arm stands for a tab that
+      does print figures; nothing is hardened.
+
+    - (c) By its gates the walkers' red lines are the base's own, equal line for line, and the signing tool ends
+      EQUAL. No fault of the twin was found by the wider guard.
+
+    - (d) NEXT, by its word: the long name (E-43 point 1 (b) as E-45 point 2 narrows it). Its first figures: the
+      longest names in the fixture towns and the corpus are of 24 characters on a "Backs" line and 39 on a "Services"
+      line.
+
+  - 2. SITE-PAGE SIGNIN 16, E-32 POINT 5 BUILT (its word of 19:20 UTC; the tip 566674e951 read by name at 19:22). The
+    two files of the citation walker's own recorded output have left the tree, and the walker's second arm reads 26
+    red rows again, equal line for line to the lane's base; nothing of the walker changed; the files stay readable at
+    the commit that added them (23daff479e). ACCEPTED. The pick-up's list for the joiner, item 8, says so. Its next
+    unit: its two pictures.
+
+  - 3. NAMED FOR THE JOINER, the pick-up's item 14: while a twin stands unswitched, its guard adds from one to several
+    minutes to a whole run of the tests (Institutions about five; Economics' every-run form to be said by its seat);
+    the whole table of a guard that passes the line is a long run in no gate, owed by the joiner at each join that
+    moves the generator, the projection, a live tab that has a twin, or the kit.
+
+  - 4. THE COUNT, four, unchanged: LOOK LEDGER 2, LOOK HOUSES 3, SITE-PAGE SIGNIN 16, ENGINE-CURE 16.

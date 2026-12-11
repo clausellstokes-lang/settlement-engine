@@ -404,6 +404,11 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   POINT 1 (b) NARROWED: on a name longer than its row the houses' twin does what the live tab does and no worse (a
   name of several words wraps inside itself; a single word longer than a row is measured on both sides and held to the
   live tab's behaviour, no more).
+- INSTITUTIONS' GUARD RUNS ON THE MODULE (E-46). LOOK HOUSES 3 picked 85e24b99e0 alone (e0863078df) and moved
+  Institutions' guard onto it (8ad5e3cb21, read by name at 19:25 UTC on 2026-12-11): every state on both fixture
+  towns, the hand-built case and all sixty births in about four minutes and forty-eight seconds, so it runs whole in
+  every run; all five of the security reader's plants red it where two did. SITE-PAGE SIGNIN 16 built E-32 point 5
+  (566674e951): the walker's recorded output left the tree and its red set is the base's 26 rows again.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -463,10 +468,9 @@ pass by eye too.
 7. On the Create lane, `src/components/InstitutionalGrid.jsx` holds a section of 120 lines that nothing mounts (E-26
    point 4). No seat removes it there, because the prose-numerics baseline pins a line under it by its number; its
    removal is the joiner's, with that baseline's own tool.
-8. On the sign-in lane the citation walker's second arm reads 78 red rows where the lane's base had 26: the 52 are the
-   walker's own output recorded in two files under `signin14/` (since 23daff479e). E-32 point 5 rules that they leave
-   the tree on the lane; if they are still there at the join, the joiner removes them and reads the red set back at
-   the base's rows. Also there: a prop for signing in handed to a part of the landing that takes none
+8. CURED ON THE LANE (E-46 point 2, at 566674e951): the sign-in lane's citation walker read 78 red rows where its base
+   had 26, the 52 being its own output recorded in two files; the files have left the tree and the red set is the
+   base's 26 rows again. STILL THERE: a prop for signing in handed to a part of the landing that takes none
    (`HomeLanding.jsx`, dead; E-32 point 4).
 9. The live Resources tab writes one colour inside a compound border value (`ResourcesTab.jsx:83`, the failed card's
    left edge), so it stands outside the swatchbook and outside the reach of the lint that sends a colour through it
@@ -489,6 +493,10 @@ pass by eye too.
    purchase page's sign-up and the dossier ladder's "Create a free account". They ask for create account and are armed
    at the component only (`tests/components/signinPromisesAccount.test.jsx` on the sign-in lane). The seat that opens
    purchases owes each a browser arm; the sign-in lane's STATE says where.
+14. THE LOOK'S GUARDS IN A WHOLE RUN (E-46 point 3): while a twin stands unswitched its guard adds from one to several
+   minutes to a whole run of the tests. A guard whose whole table passes five minutes keeps it as a long run in no
+   gate (E-40 point 4 (ii)); the joiner owes that long run at each join that moves the generator, the projection, a
+   live tab that has a twin, or the kit. Each look lane's STATE names the command.
 
 ## The owner: what is with him now
 
