@@ -1,3 +1,35 @@
+# LOOK HOUSES 2 (the eighteenth chair; `git rev-parse HEAD` at seating: aeee942f9f95ddddbccedf45b4836394a33df9b6, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name before the first mint of 16:35 UTC, 2026-12-11)
+
+The units: 0, the label on a phone (E-25 point 4); 1, Services' twin. `signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL.
+
+## UNIT 0, THE LABEL ON A PHONE (RULED E-25 point 4: as the shown page)
+THE CURE, in the twin's own sheet only (`src/styles/organicInstitutionsRoll.css`): a Backs or Services line's names were
+one inline flex box, so where they did not all fit beside the label the box dropped whole under it. Now the names flow
+inline after the label; each name is its own inline block, so the first stands on its label's line wherever the two fit
+and the names wrap one by one, each whole. No markup, no word, no kit file changed. The four pages of Institutions minted
+again (city 144,956 B, thorp 68,371 B, players-city 140,518 B, players-thorp 68,172 B); no other page moved a byte.
+
+THE PROOF, MEASURED, NOT ARMED: the lane has no means to read a minted page in a browser inside a test (no browser case
+opens a sample page). Measured in a scratch Chromium (deviceScaleFactor 1) on each minted page, every Backs and Services
+line, the label's top against its first name's top:
+| Page, width | Lines | First name below its label, before | after | Worst drop before / after |
+|---|---|---|---|---|
+| city, 390 | 144 (72 Backs, 72 Services) | 9 | 0 | 18 px / 0 |
+| city, 1440 | 144 | 0 | 0 | 0 / 0 |
+| players-city, 390 | 136 | 9 | 0 | 18 px / 0 |
+| players-city, 1440 | 136 | 0 | 0 | 0 / 0 |
+| thorp and players-thorp, 390 and 1440 | 8 and 7 | 0 | 0 | 0 / 0 |
+The nine lines of the city at 390 (all Services; label top / first name top, px, before then after): 829/847 then 829/826;
+1773/1791 then 1773/1770; 3791/3809 then 3768/3765; 5907/5925 then 5861/5858; 7292/7310 then 7246/7243; 9688/9706 then
+9620/9617; 10504/10522 then 10436/10433; 10689/10707 then 10598/10595; 11189/11208 then 11099/11096 (the 3 px is the
+label's smaller type on the same line). After the cure each of the nine runs on two lines, its names parted whole. The
+other 135 lines at 390 and all 144 at 1440 stand with label and first name on one line, before and after. The city's
+page at 390 is 91 px shorter (12,486 to 12,395); no sideways scroll at either width.
+NAMED NOT ARMED, for the switch's seat: this guarantee, and LOOK HOUSES 1's hairline between houses, stand unarmed until
+the tab is routed and a product browser case can hold them.
+GATES BY NAME (ended 16:37 UTC): institutionsRollProves, organicSamples, organicHousesTowns, organicOneForm, organicVoice,
+organicVars, styleLaw.walker: 8 files, 75 tests green. `signing-red-set.mjs` after: EQUAL (202, 202).
+
 # LOOK HOUSES 1, CLOSED `LOOK HOUSES 1 BUILT` (the eighteenth chair; `git rev-parse HEAD` at seating: ae084c194ceef94f167611eaf6078805411f0eee, read equal to `lane/dossier-look-f2-2026-12-05` fetched by name, 15:20 UTC 2026-12-11)
 
 Branch `lane/dossier-look-houses-2026-12-11`, cut from the look's lane at that sha. The unit: Institutions' proving twin.
