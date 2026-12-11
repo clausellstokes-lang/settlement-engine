@@ -3155,3 +3155,88 @@ The pick-up file beside this one is kept current; this file is the record of rul
     lane's gates green by name; the run that shows no served answer moved (the lane's base against the cures, 116
     jobs) began at 21:08 UTC and needs over an hour, and the close follows it. Its seat stands idle between that run's
     reports and is counted as a lane.
+- **E-58 THE KIT IS WHOLE: THE VERB AND THE TABS NAMED, THE PICK IS THREE COMMITS AND ONE MINTING; LOOK LEDGER 3
+  CLOSED; SERVICES' TWIN BUILT; THE FRAME'S FIRST PICTURES; SITE-PAGE CREATE R SEATED (written 22:08 UTC on
+  2026-12-11).**
+  - 1. LOOK LEDGER 3 CLOSED `BUILT 5766357ed1`: its step 1, K1 and K2 whole and pushed green; its units 2, 3 and 4 not
+    started (it judged that unit 2 could not be pushed whole inside its line: right). The lane's tip
+    b9ea6a843667dd5db02aa843f721469f2879f93b, read by name at 22:00 UTC; the seat idle, nothing unpushed; 418,598 by
+    the harness's count where its own estimate said 290,000.
+    - (a) K2 IS NAMED, two commits on `lane/dossier-look-f2-2026-12-05`, each read by the chair on the lane. THE VERB:
+      `4875516845fa73ecee843e856b6714378ce97c8d` (`Devices.jsx`, `organicDevices.css`,
+      `tests/ui/organicVerb.test.jsx`). THE TABS: `eaf77050eef8a389972d24446492326e4d36fcb0` (`Devices.jsx`,
+      `organicDevices.css`, `tests/ui/organicIndexTabs.test.jsx`).
+    - (b) THE PICK IS THREE COMMITS IN ORDER, THEN ONE MINTING: K1 `29ebc2da9f4fa08bf9d99f61de09a9d2dc635ae3`, the
+      verb, the tabs. This replaces "that one commit" in E-57 point 6 (a). For the joiner nothing changes: at a
+      family's merge the kit's files equal the lane's own.
+    - (c) WHAT THE VERB GIVES (the seat's table). Given an address: today's anchor, byte for byte. Given an action: a
+      button of the same drawing, pixel for pixel at rest and under the pointer at 1440 and 390. It carries: disabled;
+      busy (inert and with no spinner, because the house's spinner is an icon); main; a hint as its description, shown
+      under the main verb and otherwise on hover or focus; a cost and a note, both in words; pressed; expanded, with
+      what it controls; that it opens a menu. Eight arms, seven of them red at the base, each red under its own plant.
+    - (d) WHAT THE TABS GIVE. Handed addresses: today's anchors, byte for byte. Handed a selection: buttons with the
+      live tabs' roles, names and ids, one of them in the keyboard's order at a time, arrows that wrap, Home and End,
+      the selected tab brought into view. 34 of 34 pictures equal pixel for pixel; eight arms, seven red at the base.
+      The house's floor of 24 px for a target would have shrunk the selected tab, so the tab's own size is held:
+      accepted.
+    - (e) THE SEAT'S CORRECTION, ACCEPTED: its start file's "no sample page moves a byte" holds of each page's markup
+      and not of its bytes, because all 37 look pages carry the kit's sheet whole. So each kit commit is followed by a
+      minting, shown to move the sheet alone (74 of 74 pictures equal).
+    - (f) A FAULT OF THE SEAT'S OWN, CURED BY IT: its first write of STATE cut the file's earlier sections. They are
+      whole again at the tip, checked by it against 24470d829 by diff. FOR A READER OF THE LANE: STATE is read at the
+      tip; at e4c84ca640, cbf75feaca and 44a5abcef3 it is short.
+  - 2. THREE THINGS IT NAMED AND DID NOT BUILD, RULED.
+    - (a) THE "?" IN ITS TARGET. In the app the house's floor of 24 px for a button puts the kit's circle of 20 px at
+      its target's top left, where the live one stands in the middle. RULED: the kit centres it, as the live does: one
+      rule, an arm, a named commit (K3), built by the lane's next seat before any picture of a twin in the app is
+      taken.
+    - (b) TWO UNDERLINES ON A VERB. On a page of the look's lane an anchor verb draws two, because the page's link
+      rule reaches it. The chair measured the frame's own sample page (LOOK FRAME 2's minting): there the anchor
+      carries none and its words one, and that is the drawing the owner has been shown. RULED: A VERB DRAWS ONE
+      UNDERLINE, ITS OWN, ON EVERY PAGE. The lane's next seat measures first where two are drawn and why, cures it in
+      the kit's sheet (K4), and shows one verb old beside new.
+    - (c) The desk's "Scroll tabs" buttons and the launch tab's shimmer are the frame's, as E-57 point 6 (e) has it.
+  - 3. LOOK HOUSES 4, `UNIT 1 BUILT`: Services' twin green and unrouted, the two drafts out of the tree, commit
+    `3988ec833d`. The lane's tip by name at 22:00 UTC: 0904700355d54753c4b40284dd74b886db9b5cec.
+    - (a) TWELVE PLANTS, EACH RED: a word on a players' page; a gate missed; a status dropped; the audience taken from
+      one prop alone; a box round every entry; a service's address on its category; a band where the live tab prints
+      none; a link in gold; an attribute outside the five; a field read and printed nowhere; two rows swapped; a
+      category reversed. FOUR THINGS NO PLANT REDS ALONE ARE NAMED, NOT HARDENED (the figures' order; the twins; the
+      two states on all sixty; the band's sheet test), and the freshness note is carried by no town: accepted as
+      named.
+    - (b) Gates: the guard 20 of 20; 25 gate files with 17 failing at base and at tip alike, their lines equal; eslint
+      clean; the signing tool EQUAL.
+    - (c) NEXT, by its own plan and E-56 point 5: Institutions' guard takes the siege-laid thorp (the plant A2 reds on
+      it), then unit 2. UNIT 2 CHANGES BY THE KIT ALONE (told at 22:05 UTC): the three picks first, then the houses'
+      pages minted once.
+  - 4. LOOK FRAME 3.
+    - (a) `534e8ffae` takes the hanging ribbon out: shut, the rail draws nothing; the control keeps its three spoken
+      names, the focus as ruled and an area of 44 by 24 px, and no word or rule stands under it at any scroll at the
+      four widths (its measure). It stands until the ribbon of E-57 replaces it.
+    - (b) R1'S PICTURES, `1bd03e273` (`docs/chair/2026-12-11/eighteenth/look-frame/pictures/r/` on its lane): today's
+      app beside the rail open as ruled, at 1440 by 900 and at 1366 by 768, and the thorp open. LOOKED AT BY THE CHAIR
+      AND ACCEPTED AS RULED: one rail on the left; "Jump to" and "Hide" at its head; the eleven places; one hairline;
+      "Actions" in the same form; every action in the live words and order, a line each and no box; the main action
+      the heaviest, its hint under it; "5 credits" beside "Polish with AI"; "Available at launch" in words. SENT TO
+      THE OWNER at 22:02 UTC, no question with them.
+    - (c) ITS R4 AND R5 MEASURES, ACCEPTED. No step of the band acts today, so nothing of the band goes to the rail.
+      The two ways back land on one place, and "Library" with its mark stays, alone. The narrated state is reachable
+      from fixed data. The Gallery line's tier and the bar's are one source at save; whether another write parts them
+      is NOT MEASURED and stays named. RULED on its question: the narrative choice's two words are the live chip's
+      own, "Narrated" and "Raw", the current view selected; no new word.
+    - (d) Told of E-57 at 22:04 UTC: the walker's row, the three picks, the ribbon, then the R3, R4 and R5 pages.
+  - 5. SITE-PAGE CREATE R IS SEATED at 22:03 UTC, `session_01FE9mEuJfwAr5yzqnMygF5t`, on
+    `lane/site-page-create-2026-12-08` at 2582b1deee82e633611f184d295b2db74a748972 (read by name; its predecessor
+    idle, nothing unpushed), the record at 0c2c688cdb: the owner's four cures of the search first.
+  - 6. THE COUNT IS FOUR: LOOK FRAME 3, LOOK HOUSES 4, SERVER-VEIL 16, SITE-PAGE CREATE R. THE LOOK'S LANE HAS NO
+    WRITER.
+    - (a) ITS NEXT SEAT IS LOOK LEDGER 4, AND ITS WORK IS THE ROAD TO THE FIRST SWITCH: K3 and K4 with one minting;
+      then Economics and Resources pictured IN THE APP, old beside new. The unit briefed as LOOK LEDGER PICTURES 1 is
+      folded into it: one sitting where there were two, and the pictures are taken on the kit as it will stand. The
+      stale sample towns wait behind it. Its start file is the chair's next file on this record.
+    - (b) WHY THE FIRST SWITCH COMES BEFORE MORE TWINS: the sweep is some ten twins long and every one of them ends in
+      a switch; what a switch costs and what it breaks is learnt on the first, while nine are still unbuilt.
+    - (c) THE WAITING ORDER NOW. In its own place: the veil's successor at the veil's close; LOOK HOUSES 5 at LOOK
+      HOUSES 4's close. On any other lane that frees, or on one of those two if its brief is not yet written: LOOK
+      LEDGER 4; then the people's first builder (the kit it waited on is whole; its brief is owed); then SITE-PAGE
+      SIGNIN 17 and its reader; ENGINE-CURE 17 and its reader; DOORS 26; SITE-DEFECTS J.
