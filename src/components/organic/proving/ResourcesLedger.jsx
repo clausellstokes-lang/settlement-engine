@@ -72,7 +72,7 @@ function FlowLine({ goods }) {
 /** ResourcesTab :: ResourceChainCard, in the kit: the grade as the clerk's word, the value as the entry's kind. */
 function LedgerCard({ chain, stage, settlement = null, moved = false }) {
   const name = plainGoodName(resourceDisplayName(chain.rawResource));
-  const value = `${chain.exportValue} value`;
+  const value = stage === 'failed' ? null : `${chain.exportValue} value`;
   if (stage === 'unexploited') {
     const needs = housesStillNeeded(settlement, chain?.processingInstitutions);
     const goods = [name, ...(moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g)), ...(chain.finalProducts || []).slice(0, moved ? 0 : 2)];
