@@ -1,0 +1,75 @@
+/* sectionList.css: THE SECTION LIST, the live component's sheet (LOOK FRAME 1, unit 1, 2026-12-11; organic/SectionList.jsx).
+   The F3 sample's sheet (in the look's samples directory) promoted, every selector under .lk-sl, with the frame's two conditions:
+   THE DESK FORM FOLLOWS THE LIST'S OWN CONTAINER (60rem and wider), NOT THE WINDOW (W-90, the third condition), and THE ROW
+   AND THE LIST DOCK UNDER WHATEVER HEADER THE PAGE HAS through ONE property, --lk-site-header (the fourth). No new colour:
+   the entries are in the page's inks (body ink at rest; the names' ink, bold, for the current one); the row's ground is the
+   sheet's and its rule the page's hairline. No stripe, pill, icon, rounded corner or shadow. NOTHING HERE REACHES A PART OF
+   THE PAGE THAT CARRIES A STYLE OF ITS OWN: the one rule on the page's elements sets where an addressed element lands when
+   jumped to (scroll-margin-top), which no part of the kit sets. */
+
+/* R10 · THE SITE'S HEADER, in ONE property: --lk-site-header, set by whatever header a page has on any ancestor; unset, the
+   product's own header height (--sf-header-h, which components/nav/ArrowHeader.jsx writes before first paint); with
+   neither, 0. --lk-sl-dock is the one place it is read. The root is the query container of the desk form (R3). */
+.lk-sl {
+  --lk-sl-dock: var(--lk-site-header, var(--sf-header-h, 0px));
+  --lk-sl-row: 3.25rem;
+  --lk-t5: var(--oc-type-uiS);
+  --_sans: 'Nunito', system-ui, sans-serif;
+  --_serif: 'Lora', 'Crimson Text', Georgia, serif;
+  container: lksl / inline-size;
+}
+
+/* The sheet: one ground; in the desk form, the margin (where the list stands) and the reading column. */
+.lk-sl-sheet { display: block; }
+.lk-sl-column { min-width: 0; }
+/* R5 · an addressed element jumped to lands whole below the docked row (narrow) or the site's header (desk). */
+.lk-sl .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + var(--lk-sl-row) + 0.75rem); }
+
+/* The list: one level, the heads' names, a link each. */
+.lk-sl-list { display: none; }
+.lk-sl-list__entries { list-style: none; margin: 0; padding: 0; }
+.lk-sl-list a {
+  display: block; padding: 0.3rem 0; font-family: var(--_sans); font-size: var(--lk-t5); line-height: 1.35;
+  color: var(--_ink-body); text-decoration: none;
+}
+.lk-sl-list a:hover { text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em; }
+/* R4 · the current entry: the names' ink, bold. */
+.lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }
+
+/* R5 · the "Jump to" row: in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
+.lk-sl-jump {
+  position: sticky; top: var(--lk-sl-dock); z-index: 2; display: flex; align-items: center; box-sizing: border-box;
+  height: var(--lk-sl-row); padding: 0 clamp(1rem, 4cqi, 2.5rem); background-color: var(--_ground); border-bottom: 1px solid var(--_hairline);
+}
+.lk-sl-jump__row { display: flex; flex: 1 1 auto; align-items: center; gap: 0.75rem; min-width: 0; }
+.lk-sl-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+.lk-sl-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
+.lk-sl-jump__field::after {
+  content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
+  font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
+}
+.lk-sl-select {
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; margin: 0;
+  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-radius: 0; box-shadow: none;
+  background: transparent; font-family: var(--_serif); font-size: 16px; color: var(--_ink); text-overflow: ellipsis;
+}
+
+/* R3 · the desk form, by THE LIST'S OWN CONTAINER: the margin always kept, so the column stands in the same place with a list
+   or without one; the list pins by itself under the site's header. */
+@container lksl (min-width: 60rem) {
+  .lk-sl-sheet { --lk-sl-margin: 13rem; --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); display: grid; grid-template-columns: var(--lk-sl-margin) minmax(0, 1fr); }
+  .lk-sl-list {
+    display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-sl-dock);
+    max-height: calc(100vh - var(--lk-sl-dock)); overflow-y: auto; box-sizing: border-box;
+    padding: clamp(1.25rem, 2.5cqi, 2rem) 0.5rem 1rem var(--lk-sl-gutter);
+  }
+  .lk-sl-column { grid-column: 2; grid-row: 1; }
+  .lk-sl-jump { display: none; }
+  .lk-sl .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
+}
+
+/* R8 · not printed (the PDF is drawn by its own renderer and never draws this list). */
+@media print {
+  .lk-sl-list, .lk-sl-jump { display: none !important; }
+  .lk-sl-sheet { display: block; }
+}

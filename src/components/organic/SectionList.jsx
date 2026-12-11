@@ -1,0 +1,268 @@
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Surface } from './Manuscript.jsx';
+import './sectionList.css';
+
+/**
+ * organic/SectionList.jsx: THE SECTION LIST AS A LIVE COMPONENT OF THE LOOK (LOOK FRAME 1, unit 1, the eighteenth chair,
+ * 2026-12-11). The F3 sample's script (in the look's samples directory; its laws R1 to R14 held on the F3 sample pages by
+ * tests/design/organicSectionList.test.jsx) promoted to a component the app may import. MOUNTED BY NOTHING: no tab, no
+ * twin and no frame renders it yet; the families' lanes mount it after the merge. Its guard is
+ * tests/ui/sectionListLive.test.jsx, which holds the same laws here, law by law, with the same words where a law has words.
+ *
+ * It wraps a tab's page: `<SectionList name="Economics" names={…}>{page}</SectionList>`. It is handed the tab's label (the
+ * nav's name), the heads' own names where the code holds them (`names`, by address), and the page. Nothing else: it reads
+ * no record.
+ *  R1 an entry is the head's NAME WITHOUT ITS FIGURE: `names[id]` where given, else the printed head; page order; one level.
+ *  R2 WHAT THE LIST READS IS WHAT THE PAGE PRINTS: the entries are read from the page's own rendered elements after each
+ *     render and each change of them, so a section a players' page withholds has no head there, no entry and no address.
+ *  R3 the desk form (the LIST'S OWN CONTAINER 60rem wide or more, not the window: W-90's third condition): the list stands
+ *     in the sheet's left margin and pins by itself under the site's header; the margin is kept with or without a list.
+ *  R4 the current entry is marked as the reader scrolls, in the names' ink, bold; WHICH entry is `markOf`, the sample's one
+ *     pure function, rule for rule (its guard runs the sample's own characters beside this over the same layouts).
+ *  R5 narrower: one "Jump to" row at the head of the tab, which alone docks under the site's header; a head lands below it.
+ *  R6 each entry is a real link to the head's address; a pick opens a shut fold and moves focus to the head.
+ *  R7 a named nav, aria-current on the current entry, the select labelled.  R8 not printed.
+ *  R9 THE RULE OF FOUR: four section heads or more; else four group labels or more; else the houses' category runs where
+ *     the page holds four categories or more and twelve houses or more (R12); else no list and no row.
+ *  R10 THE SITE'S HEADER IS ONE PROPERTY, --lk-site-header, which whatever header a page has may set on any ancestor; unset,
+ *     the product's own header height (--sf-header-h, written by components/nav/ArrowHeader.jsx); with neither, 0 (W-90's
+ *     fourth condition).
+ */
+
+/** The label of the select (the sample's words, on the owner's veto list since DOSSIER-LOOK 6). */
+export const JUMP_LABEL = 'Jump to';
+/** R9 · a tab prints the list when it prints this many section heads (or group labels) or more. */
+export const LIST_MIN = 4;
+/** R12 · a tab lists its category runs only with this many categories and this many houses or more. */
+export const RUN_MIN_CATEGORIES = 4;
+export const RUN_MIN_HOUSES = 12;
+
+const text = (el) => (el ? el.textContent : '');
+
+/** R2 · the section heads the page prints: every head that carries an address, in page order. */
+export function headsIn(page) {
+  return [...page.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => ({ id: h.id, words: text(h) }));
+}
+
+/** R9 · the group labels the page prints: every group whose label opens an element that carries an address. */
+export function groupsIn(page) {
+  return [...page.querySelectorAll('[id] > h3.lk-group:first-child')].map((g) => ({ id: g.parentElement.id, words: text(g.querySelector('.lk-group__text')) }));
+}
+
+/**
+ * R12 · the category runs the page prints: every house card in page order; a run's first card carries the run's address,
+ * its words the category its cards print (the margin word, or the kind beside the name), or, for the first card of a roll
+ * under a group label, that label; with the page's count of houses and of the categories its cards print.
+ */
+export function runsIn(page) {
+  const runs = [];
+  const words = new Set();
+  let houses = 0;
+  for (const card of page.querySelectorAll('section.lk-entry[id]')) {
+    if (!/^(dossier-institution|institutions-run)-/.test(card.id)) continue;
+    houses += 1;
+    const key = card.querySelector(':scope > .lk-entry__key');
+    const parts = card.querySelector(':scope > .lk-entry__body > p.lk-entry__lead .lk-entry__parts');
+    const kind = text(key ?? parts);
+    if (kind) words.add(kind);
+    if (!card.id.startsWith('institutions-run-')) continue;
+    const roll = card.parentElement;
+    const label = roll?.matches('div.lk-inst-roll') && roll.firstElementChild === card ? roll.previousElementSibling : null;
+    runs.push({ id: card.id, words: label?.matches('h3.lk-group') ? text(label.querySelector('.lk-group__text')) : kind });
+  }
+  return { runs, houses, categories: words.size };
+}
+
+/** R1, R9, R12 · the entries, from what the page prints. */
+export function entriesIn(page, names = null) {
+  const heads = headsIn(page).map((h) => ({ id: h.id, words: names?.[h.id] ?? h.words }));
+  if (heads.length >= LIST_MIN) return heads;
+  const groups = groupsIn(page);
+  if (groups.length >= LIST_MIN) return groups;
+  const r = runsIn(page);
+  return r.categories >= RUN_MIN_CATEGORIES && r.houses >= RUN_MIN_HOUSES ? r.runs : heads;
+}
+
+/**
+ * R4 · WHICH ENTRY IS MARKED: the sample's MARK_SOURCE (SECTION LIST 3), rule for rule. `y` the scroll's place, `screen`
+ * the screen's height, `length` the page's length, `heads` each head's place on the page, `foot` the dock's foot on the
+ * screen (on a narrow sheet the "Jump to" row's foot, while it shows), `pick` the entry the reader picked (-1 for none).
+ */
+export function markOf(y, screen, length, heads, foot, pick) {
+  if (pick > -1) return pick;
+  var most = length - screen;
+  if (!(most > 0)) return 0;
+  var line = Math.min(screen, foot + 96);
+  var span = Math.min(screen, most);
+  var t = (y - (most - span)) / span;
+  if (t > 0) line += (screen - line) * Math.min(1, t);
+  var i = 0;
+  for (var k = 0; k < heads.length; k++) if (heads[k] - y <= line) i = k;
+  return i;
+}
+
+const same = (a, b) => a.length === b.length && a.every((e, i) => e.id === b[i].id && e.words === b[i].words);
+/** The element of the page that carries an address, found inside the page only. */
+const headOf = (page, id) => [...page.querySelectorAll('[id]')].find((el) => el.id === id) ?? null;
+
+/**
+ * The list and the row round a tab's page.
+ * @param {{ name: string, names?: Record<string, string>|null, children: React.ReactNode }} props
+ */
+export default function SectionList({ name, names = null, children }) {
+  const rootRef = useRef(null);
+  const pageRef = useRef(null);
+  const [entries, setEntries] = useState([]);
+  const [marked, setMarked] = useState(0);
+  const st = useRef({ pick: -1, from: 0, rest: null, ticking: false });
+  const selectId = `lk-sl-jump${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
+  const listed = entries.length >= LIST_MIN;
+  const ids = entries.map((e) => e.id);
+  const idsRef = useRef(ids);
+  useLayoutEffect(() => { idsRef.current = ids; });
+  const idsKey = ids.join('\n');
+
+  // R2 · read what the page prints, before paint, and again whenever its elements or addresses change.
+  useLayoutEffect(() => {
+    const page = pageRef.current;
+    if (!page) return undefined;
+    const read = () => setEntries((was) => { const now = entriesIn(page, names); return same(was, now) ? was : now; });
+    read();
+    if (typeof MutationObserver === 'undefined') return undefined;
+    const watch = new MutationObserver(read);
+    watch.observe(page, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['id', 'class'] });
+    return () => watch.disconnect();
+  }, [names]);
+
+  /** The dock's foot on the screen: the "Jump to" row's foot while it shows, else the dock itself (the site's header). */
+  const footOf = useCallback(() => {
+    const root = rootRef.current;
+    const row = root?.querySelector('.lk-sl-jump');
+    const list = root?.querySelector('.lk-sl-list');
+    const shown = (el) => el && getComputedStyle(el).display !== 'none';
+    const dockEl = shown(row) ? row : list;
+    const dock = dockEl ? parseFloat(getComputedStyle(dockEl).top) || 0 : 0;
+    return Math.max(dock, shown(row) ? row.getBoundingClientRect().bottom : 0);
+  }, []);
+
+  const current = useCallback(() => {
+    const page = pageRef.current;
+    const y = window.scrollY;
+    const heads = idsRef.current.map((id) => { const h = headOf(page, id); return h ? h.getBoundingClientRect().top + y : Infinity; });
+    return markOf(y, window.innerHeight, document.documentElement.scrollHeight, heads, footOf(), st.current.pick);
+  }, [footOf]);
+
+  const target = useCallback((k) => {
+    const h = headOf(pageRef.current, idsRef.current[k]);
+    const most = document.documentElement.scrollHeight - window.innerHeight;
+    const to = h.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(h).scrollMarginTop) || 0);
+    return Math.max(0, Math.min(most, to));
+  }, []);
+
+  /** R6 · open a shut fold round the head; move focus to it where asked. */
+  const go = useCallback((id, focus) => {
+    const h = headOf(pageRef.current, id);
+    if (!h) return;
+    const d = h.closest('details');
+    if (d && !d.open) d.open = true;
+    if (focus) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }, []);
+
+  const picked = useCallback((k) => {
+    const s = st.current;
+    s.pick = k; s.from = window.scrollY; s.rest = null;
+    const to = target(k);
+    if (Math.abs(to - s.from) < 1) s.rest = to;
+    setMarked(k);
+  }, [target]);
+
+  // R4, R6 · the mark follows the scroll; the reader's pick holds while the page stands where the jump left it.
+  useEffect(() => {
+    if (!listed) return undefined;
+    const s = st.current;
+    const settle = () => {
+      if (s.pick < 0) return;
+      const y = window.scrollY;
+      if (s.rest === null) {
+        const to = target(s.pick);
+        if (Math.abs(y - to) < 1) s.rest = to;
+        else if ((to - s.from) * (y - s.from) < 0 || Math.abs(y - s.from) > Math.abs(to - s.from) + 1) s.pick = -1;
+        return;
+      }
+      if (Math.abs(y - s.rest) >= 1) s.pick = -1;
+    };
+    let frame = 0;
+    const onScroll = () => {
+      if (s.ticking) return;
+      s.ticking = true;
+      frame = requestAnimationFrame(() => { s.ticking = false; settle(); setMarked(current()); });
+    };
+    const onEnd = () => { if (s.pick > -1 && s.rest === null) s.rest = window.scrollY; };
+    const onHash = () => { const id = window.location.hash.slice(1); if (idsRef.current.includes(id)) go(id, false); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scrollend', onEnd);
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('hashchange', onHash);
+    onHash();
+    onScroll();
+    return () => {
+      cancelAnimationFrame(frame);
+      s.ticking = false;
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scrollend', onEnd);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('hashchange', onHash);
+    };
+  }, [listed, idsKey, current, target, go]);
+
+  const onEntry = (id) => {
+    const k = ids.indexOf(id);
+    if (k < 0) return;
+    go(id, false);
+    picked(k);
+    setTimeout(() => { go(id, true); setMarked(current()); }, 0);
+  };
+
+  const onChoose = (e) => {
+    const value = e.target.value;
+    const id = value.slice(1);
+    const k = ids.indexOf(id);
+    if (k < 0) return;
+    go(id, false);
+    picked(k);
+    if (window.location.hash === value) headOf(pageRef.current, id).scrollIntoView();
+    else window.location.assign(value); // the browser's own fragment navigation (the address changes; back returns)
+    go(id, true);
+    setMarked(current());
+  };
+
+  const at = Math.min(marked, Math.max(0, entries.length - 1));
+  return (
+    <Surface className="lk-sl">
+      <div className="lk-sl-sheet" ref={rootRef}>
+        {listed && (
+          <nav className="lk-sl-list" aria-label={name}>
+            <ol className="lk-sl-list__entries">
+              {entries.map((h, i) => (
+                <li key={h.id}><a href={`#${h.id}`} aria-current={i === at ? 'location' : undefined} onClick={() => onEntry(h.id)}>{h.words}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {listed && (
+          <div className="lk-sl-jump">
+            <label className="lk-sl-jump__row" htmlFor={selectId}>
+              <span className="lk-sl-jump__label">{JUMP_LABEL}</span>
+              <span className="lk-sl-jump__field">
+                <select id={selectId} className="lk-sl-select" value={`#${entries[at].id}`} onChange={onChoose}>
+                  {entries.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
+                </select>
+              </span>
+            </label>
+          </div>
+        )}
+        <div className="lk-sl-column" ref={pageRef}>{children}</div>
+      </div>
+    </Surface>
+  );
+}
