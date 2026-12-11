@@ -36,6 +36,7 @@ pick-up file says.
 | SITE-PAGE CREATE N (builder) | `lane/site-page-create-2026-12-08` | 8b28637c92 | `prompts/START-SITE-PAGE-CREATE-N.txt` | `SITE-PAGE CREATE N BUILT <sha>` or `SITE-PAGE CREATE STOP (N, <where>)` |
 | SITE-PAGE SIGNIN 12 (builder) | `lane/site-page-signin-2026-12-08` | 14ce9f7cb0 | `prompts/START-SITE-PAGE-SIGNIN-12.txt` | `SITE-PAGE SIGNIN 12 BUILT <sha>` or `SITE-PAGE SIGNIN 12 STOP <where>` |
 | SITE-GROUND 14 (builder) | `lane/site-ground-2026-12-08` | e324574a81 | `prompts/START-SITE-GROUND-14.txt` | `SITE-GROUND 14 BUILT <sha>` or `SITE-GROUND 14 STOP <unit>` |
+| SITE-GROUND 15 (builder), successor of 14 | `lane/site-ground-2026-12-08` | 80a376809e | `prompts/START-SITE-GROUND-15.txt` | `SITE-GROUND 15 BUILT <sha>` or `SITE-GROUND 15 STOP <step>` |
 | LOOK CHECK 1 (reader) | `lane/dossier-look-check-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | a4d91908b3 | `prompts/START-LOOK-CHECK-1.txt` | `LOOK CHECK 1 READ <sha>` or `LOOK CHECK 1 STOP <question>` |
 | LOOK PICTURES 1 (takes pictures, changes no source) | `lane/dossier-look-check-2026-12-11` | 40760d090d | `prompts/START-LOOK-PICTURES-1.txt` | `LOOK PICTURES 1 TAKEN <sha>` or `LOOK PICTURES 1 STOP <where>` |
 
@@ -71,6 +72,9 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   still to build under E-2 point 3 and E-3 points 3 and 5, by this seat if its context carries, else by a successor
   from its tip. SEAT CRAFT: a seat now reads the record for rulings while its turn runs (the common rules' point 12).
   BRIEFED, NOT SEATED: `prompts/START-LOOK-MERGE-1.txt` (E-6 point 7).
+- SITE-GROUND 14 CLOSED at its context line, tip 80a376809e, the three rulings whole in its STATE and nothing built on
+  them; SITE-GROUND 15 SEATED at 13:57:55 UTC on 2026-12-11, session_01FE9mEvsmYCeqru3e725ef6, on the band's cure at a
+  desk and its pictures (E-7).
 
 ## The owed work, carried line by line from T-68 point 5
 

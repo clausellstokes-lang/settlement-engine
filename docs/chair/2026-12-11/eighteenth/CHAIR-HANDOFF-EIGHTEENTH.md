@@ -274,3 +274,25 @@ The pick-up file beside this one is kept current; this file is the record of rul
     fourth join under E-5's rulings: the merge as a merge commit; the box named; ONE exact list for the owner's one
     signing, no stored record re-taken; Economics' twin mirroring the live tab again. Not the switch. It is seated
     when the look's pictures seat closes, the standard's four lanes being full.
+- **E-7 SITE-GROUND 14 CLOSES AT ITS CONTEXT LINE WITH THE RULINGS RECORDED AND NOTHING BUILT ON THEM; SITE-GROUND 15
+  IS SEATED ON THE BAND'S CURE (written 13:59 UTC on 2026-12-11).**
+  - 1. THE RECORD'S SIXTH PUSH landed at 13:59:30 UTC on 2026-12-11 (fedbd30303 to 0a4fb97b92, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-6.
+  - 2. SITE-GROUND 14 CLOSED AT ITS CONTEXT LINE (its word read at 13:56 UTC; the lane's tip read by name: 80a376809e;
+    the seat read idle with nothing unpushed at 13:57 UTC). The three rulings reached it at 13:52 UTC, after its
+    close; it built nothing on them. IN ITS STATE, read by the chair: the three rulings whole, where they find the
+    lane, and a "RESUME PLAN AFTER THE RULINGS" in the chair's order (the second case's commit; the first case's claim
+    read; the band's cure at a desk only, with its sweep, arm, plant and ONE picture push; the first case's re-cast;
+    every wash case of the spec by name at three trees; the sentence for NOT GUARANTEED and the owner's line, both
+    already written). OF THE DEBT E-3 point 5 (C) NAMES, part is paid: the five washed-page cases run at three trees
+    (two red, the two ruled; three green) and two of the guards' cases green at the tip; the spec's other wash cases
+    are not yet run at the three trees. The reader check that cannot run in a lane's clone is named with its missing
+    commit.
+  - 3. SITE-GROUND 15 SEATED at 13:57:55 UTC, session_01FE9mEvsmYCeqru3e725ef6, the one writer of
+    `lane/site-ground-2026-12-08` from 80a376809e. ITS BRIEF, `prompts/START-SITE-GROUND-15.txt`: the plan in the
+    lane's STATE, with three additions (its predecessor's figures measured again first; what a browser draws that does
+    not know the confinement's selector, which must be the page as before the centring; the pictures' README in a
+    person's words). Its seating message carried the brief whole, because this file was still in the push's hook. It
+    reads the record for rulings before each new step (E-6 point 5).
+  - 4. THE SEATS NOW: SITE-PAGE CREATE N (its picture and close awaited), SITE-PAGE SIGNIN 12, SITE-GROUND 15, LOOK
+    PICTURES 1. Closed: LOOK CHECK 1, SITE-GROUND 14.
