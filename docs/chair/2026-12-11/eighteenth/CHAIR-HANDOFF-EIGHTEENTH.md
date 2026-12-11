@@ -2197,3 +2197,98 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 7. THE COUNT, four: LOOK LEDGER 2 and LOOK HOUSES 3 on the look; SITE-PAGE SIGNIN 16 and ENGINE-CURE 16 on the
     rest. WAITING FOR A LANE, in this order unless a close changes it: SITE-PAGE CREATE Q (its start file ready); the
     frame's next seat (its start file to write); the sign-in lane's reader, after SIGNIN 16 closes.
+
+- **E-43 THREE BUILDERS' FIRST WORDS, EACH READ BY NAME: THE WRAPPED ROW IS CURED AND ONE THING IS RULED ON THE CURE
+  (A NAME LONGER THAN ITS ROW); THE TWO BUTTONS THAT PROMISE AN ACCOUNT OPEN CREATE ACCOUNT; THE ENGINE'S TWO ROWS ON
+  THE BASE, FOR THE OWNER'S QUESTION; THE FRAME'S NEXT START FILE IS ON THE RECORD (written 19:01 UTC on
+  2026-12-11).**
+
+  - 1. LOOK HOUSES 3, UNIT W BUILT (its word of 18:58 UTC; the tip e7669d91ed read by name at 18:59; the sheet's
+    change read by me). On Institutions' twin a name that opens a wrapped row now stands at the label's left edge. The
+    change is in the twin's own sheet alone (`src/styles/organicInstitutionsRoll.css`): no markup, no word, no file of
+    the kit; the four Institutions pages minted again and no other page moved. MEASURED IN THE APP by the seat, the
+    twin mounted in a scratch tree on the pictures seat's city, every "Backs" and "Services" line: at 1440 the one
+    wrapped row starts at 0 px where it started 9.59 px in, on the owner's page and on a players' page; at 390 all 20
+    on the owner's page and all 27 on a players' page start at 0 px; the gap between two names on a row is unchanged
+    at 9.59 px; no two names touch; nothing passes a line's edge and no page scrolls sideways. One page's height
+    moved, a players' page at 390, by 24 px, because one line now packs a name more onto a later row. ACCEPTED, with
+    two things said.
+
+    - (a) NOT ARMED, and why that is accepted: no browser case on the houses' branch can open a twin that nothing
+      routes. The measure is OWED AGAIN ON THE SWITCH'S BRANCH, where the twin is routed, and it is armed there in a
+      browser. For the switch's seat.
+
+    - (b) RULED, ONE THING THE CURE OPENS: A NAME LONGER THAN ITS ROW. To keep a name whole the cure makes each name
+      one unbroken run. Before it a name was a block no wider than its line, so a name longer than the line could wrap
+      inside itself; now it cannot, and such a name would pass the line's edge. A power's name and a service's name
+      can be long, and an owner can rename a power. NOT MEASURED by anyone: how long a name a row holds at 390, and
+      whether any town holds one longer. RULED: A NAME THAT FITS ON A ROW MOVES TO THE NEXT ROW WHOLE; A NAME LONGER
+      THAN A ROW WRAPS INSIDE ITSELF; AT 390 AND AT 1440 NOTHING PASSES THE LINE'S EDGE AND THE PAGE DOES NOT SCROLL
+      SIDEWAYS, WHATEVER A NAME'S LENGTH. ITS PROOF: said first, the longest name in the two fixture towns and the
+      corpus beside what a row holds at 390 (a measure); then hand-built cases (the pattern's fifth condition) on a
+      "Backs" line and on a "Services" line with its trailing mark: a name of several words longer than a row, and a
+      name that is one word longer than a row; measured in a browser at both widths as unit W was, with unit W's own
+      three figures beside them, unchanged. It is LOOK HOUSES 3's, a commit of its own, taken after the unit it is in
+      when it next reads this record.
+
+  - 2. SITE-PAGE SIGNIN 16, THE FIRST COMMIT OF E-32 POINT 3 (its word of 18:58 UTC; the tip 7f7fef10ed read by name
+    at 18:59; the two source changes read by me). "Create free account" where a visitor with no account has used up
+    the free generations, and "Save this ... Free account" after a generation, now open the pop-up in create account,
+    each at its own button; the shared opener and the wizard's files are untouched; every opener whose words say "Sign
+    in" still opens sign in. Two browser arms, red at the base and green at the tip, a plant for each; the held rows
+    green throughout. By its gates the one red is the base's own (the phone census, its 26 rows equal line for line to
+    the base's). ACCEPTED. TWO THINGS NAMED, neither a fault found.
+
+    - (a) THE SAVE BUTTON STILL CALLS THE SHARED OPENER FIRST, because an existing test pins that call, and asks for
+      create account on the line after. The end state is armed. FOR THE READER, a row added at its seating: on the way
+      from that button to create account NO FRAME OF THE SIGN-IN FORM IS DRAWN, measured in a browser.
+
+    - (b) One opener that says "Sign in", the wizard's refusal, stands in a configuration of the wizard that no
+      visible control opens to a person with no account; its arm sets that configuration through the development
+      build's store. It is held as it was. Whether an opener nobody can reach should stand at all is named for the
+      lane's reader, and nothing is built on it.
+
+    - (c) NEXT, by its word: the second commit of the ruling (the two openers behind the shut purchases, armed at the
+      component only). FOR THE OWNER, old beside new, when the unit is whole.
+
+  - 3. ENGINE-CURE 16, UNIT A MEASURED AND NOTHING BUILT (its word of 18:54 UTC; the tip 233ccd23e1 read by name at
+    18:59). The two rows owed on the lane's base tree (454a365ce1), by execution, on both pages off the Library (the
+    DM Screen and the generate page), each with its control; its tool is pushed beside STATE
+    (`tools/b3StaleCommit.measure.mjs`), built from the lane's pushed harness; the earlier readers' particulars are
+    with no one, and its STATE says so.
+
+    - (a) AFTER AN EVICTION AND THE SAME ACCOUNT'S RETURN, THE PERSON MAKES THE SAME ENTRIES AGAIN BY HAND AND
+      COMMITS. ON THE BASE: the town on the page is no longer tied to its save; nothing is written; the other device's
+      change is kept; the person's entries reach no save; nothing is said. AT THE LANE'S TIP: the save is given back,
+      the commit is stored, and the other device's change is replaced; nothing is said.
+
+    - (b) NO SIGN-OUT AT ALL: another tab of the same account stores a change, and this older page then commits an
+      entry. ON THE BASE AND AT THE TIP ALIKE: one update of the save, by this account; the other tab's change is
+      replaced; nothing is said.
+
+    - (c) WHAT THE ROWS TELL THE OWNER'S OPEN QUESTION (whether a page off the Library shall check for another
+      device's change when its account returns). A page left open has always replaced a change stored elsewhere
+      without a word: that is row (b), the same before the lane and after it. What the lane changed on the return road
+      is that the person's own entries are no longer dropped without a word; the base kept the other device's change
+      only because it saved nothing at all. So the check he is asked about would cure, on one road, a behaviour older
+      than the lane, and the ordinary road would keep it. NOTHING IS BUILT ON IT; the question is his, and the rows
+      are put to him with it.
+
+    - (d) Its first measure of the next unit, accepted as a start: none of the three files of the two callers is
+      changed by any lane that rebuilds pages (25 tips read by name); the re-derive's only pages stand behind a door
+      that is shut in this release, so that caller is armed without opening the door; the Build tab's caller stands
+      behind none.
+
+  - 4. ON THE RECORD AND SEATING NO ONE: `prompts/START-LOOK-FRAME-2.txt`, the frame's next builder, for a free lane.
+    UNIT A: the pattern's module picked onto the frame's branch and the section list's players' arm run over every
+    state of its table (E-34 point 4, E-41 point 2). UNIT B: the bar's read-only form as SAMPLE PAGES FIRST, under
+    E-40 point 3 (the name once, by the words; no owner's verb; the seal both ways; the threat and the stress as
+    clerk's words), with the measure that ruling owes and its PICTURES FOR THE OWNER: today's head of the page in the
+    app beside the sample's, on the Gallery's face and on a players' link, at 1440 and at 390. UNIT C: the part, born
+    on the module, all ten conditions, mounted by nothing. NOT IN IT: the bar's verbs on the owner's face and the
+    index tabs, which wait on devices of the kit; the foot; any switch. ONE CITATION CORRECTED IN PASSING: the frame's
+    STATE cites E-35 point 4 for the module where E-34 point 4 is meant; the start file says so.
+
+  - 5. THE COUNT, four, unchanged: LOOK LEDGER 2 and LOOK HOUSES 3 on the look; SITE-PAGE SIGNIN 16 and ENGINE-CURE 16
+    on the rest. WAITING FOR A LANE, each with its start file on the record: SITE-PAGE CREATE Q; LOOK FRAME 2; SIGNIN
+    CHECK 1 after SIGNIN 16 closes.

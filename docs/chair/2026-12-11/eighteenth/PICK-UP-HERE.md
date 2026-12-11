@@ -60,6 +60,7 @@ pick-up file says.
 | SIGNIN CHECK 1 (reader); BRIEFED, NOT YET SEATED | `lane/site-page-signin-check-2026-12-11` (new, to be cut from the sign-in lane at the commit SIGNIN 16's close names) | named at seating | `prompts/START-SIGNIN-CHECK-1.txt` | `SIGNIN CHECK 1 READ <sha>` or `SIGNIN CHECK 1 STOP <where>` |
 | ENGINE-CURE 16 (builder), successor of the seventeenth chair's ENGINE-CURE 15 | `lane/engine-cure-2026-12-06` | d647ad6b2b | `prompts/START-ENGINE-CURE-16.txt` | `ENGINE-CURE 16 BUILT <sha>` or `ENGINE-CURE 16 STOP <where>` |
 | SITE-PAGE CREATE Q (builder), successor of P; BRIEFED, NOT YET SEATED | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
+| LOOK FRAME 2 (builder), successor of LOOK FRAME 1; BRIEFED, NOT YET SEATED | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -375,6 +376,17 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   session_01FE9mEtGq2jimF2etqyp1Dm, on the engine lane at d647ad6b2b. Four lanes: LOOK LEDGER 2, LOOK HOUSES 3,
   SITE-PAGE SIGNIN 16, ENGINE-CURE 16. WAITING FOR A LANE: SITE-PAGE CREATE Q (ready); the frame's next seat (start
   file to write); the sign-in lane's reader.
+- THREE BUILDERS' FIRST WORDS (E-43), each tip read by name at 18:59 UTC on 2026-12-11. LOOK HOUSES 3: UNIT W BUILT
+  (e7669d91ed), a wrapped row of names starts at the label's edge, measured in the app at both widths; NOT ARMED on an
+  unrouted twin, owed again and armed on the switch's branch; RULED on the cure: a name longer than its row wraps
+  inside itself and nothing passes the line's edge at 390 or 1440 (the seat's next commit after the unit it is in,
+  with hand-built cases). SITE-PAGE SIGNIN 16: the first commit of E-32 point 3 (7f7fef10ed), the two buttons that
+  promise an account open create account; a row added for its reader (no frame of the sign-in form on the way).
+  ENGINE-CURE 16: UNIT A MEASURED (233ccd23e1), nothing built: on the base a returned page's commit wrote nothing and
+  said nothing, at the tip it is stored and replaces the other device's change unsaid, and an ordinary open page
+  replaces a change stored elsewhere unsaid before the lane and after; the owner's question stays his. ON THE RECORD,
+  SEATING NO ONE: `prompts/START-LOOK-FRAME-2.txt` (the module under the list's guard; the read-only bar's sample
+  pages and pictures for the owner; then the part).
 
 ## The owed work, carried line by line from T-68 point 5
 
