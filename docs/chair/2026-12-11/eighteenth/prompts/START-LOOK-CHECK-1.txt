@@ -1,0 +1,74 @@
+LOOK CHECK 1: the start file (a READER seat of the eighteenth chair; written 12:57 UTC on 2026-12-11)
+
+You are LOOK CHECK 1, a READER seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+whole: it binds you. You read `lane/dossier-look-f2-2026-12-05` (expected tip
+a4d91908b306b933295448d9986de3f9fb479e8c) and its foundation `lane/dossier-look-2026-12-05` (38a5a6a413, an ancestor
+of it). You change no source and no test. You write on your own branch `lane/dossier-look-check-2026-12-11`, cut from
+the look lane's tip, and push only it: one file, `docs/chair/2026-12-11/eighteenth/look-check/READ.md`, your tools
+under `tools/` beside it, and your pictures, if you take them, in a folder beside it, pushed alone.
+
+WHAT THIS IS. THE DOSSIER'S LOOK is the redesign of the dossier itself (the page of a made settlement and its 22
+tabs), decided by the owner on 2026-12-05, his words "Do it all before this release". The plan is
+`docs/chair/2026-12-04/fifteenth/dossier-look-research/ROADMAP.md` on the chair's record (its fourteen devices, its
+refusals). The lane's own account is `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md` with HANDOFF.md,
+HANDOFF-LOOK.md, HANDOFF-LOOK-SAMPLES.md, OWNER-RULINGS-ON-THE-LOOK.md, LOOK-AUDIT.md and FOUNDATION-NOTES.md beside
+it, on the lane; its sample pages are under `docs/samples/organic-craft/`. The sixteenth chair left it on 2026-12-06:
+pieces on four tabs built as samples and shown to the owner (the section list on Economics, People, Overview and
+Institutions; one voice; one name on a card; one form for a label; a card says a thing once), no live tab switched,
+the sweep across the product not started. The lane is in neither master, nor the release line, nor the fourth join.
+The seventeenth chair's T-67 put it back on the owed list; its T-68 point 10 has page heights and text sizes measured
+on the newest samples (a reading, not a verdict). THE SWEEP IS THE LARGEST UNSIZED WORK BEFORE THE RELEASE, and your
+read sizes it.
+
+WHAT YOU ANSWER, each with its evidence (a file and a symbol, a test by its title, a command you ran and its result):
+Q1. TAB BY TAB, all 22 tabs of the dossier, one row each: the files that draw it today; which of the plan's fourteen
+   devices apply to it; what the lane holds for it (nothing; a sample page; a twin component; a live switch) and at
+   which commit; what of it was shown to the owner and when; what a chair ruled for it that is not built; whether it
+   is a list, a table, a diagram or a mix.
+Q2. THE SWITCH: how a live tab would be switched to the look as the lane is built (the way the lane prepared, what
+   guards it, and what a switch moves: tests, census rows, goldens, stored pictures, sizes), and what the first live
+   switch would cost, read from the lane's own proving tab.
+Q3. THE RULINGS: every ruling of the owner and of a chair that the lane's files record, in one table: carried out or
+   not, with the commit; and any two that contradict each other. Say plainly where a ruling is wrong.
+Q4. THE LANE'S HEALTH TODAY: its own test files by name, run at its tip: green or red, each red named, and whether it
+   stood at the lane's base.
+Q5. DOES IT STILL MERGE. In a scratch worktree, never pushed, merge `lane/fourth-join-2026-12-06` (expected
+   cdd43784ba505aab9a3b9dbe4c02002aa6e83abd) into the look lane's tip: the conflicts by file, each read (a register
+   where both sides' entries are kept, or a real clash of two changes to one line); then the lane's own tests by name
+   on the merged tree. Make the same read of files only, no tests, against `lane/shared-controls-2026-12-08` and
+   `lane/site-ground-2026-12-08`.
+Q6. THE PLAYERS' PAGE AND THE SHARED PAGE: what the look must hold wherever a page withholds things from a reader (a
+   players' view, a shared copy, a closed feature's mark): say WHAT is guaranteed and which tests hold it. A finding
+   of the kind the common file's point 7 names goes to the chair by message only.
+Q7. THE SIZE OF THE SWEEP, your reading and marked as a reading: the tabs grouped into families that would be built
+   together; for each family what is reused from the lane and what is new; the order you would sweep in and why (the
+   seventeenth chair's opinion, not a ruling: the hardest family first, Institutions and the systems tabs); what the
+   owner must decide before a family is built (the small label size, which stands under the site's floor of 14 for
+   working text; a long tab's length, Institutions for a city being about 13 screens at a desk on the sample; the row
+   of sub-tabs on a phone).
+Q8. WHAT IS MISSING FROM THIS LIST that a chair should know before it seats the sweep's first builder.
+
+THE PICTURES, PART TWO, only if your context carries them after READ.md is pushed whole (say so in READ.md first; if
+not, a successor takes them). For each tab that has a sample of the newest family: today's live tab beside the sample
+for the same kind of town, at 1440 and at 390, pushed ALONE, the sha to me at once, each LOOKED AT by you first, with
+a README in a person's words saying which tree each pane is of, that the new pane is a sample page and not a live tab,
+and what is not in it. The lane's own tools take them (`dossier-look/tools/`). The sample pages open standalone and
+fall back to another typeface: inject the site's own fonts from `public/fonts` before any picture or measure, or they
+undersell the look. The live tab is drawn from a generated town on a local build.
+
+YOU DO NOT: change a source or a test file; re-record anything; propose work to make a town's content more
+interesting; read the map's files; push any branch but yours.
+
+READ WHOLE WHERE YOU RULE: the lane's STATE and the files beside it (they are your subject); the plan's sections 0,
+2.6 and 3 and its list of devices; each source file you cite. Of the chairs' handoffs read only T-67 and T-68 point 10
+of `docs/chair/2026-12-08/seventeenth/CHAIR-HANDOFF-SEVENTEENTH.md` (search for the entry heads; the file is very
+large).
+
+YOUR CONTEXT LINE: 200,000 by your own estimate. READ.md is pushed as each question is answered (Q1 first, then Q5),
+so that nothing is lost. CLOSE: `LOOK CHECK 1 READ <sha>` (the eight answers, said plainly) or `LOOK CHECK 1 STOP
+<question>` with what is left and how a successor resumes.
+
+YOUR MESSAGES: one when Q1 and Q5 are pushed (the counts: tabs with nothing, with a sample, with a twin; whether it
+merges); the pictures' sha at once; then the close. A finding of point 7's kind at once, short.

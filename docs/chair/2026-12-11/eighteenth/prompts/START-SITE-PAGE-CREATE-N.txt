@@ -1,0 +1,107 @@
+SITE-PAGE CREATE N: the start file (a builder seat of the eighteenth chair; written 12:57 UTC on 2026-12-11)
+
+You are SITE-PAGE CREATE N, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE CREATE M on the lane
+`lane/site-page-create-2026-12-08`: Create's two forms. Advanced at a desk (the owner's name for it on the form:
+"Designer mode") is being built onto the one sheet a section a commit. THE OWNER'S SEARCH is built through commit 2b
+(44ea5f708): one search field for the section "Institutions, services and trade" in place of the three boxes, each
+fold's count while a text stands, the folds driven by the text. Read
+`docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record whole: it binds you.
+
+YOU BUILD TWO COMMITS IN ORDER, EACH PUSHED WHEN GREEN: COMMIT 3, THE FIELD HELD IN VIEW; then COMMIT 4, A GROUP THAT
+HOLDS A MATCH OPENS. The owner's words, typed at about 04:46 UTC on 2026-12-09: "In the institutions services and
+trade part of the designer mode there's needs to be a search engine because that's over 300 items to choose from." At
+06:03 UTC that day he typed "Do it". Commit 3 is the last point of the guarantee he was told. Commit 4 is the chair's
+pick under his word, told to him as his to strike and not struck: it is a commit of its own so that it can be taken
+out alone.
+
+THE GUARANTEE OF COMMIT 3 (what must be true for a person; how is yours):
+(1) THE SEARCH FIELD STAYS IN VIEW while any part of the section's three folds is on screen at a desk: a person deep
+   in a long list keeps the field before them and can change the text without scrolling back.
+(2) IT LEAVES WITH ITS SECTION: when the section has scrolled away the field is gone with it; it never stands over
+   another section, over the page's header or over the two floating scroll buttons.
+(3) NOTHING SHOWS THROUGH IT AND NOTHING IS LOST UNDER IT: the field stands on the paper's own colour; a row reached
+   by the keyboard, forward or backward, never comes to rest hidden under the held field (measure first whether it
+   can; cure only what you measure).
+(4) AT REST NOTHING MOVES: with the page not scrolled, every box of the section is where it is at 44ea5f708, to the
+   pixel, at 1440; the keyboard order is unchanged; the field's words, its "Clear search" and its spoken name are
+   unchanged.
+(5) ON A PHONE NOTHING CHANGES: the folds are not drawn there today and the notice stands word for word.
+(6) NO CENSUS ROW, NO REQUEST AND NOTHING STORED MOVES.
+
+THE GUARANTEE OF COMMIT 4:
+(7) WHILE A TEXT STANDS, a group inside a fold (a category of Institutions, a house of Available Services) that holds
+   a matching row stands open, so that a person sees the matches a fold's count promises without pressing each group.
+   A group with no match keeps its state.
+(8) A PERSON'S HAND WINS: a group opened or shut by hand while the text stands keeps that choice while it stands.
+   "Expand All" and "Collapse All" act as they act today.
+(9) CLEARING THE TEXT RETURNS EVERY GROUP to how it stood before the text was typed. With no text every group is
+   today's, state and words.
+(10) A GROUP THE SEARCH OPENS IS NOT A PERSON'S CHOICE: if opening a group is counted anywhere as viewed, only a
+   person's own press counts, as commit 1 ruled for the folds.
+(11) TYPING STAYS QUICK: measure FIRST, on the lane's tip, the time from a key to the painted list for the first
+   letter typed (the widest match), ten runs, with every group shut as today and then with every matching group open.
+   If the median with the groups open is over twice the median with them shut, or over 100 ms, STOP with the table
+   before building.
+(12) NO REQUEST AND NOTHING STORED MOVES. THE CENSUS ROWS THAT MOVE are only those that a text typed by the census's
+   own walk opens; they are re-made by the census's own tool, never by hand, old beside new in STATE. Any other row
+   that moves is a STOP.
+
+RULED BEFORE YOU (J's, K's, L's and M's sections of STATE have the files):
+(a) The search is built where the folds are, at a desk. On a phone nothing is added.
+(b) The folds' open state is driven through the shared fold's opt-in form (commit 1). The shared fold's file is not
+   edited again unless a red arm forces it, and then STATE lists your lines in it for the joiner.
+(c) The three filter rules stay each panel's own code. No rule is rewritten; commit 4 reads each panel's own filter to
+   know which group holds a match.
+(d) The bulk buttons with a text standing (Force All and Exclude All write every row of their list whatever the text;
+   Reset empties) are KEPT EXACTLY.
+(e) Available Services' and Institutions' insides moved onto the sheet, and section (f), are NOT this sitting's: they
+   stay whole in the RESUME PLAN. Commit 4 changes only how a group's open state is decided, nothing of a panel's
+   drawing.
+
+YOUR TREE. Branch `lane/site-page-create-2026-12-08`, expected tip 8b28637c92b028fe29ed6a95c9172b2bab3bd433; say `git
+rev-parse HEAD` in STATE's first line of a new section "## SITE-PAGE CREATE N". You are the lane's one writer.
+
+READ LESS. The lane's STATE (`docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md`, about 1,720 lines): read
+ONLY K's RESUME PLAN (inside "## SITE-PAGE CREATE K"; its point 2 is commit 3's design), then "## SITE-PAGE CREATE L"
+and "## SITE-PAGE CREATE M" to the file's end. Each product file whole before you change it, and every test that reads
+it (a search). On the chair's record read ONLY the paragraphs THE GUARANTEE, WHAT IS LAYOUT, WHAT IS NOT LAYOUT AND
+NOT YOURS, GATES (T-2), COUNTS, BEFORE YOU CLOSE and YOUR STATE of
+`docs/chair/2026-12-08/seventeenth/prompts/START-SITE-PAGE.txt`, and points 3, 4 and 7 of
+`docs/chair/2026-12-08/seventeenth/COMMON-REBUILD.md`. Not the chairs' handoffs, not the roadmap.
+
+THE ORDER:
+A. AT ONCE, IN THE BACKGROUND, before you read anything else: the two request walks at your base
+   (`CREATE_ADVANCED_REQUESTS=1` on `createAdvancedCensus.test.jsx`, about 11 minutes both tiers, and on
+   `sectionSearch.test.jsx`), their ends read through files, so the base is known when your tip's walks run.
+B. COMMIT 3 WHOLE, ONE COMMIT, PUSHED: a Chromium arm at 1440 for points (1) to (4), RED FIRST at your base where the
+   point can be red there, a hold where it cannot (say which); a plant for each arm restored by sha256; the census
+   arms by name; the frame arms; the request walks at your tip.
+C. ITS PICTURE, pushed ALONE, the sha to me at once, LOOKED AT by you first, a README in a person's words saying WHICH
+   TREE each pane is of: at 1440, a long fold open and scrolled so that its rows pass under the held field, your base
+   beside built.
+D. COMMIT 4 WHOLE, ONE COMMIT, PUSHED, only if your context carries it: say so in STATE BEFORE you start it; if it
+   will not, close after C. Point (11)'s measure first. Arms red first, plants, the walks at your tip. Then its
+   picture, pushed alone, the sha to me at once: at 1440, a text typed that matches inside two folds, the matching
+   groups open, your base beside built.
+
+NOT YOURS: Available Services' and Institutions' insides and section (f); the paper's colour, shape and centring (the
+ground's lane); the first screen; the join and the lane's close; the made settlement and the wait; the two floating
+scroll buttons; any dossier or engine file; the phone census's figure; the reds that stand at your base in the join's
+files (say only that they are unchanged).
+
+STOPS, each with its table to me and nothing built for that part: a census row moves beyond point (12); a request
+moves; a golden, a snapshot or a stored picture moves; a selling pin goes red; a word on the page would have to change
+or be added (list old beside new and wait); the field cannot be held without moving a box at rest; point (11)'s
+measure fails.
+
+STATE current at every push: each commit with its arms (red at its base, green at its tip), its plants, its gates by
+name, the reader's table (every test whose text you edited, old beside new, with its guarantee before and after), FOR
+THE OWNER a line a person can read for each thing a visitor sees change, the census rows that moved old beside new,
+the counts. CLOSE: `SITE-PAGE CREATE N BUILT <sha>` (which commits, and the pictures or not, said plainly) or
+`SITE-PAGE CREATE STOP (N, <where>)` with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 160,000 by your own estimate. YOUR MESSAGES: one when commit 3 is pushed (the commit, each arm's
+red and green, any row that moved); each picture's sha at once; then the close: the sha first, what is built, every
+row and count that moved. A STOP at once.

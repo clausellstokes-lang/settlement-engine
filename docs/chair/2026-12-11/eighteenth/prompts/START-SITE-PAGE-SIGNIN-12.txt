@@ -1,0 +1,93 @@
+SITE-PAGE SIGNIN 12: the start file (a builder seat of the eighteenth chair; written 12:57 UTC on 2026-12-11)
+
+You are SITE-PAGE SIGNIN 12, a builder seat of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE SIGNIN 11 on the lane
+`lane/site-page-signin-2026-12-08`: the sign-in family. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md`
+on the chair's record whole: it binds you.
+
+THE OWNER'S PICK (2026-12-09): THE POP-UP is the one container for signing in, creating an account and asking for a
+reset. It opens over the page a person is on; the three addresses stay valid and open it; the three pages reached from
+a link in a mail (New password, Verify, Confirmed) stay pages. BUILT SO FAR ON THE LANE: the plain buttons at full
+width, the pop-up bounded at every width, the pop-up taking its state, its success and its notice, its heading by
+state.
+
+YOUR WORK IS WHAT REMAINS OF THE MEASURE'S PLAN, IN ORDER, A STEP A COMMIT AND A PUSH. The plan is unit F of
+`docs/chair/2026-12-08/seventeenth/signin-one-container/STATE.md` on your branch; the lane's STATE
+(`docs/chair/2026-12-08/seventeenth/site-pages/signin/STATE.md`) holds what SIGNIN 10 and 11 built and found. The
+seventeenth chair's rulings on the plan stand; they are restated here in substance, because its seating messages are
+not in your tree. Where STATE says "prompt point 5" read P5 below; where it says "prompt point 6" read P4.
+
+P1. THE FORGOT FLOW'S FIRST STEP'S "Back to sign in" (under "Continue") takes the full width, as its two siblings did
+   in SIGNIN 11's unit 0 (the owner's own reason, consistency; his to strike). One line, its arm, its plant, the field
+   table EQUAL: the ruling (1) that SIGNIN 11 recorded.
+P2. TAB IS KEPT INSIDE THE POP-UP in its three states: from the last control Tab reaches the first, and Shift+Tab from
+   the first reaches the last; every other key as today; Escape as built. SIGNIN 11 found the cause and drafted the
+   arm: its RESUME PLAN point 1.
+P3. THE PLAN'S STEP 3: THE THREE ADDRESSES OPEN THE POP-UP OVER THE LANDING. Ruled: a safe `next` is followed for
+   every sign-in made in the pop-up; closing the pop-up at one of the three addresses returns to the landing's own
+   address; a member at the forgot-password address goes where a member at the other two goes; THE POP-UP AT THE
+   SIGN-IN ADDRESS CARRIES NEW PASSWORD'S SUCCESS LINE (SIGNIN 11's finding: the page prints it from a flag held in
+   memory, and the line must not be lost when the page goes). The phone census's floor of live routes stays 26; its
+   three rows for those addresses are LEFT RED and listed old beside new for the owner's signing, nothing re-recorded;
+   if a red stops the push hook, STOP and name the gate.
+P4. THE PICTURES, as soon as step 3 is pushed, pushed ALONE, the sha to me at once, each LOOKED AT by you first, with
+   a README in a person's words saying WHICH TREE each pane is of and what is not in that tree. THE POP-UP IN EVERY
+   STATE at 1440 x 900 and 390 x 844: sign in at rest; a refused sign-in; the sign-in link sent; create account;
+   forgot password's three steps with their full-width buttons; the heading of each. Then the three addresses opening
+   it over the landing, and sign in at 1440 x 600. Today's tree beside built wherever today has the state. No picture
+   exists yet of forgot password inside the pop-up, nor of the three steps built after 04:08 UTC on 2026-12-09: these
+   are owed to the owner.
+P5. NEW PASSWORD STILL ENDS AT THE SIGN-IN FORM. After step 3, the proof by a browser arm that setting a new password
+   says it is set and within two seconds the person stands at the sign-in pop-up over the landing with the line that
+   says so, no longer signed in by the reset link; and that the "Sign in" and "Back to sign in" links of the three
+   staying pages open the pop-up in sign in, and New password's "ask again" opens it in forgot password.
+P6. THE PLAN'S STEP 4: the three page files go; nothing a person sees moves.
+P7. THE PLAN'S STEP 5, IN PART: the roads inside the site that open the pop-up where the reader is, a road a commit,
+   each with its own arm: the Compendium's, the Library's and the Guide's (the plan's G2, G3 and G14). NOT BUILT,
+   listed in STATE with the file and this reason: the two roads on the map (the map is tabled by the owner's word) and
+   the road on the dossier's rung (the dossier's own directories are in no file list of the site's rebuild; the chair
+   rules on it with the dossier's own program). In a page file that another lane rebuilds, change the one call and
+   nothing else, and list your lines in STATE for the joiner.
+P8. THE MAIL PAGES' ROOM UNDER THE LAST LINE. After step 4 the sign-in sheet stands on the three mail pages only. The
+   ground's lane measured them with a scratch room that no lane has declared (`lane/site-ground-2026-12-08`: its
+   STATE's sections SITE-GROUND 12 and SITE-GROUND 13 give the figure and the reason). Measure first on the three
+   pages; then declare the room in this lane or take it away, one commit; the sha and the figure to me at once,
+   because the ground's seat prints its pairs again from it.
+P9. LAST, A MEASURE ONLY, on a scratch tree, one paragraph to me: whether an arrival from the reset mail that the
+   Account page sends can be handed on to the New password page with nothing changed on the hosted sign-in service.
+   `redirectTo` in `src/lib/auth.js` is NOT changed: where that mail lands is open with the owner.
+
+OPEN WITH THE OWNER, NOTHING BUILT ON THEM: where the Account page's reset mail lands; whether a reset signs the
+account out on every device (as built it does: it stays as built); the short pages' lines centred, not left.
+
+THE GUARANTEE CARRIED BY EVERY STEP: what each form sends, its fields, their names, kinds, order and autocomplete are
+equal to today's (the lane's field table: EQUAL); every way in that reaches a form today still reaches the same form;
+no real account is signed in and nothing leaves the machine (the sign-in service is answered in the browser from fixed
+data, as the lane's arms do).
+
+YOUR TREE. Branch `lane/site-page-signin-2026-12-08`, expected tip 14ce9f7cb00370073d541195010f3e80b51d44c5; say `git
+rev-parse HEAD` in STATE's first line of a new section "## SITE-PAGE SIGNIN 12". You are the lane's one writer.
+
+READ LESS. The lane's STATE (about 1,600 lines): from "## SITE-PAGE SIGNIN 10" to the file's end. The measure's STATE
+(383 lines): units E and F and its RESUME PLAN. Each product file whole before you change it, and every test that
+reads it (a search). On the chair's record: points 3, 4 and 7 of
+`docs/chair/2026-12-08/seventeenth/COMMON-REBUILD.md`. Not the chairs' handoffs, not the roadmap.
+
+NOT YOURS: the paper's colour, shape and centring (the ground's lane); the three mail pages' own layout beyond P8; the
+landing; the Account page; the hosted sign-in service and its allowed list; the join and the lane's close; any
+dossier, map or engine file; a new stored setting or browser storage key.
+
+STOPS, each with its table to me and nothing built for that part: a row of the field table moves; a census row moves
+beyond P3's three; a word on the page would have to change or be added beyond those already built (list old beside new
+and wait); a way in no longer reaches its form; a golden, a snapshot or a stored picture moves; a file outside the
+plan's unit E imports one of the three page files.
+
+STATE current at every push: each step with its arm (red at its base, green at its tip), its plant, its gates by name,
+the reader's table (every test whose text you edited, old beside new, with its guarantee before and after), FOR THE
+OWNER a line a person can read for each thing a visitor sees change, the words that move and the figures that move old
+beside new. CLOSE: `SITE-PAGE SIGNIN 12 BUILT <sha>` (P1 to P9, said plainly) or `SITE-PAGE SIGNIN 12 STOP <where>`
+with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 160,000 by your own estimate. YOUR MESSAGES: one when step 3 is pushed; the pictures' sha at once;
+P8's sha and figure at once; then the close. A STOP at once.

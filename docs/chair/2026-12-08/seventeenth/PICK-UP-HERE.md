@@ -3,6 +3,9 @@
 The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment by
 itself; the next chair rules on each step.
 
+THE EIGHTEENTH CHAIR TOOK THE CHAIR ON 2026-12-11, on another account. The live pick-up file is
+`docs/chair/2026-12-11/eighteenth/PICK-UP-HERE.md`; this file stands as the seventeenth chair left it.
+
 ## How to start (any account, any model)
 
 1. Read `docs/OPERATING_STANDARD.md` on master, then this file, then `CHAIR-HANDOFF-SEVENTEENTH.md` beside it (the
