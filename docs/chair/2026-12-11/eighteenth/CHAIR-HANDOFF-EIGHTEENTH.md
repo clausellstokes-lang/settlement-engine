@@ -184,3 +184,46 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 7. NEXT ON THE LOOK. LOOK PICTURES 1 (`prompts/START-LOOK-PICTURES-1.txt`), the reader's successor on its branch:
     every tab that has a sample, old beside new, for the owner. Then a builder on the look's lane whose first commit
     is the merge of the join, once point 6 is ruled. No sweep is built before the owner has the pictures.
+- **E-5 THE LOOK READER'S THREE QUESTIONS RULED; LOOK PICTURES 1 SEATED (written 13:36 UTC on 2026-12-11).**
+  - 1. THE RECORD'S FOURTH PUSH landed at 13:35:04 UTC on 2026-12-11 (0db466ec8c to 3288f328c3, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-4.
+  - 2. LOOK CHECK 1 was read idle with nothing unpushed at 13:31 UTC and its branch's tip read by name (40760d090d).
+    LOOK PICTURES 1 SEATED at 13:35:22 UTC, session_01FE9mEvdLdTy2hoCuqe64v7, the one writer of
+    `lane/dossier-look-check-2026-12-11` from that tip. Its seating message adds two places to its table for the
+    owner's decisions, both from the reader's Q3: where, on a phone, a run's first card prints its category just under
+    the docked row that names the same word; and where the institution card's contact row prints its label without its
+    colon, beside the live card's label.
+  - 3. RULING 1, THE BOX THE JOIN ADDED TO TWO PLAYERS' PAGES: NOT RULED BLIND. What the chair read on the join's tip:
+    the join's change to those two pages that the words hold names is the figures lane's words beside a players'
+    page's shares (`src/data/printedFigureWords.js`, the fifteenth chair's ruling of 2026-12-05, on the owner's veto
+    list): words in a section's head and in a card's line. Which element the look's counter counts as the new box, the
+    chair did not find by reading, and the reader did not name it. THE RULING. (i) The builder who merges the join
+    into the look's lane NAMES THE ELEMENT FIRST, one measure: the counter's own counted elements on those four pages
+    on the two trees, the one that is new, and the join's commit that brought it. (ii) If it is the figures lane's
+    words as that lane drew them, IT STANDS: the look does not redraw another lane's ruled thing on a players' page,
+    and the counter's law (a rise is a defect) binds the look's own changes, counted from the merged tree. (iii) If it
+    is anything else, the builder STOPS to the chair with what it is. (iv) IN EITHER CASE the builder re-takes no
+    stored record: the counter's rows that rose and fell and the words hold's cells that differ stay red, are listed
+    by name old beside new in the lane's STATE, and go to the owner as ONE exact list for one signing; until he signs,
+    each later commit shows that the red set equals that list.
+  - 4. RULING 2, THE PLANTS' NUMBERS: LEFT AS THEY ARE at the look's merge. A plant's name is its test's title, which
+    the manifest uses and which is unique; its number is a label in a comment. Every lane cut from one base numbers on
+    from the same last number, so a renumbering in one lane is undone by the next join, and the join's own numbers
+    already repeat. FROM NOW ON a plant is cited by its test's title, with its lane's name before any number ("the
+    look's plant 153"). One renumbering, if any, is the joiner's at the last join, when every lane's plants stand in
+    one file.
+  - 5. RULING 3, UNIT 7'S RUN ADDRESSES: KEPT OFF LIVE TABS. On a live tab every house keeps its own address and a run
+    gets its own; no element gives its address up to another. THE GUARANTEE is the owner's "every name a link": a link
+    to a house from any tab lands on that house's own card, at every width and in every state of the folds, with a
+    test and a plant in the twin's own commit. The sample pages stay as they were shown: they are pictures of a look,
+    not a pattern for addresses.
+  - 6. HELD FOR THE SWEEP FROM THE READER'S Q3, none the chair's to settle, each going to the owner with its picture:
+    the contact row's label with or without its colon (his own earlier words are about that label; no page with the
+    changed label goes live before he answers); the twin's accent, under which the twin carries no stripe while the
+    roadmap says no live tab loses one before he answers, so Economics is NOT switched before he answers the accents;
+    a run's first card on a phone printing its category under the docked row that names the same word.
+  - 7. THE SEATS NOW: four are working (SITE-PAGE CREATE N, SITE-PAGE SIGNIN 12, SITE-GROUND 14, LOOK PICTURES 1);
+    LOOK CHECK 1 is closed. NEXT ON THE LOOK, when a seat is free and under rulings 1 to 3: a builder on
+    `lane/dossier-look-f2-2026-12-05` whose first commit is the merge of the fourth join and whose second work is
+    Economics' twin mirrored again to the live tab as the join left it. Economics' switch itself waits for the
+    pictures and the owner's answers.

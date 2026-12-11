@@ -37,6 +37,7 @@ pick-up file says.
 | SITE-PAGE SIGNIN 12 (builder) | `lane/site-page-signin-2026-12-08` | 14ce9f7cb0 | `prompts/START-SITE-PAGE-SIGNIN-12.txt` | `SITE-PAGE SIGNIN 12 BUILT <sha>` or `SITE-PAGE SIGNIN 12 STOP <where>` |
 | SITE-GROUND 14 (builder) | `lane/site-ground-2026-12-08` | e324574a81 | `prompts/START-SITE-GROUND-14.txt` | `SITE-GROUND 14 BUILT <sha>` or `SITE-GROUND 14 STOP <unit>` |
 | LOOK CHECK 1 (reader) | `lane/dossier-look-check-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | a4d91908b3 | `prompts/START-LOOK-CHECK-1.txt` | `LOOK CHECK 1 READ <sha>` or `LOOK CHECK 1 STOP <question>` |
+| LOOK PICTURES 1 (takes pictures, changes no source) | `lane/dossier-look-check-2026-12-11` | 40760d090d | `prompts/START-LOOK-PICTURES-1.txt` | `LOOK PICTURES 1 TAKEN <sha>` or `LOOK PICTURES 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -58,6 +59,11 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   asked of the chair, not yet ruled (E-4 point 6). ITS SUCCESSOR, LOOK PICTURES 1, on the same branch from 40760d090d:
   `prompts/START-LOOK-PICTURES-1.txt`, the look old beside new for the owner. THEN a builder on
   `lane/dossier-look-f2-2026-12-05` whose first commit is the merge of the join.
+- LOOK PICTURES 1 SEATED at 13:35:22 UTC on 2026-12-11, session_01FE9mEvdLdTy2hoCuqe64v7 (E-5 point 2). THE READER'S
+  THREE QUESTIONS RULED (E-5 points 3 to 5): the box the join added is named by the merge's builder before it is
+  ruled, and no stored record is re-taken before the owner signs one exact list; the plants' numbers are left and a
+  plant is cited by its test's title; on a live tab every house keeps its own address. Economics is not switched
+  before the owner answers the accents (E-5 point 6).
 
 ## The owed work, carried line by line from T-68 point 5
 
