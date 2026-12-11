@@ -53,7 +53,7 @@
  * button (JOIN-REDS 4, 2026-12-08; what each case holds is unchanged).
  */
 
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { DOOR, openDoors } from './support/openDoors.js';
 
@@ -745,6 +745,80 @@ test('on a washed page every fixed layer is painted against the shell and the ot
   }
 });
 
+// (A1) THE GROUND'S GUARD, AS THE CHAIR RULED IT (2026-12-09, on PAGE CHECK GROUND's report): "A fixed layer mounted
+// INSIDE the wrapper and deep in the page paints as on an unwashed page, and an e2e case goes red when it does not."
+// The two cases above mount their stand-ins beside the wrapper (direct children of <main>), where a stacking context
+// made ON the wrapper cannot reach them. Here a stand-in (fixed, inset 0, opaque) at the reveal's z-index and at a
+// dialog's (1000) is mounted in turn on <main>, on the wrapper (main's direct child), and on the deepest element of
+// the wrapper (where a page's own layer mounts); at each, what is PAINTED at the footer's Terms (when in view) and at
+// the header's centre. Each mount point must show (1) what the stand-in on <main> shows on the same washed page (a
+// stacking context on the wrapper, whoever's rule makes it, traps a layer inside it and not one beside it) and (2) what
+// the same mount point shows on the same page with `page-wash` taken off its painted wrapper (the page without the
+// wash). Presence control: the dialog's layer on <main> is painted over the header (the probe can see a layer win).
+// Pages: /terms and /privacy, both long (neither is made short; nothing read here depends on where a short page stands):
+// a phone 375 x 812 at the end of the page (the in-flow footer in view) and a desk 1280 x 800 at the top (the band pinned).
+async function paintedByMount(page, zs) {
+  return page.evaluate(({ paintedAtSrc, zs }) => {
+    const paintedAt = new Function(`return (${paintedAtSrc})`)();
+    const main = document.querySelector('main#main-content');
+    const wrap = main.firstElementChild;
+    let deep = wrap; let depth = 0;
+    const walk = (el, d) => { for (const c of el.children) { if (d + 1 > depth) { deep = c; depth = d + 1; } walk(c, d + 1); } };
+    walk(wrap, 0);
+    const terms = [...document.querySelectorAll('footer nav[aria-label="Footer"] a[href]')].find((x) => x.textContent.trim() === 'Terms');
+    const header = document.querySelector('header[data-sf-arrow-header]');
+    const out = { wrap: wrap.tagName.toLowerCase() + (wrap.classList[0] ? '.' + wrap.classList[0] : ''), depth, cells: {} };
+    for (const z of zs) {
+      for (const [where, host] of [['on main', main], ['on the wrapper', wrap], ['deep in the wrapper', deep]]) {
+        const el = document.createElement('div');
+        el.setAttribute('data-probe', `mount-${where}`);
+        Object.assign(el.style, { position: 'fixed', inset: '0', zIndex: String(z), background: '#000' });
+        host.appendChild(el);
+        const name = (x) => (!x ? 'nothing' : x === el ? 'the layer' : terms.contains(x) ? 'Terms' : header.contains(x) ? 'header' : x.closest('footer') ? 'footer' : 'page');
+        const t = terms.getBoundingClientRect();
+        const h = header.getBoundingClientRect();
+        out.cells[`z ${z} ${where} at Terms`] = t.top >= 0 && t.bottom <= window.innerHeight ? name(paintedAt(t.left + t.width / 2, t.top + t.height / 2)) : 'not in view';
+        out.cells[`z ${z} ${where} at the header`] = name(paintedAt(h.left + h.width / 2, h.top + Math.min(h.height / 2, 20)));
+        el.remove();
+      }
+    }
+    return out;
+  }, { paintedAtSrc: PAINTED_AT, zs });
+}
+
+test('on a washed page a fixed layer mounted inside the wrapper or deep in it is painted as one on main, and as on the page without the wash', async ({ page }) => {
+  const zs = [revealLayerZ(), 1000];
+  await freshPage(page);
+  for (const path of ['/terms', '/privacy']) {
+    for (const [width, height, place] of [[375, 812, 'max'], [1280, 800, 0]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await settleChrome(page, { pinned: width >= 1024 });
+      expect(await page.locator('.page-wash main#main-content').count(), `presence control: ${path} stands on the wash`).toBe(1);
+      await scrollToY(page, place);
+      const washed = await paintedByMount(page, zs);
+      expect(washed.depth, `presence control: ${path} ${width}: the wrapper has a deep element`).toBeGreaterThanOrEqual(3);
+      expect(washed.cells['z 1000 on main at the header'], `presence control: ${path} ${width}: the dialog's layer on main is painted over the header`).toBe('the layer');
+      if (width < 1024) expect(washed.cells['z 1000 on main at Terms'], `presence control: ${path} ${width}: the footer's Terms is in view at the end`).not.toBe('not in view');
+      // (1) inside the wrapper as beside it, on the washed page
+      for (const z of zs) {
+        for (const at of ['at Terms', 'at the header']) {
+          for (const where of ['on the wrapper', 'deep in the wrapper']) {
+            expect(washed.cells[`z ${z} ${where} ${at}`], `${path} ${width}: a layer at z ${z} ${where} (${washed.wrap}) is painted ${at} as one on main`)
+              .toBe(washed.cells[`z ${z} on main ${at}`]);
+          }
+        }
+      }
+      // (2) as on the page without the wash
+      await page.evaluate(() => document.querySelector('.page-wash').classList.remove('page-wash'));
+      expect(await page.locator('.page-wash').count(), `presence control: ${path} ${width}: the wash is taken off`).toBe(0);
+      await scrollToY(page, place);
+      const unwashed = await paintedByMount(page, zs);
+      expect(washed.cells, `${path} ${width}: every mount point painted as on the page without the wash`).toEqual(unwashed.cells);
+    }
+  }
+});
+
 // PROOF (a), AS THE CHAIR RE-CAST IT (2026-12-08 23:39 UTC): "AN AUTHORED POSITION ON A DIRECT CHILD OF `main` ON A
 // WASHED PAGE NEVER LOSES TO THE WASH IN SILENCE." The wash positions every direct child of <main> `relative` at
 // (1,1,1) (siteWash.css, THE PAINT ORDER); a page's own rule that gave such a child another position would lose to it
@@ -752,6 +826,108 @@ test('on a washed page every fixed layer is painted against the shell and the ot
 // for each direct child of <main>: no rule of any stylesheet but the wash's own that matches the child declares a
 // position other than relative or static (rules under @media, @supports and the like read whatever the width). An
 // inline position is allowed: it wins. A part that must stick or float goes INSIDE the page's wrapper, never on it.
+// (A2) AS THE CHAIR RULED IT (2026-12-09, on PAGE CHECK GROUND's report): "an authored position on main's direct child
+// never loses to the wash in silence IN ANY STATE THE PAGE CAN REACH." Reading only what matches the child at rest after
+// load let a rule wait for a class put on at the first scroll (P4, `.sg.pc-later { position: sticky }`) and lose unseen.
+// So a rule is read by reachingSelectors (below) whatever further class, attribute or state its subject or its
+// ancestors ask for, and from EVERY stylesheet under src/ (a chunk not yet loaded is a state the page can reach), as well
+// as every sheet the page has loaded; the wash's own sheet and its generated outlines (src/styles/wash/) apart.
+/**
+ * (A2) A rule's selector read in ANY STATE THE PAGE CAN REACH, against one element (runs in the page, passed by its
+ * source). For each selector of the list: its SUBJECT (the last compound) must name the element by its own class, id
+ * or element (a simple selector the element satisfies now); every further class, attribute and state the subject asks
+ * for is dropped (a class put on later, `:hover`, `[data-x]`, `:not(...)`), and each compound before it keeps only its
+ * element and id (a class or a state an ancestor may take later). The element matches the relaxed selector: the rule
+ * can reach it. A selector whose subject is a pseudo-element positions that, not the element: skipped.
+ * Returns each selector that reaches the element, with its relaxed form.
+ */
+function reachingSelectors(el, selectorText) {
+  const splitTop = (s) => {
+    const out = []; let d = 0; let q = null; let cur = '';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === '\\') { cur += ch + (s[i + 1] || ''); i++; continue; }
+      if (q) { cur += ch; if (ch === q) q = null; continue; }
+      if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
+      if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--;
+      if (d === 0 && ch === ',') { out.push(cur); cur = ''; continue; }
+      cur += ch;
+    }
+    out.push(cur); return out;
+  };
+  const compounds = (s) => {
+    const parts = []; let comb = ' '; let cur = ''; let d = 0;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === '\\') { cur += ch + (s[i + 1] || ''); i++; continue; }
+      if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--;
+      if (d === 0 && ' \n\t>+~'.includes(ch)) {
+        if (cur) { parts.push({ comb, c: cur }); cur = ''; comb = ' '; }
+        if ('>+~'.includes(ch)) comb = ch;
+        continue;
+      }
+      cur += ch;
+    }
+    if (cur) parts.push({ comb, c: cur });
+    return parts;
+  };
+  const simples = (c) => {
+    const out = []; let i = 0;
+    while (i < c.length) {
+      let j = i + 1;
+      if (c[i] === '[') { let d = 1; while (j < c.length && d) { if (c[j] === '[') d++; else if (c[j] === ']') d--; j++; } }
+      else {
+        if (c[i] === ':' && c[j] === ':') j++;
+        while (j < c.length && !'.#[:'.includes(c[j])) {
+          if (c[j] === '\\') { j += 2; continue; }
+          if (c[j] === '(') { let d = 1; j++; while (j < c.length && d) { if (c[j] === '(') d++; else if (c[j] === ')') d--; j++; } continue; }
+          j++;
+        }
+      }
+      out.push(c.slice(i, j)); i = j;
+    }
+    return out;
+  };
+  const isType = (s) => /^[a-z][\w-]*$/i.test(s);
+  const pseudoElement = (s) => /^::/.test(s) || /^:(before|after|first-line|first-letter)$/i.test(s);
+  const found = [];
+  for (const raw of splitTop(selectorText)) {
+    const sel = raw.trim();
+    const parts = compounds(sel);
+    if (!parts.length) continue;
+    const subject = simples(parts[parts.length - 1].c);
+    if (subject.some(pseudoElement)) continue;
+    const own = subject.filter((s) => isType(s) || /^[.#]/.test(s)).filter((s) => { try { return el.matches(s); } catch { return false; } });
+    if (!own.length) continue;
+    own.sort((x, y) => Number(isType(y)) - Number(isType(x)));
+    let relaxed = '';
+    parts.slice(0, -1).forEach(({ comb, c }, k) => {
+      const kept = simples(c).filter((s) => isType(s) || s === '*' || s.startsWith('#'));
+      relaxed += (k === 0 ? '' : comb === ' ' ? ' ' : ` ${comb} `) + (kept.join('') || '*');
+    });
+    const last = parts[parts.length - 1].comb;
+    relaxed += (relaxed ? (last === ' ' ? ' ' : ` ${last} `) : '') + own.join('');
+    let hit = false; try { hit = el.matches(relaxed); } catch { hit = false; }
+    if (hit) found.push(`${sel}  (read as: ${relaxed})`);
+  }
+  return found;
+}
+
+/** Every stylesheet under src/ but the wash's own and its outlines, as text, by path. */
+function srcSheets() {
+  const out = [];
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const u = new URL(e.name + (e.isDirectory() ? '/' : ''), dir);
+      if (e.isDirectory()) walk(u);
+      else if (e.name.endsWith('.css')) out.push(u);
+    }
+  };
+  walk(new URL('../src/', import.meta.url));
+  return out.map((u) => ({ file: u.pathname.slice(u.pathname.lastIndexOf('/src/') + 1), text: readFileSync(u, 'utf8') }))
+    .filter(({ file }) => !/^src\/styles\/(siteWash\.css$|wash\/)/.test(file));
+}
+
 function washedRoutes() {
   const cfg = readFileSync(new URL('../src/config/pageBackgrounds.js', import.meta.url), 'utf8');
   const block = cfg.slice(cfg.indexOf('export const VIEW_GROUNDS'));
@@ -766,11 +942,14 @@ test('on a washed page no direct child of main is given a position by a styleshe
   const views = washedRoutes();
   const reachable = views.filter((v) => !v.byPage && v.path);
   expect(reachable.length, 'presence control: VIEW_GROUNDS lists washed pages with an address').toBeGreaterThan(0);
+  const files = srcSheets();
+  expect(files.length, 'presence control: the stylesheets under src/ are found').toBeGreaterThan(5);
   for (const { view, path } of reachable) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     await settleChrome(page, { pinned: false });
     expect(await page.locator('.page-wash main#main-content').count(), `presence control: ${path} stands on the wash`).toBe(1);
-    const read = await page.evaluate(() => {
+    const read = await page.evaluate(({ reachSrc, files }) => {
+      const reaching = new Function(`return (${reachSrc})`)();
       const main = document.querySelector('main#main-content');
       const isWash = (s) => /siteWash/.test((s.href || '') + ' ' + (s.ownerNode?.getAttribute?.('data-vite-dev-id') || ''));
       const rules = [];
@@ -786,22 +965,38 @@ test('on a washed page no direct child of main is given a position by a styleshe
         sheets++; if (isWash(s)) { washSheets++; continue; }
         walk(list, s);
       }
+      const loadedRules = rules.length;
+      let srcRules = 0;
+      for (const { file, text } of files) {
+        const s = new CSSStyleSheet();
+        try { s.replaceSync(text); } catch { continue; }
+        const before = rules.length;
+        walk(s.cssRules, { href: file });
+        srcRules += rules.length - before;
+      }
       const found = [];
+      const selfCheck = [];
       const children = [...main.children];
       for (const el of children) {
         const label = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].join('.') : '');
         for (const { r, sheet } of rules) {
           const pos = r.style.getPropertyValue('position');
           if (!pos || pos === 'relative' || pos === 'static') continue;
-          let hit = false; try { hit = el.matches(r.selectorText); } catch { /* a pseudo-element selector matches no element */ }
-          if (hit) found.push(`${label}: ${r.selectorText} { position: ${pos} } (${sheet.href || sheet.ownerNode?.getAttribute?.('data-vite-dev-id') || 'inline <style>'})`);
+          let atRest = false; try { atRest = el.matches(r.selectorText); } catch { /* a pseudo-element selector matches no element */ }
+          const later = reaching(el, r.selectorText);
+          if (atRest || later.length) found.push(`${label}: ${atRest ? r.selectorText : later.join(' | ')} { position: ${pos} } (${sheet.href || sheet.ownerNode?.getAttribute?.('data-vite-dev-id') || 'inline <style>'})`);
         }
+        // the reader can see a rule that waits: the child's own class (or element) with a class put on later
+        const own = el.classList[0] ? '.' + CSS.escape(el.classList[0]) : el.tagName.toLowerCase();
+        selfCheck.push(reaching(el, `html.a-later-state ${own}.a-class-put-on-later:hover`).length);
       }
-      return { sheets, washSheets, rules: rules.length, children: children.length, found };
-    });
+      return { sheets, washSheets, rules: loadedRules, srcFiles: files.length, srcRules, children: children.length, selfCheck, found };
+    }, { reachSrc: reachingSelectors.toString(), files });
     expect(read.washSheets, `presence control: ${path} carries the wash's sheet`).toBeGreaterThan(0);
     expect(read.rules, `presence control: ${path}'s other stylesheets are read`).toBeGreaterThan(50);
     expect(read.children, `presence control: ${path}'s main has a child`).toBeGreaterThan(0);
+    expect(read.srcRules, `presence control: ${path}: the stylesheets under src/ are read (${read.srcFiles} files)`).toBeGreaterThan(50);
+    expect(read.selfCheck, `presence control: ${path}: a rule waiting on a later class and state is seen on each child`).toEqual(read.selfCheck.map(() => 1));
     expect(read.found, `${path} (${view}): an authored position on a direct child of main would lose to the wash`).toEqual([]);
   }
 });

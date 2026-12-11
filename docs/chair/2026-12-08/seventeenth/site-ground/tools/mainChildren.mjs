@@ -15,8 +15,18 @@
 // at its path in ROUTES (src/lib/routes.js); a view listed by its pages (`pages: {...}`) is NAMED in the table as not
 // taken (its pages need a state to reach: open each by hand). At 1440 x 900 and 390 x 844.
 //
-// (b) NO z-index WAKES UP: each direct child of <main>, base beside tip: computed `position` and `z-index`. A child
-//     whose z-index at the tip is not `auto` is NAMED: run paintOrder.mjs on that page (the command is printed).
+// (b) NO STACKING CONTEXT ON <main> OR ITS DIRECT CHILD, BY ANY TRIGGER (GROUND GUARDS 1, A3, the chair's ruling of
+//     2026-12-09 on PAGE CHECK GROUND's report): each direct child of <main>, base beside tip: computed `position` and
+//     `z-index`. At the tip, <main> and each direct child (one whose own inline style positions it, a layer mounted on
+//     <main>, apart) is NAMED when its computed style makes it a stacking context by any trigger this tool knows:
+//     position fixed or sticky; a z-index on a positioned box or a flex or grid item; opacity under 1; transform,
+//     translate, rotate, scale, filter, backdrop-filter, perspective, clip-path, mask-image, mask-border-source,
+//     offset-path other than none; mix-blend-mode other than normal; isolation isolate; contain with layout, paint,
+//     strict or content; container-type other than normal; content-visibility other than visible; will-change naming
+//     a property that makes one; view-transition-name; -webkit-box-reflect. AND, for a trigger it does not know, BY
+//     PAINT: a stand-in (fixed, inset 0, z 1000) mounted inside each direct child must be painted at the header's
+//     centre (and at the footer's Terms, when in view) as one mounted on <main> is; a child where it is not is NAMED.
+//     Run paintOrder.mjs on a NAMED page (the command is printed).
 // (c) NO BOX MOVES BECAUSE ITS CONTAINING BLOCK DID: at the base, every element under <main> whose offsetParent is
 //     <main>: its box (page coordinates) base beside tip, equal (within 0.5 px) or NAMED. At rest, then once for each
 //     control inside <main> that opens something (`[aria-haspopup]`, `[aria-expanded]`, `summary`, `[data-help]`),
@@ -54,7 +64,7 @@ function buildBase() {
     symlinkSync(join(TIP, 'node_modules'), join(tree, 'node_modules'));
     for (const c of String(a.revert) === 'none' ? [] : String(a.revert).split(',')) {
       const patch = git(TIP, 'show', c, '--', 'src/styles/siteWash.css') + '\n';
-      const r = spawnSync('git', ['apply', '-R'], { cwd: tree, input: patch, encoding: 'utf8' });
+      const r = spawnSync('git', ['apply', '-R', '-C1'], { cwd: tree, input: patch, encoding: 'utf8' });   // -C1: since 23d9bf3f3 the hunk's outer context moved (GROUND GUARDS 1)
       if (r.status !== 0) throw new Error(`the reverse of ${c}'s siteWash.css hunk does not apply on ${commit}: ${r.stderr}`);
       reverted.push(c);
     }
@@ -98,7 +108,43 @@ const READ = `() => {
   const boxes = {};
   for (const el of main.querySelectorAll('*')) boxes[pathOf(el)] = { label: label(el), box: r(el), op: el.offsetParent === main };
   const controls = [...main.querySelectorAll('[aria-haspopup],[aria-expanded],summary,[data-help]')].length;
-  return { main: r(main), children, boxes, controls };
+  const ctxOf = (el) => {
+    const cs = getComputedStyle(el); const pd = el.parentElement ? getComputedStyle(el.parentElement).display : '';
+    const t = []; const v = (k) => cs.getPropertyValue(k);
+    if (cs.position === 'fixed' || cs.position === 'sticky') t.push('position ' + cs.position);
+    if (cs.zIndex !== 'auto' && (cs.position !== 'static' || /flex|grid/.test(pd))) t.push('z-index ' + cs.zIndex);
+    if (parseFloat(cs.opacity) < 1) t.push('opacity ' + cs.opacity);
+    for (const k of ['transform', 'translate', 'rotate', 'scale', 'filter', 'backdrop-filter', 'perspective', 'clip-path', 'mask-image', 'mask-border-source', 'offset-path', '-webkit-box-reflect', 'view-transition-name']) if (v(k) && v(k) !== 'none') t.push(k + ' ' + v(k));
+    if (v('mix-blend-mode') && v('mix-blend-mode') !== 'normal') t.push('mix-blend-mode ' + v('mix-blend-mode'));
+    if (cs.isolation === 'isolate') t.push('isolation isolate');
+    if (/layout|paint|strict|content/.test(v('contain'))) t.push('contain ' + v('contain'));
+    if (v('container-type') && v('container-type') !== 'normal') t.push('container-type ' + v('container-type'));
+    if (v('content-visibility') && v('content-visibility') !== 'visible') t.push('content-visibility ' + v('content-visibility'));
+    if (/transform|translate|rotate|scale|opacity|filter|perspective|clip-path|mask|isolation|mix-blend-mode|z-index|position|contain|offset-path|view-transition/.test(v('will-change'))) t.push('will-change ' + v('will-change'));
+    return t;
+  };
+  for (const c of children) { const el = main.children[c.i]; c.ctx = c.inline ? [] : ctxOf(el); }
+  const mainCtx = ctxOf(main);
+  // BY PAINT: a stand-in inside each child, painted as one on <main>?
+  const header = document.querySelector('header[data-sf-arrow-header]');
+  const terms = [...document.querySelectorAll('footer nav[aria-label="Footer"] a[href]')].find((x) => x.textContent.trim() === 'Terms');
+  const painted = (x, y) => { const s = document.createElement('style'); s.textContent = '*{pointer-events:auto!important}'; document.head.appendChild(s); const el = document.elementFromPoint(x, y); s.remove(); return el; };
+  const at = (host) => {
+    const el = document.createElement('div');
+    Object.assign(el.style, { position: 'fixed', inset: '0', zIndex: '1000', background: '#000' });
+    host.appendChild(el);
+    const out = [];
+    for (const part of [header, terms]) {
+      if (!part) { out.push('absent'); continue; }
+      const b = part.getBoundingClientRect(); const y = b.top + Math.min(b.height / 2, 20);
+      out.push(b.height && y >= 0 && y < innerHeight ? (painted(b.left + b.width / 2, y) === el ? 'layer' : 'under') : 'not in view');
+    }
+    el.remove();
+    return out.join('/');
+  };
+  const onMain = at(main);
+  for (const c of children) { const el = main.children[c.i]; c.paint = c.inline ? onMain : at(el); }
+  return { main: r(main), children, boxes, controls, mainCtx, onMain };
 }`;
 
 async function take(browser, base, route, width, press = -1) {
@@ -143,7 +189,14 @@ async function main() {
       const kids = b0.children.map((c, i) => `${c.label} ${c.position}/${c.z}${c.inline ? ' inline:' + c.inline : ''} -> ${t0.children[i] ? `${t0.children[i].position}/${t0.children[i].z}` : 'ABSENT'}`);
       lines.push(`(b) ${kids.join('; ')}`);
       if (t0.children.length !== b0.children.length) name(`(b) ${pg.route} ${w}: ${b0.children.length} children at the base, ${t0.children.length} at the tip`);
-      for (const c of t0.children) if (c.z !== 'auto') name(`(b) ${pg.route} ${w}: ${c.label} z-index ${c.z} at the tip: node <tools>/paintOrder.mjs --base <tip> --route ${pg.route} --width ${w}`);
+      const po = `node <tools>/paintOrder.mjs --base <tip> --route ${pg.route} --width ${w}`;
+      lines.push(`    tip: a layer at z 1000 on <main> is painted ${t0.onMain} (header/Terms); <main>'s own stacking triggers: ${t0.mainCtx.length ? t0.mainCtx.join(', ') : 'none'}`);
+      if (t0.mainCtx.length) name(`(b) ${pg.route} ${w}: <main> forms a stacking context at the tip: ${t0.mainCtx.join(', ')}: ${po}`);
+      if (!/^layer/.test(t0.onMain)) name(`(b) ${pg.route} ${w}: a layer at z 1000 on <main> is not painted over the header at the tip (${t0.onMain}): ${po}`);
+      for (const c of t0.children) {
+        if (c.ctx.length) name(`(b) ${pg.route} ${w}: ${c.label} forms a stacking context at the tip: ${c.ctx.join(', ')}: ${po}`);
+        if (c.paint !== t0.onMain) name(`(b) ${pg.route} ${w}: a layer at z 1000 inside ${c.label} is painted ${c.paint}, one on <main> ${t0.onMain} (header/Terms): ${po}`);
+      }
       const whole = b0.children.filter((c) => same(c.box, b0.main));
       if (b0.children.length === 1 && whole.length === 1) lines.push(`    <main> has one child (${whole[0].label}) whose box equals <main>'s own`);
       // (c)
