@@ -2597,3 +2597,12 @@ WORDS: none changed.
 2. `--wash-lead` and `--wash-tail` are declared by hand from the measure (as the pairs once were not): a tool could
    print them per family and check them, as paperPairs does the pairs.
 3. `tools/builtBoxes.mjs` classifies a moved row by the old `slack`; a "fits" reading would let its exit code stand alone.
+
+Step pushed: d0bfb06cc1945bb77cd3883955beae51e651e0e2 (the hook's three gates passed: typecheck:ratchet,
+typecheck:domain:strict, lint; the remote tip read by name equal). Message (2) sent.
+
+### THE PICTURES (`pictures-floor/`, one push, each looked at by this seat; README in a person's words)
+Verify 1440x900, New password 1440x900, 1440x1080 and 1440x800, First hundred 1440x1100: without the cure (4200) beside
+built (4201); New password and Verify at 390x844 as they stand on the built tree (nothing built on a phone). The widest
+side 2952 px. `tools/footPanes.mjs --route <r> --width <w> --height <h> --pane "Without the cure (base)=<4200>" --pane
+"Built=<4201>"`.
