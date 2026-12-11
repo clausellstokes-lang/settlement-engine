@@ -409,6 +409,10 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   towns, the hand-built case and all sixty births in about four minutes and forty-eight seconds, so it runs whole in
   every run; all five of the security reader's plants red it where two did. SITE-PAGE SIGNIN 16 built E-32 point 5
   (566674e951): the walker's recorded output left the tree and its red set is the base's 26 rows again.
+- THE SIGN-IN LANE'S TWO PICTURES ARE WITH THE OWNER (E-47), sent at 19:31 UTC on 2026-12-11, today beside built
+  (746002a5d3 on the sign-in lane, `signin16/pictures/`): the two live buttons that promise an account open the pop-up
+  at create account. NAMED FOR HIM, nothing built: the create-account form offers no other way in (by the pop-up's own
+  design), so a new visitor now lands one tab away from those; his to strike.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -521,9 +525,12 @@ pass by eye too.
    not made, and no switch is made without his word): the ground's foot and centring; Create's search; the look's
    merged pages; Institutions' forms and, at 18:20 UTC, eleven pictures of Institutions in the real app with what
    differs (E-39), the size of the type above all; the sign-in roads. SENT at 18:38 UTC: the twelfth picture (a voice
-   line on the rebuilt tab) and the ruling on the name printed once (E-40 point 3). OWED TO HIM NEXT: the Create
-   reader's verdict in his terms with what was ruled and the five things named and not built (E-42 point 3); the
-   read-only bar's sample when it is drawn.
+   line on the rebuilt tab) and the ruling on the name printed once (E-40 point 3). SENT at about 18:50 UTC: the
+   Create reader's verdict in his terms, with what was ruled and the five things named and not built (E-42 point 3).
+   SENT at 19:05 UTC: the engine lane's two rows on its base, beside his open question of a check at the return (E-43
+   point 3), with the chair's recommendation unchanged. SENT at 19:31 UTC: the sign-in lane's two pictures, today
+   beside built, and the consequence named in E-47 point 2. OWED TO HIM NEXT: the read-only bar's sample when it is
+   drawn (LOOK FRAME 2); Economics and Resources in the app (LOOK LEDGER PICTURES 1).
 
 ## What stays the owner's alone
 

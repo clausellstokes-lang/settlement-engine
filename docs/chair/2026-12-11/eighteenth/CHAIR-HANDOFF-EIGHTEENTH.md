@@ -2421,3 +2421,25 @@ The pick-up file beside this one is kept current; this file is the record of rul
     moves the generator, the projection, a live tab that has a twin, or the kit.
 
   - 4. THE COUNT, four, unchanged: LOOK LEDGER 2, LOOK HOUSES 3, SITE-PAGE SIGNIN 16, ENGINE-CURE 16.
+
+- **E-47 THE SIGN-IN LANE'S TWO PICTURES ARE WITH THE OWNER, TODAY BESIDE BUILT, AND ONE CONSEQUENCE IS NAMED FOR HIM
+  (written 19:31 UTC on 2026-12-11).**
+
+  - 1. SITE-PAGE SIGNIN 16 pushed its two pictures alone (its word of 19:27 UTC; the tip 746002a5d3 read by name at
+    19:30), in `docs/chair/2026-12-08/seventeenth/site-pages/signin/signin16/pictures/` on the sign-in lane, with a
+    README that says which tree each pane is of. LOOKED AT BY THE CHAIR, both, and SENT TO THE OWNER at 19:31 UTC with
+    their wave: the sign-in lane only, the tree of 6245e194b1, not in the release line, the reset mail's hand-on not
+    in that tree. WHAT THEY SHOW: "Create free account" at a desk, where a visitor without an account has used the
+    day's free generations, and "Save this town. Free account" on a phone under a fresh town; in each, today the
+    pop-up opens at "Welcome back" and built it opens at "Create your account"; no word of a button or of the pop-up
+    changed; the address stays the same.
+
+  - 2. NAMED FOR THE OWNER, AND NOTHING BUILT ON IT: the create-account form of the pop-up offers no other way in (the
+    two outside services and the mailed link stand on the sign-in form alone). That is the pop-up's own design, stated
+    in its file (`src/components/auth/AuthPanel.jsx`, read by me), and no seat of this lane changed it. The
+    consequence of E-32 point 3 is that a new visitor who presses one of these two buttons now lands one tab away from
+    those ways in, where he landed beside them. Told to him with the pictures; his to strike, and a strike takes the
+    change out of both live buttons.
+
+  - 3. THE COUNT, four, unchanged. SITE-PAGE SIGNIN 16 is at its last unit (its tables in STATE, then its close);
+    SITE-PAGE CREATE Q takes its lane when it has closed and been read idle with nothing unpushed.
