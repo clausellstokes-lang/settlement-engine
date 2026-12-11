@@ -23,6 +23,8 @@
  * THE PATTERN'S GUARD (E-34; LOOK HOUSES 3, unit 0): the module tests/ui/lookPatternGuard.js runs (a) and (c) in every state
  * of its table, on both fixture towns, the hand-built case and the whole corpus, with the order, every attribute and the
  * tracked reads beside them. Guard (b) stays as built; the security reader showed it proves nothing of the players' face.
+ * THE RUN HOLDS NO TEXT OF ITS OWN (E-48 point 10 (c); LOOK HOUSES 4, unit A): in every state the table walks, and in the
+ * wrapper's arm with the owner in edit mode, no text but spaces is a direct child of a run of names (`.lk-houses-links`).
  */
 import React from 'react';
 import { readFileSync } from 'node:fs';
@@ -566,7 +568,9 @@ describe('E-28 point 5: every name of a Backs or Services line sits in the twin\
         const lines = [...view.container.querySelectorAll('[data-testid="institution-backs"], [data-testid="institution-services"]')];
         const kids = lines.flatMap((line) => [...line.children]);
         const stray = kids.filter((k) => !k.matches('span.lk-houses-name') && !k.matches('em') && !k.matches('.lk-houses-mark') && !k.matches('.lk-houses-verb'));
-        now[`${t.seed} / ${state}`] = { names: kids.filter((k) => k.matches('span.lk-houses-name')).length, stray: stray.map((k) => `${k.tagName}${k.className ? `.${k.className}` : ''}: ${k.textContent}`) };
+        // unit A's arm here too: in edit mode the editor's verb stands in the run, and still no text is the run's own
+        const runText = strayRunTextOf(view.container).stray;
+        now[`${t.seed} / ${state}`] = { names: kids.filter((k) => k.matches('span.lk-houses-name')).length, stray: [...stray.map((k) => `${k.tagName}${k.className ? `.${k.className}` : ''}: ${k.textContent}`), ...runText] };
         cleanup();
         await act(async () => { useStore.setState({ editMode: false }); });
       }
@@ -690,10 +694,22 @@ function rollConstant(name, value) {
   if (name === 'data-testid') return /^institution(s)?-/.test(value) || value === 'card-voice';
   return false;
 }
+/**
+ * THE RUN HOLDS NO TEXT OF ITS OWN (E-48 point 10 (c); LOOK HOUSES 4, unit A): a run of names (`.lk-houses-links`) is set to
+ * no type size and gives each child its size back (E-43 point 1 (b)), so a word written straight into the run, outside any
+ * child, would be drawn at no size while every arm that reads a page's words stays green. No text that holds anything but
+ * spaces is a direct child of a run. Returns each stray text with its run's hook, and the number of runs read.
+ */
+function strayRunTextOf(c) {
+  const runs = [...c.querySelectorAll('.lk-houses-links')];
+  const stray = runs.flatMap((run) => [...run.childNodes].filter((n) => n.nodeType === 3 && !/^[ \t\n\r\f]*$/.test(n.nodeValue))
+    .map((n) => `${run.dataset.testid || 'a run'}: ${JSON.stringify(n.nodeValue)}`));
+  return { stray, runs: runs.length };
+}
 /** One page of the table, both sides, every arm: its faults. */
 async function tablePage(p) {
   const audience = p.props.publicDossier || p.props.playerView ? 'player' : 'owner';
-  const out = {}; let carried = null; let attrFaults = []; let attrN = 0;
+  const out = {}; let carried = null; let attrFaults = []; let attrN = 0; let runText = { stray: [], runs: 0 };
   for (const [side, El] of [['live', InstitutionsTab], ['roll', InstitutionsRoll]]) {
     const tr = trackReads(p.record);
     const view = await mount(<El settlement={tr.record} {...p.props} />, tr.record, p.voices);
@@ -706,6 +722,7 @@ async function tablePage(p) {
     const orders = side === 'live' ? liveOrdersOf(c) : rollOrdersOf(c);
     if (side === 'live') carried = carriedBy(c);
     else if (p.players) { attrFaults = attributeFaults(carried, c, rollConstant); attrN = attributesOf(c).length; }
+    if (side === 'roll') runText = strayRunTextOf(c);
     out[side] = { visible, all: chars(c, false), firstFigures, allFigures: figuresOf(c, false), cards, breaks, digits, orders, fields: tr.fields };
     cleanup();
   }
@@ -724,7 +741,8 @@ async function tablePage(p) {
   for (const list of new Set([...Object.keys(out.live.orders), ...Object.keys(out.roll.orders)])) faults.push(...rowOrderFaults(list, out.live.orders[list] || [], out.roll.orders[list] || []));
   faults.push(...attrFaults.map((f) => `attribute: ${f}`));
   faults.push(...readFaults(out.live.fields, out.roll.fields));
-  return { faults, houses: out.roll.cards.length, lists: Object.keys(out.live.orders).length, attributes: attrN };
+  faults.push(...runText.stray.map((s) => `a run's own text: ${s}`));
+  return { faults, houses: out.roll.cards.length, lists: Object.keys(out.live.orders).length, attributes: attrN, runs: runText.runs };
 }
 /** Every page of the table for one town, each distinct input once: { 'state / face': result }. */
 async function tableOf(T) {
@@ -760,6 +778,8 @@ describe('THE PATTERN\'S GUARD on the two fixture towns and the hand-built case:
     expect(now['look-city']['the owner\'s page / the owner\'s own dossier'].houses).toBe(73);
     expect(now['look-city']['the owner\'s page / the owner\'s own dossier'].lists).toBeGreaterThan(100);
     expect(now['look-city']['players at rest, stamped / link'].attributes).toBeGreaterThan(100);
+    // NON-VACUITY of unit A's arm: the city's owner page holds its runs of names, each read for text of its own
+    expect(now['look-city']['the owner\'s page / the owner\'s own dossier'].runs).toBeGreaterThan(100);
     expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
   });
 });

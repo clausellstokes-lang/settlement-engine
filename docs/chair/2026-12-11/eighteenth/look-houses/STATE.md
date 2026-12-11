@@ -1,3 +1,26 @@
+# LOOK HOUSES 4 (the eighteenth chair; `git rev-parse HEAD` at seating: cc62572c315c0fc03decedce894377a47e7af65b, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 20:05 UTC, 2026-12-11; the record at f045cb3f41)
+
+The units, in the start file's order: A, the run holds no text of its own (E-48 point 10 (c)); 1, Services' twin from the
+draft, its guard born on the module; 2, the minting with names resolved.
+`signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL. THE KIT'S "?" NOT YET CURED (no commit named on the record).
+
+## UNIT A, THE RUN HOLDS NO TEXT OF ITS OWN (E-48 point 10 (c))
+ONE COMMIT, the guard alone (`tests/ui/institutionsRollProves.test.jsx`); no source of the twin changed. THE ARM: no text
+that holds anything but spaces (space, tab, line ends, form feed) is a direct child of a run of names (`.lk-houses-links`),
+read on the roll's side of EVERY PAGE OF THE PATTERN'S TABLE (every state of the module, both fixture towns, the hand-built
+case and the sixty births, every fold open) and in the wrapper's arm (E-28 point 5), the one arm that mounts the owner in
+edit mode, where the editor's verb stands in the run. NON-VACUITY: the city's owner page holds more than 100 runs.
+GREEN AT ITS COMMIT: the arm found no fault in the twin (no STOP owed).
+THE PLANTS, each in the twin's file, the file restored and its sha256 read equal after each (c66cabeb0ed4cad2):
+| Plant | Result |
+|---|---|
+| A1, the start file's: a word ("and") written straight into every Services run, between two names | RED on both: the wrapper's arm (140 faults, every one this arm's: `institution-services: " and "`); the table (the words' comparison reds first and its faults fill the four shown per page) |
+| A2, a service's trailing mark ("(curtailed)") moved out of its name's wrapper straight into the run | GREEN, NAMED: no fixture town carries a stopped or short service, so the mark is never printed there; no plant of this kind can red on these towns |
+| A3, a non-breaking space straight into every Services run, between two names (text that is not a space, set aside by every arm that reads words) | RED on both, by THIS ARM ALONE: the table 80 faults, every one "a run's own text"; the wrapper's arm 140 |
+A3 is the case the ruling names: a thing in the run that every arm reading the page's words sets aside.
+GATES BY NAME (20:11 to 20:18 UTC): the guard whole with the module's self-test, 35 of 35 (the guard 23, the module 12;
+425 s); eslint on the guard clean; `signing-red-set.mjs` EQUAL (202, 202) before the commit and after it.
+
 # LOOK HOUSES 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 4e5a5edd0e2a6bde20663df61cab60eeb4e5a640, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 18:36 UTC, 2026-12-11)
 
 The units, in the start file's order: W, the wrapped row (E-38 point 2); 0, the pattern's guard under Institutions' guard
