@@ -1,0 +1,70 @@
+LOOK MERGE 1: the start file (a builder of the eighteenth chair; written 13:55 UTC on 2026-12-11)
+
+You are LOOK MERGE 1, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. Your lane is `lane/dossier-look-f2-2026-12-05` (expected tip
+a4d91908b306b933295448d9986de3f9fb479e8c; read it by name before your first commit and STOP if it is anything else).
+You are its one writer and push only it. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's
+record whole: it binds you.
+
+WHAT YOU READ FIRST, in this order. (1) The reader's account of this lane, on another branch: `git fetch --depth 1
+origin lane/dossier-look-check-2026-12-11`, then `git show
+FETCH_HEAD:docs/chair/2026-12-11/eighteenth/look-check/READ.md`: its head, Q2, Q4, Q5 and Q8 whole. (2) The chair's
+rulings on it: the record's `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`, entry E-5, points 3 to 6.
+(3) On your own lane, `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md` (its end and its resume plan) and
+`HANDOFF-LOOK.md` beside it, only where you need them.
+
+WHY THIS SITTING. The dossier's look was cut on 2026-12-05 and has never taken a join. The product has moved under its
+guards since. Nothing of the look can be switched live, or even priced, until the lane stands on the join and its one
+twin (Economics) again mirrors the live tab. That is this sitting, and nothing more.
+
+UNIT 1, THE MEASURE THAT COULD REFUTE THIS FILE. `npm ci`. Then `git merge --no-commit` of
+`lane/fourth-join-2026-12-06` at cdd43784ba505aab9a3b9dbe4c02002aa6e83abd (fetch it by name; STOP if its tip is
+anything else). EXPECTED, by READ.md's Q5: two files conflict, in three hunks, each a list to which both sides added.
+If any other file conflicts, or a hunk is not such a list: STOP with what it is, nothing committed.
+
+UNIT 2, THE MERGE, a merge commit with nothing else in it. Each of the three hunks keeps both sides whole; the
+reasons' list parses. THE PLANTS' NUMBERS ARE LEFT AS THEY ARE (E-5 point 4): you renumber nothing, and from now on
+you cite a plant by its test's title. `npm ci` again on the merged tree. Then the lane's own 17 test files BY NAME, as
+READ.md's Q4 lists them. EXPECTED: 12 files green and 5 red, 11 red tests, each for the reason in Q5's table. Write
+the red set into STATE by test title with its reason. A red test that is not in that table: STOP. THE HOOK'S THREE
+GATES run on the tip you push. If the merged tree reds one of them, the cure is a separate commit after the merge,
+pushed with it, that touches the look's own files only; no ceiling of the ratchet is raised (STOP if a cure would need
+it). MESSAGE 1: the merge's sha, and the red set against the reader's.
+
+UNIT 3, NAME THE BOX (E-5 point 3, which binds you word for word). The counter says that on four players' pages
+(Economics and Power, for a city and for a thorp) a box was added since the lane's base. ONE MEASURE: the counter's
+own counted elements on those four pages on the two trees; the element that is new; the join's commit that brought it.
+If it is the figures lane's words as that lane drew them, it stands, and you say so with the element's name. If it is
+anything else: STOP at once with what it is. You re-take no stored record in either case. MESSAGE 2: the element, in
+two lines.
+
+UNIT 4, THE LIST FOR ONE SIGNING, a file `SIGNING-LIST-AFTER-THE-JOIN.md` in the lane's folder beside STATE. Every row
+of the counter's stored record that rose or fell, and every cell of the words hold's stored record that differs, on
+the merged tree: BY NAME, OLD BESIDE NEW, grouped by cause, each cause named by the join's own commit or lane (the
+figures lane's words; a closed feature; each other cause by its name). A cell whose cause you cannot name is listed
+under UNNAMED and told to me. Beside the file, a small tool that prints today's red set in the list's own order, so
+that every later commit can show that the red set equals the list. The owner signs the list as ONE thing; until he
+does, both records stay red and no file of either is edited. MESSAGE 3: the list's sha, its counts by cause, and the
+UNNAMED cells if any.
+
+UNIT 5, ECONOMICS' TWIN MIRRORS THE LIVE TAB AGAIN. RED FIRST: guard (a) of `tests/ui/economicsLedgerProves.test.jsx`
+is red on the merged tree because the live players' page now prints the figures lane's words and the twin does not.
+THE CURE: the twin prints, on a players' page, the same words from the same one place the live tab reads them (an
+import of that file, never a copy of its strings), and whatever else guard (a) names. THE GUARANTEE: (i) guards (a) to
+(d) green on both fixture towns and on the corpus, both states, first paint and every fold; (ii) the twin computes no
+share and prints no total, as before; (iii) the twin is NOT routed: the proving law stands and no file outside the
+proving place and its tests imports it; (iv) nothing the twin's players' page prints is absent from the live players'
+page for the same town, by the guard's own comparison; (v) no live tab's file is edited. A plant for each of (i) to
+(iv), each red, the shas equal after. THEN, in its own commit, the one sample page the drift guard names is minted
+again from the twin, and STATE names it as a changed look of a players' page for the owner's pictures.
+
+NOT YOURS, whatever you find: the switch of any tab; any live tab's file; a new device; any sample page but the one
+the drift guard names; the frame; the map; a stored record of any kind (unit 4 lists, it does not re-take); the two
+reds that stood at the lane's base and the one the join's own tip carries (READ.md's Q4 and Q5 name them: say they
+stand, cure none); any finding of the common rules' point 7 kind, whose particulars go to me by message only.
+
+YOUR CONTEXT LINE: 160,000 by your own estimate. If unit 5 will not fit, close after unit 4 with a resume plan: units
+1 to 4 are worth their own sitting. CLOSE: `LOOK MERGE 1 BUILT <sha>` (units 1 to 5) or `LOOK MERGE 1 STOP <unit>`
+with STATE's resume plan. YOUR MESSAGES: the three named above, a STOP at once, the close. Before each new unit and
+before your close, read the record's newest entries for your seat's name, as the common rules' point 12 says.

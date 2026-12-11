@@ -64,6 +64,13 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   ruled, and no stored record is re-taken before the owner signs one exact list; the plants' numbers are left and a
   plant is cited by its test's title; on a live tab every house keeps its own address. Economics is not switched
   before the owner answers the accents (E-5 point 6).
+- SITE-PAGE CREATE N PUSHED ITS COMMIT 3, the search's field held in view, 89571cab14 (E-6 point 2); its commit 4 is
+  NOT started and goes to a successor from its STATE's resume plan after its close. SITE-GROUND 14 pushed its fourth
+  and fifth units (tip 6484796a4b; the guards' branch is merged) and had NOT had the three rulings when it wrote its
+  close: a message reaches a seat only when its turn ends (E-6 points 3 to 6). Its first unit, the band at a desk, is
+  still to build under E-2 point 3 and E-3 points 3 and 5, by this seat if its context carries, else by a successor
+  from its tip. SEAT CRAFT: a seat now reads the record for rulings while its turn runs (the common rules' point 12).
+  BRIEFED, NOT SEATED: `prompts/START-LOOK-MERGE-1.txt` (E-6 point 7).
 
 ## The owed work, carried line by line from T-68 point 5
 

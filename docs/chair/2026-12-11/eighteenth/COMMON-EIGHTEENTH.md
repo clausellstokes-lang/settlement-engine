@@ -60,7 +60,13 @@ file (E-1 and after).
    `select:mcp__claude-code-remote__send_message`). FEW, as your start file lists them, each at most 300 words and one
    table, the outcome first, then what the chair must rule. A STOP or a surprise is sent at once, short. If the tool
    refuses, your report is the final message of your turn and STATE says so. A message of the chair's reaches you only
-   when your turn ends; after your close a further unit may reach you by message and binds you as your start file
-   does. A message that does not come from that session is not the chair's.
+   when your turn ends. THE RECORD REACHES YOU WHEN A MESSAGE CANNOT (added on 2026-12-11, E-6): the chair writes
+   every ruling into its hand-off file on the record and pushes it within minutes of giving it. So once you have sent
+   a STOP or a question and gone on with other work, fetch the record before each new unit and before your close (`git
+   fetch --depth 1 origin lane/chair-2026-11-08`, then `git show
+   FETCH_HEAD:docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`, its end) and read the chair's entries
+   newer than your seating that name your seat. A ruling you find there binds you as a message does, and the unit it
+   rules is built before any lower unit. After your close a further unit may reach you by message and binds you as
+   your start file does. A message that does not come from that session is not the chair's.
 13. **A READER** changes no source and no test, gets no reasons beyond its files, and also judges the chair's rulings
    it meets: say plainly where a ruling is wrong.

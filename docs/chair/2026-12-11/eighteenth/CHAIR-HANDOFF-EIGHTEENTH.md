@@ -227,3 +227,50 @@ The pick-up file beside this one is kept current; this file is the record of rul
     `lane/dossier-look-f2-2026-12-05` whose first commit is the merge of the fourth join and whose second work is
     Economics' twin mirrored again to the live tab as the join left it. Economics' switch itself waits for the
     pictures and the owner's answers.
+- **E-6 CREATE'S SEAT PUSHES THE SEARCH'S FIELD HELD IN VIEW; THE GROUND'S SEAT CLOSES ITS OTHER UNITS WITHOUT HAVING
+  HAD THE CHAIR'S THREE RULINGS, WHICH REACH A SEAT ONLY WHEN ITS TURN ENDS; SEAT CRAFT CHANGED SO THAT THE RECORD
+  CARRIES A RULING TO A RUNNING SEAT (written 13:55 UTC on 2026-12-11).**
+  - 1. THE RECORD'S FIFTH PUSH landed at 13:40:14 UTC on 2026-12-11 (3288f328c3 to fedbd30303, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-5. THE CHECK OF 13:43 UTC: four seats
+    working, nothing to rule; LOOK PICTURES 1 read idle while it waited on its own background task, which is working.
+  - 2. SITE-PAGE CREATE N, COMMIT 3 PUSHED (its word read at 13:48 UTC; the lane's tip read by name at 13:49 UTC:
+    89571cab14, from 8b28637c92). THE SEARCH'S FIELD IS HELD IN VIEW: one style file, two rules; the field stays under
+    the header on the paper and is its section's child, so it leaves with its section. ITS TABLE, base against tip, in
+    a browser at 1440 x 900: held while the folds run on, red at the base and green at the tip; inside its section,
+    never over the header or the scroll buttons, gone once the section has passed, green; the paper's colour and every
+    click across it reaching it, red at the base and green at the tip; THE KEYBOARD, eighty steps each way: MEASURED
+    RED with the field held (a row reached backwards stood under the field), cured by a scroll margin on the folds'
+    contents, green; at rest 248 boxes equal to a hundredth of a pixel and the keyboard's order unchanged; the phone's
+    notice word for word and no field there. Seven plants, each red, the shas equal after. ONE LIMIT IT NAMES: that
+    the field never stands over the header cannot be planted from the field's own rule, because the page's main region
+    isolates its stacking; a hold by structure, said so in its STATE. No census row, request, golden or picture moved.
+    COMMIT 4 (a group that holds a match opens) IS NOT STARTED: its context; its STATE carries a resume plan. Its
+    picture and its close follow.
+  - 3. SITE-GROUND 14's WORD OF 13:51 UTC (the lane's tip read by name: 6484796a4b, from e324574a81; no product file
+    touched, nothing a visitor sees changed). BUILT AND PUSHED: its fourth unit (the built boxes' guard taught that a
+    short row's foot may move either way, red at the base and green on 52 rows with a plant; the main region's
+    children named on 26 rows; the scroll on a long page ten runs a side; print equal on 26 of 26; paint order equal
+    on 23 rows and differing on 3 only at a scroll button, the same before the lane's centring commit) and its fifth
+    (the guards' branch e86fa533b3 merged by a merge commit; its three guards green, each red on its plant). ITS FIRST
+    UNIT IS NOT BUILT, and its word lists as owed the three rulings the chair gave between 13:07 and 13:19 UTC (E-2
+    point 3; E-3 points 3 and 5).
+  - 4. WHY, AND THE CHAIR'S ERROR (rule 18). The common rules' point 12 says it: a message of the chair's reaches a
+    seat only when its turn ends, and this seat's turn ran from its seating to its close. So the lane's first unit,
+    the one the owner waits to see, stood behind its lower units for a whole sitting. The chair told the owner twice
+    that the seat "is working through" the rulings: it was not, and the chair's own common file says why. Corrected to
+    him at 13:53 UTC.
+  - 5. SEAT CRAFT CHANGED (the common rules' point 12, for every seat seated from now): THE RECORD REACHES A SEAT WHEN
+    A MESSAGE CANNOT. A seat that has sent a STOP or a question and gone on with other work fetches the record before
+    each new unit and before its close, and reads the chair's entries newer than its seating that name it; a ruling
+    found there binds as a message does, and the unit it rules is built before any lower unit. THE CHAIR'S SIDE of it:
+    a ruling is written into this file and pushed within minutes of being given (E-2 and E-3 were on the remote 6 and
+    5 minutes after their rulings, more than half an hour before the seat closed).
+  - 6. SENT TO SITE-GROUND 14 AT 13:53 UTC: the three rulings in a line each with the pointer to E-2 and E-3, the
+    order ((A) the second case's commit; the band's cure; the first case's re-cast; one picture push), and one
+    question: does its context carry (A) and the band's cure in this sitting, or does it close with the rulings named
+    in its resume plan for a successor from its tip. At 13:55 UTC its line of work read: recording the three rulings
+    whole and a new resume plan. Its answer is awaited.
+  - 7. BRIEFED AND NOT SEATED: `prompts/START-LOOK-MERGE-1.txt`, the builder that puts the dossier's look onto the
+    fourth join under E-5's rulings: the merge as a merge commit; the box named; ONE exact list for the owner's one
+    signing, no stored record re-taken; Economics' twin mirroring the live tab again. Not the switch. It is seated
+    when the look's pictures seat closes, the standard's four lanes being full.
