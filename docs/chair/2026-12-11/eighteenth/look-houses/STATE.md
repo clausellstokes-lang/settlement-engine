@@ -51,6 +51,32 @@ names resolved as the app resolves them". Services' note is new.
 GATES BY NAME (23:43 to 23:47 UTC): `organicSamples`, `organicHousesTowns`, `dossierMountRegistry.walker`, `organicVars`: 51
 of 51; eslint on the three files clean; the signing tool EQUAL (202, 202).
 
+## UNIT 2 (d), THE TWO PICTURES: SERVICES' CITY PAGE BESIDE THE LIVE TAB, LOOKED AT, NOT PUSHED
+HOW (scratch, nothing committed): the minted page `look-houses-services-city.html` served from a scratch root holding the
+site's `fonts`, `textures`, `backgrounds` and `brand` (the page's voices load from `/fonts/`; no request failed); BESIDE IT the
+live Services tab for the same town and state (the city's frozen owner's record, the same entity index), set by the server
+renderer into a page with the same voices and the app's global sheets (`index.css`, `organicVars.css`, `organic.css`,
+`a11y.css`). A LIMIT, NAMED: the live side is the tab's own markup and inline styles in a scratch page, not the tab inside
+the running app (the pictures seat's tools were not used). Chromium of the container, 1440 and 390 wide, the whole page.
+HEIGHTS: the bill 12,507 px at 1440 and 13,680 px at 390; the live tab 8,718 px and 9,490 px. Neither page scrolls sideways
+at 390.
+WHAT A PERSON SEES DIFFER, in a person's words:
+- The bill is about half again as long: its words are set larger in the reading face, its services are parted by thin rules
+  instead of sitting in small boxed cards.
+- A category is a large serif heading ("Employment (13)") on the bill; on the live tab it is a small tinted bar with the
+  count in brackets and an arrow at its right.
+- A FINDING, NOTHING BUILT: on the bill nothing shows that a category folds. The bill's categories are the kit's section
+  fold, whose marker is drawn only by the Economics ledger's own sheet (`organicEconomicsLedger.css`, scoped to its page);
+  the bill's sheet draws none, so a person sees a plain heading. LOOK HOUSES 4's line under FOR THE OWNER ("a fold of the
+  look whose marker the sheet draws") does not hold on the bill's page. The cure is a unit the chair may order on this
+  lane (the bill's sheet drawing the fold's marker as Economics' does); not built.
+- The criminal band: both draw it as a near-black band with the words in its dull red; on the bill its heading is the large
+  serif heading in that red, on the live tab the small bar.
+- A provider's name: on the live tab a small gold name with a dotted gold underline; on the bill a small italic name in the
+  colour of the words around it with a hairline underline.
+- The search: on the live tab a boxed field with a magnifier; on the bill a ruled line with the hint in italics.
+- The "?": on the live tab inside a tinted header box at the left; on the bill alone at the top right of the page.
+
 ## UNIT P, STEP 0: POWER MEASURED, NOTHING BUILT (sent to the chair; the chair rules each form before a line of the twin)
 THE PROBE (scratch, not pushed): the live tab mounted as the host mounts it (OutputContainer :: case 'power': the record's
 `powerStructure`, `narrativeNote` null, both props, `worldState` null off a campaign), inside the voices' audience and the
