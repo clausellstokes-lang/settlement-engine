@@ -1,5 +1,6 @@
 SITE-DEFECTS J: the start file (a builder seat of the eighteenth chair; the Surveyor's tab on a phone takes form B;
-then the lane's owed plants; written 20:10 UTC on 2026-12-11)
+then the lane's owed plants; written 20:10 UTC on 2026-12-11; AMENDED 20:57 UTC on 2026-12-11 by the chair's entry
+E-55: unit 3 added, the keyboard and "How this was simulated", built after unit 1 and before unit 2)
 
 You are SITE-DEFECTS J, a builder of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -44,6 +45,28 @@ UNIT 2, THE LANE'S OWED PLANTS (your predecessor's unit 3, not started): every t
 against its plant, its red beside it in the table; a test no plant reds is NAMED with its reason and is not hardened
 by you.
 
+UNIT 3, THE KEYBOARD AND "HOW THIS WAS SIMULATED" (the chair's entries E-54 point 4 (e) and E-55), BUILT AFTER UNIT 1
+AND BEFORE UNIT 2. THE FINDING is another seat's, from a walk, and is not yet explained: on a shared dossier as a
+visitor reads it (the Gallery's page of a town, and a players' link), pressing Tab from the page's title goes from the
+host's own controls straight to "Search this dossier"; the control "How this was simulated", which stands between them
+to the eye, is not among the stops. In the source its trigger is a real button
+(`src/components/dossier/SimulationDrawer.jsx`, mounted for a visitor by
+`src/components/dossier/PublicSimulationBand.jsx`), so the cause is not known. The browser cases' fixed data opens
+both faces with no hosted service and no account (`e2e/support/pageProof.js`; that seat's STATE on
+`lane/dossier-look-frame-2026-12-11`, read by name, says how it opened them).
+MEASURE FIRST, one table to the chair and into STATE, nothing built. On each face that draws the control (the owner's
+saved dossier, the draft, the Gallery's page, a players' link, and a campaign's page if it draws one), at 1440 and at
+390, in a browser: whether the keyboard reaches it at all; where it stands in the order of stops beside where it
+stands to the eye; what a press on it does, where the focus goes when its panel opens and where when it shuts; and the
+cause in the code of whatever differs.
+THE GUARANTEE, if the measure confirms a fault: ON EVERY FACE THAT DRAWS IT, THE KEYBOARD REACHES "HOW THIS WAS
+SIMULATED" WHERE THE EYE READS IT, AND THE FOCUS COMES BACK TO IT WHEN ITS PANEL SHUTS. Red first: a browser case on
+the two visitor's faces and on one of the owner's; then the smallest cure, in the control's own files; a plant that
+reds the arm. If the keyboard does reach it and the order is the eye's, say so with the walk's figures and build
+nothing: the other seat's walk is then corrected on the record. WHAT MUST NOT MOVE: the panel's words, its opening by
+a pointer, every other stop of the page. The dossier's new look is drawn on other branches and leaves this band as it
+is: you touch no file under `src/components/organic/`.
+
 FOR THE JOINER, said in STATE: the dossier's new look will put one docked row under the header on a phone (the chair's
 entry E-48 point 6 (e)); when that frame is switched in, the map is run again on the dossier's pages, and a meeting
 found there is the frame's to cure.
@@ -54,14 +77,14 @@ stands at your tip.
 
 STATE is the lane's own file, current at every push, in a new last section "# SITE-DEFECTS J" whose first line says
 `git rev-parse HEAD` at seating: unit 1's arm red at its base and green at its tip, its plant, the map's digest, the
-pictures' README in short; unit 2's table; FOR THE OWNER, old beside new in a person's words; FOR THE JOINER; a RESUME
-PLAN a successor can start from alone. CLOSE: `SITE-DEFECTS J BUILT <sha>` (saying which units) or `SITE-DEFECTS J
-STOP <where>`.
+pictures' README in short; unit 3's table of measures, its arm and its plant, or the walk that shows no fault; unit
+2's table; FOR THE OWNER, old beside new in a person's words; FOR THE JOINER; a RESUME PLAN a successor can start from
+alone. CLOSE: `SITE-DEFECTS J BUILT <sha>` (saying which units) or `SITE-DEFECTS J STOP <where>`.
 
 SECURITY (COMMON point 7): a pushed file says what holds and never how a withheld thing could be seen.
 
 YOUR CONTEXT LINE: 240,000 by your own estimate. End each message to the chair with one line, `context, by my
 estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: the arm's sha, red; the cure's sha with its
-plant and the map's figures; the pictures' sha at once; unit 2's table; a STOP at once; the close. Before each new
-unit and before your close, fetch the chair's record and read the chair's entries newer than your seating that name
-the site-defects lane or your seat (COMMON point 12).
+plant and the map's figures; the pictures' sha at once; unit 3's measure, then its sha; unit 2's table; a STOP at
+once; the close. Before each new unit and before your close, fetch the chair's record and read the chair's entries
+newer than your seating that name the site-defects lane or your seat (COMMON point 12).

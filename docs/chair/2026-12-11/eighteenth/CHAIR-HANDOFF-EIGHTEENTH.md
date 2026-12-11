@@ -2963,3 +2963,36 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 8. THE COUNT IS FOUR: SITE-PAGE CREATE Q, LOOK HOUSES 4, SERVER-VEIL 16, LOOK LEDGER 3. THE WAITING ORDER of E-51
     point 7 stands with one change: LOOK FRAME 3 takes the next lane that frees, before SITE-PAGE SIGNIN 17 (a look
     branch whose builder has closed). Its start file is the chair's next work.
+- **E-55 TWO START FILES: LOOK FRAME 3 WITH THE RIBBON'S DRAWING, AND THE SITE-DEFECTS SEAT'S NEW UNIT (written 20:57
+  UTC on 2026-12-11).**
+  - 1. THE RIBBON IS DRAWN. The chair drew the ribbon of E-54 point 2 as two vector paths in a box 20 px by 58 (the
+    ribbon with one gentle S and a swallow-tail foot; a short fold at its top), rendered it at its own size in a mock
+    of the sheet's margin and six times enlarged, and compared four forms: hanging with a fold, hanging from a slit,
+    hanging nearly straight, and lying from the sheet's edge. THE FIRST IS KEPT: the lying form reads as a flag and
+    not as a bookmark, and the nearly straight one does not wind. The sketch went to the owner at 20:53 UTC, said to
+    be the chair's sketch on a mock and not the product. The two paths stand in `prompts/START-LOOK-FRAME-3.txt`.
+  - 2. `prompts/START-LOOK-FRAME-3.txt`, for the frame's branch at 6c8068f50f, seating no one yet. UNIT R FIRST, the
+    sample pages amended to what is ruled, and their pictures for the owner: R1 the rail open (E-52 point 2); R2 the
+    rail shut, THE OWNER'S RIBBON, with its exact drawing, its place in the sheet's own margin, its guarantee that it
+    covers no word and no rule at any scroll, its three spoken names and where the focus stands after each press; R3
+    the phone's row; R4 the owner's bar (E-51 point 3), with the measure of what a press on each of the band's five
+    steps does today; R5 the bar as a visitor reads it (E-54 point 4). SEVEN PICTURES, the ribbon once enlarged. Then
+    unit A (the list's players' arm on the module) and unit C (the bar's part) as LOOK FRAME 2's file gives them, the
+    seal leaving the part's PENDING list. NOT IN THAT SITTING: the rail as a live part, which waits on the owner's
+    sight of unit R's pictures and on the kit's verb handed an action (LOOK LEDGER 3's unit K2). Its context line is
+    330,000 by its own estimate.
+  - 3. `prompts/START-SITE-DEFECTS-J.txt` IS AMENDED: UNIT 3 ADDED, built after unit 1 and before unit 2, the keyboard
+    and "How this was simulated" (E-54 point 4 (e)). Measure first, on every face that draws the control, at a desk
+    and on a phone: whether the keyboard reaches it, where it stands in the order of stops beside where the eye reads
+    it, where the focus goes when its panel opens and shuts, and the cause of whatever differs. THE GUARANTEE, if the
+    measure confirms a fault: on every face that draws it the keyboard reaches it where the eye reads it, and the
+    focus comes back to it when its panel shuts; red first, the smallest cure in the control's own files, a plant. If
+    the walk shows no fault nothing is built, and the finding is corrected on the record.
+  - 4. THE RECORD'S PUSH OF E-54: the remote equal to the head at 6882bc5c4f4c at 20:55 UTC.
+  - 5. THE COUNT stands at four: SITE-PAGE CREATE Q, LOOK HOUSES 4, SERVER-VEIL 16, LOOK LEDGER 3. THE WAITING ORDER:
+    LOOK FRAME 3; SITE-PAGE SIGNIN 17 and its reader; ENGINE-CURE 17 and the lane's one reader; DOORS 26; SITE-DEFECTS
+    J; LOOK LEDGER PICTURES 1. At LOOK HOUSES 4's close its successor takes its lane at once. The server veil's
+    successor is placed in this order when its seat's close message is read. WHY THE LOOK HOLDS THREE LANES OF THE
+    FOUR: its sweep is the longest chain before the release (the kit's two units, on which every twin and the frame
+    wait; five more tabs of the houses; the frame's parts; then the tab families not yet begun), and each of the other
+    lanes owes a builder and a reader at most.

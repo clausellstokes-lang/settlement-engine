@@ -68,8 +68,8 @@ pick-up file says.
 | ENGINE-CURE 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/engine-cure-2026-12-06` | b8b69232d1 | `prompts/START-ENGINE-CURE-17.txt` | `ENGINE-CURE 17 BUILT <sha>` or `ENGINE-CURE 17 STOP <where>` |
 | LOOK LEDGER 3 (builder), successor of LOOK LEDGER 2; SEATED 20:46 UTC (E-54), `session_01FE9mEvr9oh5AsiReAt2ko2` | `lane/dossier-look-f2-2026-12-05` | 24470d8295 | `prompts/START-LOOK-LEDGER-3.txt` | `LOOK LEDGER 3 BUILT <sha>` or `LOOK LEDGER 3 STOP <where>` |
 | DOORS 26 (builder), successor of the seventeenth chair's DOORS 25; BRIEFED, NOT YET SEATED | `lane/doors-cures-2026-12-08` | 32e27953b2 | `prompts/START-DOORS-26.txt` | `DOORS 26 BUILT <sha>` or `DOORS 26 STOP <where>` |
-| SITE-DEFECTS J (builder), successor of the seventeenth chair's seats on the lane; BRIEFED, NOT YET SEATED | `lane/site-defects-e-2026-12-08` | 202d9709b9 | `prompts/START-SITE-DEFECTS-J.txt` | `SITE-DEFECTS J BUILT <sha>` or `SITE-DEFECTS J STOP <where>` |
-| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; START FILE OWED (the chair's next work); THE NEXT LANE THAT FREES | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` (to be written) | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
+| SITE-DEFECTS J (builder), successor of the seventeenth chair's seats on the lane; BRIEFED, NOT YET SEATED | `lane/site-defects-e-2026-12-08` | 202d9709b9 | `prompts/START-SITE-DEFECTS-J.txt` (amended by E-55: unit 3, the keyboard and "How this was simulated") | `SITE-DEFECTS J BUILT <sha>` or `SITE-DEFECTS J STOP <where>` |
+| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; BRIEFED (E-55), NOT YET SEATED; THE NEXT LANE THAT FREES | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -497,6 +497,13 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   20:46 UTC, `session_01FE9mEvr9oh5AsiReAt2ko2`. The server veil's seat found a fifth red at its base (the lane's own
   cost arm) and cures it after its guarantee's cures, the pin not moved. THE COUNT, four: SITE-PAGE CREATE Q, LOOK
   HOUSES 4, SERVER-VEIL 16, LOOK LEDGER 3. LOOK FRAME 3 takes the next lane that frees.
+- TWO START FILES (E-55). `prompts/START-LOOK-FRAME-3.txt`: the frame's next builder, seating no one yet: UNIT R
+  first, the sample pages amended to what is ruled with THE OWNER'S RIBBON drawn exactly (two vector paths the chair
+  drew, rendered and sent to the owner as a sketch at 20:53 UTC on 2026-12-11) and seven pictures for him; then unit A
+  and unit C. `prompts/START-SITE-DEFECTS-J.txt` amended: unit 3, the keyboard and "How this was simulated", measure
+  first. THE WAITING ORDER: LOOK FRAME 3; SITE-PAGE SIGNIN 17 and its reader; ENGINE-CURE 17 and the lane's one
+  reader; DOORS 26; SITE-DEFECTS J; LOOK LEDGER PICTURES 1; at LOOK HOUSES 4's close its successor at once; the server
+  veil's successor placed when its seat's close is read.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -514,7 +521,7 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 | 10 | `lane/site-page-guide-2026-12-08` 6992d475b0 | SITE-PAGE GUIDE 8, from STATE's resume plan: tests and STATE only | not seated |
 | 11 | `lane/paper-cost-2026-12-09` 1293fb17c7 | unit 4; its change one is for the ground's seat to take | not seated |
 | 12 | `lane/server-veil-2026-12-06` 5d7fe53dc2 | a builder for the two finds of its own class, seated by pointer and by guarantee from its reader's close on `lane/server-veil-check-2026-12-09` fdc4fba0f7; then a second reader for the builders' plants; the lane does not join until both are done (the owner's to veto) | SERVER-VEIL 16 SEATED at 20:21 UTC on 2026-12-11 (E-51 point 2), by pointer and by guarantee; its first table ruled by label (E-53); A SUCCESSOR for the guarantee's new sentence, seated from its close message; then one reader for all the cures and the earlier builders' plants, which runs every arm file of the lane by name (E-54 point 7: a fifth red stood at the base in the lane's own cost arm, run by no one before) |
-| 13 | `lane/dossier-look-f2-2026-12-05` a4d91908b3 over `lane/dossier-look-2026-12-05` 38a5a6a413 | a reader; then its pictures to the owner old beside new, under his veto; then the sweep of the look onto the product, page family by page family, each shown, before the release's READER CLOSE; the foundation's join on the joiner's word | read (LOOK CHECK 1), joined to the fourth join (LOOK MERGE 1 and 2), its pictures sent; THE SWEEP RUNS IN FAMILIES on branches of their own, see the list above: the ledger (LOOK LEDGER 2, with the pattern's guard, E-41), the houses (LOOK HOUSES 3), the frame (no writer; LOOK FRAME 2 briefed, E-43); the ledger's pictures in the app briefed (E-44); SINCE THEN: LOOK FRAME 2 closed with the frame's sample pages (E-54), LOOK LEDGER 3 seated on the kit's two units (E-54), LOOK HOUSES 4 on Services' twin (E-50), LOOK FRAME 3's start file owed |
+| 13 | `lane/dossier-look-f2-2026-12-05` a4d91908b3 over `lane/dossier-look-2026-12-05` 38a5a6a413 | a reader; then its pictures to the owner old beside new, under his veto; then the sweep of the look onto the product, page family by page family, each shown, before the release's READER CLOSE; the foundation's join on the joiner's word | read (LOOK CHECK 1), joined to the fourth join (LOOK MERGE 1 and 2), its pictures sent; THE SWEEP RUNS IN FAMILIES on branches of their own, see the list above: the ledger (LOOK LEDGER 2, with the pattern's guard, E-41), the houses (LOOK HOUSES 3), the frame (no writer; LOOK FRAME 2 briefed, E-43); the ledger's pictures in the app briefed (E-44); SINCE THEN: LOOK FRAME 2 closed with the frame's sample pages (E-54), LOOK LEDGER 3 seated on the kit's two units (E-54), LOOK HOUSES 4 on Services' twin (E-50), LOOK FRAME 3 briefed (E-55) |
 | 14 | `lane/shared-controls-2026-12-08` 73caa37fc9 | BUILT; a reader; its second picture set to the owner | not seated |
 | was waiting | `lane/site-defects-e-2026-12-08` 202d9709b9 | the Surveyor's tab on a phone: form B, ruled (E-48 point 8 (b), the third) | SITE-DEFECTS J briefed (E-51 point 6 (b)), not seated |
 | waiting | `lane/site-page-create-first-2026-12-08` f6b938f884, `lane/site-page-landing-2026-12-08` ce99304408, `lane/site-page-pricing-2026-12-08` 8e7e6dc1f4, `lane/site-page-gallery-2026-12-08` ebcc1c7f68 (BUILT, the joiner's) | the ground's join | wait; what the first three still owe before their join is not read by this chair (E-1 point 8) |
@@ -640,10 +647,11 @@ pass by eye too.
    at 20:22 UTC: Available Services before and as built (SITE-PAGE CREATE Q, 4304dadc00), accepted by the chair, with
    what is lost named (E-51 point 4). SENT at 20:31 UTC: the rail's four pictures with the chair's ruling on them
    (E-52 point 2). SENT at 20:51 UTC: the read-only bar's five pictures (LOOK FRAME 2, B2) with the chair's rulings
-   (E-54 point 4). OWED TO HIM NEXT: the doors' cures old beside new in pictures at DOORS 26's close; the rail's
-   sample again in the ruled form WITH THE RIBBON (LOOK FRAME 3's first pictures); the bulk buttons' three wordings
-   old beside new when they are built (SITE-PAGE CREATE Q); Economics and Resources in the app (LOOK LEDGER PICTURES
-   1).
+   (E-54 point 4). SENT at 20:53 UTC: the chair's sketch of his ribbon, at its own size in a mock of the margin and
+   enlarged (E-55 point 1). OWED TO HIM NEXT: the doors' cures old beside new in pictures at DOORS 26's close; the
+   rail's sample again in the ruled form WITH THE RIBBON (LOOK FRAME 3's first pictures); the bulk buttons' three
+   wordings old beside new when they are built (SITE-PAGE CREATE Q); Economics and Resources in the app (LOOK LEDGER
+   PICTURES 1).
 
 ## What stays the owner's alone
 
