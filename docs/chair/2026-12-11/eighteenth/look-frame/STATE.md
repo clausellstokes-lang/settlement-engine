@@ -100,6 +100,67 @@ line takes its terrain word from a table of the two towns in the registry ("fore
 whole at this tip: the frozen record keeps no terrain field). No word is new: every word is a host's, the live row's or
 B1's. THE SIX B1 PAGES MOVED (their inlined sheet gained the host's rules); no other sample page moved. GATES: as B1's.
 
+## THE RECORD AFTER UNIT B (read 20:29 UTC, 145e7b9b1c): E-51 POINT 3 ACCEPTS THE PICK AND B1'S MEASURE AND RULES THREE THINGS
+FOR THE BAR AND THE PART, which reach this seat before its next unit: (i) the narrative and the raw simulation are a
+SELECTION of two that stays with the bar, drawn once, and the "Raw"/"Narrated" chip is not drawn; (ii) the five-step band
+(the lifecycle spine) stays with the bar, the phase chip that repeats it is not drawn, and what a press on a step does
+today is measured first (a step that acts is a verb: the rail holds it or it is named); (iii) ONE WAY BACK on the owner's
+face: the host's "Back to list" and the frame's "‹ Library" are one control. B1's pages draw "‹ Library" alone and neither
+the selection nor the band: THEY ARE NOT YET AMENDED (the resume plan's first step).
+
+## FOR THE OWNER (his veto; nothing live changes; every word a live part's or a shown page's)
+| Where | Old | New |
+|---|---|---|
+| The saved dossier, a desk | the panel "Actions" on the right, each verb a box with a hint line | the rail on the left: the list, then "Actions" and the same verbs in the same order as the kit's verbs, no hint line, the main one darker |
+| The rail's control | none | "Hide" open, "Show" shut (the chair's words) |
+| The shut rail's slip | none | "Jump to" and "Show", or the section in view and "Show" |
+| The saved dossier, a phone | the panel below the whole dossier | in the docked row: the main verb and "⋯" (named "Actions") |
+| The draft | the toolbar's verbs; "Save to Library" under the dossier | the same in the rail under "Actions" (a word the draft does not print today; its phone menu says "Draft actions") |
+| The bar, the owner's face | name, "City · 8,770 pop. River route", a chip "Insurgency"; "‹ Library" under it | the same with "INSURGENCY" as a clerk's word and "‹ Library" in the bar |
+| The bar, a visitor's face | the name a second time under the host's title | the name only where the host's title is other words; the seal kept or dropped (his choice) |
+
+## FOR THE OWNER'S SIGNING
+Nothing. No figure, record, budget or pin moved. THE KEY (E-49): granted; nothing of this sitting stores anything.
+
+## FOR THE JOINER
+`samples/look/registry.jsx` and `tests/design/organicSamples.test.js :: LOOK_IDS` take this lane's block at the same place
+as LOOK HOUSES 1's (after the F3 entries): the join keeps both blocks, the houses' first, and re-mints with the samples'
+own tool. The thirteen `look-frame-*` pages inline `look-f3.css` and `look-rail.css`: a change to either re-mints them.
+
+## GUARANTEES OF THE SITTING, each with its proof
+(i) NO LIVE FILE EDITED, NOTHING ROUTED: `git diff --stat 1703c15cca HEAD -- src tests scripts` names the pick's two test
+files, the two new sample files, the registry and the suite's ids, and nothing else. (ii) No part was built. (iii) No sample
+page but this lane's thirteen and the set's index moved (`git status` of `docs/samples` at each commit). (iv) THE SIGNING TOOL
+EQUAL, 202 and 202, at seating and after each commit; no record re-taken, no census re-recorded, no pin re-pinned. (v) No
+new arm in this sitting. (vi) THE EIGHTEEN WALKERS WERE NOT RE-RUN in this sitting (no source of `src` outside the samples
+changed): the resume plan runs them first. (vii) No device of the kit and no shared sheet edited; the registry and the
+suite's ids appended to in a block of this lane's.
+
+## CLOSE AND RESUME PLAN (written 20:30 UTC, pushed after B2)
+BUILT: the pick (af70cd1820); UNIT B whole: B1's measure, pages (a9b3a709d0) and pictures (0d506d1f1e), B2's measure, pages
+(68c39a1330) and pictures (8c7f6ee99e). NOT STARTED: unit A's arm, unit C, the search's slip. A successor starts here:
+1. `npm ci`; read this file whole and the record's entries after E-51; run `lookPatternGuard` (12), `sectionListLive` (17),
+   `organicSamples`, `organicFixtureLeak`, `organicSectionList` by name, the signing tool, and the eighteen walkers (the
+   base's five files and ten tests, no more).
+2. E-51 POINT 3 (d) ON B1'S OWNER'S BAR, a sample change before any lower unit: measure what a press on each of the five
+   steps does today (`LifecycleSpine`, `OutputContainer.jsx:870-875`); draw the band with the bar; draw the narrative and
+   raw selection on a narrated state (a seventh B1 page, the same town marked narrated) with no chip; one way back. Re-mint
+   with the samples' tool; re-take picture 1 of B1 and send its sha. The chair's answers to this seat's five questions of
+   20:22 UTC (the 390 row, the thorp's head line, the control's form, the narrative toggle, the list's mount) may be on
+   the record by then: build them into the pages first.
+3. UNIT A, the list's players' arm on the module, as the start file gives it (every state of the module's table, both
+   towns and the corpus, E-40 point 4 (ii)'s time; the reader's plants that touch a list shown red with which arm reds
+   each, a plant of its own for the order; the seventeen tests unedited but for what the arm replaces, old beside new).
+4. UNIT C, the bar's part, red first, on B2's measure (this file): handed the six fields the live row reads on a visitor's
+   face and the host's title; its PENDING list the name by the words, the seal where not handed, the chips as clerk's
+   words; E-51 point 3 (d) binds its owner's form later.
+5. The search's slip, only after unit C.
+THE SCRATCH (lost with this container): the app built by the rebuild guard's build step and the pictures seat's
+`housesApp.mjs`; the towns born whole by `generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null,
+{ seed })` after `loadGenerationLawPayloads()`, seeds `look-city` and `look-thorp`; the owner opened as `AUTH.paid` with the
+`save` seed at `/settlements/proof-save-1`, the visitors at `/gallery/dunham` and `/gallery/party-dunham` on the configured
+build.
+
 # LOOK FRAME 1 (the eighteenth chair; seated 17:32 UTC 2026-12-11; `git rev-parse HEAD` at seating: 74692b4e981a3d87a26bf3ef5f3789ca1199b1ef)
 Branch `lane/dossier-look-frame-2026-12-11`, cut from the look's lane at 74692b4e98 (LOOK LEDGER 1's close). Start file:
 `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-1.txt` on the record. CONFIRMED = run here by this seat.
