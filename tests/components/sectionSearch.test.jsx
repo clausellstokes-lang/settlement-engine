@@ -675,3 +675,57 @@ describe('SITE-PAGE CREATE R, cures (f) and (j): spaces at the ends, a run of sp
     });
   }
 });
+
+// ---- SITE-PAGE CREATE R, cures (g) and (l) (E-42 point 3 (g); the owner's word, E-48 point 4) ----
+// (g) AFTER "Clear search" THE FOCUS STANDS IN THE FIELD. (l) WITH A TEXT STANDING, ESCAPE IN THE FIELD EMPTIES IT AS
+// "Clear search" DOES, THE FOCUS STAYS IN THE FIELD AND THE KEY GOES NO FURTHER; WITH THE FIELD EMPTY, ESCAPE IS LEFT
+// ALONE. The return of cure (a) holds after Escape as after the button.
+const fieldOf = () => screen.getByRole('textbox', { name: FIELD });
+// press Escape in the field: whether the key went on past it (a listener on the document hears it, not prevented)
+function escape() {
+  let went = null;
+  const hear = (e) => { if (e.key === 'Escape') went = !e.defaultPrevented; };
+  document.addEventListener('keydown', hear);
+  act(() => { fireEvent.keyDown(fieldOf(), { key: 'Escape', code: 'Escape' }); });
+  document.removeEventListener('keydown', hear);
+  return went === true;
+}
+describe('SITE-PAGE CREATE R, cures (g) and (l): the focus after a clear; Escape clears the field', () => {
+  test('(g) "Clear search" pressed: the field empty, the focus in it', () => {
+    drawSection();
+    typeText('guild');
+    const clear = screen.getByRole('button', { name: 'Clear search' });
+    act(() => { clear.focus(); });
+    click(clear);
+    expect(fieldOf().value).toBe('');
+    expect(document.activeElement).toBe(fieldOf());
+  });
+  test('(l) Escape with a text: the field empty, the focus in it, the key gone no further; with none: left alone', () => {
+    const c = drawSection();
+    act(() => { fieldOf().focus(); });
+    typeText('guild');
+    expect(isOpen(c, 'institutions')).toBe(true);
+    expect(escape()).toBe(false);                                  // the key went no further
+    expect(fieldOf().value).toBe('');
+    expect(document.activeElement).toBe(fieldOf());
+    expect(FOLDS.map((id) => isOpen(c, id))).toEqual([false, false, false]);
+    expect(screen.queryByRole('button', { name: 'Clear search' })).toBeNull();
+    expect(escape()).toBe(true);                                   // the field empty: Escape is left alone
+    expect(document.activeElement).toBe(fieldOf());
+  });
+  for (const id of FOLDS) {
+    test(`(l) ${LABEL[id]}: the return of cure (a) holds after Escape as after the button`, () => {
+      const c = drawSection();
+      chooseInside(c, id);
+      const left = insideOf(c, id);
+      typeText('zzqx');
+      expect(isOpen(c, id)).toBe(false);
+      escape();
+      expect(insideOf(c, id)).toEqual(left);
+      typeText('guild');
+      click(headOf(c, id));
+      escape();
+      expect(insideOf(c, id)).toEqual(left);
+    });
+  }
+});

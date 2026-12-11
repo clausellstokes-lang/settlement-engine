@@ -16,25 +16,32 @@
  * @enforced-by tests/components/sectionSearch.test.jsx
  */
 import {X} from 'lucide-react';
+import { useRef } from 'react';
 import Button from './primitives/Button.jsx';
 import { crChipStyle } from './generate/crChip.js';
 import IconButton from './primitives/IconButton.jsx';
 
 // The strip's search box as its own part (SITE-PAGE CREATE L, commit 2a): today's markup moved unchanged, so the one
 // search of Create's "Institutions, services and trade" section can stand on the section's line with the same field.
-// The strip draws it only when its caller gives `setSearch`.
+// The strip draws it only when its caller gives `setSearch`. SITE-PAGE CREATE R, cures (g) and (l) (the owner's word,
+// E-48 point 4): after "Clear search" the focus stands in the field; with a text standing, Escape in the field empties it
+// the same way, the focus staying, and the key goes no further; with the field empty Escape is left alone.
 export function StripSearch({ search, setSearch, placeholder = 'Search…' }) {
+  const field = useRef(null);
+  const clear = () => { setSearch(''); field.current?.focus(); };
   return (
     <div className="cr-strip-search">
       <input
+        ref={field}
         value={search}
         onChange={e => setSearch(e.target.value)}
+        onKeyDown={e => { if (e.key === 'Escape' && search) { e.preventDefault(); e.stopPropagation(); clear(); } }}
         placeholder={placeholder}
         aria-label={placeholder}
       />
       {search && (
         <span className="cr-strip-clear">
-          <IconButton Icon={X} glyph="×" label="Clear search" tone="ghost" size="sm" onClick={() => setSearch('')} />
+          <IconButton Icon={X} glyph="×" label="Clear search" tone="ghost" size="sm" onClick={clear} />
         </span>
       )}
     </div>

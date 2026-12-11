@@ -2596,3 +2596,26 @@ scrolling underneath shows any more between the field's edge and its gold ring, 
 hair of passing text showed in both places). The half-cut line under the ring, already told to him, stands.
 RESUME PLAN, CURRENT: built (k), its words' case, (f) and (j), the held field's edges. NEXT: its picture pushed alone,
 then (g) with (l), (m), (b), (d), (e), (h), and (i) at the close.
+
+### CURES (g) AND (l), THE FOCUS AFTER A CLEAR AND ESCAPE (E-42 point 3 (g); the owner's word, E-48 point 4): BUILT (this commit)
+GUARANTEE: AFTER "Clear search" THE FOCUS STANDS IN THE FIELD. WITH A TEXT STANDING, ESCAPE IN THE FIELD EMPTIES IT AS
+"Clear search" DOES, THE FOCUS STAYS IN THE FIELD AND THE KEY GOES NO FURTHER; WITH THE FIELD EMPTY, ESCAPE IS LEFT ALONE.
+THE RETURN OF CURE (a) HOLDS AFTER ESCAPE AS AFTER THE BUTTON.
+THE MEANS: `StripSearch` (ControlsStrip.jsx) keeps a ref to its field; "Clear search" and Escape share one clear that
+empties the text and puts the focus back in the field; Escape is taken (its default prevented, not passed on) only while
+a text stands. No word, no stored key.
+THE ARM, `sectionSearch.test.jsx` "SITE-PAGE CREATE R, cures (g) and (l)", five tests: the button pressed with the focus
+on it, the field empty and focused; Escape with "guild" standing, the field empty and focused, every fold back as at
+rest, no listener past the field hearing it; Escape again on the empty field, heard past it; and for each fold, cure
+(a)'s return after Escape (a text with no match; a fold shut by hand while a text stands). RED AT 9b6535b58 (the base of
+this commit, the arm written first): 5 failed. GREEN at this commit: 5 of 5; the file 50 passed, 2 skipped.
+PLANTS, each red, the file restored with its sha256 shown equal (ControlsStrip.jsx f7e7115f66a0d48f): G1 the clear
+without the focus (1 failed); L1 no Escape (4 failed); L2 Escape clearing but passed on (1 failed); L3 Escape taken on an
+empty field (1 failed).
+FOR THE OWNER (g) and (l), his to strike: 1. After "Clear search" (the ×) the cursor stays in the search field, ready
+for the next word (old: it left the field). 2. Escape in the search field clears it, as the × does, and the cursor
+stays; with the field already empty Escape does what it did (old: Escape did nothing to the field).
+WALKS: `CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2 passed, exit 0 (23:36 to 23:38 UTC);
+on `createAdvancedCensus.test.jsx`: 4 passed (4), exit 0 (to 23:46 UTC), the expectation unedited: NO REQUEST MOVED.
+GATES: (k)'s list, 65 green; `proseNumerics` red, identical line for line to the base's. eslint clean. Browser cases
+held 4 of 4, echo 2 of 2.
