@@ -9,6 +9,11 @@
  * square at 14 px, the buttons the page's square chips (crChip.js; a filter's chosen chip dark and heavier, told by
  * the aria-pressed it carried), the counts, the "All sizes" word and the legend at 14 px in ink, the bar between the
  * two button groups gone. Every word, name, state and act as before.
+ *
+ * SITE-PAGE CREATE R, cure (k) (the owner's word of 2026-12-11, E-48 point 3): while the caller's list is narrowed (a
+ * text, a filter other than "All", or both) the three bulk buttons act on the rows it shows and read "Force shown",
+ * "Reset shown" and "Exclude shown"; at rest they act on the whole list and read as before.
+ * @enforced-by tests/components/sectionSearch.test.jsx
  */
 import {X} from 'lucide-react';
 import Button from './primitives/Button.jsx';
@@ -39,8 +44,9 @@ export function StripSearch({ search, setSearch, placeholder = 'Search…' }) {
 export default function ControlsStrip({
   // Search
   search, setSearch, placeholder = 'Search…',
-  // Action buttons
-  onForceAll, onReset, onExcludeAll,
+  // Action buttons; `narrowed` (SITE-PAGE CREATE R, cure (k)): the caller's list is narrowed by a text or a filter, so the
+  // three act on the rows it shows and say so
+  onForceAll, onReset, onExcludeAll, narrowed = false,
   onExpandAll, onCollapseAll,
   // Counts for stats row
   forcedCount = 0, excludedCount = 0,
@@ -63,9 +69,9 @@ export default function ControlsStrip({
       {/* Search + action buttons */}
       <div className="cr-strip-row">
         {setSearch && <StripSearch search={search} setSearch={setSearch} placeholder={placeholder} />}
-        <Button onClick={onForceAll} variant="secondary" style={crChipStyle(false)}>Force All</Button>
-        <Button onClick={onReset} variant="secondary" style={crChipStyle(false)}>Reset</Button>
-        <Button onClick={onExcludeAll} variant="secondary" style={crChipStyle(false)}>Exclude All</Button>
+        <Button onClick={onForceAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Force shown' : 'Force All'}</Button>
+        <Button onClick={onReset} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Reset shown' : 'Reset'}</Button>
+        <Button onClick={onExcludeAll} variant="secondary" style={crChipStyle(false)}>{narrowed ? 'Exclude shown' : 'Exclude All'}</Button>
         {onExpandAll  && <Button onClick={onExpandAll}  variant="secondary" style={crChipStyle(false)}>Expand All</Button>}
         {onCollapseAll && <Button onClick={onCollapseAll} variant="secondary" style={crChipStyle(false)}>Collapse All</Button>}
       </div>

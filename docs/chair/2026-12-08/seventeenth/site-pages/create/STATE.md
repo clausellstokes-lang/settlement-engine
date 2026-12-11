@@ -2421,3 +2421,93 @@ and (i) are the RESUME PLAN's.
 
 SITE-PAGE CREATE Q BUILT <this commit> (unit 1 and cures (a) and (c); (k), (f), (j), (b), (d), (e), (g), (l), (m), (h),
 (i) not started)
+
+## SITE-PAGE CREATE R (the owner's search: his four cures first, then the rest in the start file's order; 2026-12-11 from 22:01 UTC)
+Seated on `git rev-parse HEAD` = 2582b1deee82e633611f184d295b2db74a748972 (the expected tip, read by name; a fast-forward
+from 8b28637c9 with nothing unpushed; `npm ci`). The start file is `prompts/START-SITE-PAGE-CREATE-R.txt` on the chair's
+record at 0c2c688cdb ("written 21:04 UTC on 2026-12-11"), which binds Q's start file word for word with its own changes:
+the owner's four first, (k), (f) with (j), (g) with (l), (m); then (b), (d), (e), (h), and (i) at the close.
+
+### CURE (k) MEASURED (read in the code before the build; the predecessor's measure, E-49 point 4 and E-51 point 4, confirmed)
+Today each panel hands its three buttons the whole list: Institutions `bulkSetInstitutions(catalogGetter, tier, mode)`
+(the tier's whole catalog; a required house skipped by the action); Services `bulkSetServices('force' | 'exclude',
+bulkKeys)` (every service key of the tier's map) and `bulkSetServices('reset')` (the bag emptied); Trade
+`bulkSetGoods(mode, bulkTierData)` (every good, grouped by tier) and `bulkSetGoods('reset')` (the bag emptied). Two arms
+press them under a text: "commit 2b, point (2)" (bag sizes under each pin text, against the pin's whole-list figures)
+and the walk "commit 2b, point (6)" (acts under "guild" matched to the census by name). Under (k) both must change, as
+the resume plan said; the census itself draws the form at rest and is not moved.
+
+### CURE (k), THE THREE BULK BUTTONS ACT ON WHAT THE PANEL SHOWS (the owner's word, E-48 point 3): BUILT (this commit)
+GUARANTEE: WHERE A PANEL'S LIST IS NARROWED, BY THE TEXT, BY A FILTER OTHER THAN "ALL", OR BY BOTH, "FORCE ALL", "RESET"
+AND "EXCLUDE ALL" ACT ON THE ROWS THE PANEL THEN SHOWS AND ON NO OTHER ROW (A ROW IN A SHUT GROUP COUNTING AS SHOWN), AND
+READ "FORCE SHOWN", "RESET SHOWN" AND "EXCLUDE SHOWN"; AT REST (NO TEXT, THE FILTER AT "ALL") THEY ACT ON THE WHOLE LIST
+AND SEND WHAT THEY SENT, IN TODAY'S WORDS.
+THE MEANS (no new store action, no stored shape, no new state: `narrowed` is read from the text and the held filter):
+`ControlsStrip` takes `narrowed` and prints the three words by it. Institutions hands `() => filteredCatalog` (the grid's
+own filter of text and pill, magic-filtered as drawn) in place of the tier's catalog getter; Services hands the service
+keys of the houses `servicesShown` gives, and a narrowed Reset is `setServiceToggles(<the bag less those services' keys,
+under the house's key and each catalog name it reads>)`; Trade hands `goodsShown`'s goods grouped by tier as
+`bulkTierData` groups them, and a narrowed Reset is `setGoodsToggles(<the bag less their keys>)`. At rest each panel's
+three calls are today's, unchanged. InstitutionalGrid's line 249 stands where it was (proseNumerics' identity).
+THE ARM, `sectionSearch.test.jsx` "SITE-PAGE CREATE R, cure (k)", four tests a fold (12): at rest, today's three words
+and the pin's whole-list figures; under "guild", under a filter alone ("Forced", then "Excluded"), and under both: the
+three words read "... shown", and each press, made from rows whose state differs from the press's (the list excluded
+first), changes exactly the rows the fold shows, every group opened (Institutions: less the required houses, which no
+bulk button changes), every other row left as it was. RED AT 2582b1dee (the arm in a scratch worktree of it): 10
+failed, the nine narrowed tests and point (2); the three at-rest tests green there. GREEN at this commit: 12 of 12; the
+file 35 passed, 2 skipped (the walks).
+PLANTS, each red, each file restored with its sha256 shown equal: K1 Institutions' buttons handed the tier's whole
+catalog under a narrowed list (3 failed; InstitutionalGrid.jsx 723e60937ff9d76d); K2 Services' "Force shown" handed every
+key (3 failed; ServicesTogglePanel.jsx 99d502646a372acf); K3 Trade's "Force shown" handed every good (3 failed;
+TradeDynamicsPanel.jsx ed9df4609a9fa439).
+THE TWO ARMS THAT PRESS THE BUTTONS UNDER A TEXT, EDITED (the reader's table below, old beside new): "commit 2b, point
+(2)" presses the buttons by the words the strip then carries, puts the filter back at "All" before its Reset, and for a
+text expects the rows shown, read from the pin's own figures (Institutions: its Forced pill's rows after a force;
+Services: the services of the houses shown; Trade: the goods shown), and for no text the pin's whole-list figures; its
+rows and Forced pill's rows are the pin's as before; the pin file is not re-taken. The walk "commit 2b, point (6)" takes
+the nine "... shown" presses under "guild" (three a fold) apart from the census's acts: each forges nothing and requests
+a part of what the census's whole-list press of one fold requests, every key with the census's value, and for a force or
+an exclusion fewer keys than the whole list; every other act is matched to the census as before.
+WALKS (each end read through a file): `CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2
+passed, exit 0 (22:17:42 to 22:19:46 UTC); on `createAdvancedCensus.test.jsx`: 4 passed (4), exit 0 (to 22:26:34 UTC),
+the expectation unedited: NO REQUEST MOVED AT REST, free or paid, and with the text every act but the nine narrowed
+presses requests what the census's does.
+THE WORDS' CENSUS. The census of the form (`createAdvancedCensus.expected.json`, taken by its own tool `takeAdvanced`)
+draws the form at rest, where the three buttons read as before: none of its rows moves and nothing was re-recorded (both
+tiers green with the expectation unedited, folded, opened and the requests). The three new wordings are drawn only under
+a narrowed list, which no census row draws; they are held by the arm above and listed for the owner below.
+GATES by name (each through gate-tail to its own file): Q's list of 46 plus every test that reads the strip, the three
+panels, the section or the wizard (by a search; 20 more: anonForkSalt, appShellResilience, arrowHeader, authMobileReflow,
+configSeamContract, dossierRegenerateRefusal, goods, loadingJourneyLazy, navFlowArrows, powerKindNameReads,
+realmDoorPitch, refusalSaysItOnce, routeErrorTitleContract, setActiveSaveId, tierFacts.contract, viewPageGround,
+wizardSaveBinding, workbenchProseEditor, campaignRuntimeCallerCoverage, campaignRuntimeRouteGate): 65 green. RED AND NOT
+MINE: `proseNumerics`, its failure IDENTICAL line for line (128 lines) to its failure at 2582b1dee run in a scratch
+worktree (none of the files this commit touches). eslint clean on the five files. BROWSER CASES that read these panels,
+through a scratch config of the tree's own (chromium only, the container's browser, traces off, never committed):
+`e2e/create-search-held.spec.js` 4 of 4 and `e2e/create-search-echo.spec.js` 2 of 2 (22:32 UTC).
+FOR THE OWNER (k), his to strike (the chair's wording under his veto, E-48 point 3): while a list is narrowed by the
+search, by "Forced" or "Excluded", or by both, its three buttons act only on the rows it shows (a row inside a shut group
+counts as shown) and read: "Force All" -> "Force shown"; "Reset" -> "Reset shown"; "Exclude All" -> "Exclude shown".
+With nothing typed and the filter at "All" they read and act as before, on the whole list (old: under a text or a
+filter they acted on the whole list, in the words "Force All", "Reset", "Exclude All").
+
+### THE READER'S TABLE (every test whose text this seat edited; old beside new)
+| file | old (its guarantee) | new (its guarantee) |
+|---|---|---|
+| tests/components/sectionSearch.test.jsx | "commit 2b, point (2)": under every pin text "Force All", "Reset", "Exclude All" act on the whole list, the bag's sizes equal to the pin's (the old boxes' whole-list figures); its Reset pressed with "Forced" pressed | under a text the buttons are pressed as "... shown" and the bag's sizes equal the rows shown, read from the pin's own figures; with no text the pin's figures as before; the filter put back at "All" before the Reset; rows and Forced pill's rows unmoved |
+| tests/components/sectionSearch.test.jsx | "commit 2b, point (6)": every act under "guild" requests what the census's act of that name requests | the same for every act but the nine "... shown" presses, which forge nothing and request a part of the census's whole-list press of one fold (each key with its value; a force or an exclusion fewer keys) |
+| tests/components/sectionSearch.test.jsx | (no describe) | "SITE-PAGE CREATE R, cure (k)": twelve tests, the bulk buttons act on what the panel shows |
+
+### FOR THE OWNER'S SIGNING: nothing. No census row, golden, snapshot, stored picture, stored figure or ceiling moved; no
+request at rest moved; nothing stored, no storage key; the pin file not re-taken (its figures read as above).
+
+### FOR THE JOINER: no shared file touched (`Disclosure.jsx` and `Button.jsx` unedited).
+
+### RESUME PLAN (kept current at every push; from this section alone, with START-SITE-PAGE-CREATE-R.txt and Q's start file)
+0. As Q's resume plan point 0 (worktrees outside the tree, the scratch browser config, gate-tail by name). The gate list
+   is (k)'s above. A scratch worktree of the base needs `node_modules` linked.
+1. BUILT AND TO KEEP HOLDING: (a), (c) (Q) and (k) (this seat): the bulk buttons read `narrowed` from the text and the
+   held filter; at rest today's calls.
+2. NEXT: (k)'s picture (one panel's strip at rest beside the same strip under a text, 1440 by 900, LOOKED AT, a README;
+   pushed alone; `tools/shootStrip.mjs` takes it on a production build made by the rebuild guard's
+   `proofPages.mjs build`); then (f) with (j), (g) with (l), (m), (b), (d), (e), (h), and (i) at the close.

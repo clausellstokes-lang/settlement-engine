@@ -176,10 +176,27 @@ function GoodsPanel({ query = '' } = {}) {
     }
     return byTier;
   }, [goods, tier]);
-  const bulkForce   = () => bulkSetGoods('force', bulkTierData);
-  const bulkExclude = () => bulkSetGoods('exclude', bulkTierData);
-
   const sorted = goodsShown(goods, search, filterMode, goodsToggles, tier);
+  // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the goods it
+  // shows, a shut list counting as shown, grouped by tier as bulkTierData groups them; at rest on the whole list, as before.
+  const setGoodsToggles = useStore(s => s.setGoodsToggles);
+  const narrowed = !!search || filterMode !== 'all';
+  const shownTierData = () => {
+    const byTier = {};
+    for (const g of sorted) {
+      const t = tier === 'all' ? g._tier : tier;
+      if (!byTier[t]) byTier[t] = {};
+      byTier[t][g.name] = g;
+    }
+    return byTier;
+  };
+  const bulkForce   = () => bulkSetGoods('force', narrowed ? shownTierData() : bulkTierData);
+  const bulkExclude = () => bulkSetGoods('exclude', narrowed ? shownTierData() : bulkTierData);
+  const bulkReset = () => {
+    if (!narrowed) { bulkSetGoods('reset'); return; }
+    const gone = new Set(sorted.map(g => getKey(g.name)));
+    setGoodsToggles(Object.fromEntries(Object.entries(goodsToggles).filter(([k]) => !gone.has(k))));
+  };
   const excludedCount = goods.filter(g => getState(g).forceExclude).length;
   const forcedCount   = goods.filter(g => { const s=getState(g); return s.force&&!s.forceExclude; }).length;
   const allowedCount  = goods.filter(g => { const s=getState(g); return !s.force&&!s.forceExclude; }).length;
@@ -188,8 +205,9 @@ function GoodsPanel({ query = '' } = {}) {
     <div className="cr-goods">
       <ControlsStrip
         onForceAll={bulkForce}
-        onReset={() => bulkSetGoods('reset')}
+        onReset={bulkReset}
         onExcludeAll={bulkExclude}
+        narrowed={narrowed}
         onExpandAll={() => { setShowExport(true); setShowImport(true); }}
         onCollapseAll={() => { setShowExport(false); setShowImport(false); }}
         forcedCount={forcedCount}

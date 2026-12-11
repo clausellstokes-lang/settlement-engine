@@ -10,6 +10,7 @@ import { useInstitutionsMatchCount } from '../../src/components/InstitutionalGri
 import { useServicesMatchCount } from '../../src/components/ServicesTogglePanel.jsx';
 import { useGoodsMatchCount } from '../../src/components/TradeDynamicsPanel.jsx';
 import { useStore } from '../../src/store/index.js';
+import { selectCurrentCatalog } from '../../src/store/selectors.js';
 import LayeredConfigurationPanel from '../../src/components/generate/LayeredConfigurationPanel.jsx';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import { nameOf, notAChoice, openSections, requestOf, requests } from '../helpers/createCensus.js';
@@ -111,6 +112,12 @@ describe('commit 2b, point (1): one field on the section\'s line', () => {
   });
 });
 
+// SITE-PAGE CREATE R, cure (k) (the owner's word, E-48 point 3, which reverses the lane's ruling (d)): under a text the
+// bulk buttons read "Force shown", "Reset shown" and "Exclude shown" and act on the rows the text shows, so for a text
+// the pin's whole-list figures give way to the rows shown, read from the pin's own figures (Institutions: the rows its
+// Forced pill shows after a force, the houses a bulk button may change; Services: the services of the houses shown;
+// Trade: the goods shown); with no text every figure is the pin's. The filter is put back at "All" before the Reset, so
+// that "Reset" and "Exclude All" with no text act at rest, as the pin took them.
 describe('commit 2b, point (2): typing filters all three lists at once, each by its own box\'s rule (the cross-tree pin)', () => {
   test('for every text of the pin: each fold\'s rows, its bulk buttons and its Forced pill equal today\'s own box', () => {
     const got = {}, want = {};
@@ -118,23 +125,27 @@ describe('commit 2b, point (2): typing filters all three lists at once, each by 
       const c = drawSection();
       if (text) typeText(text);
       got[text] = {}; want[text] = {};
+      const [FORCE, RESET, EXCLUDE] = text ? BULK.shown : BULK.whole;
       for (const id of FOLDS) {
         if (!isOpen(c, id)) click(headOf(c, id));
         const fold = foldOf(c, id);
         for (const b of EXPAND[id]) pressIn(c, id, b);
         const rows = rowsOf(id, fold);
         const serviceRows = id === 'services' ? fold.querySelectorAll('.svc-card-row').length : undefined;
-        pressIn(c, id, 'Force All'); const forceAll = bagSize(BAG[id]);
+        pressIn(c, id, FORCE); const forceAll = bagSize(BAG[id]);
         pressIn(c, id, 'Forced (' + (id === 'institutions' ? Object.values(useStore.getState()[BAG[id]]).filter((v) => v.require).length
           : fold.textContent.match(/Forced \((\d+)\)/)[1]) + ')');
         for (const b of EXPAND[id]) pressIn(c, id, b);
         const forcedPillRows = rowsOf(id, fold).length;
-        pressIn(c, id, 'Reset'); const afterReset = bagSize(BAG[id]);
-        pressIn(c, id, 'Exclude All'); const excludeAll = bagSize(BAG[id]);
-        pressIn(c, id, 'Reset');
+        pressIn(c, id, 'All');
+        pressIn(c, id, RESET); const afterReset = bagSize(BAG[id]);
+        pressIn(c, id, EXCLUDE); const excludeAll = bagSize(BAG[id]);
+        pressIn(c, id, RESET);
         got[text][id] = { rows, serviceRows, bulk: { forceAll, excludeAll, afterReset }, forcedPillRows };
         const p = PIN.texts[text][id];
-        want[text][id] = { rows: p.rows, serviceRows: p.serviceRows, bulk: p.bulk, forcedPillRows: p.forcedPillRows };
+        const shown = { institutions: p.forcedPillRows, services: p.serviceRows, trade: p.rows.length }[id];
+        const bulk = text ? { forceAll: shown, excludeAll: shown, afterReset: 0 } : p.bulk;
+        want[text][id] = { rows: p.rows, serviceRows: p.serviceRows, bulk, forcedPillRows: p.forcedPillRows };
       }
       cleanup();
     }
@@ -232,6 +243,7 @@ function noTextPress(seat, restore, cardAct) {
   return out;
 }
 const said = (row) => JSON.stringify({ request: row.request, forged: row.forged });
+const WHOLE_OF = { 'button Force shown pressed': 'Force All', 'button Reset shown pressed': 'Reset', 'button Exclude shown pressed': 'Exclude All' };
 describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): the request for every choice, a text typed', () => {
   for (const tier of ['free', 'premium']) {
     test(`${tier}: with "guild" in the field, each act's request equals the census's for that act`, () => {
@@ -254,12 +266,22 @@ describe.skipIf(!process.env.CREATE_ADVANCED_REQUESTS)('commit 2b, point (6): th
       const census = new Map();
       for (const r of EXPECTED[tier].requests) census.set(actName(r.act), (census.get(actName(r.act)) || new Set()).add(said(r)));
       const cards = got.filter((row) => !census.has(actName(row.act)) && CARD.test(row.act));
-      const odd = got.filter((row) => !cards.includes(row) && (census.has(actName(row.act))
+      // SITE-PAGE CREATE R, cure (k): with the text standing the three bulk buttons read "... shown" and act on the rows it
+      // shows: each such press forges nothing and requests a part of what the census's whole-list press of one fold
+      // requests, each key with the census's value, and for a force or an exclusion fewer keys than the whole list.
+      const narrowed = got.filter((row) => WHOLE_OF[actName(row.act)]);
+      const partOf = (row) => [...census.get(actName(`button ${WHOLE_OF[actName(row.act)]} pressed`))].map((said) => JSON.parse(said))
+        .some((whole) => Object.entries(row.request).every(([k, v]) => JSON.stringify(whole.request[k]) === JSON.stringify(v))
+          && (/Reset/.test(row.act) || (Object.keys(row.request).length > 0
+            && Object.keys(row.request).length < Object.keys(whole.request).length)));
+      expect(narrowed.length).toBe(9);
+      expect(narrowed.filter((row) => row.forged || !partOf(row)).map((row) => row.act)).toEqual([]);
+      const odd = got.filter((row) => !cards.includes(row) && !narrowed.includes(row) && (census.has(actName(row.act))
         ? !census.get(actName(row.act)).has(said(row)) : said(row) !== said({ request: {} })));
       expect(got.length).toBeGreaterThan(100);
       // acts only a text shows: "Clear search", and Services' group heads (open with a text, so the walk presses them;
       // with none it opens them to walk their rows, recording no press of their own); each must request nothing (odd)
-      expect(got.filter((row) => !census.has(actName(row.act)) && !cards.includes(row)).map((r) => r.act)
+      expect(got.filter((row) => !census.has(actName(row.act)) && !cards.includes(row) && !narrowed.includes(row)).map((r) => r.act)
         .filter((act) => act !== 'button Clear search pressed' && !/ services, collapse pressed$/.test(act))).toEqual([]);
       expect(odd).toEqual([]);
       // the Institutions cards a text's open categories show: each requests what it requests pressed with no text
@@ -482,6 +504,107 @@ describe('SITE-PAGE CREATE Q, cure (c): the count is of what the fold shows; a f
       expect(actionsOf(c, id)).toBe('No matches');
       typeText('zzqx');                                            // no match under "All": the search shuts it
       expect(isOpen(c, id)).toBe(false);
+    });
+  }
+});
+
+// ---- SITE-PAGE CREATE R, cure (k) (the owner's word, E-48 point 3): THE THREE BULK BUTTONS ACT ON WHAT THE PANEL SHOWS ----
+// Where a panel's list is narrowed, by the text, by a filter other than "All", or by both, "Force All", "Reset" and
+// "Exclude All" act on the rows the panel then shows and on no other row, a row in a shut group counting as shown, and
+// read "Force shown", "Reset shown" and "Exclude shown"; at rest they act on the whole list as before, in their own words.
+// Each press below starts from rows whose state differs from the press's, so every row it may change does change: the
+// rows it changed are then exactly the rows shown (a required house, which no bulk button changes, is not counted).
+const BULK = { whole: ['Force All', 'Reset', 'Exclude All'], shown: ['Force shown', 'Reset shown', 'Exclude shown'] };
+const stripWords = (c, id) => [...BULK.whole, ...BULK.shown]
+  .filter((n) => within(foldOf(c, id)).queryAllByRole('button', { name: n }).length > 0);
+const pill = (c, id, word) => click(within(foldOf(c, id)).getAllByRole('button').find((b) => b.textContent.startsWith(`${word} (`)));
+function namesShown(c, id) {
+  for (const b of EXPAND[id]) pressIn(c, id, b);
+  const fold = foldOf(c, id);
+  if (id === 'institutions') {
+    const required = new Set(Object.values(selectCurrentCatalog(useStore.getState()))
+      .flatMap((insts) => Object.entries(insts).filter(([, def]) => def.required).map(([name]) => name)));
+    return [...fold.querySelectorAll('div[role="button"]')].map((r) => leafTexts(r)[0]).filter((n) => !required.has(n)).sort();
+  }
+  if (id === 'services') return [...fold.querySelectorAll('.svc-card-row .cr-good-name')].map((e) => e.textContent).sort();
+  return rowsOf('trade', fold).sort();
+}
+const NAME_OF_KEY = {
+  institutions: (k) => k.split('::')[2],
+  services: (k) => k.slice(k.indexOf('_service_') + '_service_'.length),
+  trade: (k) => k.slice(k.indexOf('_good_') + '_good_'.length),
+};
+// press one bulk button of the fold: the names of the rows whose state it changed, every other row left as it was
+function pressChanged(c, id, name) {
+  const before = { ...useStore.getState()[BAG[id]] };
+  pressIn(c, id, name);
+  const after = useStore.getState()[BAG[id]];
+  return [...new Set([...Object.keys(before), ...Object.keys(after)])]
+    .filter((k) => JSON.stringify(before[k]) !== JSON.stringify(after[k])).map(NAME_OF_KEY[id]).sort();
+}
+describe('SITE-PAGE CREATE R, cure (k): the three bulk buttons act on what the panel shows', () => {
+  for (const id of FOLDS) {
+    test(`${LABEL[id]}: at rest, the whole list in today's words`, () => {
+      const c = drawSection();
+      click(headOf(c, id));
+      expect(stripWords(c, id)).toEqual(BULK.whole);
+      const want = PIN.texts[''][id].bulk;
+      pressIn(c, id, 'Force All'); expect(bagSize(BAG[id])).toBe(want.forceAll);
+      pressIn(c, id, 'Reset'); expect(bagSize(BAG[id])).toBe(want.afterReset);
+      pressIn(c, id, 'Exclude All'); expect(bagSize(BAG[id])).toBe(want.excludeAll);
+    });
+    test(`${LABEL[id]}: under a text, each button changes exactly the rows that match`, () => {
+      const c = drawSection();
+      click(headOf(c, id));
+      pressIn(c, id, 'Exclude All');                                // every row excluded: a row outside the text stays so
+      typeText('guild');
+      expect(stripWords(c, id)).toEqual(BULK.shown);
+      const shown = namesShown(c, id);
+      expect(shown.length).toBeGreaterThan(0);
+      expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Reset shown')).toEqual(shown);
+      expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
+      clearText();
+      expect(stripWords(c, id)).toEqual(BULK.whole);
+    });
+    test(`${LABEL[id]}: under a filter, each button changes exactly the rows the filter shows`, () => {
+      const c = drawSection();
+      click(headOf(c, id));
+      const guildForced = () => { typeText('guild'); pressIn(c, id, 'Force shown'); clearText(); };
+      pressIn(c, id, 'Exclude All');
+      guildForced();
+      pill(c, id, 'Forced');
+      expect(stripWords(c, id)).toEqual(BULK.shown);
+      let shown = namesShown(c, id);
+      expect(shown.length).toBeGreaterThan(0);
+      expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
+      pressIn(c, id, 'All');
+      guildForced();
+      pill(c, id, 'Forced');
+      expect(pressChanged(c, id, 'Reset shown')).toEqual(shown);
+      pill(c, id, 'Excluded');
+      shown = namesShown(c, id);
+      expect(shown.length).toBeGreaterThan(0);
+      expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
+      pressIn(c, id, 'All');
+      expect(stripWords(c, id)).toEqual(BULK.whole);
+    });
+    test(`${LABEL[id]}: under a text and a filter, each button changes exactly the rows both show`, () => {
+      const c = drawSection();
+      click(headOf(c, id));
+      pressIn(c, id, 'Exclude All');
+      pill(c, id, 'Excluded');
+      typeText('guild');
+      expect(stripWords(c, id)).toEqual(BULK.shown);
+      const shown = namesShown(c, id);
+      expect(shown.length).toBeGreaterThan(0);
+      expect(pressChanged(c, id, 'Force shown')).toEqual(shown);
+      pill(c, id, 'Forced');
+      expect(namesShown(c, id)).toEqual(shown);
+      expect(pressChanged(c, id, 'Exclude shown')).toEqual(shown);
+      pill(c, id, 'Excluded');
+      expect(namesShown(c, id)).toEqual(shown);
+      expect(pressChanged(c, id, 'Reset shown')).toEqual(shown);
     });
   }
 });

@@ -166,8 +166,22 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
       Object.keys(services).map(svcName => `${svcKey}_service_${svcName}`)),
     [instServiceMap],
   );
-  const bulkForce = () => bulkSetServices('force', bulkKeys);
-  const bulkExclude = () => bulkSetServices('exclude', bulkKeys);
+  const setServiceToggles = useStore(s => s.setServiceToggles);
+  // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the services
+  // of the houses it shows, a shut house counting as shown; at rest on the whole list, as before.
+  const narrowed = !!search || filterMode !== 'all';
+  const shownKeys = () => Object.entries(servicesShown(instServiceMap, search, filterMode, servicesToggles))
+    .flatMap(([svcKey, {services}]) => Object.keys(services).map(svcName => `${svcKey}_service_${svcName}`));
+  const shownSpellings = () => new Set(Object.entries(servicesShown(instServiceMap, search, filterMode, servicesToggles))
+    .flatMap(([svcKey, {catalogNames, services}]) => [svcKey, ...catalogNames]
+      .flatMap(name => Object.keys(services).map(svcName => `${name}_service_${svcName}`))));
+  const bulkForce = () => bulkSetServices('force', narrowed ? shownKeys() : bulkKeys);
+  const bulkExclude = () => bulkSetServices('exclude', narrowed ? shownKeys() : bulkKeys);
+  const bulkReset = () => {
+    if (!narrowed) { bulkSetServices('reset'); return; }
+    const gone = shownSpellings();
+    setServiceToggles(Object.fromEntries(Object.entries(servicesToggles).filter(([k]) => !gone.has(k))));
+  };
 
   const totals = useMemo(() => {
     let total=0, on=0, forced=0, excluded=0;
@@ -207,8 +221,9 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
       <style>{`.svc-card-row:focus-visible{outline:2px solid ${GOLD};outline-offset:-2px;}`}</style>
       <ControlsStrip
         onForceAll={bulkForce}
-        onReset={() => bulkSetServices('reset')}
+        onReset={bulkReset}
         onExcludeAll={bulkExclude}
+        narrowed={narrowed}
         onExpandAll={() => (search ? handAll(true) : setExpanded(Object.fromEntries(Object.keys(filtered).map(k=>[k,true]))))}
         onCollapseAll={() => (search ? handAll(false) : setExpanded({}))}
         forcedCount={totals.forced}

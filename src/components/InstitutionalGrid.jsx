@@ -410,14 +410,12 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   const bulkSetInstitutions = useStore(s => s.bulkSetInstitutions);
 
   const catalogGetter = isManualTier ? getFullCatalogWithTierMeta : getInstitutionalCatalog;
-  const onBulkForce = () => bulkSetInstitutions(catalogGetter, tier, 'force');
-  const onBulkExclude = () => bulkSetInstitutions(catalogGetter, tier, 'exclude');
-  const onBulkAllow = () => bulkSetInstitutions(catalogGetter, tier, 'reset');
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
   // SITE-PAGE CREATE Q, cure (a): the filter and the bulk collapse are held by the fold, so they outlive a shut fold.
   const [filterMode, setFilterMode] = useFoldState('filterMode', 'all'); // all | forced | excluded
   const [allCollapsed, setAllCollapsed] = useFoldState('allCollapsed', false);
+  const narrowed = !!search || filterMode !== 'all';
   // SITE-PAGE CREATE O, commit 4: a person's hand while a text stands (a press, Expand All, Collapse All on the
   // categories then shown), by category; forgotten when the text empties.
   const [handOpen, setHandOpen] = useState({});
@@ -435,6 +433,13 @@ export default function InstitutionalGrid({ query = '' } = {}) {
     // correct. Future: extract just the magic-relevant fields if this
     // becomes a perf concern.
   }, [catalog, search, filterMode, toggles, tier, config]);
+  // SITE-PAGE CREATE R, cure (k): while the list is narrowed (a text, a filter, or both) the three act on the houses the
+  // grid shows (`filteredCatalog`, a shut category counting as shown; a required house skipped by the action as today);
+  // at rest on the whole tier's catalog, as before.
+  const bulkOf = (mode) => () => bulkSetInstitutions(narrowed ? () => filteredCatalog : catalogGetter, tier, mode);
+  const onBulkForce = bulkOf('force');
+  const onBulkExclude = bulkOf('exclude');
+  const onBulkAllow = bulkOf('reset');
   // The categories drawn with no text (commit 4): while a text stands those it hides stay mounted, drawing nothing.
   const restCatalog = useMemo(() => (search
     ? institutionsMatching(filterCatalogForMagic(catalog || {}, config), '', filterMode, toggles, tier)
@@ -468,6 +473,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
         onForceAll={onBulkForce}
         onReset={onBulkAllow}
         onExcludeAll={onBulkExclude}
+        narrowed={narrowed}
         onExpandAll={() => (search ? handAll(true) : setAllCollapsed(false))}
         onCollapseAll={() => (search ? handAll(false) : setAllCollapsed(true))}
         forcedCount={forcedTotal}
