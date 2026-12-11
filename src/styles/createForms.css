@@ -105,6 +105,14 @@
 /* THE ONE SEARCH (SITE-PAGE CREATE M, commit 2b): the strip's own field (square, 14 px, `.cr-strip-search` below) on the
    section's line, above the three folds and as wide as they are. */
 .sg .cr-search { max-width: 58.875rem; margin: 0 0 var(--space-4); }
+/* THE FIELD HELD IN VIEW (SITE-PAGE CREATE N, commit 3): while the section's folds run on below it, the field holds
+   at the header's bottom on the paper's own colour, above the rows that pass under it (z 1; the header's layers, the
+   floating buttons and the hang stand higher); it is the section's child, so it leaves with the section. At rest it
+   lies where it lay. @enforced-by e2e/create-search-held.spec.js */
+.sg .cr-section > .cr-search { position: sticky; top: var(--sf-header-h); z-index: 1; background: var(--sem-page-bg); }
+/* A row brought into view by the keyboard (Tab, Shift+Tab) stops below the held field, never under it: the field is
+   44 px (the strip input's own height), with a little air. */
+.sg .cr-section > .cr-search ~ .cr-folds * { scroll-margin-top: calc(var(--sf-header-h) + 44px + var(--space-2)); }
 .sg .cr-folds > div:last-child > .sheet-fold { border-bottom: 1px solid var(--oc-ink-hairline); }
 .sg .sheet-fold-body > .sg-help-line:first-child { margin: 0 0 var(--space-3); }
 

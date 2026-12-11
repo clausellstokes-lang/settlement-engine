@@ -1721,3 +1721,79 @@ moved. Pictures pushed (fa615e72b). Not started: commit 3 (point (4)), Available
 section (f).
 
 SITE-PAGE CREATE M BUILT 44ea5f708 (2b; pictures fa615e72b)
+
+## SITE-PAGE CREATE N (the owner's search: commit 3, the field held in view; 2026-12-11 from 13:03 UTC)
+Started on `git rev-parse HEAD` = 8b28637c92b028fe29ed6a95c9172b2bab3bd433 (the expected tip; tree clean; `npm ci`). The
+unit is the eighteenth chair's start file `START-SITE-PAGE-CREATE-N.txt`: commit 3 (points (1) to (6)), its picture,
+then commit 4 (points (7) to (12)) only if the context carries it.
+
+### THE WALKS AT THE BASE 8b28637c9 (in a detached worktree, before anything was built; each end read through a file)
+`CREATE_ADVANCED_REQUESTS=1` on `createAdvancedCensus.test.jsx`: 4 passed (4), 768 s, exit 0 (13:03 to 13:16 UTC).
+`CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx`: 10 passed (10), 161 s, exit 0 (13:16 to 13:19 UTC).
+
+### COMMIT 3, THE FIELD HELD IN VIEW (point (4) of the owner's guarantee; K's plan 2)
+`src/styles/createForms.css`, two rules after `.sg .cr-search`, nothing else:
+`.sg .cr-section > .cr-search { position: sticky; top: var(--sf-header-h); z-index: 1; background: var(--sem-page-bg); }`
+(held at the header's bottom, 40.8 px at 1440, measured; the field is the section's child, so it leaves with the
+section; on the paper's own colour; z 1 over the rows; `main` isolates its stacking, so nothing in it, the field
+included, can paint over the header, the hang layer or the floating buttons) and
+`.sg .cr-section > .cr-search ~ .cr-folds * { scroll-margin-top: calc(var(--sf-header-h) + 44px + var(--space-2)); }`
+(the keyboard cure, built only because it was MEASURED red: with the field held, Shift+Tab brought rows of Available
+Services to rest at 0 to 66 px, under the field, which spans 40.8 to 84.8 px; e.g. "Merchant guilds (3-8) services,
+collapse" at 19 px). No product source file, no word, no test text edited.
+THE ARM (new file `e2e/create-search-held.spec.js`, Chromium at 1440 x 900, Designer mode, a stand-in member by the e2e
+build's mock sign-in; its at-rest pin `e2e/fixtures/createSearchHeldRest.json` RECORDED AT THE BASE by the file's own
+recorder `CREATE_SEARCH_HELD_RECORD=<path>`, three recordings identical once the arm waits for the form's entrance to
+run out and emulates reduced motion; a first recording without that wait drifted by sub-pixels, a scale settling).
+Run: `npx playwright test create-search-held --config <a scratch config extending playwright.config.js with
+launchOptions.executablePath /opt/pw-browsers/chromium>` (this container's Chromium; the repository's pinned Playwright
+looks for another build). Base = 8b28637c9 in a detached worktree with the arm copied in.
+| arm | at the base | at the tip |
+|---|---|---|
+| (1) Available Services open, every house expanded (the section about 49,500 px), the page scrolled through the section in 233 px steps: at every step where the folds have passed the header and run on below the held field, the field's top is the header's bottom and it is whole on screen | RED (172 steps not held) | GREEN |
+| (2) at every step the field inside the section's box; no hit test at the header's band (seven points across the field's width, three heights) nor at either floating scroll button reaches the field, and no button's box meets it; at the same width in a window 300 high (at 1440 x 900 the page ends with the folds' last 118 px on screen, so the section cannot scroll away there) the field is gone once the section has | a HOLD (no held field to leave) | GREEN |
+| (3) the field's background is the paper's computed colour; every hit test of a 5 x 3 grid across the field, at every step, reaches the field | RED by its paint (transparent); the hits a hold | GREEN |
+| (3) keyboard: 80 Tabs from the field down the long list, then 80 Shift+Tabs from a row 60 per cent down it: no focused row comes to rest in the band the held field covers | a HOLD (no held field) | RED before the scroll margin (the rows above), GREEN after |
+| (4) at scroll 0, every box of the section (248 elements, left, top, width, height to 0.01 px) equal to the base's; the section's keyboard order the same list (28); no positive tabindex | GREEN (it is the base's own recording) | GREEN |
+| (5) at 390 the notice word for word, no field | GREEN (a guard of no change) | GREEN |
+PLANTS, each in the product, each red, each file restored with its sha256 shown equal (createForms.css 96eb7e683157bbc8,
+LayeredConfigurationPanel.jsx 4851b948168066ba): (1) `position: sticky` taken out: red at (1); (2) `position: fixed` for
+sticky: red at (2) "the field never leaves its section's box"; (2) `top: 0; z-index: 60`: red at (1), NOT at (2)'s
+header check, because `main` isolates its stacking (the header can never be painted over from inside main: a
+structural hold, said plainly); (3) the background taken out: red at the paper check; (3) the scroll margin taken out:
+the keyboard arm red; (4) `padding-top: 1px` on the held rule: red at (4) "the section's box"; (5) the notice's title
+changed: red at (5).
+
+### THE WALKS AT THE TIP (this commit's tree; each end read through a file)
+`CREATE_ADVANCED_REQUESTS=1` on `createAdvancedCensus.test.jsx`: 4 passed (4), 676 s, exit 0 (13:31 to 13:42 UTC), the
+expectation unedited: NO REQUEST AND NO CENSUS ROW MOVED, free or paid. `CREATE_ADVANCED_REQUESTS=1` on
+`sectionSearch.test.jsx` (the walk with "guild" in the field): 10 passed (10), 168 s, exit 0 (13:42 to 13:44 UTC).
+
+### GATES by name at the tip (through gate-tail, each to its own file)
+`createFormFrame` 23 (the frame arms, unedited; its advanced-desk base JSON not moved), `siteGrammarSheet` 17 (2
+skipped), `rawColorLiteral` 18, `sectionSearch` 8 (2 skipped: the walk), `createAdvancedCensus` 2 (2 skipped: the walks),
+`createBasicCensus` 9, `domainStrictBaseline` 12, `chainPrintSites.walker` 6, `deadCodeDisposition.walker` 10,
+`settlementMapSurfaceAllowlist.walker` 5, `ciGateHardening` 32, `enforcedByExists` 2, the anchor walker
+`negativeAssertionAnchor.walker` 9, the kind-pools walker `sovereigntyKindPools.walker` 53; eslint on the new spec clean.
+RED AND NOT MINE: `sovereigntyLightingContract.walker` 1 failed, the estate 4187 against the banked 3996, the same at the
+base and at the tip (the new e2e file is not in its estate): the join's, unchanged.
+
+### THE READER'S TABLE
+No existing test's text edited (one e2e file and its pin added).
+
+### FOR THE OWNER (what a visitor sees change, Create, "Designer mode" at a desk)
+1. Working down a long list under "Institutions, services and trade", the search field "Search institutions, services
+   and goods" stays at the top of the window, just under the site's header, on the page's paper; the text can be
+   changed without scrolling back up. When the section is passed, the field goes with it.
+2. Moving through the rows with Tab or Shift+Tab, the row reached always stops below the field, never hidden under it.
+3. With the page not scrolled nothing has moved; on a phone nothing changes.
+
+### COUNTS
+No census row, request, golden, snapshot or stored picture moved. No ceiling moved. The phone census: not run (no phone
+page changed: ruling (a)). The lighting walker's estate unchanged (4187).
+
+### COMMIT 4 WILL NOT BE STARTED IN THIS SEAT (said before it would start, as the start file's step D asks)
+By this seat's own estimate its context stands near 120,000 of its 160,000 line after commit 3; commit 4 whole (point
+(11)'s measure, the two panels' group state, its arms red first with plants, any census rows re-made by the census's
+own tool, two request walks of about 16 minutes, its picture) will not fit, and a commit is not started that cannot be
+pushed whole. This seat closes after commit 3 and its picture; the RESUME PLAN below starts commit 4.
