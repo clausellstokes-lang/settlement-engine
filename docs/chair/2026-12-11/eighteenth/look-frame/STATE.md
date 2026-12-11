@@ -79,6 +79,41 @@ GUARANTEES OF THE UNIT: (i) no live file edited and nothing routed (`git status`
 (iii) no sample page moved (`organicSamples` green, no minting); (iv) the signing tool EQUAL; (v) every new arm has a
 plant but the corpus arm, named; (vi) the base's reds stand, no more; (vii) no device of the kit and no shared sheet edited.
 
+## UNIT A, THE LIST'S PLAYERS' ARM ON THE PATTERN'S MODULE (CONFIRMED, 23:36 to 23:55 UTC)
+THE GUARANTEE: IN EVERY STATE OF THE MODULE'S TABLE, ON BOTH FIXTURE TOWNS AND ON ALL SIXTY BIRTHS, THE LIST'S ENTRIES ARE
+EXACTLY THE HEADS THAT PAGE PRINTS, IN ITS ORDER, EACH LANDING ON AN ADDRESS PRINTED ONCE, IN ITS HEAD'S OWN NAME; THE ROW'S
+OPTIONS ARE THE SAME; AND NO ENTRY, OPTION, ADDRESS OR WORD OF THE LIST OR THE ROW STANDS FOR A HEAD THE OWNER'S PAGE PRINTS
+AND THAT PAGE WITHHOLDS.
+ONE FILE: `tests/ui/sectionListLive.test.jsx` (the module's stub declared in it, one line, as the module's head comment gives
+it; the module imported). NO SOURCE OF THE LIST CHANGES. COMMIT: the one that carries this section.
+THE PAGE UNDER THE LIST in every state: Economics' twin (`proving/EconomicsLedger.jsx`), handed the state's record, props and
+voices as the module builds them, the heads' own names handed as before (`LEDGER_NAMES`).
+THE TIME (E-40 point 4 (ii)), MEASURED: every state on all sixty births in 223 s (23:40 to 23:44 UTC, by a scratch run of the
+same arm); the whole file, both fixture towns and the sixty, every state, in 243 s. Under five minutes, so THE WHOLE TABLE
+RUNS IN EVERY RUN; there is no long run.
+WHAT THE ARM REPLACES, old beside new (the guard's table, LOOK FRAME 1's unit 1, row "R2, THE PLAYERS' ARM"):
+| | Old (LOOK FRAME 1, one test) | New (this unit, eight tests) |
+|---|---|---|
+| States | two, built here: the owner's page and the players' page at rest, stamped | the module's ten, each by the product's own roads, every face of each (the link, the campaign, the Gallery, the veil's faces, Reveal DM content marked and unmarked, the narrated copy) |
+| Towns | the two fixture towns | the two fixture towns and the corpus of sixty births (ten each of six sizes, the families' seeds) |
+| Held | every entry on an address printed once; the list is the printed heads; the city's players' page lists income, trade, food, flows; no shadow economy (no entry, option, address, word) | the same in every state, and generally: the options equal the entries; each entry in its head's own name; for every head the owner's page prints and this page withholds, no address and no word in the list or the row, text or attribute |
+The other sixteen tests stand unedited and green.
+THE PLANTS (each run by name with the corpus arms left out, each file restored and its sha256 equal: `SectionList.jsx`,
+`EconomicsLedger.jsx`, read by `sha256sum -c`):
+| Plant | Red |
+|---|---|
+| A1, THIS SEAT'S, THE ORDER: two heads trade places in the list | the new arm on the city; R1, the F3 pages, R2 live, R4, R6, the readers' entries (7) |
+| A2, the list taken from its names and not from the page (the shape of the reader's "a thing the page withholds", carried by the list) | the new arm on both towns; R1, the F3 pages, the readers' entries (5) |
+| A3, every head's name carried in an attribute of the list | the new arm on the city (the shadow economy's words on its players' faces), alone |
+| E3, THE READER'S, the audience read from `playerView` alone, in the twin | NONE, AND RIGHTLY: on the Reveal DM content face it changes the income head's printed words only, and the list takes the heads' own names, so the list is the same. NAMED: of the reader's sixteen plants none acts on a list; E3 is the one that moves a head, and it is the twin's own guard's |
+AN ARM NO PLANT WAS RUN AGAINST, NAMED: THE CORPUS ARM (six tests), the same comparison as the fixture towns' arm over the
+sixty; left out of the plants' runs for their time and NOT SHOWN RED.
+GATES (CONFIRMED, by name, through `gate-tail.sh`): `sectionListLive` 24 of 24 (243 s); eslint on it: clean; the other seven
+named look suites 61 of 61; THE EIGHTEEN WALKERS the base's 5 files and 10 tests, failure blocks byte-equal to the seating
+run's; THE SIGNING TOOL EQUAL, 202 and 202 (23:54 UTC).
+GUARANTEES OF THE UNIT: (i) no live file edited (`git status`: the guard and this STATE); (iii) no sample page moved; (iv) the
+signing tool EQUAL; (v) every new arm has a plant but the corpus arm, named; (vi) the base's reds stand, no more.
+
 # LOOK FRAME 3 (the eighteenth chair; seated 21:03 UTC 2026-12-11; `git rev-parse HEAD` at seating: 6c8068f50f24a54d8b22898548425dd68b406eb1)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-3.txt` on the record (c5a84a68f9; "written 20:57 UTC
 on 2026-12-11"), with its seating message's six newer things (the owner waits on his ribbon: unit R in two halves, R1 and R2

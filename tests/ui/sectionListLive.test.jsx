@@ -20,8 +20,9 @@ import { resolve, join } from 'node:path';
 import { act } from 'react';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, beforeAll, describe, expect, test } from 'vitest';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
+vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -36,6 +37,7 @@ import { SectionHead, GroupLabel } from '../../src/components/organic/Devices.js
 import SectionList, { JUMP_LABEL, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, entriesIn, headsIn, groupsIn, runsIn, markOf } from '../../src/components/organic/SectionList.jsx';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { MARK_SOURCE } from '../../src/components/organic/samples/look/LookSectionList.jsx';
+import { FACE_STATES, pagesOf } from './lookPatternGuard.js';
 
 const ROOT = process.cwd();
 const SHEET_PATH = 'src/components/organic/sectionList.css';
@@ -171,31 +173,6 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
       const { container } = await mount(<SectionList name={s.name} names={s.names}><ColumnHtml html={s.column} /></SectionList>);
       expect(listOf(container).map((e) => [e.href, e.words]), id).toEqual(s.entries);
       expect(s.entries.length > 0, id).toBe(LISTED.includes(id));
-      cleanup();
-    }
-  });
-
-  test('R2 · WHAT THE LIST READS IS WHAT THE PAGE PRINTS: on the players\' page a withheld section has no entry and no address', async () => {
-    for (const town of ['city', 'thorp']) {
-      const o = await mountLedger(towns[town].owner, 'owner');
-      const ownerIds = [...o.container.querySelectorAll('.lk-sl-column h2.lk-sechead__text[id]')].map((h) => h.id);
-      const ownerList = listOf(o.container).map((e) => e.href);
-      cleanup();
-      const p = await mountLedger(towns[town].players, 'players');
-      const playersIds = [...p.container.querySelectorAll('.lk-sl-column h2.lk-sechead__text[id]')].map((h) => h.id);
-      const playersList = listOf(p.container).map((e) => e.href);
-      // Every entry lands on an address the page prints once; the list is the printed heads, no more.
-      for (const href of playersList) expect(p.container.querySelectorAll(`[id="${href.slice(1)}"]`).length, `${town} ${href}`).toBe(1);
-      expect(playersList, town).toEqual(playersIds.length >= LIST_MIN ? playersIds.map((i) => `#${i}`) : []);
-      expect(ownerList, town).toEqual(ownerIds.length >= LIST_MIN ? ownerIds.map((i) => `#${i}`) : []);
-      // The players' page withholds the shadow economy: no head, no entry, no option, no address.
-      if (town === 'city') {
-        expect(ownerList).toContain('#economics-shadow');
-        expect(playersList).toEqual(['#economics-income', '#economics-trade', '#economics-food', '#economics-flows']);
-        expect(p.container.querySelector('#economics-shadow')).toBeNull();
-        expect([...p.container.querySelectorAll('option')].map((o2) => o2.value)).toEqual(playersList);
-        expect(p.container.querySelector('.lk-sl').textContent).not.toMatch(/Shadow economy/i);
-      }
       cleanup();
     }
   });
@@ -466,4 +443,88 @@ describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not
     expect(code).toContain("import './sectionList.css';");
     expect(CSS.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/lk-f3/);
   });
+});
+
+/**
+ * R2, THE PLAYERS' ARM ON THE PATTERN'S MODULE (LOOK FRAME 4, unit A, the eighteenth chair, 2026-12-11; E-34, E-40 point 4
+ * (ii), E-41). It replaces the arm of two states built here (the owner's page and the players' page at rest, stamped) with
+ * every state of the module's table (tests/ui/lookPatternGuard.js), each built by the product's own roads, on Economics'
+ * twin: HELD IN EVERY STATE, the list's entries are exactly the heads that page prints, in the page's order, each landing on
+ * an address printed once, each in its head's own name; the row's options are the same; and no entry, no option, no
+ * address and no word of the list or the row stands for a head the owner's page of the same town prints and that page
+ * withholds. THE TIME OF THE GUARD (E-40 point 4 (ii)): the whole table, both fixture towns and the corpus of sixty
+ * births, every state, runs in under five minutes here (the sixty in 223 s), so it runs whole in every run.
+ */
+const CORPUS_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const CORPUS_PER_SIZE = 10; // the corpus of sixty births, in its own order (the families' guards' seeds)
+/** A birth as a save holds it (a plain copy: the module's roads read a saved row). */
+const savedBirth = (settType, seed) => structuredClone(born(settType, seed));
+async function ledgerPage(page) {
+  return mount(
+    <VoicesAudience value={{ audience: page.voices, settlement: page.record, customTraditions: [] }}>
+      <SectionList name="Economics" names={LEDGER_NAMES}><EconomicsLedger settlement={page.record} narrativeNote={null} saveId={null} {...page.props} /></SectionList>
+    </VoicesAudience>,
+  );
+}
+/** One page: what the list and the row must hold there, against the heads it prints and the heads the owner's page prints. */
+function listFaultsOn(container, ownerHeads) {
+  const faults = [];
+  const printed = [...container.querySelectorAll('.lk-sl-column h2.lk-sechead__text[id]')].map((h) => h.id);
+  const want = printed.length >= LIST_MIN ? printed.map((i) => `#${i}`) : [];
+  const list = listOf(container);
+  const options = [...container.querySelectorAll('.lk-sl-jump option')].map((o) => o.value);
+  if (JSON.stringify(list.map((e) => e.href)) !== JSON.stringify(want)) faults.push(`entries ${JSON.stringify(list.map((e) => e.href))}, the page's heads ${JSON.stringify(want)}`);
+  if (JSON.stringify(options) !== JSON.stringify(want)) faults.push(`options ${JSON.stringify(options)}, the page's heads ${JSON.stringify(want)}`);
+  for (const e of list) {
+    const n = container.querySelectorAll(`[id="${e.href.slice(1)}"]`).length;
+    if (n !== 1) faults.push(`${e.href} is printed ${n} times`);
+    if (e.words !== LEDGER_NAMES[e.href.slice(1)]) faults.push(`${e.href} reads "${e.words}", its head's name "${LEDGER_NAMES[e.href.slice(1)]}"`);
+  }
+  const chrome = [...container.querySelectorAll('nav.lk-sl-list, .lk-sl-jump')];
+  const words = chrome.map((el) => el.textContent).join(' | ');
+  const values = chrome.flatMap((el) => [el, ...el.querySelectorAll('*')]).flatMap((el) => [...el.attributes].map((a) => a.value)).join(' | ');
+  for (const id of ownerHeads.filter((i) => !printed.includes(i))) {
+    if (values.includes(id)) faults.push(`withheld ${id}: its address stands in the list or the row`);
+    const name = LEDGER_NAMES[id];
+    if (name && (words.includes(name) || values.includes(name))) faults.push(`withheld ${id}: its words "${name}" stand in the list or the row`);
+  }
+  return { faults, printed };
+}
+/** Every state of the table for one town (the owner's page first, for the heads it prints): faults by state and face. */
+async function listTableFaults(T) {
+  const pages = await pagesOf(T, { vi });
+  const out = []; const seen = new Set(); let ownerHeads = null; let withheld = 0;
+  for (const p of pages) {
+    const { container } = await ledgerPage(p);
+    const { faults, printed } = listFaultsOn(container, ownerHeads ?? []);
+    if (!p.players) ownerHeads = printed;
+    else withheld += ownerHeads.filter((i) => !printed.includes(i)).length;
+    seen.add(p.state);
+    out.push(...faults.map((f) => `${p.state} / ${p.face}: ${f}`));
+    cleanup();
+  }
+  return { faults: out, seen: [...seen], withheld };
+}
+
+describe('THE SECTION LIST, LIVE: R2, THE PLAYERS\' ARM ON THE PATTERN\'S MODULE (every state of the table)', () => {
+  beforeAll(async () => { shim(); await loadGenerationLawPayloads(); await loadVoices(); }, 600000);
+
+  test.each(FIXTURE_TOWNS.map((t) => t.settType))('the %s: every state of the table, the list is the page\'s heads and nothing the page withholds', async (town) => {
+    const t = FIXTURE_TOWNS.find((x) => x.settType === town);
+    const { faults, seen, withheld } = await listTableFaults(savedBirth(t.settType, t.seed));
+    expect(faults).toEqual([]);
+    expect(seen).toEqual(FACE_STATES.map((s) => s.name)); // every state of the table was run
+    if (town === 'city') expect(withheld, 'the city\'s players\' faces withhold the shadow economy').toBeGreaterThan(0);
+  }, 900000);
+
+  test.each(CORPUS_SIZES)('ten %s births of the corpus, every state of the table', async (size) => {
+    const all = [];
+    for (let i = 0; i < CORPUS_PER_SIZE; i++) {
+      const seed = `f2-ledger-${size}-${i}`;
+      const { faults, seen } = await listTableFaults(savedBirth(size, seed));
+      expect(seen.length, seed).toBe(FACE_STATES.length);
+      all.push(...faults.map((f) => `${seed}: ${f}`));
+    }
+    expect(all).toEqual([]);
+  }, 900000);
 });
