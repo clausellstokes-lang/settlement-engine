@@ -55,6 +55,7 @@ pick-up file says.
 | LOOK FRAME 1 (builder) | `lane/dossier-look-frame-2026-12-11` (new, cut from the look's lane at its tip) | 74692b4e98 | `prompts/START-LOOK-FRAME-1.txt`, with the seating message's five additions (E-33 point 5) | `LOOK FRAME 1 BUILT <sha>` or `LOOK FRAME 1 STOP <where>` |
 | LOOK LEDGER 2 (builder), successor of LOOK LEDGER 1 | `lane/dossier-look-f2-2026-12-05` | 74692b4e98 | `prompts/START-LOOK-LEDGER-2.txt` | `LOOK LEDGER 2 BUILT <sha>` or `LOOK LEDGER 2 STOP <where>` |
 | CREATE SEARCH CHECK 1 (reader) | `lane/site-page-create-check-2026-12-11` (new, cut from the Create lane at its tip) | f9894f8f90 | `prompts/START-CREATE-SEARCH-CHECK-1.txt` | `CREATE SEARCH CHECK 1 READ <sha>` or `CREATE SEARCH CHECK 1 STOP <where>` |
+| LOOK HOUSES 3 (builder), successor of LOOK HOUSES 2; BRIEFED, NOT YET SEATED | `lane/dossier-look-houses-2026-12-11` | 4e5a5edd0e | `prompts/START-LOOK-HOUSES-3.txt` | `LOOK HOUSES 3 BUILT <sha>` or `LOOK HOUSES 3 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -315,6 +316,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   SEARCH CHECK 1, session_01FE9mExHKALTv4fKq2BeUFT (reader). FOUR LANES ACTIVE: LOOK FRAME 1, LOOK LEDGER 2, LOOK
   HOUSES PICTURES 1, CREATE SEARCH CHECK 1. Two rulings for the frame: the glide is not carried; the page's width is
   not the list's to set.
+- LOOK HOUSES 3 IS BRIEFED (E-37): `prompts/START-LOOK-HOUSES-3.txt`, the houses' next builder, for the look's next
+  free lane: the pattern's module picked onto the houses' branch and Institutions' guard run on it; Services' twin
+  from the kept draft with the band, the link's form and all ten conditions; the minting with names resolved and
+  condition 7's test for the houses' frozen towns. NOT YET SEATED. The pictures seat's measure is accepted: two
+  scratch builds, one town on all four pages, the players' page through a players' link on a local build with its
+  backend read answered from fixed data (a door for pictures, no proof of the server's side).
 
 ## The owed work, carried line by line from T-68 point 5
 

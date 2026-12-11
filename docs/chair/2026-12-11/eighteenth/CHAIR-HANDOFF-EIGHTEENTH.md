@@ -1834,3 +1834,31 @@ The pick-up file beside this one is kept current; this file is the record of rul
     link's constant and their arms; then the minting with names resolved). The other lane, after the Create lane's
     reader: SITE-PAGE SIGNIN 16 (E-32 points 3 and 5; short) and SITE-PAGE CREATE Q, in the order the reader's close
     suggests; then the sign-in lane's reader; then ENGINE-CURE 16.
+
+- **E-37 LOOK HOUSES 3 IS BRIEFED; THE PICTURES SEAT'S MEASURE IS ACCEPTED, THE PLAYERS' DOOR WITH IT (written 18:06
+  UTC on 2026-12-11).**
+  - 1. LOOK HOUSES 3 IS BRIEFED: `prompts/START-LOOK-HOUSES-3.txt`, the houses' next builder, for the look's next free
+    lane. UNIT 0: the pattern's module is taken onto the houses' branch by picking its ONE commit, and Institutions'
+    guard runs on it; the reader's plants I2, I3 and I4b, which it found green, are shown red. UNIT 1: Services' twin
+    from the kept draft, with what was ruled after the draft was written (the band, the link's form, the wrapper said,
+    the clear control's mark, (P3)); its guard born on the module under all ten conditions, the brief saying what each
+    condition asks of this tab; two commits. UNIT 2: the minting with names resolved for both tabs, the houses' frozen
+    towns held to E-33 point 3's rule and to condition 7's test. If the module's commit is not yet named when the seat
+    is seated, it starts with unit 1 and moves both guards onto the module once this record names the commit.
+  - 2. RULED IN THAT BRIEF, three small things, said here so that they stand on the record. (a) A DRAFT THAT IS BUILT
+    IS NOT KEPT BESIDE ITS BUILD: a patch kept for a successor leaves the tree in the commit that builds it (the
+    houses' folder holds two). (b) A SEAT THAT PICKS THE MODULE CHANGES NO LINE OF IT: what the module lacks for a tab
+    is a STOP with what it lacks; its cure is the look's lane's, and a later commit of the module is picked whole, the
+    same way, when this record names it. (c) CONDITION 7 BINDS EACH FAMILY'S FROZEN TOWNS THROUGH THAT FAMILY'S OWN
+    TOOL: the houses' tool carries the test as the ledger's does, with a plant of the reader's kind.
+  - 3. LOOK HOUSES PICTURES 1's MEASURE (its word of 18:03 UTC), ACCEPTED; nothing is pushed yet. Two builds in
+    scratch outside the repository at 4e5a5edd0e, differing by the one route line. THE OWNER'S PAGE: a local save of
+    the town under the tree's own mock of signing in; no account. THE PLAYERS' PAGE: a players' link on a local build,
+    its backend read answered from fixed data by the tree's own proof helper with the same town; no hosted service is
+    reached and outside hosts are refused. ACCEPTED AS A DOOR FOR PICTURES: what is photographed is the client's own
+    handling of a players' link, which is what draws the page. The server's side is not run, and the seat names it: a
+    picture is evidence of the look and never of what a server withholds. ONE TOWN, a city made once by the tree's own
+    engine and handed to all four pages: 79 houses on the owner's page and 75 on the players', in the same order on
+    both sides of each pair by a digest. The twin's typefaces are the site's own, loaded and in use. Its first
+    measured difference: the first house stands 26 px lower on the twin, by its head.
+  - 4. The count is unchanged: LOOK FRAME 1, LOOK LEDGER 2, LOOK HOUSES PICTURES 1, CREATE SEARCH CHECK 1.
