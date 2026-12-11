@@ -643,3 +643,17 @@ The pick-up file beside this one is kept current; this file is the record of rul
     words and the prints' hashes old beside new, with the guarantee each cause keeps said in words; nothing in it says
     how a thing a page withholds could be read. The chair has not run the list's tool itself: its EQUAL is LOOK MERGE
     1's word at its tip and LOOK MERGE 2's at its base, two runs by two seats.
+- **E-15 ONE CORRECTION OF THE CHAIR'S OWN FOR LOOK MERGE 2: THE PAGE PICTURED IS THE NEWEST FAMILY'S (written 15:02
+  UTC on 2026-12-11).**
+  - 1. THE RECORD'S FOURTEENTH PUSH landed at 15:00:05 UTC on 2026-12-11 (ca9df87d34 to 6e3024c90e, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-14, and SITE-PAGE SIGNIN 14's start
+    file is on the remote.
+  - 2. LOOK MERGE 2, E-14 POINT 7 (4) CORRECTED. E-14 says "one page, the city's"; the chair's message of 14:55 UTC
+    named the f2 page. THE PAGE PICTURED IS `look-f3-economics-players-city`: the newest family's players' page and
+    the one the owner has already been shown (picture 06 of the look's set, sent to him on 2026-12-11), so that a
+    before beside after can be set beside what he knows. The chair named the f2 page because the reader's report and
+    the brief named it; that the owner had seen the f3 page was in the chair's own files and was not read before the
+    ruling was sent. Sent to the seat by message between 15:01 and 15:02 UTC (the message's own head says 15:04, a
+    label the chair wrote without reading the clock: the clock's range stands); binding from this entry. The rest
+    stands: that one page at 1440 and at 390, before the re-mint beside after; a line each in the README for the other
+    two pages; no further picture. If the f2 pair is already taken, it is kept and the f3 pair added.

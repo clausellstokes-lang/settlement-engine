@@ -130,6 +130,8 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 - LOOK MERGE 2 STOPPED BEFORE THE RE-MINT AND WAS RULED (E-14 points 6 and 7): three sample pages of the players'
   Economics follow the live players' page, not one, and are minted again in one commit; the look's own test KIND 4
   reads the players' tail from the one place the live tab reads it; the changed lines go to the owner old beside new.
+  The page pictured for him is the newest family's, `look-f3-economics-players-city` (E-15 point 2, the chair's
+  correction of its own ruling).
 
 ## The owed work, carried line by line from T-68 point 5
 
