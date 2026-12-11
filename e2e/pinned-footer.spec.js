@@ -1002,17 +1002,22 @@ test('on a washed page no direct child of main is given a position by a styleshe
 });
 
 // THE PAPER ENDS WITH ITS CONTENT (SITE-GROUND 9; the owner, 2026-12-09: "measured to be at an appropriate dimension
-// according to the bottom text on display and width"; the chair's ruling (A): a short page's paper keeps the room a long
-// page has under its last thing, then the same dissolve). /terms is made short inside the test: its wrapper kept, its
-// sheet's children taken out of the DOM but the head and the last section (so the last thing is the long page's own).
-// ROOM = the opaque paper's foot less the last thing's bottom; SLACK = the opaque paper's width less the widest thing.
+// according to the bottom text on display and width"). RE-CAST BY SITE-GROUND 16 in the words of the eighteenth chair's
+// rulings on STOP 3 and STOP 3b (2026-12-11; the claim "a short page keeps a long page's room" gave way to the centring):
+// ON A PAGE SHORTER THAN ITS WINDOW THE PAPER ENDS WITH ITS CONTENT: (1) the words stand midway between the paper's two
+// edges, each taken at the middle of its fade (by the box), within 2 px; (2) NO LINE AND NO CONTROL STANDS IN A FADE: by
+// the box never negative, as rendered never under 12 px of clear paper in the worst column; (3) a long page is unchanged
+// (its room 80 and its reading relation 114). /terms is made short inside the test: its wrapper kept, its sheet's
+// children taken out of the DOM but the head and the last section (so the last thing is the long page's own).
+// ROOM = the opaque paper's foot less the last thing's bottom; SLACK = the opaque paper's width less the widest thing;
+// SPARE = main's room above the first thing and under the last thing together.
 async function paperRoom(page) {
   return page.evaluate(() => {
     window.scrollTo(0, document.documentElement.scrollHeight);
     const sy = window.scrollY;
     const main = document.querySelector('main#main-content');
     const mr = main.getBoundingClientRect();
-    let last = -Infinity; let widest = 0;
+    let first = Infinity; let last = -Infinity; let widest = 0;
     for (const e of main.querySelectorAll('*')) {
       const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
       if (!own && !/^(INPUT|BUTTON|SELECT|TEXTAREA|IMG|SVG|CANVAS|VIDEO|A)$/i.test(e.tagName)) continue;
@@ -1020,14 +1025,15 @@ async function paperRoom(page) {
       if (cs.visibility !== 'visible' || cs.display === 'none' || cs.position === 'fixed') continue;
       const r = e.getBoundingClientRect();
       if (r.width < 1 || r.height < 1) continue;
-      last = Math.max(last, r.bottom + sy); widest = Math.max(widest, r.width);
+      first = Math.min(first, r.top + sy); last = Math.max(last, r.bottom + sy); widest = Math.max(widest, r.width);
     }
     const mc = getComputedStyle(main); const pc = getComputedStyle(main, '::before');
     const v = (k) => parseFloat(mc.getPropertyValue(k)) || 0;
     const boxFoot = mr.bottom + sy - parseFloat(pc.bottom);
     const left = Math.max(0, mr.left + parseFloat(pc.left) + v('--wash-dl'));
     const right = Math.min(document.documentElement.clientWidth, mr.left + parseFloat(pc.left) + parseFloat(pc.width) - v('--wash-dr'));
-    return { room: Math.round(boxFoot - v('--wash-db') - last), slack: Math.round(right - left - widest), last: Math.round(last), mainBottom: Math.round(mr.bottom + sy) };
+    return { room: Math.round(boxFoot - v('--wash-db') - last), slack: Math.round(right - left - widest), last: Math.round(last), mainBottom: Math.round(mr.bottom + sy),
+      spare: Math.round(first - (mr.top + sy) + (mr.bottom + sy) - last) };
   });
 }
 async function makeShort(page) {
@@ -1039,7 +1045,8 @@ async function makeShort(page) {
   await raf(page);
 }
 
-test('on a washed page the paper ends with its content: a short page keeps a long page\'s room and the reading relation', async ({ page }) => {
+test('on a washed page the paper ends with its content: a short page\'s words stand midway in its paper, no line in a fade, and the reading relation', async ({ page }) => {
+  const { default: sharp } = await import('sharp');
   await freshPage(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/terms', { waitUntil: 'domcontentloaded' });
@@ -1049,8 +1056,14 @@ test('on a washed page the paper ends with its content: a short page keeps a lon
   expect(long, '/terms whole: the long page\'s room (80) and the reading relation (114)').toMatchObject({ room: 80, slack: 114 });
   await makeShort(page);
   const short = await paperRoom(page);
-  expect(short.mainBottom - short.last - (long.mainBottom - long.last), 'presence control: the short page is short (main reaches far past its last thing)').toBeGreaterThan(100);
-  expect(short, '/terms made short: the same room and the same relation').toMatchObject({ room: 80, slack: 114 });
+  expect(short.spare - long.spare, 'presence control: the short page is short (main reaches far past its things, above and below together)').toBeGreaterThan(100);
+  expect(short, '/terms made short: the same reading relation').toMatchObject({ slack: 114 });
+  const p = await paperAsSeen(page, sharp);
+  const headRoom = p.first - (p.boxTop + p.dt / 2); const footRoom = (p.boxBottom - p.db / 2) - p.last;
+  expect(Math.abs(headRoom - footRoom), `/terms made short: the words midway between the fades' middles (${headRoom.toFixed(1)} above, ${footRoom.toFixed(1)} under)`).toBeLessThanOrEqual(2);
+  const say = `/terms made short: by the box ${p.boxAbove.toFixed(1)} / ${p.boxBelow.toFixed(1)}, as rendered ${p.clearAbove.toFixed(1)} / ${p.clearBelow.toFixed(1)}`;
+  expect(Math.min(p.boxAbove, p.boxBelow), say).toBeGreaterThanOrEqual(0);
+  expect(Math.min(p.clearAbove, p.clearBelow), say).toBeGreaterThanOrEqual(12);
 });
 
 // (c) AS THE CHAIR RE-READ IT (2026-12-09): a child of main BEFORE the wrapper stands on the paper as today; a child
@@ -1089,10 +1102,17 @@ test('on a washed page a second child of main stands on the paper as today befor
 // 1440 by 900 and at 1440 by 1400, read as seen over the centre column's span (the mean seen edge across the column's
 // width; a pixel is paper as seen at alpha 0.5 or more): the painting above the paper's seen head equals the painting
 // below its seen foot, and the paper above the first line equals the paper under the last line, each to 10 px.
+// RE-CAST BY SITE-GROUND 16 (the eighteenth chair's order of 2026-12-11, line 4 under line 2: the two pairs hold as far
+// as THE FLOOR lets them, and where it does not the miss is printed): on Verify and New password wherever they fit their
+// window at a desk (main not past its floor), at 1440 by 900 and 1440 by 1400, as seen: the painting above the seen head
+// and the paper above the first line together equal the paper under the last line and the painting below the seen foot
+// together (the lines in the middle as seen), to 10 px; and the paper above the first line equals the paper under the
+// last to 10 px, OR, where the floor holds the foot lower, the opaque paper under the last line or control stands at the
+// floor (0 to 2 px by the box) and no lower.
 // Read here on Verify and New password (siteWash.css 2c and 2d; the pairs printed by site-ground/tools/paperPairs.mjs).
 // The paper is rendered alone in the page (black on white: the painting, the veil, the content, the header, the footer
-// and every fixed layer hidden) and its alpha read from the picture. A page that stands in the band or long at a window
-// is not short there (the centring leaves no room under the sheet) and is not read. A tree where the page does not
+// and every fixed layer hidden) and its alpha read from the picture. A page that is long at a window (main past its
+// floor) does not fit there and is not read. A tree where the page does not
 // stand on the wash (the sign-in pages before their lane joins) skips the page by name.
 const SEEN_PAGES = [['/verify-email', 'Verify'], ['/set-new-password', 'New password']];
 test('on a short washed page the paper as seen stands even about the lines (Verify, New password)', async ({ page }) => {
@@ -1122,7 +1142,8 @@ test('on a short washed page the paper as seen stands even about the lines (Veri
         }
         const pc = getComputedStyle(main, '::before');
         const sg = main.querySelector(':scope > .sg'); const sheet = sg.querySelector(':scope > .sg-sheet');
-        const slack = sg.getBoundingClientRect().bottom - parseFloat(getComputedStyle(sg).paddingBottom) - sheet.getBoundingClientRect().bottom;
+        const fits = mr.height <= parseFloat(getComputedStyle(main).minHeight) + 0.5 && !!sg && !!sheet;
+        const db = parseFloat(getComputedStyle(main).getPropertyValue('--wash-db')) || 0;
         const footers = [...document.querySelectorAll('footer')].filter((f) => !main.contains(f));
         const s = document.createElement('style');
         s.textContent = `html, body, #root, .page-wash { background: #fff !important; }
@@ -1130,10 +1151,10 @@ test('on a short washed page the paper as seen stands even about the lines (Veri
           main#main-content > * { visibility: hidden !important; } header, footer, nav { visibility: hidden !important; }`;
         document.head.appendChild(s);
         for (const e of document.querySelectorAll('body *')) if (getComputedStyle(e).position === 'fixed') e.style.setProperty('visibility', 'hidden', 'important');
-        return { hdr: mr.top, first, last, L, R, slack, ftr: footers[footers.length - 1].getBoundingClientRect().top,
+        return { hdr: mr.top, first, last, L, R, fits, db, ftr: footers[footers.length - 1].getBoundingClientRect().top,
           boxTop: mr.top + parseFloat(pc.top), boxBottom: mr.bottom - parseFloat(pc.bottom) };
       });
-      if (g.slack <= 0.5) continue;
+      if (!g.fits) continue;
       await page.waitForTimeout(200);
       const { data, info } = await sharp(await page.screenshot({ fullPage: true })).greyscale().raw().toBuffer({ resolveWithObject: true });
       const W = info.width; let sh = 0; let sf = 0; let n = 0;
@@ -1148,10 +1169,134 @@ test('on a short washed page the paper as seen stands even about the lines (Veri
       const head = sh / n; const foot = sf / n;
       const above = head - g.hdr; const below = g.ftr - foot; const roomA = g.first - head; const roomB = foot - g.last;
       const say = `${name} at 1440x${height}: painting above ${above.toFixed(1)} / below ${below.toFixed(1)}; paper above the first line ${roomA.toFixed(1)} / under the last ${roomB.toFixed(1)}`;
-      expect(Math.abs(above - below), say).toBeLessThanOrEqual(10);
-      expect(Math.abs(roomA - roomB), say).toBeLessThanOrEqual(10);
+      const atFloor = g.boxBottom - g.db - g.last;
+      expect(Math.abs(above + roomA - (below + roomB)), `${say}: the lines in the middle as seen`).toBeLessThanOrEqual(10);
+      if (Math.abs(roomA - roomB) > 10) {
+        expect(roomB > roomA && atFloor >= 0 && atFloor <= 2, `${say}: the pair misses by ${(roomB - roomA).toFixed(1)}, so the foot must stand at the floor (by the box ${atFloor.toFixed(1)} under the last line)`).toBe(true);
+      }
       read++;
     }
   }
-  if (read === 0) test.skip(true, 'neither Verify nor New password stands short on the wash in this tree');
+  if (read === 0) test.skip(true, 'neither Verify nor New password fits its window on the wash in this tree');
+});
+
+// THE FLOOR AND THE CENTRING (SITE-GROUND 16; the eighteenth chair's order of 2026-12-11: 1 the shape and the fades as
+// drawn, 2 THE FLOOR, 3 a long page as before to the pixel, 4 the centring, 5 no step but one). The paper read at rest
+// as above (the paper alone, black on white) and by its box (main::before as laid out, the fades' own depths).
+// BY THE BOX: the first line less (the box top + the head fade's depth), (the box foot less the foot fade's depth) less
+// the last line or control. AS RENDERED: over the column's span, the worst column's run of clear paper (alpha 0.95 or
+// more) above the first line and under the last line or control.
+async function paperAsSeen(page, sharp) {
+  const g = await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    const main = document.querySelector('main#main-content'); const mr = main.getBoundingClientRect();
+    let first = Infinity; let last = -Infinity; let L = Infinity; let R = -Infinity;
+    for (const e of main.querySelectorAll('*')) {
+      if (e.closest('svg') && e.tagName.toLowerCase() !== 'svg') continue;
+      const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!own && !/^(INPUT|BUTTON|SELECT|TEXTAREA|IMG|SVG|CANVAS|VIDEO|A)$/i.test(e.tagName)) continue;
+      const cs = getComputedStyle(e); const r = e.getBoundingClientRect();
+      if (cs.visibility !== 'visible' || cs.display === 'none' || +cs.opacity === 0 || cs.position === 'fixed' || r.width < 1 || r.height < 1) continue;
+      first = Math.min(first, r.top); last = Math.max(last, r.bottom); L = Math.min(L, r.left); R = Math.max(R, r.right);
+    }
+    const mc = getComputedStyle(main); const pc = getComputedStyle(main, '::before');
+    const v = (k) => parseFloat(mc.getPropertyValue(k)) || 0;
+    const footers = [...document.querySelectorAll('footer')].filter((f) => !main.contains(f));
+    const sg = main.querySelector(':scope > .sg');
+    const out = { hdr: mr.top, first, last, L, R, ftr: footers[footers.length - 1].getBoundingClientRect().top,
+      fits: mr.height <= parseFloat(mc.minHeight) + 0.5, grid: mc.display === 'grid', rootTop: sg ? getComputedStyle(sg).top : null,
+      boxTop: mr.top + parseFloat(pc.top), boxBottom: mr.bottom - parseFloat(pc.bottom), dt: v('--wash-dt'), db: v('--wash-db') };
+    const s = document.createElement('style');
+    s.textContent = `html, body, #root, .page-wash { background: #fff !important; }
+      .page-wash main#main-content::before { background: #000 !important; }
+      main#main-content > * { visibility: hidden !important; } header, footer, nav { visibility: hidden !important; }`;
+    document.head.appendChild(s);
+    for (const e of document.querySelectorAll('body *')) if (getComputedStyle(e).position === 'fixed') e.style.setProperty('visibility', 'hidden', 'important');
+    return out;
+  });
+  await page.waitForTimeout(200);
+  const { data, info } = await sharp(await page.screenshot({ fullPage: true })).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const W = info.width; const A = (x, y) => (y < 0 || y >= info.height ? 0 : 1 - data[y * W + x] / 255);
+  let sh = 0; let sf = 0; let n = 0; let clearAbove = Infinity; let clearBelow = Infinity;
+  for (let x = Math.max(0, Math.round(g.L)); x < Math.min(W, Math.round(g.R)); x++) {
+    let hd = null; let ft = null;
+    for (let y = Math.max(0, Math.ceil(g.hdr), Math.floor(g.boxTop)); y < Math.min(info.height, Math.ceil(g.boxBottom)); y++) {
+      if (A(x, y) >= 0.5) { if (hd === null) hd = y; ft = y + 1; }
+    }
+    if (hd !== null) { sh += hd; sf += ft; n++; }
+    let y = Math.floor(g.first) - 1; while (y >= 0 && A(x, y) >= 0.95) y--; clearAbove = Math.min(clearAbove, g.first - (y + 1));
+    y = Math.ceil(g.last); while (y < info.height && A(x, y) >= 0.95) y++; clearBelow = Math.min(clearBelow, y - g.last);
+  }
+  const head = sh / n; const foot = sf / n;
+  return { ...g, n, above: head - g.hdr, below: g.ftr - foot, roomA: g.first - head, roomB: foot - g.last,
+    lines: (g.first + g.last) / 2 - (g.hdr + g.ftr) / 2, clearAbove: Math.max(0, clearAbove), clearBelow: Math.max(0, clearBelow),
+    boxAbove: g.first - (g.boxTop + g.dt), boxBelow: g.boxBottom - g.db - g.last };
+}
+
+// THE FLOOR, the guarantee word for word (the chair's ruling on STOP 3b, point 1): ON EVERY WASHED PAGE AT EVERY WINDOW,
+// NO LINE AND NO CONTROL STANDS IN A FADE. By the box never negative (the first line not inside the head fade's own
+// depth, the last line or control not inside the foot fade's); as rendered never under 12 px of clear paper in the
+// worst column. Read on every page the tree washes (VIEW_GROUNDS) at the box proof's four windows.
+test('on a washed page no line and no control stands in a fade (the floor), at every window of the box proof', async ({ page }) => {
+  test.setTimeout(300_000);
+  const { default: sharp } = await import('sharp');
+  await freshPage(page);
+  const views = washedRoutes().filter((v) => !v.byPage && v.path);
+  expect(views.length, 'presence control: VIEW_GROUNDS lists washed pages with an address').toBeGreaterThan(0);
+  const misses = []; let read = 0;
+  for (const [width, height] of [[1440, 900], [800, 900], [1440, 1400], [390, 844]]) {
+    for (const { path } of views) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await settleChrome(page, { pinned: width >= 1024 });
+      if (await page.locator('.page-wash main#main-content').count() === 0) {
+        test.info().annotations.push({ type: 'skip-page', description: `${path} does not stand on the wash in this tree` });
+        continue;
+      }
+      const p = await paperAsSeen(page, sharp);
+      expect(p.n, `presence control: ${path} at ${width}x${height}: the paper is seen across the column`).toBeGreaterThan(100);
+      if (p.boxAbove < 0 || p.boxBelow < 0 || p.clearAbove < 12 || p.clearBelow < 12) {
+        misses.push(`${path} at ${width}x${height}: by the box ${p.boxAbove.toFixed(1)} above the first line / ${p.boxBelow.toFixed(1)} under the last; as rendered ${p.clearAbove.toFixed(1)} / ${p.clearBelow.toFixed(1)}`);
+      }
+      read++;
+    }
+  }
+  expect(read, 'presence control: pages were read').toBeGreaterThanOrEqual(views.length);
+  expect(misses, 'a line or a control stands in a fade').toEqual([]);
+});
+
+// THE CENTRING (the chair's ruling 1 and line 4 of the order): wherever the whole paper stands inside the window, the
+// lines stand at the room's middle (the header's foot to the footer's top), as far as the floor lets them. New password
+// at 1440 by 900 is the owner's own example; at 1440 by 1080 and Verify at 1440 by 900 the same. ON A PHONE NOTHING IS
+// CENTRED AND NOTHING IS BUILT (the chair's ruling 2): at 390 by 844 main is not laid out by the centring and the sheet's
+// root is not moved.
+test('on a washed page that fits its window the lines stand in the middle of the room, and a phone is not touched', async ({ page }) => {
+  test.setTimeout(120_000);
+  const { default: sharp } = await import('sharp');
+  await freshPage(page);
+  let read = 0;
+  for (const [path, name, heights] of [['/set-new-password', 'New password', [900, 1080]], ['/verify-email', 'Verify', [900]]]) {
+    for (const height of heights) {
+      await page.setViewportSize({ width: 1440, height });
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await settleChrome(page);
+      if (await page.locator('.page-wash main#main-content').count() === 0) {
+        test.info().annotations.push({ type: 'skip-page', description: `${name} does not stand on the wash in this tree` });
+        continue;
+      }
+      const p = await paperAsSeen(page, sharp);
+      expect(p.fits, `presence control: ${name} at 1440x${height} fits its window (main is not past its floor)`).toBe(true);
+      expect(p.above > 0 && p.below > 0, `presence control: ${name} at 1440x${height}: the whole paper stands inside the window`).toBe(true);
+      expect(Math.abs(p.lines), `${name} at 1440x${height}: the lines' middle stands ${p.lines.toFixed(1)} px from the room's middle`).toBeLessThanOrEqual(2);
+      read++;
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await settleChrome(page, { pinned: false });
+    if (await page.locator('.page-wash main#main-content').count() === 0) continue;
+    const phone = await paperAsSeen(page, sharp);
+    expect(phone.grid, `${name} at 390x844: main is not laid out by the centring`).toBe(false);
+    expect(phone.rootTop, `${name} at 390x844: the sheet's root is not moved`).toBe('0px');
+  }
+  if (read === 0) test.skip(true, 'neither New password nor Verify stands on the wash in this tree');
 });

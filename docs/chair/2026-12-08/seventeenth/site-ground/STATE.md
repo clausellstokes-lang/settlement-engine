@@ -2455,3 +2455,145 @@ RESUME PLAN (a successor starts from this alone, with the ruling above):
    the STOP 3 ruling), the owner's line.
 4. Still left whole: the shapes' branch, the paper's cost, the ground's one join; RULING 3 C (every wash case of the
    spec by name at e40a830, c791143dc and the tip); RULING 2's NOT GUARANTEED sentence; RULING 3 D's line.
+
+## SITE-GROUND 16
+
+`git rev-parse HEAD` at the seat's start, after a fast-forward to the lane's remote tip: 51ad87fd325f76db15285d0b098cd5aef5339617
+(as the start file expects). The lane's one writer from 2026-12-11 14:44 UTC. ONE UNIT: the foot's floor and the band's
+centring, one design, measure-first, at a desk only, under the chair's ORDER (the start file): 1 the shape and the fades
+as drawn; 2 THE FLOOR; 3 a long page today's to the pixel (and the phone); 4 the centring; 5 no step but one.
+
+### THE TREES (scratch, outside the repository, never committed)
+`mb` = this lane's tip with `lane/site-page-signin-2026-12-08` at its later tip 9748394ba (P4's pictures on 2967f1476)
+merged `--no-commit`, NO scratch room. Three conflicts, both sides: App.jsx (the sign-in lane's `SIGNIN_ADDRESS_MODE[view]
+? 'home' : view` inside this lane's call with `params` and `search`, twice), pageBackgrounds.js (WASH_NAMES the union;
+VIEW_GROUNDS both sides), siteGrammarSheet.test.js (both describes). Generator `--check` OK, 7 outlines. WASHED PAGES
+THERE: the seven reading pages (/terms, /refunds, /privacy, /first-hundred, /about/what-this-is, /roadmap, /about/guide)
+and the three mail pages (/set-new-password, /verify-email, /confirm-email); /signin, /register and /reset-password open
+the pop-up over the landing. `m13` = this lane's tip with the sign-in lane at 14ce9f7cb (two conflicts as SITE-GROUND 15
+recorded), where all 13 pages are washed: the box proof's own tree. Served builds (`npx vite build --mode e2e`): 4200 =
+`mb` base, 4201 = `mb` built, 4202 = `m13` base, 4203 = `m13` built, 4211 to 4215 the plants.
+E2E in the container: a scratch config in the scratch tree (`pw.scratch.config.mjs`: the repository's config spread, no
+webServer, one worker, traces off, the chromium project launched with `executablePath: '/opt/pw-browsers/chromium'`),
+`E2E_BASE_URL=<served build> sh scripts/gate-tail.sh npx playwright test -c pw.scratch.config.mjs
+e2e/pinned-footer.spec.js --project=chromium -g "<name>" --trace off --reporter=line`, the lane's spec copied into the
+scratch tree. `playwright install` never run.
+
+### THE FIRST MEASURE (base `mb` 4200, and the design injected in the page; sent to the chair as message (1))
+The sheet's insets measured at 1440 and 800 wide: the reading pages 48 above the first line, 80 under the last (Roadmap
+64); the sign-in family 1 above, 64 under (New password 65). Today 2c's K assumes 48 and 64 + 16 = 80 minus 16: every
+fitting page stands with its lines 8 px (reading) or 23.5 px (sign-in family) above the room's middle.
+| page (1440 wide) | long today and built | today: band / short | built: fits, held above the middle / centred | step at the long edge | floor over the mirror |
+| --- | --- | --- | --- | --- | --- |
+| Verify, Confirmed | to 628 | 629-743 / 744+ | 629-662 (worst 11.1) / 663+ | 64 | 89.6 |
+| New password | to 762 | 763-877 / 878+ | 763-796 (worst 8.6) / 797+ | 64 | 67.4 |
+| First hundred | to 1064 | 1065-1177 / 1178+ | none / 1065+ | 64.4 | 8.5 |
+| Roadmap | to 1968 | 1969-2071 / 2072+ | none / 1969+ | 51.4 | 2.1 |
+| Terms, Refunds, Privacy, About, Guide | to 3981, 4140, 5828, 11069 (every height swept) | - | - | 68 to 78 (beyond 2160) | - |
+THE FLOOR TODAY (by the box / as rendered, under the last line or control, fitting rows): New password -29.1 to -37.5 /
+11.4 to 3.4; Verify and Confirmed -18.1 to -27.5 / 24.4 to 15.4; the head 1 / 16.6 to 17.2 (not a fault). HEIGHTS WHERE A
+PAGE NEWLY SCROLLS: NONE (main's growth equal to the base at every swept height).
+
+### THE CURE (BUILT, `src/styles/siteWash.css` alone; 2c replaced, 2d's comment brought in line)
+WHAT A PERSON SEES: on every washed page that fits its window at a desk the words stand in the middle of the room
+between the header and the footer (to 0.5 px), and no line and no control stands in the paper's fade; a long page and
+every phone page are as before to the pixel.
+HOW: at a desk, where the sheet's root is main's only child, main lays it out as a grid at its head (`align-content:
+start`); the root keeps its own height and, on a page that fits, is moved down by its relative offset `top`, read from
+the free room (main's floor less the root's own height, the root's percentage of its grid area): max(0, min(free / 2 +
+KAPPA, free + tail - room, free x 10000)). KAPPA is the asymmetry of the root's paddings and the sheet's insets about the
+lines; the second term holds the paper's foot inside the footer's band (the room under the last line given up only down
+to the floor); the third is the step: 0 while the page is long, the whole offset from the first fitting pixel. No box
+is resized, no flow moves, the document is not taller: a relative offset (no stacking context, no new containing
+block: the root was already positioned). The paper's head stands on the sheet's head (as before); its foot on a fitting
+page is the mirror (the dissolve's middle lines the same distance from the first and the last line, as seen through
+2d's pair) held between THE FLOOR (the opaque paper reaches `--wash-room`, 0 px, under the last line or control) and
+the footer's band (`--wash-fband` above main's foot); on a long page `--wash-fband`, as 2b sets it. The sheet's insets
+are declared per outline in the ground's own file: `--wash-lead` and `--wash-tail` (48 / 80 by default, Roadmap's tail
+64, the sign-in family's 1 / 64, the family's least). No page lane's file is touched. No script; the first painted
+frame is final (one layout pass: grid, relative offset, anchors).
+THE BROWSERS: as 2c before (inside `@supports (anchor-name)`, `:has()`); `svh`, grid and relative percentages are in
+every browser that has anchor positioning.
+
+### THE ARMS (`e2e/pinned-footer.spec.js`, chromium, by name; red at the base, green built, a plant red)
+| case | `mb` base 4200 | built 4201 | plant (scratch copy only) |
+| --- | --- | --- | --- |
+| NEW `no line and no control stands in a fade` (every washed page of the tree, 1440x900, 800x900, 1440x1400, 390x844, by the box and as rendered) | RED, 8 rows: New password, Verify, Confirmed at 1440x900 and 1440x1400, Verify and Confirmed at 800x900 (worst -37.5 by the box, 3.4 rendered) | GREEN | p1, the floor's term taken out of the foot: RED, 10 rows (Verify -74.5 / 0.9) |
+| the same on `m13` (13 pages) | RED, 10 rows | GREEN | |
+| NEW `lines stand in the middle of the room, and a phone is not touched` (New password 1440x900 and 1440x1080, Verify 1440x900, within 2 px; both at 390x844: main not a grid, the root not moved) | RED: New password at 1440x900 -24.0 | GREEN (also on `m13`) | p2, the root's offset taken out: RED (-150.2); p2b, 2c's media from 300 px: RED (390x844: main laid out by the centring) |
+| RE-CAST :1042 `the paper ends with its content: ...` | RED: (1) 16.0 off | GREEN | p3, the paper stretched to main's foot: RED (108.5 above, 201.2 under) |
+| RE-CAST :1098 `the paper as seen stands even about the lines` | RED: Verify 1440x900, the lines 47.0 off as seen | GREEN | p4, `--wash-room: 20px`: RED (the pair misses by 109.0 and the foot stands 20.0 under the floor) |
+Every plant was made in the scratch tree's copy only and rebuilt; the scratch file's sha256 before the plants and after:
+47c94cdd2c3fd6582116e8d8b0a229f28d5460145b07112cfc36ad4719d16400, equal to the lane's file built. The lane's file at the
+seat's start: db1d784118654766ee9b139819df96c17d63f455c4239cd44ad754feaffb8879.
+EVERY WASHED-PAGE CASE OF THE SPEC on 4201 (`-g "washed page"`, 8 cases: :729, :789, :940, :1048, :1071, :1118, :1240,
+:1273): 8 passed. UNIT FILES by name (`siteGrammarSheet`, `washWrapper`, `washOutlines`): 3 files green (39 passed, 2
+skipped, as at the base).
+
+### THE READER'S TABLE (the two re-cast cases; nothing else of either case changes)
+| case | the check, old | the check, new | the guarantee, before | the guarantee, after |
+| --- | --- | --- | --- | --- |
+| :1042, title old `... a short page keeps a long page's room and the reading relation`, new `... a short page's words stand midway in its paper, no line in a fade, and the reading relation` | presence: `short.mainBottom - short.last - (long.mainBottom - long.last) > 100`; claim `toMatchObject({ room: 80, slack: 114 })` on /terms made short | presence: the same spare room, counted above the first thing and under the last together (`short.spare - long.spare > 100`); claim: `slack: 114`; the words midway between the fades' middles by the box within 2 px; by the box >= 0 above and under; as rendered >= 12 above and under | "a short page's paper keeps the room a long page has under its last thing, then the same dissolve" | ON A PAGE SHORTER THAN ITS WINDOW THE PAPER ENDS WITH ITS CONTENT: (1) the words stand midway between the paper's two edges, each taken at the middle of its fade; (2) no line and no control stands in a fade (by the box never negative, as rendered never under 12 px); (3) a long page is unchanged (the long page's own line, room 80 and relation 114, kept) |
+| :1098 (title kept) | presence: the root keeps room under the sheet (`slack > 0.5`); `abs(above - below) <= 10`; `abs(roomA - roomB) <= 10` | presence: the page fits its window (main not past its floor); `abs(above + roomA - (below + roomB)) <= 10` (the lines in the middle as seen); where `abs(roomA - roomB) > 10`, the paper under the last line is the more and its opaque foot stands 0 to 2 px under the last line by the box | "the painting above the paper's seen head equals the painting below its seen foot, and the paper above the first line equals the paper under the last line, each to 10 px" | the lines in the middle as seen to 10 px; the two pairs to 10 px AS FAR AS THE FLOOR LETS THEM, and where it does not, the foot at the floor and no lower (the miss printed: Verify 89.6, New password 67.4) |
+Why :1098 changed (the chair was told in message (1), struck nothing yet): under the order the floor wins on Verify and
+New password by 67 to 90 px, and the old presence (`slack`) no longer exists in the design, so unchanged it would have
+skipped itself.
+
+### THE BOX PROOF (`tools/builtBoxes.mjs`, base beside built, 1440x900, 800x900, 1440x1400, 390x844)
+`mb` (10 pages, 40 rows) and `m13` (13 pages, 52 rows): main, footer and document EQUAL ON ALL 92 ROWS (nothing scrolls
+further). Every long row and every 390x844 row: 0 boxes moved, paper FILLS (equal). Moved (as designed: the page fits):
+`mb` 10 rows, `m13` 15 rows (New password, Verify, Confirmed at 1440x900, 800x900, 1440x1400; First hundred 1440x1400;
+on `m13` also Reset at 1440x900, 800x900, 1440x1400 and Sign in, Create your account at 1440x1400): every box of the
+sheet moved down by one offset, fixed 0, shell 0. The tool's exit is 1 by its own old rule (a moved row is OTHER unless
+`slack`); read row by row as above.
+
+### THE SWEEP BEFORE AND AFTER (`tools/sweep.mjs`; the rows under `floor/`: `sw-base.txt` 4200, `sw-built.txt` 4201,
+1440 wide, 600 to 1100 every 20, 1400, 2160, on First hundred, Roadmap, New password, Verify, Confirmed; `swl-*` the five
+long reading pages at 600, 900, 1400, 2160; `sw-*800.txt` 800 wide; `bx10.txt`, `bx13.txt` the box proof)
+On the rows that fit with the whole paper inside the window, worst, base / built:
+| reading | base | built |
+| --- | --- | --- |
+| the lines' middle from the room's middle | -75.1 (Verify 640) | -11.1 (Verify 640, held above by the floor), 0 to -0.5 from 663 (Verify) and 797 (New password) |
+| clear paper under the last line, by the box | -37.5 (New password 920 and up) | 0 (the floor) |
+| the same as rendered | 3.4 (New password 920 and up) | 24.4 (First hundred 1080 and up) |
+| clear paper above the first line, as rendered | 16.6 | 16.6 (unchanged) |
+| painting above less below (the first pair) | 58.1 | 89.6 (Verify: the floor's miss, printed) |
+| paper above the first line less under the last (the second pair) | -146.9 | -89.8 (Verify: the same miss) |
+The built rows equal the design injected in the page on every one of the 140 rows. The pairs per height for New password
+and Verify (ruling 1 (a)'s print, every 20 px from the shortest height where the whole paper is inside the window to
+1100) are the `paint` and `room` columns of `sw-built.txt`: New password 66.4 / -67.4 from 800, Verify 89.6 / -89.6 from
+680, constant (the floor's miss, nothing else).
+AT 800 WIDE (no pinned footer, the room to the window's foot): the band held above the middle is longer (KAPPA grows by
+the footer's band): New password -34.1 at 780, centred (-0.5) from 900; Verify -36.6 at 640, -6.6 at 700, 0 from 780;
+First hundred -2.1 at 1080. The floor 0 to 1 by the box, 25 to 41 as rendered. Today at 800: -98.1, -100.6, -82.1.
+
+### FOR THE OWNER (what a visitor sees change; each his to strike)
+1. At a desk, New password, Verify and Confirmed (and the sign-in pages wherever they are still pages) now stand with
+   their words in the middle of the painting whenever the page fits the window, from about 800 px high (New password)
+   and 663 px (Verify) up; before, the words stood 24 px high at 900 and up to 75 px high just above the height where
+   the page stops scrolling.
+2. The paper under the last button or link reaches past it on every washed page: on Verify and Confirmed the "Go to
+   sign in" button and on New password the last link no longer sit in the paper's fade. The paper's foot therefore
+   stands lower than the paper's head is high: on Verify the painting below the paper is 89.6 px less than above it, on
+   New password 67.4 px (the floor wins over the even paper, as ruled).
+3. First hundred at 1440 by 1100 and taller, and Roadmap when it fits (about 1970 px high and taller), stand in the
+   middle too; the long reading pages (Terms, Refunds, Privacy, About, Guide) and every phone page are unchanged to the
+   pixel.
+4. THE ONE STEP (the chair's line 5, his to strike): when the window is dragged taller through the one height where a
+   page stops scrolling, the words step down once: Verify and Confirmed at 629 px by 64 px; New password at 763 px by
+   64 px; First hundred at 1065 px by 64.4 px; Roadmap at 1969 px by 51.4 px (the long reading pages only beyond 2160,
+   by 68 to 78 px). Everywhere else they move with the window by no more than its change.
+5. NO PAGE NEWLY SCROLLS: none scrolls sooner or further than before (main, footer and document equal on all 92 rows).
+FOR THE OWNER (ruling 3 D): nothing you see changes by the re-cast of the two cases; they now hold what is built.
+NOT GUARANTEED (ruling 2's sentence): on a phone a short page begins under the painting at the page's head; it is not
+centred in the window.
+FOR THE OWNER'S SIGNING: nothing (no size, first-paint figure, census row, golden or picture baseline moves; the pairs
+block of 2d is not re-printed).
+WORDS: none changed.
+
+### OPTIONAL FOLLOW-UPS (named, not built)
+1. `tools/paperPairs.mjs` reads "short" by the old room under the sheet (`slack`), which the design no longer keeps: its
+   `--print` and `--check` now find no page short. Re-cast its test to "fits" before the pairs are printed again.
+2. `--wash-lead` and `--wash-tail` are declared by hand from the measure (as the pairs once were not): a tool could
+   print them per family and check them, as paperPairs does the pairs.
+3. `tools/builtBoxes.mjs` classifies a moved row by the old `slack`; a "fits" reading would let its exit code stand alone.

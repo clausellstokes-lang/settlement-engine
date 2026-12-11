@@ -1,0 +1,18 @@
+800x640 | /set-new-password | long grow 122.4 slack 0 free -122.4 top 0 | inside | paint 13.1/115.6 (-102.5) | room 78.1/189.4 (-111.3) | lines -106.9 | box 1/65 | rend 17/89.6 | last A:Back to sign in
+800x700 | /set-new-password | long grow 62.4 slack 0 free -62.4 top 0 | inside | paint 13.1/115.6 (-102.5) | room 78.1/189.4 (-111.3) | lines -106.9 | box 1/65 | rend 17/89.6 | last A:Back to sign in
+800x780 | /set-new-password | band grow 0 slack 0 free 17.6 top 0 | inside | paint 26.6/115.2 (-88.6) | room 82.2/189.8 (-107.6) | lines -98.1 | box 1/65 | rend 16.6/90 | last A:Back to sign in
+800x900 | /set-new-password | band grow 0 slack 0 free 137.6 top 0 | inside | paint 161.7/133.8 (27.9) | room 67.1/171.2 (-104.1) | lines -38.1 | box 1/44.7 | rend 16.6/73 | last A:Back to sign in
+800x1080 | /set-new-password | short grow 0 slack 75.9 free 165.8 top 0 | inside | paint 265.7/275 (-9.3) | room 67.2/106 (-38.8) | lines -24 | box 1/-37.5 | rend 16.7/3.9 | last A:Back to sign in
+800x1400 | /set-new-password | short grow 0 slack 235.9 free 165.8 top 0 | inside | paint 425.7/435 (-9.3) | room 67.2/106 (-38.8) | lines -24 | box 1/-37.5 | rend 16.7/3.9 | last A:Back to sign in
+800x640 | /verify-email | band grow 0 slack 0 free 11.6 top 0 | inside | paint 22/90 (-68) | room 80.8/214 (-133.2) | lines -100.6 | box 1/64 | rend 16.6/105 | last BUTTON:Go to sign in
+800x700 | /verify-email | band grow 0 slack 0 free 71.6 top 0 | inside | paint 85.7/90 (-4.3) | room 77.1/214 (-136.9) | lines -70.6 | box 1/64 | rend 16.6/105 | last BUTTON:Go to sign in
+800x780 | /verify-email | band grow 0 slack 0 free 151.6 top 0 | inside | paint 175.7/118.7 (57) | room 67.1/185.3 (-118.2) | lines -30.6 | box 1/29.7 | rend 16.6/71 | last BUTTON:Go to sign in
+800x900 | /verify-email | short grow 0 slack 52.9 free 165.8 top 0 | inside | paint 242.7/228.9 (13.8) | room 67.2/128 (-60.8) | lines -23.5 | box 1/-27.5 | rend 16.7/15.9 | last BUTTON:Go to sign in
+800x1080 | /verify-email | short grow 0 slack 142.9 free 165.8 top 0 | inside | paint 332.7/318.9 (13.8) | room 67.2/128 (-60.8) | lines -23.5 | box 1/-27.5 | rend 16.7/15.9 | last BUTTON:Go to sign in
+800x1400 | /verify-email | short grow 0 slack 302.9 free 165.8 top 0 | inside | paint 492.7/478.9 (13.8) | room 67.2/128 (-60.8) | lines -23.5 | box 1/-27.5 | rend 16.7/15.9 | last BUTTON:Go to sign in
+800x640 | /first-hundred | long grow 424.4 slack 0 free -424.4 top 0 | inside | paint 9.9/92.4 (-82.5) | room 108.3/205.6 (-97.3) | lines -89.9 | box 48/80 | rend 60/116.6 | last P:A member is shown by
+800x700 | /first-hundred | long grow 364.4 slack 0 free -364.4 top 0 | inside | paint 9.9/92.4 (-82.5) | room 108.3/205.6 (-97.3) | lines -89.9 | box 48/80 | rend 60/116.6 | last P:A member is shown by
+800x780 | /first-hundred | long grow 284.4 slack 0 free -284.4 top 0 | inside | paint 9.9/92.4 (-82.5) | room 108.3/205.6 (-97.3) | lines -89.9 | box 48/80 | rend 60/116.6 | last P:A member is shown by
+800x900 | /first-hundred | long grow 164.4 slack 0 free -164.4 top 0 | inside | paint 9.9/92.4 (-82.5) | room 108.3/205.6 (-97.3) | lines -89.9 | box 48/80 | rend 60/116.6 | last P:A member is shown by
+800x1080 | /first-hundred | band grow 0 slack 0 free 15.6 top 0 | inside | paint 19.8/92 (-72.2) | room 114/206 (-92) | lines -82.1 | box 48/80 | rend 68.6/117 | last P:A member is shown by
+800x1400 | /first-hundred | short grow 0 slack 85.9 free 163.8 top 0 | inside | paint 257.5/254.9 (2.6) | room 110.3/129 (-18.7) | lines -8 | box 48/7.5 | rend 68.7/32.9 | last P:A member is shown by

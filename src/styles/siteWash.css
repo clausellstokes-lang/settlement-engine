@@ -78,46 +78,61 @@
   .page-wash main#main-content::before { bottom: calc(anchor(--wash-foot top, 0px) + var(--wash-fband)); }
 }
 
-/* 2c. A SHORT PAGE STANDS IN THE MIDDLE (the owner, 2026-12-09: "the paper and text ... centered in the middle of the
-   graphic height and length wise"; the chair's ruling on SITE-GROUND 11's candidate E). At a desk <main> sets its one
-   child at its end, and the sheet's root (.sg) takes a floor: the room between the header and the footer less K, the
-   sheet's own asymmetry (the room from its last line to its root's foot less the room from its root's head to its
-   first line), and centres the sheet in it. A page shorter than that floor stands with its lines in the middle of the
-   room; a page between the floor and main's own floor (the band) stands between the middle and the top and moves
-   with its content, never by more than the line added; a page as long as main's floor or longer is laid out exactly
-   as before, since neither the floor nor either alignment has room to act on it.
-   THE PAGE'S TRAILING ROOM: a page that keeps room of its own under its last line (an empty line kept for a
-   message, a closing margin) declares it on its sheet's root, `.sg { --wash-trail: <length> }`; it is added to K,
-   and the lines and the paper are balanced about the last line the eye sees. Default 0.
-   THE PAPER FOLLOWS THE LINES: its head stands on the sheet's head (as a long page's does), and on a short page its
-   foot is the head mirrored about the middle of the room (the dissolve's middle line, dt / 2 and db / 2 inside the
-   box, the same distance from each), so the painting above equals the painting below and the paper's room above the
-   first line equals its room under the last. The foot is the greater inset of that mirror and today's foot, so on a
-   long page today's foot wins to the pixel, and between the two it moves without a jump.
+/* 2c. A PAGE THAT FITS ITS WINDOW STANDS IN THE MIDDLE (the owner, 2026-12-09: "the paper and text ... centered in the
+   middle of the graphic height and length wise"; the eighteenth chair's order of 2026-12-11, SITE-GROUND 16: 1 the
+   shape and the fades as drawn, 2 THE FLOOR, 3 a long page as before to the pixel, 4 the centring, 5 no step but one).
+   At a desk <main> lays its one child out as a grid at its head, and the sheet's root keeps its own height; then:
+   A LONG PAGE (the root taller than main's floor, the room between the header and the footer's band) is laid out
+   exactly as before: the root is not moved and the paper's foot stands where 2b sets it.
+   A PAGE THAT FITS is moved down as one block, vertically only, by the root's relative offset (no box is resized, no
+   flow moves, nothing scrolls further): its LINES stand in the middle of the room, where the paper and the room
+   under the last line allow it. The offset is read from the free room, main's floor less the root's own height (the
+   root's percentage, its grid area), so the first painted frame is final and no script places anything: the
+   lines' middle stands at the room's middle (the free room's half plus KAPPA, the root's and the sheet's asymmetry
+   about the lines), but never lower than the free room plus the room the paper can give up under the last line
+   (--wash-tail less --wash-room): the root's foot may then run under the footer's band, its paper never.
+   THE ONE STEP: at the height where a page passes from long to fitting the lines step down once, by the lesser of
+   the two (never more than the centring needs); above it they move with the window by its whole change at most,
+   and by half once they stand in the middle. Nothing else steps.
+   THE PAPER: its head stands on the sheet's head (as a long page's does). On a page that fits its foot is the head
+   mirrored about the lines (the dissolve's middle lines the same distance from the first line and the last, as SEEN
+   through 2d's pair), held between THE FLOOR (the opaque paper reaches --wash-room under the last line or control:
+   no line and no control stands in a fade) and the footer's band (--wash-fband of painting left above main's foot).
+   Where the mirror would put the last line in the fade the floor wins, and the paper's foot stands that much lower.
+   THE SHEET'S INSETS are declared per outline (below, a family): --wash-lead, the sheet's head to its first line;
+   --wash-tail, its last line or control to the sheet's foot (where a family's pages differ, the least). Measured
+   at 1440 wide on the pages as they stand; a page whose insets change declares them again.
    --sf-footer-inset is the pinned footer's band (1024 px and wider; 0px below), <main> running under it.
    ONLY WHERE THE SHEET IS MAIN'S ONLY CHILD (the chair's ruling 3 A, 2026-12-11; SITE-GROUND 9's ruling (c): every
    child of main stands on the paper, never on the bare painting): where <main> holds anything beside the sheet's root,
    none of 2c applies and the page is drawn as before 2c (its paper's head where 2b leaves it, above every child).
    A browser without anchor positioning, or without :has(), reads none of this and shows today's page. */
+.page-wash main#main-content { --wash-lead: 48px; --wash-tail: 80px; --wash-room: 0px; }
+.page-wash[data-wash="roadmap"] main#main-content { --wash-tail: 64px; }
+.page-wash[data-wash="signin"] main#main-content { --wash-lead: 1px; --wash-tail: 64px; }
 @supports (anchor-name: --wash-sheet) {
   @media (min-width: 640px) {
     .page-wash main#main-content:has(> .sg:only-child) {
-      align-content: end;
-      --wash-floor: calc(100vh - var(--sf-header-h, 0px) + var(--sf-footer-inset, 0px));
-      --wash-k: calc(var(--wash-db) + var(--wash-fband) + var(--space-9) - var(--wash-band) - var(--wash-dt) - var(--space-8));
+      display: grid;
+      align-content: start;
+      --wash-floor: calc(100svh - var(--sf-header-h, 0px));
+      --wash-kappa: calc((var(--wash-db) + var(--wash-fband) - var(--wash-band) - var(--wash-dt) - var(--sf-footer-inset, 0px)
+                          + var(--wash-tail) - var(--wash-lead)) / 2);
     }
     .page-wash main#main-content > .sg:only-child {
-      min-height: calc(var(--wash-floor) - var(--wash-k) - var(--wash-trail, 0px));
-      align-content: center;
+      --wash-free: calc(var(--wash-floor) - 100%);
+      top: max(0px, min(calc(var(--wash-free) / 2 + var(--wash-kappa)),
+                        calc(var(--wash-free) + var(--wash-tail) - var(--wash-room)),
+                        calc(var(--wash-free) * 10000)));
     }
     .page-wash main#main-content > .sg:only-child > .sg-sheet { anchor-name: --wash-sheet; }
     .page-wash main#main-content:has(> .sg:only-child)::before {
       top: calc(anchor(--wash-sheet top, calc(var(--wash-band) + var(--wash-dt))) - var(--wash-dt));
-      bottom: max(calc(anchor(--wash-foot top, 0px) + var(--wash-fband)),
-                  calc(var(--wash-floor) - anchor(--wash-sheet top, 100vh) - (var(--wash-dt) + var(--wash-db)) / 2
-                       + clamp(calc(4 * (var(--wash-db) + var(--wash-fband) - anchor(--wash-sheet bottom, calc(var(--wash-db) + var(--wash-fband))))),
-                               calc(var(--wash-seen-head, 0px) - var(--wash-seen-foot, 0px)),
-                               calc(4 * (anchor(--wash-sheet bottom, calc(var(--wash-db) + var(--wash-fband))) - var(--wash-db) - var(--wash-fband))))));
+      bottom: max(var(--wash-fband), min(
+        calc(anchor(--wash-sheet bottom, 0px) + var(--wash-tail) - var(--wash-room) - var(--wash-db)),
+        max(var(--wash-fband), calc(anchor(--wash-sheet bottom, 0px) + var(--wash-tail) - var(--wash-lead)
+                                    - (var(--wash-dt) + var(--wash-db)) / 2 + var(--wash-seen-head, 0px) - var(--wash-seen-foot, 0px))),
+        calc(var(--wash-fband) + 10000 * max(0px, var(--wash-floor) - anchor(--wash-sheet top, 100000px) - var(--wash-band) - var(--wash-dt)))));
     }
   }
 }
@@ -128,11 +143,9 @@
    span (the mean of the edge seen at alpha 0.5): --wash-seen-head, px the seen head stands inside the head's middle
    line, and --wash-seen-foot, px the seen foot stands inside the foot's. 2c's mirror takes the foot up by their
    difference, so the painting above the seen head equals the painting below the seen foot and the paper above the
-   first line equals the paper under the last. The shift is bounded by four times the room the centring leaves under
-   the sheet (anchor(--wash-sheet bottom) less the root's foot padding), which is 0 on a long page and in the band:
-   there the pair does nothing and today's paper stands to the pixel, and a page growing into the band loses its
-   shift without a jump. (Four times: a notice of two lines leaves Verify at 900 high 19 px of that room, and the
-   whole shift still applies.) Default 0. The torn edge itself is not touched.
+   first line equals the paper under the last, wherever 2c's floor lets them (where it does not, the floor wins). The
+   pair acts only on a page that fits its window: on a long page today's paper stands to the pixel. Default 0. The
+   torn edge itself is not touched.
    THE PAIRS ARE PRINTED, NEVER TYPED: tools/paperPairs.mjs (under docs/chair/2026-12-08/seventeenth/site-ground/)
    measures every washed page at rest on a served build and prints the block below whole; its --check fails when the
    block is more than 2 px from what it measures. When an outline changes, run it again. Keyed on the view
