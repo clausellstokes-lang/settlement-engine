@@ -51,6 +51,7 @@ pick-up file says.
 | LOOK HOUSES 2 (builder), successor of 1 | `lane/dossier-look-houses-2026-12-11` | aeee942f9f | `prompts/START-LOOK-HOUSES-2.txt` | `LOOK HOUSES 2 BUILT <sha>` or `LOOK HOUSES 2 STOP <where>` |
 | LOOK FACE CHECK 1 (reader) | `lane/dossier-look-face-check-2026-12-11` (new, from the houses' branch at its commit 2) | ee5e103f67 | `prompts/START-LOOK-FACE-CHECK-1.txt`, with the seating message's two newer words (E-24 point 6) | `LOOK FACE CHECK 1 READ <sha>` or `LOOK FACE CHECK 1 STOP <where>` |
 | LOOK LEDGER 1 (builder), successor of LOOK MERGE 2 | `lane/dossier-look-f2-2026-12-05` | ae084c194c | `prompts/START-LOOK-LEDGER-1.txt`, with the seating message's four additions (E-24 point 7) | `LOOK LEDGER 1 BUILT <sha>` or `LOOK LEDGER 1 STOP <where>` |
+| LOOK HOUSES PICTURES 1 (pictures in the app; commits no source), BRIEFED, NOT SEATED | `lane/dossier-look-houses-pictures-2026-12-11` (new, from the houses' branch once Services' twin is built) | to be read by name at seating | `prompts/START-LOOK-HOUSES-PICTURES-1.txt` | `LOOK HOUSES PICTURES 1 TAKEN <sha>` or `LOOK HOUSES PICTURES 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -252,6 +253,16 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   for Institutions and Services together. ACCEPTED: Resources' measure (f841b5e30f; the three audiences print the
   same); SIGNIN 15's first two roads (the Library's strip in a browser, 5f1977c50; the Compendium's card at the
   component only, a6cbe3da9, because its door is shut this release).
+- A SWITCH IS PREPARED ON A BRANCH OF ITS OWN (E-30, which changes E-28 point 2 before any seat acted on it): nothing
+  of a switch is built on the look's lane before the owner's word, and THE SWITCH'S GROUND as a unit is withdrawn;
+  when a tab's switch comes due a builder cuts `lane/dossier-look-switch-<tab>-<date>` and builds it whole there, the
+  two stored records and any exact pin left red for the owner's signing; the pictures for his word and the security
+  reader's reading of the players' face are taken from that branch's own build. THE SECURITY READER'S SECOND FINDING,
+  confirmed by the chair: the twin's own players' pages hold; the frozen record of the fixture city and the two
+  players' pages of the earlier sample still carry a line that players' pages stopped carrying at the join (no
+  person's data). RULED: the towns taken again through their tool and the two pages minted again, a unit of its own
+  and the FIRST for the next seat on the look's lane. THE HOUSES' PICTURES SEAT IS BRIEFED
+  (`prompts/START-LOOK-HOUSES-PICTURES-1.txt`), to be seated once Services' twin is built.
 
 ## The owed work, carried line by line from T-68 point 5
 

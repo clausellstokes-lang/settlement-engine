@@ -1457,3 +1457,58 @@ The pick-up file beside this one is kept current; this file is the record of rul
     (Institutions on a phone: the page he was shown; built before the phone's cure; after it; and the chair's own
     drawing of the names as the app would draw them today), with the switch's price, the look's sum of the order of
     forty sittings, E-28's two rulings and the security reader's first finding in his terms.
+
+- **E-30 A SWITCH IS PREPARED ON A BRANCH OF ITS OWN (E-28 POINT 2 CHANGED); THE SECURITY READER'S SECOND FINDING,
+  STALE SAMPLE MATERIAL, AND ITS CURE; THE HOUSES' PICTURES SEAT IS BRIEFED (written 17:07 UTC on 2026-12-11).**
+  - 1. E-28 POINT 2 IS CHANGED IN ONE THING, BEFORE ANY SEAT ACTED ON IT. It accepted that, before the owner's word,
+    the 30 test files be made to read the page through one helper that names the live tab or the twin by one constant.
+    On reflection that builds a thing to throw away, makes thirty tests read at one remove, and still leaves no build
+    of the app with the tab switched. RULED INSTEAD: A SWITCH IS PREPARED WHOLE ON A BRANCH OF ITS OWN. (a) Nothing of
+    a switch is built on the look's lane before the owner's word: no test is re-pointed there and no live tab's line
+    is edited; THE SWITCH'S GROUND as a unit is withdrawn. (b) When a tab's switch comes due (its twin merged, the
+    frame's parts live, the security reader's conditions met on the twin), a builder cuts
+    `lane/dossier-look-switch-<tab>-<date>` from the look's lane and builds the switch whole there: the shared part
+    moved, the one route line, the twin out of the proving directory, the live files removed, each test made to read
+    the page as it now is (the security census first, then the other guarantees E-28 point 1 names), the census and
+    mirror rows moved; the two stored records and any exact pin are LEFT RED and listed old beside new for the owner's
+    signing, and no seat re-takes or re-pins one. (c) That branch is the app with the tab switched: the pictures for
+    the owner's word are taken from its own build, and the security reader reads the players' face on it, the mounted
+    face and not a twin in a test. (d) On his word and his signing the records are re-taken on that branch through
+    their own doors and it joins the look's lane. (e) Its one writer keeps it current with the look's lane until then.
+    The order of the six kinds of change E-28 point 2 lists stands; where they are built changes.
+  - 2. THE SUM OF E-28 POINT 3 STANDS IN ITS ORDER OF SIZE; what changes is when the work falls: the switches come
+    after the frame, not beside the twins. Until a switch's branch exists, a rebuilt tab's pictures are taken as E-29
+    point 4 rules.
+  - 3. LOOK FACE CHECK 1's SECOND FINDING (its word of 16:57 UTC, read at 17:06 UTC), WHAT THE REPOSITORY HOLDS FOR
+    ECONOMICS, read by the chair in the files and CONFIRMED. The twin's own three players' pages HOLD: every word on
+    them is on the live players' page drawn from the same stored record. TWO THINGS DO NOT: (i) the frozen record of
+    the fixture city, in its players' state, still carries the desk's line that a players' page stopped carrying at
+    the join (E-17 point 4 names the line), and no page prints it; the thorp's record is clean; (ii) the two players'
+    pages of the earlier sample of Economics, which is not the twin, each still print one of those two lines; they
+    were shown to the owner before the join and were left as they were, because E-14 point 7 mints again only a page
+    whose render by the twin changed. ITS WEIGHT: fixture towns born from public seeds, no person's data, and the
+    lines are on this record already. Why the join dropped the lines is the figures lane's question and is not
+    reasoned about here. ITS CAUSE: no guard compares a frozen town's players' state with what the product hands a
+    players' page today; the drift guard reds only a page that changed.
+  - 4. RULED, THE CURE, a unit of its own and the FIRST for the next seat on the look's lane after LOOK LEDGER 1 (not
+    now: a twin is in building on those towns): MEASURE FIRST, then (a) the two frozen towns of the ledger are taken
+    again through their own tool, with the proof that no page of the twin moves a byte and that the signing tool still
+    ends EQUAL; (b) the two older players' pages are minted again from the towns so taken, and are not retired (a
+    retired page changes the samples' registry and its tests; a page minted again changes its own bytes only); (c) the
+    owner is told the one line that left each page. A frozen town made by a look seat through the lane's tool is the
+    lane's fixture and not a golden: a seat may take it again under these proofs. Whether a guard is to hold every
+    frozen town against today's players' copy is ruled with the reader's close, when its conditions come whole.
+  - 5. NAMED BY THE READER, NOT A FINDING, AND FOR THE FRAME'S SEAT: the newest family's players' page of Economics
+    draws the frame's mock with the owner's controls in the bar, the same as the owner's page (read by the chair in
+    the minted page). No town's data is in it. A players' page in the app carries a read-only bar, which is the
+    frame's to build (the second condition of a switch). The owner was sent that page's picture at about 15:22 UTC; he
+    is told that the bar on it is the sample's mock.
+  - 6. THE HOUSES' PICTURES SEAT IS BRIEFED: `prompts/START-LOOK-HOUSES-PICTURES-1.txt`, a seat that commits no
+    source, on a new branch `lane/dossier-look-houses-pictures-2026-12-11` to be cut from the houses' branch once
+    Services' twin is built. It builds the app twice outside its clone's tracked files (the tree as it is; and a
+    scratch tree with each tab's route line pointed at its twin, nothing of it committed), measures first how a town's
+    dossier and a players' view are reached on a local build without a real account, and photographs each tab live
+    beside rebuilt: the same town, both pages, both widths, with cuts of the things a person must judge. A fault it
+    sees is reported, not cured.
+  - 7. Four lanes are active (SIGNIN 15, LOOK FACE CHECK 1, LOOK LEDGER 1, LOOK HOUSES 2). Waiting for a slot, in this
+    order: CREATE SEARCH CHECK 1, CREATE Q.
