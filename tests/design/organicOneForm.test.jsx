@@ -27,6 +27,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { onceOnCard } from '../../src/components/organic/samples/look/LookPeople.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
 
 const ROOT = process.cwd();
 const docOf = (id) => new JSDOM(`<!doctype html><html lang="en"><body>${renderToStaticMarkup(LOOK_SAMPLES.find((s) => s.id === id).render())}</body></html>`).window.document;
@@ -145,12 +146,16 @@ describe('UNIT 6 · a card says a thing once', () => {
       const page = mainOf(docOf(id));
       const lines = [...page.querySelectorAll('.lk-ledger-flow')].flatMap((e) => [...e.querySelectorAll('.lk-entry__desc p')]
         .filter((p) => p.textContent.startsWith('Contributes')).map((p) => ({ own: e.querySelector('.lk-entry__name').textContent.trim(), p })));
+      // THE TAIL FOLLOWS THE PAGE'S AUDIENCE (E-14 point 7 (2)): the owner's page "% of income"; a players' page the FIGURES
+      // words, read from their one place (src/data/printedFigureWords.js), as the live players' page prints them.
+      const tail = id.includes('-players-') ? PRINTED_FIGURE_WORDS.chainIncomeTail : '% of income';
       const own = lines.filter((l) => !l.p.querySelector('strong'));
-      expect(own.map((l) => [l.own, l.p.textContent]), id).toEqual([['Spellcasting Services', 'Contributes 3% of income']]);
+      expect(own.map((l) => [l.own, l.p.textContent]), id).toEqual([['Spellcasting Services', `Contributes 3${tail}`]]);
       const named = lines.filter((l) => l.p.querySelector('strong'));
       expect(named.length, id).toBeGreaterThan(0);
+      const namedLine = new RegExp(`^Contributes to .+, \\d+${tail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
       for (const l of named) {
-        expect(l.p.textContent, id).toMatch(/^Contributes to .+, \d+% of income$/);
+        expect(l.p.textContent, id).toMatch(namedLine);
         expect(l.p.querySelector('strong').textContent, `${id}: "${l.own}" names its own card`).not.toBe(l.own); // anchored: `named` is asserted non-empty above
       }
     }

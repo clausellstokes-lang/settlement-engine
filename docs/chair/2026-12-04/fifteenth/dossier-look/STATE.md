@@ -1,3 +1,62 @@
+# LOOK MERGE 2 (the eighteenth chair; `git rev-parse HEAD` at seating: 3c5330b5b8a6b95f94f9dfb873f0bfab8e91d870; unit 5 built; written 15:06 UTC 2026-12-11)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-2.txt` on the record (unit 5 of START-LOOK-MERGE-1).
+CONFIRMED = run here. The chair's ruling E-14 point 7 (14:55 UTC) binds the re-mint. Plants are cited by what they plant.
+
+## THE CURE (CONFIRMED, c081bf02b)
+The twin (`src/components/organic/proving/EconomicsLedger.jsx`) imports `PRINTED_FIGURE_WORDS` from
+`src/data/printedFigureWords.js`, the live tab's one place, and on a players' page only prints its `incomeTitle` as the
+income head (in the device's sentence case) and its `chainIncomeTail` after a flow card's "N" (the sign stays on the line
+that prints the figure, through `incomeTailAfterSign` at the file's foot). The import sits on an existing line, so line 213
+keeps its two prose-numerics rows exactly as recorded (checked by the test's own scanner: the tree's live rows are equal
+at the base and at the cure, 185). The owner's page is unchanged. The guard (`tests/ui/economicsLedgerProves.test.jsx`)
+now reads the live players' Contributes line with either ending, and (c) the players' income head, both from the same
+one place; nothing in it is loosened beyond the two endings.
+
+| Arm | Base 3c5330b5b8 | Tip |
+|---|---|---|
+| guard (a), fixture towns (1 test) and corpus (6 tests) | 7 RED (the players' pages: head and tail) | green |
+| guard (a) pending items, (b), (c), (d) counter and tells, transit key (6 tests) | green | green |
+| organicOneForm KIND 4 on the re-minted pages, the old pin | (red once re-minted, measured in scratch) | green with the pin by audience |
+
+| Guarantee | Plant (each red, the file's sha equal after) |
+|---|---|
+| (i) (a) to (d) green on both fixture towns and the corpus, both states, first paint and every fold | the players' head back to "Income sources": (a) red on both players' pages |
+| (ii) the twin computes no share and prints no total | the account handed a summed total in the "figure" form: (a) and (c) red |
+| (iii) unrouted: only the samples' registry imports the proving place | a new file under src/components/new importing the twin: dossierMountRegistry's PROVING TWIN red (the file removed, `git status` clean) |
+| (iv) nothing the twin's players' page prints is absent from the live players' page | " here" after the players' tail: (a) red |
+| (v) no live tab's file is edited | `git diff 3c5330b5b8 --stat`: no file under src/components/new |
+| KIND 4's pin follows the page's audience | the players' tail read as "% of income": KIND 4 red |
+
+## THE RE-MINT (CONFIRMED, the commit that carries this section)
+E-14 (1): a sample page is minted again if and only if the twin's render of it changed. Measured whole in a scratch
+worktree, the drift guard (which stops at its first stale page) had THREE pages stale at the base, all for the join, and
+the cure changes the same three: `look-f2-economics-players-city`, `look-f2-economics-players-thorp`,
+`look-f3-economics-players-city`. `UPDATE_ORGANIC_SAMPLES=1` changed those three files and no other. E-14 (2): KIND 4's
+pin reads the players' tail from `printedFigureWords.js` by import; the owner's pages and the own-card check unchanged.
+
+## GATES (CONFIRMED, by name, through scripts/gate-tail.sh)
+THE LANE'S 17 FILES on this tree, 15:02 to 15:06 UTC: 14 green, 3 red; 202 tests, 199 green. The three reds stand and are
+not this seat's: the words hold and the device counter (the list for one signing), and factLayers READERS (the join's
+own, naming `src/components/ConfigurationPanel.jsx` only). The drift guard is green on every minted page.
+Also run: proseNumerics (red at the base and at the cure with the same live rows: the join's address drift in other
+files, not cured here), chainPrintSites, houseDescReader, economyReadModelCoverage, presumedThings walkers, dossierMountRegistry,
+printedFigureWordsByAudience: green. eslint on the changed files: clean.
+THE TOOL `signing-red-set.mjs`: base 202 / 202 EQUAL; after the cure 202 / 202 EQUAL; on the 17-file run of this tree
+202 / 202 EQUAL.
+
+## FOR THE OWNER (each his to veto; sample pages only, not a live tab)
+- The players' Economics page, the income head: "Income sources" -> "Income sources: shares of the income listed".
+- A flow card's income line on a players' page: "Contributes to X, N% of income" -> "Contributes to X, N% of the income
+  listed"; on the card it names: "Contributes 3% of income" -> "Contributes 3% of the income listed".
+- The desk's line the players' pages no longer print (the join's, as on the live players' page): the city's "Sanctamagnum
+  would hardly notice losing one trade, but could not stand losing several at once."; the thorp's "Ask at Kalidvor what
+  the place lives on and everyone gives the same answer."
+These are the join's ruled words (the fifteenth chair's ARM P of 2026-12-05) reaching the sample pages. A CHANGED LOOK OF
+A PLAYERS' PAGE for his pictures: the three pages above.
+
+## OPTIONAL FOLLOW-UP, NOT BUILT (E-14 (5))
+The drift guard stops at its first stale page, so its message names one page when more are stale.
+
 # LOOK MERGE 1 (the eighteenth chair; from a4d91908b3, 14:00 UTC 2026-12-11; units 1 to 4 built, unit 5 NOT STARTED; written 14:23 UTC)
 The look's first join. Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-1.txt` on the record.
 CONFIRMED = run here. A plant is cited by its test's title (E-5 point 4); the plants' numbers are left as they are.
