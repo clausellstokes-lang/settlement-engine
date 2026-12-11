@@ -133,6 +133,25 @@ for (const [W, H] of WIDTHS) {
   });
 }
 
+// ── P1 (SIGNIN 12; the chair's ruling (1) recorded by SIGNIN 11): the forgot-password flow's FIRST step's "Back to sign
+// in" (under "Continue") takes the same full drawing as its two siblings, for the owner's reason, consistency. Its box
+// equals the full-width plain button's ("Continue with Google", read in the same pop-up) in left, width and height to a
+// pixel, its words centred, a plain button's face; still a button. Plant `narrow`: red.
+for (const [W, H] of WIDTHS) {
+  test(`SIGNIN 12 P1 at ${W}: "Back to sign in" (forgot password, the email step) takes the full-width plain button's box`, async ({ page }) => {
+    await page.setViewportSize({ width: W, height: H }); await wire(page);
+    await page.goto('/create');
+    await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
+    const d = page.getByRole('dialog');
+    await expect(d).toBeVisible();
+    const ref = await boxOf(d.getByRole('button', { name: /Continue with Google/ }), false);
+    await d.getByRole('button', { name: 'Forgot password?', exact: true }).click();
+    await expect(d.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
+    await page.mouse.move(1, 1); // the pointer off the button it was pressed over
+    sameBox(await boxOf(d.getByRole('button', { name: 'Back to sign in', exact: true })), ref, 'Back to sign in (the email step)');
+  });
+}
+
 // ── STEP 2 (SIGNIN 11; the measure's plan with the chair's ruling (ii)): THE HEADING BY STATE. The pop-up's band reads
 // "Welcome back" in sign in, "Create your account" in create account, "Reset your password" in forgot password, and
 // follows the form as it switches in place (the tabs, "Forgot password?", "Back to sign in"). Red before step 2: the band

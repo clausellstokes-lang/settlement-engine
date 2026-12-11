@@ -1594,3 +1594,34 @@ PICTURES OWED TO THE OWNER: those of prompt point 6 (after step 3); none pushed 
 heading by state go into them.
 
 SITE-PAGE SIGNIN 11 STOP <Tab, before it>: unit 0 and step 2 BUILT (the two forgot-password buttons full width; the pop-up takes its state, success and notice, its heading by state); Tab, steps 3 to 5, the pictures and the recovery measure not started, by the chair's stop for the usage window
+
+## SITE-PAGE SIGNIN 12
+
+`git rev-parse HEAD` at seating: **`14ce9f7cb00370073d541195010f3e80b51d44c5`** (the expected tip, equal to the remote's).
+Seat: SITE-PAGE SIGNIN 12, a builder of the eighteenth chair, this lane's one writer, from 2026-12-11 13:03 UTC. Work: the
+start file's P1 to P9 in order, a step a commit and a push. Readings under `signin12/`. Arms in
+`e2e/signin-one-container.spec.js` (run as SIGNIN 10 wrote; plants `SIGNIN10_PLANT=<name>` where the plant is the arm's
+own, else a source plant restored by sha256). Setup as SIGNIN 10's: `npm ci`; `proofPages.mjs build --tree . --work <dir>`.
+
+### P1: THE FORGOT FLOW'S FIRST STEP'S "BACK TO SIGN IN" TAKES THE FULL DRAWING (the chair's ruling (1); the owner's to strike)
+
+THE CHANGE (`src/components/auth/ForgotPasswordFlow.jsx`, one line; layout): `full` on the sheet's plain button for "Back
+to sign in" in the email step (under "Continue"), as unit 0 drew its two siblings. The panel's drawing ignores the prop.
+
+| arm (`SIGNIN 12 P1`, 2 tests: the pop-up at 1440 x 900 and 390 x 844) | base `14ce9f7cb` | built | plant `narrow` (the arm's own) |
+|---|---|---|---|
+| "Back to sign in" (the email step): left, width and height each within a pixel of "Continue with Google"'s in the same pop-up; words centred; a plain button's face; still a `button` | RED, 2 of 2 (131.25 wide beside 309 at 390) | green, 2 passed (with unit 0's two: 4 passed) | RED, 2 of 2 |
+
+ForgotPasswordFlow.jsx built sha256 `b29c2da92efc99a2e4aef0ba2632e64a1eb27b1899b144238cc869a8316e4985`.
+THE FIELD TABLE: `fieldTable.mjs --compare part0/fieldTable-base-1440-presses.json signin12/fieldTable-p1.json`: `EQUAL
+(1354 lines)`, exit 0.
+THE BOX CENSUS, step 2 (`signin11/boxes-step2.json`) beside P1 (`signin12/boxes-compare-p1.txt`): MOVED 4 lines, 144
+controls the same, no region's size moved. The 4 are this control's WIDTH alone (left, top, height unchanged): pop-up
+forgot password 131.3 to 378 (1440) and 309 (390); /reset-password 131.3 to 460 (1440) and 350 (390).
+GATES BY NAME (13 files, through `gate-tail.sh`, unit 0's list): `forgotPasswordFlow`, `authLinkBackSpellingContract`,
+`authFieldFocusContract`, `signinSheet`, `authModalKeyGuard`, `authMobileReflow`, `phoneChromeFloor.census`,
+`publicChromeFloor.census`, `voiceMechanics`, `negativeAssertionAnchor.walker`, `rawButtonBaseline`,
+`sovereigntyLightingContract.walker`, `a11y.audit`: 5 failed 151 passed, the base's own five (`voiceMechanics` 2, the JSX
+ratchet naming `src/components/gallery/CampaignStatePanel.jsx`; `negativeAssertionAnchor.walker`, naming
+`tests/build/washOutlines.test.js`; `sovereigntyLightingContract.walker`; `phoneChromeFloor.census` 1); none names a file
+of this seat. No golden, snapshot or stored figure moved. No word moved.

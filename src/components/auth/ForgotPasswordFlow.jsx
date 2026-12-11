@@ -199,7 +199,7 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
       <AuthCTAButton onClick={handleLookup} disabled={loading}>
         {loading ? t('auth.button.working') : t('auth.recovery.lookupCta')}
       </AuthCTAButton>
-      <PlainButton onClick={onBackToSignIn}>
+      <PlainButton onClick={onBackToSignIn} full>
         {t('auth.button.backToSignIn')}
       </PlainButton>
     </div>
