@@ -1261,3 +1261,62 @@ No test title was changed. No golden re-recorded.
 
 ## SERVER-VEIL 15 CLOSES: BUILT 384ec364e; THE RENAMED POWER'S SERVED IDENTIFIER: RULED, NOT BUILT (written 2026-12-09 02:35 UTC)
 LEFT, IN ORDER: the ruled row above (by the chair's message), then the hash run re-run and the md5 table brought up to date.
+
+# SERVER-VEIL 16 (seat of the eighteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 5d7fe53dc2a7b90e80e409801cf50d436ded85e1, CONFIRMED by `git rev-parse HEAD` after a fast-forward; opened 2026-12-11 20:15 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee; every particular of a find went to the chair by
+message only (rule 13). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## UNIT 1, WHERE THE TABLE ENDS: MEASURED (written 2026-12-11 20:56 UTC)
+By a search of the tree, then by execution (a scratch test, git-excluded, deleted before this push): the writers of what
+the veil reads, the copies of a town a road serves, and the roads (the gallery, the party link, the shared map's member
+and its world copy, the listing as anon; the import as a signed-in reader; the production door), each beside a control.
+The table, with its figures, went to the chair by message (sent 20:36 UTC).
+| label | word |
+| --- | --- |
+| FROZEN | does not hold at the base; CURED (below) |
+| NARRATED | does not hold at the base; CURED (below) |
+| STALE | does not hold at the base (the guarantee's second sentence); NOT BUILT (the resume plan) |
+| FORMER | holds by the guarantee's words; a ruling is asked of the chair |
+| WORLD | holds |
+THE OWNER'S QUESTION, as answered (E-48 point 8): the guarantee's words hold on a share's frozen copy taken before the
+hide. FROZEN is that row.
+
+## UNIT 2, FROZEN AND NARRATED: BUILT (92cf5f281; written 2026-12-11 20:56 UTC)
+THE GUARANTEE: WHAT A VISITOR IS SERVED OF A TOWN WHOSE MAKER HID A POWER CARRIES NO FORM MINTED FROM THE HIDDEN NAME ON
+ANY COPY OF THE TOWN A ROAD SERVES, WHENEVER THAT COPY WAS TAKEN: A SHARE'S FROZEN COPY AND A NARRATED COPY TAKEN WHILE THE
+POWER WAS PUBLIC ARE SERVED AS A COPY TAKEN AFTER THE HIDE WOULD BE. The served copy only: the stored row, its copies and
+every stored address untouched; no key moves; a town that hides no power is served as before; nothing under Reveal DM
+changes.
+BUILT: 217 (12) `_gallery_unseen_powers(jsonb, jsonb)` (NEW, closed to every client role; a stored town that stamps no
+power hidden reads no names); `get_gallery_dossier` reads a narrated copy and a share's frozen copy through it (neither
+under Reveal DM); `_party_link_served` reads a narrated copy through it. Client twin:
+`src/domain/display/unseenCaptureIds.js :: unseenPowers` (pinned; the page reads the served copy).
+THE ARMS (`tests/security/servedHeldCopies.pglite.test.jsx`, 4 of 4 green at 92cf5f281; the case set: made towns with one
+and two powers, a captured power, two towns born at the dial; each copy as its real writer takes it, with and without
+every eye of the curate panel hidden):
+- (l) a share's frozen copy taken before the hide: no form of the hidden name on either road or through the door; the
+  controls (the same row live; a copy frozen after the hide) carry none. RED FIRST at 5d7fe53dc (11 leaves on the first
+  case). PLANT the gallery reader's call dropped: red.
+- (m) a narrated copy taken before the hide: the same, beside its control. RED FIRST at 5d7fe53dc (23 leaves on the first
+  case). PLANT the party link reader's call dropped: red.
+- (n) the maker's row (data, the narrated copy, the overrides) is what was written; with no power hidden the held copies
+  are served as the chain serves them without the cure. Green at 5d7fe53dc and here. PLANT (in the migration) a trigger
+  writing the cure into the row: red.
+- THE TWIN: 49 copies and towns, chain against client. RED FIRST at 5d7fe53dc (no helper). PLANT the client reading a
+  power's name without the one rule: red.
+  Every plant restored: 217 sha256 9e69567b3f7a0b8e069f4bcd46c8bbd18ecaf22b92948a15acb15fa639a63da7 before and after (three
+  plants); the twin 29934f75b07b663885e01d765f2acea78d1703f189925883aaecbdda1d3563dd before and after.
+EDITED (an existing test): `tests/security/functionGrantClasses.js`, one row added:
+  AFTER `"_gallery_unseen_powers(jsonb,jsonb)": 'NOBODY',` (after the row `_gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)`).
+No test title was changed. No golden re-recorded.
+GREEN BY NAME (one run, 304 of 305): the arms; `capturedHiddenPowerIds`, `servedVeilAddresses`, `hostedDefaultGrants`,
+`closeHead214`, `servedRefsKept`, `migration213AccessClosures`, `hiddenPowerAnyCase`, `hiddenPowerAnyCaseOnHistoryTab`,
+`servedVeilHelperGrants`, `partyLiveVersion`, `savedMapsGuardGrant`, `gallerySanitizeAllowlist.contract`,
+`pgliteHookTimeoutRatchet`, `migrationSearchPathPin`, `migrationGrantPosturePin`, `negativeAssertionAnchor.walker`. THE ONE
+RED: `servedReadCost` (below). `typecheck:domain:strict` (1113, the ceiling); eslint on the changed files.
+
+## A FIFTH RED AT THE LANE'S BASE (sent to the chair 20:47 UTC; a ruling is asked)
+`tests/security/servedReadCost.pglite.test.js`, 1 of 4 (a read of a record that hides nothing reads its hidden names at
+most once): red alone at 5d7fe53dc, the same at 92cf5f281; GREEN alone at 96cfbecfb (4 of 4). It comes in with 384ec364e.
+This cure does not move its count. Not cured by this seat (the chair rules whose it is).
