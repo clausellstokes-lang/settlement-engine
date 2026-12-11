@@ -1,0 +1,664 @@
+{
+  "overview-owner-desk": {
+    "live": {
+      "search": 319,
+      "firstHouse": 490,
+      "page": 11144,
+      "scroll1": 309,
+      "scroll2": 1209
+    },
+    "twin": {
+      "search": 319,
+      "firstHouse": 516,
+      "page": 13417,
+      "scroll1": 309,
+      "scroll2": 1209
+    }
+  },
+  "overview-owner-phone": {
+    "live": {
+      "search": 344,
+      "firstHouse": 511,
+      "page": 14690,
+      "scroll1": 334,
+      "scroll2": 1178
+    },
+    "twin": {
+      "search": 344,
+      "firstHouse": 520,
+      "page": 16125,
+      "scroll1": 334,
+      "scroll2": 1178
+    }
+  },
+  "overview-players-desk": {
+    "live": {
+      "search": 346,
+      "firstHouse": 517,
+      "page": 10780,
+      "scroll1": 336,
+      "scroll2": 1236
+    },
+    "twin": {
+      "search": 346,
+      "firstHouse": 543,
+      "page": 12918,
+      "scroll1": 336,
+      "scroll2": 1236
+    }
+  },
+  "overview-players-phone": {
+    "live": {
+      "search": 325,
+      "firstHouse": 492,
+      "page": 14110,
+      "scroll1": 315,
+      "scroll2": 1159
+    },
+    "twin": {
+      "search": 325,
+      "firstHouse": 502,
+      "page": 15779,
+      "scroll1": 315,
+      "scroll2": 1159
+    }
+  },
+  "gaps-desk-live": {
+    "backs": {
+      "lines": 76,
+      "pairsOnOneLine": 13,
+      "touching": 0,
+      "min": 8,
+      "median": 8,
+      "max": 8
+    },
+    "services": {
+      "lines": 75,
+      "pairsOnOneLine": 54,
+      "touching": 0,
+      "min": 10,
+      "median": 10,
+      "max": 10
+    }
+  },
+  "links-desk-live": {
+    "backs": {
+      "text": "The Guard",
+      "color": "rgb(28, 20, 9)",
+      "weight": "600",
+      "decoration": "underline",
+      "decoColor": "rgba(160, 118, 42, 0.5)",
+      "thickness": "auto",
+      "offset": "2px",
+      "family": "Nunito",
+      "size": "11px"
+    },
+    "services": {
+      "text": "Quest coordination",
+      "color": "rgb(28, 20, 9)",
+      "weight": "600",
+      "decoration": "underline",
+      "decoColor": "rgba(160, 118, 42, 0.5)",
+      "thickness": "auto",
+      "offset": "2px",
+      "family": "Nunito",
+      "size": "12.5px"
+    },
+    "contact": {
+      "text": "Chartermaster Shahrukh Tanghud",
+      "color": "rgb(28, 20, 9)",
+      "weight": "600",
+      "decoration": "underline",
+      "decoColor": "rgba(160, 118, 42, 0.5)",
+      "thickness": "auto",
+      "offset": "2px",
+      "family": "Nunito",
+      "size": "11px"
+    },
+    "voice": null,
+    "surrounding": {
+      "text": "BacksThe GuardArcane Council",
+      "color": "rgb(107, 83, 64)",
+      "weight": "400",
+      "decoration": "none",
+      "decoColor": "rgb(107, 83, 64)",
+      "thickness": "auto",
+      "offset": "auto",
+      "family": "Nunito",
+      "size": "11px"
+    }
+  },
+  "counts-desk-live": {
+    "voices": 0,
+    "voiceLinks": 0,
+    "descLinks": 0,
+    "contacts": 71,
+    "helpFocusable": 1,
+    "statusWords": 10
+  },
+  "faces-desk-live": {
+    "houseName": {
+      "family": "\"Crimson Text\", Georgia, serif",
+      "size": "13px",
+      "weight": "600",
+      "widthInFace": 722,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 2
+    },
+    "desc": {
+      "family": "Nunito, sans-serif",
+      "size": "11px",
+      "weight": "400",
+      "widthInFace": 694,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 4
+    },
+    "backs": {
+      "family": "Nunito, sans-serif",
+      "size": "11px",
+      "weight": "400",
+      "widthInFace": 694,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 4
+    }
+  },
+  "gaps-desk-twin": {
+    "backs": {
+      "lines": 76,
+      "pairsOnOneLine": 13,
+      "touching": 0,
+      "min": 9.6,
+      "median": 9.6,
+      "max": 9.6
+    },
+    "services": {
+      "lines": 75,
+      "pairsOnOneLine": 53,
+      "touching": 0,
+      "min": 9.6,
+      "median": 9.6,
+      "max": 9.6
+    }
+  },
+  "links-desk-twin": {
+    "backs": {
+      "text": "The Guard",
+      "color": "rgb(74, 59, 34)",
+      "weight": "400",
+      "decoration": "underline",
+      "decoColor": "rgb(200, 184, 154)",
+      "thickness": "0.9px",
+      "offset": "2.4px",
+      "family": "Lora",
+      "size": "15px"
+    },
+    "services": {
+      "text": "Quest coordination",
+      "color": "rgb(74, 59, 34)",
+      "weight": "400",
+      "decoration": "underline",
+      "decoColor": "rgb(200, 184, 154)",
+      "thickness": "0.9px",
+      "offset": "2.4px",
+      "family": "Lora",
+      "size": "15px"
+    },
+    "contact": {
+      "text": "Chartermaster Shahrukh Tanghud",
+      "color": "rgb(74, 59, 34)",
+      "weight": "400",
+      "decoration": "underline",
+      "decoColor": "rgb(200, 184, 154)",
+      "thickness": "0.9px",
+      "offset": "2.4px",
+      "family": "Lora",
+      "size": "15px"
+    },
+    "voice": null,
+    "surrounding": {
+      "text": "The GuardArcane Council",
+      "color": "rgb(74, 59, 34)",
+      "weight": "400",
+      "decoration": "none",
+      "decoColor": "rgb(74, 59, 34)",
+      "thickness": "auto",
+      "offset": "auto",
+      "family": "Lora",
+      "size": "15px"
+    }
+  },
+  "counts-desk-twin": {
+    "voices": 0,
+    "voiceLinks": 0,
+    "descLinks": 0,
+    "contacts": 71,
+    "helpFocusable": 0,
+    "statusWords": 10
+  },
+  "faces-desk-twin": {
+    "houseName": {
+      "family": "Lora, \"Crimson Text\", Georgia, serif",
+      "size": "18px",
+      "weight": "700",
+      "widthInFace": 722,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 2
+    },
+    "desc": {
+      "family": "Lora, \"Crimson Text\", Georgia, serif",
+      "size": "15px",
+      "weight": "400",
+      "widthInFace": 697,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 2
+    },
+    "backs": {
+      "family": "Lora, \"Crimson Text\", Georgia, serif",
+      "size": "15px",
+      "weight": "400",
+      "widthInFace": 697,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 2
+    }
+  },
+  "gaps-phone-live": {
+    "backs": {
+      "lines": 76,
+      "pairsOnOneLine": 13,
+      "touching": 0,
+      "min": 8,
+      "median": 8,
+      "max": 8
+    },
+    "services": {
+      "lines": 75,
+      "pairsOnOneLine": 45,
+      "touching": 0,
+      "min": 10,
+      "median": 10,
+      "max": 10
+    }
+  },
+  "links-phone-live": {
+    "backs": {
+      "text": "The Guard",
+      "color": "rgb(28, 20, 9)",
+      "weight": "600",
+      "decoration": "underline",
+      "decoColor": "rgba(160, 118, 42, 0.5)",
+      "thickness": "auto",
+      "offset": "2px",
+      "family": "Nunito",
+      "size": "14px"
+    },
+    "services": {
+      "text": "Quest coordination",
+      "color": "rgb(28, 20, 9)",
+      "weight": "600",
+      "decoration": "underline",
+      "decoColor": "rgba(160, 118, 42, 0.5)",
+      "thickness": "auto",
+      "offset": "2px",
+      "family": "Nunito",
+      "size": "12.5px"
+    },
+    "contact": {
+      "text": "Chartermaster Shahrukh Tanghud",
+      "color": "rgb(28, 20, 9)",
+      "weight": "600",
+      "decoration": "underline",
+      "decoColor": "rgba(160, 118, 42, 0.5)",
+      "thickness": "auto",
+      "offset": "2px",
+      "family": "Nunito",
+      "size": "14px"
+    },
+    "voice": null,
+    "surrounding": {
+      "text": "BacksThe GuardArcane Council",
+      "color": "rgb(107, 83, 64)",
+      "weight": "400",
+      "decoration": "none",
+      "decoColor": "rgb(107, 83, 64)",
+      "thickness": "auto",
+      "offset": "auto",
+      "family": "Nunito",
+      "size": "14px"
+    }
+  },
+  "counts-phone-live": {
+    "voices": 0,
+    "voiceLinks": 0,
+    "descLinks": 0,
+    "contacts": 71,
+    "helpFocusable": 1,
+    "statusWords": 10
+  },
+  "faces-phone-live": {
+    "houseName": {
+      "family": "\"Crimson Text\", Georgia, serif",
+      "size": "13px",
+      "weight": "600",
+      "widthInFace": 722,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 2
+    },
+    "desc": {
+      "family": "Nunito, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "widthInFace": 694,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 4
+    },
+    "backs": {
+      "family": "Nunito, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "widthInFace": 694,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 4
+    }
+  },
+  "gaps-phone-twin": {
+    "backs": {
+      "lines": 76,
+      "pairsOnOneLine": 13,
+      "touching": 0,
+      "min": 9.6,
+      "median": 9.6,
+      "max": 9.6
+    },
+    "services": {
+      "lines": 75,
+      "pairsOnOneLine": 37,
+      "touching": 0,
+      "min": 9.6,
+      "median": 9.6,
+      "max": 9.6
+    }
+  },
+  "links-phone-twin": {
+    "backs": {
+      "text": "The Guard",
+      "color": "rgb(74, 59, 34)",
+      "weight": "400",
+      "decoration": "underline",
+      "decoColor": "rgb(200, 184, 154)",
+      "thickness": "0.842006px",
+      "offset": "2.24535px",
+      "family": "Lora",
+      "size": "14.0334px"
+    },
+    "services": {
+      "text": "Quest coordination",
+      "color": "rgb(74, 59, 34)",
+      "weight": "400",
+      "decoration": "underline",
+      "decoColor": "rgb(200, 184, 154)",
+      "thickness": "0.842006px",
+      "offset": "2.24535px",
+      "family": "Lora",
+      "size": "14.0334px"
+    },
+    "contact": {
+      "text": "Chartermaster Shahrukh Tanghud",
+      "color": "rgb(74, 59, 34)",
+      "weight": "400",
+      "decoration": "underline",
+      "decoColor": "rgb(200, 184, 154)",
+      "thickness": "0.842006px",
+      "offset": "2.24535px",
+      "family": "Lora",
+      "size": "14.0334px"
+    },
+    "voice": null,
+    "surrounding": {
+      "text": "The GuardArcane Council",
+      "color": "rgb(74, 59, 34)",
+      "weight": "400",
+      "decoration": "none",
+      "decoColor": "rgb(74, 59, 34)",
+      "thickness": "auto",
+      "offset": "auto",
+      "family": "Lora",
+      "size": "14.0334px"
+    }
+  },
+  "counts-phone-twin": {
+    "voices": 0,
+    "voiceLinks": 0,
+    "descLinks": 0,
+    "contacts": 71,
+    "helpFocusable": 0,
+    "statusWords": 10
+  },
+  "faces-phone-twin": {
+    "houseName": {
+      "family": "Lora, \"Crimson Text\", Georgia, serif",
+      "size": "16.0689px",
+      "weight": "700",
+      "widthInFace": 722,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 2
+    },
+    "desc": {
+      "family": "Lora, \"Crimson Text\", Georgia, serif",
+      "size": "14.0334px",
+      "weight": "400",
+      "widthInFace": 697,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 2
+    },
+    "backs": {
+      "family": "Lora, \"Crimson Text\", Georgia, serif",
+      "size": "14.0334px",
+      "weight": "400",
+      "widthInFace": 697,
+      "widthInFallback": 843,
+      "faceInUse": true,
+      "loaded": 2
+    }
+  },
+  "state-rest-live": {
+    "color": "rgb(28, 20, 9)",
+    "weight": "600",
+    "deco": "underline",
+    "decoColor": "rgba(160, 118, 42, 0.5)",
+    "outline": "none 3px rgb(28, 20, 9)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cursor": "pointer"
+  },
+  "state-hover-live": {
+    "color": "rgb(28, 20, 9)",
+    "weight": "600",
+    "deco": "underline",
+    "decoColor": "rgba(160, 118, 42, 0.5)",
+    "outline": "none 3px rgb(28, 20, 9)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cursor": "pointer"
+  },
+  "state-rest-twin": {
+    "color": "rgb(74, 59, 34)",
+    "weight": "400",
+    "deco": "underline",
+    "decoColor": "rgb(200, 184, 154)",
+    "outline": "none 3px rgb(74, 59, 34)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cursor": "pointer"
+  },
+  "state-hover-twin": {
+    "color": "rgb(74, 59, 34)",
+    "weight": "400",
+    "deco": "underline",
+    "decoColor": "rgb(200, 184, 154)",
+    "outline": "none 3px rgb(74, 59, 34)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cursor": "pointer"
+  },
+  "state-focus-live": {
+    "color": "rgb(28, 20, 9)",
+    "weight": "600",
+    "deco": "underline",
+    "decoColor": "rgba(160, 118, 42, 0.5)",
+    "outline": "solid 3px rgb(160, 118, 42)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cursor": "pointer"
+  },
+  "state-focus-twin": {
+    "color": "rgb(74, 59, 34)",
+    "weight": "400",
+    "deco": "underline",
+    "decoColor": "rgb(200, 184, 154)",
+    "outline": "solid 3px rgb(160, 118, 42)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "cursor": "pointer"
+  },
+  "help-open-1440-live": {
+    "open": true,
+    "tip": {
+      "left": 1115,
+      "right": 1335,
+      "width": 220
+    },
+    "coveredShare": 0.85,
+    "coveredBy": "DIV",
+    "text": "Each house: what it is, who it backs, what it offers. The badge says who put it "
+  },
+  "help-open-1440-twin": {
+    "open": true,
+    "tip": {
+      "left": 1091,
+      "right": 1379,
+      "width": 288
+    },
+    "coveredShare": 0.8,
+    "coveredBy": "DIV",
+    "text": "Each house: what it is, who it backs, what it offers. The badge says who put it "
+  },
+  "help-open-390-live": {
+    "open": true,
+    "tip": {
+      "left": 341,
+      "right": 561,
+      "width": 220
+    },
+    "coveredShare": 0.07,
+    "coveredBy": "DIV",
+    "text": "Each house: what it is, who it backs, what it offers. The badge says who put it "
+  },
+  "help-open-390-twin": {
+    "open": true,
+    "tip": {
+      "left": 341,
+      "right": 629,
+      "width": 288
+    },
+    "coveredShare": 0.06,
+    "coveredBy": "DIV",
+    "text": "Each house: what it is, who it backs, what it offers. The badge says who put it "
+  },
+  "pick": {
+    "pair": "dossier-institution-multiple-adventurers-guilds",
+    "voiceKind": null,
+    "status": "dossier-institution-bakers-5-15",
+    "statusWord": "Vulnerable",
+    "wrap": "dossier-institution-city-administration",
+    "wrapCount": 6,
+    "first": "dossier-institution-multiple-adventurers-guilds",
+    "second": "dossier-institution-alchemist-quarter",
+    "fabric": [
+      "dossier-institution-housing-500-4000-households"
+    ]
+  },
+  "made": [
+    {
+      "file": "01-overview-owner-1440.png",
+      "px": {
+        "w": 2936,
+        "h": 1994
+      }
+    },
+    {
+      "file": "02-overview-owner-390.png",
+      "px": {
+        "w": 1788,
+        "h": 3764
+      }
+    },
+    {
+      "file": "03-overview-players-1440.png",
+      "px": {
+        "w": 2936,
+        "h": 1994
+      }
+    },
+    {
+      "file": "04-overview-players-390.png",
+      "px": {
+        "w": 1974,
+        "h": 3764
+      }
+    },
+    {
+      "file": "05-cut-link-states-1440.png",
+      "px": {
+        "w": 1564,
+        "h": 820
+      }
+    },
+    {
+      "file": "06-cut-names-on-a-line.png",
+      "px": {
+        "w": 1680,
+        "h": 924
+      }
+    },
+    {
+      "file": "07-cut-between-houses.png",
+      "px": {
+        "w": 4616,
+        "h": 1060
+      }
+    },
+    {
+      "file": "08-cut-category.png",
+      "px": {
+        "w": 4616,
+        "h": 1126
+      }
+    },
+    {
+      "file": "09-cut-status-word.png",
+      "px": {
+        "w": 4616,
+        "h": 1142
+      }
+    },
+    {
+      "file": "10-cut-help.png",
+      "px": {
+        "w": 3854,
+        "h": 2220
+      }
+    },
+    {
+      "file": "11-cut-fabric.png",
+      "px": {
+        "w": 4616,
+        "h": 1056
+      }
+    }
+  ]
+}
