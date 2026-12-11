@@ -2265,3 +2265,55 @@ line at a desk) and `:67` (the phone's `var(--space-8)`: 48 px); the 65 and 49 o
 own leading. NO FILE OF THIS LANE DECLARES A ROOM UNDER THE LAST LINE: this lane's `src/styles/signinSheet.css:21` sets
 the sheet's top padding to 0 (the room above, 1 at a desk and 13 on a phone, stands inside the sheet's head; its parts were not
 measured further) and nothing below. Nothing changed. The ground's lane holds the room (E-12 point 5 (b)).
+
+### P7's PICTURES (`491ccd57e`, pushed alone; the sha sent to the chair at once)
+
+`signin15/pictures/`: the Guide's road at 1440 x 900 and the Library's at 390 x 844, each today (`a6cbe3da9`) beside built
+(`aad3dc384`), each looked at by this seat before the push; the README says which tree each pane is of and what is not in
+it. Tool: `tools/roadPictures.mjs`.
+
+### P9, A SCRATCH-TREE MEASURE ONLY: CAN AN ARRIVAL FROM THE ACCOUNT PAGE'S RESET MAIL BE HANDED ON TO NEW PASSWORD?
+
+YES, WITH NOTHING CHANGED ON THE HOSTED SIGN-IN SERVICE. The Account page's reset (`AccountSecuritySection.jsx` through
+`resetPassword`) asks the service to land at `${origin}/reset-password` (`src/lib/auth.js:171`, untouched). The client is
+in the implicit flow with `detectSessionInUrl`, so the arrival's token is parsed on load and the client fires
+`PASSWORD_RECOVERY`, which `src/lib/supabase.js` already latches in memory (`hasActiveRecoveryFlow()`), the one signal
+New password trusts. MEASURED (a scratch arm, never committed, the service answered from fixed data, an arrival shaped as
+the service's mail lands): AT THIS TIP the reader ends on /create, SIGNED IN by the reset link's own session, never asked
+for a new password (the rule "a member at a sign-in address goes on to `next` or /create" sends them there). ON A SCRATCH
+TREE with two lines in `src/AppViews.jsx` (that rule's effect first asks: at /reset-password with the latch set, go to
+/set-new-password instead; and its import) the reader ends on /set-new-password, "Set a new password" with its two
+password fields, the latch carried across in memory; the lane's 59 browser arms stay green there (a member at
+/reset-password without the latch still goes on to /create). Not built; the scratch tree is removed. Where that mail
+lands stays open with the owner.
+
+### ROADS NOT BUILT (the start file), with their files and reasons
+- The map's two: G4, `src/components/map/SettlementPalette.jsx:176` to `RealmLockedGate.jsx:160`; G5,
+  `src/hooks/useRealmInspector.js:268`. The map is tabled by the owner's word (and the Realm's door is closed).
+- The dossier's rung: G6, `src/components/BuyThisDossier.jsx:131`, from `DossierActionBand.jsx:79` and
+  `SettlementDetailActions.jsx:83`. The dossier's directories are in no file list of the site's rebuild; the chair rules
+  with the dossier's program.
+
+THE READER'S TABLE (SIGNIN 15): no existing test's text was edited. Added: `tests/components/signinRoadsInPlace.test.jsx`
+(G2), `tests/ui/authModalAskedForm.test.jsx` (G14), and in `e2e/signin-one-container.spec.js` the describes
+`SIGNIN 15 P7 G3` and `SIGNIN 15 P7 G14` (appended; nothing above them changed). Tools added: `fieldTableRows.mjs`,
+`mailRoom.mjs`, `roadPictures.mjs`.
+
+FOR THE OWNER (SIGNIN 15), in short: the Library's "Sign in" and the Guide's "Create a free account" now open the pop-up
+over the page the reader is on, and closing it or signing in leaves them there (before, each took them to the landing).
+The Compendium's card does the same when its page opens. For a signed-in member the Guide's button now does nothing
+visible (before, it took them to /create): the chair's to rule. Three buttons that promise a new account still open sign
+in (the openers' table): the chair's to rule. No word moved; no figure, golden, snapshot or census row moved.
+
+FOR THE JOINER (SIGNIN 15): `src/store/uiSlice.js` (shared): the field `authModalForm` and `setAuthModalOpen`'s second
+argument. Page files: `src/components/SettlementsPanel.jsx` (one line added, one changed), `src/components/howto/
+LivingWorldTab.jsx` (two imports, three lines, one `onClick`), `src/components/compendium/CustomContentGate.jsx` (one line
+added, one changed). `src/components/AuthModal.jsx` (this lane's). `src/App.jsx`: untouched. The citation walker's base red
+set on this lane is 78 rows, 52 of them from SIGNIN 14's recorded walker output (`signin14/citation-arm2-*.txt`).
+
+OPTIONAL FOLLOW-UPS (named, not built): a browser arm for G2 when the Custom Content door opens; the member's press of the
+Guide's rung; the three mismatched openers; the hand-on of P9.
+
+SITE-PAGE SIGNIN 15 BUILT: P7 (the Compendium's, the Library's and the Guide's roads open the pop-up where the reader is,
+the Guide's in create account as ruled; the openers' measure; two pictures), P8 (the mail pages' room measured, nothing
+changed) and P9 (the reset mail's hand-on measured on a scratch tree, nothing changed). The lane's units are all built.
