@@ -125,6 +125,8 @@
 --   (11) public.get_gallery_dossier: 216's body but for its overrides column; public._party_link_served: 215's body but
 --       for the overrides it serves: each passed through (10)'s _gallery_unseen_veil_addresses with the record stored and
 --       the record served, each read once (none where the maker shares the DM's whole record). Their grants stand.
+--   (L again, SERVER-VEIL 16) get_gallery_dossier's served record is fenced (offset 0) so that it is computed once per
+--       read though its column and its overrides both read it (as (L) guarantees); its answer does not move.
 --   (12) public._gallery_unseen_powers(jsonb, jsonb): a held copy with each power whose name ((2b)) is a hidden name of the
 --       town as stored read hidden (a town that stamps no power hidden reads no names). NEW, closed to every client role. get_gallery_dossier reads a narrated copy (not under Reveal DM) and
 --       a share's frozen copy (not under Reveal DM) through it with the town it serves; _party_link_served
@@ -1582,6 +1584,8 @@ as $$
                          public._gallery_unseen_powers(s.gallery_member_overrides #> '{$veil,snapshot}', base.j))
                   else s.gallery_member_overrides end,
              s.gallery_share_dm) as ov
+    -- 217 (L, SERVER-VEIL 16): a fence, so the served record is computed once per read though two columns read it
+    offset 0
   ) srv
   where s.public_slug = dossier_slug
     and s.is_public = true
