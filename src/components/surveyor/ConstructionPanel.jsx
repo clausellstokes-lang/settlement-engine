@@ -26,6 +26,9 @@ import { MoneyLine, RefusalNote, MusingsBlock, Eyebrow, PromptArea, ProposalSlip
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+import { engineRefusalOf, engineSessionSuperseded } from '../../lib/engineRefusal.js';
+import { REFUSAL_REASONS } from '../../lib/refusalReasons.js';
+import { refusalCopy } from '../primitives/RefusalNotice.jsx';
 
 const SCOPE_OPTIONS = [{ id: 'settlement', label: 'Settlement' }, { id: 'realm', label: 'Realm' }];
 const DIMENSION_LABEL = {
@@ -54,6 +57,7 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
   const { creditBalance, ctx } = useSurveyorContext();
   const instantWorld = useStore((s) => s.instantWorld);
   const setActiveSaveId = useStore((s) => s.setActiveSaveId);
+  const evictSession = useStore((s) => s.evictSession);
 
   // The Realm scope is offered only while the realm door is open.
   const realmOpen = !doorClosed(DOOR.REALM);
@@ -132,12 +136,24 @@ export default function ConstructionPanel({ initialPrompt = '', initialScope }) 
         const deviations = cmp.compareResultToConstraints(dossier, constraints);
         setGenerated({ deviations, dossier, config, kind: 'settlement' });
       }
-    } catch {
-      setGenerated({ error: 'Generation failed. The config could not be built.' });
+    } catch (error) {
+      // ENGINE-CURE 16 (unit B): the service's two refusals of the account are answered as the
+      // forge answers them. A session another device has claimed hands the page to the store's
+      // eviction, whose notice says why, and prints nothing here; an account that is not active is
+      // said in the forge's own sentence. Every other failure prints what it printed before.
+      if (engineSessionSuperseded(error)) {
+        evictSession?.();
+        return;
+      }
+      const said = engineRefusalOf(error);
+      const inactive = said?.reason === REFUSAL_REASONS.ACCOUNT_INACTIVE_FORGE
+        ? refusalCopy(said.reason)?.body
+        : null;
+      setGenerated({ error: inactive || 'Generation failed. The config could not be built.' });
     } finally {
       setGenerating(false);
     }
-  }, [scope, seed]);
+  }, [scope, seed, evictSession]);
 
   // DELTA-ONLY revise (directive 5): send ONLY the deviations + current config. Bounded.
   const revise = useCallback(async () => {

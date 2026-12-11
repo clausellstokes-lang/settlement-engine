@@ -2189,3 +2189,60 @@ was not brought by this lane; this lane made the return road behave as the ordin
 - So the question still open with you ("When you sign back in on a page other than the Library, shall the page first
   check whether another device changed this town while you were away?") covers a case that was always there in a
   plainer form: any page left open while the town changes elsewhere.
+
+## ENGINE-CURE 16: UNIT B (the lane's unit 3; the second reader's row S1), THE TWO CALLERS THAT DID NOT SAY A REFUSAL. BUILT.
+THE GUARANTEE: AT THE DM LAYER'S RE-DERIVE AND AT THE SURVEYOR WORKSHOP'S BUILD TAB, A REFUSAL BECAUSE THE ACCOUNT IS NOT
+ACTIVE IS SAID, IN THE SENTENCE THE PRODUCT ALREADY HAS FOR IT AND IN NO NEW WORD; A REFUSAL BECAUSE THE SESSION WAS
+SUPERSEDED HANDS THE PAGE TO THE SIGN-OUT NOTICE, AS THE FORGE AND THE RE-ROLL DO; EVERY OTHER FAILURE PRINTS WHAT IT
+PRINTED BEFORE.
+### The measure (read 18:50 to 19:26 UTC on 2026-12-11)
+| Question | Found |
+|---|---|
+| ENGINE-CURE 15's note | holds: the re-derive is `editSlice.js :: applyRosterDecreesAtTick` (its `regenerateWithLayer(...).then(null, () => null)`: nothing minted, nothing written, nothing said); the Build tab is `ConstructionPanel.jsx`'s preview, whose catch printed "Generation failed. The config could not be built." for every failure; `editSlice.js`'s static import list is pinned exact (`tests/lint/editMutationPath.walker.test.js`), so its handler reaches the reading only through the lane module it already loads, `settlementRederiveAction.js`. The sentences: `refusals.accountInactiveReroll` ("The forge needs an active account, so the settlement is unchanged.") for the re-derive, which changes nothing; `refusals.accountInactiveForge` ("The forge needs an active account, so no settlement was made.") for the Build preview, which makes none |
+| Another lane changed the two callers' files? | NO. The three files compared by blob at each tip, read by name: doors-cures 32e27953b2, dossier-look 38a5a6a413, dossier-look-f2 f36124d90f, dossier-look-frame 1703c15cca, dossier-look-houses 4e5a5edd0e, figures c547dc94a8, fourth-join cdd43784ba, paper-cost 1293fb17c7, server-veil 5d7fe53dc2, shared-controls 73caa37fc9, site-defects-e 202d9709b9, site-ground 6f8c55ce58, site-ground-guards e86fa533b3, site-ground-shapes ddef5776d3, site-page-about 460a7560f8, site-page-compendium ba595b3e2b, site-page-create f9894f8f90, site-page-create-advanced 07522b034b, site-page-create-first f6b938f884, site-page-founders 84055aa23a, site-page-gallery ebcc1c7f68, site-page-guide 6992d475b0, site-page-landing ce99304408, site-page-pricing 8e7e6dc1f4, site-page-signin d237a01441. Equal to this lane's at every tip but five, for `ConstructionPanel.jsx` only: dossier-look, figures and server-veil hold its version from before the doors (2026-12-06); site-page-about and site-page-signin hold its version from before the words lane's commit 6b4883b91e (the file's own history on each tip, read through the service): older bases, not changes |
+| Behind a shut door? | The re-derive: YES. Its only caller is the campaign advance, reached from the Realm page (`WorldMap.jsx`, `useAdvanceSession`) and the Surveyor's autonomy stage, both behind the Realm door: ARMED AT THE STORE ACTION ONLY; no door opened. The Build tab's settlement preview: NO (only its realm scope is behind the Realm door): armed on the panel rendered whole |
+### The build
+- THE RE-DERIVE (`src/store/settlementRederiveAction.js`, `src/store/editSlice.js`): the lane module gains
+  `sayRederiveRefusal(error, get, set)`: a superseded session calls the store's `evictSession` and records nothing; an
+  inactive account records the re-roll's refusal (`accountInactiveReroll`, unkeyed, as the re-roll records it);
+  anything else records nothing. The slice's rejection handler hands the rejection to it and still answers null:
+  nothing minted, nothing written, on every road. No import added to `editSlice.js`.
+- THE BUILD TAB (`src/components/surveyor/ConstructionPanel.jsx`): a superseded session calls `evictSession` and
+  prints nothing; an inactive account prints the forge's sentence, read from the copy through `refusalCopy`, in the
+  place the failure was printed; anything else prints "Generation failed. The config could not be built." as before.
+- WHERE THE RE-DERIVE'S SENTENCE SHOWS: the record is unkeyed, as the re-roll's is, so the page's refusal notice says it
+  where one is mounted; the Realm page mounts none. That is the Realm door's debt when it opens, named, not built.
+### Arms (red at the base of each commit, green at its tip)
+| File | Arm | Red at base |
+|---|---|---|
+| `tests/store/rederiveRefusalSaid.test.js` (new) | "THE DM LAYER'S RE-DERIVE, REFUSED BECAUSE THE ACCOUNT IS NOT ACTIVE, IS SAID in the re-roll's own sentence; nothing is written" | red at 233ccd23e |
+| same | "THE DM LAYER'S RE-DERIVE, REFUSED BECAUSE THE SESSION WAS SUPERSEDED, HANDS THE PAGE TO THE SIGN-OUT NOTICE and records no refusal of its own; nothing is written" | red at 233ccd23e |
+| same | "the DM layer's re-derive, failing otherwise (the service unavailable / another refusal / a failure with no code), ends as before: nothing minted, nothing written, nothing said" (three) | green at 233ccd23e (the control) |
+| `tests/components/surveyorBuildRefusalSaid.test.jsx` (new) | "THE BUILD TAB'S PREVIEW, REFUSED BECAUSE THE ACCOUNT IS NOT ACTIVE, IS SAID in the forge's own sentence" | red at 233ccd23e |
+| same | "THE BUILD TAB'S PREVIEW, REFUSED BECAUSE THE SESSION WAS SUPERSEDED, HANDS THE PAGE TO THE SIGN-OUT NOTICE and prints nothing of its own" | red at 233ccd23e |
+| same | "the Build tab's preview, failing otherwise (...), prints what it printed before" (three) | green at 233ccd23e (the control) |
+Each re-derive arm also asserts the lane was reached once, so no arm is green by a tick that never ran it.
+### Plants (`tools/plants-ec16.mjs`, each restored; the planted files' sha256 equal after:
+`settlementRederiveAction.js` e96dcba29de8b3b3b6b638a6c8012bf322b747dde2a0eda3cd5e06a443ce24d5, `editSlice.js`
+d1ed1b00c46ba1378aae0a52b516cd0c538380057df91677f70c1f44ca24198f, `ConstructionPanel.jsx`
+7f482bc4739b6a5dda13bbe875a6f09053fce351c71d7e4618f7bfd28353b0f6)
+| Plant | Fault | Reds |
+|---|---|---|
+| E-76 | the re-derive: an inactive account not said | the re-derive's inactive arm |
+| E-77 | the re-derive: a superseded session not handed to the notice | the re-derive's superseded arm |
+| E-78 | the re-derive over-broad: every failure said as the inactive account | the re-derive's three controls |
+| E-79 | the caller swallows the rejection again (the base) | the re-derive's inactive and superseded arms |
+| E-80 | the Build tab: an inactive account printed as any failure (the base) | the Build tab's inactive arm |
+| E-81 | the Build tab: a superseded session not handed to the notice | the Build tab's superseded arm |
+| E-82 | the Build tab over-broad: every engine refusal with a sentence of its own said by it | the Build tab's "service unavailable" control |
+### Reds that stand at the base, found by this unit's gates (cured by none, added by none)
+- `tests/property/editCorpusRatchet.test.js` A3, A4, A7 and `tests/property/dmLayerGoldenIsolation.test.js` A7: red at
+  233ccd23e in a clean worktree, before any change of this seat (the golden corpus, not this lane's), equal after.
+- `tests/build/engineServiceStoreParity.test.js`, four arms: W-138's, as this file has named since ENGINE-CURE 3.
+- `tests/components/surveyorConstructionPanel.test.jsx` "lists comparator deviations..." and "a revise pass is
+  DELTA-ONLY...": red at 233ccd23e in a clean worktree in this container (its default one-second wait is shorter than
+  the preview's payload load here), equal after; run beside a heavier file, its "commits a settlement..." arm also
+  times out on either tree. The new Build arms wait for the run itself.
+- `tests/components/phoneChromeFloor.census.test.js` "each surface matches its registry row...": fourteen rows off
+  (`/create`, `/settlements`, `/realm`, `/map`, `/account`, `/gallery`, `/terms`, `/privacy`, `/refunds`), red at
+  233ccd23e in a clean worktree, the same fourteen rows after.
