@@ -296,3 +296,46 @@ The pick-up file beside this one is kept current; this file is the record of rul
     reads the record for rulings before each new step (E-6 point 5).
   - 4. THE SEATS NOW: SITE-PAGE CREATE N (its picture and close awaited), SITE-PAGE SIGNIN 12, SITE-GROUND 15, LOOK
     PICTURES 1. Closed: LOOK CHECK 1, SITE-GROUND 14.
+- **E-8 THE LOOK'S PICTURES ARE TAKEN AND SENT TO THE OWNER WITH CREATE'S; THE LOOK'S MERGE BUILDER IS SEATED (written
+  14:07 UTC on 2026-12-11).**
+  - 1. THE RECORD'S SEVENTH PUSH landed at 14:03:42 UTC on 2026-12-11 (0a4fb97b92 to de310f5edd, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-7.
+  - 2. LOOK PICTURES 1 `TAKEN 5d388d3e96` on `lane/dossier-look-check-2026-12-11` (its words read at 14:00 UTC; the
+    seat read idle with nothing unpushed; 23 minutes after its seating; no source or test changed). 27 PICTURES in
+    `docs/chair/2026-12-11/eighteenth/look-check/pictures/` with a README: 22 old beside new (Overview, Institutions,
+    Economics on the owner's page and on the players', People, History, DM Notes, AI Notes and Chronicle for the city;
+    Institutions and Economics also for the thorp; each at 1440 and at 390), 4 of the first two screens of the two
+    long tabs, and 1 phone screen of the Institutions sample with its "Jump to" row docked. THE LEFT PANE of each is
+    the live tab as it stood where the look's lane was cut (2026-12-05; the lane changed none of the live tabs'
+    files); THE RIGHT PANE is the newest sample page, captioned as a sample and not a live tab. The same town on both
+    sides, born from the samples' own seeds. The typefaces measured on all 41 panes: the site's own, none in a
+    fallback. THE README's table gives, for each of the owner's decisions and for the two places the chair added, the
+    picture and the place in it. WHAT THE SEAT SAW AND SAID WITHOUT JUDGING: on the newest People sample the row of
+    sub-tabs prints four names of eight, the other four being links with no word in them; the live players' Economics
+    pane is the shared-page view mounted inside the app's main area, so the owner's site header surrounds it.
+  - 3. THE CHAIR LOOKED AT EVERY PICTURE FIRST (each pane drawn, none blank or in error; the long ones and the
+    decision places read at full size) and SENT ALL 27 TO THE OWNER between 14:02 and 14:07 UTC with the README, old
+    beside new, saying: that it is his decision of 2026-12-05; that the left panes are the live tabs of that date on
+    the look's lane and nothing is on the release line or switched; what the join has changed on those tabs since (the
+    first-visit cards gone from Overview; the players' Economics page's words about its shares; the People card's
+    file); the fourteen tabs with no sample; the sample's flaw on People. Two whole-page pictures of Institutions were
+    sent as an upper and a lower half each, because the upload refuses an image over 8,000 px on a side; nothing
+    scaled or left out. THE CHAIR'S OWN VIEW, given to him as a view and his to overrule: the kind is right; three
+    things a reader gets at a glance on the live tabs are gone on the samples (the ratings' colours, the income bars,
+    the cards' coloured edges); the rating's measure is the decision to settle first, since it recurs in every family.
+  - 4. A FURTHER UNIT SENT TO LOOK PICTURES 1 at about 14:04 UTC (the common rules' point 12): the owner's choices its
+    set cannot show, each as one picture of the choices side by side from sample pages that exist: the three accents
+    on Institutions; the rating's measure, the head's order and the total only where a second choice is drawn on an
+    existing page, else a line saying none is.
+  - 5. SITE-PAGE CREATE N's PICTURE pushed alone at 5fb5a12dd (its word read at 14:00 UTC): two shots at 1440 x 900,
+    the same place deep in the longest list, the lane's base beside the built commit. LOOKED AT BY THE CHAIR AND SENT
+    TO THE OWNER at about 14:02 UTC with: that it is his own order of 2026-12-09 and has no wave in the site's
+    roadmap; that it is on the Create lane only; what the chair saw (a row passing beneath the held field shows as a
+    half-cut line under the field's lower edge, with no gap or shadow), his to strike. The seat's close is awaited;
+    its commit 4 goes to a successor.
+  - 6. LOOK MERGE 1 SEATED at 14:01:06 UTC, session_01FE9mEu37ZsNzfyV5UvFRhn, the one writer of
+    `lane/dossier-look-f2-2026-12-05` from a4d91908b3, on `prompts/START-LOOK-MERGE-1.txt` (E-6 point 7).
+  - 7. THE SEATS NOW: SITE-PAGE CREATE N (closing), SITE-PAGE SIGNIN 12, SITE-GROUND 15, LOOK MERGE 1; LOOK PICTURES 1
+    on its further unit. Closed: LOOK CHECK 1, SITE-GROUND 14. OWED TO THE OWNER NEXT: the accents' picture;
+    Economics' changed word lines old beside new from the look lane's STATE; the band's pictures; the pop-up's
+    pictures.

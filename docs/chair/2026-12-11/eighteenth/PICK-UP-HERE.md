@@ -39,6 +39,7 @@ pick-up file says.
 | SITE-GROUND 15 (builder), successor of 14 | `lane/site-ground-2026-12-08` | 80a376809e | `prompts/START-SITE-GROUND-15.txt` | `SITE-GROUND 15 BUILT <sha>` or `SITE-GROUND 15 STOP <step>` |
 | LOOK CHECK 1 (reader) | `lane/dossier-look-check-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | a4d91908b3 | `prompts/START-LOOK-CHECK-1.txt` | `LOOK CHECK 1 READ <sha>` or `LOOK CHECK 1 STOP <question>` |
 | LOOK PICTURES 1 (takes pictures, changes no source) | `lane/dossier-look-check-2026-12-11` | 40760d090d | `prompts/START-LOOK-PICTURES-1.txt` | `LOOK PICTURES 1 TAKEN <sha>` or `LOOK PICTURES 1 STOP <where>` |
+| LOOK MERGE 1 (builder) | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | `prompts/START-LOOK-MERGE-1.txt` | `LOOK MERGE 1 BUILT <sha>` or `LOOK MERGE 1 STOP <unit>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -75,6 +76,10 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 - SITE-GROUND 14 CLOSED at its context line, tip 80a376809e, the three rulings whole in its STATE and nothing built on
   them; SITE-GROUND 15 SEATED at 13:57:55 UTC on 2026-12-11, session_01FE9mEvsmYCeqru3e725ef6, on the band's cure at a
   desk and its pictures (E-7).
+- LOOK PICTURES 1 `TAKEN 5d388d3e96`: 27 pictures of the look old beside new, looked at by the chair and SENT TO THE
+  OWNER on 2026-12-11 with Create's pair (5fb5a12dd); his word on them is awaited, and so are his decisions the
+  README's table lists. A further unit is with that seat: the accents' three choices side by side. LOOK MERGE 1 SEATED
+  at 14:01:06 UTC, session_01FE9mEu37ZsNzfyV5UvFRhn (E-8).
 
 ## The owed work, carried line by line from T-68 point 5
 
