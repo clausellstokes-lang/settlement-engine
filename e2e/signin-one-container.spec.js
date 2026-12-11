@@ -572,3 +572,84 @@ test.describe('SIGNIN 15 P7 G3: the Library\'s "Sign in" opens the pop-up over t
     expect(pathOf(page), 'still the Library').toBe('/settlements');
   });
 });
+
+// G14, THE GUIDE'S ROAD (ruled, E-24 point 4): the ladder's "Create a free account" reaches CREATE ACCOUNT, in place.
+// (a) the pop-up over the Guide in create account, the address unchanged; closed by Close, Escape or the dim ground, the
+// reader stays on the Guide where they were, the focus back on the button (the trap's own restore). (b) The form asked
+// for does not stick: after the close the header's sign-in button opens sign in. (c) An address still shows its own
+// form. (d) Nothing is stored: no stored value names the form. Plants (source, restored by sha256): `dropped` (the pop-up
+// ignores the form asked: it opens in sign in) reds (a); `sticks` (a close keeps the form) reds (b).
+const GUIDE = '/about/guide';
+async function pressGuideRoad(page) {
+  await page.goto(GUIDE);
+  const road = page.locator('main').getByRole('button', { name: 'Create a free account', exact: true });
+  await road.scrollIntoViewIfNeeded();
+  const y = await page.evaluate(() => window.scrollY);
+  await road.click();
+  return { road, y };
+}
+
+test.describe('SIGNIN 15 P7 G14: the Guide\'s "Create a free account" opens the pop-up in create account over the Guide', () => {
+  for (const [W, H] of WIDTHS) {
+    test(`(a) at ${W}: the pop-up in create account over the Guide, the address unchanged`, async ({ page }) => {
+      await page.setViewportSize({ width: W, height: H }); await wireSession(page);
+      await pressGuideRoad(page);
+      const d = page.getByRole('dialog');
+      await expect(d, 'the pop-up opens').toBeVisible();
+      expect(pathOf(page), 'the address stays the Guide\'s').toBe(GUIDE);
+      await expect(d.locator('#auth-modal-title')).toHaveText(CREATE.heading);
+      await CREATE.form(d);
+      await expect(page.locator('main #sf-hero-title'), 'the landing is not under it').toHaveCount(0);
+    });
+  }
+
+  for (const how of ['Close', 'Escape', 'the dim ground']) {
+    test(`(a) closed by ${how}: the reader stays on the Guide where they were, the focus back on the button`, async ({ page }) => {
+      await wireSession(page);
+      const { road, y } = await pressGuideRoad(page);
+      const d = page.getByRole('dialog');
+      await expect(d.locator('#auth-modal-title')).toHaveText(CREATE.heading);
+      if (how === 'Close') await d.getByRole('button', { name: 'Close', exact: true }).click();
+      else if (how === 'Escape') await page.keyboard.press('Escape');
+      else await page.mouse.click(4, 450);
+      await expect(d).toHaveCount(0);
+      expect(pathOf(page), 'still the Guide').toBe(GUIDE);
+      expect(Math.abs((await page.evaluate(() => window.scrollY)) - y), 'where they were').toBeLessThan(2);
+      await expect(road, 'the focus back on the button').toBeFocused();
+    });
+  }
+
+  test('(b) the form does not stick: after the close the header\'s sign-in button opens sign in', async ({ page }) => {
+    await wireSession(page);
+    await pressGuideRoad(page);
+    const d = page.getByRole('dialog');
+    await expect(d.locator('#auth-modal-title')).toHaveText(CREATE.heading);
+    await page.keyboard.press('Escape');
+    await expect(d).toHaveCount(0);
+    await page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first().click();
+    await expect(d).toBeVisible();
+    await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+    await SIGN_IN.form(d);
+    expect(pathOf(page)).toBe(GUIDE);
+  });
+
+  test('(c) an address still shows its own form: after the Guide\'s road, /reset-password opens forgot password', async ({ page }) => {
+    await wireSession(page);
+    await pressGuideRoad(page);
+    const d = page.getByRole('dialog');
+    await expect(d.locator('#auth-modal-title')).toHaveText(CREATE.heading);
+    await page.keyboard.press('Escape');
+    await expect(d).toHaveCount(0);
+    await page.evaluate(() => { window.history.pushState({}, '', '/reset-password'); window.dispatchEvent(new PopStateEvent('popstate')); });
+    await popUpAt(page, FORGOT);
+  });
+
+  test('(d) nothing is stored: no stored value names the form asked for', async ({ page }) => {
+    await wireSession(page);
+    await pressGuideRoad(page);
+    await expect(page.getByRole('dialog').locator('#auth-modal-title')).toHaveText(CREATE.heading);
+    await page.waitForTimeout(500);
+    const stored = await page.evaluate(() => [localStorage, sessionStorage].flatMap((s) => Object.keys(s).map((k) => `${k}=${s.getItem(k)}`)).join('\n'));
+    expect(stored, 'the form asked for is in no stored value').not.toMatch(/authModal|signup/);
+  });
+});

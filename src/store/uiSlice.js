@@ -47,6 +47,10 @@ export const createUiSlice = (set, get) => ({
   // Transient: deliberately excluded from the persist partialize (a reload lands
   // with no modal open), the same class as purchaseModalOpen.
   authModalOpen: false,
+  // The form an opener asked the sign-in modal for ('signup': the Guide's free-account rung; null: sign in). Held in
+  // memory beside the open flag and cleared with it, so it never outlives one opening (SITE-PAGE SIGNIN 15, P7 G14).
+  // Transient like the flag: excluded from the persist partialize.
+  authModalForm: null,
 
   // ── Actions ──────────────────────────────────────────────────────────────
 
@@ -70,9 +74,9 @@ export const createUiSlice = (set, get) => ({
   clearFocusedEntity: () =>
     set(state => { state.focusedEntity = null; }),
 
-  /** Open or close the sign-in modal (transient; not persisted). */
-  setAuthModalOpen: (open) =>
-    set(state => { state.authModalOpen = !!open; }),
+  /** Open or close the sign-in modal (transient; not persisted). `form` asks an opening for a form; a close forgets it. */
+  setAuthModalOpen: (open, form = null) =>
+    set(state => { state.authModalOpen = !!open; state.authModalForm = (open && form) || null; }),
 
   /** Set a transient UI preference by key. */
   setUserPref: (key, value) =>

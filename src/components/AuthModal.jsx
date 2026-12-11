@@ -25,6 +25,7 @@ import { guardedNextRefusal, signInNext } from '../lib/signinAddress.js';
 import { navigate, navigatePath } from '../hooks/useRoute.js';
 import { routeLabelForView, SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
 import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
+import { useStore } from '../store/index.js';
 // The panel stands on the site grammar's sheet (SITE-PAGE SIGNIN 7): the grammar's rules and the sign-in family's own,
 // both under `.sg`, arriving with this lazy chunk (never with the landing's first paint).
 import '../styles/siteGrammar.css';
@@ -49,9 +50,13 @@ const HEADING = Object.freeze({
 // address with the landing's own, /home. At the sign-in address it also carries the two lines the /signin page printed
 // above its form, while it shows sign in: the refusal of a guarded `next` and, once, New password's line that the
 // password is set (passwordSetNotice.js, held in memory alone).
-export default function AuthModal({ onClose: close, initialMode: asked = 'signin', onAuthed: authed, notice = null, address = null }) {
+// SITE-PAGE SIGNIN 15, P7 G14 (the chair's ruling E-24 point 4): a button may ask the store's opener for a form (the
+// Guide's "Create a free account" asks for create account); the pop-up reads it from the store, beside the open flag.
+// An address's own form comes first; with nothing asked it opens in sign in, as before.
+export default function AuthModal({ onClose: close, initialMode: asked, onAuthed: authed, notice = null, address = null }) {
   const addressMode = (address && SIGNIN_ADDRESS_MODE[address]) || null;
-  const initialMode = addressMode || asked;
+  const askedForm = useStore(s => s.authModalForm);
+  const initialMode = addressMode || asked || askedForm || 'signin';
   const [next] = useState(signInNext);
   const onClose = addressMode ? () => { close?.(); navigate('home', { replace: true, scroll: false }); } : close;
   const onAuthed = authed || (addressMode ? () => navigatePath(next, { replace: true }) : onClose);

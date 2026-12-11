@@ -19,6 +19,8 @@ import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../../config/tierFact
 import { TIERS } from '../../config/pricing.js';
 import Button from '../primitives/Button.jsx';
 import { navigate } from '../../hooks/useRoute.js';
+import { useStore } from '../../store/index.js';
+import { SIGNIN_ADDRESS_MODE } from '../../lib/routes.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { doorClosed, DOOR } from '../../lib/underDevelopment.js';
@@ -51,6 +53,9 @@ function ValueLadder() {
   // co-equal primaries (the tab's single high-emphasis action is the upsell CTA
   // at the foot of the tab).
   const ctaTargetFor = { tries: 'generate', saves: 'register', simulates: 'realm' };
+  // The free-account rung opens the sign-in pop-up over the Guide in create account, the form its address shows
+  // (SITE-PAGE SIGNIN 15, P7 G14); the other rungs travel as before.
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   return (
     <section style={{ ...NO_BREAK, marginBottom: SP.xl }}>
       <h2 style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK, margin: '0 0 2px' }}>
@@ -82,7 +87,7 @@ function ValueLadder() {
               {/* A rung that leads only into the closed Realm keeps its words and loses its button. */}
               {!(ctaTargetFor[key] === 'realm' && doorClosed(DOOR.REALM)) && (
                 <div style={{ marginTop: 'auto' }}>
-                  <Button variant="ghost" size="sm" onClick={() => navigate(ctaTargetFor[key])}>
+                  <Button variant="ghost" size="sm" onClick={() => (ctaTargetFor[key] === 'register' ? setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register) : navigate(ctaTargetFor[key]))}>
                     {t(`valueLadder.rungs.${key}.cta`)}
                   </Button>
                 </div>
