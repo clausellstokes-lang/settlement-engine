@@ -74,7 +74,7 @@ pick-up file says.
 | LOOK LEDGER 4 (builder), successor of LOOK LEDGER 3; SEATED 22:27 UTC (E-60 point 3), `session_01FE9mEwF6wkCpaTSPsSAUaF`: K3 `d2a48041e2` and K4 `ad3a1d1c02` BUILT AND NAMED (E-63 point 2); then one minting, then the people's measure | `lane/dossier-look-f2-2026-12-05` | b9ea6a8436 | `prompts/START-LOOK-LEDGER-4.txt` | `LOOK LEDGER 4 BUILT <sha>` or `LOOK LEDGER 4 STOP <where>` |
 | LOOK HOUSES 5 (builder), successor of LOOK HOUSES 4; SEATED 22:36 UTC (E-61 point 1), `session_01FE9mExF7DPo8brRJ6m2jX5`: the kit's picks, Power measured first, Services' pages, then Power's guard and twin | `lane/dossier-look-houses-2026-12-11` | d3c431a37d | `prompts/START-LOOK-HOUSES-5.txt` | `LOOK HOUSES 5 BUILT <sha>` or `LOOK HOUSES 5 STOP <where>` |
 | SERVER-VEIL 17 (builder, by pointer and by guarantee), successor of SERVER-VEIL 16; BRIEFED, NOT YET SEATED (E-61 point 5): STALE, the fact UNMARKED, a power's earlier names, the proofs; IT TAKES THE FIRST PLACE THAT FREES (E-62 point 4 (c)) | `lane/server-veil-2026-12-06` | 8d174b51b2 | `prompts/START-SERVER-VEIL-17.txt` | `SERVER-VEIL 17 BUILT <sha>` or `SERVER-VEIL 17 STOP <where>` |
-| LOOK FRAME 4 (builder), successor of LOOK FRAME 3; BRIEFED (E-62 point 2); SEATED 22:56 UTC (E-63 point 1), `session_01FE9mEtaJmE4zdrRNHC2YkY`: the bar's part first, the list's players' arm, one minting with the two amendments and K3 and K4, then the bar's owner's face measured first | `lane/dossier-look-frame-2026-12-11` | 69ccaf0b81 | `prompts/START-LOOK-FRAME-4.txt` | `LOOK FRAME 4 BUILT <sha>` or `LOOK FRAME 4 STOP <where>` |
+| LOOK FRAME 4 (builder), successor of LOOK FRAME 3; BRIEFED (E-62 point 2); SEATED 22:56 UTC (E-63 point 1), `session_01FE9mEtaJmE4zdrRNHC2YkY`: the bar's part first, the list's players' arm, one minting with the two amendments, K3 and K4 and THE RIBBON'S NEW FILE (E-64 point 5), then the bar's owner's face measured first | `lane/dossier-look-frame-2026-12-11` | 69ccaf0b81 | `prompts/START-LOOK-FRAME-4.txt` | `LOOK FRAME 4 BUILT <sha>` or `LOOK FRAME 4 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -580,6 +580,13 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   target), K4 `ad3a1d1c02` (a verb draws one underline, its words' own). Every family's branch picks K3 and K4 before
   its next minting: the houses' before Services' pages, the frame's in its unit M. Owed to the owner: K4's picture
   pair.
+- THE OWNER'S SIXTH WORD ON THE RIBBON: SEEN FROM OVER IT, THE ROLL ONLY SLIGHTLY REVEALED (E-64). At 23:00 UTC on
+  2026-12-11: "I want the point of view to be as though I'm looking directly over it" and "the roll is only slightly
+  revealed". Redrawn by the chair: the ribbon at its whole width, winding a little, the forked tail into the page; the
+  roll under its left end, of which only the near end shows, a thin oval. THE RECORD'S FILE IS REPLACED IN PLACE,
+  `ribbon/ribbon-unrolled.svg`, sha256 `bc3971281c935cce7334fb0d9b2d6a6e9ea81b3e312b6eb60b9489406ed671ba`, with its
+  generator; the same box and place. Sent to him at 23:13 UTC, no question. LOOK FRAME 4 takes the new file in its
+  unit M; until then the sample pages carry the earlier drawing.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -717,8 +724,10 @@ pass by eye too.
    ribbon its form (E-57): lying, thinner, the forked tail pointing into the page, the ribbon running over the top of
    a small roll at its left end, the roll under it and of a turn and a half, in full detail. The chair's drawing is
    `ribbon/ribbon-unrolled.svg` on this record. The gold threads along its edges are the chair's addition and his to
-   strike. IT STANDS ON THE SAMPLE PAGES since 22:32 UTC on 2026-12-11 (E-61 point 2) and was sent to him at 22:37
-   UTC; he has not answered the pictures, and silence is not approval: a strike of his undoes it.
+   strike. IT STOOD ON THE SAMPLE PAGES from 22:32 UTC on 2026-12-11 (E-61 point 2) and was sent to him at 22:37 UTC.
+   HIS SIXTH WORD, at 23:00 UTC (E-64): the point of view as though looking directly over it, the roll only slightly
+   revealed. Redrawn by the chair so, the record's file replaced in place, and sent to him at 23:13 UTC; the sample
+   pages carry the earlier drawing until LOOK FRAME 4's unit M. Silence is not approval: a strike of his undoes it.
 6. NEVER ASKED AGAIN: the Kickstarter line; the mail; the maker's player view. NEVER PITCHED AGAIN: the tan paper. THE
    MAP stays tabled. His standing words: T-68 point 4.
 7. SENT TO HIM TODAY FOR HIS VETO, each old beside new with its wave and its tree (nothing is built on a strike he has
@@ -744,11 +753,13 @@ pass by eye too.
    the sample, with the chair's two amendments said in words (E-59 point 3). SENT at 22:37 UTC: his ribbon on the
    sample pages (LOOK FRAME 3's pictures; E-61 point 2), with its size said plainly. TOLD at about 22:33 UTC: the two
    closes, and the one new stored field the chair granted the server veil (E-60 point 5). SENT at 22:48 UTC: Create's
-   bulk buttons at rest and narrowed (SITE-PAGE CREATE R; E-62 point 3), with the chair's ruling on their case. OWED
-   TO HIM NEXT: the narrated choice without its box and circles and the phone's opened list as wide as its row, in
-   pictures (LOOK FRAME 4's unit M); the kit's one underline under a verb, old beside new (LOOK LEDGER 4's K4); the
-   bulk buttons in the row's case with the held field's edges cured, in one picture (SITE-PAGE CREATE R); the doors'
-   cures old beside new in pictures at DOORS 26's close; Economics and Resources in the app (LOOK LEDGER PICTURES 1).
+   bulk buttons at rest and narrowed (SITE-PAGE CREATE R; E-62 point 3), with the chair's ruling on their case. SENT
+   at 23:13 UTC: his ribbon seen from over it, on the sample page and enlarged, the earlier drawing above the new
+   (E-64). OWED TO HIM NEXT: the ribbon from over it on the minted shut pages (LOOK FRAME 4's unit M); the narrated
+   choice without its box and circles and the phone's opened list as wide as its row, in pictures (LOOK FRAME 4's unit
+   M); the kit's one underline under a verb, old beside new (LOOK LEDGER 4's K4); the bulk buttons in the row's case
+   with the held field's edges cured, in one picture (SITE-PAGE CREATE R); the doors' cures old beside new in pictures
+   at DOORS 26's close; Economics and Resources in the app (LOOK LEDGER PICTURES 1).
 
 ## What stays the owner's alone
 

@@ -3557,3 +3557,49 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 3. THE LOOK'S OWN LANE NEXT: LOOK LEDGER 4's in-app check of the cured kit, its one minting, the picture pair,
     then the people's measure (its unit M), on which the chair rules. LOOK LEDGER PICTURES 1's condition is met (K3
     and K4 stand); it is seated in the look's third lane's turn (E-62 point 4).
+- **E-64 THE OWNER'S SIXTH WORD ON THE RIBBON: SEEN FROM OVER IT, THE ROLL ONLY SLIGHTLY REVEALED; THE DRAWING IS
+  REDRAWN AND THE RECORD'S FILE REPLACED (written 23:14 UTC on 2026-12-11).**
+  - 1. THE OWNER'S WORDS, at 23:00 UTC on 2026-12-11, verbatim, on the ribbon as it stood on the sample pages (sent to
+    him at 22:37 UTC): "Butt regarding the ribbon I want the point of view to be as though I'm looking directly over
+    it abd the roll is only slightly revealed".
+  - 2. STRUCK BY THEM: in E-57 point 3 (a), "seen from the front and a little above so that its turns show on edge";
+    in (b), the figures of that view (the ribbon seen 4.4 px thin); in (c), what belonged to that view. EVERYTHING
+    ELSE OF E-57 POINT 3 STANDS: lying, thin, winding a little, the forked tail pointing into the page, the roll under
+    the ribbon and of a turn and a half, the full detail, the five tones, the place (e), the pressable box and the
+    lift (f), the struck forms (g).
+  - 3. THE RIBBON AS IT IS RULED NOW.
+    - (a) WHAT IT IS: THE EYE STANDS OVER THE RIBBON. The ribbon lies on the page and is seen at its whole width, 5.2
+      px, winding a little in a slow S; the forked tail points into the page. At its left end it runs over a small
+      roll and turns down round it. THE ROLL LIES UNDER THE RIBBON, AND ALL THAT SHOWS OF IT IS ITS NEAR END: a thin
+      oval 6 px across and 1.5 px tall, the turn and a half seen on edge inside it, with a sliver of the roll's body
+      dark under the ribbon's near edge.
+    - (b) WHY IT SHOWS AT ALL, said to the owner: from exactly overhead a roll under a ribbon is not seen. The eye
+      stands a little towards us, about fifteen degrees, so a thing that stands over the page is drawn a quarter of
+      its height farther up the box. That one figure makes the roll show more or less, and it is his to change.
+    - (c) ITS DETAIL: the ribs of the weave across the ribbon, drawing together where it turns down over the roll; a
+      gold thread along each selvedge, the near one running on over the roll and round its end as the turn and a half;
+      a satin sheen with a bright core, which shifts as the ribbon turns; two glints on the ribbon and one on its
+      shoulder over the roll; one crease; the near prong of the tail lifted and turned from the light, and the light
+      on the cut of the far prong; the ribbon in shade where it comes down from the roll; two soft shadows on the
+      page, which fall farther from the ribbon where it stands higher and farthest at the roll.
+    - (d) THE FILE IS REPLACED IN PLACE: `docs/chair/2026-12-11/eighteenth/ribbon/ribbon-unrolled.svg`, the same box
+      of 54 by 24 px, the sheet's left edge at x = 18 of it as before; its sha256 is
+      `bc3971281c935cce7334fb0d9b2d6a6e9ea81b3e312b6eb60b9489406ed671ba`. Its generator beside it,
+      `ribbon-unrolled.py`, is replaced with it. CHECK: the generator's output equals the file byte for byte, PASS.
+      The earlier drawing is this record's history at 9cbea6cf1d.
+    - (e) WHAT A PAGE NEEDS TO KNOW OF THE NEW FILE: the nearer of its two shadows is still its second group, filled
+      by `lkrb-cast` through `lkrb-soft`, and it holds one shape, `lkrb-fall`; the lift's second copy is made of that
+      group. The shapes are `lkrb-band`, `lkrb-wrap`, `lkrb-roll`, `lkrb-face` and `lkrb-fall`; the names
+      `lkrb-ribbon` and `lkrb-rib` are gone. The tones are the same five.
+    - (f) ITS PLACE AND THE GUARANTEE OF E-57 POINT 3 (e) STAND, the box and its place being the same. Placed by the
+      chair on the frame's shut sample page, at 1440 wide at rest and scrolled and at 1024 wide scrolled, it covers no
+      word and no rule. The seat that mints it measures the four widths again.
+  - 4. SENT TO THE OWNER at 23:13 UTC, with no question: the ribbon on the sample page at its own size, at rest and
+    scrolled, and twelve times enlarged, the earlier drawing above the new. The picture stands beside the file,
+    `ribbon/ribbon-unrolled-on-the-sample-page.png`, in the earlier picture's place.
+  - 5. LOOK FRAME 4 TAKES THE NEW FILE IN ITS UNIT M, a third thing in that one minting: `ribbonMarkup.js` made again
+    from the record's file at the sha256 above, by the same three changes of spelling and the one added element that
+    its predecessor's file names; the shut pages minted; the proof that at rest the drawing is the file's, pixel for
+    pixel; the four widths measured; pictures of the shut page pushed alone, their sha to the chair. Told by message.
+    If the owner changes the ribbon again before that minting, this record's file changes again, and the seat takes it
+    as it then stands, by the sha256 the newest entry names.
