@@ -2208,3 +2208,60 @@ lines of the form's chain.
 THE COMPARISON OF RECORD at `aad3dc384`: (b) against `signin14/fieldTable-p6.json`: **EQUAL (2249 lines)**
 (`signin15/fieldTable-g14.json`): the pop-up the table opens (the header's "Sign In") and everything it presses are as at P6;
 (a) `signin15/fieldTable-rows-g14.txt`: the same rows as G2's and G3's, line for line.
+
+### P7's LAST PART, A MEASURE ONLY: EVERY OPENER OF THE POP-UP IN `src`, AT THIS SEAT'S TIP
+
+The pop-up (`AuthModal`) is mounted in `src/App.jsx` alone; it shows for an anonymous visitor when the store's open flag is
+set or the view is one of the three sign-in addresses. An opener by the flag asks for no form and reaches SIGN IN, except
+the Guide's rung (G14). A member meets no pop-up (the mount is anon only); at an address a member is sent on to `next` or
+/create. "Mismatch" = the button's words promise a new account and it reaches sign in: LISTED, NOT CHANGED; the chair rules.
+| # | opening call | words on the button | page; shown when | how | form reached | mismatch |
+|---|---|---|---|---|---|---|
+| 1 | `App.jsx:417` (the auth guard) | none (an address typed, or the Terms' "Account page" link) | /account; anon | travels to `/signin?next=/account` | sign in | no |
+| 2 | `App.jsx:646` to `AccountMenu.jsx:306` | "Sign In" | the header, every page; anon | flag, in place | sign in | no |
+| 3 | `AppViews.jsx:163` to `GenerateWizard.jsx:466` (a refusal's action) | "Sign in" | /create; a refusal raised at the wizard | flag | sign in | no |
+| 4 | `AppViews.jsx:163` to `WizardEmptyState` to `HomeHero.jsx:465` | "Create free account →" | /create's empty state; anon at the cap | flag | sign in | **YES** |
+| 5 | the same to `HomeHero.jsx:471` to `AnonTierTeaser.jsx:122` (one per tier card, under "What a free account unlocks") | "Sign in (free)" | /create's empty state; anon at the cap | flag | sign in | no |
+| 6 | the same to `HomeHero.jsx:541` (the footnote) | "Sign in" | /create's empty state; anon | flag | sign in | no |
+| 7 | `AppViews.jsx:163` to `GenerateWizard.jsx:600` to `SaveToLibraryButton.jsx:106` | "Save this {tier}. Free account →" | /create after a generation; anon (cannot save) | flag | sign in | **YES** |
+| 8 | `AppViews.jsx:170` to `HomeLanding.jsx:159` | "Sign in" | /home (and under the pop-up at the three addresses); anon | flag | sign in | no |
+| 9 | `AppViews.jsx:232` to `SingleDossierSuccessPage.jsx:233` | "Create a free account" | /checkout/success, after a one-time purchase (purchases closed this release) | travels to /create, then flag | sign in | **YES** |
+| 10 | `pricing/PricingMomentCard.jsx:121` | "Sign in to unlock" | any page; anon and a non-slate moment | flag | sign in | no |
+| 11 | `SettlementsPanel.jsx:775` (G3) to `SaveQuotaMeter.jsx:133` | "Sign in" | /settlements; anon | flag, in place (G3) | sign in | no |
+| 12 | `howto/LivingWorldTab.jsx` ValueLadder (G14) | "Create a free account" | /about/guide; every tier (a member: nothing opens) | flag asking create account, in place (G14) | create account | no |
+| 13 | `founders/RequestChairLetter.jsx:110` (`href /signin?next=/founders`) | "Sign in to write a letter" | /founders; anon, letterbox open | a full load of /signin | sign in | no |
+| 14 | `auth/VerifyEmailPage.jsx:64` | "Go to sign in" | /verify-email; link failed | travels to /signin | sign in | no |
+| 15 | `auth/ConfirmEmailPage.jsx:85` | "Go to sign in" | /confirm-email; failed | travels to /signin | sign in | no |
+| 16 | `auth/SetNewPasswordPage.jsx:116` | none (after "Set new password" succeeds; signs out first) | /set-new-password | travels to /signin | sign in, with "Your password is set" | no |
+| 17 | `auth/SetNewPasswordPage.jsx:137` | "Back to sign in" | /set-new-password; every phase | travels to /signin | sign in | no |
+| 18 | `auth/SetNewPasswordPage.jsx:183` | "Send a reset link" | /set-new-password; no reset session | travels to /reset-password | forgot password | no |
+DEAD OR UNREACHABLE (no visitor meets them this release): `compendium/CustomContentGate.jsx` "Sign in" (G2; behind the
+closed Custom Content door; flag, sign in); the Realm's "Sign in" (`map/RealmLockedGate.jsx:160`, reached by
+`useRealmInspector.js:268` through `WorldMap.jsx`, `RealmMobileGate.jsx`, `RealmDashboard.jsx:219`, and
+`SettlementPalette.jsx:176`; travels to /signin; the Realm's door is closed; `HeraldBody.jsx:143` renders the dashboard
+with no `onSignIn`, so its "Sign in" does nothing); the dossier's rung, `DossierLadderModal` "Create a free account"
+through `BuyThisDossier.jsx:131` (its opener "Buy this dossier" is disabled while purchases are closed; it would be a
+mismatch: flag to sign in from /create, or a full load of /signin from `DossierActionBand.jsx:79` and
+`SettlementDetailActions.jsx:83`); `HomeLanding.jsx:212` passes `onSignIn` to `LandingBelowFold`, which takes none.
+
+### P8, A MEASURE ONLY: THE THREE MAIL PAGES' ROOM ABOVE THE FIRST LINE AND UNDER THE LAST (the chair's entry E-12 point 5)
+
+Measured on the configured build of `aad3dc384` (the mail pages' files are as at the lane's base; nothing after touches
+them) by `tools/mailRoom.mjs` (this seat's): at rest, no scroll, every request answered from fixed data with no session
+(/set-new-password in its no-session phase). The sheet is `.sg-signin-sheet`'s own box; the first line's top and the last
+line's or control's foot are the least top and greatest bottom of every text line and every control inside it. CSS px.
+Reading: `signin15/mailRoom-p8.json`.
+| page | window | sheet top to bottom | first line's top | last foot | room above | room below |
+|---|---|---|---|---|---|---|
+| /set-new-password | 1440 x 900 | 131 to 412.4 | 132 | 347.4 | 1 | 65 |
+| /verify-email | 1440 x 900 | 131 to 388.4 | 132 | 324.4 | 1 | 64 |
+| /confirm-email | 1440 x 900 | 131 to 388.4 | 132 | 324.4 | 1 | 64 |
+| /set-new-password | 390 x 844 | 145.4 to 442 | 158.4 | 393 | 13 | 49 |
+| /verify-email | 390 x 844 | 145.4 to 418 | 158.4 | 370 | 13 | 48 |
+| /confirm-email | 390 x 844 | 145.4 to 418 | 158.4 | 370 | 13 | 48 |
+At all six the document is taller than the window (the page scrolls). WHERE THE ROOM BELOW COMES FROM: the grammar's sheet
+padding, `src/styles/siteGrammar.css:55` (`padding: var(--space-8) var(--space-8) var(--space-9)`: 64 px under the last
+line at a desk) and `:67` (the phone's `var(--space-8)`: 48 px); the 65 and 49 of /set-new-password add its last line's
+own leading. NO FILE OF THIS LANE DECLARES A ROOM UNDER THE LAST LINE: this lane's `src/styles/signinSheet.css:21` sets
+the sheet's top padding to 0 (the room above, 1 at a desk and 13 on a phone, stands inside the sheet's head; its parts were not
+measured further) and nothing below. Nothing changed. The ground's lane holds the room (E-12 point 5 (b)).
