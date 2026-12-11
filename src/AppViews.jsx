@@ -229,7 +229,7 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
       {view === 'refunds'     && <TermsPage scrollToId="terms-refunds" />}
       {view === 'dossier-success' && (
         <SingleDossierSuccessPage
-          onSignUp={() => { setView('generate'); setAuthModalOpen(true); }}
+          onSignUp={() => { setView('generate'); setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register); }}
           onGenerateAnother={() => setView('generate')}
         />
       )}

@@ -2448,3 +2448,59 @@ signin16/fieldTable-u1a.json`: **EQUAL (2249 lines)**, one lap in both; (a) `fie
 `part0/fieldTable-base-1440-presses.json` (the base file: it reproduces `signin15/fieldTable-rows-e32.txt` exactly from
 SIGNIN 15's own table), `signin16/fieldTable-rows-u1a.txt`: the same rows as `signin15/fieldTable-rows-e32.txt`, line for
 line (the ruled three DIFFER, and `signinWays` as recorded under SIGNIN 15 G2).
+The first commit is `7f7fef10ed` (pushed; sent to the chair).
+
+### E-32 POINT 3, SECOND COMMIT: THE TWO NO VISITOR CAN REACH WHILE PURCHASES ARE SHUT, AT THEIR CALL SITES (this commit)
+
+THE CHANGE. (1) The purchase page's "Create a free account" (row 9): `src/AppViews.jsx`, the `onSignUp` handed to
+`SingleDossierSuccessPage`, opens by the flag, so the flag's second argument: `setAuthModalOpen(true)` to
+`setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register)` (the file already imports it). One line. (2) The dossier ladder's
+"Create a free account" (`DossierLadderModal`'s `onCreateAccount`, through `goSignIn` in
+`src/components/BuyThisDossier.jsx`, used by nothing else). Its callers are three: the wizard hands it the shared opener
+(the flag, no form); the dossier's action band (`DossierActionBand.jsx:79`) and the Library's detail
+(`SettlementDetailActions.jsx:83`) hand none, so it travels to the sign-in address. Where it travels, the create-account
+address takes the sign-in address's place (`viewToPath('signin')` to `viewToPath('register')`); where it opens by the
+handed opener, that opener is KEPT (the existing `buyThisDossierSaveFirst` test pins its one call) and the store's opener
+is asked for create account after it, as in the first commit. `goSignIn` written on three lines, the import widened to
+`SIGNIN_ADDRESS_MODE`, the opener selected (a comment and one line). No line of the action band's or the detail's files.
+ARMED AT THE COMPONENT ONLY (no seat opens a shut feature to test it): `tests/components/signinPromisesAccount.test.jsx`.
+| arm | base `7f7fef10e` | built | plant (restored, sha256 equal) |
+|---|---|---|---|
+| 1: AppViews at `dossier-success` (the page a stub), its sign-up pressed: `setView('generate')`, and the opener called once with `(true, 'signup')` | RED (`[[true]]`) | green | `success` (the call without the form): RED |
+| 2a: the ladder with an opener handed: the opener once, then the store's opener `(true, 'signup')`, no travel | RED (the opener alone) | green | `ladder` (the added call removed): RED |
+| 2b: the ladder with none handed: it travels to `/register`, the store's opener untouched | RED (`/signin`) | green | `address` (`'signin'` restored): RED |
+Each plant reds its own arm and no other. A BROWSER ARM IS OWED WHEN PURCHASES OPEN: the purchase page's "Create a free
+account" and the ladder's, each pressed by a person with no account, open the pop-up in create account (over Create for
+the first and for the wizard's ladder; at /register, over the landing, for the band's and the detail's).
+GATES BY NAME: the three arms; every test file that names `AppViews`, `BuyThisDossier`, `SingleDossierSuccessPage` or
+`DossierLadderModal` (47 files): 442 passed, 19 skipped, 2 failed, each the base's own: `phoneChromeFloor.census` (its 26
+rows EQUAL to the base worktree's) and `sourceCitationIntegrity.walker` ARM 2 (its 78 rows EQUAL line for line to the base
+worktree's; unit 2 is its cure); the readers ratchet EQUAL to the base; `npx eslint` of the three files: clean.
+THE COMPARISON OF RECORD on this commit's configured build: (b) against `signin14/fieldTable-p6.json`: **EQUAL (2249
+lines)** (`signin16/fieldTable-u1b.json`); (a) `signin16/fieldTable-rows-u1b.txt`: the same rows as the first commit's.
+
+### FOR THE OWNER (E-32 point 3), old beside new, one sentence each: his to strike
+
+- "Create free account →" on Create, when the day's free generations are spent: OLD, it opened the sign-in pop-up at
+  "Welcome back"; NEW, it opens the same pop-up at "Create your account", in place on Create.
+- "Save this {town}. Free account →" under a fresh generation: OLD, the pop-up opened at "Welcome back"; NEW, it opens at
+  "Create your account", and the settlement is still saved once the person is in, as before.
+- "Create a free account" on the page after a one-time purchase (not reachable while purchases are shut): OLD, Create
+  with the pop-up at "Welcome back"; NEW, Create with the pop-up at "Create your account".
+- "Create a free account" on the dossier's buying ladder (not reachable while purchases are shut): OLD, the pop-up at
+  "Welcome back" on Create, or the sign-in page from the Library and the dossier's band; NEW, "Create your account" in
+  each place.
+No word on any button changed. A person already signed in sees none of the four (the first two show to a person with no
+account only; the last two set nothing for a signed-in person, E-32 point 2 (i)).
+
+### FOR THE JOINER (E-32 point 3), every line changed, by file
+
+- `src/components/HomeHero.jsx`: one import after `t`'s (`SIGNIN_ADDRESS_MODE`); two lines after `displayName`'s selector
+  (a comment and `const setAuthModalOpen = useStore(s => s.setAuthModalOpen);`); the cap button's `onClick`.
+- `src/components/generate/SaveToLibraryButton.jsx`: one import after `useStore`'s; two lines after `setActiveSaveId`'s
+  selector (a comment and the opener's selector); one line after `onSignIn()` in `handleSignupSave`.
+- `src/AppViews.jsx`: the `onSignUp` line of `SingleDossierSuccessPage` only.
+- `src/components/BuyThisDossier.jsx`: the routes import widened; two lines after `setActiveSaveId`'s selector; `goSignIn`
+  (one line became three).
+- Untouched: `src/components/GenerateWizard.jsx`, `src/components/generate/WizardEmptyState.jsx`, the shared prop at
+  `AppViews.jsx:163`, `src/App.jsx`, every file under `src/components/dossier/` and `src/components/settlementDetail/`.
