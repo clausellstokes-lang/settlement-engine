@@ -2367,3 +2367,91 @@ Verify and Confirmed, reaches into the foot's fade; by the box it stands 74.5 px
 The reading pages at the desk (long there): 58 to 73 above, 92 to 119 below.
 STOPPED: by the ruling, the foot (and the sign-in family's head) is a fault that comes first. Step 4 not started.
 NOT READ: the same table on the base (80a376809); step 2 moved no box (52 rows equal), so it is the same to the pixel.
+Step 3b's STOP pushed: 07ecafba79cfceaaabb0828fa4355cb1af45df36 (gates passed; remote tip read by name equal).
+
+### THE CHAIR'S RULING ON STOP 3b (sent 14:36 UTC, read 14:36 UTC; to be E-12 on the record), recorded whole in substance
+RULED: THE FOOT IS A FAULT, IT IS THE PAPER'S, AND IT IS CURED IN ONE DESIGN WITH THE BAND, BEFORE ANYTHING ELSE. The
+table above is accepted whole.
+1. THE GUARANTEE (replaces point (2) of the STOP 3 ruling): ON EVERY WASHED PAGE AT EVERY WINDOW, NO LINE AND NO CONTROL
+   STANDS IN A FADE. Both readings must hold: BY THE BOX never negative (the first line not inside the head fade's own
+   depth, the last line or control not inside the foot fade's); AS RENDERED never under 12 px of clear paper in the
+   worst column. The 24 is withdrawn.
+2. FAULTS by that reading: the foot on Verify and Confirmed at the three desk windows; the foot of the whole sign-in
+   family at 1440x1400; New password's foot at 1440x900 by the box; First hundred's foot at 1440x1400 by the box. NOT
+   faults: every phone row (to the pixel, as ruled); the sign-in family's head (1 by the box, 17 as rendered); the
+   reading pages at the desk.
+3. WHOSE: THE PAPER'S, this lane's. The room between the last line or control and the paper's foot is the paper's own
+   on every family, declared in the ground's own files and nowhere else. SITE-GROUND 12's scratch trails (47 and 16)
+   are RETIRED: measure with none. Ruling 1 (f) is replaced: the sign-in lane declares no room (its P8 becomes a measure
+   only). If the room cannot be held from the ground's own files without editing a page lane's file, STOP with the file
+   and the line.
+4. ONE DESIGN WITH THE BAND (step 4), measure-first: the floor is a bound of the centring. Where the whole paper stands
+   inside the window, the paper's foot stands far enough under the last line or control that ruling 1 (a)'s two pairs
+   hold AND point 1 holds. Where they cannot all hold, THE FLOOR WINS and the pair's miss is printed. One commit or two;
+   each arm red at its base and green built, each with its plant.
+5. RULING 1 (c) GIVES WAY BY EXACTLY THE FLOOR: a page whose last control stands in the fade today may grow by what the
+   floor needs, and so may begin to scroll at heights where today it fits by less than that. Print those heights in
+   the sweep (page, from, to): they go to the owner. No other page scrolls sooner or further.
+6. UNCHANGED: long pages to the pixel wherever they are long; the phone to the pixel (390x844 in the arm and the box
+   proof); 1 (d) no jump, the first painted frame final, no script; 1 (e) one block, vertically only; 1 (g) no stored
+   figure moves.
+7. THE SWEEP prints, per page and height, the two pairs AND the two clear rooms (by the box and as rendered), every
+   20 px: New password, Verify, and First hundred where it stands short.
+8. FOR THE OWNER, in the ONE picture push after the cure: Verify's foot at 1440x900 without the cure beside built, with
+   New password's panes and the two phone panes as ruled. The README says which tree each pane is of, and that
+   /signin, /register and /reset-password stop being pages on the sign-in lane (they open the pop-up there since
+   today), so their rows are covered only while they are pages and nothing special is built for them.
+9. The claim's re-cast (ruling 3 B) follows the cure, in the words of point 1 here and of (1) and (3) of the STOP 3
+   ruling (the STOP 3 ruling's plants and the owner's line, above, stand).
+MESSAGES: if the design's measure shows a row that cannot hold, STOP with its table before building; else build, and
+one message at the push with the sweep's worst before and after and point 5's heights.
+
+### A DESIGN NOTE FOR THE SUCCESSOR (analysis only; nothing measured for it, nothing built)
+Inside one sheet's root (.sg), let h be its natural height, F the room (2c's --wash-floor), and K' = K + the room under
+the last line (2c's K plus any declared or floor room). The lines' middle stands (h - K') / 2 under the root's head.
+To centre the lines the root's head must stand at (F - h + K') / 2, so its foot stands at (F + h + K') / 2, which is
+inside the room only while h <= F - K', the short page. IN THE BAND (F - K' < h <= F) THE LINES CAN BE CENTRED ONLY BY
+GIVING UP (h - F + K') / 2 OF THE ROOM UNDER THE LAST LINE (or by scrolling). And at the band's upper edge (h = F) a
+long page today stands with its lines K' / 2 above the room's middle; ruling 1 (b) keeps that to the pixel, so a band
+centred to the tolerance meets it with a step of about K' / 2 (New password and Reset: K' / 2 >= 39 px by the
+predecessor's table), against 1 (d) "no jump", WHEREVER THE WHOLE PAPER STANDS INSIDE THE WINDOW AT THAT EDGE. So the
+first measure of the design is: per page, F at the band's upper edge, K' / 2, and whether the whole paper stands inside
+the window there (the sweep, step 1 below). If it does on any page, the guarantee (a) with (b) and (d) cannot all hold
+there: STOP with that table (point "MESSAGES" above) before building. Point 4's floor makes K' larger on Verify and
+Confirmed (their last control in the fade today), so the step grows there.
+
+### SITE-GROUND 15: CLOSE (`SITE-GROUND 15 STOP 3b`, closed at the context line on the chair's ruling of 14:36 UTC)
+BUILT AND PUSHED: step 2 (ruling 3 A, 782a93bf8). READ AND STOPPED: step 3 (the claim red, 7246767cc) and the chair's
+(2) (lines and controls in a fade, 07ecafba7). Nothing of the band or the foot is built. FOR THE OWNER: nothing he sees
+changes by step 2 (52 rows equal to the pixel). FOR THE OWNER'S SIGNING: nothing new. Words: none changed.
+
+RESUME PLAN (a successor starts from this alone, with the ruling above):
+1. TREES, WITHOUT THE SCRATCH TRAIL (retired): `npm ci`; a scratch worktree OUTSIDE the repository = this tip with
+   `lane/site-page-signin-2026-12-08` merged `--no-commit` (at 14ce9f7cb the two conflicts were pageBackgrounds.js and
+   siteGrammarSheet.test.js, both sides, WASH_NAMES the union; generator `--check` OK, 7 outlines; that lane's tip is
+   now e2a7c0b72 or later, where /signin, /register, /reset-password open the pop-up: read which pages are still pages
+   there and say so); node_modules linked; `npx vite build --mode e2e --outDir <dir>`; `npx vite preview --outDir <dir>
+   --port <p> --strictPort`. E2E: PLAYWRIGHT_BROWSERS_PATH = a directory of links chromium_headless_shell-1223 ->
+   /opt/pw-browsers/chromium_headless_shell-1243, chromium-1223 -> /opt/pw-browsers/chromium-1243, ffmpeg-1011 ->
+   /opt/pw-browsers/ffmpeg-1011; E2E_BASE_URL = the served build; `sh scripts/gate-tail.sh npx playwright test
+   e2e/pinned-footer.spec.js --project=chromium -g "<name>" --trace off --reporter=line`. A scratch spec goes in the
+   scratch tree's e2e/ (it reads the spec's helpers), never the lane's.
+2. THE SCRATCH TOOLS (lost with this container; rewrite from these words): (i) the sweep: for each route and each height
+   every 20 px at 1440 wide, paperPairs.mjs's exported `measure(browser, base, route, w, h)` (the pairs, `lines`, `slack`)
+   plus, from a second load, the document's scrollHeight against the window (scrolls or not); (ii) clear paper BY THE
+   BOX: on the page at rest, the first line (paperPairs' definition: own text or a control, visible, not fixed) less
+   (main::before's box top + --wash-dt), and (box foot - --wash-db) less the last line or control; (iii) clear paper AS
+   RENDERED: paperPairs' scratch (the paper alone black on white), a pixel clear at alpha >= 0.95, over the column's span
+   the worst column's first clear row above the first line and last clear row under the last line (no clear row: 0).
+   The STOP 3b table above is (ii) and (iii) at four windows on the scratch-trailed tree; read them again WITHOUT the
+   trail first, as the new base.
+3. THE DESIGN'S FIRST MEASURE (the note above): the sweep on New password, Verify (and Confirmed), First hundred where
+   short, from the shortest height where the whole paper stands inside the window to 1100, without the trail: per row
+   the stands (long/band/short), the pairs, the two clear rooms, the lines against the room's middle, and at the band's
+   upper edge K' / 2 and whether the whole paper is inside. If any row cannot hold point 1 with the pairs and (d): STOP
+   with the table. Else design in siteWash.css 2c alone (a selector or custom property per family for the floor room,
+   declared in the ground's files; no page lane's file), then the arms, plants, box proof (long rows and 390 to the
+   pixel), the sweep before and after, point 5's heights, ONE picture push (point 8), the re-cast of :1042 (point 9 and
+   the STOP 3 ruling), the owner's line.
+4. Still left whole: the shapes' branch, the paper's cost, the ground's one join; RULING 3 C (every wash case of the
+   spec by name at e40a830, c791143dc and the tip); RULING 2's NOT GUARANTEED sentence; RULING 3 D's line.
