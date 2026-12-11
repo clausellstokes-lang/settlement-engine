@@ -530,3 +530,45 @@ test('SIGNIN 14 P6: /reset-password, the sent step\'s "Back to sign in" shows th
   await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
   await SIGN_IN.form(d);
 });
+
+// ── P7 (SIGNIN 15; START-SITE-PAGE-SIGNIN-12.txt's P7 and the chair's entry E-24 point 4): THE ROADS INSIDE THE SITE OPEN
+// THE POP-UP WHERE THE READER IS. Before P7 each road set the address to a sign-in address and the reader lost the page
+// (the landing stood under the pop-up). Built, each opens the pop-up over the page the reader is on, the address
+// unchanged, in the form the road reached before. Red at the base (the address moves); red under each road's plant (the
+// road restored). G2 (the Compendium's) is behind the closed Custom Content door: its arm is a component arm
+// (tests/components/signinRoadsInPlace.test.jsx).
+const pathOf = (page) => new URL(page.url()).pathname;
+
+test.describe('SIGNIN 15 P7 G3: the Library\'s "Sign in" opens the pop-up over the Library', () => {
+  for (const [W, H] of WIDTHS) {
+    test(`at ${W}: the pop-up in sign in over the Library, the address unchanged; closed, the Library stays`, async ({ page }) => {
+      await page.setViewportSize({ width: W, height: H }); await wireSession(page);
+      await page.goto('/settlements');
+      const meter = page.getByTestId('save-quota-meter');
+      await meter.getByRole('button', { name: 'Sign in', exact: true }).click();
+      const d = page.getByRole('dialog');
+      await expect(d, 'the pop-up opens').toBeVisible();
+      expect(pathOf(page), 'the address stays the Library\'s').toBe('/settlements');
+      await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+      await SIGN_IN.form(d);
+      await expect(page.locator('main #sf-hero-title'), 'the landing is not under it').toHaveCount(0);
+      await d.getByRole('button', { name: 'Close', exact: true }).click();
+      await expect(d).toHaveCount(0);
+      expect(pathOf(page), 'closed, the reader is still in the Library').toBe('/settlements');
+      await expect(meter).toBeVisible();
+    });
+  }
+
+  test('a password sign-in made in that pop-up leaves the reader in the Library, signed in', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/settlements');
+    await page.getByTestId('save-quota-meter').getByRole('button', { name: 'Sign in', exact: true }).click();
+    const d = page.getByRole('dialog');
+    await d.locator('input[type=email]').fill(EMAIL);
+    await d.locator('input[type=password]').fill('not-a-password');
+    await d.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await expect(d).toHaveCount(0, { timeout: 8000 });
+    await page.waitForTimeout(800);
+    expect(pathOf(page), 'still the Library').toBe('/settlements');
+  });
+});

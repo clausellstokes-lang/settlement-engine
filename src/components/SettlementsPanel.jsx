@@ -59,6 +59,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const setInstitutionToggles = useStore(s => s.setInstitutionToggles);
   const setCategoryToggles = useStore(s => s.setCategoryToggles);
   const setGoodsToggles = useStore(s => s.setGoodsToggles);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const setServiceToggles = useStore(s => s.setServiceToggles);
   const setSettlement = useStore(s => s.setSettlement);
   const setLoadedFromSave = useStore(s => s.setLoadedFromSave);
@@ -772,7 +773,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           Tight to the header above (one funnel cluster); the loose content
           break lives on the toolbar/list region below, not here. */}
       <SaveQuotaMeter tier={authTier} used={activeSlotsUsed} max={maxSaves}
-        onUpgrade={() => onNavigate?.('pricing')} onSignIn={() => onNavigate?.('signin')} />
+        onUpgrade={() => onNavigate?.('pricing')} onSignIn={() => setAuthModalOpen(true)} />
 
       {/* Library toolbar (search + sort + Filters▾ + Select). The loose break
           (SP.xl) lives here: the toolbar opens the GM's own content region, so
