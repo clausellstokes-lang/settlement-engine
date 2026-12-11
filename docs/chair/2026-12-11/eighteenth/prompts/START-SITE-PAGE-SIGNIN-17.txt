@@ -1,0 +1,59 @@
+SITE-PAGE SIGNIN 17: the start file (a builder seat of the eighteenth chair; one unit: the Account page's reset mail
+lands on New password; written 20:06 UTC on 2026-12-11)
+
+You are SITE-PAGE SIGNIN 17, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE SIGNIN 16 on `lane/site-page-signin-2026-12-08`
+(the expected tip is in your seating message; read it by name before anything and STOP if it differs). You are that
+branch's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+WHERE THE LANE STANDS. The pop-up is the one container of sign in, and the lane's units are all built (SIGNIN 12 to
+16); it waits for its reader. ONE THING WAS LEFT, measured and not built because it waited on the owner: where the
+Account page's reset mail lands. IT IS ANSWERED (the chair's entry E-48 point 8 (b), the first): IT LANDS ON NEW
+PASSWORD. Today a person who presses the Account page's "Reset via email instead" and follows the mail ends on
+/create, signed in by the link's own session, and is never asked for a new password.
+
+WHAT YOU READ FIRST, AND NO MORE: the lane's STATE is 2,619 lines and you read three parts of it. On your branch, in
+`docs/chair/2026-12-08/seventeenth/site-pages/signin/STATE.md`: SIGNIN 15's paragraph "P9, A SCRATCH-TREE MEASURE
+ONLY" whole (it is the measure of this unit, by execution); SIGNIN 16's section whole, with its table for the reader
+and its resume plan; and the list of the lane's gates by name in the newest section that gives one. The files, each
+whole: `src/AppViews.jsx` (the rule that sends a member at a sign-in address on); `src/lib/supabase.js` (the recovery
+latch); `src/components/auth/SetNewPasswordPage.jsx`; `src/components/account/AccountSecuritySection.jsx`;
+`src/lib/auth.js` (`resetPassword`, which you do not edit); the lane's browser arms in
+`e2e/signin-one-container.spec.js`, and the lane's tool that answers the service from fixed data. On the chair's
+record, in `docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-36 point 5; E-48 point 8; and every entry
+newer than this file that names the sign-in lane or your seat.
+
+THE UNIT, RED FIRST. THE GUARANTEE: A PERSON WHO ARRIVES FROM THE ACCOUNT PAGE'S RESET MAIL IS ASKED FOR A NEW
+PASSWORD. The arrival at /reset-password with the recovery latch set goes on to /set-new-password: "Set a new
+password", with its two fields. AND NOTHING ELSE MOVES: a member at /reset-password without the latch goes on as
+today; every other sign-in address behaves as today; the forgot flow's own mail as today; the latch stays in memory
+and nothing is stored; `src/lib/auth.js` is not edited; nothing is asked of the hosted sign-in service, and no address
+joins its list. WHAT NEW PASSWORD DOES AFTER THE NEW PASSWORD IS SET STAYS AS BUILT (it ends the reset session
+everywhere and goes to sign in: the owner confirmed that on 2026-12-11, E-48 point 8 (a)).
+THE ARM, a browser case beside the lane's own, the service answered from fixed data and the arrival shaped as the
+service's mail lands: red at your base (the reader ends on /create), green at your commit; beside it the control (no
+latch: as today), and one line that an arrival by this road, once the new password is set, ends as the forgot flow's
+does. PLANTS, each red, each planted file's sha256 equal after: the hand-on taken out; the hand-on made without asking
+for the latch.
+THE COMMITS, each pushed: the arm alone, red; then the cure, green.
+NO WORD A VISITOR READS CHANGES. No census row moves: a moved row is a STOP with the row, old beside new.
+GATES BY NAME at the cure's commit: the lane's browser arms, all (59 stood at SIGNIN 15, and whatever SIGNIN 16
+added); the lane's component and unit tests that STATE lists; the walker's 26 rows equal to the base's, line for line;
+eslint; the type ratchet. A red that stands at your base stands at your tip: you cure none and add none.
+
+STATE is the lane's own file, current at every push, in a new last section "## SITE-PAGE SIGNIN 17" whose first line
+says `git rev-parse HEAD` at seating: the two commits, the arm red at its base and green at its tip, the plants, the
+gates by name; SIGNIN 16's table for the reader brought up to date by your rows; FOR THE OWNER, one line a person can
+read, old beside new (today: the mail's link lands on Create, signed in, and never asks; built: it asks for a new
+password); FOR THE JOINER, any line of a shared file. CLOSE: `SITE-PAGE SIGNIN 17 BUILT <sha>` or `SITE-PAGE SIGNIN 17
+STOP <where>`. The lane's reader is cut from your close.
+
+SECURITY (COMMON point 7): a pushed file says what holds and never how a withheld thing could be seen; a finding of
+that kind goes to the chair by message only.
+
+YOUR CONTEXT LINE: 200,000 by your own estimate. End each message to the chair with one line, `context, by my
+estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: the arm's sha, red; the cure's sha with its
+plants and gates in a line; a STOP at once; the close. Before your close, fetch the chair's record and read the
+chair's entries newer than your seating that name the sign-in lane or your seat (COMMON point 12).

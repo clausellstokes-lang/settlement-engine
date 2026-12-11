@@ -2639,3 +2639,35 @@ The pick-up file beside this one is kept current; this file is the record of rul
 
   - 5. THE COUNT, three, and four when LOOK HOUSES 4 is seated: LOOK LEDGER 2, LOOK FRAME 2, SITE-PAGE CREATE Q. The
     look holds three of the four until LOOK LEDGER 2 closes (E-48 point 12); that lane is then SERVER-VEIL 16's.
+
+- **E-50 LOOK HOUSES 4 SEATED; TWO START FILES FOR THE LANES THE OWNER'S ANSWERS OPENED; THE ENGINE LANE TAKES ITS
+  BUILDER BEFORE ITS READER (written 20:08 UTC on 2026-12-11).**
+
+  - 1. LOOK HOUSES 4 SEATED at 20:04 UTC, `session_01FE9mEu16WVPoASXinQtg3C`, on `lane/dossier-look-houses-2026-12-11`
+    at cc62572c31 (the tip read by name at 20:04; LOOK HOUSES 3 read idle with nothing unpushed), by pointer to its
+    start file. THE COUNT, four: LOOK LEDGER 2, LOOK FRAME 2, SITE-PAGE CREATE Q, LOOK HOUSES 4.
+
+  - 2. TWO START FILES, SEATING NO ONE.
+    - (a) `prompts/START-SITE-PAGE-SIGNIN-17.txt`, for E-48 point 8 (b)'s first: A PERSON WHO ARRIVES FROM THE ACCOUNT
+      PAGE'S RESET MAIL IS ASKED FOR A NEW PASSWORD. One unit, the arm red first; nothing else moves, nothing is
+      stored, nothing is asked of the hosted sign-in service. The lane's reader is cut from its close.
+    - (b) `prompts/START-ENGINE-CURE-17.txt`, for E-48 point 8 (b)'s sixth: AFTER THE RETURN, ON EVERY PAGE WHERE A
+      COMMIT CAN BE SENT, A COMMIT NEVER WRITES THE TOWN ON SCREEN OVER A CHANGE ANOTHER DEVICE STORED WHILE THIS PAGE
+      WAS SIGNED OUT WITHOUT THE PERSON BEING TOLD FIRST. RULED IN IT: one read of the save's row at the return; where
+      the row changed, the page does what the Library does today and says it in the Library's own words; where it did
+      not, the page does what it does today; no new word; nothing stored. NOT BUILT, AND NAMED: the ordinary page left
+      open while another tab or device changes the town (line 13 of the lane's not-guaranteed list). It was so before
+      the lane, and the owner's standing word is no hardening that was not asked for.
+    - (c) THE ENGINE LANE'S ORDER CHANGES. E-48 point 9 (d) put a reader next. ENGINE-CURE 17 goes FIRST, and ONE
+      reader then reads the lane from its last reader on: ENGINE-CURE 15's unit 2, ENGINE-CURE 16's units B and C,
+      ENGINE-CURE 17's unit, and the rows of E-48 point 9 (c). One reader's sitting where there would have been two.
+
+  - 3. `prompts/START-SIGNIN-CHECK-1.txt` IS AMENDED for the reader that follows SIGNIN 17: its row G10 holds the
+    guarantee of 2 (a), walked with and without a recovery; its row G6 takes the two rows of E-43 point 2 and the fact
+    of E-47 point 2.
+
+  - 4. THE WAITING ORDER. The lane that LOOK LEDGER 2 frees is SERVER-VEIL 16's (E-48 point 12). Of the rest, each at
+    its next free lane: SIGNIN 17, ENGINE-CURE 17, then their readers. Of the look: its own lane's next builder as
+    soon as a lane of the look frees after LOOK LEDGER 2's close; LOOK LEDGER PICTURES 1. START FILES STILL OWED: the
+    look's own lane's next builder (it waits on what LOOK LEDGER 2's close leaves); the Surveyor's tab in form B, on
+    `lane/site-defects-e-2026-12-08`; the short pages' lines; the teasers' one mark, with the doors' next builder.

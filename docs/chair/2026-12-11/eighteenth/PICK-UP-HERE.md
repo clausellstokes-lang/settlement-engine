@@ -63,7 +63,9 @@ pick-up file says.
 | LOOK FRAME 2 (builder), successor of LOOK FRAME 1; SEATED 19:59 UTC (E-49), `session_01FE9mEu48KfzigTzPVydd7M` | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
 | SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; BRIEFED, NOT YET SEATED | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
 | LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
-| LOOK HOUSES 4 (builder), successor of LOOK HOUSES 3; BRIEFED (E-49), seated on that entry's push | `lane/dossier-look-houses-2026-12-11` | cc62572c31 | `prompts/START-LOOK-HOUSES-4.txt` | `LOOK HOUSES 4 BUILT <sha>` or `LOOK HOUSES 4 STOP <where>` |
+| LOOK HOUSES 4 (builder), successor of LOOK HOUSES 3; SEATED 20:04 UTC (E-50), `session_01FE9mEu16WVPoASXinQtg3C` | `lane/dossier-look-houses-2026-12-11` | cc62572c31 | `prompts/START-LOOK-HOUSES-4.txt` | `LOOK HOUSES 4 BUILT <sha>` or `LOOK HOUSES 4 STOP <where>` |
+| SITE-PAGE SIGNIN 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/site-page-signin-2026-12-08` | c08b185b53 | `prompts/START-SITE-PAGE-SIGNIN-17.txt` | `SITE-PAGE SIGNIN 17 BUILT <sha>` or `SITE-PAGE SIGNIN 17 STOP <where>` |
+| ENGINE-CURE 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/engine-cure-2026-12-06` | b8b69232d1 | `prompts/START-ENGINE-CURE-17.txt` | `ENGINE-CURE 17 BUILT <sha>` or `ENGINE-CURE 17 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -440,16 +442,25 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   (`session_01FE9mEvDyCB5SXnB7cJ9CwP`). A SEAT IS SEATED BY POINTER FROM NOW (point 3): the start file is pushed first
   and named in a short seating message. LOOK HOUSES 4 IS BRIEFED (`prompts/START-LOOK-HOUSES-4.txt`, its line 420,000)
   and takes the fourth lane.
+- LOOK HOUSES 4 SEATED, AND TWO MORE START FILES (E-50). LOOK HOUSES 4 at 20:04 UTC on 2026-12-11,
+  `session_01FE9mEu16WVPoASXinQtg3C`, on the houses' branch at cc62572c31. THE COUNT, four: LOOK LEDGER 2, LOOK FRAME
+  2, SITE-PAGE CREATE Q, LOOK HOUSES 4. BRIEFED, NOT SEATED: `prompts/START-SITE-PAGE-SIGNIN-17.txt` (the Account
+  page's reset mail lands on New password; the lane's reader is cut from its close, and the reader's start file is
+  amended for it) and `prompts/START-ENGINE-CURE-17.txt` (one read of the save's row at the return off the Library;
+  where it changed, the Library's refusal and words; the ordinary stale page not built and named). THE ENGINE LANE
+  TAKES ITS BUILDER BEFORE ITS READER: one reader then reads from the lane's last reader on. STILL OWED AS START
+  FILES: the look's own lane's next builder; the Surveyor's tab, form B; the short pages' lines; the teasers' one
+  mark.
 
 ## The owed work, carried line by line from T-68 point 5
 
 | T-68's place | lane and tip (read 12:41 UTC on 2026-12-11) | owed | under this chair |
 |---|---|---|---|
 | 1 | `lane/site-page-create-2026-12-08` 8b28637c92 | the search's field held in view; a group inside a fold opening on a match; the last pictures; then a reader for the search (commits 1, 2a, 2b and 3) | the search BUILT through CREATE P (the tip f9894f8f90) and READ (CREATE SEARCH CHECK 1, `READ f294fc8a69`, E-42); its cures are SITE-PAGE CREATE Q's, briefed, not seated |
-| 2 | `lane/site-page-signin-2026-12-08` 14ce9f7cb0 | what remains of the pop-up as the one container; its pictures, in every state (T-72 point 3 (a)); the recovery measure last | built by SIGNIN 12 to 15 (d237a01441); SITE-PAGE SIGNIN 16 CLOSED `BUILT c08b185b53` (E-48 point 11); SIGNIN 17 owed (the reset mail's arrival, E-48 point 8 (b)), then its reader, SIGNIN CHECK 1, briefed |
+| 2 | `lane/site-page-signin-2026-12-08` 14ce9f7cb0 | what remains of the pop-up as the one container; its pictures, in every state (T-72 point 3 (a)); the recovery measure last | built by SIGNIN 12 to 15 (d237a01441); SITE-PAGE SIGNIN 16 CLOSED `BUILT c08b185b53` (E-48 point 11); SIGNIN 17 briefed (E-50), then its reader, SIGNIN CHECK 1, briefed and amended |
 | 3 | `lane/site-ground-2026-12-08` e324574a81 | New password and Reset at a common desk height; the phone; `lane/site-ground-guards-2026-12-09` e86fa533b3 merged by the ground's seat; the shapes' branch only when its STATE says BUILT | built by SITE-GROUND 14 to 16 (6f8c55ce58); left: one check at two older trees, then the ground's ONE join, last |
 | 4 | the Create lane again | the two panels (Available Services and Institutions, a panel a commit), then section (f) | Available Services' insides built (CREATE P, 940cec16a); Institutions' insides and section (f) are the seat's after CREATE Q |
-| 5 | `lane/engine-cure-2026-12-06` d647ad6b2b | ENGINE-CURE 16: the base measure first; unit 3, the two unbuilt callers; unit 4, the banner's third state, no new stored key; then a reader | ENGINE-CURE 16 CLOSED `BUILT b8b69232d1` (E-48 point 9); a reader owed, and ENGINE-CURE 17 for the check at the return (E-48 point 8 (b)) |
+| 5 | `lane/engine-cure-2026-12-06` d647ad6b2b | ENGINE-CURE 16: the base measure first; unit 3, the two unbuilt callers; unit 4, the banner's third state, no new stored key; then a reader | ENGINE-CURE 16 CLOSED `BUILT b8b69232d1` (E-48 point 9); ENGINE-CURE 17 briefed (E-50: the check at the return), then ONE reader from the lane's last reader on |
 | 6 | `lane/figures-2026-12-05` c547dc94a8 | FIGURES 16: part (B), the senders, arm (4) with a plant each; the 65 files run; then a reader | not seated |
 | 7 | `lane/site-ground-shapes-2026-12-09` ddef5776d3 | GROUND SHAPES 2: the draw from its STATE, the refused seeds red on the three tests first, pictures with the paper alone; not merged until its STATE says BUILT | not seated |
 | 8 | `lane/doors-cures-2026-12-08` 32e27953b2 | DOORS 26: the table made whole with the eleven places, each with its reach and class; the arm's two holes closed by the reader's guarantees | not seated |

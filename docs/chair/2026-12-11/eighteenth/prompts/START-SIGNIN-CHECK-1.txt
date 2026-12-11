@@ -1,5 +1,6 @@
 SIGNIN CHECK 1: the start file (a reader of the eighteenth chair; the sign-in pop-up as the one container, read as a
-person meets it; written 18:16 UTC on 2026-12-11)
+person meets it; written 18:16 UTC on 2026-12-11; AMENDED 20:06 UTC on 2026-12-11 by the chair's entry E-50: G10 holds
+the guarantee SIGNIN 17 builds, and G6 takes two rows)
 
 You are SIGNIN CHECK 1, a READER of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -57,7 +58,11 @@ opener that asks for nothing opens sign in); an address shows its own form first
 G6, THE WORDS ON A BUTTON AND THE FORM IT REACHES. Every opener in the table reaches the form its words promise: the
 buttons that say a new account reach create account (E-32 point 3), every other opener reaches what it reached before
 the lane. Walk the live ones in a browser; the ones behind a shut door are read in the code and at the component, and
-named so.
+named so. TWO ROWS THE CHAIR ADDS (E-43 point 2). From the save button under a fresh town, NO FRAME SHOWS THE SIGN-IN
+FORM before create account stands: read the frames in a browser's trace. And the wizard's opener that no road reaches
+today: say whether any road reaches it, and if none does, say so as a fact for the joiner. A FACT FOR THE OWNER, not a
+fault (E-47 point 2): the create-account form offers no other way in; say what a new visitor who presses one of the
+two live buttons then meets.
 
 G7, A SIGNED-IN PERSON. No opener sets the open flag for a signed-in person, so that no pop-up appears later that
 nobody asked for (a sign-out later in the same visit is the case to try); no control a signed-in person can press is
@@ -72,9 +77,12 @@ Create. THE GUARANTEE: A PERSON IS ONLY EVER SENT ON TO A PAGE OF THIS SITE. Pro
 row is security-class: if it does not hold, its particulars go to the chair BY MESSAGE ONLY, and your pushed file says
 only that a finding was sent (COMMON point 7).
 
-G10, THE MAIL PAGES AND THE RESET. The three pages a person reaches from a mail behave as before the lane. State as a
-FACT, not a fault, what a person meets today who follows the Account page's "Reset via email instead" (the lane
-measured it; a question on it is open with the owner).
+G10, THE MAIL PAGES AND THE RESET. The three pages a person reaches from a mail behave as before the lane, but for one
+thing its last builder (SIGNIN 17) built on the owner's answer (E-48 point 8 (b)): A PERSON WHO ARRIVES FROM THE
+ACCOUNT PAGE'S RESET MAIL IS ASKED FOR A NEW PASSWORD. Before it, that person ended on Create, signed in by the link's
+own session, and was never asked. Walk it. Walk the same address without a recovery too: NOTHING BUT THE MAIL'S
+ARRIVAL REACHES NEW PASSWORD. And after the new password is set the reset session is ended everywhere and the person
+stands at sign in, by this road as by the forgot flow's (kept as built by the owner's word, E-48 point 8 (a)).
 
 G11, THE PROOFS BITE. For each of G1 to G9: would the lane's arms go red if the guarantee broke? Break each with a
 plant of your own in a scratch worktree outside the tree (never committed) and say whether an arm reds. A guarantee
