@@ -181,6 +181,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   1630db0cc`, close pushed e7fa5a2634, at its context line. STILL OWED ON THE LANE (E-22 point 5): two arms that hold
   figures the owner was told (the pair's miss where the floor wins; the band held above the middle), and the seat's
   last check at two older trees.
+- SITE-PAGE CREATE P PUSHED THE ECHO COMMIT, 3cad534f8d (E-23 points 2 and 3): the first letter paints in a median of
+  52.4 ms (today 44.8; commit 4 187.6) and the groups open a render later by the framework's deferred value; ACCEPTED,
+  the line read on the median. SITE-PAGE SIGNIN 14 PUSHED P6 WHOLE, f98208481f (E-23 points 4 to 6): the three page
+  files are gone, the field table EQUAL before and after, every retired guarantee held elsewhere by its table; the
+  cure of E-16 point 6 is STILL OWED. SITE-GROUND 16 BUILT THE RE-CAST AS RULED, b504a301d9 (E-23 point 7): the two
+  arms of E-22 point 5 are built.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -230,7 +236,9 @@ pass by eye too.
 5. The sign-in lane removes three page files (`SignInPage.jsx`, `RegisterPage.jsx`, `ResetPasswordPage.jsx` under
    `src/components/auth/`). MEASURED (E-19 point 3): the citation walker's red set is the same with and without them,
    so that walker leaves nothing of them for the joiner. NOT MEASURED: whether another lane edits one of the three,
-   which the join would show as an edit of a removed file.
+   which the join would show as an edit of a removed file. ALSO (E-23 point 5): the readers' baseline
+   `scripts/.observed-shape-readers-baseline.json` still holds nine inert rows for the three files; they fall away at
+   the first re-freeze its door accepts, which a red on the base refuses today.
 
 ## The owner: what is with him now
 

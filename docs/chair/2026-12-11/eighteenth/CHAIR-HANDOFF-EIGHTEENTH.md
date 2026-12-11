@@ -1030,3 +1030,63 @@ The pick-up file beside this one is kept current; this file is the record of rul
     in its resume plan and is a successor's.
   - 9. FOUR LANES ARE ACTIVE at 15:56 UTC: SITE-GROUND 16 (on the chair's last message), SITE-PAGE SIGNIN 14,
     SITE-PAGE CREATE P, LOOK HOUSES 1. NEXT AT A FREE SLOT, as ruled: LOOK FACE CHECK 1, then LOOK LEDGER 1.
+- **E-23 THREE SEATS REPORT: CREATE'S ECHO COMMIT IS PUSHED AND ACCEPTED, THE LINE READ ON THE MEDIAN; SIGN-IN'S THREE
+  PAGE FILES ARE GONE WITH EVERY RETIRED GUARANTEE HELD ELSEWHERE; THE GROUND'S SEAT BUILDS THE RE-CAST AS E-17 RULED
+  IT (written 16:02 UTC on 2026-12-11).**
+  - 1. THE RECORD'S TWENTY-SECOND PUSH landed at 16:00:38 UTC on 2026-12-11 (5e25f1a4ee to e7c9085c90, gates passed,
+    the remote tip read by name equal to the local): the record is pushed through E-22.
+  - 2. SITE-PAGE CREATE P PUSHED UNIT 1, THE ECHO COMMIT, 3cad534f8d (its word of 15:59 UTC read at 16:00; the lane's
+    tip read by name, 7e021b8899, its STATE; the two product files' whole diff read by the chair:
+    `InstitutionalGrid.jsx` and `ServicesTogglePanel.jsx`). THE MEANS, the first in the plan's order: the framework's
+    own deferred value. The groups drawn follow the text at once, shut; the decision to open them reads the settled
+    text, and a group opens by the text only when the settled text also matches it; nothing waits on a timer. ITS
+    MEASURE (production build, the main thread's clock, 1440 wide, ten runs after a warm-up; medians in ms with the
+    worst run in brackets; today's tree, commit 4, the tip): the first letter from rest 44.8 (73), 187.6 (259), 52.4
+    (106); a first key 45.1 (60), 185.1 (252), 45.2 (58); a second key about 81 ms later 77.6 (104), 104.2 (170), 78.3
+    (89); the panels opened by hand and then a key 20.1 (24), 148.9 (221), 26.3 (28). Recorded and not judged, from
+    the last key to the groups standing open: none open today; 162, 91 and 114 at commit 4; 240, 155 and 188 at the
+    tip. The same groups stand open at the end as at commit 4. ITS ARM, a new browser spec: the key's own frame shows
+    the letter, both folds and their match words and no open group, and then every drawn group opens (red at commit 4,
+    where 278 groups opened in the key's own frame; green at the tip); a stale text opens nothing; repeated 16 times
+    of 16; three plants, each red, hashes equal after. Commit 4's six describes green and unedited; both request walks
+    green; the census unedited.
+  - 3. ACCEPTED, AND THE CHAIR CORRECTS ITS OWN WORDS: THE LINE IS READ ON THE MEDIAN. E-16 point 3 said that any echo
+    over 100 ms is a stop; the line it rests on (E-1 point 5) says a median. Every median at the tip is under the
+    line; one run of ten of the first letter read 106 and is recorded, not a stop: today's own tree has a worst run of
+    104 on the second key, so a line on every run would refuse today's tree. The worst run stays beside each median in
+    STATE. FOR THE OWNER, his to strike with commit 4's four changes: the letter and the folds' counts appear at once,
+    and the groups that hold a match open about a quarter of a second after the last key.
+  - 4. SITE-PAGE SIGNIN 14 PUSHED P6 WHOLE, f98208481f (its word of 15:55 UTC read at 15:57; the lane's tip read by
+    name; STATE's section for P6 read by the chair whole): three commits, the tool of E-19 point 2, the three page
+    files deleted (8339410f5c), the last arms and STATE. THE FIELD TABLE WHOLE, the reading of P5's tip beside P6's,
+    is EQUAL over 2,249 lines: the second comparison of E-19 point 4, and it says the removal moved nothing a visitor
+    meets. The six page tests as they stood are red on a tree without the pages; rewritten to read the pop-up at the
+    address they are green (46 tests) and red under two plants in the source. RULING (ii)'S TABLE is in STATE: every
+    retired row and every retired way beside what now holds the same guarantee, with two ways that no arm had ever
+    pressed given arms (each red on a plant); two guarantees are retired with their subjects (the pages' foot links,
+    whose words left under the owner's veto in SIGNIN 12's table; the pages' own name line, since the landing behind
+    the pop-up carries the site's header). Its gates by name: the base's own nine reds only. ACCEPTED as reported; the
+    retirement table is read against the code by the lane's reader.
+  - 5. FROM P6, FOR THE JOINER: the readers' baseline (`scripts/.observed-shape-readers-baseline.json`) still holds
+    nine rows for the three removed files. Its own door refuses to re-freeze on a red that stands on the base and is
+    not this lane's, and the file forbids a hand edit, so the rows stay; they are inert and fall away at the first
+    re-freeze the door accepts.
+  - 6. STILL OWED ON THE SIGN-IN LANE: the cure of E-16 point 6. The arm fails again in P6's gates (one case of 46)
+    and the seat's STATE names it as an optional follow-up: the chair's messages have not reached a seat whose turn
+    has not ended since its seating. It is ruled, not optional; it is the seat's before its close if its line allows,
+    else first in its resume plan.
+  - 7. SITE-GROUND 16 BUILT THE RE-CAST AS E-17 POINT 6 RULED IT, b504a301d9 (its word of 15:59 UTC read at 16:00; the
+    lane's tip read by name): the ruling reached it only after its closing word, and it built it then. The case keeps
+    its two heights and gains the band held above the middle (Verify at 640, New password at 780): the lines within 1
+    of the room's middle where centred; where the floor wins, the foot 0 to 1 under the last line by the box and the
+    pair's miss within 1 of the page's figure (89.6 and 67.4); the pairs within 10 elsewhere; the band's lift within
+    its worst plus 1 (12.1 and 9.6). Red at its base, green built, a plant for the centring and one for the floor, the
+    product file's hash unchanged. Its README gained what the eye meets on the two pages, with the paper as seen: 67
+    above the first line and 157 under the last on Verify, 67 and 135 on New password. SO THE TWO ARMS OF E-22 POINT 5
+    ARE BUILT, and the chair's acceptance of 2 px there is moot: the case holds 1. The chair's message of 15:55
+    reached the seat at the end of that turn and it took one more turn on the plants it names; THE LANE IS COUNTED
+    ACTIVE until the session is read idle with nothing unpushed. Not done by the seat: its last check at two older
+    trees, in its resume plan.
+  - 8. FOUR LANES ARE ACTIVE at 16:02 UTC: SITE-GROUND 16 (its last turn), SITE-PAGE SIGNIN 14 (P7 next, its own
+    estimate 185,000 of 240,000), SITE-PAGE CREATE P (the picture next, 150,000), LOOK HOUSES 1 (the guard pushed red,
+    3b98935c1a; the twin's commit next).
