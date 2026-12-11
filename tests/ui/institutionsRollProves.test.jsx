@@ -683,12 +683,13 @@ function rollOrdersOf(c) {
 }
 /**
  * THE ROLL'S CONSTANTS (c): the kit's and the roll's own classes (`lk-`, and the kit's surface `oc-surface`), the "?"
- * mark's role, the roll's test hooks that the live tab also
+ * mark's role, the two marks of the Button primitive the kit's "?" is drawn with since K1 (E-57 point 6 (c): its classes
+ * `oc-m-press` and `sf-btn`, the same on every button of the app, as Services' guard names them), the roll's test hooks that the live tab also
  * uses as hooks, and each run's address, which is built from the category word the page prints (runAddressOf). Nothing
  * else of the roll's markup is excused: every other value is one the live page carries or words it prints.
  */
 function rollConstant(name, value) {
-  if (name === 'class') return value.split(/\s+/).every((k) => !k || k.startsWith('lk-') || k === 'oc-surface');
+  if (name === 'class') return value.split(/\s+/).every((k) => !k || k.startsWith('lk-') || ['oc-surface', 'oc-m-press', 'sf-btn'].includes(k));
   if (name === 'role') return value === 'img'; // the kit's "?" mark, the same on every page (LOOK FACE CHECK 1's twin-only markup)
   if (name === 'id') return /^institutions-run-/.test(value);
   if (name === 'data-testid') return /^institution(s)?-/.test(value) || value === 'card-voice';

@@ -1,3 +1,28 @@
+# LOOK HOUSES 5 (the eighteenth chair; `git rev-parse HEAD` at seating: d3c431a37d23fd5cb094ecb6df9c181c012c7f26, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 22:36 UTC, 2026-12-11; the record at 10d430879e)
+
+The units, in the start file's order: unit 0 (the resume plan of LOOK HOUSES 4: the kit's three picks; then unit P's step 0,
+Power measured; then unit 2 (c), the pages, and unit 2 (d), the two pictures, while the chair rules); then unit P's build.
+`signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL.
+
+## UNIT 0, STEP 3: THE KIT'S THREE PICKS (E-58 point 1)
+Picked whole and in order from `lane/dossier-look-f2-2026-12-05`, no conflict: K1 `29ebc2da9f` as 28e0ec9641, the verb
+`4875516845` as 598c724262, the tabs `eaf77050ee` as 65f91c0424. Each three files (`Devices.jsx`, `organicDevices.css`, its
+own test); nothing else.
+GATES BY NAME (22:40 to 23:07 UTC): the kit's three tests (`organicInfoPill`, `organicVerb`, `organicIndexTabs`) 26 of 26;
+Services' guard 20 of 20 (779 s); Institutions' guard with the module's self-test 7 FAILED of 35 at the picks (see below),
+then 23 of 23 (411 s) with its constants named; eslint on the guard clean; the signing tool EQUAL (202, 202).
+THE ONE FAULT THE PICKS RAISED, ONE KIND ONLY: K1 draws the kit's "?" with the house's Button (E-57 point 6 (c)), which
+carries the Button primitive's two classes (`oc-m-press`, `sf-btn`) on every page. Services' guard already names those two
+among its constants (LOOK HOUSES 4, unit 1); Institutions' guard did not, so its attribute arm read
+`button class="oc-m-press sf-btn lk-pill__press"` on every players' page (1,216 faults, every one this; no other kind).
+THE CURE, ONE COMMIT, the guard alone (`tests/ui/institutionsRollProves.test.jsx`): the roll's constants name the two
+classes, as Services' guard does. No source changed.
+THE PLANT: an unnamed class (`sf-btn-planted`) on the roll's page: RED on the fixture towns' arm (76 faults, every one the
+planted class); `InstitutionsRoll.jsx` restored, sha256 equal (c66cabeb0ed4cad2).
+THE SAMPLES' DRIFT GUARD (`organicSamples.test.js`) IS RED AT THE PICKS, AS E-58 POINT 1 (e) FORESEES: every look page inlines
+the kit's sheet whole, so each kit commit is followed by a minting. The houses mint ONCE, in unit 2 (c), after K3 and K4
+if the record names them by then.
+
 # LOOK HOUSES 4 (the eighteenth chair; `git rev-parse HEAD` at seating: cc62572c315c0fc03decedce894377a47e7af65b, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 20:05 UTC, 2026-12-11; the record at f045cb3f41)
 
 The units, in the start file's order: A, the run holds no text of its own (E-48 point 10 (c)); 1, Services' twin from the
