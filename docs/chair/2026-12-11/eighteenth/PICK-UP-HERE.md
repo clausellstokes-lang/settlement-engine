@@ -53,6 +53,7 @@ pick-up file says.
 | LOOK LEDGER 1 (builder), successor of LOOK MERGE 2 | `lane/dossier-look-f2-2026-12-05` | ae084c194c | `prompts/START-LOOK-LEDGER-1.txt`, with the seating message's four additions (E-24 point 7) | `LOOK LEDGER 1 BUILT <sha>` or `LOOK LEDGER 1 STOP <where>` |
 | LOOK HOUSES PICTURES 1 (pictures in the app; commits no source), BRIEFED, NOT SEATED | `lane/dossier-look-houses-pictures-2026-12-11` (new, from the houses' branch once Services' twin is built) | to be read by name at seating | `prompts/START-LOOK-HOUSES-PICTURES-1.txt` | `LOOK HOUSES PICTURES 1 TAKEN <sha>` or `LOOK HOUSES PICTURES 1 STOP <where>` |
 | LOOK FRAME 1 (builder) | `lane/dossier-look-frame-2026-12-11` (new, cut from the look's lane at its tip) | 74692b4e98 | `prompts/START-LOOK-FRAME-1.txt`, with the seating message's five additions (E-33 point 5) | `LOOK FRAME 1 BUILT <sha>` or `LOOK FRAME 1 STOP <where>` |
+| LOOK LEDGER 2 (builder), successor of LOOK LEDGER 1 | `lane/dossier-look-f2-2026-12-05` | 74692b4e98 | `prompts/START-LOOK-LEDGER-2.txt` | `LOOK LEDGER 2 BUILT <sha>` or `LOOK LEDGER 2 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -287,6 +288,15 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   (the towns' unit, the named colour, Resources' four pages, its two pictures). ACCEPTED: the houses' wrapper and gap
   (d066a932ab), Services' measure, the sign-in lane's two pictures (sent to the owner at 17:27 UTC) and its measure of
   the mail pages' room.
+- THE SECURITY READER CLOSED AND THE PATTERN'S TEN CONDITIONS BIND EVERY TWIN (E-34): LOOK FACE CHECK 1 `READ
+  cd78d676a7`, idle with nothing unpushed; its account is `docs/chair/2026-12-11/eighteenth/look-face-check/READ.md`
+  on `lane/dossier-look-face-check-2026-12-11`. Both twins' players' pages hold but for the two findings already
+  ruled; the lanes' own guards would not have seen most guarantees break (nine of the reader's sixteen plants were
+  caught by no test). RULED: every twin's guard runs every state of the reader's table, holds the order of figures and
+  rows, reads every attribute and tracks the reads; THE PATTERN'S GUARD IS BUILT ONCE, on the look's lane, in one
+  commit of new files that the families' branches pick; a test holds each frozen players' state to today's projection.
+  E-30 point 4 (b) is CORRECTED: the two older players' sample pages are typeset from the towns' frozen words, not
+  from the ledger's records. LOOK LEDGER 2 is briefed for all of it.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -355,6 +365,15 @@ pass by eye too.
    left edge), so it stands outside the swatchbook and outside the reach of the lint that sends a colour through it
    (E-33 point 2). No look seat edits the swatchbook; the tab's switch retires that card. If the card still stands at
    the final tree, the joiner names it for the colour's own follow-up and cures nothing.
+10. THE LOOK'S FROZEN SAMPLE TOWNS ARE TAKEN AGAIN AT A JOIN THAT MOVES THE GENERATOR OR THE PROJECTION (E-34 point 3,
+   condition 7): once the test of condition 7 is built, a frozen players' state that no longer equals today's
+   projection of a fresh birth is red, whatever moved it. The cure is the towns' own tools, then the pages minted
+   again, each changed line shown old beside new. It is the lane's fixture, not a golden, and no owner's signing.
+11. A PINNED CENSUS TOTAL THAT STANDS RED CANNOT TELL ONE UNSIGNED ROW FROM SEVERAL (E-34 point 5): before the owner
+   signs a census's total, the joiner lists the rows the look's lanes appended to it (each lane's STATE names its own)
+   and shows the figure found equal to the pinned total and those rows, and no more. Today: the security census of
+   house descriptions, 19 pinned, one row appended by the houses' lane for Institutions and one more to come for
+   Services.
 
 ## The owner: what is with him now
 

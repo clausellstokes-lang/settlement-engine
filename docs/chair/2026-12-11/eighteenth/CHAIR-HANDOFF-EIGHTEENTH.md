@@ -1667,3 +1667,79 @@ The pick-up file beside this one is kept current; this file is the record of rul
     before more tabs are built on rulings he has not seen drawn; then the houses' next tab. The other lane, when
     SITE-PAGE SIGNIN 15 closes: CREATE SEARCH CHECK 1, then SITE-PAGE CREATE Q, as E-31 ordered; the sign-in lane's
     reader and ENGINE-CURE 16 after them, unless a close changes the order.
+
+- **E-34 LOOK FACE CHECK 1 IS CLOSED; THE PATTERN'S TEN CONDITIONS ARE HANDED DOWN AND ALL TEN BIND; THE PATTERN'S
+  GUARD IS BUILT ONCE, ON THE LOOK'S LANE; E-30 POINT 4 (b) IS CORRECTED; LOOK LEDGER 2 IS BRIEFED (written 17:42 UTC
+  on 2026-12-11).**
+  - 1. LOOK FACE CHECK 1 CLOSED `LOOK FACE CHECK 1 READ cd78d676a7` (its word of 17:31 UTC; read idle and nothing
+    unpushed at 17:35 UTC). Its account is one file on its own branch `lane/dossier-look-face-check-2026-12-11`:
+    `docs/chair/2026-12-11/eighteenth/look-face-check/READ.md`, read at the houses' commit ee5e103f67, which holds
+    both twins. THE VERDICT: over 620 pages a twin, in the ten states in which a person who is not the owner can meet
+    a tab, neither twin puts on a page a word, a figure or a thing the live page for the same town does not carry, but
+    for the hand-built state of the first finding (E-27; cured at 78a21efbd4) and the stored sample material of the
+    second (E-30). AND THE LANES' OWN GUARDS WOULD NOT HAVE SEEN MOST OF THOSE GUARANTEES BREAK: each guard runs one
+    or two of the ten states, reads five attributes, and compares characters without their order. Of the reader's
+    sixteen plants, eleven left the lane's own guard green; two of those the security census caught beside it, and
+    nine were caught by no test. That is the finding that matters for the seventeen tabs still to be built.
+  - 2. THE PATTERN'S CONDITIONS, the reader's ten lines whole: "1. (P1, E-27) A twin hands each part exactly what its
+    live tab hands the same part, field by field, never a whole entry. 2. A twin decides every audience by its live
+    tab's own expression over both props, at every read that takes one. 3. Its guard compares words, and figures in
+    their order, not only characters; and it reads every attribute of the markup. 4. Its guard runs every state of the
+    table above on both fixture towns and the corpus, the host's own step included. 5. (P2, E-27) Its guard carries a
+    hand-built case for each kind of entry the live tab treats apart that no town holds. 6. A twin reads no field its
+    live tab does not read on the same face; a read of a census's class takes the live row. 7. Its stored players'
+    records equal the projection the faces use, held so by a test, and its pages print no more. 8. Each guarantee has
+    a plant that reds the guard; a guarantee no plant reds is NOT PROVEN, and named so. 9. (P3, E-28) A sample page is
+    minted as the app mounts the tab. 10. The security reading is repeated over this table on the commit that routes a
+    twin." The table of states is in the same file.
+  - 3. RULED: ALL TEN BIND every twin of the look, built or to be built, and its guard. What each asks of a builder:
+    (2) is met by construction and proven by (4), on the face where the two props differ. (3): the characters'
+    comparison and its pending list stay as built; beside them the guard holds THE ORDER (every figure a page prints,
+    in the page's order; every list of rows in the live tab's order; a re-ordering that a form of the look asks for is
+    a named line with the ruling it rests on) and EVERY ATTRIBUTE of the twin's markup, not five. (4): THE TABLE OF
+    STATES IS CODE, WRITTEN ONCE (point 4), and each guard runs every state of it on both fixture towns and on the
+    corpus, the host's own step included; the narrated copy, which no test town carries, is a hand-built case if the
+    product's own code can build one without the network, else it is named NOT RUN. (6): the reads are tracked: in a
+    state, a twin reads no field of the record that its live tab does not read there. (7): YES to the question E-30
+    point 4 left open: a test holds each frozen players' state to what the faces' projection hands a players' page
+    today for a fresh birth of the same seed; a town that has moved for any reason reds it, and the cure is always to
+    take the towns again through their tool. (8): as before; the reader's sixteen plants are the list a guard is
+    judged by. (10): the security reading of a switch (the fifth condition of a switch) runs this table's states on
+    the mounted face, on the switch's branch, in a browser, since a thing drawn only by a sheet is read nowhere else.
+  - 4. RULED: THE PATTERN'S GUARD IS BUILT ONCE. Today each twin's guard carries its own copy of the comparison and
+    its own two states. One module of the look's tests holds the table of states as code, the order, the attributes
+    and the tracked reads, each proven by a self-test with its plants. LOOK LEDGER 2 builds it on the look's own lane
+    in ONE commit that adds NEW FILES ONLY, so that a family's branch takes it by picking that one commit (a file
+    added the same on two branches merges without a conflict); Economics' and Resources' guards then run on it, a
+    commit each, and the reader's plants that were green are shown red. ON THE HOUSES' BRANCH: Institutions' and
+    Services' guards run on it as the FIRST unit of the houses' next builder. LOOK HOUSES 2 does not wait and does not
+    retrofit: it builds Services' guard as its brief says and names in STATE that the pattern's guard is not yet
+    applied. LOOK FRAME 1: if the module's commit is on the record when its Unit 1's guard is written, it picks that
+    commit and runs its players' arm over the table; if not, it names the same. The module's sha goes on this record
+    the minute it is pushed.
+  - 5. WHAT THE READER SAID OF THE CHAIR'S RULINGS, and what follows. E-21 point 5 is sound but blunt: while a
+    census's total stands red it cannot tell one unsigned row from several. So each look lane's STATE lists the rows
+    it appended, census by census, and the joiner shows the figure found equal to the pinned total and those rows
+    before the owner signs (the pick-up's list, item 11). Guard (b) of the twins checks the projection through the
+    twin and not the twin: it stays as built and is counted as no proof of the players' face. The guarantee "by the
+    guard's own comparison" in the two families' briefs was blunt as written; conditions 3 and 4 make it checkable.
+    E-18 point 6, E-27 points 2 to 4, E-28 point 8 and E-30 point 1 it found sound.
+  - 6. E-30 POINT 4 (b) IS CORRECTED; nothing was built on it. It said the two older players' sample pages
+    (`look-economics-players-city`, `look-economics-players-thorp`) would be minted again from the ledger's frozen
+    records once those were taken again. WRONG IN ONE THING, found by me in the samples' registry while briefing the
+    cure: those two pages are typeset from the towns' frozen WORDS
+    (`src/components/organic/samples/towns/*.town.json`, written by `tests/design/organicSampleTowns.test.jsx`), not
+    from the ledger's frozen records (`*.ledger.json`). So two stored things carry the stale line, each with its own
+    tool, and taking the ledger's records again does not change those pages. CORRECTED: the cure is measured first for
+    each tool (every sample page that would move a byte, with the lines that move); the ledger's records are taken
+    again as E-33 point 3 and condition 7 order; the towns' words are taken again only if nothing moves but the stale
+    line on those two pages and on any page that prints the same line; if more would move, it is a STOP with the list,
+    and I rule whether the earlier sample set is minted again whole.
+  - 7. WHAT THE READER DID NOT READ, so that no one takes it as read: the server's side (what each face's request
+    returns; the server veil's lane); the narrated copy; a frozen share apart from a live one; pages in a real
+    browser; the houses' branch after ee5e103f67 (Institutions' pages as minted, Services' twin); the earlier sample
+    composition's code; the census walkers other than the security census.
+  - 8. LOOK LEDGER 2 IS BRIEFED: `prompts/START-LOOK-LEDGER-2.txt`. Its units in order: the pattern's guard (a
+    measure, the module, Economics' guard on it, Resources' guard on it); the stale sample towns (point 6, E-33 point
+    3, condition 7); the failed card's colour (E-33 point 2); Resources' four pages and its own two pictures. It takes
+    the lane LOOK FACE CHECK 1 freed, as the look's third lane; its seating is recorded in the next entry.

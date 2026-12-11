@@ -1,0 +1,138 @@
+LOOK LEDGER 2: the start file (a builder of the eighteenth chair; the pattern's guard built once, then the look's
+stale sample towns taken again; written 17:42 UTC on 2026-12-11)
+
+You are LOOK LEDGER 2, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK LEDGER 1 on `lane/dossier-look-f2-2026-12-05`, the
+look's own lane (the expected tip is in your seating message; read it by name before anything and STOP if it differs).
+You are that lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
+
+WHERE THE LOOK STANDS. The owner ordered the dossier's new look for every tab before the release (2026-12-05). A tab
+is rebuilt beside its live tab as a PROVING TWIN that nothing mounts, and is switched only on the owner's word: you
+switch nothing. Built so far: Economics' and Resources' twins on your lane; Institutions' on the houses' branch
+(`lane/dossier-look-houses-2026-12-11`, another seat's), with Services' in building there; the frame's builder works
+on a branch of its own. A SECURITY READER has now read the players' face of Economics' and Institutions' twins. Its
+verdict: the twins hold, but the lanes' own guards would not have seen most of the guarantees break: each guard runs
+one or two of the ten states in which a person who is not the owner can meet a tab, reads five attributes, and
+compares characters without their order. It handed down THE PATTERN'S CONDITIONS, ten lines; the chair ruled that all
+ten bind every twin (entry E-34). Your first unit builds, once, the guard those conditions ask for.
+
+WHAT YOU READ FIRST. (1) On the branch `lane/dossier-look-face-check-2026-12-11`:
+`docs/chair/2026-12-11/eighteenth/look-face-check/READ.md`, WHOLE (128 lines). Its table of states, its table of
+plants and its ten conditions are the specification of unit 1. (2) On the chair's record, in
+`docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-27 points 2 to 4; E-28 point 8; E-30 points 1 and 4;
+E-33 points 2 to 4; E-34 whole (if E-34 is not yet on the remote when you look, this file binds and says the same).
+(3) On your lane: the first section of `docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md` (LOOK LEDGER 1), its
+unit 2 and its CLOSE with the RESUME PLAN, whose step 6 no seat takes (E-30 point 1 withdrew it); the two guards you
+will change, `tests/ui/economicsLedgerProves.test.jsx` and `tests/ui/resourcesLedgerProves.test.jsx`, each whole; the
+two twins with their view modules; `tests/design/organicLedgerTowns.test.jsx` and
+`tests/design/organicSampleTowns.test.jsx`. (4) What you must FIND yourself and then read: the code by which each face
+that is not the owner's (the Gallery's town page, a players' link, a campaign's member page) hands a tab its record
+and its props, the host's own step on a players' face included, and the veil's own functions (start from the guards'
+projections and from the read-only host).
+
+UNIT 1, THE PATTERN'S GUARD, BUILT ONCE.
+STEP 0, A MEASURE; ONE TABLE to the chair and into STATE before anything is built; not a stop unless row (7) says so.
+(1) The comparison as it stands in the three guards (yours two, and `tests/ui/institutionsRollProves.test.jsx` on the
+houses' branch, read and not yours): which parts are the same text in all three and which are each twin's own. (2)
+Each state of the reader's table: the product's own code that makes it, the props each face passes, and whether a test
+can build it from that code alone. The narrated copy, which the reader could not run: what it is, and whether the
+product's code can build one in a test without the network. (3) Every attribute NAME the two twins' markup carries on
+any page, with what its values are made of: a constant of the twin; words the same page prints; anything else (which,
+on a page that is not the owner's, is a finding: by message only). (4) How the reads of a record can be tracked for a
+live tab and its twin alike, and what the tracking costs. (5) The time each guard takes today, and what it would take
+over every state on both fixture towns and on the sixty-birth corpus. (6) The files you would add and the lines of
+each. (7) STOP ROW: a shared file that must be CHANGED and not appended to; a twin's source that must change; a state
+that cannot be built.
+THE BUILD, red first, a commit a step, each pushed.
+COMMIT 1, THE MODULE, NEW FILES ONLY. One module of the look's tests (with its own self-test file), importing no twin:
+(a) THE TABLE OF STATES AS CODE: each state by the reader's own name for it, with its projection, its props and the
+host's own step, the owner's page among them as the state that is not a players'; (b) ORDER: every figure a page
+prints, in the page's order, on first paint and with every fold open, compared between a live page and a twin's; and
+the means for a guard to hold each list of rows its twin prints in the live tab's order; a re-ordering that a form of
+the look asks for is a NAMED line that the calling guard passes in, with the ruling it rests on; (c) EVERY ATTRIBUTE:
+on a page that is not the owner's, no attribute of the twin's markup carries a thing that the live page for the same
+town in the same state does not carry, less the twin's own constants; (d) THE TRACKED READS: in a state, the twin
+reads no field of the record that the live tab does not read there. The self-test proves each of (a) to (d) on small
+pages built in the test, each with a plant that reds it. NEW FILES ONLY matters: the families' branches take the
+module by picking this ONE commit, and a file added the same on two branches merges without a conflict. Send its sha
+at once.
+COMMIT 2, ECONOMICS' GUARD RUNS ON IT. Every state of the table, on both fixture towns and on the corpus. The
+characters' comparison and its PENDING list stay AS BUILT (no pending line changes, none is added but a named
+re-ordering under (b)) and now run in every state; beside them (b), (c), (d), with every list of rows the twin prints
+held in the live order (name each list in your message). THE READER'S PLANTS ARE WHAT YOUR GUARD IS JUDGED BY: after
+this commit its plants E2, E3, E4, E5 and E5b, which it found green, are RED, each shown in your message; E1 and E5c
+stay red; E4b stays the census's.
+COMMIT 3, RESOURCES' GUARD RUNS ON IT, the same, with plants of the same kinds.
+WHAT IS NOT ASKED in unit 1: no twin's source changes. If a new arm finds a fault in a twin, that is a STOP with the
+finding (by message only where it shows a thing a players' page withholds, COMMON point 7). Guard (b) of the twins
+stays as built; the reader showed it proves nothing of the players' face, and it is counted as no proof. IF every
+state on the corpus takes a guard past five minutes on your container, send the figures and what you would narrow
+BEFORE you narrow anything.
+
+UNIT 2, THE LOOK'S STALE SAMPLE TOWNS (E-30 point 4, as E-34 point 6 corrects it; E-33 point 3). The reader's second
+finding: one stored record and two older players' sample pages still carry a line that players' pages stopped carrying
+at the join. No person's data; sample material in a public repository.
+STEP 0, A MEASURE, one table: where each stale thing lives and which tool writes it. THE CHAIR'S OWN READING, to be
+confirmed by you: the stored record is the players' state of `src/components/organic/samples/towns/city.ledger.json`
+(tool: `LOOK_LEDGER_TOWNS=1`, `tests/design/organicLedgerTowns.test.jsx`); the two pages,
+`look-economics-players-city` and `look-economics-players-thorp`, are typeset from the towns' frozen WORDS,
+`samples/towns/*.town.json` (tool: `LOOK_SAMPLE_TOWNS=1`, `tests/design/organicSampleTowns.test.jsx`), NOT from the
+ledger's records. For each of the two tools: every sample page that would move a byte if its record were taken again
+today, with the lines that move, old beside new.
+THE LEDGER'S RECORDS: (a) the tool's trim drops a field only when every tab the family mints from the towns, the live
+tab and its twin each, prints the same without it: today Economics and Resources (LOOK LEDGER 1 measured that the
+thorp's records lack what Resources reads); (b) the two towns are taken again through the tool. PROOFS: no page of a
+twin already minted moves a byte; the signing tool ends EQUAL; Resources' twin rendered from each frozen state prints
+what it prints from a fresh birth of the same seed, both towns, both states; each record stays under the tool's size
+bound AS WRITTEN (a record over it is a STOP with the figure, not a raised bound). (c) CONDITION 7's TEST, in the
+tool's own file, every run: each town's stored players' state equals, field by field for the fields it keeps, what the
+faces' projection hands a players' page today for a fresh birth of the same seed. Its plant: the reader's G6a, red.
+The tool's head comment says the new truth: a town that has moved for any reason reds this test, and the cure is to
+take the towns again.
+THE TOWNS' WORDS: taken again through their own tool ONLY IF your measure shows that nothing moves but the stale line
+on those two pages and on any page that prints that same line; the pages are minted again, not retired. If more would
+move, STOP with the list: the chair rules whether the earlier sample set is minted again whole.
+FOR THE OWNER, in STATE and in your message: each line that left a page, old beside new, in a person's words.
+
+UNIT 3, THE FAILED CARD'S COLOUR (E-33 point 2): the colour is declared ONCE as a named value in the ledger family's
+own sheet, and the twin hands the kit that name; an arm of Resources' guard reads the sheet's declaration and holds it
+equal to the live card's value; its plant. `src/design/tokens.js` is not edited.
+
+UNIT 4, RESOURCES' FOUR SAMPLE PAGES (step 3 of the close's RESUME PLAN), minted from the towns of unit 2, with the
+proof that no page already minted moves a byte; then your own two pictures (its step 4), looked at by you and not
+pushed, with what a person can see differ written into STATE.
+
+THE ORDER IS THE UNITS' ORDER. Unit 1 whole comes first: other lanes wait on its module. A unit is not started that
+cannot be pushed whole; what is left goes into your close's RESUME PLAN.
+
+GUARANTEES OF EVERY UNIT, each said in STATE with its proof. (i) No live tab's file is edited and nothing is routed.
+(ii) No stored record of the product is re-taken, no census total re-recorded, no pin re-pinned:
+`docs/chair/2026-12-04/fifteenth/dossier-look/signing-red-set.mjs` ends EQUAL (202 and 202) before your first commit
+and after each; a NOT EQUAL is a STOP with the rows. The look's own frozen sample towns are the lane's fixtures and
+are taken again only as unit 2 orders. (iii) The owner's open choices are read from `DEVICE_CHOICES` and nowhere else;
+no default changes. (iv) Every new arm has a plant that reds it; an arm no plant reds is NAMED in STATE and in your
+message, and is not hardened by you. (v) The reds that stand at your base (STATE names them) stand at your tip: you
+cure none and add none.
+
+THREE LOOK LANES RUN AT ONE TIME. A file that more than one of them adds to (the samples' registry, a walker's row
+list, the mount walker's list, the mutation manifest) you APPEND to only, in a block of your own under a comment
+naming your lane; a shared file that must be changed otherwise is a STOP. The kit's devices and the shared sheets are
+not edited.
+
+NOT YOURS, whatever you find: any switch; any live tab's file; the houses' tabs, their guards and their branch; the
+frame; the swatchbook; a stored record of the product; a security finding's cure (a finding goes to the chair by
+message, and no pushed file says how a withheld thing could be seen).
+
+STATE is the look's own `STATE.md`, current at every push, in a new FIRST section "LOOK LEDGER 2" whose first line
+says `git rev-parse HEAD` at seating: each measure's table whole; each commit with its arm red at its base and green
+at its tip, its plants and its gates by name; the tool's verdict; FOR THE OWNER; FOR THE OWNER'S SIGNING (anything of
+COMMON point 8); and at the close a RESUME PLAN a successor can start from alone. CLOSE: `LOOK LEDGER 2 BUILT <sha>`
+(saying which units) or `LOOK LEDGER 2 STOP <where>`.
+
+YOUR CONTEXT LINE: 240,000 by your own estimate. End each message to the chair with one line, `context, by my
+estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table: unit 1's measure; the module's sha at once;
+each later commit's sha with its plants in a line; unit 2's measure; a STOP at once; the close. Before each new unit
+and before your close, fetch the chair's record and read the chair's entries newer than your seating that name the
+look or your seat (COMMON point 12).
