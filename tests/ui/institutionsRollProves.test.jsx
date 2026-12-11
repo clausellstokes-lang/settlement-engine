@@ -46,7 +46,7 @@ import { entityAnchor, entityIdFor } from '../../src/domain/dossier/entityLinks.
 import { tokenCase } from '../../src/components/new/labelLadder.js';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import InstitutionsRoll, { runAddressOf } from '../../src/components/organic/proving/InstitutionsRoll.jsx';
-import { housesAndFabricOf } from '../../src/components/organic/proving/institutionsView.js';
+import { housesAndFabricOf, marksOf, serviceMarkWords } from '../../src/components/organic/proving/institutionsView.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import {
@@ -768,9 +768,18 @@ describe('THE PATTERN\'S GUARD on the two fixture towns and the hand-built case:
     const fabricRow = (T.institutions || []).find((inst) => housesAndFabricOf(T, 'owner').fabric.some((e) => e.inst === inst));
     T.npcs[0].institution = { kind: 'house', key: fabricRow.name, title: 'Keeper', veiled: false };
     now['hand-built: a fabric row named as a person\'s house'] = await tableOf(T);
+    // E-52 point 4 (accepted E-56 point 5): THE THORP LAID UNDER SIEGE, the hand-built town Services' guard carries, so
+    // that a stopped service's trailing mark stands in a Services run and its place is held (unit A's plant A2)
+    const S = born('thorp', 'look-thorp');
+    S.stress = [...(Array.isArray(S.stress) ? S.stress : S.stress ? [S.stress] : []), { type: 'under_siege', label: 'Under siege' }];
+    now['hand-built: the thorp laid under siege'] = await tableOf(S);
+    now.marks = (() => { const { entries } = housesAndFabricOf(S, 'owner'); const m = marksOf(S, entries);
+      return entries.flatMap((e) => e.services || []).filter((svc) => serviceMarkWords(svc, m.serviceStoppedBy, m.serviceShortBy)).length; })();
   }, 900000);
   test('every state the module names is run on each town, and each page holds every arm', () => {
-    for (const [at, res] of Object.entries(now)) {
+    const { marks, ...towns } = now;
+    expect(marks, 'NON-VACUITY: the siege marks services of the thorp\'s houses').toBeGreaterThan(0);
+    for (const [at, res] of Object.entries(towns)) {
       const states = new Set(Object.keys(res).map((k) => k.split(' / ')[0]));
       expect([...states], at).toEqual(FACE_STATES.map((s) => s.name));
     }
@@ -780,7 +789,7 @@ describe('THE PATTERN\'S GUARD on the two fixture towns and the hand-built case:
     expect(now['look-city']['players at rest, stamped / link'].attributes).toBeGreaterThan(100);
     // NON-VACUITY of unit A's arm: the city's owner page holds its runs of names, each read for text of its own
     expect(now['look-city']['the owner\'s page / the owner\'s own dossier'].runs).toBeGreaterThan(100);
-    expect(Object.entries(now).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
+    expect(Object.entries(towns).flatMap(([at, res]) => faultsOf(res, at))).toEqual([]);
   });
 });
 

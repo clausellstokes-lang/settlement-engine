@@ -134,6 +134,18 @@ default changed. (iv) `signing-red-set.mjs` EQUAL before the first commit and af
 census total re-recorded, no pin re-pinned. (v) Every label prints as the live tab prints it; no parting of names changed.
 (vi) Every new arm has a plant that reds it, but those NAMED above. (vii) The base's 17 reds stand at the tip, read equal.
 
+PUSHED: 3988ec833d (21:44 UTC). `signing-red-set.mjs` EQUAL (202, 202) before the commit.
+
+## UNIT A2, THE SIEGE-LAID THORP IN INSTITUTIONS' GUARD (E-52 point 4, accepted E-56 point 5)
+ONE COMMIT, the guard alone (`tests/ui/institutionsRollProves.test.jsx`): the hand-built town Services' guard carries,
+the thorp laid under siege, runs through every state of the pattern's table beside the fixture towns and E-27's case, so
+that a stopped service's trailing mark stands in a Services run. NON-VACUITY: the siege marks services of the thorp's
+houses (more than 0). GREEN with no source changed. PLANT A2 (a service's trailing mark moved out of its wrapper straight
+into the run), GREEN at unit A for want of such a town, NOW RED on the siege-laid thorp: by the order arm (a Services
+line's names) and by unit A's own arm ("a run's own text"); the twin's file restored, sha256 equal (c66cabeb0ed4cad2).
+GATES BY NAME (21:47 to 21:58 UTC): Institutions' guard whole, 23 of 23 (432 s); eslint on it clean; `signing-red-set.mjs`
+EQUAL (202, 202) before the commit and after it.
+
 ## FOR THE OWNER (LOOK HOUSES 4; each the chair's to rule and his to strike, old beside new; nothing live changes)
 - Services' twin, each category: today a box with a coloured edge and a header button ending in "▲"/"▼"; on the twin a
   fold of the look whose marker the sheet draws (no glyph printed).
