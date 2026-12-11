@@ -1970,3 +1970,19 @@ join's, unchanged.
 
 ### COUNTS
 No census row, request, golden, snapshot or stored picture moved; no ceiling moved; no word changed.
+
+### THE CHAIR'S LINE FOR WHAT IS BUILT, MEASURED AFTER THE CURE: OVER 100 MS, A STOP SENT (15:04 UTC)
+The measure above (its method as written), on proof tool builds of both trees (`proofPages.mjs build`, the e2e build of
+each served by `vite preview`), base and tip back to back; medians of ten runs after a warm-up, ms, main thread's clock:
+| case | base 48b27d2ed | tip 705d933aa |
+|---|---|---|
+| S0, from rest, "a" (at the tip, commit 4's own case: 268 groups open as the panels mount, 874 service rows) | 52.1 | 194.7 |
+| S1, the two panels opened by hand, then "a" (at the tip the groups open on that key) | 19.8 | 271.5 |
+| O, every group opened by hand, then "a" | 81.1 | 85.0 |
+| Event Timing S0 / S1 / O (recorded, not judged) | 180 / 168 / 228 | 312 / 284 / 224 |
+This run's base sits a little above the first run's (43.4, 19.3, 51.5): the machine's noise. The tip's cost is mounting
+the open lists, the work O pays when a person opens every group by hand. Commit 4's own case is over the chair's 100 ms:
+a STOP, sent at once with this table. TO RULE (the chair's point 4): (i) open the groups a frame later (the key paints
+the field, counts and folds at about S0's cost; the groups open on the next frame), or (ii) keep commit 4 as built.
+Commit 4 is pushed whole meanwhile (green; what is not pushed is lost); (i) would be a further commit with its own arm
+and measure; struck, commit 4 reverts alone. The picture waits for the ruling.
