@@ -17,7 +17,8 @@
  *     differ, both print (no card on these pages differs: that arm runs on a person built here).
  *   KIND 4 a flow line that names its own card: "Contributes to Spellcasting Services, 3% of income" -> "Contributes 3% of
  *     income" on the card whose own name that is; a line naming another card's income keeps the name (the twin,
- *     proving/EconomicsLedger.jsx :: LedgerFlows).
+ *     proving/EconomicsLedger.jsx :: LedgerFlows). On a players' page the tail is the FIGURES words, read from
+ *     src/data/printedFigureWords.js: "Contributes 3% of the income listed" (E-14 point 7 (2)).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
