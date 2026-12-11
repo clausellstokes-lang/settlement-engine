@@ -36,8 +36,8 @@ const LOOK_IDS = [
   'look-f3-economics-city', 'look-f3-economics-thorp', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp',
   'look-f3-people-city', 'look-f3-people-thorp', 'look-f3-institutions-city', 'look-f3-institutions-thorp',
   // LOOK FRAME 2 (lane/dossier-look-frame-2026-12-11), B1: the owner's rail
-  'look-frame-rail-under-city', 'look-frame-rail-foot-city', 'look-frame-rail-shut-city', 'look-frame-rail-shut-name-city',
-  'look-frame-rail-foot-thorp', 'look-frame-rail-draft-city',
+  'look-frame-rail-under-city', 'look-frame-rail-ribbon-city', 'look-frame-rail-under-thorp', 'look-frame-rail-ribbon-thorp',
+  'look-frame-rail-draft-city',
   // LOOK FRAME 2, B2: the bar's read-only form
   'look-frame-bar-gallery-city', 'look-frame-bar-gallery-noseal-city', 'look-frame-bar-gallery-titled-city', 'look-frame-bar-gallery-thorp',
   'look-frame-bar-players-city', 'look-frame-bar-players-shut-city', 'look-frame-bar-players-thorp',
