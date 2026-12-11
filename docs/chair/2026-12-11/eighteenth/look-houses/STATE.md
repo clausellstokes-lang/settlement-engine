@@ -20,6 +20,39 @@ THE PLANTS, each in the twin's file, the file restored and its sha256 read equal
 A3 is the case the ruling names: a thing in the run that every arm reading the page's words sets aside.
 GATES BY NAME (20:11 to 20:18 UTC): the guard whole with the module's self-test, 35 of 35 (the guard 23, the module 12;
 425 s); eslint on the guard clean; `signing-red-set.mjs` EQUAL (202, 202) before the commit and after it.
+PUSHED: 31ba4c6a52 (20:21 UTC).
+
+## UNIT 1, SERVICES' TWIN FROM THE DRAFT, ITS GUARD BORN ON THE MODULE
+### COMMIT 1, THE GUARD ALONE, RED (the twin absent)
+`tests/ui/servicesBillProves.test.jsx`, written anew on the pattern's module; the draft's arms kept beside it. THE TABLE
+(conditions 2 to 4, 6): every state of the module's table, each distinct input mounted once a side through the module's
+tracked reads, on both fixture towns, on the four hand-built cases and on the corpus; on every page, first paint, every
+fold open and the search typed (a hit, "a", and a miss): the characters' comparison less the PENDING list (ONE line, the
+folds' glyphs), the players' rule on every page that is not the owner's, one entry per live row under its category with
+its status word, the digits; THE ORDER: every figure in the page's order, the categories, the rows of each category, the
+search's hits; EVERY ATTRIBUTE on every page that is not the owner's (at rest with every fold open, and with the search
+typed), less the bill's named constants; THE TRACKED READS; THE BAND (exactly one on an owner's page of a town with
+criminal services, none anywhere else, no band class on any page that is not the owner's). BESIDE IT: (f) the twins
+(counted as no proof), (g) the counter and the tells, (h) every name a link, (i) the link's form (the bill mounted as the
+app mounts it, the search typed too; no link exempt), (j) the two states on all sixty with the search typed, and the
+band's sheet (its four colours each named once at the head, nothing rounded).
+THE BAND, AS RULED (E-53 point 3, correcting E-29 point 2 (d) and (e)): exactly one band on every page where the live tab
+prints the criminal category, in every state of the table, and none anywhere else; the bill decides no audience of its
+own. A FINDING WAS SENT TO THE CHAIR (20:31 UTC); the chair ruled it (E-53).
+THE HAND-BUILT CASES (P2), each through every state of the table: the draft's four (a custom row; a provider slot
+holding a provenance word; a row given as a bare string; a town with no service) and E-52 point 4's STOPPED service (the
+thorp laid under siege: three of its rows stopped). A SHORT service is carried by no hand-built town; the birth
+`services-bill-village-2` carries two (its cooper, short of timber), run beside the hand-built cases. Non-vacuity on both.
+THE TIME, E-40 POINT 4 (ii), MEASURED (with the draft in place, 20:28 to 20:55 UTC): the fixture towns with the hand-built
+cases 60 s; THE SIXTY BIRTHS THROUGH THE WHOLE TABLE 1,634 s (27 min 14 s). THE WHOLE TABLE PASSES FIVE MINUTES, so in
+every run: every state on both fixture towns, the hand-built cases, the short birth and the first three births of each
+size; the two-state arm (j) on all sixty. THE LONG RUN, in no gate: `LOOK_PATTERN_LONG=1 npx vitest run
+tests/ui/servicesBillProves.test.jsx` (the same arm over all ten births a size). Its only faults in that measure were the
+band on players' pages, which E-53 has since ruled the twin's to draw as the live tab draws it.
+RED AT ITS BASE (31ba4c6a52, in a scratch worktree): the file fails to resolve `ServicesBill.jsx`; no test runs.
+THE INSTITUTIONS THORP (E-52 point 3): Institutions' twin prints no space before a comma after a linked name on the
+thorp: both minted thorp pages read "Connection: Elder Emilia Sidorov, the boat-master". The one " ," on the thorp's
+pages stands on the older F3 page (`look-f3-institutions-thorp.html`), which is not the twin's. Nothing to cure.
 
 # LOOK HOUSES 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 4e5a5edd0e2a6bde20663df61cab60eeb4e5a640, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 18:36 UTC, 2026-12-11)
 
