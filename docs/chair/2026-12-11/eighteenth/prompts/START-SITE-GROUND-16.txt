@@ -1,0 +1,76 @@
+SITE-GROUND 16: the start file (a builder of the eighteenth chair; written 14:43 UTC on 2026-12-11)
+
+You are SITE-GROUND 16, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-GROUND 15 on `lane/site-ground-2026-12-08` (expected
+tip 51ad87fd325f76db15285d0b098cd5aef5339617; read it by name before anything and STOP if it differs). You are the
+lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record whole: it binds
+you.
+
+WHAT YOU READ, on your lane, `docs/chair/2026-12-08/seventeenth/site-ground/STATE.md`: (1) the section "THE CHAIR'S
+THREE RULINGS, READ AFTER THE CLOSE" (ruling 1's guarantee (a) to (g), ruling 2 on the phone, ruling 3); (2) from "##
+SITE-GROUND 15" to the file's end: step 2 as built, the two STOPS with their tables, THE CHAIR'S RULING ON STOP 3 and
+ON STOP 3b recorded whole, the DESIGN NOTE, and the RESUME PLAN, steps 1 to 4, which is your order of work.
+`src/styles/siteWash.css` whole before you change it, and every test that reads it (a search). Not the chairs'
+handoffs, not the roadmap.
+
+YOUR ONE UNIT: THE FOOT'S FLOOR AND THE BAND'S CENTRING, ONE DESIGN, MEASURE-FIRST, AT A DESK ONLY. What a person sees
+when it is built: on every washed page no line and no control stands in the paper's fade; and wherever the whole paper
+stands inside the window the words stand in the middle, the owner's own example being New password at 1440 by 900.
+
+THE CHAIR'S RULING ON THE DESIGN NOTE: THE ORDER IN WHICH THE GUARANTEES GIVE WAY. The note is right that ruling 1's
+(a), (b) and (d) cannot all hold at the height where a page passes from long to fitting. Your predecessor's plan says
+to STOP there; do NOT stop for that: it is ruled here. Where they collide, the higher line wins:
+  1. THE SHAPE AND THE FADES AS DRAWN. No fade is made shallower and no outline changed to make a figure hold.
+  2. THE FLOOR: no line and no control stands in a fade, on every washed page at every window (by the box never
+     negative; as rendered never under 12 px of clear paper in the worst column).
+  3. A LONG PAGE IS TODAY'S TO THE PIXEL, and the phone is today's to the pixel, except where line 2 itself must grow
+     a page's foot.
+  4. THE CENTRING: wherever the whole paper stands inside the window, the lines stand at the room's middle and the two
+     pairs of ruling 1 (a) hold, as far as line 2 lets them: the room under the last line is given up only down to the
+     floor, and where that leaves a miss the miss is printed.
+  5. NO STEP: ruling 1 (d) GIVES WAY AT ONE HEIGHT A PAGE, the height where the page passes from long to fitting.
+     There the lines may step once, by no more than the centring needs. Everywhere else nothing steps: through the
+     band and from the band to the short page the lines never move by more than the window changed. The first painted
+     frame is final and no script places anything: that half of (d) stands whole.
+WHY 4 STANDS OVER 5: with the step, every window that fits the page shows it centred, which is the owner's first
+complaint at a common desk height; without it, the windows nearest the fitting height would keep the lopsided paper.
+The step is seen only by dragging a window's edge through one height. It goes to the owner as the chair's ruling, his
+to strike: print it per page (the height, and the step in pixels).
+
+THE MEASURING TREE. The scratch merge of your tip with `lane/site-page-signin-2026-12-08` at
+2967f14767b9f0cd95cb722fdfd260e8df20c622 or its later tip (say which), WITHOUT any scratch room (retired). On that
+lane /signin, /register and /reset-password are no longer pages (they open the pop-up over the landing): the washed
+pages there are the seven reading pages and the three mail pages; say in STATE which pages you found. The box proof on
+your OWN tree keeps its 13 pages: the three addresses are covered while they are pages and nothing special is built
+for them.
+
+WHERE THE ROOM IS DECLARED: in the ground's own files and nowhere else (a selector or a custom property a family, as
+the resume plan says). No page lane's file is edited; if it cannot be held that way, STOP with the file and the line.
+
+YOUR MESSAGES, each at most 300 words. (1) THE FIRST MEASURE, as one table, NOT a stop unless line 1, 2 or 3 cannot
+hold: per page, the window heights where it is long, fitting-but-not-short, and short; the step at the long edge in
+pixels; what the floor adds to the foot; the heights where a page begins to scroll that fits today. Then build without
+waiting for an answer. (2) At the push: the sweep's worst miss before and after, and the same per-page lines as built.
+(3) The picture push's sha at once. (4) The close. A STOP at once.
+
+THE PICTURES, ONE PUSH, after the cure, each LOOKED AT by you first, no side over 8,000 pixels: Verify's foot at 1440
+by 900 without the cure beside built; New password at 1440 by 900, at 1440 by 1080 and at one other height where it
+fits but is not short, without the cure beside built; one other page in that state; the two phone panes as they stand
+(New password and Verify at 390 by 844: nothing is built on a phone). The README in a person's words: which tree each
+pane is of; what is not in that tree; the step of line 5 and the heights where a page newly scrolls, said so that the
+owner can strike either.
+
+THEN, as the resume plan's step 3 ends and as your context carries: the re-cast of the case at :1042 in the words of
+the two rulings, with its reader's-table row and plants; ruling 3 C and D; ruling 2's sentence. LEFT WHOLE for a later
+seat: the shapes' branch, the paper's cost, the ground's one join.
+
+STATE current at every push, in a new section "## SITE-GROUND 16" whose first line says `git rev-parse HEAD` at
+seating: each arm red at its base and green built, each plant red with the sha256 equal after, the gates by name, the
+reader's table, FOR THE OWNER a line a person can read for each thing a visitor sees change. CLOSE: `SITE-GROUND 16
+BUILT <sha>` or `SITE-GROUND 16 STOP <where>` with a RESUME PLAN a successor can start from alone; the scratch tools
+in words a successor can rewrite, or committed under the lane's own tools folder if they are worth keeping.
+
+YOUR CONTEXT LINE: 160,000 by your own estimate; a commit is not started that cannot be pushed whole. Before each new
+step and before your close, fetch the chair's record and read the chair's entries newer than your seating that name
+your seat (COMMON point 12).

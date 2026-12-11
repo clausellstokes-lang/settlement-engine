@@ -39,6 +39,7 @@ pick-up file says.
 | SITE-PAGE SIGNIN 13 (builder), successor of 12 | `lane/site-page-signin-2026-12-08` | 2967f14767 | `prompts/START-SITE-PAGE-SIGNIN-13.txt` | `SITE-PAGE SIGNIN 13 BUILT <sha>` or `SITE-PAGE SIGNIN 13 STOP <where>` |
 | SITE-GROUND 14 (builder) | `lane/site-ground-2026-12-08` | e324574a81 | `prompts/START-SITE-GROUND-14.txt` | `SITE-GROUND 14 BUILT <sha>` or `SITE-GROUND 14 STOP <unit>` |
 | SITE-GROUND 15 (builder), successor of 14 | `lane/site-ground-2026-12-08` | 80a376809e | `prompts/START-SITE-GROUND-15.txt` | `SITE-GROUND 15 BUILT <sha>` or `SITE-GROUND 15 STOP <step>` |
+| SITE-GROUND 16 (builder), successor of 15 | `lane/site-ground-2026-12-08` | 51ad87fd32 | `prompts/START-SITE-GROUND-16.txt` | `SITE-GROUND 16 BUILT <sha>` or `SITE-GROUND 16 STOP <where>` |
 | LOOK CHECK 1 (reader) | `lane/dossier-look-check-2026-12-11` (new, from `lane/dossier-look-f2-2026-12-05`) | a4d91908b3 | `prompts/START-LOOK-CHECK-1.txt` | `LOOK CHECK 1 READ <sha>` or `LOOK CHECK 1 STOP <question>` |
 | LOOK PICTURES 1 (takes pictures, changes no source) | `lane/dossier-look-check-2026-12-11` | 40760d090d | `prompts/START-LOOK-PICTURES-1.txt` | `LOOK PICTURES 1 TAKEN <sha>` or `LOOK PICTURES 1 STOP <where>` |
 | LOOK MERGE 1 (builder) | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | `prompts/START-LOOK-MERGE-1.txt` | `LOOK MERGE 1 BUILT <sha>` or `LOOK MERGE 1 STOP <unit>` |
@@ -115,6 +116,11 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   to its cause in the join; its tool ends EQUAL). THE OWNER SIGNS IT ONCE, AT THE FINAL TREE (E-12 point 8). LOOK
   MERGE 2 SEATED at 14:38:09 UTC on 2026-12-11, session_01FE9mEwUCVUcMgoKjT6Nsdu, for Economics' twin, its pictures
   and the switch's measure (E-12 point 9).
+- SITE-GROUND 15 CLOSED at its context line (E-13 point 2), nothing of the band or the foot built. THE ORDER IN WHICH
+  THE PAPER'S GUARANTEES GIVE WAY IS RULED (E-13 point 4): the fades as drawn, the floor, long pages and the phone to
+  the pixel, the centring, and last the no-step guarantee, which gives way at the one height where a page passes from
+  long to fitting. FOR THE OWNER, his to strike: that step. SITE-GROUND 16 SEATED at 14:43:53 UTC on 2026-12-11,
+  session_01FE9mEwyj1DdDy34ALXmAWm, for the floor and the centring in one design (E-13 point 5).
 
 ## The owed work, carried line by line from T-68 point 5
 

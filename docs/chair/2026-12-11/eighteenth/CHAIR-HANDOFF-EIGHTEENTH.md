@@ -538,3 +538,43 @@ The pick-up file beside this one is kept current; this file is the record of rul
     after; then, if its context carries it, A MEASURE ONLY of what Economics' switch would move, from which the
     switch's seat is briefed. FOUR LANES ARE ACTIVE: SITE-GROUND 15, SITE-PAGE CREATE O, SITE-PAGE SIGNIN 13, LOOK
     MERGE 2.
+- **E-13 SITE-GROUND 15 CLOSES AT ITS LINE WITH A DESIGN NOTE THAT THREE OF THE CHAIR'S GUARANTEES CANNOT ALL HOLD AT
+  ONE HEIGHT; THE CHAIR RULES THE ORDER IN WHICH THEY GIVE WAY; SITE-GROUND 16 IS SEATED (written 14:44 UTC on
+  2026-12-11).**
+  - 1. THE RECORD'S TWELFTH PUSH landed at 14:43:30 UTC on 2026-12-11 (9d91bd250c to 85d4335552, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-12, and LOOK MERGE 2's start file is
+    on the remote.
+  - 2. SITE-GROUND 15 CLOSED, `SITE-GROUND 15 STOP 3b` (its word read at 14:40 UTC; the lane's tip read by name,
+    51ad87fd32; the session read idle with nothing unpushed at 14:43 UTC). BUILT AND PUSHED: step 2 (782a93bf8a, the
+    centring confined to a main region whose only child is the sheet). READ AND STOPPED: the claim (7246767cc1) and
+    the floor's table (07ecafba79). Nothing of the band or of the foot is built. Its STATE holds the chair's two
+    rulings whole, a resume plan that starts from them, and a design note. Its scratch tools went with its container
+    and are described there in words a successor can rewrite.
+  - 3. THE NOTE, in substance: where a page fits its window by less than the difference between the room under its
+    last line and the room above its first, the lines can be centred only by giving up part of the room under the last
+    line; and at the height where a page passes from long to fitting, a long page, which ruling 1 (b) keeps to the
+    pixel, stands with its lines above the middle by half that difference, so a centred page meets it with a step (39
+    px or more on New password, by the predecessor's table). That is against ruling 1 (d), no jump. The seat's plan
+    was to stop there.
+  - 4. RULED, in SITE-GROUND 16's start file, so that its successor does not stop: THE ORDER IN WHICH THE GUARANTEES
+    GIVE WAY, the higher line winning. (1) The shape and the fades as drawn: no fade is made shallower and no outline
+    changed to make a figure hold. (2) The floor: no line and no control stands in a fade (E-12 point 5 (a)). (3) A
+    long page is today's to the pixel and so is the phone, except where (2) itself must grow a page's foot. (4) The
+    centring: wherever the whole paper stands inside the window the lines stand at the room's middle and ruling 1
+    (a)'s two pairs hold, as far as (2) lets them; the room under the last line is given up only down to the floor,
+    and a miss that this leaves is printed. (5) No step: ruling 1 (d) GIVES WAY AT ONE HEIGHT A PAGE, the height where
+    the page passes from long to fitting, where the lines may step once by no more than the centring needs; everywhere
+    else nothing steps; the first painted frame is final and no script places anything. WHY (4) STANDS OVER (5): with
+    the step, every window that fits the page shows it centred, which is the owner's first complaint at a common desk
+    height; without it, the windows nearest the fitting height would keep the lopsided paper; and the step is seen
+    only by dragging a window's edge through one height. It is the chair's ruling, the owner's to strike; the seat
+    prints it per page, the height and the step in pixels.
+  - 5. SITE-GROUND 16 SEATED, session_01FE9mEwyj1DdDy34ALXmAWm, at 14:43:53 UTC on `lane/site-ground-2026-12-08` from
+    51ad87fd32 (`prompts/START-SITE-GROUND-16.txt`; its text went whole in the seating message). ONE UNIT: the foot's
+    floor and the band's centring, one design, measure-first, at a desk only. Its measuring tree is the scratch merge
+    with the sign-in lane at 2967f14767 or later, with no scratch room; there the washed pages are the seven reading
+    pages and the three mail pages. Its first measure comes as a table and is not a stop unless line (1), (2) or (3)
+    cannot hold. Then the build, the pictures in one push (Verify's foot without the cure beside built among them),
+    the re-cast of the old claim. FOUR LANES ARE ACTIVE: SITE-GROUND 16, SITE-PAGE CREATE O, SITE-PAGE SIGNIN 13, LOOK
+    MERGE 2.
+  - 6. TOLD TO THE OWNER in the chat with this entry: the step, in a person's words, as his to strike.
