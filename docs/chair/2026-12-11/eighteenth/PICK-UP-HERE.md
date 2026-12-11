@@ -169,6 +169,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   `prompts/START-LOOK-FACE-CHECK-1.txt`, on a new branch `lane/dossier-look-face-check-2026-12-11` to be cut from the
   look's lane. RULED: it is seated at the next free slot, BEFORE LOOK LEDGER 1, because the pattern is being copied
   into the other families now.
+- LOOK HOUSES 1 STOPPED AT ITS MEASURE AND IS BUILDING AGAIN (E-21): Institutions' twin is drafted with its guard
+  green; it needs one row in the security census of house descriptions, whose total is pinned at 19. RULED FOR EVERY
+  FAMILY (E-21 point 5): the row is appended; the total is raised by no seat and stands red for the owner's signing at
+  the final tree; the census's one case is split in two so that its rows keep guarding. THE SECURITY READER IS CUT
+  FROM THE HOUSES' BRANCH once the twin's commit is on it, to read both players' faces (E-21 point 9). The seat's
+  context line is 320,000.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -212,7 +218,9 @@ pass by eye too.
    in one document of the words lane's record, `docs/chair/2026-12-08/seventeenth/words-build/parts/ABOUT.md` (E-19
    point 3).
 4. THE LIST FOR ONE SIGNING on the look's lane (202 rows; E-12 points 7 and 8) and the phone census's three rows on
-   the sign-in lane go to the owner at the final tree, with the other signings.
+   the sign-in lane go to the owner at the final tree, with the other signings. With them, from the houses' branch:
+   the security census of house descriptions, its total 19 beside 20 while Institutions' twin stands unrouted (E-21
+   points 5 and 8).
 5. The sign-in lane removes three page files (`SignInPage.jsx`, `RegisterPage.jsx`, `ResetPasswordPage.jsx` under
    `src/components/auth/`). MEASURED (E-19 point 3): the citation walker's red set is the same with and without them,
    so that walker leaves nothing of them for the joiner. NOT MEASURED: whether another lane edits one of the three,

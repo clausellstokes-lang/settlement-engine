@@ -908,3 +908,67 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 4. FOUR LANES ARE ACTIVE at 15:38 UTC, all four sessions read working; no lane's tip has moved since E-19 (the
     ground 51ad87fd32, sign-in 23daff479e, Create 3b0cf4af8e, the look's own lane ae084c194c with no writer; the
     houses' branch not yet on the remote).
+- **E-21 LOOK HOUSES 1 STOPS AT ITS MEASURE: INSTITUTIONS' TWIN NEEDS ONE ROW IN A SECURITY CENSUS WHOSE TOTAL IS
+  PINNED. RULED, FOR EVERY FAMILY: THE ROW IS APPENDED, A RECORDED FIGURE IS RE-RECORDED BY NO SEAT, AND THE CENSUS
+  KEEPS GUARDING WHILE ITS TOTAL WAITS (written 15:47 UTC on 2026-12-11).**
+  - 1. THE RECORD'S TWENTIETH PUSH landed at 15:42:45 UTC on 2026-12-11 (cfd32155e8 to ff7b1c7c44, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-20, and LOOK FACE CHECK 1's start file
+    is on the remote.
+  - 2. LOOK HOUSES 1's WORD, `LOOK HOUSES 1 STOP <step 0, row (7): tests/security/houseDescReadCensus.test.js>` (sent
+    15:39 UTC, read at 15:42; its branch's tip read by name, 12919ba301, its first push: the measure and the stop in
+    its STATE, `docs/chair/2026-12-11/eighteenth/look-houses/STATE.md`, read by the chair whole; the session read idle
+    with nothing unpushed). Nothing built is committed; the drafted twin is kept whole beside its STATE as a patch.
+  - 3. ITS MEASURE, ACCEPTED. The live Institutions tab has no head and no fold: a stack of house cards (label, mark,
+    category, one status word, the description, one quote on the owner's page, the contact row, the backing line, the
+    services' doors) and the fabric's cards. The city: 73 houses on the owner's page; 69 on a players' page at rest;
+    73 under a reveal of the four hidden, the four revealed printing name, category and backing only. The thorp: 6 in
+    every state. No device is missing from the kit. THE PENDING LIST HAS ONE ITEM: a run of houses prints its category
+    on its first house only (the city's owner page: 11 words where today 73 print); the contact row keeps today's
+    label (E-5 point 6). The twin as drafted: a roll of about 170 lines, a view of 80, a sheet of 20, a guard of about
+    470; its guard ran green on the draft, 13 of 13, the corpus included, before two later edits. The walkers by name
+    with the draft in place: all as at the base but one, the stop. Row (8), a players' page printing more than the
+    live one: NONE, held by the guard on the fixtures in three states and on the corpus. The signing tool at its base:
+    202 and 202, EQUAL.
+  - 4. THE STOP. The twin's card asks the live tab's own wrapper for a house's description once.
+    `tests/security/houseDescReadCensus.test.js` lists every place in the source that reads a house's description for
+    printing, each row with its count and its reason, and pins the total at 19: the twin's read needs a row, and the
+    total would be 20. A census figure is signed by no seat (COMMON point 8) and by no chair.
+  - 5. RULED, FOR EVERY FAMILY'S TWIN AND EVERY CENSUS WITH A PINNED TOTAL. (a) THE ROW IS APPENDED in a block of the
+    lane's own under a comment naming the lane, with the live row's classification and the words that it is a proving
+    twin routed by nothing; the chair authorises it, as the fifteenth chair authorised the twin's rows in four
+    censuses. (b) THE TOTAL IS NOT RAISED: a recorded figure is re-recorded by no seat and the owner signs it once, at
+    the final tree (the practice of this record: the sign-in lane's phone census, left red). (c) THE CENSUS KEEPS
+    GUARDING WHILE ITS TOTAL WAITS: its one case is split in two with no expectation changed; the existing case keeps
+    its title and its two expectations on the rows (nothing unlisted, nothing moved), stays GREEN and still reds on a
+    new reader, shown by a plant; the total's expectation moves unchanged into a case of its own, titled `the census's
+    pinned total, a recorded figure the owner signs`, which is RED with 20 against 19. Without the split a red total
+    would hide a new unlisted read behind a case that is red already. The new case's text is given to the seat word
+    for word, so that another lane's same edit merges. (d) The red goes under FOR THE OWNER'S SIGNING in the lane's
+    STATE, 19 beside 20 with the row; whether the look's list for one signing and its tool carry it is measured by the
+    seat and told to the chair; the tool is not edited. (e) Another test that pins this file's cases is a STOP by its
+    name; the chair read the one file that names it, the mutation manifest, which holds it by file and is not moved.
+  - 6. NAMED BY THE SEAT, EACH ACCEPTED AS NAMED. The card's one quote is printed through the live voice component
+    (the voice as a live component of the look is not this unit's): the carve-out in the guard's tells is by that
+    component's own element and never by a style's value, its count held to the lines the live tab prints for the same
+    town, every other tell at zero inside it and outside it; it leaves with the voice's lane. The minted pages carry
+    no quote, because the samples' tool loads no voices: the page's note and an owner's line say so, and the seat's
+    two pictures are taken from the twin mounted with the voices. The pages' names (`look-houses-institutions` and its
+    players' form, for the city and the thorp). The repeated category carried with no fork on the accent. ASKED OF ITS
+    GUARD: on a players' page the runs are made from the houses that page is given and from nothing else, so that
+    where a run breaks is the same on the twin as on the live players' page in each of the three states.
+  - 7. ITS CONTEXT LINE IS RAISED TO 320,000 by its own estimate: at its stop the harness read it far inside its
+    window (the pair of figures is in the chair's private notes), and the draft is in its hands. Its order: the guard
+    red, the twin green with its plants and the census's edit, the pages, its two pictures, STATE, close; if the line
+    comes first it closes after the twin's commit and the pages are a successor's.
+  - 8. FOR THE OWNER, his to veto, nothing live changed: a run of houses prints its category on its first house only.
+    FOR HIS SIGNING, at the final tree: the security census's total, 19 beside 20, while the twin stands unrouted
+    beside its live tab; at a switch the live tab's row leaves and the total is 19 again.
+  - 9. THE SECURITY READER'S CUT IS CHANGED BY THIS: LOOK FACE CHECK 1 is cut from the houses' branch once the twin's
+    commit is on it, not from the look's own lane, so that one reader reads both players' faces, the ledger's and the
+    houses', the second being where a page hides most. Its start file's guarantees stand for each twin; the seating
+    message says which branch and which two twins.
+  - 10. THE FIRST MEASURED PRICE OF A TWIN ON THE PATTERN: this seat measured the tab and drafted the twin with its
+    guard green inside its first eighteen minutes. The reader's reading, about six units of Economics' size at the
+    pace Economics took (E-4), is not confirmed by it; the chair re-prices the look when this twin is pushed whole.
+  - 11. FOUR LANES ARE ACTIVE at 15:46 UTC: SITE-GROUND 16, SITE-PAGE SIGNIN 14, SITE-PAGE CREATE P, LOOK HOUSES 1
+    (building again).
