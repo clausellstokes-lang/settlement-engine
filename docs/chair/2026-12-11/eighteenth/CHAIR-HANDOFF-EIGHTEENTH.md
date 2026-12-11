@@ -3041,3 +3041,117 @@ The pick-up file beside this one is kept current; this file is the record of rul
     its head: SITE-PAGE CREATE R (four of its cures are the owner's own words of this evening); SITE-PAGE SIGNIN 17
     and its reader; ENGINE-CURE 17 and the lane's one reader; DOORS 26; SITE-DEFECTS J; LOOK LEDGER PICTURES 1; at
     LOOK HOUSES 4's close its successor at once; the server veil's successor placed when its seat's close is read.
+- **E-57 THE OWNER GIVES THE RIBBON ITS FORM; THE CHAIR'S DRAWING IS ON THE RECORD; K1 IS NAMED; ONE ROW RULED FOR THE
+  FRAME'S WALKER (written 21:58 UTC on 2026-12-11).**
+  - 1. THE OWNER'S WORDS, five messages, each interrupting the chair at work on the drawing, verbatim and in order.
+    Between 21:09 and 21:12 UTC: "I want it horizontal and thinner and give it full detailing on the image." Between
+    21:20 and 21:27 UTC: "Flip it along the vertical axis. And what I want is if you can give it maximum detail".
+    Between 21:27 and 21:37 UTC, two: "the end (on the left) rolls into itself" (the message's first word was a
+    mistyped "And"), then, on the chair's first drawing of that, "No more like how you unroll a ribbon". Between 21:45
+    and 21:48 UTC, on the chair's picture of a roll that stood over the ribbon: "But the roll is under the ribbon that
+    we see not over. And less rolls".
+  - 2. STRUCK BY THOSE WORDS: E-54 point 2 (b) (a hanging ribbon, flat, with no gradient, shadow or outline), (c) (it
+    hangs in the sheet's margin: the chair's reason against a lying ribbon is answered by the place of point 3 (e)
+    below), (e) (it lengthens), and in (d) the figure of the pressable area with the words "lies inside the margin";
+    and E-55 point 1's drawing with its two paths. STANDING: E-54 point 2 (a); in (d) the control, its three spoken
+    names and where the focus stands; (f), (g), (h) and (i).
+  - 3. THE RIBBON AS IT IS RULED NOW: the owner's form, the chair's drawing.
+    - (a) WHAT IT IS: the ribbon we see runs over the top of a small roll at its left end and comes down onto the
+      page, slightly winding; the roll, of a turn and a half, lies under it, seen from the front and a little above so
+      that its turns show on edge; a forked tail points into the page. No word, no box, no ground.
+    - (b) THE DRAWING IS A FILE ON THIS RECORD: `docs/chair/2026-12-11/eighteenth/ribbon/ribbon-unrolled.svg`, a box
+      of 54 by 24 px. The ribbon is 4.4 px thin (the struck sketch was 12) and the whole drawing 50 px long; the roll
+      is 6.6 px across, and the ribbon stands that high over the page where it crosses the roll. A builder takes every
+      path, number and strength as the file has them and redraws nothing.
+    - (c) ITS DETAIL, the owner's "maximum detail": woven ribs along the ribbon and round the roll; a gold thread
+      along each selvedge, the near one running on over the roll and round its end as the turn and a half; a satin
+      sheen with a bright core, widest where the ribbon faces the light; three glints on the ribbon, one on the roll's
+      shoulder and one on its end; one crease; the near prong of the tail turned from the light; the roll's side dark
+      in the ribbon's shade; two soft shadows on the page, which fall farther from the ribbon where it stands higher
+      and are deepest under the roll.
+    - (d) ITS TONES ARE FIVE: the look's accent (the token that underlines the selected tab), the look's gold as the
+      bar holds it, black, white and one warm shadow. THE GOLD THREADS ARE THE CHAIR'S ADDITION under "maximum
+      detail", told to the owner at 21:27 UTC: a strike of his takes them out, and the two threads are then white, as
+      the drawing first had them.
+    - (e) ITS PLACE: lying across the sheet's left edge, pinned exactly as the rail is pinned, its box 18 px outside
+      the sheet's edge and 36 px inside it: the roll on the ground outside the sheet, the ribbon coming down across
+      the edge, the tail ending 34 px inside and the box 36 px inside. THE GUARANTEE STANDS AND GAINS A CLAUSE: THE
+      RIBBON COVERS NO WORD AND NO RULE OF THE DOSSIER AT ANY SCROLL, AND THE WINDOW'S EDGE CUTS NO PART OF IT, at
+      1440, 1366, 1024 and 960 wide (the rail exists from 60rem up). MEASURED BY THE CHAIR on the frame's own shut
+      sample page at 6c8068f50f, the drawing placed on it in a browser: the sheet's left edge stands at 168, 131, 20.5
+      and 19.2 px at those widths, and the dossier's printing begins 40 px inside it at the first three and 38.4 px
+      inside it at 960. THAT LAST FIGURE IS LOOK FRAME 3's (21:39 UTC) and corrected the chair's own "40 at each"; the
+      chair measured again and it is so. Nothing of the drawing is drawn outside its box, so the printing stands clear
+      of it by 2.4 px at the least.
+    - (f) THE PRESSABLE AREA is the drawing's box, 54 by 24 px. UNDER A POINTER OR THE FOCUS IT LIFTS (it rises 1 px
+      and its nearer shadow deepens) and does not lengthen: at 960 there is no room. Nothing moves under reduced
+      motion.
+    - (g) THE FORMS THE OWNER STRUCK ON THE WAY, so that no seat draws them again: the forked tail pointing away from
+      the page; the ribbon's left end coming out of a slit; the left end curled into an ornament's scroll; a roll
+      standing over the ribbon, the ribbon leaving it from beneath; a roll of more than two turns.
+    - (h) SENT TO HIM, no question with any: at 21:27 UTC the lying ribbon, flipped, on the sample page and twelve
+      times enlarged; at 21:37 UTC the same with a roll that stood over the ribbon; at 21:57 UTC the ribbon as this
+      entry rules it. The last picture stands beside the file, `ribbon/ribbon-unrolled-on-the-sample-page.png`.
+  - 4. `prompts/START-LOOK-FRAME-3.txt` IS AMENDED in its paragraph R2 and nowhere else (its first paragraph keeps its
+    label): the file, the place, the guarantee's new clause, the box, the lift, and a proof (the ribbon cut from the
+    minted page equals the record's file drawn alone, pixel for pixel at twelve times).
+    - (a) WHAT HAPPENED ON THE FRAME'S LANE MEANWHILE. The chair's hold of 21:12 UTC (mint nothing of the hanging
+      ribbon; build R1 and R3 meanwhile) was sent at the priority that joins a running turn and was read by LOOK FRAME
+      3 only at 21:39 UTC. By then its pages commit `ed6c3ecb18` (R1 as ruled, and the hanging ribbon minted in three
+      pages) had landed: the lane's tip by name at 21:44 UTC is ed6c3ecb18aa885ce59f5fb1de0f666984899906. No picture
+      of the hanging ribbon is pushed and none goes to the owner. The seat takes the hanging drawing out of the sample
+      and its three pages in a commit of its own, then builds the ribbon from this record's file.
+    - (b) THE LESSON FOR A CHAIR: A HOLD IS SENT AT THE PRIORITY THAT INTERRUPTS THE TURN. A message that joins a
+      running turn waits for as long as the seat's tools run; this one waited 27 minutes.
+  - 5. ONE ROW FOR A WALKER, RULED (LOOK FRAME 3's report at its seating, 21:12 UTC; no STOP). The eighteen walkers
+    read six files red on the frame's lane where its base has five. The sixth is the lane's own, from LOOK FRAME 2's
+    sample file `src/components/organic/samples/look/LookRail.jsx` (that seat did not run the walkers again): the
+    presumed-things walker reads the draft page's verb "Save to Library" as naming a town's library, twice (the verb,
+    and a note that quotes it).
+    - (a) The verb is the live button's own words (`src/components/generate/SaveToLibraryButton.jsx`, which holds its
+      row in the walker's widened register) and stays exactly those words on the sample: a sample that printed another
+      word would print a word no live part prints.
+    - (b) THE NOTE'S QUOTE is cut by the seat, as it offered.
+    - (c) ONE ROW IS GRANTED for the sample file's verb, under the reason the register already holds for exactly this:
+      `after-base: site-library-2026-12`, a line that names the site's own Library page and prints in no town's text
+      (the seventeenth chair's T-31; nine rows stand under it). No new reason is written. It is banked by hand, as
+      that reason's rows were, in a commit of its own that changes the register alone; it leaves with the sample page,
+      or when the rail's live part is handed its verbs by its host.
+    - (d) THE SIGNING IS THE CHAIR'S (E-49 point 1 (c)) and is made when the seat gives, by the walker's own run, the
+      files red before and after (six, then the base's five) and the rows under that reason (nine, then ten), and the
+      chair has read the commit. A second row is not granted: another literal the walker reads is a STOP.
+    - (e) The seat refused to split the word to slip it past the walker: right, and so recorded.
+  - 6. K1 IS NAMED: THE KIT'S "?" WORKS AS THE LIVE "?" WORKS. `29ebc2da9f4fa08bf9d99f61de09a9d2dc635ae3` on
+    `lane/dossier-look-f2-2026-12-05`, read by the chair by name at 21:38 UTC (the lane's tip
+    e4c84ca640527bcad2a749d7c8d4b995ae5dae17): the commit changes `src/components/organic/Devices.jsx` and
+    `src/styles/organicDevices.css`, adds `tests/ui/organicInfoPill.test.jsx`, and touches nothing else.
+    - (a) EVERY FAMILY'S BRANCH PICKS THAT ONE COMMIT WHOLE, as it picked the module, then mints again its own pages
+      in a commit of their own (every look page carries the kit's sheet) and shows that nothing on them moved but the
+      pill and the sheet. The houses: `prompts/START-LOOK-HOUSES-4.txt`, its paragraph THE KIT'S "?". The frame:
+      before its second minting, as its seating message orders. FOR THE JOINER, as for the module: at a family's merge
+      into the look's lane the kit's three files equal the lane's own.
+    - (b) WHAT IT CURES, by the seat's table, old beside new on a twin mounted in the app: the keyboard reaches it (it
+      did not); a tap at 390 opens it (it opened nothing); its words stand inside the window at 390 (they ran about
+      200 px off its right edge) and nothing covers them at 1440 (on the players' face they were partly covered on two
+      pages of four); a press on it no longer folds its section; a screen reader is given its name and its words. Ten
+      arms, nine of them red at the base, a plant for each. At rest nothing moves: 37 pages minted again, 74
+      whole-page pictures equal pixel for pixel.
+    - (c) THE KIT'S BUTTON IS THE HOUSE'S BUTTON with its inline box unset, as Economics' twin already has it, because
+      the house lint refuses a raw button in the kit and its baseline only shrinks: ACCEPTED for K1 and for K2's verb.
+    - (d) RESOURCES' PLANTS (the seat's step 1): the five kinds each red; the exports' order reds on the whole table
+      only, since no fixture town holds two exports; a terrain word in an attribute stays green by the arm's design,
+      because the live page prints it: no finding.
+    - (e) K2'S MEASURE IS ACCEPTED (no STOP: the ruled form carries everything; the verb first, then the tabs, each
+      one commit with its own arm). Two things it names are THE FRAME'S, ruled there on a picture and not in the kit:
+      the launch tab's shimmer is not drawn by the kit; the two "Scroll tabs" buttons a desk draws when the tabs
+      overflow are not drawn by the kit, and every tab stays reachable by key.
+    - (f) NAMED BY THE SEAT, NOT CURED, FOR THE JOINED WALK: the LIVE "?" stands under the Actions panel at 1440 and
+      is cut at 390, and on the players' page at 390 neither Escape nor a press outside shuts it. Each tab's switch
+      takes the live "?" off that tab; what remains after the last switch is a line of the joined walk.
+  - 7. THE COUNT IS FOUR, and the waiting order of E-56 point 6 stands. THE LANES BY NAME at 21:44 UTC: the look's
+    e4c84ca640 (K2's verb is committed and not yet pushed, by the seat's own summary); the frame's ed6c3ecb18; the
+    houses' 3988ec833d225496e20db0b0e0db0284cd54f183 (Services' twin, its second commit); the veil's
+    1f91c694a253de3b1c5c41913d293927c968e2b3. SERVER-VEIL 16 IS NOT CLOSED: two cures and its STATE are pushed, the
+    lane's gates green by name; the run that shows no served answer moved (the lane's base against the cures, 116
+    jobs) began at 21:08 UTC and needs over an hour, and the close follows it. Its seat stands idle between that run's
+    reports and is counted as a lane.

@@ -67,10 +67,10 @@ pick-up file says.
 | LOOK HOUSES 4 (builder), successor of LOOK HOUSES 3; SEATED 20:04 UTC (E-50), `session_01FE9mEu16WVPoASXinQtg3C` | `lane/dossier-look-houses-2026-12-11` | cc62572c31 | `prompts/START-LOOK-HOUSES-4.txt` | `LOOK HOUSES 4 BUILT <sha>` or `LOOK HOUSES 4 STOP <where>` |
 | SITE-PAGE SIGNIN 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/site-page-signin-2026-12-08` | c08b185b53 | `prompts/START-SITE-PAGE-SIGNIN-17.txt` | `SITE-PAGE SIGNIN 17 BUILT <sha>` or `SITE-PAGE SIGNIN 17 STOP <where>` |
 | ENGINE-CURE 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/engine-cure-2026-12-06` | b8b69232d1 | `prompts/START-ENGINE-CURE-17.txt` | `ENGINE-CURE 17 BUILT <sha>` or `ENGINE-CURE 17 STOP <where>` |
-| LOOK LEDGER 3 (builder), successor of LOOK LEDGER 2; SEATED 20:46 UTC (E-54), `session_01FE9mEvr9oh5AsiReAt2ko2` | `lane/dossier-look-f2-2026-12-05` | 24470d8295 | `prompts/START-LOOK-LEDGER-3.txt` | `LOOK LEDGER 3 BUILT <sha>` or `LOOK LEDGER 3 STOP <where>` |
+| LOOK LEDGER 3 (builder), successor of LOOK LEDGER 2; SEATED 20:46 UTC (E-54), `session_01FE9mEvr9oh5AsiReAt2ko2` | `lane/dossier-look-f2-2026-12-05` | 24470d8295 at its seating; e4c84ca640 at 21:38 UTC, K1 BUILT `29ebc2da9f` (E-57), K2 building | `prompts/START-LOOK-LEDGER-3.txt` | `LOOK LEDGER 3 BUILT <sha>` or `LOOK LEDGER 3 STOP <where>` |
 | DOORS 26 (builder), successor of the seventeenth chair's DOORS 25; BRIEFED, NOT YET SEATED | `lane/doors-cures-2026-12-08` | 32e27953b2 | `prompts/START-DOORS-26.txt` | `DOORS 26 BUILT <sha>` or `DOORS 26 STOP <where>` |
 | SITE-DEFECTS J (builder), successor of the seventeenth chair's seats on the lane; BRIEFED, NOT YET SEATED | `lane/site-defects-e-2026-12-08` | 202d9709b9 | `prompts/START-SITE-DEFECTS-J.txt` (amended by E-55: unit 3, the keyboard and "How this was simulated") | `SITE-DEFECTS J BUILT <sha>` or `SITE-DEFECTS J STOP <where>` |
-| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
+| LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56); ITS R2 AMENDED BY E-57 (the ribbon's form, the owner's); one walker row ruled (E-57 point 5), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -513,6 +513,15 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   veil's seat pushed its two cures (92cf5f281) and leaves a third to its successor. THE COUNT, four: LOOK HOUSES 4,
   SERVER-VEIL 16, LOOK LEDGER 3, LOOK FRAME 3. THE WAITING ORDER: SITE-PAGE CREATE R; SITE-PAGE SIGNIN 17 and its
   reader; ENGINE-CURE 17 and the lane's one reader; DOORS 26; SITE-DEFECTS J; LOOK LEDGER PICTURES 1.
+- THE RIBBON'S FORM IS THE OWNER'S, K1 IS NAMED (E-57). His five messages between 21:09 and 21:48 UTC on 2026-12-11
+  struck the hanging ribbon: it LIES, thinner, its forked tail pointing into the page; it runs over the top of a small
+  roll at its left end, and the roll, of a turn and a half, lies under it; in full detail. The chair's drawing is a
+  file on this record (`ribbon/ribbon-unrolled.svg`, its picture beside it); it lies across the sheet's left edge and
+  covers no word and no rule at any scroll (measured at 1440, 1366, 1024 and 960). `prompts/START-LOOK-FRAME-3.txt` is
+  amended in its R2. K1, the kit's "?", is `29ebc2da9f4fa08bf9d99f61de09a9d2dc635ae3` on the look's lane: every
+  family's branch picks that one commit and mints its own pages again. One row is granted in the presumed-things
+  walker's widened register for the frame's sample verb, under a reason the register already holds; the chair signs it
+  on the seat's figures.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -640,7 +649,11 @@ pass by eye too.
    (T-67 point 4 is history). The look's device choices were set by an earlier chair on 2026-12-05 on his deferral of
    that day and stand (E-52 point 5). THE SHUT RAIL IS ONE DRAWN RIBBON WITH NO WORD, BY HIS OWN WORDS of 2026-12-11
    between 20:41 and 20:45 UTC, which struck the chair's worded slip (E-54 points 1 and 2): the one drawn exception to
-   his standing word on icons, and leave for no other.
+   his standing word on icons, and leave for no other. HIS FIVE MESSAGES between 21:09 and 21:48 UTC then gave the
+   ribbon its form (E-57): lying, thinner, the forked tail pointing into the page, the ribbon running over the top of
+   a small roll at its left end, the roll under it and of a turn and a half, in full detail. The chair's drawing is
+   `ribbon/ribbon-unrolled.svg` on this record. The gold threads along its edges are the chair's addition and his to
+   strike.
 6. NEVER ASKED AGAIN: the Kickstarter line; the mail; the maker's player view. NEVER PITCHED AGAIN: the tan paper. THE
    MAP stays tabled. His standing words: T-68 point 4.
 7. SENT TO HIM TODAY FOR HIS VETO, each old beside new with its wave and its tree (nothing is built on a strike he has
@@ -657,10 +670,13 @@ pass by eye too.
    what is lost named (E-51 point 4). SENT at 20:31 UTC: the rail's four pictures with the chair's ruling on them
    (E-52 point 2). SENT at 20:51 UTC: the read-only bar's five pictures (LOOK FRAME 2, B2) with the chair's rulings
    (E-54 point 4). SENT at 20:53 UTC: the chair's sketch of his ribbon, at its own size in a mock of the margin and
-   enlarged (E-55 point 1). TOLD at 21:04 UTC: Create's two cures, old beside new (E-56 point 1). OWED TO HIM NEXT:
-   the doors' cures old beside new in pictures at DOORS 26's close; the rail's sample again in the ruled form WITH THE
-   RIBBON (LOOK FRAME 3's first pictures); the bulk buttons' three wordings old beside new when they are built
-   (SITE-PAGE CREATE Q); Economics and Resources in the app (LOOK LEDGER PICTURES 1).
+   enlarged (E-55 point 1). TOLD at 21:04 UTC: Create's two cures, old beside new (E-56 point 1). SENT at 21:27 UTC:
+   the lying ribbon, flipped, on the sample page and enlarged; SENT at 21:37 UTC: the same with a roll that stood over
+   the ribbon; SENT at 21:57 UTC: the roll under the ribbon and of a turn and a half, as he then ordered (E-57 point 3
+   (h)). OWED TO HIM NEXT: the doors' cures old beside new in pictures at DOORS 26's close; the rail's sample again in
+   the ruled form WITH THE RIBBON AS E-57 RULES IT (LOOK FRAME 3's first pictures); the bulk buttons' three wordings
+   old beside new when they are built (SITE-PAGE CREATE R); Economics and Resources in the app (LOOK LEDGER PICTURES
+   1).
 
 ## What stays the owner's alone
 

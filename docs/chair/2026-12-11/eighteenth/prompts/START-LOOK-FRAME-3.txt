@@ -63,35 +63,47 @@ rail "Actions" and "Hide", and nothing says "Jump to" where there is nothing to 
 native disclosure in the sample; in the part it will be the kit's verb handed an action, which the look's own lane is
 building (its unit K2) and which is not yours.
 
-R2, THE RAIL SHUT: THE OWNER'S RIBBON (E-54 points 1 and 2; read both whole). His words: "turn the jump to show into
-an appropriate graphic of a slightly winding bookmark ribbon", "With no text because now it's exactly the text, it's
-placement, the box, etc that clashes with the dossier."
+R2, THE RAIL SHUT: THE OWNER'S RIBBON (AMENDED 21:58 UTC on 2026-12-11 by the chair's entry E-57, which you read whole
+before R2: the ribbon's form is now the owner's own, given in seven messages; E-54 points 1 and 2 stand only where
+E-57 does not strike them). His words, in order: "turn the jump to show into an appropriate graphic of a slightly
+winding bookmark ribbon"; "With no text because now it's exactly the text, it's placement, the box, etc that clashes
+with the dossier."; "I want it horizontal and thinner and give it full detailing on the image."; "Flip it along the
+vertical axis. And what I want is if you can give it maximum detail"; "the end (on the left) rolls into itself"; "No
+more like how you unroll a ribbon"; "But the roll is under the ribbon that we see not over. And less rolls".
 WHAT IS LEFT OF THE RAIL WHEN IT IS SHUT: the ribbon and nothing else. No slip, no box, no ground, no word, no tip of
 words on hover. Pages (iii) and (iv) are both retired.
-THE DRAWING, EXACTLY (the chair drew it and the owner has been sent it): an inline vector drawing, 20 px wide and 58
-px high, `viewBox="0 0 20 58"`, hidden from a screen reader, of two paths. THE RIBBON, filled with the look's accent
-as the kit's sheet names it (the token that underlines the selected tab; name it in STATE), is ONE path, written here
-on two lines:
-`M4 0 C6.93 9.33 6.93 18.67 4 28 C1.07 37.33 1.07 46.67 4 56 L10 49 L16 56`
-`C13.07 46.67 13.07 37.33 16 28 C18.93 18.67 18.93 9.33 16 0 Z`
-THE FOLD at its top, the look's ink token at about four tenths of full strength, drawn over the ribbon:
-`M4 0 H16 L16.95 4 H4.95 Z`
-No colour is written into your files as a literal and none is added to the look: two tokens it already has. No
-gradient, no shadow, no outline, no picture file, no glyph of a font, no device of the kit.
-THE PLACE: it HANGS in the sheet's own left margin (the band between the sheet's edge and where its rules begin, about
-40 px in the shown pages), its box 12 px in from the sheet's edge, its top at the height where the rail's head stood,
-and it is pinned exactly as the rail is pinned. THE GUARANTEE, said in STATE as a measure in a browser with its
-figures: THE RIBBON COVERS NO WORD AND NO RULE OF THE DOSSIER AT ANY SCROLL, at 1440, 1366 and 1024 wide and at the
-narrowest width where the rail exists; and the sheet takes the rail's width, as the shut pages do today. If the margin
-at any of those widths cannot hold it, STOP with the figures.
+THE DRAWING IS A FILE ON THE CHAIR'S RECORD, AND YOU TAKE IT WHOLE:
+`docs/chair/2026-12-11/eighteenth/ribbon/ribbon-unrolled.svg` (the chair drew it; the owner has been sent it placed on
+your own shut page; that picture stands beside the file). WHAT IT IS: the ribbon we see runs over the top of a small
+roll at its left end and comes down onto the page, slightly winding; the roll, of a turn and a half, lies under it; a
+forked tail points into the page. A box of 54 by 24 px, `viewBox="0 0 54 24"`, hidden from a screen reader. EVERY
+PATH, EVERY NUMBER AND EVERY STRENGTH AS THE FILE HAS THEM: you redraw nothing, simplify nothing and change no value;
+only the spelling of its attributes becomes your component's. ITS TONES ARE FIVE: the look's accent as the kit's sheet
+names it (the token that underlines the selected tab; the file's `currentColor`; name it in STATE); the look's gold as
+the bar holds it (the two selvedge threads); black; white; one warm shadow. The last three are the ribbon's own: where
+a rule of the lane refuses a colour written into a component, each is declared ONCE as a named value at the head of
+the rail's sheet, under a comment that says it is the ribbon's (the houses' band is the precedent, E-29 point 2), and
+nothing else of the look reads it. A tone the file does not hold, or a new token in the kit, is a STOP. THE PROOF, in
+STATE with its figures: the ribbon cut from your minted shut page at twelve times equals the record's file drawn alone
+on the same two grounds at twelve times, pixel for pixel, or STATE names every difference and why.
+THE PLACE: it LIES across the sheet's left edge, pinned exactly as the rail is pinned. Its box stands 18 px outside
+the sheet's left edge and 36 px inside it (the sheet's edge is x = 18 of the box), so the roll lies on the ground
+outside the sheet, the ribbon comes down across the edge, and the tail ends 34 px inside, short of where the dossier's
+printing begins (40 px inside at 1440, 1366 and 1024; 38.4 px inside at 960, your own measure, which corrected the
+chair's). The box's top stands 10 px below the top of where the rail's head stood. THE GUARANTEE, said in STATE as a
+measure in a browser with its figures: THE RIBBON COVERS NO WORD AND NO RULE OF THE DOSSIER AT ANY SCROLL, AND THE
+WINDOW'S EDGE CUTS NO PART OF IT, at 1440, 1366 and 1024 wide and at 960 (the narrowest width where the rail exists,
+by the sample's own 60rem); and the sheet takes the rail's width, as the shut pages do today. The chair's own measure
+on your shut page at 6c8068f50f: the sheet's left edge at 168, 131, 20.5 and 19.2 px at those four widths. If any
+width cannot hold it, STOP with the figures.
 IT IS A REAL CONTROL: one control (the disclosure's own, in the sample), reached by the keyboard at the rail's place
-in the page's order, with the look's focus ring round its pressable area, which is at least 24 by 44 px and lies
-inside the margin; it says whether the rail is open. ITS NAME IS SPOKEN AND NEVER DRAWN: "Show sections and actions";
-on a tab with no list, "Show actions"; on a visitor's face, "Show sections". After a press on the ribbon the focus
-stands on "Hide"; after a press on "Hide" it stands on the ribbon. "Hide" in the open rail's head stays a word: the
-ribbon is drawn only while the rail is shut.
-A POINTER OVER IT, OR THE KEYBOARD'S FOCUS ON IT, lengthens the drawing by about a tenth, its top fixed; nothing moves
-for a person who has asked for reduced motion.
+in the page's order, with the look's focus ring round its pressable area, which is the drawing's own box (54 by 24 px;
+never less than 44 by 24); it says whether the rail is open. ITS NAME IS SPOKEN AND NEVER DRAWN: "Show sections and
+actions"; on a tab with no list, "Show actions"; on a visitor's face, "Show sections". After a press on the ribbon the
+focus stands on "Hide"; after a press on "Hide" it stands on the ribbon. "Hide" in the open rail's head stays a word:
+the ribbon is drawn only while the rail is shut.
+A POINTER OVER IT, OR THE KEYBOARD'S FOCUS ON IT, LIFTS IT: the drawing rises 1 px and its nearer shadow deepens. It
+does not lengthen: at 960 there is no room. Nothing moves for a person who has asked for reduced motion.
 ON A PHONE THERE IS NO RIBBON: the docked row is not shut.
 THE STANDING WORD OF THE OWNER, "no icons that are not logos", STANDS EVERYWHERE ELSE. The ribbon is the one drawn
 exception, by his own order. You draw no other picture, mark or glyph anywhere, and a place where you think one is
