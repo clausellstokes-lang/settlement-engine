@@ -1,3 +1,84 @@
+# LOOK FRAME 4 (the eighteenth chair; seated 22:57 UTC 2026-12-11; `git rev-parse HEAD` at seating: 69ccaf0b81c6cbae657db863cbac5eb108a22c17)
+Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-4.txt` on the record (dd648dc54d; "written 22:53 UTC on
+2026-12-11"), with its seating message's four newer things (the order is the start file's: unit C, then unit A, then unit M;
+K3 and K4 built on the look's lane; unit C2's table ruled by the chair before anything of the owner's face is written; the
+context line). Two messages of the chair's since (22:58 and 23:15 UTC, both for unit M): K3 d2a48041e2 and K4 ad3a1d1c02
+stand on the look's lane (E-63 point 2), picked in unit M after the three; THE RIBBON'S FILE IS REPLACED on the record
+(E-64), taken whole again in unit M's one minting. CONFIRMED = run here by this seat.
+
+## AT SEATING (CONFIRMED, 22:57 to 23:05 UTC)
+- HEAD equal to the expected tip after a fast-forward; the record at dd648dc54d. `npm ci` clean.
+- By name: `organicSamples`, `organicFixtureLeak`, `organicSectionList`, `sectionListLive`, `lookPatternGuard`, `organicInfoPill`,
+  `organicVerb`, `organicIndexTabs`: 8 files, 78 of 78.
+- THE EIGHTEEN WALKERS by name: the base's 5 files and 10 tests red (`phoneChromeFloor.census` 1, `factLayers.walker` 1,
+  `observedShapeReaders.walker` 4, `proseNumerics` 3, `styleShorthandLonghand.walker` 1), no more; 305 green.
+- THE SIGNING TOOL: RED 202, LIST 202, EQUAL.
+
+## UNIT C, THE BAR AS A LIVE PART, FOR WHAT A VISITOR'S FACE IS HANDED (CONFIRMED, 23:05 to 23:34 UTC)
+THE GUARANTEE: THE PART PRINTS, ON EVERY VISITOR'S FACE OF THE TABLE, EXACTLY THE LIVE BAR'S WORDS, FIGURES AND ATTRIBUTES,
+LESS THE NAME WHERE ITS HOST PRINTS THE SAME WORDS; IT OFFERS NO CONTROL; IT READS NO FIELD THE LIVE BAR DOES NOT; NOTHING
+MOUNTS IT.
+FILES (each new, each this lane's): `src/components/organic/DossierBar.jsx` (the part, 42 lines), `src/components/organic/dossierBar.css`
+(its sheet, 25 lines), `tests/ui/dossierBarLive.test.jsx` (its guard, 16 tests). No other file is touched.
+COMMITS: ba4b4c15c6 the guard alone, RED (16 of 16 failed: the part is not built); the commit that carries this section: the part and its sheet, GREEN (16 of
+16, 169 s, the corpus included), with this section.
+WHAT IT IS. `<DossierBar settlement stressObj hostTitle />`. HANDED what the live bar (`dossier/DossierHeaderRow.jsx`) is
+handed on a visitor's face, field by field: the record as its host holds it (raw, `OutputContainer.jsx:283`, the header
+reads it raw) and the stress entry the host takes from it (`:768`); and one thing more from its mount, the title its host
+prints, or nothing (never a yes or a no). It reads no store, no hook and no record of its own. It prints, in the live bar's
+order and words: the town's seal as the live bar draws it (E-54 point 4 (b)); THE NAME BY THE WORDS, printed unless the
+host's title is the same words (E-40 point 3 (c)); the tier, its "·", the population, the route; the threat where not calm
+and the stress, each as the kit's clerk's word (`ClerksWord`, the live chips' own words). The face's constant props
+(`readOnly` true, `saveId` null, `allowRename` false, no rename callback, the store's `queueEdit` unused, the narrative slot
+empty in a configured build) are not handed: they are what unit C2 adds for the owner's face.
+ITS SHEET: the samples' bar promoted (look.css's `.lk-bar`, look-rail.css's bar rules), every selector under `.lk-db`; the
+bar's four tones declared once with the samples' own values (held equal to look.css by the guard), no other colour; the name
+wraps anywhere and is never cut; no icon, stripe, pill, rounded corner or shadow.
+THE GUARD, condition by condition (the live bar mounted with exactly the props `OutputContainer.jsx:846-859` hands it on a
+visitor's face, its narrative slot the live buttons with the face's own gating):
+| Condition | Held |
+|---|---|
+| (1) field by field | the part's one signature `{ settlement, stressObj, hostTitle = null }`; its imports read whole (no store, no hook); the tracked reads below |
+| (2) the audience | the live bar's one audience read, the name as a control (`nameEditable`), quoted as it stands and false on every visitor's face; the part names none of the owner's props; on every face of the table neither bar offers a control (a link, a button, a field, a role, a tab stop) |
+| (3) words, figures, every attribute | on every face, the part's words, text by text in order, equal the live bar's less THE PENDING LIST: the name where the host's title is the same words (E-40 point 3 (c); E-54 point 4 (a)); the chips as clerk's words move no word (a drawing, held by the attributes' constants). The figures in the page's order, with the name's own figures under the same pending line. Every attribute of the part's markup is carried by the live bar, less its class names |
+| (4) every state | the module's nine visitor's states, every face of each (link, campaign, gallery, the veil's faces, Reveal DM content, the narrated copy), on both fixture towns and on the corpus of sixty births (ten each of six sizes, the families' seeds), whole in every run: the table runs in 169 s here, under the five minutes of E-40 point 4 (ii). The owner's page is unit C2's |
+| (5) hand-built cases | each through every visitor's state: a listing titled other words ("Dunham"); a host that prints no title; no threat and no stress; a threat and a stress; a threat word no table names; a name long enough to wrap; a tier no table names, no population, no route |
+| (6) the tracked reads | on every face the part reads no field of the record the live bar does not read |
+| (7) | the towns' tool's: not this guard's |
+| (8) plants | below |
+| (9) | NAMED, NOT HELD HERE: the bar's read-only sample pages are minted as the app would mount the part at unit M's one minting (E-62 point 2 (c): the sample pages are minted once and late) |
+| (10) | the switch's |
+| MOUNTED BY NOTHING | no file of `src` imports the part or its sheet; the part imports no sample |
+THE HOST'S TITLE on the table's faces (B2's measure): the players' link prints the saved row's name and the Gallery the
+listing's title where its maker typed one, else the row's name (the table's rows carry none), so on those faces the bar
+prints no name; the campaign's page prints no title, so the bar prints it. Both arms are seen run on each fixture town.
+THE PLANTS (edits of the part, its sheet or a new file of `src`; each run by name with the corpus arm left out, each
+planted file restored and its sha256 equal, read by `sha256sum`; the arm or arms each reds):
+| Plant | Guarantee | Red |
+|---|---|---|
+| P1 the name printed where the host prints the same words | the name once | both fixture towns' table arms; the threat and stress case |
+| P2 the name dropped where the host's title is other words | both printed, each once | the listing titled "Dunham" (the one case no fixture face holds) |
+| P3 the name dropped where the host prints no title | the name printed where no title stands | both towns (the campaign's faces); the no-title, long-name and threat cases |
+| P4 the rename on a visitor's face (a control with the live words "Edit settlement name") | no owner's verb | every table arm, fixture and hand-built (6) |
+| P5 a field a players' page may not carry, printed (each person's secret) | no word the live bar does not print | 6 (the words on the Reveal DM content face; the reads on every face) |
+| P6 the same carried in an attribute | every attribute | 6 (the attributes; the reads) |
+| P7 a read the live bar does not make, printed nowhere | the tracked reads | 6 |
+| P8 two figures trading places (the population after the route) | the figures in order | 6 |
+| P9 a prop beyond a visitor's face (the save) | field by field | arms (1) and (2) |
+| P10 a colour of the sheet's own | no new colour | the sheet's arm |
+| P11 a file of `src` importing the part (removed after) | mounted by nothing | MOUNTED BY NOTHING |
+| P12 the seal drawn from another seed than the live bar's | the seal where the live bar draws it | 6 (the attributes) |
+AN ARM NO PLANT WAS RUN AGAINST, NAMED: THE CORPUS ARM (six tests). It calls the same comparison as the fixture towns' arm
+(`tableFaults`) over sixty births, so every plant above that reds a fixture town would red it; it was left out of the
+plants' runs for their time (about 115 s each) and is NOT SHOWN RED.
+GATES (CONFIRMED, by name, through `gate-tail.sh`): `dossierBarLive` 16 of 16 (169 s); eslint on the part and the guard:
+clean; the eight named look suites 78 of 78; THE EIGHTEEN WALKERS: the base's 5 files and 10 tests, their failure blocks
+byte-equal to the seating run's, no line naming the part; THE SIGNING TOOL EQUAL, 202 and 202 (23:33 UTC).
+GUARANTEES OF THE UNIT: (i) no live file edited and nothing routed (`git status`: the three new files and this STATE);
+(ii) nothing the part prints on a visitor's face is absent from the live bar's for the same town and state (arm (3)(4));
+(iii) no sample page moved (`organicSamples` green, no minting); (iv) the signing tool EQUAL; (v) every new arm has a
+plant but the corpus arm, named; (vi) the base's reds stand, no more; (vii) no device of the kit and no shared sheet edited.
+
 # LOOK FRAME 3 (the eighteenth chair; seated 21:03 UTC 2026-12-11; `git rev-parse HEAD` at seating: 6c8068f50f24a54d8b22898548425dd68b406eb1)
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-3.txt` on the record (c5a84a68f9; "written 20:57 UTC
 on 2026-12-11"), with its seating message's six newer things (the owner waits on his ribbon: unit R in two halves, R1 and R2

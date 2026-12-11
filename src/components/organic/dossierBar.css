@@ -1,0 +1,24 @@
+/* dossierBar.css: THE DOSSIER'S BAR, the live part's sheet (LOOK FRAME 4, unit C, 2026-12-11; organic/DossierBar.jsx). The
+   samples' bar (look.css's .lk-bar, look-rail.css's bar rules, which no live part may import) promoted, every selector under
+   .lk-db. No new colour: the bar's four tones are the samples' own, declared once here with their values (the ground, the
+   ink, the gold of the name and of a clerk's word, the quiet ink of the particulars). No icon, stripe, pill, rounded corner
+   or shadow; the seal is the town's own, drawn as the live bar draws it. The name wraps and is never cut. */
+
+.lk-db {
+  --lk-db-ground: #1B1408;
+  --lk-db-ink: #F3E7C6;
+  --lk-db-gold: #D9B566;
+  --lk-db-quiet: #C0AE8A;
+  --lk-t3: var(--oc-type-body);
+  --lk-t5: var(--oc-type-uiS);
+  --_sans: 'Nunito', system-ui, sans-serif;
+  --_serif: 'Lora', 'Crimson Text', Georgia, serif;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; padding: 0.8rem clamp(1rem, 3vw, 1.25rem);
+  background-color: var(--lk-db-ground); color: var(--lk-db-ink);
+}
+.lk-db__seal { display: inline-flex; flex: none; line-height: 0; }
+.lk-db__id { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+.lk-db__name { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-gold); overflow-wrap: anywhere; }
+.lk-db__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
+.lk-db__tier { font-weight: 700; text-transform: capitalize; }
+.lk-db .lk-word { color: var(--lk-db-gold); }
