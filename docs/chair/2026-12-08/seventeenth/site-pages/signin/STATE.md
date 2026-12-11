@@ -2063,3 +2063,43 @@ lane's `parts/ABOUT.md`), `dossierProseManifest` 3, `vendorPdfLazy` 4 (with VERI
 (`settlementContentRuntime.js`). App.jsx at exactly its 600-line ceiling.
 
 SITE-PAGE SIGNIN 14 STOP <P7, before it>: P5 and P6 BUILT (the arms that the mail pages and the pop-up's own controls reach the pop-up in its form; the three page files gone with their tests rewritten to the pop-up and nothing a visitor meets moved), the P1 arm's flake cured; P7 to P9 not started, at the seat's context line; G14's mode asked of the chair in the RESUME PLAN
+
+## SITE-PAGE SIGNIN 15
+
+`git rev-parse HEAD` at seating: **`b207fd3d44a092fc8127ed490588dd12c8db3b06`** (the expected tip, equal to the remote's, read
+by name after the fast-forward). Seat: SITE-PAGE SIGNIN 15, a builder of the eighteenth chair, this lane's one writer,
+seated at 16:21 UTC on 2026-12-11. Work: the start file `docs/chair/2026-12-11/eighteenth/prompts/START-SITE-PAGE-SIGNIN-15.txt`
+(on `lane/chair-2026-11-08`): P7 (the three roads; G14 as the chair's entry E-24 point 4 rules it; the openers' measure;
+two pictures), P8 a measure only, P9 a scratch-tree measure only. Setup run by this seat: `npm ci`; `git fetch --unshallow`;
+the browser arms through the repository's own config with `PW_CHROMIUM=/opt/pw-browsers/chromium`, traces off; the field
+table on a scratch worktree of each pushed commit (`proofPages.mjs build`, then `fieldTable.mjs --dist <work>/configured`).
+
+### P7 G2: THE COMPENDIUM'S "SIGN IN" OPENS THE POP-UP WHERE THE READER IS (`a6cbe3da9`)
+
+A FINDING AT THE MEASURE: the road (`CustomContentUpsell`'s anonymous "Sign in",
+`src/components/compendium/CustomContentGate.jsx`) stands only inside `CustomContentManager`, which the Compendium renders
+on its custom section only while the Custom Content door is open (`CompendiumPanel.jsx`, `doorClosed(DOOR.CUSTOM_CONTENT)`
+shows "under development" in its place at every width). NO VISITOR REACHES IT in this release, so no browser arm can press
+it without opening a closed feature (COMMON point 10). Its arm is a component arm; the road is built so that it is right
+when the door opens. THE CHANGE (two lines): the store's opener selected (`useStore(s => s.setAuthModalOpen)`), and the
+button's `onClick` from `navigate('signin')` to `setAuthModalOpen(true)` (sign in, the form the road reached).
+| arm | base `b207fd3d4` | built | plant `road` (the road restored: `navigate('signin')`; restored, sha256 equal) |
+|---|---|---|---|
+| `tests/components/signinRoadsInPlace.test.jsx` "an anonymous reader's Sign in opens the pop-up in sign in and travels nowhere" | RED (`expected [ [ 'signin' ] ] to deeply equal []`: the road travelled) | green | RED (the same line) |
+GATES BY NAME: the arm with every test that names the file (`launchLock.upsells`, `compendiumPanel.smoke`,
+`launchPillHostWrap.walker`): 4 files, 29 tests, green; `npx eslint` of the two files: clean.
+THE COMPARISON OF RECORD at `a6cbe3da9` (E-19 point 4), the configured build of a scratch worktree of the commit:
+(b) `--compare signin14/fieldTable-p6.json signin15/fieldTable-g2.json`: **EQUAL (2249 lines)**, the pop-up's walk one
+lap in both. (a) the rows against the base file, `signin15/fieldTable-rows-g2.txt`, by `tools/fieldTableRows.mjs` (this
+seat's: each section of the two tables through the tool's own `--compare`): the pop-up's controls, its lap, its presses,
+where a success leads, the mail pages' controls: EQUAL; the mail pages' three presses: DIFFER (the ruled three). ONE
+LINE READ DIFFERENTLY FROM THE RECORD: by this seat's method `signinWays` reads DIFFER against the base file, and it reads
+DIFFER in the same way for SIGNIN 14's own reading `fieldTable-p6.json` (whose record, `fieldTable-rows-p6.txt`, says
+EQUAL by a method not left in the tree): the base holds the way `create-account` that ruling (ii) retired, and its notes
+were read in `main`. So the method, not the build, is what differs; (b), EQUAL WHOLE to P6's reading, is the line that
+says nothing moved.
+FOR THE OWNER (G2): nothing a visitor meets changes in this release (the card is behind the closed door). When the door
+opens: old, "Sign in" on the custom content card took the reader to the landing with the pop-up over it, and a sign-in
+there went on to /create; new, the pop-up opens over the Compendium, and closing it or signing in leaves the reader there.
+FOR THE JOINER (G2): `src/components/compendium/CustomContentGate.jsx`, one line added (`const setAuthModalOpen =
+useStore(s => s.setAuthModalOpen);`) and one changed (the anonymous "Sign in" button's `onClick`).
