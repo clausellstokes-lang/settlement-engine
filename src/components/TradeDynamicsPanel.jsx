@@ -1,9 +1,10 @@
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import ControlsStrip from './ControlsStrip.jsx';
 import { useStore } from '../store/index.js';
 import { selectTierForGrid } from '../store/selectors.js';
 import {GOODS_MODIFIERS_BY_TIER} from '../data/tradeGoodsData';
 import {TIER_ORDER} from '../generators/helpers';
+import { useFoldState } from './generate/foldState.js';
 
 // ON THE SHEET (SITE-PAGE CREATE I, 2026-12-09, section (e)): the panel's one caller is Create Advanced's "Trade
 // Dynamics" fold, so it is drawn by Create's own stylesheet (src/styles/createForms.css, `cr-good*` and `cr-goods*`
@@ -110,11 +111,12 @@ function GoodsPanel({ query = '' } = {}) {
   const goodsToggles = useStore(s => s.goodsToggles);
   const onGoodsToggle = useStore(s => s.toggleGood);
   const bulkSetGoods = useStore(s => s.bulkSetGoods);
-  const [showExport, setShowExport] = useState(false);
-  const [showImport, setShowImport] = useState(false);
+  // SITE-PAGE CREATE Q, cure (a): the two lists and the filter are held by the fold, so they outlive a shut fold.
+  const [showExport, setShowExport] = useFoldState('showExport', false);
+  const [showImport, setShowImport] = useFoldState('showImport', false);
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
-  const [filterMode, setFilterMode] = useState('all');
+  const [filterMode, setFilterMode] = useFoldState('filterMode', 'all');
 
   const goods = useMemo(() => goodsOfTier(tier), [tier]);
 

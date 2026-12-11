@@ -2272,3 +2272,66 @@ STATE, 15:59 UTC), ed9ff8a37 (the picture alone, about 16:02 UTC), and this clos
 whole in this seat's context line. Unit 4, section (f): not started. Reds at the base in the join's files: unchanged.
 
 SITE-PAGE CREATE P BUILT 940cec16a (units 1, 2 and 3 (e2); (e3) measured, not built; (f) not started)
+
+## SITE-PAGE CREATE Q (the owner's search: the pictures owed, then its cures in the order of their worth; 2026-12-11 from 19:59 UTC)
+Seated on `git rev-parse HEAD` = f9894f8f90082dff0329dbf4306afc465ad5854a (the expected tip, read by name; a fast-forward
+from 8b28637c9 with nothing unpushed; `npm ci`). The start file is `prompts/START-SITE-PAGE-CREATE-Q.txt` on the chair's
+record at 2230278b4d, E-42's rewrite as E-48 amends it (cures (a) to (m)); the reader's account read whole on
+`lane/site-page-create-check-2026-12-11` at f294fc8a69.
+
+### UNIT 1, TWO PICTURES OF AVAILABLE SERVICES' INSIDES: PUSHED ALONE, 4304dadc0 (sent to the chair at once)
+`pictures-q-services/`: Designer mode at 1440 by 900, "Available Services" opened, "Weekly market" opened, its first
+service forced and its second excluded; 3cad534f8 (before the panel was redrawn) beside f9894f8f9 (the lane's tip), each
+a production build by `tools/shootServices.mjs` (new; the pointer moved off the list so no row shows its hover), a
+stand-in member. Both looked at before the push; the README says in a person's words which tree each is of and what is
+in neither.
+
+### UNIT 2, THE MEASURE (sent to the chair before the first build; read in the code)
+| cure | where the state lives today | where it would live (memory only) | arm | its cost to the echo |
+|---|---|---|---|---|
+| (a) | each panel's own `useState` (groups, filter, Trade's two lists, each Institutions category's collapse); lost when the fold unmounts its panel | a map held by the section (`ConstraintFolds`), one per fold, read by `useFoldState` (new, `src/components/generate/foldState.js`; `useState` itself with no fold around) | `sectionSearch.test.jsx` | none per key |
+| (c) | the count hooks read the filter at "All" | the hooks take the fold's held filter; the fold opens on the "All" count, its line says the filtered count | same file | two more filter passes per key over about 280 / 265 / 57 rows |
+| (k) | Institutions: `bulkSetInstitutions(getter, tier, mode)` on the whole tier, required houses skipped; Services: `bulkSetServices(force or exclude, every key)`, Reset empties the bag; Trade: `bulkSetGoods(mode, every good by tier)`, Reset empties the bag | narrowed: the same actions handed only the shown rows; a narrowed Reset by `setServiceToggles` / `setGoodsToggles` (the bag less the shown keys) and Institutions' own 'reset' on the shown catalog; no new store action, no stored shape; `ControlsStrip` takes a `narrowed` prop for the three words | same file | none |
+| (f), (j) | three `includes` rules (`institutionsMatching`, `servicesMatching`, `goodsMatching`), which every count and every panel's list call | one word matcher shared by the three | same file | small |
+| (b) | Trade's `showExport` / `showImport` | held (as (a)), opened by the settled text as the other panels' groups | same file | deferred, as the others |
+| (d) | an open group under a text is opened only by the settled text | a group opened by hand that matches stays open in the key's frame | `e2e/create-search-echo.spec.js` | lowers K4 |
+| (e) | none | one read of the window after the key's paint | a browser case | one layout read per key |
+| (g), (l) | "Clear search" unmounts and the focus drops | the field's own ref; Escape on the field's keydown | same file | none |
+| (m) | `aria-expanded` on the folds' heads and Services' houses; NOT on Institutions' categories nor Trade's two lists | the attribute on every head; one polite region written after about 500 ms of rest | same file | none per key |
+| (h) | the arms compare storage keys' names | names and values from a start the arm sets | same file | none |
+
+### CURE (a), THE RETURN HOLDS HOWEVER THE FOLD WAS SHUT: BUILT (this commit)
+GUARANTEE: WHAT A PERSON HAD OPEN OR CHOSEN INSIDE A FOLD (ITS GROUPS, ITS FILTER, TRADE'S TWO LISTS) IS AS THEY LEFT IT
+WHEN THE TEXT IS EMPTIED, WHETHER THE TEXT SHUT THE FOLD, A HAND SHUT IT WHILE A TEXT STOOD, OR A TEXT WITH NO MATCH IN IT
+ONLY PASSED THROUGH.
+THE MEANS: `src/components/generate/foldState.js` (new, 31 lines): `useFoldState(name, initial)` reads and writes one
+name of a map that the fold around the panel holds; `ConstraintFolds` keeps one map per fold in its own React state
+(memory only) and each `DeepSection` hands it to its panel through a context. The panels read through it what they kept
+in `useState`: Services' open houses and filter; Trade's two lists and filter; Institutions' filter, its bulk collapse,
+and each category's own collapse and hand override (by the category's name). The search-time hand choices (commit 4)
+stay the panels' own, forgotten at the clear as before. `InstitutionalGrid.jsx`'s import stands at the file's foot and
+its line 249 is where it was (proseNumerics' exact identity). No word, row, style, request or stored key changed.
+THE ARM, `tests/components/sectionSearch.test.jsx` "SITE-PAGE CREATE Q, cure (a)", one test per fold: the fold opened by
+hand, a group opened (Trade: Export Goods), a row forced, "Forced (1)" pressed; then (1) "zzqx" (the fold shuts) and
+"Clear search"; (2) "guild", the fold shut by hand, "Clear search"; (3) "x", "xy", "x", "" typed: after each, the fold
+open with the same group open and "Forced (1)" pressed. RED AT f9894f8f9: 3 failed, each at its first return (the filter
+back at "All", the group shut). GREEN at this commit: the file 17 passed, 2 skipped (the walks).
+PLANTS, each red (1 failed of the three), each file restored with its sha256 shown equal: A1 Services' filter back in the
+panel's own state (71e5ba7dbc097635); A2 an Institutions category's collapse back in its own state (35be1d5821a155a0);
+A3 Trade's Export list held under a name that changes each render (096fab234305a3bd).
+WALKS (each end read through a file): `CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2
+passed, exit 0 (20:19:55 UTC); on `createAdvancedCensus.test.jsx`: 4 passed (4), exit 0 (20:29:17 UTC), the expectation
+unedited: NO REQUEST MOVED, free or paid, with a text or without.
+GATES by name (each through gate-tail to its own file): P's list (unit 1 and (e2)) plus every test that reads the three
+panels, the strip, the section or the wizard and draws Create (createHeadersOnPlates, createWorkflowRail,
+tradeDynamicsGoodsSource, goodsExcludeHolds, goodsToggle, generateWizard.smoke, wizard.smoke, anonPreGenLocked,
+deepCraftArrival, copyCorruption, errorCopyBaseline, presumptionClasses.walker, refusalNoticeCoverage.walker,
+lucideTotality, wizardOutputToolbar): 46 files green but one. RED AND NOT MINE: `proseNumerics`, its diff IDENTICAL line
+for line to its diff on f9894f8f9 run in a scratch worktree (rows of FaithSection, LivingWorldTab,
+DeityAssignmentPanel, AccountAutoReloadPanel; none of the files this commit touches). eslint clean on the six files.
+BROWSER CASES that read these panels: `e2e/create-search-held.spec.js` 4 of 4, `e2e/create-search-echo.spec.js` 2 of 2.
+FOR THE OWNER (a), his to strike: 1. Clearing the search now gives back what was open inside each of the three lists,
+and the filter that was pressed, however the list was shut meanwhile (old: a list the search had shut, or that was shut
+by hand while searching, came back with everything inside shut and its filter at "All"). 2. Accepted under the ruling:
+the same holds with no search at all: shut a list and open it again, and what was open inside it and its filter are as
+left (old: everything inside shut, the filter at "All").

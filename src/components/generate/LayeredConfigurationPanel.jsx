@@ -35,7 +35,7 @@
  * @enforced-by tests/ui/anonPreGenLocked.test.jsx
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { useStore } from '../../store/index.js';
 import ConfigurationPanel from '../ConfigurationPanel.jsx';
@@ -44,6 +44,7 @@ import ServicesTogglePanel, { useServicesMatchCount } from '../ServicesTogglePan
 import TradeDynamicsPanel, { useGoodsMatchCount } from '../TradeDynamicsPanel.jsx';
 import { StripSearch } from '../ControlsStrip.jsx';
 import CharacterPresetCard from './CharacterPresetCard.jsx';
+import { FoldState, heldSetter } from './foldState.js';
 import ResetConstraintsButton from './ResetConstraintsButton.jsx';
 import PlaceInRegionCard from './PlaceInRegionCard.jsx';
 import Disclosure from '../primitives/Disclosure.jsx';
@@ -72,7 +73,9 @@ const DEEP_SECTIONS = [
  * renders inside the disclosure, above the absorbed wizard Panel.
  * @param {{ id: string, label: string, hint: string, collapsedHint: string, Panel: React.ComponentType, first?: boolean }} props
  */
-function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange, query, count }) {
+function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange, query, count, held, setHeld }) {
+  // SITE-PAGE CREATE Q, cure (a): the fold holds its panel's insides, so they outlive the panel when the fold shuts.
+  const memory = useMemo(() => ({ values: held || {}, set: heldSetter(setHeld, id) }), [held, setHeld, id]);
   const onFirstOpen = () => {
     try {
       track(EVENTS.WIZARD_STEP_VIEWED, { step_id: id, mode: 'layered', direction: 'expand' });
@@ -87,7 +90,7 @@ function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange
         open={open} onOpenChange={onOpenChange} actions={query ? matchWords(count) : null}
       >
         <p className="sg-help-line">{hint}</p>
-        <Panel query={query} />
+        <FoldState.Provider value={memory}><Panel query={query} /></FoldState.Provider>
       </Disclosure>
     </div>
   );
@@ -111,6 +114,8 @@ function ConstraintFolds() {
   const [query, setQuery] = useState('');
   const [restOpen, setRestOpen] = useState({});
   const [queryOpen, setQueryOpen] = useState({});
+  // Each fold's panel's insides (cure (a)), by fold id; in memory only.
+  const [held, setHeld] = useState({});
   const counts = {
     institutions: useInstitutionsMatchCount(query),
     services: useServicesMatchCount(query),
@@ -134,6 +139,7 @@ function ConstraintFolds() {
           <DeepSection
             key={s.id} {...s}
             open={openOf(s.id)} onOpenChange={setOpenOf(s.id)} query={query} count={counts[s.id]}
+            held={held[s.id]} setHeld={setHeld}
           />
         ))}
       </div>

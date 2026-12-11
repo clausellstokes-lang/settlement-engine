@@ -403,3 +403,43 @@ describe('commit 4, points (10) and (12): a group the search opens is no one\'s 
     expect(state()).toBe(s0);
   });
 });
+
+// ---- SITE-PAGE CREATE Q, cure (a) (E-39 point 7 (a), E-42): THE RETURN HOLDS HOWEVER THE FOLD WAS SHUT ----
+// What a person had open or chosen inside a fold (its groups, its filter, Trade's two lists) is as they left it when the
+// text is emptied: whether the text shut the fold, a hand shut it while a text stood, or a text with no match in it only
+// passed through. For each of the three panels: a group opened, a row forced, the filter "Forced (1)" pressed.
+const pressedFilter = (c, id) => [...foldOf(c, id).querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent);
+const tradeLists = (c) => [...foldOf(c, 'trade').querySelectorAll('.cr-goods-head')].map((b) => b.textContent.endsWith('▲'));
+function insideOf(c, id) {
+  if (!isOpen(c, id)) return { open: false };
+  return { open: true, filter: pressedFilter(c, id), groups: id === 'trade' ? tradeLists(c) : openOnes(c, id) };
+}
+function chooseInside(c, id) {
+  click(headOf(c, id));
+  if (id === 'trade') click(foldOf(c, id).querySelector('.cr-goods-head'));
+  else click(groupsOf(c, id)[0].head);
+  click(foldOf(c, id).querySelector(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]'));
+  pressIn(c, id, 'Forced (1)');
+}
+describe('SITE-PAGE CREATE Q, cure (a): the return holds however the fold was shut', () => {
+  for (const id of FOLDS) {
+    test(`${LABEL[id]}: a text with no match, a hand's shut while a text stands, a text passed through: each returns the fold as left`, () => {
+      const c = drawSection();
+      chooseInside(c, id);
+      const left = insideOf(c, id);
+      expect(left.filter).toEqual(['Forced (1)']);
+      expect(id === 'trade' ? left.groups : left.groups.length).toEqual(id === 'trade' ? [true, false] : 1);
+      typeText('zzqx');                                   // no match in the fold: the text shuts it
+      expect(isOpen(c, id)).toBe(false);
+      clearText();
+      expect(insideOf(c, id)).toEqual(left);
+      typeText('guild');                                  // a match: open; then shut by hand while the text stands
+      expect(isOpen(c, id)).toBe(true);
+      click(headOf(c, id));
+      clearText();
+      expect(insideOf(c, id)).toEqual(left);
+      typeText('x'); typeText('xy'); typeText('x'); typeText('');   // a text with no match only passed through
+      expect(insideOf(c, id)).toEqual(left);
+    });
+  }
+});

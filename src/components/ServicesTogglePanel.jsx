@@ -12,6 +12,7 @@ import { classifyService } from '../generators/services/serviceClassifier.js';
 // so a toggle keyed by that menu never reached the generator.
 import { resolveServiceCatalogKey } from '../generators/services/institutionServices.js';
 import { serviceLabel } from '../domain/display/servicesDisplay.js';
+import { useFoldState } from './generate/foldState.js';
 
 // Card-click cycle: allow → force → exclude → allow
 // On the sheet (SITE-PAGE CREATE P, unit 3, as Trade's goods): a row over a hairline, drawn by the classes `cr-good*`
@@ -94,10 +95,11 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
   const servicesToggles = useStore(s => s.servicesToggles);
   const onServiceToggle = useStore(s => s.toggleService);
   const bulkSetServices = useStore(s => s.bulkSetServices);
-  const [expanded, setExpanded] = useState({});
+  // SITE-PAGE CREATE Q, cure (a): the open houses and the filter are held by the fold, so they outlive a shut fold.
+  const [expanded, setExpanded] = useFoldState('expanded', {});
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
-  const [filterMode, setFilterMode] = useState('all');
+  const [filterMode, setFilterMode] = useFoldState('filterMode', 'all');
   // SITE-PAGE CREATE O, commit 4: while a text stands every house drawn holds a match and stands open, unless a person's
   // hand (a press, Expand All, Collapse All) shut it while the text stands; those choices live here, apart from
   // `expanded`, and are forgotten when the text empties, so every house returns to how it stood before the text.

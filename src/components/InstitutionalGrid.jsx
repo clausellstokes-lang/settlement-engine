@@ -277,13 +277,14 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
 }
 
 function CategorySection({ category, institutions, tier, toggles, onToggle, isEnabled, _onCategoryToggle, forceCollapsed, _isManualTier, _tierInstitutionNames, hidden = false, searching = false, handOpen, onHand, openedBy = false }) {
-  const [collapsed, setCollapsed] = useState(true);
+  // SITE-PAGE CREATE Q, cure (a): a category's own state is held by the fold, by its name, so it outlives a shut fold.
+  const [collapsed, setCollapsed] = useFoldState(`collapsed:${category}`, true);
   // A header click AFTER "Collapse All" must still be able to open its own
   // section — otherwise every header is a dead control until "Expand All" is
   // pressed. `localOverride` records that the user has manually toggled this
   // section since the last Collapse All, which lets the local `collapsed` state
   // win over the global `forceCollapsed`. A fresh Collapse All clears it.
-  const [localOverride, setLocalOverride] = useState(false);
+  const [localOverride, setLocalOverride] = useFoldState(`override:${category}`, false);
   // Sync local state on the "Collapse All" / "Expand All" edges. Expand All
   // (true → false) clears individual manual collapses; a new Collapse All
   // (false → true) drops any per-section override so the bulk action wins. We
@@ -295,6 +296,8 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
     if (prevForce.current && !forceCollapsed) { setCollapsed(false); setLocalOverride(false); }
     else if (!prevForce.current && forceCollapsed) setLocalOverride(false);
     prevForce.current = forceCollapsed;
+    // the held setters (cure (a)) change with the fold's map; the effect is of the forceCollapsed edge alone, as before
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [forceCollapsed]);
   const handleHeaderToggle = () => { setLocalOverride(true); setCollapsed(c => !c); };
   // Once the user has toggled this section post-Collapse-All, their local
@@ -412,8 +415,9 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   const onBulkAllow = () => bulkSetInstitutions(catalogGetter, tier, 'reset');
   // The text is the section's one search (SITE-PAGE CREATE M, commit 2b), read in place of a box of the panel's own.
   const search = query;
-  const [filterMode, setFilterMode] = useState('all'); // all | forced | excluded
-  const [allCollapsed, setAllCollapsed] = useState(false);
+  // SITE-PAGE CREATE Q, cure (a): the filter and the bulk collapse are held by the fold, so they outlive a shut fold.
+  const [filterMode, setFilterMode] = useFoldState('filterMode', 'all'); // all | forced | excluded
+  const [allCollapsed, setAllCollapsed] = useFoldState('allCollapsed', false);
   // SITE-PAGE CREATE O, commit 4: a person's hand while a text stands (a press, Expand All, Collapse All on the
   // categories then shown), by category; forgotten when the text empties.
   const [handOpen, setHandOpen] = useState({});
@@ -529,6 +533,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
     </div>
   );
 }
+import { useFoldState } from './generate/foldState.js'; // SITE-PAGE CREATE Q, cure (a), at the foot so no line above moves (proseNumerics' exact identity)
 import { forcedHouseNotesOf } from './forcedHouseNotes.js'; // FORCED-A (2), at the foot so no line above moves (proseNumerics' exact identity): the configuration's notes on a required house
 
 // The grid's filter, its memo's body moved verbatim (SITE-PAGE CREATE L, commit 2a) so the one search of Create's
