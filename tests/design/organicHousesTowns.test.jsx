@@ -9,12 +9,15 @@
  *
  * THE TOOL (on purpose only; it writes the frozen records from the tree as it stands):
  *   LOOK_HOUSES_TOWNS=1 npx vitest run tests/design/organicHousesTowns.test.jsx
- * Each record is TRIMMED as the ledger's are: its top-level fields tried in order of size, a field dropped only when the
- * live Institutions tab AND the roll, rendered from the record without it, print exactly what they print from the whole
- * record (every character and reader attribute, in order). The tool refuses to write a record whose renders differ.
+ * Each record is TRIMMED as the ledger's are: its top-level fields tried in order of size, a field dropped only when EVERY
+ * TAB THE FAMILY MINTS FROM THESE TOWNS, the live tab and its twin each, rendered from the record without it, prints
+ * exactly what it prints from the whole record (every character and reader attribute, in order): today Institutions (the
+ * live tab, the roll) and Services (the live tab, the bill; LOOK HOUSES 4, unit 2 (a), E-29 point 3). The tool refuses to
+ * write a record whose renders differ.
  *
- * THE GUARD (every run): each record exists, names its town, seed and state, stays under its size bound, the live tab and
- * the roll rendered from it still print a page, and each sample page prints what the roll prints from the same record.
+ * THE GUARD (every run): each record exists, names its town, seed and state, stays under its size bound, each tab and its
+ * twin rendered from it still print a page, each twin prints from the frozen state what it prints from a fresh birth of
+ * the same seed in the same state, and each sample page prints what the roll prints from the same record.
  */
 import React from 'react';
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -34,6 +37,8 @@ import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galle
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import InstitutionsRoll from '../../src/components/organic/proving/InstitutionsRoll.jsx';
+import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
+import ServicesBill from '../../src/components/organic/proving/ServicesBill.jsx';
 
 const RECORD = process.env.LOOK_HOUSES_TOWNS === '1';
 const DIR = resolve(process.cwd(), 'src', 'components', 'organic', 'samples', 'towns');
@@ -65,18 +70,30 @@ function printedOf(container) {
 }
 const joinedOf = (container) => `${[...container.querySelectorAll('*')].flatMap((el) => READER_ATTRS.map((a) => el.getAttribute(a)).filter(Boolean)).join('\u0001')}\u0002${container.textContent}`;
 
-/** What the live tab and the roll print from one record (the tab has no fold; the roll none either). */
+/**
+ * THE TABS THE FAMILY MINTS FROM THESE TOWNS, each live tab and its twin, mounted as the host mounts them (OutputContainer:
+ * Services is handed the record's stored rows): [name, element of a record and the state's props]. A category of Services
+ * opens on first paint on both sides, so what they print at rest is every row.
+ */
+const MINTED = Object.freeze([
+  ['the live Institutions tab', (rec, props) => <InstitutionsTab settlement={rec} {...props} />],
+  ['the Institutions roll', (rec, props) => <InstitutionsRoll settlement={rec} {...props} />],
+  ['the live Services tab', (rec, props) => <ServicesTab services={rec.availableServices} settlement={rec} narrativeNote={null} {...props} />],
+  ['the Services bill', (rec, props) => <ServicesBill services={rec.availableServices} settlement={rec} narrativeNote={null} {...props} />],
+]);
+/** What every minted tab and twin print from one record. */
 async function signatureOf(rec, state) {
   const { props, voices } = HOUSES_STATES[state];
   const sig = [];
-  for (const El of [InstitutionsTab, InstitutionsRoll]) {
+  for (const [, make] of MINTED) {
     let view;
-    await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}><El settlement={rec} {...props} /></VoicesAudience>); });
+    await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}>{make(rec, props)}</VoicesAudience>); });
     sig.push(printedOf(view.container));
     cleanup();
   }
   return sig;
 }
+const bornOf = (t) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: t.settType }), null, { seed: t.seed, customContent: {} });
 
 async function trimmedOf(whole, state) {
   const want = JSON.stringify(await signatureOf(whole, state));
@@ -95,9 +112,9 @@ if (RECORD) {
     test('each town, each state, trimmed and proven', async () => {
       shim(); await loadGenerationLawPayloads(); await loadVoices();
       for (const t of TOWNS) {
-        const whole = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: t.settType }), null, { seed: t.seed, customContent: {} });
+        const whole = bornOf(t);
         const out = {
-          _doc: 'FROZEN: the record the houses sample pages render the proving Institutions roll from, trimmed to the fields the live Institutions tab and the roll read (tests/design/organicHousesTowns.test.jsx). Not a golden of the generator.',
+          _doc: 'FROZEN: the record the houses sample pages render the proving Institutions roll and the proving Services bill from, trimmed to the fields the live tabs and their twins read (tests/design/organicHousesTowns.test.jsx). Not a golden of the generator.',
           id: t.id, seed: t.seed, settType: t.settType, states: {},
         };
         for (const state of Object.keys(HOUSES_STATES)) out.states[state] = await trimmedOf(JSON.parse(JSON.stringify(HOUSES_STATES[state].project(whole))), state);
@@ -108,18 +125,26 @@ if (RECORD) {
 }
 
 describe('the houses sample pages\' towns: frozen records the roll renders from', () => {
-  const sizes = {};
+  const sizes = {}; const drift = [];
   beforeAll(async () => {
     shim(); await loadGenerationLawPayloads(); await loadVoices();
     for (const t of TOWNS) {
       if (!existsSync(fileOf(t.id))) continue;
       const f = JSON.parse(readFileSync(fileOf(t.id), 'utf8'));
+      const whole = bornOf(t);
       for (const state of Object.keys(HOUSES_STATES)) {
-        const [live, roll] = await signatureOf(f.states[state], state);
-        sizes[`${t.id} / ${state}`] = [live.length, roll.length];
+        const frozen = await signatureOf(f.states[state], state);
+        sizes[`${t.id} / ${state}`] = frozen.map((x) => x.length);
+        // each tab and twin prints from the frozen state what it prints from a fresh birth of the same seed and state
+        const fresh = await signatureOf(JSON.parse(JSON.stringify(HOUSES_STATES[state].project(whole))), state);
+        MINTED.forEach(([name], i) => { if (frozen[i] !== fresh[i]) drift.push(`${t.id} / ${state}: ${name}`); });
       }
     }
   }, 600000);
+  test('each tab and twin prints from each frozen state what it prints from a fresh birth of the same seed', () => {
+    expect(Object.keys(sizes)).toHaveLength(TOWNS.length * Object.keys(HOUSES_STATES).length);
+    expect(drift).toEqual([]);
+  });
   for (const t of TOWNS) {
     test(`the ${t.id} record exists, names its town and states, stays under its size bound, and still prints a page`, () => {
       const file = fileOf(t.id);
@@ -130,9 +155,11 @@ describe('the houses sample pages\' towns: frozen records the roll renders from'
       expect(Object.keys(f.states)).toEqual(Object.keys(HOUSES_STATES));
       for (const state of Object.keys(HOUSES_STATES)) {
         expect(f.states[state].institutions?.length, `${t.id} / ${state}: the houses are kept`).toBeGreaterThan(0);
-        const [live, roll] = sizes[`${t.id} / ${state}`];
+        const [live, roll, liveServices, bill] = sizes[`${t.id} / ${state}`];
         expect(live, `${t.id} / ${state}: the live tab prints a page`).toBeGreaterThan(t.id === 'city' ? 10000 : 800);
         expect(roll, `${t.id} / ${state}: the roll prints a page`).toBeGreaterThan(t.id === 'city' ? 10000 : 800);
+        expect(liveServices, `${t.id} / ${state}: the live Services tab prints a page`).toBeGreaterThan(t.id === 'city' ? 8000 : 400);
+        expect(bill, `${t.id} / ${state}: the bill prints a page`).toBeGreaterThan(t.id === 'city' ? 8000 : 400);
       }
     });
   }

@@ -146,6 +146,24 @@ line's names) and by unit A's own arm ("a run's own text"); the twin's file rest
 GATES BY NAME (21:47 to 21:58 UTC): Institutions' guard whole, 23 of 23 (432 s); eslint on it clean; `signing-red-set.mjs`
 EQUAL (202, 202) before the commit and after it.
 
+PUSHED: 0904700355 (21:59 UTC).
+
+## UNIT 2 (a), THE HOUSES' FROZEN TOWNS HOLD SERVICES (E-29 point 3; E-33 point 3)
+THE MEASURE FIRST (a scratch worktree at 0904700355): each tab and twin rendered from each frozen state beside a fresh
+birth of the same seed in the same state, both towns, both states. Institutions (live and roll) EQUAL in all four; Services
+EQUAL on the city in both states and on the thorp's owner state; THE THORP'S PLAYERS' STATE DIFFERED (563 characters from
+the frozen record against 509 from the fresh birth): its trim, held against Institutions alone, had dropped `tier`, which
+Institutions does not read and Services does, so Services printed "Not available for a town:" there. A trim's artifact.
+THE TOOL (`tests/design/organicHousesTowns.test.jsx`): a field is dropped only when every tab the family mints from the
+towns, the live tab and its twin each (today the live Institutions tab, the roll, the live Services tab, the bill), prints
+the same without it. AN EVERY-RUN PROOF ADDED: each tab and twin prints from each frozen state what it prints from a fresh
+birth of the same seed and state. RED at the towns as they stood (thorp / players: the live Services tab, the bill).
+THE TOWNS TAKEN AGAIN (`LOOK_HOUSES_TOWNS=1 npx vitest run tests/design/organicHousesTowns.test.jsx`, 80 s): the thorp's
+players' state gains `tier`, no other field of any state added, dropped or changed; city 341,626 to 341,647 B (the record's
+note), thorp 11,161 to 11,197 B, each under the tool's bound AS WRITTEN (400,000 B). GREEN after: the tool's guard 6 of 6
+with organicSamples, 11 of 11 in all: NO MINTED PAGE MOVED A BYTE (the samples' drift guard). eslint clean; the signing tool
+EQUAL (202, 202).
+
 ## FOR THE OWNER (LOOK HOUSES 4; each the chair's to rule and his to strike, old beside new; nothing live changes)
 - Services' twin, each category: today a box with a coloured edge and a header button ending in "▲"/"▼"; on the twin a
   fold of the look whose marker the sheet draws (no glyph printed).
