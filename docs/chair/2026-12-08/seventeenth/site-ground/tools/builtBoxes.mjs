@@ -8,10 +8,13 @@
 //   footer  the top of the site's footer (the last <footer> outside <main>);  doc  the document's height.
 // Then base beside tip: the count of boxes that moved under <main> (and the first three named), fixed, shell; the
 // footer and the document equal or not; the paper's box equal, or its foot old -> new. A row is FILLS when the paper's
-// box is equal to the pixel, SHORT when only its foot rose. No page is changed; nothing is clicked.
+// box is equal to the pixel, SHORT when only its foot moved, up or down, on a row where the tip stands short (2c's
+// centring leaves room under the sheet: the room under it less its root's foot padding > 0.5 px, paperPairs.mjs's
+// `slack`; SITE-GROUND 14: a short page's seen-edge pair may take its foot down, Sign in's +10). A foot that moves on
+// a row that is not short is OTHER. No page is changed; nothing is clicked.
 //
 // node builtBoxes.mjs --base <url> --tip <url> --routes /terms,/signin [--views 1440x900,800x900,1440x1400,390x844]
-//   [--json <file>]   Exit 0 when nothing but a short page's paper foot moved; 1 when anything else did.
+//   [--json <file>]   Exit 0 when nothing but a short row's paper foot moved; 1 when anything else did.
 import { writeFileSync } from 'node:fs';
 import { chromium, openPage, args } from './lib/open.mjs';
 
@@ -38,7 +41,9 @@ function read() {
     : 'none';
   const footers = [...document.querySelectorAll('footer')].filter((f) => !main.contains(f));
   const ft = footers.length ? r1(footers[footers.length - 1].getBoundingClientRect().top + sy) : null;
-  return { under, fixed, shell, main: box(main), paper, footer: ft, doc: document.documentElement.scrollHeight, washed: !!document.querySelector('.page-wash') };
+  const sg = main.querySelector(':scope > .sg'); const sheet = sg && sg.querySelector(':scope > .sg-sheet');
+  const slack = sg && sheet ? sg.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(sg).paddingBottom) || 0) - sheet.getBoundingClientRect().bottom : 0;
+  return { under, fixed, shell, main: box(main), paper, footer: ft, doc: document.documentElement.scrollHeight, washed: !!document.querySelector('.page-wash'), short: slack > 0.5 };
 }
 
 const browser = await chromium.launch();
@@ -58,7 +63,7 @@ for (const view of a.views.split(',')) {
     const diff = (x, y) => Object.keys({ ...x, ...y }).filter((k) => x[k] !== y[k]);
     const moved = diff(B.under, T.under); const fixedMoved = diff(B.fixed, T.fixed); const shellMoved = diff(B.shell, T.shell);
     const [bl, bt, bw, bb] = B.paper.split(','); const [tl, tt, tw, tb] = T.paper.split(',');
-    const paperKind = B.paper === T.paper ? 'FILLS' : (bl === tl && bt === tt && bw === tw && +tb < +bb ? `SHORT ${bb} -> ${tb} (${Math.round(bb - tb)} px)` : `OTHER ${B.paper} -> ${T.paper}`);
+    const paperKind = B.paper === T.paper ? 'FILLS' : (T.short && bl === tl && bt === tt && bw === tw ? `SHORT ${bb} -> ${tb} (${Math.abs(Math.round(bb - tb))} px ${+tb < +bb ? 'up' : 'down'})` : `OTHER ${B.paper} -> ${T.paper}`);
     const row = { view, route, washed: `${B.washed}/${T.washed}`, under: Object.keys(T.under).length, moved: moved.length,
       movedFirst: moved.slice(0, 3).map((k) => `${k} ${B.under[k]} -> ${T.under[k]}`), fixed: fixedMoved.length, shell: shellMoved,
       main: B.main === T.main ? 'equal' : `${B.main} -> ${T.main}`, footer: B.footer === T.footer ? `equal ${T.footer}` : `${B.footer} -> ${T.footer}`,

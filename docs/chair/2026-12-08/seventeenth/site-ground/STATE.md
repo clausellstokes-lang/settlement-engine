@@ -2047,3 +2047,117 @@ RESUME PLAN (a successor can start from this alone):
 E2E: `PLAYWRIGHT_BROWSERS_PATH=<dir of links: chromium_headless_shell-1223 -> /opt/pw-browsers/chromium_headless_shell-1243,
 chromium-1223 -> chromium-1243, ffmpeg-1011> E2E_BASE_URL=<served build> sh scripts/gate-tail.sh npx playwright test
 e2e/pinned-footer.spec.js --project=chromium -g "paper as seen stands even" --trace off --reporter=line`.
+
+## SITE-GROUND 14
+
+`git rev-parse HEAD` at the seat's start: e324574a814090024176d216a1df78e481b96b61 (the lane's remote tip, as the start
+file expects; the container clean). The lane's one writer from 2026-12-11 13:03 UTC.
+
+THE TREES (scratch, outside the repository, never committed): `mb` = this tip with the sign-in lane at its tip of today,
+14ce9f7cb (not cb286882e: the sign-in lane moved on; Sign in, Register and Reset are its pop-up there, New password and
+Verify and Confirmed stay pages), merged `--no-commit` (the two shared conflicts taken both sides, WASH_NAMES the union,
+generator `--check` OK, 7 outlines) plus SITE-GROUND 12's scratch trailing room (47 px on the sign-in family, 16 px on
+First hundred). Built `npx vite build --mode e2e`, served: 4194 = `mb` (the cure, "built"); 4192 = `mb` with 2d's
+pairs block taken out (2c, no cure); 4191 = e40a830ae alone (before 2c); `mbr` = `mb` less the cure's hunk ffe61c76e (the
+base of mainChildren).
+
+### U1: NEW PASSWORD AT 1440 x 900: STOP (nothing built)
+
+MEASURED FIRST (`paperPairs.mjs --routes /set-new-password,/reset-password,/verify-email,/signin --heights 900,1080` on
+4194; at rest, as seen over the column):
+| page, window | stands | painting above / below | paper above first line / under last | lines vs the room's middle |
+| --- | --- | --- | --- | --- |
+| New password 1440x900 | band (slack 0) | 161.7 / 124.6 | 67.1 / 129.4 | 12.6 px above |
+| Reset 1440x900 | band | 107.7 / 88.5 | 67.1 / 164.5 | 39.1 px above |
+| New password 1440x1080 | short | 263.7 / 263.1 | 67.2 / 68.8 | 0.5 |
+| Reset 1440x1080 | short | 236.7 / 236.4 | 67.2 / 67.5 | 0 |
+| Verify 1440x900 and 1080 | short | 240.7 / 239.2; 330.7 / 329.2 | 67.2 / 68.8 | 0 |
+The whole paper stands inside the window at 900 on both band pages: the guarantee applies there.
+WHY IT CANNOT BE HELD WITH THE LINES WHERE THE CENTRING PUTS THEM: moving the paper's head or foot trades one for one
+between the painting and the paper on that side, so (painting above less below) + (paper above less under) = twice
+the lines' offset from the room's middle, wherever the paper stands. New password: 37.1 + (-62.3) = -25.2 = 2 x -12.6.
+Both equalities at once need the lines in the room's middle; by the paper alone the best is a miss of 12.6 px on each
+(New password) and 39.1 (Reset), over the lane's 10 px. The only cure is to centre the lines in the band too (every word
+and control down 12.6 / 39.1 px, the room under the last line given up so the page does not scroll): a word moves,
+the start file's STOP. Sent to the chair 13:08 UTC; its ruling asked: may the band's words move, or does the band go
+under NOT GUARANTEED. No mechanism is designed (CSS cannot read the flow's height there; a long page must not move).
+U1's pictures: none (nothing built).
+
+### U2: THE PHONE (390 x 844): TABLE (nothing built)
+
+MEASURED (scratch `u2/phone.mjs` on paperPairs' own `measure`, 4194; the window's edges: the header's foot and the top of
+the bottom bar pinned at 799):
+| page | document | whole paper in the window | painting above / below | paper above first line / under last | lines vs the window's middle |
+| --- | --- | --- | --- | --- | --- |
+| Register | 1157 | yes | 67 / none | 68 / 110.6 | 14.4 above |
+| Reset | 1125 | yes | 67 / none | 68 / 161.5 | 51.6 above |
+| New password | 1125 | yes | 67 / none | 68 / 243.5 | 92.6 above |
+| Verify, Confirmed | 1125 | yes | 67 / none | 68 / 352.5 | 147 above |
+| Sign in, First hundred | 1370, 1369 | no (seen foot 983, 1020) | | | long |
+| the six reading pages | 2614 to 14848 | no | | | long |
+WHY NO PAGE CAN HOLD IT: (1) every page scrolls at 390 x 844 (the footer is in the flow under main; the least document
+is 1125), so by ruling (b)'s words every phone page is long there and today's; (2) on a phone the painting is set across
+the page's head only (219 px at 390, part 4), so there is no painting below any paper; (3) the paper's foot is not seen:
+the paper is 251,245,230 and the ground under it 249 to 250, 243 to 244, 229 to 230 (1 to 2 levels of 255), so moving
+the foot (2b let down to the phone) changes nothing a person sees; (4) what a person does see is the lines high in the
+window, which only centring the words cures. Sent to the chair 13:09 UTC.
+
+### U3: RULING (a)'S OWED SEARCH (RUN)
+
+THE SEARCH: `grep -rlE "data-wash|data-sheet|data-view|page-wash" tests e2e scripts` (8 files) and every file under
+tests/, e2e/, scripts/ that reads `src/App.jsx` (48 more under tests/, 3 e2e specs, 7 scripts and baselines).
+RUN BY NAME on this tip (e324574a8), `sh scripts/gate-tail.sh npx vitest run <the 56 files>`: 53 files green, 3 red with
+5 cases, and the same 3 red with the same 5 cases and the same rows at c791143dc (BEFORE `data-view`): so none is the
+wrapper's:
+- `tests/components/phoneChromeFloor.census.test.js` (ROUTE_BASELINE rows: /create floored 624 -> 625, /about/guide
+  files 12 -> 8 and others: the page lanes' and the shell's, not the wrapper's);
+- `tests/lint/proseCorpusBytes.test.js` (two cases: the dossier's generated prose grew; not this lane's);
+- `tests/docs/architectureFreshness.test.js` (two cases: the migration count and head in the docs).
+The 56: the 8 attribute readers (`tests/components/washWrapper.test.jsx`, `viewPageGround.test.jsx`,
+`tests/config/viewGrounds.test.js`, `viewPages.test.js`, `tests/design/siteGrammarSheet.test.js`,
+`tests/build/washOutlines.test.js`, `e2e/pinned-footer.spec.js` (below), `scripts/generate-wash-outlines.mjs` (its
+`--check`: OK)) and the App.jsx readers (list: `scratch u3-files.txt`, every file under tests/ whose text names App.jsx).
+CENSUSES: `npm run validate:hazard-registry` exit 0; `npm run check:observed-shape-readers` exit 1 here AND at the base
+(it asks for a commit this clone does not hold: "Not a valid object name f7a10dcd..."): not run in this environment.
+THE E2E READERS (`e2e/pinned-footer.spec.js -g "washed page"`, on 4194): 3 passed, 2 RED; the two red since 2c:
+| case | 4191 e40a830 (before 2c) | 2c alone (c791143dc) | 4194 |
+| --- | --- | --- | --- |
+| :847 "the paper ends with its content: a short page keeps a long page's room" | green | red | red |
+| :863 "a second child of main stands on the paper as today before the wrapper" | green | red | red |
+:847 reds on its presence control (main past the last thing 34, needs > 100: 2c centres the short page by design).
+:863 reds on "on the LONG page the child before the wrapper stands on the paper": 2c sets the paper's head on the
+sheet's head, so a child of main before `.sg` stands above the paper even on a long page (no page has one today). A
+SURPRISE sent to the chair 13:14 UTC; neither test touched; the chair rules.
+THE TWO LINES FOR THE JOINER (src/App.jsx, the painted wrapper), unchanged:
+  `// \`page-wash\`, its outline's name, its sheet's width, its view (its seen edge's pair's key); others: no attribute.`
+  `].filter(Boolean).join(' ')} data-wash={pageBg.washName} data-sheet={pageBg.width} data-view={pageBg.washName && view}`
+
+### U4: UNIT 3'S REST
+
+THE BOX PROOF TAUGHT (`tools/builtBoxes.mjs`): a row is SHORT when only the paper's foot moved, UP OR DOWN, and the tip
+stands short there (2c leaves room under the sheet: paperPairs' slack > 0.5); a foot that moves on a row that is not
+short is OTHER.
+THE ARM: RED at its base (the tool as committed, 4192 beside 4194, 13 pages at 1440x1400): exit 1, "/signin
+paper=OTHER 179,214,1082,1208.2 -> 179,214,1082,1219.2" (its pair +10 takes its foot 11 px down). GREEN at the tip (the
+taught tool, 13 pages x 1440x900, 800x900, 1440x1400, 390x844 = 52 rows): exit 0, "52 rows; 0 with anything moved but a
+short page's paper foot"; 0 boxes under main moved on every row; main, footer and document equal on every row; the paper
+equal (FILLS) on every long row; moved, only the paper's foot of a short row: Verify and Confirmed 43 up (1440x900,
+800x900, 1440x1400), First hundred 25 up, Register 16 up, Reset 39 up, New password 54 up, Sign in 11 down (1440x1400).
+THE PLANT: `T.short = false` put in the tool: exit 1, Sign in and Verify OTHER, /terms FILLS. Taken out: sha256
+ec0e6dd91ffee9522bcf473779d1ef52028dc93da7c65029332e72e0175eb4ac before and after.
+mainChildren (`tools/mainChildren.mjs --tip mb --base-dist mbr --tip-dist 4194's dist`): the 13 washed pages at 1440 and
+390 (26 rows), `NAMED 0`, exit 0.
+THE SCROLL COST ON /terms, ten runs a side (`scrollCost.mjs --base 4194 --route /terms --width 1440 --runs 10 --frames
+--ref 4191/terms --ref-kind base`, one sitting, turn about; 13:27 to 13:31 UTC): (i) raster a frame, worst run 19.944 ms
+against the base's 19.884: PASS; (ii) the rest of a pass, worst run 4 of 324 (0.0064) against the base's 3 of 324
+(0.0096 on its worst): PASS; (iii) the start of a pass, middle run 0.33 a pass against 0.33: PASS.
+PRINT (`printMeasure.mjs`, 13 pages at 1440 and 390, 4192 beside 4194): 26 of 26 equal (box, ground pixels, PDF bytes
+and pages).
+PAINT ORDER (`paintOrder.mjs`, 4194, 13 pages at 1440 and 390): 26 exit 0; 23 rows 0 cells differ; 3 rows (First hundred
+390, Roadmap 1440, Sign in 390) 35 cells, all against the "Scroll to bottom" button, which is painted on the washed page
+and not on the page with the wash taken off (the page's length differs); /roadmap 1440 reads the same 35 on 4191
+(e40a830, before 2c): not this lane's 2c or 2d. Named, not cured (the button is not this lane's).
+paperCentre (`paperCentre.mjs`, 4194, 13 pages at 1440x900 and 1440x1400): 26 rows, exit 0 (its own nominal reading;
+the guarantee is paperPairs', above). Its across-the-page OFF figures (the column against the paper's shape, 3.7 to 8.1
+px on the sign-in family) are as SITE-GROUND 11 recorded them; not this sitting's.
+GATES of U4: the tool alone changed (a docs tool); no product file, no test.
