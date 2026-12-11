@@ -1,4 +1,4 @@
-# LOOK LEDGER 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 24470d8295671704212c19632f04c7b5879b5f7d; seated 20:46 UTC 2026-12-11; this section written from 21:25 UTC; K1 pushed, K2 next)
+# LOOK LEDGER 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 24470d8295671704212c19632f04c7b5879b5f7d; seated 20:46 UTC 2026-12-11; this section written from 21:25 UTC; K1 pushed; K2's verb pushed, its tabs next)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-3.txt` on the record ("written 20:25 UTC on
 2026-12-11", checked); COMMON-EIGHTEENTH read whole; E-34, E-38 point 3, E-39 point 4, E-40 point 4, E-48 points 6 and 7,
 E-49 point 1, E-51, E-52 point 2 read; the record read again at 21:24 UTC (E-54 to E-56: nothing that changes K1).
@@ -72,6 +72,64 @@ the pill: on each of the 37, putting back the old pill's markup (31 pills on 25 
 page byte for byte (37 of 37). AND AT REST NOTHING MOVED TO THE EYE: each of the 37, old and new, taken whole in the
 browser at 1440 and at 390: 74 of 74 pictures identical to the pixel (62 pills in them). Typeset, a hover still shows the
 words (312 by 41 px on look-f2-economics-city, old and new).
+
+## UNIT K2, THE MEASURE (CONFIRMED, 21:05 to 21:40 UTC; read in the code at 24470d829, the key lines read by me; nothing built before it)
+THE LIVE STRIPS AND THE KIT'S TABS, side by side (OC is `src/components/OutputContainer.jsx`):
+| | Live group strip (`DossierGroupTabStrip.jsx`) | Live sub-tabs (`DossierTabStrip.jsx` desk, `MobileTabStrip.jsx` phone) | Kit `IndexTabs` today | Kit `IndexTabs` handed a selection (K2) |
+|---|---|---|---|---|
+| element, role | the house `Button`: `<button role="tab">` in `<div role="tablist">` (`:15-17`, `:50-56`) | `<button role="tab">` in `<div role="tablist">` (desk `:22-25`, `:73-88`; phone `:140-170`) | `<a role="tab" href="#id">` in two unnamed tablists inside `<nav aria-label="Dossier sections">` | the house `Button` as `role="tab"` in each tablist, the same drawing |
+| names | list "Dossier sections" (`:17`); a tab its label | list "Dossier tabs" (`:25`; OC:929); a tab its label (desk also a 14 px icon) | the nav only | groups' list "Dossier sections", sub-tabs' list "Dossier tabs"; a tab its label; no icon (the kit's rule) |
+| ids, relations | `sf-group-{id}` (`:52`); no aria-controls | `sf-tab-{id}`, `aria-controls="sf-panel-{id}"` (`:77`, `:83`); the one panel `sf-panel-{selected}` labelled by its tab (OC:1018-1020) | none | the same ids and `aria-controls` (prefix handed, `sf` by default) |
+| selected | `aria-selected`, roving `tabIndex` 0 / -1 (`:54-55`) | the same (`:79`, `:86`) | `aria-selected` only | the same as live |
+| a press | `handleGroupClick(id)` (`:56`; OC:610-619 lands the group's first tab, analytics) | `setActiveTab(id)` (`:76`; OC:310-313 also clears the search) | follows the address | calls the handler it is handed (`onGroup(id)`, `onTab(id)`); what follows is the caller's |
+| keys | on the list: Right/Down next, Left/Up previous, both wrapping; Home, End; preventDefault; selection follows the key; focus moves to the new tab on the next frame (`:18-35`) | the same (desk `:30-47`, phone `:84-101`) | none | the same as live |
+| disabled, busy | none | none | none | none |
+| LAUNCH TONE | not on groups | `tone: 'launch'` (War, Faith, Rumors while each is a teaser; `useLaunchTones.js:24-47`, OC:463-464): DRAWING ONLY (ground, ink, gold rule when lit, a shimmering label); no aria, no lock, no other handler | `is-launch` class (ground, ink) | the same class; the drawing stays the kit's (no shimmer: a difference of drawing, named) |
+| CRISIS TONE | not on groups | `tone: 'crisis'`: DRAWING ONLY (dark ground, red ink, bold idle and lit); the tab exists only while the town holds a stress entry and never on a visitor's face (OC:533); second in Summary by its declared order; never selected by force; no word, no live region, no icon of its own | `is-crisis` class (dark ground, red, 800) | the same class; `tone` accepted beside `crisis` and `launch` |
+| overflow | none | desk: two buttons "Scroll tabs left/right" (focus stops; 120 px); phone: edge shades (hidden from readers) and the selected tab scrolled into view on a change (`:77-82`) | the row scrolls | the selected tab scrolled into view on a change. NOT DRAWN: the desk's two scroll buttons (the frame's drawing to decide; every tab is still reached by the keys) |
+THE LIVE VERBS (the bar, the "Actions" panel, the narrative choice) AND WHAT THE KIT'S VERB NEEDS:
+| Live | Element, name | States and how said | Hint, cost | What the kit's `Verb` needs |
+|---|---|---|---|---|
+| a rail row (`ActionRail.jsx:103-180`; its items `NextActionRail.jsx:160-294`) | `<button>`, `aria-label` = its label (`:118`) | native `disabled` (`:117`); the first `primary` drawn with a gold ground, the same size and weight (`:62-65`); no busy, no pressed | a hint line under every row, its description `{id}-hint` (`:112`, `:119`, `:165-176`); cost in the hint ("{N} credits · ...", Polish and Regenerate) | handed an action: a button; `hint` its description under `{id}-hint` (the live spelling), shown under the main verb and on hover and focus for the rest (E-52 point 2 (e)); `cost` said beside it, described too; `main`, the heaviest drawing |
+| "Show N more" (`:77-92`) | `<button aria-expanded>` | open or shut | none | `expanded` (and `controls`): what opens a set (E-52 point 2 (i): the phone's one "Actions" control) |
+| waiting for launch: THE TEASER (`LaunchGatedExport.jsx`) | still a button, `aria-haspopup="dialog"`, the pill "Available at launch" as a tooltip it is described by | a press opens the launch dialog | | `note` "Available at launch" said in words beside it, small, in the launch hue, no box (E-52 point 2 (c)); `haspopup`; the press is the handler handed |
+| waiting for launch: THE LOCK (`lockForLaunch`, `NextActionRail.jsx:130-143`) | native `disabled`, the pill inside its described hint | | | `disabled`, with the same `note` |
+| the bar's verbs (`WizardOutputToolbar.jsx:90-196`) | the house `Button`; "Forge again" `aria-label`; "⋯" `aria-haspopup="menu"` `aria-expanded` | busy: disabled and the label swapped ("Forging...") | `title` on each | `busy` (inert; the words the caller's); `haspopup`, `expanded`; no title (the hint is the description) |
+| THE NARRATIVE CHOICE (`DossierNarrativeButtons.jsx:96-106`) | ONE `Button` whose label flips "View Narrative" / "View Raw Simulation"; no `aria-pressed`, no radio, no tabs | disabled while regenerating | `title` | AS RULED (E-51 point 3 (d)(i)) a selection of two: two verbs handed actions, each `pressed` or not (`aria-pressed`, as the twin's filter words already are), the group and its name the bar's |
+THE KIT'S TWO DEVICES TODAY: `Verb` = `<a class="lk-verb" href>` with a text span; `IndexTabs` as in the table. DRAWN ONLY BY `samples/look/LookOverview.jsx` (13 verbs, 1 tabs; through `LookPrimitives.jsx:77`); no twin draws either. READ BY `tests/ui/organicDevices.test.jsx:157-166` (the tabs' classes) and `:191-195` (the verb's exact markup). THE FORM CARRIES ALL OF IT: handed an address, each draws today's anchors to the byte; handed an action or a selection, buttons with the same drawing (the house `Button`, its box unset, as in K1). NO STOP.
+
+## UNIT K2, COMMIT 1: THE VERB (CONFIRMED, 4875516845fa73ecee843e856b6714378ce97c8d; minting 44380fe48d after it)
+Changes `Devices.jsx :: Verb` and its rules in `organicDevices.css`, adds `tests/ui/organicVerb.test.jsx`; nothing else.
+HANDED AN ADDRESS: today's anchor, byte for byte. HANDED AN ACTION (`onAction`): the house's `Button`, its box unset
+(`AS_DRAWN`), classes `lk-verb lk-verb--act` and the drawing's own; the sheet undoes every mark a button draws of its own
+(margin, padding, border, ground, font, appearance; its box measured as an anchor's, `content-box`) and, on a page, puts
+on the page's own link underline that an anchor verb wears today (`.lk-page a` outranks `.lk-verb`: TODAY EVERY ANCHOR
+VERB ON A PAGE DRAWS TWO UNDERLINES, the page's hairline and its words' own; the button draws the same two). It carries
+`disabled`, `busy` (inert; no spinner: the house Button's spinner is an icon, which the kit does not draw), `main`
+(t4, 800, the page's ink), `hint` (`{id}-hint`, its description; under the main verb in the flow; on hover or focus a
+small panel under the rest), `cost` and `note` (beside it, each described; the note small, in the launch edge's hue
+`--lk-launch-edge`, no box), `pressed`, `expanded` with `controls`, `haspopup`. Its name is its words alone.
+| Arm (`tests/ui/organicVerb.test.jsx`) | At the base (K1's tip) | At 4875516845 | Its plant (scratch; restored, sha256 Devices.jsx 24d9e68c47866da1, organicDevices.css b3ca61180b801495 equal after) |
+|---|---|---|---|
+| (1) an address draws today's anchor to the byte | green (the guarantee held) | green | a role added to the anchor: RED |
+| (2) an action: a button the keyboard reaches; a press calls it once | RED | green | the press not heard: RED |
+| (3) the same drawing: the button's marks undone, before the launch drawing | RED | green | its padding not undone: RED |
+| (4) disabled and busy are inert | RED | green | disabled ignored: RED |
+| (5) the hint its description under `{id}-hint`; shown under the main verb, on hover and focus for the rest | RED | green | the hint undescribed: RED (and (6)) |
+| (6) a cost and a state in words, each described; the note small, in the launch hue, no box | RED | green | the note in a box: RED |
+| (7) the main verb heavier | RED | green | main not drawn: RED |
+| (8) pressed; expanded and controls; haspopup | RED | green | pressed not said: RED |
+THE SAME DRAWING, AS A MEASURE IN A BROWSER (a scratch page: the look page's styles with the current sheet, the app's
+`a11y.css` beside them; the anchor form above the button form): the plain verb IDENTICAL TO THE PIXEL at rest and under
+the pointer, at 1440 and 390 (86 by 44 and 83 by 44 px, each form); the launch verb the same box (102 by 46, 99 by 46)
+and every computed style equal but the press's transition, its pictures differing by at most 1 of 255 in a channel,
+scattered through the purple ground's gradient (508 channel values of 18,768). THE MINTING: 37 pages moved, by their
+inlined sheet alone (the old sheet put back gives each old page byte for byte); 74 of 74 pictures identical to the
+pixel. A CORRECTION OF A WORD OF THE START FILE, for the chair: "No sample page moves a byte" holds of every page's
+markup, not of its bytes, since every look page inlines the kit's sheet whole; each device commit is followed by a
+minting commit, as K1's was. Beside it: `organicSamples` 6 of 6, `organicDevices`, `organicInfoPill`, `organicVerb`
+48 of 48; eslint clean.
+FOR THE FAMILIES: `git cherry-pick 4875516845fa73ecee843e856b6714378ce97c8d` (after K1's 29ebc2da9f), then mint again.
 
 ## FOR THE OWNER (old beside new; no word changed, added or cut)
 The "?" beside a section's head on every rebuilt tab: TODAY a picture with words shown on a mouse's hover only; the
