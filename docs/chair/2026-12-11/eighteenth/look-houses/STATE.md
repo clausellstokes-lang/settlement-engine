@@ -2,7 +2,7 @@
 
 The units, in the start file's order: A, the run holds no text of its own (E-48 point 10 (c)); 1, Services' twin from the
 draft, its guard born on the module; 2, the minting with names resolved.
-`signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL. THE KIT'S "?" NOT YET CURED (no commit named on the record).
+`signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL. THE KIT'S "?" NOT YET CURED (no commit named on the record). Since named: three commits (WHAT STANDS, below).
 
 ## UNIT A, THE RUN HOLDS NO TEXT OF ITS OWN (E-48 point 10 (c))
 ONE COMMIT, the guard alone (`tests/ui/institutionsRollProves.test.jsx`); no source of the twin changed. THE ARM: no text
@@ -163,6 +163,19 @@ players' state gains `tier`, no other field of any state added, dropped or chang
 note), thorp 11,161 to 11,197 B, each under the tool's bound AS WRITTEN (400,000 B). GREEN after: the tool's guard 6 of 6
 with organicSamples, 11 of 11 in all: NO MINTED PAGE MOVED A BYTE (the samples' drift guard). eslint clean; the signing tool
 EQUAL (202, 202).
+PUSHED: bb290799f8 (22:06 UTC).
+
+## UNIT 2 (b), CONDITION 7's TEST IN THE TOOL'S OWN FILE
+`tests/design/organicHousesTowns.test.jsx`, every run: each town's stored players' state equals, field by field for every
+field it keeps, what the faces' projection hands a players' page today for a fresh birth of the same seed (non-vacuity:
+more than 8 fields over the two towns). The tool's head comment says the new truth: the towns are the lane's fixtures and
+not goldens, a town that has moved for any reason reds this test, and the cure is to take the towns again. LOOK LEDGER 2
+pushed no such test for the ledger's tool (the look's lane read at b9ea6a843), so this one takes its own form.
+GREEN on the towns taken in (a). THE PLANT, the reader's G6a kind: the city's stored players' state made to carry, for one
+person, the owner's copy (with fields the players' copy withholds): RED ("city: the stored players' npcs is not what the
+projection hands today"); the record restored, sha256 equal. (Every house a players' page keeps is the same in both states,
+so the plant could not be laid on a house.)
+GATES BY NAME (22:10 to 22:12 UTC): the tool's file and organicSamples, 12 of 12; eslint clean; `signing-red-set.mjs` EQUAL.
 
 ## FOR THE OWNER (LOOK HOUSES 4; each the chair's to rule and his to strike, old beside new; nothing live changes)
 - Services' twin, each category: today a box with a coloured edge and a header button ending in "▲"/"▼"; on the twin a
@@ -192,6 +205,48 @@ Nothing new. The security census's total (19 pinned, 20 found) stands as E-21 po
   (LOOK HOUSES 1; 20 found against 19 pinned, E-21 point 5); `tests/lint/houseDescReader.walker.test.js`, one row,
   Services' view (LOOK HOUSES 4; an inventory with no pinned total).
 - Services' guard's LONG RUN (`LOOK_PATTERN_LONG=1`), owed again at Services' switch (E-40 point 4 (ii)).
+
+## WHAT STANDS FOR A SUCCESSOR (LOOK HOUSES 4 at its close)
+- Unit A BUILT (31ba4c6a52); unit A2 BUILT (0904700355). Unit 1 BUILT: the guard red (aa087ca67e), the twin green
+  (3988ec833d). Unit 2 (a) BUILT (bb290799f8); unit 2 (b) BUILT (this commit, the close).
+- Unit 2 (c), THE PAGES, NOT STARTED: Services' four new pages and Institutions' four minted again, names resolved as the
+  app resolves them. Unit 2 (d), THE TWO PICTURES, NOT STARTED.
+- THE KIT IS WHOLE ON THE LOOK'S LANE (E-57 point 6, E-58 point 1, and the chair's message of 22:04 UTC, which replaces the
+  start file's paragraph THE KIT'S "?" where it speaks of one commit): THREE COMMITS, picked whole and in this order, each
+  three files (`src/components/organic/Devices.jsx`, `src/styles/organicDevices.css`, its own test under `tests/ui/`): K1,
+  the "?", `29ebc2da9f4fa08bf9d99f61de09a9d2dc635ae3`; the verb, `4875516845fa73ecee843e856b6714378ce97c8d`; the tabs,
+  `eaf77050eef8a389972d24446492326e4d36fcb0`. NOT PICKED by this seat (its line).
+- Scratch tools of this seat (not pushed): a scratch worktree for base runs and pushes; a plant runner (each plant a
+  one-line replacement, run by the arm's name through gate-tail, the file restored and its sha256 read); a probe that
+  births towns and reads `rowStoppedBy` and `rowShortOf`. Each easily rewritten from the tables above.
+
+## RESUME PLAN (a successor can start here alone)
+1. Fetch `lane/dossier-look-houses-2026-12-11` by name and stand at its tip; `npm ci`; the signing tool EQUAL (202, 202).
+2. Read the record from E-49 on (E-52 point 4, E-53 point 3, E-56 point 5 and anything newer naming the houses), this
+   STATE's LOOK HOUSES 4 section whole, and `prompts/START-LOOK-HOUSES-4.txt`'s unit 2 (c) and (d) (on the record).
+3. THE KIT'S THREE PICKS FIRST (the chair's message of 22:04 UTC; E-58 point 1): `git fetch origin
+   lane/dossier-look-f2-2026-12-05`, then cherry-pick K1 `29ebc2da9f`, the verb `4875516845`, the tabs `eaf77050ee`, whole
+   and in that order (a conflict is a STOP with the file named); run the three kit tests (`tests/ui/` under each commit)
+   and both houses' guards by name (Institutions about 7 minutes, Services about 15). Then the houses' pages are minted
+   ONCE, in unit 2's own commit (step 4), showing that nothing on a page minted before moved but the kit's sheet and the
+   pill.
+4. UNIT 2 (c), THE PAGES. The houses' block of `src/components/organic/samples/look/registry.jsx` (its `houses()` function
+   and the `both(...)` lines naming `look-houses-`) mints Institutions' four from the frozen towns, names unresolved (plain
+   words). Add Services' four (both audiences, both towns; the bill mounted as the host mounts it: `services` from the
+   record's `availableServices`, `narrativeNote` null) and mint all eight with the town's names resolved as the app resolves
+   them: the dossier's entity index provided around the twin (the guards' `AsTheApp`: `useDossierEntityNav(settlement, ..,
+   TABS, viewer)` inside `DossierEntityContext.Provider`), so a page draws a link wherever the app draws one. The change
+   stays inside the houses' own blocks; the towns tool's page test (`look-houses-` ids) grows to eight. PROOF: no page
+   outside those eight moves a byte (organicSamples' drift guard; mint through the samples' own tool, see its head comment).
+5. UNIT 2 (d): Services' city page at 1440 and 390 beside the live tab for the same town, the page served with the site's
+   voices and textures at its root and its height named (E-28 point 4); looked at, not pushed; what a person sees differ
+   goes into STATE in a person's words.
+6. Services' guard runs about 15 minutes in every run (910 s at 3988ec833d); its long run about 30 more. Push from a clean
+   worktree whenever the tree holds uncommitted files: the lane hook's typecheck and lint read the working tree.
+
+## CLOSE
+`LOOK HOUSES 4 STOP <unit 2, before the kit's three picks and the pages: the context line>`: units A, A2, 1 (both
+commits), 2 (a) and 2 (b) BUILT and pushed; the kit's picks, unit 2 (c) and (d) not started; the resume plan above.
 
 # LOOK HOUSES 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 4e5a5edd0e2a6bde20663df61cab60eeb4e5a640, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 18:36 UTC, 2026-12-11)
 

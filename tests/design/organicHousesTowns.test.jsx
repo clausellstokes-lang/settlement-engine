@@ -18,6 +18,10 @@
  * THE GUARD (every run): each record exists, names its town, seed and state, stays under its size bound, each tab and its
  * twin rendered from it still print a page, each twin prints from the frozen state what it prints from a fresh birth of
  * the same seed in the same state, and each sample page prints what the roll prints from the same record.
+ * CONDITION 7 (E-34; LOOK HOUSES 4, unit 2 (b)): each town's stored players' state equals, field by field for the fields it
+ * keeps, what the faces' projection hands a players' page today for a fresh birth of the same seed. THE NEW TRUTH: these
+ * towns are the lane's fixtures and not goldens, so a town that has moved for ANY reason (the generator, the projection,
+ * the trim) reds this test, and the cure is to take the towns again through the tool, never to edit a record by hand.
  */
 import React from 'react';
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -188,5 +192,22 @@ describe('the houses sample pages print what the roll prints from the same froze
       cleanup();
     }
     expect(misses).toEqual([]);
+  }, 300000);
+});
+
+describe('CONDITION 7: each town\'s stored players\' state is what the faces\' projection hands a players\' page today', () => {
+  test('field by field, for every field the stored players\' state keeps', async () => {
+    shim(); await loadGenerationLawPayloads();
+    const off = []; let fields = 0;
+    for (const t of TOWNS) {
+      const stored = JSON.parse(readFileSync(fileOf(t.id), 'utf8')).states.players;
+      const today = JSON.parse(JSON.stringify(HOUSES_STATES.players.project(bornOf(t))));
+      for (const [k, v] of Object.entries(stored)) {
+        fields++;
+        if (JSON.stringify(v) !== JSON.stringify(today[k])) off.push(`${t.id}: the stored players' ${k} is not what the projection hands today`);
+      }
+    }
+    expect(fields, 'NON-VACUITY: the stored players\' states keep their fields').toBeGreaterThan(8);
+    expect(off).toEqual([]);
   }, 300000);
 });
