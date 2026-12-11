@@ -12,6 +12,14 @@ special is built for them).
 - `set-new-password-1440x900-two.png`, `-1440x1080-two.png`, `-1440x800-two.png`: New password at three window
   heights where the page fits. Left, the words stand high (24 px at 900 and 1080, 63 px at 800) and "Back to sign in"
   sits in the fade. Right, the words in the middle (to 0.5 px), the link on clear paper.
+
+WHAT THE EYE MEETS on Verify and New password (built, at a desk wherever they fit): the words stand in the middle of the
+window; the paper's clear part closes around them, a little above the first line and the same, or a little more, under
+the last; below that the paper fades out over a longer stretch than it does above, so the paper as a whole reaches
+further down than up. The two figures, read as seen: on Verify the paper shows 67 px above the first line and 157 px
+under the last button (89.6 px more below); on New password 67 px above and 135 px under the last link (67.4 px more).
+That is the price of keeping the last button and link out of the fade. Whether the longer foot looks lopsided is for
+the eye to judge, yours and the chair's, not the table's.
 - `first-hundred-1440x1100-two.png`: First hundred at 1440 by 1100, where it fits the window but was not centred: left,
   the words 47 px high; right, in the middle.
 - `set-new-password-390x844-phone.png`, `verify-email-390x844-phone.png`: the phone, as it stands in the built tree.

@@ -1114,13 +1114,18 @@ test('on a washed page a second child of main stands on the paper as today befor
 // and every fixed layer hidden) and its alpha read from the picture. A page that is long at a window (main past its
 // floor) does not fit there and is not read. A tree where the page does not
 // stand on the wash (the sign-in pages before their lane joins) skips the page by name.
-const SEEN_PAGES = [['/verify-email', 'Verify'], ['/set-new-password', 'New password']];
+// TIGHTENED BY THE CHAIR'S E-17 (2026-12-11): (a) where the page stands centred, the lines' middle within 1 px of the
+// room's middle; (b) where the floor wins, the foot at the floor to the pixel (0 to 1 by the box) and the pair's miss
+// printed and equal to SITE-GROUND 16's table within 1 px; (c) where the floor does not win, the pairs within 10; (d) in
+// the band held above the middle (Verify at 640, New password at 780), the lines no further from the middle than the
+// table's worst plus 1; (e) every page and height of the old case kept.
+const SEEN_PAGES = [['/verify-email', 'Verify', { held: 640, worst: 11.1, miss: 89.6 }], ['/set-new-password', 'New password', { held: 780, worst: 8.6, miss: 67.4 }]];
 test('on a short washed page the paper as seen stands even about the lines (Verify, New password)', async ({ page }) => {
   const { default: sharp } = await import('sharp');
   await freshPage(page);
   let read = 0;
-  for (const [path, name] of SEEN_PAGES) {
-    for (const height of [900, 1400]) {
+  for (const [path, name, table] of SEEN_PAGES) {
+    for (const height of [table.held, 900, 1400]) {
       await page.setViewportSize({ width: 1440, height });
       await page.goto(path, { waitUntil: 'domcontentloaded' });
       await settleChrome(page);
@@ -1170,9 +1175,15 @@ test('on a short washed page the paper as seen stands even about the lines (Veri
       const above = head - g.hdr; const below = g.ftr - foot; const roomA = g.first - head; const roomB = foot - g.last;
       const say = `${name} at 1440x${height}: painting above ${above.toFixed(1)} / below ${below.toFixed(1)}; paper above the first line ${roomA.toFixed(1)} / under the last ${roomB.toFixed(1)}`;
       const atFloor = g.boxBottom - g.db - g.last;
-      expect(Math.abs(above + roomA - (below + roomB)), `${say}: the lines in the middle as seen`).toBeLessThanOrEqual(10);
-      if (Math.abs(roomA - roomB) > 10) {
-        expect(roomB > roomA && atFloor >= 0 && atFloor <= 2, `${say}: the pair misses by ${(roomB - roomA).toFixed(1)}, so the foot must stand at the floor (by the box ${atFloor.toFixed(1)} under the last line)`).toBe(true);
+      const lines = (g.first + g.last) / 2 - (g.hdr + g.ftr) / 2;
+      const held = height === table.held;
+      expect(Math.abs(lines), `${say}: the lines' middle stands ${lines.toFixed(1)} px from the room's middle`).toBeLessThanOrEqual(held ? table.worst + 1 : 1);
+      if (!held && Math.abs(roomA - roomB) > 10) {
+        const miss = roomB - roomA;
+        test.info().annotations.push({ type: 'miss', description: `${name} at 1440x${height}: the pair misses by ${miss.toFixed(1)} (the floor wins)` });
+        expect(Math.round(atFloor * 10) / 10, `${say}: the foot at the floor (by the box ${atFloor.toFixed(1)} under the last line)`).toBeGreaterThanOrEqual(0);
+        expect(Math.round(atFloor * 10) / 10, `${say}: the foot at the floor (by the box ${atFloor.toFixed(1)} under the last line)`).toBeLessThanOrEqual(1);
+        expect(Math.abs(miss - table.miss), `${say}: the pair's miss ${miss.toFixed(1)} against the table's ${table.miss}`).toBeLessThanOrEqual(1);
       }
       read++;
     }

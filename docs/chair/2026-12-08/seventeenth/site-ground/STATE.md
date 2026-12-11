@@ -2631,3 +2631,23 @@ RESUME PLAN (a successor starts from this alone):
    tip's; a table per case and tree into this file; push.
 4. The sweep and the box proof are `tools/sweep.mjs` and `tools/builtBoxes.mjs` (the latter's exit is 1 on fitting rows
    by its old `slack` rule: read the rows). The plants are in words in THE ARMS table.
+
+### AFTER THE CLOSE: THE CHAIR'S E-17 (sent 15:13 UTC, read 15:52 UTC), BUILT
+E-17: the first measure NOT STRUCK; the step allowed by E-13 point 4 (5); THE OLD CASE AT :1098 IS RE-CAST as this seat
+said, made no blunter than the old: (a) where centred, the lines' middle within 1 px of the room's middle; (b) where
+the floor wins, the foot at the floor to the pixel (0 to 1 by the box) and the miss printed per page, equal to the table
+within 1 px; (c) where it does not win, the pairs within 10; (d) in the band held above the middle, no further than the
+table's worst plus 1; (e) every page and height of the old case kept. A plant for (a) and (b). The README to say what
+the eye meets under Verify's and New password's pictures, with the two figures.
+:1098, OLD (d0bfb06cc) BESIDE NEW, with the line each rests on:
+| line | old | new | rests on |
+| --- | --- | --- | --- |
+| heights | 900, 1400 | Verify 640, 900, 1400; New password 780, 900, 1400 | (e) kept, (d) the held band added |
+| the lines | as seen, `abs(above + roomA - (below + roomB)) <= 10` | `abs(lines) <= 1` (centred); `<= worst + 1` at 640 (12.1) and 780 (9.6) | (a), (d) |
+| where the floor wins | `atFloor` 0 to 2 | `atFloor` 0 to 1 (rounded to 0.1); the miss annotated and within 1 of 89.6 (Verify) and 67.4 (New password) | (b) |
+| where it does not | pairs within 10 | unchanged | (c) |
+Runs (`mb`, by name): base 4200 RED (Verify 640, -75.1); built 4201 GREEN; plant (a), the sign-in family's
+`--wash-lead` 1 -> 5 px: RED (Verify 900, -2.0); plant (b), the floor's term in the paper's foot 2 px lower: RED (Verify
+900, the foot 2.0 under the last line). Plants in the scratch copy only; its sha256 after each equal to the lane's,
+47c94cdd2c3fd6582116e8d8b0a229f28d5460145b07112cfc36ad4719d16400 (`siteWash.css` not changed by E-17).
+README: "WHAT THE EYE MEETS" added under New password's pictures (Verify 67 / 157 as seen, New password 67 / 135).
