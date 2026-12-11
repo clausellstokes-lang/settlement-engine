@@ -23,6 +23,131 @@ THE SAMPLES' DRIFT GUARD (`organicSamples.test.js`) IS RED AT THE PICKS, AS E-58
 the kit's sheet whole, so each kit commit is followed by a minting. The houses mint ONCE, in unit 2 (c), after K3 and K4
 if the record names them by then.
 
+## UNIT P, STEP 0: POWER MEASURED, NOTHING BUILT (sent to the chair; the chair rules each form before a line of the twin)
+THE PROBE (scratch, not pushed): the live tab mounted as the host mounts it (OutputContainer :: case 'power': the record's
+`powerStructure`, `narrativeNote` null, both props, `worldState` null off a campaign), inside the voices' audience and the
+app's entity index, through every state of the module's table (20 pages a town, 9 to 11 distinct inputs), first paint and
+every fold open, its reads tracked. Towns: the two fixture towns; the first three births of each size (seeds
+`power-<size>-<i>`); six hand-built (a town born under each of five stresses: infiltrated, succession_void, occupied,
+politically_fractured, insurgency; and a town given a ladder mirror). Live side alone: 136 s for the 26 towns.
+
+### (1) WHAT THE LIVE TAB PRINTS, SECTION BY SECTION, AND THE KIT'S DEVICE THAT CARRIES IT (or NONE)
+| Section (live) | States it prints in | Device of the kit |
+|---|---|---|
+| the narrative note | never from the host (null) | the live NarrativeNote, as the bill mounts it |
+| "Who runs this place?" with its "?", rows The power / Seat held by / The seat (or the seat's absence) | every page | SectionHead with InfoPill; the rows a FieldList (as Economics' twin uses it) |
+| the governing modifier's chip on the power row | met on no town | ClerksWord (a word beside the name); its tint is row (7) |
+| "Public legitimacy", score and label; "Governance fractured." | every page; fractured on 1 of 26 | FieldList row; the banner's colour is row (7) |
+| "Stability" and its word; "Criminal capture" and its label | every page; capture on 4 owners' pages and the unmarked DM-content face | FieldList rows; the box's colour and the badge are row (7) |
+| the governance paragraph | every page but players unstamped | a paragraph in the kit's type (the bill's desk line) |
+| The Seat [and Its Contenders (N)] / Contenders for the Seat, a fold | every page | SectionFold; each power an Entry: its role (Ruler, Contender, Could contend) the ClerksWord, archetype and power band its particulars, "Holds the seat of ..." a line; the institutions behind it a Fold holding GroupLabel-less basis lines and a Roll of names (the live NameColumns) |
+| the coup-risk chip | players at rest, unstamped only (where the desk is silent) | Entry particulars; its tint is row (7) |
+| The Powers (N)[: shares among the powers listed], a fold | every page | SectionFold; the distribution bar is row (7); each roster row an Entry (the name a live link; archetype and share its particulars; members line and leaderless line run-in lines; its description and crisis note in a Fold); the jump control ("↑ Holds power", "Contests the seat", "Could contest the seat") the kit's Verb handed an action (K2); the card's quote the live CardVoice |
+| The Web (N), a fold, grouped by kind | 22 of 26 towns | SectionFold; each kind a GroupLabel with its count; each tie an Entry (two live links, the direction the ClerksWord, the narrative its description); the kind's glyph and colour are row (7) |
+| The shape of authority; Rule and succession; Crime and the hall; Sides and combinations | structure 23, succession 25, underside 12 of 26 owners' pages; underside on players' pages where the shipped desk speaks; blocs never off a campaign | SectionHead and a paragraph each; their coloured left edges are row (7) |
+| Who really runs this <tier> (the owner's page alone) | every owner's page | SectionHead, GroupLabel for its five heads, its rows as Entry lines |
+| The Ladder, a fold | the ladder town alone (owner and players) | SectionFold; per power a GroupLabel, the churn word a ClerksWord, the desk line a paragraph, the rungs a Schedule (rank, name, standing) with the kit's Rating measure where the live draws a bar; the faction's colour is row (7) |
+
+### (2) (P1), FIELD BY FIELD: WHAT EACH PART IS HANDED (the twin's specification)
+| Part | Handed |
+|---|---|
+| NarrativeNote | `note` = the tab's `narrativeNote` |
+| RulingChainBlock | `settlement`; `reader` = publicDossier OR playerView; inside: `rulingChainOf(settlement)` (no audience), `governingModifierWordsOf(settlement)` unless reader and the ruler is veiled (`isVeiledPower(governingFactionOf(s))`) |
+| InfoPill | `SECTION_HELP.rulers` |
+| the banner | `powerStructure.publicLegitimacy` {score, label, color, bg, governanceFractured}; the desk's legitimacyBanner and Lens (both glance: silent) |
+| the stability box | `powerStructure.stability`; `criminalCaptureState`; whether the desk's captureReading speaks |
+| the governance paragraph | `governanceAccountRead(s, {publicDossier, playerView})` |
+| PowerStrata | settlement, powerStructure, the expanded row and focus, `showCoupChip` = NOT (succession desk speaks), `shownOnTab` [], `reader` = publicDossier OR playerView, `audience` = publicDossier ? 'reader' : 'owner' |
+| ThePowers | `derivePowerStrata(s).powers`, `deriveFactionSupport(s)`, settlement, showCoupChip, reader, audience; each support name to InstitutionLink {name, settlement, audience}; each power to EntityLink {id: factionIdFromName(name), type faction} |
+| TheFactions / FactionRow | `derivePowerStrata(s).roster`; each row: settlement, the row (its share blanked where not known), i, reader, audience; InstitutionLink {name, settlement, audience}; members `membersByRank(s.npcs, name)` ranked 1 to 3 to EntityLink {entityIdFor('npc', npc, name), type npc}; `leaderlessLineOf`; `crisisNoteFor` less shownOnTab; `powerDescShownOf(s, f, f.desc)` to MentionText {text, selfId}; CardVoice {kind power, id powerCardId(name, s), inset 24} |
+| TheWeb | `groupRelationships(powerStructure.factionRelationships)`, `powerStructure.conflicts` |
+| the four desk blocks | `powerDeskRead(s, {publicDossier, playerView, readings: powerDeskReadings(s, {playerView, worldState, settlementId})})` drawn at each mount (`drawnAtMount`), to ProseBlock {lines, settlementName, tier} |
+| WhoRunsThisTownPanel | `settlement`, mounted only where NOT publicDossier AND NOT playerView |
+| the ladder | `hasLadder(s)`; `powerLadderRowsOf(s, factions)`; per row `powerLadderRead(s, {publicDossier, playerView, factionName, rungs, instability})` |
+
+### (3) THE LIVE TAB'S OWN DERIVATIONS A VIEW MODULE WOULD MIRROR
+PowerTab: `isStable`, `isCritical`, `stabilityColor`; the CAPTURE table (its five labels); the four desk lists and
+`blocsDormant`; `coupRiskSpoken`, `captureSpoken`; `saveIdOfSettlement`; the focus index; the ladder's rounding of
+standing and churn. PowerStrata, not exported: `groupSupportByBasis`, `seatListTitle`, `shareKnown`, `chipDirection`,
+`metaFor` with RELATIONSHIP_META's labels, ARCHETYPE_LABEL, `powerLabelColor`, the members and ranked lists. Exported, so
+read and not mirrored: `rulerRiskOf`, `readerChipOf`, `highQuarrelPairsOf`, and the domain's `derivePowerStrata`,
+`groupRelationships`, `rulingChainOf`, `crisisNoteFor`, `powerDescShownOf`, `withoutShownSentences`. WhoRuns: `carriesTitle`,
+`titleAfter`, PLACE, RANK_WORD (or the panel mounted whole, as the bill mounts the live freshness note).
+
+### (4) THE CENSUS WALKERS THAT READ THE LIVE TAB, AND THE ROWS A TWIN NEEDS
+`tests/lint/houseDescReader.walker.test.js` (PowerStrata `f` x3, 'a power': one row for the view's `f.desc`);
+`tests/lint/nameListColumns.walker.test.js` (RULED: `group.edges` columns, `ranked` inline-run, `roster` card; the panel's
+`g.handlers`, `h.agents`, `view.fronts`: a row for each list the twin maps); `tests/lint/chartProportionCensus.walker.test.js`
+(`power-standing-rung`, `power-strata-distribution`: a row only if the chair rules a drawn proportion);
+`tests/lint/settlementMapSurfaceAllowlist.walker.test.js` (a twin that imports `ladderRead.js` for `hasLadder` is a new
+surface: one row); `tests/lint/dossierMountRegistry.walker.test.js` (the PROVING TWIN arm; seven mount ids, each spelled
+once as the live tab spells them; the desk reached through `powerDeskRead.js` alone); `tests/lint/proseNumerics.test.js`
+(eight baseline rows of the live tab: see the STOP in (9)); `tests/design/dossierDeviceCeilings.test.jsx` (the counter);
+the security census `houseDescReadCensus` takes no row (the houses' popovers are the live InstitutionLink's).
+
+### (5) THE PENDING LIST AS IT WOULD STAND (old beside new; each with the ruling it rests on)
+| Live | Twin | Rests on |
+|---|---|---|
+| "▲"/"▼" on every fold's head, a power card and a roster row | the marker drawn by the sheet | the fold device (F2), as Services' and Economics' guards name it |
+| "↑" before "Holds power" | the words alone | E-54 point 2 (h), no icons; the chair to rule |
+| "↳" before the members line and the leaderless line | none (a run-in line) | the same |
+| "⚠" before a power in a crisis | the Entry's one rubric rule (`crisis`) | the same; the chair to rule |
+| the Web's kind glyphs (⇌ ↔ ↓ ~ × ◆ ·), printed though hidden from a reader | none | the same |
+| the share printed inside the distribution bar (above 9) | said once, on its row | the chair's ruling of the bar (row 7) |
+| the heads ("The Seat and Its Contenders (3)") in the live case | spelled by `DEVICE_CHOICES.headCase` | the kit's head device, as Economics' guard names it |
+| chips and badges in tinted boxes | the clerk's word, unboxed | the houses' forms (LOOK HOUSES 4, FOR THE OWNER) |
+
+### (6) THE KINDS THE LIVE TAB TREATS APART, WITH WHAT CARRIES EACH
+| Kind | Carried by |
+|---|---|
+| a power its maker has hidden (`hidden: true`) | NO TOWN: the birth under the infiltrated stress carried none. HAND-BUILT: a born town with one power marked hidden |
+| a criminal power (printed on a players' page by its printed name's chip, AR-4) | look-city; the insurgency town; power-city-2 |
+| a town with a ladder; one without | the hand-built ladder town (its ladder prints on the players' pages too); every other town |
+| a governing modifier's chip; "rule is carried by ..." | NO TOWN of 26: hand-built (the record bearing it out) |
+| a holder apart from the form ("Seat held by", "Holds the seat of ...") | 14 of 26 (look-city, the towns, cities, metropolises) |
+| the seat vacant (the absence line with its claimants) | the succession_void town |
+| the seat unrecorded ("No named seat-holder ...") | NO TOWN: hand-built |
+| a contender bound to the ruler ("Could contend", "Could contest the seat") | 16 of 26 |
+| a power in a legitimacy crisis (the tint, "⚠", the crisis note); "Governance fractured." | power-hamlet-2 |
+| a power with no member, its leaderless line | NO TOWN met: hand-built |
+| a share not known (the old roster shape: no figure, no title tail) | hand-built (as `oldRosterShapeOnPlayersPage` builds it) |
+| the coup chip (where the succession sentence is silent) | players at rest, unstamped, every town |
+| criminal capture's badge; Crime and the hall | 4 and 12 owners' pages |
+| a stable direction withheld by a high quarrel | hand-built (a conflict of high intensity on a tied pair) |
+| the panel of who runs the town | every owner's page; never another |
+| one power alone ("The Seat"; no web) | look-thorp and every thorp and hamlet |
+| the blocs (Sides and combinations) | NOT RUN off a campaign: the host hands no world to a page of the table |
+| a narrative note | NOT RUN: the host hands null on every face (as for Services) |
+
+### (7) WHAT NO DEVICE OF THE KIT CARRIES AS IT STANDS (the chair rules each form; I propose none and draw none)
+| Thing | On the live tab today | Its words | On a players' page |
+|---|---|---|---|
+| the distribution bar | a row of coloured blocks, one per power, its width the power's share, the share in white inside a block above 9 | the share (and, to a screen reader, "<name>: N percent (power N)") | yes, the same |
+| the factions' colours | a 10-px square before each roster row, the share's figure in that colour, a tinted members line; the ladder's square and bar | none | yes |
+| the ladder's bar | a 6-px bar per rung, filled to the standing in the faction's colour, its figure beside it | the figure (0 to 100) | yes, where a ladder stands |
+| the kinds of tie | a glyph (⇌ ↔ ↓ ~ × ◆ ·) and a colour per kind on the group's head and between the two names | the kind's word ("Symbiotic", ...) | yes |
+| the tinted chips and badges | role, power band, coup risk, the governing modifier, criminal capture, "unstable N%": each a word in a tinted box in its own colour | the word | yes (capture where the live prints it) |
+| the coloured edges and grounds | the chain (gold, or red when the seat is missing), the banner (the band's colour), the stability box (green, gold or red), the four desk blocks (each its own edge), a power's left edge, a crisis row's red ground | none | yes |
+| the jump control's "↑" | a glyph in a boxed button | "Holds power" | yes |
+
+### (8) THE SIZE
+Read: the live tab 542 lines, PowerStrata 543, the panel 124, the desk's reader 174, the domain's strata 655, the veil 168
+(2,206). The twin: a page (about 400 lines), a view module (about 200), a sheet (about 60), the guard (about 750, Services'
+720). Commits: the guard alone, red; the twin green with its walker rows; each plant red. THE GUARD'S TIME, E-40 point 4
+(ii): the live side alone over every state took 136 s for 2 fixture towns, 18 births and 6 hand-built; both sides with
+every arm run about two and a half times one side, so the whole table on all sixty births (about 380 s one side) passes
+five minutes: three births a size in every run, all sixty the long run, the two-state arm on all sixty.
+
+### (9) STOPS
+- STOP, `tests/lint/.prose-numerics-baseline.json`: a shrink-only baseline that holds eight rows of the live tab (the
+  score, each share inside and beside the bar, the rung's standing, the churn's percent). A twin that prints the same
+  figures through its own interpolations adds rows to it; the file is shared by every look lane (Economics' twin holds two)
+  and a row added is a ceiling raised: the chair's to rule (and the owner's to sign) before the twin is written.
+- No other: every other census takes an appended row in a block of this lane's own. Nothing the look's form would print on
+  a players' page is absent from the live players' page, by the forms above (each a word the live already prints).
+THE VEIL: no town of the 26 carried a power marked hidden, so the hidden kind is hand-built (row 6); the criminal power the
+live tab prints on a players' page by its printed name's chip (AR-4) is the live tab's own design. No finding sent.
+
 # LOOK HOUSES 4 (the eighteenth chair; `git rev-parse HEAD` at seating: cc62572c315c0fc03decedce894377a47e7af65b, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 20:05 UTC, 2026-12-11; the record at f045cb3f41)
 
 The units, in the start file's order: A, the run holds no text of its own (E-48 point 10 (c)); 1, Services' twin from the
