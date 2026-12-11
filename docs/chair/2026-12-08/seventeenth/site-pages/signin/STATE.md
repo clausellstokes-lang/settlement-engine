@@ -2126,3 +2126,85 @@ s.setAuthModalOpen);` added after `setGoodsToggles`'s, and the `onSignIn` of `<S
 THE COMPARISON OF RECORD at `5f1977c50`: (b) against `signin14/fieldTable-p6.json`: **EQUAL (2249 lines)**
 (`signin15/fieldTable-g3.json`); (a) `signin15/fieldTable-rows-g3.txt`: the same rows as G2's, line for line (the ruled
 three DIFFER, and `signinWays` as said under G2).
+
+### P7 G14: THE GUIDE'S "CREATE A FREE ACCOUNT" OPENS THE POP-UP IN CREATE ACCOUNT OVER THE GUIDE (`aad3dc384`; the chair's ruling E-24 point 4)
+
+MEASURED FIRST: the store's opener took a boolean only, and `App.jsx` mounts the pop-up with no form unless the view is a
+sign-in address, so a button could open sign in only. The cheapest way that meets (a) to (e): the form asked for is held
+in the store beside the open flag, set by the same opener and cleared by it on every close; the pop-up reads it from the
+store itself. THE CHANGE, three files:
+- `src/store/uiSlice.js` (the shared slice): one field `authModalForm: null` beside `authModalOpen` (with a three-line
+  comment), and `setAuthModalOpen(open, form = null)` sets `state.authModalForm = (open && form) || null` beside the flag.
+  So a close (`setAuthModalOpen(false)`, the only way any close reaches the store) forgets it, and an opening that asks for
+  no form holds none. No new action (the operation registry's row for `setAuthModalOpen` stands as it is).
+- `src/components/AuthModal.jsx`: it selects `authModalForm` from the store; its form is the address's own first, then an
+  `initialMode` prop, then the form asked for, then sign in (the prop's default `'signin'` moved into that chain).
+- `src/components/howto/LivingWorldTab.jsx` (a page file): the ladder selects the store's opener, and the rung whose road
+  was `'register'` calls `setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register)` (the form that address shows, `'signup'`);
+  the other rungs travel as before. Two imports added (`useStore`, `SIGNIN_ADDRESS_MODE`).
+`src/App.jsx`: NO LINE added, changed or packed (its diff is empty; ruling (iii)).
+(d) NOTHING IS STORED: the persist's allowlist (`partializeStoreState`, `src/store/persistProjection.js`) names its keys
+one by one and is untouched; the new field is in no persisted shape. Shown three ways: the unit arm (d) (the projection of
+a store holding the open flag and `'signup'` carries neither key and no `signup`); the browser arm (d) (with the pop-up open
+in create account, no value in local or session storage names it); and every census of what is stored green and unmoved
+(`decreeRegistryPersistence`'s `PERSISTED_STORE_KEYS`, `lifecycleRoundTrip`'s persist-shape walker, `persistMerge`, among
+the 70 files below). No browser storage key added.
+| arm | base `ccbf15019` | built | plants (restored, sha256 equal) |
+|---|---|---|---|
+| e2e (a) at 1440: pressed, the pop-up in create account ("Create your account", two password fields, "Create account") over the Guide, the address /about/guide, no landing under it | RED (address /register) | green | `dropped` (the form asked ignored): RED |
+| e2e (a) at 390: the same | RED (/register) | green | `dropped`: RED |
+| e2e (a) closed by Close, by Escape, by the dim ground: still /about/guide, the scroll where it was (within 2 px), the focus back on the button (the trap's own restore) | RED 3 (closes land /home) | green 3 | `dropped`: RED 3 |
+| e2e (b) after the close (Escape), the header's sign-in button opens sign in ("Welcome back") | RED (/home) | green | `sticks` (a close keeps the form): RED (the header's button opens create account); `dropped`: RED |
+| e2e (c) after the road and its close, the address /reset-password (travelled in the page) shows forgot password | green (the address holds its form) | green | `dropped`: RED (it waits on create account first) |
+| e2e (d) no stored value names the form | green | green | `dropped`: RED (as (c)) |
+| unit `tests/ui/authModalAskedForm.test.jsx` (b): an opening holds its form, a close forgets it, an opening asking none holds none | RED (the store held no form) | green | `sticks`: RED |
+| unit: the pop-up opened with the form asked shows it, with none sign in | RED | green | `sticks`: RED |
+| unit (c): at /reset-password and /signin the address's form, whatever was asked | green | green | `over` (the form asked put before the address's): RED |
+| unit (d): the persist's projection carries neither key | green | green | |
+The plants' red sets: `dropped` 8 of the 8 G14 browser arms; `sticks` 1 browser arm ((b)) and 2 unit arms; `over` 1 unit arm.
+GATES BY NAME: the browser describes `SIGNIN 15 P7` whole, 11 passed; every test file that names `AuthModal`,
+`LivingWorldTab`, `HowToUse`, `uiSlice`, the open flag or its opener, `operationRegistry`, `persistProjection` or
+`partializeStoreState` (70 files): 834 passed, 28 skipped, 1 failed: `sourceCitationIntegrity.walker` ARM 2, the base's own,
+its rows EQUAL line for line to the same walker's on the base tree (78 rows: the 26 of the words lane's `parts/ABOUT.md`
+and 52 that cite past the end of the About files from SIGNIN 14's own recorded walker output,
+`signin14/citation-arm2-base.txt` and `citation-arm2-without-the-three-pages.txt`, in the tree since `23daff479`: a
+finding for the joiner, not built on); the readers ratchet (`check-observed-shape-readers.mjs`): its output EQUAL on the
+base tree and the tip (the base's own red, `settlementContentRuntime.js`); `npx eslint` of the five files: clean.
+A FINDING, LISTED NOT CHANGED (the chair's to rule): A SIGNED-IN MEMBER pressing the same rung. Measured by a scratch arm
+(never committed) with a made-up session: TODAY the road travels to /register and the member is sent on to /create (no
+pop-up). BUILT, nothing happens: the pop-up is mounted for an anonymous visitor only (`App.jsx`), so the press sets the flag
+and the form and shows nothing; the member stays on the Guide. The flag and the form then stay set until a close, so a
+member who later signs out in the same visit would meet the pop-up in create account at once. The same holds today for the
+flag alone (the pricing card's opener can set it for a member: `App.jsx`'s comment calls it "a no-op"); this road now adds
+the form to it.
+
+THE READERS OF THE OPEN FLAG IN `src` (a search for `authModalOpen`, `setAuthModalOpen` and `authModalForm`), as left:
+| file:line | what it does with it |
+|---|---|
+| `src/store/uiSlice.js` | holds `authModalOpen` (false) and `authModalForm` (null); `setAuthModalOpen(open, form)` sets both, a close clearing the form |
+| `src/App.jsx:158` | READS the flag: the pop-up mounts when it is set or the view is a sign-in address, for an anonymous visitor only |
+| `src/App.jsx:159, 646, 801, 889` | selects the opener; the header's "Sign In" opens (no form); hands the opener to `AppViews`; the pop-up's close calls `setAuthModalOpen(false)` (the flag down, the form forgotten) |
+| `src/AppViews.jsx:163, 170, 232` | openers with no form: the Create page's, the landing's, the dossier purchase page's (after travelling to /create) |
+| `src/components/pricing/PricingMomentCard.jsx:121` | an opener with no form ("Sign in to unlock") |
+| `src/components/compendium/CustomContentGate.jsx` (G2), `src/components/SettlementsPanel.jsx` (G3) | openers with no form, in place |
+| `src/components/howto/LivingWorldTab.jsx` (G14) | the one opener that asks a form: create account |
+| `src/components/AuthModal.jsx` | READS `authModalForm` (not the flag) for its first form, after the address's own |
+| `src/store/operationRegistry.js:537` | registers `setAuthModalOpen` as a transient UI flag, out of the persist; unchanged |
+Only `App.jsx` reads the flag's value; only `AuthModal.jsx` reads the form.
+
+FOR THE OWNER (G14), old beside new. OLD: on the Guide, under "The living world", "Create a free account" took the reader
+to the landing with the pop-up over it in create account (the address /register); closing it left them on the landing at
+/home; an account made there sent them on to /create. NEW: the pop-up opens over the Guide, in create account, the address
+unchanged; closing it (Close, Escape, a click on the dim ground) leaves them on the Guide where they were, the focus on the
+button; a sign-in made in it closes it and leaves them on the Guide (the success road of every pop-up opened by a
+button, measured on the Library's road under G3); a new account asks them to check their inbox, in the pop-up, as today. Any later "Sign In" opens sign in, as before. No
+word moved. FOR A SIGNED-IN MEMBER the same button now does nothing visible (today it went to /create): the finding above.
+
+FOR THE JOINER (G14): `src/store/uiSlice.js` (shared): the field `authModalForm: null` with its comment after
+`authModalOpen: false,`, and the body and comment of `setAuthModalOpen`. `src/components/howto/LivingWorldTab.jsx`: two
+imports after `navigate`'s, three lines (a comment and the opener's selector) after `ctaTargetFor`, and the rung button's
+`onClick`. `src/components/AuthModal.jsx` (this lane's file): one import, four comment lines, the signature's default, two
+lines of the form's chain.
+THE COMPARISON OF RECORD at `aad3dc384`: (b) against `signin14/fieldTable-p6.json`: **EQUAL (2249 lines)**
+(`signin15/fieldTable-g14.json`): the pop-up the table opens (the header's "Sign In") and everything it presses are as at P6;
+(a) `signin15/fieldTable-rows-g14.txt`: the same rows as G2's and G3's, line for line.
