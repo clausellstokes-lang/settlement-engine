@@ -159,6 +159,12 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 - A TAB'S SWITCH IS HELD FOR THE OWNER'S WORD; ITS TWIN IS NOT (E-18 point 6). LOOK HOUSES 1 SEATED at 15:21:52 UTC on
   2026-12-11, session_01FE9mEuazxEmWKBYEKRjcE4, on the new branch `lane/dossier-look-houses-2026-12-11` (E-18 point
   7). A BUILDER'S CONTEXT LINE IS 240,000 BY ITS OWN ESTIMATE from now on (E-18 point 8).
+- SITE-PAGE SIGNIN 14 PUSHED P6's FIRST COMMIT, 23daff479e (E-19 points 2 to 5): the field table's Tab walk reads one
+  lap and the pop-up's Tab order reads EQUAL; the measure for the three page files reads clean, so P6 removes them;
+  RULED, a row that already differs is held by a second comparison against the reading of 7d83f4da47; the cure of the
+  arm that fails one run in five is still owed. A THIRD LOOK SEAT IS BRIEFED (E-19 point 6): LOOK LEDGER 1,
+  `prompts/START-LOOK-LEDGER-1.txt`, on the look's own lane, the switch's price as a measure and then Resources' twin,
+  to be seated when a slot frees from the lane's tip read by name.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -198,12 +204,15 @@ pass by eye too.
 3. Reds that stand on lanes' bases for the join's own reasons: on the look's lane `tests/lint/proseNumerics.test.js`
    with 185 live rows (addresses drifted in other files) and the readers' fact layers for `ConfigurationPanel.jsx`; on
    the Create lane the same prose-numerics test for `AccountAutoReloadPanel.jsx` (160 to 166) and the lighting walker
-   (4187) (E-17 point 7).
+   (4187) (E-17 point 7). On the sign-in lane the citation walker's arm for citations past a file's end, 26 rows, all
+   in one document of the words lane's record, `docs/chair/2026-12-08/seventeenth/words-build/parts/ABOUT.md` (E-19
+   point 3).
 4. THE LIST FOR ONE SIGNING on the look's lane (202 rows; E-12 points 7 and 8) and the phone census's three rows on
    the sign-in lane go to the owner at the final tree, with the other signings.
-5. The sign-in lane removes three page files: the citations of those files in other lanes' rows are measured by that
-   lane's seat under ruling (iv) of `prompts/START-SITE-PAGE-SIGNIN-13.txt`, and what the measure leaves is the
-   joiner's.
+5. The sign-in lane removes three page files (`SignInPage.jsx`, `RegisterPage.jsx`, `ResetPasswordPage.jsx` under
+   `src/components/auth/`). MEASURED (E-19 point 3): the citation walker's red set is the same with and without them,
+   so that walker leaves nothing of them for the joiner. NOT MEASURED: whether another lane edits one of the three,
+   which the join would show as an edit of a removed file.
 
 ## The owner: what is with him now
 

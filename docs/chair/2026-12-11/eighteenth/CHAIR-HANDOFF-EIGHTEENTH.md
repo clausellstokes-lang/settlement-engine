@@ -831,3 +831,55 @@ The pick-up file beside this one is kept current; this file is the record of rul
     LANE HAS NO WRITER (tip ae084c194c). Next on it, when a slot frees: the switch's measure and then Resources' twin,
     one seat; and, on a branch of its own, a security reader for the players' face of Economics' twin, which the
     switch waits for as well.
+- **E-19 SITE-PAGE SIGNIN 14 PUSHES THE FIRST COMMIT OF P6 AND ITS MEASURE FOR THE THREE PAGE FILES READS CLEAN;
+  RULED, A ROW THAT ALREADY DIFFERS IS HELD BY A SECOND COMPARISON; THE THIRD LOOK SEAT'S START FILE IS ON THE RECORD
+  AHEAD OF ITS SEAT (written 15:33 UTC on 2026-12-11).**
+  - 1. THE RECORD'S EIGHTEENTH PUSH landed at 15:27:15 UTC on 2026-12-11 (fc85fc70fc to 8dcba2dee8, gates passed, the
+    remote tip read by name equal to the local): the record is pushed through E-18, and SITE-PAGE CREATE P's start
+    file is on the remote.
+  - 2. SITE-PAGE SIGNIN 14 PUSHED P6's FIRST COMMIT, 23daff479e (the lane's tip read by name at 15:30 UTC; read by the
+    chair: the tool's change, STATE's two new sections, the two tables of rows). It is ruling (i) of
+    `prompts/START-SITE-PAGE-SIGNIN-13.txt`, the tool only: the field table's Tab walk ends at its first return to its
+    first stop, held as the element itself; the row says that it wrapped; the lap is compared, the mark is printed and
+    not compared; the base file is not re-made. The pop-up's Tab order read 41 stops against the base's 12 with the
+    old tool and reads 12 against 12, EQUAL, with the new. Every other row of the pop-up reads EQUAL with both tools
+    (its controls, every press in it, what each way of signing in sends, where a success leads), and so do the three
+    mail pages' controls and Tab order. ACCEPTED.
+  - 3. RULING (iv)'s MEASURE READS (a), ACCEPTED: with the three page files removed in a scratch worktree the citation
+    walker reds the same one arm as on the base, with the same 26 rows, equal line for line; none names the three
+    pages, and the arm's only-shrinks control is green on both. P6 removes the three files (`SignInPage.jsx`,
+    `RegisterPage.jsx`, `ResetPasswordPage.jsx` under `src/components/auth/`) and this walker leaves nothing of them
+    for the joiner. WHAT THE MEASURE DID SHOW, for the joiner's list: the 26 rows that stand red on this lane's base
+    are all in one document of the words lane's record,
+    `docs/chair/2026-12-08/seventeenth/words-build/parts/ABOUT.md`, which cites the About page's files at lines past
+    their ends on this tree. NOT MEASURED, and the joiner's to see: whether another lane edits one of the three files,
+    which the join would show as an edit of a removed file.
+  - 4. RULED, FOR EVERY LATER STEP OF THIS SEAT: A ROW THAT ALREADY DIFFERS IS HELD BY A SECOND COMPARISON. The three
+    mail pages' press rows read DIFFER against the base with both tools, for the ruled reason: since step 3 their
+    roads open the pop-up over the landing, so the page's own region holds the landing and no field (P5's arms hold
+    that the fields stand in the pop-up). A row that already differs cannot show a new difference. From P6 on, the
+    comparison of record at each step's tip is two: (a) against the base file, the same rows as
+    `signin14/fieldTable-rows-new-tool.txt`, the same three DIFFER and no other; (b) against
+    `signin14/fieldTable-tip-firstlap.json`, the reading of 7d83f4da47, EQUAL WHOLE. P6 removes three page files, so
+    (b) is the line that says the removal moved nothing a visitor of a mail page meets. A NOT EQUAL in (b) is named to
+    the chair with its lines before the step is pushed; where a later step is ruled to move a row, that step's reading
+    becomes the next one's (b) and STATE says so. No new tool work is asked. Sent to the seat between 15:31 and 15:33
+    UTC.
+  - 5. STILL OWED BY THE SEAT, asked again in the same message: the cure of E-16 point 6 (the arm of SIGNIN 12's P1
+    that fails one run in five at 390: a commit of its own, test only, 25 runs without a failure, no sleep), by its
+    sha, or the word that it is not yet built.
+  - 6. THE THIRD LOOK SEAT'S START FILE IS ON THE RECORD AHEAD OF ITS SEAT: `prompts/START-LOOK-LEDGER-1.txt`, for the
+    look's own lane, which has no writer (E-18 point 9). UNIT 1, THE SWITCH'S PRICE, a measure and nothing else: the
+    code a switch moves, with each import of the live tab's parts by another tab; the tests that lose their oracle;
+    the census and mirror rows that leave or move; the two stored records' moved cells and rows, read in scratch; the
+    sizes on a scratch build; the five conditions a switched tab meets on every face, each as it stands today; the
+    words that would change, old beside new; and, last, the commits a switch would take, in order, and which of them
+    can be built before the owner's word without moving a live tab. UNIT 2, RESOURCES' TWIN on Economics' pattern: its
+    measure first as one table, its guards on both fixture towns and the corpus, its pages for both audiences in a
+    commit of their own. ITS GUARANTEES: no live tab's file edited and nothing routed; nothing on the twin's players'
+    page that the live players' page does not print; the open choices read from the one place; no stored record
+    re-taken, the signing tool EQUAL at each commit. IT IS SEATED WHEN A SLOT FREES, from the lane's tip read by name;
+    the rule of four lanes holds meanwhile.
+  - 7. FOUR LANES ARE ACTIVE, as at E-18 point 9: SITE-GROUND 16 (its lane's tip still 51ad87fd32 at 15:30 UTC:
+    building, no push yet), SITE-PAGE SIGNIN 14, SITE-PAGE CREATE P, LOOK HOUSES 1 (its branch not on the remote at
+    15:30 UTC: no push yet).

@@ -1,0 +1,88 @@
+LOOK LEDGER 1: the start file (a builder of the eighteenth chair; written 15:28 UTC on 2026-12-11)
+
+You are LOOK LEDGER 1, a builder of the eighteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of LOOK MERGE 2 on `lane/dossier-look-f2-2026-12-05`, the
+look's own lane (the expected tip is in your seating message; read it by name before anything and STOP if it differs).
+You are that lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+whole: it binds you.
+
+WHERE THE LOOK STANDS. The owner ordered the dossier's new look for every tab before the release (2026-12-05). The
+look stands on the fourth join; Economics' proving twin mirrors the live tab again on both audiences; the list for one
+signing is whole and its tool ends EQUAL (202 and 202). THE LOOK'S FAMILIES ARE BUILT SIDE BY SIDE on branches of
+their own (the houses are on `lane/dossier-look-houses-2026-12-11`, another seat's); yours is THE LEDGER: Economics
+and Resources. RULED (the chair's entry E-18, point 6): A TAB'S SWITCH IS HELD FOR THE OWNER'S WORD; ITS TWIN IS NOT.
+You switch nothing.
+
+WHAT YOU READ FIRST, on your lane unless said. (1) `docs/chair/2026-12-04/fifteenth/dossier-look/HANDOFF.md` whole (50
+lines): "The chair's rulings on F2, in full" is the pattern. (2)
+`docs/chair/2026-12-04/fifteenth/dossier-look/STATE.md`: its first section, "LOOK MERGE 2", whole, with its RESUME
+PLAN; and the section "DOSSIER-LOOK 3: STATE (F2, the proving Economics tab)" for how the twin was built. (3) The
+pattern as built, each whole: `src/components/organic/proving/EconomicsLedger.jsx`,
+`src/components/organic/proving/economicsView.js`, `tests/ui/economicsLedgerProves.test.jsx`, the proving twin's arm
+of `tests/lint/dossierMountRegistry.walker.test.js`, `src/design/organic/deviceChoices.js`. (4) On the branch
+`lane/dossier-look-check-2026-12-11`, the reader's account `docs/chair/2026-12-11/eighteenth/look-check/READ.md`: its
+Q2 ("THE SWITCH") and its Q7. (5) On the chair's record, in `CHAIR-HANDOFF-EIGHTEENTH.md`: E-5 points 4 to 6, E-14
+point 7, E-18 point 6.
+
+UNIT 1, THE SWITCH'S PRICE: A MEASURE, NOTHING BUILT, NOTHING ROUTED, NO RECORD RE-TAKEN. One table to the chair and
+into STATE. The five steps of STATE's RESUME PLAN, and with them, from the reader's Q2: (a) the code a switch moves
+(the ledger out of the proving directory, the mount law's change, and where the live tab's parts that other tabs
+import must go: name each such import); (b) the tests that lose their oracle at a switch and what holds their
+guarantee after it; (c) the census and mirror rows that leave or move, each by name; (d) the two stored records: how
+many of the words hold's cells and which of the counter's rows move, read by running the twin in the live tab's place
+through each record's own code in a scratch worktree; (e) SIZES, measured on a scratch build with the twin routed in
+scratch only: the dossier's lazy chunk and the first paint, old beside new (figures for the owner's signing, signed by
+no one here); (f) the five conditions a switched tab must meet on every face (the Gallery, the players' link, a
+campaign's page; the bar's read-only form; the list's desk form by the dossier's own width; the "Jump to" row docking
+under whatever header a page has; the players' face read by a security reader): for each, what exists today and what a
+switch would still have to build; (g) the words that would change on the live tab, old beside new. THE TABLE ENDS WITH
+THE COMMITS A SWITCH WOULD TAKE, in order, and which of them can be built before the owner's word without moving a
+live tab. The scratch routing is never committed.
+
+UNIT 2, RESOURCES' TWIN, on the pattern, with Resources in Economics' place. STEP 0, ITS MEASURE, one table to the
+chair and into STATE before anything is built: everything the live tab (`src/components/new/tabs/ResourcesTab.jsx` and
+what it imports to print a line) prints, by audience (the owner's page; a players' page stamped at rest; a players'
+page under a reveal), at first paint and with every fold open, section by section, with the device of the kit that
+carries it; the live tab's own derivations a view module would mirror; the census walkers that read it; THE PENDING
+LIST as it would stand, old beside new, each line with the ruling it rests on; the size. STOP, by message only, if the
+look's form would print on a players' page a thing the live players' page does not print for the same town (COMMON
+point 7). STOP if a thing the tab prints has no device in the kit that carries it as the kit stands: no device is
+added or changed by you, and no form is invented: Resources is drawn with the ledger's forms as Economics' twin uses
+them. THEN THE BUILD, red first, a commit a step, each pushed: the twin in the proving directory with its view module,
+declaring its live twin's files and their mount ids, routed by nothing; its guards in a test file of its own, on both
+fixture towns in both states and on the 60-birth corpus: (a) the visible words at first paint, and with every fold
+open, EQUAL to the live tab's less the named PENDING list; (b) its census and mirror rows, each with the live tab's
+classification for the same read, no exemption; (c) every count is the rows' and the twin computes nothing the record
+does not carry; (d) the device counter at or below the live tab's record, the tells at zero. A plant for each guard,
+each red, the shas equal after. THEN, in a commit of its own, its sample pages minted for BOTH audiences on both
+fixture towns: new pages; no page already minted changes a byte.
+
+THE GUARANTEES OF BOTH UNITS. (i) No live tab's file is edited and nothing is routed in a commit. (ii) Nothing the
+twin's players' page prints is absent from the live players' page for the same town, by the guard's own comparison, on
+the corpus. (iii) The owner's open choices are read from `DEVICE_CHOICES` and nowhere else; no default is changed.
+(iv) No stored record is re-taken: `signing-red-set.mjs` ends EQUAL before your first commit and after each; a NOT
+EQUAL is a STOP with the rows.
+
+THREE LOOK LANES RUN AT ONE TIME. A file that more than one of them adds to (the samples' registry, a walker's row
+list, the mount walker's list) you APPEND to only, in one block of your own under a comment naming your lane; a shared
+file that must be changed otherwise is a STOP. The kit's devices and the shared sheets are not edited.
+
+NOT YOURS, whatever you find: any switch; any live tab's file; the houses' tabs and the houses' branch; the frame, the
+section list and the voice as live components; a stored record of any kind; the reds that stand at your base (STATE
+names them: say they stand, cure none).
+
+STATE is the look's own `STATE.md`, current at every push, in a new FIRST section "LOOK LEDGER 1" whose first line
+says `git rev-parse HEAD` at seating: unit 1's table; unit 2's measure; each step with its arm red at its base and
+green at its tip, its plant, its gates by name; the reader's table; the tool's verdict; FOR THE OWNER, a line a person
+can read for each thing that will look or read differently from the live tab, old beside new; FOR THE OWNER'S SIGNING,
+anything of COMMON point 8. PICTURES: two only, Resources' city page at 1440 and at 390 beside the live tab for the
+same town, LOOKED AT by you; what a person can see differ goes into STATE in a person's words; they are not pushed (a
+pictures seat takes the owner's set). CLOSE: `LOOK LEDGER 1 BUILT <sha>` (saying which units) or `LOOK LEDGER 1 STOP
+<where>` with a RESUME PLAN a successor can start from alone.
+
+YOUR CONTEXT LINE: 240,000 by your own estimate; a step is not started that cannot be pushed whole. End each message
+to the chair with one line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table:
+unit 1's table (two messages if it must be); unit 2's measure; each pushed step's sha with its arms; a STOP at once;
+the close. Before each new step and before your close, fetch the chair's record and read the chair's entries newer
+than your seating that name your seat (COMMON point 12).
