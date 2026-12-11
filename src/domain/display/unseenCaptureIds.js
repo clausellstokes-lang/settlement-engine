@@ -175,3 +175,22 @@ export function unseenVeilAddresses(overrides, record, served) {
   }
   return { ...overrides, $veil: { ...veil, deltas } };
 }
+
+/**
+ * A COPY HELD BEFORE THE HIDE IS SERVED AS THE TOWN IS (SERVER-VEIL 16; 217 :: `_gallery_unseen_powers`'s twin, the
+ * same rule): a copy of the town a road serves (a share's frozen copy, a narrated copy) with each power whose name, by
+ * the one rule (factionDisplayNameOf), is a hidden name of the town as stored read as hidden, so the served copy is cut
+ * as a copy taken after the hide would be. The copy itself where no power of it needs the mark; no other value and no
+ * key moves. The page reads the copy the server serves; this twin is pinned against the chain.
+ * @param {unknown} value a held copy @param {unknown} record the town as stored @returns {unknown}
+ */
+export function unseenPowers(value, record) {
+  if (!isRec(value)) return value;
+  const ps = value.powerStructure;
+  if (!isRec(ps) || !Array.isArray(ps.factions)) return value;
+  const want = new Set(hiddenPowerNamesOf(/** @type {Record<string, unknown>} */ (isRec(record) ? record : {})));
+  if (!want.size) return value;
+  const marks = (/** @type {unknown} */ f) => isRec(f) && want.has(factionDisplayNameOf(f));
+  if (!ps.factions.some((f) => marks(f) && /** @type {Record<string, unknown>} */ (f).hidden !== true)) return value;
+  return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true } : f)) } };
+}

@@ -128,6 +128,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_veil_card_id(text,jsonb)": 'NOBODY',
   "_gallery_veil_cards(jsonb)": 'NOBODY',
   "_gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)": 'NOBODY',
+  "_gallery_unseen_powers(jsonb,jsonb)": 'NOBODY',
   "_gallery_dm_full_json(jsonb)": 'ANYONE',
   "_gallery_map_backdrop(jsonb)": 'ANYONE',
   "_gallery_npc_key(jsonb)": 'ANYONE',

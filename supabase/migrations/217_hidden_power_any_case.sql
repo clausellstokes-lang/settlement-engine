@@ -40,6 +40,11 @@
 --     name names the card the served page mints from the served name. An id is parsed whole by its grammar and a string
 --     is compared whole: no part of a string that is not parsed moves, and no key moves. A record that hides nothing, or
 --     holds no such id, is served as before.
+--   (12; SERVER-VEIL 16) A COPY HELD BEFORE THE HIDE IS SERVED AS THE TOWN IS: what a visitor is served of a town whose
+--     maker hid a power carries no form minted from the hidden name on any copy of the town a road serves, whenever the
+--     copy was taken: a share's frozen copy and a narrated copy are cut as a copy taken after the hide would be. The cure
+--     is on the served copy only; the stored row, its copies and every stored address are untouched; no key moves; a
+--     town that hides no power is served as before.
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -120,6 +125,10 @@
 --   (11) public.get_gallery_dossier: 216's body but for its overrides column; public._party_link_served: 215's body but
 --       for the overrides it serves: each passed through (10)'s _gallery_unseen_veil_addresses with the record stored and
 --       the record served, each read once (none where the maker shares the DM's whole record). Their grants stand.
+--   (12) public._gallery_unseen_powers(jsonb, jsonb): a held copy with each power whose name ((2b)) is a hidden name of the
+--       town as stored read hidden (a town that stamps no power hidden reads no names). NEW, closed to every client role. get_gallery_dossier reads a narrated copy (not under Reveal DM) and
+--       a share's frozen copy (not under Reveal DM) through it with the town it serves; _party_link_served
+--       reads a narrated copy through it. Client twin: src/domain/display/unseenCaptureIds.js :: unseenPowers (pinned).
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -139,6 +148,8 @@
 --   public._gallery_veil_card_id(text, jsonb), public._gallery_js_or(jsonb, text[]), public._gallery_js_text(jsonb, text),
 --   public._gallery_unseen_capture_ids(jsonb, text[]), public._gallery_unseen_capture_id(text, text[]),
 --   public._gallery_stable_part(text) (after the bodies above that call them).
+--   (12): re-apply this file's (11) bodies without their calls of public._gallery_unseen_powers, then drop function if
+--   exists public._gallery_unseen_powers(jsonb, jsonb).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 --   (8) and (9): none (a revoke stands; no client calls them), and do NOT revoke (8)'s grant on reversal: on a hosted project the same grant stood before this file by the
 --   default privileges, and a revoke would refuse every owner's save of a map.
@@ -155,6 +166,8 @@
 --   tests/security/servedVeilAddresses.pglite.test.jsx ((10)'s hides, SERVER-VEIL 15: no address of a card the page does
 --   not draw, the hides hold on every road the maker took, the page the same with and without an entry left out, the
 --   maker's row, the hard names, each served card's id as the page's, and the twin).
+--   tests/security/servedHeldCopies.pglite.test.jsx ((12), SERVER-VEIL 16: a frozen copy and a narrated copy taken before the
+--   hide, both roads and the production door, beside their controls; the maker's row; a town that hides nothing; the twin).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -1437,6 +1450,41 @@ revoke execute on function public._gallery_world_snapshot_is_safe(jsonb) from pu
 revoke execute on function public._gallery_apply_member_overrides(jsonb, jsonb, jsonb, boolean, boolean, boolean)
   from public, anon, authenticated;
 
+-- ── (12) a copy held before the hide (SERVER-VEIL 16) ────────────────────────────────────────────────────────────
+create or replace function public._gallery_unseen_powers(value jsonb, record jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  names text[];
+begin
+  -- a held copy of the town (a share's frozen copy, a narrated copy) with each power whose name (the one rule, (2b)) is a
+  -- hidden name of the town as stored read hidden, so (6) cuts it as a copy taken after the hide; the copy itself where
+  -- no power needs the mark. A stored town none of whose powers is stamped hidden reads no names.
+  if jsonb_typeof(value #> '{powerStructure,factions}') is distinct from 'array'
+     or jsonb_typeof(record #> '{powerStructure,factions}') is distinct from 'array'
+     or not exists (select 1 from jsonb_array_elements(record #> '{powerStructure,factions}') as f(row)
+                     where jsonb_typeof(f.row) = 'object' and (f.row -> 'hidden') = 'true'::jsonb) then
+    return value;
+  end if;
+  names := public._gallery_hidden_power_names(record);
+  if coalesce(array_length(names, 1), 0) = 0
+     or not exists (select 1 from jsonb_array_elements(value #> '{powerStructure,factions}') as f(row)
+                     where jsonb_typeof(f.row) = 'object' and (f.row -> 'hidden') is distinct from 'true'::jsonb
+                       and public._gallery_power_name(f.row) = any(names)) then
+    return value;
+  end if;
+  return jsonb_set(value, '{powerStructure,factions}', (
+    select jsonb_agg(case when jsonb_typeof(f.row) = 'object' and public._gallery_power_name(f.row) = any(names)
+                          then f.row || '{"hidden": true}'::jsonb else f.row end order by f.ord)
+      from jsonb_array_elements(value #> '{powerStructure,factions}') with ordinality as f(row, ord)));
+end;
+$$;
+
+revoke execute on function public._gallery_unseen_powers(jsonb, jsonb) from public, anon, authenticated;
+
 -- ── (11) the two readers that serve the maker's hides: each one line of its body (10) ──────────────────────────────
 
 -- get_gallery_dossier: 216's body but for the overrides column
@@ -1514,7 +1562,9 @@ as $$
       when s.gallery_share_narrated
         and s.ai_data is not null
         and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object'
-      then s.ai_data -> 'aiSettlement'
+      -- 217 (12): a narrated copy taken before the hide is read with the stored town's hidden powers marked
+      then case when s.gallery_share_dm then s.ai_data -> 'aiSettlement'
+                else public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data) end
       else s.data
     end as j
   ) base
@@ -1525,7 +1575,13 @@ as $$
              public._gallery_dm_full_json(base.j),
              s.gallery_member_overrides, s.gallery_share_dm, s.gallery_importable, false
            ) as data,
-           public._gallery_public_member_overrides(s.gallery_member_overrides, s.gallery_share_dm) as ov
+           -- 217 (12): a share's frozen copy is read with the town's hidden powers marked (not under Reveal DM)
+           public._gallery_public_member_overrides(
+             case when s.gallery_share_dm is not true and jsonb_typeof(s.gallery_member_overrides #> '{$veil,snapshot}') = 'object'
+                  then jsonb_set(s.gallery_member_overrides, '{$veil,snapshot}',
+                         public._gallery_unseen_powers(s.gallery_member_overrides #> '{$veil,snapshot}', base.j))
+                  else s.gallery_member_overrides end,
+             s.gallery_share_dm) as ov
   ) srv
   where s.public_slug = dossier_slug
     and s.is_public = true
@@ -1555,7 +1611,8 @@ as $$
       when s.gallery_share_narrated
         and s.ai_data is not null
         and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object'
-      then s.ai_data -> 'aiSettlement'
+      -- 217 (12): a narrated copy taken before the hide is read with the stored town's hidden powers marked
+      then public._gallery_unseen_powers(s.ai_data -> 'aiSettlement', s.data)
       else s.data
     end as j
   ) base
