@@ -5,6 +5,7 @@ import { selectTierForGrid } from '../store/selectors.js';
 import {GOODS_MODIFIERS_BY_TIER} from '../data/tradeGoodsData';
 import {TIER_ORDER} from '../generators/helpers';
 import { useFoldState } from './generate/foldState.js';
+import { wordsOf, everyWord } from './generate/searchWords.js';
 
 // ON THE SHEET (SITE-PAGE CREATE I, 2026-12-09, section (e)): the panel's one caller is Create Advanced's "Trade
 // Dynamics" fold, so it is drawn by Create's own stylesheet (src/styles/createForms.css, `cr-good*` and `cr-goods*`
@@ -93,9 +94,12 @@ export function goodsOfTier(tier) {
   return getGoodsForTier(tier);
 }
 
+// SITE-PAGE CREATE R, cures (f) and (j): a good matches when every word of the text is found, in any order, in its name,
+// its description or its category (searchWords.js).
 export function goodsMatching(goods, search) {
+  const words = wordsOf(search);
   return search
-    ? goods.filter(g => g.name.toLowerCase().includes(search.toLowerCase()) || (g.desc||'').toLowerCase().includes(search.toLowerCase()) || (g.category||'').toLowerCase().includes(search.toLowerCase()))
+    ? goods.filter(g => everyWord(words, [g.name, g.desc, g.category]))
     : goods;
 }
 

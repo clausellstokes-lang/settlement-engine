@@ -540,6 +540,7 @@ export default function InstitutionalGrid({ query = '' } = {}) {
   );
 }
 import { useFoldState } from './generate/foldState.js'; // SITE-PAGE CREATE Q, cure (a), at the foot so no line above moves (proseNumerics' exact identity)
+import { wordsOf, everyWord } from './generate/searchWords.js'; // SITE-PAGE CREATE R, cures (f) and (j), at the foot so no line above moves (proseNumerics' exact identity)
 import { forcedHouseNotesOf } from './forcedHouseNotes.js'; // FORCED-A (2), at the foot so no line above moves (proseNumerics' exact identity): the configuration's notes on a required house
 
 // The grid's filter, its memo's body moved verbatim (SITE-PAGE CREATE L, commit 2a) so the one search of Create's
@@ -547,12 +548,12 @@ import { forcedHouseNotesOf } from './forcedHouseNotes.js'; // FORCED-A (2), at 
 // hook below it, so no line above moves (proseNumerics' exact identity).
 export function institutionsMatching(magicFiltered, search, filterMode, toggles, tier) {
   if (!search && filterMode === 'all') return magicFiltered;
-  const q = search.toLowerCase();
+  const words = wordsOf(search);   // SITE-PAGE CREATE R, cures (f) and (j): every word, in any order
   const result = {};
   Object.entries(magicFiltered).forEach(([cat, insts]) => {
     const filtered = Object.fromEntries(
       Object.entries(insts).filter(([name, def]) => {
-        const matchSearch = !search || name.toLowerCase().includes(q) || def.desc?.toLowerCase().includes(q);
+        const matchSearch = !search || everyWord(words, [name, def.desc]);
         if (!matchSearch) return false;
         if (filterMode === 'forced') {
           const st = getToggleState(toggles, tier, cat, name);

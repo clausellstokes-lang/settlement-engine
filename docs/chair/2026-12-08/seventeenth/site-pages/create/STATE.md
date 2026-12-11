@@ -2521,3 +2521,53 @@ Shown"; "Reset" -> "Reset Shown"; "Exclude All" -> "Exclude Shown" while the lis
 The arm with the new words against the strip of 652851610: 10 failed (red); at this commit the file 35 passed, 2 skipped;
 the strip's file restored with its sha256 shown equal (20475000cca9200c). The walk of point (6) with the new words: 2
 passed, exit 0; `createAdvancedCensus` (as drawn) and `toggleGridBulkControls` 8 passed, the census unedited. eslint clean.
+
+### (k)'S PICTURE: PUSHED ALONE, 652851610 (sent to the chair at once with (k)'s sha)
+`pictures-r-strip/`: Designer mode at 1440 by 900, "Available Services" opened, its strip at rest ("Force All", "Reset",
+"Exclude All") beside the same strip under "guild" ("Force shown", "Reset shown", "Exclude shown", the line "23
+matches"); a production build of a9a713b5f by `tools/shootStrip.mjs` (new), a stand-in member. Both looked at before the
+push. One sentence of its README reworded in the next commit (what a filter alone does), no fact changed.
+
+### CURES (f) AND (j), SPACES AT THE ENDS AND EVERY WORD IN ANY ORDER (the owner's word, E-48 point 2): BUILT (this commit)
+GUARANTEE: THE TEXT IS CUT INTO WORDS AT ITS SPACES; A ROW MATCHES WHEN EVERY WORD IS FOUND, IN ANY ORDER, IN WHAT THE ROW
+IS SEARCHED BY (INSTITUTIONS: ITS NAME OR DESCRIPTION; SERVICES: THE HOUSE'S KEY OR A SERVICE'S NAME OR DESCRIPTION; TRADE:
+A GOOD'S NAME, DESCRIPTION OR CATEGORY), LETTERS' CASE COUNTING FOR NOTHING AS BEFORE; SO THE SPACES AT THE TEXT'S ENDS AND
+A RUN OF SPACES INSIDE IT COUNT FOR NOTHING, AND A TEXT OF SPACES IS NO TEXT. THE FIELD KEEPS WHAT WAS TYPED. A TEXT OF ONE
+WORD MATCHES EXACTLY AS BEFORE.
+MEASURED: three places decide a match, and only three: `institutionsMatching` (InstitutionalGrid.jsx), `servicesMatching`
+(ServicesTogglePanel.jsx), `goodsMatching` (TradeDynamicsPanel.jsx); every count hook, every panel's list, every group's
+opening and every fold's opening read through them. They change together.
+THE MEANS: `src/components/generate/searchWords.js` (new): `wordsOf` (the lowercased words), `searchText` (the words joined
+by one space), `everyWord` (every word found in one of the row's strings). The three matchers call `everyWord` with the
+strings each searched before. `ConstraintFolds` keeps the typed text for the field and hands the folds, their counts and
+the panels `searchText(typed)`. InstitutionalGrid's import stands at the file's foot and its line 249 is where it was.
+THE PIN: its nine texts are each one word, so none moves (the arms "commit 2a" and "point (2)" green and unedited by
+this cure): nothing re-taken, nothing for the owner's signing.
+THE ARM, `sectionSearch.test.jsx` "SITE-PAGE CREATE R, cures (f) and (j)", ten tests: (f) "guild", " guild", "guild "
+and "  guild  " give each fold the same line and open state, the field keeping each as typed, and "   " leaves every fold
+as at rest; for each fold, two words that stand apart in a row ("guild assassins", "goods guild") match in either order
+and with a run of spaces between, the first word alone matching more; one word found nowhere ("... zzqx") matches
+nothing and shuts the fold; and cure (c)'s arm under two words ("guild s"; Trade "goods manufactured"): one row forced
+and one excluded, the line equals the rows shown under each filter. RED AT 652851610 (the arm in a scratch worktree of
+it): 7 failed (the three "nothing" tests hold under the phrase rule too). GREEN at this commit: 10 of 10; the file 45
+passed, 2 skipped (the walks).
+PLANTS, each red, each file restored with its sha256 shown equal: J1 Institutions' phrase rule put back (2 failed;
+InstitutionalGrid.jsx dcd7b6990c7e7439); J2 Services' (2 failed; ServicesTogglePanel.jsx 9da4a58c82e5c1a1); J3 Trade's
+(2 failed; TradeDynamicsPanel.jsx 12e9570031a119b1); J4 "any word" in place of "every word" (5 failed; searchWords.js
+653fa608a7457203); F1 the section handing the typed text unread (1 failed, the text of spaces;
+LayeredConfigurationPanel.jsx c957c55755cc073d).
+FOR THE OWNER (f) and (j), his to strike: 1. Several words now find a row that holds every one of them, in any order
+and in any of its fields (old: they were found only as one exact phrase, so "guild assassins" found nothing). 2. A space
+typed before or after the words, or two spaces between them, changes nothing (old: "guild " found about half as many);
+a field holding only spaces searches nothing. No word on the page changed.
+THE READER'S TABLE, ADDED: | tests/components/sectionSearch.test.jsx | (no describe) | "SITE-PAGE CREATE R, cures (f) and
+(j)": ten tests, as above | (no existing test's text edited by (f) and (j)).
+WALKS (each end read through a file; by a slip of this seat's in launching, the walks and the gates ran twice at once,
+and both runs are green): `CREATE_ADVANCED_REQUESTS=1` on `sectionSearch.test.jsx` -t "point \(6\)": 2 passed, exit 0
+(to 23:03:30 UTC); on `createAdvancedCensus.test.jsx`: 4 passed (4), exit 0 (to 23:11:07 UTC), the expectation unedited:
+NO REQUEST MOVED. GATES: (k)'s list, 65 green; `proseNumerics` red, its failure identical line for line to the base's.
+eslint clean on the six files. BROWSER CASES (the scratch config): held 4 of 4, echo 2 of 2 (23:16 UTC).
+FOR THE JOINER: new lane file `src/components/generate/searchWords.js`; no shared file touched.
+RESUME PLAN, CURRENT: built (k), its words' case, (f) and (j). NEXT, by the chair's order of 22:53 UTC (E-62 point 3):
+the held field's edges (measure at 1440 and 390, two lines to the chair; the cure if small, with one picture old beside
+new pushed alone), then (g) with (l), (m), (b), (d), (e), (h), and (i) at the close.

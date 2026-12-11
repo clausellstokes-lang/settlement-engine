@@ -13,6 +13,7 @@ import { classifyService } from '../generators/services/serviceClassifier.js';
 import { resolveServiceCatalogKey } from '../generators/services/institutionServices.js';
 import { serviceLabel } from '../domain/display/servicesDisplay.js';
 import { useFoldState } from './generate/foldState.js';
+import { wordsOf, everyWord } from './generate/searchWords.js';
 
 // Card-click cycle: allow → force → exclude → allow
 // On the sheet (SITE-PAGE CREATE P, unit 3, as Trade's goods): a row over a hairline, drawn by the classes `cr-good*`
@@ -71,12 +72,14 @@ export function instServiceMapOf(currentCatalog) {
   return map;
 }
 
+// SITE-PAGE CREATE R, cures (f) and (j): a house matches when every word of the text is found, in any order, in its key or
+// in a service's name or description (searchWords.js).
 export function servicesMatching(instServiceMap, search) {
+  const words = wordsOf(search);
   return (
     search
     ? Object.fromEntries(Object.entries(instServiceMap).filter(([key, {services}]) =>
-        key.toLowerCase().includes(search.toLowerCase()) ||
-        Object.entries(services).some(([n,d]) => n.toLowerCase().includes(search.toLowerCase()) || (d.desc||'').toLowerCase().includes(search.toLowerCase()))
+        everyWord(words, [key, ...Object.entries(services).flatMap(([n,d]) => [n, d.desc])])
       ))
     : instServiceMap
   );

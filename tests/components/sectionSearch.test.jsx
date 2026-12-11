@@ -608,3 +608,70 @@ describe('SITE-PAGE CREATE R, cure (k): the three bulk buttons act on what the p
     });
   }
 });
+
+// ---- SITE-PAGE CREATE R, cures (f) and (j) (the owner's word, E-48 point 2; E-42 point 3 (f)) ----
+// (f) THE TEXT IS MATCHED WITHOUT THE SPACES AT ITS ENDS, AND A RUN OF SPACES INSIDE IT COUNTS AS ONE; THE FIELD KEEPS
+// WHAT WAS TYPED. (j) EVERY WORD, IN ANY ORDER: the text is cut into words at its spaces and a row matches when every word
+// is found in what the row is searched by, in any order; a text of one word matches as before (the pin's nine texts are
+// each one word, so the pin's figures are unmoved: the arms "commit 2a" and "point (2)").
+const lineOf = (c, id) => actionsOf(c, id);
+// two words that stand apart in a row of each fold, so that neither order is a phrase of it
+const APART = { institutions: ['guild', 'assassins'], services: ['guild', 'assassins'], trade: ['goods', 'guild'] };
+describe('SITE-PAGE CREATE R, cures (f) and (j): spaces at the ends, a run of spaces, and every word in any order', () => {
+  test('(f) " guild", "guild " and "guild" count the same in each fold, and the field keeps what was typed', () => {
+    const c = drawSection();
+    const seen = {};
+    for (const text of ['guild', ' guild', 'guild ', '  guild  ']) {
+      typeText(text);
+      expect(screen.getByRole('textbox', { name: FIELD }).value).toBe(text);
+      seen[text] = FOLDS.map((id) => [lineOf(c, id), isOpen(c, id)]);
+    }
+    expect(seen[' guild']).toEqual(seen.guild);
+    expect(seen['guild ']).toEqual(seen.guild);
+    expect(seen['  guild  ']).toEqual(seen.guild);
+    expect(seen.guild.map(([l]) => l)).toEqual(FOLDS.map((id) => `${PIN.texts.guild[id].rows.length} matches`));
+    typeText('   ');                                            // a text of spaces is no text: every fold as at rest
+    expect(screen.getByRole('textbox', { name: FIELD }).value).toBe('   ');
+    expect(FOLDS.map((id) => [lineOf(c, id), isOpen(c, id)])).toEqual(FOLDS.map(() => [null, false]));
+  });
+  for (const id of FOLDS) {
+    test(`${LABEL[id]}: two words that stand apart in a row match it in either order; a run of spaces counts as one`, () => {
+      const [a, b] = APART[id];
+      const c = drawSection();
+      const lines = [];
+      for (const text of [`${a} ${b}`, `${b} ${a}`, `${b}   ${a}`, ` ${a} ${b} `]) {
+        typeText(text);
+        expect(isOpen(c, id)).toBe(true);
+        lines.push(lineOf(c, id));
+      }
+      expect(lines[0]).not.toBe('No matches');
+      expect(new Set(lines).size).toBe(1);
+      typeText(a);
+      expect(lineOf(c, id)).not.toBe(lines[0]);                       // the first word alone matches more rows than both
+    });
+    test(`${LABEL[id]}: two words of which one is found in no row match nothing`, () => {
+      const c = drawSection();
+      typeText(`${APART[id][0]} zzqx`);
+      expect(lineOf(c, id)).toBe('No matches');
+      expect(isOpen(c, id)).toBe(false);
+    });
+    test(`${LABEL[id]}: under two words, one row forced and one excluded: under each filter the line equals the rows shown`, () => {
+      const c = drawSection();
+      typeText(id === 'trade' ? 'goods manufactured' : 'guild s');
+      expect(isOpen(c, id)).toBe(true);
+      pressIn(c, id, 'Expand All');
+      click(firstRows(c, id)[0]);                                  // forced
+      const second = firstRows(c, id)[1];
+      click(second); click(second);                                // excluded
+      const seen = {};
+      for (const f of ['Forced (1)', 'Excluded (1)', 'All']) {
+        pressIn(c, id, f);
+        const n = shownRows(c, id);
+        seen[f] = n;
+        expect(lineOf(c, id)).toBe(n === 0 ? 'No matches' : n === 1 ? '1 match' : `${n} matches`);
+      }
+      expect(seen['Forced (1)']).toBe(1);
+      expect(seen['All']).toBeGreaterThan(1);
+    });
+  }
+});

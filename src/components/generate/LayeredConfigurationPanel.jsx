@@ -45,6 +45,7 @@ import TradeDynamicsPanel, { useGoodsMatchCount } from '../TradeDynamicsPanel.js
 import { StripSearch } from '../ControlsStrip.jsx';
 import CharacterPresetCard from './CharacterPresetCard.jsx';
 import { FoldState, heldSetter } from './foldState.js';
+import { searchText } from './searchWords.js';
 import ResetConstraintsButton from './ResetConstraintsButton.jsx';
 import PlaceInRegionCard from './PlaceInRegionCard.jsx';
 import Disclosure from '../primitives/Disclosure.jsx';
@@ -111,7 +112,10 @@ function matchWords(n) {
  * @enforced-by tests/components/sectionSearch.test.jsx
  */
 function ConstraintFolds() {
-  const [query, setQuery] = useState('');
+  const [typed, setTyped] = useState('');
+  // SITE-PAGE CREATE R, cures (f) and (j): the field keeps what was typed; the folds, their counts and the panels read it
+  // as the search reads it, its words joined by one space (no spaces at its ends; a text of spaces is no text).
+  const query = searchText(typed);
   const [restOpen, setRestOpen] = useState({});
   const [queryOpen, setQueryOpen] = useState({});
   // Each fold's panel's insides (cure (a)), by fold id; in memory only.
@@ -130,8 +134,8 @@ function ConstraintFolds() {
     trade: useGoodsMatchCount(query, filterOf('trade')),
   };
   const onQuery = (text) => {
-    setQuery(text);
-    if (!text) setQueryOpen({});
+    setTyped(text);
+    if (!searchText(text)) setQueryOpen({});
   };
   const openOf = (id) => (query ? (queryOpen[id] ?? matched[id] > 0) : !!restOpen[id]);
   const setOpenOf = (id) => (next) => (query
@@ -140,7 +144,7 @@ function ConstraintFolds() {
   return (
     <>
       <div className="cr-search">
-        <StripSearch search={query} setSearch={onQuery} placeholder="Search institutions, services and goods" />
+        <StripSearch search={typed} setSearch={onQuery} placeholder="Search institutions, services and goods" />
       </div>
       <div className="cr-folds">
         {DEEP_SECTIONS.map((s) => (
