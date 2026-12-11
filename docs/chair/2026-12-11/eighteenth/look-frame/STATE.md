@@ -113,3 +113,75 @@ No new words: "Jump to" is the sample's, already on his list. The list's entries
 
 ## FOR THE OWNER'S SIGNING
 Nothing. No figure, record, budget or pin moves.
+
+## THE RECORD AFTER UNIT 1 (read 18:17 UTC, 03a7439406)
+- E-36 point 6 RULED the two things drawn less, as built: (a) THE GLIDE IS NOT CARRIED; (b) THE PAGE'S WIDTH IS NOT THE
+  LIST'S TO SET: whoever mounts the list gives the page its width by a class of the mount's own, armed then, so that the
+  column stands in one place with or without a list (R3). Nothing of unit 1 changes.
+- E-34 (the pattern's ten conditions, written 17:42 UTC) WAS NOT IN THE RECORD THIS SEAT READ AT 17:46 UTC (5377a8c58e,
+  whose last entry was E-33); unit 1's guard was written at 17:56 UTC on the start file. E-35 point 4: THE PATTERN'S GUARD
+  MODULE (LOOK LEDGER 2's, the table of states as code) IS NOT ON THE RECORD at 18:17 UTC, so, as that point orders,
+  THE MODULE IS NOT YET APPLIED to the list's players' arm. Today that arm runs two states (the owner's page and the players'
+  page stamped at rest) on both fixture towns, no corpus; it compares the list's entries in the page's order, word for word,
+  and reads the entries' and the row's every attribute it asserts (href, aria-current, the option values). What E-34's
+  conditions (3), (4) and (8) would add is in the resume plan, step 2.
+
+## UNIT 2, THE BAR'S READ-ONLY FORM MEASURED TO A BUILD PLAN (CONFIRMED, 18:18 to 18:24 UTC; read in the code; nothing built)
+THE SECOND CONDITION (W-90): "a visitor has none of the owner's verbs; the title is printed once between the frame and the
+bar (his rule of 2026-12-06 on a name said twice)".
+
+WHAT THE BAR PRINTS TODAY, BY FACE (the bar is `DossierHeaderRow.jsx:54-97`, the dark band: the town's seal, its name, its
+kind · population · route, a threat word and a stress chip where they apply, then the narrative verbs where they are in the
+header):
+| Face | Above the bar (the host's) | The bar | Under the bar | The name printed as a title |
+|---|---|---|---|---|
+| Owner, the draft (`GenerateWizard.jsx:591`) | the wizard's toolbar | NOT DRAWN (`hideHeader`) | the search, the strips | none in the frame |
+| Owner, the saved dossier (`SettlementDossierHero.jsx:78`) | the saved page's own | seal; name RENAMABLE (`EditableInline`, "Edit settlement name"); particulars; threat, stress; the narrative verbs (kept in the header in this read-only mount) | "‹ Library" and the lifecycle spine | once (the bar) |
+| Gallery (`GalleryDetail.jsx:238`) | the host's `h1` with the name, its particulars line | seal; name, plain; particulars; threat, stress; NO VERB in a configured build | "How this was simulated", the search, the strips | TWICE (the host's `h1`, the bar) |
+| Players' link (`PartyLinkView.jsx:38`) | the host's `h1` with the title, "Shared with the players by {author}. This link is private; …" | the same as the Gallery's | the same | TWICE (the host's `h1`, the bar) |
+| Campaign page (`CampaignWorldView.jsx`, closed today) | the map, the member rail (each member a control, "Open the dossier for {name}") | the same as the Gallery's | the same | once (the bar) |
+
+BESIDE THE SECOND CONDITION: (i) NONE OF THE OWNER'S VERBS: held today on every visitor's face of a configured build; in a
+build with no database the narrative verbs show to a visitor ("Generate Narrative", `narrativeEnabled`,
+`OutputContainer.jsx:287`), a development case, named. "How this was simulated" is a reader's verb (it opens the record of
+the simulation) and stays on every face, as today. (ii) THE NAME ONCE: broken today on the Gallery and the players' link,
+where the host's title and the bar both print it.
+
+WHAT THE SHOWN PAGES DRAW: the owner's bar only (S1, F1, F3: "Back", the name with "{kind} · pop. {N}", three owner's
+verbs). NO SHOWN PAGE DRAWS THE READ-ONLY BAR (E-30 point 5: the players' F2 page draws the owner's bar). The live bar's
+seal and its threat and stress chips are drawn on no shown page.
+
+THE BUILD PLAN (each unit red first, beside the live frame, mounted by nothing; each a STOP where row (7) says so):
+1. A SAMPLE PAGE FIRST (the look's own lane, new files and a block of its own in the samples' registry): the read-only bar
+   on the Gallery's face and on the players' link, beside the owner's, for the owner to look at. STOP until drawn: no
+   shown page draws it, and which of the two names stays (the host's title, or the bar's) is a word placement for the
+   owner. THIS SEAT'S READING, for the chair: the host's title is the site's frame (W-90, "the frame round it … is the
+   site's look"), so the bar's read-only form prints no name where the host prints a title (the Gallery, the players'
+   link) and the name where it does not (the campaign page).
+2. THE PART (`src/components/organic/` a file of its own, about 120 lines; its sheet about 60, the bar's rules promoted
+   from the sample's `look.css`, which no live part may import; its guard about 250). Handed exactly what the live header
+   row is handed on a visitor's face (the record's name, kind, population, route, threat, stress; `nameEditable` false;
+   no verbs), field by field (P1), and one thing more from its mount: whether the host prints the title. HELD: on the four
+   faces and both fixture towns, the bar's words equal the live header row's less a named pending list (the seal; the
+   chips as clerk's words, device 9); no owner's verb on any visitor's face; the name exactly once per face; a plant each.
+   The kit's `SheetHead` (device 1) is the sheet head's device; the bar's dark band has none (row (2)).
+3. THE SEAL AND THE CHIPS: the seal is drawn on no shown page, and "no icons that are not logos" is the owner's ruling;
+   the threat and stress chips become clerk's words on the sample first. Each the owner's veto, old beside new.
+4. NOT IN THE READ-ONLY FORM: "How this was simulated" stays the live band it is (a verb on the sample's bar, a band on a
+   visitor's face today); if the bar is to carry it, the kit's `Verb` cannot carry an action (row (7), U3).
+Sizes and the price at the switch: the bar is in no cell of the two stored records (row (4)); its words are in
+`dossier.smoke`, `renameConsolidation` (4 tests), `publicChronicleTab` (7) and the census rows the sameness census keys
+by the strip's labels.
+
+## CLOSE AND RESUME PLAN (written 18:25 UTC)
+UNIT 1 BUILT (83388e3990 red, 5c73fc23ea green); UNIT 2 MEASURED (this section; nothing built). A successor starts here:
+1. `npm ci`; read this file whole; run `sh scripts/gate-tail.sh npx vitest run tests/ui/sectionListLive.test.jsx` (17 of
+   17 expected), the signing tool (202 / 202, EQUAL) and the eighteen walkers by name (the five files and ten tests of
+   "AT SEATING", no more).
+2. THE PATTERN'S GUARD ON THE LIST (E-35 point 4), once LOOK LEDGER 2's module commit is on the record: pick that ONE
+   commit (new files only); run the list's players' arm over every state of the table on both fixture towns and the
+   corpus (E-34 (4)), holding the entries in the page's order against the printed heads (E-34 (3)); show the reader's
+   plants that touch a list red (E-34 (8)), each restored by sha256.
+3. UNIT 2's PLAN, step 1, only on the chair's ruling of the name's place: the read-only bar's sample page, then the part.
+4. The frame's other units (Step 0 row (6)): the index tabs and the bar's verbs wait on the kit's devices, which are the
+   look's own lane's to extend (E-36 point 6); the search's ruled slip can be built beside the live search now.
