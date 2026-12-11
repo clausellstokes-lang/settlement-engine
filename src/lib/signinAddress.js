@@ -27,7 +27,7 @@ export function signInNext() {
 }
 
 /**
- * @returns {{ reason: string, vars: Record<string, string>|null }|null}
+ * @returns {ReturnType<typeof refusalOf>|null}
  */
 export function guardedNextRefusal() {
   const next = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('next');
