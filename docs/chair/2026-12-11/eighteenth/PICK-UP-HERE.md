@@ -476,6 +476,14 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   in view; on a phone one docked row with one control that says "Actions". The sample is amended in that form before
   the rail's part is built. LOOK HOUSES 4 built its unit A (31ba4c6a52): no stray text in a run of names, armed;
   Services' guard is to carry a stopped and a short service by hand.
+- THE SERVER VEIL'S FIRST TABLE IS RULED BY LABEL, AND THE CRIMINAL BAND FOLLOWS THE LIVE TAB (E-53). SERVER-VEIL 16
+  measured five labelled things outside the lane's table (by message only): two do not hold and it cures both in the
+  lane's form; one does not hold by the guarantee's second sentence, cured if its line allows; one holds by the words
+  but not by what the owner means by a hide, so THE GUARANTEE GAINS A SENTENCE FOR A SUCCESSOR (a name a power carried
+  before its maker renamed it is hidden with it), seated from the seat's close message, with one stored field if the
+  measure needs it; one holds. LOOK HOUSES 4 found the premise of E-29 point 2 (d) wrong in two states of the table:
+  the band follows the live tab on every face, and the guard's counter arm follows it. A question of what a visitor is
+  served on a share with no veil mark is put to the server veil's seats; no pushed file says more.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -492,7 +500,7 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
 | 9 | `lane/site-page-compendium-2026-12-08` ba595b3e2b | SITE-PAGE COMPENDIUM 11: what its stop left of units 2 to 7 of T-62 point 5 (the nine sections not yet rebuilt) | not seated |
 | 10 | `lane/site-page-guide-2026-12-08` 6992d475b0 | SITE-PAGE GUIDE 8, from STATE's resume plan: tests and STATE only | not seated |
 | 11 | `lane/paper-cost-2026-12-09` 1293fb17c7 | unit 4; its change one is for the ground's seat to take | not seated |
-| 12 | `lane/server-veil-2026-12-06` 5d7fe53dc2 | a builder for the two finds of its own class, seated by pointer and by guarantee from its reader's close on `lane/server-veil-check-2026-12-09` fdc4fba0f7; then a second reader for the builders' plants; the lane does not join until both are done (the owner's to veto) | SERVER-VEIL 16 SEATED at 20:21 UTC on 2026-12-11 (E-51 point 2), by pointer and by guarantee; then one reader for its cures and the earlier builders' plants |
+| 12 | `lane/server-veil-2026-12-06` 5d7fe53dc2 | a builder for the two finds of its own class, seated by pointer and by guarantee from its reader's close on `lane/server-veil-check-2026-12-09` fdc4fba0f7; then a second reader for the builders' plants; the lane does not join until both are done (the owner's to veto) | SERVER-VEIL 16 SEATED at 20:21 UTC on 2026-12-11 (E-51 point 2), by pointer and by guarantee; its first table ruled by label (E-53); A SUCCESSOR for the guarantee's new sentence, seated from its close message; then one reader for all the cures and the earlier builders' plants |
 | 13 | `lane/dossier-look-f2-2026-12-05` a4d91908b3 over `lane/dossier-look-2026-12-05` 38a5a6a413 | a reader; then its pictures to the owner old beside new, under his veto; then the sweep of the look onto the product, page family by page family, each shown, before the release's READER CLOSE; the foundation's join on the joiner's word | read (LOOK CHECK 1), joined to the fourth join (LOOK MERGE 1 and 2), its pictures sent; THE SWEEP RUNS IN FAMILIES on branches of their own, see the list above: the ledger (LOOK LEDGER 2, with the pattern's guard, E-41), the houses (LOOK HOUSES 3), the frame (no writer; LOOK FRAME 2 briefed, E-43); the ledger's pictures in the app briefed (E-44) |
 | 14 | `lane/shared-controls-2026-12-08` 73caa37fc9 | BUILT; a reader; its second picture set to the owner | not seated |
 | was waiting | `lane/site-defects-e-2026-12-08` 202d9709b9 | the Surveyor's tab on a phone: form B, ruled (E-48 point 8 (b), the third) | SITE-DEFECTS J briefed (E-51 point 6 (b)), not seated |

@@ -2846,3 +2846,34 @@ The pick-up file beside this one is kept current; this file is the record of rul
   - 5. THE COUNT stands at four: LOOK FRAME 2, SITE-PAGE CREATE Q, LOOK HOUSES 4, SERVER-VEIL 16. THE OWNER'S OPEN
     CHOICES OF THE LOOK'S DEVICES ARE NOT OPEN: an earlier chair set them on 2026-12-05 on his deferral of that day
     (`src/design/organic/deviceChoices.js`), each still his to strike; this chair changes none.
+
+- **E-53 THE SERVER VEIL'S FIRST TABLE IS RULED BY LABEL; THE CRIMINAL BAND FOLLOWS THE LIVE TAB (written 20:34 UTC on
+  2026-12-11).**
+  - 1. SERVER-VEIL 16 SENT ITS UNIT 1 TABLE BY MESSAGE (20:27 UTC; its seating tip confirmed; every road measured by
+    execution on local chains, each beside a control). FIVE LABELS, the seat's own, and one word each: FROZEN, does
+    not hold; NARRATED, does not hold; STALE, does not hold, by the guarantee's second sentence alone; FORMER, holds
+    by the guarantee's words; WORLD, holds. The particulars are with the chair and the seat and in no file.
+  - 2. RULED, and sent to the seat by message between 20:31 and 20:34 UTC. (a) THE TABLE IS ACCEPTED. FROZEN and
+    NARRATED are cured by this seat in the lane's form (on the served copy only, nothing stored, no key, the server
+    and its twin together, each arm red first with its plant); STALE if its line allows. (b) FORMER IS NOT A STOP. It
+    holds by the words the lane has, and the seat builds nothing for it. It is INSIDE WHAT THE OWNER MEANS BY A HIDE
+    (his word of 2026-12-11 on the frozen copy is the strict reading), so THE GUARANTEE GAINS A SENTENCE, FOR A
+    SUCCESSOR: A NAME A POWER CARRIED BEFORE ITS MAKER RENAMED IT IS HIDDEN WITH IT. Its builder measures first which
+    form costs least; one new stored field may be given it, the chair's to rule since E-49 and the owner's to strike.
+    The seat's close message says what a cure would need; the successor is seated from that message, by pointer and by
+    guarantee. (c) ONE ROW MORE IS ASKED OF THE SEAT if its line allows, label UNMARKED: on a share that carries no
+    veil mark, is the default set applied to what a visitor is served, and which writer leaves a share so. The chair
+    rules on that fact when it has it.
+  - 3. LOOK HOUSES 4 FOUND, WITH SERVICES' GUARD ON THE PATTERN'S MODULE, THAT THE PREMISE OF E-29 POINT 2 (d) DOES
+    NOT HOLD IN TWO STATES OF THE TABLE (its message of 20:28 UTC): the earlier seat's measure had met only the
+    owner's page and the players' page at rest. RULED, and sent to the seat by message between 20:31 and 20:34 UTC:
+    THE BAND FOLLOWS THE LIVE TAB ON EVERY FACE AND IN EVERY STATE. The twin draws the band wherever the live tab
+    prints the criminal category, from the same record and the same props, and decides no audience of its own; the
+    guard's counter arm expects exactly one band on every page where the live tab prints the category and none
+    anywhere else, in every state, with its plant. E-29 point 2 (d) and (e) are corrected so. A QUESTION OF WHAT A
+    VISITOR IS SERVED CAME WITH IT; it is not the twin's matter and is put to the server veil's seats (point 2 (c));
+    no pushed file says more.
+  - 4. THE PATTERN'S TABLE PAID AGAIN: this is the third thing today that a guard on all of the table's states has
+    found and a guard on two states could not (E-51 point 1 has the other two).
+  - 5. THE COUNT stands at four. The chair's check-in of 20:27 UTC found nothing unseen; the next is set for 21:05
+    UTC.
