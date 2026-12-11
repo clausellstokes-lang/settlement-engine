@@ -2015,3 +2015,51 @@ ended (`el.getAnimations()`, each `finished` awaited in the page), never by a sl
 The other arms that read a face through `boxOf` (SIGNIN 10 unit A, SIGNIN 11 unit 0) are green in the whole run. Lint
 clean. THE READER'S TABLE: `boxOf` read the face at once, and now reads it after the button's own transitions end; the
 same guarantee (a plain button's face, not gold).
+
+### RESUME PLAN (after SIGNIN 14)
+
+BUILT AND PUSHED by this seat: P5 (`7d83f4da4`); P6 (`23daff479` ruling (i)'s tool, `8339410f5` the three page files,
+`f98208481` ruling (ii)'s last arms and STATE); the flake's cure (`8bb9a9956`, the chair's ruling E-16 point 6). PUT
+DOWN: nothing (no step partly built). NOT STARTED: P7, P8, P9, at this seat's context line (P7's three roads, each with
+its arm and plants, could not be pushed whole inside it). Follow START-SITE-PAGE-SIGNIN-12.txt's P7 to P9 word for word,
+with START-SITE-PAGE-SIGNIN-14.txt's change to P8 (a measure only) and the chair's entries E-12 point 5, E-16 point 6 and
+E-19 point 4 on the record; this plan only adds what this seat learned.
+1. P7, A ROAD A COMMIT, EACH ITS OWN ARM (red first at its base: the road travels to the address and the reader loses the
+   page; green: the pop-up opens over the page the reader is on, the address unchanged; plant: the road restored):
+   - G2, the Compendium: `src/components/compendium/CustomContentGate.jsx:68`, `navigate('signin')`. The store's
+     `setAuthModalOpen(true)` (`src/store/uiSlice.js:74`) opens the pop-up in sign in, the form the road reaches today.
+   - G3, the Library: `src/components/SettlementsPanel.jsx:775` passes `onSignIn={() => onNavigate?.('signin')}` to
+     `SaveQuotaMeter` (`src/components/settlements/SaveQuotaMeter.jsx:133` calls it). Change the one call.
+   - G14, the Guide: `src/components/howto/LivingWorldTab.jsx:53` (`saves: 'register'`) and `:85`. A FINDING FOR THE
+     CHAIR BEFORE IT IS BUILT: `setAuthModalOpen` takes a boolean only, and a pop-up opened by a button always opens in
+     sign in (`App.jsx:886` mounts `AuthModal` with no `initialMode` unless the view is an address). This road reaches
+     CREATE ACCOUNT today; opening the pop-up in place would reach sign in, which is the start file's STOP ("a way in no
+     longer reaches its form"). Ask the chair: a mode carried by the store (a field of `uiSlice`, not persisted, and a
+     line in `App.jsx`, which stands at its ceiling, ruling (iii)), or the road left as it is. Build G2 and G3 first.
+   - NOT BUILT, listed in STATE with their files and the reason (the start file): the map's two roads (G4
+     `SettlementPalette.jsx:176` to `RealmLockedGate.jsx:160`; G5 `useRealmInspector.js:268`), the map tabled by the
+     owner; the dossier's rung (G6 `BuyThisDossier.jsx:131` from `DossierActionBand.jsx:79` and
+     `SettlementDetailActions.jsx:83`), the dossier's directories in no file list of the rebuild.
+   - In a page file another lane rebuilds, change the one call and nothing else; list the lines in STATE for the joiner.
+2. P8, A MEASURE ONLY: the three mail pages (/set-new-password, /verify-email, /confirm-email) on the tip at 1440 x 900
+   and 390 x 844: the first line's top and the last line's or control's foot against the sheet's own box; figures in
+   STATE; one line to the chair; change nothing; name any file and line of this lane that already declares such a room.
+   The configured build (`proofPages.mjs build`) serves them; on it /set-new-password shows its no-session phase.
+3. P9, a scratch-tree measure only, one paragraph to the chair; `redirectTo` in `src/lib/auth.js` (line 171 at the
+   measure's read) is NOT changed.
+THE COMPARISON OF RECORD at each step's tip (E-19 point 4): (a) the field table against the base file, the same rows as
+`signin14/fieldTable-rows-new-tool.txt` (three DIFFER: the mail pages' presses), no other; (b) against
+`signin14/fieldTable-p6.json` (EQUAL WHOLE to `fieldTable-tip-firstlap.json`), EQUAL WHOLE. A NOT EQUAL in (b) goes to the
+chair with its lines before the step is pushed.
+SETUP: `npm ci`; the clone may be shallow: `git fetch --unshallow origin lane/site-page-signin-2026-12-08` before the
+readers ratchet (`scripts/check-observed-shape-readers.mjs` reads history); `proofPages.mjs build --tree . --work <dir>`
+(about 2 minutes); the field table (`tools/fieldTable.mjs --dist <dir>/configured`) about 10 minutes, in the background;
+the arms: `PW_CHROMIUM=/opt/pw-browsers/chromium sh scripts/gate-tail.sh npx playwright test
+e2e/signin-one-container.spec.js e2e/signin-escape-and-new-password.spec.js --project chromium --trace off` (48 tests,
+about 90 seconds; the repository's own config, the specs read `PW_CHROMIUM`). THE BASE'S OWN REDS at `8bb9a9956`:
+`voiceMechanics` 2, `negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`, `phoneChromeFloor.census` 1
+(its block with the three address rows of SIGNIN 12), `sourceCitationIntegrity.walker` ARM 2 (26 rows, all in the words
+lane's `parts/ABOUT.md`), `dossierProseManifest` 3, `vendorPdfLazy` 4 (with VERIFY_DIST), the readers ratchet
+(`settlementContentRuntime.js`). App.jsx at exactly its 600-line ceiling.
+
+SITE-PAGE SIGNIN 14 STOP <P7, before it>: P5 and P6 BUILT (the arms that the mail pages and the pop-up's own controls reach the pop-up in its form; the three page files gone with their tests rewritten to the pop-up and nothing a visitor meets moved), the P1 arm's flake cured; P7 to P9 not started, at the seat's context line; G14's mode asked of the chair in the RESUME PLAN
