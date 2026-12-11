@@ -61,6 +61,7 @@ Services is to be photographed later, with the tools of this seat.
 | `09-cut-status-word.png` | owner's page, 1440 and 390 | a house with its status word ("Vulnerable") |
 | `10-cut-help.png` | owner's page, 1440 and 390 | the "?" at rest and under the pointer, and what it opens |
 | `11-cut-fabric.png` | owner's page, 1440 and 390 | the town's fabric (this town has one entry) |
+| `12-cut-voice-line.png` | owner's page of a SECOND town, 1440 and 390 | a house with a quoted voice line (the first town prints none) |
 
 `figures.json` holds the figures quoted below as the tool wrote them.
 
@@ -108,8 +109,12 @@ closer together on the right.
 **Where each kind of link stands.**
 - *The roll's own links* are drawn in the rebuilt form on the right: the contact ("Connection: ..."), each name of a
   Backs line, and each name of a Services line. They are visible on every house in 01 to 09.
-- *A link inside a quoted voice line* (the live voice line, which keeps the old link form on the rebuilt tab by the
-  seat's own record): THIS TOWN PRINTS NO QUOTED VOICE LINE AT ALL, on either side, so no picture shows one.
+- *A link inside a quoted voice line*: THERE IS NONE TO SHOW. At this commit the live voice line on a house prints its
+  quote and its speaker as plain words, with no link (`src/components/primitives/CardVoice.jsx`), on both sides. The
+  first town prints no voice line at all. So a second town was made the same way (Qarakher, a city of 14,861, seed
+  `houses-pictures-3`, sha256 `4d5ae460bf05d595387ee98268bd6277b35f02022af73bede369f19d3846b880`), and its Fuller is
+  shown in picture 12. On its owner's page two houses carry a voice line, on both sides, and neither line holds a link.
+  So this tab cannot show two kinds of link side by side: every link it draws is drawn in the rebuilt form.
 - *A link inside a house's description*: this town's descriptions name no other entry, on either side, so no picture
   shows one either.
 
@@ -148,6 +153,11 @@ dark stripe. On the right it stops short of the tab's edges, and the next house'
 - SEEN ON BOTH SIDES at 390: the opened tip begins at 341 px and is 220 px wide on the left and 288 px on the right, so
   it lies off the screen's right edge and nothing of it shows.
 
+**A house with a quoted voice line (12, the second town).** The voice line is the live part on both sides: the same
+quote, the same speaker, and on the owner's page the same DM note under it. On the left the quote is in the sans face
+at the size of the description. On the right it is in the serif face it takes from the rebuilt tab, set smaller than
+the description beside it. Neither side draws a link in it.
+
 **The town's fabric (11).**
 - Left: the heading "The fabric of the place" is a muted serif title.
 - Right: the heading is in red small capitals between two hairlines, and the entry's category ("Infrastructure") stands
@@ -158,7 +168,9 @@ dark stripe. On the right it stops short of the tab's edges, and the next house'
 
 - **Services**, every cut asked of it (its folds, the criminal services' black band and its absence on a players'
   page), and the frame's rebuild.
-- A quoted voice line, and a link inside one or inside a description: this town prints none.
+- A link inside a voice line, which this commit never draws, and a link inside a house's description, which neither
+  town prints.
+- The second town's other pages: only the one cut (12) was taken of it.
 - The owner's page in edit mode (the Backs editor, the "✎ Edit" and "✎ YOU" marks), a custom house, a house in a crisis,
   and the "ordinary times" line: none is in this town's state as made.
 - A real touch on a phone: the pointer in every picture is a mouse pointer.
@@ -171,7 +183,7 @@ dark stripe. On the right it stops short of the tab's edges, and the next house'
 - The 9.6 px start of every wrapped row on the rebuilt tab, against the record's word that it starts at the label's
   edge.
 - The rebuilt tab's "?" that the keyboard cannot reach.
-- That this town shows no voice line.
+- That the voice line draws no link at this commit, so the two kinds of link the record asks for cannot both be shown.
 - A correction to one line of the houses' STATE: it says the live tab draws each name in gold and bold. In the app at
   this commit the live tab draws its names in near-black ink at weight 600 with a half-gold underline. The gold at weight
   700 is the link's own default, which the live tab overrides.
