@@ -208,7 +208,7 @@ async function mount(el, rec, voices) {
 
 /** (c)'s rows: the live tab's cards, gaps, exports and chips, and the ledger's entries and roll items, by section. */
 const liveRowsOf = (c) => ({
-  entries: [...c.querySelectorAll('div[style*="border-left"]')].filter((el) => el.style.borderLeftWidth === '3px' || /^3px/.test(el.style.borderLeft || '')).length,
+  entries: [...c.querySelectorAll('div')].filter((el) => el.style.borderLeftWidth === '3px' && !el.querySelector('button[aria-expanded]')).length, // a card, a gap, an export each draws a 3 px rule (a Section's accent rule holds its fold's button)
   chips: [...c.querySelectorAll('span[style*="padding: 2px 9px"]')].length,
   digits: (c.textContent.match(/\d+/g) || []).sort().join(','),
 });

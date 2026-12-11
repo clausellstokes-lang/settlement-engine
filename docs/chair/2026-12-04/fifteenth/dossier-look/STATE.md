@@ -76,6 +76,74 @@ The grade's, the gap's and the export's colours are not words: under the chair's
 (7) a thing with no device: NONE; (8) a players' page printing more: NONE (no audience differs). SIZE: the live chunk
 `ResourcesTab.js` 16,088 B (the base build of unit 1); the twin adds a view module and a small sheet beside the ledger's.
 
+## UNIT 2, COMMIT 1: THE GUARD, RED (CONFIRMED, 75c1780c3, pushed)
+`tests/ui/resourcesLedgerProves.test.jsx`, red at that commit because the twin it imports did not exist. Commit 2 also
+corrects its count of the live tab's cards (arm (c)): the first form read the rule from an attribute jsdom does not
+write that way and counted none; the second excludes a Section's own accent rule (Gaps & Opportunities draws one round
+its fold). No expectation of the guard changed; the words arms were untouched.
+
+## UNIT 2, COMMIT 2: THE TWIN, GREEN (CONFIRMED, the commit that carries this section)
+`src/components/organic/proving/ResourcesLedger.jsx` and `resourcesView.js`, declaring `PROVING_TWIN` =
+`ResourcesTab.jsx` and spelling its one mount id (`resources.groundAndWorkings`) once; routed by nothing; no new sheet
+(the ledger's and the devices' sheets, imported, not edited). Every colour the live tab draws as a rule goes through the
+swatchbook, the raw colour budget's sanctioned route, as the live value exactly.
+
+THE PATTERN'S CONDITIONS (E-27 point 4), met from this commit. P1, WHAT EACH PART IS HANDED, live beside twin:
+| Part | Live tab hands | Twin hands |
+|---|---|---|
+| a card (`ResourceChainCard` / `LedgerCard`) | unexploited: chain, stage, settlement, moved; partial: chain, stage, moved; full: chain, stage, settlement; failed: chain, stage | the same props, field by field, stage by stage |
+| what a resource draws on (`DrawsOn` / `drawsOnOf`) | deps (and the phone flag) | deps |
+| the desk's position (`DeskLines` / `LedgerLines`) | mount, rungs (strategicValue, exploitation, resourceCondition), settlementName, tier | the same four |
+| the narrative note | `NarrativeNote` with the note | the live `NarrativeNote` itself, with the note (the route passes none) |
+| the grounds, gaps, exports, effects | inline reads of the record | the same reads, mirrored in `resourcesView.js` |
+P2, THE HAND-BUILT CASES (no fixture or corpus town holds these kinds), each on both audiences, each asserting its kind
+shows on the live page: a siege with a famine (a full card's siege word, the grounds unlabelled, a failed food marked);
+a siege with a famine (a failed card, a moved card); a famine alone (a failed card, two moved cards); custom grounds
+abundant and depleted with Terrain Effects (a thorp with three fields set by hand); no resource record. The crisis
+towns are births with chosen stresses, measured for their kinds before they were named.
+
+| Arm | Base 75c1780c3 | Tip | Plant that reds it (each taken out, the file's sha256 equal after: fb1af70554ba2e0b) |
+|---|---|---|---|
+| (a) words, fixture towns, 3 states | red (no twin) | green | " here" after the terrain word on a players' page: red on fixtures, corpus and hand-built |
+| (a) words, corpus, 6 sizes x 10, 2 states | red | green | the same plant |
+| (a) words, hand-built (P2), 2 audiences | red | green | "Failed this year" -> "Failed": ONLY this arm reds |
+| (c) counts (entries, roll items, digits) | red | green | the strengths' roll printed twice: 114 count faults ("chips: live n, ledger 2n") |
+| (d) counter at or below the record | red | green | 30 framed two-letter spans: pills 26 -> 30 (city), 22 -> 30 (thorp) |
+| (d) the tells at zero | red | green | one span with a shadow: only this arm reds |
+| unrouted (the mount walker's PROVING TWIN (i)) | green | green | a new file under src/components/new importing the twin: red, naming it (file removed) |
+NO ARM IS UNREDDABLE. Seating point (3), the houses' lesson, does not bite here: the live tab reads no hidden field and
+the three audiences print the same page, so the players' comparison is red by a players'-page plant directly.
+
+(b) THE CENSUS AND MIRROR ROWS: NONE NEEDED. Eighteen walkers by name, with the twin in place and without it (a scratch
+worktree at 75c1780c3): chainPrintSites, dossierMountRegistry, economyReadModelCoverage, factLayers, houseDescReader,
+presumedThings, proseNumerics, resourceLabelSeam, institutionLabelSeam, nameListColumns, observedShapeReaders,
+styleShorthandLonghand, noClampOnDossierText, rawColorLiteral, copyCorruption, sourceCitationIntegrity,
+security/houseDescReadCensus, components/phoneChromeFloor.census. The SAME 5 files and 10 tests are red on both trees,
+with byte-equal failure blocks (378 lines each): phoneChromeFloor, factLayers READERS, observedShapeReaders (4),
+proseNumerics (3), styleShorthandLonghand (1). They stand at the base and are not this lane's. No census with a pinned
+total is touched, so E-21 point 5's split is not made here. A FIRST DRAFT wrote the card colours as raw hex and reddened
+rawColorLiteral (1193 -> 1204): cured before this commit by the swatchbook, so no figure rises.
+eslint on the three files: clean. THE TOOL `signing-red-set.mjs` with the twin in place: 202 / 202, EQUAL (17:18 UTC).
+
+NAMED, NOT BUILT (the chair's to rule): the FAILED card's colour (#8a2a1a on the live card) is the one colour the
+swatchbook lacks; the swatchbook is a shared file, not edited here, so the twin hands a failed card no colour: under the
+chair's accent 'b' nothing differs; under accent 'a' a failed card would draw no rule where the live card draws one.
+One line in `src/design/tokens.js :: swatch` would close it.
+
+FOR THE OWNER (each his to veto; the twin only, nothing live), old beside new:
+- The heads: "Resource Exploitation" -> "Resource exploitation", "Nearby Resources" -> "Nearby resources", "Gaps &
+  Opportunities" -> "Gaps & opportunities", "Export Potential" -> "Export potential", "Terrain Effects" -> "Terrain effects".
+- A card's grade: "✓ FULLY EXPLOITED" -> "Fully exploited", "✗ FAILED THIS YEAR" -> "Failed this year" (the clerk's word,
+  beside the name, not a badge above it); "UNEXPLOITED", "PARTIAL" as the clerk's word.
+- A card's value: the chip "very high value" -> the same words in the margin as the entry's kind.
+- A card's labels: "Needs: Sawmill" -> "NEEDS Sawmill", "Draws on: forest" -> "DRAWS ON forest" (the entry's label).
+- The flow of goods: a row of tinted chips with arrows -> one line, "Timber → lumber → planks → furniture → ships".
+- The strengths: "✓ Fur trade" chips -> "Fur trade" in a roll; every ground and commodity chip -> a roll item.
+- A commodity: "Game Meat" (by display) -> "Game meat".
+- Colour without a word, no longer drawn under the chair's accent: a card's grade colour, a gap's severity, an export's
+  value (the exports keep their order by value); the terrain head's tint.
+FOR THE OWNER'S SIGNING: nothing. No figure, record or budget moves.
+
 # LOOK MERGE 2 (the eighteenth chair; `git rev-parse HEAD` at seating: 3c5330b5b8a6b95f94f9dfb873f0bfab8e91d870; unit 5 built, its pictures pushed; CLOSED `LOOK MERGE 2 BUILT`, written 15:12 UTC 2026-12-11)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-MERGE-2.txt` on the record (unit 5 of START-LOOK-MERGE-1).
 CONFIRMED = run here. The chair's ruling E-14 point 7 (14:55 UTC) binds the re-mint. Plants are cited by what they plant.
