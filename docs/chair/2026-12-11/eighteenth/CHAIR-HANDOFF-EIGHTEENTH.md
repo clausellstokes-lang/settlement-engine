@@ -1512,3 +1512,38 @@ The pick-up file beside this one is kept current; this file is the record of rul
     sees is reported, not cured.
   - 7. Four lanes are active (SIGNIN 15, LOOK FACE CHECK 1, LOOK LEDGER 1, LOOK HOUSES 2). Waiting for a slot, in this
     order: CREATE SEARCH CHECK 1, CREATE Q.
+
+- **E-31 THE FRAME IS BRIEFED AND TAKES THE NEXT FREE LANE, BEFORE THE CREATE LANE'S READER; WHY (written 17:14 UTC on
+  2026-12-11).**
+  - 1. THE LOOK'S LONGEST CHAIN RUNS THROUGH THE FRAME, AND NOBODY IS ON IT. Of the five conditions of a switch (the
+    sixteenth chair's W-90) the second, third and fourth are the frame's: the bar's read-only form, the section list's
+    desk form by the dossier's own width, and "Jump to" docking under whatever header the page has. The section list
+    and "Jump to" exist only as a sample page's script, with their fourteen laws held on sample pages alone; the app
+    may not import the samples. Nothing of the live frame has been measured by any seat. Under E-30 a tab's switch is
+    built on a branch of its own once the frame's parts are live, so every switch waits behind the frame, and the
+    frame behind its measure.
+  - 2. BRIEFED: `prompts/START-LOOK-FRAME-1.txt`, a builder on a new branch `lane/dossier-look-frame-2026-12-11` to be
+    cut from the look's lane at its tip read by name at seating. STEP 0, THE MEASURE OF THE FRAME, one table: every
+    part of the live frame round a tab on each of the four faces (the owner's dossier, the Gallery's town page, the
+    players' link, a campaign's member page) with the file that draws it; what the shown pages draw for each part and
+    which device of the kit carries it; the section list's laws one by one against a live component and against the
+    third and fourth conditions; what a switch of the frame would move at once; every shut feature the frame's verbs
+    must keep shut; a plan of units with sizes. UNIT 1: THE SECTION LIST AS A LIVE COMPONENT, MOUNTED BY NOTHING, in
+    files of its own, its laws held red first by a guard on pages built in the test, the third and fourth conditions
+    each armed, a plant for each family of laws, no sample page moved a byte. Unit 2, if its line allows: the bar's
+    read-only form measured to a build plan. (P1) to (P3) bind it.
+  - 3. THE ORDER OF THE NEXT FREE LANES, CHANGED: (1) LOOK FRAME 1; (2) CREATE SEARCH CHECK 1, the reader; (3)
+    SITE-PAGE CREATE Q. E-26 put the Create lane's reader first; the frame goes before it because the whole look waits
+    on the frame and nothing waits on the reader but the Create lane's own next commit, which CREATE Q's first two
+    units do not touch. When LOOK LEDGER 1 closes, the look's lane takes E-30 point 4's unit first. When LOOK HOUSES 2
+    closes, the houses take their pictures seat and the next house tab's builder.
+  - 4. THE COUNT THE CHAIR KEEPS TO: four lanes, of which the look holds three while its chain is the longest and the
+    site and the rest hold one; by the chair's sums the look is of the order of forty sittings and everything else of
+    the order of sixteen, so three and one end near the same hour. It is re-counted at every close.
+  - 5. FROM THE SEVENTEENTH CHAIR'S TABLE, NEXT AFTER THE CREATE LANE: ENGINE-CURE 16 on `lane/engine-cure-2026-12-06`
+    (d647ad6b2b read by name at 17:13 UTC, unmoved). Its lane's STATE holds the resume plan: the measure owed on the
+    base first, then the two callers that do not yet say a refusal, then the build of the guarantee on the order in
+    which a renewal and a sign-out reach the page, then a reader. The measure's tool of its last seat was built on its
+    readers' messages and was not pushed; those messages are on the earlier account and not with this chair, so the
+    next seat builds its measure from the lane's pushed tools and the STATE's own description of the roads, and says
+    so.

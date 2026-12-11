@@ -52,6 +52,7 @@ pick-up file says.
 | LOOK FACE CHECK 1 (reader) | `lane/dossier-look-face-check-2026-12-11` (new, from the houses' branch at its commit 2) | ee5e103f67 | `prompts/START-LOOK-FACE-CHECK-1.txt`, with the seating message's two newer words (E-24 point 6) | `LOOK FACE CHECK 1 READ <sha>` or `LOOK FACE CHECK 1 STOP <where>` |
 | LOOK LEDGER 1 (builder), successor of LOOK MERGE 2 | `lane/dossier-look-f2-2026-12-05` | ae084c194c | `prompts/START-LOOK-LEDGER-1.txt`, with the seating message's four additions (E-24 point 7) | `LOOK LEDGER 1 BUILT <sha>` or `LOOK LEDGER 1 STOP <where>` |
 | LOOK HOUSES PICTURES 1 (pictures in the app; commits no source), BRIEFED, NOT SEATED | `lane/dossier-look-houses-pictures-2026-12-11` (new, from the houses' branch once Services' twin is built) | to be read by name at seating | `prompts/START-LOOK-HOUSES-PICTURES-1.txt` | `LOOK HOUSES PICTURES 1 TAKEN <sha>` or `LOOK HOUSES PICTURES 1 STOP <where>` |
+| LOOK FRAME 1 (builder), BRIEFED, NOT SEATED; takes the next free lane | `lane/dossier-look-frame-2026-12-11` (new, from the look's lane at its tip read by name at seating) | to be read by name at seating | `prompts/START-LOOK-FRAME-1.txt` | `LOOK FRAME 1 BUILT <sha>` or `LOOK FRAME 1 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -263,6 +264,13 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   person's data). RULED: the towns taken again through their tool and the two pages minted again, a unit of its own
   and the FIRST for the next seat on the look's lane. THE HOUSES' PICTURES SEAT IS BRIEFED
   (`prompts/START-LOOK-HOUSES-PICTURES-1.txt`), to be seated once Services' twin is built.
+- THE FRAME IS BRIEFED AND GOES FIRST (E-31): `prompts/START-LOOK-FRAME-1.txt`, a builder on a new branch
+  `lane/dossier-look-frame-2026-12-11`: the measure of the whole live frame on its four faces, then the section list
+  as a live component mounted by nothing, its fourteen laws and the third and fourth conditions of a switch armed.
+  Every switch waits on the frame, so it takes the next free lane; then CREATE SEARCH CHECK 1; then CREATE Q. The
+  chair keeps the look on three lanes of four while its chain is the longest. Next from the seventeenth chair's table
+  after the Create lane: ENGINE-CURE 16 (the lane's STATE holds its resume plan; its last measure tool was not pushed
+  and its readers' messages are not with this chair).
 
 ## The owed work, carried line by line from T-68 point 5
 
