@@ -68,18 +68,29 @@
   float: left; font-size: 3.35em; line-height: 0.8; padding: 0.06em 0.08em 0 0; color: var(--_entry); font-weight: 700; font-style: normal;
 }
 
-/* The "?" pill (kept): the circle painted, its words in a tip on hover or focus. */
+/* The "?" pill (kept): the circle painted, its words in a tip. A real button (unit K1): hover, focus or a press shows
+   the words on the device's own state (lk-pill--open), placed inside the window by the device; typeset without a script,
+   hover or focus shows them as before (lk-pill--running is the device at work). */
 .lk-pill { position: relative; display: inline-flex; }
 .lk-pill__q {
   display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;
   font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary);
   border: 1px solid var(--_ink-secondary); border-radius: 50%; cursor: help;
 }
-.lk-pill__tip { display: none; }
-.lk-pill:hover .lk-pill__tip, .lk-pill:focus-within .lk-pill__tip {
-  display: block; position: absolute; left: 0; top: 1.6rem; z-index: 2; width: 18rem; padding: 0.5rem 0.7rem;
-  font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
+.lk-pill__press {
+  display: inline-flex; margin: 0; padding: 0; border: 0; background: none; font: inherit; line-height: inherit; color: inherit;
+  letter-spacing: inherit; text-transform: inherit; cursor: help; -webkit-tap-highlight-color: transparent;
 }
+.lk-pill__press.sf-btn, .lk-pill__press.sf-btn:hover:not(:disabled) { background: none; }
+.lk-pill__tip { display: none; }
+.lk-pill:not(.lk-pill--running):hover .lk-pill__tip, .lk-pill:not(.lk-pill--running):focus-within .lk-pill__tip,
+.lk-pill--open .lk-pill__tip {
+  display: block; position: absolute; left: var(--lk-pill-x, 0); top: var(--lk-pill-y, 1.6rem); z-index: 2; margin: 0;
+  box-sizing: border-box; width: var(--lk-pill-width, calc(18rem + 1.4rem + 2px)); max-width: none; height: auto; overflow: visible;
+  padding: 0.5rem 0.7rem; inset-inline-end: auto; inset-block-end: auto;
+  font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
+}
+.lk-pill--open .lk-pill__tip:popover-open { position: fixed; }
 
 /* ── 1 · The sheet head ───────────────────────────────────────────────────── */
 .lk-head { padding: 0.4rem 0 1rem; border-bottom: 3px double var(--_ink-strong); margin-bottom: 0.2rem; }
