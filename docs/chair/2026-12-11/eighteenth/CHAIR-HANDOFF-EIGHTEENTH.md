@@ -3317,3 +3317,82 @@ The pick-up file beside this one is kept current; this file is the record of rul
     - (d) Behind them, in the fourth place, one at a time: LOOK LEDGER PICTURES 1 once K3 and K4 stand; SITE-PAGE
       SIGNIN 17 and its reader; ENGINE-CURE 17 and its reader; DOORS 26; SITE-DEFECTS J. The people's first twin is
       seated on the chair's ruling of unit M, on the look's lane or on the branch that ruling names.
+- **E-60 TWO CLOSES AND TWO SEATINGS: LOOK HOUSES 4 AND SERVER-VEIL 16 CLOSED; LOOK LEDGER 4 SEATED; LOOK HOUSES 5
+  BRIEFED; THE FORM OF THE VEIL'S CURE FOR A RENAMED POWER RULED (written 22:32 UTC on 2026-12-11).**
+  - 1. LOOK HOUSES 4 CLOSED `STOP <unit 2, before the kit's three picks and the pages: the context line>` (its message
+    of 22:17 UTC). The lane's tip d3c431a37d23fd5cb094ecb6df9c181c012c7f26 by name at 22:26 UTC; the seat idle,
+    nothing unpushed; 415,072 by the harness's count where its own estimate said 385,000. A RIGHT CLOSE: every unit it
+    pushed is whole and its resume plan starts a successor alone.
+    - (a) BUILT: unit A (31ba4c6a52); unit 1, Services' guard red and its twin green (aa087ca67e, 3988ec833d; E-58
+      point 3); unit A2, the siege-laid thorp in Institutions' guard (0904700355), on which the plant A2 is now red,
+      the guard 23 of 23; unit 2 (a) (bb290799f8); unit 2 (b) (d3c431a37d).
+    - (b) UNIT 2 (a), THE FROZEN TOWNS HOLD SERVICES, MEASURED FIRST. Frozen against fresh births, Institutions was
+      equal everywhere; Services was equal but on the thorp's players' state, where the tool's trim, held against
+      Institutions alone, had dropped a field that Services reads. The tool now trims against both live tabs and both
+      twins and proves frozen equal to fresh at every run. The towns were taken again: the thorp's players' state
+      gains that field, nothing else moves, and no minted page moved. ACCEPTED: the towns are the lane's fixture and
+      no signing (the joiner's item 10).
+    - (c) UNIT 2 (b), CONDITION 7's TEST: at every run each stored players' state equals, field by field, what the
+      projection hands a players' page today; its plant red, the record restored equal. ACCEPTED. The look's own lane
+      holds no such test for its towns: it belongs with that lane's unit of the stale sample towns, which is unbuilt.
+    - (d) NOT STARTED, by its line: the kit's three picks; unit 2 (c), the pages; unit 2 (d), its two pictures. The
+      signing tool EQUAL (202, 202) at every commit; for the owner's signing nothing new.
+  - 2. LOOK HOUSES 5 IS BRIEFED: `prompts/START-LOOK-HOUSES-5.txt`. It is seated the minute this entry's push is
+    green; the next entry carries its session.
+    - (a) ITS ORDER: the kit's three picks, with the kit's tests and both guards; POWER MEASURED FIRST, one table,
+      nothing built; while the chair rules on that measure, Services' pages minted (K3 and K4 picked first if the
+      record names them by then, so that the houses mint once) and its two pictures; then Power's guard, red, born on
+      the module; then the twin.
+    - (b) NOTHING OF POWER HAS BEEN SHOWN TO THE OWNER, and Power draws what no twin of the houses draws (the strata,
+      the factions' colours, the ladder). The chair rules each form on the measure's seventh row; the seat invents
+      none and draws no picture, mark or glyph.
+    - (c) POWER IS THE TAB ON WHICH A MAKER HIDES A POWER: the twin decides no audience of its own (E-53 point 3's
+      rule, for this tab), and a finding that shows how a hidden thing could be seen comes by message only.
+  - 3. LOOK LEDGER 4 IS SEATED at 22:27 UTC, `session_01FE9mEwF6wkCpaTSPsSAUaF`, on `lane/dossier-look-f2-2026-12-05`
+    at b9ea6a843667dd5db02aa843f721469f2879f93b (by name at 22:26 UTC; its predecessor idle, nothing unpushed), the
+    record at 6ab6b206ae.
+  - 4. SERVER-VEIL 16 CLOSED `BUILT 7b8c02809` (its message of 22:24 UTC); its STATE is closed at the lane's tip
+    8d174b51b29e492397d60a5fbb217e05c041ec25, by name at 22:26 UTC; the seat idle, nothing unpushed; 283,916 by the
+    harness's count where its own estimate said 238,000.
+    - (a) CURED: FROZEN and NARRATED (92cf5f281; E-56 point 4); the cost arm (7b8c02809). Of the cost arm: the cause
+      was confirmed on the chain, the served record was computed twice in one read and is now computed once, the
+      answer is equal byte for byte, the pin did not move, and the arm is red again when the cure is taken out.
+    - (b) THE FACES DID NOT MOVE: the hash run of its seating tip against 7b8c02809, 116 of 116 jobs, 16,800 answers,
+      no difference and none missing, on both chains and both sets; the lane's 305 gates green by name before and
+      after.
+    - (c) FOR THE ONE CHECKLIST (E-49 point 1): the lane's STATE holds the table of the bodies its migration changes,
+      two changed and one new helper that no client role executes, each with its hash old beside new. THE CHAIR DOES
+      NOT SIGN IT: the bodies reach the hosted database by the owner's hands, with the lane's migration, and the table
+      goes to him on the checklist at the merge.
+    - (d) LEFT, by label: STALE (does not hold; a cure of the lane's form); UNMARKED (the fact asked in E-53 point 2
+      (c); not executed, by its line); FORMER (point 5).
+    - (e) THE LANE'S ARM FILES CAME BY NAME for the reader, sixteen of them. The reader's brief names each and the
+      reader runs every one by name (E-54 point 7's lesson).
+  - 5. FORMER, THE FORM RULED. E-53 point 2 (b) gave the guarantee its sentence and asked the builder which form costs
+    least; the closing seat's message names two, and its particulars stay in that message. RULED: THE RECORD KEEPS A
+    POWER'S EARLIER NAMES IN ONE NEW STORED FIELD, AND THE VEIL READS IT. The other form, a rename that rewrites what
+    the record already holds, is refused: it would change stored words and stored addresses, which the lane's form
+    forbids.
+    - (a) THE GRANT, a stored shape (the chair's to rule since E-49, the owner's to strike, told to him in chat): on a
+      power's row, one list of the names the power carried before, written by the rename in the rename's own write.
+      The name the power carries now is never in it, and no name stands in it twice. The builder names the field in
+      the row's own style and says the name in its first message.
+    - (b) THE GUARANTEES. (i) A NAME A POWER CARRIED BEFORE ITS MAKER RENAMED IT IS HIDDEN WITH IT: on every road, in
+      every leaf and key, as the lane's guarantee words it for the name the power carries now. (ii) THE FIELD IS THE
+      MAKER'S: it is served to no visitor on any road, whether the power is hidden or not. (iii) A record that carries
+      no earlier name is served byte for byte as before. (iv) Nothing else that is stored moves: no stored word, no
+      stored address, no key.
+    - (c) A NAMED LIMIT: a power renamed before the field existed keeps no memory of its earlier name. Nothing has
+      shipped (the owner's standing word), so no record is owed a cure; STATE says the limit under its label, and it
+      is one line of the checklist.
+    - (d) MEASURED FIRST by the builder: every writer that renames a power (each writes the field, or is named); every
+      register, census or shape that pins the row's fields (a row appended in the lane's own block and no pinned total
+      raised: E-21 point 5); that the field survives a save and a load.
+  - 6. THE VEIL'S SUCCESSOR, SERVER-VEIL 17, is briefed in the chair's next file on this record, by pointer and by
+    guarantee: STALE; the fact UNMARKED; FORMER as point 5 rules it; the proofs. It takes the next place that frees
+    (E-59 point 5 (c)), and the lane's one reader follows it.
+  - 7. THE RIBBON'S GENERATOR IS ON THIS RECORD, `ribbon/ribbon-unrolled.py`, beside the drawing. Run with one
+    argument, a file's name, it writes the drawing; its output equals `ribbon/ribbon-unrolled.svg` byte for byte
+    (checked by the chair at 22:31 UTC). It is the chair's tool for a change the owner may order. No seat runs it: the
+    page's ribbon stays the record's file taken whole (E-57 point 3).
+  - 8. THE COUNT: LOOK FRAME 3, SITE-PAGE CREATE R, LOOK LEDGER 4, and LOOK HOUSES 5 at its seating: FOUR.

@@ -62,16 +62,17 @@ pick-up file says.
 | SITE-PAGE CREATE Q (builder), successor of P; CLOSED `BUILT 2582b1dee` (E-56 point 1: unit 1 and cures (a) and (c)), `session_01FE9mEvDyCB5SXnB7cJ9CwP` | `lane/site-page-create-2026-12-08` | f9894f8f90 | `prompts/START-SITE-PAGE-CREATE-Q.txt` (rewritten by E-42: the search's cures; amended by E-48: four more) | `SITE-PAGE CREATE Q BUILT <sha>` or `SITE-PAGE CREATE STOP (Q, <where>)` |
 | SITE-PAGE CREATE R (builder), successor of Q; SEATED 22:03 UTC (E-58), `session_01FE9mEuJfwAr5yzqnMygF5t` | `lane/site-page-create-2026-12-08` | 2582b1deee | `prompts/START-SITE-PAGE-CREATE-R.txt` | `SITE-PAGE CREATE R BUILT <sha>` or `SITE-PAGE CREATE STOP (R, <where>)` |
 | LOOK FRAME 2 (builder), successor of LOOK FRAME 1; CLOSED `BUILT 6c8068f50f` (E-54 point 3: the pick and unit B), `session_01FE9mEu48KfzigTzPVydd7M` | `lane/dossier-look-frame-2026-12-11` | 1703c15cca | `prompts/START-LOOK-FRAME-2.txt` (amended by E-48: the owner's rail first) | `LOOK FRAME 2 BUILT <sha>` or `LOOK FRAME 2 STOP <where>` |
-| SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; SEATED 20:21 UTC (E-51), `session_01FE9mEv58dkJDAADK7nxig9` | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
+| SERVER-VEIL 16 (builder, by pointer and by guarantee), successor of the seventeenth chair's SERVER-VEIL 15; SEATED 20:21 UTC (E-51); CLOSED `BUILT 7b8c02809`, tip 8d174b51b2 (E-60 point 4), `session_01FE9mEv58dkJDAADK7nxig9` | `lane/server-veil-2026-12-06` | 5d7fe53dc2 | `prompts/START-SERVER-VEIL-16.txt` (amended by E-48 point 8) | `SERVER-VEIL 16 BUILT <sha>` or `SERVER-VEIL 16 STOP <where>` |
 | LOOK LEDGER PICTURES 1 (pictures in the app); BRIEFED, NOT YET SEATED; A SEAT OF ITS OWN AGAIN (E-59 point 1 (c), which undoes E-58 point 6 (a)); seated after K3 and K4 stand on the look's lane | `lane/dossier-look-ledger-pictures-2026-12-11` (new, to be cut from the look's lane at the commit its seating names) | named at seating | `prompts/START-LOOK-LEDGER-PICTURES-1.txt` | `LOOK LEDGER PICTURES 1 TAKEN <sha>` or `LOOK LEDGER PICTURES 1 STOP <where>` |
-| LOOK HOUSES 4 (builder), successor of LOOK HOUSES 3; SEATED 20:04 UTC (E-50), `session_01FE9mEu16WVPoASXinQtg3C` | `lane/dossier-look-houses-2026-12-11` | cc62572c31 | `prompts/START-LOOK-HOUSES-4.txt` | `LOOK HOUSES 4 BUILT <sha>` or `LOOK HOUSES 4 STOP <where>` |
+| LOOK HOUSES 4 (builder), successor of LOOK HOUSES 3; SEATED 20:04 UTC (E-50); CLOSED `STOP` at its line, tip d3c431a37d (E-60 point 1), `session_01FE9mEu16WVPoASXinQtg3C` | `lane/dossier-look-houses-2026-12-11` | cc62572c31 | `prompts/START-LOOK-HOUSES-4.txt` | `LOOK HOUSES 4 BUILT <sha>` or `LOOK HOUSES 4 STOP <where>` |
 | SITE-PAGE SIGNIN 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/site-page-signin-2026-12-08` | c08b185b53 | `prompts/START-SITE-PAGE-SIGNIN-17.txt` | `SITE-PAGE SIGNIN 17 BUILT <sha>` or `SITE-PAGE SIGNIN 17 STOP <where>` |
 | ENGINE-CURE 17 (builder), successor of 16; BRIEFED, NOT YET SEATED | `lane/engine-cure-2026-12-06` | b8b69232d1 | `prompts/START-ENGINE-CURE-17.txt` | `ENGINE-CURE 17 BUILT <sha>` or `ENGINE-CURE 17 STOP <where>` |
 | LOOK LEDGER 3 (builder), successor of LOOK LEDGER 2; SEATED 20:46 UTC (E-54); CLOSED `BUILT 5766357ed1`, tip b9ea6a8436 (E-58 point 1: step 1, K1, K2), `session_01FE9mEvr9oh5AsiReAt2ko2` | `lane/dossier-look-f2-2026-12-05` | 24470d8295 at its seating; the kit's three commits named in E-57 and E-58 | `prompts/START-LOOK-LEDGER-3.txt` | `LOOK LEDGER 3 BUILT <sha>` or `LOOK LEDGER 3 STOP <where>` |
 | DOORS 26 (builder), successor of the seventeenth chair's DOORS 25; BRIEFED, NOT YET SEATED | `lane/doors-cures-2026-12-08` | 32e27953b2 | `prompts/START-DOORS-26.txt` | `DOORS 26 BUILT <sha>` or `DOORS 26 STOP <where>` |
 | SITE-DEFECTS J (builder), successor of the seventeenth chair's seats on the lane; BRIEFED, NOT YET SEATED | `lane/site-defects-e-2026-12-08` | 202d9709b9 | `prompts/START-SITE-DEFECTS-J.txt` (amended by E-55: unit 3, the keyboard and "How this was simulated") | `SITE-DEFECTS J BUILT <sha>` or `SITE-DEFECTS J STOP <where>` |
 | LOOK FRAME 3 (builder), successor of LOOK FRAME 2; SEATED 21:03 UTC (E-56); ITS R2 AMENDED BY E-57 (the ribbon's form, the owner's); one walker row ruled (E-57 point 5); its second half accepted with two amendments (E-59 point 3), `session_01FE9mEwihsHWBm17VcuebcW` | `lane/dossier-look-frame-2026-12-11` | 6c8068f50f | `prompts/START-LOOK-FRAME-3.txt` | `LOOK FRAME 3 BUILT <sha>` or `LOOK FRAME 3 STOP <where>` |
-| LOOK LEDGER 4 (builder), successor of LOOK LEDGER 3; BRIEFED, NOT YET SEATED (E-59 point 2): K3, K4, one minting, then the people's measure | `lane/dossier-look-f2-2026-12-05` | b9ea6a8436 | `prompts/START-LOOK-LEDGER-4.txt` | `LOOK LEDGER 4 BUILT <sha>` or `LOOK LEDGER 4 STOP <where>` |
+| LOOK LEDGER 4 (builder), successor of LOOK LEDGER 3; SEATED 22:27 UTC (E-60 point 3), `session_01FE9mEwF6wkCpaTSPsSAUaF`: K3, K4, one minting, then the people's measure | `lane/dossier-look-f2-2026-12-05` | b9ea6a8436 | `prompts/START-LOOK-LEDGER-4.txt` | `LOOK LEDGER 4 BUILT <sha>` or `LOOK LEDGER 4 STOP <where>` |
+| LOOK HOUSES 5 (builder), successor of LOOK HOUSES 4; BRIEFED (E-60 point 2): the kit's picks, Power measured first, Services' pages, then Power's guard and twin | `lane/dossier-look-houses-2026-12-11` | d3c431a37d | `prompts/START-LOOK-HOUSES-5.txt` | `LOOK HOUSES 5 BUILT <sha>` or `LOOK HOUSES 5 STOP <where>` |
 
 WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this list is the present):
 - SEATED between 13:02:07 and 13:02:15 UTC on 2026-12-11 (E-2 point 1): SITE-PAGE CREATE N,
@@ -541,6 +542,15 @@ WHAT HAS CLOSED OR MOVED SINCE THE SEATING (the tables are the seating; this lis
   loses its box and circles; the phone's opened "Actions" spans the row) and went to the owner at 22:18 UTC. THE
   WAITING ORDER: three places for the look (frame, houses, the look's own), one for all else; LOOK LEDGER 4 takes the
   first place that frees outside the houses' and the frame's.
+- TWO CLOSES, TWO SEATINGS, THE VEIL'S RENAMED-POWER CURE RULED (E-60). LOOK HOUSES 4 closed `STOP` at its line (tip
+  d3c431a37d; Services' twin, the siege-laid thorp, the frozen towns and condition 7's test built; the kit's picks and
+  Services' pages left). LOOK HOUSES 5 is briefed (`prompts/START-LOOK-HOUSES-5.txt`): the picks, POWER measured
+  first, Services' pages while the chair rules, then Power's guard and twin. LOOK LEDGER 4 is SEATED,
+  `session_01FE9mEwF6wkCpaTSPsSAUaF`. SERVER-VEIL 16 closed `BUILT 7b8c02809` (tip 8d174b51b2): FROZEN, NARRATED and
+  the cost arm cured; 16,800 answers with no difference; STALE, UNMARKED and FORMER left. FORMER'S FORM IS RULED: the
+  record keeps a power's earlier names in ONE NEW STORED FIELD, granted by the chair, which the veil reads and no
+  visitor is served; a rename that rewrites what is stored is refused. The table of the migration's bodies goes to the
+  owner on the one checklist. The ribbon's generator is on the record beside the drawing.
 
 ## The owed work, carried line by line from T-68 point 5
 
@@ -717,3 +727,10 @@ reference figures, ceilings, census figures, hashes, a moved golden), wordings a
 security posture, a new stored setting or shape, a sentence that sells where it says only what the product is as
 built. HIS STANDING DECISIONS STAND (item 6 above): the realm video's decision and the map stay where he left them. A
 successor chair reads this as history: the deferral is to the eighteenth chair in its chat.
+
+THE ONE CHECKLIST AS IT STANDS (kept current; each line needs his hands, none his permission; brought to him once, at
+the merge): (1) the Terms' sentence on the living world, with a lawyer's reading (E-51 point 5 (g)). (2) The server
+veil's migration: the table of the bodies it changes, in that lane's STATE, each hash old beside new, applied by his
+hands (E-60 point 4 (c)); with it, the named limit of a power's earlier names once that cure is built (E-60 point 5
+(c)). (3) The migrations, the deploy and their order, as the sixteenth chair's pick-up file gives them. (4) LAST: the
+merge of pull request 75, made with him.
