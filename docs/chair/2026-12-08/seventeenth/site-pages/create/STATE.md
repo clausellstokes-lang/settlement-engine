@@ -1986,3 +1986,82 @@ a STOP, sent at once with this table. TO RULE (the chair's point 4): (i) open th
 the field, counts and folds at about S0's cost; the groups open on the next frame), or (ii) keep commit 4 as built.
 Commit 4 is pushed whole meanwhile (green; what is not pushed is lost); (i) would be a further commit with its own arm
 and measure; struck, commit 4 reverts alone. The picture waits for the ruling.
+
+### PUSHED
+Commit 4: 705d933aa, with its STATE; then 2a21389cf (this STOP's STATE); the hook's three gates passed, the lane's tip
+read by name equal to local. The picture is NOT taken: it waits for the echo commit below (the chair's order).
+
+### THE CHAIR'S RULING ON THE STOP (received 15:08 UTC; the record's entry E-16), WHOLE
+"Your stop was right and so is pushing commit 4 whole with the STOP in STATE. RULED: (i), not as a mechanism but as a
+guarantee, and (ii) is refused: a letter that takes about 195 ms to appear is a fault a person feels on every first key.
+THE GUARANTEE: EVERY KEY'S ECHO COMES FIRST AND UNDER THE LINE.
+(a) A key typed in the section's search field paints its letter, the folds' counts and the folds' own state in no more
+than 100 ms (production build, main thread's clock, as before), whatever the groups are doing: from rest (S0), with
+panels opened by hand (S1), and FOR A SECOND KEY typed while the first key's groups are still to open or are opening.
+(b) The groups of a query open after that paint with no further act of the person, and only for the text the field
+holds when they open: an opening for a text that is no longer the field's is dropped, never shown.
+(c) Nothing else of commit 4 moves: which groups open, a group set by hand, the return when the query clears, the
+request, the census.
+HOW is yours, measure-first, the cheapest of the product's own means that passes (a): a frame's deferral as you propose;
+the framework's own deferred rendering; or opening when the field has rested. If only the rest passes, the rest is no
+more than 200 ms and you name it in your message: it is a thing a visitor sees.
+THE MEASURE, ten runs after a warm-up, medians, base beside tip, same clock and build: K1 from rest, "a": the echo. K2
+"a" then "b" 80 ms later: each key's echo. K3 the two panels opened by hand, then "a": the echo. Recorded and not
+judged: from the last key to the groups standing open. Any echo over 100 ms is a STOP with the table.
+THE ARM, red first: the key's paint stands before the groups open, and a stale text opens nothing; a plant that makes
+the opening synchronous reds it; the sha equal after.
+ONE COMMIT on top of commit 4, pushed with its sha and the table; THEN the picture as briefed. If this does not fit your
+context line, close after commit 4's push with a resume plan that carries this ruling whole: a successor builds it."
+THIS SEAT CLOSES HERE: by its own estimate its context stands near 125,000 of its 160,000 line, and the echo commit
+whole (its three-case measure at base and tip, a browser arm red first, both walks of about 15 minutes, then the
+picture) will not fit; a commit is not started that cannot be pushed whole.
+
+### RESUME PLAN (for a successor, from this section and the ruling above; the start file START-SITE-PAGE-CREATE-O.txt)
+0. `npm ci`. Base trees in detached worktrees outside the repository with `node_modules` linked; never `git stash`.
+   Browser cases through a scratch config (N's RESUME PLAN step 0; `playwright install` never run). The measure: the
+   method written under "THE MEASURE'S METHOD" above, on proof tool builds (`proofPages.mjs build --tree <t> --work
+   <w>`, about 2 minutes a tree; serve `<w>/e2e` by `npx vite preview --mode e2e --outDir <w>/e2e --host 127.0.0.1
+   --port <p> --strictPort` as the config's web server and `use.baseURL`). Its per-key clock (a capture `keydown`
+   listener: `requestAnimationFrame(() => setTimeout(record))`) is the echo for K1, K2 (each key) and K3; "the groups
+   standing open" can be read by polling, each frame, the count of `[data-section-id] button[aria-expanded="true"]` in
+   the section until it holds (or the Institutions heads' mark ▲) and taking that frame's time from the last key.
+   The base for the echo commit is commit 4 (705d933aa); measure 48b27d2ed beside it as well (today), as the ruling's
+   "base beside tip" reads best with both.
+1. THE ECHO COMMIT (E-16, above). FACTS THIS SEAT READ (not built on):
+   a. WHERE THE COST IS: the text flows from `ConstraintFolds` (`LayeredConfigurationPanel.jsx`: `query`, the counts by
+      `useInstitutionsMatchCount` / `useServicesMatchCount` / `useGoodsMatchCount`, the folds' `openOf`) into each
+      fold's `<Panel query={query} />`. A fold the text opens MOUNTS its panel (the shared fold renders its children only
+      while open). Commit 4's cost is the panels drawing 268 open groups and 874 rows on the key; the counts and the
+      folds alone are today's S0 (about 43 to 52 ms).
+   b. THE CHEAPEST CANDIDATE, to measure first: in each panel, read the text twice: the FILTER by `query` as now (the
+      groups drawn are the text's at once, shut), and the OPEN DECISION by `const settled = useDeferredValue(query)`
+      (React 19.2.5 in this tree; no `useDeferredValue` or `startTransition` is used anywhere in src today), with a group
+      open by the text only while `settled === query && query` (point (b): a stale text opens nothing). The hand map,
+      the no-text state and the clear rule of commit 4 stay as they are, keyed as now to whether a text stands. Check
+      that the urgent render (field, counts, folds, the panels' shut groups) is then under 100 ms in K1 and K3, and
+      that a second key interrupts a deferred render in progress (K2). Do NOT defer the filter itself with an initial
+      value of '' on mount: the first paint would draw the panel's unfiltered list, a visible flash.
+   c. If (b) fails (a), the next candidates in the ruling's order: a frame's deferral (open after a
+      `requestAnimationFrame` from the commit, cancelled by a newer text), then opening when the field has rested
+      (at most 200 ms, named to the chair: a visitor sees it).
+   d. THE ARM, red first at 705d933aa: jsdom flushes deferred work inside `act`, so the "paint before the groups open"
+      is best read in Chromium (a new arm beside `e2e/create-search-held.spec.js`, or a case in it): at the frame that
+      first paints the letter in the field, no group of the text stands open; within some frames after, all do; and
+      for "a" then "b" typed 80 ms apart, no frame shows the groups of "a" open while the field holds "ab" beyond the
+      ones "ab" also opens (Services' and Institutions' matching groups for "ab" are a subset, so read the open groups
+      against "a"'s list minus "ab"'s). A plant making the opening synchronous (`settled` read as `query`) reds it.
+   e. (c) HOLDS BY THE ARMS ALREADY BUILT: the six commit 4 describes in `sectionSearch.test.jsx` run inside `act`,
+      where deferred work flushes, so they must stay green unedited; both request walks again at the tip
+      (`CREATE_ADVANCED_REQUESTS=1`: `sectionSearch.test.jsx -t "point \(6\)"` about 4 min, `createAdvancedCensus.test.jsx`
+      about 10 min), the census expectation unedited.
+2. THEN THE PICTURE as briefed, pushed ALONE: at 1440, one text that matches in two folds ("guild": Institutions 28,
+   Services 23), the matching groups open, base (48b27d2ed) beside built; `tools/shootSearch.mjs <work> <out> <label>
+   1440 guild` on the proof tool builds; looked at first; a README in a person's words saying which tree each pane is.
+3. Then Available Services' (e2) and Institutions' (e3) insides and section (f): I's and J's RESUME PLANs, unchanged.
+
+### THE CLOSE OF O
+Built: commit 4 (705d933aa), points (7) to (12) with rulings (A) to (C), arms red first and green, 13 plants, both
+walks green, no census row or request moved; pushed with its STATE (tip 2a21389cf, then this close). NOT built: the
+echo commit of E-16 (its ruling and plan above) and the picture. Reds at the base in the join's files: unchanged.
+
+SITE-PAGE CREATE O BUILT 705d933aa (commit 4; the echo commit of E-16 and the picture not started)
