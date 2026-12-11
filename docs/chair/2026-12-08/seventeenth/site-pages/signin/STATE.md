@@ -2004,3 +2004,14 @@ flaky face read of `SIGNIN 12 P1 at 390`.
 FOR THE OWNER (P6): no visitor sees anything change from P6. The three old pages were already out of sight (the addresses
 open the pop-up since step 3); their files are now gone, and the tests that read them read the pop-up instead. No word
 moved.
+
+### THE FLAKE OF SIGNIN 12'S P1 AT 390, CURED (the chair's ruling E-16 point 6; test only, a commit of its own)
+
+THE CHANGE (`e2e/signin-one-container.spec.js`, `boxOf` only): the button's face is read once its own transitions have
+ended (`el.getAnimations()`, each `finished` awaited in the page), never by a sleep. No product file.
+| arm | before (`f98208481`) | after | plant `narrow` (the arm's own) |
+|---|---|---|---|
+| `SIGNIN 12 P1 at 390` | 1 failed in 5 by `--repeat-each 5` (received `oklab(...)` mid-transition), and once in each whole run of P5 and P6 | 25 passed of 25 by `--repeat-each 25`; the spec whole 38 passed | RED, 2 of 2 (P1 at 1440 and at 390) |
+The other arms that read a face through `boxOf` (SIGNIN 10 unit A, SIGNIN 11 unit 0) are green in the whole run. Lint
+clean. THE READER'S TABLE: `boxOf` read the face at once, and now reads it after the button's own transitions end; the
+same guarantee (a plain button's face, not gold).

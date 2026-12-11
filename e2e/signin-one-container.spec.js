@@ -45,9 +45,12 @@ const WIDTHS = [[1440, 900], [390, 844]];
 /** The box of a button and the centre of its words (the union of its text nodes' rects), and its face. */
 async function boxOf(locator, plain = true) {
   await locator.scrollIntoViewIfNeeded();
-  return locator.evaluate((el, narrow) => {
+  return locator.evaluate(async (el, narrow) => {
     // The plant: the cure undone on the measured button alone (its own width, at the column's start, as today).
     if (narrow) { el.style.width = 'auto'; el.style.alignSelf = 'flex-start'; el.style.marginRight = 'auto'; }
+    // The face is read once the button's own transitions have ended (the chair's ruling E-16 point 6, SIGNIN 14): read
+    // mid-transition its colour was an in-between value one run in five. The page's own state, never a sleep.
+    await Promise.all(el.getAnimations().map((a) => a.finished.catch(() => {})));
     const b = el.getBoundingClientRect();
     const range = document.createRange();
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
