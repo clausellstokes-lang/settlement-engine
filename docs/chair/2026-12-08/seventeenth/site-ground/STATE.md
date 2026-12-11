@@ -2161,3 +2161,51 @@ paperCentre (`paperCentre.mjs`, 4194, 13 pages at 1440x900 and 1440x1400): 26 ro
 the guarantee is paperPairs', above). Its across-the-page OFF figures (the column against the paper's shape, 3.7 to 8.1
 px on the sign-in family) are as SITE-GROUND 11 recorded them; not this sitting's.
 GATES of U4: the tool alone changed (a docs tool); no product file, no test.
+
+### U5: THE GUARDS' BRANCH MERGED (BUILT)
+
+`lane/site-ground-guards-2026-12-09` at e86fa533b (as expected) merged by an ordinary merge commit, f01d22ec0, with no
+conflict (it changes `e2e/pinned-footer.spec.js`, `tools/mainChildren.mjs` and its own `guards/STATE.md`; no product file).
+ITS ARMS BY NAME on the joined tree (the spec and the tool from this tree; the served build 4194, whose product files
+the merge does not touch):
+| arm | unplanted | plant | on the plant |
+| --- | --- | --- | --- |
+| A1 "on a washed page a fixed layer mounted inside the wrapper or deep in it is painted as one on main, and as on the page without the wash" | 1 passed | P2: `.page-wash main#main-content>*{z-index:0}` appended to a COPY of the built wash sheet (4195) | RED: "/terms 375: a layer at z 45 on the wrapper (div.sg) is painted at Terms as one on main" |
+| A2 "on a washed page no direct child of main is given a position by a stylesheet the wash would override" | 1 passed | `html.pc-scrolled main > .sg { position: sticky; top: 0; }` appended to src/styles/aboutPage.css | RED: "div.sg: html.pc-scrolled main > .sg (read as: html main > .sg) { position: sticky } (src/styles/aboutPage.css)" |
+| A3 `tools/mainChildren.mjs` (13 pages, 1440 and 390, base-dist `mbr`, tip-dist 4194's) | NAMED 0, exit 0 | the same copy as A1's plant, `--only /privacy` | exit 1, NAMED 4: "div.sg forms a stacking context at the tip: z-index 0" |
+THE PLANTS TAKEN OUT: aboutPage.css sha256 dbf86a22625be1aa9db5401478a388e8794bd0f069e50bb5e885f84e4c1383e0 before and
+after, `git status` clean; the A1 and A3 plant was in a scratch copy of a build, never in a tracked file.
+
+### FOR THE OWNER (what a visitor sees change): NOTHING in this sitting. No product file changed: U1 and U2 are
+stopped with their tables, and U3 to U5 are proofs, a proof tool and the guards' tests.
+
+### FOR THE OWNER'S SIGNING: nothing new. The two e2e cases red since 2c (U3: :847's presence control, :863's long
+page) wait on the chair's ruling; neither test is touched.
+
+### SITE-GROUND 14: CLOSE
+
+`SITE-GROUND 14 STOP U1`. U1 stopped with its figures: on New password and Reset at 1440x900 the guarantee cannot be held
+unless a word moves. U2 is a table: on a phone no page can hold it. BUILT: U3 (the search, run by name), U4 (the box proof
+taught, a06674299; the proofs on the 13 routes), U5 (the guards merged, f01d22ec0, arms green and red on their plants).
+Rulings asked of the chair: (1) may the band's lines move to the room's middle (New password 12.6 px, Reset 39.1 px down
+at 1440x900), or does the band go under NOT GUARANTEED; (2) the phone: centre the words, or NOT GUARANTEED; (3) the two
+e2e cases red since 2c (:863: keep the paper's head on the sheet, or fall back to today's head when `.sg` is not main's
+only child).
+
+RESUME PLAN (a successor can start from this alone):
+1. Set up as "THE TREES" above: `npm ci`; scratch worktree = this tip + `lane/site-page-signin-2026-12-08` merged
+   `--no-commit` (two conflicts, both sides, WASH_NAMES the union; generator `--check` OK, 7 outlines), node_modules
+   linked, SITE-GROUND 12's scratch trail appended to siteWash.css (47 px `.page-wash .sg:has(> .sg-signin-sheet)`, 16 px
+   `.page-wash[data-wash="first-hundred"] .sg`); `npx vite build --mode e2e --outDir <dir>`; `npx vite preview`.
+   E2E: `PLAYWRIGHT_BROWSERS_PATH=<dir of links chromium_headless_shell-1223 -> /opt/pw-browsers/chromium_headless_shell-1243,
+   chromium-1223 -> chromium-1243, ffmpeg-1011>`, `E2E_BASE_URL=<served build>`, `sh scripts/gate-tail.sh npx playwright
+   test e2e/pinned-footer.spec.js --project=chromium -g "<name>" --trace off --reporter=line`.
+2. On the chair's ruling (1): if the words may move, design measure-first a bound for 2c in the band that leaves every
+   long page to the pixel (builtBoxes 52 rows) and the page unscrolled (the room under the last line given up), then the
+   pairs again (`paperPairs.mjs --iterate 4 --print`), the e2e guarantee case extended to the band rows, the pictures
+   (New password at 1440x900 and 1440x1080, base beside built, one other band page) pushed alone. Otherwise write the
+   band into NOT GUARANTEED in a person's words.
+3. On ruling (2), likewise for the phone (2b and 2c are `min-width: 640px`; the phone's paper ends at main's floor).
+4. On ruling (3): the cure or the re-signing of :847 and :863, by the chair's word.
+5. Left whole as the start file left them: the shapes' branch, the paper's cost, the pairs printed again when the
+   sign-in lane declares its room under the last line, the ground's one join.
