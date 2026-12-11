@@ -1845,3 +1845,40 @@ golden or picture of record moved. Picture pushed (5fb5a12dd). NOT started: comm
 holds a match opens), for want of context; its RESUME PLAN is above. Reds at the base in the join's files: unchanged.
 
 SITE-PAGE CREATE N BUILT 89571cab1 (commit 3; picture 5fb5a12dd; commit 4 not started)
+
+## SITE-PAGE CREATE O (the owner's search: commit 4, a group that holds a match stands open; 2026-12-11 from 14:25 UTC)
+Started on `git rev-parse HEAD` = 4b3ffa8a45484b07111c467ea025c5ea044249aa (the expected tip, read by name; a
+fast-forward from 8b28637c9; tree clean; `npm ci`). The unit is the eighteenth chair's start file
+`START-SITE-PAGE-CREATE-O.txt`: commit 4 under points (7) to (12) of `START-SITE-PAGE-CREATE-N.txt`, with the chair's
+rulings (A) to (C), then its picture.
+
+### POINT (11) MEASURED FIRST, AT THE TIP 4b3ffa8a4, BEFORE ANYTHING WAS BUILT: STOP SENT TO THE CHAIR (14:31 UTC)
+The key "a" typed into "Search institutions, services and goods" at 1440 x 900, Chromium (this container's), Designer
+mode, a stand-in member; one warm-up and ten runs, each followed by Backspace; medians in ms. S0: today from rest (the
+folds opened by the text, every group shut). S1: Institutions and Services opened by hand, every group shut. O: the
+same two opened by hand and every group open (Services' Expand All; Institutions' Collapse All, then Expand All: 268
+groups open, 874 service rows), then "a". Two clocks: (rAF) from the key's own time stamp to a task queued from the
+next animation frame, so the end of the main thread's paint; (ET) the browser's Event Timing, the longest entry of the
+key, to the frame's presentation.
+| clock, build | S0 | S1 | O | O / S0 | O / S1 |
+|---|---|---|---|---|---|
+| rAF, dev server (the e2e server) | 80.3 | 65.8 | 99.1 | 1.23 | 1.51 |
+| rAF, production build (mode e2e, served by `vite preview`) | 43.4 | 19.3 | 51.5 | 1.19 | 2.67 |
+| ET, dev server | 192 | 208 | 244 | 1.27 | 1.17 |
+| ET, production build | 160 | 136 | 180 | 1.13 | 1.32 |
+A first dev run gave rAF S0 79.5, S1 57.8, O 100.0 (ET 196, 176, 240). ET carries about 120 ms of presentation in this
+headless software compositor (S1's main thread ends at 19 ms and ET still says 136), so on that clock today's shut case
+is over 100 ms too. The line is crossed under two readings (ET: O over 100 ms; rAF on the production build: O over
+twice S1) and not under a third (rAF against today's S0, either build). The start file says STOP with the table: sent
+at once; nothing built. The measure is a scratch spec outside the repository (a scratch config pointing the runner at
+`/opt/pw-browsers/chromium`, traces off; the production case served from a scratch `vite build --mode e2e` output),
+not committed.
+
+### WAITING ON THE CHAIR'S RULING: which clock and which "shut" the line is read on. If it passes, the plan below runs.
+### THE DESIGN READ FOR COMMIT 4 (not built)
+Services (`ServicesTogglePanel.jsx`): a second map, the hand's choices while a text stands, read before "open"; emptied
+when the text empties; Expand All and Collapse All with a text write it for the houses then shown (ruling (A)); with no
+text both write `expanded` exactly as today. Institutions (`InstitutionalGrid.jsx`): while a text stands, the
+categories of the no-text list that the text hides stay mounted and draw nothing, so each keeps its own state (ruling
+(C)); the hand's choices while a text stands live in the grid, by category, emptied with the text; with no text every
+line of today's Collapse All / Expand All edges runs as today. Line 249 of the grid stays where it is.
