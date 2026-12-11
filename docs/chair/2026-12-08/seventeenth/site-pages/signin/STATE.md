@@ -1710,3 +1710,75 @@ resolveViewBackground, with `routes`, `phoneBarOrder.walker`, `sizeBaseline`, `d
 failed 714 passed: the base's own five, plus `sourceCitationIntegrity.walker` (its 26 past-the-end citations equal to the
 base's, line for line) and `dossierProseManifest` 3 (red at the base, read on a base worktree). Lint of the changed files:
 clean. No golden, snapshot or stored figure moved.
+The type-check ratchet (push hook) refused the first push of P3: the helper's JSDoc return type, copied from the page,
+was narrower than `refusalOf`'s. Fixed to `ReturnType<typeof refusalOf>|null` in `53ffe4efb`; the push then passed.
+The chair was told of step 3 at once (message, 2026-12-11).
+
+## FOR THE OWNER (added by SIGNIN 12)
+
+- In forgot password's first step in the sign-in pop-up, "Back to sign in" (under "Continue") is now the full width of
+  the column, its words centred, like the other plain buttons (the chair's ruling, yours to strike).
+- With the sign-in pop-up open, the Tab key now stays inside it: from the last button it goes back to the first ("Close"),
+  and Shift+Tab from the first goes to the last. Before, Tab walked out of the pop-up onto the page behind it.
+- The addresses /signin, /register and /reset-password are no longer pages. Each one shows the landing page with the
+  sign-in pop-up open over it: signing in, creating an account, or forgot password. The browser tab keeps its title. If
+  you close the pop-up, you are on the landing page at /home. If you sign in from /signin?next=..., you go to that page
+  (before, signing in with a password on the page always went to /create). Someone already signed in who opens one of
+  these addresses is sent on to the page they were going to, or to /create (for /reset-password this is new: before,
+  they saw the forgot-password form).
+- At /signin, the pop-up still says why you were sent there ("sign in to reach Account") and, after you set a new
+  password, that your password is set.
+
+| THE WORDS THAT MOVE, old beside new | old | new |
+|---|---|---|
+| forgot password's first step, "Back to sign in" | at its own width | the same words, full width (layout only) |
+| /signin's foot | "New here? Create an account" | (gone: the pop-up's "Create Account" tab does the same) |
+| /register's foot | "Already have an account? Sign in" | (gone: the "Sign In" tab) |
+| /reset-password's foot | "Remembered it? Back to sign in" | (gone: the flow's own "Back to sign in") |
+| /reset-password's deck | "We will email you a reset link to set a new password." | (gone) |
+| the three pages' name line | "SettlementForge" (a link home) | (gone: the landing is behind the pop-up) |
+| the three pages' heading (h1) | Welcome back / Create your account / Reset your password | the same words as the pop-up's band heading (h2) |
+
+| FOR THE OWNER'S SIGNING (nothing re-recorded) | old | new | held by |
+|---|---|---|---|
+| phone census, /signin | floored 7, ruled 1, bare 0 | floored 8, ruled 4, bare 19 (the landing's) | `tests/components/phoneChromeFloor.census.test.js` (red) |
+| phone census, /register and /reset-password | floored 6, ruled 1, bare 0 | floored 8, ruled 4, bare 19 | the same (red) |
+| first paint, raw / gzip / Brotli (already over budget at the base) | 1,221,869 / 390,834 / 327,575 | 1,221,276 / 390,772 / 327,502 (fell) | `tests/build/vendorPdfLazy.test.js` (red at base) |
+
+## RESUME PLAN (after SIGNIN 12)
+
+BUILT AND PUSHED: P1 (`b34043fa2`), P2 (`e2a7c0b72`), P3 (`4487d354e`, type fix `53ffe4efb`). PUT DOWN: nothing (no step
+partly built). NOT STARTED, in order, as the start file (`docs/chair/2026-12-11/eighteenth/prompts/START-SITE-PAGE-SIGNIN-12.txt`
+on `lane/chair-2026-11-08`) writes them:
+1. P4, THE PICTURES, pushed ALONE, the sha to the chair at once: the pop-up in every state at 1440 x 900 and 390 x 844
+   (sign in at rest, refused, link sent, create account, forgot password's three steps, each heading); the three
+   addresses opening it over the landing; sign in at 1440 x 600; today's tree (`14ce9f7cb`) beside built where today has
+   the state; a README in a person's words naming WHICH TREE each pane is. Look at each picture first. Tools:
+   `tools/boxes.mjs pictures --dist <configured> --out <dir> --tag today|built --shots <state>@<w>x<h>,...` and the
+   measure's `signin-one-container/tools/popup.mjs pictures`; the addresses' panes by a short Playwright script on the
+   configured build (the stub as `e2e/signin-one-container.spec.js`'s `wireSession`).
+2. P5: arms that New password's success ends within two seconds at the sign-in pop-up over the landing with its line, no
+   longer signed in; that Verify's and Confirmed's "Sign in"/"Back to sign in" open it in sign in; New password's "ask
+   again" opens it in forgot password. The line is built (AuthModal reads the memory flag when `address` is 'signin').
+3. P6, the plan's step 4: delete `SignInPage.jsx`, `RegisterPage.jsx`, `ResetPasswordPage.jsx`; first the CHAIR'S RULING
+   on the citation: `docs/chair/2026-12-08/seventeenth/words-build/parts/SIGNIN.md:23` cites `SignInPage.jsx:105`
+   (another lane's record; `tests/lint/sourceCitationIntegrity.walker.test.js` reds on a new bad citation; asked of the
+   chair). Then retire or rewrite the page tests of the measure's unit E (`signinSheet` page arms, `routeTitleContract`,
+   `authCrossLinkContract`, `authLinkBackSpellingContract`, `authMobileReflow` 100-103, `signInNextReason`,
+   `authUiShell`'s wordmark arm), each in the reader's table; `AUTH_MODE_VIEW`/`onModeChange` if no caller is left;
+   the AppViews comment on the dedicated auth routes; the readers baseline entries
+   (`scripts/.observed-shape-readers-baseline.json`) through their own door.
+4. P7 (G2 Compendium, G3 Library, G14 Guide: each road a commit, `setAuthModalOpen(true)` in place of travelling to
+   /signin, each its own arm; the map's two roads and the dossier's rung NOT built, listed). P8 (measure the mail pages'
+   room under the last line first, then declare or remove it; sha and figure to the chair at once). P9 (scratch-tree
+   measure only, one paragraph; `redirectTo` in `src/lib/auth.js` NOT changed).
+SETUP: `npm ci`; `proofPages.mjs build --tree . --work <dir>` (about 2 minutes); the arms:
+`PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test e2e/signin-one-container.spec.js --project chromium --trace
+off` (29 tests, about a minute). THE BASE'S OWN REDS at `53ffe4efb`: `voiceMechanics` 2, `negativeAssertionAnchor.walker`,
+`sovereigntyLightingContract.walker`, `phoneChromeFloor.census` 1 (its block now with the three rows above),
+`sourceCitationIntegrity.walker` (26 citations, none this lane's), `dossierProseManifest` 3, `vendorPdfLazy` 4 (with
+VERIFY_DIST). App.jsx stands at exactly 600 effective lines (its ceiling): any change there must not add a line.
+THE FIELD TABLE after step 3: its page rows read `main`, now the landing; compare the pop-up's rows (`pages.modal`, its
+first tab lap of 12, `presses.modal`) and what each way sends; run without the way that clicks the gone foot link.
+
+SITE-PAGE SIGNIN 12 STOP <P4, before it>: P1, P2 and P3 BUILT (the forgot flow's first "Back to sign in" full width; Tab kept inside the pop-up; the three addresses open the pop-up over the landing); P4 to P9 not started, at the seat's context line; the chair's ruling on the SignInPage citation asked before step 4
