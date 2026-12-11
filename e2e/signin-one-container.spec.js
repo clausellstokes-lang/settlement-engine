@@ -411,3 +411,79 @@ test.describe('SIGNIN 12 step 3: the three addresses open the pop-up over the la
     });
   }
 });
+
+// ── P5 (SIGNIN 14; the start file's P5 and the chair's ruling (ii)): THE STAYING PAGES' WAYS TO THE SIGN-IN, AND THE
+// POP-UP'S OWN TABS. Since step 3 the mail pages' "Go to sign in" (Verify, Confirmed), New password's "Back to sign in"
+// and its "Send a reset link" travel to an address that opens the pop-up over the landing: each is shown to reach the
+// pop-up in its form (sign in; forgot password for the reset link). Ruling (ii): the retired foot links of the three
+// pages are held by the pop-up's own controls: at /signin the "Create Account" tab shows the create form, at /register
+// the "Sign In" tab shows the sign-in form, at /reset-password "Back to sign in" shows the sign-in form. New password's
+// success line in the pop-up is in `e2e/signin-escape-and-new-password.spec.js` (SIGNIN 9 unit 2, read in the dialog
+// since P5). Green at their base (step 3 built the roads); each red under a source plant (restored by sha256): the
+// address's mode not passed; the pop-up not mounted at the three addresses.
+const SIGN_IN = ADDRESS[0]; const CREATE = ADDRESS[1]; const FORGOT = ADDRESS[2];
+
+async function popUpAt(page, a) {
+  await expect.poll(() => new URL(page.url()).pathname, { timeout: 8000 }).toBe(a.path);
+  const d = page.getByRole('dialog');
+  await expect(d, 'the pop-up stands at the address').toBeVisible();
+  await expect(page.locator('main #sf-hero-title'), 'over the landing').toHaveCount(1);
+  await expect(d.locator('#auth-modal-title')).toHaveText(a.heading);
+  await a.form(d);
+  return d;
+}
+
+test.describe('SIGNIN 14 P5: the staying pages and the pop-up\'s own controls reach the pop-up in its form', () => {
+  for (const [path, name] of [['/verify-email', 'Go to sign in'], ['/confirm-email', 'Go to sign in']]) {
+    test(`${path}: "${name}" opens the pop-up in sign in over the landing`, async ({ page }) => {
+      await wireSession(page);
+      await page.goto(path);
+      await page.locator('main#main-content').getByRole('button', { name, exact: true }).click();
+      await popUpAt(page, SIGN_IN);
+    });
+  }
+
+  test('/set-new-password: its foot "Back to sign in" opens the pop-up in sign in over the landing', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/set-new-password');
+    await page.locator('main#main-content').getByRole('link', { name: 'Back to sign in', exact: true }).click();
+    await popUpAt(page, SIGN_IN);
+  });
+
+  test('/set-new-password with no reset session: "Send a reset link" opens the pop-up in forgot password', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/set-new-password');
+    await page.locator('main#main-content').getByRole('button', { name: 'Send a reset link', exact: true }).click({ timeout: 8000 });
+    await popUpAt(page, FORGOT);
+  });
+
+  test('/signin: the "Create Account" tab shows the create form (the gone foot link "Create an account")', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/signin');
+    const d = await popUpAt(page, SIGN_IN);
+    await d.getByRole('button', { name: 'Create Account', exact: true }).click();
+    await expect(d.locator('#auth-modal-title')).toHaveText(CREATE.heading);
+    await expect(d.locator('input[type=email]')).toHaveCount(1);
+    await CREATE.form(d);
+  });
+
+  test('/register: the "Sign In" tab shows the sign-in form (the gone foot link "Sign in")', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/register');
+    const d = await popUpAt(page, CREATE);
+    await d.getByRole('button', { name: 'Sign In', exact: true }).click();
+    await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+    await expect(d.locator('input[type=email]')).toHaveCount(1);
+    await SIGN_IN.form(d);
+  });
+
+  test('/reset-password: "Back to sign in" shows the sign-in form (the gone foot link "Back to sign in")', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/reset-password');
+    const d = await popUpAt(page, FORGOT);
+    await d.getByRole('button', { name: 'Back to sign in', exact: true }).click();
+    await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+    await expect(d.locator('input[type=email]')).toHaveCount(1);
+    await SIGN_IN.form(d);
+  });
+});

@@ -160,13 +160,18 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
       await page.evaluate(() => localStorage.setItem('sb-mock-auth-token', '{"planted":true}'));
     }
     expect(await hasSession(page), 'no session of the reset link is left in this browser').toBe(false);
+    // Since SIGNIN 12 step 3 the sign-in address opens the pop-up over the landing (SIGNIN 14, P5): the line and the form
+    // stand in the dialog, the landing under it.
+    const d = dialog(page);
     if (PLANT === 'line') {
-      await page.locator('main#main-content [role=status]').first().waitFor();
-      await page.evaluate(() => document.querySelectorAll('main#main-content [role=status]').forEach((n) => n.remove()));
+      await d.locator('[role=status]').first().waitFor();
+      await page.evaluate(() => document.querySelectorAll('[role=dialog] [role=status]').forEach((n) => n.remove()));
     }
-    const line = page.locator('main#main-content [role=status]', { hasText: 'Your password is set. Sign in with your new password.' });
-    await expect(line, 'the line on the sign-in, in a polite status region').toBeVisible();
-    await expect(page.locator('main#main-content input[type=email]').first()).toBeVisible();
+    const line = d.locator('[role=status]', { hasText: 'Your password is set. Sign in with your new password.' });
+    await expect(line, 'the line in the sign-in pop-up, in a polite status region').toBeVisible();
+    await expect(d.locator('#auth-modal-title'), 'the pop-up in sign in').toHaveText('Welcome back');
+    await expect(d.locator('input[type=email]').first()).toBeVisible();
+    await expect(page.locator('main #sf-hero-title'), 'over the landing').toHaveCount(1);
     await expect(page.getByText('Working...', { exact: false })).toHaveCount(0);
     await page.waitForTimeout(1200);
     expect(new URL(page.url()).pathname, 'the sign-in stays (no person to redirect)').toBe('/signin');
@@ -191,7 +196,7 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
   test('the sign-in reached any other way prints no such line', async ({ page }) => {
     await wire(page);
     await page.goto('/signin');
-    await expect(page.locator('main#main-content input[type=email]').first()).toBeVisible();
+    await expect(dialog(page).locator('input[type=email]').first()).toBeVisible();
     await expect(page.getByText('Your password is set.', { exact: false })).toHaveCount(0);
   });
 });

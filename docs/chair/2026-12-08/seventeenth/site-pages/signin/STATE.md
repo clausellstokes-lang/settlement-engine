@@ -1841,3 +1841,55 @@ through a scratch config if the runner needs it (COMMON point 5), never committe
 RESUME PLAN lists them at `53ffe4efb` (no product file moved since).
 
 SITE-PAGE SIGNIN 13 STOP <P5, before it>: P4 BUILT (the pictures, today beside built, pushed alone at `9748394ba`); P5 to P9 not started, at the seat's context line
+
+## SITE-PAGE SIGNIN 14
+
+`git rev-parse HEAD` at seating: **`569cd1fff2f44e696f7f861661ca1379ede77d87`** (the expected tip, equal to the remote's).
+Seat: SITE-PAGE SIGNIN 14, a builder of the eighteenth chair, this lane's one writer, seated after the chair's read of
+14:52 UTC on 2026-12-11. Work: the start file `docs/chair/2026-12-11/eighteenth/prompts/START-SITE-PAGE-SIGNIN-14.txt`
+(on `lane/chair-2026-11-08`): P5 to P9 as START-SITE-PAGE-SIGNIN-12.txt writes them, with the rulings (i) to (iv) of
+START-SITE-PAGE-SIGNIN-13.txt; P8 a measure only (the chair's entry E-12, point 5). Setup run by this seat: `npm ci`;
+the arms through the repository's own config with `PW_CHROMIUM=/opt/pw-browsers/chromium` (the specs read it), traces
+off; the spec at seating: 29 passed.
+
+### P5: THE STAYING PAGES REACH THE SIGN-IN POP-UP (arms only; no product file)
+
+A FINDING AT SEATING: two arms of `e2e/signin-escape-and-new-password.spec.js` (SIGNIN 9 unit 2, "accepted ..." and
+"the sign-in reached any other way ...") were RED at the tip `569cd1fff`, red since step 3 (P3) and not in the lane's
+list of the base's own reds: they read the line and the email field in `main#main-content`, which since step 3 holds the
+landing; the line and the form stand in the pop-up. Everything else in "accepted" held at the tip (the success line, the
+two seconds, no session left). P5 points their reads at the dialog: the guarantee is the same one, read where the form
+now stands.
+
+| arm | base `569cd1fff` | built | plants (source ones restored, sha256 equal: AuthModal.jsx `f9e7d2f2...`, App.jsx `fc47f6a5...`) |
+|---|---|---|---|
+| SIGNIN 9 unit 2 "accepted": the password set, its success line, within two seconds at /signin with no session of the reset link, and THE LINE "Your password is set. Sign in with your new password." in the pop-up in sign in ("Welcome back"), over the landing | RED (the line not found in `main`) | green | spec's own `line`: RED; spec's own `session`: RED; source `line` (the pop-up's memory flag read as false): RED; source `mount` (the pop-up not mounted at the three addresses): RED |
+| SIGNIN 9 unit 2 "the sign-in reached any other way prints no such line" | RED (no email field in `main`) | green | `mount`: RED |
+| /verify-email, "Go to sign in": the pop-up in sign in over the landing at /signin | green (step 3 built the road) | green | `mount`: RED |
+| /confirm-email, "Go to sign in": the same | green | green | `mount`: RED |
+| /set-new-password, its foot "Back to sign in": the same | green | green | `mount`: RED |
+| /set-new-password with no reset session, "Send a reset link" ("ask again"): the pop-up in forgot password ("Reset your password", "Continue") at /reset-password | green | green | `mode` (the address's form not taken: `initialMode = asked`): RED; `mount`: RED |
+| RULING (ii): /signin, the "Create Account" tab shows the create form (one email, two passwords, "Create account") | green | green | `mount`: RED |
+| RULING (ii): /register, the "Sign In" tab shows the sign-in form | green | green | `mode`: RED; `mount`: RED |
+| RULING (ii): /reset-password, "Back to sign in" shows the sign-in form | green | green | `mode`: RED; `mount`: RED |
+
+The plants' red sets: `mode` 3 (the three marked), `line` 1, `mount` 9 of the 10 (all but the refused set, which never
+reaches the sign-in). New arms: `e2e/signin-one-container.spec.js`, describe `SIGNIN 14 P5` (7 tests).
+GATES BY NAME: `e2e/signin-one-container.spec.js` and `e2e/signin-escape-and-new-password.spec.js` whole: 45 passed, 1
+failed, the failure `SIGNIN 12 P1 at 390` (below); `npx eslint` of the two spec files: clean. No product file changed,
+so the field table, the box census and the unit gates are as at the base. No golden, snapshot or stored figure moved.
+A FLAKY ARM OF THE BASE (named, not hardened; an optional follow-up): `SIGNIN 12 P1 at 390` reads the button's face while
+its background colour is in a transition (received `oklab(0.9189 0.0005 0.0355)` beside `rgb(244, 234, 208)`): 1 failed
+in 5 on the unchanged tip by `--repeat-each 5`, and once in the whole run above. The arm's text and the product are
+untouched by P5. A cure would read the face once transitions end; not built.
+
+THE READER'S TABLE (P5):
+| test | before | after |
+|---|---|---|
+| `e2e/signin-escape-and-new-password.spec.js`, SIGNIN 9 unit 2 "accepted" | at /signin, the line "Your password is set. Sign in with your new password." and the email field read in `main#main-content` (the /signin page); the `line` plant removed the status lines in `main` | the same line and email field read in the dialog, which also reads "Welcome back" and stands over the landing (`main #sf-hero-title`); the `line` plant removes the status lines in the dialog. Same guarantee: the person ends at the sign-in, signed out, told the password is set |
+| the same file, "the sign-in reached any other way prints no such line" | the email field read in `main` at /signin | read in the dialog at /signin; the same guarantee (no line printed) |
+
+FOR THE OWNER (P5): no visitor sees anything change from P5. It is the proof that the pages a mail leads to still take a
+person to the sign-in: after a new password is set the person is shown the sign-in pop-up over the landing with the line
+that the password is set; "Go to sign in" on Verify email and Email confirmed and "Back to sign in" on New password open
+the pop-up to sign in; "Send a reset link" opens it to forgot password. No word moved.
