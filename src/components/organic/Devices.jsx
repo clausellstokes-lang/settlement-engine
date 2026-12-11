@@ -463,7 +463,33 @@ export function SectionFold({ head, pill = null, open = true, id, headCase = DEV
   );
 }
 
-/** A quiet text control (a verb the page offers), set as an instrument, never a box. */
-export function Verb({ children, launch = false, href = '#' }) {
-  return <a className={cx('lk-verb', launch && 'lk-verb--launch')} href={href}><span className="lk-verb__text">{children}</span></a>;
+/**
+ * A quiet text control (a verb the page offers), set as an instrument, never a box. HANDED AN ADDRESS (`href`) it draws
+ * an anchor, as it always has. HANDED AN ACTION (`onAction`, unit K2) it draws a real button with the same drawing (the
+ * house's Button, its box unset, as the "?" is), and it can carry what the live rail and bar carry: `disabled` and `busy`
+ * (inert, and no spinner: a busy verb's words are the caller's); `main` (the heaviest verb); `hint`, its description under the live
+ * rail's own name `{id}-hint`, shown under the main verb and on hover or focus for the rest; `cost`, said beside it;
+ * `note`, a state said in words beside it ("Available at launch"), small, in the launch hue, no box; `pressed` (one of a
+ * selection); `expanded` and `controls` (what opens a set); `haspopup`. Cost, note and hint are its description; its
+ * name is its words alone.
+ */
+export function Verb({ children, launch = false, href = '#', onAction = null, id = null, main = false, hint = null,
+  cost = null, note = null, disabled = false, busy = false, pressed, expanded, controls, haspopup }) {
+  const words = <span className="lk-verb__text">{children}</span>;
+  if (!onAction) return <a className={cx('lk-verb', launch && 'lk-verb--launch')} href={href}>{words}</a>;
+  const name = id || `verb-${slugify(typeof children === 'string' ? children : String(hint || note || 'verb'), { max: 48 })}`;
+  const parts = [cost && ['cost', cost], note && ['note', note], hint && ['hint', hint]].filter(Boolean);
+  const button = (
+    <Button className={cx('lk-verb', 'lk-verb--act', launch && 'lk-verb--launch', main && 'lk-verb--main')} style={AS_DRAWN}
+      onClick={onAction} disabled={disabled || busy} aria-pressed={pressed} aria-expanded={expanded}
+      aria-controls={controls} aria-haspopup={haspopup}
+      aria-describedby={parts.length ? parts.map(([k]) => `${name}-${k}`).join(' ') : undefined}>{words}</Button>
+  );
+  if (!parts.length) return button;
+  return (
+    <span className={cx('lk-verbline', main && 'lk-verbline--main')}>
+      {button}
+      {parts.map(([k, v]) => <span key={k} id={`${name}-${k}`} className={`lk-verb__${k}`}>{v}</span>)}
+    </span>
+  );
 }
