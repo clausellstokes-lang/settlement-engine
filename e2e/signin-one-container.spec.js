@@ -487,3 +487,43 @@ test.describe('SIGNIN 14 P5: the staying pages and the pop-up\'s own controls re
     await SIGN_IN.form(d);
   });
 });
+
+// ── P6 (SIGNIN 14; the chair's ruling (ii)): THE LAST RETIRED WAY WITH NO ARM. The /register page's "check your inbox"
+// step offered "Back to sign in" (the measure's road G10, its second half); the page left in P6. In the pop-up the same
+// step switches to sign in in place: a sign-up answered from fixed data with an account that needs its mail confirmed
+// (no session) reaches the step; its "Back to sign in" shows the sign-in form. Red under the plant `mount` (the pop-up
+// not mounted at the addresses).
+test('SIGNIN 14 P6: /register, the "check your inbox" step\'s "Back to sign in" shows the sign-in form', async ({ page }) => {
+  await wireSession(page);
+  await page.route('https://mock.supabase.co/auth/v1/signup**', (r) => (r.request().method() === 'OPTIONS'
+    ? r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } })
+    : r.fulfill(json({ ...USER, email_confirmed_at: null, identities: [{ id: USER_ID, provider: 'email' }] }))));
+  await page.goto('/register');
+  const d = await popUpAt(page, CREATE);
+  await d.locator('input[type=email]').fill(EMAIL);
+  await d.locator('input[type=password]').nth(0).fill('not-a-password');
+  await d.locator('input[type=password]').nth(1).fill('not-a-password');
+  await d.getByRole('button', { name: 'Create account', exact: true }).click();
+  await expect(d.getByText('Check your inbox', { exact: false }), 'the "check your inbox" step').toBeVisible({ timeout: 8000 });
+  await d.getByRole('button', { name: 'Back to sign in', exact: true }).click();
+  await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+  await expect(d.locator('input[type=email]')).toHaveCount(1);
+  await SIGN_IN.form(d);
+});
+
+// The same ruling, the flow's sent step: forgot password walked to its close (the recovery service answered from fixed
+// data, `wire`), whose "Back to sign in" shows the sign-in form. Red under the plant `mount`.
+test('SIGNIN 14 P6: /reset-password, the sent step\'s "Back to sign in" shows the sign-in form', async ({ page }) => {
+  await wire(page);
+  await page.goto('/reset-password');
+  const d = await popUpAt(page, FORGOT);
+  await d.locator('input[type=email]').fill(EMAIL);
+  await d.getByRole('button', { name: 'Continue', exact: true }).click();
+  await d.locator('input[type=text]').fill('x', { timeout: 8000 });
+  await d.getByRole('button', { name: 'Verify answer', exact: true }).click();
+  await expect(d.locator('[role=status]').first(), 'the sent step').toBeVisible({ timeout: 8000 });
+  await expect(d.locator('input'), 'no field stands in the sent step').toHaveCount(0);
+  await d.getByRole('button', { name: 'Back to sign in', exact: true }).click();
+  await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+  await SIGN_IN.form(d);
+});

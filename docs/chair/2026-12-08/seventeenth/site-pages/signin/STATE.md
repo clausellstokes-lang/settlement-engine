@@ -1925,3 +1925,82 @@ arm, ARM 2 ("no NEW past-EOF citation in a live document"), with the same 26 row
 (`signin14/citation-arm2-base.txt` beside `signin14/citation-arm2-without-the-three-pages.txt`); none names the three
 pages (the walker reads a citation of a removed file as removed, not as past its end); ARM 2's only-shrinks control
 green on both, so no baselined row clears and none is deleted. (a): P6 is built. Sent to the chair in one line.
+
+### P6: THE PLAN'S STEP 4, THE THREE PAGE FILES GO (`8339410f5`, its arm and STATE in the commit after)
+
+THE CHANGE. Deleted: `src/components/auth/SignInPage.jsx`, `RegisterPage.jsx`, `ResetPasswordPage.jsx` (unrendered since
+step 3; no file in `src` imported them since step 3). `src/AppViews.jsx`: its comment on the auth routes (three lines
+for three, so no citation of the file moves). `AuthPanel.jsx` UNTOUCHED: `AUTH_MODE_VIEW` and `onModeChange` have no
+product caller left; the plan says they "may go"; named below as an optional follow-up, not built. `src/App.jsx`
+untouched (ruling (iii)). The field table tool loses the way that pressed the gone foot link (ruling (ii)). One dated line
+at the foot of `words-build/parts/SIGNIN.md` (ruling (iv) (a)), in this seat's name: the only touch on another lane's
+record. `scripts/.observed-shape-readers-baseline.json` NOT changed: its door (`--write`, from a clean committed tree,
+run in a scratch worktree of `8339410f5`) REFUSES on the base's own red (`src/store/settlementContentRuntime.js`,
+`useCustomContent on config` 2 reads beside a ceiling of 1; red on the clean base `23daff479` too; not this lane's),
+and the file says never to hand-edit it. Its rows for the three files are inert (a row for an absent file raises nothing:
+the gate's output is the same on both trees). FOR THE JOINER: those rows (lines 3694, 3701, 3722, 22733, 22740, 22761,
+41646, 41653, 41674 at `8339410f5`) fall away at the first `--write` the door accepts.
+
+| arm | base (`23daff479`, the pages on disk) | built | plant |
+|---|---|---|---|
+| THE FIELD TABLE, whole (`tools/fieldTable.mjs --compare`, the P5 tip's table beside P6's, both by the tool of ruling (i) and (ii)) | (the base's own table) | `EQUAL (2249 lines)`, the pop-up's walk one lap in both (`signin14/fieldTable-compare-p6.txt`): nothing a visitor meets moved | |
+| the rows of record against the base file (`signin14/fieldTable-rows-p6.txt`) | | the pop-up's controls, its lap, its presses, what each way sends, where a success leads, the mail pages' controls: EQUAL; the mail pages' presses as in ruling (i)'s table (they read `main`) | |
+| the six page tests AS THEY STOOD, on a tree without the three files (a scratch worktree) | | RED: 6 files of 6 fail (the imports are gone) | |
+| the six REWRITTEN (below), with `authUiShell` and `campaignRuntimeRouteGate` | green, the pages on disk or not | green: 8 files, 46 tests | `address` (the pop-up ignores its address, source): RED 3 (`routeTitleContract`, `authMobileReflow`'s subtitle, `authLinkBackSpellingContract`'s reset); `atSignIn` false (source): RED 1 (`signInNextReason`'s guarded line); each restored, AuthModal.jsx sha256 `f9e7d2f2...` equal |
+| RULING (ii), THE LAST WAYS WITH NO ARM (1): /register in the pop-up, a sign-up answered with an account awaiting its mail (no session) reaches "check your inbox", and its "Back to sign in" shows the sign-in form (`SIGNIN 14 P6` in `e2e/signin-one-container.spec.js`) | green (the step is the pop-up's since step 3) | green | the step's "Back to sign in" made inert (source, `AuthPanel.jsx`): RED (stays "Create your account"); restored, sha256 `6ed5ed56...` equal; `mount`: RED |
+| RULING (ii) (2): /reset-password in the pop-up, forgot password walked to its sent step (the recovery service answered from fixed data), whose "Back to sign in" shows the sign-in form | green | green | forgot password's `onBackToSignIn` made inert (source, `AuthPanel.jsx`): RED (stays "Reset your password"); restored, sha256 `6ed5ed56...` equal; `mount`: RED, App.jsx sha256 `fc47f6a5...` equal |
+
+GATES BY NAME (78 files: every test naming AppViews, AuthModal, `components/auth/`, routeClosure, pageBackgrounds or
+resolveViewBackground, with `routes`, `phoneBarOrder.walker`, `sourceCitationIntegrity.walker` and the walkers): 9 failed
+802 passed 8 skipped: the base's own nine (`voiceMechanics` 2, `negativeAssertionAnchor.walker`,
+`sovereigntyLightingContract.walker`, `phoneChromeFloor.census` 1, `sourceCitationIntegrity.walker` ARM 2,
+`dossierProseManifest` 3). The four walkers that read the test corpus or the routes (`phoneChromeFloor.census`,
+`voiceMechanics`, `negativeAssertionAnchor.walker`, `sovereigntyLightingContract.walker`) print the SAME output on the
+clean base worktree, line for line. `npx eslint` of every changed file: clean. The browser specs (both files): 45 passed,
+1 failed, the base's flake `SIGNIN 12 P1 at 390` (oklab mid-transition, as in P5); P6's two arms: 2 passed. No
+golden, snapshot or stored figure moved; no baseline grown; no census row re-recorded.
+
+RULING (ii)'S TABLE: EVERY RETIRED ROW AND EVERY RETIRED WAY IN, BESIDE WHAT NOW HOLDS THE SAME GUARANTEE.
+| retired | what it held | now held by |
+|---|---|---|
+| field table `pages.signin` (controls, Tab order in `main`) | the sign-in form's fields, kinds, names, autocomplete, order | `pages.modal` (the pop-up in sign in: controls EQUAL, its first lap EQUAL) and SIGNIN 12 step 3's arm (at /signin the pop-up in sign in, its fields) |
+| field table `pages.register` | the create form's fields | `presses.modal`'s "Create Account" row (fields after the press: email, two passwords) and step 3's arm at /register; P5's arm "/signin, the Create Account tab" |
+| field table `pages.reset-password` | forgot password's first step | `presses.modal`'s "Forgot password?" row and step 3's arm at /reset-password ("Continue", no password field) |
+| field table `presses.signin`, `presses.register`, `presses.reset-password` | each press on the three pages: what it sends, where it lands, the fields after | `presses.modal` (every press in the pop-up: EQUAL), `signinWays` (what each way of signing in sends: EQUAL), `signinLeads` (EQUAL), and the arms named in the rows below |
+| `signinWays` notes read in `main` | the refused line after a refused sign-in | the refused line in the pop-up: SIGNIN 9 unit 1 "from the refused sign-in, its error line shown"; what each way sends: `signinWays` EQUAL |
+| `signinWays.create-account` (the tool's press of /signin's foot "Create an account"), road G8 | /signin reaches the create form | P5's arm: at /signin the "Create Account" tab shows the create form |
+| road G9, /signin's "Forgot password?" travelling to /reset-password | sign in reaches forgot password | `presses.modal`'s "Forgot password?" row (fields after: email; in place, as the plan rules); SIGNIN 12 P1 and SIGNIN 11 unit 0 arms (forgot password in the pop-up) |
+| road G10, /register's foot "Sign in" | register reaches the sign-in form | P5's arm: at /register the "Sign In" tab shows the sign-in form |
+| road G10, /register's "check your inbox" step's "Back to sign in" | that step reaches the sign-in form | P6's first arm above (no arm pressed it before; added here) |
+| road G11, /reset-password's foot "Back to sign in" and the flow's own (email step, sent step) | forgot password reaches the sign-in form | P5's arm: at /reset-password the email step's "Back to sign in" shows the sign-in form; P6's second arm: the sent step's "Back to sign in" does the same (no arm pressed it before: `forgotPasswordFlow` never presses it; added here) |
+| road G12 and G13 (New password's "Back to sign in" and "Send a reset link"; Verify's and Confirmed's "Go to sign in") | the mail pages reach the sign-in and forgot password | P5's four arms (the pop-up in its form at the address) |
+| /signin?next=<guarded>, the refusal line on the page | the reason travels with the destination | `signInNextReason` (rewritten: the pop-up at /signin) and step 3's arm `/signin?next=%2Faccount` |
+| `signinSheet`'s three page describes (the reading sheet, the plate of each page) | no band, card, corner, shadow, gradient or inline size on each form | the pop-up's describe: sign in, create account, forgot password's email step, AND (rewritten from /reset-password's arm) its question and close |
+| `signinSheet`'s floor arms on /signin, /register and /reset-password's steps | every action at 14 px or more | the same arms read in the pop-up: sign in, create account, forgot password's email step, question and sent notice |
+| `routeTitleContract` on the three pages | each tab titled by its heading ("Sign in" by function) | the same test with the pop-up mounted at the address: the tab's title and the pop-up's band heading |
+| `authMobileReflow` "/signin and /register each print their subtitle once" | no doubled subtitle | the same, read in the pop-up at /signin and /register |
+| `authLinkBackSpellingContract` "reset prints its ways back in one spelling" | "Back to sign in", sentence case | the same, read in the pop-up at /reset-password |
+| `authCrossLinkContract`'s two page arms (the feet's links in the body's ink) | the feet's two links readable | RETIRED WITH THE FEET (the words left: SIGNIN 12's table, the owner's veto); the move they offered is held by P5's tab arms; the footer link's own arm stays (New password's foot) |
+| the pages' name line ("SettlementForge", a link home) | a way home from a page with no header | RETIRED WITH THE PAGES: the landing behind the pop-up carries the site's header; `authUiShell` still holds `AuthPageShell`'s wordmark, which no page renders now (named below) |
+No retired way is left without an arm or a row.
+
+THE READER'S TABLE (P6), every test whose text was edited:
+| test | before | after |
+|---|---|---|
+| `tests/design/signinSheet.test.jsx` | three describes rendered /signin, /register, /reset-password (root `.sg`, reading sheet, h1, deck, plate; reset's question and close); the floor arms rendered SignInPage, RegisterPage and ResetPasswordPage | the three describes retired (one comment says where each guarantee went); reset's phases read in `<AuthModal initialMode="reset">`; the floor arms read the pop-up in sign in, create account and forgot password's three steps. Same guarantees on the one container left; the pages' h1 and deck left with the pages |
+| `tests/ui/routeTitleContract.test.jsx` | register, reset and sign in rendered as pages, title read beside the page's h1 | rendered as App mounts the address (its head, then the pop-up given `address`), title read beside the pop-up's band heading; the same titles |
+| `tests/components/signInNextReason.test.jsx` | the line read on the /signin page | the line read in the pop-up at /signin; the same four arms and controls |
+| `tests/ui/authMobileReflow.test.jsx` | the subtitle counted on the two pages | counted in the pop-up at the two addresses |
+| `tests/ui/authLinkBackSpellingContract.test.jsx` | reset's ways back read on the page | read in the pop-up at /reset-password |
+| `tests/ui/authCrossLinkContract.test.jsx` | the footer link's arm and the two pages' foot links | the footer link's arm alone; the two page arms retired (a comment says where the move is held) |
+| `e2e/signin-one-container.spec.js` | (P5's arms) | two arms added: the "check your inbox" step's "Back to sign in"; forgot password's sent step's "Back to sign in" |
+| `tools/fieldTable.mjs` | the way `create-account` pressed /signin's foot link | that way removed, a comment in its place |
+
+OPTIONAL FOLLOW-UPS (named, not built): `AUTH_MODE_VIEW` and `onModeChange` in `AuthPanel.jsx` and its header comment on
+the "dedicated pages" (no product caller left); `AuthPageShell` in `authUI.jsx` and `authUiShell`'s wordmark arms (no page
+renders the shell now); the readers baseline's rows for the three files (at the door's first accepted re-freeze); the
+flaky face read of `SIGNIN 12 P1 at 390`.
+
+FOR THE OWNER (P6): no visitor sees anything change from P6. The three old pages were already out of sight (the addresses
+open the pop-up since step 3); their files are now gone, and the tests that read them read the pop-up instead. No word
+moved.
