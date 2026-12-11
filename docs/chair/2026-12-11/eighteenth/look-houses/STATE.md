@@ -48,7 +48,21 @@ service marks, audience; the twin's House: the same fields from the same entry, 
 fabric card: inst, category, label, services, fabric, sets, settlement, crisis mark, the service marks, audience; the
 twin: the same, after this cure.
 
-## UNIT 1, SERVICES' TWIN: STOPPED AT STEP 0, ROW (9), THE CRIMINAL SERVICES' BLACK BAND (sent 16:45 UTC)
+## UNIT 0c, E-28 POINT 5: THE WRAPPER AND THE GAP (RULED in E-28, read from the record at 17:18 UTC)
+THE FINDING (the chair's): in the app a resolved name is the live link, a button whose inline style sets its own margin and
+display, so unit 0's gap on the name itself was lost between two backers. THE CURE: each name of a Backs or Services line
+sits in a wrapper of the twin's own (`span.lk-houses-name`), Backs as Services; the gap and the whole-name rule of unit 0's
+sheet stand on the wrapper (the line's direct children); a wrapped line starts at the label's left edge (inline flow).
+THE ARM, red first (`tests/ui/institutionsRollProves.test.jsx`, "E-28 point 5"): on the fixture towns in three states, the
+owner in edit mode, every direct child of a line's names is a wrapper or the editor's word, mark or verb. RED at 78a21efbd
+(no wrapper: 0 names wrapped against more than 100); GREEN cured. THE PLANT: a Backs name handed to the line as the bare
+link reds the arm (the stray list); the file restored, sha256 equal. The four pages minted again (city 150,632 B, thorp
+68,594 B, players-city 145,876 B, players-thorp 68,372 B); no other page moved. The city at 390 and 1440 (the scratch
+measure of unit 0, same type, page height 12,395 at 390): no first name below its label, as after unit 0.
+GATES BY NAME (17:23 UTC): the guard 15 of 15, organicSamples, organicHousesTowns, organicOneForm, dossierMountRegistry.walker,
+organicVars, styleLaw.walker: 7 files, 89 green; eslint clean. `signing-red-set.mjs`: EQUAL.
+
+## UNIT 1, SERVICES' TWIN: STOPPED AT STEP 0, ROW (9), THE CRIMINAL SERVICES' BLACK BAND (sent 16:45 UTC; RULED E-29: kept, drawn in the twin's own sheet with the live band's four colours)
 The live tab prints the criminal category, on the owner's page only, as a black band with red writing (the roadmap's
 section 4 keeps it); no device of the kit carries a band (the kit's black and red is the crisis index tab's alone). Asked
 of the chair: which device carries it. Measured on 126 live pages (the fixtures in three states, 60 births in two): the

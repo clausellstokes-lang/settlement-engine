@@ -91,7 +91,7 @@ function House({ entry, ctx, kind, runAddress }) {
   if (!fabric && (backs.length > 0 || authored || mayEditBacks)) {
     lines.push({ label: 'Backs', value: (
       <span className="lk-houses-links" data-testid="institution-backs">
-        {backs.map((back) => <EntityLink key={back.faction} id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} />)}
+        {backs.map((back) => <span key={back.faction} className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} /></span>)}
         {backs.length === 0 && <em>nobody</em>}
         {authored && <span className="lk-houses-mark" title="Named by you">✎ YOU</span>}
         {mayEditBacks && !editingBacks && <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={() => setEditingBacks(true)} aria-label={`Edit who ${label} backs`}>✎ Edit</Button>}
@@ -104,7 +104,7 @@ function House({ entry, ctx, kind, runAddress }) {
         {services.map((svc, j) => {
           const entity = serviceEntityOf(svc);
           const after = serviceMarkWords(svc, marks.serviceStoppedBy, marks.serviceShortBy);
-          return <span key={`${entity.id}-${j}`}><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabel(svc.name)} />{after && <em>{after}</em>}</span>;
+          return <span key={`${entity.id}-${j}`} className="lk-houses-name"><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabel(svc.name)} />{after && <em>{after}</em>}</span>;
         })}
       </span>
     ) });

@@ -532,3 +532,38 @@ describe('E-27 (P2): a fabric row a person\'s card names as its house prints no 
     expect([...now.owner.faults, ...now['players stamped at rest'].faults]).toEqual([]);
   });
 });
+
+// ── E-28 point 5: THE WRAPPER AND THE GAP ──────────────────────────────────────────────────────────────────────────────
+/**
+ * THE WRAPPER (the chair's E-28 point 5): in the app a name that resolves is the live link, a button whose inline style sets
+ * its own margin and display, so a gap or a whole-name rule set on the link itself is lost. Each name of a Backs or Services
+ * line therefore sits in a wrapper of the twin's own (`lk-houses-name`), and the gap and the whole-name rule stand on the
+ * wrapper. Every direct child of a line's names is such a wrapper and never the link itself; the editor's word "nobody",
+ * its mark and its verb are counted as what they are. On the fixture towns in three states, the owner in edit mode.
+ */
+describe('E-28 point 5: every name of a Backs or Services line sits in the twin\'s own wrapper, never the link itself', () => {
+  const now = {};
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    for (const t of FIXTURE_TOWNS) {
+      const T = born(t.settType, t.seed);
+      for (const [state, { project, props, voices }] of Object.entries(FIXTURE_STATES)) {
+        const rec = project(T);
+        await act(async () => { useStore.setState({ editMode: true }); });
+        const view = await mount(<InstitutionsRoll settlement={rec} {...props} canAuthor={state === 'owner'} />, rec, voices);
+        const lines = [...view.container.querySelectorAll('[data-testid="institution-backs"], [data-testid="institution-services"]')];
+        const kids = lines.flatMap((line) => [...line.children]);
+        const stray = kids.filter((k) => !k.matches('span.lk-houses-name') && !k.matches('em') && !k.matches('.lk-houses-mark') && !k.matches('.lk-houses-verb'));
+        now[`${t.seed} / ${state}`] = { names: kids.filter((k) => k.matches('span.lk-houses-name')).length, stray: stray.map((k) => `${k.tagName}${k.className ? `.${k.className}` : ''}: ${k.textContent}`) };
+        cleanup();
+        await act(async () => { useStore.setState({ editMode: false }); });
+      }
+    }
+  }, 600000);
+  test('no line holds a name outside a wrapper', () => {
+    expect(now['look-city / owner'].names).toBeGreaterThan(100);
+    expect(Object.entries(now).flatMap(([at, r]) => r.stray.map((x) => `${at}: ${x}`))).toEqual([]);
+  });
+});
