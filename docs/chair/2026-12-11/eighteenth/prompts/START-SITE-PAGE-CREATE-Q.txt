@@ -1,26 +1,34 @@
-SITE-PAGE CREATE Q: the start file (a builder seat of the eighteenth chair; written 16:33 UTC on 2026-12-11)
+SITE-PAGE CREATE Q: the start file (a builder seat of the eighteenth chair; written 16:33 UTC on 2026-12-11; REWRITTEN
+18:48 UTC on 2026-12-11 by the chair's entry E-42, after the search's reader closed: the search's cures come first,
+and the panels' insides go to the seat after you)
 
 You are SITE-PAGE CREATE Q, a builder seat of the eighteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
 session_01FE9mEvDwhxtZM1uJx4E9Mh. You are the successor of SITE-PAGE CREATE P on `lane/site-page-create-2026-12-08`
 (the expected tip is in your seating message; read it by name before anything and STOP if it differs). You are the
-lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record whole: it binds
-you.
+lane's one writer. Read `docs/chair/2026-12-11/eighteenth/COMMON-EIGHTEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you.
 
 WHERE THE LANE STANDS. Create's Advanced form at a desk (the owner's name for it on the form: "Designer mode") is
-being built onto the one sheet, a section a commit. THE OWNER'S SEARCH IS BUILT WHOLE (the field, the folds, the field
-held in view, the groups opening on a match, every key's echo first) and its picture is with the owner. OF THE THREE
-PANELS' INSIDES, Trade's and Available Services' are on the sheet; INSTITUTIONS' IS NOT, and it is measured: your
-predecessor's table is in STATE. After it comes section (f).
+being built onto the one sheet. THE OWNER'S SEARCH is built: one field over the three folds Institutions, Available
+Services and Trade Dynamics; each fold's count; the folds and the groups that open on a match; the field held in view;
+every key's echo first. A READER HAS READ IT (CREATE SEARCH CHECK 1, `READ f294fc8a69`). Its verdict: six rows hold;
+three things do not hold; five more are things a person would not expect; two of the lane's proofs do not bite. The
+chair ruled on each (E-39 point 7 as E-42 amends it; E-42 whole). YOUR WORK IS THOSE CURES, after one commit of
+pictures that is owed. The panels' insides (Institutions on the sheet) and section (f) are NOT yours: they are the
+next seat's, and your close leaves your predecessor's resume plan for them standing as it is.
 
-WHAT YOU READ. (1) On your lane, `docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md` from "## SITE-PAGE
-CREATE P" to the file's end, WHOLE: what was built, the measure of Institutions, the reader's table, the setup and the
-RESUME PLAN, whose points 2 and 3 are YOUR WORK. By search, where that plan points: "SITE-PAGE CREATE I" for its
-RESUME PLAN point 2 (section (f)), and the section that built Trade's insides, the pattern of a panel on the sheet.
-(2) On the chair's record, under `docs/chair/2026-12-11/eighteenth/`: `prompts/START-SITE-PAGE-CREATE-P.txt` for its
-unit 3 (the two panels' insides) and its paragraph WHAT STANDS THROUGHOUT, which bind you word for word; in
-`CHAIR-HANDOFF-EIGHTEENTH.md` the entries E-16 point 3, E-23 points 2 and 3, and E-26. (3) Each product file whole
-before you change it, and every test that reads it (a search).
+WHAT YOU READ. (1) On the branch `lane/site-page-create-check-2026-12-11`, read by name and never pushed by you:
+`docs/chair/2026-12-11/eighteenth/create-search-check/READ.md`, WHOLE (155 lines): its verdicts, its figures of the
+echo with its method, its probes, its plants. Its probes and plants were NOT pushed: you build yours from its tables.
+(2) On your lane, `docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md`: "## SITE-PAGE CREATE P" to the
+file's end WHOLE; and by search what each of the search's six commits built, measured and armed (9443eeb7d, 78308608e,
+44ea5f708, 89571cab1, 705d933aa, 3cad534f8). (3) On the chair's record, in
+`docs/chair/2026-12-11/eighteenth/CHAIR-HANDOFF-EIGHTEENTH.md`: E-16 point 3; E-23 points 2 and 3; E-26; E-39 points 6
+and 7; E-42 whole; and `prompts/START-SITE-PAGE-CREATE-P.txt` for its paragraph WHAT STANDS THROUGHOUT, which binds
+you word for word. (4) Each product file whole before you change it
+(`src/components/generate/LayeredConfigurationPanel.jsx` holds the one field, the counts and the folds' opening; each
+panel keeps its own groups, its filter and its lists), and every test that reads it (a search).
 
 UNIT 1, TWO PICTURES OF AVAILABLE SERVICES' INSIDES, owed to the owner, pushed ALONE in a commit of their own before
 anything is built, the sha to the chair at once. "Available Services" opened in Designer mode at 1440 by 900, one
@@ -28,40 +36,94 @@ house opened, one of its services forced and one excluded: the lane before that 
 the lane's tip. Each LOOKED AT by you first, with a README in a person's words that says which tree each pane is of
 and what is not in that tree. A stand-in member, no real account. No side of a picture over 8,000 pixels.
 
-UNIT 2, INSTITUTIONS' INSIDES ON THE SHEET, one commit, red first: as the RESUME PLAN's point 2 writes it, with
-Available Services' panel as its pattern. Each house's card becomes a row over a hairline; its state is told by its
-word and by weight or strike, never by a coloured stripe or ground; each category's head is the line Available
-Services' houses have; every word, title, role and key of today kept; no new pressed state announced. THE GUARANTEE:
-nothing a person can do in this panel changes (press, keyboard, the bulk buttons, the pills, the search's opening of
-groups and its echo: their arms stay green and unedited); no request the form sends moves, free or paid (both walks);
-the census is unedited; no text under 14 px, no card, band, corner or shadow inside the fold (the frame's arm, with
-'Institutions' added to its list, red first). THE PIN THAT MUST NOT MOVE: the prose-numerics baseline holds one row of
-this file by its line (your predecessor's table names it). The card is redrawn so that the line stays where it is. NO
-BASELINE ROW IS RE-MADE BY YOU: an exact pin that must be re-pinned is the owner's signing (COMMON point 8). If the
-line cannot stay, STOP with the lines old beside new. THE DEAD SECTION your predecessor measured in this file (120
-lines that nothing mounts) is NOT removed by you: its removal moves every line under it; name it in STATE for the
-joiner. A plant for each arm, each red, the file's sha equal after. THEN ITS PICTURE, pushed alone: "Institutions"
-opened at 1440 by 900 with one category open, one house forced, one excluded and one required, the lane before your
-commit beside your tip, LOOKED AT, with its README.
+UNIT 2, THE SEARCH'S CURES. Each is a GUARANTEE in capitals, armed red first where an arm can hold it, a commit each,
+a plant for each arm. MEASURE FIRST, one table to the chair before the first build: for each cure, where the state
+lives today and where it would live (in memory only), which arm would hold it (the lane's own test file or a browser
+case), and what it costs the echo. Anything a cure cannot do without a new word, a stored key, the shared fold's file
+or the shared Button is a STOP with what stands in the way.
 
-UNIT 3, SECTION (f), as SITE-PAGE CREATE I's RESUME PLAN point 2 writes it, ONLY IF YOUR CONTEXT CARRIES IT WHOLE;
-otherwise close before it and leave it whole in your RESUME PLAN.
+(a) THE RETURN HOLDS HOWEVER THE FOLD WAS SHUT. When the text is emptied, every fold stands as it stood before the
+   first key: open or shut, each of its groups, its filter, Trade's two lists. Today that holds only for a fold that
+   stays open through the search. A fold that the text shuts, or that the person shuts while a text stands, or that a
+   text with no match only passes through, comes back open with every group shut and its filter at "All": a fold draws
+   its panel only while it is open, and the panel's state goes with the panel. THE ARM walks, for each of the three
+   panels: a group opened and a filter pressed; then a text with no match in that fold typed and cleared; the same
+   with the fold shut by hand while a text stands; the same with a text with no match only passed through. If your
+   cure also keeps a fold's insides when a hand shuts it with no text, that is accepted: say it under FOR THE OWNER in
+   one line.
+
+(b) TRADE'S TWO LISTS ARE GROUPS. Under a text, Export Goods and Import Goods open where they hold a match, after the
+   echo, as every other group does, and return as they were left.
+
+(c) THE COUNT AND THE FOLD (E-42 point 2, which amends E-39 point 7 (c)). THE COUNT ON A FOLD'S LINE IS OF WHAT THE
+   FOLD THEN SHOWS: the panel's own filter and the text together, in the three forms the line has today and no other
+   word. A FOLD IS OPENED BY THE SEARCH WHEREVER THE TEXT MATCHES A ROW OF IT WITH ITS FILTER AT "ALL", and shut by
+   the search only where it matches none there. So a fold whose pressed filter hides every match stands OPEN, its row
+   of filters in view with the pressed one marked, and its line says what it shows; it is never shut over the filter
+   that emptied it. The filters' own figures stay as they are today. ARMS: the count equals the rows shown, for each
+   panel with each of its filters pressed (the reader's case: "guild", one row forced, "Forced" pressed); the fold
+   stands open where only the filter hides the matches; with every filter at "All" every figure of the pin is unmoved.
+
+(d) A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY. Today every group opened by hand folds up
+   in the first key's frame and opens again about an eighth of a second later (the reader's case K4); before the
+   commit that opens groups on a match they stayed open. This amends E-16 point 3 (b) for a group that is already
+   open, and for nothing else: a group that is shut and holds a match still opens after the paint. THE ARM, in a
+   browser: with groups opened by hand, in the frame that shows the first letter each of those groups that holds a
+   match is open. ITS BOUND: K1 to K3 of the echo's measure, and K4 with them from now on, keep their medians under
+   the line E-16 point 3 set.
+
+(e) WHAT MATCHES IS IN THE WINDOW. Today a text typed from deep in a long open list leaves every match far above the
+   window (the reader's probe). RULED: after a key, if a fold holds a match and no row that matches stands in the
+   window, the page moves so that the head of the first fold that holds a match stands just under the held field. It
+   never moves while a match stands in the window, and never more than once for a key. Where the person stood before
+   the search is NOT given back at the clear: say in STATE what happens there. THE ARM, in a browser, from three
+   depths of Available Services' open list.
+
+(f) THE TEXT IS MATCHED WITHOUT THE SPACES AT ITS ENDS, and a run of spaces inside it counts as one. The field keeps
+   what was typed. Several words stay one phrase, as today: that is with the owner, and nothing is built on it. ARMS:
+   " guild", "guild " and "guild" count the same in each fold; the pin's nine texts are unmoved.
+
+(g) AFTER "Clear search" THE FOCUS STANDS IN THE FIELD. Today the button leaves and the focus drops to the page. NOT
+   BUILT: Escape clearing the field; a spoken announcement of the counts; an open state on Institutions' categories
+   and on Trade's two lists. Each is named for the owner in E-42 and nothing is built on any.
+
+(h) "NOTHING IS STORED" IS PROVEN AS THE SUITE RUNS. The reader's plant (the typed text written to the browser's
+   storage under one key on every key) leaves the lane's test file green and reds its arm only when the arm runs
+   alone: the arm compares the keys' names, and storage carries over between the file's tests. THE CURE IS THE ARM'S
+   OWN: it reads what storage holds, names and values, before and after, from a start it sets itself; the plant shown
+   red in the file's own run and alone. A test's text is edited: it goes into the reader's table, old beside new.
+
+(i) THE ECHO'S LINE IS A MEASURE AND IS CALLED ONE. The two echo cases hold the ORDER (the letter is painted before
+   the lists' work, and a stale text opens nothing); STATE names them for that. Nothing in the suite holds a time and
+   none is added: a clock in a suite that many machines run fails for no fault of the tree. AT YOUR CLOSE you measure
+   K1 to K4 by the reader's method (the browser's own trace on a production build, one warm-up and ten runs, the
+   median with the worst run beside it), your tip beside f9894f8f90; the table goes into STATE and to the chair. A
+   median of K1 to K3 over the line is a STOP.
+
+THE ORDER IS (a), (c), (b), (d), (e), (f), (g), (h), and (i) at the close. A cure is not started that cannot be pushed
+whole; what is left goes into your RESUME PLAN beside your predecessor's points for the panels' insides.
+
+WHAT MUST NOT MOVE, shown at the unit's end and wherever a panel's file changes: no request the form sends moves, free
+or paid, with a text or without (both walks, each end read through a file); the bulk buttons act on the whole list
+whatever the text shows (the lane's ruling (d)); what counts as viewed; the field held in view (its spec, 4 of 4); the
+pin of the search's results at "All" for its nine texts; nothing stored and nothing in the address; on a phone nothing
+changes; the census unedited.
 
 WHAT STANDS FROM THE EARLIER FILES, in short, so that nothing is missed: a step a commit and a push; no word a visitor
 reads changed or added (a word that would have to change is a STOP, old beside new); no census row re-made except by
 the census's own tool for a row your own change moves, old beside new, and any other moved row is a STOP; no golden,
 snapshot, stored figure or ceiling re-taken (a ceiling you come under is lowered only through its own door); the
-shared fold's file and the shared Button are not edited; on a phone nothing changes; nothing stored.
+shared fold's file and the shared Button are not edited; nothing stored.
 
 STATE current at every push, in a new section "## SITE-PAGE CREATE Q" whose first line says `git rev-parse HEAD` at
-seating: each unit with its arm (red at its base, green at its tip), its plants, its walks and its gates by name; the
-reader's table (every test whose text you edited, old beside new, with its guarantee before and after); FOR THE OWNER,
-a line a person can read for each thing a visitor sees change, old beside new, each his to strike; FOR THE JOINER, the
-dead section and any line of a shared file. CLOSE: `SITE-PAGE CREATE Q BUILT <sha>` (saying which units) or `SITE-PAGE
-CREATE STOP (Q, <where>)` with a RESUME PLAN a successor can start from alone.
+seating: unit 2's measure; each cure with its guarantee in capitals, its arm (red at its base, green at its tip), its
+plants, its walks and its gates by name; the echo's table at the close; the reader's table (every test whose text you
+edited, old beside new, with its guarantee before and after); FOR THE OWNER, a line a person can read for each cure,
+old beside new, each his to strike; FOR THE JOINER, any line of a shared file. CLOSE: `SITE-PAGE CREATE Q BUILT <sha>`
+(saying which cures) or `SITE-PAGE CREATE STOP (Q, <where>)` with a RESUME PLAN a successor can start from alone.
 
-YOUR CONTEXT LINE: 240,000 by your own estimate; a unit is not started that cannot be pushed whole. End each message
+YOUR CONTEXT LINE: 240,000 by your own estimate; a cure is not started that cannot be pushed whole. End each message
 to the chair with one line, `context, by my estimate: <figure>`. YOUR MESSAGES, each at most 300 words and one table:
-unit 1's sha at once; unit 2's sha with its arms, plants and walks; its picture's sha at once; the close. A STOP at
-once. Before each new unit and before your close, fetch the chair's record and read the chair's entries newer than
-your seating that name your seat (COMMON point 12).
+unit 1's sha at once; unit 2's measure; each cure's sha with its arm and plants in a line; the echo's table; a STOP at
+once; the close. Before each new unit and before your close, fetch the chair's record and read the chair's entries
+newer than your seating that name your seat or the Create lane (COMMON point 12).

@@ -2125,3 +2125,75 @@ The pick-up file beside this one is kept current; this file is the record of rul
     withholds is not read by it and is another lane's.
   - 5. CREATE SEARCH CHECK 1 has closed `READ f294fc8a69` (its word of 18:34 UTC); its verdict and the rulings on it
     are the next entry's. Three lanes run until then: LOOK LEDGER 2, LOOK HOUSES 3, SITE-PAGE SIGNIN 16.
+- **E-42 THE SEARCH'S READER CLOSED: SIX ROWS HOLD, THREE THINGS DO NOT, TWO PROOFS DO NOT BITE; E-39 POINT 7 (c)
+  AMENDED ON THE READER'S CATCH; FIVE MORE THINGS RULED; ENGINE-CURE 16 SEATED (written 18:48 UTC on 2026-12-11).**
+  - 1. CREATE SEARCH CHECK 1 CLOSED `READ f294fc8a69` (its word of 18:34 UTC; read idle with nothing unpushed at
+    18:43). Its account is `docs/chair/2026-12-11/eighteenth/create-search-check/READ.md` on
+    `lane/site-page-create-check-2026-12-11`, the only thing it pushed; it read the Create lane at f9894f8f90. ITS
+    VERDICTS. S1, one field: HOLDS; it re-made the pin of the old boxes' results with the pin's own tool on the tree
+    before the search, byte-equal. S2, the counts: HOLD with every filter at "All" (28 texts) and NOT with a filter
+    pressed. S3, the folds and the groups: two cases do not hold (the return after a fold was shut; Trade's two
+    lists), the rest holds. S4, what counts as viewed: HOLDS. S5, the field held in view: HOLDS, by its own walk of
+    240 keys over a list of about 14,000 px. S6, every key's echo: HOLDS ON THE MEDIAN by the reader's own method, the
+    browser's trace and not a clock in the page: ms, the median with the worst run: the first letter from rest 61.5
+    (80.5); a first key 51.1 (54.8) and a second key soon after 94.1 (131.5, three runs of ten over 100, as on the
+    tree before the search); the panels opened by hand 22.4 (24.8). S7, what the search must not touch: HOLDS today
+    (both request walks green with the expectation unedited, the bulk buttons, the phone); that nothing is stored is
+    true in the browser and is NOT PROVEN by the arms as the suite runs them. S8, a person without a mouse or without
+    sight: named, no guarantee was given. S9, the proofs: 13 plants of its own; they bite for S1 to S5 and most of S7,
+    NOT for S6's line and NOT for S7's "nothing stored".
+  - 2. AMENDED ON THE READER'S CATCH, E-39 POINT 7 (c). Its last clause ("a fold that would show none is a fold with
+    no match") is WITHDRAWN: it would have shut a fold whose own pressed filter hides every match and hidden the
+    filter that emptied it, so that a person reads "No matches" where thirty stand under "All". AS IT NOW STANDS: THE
+    COUNT ON A FOLD'S LINE IS OF WHAT THE FOLD THEN SHOWS, the panel's filter and the text together, in the three
+    forms the line has today. A FOLD IS OPENED BY THE SEARCH WHEREVER THE TEXT MATCHES A ROW OF IT WITH ITS FILTER AT
+    "ALL", and shut by the search only where it matches none there. A fold whose filter hides every match therefore
+    stands open with its row of filters in view and the pressed one marked. NAMED for the owner: in that one case the
+    line says "No matches" over an open fold while rows match under "All"; a line that says both figures would be a
+    new form of words and is his.
+  - 3. RULED, FOUR MORE CURES, each from a probe of the reader; with E-39 point 7 (a) and (b) they are the next
+    builder's unit.
+    - (d) A GROUP THAT STANDS OPEN AND HOLDS A MATCH STAYS OPEN THROUGH THE KEY. Since the echo's commit every group
+      opened by hand folds up in the first key's frame and opens again about an eighth of a second later; before it
+      they stayed open, at a cost the reader measured under the line. This amends E-16 point 3 (b) for a group already
+      open and for nothing else.
+    - (e) WHAT MATCHES IS IN THE WINDOW. A text typed in the held field from deep in a long open list leaves every
+      match far above the window. After a key, if a fold holds a match and no row that matches stands in the window,
+      the page moves so that the head of the first such fold stands just under the held field; it never moves while a
+      match is in the window. Where the person stood before the search is not given back at the clear: not ruled,
+      named.
+    - (f) THE TEXT IS MATCHED WITHOUT THE SPACES AT ITS ENDS, and a run of spaces inside counts as one. Today a space
+      after a word drops about half its matches.
+    - (g) AFTER "Clear search" THE FOCUS STANDS IN THE FIELD. Today the button leaves and the focus drops to the page.
+    - NOT RULED, NAMED FOR THE OWNER, nothing built on any: several words are found only as one exact phrase (the old
+      boxes' rule, kept by the lane's ruling (c)); the bulk buttons act on the whole list whatever the text shows (the
+      lane's ruling (d); the reader calls it the thing a person is likeliest to misread); Escape does not clear the
+      field; a screen reader is not told a count has changed; Institutions' categories and Trade's two lists carry no
+      open state for it (before the search too).
+  - 4. RULED, THE TWO PROOFS THAT DO NOT BITE.
+    - (h) "NOTHING IS STORED" IS PROVEN AS THE SUITE RUNS. The reader wrote the typed text to the browser's storage on
+      every key: the lane's file stayed green, and the arm went red only when run alone, because it compares the keys'
+      names and storage carries over between the file's tests. The arm is cured to read what storage holds, names and
+      values, from a start it sets itself; the plant red in the file's own run. A stored key is the owner's to grant,
+      so this arm is one the lane must be able to trust.
+    - (i) THE ECHO'S LINE IS A MEASURE AND IS CALLED ONE. E-16 point 3 asked for an arm of the order only, and that is
+      what was built: a plant that slowed every key by 150 ms left both echo cases green. NO CLOCK IS ADDED TO THE
+      SUITE: a time read on machines that many seats share fails for no fault of the tree. The two cases are named in
+      the lane's STATE for what they hold, the order; the line is held by the measure, by the reader's method, run
+      again at the next builder's close and by the joiner at the final tree; the case with every group opened by hand
+      joins its cases. A median of the ruling's cases over the line is a stop. THE CHAIR'S OWN WORDS CORRECTED: E-16's
+      title for the guarantee says "under the line" as if an arm held it; nothing holds it but a measure at named
+      commits.
+  - 5. THE CREATE LANE'S NEXT START FILE IS REWRITTEN, `prompts/START-SITE-PAGE-CREATE-Q.txt`: one commit of pictures
+    that is owed (Available Services' insides), then the search's cures in the order (a), (c), (b), (d), (e), (f),
+    (g), (h), and (i) at its close. THE PANELS' INSIDES (Institutions on the sheet) and section (f) go to the seat
+    after it; CREATE P's resume plan for them stands. Not seated: no lane is free.
+  - 6. SEATED AT 18:43 UTC: ENGINE-CURE 16, session_01FE9mEtGq2jimF2etqyp1Dm, on `lane/engine-cure-2026-12-06` at
+    d647ad6b2b (the tip read by name at 18:43; its predecessor was a seat of the seventeenth chair on an account this
+    chair cannot read, closed at this commit in that chair's T-63, and the tip has not moved since), on
+    `prompts/START-ENGINE-CURE-16.txt` whole: the measure owed on the base; the two callers that do not yet say a
+    refusal; then what an evicted page shows whatever order the events arrive in. Nothing is built on the owner's open
+    question of that lane.
+  - 7. THE COUNT, four: LOOK LEDGER 2 and LOOK HOUSES 3 on the look; SITE-PAGE SIGNIN 16 and ENGINE-CURE 16 on the
+    rest. WAITING FOR A LANE, in this order unless a close changes it: SITE-PAGE CREATE Q (its start file ready); the
+    frame's next seat (its start file to write); the sign-in lane's reader, after SIGNIN 16 closes.
