@@ -1,3 +1,57 @@
+# LOOK HOUSES 3 (the eighteenth chair; `git rev-parse HEAD` at seating: 4e5a5edd0e2a6bde20663df61cab60eeb4e5a640, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name and fast-forwarded at 18:36 UTC, 2026-12-11)
+
+The units, in the start file's order: W, the wrapped row (E-38 point 2); 0, the pattern's guard under Institutions' guard
+(the module's commit is 85e24b99e0, E-41); 1, Services' twin from the draft; 2, the minting with names resolved.
+`signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL. THE KIT'S "?" NOT YET CURED (no commit named on the record).
+
+## UNIT W, THE WRAPPED ROW (RULED E-38 point 2: a name that opens a row stands at the label's left edge)
+THE MEASURE BEFORE, which could refute the start file: it did not. The app built with the twin mounted by the one route
+line in a scratch worktree outside the tree (the pictures seat's tools, `tools/HOW.md` on its branch; nothing of the
+mount committed), the pictures seat's city (seed `houses-pictures-1`, the town file's sha256 2253364d3096372c, equal to
+its README's), every Backs and Services line, Chromium at deviceScaleFactor 1, the site's faces and textures served at
+the build's root:
+| Page, width (page height) | Lines | Rows after a line's first, starting at | Gaps between two names on a row | Touching |
+|---|---|---|---|---|
+| owner, 1440 (13,417 px) | 151 | 1 of 1 at 9.59 px | 78 of 78 at 9.59 px | 0 |
+| owner, 390 (16,125 px) | 151 | 20 of 20 at 9.59 px | 59 of 59 at 9.59 px | 0 |
+| players, 1440 (12,918 px) | 148 | 1 of 1 at 9.59 px | 77 of 77 at 9.59 px | 0 |
+| players, 390 (15,779 px) | 148 | 28 of 28 at 9.59 px | 50 of 50 at 9.59 px | 0 |
+THE CAUSE, confirmed: the gap was a left margin on every name after a line's first, so a name that opened a row carried it.
+A FIRST CURE TRIED AND NOT KEPT: the gap as a right margin on every name but a line's last. Rows started at the edge, but a
+name that fitted at a row's end by less than the gap was pushed to the next row (one line at 390, the page 3 px longer).
+THE CURE (the twin's own sheet, `src/styles/organicInstitutionsRoll.css`, four lines; no markup, no word, no kit file): a
+name is one unbroken inline run, and the gap is a space the sheet draws after a name that a name follows, with no size of
+its own and widened to the gap (`0.599rem`: with the space's own advance it measures the 9.59 px the margin gave). At a
+row's end it falls away as a space does, so no name carries the gap on its left and none is pushed early.
+THE MEASURE AFTER, the same build and town:
+| Page, width (page height) | Rows after a line's first, starting at | Gaps between two names on a row | Touching | Past the line's edge; sideways scroll |
+|---|---|---|---|---|
+| owner, 1440 (13,417 px) | 1 of 1 at 0 px | 78 of 78 at 9.59 px | 0 | 0; 0 |
+| owner, 390 (16,125 px) | 20 of 20 at 0 px | 59 of 59 at 9.59 px | 0 | 0; 0 |
+| players, 1440 (12,918 px) | 1 of 1 at 0 px | 77 of 77 at 9.59 px | 0 | 0; 0 |
+| players, 390 (15,755 px) | 27 of 27 at 0 px | 51 of 51 at 9.59 px | 0 | 0; 0 |
+Every start within half a pixel of the label's edge. No first name drops below its label (0 of 151 and 0 of 148). The one
+page that changed height: the players' page at 390, 24 px shorter, because one Services line (the city's civic house)
+now packs one more name on a later row that starts at the edge; that is the ruling's own effect.
+NOT ARMED, for the switch's seat: the lane has no means to read a page in a browser inside a test (no browser case opens
+a sample page, and the twin is routed nowhere). This guarantee joins unit 0 and unit 0c's line of LOOK HOUSES 2 and
+LOOK HOUSES 1's hairline: unarmed until the tab is routed and a product browser case can hold them.
+CORRECTED: LOOK HOUSES 2's unit 0c line "a wrapped line starts at the label's left edge (inline flow)" was not measured
+and was not so; it is so at this commit, as measured above.
+THE PAGES minted again, the four of Institutions and no other page by a byte: city 151,381 B, thorp 69,343 B,
+players-city 146,625 B, players-thorp 69,121 B.
+GATES BY NAME (18:52 UTC): institutionsRollProves, organicSamples, organicHousesTowns, organicOneForm, organicVoice,
+organicVars, styleLaw.walker, dossierMountRegistry.walker: 8 files, 95 tests green. No script changed, so eslint has no
+file of this commit to read. `signing-red-set.mjs` after: EQUAL (202, 202).
+FOR THE OWNER (his veto): on a phone, where a house's Backs or Services names run onto a second row, that row now starts
+under the label, as on the live tab, where it started a short gap to the right.
+
+## GUARANTEES OF THIS UNIT
+(i) No live tab's file edited, nothing routed (the diff: one sheet and four sample pages). (ii) Nothing a players' page
+prints changed but layout: no markup or word moved (the guard's comparison green). (iii) `DEVICE_CHOICES` untouched.
+(iv) `signing-red-set.mjs` EQUAL before and after. (v) No label and no parting of names changed. (vi) No new arm
+(NOT ARMED, above). (vii) The base's reds stand as they stood: none met in these gates.
+
 # LOOK HOUSES 2 (the eighteenth chair; `git rev-parse HEAD` at seating: aeee942f9f95ddddbccedf45b4836394a33df9b6, read equal to `lane/dossier-look-houses-2026-12-11` fetched by name before the first mint of 16:35 UTC, 2026-12-11)
 
 The units: 0, the label on a phone (E-25 point 4); then, as the chair ruled after seating, 0b (E-27 point 3), 0c (E-28 point 5), 0d (E-28 point 6); 1, Services' twin. `signing-red-set.mjs` at seating: RED 202, LIST 202, EQUAL.
