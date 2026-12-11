@@ -2151,3 +2151,41 @@ the order measured: in the store's listener, a renewal of the same account arriv
 the account still held, then the sign-out). 4. A reader reads: the readers' own plants (both readers' R5/S5 second halves,
 their forms by message), and the meeting with the sign-in lane's change to `src/lib/auth.js` (merge both tips in a
 scratch worktree; run this lane's eviction arms and that lane's wrapper arms by name).
+
+## ENGINE-CURE 16: seat started (2026-12-11 18:43 UTC)
+HEAD at seating: d647ad6b2b146a55cca3336a46141fad6ec620f7 (the remote tip, read by name; equal to the seating
+message's). Read: COMMON-EIGHTEENTH whole, the start file, this file from "ENGINE-CURE 14: seat started" to its end,
+earlier sections by search. The readers' particulars and probes, and ENGINE-CURE 15's tool for its units 1 and 2,
+are with no one here: this seat's measures are built from the pushed tools, the arms' own harnesses and this file's
+description of each road.
+
+## ENGINE-CURE 16: UNIT A, THE MEASURE OWED ON THE BASE (ENGINE-CURE 15's unit 1, item (1)). MEASURED BY EXECUTION.
+NOTHING IS BUILT ON IT: the question is the owner's. THE TOOL (new, pushed): `tools/b3StaleCommit.measure.mjs`, built
+from the harness of `tests/ui/evictedSaveReviewBasis.test.jsx`; it imports nothing this lane added, so it runs
+unchanged on the base. The base tree: 454a365ce1 (a scratch worktree outside the repository, this file's "base"). One
+case per process; each road with its control (nc: nothing stored elsewhere). "Another device" (or another tab) is
+stood in for by writing the save's stored row in the build's local mode, the row the page reads and writes; the page
+listens for no storage event. The entries are recorded by the Table Ledger's "Record it"; the commit is the DM
+Screen's "Apply them" or the generate page's bar "Commit".
+| Row (base 454a365ce1) | DM Screen | generate page | control (nc), both pages |
+|---|---|---|---|
+| (a) after the eviction, another device changes the save; the same account signs in again on the page; the person records the same entries again by hand and commits | the town is no longer tied to its save at the commit; NOTHING IS WRITTEN; the other device's change is KEPT; the entries reach no save; NOTHING IS SAID | the same | the same: nothing written, nothing said |
+| (b) no sign-out: another tab of the same account stores a change to the save; this page, opened before it, records an entry and commits | the commit writes the save's row (one update, this account, no insert); the other tab's change is REPLACED; NOTHING IS SAID | the same | the same write |
+FOR CONTEXT, the same tool on this lane's tip d647ad6b2 (not asked; one run each): (b) is the same as the base on both
+pages (REPLACED, unsaid); (a) on the tip the return gives the save back, the commit writes it, and the other device's
+change is REPLACED, unsaid (as ENGINE-CURE 15's unit 1 table said for the given-back entries).
+WHAT THE ROWS SAY: a page off the Library that commits over a change stored elsewhere meanwhile replaces it without a
+word in the ordinary case with no sign-out, before this lane and after it. On the base the return road did not replace
+the change only because it saved nothing at all: the entries reached no save, unsaid. What the owner is asked to cure
+was not brought by this lane; this lane made the return road behave as the ordinary road does.
+
+### For the owner, unit A in a person's words
+- Before this lane, if you were signed out from another device, signed back in on the DM Screen or the generate page
+  and made your entries again, they were saved nowhere and nothing told you; a change made to that town on another
+  device stayed. Now they are saved to your town, and a change made on another device meanwhile is overwritten,
+  without a word.
+- With no sign-out at all, if this page has been open a while and another tab or device changes the same town, your
+  next commit here overwrites that change without a word. That was so before this lane and is so now, on both pages.
+- So the question still open with you ("When you sign back in on a page other than the Library, shall the page first
+  check whether another device changed this town while you were away?") covers a case that was always there in a
+  plainer form: any page left open while the town changes elsewhere.
