@@ -121,7 +121,7 @@ function LedgerTrade({ v, s, eco, posture }) {
   const transit = TRANSIT_KEYS[LEDGER_CHOICES.transitKey];
   const exports = v.shownExports.map((e) => tradeItem(eco, 'exports', e, tradePillWord(e, 'exports'),
     isTransit(e) ? { className: transit.mark ? undefined : 'lk-ledger-transit', mark: transit.mark } : {}));
-  const imports = v.shownImports.map((imp) => tradeItem(eco, 'imports', imp, tradePillWord(imp, 'imports'), {
+  const imports = v.tradeStopped ? [] : v.shownImports.map((imp) => tradeItem(eco, 'imports', imp, tradePillWord(imp, 'imports'), {
     className: isNecessity(imp, eco) && !isTerrainCritical(imp, v.terrainCriticals) ? 'lk-ledger-necessity' : undefined,
     mark: isTerrainCritical(imp, v.terrainCriticals) ? TERRAIN_MARK : null,
   }));
