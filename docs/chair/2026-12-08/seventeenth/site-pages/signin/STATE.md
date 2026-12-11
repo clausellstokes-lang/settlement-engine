@@ -2519,3 +2519,13 @@ say they left the tree and where they are read; no test, tool or source names ei
 THE PROOF: the walker's ARM 2 red set on this commit's tree, **26 rows, EQUAL line for line** to the same walker's on a
 scratch worktree of the lane's base `15a9dfd50b` (the 26 of the words lane's `parts/ABOUT.md`); its 18 arms' verdicts
 the same as the base's (17 passed, ARM 2 failed). No product file changed, so no comparison of record is owed.
+The unit 2 commit is `566674e951` (pushed; sent to the chair).
+
+### UNIT 3: TWO PICTURES (this commit, pushed alone)
+
+`signin16/pictures/`: "Create free account →" pressed at the cap at 1440 x 900 (5784 x 1800), and "Save this town. Free
+account →" pressed after a generation at 390 x 844 (1584 x 1688), each today (`d237a0144`) beside built (the tree of
+`6245e194b`), each LOOKED AT by this seat before the push: today's panes open the pop-up at "Welcome back", the built
+panes at "Create your account", the address /create in all four. The README says which tree each pane is of and what is
+not in it; behind the phone's pop-up the town differs because each forge rolls a new one. Tool:
+`tools/accountPictures.mjs` (this seat's; it also sets each pair side by side, `--join`).
